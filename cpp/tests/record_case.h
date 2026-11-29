@@ -1,7 +1,6 @@
-// Checks of recorded calls in the capture format, for the tests that
-// port a Python test module's direct calls of the asm passes and the
-// stage calls, which tools/record_test_calls.py records while the
-// Python tests run (docs/cpp_port.md, step 8, group G6).
+// Checks of recorded direct calls of the asm passes and of the stages,
+// in the capture format. The records are frozen in the repository, and
+// nothing in it writes them again.
 #pragma once
 
 #include <exception>

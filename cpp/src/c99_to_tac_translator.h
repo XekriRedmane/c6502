@@ -1,20 +1,17 @@
-// The `Translator` of c99_to_tac.py and the helpers its lowerings
-// share. The lowering is split over four files, in the parts of
-// docs/cpp_port.md's step 5:
+// The `Translator` of the `c99_to_tac` stage and the helpers its
+// lowerings share. The lowering is split over four files:
 //
-// - src/c99_to_tac.cpp: the module's free functions (the erasure of
+// - src/c99_to_tac.cpp: the stage's free functions (the erasure of
 //   `short`, `nullptr_t`, `bool`, and the bit-precise types, the TAC
 //   constants, the static initializers, and the index scales), the
 //   queries every part reads, and the Translator's driver, builtins,
-//   <stdbit.h> loops, functions, statics, blocks, and declarations
-//   (part A1);
+//   <stdbit.h> loops, functions, statics, blocks, and declarations;
 // - src/c99_to_tac_exp.cpp: statements, calls, expressions, and pointer
-//   arithmetic (part A2);
-// - src/c99_to_tac_lvalues.cpp: initializers, lvalues, and subscripts
-//   (part A2);
+//   arithmetic;
+// - src/c99_to_tac_lvalues.cpp: initializers, lvalues, and subscripts;
 // - src/c99_to_tac_conversions.cpp: increments, compound assignments,
 //   casts, the bit-precise padding, conversions to `bool`, the
-//   short-circuit operators, and the maps of the operators (part A2).
+//   short-circuit operators, and the maps of the operators.
 //
 // The struct declares every lowering, since the parts call each other
 // throughout.

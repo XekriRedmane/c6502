@@ -1,9 +1,7 @@
-// `c6502cpp check-golden`, the check of the C++ compiler against the
-// golden files of the corpus (docs/cpp_port.md, "The checks after
-// Python"). The frozen Python compiler wrote them in step 8 of the
-// port, before it was removed, and from then on `--update` writes them
-// from the C++ compiler, for a change to the output made on purpose,
-// whose diff of the `-S` texts is the review of the change.
+// `c6502cpp check-golden`, the check of the compiler against the golden
+// files of the corpus. `--update` writes them again from the compiler,
+// for a change to the output made on purpose, whose diff of the `-S`
+// texts is the review of the change.
 //
 // The jobs are each program of the corpus (the examples, the games'
 // units, the chapters' programs, and seeds 0 to 99 of `fuzz.stmts`,

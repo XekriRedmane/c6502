@@ -1,7 +1,6 @@
-// The check of a recorded call of constant_expression.py's
-// `evaluate_integer_constant_expression`, which tools/record_test_calls.py
-// records as a `const_expr` record while a Python unit test runs
-// (docs/cpp_port.md, step 8, group G8).
+// The check of a recorded call of `evaluate_integer_constant_expression`,
+// a `const_expr` record. The records are frozen in the repository, and
+// nothing in it writes them again.
 #pragma once
 
 #include <string>

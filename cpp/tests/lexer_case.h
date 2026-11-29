@@ -1,8 +1,7 @@
-// The check of a recorded call of lexer.py's `tokenize`, which
-// tools/record_test_calls.py records as a `tokens` record while a Python
-// unit test runs (docs/cpp_port.md, step 8, group G8): the source, and
-// what `compile.py --lex` prints for its tokens or the error the call
-// raised.
+// The check of a recorded call of the lexer's `tokenize`, a `tokens`
+// record: the source, and what `--lex` prints for its tokens or the
+// error the call raised. The records are frozen in the repository, and
+// nothing in it writes them again.
 #pragma once
 
 #include <exception>

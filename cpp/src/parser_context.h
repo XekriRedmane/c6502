@@ -1,15 +1,14 @@
-// The parts of parser.py that run beside Lark's parse: the parser's
-// view of the program's scopes (`_Scope`, `_Binding`, `_ParseContext`),
-// the tracking of struct, union, and enum heads (`_TagHead`), the lexer
-// that retypes a typedef name and opens and closes scopes
-// (`_TypedefLexer`), and the rewording of syntax errors that `parse`
-// applies (`_c23_keyword_as_name`, `_enum_type_without_list`, and the
-// note about GCC's `__attribute__`).
+// The parts of the parser that run beside the recognizer of Lark's
+// table: the parser's view of the program's scopes (`Scope`, `Binding`,
+// `ParseContext`), the tracking of struct, union, and enum heads
+// (`TagHead`), the lexer that retypes a typedef name and opens and
+// closes scopes (`TokenStream`), and the rewording of syntax errors
+// that `raise_syntax_error` applies (`c23_keyword_as_name`,
+// `enum_type_without_list`, and the note about GCC's `__attribute__`).
 //
-// The C++ parser is a recursive descent written by hand (docs/cpp_port.md,
-// "The plan for the parser"). `TokenStream` gives it the tokens as
-// parser.py's Lark parser receives them, and feeds each one it takes to
-// a `lark::Recognizer`, which runs Lark's table, so that a syntax error
+// The parser is a recursive descent written by hand. `TokenStream`
+// gives it the tokens, and feeds each one it takes to a
+// `lark::Recognizer`, which runs Lark's table, so that a syntax error
 // is reported at Lark's token, with Lark's message.
 //
 // The order of the actions matters, because the lexer reads one token
@@ -22,7 +21,7 @@
 // order. The lexer decides at each identifier whether it is a typedef
 // name from the context's scopes as they are then, so a declaration's
 // action has to declare its name before the token after its declarator
-// is taken, as parser.py's `init_declarator` does.
+// is taken, as `init_declarator` does.
 #pragma once
 
 #include <functional>

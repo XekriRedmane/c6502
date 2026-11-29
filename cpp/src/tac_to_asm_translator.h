@@ -1,15 +1,14 @@
-// The `Translator` of tac_to_asm.py and the helpers its lowerings share.
-// The lowering is split over four files, in the parts of
-// docs/cpp_port.md's step 4:
+// The `Translator` of the `tac_to_asm` stage and the helpers its
+// lowerings share. The lowering is split over four files:
 //
 // - src/tac_to_asm.cpp: the driver, the queries every part reads, the
-//   returns and copies, and the module's free helpers;
+//   returns and copies, and the stage's free helpers;
 // - src/tac_to_asm_calls.cpp: calls and the ABI, and memory and
-//   pointers (part C1);
+//   pointers;
 // - src/tac_to_asm_arith.cpp: arithmetic, the inline shifts, divisions,
-//   and products, and the shift and divide helpers (part C2);
+//   and products, and the shift and divide helpers;
 // - src/tac_to_asm_compare.cpp: casts, unary operators, conditional
-//   jumps, and comparisons (part C3).
+//   jumps, and comparisons.
 //
 // The struct declares the lowerings one part calls in another. Each
 // part keeps the rest of its helpers in its own file, as free functions

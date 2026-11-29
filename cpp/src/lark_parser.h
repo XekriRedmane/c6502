@@ -1,13 +1,13 @@
-// The port of the part of Lark 1.3.1's LALR parser that c99.lark's
-// parse needs without its tree: `ParserState.feed_token` running the
-// table of lark_table.h, the `UnexpectedToken` it raises with the
-// terminals Lark lists, and parser.py's `_can_shift`.
+// The part of Lark 1.3.1's LALR parser that the parse of the C grammar
+// needs without its tree: `ParserState.feed_token` running the table of
+// lark_table.h, the `UnexpectedToken` it raises with the terminals Lark
+// lists, and the test of whether a terminal would be shifted next.
 //
-// The C++ parser is a recursive descent (docs/cpp_port.md, "The plan
-// for the parser"), and it feeds each token to a `Recognizer` before it
-// takes the token. The recognizer makes the reductions Lark makes,
-// including those of merged lookaheads, so it stops at the token where
-// Lark stops, in the state where Lark lists the terminals it expected.
+// The parser is a recursive descent, and it feeds each token to a
+// `Recognizer` before it takes the token. The recognizer makes the
+// reductions Lark makes, including those of merged lookaheads, so it
+// stops at the token where Lark stops, in the state where Lark lists
+// the terminals it expected.
 #pragma once
 
 #include <cstdint>

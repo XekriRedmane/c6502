@@ -1360,8 +1360,9 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
   // fadd, fsub, fmul, or fdiv with the result at HARGS+8..11, and a
   // double (8 bytes) to dadd, dsub, dmul, or ddiv with the result at
   // HARGS+16..23. A floating negate is a flip of the sign bit in
-  // `translate_unary`, and the floating comparisons are lowered inline
-  // as compares of the bit patterns (docs/sim_findings.md).
+  // `translate_unary`. A floating `==` or `!=` is lowered inline as a
+  // compare of the bit patterns, and a floating ordering calls `flt`,
+  // `fle`, `dlt`, or `dle` (`translate_fp_ordering`).
   const bool fp = is_fp_val(src1) || is_fp_val(src2);
   using K = tac::Kind_binary_operator;
   const K k = tac::kind(op);

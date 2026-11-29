@@ -1,11 +1,11 @@
-// The check of a recorded session of c99_to_tac.py's `Translator`: the
-// calls that a Python unit test made of one `Translator`'s methods on
-// c99 nodes it built, `translate_exp`, `translate_statement`, and the
-// rest, in order, which tools/record_test_calls.py records as the
-// dumps of each call's argument, of the instructions in the list before
-// and after the call, and of its result (docs/cpp_port.md, step 8,
-// group G7). The steps share the translator, so its temporaries and
-// labels are numbered on from one step to the next, as in Python.
+// The check of a recorded session of the `c99_to_tac` `Translator`: the
+// calls of one `Translator`'s methods on c99 nodes, `translate_exp`,
+// `translate_statement`, and the rest, in order, recorded as the dumps
+// of each call's argument, of the instructions in the list before and
+// after the call, and of its result. The records are frozen in the
+// repository, and nothing in it writes them again. The steps share the
+// translator, so its temporaries and labels are numbered on from one
+// step to the next.
 #pragma once
 
 #include <exception>

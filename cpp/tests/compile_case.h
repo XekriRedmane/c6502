@@ -1,11 +1,10 @@
-// The test library of the cases that compile a whole program, which
-// step 9 of the port moved from the Python suite (docs/cpp_port.md, G1).
-// It runs the compiler's stages, compile.py's command line, nm and
+// The test library of the cases that compile a whole program. It runs
+// the compiler's stages, `c6502cpp compile`'s command line, nm and
 // objdump, and the TAC interpreter in process, and holds the helpers
 // those tests share: the repository's files, temporary directories, the
-// links that tests/link_helpers.py made, a function's lines in the `-S`
-// text, and the hierarchy of errors.py's classes, which a C++ error
-// carries only by its name.
+// links with the simulator's helper addresses, a function's lines in the
+// `-S` text, and the hierarchy of the error classes, which a C++ error
+// carries only by the name `CompileError::python_type()` gives.
 #pragma once
 
 #include <filesystem>

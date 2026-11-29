@@ -1,11 +1,11 @@
-// parser.py's `parse`: the c99 program of a C source, or the error
-// Python's parser raises for it, with the same message.
+// `parse`, which gives the c99 program of a C source, or throws the
+// error for it.
 //
-// The parser is a recursive descent written by hand (docs/cpp_port.md,
-// "The plan for the parser"), which parser_descent.h describes. It reads
-// the tokens through R1's `TokenStream`, which feeds each one to a
-// recognizer of Lark's table before the descent takes it, so a syntax
-// error is Lark's error at Lark's token.
+// The parser is a recursive descent written by hand, which
+// parser_descent.h describes. It reads the tokens through
+// `TokenStream`, which feeds each one to a recognizer of Lark's table
+// before the descent takes it, so a syntax error is Lark's error at
+// Lark's token.
 #pragma once
 
 #include <string_view>

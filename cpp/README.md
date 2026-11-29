@@ -1182,7 +1182,7 @@ lines.
   opcodes, with `decode`, `opcode`, `size`, and `zp_form`.
 - `binutils::nm` (`nm.h`) is `c6502cpp nm`, which reads its command
   line as UTF-8 on Windows from the wide command line, and writes the
-  listing's bytes, the help in text mode, and stderr with LF. Its usage
+  listing and the help as bytes with LF, and stderr with LF. Its usage
   and messages name the program `c6502-nm`.
 - `binutils::disasm` (`disasm.h`) is the listing in dasm's syntax that
   `objdump -d` and `-D` print. The labels, mapping symbols,

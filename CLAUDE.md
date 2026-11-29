@@ -100,7 +100,11 @@ has to allow for that.
   that diff is recorded with `bash .claude/hooks/no-comments-gate.sh
   --record staged` (or `--record <ref>` for a merge). Stage in a
   command of its own before the commit, since the hook checks the
-  staged diff before the command runs.
+  staged diff before the command runs. When `/pstack:no-comments`
+  isn't among the session's skills, a `pstack:comment-sicko` agent
+  given `git diff --cached` and told to fix and re-stage does the
+  review. Record only after its fixes are staged, since the record is
+  keyed by the hash of the staged diff.
 - The IR classes in cpp/generated/ are checked in, and asdlgen
   (cpp/tools/asdlgen.h) writes them from the four `.asdl` files at the
   root. The build runs it when an `.asdl` file or the tool changes, so
@@ -121,25 +125,26 @@ has to allow for that.
   made in the table by hand, and in the descent in
   cpp/src/parser_*.cpp, which follows the table's rule names. The `docs/*_grammar.txt` files are reference
   documentation that no tool reads.
-- A pass that's added to `-O` or moved needs the pipeline-order list
-  in [docs/optimizations/README.md](docs/optimizations/README.md)
-  updated, and a new pass needs its own document and an entry in the
-  alphabetical index too. cpp/tests/test_optimization_docs.cpp, which
-  reads the order from `pass_order::listing()`, fails until they are.
+- A pass that's added to `-O` or moved fails
+  cpp/tests/test_optimization_docs.cpp until docs/optimizations/ and
+  the test's `kModules` are updated, as
+  [docs/CLAUDE.md](docs/CLAUDE.md) describes.
 - A change to the compiler's output that's made on purpose is taken
   into golden/ with `check-golden --update`, and the changed golden
   files are committed with it.
-- A change to a runtime helper (cpp/src/rtlib/) fails
-  cpp/tests/test_rtlib_helpers.cpp until
-  cpp/tests/frozen/rtlib_helpers.txt is written again with
-  `c6502cpp helper-dump`.
+- A change to a runtime helper takes changes to several other files
+  with it, which [cpp/src/rtlib/CLAUDE.md](cpp/src/rtlib/CLAUDE.md)
+  lists.
 
 ## Pitfalls and decisions that look wrong
 
 - No caller relies on the flags a callee leaves. The only flag that
   crosses a call is C from a `return_bool_in_carry` function, whether
   annotated or chosen by `-O`, which the `save_c` flag on `Ret` /
-  `Return` marks live at the return.
+  `Return` marks live at the return. A pass that tracks flags resets
+  them at a call, and reading a callee's tail to learn what its flags
+  hold at `RTS` is out of scope, since that state depends on the
+  callee's last instruction.
 - `HARGS` is caller-saved, so a value a helper returns in `HARGS` must
   be read right after the `JSR`.
 - Compound assignment, `++`, and `--` are their own AST nodes

@@ -9,7 +9,7 @@ loop. It runs in the peephole fixed point, right before
 [dead A arithmetic](dead_a_arith.md), in both pipelines.
 
 The loop that clears an automatic aggregate's bytes
-(`emit_zero_bytes` in cpp/src/c99_to_tac_lvalues.cpp) is the case it was written for. It
+(`emit_zero_bytes` in cpp/src/c99_to_tac_lvalues.cpp) is its main case. It
 counts a byte index down in Y, loads 0 into A for the store in each
 pass, and tests Y with `TYA; BNE` at the bottom. `dead_a_arith`
 drops a `TYA` when the flags already reflect Y, which `DEY` set, but
@@ -86,8 +86,8 @@ a byte shorter.
   indexed by Y.
 - A, N, and Z are dead at the header.
 
-After the change A holds `k` everywhere in the loop. Each read of A
-used to get its value from one of the loads, since A is dead at the
+After the change A holds `k` everywhere in the loop. Before it, each
+read of A got its value from one of the loads, since A is dead at the
 header and after each transfer, and that value was `k` too. The
 flags are the same wherever something reads them. A removed load's
 flags were dead, a removed transfer's were already set by the earlier

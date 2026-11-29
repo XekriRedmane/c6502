@@ -35,8 +35,8 @@ These have to change together.
   `IndexedSymbolStore` names as a read. Copy folding and DSE rely on
   that to keep the copy that fills a struct read that way. Use
   `uses_in`, `defs_in`, and `count_uses` from var_visit.h rather than
-  writing a local version. Several local copies had gone stale before
-  they were consolidated there.
+  writing a local version, so that every pass counts a new instruction
+  kind the same way.
 - A rewrite that reads an operand at a later position than the
   original instruction did (each narrowing, `narrow_widened_arith`,
   `phi_offset`) is correct only when that operand is SSA-renamed or

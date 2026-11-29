@@ -56,36 +56,7 @@ None.
 
 ## Compiler gaps
 
-Items 1 and 2 were fixed by 18 Nov 2026. main.c now writes the mask's
-comparison without a cast and reads the name's high byte as
-`(uint16_t)CHAR_PTR->name >> 8`, and both compile as the workarounds
-did.
-
-1. A mask of a byte compared with a small constant is a signed 16-bit
-   comparison.
-
-   ```c
-   extern uint8_t X1 [[c6502::address(0x5A00)]];
-   void f(void);
-   void c(void) { if ((X1 & 0x3F) < 3) f(); }
-   ```
-
-   compiled to `AND #$3F; LDY #0; SEC; SBC #3; TYA; SBC #0; BVC; EOR
-   #$80; BPL`, where `CMP #3; BCS` does, since the value is 0-63.
-
-2. Reading the high byte of a pointer member reads the low byte too.
-
-   ```c
-   struct loc { const uint8_t *name; uint8_t a[7]; };
-   extern struct loc *P [[c6502::zeropage(0xFA)]];
-   extern uint8_t X1 [[c6502::address(0x5A00)]];
-   void e(void) { X1 = (uint8_t)((uint16_t)P->name >> 8); }
-   ```
-
-   compiled to `LDY #0; LDA (P),Y; INY; LDA (P),Y; STA X1`, and now
-   compiles to `LDY #1; LDA (P),Y`.
-
-3. `check_mob_needs_turn` has an `ORA #$00` after `JSR check_encounter`
+1. `check_mob_needs_turn` has an `ORA #$00` after `JSR check_encounter`
    to set the flags from A, which the original's `LDA
    ENCOUNTER_RESULT` also spends.
 

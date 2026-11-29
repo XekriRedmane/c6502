@@ -62,12 +62,13 @@ temporary takes the same byte.
 counter's storage is Y itself, and `DEY` reads and writes Y once, so
 the rewrite keeps the one read and one write that `--y` performs.
 
-Since 19 Nov 2026, [redundant load elimination](redundant_load.md)
-makes `STA __local_wait__delay; LDY __local_wait__delay` a `TAY`, and
-the same for the temporary inside the loop, so the pass meets the
-five instructions `TYA; SEC; SBC #$01; TAY; BNE .loop@0_continue`, and
-the whole function is `TAY; .loop@0_continue: DEY; BNE
-.loop@0_continue; RTS`. The listing above is from before that change.
+The listing above shows the pass on its six-instruction form. In the
+full pipeline, [redundant load elimination](redundant_load.md) makes
+`STA __local_wait__delay; LDY __local_wait__delay` a `TAY`, and the
+same for the temporary inside the loop, so the pass meets the five
+instructions `TYA; SEC; SBC #$01; TAY; BNE .loop@0_continue`, and the
+whole function is `TAY; .loop@0_continue: DEY; BNE
+.loop@0_continue; RTS`.
 
 ## When it applies
 
@@ -83,9 +84,7 @@ the whole function is `TAY; .loop@0_continue: DEY; BNE
   count a return of a value in A as a read of it.
 - In the six-instruction form, no path from the branch reads the
   temporary before it writes it, including a path that goes round a
-  loop to the top. Until 26 Nov 2026 the pass looked only at the
-  instructions after the pattern in program order, and didn't check
-  C or V for this form.
+  loop to the top.
 
 The walk of the temporary's readers doesn't look inside calls, since
 the pass has no `AsmContext` to ask what a callee reads.

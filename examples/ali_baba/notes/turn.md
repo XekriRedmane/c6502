@@ -29,8 +29,8 @@ position `0x14`, CHAIN_RESOLVE_ATTACK, CHAIN_RETIRE_CHARACTER) call
 the routine and stop the chain. An unknown state stops the chain too.
 c6502 compiles the switch to a table of 59 case addresses.
 
-Every exit follows UNITS.md's table for MOVE_LOOP and the report's
-tables for TURN_DISPATCH and END_TURN. Nothing was left out or left
+Every exit follows UNITS.md's table for MOVE_LOOP and the original's
+code for TURN_DISPATCH and END_TURN. Nothing is left out or left
 incomplete.
 
 ## Departures
@@ -83,7 +83,7 @@ The C follows the code in each case.
 
 None. Every routine keeps the header's declaration.
 
-A suggestion that needs no change now: CHECK_ENCOUNTER's results
+A suggestion that needs no change: CHECK_ENCOUNTER's results
 0, 1, and 2 appear as bare numbers in combat, events, ai, and turn.
 turn.c names them `ENCOUNTER_NONE`, `ENCOUNTER_FRIENDLY`, and
 `ENCOUNTER_HOSTILE` locally, and the header could define them for
@@ -91,14 +91,7 @@ every unit.
 
 ## Compiler gaps
 
-Item 1 was fixed by 18 Nov 2026, and turn.c now writes the comparison
-without a cast.
-
-1. **A comparison of a masked byte is done in 16 bits, signed.**
-   `(ENTITY_PTR->life & HP_MASK) < 3` compiled to `AND #$3F; LDY #0;
-   SEC; SBC #3; TYA; SBC #0; BVC; EOR #$80; BPL`, and now compiles to
-   `AND #$3F; CMP #3; BCS`. notes/entities.md has the minimal example.
-2. **A chained assignment reads its source again for a later use.**
+1. **A chained assignment reads its source again for a later use.**
 
    ```c
    #include <stdint.h>
@@ -112,22 +105,15 @@ without a cast.
    }
    ```
 
-   compiles to `LDA C1; STA A2; STA A1; LDA C2; STA B2; STA B1; LDX
-   C2; LDA C1; JMP pos`. The stores go to other objects at fixed
-   addresses, so C1 and C2 are unchanged, and `TAX` and a reload of
-   C1 alone, or `LDX C2` before the second pair of stores, would do.
-   `commit_move` writes FONT_COL, BLINK_COL, FONT_ROW, and BLINK_ROW
-   this way, and it is 6 bytes larger than with locals for the column
-   and row (50 to 56 bytes). The stores also come out in the order
-   BLINK_COL, FONT_COL, BLINK_ROW, FONT_ROW, where the original stores
-   FONT_COL first, and the bytes are the same once the routine
-   returns.
-
-   Partly fixed on 19 Nov 2026. The `LDX` of the row after its stores
-   is `TAX` (docs/optimizations/redundant_load.md), and commit_move is
-   54 bytes. The column is still loaded again, since A holds the row
-   by then.
-3. **A test that repeats one the code has already made is made
+   compiles to `LDA C1; STA A2; STA A1; LDA C2; STA B2; STA B1; TAX;
+   LDA C1; JMP pos`. The stores go to other objects at fixed
+   addresses, so C1 is unchanged, and `LDX C2` before the second pair
+   of stores would leave C1 in A for the call. `commit_move` writes
+   FONT_COL, BLINK_COL, FONT_ROW, and BLINK_ROW this way, and is 54
+   bytes. The stores also come out in the order BLINK_COL, FONT_COL,
+   BLINK_ROW, FONT_ROW, where the original stores FONT_COL first, and
+   the bytes are the same once the routine returns.
+2. **A test that repeats one the code has already made is made
    again.** `move_loop` tests `ENTITY_IS_MOB(e)` and returns, and then
    `!ENTITY_IS_EVENT(e)`, which is `!(e > 0x00FF && !ENTITY_IS_MOB(e))`.
 
@@ -142,23 +128,11 @@ without a cast.
    }
    ```
 
-   compiles the second test to `LDA #$FF; SEC; SBC e; LDA #0; SBC
-   e+1; BCS two; TXA; BPL three`. The bit-15 test is known false
-   there, and `e > 0xFF` is `e+1 != 0`, so `TXA; BNE three` would do.
-   The old C's `(e >> 8) == 0` gave `TXA; BNE`. In `move_loop` the
-   compiler also keeps the bit-15 test as a byte (`AND #$80; STA t`)
-   for the second test. The two tests take 17 bytes more than the old
-   C's, and `type < EVENT_ACTIVATED`, which replaced `(type &
-   EVENT_ACTIVATED) != EVENT_ACTIVATED`, saved 6, so move_loop grew 11
-   bytes (316 to 327).
-
-   Partly fixed on 19 Nov 2026. `e > 0xFF` is a test of the high byte,
-   `TXA; BEQ two` (docs/optimizations/cmp_zero_jump_fold.md), and
-   move_loop is 319 bytes. The bit-15 test is still made again. In
-   the minimal example above it's a `BPL three` after the `BEQ two`,
-   whose `TXA` goes (docs/optimizations/redundant_load.md), and in
-   move_loop it's the byte `AND #$80; STA t` described above.
-4. **The chain costs a dispatcher.** The original's JMPs between
+   compiles the second test to `TXA; BEQ two; BPL three`. The bit-15
+   test is known false there, so `TXA; BNE three` would do. In
+   `move_loop` the compiler also keeps the bit-15 test as a byte (`AND
+   #$80; STA t`) for the second test, and move_loop is 319 bytes.
+3. **The chain costs a dispatcher.** The original's JMPs between
    chain routines cost nothing beyond the JMP. run_chain is 461 bytes,
    a 118-byte table of case addresses and 6 to 13 bytes a case for
    the JSR, the state, and the JMP back to the switch. A table of the
@@ -168,32 +142,30 @@ without a cast.
    that returns a constant state also costs `LDA #n; RTS` where the
    original has `JMP x`, and every call of a handler with `ev` copies
    the pointer into the callee's zero-page parameter. The five cases
-   that call an ordinary routine return from run_chain, which took 41
-   bytes off it.
+   that call an ordinary routine return from run_chain.
 
 No compiler crash or wrong code.
 
 ## Size
 
 The bytes of code in `turn.c -c -O` (`c6502cpp nm -S`), against the
-original's code bytes in `main.lst`. The last column is the C before
-it was rewritten as plain C on 18 Nov 2026.
+original's code bytes in `main.lst`.
 
-| Routine | Original | C | Before |
-|---|---|---|---|
-| TURN_DISPATCH | 20 | 37 | 37 |
-| GAME_TURN_LOOP and MOVE_LOOP | 421 | 145 + 327 | 145 + 316 |
-| COMMIT_MOVE and RESET_TURN_POS | 85 | 56 + 42 | 50 + 42 |
-| END_TURN | 31 | 34 | 34 |
-| SET_STATE_FIGHT | 5 | 5 | 5 |
-| CHECK_AND_RESTRICT | 21 | 22 | 22 |
-| SET_CHAR_STATE | 15 | 13 | 13 |
-| CLEAR_RESTRICTED | 9 | 9 | 9 |
-| SET_RESTRICTED | 9 | 9 | 9 |
-| Total of the original's routines | 616 | 699 | 682 |
-| run_chain | | 461 | 502 |
-| `__zp_init` for TURN_ACTIVE | | 5 | 5 |
-| Total | 616 | 1165 | 1189 |
+| Routine | Original | C |
+|---|---|---|
+| TURN_DISPATCH | 20 | 37 |
+| GAME_TURN_LOOP and MOVE_LOOP | 421 | 145 + 327 |
+| COMMIT_MOVE and RESET_TURN_POS | 85 | 56 + 42 |
+| END_TURN | 31 | 34 |
+| SET_STATE_FIGHT | 5 | 5 |
+| CHECK_AND_RESTRICT | 21 | 22 |
+| SET_CHAR_STATE | 15 | 13 |
+| CLEAR_RESTRICTED | 9 | 9 |
+| SET_RESTRICTED | 9 | 9 |
+| Total of the original's routines | 616 | 699 |
+| run_chain | | 461 |
+| `__zp_init` for TURN_ACTIVE | | 5 |
+| Total | 616 | 1165 |
 
 move_loop loses most of its bytes to the handlers' parameters and to
 `JSR x; LDA #0; RTS` in place of `JMP x`.

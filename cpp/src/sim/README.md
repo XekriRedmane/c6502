@@ -4,19 +4,17 @@ This directory holds the in-process 6502 simulator that the C++ tests,
 the fuzzers' runner, and `c6502cpp game-run` run programs on. It has a
 CPU that executes as py65 1.2.0 does, an assembler that lays an asm
 program down in a 64K image, the runtime the programs boot and call
-helpers in, and the stand-in Apple IIs that the three games run on. It
-was ported from sim/'s Python in step 9 of the port
-([docs/cpp_port.md](../../../docs/cpp_port.md)), and
+helpers in, and the stand-in Apple IIs that the three games run on.
 [cpp/README.md](../../README.md) ("The simulator's CPU", "The
-simulator's harness", and "The games' machines") describes how each
-part was checked against the Python and gives the boot stub's code.
+simulator's harness", and "The games' machines") describes each part
+and gives the boot stub's code.
 
 - `cpu.h` / `cpu.cpp` hold `Cpu`, the 6502, with py65's departures
   from the NMOS 6502, its trap table, and the callbacks on an address
   range. Its expected values and cycle counts were all taken on py65,
   and cpp/tests/test_cpu.cpp runs it on py65's single steps and
-  decimal-mode results frozen in cpp/tests/frozen/cpu/, which can't be
-  written again since the Python tool that wrote them is deleted.
+  decimal-mode results frozen in cpp/tests/frozen/cpu/, which nothing
+  in the repository can write again.
 - `cpu_run.h` / `cpu_run.cpp` hold zlib's CRC-32 (`crc32`) and the
   digest of the CPU's state after an instruction (`digest`), which
   `game-run` and the tests use.

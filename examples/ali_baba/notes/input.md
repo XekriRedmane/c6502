@@ -163,13 +163,10 @@ The C follows the code in each case.
 ## Header and UNITS.md
 
 No change to `ali_baba.h` is needed. MENU_OPTION_PTR ($C2) and
-INPUT_OPTION_COUNT ($5AAA) are declared, and no unit uses them now.
+INPUT_OPTION_COUNT ($5AAA) are declared, and no unit uses them.
 They could be removed, or kept as reservations of $C2-$C3 and $5AAA.
 
 ## Compiler gaps
-
-The comparison of two masked byte fields as ints was fixed on 18 Nov
-2026, and so was a pointer member's read through a zero-page pointer.
 
 Each of these makes correct code that is larger or slower than it
 needs to be. None blocked the translation.
@@ -195,31 +192,7 @@ needs to be. None blocked the translation.
    and without it the count is in zero page and the loop takes 17
    cycles a pass.
 
-2. **A pointer member written through a zero-page pointer copies the
-   pointer to DPTR for the high byte.**
-
-   ```c
-   struct iob { uint8_t pad[8]; uint8_t *buffer; };
-   extern struct iob *P [[c6502::zeropage(0x08)]];
-   extern uint8_t BUF[256];
-   void put(void) { P->buffer = BUF; }
-   void step(void) { P->buffer += 0x100; }
-   ```
-
-   `put` copies P to DPTR and stores the high byte with `STA (DPTR),Y`,
-   8 bytes more than `LDY #8; LDA #<BUF; STA (P),Y; INY; LDA #>BUF;
-   STA (P),Y`. `step` also reads both bytes into locals and writes both
-   back, 31 bytes before the RTS with the copy to DPTR, where `LDY #9;
-   LDA (P),Y; CLC; ADC #1; STA (P),Y` is 9. `setup_data_iob` and `setup_slot_iob` pay the first, and
-   `advance_sector` pays both, 16 bytes more than the previous C, which
-   incremented the high byte through a cast. Fixed on 19 Nov 2026:
-   both bytes go through `(P),Y` (docs/optimizations/pointer_restage.md),
-   and `step` is `CLC; LDY #9; LDA (P),Y; ADC #1; STA (P),Y`
-   (docs/optimizations/pointer_self_store.md). advance_sector is 35
-   bytes, 17 fewer, and setup_data_iob and setup_slot_iob are 3 fewer
-   each, with no copy into DPTR to share.
-
-3. **Indexing an array of 9-byte structs by a byte minus 1 multiplies
+2. **Indexing an array of 9-byte structs by a byte minus 1 multiplies
    in 16 bits.**
 
    ```c
@@ -228,16 +201,14 @@ needs to be. None blocked the translation.
    }
    ```
 
-   extends `n - 1` to 16 bits and multiplies by 9 with 16-bit shifts and
-   adds, 69 bytes in all. The 16 bits are needed for an `n` above 29,
-   which no menu has. The previous C computed the offset as a
-   `uint8_t`, which is `ASL; ASL; ASL; ADC`, 38 bytes in all. Since 19
-   Nov 2026 `(n - 1) * 9` is computed as `n * 9 - 9`, whose product is
-   of the byte `n` (docs/optimizations/distribute_constant.md), and
-   `option` is 57 bytes. The offset still takes 16 bits, since `n - 1`
-   is -1 for an `n` of 0, which C defines as `options[-1]`.
+   computes `(n - 1) * 9` as `n * 9 - 9`, whose product is of the byte
+   `n` (docs/optimizations/distribute_constant.md), and `option` is 57
+   bytes. The offset takes 16 bits, since `n - 1` is -1 for an `n` of
+   0, which C defines as `options[-1]`, and the 16 bits are needed for
+   an `n` above 29, which no menu has. An offset computed as a
+   `uint8_t`, which is `ASL; ASL; ASL; ADC`, makes `option` 38 bytes.
 
-4. **A copy from a pointer one past a length byte computes the source
+3. **A copy from a pointer one past a length byte computes the source
    address in 16 bits on each pass.**
 
    ```c
@@ -254,41 +225,14 @@ needs to be. None blocked the translation.
    The compiler folds `chars + i` into `(text + i)[1]` and adds `i` to
    `text` in 16 bits on each pass, 24 bytes of loop body, where `TXA;
    TAY; INY; LDA (text),Y; DEY; STA (at),Y; INX` is 11. `i` is at most
-   254, so `i + 1` fits in Y. `copy_record_data` pays it, 72 bytes
-   where the previous C, which copied backward with one index, was 42.
+   254, so `i + 1` fits in Y. `copy_record_data` pays it, and is 72
+   bytes.
 
-5. **`!` of a `bool` and a ternary of constants go through branches.**
-
-   ```c
-   static bool flag;
-   extern uint8_t A [[c6502::address(0x5A00)]];
-   extern uint8_t B [[c6502::address(0x5A01)]];
-   void f(void) {
-       A = !flag;
-       B = (flag ? 3 : 2) + 1;
-   }
-   ```
-
-   compiles `!flag` to `LDA flag; BEQ t; LDA #0; BEQ e; t: LDA #1`,
-   where `LDA flag; EOR #1` gives the same 0 or 1, and the ternary to a
-   branch to `LDA #3` or `LDA #2` followed by `CLC; ADC #1`, where the
-   arms could be 4 and 3. `configure_input` pays both, 17 bytes more
-   than the previous C, which wrote `under_level ^ 1` and
-   `under_level + 3`.
-
-   Fixed on 19 Nov 2026. `!` of a `bool` is `EOR #1`
-   (docs/optimizations/lnot_jump_fold.md), and the `+ 1` moves into
-   the ternary's arms (docs/optimizations/phi_constant_fold.md), so
-   `configure_input` is 55 bytes, where it was 70.
-
-A byte divided by a constant called the 16-bit signed division helper
-`sdivmod16`, once for `/` and again for `%`, until 18 Nov 2026, so
-set_cursor_pos subtracted 40 as the original does. c6502 now divides a
-byte by a constant with an inline loop of subtractions, which a `/` and
-a `%` of the same operands share. set_cursor_pos divides by 40 for a
-position below 80, and puts any other position on row 23 at column
-pos - 80, as the original's two subtractions do. It is 35 bytes, as
-the subtracting version was.
+set_cursor_pos divides by 40 for a position below 80, and puts any
+other position on row 23 at column pos - 80, as the original's two
+subtractions do. c6502 divides a byte by a constant with an inline
+loop of subtractions, which a `/` and a `%` of the same operands
+share, and set_cursor_pos is 35 bytes.
 
 ## Size
 
@@ -306,100 +250,101 @@ instruction bytes for the same routines, counted from `main.lst`
 The code without `__zp_init` is 221 bytes, 14%, larger than the
 original's. The largest differences are the menu driver (`option`,
 `draw_option`, and `input_loop`, which pass option pointers in
-zero-page parameters where the original keeps one in $C2, and gap 3),
-`copy_record_data` (gap 4), the IOB setup (gap 2), and
-`check_joystick`, whose zone tests compile to separate loads and
-compares where the original keeps the zone in A.
+zero-page parameters where the original keeps one in $C2, and gap 2),
+`copy_record_data` (gap 3), and `check_joystick`, whose zone tests
+compile to separate loads and compares where the original keeps the
+zone in A.
 
-Each function's code bytes in the `-c -O` object, from `c6502cpp nm -S`,
-before and after the rewrite of 18 Nov 2026 as plain C. The two
-`@run` routines hold code that the compiler moved out of several
-functions, the IOB's sector and track stores and the copy of
-RWTS_IOB_PTR to DPTR.
+The table below gives each function's code bytes in the `-c -O`
+object, from `c6502cpp nm -S`. The two `@run` routines hold code that
+the compiler moved out of several functions, the IOB's sector and
+track stores and the copy of RWTS_IOB_PTR to DPTR.
 
-| C | Before | After |
-|---|---:|---:|
-| `option` | 38 | 69 |
-| `set_cursor_pos` | 35 | 35 |
-| `draw_option` | 32 | 32 |
-| `call_input_init` | 40 | 40 |
-| `clear_input_buffer` | 15 | 13 |
-| `copy_record_data` | 42 | 72 |
-| `draw_input_options` | 32 | 32 |
-| `render_input_buffer` | 29 | 29 |
-| `setup_input` | 24 | 24 |
-| `validate_input` | 60 | 60 |
-| `input_loop` | 85 | 85 |
-| `store_selection_to_record` | 8 | 8 |
-| `read_paddle` | 20 | 21 |
-| `joy_to_zone` | 27 | 27 |
-| `check_joystick` | 86 | 86 |
-| `check_input` | 56 | 47 |
-| `read_keyboard` | 50 | 48 |
-| `check_combat_eligibility` | 78 | 82 |
-| `configure_input` | 53 | 70 |
-| `get_input_table_ptr` | 5 | 5 |
-| `teardown_input` | 6 | 6 |
-| `menu_see_your_lot` | 6 | 6 |
-| `menu_check_attack` | 15 | 15 |
-| `menu_other_options` | 7 | 7 |
-| `retire_character` | 13 | 13 |
-| `menu_game_settings` | 8 | 8 |
-| `menu_game_settings_enter` | 7 | 7 |
-| `menu_settings_init` | 12 | 13 |
-| `settings_speed_up` | 21 | 16 |
-| `settings_speed_down` | 14 | 16 |
-| `settings_danger_up` | 9 | 9 |
-| `settings_danger_down` | 9 | 9 |
-| `menu_attack_target` | 7 | 7 |
-| `menu_drop_gold` | 7 | 7 |
-| `menu_drop_inc` | 6 | 6 |
-| `menu_drop_dec` | 6 | 6 |
-| `format_slot_number` | 39 | 36 |
-| `slot_update` | 6 | 6 |
-| `slot_inc` | 13 | 11 |
-| `slot_dec` | 9 | 11 |
-| `init_world` | 7 | 7 |
-| `slot_inc_enter` | 6 | 6 |
-| `slot_dec_enter` | 6 | 6 |
-| `enter_save_game_slot` | 7 | 7 |
-| `slot_dec_reenter` | 6 | 6 |
-| `slot_inc_reenter` | 6 | 6 |
-| `enter_char_select` | 7 | 7 |
-| `char_select_init` | 19 | 19 |
-| `char_select_next` | 9 | 9 |
-| `char_select_prev` | 9 | 9 |
-| `char_select_patch` | 14 | 14 |
-| `char_select_here` | 10 | 10 |
-| `char_select_home` | 20 | 20 |
-| `start_game_input` | 7 | 7 |
-| `setup_data_iob` | 29 | 24 |
-| `verify_game_disk` | 53 | 47 |
-| `wait_keypress` | 16 | 16 |
-| `prompt_insert_disk` | 11 | 11 |
-| `ensure_game_disk` | 12 | 12 |
-| `format_disk_track` | 5 | 5 |
-| `write_disk_signature` | 33 | 31 |
-| `verify_disk_signature` | 40 | 40 |
-| `setup_slot_iob` | 58 | 57 |
-| `advance_sector` | 36 | 52 |
-| `transfer_game_data` | 34 | 34 |
-| `write_game_data` | 5 | 5 |
-| `read_game_data` | 19 | 19 |
-| `continue_game` | 57 | 57 |
-| `save_game` | 36 | 36 |
-| `enter_scenario_disk` | 7 | 7 |
-| `scenario_done` | 9 | 9 |
-| `cancel_scenario` | 6 | 6 |
-| `display_insert_msg` | 8 | 8 |
-| `format_scenario_disk` | 43 | 43 |
-| `use_scenario_disk` | 22 | 22 |
-| `setup_data_iob@run0` | - | 9 |
-| `verify_game_disk@run1` | - | 10 |
-| `__zp_init` | 15 | 15 |
-| Total | 1722 | 1808 |
 
-UNITS.md and PLAN.md give the unit 1414 code bytes. The first table's count is
+| C | Bytes |
+|---|---:|
+| `option` | 69 |
+| `set_cursor_pos` | 35 |
+| `draw_option` | 32 |
+| `call_input_init` | 40 |
+| `clear_input_buffer` | 13 |
+| `copy_record_data` | 72 |
+| `draw_input_options` | 32 |
+| `render_input_buffer` | 29 |
+| `setup_input` | 24 |
+| `validate_input` | 60 |
+| `input_loop` | 85 |
+| `store_selection_to_record` | 8 |
+| `read_paddle` | 21 |
+| `joy_to_zone` | 27 |
+| `check_joystick` | 86 |
+| `check_input` | 47 |
+| `read_keyboard` | 48 |
+| `check_combat_eligibility` | 82 |
+| `configure_input` | 70 |
+| `get_input_table_ptr` | 5 |
+| `teardown_input` | 6 |
+| `menu_see_your_lot` | 6 |
+| `menu_check_attack` | 15 |
+| `menu_other_options` | 7 |
+| `retire_character` | 13 |
+| `menu_game_settings` | 8 |
+| `menu_game_settings_enter` | 7 |
+| `menu_settings_init` | 13 |
+| `settings_speed_up` | 16 |
+| `settings_speed_down` | 16 |
+| `settings_danger_up` | 9 |
+| `settings_danger_down` | 9 |
+| `menu_attack_target` | 7 |
+| `menu_drop_gold` | 7 |
+| `menu_drop_inc` | 6 |
+| `menu_drop_dec` | 6 |
+| `format_slot_number` | 36 |
+| `slot_update` | 6 |
+| `slot_inc` | 11 |
+| `slot_dec` | 11 |
+| `init_world` | 7 |
+| `slot_inc_enter` | 6 |
+| `slot_dec_enter` | 6 |
+| `enter_save_game_slot` | 7 |
+| `slot_dec_reenter` | 6 |
+| `slot_inc_reenter` | 6 |
+| `enter_char_select` | 7 |
+| `char_select_init` | 19 |
+| `char_select_next` | 9 |
+| `char_select_prev` | 9 |
+| `char_select_patch` | 14 |
+| `char_select_here` | 10 |
+| `char_select_home` | 20 |
+| `start_game_input` | 7 |
+| `setup_data_iob` | 24 |
+| `verify_game_disk` | 47 |
+| `wait_keypress` | 16 |
+| `prompt_insert_disk` | 11 |
+| `ensure_game_disk` | 12 |
+| `format_disk_track` | 5 |
+| `write_disk_signature` | 31 |
+| `verify_disk_signature` | 40 |
+| `setup_slot_iob` | 57 |
+| `advance_sector` | 52 |
+| `transfer_game_data` | 34 |
+| `write_game_data` | 5 |
+| `read_game_data` | 19 |
+| `continue_game` | 57 |
+| `save_game` | 36 |
+| `enter_scenario_disk` | 7 |
+| `scenario_done` | 9 |
+| `cancel_scenario` | 6 |
+| `display_insert_msg` | 8 |
+| `format_scenario_disk` | 43 |
+| `use_scenario_disk` | 22 |
+| `setup_data_iob@run0` | 9 |
+| `verify_game_disk@run1` | 10 |
+| `__zp_init` | 15 |
+| Total | 1808 |
+
+UNITS.md gives the unit 1414 code bytes. The first table's count is
+
 every instruction in the routines UNITS.md lists for input, which also
 includes the instructions inside the table chunks (ENTER_ATTACK_MENU,
 MENU_ATTACK_TARGET, and the others).

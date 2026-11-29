@@ -42,8 +42,7 @@ unsigned int shl16(unsigned int x, uint8_t n) { return x << n; }
 
 [Narrowing arithmetic on values from 0 to 255](narrow_byte_range.md)
 makes `sample >> shift` a byte shift, `Binary(>>, @5.sample, @6.shift,
-%22.1.nb0)`, which had been a 16-bit signed shift of the promoted
-byte.
+%22.1.nb0)`, in place of a 16-bit signed shift of the promoted byte.
 
 ### Before
 

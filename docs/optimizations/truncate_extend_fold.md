@@ -129,8 +129,8 @@ extension of a high byte known to be 0 before it:
 ```
 
 With one `ZeroExtend` the compare narrows to a byte, and the loop is
-`INX; CPX #$28; BCC`. Lode Runner's `editor.c` had cast each `sizeof`
-to `uint8_t` to get that.
+`INX; CPX #$28; BCC`. Without the fold, Lode Runner's `editor.c`
+would have to cast each `sizeof` to `uint8_t` to get that.
 
 ## What it leaves alone
 

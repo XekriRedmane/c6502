@@ -135,12 +135,12 @@ void sound_delay1(uint8_t count) {
 }
 ```
 
-has its outer counter in X, and the inner one had stayed in memory,
-`LDA #$B4; STA y; DEC y; BNE`, because the walk back from `DEC y`
-had gone round the outer loop, and the code before the outer loop,
-which falls into it, then counted as an entry into the counter's
-loop that skipped the store. It's now `LDY
-#$B4; DEY; BNE`, as in the original.
+has its outer counter in X and its inner one in Y, `LDY #$B4; DEY;
+BNE`, as in the original. If the walk back from `DEC y` went round
+the outer loop, the code before the outer loop, which falls into it,
+would count as an entry into the counter's loop that skipped the
+store, and the inner counter would stay in memory as `LDA #$B4; STA
+y; DEC y; BNE`.
 
 An init stored from the register itself, as in `LDY #$11; STY i`,
 keeps the counter in that register and drops the store, when the
@@ -148,10 +148,11 @@ register's value isn't read after the store. An init stored from the
 other index register is left alone for that register. The 6502 has
 no `TXY` or `TYX`, and `asm_emit` writes `Mov(Reg(Y), Reg(X))` as
 `TYA; TAX`, which changes A. In Zork's `divu16`
-(examples/zork/numbers.c), `STY i` had become that move
-when the pass ran again after [loop test at the bottom](rotate_loop_test.md),
-and the first `LDA` of the loop then went as a redundant load,
-which left the interpreter looping forever.
+(examples/zork/numbers.c), the pass meets an init `STY i` for X when
+it runs again after [loop test at the bottom](rotate_loop_test.md).
+If it turned `STY i` into that move, the first `LDA` of the loop
+would go as a redundant load and leave the interpreter looping
+forever.
 
 The pass runs twice: after [loop counter in X](loop_counter_to_x.md),
 and after [loop test at the bottom](rotate_loop_test.md), which

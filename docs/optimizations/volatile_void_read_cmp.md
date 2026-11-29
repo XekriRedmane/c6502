@@ -63,10 +63,11 @@ void click(void) { (void)*speaker; }
   alone. A carry chain or a carry-flag return can read the C from
   before the load.
 
-An earlier version accepted any following instruction that wrote A
-and the flags, including `AND`, `ORA`, `ADC`, and `CMP`, which also
-read A. That turned `while (!(*p & 0x80)) ;` into a loop that tested
-the stale A instead of the byte it had read.
+An instruction that writes A and the flags but also reads A, such as
+`AND`, `ORA`, `ADC`, or `CMP`, is a reader of the loaded value. If the
+pass took one of them as ending the value, `while (!(*p & 0x80)) ;`
+would become a loop that tested the stale A instead of the byte it
+had read.
 
 ## What it leaves alone
 

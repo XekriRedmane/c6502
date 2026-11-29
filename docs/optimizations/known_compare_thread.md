@@ -29,7 +29,7 @@ the second one is followed by a `Jump` and the first block ends in a
 `Jump` to where the second falls through. The asm `branch_invert` then
 makes the conditional jump and the `Jump` one branch.
 
-The module docstring gives the conditions. Only `==` and `!=` with an
+Only `==` and `!=` with an
 integer constant give facts or are decided, and a volatile Var is never
 followed.
 
@@ -41,9 +41,9 @@ bytes.
 ## Why on the TAC
 
 The asm `branch_value_thread` follows what A holds and what the
-branches it passed decided about bytes of memory, and it had already
-sent the first `BEQ` past the inner test in `handle_timers`, where A
-held a zero-page byte. It doesn't treat the fall-through of a branch
+branches it passed decided about bytes of memory, and it sends the
+first `BEQ` past the inner test in `handle_timers`, where A holds a
+zero-page byte. It doesn't treat the fall-through of a branch
 as an edge it can send elsewhere, and it loses track of A when A comes
 from an indexed load such as `LDA T,X`, which leaves both tests in
 place in the example below. In the TAC, both ways into the `if` are

@@ -68,7 +68,7 @@ partial = (partial << 1) | out;
    ROL   __local_divu16__partial_1
 ```
 
-The `fits` byte now lives in A, set on each side of the `if`, since
+The `fits` byte lives in A, set on each side of the `if`, since
 nothing else reads it. The quotient's high byte is in Y, and the
 loop's counter is in X.
 

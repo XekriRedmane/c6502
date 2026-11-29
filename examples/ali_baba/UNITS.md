@@ -66,9 +66,7 @@ runs next.
 - The event handlers that MOVE_LOOP reaches with EVENT_PTR in `$BE`
   take it as a parameter `struct event *ev`: handle_encounter,
   handle_event_slot, pickup_treasure, trigger_scene_event, and
-  display_shop. DECISIONS.md wrote the parameter as `uint8_t *ev`,
-  and the header gives it the event entry's type, which is the same
-  address.
+  display_shop.
 - Several routines reach memory through a null or small pointer, and
   the C does the same through the same pointer. `$00-$05` and
   `$0A-$0F` are reserved for that (header, "Zero page").
@@ -257,7 +255,7 @@ Notes:
   and ends with `JMP DISPLAY_MESSAGE`.
 - INIT_MOB_COUNT adds byte 8 of records 1 on into TOTAL_MOB_COUNT
   until byte 1 is `$FF`, and the carry out of each add goes into the
-  pointer's advance, as DECISIONS.md notes. It leaves CHAR_PTR changed.
+  pointer's advance. It leaves CHAR_PTR changed.
 
 ## turn.c
 
@@ -298,7 +296,7 @@ Notes:
   `CHAIN_RETIRE_CHARACTER` (retire_character).
 - GAME_TURN_LOOP falls into MOVE_LOOP on every path, so it ends
   `return CHAIN_MOVE_LOOP;` or `return move_loop();`.
-- MOVE_LOOP's exits, from report_turn's table, are below. An AI's
+- MOVE_LOOP's exits are below. An AI's
   commands 6, 7, 8, and 10 and up first run CHECK_AND_RESTRICT, with A
   kept across it by PHA/PLA.
 
@@ -461,9 +459,9 @@ Notes:
 
 - `input_loop(m)` sets MENU_DESC_PTR, draws the menu, loops on
   READ_KEYBOARD, and returns the chosen option's `exit` without
-  running it. DECISIONS.md declares it with `const struct menu *`. The
-  header drops the `const`, because STORE_SELECTION_TO_RECORD writes
-  the descriptor through MENU_DESC_PTR.
+  running it. Its parameter isn't `const`, because
+  STORE_SELECTION_TO_RECORD writes the descriptor through
+  MENU_DESC_PTR.
 - An invalid move plays `tune_player(TUNE_MENU_SELECTION, 0)` (X =
   `$12`).
 - READ_KEYBOARD returns DIR_NONE for fire and DIR_UP..DIR_RIGHT, with
@@ -510,9 +508,6 @@ Notes:
   with nothing to stop a cycle of them, as in the original.
 
 ## combat.c
-
-combat has no full report. DECISIONS.md gives its prototypes and its
-statics, and the translator reads main.asm for the rest.
 
 | Label | Address | Size | Scope | C name |
 |---|---|---|---|---|
@@ -572,8 +567,8 @@ WAIT_LOOP_COUNT, PRNG_OUTPUT; `SCENE_COMBAT_FLAG`, `ATTACK_VERB_STRINGS`,
 
 Notes:
 
-- The chain exits, from report_turn's table: ATTACK_RIGHT/LEFT/UP
-  `BPL FIND_ATTACK_TARGET`, otherwise each falls into the next entry.
+- In the chain exits, ATTACK_RIGHT/LEFT/UP take `BPL
+  FIND_ATTACK_TARGET`, and otherwise each falls into the next entry.
   RIGHT's fall into LEFT undoes its INC, but LEFT's fall into UP
   leaves the column at `$FF` and steps the row, and UP's fall into
   DOWN undoes UP's DEC. Translate the fall-throughs literally.
@@ -666,8 +661,7 @@ Notes:
   pass `ENTITY_PTR->pos` as `from`, except EVALUATE_DIRECTION, which
   passes the test position, and combat's GET_ENTITY_THREAT, which
   passes what it read from `E[3]`.
-- NPC_MOVE_AI's steps are in report_ai. Their order fixes the order of
-  the PRNG calls. The ROLs that multiply the scores by 4 shift in a
+- The order of NPC_MOVE_AI's steps fixes the order of the PRNG calls. The ROLs that multiply the scores by 4 shift in a
   carry that is always clear. A tie keeps the higher index.
 - Several comments in the source disagree with the code, and the code
   governs: the shop tier is LOCATION_STYLE bits 6-5, the shop bonus is
@@ -751,9 +745,8 @@ DROP_DISPLAY_BUF).
 Notes:
 
 - CHECK_CAN_LEAVE prints ENTITY_PTR's name through PRINT_MOB_NAME.
-  report_events says MOB_PTR, which main.asm doesn't bear out.
-- TRIGGER_SCENE_EVENT and PICKUP_TREASURE are ordinary functions. Their
-  sketches in report_events are exact. TRIGGER_SCENE_EVENT saves
+- TRIGGER_SCENE_EVENT and PICKUP_TREASURE are ordinary functions.
+  TRIGGER_SCENE_EVENT saves
   EVENT_PTR in `$5A5B` across COMMIT_MOVE. With `ev` a parameter the
   save is unneeded, and the C may keep the store to `SAVED_EVENT_PTR`
   or drop it.
@@ -837,8 +830,7 @@ Notes:
   it jumps to map's CHECK_AT_BOUNDARY, `return check_at_boundary(pos);`.
   A mob comes back as `MOB_REF(m)`, an event entry as its address.
 - GET_ENTITY_FONTCHAR maps an event's type class `$00` to glyph `$1B`
-  and `$80` to BLINK_ALT_CHAR. The comments have these swapped. Its
-  full table is in report_entities.
+  and `$80` to BLINK_ALT_CHAR. The comments have these swapped.
 - REORDER_CHAR walks from the location record as a head node, since
   the link is at offset 2 in both kinds of record. Keep the walks that
   run away when the mob isn't in the list, as the original does. With
@@ -872,8 +864,6 @@ Notes:
 - SETUP_CHAR_SPRITE's TAX has no effect.
 
 ## map.c
-
-map has no full report. DECISIONS.md gives its prototypes and statics.
 
 | Label | Address | Size | Scope | C name |
 |---|---|---|---|---|
@@ -971,8 +961,6 @@ Notes:
   scene's sector into SCENE_TEXT_DATA.
 
 ## display.c
-
-display has no full report.
 
 | Label | Address | Size | Scope | C name |
 |---|---|---|---|---|
@@ -1077,13 +1065,12 @@ Notes:
   (`$6DD8-$6DF9`), which nothing writes, so it always passes. In C it
   does nothing. VERIFY_INTEGRITY checksums the kept `$B300-$B442` and
   compares with `$AE $7A`, and on a mismatch calls map's
-  `integrity_fail()`. COMPUTE_CHECKSUM's algorithm is in
-  report_util. Put these three and INTEGRITY_DATA in sections
+  `integrity_fail()`. Put these three and INTEGRITY_DATA in sections
   `.text.integrity` and `.rodata.integrity` with
   `[[c6502::section(...)]]`.
 - RANDOM_IN_RANGE returns 0..limit inclusive. Its range tests are
   signed (`CMP #n; BPL`), and the sample is accepted on `d == 0 ||
-  (d & 0x80)`. Report_util gives the masks and shifts. A limit of 0
+  (d & 0x80)`. A limit of 0
   returns 0 without stepping the PRNG.
 - STEP_PRNG computes `69 * state + $53` in a byte, and step_prng
   writes it so. c6502 compiles `* 69` to shifts and adds.
@@ -1119,8 +1106,6 @@ Notes:
   at 31 and 63, which the code doesn't apply.
 
 ## text.c
-
-text has no full report.
 
 | Label | Address | Size | Scope | C name |
 |---|---|---|---|---|
@@ -1217,8 +1202,6 @@ Notes:
      for values that turn the byte into another opcode.
   4. `TUNE_PC = TUNE_TABLE[tune]`, `TUNE_LOOP_CTR = 0`,
      `TUNE_PRNG_MASK = 1`.
-
-  The bytecode is in report_sound section 2.
 - A note runs in this order.
   1. SOUND_DURATION = op, then `step_prng()`.
   2. freq = `(PRNG_OUTPUT & TUNE_PRNG_MASK) ^ op`, then `TUNE_PC++`
@@ -1281,7 +1264,7 @@ Tables and variables hrcg defines:
 
 | Label | Address | Size | Contents | Users |
 |---|---|---|---|---|
-| the parameter block | $9305-$9319 | 21 | report_hrcg section 3; HRCG_RESET sets all but `$9305` and `$9306`, which are 0 in the image | hrcg only |
+| the parameter block | $9305-$9319 | 21 | HRCG_RESET sets all but `$9305` and `$9306`, which are 0 in the image | hrcg only |
 | HRCG_DISPATCH_TBL | $93EE | 54 | becomes a switch | |
 | HRCG_ROW_TABLE | $9785 | 12 | 00 00 00 00 50 50 50 50 A0 A0 A0 A0, or the equivalent arithmetic | CALC_HIRES_ROW |
 | STD_FONT_DATA | $97A5 | 768 | from main.bin; `static const` | the standard font, selector '0' |
@@ -1444,38 +1427,6 @@ and the units follow the workaround given for each.
    count while bit 7 of `PADDL[n]` is set) with the same soft-switch
    accesses.
 
-6. **The runtime helpers weren't in the repository, and a byte's
-   multiplication, division, and shift by a variable count called
-   them**, so a program that used one of those operations didn't link
-   without `--defsym`. Each line below compiled to the call in its
-   comment. Both were fixed on 18 Nov 2026.
-
-   ```c
-   a = (uint8_t)(b * 69 + 0x53);    /* JSR mul8 */
-   a = b / 20;  a = b % 20;         /* JSR sdivmod16 */
-   a = b << n;  a = b >> n;         /* JSR asl16, JSR asr16 */
-   ```
-
-   The link failed with `undefined symbol 'mul8' (a runtime helper;
-   the runtime library isn't in the repository yet, so give its
-   address with --defsym)`. The linker now adds the helpers a program
-   calls from the runtime library (cpp/src/passes/runtime_library.h), and
-   with `ali_baba.ld` they go in `spare` with the other code the
-   script doesn't name. c6502 also compiles each line above inline
-   now: a multiplication by a constant as shifts and adds, a byte
-   times a byte as an 8-by-8 loop, a byte's division and remainder by
-   a constant as one loop of subtractions, and a shift of 1 or 2 bytes
-   by a variable count as a loop. The units write these operations
-   with the operators, and the only helper the program calls is
-   `udivmod16`, 49 bytes, for num_to_decimal's 16-bit divisions.
-
-7. **An ordering comparison with a `constexpr uint8_t` wasn't
-   narrowed to a byte compare.** The read of the constant was folded
-   only after the comparison had become a jump, where the narrowing
-   of a jump's operands took only SSA-renamed extend sources, which a
-   global such as ANIM_INDEX isn't. It was fixed on 18 Nov 2026, and
-   `ANIM_INDEX >= MAX_GAME_SPEED` compiles to `CMP #5; BCC`.
-
 ## For the harness
 
 - The C program starts from main.bin as it is, with the C build's
@@ -1521,40 +1472,32 @@ and the units follow the workaround given for each.
   run of the original leaves it zero, since a pointer built some
   other way would escape that search.
 
-## Decisions where the reports disagreed
+## Decisions about the interfaces
 
-- The five event handlers take `struct event *ev` (DECISIONS.md:
-  `uint8_t *ev`; the same address).
-- `input_loop` takes `struct menu *` without `const` (DECISIONS.md:
-  `const struct menu *`), because the menu is written through
-  MENU_DESC_PTR.
+- The five event handlers take `struct event *ev`.
+- `input_loop` takes `struct menu *` without `const`, because the menu
+  is written through MENU_DESC_PTR.
 - `find_nearest_event` takes no parameter and measures from
-  ENTITY_PTR->pos, per DECISIONS.md, which keeps ENTER_LOCATION's
-  pointer at CANDIDATE_POS. report_ai proposed a parameter.
-  `manhattan_distance` takes `(pos, from)` as report_ai proposed,
-  because DECISIONS.md gives no signature for it and EVALUATE_DIRECTION
-  measures from a position other than `E[3]`.
+  ENTITY_PTR->pos, which keeps ENTER_LOCATION's pointer at
+  CANDIDATE_POS. `manhattan_distance` takes `(pos, from)`, because
+  EVALUATE_DIRECTION measures from a position other than `E[3]`.
 - `clamp_char_field` takes no parameter and works on MOB_PTR, the
-  original's interface, where report_util proposed a parameter. Both
-  callers pass MOB_PTR.
-- `configure_input` returns the MOVE option's enable byte (report_input),
-  so turn doesn't read the static options.
+  original's interface. Both callers pass MOB_PTR.
+- `configure_input` returns the MOVE option's enable byte, so turn
+  doesn't read the static options.
 - `anim_tick_and_wait` and `anim_check_frame` return ANIM_FRAME_CTR,
-  which DISPLAY_CHAR_STATS writes to KBDSTRB (report_util).
-- report_events says CHECK_CAN_LEAVE prints MOB_PTR's name. main.asm's
-  PRINT_MOB_NAME reads ENTITY_PTR, and the header follows the code.
-- `$5A5B` stays declared (`SAVED_EVENT_PTR`), as DECISIONS.md lists it
-  among the kept variables, though report_events treats it as scratch.
-  `$5A60` is a local, as DECISIONS.md says. `INPUT_OPTION_COUNT`
-  (`$5AAA`) stays declared, as DECISIONS.md keeps it, though
-  report_input calls it a loop counter that could be a local.
+  which DISPLAY_CHAR_STATS writes to KBDSTRB.
+- CHECK_CAN_LEAVE prints ENTITY_PTR's name, since main.asm's
+  PRINT_MOB_NAME reads ENTITY_PTR.
+- `$5A5B` stays declared (`SAVED_EVENT_PTR`) as a kept variable,
+  though TRIGGER_SCENE_EVENT uses it only as scratch. `$5A60` is a
+  local. `INPUT_OPTION_COUNT` (`$5AAA`) stays declared, though it's
+  only a loop counter that could be a local.
 - The header keeps the menu tables `extern`, so that any unit can name
-  one, though DECISIONS.md lists only six that other units name.
+  one, though other units name only six of them.
 - MENU_DESC_PTR and MENU_OPTION_PTR are zero-page globals at `$C0` and
-  `$C2` (DECISIONS.md), where report_input proposed statics.
-- sound's border flag is init's `BORDER_ANIM_ON` (DECISIONS.md), where
-  report_sound proposed `TUNE_BORDER_ANIM` in sound.c.
+  `$C2`.
+- sound's border flag is init's `BORDER_ANIM_ON`.
 - util and map put the routines from `$A441-$A56E` in sections of their
   own (`.text.integrity`, `.rodata.integrity`, `.text.scene_disk`), so
-  that the linker script can use that small region. That is an
-  addition to DECISIONS.md.
+  that the linker script can use that small region.

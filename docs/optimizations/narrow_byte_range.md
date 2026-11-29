@@ -53,7 +53,7 @@ Ret(%1.1.nb0)
 The pass writes `Binary(/, @0.pos, 20uc, %1.1.nb0)` and
 `ZeroExtend(%1.1.nb0, %1.1)`, and [the fold of a truncate of an
 extend](truncate_extend_fold.md) and dead-store elimination leave the
-byte divide. The assembly had been
+byte divide. Without the pass, the assembly is
 
 ```
 row_of:
@@ -74,7 +74,8 @@ row_of@run0@run2:
 ```
 
 with the two outlined runs shared with other functions of the unit,
-and is now [a byte divided by a constant](byte_divide.md).
+and with it the function is [a byte divided by a
+constant](byte_divide.md).
 
 ```
 row_of:
@@ -122,9 +123,10 @@ lowers the multiply as [a product of two bytes](byte_product.md).
   the value shifted left by `k` is at most 255. The bits the byte
   shift drops are then zeros, and the high bytes of the result are 0.
   Strength reduction makes `0x28 * (row / 8)` on a byte `row` into
-  `((row / 8) << 3) + ((row / 8) << 5)`, and the first shift, of a
-  value at most 31, had computed its high byte with five `LSR`s. Ali
-  Baba's `hrcg_row_address` went from 90 bytes to 73.
+  `((row / 8) << 3) + ((row / 8) << 5)`. Without the narrowing, the
+  first shift, of a value at most 31, would compute its high byte
+  with five `LSR`s. The narrowing takes Ali Baba's `hrcg_row_address`
+  from 90 bytes to 73.
 - For `>>`, a constant count of 8 or more gives 0 at either width, and
   the shift becomes a copy of 0. A variable count is read as the byte
   a `ZeroExtend` widened, since the lowering reads only the count's

@@ -102,7 +102,7 @@ A branch or jump to a label in front of a tail goes to the kept copy
 instead, when that's another copy and a branch is still in reach. The
 label then has one reference fewer, and once it has none, [dead label
 drop](dead_label_drop.md) removes it. If a branch skipped over that
-tail, the branch and tail now match the rule above. [Byte-by-byte
+tail, the branch and tail then match the rule above. [Byte-by-byte
 three-way compare](three_way_compare.md) leaves both shapes for the
 `return 0` of each 2-byte compare in Zork's `match_dictionary_word`
 (examples/zork/input.c):

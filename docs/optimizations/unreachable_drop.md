@@ -74,8 +74,8 @@ stretch go too. The pass then recomputes the referenced labels and
 sweeps again, until a sweep deletes nothing. A chain in which each
 dead block holds the only jump to the next label therefore goes in one
 call. Without the inner loop the fixed point would spend a round per
-label, and a chain longer than its 16-round cap failed the compile
-(the `fuzz.stmts` seeds 4411, 4593, and 4793, without `-O`).
+label, and a chain longer than its 16-round cap would fail the
+compile.
 
 ## What it leaves alone
 

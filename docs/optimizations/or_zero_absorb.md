@@ -78,7 +78,7 @@ to right without overlap.
   drops that `ORA #0` in the peephole loop. Dropping it here is
   unsafe, because at the asm SSA level an `ORA #0` can be the
   instruction that sets N and Z from A for a branch after a join. The
-  module docstring gives the code for `!` as the case.
+  code for `!` is such a case.
 - An `LDA #0` and `ORA` with any instruction or label between them.
 - Any other constant in the `LDA`, since `ORA` with a nonzero value
   changes the result.

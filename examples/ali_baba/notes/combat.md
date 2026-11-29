@@ -131,29 +131,9 @@ it is.
 ## Compiler gaps
 
 None of these is a miscompile. Each makes the code larger than it has
-to be, and combat.c works around none of them. The comparisons of
-masked bytes, the signed byte's `> 0`, and the computed copy of a
-pointer after a constant store, which combat.c worked around until 18
-Nov 2026, compile to byte tests and `LDY #k; LDA (P),Y` now, so the C
-compares masked bytes in place, writes `COMBAT_STRENGTH > MOB_DEFENSE`,
-and stores `nullptr` in pick_random_member.
+to be, and combat.c works around none of them.
 
-1. A 16-bit member read or written through a pointer parameter takes
-   the second byte through a copy of the pointer in DPTR, where `INY`
-   and the same pointer would do.
-
-   ```c
-   struct rec { uint8_t pad[13]; uint16_t gold; };
-   uint16_t get(struct rec *r) { return r->gold; }
-   ```
-
-   compiles to `STA r; STX r+1; STA DPTR; STX DPTR+1; LDY #$0D; LDA
-   (r),Y; STA r; INY; LDA (DPTR),Y`. modify_char_stats and apply_damage
-   pay for it. Fixed on 19 Nov 2026: both bytes go through `(r),Y`
-   (docs/optimizations/pointer_restage.md), and modify_char_stats is 6
-   bytes smaller.
-
-2. The test that a pointer is out of page 0, `(uint16_t)p >= 0x0100`
+1. The test that a pointer is out of page 0, `(uint16_t)p >= 0x0100`
    (`IN_PAGE_0`), compiles to `SEC; LDA p+1; SBC #1; BCS`, 3 bytes
    more than `LDA p+1; BNE`.
 
@@ -167,9 +147,11 @@ and stores `nullptr` in pick_random_member.
    This costs select_combat_target 6 bytes and handle_mob_encounter
    3.
 
-3. A pointer to one of two members of the record a zero-page pointer
-   points at is computed as a 16-bit address, where the member's
-   offset in Y would do.
+2. calc_combat_strength computes its pointer to one of two members of
+   ENTITY_PTR's record as a 16-bit address. With no call between the
+   pointer's uses, as here, each arm loads the member's offset, and
+   the store is `LDY #7` or `LDY #9` and `STA (E),Y`
+   (docs/optimizations/phi_offset.md).
 
    ```c
    struct mob { uint8_t pad[7]; uint8_t sword, armor, dagger; };
@@ -180,17 +162,12 @@ and stores `nullptr` in pick_random_member.
    }
    ```
 
-   compiles to an `LDA E; CLC; ADC #k; STA w; LDA E+1; ADC #0; STA
-   w+1` for each member and `LDY #0; STA (w),Y`. The field index of the
-   old C (`LDA #7` or `LDA #9` into a byte, then `LDY k; STA (E),Y`)
-   was 5 bytes shorter in calc_combat_strength. Since 19 Nov 2026 this
-   example is `LDY #7` or `LDY #9` and `STA (E),Y`
-   (docs/optimizations/phi_offset.md), but calc_combat_strength isn't
-   changed. It reads `*weapon` before and after a call to
+   calc_combat_strength reads `*weapon` before and after a call to
    `random_in_range`, which may move ENTITY_PTR, so C requires the
-   address from before the call, and the pointer is still computed.
+   address from before the call. A field index into a byte, `LDA #7`
+   or `LDA #9` and then `LDY k; STA (E),Y`, is 5 bytes shorter there.
 
-4. `stdc_bit_width_uc(x | 1)` compiles to a loop with its test at the
+3. `stdc_bit_width_uc(x | 1)` compiles to a loop with its test at the
    top and a separate count, and the `3 +` around it is a separate add.
 
    ```c
@@ -203,30 +180,11 @@ and stores `nullptr` in pick_random_member.
    test: LDA t; BNE body; LDA #3; CLC; ADC n`, 24 bytes. The operand
    is nonzero, so a loop with its test at the bottom and the count
    starting at 3 (`ORA #1; STA t; LDA #3; STA n; loop: INC n; LSR t;
-   BNE loop; LDA n`) gives the same result in 16. The old C's loop was
-   that one without the `ORA`.
+   BNE loop; LDA n`) gives the same result in 16.
 
-5. An `int8_t` that a branch has shown to be nonnegative is compared
-   with a positive constant with the overflow test.
-
-   ```c
-   void f(void);
-   void g(int8_t c) { if (c < 0) return; if (c > 0x1C) f(); }
-   ```
-
-   The second test compiles to `SEC; SBC #$1D; BVC; EOR #$80; BMI`,
-   where `CMP #$1D; BCC` gives the same result. This costs
-   handle_mob_encounter 5 bytes.
-
-   Fixed on 19 Nov 2026. The compare after a `BPL` on the value is
-   `CMP #$1D; BCC` (docs/optimizations/redundant_compare.md), and
-   handle_mob_encounter is 155 bytes, where it was 163, since another
-   compare in it became a branch on Z. resolve_attack, which tests a
-   nonnegative byte the same way, went from 250 bytes to 238.
-
-6. `(int8_t)(length - i) >= 0` in a loop over `i` is computed afresh
-   in each pass, where a counter stepped down with `i` (the old C's
-   `DEC left; BPL`) is 5 bytes shorter in init_attack_display, and the
+4. `(int8_t)(length - i) >= 0` in a loop over `i` is computed afresh
+   in each pass, where a counter stepped down with `i` (`DEC left;
+   BPL`) is 5 bytes shorter in init_attack_display, and the
    `?:` that picks the byte jumps over its second arm.
 
    ```c
@@ -296,14 +254,7 @@ original's 5, since each is an increment, a branch, and two jumps.
 Much of apply_damage's and player_attack's excess is the stores of
 each argument into its callee's zero-page slot, where the original
 passes it in A or leaves it in EFFECT_REC, and apply_damage also pays
-for gaps 1 and 4.
-
-Before the rewrite of 18 Nov 2026, which removed the workarounds and
-wrote the comparisons, the clamps, and the field accesses as plain C,
-the unit's code was 2973 bytes. The routines that grew most are
-init_attack_display (+5, gap 6), calc_combat_strength (+5, gap 3),
-handle_mob_encounter (+8, gap 5), select_combat_target (+6, gap 2), and
-apply_damage (+4, gap 4), and resolve_attack shrank by 13.
+for gap 3.
 
 ## For the integrator
 
@@ -313,5 +264,3 @@ apply_damage (+4, gap 4), and resolve_attack shrank by 13.
   its first branch (`$1D85`) and CHAIN_RETURN everywhere else.
 - PLAYER_ATTACK and PICK_RANDOM_MEMBER reach $0000-$0004 through
   MOB_PTR = 0 or 1, as the header's NULL_PAGE_LOW reservation expects.
-- combat.c uses DPTR (`$24`/`$25` in the classic layout) through the
-  compiler's own code for gap 1.

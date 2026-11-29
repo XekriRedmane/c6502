@@ -103,14 +103,14 @@ value it uses, so the loop test in the example passes these checks.
 
 ## Two positions
 
-The pre-SSA run is the one that fires in practice. It was added after
-the fixed-point copy, to remove the `Compare` before the register
-allocator checks which values can go in X or Y.
+The pre-SSA run is the one that fires in practice. It removes the
+`Compare` before the register allocator checks which values can go
+in X or Y.
 
-The copy in the peephole fixed point is the original position. Its
-operands are concrete after pseudoregister replacement, and would
-catch the shape if it only became consecutive after register
-allocation or after another peephole. It made no change on any
+The copy in the peephole fixed point runs after pseudoregister
+replacement, where its operands are concrete, and would catch the
+shape if it only became consecutive after register allocation or
+after another peephole. It made no change on any
 `examples/` program or any program under `tests/chapter_*/valid/`,
 in either pipeline. In the optimized pipeline the pre-SSA run has
 already removed every match. In the unoptimized pipeline the shape

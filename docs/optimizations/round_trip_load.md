@@ -103,8 +103,8 @@ such as a `JSR`, the `LDA M` is there for its flags. It becomes `ORA
 like the load, and takes 2 cycles where the load takes 3 or 4. When
 nothing reads the flags it goes with no `ORA`. In `print_zstring`
 (examples/zork/zstring.c), `JSR get_alphabet; STA t;
-LDA t; BNE` became `JSR get_alphabet; ORA #$00; BNE`, as in Zork's
-code, once `asm_dead_store` dropped the store.
+LDA t; BNE` becomes `JSR get_alphabet; ORA #$00; BNE`, as in Zork's
+code, once `asm_dead_store` drops the store.
 
 ## What it leaves alone
 

@@ -182,5 +182,4 @@ error, which includes counting past its largest value. `enum kind :
 uint8_t;` declares the type, complete, before its constants, and a
 later definition must give the same type. That declaration has to
 stand alone, as C23 specifies, and a declaration or cast that names
-the type afterward writes `enum kind`. c6502's `[[c6502::packed]]`,
-which made one-byte enums before C23's form was supported, is removed.
+the type afterward writes `enum kind`.

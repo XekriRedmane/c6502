@@ -13,8 +13,7 @@ as part of the `fold_producer_jumps` `RuleSet`, together with the
 0 or 1 into a temporary, followed by a `JumpIfFalse` on that
 temporary. `tac_to_asm` lowers the `Binary` as a compare chain that
 loads `#0` or `#1` into the temporary, and the jump then reloads the
-temporary and branches on it, about 13 instructions in all according
-to the module docstring. After the fold, a test against zero is a load
+temporary and branches on it, about 13 instructions in all. After the fold, a test against zero is a load
 and a branch on the value itself. Any other comparison becomes a
 `JumpIfCmp`, which `tac_to_asm` lowers as a compare chain that ends in
 the branch, with no 0-or-1 value in between.
@@ -143,14 +142,15 @@ same way. A comparison can become a `JumpIfCmp` while one of its
 operands is still a `Copy` of the extend's result, and copy
 propagation removes the `Copy` only later in the fixed point. `i <
 40U` on a `uint8_t i` converts the promoted `int` to `unsigned int`
-with such a `Copy`, and the loop had compared two bytes, `TXA; SEC;
-SBC #$28; LDA #$00; SBC #$00; BCC`, where it now compares one, `CPX
-#$28; BCC`. The rule finds the `JumpIfCmp`'s position in the
-function, so a global's extend earlier in the same straight run
-narrows too. `T < M` on a global byte `T` and a `constexpr uint8_t M`
-reaches the jump while `M` is a variable, and becomes a compare with
-99 only after the static's read is folded, so it had stayed a 16-bit
-signed compare. It's now `CMP #$63; BCS`.
+with such a `Copy`. Unnarrowed, the loop would compare two bytes,
+`TXA; SEC; SBC #$28; LDA #$00; SBC #$00; BCC`, and narrowed it
+compares one, `CPX #$28; BCC`. The rule finds the `JumpIfCmp`'s
+position in the function, so a global's extend earlier in the same
+straight run narrows too. `T < M` on a global byte `T` and a
+`constexpr uint8_t M` reaches the jump while `M` is a variable, and
+becomes a compare with 99 only after the static's read is folded.
+It then narrows to `CMP #$63; BCS` in place of a 16-bit signed
+compare.
 
 Copy propagation doesn't remove such a `Copy` when something else
 reads the extend's result, since the `Copy` changes the signedness,
@@ -237,8 +237,9 @@ the left to the right, mirroring the operator, and then rewrites `x >
 k` as `x >= k + 1` and `x <= k` as `x < k + 1`
 (`constant_on_right` in cpp/src/tac_to_asm_compare.cpp). `if (c >= 'A' && c <= 'Z') c |=
 0x20;` becomes `LDA c; CMP #$41; BCC end; CMP #$5B; BCS end; ORA
-#$20`, with `c` in A throughout, where the second test had been `LDA
-#$5A; CMP c; BCC end` and the `ORA` had needed `LDA c` before it. The
+#$20`, with `c` in A throughout. Without the rewrite, the second test
+would be `LDA #$5A; CMP c; BCC end`, and the `ORA` would need `LDA c`
+before it. The
 rewrite is skipped when `k` is the type's largest value, 255 or 127,
 where `k + 1` wraps. Wider comparisons keep the swap, since their
 chain of `SBC`s is as long either way.
@@ -264,15 +265,15 @@ static bool beats(struct hi_score *entry) {
     ...
 ```
 
-returns with `CLC; SBC __local_beats__0; RTS` where it had ended `SEC;
-SBC LEVELNUM; LDA #$00; ROL; EOR #$01; CMP #$01; RTS`, 26 bytes
-shorter in all.
+returns with `CLC; SBC __local_beats__0; RTS`, where without the
+rewrite it would end `SEC; SBC LEVELNUM; LDA #$00; ROL; EOR #$01; CMP
+#$01; RTS`, 26 bytes shorter in all.
 
 ## Related
 
 [AND jump fold](and_zero_jump_fold.md) handles `if (x & mask)` and
 [Logical-not jump fold](lnot_jump_fold.md) handles `if (!x)`. The
-module docstring gives the bottom test of a
-[rotated](loop_rotate.md) signed count-down loop as the case the
-`signed char` narrowing was written for, where it leaves `DEC mem;
-LDA mem; BPL .top`.
+module comment gives the bottom test of a
+[rotated](loop_rotate.md) signed count-down loop as the main case of
+the `signed char` narrowing, where it leaves `DEC mem; LDA mem; BPL
+.top`.

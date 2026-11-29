@@ -71,8 +71,8 @@ to
 ```
 
 which the loop rotation then moves to the loop's bottom. The listings
-compare two compiles, before and after the rule was added. Ali Baba's
-`hrcg_scroll_up` became 5 bytes smaller.
+compare two compiles, without and with the rule. The rule makes Ali
+Baba's `hrcg_scroll_up` 5 bytes smaller.
 
 ## When it applies
 

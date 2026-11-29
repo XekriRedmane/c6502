@@ -108,15 +108,12 @@ None.
 
 ## Compiler gaps
 
-These don't stop the unit from compiling. Each costs bytes. The first
-item of the earlier list, a byte's `/` and `%` by a constant calling
-`sdivmod16` twice, was fixed on 18 Nov 2026. pos_to_colrow is now one
-loop of subtractions, 11 bytes, where the original's is 13.
+These don't stop the unit from compiling. Each costs bytes.
 
-1. **A shift by a variable count is a loop on the value in memory, and
-   a shifted byte compared with a constant is a 16-bit shift and a
-   signed 16-bit comparison.** random_in_range is 120 bytes, where the
-   old C, with loops of one-bit shifts, was 89.
+1. **A shift by a variable count of a byte that isn't loaded again
+   after the loop shifts it in memory, and a shifted byte compared
+   with a constant is a 16-bit shift and a signed 16-bit comparison.**
+   random_in_range is 120 bytes.
 
    ```c
    uint8_t f(uint8_t x, uint8_t n) { return x >> n; }
@@ -128,71 +125,25 @@ loop of subtractions, 11 bytes, where the original's is 13.
    }
    ```
 
-   f compiles to `STA x; CPX #0; BEQ done; loop: LSR x; DEX; BNE loop;
-   done: LDA x`, where `LSR A` in the loop would save the store and the
-   load. g copies `limit` and a 0 into a 16-bit temporary on each pass,
-   shifts both bytes, and compares with `SEC; SBC #$40; LDA hi; SBC
-   #0; BVC; EOR #$80; BPL`. For a limit of 1 or more the loop ends by
-   a shift of 6, so the shifted value fits in a byte and an unsigned
-   8-bit comparison would do, but the compiler has no bound on `shift`
-   and keeps the high byte and the signed comparison. random_in_range
-   also loads the count into X again for each of its four shift loops.
-
-   Since 19 Nov 2026, f shifts A in its loop
-   (docs/optimizations/shift_in_a.md), `CPX #0; BEQ; LSR A; DEX; BNE`.
-   random_in_range's loops shift bytes that aren't loaded again right
-   after the loop, and they still shift memory. The comparison is still
-   16 bits. A narrower one needs a bound on the shifted value, which
+   f shifts A in its loop, `CPX #0; BEQ; LSR A; DEX; BNE`
+   (docs/optimizations/shift_in_a.md), but random_in_range's loops
+   shift bytes that aren't loaded again right after the loop, and
+   they shift memory. g copies `limit` and a 0 into a 16-bit temporary
+   on each pass, shifts both bytes, and compares with `SEC; SBC #$40;
+   LDA hi; SBC #0; BVC; EOR #$80; BPL`. For a limit of 1 or more the
+   loop ends by a shift of 6, so the shifted value fits in a byte and
+   an unsigned 8-bit comparison would do, but the compiler has no
+   bound on `shift` and keeps the high byte and the signed comparison.
+   A narrower comparison needs a bound on the shifted value, which
    comes only from C's rule that a signed shift may not overflow, and
-   a new lowering of a comparison of a shifted byte, which wasn't done.
+   a lowering of a comparison of a shifted byte, which c6502 doesn't
+   have. random_in_range also loads the count into X again for each of
+   its four shift loops.
 
-2. A small static function isn't inlined. `is_player_character` is 16
-   bytes, and each caller sets up a pointer in A and X for it, where
-   `LDY #4; LDA (m),Y; CMP #$15` in place would do.
-
-   ```c
-   struct mob { uint8_t a[4]; uint8_t appearance; };
-   extern struct mob *M [[c6502::zeropage(0xF4)]];
-   void hit(void);
-   static bool is_pc(const struct mob *m) { return m->appearance < 0x15; }
-   void f(void) { if (is_pc(M)) hit(); }
-   ```
-
-   Fixed on 19 Nov 2026 (docs/optimizations/inline_functions.md). `f`
-   is `LDY #4; LDA (M),Y; CMP #$15; BCS`. `is_player_character` is
-   inlined into `find_first_pc` and `find_next_pc`, which are 39 and
-   32 bytes, 14 fewer than the three functions were.
-
-3. A loop that counts up from 0 and doesn't use its index keeps the
-   count-up: `LDA #0; STA n; ...; INC n; LDA n; CMP #4; BCC`. Counting
-   down to 0 would save the compare. `delay_with_animation` is 16 bytes,
-   where the old do-while that counted down was 12.
-
-   Fixed on 19 Nov 2026 (docs/optimizations/count_down.md).
-   `delay_with_animation` is 12 bytes.
-
-   ```c
-   void tick(void);
-   void f(void) { for (uint8_t n = 0; n < 4; n++) tick(); }
-   ```
-
-4. `cold_restart`'s loops over a pointer compare both bytes of the
+2. `cold_restart`'s loops over a pointer compare both bytes of the
    pointer on each pass, and the `p <= (uint8_t *)0xA56F` test of the
-   tail is a 16-bit subtraction. It is 70 bytes, where loops over a page
-   number and a byte index were 40.
-
-5. A 16-bit store to a member at an offset through a zero-page
-   pointer builds the member's address in a temporary and in DPTR.
-
-   ```c
-   struct s { uint8_t a[13]; uint16_t g; };
-   extern struct s *P [[c6502::zeropage(0xF4)]];
-   void f(void) { P->g = 0; }
-   ```
-
-   is 26 bytes, where `LDA #0; LDY #13; STA (P),Y; INY; STA (P),Y` is
-   9. map.c hits it twice. This item was here before the rewrite and
-   wasn't measured again.
+   tail is a 16-bit subtraction. It is 70 bytes, against 40 for loops
+   over a page number and a byte index.
 
 ## Size
 
@@ -227,19 +178,16 @@ entry, as main.lst lays them out).
 | COLD_RESTART | 33 | cold_restart | 70 |
 | Total | 740 | | 791 |
 
-The C's bytes are the symbol sizes of `c6502cpp nm -S util.o`. Before the
-rewrite into plain C on 18 Nov 2026, the same routines came to 722
-bytes. They came to 824 after the rewrite, and to 791 once c6502
-divided a byte by a constant and shifted by a variable count inline.
+The C's bytes are the symbol sizes of `c6502cpp nm -S util.o`.
 
-By section, the C has 610 bytes in `.text`
- (and the linker's 5-byte
+By section, the C has 610 bytes in `.text` (and the linker's 5-byte
 `__zp_init` for ANIM_FRAME_CTR), 111 in `.text.integrity`, which the
 original's `$A4E6`-`$A56E` (135 bytes) held, and 70 in `.cold_restart`
 at `$A56F`. The data is 12 bytes of `.rodata`, 1 of `.data`
 (ANIM_INDEX), and 1 byte of zero page (ANIM_FRAME_CTR).
 
-PLAN.md gives the unit 582 bytes. The 740 above is the sum of the
+The 740 above is the sum of the
+
 routines util.c translates, which include STEP_PRNG and the code at
 `$A4E6`-`$A58F`, and leave out SAVE_ZP_CONTEXT, RESTORE_ZP_CONTEXT, and
 the dead code at `$A590`-`$A5BB`.

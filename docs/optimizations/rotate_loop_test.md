@@ -115,27 +115,26 @@ function is where the function is entered, so control falls into it,
 and the values there are unknown.
 
 Entering at the body also skips what the test leaves in the registers
-and the flags, which the body may read, since until now the body ran
+and the flags, which the body may read, since otherwise the body runs
 only after the test. So the entry `JMP` is left out only when every
 register the test writes, and N, Z, C, and V, are each dead at the
 start of the body. After `LDA i; CMP #1; BCS exit`, C is clear in the
-body, and [carry already known](carry_known.md) had dropped the `CLC`
-of an increment there. Entered at the body, the first increment added
-the carry from before the loop. `fuzz.stmts` found it with seed
-1262.
+body, and [carry already known](carry_known.md) may drop the `CLC` of
+an increment there. Entered at the body, the first increment would
+add the carry from before the loop.
 
 The first pass also skips anything else the test does, so the entry
 `JMP` stays when the test writes memory, with a store or an `INC`,
 `DEC`, shift, or rotate of a byte, or reads a volatile byte. The test
 of `for (uint8_t i = 0x1F; i-- != 0;)` is `DEC i; LDA i; CMP #$FF;
-BEQ`, which passes on entry. Entered at the body, the loop skipped
-the first `DEC`, read `T[0x1F]` on its first pass, and ran 32 times
+BEQ`, which passes on entry. Entered at the body, the loop would skip
+the first `DEC`, read `T[0x1F]` on its first pass, and run 32 times
 where it should run 31. The second loop of `examples/clear_page1.c`,
 `for (;;) { ...; if (y == 0) break; y--; }`, has its stores to the
 twelve rows in what the pass takes for the test, ahead of `TXA; BEQ`,
-and `DEX; JMP` as the body. Entered at the `DEX`, it never stored
-column 39. It's now entered with `LDX #$27; BNE` to the stores, which
-[short jumps](short_jumps.md) made of the `JMP`.
+and `DEX; JMP` as the body. Entered at the `DEX`, it would never
+store column 39. It's entered with `LDX #$27; BNE` to the stores,
+which [short jumps](short_jumps.md) makes of the `JMP`.
 
 Other jumps to `L`, such as from a `continue`, still go to `L`, which
 moves to the bottom with the test.

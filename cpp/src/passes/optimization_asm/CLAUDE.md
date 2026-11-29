@@ -32,7 +32,7 @@ order of its steps.
   has to list it, or the regalloc keeps a value in Y across it. A shift
   count kept in Y across a soft-stack parameter's read (`fuzz.calls`
   seed 335) and an array index kept in Y across spilled 8-byte values
-  (cpp/tests/test_asm_regalloc_sim.cpp) were both this bug.
+  (cpp/tests/test_asm_regalloc_sim.cpp) are two cases of it.
 - A `DecimalArith` writes several bytes and reads its higher source
   bytes after writing `dst[k]`. Its extra edges come from
   `decimal_arith.early_write_pairs` and are added in two places,

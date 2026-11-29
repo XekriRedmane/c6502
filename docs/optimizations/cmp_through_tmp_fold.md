@@ -75,9 +75,9 @@ zero-page slot that holds `p`. `y` arrives in A and is stored in
 ### Arithmetic
 
 The same staging happens for the right operand of an addition or a
-subtraction, such as a global widened to 16 bits. In
-`do_rwts_on_sector` (`examples/zork/disk.c`), when this pass was
-added, `sector - SECTORS_PER_TRACK` subtracted a copy:
+subtraction, such as a global widened to 16 bits. A subtraction of
+`SECTORS_PER_TRACK` staged through a slot, as in Zork's
+`do_rwts_on_sector` (`examples/zork/disk.c`), takes this shape.
 
 ```
    LDA   SECTORS_PER_TRACK
@@ -87,7 +87,7 @@ added, `sector - SECTORS_PER_TRACK` subtracted a copy:
    SBC   __local_do_rwts_on_sector__command
 ```
 
-and the pass made it subtract the global itself:
+The pass makes it subtract the global itself.
 
 ```
    LDA   __local_do_rwts_on_sector__sector_0
@@ -95,10 +95,7 @@ and the pass made it subtract the global itself:
    SBC   SECTORS_PER_TRACK
 ```
 
-That took a pass through the loop from 42 cycles to 36. The loop
-now keeps `sector` in A and X, and runs `SBC SECTORS_PER_TRACK` with
-no load in front of it. An
-operand that reaches the temporary from a table or a global does the
+An operand that reaches the temporary from a table or a global does the
 same in `s += arr[i]`, which becomes `CLC; ADC arr,X` with the sum
 kept in A.
 
@@ -106,7 +103,7 @@ A byte read through a zero-page pointer with Y already loaded,
 `(zp),Y`, folds the same way, with `other` one that loads without
 setting Y, so Y still holds the offset at the `SBC`. In
 `print_centered_plus_col` (`examples/ali_baba/text.c`), `40 - s[0]`
-had been
+without the fold is
 
 ```
    LDY   #$00
@@ -117,7 +114,7 @@ had been
    SBC   __local_print_centered_plus_col__0
 ```
 
-and is now the original's `LDY #$00; LDA #$28; SEC; SBC
+and with it is the original's `LDY #$00; LDA #$28; SEC; SBC
 (__local_print_centered_plus_col__s),Y`, 4 bytes shorter. A `(zp),Y`
 source that loads its own Y (`IndirectZp`) is left for the compare
 alone.
@@ -130,7 +127,7 @@ alone.
   the load of `other`, which mustn't be volatile too.
   `dump_buffer_with_more`'s `++CURR_LINE >= WNDBTM`
   (examples/zork/output.c), with the Monitor's volatile
-  `WNDBTM`, became Zork's own `INC CURR_LINE; LDA CURR_LINE; CMP
+  `WNDBTM`, becomes Zork's own `INC CURR_LINE; LDA CURR_LINE; CMP
   WNDBTM`.
 - `tmp` is a `Data` or `ZP` operand, and the `STA` and the `CMP` (or
   arithmetic instruction) name the same one.
@@ -151,10 +148,10 @@ alone.
   takes, and every read of `tmp` anywhere in the function is the `CMP`
   of some matching window, in which case the pass folds all of those
   windows together. The second rule covers several comparisons that
-  each stage their own value through the same slot. It used to take
-  any `tmp`, and in a loop with `g3 = p; mix(w + g3);` it dropped the
-  store to the zero-page global `g3`, whose other readers are in other
-  functions (`fuzz.stmts`, seed 1809).
+  each stage their own value through the same slot. If the pass took
+  any `tmp`, a loop with `g3 = p; mix(w + g3);` would lose the store
+  to the zero-page global `g3`, whose other readers are in other
+  functions.
 
 ## What it leaves alone
 

@@ -23,8 +23,8 @@ extern uint8_t B [[c6502::address(0x5A01)]];
 void f(void) { B = (flag ? 3 : 2) + 1; }
 ```
 
-The listings compare the optimized TAC of two compiles, before and
-after the pass was added.
+The listings compare the optimized TAC of two compiles, without and
+with the pass.
 
 ### Before
 

@@ -8,8 +8,7 @@ allocation and the layout by a script are in cpp/src/passes/
 (`linker.*`, `link_script.*`, `link_layout.*`), and
 [docs/architecture.md](../../../docs/architecture.md), "Linking",
 shows the steps of a link in order. [cpp/README.md](../../README.md),
-"The object-file tools", describes how each file was ported from the
-Python tools and checked against them.
+"The object-file tools", describes the tools' calls and their checks.
 
 - `elf.h` / `elf.cpp` hold `ElfFile`, its sections, symbols,
   relocations, and segments, and `read` and `write` for ELF32,
@@ -124,10 +123,7 @@ directions.
   cpp/src/passes/linker_objects.h).
 
 With both, an executable has the bytes dasm would assemble from the
-units' text with the program's addresses, which is what the linker
-produced when it wrote dasm text. That was checked on the three Zork
-examples, function by function, before their checked-in listings were
-replaced.
+units' text with the program's addresses.
 
 ## The disassembly
 

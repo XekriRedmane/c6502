@@ -14,7 +14,7 @@ followed by a tail that stores 1 or 0 into a temporary `%t` and
 joins at an "end" label. In `if (a && b)` the next instruction tests
 `%t` again. The two tests make two layers of branches for one
 decision, and the asm would also store `%t` to a zero-page byte and
-load it back. The asm-level passes now remove the value and the
+load it back. The asm-level passes remove the value and the
 second test by themselves in the example below, whose final code is
 the same 13 bytes with this pass disabled. The pass leaves the TAC
 with one test per decision, so those passes have less to undo.
@@ -104,7 +104,7 @@ which has to be a `Ret` or a `Jump`. In the flipped case they go
 before the `Jump(T)` and again after the new label. The asm optimizer
 gives a phi's names one location, so the copy emits nothing and the
 stub is a bare `JMP`, which branch threading removes. `buffer_char`'s
-test became `CMP #$60; BCC; CMP #$80; BCS; SEC; SBC #$20`, with `c`
+test becomes `CMP #$60; BCC; CMP #$80; BCS; SEC; SBC #$20`, with `c`
 kept in A, as in Zork's code.
 
 The short-circuit arm may also have copies of its own, between
@@ -163,7 +163,7 @@ void gap_a(void) {
 }
 ```
 
-The two compiles, before and after the rewrite was added, give
+The two compiles, without and with the rewrite, give
 
 ```
    JSR   find                        JSR   find

@@ -73,8 +73,8 @@ void buzz(uint8_t delay, uint8_t n)
 ```
 
 The `CMP` comes from [CMP for a discarded volatile
-read](volatile_void_read_cmp.md). The pass fired on the second call,
-after the label `.loop@1_break` between the `BNE` and the `LDY` had
+read](volatile_void_read_cmp.md). The pass fires on its second call,
+after the label `.loop@1_break` between the `BNE` and the `LDY` has
 been deleted.
 
 ## When it applies

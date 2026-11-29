@@ -26,8 +26,9 @@ which `tac_to_asm` lowers to one `CMP` and two branches per byte.
 
 Zork's `match_dictionary_word` (examples/zork/input.c)
 compares the two 2-byte halves of an encoded word with a dictionary
-entry this way. Its inner loop became the same code as Zork's own,
-and the function went from 231 bytes to 181. Zork's is 190.
+entry this way. Its inner loop is the same code as Zork's own, and
+the function is 181 bytes, where it would be 231 without the pass.
+Zork's is 190.
 
 ## Example
 

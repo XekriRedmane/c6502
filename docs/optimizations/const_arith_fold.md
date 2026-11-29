@@ -74,8 +74,8 @@ The others look at one instruction, two, or three.
   after any instruction, since the result doesn't depend on A and N
   and Z come out the same. Zork's `branch_to_offset` keeps the high
   byte of `Z_PC.lo` with `(Z_PC.lo & 0xFF00) | new_lo`, whose low byte
-  was `LDA Z_PC; AND #$00; ORA new_lo`. That's now `LDA #$00; ORA
-  new_lo`, and then `LDA new_lo` by the rule before.
+  starts as `LDA Z_PC; AND #$00; ORA new_lo`. The rule makes it `LDA
+  #$00; ORA new_lo`, and then `LDA new_lo` by the rule before.
 - `LDA #c1; CLC; ADC #c2` becomes `LDA` of `c1 + c2`, and `LDA #c1;
   SEC; SBC #c2` becomes `LDA` of `c1 - c2`, both modulo 256, when C
   and V are dead after (`asm_liveness.c_dead_at`, `v_dead_at`). N and
@@ -101,17 +101,17 @@ The others look at one instruction, two, or three.
   the result is an `SBC` when the first was one: `SBC #k1; CLC; ADC
   #k2` is `SBC #(k1 - k2)`. A byte divided by a constant leaves `ADC
   #c` after its loop for the remainder ([a byte divided by a
-  constant](byte_divide.md)), so Ali Baba's `appearance % 21 + 1` was
-  `ADC #$15; CLC; ADC #$01` and is `ADC #$16`.
+  constant](byte_divide.md)), so Ali Baba's `appearance % 21 + 1`
+  gives `ADC #$15; CLC; ADC #$01`, which becomes `ADC #$16`.
 - `CLC; ADC #$00` becomes `CLC`, and `SEC; SBC #$00` becomes `SEC`,
   when V is dead after and N and Z are dead or were set from A by the
   instruction before the `CLC` or `SEC`. The add leaves A and C as
   they were, clears V, and sets N and Z from A. A 2-byte add of a
   value whose low byte is 0 leaves this shape on the low byte, as in
   `Z_HEADER_ADDR + ((uint16_t)sector << 8)` in Zork's `main`, which
-  was `LDA Z_HEADER_ADDR; CLC; ADC #$00; STA disk_buffer; LDA
-  Z_HEADER_ADDR+1; ADC sector`. Four of these in Zork's interpreter
-  took 8 bytes.
+  gives `LDA Z_HEADER_ADDR; CLC; ADC #$00; STA disk_buffer; LDA
+  Z_HEADER_ADDR+1; ADC sector`. The rewrite takes 8 bytes off the four
+  of these in Zork's interpreter.
 
 After a fold the pass moves on past both instructions, so a chain
 such as `LDA #1; AND #3; ORA #4` takes a second call to fold

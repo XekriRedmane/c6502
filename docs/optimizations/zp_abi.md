@@ -58,9 +58,7 @@ Not every parameter gets a slot:
   A byte may stay in the register it arrives in, so the high byte of
   an `unsigned int` arriving in A and X stays in X:
   `unsigned int widen(unsigned int y) { return y - k; }` is `SEC; SBC
-  k; BCS skip; DEX; skip: RTS`, where until 19 Nov 2026 both bytes
-  were kept out of X and the high byte went through Y, 19 bytes in
-  all.
+  k; BCS skip; DEX; skip: RTS`.
 - A parameter declared `[[c6502::zeropage(addr)]]` is at that
   address. Its bytes are kept off everything else of the compiler's.
   A function defined here copies such a parameter into a local as it

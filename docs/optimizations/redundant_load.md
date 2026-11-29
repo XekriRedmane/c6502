@@ -34,8 +34,8 @@ The pass has five more rewrites that use the same lists.
   becomes `STA D` alone when A already holds M. With `SCRATCH1 =
   0xFFFF;`, `LDA #$FF; STA SCRATCH1; LDA #$FF; STA SCRATCH1+1` loses
   its second `LDA`, as in Zork's `please_insert_save_diskette`. (The
-  first `Mov(#$FF, SCRATCH1)` now leaves both `SCRATCH1` and `#$FF`
-  in A's list.)
+  first `Mov(#$FF, SCRATCH1)` leaves both `SCRATCH1` and `#$FF` in
+  A's list.)
 - `LDA X; STA D1; LDA M; STA D2`, with A already holding M, becomes
   `STA D2; LDA X; STA D1`, with one or more stores after each load,
   when no store of one group writes what the other group reads or
@@ -43,12 +43,12 @@ The pass has five more rewrites that use the same lists.
   and N/Z are dead after. Nor may D1 be a byte of the pointer that
   D2 is stored through, or D2 a byte of X's pointer, which the pass
   checks with the addresses of the unit's zero-page slots
-  (`zp_symbol_addrs`). Once the groups dropped a `LDA #7` before
-  `STA (p),Y`, `LDA LEVEL_BG@hi,X; STA p+1; STA (p),Y` had become
-  `STA (p),Y; LDA LEVEL_BG@hi,X; STA p+1`, which stored through the
-  old pointer. Every case of `floor_enemy_draw`'s second
+  (`zp_symbol_addrs`). Without that check, once the groups drop an
+  `LDA #7` before `STA (p),Y`, `LDA LEVEL_BG@hi,X; STA p+1; STA (p),Y`
+  would become `STA (p),Y; LDA LEVEL_BG@hi,X; STA p+1`, which stores
+  through the old pointer. Every case of `floor_enemy_draw`'s second
   dispatch leaves the high byte of the sprite pointer in A, and the
-  join stored the low byte to `draw_sprite`'s parameter first:
+  join stores the low byte to `draw_sprite`'s parameter first.
 
   ```
   .dispatch@1@end:                      .dispatch@1@end:
@@ -66,7 +66,8 @@ The pass has five more rewrites that use the same lists.
   instructions changes X. The same goes for Y when none of the four
   has the `LDY #off` of a soft-stack or indirect operand
   (`same_index_apart`). Zork's `instr_call` stores a local's two
-  bytes that way, and its second byte no longer goes through a slot:
+  bytes that way, and the rewrite keeps its second byte out of a
+  slot.
 
   ```
      JSR   get_next_code_byte              JSR   get_next_code_byte
@@ -82,9 +83,9 @@ The pass has five more rewrites that use the same lists.
   STY M` (or `LDX` / `STX`) when A holds a value from memory that's
   loaded again after the store, `k` isn't read afterwards, and Y (or
   X) is dead. The reload then goes in the second phase. `get_alphabet`
-  (examples/zork/zstring.c) returns the alphabet it
-  loaded after `SHIFT_ALPHABET = 0xFF`, and became Zork's own `LDY
-  #$FF; STY SHIFT_ALPHABET; RTS` with no copy in a local.
+  (examples/zork/zstring.c) returns the alphabet it loaded after
+  `SHIFT_ALPHABET = 0xFF`, and the rewrite turns its end into Zork's
+  own `LDY #$FF; STY SHIFT_ALPHABET; RTS` with no copy in a local.
 
 These three change what A or Z holds at the end of a block, which would
 make the lists a later block starts with wrong. So they're a phase of
@@ -121,7 +122,7 @@ second pointer with the same low byte. In `guard_fall_into_row_below`
 `LEVEL_BG@hi,X`, and the group survives the load through the pointer
 and the branch. The store through `p` that follows doesn't end it
 either, since no pointer reaches the table, a `static` whose address
-the unit never takes (`asm_aliasing.may_alias` now says so for an
+the unit never takes (`asm_aliasing.may_alias` says so for an
 indexed access to such an object too). The `LDA LEVEL_BG@lo,X` left
 without its store goes as a dead load. The groups take 50 bytes off
 Lode Runner.
@@ -129,14 +130,13 @@ Lode Runner.
 A group ends where a list would lose the same operands: a write that
 may alias a byte of it removes that byte, and a change to X or Y
 removes every operand indexed by the register. That includes a
-transfer into X or Y, `TAX` after `LDA t,X`, which the lists hadn't
-been checked for, and which the groups needed, since a group outlives
-the register. Two groups at a join keep what both paths agree on.
+transfer into X or Y, such as `TAX` after `LDA t,X`, which matters
+for the groups because a group outlives the register. Two groups at a join keep what both paths agree on.
 
 A load into A of a value A already holds, kept because a branch
 reads the flags it sets, becomes `ORA #$00`: the same N and Z from A,
 which equals the operand, in 2 cycles instead of 3 or 4.
-`print_zstring`'s `STA c; BCC .l; RTS; .l: LDA c; BNE` became `...
+`print_zstring`'s `STA c; BCC .l; RTS; .l: LDA c; BNE` becomes `...
 .l: ORA #$00; BNE`.
 
 ## Example
@@ -187,9 +187,9 @@ lists intact. The pass removes 8 bytes and 12 cycles here. The win
 grows with loop unrolling, where the same loads repeat once per
 unrolled iteration.
 
-Since 19 Nov 2026 the function is 3 bytes shorter again: `STA
-__local_fill__col; TXA; LDX __local_fill__col; STA row0,X; STA
-row1,X; STA row2,X; RTS`. The first phase swaps `LDX
+Under `-O` the function's final code is 3 bytes shorter than the
+listing, `STA __local_fill__col; TXA; LDX __local_fill__col; STA
+row0,X; STA row1,X; STA row2,X; RTS`. The first phase swaps `LDX
 __local_fill__col; LDA __local_fill__color`, since X still holds
 `color` (described below), and the store of `color` goes once nothing
 reads it.
@@ -220,10 +220,11 @@ arriving in A and both of `add`'s arguments in registers, compiles to
   a byte sets the flags from that byte alone, so afterwards Z
   reflects only it. A store that changes a byte ends Z's reflection
   of it and of every byte the store may alias. In `bool moves =
-  pattern & 1; pattern >>= 1; if (moves) f();`, Z still counted as
-  reflecting `moves` after `LSR pattern`, the `LDA moves` before the
-  `BEQ` went, and the branch tested the shifted pattern. The load is
-  now `ORA #$00`, since A still holds `moves`.
+  pattern & 1; pattern >>= 1; if (moves) f();`, without that rule Z
+  would still count as reflecting `moves` after `LSR pattern`, the
+  `LDA moves` before the `BEQ` would go, and the branch would test the
+  shifted pattern. With it, the load becomes `ORA #$00`, since A still
+  holds `moves`.
 - A block's starting lists are the intersection of the lists at the
   end of every predecessor. What Z reflects is carried only into a
   block with a single predecessor, because on a merge the flags may

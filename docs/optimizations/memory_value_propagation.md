@@ -179,11 +179,11 @@ about an address. In one unit two slots can share a byte that they
 don't share once the linker places them, and the rewritten read
 would then read the wrong byte. A rewrite of only some of a web's
 reads gains nothing, since the store stays, and it can cost bytes.
-In Zork's `get_next_code_byte2`, `LDA page` read the slot on one path
-into a join where `redundant_load` knew that A held `page` on every
-path. Rewritten to `LDA Z_PC2+1`, it left A's value unknown to that
-pass at the join, so the slot had to be stored and loaded again
-there, 2 bytes more. A web is a slot byte's stores and the reads they
+Where `LDA page` reads the slot on one path into a join at which
+`redundant_load` knows that A holds `page` on every path, rewriting
+it to `LDA Z_PC2+1` would leave A's value unknown to that pass at the
+join, so the slot would have to be stored and loaded again there, 2
+bytes more. A web is a slot byte's stores and the reads they
 reach, found by reaching definitions over the control-flow graph.
 
 ## A pointer to a label
@@ -199,8 +199,8 @@ address's halves. Adding Y
 carries into the high byte in both addressing modes, so they reach
 the same byte. A local array of a function with a private pool has a
 fixed address, so Zork's `print_number` (examples/zork/
-numbers.c), which keeps its digits in one, had loaded the array's
-address into a pointer before each of its two loops:
+numbers.c), which keeps its digits in one, would otherwise load the
+array's address into a pointer before each of its two loops.
 
 ```
    LDA   #<__local_print_number__digits       LDA   remainder
@@ -216,12 +216,12 @@ The pointer's stores go when nothing else reads it. A load into Y,
 and a store from X or Y, keep their `(zp),Y` form, since the 6502 has
 no `LDY abs,Y`, `STX abs,Y`, or `STY abs,Y`.
 
-Such an access names a zero-page slot in an `IndexedData`, which
-nothing did before. `asm_aliasing.may_alias` counts it as reaching
-every byte of that name and any `ZP` operand. Without that,
-`asm_dead_store` dropped the stores of `long x = 100;` in
+Such an access names a zero-page slot in an `IndexedData`.
+`asm_aliasing.may_alias` counts it as reaching every byte of that name
+and any `ZP` operand. Without that, `asm_dead_store` would drop the
+stores of `long x = 100;` in
 `tests/chapter_16/valid/chars/access_through_char_pointer.c` once its
-reads became `x,Y`.
+reads become `x,Y`.
 
 ## A copy of a named pointer
 
@@ -241,8 +241,8 @@ cell, so a read after one keeps the copy.
 
 ## Calls whose writes are known
 
-A call used to end every fact. Now, for each function of the program
-it computes what that function, and everything it calls, may write:
+For each function of the program, the pass computes what that
+function, and everything it calls, may write:
 the zero-page bytes, and the bytes of other statics. A call to a
 function with such a summary ends only the facts about those bytes,
 and what A, X, and Y held. A function has no summary when it, or
@@ -254,8 +254,9 @@ never returns (`[[noreturn]]`, which `optimized_region` passes in) adds nothing,
 In Zork's `objects.c` (examples/zork), the property
 instructions read `OPERANDS[1]` after calls to `get_property_ptr`,
 `get_property_num`, and `next_property`, which only read the object
-table and write `props` and their own slots. Each had copied it into
-a slot first, since the call could have changed `OPERANDS`:
+table and write `props` and their own slots. Without the summaries,
+each would copy it into a slot first, since the call could change
+`OPERANDS`.
 
 ```
 instr_get_prop_addr:                        instr_get_prop_addr:
@@ -271,11 +272,12 @@ instr_get_prop_addr:                        instr_get_prop_addr:
 That's 24 bytes in the four property instructions, `remove_obj`, and
 `instr_insert_obj`, whose calls to `get_object_addr` write only its
 return pointer.
-In `decode.c`, `do_var` copied `OPERANDS` into a slot before its jump
-table, and every case read the slot. The `pull` case reads it after
+In `decode.c`, `do_var` copies `OPERANDS` into a slot before its jump
+table, and every case reads the slot. The `pull` case reads it after
 `pop`, whose only call outside the unit is to `internal_error`, which
-never returns. That read had kept the copy for all of them, since the
-rewrite is made only when every read of a slot's stores can be.
+never returns. If that call ended the facts, the read would keep the
+copy for all of them, since the rewrite is made only when every read
+of a slot's stores can be.
 
 ## When it applies
 
@@ -326,9 +328,9 @@ rewrite is made only when every read of a slot's stores can be.
   take 3 bytes and a cycle more than the slot's 2, so the second
   rewrite replaces such a read only when every read the slot's stores
   reach is rewritten, the slot is one of the function's `__local_*`
-  slots, and at most two reads take the longer form. Until 19 Nov
-  2026 it didn't check, and a read it rewrote while the store stayed,
-  as for a local read again after a call, cost 1 byte and 1 cycle.
+  slots, and at most two reads take the longer form. A read rewritten
+  while the store stays, as for a local read again after a call,
+  would cost 1 byte and 1 cycle.
 
 ## Related
 

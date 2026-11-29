@@ -77,7 +77,7 @@ int main(void) {
 }
 ```
 
-the optimized build had a `JMP` to a `JMP`:
+the optimized build has a `JMP` to a `JMP` before this pass.
 
 ```
    JMP   .if_end@0

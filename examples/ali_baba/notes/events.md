@@ -108,52 +108,23 @@ The C follows the code in each case.
 
 ## Header changes
 
-None. One note for the integrator: the task description put
-`cold_restart` in main.c, but UNITS.md, `ali_baba.ld`
-(`util.o(.cold_restart)`), and the header put it in util.c, and util.c
-defines it. main.c doesn't.
+None.
 
 ## Compiler gaps
 
-The routines were rewritten as plain C on 18 Nov 2026, after the
-gaps listed here before were fixed for a read of a 2-byte member
-through a zero-page pointer, the low byte of a constant address, `P =
-&LOCS[0]`, and `(int16_t)w <= 0`. The C no longer works around them.
-These remain.
-
-1. A store to a 2-byte member through a zero-page pointer copies the
-   pointer to DPTR and stores the high byte through DPTR.
-
-   ```c
-   struct mob { const uint8_t *name; uint8_t b[11]; uint16_t gold; uint8_t flags; };
-   extern struct mob *ENTITY_PTR [[c6502::zeropage(0xF8)]];
-   void z(void) { ENTITY_PTR->gold = 0; }
-   ```
-
-   compiles to `LDA ENTITY_PTR; STA DPTR; LDA ENTITY_PTR+1; STA DPTR+1;
-   LDA #0; LDY #$0D; STA (ENTITY_PTR),Y; INY; STA (DPTR),Y`, where `LDA
-   #0; LDY #$0D; STA (ENTITY_PTR),Y; INY; STA (ENTITY_PTR),Y` does. It
-   costs 8 bytes in `pickup_treasure`'s fourth trap. Fixed on 19 Nov
-   2026 (docs/optimizations/pointer_restage.md).
-
-2. A comparison of a 16-bit global with a 2-byte member through a
-   zero-page pointer copies both bytes of the member to temporaries.
+1. A comparison of a 16-bit global with a 2-byte member through a
+   zero-page pointer subtracts the low bytes where a compare would do.
 
    ```c
    extern uint16_t W [[c6502::address(0x5A02)]];
    uint8_t c(void) { return W <= ENTITY_PTR->gold; }
    ```
 
-   gives `LDY #$0D; LDA (ENTITY_PTR),Y; STA t1; INY; LDA (ENTITY_PTR),Y;
-   STA t0; LDA t1; SEC; SBC W; LDA t0; SBC W+1`, where `LDY #$0D; LDA
-   (ENTITY_PTR),Y; CMP W; INY; LDA (ENTITY_PTR),Y; SBC W+1` does. It
-   costs 9 bytes in `adj_drop`. Fixed on 19 Nov 2026 except for the
-   `CMP`: each byte is read where the subtraction uses it, `LDY #$0D;
-   LDA (ENTITY_PTR),Y; SEC; SBC W; INY; LDA (ENTITY_PTR),Y; SBC W+1`
-   (docs/optimizations/pointer_self_store.md), and adj_drop is 8 bytes
-   smaller.
+   gives `LDY #$0D; LDA (ENTITY_PTR),Y; SEC; SBC W; INY; LDA
+   (ENTITY_PTR),Y; SBC W+1` (docs/optimizations/pointer_self_store.md),
+   where `CMP W` in place of `SEC; SBC W` does, 1 byte fewer.
 
-3. `(int16_t)w <= 0` right after a store to `w` copies both bytes to
+2. `(int16_t)w <= 0` right after a store to `w` copies both bytes to
    temporaries before the test.
 
    ```c
@@ -165,10 +136,10 @@ These remain.
 
    gives `STA W+1; STA t0; LDA W; STA t1; LDA t0; BMI; ORA t1; BNE`,
    where `STA W+1; BMI; ORA W; BNE` does. It costs 5 bytes in
-   `drop_gold_exec`. The old C wrote `(int16_t)W < 0 || W == 0`, which
-   compiles to `BMI; LDA W; ORA W+1; BNE`.
+   `drop_gold_exec`. `(int16_t)W < 0 || W == 0` compiles to `BMI; LDA
+   W; ORA W+1; BNE`.
 
-4. After a call that returns a byte in A, a test of the byte is `ORA
+3. After a call that returns a byte in A, a test of the byte is `ORA
    #$00` (in `pick_random_mob` and `pickup_treasure`), because the
    flags after the call aren't known. The original has the same kind
    of byte (`CMP #$00`) at PICK_RANDOM_MOB and PICKUP_TREASURE.
@@ -179,15 +150,14 @@ at run time (16 bytes more than passing the offset). `find_msb`
 scans a word (17 bytes more, and `init_drop_gold` 16 bytes less).
 `DROP_STEP = random_in_range(25) + 1` adds the carry into the high
 byte, since the compiler can't know that the sum is below 256, where
-the old C truncated it to a byte (2 bytes). The test for location 1
+truncating it to a byte would save 2 bytes. The test for location 1
 compares both bytes of CHAR_PTR (6 bytes).
 
 ## Size
 
 The original's routines take 1,542 bytes (main.lst, the sizes in
 UNITS.md's table). The C takes 1,630 bytes in its `-S -O` text, 88 more.
-Before the rewrite to plain C it took 1,561 bytes with the same
-compiler.
+
 
 | Routine | Original | C |
 |---|---|---|

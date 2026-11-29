@@ -70,10 +70,7 @@ the copy into a self-move that is dropped. The peephole passes
 recover the `SBC #$00` on their own.
 
 The pass makes a difference when the copy's source is a parameter's
-zero-page byte, which coalescing doesn't merge with a local. Before
-18 Nov 2026, `x` arrived in `__zpabi_widen__x`, and with the pass
-turned off the function also had `LDA __zpabi_widen__x; STA
-__local_widen__0` in front, which is 4 bytes and 6 cycles more.
+zero-page byte, which coalescing doesn't merge with a local.
 
 ## When it applies
 

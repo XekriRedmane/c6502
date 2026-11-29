@@ -68,13 +68,12 @@ one), and the store into `T` it saves costs two or more.
 
 - A `T` defined by an extend. `tac_to_asm` lowers a value whose high
   byte comes from a `ZeroExtend` of a byte with that byte as 0, and
-  has no such fact about `G`. Zork's `main`
-  grew by 2 bytes when `disk_sector`, stored from such a `T`, was read
-  in its place.
+  has no such fact about `G`. Zork's `main` would grow by 2 bytes if
+  `disk_sector`, stored from such a `T`, were read in its place.
 - A read in an extend or a `Truncate`. The narrowing passes look
   through an extend to its source, and a byte comparison is narrowed
   through a `ZeroExtend` of a global only when the global is unchanged
-  up to the comparison. In Ali Baba's `handle_event_slot` a call came
-  between them, and `(value & 0x1F) >= 0x1B` became a signed 16-bit
-  comparison, 10 bytes more.
+  up to the comparison. In Ali Baba's `handle_event_slot` a call
+  comes between them, and reading the global there would make `(value
+  & 0x1F) >= 0x1B` a signed 16-bit comparison, 10 bytes more.
 - A volatile `G`, since the rewrite adds a read of it.

@@ -14,13 +14,9 @@ characters at the same cursor positions, and writes the same sectors
 original, but the linker script puts part of it past the 26 sectors
 that Zork's boot loader reads (see "Size").
 
-Two earlier examples, since removed, translated pieces of the same
-code, Zork's z-string printer and its `save` instruction. This example
-started from their `print_zstring`, page cache, line buffer, prompts,
-and `instr_save`, and passes values as arguments where those pieces
-had to keep Zork's `SCRATCH1` and `SCRATCH2`, since here no assembly
-code calls them. The disk routines are the
-exception. They read the sector and the buffer from two globals,
+The C functions take their values as arguments where Zork's routines
+take them in `SCRATCH1` and `SCRATCH2`, since no assembly code calls
+the C functions. The disk routines are the exception. They read the sector and the buffer from two globals,
 `disk_sector` and `disk_buffer`, as Zork's read them from `SCRATCH1`
 and `SCRATCH2`, so that `save` and `restore` step the sector inside
 `inc_sector_and_read` and `inc_sector_and_write` as Zork does, where
@@ -119,8 +115,9 @@ addresses. `decode.c` has a switch for each, and the handlers of a few
 lines are written into their cases. A table of function pointers would
 make every handler's address taken, which keeps it off the zero-page
 calling convention, and a call through a pointer goes through the
-runtime's `icall` trampoline. A switch on a byte compiles to `CMP #k;
-BEQ` for each case.
+runtime's `icall` trampoline. Each switch compiles to a table of its
+cases' addresses minus one, which the code pushes and jumps to with an
+`RTS`.
 
 **No runtime.** The repository doesn't have the runtime's helpers or
 the startup code that sets up the soft stack, so the program uses
@@ -202,9 +199,9 @@ cache 64 slots in 48K where Zork has 76.
 The four dispatch switches take 900 bytes with the handlers written
 into their cases, not counting the tails they share with other
 functions (`do_2op` alone is 399), where Zork's four tables
-take 126 bytes and the handlers are counted with their own files.
-Each switch now dispatches through a table too, and a case that only
-calls a handler is the handler's address in the table, as in Zork's.
+take 126 bytes and the handlers are counted with their own files. A
+case that only calls a handler is the handler's address in the
+switch's table, as in Zork's.
 `divu16` is 61 bytes against Zork's 78, and `match_dictionary_word`
 181 against 190. `mulu16`, which computes only the low 16 bits of
 the product, is inlined into `instr_mul`, its one caller.
@@ -214,9 +211,8 @@ the product, is inlined into `instr_mul`, its one caller.
 7.5% fewer. The shared tails and the outlined runs add a `JMP`, or a
 `JSR` and an `RTS`, where they share code. `print_number` divides
 0 by 10 once, where Zork's prints it without dividing. The stand-ins
-for the Monitor and RWTS take no cycles. Where a function is placed matters to these counts, since a taken
-branch that crosses a page takes a cycle more. When `objects.c`
-shrank by 24 bytes, `branch` and `print_zstring`, which the linker
-places after functions of `objects.c` that fall into them, moved,
-and that cost the first session 16,534 cycles in the two, more than
-the smaller code saved.
+for the Monitor and RWTS take no cycles. Where a function is placed
+matters to these counts, since a taken branch that crosses a page
+takes a cycle more. A unit that shrinks moves every function the
+linker places after it, so a smaller `objects.c` can cost more cycles
+in `branch` and `print_zstring` than its code saves.

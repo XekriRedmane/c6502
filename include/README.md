@@ -71,7 +71,7 @@ compiles, including the integer types these headers name.
   the user guide.
 - `stdbool.h` (C23 §7.19) defines only `__bool_true_false_are_defined`,
   as 1. `bool`, `true`, and `false` are keywords in C23 (§6.4.1), so
-  the header no longer defines them as macros, and including it
+  the header doesn't define them as macros, and including it
   doesn't warn the way a `_Bool` does.
 - `apple2/monitor_io.h` declares the Apple II Monitor ROM routines a
   program calls. `HOME`, `CLREOL`, `RDKEY`, `COUT`, `COUT1`, `WAIT`,

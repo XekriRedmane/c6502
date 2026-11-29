@@ -41,7 +41,7 @@ The file's opening comment lists them. In short:
   init.c doesn't return, and the C uses the previous note's frequency.
   Only the length of the gap after the note's first click differs.
 - The delay loops count down in Y, from a `register` local, where the
-  original counts in X. See gap 2 below.
+  original counts in X. See gap 1 below.
 
 ## Timing
 
@@ -85,53 +85,19 @@ No change is needed.
 
 ## Compiler bugs and gaps
 
-1. **`keep` before a `for (;;)` with a `break` crashes the compiler**
-   (`KeyError: '.loop@0_break'` in `cfg.build_cfg`):
-
-   ```c
-   #include <stdint.h>
-   void f(uint8_t x) {
-       [[c6502::keep]] for (;;) {
-           if (--x == 0) break;
-       }
-   }
-   ```
-
-   The low tone's loop increments tone_padding and then counts down,
-   which is that shape. The C writes the increment into the condition,
-   `for (; tone_padding++, --x;)`, which compiles to `INC tone_padding;
-   DEY; BNE`. The crash was fixed on 18 Nov 2026, and the loop keeps
-   the form with the condition.
-
-2. **A `keep` loop's count went to zero page when X was taken.** In the
+1. **A `keep` loop's count goes to zero page when X is taken.** In the
    tone routines, with the count a parameter or an ordinary local, the
-   register allocator put the duration of the outer loop in X and
-   compiled the delay loop to `DEC zp; BNE`, 8 cycles a pass, and the
+   register allocator puts the duration of the outer loop in X and
+   compiles the delay loop to `DEC zp; BNE`, 8 cycles a pass, and the
    low tone's to `INC; DEC zp; BNE`, entered by a JMP. On its own, the
-   same loop compiles to `DEX; BNE`:
+   same loop compiles to `DEX; BNE`.
 
    ```c
    void delay(uint8_t n) { [[c6502::keep]] for (; --n;) {} }
    ```
 
    Declaring the count `register` puts it in Y, which gives `DEY; BNE`,
-   5 cycles.
-
-3. **`*++p` on a pointer in zero page adds 1 with a 16-bit add
-   through temporaries**, where `p++` as a statement compiles to `INC
-   p; BNE; INC p+1`. tune_player reads a note's duration with
-   `*++TUNE_PC`, which costs 14 bytes over `TUNE_PC++` followed by
-   `*TUNE_PC`.
-
-   ```c
-   #include <stdint.h>
-   extern const uint8_t *P [[c6502::zeropage(0xEC)]];
-   uint8_t f(void) { return *++P; }
-   ```
-
-   Fixed on 19 Nov 2026 (docs/optimizations/read_stored_global.md).
-   `*++P` is `INC P; BNE; INC P+1; LDY #0; LDA (P),Y`, and tune_player
-   is 361 bytes.
+   5 cycles, and sound.c declares it that way.
 
 ## Size
 
@@ -146,14 +112,12 @@ stores SOUND_ON and tone_padding) isn't counted.
 | PLAY_LOW_TONE | 27 | play_low_tone | 41 |
 | **Total** | **337** | | **450** |
 
-The C is 113 bytes (34%) larger. It was 436 bytes before the rewrite
-into plain C on 18 Nov 2026, and gap 3 accounts for the 14 bytes it
-grew. The choice of tone accounts for 30
+The C is 113 bytes (34%) larger. The choice of tone accounts for 30
 bytes of it. The C compares both bytes of TUNE_ACTION_VEC (14 bytes)
 and copies the arguments into the chosen routine's parameters (16
 bytes), where the original's `JSR TUNE_ACTION_INDIRECT` and `JMP
-(TUNE_ACTION_VEC)` take 6. PLAN.md gives the unit 710 bytes, but its
-code is $795B-$7AAB, 337 bytes, as report_sound found.
+(TUNE_ACTION_VEC)` take 6.
+
 
 ## For the integrator
 

@@ -222,9 +222,9 @@ final coloring of a function with a pool spills a byte value that
 the preliminary coloring kept in zero page, `optimized_front`
 gives the function one more byte for each such value, allocates the
 pools again, and colors again, up to three times
-(`pool_shortfalls`, `kPoolRetries`). Lode Runner's
-`guard_find_candidate_row_above` used a frame for one byte until
-this was added.
+(`pool_shortfalls`, `kPoolRetries`). Without the retries, Lode
+Runner's `guard_find_candidate_row_above` would use a frame for one
+byte.
 
 ## Related
 

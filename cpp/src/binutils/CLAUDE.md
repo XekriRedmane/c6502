@@ -5,14 +5,14 @@ relocations, the addressing modes across units, and the disassembly.
 This file holds what a change here has to keep or update.
 
 - The usage and messages of `c6502cpp nm` and `c6502cpp objdump` name
-  the programs `c6502-nm` and `c6502-objdump` on purpose. They are
-  nm.py's and objdump.py's, and the frozen records compare them.
+  the programs `c6502-nm` and `c6502-objdump` on purpose, because
+  the frozen records hold those names and compare the messages.
 - A change to what the assembler, `elf::write`, the disassembler, nm,
   or objdump writes fails `c6502cpp check-frozen` on the binutils
   records in cpp/tests/frozen/binutils/. `check-frozen` has no
-  `--update`, and the Python tools that recorded them are gone, so a
-  change made on purpose needs the record's output written by hand or
-  the record dropped (cpp/README.md, "The frozen captures").
+  `--update`, and no other tool writes the records, so a change made
+  on purpose needs the record's output written by hand or the record
+  dropped (cpp/README.md, "The frozen captures").
 - An executable has to hold the bytes dasm would assemble from the
   units' text with the program's addresses. `ld::relax` and
   `reassemble` together give that, and `relax` relies on deleting

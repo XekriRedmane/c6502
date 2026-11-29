@@ -73,8 +73,8 @@ The final output is `JSR sample; CLC; ADC total; STA total; RTS`.
 - Then comes an `ADC`, `AND`, or `ORA` of `temp` into A. A store of
   the result back to `mem`, as `mem += v` makes, may follow, but
   needn't: in `print_zstring` (examples/zork/zstring.c),
-  `get_alphabet() + z` was `STA t; LDA z; CLC; ADC t` and is `CLC;
-  ADC z`.
+  `get_alphabet() + z` is `STA t; LDA z; CLC; ADC t` without the
+  rewrite and `CLC; ADC z` with it.
 
 The rewrite keeps `v` in A through the band, so an instruction
 counts as writing A when it's emitted through A. That's a `Mov` into

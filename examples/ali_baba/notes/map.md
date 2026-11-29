@@ -124,68 +124,13 @@ turn (CHAR_AI_MODE == 0)". UNITS.md's note on SETUP_SCENE_DISPLAY says
 the same thing the wrong way round. The declaration is right.
 AI_WAIT_FLAG ($5A06) and BOUNDS_MIN_COL, BOUNDS_MAX_COL,
 BOUNDS_MIN_ROW, and BOUNDS_MAX_ROW ($5A51-$5A54) are declared, and no
-unit uses them now.
+unit uses them.
 
 ## Compiler gaps
 
 These don't stop the unit from compiling. Each costs bytes.
 
-1. A 16-bit store to a member at an offset through a zero-page
-   pointer copies the pointer to DPTR and stores the high byte through
-   DPTR.
-
-   ```c
-   struct s { uint8_t a[13]; uint16_t g; };
-   extern struct s *P [[c6502::zeropage(0xF4)]];
-   void f(void) { P->g = 0; }
-   ```
-
-   is 17 bytes, where `LDA #0; LDY #13; STA (P),Y; INY; STA (P),Y` is
-   9. `scene_setup` (`MOB_PTR->gold = 0`) and `load_scene_from_disk`
-   (`iob->buffer_addr = SCENE_TEXT_DATA`) each pay it.
-
-2. A pre-increment of a global in a loop's condition goes through a
-   temporary.
-
-   ```c
-   extern uint8_t X [[c6502::address(0x5A0C)]];
-   extern uint8_t M [[c6502::address(0x5A08)]];
-   void g(void);
-   void loop_pre(void) { do { g(); } while (++X <= M); }
-   ```
-
-   compiles to `LDA X; CLC; ADC #1; STA tmp; STA X; LDA M; CMP tmp`,
-   where the same loop with `X++;` as a statement before the test
-   compiles to `INC X; LDA M; CMP X`. The unit's loops step their
-   counters in the `for` statement's third clause, which compiles the
-   second way.
-
-3. A 16-bit value tested against 0 and then 1 is tested twice.
-
-   ```c
-   uint16_t find(void);
-   void draw(void);
-   void gap_a(void) {
-       uint16_t e = find();
-       if (e == 0 || e == 1)
-           return;
-       draw();
-   }
-   ```
-
-   compiles to `STA lo; STX hi; ORA hi; BEQ ret; TXA; BNE go; LDA lo;
-   CMP #1; BNE go`, where `AND #$FE; ORA hi; BEQ ret` (with the low
-   byte in A) is the same test. `draw_map_entities` tests the entity it
-   finds this way. Testing the high byte alone, as the previous version
-   of the C and the original do, is 9 bytes shorter, and it relies on
-   find_entity_at_pos returning no value from 2 to 255.
-
-   Fixed on 19 Nov 2026. The two tests are one, `AND #$FE; STA t;
-   TXA; ORA t; BEQ ret`
-   (docs/optimizations/short_circuit_jump_fold.md), and
-   `draw_map_entities` is 229 bytes, where it was 233.
-
-4. A post-decrement of a global tested against 0 reloads the flags with
+1. A post-decrement of a global tested against 0 reloads the flags with
    `ORA #0`.
 
    ```c
@@ -196,36 +141,14 @@ These don't stop the unit from compiling. Each costs bytes.
 
    compiles the test to `LDA X; DEC X; ORA #$00; BNE`, 10 bytes. The
    original's FILL_MAP steps its column with `DEC FONT_COL; BPL`, which
-   tests the sign, and `fill_map` is 10 bytes larger than the previous
-   C, which wrote `(int8_t)--FONT_COL < 0`.
+   tests the sign.
 
-5. A `for` loop whose first test is always true starts with a `JMP` to
+2. A `for` loop whose first test is always true starts with a `JMP` to
    the test, and a global just stored from X is loaded again to be
    copied. `enter_location` stores the row from `pos_to_colrow`'s X in
    VIEW_MIN_ROW, then copies it to FONT_ROW with `LDA VIEW_MIN_ROW; STA
    FONT_ROW` where `STX FONT_ROW` would do, and jumps to the loops'
-   tests, which the previous `do`-`while` loops didn't. It is 4 bytes
-   larger.
-
-6. **A `/` and a `%` of the same byte with a store between them make
-   two loops of subtractions**, as in notes/entities.md, gap 1.
-   load_scene_from_disk stores `sector % 13` through the IOB pointer
-   and then computes `sector / 13`, and the store keeps the two from
-   sharing one loop, though `sector` is a local whose address isn't
-   taken. The second loop and the reload of `sector` are 10 bytes, and
-   the quotient goes through a temporary in `STX t; LDA
-   GAME_SIG_TRACK; ADC t`, where `TXA; ADC GAME_SIG_TRACK` would do.
-
-   Fixed on 19 Nov 2026 (docs/optimizations/divmod_hoist.md). The two
-   share one loop, and the quotient is added with `TXA; CLC; ADC`.
-   load_scene_from_disk is 68 bytes.
-
-   ```c
-   #include <stdint.h>
-   struct iob { uint8_t pad[4]; uint8_t track, sector; };
-   extern struct iob *P [[c6502::zeropage(0xE0)]];
-   void g(uint8_t s) { P->sector = s % 13; P->track = 0x11 + s / 13; }
-   ```
+   tests, where `do`-`while` loops would start with their bodies.
 
 ## Size
 
@@ -259,11 +182,10 @@ at `$7AAC`-`$7ADB`.
 The largest losses are `scene_loop` (37 bytes, most of them the
 16-bit copies to and from SAVED_ENTITY_PTR and SAVED_MOB_PTR, which the
 original makes in SAVE_ZP_CONTEXT and RESTORE_ZP_CONTEXT, outside
-SCENE_LOOP's 87 bytes), `draw_map_entities` (25, of which gap 3 is 9),
+SCENE_LOOP's 87 bytes), `draw_map_entities` (25),
 and the disk routines (21, the carry that `rwts_dispatch` turns into a
 `bool` and back with `LDA #0; ROL; ...; CMP #1`).
 
 `load_scene_from_disk` finds the track and sector of a scene with
-`sector / 13` and `sector % 13`. Until 18 Nov 2026 those called the
-runtime helper `sdivmod16`, and the C subtracted 13 in a loop, as the
-original does, in 71 bytes. With the two loops of gap 6 it is 83.
+`sector / 13` and `sector % 13`, which share one loop of subtractions.
+

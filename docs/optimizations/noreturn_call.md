@@ -67,11 +67,11 @@ sum:
 ```
 
 `i` arrives in A and stays in X, since the only way to `.if_end@0`
-is the branch, and the add reads `v` again from `table,X` where it
-had kept a copy in `__local_sum__0`. Zork's `do_2op` (`examples/zork/decode.c`)
-reads its operand `a` straight from `OPERANDS` now, where it had
-copied it on entry because `internal_error()` came between the copy
-and the reads.
+is the branch, and the add reads `v` again from `table,X` with no
+copy kept in `__local_sum__0`. Zork's `do_2op`
+(`examples/zork/decode.c`) reads its operand `a` straight from
+`OPERANDS`, with no copy on entry, even though `internal_error()`
+comes between the entry and the reads.
 
 ## When it applies
 
@@ -109,14 +109,15 @@ shared slots (`slot_sharing.reach_sets`), the hardware-stack cycles
 for the call, so the linker's reallocation leaves it out too.
 
 Lode Runner's deep routines start the game over with `JMP RESET_GAME`,
-which in C is a call to `[[noreturn]] void reset_game(void)`. Before,
-every function between `reset_game` and those calls was on a cycle and
-used the soft stack, a function with a `register` parameter couldn't
-call one of them, and the link failed with "cycle detected in zp_abi
-call graph". Now none of them uses the soft stack. In the program
-below, `deep`, `middle`, and `reset_game` used to be on a cycle, and
-now `deep` takes its parameter in A, as a zp_abi function, and keeps
-its local in a zero-page byte of its own.
+which in C is a call to `[[noreturn]] void reset_game(void)`. If those
+calls were edges, every function between `reset_game` and those calls
+would be on a cycle and use the soft stack, a function with a
+`register` parameter couldn't call one of them, and the link would
+fail with "cycle detected in zp_abi call graph". None of them uses
+the soft stack. In the program below, `deep`, `middle`, and
+`reset_game` would be on a cycle if the call were an edge, and `deep`
+takes its parameter in A, as a zp_abi function, and keeps its local
+in a zero-page byte of its own.
 
 ```c
 #include <stdint.h>

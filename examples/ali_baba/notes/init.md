@@ -153,37 +153,7 @@ None.
    a `CMP` and `BCS` and brings the routine to 62 bytes. The original's
    45 bytes reuse the carry flag directly in the pointer's `ADC #9`.
 
-3. **A `bool` from a comparison is materialized before it's tested.**
-   An earlier version of `border_anim_step` began with `bool restart =
-   border_next == BORDER_RESTART; if (!restart) ...`, which compiled to
-   `CMP #3; BEQ; LDA #0; BEQ; LDA #1; STA restart; BEQ; JMP`. It's
-   restructured now.
-
-4. **A post-decrement in a loop's condition goes through a temporary.**
-
-   ```c
-   #include <stdint.h>
-   void g(uint8_t i);
-   void f(uint8_t first, uint8_t last) {
-       uint8_t i = last;
-       do g(i); while (i-- != first);
-   }
-   ```
-
-   compiles the step and the test to `LDA i; SEC; SBC #1; STA t; LDA
-   i; CMP first; BNE more; RTS; more: LDA t; STA i; JMP loop`, 21
-   bytes. The same loop written `for (uint8_t i = last;; i--) { g(i);
-   if (i == first) break; }` compiles to `LDA i; CMP first; BNE dec;
-   RTS; dec: DEC i` and a `JMP` into the loop at the start, 12 bytes.
-   `draw_border_strings` (35 to 44 bytes) and `move_border_icons` (64
-   to 70) pay it.
-
-   Fixed on 19 Nov 2026. The step now goes in place of its copy on the
-   loop's back edge, where it's `DEC i`
-   (docs/optimizations/step_on_edge.md). `draw_border_strings` is 35
-   bytes and `move_border_icons` 61.
-
-5. **A loop over a fixed-address array by a 16-bit index adds the
+3. **A loop over a fixed-address array by a 16-bit index adds the
    index to the base each time.**
 
    ```c
@@ -197,49 +167,37 @@ None.
 
    compiles to a 16-bit add of `i` to `#<HIRES_PAGE_1` and
    `#>HIRES_PAGE_1` into a pointer, `LDA #0; LDY #0; STA (p),Y`, a
-   16-bit increment of `i`, and a 16-bit compare, 43 bytes. The loop
-   the C had before, a pointer stepped a page at a time and a byte
-   index, took 32. A loop that keeps the byte in Y and steps the
-   pointer's high byte (`LDA #0; TAY; loop: STA (p),Y; INY; BNE loop;
-   INC p+1; LDX p+1; CPX #$40; BNE loop`, after storing $2000 in `p`)
-   takes about 25, counted by hand. `clear_hires_page1` pays 11 bytes
-   over the old C.
+   16-bit increment of `i`, and a 16-bit compare, 43 bytes. A loop
+   that keeps the byte in Y and steps the pointer's high byte (`LDA
+   #0; TAY; loop: STA (p),Y; INY; BNE loop; INC p+1; LDX p+1; CPX
+   #$40; BNE loop`, after storing $2000 in `p`) takes about 25,
+   counted by hand.
 
-6. **A test of bit 7 written as a comparison with $80 is a `CMP`.**
-   `(key = KBD) < 0x80` compiles to `LDA KBD; CMP #$80; BCS`, where
-   `LDA KBD; BMI` does, and `(BUTN[0] & 0x80) != button`, with `button`
-   already masked, compiles to `AND #$80; CMP button; BEQ`, where the
-   old `(BUTN[0] ^ button) & 0x80` gave `EOR button; BPL`. Together they
-   cost `select_input_mode` 4 bytes.
-
-   The first was fixed on 19 Nov 2026, and `LDA KBD; BMI` saves 2 of
-   the 4 bytes (docs/optimizations/redundant_compare.md). The second
-   is a rewrite only when `button` has no bit set but bit 7, which
-   the compiler doesn't follow from `button = BUTN[0] & 0x80`.
+4. **A test of a masked bit against a masked byte is a `CMP`.**
+   `(BUTN[0] & 0x80) != button`, with `button` already masked,
+   compiles to `AND #$80; CMP button; BEQ`, where `(BUTN[0] ^ button)
+   & 0x80` gives `EOR button; BPL`. The two are the same only when
+   `button` has no bit set but bit 7, which the compiler doesn't
+   follow from `button = BUTN[0] & 0x80`. It costs `select_input_mode`
+   2 bytes.
 
 ## Size
 
 Bytes of code in the `-c -O` object (`c6502cpp nm -S`) against main.lst's
 bytes for the same routines (`__zp_init`, 11 bytes, is the linker's and
-not counted). The last column is the C before it was rewritten as plain
-C on 18 Nov 2026.
+not counted).
 
-| Original | Bytes | C | Bytes | Before |
-|---|---|---|---|---|
-| SELECT_INPUT_MODE | 54 | `select_input_mode` | 56 | 52 |
-| INIT_MOB_COUNT | 45 | `init_mob_count` | 62 | 63 |
-| INIT_GAME_STATE | 42 | `init_game_state` | 30 | 30 |
-| GAME_ACTION_HANDLER through ANIM_BORDER_ICONS_B | 323 | `border_anim_step`, `start_border_passes`, `move_border_icon_list`, `move_border_icons`, `draw_border_cell`, `anim_border_icons` | 293 | 295 |
-| INIT_GAME_DISPLAY, DRAW_BORDER_CHAR, DRAW_BORDER_LABELS, DRAW_BORDER_ICONS, PLOT_CHAR | 338 | `init_game_display` (and its outlined run), `print_at`, `plot_title_glyphs`, `draw_border_labels`, `draw_border_strings` | 287 | 275 |
-| INIT_DISK_IOB | 9 | `init_disk_iob` | 9 | 9 |
-| GAME_INIT, INIT_HRCG | 101 | `game_init`, `clear_hires_page1` | 121 | 112 |
-| total | 912 | | 858 | 836 |
+| Original | Bytes | C | Bytes |
+|---|---|---|---|
+| SELECT_INPUT_MODE | 54 | `select_input_mode` | 56 |
+| INIT_MOB_COUNT | 45 | `init_mob_count` | 62 |
+| INIT_GAME_STATE | 42 | `init_game_state` | 30 |
+| GAME_ACTION_HANDLER through ANIM_BORDER_ICONS_B | 323 | `border_anim_step`, `start_border_passes`, `move_border_icon_list`, `move_border_icons`, `draw_border_cell`, `anim_border_icons` | 293 |
+| INIT_GAME_DISPLAY, DRAW_BORDER_CHAR, DRAW_BORDER_LABELS, DRAW_BORDER_ICONS, PLOT_CHAR | 338 | `init_game_display` (and its outlined run), `print_at`, `plot_title_glyphs`, `draw_border_labels`, `draw_border_strings` | 287 |
+| INIT_DISK_IOB | 9 | `init_disk_iob` | 9 |
+| GAME_INIT, INIT_HRCG | 101 | `game_init`, `clear_hires_page1` | 121 |
+| total | 912 | | 858 |
 
-The rewrite made `border_anim_step` keep the next handler in
-`border_next` alone, which took 8 bytes off it and
-`start_border_passes`. The loops that count down with `while (i-- !=
-first)` and the clear of hi-res page 1 by a 16-bit index cost 9, 6, and
-11 bytes (compiler gaps 4 and 5).
 
 RELOCATE_HIRES_STAGING (51), INIT_STUB and INIT_STUB2 (1 each) aren't
 translated. INIT_WORLD (7) moved to input.c.

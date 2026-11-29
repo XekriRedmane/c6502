@@ -90,9 +90,9 @@ treat them like any other SSA temporary.
   agree on a nonnegative quotient, and the remainder of a nonnegative
   value is its low bits. `TEXT_COL += (space + 1) / 2;` on a `uint8_t
   space` divides `ZeroExtend(space) + 1`, which is at most 256, so it
-  becomes `Binary(>>, %15.1, 1, %16.1)`, and the code became `CLC;
-  ADC #$01; STA t; LDA #$00; ADC #$00; LSR; LDA t; ROR`, where it had
-  called `sdivmod16`.
+  becomes `Binary(>>, %15.1, 1, %16.1)`, and the code is `CLC; ADC
+  #$01; STA t; LDA #$00; ADC #$00; LSR; LDA t; ROR` in place of a call
+  of `sdivmod16`.
 - A multiply by a constant that is not a power of two takes the
   two-term form when the constant equals `2^a + 2^b` or `2^a - 2^b`
   with `a > b >= 0`, the other operand is a variable, the result has
@@ -104,7 +104,7 @@ treat them like any other SSA temporary.
   nonzero digits below bit 8, with the top one +1, takes the
   three-term form: three shifts and two adds or subtracts. Ali Baba's
   PRNG step, `69 * s + $53`, compiles to `ASL; ASL; STA t; ASL; ASL;
-  ASL; ASL; CLC; ADC t; CLC; ADC s` where it had called `mul8`. That's
+  ASL; ASL; CLC; ADC t; CLC; ADC s` in place of a call of `mul8`. That's
   4 or 5 bytes longer than the call and about 30 cycles against the
   helper's few hundred.
 

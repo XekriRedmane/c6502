@@ -92,8 +92,7 @@ The C follows the code in each case.
 - REORDER_CHAR's comment at `.random` says it inserts when
   PRNG_OUTPUT is 0. The test is `CMP #$01` and BMI, which inserts
   when the output less 1 is negative as a signed byte, that is for
-  0 and for `$81-$FF`. report_entities repeats the comment's reading.
-  The C tests `r == 0 || r > 0x80`.
+  0 and for `$81-$FF`. The C tests `r == 0 || r > 0x80`.
 - DECR/INCR_GROUP_COUNT's comments describe byte 8 of a mob record
   and a group count in its low nibble. The pointer is GET_CHAR_RECORD's
   location record, and the byte is the location's pc_count.
@@ -104,50 +103,7 @@ None. Every routine keeps the header's declaration.
 
 ## Compiler gaps
 
-The gaps listed here before, an address-attributed object plus a
-constant and a comparison of a masked byte, were fixed on 18 Nov 2026,
-and the C no longer works around them. classify_entity_type returns
-each name's address as `LDX #>S_A_DOOR; LDA #<S_A_DOOR; RTS`, and
-reorder_char compares the masked level without a cast. These remain.
-
-1. **A `/` and a `%` of the same byte make two loops of subtractions
-   when a branch or a store comes between them.** c6502 divides a byte
-   by a constant with an inline loop that counts the quotient in X and
-   leaves the remainder less the divisor in A, and a `/` and a `%` of
-   the same operands share one loop only when nothing but arithmetic
-   comes between them (docs/optimizations/byte_divide.md).
-   appearance_to_fontchar's two are next to each other and share one.
-   render_font_char_direct divides only for a sprite number of 24 or
-   more, as the original writes the font's selector only then, and
-   takes the remainder after the `if`.
-
-   ```c
-   #include <stdint.h>
-   extern uint8_t V [[c6502::address(0x5A00)]];
-   extern uint8_t Q [[c6502::address(0x5A01)]];
-   extern uint8_t R [[c6502::address(0x5A02)]];
-   void f(void) { if (V >= 24) Q = V / 24; R = V % 24; }
-   ```
-
-   compiles to `LDA V; CMP #$18; BCC skip; LDX #$FF; loop: INX; SBC
-   #$18; BCS loop; STX Q; LDA V; skip: LDX #$FF; SEC; loop2: INX; SBC
-   #$18; BCS loop2; ADC #$18; STA R`. On the path through the `if`,
-   the first loop has already left the remainder less 24 in A, and the
-   reload of V and the second loop, 11 bytes, compute it again.
-   render_font_char_direct is 77 bytes, 11 more than the old C's
-   `while` loop of subtractions, which stored the selector at each
-   pass as the original does.
-
-   After the loop, the remainder of appearance_to_fontchar's
-   `appearance % 21 + 1` is `ADC #$15; CLC; ADC #$01`, where the carry
-   is already clear and `ADC #$16` would do.
-
-   Fixed on 19 Nov 2026. A `/` and a `%` of the same operands are now
-   computed together wherever they are (docs/optimizations/divmod_hoist.md),
-   and `ADC #$15; CLC; ADC #$01` is `ADC #$16`. render_font_char_direct
-   is 72 bytes and appearance_to_fontchar 28.
-
-2. **Stores to different globals are reordered.** setup_char_sprite
+1. **Stores to different globals are reordered.** setup_char_sprite
    stores FONT_COL, FONT_ROW, BLINK_COL, and BLINK_ROW in the
    original's order, and the listing stores FONT_COL, BLINK_COL,
    FONT_ROW, BLINK_ROW, so that each value is stored twice from A.
@@ -160,13 +116,7 @@ No compiler crash or wrong code.
 ## Size
 
 The bytes of code in `entities.c -c -O` (the `.text` sections, from
-`c6502cpp nm -S`), against the original's code bytes in `main.lst`. Before
-the rewrite to plain C the unit took 1,049 bytes with the same
-compiler, and the only routine whose size changed is
-adjust_pc_count, by 2 bytes, for the comparison of both bytes of the
-record's address. appearance_to_fontchar and render_font_char_direct
-were rewritten with `/` and `%` once c6502 divided a byte inline, and
-went from 37 and 66 bytes to 31 and 77 (gap 1).
+`c6502cpp nm -S`), against the original's code bytes in `main.lst`.
 
 | Routine | Original | C |
 |---|---|---|
@@ -196,5 +146,4 @@ The `+` terms are the C's separate functions, and for
 SETUP_CHAR_SPRITE the 8 bytes of `setup_char_sprite@tail0`, a tail the
 optimizer outlined. Most of the difference is the copying of pointer
 arguments into the callee's fixed zero-page slots (reorder_char's
-calls of adjust_pc_count and get_mob_data), and render_font_char_direct's
-second loop of subtractions (gap 1).
+calls of adjust_pc_count and get_mob_data).

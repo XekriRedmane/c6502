@@ -79,12 +79,7 @@ STA next` into `INX; STX next`.
   dead (it now holds the new value), and C and V are dead (`c_dead_at`,
   `v_dead_at`). `DEX` and `INX` leave C and V as they were, where the
   `SBC` or `ADC` set them, but set N and Z from the new value just as
-  the `SBC` or `ADC` did, so a branch on N or Z may follow. That was
-  `get_next_code_byte2`'s `if (++Z_PC2_L == 0)` in
-  examples/zork/pages.c, which became `INY; STY
-  Z_PC2_L; BNE`, so the byte it read stayed in A. (Z_PC2 is now a
-  24-bit struct, whose increment is `INC`; see [members computed in
-  place](in_place_member_update.md).)
+  the `SBC` or `ADC` did, so a branch on N or Z may follow.
 
 ### An index register that already holds the byte
 
@@ -99,9 +94,9 @@ unless the byte is one no pointer can point to, a `static` or one of
 the function's own zero-page slots whose address the unit never takes
 (`asm_aliasing.unreachable_by_pointer`). A, C, and V must be dead after. Any
 write to the register stops the walk, `INX` included, which
-`kills_x` doesn't count since it reads X too. Missing that turned
-`LDA m; CLC; ADC #2; TAX` into `INX; INX` after an `INX` in
-the program of cpp/tests/test_beam_target_tick_diff_sim.cpp.
+`kills_x` doesn't count since it reads X too. Without that, `LDA m;
+CLC; ADC #2; TAX` after an `INX` would become `INX; INX`, as in the
+program of cpp/tests/test_beam_target_tick_diff_sim.cpp.
 
 ### A step on either side of a transfer
 

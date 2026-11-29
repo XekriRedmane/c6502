@@ -9,15 +9,10 @@ with a one-line error.
 golden/unopt.txt and golden/O.txt hold each program's exit status and
 message, so `c6502cpp check-golden` reports a change in any of them,
 and a change made on purpose is taken with `check-golden --update`.
-Until 26 Nov 2026 the Python harnesses `tests/test_chapter_<N>.py` held
-the lists below as frozen sets and checked each program's error class
-too. Step 9 of the port to C++ dropped them, since the golden files
-cover what they checked apart from the class (docs/cpp_port.md, "The
-tests golden/ covers").
 
-The `libraries/` programs are halves of programs of two units, which
-the harnesses skipped. golden/ compiles each half alone, and the ones
-listed below fail for the reasons given.
+The `libraries/` programs are halves of programs of two units.
+golden/ compiles each half alone, and the ones listed below fail for
+the reasons given.
 
 ## Locally adapted tests
 
@@ -38,8 +33,7 @@ of each access.
 chapter_19's programs are run in the TAC interpreter, and
 golden/tacsim.txt holds `main`'s value for each. 132 of them equal
 upstream's tests/chapter_19/expected_results.json, 20 equal the values
-c6502's narrower types give (`_C6502_OVERRIDES` of the dropped
-harness), and 15 call into libc (`putchar`, `copysign`,
+c6502's narrower types give, and 15 call into libc (`putchar`, `copysign`,
 `double_isnan`) or `exit_wrapper` of `helper_libs/exit.c`. Fourteen of
 those stop at the call, and
 `whole_pipeline/all_types/fold_cast_to_double.c` returns 4 before it
@@ -65,16 +59,12 @@ literals were already adapted to c6502's integer widths, so splitting
   `no_structure_parameters/scalar_member_access/nested_struct.c`,
   `no_structure_parameters/size_and_offset_calculations/member_offsets.c`
 
-chapter_16's `extra_credit/compound_assign_chars.c` was listed with
-them and compiles now.
-
 ## An array too large for the address space (chapter_17 `valid`, rejected)
 
 - `sizeof/sizeof_derived_types.c` takes `sizeof(int[4294967297L][100000000])`,
   and the parser rejects the size with "array size must be an integer
-  constant". The harness gave the reason as a literal that doesn't fit
-  c6502's widest type, from before `long long` was 8 bytes, and the
-  reason now wasn't traced.
+  constant". Why the parser gives that message for this size hasn't
+  been traced.
 
 ## Valid in C23 (chapter_18 `invalid_parse`, compiled)
 

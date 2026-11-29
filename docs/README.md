@@ -30,10 +30,9 @@ write C for c6502.
   attributes c6502 accepts, and describes the statement attributes,
   which are `unroll` and `keep` before a `for`, and
   `save_hardware_stack`, with the cautions about the hardware stack's
-  depth that come with it. These replaced the `#pragma c6502`
-  directives. It also covers declaring and calling ROM routines, with
-  Apple II Monitor examples, the errors the compiler reports, and
-  current limits.
+  depth that come with it. It also covers declaring and calling ROM
+  routines, with Apple II Monitor examples, the errors the compiler
+  reports, and current limits.
 - `builtins.md` is the user guide to the builtins. For
   `__c6502_bcd_add` and `__c6502_bcd_sub` it explains what packed BCD
   is, the operand and result types, wrap-around and borrow, what
@@ -66,13 +65,6 @@ write C for c6502.
   share them, `register` parameters, which functions qualify, mixing
   the two conventions, and linking. It also covers return values,
   costs, and limits.
-- `cpp_port.md` is the history of the port of the compiler to C++,
-  decided on 19 Nov 2026. It records the decisions (stage by stage
-  with the frozen Python compiler as the byte-identical reference, the
-  scope, which since 21 Nov 2026 takes in the simulator, the tests,
-  and the fuzzers, the hand-written parser, and the build), how each
-  stage is checked, the order of the stages, the surveys and groups of
-  steps 4 to 7, and their status.
 - `optimizations/` has one document per optimization, each with what
   it does, a before-and-after example captured from a compile, when it
   applies, and what it leaves alone. `optimizations/README.md` opens
@@ -80,23 +72,23 @@ write C for c6502.
   stages and the two asm optimizer runs, one value followed from a C
   variable to a zero-page byte, and how the fixed points repeat), then
   indexes the documents alphabetically and in pipeline order.
-  cpp/tests/test_optimization_docs.cpp fails when that order no longer
-  matches the order `c6502cpp pass-order` gives for the optimizer's
+  cpp/tests/test_optimization_docs.cpp fails when that order doesn't
+  match the order `c6502cpp pass-order` gives for the optimizer's
   drivers, or when a document is missing from the index.
-- `leaf_zp_abi.md` is the design for `[[c6502::zp_abi]]` and the
-  call-graph-disjoint zero-page allocator, which gives a leaf function
-  a bare-RTS prologue and epilogue when its argument bytes fit in a
-  private zero-page slice.
-- `sim_findings.md` lists the bugs and gaps found by running the 6502
-  simulator across the chapter corpus, most of them fixed since. The
-  ones still open are the categories of `sim_skips()` in
-  cpp/tests/sim_chapters.cpp.
+- `leaf_zp_abi.md` is the design of the zp_abi calling convention. It
+  follows the convention through the compiler, from the `ParamLayout`
+  that `select_abi` gives each function, through the argument writes
+  at a call and the callee's parameter slots, to the call-graph-disjoint
+  slot allocation and the frame that prologue synthesis leaves out.
+- `sim_findings.md` gives the reason for each category of chapter
+  program that the 6502 simulator can't run, which are the categories
+  of `sim_skips()` in cpp/tests/sim_chapters.cpp.
 
 ## Reference grammars
 
 `docs/*_grammar.txt` are reference documentation for the spec
 grammars that the C parser implements. The parser's LALR tables are
-in cpp/generated/c99_lalr.cpp, which is now the grammar's source, and
+in cpp/generated/c99_lalr.cpp, which is the grammar's only source, and
 its descent is in cpp/src/parser*.cpp. No tool parses the grammar
 files. They exist so the parser's choices (operator precedence,
 dangling-else resolution, cast-vs-paren disambiguation) can be

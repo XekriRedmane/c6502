@@ -97,10 +97,10 @@ function ends up as `LDA s; EOR #$FF; CLC; ADC #$01; STA s; RTS`.
   that writes its flag, so a `BEQ` after an `LDA` reads only the Z the
   `LDA` set, and C and V from an `ADC` before the `LDA` are dead there.
   Zork's `instr_insert_obj` and `remove_obj`
-  (examples/zork/objects.c) had each kept a dead `CLC; ADC
-  #k; TXA; ADC #$00`, an object's address plus a member's offset that
-  `LDY #k` had replaced, 6 bytes, until the pass
-  stopped counting such a branch as a read of every flag. For the
+  (examples/zork/objects.c) each have a dead `CLC; ADC #k; TXA; ADC
+  #$00`, an object's address plus a member's offset that `LDY #k`
+  replaces, 6 bytes, which would stay if such a branch counted as a
+  read of every flag. For the
   other instructions only N and Z have to be dead (`flags_dead_at`).
 - A `TXA` or `TYA` whose flags a branch reads can still go when the
   last flag-setting instruction before it, in the same block, wrote
@@ -118,8 +118,8 @@ A non-volatile load into A through a zero-page pointer, `LDA (p),Y`,
 goes when A and N/Z are dead after it, and, for the form with a
 constant index that sets Y with `LDY #k` first, Y is dead too.
 `X1 = (uint8_t)((uint16_t)Q->name >> 8)` reads the member's two
-bytes, and the low byte's load had stayed: `LDY #0; LDA (Q),Y; INY;
-LDA (Q),Y` is now `LDY #1; LDA (Q),Y`.
+bytes, and the rule turns `LDY #0; LDA (Q),Y; INY; LDA (Q),Y` into
+`LDY #1; LDA (Q),Y`.
 
 The sweep repeats inside one call because another pass in the same
 round, such as [volatile read to CMP](volatile_void_read_cmp.md), can

@@ -3,8 +3,7 @@
 [README.md](README.md) describes what is here, where the tests are,
 and what each game's plays compare.
 
-The repository has no Python, so a new test is a doctest case. A test of a
-compile's text, its errors, or its command line goes in
+A new test is a doctest case. A test of a compile's text, its errors, or its command line goes in
 cpp/tests/test_<topic>.cpp, and a test of a program's run goes in
 cpp/tests/test_<topic>_sim.cpp, through `suite::build_sim`
 (cpp/tests/sim_case.h).

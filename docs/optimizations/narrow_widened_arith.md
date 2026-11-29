@@ -18,9 +18,9 @@ unread high byte that is computed inline, but a multiply is a call of
 a runtime helper, and no asm pass turns a call of `mul16` into one of
 `mul8`. Doing the multiply at one byte in TAC makes it a call of
 `mul8`, and the function body in the example below drops from 20
-bytes to 14. For a subtract, as in `uint8_t d = a - b;`, the asm-level passes
-now remove the high byte by themselves, and the final code is the
-same with this pass disabled.
+bytes to 14. For a subtract, as in `uint8_t d = a - b;`, the
+asm-level passes remove the high byte by themselves, and the final
+code is the same with this pass disabled.
 
 ## Example
 
@@ -135,11 +135,12 @@ An operand that isn't SSA-renamed, such as a global, is read at the
 narrow operation, so the pass checks that nothing between the wide
 operation and the matched `Truncate` writes it. It finds the
 `Truncate` by identity. Looking it up as the last definition of its
-result, as it once did, found a different `Truncate` when a global is
-written on two paths. Lode Runner's `check_for_input`
+result would find a different `Truncate` when a global is written on
+two paths. Lode Runner's `check_for_input`
 (examples/lode_runner/input.c) halves `ALIVE` in three cases of a
-switch, and only the last one had become `LSR ALIVE`. The other two
-had stayed `LDA #$00; LSR; ROR ALIVE`, 12 bytes in all.
+switch, and with that lookup only the last one would become `LSR
+ALIVE`. The other two would stay `LDA #$00; LSR; ROR ALIVE`, 12 bytes
+in all.
 
 ## What it leaves alone
 
@@ -173,11 +174,10 @@ instructions (`LDA hi; LSR; LDA lo; ROR`).
 `tac_to_asm` also compares only the low bytes of `==` and `!=` that
 either operand can have nonzero (`significant_bytes`), since the bytes
 above them are 0 in both. In `(b & 0x80) != 0` the `int` operand has
-one such byte and 0 has none, so the comparison is one byte. Before
-this, the high bytes, which the asm already knew were 0, took `LDA
-#$00; CMP #$00; BNE`. Zork's `instr_jin` compares two bytes, which
-C promotes to `int`, and now `LDA OPERANDS+2; CMP (p),Y; BEQ` does
-it.
+one such byte and 0 has none, so the comparison is one byte, with no
+`LDA #$00; CMP #$00; BNE` for the high bytes, which are known to be
+0. Zork's `instr_jin` compares two bytes, which C promotes to `int`,
+and `LDA OPERANDS+2; CMP (p),Y; BEQ` does it.
 
 [Truncate of an extend](truncate_extend_fold.md) is the case with no
 operation in between.

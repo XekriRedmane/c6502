@@ -12,8 +12,8 @@ C promotes a byte to `int` before `&`, so `(mode & 0x3F) < 3`
 compares two `int`s. The [comparison and jump
 fold](cmp_zero_jump_fold.md) narrows a comparison to one byte when
 each operand is a `ZeroExtend` of a byte or a constant from 0 to 255,
-and the result of the `&` is neither. The comparison was a signed
-16-bit subtraction with an overflow test. Once the `&` is a byte
+and the result of the `&` is neither. Without this pass, the
+comparison is a signed 16-bit subtraction with an overflow test. Once the `&` is a byte
 operation and a `ZeroExtend`, the comparison narrows on the next
 round of the fixed point and becomes `CMP #3; BCS`.
 
@@ -49,8 +49,8 @@ Label(.if_end@0)
 Ret(None)
 ```
 
-The first `ZeroExtend` is left for dead-store elimination. The
-assembly had been
+The first `ZeroExtend` is left for dead-store elimination. Without
+the pass, the assembly is
 
 ```
    LDA   mode
@@ -69,7 +69,7 @@ assembly had been
    RTS
 ```
 
-and is now
+and with it the assembly is
 
 ```
    LDA   mode

@@ -63,23 +63,7 @@ None.
 
 No bug was hit. These cost bytes against the original:
 
-1. **`place /= 10` calls `udivmod16`.** num_to_decimal's `value /
-   place` and `value % place` share one call, and dividing the place
-   by 10 makes a second, so a number takes 10 helper calls.
-   num_to_decimal is 125 bytes, where the original's repeated
-   subtraction is 132 bytes and the old C's was 111 and a 10-byte
-   table of the places. A 16-bit value divided by the constant 10 could
-   be done inline, and a loop over the five places, which are
-   constants, could be unrolled into five divisions by constants.
-
-   On 19 Nov 2026 num_to_decimal was rewritten with the new builtin
-   `__c6502_bin_to_bcd`, which converts the value to five packed BCD
-   digits with one call of the runtime helper `bin16_to_bcd` (46
-   bytes, docs/builtins.md). The loop reads each digit from a nibble,
-   and the function is 96 bytes. It wrote the same five bytes as the
-   version with `/` and `%` for all 65536 values, in the simulator,
-   in both pipelines. A division of a 16-bit value by a constant is
-   still a helper call.
+1. **A 16-bit value divided by a constant calls `udivmod16`.**
 
    ```c
    #include <stdint.h>
@@ -91,19 +75,22 @@ No bug was hit. These cost bytes against the original:
    }
    ```
 
-2. **`(space + 1) / 2`, with `space` a `uint8_t`, is a 9-bit shift
-   right**, an add of 1 with the carry into a high byte, `LSR` of the
-   high byte, and `ROR` of the low. The original's `LSR; ADC TEXT_COL`
-   takes in the rounding as the carry, which is the same sum.
-   print_centered_plus_col is 42 bytes, against the original's 19.
+   `v / p` and `v % p` share one call, and dividing the place by 10
+   makes a second, so a number takes 10 helper calls. A 16-bit value
+   divided by the constant 10 could be done inline, and a loop over
+   the five places, which are constants, could be unrolled into five
+   divisions by constants. num_to_decimal converts the value with the
+   builtin `__c6502_bin_to_bcd` instead, which makes one call of the
+   runtime helper `bin16_to_bcd` (46 bytes, docs/builtins.md), and
+   reads each digit from a nibble. It is 96 bytes, where the
+   original's repeated subtraction is 132.
 
-   This was fixed on 19 Nov 2026 (docs/optimizations/carry_halve.md):
-   the add's carry is the sum's ninth bit, so `CLC; ADC #1; ROR`
-   computes the quotient. The same day, `40 - s[0]` subtracted the
-   byte through the pointer instead of a copy of it
-   (docs/optimizations/cmp_through_tmp_fold.md), and the function is
-   30 bytes. It still adds 1 where the original's `ADC` takes in the
-   bit its `LSR` shifts out.
+2. **`(space + 1) / 2`, with `space` a `uint8_t`, adds 1 before it
+   halves.** The add's carry is the sum's ninth bit, so `CLC; ADC #1;
+   ROR` computes the quotient (docs/optimizations/carry_halve.md),
+   where the original's `LSR; ADC TEXT_COL` takes in the rounding as
+   the carry, which is the same sum. print_centered_plus_col is 30
+   bytes, against the original's 19.
 
    ```c
    #include <stdint.h>
@@ -111,46 +98,9 @@ No bug was hit. These cost bytes against the original:
    void f(uint8_t space) { COL += (space + 1) / 2; }
    ```
 
-3. `s + s[0] + 1` on a `const uint8_t *` adds the byte, carries into
-   the high byte, adds 1, and carries again, where the original sets
-   the carry and does one `ADC`. next_string is 27 bytes.
-
-   This was fixed on 19 Nov 2026 (docs/optimizations/carry_in_add.md),
-   and next_string is the original's `SEC; ADC`, 17 bytes.
-
-   The same day next_string was inlined into its two callers
-   (docs/optimizations/inline_functions.md). display_message is 58
-   bytes and display_message_loop 95, 5 fewer than the 17-byte
-   next_string and callers of 52 and 89 bytes that call it. The
-   inlined copy first came out 11 bytes longer, because
-   loop_counter_to_x took msg's high byte, which `carry_in_add`
-   steps with one `INC`, for a loop counter and kept it in X around
-   each of the four calls. The tests of `*msg` after the step then
-   read through the old high byte, 256 bytes below the string, and
-   the forest script's run differed from the original's. That was
-   fixed the same day (docs/optimizations/loop_counter_to_x.md).
-
-4. print_string and display_message_loop copy their pointer parameter
-   into a local pair before the loop that steps it. print_string is 38
-   bytes against PRINT_STRING's 18.
-
-   On 19 Nov 2026 display_message_loop came to keep its pointer in
-   `next_string@ret`, where next_string returns the next one
-   (docs/optimizations/ret_slot_coalescing.md), so the copy after each
-   call of next_string went, and so did display_message's. The copy of
-   the argument into that pair at entry stays, since the loop reads
-   through it. print_string is unchanged.
-
-These were fixed on 19 Nov 2026 too, and weren't listed:
-
-- print_bottom_centered kept its argument's low byte in a local
-  across its two constant stores. The constants go through Y now,
-  since the tail call reads X (docs/optimizations/via_a_store_fold.md),
-  and the function is the original's 11 bytes.
-- display_message copied `msg` into a second local pair at the top of
-  each pass and stepped it through a third. Move coalescing gives the
-  copy one pair (docs/optimizations/coalescing.md), and the step is
-  `INC`.
+3. print_string and display_message_loop copy their pointer parameter
+   into a local pair at entry, before the loop that steps it.
+   print_string is 38 bytes against PRINT_STRING's 18.
 
 ## Size
 
@@ -172,31 +122,15 @@ From `c6502cpp objdump -t` of `text.o` (before linking), against `main.lst`.
 | SET_TEXT_WINDOW_UPPER_LEFT_ALL, _LOW, SET_TEXT_WINDOW_UPPER_LEFT | 18 | set_text_window_upper_left | 11 |
 | **Total code** | **553** | | **605** |
 
-The C's bytes are the symbol sizes of `c6502cpp nm -S text.o`. Before the
-rewrite into plain C on 18 Nov 2026, the unit was 668 bytes of code
-and 10 of data. It was 729 bytes after the rewrite, and 692 once c6502
-shared one call of `udivmod16` between a `/` and a `%` and divided a
-byte by 2 without `sdivmod16`. On 19 Nov 2026 it was 642, after the
-fixes listed under "Compiler bugs and gaps", 613 once
-num_to_decimal used `__c6502_bin_to_bcd`, and 605 once c6502
-inlined next_string and set_text_window_scroll into their callers. The linker adds
-`bin16_to_bcd`'s 46 bytes to the program from the runtime library,
-where it added `udivmod16`'s 49 before.
+The C's bytes are the symbol sizes of `c6502cpp nm -S text.o`. The
+linker adds `bin16_to_bcd`'s 46 bytes to the program from the runtime
+library.
 
 ## Checked against the original
 
-The differential test described in notes/hrcg.md also calls each text
-routine on both programs with the same arguments and compares events
-and memory: num_to_decimal for 13 values, display_message for every
-message 0-$3B, print_string, print_bottom_centered, and
-print_centered_plus_col on five strings, the window and control
-routines, scroll_status_line, text_renderer and text_renderer_no_pause
-on STATUS_BORDER_DATA and UI_TEXT_STREAM, and text_renderer on a
-stream with every kind of byte and a $7E pause, which runs the title
-tune and the status bar. Every case matched. The test patches $7A49 to
-`JMP TUNE_ADVANCE` in both programs, as INIT_GAME_STATE leaves it. The test ran on the C
-as it was before the rewrite into plain C on 18 Nov 2026, and the
-rewrite was checked only with the six scripts of TestRuns.
+The six scripts of cpp/tests/test_ali_baba_sim.cpp run the text
+routines through the game and compare their events and hi-res page 1
+with the original's.
 
 ## Where the original's comments and code disagree
 
@@ -216,5 +150,5 @@ rewrite was checked only with the six scripts of TestRuns.
   when that column is at or left of the cursor. The line feed on row
   23 scrolls the window. The saved column is 0 whenever the game sends
   it, because the game's only ctrl-B is in s_PRINT_FONT_CHAR, which
-  ends with a ctrl-D that zeroes it (report_hrcg's scan of the
-  strings).
+  ends with a ctrl-D that zeroes it.
+

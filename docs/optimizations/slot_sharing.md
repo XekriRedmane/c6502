@@ -149,8 +149,8 @@ add_pages:
 ```
 
 `forward` passes its parameter on in `add_page`'s bytes and shrinks
-from 15 bytes to 3. Before, it also had to keep `first` out of A
-while it copied `p`. `add_pages` keeps `p` in `forward`'s bytes,
+from 15 bytes to 3. Without the share, it would also have to keep
+`first` out of A while it copies `p`. `add_pages` keeps `p` in `forward`'s bytes,
 which `forward` and `add_page` leave alone, so the loop loses the
 8-byte, 12-cycle copy before each call, and the `EQU` lines name 5
 zero-page bytes instead of 8. `add_pages` can't share its own parameter `p`
@@ -189,9 +189,9 @@ first, since such a parameter is what brings rule 3 into force for
 the others. In Zork's `decode.c`, `store_result` passes its parameter
 on to `push` while it's live across `get_next_code_byte`, in
 `pages.c`, so it can't share `push`'s bytes. `var_get` keeps the
-value it pops in them across `push(value)`, which `store_result`'s
-parameter had made fail rule 3 as well. Each function keeps at most one value in a set of
-shared bytes.
+value it pops in them across `push(value)`, which would fail rule 3
+as well if `store_result`'s parameter stayed. Each function keeps at
+most one value in a set of shared bytes.
 
 ## Across units
 

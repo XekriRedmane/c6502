@@ -32,8 +32,7 @@ X and a second index uses Y. Each dropped `LDX zp` saves 2 bytes and
 3 cycles, and `DEX` in place of `DEC zp` saves 1 byte and 3 cycles.
 The `STX` / `LDX` pair around a call costs 4 bytes and 6 cycles, so
 the gain per iteration depends on how many reloads the loop had. The
-pass was written for the outer loop of
-`examples/refresh_hit_entities.c`.
+outer loop of `examples/refresh_hit_entities.c` is its main case.
 
 ## Example
 
@@ -147,13 +146,11 @@ pattern, and promotes only the first one it finds.
 - `M` isn't a byte of a `(zp),Y` pointer the function reads or
   writes through. Such an access reads `M` too, and names the
   pointer by its address, which the pass resolves each slot's
-  symbol to. On 19 Nov 2026 the pass took the high byte of `msg`
-  in `msg = msg + msg[0] + 1` for a counter, since `carry_in_add`
-  leaves one `INC` on it, and the reads through `(msg),Y` after
-  the step went to the old page. Ali Baba's `map_value_to_string`
-  and, once next_string was inlined, `display_message_loop` were
-  compiled that way (cpp/tests/test_loop_counter_to_x_sim.cpp, from
-  tests/test_loop_counter_to_x.py's `TestPointerHighByteSim`).
+  symbol to. Without this check, the pass would take the high byte
+  of `msg` in `msg = msg + msg[0] + 1` for a counter, since
+  `carry_in_add` leaves one `INC` on it, and the reads through
+  `(msg),Y` after the step would go to the old page, as in Ali Baba's
+  `map_value_to_string` (cpp/tests/test_loop_counter_to_x_sim.cpp).
 - For a `DEC` step, the next instruction after any labels is a `BEQ`,
   `BNE`, `BMI`, or `BPL` whose target, after following jumps, is one
   of the `LDX M` reloads. That reload is the loop top. None of the

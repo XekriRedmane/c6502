@@ -96,7 +96,8 @@ leaves it in.
 
 A divide and a remainder that call a helper share one call the same
 way. Ali Baba's `num_to_decimal` is `digit = value / place; value %=
-place;` on 16-bit values, which called `udivmod16` twice. For
+place;` on 16-bit values, which would otherwise call `udivmod16`
+twice. For
 
 ```c
 #include <stdint.h>
@@ -104,7 +105,7 @@ uint16_t q;
 uint16_t digit(uint16_t v, uint16_t place) { q = v / place; return v % place; }
 ```
 
-the code had been
+the code with two calls is
 
 ```
 digit:
@@ -133,7 +134,7 @@ digit@run1:
    JMP   udivmod16
 ```
 
-and is now
+and the code with one call is
 
 ```
 digit:

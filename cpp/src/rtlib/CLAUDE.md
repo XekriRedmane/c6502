@@ -18,9 +18,10 @@ what has to change together when a helper changes.
   table in docs/architecture.md, "The helpers' exchange block". The
   tests through linked C catch a mismatch between the first two in
   behavior, but nothing compares the comment or the table with the
-  code, so change all three together. A 6502 version of a helper that the
-  simulator runs as a hook now (the 64-bit and floating-point ones)
-  has to take the layout the hook reads in cpp/src/sim/runtime.cpp.
+  code, so change all three together. A 6502 version written for a
+  helper that the simulator runs as a hook (the 64-bit and
+  floating-point ones) has to take the layout the hook reads in
+  cpp/src/sim/runtime.cpp.
 - A helper that sets the decimal flag has to be named in
   `decimal_mode_helpers`, or the IR checks reject its `SetDecimal`.
   test_rtlib_helpers.cpp checks that `bin16_to_bcd` is the only one,

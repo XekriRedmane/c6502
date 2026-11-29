@@ -20,9 +20,9 @@ zp`, and `STX D` saves the whole `LDA`.
 
 None of the 657 C files under `tests/chapter_*/valid/` and
 `examples/` makes this pass change anything. The listing below
-is the input of the unit test `test_loop_with_dex_buggy_pattern`, now
-in cpp/tests/test_x_save_slot_load_calls.cpp, with the slot names `M` and
-`zpabi_callee_slot` renamed to look like compiler output.
+is the input of the unit test `test_loop_with_dex_buggy_pattern` in
+cpp/tests/test_x_save_slot_load_calls.cpp, with the slot names `M`
+and `zpabi_callee_slot` renamed to look like compiler output.
 
 ## Example
 

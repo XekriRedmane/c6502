@@ -10,13 +10,7 @@ descriptions of the code are in the READMEs and docs/.
 c6502 is a C23 compiler that targets the MOS 6502. The compiler is
 written in C++, in cpp/, and its build makes one executable,
 `c6502cpp`, which holds the compiler, the assembler, the linker, nm,
-objdump, the TAC interpreter, a 6502 simulator, and the fuzzers. It
-was ported from a Python compiler stage by stage
-([docs/cpp_port.md](docs/cpp_port.md)). Group R of step 8 of the port
-removed the Python compiler, and group R of step 9 removed the rest of
-the repository's Python. Building, running, and testing the compiler
-need no Python, and the only Python file left is the ruminate skill's
-.claude/skills/ruminate/scripts/extract-conversations.py.
+objdump, the TAC interpreter, a 6502 simulator, and the fuzzers.
 
 ## Where the descriptions are
 
@@ -122,11 +116,10 @@ has to allow for that.
   ```
 
 - The C grammar exists only as the LALR table in
-  cpp/generated/c99_lalr.cpp, which Lark computed from the Python
-  parser's grammar before the port removed it. No source is left to
-  generate it from, so a change to the grammar is made in the table by
-  hand, and in the descent in cpp/src/parser_*.cpp, which follows the
-  table's rule names. The `docs/*_grammar.txt` files are reference
+  cpp/generated/c99_lalr.cpp. The repository holds no grammar file
+  that a tool generates the table from, so a change to the grammar is
+  made in the table by hand, and in the descent in
+  cpp/src/parser_*.cpp, which follows the table's rule names. The `docs/*_grammar.txt` files are reference
   documentation that no tool reads.
 - A pass that's added to `-O` or moved needs the pipeline-order list
   in [docs/optimizations/README.md](docs/optimizations/README.md)

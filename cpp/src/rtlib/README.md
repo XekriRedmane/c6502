@@ -37,11 +37,9 @@ so it's named in `decimal_mode_helpers`, and the IR checks
 [docs/builtins.md](../../../docs/builtins.md) gives its algorithm,
 bytes, and cycles.
 
-The helpers were Python, in rtlib/helpers.py, until step 9 of the port
-([docs/cpp_port.md](../../../docs/cpp_port.md)).
-cpp/tests/frozen/rtlib_helpers.txt is their dump from then, and
+cpp/tests/frozen/rtlib_helpers.txt is a dump of the helpers, and
 cpp/tests/test_rtlib_helpers.cpp checks that the builders give it and
-that the footprints are the ones Python measured.
+that each helper's footprint is the number the test lists for it.
 
 The simulator's runtime (cpp/src/sim/runtime.h) assembles every helper
 at `$E000` with `sim::assemble`, lays `icall` (`JMP (DPTR)`) after
@@ -49,5 +47,5 @@ them, and runs a helper with no 6502 code (the 64-bit and
 floating-point ones) as a hook at a trap address after that.
 cpp/tests/test_runtime_helpers_sim.cpp tests the helpers through the
 harness, cpp/tests/test_runtime_library_sim.cpp through linked C, and
-cpp/tests/test_bin_to_bcd_sim.cpp runs `bin16_to_bcd` on the C++ CPU
-for all 65536 inputs, with its cycles.
+cpp/tests/test_bin_to_bcd_sim.cpp runs `bin16_to_bcd` on the
+simulator's CPU for all 65536 inputs, with its cycles.

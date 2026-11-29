@@ -78,7 +78,7 @@ the third goes past the multiply's reload of that byte, which saves 3
 cycles on the way to `mulu16`. No branch reaches the high-byte test
 at `.if_else@5` any more, and [unreachable code
 drop](unreachable_drop.md) removes it with the low-byte load after
-it. That's 6 bytes in each of `instr_mul` and `instr_div`, which now
+it. That's 6 bytes in each of `instr_mul` and `instr_div`, which then
 test `b` the way Zork's code does. The `CMP #$00` after each load of
 the high byte goes later, in [redundant compare](redundant_compare.md).
 

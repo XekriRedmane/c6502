@@ -11,13 +11,13 @@ the rules in
 writes every byte through the pointer itself, and the copies into
 DPTR go. It doesn't run in the unoptimized pipeline.
 
-With one copy, the second byte was left going through DPTR for two
-reasons. A store through a pointer ends every fact memory value
-propagation holds, since the stored byte could be one of the
-pointer's, so after the first byte of `P->gold = 0` nothing showed
-that DPTR still copied `P`. And the register allocator gave a pointer
-parameter's bytes to another value once the copy into DPTR had read
-them, so the low byte of `r->gold` went into `r`'s own byte. A copy
+With one copy, the second byte would go through DPTR for two reasons.
+A store through a pointer ends every fact memory value propagation
+holds, since the stored byte could be one of the pointer's, so after
+the first byte of `P->gold = 0` nothing shows that DPTR still copies
+`P`. And the register allocator gives a pointer parameter's bytes to
+another value once the copy into DPTR has read them, so the low byte
+of `r->gold` would go into `r`'s own byte. A copy
 before each byte reads the pointer after the earlier bytes, which
 keeps it alive to the last one and gives each byte a fact of its own.
 

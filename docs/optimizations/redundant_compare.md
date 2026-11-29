@@ -202,7 +202,7 @@ That's `if ((c = KBD) < 0x80)` in Ali Baba's `select_input_mode`, and
 `SEC; LDA MOB_PTR+1; SBC #$01; BCS .loop@3_start` becomes `LDA
 MOB_PTR+1; BNE .loop@3_start` at the bottom of three loops over a
 group in `ai_choose_target`. Both listings are from two compiles,
-before and after the rewrite was added.
+without and with the rewrite.
 
 A signed byte compare of a value that a branch has shown to be
 nonnegative drops its overflow test (`signed_compare_of_nonnegative`).
@@ -240,8 +240,8 @@ void g(int8_t c) { if (c < 0) return; if (c > 0x1C) h(); }
 Ali Baba's `handle_mob_encounter` and `resolve_attack` test a value
 they have checked for a negative this way.
 
-The pass doesn't check for a volatile operand. According to the
-module docstring, none can reach it, because `volatile_void_read_cmp`
+The pass doesn't check for a volatile operand. None can reach it,
+because `volatile_void_read_cmp`
 turns a volatile read into a compare only when the flags are dead, so
 a compare of a volatile operand is never followed by a branch.
 

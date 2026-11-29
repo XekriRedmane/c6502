@@ -53,10 +53,7 @@ the same jump.
 `.if_end@6` and `.if_end@4` label the same instruction, so the two
 jumps go to the same place. The `* 4` path shifts once and joins the
 `* 2` path, as Zork's code does, 4 bytes shorter. In the whole
-linked interpreter it takes 41 bytes off. When the pass was added, it
-made the first Zork session run 35,000 cycles longer, 0.09%. That
-count hasn't been measured again since arguments began arriving in A
-and X.
+linked interpreter it takes 41 bytes off.
 
 ## When it applies
 

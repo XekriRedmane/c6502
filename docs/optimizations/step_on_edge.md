@@ -49,9 +49,10 @@ Binary(-, @3.i.2, 1uc, @3.i.2)
 Jump(.loop@0_start)
 ```
 
-The loop's step and test were `LDA i; SEC; SBC #1; STA t; LDA i; CMP
-first; BNE more; RTS; more: LDA t; STA i; JMP loop`, 21 bytes, and are
-now `LDA i; CMP first; BNE more; RTS; more: DEC i; JMP loop`, 12.
+The rewrite takes the loop's step and test from `LDA i; SEC; SBC #1;
+STA t; LDA i; CMP first; BNE more; RTS; more: LDA t; STA i; JMP
+loop`, 21 bytes, to `LDA i; CMP first; BNE more; RTS; more: DEC i;
+JMP loop`, 12.
 
 ## When it applies
 

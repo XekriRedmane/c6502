@@ -97,7 +97,8 @@ between, and a label in between is reached that way on every path in
 `BMI`. A must be dead on both paths, and N and Z too, since without the
 `AND`, Z comes from all of A. In Zork's `ascii_to_zchar`
 (examples/zork/input.c), `a = get_alphabet_for_char(c) -
-1; if (a & 0x80)` was `SEC; SBC #$01; STA a; AND #$80; BEQ`, and
+1; if (a & 0x80)` is `SEC; SBC #$01; STA a; AND #$80; BEQ` without
+the rewrite, and
 `get_alphabet_for_char` tests `c & 0x80` after an `ORA #$00` that tests
 `c == 0`, 8 bytes in the two with the reloads of A that then go.
 

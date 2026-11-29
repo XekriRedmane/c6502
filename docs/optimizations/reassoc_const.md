@@ -11,7 +11,7 @@ Constant folding can't combine the two constants on its own, because
 they sit in different instructions with a variable between them.
 Each multi-byte add on the 6502 is a load, an `ADC`, and a store per
 byte, so dropping one of the two adds removes that whole chain. The
-case that motivated the pass is an address. Once the
+pass's main case is an address. Once the
 [static const fold](static_const_fold.md) and the const-array
 subscript fold in [constant folding](constant_folding.md) have
 turned a `static uint8_t * const` base and a `static const` row

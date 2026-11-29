@@ -25,8 +25,7 @@ one of the unit's global or address-taken functions. One of those
 that leads to `G` would make a cycle through `G`'s call, which the
 linker rejects, since `G` is off every cycle and makes no
 `save_hardware_stack` call. So such a call may write `F@ret` only when
-some entry point calls `F` without leading to `G`. The module
-docstring has the rest of the conditions.
+some entry point calls `F` without leading to `G`.
 
 ## Example
 

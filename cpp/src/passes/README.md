@@ -327,7 +327,7 @@ that module's header, such as `asm_liveness.a_dead_at` for
   computed (`FnInfo`), compares two ends only when their last
   instructions have the same shape, and finds the other functions that
   end with a form in a table by length, which gives the same choices
-  in the same order. Without them the search once took a quarter of
+  in the same order. Without them the search would take a quarter of
   guards.c's compile.
 - `short_jumps.h` — `apply_short_jumps`. Runs once right after
   `expand_long_branches`. A `JMP .L` or a `JumpTable` entry `.L`
@@ -363,11 +363,10 @@ that module's header, such as `asm_liveness.a_dead_at` for
   is `Data` / `ZP`, `src` is a CMP-supported addressing mode that
   the intervening LDA can't clobber, and `other` provably can't
   alias `tmp`. Headline source: `beam_y == floor_y_table[idx]` —
-  the RHS stages through a local before the LDA-LHS / CMP-tmp;
-  IndexedData on the right is exactly the addressing mode CMP can
-  consume directly once `Emitter::compare` (cpp/src/asm_emit.cpp) and
-  the simulator's assembler (cpp/src/sim/assembler.cpp) dispatch
-  IndexedData (added alongside this pass).
+  the RHS stages through a local before the LDA-LHS / CMP-tmp.
+  IndexedData on the right is an addressing mode CMP takes directly,
+  and `Emitter::compare` (cpp/src/asm_emit.cpp) and the simulator's
+  assembler (cpp/src/sim/assembler.cpp) both handle it.
   An `ADC` / `SBC` / `AND` / `ORA` / `EOR` of the temporary folds the
   same way for an immediate, `Data` / `ZP`, `IndexedData`, or
   `IndirectZpY` source, the last with a Y-safe `other` (`40 - s[0]`
@@ -582,9 +581,8 @@ that module's header, such as `asm_liveness.a_dead_at` for
 - `memory_value_propagation.h` —
   `apply_memory_value_propagation`. CFG-aware forward dataflow
   that tracks ZP-cell → recomputable-source equivalences and
-  rewrites reads at use sites. Subsumes the former
-  `indirect_base_prop` (DPTR-stage rewrite, now CFG-wide) and
-  overlaps with `apply_remat` for Imm / Data / ImmLabel sources.
+  rewrites reads at use sites. It overlaps with `apply_remat` for
+  Imm / Data / ImmLabel sources.
   It has two families of rewrites. An `Indirect` / `IndirectY`
   operand becomes `IndirectZp(N)` / `IndirectZpY(N)` when DPTR's
   bytes are shown equal to a stable zero-page pair at `N`. A read
@@ -597,8 +595,7 @@ that module's header, such as `asm_liveness.a_dead_at` for
   pass and `apply_remat` count an operand lowered with an `LDY #off`
   setup (`Indirect`, `IndirectZp`, `Frame`, `Stack`) as a write to Y
   (`asm_liveness.sets_up_y`), so an `abs,Y` load isn't reused past
-  one. Before that, `floor_enemy_draw` read `proj_screen_col,Y`
-  after a `(zp),Y` access had loaded Y with 0.
+  one.
   A read of a `__local_*` slot holding a copy of a zero-page byte the
   linker doesn't move (not a `__zpabi_*` or `__local_*` slot) reads
   that byte, when every read of the slot's web can, so the store
@@ -740,8 +737,8 @@ that module's header, such as `asm_liveness.a_dead_at` for
   taken stores its result in a zero-page object of its own, `F@ret`
   (a `[[c6502::zeropage]]` static with no initial bytes), and each
   call copies it from there. Runs on the unoptimized TAC in
-  `translate_for_codegen`, which the CLI's compiles and the simulator
-  harness's both run in c6502cpp, before `plan_zero_page` places the
+  `translate_for_codegen`, which both the CLI's compiles and the
+  simulator harness's run, before `plan_zero_page` places the
   objects.
   `memory_value_propagation.copied_pointer_operand` then reads
   through `F@ret` where the copy still holds it.
@@ -1011,11 +1008,10 @@ that module's header, such as `asm_liveness.a_dead_at` for
 - `via_a_store_fold.h` — `apply_via_a_store_fold`. Folds
   `Mov(Reg(X), Reg(A)); Mov(Reg(A), Data|ZP)` to `Mov(Reg(X),
   Data|ZP)` (TXA;STA → STX), same shape for Y, when A and the flags
-  are dead at the next instruction. Recovers what
-  `x_save_slot_load`'s Pass 3 mem-to-mem case used to do directly
-  before `split_mem_to_mem` started breaking the mem-to-mem apart.
-  That pass rewrites the load half of a split move from X's save
-  slot to `TXA` and leaves the `STA` in place.
+  are dead at the next instruction. `split_mem_to_mem` breaks a
+  memory-to-memory move apart, and `x_save_slot_load` rewrites the
+  load half of a split move from X's save slot to `TXA` and leaves
+  the `STA` in place, which is the shape this pass folds.
   `apply_copy_through_index`, run once after the jump tables, turns
   `STA t; LDA M; STA D; LDA t` into `LDX M; STX D` (or Y) when `t` is
   the function's own slot, dead after, X (or Y) is dead, and N/Z are
@@ -1585,7 +1581,7 @@ Errors raised (`TypeCheckError`):
 - Wrong call arity.
 - Mismatched binary-operator operand types (only when neither is an
   object type — every Int/Long/UInt/ULong/Float/Double mix is handled
-  by promotion now).
+  by promotion).
 - Initializer / cast / return-value types not assignable.
 - Cast target isn't an object type (no `FunType` casts).
 - Incompatible redeclaration of an object or function (signature
@@ -1694,12 +1690,8 @@ expansion writes (`expand_decimal_arith`), and
 
 The compound-node lowerings are deliberately naive. Each `Mov` with
 a `Stack` or `Frame` operand is self-contained and carries its own
-`LDY` setup, where the emit before asm2 used `INY` and similar
-byte-saving tricks (`y_peephole` now turns such an `LDY` into `INY`
-on the text when Y holds one less). When the lowering moved here,
-that cost 1 byte per `FunctionPrologue` save-FP step and 2 bytes per
-non-trivial `Ret` restore-FP step compared with the old emit.
-`prologue_size` / `ret_size` in cpp/src/sim/assembler.cpp mirror the
+`LDY` setup, and `y_peephole` turns such an `LDY` into `INY` on the
+text when Y holds one less. `prologue_size` / `ret_size` in cpp/src/sim/assembler.cpp mirror the
 same naive lowering, so that `sim::instruction_size`
 (cpp/src/sim/assembler.h, used by `long_branches`) and `sim::assemble`
 (the simulator's assembler) stay byte-aligned with what `asm_emit`
@@ -1736,21 +1728,19 @@ point (see their roster entries).
 
 docs/optimizations/split_mem_to_mem.md describes the pass. The asm IR
 allows a `Mov` whose source and destination are both memory, which
-`asm_emit` writes as `LDA src; STA dst`. That compound form was
-opaque to the instruction-stream peepholes. `redundant_load` couldn't
-see the implicit `LDA`, `apply_and_sign_bit_branch` lost its
-adjacency with the `AND` it folds, and so on. The fix used to be a
-growing list of carve-outs in each pass (`update_for_mov`'s volatile
-branch, `x_save_slot_load`'s Pass 3, `round_trip_load`'s Pattern B).
-Splitting the move at the top of the fixed point lets each pass apply
-its normal logic to the two halves.
+`asm_emit` writes as `LDA src; STA dst`. The instruction-stream
+peepholes match single loads and stores, so the compound form hides
+its implicit `LDA` from `redundant_load`, and it keeps
+`apply_and_sign_bit_branch` from finding the `AND` it folds right
+after the load. Splitting the move at the top of the fixed point lets
+each pass apply its normal logic to the two halves.
 
 A volatile memory-to-memory move stays compound, because splitting
 it would mark both halves volatile and block `redundant_load`, which
-never drops a volatile load. That regressed cases such as the
-`volatile uint8_t y` inner loop in `sfx_tone`, and the volatile
-branch of `redundant_load.update_for_mov` already handles the
-compound move. A self-move `Mov(M, M)` is dropped, as `Emitter::mov`
+never drops a volatile load. In the `volatile uint8_t y` inner loop
+of `sfx_tone`, a split would keep loads that `redundant_load`
+otherwise drops, and the volatile branch of
+`redundant_load.update_for_mov` handles the compound move. A self-move `Mov(M, M)` is dropped, as `Emitter::mov`
 (cpp/src/asm_emit.cpp) drops one at emit time.
 `apply_memory_value_propagation` can make a new memory-to-memory move
 when it puts a tracked value in an operand, and the split at the top
@@ -1802,12 +1792,12 @@ Under `-O`, c6502 hands each eligible function a private range of
 zero-page bytes for its parameters (zp_abi) and body locals,
 allocated so that no two functions on a common caller-callee path
 share a byte. For eligible functions the split into caller-saved and
-callee-saved bytes no longer applies, since no caller's storage
+callee-saved bytes doesn't apply, since no caller's storage
 overlaps the callee's range and the prologue has nothing to save.
 Eligible functions emit as their body and an `RTS`. The user's view
 of the two conventions is in
 [docs/calling_conventions.md](../../../docs/calling_conventions.md),
-and the original design in
+and its design in
 [docs/leaf_zp_abi.md](../../../docs/leaf_zp_abi.md).
 
 ### zp_abi (param passing)
@@ -1969,7 +1959,7 @@ same time.
 - `optimization_asm/optimizer.h` takes `local_pools` and passes each
   function's range to `color_graph` as `allowed_range`. When it's
   set, the regalloc draws colors only from that range, and
-  `lives_across_call` no longer drives the choice of color.
+  `lives_across_call` has no part in the choice of color.
 - `replace_pseudoregisters` leaves private-pool addresses out of the
   callee-save list, since an address in a private pool is safe across
   calls wherever it lands in zero page.
@@ -1999,8 +1989,9 @@ bytes. When the second run spills a byte value of a pooled function
 that the first didn't (`pool_shortfalls` in optimized_front.cpp),
 that function asks for a byte more per such value, and the pools are
 allocated and the second run repeated, up to `kPoolRetries` (3)
-times. Before this, Lode Runner's `guard_find_candidate_row_above`
-took a soft-stack frame for one byte.
+times. Without the retries, Lode Runner's
+`guard_find_candidate_row_above` takes a soft-stack frame for one
+byte.
 
 ### Across units
 

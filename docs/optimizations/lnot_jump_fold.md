@@ -92,8 +92,7 @@ void f(void) { A = !flag; }
 1uc, A)` once the truncate of the extend folds, and the code goes from
 `LDA flag; BEQ .lnot_true@0; LDA #$00; BEQ .lnot_end@1; .lnot_true@0:
 LDA #$01; .lnot_end@1: STA A` to `LDA flag; EOR #$01; STA A`, 6 bytes
-less. That's the listing of two compiles, before and after the rule
-was added.
+less. The two listings are from compiles without and with the rule.
 
 An operand is 0 or 1 when it's an object whose type was `bool` (the
 symbol's `was_bool`, which `erase_bool` in cpp/src/c99_to_tac.cpp sets

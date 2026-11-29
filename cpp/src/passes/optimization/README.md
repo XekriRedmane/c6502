@@ -85,8 +85,7 @@ as `tac_<name>`.
   the one home of `uses_in` / `defs_in` (the Var read and write
   operands of an instruction) and `count_uses(instrs)` (a count of each
   USE-position Var name, built on `uses_in`). Passes that need
-  use-counts or def/use enumeration call these, and several stale
-  local copies were consolidated here.
+  use-counts or def/use enumeration call these.
 - `value_range.h` — `max_value(val, def_of, symbols, ssa_dsts)`:
   the largest value an operand can hold when it can't be negative,
   from its type (an unsigned type's largest value) and, for an SSA
@@ -270,7 +269,7 @@ These run in this order in each sweep of the fixed point.
   block takes it from the new predecessor. Nothing changes when the
   predecessor already has an edge to the successor, or the new edge
   would enter a loop's body past its header. An inlined `return
-  false;` tested by the caller no longer loads 0 and branches on it.
+  false;` that the caller tests then doesn't load 0 and branch on it.
 - `unreachable_code_elimination.h` — `EliminateUnreachableCode` (raw
   FixedpointPass, a forward DFS from ENTRY). It prunes dead Phi args,
   folds singleton Phis to Copies, and drops useless jumps and labels.
@@ -397,8 +396,8 @@ These run in this order in each sweep of the fixed point.
   runs after `sink_and_past_branch` inside the fixed point, because
   sink's strict trio of four instructions (`ZE; AND; Trunc;
   JumpIfMasked`) wouldn't match the narrow form this pass produces, and
-  the AND result would spill across the branch (apply_bobble was one
-  instruction longer when the order was reversed). A `Truncate` of a
+  the AND result would spill across the branch (apply_bobble is one
+  instruction longer with the order reversed). A `Truncate` of a
   comparison becomes the comparison with the narrow dst and its
   operands unchanged (`narrow_compare`), since its result is 0 or 1,
   so `bool b = (x & 0x80) != 0;` gets a 1-byte result.
@@ -410,11 +409,11 @@ These run in this order in each sweep of the fixed point.
   `>>` of such a value (by any count, and a constant count of 8 or more
   is a copy of 0). A 2-byte `*` of two such values reads each operand
   as a `ZeroExtend` of a byte (a `Truncate` of a wide one), so that
-  `tac_to_asm` lowers it as an 8-by-8 loop. `pos / 20` on a byte had
-  called `sdivmod16`, and `price * (((style >> 5) & 3) + 1)` `asr16`
-  and `mul16`. A `<<` by a constant from 0 to 7 of a value whose
-  bound shifted that far is at most 255 is a byte shift too, so the
-  high byte of `(row / 8) << 3` isn't computed.
+  `tac_to_asm` lowers it as an 8-by-8 loop. Without the pass, `pos /
+  20` on a byte calls `sdivmod16`, and `price * (((style >> 5) & 3) +
+  1)` calls `asr16` and `mul16`. A `<<` by a constant from 0 to 7 of a
+  value whose bound shifted that far is at most 255 is a byte shift
+  too, so the high byte of `(row / 8) << 3` isn't computed.
 - `narrow_byte_bitwise.h` — `NarrowByteBitwise` (DefUsePass), last in
   the fixed point. A wide `&`, `|`, or `^` with an extended byte among
   its operands, whose result's high bytes are zero, becomes the
@@ -513,7 +512,7 @@ These run in this order in each sweep of the fixed point.
   (cpp/src/tac_to_asm_arith.cpp) then lowers the pair with one loop or
   one helper call. Ali Baba's `load_scene_from_disk` (`P->sector = s %
   13; P->track = 0x11 + s / 13`) and `render_font_char_direct` (a `/`
-  in an `if`, the `%` after it) are the cases it was written for.
+  in an `if`, the `%` after it) both have such a pair.
 - `count_down.h` — `count_loops_down` (`CountLoopsDown`,
   PostFixedpointPass, after `hoist_divmod_pairs`). A loop's byte
   counter read only by its own test (the first instruction after its

@@ -27,12 +27,6 @@ enemy AI advancement, and hit-entity refresh. Many put
 `[[c6502::zp_abi]]` on their leaf helpers to exercise the
 call-graph-disjoint zero-page allocator.
 
-Each `<name>.c` had a matching `<name>.asm` here until group R of step
-9 of the port deleted them on 27 Nov 2026. Each was byte for byte its
-golden copy, and nothing had compared them with the compiler's output
-since 26 Nov (docs/cpp_port.md, "Open questions for Robert", question
-5).
-
 ## The game ports
 
 golden/O.txt holds each unit's `-S -O` text and golden/links.txt each
@@ -50,16 +44,11 @@ a linker script, `interpreter.ld`, into a program that runs from
 file's header quotes the lines of `main.asm` it translates.
 cpp/tests/test_zork_interpreter.cpp checks that the listing of the
 linked executable, `c6502cpp objdump -D`, is `interpreter.asm`, which
-is the one `.asm` file left in examples/. When `ZORK_DSK` names the
+is the only `.asm` file in examples/. When `ZORK_DSK` names the
 game's disk image, `Zork I r15 (4am crack).dsk` from that repository,
 cpp/tests/test_zork_interpreter_sim.cpp plays two sessions on it and
 on Zork's own interpreter (read from the same image) and compares
-every Monitor and RWTS call. The interpreter grew out of smaller
-examples of single routines (`zork_<routine>.c`) and of Zork's `save`
-instruction and z-string printer (`zork/instr_save/`,
-`zork/print_zstring/`), which were removed on 16 Nov 2026. Some
-documents in docs/optimizations/ show listings captured from them. Its
-README compares it with Zork's code.
+every Monitor and RWTS call. Its README compares it with Zork's code.
 
 [lode_runner/](lode_runner/README.md) is `main.asm` of
 https://github.com/XekriRedmane/lode_runner_reveng, Broderbund's Lode
@@ -90,8 +79,8 @@ Baba and the Forty Thieves for the Apple II, in fourteen C files and a
 shared header, `ali_baba.h`. The game's code and its HRCG text engine
 are C, and the copy-protection interpreter at `$0500-$07FF`, the disk
 code at `$B300-$BFFF`, and the boot loader stay the original's, called
-at their addresses. The tables among the original's code moved into
-the units, so `ali_baba.ld` puts the program in the spans the
+at their addresses. The tables that sit among the original's code are
+in the units, so `ali_baba.ld` puts the program in the spans the
 original's code and tables filled, plus `$A900-$B2FF`, which the
 original never touches. `UNITS.md` records which routines and tables
 each unit has and the decisions behind the header, and `notes/` has

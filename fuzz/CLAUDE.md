@@ -34,8 +34,8 @@ register allocator.
 - When a `stmts` program is wrong in every path, the TAC interpreter
   included, the reducer is no help, because it keeps the original's
   `// expect:` line while it reduces away the computation. Remove
-  suspects by hand instead, as the `volatile` bug was found by taking
-  `volatile` off one declaration at a time.
+  suspects by hand instead, such as by taking `volatile` off one
+  declaration at a time.
 - Run `tac-passes` first. When no TAC pass changes the result, the bug
   is in `tac_to_asm` or an asm pass, and README.md's `tac-passes`
   section says how to find which.

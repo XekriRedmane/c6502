@@ -99,11 +99,11 @@ and reads `row` and `col` again further on.
    STA   GAME_COLNUM
 ```
 
-These are compiles of timers.c before and after the pass took values
-loaded from memory. The original game keeps the row in Y for the
-same effect. The change takes 6 bytes off `handle_timers` (475 to
-469), and 5 off `enable_next_level_ladders` in level.c, where the
-column's copy was already in A.
+These are compiles of timers.c without and with the pass's handling
+of values loaded from memory. The original game keeps the row in Y
+for the same effect. That handling takes 6 bytes off `handle_timers`
+(475 to 469), and 5 off `enable_next_level_ladders` in level.c, where
+the column's copy is already in A.
 
 ## Copies of a value the run stored
 

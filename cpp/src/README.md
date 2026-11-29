@@ -18,8 +18,7 @@ Other documents cover the rest.
   build, the layout of its files, the IR classes asdlgen generates,
   the dump format, the object-file tools, the simulator, and the
   checks (the golden files, the frozen captures, and the doctest
-  cases). [docs/cpp_port.md](../../docs/cpp_port.md) has the history of
-  the port from Python.
+  cases).
 - [docs/calling_conventions.md](../../docs/calling_conventions.md)
   traces a call through the soft stack and through zp_abi.
 - Each subdirectory of cpp/src/ has a README.md for its own files:
@@ -41,7 +40,7 @@ objdump, the TAC interpreter, and the IR checks.
 - The fuzzers are `c6502cpp fuzz` (cpp/src/fuzz/), and the
   repository's `fuzz/` holds YARPGen's build script and patch.
 - The simulator is cpp/src/sim/. It has the CPU (cpu.h), which
-  executes as py65 did, the assembler (assembler.h), the runtime with
+  executes as py65 1.2.0 does, the assembler (assembler.h), the runtime with
   its hooks on fp_arith (runtime.h), and the harness (harness.h),
   which the C++ tests run programs on through cpp/tests/sim_case.h. It
   also has the games' machines (apple2.h, lode_runner.h, ali_baba.h,
@@ -195,11 +194,10 @@ C++ names.
   non-indirect-calling functions; ineligible functions fall back
   to the default caller/callee partition (`$80..$BF` / `$C0..$FF`).
   Eligible functions emit as bare body + RTS. Under `-O`
-  every function defaults to zp_abi when eligible — the explicit
-  `[[c6502::zp_abi]]` annotation is no longer required but
-  remains supported as a strict-mode opt-in: an annotated
-  function hard-errors on ineligibility (recursion, address
-  taken, etc.) instead of silently falling back. A call to a
+  every function defaults to zp_abi when eligible. The
+  `[[c6502::zp_abi]]` annotation makes a function's ineligibility
+  (recursion, a taken address, and so on) an error in place of the
+  fallback. A call to a
   `[[noreturn]]` function without arguments isn't a call-graph
   edge (cpp/src/passes/call_edges.h), so a game's `JMP RESET_GAME`
   from deep in its subroutines doesn't make a cycle. Details in
@@ -316,8 +314,7 @@ writes CR LF on Windows, since stdout is in text mode there.
 
 ### What `c6502cpp compile` does
 
-`c6502cpp compile` (cpp/src/compile_command.h) takes the command line
-that compile.py took, read with compile.py's argparse ported to C++,
+`c6502cpp compile` (cpp/src/compile_command.h) reads its command line
 and calls the front end, code generation, the assembler, and the
 linker directly, in one process. check-golden (cpp/src/golden.h) runs
 its jobs' command lines through the same code, so that the golden
@@ -359,13 +356,11 @@ input read from stdin is `<stdin>`. A bug that a pass reports
 (`InternalError`, which includes a failed IR check) is reported as
 `internal error: <message>` with exit status 3. The linker rejects
 an origin outside $0000-$FFFF (`link_objects`) and an output section
-whose run or load bytes lie outside it (`lay_out`), since 24 Nov
-2026. Before that, `-Ttext=-1` failed in the ELF writer, and a
-program with more than 64K of `.bss` linked.
+whose run or load bytes lie outside it (`lay_out`).
 
-`c6502cpp nm` and `c6502cpp objdump` (cpp/src/binutils/nm.h and
-objdump.h) take nm.py's and objdump.py's command lines, and their
-usage and messages name the programs `c6502-nm` and `c6502-objdump`.
+The usage and messages of `c6502cpp nm` and `c6502cpp objdump`
+(cpp/src/binutils/nm.h and objdump.h) name the programs `c6502-nm`
+and `c6502-objdump`.
 The usage and messages of `c6502cpp compile` name it `c6502`.
 
 Flags `c6502cpp compile` doesn't recognize are forwarded to the
@@ -455,8 +450,8 @@ Modifier flag (orthogonal to the stage flags; applies to `--tac`,
   that is eligible (no IndirectCall, not in a call-graph cycle,
   address not taken, params fit) gets zp_abi without needing the
   explicit `[[c6502::zp_abi]]` annotation. Ineligible
-  functions silently fall back to soft-stack. Annotated functions
-  keep today's strict contract: ineligibility is a hard error.
+  functions silently fall back to soft-stack, and an annotated
+  function's ineligibility is a hard error.
   The INC / DEC peepholes run in the unoptimized pipeline too
   (their win is addressing-mode-aware, not regalloc-dependent).
 
@@ -571,9 +566,8 @@ parser_statements.cpp, and the other parser_*.cpp files). Its
 the grammar before the descent takes it, so a syntax error is found
 at the token where an LALR parser stops, with the terminals it lists.
 The grammar exists only as that table, in cpp/generated/c99_lalr.cpp,
-which Lark computed from the grammar of the Python parser before the
-port removed it. A change to the grammar is made there by hand, and
-in the descent. The rule names below (`var_decl`, `init_declarator`,
+and no source in the repository generates it, so a change to the
+grammar is made there by hand, and in the descent. The rule names below (`var_decl`, `init_declarator`,
 `enum_head`, and the rest) are the table's nonterminals, and the
 descent's actions go by the same names (`Descent::action`). The
 top-level production is `declaration*`: a
@@ -718,11 +712,10 @@ Floating:
 
 `Pointer(referenced_type)` is a 2-byte address (the 6502's address
 width); declared with `*` in the declarator, e.g. `int *p;`. Pointer
-is its own TAC variant (`tac_ast.Pointer`) because 2-byte pointers
-no longer match any integer width — Int is now 2 bytes too, but
-conceptually distinct, and the symbol table preserves the Pointer
-type for the rare codegen sites that inspect it (signedness checks
-for unsigned ordering, pointer-arithmetic scaling).
+is its own TAC variant (`tac_ast.Pointer`), distinct from the 2-byte
+`Int`, and the symbol table preserves the Pointer type for the rare
+codegen sites that inspect it (signedness checks for unsigned
+ordering, pointer-arithmetic scaling).
 
 `NullptrT()` is C23's `nullptr_t` (§7.21.2), a scalar type whose one
 value is `nullptr`, 2 bytes with a null `void *`'s representation.
@@ -820,8 +813,7 @@ separator anywhere else (last, doubled, after `0x` / `0b`, touching
 the period or the exponent, before the suffix), for a binary
 constant with a digit other than 0 and 1 or no digits, and for a
 `wb` or `uwb` constant too wide for any `_BitInt`. A number with none
-of those is left to the terminals as before, so `08` still lexes as
-`0` and `8`. `pp_numbers::IntegerConstant::length` is "wb" for the
+of those is left to the terminals, so `08` lexes as `0` and `8`. `pp_numbers::IntegerConstant::length` is "wb" for the
 bit-precise suffix.
 `parse_integer_token` reads each base itself, so octal constants
 with a nonzero digit (`017`) take their octal value.
@@ -1043,10 +1035,9 @@ and must fit in an `int`.
 
 The specifier (a `Spec` of kind `kEnum`, cpp/src/parser_declarations.h)
 resolves to `Int()`, or to the fixed underlying type. No c6502
-attribute applies to an enum (`no_enum_attributes`), and `[[c6502::packed]]`, which made an enum
-the smallest of `UChar()`, `SChar()`, and `Int()` that held its values,
-was removed on 19 Nov 2026 in favor of the fixed type. Using it is an
-error whose message points to `enum e : uint8_t`. `TagHead` follows the tokens from `enum`,
+attribute applies to an enum (`no_enum_attributes`), and
+`[[c6502::packed]]` on one is an error whose message points to `enum
+e : uint8_t`. `TagHead` follows the tokens from `enum`,
 `struct`, or `union` to the body's `{`, so the lexer doesn't open a
 scope there, and it follows an enum's `: T` too, which is why the
 lexer retypes a typedef name before `TagHead` sees the token. Enum
@@ -1103,9 +1094,9 @@ without, and two definitions.
 ### Attributes
 
 Attributes are C23's (§6.7.13), and c6502's own carry its prefix:
-`[[c6502::zp_abi]]`, `uint8_t n [[c6502::in_x]]`. GCC's
-`__attribute__((...))` is gone; `parse` turns the syntax error a source
-using it gets into a `ParserError` that shows the C23 form. The lexer
+`[[c6502::zp_abi]]`, `uint8_t n [[c6502::in_x]]`. `parse` turns the
+syntax error that GCC's `__attribute__((...))` gets into a
+`ParserError` that shows the C23 form. The lexer
 makes `[[` (with optional space between) one `ATTR_OPEN` token, since
 C23 allows two `[` in a row nowhere else, so `x [[...]]` and `x[3]`
 part on one token of lookahead; `]]` stays two tokens, and `::` is
@@ -1153,10 +1144,10 @@ set, which
 `;` stay an attribute declaration, so the null statement takes none,
 and attributes before a label belong to the label
 (`attributed_labeled_stmt` and the `case` / `default` forms), where
-only `maybe_unused` applies. The `#pragma c6502` lines these replaced
-are a `PreprocessorError` that names the attribute
-(`check_pragma` in cpp/src/preprocessor.cpp); other `#pragma` lines become
-blank lines.
+only `maybe_unused` applies. The preprocessor rejects a `#pragma
+c6502` line with a `PreprocessorError` that names the attribute to
+use (`check_pragma` in cpp/src/preprocessor.cpp), and other `#pragma`
+lines become blank lines.
 
 ### constexpr
 

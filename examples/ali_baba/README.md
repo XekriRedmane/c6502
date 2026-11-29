@@ -192,11 +192,4 @@ ai.c), a chain routine's `JSR x; LDA #state; RTS` where the original
 jumps (turn.c and events.c), pointers to a record's members built as
 16-bit addresses in temporaries (ai.c and combat.c), and map.c's
 16-bit copies of the saved pointers, which the original makes in
-SAVE_ZP_CONTEXT, outside the code counted. The gap was 11% before 18
-Nov 2026, when c6502 began passing a function's leading arguments in A
-and X, which took 742 bytes off the units, and narrowed comparisons of
-masked bytes. The rewrite of the units as plain C later that day added
-469 bytes, which each unit's notes give by routine. c6502's inline
-byte division, shifts by a variable count, and byte products then took
-96 bytes off, and rewriting the four routines that still divided by
-subtraction with `/` and `%` added 17.
+SAVE_ZP_CONTEXT, outside the code counted.

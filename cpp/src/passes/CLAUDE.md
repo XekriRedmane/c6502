@@ -62,9 +62,8 @@ changing the passes that the code doesn't show.
   `asm_liveness.call_preserves`.
 - A pass that follows what Y holds counts an operand lowered with an
   `LDY #off` setup (`Indirect`, `IndirectZp`, `Frame`, `Stack`) as a
-  write of Y (`asm_liveness.sets_up_y`). Without it,
-  `floor_enemy_draw` read `proj_screen_col,Y` after a `(zp),Y` access
-  had loaded Y with 0.
+  write of Y (`asm_liveness.sets_up_y`). Without it, a `(zp),Y` access
+  that loads Y with 0 makes the next `,Y` read the wrong byte.
 - A pass that follows what A holds asks `asm_liveness.kills_a`,
   because `asm_emit` writes several atoms through A. They are a
   memory-to-memory `Mov`, a move between X and Y, a move from X or Y
@@ -103,5 +102,5 @@ changing the passes that the code doesn't show.
   `y_peephole` recovers the `INY`s on the emitted text.
 - `shared_tails` keeps each function's instruction shapes and each
   segment's normal form and size (`FnInfo`), and indexes the ends by
-  length. Without that, the search took a quarter of guards.c's
+  length. Without that, the search would take a quarter of guards.c's
   compile.

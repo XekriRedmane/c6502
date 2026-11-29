@@ -91,9 +91,9 @@ These must also be true.
   index `k`, the value may be wider when `Y` reaches its last byte,
   `k` plus the width less one at most 255. That is a 2-byte struct
   member through a pointer, `p->gold`, which loads as `LDY #k; LDA
-  (p),Y; INY; LDA (p),Y`, where it had built `p + k` in a zero-page
-  pair and copied that to DPTR. In Ali Baba's units this saved 186
-  bytes.
+  (p),Y; INY; LDA (p),Y`, where without the pass it would build `p +
+  k` in a zero-page pair and copy that to DPTR. In Ali Baba's units
+  this saves 186 bytes.
 
 The pass doesn't check the C type of `p`. A pointer to a type wider
 than a byte scales the index with a shift or multiply first, and
@@ -170,11 +170,12 @@ else
     line[c->byte] |= line[c->byte + 0x2000] & WIPE_BLOCK_OPEN_MASK[c->pixel];
 ```
 
-The closing branch had added `c->byte` to `line` in a zero-page pair
-and read and written through it with Y = 0. It now loads Y with
-`c->byte` and reads and writes `(line),Y`, and the opening branch adds
-0x20 to a copy of `line`'s high byte. Together with the same shapes
-in `sprites.c` and `level.c`, the program is 79 bytes shorter.
+Without the pass, the closing branch adds `c->byte` to `line` in a
+zero-page pair and reads and writes through it with Y = 0. With it,
+the branch loads Y with `c->byte` and reads and writes `(line),Y`,
+and the opening branch adds 0x20 to a copy of `line`'s high byte.
+Together with the same shapes in `sprites.c` and `level.c`, the pass
+makes the program 79 bytes shorter.
 
 ## What it leaves alone
 

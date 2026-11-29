@@ -358,12 +358,10 @@ that passes its two byte arguments on in the other order,
 through one byte of its own, `STA __local_f__a; TXA; LDX
 __local_f__a; JMP g`, since the 6502 can't exchange A and X.
 
-Before 18 Nov 2026 every parameter arrived in a zero-page byte, and
-each call stored each argument there, as in `LDA #$03; STA
-__zpabi_outer__a`. A call is 2 bytes shorter for each argument byte
-in a register, and a function that keeps the argument in memory pays
-2 bytes once to store it. The three multi-file example programs became
-65 (Zork), 398 (Lode Runner), and 742 (Ali Baba) bytes smaller.
+Each argument byte that arrives in a register saves the call a 2-byte
+store into a zero-page byte, as in `LDA #$03; STA __zpabi_outer__a`,
+and a function that keeps the argument in memory pays 2 bytes once to
+store it.
 
 `main` keeps its parameters in zero-page bytes, since the startup code
 that calls it sets no register. So does a function whose declaration

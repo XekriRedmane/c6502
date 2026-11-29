@@ -17,8 +17,8 @@ byte. Only the extends and `Truncate` are
 moved. They have no side effects, so running one before a loop that
 would have skipped it changes only the time taken, and they lower to
 byte copies plus a zero or sign byte, so moving one out never adds
-work. The module docstring records that moving adds as well made
-`floor_enemy_advance` two instructions longer, because an add used
+work. Moving adds as well would make `floor_enemy_advance` two
+instructions longer, because an add used
 once on a conditional path costs a store and a load to hold across the
 loop.
 
@@ -77,10 +77,7 @@ The extend of `key` has no reader and is removed later by dead-store
 elimination.
 
 For this function, and for every C file in `examples/`, the final
-assembly is the same with the pass disabled. The pass moved the
-`search_size` extend in an example since removed, a C version of
-Zork's `match_dictionary_word`, which was its motivating case, and
-that function's output was also unchanged without it.
+assembly is the same with the pass disabled.
 
 ## When it applies
 

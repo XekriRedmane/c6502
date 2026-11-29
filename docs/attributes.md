@@ -48,8 +48,7 @@ The compiler rejects a `c6502::` name it doesn't know, the same
 attribute twice in one declaration, an attribute used where it doesn't
 apply, such as `zeropage` on a function, and a c6502 attribute written
 without its prefix. Each of these is a compile error that names the
-declaration. GCC's `__attribute__((...))` isn't accepted; the error
-for it shows the C23 form.
+declaration.
 
 C23's standard attributes are accepted where C23 allows them:
 `deprecated`, `maybe_unused`, `nodiscard`, `noreturn`, and
@@ -463,10 +462,7 @@ enum dir : int8_t { LEFT = -1, NONE, RIGHT };
 struct actor { state s; enum dir d; uint8_t x; };   // 3 bytes
 ```
 
-A value the type can't hold is an error. c6502 had an attribute for
-this, `[[c6502::packed]]`, which picked the smallest type that held an
-enum's values. It was removed on 19 Nov 2026, and using it is an error
-whose message points to the fixed type.
+A value the type can't hold is an error.
 
 ### `section("name")`
 
@@ -516,11 +512,8 @@ C23 gives the attributes before a label to the label, so `L:
 standard attribute applies to a statement, and the other `c6502::`
 attributes don't either.
 
-These used to be `#pragma c6502` directives. A `#pragma c6502` line is
-now an error whose message names the attribute that replaces it.
-`#pragma c6502 loop unroll(disable)` never did anything and has no
-replacement. Any other `#pragma`, such as `#pragma once` or one meant
-for another compiler, is ignored, as C99 §6.10.6 allows.
+The compiler ignores a `#pragma` such as `#pragma once` or one meant
+for another compiler, as C99 §6.10.6 allows.
 
 ### `unroll`
 
@@ -982,12 +975,10 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | `return_bool_in_carry` on some declarations of a function but not all | A caller compiled without it would read A instead of the carry flag. |
 | `return_bool_in_carry` on a function returning a struct that isn't one value of 1 or 2 bytes followed by one `bool` | Only that shape fits in A, X, and the carry flag. |
 | `preserves_x` on a routine that returns a struct whose value is an `int` or `unsigned int` | The high byte of the value comes back in X. |
-| `packed` on an enum | It was removed. `enum e : uint8_t { ... }` gives an enum one byte. |
 | `unroll` or `keep` before anything but a `for` loop, or both on one loop | They describe a `for` loop, and an unrolled loop leaves no loop to keep. |
 | `save_hardware_stack` before an `if`, a loop, or a block | It would cover the calls in the statements nested inside. |
 | `save_hardware_stack` on a statement or declaration without a call, or on a call that can't recurse | There's nothing for it to save around. |
 | A statement attribute on a declaration other than one in a block, or before a label | It applies to a statement, and C23 gives the attributes before a label to the label. |
-| A `#pragma c6502` line | The statement attributes replaced the pragmas, and the error names the attribute to write instead. |
 
 ## Limits
 
@@ -999,8 +990,7 @@ listing shows, and any zero page that firmware uses isn't covered.
 **Linking.** The linker chooses where the runtime's zero-page block
 goes for the whole program, around every file's zero-page objects, so
 a file that includes `<apple2/monitor_io.h>` links with one that
-doesn't. Files compiled before the linker recorded how much of `HARGS`
-each one uses have to agree on the block instead.
+doesn't.
 
 **Registers.** The loop-counter optimizations, the register
 allocator (so a `register` local can stay in Y across a call to

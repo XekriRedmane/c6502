@@ -56,8 +56,6 @@ Check `.claude/skills/` and the user-level skills for any that match the plan's 
 
 ## Step 5 — Write the Plan
 
-A plan for the C++ port extends docs/cpp_port.md, and the rest of this step doesn't apply to it.
-
 Create the plan directory and files manually:
 
 1. Create `brain/plans/NN-slug-name/overview.md` (or a single file for simple plans)

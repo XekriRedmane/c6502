@@ -55,7 +55,7 @@ instr_get_parent@tail0:
    JMP   store_result
 ```
 
-These are two complete compiles, before and after the pass was added.
+These are two complete compiles, without and with the pass.
 The other three functions end with `JMP instr_get_parent@tail0` too.
 The 9 bytes are in the program once, and each function pays a 3-byte
 `JMP`, but the linker puts `instr_get_parent` right before its tail

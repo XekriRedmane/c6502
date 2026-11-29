@@ -12,9 +12,9 @@ ZeroExtend(o)` an indexed access. It doesn't run in the unoptimized
 pipeline.
 
 A pointer to one of two members of the record a zero-page pointer
-points at, `n < 3 ? &E->sword : &E->dagger`, was a 16-bit add of a
+points at, `n < 3 ? &E->sword : &E->dagger`, is a 16-bit add of a
 constant to both bytes of `E` in each arm, and a store through the
-sum. After the rewrite each arm loads its member's offset into Y, and
+sum, before the rewrite. After the rewrite each arm loads its member's offset into Y, and
 the store goes through `(E),Y`.
 
 ## Example

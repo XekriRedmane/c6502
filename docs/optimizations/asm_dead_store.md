@@ -78,12 +78,9 @@ The pass has two other rewrites. For `void clear(uint8_t *p) { *p =
 0; }` it drops both `STA DPTR` and `STA DPTR+1` after memory value
 propagation has changed the store to `STA ($80),Y`, because `DPTR` is
 scratch that is dead at return. It also drops an `INC`, `DEC`, or
-shift of a `__local_*` slot whose new value and flags have no reader.
-When this document was written, `return (uint8_t)(w << 1);` with a
-global `uint16_t w` ended in `ROL __local_lo2__1`, which the pass
-dropped. The current compiler emits `LDA w; ASL` for it, with no
-`ROL` to drop, and a scan of the programs in `examples/` found no
-dead `INC`, `DEC`, or shift for it.
+shift of a `__local_*` slot whose new value and flags have no reader,
+although a scan of the programs in `examples/` found no dead `INC`,
+`DEC`, or shift for it.
 
 ## When it applies
 

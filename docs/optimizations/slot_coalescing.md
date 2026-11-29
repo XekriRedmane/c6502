@@ -154,9 +154,9 @@ slot may write the same byte. The linker allocates the slots again
 for the whole program, so two that are apart in this unit can share
 a byte there, and only one function's own slots are certainly apart.
 So the local can't be live across a store into another function's
-slot either. In cpp/tests/test_slot_coalescing_sim.cpp, `div`'s
-argument had
-overwritten a local kept in `mul`'s slot, which in that unit was the
+slot either. Without that rule, in a case in
+cpp/tests/test_slot_coalescing_sim.cpp, `div`'s argument would
+overwrite a local kept in `mul`'s slot, which in that unit is the
 same byte.
 
 That's also why a function's locals go into the slots of one callee
@@ -176,8 +176,9 @@ function writes the callee's slot as it writes any argument.
 
 After the promotions and peepholes that look for `__local_*` slots,
 such as [loop-carried value in A](promote_loop_carried_to_a.md).
-When the pass ran before them, `while (s >= k) s -= k;` lost `s` in A
-across its loop (cpp/tests/test_compare_subtract_sim.cpp). The peephole fixed
+Run before them, the pass would make `while (s >= k) s -= k;` lose
+`s` in A across its loop (cpp/tests/test_compare_subtract_sim.cpp).
+The peephole fixed
 points after [loop test at the bottom](rotate_loop_test.md) drop the
 loads the copies leave.
 

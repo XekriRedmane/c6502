@@ -101,13 +101,6 @@ are.
 
 ## Compiler bugs and gaps
 
-Items 1, 3, and 4 of the earlier list were fixed on 18 Nov 2026: a
-crash on `keep` before a `for (;;)` with a `break`, a `uint16_t` member
-read through a pointer that built the member's address, and a
-comparison of two masked bytes made as a signed 16-bit comparison. The
-earlier item 2, `&SHOP_TABLE[n]` calling `mul8`, compiles inline now,
-as `n * 41` in shifts and adds, so display_shop indexes the table.
-
 None of the gaps below is a miscompile.
 
 1. **A byte times a multiplier of 1-4 runs eight passes of the 8-by-8
@@ -125,54 +118,20 @@ None of the gaps below is a miscompile.
 
    compiles to the five `LSR`s and the `AND #3` of the tier, then
    `CLC; ADC #1; STA HARGS; LDA #0; LDX #8; LSR HARGS`, a loop of `BCC;
-   CLC; ADC price; ROR; ROR HARGS; DEX; BNE`, and the two stores. The
-   old C added the price tier + 1 times in a loop of 16-bit adds, as
-   the original does, and show_item is 6 bytes larger than with that
-   loop. Without the mask, `price * (tier + 1)` still calls `mul16`,
-   since `tier + 1` can be 256.
+   CLC; ADC price; ROR; ROR HARGS; DEX; BNE`, and the two stores.
+   Without the mask, `price * (tier + 1)` calls `mul16`, since `tier +
+   1` can be 256.
 
-2. **A pointer to one of two members of ENTITY_PTR's record is
-   computed as a 16-bit address**, as in notes/combat.md, gap 3.
-   apply_shop_effect's `n < 3 ? &ENTITY_PTR->sword : &ENTITY_PTR->dagger`
-   costs 7 bytes against the old C's field index. Fixed on 19 Nov
-   2026: each arm loads the member's offset, and the store goes
-   through `(ENTITY_PTR),Y` (docs/optimizations/phi_offset.md).
-   apply_shop_effect is 42 bytes, 17 fewer.
+2. **The static `shop` stays in `.bss`.** `-O` doesn't promote it into
+   zero page, so `shop->scene` copies it into DPTR for the read.
 
-3. **A compound assignment to a member through a zero-page pointer,
-   with a call on its right side, computes the member's address before
-   the call.**
-
-   ```c
-   #include <stdint.h>
-   struct mob { uint8_t pad[11]; uint8_t level; };
-   extern struct mob *E [[c6502::zeropage(0xF8)]];
-   uint8_t h(uint8_t x);
-   void f(uint8_t x) { E->level |= h(x); }
-   ```
-
-   compiles to `LDA E; CLC; ADC #$0B; STA t; LDA E+1; ADC #0; STA t+1;
-   LDY #0; LDA (t),Y; ...; JSR h; ORA ...; LDY #0; STA (t),Y`, where
-   calling h first and then `LDY #$0B; ORA (E),Y; STA (E),Y` would do,
-   since C leaves the order of the two sides open. award_xp's
-   `ENTITY_PTR->level |= total - pending_xp(armor)` has this shape, and
-   award_xp is 21 bytes larger than the old C, which read the pending
-   amount into a local in its loop. Fixed on 19 Nov 2026: the call
-   comes first, and the member is read and written through
-   `(ENTITY_PTR),Y` after it (docs/optimizations/calls_first.md).
-   award_xp is 84 bytes, 16 fewer.
-
-4. **The static `shop` stays in `.bss`.** With the loop that stepped it
-   gone, `-O` no longer promotes it into zero page, and `shop->scene`
-   copies it into DPTR for the read. display_shop is 11 bytes larger,
-   most of it the inline multiplication by 41 and the copy.
-
-5. **A `switch` on a `uint16_t` with ten cases that share a high byte**
+3. **A `switch` on a `uint16_t` with ten cases that share a high byte**
    compiles to a chain that tests the high byte again before every low
-   byte. With the switch, shop_buy_handler was 357 bytes. With a loop
-   over two tables of the addresses it is 140 bytes and the tables 20.
+   byte. With the switch, shop_buy_handler is 357 bytes. With a loop
+   over two tables of the addresses, which is what ai.c has, it is 140
+   bytes and the tables 20.
 
-6. Smaller things seen in the listing: `STA AI_BEST_DIST; ORA #$00;
+4. Smaller things seen in the listing: `STA AI_BEST_DIST; ORA #$00;
    BEQ` sets the flags again after a store that already set them, and
    a `for (i = n; i-- != 0;)` loop whose index lives in zero page
    compiles to `DEC; LDA; CMP #$FF; BNE`.
@@ -200,17 +159,7 @@ addresses and REVERSE_DIR, and the 2 bytes of `shop` in `.bss`. It is
 234 bytes (19%) larger in code. The largest losses are in show_item
 and shop_buy_handler, where much of the difference is the copies of
 zero-page parameters around calls and the zero-page loop counters of
-gap 6.
-
-Before the rewrite of 18 Nov 2026 the unit's code was 1427 bytes, with
-7 bytes of `__zp_init` for `shop` beside it. award_xp grew by 21 bytes
-(gap 3), display_shop by 11 (gap 4), apply_shop_effect by 7 (gap 2),
-and show_item by 4 (gap 1), and npc_move_ai shrank by 13 with
-REVERSE_DIR's 5 bytes in place of the XORs. The inline multiply loop
-that c6502 began writing for a byte times a byte later on 18 Nov 2026
-replaced show_item's call of `mul16` and made it 2 bytes larger, and
-apply_shop_effect is 4 bytes smaller since then, from the order in
-which it adds its three terms.
+gap 4.
 
 ## For the integrator
 

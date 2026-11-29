@@ -11,9 +11,10 @@ way round for a fall-through as a branch over an unconditional jump,
 as in `BNE L; JMP T; L:`. The 6502 has a branch for each condition and
 its opposite (`BEQ`/`BNE`, `BCC`/`BCS`, `BMI`/`BPL`, `BVC`/`BVS`), so
 `BEQ T; L:` does the same thing. The branch and the jump take 5
-bytes, and the inverted branch takes 2. The path that used to fall
-into the `JMP` takes 3 cycles instead of 5, and the path that used to
-take the branch takes 2 cycles instead of 3.
+bytes, and the inverted branch takes 2. On the path that falls into
+the `JMP`, the inverted branch takes 3 cycles where the pair took 5,
+and on the path that takes the branch it takes 2 where the pair took
+3.
 
 ## Example
 

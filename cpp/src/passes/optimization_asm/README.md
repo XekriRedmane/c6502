@@ -102,17 +102,17 @@ covers `copy_propagation.h`.
   the frame later, which `optimizer.frame_names` lists for
   `color_graph` (`frame_names`): a soft-stack function's parameters,
   and its address-taken locals unless they get bytes of a private
-  pool. A count of a shift had stayed in Y across the read of a
-  soft-stack parameter (`fuzz.calls` seed 335).
+  pool. Without that list, a shift count can stay in Y across the read
+  of a soft-stack parameter (`fuzz.calls` seed 335).
   `compute_address_taken_assignments` raises if a pooled function's
   address-taken local doesn't fit in its pool while Y holds a value. A
   spilled node gets a frame slot as well, so a coloring that spills
   while it keeps a value in Y runs again, pinning included, with the
   spilled names (and the names coalesced into them) added to
-  `frame_names`, until a run spills nothing new. Eighteen 8-byte values
-  live at once in a soft-stack function had spilled while an array
-  index stayed in Y across their reads
-  (cpp/tests/test_asm_regalloc_sim.cpp).
+  `frame_names`, until a run spills nothing new. Without the second
+  run, an array index can stay in Y across the reads of spilled
+  values, as it would with eighteen 8-byte values live at once in a
+  soft-stack function (cpp/tests/test_asm_regalloc_sim.cpp).
 - `apply_coloring.h` — applies the coloring map produced by `regalloc`
   to every operand in the function.
 - `cfg.h` — asm-level control-flow graph (basic blocks, dominators,
@@ -190,8 +190,8 @@ caller-saved and callee-saved bytes doesn't apply.
 describes the pairs move coalescing merges, the conditions on each
 kind, the byte-level check with Chaitin's rule for a copy, and an
 example in which the merges make a loop's add of a byte in place. A
-loop counter `for (uint8_t i = 0; i < N; i++)` is the case it was
-written for. Its Phi, its initial value, and its incremented value
+loop counter `for (uint8_t i = 0; i < N; i++)` is the typical case.
+Its Phi, its initial value, and its incremented value
 share one byte, the copy SSA destruction leaves is a copy of the byte
 onto itself, which `asm_emit` drops, and the in-place add that remains
 becomes `INC $XX` for a `uchar`, or `INC $XX; BNE done; INC $YY;

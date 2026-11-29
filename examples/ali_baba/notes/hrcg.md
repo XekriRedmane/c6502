@@ -28,9 +28,8 @@ Left out, as UNITS.md allows: HRCG_ORIGINAL_ENTRY, HRCG_ENTRY2/3,
 HRCG_PRINT_VERSION and its string, HRCG_GETKEY, HRCG_CLREOL, the
 handlers of ctrl-E, G, H, J, M, Q, R, T, Y, and Z, the normal ctrl-S
 and ctrl-W, the shifted variants of every handler but S and W, the OR,
-AND, and XOR draw modes, and INVERT_FLAG's one-shot $C0. A coverage
-run of the original in report_hrcg found none of them reached. In C
-those codes do nothing. Nothing is left incomplete.
+AND, and XOR draw modes, and INVERT_FLAG's one-shot $C0. No script's run
+of the original reaches them, and in C those codes do nothing. Nothing is left incomplete.
 
 ## Departures
 
@@ -57,51 +56,25 @@ No bug was hit. These cost bytes:
    arithmetic through zero-page temporaries. `row % 8` and `row / 8`
    compile to `AND #7` and three `LSR`s, and `0x80 * (row % 8)` to an
    `LSR` and a `ROR`, but `0x28 * (row / 8)` is two 16-bit shifts and
-   a 16-bit add, and the high byte of `row / 8 << 3`, which is 0 for
-   any byte, is computed with five more `LSR`s. `row / 8` is at most
-   31, so value_range's bounds would show that byte to be 0.
-   hrcg_row_address is 90 bytes, where the old C, with `row >> 3` and
-   a 3-byte table, was 51.
-
-   The high byte was fixed on 19 Nov 2026: a left shift whose result
-   stays below 256 is a byte shift
-   (docs/optimizations/narrow_byte_range.md). hrcg_row_address is 73
-   bytes, and the products are still 16-bit arithmetic.
+   a 16-bit add. A left shift whose result stays below 256 is a byte
+   shift (docs/optimizations/narrow_byte_range.md), so the high byte
+   of `row / 8 << 3` is 0 without a computation. hrcg_row_address is
+   73 bytes.
 
    ```c
    #include <stdint.h>
    uint16_t g(uint8_t row) { return 0x80 * (row % 8) + 0x28 * (row / 8); }
    ```
 
-2. `row + 1 < WNDBTM`, with both bytes, is a signed 16-bit comparison
-   with an overflow test (`BVC; EOR #$80`). row + 1 is 1-256 and
-   WNDBTM 0-255, so an unsigned comparison would do. hrcg_scroll_up is
-   116 bytes, where it was 100.
-
-   ```c
-   #include <stdint.h>
-   extern uint8_t WNDTOP [[c6502::zeropage(0x22)]];
-   extern uint8_t WNDBTM [[c6502::zeropage(0x23)]];
-   void copy(uint8_t row);
-   void f(void) {
-       for (uint8_t row = WNDTOP; row + 1 < WNDBTM; row++)
-           copy(row);
-   }
-   ```
-
-   Fixed on 19 Nov 2026. A signed compare of two values that can't be
-   negative is done unsigned (docs/optimizations/nonnegative_compare.md),
-   and hrcg_scroll_up is 111 bytes.
-
-3. A bool argument computed from a comparison
-   (`hrcg_control(ch, next == HRCG_NEXT_SHIFTED)`) compiled to a
-   compare and two branches that load 0 or 1. Splitting the function
-   into `hrcg_control` and `hrcg_shifted_control` saved the bytes. This
-   item was here before the rewrite and wasn't measured again.
+2. hrcg.c splits the control handler into `hrcg_control` and
+   `hrcg_shifted_control`, because a bool argument computed from a
+   comparison (`hrcg_control(ch, next == HRCG_NEXT_SHIFTED)`) compiled
+   to a compare and two branches that load 0 or 1. That cost hasn't
+   been measured with the current compiler.
 
 hrcg_select_font's `FONT_DATA[c - '1']` compiles to a lookup in two
 6-byte tables of the fonts' addresses that the compiler makes, 49
-bytes in all, where the old C's 16-bit add was 50.
+bytes in all.
 
 ## Size
 
@@ -119,30 +92,16 @@ The original's 846 bytes are the chunks that hold the translated paths
 $94E6-$94FD, $9519-$9544, $9561-$956E, $957C-$95D0, $95D3-$95F7,
 $95FA-$9732, and $9737-$9784), including the few shifted variants
 inside them. The unit's whole code is 1141 bytes. The C's are the
-symbol sizes of `c6502cpp nm -S hrcg.o`, and its code was 835 bytes before
-the rewrite into plain C on 18 Nov 2026. It was 901 bytes after the
-rewrite, and 877 once c6502 divided a byte by 8 without `sdivmod16`.
+symbol sizes of `c6502cpp nm -S hrcg.o`.
 
 ## Checked against the original
 
-A differential test in the scratchpad
-(`C:/Users/rober/AppData/Local/Temp/claude/b40883e6c3b1e075/7b225eef-0a6c-4700-af61-411f046928b9/scratchpad/tr/link/diff.py`)
-linked hrcg.c and text.c at $A900 with stubs that call the original's
-RENDER_FONT_CHAR, DISPLAY_STATUS_BAR, DELAY_WITH_ANIMATION, and
-TUNE_PLAYER, loaded both programs on the Python simulator's machine
-(sim/ali_baba.py, which group R of step 9 removed) over main.bin, and
-ran the original's HRCG_COUT and the C's hrcg_cout side by side.
-After each character it compared the events (soft switches
-and Monitor calls with A where the routine reads it, and hi-res page
-1's CRC at each one), $20-$29, the text page, hi-res page 1, and page
-$5A. A scripted run of every live code, the font selectors '0'-'9' and
-others, scrolling, wrapping, ctrl-B/C/D, and ctrl-V windows, and 25
-random runs of 1500 characters each, matched in every compared byte
-and event. $2A/$2B differ, because the C keeps the row pointer in a
-local, and the ROM's SCROLL sets them before it reads them. The test
-ran on the C as it was before the rewrite into plain C on 18 Nov 2026,
-and the rewrite was checked only with the six scripts of TestRuns,
-which are now cpp/tests/test_ali_baba_sim.cpp.
+The six scripts of cpp/tests/test_ali_baba_sim.cpp compare what the
+HRCG draws in the whole game, through the soft-switch and Monitor
+events and hi-res page 1, with what the original's draws. The C leaves
+$2A/$2B different from the original, because it keeps the row pointer
+in a local, and the ROM's SCROLL sets them before it reads them.
+
 
 ## Where the original's comments and code disagree
 

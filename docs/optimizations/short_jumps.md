@@ -29,7 +29,7 @@ no branch falls out of reach.
   [Jump threading on known compares](known_compare_thread.md) can
   leave `BEQ .a; JMP .b` where neither `.a` nor `.b` comes next, and
   Lode Runner's `handle_timers` has a `JMP .i2_if_end@15` after a
-  `BNE` that became `BEQ .i2_if_end@15`.
+  `BNE` that becomes `BEQ .i2_if_end@15`.
 
 A jump table's entry is the address the dispatch's `RTS` goes to
 minus one, so an entry may name any function. The function returns
@@ -97,9 +97,9 @@ cases, 7 of which only call a function.
 
 Each stub that goes saves 3 bytes, and each `JMP` that becomes a
 branch saves 1. Together with the jump table's handling of a case for
-0 after an `ORA #$00`, the change that made this listing's first
-line, `decode.c`'s four dispatch switches are 112 bytes shorter, and
-the rest of Zork's interpreter 9.
+0 after an `ORA #$00`, which gives this listing its first line, the
+pass takes 112 bytes off `decode.c`'s four dispatch switches and 9
+off the rest of Zork's interpreter.
 
 ## When it applies
 

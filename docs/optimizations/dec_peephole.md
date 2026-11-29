@@ -54,7 +54,7 @@ An element indexed by X is decremented in place with `DEC t,X`, which
 the 6502 has (there's no `DEC abs,Y`). X can't change between the
 adjacent load and store, so `t,X` names the byte both of them named.
 In Lode Runner's `handle_timers` (examples/lode_runner/timers.c),
-`--GUARD_RESURRECTION_TIMERS[g]` was
+`--GUARD_RESURRECTION_TIMERS[g]` without the rewrite is
 
 ```
    LDA   GUARD_RESURRECTION_TIMERS,X
@@ -64,7 +64,7 @@ In Lode Runner's `handle_timers` (examples/lode_runner/timers.c),
    BNE   .i0_if_else@3
 ```
 
-and is now
+and with it is
 
 ```
    DEC   GUARD_RESURRECTION_TIMERS,X

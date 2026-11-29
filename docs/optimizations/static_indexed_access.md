@@ -47,10 +47,10 @@ put a constant part of it in the offset:
   or pointer type, `c99_to_tac` lowers the subscript as it lowers one
   of a static array at `obj`'s address, to `IndexedLoad(obj, i)` or
   `IndexedSymbolStore(obj, i, v)`. `SCORE_BYTES[3 - i]` in Lode
-  Runner's `beats` is then `LDA SCORE,X`, where it built the pointer
-  `SCORE + (3 - i)` in two zero-page bytes and read `LDA (p),Y`. That
-  took `beats` from 87 bytes to 61, the size it had when `SCORE` was
-  declared as a byte array. The access names `obj`, so every pass
+  Runner's `beats` is then `LDA SCORE,X`, where it would otherwise
+  build the pointer `SCORE + (3 - i)` in two zero-page bytes and read
+  `LDA (p),Y`. That takes `beats` from 87 bytes to 61, the size it has
+  with `SCORE` declared as a byte array. The access names `obj`, so every pass
   that tracks `obj`'s value treats it as a read or write of `obj`. A
   compound assignment or an increment goes through the address, as
   one of an array element does, and `byte_offset_scale` scales its

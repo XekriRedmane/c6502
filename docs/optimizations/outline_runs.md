@@ -59,8 +59,8 @@ instr_mul@run0:
    JMP   check_sign
 ```
 
-These are two complete compiles, before and after the pass was added,
-and `...` marks the lines they share. A run that ends with a call
+These are two complete compiles, without and with the pass, and
+`...` marks the lines they share. A run that ends with a call
 ends with a `JMP` to the callee, which returns to the run's caller,
 and the linker can then put the run right before the callee and drop
 the `JMP` as well. `instr_mod`'s next run, which passes the result

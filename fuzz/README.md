@@ -2,19 +2,13 @@
 
 c6502's fuzzers test the compiler with random programs. Each
 generator writes C programs, runs them through every c6502 execution
-path, and reports any path that gives a wrong value. In Nov 2026 these
-found about twenty miscompiles that the chapter corpus and the
-per-pass tests had missed.
+path, and reports any path that gives a wrong value.
 
 The fuzzers are C++, in cpp/src/fuzz/, and run as `c6502cpp fuzz`
-(cpp/src/fuzz/command.h). Group G6 of step 9 of the port
-(docs/cpp_port.md) moved them from the Python modules of this
-directory, which wrote the same program for each seed and the same
-result for each path. This directory holds what isn't code, which is
-`build_yarpgen.sh`, the script that builds YARPGen, and
+(cpp/src/fuzz/command.h). This directory holds what isn't code, which
+is `build_yarpgen.sh`, the script that builds YARPGen, and
 `yarpgen.patch`, which the script applies. cpp/README.md's "The
-fuzzers" describes the C++ code and how it was checked against the
-Python.
+fuzzers" describes the C++ code.
 
 ## Running them
 
@@ -35,9 +29,8 @@ cpp/build/bin/c6502cpp fuzz programs stmts --start 0 --count 10 --out dir  # jus
 Failing programs land in `fuzz_out/<generator>/`, which git ignores. A
 seed always generates the same program, so `--start 534 --count 1`
 reproduces seed 534. The generators draw from cpp/src/py_random.h, a
-copy of CPython's `random`, so a seed names the program the Python
-generators wrote for it, and the seeds that the tests, brain/, and
-docs/ cite still reproduce their bugs. golden/fuzz/ holds seeds 0 to
+copy of CPython's `random`, and the seeds that the tests, brain/, and
+docs/ cite reproduce their bugs. golden/fuzz/ holds seeds 0 to
 99 of `exprs`, `calls`, and `stmts`, which `check-golden` compiles and
 cpp/tests/test_fuzz_generators.cpp checks the generators against.
 
@@ -75,8 +68,8 @@ Every program runs three ways, and main()'s return is compared.
 
 A result is an int, or a string starting with `ERR` or `TIMEOUT`.
 An error is `ERR <class>: <message>`, with the first 120 characters of
-the message. A rejection by the compiler is named by the Python class
-it stands for (`TypeCheckError`, `ZpLocalAllocationError`, ...), a
+the message. A rejection by the compiler is named by its error class
+(`TypeCheckError`, `ZpLocalAllocationError`, ...), a
 failed IR check or another compiler bug is `InternalError`, an
 assembler error `AssemblerError`, a hook's error its class, and the
 simulated CPU's error, such as a read of a word at $FFFF, `CpuError`.
@@ -97,9 +90,8 @@ failure, because the generators only produce valid C.
 
 `exprs` writes eight random expressions over six variables of random
 integer types, each compared inside the program against a value computed in C++
-under C99's rules with c6502's widths, in `asdl::Int` (128 bits),
-which holds every value Python's unbounded integers held. main()
-returns a bitmask of wrong expressions, so the expected result is 0.
+under C99's rules with c6502's widths, in `asdl::Int` (128 bits).
+main() returns a bitmask of wrong expressions, so the expected result is 0.
 The generator throws away expressions with undefined behavior (signed
 overflow, division by zero, bad shift counts, left shift of a
 negative value). The six variables are globals in half the seeds and
@@ -117,8 +109,8 @@ cpp/src/fuzz/bit_precise_types.h has their rules (no promotion, rank
 by width below a standard type of the same width, and the usual
 arithmetic conversions), which `stmts` uses too. Whether a seed has
 them, and which, come from a random stream of their own
-(`choose_bit_precise`), so the seeds without them generate the
-programs they did before. Those seeds' unoptimized frames are larger,
+(`choose_bit_precise`), so that a seed's other draws don't depend on
+them. The unoptimized frames of the seeds that have them are larger,
 since restoring a bit-precise value's padding takes temporaries. Of
 seeds 0 to 199, 15 of the 93 programs with bit-precise types passed
 the 253 bytes and were counted as rejected, and none of the 107
@@ -138,7 +130,7 @@ carry `[[c6502::return_bool_in_carry]]`, and the rest return in the
 carry flag under `-O` when they're zp_abi, by the compiler's
 choice (cpp/src/passes/carry_return_choice.h). Those choices come from
 random streams of their own (`crng`, and `arng` for the attribute),
-so adding them left the rest of each older seed's program as it was.
+so that the rest of a seed's program doesn't depend on them.
 
 In half the seeds that have `rec`, it keeps a 1-byte and a 4-byte
 local live across its recursive call, marked
@@ -192,27 +184,10 @@ another program. A function is capped at
 `kStmtsPerFnUnderFrameLimit` statements so the unoptimized frame stays
 under 253 bytes.
 
-With the INC / DEC fix of `361c2e7` undone, it finds that bug in 3
-of the first 150 seeds. In its first 3,000 seeds it found three
-more.
-
-- The INC peephole minted `.inc_done@0` twice in one function on
-  separate fixed-point rounds (seed 987, rejected by the assembler).
-- Move coalescing put the shift temp of `p *= 5` in `p`'s slot
-  while `p` was still to be read (seed 1921, a wrong value with
-  -O).
-- `redundant_load` took an empty `z_reflects` to mean "Z reflects
-  A", after a soft-stack store's `LDY #off` had set Z (seed 2391, a
-  wrong value without -O).
-
-Once it declared objects `volatile`, 43 of seeds 4400-4999 came out
-wrong in every path, the TAC interpreter included. The Python
-compiler's `_emit_cast` tested a `volatile signed char` as written,
-didn't match `SChar`, and zero-extended it, which `const signed char`
-also hit (seed 4984). The reducer didn't help there, because it kept
-the stale `// expect` line while reducing away the computation, so
-the cause was found by removing `volatile` from one declaration at a
-time.
+When a program is wrong in every path, the TAC interpreter included,
+the reducer is no help, because it keeps the `// expect` line while it
+reduces away the computation. The suspects are then removed by hand,
+such as by taking `volatile` off one declaration at a time.
 
 ## `yarpgen`
 
@@ -227,8 +202,9 @@ fuzz/build_yarpgen.sh`, which clones the pinned commit into
 into `fuzz_out`, and compiles YARPGen with Zig's clang, so nothing
 but CMake and Ninja has to be installed. The comment at the top of
 the script gives the reason for Zig's clang over MSVC. YARPGen's
-programs depend on the standard library's distributions, and only a
-build against libc++ writes the programs the earlier builds wrote.
+programs depend on the standard library's distributions, so a seed
+names the same program only in builds against the same library, and
+the script builds against libc++.
 
 The patch makes the model's `int` 16 bits (`-DYARPGEN_INT_BITS=16`),
 so a program YARPGen accepts is well-defined for c6502. Without it,
@@ -263,10 +239,9 @@ A candidate whose run on the TAC interpreter reaches the end of a
 function that returns a value, other than `main`, is never kept
 (`falls_off_end`, which appends a call of an undefined function to
 each such body and runs the program). Using such a function's value
-is undefined (C99 6.9.1p12), so every result is allowed. Before this
-check, the reduction of `calls` seed 335 emptied three functions
-whose results `f0` still used, which left a disagreement that meant
-nothing. The reducer doesn't rule out the other kinds of undefined
+is undefined (C99 6.9.1p12), so every result is allowed. Without this
+check, a reduction can empty a function whose result a caller still
+uses, which leaves a disagreement that means nothing. The reducer doesn't rule out the other kinds of undefined
 behavior an operand replacement can bring in, such as a shift by too
 many places or signed overflow, so a reduced program has to be
 checked for them by hand. The reducer never removes a `// expect:`
@@ -290,5 +265,4 @@ the bug is in `tac_to_asm` or an asm pass. Then turn off the asm
 passes one at a time, by taking the call of each out of
 cpp/src/passes/peephole_fixedpoint.cpp or
 cpp/src/passes/optimized_asm.cpp in a build of your own, until the
-result comes out right. That is how `loop_counter_to_x` was found for
-`stmts` seed 1549.
+result comes out right.

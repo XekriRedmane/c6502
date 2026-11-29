@@ -41,8 +41,8 @@ The pass merges three kinds of pairs, in this order.
 
 The merge is aggressive in the Chaitin style, with no check on the
 merged node's degree. If a merged node finds no free byte, the
-allocator spills it to the soft-stack frame. The module docstring
-states that this hasn't been seen on any program in the corpus.
+allocator spills it to the soft-stack frame. This hasn't been seen
+on any program in the corpus.
 
 ## Example
 
@@ -150,9 +150,9 @@ A pair merges when all of these are true.
   `display_message` in `examples/ali_baba/text.c` copies `msg` into
   the pointer it reads through at the top of each pass, and still
   reads `msg` on the way out of the loop. Without the rule, the copy
-  kept the two apart, and the function stepped `msg` through a third
-  pair, `l0 + 1` stored to `msg`, where it now does `INC msg; BNE;
-  INC msg+1`, 8 bytes shorter.
+  would keep the two apart, and the function would step `msg` through
+  a third pair, `l0 + 1` stored to `msg`. With the rule it does `INC
+  msg; BNE; INC msg+1`, which is 8 bytes shorter.
 - Neither `Mov` is volatile.
 
 Each round takes its pairs in instruction order, with the A-routed

@@ -8,9 +8,7 @@ can be read without the others, so a reader looking for one stage
 can go straight to it.
 
 The compiler is written in C++, in cpp/, whose build makes the
-executable `c6502cpp`. It was ported from a Python compiler
-([cpp_port.md](cpp_port.md)), whose command lines `c6502cpp compile`,
-`c6502cpp nm`, and `c6502cpp objdump` keep. The "Layout"
+executable `c6502cpp`. The "Layout"
 section of [../cpp/README.md](../cpp/README.md) lists the C++ files,
 the README.md of each directory has the details of its modules, and
 the comments at the top of the larger files describe their own
@@ -260,8 +258,9 @@ example.
 through each convention, with the frame's layout, the prologue, and
 the epilogue. The selection rules and the allocation of zp_abi slots
 and private pools are under "Call-graph-disjoint ZP allocation" in
-[../cpp/src/passes/README.md](../cpp/src/passes/README.md). The original design is
-[leaf_zp_abi.md](leaf_zp_abi.md).
+[../cpp/src/passes/README.md](../cpp/src/passes/README.md), and
+[leaf_zp_abi.md](leaf_zp_abi.md) describes the design of the
+convention.
 
 A zp_abi function other than `main` takes its leading integer and
 pointer parameters in A and then X, as many whole parameters as fit in

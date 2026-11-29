@@ -126,8 +126,8 @@ code elimination removes it with its test. The asm peepholes then
 make the first `Jump` an `RTS` and the second a fall-through, and the
 function is 5 bytes shorter. In Lode Runner's `handle_timers`, where
 `fill_hole` and `kill_guard_in_hole` are inlined, the pass removes the
-`LDA #$00; BNE .loop@3_continue` that the `return false` path had
-ended with.
+`LDA #$00; BNE .loop@3_continue` that would end the `return false`
+path.
 
 ## When it applies
 
@@ -155,17 +155,16 @@ moved edge, so control leaves the block for the same successor
 whatever else holds. The block computes nothing else, so skipping it
 skips no effect. A value that the successor's `Phi` took from the
 block is defined in a block that dominates it, and that block
-dominates the moved edge's source too. The module docstring has the
-argument, and the one that the graph stays reducible.
+dominates the moved edge's source too.
 
 ## Why not at the asm level
 
 [Branch threading on known values](branch_value_thread.md) follows a
 branch or `JMP` to its target and past the loads and branches there
-that its edge decides. The `LDA #$00; BNE` that `handle_timers` had
-was reached by falling through from `DEC; BNE`, which isn't an edge
-that pass moves, so it stayed. Removing the test in the TAC also
-leaves a simpler graph for every pass after it. Most tested `&&` and
-`||` values are gone before SSA destruction now, so [the short-circuit
-fold](short_circuit_jump_fold.md), which runs after it, finds fewer of
-them.
+that its edge decides. Without this pass, `handle_timers` would reach
+an `LDA #$00; BNE` by falling through from `DEC; BNE`, which isn't an
+edge that pass moves, so the test would stay. Removing the test in the
+TAC also leaves a simpler graph for every pass after it. Most tested
+`&&` and `||` values are gone before SSA destruction, so [the
+short-circuit fold](short_circuit_jump_fold.md), which runs after it,
+finds few of them.

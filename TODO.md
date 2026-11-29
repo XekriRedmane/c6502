@@ -4,11 +4,11 @@
 
 A function only gets zp_abi when every function it calls directly
 either has it too or has a private pool
-(`abi_selection._demote_soft_stack_callers`). A soft-stack function
+(`demote_soft_stack_callers` in cpp/src/passes/abi_selection.cpp). A soft-stack function
 without a pool uses $80–$BF as caller-saved scratch, and the zp_abi
 parameter slots and private local pools come from the same window.
-Before the rule, `int f(int p) { int l = rec(3); return p + l; }`
-with a recursive `rec` read a clobbered `p`. A soft-stack function
+Without the rule, `int f(int p) { int l = rec(3); return p + l; }`
+with a recursive `rec` reads a clobbered `p`. A soft-stack function
 with a pool, such as one whose address is taken or a recursive one
 whose recursive calls are marked `[[c6502::save_hardware_stack]]`,
 writes only its pool, so calling it doesn't demote anything.
@@ -27,7 +27,7 @@ Possible approaches, roughly in order of effort:
 - **Save and restore around the call.** Treat the caller's live
   slot and pool bytes like caller-saved registers, pushing them on
   the hardware stack before the JSR and pulling them back after.
-  `passes/recursion_saves.py` already does this for calls that
+  cpp/src/passes/recursion_saves.h already does this for calls that
   recurse (`plan_saves` picks the values, `tac_to_asm` emits `PHA` /
   `PLA`, and the asm optimizer checks nothing colorable is live
   across). Three differences:
@@ -54,7 +54,7 @@ Possible approaches, roughly in order of effort:
   out of it. This needs a look at ZP pressure, since both pools
   would shrink.
 
-Whatever approach is taken, the call-graph fuzzer from Nov 2026
+Whatever approach is taken, the call-graph fuzzer, `c6502cpp fuzz calls`
 (random DAGs mixing zp_abi, recursive, and pointer-called functions
 with values live across calls) is the way to check it, because
 every bug found in this area showed up only with a value live
@@ -62,10 +62,8 @@ across a call into a different calling convention.
 
 ## Optimizations found by Zork's string printer and save instruction
 
-These were found in `examples/zork/print_zstring` and
-`examples/zork/instr_save`, which were removed on 16 Nov 2026. The same
-routines are in `examples/zork`, whose README compares it
-with Zork's code.
+These are in Zork's interpreter, `examples/zork`, whose README
+compares it with Zork's code.
 
 - **Branch layout in an `if` / `else if` chain.** `print_zstring`
   (`zstring.c`) took about 3 more cycles per z-character than Zork's.
@@ -91,23 +89,11 @@ with Zork's code.
   does `INC BUFF_LINE_LEN; LDX BUFF_LINE_LEN` and `LDX BUFF_END; STA
   BUFF_AREA,X; INC BUFF_END`.
 
-## Volatile structs
-
-A `volatile struct s g;` object crashes `c99_to_tac` with a Python
-traceback when a member is accessed (`_member_offset` reads `.tag`
-from the `Volatile` wrapper), and a volatile-qualified member
-(`struct s { volatile unsigned char b; };`) is rejected by the type
-checker as "static-storage object can't have non-object type
-Volatile". Both should compile, with every access to a volatile
-member kept and in order, which `direct_member_access` already
-preserves through the `is_volatile` bit. Until then, the crash should
-at least be a one-line error.
-
 ## More system-software headers
 
 `include/apple2/monitor_io.h` and `interactive_monitor.h` reserve the
 Monitor's zero page, and the runtime's block moves around it
-(`passes/runtime_layout.py`). Headers for DOS 3.3, ProDOS, and
+(cpp/src/passes/runtime_layout.h). Headers for DOS 3.3, ProDOS, and
 Applesoft would do the same: each declares the zero-page bytes that
 software uses, from its listing, so a program that includes one keeps
 those bytes free. `examples/zork/zork.h` declares the
@@ -115,7 +101,7 @@ bytes that RWTS uses by hand.
 
 ## Rotate loops with tests of more than one branch
 
-`passes/rotate_loop_test.py` moves a loop's test to its bottom in the
+cpp/src/passes/rotate_loop_test.h moves a loop's test to its bottom in the
 asm, after register allocation, when the test is one branch to just
 after the loop's `JMP` back. A test with more than one branch, such
 as a 16-bit compare that branches on its high byte first, keeps its
@@ -123,31 +109,26 @@ place, and so does a loop whose test leaves to somewhere else, such
 as a `return` inside the loop. The test at the bottom could keep each
 branch, inverting the last one to go back to the body.
 
-An earlier rotation in TAC (Nov 2026) was taken out because it made
-other examples worse: `draw_sprite_opaque` went from 47 instructions
-to 89 and gained a soft-stack frame, and `snd_delay_up` and
-`sfx_tone` grew by about a third. The rotated loop's Phis at both the
-header and the exit seemed to produce a frame variable somewhere in
-the asm-level SSA round trip, and a register-pinned local lost its Y
-placement for one of its versions. Rotating after register
-allocation sidesteps both. That attempt also exposed two bugs that
-are fixed: `from_ssa` placed the copies for both successors of a
-conditional block in front of its jump (wrong for a do/while's
-bottom test, which already had this shape), and a soft-stack
-prologue overwrote a `register` parameter arriving in A.
+Rotating in TAC makes other examples worse: `draw_sprite_opaque`
+goes from 47 instructions to 89 and gains a soft-stack frame, and
+`snd_delay_up` and `sfx_tone` grow by about a third. The rotated
+loop's Phis at both the header and the exit seem to produce a frame
+variable somewhere in the asm-level SSA round trip, and a
+register-pinned local loses its Y placement for one of its versions.
+Rotating after register allocation sidesteps both.
 
 ## Catch a sim program that grows into the soft stack
 
-The simulator loads code and data at `$0800` (`sim/harness.py`,
-`DEFAULT_ORIGIN`), and the soft stack grows down from `$7FFF`
-(`sim/runtime.py`, `SSP_INIT`). Nothing checks that the image ends
+The simulator loads code and data at `$0800` (`kDefaultOrigin` in
+cpp/src/sim/harness.h), and the soft stack grows down from `$7FFF`
+(`kSspInit` in cpp/src/sim/runtime.h). Nothing checks that the image ends
 below the stack, so a program big enough to cross into it runs with
 its own code or data being overwritten by stack frames, and the
 results come back wrong with no error. An unoptimized program with
 148 of the 64-bit shift and multiply functions in
-`tests/test_const_shift_mul_sim.py` reached `$BF0E`, and its 64-bit
-multiplies returned 0. That test now splits its functions into
-programs of 40 to stay clear of it.
+cpp/tests/test_const_shift_mul_sim.cpp reaches `$BF0E`, and its
+64-bit multiplies return 0. That test splits its functions into
+programs of 40 (`kChunk`) to stay clear of it.
 
 `build_sim` could raise when the image's end address is above some
 margin below `SSP_INIT`, and the runtime could also trap a store
@@ -189,7 +170,7 @@ Zork's 190. The separator tests, `is_dict_separator`,
 - Zork's `is_dict_separator` branches to `is_std_separator`'s `SEC;
   RTS` and `CLC; RTS`. A branch from one C function into another
   works only if the linker keeps the two functions together and
-  within a branch's reach, and `link_layout.fall_through` can move a
+  within a branch's reach, and `fall_through` in cpp/src/passes/link_layout.h can move a
   function. That would save about 2 bytes here. Each function
   branches over its `SEC; RTS`, and one of those branches could go to
   the other function's copy. Each `CLC; RTS` ends its function, where
@@ -230,8 +211,8 @@ are already smaller. What's left:
   bytes, and `instr_div` and `instr_mod` copy it into `divu16`'s.
   Zork's code leaves it in `SCRATCH1` for both. `slot_sharing` keeps
   a local passed to two callees in the first one's bytes only, and
-  `mulu16` assigns its `b`, which `_param_slots` keeps out of every
-  share. Keeping `b` in one set of bytes for `check_sign`, `mulu16`,
+  `mulu16` assigns its `b`, which `param_slots`
+  (cpp/src/passes/slot_sharing.cpp) keeps out of every share. Keeping `b` in one set of bytes for `check_sign`, `mulu16`,
   and `divu16` would take a member whose owner writes it: a share
   member's owner would become one of the share's writers, which no
   holder may keep its value across, in place of the rule that it
@@ -265,8 +246,9 @@ profile or from loop depth.
 
 ## Check where `[[fallthrough]];` is
 
-`parser._Builder.attribute_declaration` rejects `[[fallthrough]];` at
-file scope by testing `len(_CTX.scopes) == 1`. The lexer runs a token
+The `attribute_declaration` action in `Declarations::declaration`
+(cpp/src/parser_declarations.cpp) rejects `[[fallthrough]];` at file
+scope by testing `ctx_.scopes.size() == 1`. The lexer runs a token
 ahead of the reductions, so when the declaration is the last thing in
 a function body it has already read the `}` and closed the body's
 scope. This function then gets "belongs in a switch statement, not at
@@ -289,31 +271,11 @@ where the parser knows which statement follows, as `var_decl` does for
 acts on and `start` rejects). Then report a `[[fallthrough]];` that
 isn't followed by a label in the same switch.
 
-## Step 9 of the C++ port
-
-Step 9 of docs/cpp_port.md ("Order") moves the rest of the
-repository's Python to C++, so that no Python is left. A C++ 6502
-simulator replaces py65 and `sim/`, including the Python hooks that
-stand in for the runtime helpers with no 6502 code yet. It's checked
-against py65 instruction by instruction (registers, flags, memory
-written, and cycles) on the corpus's programs and the games' scripted
-runs. The test suite and the fuzzers with their reducer move to C++
-programs and doctest.
-
-Step 8 finished on 25 Nov 2026, and step 9 has no survey or plan of
-groups yet, so the first piece of work is the survey and the plan, as
-step 8 had. The root CLAUDE.md lists the Python that is left, and
-"What step 9's Python keeps", under step 8, says what reads each
-module. Once the suite is in
-C++, compile.py, nm.py, and objdump.py stop being shims, and the
-messages that still say `compile.py:` can change.
-
 ## Flags left by the comment cleanup of cpp/src/passes
 
-The cleanup of 26 Nov 2026 deleted the comments in cpp/src/passes,
-and where a deleted comment had been excusing the code, the worker
-flagged the code. Most flags were refactors, and many were fixed in
-the same work. These are the ones still open that may be bugs. None
+A comment cleanup of cpp/src/passes flagged the code that a deleted
+comment had been excusing. These are the flags still open that may
+be bugs. None
 has a test yet, so each one starts with a test that shows whether
 the code is wrong.
 
@@ -336,7 +298,7 @@ the code is wrong.
   `finish`, once the rewrite commits, would rule it out.
 - **The extern check in `merge`, cpp/src/passes/linker_metadata.cpp.**
   The first declaration of an extern is checked only against the
-  definition, following the Python linker's order, so two units'
+  definition, so two units'
   declarations that disagree with each other may link.
 - **`<stdbit.h>` functions reached by address.** `add_definitions`
   (cpp/src/passes/stdbit_functions.cpp) gives each unit its own
@@ -346,8 +308,8 @@ the code is wrong.
   linkage in a section the linker keeps once, as `merge_identical`
   does for the halves of row-address tables, would fix it.
 - **The rewrite in cpp/src/passes/optimization/copy_propagation.cpp.**
-  Its list of instruction kinds came from Python's `_rewrite`, so it
-  never propagates into the operands of `IndexedLoad` and the
+  Its list of instruction kinds leaves out `IndexedLoad` and the
+  indirect-indexed instructions, so it never propagates into the operands of `IndexedLoad` and the
   indirect-indexed instructions. That costs code but gives no wrong
   result. var_visit's use rewriter covers every kind.
 
@@ -367,17 +329,15 @@ decision:
   encoding (PYTHONUTF8 and PEPs 538 and 540). Reading scripts as UTF-8
   with ASCII digits and spaces would drop all of that.
 - **`fresh_label` in cpp/src/passes/tail_merge.cpp.** It makes a
-  label for each site, even one that never uses it, to number labels
-  as the Python pass did. Testing `in_reach` first changes the
+  label for each site, even one that never uses it, and golden/ records
+  those numbers. Testing `in_reach` first changes the
   numbers in golden/.
 - **The order of Phis.** `place_phis` in
   cpp/src/passes/optimization/ssa_construction.cpp walks a
-  `PyIntSet`, which copies Python's set iteration order. A sorted set
+  `PyIntSet`, whose iteration order golden/ records. A sorted set
   changes the order of Phis in golden/.
 
 ## What c6502 doesn't support yet
-
-These were the README's list of missing parts until 27 Nov 2026.
 
 - **The runtime library has only the integer helpers.** Multiplying,
   dividing, and taking a remainder by a value that isn't a constant,

@@ -374,3 +374,39 @@ decision:
   cpp/src/passes/optimization/ssa_construction.cpp walks a
   `PyIntSet`, which copies Python's set iteration order. A sorted set
   changes the order of Phis in golden/.
+
+## What c6502 doesn't support yet
+
+These were the README's list of missing parts until 27 Nov 2026.
+
+- **The runtime library has only the integer helpers.** Multiplying,
+  dividing, and taking a remainder by a value that isn't a constant,
+  and shifting by a variable count, compile to calls of helper
+  routines (`mul16`, `udivmod16`, `asl16`, and so on), and so does
+  `__c6502_bin_to_bcd` (`bin16_to_bcd`). The linker adds the ones a
+  program calls from the runtime library
+  (cpp/src/passes/runtime_library.h). Every floating-point operation,
+  the 64-bit integer operations, and calling through a function
+  pointer call helpers (`fadd`, `mul64`, `icall`, and so on) that have
+  no 6502 code yet. A program that uses them links only when
+  `--defsym` gives each such helper's address, so its author has to
+  write those helpers. The simulator runs its own versions of them,
+  written in C++, which is how the tests run such programs.
+- **No startup code.** Something has to set the soft stack pointer
+  `SSP`, call `__zp_init`, and then call `main` (the README's "Zero
+  page").
+- **No standard library.** The only headers are `<stdint.h>`,
+  `<stddef.h>`, `<stdbool.h>`, `<stdbit.h>`, `<limits.h>`, and two
+  that declare the Apple II Monitor's routines,
+  `<apple2/monitor_io.h>` and `<apple2/interactive_monitor.h>`.
+- **Floating point.** Besides having no 6502 code, `long double` and
+  hexadecimal floating constants are rejected, and `==` on `float` or
+  `double` compares bit patterns, so `0.0 == -0.0` is false.
+- **Rejected language features.** Variadic functions, bit-fields,
+  variable-length arrays, `inline`, and `_Complex` are rejected.
+- **Initializer forms.** The flat list for a nested array (`int
+  a[2][3] = {1, 2, 3, 4, 5, 6};`) and a struct member initialized by
+  an expression of struct type are rejected. Designated initializers
+  work, but without brace elision, so an item without a designator
+  can't follow a chain such as `.a.x = 1`, and an overridden
+  initializer with side effects is rejected.

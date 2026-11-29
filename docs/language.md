@@ -1,0 +1,186 @@
+# The C that c6502 compiles
+
+c6502 compiles most of C99 and a good part of C23. This document says
+what each feature does in c6502, where its behavior is c6502's own
+choice or differs from a compiler for a larger machine. The sizes of
+the types, and what they cost on the 6502, are in the README's "C on
+the 6502". What c6502 doesn't compile yet is listed in
+[TODO.md](../TODO.md), under "What c6502 doesn't support yet".
+
+## C99
+
+Every integer type compiles, and so do `float` and `double` as types,
+pointers, arrays, structs and unions (passed and returned by value),
+enums, typedefs, `switch`, `goto`, function pointers, compound
+literals, `static` and `extern` across source files, `const`, and
+`volatile`. Plain `char` is unsigned. A scalar's initializer may be in
+braces, as in `int x = {5};`.
+
+## Attributes
+
+C23's attribute syntax, `[[...]]`, is accepted, with the standard
+attributes and c6502's own, which carry the prefix `c6502::`. c6502's
+attributes put objects and parameters in zero page, bind names to the
+addresses of ROM routines and I/O registers, pass parameters in
+registers, return a `bool` in the carry flag, place code in sections,
+and unroll loops. [attributes.md](attributes.md) describes each one.
+
+## `bool`, `true`, and `false`
+
+These are keywords, as in C23. `true` and `false` are constants of
+type `bool`, so `sizeof(true)` is 1, and they work in constant
+expressions and in `#if`, where `true` is 1 and `false` is 0.
+`<stdbool.h>` is C23's, which defines only
+`__bool_true_false_are_defined`. The older spelling `_Bool` still
+compiles, with a warning at each use, since C23 makes it obsolescent.
+A program that names something `bool`, `true`, or `false`, as C99
+allowed, doesn't compile.
+
+## `nullptr`
+
+C23's `nullptr` is a keyword, a null pointer constant of type
+`nullptr_t`, which `<stddef.h>` declares. It converts to any pointer
+type and to `bool`, and it compares equal to `0`, to `NULL`, and to
+every null pointer. Converting it to an integer, or comparing it with
+`<`, is an error, as C23 specifies.
+
+## The empty initializer
+
+C23's `= {}` works for every object that can be initialized, which
+includes a scalar, an array, a struct, a union, a subobject in a
+longer list (`{ {}, 1 }`), and a compound literal such as `(struct
+s){}`. Every
+byte of the object is zero, which in c6502 is also a null pointer and
+`+0.0`, and that includes a union's bytes past its first member. A
+static object initialized this way goes in `.bss`. An automatic one is
+cleared by stores when it's under 9 bytes and by a loop otherwise. An
+array of unknown size can't be initialized by `{}`, as C23 specifies.
+
+## Designated initializers
+
+Designators (C99 §6.7.8, C23 §6.7.11) work in every braced list, as in
+`int a[8] = {[2] = 1, [5] = 4, 5};`, `struct p q = {.y = 2, .x = 1};`,
+and `struct s v = {.pt[1].y = 7};`. An index is an integer constant
+expression, so an enumeration constant or a `constexpr` object can
+name it. An item without a designator initializes the subobject after
+the one the last designator before it named, and an array of unknown
+size is as long as its largest index plus one. A later initializer of
+a subobject replaces an earlier one, and a designator that reaches
+inside a subaggregate replaces only the part it names. `union u x =
+{.l = 5};` initializes the member `l`, and the union's other bytes are
+zero.
+
+The compiler never evaluates an initializer that a later one replaces,
+and it rejects one that assigns, increments, decrements, or calls a
+function, since C leaves it unspecified whether those side effects
+happen. c6502 has no brace elision, so an item without a designator
+can't follow a chain such as `.pt[1].y = 7`, which would continue
+inside `pt[1]`. The error says to put that subaggregate's initializers
+in braces.
+
+## Binary constants and digit separators
+
+C23's binary constants, such as `0b1010'0101`, and digit separators,
+such as `1'000'000` and `0xFF'FF`, work in C and in `#if`. A binary
+constant takes the types a hexadecimal one does, so
+`0b1111'1111'1111'1111` is an `unsigned int`. A separator anywhere
+but between two digits is an error that says where it is.
+
+## Bit-precise integers
+
+C23's `_BitInt(N)` and `unsigned _BitInt(N)` work for N up to
+`BITINT_MAXWIDTH`, which is 64, with the `wb` and `uwb` constant
+suffixes, in C and in `#if`. They aren't promoted, so `_BitInt(5) +
+_BitInt(5)` is a `_BitInt(5)`, and arithmetic on them wraps at N bits.
+c6502 wraps a signed one too, where C leaves overflow undefined. A
+value takes ceil(N/8) bytes, so an `unsigned _BitInt(24)` is 3 bytes,
+and adding, subtracting, comparing, and the bitwise operators work on
+those 3 bytes directly. A multiply, divide, or shift by a variable of
+a 3-, 5-, 6-, or 7-byte value uses the runtime's helper for the next
+of 4 and 8 bytes.
+
+## `<stdbit.h>`
+
+C23's `<stdbit.h>` has all 14 of its operations, from
+`stdc_leading_zeros` to `stdc_bit_ceil`, in the forms of one type and
+the type-generic forms, and its endian and version macros. The
+compiler folds a call of a constant, which makes it a constant
+expression, and writes a short loop in place for any other call.
+[stdbit.md](stdbit.md) describes them.
+
+## Packed BCD
+
+Three builtins work with packed BCD in the 6502's decimal mode.
+`__c6502_bcd_add` and `__c6502_bcd_sub` add and subtract BCD numbers,
+for scores and other decimal counters, and `__c6502_bin_to_bcd`
+converts a 16-bit value to its five decimal digits, two to a byte, for
+printing a number without dividing by ten. A call of constants folds
+to a constant. [builtins.md](builtins.md) describes them.
+
+## `constexpr`
+
+C23's `constexpr` declares an object whose value is fixed when the
+program is compiled, alone or with `static` or `register`. The object
+is `const`, and its name is a constant, so after `constexpr int N =
+8;` the name `N` can size an array, be an enumeration value, a
+`_BitInt` width, or a `case` label, and go in a static object's
+initializer. So can a member of a `constexpr` structure, such as
+`S.n`. The initializer must be a constant whose value the object's
+type holds exactly, so `constexpr unsigned u = -1;` and `constexpr
+float f = 0.1;` are errors, and a pointer must be null. A `constexpr`
+object at file scope has internal linkage, and c6502 takes its
+`constexpr` declaration only as the one declaration of its name.
+`restrict` isn't checked, since c6502 drops it. A static initializer
+may also compute with floating constants, as `1.0 / 3.0`, in the type
+of the operation, `float` or `double`.
+
+## Storage classes on a compound literal
+
+C23's storage-class specifiers on a compound literal work. `(static
+int[]){1, 2, 3}` inside a function is one object for the whole
+program, so a function can return a pointer to it. `(constexpr
+int){5}` is a constant, as a `constexpr` object's name is, and so is a
+member of a `constexpr` structure literal, such as `(constexpr struct
+pt){1, 2}.y`. `(register uint8_t){9}` has no address, and it follows
+the rule for a `register` local, which c6502 keeps in the Y register,
+so it has to be one byte. c6502 has no threads, so it rejects
+`thread_local`, and C11's `_Thread_local`, on a compound literal and
+on a declaration.
+
+## `typeof` and `typeof_unqual`
+
+C23's `typeof` and `typeof_unqual` work, on an expression or a type
+name, anywhere a type can go. The expression isn't evaluated, so
+`typeof(x++)` leaves `x` alone. `typeof` keeps the qualifiers, and
+`typeof_unqual` drops them, from an array's elements too, so
+`typeof_unqual` of a `const char *const` array is an array of `const
+char *`. `<stddef.h>` declares `nullptr_t` as C23's does,
+`typeof_unqual(nullptr)`.
+
+## `auto`
+
+C23's `auto` infers an object's type from its initializer when the
+declaration has no type specifier, so `auto p = &a;` with a `double a`
+makes `p` a `double *`. The initializer's qualifiers go, an array or a
+function becomes a pointer, and the declaration's own qualifiers
+apply, as in `const auto k = 5;`. It works with `static`, `register`,
+and `constexpr`, at file scope and in a block. The name can't be used
+in its own initializer. c6502 takes one plain name per such
+declaration, and not `auto *p` or a function, which C23 leaves to the
+implementation. With a type specifier, `auto` is C99's storage class,
+as in `auto int x;`, in a block only.
+
+## Enumerations with a fixed type
+
+After `enum kind : uint8_t { LEAF, PAIR, LIST };`, the type `enum
+kind` is a `uint8_t`, one byte, and each constant is a `uint8_t`
+constant, so `sizeof LEAF` is 1 and the constant promotes as a
+`uint8_t` does. This is how to get a one-byte enum, since a plain
+`enum` is an `int`. The type may be any integer type other than a
+bit-precise one or another enum, and a value the type can't hold is an
+error, which includes counting past its largest value. `enum kind :
+uint8_t;` declares the type, complete, before its constants, and a
+later definition must give the same type. That declaration has to
+stand alone, as C23 specifies, and a declaration or cast that names
+the type afterward writes `enum kind`. c6502's `[[c6502::packed]]`,
+which made one-byte enums before C23's form was supported, is removed.

@@ -1,11 +1,7 @@
 # c6502cpp compile
 
-- `c6502cpp compile` takes compile.py's command line, and since group R of step 9 (27 Nov 2026) its usage and messages name the program `c6502` (`usage: c6502 ...`, `c6502: link error: ...`). `c6502cpp nm` and `c6502cpp objdump` name `c6502-nm` and `c6502-objdump`. The executable is still `c6502cpp`. Each tool takes the name from `argv[0]`, so a caller of `compile_command::run`, `nm::main`, or `objdump::main` sets it.
-- Until group R, compile_command.cpp built a text request of `c6502cpp backend` for each run and parsed the response in the same process, so the backend's request format had a C++ caller after the Python that it was written for was gone. A grep for callers counts that as a use; check whether the caller is only an adapter before keeping a format alive for it.
-- The command writes its stdout and stderr in text mode, so on Windows `-o -` gives CR LF, while `-o out.s` or `-o out.asm` writes LF bytes. Write an example's text to a file with `-o` before comparing it with golden/O/.
-- Python 3.11 on Windows read and wrote a pipe in cp1252 with CR LF, and the command reads stdin and writes as UTF-8, so its bytes were compile.py's for ASCII text only.
-- Since 27 Nov 2026 a bug the command meets (`InternalError`) prints `internal error: <message>` and exits with status 3, as c6502cpp's other commands do. A `--defsym` value past 64 bits and a number past 128 bits in `--origin`, `-Ttext`, or `--defsym` are usage errors with status 2. A `type=` check of the argparse port throws `argparse::ArgumentTypeError` to give its own message, as a Python `type=` function raises ArgumentTypeError. An `ElfError` from `elf::write` is reported before any output file is opened.
 - golden/cli.txt holds no `raised` line, so check-golden passes whatever class or message the command gives an uncaught error, and nothing there tests a value past 64 bits. Test a change to either with a doctest in cpp/tests/test_compile_command.cpp.
-- `c6502cpp nm` and `c6502cpp objdump` write their help and their listings as bytes, so on Windows the help ends its lines with LF, where the command's own stdout ends them with CR LF.
+- `c6502cpp nm` and `c6502cpp objdump` write their help and their listings as bytes, so on Windows the help ends its lines with LF, where the compile command's stdout ends them with CR LF.
+- `c6502cpp compile -o` takes only `.asm` or `.s` for `-S`, and with stderr redirected its error was silent. Read stderr when a step produces no file.
 
-Related: [[codebase/checks-after-python]], [[codebase/git-bash-on-windows]]
+Related: [[codebase/golden-and-frozen-checks]], [[codebase/git-bash-on-windows]]

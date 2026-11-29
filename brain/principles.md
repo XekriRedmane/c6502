@@ -19,6 +19,7 @@
 - [[principles/make-checks-show-their-coverage]]
 - [[principles/fix-root-causes]]
 - [[principles/pass-data-through-files]]
+- [[principles/one-step-per-command]]
 
 ## Delegation
 - [[principles/cost-aware-delegation]]

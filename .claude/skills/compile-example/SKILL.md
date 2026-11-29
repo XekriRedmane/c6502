@@ -1,6 +1,7 @@
 ---
 name: compile-example
-description: Compiles examples/<name>.c with -O, compares the text with
+description: >-
+  Compiles examples/<name>.c with -O, compares the text with
   golden/O/examples/<name>.s, and checks the optimized build against
   the unoptimized one in the simulator. Triggers: "compile example",
   "compile <name>", /compile-example.
@@ -13,9 +14,7 @@ it through `c6502cpp compile -S -O`, writing the output to a file
 under `fuzz_out/`, which git ignores, and compares it with the
 example's golden copy, `golden/O/examples/<base>.s`. `-O` runs the
 optimizer, including the unrolling of `[[c6502::unroll]]` loops and
-the default zp_abi convention. The examples' own `.asm` files were
-deleted in step 9 of the port, since each was byte for byte its
-golden copy.
+the default zp_abi convention.
 
 ## Input
 
@@ -53,7 +52,6 @@ copies have, so `diff` shows only changes to the text.
   to "Sim differential check" below. A difference is a change to the
   compiler's output, which `cpp/build/bin/c6502cpp check-golden -j 12`
   reports too.
-- Do NOT commit any result — leave that to the user.
 
 ## Sim differential check
 
@@ -220,11 +218,11 @@ Leave `golden/` as it is. Then:
    loop back to step 1.
 
 8. **Re-run the checks** to confirm no regressions:
-   `cpp/build/bin/c6502_tests`,
-   `ctest --test-dir cpp/build -C Release --output-on-failure`,
-   `cpp/build/bin/c6502cpp check-golden -j 12` (and `--update`, after
-   reading each changed job, when the output changed on purpose),
-   and `cpp/build/bin/c6502cpp check-frozen`. Then re-run the
+   `bash tools/run_exclusive.sh check ctest --test-dir cpp/build -C
+   Release --output-on-failure`, which runs c6502_tests, check-golden,
+   check-frozen, and check_asdl. When the output changed on purpose,
+   read each changed job and run `cpp/build/bin/c6502cpp check-golden
+   -j 12 --update`. Then re-run the
    original `c6502cpp compile` command from "Command" above; it
    should now succeed. golden/O.txt has a job for each example, so a
    new example needs one added, modelled on its neighbours, and

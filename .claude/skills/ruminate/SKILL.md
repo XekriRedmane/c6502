@@ -1,8 +1,8 @@
 ---
 name: ruminate
 description: >-
-  Mine past Claude Code conversations for uncaptured patterns, corrections, and knowledge.
-  Cross-references with existing brain content. Triggers: "ruminate", "mine my history".
+  Mines past Claude Code conversations for corrections and knowledge the brain lacks.
+  Triggers: "ruminate", "mine my history".
 ---
 
 # Ruminate
@@ -28,7 +28,7 @@ Find the project conversation directory:
 Run the extraction script to parse JSONL conversation files into readable text and split into batches:
 
 ```bash
-uv run python .claude/skills/ruminate/scripts/extract-conversations.py "$CONV_DIR" "$OUT_DIR" --batches N
+python .claude/skills/ruminate/scripts/extract-conversations.py "$CONV_DIR" "$OUT_DIR" --batches N
 ```
 
 Choose N based on the number of conversations found: ~1 batch per 20 conversations, minimum 2, maximum 10.
@@ -39,6 +39,7 @@ Start N agents (one per batch) with parallel `Agent` calls, each with `subagent_
 
 Each agent's prompt should include:
 
+- That the agent is read-only, skips the reflect skill, and ends with SubagentHandback
 - The batch manifest path (`$OUT_DIR/batches/batch_N.txt`)
 - The list of topics **already captured** in the brain (compiled from step 1) — so agents skip known knowledge
 - Instructions to extract from each conversation:

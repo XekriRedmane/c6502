@@ -50,7 +50,7 @@ A bug found along the way gets fixed now, with a test. Other follow-up work that
 
 ### In a subagent
 
-A subagent runs this skill before its SubagentHandback. The SubagentStop hook can't make a subagent reflect once it has handed back its report. Before committing the notes, run `python ~/.claude/skills/exact-edits/eol.py` from the worktree's root, and `eol.py --fix` if it reports a file whose ending differs from HEAD. A subagent whose brief says it is read-only, such as meditate's auditor and reviewer, skips this skill.
+A subagent runs this skill before its SubagentHandback. The SubagentStop hook can't make a subagent reflect once it has handed back its report. Before `git add` of the notes, run `python ~/.claude/skills/exact-edits/eol.py` from the worktree's root, and `eol.py --fix` if it reports a file whose ending differs from HEAD. A subagent whose brief says it is read-only, such as meditate's auditor and reviewer, skips this skill.
 
 ## Summary
 

@@ -40,7 +40,7 @@ Ask only about scope that can't be inferred, with concrete options. When the req
 
 ## Step 3 — Explore Context with Subagents
 
-**Always** delegate exploration to subagents with the `Agent` tool. Never do large-scale codebase exploration in the main context.
+Delegate exploration that spans many files to subagents with the `Agent` tool, and read a few files directly ([[principles/guard-the-context-window]]). Never do large-scale codebase exploration in the main context.
 
 Spawn exploration agents (subagent_type: `Explore`) to:
 - Read existing code in affected areas
@@ -105,7 +105,7 @@ Each phase file must include:
 
 **Keep plans high-level.** Describe *what* and *why*, not *how* at the code level. A phase should read like a brief to a senior engineer: goals, boundaries, key types, and verification — not code snippets or pseudocode.
 
-Order phases per the sequencing principle: infrastructure and shared types first, features after. Each phase should be independently shippable.
+Order phases per [[principles/foundational-thinking]]: infrastructure and shared types first, features after. Each phase should be independently shippable.
 
 **Skill changes:** If a phase involves creating or updating a skill (any file in `.claude/skills/`), the phase must instruct the implementer to use the `anthropic-skills:skill-creator` skill during that phase.
 
@@ -125,13 +125,13 @@ For architectural decisions, briefly sketch 2-3 approaches in the overview's Con
 Every phase **must** have a verification section with both:
 
 ### Static
-- The checks in CLAUDE.md's "Common commands" pass: the suite (with `C6502_CHECK_IR=1`), the C++ build and ctest, and `c6502cpp check-golden` and `check-frozen`
+- The checks in CLAUDE.md's "Common commands" pass: `ctest`, through `tools/run_exclusive.sh`, which runs c6502_tests, check-golden, check-frozen, and check_asdl, and compiling the touched corpus with `C6502_CHECK_IR=1` reports nothing
 - Code follows project conventions
 - Tests written and passing
 
 ### Runtime
 - What to compile and run in the simulator to see the change work
-- What automated tests to write (doctest cases, Python tests, corpus checks)
+- What automated tests to write (doctest cases, golden jobs, corpus checks)
 - Edge cases to cover
 
 Per prove-it-works: "it compiles" is not verification. Every phase must describe how to **prove** the change works.

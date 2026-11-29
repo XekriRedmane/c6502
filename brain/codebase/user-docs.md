@@ -7,4 +7,7 @@
 - After inserting a section, reread the sections around it. A new section once landed in the middle of the zp_abi section.
 - docs/attributes.md and docs/calling_conventions.md cover the same conventions from two sides, so a section of one links to the related section of the other.
 
+- Each directory's description is in its README.md, and its CLAUDE.md keeps only the rules the code doesn't show (split on 29 Nov 2026). Five agents moved about 6,000 lines and checked each fact against the code. They found dozens of stale ones, such as the unroller placed after type checking, `UChar` promoting to `UInt`, wrong pass orders, and links to headings that no longer existed. Check a description against the code whenever you move or rewrite it.
+- After moving documents, run a script over every Markdown file's relative links and `#anchor`s. The 29 Nov check found one false hit, `t[i](x)` in prose, and no broken links.
+
 Related: [[principles/experience-first]], [[principles/prove-it-works]]

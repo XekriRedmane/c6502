@@ -15,4 +15,6 @@
 - A refactor that makes a misuse unrepresentable, such as two optional pointers merged into one struct of references, can't be shown failing by reverting it, since the tests no longer compile. Revert only the check the refactor adds, in the same turn of the build lock.
 - `check_record` can't test a stage's refusal of a malformed record. `stage_checks::check` turns any exception other than a `CompileError` or an `InternalError` into `exception: <message>`, which no record's output matches, so call the stage's `run_*` function and check what it throws.
 
+- On 29 Nov 2026 the `/pstack:no-comments` skill wasn't among the session's skills, and the no-comments gate blocked a commit of two corrected comments. A `pstack:comment-sicko` agent, given the staged diff and told to fix and re-stage, did the review: it deleted a redundant banner and flagged a `UCHAR_MIN` that C doesn't have. Then `bash .claude/hooks/no-comments-gate.sh --record staged` let the commit through. Record only after the agent's fixes are staged, because the key is the hash of the staged diff.
+
 Related: [[codebase/checks-after-python]], [[principles/subtract-before-you-add]]

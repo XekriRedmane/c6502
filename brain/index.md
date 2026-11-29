@@ -14,6 +14,7 @@
 - [[codebase/msbuild-stale-builds]]
 - [[codebase/msvc-int128-alignment]]
 - [[codebase/parallel-port-agents]]
+- [[codebase/partial-commits]]
 - [[codebase/simulator-cpu]]
 - [[codebase/simulator-harness]]
 - [[codebase/t3-restarts]]

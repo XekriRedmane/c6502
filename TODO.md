@@ -365,6 +365,49 @@ says "c6502 has no FP runtime helpers yet" as the reason for lowering
 a floating `==` and `!=` inline, but the orderings call `flt`, `fle`,
 `dlt`, and `dle`.
 
+## Fail a doctest filter that matches no case
+
+`c6502_tests -tc="<pattern>"` prints `Status: SUCCESS!` with
+`test cases: 0` when the pattern matches nothing, and exits 0. On 29
+Nov 2026 a filter for the optimization-docs cases passed that way on
+a binary built before their file existed. The review skill, the
+compile-example skill, and brain/codebase/msbuild-stale-builds.md each
+tell the reader to read the case count for that reason.
+cpp/tests/main.cpp uses `DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN`. A main
+of its own with a doctest listener (`REGISTER_LISTENER`, reading
+`TestRunStats::numTestCasesPassingFilters` in `test_run_end`) could
+exit non-zero when a `-tc` filter is given and no case passes it.
+Then the instructions about counting could go.
+
+## A helper for a test's cycles per function
+
+The compile-example skill's "Measure code size and cycles" step
+pastes a 25-line doctest case into an example's
+`test_<base>_sim.cpp`, runs it, and takes it out again, since the
+case checks nothing. The case steps the simulator and charges each
+step's cycles to the function whose entry is the highest address at
+or below the PC. A helper in cpp/tests/sim_case.h, such as
+`suite::print_cycle_breakdown(program)`, would hold the loop, and the
+skill would add a one-line case that calls it.
+
+## Check the Mermaid diagrams in the Markdown files
+
+docs/architecture.md and docs/optimizations/README.md draw their
+diagrams with Mermaid, and a viewer whose font loads after the layout
+cut their labels off until each diagram set `htmlLabels: false`.
+brain/codebase/mermaid-diagrams.md describes how they were checked,
+with a page that loads Mermaid, swaps a wider font in after the
+layout, and is screenshotted with headless Chrome. The script that did
+it was written in a scratchpad and is gone. Two things would keep the
+diagrams legible.
+
+- A script in tools/ that renders every Mermaid block of the
+  repository's Markdown files to PNG files, in the light and dark
+  themes and with the font swapped.
+- A check, which a doctest case could run like
+  test_optimization_docs.cpp, that fails when a Mermaid block doesn't
+  set `htmlLabels: false`.
+
 ## What c6502 doesn't support yet
 
 - **The runtime library has only the integer helpers.** Multiplying,

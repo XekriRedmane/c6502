@@ -10,6 +10,7 @@
 - [[codebase/generated-files]]
 - [[codebase/git-bash-on-windows]]
 - [[codebase/long-runs-and-scratch-scripts]]
+- [[codebase/mermaid-diagrams]]
 - [[codebase/msbuild-stale-builds]]
 - [[codebase/msvc-int128-alignment]]
 - [[codebase/parallel-port-agents]]

@@ -337,6 +337,34 @@ decision:
   `PyIntSet`, whose iteration order golden/ records. A sorted set
   changes the order of Phis in golden/.
 
+## Remove the Python history from code comments and error messages
+
+The Markdown files describe c6502 as it is now, but the code still
+carries the history of the port from Python. About 2,170 comment
+lines name a removed `.py` file or describe the C++ by the Python it
+replaced, in 123 files under cpp/src and 538 under cpp/tests. Most of
+the test files hold recorded calls, and their comments name the Python
+test each record came from. The comments should say what the C++ does
+and why, and where a quirk exists to keep golden/ or the frozen
+captures matching, say that.
+
+Two error messages tell the history of a removed form:
+
+- `[[c6502::packed]]` on an enum gets "`[[c6502::packed]]` was
+  removed. ..." (`Declarations` in cpp/src/parser_declarations.cpp).
+- A `#pragma c6502` line gets "c6502 no longer takes `#pragma ...`"
+  (`check_pragma` in cpp/src/preprocessor.cpp, whose comment says the
+  attribute "replaced it").
+
+Each could reject the form and name the C23 spelling to use without
+saying that c6502 once took it. The tests compare some of these
+messages.
+
+A comment that is wrong besides: cpp/src/tac_to_asm_compare.cpp:812
+says "c6502 has no FP runtime helpers yet" as the reason for lowering
+a floating `==` and `!=` inline, but the orderings call `flt`, `fle`,
+`dlt`, and `dle`.
+
 ## What c6502 doesn't support yet
 
 - **The runtime library has only the integer helpers.** Multiplying,

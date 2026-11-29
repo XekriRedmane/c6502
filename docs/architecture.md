@@ -21,32 +21,91 @@ conventions have [calling_conventions.md](calling_conventions.md).
 `c6502cpp compile` runs every stage, and `--lex`, `--parse`,
 `--resolve`, `--tac`, `-S`, and `-c` stop it at the stage they name.
 The labels on the arrows mark the steps that only one of the two
-pipelines runs.
+pipelines runs. Those steps are green when only `-O` runs them and
+yellow when only the unoptimized pipeline does, and the steps that
+both run are blue. Rounded boxes are files.
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    curve: basis
+    padding: 14
+    nodeSpacing: 40
+    rankSpacing: 40
+    wrappingWidth: 400
+---
 flowchart TD
-    src["C source file"]
-    pp["preprocess, cpp/src/preprocessor.cpp over the port of pcpp in pcpp_*.cpp: comments removed, macros and includes expanded"]
-    parse["parser::parse, cpp/src/parser*.cpp with the LALR tables of cpp/generated/c99_lalr.cpp: c99_ast, with typedef names and enumeration constants already replaced"]
-    unroll["unroll_program, cpp/src/passes/optimization_ast: loops marked unroll copied out"]
-    resolve["identifier resolution, string lifting, label resolution, loop labeling: c99_ast with unique names"]
-    check["type_checking::check_program: c99_ast with a type on every expression, the symbol table, and the struct and union layouts"]
-    tac["c99_to_tac::translate_program: tac_ast"]
-    ret["return_pointers_in_zero_page"]
-    plan["plan_zero_page, cpp/src/passes/zp_globals.cpp: the runtime block's layout and the zero-page globals"]
-    t2a["tac_to_asm::translate_program: asm_ast with Pseudo operands"]
-    rp["replace_pseudoregisters: each Pseudo becomes a Frame or Data operand, frames laid out"]
-    peep["the peephole fixed point, cpp/src/passes/peephole_fixedpoint.cpp"]
-    lb["expand_long_branches, then place_zp_globals"]
-    opt["optimized_tac, optimized_front, and optimized_region: the TAC optimizer, ABI selection, the asm optimizer, and the asm passes, ending with place_zp_globals"]
-    prune["prune_unused_locals: EQU lines for slots nothing names are dropped"]
-    a2["asm_to_asm2: compound instructions expanded, asm2_ast"]
-    emit["asm_emit::emit_program: dasm text with EQU lines and the link metadata comment"]
-    s["-S: the .s file"]
-    asmfile[".asm or .s input"]
-    obj["cpp/src/binutils/assembler.cpp: an ELF object"]
-    ofile[".o input"]
-    link["cpp/src/passes/linker.cpp: an ELF executable"]
+    classDef file fill:#eaeef2,stroke:#8c959f,color:#1f2328
+    classDef both fill:#ddf4ff,stroke:#54aeff,color:#1f2328
+    classDef opt fill:#dafbe1,stroke:#4ac26b,color:#1f2328
+    classDef noopt fill:#fff8c5,stroke:#d4a72c,color:#1f2328
+
+    src(["`C source file`"]):::file
+    pp["`**preprocess**
+    cpp/src/preprocessor.cpp, over
+    the pcpp port in pcpp_*.cpp
+    → text with comments removed and
+    macros and includes expanded`"]:::both
+    parse["`**parser::parse**
+    cpp/src/parser*.cpp, with the
+    LALR tables of
+    cpp/generated/c99_lalr.cpp
+    → c99_ast, with typedef names
+    and enumeration constants
+    already replaced`"]:::both
+    unroll["`**unroll_program**
+    cpp/src/passes/optimization_ast
+    → loops marked unroll copied out`"]:::opt
+    resolve["`**identifier resolution,**
+    **string lifting, label resolution,**
+    **loop labeling**
+    → c99_ast with unique names`"]:::both
+    check["`**type_checking::check_program**
+    → c99_ast with a type on every
+    expression, the symbol table,
+    and the struct and union layouts`"]:::both
+    tac["`**c99_to_tac::translate_program**
+    → tac_ast`"]:::both
+    ret["`**return_pointers_in_zero_page**`"]:::opt
+    plan["`**plan_zero_page**
+    cpp/src/passes/zp_globals.cpp
+    → the runtime block's layout
+    and the zero-page globals`"]:::both
+    t2a["`**tac_to_asm::translate_program**
+    → asm_ast with Pseudo operands`"]:::noopt
+    rp["`**replace_pseudoregisters**
+    each Pseudo becomes a Frame
+    or Data operand, frames laid out`"]:::noopt
+    peep["`**the peephole fixed point**
+    cpp/src/passes/peephole_fixedpoint.cpp`"]:::noopt
+    lb["`**expand_long_branches,**
+    **then place_zp_globals**`"]:::noopt
+    opt["`**optimized_tac, optimized_front,**
+    **and optimized_region**
+    the TAC optimizer, ABI selection,
+    the asm optimizer, and the asm
+    passes, ending with place_zp_globals`"]:::opt
+    prune["`**prune_unused_locals**
+    EQU lines for slots that
+    nothing names are dropped`"]:::opt
+    a2["`**asm_to_asm2**
+    compound instructions expanded
+    → asm2_ast`"]:::both
+    emit["`**asm_emit::emit_program**
+    → dasm text with EQU lines and
+    the link metadata comment`"]:::both
+    s(["`-S: the .s file`"]):::file
+    asmfile(["`.asm or .s input`"]):::file
+    obj["`**the assembler**
+    cpp/src/binutils/assembler.cpp
+    → an ELF object`"]:::both
+    ofile(["`.o input`"]):::file
+    link["`**the linker**
+    cpp/src/passes/linker.cpp
+    → an ELF executable`"]:::both
 
     src --> pp --> parse
     parse -->|"-O"| unroll --> resolve
@@ -341,17 +400,60 @@ linker treats every unit's zero-page slots as unplaced and places
 them again for the whole program, in this order.
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    curve: basis
+    padding: 18
+    nodeSpacing: 40
+    rankSpacing: 36
+    wrappingWidth: 400
+---
 flowchart TD
-    objs["the units' ELF objects"]
-    lib["the runtime helpers the units call and nothing defines assembled into one more unit, runtime.o, cpp/src/passes/runtime_library.cpp"]
-    names["internal names that two units share renamed, every unit's link metadata merged, zp_abi and pool eligibility checked for the whole program"]
-    zp["the runtime block's layout chosen, then the zero-page objects placed"]
-    slots["zp_abi slots and private pools allocated over the whole call graph, from $80-$FF and then the free bytes below $80"]
-    asm["units that reached a name in zero page that the program puts above $FF assembled again from their text"]
-    relax["absolute operands the program puts in zero page shortened, ld::relax, and duplicate tables kept once"]
-    own["the linker's own unit assembled: __zp_init, with the startup copies and clears of a script, and __spill"]
-    lay["sections laid out by the script, or by default_script from $0800, link_layout::lay_out"]
-    exe["relocations applied and the ELF executable written, with main as its entry, cpp/src/binutils/ld.cpp"]
+    classDef file fill:#eaeef2,stroke:#8c959f,color:#1f2328
+    classDef step fill:#ddf4ff,stroke:#54aeff,color:#1f2328
+
+    objs(["`the units' ELF objects`"]):::file
+    lib["`**runtime_library**
+    cpp/src/passes/runtime_library.cpp
+    the runtime helpers the units call
+    and nothing defines, assembled into
+    one more unit, runtime.o`"]:::step
+    names["`**rename_locals, merge,**
+    **validate_eligibility**
+    internal names that two units share
+    renamed, every unit's link metadata
+    merged, zp_abi and pool eligibility
+    checked for the whole program`"]:::step
+    zp["`**choose_layout, place_zp_objects**
+    the runtime block's layout chosen,
+    then the zero-page objects placed`"]:::step
+    slots["`**allocate_zp_slots,**
+    **allocate_function_locals**
+    zp_abi slots and private pools
+    allocated over the whole call graph,
+    from $80-$FF and then the free
+    bytes below $80`"]:::step
+    asm["`**reassemble**
+    units that reached a name in zero
+    page that the program puts above $FF
+    assembled again from their text`"]:::step
+    relax["`**ld::relax, merge_identical**
+    absolute operands the program puts
+    in zero page shortened, and
+    duplicate tables kept once`"]:::step
+    own["`**the linker's own unit**
+    __zp_init, with the startup copies
+    and clears of a script, and __spill`"]:::step
+    lay["`**link_layout::lay_out**
+    sections laid out by the script,
+    or by default_script from $0800`"]:::step
+    exe["`**cpp/src/binutils/ld.cpp**
+    relocations applied and the ELF
+    executable written, with main
+    as its entry`"]:::step
     objs --> lib --> names --> zp --> slots --> asm --> relax --> own --> lay --> exe
 ```
 

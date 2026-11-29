@@ -59,36 +59,90 @@ before the final run's allocation, and the only measure of it is a
 run of the allocator.
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    curve: basis
+    padding: 18
+    nodeSpacing: 40
+    rankSpacing: 44
+    wrappingWidth: 400
+---
 flowchart TD
-    tacin["TAC from c99_to_tac, inline_functions, and return_pointers_in_zero_page"]
-    rows["apply_row_address_tables, over the program"]
-    tacopt["the TAC optimizer, optimize_program, once per function"]
-    tables["dispatch_const_pointer_arrays, then apply_split_tables, over the program"]
-    abi["select_abi, the carry-return choice, find_shares, allocate_zp_slots, and the others"]
-    t2a["tac_to_asm with bare exits: asm with Pseudo operands and no prologues"]
-    pre["asm optimizer, preliminary run, from the default caller- and callee-saved halves of $80-$FF"]
-    pools["allocate_function_locals: a private pool for each eligible function"]
-    fin["asm optimizer, final run, from the private pools"]
-    rp["replace_program_bare_exit: the Pseudos left become Frame, Data, or ZP operands"]
-    late["lower_data_load_address, prologue synthesis, asm loop-invariant stores"]
-    peep["five peephole fixed points, with the register promotions, slot coalescing, and loop rotation between them"]
-    final["jump tables, copies through X or Y, long branches, shorter jumps, shared tails, outlined runs, zero-page globals placed"]
+    classDef file fill:#eaeef2,stroke:#8c959f,color:#1f2328
+    classDef tac fill:#dafbe1,stroke:#4ac26b,color:#1f2328
+    classDef asm fill:#ddf4ff,stroke:#54aeff,color:#1f2328
+
+    tacin(["`TAC from c99_to_tac,
+    inline_functions, and
+    return_pointers_in_zero_page`"]):::file
+    rows["`**apply_row_address_tables**
+    over the program`"]:::tac
+    tacopt["`**the TAC optimizer**
+    optimize_program, once per function`"]:::tac
+    tables["`**dispatch_const_pointer_arrays,**
+    **then apply_split_tables**
+    over the program`"]:::tac
+    abi["`**ABI selection**
+    select_abi, the carry-return choice,
+    find_shares, allocate_zp_slots,
+    and the others`"]:::tac
+    t2a["`**tac_to_asm with bare exits**
+    → asm with Pseudo operands
+    and no prologues`"]:::asm
+    pre["`**asm optimizer, preliminary run**
+    from the default caller- and
+    callee-saved halves of $80-$FF`"]:::asm
+    pools["`**allocate_function_locals**
+    a private pool for each
+    eligible function`"]:::asm
+    fin["`**asm optimizer, final run**
+    from the private pools`"]:::asm
+    rp["`**replace_program_bare_exit**
+    the Pseudos left become
+    Frame, Data, or ZP operands`"]:::asm
+    late["`**lower_data_load_address,**
+    **prologue synthesis,**
+    **asm loop-invariant stores**`"]:::asm
+    peep["`**five peephole fixed points**
+    with the register promotions,
+    slot coalescing, and loop
+    rotation between them`"]:::asm
+    final["`**the last asm passes**
+    jump tables, copies through X or Y,
+    long branches, shorter jumps,
+    shared tails, outlined runs,
+    zero-page globals placed`"]:::asm
 
     tacin --> rows --> tacopt --> tables --> abi --> t2a
     t2a --> pre
     t2a --> fin
     fin --> rp --> late --> peep --> final
-    abi -.->|"each function's convention and slot addresses"| t2a
-    abi -.->|"each function's convention"| pools
-    pre -.->|"each function's count of local bytes"| pools
-    pools -.->|"each pool's addresses"| fin
-    fin -.->|"a pooled function spilled more than in the preliminary run: its pool grows, at most 3 times"| pools
-    fin -.->|"each function's coloring"| rp
-    pools -.->|"each pool's addresses"| rp
+    abi -.->|"`each function's
+    convention and
+    slot addresses`"| t2a
+    abi -.->|"`each function's
+    convention`"| pools
+    pre -.->|"`each function's count
+    of local bytes`"| pools
+    pools -.->|"`each pool's
+    addresses`"| fin
+    fin -.->|"`a pooled function
+    spilled more than in
+    the preliminary run:
+    its pool grows, at
+    most 3 times`"| pools
+    fin -.->|"`each function's
+    coloring`"| rp
+    pools -.->|"`each pool's
+    addresses`"| rp
 ```
 
 A solid arrow passes the program to the next step. A dashed arrow is
-other data that a later step reads. The preliminary run's output
+other data that a later step reads. The green steps run before the
+translation to asm, and the blue ones run after it. The preliminary run's output
 program goes nowhere, and only its counts are kept. Both asm
 optimizer runs and pseudoregister replacement also read the
 conventions from ABI selection, and those arrows are left out.
@@ -98,7 +152,8 @@ conventions from ABI selection, and those arrows are left out.
 This is `total` from the following function, followed through the
 stages with the names it has in each. It's the `int` version of the
 example in the root README, and the low and high bytes of `total`
-end up in different places.
+end up in different places. The low byte's path is blue, and the high
+byte's is purple.
 
 ```c
 #include <stdint.h>
@@ -114,31 +169,64 @@ int sum(void) {
 ```
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    curve: basis
+    padding: 18
+    nodeSpacing: 40
+    rankSpacing: 44
+    wrappingWidth: 400
+---
 flowchart TD
-    c["int total, a local of sum"]
-    t0["@0.total, a 2-byte TAC variable"]
-    t1["@0.total.2, the TAC SSA version left after destruction"]
-    p["Pseudo @0.total.2, at offsets 0 and 1"]
-    b0["@0.total.2.b0.v1 to .v3, versions of the low byte"]
-    b1["@0.total.2.b1.v1 to .v3, versions of the high byte"]
-    k0["@0.total.2.b0.v2"]
-    k1["@0.total.2.b1.v2"]
-    z["pool byte $82, the third byte of sum's pool $80-$82"]
-    y["register Y"]
-    d["Data __local_sum__total"]
-    e["__local_sum__total EQU $82, and LDA, ADC, STA of it in the loop"]
-    ry["Reg Y, and INY after the low byte's carry, BCC"]
+    classDef both fill:#eaeef2,stroke:#8c959f,color:#1f2328
+    classDef lo fill:#ddf4ff,stroke:#54aeff,color:#1f2328
+    classDef hi fill:#fbefff,stroke:#c297ff,color:#1f2328
+
+    c["`int total, a local of sum`"]:::both
+    t0["`@0.total
+    a 2-byte TAC variable`"]:::both
+    t1["`@0.total.2
+    the TAC SSA version
+    left after destruction`"]:::both
+    p["`Pseudo @0.total.2
+    at offsets 0 and 1`"]:::both
+    b0["`@0.total.2.b0.v1 to .v3
+    versions of the low byte`"]:::lo
+    b1["`@0.total.2.b1.v1 to .v3
+    versions of the high byte`"]:::hi
+    k0["`@0.total.2.b0.v2`"]:::lo
+    k1["`@0.total.2.b1.v2`"]:::hi
+    z["`pool byte $82
+    the third byte of
+    sum's pool $80-$82`"]:::lo
+    y["`register Y`"]:::hi
+    d["`Data __local_sum__total`"]:::lo
+    e["`__local_sum__total EQU $82
+    and LDA, ADC, STA of it
+    in the loop`"]:::lo
+    ry["`Reg Y
+    and INY after the low
+    byte's carry, BCC`"]:::hi
 
     c -->|"identifier resolution"| t0
     t0 -->|"TAC optimizer"| t1
     t1 -->|"tac_to_asm"| p
-    p -->|"asm SSA construction, byte 0"| b0
-    p -->|"asm SSA construction, byte 1"| b1
-    b0 -->|"the copy-propagation and DCE fixed point"| k0
-    b1 -->|"the copy-propagation and DCE fixed point"| k1
+    p -->|"`asm SSA construction,
+    byte 0`"| b0
+    p -->|"`asm SSA construction,
+    byte 1`"| b1
+    b0 -->|"`the copy-propagation
+    and DCE fixed point`"| k0
+    b1 -->|"`the copy-propagation
+    and DCE fixed point`"| k1
     k0 -->|"color_graph"| z
-    k1 -->|"color_graph, as the carry byte of a loop's add"| y
-    z -->|"apply_coloring, in a function with a pool"| d
+    k1 -->|"`color_graph, as the
+    carry byte of a loop's add`"| y
+    z -->|"`apply_coloring, in a
+    function with a pool`"| d
     y -->|"apply_coloring"| ry
     d -->|"asm_emit"| e
 ```
@@ -162,29 +250,68 @@ can leave a `Phi` with one source, which constant folding turns into
 a copy on the next sweep and copy propagation then forwards.
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    curve: basis
+    padding: 18
+    nodeSpacing: 40
+    rankSpacing: 44
+    wrappingWidth: 400
+---
 flowchart TD
-    subgraph tac["TAC fixed point, once per function, in SSA form"]
-        ts["one sweep of every fixed-point pass, constant folding through narrowing"]
-        tq{"function changed?"}
-        ts --> tq
-        tq -->|"yes, and fewer than 256 sweeps so far"| ts
-    end
-    subgraph asm["asm SSA fixed point, once per function in each run"]
-        as1["asm copy propagation"] --> as2["backward copy propagation"] --> as3["byte-granular DCE"] --> as4["OR-with-zero absorb"]
-        aq{"instructions changed?"}
-        as4 --> aq
-        aq -->|"yes"| as1
-    end
-    subgraph pp["peephole fixed point, five times under -O"]
-        ps["one sweep of every peephole, memory-to-memory move splitting through transfer plus or minus one"]
-        pq{"program changed?"}
-        ps --> pq
-        pq -->|"yes, and fewer than 16 sweeps so far"| ps
-        pq -->|"yes, after 16 sweeps"| err["InternalError"]
-    end
-    tq -->|"no, or 256 sweeps"| tout["the passes after the fixed point"]
-    aq -->|"no"| aout["liveness, coalescing, coloring"]
-    pq -->|"no"| pout["the next pass in optimized_region"]
+    classDef io fill:#eaeef2,stroke:#8c959f,color:#1f2328
+    classDef sweep fill:#ddf4ff,stroke:#54aeff,color:#1f2328
+    classDef test fill:#fff8c5,stroke:#d4a72c,color:#1f2328
+    classDef bad fill:#ffebe9,stroke:#ff8182,color:#1f2328
+
+    tin(["`**TAC fixed point**
+    each function, in SSA form`"]):::io
+    ts["`**one sweep of every fixed-point pass**
+    constant folding through narrowing`"]:::sweep
+    tq{"`function
+    changed?`"}:::test
+    tout(["`the passes after
+    the fixed point`"]):::io
+    tin --> ts --> tq
+    tq -->|"`yes, and fewer than
+    256 sweeps so far`"| ts
+    tq -->|"`no, or
+    256 sweeps`"| tout
+
+    ain(["`**asm SSA fixed point**
+    each function, in each run
+    of the asm optimizer`"]):::io
+    as1["`asm copy propagation`"]:::sweep
+    as2["`backward copy propagation`"]:::sweep
+    as3["`byte-granular DCE`"]:::sweep
+    as4["`OR-with-zero absorb`"]:::sweep
+    aq{"`instructions
+    changed?`"}:::test
+    aout(["`liveness, coalescing,
+    coloring`"]):::io
+    ain --> as1 --> as2 --> as3 --> as4 --> aq
+    aq -->|"yes"| as1
+    aq -->|"no"| aout
+
+    pin(["`**peephole fixed point**
+    the program, five times under -O`"]):::io
+    ps["`**one sweep of every peephole**
+    memory-to-memory move splitting
+    through transfer plus or minus one`"]:::sweep
+    pq{"`program
+    changed?`"}:::test
+    err(["`InternalError`"]):::bad
+    pout(["`the next pass in
+    optimized_region`"]):::io
+    pin --> ps --> pq
+    pq -->|"`yes, and fewer than
+    16 sweeps so far`"| ps
+    pq -->|"`yes, after
+    16 sweeps`"| err
+    pq -->|"no"| pout
 ```
 
 The two limits guard against passes that undo each other's changes.

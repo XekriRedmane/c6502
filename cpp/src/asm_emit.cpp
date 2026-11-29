@@ -24,7 +24,7 @@
 //   * `Blank` is a blank line between the prologue, the body, and the
 //     epilogue.
 //
-// The soft stack (the README's "Function stack frame layout"):
+// The soft stack ("The soft stack" in docs/calling_conventions.md):
 //
 //   * the soft stack pointer is the symbol `SSP`, a 16-bit zero-page
 //     value with its low byte at `SSP` and its high byte at `SSP+1`,

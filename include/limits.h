@@ -10,15 +10,13 @@
  *                                          to BITINT_MAXWIDTH
  *
  * Plain `char` is unsigned in c6502 — an implementation choice
- * permitted by C99 §6.2.5.15 — so CHAR_MIN / CHAR_MAX match
- * UCHAR_MIN / UCHAR_MAX rather than SCHAR_MIN / SCHAR_MAX.
+ * permitted by C99 §6.2.5.15 — so CHAR_MIN is 0 and CHAR_MAX is
+ * UCHAR_MAX, where a signed char would make them SCHAR_MIN and
+ * SCHAR_MAX.
  *
- * `short` is not modeled as a distinct type: c6502's `int` is
- * already at the minimum-required width, so a separate `short`
- * would only repeat `int`. SHRT_MIN / SHRT_MAX / USHRT_MAX are
- * still defined (they're C99-mandated integer constants, useful
- * in portable constant-expression code) and alias INT_MIN /
- * INT_MAX / UINT_MAX.
+ * `short` and `unsigned short` are distinct types as wide as `int`
+ * and `unsigned int`, which C99 allows, so SHRT_MIN / SHRT_MAX /
+ * USHRT_MAX have the values of INT_MIN / INT_MAX / UINT_MAX.
  */
 #ifndef _LIMITS_H
 #define _LIMITS_H
@@ -40,7 +38,6 @@
 #define INT_MIN (-INT_MAX - 1)
 #define UINT_MAX 65535U
 
-/* short is not a distinct type — alias int */
 #define SHRT_MIN INT_MIN
 #define SHRT_MAX INT_MAX
 #define USHRT_MAX UINT_MAX

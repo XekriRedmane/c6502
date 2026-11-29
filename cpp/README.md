@@ -3602,7 +3602,7 @@ The machines were checked against the Python ones in two ways.
 ## The fuzzers
 
 src/fuzz/ holds the fuzzers (step 9, G6), ported from fuzz/'s Python,
-and `c6502cpp fuzz` runs them (src/fuzz/command.h, and fuzz/CLAUDE.md
+and `c6502cpp fuzz` runs them (src/fuzz/command.h, and fuzz/README.md
 for how to use them).
 
 - exprs.h, calls.h, and stmts.h are the generators, and

@@ -329,8 +329,11 @@ compiles to a count down in X or Y.
 [docs/architecture.md](docs/architecture.md) describes the pipeline,
 the four intermediate representations, and the runtime conventions.
 [cpp/README.md](cpp/README.md) describes the C++ code, its build, and
-its checks, and each directory's `CLAUDE.md` describes the modules in
-it.
+its checks. [cpp/src/README.md](cpp/src/README.md) describes the
+compiler's stages, from the preprocessor to `asm_emit`, and the
+command line of `c6502cpp compile`. Each directory of the source, the
+tests, the examples, and the documents has a README.md that describes
+the files in it.
 
 ### Running the tests
 
@@ -362,7 +365,7 @@ skipped.
 | `LODE_RUNNER_DIR` | the directory of [lode_runner_reveng](https://github.com/XekriRedmane/lode_runner_reveng) | three scripts of keys on the compiled game and on the original |
 | `ALI_BABA_DIR` | the directory of [ali_baba_reveng](https://github.com/XekriRedmane/ali_baba_reveng), after its `build.py` | six scripts on the compiled game and on the original |
 
-[tests/CLAUDE.md](tests/CLAUDE.md) describes how the tests are
+[tests/README.md](tests/README.md) describes how the tests are
 organized.
 
 ### The fuzzers
@@ -381,7 +384,7 @@ cpp/build/bin/c6502cpp fuzz yarpgen --start 0 --count 100      # YARPGen's progr
 cpp/build/bin/c6502cpp fuzz reduce fuzz_out/calls/calls534.c   # shrink a failing program
 ```
 
-Failing programs land in `fuzz_out/`. [fuzz/CLAUDE.md](fuzz/CLAUDE.md)
+Failing programs land in `fuzz_out/`. [fuzz/README.md](fuzz/README.md)
 describes each generator and the other forms of `c6502cpp fuzz`.
 
 ### The IR classes

@@ -112,7 +112,7 @@ of `$80`-`$FF` and then at `$1B`-`$1E` and `$50`-`$65`.
 **The program counters.** `Z_PC` and the string reader's `Z_PC2` are
 `uint24_t`, `struct { uint16_t lo; uint8_t hi; }`. `Z_PC` keeps Zork's
 byte order. `Z_PC2` is low byte first at `$91`, where Zork keeps it
-high byte first ([../../CLAUDE.md](../../CLAUDE.md) maps its bytes).
+high byte first (["Translating Zork's code" in ../README.md](../README.md#translating-zorks-code) maps its bytes).
 
 **Dispatch.** The original jumps through four tables of handler
 addresses. `decode.c` has a switch for each, and the handlers of a few

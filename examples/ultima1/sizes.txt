@@ -70,6 +70,15 @@ program cas 0x8956
 program dng 0x8956
 
 program spa 0x8956
+spa_main.c    spa  OVERLAY_ENTRY  LAND
+spa_flight.c  spa  CMD_THRUST     SCAN_CELLGLYPH  # SCAN_CELLGLYPH's last 22 bytes are spa_main.c's Noise and Ztats handlers
+spa_main.c    spa  DISPATCH_TBL   ROT_TIMER
+spa_flight.c  spa  SCALE_TBL      PAN_SOUTH
+spa_combat.c  spa  CMD_FIRE       AI_FIXED        # HYPER_SPEED's last 11 bytes are spa_flight.c's Inform and Ready handlers
+spa_flight.c  spa  INFORM_TBL     STAR_Y
+spa_draw.c    spa  CELL_DECODE    CRAFT_TYPE
+spa_combat.c  spa  MUL8_FIXED     DIV16
+spa_draw.c    spa  FUEL_BURN      BSS_TOP
 
 program gen 0x8956
 

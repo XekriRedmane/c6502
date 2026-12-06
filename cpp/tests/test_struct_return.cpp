@@ -317,8 +317,11 @@ TEST_CASE("struct_return: a returned local lives in the caller's storage") {
   const std::string asm_text = codegen(kProbe, true);
   const std::vector<std::string> probe = function_body(asm_text, "probe");
   CHECK(std::none_of(probe.begin(), probe.end(), [](const std::string& line) {
-    return contains(line, "addr_%") || contains(line, "compound_literal");
+    return line.rfind("LDA #<", 0) == 0 || line.rfind("LDX #>", 0) == 0;
   }));
+  CHECK(std::count_if(probe.begin(), probe.end(), [](const std::string& line) {
+          return line.rfind("STA (", 0) == 0;
+        }) == 3);
   check_runs(kProbe +
                  "int main(void) {\n"
                  "    map[3] = 0x50; map[4] = 0x10; px = 3;\n"

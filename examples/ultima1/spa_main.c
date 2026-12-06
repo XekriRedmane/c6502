@@ -41,9 +41,11 @@
       here. SHIP_X and SHIP_Y hold the craft's new position for a
       moment of the physics step, and they're locals of
       physics_move().
-    - The original clears the grid's 242 bytes with one loop that
-      indexes them from BSS_TOP, the byte before the grid. Here the
-      two arrays are cleared by row and column.
+    - The original clears the grid's 242 bytes as one run, with a loop
+      that indexes them from BSS_TOP, the byte before the grid. Here
+      one loop over 121 bytes clears both arrays, because they're
+      separate objects in C, and a run of 242 bytes from ENEMY_GRID_LO
+      would write past its end.
 */
 #include "spa.h"
 
@@ -404,11 +406,11 @@ static enum spa_step spa_loop(void)
     rng_state[0] = player.space_x;
     rng_state[1] = player.space_y;
     dir_str_ptr = DIR_STR_FLIGHT;
-    for (uint8_t row = 0; row < 11; row++) {
-        for (uint8_t col = 0; col < 11; col++) {
-            ENEMY_GRID_LO[row][col] = 0;
-            ENEMY_GRID_HI[row][col] = 0;
-        }
+    uint8_t *grid_lo = (uint8_t *)ENEMY_GRID_LO;
+    uint8_t *grid_hi = (uint8_t *)ENEMY_GRID_HI;
+    for (uint8_t i = 0; i < sizeof ENEMY_GRID_LO; i++) {
+        grid_lo[i] = 0;
+        grid_hi[i] = 0;
     }
     ZP_PAGE_XOR = 0;
     putch_nl_cond();

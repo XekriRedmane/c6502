@@ -119,6 +119,23 @@ TEST_CASE("lower_to_asm2: TestFunctionPrologueExpansion.test_a_frame_access_past
       "exception: FrameSizeError: function 'f': it reads or writes the byte at frame offset 256, but the `LDY #offset` of each frame access reaches at most 255 (frame offset 256 out of range 1..255); a large array fits better as a `static` or a global\n");
 }
 
+// A struct of 300 bytes passed by value on the soft stack wrote its
+// 256th byte with `LDY #256`, and asm_emit stopped with "offset 256 out
+// of range for 6502".
+TEST_CASE("lower_to_asm2: an argument write past the LDY reach is a frame size error") {
+  c6502::testing::check_call(
+      "lower_to_asm2",
+      "{\"args\": [], \"kwargs\": {}}",
+      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+      false,
+      "Program([\n"
+      "  Function(\"f\" true [] [\n"
+      "    Mov(Reg(A) Stack(256) false)\n"
+      "  ])\n"
+      "])\n",
+      "exception: FrameSizeError: function 'f': it passes arguments on the soft stack that reach byte 256, but the `LDY #offset` of each argument write reaches at most 255 (stack offset 256 out of range 1..255); a struct this large passes better through a pointer\n");
+}
+
 TEST_CASE("lower_to_asm2: TestFunctionPrologueExpansion.test_a_frame_access_past_the_ldy_reach_is_a_frame_size_error (call 2)") {
   c6502::testing::check_call(
       "lower_to_asm2",

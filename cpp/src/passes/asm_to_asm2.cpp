@@ -65,6 +65,7 @@ out::Type_condition condition(const in::Type_condition& c) {
 }
 
 void check_frame_offset(asdl::Int offset);
+void check_stack_offset(asdl::Int offset);
 
 out::Type_operand operand(const in::Type_operand& op) {
   switch (in::kind(op)) {
@@ -76,8 +77,11 @@ out::Type_operand operand(const in::Type_operand& op) {
       throw CompileError("ValueError",
                          "Pseudo(" + pyrepr::string(std::get<in::Pseudo>(op).name) +
                              ") reached asm_to_asm2; replace_pseudoregisters must run first");
-    case in::Kind_operand::Stack:
-      return out::Stack{.offset = std::get<in::Stack>(op).offset};
+    case in::Kind_operand::Stack: {
+      const asdl::Int offset = std::get<in::Stack>(op).offset;
+      check_stack_offset(offset);
+      return out::Stack{.offset = offset};
+    }
     case in::Kind_operand::Frame: {
       const asdl::Int offset = std::get<in::Frame>(op).offset;
       check_frame_offset(offset);
@@ -228,6 +232,20 @@ void check_frame_offset(asdl::Int offset) {
                     "offset " +
                     n + " out of range 1..255); a large array fits better as a `static` or a "
                     "global");
+  }
+}
+
+// Checks that a write of a call's arguments onto the soft stack is in
+// reach of the `LDY #offset` before its `(SSP),Y`. The arguments of one
+// call, a struct passed by value among them, take at most 255 bytes.
+void check_stack_offset(asdl::Int offset) {
+  if (offset > 0xFF) {
+    const std::string n = pyrepr::integer(offset);
+    throw FrameSize("it passes arguments on the soft stack that reach byte " + n +
+                    ", but the `LDY #offset` of each argument write reaches at most 255 (stack "
+                    "offset " +
+                    n + " out of range 1..255); a struct this large passes better through a "
+                    "pointer");
   }
 }
 

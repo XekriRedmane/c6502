@@ -2,9 +2,15 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+__zpabi_missing_return_value__i_0	EQU	$80
+__zpabi_missing_return_value__i_1	EQU	$81
+__local_main__1	EQU	$83
+__local_main__array	EQU	$84
+__local_main__addr_%7	EQU	$8C
 
 ; @zp-link-meta-begin
-; def main params= locals= indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__array,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__addr_%7,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__34 indirect=false in_cycle=false
+; ext missing_return_value params=__zpabi_missing_return_value__0_0,__zpabi_missing_return_value__0_1,__zpabi_missing_return_value__i_0,__zpabi_missing_return_value__i_1 param_regs=A,X,,
 ; call main -> missing_return_value
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
@@ -13,97 +19,31 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 33 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$23
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$22
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
    LDA   #$01
-   LDY   #$01
-   STA   (FP),Y
+   STA   __local_main__array
    LDA   #$00
+   STA   __local_main__array+1
+   LDY   #$02
+   STY   __local_main__array+2
+   STA   __local_main__array+3
    INY
-   STA   (FP),Y
-   LDA   #$02
+   STY   __local_main__array+4
+   STA   __local_main__array+5
    INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDA   #$03
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDA   #$04
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   CLC
-   LDA   FP
-   ADC   #$01
-   STA   $83
-   LDA   FP+1
-   ADC   #$00
-   STA   $84
-   LDA   $83
-   CLC
-   ADC   #$04
-   STA   $82
-   LDA   $84
-   ADC   #$00
-   STA   $84
-   CLC
-   LDA   FP
-   ADC   #$09
-   STA   $80
-   LDA   FP+1
-   ADC   #$00
-   STA   $81
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   $80
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $81
-   INY
-   STA   (SSP),Y
-   LDA   $82
-   INY
-   STA   (SSP),Y
-   LDA   $84
-   INY
-   STA   (SSP),Y
+   STY   __local_main__array+6
+   STA   __local_main__array+7
+   LDA   #<(__local_main__array+4)
+   STA   __zpabi_missing_return_value__i_0
+   LDA   #>(__local_main__array+4)
+   STA   __zpabi_missing_return_value__i_1
+   LDX   #>__local_main__addr_%7
+   LDA   #<__local_main__addr_%7
    JSR   missing_return_value
-   LDY   #$05
-   LDA   (FP),Y
-   STA   $81
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__array+4
+   STA   __local_main__1
+   LDA   __local_main__array+5
    BNE   .thread@0
-   LDA   $81
+   LDA   __local_main__1
    CMP   #$0A
    BEQ   .cmp_true@0
 .thread@0:
@@ -113,27 +53,4 @@ main:
    LDA   #$01
 .cmp_end@1:
    LDX   #$00
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$23
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$22
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS

@@ -2,9 +2,19 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+__zpabi_overlap_with_pointer__ptr_0	EQU	$80
+__zpabi_overlap_with_pointer__ptr_1	EQU	$81
+__local_main__1	EQU	$83
+__local_main__2	EQU	$84
+__local_main__3	EQU	$85
+__local_main__addr_%0	EQU	$86
+__local_main__my_struct	EQU	$92
+__local_main__addr_%19	EQU	$9E
 
 ; @zp-link-meta-begin
-; def main params= locals= indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__addr_%0,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__my_struct,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__addr_%19,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__34,__local_main__35,__local_main__36,__local_main__37,__local_main__38,__local_main__39 indirect=false in_cycle=false
+; ext overlap_with_globvar params=__zpabi_overlap_with_globvar__0_0,__zpabi_overlap_with_globvar__0_1 param_regs=A,X
+; ext overlap_with_pointer params=__zpabi_overlap_with_pointer__0_0,__zpabi_overlap_with_pointer__0_1,__zpabi_overlap_with_pointer__ptr_0,__zpabi_overlap_with_pointer__ptr_1 param_regs=A,X,,
 ; call main -> overlap_with_globvar
 ; call main -> overlap_with_pointer
 ; item main section=.text local=false zero=false
@@ -14,378 +24,174 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 36 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$26
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$25
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   CLC
-   LDA   FP
-   ADC   #$01
-   STA   $80
-   LDA   FP+1
-   ADC   #$00
-   STA   $81
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   $80
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $81
-   INY
-   STA   (SSP),Y
+   LDX   #>__local_main__addr_%0
+   LDA   #<__local_main__addr_%0
    JSR   overlap_with_globvar
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   __local_main__addr_%0
    STA   globvar
-   INY
-   LDA   (FP),Y
+   STA   __local_main__3
+   LDA   __local_main__addr_%0+1
    STA   globvar+1
-   INY
-   LDA   (FP),Y
+   STA   __local_main__2
+   LDA   __local_main__addr_%0+2
    STA   globvar+2
-   INY
-   LDA   (FP),Y
-   STA   globvar+3
-   INY
-   LDA   (FP),Y
+   STA   __local_main__1
+   LDA   __local_main__addr_%0+4
    STA   globvar+4
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__addr_%0+5
    STA   globvar+5
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__addr_%0+6
    STA   globvar+6
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__addr_%0+7
    STA   globvar+7
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__addr_%0+8
    STA   globvar+8
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__addr_%0+9
    STA   globvar+9
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__addr_%0+10
    STA   globvar+10
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__addr_%0+11
    STA   globvar+11
-   LDA   globvar
-   STA   $83
-   LDA   globvar+1
-   STA   $82
-   LDA   globvar+2
-   STA   $81
-   LDA   globvar+3
+   LDA   __local_main__addr_%0+3
+   STA   globvar+3
    BNE   .main@jthread@1
-   LDA   $81
+   LDA   __local_main__1
    BNE   .main@jthread@1
-   LDA   $82
+   LDA   __local_main__2
    CMP   #$01
    BNE   .main@jthread@1
-   LDA   $83
+   LDA   __local_main__3
    CMP   #$90
    BNE   .main@jthread@1
    LDA   globvar+4
-   STA   $83
+   STA   __local_main__3
    LDA   globvar+5
-   STA   $82
+   STA   __local_main__2
    LDA   globvar+6
-   STA   $81
+   STA   __local_main__1
    LDA   globvar+7
    BNE   .main@jthread@1
-   LDA   $81
+   LDA   __local_main__1
    BNE   .main@jthread@1
-   LDA   $82
+   LDA   __local_main__2
    CMP   #$01
    BNE   .main@jthread@1
-   LDA   $83
+   LDA   __local_main__3
    CMP   #$F4
    BNE   .main@jthread@1
    LDA   globvar+8
-   STA   $83
+   STA   __local_main__3
    LDA   globvar+9
-   STA   $82
+   STA   __local_main__2
    LDA   globvar+10
-   STA   $81
+   STA   __local_main__1
    LDA   globvar+11
    BNE   .main@jthread@1
-   LDA   $81
+   LDA   __local_main__1
    BNE   .main@jthread@1
-   LDA   $82
+   LDA   __local_main__2
    CMP   #$02
    BNE   .main@jthread@1
-   LDA   $83
+   LDA   __local_main__3
    CMP   #$58
    BEQ   .if_end@4
 .main@jthread@1:
    LDX   #$00
    LDA   #$02
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$26
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$25
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS
 .if_end@4:
    LDA   #$0A
-   LDY   #$0D
-   STA   (FP),Y
+   STA   __local_main__my_struct
    LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$09
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$08
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   CLC
-   LDA   FP
-   ADC   #$0D
-   STA   $82
-   LDA   FP+1
-   ADC   #$00
-   STA   $83
-   CLC
-   LDA   FP
-   ADC   #$19
-   STA   $80
-   LDA   FP+1
-   ADC   #$00
-   STA   $81
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   $80
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $81
-   INY
-   STA   (SSP),Y
-   LDA   $82
-   INY
-   STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
+   STA   __local_main__my_struct+1
+   LDY   #$00
+   STY   __local_main__my_struct+2
+   STA   __local_main__my_struct+3
+   LDY   #$09
+   STY   __local_main__my_struct+4
+   LDY   #$00
+   STY   __local_main__my_struct+5
+   STY   __local_main__my_struct+6
+   STA   __local_main__my_struct+7
+   LDY   #$08
+   STY   __local_main__my_struct+8
+   LDY   #$00
+   STY   __local_main__my_struct+9
+   STY   __local_main__my_struct+10
+   STA   __local_main__my_struct+11
+   LDA   #<__local_main__my_struct
+   STA   __zpabi_overlap_with_pointer__ptr_0
+   LDA   #>__local_main__my_struct
+   STA   __zpabi_overlap_with_pointer__ptr_1
+   LDX   #>__local_main__addr_%19
+   LDA   #<__local_main__addr_%19
    JSR   overlap_with_pointer
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$0D
-   STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$0E
-   STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$0F
-   STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$10
-   STA   (FP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$11
-   STA   (FP),Y
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$12
-   STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$13
-   STA   (FP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$14
-   STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$15
-   STA   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$16
-   STA   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$17
-   STA   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$18
-   STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   STA   $82
-   INY
-   LDA   (FP),Y
-   STA   $81
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__addr_%19
+   STA   __local_main__3
+   LDA   __local_main__addr_%19+1
+   STA   __local_main__2
+   LDA   __local_main__addr_%19+2
+   STA   __local_main__1
+   LDA   __local_main__addr_%19+4
+   STA   __local_main__my_struct+4
+   LDA   __local_main__addr_%19+5
+   STA   __local_main__my_struct+5
+   LDA   __local_main__addr_%19+6
+   STA   __local_main__my_struct+6
+   LDA   __local_main__addr_%19+7
+   STA   __local_main__my_struct+7
+   LDA   __local_main__addr_%19+8
+   STA   __local_main__my_struct+8
+   LDA   __local_main__addr_%19+9
+   STA   __local_main__my_struct+9
+   LDA   __local_main__addr_%19+10
+   STA   __local_main__my_struct+10
+   LDA   __local_main__addr_%19+11
+   STA   __local_main__my_struct+11
+   LDA   __local_main__addr_%19+3
    BNE   .main@jthread@3
-   LDA   $81
+   LDA   __local_main__1
    BNE   .main@jthread@3
-   LDA   $82
+   LDA   __local_main__2
    BNE   .main@jthread@3
-   LDA   $83
+   LDA   __local_main__3
    CMP   #$14
    BNE   .main@jthread@3
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   STA   $82
-   INY
-   LDA   (FP),Y
-   STA   $81
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__my_struct+4
+   STA   __local_main__3
+   LDA   __local_main__my_struct+5
+   STA   __local_main__2
+   LDA   __local_main__my_struct+6
+   STA   __local_main__1
+   LDA   __local_main__my_struct+7
    BNE   .main@jthread@3
-   LDA   $81
+   LDA   __local_main__1
    BNE   .main@jthread@3
-   LDA   $82
+   LDA   __local_main__2
    BNE   .main@jthread@3
-   LDA   $83
+   LDA   __local_main__3
    CMP   #$12
    BNE   .main@jthread@3
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   STA   $82
-   INY
-   LDA   (FP),Y
-   STA   $81
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__my_struct+8
+   STA   __local_main__3
+   LDA   __local_main__my_struct+9
+   STA   __local_main__2
+   LDA   __local_main__my_struct+10
+   STA   __local_main__1
+   LDA   __local_main__my_struct+11
    BNE   .main@jthread@3
-   LDA   $81
+   LDA   __local_main__1
    BNE   .main@jthread@3
-   LDA   $82
+   LDA   __local_main__2
    BNE   .main@jthread@3
-   LDA   $83
+   LDA   __local_main__3
    CMP   #$10
    BEQ   .if_end@9
 .main@jthread@3:
    LDX   #$00
    LDA   #$04
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$26
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$25
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS
 .if_end@9:
    LDX   #$00
    TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$26
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$25
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS

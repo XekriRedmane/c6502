@@ -39,6 +39,55 @@ struct Param {
   std::string name;
 };
 
+// The structs and unions a function may return, with the type of each
+// member. The first four are 1 or 2 bytes and come back in A (and X),
+// and the last two are wider and come back through the hidden sret
+// pointer. Only the union's first member is written, and both are read.
+struct Aggregate {
+  std::string type;
+  std::vector<Param> members;
+};
+
+const std::vector<Aggregate>& aggregates() {
+  static const std::vector<Aggregate> kAggregates = {
+      {"struct s1", {{"unsigned char", "a"}}},
+      {"struct s2", {{"unsigned char", "a"}, {"signed char", "b"}}},
+      {"struct s3", {{"int", "a"}}},
+      {"union u2", {{"int", "a"}, {"unsigned char", "b"}}},
+      {"struct s4", {{"unsigned char", "a"}, {"int", "b"}}},
+      {"struct s5", {{"long", "a"}, {"unsigned char", "b"}, {"int", "c"}}},
+  };
+  return kAggregates;
+}
+
+constexpr const char* kAggregateDecls =
+    "struct s1 { unsigned char a; };\n"
+    "struct s2 { unsigned char a; signed char b; };\n"
+    "struct s3 { int a; };\n"
+    "union u2 { int a; unsigned char b; };\n"
+    "struct s4 { unsigned char a; int b; };\n"
+    "struct s5 { long a; unsigned char b; int c; };";
+
+const Aggregate* aggregate_of(const std::string& type) {
+  for (const Aggregate& a : aggregates()) {
+    if (a.type == type) return &a;
+  }
+  return nullptr;
+}
+
+// Returns the C expression that sums the members of the variable `name`
+// of type `agg`, each cast to `long`.
+std::string member_sum(const Aggregate& agg, const std::string& name) {
+  std::vector<std::string> terms;
+  for (const Param& m : agg.members) terms.push_back("(long)" + name + "." + m.name);
+  std::string out;
+  for (std::size_t i = 0; i < terms.size(); ++i) {
+    if (i != 0) out += " + ";
+    out += terms[i];
+  }
+  return "(" + out + ")";
+}
+
 struct Signature {
   std::string ret;
   std::vector<Param> params;
@@ -185,6 +234,19 @@ GeneratedProgram make_program(Int seed) {
   for (int i : carry) {
     if (arng.random() < 0.5) marked.insert(i);
   }
+  // The struct and union returns come from a stream of their own too, so
+  // that the rest of a seed's program doesn't depend on them.
+  py_random::Random srng(seed * 32452843 + 7);
+  bool any_aggregate = false;
+  for (int i = 0; i < n; ++i) {
+    if (carry.count(i) == 0 && srng.random() < 0.3) {
+      sigs[i].ret = srng.choice(aggregates()).type;
+      any_aggregate = true;
+    }
+  }
+  if (any_aggregate) out.insert(out.begin(), kAggregateDecls);
+  Generator sgen(srng, types);
+  int n_temps = 0;
 
   const std::set<int> soft = soft_stack_functions(calls, calls_rec, pointer_called, saved_rec);
   auto reg_ok = [&](int i) { return soft.count(i) == 0; };
@@ -240,7 +302,20 @@ GeneratedProgram make_program(Int seed) {
         call = "fp(" + join(args, ", ") + ")";
       }
       const std::string dst = rng.choice(locals_of(vars));
-      if (carry.count(j) != 0 && crng.random() < 0.5) {
+      if (const Aggregate* agg = aggregate_of(sigs[j].ret)) {
+        // The draw from `rng` is the one a scalar call makes here, so the
+        // rest of the program is the same as with a scalar return.
+        const std::string t = "t" + std::to_string(n_temps++);
+        if (rng.random() < 0.3) {
+          body.push_back("    for (int it = 0; it < 3; it++) { " + agg->type + " " + t + " = " + call +
+                         "; " + dst + " += " + member_sum(*agg, t) + " + it; }");
+        } else if (srng.random() < 0.5) {
+          body.push_back("    " + dst + " ^= (" + call + ")." + srng.choice(agg->members).name + ";");
+        } else {
+          body.push_back("    " + agg->type + " " + t + " = " + call + ";");
+          body.push_back("    " + dst + " ^= " + member_sum(*agg, t) + ";");
+        }
+      } else if (carry.count(j) != 0 && crng.random() < 0.5) {
         body.push_back("    if (" + call + ") " + dst + " += 3; else " + dst + " ^= 5;");
       } else if (rng.random() < 0.3) {
         body.push_back("    for (int it = 0; it < 3; it++) " + dst + " += (" + call + ") + it;");
@@ -256,7 +331,32 @@ GeneratedProgram make_program(Int seed) {
       const std::string dst = rng.choice(locals_of(vars));
       body.push_back("    " + dst + " += rec(3, (int)(" + gen.expr(vars, 1) + "));");
     }
-    body.push_back("    return " + gen.expr(vars, 2) + ";");
+    // The first value is the expression a scalar return draws from `rng`,
+    // and the values of an aggregate's other members come from `srng`, so
+    // the draws from `rng` are the same as with a scalar return.
+    const std::string value = gen.expr(vars, 2);
+    if (const Aggregate* agg = aggregate_of(sigs[i].ret)) {
+      const bool is_union = agg->type.rfind("union", 0) == 0;
+      const std::size_t written = is_union ? 1 : agg->members.size();
+      std::vector<std::string> values{value};
+      for (std::size_t m = 1; m < written; ++m) values.push_back(sgen.expr(vars, 2));
+      if (srng.random() < 0.3) {
+        std::vector<std::string> inits;
+        for (std::size_t m = 0; m < written; ++m) {
+          inits.push_back("(" + agg->members[m].type + ")(" + values[m] + ")");
+        }
+        body.push_back("    return (" + agg->type + "){" + join(inits, ", ") + "};");
+      } else {
+        body.push_back("    " + agg->type + " r;");
+        for (std::size_t m = 0; m < written; ++m) {
+          body.push_back("    r." + agg->members[m].name + " = (" + agg->members[m].type + ")(" +
+                         values[m] + ");");
+        }
+        body.push_back("    return r;");
+      }
+    } else {
+      body.push_back("    return " + value + ";");
+    }
     const std::string attr = marked.count(i) != 0 ? "[[c6502::return_bool_in_carry]] " : "";
     const std::string params_text = decl.empty() ? "void" : join(decl, ", ");
     lines.push_back(attr + sigs[i].ret + " f" + std::to_string(i) + "(" + params_text + ") {");
@@ -280,7 +380,12 @@ GeneratedProgram make_program(Int seed) {
   all.insert(all.end(), lines.begin(), lines.end());
   all.push_back("int main(void) {");
   all.insert(all.end(), pre.begin(), pre.end());
-  all.push_back("    long r = (long)f0(" + join(margs, ", ") + ");");
+  if (const Aggregate* agg = aggregate_of(sigs[0].ret)) {
+    all.push_back("    " + agg->type + " m = f0(" + join(margs, ", ") + ");");
+    all.push_back("    long r = " + member_sum(*agg, "m") + ";");
+  } else {
+    all.push_back("    long r = (long)f0(" + join(margs, ", ") + ");");
+  }
   all.push_back("    r ^= " + join(mix, " ^ ") + ";");
   all.push_back("    return (int)(r ^ (r >> 16));");
   all.push_back("}");

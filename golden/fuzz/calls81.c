@@ -1,9 +1,19 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 long g0 = 136;
 unsigned int g1 = 122;
-unsigned long f5(int p0, int p1, int p2) {
+struct s5 f5(int p0, int p1, int p2) {
     long l0 = ((((signed char)(p1))) > (((g1) ^ (p0))));
     unsigned int l1 = ((unsigned long)(((p1) != (g1))));
-    return 0;
+    struct s5 r;
+    r.a = (long)(0);
+    r.b = (unsigned char)(0);
+    r.c = (int)(((int)(0)));
+    return r;
 }
 [[c6502::return_bool_in_carry]] bool f4(unsigned char p0, unsigned long p1, unsigned int p2, int * pp) {
     long l0 = ((255) && (((g1) - (g1))));
@@ -13,11 +23,11 @@ unsigned long f5(int p0, int p1, int p2) {
     *pp += (int)((!0));
     return ((((p2) | (p0))) >= (1000));
 }
-unsigned long f3(unsigned char p0, unsigned int p1) {
+struct s2 f3(unsigned char p0, unsigned int p1) {
     signed char l0 = ((((g0) & (g0))) % ((p0) | 1));
     int l1 = ((((l0) > (7))) || (((signed char)(g0))));
     register unsigned char ry = (unsigned char)(l0);
-    return (-((int)(g0)));
+    return (struct s2){(unsigned char)((-((int)(g0)))), (signed char)(ry)};
 }
 [[c6502::return_bool_in_carry]] bool f2(long p0, long p1) {
     unsigned long l0 = ((p1) - (((g1) <= (g0))));
@@ -32,8 +42,9 @@ bool f1(long p0, int * pp) {
     signed char l1 = ((g0) + (((p0) || (l0))));
     int l2 = (((~255)) >> ((l1) & 7));
     *pp += (int)(((unsigned int)(g1)));
-    unsigned long (*fp)(int, int, int) = f5;
-    l0 ^= fp(p0, ((1000) | ((*pp))), ((l0) - (g0)));
+    struct s5 (*fp)(int, int, int) = f5;
+    struct s5 t0 = fp(p0, ((1000) | ((*pp))), ((l0) - (g0)));
+    l0 ^= ((long)t0.a + (long)t0.b + (long)t0.c);
     return ((((100) & (l1))) ^ (((p0) + (l1))));
 }
 bool f0(signed char p0, int p1, int p2, unsigned long p3) {

@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 47;
 [[c6502::return_bool_in_carry]] bool f5(_BitInt(45) p0, register signed char p1, _BitInt(45) p2, _BitInt(46) p3) {
     unsigned int l0 = ((p2) < (((p1) && (p3))));
@@ -35,13 +41,13 @@ unsigned long f2(register int p0, long p1, int p2, int * pp) {
     *pp += (int)(p0);
     return ((((p0) || (l0))) && ((*pp)));
 }
-unsigned char f1(register int p0) {
+struct s3 f1(register int p0) {
     long l0 = ((((g0) || (p0))) || (((p0) < (g0))));
     int box3 = (int)(l0);
     l0 ^= f3(&box3);
     l0 += box3;
     g0 += l0;
-    return ((g0) << ((((32767) || (g0))) & 7));
+    return (struct s3){(int)(((g0) << ((((32767) || (g0))) & 7)))};
 }
 signed char f0(_BitInt(45) p0, int p1, int * pp) {
     unsigned int l0 = ((g0) && ((-p0)));

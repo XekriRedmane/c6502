@@ -206,9 +206,11 @@ these are true.
   names it (`int (*fp)(int) = f;`). A call through a pointer passes
   the arguments on the soft stack, so a function that can be called
   that way keeps the soft stack.
-- It doesn't return a struct or union, unless it's
-  `return_bool_in_carry`, whose struct comes back in A, X, and C.
-- Its parameters take at most 64 bytes, the size of `$80`-`$BF`.
+- Its parameters take at most 64 bytes, the size of `$80`-`$BF`,
+  counting the 2 bytes of the hidden pointer to the result of a
+  function that returns a struct or union of more than 2 bytes
+  ([calling_conventions.md](../calling_conventions.md), "Returning a
+  struct or union").
 - Every function it calls directly uses zp_abi too, or has a
   [private local pool](zp_local_pools.md). A soft-stack callee
   without a pool uses `$80`-`$BF` as scratch, which is where the
@@ -223,9 +225,9 @@ these are true.
   the other, even through soft-stack functions in between.
 
 A function declared but not defined in the translation unit gets
-zp_abi under the parameter-size and return-type rules, since there's
-no body to check, unless its address is taken, which the same scan
-finds for declared functions too. A routine with
+zp_abi under the parameter-size rule, since there's no body to
+check, unless its address is taken, which the same scan finds for
+declared functions too. A routine with
 `[[c6502::address(addr)]]` takes its convention from its
 declaration alone.
 
@@ -249,9 +251,6 @@ still live.
   that calls through a pointer. The target of a call through a
   pointer isn't known when the program is compiled, so that call
   always uses the soft stack.
-- A function that returns a struct or union. The hidden pointer to
-  the result isn't one of the declared parameters, so the slot
-  layout has no byte for it.
 - A caller of a soft-stack function without a private pool, such as
   a recursive function without the attribute, a function that calls
   through a pointer, or a routine with a fixed address that's

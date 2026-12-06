@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 117;
 unsigned int g1 = 34;
 int rec(int d, int x) {
@@ -15,16 +21,18 @@ int f2(unsigned int p0, signed char p1, signed char p2, int * pp) {
     *pp += (int)(p2);
     return ((((l3) - ((*pp)))) ^ (l1));
 }
-unsigned char f1(unsigned long p0, register signed char p1, long p2) {
+union u2 f1(unsigned long p0, register signed char p1, long p2) {
     unsigned int l0 = g1;
     unsigned long l1 = ((((long)(g1))) != (p0));
-    return ((int)(g0));
+    union u2 r;
+    r.a = (int)(((int)(g0)));
+    return r;
 }
 unsigned long f0(register unsigned char p0, unsigned long p1, unsigned long p2, unsigned int p3) {
     int l0 = g0;
     int l1 = (((~p1)) == (((p0) % ((l0) | 1))));
     unsigned long l2 = ((((l0) >> ((p1) & 7))) - ((!l1)));
-    for (int it = 0; it < 3; it++) l1 += (f1(p1, ((unsigned int)(l2)), ((g0) == (l0)))) + it;
+    for (int it = 0; it < 3; it++) { union u2 t0 = f1(p1, ((unsigned int)(l2)), ((g0) == (l0))); l1 += ((long)t0.a + (long)t0.b) + it; }
     g0 += l1;
     l2 += rec(3, (int)(((p2) ^ (p1))));
     return ((((32767) & (p3))) < (((255) == (255))));

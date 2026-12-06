@@ -79,6 +79,16 @@ bool restage(const Translator& t, const tac::Type_val& ptr, const ir::Type_opera
   if (var == nullptr || t.symbols == nullptr) {
     return false;
   }
+  // The hidden sret pointer holds the address of the caller's
+  // temporary, which is never one of the bytes that hold the pointer. A
+  // soft-stack function keeps the pointer in its frame, where each copy
+  // into DPTR would be a `(FP),Y` load of both bytes.
+  if (var->name.starts_with(".sret.") && t.current_fn_name) {
+    const passes::ParamLayout* layout = t.abi.find(*t.current_fn_name);
+    if (layout != nullptr && std::holds_alternative<passes::ZpLayout>(*layout)) {
+      return true;
+    }
+  }
   const passes::Symbol* sym = t.symbols->find(var->name);
   return sym != nullptr && passes::pointer_restage::restage_store(&sym->type, offset, n, t.types);
 }
@@ -247,8 +257,9 @@ Instrs capture_return(const Translator& t, const ir::Type_operand& dst_op, int d
 //
 // The capture of the return value is the same for both, and is the
 // other side of `translate_ret`: a 1-byte value from A, an `int`, an
-// `unsigned int`, or a pointer from A (low) and X (high), a 4-byte value
-// from HARGS+8..11, and an 8-byte one from HARGS+16..23.
+// `unsigned int`, a pointer, or a 2-byte struct or union from A (low)
+// and X (high), a 4-byte value from HARGS+8..11, and an 8-byte one from
+// HARGS+16..23.
 Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
   const std::string& name = call.name;
   const passes::ParamLayout* layout = abi.find(name);

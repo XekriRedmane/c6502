@@ -1,21 +1,33 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 74;
 int g1 = 196;
-unsigned char f5(unsigned _BitInt(25) p0, register int p1, unsigned _BitInt(59) p2, unsigned long p3, int * pp) {
+struct s2 f5(unsigned _BitInt(25) p0, register int p1, unsigned _BitInt(59) p2, unsigned long p3, int * pp) {
     long l0 = g0;
     *pp += (int)(((p2) / ((p2) | 1)));
-    return ((g1) - ((*pp)));
+    struct s2 r;
+    r.a = (unsigned char)(((g1) - ((*pp))));
+    r.b = (signed char)((((((*pp)) << ((p3) & 7))) && (((g1) % ((p3) | 1)))));
+    return r;
 }
 [[c6502::return_bool_in_carry]] bool f4(void) {
     long l0 = g1;
     signed char l1 = ((l0) || (((2) - (g0))));
     int box5 = (int)(l0);
-    l0 ^= f5(((g1) >> ((1) & 7)), ((g0) ^ (g1)), ((l0) <= (l1)), ((l1) | (l1)), &box5);
+    l0 ^= (f5(((g1) >> ((1) & 7)), ((g0) ^ (g1)), ((l0) <= (l1)), ((l1) | (l1)), &box5)).a;
     l0 += box5;
     return ((((g0) & (100))) >= (((l0) >> ((g1) & 7))));
 }
-unsigned int f3(register unsigned int p0) {
+struct s2 f3(register unsigned int p0) {
     unsigned char l0 = ((((g0) % ((g1) | 1))) < (((g0) == (p0))));
-    return p0;
+    struct s2 r;
+    r.a = (unsigned char)(p0);
+    r.b = (signed char)(p0);
+    return r;
 }
 unsigned _BitInt(59) f2(register signed char p0, int * pp) {
     long l0 = ((0) - (((0) >= (1))));
@@ -25,7 +37,8 @@ unsigned _BitInt(59) f2(register signed char p0, int * pp) {
     *pp += (int)(((g0) & (g0)));
     l2 ^= f4();
     int box5 = (int)(l0);
-    l0 ^= f5(1, (~l0), ((g1) != (l0)), p0, &box5);
+    struct s2 t1 = f5(1, (~l0), ((g1) != (l0)), p0, &box5);
+    l0 ^= ((long)t1.a + (long)t1.b);
     l0 += box5;
     g0 += l0;
     return ((1) < (1000));

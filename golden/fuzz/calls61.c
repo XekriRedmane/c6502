@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned int g0 = 82;
 int rec(int d, int x) {
     unsigned char a = (unsigned char)(x * 7);
@@ -20,13 +26,16 @@ bool f4(register _BitInt(2) p0, unsigned long p1) {
     l0 += box5;
     return p1;
 }
-int f3(_BitInt(16) p0) {
+struct s4 f3(_BitInt(16) p0) {
     int l0 = ((255) << (((~2)) & 7));
     _BitInt(2) l1 = g0;
     unsigned char l2 = ((l1) == (p0));
     for (int it = 0; it < 3; it++) l2 += (f4(p0, l2)) + it;
     l0 += rec(3, (int)(((l2) | (l0))));
-    return ((((long)(g0))) & (((l2) < (g0))));
+    struct s4 r;
+    r.a = (unsigned char)(((((long)(g0))) & (((l2) < (g0)))));
+    r.b = (int)(((255) + (l1)));
+    return r;
 }
 bool f2(unsigned long p0, int * pp) {
     signed char l0 = ((255) & (((p0) * (g0))));

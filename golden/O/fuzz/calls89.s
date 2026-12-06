@@ -13,7 +13,7 @@ __local_rec__4	EQU	$84
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false carry=true
 ; def f1 params= locals= indirect=true in_cycle=false
-; def f2 params= locals= indirect=false in_cycle=false
+; def f2 params= locals=__local_f2__compound_literal indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals=__local_rec__0,__local_rec__1,__local_rec__2,__local_rec__3,__local_rec__4 indirect=false in_cycle=true
 ; call f0 -> f1
@@ -238,8 +238,11 @@ f2:
    STA   FP+1
 
    LDA   #$07
+   LDX   #$00
 
    ; epilogue
+   PHA
+   TXA
    PHA
    CLC
    LDA   FP
@@ -256,6 +259,8 @@ f2:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAX
    PLA
    RTS
 

@@ -25,7 +25,7 @@ __local_f2__0	EQU	$80
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g0 size=1 at=auto def=true init=$82 weight=14
-; zp g2 size=4 at=auto def=true init=$87,$00,$00,$00 weight=17
+; zp g2 size=4 at=auto def=true init=$87,$00,$00,$00 weight=18
 ; zp g1 size=2 at=auto def=true init=$64,$00 weight=8
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
@@ -249,7 +249,7 @@ f2:
 f1:
    SUBROUTINE
 
-   ; prologue: 5 arg bytes, 0 local bytes
+   ; prologue: 7 arg bytes, 0 local bytes
    SEC
    LDA   SSP
    SBC   #$02
@@ -277,7 +277,7 @@ f1:
    STA   HARGS+6
    LDA   g2+3
    STA   HARGS+7
-   LDY   #$04
+   LDY   #$06
    LDA   (FP),Y
    STA   HARGS
    LDA   #$00
@@ -332,17 +332,49 @@ f1:
    STA   (SSP),Y
    JSR   rec
    LDA   g1
-   STA   HARGS+8
+   STA   $86
    LDA   g1+1
-   STA   HARGS+9
+   STA   $85
    LDA   #$00
-   STA   HARGS+10
-   STA   HARGS+11
+   STA   $84
+   LDY   #$05
+   LDA   (FP),Y
+   STA   $82
+   LDA   g2
+   STA   $81
+   LDA   g2+1
+   STA   $80
+   LDY   #$03
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDA   $86
+   LDY   #$00
+   STA   (DPTR),Y
+   LDA   $85
+   INY
+   STA   (DPTR),Y
+   LDA   $84
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   LDA   $82
+   INY
+   STA   (DPTR),Y
+   LDA   $81
+   INY
+   STA   (DPTR),Y
+   LDA   $80
+   INY
+   STA   (DPTR),Y
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$07
+   ADC   #$09
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -360,16 +392,16 @@ f1:
 f0:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 4 local bytes, 4 callee-saved bytes
+   ; prologue: 0 arg bytes, 11 local bytes, 4 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$06
+   SBC   #$0D
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$05
+   LDY   #$0C
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -466,28 +498,49 @@ f0:
    BVC   .jcmp_novf@7
    EOR   #$80
 .jcmp_novf@7:
-   BPL   .loop@0_break
+   BMI   .lb_skip@1
+   JMP   .loop@0_break
+.lb_skip@1:
    LDA   $C3
    EOR   g2
-   STA   $83
+   STA   $85
    LDA   #$00
    EOR   g2+1
-   STA   $82
+   STA   $84
    LDA   #$00
    EOR   g2+2
-   STA   $81
+   STA   $83
    LDA   #$00
    EOR   g2+3
+   STA   $82
+   CLC
+   LDA   FP
+   ADC   #$05
    STA   $80
+   LDA   FP+1
+   ADC   #$00
+   STA   $81
    SEC
    LDA   SSP
-   SBC   #$05
+   SBC   #$07
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   g0
+   LDA   $80
    LDY   #$01
+   STA   (SSP),Y
+   LDA   $81
+   INY
+   STA   (SSP),Y
+   LDA   g0
+   INY
+   STA   (SSP),Y
+   LDA   $85
+   INY
+   STA   (SSP),Y
+   LDA   $84
+   INY
    STA   (SSP),Y
    LDA   $83
    INY
@@ -495,21 +548,30 @@ f0:
    LDA   $82
    INY
    STA   (SSP),Y
-   LDA   $81
-   INY
-   STA   (SSP),Y
-   LDA   $80
-   INY
-   STA   (SSP),Y
    JSR   f1
-   LDA   HARGS+8
+   LDY   #$05
+   LDA   (FP),Y
+   STA   $82
+   LDY   #$09
+   LDA   (FP),Y
+   STA   $80
+   INY
+   LDA   (FP),Y
+   STA   $81
+   LDA   $82
+   CLC
+   ADC   $80
+   CLC
+   ADC   $81
    CLC
    ADC   $C1
    CLC
    ADC   $C2
    STA   $C2
    INC   $C1
-   BNE   .loop@0_start
+   BEQ   .lb_skip@0
+   JMP   .loop@0_start
+.lb_skip@0:
    INC   $C0
    JMP   .loop@0_start
 .loop@0_break:
@@ -677,12 +739,12 @@ f0:
    STA   $C3
    CLC
    LDA   FP
-   ADC   #$06
+   ADC   #$0D
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0C
    LDA   (FP),Y
    TAX
    INY

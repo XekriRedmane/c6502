@@ -264,8 +264,10 @@ C++ names.
   letters. A `register` local uses **Y** only — exactly one byte. **A
   positional `register` parameter or local can't be a pointer.**
   Return values are type-driven
-  (no keyword): any return of ≤2 bytes, a pointer included, comes
-  back low byte in A, high byte in X; wider returns ride HARGS.
+  (no keyword): any return of ≤2 bytes, a pointer or a struct or
+  union included, comes back low byte in A, high byte in X; wider
+  returns ride HARGS, apart from a wider struct or union, which comes
+  back through a hidden pointer to the caller's storage.
   Requires zp_abi eligibility (no IndirectCall, no recursion, address
   not taken, params fit) — a `register` param/local on an ineligible
   function is a hard error. `&x` on a `register` object is a hard

@@ -2,9 +2,9 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_test_copytooffset__arg_1	EQU	$80
 __zpabi_test_add_ptr__ptr_0	EQU	$80
 __zpabi_test_copyfromoffset__arg_0	EQU	$80
+__zpabi_test_copytooffset__flag_0	EQU	$80
 __zpabi_test_double_to_int__arg_0	EQU	$80
 __zpabi_test_double_to_uint__arg_0	EQU	$80
 __zpabi_test_int_to_double__arg_0	EQU	$80
@@ -14,9 +14,9 @@ __zpabi_test_store__ptr1_0	EQU	$80
 __zpabi_test_truncate__arg_0	EQU	$80
 __zpabi_test_uint_to_double__arg_0	EQU	$80
 __zpabi_test_zero_extend__arg_0	EQU	$80
-__local_test_copytooffset__arg_0	EQU	$81
 __zpabi_test_add_ptr__ptr_1	EQU	$81
 __zpabi_test_copyfromoffset__arg_1	EQU	$81
+__zpabi_test_copytooffset__flag_1	EQU	$81
 __zpabi_test_double_to_int__arg_1	EQU	$81
 __zpabi_test_double_to_uint__arg_1	EQU	$81
 __zpabi_test_int_to_double__arg_1	EQU	$81
@@ -26,28 +26,27 @@ __zpabi_test_store__ptr1_1	EQU	$81
 __zpabi_test_truncate__arg_1	EQU	$81
 __zpabi_test_uint_to_double__arg_1	EQU	$81
 __zpabi_test_zero_extend__arg_1	EQU	$81
-__local_test_copytooffset__my_struct_5	EQU	$82
 __local_test_sign_extend__arg_1	EQU	$82
 __local_test_uint_to_double__arg_1	EQU	$82
 __local_test_zero_extend__arg_1	EQU	$82
 __zpabi_test_add_ptr__index_0	EQU	$82
 __zpabi_test_copyfromoffset__arg_2	EQU	$82
+__zpabi_test_copytooffset__arg_0	EQU	$82
 __zpabi_test_double_to_int__arg_2	EQU	$82
 __zpabi_test_double_to_uint__arg_2	EQU	$82
 __zpabi_test_int_to_double__arg_2	EQU	$82
 __zpabi_test_load__ptr2_0	EQU	$82
 __zpabi_test_store__ptr2_0	EQU	$82
 __zpabi_test_truncate__arg_2	EQU	$82
-__local_test_copytooffset__my_struct_4	EQU	$83
 __zpabi_test_add_ptr__index_1	EQU	$83
 __zpabi_test_copyfromoffset__arg_3	EQU	$83
+__zpabi_test_copytooffset__arg_1	EQU	$83
 __zpabi_test_double_to_int__arg_3	EQU	$83
 __zpabi_test_double_to_uint__arg_3	EQU	$83
 __zpabi_test_int_to_double__arg_3	EQU	$83
 __zpabi_test_load__ptr2_1	EQU	$83
 __zpabi_test_store__ptr2_1	EQU	$83
 __zpabi_test_truncate__arg_3	EQU	$83
-__local_test_copytooffset__my_struct_1	EQU	$84
 __local_test_int_to_double__arg_3	EQU	$84
 __local_test_truncate__arg	EQU	$84
 __zpabi_test_add_ptr__index_2	EQU	$84
@@ -71,6 +70,7 @@ __zpabi_test_double_to_uint__arg_7	EQU	$87
 __zpabi_test_store__val_3	EQU	$87
 __local_main__0	EQU	$88
 __local_main__1	EQU	$89
+__local_main__strct_5	EQU	$8A
 __local_main__strct_4	EQU	$8B
 __local_main__strct_3	EQU	$8C
 __local_main__strct_2	EQU	$8D
@@ -90,14 +90,20 @@ __local_test_double_to_int__arg_7	EQU	$C8
 __local_test_double_to_uint__arg_7	EQU	$C8
 __local_test_add_ptr__flag_0	EQU	$C9
 __local_test_store__val_2	EQU	$C9
+__local_test_copytooffset__my_struct_5	EQU	$CA
+__local_test_copytooffset__my_struct_4	EQU	$CB
+__local_test_copytooffset__my_struct_1	EQU	$CC
 __local_test_store__ptr1	EQU	$CC
 __local_test_store__0	EQU	$CD
+__local_test_copytooffset__0	EQU	$CE
+__local_test_copyfromoffset__flag_0	EQU	$CF
+__local_test_copytooffset__1	EQU	$CF
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__strct_5,__local_main__strct_4,__local_main__strct_3,__local_main__strct_2,__local_main__strct_1,__local_main__strct_0,__local_main__2,__local_main__3,__local_main__arr,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__addr_%103,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__addr_%111,__local_main__35,__local_main__36,__local_main__37,__local_main__38,__local_main__39,__local_main__l1,__local_main__41,__local_main__42,__local_main__43,__local_main__l2,__local_main__45,__local_main__46,__local_main__47,__local_main__i1,__local_main__49,__local_main__i2,__local_main__51,__local_main__52,__local_main__53,__local_main__54,__local_main__55,__local_main__56,__local_main__57 indirect=false in_cycle=false
 ; def test_add_ptr params=__zpabi_test_add_ptr__flag_0,__zpabi_test_add_ptr__flag_1,__zpabi_test_add_ptr__ptr_0,__zpabi_test_add_ptr__ptr_1,__zpabi_test_add_ptr__index_0,__zpabi_test_add_ptr__index_1,__zpabi_test_add_ptr__index_2,__zpabi_test_add_ptr__index_3 locals=__local_test_add_ptr__ptr_0,__local_test_add_ptr__flag_0,__local_test_add_ptr__index_1,__local_test_add_ptr__ptr_1 indirect=false in_cycle=false param_regs=A,X,,,,,, changes=__zpabi_test_add_ptr__ptr_1,__zpabi_test_add_ptr__index_1
 ; def test_copyfromoffset params=__zpabi_test_copyfromoffset__flag_0,__zpabi_test_copyfromoffset__flag_1,__zpabi_test_copyfromoffset__arg_0,__zpabi_test_copyfromoffset__arg_1,__zpabi_test_copyfromoffset__arg_2,__zpabi_test_copyfromoffset__arg_3,__zpabi_test_copyfromoffset__arg_4,__zpabi_test_copyfromoffset__arg_5 locals=__local_test_copyfromoffset__other_struct_5,__local_test_copyfromoffset__other_struct_4,__local_test_copyfromoffset__other_struct_3,__local_test_copyfromoffset__other_struct_2,__local_test_copyfromoffset__other_struct_1,__local_test_copyfromoffset__other_struct_0,__local_test_copyfromoffset__flag_1,__local_test_copyfromoffset__flag_0 indirect=false in_cycle=false param_regs=A,X,,,,,, changes=__zpabi_test_copyfromoffset__arg_0,__zpabi_test_copyfromoffset__arg_1,__zpabi_test_copyfromoffset__arg_2,__zpabi_test_copyfromoffset__arg_3,__zpabi_test_copyfromoffset__arg_4,__zpabi_test_copyfromoffset__arg_5
-; def test_copytooffset params= locals=__local_test_copytooffset__arg_1,__local_test_copytooffset__arg_0,__local_test_copytooffset__my_struct_5,__local_test_copytooffset__my_struct_4,__local_test_copytooffset__my_struct_1,__local_test_copytooffset__my_struct_0 indirect=false in_cycle=false
+; def test_copytooffset params=__zpabi_test_copytooffset__0_0,__zpabi_test_copytooffset__0_1,__zpabi_test_copytooffset__flag_0,__zpabi_test_copytooffset__flag_1,__zpabi_test_copytooffset__arg_0,__zpabi_test_copytooffset__arg_1 locals=__local_test_copytooffset__arg_1,__local_test_copytooffset__arg_0,__local_test_copytooffset__my_struct_5,__local_test_copytooffset__my_struct_4,__local_test_copytooffset__my_struct_1,__local_test_copytooffset__my_struct_0,__local_test_copytooffset__0,__local_test_copytooffset__1 indirect=false in_cycle=false param_regs=A,X,,,, changes=__zpabi_test_copytooffset__arg_0,__zpabi_test_copytooffset__arg_1
 ; def test_double_to_int params=__zpabi_test_double_to_int__flag_0,__zpabi_test_double_to_int__flag_1,__zpabi_test_double_to_int__arg_0,__zpabi_test_double_to_int__arg_1,__zpabi_test_double_to_int__arg_2,__zpabi_test_double_to_int__arg_3,__zpabi_test_double_to_int__arg_4,__zpabi_test_double_to_int__arg_5,__zpabi_test_double_to_int__arg_6,__zpabi_test_double_to_int__arg_7 locals=__local_test_double_to_int__arg_7,__local_test_double_to_int__arg_6,__local_test_double_to_int__arg_5,__local_test_double_to_int__arg_4,__local_test_double_to_int__arg_3,__local_test_double_to_int__arg_2,__local_test_double_to_int__arg_1,__local_test_double_to_int__arg_0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,
 ; def test_double_to_uint params=__zpabi_test_double_to_uint__flag_0,__zpabi_test_double_to_uint__flag_1,__zpabi_test_double_to_uint__arg_0,__zpabi_test_double_to_uint__arg_1,__zpabi_test_double_to_uint__arg_2,__zpabi_test_double_to_uint__arg_3,__zpabi_test_double_to_uint__arg_4,__zpabi_test_double_to_uint__arg_5,__zpabi_test_double_to_uint__arg_6,__zpabi_test_double_to_uint__arg_7 locals=__local_test_double_to_uint__arg_7,__local_test_double_to_uint__arg_6,__local_test_double_to_uint__arg_5,__local_test_double_to_uint__arg_4,__local_test_double_to_uint__arg_3,__local_test_double_to_uint__arg_2,__local_test_double_to_uint__arg_1,__local_test_double_to_uint__arg_0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,
 ; def test_int_to_double params=__zpabi_test_int_to_double__flag_0,__zpabi_test_int_to_double__flag_1,__zpabi_test_int_to_double__arg_0,__zpabi_test_int_to_double__arg_1,__zpabi_test_int_to_double__arg_2,__zpabi_test_int_to_double__arg_3 locals=__local_test_int_to_double__arg_3,__local_test_int_to_double__arg_2,__local_test_int_to_double__arg_1,__local_test_int_to_double__arg_0 indirect=false in_cycle=false param_regs=A,X,,,,
@@ -132,6 +138,7 @@ __local_test_store__0	EQU	$CD
 ; item test_store section=.text local=false zero=false
 ; item test_load section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; item main@run13 section=.text local=true zero=false
 ; item main@run12 section=.text local=true zero=false
 ; item main@run11 section=.text local=true zero=false
 ; item main@run10 section=.text local=true zero=false
@@ -424,6 +431,15 @@ test_add_ptr:
 test_copyfromoffset:
    SUBROUTINE
 
+   STA   __local_test_copyfromoffset__flag_0
+   TXA
+   ORA   __local_test_copyfromoffset__flag_0
+   BEQ   .if_end@10
+   LDA   #$00
+   LDY   #$09
+   STY   __zpabi_test_copyfromoffset__arg_2
+   STA   __zpabi_test_copyfromoffset__arg_3
+.if_end@10:
    LDA   __zpabi_test_copyfromoffset__arg_0+2
    LDX   __zpabi_test_copyfromoffset__arg_0+3
    RTS
@@ -431,90 +447,40 @@ test_copyfromoffset:
 test_copytooffset:
    SUBROUTINE
 
-   ; prologue: 6 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_test_copytooffset__0
+   STX   __local_test_copytooffset__1
    LDA   #$00
    STA   __local_test_copytooffset__my_struct_1
    STA   __local_test_copytooffset__my_struct_5
    LDA   #$67
    STA   __local_test_copytooffset__my_struct_4
-   LDY   #$05
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .test_copytooffset@asm_ssa_split@0
+   LDA   __zpabi_test_copytooffset__flag_0
+   ORA   __zpabi_test_copytooffset__flag_1
+   BEQ   .if_end@11
    LDA   #$FF
-   STA   __local_test_copytooffset__arg_0
+   STA   __zpabi_test_copytooffset__arg_0
    LDY   #$FF
-   STY   __local_test_copytooffset__arg_1
+   STY   __zpabi_test_copytooffset__arg_1
 .if_end@11:
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$65
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_test_copytooffset__0),Y
    LDA   __local_test_copytooffset__my_struct_1
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_copytooffset__arg_0
+   STA   (__local_test_copytooffset__0),Y
+   LDA   __zpabi_test_copytooffset__arg_0
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_copytooffset__arg_1
+   STA   (__local_test_copytooffset__0),Y
+   LDA   __zpabi_test_copytooffset__arg_1
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copytooffset__0),Y
    LDA   __local_test_copytooffset__my_struct_4
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copytooffset__0),Y
    LDA   __local_test_copytooffset__my_struct_5
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$08
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_test_copytooffset__0),Y
    RTS
-.test_copytooffset@asm_ssa_split@0:
-   LDY   #$07
-   LDA   (FP),Y
-   STA   __local_test_copytooffset__arg_0
-   INY
-   LDA   (FP),Y
-   STA   __local_test_copytooffset__arg_1
-   JMP   .if_end@11
 
 test_store:
    SUBROUTINE
@@ -695,7 +661,7 @@ main:
    LDA   #$06
    RTS
 .if_end@20:
-   JSR   main@run7
+   JSR   main@run8
    JSR   test_int_to_double
    LDA   HARGS+23
    CMP   #$40
@@ -720,7 +686,7 @@ main:
    LDA   #$07
    RTS
 .if_end@21:
-   JSR   main@run7
+   JSR   main@run8
    LDA   #$01
    JSR   test_int_to_double
    LDA   HARGS+23
@@ -923,7 +889,7 @@ main:
    STA   __local_main__strct_4
    INY
    LDA   (__local_main__2),Y
-   STA   __zpabi_test_copyfromoffset__arg_1
+   STA   __local_main__strct_5
    INY
    LDA   (__local_main__2),Y
    STA   __local_main__1
@@ -933,7 +899,7 @@ main:
    BNE   .jcmp_skip@15
    LDA   __local_main__1
    BNE   .jcmp_skip@15
-   LDA   __zpabi_test_copyfromoffset__arg_1
+   LDA   __local_main__strct_5
    BNE   .jcmp_skip@15
    LDA   __local_main__strct_4
    BNE   .jcmp_skip@15
@@ -972,7 +938,7 @@ main:
    STA   __local_main__strct_4
    INY
    LDA   (__local_main__2),Y
-   STA   __zpabi_test_copyfromoffset__arg_1
+   STA   __local_main__strct_5
    INY
    LDA   (__local_main__2),Y
    STA   __local_main__1
@@ -983,7 +949,7 @@ main:
    LDA   __local_main__1
    CMP   #$18
    BNE   .jcmp_skip@16
-   LDA   __zpabi_test_copyfromoffset__arg_1
+   LDA   __local_main__strct_5
    BNE   .jcmp_skip@16
    LDA   __local_main__strct_4
    BNE   .jcmp_skip@16
@@ -1022,7 +988,7 @@ main:
    STA   __local_main__strct_4
    INY
    LDA   (__local_main__2),Y
-   STA   __zpabi_test_copyfromoffset__arg_1
+   STA   __local_main__strct_5
    INY
    LDA   (__local_main__2),Y
    STA   __local_main__1
@@ -1033,7 +999,7 @@ main:
    LDA   __local_main__1
    CMP   #$14
    BNE   .jcmp_skip@17
-   LDA   __zpabi_test_copyfromoffset__arg_1
+   LDA   __local_main__strct_5
    BNE   .jcmp_skip@17
    LDA   __local_main__strct_4
    BNE   .jcmp_skip@17
@@ -1050,19 +1016,10 @@ main:
    LDA   #$11
    RTS
 .if_end@31:
-   LDA   #$14
-   STA   __local_main__strct_0
    LDA   #$00
-   STA   __local_main__strct_1
-   LDY   #$15
-   STY   __local_main__strct_2
-   STA   __local_main__strct_3
-   INY
-   STY   __local_main__strct_4
-   STA   __zpabi_test_copyfromoffset__arg_1
    LDY   #$14
    STY   __zpabi_test_copyfromoffset__arg_0
-   JSR   main@run8
+   JSR   main@run6
    JSR   test_copyfromoffset
    STA   __local_main__1
    TXA
@@ -1078,8 +1035,7 @@ main:
    LDA   #$14
    STA   __zpabi_test_copyfromoffset__arg_0
    LDA   #$00
-   STA   __zpabi_test_copyfromoffset__arg_1
-   JSR   main@run8
+   JSR   main@run6
    LDA   #$01
    JSR   test_copyfromoffset
    STA   __local_main__1
@@ -1093,34 +1049,12 @@ main:
    LDA   #$13
    RTS
 .if_end@33:
-   LDA   #<__local_main__addr_%103
-   STA   __local_main__0
-   LDA   #>__local_main__addr_%103
-   STA   __local_main__1
-   SEC
-   LDA   SSP
-   SBC   #$06
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_main__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_main__1
-   INY
-   STA   (SSP),Y
    LDA   #$00
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   LDA   #$F6
-   INY
-   STA   (SSP),Y
-   LDA   #$FF
-   INY
-   STA   (SSP),Y
+   STA   __zpabi_test_copytooffset__flag_0
+   STA   __zpabi_test_copytooffset__flag_1
+   JSR   main@run13
+   LDX   #>__local_main__addr_%103
+   LDA   #<__local_main__addr_%103
    JSR   test_copytooffset
    LDA   __local_main__addr_%103+2
    STA   __local_main__1
@@ -1135,35 +1069,13 @@ main:
    LDA   #$14
    RTS
 .if_end@34:
-   LDA   #<__local_main__addr_%111
-   STA   __local_main__0
-   LDA   #>__local_main__addr_%111
-   STA   __local_main__1
-   SEC
-   LDA   SSP
-   SBC   #$06
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_main__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_main__1
-   INY
-   STA   (SSP),Y
    LDA   #$01
-   INY
-   STA   (SSP),Y
+   STA   __zpabi_test_copytooffset__flag_0
    LDA   #$00
-   INY
-   STA   (SSP),Y
-   LDA   #$F6
-   INY
-   STA   (SSP),Y
-   LDA   #$FF
-   INY
-   STA   (SSP),Y
+   STA   __zpabi_test_copytooffset__flag_1
+   JSR   main@run13
+   LDX   #>__local_main__addr_%111
+   LDA   #<__local_main__addr_%111
    JSR   test_copytooffset
    LDA   __local_main__addr_%111+2
    STA   __local_main__1
@@ -1208,7 +1120,7 @@ main:
    LDA   #$16
    RTS
 .if_end@38:
-   JSR   main@run6
+   JSR   main@run7
    LDA   #$06
    STA   __zpabi_test_store__val_0
    JSR   main@run12
@@ -1303,6 +1215,15 @@ main:
    TXA
    RTS
 
+main@run13:
+   SUBROUTINE
+
+   LDA   #$F6
+   STA   __zpabi_test_copytooffset__arg_0
+   LDA   #$FF
+   STA   __zpabi_test_copytooffset__arg_1
+   RTS
+
 main@run12:
    SUBROUTINE
 
@@ -1346,18 +1267,6 @@ main@run9:
 main@run8:
    SUBROUTINE
 
-   LDY   #$15
-   STY   __zpabi_test_copyfromoffset__arg_2
-   STA   __zpabi_test_copyfromoffset__arg_3
-   INY
-   STY   __zpabi_test_copyfromoffset__arg_4
-   STA   __zpabi_test_copyfromoffset__arg_5
-   LDX   #$00
-   RTS
-
-main@run7:
-   SUBROUTINE
-
    LDA   #$64
    STA   __zpabi_test_int_to_double__arg_0
    LDA   #$00
@@ -1367,7 +1276,7 @@ main@run7:
    LDX   #$00
    RTS
 
-main@run6:
+main@run7:
    SUBROUTINE
 
    LDA   #<__local_main__l1
@@ -1378,6 +1287,19 @@ main@run6:
    STA   __zpabi_test_store__ptr2_0
    LDA   #>__local_main__l2
    STA   __zpabi_test_store__ptr2_1
+   RTS
+
+main@run6:
+   SUBROUTINE
+
+   STA   __zpabi_test_copyfromoffset__arg_1
+   LDY   #$15
+   STY   __zpabi_test_copyfromoffset__arg_2
+   STA   __zpabi_test_copyfromoffset__arg_3
+   INY
+   STY   __zpabi_test_copyfromoffset__arg_4
+   STA   __zpabi_test_copyfromoffset__arg_5
+   LDX   #$00
    RTS
 
 main@run5:
@@ -1428,7 +1350,7 @@ main@run3:
 main@run2:
    SUBROUTINE
 
-   JSR   main@run6
+   JSR   main@run7
    LDA   #$05
    STA   __zpabi_test_store__val_0
    JSR   main@run12

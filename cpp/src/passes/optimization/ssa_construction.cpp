@@ -9,6 +9,7 @@
 #include <string_view>
 #include <vector>
 
+#include "c99_to_tac.h"
 #include "errors.h"
 #include "passes/optimization/cfg.h"
 #include "passes/optimization/var_visit.h"
@@ -287,6 +288,25 @@ struct Renamer {
     return new_name;
   }
 
+  // Returns the value of `orig` at the end of the block being visited,
+  // for a Phi argument. That's its newest name, or a 0 of its type when
+  // no definition reaches there, since the local is then read before
+  // it's written on that path and its value is indeterminate (C23
+  // §6.7.11). Its own name would make the local live on entry to the
+  // function, and the asm optimizer then keeps it in a soft-stack frame,
+  // as it would in examples/ultima1/tm_main.c's idle_poll().
+  ir::Type_val reaching(const std::string& orig) const {
+    const auto& stack = stacks.find(orig)->second;
+    if (!stack.empty()) {
+      return ir::Var{.name = stack.back()};
+    }
+    const Symbol* sym = symbols.find(orig);
+    if (sym == nullptr) {
+      return ir::Var{.name = orig};
+    }
+    return ir::Constant{.const_ = c99_to_tac::tac_const_for(sym->type, 0)};
+  }
+
   void use(ir::Type_val& v) const {
     if (!promotable_var(v)) {
       return;
@@ -479,11 +499,8 @@ struct Renamer {
       }
       BasicBlock& succ = *cfg.blocks.find(succ_id);
       for (const auto& [orig_var, idx] : phis->second) {
-        const auto& stack = stacks.find(orig_var)->second;
-        const std::string& src_name = stack.empty() ? orig_var : stack.back();
         std::get<ir::Phi>(succ.instructions[idx])
-            .args.push_back(ir::PhiArg{.pred_label = pred_label,
-                                       .source = ir::Var{.name = src_name}});
+            .args.push_back(ir::PhiArg{.pred_label = pred_label, .source = reaching(orig_var)});
       }
     }
 

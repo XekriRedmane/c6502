@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 159;
 unsigned long g1 = 53;
 int g2 = 12;
@@ -28,11 +34,14 @@ signed char f2(register signed char p0, register unsigned char p1, long p2) {
     l1 += rec(3, (int)(((l0) / ((p0) | 1))));
     return ((255) >= (l0));
 }
-unsigned char f1(long p0, unsigned int p1, unsigned long p2, int p3) {
+struct s2 f1(long p0, unsigned int p1, unsigned long p2, int p3) {
     int l0 = ((unsigned int)(((p2) < (g1))));
     unsigned long l1 = p2;
     long l2 = ((p1) ^ (l0));
-    return ((((p1) ^ (p0))) >= (l1));
+    struct s2 r;
+    r.a = (unsigned char)(((((p1) ^ (p0))) >= (l1)));
+    r.b = (signed char)(((((1) >= (p1))) - (l2)));
+    return r;
 }
 signed char f0(register signed char p0, long p1, register unsigned char p2, int * pp) {
     unsigned char l0 = ((((2) > (p1))) > (((p1) | (2))));

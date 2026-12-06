@@ -1,10 +1,20 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 int g0 = 13;
 long g1 = 5;
-long f3(unsigned char p0) {
+struct s5 f3(unsigned char p0) {
     long l0 = p0;
     unsigned char l1 = 2;
     long l2 = ((((p0) != (2))) + (l0));
-    return ((long)(((0) - (p0))));
+    struct s5 r;
+    r.a = (long)(((long)(((0) - (p0)))));
+    r.b = (unsigned char)(((g0) % ((l1) | 1)));
+    r.c = (int)(((((l1) <= (p0))) >> ((((l1) - (g0))) & 7)));
+    return r;
 }
 [[c6502::return_bool_in_carry]] bool f2(int p0) {
     long l0 = ((g1) < (((p0) & (3))));

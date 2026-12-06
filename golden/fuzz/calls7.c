@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned int g0 = 166;
 int rec(int d, int x) {
     unsigned char a = (unsigned char)(x * 7);
@@ -12,7 +18,7 @@ bool f4(signed char p0, long p1, long p2, register unsigned int p3, int * pp) {
     l0 += rec(3, (int)(((1000) / ((p0) | 1))));
     return (~((l0) < (g0)));
 }
-long f3(signed char p0, long p1, signed char p2) {
+struct s1 f3(signed char p0, long p1, signed char p2) {
     signed char l0 = ((((p2) >> ((g0) & 7))) - (((g0) != (p0))));
     unsigned char l1 = (-g0);
     unsigned char l2 = ((((7) <= (p2))) ^ ((!p1)));
@@ -20,7 +26,7 @@ long f3(signed char p0, long p1, signed char p2) {
     int box4 = (int)(l0);
     l2 ^= f4(((l2) / ((l2) | 1)), ((g0) < (p1)), (~p1), ((unsigned char)(l2)), &box4);
     l2 += box4;
-    return (!((l0) < (p1)));
+    return (struct s1){(unsigned char)((!((l0) < (p1))))};
 }
 [[c6502::return_bool_in_carry]] bool f2(int * pp) {
     unsigned int l0 = (~32767);
@@ -30,7 +36,7 @@ long f3(signed char p0, long p1, signed char p2) {
     int box4 = (int)(l0);
     l1 ^= f4((*pp), ((l1) / ((g0) | 1)), ((l2) < (255)), 255, &box4);
     l1 += box4;
-    l2 ^= f3(((l0) % ((l2) | 1)), ((l1) % (((*pp)) | 1)), g0);
+    l2 ^= (f3(((l0) % ((l2) | 1)), ((l1) % (((*pp)) | 1)), g0)).a;
     g0 += l2;
     return ((l0) && (((l0) == (l1))));
 }

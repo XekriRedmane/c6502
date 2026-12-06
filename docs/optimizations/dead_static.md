@@ -76,7 +76,8 @@ A `StaticVariable` is dropped when all of these are true.
   using either, `p` is dropped and `x` stays. Each call of
   `optimize_program` starts again from the same `tac_to_asm` output,
   so the second call doesn't drop `x` either.
-- Functions, which are never `StaticVariable`s.
+- Functions, which are never `StaticVariable`s. [Dead function
+  elimination](dead_functions.md) drops the uncalled ones on the TAC.
 
 ## Related
 

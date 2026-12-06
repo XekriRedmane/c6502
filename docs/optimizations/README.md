@@ -76,8 +76,8 @@ flowchart TD
     classDef asm fill:#ddf4ff,stroke:#54aeff,color:#1f2328
 
     tacin(["`TAC from c99_to_tac,
-    inline_functions, and
-    return_pointers_in_zero_page`"]):::file
+    inline_functions, drop_dead_functions,
+    and return_pointers_in_zero_page`"]):::file
     rows["`**apply_row_address_tables**
     over the program`"]:::tac
     tacopt["`**the TAC optimizer**
@@ -375,6 +375,7 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [CPX and CPY](cpx_cpy_peephole.md). Rewrites `TXA; CMP` or `TYA; CMP` as CPX or CPY when A is dead.
 - [Cross jumping](cross_jump.md). Shares the instructions two blocks end with when both then jump to the same place.
 - [Dead A arithmetic](dead_a_arith.md). Deletes instructions that write only A and flags when neither is read later.
+- [Dead function elimination](dead_functions.md). Drops the `static` functions that nothing calls, directly or through other kept functions, and whose address isn't taken.
 - [Dead label drop](dead_label_drop.md). Deletes labels that no jump, branch, or Phi argument names.
 - [Dead loop elimination](dead_loop_elimination.md). Deletes a side-effect-free loop whose values nothing reads afterward.
 - [Dead static elimination](dead_static.md). Drops internal-linkage static objects that no instruction or initializer references.
@@ -484,9 +485,11 @@ against them whenever a pass is added or moved.
       compound assignment's call first](calls_first.md).
    3. [Inlining small functions](inline_functions.md), over the whole
       program.
-   4. [A pointer returned in zero page](return_in_zero_page.md)
-   5. [Zero-page promotion](zp_promotion.md)
-   6. [Row-address tables](row_address_tables.md), over the whole
+   4. [Dead function elimination](dead_functions.md), over the whole
+      program.
+   5. [A pointer returned in zero page](return_in_zero_page.md)
+   6. [Zero-page promotion](zp_promotion.md)
+   7. [Row-address tables](row_address_tables.md), over the whole
       program.
 2. TAC optimizer, once per function:
    1. [Signed countdown loop rotation](loop_rotate.md)

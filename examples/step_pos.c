@@ -22,7 +22,7 @@ extern void apply_bobble(uint8_t slot, uint8_t bobble_idx);
 /* +dir step: anim_in is the pre-decrement anim counter (8 on the
 * fresh-step path, 7..1 on the mid-step path). */
 [[c6502::zp_abi]]
-static void step_pos(uint8_t slot, uint8_t anim_in)
+void step_pos(uint8_t slot, uint8_t anim_in)
 {
     uint8_t new_anim = (uint8_t)(anim_in - 1);
     rescue_anim[slot] = new_anim;

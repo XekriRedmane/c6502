@@ -323,7 +323,7 @@ status 1
 stderr "c6502: link error: undefined.o: undefined symbol `nowhere`\n"
 run ["c6502", "good.o", "good.o"]
 status 1
-stderr "c6502: link error: good.o: undefined symbol `rescue_bobble`\n"
+stderr "c6502: link error: `apply_bobble` is defined in multiple TUs: good.o and good.o\n"
 run ["c6502", "-c", "good.o"]
 status 2
 stderr "c6502: good.o is already an object\n"
@@ -343,7 +343,7 @@ file bad.asm sha256 a450ccad4931ac8318cdbf2fe9e0971dfc23a79e23f9487d90d04d4846b4
 file bad.ld sha256 e0570bfedf2c937ad769541d817c06c5aa096c2c777f601d1240ab9e774f239a 44
 file class64.o sha256 775002619a791b12368db68af7a6023836dd3c41f88d48252c09dffa0ccebc69 2088
 file cut.o sha256 165387d6f63cc557030413ace29ef1b443c4c2f3b05ea77bf5829e84d3492d63 2087
-file good.o sha256 21c33a70a3902500dfccdb0fbc4a4ed7128168bf0d70751cdee887bb59600441 2088
+file good.o sha256 62f4fc2b026f693558b2d4874fbe9a3a61ba1f04d3e495ca167a23378ef06ee4 2092
 file half.o sha256 84502857561fdc532eec28c950d998ecb9836773b0194ac0dfd5611fa4e122fc 1044
 file machine.o sha256 0ecfe5ed4de23be02def264abca3d722e7e7723f859bb84429fdbe9cb62ae723 2088
 file meta.o sha256 b0f3c6d9c0373a04a483cbe83c64a3da615dc6d32a2ad638f49a460ef85d3b2e 2088

@@ -4,6 +4,7 @@
 
 #include "c99_to_tac.h"
 #include "pass_order.h"
+#include "passes/optimization/dead_functions.h"
 #include "passes/optimization/dispatch_pointer_array.h"
 #include "passes/optimization/inline_functions.h"
 #include "passes/optimization/optimizer.h"
@@ -20,6 +21,7 @@ tac_ast::Program translate_for_codegen(c99_ast::Program& prog, SymbolTable& symb
     if (inline_calls) {
       tac = inline_functions(std::move(tac), symbols, prog);
     }
+    tac = drop_dead_functions(std::move(tac), symbols);
     tac = return_pointers_in_zero_page(std::move(tac), symbols);
   }
   return tac;

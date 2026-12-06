@@ -17,7 +17,8 @@ enum class TextStage {
   // that resolve names, and string lifting, without the type checker.
   kResolve,
   // `--tac`: `--resolve`, the type checker, and `c99_to_tac`, and under
-  // `-O` `inline_functions` and the TAC optimizer only. The row-address
+  // `-O` `inline_functions`, `drop_dead_functions`, and the TAC
+  // optimizer only. The row-address
   // tables, `return_pointers_in_zero_page`, the dispatch of
   // const-pointer arrays, and the split tables of `-S -O` don't run.
   kTac,

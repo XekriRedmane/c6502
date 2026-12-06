@@ -6,6 +6,7 @@
 #include "c99_to_tac.h"
 #include "parser.h"
 #include "passes/front_end.h"
+#include "passes/optimization/dead_functions.h"
 #include "passes/optimization/inline_functions.h"
 #include "passes/optimization/optimizer.h"
 #include "passes/type_checker.h"
@@ -38,6 +39,7 @@ TacStage tac_stage(const std::string& text, bool optimize, bool inline_calls) {
     if (inline_calls) {
       out.tac = inline_functions(std::move(out.tac), out.symbols, prog);
     }
+    out.tac = drop_dead_functions(std::move(out.tac), out.symbols);
     out.tac = optimize_program(std::move(out.tac), &out.symbols);
   }
   return out;

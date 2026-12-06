@@ -9,9 +9,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `rescue_bobble`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=entity_floor_pos=0x9000", "--defsym=rescue_bobble=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 ead4c1b57d308edda83e7ac5846bad79887484220d97afc431647833eb58a78e 3492
+file prog_t sha256 7d429e346dbb579c7abd93c2a497c3c676ad09dc41d9a7e14c99019d9e5ae3ca 3492
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 21c33a70a3902500dfccdb0fbc4a4ed7128168bf0d70751cdee887bb59600441 2088
+file unit.o sha256 62f4fc2b026f693558b2d4874fbe9a3a61ba1f04d3e495ca167a23378ef06ee4 2092
 end
 job examples/beam_target_draw.c
 run ["c6502", "examples/beam_target_draw.c", "-c", "-O", "-o", "unit.o"]
@@ -217,9 +217,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `entity_active`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=entity_active=0x9000", "--defsym=entity_floor_col=0x9002", "--defsym=entity_floor_pos=0x9004", "--defsym=entity_xoff_idx=0x9006", "--defsym=floor_thresh=0x9008", "--defsym=rescue_anim=0x900A", "--defsym=rescue_dir=0x900C", "--defsym=rescue_floor=0x900E", "-o", "prog_t"]
 status 0
-file prog_t sha256 dddc7fcd1d288a172719ec8eeb3fadc16cc713cdf0f67e11bb92a1534ceffea5 3476
+file prog_t sha256 bc56d86a3494f17bde39315790cf8dd75426c6282a9810363a652eeb9a1a4c26 3476
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 27a68675394df6de85068c4ae1c7ac9626db394d08d5e13eac9c138e5e88e046 1784
+file unit.o sha256 6dfcdcd6e62b91ba78116cbb1a5133fdf4dd2b23df82f7a9025c7ba271d2ff7a 1784
 end
 job examples/special_inactive_draw.c
 run ["c6502", "examples/special_inactive_draw.c", "-c", "-O", "-o", "unit.o"]
@@ -243,9 +243,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `rescue_anim`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=apply_bobble=0x9000", "--defsym=entity_floor_col=0x9002", "--defsym=entity_xoff_idx=0x9004", "--defsym=rescue_anim=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 6d31cb50135a21ad7b475b89b76cd65d8db3bda2ec32343bb519b8e8129beaed 3656
+file prog_t sha256 9635ceca3400a7fc4f891c7a97a4dcc276276494df4e4988c3fd24337f40ed5f 3656
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 cdf1ffededc9af7c306e6fb3c2ecad07fd2a31d2b6e51dbeb252cda90f53df96 2404
+file unit.o sha256 a402e0e45d66ee8edcc18a327ebb82cfa60d924a73eba5e516eb462d151719d7 2408
 end
 job examples/ali_baba/ai.c
 run ["c6502", "examples/ali_baba/ai.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]

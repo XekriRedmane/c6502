@@ -166,9 +166,10 @@ void TypeChecker::check_inline_string_forwards(ir::Type_function_decl& fd) {
          "the string to reads the string from the bytes after the original JSR, not from the "
          "parameter");
   }
-  // The calls in tail position: `return g(..., s, ...);`, an expression
-  // statement `g(..., s, ...);` followed by `return;`, or one that ends
-  // the body, or a branch of an `if`, a block, a labeled statement, or
+  // `tails` holds the calls in tail position. Those are
+  // `return g(..., s, ...);`, an expression statement `g(..., s, ...);`
+  // followed by `return;`, and an expression statement that ends the
+  // body, or ends a branch of an `if`, a block, a labeled statement, or
   // the body of a `switch` that does.
   std::set<const ir::FunctionCall*> tails;
   const auto call_of = [&](const ir::Type_exp& e) -> const ir::FunctionCall* {
@@ -223,7 +224,8 @@ void TypeChecker::check_inline_string_forwards(ir::Type_function_decl& fd) {
     } else if (const auto* sw = as<ir::SwitchStmt>(s)) {
       // The statement that ends the body of a `switch` in tail position
       // is in tail position too, since leaving the `switch` ends the
-      // function. The ones before it fall through into the next case.
+      // function. A statement before it is followed by the next statement
+      // or case, so only a `return;` after it puts it in tail position.
       stmt(*sw->body, tail);
     } else if (const auto* cs = as<ir::CaseStmt>(s)) {
       // `case k: g(..., s, ...); return;` puts the call directly under

@@ -131,13 +131,12 @@ bool uses_helpers(const ir::Type_function_decl& fd, std::size_t index,
   if (reads != passed) {
     return true;
   }
-  // `inline_str_ret` runs at each reachable return that doesn't pass the
-  // string on, and at the fall off the end when that's reachable. A call
-  // that passes the string on never comes back, so the code after it is
-  // reachable only through a label. `completes` returns whether control
-  // can reach the end of a statement, and notes each such return it
-  // reaches. A `break` it meets leaves the innermost loop or switch,
-  // which `breaks` records.
+  // A call that passes the string on never comes back, so the statements
+  // after it are reachable only through a label, a `case`, or a
+  // `default`. `completes` returns whether control can reach the end of
+  // a statement, and sets `helper_return` at each reachable return that
+  // doesn't pass the string on. `breaks` records a `break` that leaves
+  // the innermost loop or switch.
   bool helper_return = false;
   bool breaks = false;
   std::function<bool(const ir::Type_statement&)> completes;
@@ -159,8 +158,8 @@ bool uses_helpers(const ir::Type_function_decl& fd, std::size_t index,
     }
     return reachable;
   };
-  // Whether the loop condition `cond` is always true (absent, as in
-  // `for (;;)`, or a nonzero constant).
+  // Returns whether the loop condition `cond` is always true. A `for`
+  // with no condition passes null.
   const auto always = [](const ir::Type_exp* cond) {
     if (cond == nullptr) {
       return true;
@@ -171,8 +170,9 @@ bool uses_helpers(const ir::Type_function_decl& fd, std::size_t index,
       return false;
     }
   };
-  // The body of a loop or a switch, with the `break`s in it recorded
-  // apart from the enclosing one's.
+  // Returns whether `body`, the body of a loop or a switch, can complete,
+  // and sets `broke` when a `break` leaves it. The enclosing statement's
+  // `breaks` is restored after.
   const auto inner = [&](const ir::Type_statement& body, bool& broke) {
     const bool outer = breaks;
     breaks = false;

@@ -105,17 +105,45 @@ functions together have to save more than the helpers' 55 bytes too,
 or none is chosen. A call of a function declared with the attribute,
 or of a routine at a fixed address that has it, calls neither helper,
 and neither does a function that only passes its string on, so none
-of those counts. The test counts a function whose body ends in a loop
-or a `switch` as calling `inline_str_ret`, because either can be left
-without a return. A function that ends in a `switch` whose every
-case, `default` included, ends by passing the string on therefore
-counts, although its end can't be reached and `-O` gives it no call
-of `inline_str_ret`, and the unit may then choose functions that
-together save less than the helpers' 55 bytes.
+of those counts.
 
-The estimate is too low in two places. A call whose argument would be
-in zero-page bytes saves 8, and a function that never reads the
-string doesn't call `inline_str_arg`. The estimate is 1 byte too high
+A function with the attribute calls `inline_str_ret` at each return
+that control can reach and that doesn't pass the string on, and at the
+end of its body when control can reach that. To find those,
+`choose_inline_strings` follows which statements control can reach in
+each such function. Control doesn't come back from a call that passes
+the string on, and doesn't go past a `return`, a `break`, a
+`continue`, or a `goto`, so the statements after any of them are
+reached again only at a label, a `case`, or a `default`. A loop whose
+condition is absent, as in `for (;;)`, or a nonzero constant ends
+only through a `break`. A `switch` with a `default` ends only through
+a `break` or by running off the end of its body, and one without a
+`default` can also end when no case matches. So a function whose body
+is a `for (;;)` that it leaves only by `g(s); return;` calls neither
+helper, and when no other function of the unit calls one, the chosen
+functions have to save more than the helpers' bytes.
+
+This reachability test can be wrong both ways. It reads no condition
+but a loop's, so an `if (1)` with no `else`, or a `switch` with no
+`default` whose cases cover every value, counts as able to complete.
+The end of a body `{ if (1) { g(s); return; } }` then counts as
+reachable, so the function counts as calling `inline_str_ret`
+although `-O` gives it none, and `choose_inline_strings` may give the
+convention to functions that together save less than the helpers' 55
+bytes. The reachability test also skips every statement after a path
+ends, up to the next label, `case`, or `default` at the same level, so
+a label inside a block after a `return`, reached by a `goto`, is
+skipped with its block, and so is the return or the end of the body
+after it. A function like that calls `inline_str_ret` without being
+counted, and the chosen functions then have to save more than 55
+bytes, although the helpers are in the program already.
+
+The estimate is too low in three places. A call whose argument would
+be in zero-page bytes saves 8, a function that never reads the string
+doesn't call `inline_str_arg`, and a function is charged for every
+`return` in its body, reachable or not, and for the fall off its end
+whenever its last statement isn't a `return`, even when a loop it
+never leaves makes the end unreachable. The estimate is 1 byte too high
 at a call that would otherwise end its function as a `JMP`, since that
 call becomes a `JSR` and an `RTS`.
 

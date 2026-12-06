@@ -390,12 +390,14 @@ JSR", traces a call byte by byte.
   It has to, because a `JSR` would push a return address that the
   callee would read in place of the original one. The call never
   returns to the function, so the compiler puts the function's exit
-  right after it, whatever other paths reach the return. The one case
-  where the call can't become a `JMP` is a call whose result the
-  function converts or uses before returning it, as in
-  `return (int)g(text);` for a `g` that returns a byte, and that is an
-  error (see below). The parameter may also go to an ordinary
-  pointer parameter of any function, at any point, like any pointer.
+  right after it, whatever other paths reach the return. The call
+  can't become a `JMP` when the function converts the call's result or
+  uses it before returning it, as in `return (int)g(text);` for a `g`
+  that returns a byte, or when the two functions return the result in
+  different places, as when only one of them returns its `bool` in the
+  carry. Either is an error (see below). The parameter may also go to
+  an ordinary pointer parameter of any function, at any point, like
+  any pointer.
 - **The function** isn't `main`, which the startup code calls with no
   string after the `JSR`. Its address can't be taken, so it can't be
   called through a pointer, which would pass a pointer. Every

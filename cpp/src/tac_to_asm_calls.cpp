@@ -329,14 +329,15 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
                              .reg_args = reg_args,
                              .preserves = preserved_registers(*this, name),
                              .inline_string = std::move(inline_bytes)});
-  // A call that passes the inline string on never returns here: the
-  // callee returns past the string to this function's caller. So the
+  // A call that passes the inline string on never returns here, because
+  // the callee returns past the string to this function's caller. So the
   // function's exit follows the call directly, and `tail_call` makes the
   // pair a `JMP` whatever the TAC has after the call, such as the label
-  // of a return that other paths share. A result the call returns as
-  // this function's own, unconverted, is already where the exit leaves
-  // it. Any other use of the result stays, and leaves the call a `JSR`,
-  // which `check_inline_string_jumps` rejects.
+  // of a return that other paths share. A result that this function
+  // returns unconverted, from a callee that returns it in the same place
+  // (`same_return`), is already where the exit leaves it. Any other use
+  // of the result stays, and leaves the call a `JSR`, which
+  // `check_inline_string_jumps` rejects.
   if (passes_on) {
     const tac::Ret* next = nullptr;
     if (tac_list != nullptr && static_cast<std::size_t>(tac_index) + 1 < tac_list->size()) {

@@ -192,9 +192,9 @@ struct Translator {
   // by calling `inline_str_ret` before its arguments or by passing the
   // inline string on, so that the `Ret` after it calls nothing.
   bool return_fixed = false;
-  // Set when the call just lowered, one that passes the inline string
-  // on, wrote the function's exit after itself in place of the `Ret`
-  // right after it, which then lowers to nothing.
+  // Set when a call that passes the inline string on has written the
+  // function's exit right after itself, so that the `Ret` that follows
+  // the call lowers to nothing.
   bool ret_lowered = false;
 
   // --- The queries every part reads (src/tac_to_asm.cpp) ---
@@ -247,8 +247,9 @@ struct Translator {
   // inline-string bytes `S`.
   bool takes_inline_string(const std::string& name) const;
   // Returns whether `name` returns its result where the function being
-  // translated returns its own: the same declared type, and the carry
-  // flag for both or neither.
+  // translated returns its own. That is so when the two declared return
+  // types match, qualifiers aside, and the carry flag is part of both
+  // results or of neither.
   bool same_return(const std::string& name) const;
   // Returns the exit `translate_ret` ends with for a result of `size`
   // bytes, with the registers and the carry that hold it marked live.

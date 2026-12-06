@@ -159,7 +159,8 @@ TEST_CASE("inline_string: a call under a case or default label followed by retur
                "int main(void) { last(1, \"A\"); return out[0]; }\n"),
       "last");
   CHECK(has_line(last, "JMP say"));
-  // A case that falls through into the next one isn't.
+  // A call in a case that falls through into the next one isn't the
+  // function's last action.
   check_error(kSay +
                   "void fall(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
                   "    switch (k) {\n"
@@ -365,9 +366,9 @@ TEST_CASE("inline_string: -O counts the helpers as linked only when a function i
   CHECK(chosen(compiled("unsigned char out[8];\n" + show +
                         "void say(const char *s [[c6502::inline_string]]) { out[2] = s[0]; }\n"
                         "int main(void) {\n" + calls + "    say(\"S\");\n    return out[1];\n}\n")));
-  // A function whose body ends in a loop it never leaves, and whose one
-  // return comes right after the call that passes its string on,
-  // reaches no return that calls `inline_str_ret`.
+  // In a function whose body ends in a `for (;;)` with no `break`, and
+  // whose one return comes right after the call that passes its string
+  // on, control reaches no return that calls `inline_str_ret`.
   const std::string spin =
       "unsigned char out[8];\n" + rom + show +
       "void spin(const char *s [[c6502::inline_string]], unsigned char k) {\n"
@@ -380,7 +381,9 @@ TEST_CASE("inline_string: -O counts the helpers as linked only when a function i
   const std::string spun = compiled(spin);
   CHECK_FALSE(chosen(spun));
   CHECK_FALSE(suite::contains(spun, "inline_str_ret"));
-  // The same with `while (1)` and a switch that every case returns from.
+  // A `while (1)` gives the same result when its body is a `switch` whose
+  // `default` continues the loop and whose other case passes the string
+  // on and returns.
   CHECK_FALSE(chosen(compiled(
       "unsigned char out[8];\n" + rom + show +
       "void spin(const char *s [[c6502::inline_string]], unsigned char k) {\n"

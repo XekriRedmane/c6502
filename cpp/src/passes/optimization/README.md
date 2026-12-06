@@ -291,6 +291,13 @@ These run in this order in each sweep of the fixed point.
   costs a helper call or a loop. A 2-byte one moves too, unless it is
   an address plus a constant or the loop makes a call. Any other
   operation, and a `GetAddress`, moves only with a moved reader.
+- `induction.h` — `reduce_induction_strength`
+  (`ReduceInductionStrength`, raw FixedpointPass). It finds the 16-bit
+  values a loop computes as `scale * i + base` from a counter `i` that
+  steps by a constant, gives each a Phi of its own that starts at the
+  value for the counter's first value and adds `scale * step` on each
+  pass, and turns the old computation into a copy of the Phi, or the
+  Phi plus a constant from 0 to 255.
 - `copy_propagation.h` — `copy_propagate` (`CopyPropagate`, raw
   FixedpointPass, a CFG-shaped forward dataflow). It's SSA-aware, and
   replaces every use of a Copy's dst with its src, through chains too.
@@ -698,6 +705,7 @@ fn → rotate_signed_countdown_loops (PreSsaPass, one-shot)
       (the seven jump-fold rules, one merged RuleSet)
       → eliminate_dead_loops → thread_constant_jumps
       → eliminate_unreachable_code → cse → hoist_loop_invariants
+      → reduce_induction_strength
       → copy_propagate → eliminate_dead_stores → read_stored_globals
       → fold_copies_in_fixedpoint
       → reassoc_constants

@@ -167,17 +167,17 @@ cd .
 run ["c6502", "-O", "-T", "examples/ali_baba/ali_baba.ld", "examples/ali_baba/main.c", "examples/ali_baba/init.c", "examples/ali_baba/turn.c", "examples/ali_baba/input.c", "examples/ali_baba/combat.c", "examples/ali_baba/ai.c", "examples/ali_baba/events.c", "examples/ali_baba/entities.c", "examples/ali_baba/map.c", "examples/ali_baba/display.c", "examples/ali_baba/util.c", "examples/ali_baba/text.c", "examples/ali_baba/sound.c", "examples/ali_baba/hrcg.c", "-o", "ali_baba_sources"]
 status 0
 file ai.o sha256 28053bfed660e0a056a1dc7ab78497316ff0361ba728445c5fddd055839dfb9d 67168
-file ali_baba sha256 f7fe736a16677434069a73c30429dc5a97b5b1470603795946db38f4cd0fa2b2 148920
-file ali_baba_default sha256 9f579aa0aa1dd33e354789162aef76179e9014dd9d59a7b664db68a31d33b9a9 147948
-file ali_baba_sim sha256 824948bb9e35ed2d49ac2ad4ec1aadd98d8f23a7b4446b147968cecb65d97f93 150172
-file ali_baba_sources sha256 f7fe736a16677434069a73c30429dc5a97b5b1470603795946db38f4cd0fa2b2 148920
+file ali_baba sha256 2d3f947d548b3f609a0b5681285dee86b760b10026f6ab9fc33f979e35cc1329 148868
+file ali_baba_default sha256 3f12b670fe078255e5c4d80f37227559e0e2bec64eadbcf42413772793937563 147896
+file ali_baba_sim sha256 13854e85aedbf737022df330edd5d2e29ac717424bbdc31e98a19e780f059fc9 150120
+file ali_baba_sources sha256 2d3f947d548b3f609a0b5681285dee86b760b10026f6ab9fc33f979e35cc1329 148868
 file all/ai.o sha256 28053bfed660e0a056a1dc7ab78497316ff0361ba728445c5fddd055839dfb9d 67168
 file all/combat.o sha256 fa2e35f0edb2bbee76858e323b2320c98fcd6c5945551e69d11721f2ba061a68 119936
 file all/display.o sha256 f143eb2a92de148f0331e7303f294d2c075a96e48df00502c57f4f6eef20f6ab 40800
 file all/entities.o sha256 9699150ea326fac5839cf37fc5a926bbb575f674ff03536b618a905eafec123f 66008
 file all/events.o sha256 f203f2a0b07cb06827d91c4f932fedb1c8b65c77291a59051557a885d006bb39 79580
 file all/hrcg.o sha256 2071c835b7781d82483c16136492e807c5b6154ab58f5e16d14b80feff3a0374 57744
-file all/init.o sha256 1f15826b4f42fcf50d4f5c09d908e881f93eea35f11dc520affc059db8ea808d 60968
+file all/init.o sha256 c0cc763e42bc1024439229c85459867f67a26d9521b2542e8e10065e379b5179 60764
 file all/input.o sha256 a05925d3bc85e107f64a609151cfc351cb6b2da0d182d0fbdb0e76fbe5929fa4 127380
 file all/main.o sha256 cb11fe9c78c0d5861b8715d49fbfba092fef558280d89036e673d44d3f87ad36 39116
 file all/map.o sha256 3a5d2ea616727363a70d0a85a67868fcf19f5b045c51879c8c402294ac4c670c 58688
@@ -190,7 +190,7 @@ file display.o sha256 f143eb2a92de148f0331e7303f294d2c075a96e48df00502c57f4f6eef
 file entities.o sha256 9699150ea326fac5839cf37fc5a926bbb575f674ff03536b618a905eafec123f 66008
 file events.o sha256 f203f2a0b07cb06827d91c4f932fedb1c8b65c77291a59051557a885d006bb39 79580
 file hrcg.o sha256 2071c835b7781d82483c16136492e807c5b6154ab58f5e16d14b80feff3a0374 57744
-file init.o sha256 1f15826b4f42fcf50d4f5c09d908e881f93eea35f11dc520affc059db8ea808d 60968
+file init.o sha256 c0cc763e42bc1024439229c85459867f67a26d9521b2542e8e10065e379b5179 60764
 file input.o sha256 a05925d3bc85e107f64a609151cfc351cb6b2da0d182d0fbdb0e76fbe5929fa4 127380
 file main.o sha256 cb11fe9c78c0d5861b8715d49fbfba092fef558280d89036e673d44d3f87ad36 39116
 file map.o sha256 3a5d2ea616727363a70d0a85a67868fcf19f5b045c51879c8c402294ac4c670c 58688

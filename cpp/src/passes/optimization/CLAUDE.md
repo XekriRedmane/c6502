@@ -72,6 +72,9 @@ These have to change together.
 - LICM moves a byte add, or any other byte operation, only when a
   moved instruction reads it, since a byte result used once can stay
   in A, and kept across the loop it costs a store and a load.
+- Induction-variable strength reduction leaves `base + ZeroExtend(i)`
+  alone. `recognize_indirect_indexed` and the indexed loads already
+  read it with `i` in Y or X, which a stepped pointer can't beat.
 - `extend_add_chain` refuses a `SignExtend` index. X and Y are
   unsigned, so `p[-1]` would address `p + 255`.
 - Strength reduction makes the two-term multiply only when every

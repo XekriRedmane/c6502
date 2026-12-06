@@ -128,7 +128,7 @@ end
 job examples/ali_baba/init.c
 run ["c6502", "examples/ali_baba/init.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 827be3268f6fc95a6541d0e8563cd60500d8c79e213a2c9c3f707799664041aa 52634
+file out.txt sha256 3f519fe2665b5af5de4d2fda16ca5de6b5e21a5fd4dd9944fa02ccb7bdc9fe99 53000
 end
 job examples/ali_baba/input.c
 run ["c6502", "examples/ali_baba/input.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -1768,7 +1768,7 @@ end
 job tests/chapter_15/valid/declarators/array_as_argument.c
 run ["c6502", "tests/chapter_15/valid/declarators/array_as_argument.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 8c5fd3cb48daf9eb66488d022db70b7928f031a48c23c98b90ea65e4302b204b 18795
+file out.txt sha256 8ed93a279bbcc957e8b128b6987db950f9b7bf56f11cbb4b7d2c3999a90712e6 19338
 end
 job tests/chapter_15/valid/declarators/big_array.c
 run ["c6502", "tests/chapter_15/valid/declarators/big_array.c", "--tac", "-O", "-o", "out.txt"]
@@ -1868,12 +1868,12 @@ end
 job tests/chapter_15/valid/initialization/static.c
 run ["c6502", "tests/chapter_15/valid/initialization/static.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 27dfb9f9ec48ac08e0dbd66d914a6e61fdef3c6c77ef5119afc160885cb072cd 22549
+file out.txt sha256 b2e21782e2c4135970f3f6d18de572d5244475eea8f32629d8219f59db38067d 22769
 end
 job tests/chapter_15/valid/initialization/static_nested.c
 run ["c6502", "tests/chapter_15/valid/initialization/static_nested.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 65bc3f3a688405272efb88bb8bf5272d137b34e0c3d90f13b24e45e251dc99fa 27303
+file out.txt sha256 a6db90d6036dfdec729dddee16543b881a1a20778fc1c8c696e68456eff60ce2 27745
 end
 job tests/chapter_15/valid/initialization/trailing_comma_initializer.c
 run ["c6502", "tests/chapter_15/valid/initialization/trailing_comma_initializer.c", "--tac", "-O", "-o", "out.txt"]
@@ -1903,7 +1903,7 @@ end
 job tests/chapter_15/valid/subscripting/addition_subscript_equivalence.c
 run ["c6502", "tests/chapter_15/valid/subscripting/addition_subscript_equivalence.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 89d39222545820562a02cda59775d2a5bb7be6f274087015b33e605eed185dfe 15130
+file out.txt sha256 a3ba1ecee7c418fe5e6a331e337bcc8aa214e906b3d0451c7759133b40eb1de9 15350
 end
 job tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c
 run ["c6502", "tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c", "--tac", "-O", "-o", "out.txt"]
@@ -2173,7 +2173,7 @@ end
 job tests/chapter_16/valid/chars/access_through_char_pointer.c
 run ["c6502", "tests/chapter_16/valid/chars/access_through_char_pointer.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 ff465bd2f593247f3b302234e5c4c7c92bad9e87ff5531f23409e0b745cc55c6 10657
+file out.txt sha256 387daa5930380c41485f930afd24eb4c3f573c4e40fa86317ff3e816f17e3ee1 11311
 end
 job tests/chapter_16/valid/chars/chained_casts.c
 run ["c6502", "tests/chapter_16/valid/chars/chained_casts.c", "--tac", "-O", "-o", "out.txt"]
@@ -2748,7 +2748,7 @@ end
 job tests/chapter_17/valid/libraries/pass_alloced_memory_client.c
 run ["c6502", "tests/chapter_17/valid/libraries/pass_alloced_memory_client.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 997f6b21ff1968cfdaaca7f3de0d3bd81d00b6e4117d5f51745438b913c55f4c 4771
+file out.txt sha256 8aa3c2960a9e6f69796552d7c52dee16e878f35394d0598b279493090a28b0d1 5519
 end
 job tests/chapter_17/valid/libraries/sizeof_extern.c
 run ["c6502", "tests/chapter_17/valid/libraries/sizeof_extern.c", "--tac", "-O", "-o", "out.txt"]
@@ -2853,7 +2853,7 @@ end
 job tests/chapter_17/valid/void_pointer/memory_management_functions.c
 run ["c6502", "tests/chapter_17/valid/void_pointer/memory_management_functions.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 bbe8464225ea32b2c4777ccb882266a0835aa8b90ed2ef813c829497262ffec4 9698
+file out.txt sha256 95df7e22e20d93c22f2e4b10a1b9c24b9b3761b3d8240f39505d63209bbda61e 10898
 end
 job tests/chapter_17/valid/void_pointer/simple.c
 run ["c6502", "tests/chapter_17/valid/void_pointer/simple.c", "--tac", "-O", "-o", "out.txt"]
@@ -3893,7 +3893,7 @@ end
 job tests/chapter_18/valid/extra_credit/libraries/union_inits.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/union_inits.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 14cb71203a8eaf2b98298a4767be7c3c9aff5db653ea9128bd39561c1c3a7dd3 7315
+file out.txt sha256 46822f23073757a14db91eed17114104f29414b2e2dbd0ebbca18731342791d7 7804
 end
 job tests/chapter_18/valid/extra_credit/libraries/union_inits_client.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/union_inits_client.c", "--tac", "-O", "-o", "out.txt"]
@@ -4158,7 +4158,7 @@ end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/linked_list.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/linked_list.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 20a6211d0d75c78b998e47b0b42cdad378a753ea7910d70fe3747702be222bf5 11344
+file out.txt sha256 88759eb3e4224b8ed8ed3804cfe915a32db49023d0567423e3f097edc836dbf1 11702
 end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/nested_struct.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/nested_struct.c", "--tac", "-O", "-o", "out.txt"]

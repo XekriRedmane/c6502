@@ -7,8 +7,9 @@ the loop's preheader, so it runs once instead of on every iteration.
 The instructions it moves are the extends, `Truncate`, `Binary`,
 `Unary`, and `GetAddress`, none of which has a side effect or can
 trap. It runs in the TAC fixed-point loop under `-O`, on SSA form,
-right after [common subexpression elimination](cse.md). The
-unoptimized pipeline doesn't run it.
+right after [common subexpression elimination](cse.md) and before
+[induction-variable strength reduction](induction.md). The unoptimized
+pipeline doesn't run it.
 
 The usual source is a subscript of a multi-dimensional array, part of
 which a loop doesn't change. `ART[step][line][col]` in a loop over
@@ -182,7 +183,9 @@ definition before its readers.
 
 ## Related
 
-[Split
+[Induction-variable strength reduction](induction.md) runs right after
+this pass and turns the parts of an address that change by a constant
+on each pass into a variable of their own. [Split
 tables](split_tables.md) reads a table whose element's address this
 pass moved out of a loop. [Asm-level LICM](asm_licm.md) hoists
 constant stores out of loops in the 6502 assembly. [Common

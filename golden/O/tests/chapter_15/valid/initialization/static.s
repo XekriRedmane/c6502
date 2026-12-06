@@ -23,28 +23,26 @@ __local_check_double_arr__3	EQU	$9F
 __local_check_uint_arr__3	EQU	$9F
 __local_check_ulong_arr__3	EQU	$9F
 __local_check_double_arr__4	EQU	$A0
-__local_check_long_arr__4	EQU	$A0
+__local_check_long_arr__i	EQU	$A0
 __local_check_uint_arr__arr	EQU	$A0
 __local_check_ulong_arr__4	EQU	$A0
 __local_check_double_arr__5	EQU	$A1
-__local_check_long_arr__5	EQU	$A1
+__local_check_long_arr__arr_0	EQU	$A1
 __local_check_uint_arr__4	EQU	$A1
 __local_check_ulong_arr__5	EQU	$A1
 __local_check_double_arr__6	EQU	$A2
-__local_check_long_arr__i	EQU	$A2
+__local_check_long_arr__arr_1	EQU	$A2
 __local_check_ulong_arr__6	EQU	$A2
 __local_check_double_arr__7	EQU	$A3
-__local_check_long_arr__arr_1	EQU	$A3
 __local_check_ulong_arr__7	EQU	$A3
 __local_check_double_arr__arr	EQU	$A4
-__local_check_long_arr__arr_0	EQU	$A4
 __local_check_ulong_arr__arr	EQU	$A4
 __local_check_double_arr__8	EQU	$A5
 __local_check_ulong_arr__8	EQU	$A5
 
 ; @zp-link-meta-begin
 ; def check_double_arr params=__zpabi_check_double_arr__arr_0,__zpabi_check_double_arr__arr_1 locals=__local_check_double_arr__0,__local_check_double_arr__1,__local_check_double_arr__2,__local_check_double_arr__3,__local_check_double_arr__4,__local_check_double_arr__5,__local_check_double_arr__6,__local_check_double_arr__7,__local_check_double_arr__arr,__local_check_double_arr__8 indirect=false in_cycle=false param_regs=A,X
-; def check_long_arr params=__zpabi_check_long_arr__arr_0,__zpabi_check_long_arr__arr_1 locals=__local_check_long_arr__0,__local_check_long_arr__1,__local_check_long_arr__2,__local_check_long_arr__3,__local_check_long_arr__4,__local_check_long_arr__5,__local_check_long_arr__i,__local_check_long_arr__arr_1,__local_check_long_arr__arr_0 indirect=false in_cycle=false param_regs=A,X
+; def check_long_arr params=__zpabi_check_long_arr__arr_0,__zpabi_check_long_arr__arr_1 locals=__local_check_long_arr__0,__local_check_long_arr__1,__local_check_long_arr__2,__local_check_long_arr__3,__local_check_long_arr__i,__local_check_long_arr__arr_0,__local_check_long_arr__arr_1 indirect=false in_cycle=false param_regs=A,X
 ; def check_uint_arr params=__zpabi_check_uint_arr__arr_0,__zpabi_check_uint_arr__arr_1 locals=__local_check_uint_arr__0,__local_check_uint_arr__1,__local_check_uint_arr__2,__local_check_uint_arr__3,__local_check_uint_arr__arr,__local_check_uint_arr__4 indirect=false in_cycle=false param_regs=A,X
 ; def check_ulong_arr params=__zpabi_check_ulong_arr__arr_0,__zpabi_check_ulong_arr__arr_1 locals=__local_check_ulong_arr__0,__local_check_ulong_arr__1,__local_check_ulong_arr__2,__local_check_ulong_arr__3,__local_check_ulong_arr__4,__local_check_ulong_arr__5,__local_check_ulong_arr__6,__local_check_ulong_arr__7,__local_check_ulong_arr__arr,__local_check_ulong_arr__8 indirect=false in_cycle=false param_regs=A,X
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
@@ -354,31 +352,17 @@ check_long_arr:
    EOR   #$80
 .jcmp_novf@5:
    BPL   .loop@0_break
-   LDA   __local_check_long_arr__i
-   ASL
-   STA   __local_check_long_arr__0
-   STX   __local_check_long_arr__1
-   ROL   __local_check_long_arr__1
-   ASL   __local_check_long_arr__0
-   ROL   __local_check_long_arr__1
-   LDA   __local_check_long_arr__arr_0
-   CLC
-   ADC   __local_check_long_arr__0
-   STA   __local_check_long_arr__4
-   LDA   __local_check_long_arr__arr_1
-   ADC   __local_check_long_arr__1
-   STA   __local_check_long_arr__5
    LDY   #$01
-   LDA   (__local_check_long_arr__4),Y
+   LDA   (__local_check_long_arr__arr_0),Y
    STA   __local_check_long_arr__2
    INY
-   LDA   (__local_check_long_arr__4),Y
+   LDA   (__local_check_long_arr__arr_0),Y
    STA   __local_check_long_arr__1
    INY
-   LDA   (__local_check_long_arr__4),Y
+   LDA   (__local_check_long_arr__arr_0),Y
    STA   __local_check_long_arr__0
    LDY   #$00
-   LDA   (__local_check_long_arr__4),Y
+   LDA   (__local_check_long_arr__arr_0),Y
    ORA   __local_check_long_arr__2
    ORA   __local_check_long_arr__1
    ORA   __local_check_long_arr__0
@@ -388,8 +372,15 @@ check_long_arr:
    RTS
 .if_end@9:
    INC   __local_check_long_arr__i
-   BNE   .loop@0_start
+   BNE   .inc_done@0
    INX
+.inc_done@0:
+   LDA   __local_check_long_arr__arr_0
+   CLC
+   ADC   #$04
+   STA   __local_check_long_arr__arr_0
+   BCC   .loop@0_start
+   INC   __local_check_long_arr__arr_1
    JMP   .loop@0_start
 .loop@0_break:
    JMP   check_double_arr@tail0
@@ -662,9 +653,9 @@ test_local:
    LDA   #$64
    CLC
    ADC   __local_test_local__0
-   BCC   .carry_inc@0
+   BCC   .carry_inc@1
    INX
-.carry_inc@0:
+.carry_inc@1:
    RTS
 .if_end@18:
    LDX   #>@7.local_uint_arr
@@ -677,9 +668,9 @@ test_local:
    LDA   #$64
    CLC
    ADC   __local_test_local__0
-   BCC   .carry_inc@1
+   BCC   .carry_inc@2
    INX
-.carry_inc@1:
+.carry_inc@2:
    RTS
 .if_end@19:
    LDX   #>@8.local_long_arr
@@ -692,9 +683,9 @@ test_local:
    LDA   #$64
    CLC
    ADC   __local_test_local__0
-   BCC   .carry_inc@2
+   BCC   .carry_inc@3
    INX
-.carry_inc@2:
+.carry_inc@3:
    RTS
 .if_end@20:
    LDX   #>@9.local_ulong_arr
@@ -707,9 +698,9 @@ test_local:
    LDA   #$64
    CLC
    ADC   __local_test_local__0
-   BCC   .carry_inc@3
+   BCC   .carry_inc@4
    INX
-.carry_inc@3:
+.carry_inc@4:
    RTS
 .if_end@21:
    JMP   check_double_arr@tail0

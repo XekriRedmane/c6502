@@ -26,10 +26,10 @@ __zpabi_aligned_alloc__size_2	EQU	$86
 __zpabi_calloc__size_2	EQU	$86
 __zpabi_aligned_alloc__size_3	EQU	$87
 __zpabi_calloc__size_3	EQU	$87
-__local_main__0	EQU	$88
-__local_main__1	EQU	$89
-__local_main__i_1	EQU	$8A
-__local_main__i_0	EQU	$8B
+__local_main__i_1	EQU	$88
+__local_main__0	EQU	$89
+__local_main__i_0	EQU	$8A
+__local_main__1	EQU	$8B
 __local_main__2	EQU	$8C
 __local_main__3	EQU	$8D
 __local_main__4	EQU	$8E
@@ -40,7 +40,7 @@ __local_main__9	EQU	$93
 __local_main__10	EQU	$94
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__i_1,__local_main__i_0,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10 indirect=false in_cycle=false
+; def main params= locals=__local_main__i_1,__local_main__0,__local_main__i_0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10 indirect=false in_cycle=false
 ; ext aligned_alloc params=__zpabi_aligned_alloc__alignment_0,__zpabi_aligned_alloc__alignment_1,__zpabi_aligned_alloc__alignment_2,__zpabi_aligned_alloc__alignment_3,__zpabi_aligned_alloc__size_0,__zpabi_aligned_alloc__size_1,__zpabi_aligned_alloc__size_2,__zpabi_aligned_alloc__size_3
 ; ext calloc params=__zpabi_calloc__nmemb_0,__zpabi_calloc__nmemb_1,__zpabi_calloc__nmemb_2,__zpabi_calloc__nmemb_3,__zpabi_calloc__size_0,__zpabi_calloc__size_1,__zpabi_calloc__size_2,__zpabi_calloc__size_3
 ; ext free params=__zpabi_free__ptr_0,__zpabi_free__ptr_1 param_regs=A,X
@@ -66,12 +66,14 @@ main:
    STA   __zpabi_malloc__size_3
    JSR   malloc
    STA   __local_main__2
-   LDA   #$00
    STA   __local_main__i_0
+   STX   __local_main__1
+   LDA   #$00
+   STA   __local_main__0
    LDY   #$00
    STY   __local_main__i_1
 .loop@0_start:
-   LDA   __local_main__i_0
+   LDA   __local_main__0
    SEC
    SBC   #$32
    LDA   __local_main__i_1
@@ -80,19 +82,16 @@ main:
    EOR   #$80
 .jcmp_novf@0:
    BPL   .loop@0_break
-   LDA   __local_main__2
-   CLC
-   ADC   __local_main__i_0
-   STA   __local_main__0
-   TXA
-   ADC   __local_main__i_1
-   STA   __local_main__1
-   LDA   __local_main__i_0
+   LDA   __local_main__0
    LDY   #$00
-   STA   (__local_main__0),Y
+   STA   (__local_main__i_0),Y
+   INC   __local_main__0
+   BNE   .inc_done@0
+   INC   __local_main__i_1
+.inc_done@0:
    INC   __local_main__i_0
    BNE   .loop@0_start
-   INC   __local_main__i_1
+   INC   __local_main__1
    JMP   .loop@0_start
 .loop@0_break:
    LDA   #$64
@@ -103,39 +102,35 @@ main:
    STA   __zpabi_realloc__size_3
    LDA   __local_main__2
    JSR   realloc
-   STA   __local_main__2
-   STX   __local_main__3
+   STA   __local_main__3
+   STX   __local_main__4
    LDA   #$0B
    LDY   #$4B
-   STA   (__local_main__2),Y
+   STA   (__local_main__3),Y
+   LDA   __local_main__3
+   STA   __local_main__1
+   STX   __local_main__2
    LDA   #$00
    STA   __local_main__i_0
    LDY   #$00
-   STY   __local_main__i_1
+   STY   __local_main__0
 .loop@1_start:
    LDA   __local_main__i_0
    SEC
    SBC   #$32
-   LDA   __local_main__i_1
+   LDA   __local_main__0
    SBC   #$00
    BVC   .jcmp_novf@1
    EOR   #$80
 .jcmp_novf@1:
    BPL   .loop@1_break
-   LDA   __local_main__2
-   CLC
-   ADC   __local_main__i_0
-   STA   __local_main__0
-   TXA
-   ADC   __local_main__i_1
-   STA   __local_main__1
    LDY   #$00
-   LDA   (__local_main__0),Y
-   STA   __local_main__0
+   LDA   (__local_main__1),Y
+   STA   __local_main__i_1
    LDA   #$00
-   CMP   __local_main__i_1
+   CMP   __local_main__0
    BNE   .jcmp_skip@2
-   LDA   __local_main__0
+   LDA   __local_main__i_1
    CMP   __local_main__i_0
    BEQ   .if_end@0
 .jcmp_skip@2:
@@ -144,19 +139,23 @@ main:
    RTS
 .if_end@0:
    INC   __local_main__i_0
+   BNE   .inc_done@2
+   INC   __local_main__0
+.inc_done@2:
+   INC   __local_main__1
    BNE   .loop@1_start
-   INC   __local_main__i_1
+   INC   __local_main__2
    JMP   .loop@1_start
 .loop@1_break:
    LDY   #$4B
-   LDA   (__local_main__2),Y
+   LDA   (__local_main__3),Y
    CMP   #$0B
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
    RTS
 .if_end@1:
-   LDA   __local_main__2
+   LDA   __local_main__3
    JSR   free
    LDA   #$0A
    STA   __zpabi_calloc__nmemb_0
@@ -171,79 +170,67 @@ main:
    STA   __zpabi_calloc__size_3
    JSR   calloc
    STA   __local_main__10
+   STA   __local_main__8
+   STX   __local_main__9
    LDA   #$00
-   STA   __local_main__9
+   STA   __local_main__7
    LDY   #$00
-   STY   __local_main__8
+   STY   __local_main__6
 .loop@2_start:
-   LDA   __local_main__9
+   LDA   __local_main__7
    SEC
    SBC   #$0A
-   LDA   __local_main__8
+   LDA   __local_main__6
    SBC   #$00
    BVC   .jcmp_novf@3
    EOR   #$80
 .jcmp_novf@3:
-   BMI   .lb_skip@1
-   JMP   .loop@2_break
-.lb_skip@1:
-   LDA   __local_main__9
-   ASL
-   STA   __local_main__0
-   LDA   __local_main__8
-   ROL
-   ASL   __local_main__0
-   ROL
-   ASL   __local_main__0
-   ROL
-   STA   __local_main__1
-   LDA   __local_main__10
-   CLC
-   ADC   __local_main__0
-   STA   __local_main__6
-   TXA
-   ADC   __local_main__1
-   STA   __local_main__7
+   BPL   .loop@2_break
    LDY   #$01
-   LDA   (__local_main__6),Y
+   LDA   (__local_main__8),Y
    STA   __local_main__4
    INY
-   LDA   (__local_main__6),Y
+   LDA   (__local_main__8),Y
    STA   __local_main__3
    INY
-   LDA   (__local_main__6),Y
+   LDA   (__local_main__8),Y
    STA   __local_main__2
    INY
-   LDA   (__local_main__6),Y
-   STA   __local_main__i_0
-   INY
-   LDA   (__local_main__6),Y
-   STA   __local_main__i_1
-   INY
-   LDA   (__local_main__6),Y
+   LDA   (__local_main__8),Y
    STA   __local_main__1
    INY
-   LDA   (__local_main__6),Y
+   LDA   (__local_main__8),Y
+   STA   __local_main__i_0
+   INY
+   LDA   (__local_main__8),Y
    STA   __local_main__0
+   INY
+   LDA   (__local_main__8),Y
+   STA   __local_main__i_1
    LDY   #$00
-   LDA   (__local_main__6),Y
+   LDA   (__local_main__8),Y
    ORA   __local_main__4
    ORA   __local_main__3
    ORA   __local_main__2
-   ORA   __local_main__i_0
-   ORA   __local_main__i_1
    ORA   __local_main__1
+   ORA   __local_main__i_0
    ORA   __local_main__0
+   ORA   __local_main__i_1
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
    RTS
 .if_end@2:
+   INC   __local_main__7
+   BNE   .inc_done@4
+   INC   __local_main__6
+.inc_done@4:
+   LDA   __local_main__8
+   CLC
+   ADC   #$08
+   STA   __local_main__8
+   BCC   .loop@2_start
    INC   __local_main__9
-   BEQ   .lb_skip@0
-   JMP   .loop@2_start
-.lb_skip@0:
-   INC   __local_main__8
    JMP   .loop@2_start
 .loop@2_break:
    LDA   __local_main__10
@@ -259,14 +246,14 @@ main:
    STA   __zpabi_aligned_alloc__size_2
    STA   __zpabi_aligned_alloc__size_3
    JSR   aligned_alloc
-   STA   __local_main__0
+   STA   __local_main__i_1
    AND   #$FF
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
    RTS
 .if_end@3:
-   LDA   __local_main__0
+   LDA   __local_main__i_1
    JSR   free
    LDX   #$00
    TXA

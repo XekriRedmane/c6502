@@ -220,17 +220,17 @@ main:
    LDA   #<x
    CLC
    ADC   __local_main__1
+   STA   __local_main__i_1
+   LDA   #>x
+   ADC   __local_main__0
+   STA   __local_main__i_0
+   LDA   #<x
+   CLC
+   ADC   __local_main__1
    STA   __local_main__11
    LDA   #>x
    ADC   __local_main__0
    STA   __local_main__10
-   LDA   #<x
-   CLC
-   ADC   __local_main__1
-   STA   __local_main__i_0
-   LDA   #>x
-   ADC   __local_main__0
-   STA   __local_main__i_1
    LDA   #$00
    STA   __local_main__9
    LDY   #$00
@@ -247,40 +247,22 @@ main:
    BMI   .lb_skip@2
    JMP   .loop@3_break
 .lb_skip@2:
-   LDA   __local_main__9
-   ASL
-   STA   __local_main__2
-   LDA   __local_main__8
-   ROL
-   ASL   __local_main__2
-   ROL
-   STA   __local_main__3
-   LDA   __local_main__11
-   CLC
-   ADC   __local_main__2
-   STA   __local_main__0
-   LDA   __local_main__10
-   ADC   __local_main__3
-   STA   __local_main__1
    LDY   #$00
-   LDA   (__local_main__0),Y
+   LDA   (__local_main__i_1),Y
    STA   __local_main__7
    INY
-   LDA   (__local_main__0),Y
+   LDA   (__local_main__i_1),Y
    STA   __local_main__6
    INY
-   LDA   (__local_main__0),Y
+   LDA   (__local_main__i_1),Y
    STA   __local_main__j_0
-   INY
-   LDA   (__local_main__0),Y
-   STA   __local_main__j_1
    LDA   __local_main__9
    ASL
    ASL
    CLC
-   ADC   __local_main__i_0
+   ADC   __local_main__11
    STA   __local_main__4
-   LDA   __local_main__i_1
+   LDA   __local_main__10
    ADC   #$00
    STA   __local_main__5
    LDY   #$00
@@ -292,9 +274,11 @@ main:
    INY
    LDA   (__local_main__4),Y
    STA   __local_main__1
-   LDA   __local_main__j_1
    INY
-   CMP   (__local_main__4),Y
+   LDA   (__local_main__4),Y
+   STA   __local_main__0
+   LDA   (__local_main__i_1),Y
+   CMP   __local_main__0
    BNE   .jcmp_skip@8
    LDA   __local_main__j_0
    CMP   __local_main__1
@@ -311,10 +295,17 @@ main:
    RTS
 .if_end@2:
    INC   __local_main__9
-   BEQ   .lb_skip@1
+   BNE   .inc_done@2
+   INC   __local_main__8
+.inc_done@2:
+   LDA   __local_main__i_1
+   CLC
+   ADC   #$04
+   STA   __local_main__i_1
+   BCS   .lb_skip@1
    JMP   .loop@3_start
 .lb_skip@1:
-   INC   __local_main__8
+   INC   __local_main__i_0
    JMP   .loop@3_start
 .loop@3_break:
    INC   __local_main__12

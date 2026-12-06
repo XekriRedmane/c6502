@@ -80,9 +80,20 @@ declare the library's and the engine's routines and the game's state.
   - A patched opcode that turns a routine on and off becomes a `bool`.
   - Two entries that differ in the carry or in a skipped `LDA`
     become a parameter, or two functions.
-  - Arguments in the bytes after a `JSR` (the text printer, the file
-    library's paths, the menu picker) become ordinary arguments, such
-    as `print_msg("...")`.
+  - Text in the bytes after a `JSR` stays there. A routine that reads
+    its text that way takes it in a parameter marked
+    `[[c6502::inline_string]]`, such as `msg_print(const char *text
+    [[c6502::inline_string]])`, and each call passes a string literal,
+    which c6502 places after the call's `JSR` as the original does
+    (docs/attributes.md, "inline_string"). That saves the 4 or more
+    bytes of the literal's address at each of several hundred calls.
+    A routine that falls into `MSG_PRINT` with its caller's text, such
+    as `MSG_AT`, `PROMPT_LINE`, or `POPUP_TEXT`, takes its text the same
+    way and passes it on with `msg_print(text)` as its last action,
+    which c6502 makes a `JMP`. The other arguments after a `JSR` (the
+    file library's paths, the menu picker, and the table address that
+    `STR_NTH_CAP` reads) become ordinary arguments, since they're
+    addresses or are built at run time.
   - A value passed or returned in a register or a flag becomes a
     parameter or a return value. A routine that returns two things
     returns a struct, or takes a pointer.

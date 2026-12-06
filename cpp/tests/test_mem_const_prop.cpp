@@ -90,7 +90,7 @@ TEST_CASE("mem_const_prop: TestMemConstProp.test_drops_known_value_after_call") 
       "  Function(\"f\" false [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"M\" 0) false)\n"
-      "    Call(\"helper\" [] [])\n"
+      "    Call(\"helper\" [] [] None)\n"
       "    Or(Data(\"M\" 0) Reg(A))\n"
       "  ])\n"
       "])\n",
@@ -98,7 +98,7 @@ TEST_CASE("mem_const_prop: TestMemConstProp.test_drops_known_value_after_call") 
       "  Function(\"f\" false [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"M\" 0) false)\n"
-      "    Call(\"helper\" [] [])\n"
+      "    Call(\"helper\" [] [] None)\n"
       "    Or(Data(\"M\" 0) Reg(A))\n"
       "  ])\n"
       "])\n");

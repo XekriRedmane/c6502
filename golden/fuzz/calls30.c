@@ -14,9 +14,10 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-static signed char f4(unsigned int p0, int p1, unsigned char p2, register int p3, unsigned char py) {
+static signed char f4(unsigned int p0, int p1, unsigned char p2, register int p3, unsigned char py, const char *ps [[c6502::inline_string]]) {
     unsigned int l0 = ((((2) & (g2))) && (((p1) >> ((p3) & 7))));
     l0 += py + (32767);
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return ((((1000) & (p2))) - (((p3) || (g1))));
 }
 [[c6502::return_bool_in_carry]] static bool f3(signed char p0, unsigned long p1, int p2, unsigned long p3) {
@@ -24,14 +25,14 @@ static signed char f4(unsigned int p0, int p1, unsigned char p2, register int p3
     int l1 = ((32767) | (0));
     unsigned int l2 = ((p1) != (((p0) + (100))));
     unsigned int l3 = ((((p1) <= (l0))) / ((p1) | 1));
-    l1 ^= f4(g1, l2, 100, ((p2) % ((p3) | 1)), ((signed char)(32767)));
+    l1 ^= f4(g1, l2, 100, ((p2) % ((p3) | 1)), ((signed char)(32767)), "HELLO");
     return p2;
 }
 static signed char f2(register signed char p0, register unsigned char p1, long p2, unsigned char py) {
     int l0 = 7;
     signed char l1 = (((~p0)) | (((p0) == (g1))));
     l0 += py + (((32767) | (p1)));
-    l0 ^= f4(g1, g2, l1, ((p1) * (p0)), ((long)(l0)));
+    l0 ^= f4(g1, g2, l1, ((p1) * (p0)), ((long)(l0)), "HELLO");
     g0 += l0;
     l1 += rec(3, (int)(((l0) / ((p0) | 1))));
     return ((255) >= (l0));

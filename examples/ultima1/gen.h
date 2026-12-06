@@ -66,8 +66,9 @@ extern const uint8_t GAME_IMAGE[13 * 256];
 constexpr uint16_t IMG_PLAYER = 0xCC6;
 
 /* Moves the cursor to column 2 of row 20, clears from there with
- * clear_lines(), and prints text with msg_print() (engine.h). */
-void prompt_line(const char *text);
+ * clear_lines(), and prints text with msg_print() (engine.h), to which
+ * it passes the text that follows its JSR. */
+void prompt_line(const char *text [[c6502::inline_string]]);
 /* Prints "Press Space to continue: " on row 21, waits for any key, and
  * clears from row 20 with clear_from20(). */
 void fmt_press_space(void);

@@ -392,7 +392,7 @@ f1:
    STA   __local_f1__it_0
    LDY   #$00
    STY   __local_f1__it_1
-.loop@0_start:
+.loop@1_start:
    LDA   __local_f1__it_0
    SEC
    SBC   #$03
@@ -401,7 +401,7 @@ f1:
    BVC   .jcmp_novf@13
    EOR   #$80
 .jcmp_novf@13:
-   BPL   .loop@0_break
+   BPL   .loop@1_break
    LDA   __local_f1__l0
    BNE   .or_true@5
    LDA   g0
@@ -424,10 +424,10 @@ f1:
    ADC   __local_f1__l0
    STA   __local_f1__l0
    INC   __local_f1__it_0
-   BNE   .loop@0_start
+   BNE   .loop@1_start
    INC   __local_f1__it_1
-   JMP   .loop@0_start
-.loop@0_break:
+   JMP   .loop@1_start
+.loop@1_break:
    LDA   __local_f1__l0
    CLC
    ADC   __local_f1__box4
@@ -565,7 +565,7 @@ f0:
    STA   __local_f0__it_0
    DEY
    STY   __local_f0__it_1
-.loop@1_start:
+.loop@2_start:
    LDA   __local_f0__it_0
    SEC
    SBC   #$03
@@ -574,7 +574,7 @@ f0:
    BVC   .jcmp_novf@19
    EOR   #$80
 .jcmp_novf@19:
-   BPL   .loop@1_break
+   BPL   .loop@2_break
    LDY   #$00
    LDA   (__zpabi_f0__pp_0),Y
    EOR   __zpabi_f0__p3_0
@@ -618,10 +618,10 @@ f0:
    ADC   __local_f0__0
    STA   __local_f0__l0_3
    INC   __local_f0__it_0
-   BNE   .loop@1_start
+   BNE   .loop@2_start
    INC   __local_f0__it_1
-   JMP   .loop@1_start
-.loop@1_break:
+   JMP   .loop@2_start
+.loop@2_break:
    LDA   __local_f0__box4
    STA   __local_f0__3
    LDA   __local_f0__box4+1

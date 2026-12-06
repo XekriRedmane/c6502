@@ -11,6 +11,14 @@ __zpabi_f4__p0_3	EQU	$83
 __zpabi_f4__p1	EQU	$84
 __zpabi_f4__p3_0	EQU	$85
 __zpabi_f4__p3_1	EQU	$86
+__local_sfwd__k	EQU	$87
+__local_ssum__t_1	EQU	$88
+__local_ssum__t_0	EQU	$89
+__local_ssum__0	EQU	$8A
+__local_ssum__1	EQU	$8B
+__local_ssum__2	EQU	$8C
+__local_ssum__s_0	EQU	$8D
+__local_ssum__s_1	EQU	$8E
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
@@ -21,6 +29,8 @@ __zpabi_f4__p3_1	EQU	$86
 ; def f5 params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
+; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
+; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s_0,__local_ssum__s_1,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
 ; call f0 -> f3
 ; call f0 -> f4
 ; call f1 -> rec
@@ -30,9 +40,14 @@ __zpabi_f4__p3_1	EQU	$86
 ; call f3 -> f4
 ; call f3 -> f5
 ; call f3 -> rec
+; call f4 -> sfwd
+; call f4 -> ssum
 ; call f5 -> rec
 ; call main -> f0
 ; call rec -> rec
+; call sfwd -> ssum
+; item ssum section=.text local=false zero=false
+; item sfwd section=.text local=false zero=false
 ; item rec section=.text local=false zero=false
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
@@ -43,9 +58,63 @@ __zpabi_f4__p3_1	EQU	$86
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g1 size=1 at=auto def=true init=$3A weight=24
-; zp g0 size=1 at=auto def=true init=$99 weight=21
+; zp g0 size=1 at=auto def=true init=$99 weight=23
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
+
+ssum:
+   SUBROUTINE
+
+   STA   __local_ssum__t_0
+   JSR   inline_str_arg
+   STA   __local_ssum__s_0
+   STX   __local_ssum__s_1
+   LDY   #$00
+   STY   __local_ssum__t_1
+   JMP   .loop@0_continue
+.ssum@rot@0:
+   LDA   __local_ssum__t_0
+   ASL
+   STA   __local_ssum__0
+   LDA   __local_ssum__t_1
+   ROL
+   STA   __local_ssum__1
+   LDA   __local_ssum__0
+   CLC
+   ADC   __local_ssum__t_0
+   STA   __local_ssum__t_0
+   LDA   __local_ssum__1
+   ADC   __local_ssum__t_1
+   STA   __local_ssum__t_1
+   INC   __local_ssum__s_0
+   BNE   .inc_done@0
+   INC   __local_ssum__s_1
+.inc_done@0:
+   LDA   __local_ssum__t_0
+   CLC
+   ADC   __local_ssum__2
+   STA   __local_ssum__t_0
+   BCC   .loop@0_continue
+   INC   __local_ssum__t_1
+.loop@0_continue:
+   LDY   #$00
+   LDA   (__local_ssum__s_0),Y
+   STA   __local_ssum__2
+   BNE   .ssum@rot@0
+   JSR   inline_str_ret
+   LDX   __local_ssum__t_1
+   LDA   __local_ssum__t_0
+   RTS
+
+sfwd:
+   SUBROUTINE
+
+   STA   __local_sfwd__k
+   CLC
+   ADC   g0
+   STA   g0
+   LDA   __local_sfwd__k
+   JMP   ssum
 
 rec:
    SUBROUTINE
@@ -168,9 +237,9 @@ rec:
    JSR   rec
    STA   $80
    INC   $80
-   BNE   .inc_done@0
+   BNE   .inc_done@1
    INX
-.inc_done@0:
+.inc_done@1:
    LDA   $80
 
    ; epilogue
@@ -337,6 +406,12 @@ f5:
 f4:
    SUBROUTINE
 
+   LDA   #$FF
+   JSR   ssum
+   DC.B  $00
+   LDA   __zpabi_f4__p1
+   JSR   sfwd
+   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
    LDA   #$FF
    STA   HARGS+8
    LDA   #$00
@@ -537,7 +612,7 @@ f3:
    STA   $C1
    LDY   #$00
    STY   $C0
-.loop@0_start:
+.loop@1_start:
    LDA   $C1
    SEC
    SBC   #$03
@@ -547,7 +622,7 @@ f3:
    EOR   #$80
 .jcmp_novf@17:
    BMI   .lb_skip@1
-   JMP   .loop@0_break
+   JMP   .loop@1_break
 .lb_skip@1:
    LDA   $C8
    AND   g1
@@ -618,11 +693,11 @@ f3:
    STA   $C2
    INC   $C1
    BEQ   .lb_skip@0
-   JMP   .loop@0_start
+   JMP   .loop@1_start
 .lb_skip@0:
    INC   $C0
-   JMP   .loop@0_start
-.loop@0_break:
+   JMP   .loop@1_start
+.loop@1_break:
    LDA   g1
    CLC
    ADC   $C5
@@ -870,9 +945,9 @@ f2:
    LDA   (DPTR),Y
    STA   $88
    INC   $87
-   BNE   .inc_done@2
+   BNE   .inc_done@3
    INC   $88
-.inc_done@2:
+.inc_done@3:
    LDY   #$0C
    LDA   (FP),Y
    STA   DPTR

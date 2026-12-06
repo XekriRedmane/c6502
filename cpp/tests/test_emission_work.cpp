@@ -90,7 +90,7 @@ TEST_CASE("hargs_need: TestHargsSize.test_need_counts_offsets_and_calls (call 3)
       false,
       "Program([\n"
       "  Function(\"f\" true [] [\n"
-      "    Call(\"mul32\" [] [])\n"
+      "    Call(\"mul32\" [] [] None)\n"
       "  ])\n"
       "])\n",
       "20\n");

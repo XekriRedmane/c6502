@@ -19,6 +19,7 @@
 - [[codebase/parallel-agents]]
 - [[codebase/partial-commits]]
 - [[codebase/reducing-ir-check-failures]]
+- [[codebase/runtime-helpers]]
 - [[codebase/t3-restarts]]
 - [[codebase/tac-interpreter]]
 - [[codebase/tac-loop-shapes]]

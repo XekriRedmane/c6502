@@ -493,7 +493,10 @@ void print_name(void)
 
 static void print_on_off(uint8_t flag)
 {
-    msg_print(flag != 0 ? " on" : " off");
+    if (flag != 0)
+        msg_print(" on");
+    else
+        msg_print(" off");
 }
 
 void sound_toggle(void)

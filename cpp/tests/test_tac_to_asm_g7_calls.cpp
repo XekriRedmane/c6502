@@ -73,7 +73,7 @@ TEST_CASE("translate_instruction: test_tac_to_asm.py::TestTranslateInstruction::
         "Mov(Reg(A) Data(\"HARGS\" 0) false)\n",
         "Mov(Imm(5) Reg(A) false)\n",
         "Mov(Reg(A) Data(\"HARGS\" 1) false)\n",
-        "Call(\"sdivmod8\" [] [])\n",
+        "Call(\"sdivmod8\" [] [] None)\n",
         "Mov(Data(\"HARGS\" 2) Reg(A) false)\n",
         "Mov(Reg(A) Pseudo(\"%1\" 0) false)\n"
       });
@@ -110,7 +110,7 @@ TEST_CASE("translate_instruction: test_tac_to_asm.py::TestTranslateInstruction::
         "Mov(Reg(A) Data(\"HARGS\" 0) false)\n",
         "Mov(Imm(5) Reg(A) false)\n",
         "Mov(Reg(A) Data(\"HARGS\" 1) false)\n",
-        "Call(\"sdivmod8\" [] [])\n",
+        "Call(\"sdivmod8\" [] [] None)\n",
         "Mov(Data(\"HARGS\" 3) Reg(A) false)\n",
         "Mov(Reg(A) Pseudo(\"%0\" 0) false)\n"
       });
@@ -127,7 +127,7 @@ TEST_CASE("translate_instruction: test_tac_to_asm.py::TestTranslateInstruction::
         "Mov(Reg(A) Data(\"HARGS\" 0) false)\n",
         "Mov(Pseudo(\"%0\" 0) Reg(A) false)\n",
         "Mov(Reg(A) Data(\"HARGS\" 1) false)\n",
-        "Call(\"mul8\" [] [])\n",
+        "Call(\"mul8\" [] [] None)\n",
         "Mov(Data(\"HARGS\" 2) Reg(A) false)\n",
         "Mov(Reg(A) Pseudo(\"%1\" 0) false)\n"
       });
@@ -178,7 +178,7 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateInstruction::test_funct
           {
             "FunctionCall(\"ret_d\" [] Var(\"%dst\") false false)\n"},
           {
-            "Call(\"ret_d\" [] [])\n",
+            "Call(\"ret_d\" [] [] None)\n",
             "Mov(Data(\"HARGS\" 16) Reg(A) false)\n",
             "Mov(Reg(A) Pseudo(\"%dst\" 0) false)\n",
             "Mov(Data(\"HARGS\" 17) Reg(A) false)\n",
@@ -208,7 +208,7 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateInstruction::test_funct
           {
             "FunctionCall(\"ret_f\" [] Var(\"%dst\") false false)\n"},
           {
-            "Call(\"ret_f\" [] [])\n",
+            "Call(\"ret_f\" [] [] None)\n",
             "Mov(Data(\"HARGS\" 8) Reg(A) false)\n",
             "Mov(Reg(A) Pseudo(\"%dst\" 0) false)\n",
             "Mov(Data(\"HARGS\" 9) Reg(A) false)\n",
@@ -536,7 +536,7 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateLongLong::test_function
           {
             "FunctionCall(\"ret_ll\" [] Var(\"%dst\") false false)\n"},
           {
-            "Call(\"ret_ll\" [] [])\n",
+            "Call(\"ret_ll\" [] [] None)\n",
             "Mov(Data(\"HARGS\" 8) Reg(A) false)\n",
             "Mov(Reg(A) Pseudo(\"%dst\" 0) false)\n",
             "Mov(Data(\"HARGS\" 9) Reg(A) false)\n",
@@ -627,7 +627,7 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateLongLong::test_long_lon
             "Mov(Reg(A) Data(\"HARGS\" 3) false)\n",
             "Mov(Pseudo(\"%1\" 0) Reg(A) false)\n",
             "Mov(Reg(A) Data(\"HARGS\" 4) false)\n",
-            "Call(\"asl32\" [] [])\n",
+            "Call(\"asl32\" [] [] None)\n",
             "Mov(Data(\"HARGS\" 5) Reg(A) false)\n",
             "Mov(Reg(A) Pseudo(\"%dst\" 0) false)\n",
             "Mov(Data(\"HARGS\" 6) Reg(A) false)\n",
@@ -665,7 +665,7 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateLongLong::test_long_lon
             "Mov(Reg(A) Data(\"HARGS\" 6) false)\n",
             "Mov(Pseudo(\"%1\" 3) Reg(A) false)\n",
             "Mov(Reg(A) Data(\"HARGS\" 7) false)\n",
-            "Call(\"mul32\" [] [])\n",
+            "Call(\"mul32\" [] [] None)\n",
             "Mov(Data(\"HARGS\" 8) Reg(A) false)\n",
             "Mov(Reg(A) Pseudo(\"%dst\" 0) false)\n",
             "Mov(Data(\"HARGS\" 9) Reg(A) false)\n",
@@ -747,7 +747,7 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateLongLong::test_long_to_
             "Mov(Reg(A) Data(\"HARGS\" 2) false)\n",
             "Mov(Pseudo(\"%src\" 3) Reg(A) false)\n",
             "Mov(Reg(A) Data(\"HARGS\" 3) false)\n",
-            "Call(\"l2f\" [] [])\n",
+            "Call(\"l2f\" [] [] None)\n",
             "Mov(Data(\"HARGS\" 4) Reg(A) false)\n",
             "Mov(Reg(A) Pseudo(\"%dst\" 0) false)\n",
             "Mov(Data(\"HARGS\" 5) Reg(A) false)\n",
@@ -777,7 +777,7 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateLongLong::test_ulong_to
             "Mov(Reg(A) Data(\"HARGS\" 2) false)\n",
             "Mov(Pseudo(\"%src\" 3) Reg(A) false)\n",
             "Mov(Reg(A) Data(\"HARGS\" 3) false)\n",
-            "Call(\"ul2d\" [] [])\n",
+            "Call(\"ul2d\" [] [] None)\n",
             "Mov(Data(\"HARGS\" 4) Reg(A) false)\n",
             "Mov(Reg(A) Pseudo(\"%dst\" 0) false)\n",
             "Mov(Data(\"HARGS\" 5) Reg(A) false)\n",
@@ -823,7 +823,7 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateLongLong::test_unsigned
             "Mov(Reg(A) Data(\"HARGS\" 6) false)\n",
             "Mov(Pseudo(\"%1\" 3) Reg(A) false)\n",
             "Mov(Reg(A) Data(\"HARGS\" 7) false)\n",
-            "Call(\"udivmod32\" [] [])\n",
+            "Call(\"udivmod32\" [] [] None)\n",
             "Mov(Data(\"HARGS\" 8) Reg(A) false)\n",
             "Mov(Reg(A) Pseudo(\"%dst\" 0) false)\n",
             "Mov(Data(\"HARGS\" 9) Reg(A) false)\n",

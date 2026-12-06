@@ -369,7 +369,7 @@ TEST_CASE("transfer_pm1_store: test_transfer_pm1_store.py::TestCascade::test_dec
       "    Mov(Reg(A) Data(\"ctr\" 0) false)\n"
       "    Mov(Data(\"__local_f__2\" 0) Reg(A) false)\n"
       "    Mov(Imm(10) Reg(X) false)\n"
-      "    Call(\"snd_delay_up\" [\"A\" \"X\"] [])\n"
+      "    Call(\"snd_delay_up\" [\"A\" \"X\"] [] None)\n"
       "    Return(false false false)\n"
       "  ])\n"
       "])\n"
@@ -382,7 +382,7 @@ TEST_CASE("transfer_pm1_store: test_transfer_pm1_store.py::TestCascade::test_dec
       "    Mov(Reg(X) Data(\"ctr\" 0) false)\n"
       "    Mov(Data(\"__local_f__2\" 0) Reg(A) false)\n"
       "    Mov(Imm(10) Reg(X) false)\n"
-      "    Call(\"snd_delay_up\" [\"A\" \"X\"] [])\n"
+      "    Call(\"snd_delay_up\" [\"A\" \"X\"] [] None)\n"
       "    Return(false false false)\n"
       "  ])\n"
       "])\n");

@@ -64,10 +64,10 @@ __local_f2__4	EQU	$B9
 __local_f2__5	EQU	$BA
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p0_4,__zpabi_f0__py locals=__local_f0__compound_literal_2,__local_f0__compound_literal_1,__local_f0__compound_literal_0,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__11,__local_f0__box2,__local_f0__13,__local_f0__14 indirect=false in_cycle=false param_regs=A,X,,,,,,
-; def f2 params=__zpabi_f2__pp_0,__zpabi_f2__pp_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p3_0,__zpabi_f2__p3_1,__zpabi_f2__p3_2,__zpabi_f2__p3_3,__zpabi_f2__py locals=__local_f2__p2_1,__local_f2__p2_0,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5 indirect=false in_cycle=false param_regs=,,,,,,A,X,,,,, carry=true
+; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p0_4,__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__compound_literal_2,__local_f0__compound_literal_1,__local_f0__compound_literal_0,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__11,__local_f0__box2,__local_f0__13,__local_f0__14 indirect=false in_cycle=false param_regs=A,X,,,,,,,S,S
+; def f2 params=__zpabi_f2__ps_0,__zpabi_f2__ps_1,__zpabi_f2__pp_0,__zpabi_f2__pp_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p3_0,__zpabi_f2__p3_1,__zpabi_f2__p3_2,__zpabi_f2__p3_3,__zpabi_f2__py locals=__local_f2__p2_1,__local_f2__p2_0,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5 indirect=false in_cycle=false param_regs=S,S,,,,,,,A,X,,,,, carry=true
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1,__zpabi_f3__p2_0,__zpabi_f3__p2_1,__zpabi_f3__p3,__zpabi_f3__pp_0,__zpabi_f3__pp_1,__zpabi_f3__py locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false param_regs=,,,,A,,,X,,, carry=true
-; def f4 params=__zpabi_f4__p0,__zpabi_f4__p1_0,__zpabi_f4__p1_1 locals= indirect=false in_cycle=false param_regs=A,,
+; def f4 params=__zpabi_f4__p0,__zpabi_f4__p1_0,__zpabi_f4__p1_1,__zpabi_f4__ps_0,__zpabi_f4__ps_1 locals= indirect=false in_cycle=false param_regs=A,,,S,S
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__m,__local_main__10,__local_main__11,__local_main__12,__local_main__13 indirect=false in_cycle=false
 ; call f0 -> f2
 ; call f0 -> f4
@@ -90,6 +90,7 @@ __local_f2__5	EQU	$BA
 f4:
    SUBROUTINE
 
+   JSR   inline_str_ret
    LDX   __zpabi_f4__p1_1
    LDA   __zpabi_f4__p1_0
    RTS
@@ -120,6 +121,7 @@ f3:
    STA   __zpabi_f4__p1_1
    LDA   #$01
    JSR   f4
+   DC.B  $7F, $05, $78, $00
    SEC
    RTS
 
@@ -180,6 +182,7 @@ f2:
    STA   __zpabi_f4__p1_1
    LDA   __local_f2__p2_1
    JSR   f4
+   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
    LDA   g0
    STA   __local_f2__5
    LDA   g0+1
@@ -209,6 +212,12 @@ f2:
    SBC   HARGS+7
    LDA   __local_f2__2
    SBC   HARGS+8
+   LDA   #$00
+   ROL
+   STA   __local_f2__p2_1
+   JSR   inline_str_ret
+   LDA   __local_f2__p2_1
+   CMP   #$01
    RTS
 
 f0:
@@ -276,6 +285,7 @@ f0:
    LDX   __zpabi_f0__p0_1
    STX   __zpabi_f4__p1_1
    JSR   f4
+   DC.B  $C1, $FF, $00
    STA   __local_f0__compound_literal_1
    STX   __local_f0__compound_literal_2
    LDA   __local_f0__0
@@ -373,6 +383,7 @@ f0:
    LDX   #$00
    LDA   #$01
    JSR   f2
+   DC.B  $00
    LDA   #$00
    ROL
    STA   __local_f0__compound_literal_2
@@ -497,6 +508,7 @@ f0:
    LDA   #$00
    LDY   #$02
    STA   (__local_f0__10),Y
+   JSR   inline_str_ret
    RTS
 
 f0@run1:
@@ -541,6 +553,7 @@ main:
    LDX   #>__local_main__m
    LDA   #<__local_main__m
    JSR   f0
+   DC.B  $C1, $FF, $00
    LDA   __local_main__m
    STA   __local_main__4
    LDA   __local_main__m+1

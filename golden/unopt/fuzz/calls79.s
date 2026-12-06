@@ -207,7 +207,7 @@ rec:
 f3:
    SUBROUTINE
 
-   ; prologue: 6 arg bytes, 52 local bytes
+   ; prologue: 8 arg bytes, 52 local bytes
    SEC
    LDA   SSP
    SBC   #$36
@@ -546,7 +546,7 @@ f3:
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$3C
+   ADC   #$3E
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -746,7 +746,7 @@ f2:
    STA   (FP),Y
    SEC
    LDA   SSP
-   SBC   #$06
+   SBC   #$08
    STA   SSP
    LDA   SSP+1
    SBC   #$00
@@ -774,6 +774,12 @@ f2:
    LDY   #$1C
    LDA   (FP),Y
    LDY   #$06
+   STA   (SSP),Y
+   LDA   #<str@0
+   INY
+   STA   (SSP),Y
+   LDA   #>str@0
+   INY
    STA   (SSP),Y
    JSR   f3
    LDA   HARGS+8
@@ -1563,7 +1569,7 @@ f1:
    STA   (FP),Y
    SEC
    LDA   SSP
-   SBC   #$06
+   SBC   #$08
    STA   SSP
    LDA   SSP+1
    SBC   #$00
@@ -1591,6 +1597,12 @@ f1:
    LDY   #$57
    LDA   (FP),Y
    LDY   #$06
+   STA   (SSP),Y
+   LDA   #<str@1
+   INY
+   STA   (SSP),Y
+   LDA   #>str@1
+   INY
    STA   (SSP),Y
    JSR   f3
    LDA   HARGS+8
@@ -1779,7 +1791,7 @@ f1:
 f0:
    SUBROUTINE
 
-   ; prologue: 1 arg bytes, 43 local bytes
+   ; prologue: 3 arg bytes, 43 local bytes
    SEC
    LDA   SSP
    SBC   #$2D
@@ -2065,7 +2077,7 @@ f0:
    PHP
    CLC
    LDA   FP
-   ADC   #$2E
+   ADC   #$30
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -2108,12 +2120,18 @@ main:
    STA   (FP),Y
    SEC
    LDA   SSP
-   SBC   #$01
+   SBC   #$03
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #<str@2
+   INY
+   STA   (SSP),Y
+   LDA   #>str@2
+   INY
    STA   (SSP),Y
    JSR   f0
    LDA   #$00
@@ -2318,6 +2336,15 @@ main:
    TAX
    PLA
    RTS
+
+str@0:
+   DC.B  $41, $00
+
+str@1:
+   DC.B  $C1, $FF, $00
+
+str@2:
+   DC.B  $48, $45, $4C, $4C, $4F, $00
 
 g0:
    DC.W  $0098

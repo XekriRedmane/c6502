@@ -17,10 +17,11 @@ long f4(int * pp, register int p0) {
     g1 += l2;
     return ((((l1) >= (3))) + ((((*pp)) / ((l0) | 1))));
 }
-static int f3(unsigned char p0, _BitInt(58) p1, unsigned long p2) {
+static int f3(const char *ps [[c6502::inline_string]], unsigned char p0, _BitInt(58) p1, unsigned long p2) {
     unsigned char l0 = ((((p2) != (3))) * (((long)(g1))));
     long l1 = 0;
     signed char l2 = l1;
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return g0;
 }
 static int f2(_BitInt(40) p0, register int p1, unsigned char p2) {
@@ -40,7 +41,7 @@ signed char f1(int p0, unsigned char py) {
     long l2 = ((((7) != (p0))) != (((g1) ^ (1))));
     signed char l3 = g2;
     l0 += py + (g2);
-    for (int it = 0; it < 3; it++) l1 += (f3(l1, (-g1), ((l3) && (g2)))) + it;
+    for (int it = 0; it < 3; it++) l1 += (f3("A", l1, (-g1), ((l3) && (g2)))) + it;
     l3 ^= f2((~g1), ((l3) > (2)), ((l1) ^ (g2)));
     g1 += l3;
     return (-l0);

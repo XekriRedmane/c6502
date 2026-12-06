@@ -1,6 +1,15 @@
 unsigned char g0 = 123;
 long g1 = 162;
 unsigned long g2 = 115;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 static int f3(unsigned char py) {
     unsigned char l0 = g2;
     int l1 = ((((g0) << ((g2) & 7))) || (((g2) != (l0))));
@@ -19,16 +28,19 @@ _BitInt(25) f2(int * pp, _BitInt(18) p0, register unsigned char p1, unsigned cha
     l0 += py + (((l0) >> ((g0) & 7)));
     return (((-p0)) >= (((100) - (l3))));
 }
-[[c6502::return_bool_in_carry]] bool f1(void) {
+[[c6502::return_bool_in_carry]] bool f1(const char *ps [[c6502::inline_string]]) {
     unsigned int l0 = ((((g1) % ((g2) | 1))) != (((_BitInt(25))(g0))));
     _BitInt(25) l1 = ((((g0) << ((g1) & 7))) > ((~l0)));
     unsigned int l2 = ((((3) << ((g0) & 7))) >= (1));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    l1 += ssum("", (unsigned char)(((3) != (l2)))) ^ sfwd((unsigned char)(((3) / ((g0) | 1))), "ab cd ef gh");
     return ((7) > (l0));
 }
 [[c6502::return_bool_in_carry]] bool f0(_BitInt(18) p0, long p1, unsigned char py) {
     int l0 = ((((p0) <= (0))) * (((g1) + (g2))));
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((p0) & (ry)));
+    l0 += ssum("A", (unsigned char)(((255) > (l0)))) ^ sfwd((unsigned char)(g0), "\x7F\x05x");
     int box2 = (int)(l0);
     l0 ^= f2(&box2, ((ry) << ((p1) & 7)), g0, 100);
     l0 += box2;

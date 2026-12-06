@@ -5,6 +5,15 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 72;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 long f4(unsigned long p0, unsigned char p1, long p2) {
     int l0 = ((((p2) && (p1))) & (((p0) | (7))));
     unsigned char l1 = p2;
@@ -23,6 +32,7 @@ struct s1 f2(unsigned int p0, register unsigned int p1, int p2) {
     signed char l0 = ((((g0) + (p0))) >= (((p1) ^ (g0))));
     unsigned long l1 = p1;
     unsigned char l2 = ((((l1) >= (32767))) && (((0) & (l0))));
+    l0 += ssum("\x7F\x05x", (unsigned char)(((1000) | (l0)))) ^ sfwd((unsigned char)(((l1) * (g0))), "");
     int box3 = (int)(l0);
     if (f3(((l2) | (l1)), &box3, ((1) <= (p0)))) l0 += 3; else l0 ^= 5;
     l0 += box3;
@@ -32,6 +42,7 @@ unsigned long f1(register int p0, long p1, int p2) {
     int l0 = ((((g0) <= (p1))) < (p0));
     signed char l1 = p1;
     unsigned long l2 = (((!p1)) <= (((p2) / ((l1) | 1))));
+    l2 += ssum("\x7F\x05x", (unsigned char)(((l2) % ((p2) | 1)))) ^ sfwd((unsigned char)(((p1) / ((p1) | 1))), "ab cd ef gh");
     return l0;
 }
 unsigned long f0(register unsigned char p0) {

@@ -6,16 +6,16 @@ DPTR	EQU	$24
 f2:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 17 local bytes
+   ; prologue: 2 arg bytes, 29 local bytes
    SEC
    LDA   SSP
-   SBC   #$13
+   SBC   #$1F
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$12
+   LDY   #$1E
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -53,42 +53,128 @@ f2:
    LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$20
    LDA   (FP),Y
-   LDY   #$03
-   AND   (FP),Y
    LDY   #$09
+   STA   (FP),Y
+   LDY   #$21
+   LDA   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+.loop@0_start:
+   LDY   #$09
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$0B
+   STA   (FP),Y
+   ORA   #$00
+   BEQ   .loop@0_break
+   LDY   #$09
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$0C
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDY   #$03
+   LDA   (FP),Y
+   CLC
+   LDY   #$0D
+   ADC   (FP),Y
+   LDY   #$0F
+   STA   (FP),Y
+   LDY   #$04
+   LDA   (FP),Y
+   LDY   #$0E
+   ADC   (FP),Y
+   LDY   #$10
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   LDY   #$03
+   STA   (FP),Y
+   LDY   #$10
+   LDA   (FP),Y
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$09
+   LDA   (FP),Y
+   LDY   #$11
+   STA   (FP),Y
+   LDY   #$0A
+   LDA   (FP),Y
+   LDY   #$12
+   STA   (FP),Y
+   LDY   #$09
+   LDA   (FP),Y
+   CLC
+   ADC   #$01
+   LDY   #$13
+   STA   (FP),Y
+   LDY   #$0A
+   LDA   (FP),Y
+   ADC   #$00
+   LDY   #$14
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$14
+   LDA   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   JMP   .loop@0_start
+.loop@0_break:
+   LDY   #$07
+   LDA   (FP),Y
+   LDY   #$03
+   AND   (FP),Y
+   LDY   #$15
+   STA   (FP),Y
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$04
    AND   (FP),Y
-   LDY   #$0A
+   LDY   #$16
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
    AND   #$07
-   LDY   #$0B
+   LDY   #$17
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
    LDA   #$00
-   LDY   #$0C
+   LDY   #$18
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
-   LDY   #$0D
+   LDY   #$19
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$0E
+   LDY   #$1A
    STA   (FP),Y
-   LDY   #$0B
+   LDY   #$17
    LDA   (FP),Y
    TAX
    BEQ   .shift_done@1
 .shift_loop@0:
-   LDY   #$0D
+   LDY   #$19
    LDA   (FP),Y
    ASL
    STA   (FP),Y
@@ -99,14 +185,14 @@ f2:
    DEX
    BNE   .shift_loop@0
 .shift_done@1:
-   LDY   #$0A
+   LDY   #$16
    LDA   (FP),Y
-   LDY   #$0E
+   LDY   #$1A
    CMP   (FP),Y
    BNE   .cmp_true@2
-   LDY   #$09
+   LDY   #$15
    LDA   (FP),Y
-   LDY   #$0D
+   LDY   #$19
    CMP   (FP),Y
    BNE   .cmp_true@2
    LDA   #$00
@@ -114,21 +200,21 @@ f2:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   LDY   #$0F
+   LDY   #$1B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$11
+   LDY   #$1D
    STA   (FP),Y
 
    ; epilogue
    PHA
    CLC
    LDA   FP
-   ADC   #$13
+   ADC   #$21
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -316,7 +402,7 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-.loop@0_start:
+.loop@1_start:
    LDY   #$21
    LDA   (FP),Y
    SEC
@@ -340,8 +426,21 @@ f1:
    INY
    ORA   (FP),Y
    BNE   .lb_skip@0
-   JMP   .loop@0_break
+   JMP   .loop@1_break
 .lb_skip@0:
+   SEC
+   LDA   SSP
+   SBC   #$02
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   #<str@0
+   LDY   #$01
+   STA   (SSP),Y
+   LDA   #>str@0
+   INY
+   STA   (SSP),Y
    JSR   f2
    LDY   #$25
    STA   (FP),Y
@@ -425,8 +524,8 @@ f1:
    LDA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   JMP   .loop@0_start
-.loop@0_break:
+   JMP   .loop@1_start
+.loop@1_break:
    LDY   #$13
    LDA   (FP),Y
    LDY   #$34
@@ -849,7 +948,7 @@ f0:
    STA   (FP),Y
    INY
    STA   (FP),Y
-.loop@1_start:
+.loop@2_start:
    LDY   #$30
    LDA   (FP),Y
    SEC
@@ -873,7 +972,7 @@ f0:
    INY
    ORA   (FP),Y
    BNE   .lb_skip@1
-   JMP   .loop@1_break
+   JMP   .loop@2_break
 .lb_skip@1:
    LDY   #$62
    LDA   (FP),Y
@@ -1084,8 +1183,8 @@ f0:
    LDA   (FP),Y
    LDY   #$31
    STA   (FP),Y
-   JMP   .loop@1_start
-.loop@1_break:
+   JMP   .loop@2_start
+.loop@2_break:
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$50
@@ -1401,6 +1500,9 @@ main:
    TAX
    PLA
    RTS
+
+str@0:
+   DC.B  $48, $45, $4C, $4C, $4F, $00
 
 g0:
    DC.B  $5C

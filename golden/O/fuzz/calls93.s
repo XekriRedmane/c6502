@@ -5,8 +5,16 @@ DPTR	EQU	$24
 g1	EQU	$26
 g2	EQU	$27
 g0	EQU	$29
+__local_sfwd__k	EQU	$80
 __zpabi_f4__p0	EQU	$80
+__local_ssum__t_1	EQU	$81
 __zpabi_f4__py	EQU	$81
+__local_ssum__t_0	EQU	$82
+__local_ssum__0	EQU	$83
+__local_ssum__1	EQU	$84
+__local_ssum__2	EQU	$85
+__local_ssum__s_0	EQU	$86
+__local_ssum__s_1	EQU	$87
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
@@ -17,6 +25,8 @@ __zpabi_f4__py	EQU	$81
 ; def f5 params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
+; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
+; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s_0,__local_ssum__s_1,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
 ; call f0 -> rec
 ; call f1 -> f2
 ; call f1 -> rec
@@ -25,6 +35,9 @@ __zpabi_f4__py	EQU	$81
 ; call f5 -> rec
 ; call main -> f0
 ; call rec -> rec
+; call sfwd -> ssum
+; item ssum section=.text local=false zero=false
+; item sfwd section=.text local=false zero=false
 ; item rec section=.text local=false zero=false
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
@@ -36,9 +49,70 @@ __zpabi_f4__py	EQU	$81
 ; item __zp_init section=.text local=false zero=false
 ; zp g1 size=1 at=auto def=true init=$17 weight=10
 ; zp g2 size=2 at=auto def=true init=$25,$00 weight=15
-; zp g0 size=4 at=auto def=true init=$5A,$00,$00,$00 weight=19
+; zp g0 size=4 at=auto def=true init=$5A,$00,$00,$00 weight=21
 ; runtime hargs_size=32 hargs_need=22
 ; @zp-link-meta-end
+
+ssum:
+   SUBROUTINE
+
+   STA   __local_ssum__t_0
+   JSR   inline_str_arg
+   STA   __local_ssum__s_0
+   STX   __local_ssum__s_1
+   LDY   #$00
+   STY   __local_ssum__t_1
+   JMP   .loop@0_continue
+.ssum@rot@0:
+   LDA   __local_ssum__t_0
+   ASL
+   STA   __local_ssum__0
+   LDA   __local_ssum__t_1
+   ROL
+   STA   __local_ssum__1
+   LDA   __local_ssum__0
+   CLC
+   ADC   __local_ssum__t_0
+   STA   __local_ssum__t_0
+   LDA   __local_ssum__1
+   ADC   __local_ssum__t_1
+   STA   __local_ssum__t_1
+   INC   __local_ssum__s_0
+   BNE   .inc_done@0
+   INC   __local_ssum__s_1
+.inc_done@0:
+   LDA   __local_ssum__t_0
+   CLC
+   ADC   __local_ssum__2
+   STA   __local_ssum__t_0
+   BCC   .loop@0_continue
+   INC   __local_ssum__t_1
+.loop@0_continue:
+   LDY   #$00
+   LDA   (__local_ssum__s_0),Y
+   STA   __local_ssum__2
+   BNE   .ssum@rot@0
+   JSR   inline_str_ret
+   LDX   __local_ssum__t_1
+   LDA   __local_ssum__t_0
+   RTS
+
+sfwd:
+   SUBROUTINE
+
+   STA   __local_sfwd__k
+   CLC
+   ADC   g0
+   STA   g0
+   BCC   .carry_inc@1
+   INC   g0+1
+   BNE   .carry_inc@1
+   INC   g0+2
+   BNE   .carry_inc@1
+   INC   g0+3
+.carry_inc@1:
+   LDA   __local_sfwd__k
+   JMP   ssum
 
 rec:
    SUBROUTINE
@@ -161,9 +235,9 @@ rec:
    JSR   rec
    STA   $80
    INC   $80
-   BNE   .inc_done@0
+   BNE   .inc_done@1
    INX
-.inc_done@0:
+.inc_done@1:
    LDA   $80
 
    ; epilogue
@@ -664,7 +738,7 @@ f3:
    STA   $C1
    LDY   #$00
    STY   $C0
-.loop@0_start:
+.loop@1_start:
    LDA   $C1
    SEC
    SBC   #$03
@@ -673,7 +747,7 @@ f3:
    BVC   .jcmp_novf@18
    EOR   #$80
 .jcmp_novf@18:
-   BPL   .loop@0_break
+   BPL   .loop@1_break
    CLC
    LDA   FP
    ADC   #$0B
@@ -738,11 +812,11 @@ f3:
    STA   $C2
    INC   $C1
    BEQ   .lb_skip@0
-   JMP   .loop@0_start
+   JMP   .loop@1_start
 .lb_skip@0:
    INC   $C0
-   JMP   .loop@0_start
-.loop@0_break:
+   JMP   .loop@1_start
+.loop@1_break:
    LDY   #$0B
    LDA   (FP),Y
    STA   $85
@@ -986,7 +1060,7 @@ f2:
    STA   $C1
    LDY   #$00
    STY   $C0
-.loop@1_start:
+.loop@2_start:
    LDA   $C1
    SEC
    SBC   #$03
@@ -995,7 +1069,7 @@ f2:
    BVC   .jcmp_novf@33
    EOR   #$80
 .jcmp_novf@33:
-   BPL   .loop@1_break
+   BPL   .loop@2_break
    CLC
    LDA   FP
    ADC   #$06
@@ -1027,10 +1101,10 @@ f2:
    ADC   $C2
    STA   $C2
    INC   $C1
-   BNE   .loop@1_start
+   BNE   .loop@2_start
    INC   $C0
-   JMP   .loop@1_start
-.loop@1_break:
+   JMP   .loop@2_start
+.loop@2_break:
    LDY   #$06
    LDA   (FP),Y
    CLC
@@ -1210,7 +1284,7 @@ f1:
    STA   $C1
    LDY   #$00
    STY   $C0
-.loop@2_start:
+.loop@3_start:
    LDA   $C1
    SEC
    SBC   #$03
@@ -1219,7 +1293,7 @@ f1:
    BVC   .jcmp_novf@42
    EOR   #$80
 .jcmp_novf@42:
-   BPL   .loop@2_break
+   BPL   .loop@3_break
    CLC
    LDA   FP
    ADC   #$0A
@@ -1284,11 +1358,11 @@ f1:
    STA   $C2
    INC   $C1
    BEQ   .lb_skip@1
-   JMP   .loop@2_start
+   JMP   .loop@3_start
 .lb_skip@1:
    INC   $C0
-   JMP   .loop@2_start
-.loop@2_break:
+   JMP   .loop@3_start
+.loop@3_break:
    SEC
    LDA   SSP
    SBC   #$01
@@ -1670,13 +1744,13 @@ main:
    CLC
    ADC   $81
    STA   $84
-   BCC   .carry_inc@0
+   BCC   .carry_inc@2
    INC   $87
-   BNE   .carry_inc@0
+   BNE   .carry_inc@2
    INC   $86
-   BNE   .carry_inc@0
+   BNE   .carry_inc@2
    INC   $85
-.carry_inc@0:
+.carry_inc@2:
    LDY   #$08
    LDA   (FP),Y
    STA   $83

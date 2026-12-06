@@ -1,14 +1,15 @@
 unsigned char g0 = 92;
-static signed char f2(void) {
+static signed char f2(const char *ps [[c6502::inline_string]]) {
     int l0 = g0;
     int l1 = g0;
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return ((((l1) & (l0))) != (((l1) << ((l0) & 7))));
 }
 [[c6502::return_bool_in_carry]] bool f1(_BitInt(17) p0, unsigned long p1, unsigned _BitInt(7) p2) {
     unsigned _BitInt(7) l0 = ((((g0) & (p2))) | (((g0) >> ((g0) & 7))));
     unsigned _BitInt(7) l1 = ((((unsigned int)(0))) ^ ((~p0)));
     unsigned char l2 = (~0);
-    for (int it = 0; it < 3; it++) l0 += (f2()) + it;
+    for (int it = 0; it < 3; it++) l0 += (f2("HELLO")) + it;
     g0 += l0;
     return ((long)(((unsigned long)(p0))));
 }

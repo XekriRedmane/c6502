@@ -57,17 +57,17 @@ TEST_CASE("round_trip_load rewrites a move from memory to memory") {
 
 TEST_CASE("round_trip_load sets the flags from A with ORA #$00") {
   SUBCASE("when a branch reads them") {
-    CHECK(run(R"(Call("g" [] []) Mov(Reg(A) Data("t" 0) false)
+    CHECK(run(R"(Call("g" [] [] None) Mov(Reg(A) Data("t" 0) false)
                  Mov(Data("t" 0) Reg(A) false) Branch(NE ".l") Label(".l")
                  Return(true false false))") ==
-          expect(R"(Call("g" [] []) Mov(Reg(A) Data("t" 0) false) Or(Imm(0) Reg(A))
+          expect(R"(Call("g" [] [] None) Mov(Reg(A) Data("t" 0) false) Or(Imm(0) Reg(A))
                     Branch(NE ".l") Label(".l") Return(true false false))"));
   }
   SUBCASE("and drops the load when nothing reads them") {
-    CHECK(run(R"(Call("g" [] []) Mov(Reg(A) Data("t" 0) false)
+    CHECK(run(R"(Call("g" [] [] None) Mov(Reg(A) Data("t" 0) false)
                  Mov(Data("t" 0) Reg(A) false) ArithmeticShiftLeft(Reg(A))
                  Return(true false false))") ==
-          expect(R"(Call("g" [] []) Mov(Reg(A) Data("t" 0) false)
+          expect(R"(Call("g" [] [] None) Mov(Reg(A) Data("t" 0) false)
                     ArithmeticShiftLeft(Reg(A)) Return(true false false))"));
   }
 }

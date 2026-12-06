@@ -31,16 +31,17 @@ unsigned long f3(unsigned char p0) {
     l0 += box4;
     return ((l2) * (g0));
 }
-long f2(int * pp) {
+long f2(const char *ps [[c6502::inline_string]], int * pp) {
     unsigned char l0 = ((((g0) <= (g1))) - (((g0) || (g0))));
     *pp += (int)(g1);
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return ((((g0) % ((100) | 1))) == (((g1) && ((*pp)))));
 }
 signed char f1(int * pp, unsigned long p0, unsigned long p1) {
     signed char l0 = ((((p1) % ((g1) | 1))) - (((g0) > (p0))));
     *pp += (int)(g1);
     int box2 = (int)(l0);
-    l0 ^= f2(&box2);
+    l0 ^= f2("ab cd ef gh", &box2);
     l0 += box2;
     g1 += l0;
     int box4 = (int)(l0);
@@ -50,10 +51,11 @@ signed char f1(int * pp, unsigned long p0, unsigned long p1) {
     l0 += rec(3, (int)(g1));
     return ((((l0) <= ((*pp)))) << ((p0) & 7));
 }
-struct s5 f0(void) {
+struct s5 f0(const char *ps [[c6502::inline_string]]) {
     int l0 = g0;
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     int box2 = (int)(l0);
-    l0 ^= f2(&box2);
+    l0 ^= f2("ab cd ef gh", &box2);
     l0 += box2;
     g0 += l0;
     l0 += rec(3, (int)(g1));
@@ -64,7 +66,7 @@ struct s5 f0(void) {
     return r;
 }
 int main(void) {
-    struct s5 m = f0();
+    struct s5 m = f0("\xC1\xFF");
     long r = ((long)m.a + (long)m.b + (long)m.c);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));

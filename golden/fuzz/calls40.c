@@ -7,8 +7,18 @@ struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 62;
 long g1 = 170;
 unsigned int g2 = 32;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 signed char f5(unsigned long p0, unsigned int p1) {
     unsigned char l0 = ((g1) == (100));
+    l0 += ssum("\x7F\x05x", (unsigned char)(((p1) >= (l0)))) ^ sfwd((unsigned char)(((p0) ^ (l0))), "ab cd ef gh");
     return g2;
 }
 struct s2 f4(unsigned char p0, unsigned char py) {
@@ -30,6 +40,7 @@ bool f2(int * pp) {
     signed char l2 = g0;
     int l3 = l1;
     *pp += (int)(l0);
+    l0 += ssum("\xC1\xFF", (unsigned char)(g1)) ^ sfwd((unsigned char)(((l0) << ((l0) & 7))), "HELLO");
     signed char (*fp)(unsigned long, unsigned int) = f5;
     for (int it = 0; it < 3; it++) l3 += (fp(((signed char)(l1)), g2)) + it;
     return ((_BitInt(16))((((*pp)) >> ((g1) & 7))));
@@ -39,6 +50,7 @@ static struct s3 f1(void) {
     long l1 = ((((l0) * (g2))) < (((g2) | (255))));
     unsigned long l2 = (((-255)) % ((((unsigned int)(g2))) | 1));
     unsigned long l3 = (~((l0) | (l2)));
+    l1 += ssum("", (unsigned char)(((g2) <= (l1)))) ^ sfwd((unsigned char)(l3), "A");
     signed char (*fp)(unsigned long, unsigned int) = f5;
     l1 ^= fp(((g2) & (1000)), 1000);
     g2 += l1;

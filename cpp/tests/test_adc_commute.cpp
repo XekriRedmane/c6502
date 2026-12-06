@@ -111,7 +111,7 @@ TEST_CASE("adc_commute leaves other shapes alone") {
       // A label in the band would need an analysis across blocks.
       sta(zp(0x80)) + "Label(\".L1\") " + lda(data("M")) + adc(zp(0x80)) + sta(data("M")),
       // A call in the band.
-      sta(zp(0x80)) + "Call(\"helper\" [] []) " + lda(data("M")) + adc(zp(0x80)) +
+      sta(zp(0x80)) + "Call(\"helper\" [] [] None) " + lda(data("M")) + adc(zp(0x80)) +
           sta(data("M")),
   };
   for (const auto& text : shapes) {
@@ -156,7 +156,7 @@ TEST_CASE("adc_commute reads X when X holds the byte added") {
     CHECK(run(text) == expect(text));
   }
   SUBCASE("but not across a call") {
-    const string text = register_copy("Call(\"g\" [] []) ");
+    const string text = register_copy("Call(\"g\" [] [] None) ");
     CHECK(run(text) == expect(text));
   }
 }

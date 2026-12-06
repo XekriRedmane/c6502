@@ -33,7 +33,7 @@ TEST_CASE("parse: test_register_keyword.py::TestRegisterKeywordParsing::test_old
       "input-json\n"
       "\"char f(char x [[c6502::reg(\\\"X\\\")]]);\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"unknown attribute `c6502::reg`; c6502's attributes are address, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"unknown attribute `c6502::reg`; c6502's attributes are address, inline_string, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on\"}\n");
 }
 
 TEST_CASE("parse: test_register_keyword.py::TestRegisterKeywordParsing::test_register_local_storage_class (call 1)") {
@@ -123,7 +123,7 @@ TEST_CASE("parse: test_register_keyword.py::TestRegisterKeywordParsing::test_unk
       "input-json\n"
       "\"[[c6502::funky]] char f(void);\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"unknown attribute `c6502::funky`; c6502's attributes are address, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"unknown attribute `c6502::funky`; c6502's attributes are address, inline_string, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on\"}\n");
 }
 
 TEST_CASE("parse: test_register_keyword.py::TestRegisterKeywordParsing::test_zp_abi_still_parses (call 1)") {

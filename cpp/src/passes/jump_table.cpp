@@ -290,9 +290,11 @@ std::optional<CallCase> call_case(const Instructions& instrs, const Place& p) {
   }
   // A call that takes a register argument stays a stub, and so does a
   // jump that passes one, since the register walks at the dispatch
-  // would see neither read once the table names the function.
+  // would see neither read once the table names the function. A call
+  // with an inline string stays one too, since the callee finds the
+  // string through the return address of the `JSR`.
   const auto* call = as<ir::Call>(instrs[p.code]);
-  if (call == nullptr || !call->reg_args.empty()) {
+  if (call == nullptr || !call->reg_args.empty() || call->inline_string) {
     return std::nullopt;
   }
   if (const auto* jump = as<ir::Jump>(instrs[p.code + 1]); jump != nullptr && jump->reg_args.empty()) {

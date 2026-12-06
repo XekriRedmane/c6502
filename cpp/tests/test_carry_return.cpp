@@ -68,15 +68,15 @@ TEST_CASE("carry_return_tails copies the tail through a jump and a fall-through"
 }
 
 TEST_CASE("carry_branch_fold branches on the captured carry") {
-  const std::string capture = R"(Call("g" [] []) )" + lda(0) + "RotateLeft(Reg(A)) ";
+  const std::string capture = R"(Call("g" [] [] None) )" + lda(0) + "RotateLeft(Reg(A)) ";
   const std::string tail = R"(ClearCarry Label("L") Return(false false false))";
   SUBCASE("BNE becomes BCS") {
     CHECK(branch_fold(capture + R"(Branch(NE "L") )" + tail) ==
-          expect(R"(Call("g" [] []) Branch(CS "L") )" + tail));
+          expect(R"(Call("g" [] [] None) Branch(CS "L") )" + tail));
   }
   SUBCASE("BEQ becomes BCC") {
     CHECK(branch_fold(capture + R"(Branch(EQ "L") )" + tail) ==
-          expect(R"(Call("g" [] []) Branch(CC "L") )" + tail));
+          expect(R"(Call("g" [] [] None) Branch(CC "L") )" + tail));
   }
   SUBCASE("kept when the carry is read") {
     // After `ROL A` C is 0, and the ADC on the fall-through reads it.
@@ -88,7 +88,7 @@ TEST_CASE("carry_branch_fold branches on the captured carry") {
     CHECK(branch_fold(text) == expect(text));
   }
   SUBCASE("a capture turned back into C goes") {
-    CHECK(branch_fold(capture + cmp(1) + kRetC) == expect(R"(Call("g" [] []) )" + kRetC));
+    CHECK(branch_fold(capture + cmp(1) + kRetC) == expect(R"(Call("g" [] [] None) )" + kRetC));
   }
 }
 
@@ -98,7 +98,7 @@ TEST_CASE("carry_branch_fold on a capture that is stored and loaded for the test
   const std::string out = R"(Data("out" 0))";
   const SymbolAddrs slots = {{"__local_f__v", 0x80}, {"__local_f__flag", 0x81}};
   auto shape = [&](const std::string& between, const std::string& after_branch) {
-    return R"(Call("g" [] []) Mov(Reg(A) )" + v + " false) " + lda(0) +
+    return R"(Call("g" [] [] None) Mov(Reg(A) )" + v + " false) " + lda(0) +
            "RotateLeft(Reg(A)) Mov(Reg(A) " + flag + " false) Mov(" + v +
            " Reg(A) false) Mov(Reg(A) " + out + " false) " + between + " Mov(" + flag +
            R"( Reg(A) false) Branch(NE "T") )" + after_branch + " " + lda(1) +
@@ -106,7 +106,7 @@ TEST_CASE("carry_branch_fold on a capture that is stored and loaded for the test
   };
   SUBCASE("branches on C after the other work") {
     CHECK(branch_fold(shape("", ""), &slots) ==
-          expect(R"(Call("g" [] []) Mov(Reg(A) )" + v + " false) Mov(" + v +
+          expect(R"(Call("g" [] [] None) Mov(Reg(A) )" + v + " false) Mov(" + v +
                  " Reg(A) false) Mov(Reg(A) " + out + R"( false) Branch(CS "T") )" + lda(1) +
                  R"(Return(true false false) Label("T") )" + lda(2) +
                  "Return(true false false)"));
@@ -124,7 +124,7 @@ TEST_CASE("carry_branch_fold on a capture that is stored and loaded for the test
     CHECK(branch_fold(text, &slots) == expect(text));
   }
   SUBCASE("kept across a call") {
-    const std::string text = shape(R"(Call("h" [] []))", "");
+    const std::string text = shape(R"(Call("h" [] [] None))", "");
     CHECK(branch_fold(text, &slots) == expect(text));
   }
 }

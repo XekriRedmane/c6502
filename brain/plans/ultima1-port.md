@@ -194,6 +194,20 @@ so two branches pay a page-crossing cycle each pass (+0.3% to +0.6%
 cycles in its scripts); keeping a small loop from straddling a page is
 a possible layout improvement.
 
+From call-only jump-table cases: a non-call case ending in `JMP end`
+could end in RTS instead of starting with PLA PLA (~70 bytes over OUT
+and TWN's ~18 cases; needs an IR form later passes read as a jump to
+end). The asm_remat widening made Zork's do_var load in the other
+order (+1 byte, +0.1% instructions) and lost an outline_runs share in
+chapter 18's dot.c (+37 bytes); both open.
+
+The linker scripts' comments cite byte counts of each unit in `over`
+and how far each region falls short, and every compiler change makes
+them stale (out.ld's out_world.o 2,063 is now 1,959). Either drop the
+counts from the comments (sizes.txt and the README carry sizes) or
+refresh them all once the loop ends; units that now fit should move
+back out of `over`.
+
 Cleanups: 25 test files' headers cite `tests/*.py` files that no
 longer exist (the repository's Python was deleted); narrow_widened_arith.cpp's
 `rewrite()` names a Binary's index `trunc_idx`.

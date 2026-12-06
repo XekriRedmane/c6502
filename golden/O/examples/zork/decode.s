@@ -1,16 +1,16 @@
 HARGS	EQU	$00
-SSP	EQU	$05
-FP	EQU	$07
-DPTR	EQU	$09
-__local_pop__0	EQU	$0B
-__local_store_result__0	EQU	$0B
-__local_pop__1	EQU	$0C
-__local_store_result__value_1	EQU	$0C
-__local_store_result__value_0	EQU	$0D
-__local_set_nonstack_var__var	EQU	$0E
-__local_push__value_0	EQU	$0F
-__local_set_nonstack_var__0	EQU	$0F
-__local_set_nonstack_var__1	EQU	$10
+SSP	EQU	$01
+FP	EQU	$03
+DPTR	EQU	$05
+__local_pop__0	EQU	$07
+__local_store_result__0	EQU	$07
+__local_pop__1	EQU	$08
+__local_store_result__value_1	EQU	$08
+__local_store_result__value_0	EQU	$09
+__local_set_nonstack_var__var	EQU	$0A
+__local_push__value_0	EQU	$0B
+__local_set_nonstack_var__0	EQU	$0B
+__local_set_nonstack_var__1	EQU	$0C
 __monitor_zp_1f	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21
@@ -388,7 +388,7 @@ COUT1	EQU	$FDF0
 ; zp PRINTER_CSW size=2 at=$EE def=false init=
 ; zp disk_buffer size=2 at=auto def=false init=
 ; zp disk_sector size=2 at=auto def=false init=
-; runtime hargs_size=5 hargs_need=0
+; runtime hargs_size=1 hargs_need=0
 ; @zp-link-meta-end
 
 push:

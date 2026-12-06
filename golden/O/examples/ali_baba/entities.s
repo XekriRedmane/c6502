@@ -3,8 +3,9 @@ TEXT_STREAM_PTR	EQU	$06
 RWTS_IOB_PTR	EQU	$08
 NULL_PAGE_HIGH	EQU	$0A
 HARGS	EQU	$10
-SSP	EQU	$1B
-FP	EQU	$1D
+SSP	EQU	$11
+FP	EQU	$13
+DPTR	EQU	$15
 MONITOR_YSAV1_1F	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21
@@ -16,7 +17,6 @@ MONITOR_GBAS	EQU	$26
 BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
-DPTR	EQU	$60
 __local_classify_entity_type__0	EQU	$80
 __local_draw_blink_alt__sprite	EQU	$80
 __zpabi_adjust_pc_count__m_0	EQU	$80
@@ -496,7 +496,7 @@ WAIT	EQU	$FCA8
 ; zp MOB_PTR size=2 at=$F4 def=false init=
 ; zp ENTITY_PTR size=2 at=$F8 def=false init=
 ; zp CHAR_PTR size=2 at=$FA def=false init=
-; runtime hargs_size=11 hargs_need=0
+; runtime hargs_size=1 hargs_need=0
 ; @zp-link-meta-end
 
 load_char_name_ptr:

@@ -49,11 +49,17 @@ AsmContext context_of(const ZpGlobals& zp) {
   return ctx;
 }
 
-ZpGlobals plan(const tac_ast::Program& tac, StageTables& tables, bool promote) {
+// Returns `plan_zero_page` of `tac`, with HARGS sized by a trial
+// lowering of `lowered`, the TAC that codegen goes on to lower. Under
+// -O, `lowered` is the optimized TAC, since the TAC optimizer can turn
+// an inline sequence into a helper call, such as a byte product
+// narrowed to `mul8`, which touches more of HARGS.
+ZpGlobals plan(const tac_ast::Program& tac, const tac_ast::Program& lowered, StageTables& tables,
+               bool promote) {
   const HargsNeed need = [&]() -> asdl::Int {
-    const asm_ast::Program lowered =
-        tac_to_asm::translate_program(tac, &tables.symbols, &tables.types, AsmContext{});
-    return hargs_need(lowered, tables.footprints);
+    const asm_ast::Program trial =
+        tac_to_asm::translate_program(lowered, &tables.symbols, &tables.types, AsmContext{});
+    return hargs_need(trial, tables.footprints);
   };
   return plan_zero_page(tac, tables.symbols, &tables.types, promote, need);
 }
@@ -131,7 +137,7 @@ AbiLayouts abi_layouts(const Abi& abi) {
 
 StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_ast::Program& tac,
                             StageTables& tables, bool emit) {
-  const ZpGlobals zp = plan(unoptimized_tac, tables, /*promote=*/true);
+  const ZpGlobals zp = plan(unoptimized_tac, tac, tables, /*promote=*/true);
   const AsmContext ctx = context_of(zp);
   OptimizedFront front = optimized_front(tac, tables.c99, tables.symbols, tables.types, zp,
                                          tables.statics, ctx);
@@ -175,7 +181,7 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
 
 StageResult unoptimized_stage(const tac_ast::Program& tac, StageTables& tables,
                               bool link_metadata, bool emit) {
-  const ZpGlobals zp = plan(tac, tables, /*promote=*/false);
+  const ZpGlobals zp = plan(tac, tac, tables, /*promote=*/false);
   const AsmContext ctx = context_of(zp);
   const OrderedMap<std::string, ZpLayout> fixed = fixed_address_layouts(tac, tables.c99, &tables.types);
   Abi fixed_abi;

@@ -106,6 +106,17 @@ TEST_CASE("runtime_layout: a relocated HARGS is the size the program needs") {
        "unsigned _BitInt(8) f(unsigned _BitInt(8) a, "
        "unsigned _BitInt(8) b) { return a * b; }\n",
        5},
+      // The unoptimized TAC does this `int` product of two bytes with
+      // the inline loop, which touches 1 byte of HARGS, and the TAC
+      // optimizer narrows it to `mul8`, since only its low byte is kept.
+      {"product narrowed to mul8",
+       "unsigned char g(void);\n"
+       "unsigned char table[300];\n"
+       "void f(void) {\n"
+       "  for (unsigned int i = 0; i < sizeof table; i++)\n"
+       "    table[i] = g() * (unsigned char)i;\n"
+       "}\n",
+       5},
       {"32-bit divide", "long f(long a, long b) { return a / b; }\n", 22},
   };
   for (const auto& [label, src, size] : cases) {

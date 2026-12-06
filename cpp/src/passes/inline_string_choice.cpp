@@ -6,7 +6,9 @@
 #include <string>
 #include <vector>
 
+#include "errors.h"
 #include "parser_descent.h"
+#include "passes/constant_expression.h"
 #include "passes/inline_string.h"
 
 namespace c6502::passes {
@@ -83,9 +85,9 @@ long returns_of(const ir::Type_block& block) {
 // Returns whether the body of `fd`, a function the unit defines with an
 // inline-string parameter at `index`, calls one of the helpers:
 // `inline_str_arg` when it reads the string other than to pass it on,
-// and `inline_str_ret` when some return, or the fall off its end, isn't
-// right after a call that passes the string on. `inline_params` gives
-// the inline-string parameter of each function declared in the unit.
+// and `inline_str_ret` when control can reach a return that doesn't
+// pass the string on, or the end of the body. `inline_params` gives the
+// inline-string parameter of each function declared in the unit.
 bool uses_helpers(const ir::Type_function_decl& fd, std::size_t index,
                   const OrderedMap<std::string, std::size_t>& inline_params) {
   if (index >= fd.params.size() || fd.params[index].empty()) {
@@ -129,69 +131,109 @@ bool uses_helpers(const ir::Type_function_decl& fd, std::size_t index,
   if (reads != passed) {
     return true;
   }
-  bool bare_return = false;
-  std::function<bool(const ir::Type_statement&)> ends_passing;
-  std::function<bool(const ir::Type_block&)> blk = [&](const ir::Type_block& b) {
-    const auto& items = std::get<ir::Block>(b).block_item;
-    bool last_passes = false;
-    for (std::size_t k = 0; k < items.size(); ++k) {
-      const auto* s = as<ir::S>(items[k]);
+  // `inline_str_ret` runs at each reachable return that doesn't pass the
+  // string on, and at the fall off the end when that's reachable. A call
+  // that passes the string on never comes back, so the code after it is
+  // reachable only through a label. `completes` returns whether control
+  // can reach the end of a statement, and notes each such return it
+  // reaches. A `break` it meets leaves the innermost loop or switch,
+  // which `breaks` records.
+  bool helper_return = false;
+  bool breaks = false;
+  std::function<bool(const ir::Type_statement&)> completes;
+  const auto block = [&](const ir::Type_block& b) {
+    bool reachable = true;
+    for (const auto& item : std::get<ir::Block>(b).block_item) {
+      const auto* s = as<ir::S>(item);
       if (s == nullptr) {
-        last_passes = false;
         continue;
       }
-      // `return;` right after a call that passes the string on ends that
-      // path as the call does.
-      const auto* r = as<ir::Return>(*s->statement);
-      if (r != nullptr && !r->exp && last_passes) {
-        continue;
+      if (as<ir::LabeledStmt>(*s->statement) != nullptr ||
+          as<ir::CaseStmt>(*s->statement) != nullptr ||
+          as<ir::DefaultStmt>(*s->statement) != nullptr) {
+        reachable = true;
       }
-      last_passes = ends_passing(*s->statement);
+      if (reachable) {
+        reachable = completes(*s->statement);
+      }
     }
-    return last_passes;
+    return reachable;
   };
-  ends_passing = [&](const ir::Type_statement& s) -> bool {
+  // Whether the loop condition `cond` is always true (absent, as in
+  // `for (;;)`, or a nonzero constant).
+  const auto always = [](const ir::Type_exp* cond) {
+    if (cond == nullptr) {
+      return true;
+    }
+    try {
+      return constant_expression::evaluate_integer_constant_expression(*cond).first != 0;
+    } catch (const CompileError&) {
+      return false;
+    }
+  };
+  // The body of a loop or a switch, with the `break`s in it recorded
+  // apart from the enclosing one's.
+  const auto inner = [&](const ir::Type_statement& body, bool& broke) {
+    const bool outer = breaks;
+    breaks = false;
+    const bool done = completes(body);
+    broke = breaks;
+    breaks = outer;
+    return done;
+  };
+  completes = [&](const ir::Type_statement& s) -> bool {
     if (const auto* r = as<ir::Return>(s)) {
-      const bool passing = r->exp && passes_on(*r->exp);
-      bare_return = bare_return || !passing;
-      return passing;
+      helper_return = helper_return || !(r->exp && passes_on(*r->exp));
+      return false;
     }
     if (const auto* e = as<ir::Expression>(s)) {
-      return passes_on(e->exp);
+      return !passes_on(e->exp);
     }
     if (const auto* i = as<ir::IfStmt>(s)) {
-      const bool then_passes = ends_passing(*i->then_clause);
-      const bool else_passes = i->else_clause && ends_passing(**i->else_clause);
-      return then_passes && else_passes;
+      const bool then_done = completes(*i->then_clause);
+      const bool else_done = !i->else_clause || completes(**i->else_clause);
+      return then_done || else_done;
     }
     if (const auto* c = as<ir::Compound>(s)) {
-      return blk(*c->block);
+      return block(*c->block);
     }
-    // A labeled statement ends as its statement does. A loop or a switch
-    // can be left without a return, so it never ends the path, but the
-    // returns inside it count.
     if (const auto* cs = as<ir::CaseStmt>(s)) {
-      return ends_passing(*cs->body);
+      return completes(*cs->body);
     }
     if (const auto* ds = as<ir::DefaultStmt>(s)) {
-      return ends_passing(*ds->body);
+      return completes(*ds->body);
     }
     if (const auto* l = as<ir::LabeledStmt>(s)) {
-      return ends_passing(*l->statement);
+      return completes(*l->statement);
     }
+    if (as<ir::BreakStmt>(s) != nullptr) {
+      breaks = true;
+      return false;
+    }
+    if (as<ir::ContinueStmt>(s) != nullptr || as<ir::Goto>(s) != nullptr) {
+      return false;
+    }
+    bool broke = false;
     if (const auto* w = as<ir::WhileStmt>(s)) {
-      ends_passing(*w->body);
-    } else if (const auto* d = as<ir::DoWhileStmt>(s)) {
-      ends_passing(*d->body);
-    } else if (const auto* f = as<ir::ForStmt>(s)) {
-      ends_passing(*f->body);
-    } else if (const auto* sw = as<ir::SwitchStmt>(s)) {
-      ends_passing(*sw->body);
+      inner(*w->body, broke);
+      return broke || !always(&w->condition);
     }
-    return false;
+    if (const auto* d = as<ir::DoWhileStmt>(s)) {
+      inner(*d->body, broke);
+      return broke || !always(&d->condition);
+    }
+    if (const auto* f = as<ir::ForStmt>(s)) {
+      inner(*f->body, broke);
+      return broke || !always(f->condition ? &*f->condition : nullptr);
+    }
+    if (const auto* sw = as<ir::SwitchStmt>(s)) {
+      const bool body_done = inner(*sw->body, broke);
+      return broke || body_done || !sw->default_label.has_value();
+    }
+    return true;
   };
-  const bool ends = blk(**fd.body);
-  return bare_return || !ends;
+  const bool falls_off = block(**fd.body);
+  return helper_return || falls_off;
 }
 
 }  // namespace

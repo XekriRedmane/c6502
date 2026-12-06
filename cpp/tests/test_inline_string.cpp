@@ -365,4 +365,31 @@ TEST_CASE("inline_string: -O counts the helpers as linked only when a function i
   CHECK(chosen(compiled("unsigned char out[8];\n" + show +
                         "void say(const char *s [[c6502::inline_string]]) { out[2] = s[0]; }\n"
                         "int main(void) {\n" + calls + "    say(\"S\");\n    return out[1];\n}\n")));
+  // A function whose body ends in a loop it never leaves, and whose one
+  // return comes right after the call that passes its string on,
+  // reaches no return that calls `inline_str_ret`.
+  const std::string spin =
+      "unsigned char out[8];\n" + rom + show +
+      "void spin(const char *s [[c6502::inline_string]], unsigned char k) {\n"
+      "    for (;;) {\n"
+      "        if (k > 3) { rom(s); return; }\n"
+      "        k++;\n"
+      "    }\n"
+      "}\n"
+      "int main(void) {\n" + calls + "    spin(\"P\", 0);\n    return out[1];\n}\n";
+  const std::string spun = compiled(spin);
+  CHECK_FALSE(chosen(spun));
+  CHECK_FALSE(suite::contains(spun, "inline_str_ret"));
+  // The same with `while (1)` and a switch that every case returns from.
+  CHECK_FALSE(chosen(compiled(
+      "unsigned char out[8];\n" + rom + show +
+      "void spin(const char *s [[c6502::inline_string]], unsigned char k) {\n"
+      "    while (1) {\n"
+      "        switch (k) {\n"
+      "        case 4: rom(s); return;\n"
+      "        default: k++; continue;\n"
+      "        }\n"
+      "    }\n"
+      "}\n"
+      "int main(void) {\n" + calls + "    spin(\"P\", 0);\n    return out[1];\n}\n")));
 }

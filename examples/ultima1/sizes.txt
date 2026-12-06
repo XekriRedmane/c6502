@@ -62,6 +62,29 @@ engine_modes.c   miu1   DEATH          QUIT
 engine_boot.c    miu1   OVERLAY_ENTRY
 
 program out 0x8956
+out_main.c     out    OUT_ENTRY       CMD_PASS
+-              out    TGT_CELL_PTR                  # nothing in OUT calls it
+out_combat.c   out    DIR_PROMPT      SCORE_CLAMP
+out_places.c   out    CMD_BOARD       GEM_MARK
+out_main.c     out    EXIT_TO
+out_combat.c   out    CMD_CAST        PRAYER
+out_places.c   out    CELL_PROBE      LM_JINGLE
+out_combat.c   out    CMD_FIRE
+out_main.c     out    CMD_QUIT        CMD_READY
+out_places.c   out    CMD_XIT
+out_world.c    out    POS_LOAD        TIME_TBL
+-              out    FIND_WATER                    # only SPAWN_AT_WATER, which nothing calls, calls it
+out_world.c    out    FIND_LAND
+out_main.c     out    EDGE_CROSS      CENSUS
+out_world.c    out    MON_SPAWN       OBJ_PLACE_T
+-              out    SPAWN_AT_WATER  SPAWN_AT_LAND # nothing in OUT calls them
+out_world.c    out    OBJ_SPAWN       CELL_HERE
+out_places.c   out    CMD_INFORM      PLAYER_TILE_SET
+out_main.c     out    CMD_TBL
+out_places.c   out    STR_YOUARE
+out_world.c    out    STR_BLOCKED
+out_places.c   out    STR_SIGNS       LM_QUEST
+out_combat.c   out    WEAP_RANGE
 
 program twn 0x8956
 

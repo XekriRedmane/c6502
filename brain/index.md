@@ -12,6 +12,8 @@
 - [[codebase/git-bash-on-windows]]
 - [[codebase/golden-and-frozen-checks]]
 - [[codebase/grammar-changes]]
+- [[codebase/hwreg-pinning]]
+- [[codebase/hwreg-pinning]]
 - [[codebase/long-runs-and-scratch-scripts]]
 - [[codebase/mermaid-diagrams]]
 - [[codebase/msbuild-stale-builds]]

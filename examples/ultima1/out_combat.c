@@ -40,8 +40,10 @@ struct aim {
     int8_t dy;
 };
 
-/* The reach of each weapon of STR_WEAPONS for Attack. 0 can't attack:
- * rope and spikes, and the magic weapons, which fight through Cast. */
+/* The reach of each weapon of STR_WEAPONS for Attack. A reach of 0
+ * means the weapon can't attack. Those are the rope and spikes, the
+ * amulet, the wand, and the staff, and the last three scale Magic
+ * Missile in Cast instead. */
 static const uint8_t WEAP_RANGE[16] = {
     0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x03,
     0x00, 0x00, 0x00, 0x01, 0x03, 0x01, 0x03, 0x03,
@@ -88,8 +90,8 @@ static bool dir_prompt(struct aim *aim)
 }
 
 /* Returns the record of the monster at (x, y), or NO_REC. A monster
- * found becomes the current fight: player.cur_mon is its index into
- * STR_MONSTERS, and player.tgt_rec its record. */
+ * found becomes the current fight, so player.cur_mon is set to its
+ * index into STR_MONSTERS and player.tgt_rec to its record. */
 static uint8_t mon_find(uint8_t x, uint8_t y)
 {
     for (uint8_t i = player.obj_count; i != 0;) {
@@ -140,8 +142,8 @@ static void print_the_mon(void)
     msg_print("! ");
 }
 
-/* Prints the digit d, starting a new line first when the cursor is
- * past column 20, a space, and text. */
+/* Prints the digit d, skips a column, and prints text. A new line is
+ * started first when the cursor is past column 20. */
 static void coin_digit(uint8_t d, const char *text)
 {
     if (MON_CH >= 21)
@@ -173,10 +175,10 @@ bool tgt_remove(void)
     return true;
 }
 
-/* Deals dmg to the monster of record rec, the current fight. A monster
- * that survives reports the damage. One that dies is removed and pays
- * out experience and coin, which the player is told in copper, silver,
- * and gold. */
+/* Deals dmg to the monster of record rec, the current fight. When the
+ * monster survives, the damage is printed. When it dies, it's removed,
+ * and the player gains experience and coin, with the coin printed as
+ * digits of copper, silver, and gold. */
 static void mon_hit(uint8_t rec, uint8_t dmg)
 {
     dmg_amt = dmg;
@@ -198,8 +200,8 @@ static void mon_hit(uint8_t rec, uint8_t dmg)
     sfx_play(SFX_RUMBLE);
     uint8_t tier = MON_TIER[player.cur_mon];
     uint8_t exp = TIER_HP[tier] >> 1;
-    /* RND_MOD returns with the carry set, which the ADC after it adds,
-     * so a gain of 2 or more is 1 to exp. */
+    /* RND_MOD returns with the carry set, and the ADC after it adds the
+     * carry, so a gain of 2 or more becomes a random 1 to exp. */
     if (exp >= 2)
         exp = rnd_mod(exp) + 1;
     player.exp += exp;
@@ -236,7 +238,6 @@ void cmd_attack(void)
         return;
     }
     hit_flash(rec, 0x5E);
-    /* Hits when rnd() < agility + 128. */
     if (rnd() >= (uint8_t)(player.stats[STAT_AGI] + 0x80)) {
         msg_print("~Missed");
         print_the_mon();
@@ -312,15 +313,15 @@ bool cmd_cast(void)
     }
     hit_flash(rec, 0x5C);
     if (player.ready_spell != 3) {
-        /* Kill's 255 kills anything outdoors. */
+        /* Kill deals 255, which is at least any monster's hits. */
         mon_hit(rec, 0xFF);
         return true;
     }
     /* Magic Missile deals rnd(intelligence) + 1, times 1.5 with the
      * amulet (weapon 8), 2 with the wand (9), and 3 with the staff or
-     * the triangle (10, 11). The products are bytes, so three times
-     * more than 85 wraps around, and the amulet's halves the wrapped
-     * product. That's the original's bug, kept. */
+     * the triangle (10, 11). Each product is a byte, so three times a
+     * base above 85 wraps around, and the amulet halves the wrapped
+     * product. The C keeps this bug of the original. */
     uint8_t base = rnd_mod(player.stats[STAT_INT]) + 1;
     uint8_t dmg = base;
     uint8_t weapon = player.ready_weapon;

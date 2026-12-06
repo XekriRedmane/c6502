@@ -18,8 +18,8 @@
       parameters, locals, and the pointer obj_cell() returns.
       MON_TCLASS, a byte past the end of the overlay's file, is a local
       of mon_roam().
-    - MON_SPAWN counts its tries at a cell outside the viewport in
-      ZP_TILE_TMP ($60), which it never sets, so each count starts
+    - MON_SPAWN counts its tries at finding a cell outside the viewport
+      in ZP_TILE_TMP ($60), which it never sets, so each count starts
       where the last left off, or at the cell byte OBJ_REMOVE last
       stored there. Here the count is the static spawn_tries, which
       obj_remove() doesn't touch.
@@ -64,9 +64,9 @@ static const uint8_t AGGR_TBL[11] = {
     0xE6, 0xE6, 0xE6,
 };
 
-/* What the mover says when it refuses a step, a name table: water,
- * mountains, an aircar in the woods, and, after the name of a raft or
- * a frigate, its refusal to go ashore. */
+/* The messages for a refused step, a name table. They are for water,
+ * mountains, an aircar in the woods, and a raft or a frigate at the
+ * shore, whose message follows the transport's name. */
 static const uint8_t STR_BLOCKED[87] =
     "You can't walk on water\xA1"
     "Mountains are impassable\xA1"
@@ -200,11 +200,11 @@ void cmd_move(int8_t dx, int8_t dy)
 }
 
 /* Spawns at most one monster, out of sight. Spawns when rnd() < 12,
- * and otherwise one time in eight when another roll's low six bits
- * are below the high byte of the experience. The kind is one of the 15
- * outdoor monsters whose tier is below a bar of 2-14, and it goes on
- * its own terrain: water for kinds 0-3, forest for 4-8, and grass for
- * 9-14. Its hits are (exp / 256 + TIER_HP[tier]) / 2, randomized when
+ * or else when that same roll's low six bits are below the high byte
+ * of the experience and its low three bits are 0. The kind is one of
+ * the 15 outdoor monsters whose tier is below a bar of 2-14, and it
+ * goes on its own terrain, which is water for kinds 0-3, forest for
+ * 4-8, and grass for 9-14. Its hits are (exp / 256 + TIER_HP[tier]) / 2, randomized when
  * that's 5 or more. */
 static void mon_spawn(void)
 {
@@ -217,8 +217,8 @@ static void mon_spawn(void)
             return;
         r = 0;
     }
-    /* The original tries as many kinds as the roll that passed, 256
-     * for a roll of 0. */
+    /* The original draws up to as many kinds as the roll that passed,
+     * and 256 for a roll of 0. */
     uint8_t tries = r;
     uint8_t bar = rnd() & 7;
     if (bar == 0)
@@ -311,11 +311,10 @@ static void roam_to(uint8_t rec, uint8_t x, uint8_t y)
 }
 
 /* Steps monster rec one cell toward the player, when its roll against
- * AGGR_TBL lets it act and the terrain lets it. It tries the two axes
+ * AGGR_TBL lets it act and the terrain lets it. It tests the two axes
  * in a random order, so that pursuit wiggles. Sea monsters (cell bytes
- * below $30) keep to water, the others to grass and forest, and the
- * hidden archer ($38) and the evil trent ($40) count as forest
- * monsters. */
+ * below $30) keep to water, the hidden archer ($38) and the evil trent
+ * ($40) to forest, and the others to grass and forest. */
 static void mon_roam(uint8_t rec)
 {
     if (rnd() < AGGR_TBL[player.ready_transport])
@@ -340,7 +339,7 @@ static void mon_roam(uint8_t rec)
         sy = -1;
     else if (ZP_PLR_Y != ty)
         sy = 1;
-    /* With the x axis first, the original tries the x step a second
+    /* With the x axis first, the original tests the x step a second
      * time when the y step fails, with the same result. */
     if ((rnd() & 0x80) == 0 && roam_ok(tx + sx, ty, cls))
         roam_to(rec, tx + sx, ty);
@@ -350,9 +349,10 @@ static void mon_roam(uint8_t rec)
         roam_to(rec, tx + sx, ty);
 }
 
-/* Monster rec strikes the player. It becomes the target of the next
- * Attack. It hits when rnd() < 200 - 8 * armour - stamina / 2, and
- * deals rnd(2 * tier) + 1, down to 0 hits. */
+/* Monster rec strikes the player. It becomes the current fight, the
+ * record that Prayer can remove. It hits when
+ * rnd() < 200 - 8 * armour - stamina / 2, and deals rnd(2 * tier) + 1,
+ * down to 0 hits. */
 static void mon_melee(uint8_t rec)
 {
     putch_nl_cond();

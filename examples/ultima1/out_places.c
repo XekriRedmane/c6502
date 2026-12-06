@@ -24,8 +24,8 @@
 */
 #include "out.h"
 
-/* What Inform says of each of the terrains 0-2, a name table. "the
- * lands of" is followed by the continent's name. */
+/* Inform's report for each of the terrains 0-2, a name table.
+ * cmd_inform() prints the continent's name after "the lands of". */
 static const uint8_t STR_YOUARE[58] =
     "You are at se\xE1"
     "You are in the lands~of\xA0"
@@ -72,8 +72,8 @@ static const uint8_t LM_QUEST[8] = {
 constexpr uint8_t LM_SIGNPOST = 4;
 
 /* Draws the marker of one gem over its hole in the time machine's
- * popup, six strokes four pixels long in color color, on rows 58-63
- * from pixel column left. */
+ * popup in color color, as six strokes on rows 58-63, each from pixel
+ * column left to left + 4. */
 static void gem_mark(uint8_t left, uint8_t color)
 {
     color_set(color);
@@ -162,7 +162,7 @@ void cmd_board(void)
     obj_find_remove();
     player_tile_set();
     draw_map();
-    /* The horse and the cart are animals. */
+    /* Only the horse (1) and the cart (2) are mounted. */
     if (t < 3) {
         cursor_col1();
         msg_print("Mount ");

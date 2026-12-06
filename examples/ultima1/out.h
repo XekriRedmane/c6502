@@ -39,8 +39,8 @@ extern uint8_t MAP_PACKED [[c6502::address(0xA900)]][13 * 256];
 /* The hit points of each object record, in the first 80 bytes. The
  * page is the 14th that OUT moves with the packed map, so the hit
  * points wait at $6D00 while another mode runs, and the save file
- * doesn't hold them. OBJ_HP[0] is also the sign that the world has
- * been set up: it's 0 after a fresh boot, and mon_clear() sets it to
+ * doesn't hold them. OBJ_HP[0] is also the flag that the world has
+ * been set up. It's 0 after a fresh boot, and mon_clear() sets it to
  * $FF. */
 extern uint8_t OBJ_HP [[c6502::address(0xB600)]][256];
 
@@ -73,9 +73,9 @@ uint8_t key_or_idle(void);
  * ocean margin, entering it from the opposite margin. */
 void edge_cross(void);
 /* Expands continent player.cont into MAP_BASE and puts the objects on
- * it: the continent's records, the craft owed from the last town
- * (player.court_cells), and a time machine when player.tm_reveal is
- * set. */
+ * it. They are the continent's records, the craft owed from the last
+ * town (player.court_cells), and a time machine when player.tm_reveal
+ * is set and the world holds fewer than seven. */
 void map_refresh(void);
 /* Recounts player.owned_transport[1-10] and park_cnt from the ridden
  * transport and the parked craft. */
@@ -97,23 +97,25 @@ bool tgt_remove(void);
 void cmd_board(void);
 void cmd_enter(void);
 void cmd_xit(void);
-/* The Inform command. Names the ground under the player, or the place
- * there, sets player.place to the place's index or $FF, and returns
- * the cell code it named. */
+/* Runs the Inform command, which names the ground under the player or
+ * the place there, and returns the cell code it named. For a place,
+ * player.place is set to the place's index, or to $FF when no place is
+ * listed at the player's cell. */
 uint8_t cmd_inform(void);
 /* Prints the name of the ridden transport. */
 void transport_name(void);
 /* Sets player_tile to the ridden transport's cell byte. A transport of
- * 7 or more rides as the time machine, 10, and one of 11 or more as
- * none. */
+ * 11 or more is first reset to 0, on foot, and one of 7-10 is set to
+ * 10, the time machine. */
 void player_tile_set(void);
 
 /* ---- out_world.c ------------------------------------------------------ */
 
-/* The four movement commands. Tries to step the player by (dx, dy). */
+/* Runs the four movement commands. Steps the player by (dx, dy) when
+ * the terrain and the transport allow the step. */
 void cmd_move(int8_t dx, int8_t dy);
-/* Returns a random cell of open land, or the last cell tried after 256
- * draws find none. */
+/* Returns a random cell of land that holds neither mountains nor an
+ * object, or the last cell drawn when 256 draws find none. */
 struct cell find_land(void);
 /* Removes every monster record, sets player.cur_mon to 0, and marks
  * the world set up in OBJ_HP[0]. */

@@ -26,11 +26,12 @@
     - RESURRECT increments and tests only the low bytes of the hits and
       the food, and here the whole numbers. Both are 0 when RESURRECT
       runs, since death() zeroes them, so the counts come out the same.
-    - CMD_QUIT calls DISK_PROMPT_P after every save, which returns at
-      once when the save succeeded. Here disk_prompt() is called only
-      after a failed save (engine.h).
+    - CMD_QUIT calls DISK_PROMPT_P after every save, and DISK_PROMPT_P
+      returns at once when the save succeeded. Here disk_prompt() is
+      called only after a failed save (engine.h).
     - PARK_CNT is a byte past the end of the overlay's file, and here
       it's park_cnt.
+    - TGT_CELL_PTR isn't translated, because nothing in OUT calls it.
 */
 #include "out.h"
 
@@ -241,10 +242,12 @@ void exit_to(uint8_t loc)
     game_load(loc);
 }
 
-/* The continents form a 2 x 2 torus. The neighbors east and west
- * differ in bit 0 of player.cont, and those north and south in bit 1.
- * Leaving south enters the next continent at row -5, and leaving north
- * enters at row 67, as the original does. */
+/* Crossing east or west adds 1 to player.cont or subtracts 1, and
+ * crossing south or north subtracts 2 or adds 2, and map_refresh()
+ * keeps the result modulo 4. East of continent 1 is therefore
+ * continent 2. Leaving east enters the next continent at column -10
+ * and leaving west at column 72, but leaving south enters at row -5
+ * and leaving north at row 67, as in the original. */
 void edge_cross(void)
 {
     int8_t x = (int8_t)ZP_PLR_X;

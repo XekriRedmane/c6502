@@ -302,7 +302,7 @@ title:
 
 `msg_at` takes `col` in A and `row` in X, as it would if `text` weren't
 a parameter at all. The last call stays a `JSR` with an `RTS` after
-it, because `msg_print` finds its text through the return address that
+it, because `msg_print` reads its text through the return address that
 the `JSR` pushes.
 
 The functions compile to this.
@@ -335,13 +335,14 @@ address on the hardware stack, in A (low byte) and X, the way a pointer
 parameter would arrive. `inline_str_ret` scans the text for its NUL and
 replaces the return address on the stack with the NUL's address, so
 that the `RTS` lands on the byte after it. Neither pulls the return
-address off the stack. Each reads and writes it in place, two bytes
-above its own return address, so an interrupt that pushes onto the
-stack between them finds nothing of the function's below the stack
-pointer that it could overwrite. `msg_at` reads `text` only to pass it
-on, so it needs neither helper, and `JMP msg_print` leaves the
-original return address for `msg_print` to read, which is what
-Ultima I's `MSG_AT` does by falling into `MSG_PRINT`.
+address off the stack. `inline_str_arg` reads it and `inline_str_ret`
+rewrites it where the `JSR` put it, just above the helper's own return
+address. No byte of the function's then lies below the stack pointer,
+where the pushes of an interrupt between the two calls could overwrite
+it. `msg_at` reads `text` only to pass it on, so it calls neither
+helper, and `JMP msg_print` leaves the original return address for
+`msg_print` to read, which is what Ultima I's `MSG_AT` does by falling
+into `MSG_PRINT`.
 [calling_conventions.md](calling_conventions.md), "Strings after the
 JSR", traces a call byte by byte.
 
@@ -360,7 +361,7 @@ JSR", traces a call byte by byte.
   parameter, since C doesn't convert a `char` literal to
   `const unsigned char *` implicitly. The literal can't hold a NUL
   before its end, because the function returns to the byte after the
-  first NUL it finds, and the rest of the literal would run as code.
+  first NUL, and the rest of the literal would run as code.
   Nothing else is allowed, including a pointer variable, an array, a
   compound literal, and a `static const` array. C leaves the identity
   and lifetime of a string literal to the implementation and forbids
@@ -373,16 +374,21 @@ JSR", traces a call byte by byte.
 - **The one exception to the literal** is the calling function's own
   inline-string parameter, passed on as its last action, as `msg_at`
   passes `text`. The call has to be `return g(..., text, ...);`, a call
-  statement followed by `return;`, or a call statement that ends the
-  function or a branch of an `if` or a block that does. The function
-  can't assign to the parameter, increment it, or take its address
-  anywhere, since the function it passes the string to reads the bytes
-  after the original `JSR`, whatever the parameter holds. With `-O`,
-  the call becomes a `JMP`. It has to, because a `JSR` would push a
-  return address that the callee would take for the string's. When it
-  can't, the compile stops with an error (see below). The parameter may
-  also go to an ordinary pointer parameter of any function, at any
-  point, like any pointer.
+  statement followed by `return;` in the same block, or a call
+  statement that ends the function or a branch of an `if` or a block
+  that does. A call statement right under a `case` or `default` label
+  doesn't count, even with `return;` after it, so a case writes
+  `case 1: { g(text); return; }` with the braces. A function that
+  passes its string on can't assign to the parameter, increment it, or
+  take its address anywhere in its body, since the function it passes
+  the string to reads the bytes after the original `JSR`, whatever the
+  parameter holds. A function that only reads its string may advance
+  the parameter, as `msg_print` does. With `-O`, the call becomes a
+  `JMP`. It has to, because a `JSR` would push a return address that
+  the callee would read in place of the original one. When the call
+  can't become a `JMP`, the compile stops with an error (see below).
+  The parameter may also go to an ordinary pointer parameter of any
+  function, at any point, like any pointer.
 - **The function** isn't `main`, which the startup code calls with no
   string after the `JSR`. Its address can't be taken, so it can't be
   called through a pointer, which would pass a pointer. Every
@@ -399,8 +405,9 @@ JSR", traces a call byte by byte.
 The inline-string parameter takes no register and no zero-page byte.
 The other parameters arrive as they would if it weren't in the list.
 Without `register`, `in_*`, or `zeropage(addr)` on any of them, the
-leading ones go in A and then X, and the first one-byte parameter
-after those in Y, so `msg_at(col, row, text)` takes `col` in A and
+leading ones go in A and then X, and the first one-byte integer
+parameter after those in Y (in a `static` function, only when that
+saves bytes), so `msg_at(col, row, text)` takes `col` in A and
 `row` in X, and `f(text, n)` takes `n` in A. With those attributes,
 each parameter arrives where its declaration says. The caller sets up
 the other arguments and then writes `JSR f` and the string, so the
@@ -425,9 +432,12 @@ function has no `JSR` with a string after it to pass on.
 #### Routines at a fixed address
 
 A ROM routine that takes its text after the `JSR` is declared with the
-attribute, `zp_abi`, and `address`. Its other parameters have to name
-their registers or zero-page bytes, as for any such routine. The calls
-place the string after the `JSR` in both pipelines.
+attribute, `zp_abi`, and `address`. Its other parameters arrive as
+they would at any such routine. With no `register`, `in_*`, or
+`zeropage(addr)` on any of them, the leading ones take A and then X,
+none takes Y, and a parameter left over is an error. With those
+attributes, each one has to name its register or zero-page byte. The
+calls place the string after the `JSR` in both pipelines.
 
 ```c
 [[c6502::zp_abi, c6502::address(0xD200)]]
@@ -449,16 +459,18 @@ uint8_t rom_sum(const char *s [[c6502::inline_string]],
 - **`[[noreturn]]`.** A call of a noreturn function with an inline
   string stays a `JSR` with its string, where a call of any other
   noreturn function can become a `JMP`.
-- **Tail calls.** A call right before a return, in a function with an
-  inline string, calls `inline_str_ret` before the call's arguments
-  are set up, so that `-O` can make the call a `JMP`. A call of a
-  function with an inline string, with its literal, can't become a
-  `JMP`, and is a `JSR` and an `RTS`. A call that passes the string on
-  is the one that has to become a `JMP`.
-- **`save_hardware_stack`.** A function with an inline string can't be
-  recursive, so no call in it can be marked. A recursive function may
-  call one, and its pushes around a marked call of itself are pulled
-  before any other call.
+- **Tail calls.** In a function with an inline string, a call right
+  before a bare `return` or a return of the call's result is preceded
+  by the call of `inline_str_ret`, ahead of the call's arguments, so
+  that `-O` can make the call a `JMP`. A call of a function with an
+  inline string, with its literal, can't become a `JMP`, and is a
+  `JSR` and an `RTS`. A call that passes the string on has no
+  `inline_str_ret` before it, since its callee returns past the
+  string, and it's the one call that has to become a `JMP`.
+- **`save_hardware_stack`.** Under `-O`, a function with an inline
+  string can't be recursive, so no call in it can be marked. A
+  recursive function may call one, and its pushes around a marked call
+  of itself are pulled before any other call.
 - **Interrupts.** The return address stays on the hardware stack from
   the call to the return, and the helpers find it relative to the
   stack pointer. An interrupt handler that leaves the stack as it
@@ -471,11 +483,15 @@ uint8_t rom_sum(const char *s [[c6502::inline_string]],
 #### Cost
 
 Each call saves the bytes that would load the literal's address, 4 for
-a pointer that arrives in A and X and 8 for one in zero-page bytes.
-The literal's bytes are the same in both conventions, unless one
-literal is passed at several calls. The function spends 3 bytes on
+a pointer that arrives in A and X and 8 for one in zero-page bytes. A
+call that would otherwise end its function as a `JMP` saves 1 byte
+less, since it becomes a `JSR` and an `RTS`. The literal's bytes are
+the same in both conventions, unless the same text is passed at
+several calls, which a pointer convention can pass as one array. The
+function spends 3 bytes on
 the `JSR inline_str_arg` when it reads the string, and 3 on a
-`JSR inline_str_ret` before each return. The two helpers take 16 and
+`JSR inline_str_ret` before each return that doesn't pass the string
+on. The two helpers take 16 and
 39 bytes, once in the program.
 
 The time goes the other way. `inline_str_arg` takes 37 cycles with its
@@ -494,8 +510,8 @@ that is a few percent.
   bytes, since every call pays roughly 100 cycles and 12 for each byte.
 - When the same literal is passed at many calls. Each call holds its
   own copy, where a pointer convention holds one.
-- When the function needs the end of the string, or wants to change
-  the parameter and pass it on, which the rules above forbid.
+- When the function changes the parameter and also passes it on,
+  which the rules above forbid.
 
 For a `static` function whose every call passes a literal, `-O` makes
 the choice without the attribute when the calls save more than the

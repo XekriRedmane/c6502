@@ -752,17 +752,19 @@ $0906               the code after the call
    copies R into `DPTR` and steps Y from 1, the string's first byte,
    until `LDA (DPTR),Y` reads 0, at Y = 3. It writes R + Y, `$0905`,
    the NUL's address, over R at `$0103,X` and `$0104,X`, and returns.
-   At each 256 bytes of string it adds 1 to `DPTR`'s high byte, so
-   that a string of any length works.
+   Each time Y wraps from `$FF` to 0, the helper adds 1 to `DPTR`'s
+   high byte and goes on scanning, so a string of 255 or more bytes
+   before its NUL works too.
 4. `msg_print`'s `RTS` pulls `$0905`, adds 1, and goes on at `$0906`,
    the first byte after the string.
 
 No byte of the string's address is written by the caller, and none is
 set aside for it. ABI selection gives each of the parameter's two
-bytes the register `S` in the function's layout, which every pass and
-the link metadata (`param_regs=...,S,S`) see as a byte that arrives in
-no slot. Only the call's `JSR` and the bytes after it carry the
-argument.
+bytes the register name `S` in the function's layout, which every pass
+and the link metadata (`param_regs=...,S,S`) treat as a byte that
+arrives in no slot. This `S` names no 6502 register, and in particular
+isn't the stack pointer S of the steps above. Only the call's `JSR` and
+the bytes after it carry the argument.
 
 A function that passes its own string on, as `msg_at(col, row, text)`
 ends with `msg_print(text)`, writes neither helper call around that

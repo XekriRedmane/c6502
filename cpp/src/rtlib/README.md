@@ -40,13 +40,14 @@ bytes, and cycles.
 `inline_str_arg` and `inline_str_ret` serve a function with an
 `[[c6502::inline_string]]` parameter, whose string follows the caller's
 `JSR` ([docs/calling_conventions.md](../../../docs/calling_conventions.md),
-"Strings after the JSR"). The function calls `inline_str_arg` as it
-starts, which returns one more than its return address in A and X, the
-string's address, and `inline_str_ret` before each return, which
-replaces the return address with the address of the string's NUL.
-Both reach that return address with `TSX` and `$0103,X`, just above
-their own, which the asm atom `StackPointerToX` gives them and which
-the IR checks reject in compiled code. They touch no `HARGS` byte, and
+"Strings after the JSR"). When the function reads the string, it
+calls `inline_str_arg` as it starts, which returns the string's
+address, one more than the function's return address, in A and X. The
+function calls `inline_str_ret` before each return, which replaces
+the function's return address with the address of the string's NUL.
+Both helpers reach that return address with `TSX` and `$0103,X`, just
+above their own, and the IR checks reject `StackPointerToX`, the asm
+instruction for `TSX`, in compiled code. They touch no `HARGS` byte, and
 `inline_str_ret` uses `DPTR` to scan the string.
 `reads_return_address` names them, so that `tail_call` and
 `outline_runs` never move a call of one into another function or turn

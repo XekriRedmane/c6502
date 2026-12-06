@@ -220,8 +220,8 @@ Runtime build_runtime(const passes::RuntimeLayout& layout) {
   rt.ssp = static_cast<std::uint16_t>(layout.ssp);
   rt.hargs = static_cast<std::uint16_t>(layout.hargs);
   // The helpers of the inline-string convention go after the traps, so
-  // that the addresses the other helpers, `icall`, and the hooks had
-  // before they existed, which recorded links were made with, stay put.
+  // that the other helpers, `icall`, and the hooks keep the addresses
+  // that recorded links were made with.
   asm_ast::Program helpers;
   asm_ast::Program after_traps;
   for (const asm_ast::Function& fn : rtlib::all_helper_functions()) {

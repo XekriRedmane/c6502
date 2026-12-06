@@ -171,12 +171,14 @@ table: the jump-vector tables of STUPH and the file library, which
 exist so that separately assembled programs can call them, routines
 that nothing calls, and padding. They come to 413 bytes of code and
 569 of data, and `sizes.txt` gives the reason for each. The runtime
-library's helpers that a link adds, such as `mul16` and
-`bin16_to_bcd`, are outside the units and so outside the table.
+library's helpers that a link adds, such as `mul16`, `bin16_to_bcd`,
+and the 55 bytes of `inline_str_arg` and `inline_str_ret` that read
+the text after a `JSR`, are outside the units and so outside the
+table.
 
 The C's tables are the original's, so the data columns differ mostly
-by the text after each `JSR`, which the C counts as code, and the code
-is where the C is larger. The largest differences are in
+by the text after each `JSR`, which counts as code in the C's objects.
+The rest of the difference is in the code. The largest differences are in
 OUT and U1.INTRO. The original saves code with techniques the C doesn't copy: operands
 patched in place, routines with two entry points, dispatch through
 tables of addresses, and arguments other than text placed in the bytes

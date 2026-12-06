@@ -603,7 +603,7 @@ that module's header, such as `asm_liveness.a_dead_at` for
   every flag are dead on both sides, and drops `LDA #0; ROL A; CMP
   #1` (one carry function returning another's result).
 - `identifier_resolution.h` — pass 2 (see below).
-- `inline_string.h` — what every stage asks about an
+- `inline_string.h` — the queries every stage makes about an
   `[[c6502::inline_string]]` parameter: its markers in
   `function_decl.param_registers` ("inline" for the attribute,
   "inline-chosen" for `-O`'s choice), the register `S` that
@@ -612,9 +612,9 @@ that module's header, such as `asm_liveness.a_dead_at` for
   string literal (`str@N` after the type checker's conversions).
   `c99_to_tac` passes such a literal as its array, `Var(str@N)`, and
   `tac_to_asm` puts its bytes on the asm `Call` (`inline_string`), and
-  calls `inline_str_arg` at the function's start and `inline_str_ret`
-  before each return (docs/calling_conventions.md, "Strings after the
-  JSR").
+  calls `inline_str_arg` at the function's start when the body reads
+  the string and `inline_str_ret` before each return
+  (docs/calling_conventions.md, "Strings after the JSR").
 - `inline_string_choice.h` — `choose_inline_strings`. Under `-O`, on
   the type-checked program, marks the parameter of a `static`
   function whose every call passes a string literal and whose calls

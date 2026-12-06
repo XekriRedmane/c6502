@@ -159,7 +159,8 @@ declared `register`, since the draw from `rng` that decides
 `register` for it would shift every later draw from `rng`, and the
 seed's other choices would then depend on whether it has `py`.
 
-About 30% of the functions that -O gives zp_abi take a parameter
+About 30% of the functions that -O gives zp_abi, and that aren't
+called through a pointer, take a parameter
 `const char *ps [[c6502::inline_string]]`, first or last, whose
 string literal argument each call writes after its `JSR`
 ([attributes.md](../docs/attributes.md#inline_string)). Most of them

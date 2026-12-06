@@ -10,7 +10,7 @@
 // selection gives the two bytes of such a parameter the register
 // `kInlineStringRegister` in the zp_abi layout, so that every pass that
 // steps through a layout by the parameters' sizes stays in step, while
-// no byte of it is written by a caller or given a slot address.
+// no caller writes a byte of it.
 #pragma once
 
 #include <cstddef>
@@ -35,8 +35,8 @@ inline constexpr std::string_view kInlineStringRegister = "S";
 // Returns whether a `param_registers` marker is either inline-string one.
 bool is_marker(std::string_view marker);
 
-// Returns whether a marker asks for a register or a zero-page address,
-// which is any marker but "" and the inline-string one.
+// Returns whether a marker names a register or a zero-page address,
+// which is any marker but "" and the two inline-string ones.
 bool names_arrival(std::string_view marker);
 
 // Returns whether a layout's register entry is the inline-string one.

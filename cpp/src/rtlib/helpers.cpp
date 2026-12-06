@@ -500,13 +500,13 @@ ir::Type_operand stack_byte(int k) {
 }
 ir::Type_operand dptr(int k) { return ir::Data{.name = "DPTR", .offset = k}; }
 
-// The address of the string after the JSR that called the function
-// that calls this helper, in A (low) and X (high). That function's
-// return address R, the address of the JSR's last byte, sits at $0103,X
-// and $0104,X after the TSX, above this helper's own, and the string
-// starts at R + 1. The PHA comes after the TSX, so X still indexes R.
-// Y is left alone, so a parameter that arrives in Y survives. 16 bytes,
-// and 37 cycles with the JSR.
+// Returns the address of the string after the JSR that called the
+// function that calls this helper, in A (low) and X (high). That
+// function's return address R, the address of the JSR's last byte, sits
+// at $0103,X and $0104,X after the TSX, above this helper's own, and the
+// string starts at R + 1. The PHA comes after the TSX, so X still
+// indexes R. Y is left alone, so a parameter that arrives in Y survives.
+// It takes 16 bytes, and 37 cycles with the JSR.
 //
 //     TSX
 //     CLC
@@ -529,12 +529,12 @@ ir::Function inline_str_arg() {
 // Makes the function that calls this helper return past the string
 // after its JSR. The return address R at $0103,X and $0104,X after the
 // TSX is copied into DPTR, Y walks from 1 (the string's first byte) to
-// the NUL, stepping DPTR's high byte at each 256 bytes, and R is
+// the NUL, stepping DPTR's high byte each time Y wraps to 0, and R is
 // replaced by the NUL's address, DPTR + Y, so the function's RTS goes
 // to the byte after the NUL. It clobbers A, X, Y, the flags, and DPTR,
-// which compiled code keeps nothing in across a call. 39 bytes, and 60
-// cycles with the JSR plus 12 for each byte before the NUL (a few more
-// where `(DPTR),Y` crosses a page).
+// which compiled code keeps nothing in across a call. It takes 39
+// bytes, and 60 cycles with the JSR plus 12 for each byte before the
+// NUL (a few more where `(DPTR),Y` crosses a page).
 //
 //     TSX
 //     LDA $0103,X

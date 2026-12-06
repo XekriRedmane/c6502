@@ -198,7 +198,6 @@ class Simulator {
   const SymInfo& sym_info(const std::string& name) const;
   const passes::Symbol& symbol(const std::string& name) const;
   bool is_aggregate_var(const tac_ast::Type_val& v) const;
-  // Whether `v` is a variable whose type is an array.
   bool is_array_var(const tac_ast::Type_val& v) const;
   bool is_local_aggregate(const std::string& name) const;
   bool is_local_access(const std::string& name, const tac_ast::Type_val& index) const;

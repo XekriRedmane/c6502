@@ -298,14 +298,16 @@ C++ names.
   here reads it there, or copies it into a local at entry when
   something it calls might store an argument at those bytes
   (`pinned_param_copies` in cpp/src/passes/slot_sharing.h).
-  A parameter with `[[c6502::inline_string]]` has neither a slot nor
-  a register, and its two bytes have the register `S` in the layout.
-  The caller writes the string literal's bytes after its `JSR`, on the
-  asm `Call` (`inline_string`), which asm_to_asm2 turns into an asm2
-  `InlineBytes` after the `Call`. The callee calls `inline_str_arg`
-  at entry (`inline_string_param_local` in cpp/src/tac_to_asm.cpp) and
+  No caller writes a byte of a parameter with
+  `[[c6502::inline_string]]` to a slot or a register, and its two
+  bytes have the register `S` in the layout
+  (cpp/src/passes/inline_string.h). The caller writes the string
+  literal's bytes after its `JSR`, on the asm `Call` (`inline_string`),
+  which asm_to_asm2 turns into an asm2 `InlineBytes` after the `Call`.
+  The callee calls `inline_str_arg` at entry when it reads the string
+  (`inline_string_param_local` in cpp/src/tac_to_asm.cpp), and
   `inline_str_ret` before each return, or before a call right ahead of
-  a return (cpp/src/passes/inline_string.h).
+  a return (`translate_function_call` in cpp/src/tac_to_asm_calls.cpp).
   See cpp/src/passes/abi_selection.cpp (positional assignment,
   type-driven return) +
   cpp/src/passes/optimization_asm/{hwreg_eligibility,regalloc}.cpp

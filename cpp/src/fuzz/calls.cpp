@@ -292,8 +292,10 @@ GeneratedProgram make_program(Int seed) {
   auto reg_ok = [&](int i) { return soft.count(i) == 0; };
 
   // The inline-string parameters come from a stream of their own too. A
-  // function -O gives zp_abi may take one, first or last, which needs
-  // zp_abi, and `ssum` and `sfwd` may be called from any function.
+  // function that -O gives zp_abi and that isn't called through a
+  // pointer may take one, first or last, since the attribute is an error
+  // on any other function. `ssum` and `sfwd` may be called from any
+  // function.
   py_random::Random irng(seed * 67867967 + 13);
   Generator igen(irng, types);
   const bool use_string_fns = irng.random() < 0.3;

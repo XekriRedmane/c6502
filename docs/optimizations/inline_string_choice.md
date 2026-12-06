@@ -80,7 +80,8 @@ A function is chosen when all of these hold.
 
 - It's `static` and defined in the unit, so every call of it is in the
   unit. A function with external linkage gets the convention only from
-  the attribute, since a unit that calls it sees only its declaration.
+  the attribute, since a unit that calls it holds only its
+  declaration.
 - It isn't `main`, and none of its parameters has the attribute
   already.
 - It has a parameter of a pointer to `const char`, `const signed char`,
@@ -96,14 +97,17 @@ Each call saves 4 bytes, the two loads of the literal's address into A
 and X. The function spends 3 bytes on the call of `inline_str_arg` and
 3 on a call of `inline_str_ret` before each return, counting the fall
 off its end. A function is chosen when its calls save more than it
-spends. When no function of the unit has the attribute, the unit
-doesn't know whether another unit links the helpers in, so the chosen
-functions together have to save more than the helpers' 55 bytes too,
-or none is chosen.
+spends. When no function declared in the unit has the attribute,
+whether the unit defines it or only declares it, the helpers may be
+in the program for the chosen functions alone, so the chosen functions
+together have to save more than the helpers' 55 bytes too, or none is
+chosen.
 
-The estimate is conservative. A call whose argument would be in
-zero-page bytes saves 8, and a function that never reads the string
-doesn't call `inline_str_arg`.
+The estimate is too low in two places. A call whose argument would be
+in zero-page bytes saves 8, and a function that never reads the
+string doesn't call `inline_str_arg`. The estimate is 1 byte too high
+at a call that would otherwise end its function as a `JMP`, since that
+call becomes a `JSR` and an `RTS`.
 
 Each call takes about 100 more cycles than it did, and 12 more for each
 byte of its string, since `inline_str_ret` reads the string again to
@@ -113,13 +117,13 @@ find its end ([attributes.md](../attributes.md#inline_string),
 ## What it can't choose
 
 A chosen function that `-O` can't give `zp_abi`, because it's
-recursive or calls through a pointer, keeps the soft stack, and its
-calls pass the literal's address in its frame as for any pointer. The
-attribute makes that case an error, since it states the convention.
-The choice marks the parameter with its own marker
-(`inline_string::kInferredMarker`) so that ABI selection can tell the
-two apart.
+recursive, calls through a pointer, or calls a soft-stack function
+without a private pool, keeps the soft stack, and its calls pass the
+literal's address in its frame as for any pointer. The attribute makes
+that case an error, since it states the convention. The choice marks
+the parameter with its own marker (`inline_string::kInferredMarker`)
+so that ABI selection treats the two cases differently.
 
 The TAC optimizer's inliner leaves a chosen function alone, as it does
 one with the attribute, since its calls pass the literal's array where
-the body expects a pointer.
+the body reads a pointer.

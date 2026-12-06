@@ -315,11 +315,10 @@ class Resolver {
     return seed;
   }
 
-  // The constraints of C23 §6.7.5p3 on an inline definition of a
-  // function with external linkage, which the parser has renamed
-  // (parser::kInlinePrefix): its body defines no modifiable object with
-  // static storage, and refers to no identifier with internal linkage.
-  // The `typeof` operands in its declarator are gone by now, since the
+  // Rejects a reference to `name` from the body of an inline definition
+  // when `name` has internal linkage (C23 §6.7.5p3). The parser has given
+  // the definition its own name (parser::kInlinePrefix). The `typeof`
+  // operands in the definition's declarator are gone by now, since the
   // parser replaced each with its type, so a reference there isn't
   // caught.
   void check_inline_reference(const std::string& name, const Entry& entry) const {
@@ -331,6 +330,9 @@ class Resolver {
     }
   }
 
+  // Rejects an object or compound literal of type `t` with static storage
+  // in the body of an inline definition unless it's const (C23
+  // §6.7.5p3). An array is const when its element type is.
   void check_inline_static_object(const std::string& what, const ir::Type_data_type& t) const {
     const ir::Type_data_type* element = &t;
     while (const auto* a = std::get_if<ir::Array>(element)) {

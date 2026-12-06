@@ -156,11 +156,11 @@ TEST_CASE("typed_enum: asm sim") {
 }
 
 // An enumeration constant is an integer constant expression whatever
-// its enum's underlying type (C23 §6.6p8, §6.7.3.3p13), so it can be
-// any of the constants an array size, a `_BitInt` width, an
-// enumerator's value, a case label, or a static assertion takes. An array size written as one bare constant of type `unsigned
-// char`, `long long`, or `unsigned long long` was rejected with "array
-// size must be an integer constant".
+// its enum's underlying type (C23 §6.6p8, §6.7.3.3p13), so it can be an
+// array size, a `_BitInt` width, an enumerator's value, a case label, or
+// the condition of a static assertion. An array size written as one bare
+// constant of type `unsigned char`, `long long`, or `unsigned long long`
+// was rejected with "array size must be an integer constant".
 TEST_CASE("typed_enum: constants of every underlying type are integer constant expressions") {
   const std::string program = R"c(
 #include <stdint.h>

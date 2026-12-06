@@ -1,8 +1,8 @@
 // Struct copies of every size, with the loop of `emit_copy_bytes`
 // (cpp/src/c99_to_tac_lvalues.cpp) and without it. A copy of more than
 // 255 bytes through a pointer stopped the compile under -O with "offset
-// 256 out of range for 6502", and without -O asked for a frame as big as
-// the struct, for a temporary.
+// 256 out of range for 6502", and without -O put a temporary as big as
+// the struct in the frame.
 #include <string>
 #include <vector>
 

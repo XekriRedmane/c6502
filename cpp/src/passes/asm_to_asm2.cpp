@@ -236,8 +236,9 @@ void check_frame_offset(asdl::Int offset) {
 }
 
 // Checks that a write of a call's arguments onto the soft stack is in
-// reach of the `LDY #offset` before its `(SSP),Y`. The arguments of one
-// call, a struct passed by value among them, take at most 255 bytes.
+// reach of the `LDY #offset` before its `(SSP),Y`, which limits the
+// arguments of one call, a struct passed by value among them, to 255
+// bytes.
 void check_stack_offset(asdl::Int offset) {
   if (offset > 0xFF) {
     const std::string n = pyrepr::integer(offset);

@@ -1032,7 +1032,7 @@ The function specifier `inline` (C23 §6.7.5) is in the grammar's
 It's an error on a parameter, a typedef, and an object. Each function
 declaration and definition records what it said in
 `ParseContext::function_specs`, and the action of `start` applies the
-rules of §6.7.5p7, which hold over the whole unit, in
+rules of §6.7.5p7, which depend on every declaration in the unit, in
 `Descent::apply_inline_rules` (cpp/src/parser_descent.cpp). A function
 with external linkage that is declared `inline` must be defined in
 the unit, and `main` can't be `inline`. When every file-scope

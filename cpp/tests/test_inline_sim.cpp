@@ -112,8 +112,9 @@ TEST_CASE("inline: the constraints of C23 6.7.5 are errors") {
     const Error e = compile_error(Stage::kTac, c.source);
     CHECK(e.message == c.message);
   }
-  // None of the three applies to a function with internal linkage, or
-  // to one whose definition is external.
+  // The constraints of §6.7.5p3 don't apply to a function with internal
+  // linkage, or to one whose definition is external, and `inline` may
+  // appear more than once.
   for (const std::string& source :
        {std::string("static int s; static inline int f(void) { return s; }"),
         std::string("static int s; inline int f(void) { return s; } extern int f(void);"),

@@ -80,7 +80,7 @@ c99_ast::Program Descent::parse_start() {
 }
 
 // Applies the rules of C23 §6.7.5p7 for a function with external
-// linkage, which hold over the whole unit, to `p`. A function declared
+// linkage, which depend on every declaration in the unit, to `p`. A function declared
 // `inline` anywhere has to be defined in the unit. When every file-scope
 // declaration of it has `inline` and none has `extern`, its definition
 // is an inline definition, which provides no external definition: it

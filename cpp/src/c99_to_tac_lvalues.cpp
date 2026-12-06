@@ -66,11 +66,13 @@ constexpr asdl::Int kClearLoopBytes = 9;
 // Under -O the loop is smaller from 4 bytes up, except where the copy
 // fills a local of which only a few bytes are read again, since
 // asm_dead_store then drops the rest of the unrolled stores. That's one
-// reason a copy to or from a local isn't a loop. The loop is
-// slower: `DEY; LDA a,Y; STA b,Y; TYA; BNE` is 16 cycles a byte, and
+// reason a copy to or from a local isn't a loop. The loop is slower,
+// since `DEY; LDA a,Y; STA b,Y; TYA; BNE` is 16 cycles a byte and
 // `LDA a+k; STA b+k` is 8.
+//
 // Unoptimized, the loop takes the addresses again in each pass in a
-// soft-stack frame and is the larger form up to about 32 bytes.
+// soft-stack frame. It's the larger form up to 7 bytes through pointers
+// and up to 31 bytes between static objects.
 constexpr asdl::Int kCopyLoopBytes = 4;
 
 // The types `emit_zero_bytes` stores zero with, widest first: one Store
@@ -394,8 +396,8 @@ void Translator::emit_zero_bytes(const std::string& name, std::optional<Val>& ba
 // bytes, whose bytes a `Load` or `Store` through a pointer can't reach
 // with `(zp),Y`.
 //
-// A copy to or from an automatic object stays a `Copy`, `Load`, or
-// `Store` of the whole value below that. The optimizer follows the
+// A copy of up to 255 bytes to or from an automatic object stays a
+// `Copy`, `Load`, or `Store` of the whole value. The optimizer follows the
 // value through such a copy, and drops the bytes nothing reads, which
 // it can't do through the loop. The loop would also take the object's
 // address, which keeps it out of the register allocator's slots and can
@@ -413,9 +415,11 @@ bool Translator::copy_by_loop(const std::optional<Type>& t, bool dst_automatic,
   return n > 255 || (n >= kCopyLoopBytes && !dst_automatic && !src_automatic);
 }
 
-// Returns whether the struct `e` is held by an automatic object: a local
-// or a parameter, or a member of one, by name, or an rvalue, whose value
-// is in a temporary. Any other lvalue is reached through a pointer.
+// Returns whether the struct `e` is held by an automatic object. That's
+// a local or a parameter, or a member of one named through it (`s.m`),
+// and any expression other than `*p`, `a[i]`, `x.m`, and `p->m`, since
+// the value of such an expression is in a variable of its own. Any other
+// lvalue is reached through a pointer.
 bool Translator::held_automatically(const Exp& e) const {
   if (std::optional<CopyPlace> place = named_place(e)) {
     const passes::Symbol* sym = symbols.find(*place->name);
@@ -454,9 +458,9 @@ std::optional<Translator::CopyPlace> Translator::named_place(const Exp& e) const
 
 // Evaluates the struct `e` as the source or the destination of a copy
 // and returns its place: a variable or a member of one by name, any
-// other lvalue by its address, and an rvalue (a call's return slot, the
-// result of `?:`, of an assignment, or of a compound literal) by the
-// variable that holds it.
+// other lvalue by its address, and any other expression (a call's return
+// slot, the result of `?:` or of an assignment, or a compound literal)
+// by the variable that holds its value.
 Translator::CopyPlace Translator::struct_place(const Exp& e, Instrs& instrs) {
   if (std::optional<CopyPlace> named = named_place(e)) {
     return *named;
@@ -574,11 +578,11 @@ bool Translator::assignment_by_loop(const c99::Assignment& a) const {
                       held_automatically(*a.rval));
 }
 
-// Lowers `a`, an assignment that `assignment_by_loop`, as a copy from
-// the right side's place to the left side's. The right side
-// is evaluated first, as the other assignments do. The value, when
-// `want_value` asks for it, is the left side's variable, or a copy of
-// what was stored when the left side has no variable of its own.
+// Lowers `a`, an assignment for which `assignment_by_loop` is true, as a
+// copy from the right side's place to the left side's. The right side is
+// evaluated first, as in the other assignments. When `want_value` is
+// true, the value is the left side's variable, or a copy of what was
+// stored when the left side has no variable of its own.
 std::optional<Val> Translator::translate_struct_assignment(const c99::Assignment& a,
                                                            bool want_value, Instrs& instrs) {
   const Type t = unqualified(need_type(data_type_of(*a.lval)));

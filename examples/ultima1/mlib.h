@@ -61,6 +61,7 @@ struct prodos_path {
     uint8_t length;
     char text[65];
 };
+static_assert(sizeof(struct prodos_path) == 66);
 
 /* The parameter block of the MLI's READ and WRITE. */
 struct rw_parms {
@@ -70,6 +71,7 @@ struct rw_parms {
     uint16_t request_count;
     uint16_t trans_count;    /* set by the MLI */
 };
+static_assert(sizeof(struct rw_parms) == 8);
 
 /* ---- The library's error codes -------------------------------------------- */
 

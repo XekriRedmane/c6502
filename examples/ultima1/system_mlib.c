@@ -159,20 +159,15 @@ struct block_parms {
     uint16_t block_num;
 };
 
-/* TODO: compiler bug. c6502 doesn't parse static_assert, and it
- * reports sizeof of a complete struct at file scope as a sizeof of an
- * incomplete type, so these checks of the blocks' sizes are comments
- * until it does:
- *
- *   static_assert(sizeof(struct prodos_path) == 66);
- *   static_assert(sizeof(struct create_parms) == 12);
- *   static_assert(sizeof(struct rename_parms) == 5);
- *   static_assert(sizeof(struct file_info_parms) == 18);
- *   static_assert(sizeof(struct eof_parms) == 5);
- *   static_assert(sizeof(struct open_parms) == 6);
- *   static_assert(sizeof(struct rw_parms) == 8);
- *   static_assert(sizeof(struct block_parms) == 6);
- */
+static_assert(sizeof(struct create_parms) == 12);
+static_assert(sizeof(struct path_parms) == 3);
+static_assert(sizeof(struct rename_parms) == 5);
+static_assert(sizeof(struct file_info_parms) == 18);
+static_assert(sizeof(struct eof_parms) == 5);
+static_assert(sizeof(struct open_parms) == 6);
+static_assert(sizeof(struct newline_parms) == 4);
+static_assert(sizeof(struct close_parms) == 2);
+static_assert(sizeof(struct block_parms) == 6);
 
 uint8_t mlib_quiet;
 uint8_t mlib_err;

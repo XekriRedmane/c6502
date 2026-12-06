@@ -56,6 +56,7 @@ struct sys_header {
      * pathname. */
     char startup_path[64];
 };
+static_assert(sizeof(struct sys_header) == 68);
 
 struct sys_header sys_header [[c6502::section(".sys_header")]] = {
     .signature = { 0xEE, 0xEE },

@@ -50,6 +50,7 @@
 #define ULTIMA1_ENGINE_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #include "stuph.h"
@@ -156,6 +157,20 @@ struct player_block {
     uint8_t obj_tile[80];       /* OBJ_TILE: the map cell code drawn */
     uint8_t obj_under[80];      /* OBJ_UNDER: the cell the object covers */
 };
+static_assert(sizeof(struct player_block) == 458);
+static_assert(offsetof(struct player_block, owned_gems) == 8);
+static_assert(offsetof(struct player_block, ready_spell) == 12);
+static_assert(offsetof(struct player_block, owned_armour) == 16);
+static_assert(offsetof(struct player_block, quest_flags) == 60);
+static_assert(offsetof(struct player_block, court_cells) == 68);
+static_assert(offsetof(struct player_block, name) == 75);
+static_assert(offsetof(struct player_block, stats) == 89);
+static_assert(offsetof(struct player_block, coin) == 103);
+static_assert(offsetof(struct player_block, move_cnt) == 109);
+static_assert(offsetof(struct player_block, food) == 120);
+static_assert(offsetof(struct player_block, place) == 128);
+static_assert(offsetof(struct player_block, gem_hp) == 135);
+static_assert(offsetof(struct player_block, obj_count) == 137);
 extern struct player_block player;
 
 /* ---- Other state --------------------------------------------------------- */

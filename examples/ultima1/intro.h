@@ -125,9 +125,7 @@ struct anim_state {
     uint8_t banner_div3;    /* BANNER_SCROLL's count of calls, 0-2 */
     uint8_t frame_ctr;      /* the frames left in ANIM_RUN */
 };
-/* TODO: c6502 rejects static_assert, and it reports struct anim_state as
- * incomplete in the size of an array, so nothing checks here that the
- * struct is 19 bytes. */
+static_assert(sizeof(struct anim_state) == 19);
 
 extern struct anim_state anim;
 

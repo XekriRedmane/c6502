@@ -80,11 +80,126 @@ long returns_of(const ir::Type_block& block) {
   return n;
 }
 
+// Returns whether the body of `fd`, a function the unit defines with an
+// inline-string parameter at `index`, calls one of the helpers:
+// `inline_str_arg` when it reads the string other than to pass it on,
+// and `inline_str_ret` when some return, or the fall off its end, isn't
+// right after a call that passes the string on. `inline_params` gives
+// the inline-string parameter of each function declared in the unit.
+bool uses_helpers(const ir::Type_function_decl& fd, std::size_t index,
+                  const OrderedMap<std::string, std::size_t>& inline_params) {
+  if (index >= fd.params.size() || fd.params[index].empty()) {
+    return true;
+  }
+  const std::string& param = fd.params[index];
+  const auto names_param = [&](const ir::Type_exp& e) {
+    const ir::Type_exp* cur = &e;
+    while (const auto* c = as<ir::Cast>(*cur)) {
+      cur = &*c->exp;
+    }
+    const auto* v = as<ir::Var>(*cur);
+    return v != nullptr && v->name == param;
+  };
+  const auto passes_on = [&](const ir::Type_exp& e) {
+    const ir::Type_exp* cur = &e;
+    while (const auto* c = as<ir::Cast>(*cur)) {
+      cur = &*c->exp;
+    }
+    const auto* call = as<ir::FunctionCall>(*cur);
+    if (call == nullptr) {
+      return false;
+    }
+    const std::size_t* i = inline_params.find(call->name);
+    return i != nullptr && *i < call->args.size() && names_param(call->args[*i]);
+  };
+  std::size_t reads = 0;
+  std::size_t passed = 0;
+  auto count = [&](const ir::Type_exp& e) {
+    if (const auto* v = as<ir::Var>(e); v != nullptr && v->name == param) {
+      ++reads;
+    }
+    if (const auto* call = as<ir::FunctionCall>(e)) {
+      const std::size_t* i = inline_params.find(call->name);
+      if (i != nullptr && *i < call->args.size() && names_param(call->args[*i])) {
+        ++passed;
+      }
+    }
+  };
+  parser::walk_detail::walk_block_exps(**fd.body, count);
+  if (reads != passed) {
+    return true;
+  }
+  // Whether each return follows a call that passes the string on, and
+  // whether every path ends in one.
+  bool bare_return = false;
+  std::function<bool(const ir::Type_statement&)> ends_passing;
+  std::function<bool(const ir::Type_block&)> blk = [&](const ir::Type_block& b) {
+    const auto& items = std::get<ir::Block>(b).block_item;
+    bool last_passes = false;
+    for (std::size_t k = 0; k < items.size(); ++k) {
+      const auto* s = as<ir::S>(items[k]);
+      if (s == nullptr) {
+        last_passes = false;
+        continue;
+      }
+      // `return;` right after a call that passes the string on ends that
+      // path as the call does.
+      const auto* r = as<ir::Return>(*s->statement);
+      if (r != nullptr && !r->exp && last_passes) {
+        continue;
+      }
+      last_passes = ends_passing(*s->statement);
+    }
+    return last_passes;
+  };
+  ends_passing = [&](const ir::Type_statement& s) -> bool {
+    if (const auto* r = as<ir::Return>(s)) {
+      const bool passing = r->exp && passes_on(*r->exp);
+      bare_return = bare_return || !passing;
+      return passing;
+    }
+    if (const auto* e = as<ir::Expression>(s)) {
+      return passes_on(e->exp);
+    }
+    if (const auto* i = as<ir::IfStmt>(s)) {
+      const bool then_passes = ends_passing(*i->then_clause);
+      const bool else_passes = i->else_clause && ends_passing(**i->else_clause);
+      return then_passes && else_passes;
+    }
+    if (const auto* c = as<ir::Compound>(s)) {
+      return blk(*c->block);
+    }
+    // A labeled statement ends as its statement does. A loop or a switch
+    // can be left without a return, so it never ends the path, but the
+    // returns inside it count.
+    if (const auto* cs = as<ir::CaseStmt>(s)) {
+      return ends_passing(*cs->body);
+    }
+    if (const auto* ds = as<ir::DefaultStmt>(s)) {
+      return ends_passing(*ds->body);
+    }
+    if (const auto* l = as<ir::LabeledStmt>(s)) {
+      return ends_passing(*l->statement);
+    }
+    if (const auto* w = as<ir::WhileStmt>(s)) {
+      ends_passing(*w->body);
+    } else if (const auto* d = as<ir::DoWhileStmt>(s)) {
+      ends_passing(*d->body);
+    } else if (const auto* f = as<ir::ForStmt>(s)) {
+      ends_passing(*f->body);
+    } else if (const auto* sw = as<ir::SwitchStmt>(s)) {
+      ends_passing(*sw->body);
+    }
+    return false;
+  };
+  const bool ends = blk(**fd.body);
+  return bare_return || !ends;
+}
+
 }  // namespace
 
 void choose_inline_strings(ir::Program& prog) {
   std::map<std::string, std::string, std::less<>> literal_text;
-  bool helpers_linked = false;
   std::map<std::string, ir::Type_function_decl*, std::less<>> defined;
   for (auto& d : prog.declaration) {
     if (const auto* v = as<ir::VarDecl>(d)) {
@@ -96,13 +211,24 @@ void choose_inline_strings(ir::Program& prog) {
       }
     } else if (auto* f = std::get_if<ir::FunctionDecl>(&d)) {
       ir::Type_function_decl& fd = *f->function_decl;
-      if (inline_string::param_index(fd)) {
-        helpers_linked = true;
-      }
       const bool is_static = fd.storage_class && as<ir::Static>(*fd.storage_class) != nullptr;
       if (fd.body && is_static && fd.name != "main") {
         defined.emplace(fd.name, &fd);
       }
+    }
+  }
+  // The helpers are in the program already when a function the unit
+  // defines with the attribute calls one. A call of such a function, or
+  // of a routine at a fixed address with the attribute, calls neither.
+  const OrderedMap<std::string, std::size_t> inline_params = inline_string::param_indexes(prog);
+  bool helpers_linked = false;
+  for (const auto& d : prog.declaration) {
+    const auto* f = std::get_if<ir::FunctionDecl>(&d);
+    if (f == nullptr || !f->function_decl->body) {
+      continue;
+    }
+    if (const auto i = inline_string::param_index(*f->function_decl)) {
+      helpers_linked = helpers_linked || uses_helpers(*f->function_decl, *i, inline_params);
     }
   }
   // The first parameter of each defined `static` function that has the

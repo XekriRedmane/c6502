@@ -97,11 +97,15 @@ Each call saves 4 bytes, the two loads of the literal's address into A
 and X. The function spends 3 bytes on the call of `inline_str_arg` and
 3 on a call of `inline_str_ret` before each return, counting the fall
 off its end. A function is chosen when its calls save more than it
-spends. When no function declared in the unit has the attribute,
-whether the unit defines it or only declares it, the helpers may be
-in the program for the chosen functions alone, so the chosen functions
-together have to save more than the helpers' 55 bytes too, or none is
-chosen.
+spends. The helpers are in the program already when a function the
+unit defines with the attribute calls one, because it reads its
+string or returns other than by passing the string on. Otherwise they
+may be in the program for the chosen functions alone, so the chosen
+functions together have to save more than the helpers' 55 bytes too,
+or none is chosen. A call of a function declared with the attribute,
+or of a routine at a fixed address that has it, calls neither helper,
+and neither does a function that only passes its string on, so none
+of those counts.
 
 The estimate is too low in two places. A call whose argument would be
 in zero-page bytes saves 8, and a function that never reads the

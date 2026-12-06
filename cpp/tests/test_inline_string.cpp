@@ -274,3 +274,28 @@ TEST_CASE("inline_string: -O chooses a static function every call passes a liter
                                       "int main(void) {\n" + calls + "    return out[1];\n}\n");
   CHECK_FALSE(suite::contains(global, "inline_str_arg"));
 }
+
+TEST_CASE("inline_string: -O counts the helpers as linked only when a function it defines calls one") {
+  // Five calls save 20 bytes and `show` spends 6, which pays only when
+  // the helpers are in the program already.
+  std::string calls;
+  for (int k = 0; k < 5; ++k) calls += "    show(\"M" + std::to_string(k) + "\");\n";
+  const std::string show = "static void show(const char *s) { out[0] = s[0]; out[1] = s[1]; }\n";
+  const std::string rom = "[[c6502::zp_abi, c6502::address(0xD200)]]\n"
+                          "void rom(const char *s [[c6502::inline_string]]);\n";
+  const auto chosen = [](const std::string& text) {
+    return suite::function_body(text, "show").front() == "JSR inline_str_arg";
+  };
+  // A call of a routine at a fixed address with the attribute calls no
+  // helper.
+  CHECK_FALSE(chosen(compiled("unsigned char out[8];\n" + rom + show +
+                              "int main(void) {\n" + calls + "    rom(\"R\");\n    return out[1];\n}\n")));
+  // Nor does a function that only passes its string on.
+  CHECK_FALSE(chosen(compiled("unsigned char out[8];\n" + rom + show +
+                              "void fwd(const char *s [[c6502::inline_string]]) { rom(s); }\n"
+                              "int main(void) {\n" + calls + "    fwd(\"F\");\n    return out[1];\n}\n")));
+  // A function that reads its string calls both.
+  CHECK(chosen(compiled("unsigned char out[8];\n" + show +
+                        "void say(const char *s [[c6502::inline_string]]) { out[2] = s[0]; }\n"
+                        "int main(void) {\n" + calls + "    say(\"S\");\n    return out[1];\n}\n")));
+}

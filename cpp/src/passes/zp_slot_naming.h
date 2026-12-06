@@ -40,8 +40,8 @@ std::pair<std::optional<std::string>, asdl::Int> parse_pseudo_name(std::string_v
 // Returns the zp_abi slot symbols of a function's parameters, by
 // parameter and then by byte, low byte first, as `abi_selection` numbers
 // them: `<prefix><param>` for a one-byte parameter and
-// `<prefix><param>_<k>` for each byte of a wider one, after
-// `zpabi_slot_prefix`. A name goes through `source_spelling`, and an
+// `<prefix><param>_<k>` for each byte of a wider one, where `<prefix>`
+// is `zpabi_slot_prefix(fn_name)`. A name goes through `source_spelling`, and an
 // unnamed parameter of a declaration (none) is spelled by its position,
 // which no C identifier can spell. A name that ends with `_<digits>` is
 // spelled with that last `_` turned into `@`, so that a one-byte `a_0`

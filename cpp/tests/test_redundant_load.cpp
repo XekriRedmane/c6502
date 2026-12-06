@@ -7135,7 +7135,8 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_slot_of_function_defined
 }
 
 // `__local_f__x__c` is `f`'s local `x__c`, since `f__x`'s slots start
-// with `__local_f@@x__`, so the store through a pointer leaves it alone.
+// with `__local_f@@x__`. The store through a pointer can't reach it, so
+// the second load of it is dropped.
 TEST_CASE("redundant_load: TestStoreThroughPointer.test_slot_with_underscores_in_its_name_dropped") {
   check_pass_case(
       "redundant_load",

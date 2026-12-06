@@ -507,14 +507,18 @@ each name with an `EQU` line. A declaration that leaves a parameter
 unnamed, as `void put(unsigned char);` does, names its byte by the
 parameter's position instead, `__zpabi_put__0`. A multi-byte
 parameter gets one byte per byte of its type, with `_0`, `_1`, and so
-on after its name, low byte first. A function name that holds `__` or
-ends with `_` is spelled in these names with each `_` turned into `@`,
-which no C identifier holds, as in `__zpabi_f@@g__x` for `f__g`'s
-parameter `x`, so that it can't run into `f`'s parameter `g__x`. A
-parameter name that ends with `_` and digits is spelled with that last
-`_` turned into `@`, as in `__zpabi_f__a@0` for `a_0`, so that it can't
-take the name of byte 0 of a parameter `a`. The caller stores the argument in
+on after its name, low byte first. The caller stores the argument in
 those bytes, and the callee reads it from them.
+
+Spelled plainly, some of these names would collide, so two kinds of
+name are spelled with `@`, which no C identifier holds. A function
+name that holds `__` or ends with `_` is spelled with each `_` turned
+into `@`. Without that escape, `f`'s parameter `g__x` and `f__g`'s
+parameter `x` would both be `__zpabi_f__g__x`, and with it the second
+is `__zpabi_f@@g__x`. A parameter name that ends with `_` and digits
+is spelled with that last `_` turned into `@`, as in `__zpabi_f__a@0`
+for `a_0`, so that it can't take the name `__zpabi_f__a_0` of byte 0
+of a wider parameter `a`.
 
 ```c
 unsigned char three(unsigned char a, unsigned char b, unsigned char c) {

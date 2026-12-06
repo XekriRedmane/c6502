@@ -62,7 +62,7 @@ inline constexpr std::size_t kMaxCallDepth = 100000;
 // `UnicodeEncodeError`, and `RecursionError` for the others) and its
 // `str()`. A `KeyError`'s message is the key's `repr`, as Python's
 // `str()` of one gives it. The C++ interpreter adds `TimeoutError` for a
-// run past `Simulator::set_step_limit`.
+// run longer than the limit given to `Simulator::set_step_limit`.
 class SimError : public std::runtime_error {
  public:
   SimError(std::string python_type, const std::string& message)
@@ -164,10 +164,10 @@ class Simulator {
   // was given, or none.
   std::optional<std::int64_t> address_of_name(const std::string& name) const;
 
-  // Limits the instructions that the simulator's calls run in all, so
-  // that a program whose loop never ends raises
-  // `SimError("TimeoutError", ...)` instead of running forever. With
-  // none, the default, there is no limit.
+  // Limits the total number of instructions, labels included, that all
+  // of the simulator's calls run, so that a program whose loop never
+  // ends raises `SimError("TimeoutError", ...)` instead of running
+  // forever. With `std::nullopt`, the default, there is no limit.
   void set_step_limit(std::optional<std::uint64_t> limit) { step_limit_ = limit; }
 
  private:

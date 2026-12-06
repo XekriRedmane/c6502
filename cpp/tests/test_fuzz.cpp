@@ -105,8 +105,9 @@ TEST_CASE("fuzz: a program wrong on every path reduces to a main that returns no
 }
 
 TEST_CASE("fuzz: the reducer keeps the line that ends a loop") {
-  // Deleting `i = i + 1;` leaves a loop that never ends, which used to
-  // hang the TAC interpreter and the reducer with it.
+  // Deleting `i = i + 1;` leaves a loop that never ends. The TAC
+  // interpreter stops it at `kMaxTacSteps`, so the reducer rejects that
+  // candidate and finishes.
   const std::string src =
       "// expect: 4\n"
       "int main(void) {\n"

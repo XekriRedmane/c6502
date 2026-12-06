@@ -56,8 +56,8 @@ std::optional<ChangingPass> first_changing_pass(Translated& t);
 // of a function, other than `main`, that returns a value. A program that
 // the front end rejects, or whose run raises another of the
 // interpreter's errors, gives false, and a compiler bug throws its
-// `InternalError`. So does a run that goes past `step_limit`
-// instructions.
+// `InternalError`. A run past `step_limit` instructions raises
+// `TimeoutError`, so it gives false too.
 bool falls_off_end(const std::string& source, const passes::FrontEndOptions& options,
                    std::string& err, std::optional<std::uint64_t> step_limit = std::nullopt);
 

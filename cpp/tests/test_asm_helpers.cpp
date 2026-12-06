@@ -417,8 +417,8 @@ TEST_CASE("unreachable_by_pointer") {
                                                      ret()}},
                    }};
   // `t`'s address is taken. `__local_g__b` belongs to no function
-  // defined here, and neither does `__local_f@@x__d`, `f__x`'s.
-  // `__local_f__x__c` is `f`'s local `x__c`.
+  // defined here, and neither does `__local_f@@x__d`, which is
+  // `f__x`'s. `__local_f__x__c` is `f`'s local `x__c`.
   CHECK(unreachable_by_pointer(prog) == NameSet{"__local_f__a", "__local_f__x__c", "s"});
 }
 

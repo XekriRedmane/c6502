@@ -49,10 +49,11 @@ that module's header, such as `asm_liveness.a_dead_at` for
   `__zpabi_<fn>__<param>` for a one-byte parameter and
   `__zpabi_<fn>__<param>_<k>` for byte `k` of a wider one (through
   zp_slot_naming.h). See docs/optimizations/zp_abi.md.
-- `slot_prefix.h` — `zpabi_slot_prefix` and `local_slot_prefix`, the
-  start of every slot symbol of a function, which every pass that asks
-  whether a slot is a function's own compares with, and
-  `slot_owner_prefix`, which reads that start back from a symbol. A
+- `slot_prefix.h` — `zpabi_slot_prefix` and `local_slot_prefix`, which
+  return the start of every slot symbol of a function, and
+  `slot_owner_prefix`, which reads that start back from a symbol. Every
+  pass that checks whether a slot is a function's own compares the
+  slot's symbol with these prefixes. A
   function name that holds `__` or ends with `_` is spelled with `@`
   in place of each `_`, so that one function's prefix never starts
   another's symbols.

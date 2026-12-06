@@ -90,6 +90,25 @@ std::optional<int> width(const c99_ast::Type_data_type& t) {
   }
 }
 
+std::string split_name(const std::string& table) { return table + "@split"; }
+
+std::optional<SplitOf> split_of(const std::string& name, const Symbol& sym) {
+  constexpr std::string_view kSuffix = "@split";
+  if (name.size() <= kSuffix.size() || !name.ends_with(kSuffix) ||
+      !std::holds_alternative<StaticAttr>(sym.attrs)) {
+    return std::nullopt;
+  }
+  const auto* planes = std::get_if<c99_ast::Array>(&sym.type);
+  const auto* plane = planes == nullptr ? nullptr : std::get_if<c99_ast::Array>(&*planes->element_type);
+  const auto* byte = plane == nullptr ? nullptr : std::get_if<c99_ast::Const>(&*plane->element_type);
+  if (byte == nullptr || !std::holds_alternative<c99_ast::UChar>(*byte->referenced_type)) {
+    return std::nullopt;
+  }
+  return SplitOf{.table = name.substr(0, name.size() - kSuffix.size()),
+                 .width = static_cast<int>(planes->size),
+                 .count = plane->size};
+}
+
 }  // namespace c6502::passes::split_tables
 
 namespace c6502::passes {
@@ -100,10 +119,16 @@ namespace ir = ::c6502::tac_ast;
 namespace c99 = ::c6502::c99_ast;
 using Instrs = std::vector<ir::Type_instruction>;
 
+// A table the pass may split. A table with external linkage (`global`)
+// keeps its layout for the other units, and its reads go to its copy in
+// byte planes. `defined` is set when the unit defines the table, and
+// `cells` then holds its bytes.
 struct Table {
   int width = 0;
   int count = 0;
   std::vector<ValueTree> cells;
+  bool global = false;
+  bool defined = true;
 };
 
 using Tables = OrderedMap<std::string, Table>;
@@ -183,43 +208,68 @@ std::optional<std::vector<ValueTree>> init_cells(const std::vector<ir::Type_stat
   return out;
 }
 
+// Returns the element width and count of `sym` when it's a table the
+// pass may split: a static outside zero page, at no fixed address, that
+// is an array of 2 to 256 `const` scalars of at least 2 bytes.
+std::optional<std::pair<int, int>> table_shape(const Symbol& sym) {
+  const auto* attrs = std::get_if<StaticAttr>(&sym.attrs);
+  if (attrs == nullptr || attrs->zeropage || attrs->address) {
+    return std::nullopt;
+  }
+  const auto* arr = std::get_if<c99::Array>(&sym.type);
+  if (arr == nullptr || arr->size < 2 || arr->size > 256) {
+    return std::nullopt;
+  }
+  const auto* c = std::get_if<c99::Const>(&*arr->element_type);
+  if (c == nullptr) {
+    return std::nullopt;
+  }
+  const c99::Type_data_type& elem = *c->referenced_type;
+  if (std::holds_alternative<c99::Volatile>(elem)) {
+    return std::nullopt;
+  }
+  const auto w = split_tables::width(elem);
+  if (!w || *w < 2) {
+    return std::nullopt;
+  }
+  return std::pair{*w, static_cast<int>(arr->size)};
+}
+
+// Returns the tables the pass may split. One with internal linkage needs
+// its definition in the unit, and one with external linkage needs it
+// when the unit defines it, so that the unit can define its copy in byte
+// planes.
 Tables candidates(const ir::Program& prog, const SymbolTable& symbols) {
   Tables out;
+  OrderedMap<std::string, const ir::StaticVariable*> defined;
   for (const auto& tl : prog.top_level) {
-    const auto* sv = std::get_if<ir::StaticVariable>(&tl);
-    if (sv == nullptr || sv->is_global) {
+    if (const auto* sv = std::get_if<ir::StaticVariable>(&tl)) {
+      defined.insert_or_assign(sv->name, sv);
+    }
+  }
+  for (const auto& [name, sym] : symbols) {
+    const auto* attrs = std::get_if<StaticAttr>(&sym.attrs);
+    const auto shape = table_shape(sym);
+    if (attrs == nullptr || !shape || name.find('@') != std::string::npos) {
       continue;
     }
-    const Symbol* sym = symbols.find(sv->name);
-    if (sym == nullptr) {
+    const auto [w, count] = *shape;
+    const ir::StaticVariable* const* sv = defined.find(name);
+    if (sv == nullptr) {
+      if (attrs->is_global) {
+        out.insert_or_assign(name,
+                             Table{.width = w, .count = count, .global = true, .defined = false});
+      }
       continue;
     }
-    const auto* attrs = std::get_if<StaticAttr>(&sym->attrs);
-    if (attrs == nullptr || attrs->zeropage || attrs->address) {
+    auto cells = init_cells((*sv)->init);
+    if (!cells || static_cast<asdl::Int>(cells->size()) != w * count) {
       continue;
     }
-    const auto* arr = std::get_if<c99::Array>(&sym->type);
-    if (arr == nullptr || arr->size < 2 || arr->size > 256) {
-      continue;
-    }
-    const auto* c = std::get_if<c99::Const>(&*arr->element_type);
-    if (c == nullptr) {
-      continue;
-    }
-    const c99::Type_data_type& elem = *c->referenced_type;
-    if (std::holds_alternative<c99::Volatile>(elem)) {
-      continue;
-    }
-    const auto w = split_tables::width(elem);
-    if (!w || *w < 2) {
-      continue;
-    }
-    auto cells = init_cells(sv->init);
-    if (!cells || static_cast<asdl::Int>(cells->size()) != *w * arr->size) {
-      continue;
-    }
-    out.insert_or_assign(
-        sv->name, Table{.width = *w, .count = static_cast<int>(arr->size), .cells = std::move(*cells)});
+    out.insert_or_assign(name, Table{.width = w,
+                                     .count = count,
+                                     .cells = std::move(*cells),
+                                     .global = (*sv)->is_global});
   }
   return out;
 }
@@ -678,19 +728,20 @@ ir::Function rewrite_function(ir::Function fn, const std::vector<const Read*>& r
   Instrs instrs = std::move(fn.instructions);
   std::set<std::string, std::less<>> chain_names;
   for (const Read* r : reads) {
-    const int count = tables.at(r->table).count;
+    const Table& table = tables.at(r->table);
     ir::Type_val index = r->index;
     asdl::Int offset = r->element;
     if (std::holds_alternative<ir::Constant>(index)) {
       index = ir::Constant{.const_ = ir::ConstUChar{.value = offset}};
       offset = 0;
     }
-    instrs[r->at] = ir::IndexedLoad{.name = r->table,
+    instrs[r->at] = ir::IndexedLoad{.name = table.global ? split_tables::split_name(r->table)
+                                                         : r->table,
                                     .index = std::move(index),
                                     .dst = r->dst,
                                     .is_volatile = false,
                                     .offset = offset,
-                                    .plane = count};
+                                    .plane = table.count};
     chain_names.insert(r->chain.begin(), r->chain.end());
   }
   while (true) {
@@ -721,6 +772,13 @@ ir::Function rewrite_function(ir::Function fn, const std::vector<const Read*>& r
   }
   fn.instructions = std::move(instrs);
   return fn;
+}
+
+// The type of a table's copy in byte planes, one row per plane.
+c99::Type_data_type split_type(const Table& table) {
+  c99::Type_data_type plane = c99::Array{
+      .element_type = c99::Const{.referenced_type = c99::UChar{}}, .size = table.count};
+  return c99::Array{.element_type = std::move(plane), .size = table.width};
 }
 
 }  // namespace
@@ -788,7 +846,6 @@ ir::Program apply_split_tables(ir::Program prog, SymbolTable* symbols) {
         }
       }
       sv->init = split_tables::plane_init(planes);
-      sv->is_global = false;
       ValueTree values;
       values.kind = ValueTree::Kind::kTuple;
       for (auto& plane : planes) {
@@ -799,12 +856,29 @@ ir::Program apply_split_tables(ir::Program prog, SymbolTable* symbols) {
       const Symbol& old = symbols->at(sv->name);
       StaticAttr attrs;
       attrs.initial_value = Initial{.value = values};
-      attrs.is_global = false;
+      attrs.is_global = table.global;
       attrs.section = std::get<StaticAttr>(old.attrs).section;
+      if (table.global) {
+        // The unit's reads were all of these, so it keeps only the copy.
+        // The linker makes the table from it when another unit names it.
+        sv->name = split_tables::split_name(sv->name);
+        symbols->insert_or_assign(sv->name, Symbol{.type = split_type(table), .attrs = attrs});
+        continue;
+      }
+      sv->is_global = false;
       Symbol sym{.type = c99::Array{.element_type = c99::Const{.referenced_type = c99::UChar{}},
                                     .size = static_cast<asdl::Int>(values.items.size())},
                  .attrs = std::move(attrs)};
       symbols->insert_or_assign(sv->name, std::move(sym));
+    }
+  }
+  for (const auto& name : chosen) {
+    const Table& table = tables.at(name);
+    if (!table.defined) {
+      symbols->insert_or_assign(
+          split_tables::split_name(name),
+          Symbol{.type = split_type(table),
+                 .attrs = StaticAttr{.initial_value = NoInitializer{}, .is_global = true}});
     }
   }
   return prog;

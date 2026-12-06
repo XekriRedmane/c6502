@@ -2,9 +2,9 @@
 
 `apply_split_tables` in
 [cpp/src/passes/optimization/split_tables.h](../../cpp/src/passes/optimization/split_tables.h)
-stores a `static const` table of 2-byte elements (or wider ones) as
-the low bytes of every element followed by the high bytes, when the
-program reads it only by an index that fits in a byte. Each read then
+stores a `const` table of 2-byte elements (or wider ones) as the low
+bytes of every element followed by the high bytes, when the unit reads
+it only by an index that fits in a byte. Each read then
 uses the element number as the index, with no shift.
 `optimized_tac` in cpp/src/passes/translate_for_codegen.cpp calls it
 on the whole program right after the
@@ -86,12 +86,13 @@ so the read after the split starts with `TAX`.
 
 ## When it applies
 
-The table must be a `StaticVariable` with internal linkage, a
-one-dimensional array of at most 256 elements whose type is a `const`
-scalar of at least 2 bytes, outside zero page, with an initializer of
-integers, floating constants, or addresses. Every reference to it in
-the unit must be one of these reads, each into a destination as wide
-as an element.
+The table must be a one-dimensional array of at most 256 elements
+whose type is a `const` scalar of at least 2 bytes, outside zero page
+and at no fixed address. A table with internal linkage must be defined
+in the unit, and a table with external linkage defined in the unit
+must be too, in both cases with an initializer of integers, floating
+constants, or addresses. Every reference to it in the unit must be one
+of these reads, each into a destination as wide as an element.
 
 - `IndexedLoad(T, s, dst, offset=o)`, where `o` is a multiple of the
   element size `w` and `s` is a constant multiple of `w`, or is
@@ -116,10 +117,37 @@ around a loop and back through the read doesn't count, since the read
 takes `i` again there. An instruction of the old address computation
 goes once nothing reads its result.
 
+## Tables with external linkage
+
+Another unit may take the address of a table with external linkage,
+or read it in C's layout, so the table keeps its name and its layout,
+and the reads go to a copy in byte planes named `T@split`, which no C
+name can collide with. A unit that splits its reads of T declares
+`T@split` as `const unsigned char[w][N]` and writes a `split` line in
+its link metadata with T, w, and N. When the unit defines T, it
+defines `T@split` in T's place, since none of its own code names T.
+
+The linker (`make_split_tables` in cpp/src/passes/linker_objects.h)
+then makes whichever of the two some unit names and no object defines
+from the one an object does define. It moves byte k of element e from
+`e*w+k` to `k*N+e`, or back, and splits each 2-byte address into
+relocations of its low and its high byte. A copy made from T takes
+T's place when no unit names T, so a program whose units read T only
+by index holds it once. Otherwise both are kept. A table that a unit
+reads in byte planes and no object defines, or that's at a fixed
+address, is a link error.
+
+The copy is made at link time, rather than by each unit that reads
+the table, because a unit that only declares T has no bytes to make it
+from, and because T may be defined in an assembly unit. The defining
+unit makes its own copy because the simulator's harness and the
+fuzzers run a single unit's code without the linker.
+
 ## What it leaves alone
 
-- A table with external linkage, since another unit may read it as
-  it is.
+- A table with external linkage that its own unit names in any way
+  other than these reads, in that unit. Another unit's reads are
+  still split, and the linker then keeps the table beside its copy.
 - A table whose elements aren't `const`, which a store may change.
 - A table whose address is taken, or that another static's
   initializer names, or that the unit reads in any other way, such as

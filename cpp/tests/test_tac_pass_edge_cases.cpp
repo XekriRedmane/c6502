@@ -493,6 +493,88 @@ TEST_CASE("apply_split_tables leaves a read whose index a path from the extend w
   CHECK(c6502::passes::apply_split_tables(prog, &symbols) == prog);
 }
 
+namespace {
+
+// Returns a function that returns T[i] for a table T of 4 `const
+// unsigned`, as `c99_to_tac` writes it, after `globals`, and fills
+// `symbols` with T, of external linkage, and the function's names.
+ir::Program global_table_program(const std::string& globals,
+                                 c6502::passes::SymbolTable& symbols) {
+  namespace c99 = c6502::c99_ast;
+  symbols = locals({"i", "%s"}, {"%d"});
+  symbols.insert_or_assign(
+      "T", c6502::passes::Symbol{
+               .type = c99::Array{.element_type = c99::Const{.referenced_type = c99::UInt{}},
+                                  .size = 4},
+               .attrs = c6502::passes::StaticAttr{.initial_value = c6502::passes::Tentative{},
+                                                  .is_global = true}});
+  return c6502::asdl::load<ir::Program>(
+      "Program([\n" + globals +
+      "  Function(\"f\" true [\"i\"] [\n"
+      "    Binary(LeftShift Var(\"i\") Constant(ConstUChar(1)) Var(\"%s\"))\n"
+      "    IndexedLoad(\"T\" Var(\"%s\") Var(\"%d\") false 0 0)\n"
+      "    Ret(Var(\"%d\"))\n"
+      "  ])\n"
+      "])\n");
+}
+
+// Returns the split copy's symbol after a check of its type.
+const c6502::passes::StaticAttr& split_copy(const c6502::passes::SymbolTable& symbols) {
+  const c6502::passes::Symbol* copy = symbols.find("T@split");
+  REQUIRE(copy != nullptr);
+  const auto s = c6502::passes::split_tables::split_of("T@split", *copy);
+  REQUIRE(s.has_value());
+  CHECK(s->table == "T");
+  CHECK(s->width == 2);
+  CHECK(s->count == 4);
+  return std::get<c6502::passes::StaticAttr>(copy->attrs);
+}
+
+}  // namespace
+
+TEST_CASE("apply_split_tables reads an extern table through its copy in byte planes") {
+  c6502::passes::SymbolTable symbols;
+  const auto prog = global_table_program("", symbols);
+  const auto out = c6502::passes::apply_split_tables(prog, &symbols);
+  const auto reads = instrs_of<ir::IndexedLoad>(std::get<ir::Function>(out.top_level.at(0)));
+  REQUIRE(reads.size() == 1);
+  CHECK(reads[0].name == "T@split");
+  CHECK(reads[0].index == ir::Type_val{ir::Var{.name = "i"}});
+  CHECK(reads[0].plane == 4);
+  const auto& attrs = split_copy(symbols);
+  CHECK(attrs.is_global);
+  CHECK(std::holds_alternative<c6502::passes::NoInitializer>(attrs.initial_value));
+  CHECK(symbols.find("T") != nullptr);
+}
+
+TEST_CASE("apply_split_tables defines an external table's copy in place of the table") {
+  c6502::passes::SymbolTable symbols;
+  const auto prog = global_table_program(
+      "  StaticVariable(\"T\" true Pointer [UIntInit(4660) UIntInit(22136) UIntInit(39612) "
+      "UIntInit(57072)])\n",
+      symbols);
+  const auto out = c6502::passes::apply_split_tables(prog, &symbols);
+  const auto& sv = std::get<ir::StaticVariable>(out.top_level.at(0));
+  CHECK(sv.name == "T@split");
+  CHECK(sv.is_global);
+  // The low bytes of 0x1234, 0x5678, 0x9ABC, and 0xDEF0, then the high.
+  REQUIRE(sv.init.size() == 1);
+  CHECK(std::get<ir::StringInit>(sv.init[0]).bytes == 8);
+  CHECK(instrs_of<ir::IndexedLoad>(std::get<ir::Function>(out.top_level.at(1)))[0].name ==
+        "T@split");
+  CHECK(split_copy(symbols).is_global);
+}
+
+TEST_CASE("apply_split_tables leaves an external table that the unit names another way") {
+  c6502::passes::SymbolTable symbols;
+  auto prog = global_table_program("", symbols);
+  auto& fn = std::get<ir::Function>(prog.top_level.at(0));
+  fn.instructions.insert(fn.instructions.begin(),
+                         ir::GetAddress{.operand = ir::Var{.name = "T"}, .dst = ir::Var{.name = "%d"}});
+  CHECK(c6502::passes::apply_split_tables(prog, &symbols) == prog);
+  CHECK(symbols.find("T@split") == nullptr);
+}
+
 TEST_CASE("apply_split_tables leaves a read that a path reaches without the extend") {
   c6502::passes::SymbolTable symbols;
   const auto prog = split_table_program(

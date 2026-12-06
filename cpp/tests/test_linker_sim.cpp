@@ -45,6 +45,8 @@ struct Linked {
   // The size of each table half (`@lo`, `@hi`) in the executable, by
   // name.
   std::map<std::string, std::int64_t> halves;
+  // The size of every object in the executable, by name.
+  std::map<std::string, std::int64_t> objects;
 };
 
 Linked link_units(const std::vector<std::string>& units) {
@@ -67,6 +69,7 @@ Linked link_units(const std::vector<std::string>& units) {
     if (s->type == binutils::elf::STT_OBJECT && (contains(s->name, "@lo") || contains(s->name, "@hi"))) {
       linked.halves[s->name] = s->size;
     }
+    if (s->type == binutils::elf::STT_OBJECT) linked.objects[s->name] = s->size;
   }
   return linked;
 }
@@ -346,6 +349,79 @@ TEST_CASE("linker: tables of row addresses that differ stay apart") {
   // m(2, 3) = 35, t1(9, 27) = (144 + 27) & 0xFF, s0 = 1 + 0 + 7,
   // s1 = 2 + 0 + 7.
   CHECK(linked.result == 35 + 171 * 2 + 8 * 3 + 9 * 5);
+}
+
+// A table of 130 pointers, one more than fits byte offsets, so that a
+// read in C's layout adds a 16-bit offset to the table's address. Its
+// elements are relocations, which the linker splits into a low byte and
+// a high byte when it moves them into byte planes.
+const std::string kPointers =
+    "#include <stdint.h>\n"
+    "extern uint8_t buf[4];\n"
+    "extern uint8_t *const P[130];\n";
+const std::string kPointersDef =
+    "uint8_t buf[4] = {5, 6, 7, 8};\n"
+    "uint8_t *const P[130] = {buf, buf + 1, [64] = buf + 2, [129] = buf + 3};\n";
+
+TEST_CASE("linker: a unit reads another unit's table in byte planes") {
+  // Unit 0 defines P and doesn't read it, so its object holds P as C
+  // lays it out. Unit 1 reads P@split, which the linker makes from P,
+  // and since no unit names P, P@split takes its place.
+  const std::string u0 = kPointers + kPointersDef +
+                         "uint8_t get(uint8_t i);\n"
+                         "int main(void) { return get(0) + get(1) * 2 + get(64) * 4 + get(129) * 8; }\n";
+  const std::string u1 = kPointers + "uint8_t get(uint8_t i) { return *P[i]; }\n";
+  const Linked linked = link_units({u0, u1});
+  CHECK(linked.result == 5 + 6 * 2 + 7 * 4 + 8 * 8);
+  CHECK(contains(linked.text, "P@split+130,X"));
+  CHECK(linked.objects.count("P@split") == 1);
+  CHECK(linked.objects.count("P") == 0);
+}
+
+TEST_CASE("linker: a table another unit names stays beside its copy in byte planes") {
+  // Unit 0 takes T's address, so the linker keeps T and adds the copy
+  // that unit 1 reads.
+  const std::string decl = "#include <stdint.h>\nextern const uint16_t T[200];\n";
+  const std::string u0 = decl +
+                         "const uint16_t T[200] = {[3] = 0x1234, [150] = 0x0BCD};\n"
+                         "uint16_t get(uint8_t i);\n"
+                         "const uint16_t *volatile tp = T;\n"
+                         "int main(void) { return (int)(get(150) - tp[3]); }\n";
+  const std::string u1 = decl + "uint16_t get(uint8_t i) { return T[i]; }\n";
+  const Linked linked = link_units({u0, u1});
+  CHECK(linked.result == ((0x0BCD - 0x1234) & 0xFFFF));
+  CHECK(linked.objects.count("T") == 1);
+  CHECK(linked.objects.count("T@split") == 1);
+}
+
+TEST_CASE("linker: a table made back from the copy its own unit keeps") {
+  // Unit 0 reads P only by index, so its object holds only P@split.
+  // Unit 1 reads P through its address, so the linker makes P from
+  // P@split.
+  const std::string u0 = kPointers + kPointersDef +
+                         "uint8_t through(uint8_t i);\n"
+                         "uint8_t get(uint8_t i) { return *P[i]; }\n"
+                         "int main(void) { return get(129) + through(64) * 16 + through(1) * 2; }\n";
+  const std::string u1 = kPointers +
+                         "uint8_t *const *volatile pp = P;\n"
+                         "uint8_t through(uint8_t i) { return *pp[i]; }\n";
+  const Linked linked = link_units({u0, u1});
+  CHECK(linked.result == 8 + 7 * 16 + 6 * 2);
+  CHECK(linked.objects.count("P") == 1);
+  CHECK(linked.objects.count("P@split") == 1);
+}
+
+TEST_CASE("linker: a copy in byte planes of a table no unit defines is an error") {
+  TempDir tmp;
+  const std::string obj = tmp.file("u.o");
+  REQUIRE(compile_object(kPointers +
+                             "uint8_t get(uint8_t i) { return *P[i]; }\n"
+                             "int main(void) { return get(1); }\n",
+                         obj) == 0);
+  const auto o = link({obj}, tmp.file("linked"));
+  CHECK(o.status != 0);
+  CHECK(contains(o.err(), "`P@split`, the copy of `P` in byte planes that a unit reads, can't be "
+                          "made, since no object defines `P`"));
 }
 
 }  // namespace

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <optional>
+#include <string>
 #include <vector>
 
 #include "c99_ast.h"
@@ -21,14 +22,35 @@ std::vector<tac_ast::Type_static_init> plane_init(const std::vector<std::vector<
 // stripped, so a qualified type is none.
 std::optional<int> width(const c99_ast::Type_data_type& t);
 
+// Returns the name of the copy in byte planes of the table `table` with
+// external linkage, `table@split`, which no C name can collide with.
+std::string split_name(const std::string& table);
+
+// A table with external linkage in C's layout, and the shape of its
+// copy in byte planes.
+struct SplitOf {
+  std::string table;
+  int width = 0;
+  asdl::Int count = 0;
+};
+
+// Returns what `name` is the copy of, when it names a copy in byte
+// planes that `apply_split_tables` declared or defined: a static named
+// `table@split` of type `const unsigned char[width][count]`. Otherwise
+// returns none.
+std::optional<SplitOf> split_of(const std::string& name, const Symbol& sym);
+
 }  // namespace c6502::passes::split_tables
 
 namespace c6502::passes {
 
 // Splits each qualifying table of `prog` into byte planes, rewrites
 // its reads, and returns the program. `symbols` gives each name's c99
-// type, and the split tables' entries are replaced. Without a table
-// (null) the program comes back unchanged.
+// type, and the split tables' entries are replaced. A table with
+// external linkage keeps its entry, and its reads go to its copy in
+// byte planes (`split_name`), which the unit defines in place of the
+// table when it defines the table, and which gets an entry of its own.
+// Without a table (null) the program comes back unchanged.
 tac_ast::Program apply_split_tables(tac_ast::Program prog, SymbolTable* symbols);
 
 }  // namespace c6502::passes

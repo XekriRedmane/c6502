@@ -67,6 +67,20 @@ struct ZpObjectMeta {
   bool operator==(const ZpObjectMeta&) const = default;
 };
 
+// A table of `count` elements of `width` bytes that the unit reads, or
+// defines, as `name`: the low byte of every element, then the next byte
+// of every element, and so on. `table` is the table in C's layout, under
+// its own name. The linker makes whichever of the two some unit names
+// and no object defines from the other (`make_split_tables`).
+struct SplitMeta {
+  std::string name;
+  std::string table;
+  asdl::Int width = 0;
+  asdl::Int count = 0;
+
+  bool operator==(const SplitMeta&) const = default;
+};
+
 struct LinkMetadata {
   std::vector<FunctionMeta> defs;
   std::vector<ExternMeta> externs;
@@ -79,6 +93,7 @@ struct LinkMetadata {
   std::optional<asdl::Int> hargs_need;
   std::vector<ItemMeta> items;
   std::vector<SlotShare> shares;
+  std::vector<SplitMeta> splits;
 };
 
 // Returns the metadata block as lines of the output, each a comment

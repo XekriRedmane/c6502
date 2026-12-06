@@ -635,7 +635,10 @@ that module's header, such as `asm_liveness.a_dead_at` for
   the same bytes and relocations are kept once (`merge_identical`,
   after `ld.relax`): the first copy's symbol becomes global, and each
   other copy's section goes and its symbol becomes an undefined
-  reference to the first. `choose_layout` picks the runtime's block for
+  reference to the first. Then `make_split_tables` makes each table
+  in byte planes (`T@split`) that a unit's `split` line names and no
+  object defines from the table in C's layout, or the table from its
+  copy, as docs/optimizations/split_tables.md describes. `choose_layout` picks the runtime's block for
   the program (`choose_layout` over every unit's fixed zero-page
   bytes and the largest `hargs_need`, the classic block's for a unit
   without one), and the slots come from the whole pool, `$80`-`$FF`

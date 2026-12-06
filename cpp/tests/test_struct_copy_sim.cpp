@@ -161,6 +161,54 @@ TEST_CASE("struct copy: every size copies every byte, in both pipelines") {
   }
 }
 
+// The value of an assignment to a member at offset 0 is the member. It
+// was the whole object that holds the member, since the member's place
+// has the object's name and offset 0, so a copy of the value moved
+// sizeof(outer) bytes, one past the end of the 40-byte destination here,
+// into `guard`.
+TEST_CASE("struct copy: the value of an assignment to a member at offset 0 is the member") {
+  const std::string program = R"c(
+#include <stdint.h>
+struct s40 { uint8_t b[40]; };
+struct outer { struct s40 inner; uint8_t end; } oa;
+struct { struct s40 dst; uint8_t guard; } g;
+struct s40 src;
+
+// Two functions, so that the unoptimized pipeline's frames stay under
+// 253 bytes.
+int to_member(void) {
+    const struct s40 *p = &src;
+    g.dst = (oa.inner = *p);
+    if (g.guard != 0x77) return 1;
+    for (uint8_t i = 0; i < 40; i++)
+        if (g.dst.b[i] != (uint8_t)(i * 3 + 1) || oa.inner.b[i] != g.dst.b[i]) return 2;
+    if (oa.end != 0x5A) return 3;
+    return 0;
+}
+
+int to_local(void) {
+    struct s40 local = (oa.inner = src);
+    if (local.b[39] != (uint8_t)(39 * 3 + 1)) return 4;
+    return 0;
+}
+
+int main(void) {
+    for (uint8_t i = 0; i < 40; i++) src.b[i] = (uint8_t)(i * 3 + 1);
+    oa.end = 0x5A;
+    g.guard = 0x77;
+    int r = to_member();
+    if (r == 0) r = to_local();
+    return r;
+}
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    auto result = build_sim(program, optimize).run();
+    CHECK_FALSE(result.timed_out);
+    CHECK(result.return_int_signed() == 0);
+  }
+}
+
 // The caller's slot for a returned struct is a local, so without -O a
 // struct of more than about 250 bytes can't be returned, since the slot
 // doesn't fit in a frame. Under -O the slot is in memory of its own.

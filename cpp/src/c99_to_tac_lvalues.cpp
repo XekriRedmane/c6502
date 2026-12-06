@@ -581,8 +581,10 @@ bool Translator::assignment_by_loop(const c99::Assignment& a) const {
 // Lowers `a`, an assignment for which `assignment_by_loop` is true, as a
 // copy from the right side's place to the left side's. The right side is
 // evaluated first, as in the other assignments. When `want_value` is
-// true, the value is the left side's variable, or a copy of what was
-// stored when the left side has no variable of its own.
+// true, the value is the left side's variable when the left side is a
+// variable, and otherwise a copy of what was stored. A member at offset
+// 0 has its object's name and offset 0 as its place, and the object is
+// larger than the member.
 std::optional<Val> Translator::translate_struct_assignment(const c99::Assignment& a,
                                                            bool want_value, Instrs& instrs) {
   const Type t = unqualified(need_type(data_type_of(*a.lval)));
@@ -598,8 +600,8 @@ std::optional<Val> Translator::translate_struct_assignment(const c99::Assignment
   if (!want_value) {
     return std::nullopt;
   }
-  if (dst->name && dst->offset == 0) {
-    return tac::Var{.name = *dst->name};
+  if (const auto* v = std::get_if<c99::Var>(&*a.lval)) {
+    return tac::Var{.name = v->name};
   }
   tac::Var value = temp_var(t);
   emit_copy_bytes(CopyPlace{.name = value.name}, *dst, n, is_vol, instrs);

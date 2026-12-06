@@ -123,7 +123,8 @@ helps one program and hurts another shows up.
 One improvement per commit, each with a test (a doctest case or a
 golden program that shows the new output), and for each:
 
-- Build and test under the machine-wide lock:
+- Build and test under the machine-wide lock, with Visual Studio's
+  cmake on the PATH (brain/codebase/git-bash-on-windows.md):
   `tools/run_exclusive.sh build cmake --build cpp/build --config Release --parallel`
   and `tools/run_exclusive.sh ctest ctest --test-dir cpp/build -C Release --output-on-failure`.
 - Take the intended changes to golden/ with `check-golden --update`

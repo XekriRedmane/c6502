@@ -43,7 +43,9 @@ function is_mnemonic(t) {
 END {
     cur = "-"; order[++no] = "-"; laddr["-"] = "-"
     for (k = 1; k <= n; k++) {
-        if (label[k] != "" && label[k] !~ /^\./ && !is_transition(mnem[k]) && !is_nobytes(mnem[k])) {
+        # A label on a SUBROUTINE line names the code after it, and a
+        # label on an EQU or "=" line names a value.
+        if (label[k] != "" && label[k] !~ /^\./ && !is_transition(mnem[k]) && (mnem[k] == "SUBROUTINE" || !is_nobytes(mnem[k]))) {
             cur = label[k]
             if (!(cur in laddr)) { order[++no] = cur; laddr[cur] = sprintf("$%04X", addr[k]) }
         }

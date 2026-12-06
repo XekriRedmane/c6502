@@ -392,7 +392,10 @@ check_next:                     /* .LABC6 */
         goto miss;
     }
 check:                          /* .LABCE */
-    if (!rw_read_addr() || (secmap[found_sector] & 0x80)) {
+    /* The original indexes its 16-byte map with whatever sector number
+     * the address field gives, so a sector number above 15 from a bad
+     * read writes past the map. Here such a read is a miss. */
+    if (!rw_read_addr() || found_sector > 15 || (secmap[found_sector] & 0x80)) {
         goto miss;
     }
     secmap[found_sector] = 0xFF;

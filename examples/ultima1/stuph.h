@@ -185,7 +185,7 @@ void lib_shutdown(void);
  * so that the next load reads no disk. The error buzz is off for the
  * whole call. Returns 0 when the file loaded, else the file library's
  * error code. A failure to save the /RAM copy also returns its error,
- * except error 9 (the volume is full), after which the copy is deleted
+ * except MLIB_ERR_VOLUME_FULL, after which the copy is deleted
  * and 0 returned. A /RAM copy loads at the address it was saved from,
  * where the first load from the disk put it, so file_load_at() puts
  * the file at addr only when it reads the disk. Callers retry through

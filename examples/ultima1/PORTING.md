@@ -183,23 +183,23 @@ template holds these parts.
 
 - STUPH's and the engine's sections, placed exactly as `resident.ld`
   places them, so that each has the address it has in `resident.ld`'s
-  link. `engine_boot.o` is left out, because its startup code
-  occupies `$8956`.
+  link. `engine_boot.o` is left out, because its startup code belongs
+  at `$8956`, where the overlay loads over it.
 - The stand-in file library, `system_mlib.o` and `prodos_mli.o`, at
   `$B700` (`mlib.h`).
-- The overlay's own region, from `$8956` to the end of the original
-  overlay. The end is `$8956` plus the size of the overlay's binary in
-  `C:/w/u1orig/`, so OUT, whose `out.bin` is 5,230 bytes, ends at
-  `$9DC4`.
+- The overlay's own region, which starts at `$8956` and is as long as
+  the overlay's binary in `C:/w/u1orig/`. OUT's `out.bin` is 5,230
+  bytes, so OUT's region is `$8956-$9DC3`.
 - The overlay's entry, a function in a section named `.entry`, at
   `$8956`, where `engine.h` declares `overlay_entry`.
-- `over`, with the sections that `resident.ld` puts there first and
-  the overlay's own after them. The runtime library's helpers,
-  `__zp_init`, and `__spill` follow the overlay's sections in its
-  region.
+- `over`, with the sections of STUPH and the engine that `resident.ld`
+  puts there first, and the overlay's own after them, where
+  `resident.ld` puts `engine_boot.o`'s. The runtime library's helpers,
+  `__zp_init`, and `__spill` follow the overlay's sections in the
+  overlay's region.
 
-The overlay links with every object of STUPH and the engine except
-`engine_boot.o`, the stand-in library, and its own objects.
+The overlay links with its own objects, the stand-in library, and
+every object of STUPH and the engine except `engine_boot.o`.
 
 ```sh
 c6502cpp compile stuph_banks.o stuph_machine.o stuph_draw.o stuph_input.o \

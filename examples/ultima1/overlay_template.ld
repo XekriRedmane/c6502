@@ -9,16 +9,17 @@
     stand-in file library, which this script places exactly as
     resident.ld does, so that each of their sections gets the address
     it has in resident.ld's link. engine_boot.o is left out, because
-    its startup code occupies $8956, where the overlay loads.
+    its startup code belongs at $8956, where the overlay loads over it.
 
-    The overlay's region runs from $8956 to the end of the original
-    overlay, which is $8956 plus the size of the overlay's binary in
-    C:/w/u1orig/ (out.bin is 5230 bytes, so OUT ends at $9DC4). The
-    overlay's entry, a function in a section named .entry, goes at
-    $8956, where engine.h declares overlay_entry. What doesn't fit in
-    the region goes in over after the sections that resident.ld puts
-    there, and the runtime library's helpers, __zp_init, and __spill
-    follow the overlay's own sections.
+    The overlay's region starts at $8956 and is as long as the
+    overlay's binary in C:/w/u1orig/. OUT's out.bin is 5,230 bytes, so
+    OUT's region is $8956-$9DC3. The overlay's entry, a function in a
+    section named .entry, goes at $8956, where engine.h declares
+    overlay_entry. What doesn't fit in the region goes in over, after
+    the sections of STUPH and the engine that resident.ld puts there,
+    where resident.ld puts engine_boot.o's. The runtime library's
+    helpers, __zp_init, and __spill follow the overlay's own sections
+    in the overlay's region.
 */
 MEMORY
 {

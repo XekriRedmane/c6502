@@ -14,12 +14,15 @@
       art   $2000-       MI_ART_IMAGE, which mi_build copies to $6000
                          before page 1 is written. It is 8751 bytes, so
                          it runs past $4000.
-      high  after art    MI_TITLE_STREAM, the decoder (makeindata.o's
-                         section .text.high), and the logo's unpacker
-                         and packed logo (makeindata_logo.o). These are
-                         read or run while page 1 is written and before
-                         page 2 is cleared, so they have to lie between
-                         $4000 and $5FFF, which art's size gives them.
+      high  after art    MI_TITLE_STREAM, and the packed logo and the
+                         rest of makeindata_logo.o's data. These are
+                         read while page 1 is written and before page 2
+                         is cleared, so they have to lie between $4000
+                         and $5FFF, which art's size gives them. The
+                         decoder (makeindata.o's section .text.high)
+                         and the logo's unpacker run in that time and
+                         belong here too, and they're in over until
+                         they fit.
 
     The original's file runs to $5434, so the region image, which holds
     art and high, ends there. What doesn't fit goes in the region over,

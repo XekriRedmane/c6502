@@ -22,8 +22,9 @@
     and its library fills $B700-$BAFF, below its file buffer at $BB00.
     What doesn't fit goes in the region over, at $D000-$FFEF, where
     ProDOS sits, so that the program can't run until over is empty.
-    over holds 144 bytes. The helpers' text, startup_error (25 bytes),
-    is there because the helpers are 6 bytes too long for page1. What
+    over holds 144 bytes. The helpers' error message, startup_error
+    (25 bytes, in .rodata.page1), is there because the helpers are 6
+    bytes too long for page1 with it. What
     the script doesn't name, which is the linker's __zp_init (119
     bytes), is there because the file would be 39 bytes too long with
     it. The linker writes __zp_init because .page1 and .mlib have load

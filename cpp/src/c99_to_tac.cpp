@@ -2136,6 +2136,13 @@ void Translator::write_volatile_var(const std::string& name, const Val& src, Ins
 
 // Lowers `T x = e;` at block scope for an initializer that isn't a list.
 void Translator::init_scalar(const c99::Type_var_decl& vd, Instrs& instrs) {
+  if (copy_by_loop(vd.data_type, true, held_automatically(*vd.init))) {
+    const CopyPlace src = struct_place(*vd.init, instrs);
+    emit_copy_bytes(CopyPlace{.name = vd.name}, src, sizeof_c99(unqualified(vd.data_type), types),
+                    is_volatile_quals(vd.data_type) || is_volatile_quals(data_type_of(*vd.init)),
+                    instrs);
+    return;
+  }
   const Val init_val = translate_value(*vd.init, instrs);
   if (volatile_scalar(c99::Var{.name = vd.name})) {
     write_volatile_var(vd.name, init_val, instrs);
@@ -2226,6 +2233,7 @@ tac::Function Translator::translate_function_decl(const c99::Type_function_decl&
   }
   std::optional<std::string> prior = std::move(sret_param);
   sret_param = sret;
+  copy_temps = OrderedMap<std::string, tac::Var>{};
   Instrs instrs;
   translate_block(**fd.body, instrs);
   sret_param = std::move(prior);

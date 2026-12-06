@@ -1291,6 +1291,27 @@ facts cut across the whole translation.
   through asm2, which `asm_emit` writes as several instructions. No width
   tagging — the 6502 is an 8-bit machine, every operand is one
   byte. That makes `tac_to_asm` the single home of all multi-byte
+A copy of a struct or union of at least `kCopyLoopBytes` (4) bytes
+between static objects and objects reached through pointers, and a
+copy of any struct or union of more than 255 bytes, is made by
+`emit_copy_bytes` (cpp/src/c99_to_tac_lvalues.cpp) with a loop for
+each 256 bytes, which counts a byte index down and moves one byte from
+the source's place to the destination's in each pass (`copy_by_loop`).
+Any other copy is a `Copy`, `Load`, or `Store` of the whole value,
+which tac_to_asm unrolls a byte at a time, so that the optimizer can
+follow the value of a local through it. The loop covers an
+assignment, an initializer, a `return` through the sret pointer,
+either arm of a `?:`, and a read of `*p`, `a[i]`, `s.m`, or `p->m`
+into a temporary, such as an argument. A place is a variable, or a
+member of one at a constant offset, by name, or any other lvalue by
+its address, so a copy from one object to another needs no temporary
+of the struct's size. Under `-O` the loop is `DEY; LDA a,Y; STA b,Y;
+TYA; BNE` on named places and `(zp),Y` through pointers. An
+assignment whose value goes unused (`translate_effect`) copies nothing
+back out of its destination. The loops of a function share their
+temporaries (`copy_temp`). The comment at `kCopyLoopBytes` has the
+measurements.
+
   lowering: for each TAC instruction whose operands are wider than
   1 byte, the translator emits a sequence of byte-level asm atoms,
   typically one pass per byte with the 6502's carry flag threading

@@ -164,16 +164,16 @@ fun3:
 fun4:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -183,34 +183,84 @@ fun4:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$04
+   LDY   #$01
+   STA   (FP),Y
+.copy@0:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_4
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_4
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_4
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_4+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_4+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_4+3
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@0
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -223,16 +273,16 @@ fun4:
 fun5:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -242,37 +292,84 @@ fun5:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$05
+   LDY   #$01
+   STA   (FP),Y
+.copy@1:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_5
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_5
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_5
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_5+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_5+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_5+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_5+4
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@1
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -285,16 +382,16 @@ fun5:
 fun6:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -304,40 +401,84 @@ fun6:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$06
+   LDY   #$01
+   STA   (FP),Y
+.copy@2:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_6
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_6
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_6
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_6+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_6+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_6+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_6+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_6+5
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@2
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -350,16 +491,16 @@ fun6:
 fun7:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -369,43 +510,84 @@ fun7:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$07
+   LDY   #$01
+   STA   (FP),Y
+.copy@3:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_7
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_7
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_7
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_7+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_7+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_7+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_7+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_7+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_7+6
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@3
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -418,16 +600,16 @@ fun7:
 fun8:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -437,46 +619,84 @@ fun8:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$08
+   LDY   #$01
+   STA   (FP),Y
+.copy@4:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_8
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_8
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_8
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_8+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_8+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_8+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_8+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_8+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_8+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_8+7
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@4
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -489,16 +709,16 @@ fun8:
 fun9:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -508,49 +728,84 @@ fun9:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$09
+   LDY   #$01
+   STA   (FP),Y
+.copy@5:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_9
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_9
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_9
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_9+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_9+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+8
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@5
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -563,16 +818,16 @@ fun9:
 fun10:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -582,52 +837,84 @@ fun10:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$0A
+   LDY   #$01
+   STA   (FP),Y
+.copy@6:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_10
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_10
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_10
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_10+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_10+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+9
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@6
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -640,16 +927,16 @@ fun10:
 fun11:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -659,55 +946,84 @@ fun11:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$0B
+   LDY   #$01
+   STA   (FP),Y
+.copy@7:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_11
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_11
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_11
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_11+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_11+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+10
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@7
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -720,16 +1036,16 @@ fun11:
 fun12:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -739,58 +1055,84 @@ fun12:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$0C
+   LDY   #$01
+   STA   (FP),Y
+.copy@8:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_12
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_12
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_12
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_12+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_12+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+11
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@8
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -803,16 +1145,16 @@ fun12:
 fun13:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -822,61 +1164,84 @@ fun13:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$0D
+   LDY   #$01
+   STA   (FP),Y
+.copy@9:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_13
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_13
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_13
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_13+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_13+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+12
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@9
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -889,16 +1254,16 @@ fun13:
 fun14:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -908,64 +1273,84 @@ fun14:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$0E
+   LDY   #$01
+   STA   (FP),Y
+.copy@10:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_14
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_14
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_14
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_14+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_14+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+13
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@10
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -978,16 +1363,16 @@ fun14:
 fun15:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -997,67 +1382,84 @@ fun15:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$0F
+   LDY   #$01
+   STA   (FP),Y
+.copy@11:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_15
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_15
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_15
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_15+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_15+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+14
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@11
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -1070,16 +1472,16 @@ fun15:
 fun16:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -1089,70 +1491,84 @@ fun16:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$10
+   LDY   #$01
+   STA   (FP),Y
+.copy@12:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_16
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_16
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_16
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_16+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_16+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+15
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@12
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -1165,16 +1581,16 @@ fun16:
 fun17:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -1184,73 +1600,84 @@ fun17:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$11
+   LDY   #$01
+   STA   (FP),Y
+.copy@13:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_17
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_17
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_17
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_17+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_17+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+16
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@13
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -1263,16 +1690,16 @@ fun17:
 fun18:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -1282,76 +1709,84 @@ fun18:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$12
+   LDY   #$01
+   STA   (FP),Y
+.copy@14:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_18
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_18
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_18
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_18+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_18+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+17
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@14
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -1364,16 +1799,16 @@ fun18:
 fun19:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -1383,79 +1818,84 @@ fun19:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$13
+   LDY   #$01
+   STA   (FP),Y
+.copy@15:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_19
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_19
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_19
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_19+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_19+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+18
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@15
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -1468,16 +1908,16 @@ fun19:
 fun20:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -1487,82 +1927,84 @@ fun20:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$14
+   LDY   #$01
+   STA   (FP),Y
+.copy@16:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_20
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_20
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_20
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_20+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_20+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+18
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+19
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@16
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -1575,16 +2017,16 @@ fun20:
 fun21:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -1594,85 +2036,84 @@ fun21:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$15
+   LDY   #$01
+   STA   (FP),Y
+.copy@17:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_21
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_21
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_21
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_21+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_21+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+18
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+19
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+20
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@17
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -1685,16 +2126,16 @@ fun21:
 fun22:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -1704,88 +2145,84 @@ fun22:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$16
+   LDY   #$01
+   STA   (FP),Y
+.copy@18:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_22
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_22
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_22
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_22+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_22+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+18
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+19
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+20
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+21
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@18
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -1798,16 +2235,16 @@ fun22:
 fun23:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -1817,91 +2254,84 @@ fun23:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$17
+   LDY   #$01
+   STA   (FP),Y
+.copy@19:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_23
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_23
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_23
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_23+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_23+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+18
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+19
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+20
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+21
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+22
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@19
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -1914,16 +2344,16 @@ fun23:
 fun24:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
+   ; prologue: 2 arg bytes, 10 local bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$0C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$0B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -1933,94 +2363,84 @@ fun24:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$18
+   LDY   #$01
+   STA   (FP),Y
+.copy@20:
+   SEC
+   SBC   #$01
+   LDY   #$01
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<globvar_24
+   INY
+   STA   (FP),Y
+   LDA   #>globvar_24
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_24
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
+   LDA   (FP),Y
+   CLC
+   LDY   #$02
+   ADC   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0E
+   LDA   (FP),Y
+   LDY   #$03
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$08
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   globvar_24+1
    INY
-   STA   (DPTR),Y
-   LDA   globvar_24+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+18
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+19
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+20
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+21
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+22
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+23
-   INY
-   STA   (DPTR),Y
+   LDA   (FP),Y
+   BNE   .copy@20
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY

@@ -142,16 +142,16 @@ return_small_struct:
 return_nested_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 41 local bytes
+   ; prologue: 2 arg bytes, 51 local bytes
    SEC
    LDA   SSP
-   SBC   #$2B
+   SBC   #$35
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$2A
+   LDY   #$34
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -437,67 +437,84 @@ return_nested_struct:
    LDY   #$03
    STA   (DPTR),Y
 .if_end@0:
+   LDA   #$0F
+   LDY   #$2A
+   STA   (FP),Y
+.copy@1:
+   SEC
+   SBC   #$01
+   LDY   #$2A
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<@3.ret
+   INY
+   STA   (FP),Y
+   LDA   #>@3.ret
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$2B
+   ADC   (FP),Y
+   LDY   #$2F
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
    LDY   #$2C
+   ADC   (FP),Y
+   LDY   #$30
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   @3.ret
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$31
+   STA   (FP),Y
+   LDY   #$36
+   LDA   (FP),Y
+   CLC
+   LDY   #$2B
+   ADC   (FP),Y
+   LDY   #$32
+   STA   (FP),Y
+   LDY   #$37
+   LDA   (FP),Y
+   LDY   #$2C
+   ADC   (FP),Y
+   LDY   #$33
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$31
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   @3.ret+1
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+2
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+3
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+4
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+5
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+6
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+7
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+8
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+9
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+10
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+11
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+12
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+13
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+14
-   INY
-   STA   (DPTR),Y
+   LDY   #$2A
+   LDA   (FP),Y
+   BNE   .copy@1
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$2D
+   ADC   #$37
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2A
+   LDY   #$34
    LDA   (FP),Y
    TAX
    INY

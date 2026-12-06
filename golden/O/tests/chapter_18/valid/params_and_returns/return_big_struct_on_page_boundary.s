@@ -4,12 +4,14 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
 __local_main__1	EQU	$81
-__local_main__addr_%15	EQU	$82
+__local_main__addr_%21	EQU	$82
 __local_main__x	EQU	$94
+__local_return_struct__0	EQU	$A6
+__local_return_struct__1	EQU	$A7
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__addr_%15,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__x,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__34,__local_main__35,__local_main__36,__local_main__37 indirect=false in_cycle=false
-; def return_struct params= locals= indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__addr_%21,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__x,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__34,__local_main__35,__local_main__36,__local_main__37 indirect=false in_cycle=false
+; def return_struct params= locals=__local_return_struct__0,__local_return_struct__1 indirect=false in_cycle=false
 ; call main -> return_struct
 ; item return_struct section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -46,66 +48,24 @@ return_struct:
    STA   on_page_boundary+8
    LDA   #$FD
    STA   on_page_boundary+7
-   INY
+   LDA   #$12
+   STA   __local_return_struct__1
+.copy@0:
+   DEC   __local_return_struct__1
+   LDX   __local_return_struct__1
+   LDA   on_page_boundary,X
+   STA   __local_return_struct__0
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   on_page_boundary
-   LDY   #$00
+   LDA   __local_return_struct__0
+   LDY   __local_return_struct__1
    STA   (DPTR),Y
-   LDA   on_page_boundary+1
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+2
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+3
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+4
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+5
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+6
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+7
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+8
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+9
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+10
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+11
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+12
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+13
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+14
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+15
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+16
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+17
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@0
 
    ; epilogue
    CLC
@@ -128,9 +88,9 @@ return_struct:
 main:
    SUBROUTINE
 
-   LDA   #<__local_main__addr_%15
+   LDA   #<__local_main__addr_%21
    STA   __local_main__0
-   LDA   #>__local_main__addr_%15
+   LDA   #>__local_main__addr_%21
    STA   __local_main__1
    SEC
    LDA   SSP
@@ -146,41 +106,41 @@ main:
    INY
    STA   (SSP),Y
    JSR   return_struct
-   LDA   __local_main__addr_%15
+   LDA   __local_main__addr_%21
    STA   __local_main__x
-   LDA   __local_main__addr_%15+1
+   LDA   __local_main__addr_%21+1
    STA   __local_main__x+1
-   LDA   __local_main__addr_%15+2
+   LDA   __local_main__addr_%21+2
    STA   __local_main__x+2
-   LDA   __local_main__addr_%15+3
+   LDA   __local_main__addr_%21+3
    STA   __local_main__x+3
-   LDA   __local_main__addr_%15+4
+   LDA   __local_main__addr_%21+4
    STA   __local_main__x+4
-   LDA   __local_main__addr_%15+5
+   LDA   __local_main__addr_%21+5
    STA   __local_main__x+5
-   LDA   __local_main__addr_%15+6
+   LDA   __local_main__addr_%21+6
    STA   __local_main__x+6
-   LDA   __local_main__addr_%15+7
+   LDA   __local_main__addr_%21+7
    STA   __local_main__x+7
-   LDA   __local_main__addr_%15+8
+   LDA   __local_main__addr_%21+8
    STA   __local_main__x+8
-   LDA   __local_main__addr_%15+9
+   LDA   __local_main__addr_%21+9
    STA   __local_main__x+9
-   LDA   __local_main__addr_%15+10
+   LDA   __local_main__addr_%21+10
    STA   __local_main__x+10
-   LDA   __local_main__addr_%15+11
+   LDA   __local_main__addr_%21+11
    STA   __local_main__x+11
-   LDA   __local_main__addr_%15+12
+   LDA   __local_main__addr_%21+12
    STA   __local_main__x+12
-   LDA   __local_main__addr_%15+13
+   LDA   __local_main__addr_%21+13
    STA   __local_main__x+13
-   LDA   __local_main__addr_%15+14
+   LDA   __local_main__addr_%21+14
    STA   __local_main__x+14
-   LDA   __local_main__addr_%15+15
+   LDA   __local_main__addr_%21+15
    STA   __local_main__x+15
-   LDA   __local_main__addr_%15+16
+   LDA   __local_main__addr_%21+16
    STA   __local_main__x+16
-   LDA   __local_main__addr_%15+17
+   LDA   __local_main__addr_%21+17
    STA   __local_main__x+17
    LDY   #$00
    LDX   #$00
@@ -197,70 +157,70 @@ main:
    LDA   __local_main__x,Y
    STA   __local_main__0
    CPX   #$00
-   BNE   .if_else@1
+   BNE   .if_else@2
    CPY   #$07
-   BNE   .if_else@1
+   BNE   .if_else@2
    LDA   #$00
    CMP   #$FF
    BNE   .jcmp_skip@1
    LDA   __local_main__0
    CMP   #$FD
-   BEQ   .if_end@0
+   BEQ   .if_end@1
 .jcmp_skip@1:
    LDX   #$00
    LDA   #$01
    RTS
-.if_else@1:
+.if_else@2:
    CPX   #$00
-   BNE   .if_else@4
+   BNE   .if_else@5
    CPY   #$08
-   BNE   .if_else@4
+   BNE   .if_else@5
    LDA   #$00
    CMP   #$FF
    BNE   .jcmp_skip@2
    LDA   __local_main__0
    CMP   #$FE
-   BEQ   .if_end@3
+   BEQ   .if_end@4
 .jcmp_skip@2:
    LDX   #$00
    LDA   #$02
    RTS
-.if_else@4:
+.if_else@5:
    CPX   #$00
-   BNE   .if_else@7
+   BNE   .if_else@8
    CPY   #$09
-   BNE   .if_else@7
+   BNE   .if_else@8
    LDA   #$00
    CMP   #$FF
    BNE   .jcmp_skip@3
    LDA   __local_main__0
    CMP   #$FF
-   BEQ   .if_end@6
+   BEQ   .if_end@7
 .jcmp_skip@3:
    LDX   #$00
    LDA   #$03
    RTS
-.if_else@7:
+.if_else@8:
    CPX   #$00
-   BNE   .if_else@10
+   BNE   .if_else@11
    CPY   #$11
-   BNE   .if_else@10
+   BNE   .if_else@11
    CMP   #$0C
-   BEQ   .if_end@9
+   BEQ   .if_end@10
    LDX   #$00
    LDA   #$04
    RTS
-.if_else@10:
+.if_else@11:
    ORA   #$00
-   BEQ   .if_end@12
+   BEQ   .if_end@13
    LDX   #$00
    LDA   #$05
    RTS
-.if_end@12:
-.if_end@9:
-.if_end@6:
-.if_end@3:
-.if_end@0:
+.if_end@13:
+.if_end@10:
+.if_end@7:
+.if_end@4:
+.if_end@1:
    INY
    BNE   .loop@0_start
    INX

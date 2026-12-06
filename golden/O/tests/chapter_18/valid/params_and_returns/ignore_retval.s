@@ -4,17 +4,17 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
 __local_main__1	EQU	$81
-__local_main__addr_%22	EQU	$88
-__local_main__addr_%24	EQU	$8A
-__local_main__addr_%29	EQU	$8C
-__local_main__addr_%31	EQU	$9A
+__local_main__addr_%28	EQU	$88
+__local_main__addr_%30	EQU	$8A
+__local_main__addr_%35	EQU	$8C
+__local_main__addr_%37	EQU	$9A
 __local_return_in_mem__0	EQU	$A8
 __local_return_in_mem__1	EQU	$A9
 __local_return_in_mem__2	EQU	$AA
 __local_return_in_mem__3	EQU	$AB
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__addr_%22,__local_main__9,__local_main__addr_%24,__local_main__11,__local_main__addr_%29,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__addr_%31,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__34,__local_main__35,__local_main__36,__local_main__37,__local_main__38,__local_main__39 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__addr_%28,__local_main__9,__local_main__addr_%30,__local_main__11,__local_main__addr_%35,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__addr_%37,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__34,__local_main__35,__local_main__36,__local_main__37,__local_main__38,__local_main__39 indirect=false in_cycle=false
 ; def return_in_mem params= locals=__local_return_in_mem__0,__local_return_in_mem__1,__local_return_in_mem__2,__local_return_in_mem__3,__local_return_in_mem__4,__local_return_in_mem__5,__local_return_in_mem__6,__local_return_in_mem__7 indirect=false in_cycle=false
 ; def return_in_reg params= locals= indirect=false in_cycle=false
 ; call main -> return_in_mem
@@ -196,54 +196,24 @@ return_in_mem:
    ROL   globl2+12
    ROL
    STA   globl2+13
+   LDA   #$0E
+   STA   __local_return_in_mem__1
+.copy@0:
+   DEC   __local_return_in_mem__1
+   LDX   __local_return_in_mem__1
+   LDA   globl2,X
+   STA   __local_return_in_mem__0
    LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globl2
-   LDY   #$00
+   LDA   __local_return_in_mem__0
+   LDY   __local_return_in_mem__1
    STA   (DPTR),Y
-   LDA   globl2+1
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+2
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+3
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+4
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+5
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+6
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+7
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+8
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+9
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+10
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+11
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+12
-   INY
-   STA   (DPTR),Y
-   LDA   globl2+13
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@0
 
    ; epilogue
    CLC
@@ -266,9 +236,9 @@ return_in_mem:
 main:
    SUBROUTINE
 
-   LDA   #<__local_main__addr_%22
+   LDA   #<__local_main__addr_%28
    STA   __local_main__0
-   LDA   #>__local_main__addr_%22
+   LDA   #>__local_main__addr_%28
    STA   __local_main__1
    SEC
    LDA   SSP
@@ -284,9 +254,9 @@ main:
    INY
    STA   (SSP),Y
    JSR   return_in_reg
-   LDA   #<__local_main__addr_%24
+   LDA   #<__local_main__addr_%30
    STA   __local_main__0
-   LDA   #>__local_main__addr_%24
+   LDA   #>__local_main__addr_%30
    STA   __local_main__1
    SEC
    LDA   SSP
@@ -306,15 +276,15 @@ main:
    BNE   .jcmp_skip@0
    LDA   globl
    CMP   #$02
-   BEQ   .if_end@0
+   BEQ   .if_end@1
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS
-.if_end@0:
-   LDA   #<__local_main__addr_%29
+.if_end@1:
+   LDA   #<__local_main__addr_%35
    STA   __local_main__0
-   LDA   #>__local_main__addr_%29
+   LDA   #>__local_main__addr_%35
    STA   __local_main__1
    SEC
    LDA   SSP
@@ -330,9 +300,9 @@ main:
    INY
    STA   (SSP),Y
    JSR   return_in_mem
-   LDA   #<__local_main__addr_%31
+   LDA   #<__local_main__addr_%37
    STA   __local_main__0
-   LDA   #>__local_main__addr_%31
+   LDA   #>__local_main__addr_%37
    STA   __local_main__1
    SEC
    LDA   SSP
@@ -380,12 +350,12 @@ main:
    BNE   .main@jthread@1
    LDA   globl2+10
    CMP   #$C0
-   BEQ   .if_end@5
+   BEQ   .if_end@6
 .main@jthread@1:
    LDX   #$00
    LDA   #$02
    RTS
-.if_end@5:
+.if_end@6:
    LDX   #$00
    TXA
    RTS

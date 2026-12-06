@@ -123,7 +123,7 @@ end
 job examples/ali_baba/hrcg.c
 run ["c6502", "examples/ali_baba/hrcg.c", "-I", "examples/ali_baba", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 673ea24b43142feb49abb0cb1e90dd62d28aa4e4ced3eb99c7b32df8e7f0dfa2 86587
+file out.txt sha256 c80652a2d4286f05818405697ca1e171500479795cff175e850bc41d65fa584f 90037
 end
 job examples/ali_baba/init.c
 run ["c6502", "examples/ali_baba/init.c", "-I", "examples/ali_baba", "--tac", "-o", "out.txt"]
@@ -4023,7 +4023,7 @@ end
 job tests/chapter_18/valid/extra_credit/union_copy/copy_non_scalar_members.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/union_copy/copy_non_scalar_members.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 cefbfbfd704a8fa8b387c54d8d12a4d1b7744d72d66a803ff8c2eaea1a6edf55 22971
+file out.txt sha256 8c928279c4251d9e756a651dd55f78b52190164d954cc155b0e7056b6c490e8f 24361
 end
 job tests/chapter_18/valid/extra_credit/union_copy/copy_thru_pointer.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/union_copy/copy_thru_pointer.c", "--tac", "-o", "out.txt"]
@@ -4108,7 +4108,7 @@ end
 job tests/chapter_18/valid/no_structure_parameters/libraries/param_struct_pointer.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/libraries/param_struct_pointer.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 8d489dc7e360880d7fbb881b4f5dfe9b01d7f075ab4a2b7a384825c5261a44e8 6375
+file out.txt sha256 ae676b28344868854d2d751c16e6a49c6e50cf0755bdb2bc2a269b8662ece53c 7583
 end
 job tests/chapter_18/valid/no_structure_parameters/libraries/param_struct_pointer_client.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/libraries/param_struct_pointer_client.c", "--tac", "-o", "out.txt"]
@@ -4223,22 +4223,22 @@ end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 4a514d83e0c1088b9b146fe04c47a39ebd5263d7c1b03263b59e36671d6c834e 35290
+file out.txt sha256 26a1a8b12724e446aa1ac82cfecce762a81ee8cb12cbcaa975cf927d30ecde83 36999
 end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_through_pointer.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_through_pointer.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 f6c456d3593577c21857e73d751c6642af3f0a9ee11457cc4a5f3ccf3426e071 119616
+file out.txt sha256 c071004c1985a405595a02f72c6b01164c633156492bedcc066fc1cff4c83bd2 122057
 end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_with_arrow_operator.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_with_arrow_operator.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 00194403905c0f8ed66db0dfda28dd2f2c284e9775b3faa3de22c8dc67fe3b9b 74980
+file out.txt sha256 8a53c85a4f1001b5fc1818de0bc1618ce02750e855458a9ad8ded14386916e6f 76202
 end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_with_dot_operator.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_with_dot_operator.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 26e816d64b83a3e8311ba3627d9bc522d2e8cf27c602500f858e12435365d374 139534
+file out.txt sha256 d4114b39e80bee509972bc2a7817adc429b9902926a0204a47f21f4793a0e302 140940
 end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/stack_clobber.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/struct_copy/stack_clobber.c", "--tac", "-o", "out.txt"]
@@ -4318,12 +4318,12 @@ end
 job tests/chapter_18/valid/params_and_returns/ignore_retval.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/ignore_retval.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 91d78588455c0a9ee546dc3d22afb7eaed224aa6cdc8a46b05cb72cd462a0c47 13059
+file out.txt sha256 b612ae6cd540a8faba0f5634c1710e269b9a81bbf50561dc852dfc4a43ee5832 14584
 end
 job tests/chapter_18/valid/params_and_returns/libraries/access_retval_members.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/access_retval_members.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 6fac14467041a06afe8865d8d7f06cf10acdf3cb2589079819288d188de18bb3 6660
+file out.txt sha256 3a86015a3b6180bc1a0715ac8442c2bfa7d11af9ce6bde1ace26a54eb4b1099c 8185
 end
 job tests/chapter_18/valid/params_and_returns/libraries/access_retval_members_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/access_retval_members_client.c", "--tac", "-o", "out.txt"]
@@ -4353,7 +4353,7 @@ end
 job tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 a3a0bb323a4bd9f9442afe69ab4569eb8321390d03e0190d8092f53d45834dd3 8874
+file out.txt sha256 05fb31ace2b9d2fec3cc379e4423f5ed3017ee033118c78c6c0f3e37d0c3f990 40955
 end
 job tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c", "--tac", "-o", "out.txt"]
@@ -4363,7 +4363,7 @@ end
 job tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 abb10a7cb59a54684d4c6fc5cfc45feec585310eb061d76c7b498b21591bd025 13681
+file out.txt sha256 ada329b3cef7d5b82d6985fa55890b26524a2b59e37b947e7d41562349af24e3 15208
 end
 job tests/chapter_18/valid/params_and_returns/return_incomplete_type.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_incomplete_type.c", "--tac", "-o", "out.txt"]
@@ -4383,7 +4383,7 @@ end
 job tests/chapter_18/valid/params_and_returns/return_struct_on_page_boundary.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_struct_on_page_boundary.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 b40145c4c7f997b986f2131e1a302d30f74bf83cacfe44e0cb1a6bff06949b31 10720
+file out.txt sha256 ed87a9521920e2bc951897bf96fa2a45ab68f14d0219a33c3aac368972684914 12245
 end
 job tests/chapter_18/valid/params_and_returns/simple.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/simple.c", "--tac", "-o", "out.txt"]

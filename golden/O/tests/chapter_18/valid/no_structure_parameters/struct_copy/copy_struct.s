@@ -156,24 +156,15 @@ test_auto@tail0:
 test_static:
    SUBROUTINE
 
-   LDA   @5.x
-   STA   @6.y
-   LDA   @5.x+1
-   STA   @6.y+1
-   LDA   @5.x+2
-   STA   @6.y+2
-   LDA   @5.x+3
-   STA   @6.y+3
-   LDA   @5.x+4
-   STA   @6.y+4
-   LDA   @5.x+5
-   STA   @6.y+5
-   LDA   @5.x+6
-   STA   @6.y+6
-   LDA   @5.x+7
-   STA   @6.y+7
-   LDA   @5.x+8
-   STA   @6.y+8
+   LDA   #$09
+   STA   __local_test_static__1
+.copy@8:
+   DEC   __local_test_static__1
+   LDX   __local_test_static__1
+   LDA   @5.x,X
+   STA   @6.y,X
+   TXA
+   BNE   .copy@8
    LDA   #<str@1
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@1
@@ -205,10 +196,10 @@ test_static:
    BNE   .test_static@jthread@1
    LDA   __local_test_static__3
    CMP   #$02
-   BEQ   .if_end@12
+   BEQ   .if_end@13
 .test_static@jthread@1:
    JMP   test_auto@tail1
-.if_end@12:
+.if_end@13:
    JMP   test_auto@tail0
 
 test_wonky_size:
@@ -237,9 +228,9 @@ test_wonky_size:
    JSR   strcmp
    STX   __local_test_wonky_size__x_6
    ORA   __local_test_wonky_size__x_6
-   BEQ   .if_end@13
+   BEQ   .if_end@14
    JMP   test_auto@tail1
-.if_end@13:
+.if_end@14:
    JMP   test_auto@tail0
 
 true_flag:
@@ -267,7 +258,7 @@ test_conditional:
    JSR   true_flag
    STX   __local_test_conditional__0
    ORA   __local_test_conditional__0
-   BEQ   .cond_else@14
+   BEQ   .cond_else@15
    LDA   @9.x
    STA   __local_test_conditional__y_0
    LDA   @9.x+1
@@ -286,7 +277,7 @@ test_conditional:
    STA   __local_test_conditional__y_7
    LDA   @9.x+8
    STA   __local_test_conditional__y_8
-.cond_else@14:
+.cond_else@15:
    LDA   __local_test_conditional__y_0
    STA   __local_test_conditional__z
    LDA   __local_test_conditional__y_1
@@ -338,10 +329,10 @@ test_conditional:
    BNE   .test_conditional@jthread@1
    LDA   __local_test_conditional__y_5
    CMP   #$2E
-   BEQ   .if_end@20
+   BEQ   .if_end@21
 .test_conditional@jthread@1:
    JMP   test_auto@tail1
-.if_end@20:
+.if_end@21:
    JMP   test_auto@tail0
 
 main:
@@ -350,33 +341,33 @@ main:
    JSR   test_auto
    STX   __local_main__0
    ORA   __local_main__0
-   BNE   .if_end@21
-   JMP   test_auto@tail0
-.if_end@21:
-   JSR   test_static
-   STX   __local_main__0
-   ORA   __local_main__0
    BNE   .if_end@22
-   LDX   #$00
-   LDA   #$02
-   RTS
+   JMP   test_auto@tail0
 .if_end@22:
-   JSR   test_wonky_size
+   JSR   test_static
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@23
    LDX   #$00
-   LDA   #$03
+   LDA   #$02
    RTS
 .if_end@23:
-   JSR   test_conditional
+   JSR   test_wonky_size
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@24
    LDX   #$00
-   LDA   #$04
+   LDA   #$03
    RTS
 .if_end@24:
+   JSR   test_conditional
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@25
+   LDX   #$00
+   LDA   #$04
+   RTS
+.if_end@25:
    JMP   test_auto@tail1
 
 str@0:

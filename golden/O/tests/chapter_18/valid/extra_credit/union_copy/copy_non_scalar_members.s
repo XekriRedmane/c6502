@@ -41,6 +41,7 @@ __local_test_arrow__7	EQU	$95
 ; call main -> test_dot
 ; call test_arrow -> calloc
 ; item test_dot section=.text local=false zero=false
+; item test_dot@tail0 section=.text local=true zero=false
 ; item test_arrow section=.text local=false zero=false
 ; item test_arrow@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
@@ -97,10 +98,10 @@ test_dot:
    BNE   .jcmp_skip@0
    LDA   __local_test_dot__my_simple_union_0
    CMP   #$01
-   BNE   .test_dot@jthread@1
+   BNE   .tail@0
    LDA   __local_test_dot__my_simple_union_3
    CMP   #$86
-   BNE   .test_dot@jthread@1
+   BNE   .tail@0
    LDA   __local_test_dot__my_simple_union_2
    CMP   #$A0
    BEQ   .if_end@3
@@ -116,21 +117,23 @@ test_dot:
    BNE   .test_dot@jthread@1
    LDA   #$2D
    CMP   #$2D
-   BNE   .test_dot@jthread@1
-   LDA   @7.my_union
-   STA   @8.another_struct
-   STY   @8.another_struct+1
-   LDA   @7.my_union+2
-   STA   @8.another_struct+2
-   STA   @8.another_struct+3
-   LDA   @7.my_union+4
-   STA   @8.another_struct+4
-   LDA   @7.my_union+5
-   STA   @8.another_struct+5
-   LDA   @7.my_union+6
-   STA   @8.another_struct+6
+   BNE   .tail@0
+   LDA   #$08
+   STA   __local_test_dot__my_simple_union_0
+.copy@5:
+   DEC   __local_test_dot__my_simple_union_0
+   LDX   __local_test_dot__my_simple_union_0
+   LDA   @7.my_union,X
+   STA   @8.another_struct,X
    TXA
-   STA   @8.another_struct+7
+   BNE   .copy@5
+   LDA   @8.another_struct+4
+   STA   __local_test_dot__my_simple_union_2
+   LDA   @8.another_struct+5
+   STA   __local_test_dot__my_simple_union_3
+   LDA   @8.another_struct+6
+   STA   __local_test_dot__my_simple_union_0
+   LDA   @8.another_struct+7
    BNE   .test_dot@jthread@1
    LDA   __local_test_dot__my_simple_union_0
    CMP   #$01
@@ -143,15 +146,23 @@ test_dot:
    BNE   .test_dot@jthread@1
    LDA   @8.another_struct
    STA   __local_test_dot__my_simple_union_0
-   TYA
+   LDA   @8.another_struct+1
    BNE   .test_dot@jthread@1
    LDA   __local_test_dot__my_simple_union_0
    CMP   #$2D
-   BEQ   .if_end@7
+   BEQ   .if_end@8
 .test_dot@jthread@1:
+   LDX   #$00
+.tail@0:
    TXA
    RTS
-.if_end@7:
+.if_end@8:
+   JMP   test_dot@tail0
+
+test_dot@tail0:
+   SUBROUTINE
+
+   LDX   #$00
    LDA   #$01
    RTS
 
@@ -286,15 +297,13 @@ test_arrow:
    BNE   .jcmp_skip@2
    LDA   __local_test_arrow__0
    CMP   #$F1
-   BEQ   .if_end@11
+   BEQ   .if_end@12
 .jcmp_skip@2:
    LDX   #$00
    TXA
    RTS
-.if_end@11:
-   LDX   #$00
-   LDA   #$01
-   RTS
+.if_end@12:
+   JMP   test_dot@tail0
 
 test_arrow@run0:
    SUBROUTINE
@@ -315,19 +324,17 @@ main:
    JSR   test_dot
    STX   __local_main__0
    ORA   __local_main__0
-   BNE   .if_end@12
-   LDX   #$00
-   LDA   #$01
-   RTS
-.if_end@12:
+   BNE   .if_end@13
+   JMP   test_dot@tail0
+.if_end@13:
    JSR   test_arrow
    STX   __local_main__0
    ORA   __local_main__0
-   BNE   .if_end@13
+   BNE   .if_end@14
    LDX   #$00
    LDA   #$02
    RTS
-.if_end@13:
+.if_end@14:
    LDX   #$00
    TXA
    RTS

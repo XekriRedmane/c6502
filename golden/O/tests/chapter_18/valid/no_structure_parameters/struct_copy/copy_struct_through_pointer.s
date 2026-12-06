@@ -48,33 +48,24 @@ __local_test_copy_to_and_from_array_elem__5	EQU	$8B
 __local_test_copy_to_and_from_pointer__5	EQU	$8B
 __local_test_copy_to_pointer__1	EQU	$8B
 __local_test_copy_to_and_from_array_elem__6	EQU	$8C
-__local_test_copy_to_and_from_pointer__6	EQU	$8C
+__local_test_copy_to_and_from_pointer__my_struct	EQU	$8C
 __local_test_copy_to_pointer__y_4	EQU	$8C
 __local_test_copy_array_element_with_padding__arr	EQU	$8D
 __local_test_copy_to_and_from_array_elem__7	EQU	$8D
-__local_test_copy_to_and_from_pointer__7	EQU	$8D
 __local_test_copy_to_pointer__y_3	EQU	$8D
-__local_test_copy_to_and_from_array_elem__8	EQU	$8E
+__local_test_copy_to_and_from_array_elem__arr	EQU	$8E
 __local_test_copy_to_pointer__y_2	EQU	$8E
-__local_test_copy_to_and_from_array_elem__9	EQU	$8F
-__local_test_copy_to_and_from_pointer__9	EQU	$8F
 __local_test_copy_to_pointer__y_1	EQU	$8F
-__local_test_copy_to_and_from_array_elem__10	EQU	$90
-__local_test_copy_to_and_from_pointer__10	EQU	$90
 __local_test_copy_to_pointer__y_0	EQU	$90
-__local_test_copy_to_and_from_array_elem__arr	EQU	$91
-__local_test_copy_to_and_from_pointer__11	EQU	$91
-__local_test_copy_to_and_from_pointer__12	EQU	$92
 __local_test_copy_from_array_elem__arr	EQU	$93
-__local_test_copy_to_and_from_pointer__my_struct	EQU	$93
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def test_copy_array_element_with_padding params= locals=__local_test_copy_array_element_with_padding__0,__local_test_copy_array_element_with_padding__1,__local_test_copy_array_element_with_padding__elem_4,__local_test_copy_array_element_with_padding__elem_3,__local_test_copy_array_element_with_padding__elem_2,__local_test_copy_array_element_with_padding__elem_1,__local_test_copy_array_element_with_padding__elem_0,__local_test_copy_array_element_with_padding__arr,__local_test_copy_array_element_with_padding__3,__local_test_copy_array_element_with_padding__4,__local_test_copy_array_element_with_padding__5,__local_test_copy_array_element_with_padding__6,__local_test_copy_array_element_with_padding__7,__local_test_copy_array_element_with_padding__8,__local_test_copy_array_element_with_padding__9,__local_test_copy_array_element_with_padding__10,__local_test_copy_array_element_with_padding__11,__local_test_copy_array_element_with_padding__12,__local_test_copy_array_element_with_padding__13,__local_test_copy_array_element_with_padding__14,__local_test_copy_array_element_with_padding__15,__local_test_copy_array_element_with_padding__16 indirect=false in_cycle=false
 ; def test_copy_from_array_elem params= locals=__local_test_copy_from_array_elem__0,__local_test_copy_from_array_elem__1,__local_test_copy_from_array_elem__2,__local_test_copy_from_array_elem__3,__local_test_copy_from_array_elem__x,__local_test_copy_from_array_elem__5,__local_test_copy_from_array_elem__6,__local_test_copy_from_array_elem__7,__local_test_copy_from_array_elem__8,__local_test_copy_from_array_elem__9,__local_test_copy_from_array_elem__10,__local_test_copy_from_array_elem__11,__local_test_copy_from_array_elem__12,__local_test_copy_from_array_elem__arr,__local_test_copy_from_array_elem__14,__local_test_copy_from_array_elem__15,__local_test_copy_from_array_elem__16,__local_test_copy_from_array_elem__17,__local_test_copy_from_array_elem__18,__local_test_copy_from_array_elem__19,__local_test_copy_from_array_elem__20,__local_test_copy_from_array_elem__21,__local_test_copy_from_array_elem__22,__local_test_copy_from_array_elem__23,__local_test_copy_from_array_elem__24,__local_test_copy_from_array_elem__25,__local_test_copy_from_array_elem__26,__local_test_copy_from_array_elem__27,__local_test_copy_from_array_elem__28,__local_test_copy_from_array_elem__29,__local_test_copy_from_array_elem__30,__local_test_copy_from_array_elem__31,__local_test_copy_from_array_elem__32,__local_test_copy_from_array_elem__33,__local_test_copy_from_array_elem__34,__local_test_copy_from_array_elem__35,__local_test_copy_from_array_elem__36,__local_test_copy_from_array_elem__37,__local_test_copy_from_array_elem__38,__local_test_copy_from_array_elem__39 indirect=false in_cycle=false
 ; def test_copy_from_pointer params= locals=__local_test_copy_from_pointer__0,__local_test_copy_from_pointer__1,__local_test_copy_from_pointer__2,__local_test_copy_from_pointer__3,__local_test_copy_from_pointer__x,__local_test_copy_from_pointer__5,__local_test_copy_from_pointer__6,__local_test_copy_from_pointer__7,__local_test_copy_from_pointer__8,__local_test_copy_from_pointer__9,__local_test_copy_from_pointer__10,__local_test_copy_from_pointer__11,__local_test_copy_from_pointer__12 indirect=false in_cycle=false
-; def test_copy_to_and_from_array_elem params= locals=__local_test_copy_to_and_from_array_elem__0,__local_test_copy_to_and_from_array_elem__1,__local_test_copy_to_and_from_array_elem__2,__local_test_copy_to_and_from_array_elem__3,__local_test_copy_to_and_from_array_elem__4,__local_test_copy_to_and_from_array_elem__5,__local_test_copy_to_and_from_array_elem__6,__local_test_copy_to_and_from_array_elem__7,__local_test_copy_to_and_from_array_elem__8,__local_test_copy_to_and_from_array_elem__9,__local_test_copy_to_and_from_array_elem__10,__local_test_copy_to_and_from_array_elem__arr,__local_test_copy_to_and_from_array_elem__12,__local_test_copy_to_and_from_array_elem__13,__local_test_copy_to_and_from_array_elem__14,__local_test_copy_to_and_from_array_elem__15,__local_test_copy_to_and_from_array_elem__16,__local_test_copy_to_and_from_array_elem__17,__local_test_copy_to_and_from_array_elem__18,__local_test_copy_to_and_from_array_elem__19,__local_test_copy_to_and_from_array_elem__20,__local_test_copy_to_and_from_array_elem__21,__local_test_copy_to_and_from_array_elem__22,__local_test_copy_to_and_from_array_elem__23,__local_test_copy_to_and_from_array_elem__24,__local_test_copy_to_and_from_array_elem__25,__local_test_copy_to_and_from_array_elem__26,__local_test_copy_to_and_from_array_elem__27,__local_test_copy_to_and_from_array_elem__28,__local_test_copy_to_and_from_array_elem__29,__local_test_copy_to_and_from_array_elem__30,__local_test_copy_to_and_from_array_elem__31,__local_test_copy_to_and_from_array_elem__32,__local_test_copy_to_and_from_array_elem__33,__local_test_copy_to_and_from_array_elem__34,__local_test_copy_to_and_from_array_elem__35,__local_test_copy_to_and_from_array_elem__36,__local_test_copy_to_and_from_array_elem__37 indirect=false in_cycle=false
-; def test_copy_to_and_from_pointer params= locals=__local_test_copy_to_and_from_pointer__0,__local_test_copy_to_and_from_pointer__1,__local_test_copy_to_and_from_pointer__2,__local_test_copy_to_and_from_pointer__3,__local_test_copy_to_and_from_pointer__4,__local_test_copy_to_and_from_pointer__5,__local_test_copy_to_and_from_pointer__6,__local_test_copy_to_and_from_pointer__7,__local_test_copy_to_and_from_pointer__8,__local_test_copy_to_and_from_pointer__9,__local_test_copy_to_and_from_pointer__10,__local_test_copy_to_and_from_pointer__11,__local_test_copy_to_and_from_pointer__12,__local_test_copy_to_and_from_pointer__my_struct,__local_test_copy_to_and_from_pointer__14,__local_test_copy_to_and_from_pointer__15,__local_test_copy_to_and_from_pointer__16,__local_test_copy_to_and_from_pointer__17,__local_test_copy_to_and_from_pointer__18,__local_test_copy_to_and_from_pointer__19,__local_test_copy_to_and_from_pointer__20,__local_test_copy_to_and_from_pointer__21 indirect=false in_cycle=false
+; def test_copy_to_and_from_array_elem params= locals=__local_test_copy_to_and_from_array_elem__0,__local_test_copy_to_and_from_array_elem__1,__local_test_copy_to_and_from_array_elem__2,__local_test_copy_to_and_from_array_elem__3,__local_test_copy_to_and_from_array_elem__4,__local_test_copy_to_and_from_array_elem__5,__local_test_copy_to_and_from_array_elem__6,__local_test_copy_to_and_from_array_elem__7,__local_test_copy_to_and_from_array_elem__arr,__local_test_copy_to_and_from_array_elem__9,__local_test_copy_to_and_from_array_elem__10,__local_test_copy_to_and_from_array_elem__11,__local_test_copy_to_and_from_array_elem__12,__local_test_copy_to_and_from_array_elem__13,__local_test_copy_to_and_from_array_elem__14,__local_test_copy_to_and_from_array_elem__15,__local_test_copy_to_and_from_array_elem__16,__local_test_copy_to_and_from_array_elem__17,__local_test_copy_to_and_from_array_elem__18,__local_test_copy_to_and_from_array_elem__19,__local_test_copy_to_and_from_array_elem__20,__local_test_copy_to_and_from_array_elem__21,__local_test_copy_to_and_from_array_elem__22,__local_test_copy_to_and_from_array_elem__23,__local_test_copy_to_and_from_array_elem__24,__local_test_copy_to_and_from_array_elem__25,__local_test_copy_to_and_from_array_elem__26,__local_test_copy_to_and_from_array_elem__27,__local_test_copy_to_and_from_array_elem__28,__local_test_copy_to_and_from_array_elem__29,__local_test_copy_to_and_from_array_elem__30,__local_test_copy_to_and_from_array_elem__31,__local_test_copy_to_and_from_array_elem__32,__local_test_copy_to_and_from_array_elem__33,__local_test_copy_to_and_from_array_elem__34 indirect=false in_cycle=false
+; def test_copy_to_and_from_pointer params= locals=__local_test_copy_to_and_from_pointer__0,__local_test_copy_to_and_from_pointer__1,__local_test_copy_to_and_from_pointer__2,__local_test_copy_to_and_from_pointer__3,__local_test_copy_to_and_from_pointer__4,__local_test_copy_to_and_from_pointer__5,__local_test_copy_to_and_from_pointer__my_struct,__local_test_copy_to_and_from_pointer__7,__local_test_copy_to_and_from_pointer__8,__local_test_copy_to_and_from_pointer__9,__local_test_copy_to_and_from_pointer__10,__local_test_copy_to_and_from_pointer__11,__local_test_copy_to_and_from_pointer__12,__local_test_copy_to_and_from_pointer__13,__local_test_copy_to_and_from_pointer__14,__local_test_copy_to_and_from_pointer__15,__local_test_copy_to_and_from_pointer__16 indirect=false in_cycle=false
 ; def test_copy_to_array_elem params= locals=__local_test_copy_to_array_elem__0,__local_test_copy_to_array_elem__1,__local_test_copy_to_array_elem__2,__local_test_copy_to_array_elem__3 indirect=false in_cycle=false
 ; def test_copy_to_pointer params= locals=__local_test_copy_to_pointer__y_8,__local_test_copy_to_pointer__y_7,__local_test_copy_to_pointer__y_6,__local_test_copy_to_pointer__y_5,__local_test_copy_to_pointer__0,__local_test_copy_to_pointer__1,__local_test_copy_to_pointer__y_4,__local_test_copy_to_pointer__y_3,__local_test_copy_to_pointer__y_2,__local_test_copy_to_pointer__y_1,__local_test_copy_to_pointer__y_0,__local_test_copy_to_pointer__2,__local_test_copy_to_pointer__3,__local_test_copy_to_pointer__4,__local_test_copy_to_pointer__5 indirect=false in_cycle=false
 ; ext malloc params=__zpabi_malloc__size_0,__zpabi_malloc__size_1,__zpabi_malloc__size_2,__zpabi_malloc__size_3
@@ -337,96 +328,49 @@ test_copy_to_and_from_pointer:
    STA   __local_test_copy_to_and_from_pointer__my_struct+7
    STA   __local_test_copy_to_and_from_pointer__my_struct+8
    LDA   #<__local_test_copy_to_and_from_pointer__my_struct
-   STA   __local_test_copy_to_and_from_pointer__11
-   LDA   #>__local_test_copy_to_and_from_pointer__my_struct
-   STA   __local_test_copy_to_and_from_pointer__12
-   JSR   test_copy_to_pointer@run0
-   STA   __local_test_copy_to_and_from_pointer__9
-   STX   __local_test_copy_to_and_from_pointer__10
-   LDY   #$01
-   LDA   (__local_test_copy_to_and_from_pointer__11),Y
-   STA   __local_test_copy_to_and_from_pointer__7
-   INY
-   LDA   (__local_test_copy_to_and_from_pointer__11),Y
-   STA   __local_test_copy_to_and_from_pointer__6
-   INY
-   LDA   (__local_test_copy_to_and_from_pointer__11),Y
-   STA   __local_test_copy_to_and_from_pointer__5
-   INY
-   LDA   (__local_test_copy_to_and_from_pointer__11),Y
-   STA   __local_test_copy_to_and_from_pointer__4
-   INY
-   LDA   (__local_test_copy_to_and_from_pointer__11),Y
-   STA   __local_test_copy_to_and_from_pointer__3
-   INY
-   LDA   (__local_test_copy_to_and_from_pointer__11),Y
-   STA   __local_test_copy_to_and_from_pointer__2
-   INY
-   LDA   (__local_test_copy_to_and_from_pointer__11),Y
    STA   __local_test_copy_to_and_from_pointer__1
-   INY
-   LDA   (__local_test_copy_to_and_from_pointer__11),Y
-   STA   __local_test_copy_to_and_from_pointer__0
-   LDA   __local_test_copy_to_and_from_pointer__9
-   STA   DPTR
-   STX   DPTR+1
-   LDY   #$00
-   LDA   (__local_test_copy_to_and_from_pointer__11),Y
-   STA   (__local_test_copy_to_and_from_pointer__9),Y
-   LDA   __local_test_copy_to_and_from_pointer__7
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_pointer__6
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_pointer__5
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_pointer__4
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_pointer__3
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_pointer__2
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_pointer__1
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_pointer__0
-   INY
-   STA   (DPTR),Y
+   LDA   #>__local_test_copy_to_and_from_pointer__my_struct
+   STA   __local_test_copy_to_and_from_pointer__2
+   JSR   test_copy_to_pointer@run0
+   STA   __local_test_copy_to_and_from_pointer__4
+   STX   __local_test_copy_to_and_from_pointer__5
+   LDY   #$09
+.copy@11:
+   DEY
+   LDA   (__local_test_copy_to_and_from_pointer__1),Y
+   STA   (__local_test_copy_to_and_from_pointer__4),Y
+   TYA
+   BNE   .copy@11
    LDA   #<str@2
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@2
    STA   __zpabi_strcmp__s2_1
-   LDA   __local_test_copy_to_and_from_pointer__9
+   LDA   __local_test_copy_to_and_from_pointer__4
    JSR   strcmp
    STX   __local_test_copy_to_and_from_pointer__0
    ORA   __local_test_copy_to_and_from_pointer__0
    BNE   .test_copy_to_and_from_pointer@jthread@1
    LDY   #$03
-   LDA   (__local_test_copy_to_and_from_pointer__9),Y
+   LDA   (__local_test_copy_to_and_from_pointer__4),Y
    STA   __local_test_copy_to_and_from_pointer__1
    INY
-   LDA   (__local_test_copy_to_and_from_pointer__9),Y
+   LDA   (__local_test_copy_to_and_from_pointer__4),Y
    CMP   #$03
    BNE   .test_copy_to_and_from_pointer@jthread@1
    LDA   __local_test_copy_to_and_from_pointer__1
    CMP   #$E8
    BNE   .test_copy_to_and_from_pointer@jthread@1
    INY
-   LDA   (__local_test_copy_to_and_from_pointer__9),Y
+   LDA   (__local_test_copy_to_and_from_pointer__4),Y
    STA   __local_test_copy_to_and_from_pointer__3
    INY
-   LDA   (__local_test_copy_to_and_from_pointer__9),Y
+   LDA   (__local_test_copy_to_and_from_pointer__4),Y
    STA   __local_test_copy_to_and_from_pointer__2
    INY
-   LDA   (__local_test_copy_to_and_from_pointer__9),Y
+   LDA   (__local_test_copy_to_and_from_pointer__4),Y
    STA   __local_test_copy_to_and_from_pointer__1
    INY
-   LDA   (__local_test_copy_to_and_from_pointer__9),Y
+   LDA   (__local_test_copy_to_and_from_pointer__4),Y
    BNE   .test_copy_to_and_from_pointer@jthread@1
    LDA   __local_test_copy_to_and_from_pointer__1
    BNE   .test_copy_to_and_from_pointer@jthread@1
@@ -435,10 +379,10 @@ test_copy_to_and_from_pointer:
    BNE   .test_copy_to_and_from_pointer@jthread@1
    LDA   __local_test_copy_to_and_from_pointer__3
    CMP   #$E9
-   BEQ   .if_end@15
+   BEQ   .if_end@16
 .test_copy_to_and_from_pointer@jthread@1:
    JMP   test_copy_to_pointer@tail1
-.if_end@15:
+.if_end@16:
    JMP   test_copy_to_pointer@tail0
 
 test_copy_to_array_elem:
@@ -493,10 +437,10 @@ test_copy_to_array_elem:
    BNE   .test_copy_to_array_elem@jthread@4
    LDA   __local_test_copy_to_array_elem__3
    CMP   #$20
-   BEQ   .if_end@20
+   BEQ   .if_end@21
 .test_copy_to_array_elem@jthread@1:
    JMP   test_copy_to_pointer@tail1
-.if_end@20:
+.if_end@21:
    LDA   @12.arr+3
    ORA   @12.arr+4
    BNE   .test_copy_to_array_elem@jthread@4
@@ -514,12 +458,12 @@ test_copy_to_array_elem:
    LDA   @12.arr+18
    BNE   .test_copy_to_array_elem@jthread@4
    LDA   @12.arr+19
-   BEQ   .if_end@27
+   BEQ   .if_end@28
 .test_copy_to_array_elem@jthread@4:
    LDX   #$00
    TXA
    RTS
-.if_end@27:
+.if_end@28:
    JMP   test_copy_to_pointer@tail0
 
 test_copy_from_array_elem:
@@ -574,10 +518,10 @@ test_copy_from_array_elem:
    STA   __local_test_copy_from_array_elem__arr+26
    LDY   #$09
    LDA   #$00
-.clear@28:
+.clear@29:
    DEY
    STA   __local_test_copy_from_array_elem__x,Y
-   BNE   .clear@28
+   BNE   .clear@29
    LDA   #>__local_test_copy_from_array_elem__arr
    STA   __local_test_copy_from_array_elem__1
    LDA   #<__local_test_copy_from_array_elem__arr
@@ -649,10 +593,10 @@ test_copy_from_array_elem:
    BNE   .test_copy_from_array_elem@jthread@1
    LDA   __local_test_copy_from_array_elem__3
    CMP   #$90
-   BEQ   .if_end@33
+   BEQ   .if_end@34
 .test_copy_from_array_elem@jthread@1:
    JMP   test_copy_to_pointer@tail1
-.if_end@33:
+.if_end@34:
    JMP   test_copy_to_pointer@tail0
 
 test_copy_to_and_from_array_elem:
@@ -705,86 +649,44 @@ test_copy_to_and_from_array_elem:
    STA   __local_test_copy_to_and_from_array_elem__arr+23
    LDA   #$E0
    STA   __local_test_copy_to_and_from_array_elem__arr+24
-   LDA   #>__local_test_copy_to_and_from_array_elem__arr
-   STA   __local_test_copy_to_and_from_array_elem__1
    LDA   #<__local_test_copy_to_and_from_array_elem__arr
-   CLC
-   ADC   #$12
-   STA   __local_test_copy_to_and_from_array_elem__0
-   BCC   .carry_inc@1
-   INC   __local_test_copy_to_and_from_array_elem__1
-.carry_inc@1:
-   LDY   #$00
-   LDA   (__local_test_copy_to_and_from_array_elem__0),Y
-   STA   __local_test_copy_to_and_from_array_elem__10
-   INY
-   LDA   (__local_test_copy_to_and_from_array_elem__0),Y
-   STA   __local_test_copy_to_and_from_array_elem__9
-   INY
-   LDA   (__local_test_copy_to_and_from_array_elem__0),Y
-   STA   __local_test_copy_to_and_from_array_elem__8
-   INY
-   LDA   (__local_test_copy_to_and_from_array_elem__0),Y
-   STA   __local_test_copy_to_and_from_array_elem__7
-   INY
-   LDA   (__local_test_copy_to_and_from_array_elem__0),Y
    STA   __local_test_copy_to_and_from_array_elem__6
-   INY
-   LDA   (__local_test_copy_to_and_from_array_elem__0),Y
-   STA   __local_test_copy_to_and_from_array_elem__5
-   INY
-   LDA   (__local_test_copy_to_and_from_array_elem__0),Y
    STA   __local_test_copy_to_and_from_array_elem__4
-   INY
-   LDA   (__local_test_copy_to_and_from_array_elem__0),Y
+   LDA   #>__local_test_copy_to_and_from_array_elem__arr
+   STA   __local_test_copy_to_and_from_array_elem__7
+   STA   __local_test_copy_to_and_from_array_elem__5
+   LDA   #$09
    STA   __local_test_copy_to_and_from_array_elem__3
-   INY
+.copy@35:
+   DEC   __local_test_copy_to_and_from_array_elem__3
+   LDA   __local_test_copy_to_and_from_array_elem__3
+   CLC
+   ADC   __local_test_copy_to_and_from_array_elem__6
+   STA   __local_test_copy_to_and_from_array_elem__0
+   LDA   #$00
+   ADC   __local_test_copy_to_and_from_array_elem__7
+   STA   __local_test_copy_to_and_from_array_elem__1
+   LDY   #$12
    LDA   (__local_test_copy_to_and_from_array_elem__0),Y
    STA   __local_test_copy_to_and_from_array_elem__2
-   LDA   #>__local_test_copy_to_and_from_array_elem__arr
-   STA   __local_test_copy_to_and_from_array_elem__1
-   LDA   #<__local_test_copy_to_and_from_array_elem__arr
+   LDA   __local_test_copy_to_and_from_array_elem__3
    CLC
+   ADC   __local_test_copy_to_and_from_array_elem__4
    STA   __local_test_copy_to_and_from_array_elem__0
-   BCC   .carry_inc@2
-   INC   __local_test_copy_to_and_from_array_elem__1
-.carry_inc@2:
-   STA   DPTR
-   LDA   __local_test_copy_to_and_from_array_elem__1
-   STA   DPTR+1
-   LDA   __local_test_copy_to_and_from_array_elem__10
+   LDA   #$00
+   ADC   __local_test_copy_to_and_from_array_elem__5
+   STA   __local_test_copy_to_and_from_array_elem__1
+   LDA   __local_test_copy_to_and_from_array_elem__2
    LDY   #$00
    STA   (__local_test_copy_to_and_from_array_elem__0),Y
-   LDA   __local_test_copy_to_and_from_array_elem__9
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_array_elem__8
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_array_elem__7
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_array_elem__6
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_array_elem__5
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_array_elem__4
-   INY
-   STA   (DPTR),Y
    LDA   __local_test_copy_to_and_from_array_elem__3
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_and_from_array_elem__2
-   INY
-   STA   (DPTR),Y
+   BNE   .copy@35
    LDA   #>__local_test_copy_to_and_from_array_elem__arr
    STA   __local_test_copy_to_and_from_array_elem__2
    CLC
-   BCC   .carry_inc@3
+   BCC   .carry_inc@1
    INC   __local_test_copy_to_and_from_array_elem__2
-.carry_inc@3:
+.carry_inc@1:
    LDA   #<str@5
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@5
@@ -820,19 +722,19 @@ test_copy_to_and_from_array_elem:
    BNE   .test_copy_to_and_from_array_elem@jthread@1
    LDA   __local_test_copy_to_and_from_array_elem__3
    CMP   #$C0
-   BEQ   .if_end@38
+   BEQ   .if_end@40
 .test_copy_to_and_from_array_elem@jthread@1:
    JMP   test_copy_to_pointer@tail1
-.if_end@38:
+.if_end@40:
    LDA   #>__local_test_copy_to_and_from_array_elem__arr
    STA   __local_test_copy_to_and_from_array_elem__2
    LDA   #<__local_test_copy_to_and_from_array_elem__arr
    CLC
    ADC   #$09
    STA   __local_test_copy_to_and_from_array_elem__0
-   BCC   .carry_inc@4
+   BCC   .carry_inc@2
    INC   __local_test_copy_to_and_from_array_elem__2
-.carry_inc@4:
+.carry_inc@2:
    LDA   #<str@6
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@6
@@ -868,21 +770,21 @@ test_copy_to_and_from_array_elem:
    BNE   .test_copy_to_and_from_array_elem@jthread@3
    LDA   __local_test_copy_to_and_from_array_elem__3
    CMP   #$90
-   BEQ   .if_end@43
+   BEQ   .if_end@45
 .test_copy_to_and_from_array_elem@jthread@3:
    LDX   #$00
    TXA
    RTS
-.if_end@43:
+.if_end@45:
    LDA   #>__local_test_copy_to_and_from_array_elem__arr
    STA   __local_test_copy_to_and_from_array_elem__2
    LDA   #<__local_test_copy_to_and_from_array_elem__arr
    CLC
    ADC   #$12
    STA   __local_test_copy_to_and_from_array_elem__0
-   BCC   .carry_inc@5
+   BCC   .carry_inc@3
    INC   __local_test_copy_to_and_from_array_elem__2
-.carry_inc@5:
+.carry_inc@3:
    LDA   #<str@7
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@7
@@ -918,12 +820,12 @@ test_copy_to_and_from_array_elem:
    BNE   .test_copy_to_and_from_array_elem@jthread@5
    LDA   __local_test_copy_to_and_from_array_elem__3
    CMP   #$C0
-   BEQ   .if_end@48
+   BEQ   .if_end@50
 .test_copy_to_and_from_array_elem@jthread@5:
    LDX   #$00
    TXA
    RTS
-.if_end@48:
+.if_end@50:
    JMP   test_copy_to_pointer@tail0
 
 test_copy_array_element_with_padding:
@@ -967,9 +869,9 @@ test_copy_array_element_with_padding:
    CLC
    ADC   #$05
    STA   __local_test_copy_array_element_with_padding__0
-   BCC   .carry_inc@6
+   BCC   .carry_inc@4
    INC   __local_test_copy_array_element_with_padding__1
-.carry_inc@6:
+.carry_inc@4:
    STA   DPTR
    LDA   __local_test_copy_array_element_with_padding__1
    STA   DPTR+1
@@ -1034,10 +936,10 @@ test_copy_array_element_with_padding:
    BNE   .test_copy_array_element_with_padding@jthread@7
    LDA   __local_test_copy_array_element_with_padding__arr+14
    CMP   #$08
-   BEQ   .if_end@65
+   BEQ   .if_end@67
 .test_copy_array_element_with_padding@jthread@7:
    JMP   test_copy_to_pointer@tail1
-.if_end@65:
+.if_end@67:
    JMP   test_copy_to_pointer@tail0
 
 main:
@@ -1046,57 +948,57 @@ main:
    JSR   test_copy_to_pointer
    STX   __local_main__0
    ORA   __local_main__0
-   BNE   .if_end@66
-   JMP   test_copy_to_pointer@tail0
-.if_end@66:
-   JSR   test_copy_from_pointer
-   STX   __local_main__0
-   ORA   __local_main__0
-   BNE   .if_end@67
-   LDX   #$00
-   LDA   #$02
-   RTS
-.if_end@67:
-   JSR   test_copy_to_and_from_pointer
-   STX   __local_main__0
-   ORA   __local_main__0
    BNE   .if_end@68
-   LDX   #$00
-   LDA   #$03
-   RTS
+   JMP   test_copy_to_pointer@tail0
 .if_end@68:
-   JSR   test_copy_to_array_elem
+   JSR   test_copy_from_pointer
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@69
    LDX   #$00
-   LDA   #$04
+   LDA   #$02
    RTS
 .if_end@69:
-   JSR   test_copy_from_array_elem
+   JSR   test_copy_to_and_from_pointer
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@70
    LDX   #$00
-   LDA   #$05
+   LDA   #$03
    RTS
 .if_end@70:
-   JSR   test_copy_to_and_from_array_elem
+   JSR   test_copy_to_array_elem
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@71
    LDX   #$00
-   LDA   #$06
+   LDA   #$04
    RTS
 .if_end@71:
-   JSR   test_copy_array_element_with_padding
+   JSR   test_copy_from_array_elem
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@72
    LDX   #$00
-   LDA   #$07
+   LDA   #$05
    RTS
 .if_end@72:
+   JSR   test_copy_to_and_from_array_elem
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@73
+   LDX   #$00
+   LDA   #$06
+   RTS
+.if_end@73:
+   JSR   test_copy_array_element_with_padding
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@74
+   LDX   #$00
+   LDA   #$07
+   RTS
+.if_end@74:
    JMP   test_copy_to_pointer@tail1
 
 str@0:

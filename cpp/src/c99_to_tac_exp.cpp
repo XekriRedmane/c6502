@@ -99,8 +99,15 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
       if (!r.exp) {
         instrs.push_back(tac::Ret{});
       } else if (sret_param) {
-        const Val val = translate_value(*r.exp, instrs);
-        instrs.push_back(tac::Store{.src = val, .dst_ptr = tac::Var{.name = *sret_param}});
+        const std::optional<Type>& t = data_type_of(*r.exp);
+        if (copy_by_loop(t, false, held_automatically(*r.exp))) {
+          const CopyPlace src = struct_place(*r.exp, instrs);
+          emit_copy_bytes(CopyPlace{.ptr = tac::Var{.name = *sret_param}}, src,
+                          sizeof_c99(unqualified(*t), types), is_volatile_quals(t), instrs);
+        } else {
+          const Val val = translate_value(*r.exp, instrs);
+          instrs.push_back(tac::Store{.src = val, .dst_ptr = tac::Var{.name = *sret_param}});
+        }
         instrs.push_back(tac::Ret{});
       } else {
         std::optional<Val> val = translate_exp(*r.exp, instrs);
@@ -110,7 +117,7 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
     }
     case SK::Expression:
       // The value goes unused, and the temporary that holds it is dead.
-      translate_exp(std::get<c99::Expression>(stmt).exp, instrs);
+      translate_effect(std::get<c99::Expression>(stmt).exp, instrs);
       return;
     case SK::IfStmt: {
       // `if (c) t` is `JumpIfFalse(c, end); t; Label(end)`, and with an
@@ -209,7 +216,7 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
       translate_statement(*s.body, instrs);
       instrs.push_back(tac::Label{.name = cont});
       if (s.post_clause) {
-        translate_exp(*s.post_clause, instrs);
+        translate_effect(*s.post_clause, instrs);
       }
       instrs.push_back(tac::Jump{.target = start});
       instrs.push_back(tac::Label{.name = brk});
@@ -271,7 +278,7 @@ void Translator::translate_for_init(const c99::Type_for_init& init, Instrs& inst
     return;
   }
   if (const auto& e = std::get<c99::InitExp>(init).exp) {
-    translate_exp(*e, instrs);
+    translate_effect(*e, instrs);
   }
 }
 
@@ -420,7 +427,7 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
       // `(void)e` evaluates `e` for its side effects, and the value is
       // discarded.
       if (std::holds_alternative<c99::Void>(c.target_type)) {
-        translate_exp(*c.exp, instrs);
+        translate_effect(*c.exp, instrs);
         return std::nullopt;
       }
       std::optional<Val> inner_val = translate_exp(*c.exp, instrs);
@@ -511,29 +518,26 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
         return fast;
       }
       const Val addr = translate_subscript_address(*s.array, *s.index, instrs);
-      tac::Var dst = temp_var(s.data_type);
-      instrs.push_back(tac::Load{.src_ptr = addr, .dst = dst, .is_volatile = is_volatile_quals(s.data_type)});
-      return dst;
+      return load_value(addr, s.data_type, instrs);
     }
     case EK::Dot: {
       const auto& d = std::get<c99::Dot>(*exp);
       const Val addr = translate_dot_address(*d.operand, d.member, instrs);
-      tac::Var dst = temp_var(d.data_type);
-      instrs.push_back(tac::Load{.src_ptr = addr, .dst = dst, .is_volatile = is_volatile_quals(d.data_type)});
-      return dst;
+      return load_value(addr, d.data_type, instrs);
     }
     case EK::Arrow: {
       const auto& a = std::get<c99::Arrow>(*exp);
       const Val addr = translate_arrow_address(*a.operand, a.member, instrs);
-      tac::Var dst = temp_var(a.data_type);
-      instrs.push_back(tac::Load{.src_ptr = addr, .dst = dst, .is_volatile = is_volatile_quals(a.data_type)});
-      return dst;
+      return load_value(addr, a.data_type, instrs);
     }
     case EK::Assignment: {
       // Identifier resolution accepts five lvalues: a variable, `*p`,
       // `a[i]`, `s.m`, and `p->m`.
       const auto& a = std::get<c99::Assignment>(*exp);
       const Exp& lval = *a.lval;
+      if (assignment_by_loop(a)) {
+        return translate_struct_assignment(a, true, instrs);
+      }
       const Val rval_val = translate_value(*a.rval, instrs);
       if (volatile_scalar(lval)) {
         // The assignment's value is the value stored (C99 §6.5.16p3), so
@@ -611,13 +615,13 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
       instrs.push_back(tac::JumpIfFalse{.condition = cond_val, .target = else_label});
       const std::optional<Val> t_val = translate_exp(*c.true_clause, instrs);
       if (dst) {
-        instrs.push_back(tac::Copy{.src = need(t_val), .dst = *dst});
+        copy_value(need(t_val), *dst, c.data_type, instrs);
       }
       instrs.push_back(tac::Jump{.target = end_label});
       instrs.push_back(tac::Label{.name = else_label});
       const std::optional<Val> f_val = translate_exp(*c.false_clause, instrs);
       if (dst) {
-        instrs.push_back(tac::Copy{.src = need(f_val), .dst = *dst});
+        copy_value(need(f_val), *dst, c.data_type, instrs);
       }
       instrs.push_back(tac::Label{.name = end_label});
       if (dst) {
@@ -629,7 +633,7 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
       // C99 §6.5.17: the left operand's value is discarded, and the
       // right one's is the expression's.
       const auto& c = std::get<c99::Comma>(*exp);
-      translate_exp(*c.left, instrs);
+      translate_effect(*c.left, instrs);
       return translate_exp(*c.right, instrs);
     }
     case EK::FunctionCall: {
@@ -679,9 +683,7 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
         }
       }
       const Val ptr_val = translate_value(*d.exp, instrs);
-      tac::Var dst = temp_var(d.data_type);
-      instrs.push_back(tac::Load{.src_ptr = ptr_val, .dst = dst, .is_volatile = is_volatile_quals(d.data_type)});
-      return dst;
+      return load_value(ptr_val, d.data_type, instrs);
     }
     case EK::AddressOf: {
       const auto& a = std::get<c99::AddressOf>(*exp);

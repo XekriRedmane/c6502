@@ -24,24 +24,17 @@ __local_update_members_through_pointer__1	EQU	$87
 __zpabi_access_members_through_pointer__expected_d_3	EQU	$87
 __local_update_members_through_pointer__2	EQU	$88
 __zpabi_access_members_through_pointer__expected_d_4	EQU	$88
-__local_update_members_through_pointer__3	EQU	$89
+__local_update_members_through_pointer__ptr	EQU	$89
 __zpabi_access_members_through_pointer__expected_d_5	EQU	$89
-__local_update_members_through_pointer__4	EQU	$8A
+__local_update_members_through_pointer__3	EQU	$8A
 __zpabi_access_members_through_pointer__expected_d_6	EQU	$8A
-__local_update_members_through_pointer__5	EQU	$8B
 __zpabi_access_members_through_pointer__expected_d_7	EQU	$8B
-__local_update_members_through_pointer__6	EQU	$8C
 __zpabi_access_members_through_pointer__expected_i_0	EQU	$8C
-__local_update_members_through_pointer__7	EQU	$8D
 __zpabi_access_members_through_pointer__expected_i_1	EQU	$8D
 __local_access_members_through_pointer__0	EQU	$8E
-__local_update_members_through_pointer__8	EQU	$8E
 __local_access_members_through_pointer__1	EQU	$8F
-__local_update_members_through_pointer__9	EQU	$8F
 __local_access_members_through_pointer__2	EQU	$90
-__local_update_members_through_pointer__ptr	EQU	$90
 __local_access_members_through_pointer__3	EQU	$91
-__local_update_members_through_pointer__10	EQU	$91
 __local_access_members_through_pointer__4	EQU	$92
 __local_access_members_through_pointer__5	EQU	$93
 __local_access_members_through_pointer__6	EQU	$94
@@ -51,7 +44,7 @@ __local_access_members_through_pointer__8	EQU	$97
 
 ; @zp-link-meta-begin
 ; def access_members_through_pointer params=__zpabi_access_members_through_pointer__ptr_0,__zpabi_access_members_through_pointer__ptr_1,__zpabi_access_members_through_pointer__expected_a_0,__zpabi_access_members_through_pointer__expected_a_1,__zpabi_access_members_through_pointer__expected_b_0,__zpabi_access_members_through_pointer__expected_b_1,__zpabi_access_members_through_pointer__expected_d_0,__zpabi_access_members_through_pointer__expected_d_1,__zpabi_access_members_through_pointer__expected_d_2,__zpabi_access_members_through_pointer__expected_d_3,__zpabi_access_members_through_pointer__expected_d_4,__zpabi_access_members_through_pointer__expected_d_5,__zpabi_access_members_through_pointer__expected_d_6,__zpabi_access_members_through_pointer__expected_d_7,__zpabi_access_members_through_pointer__expected_i_0,__zpabi_access_members_through_pointer__expected_i_1 locals=__local_access_members_through_pointer__0,__local_access_members_through_pointer__1,__local_access_members_through_pointer__2,__local_access_members_through_pointer__3,__local_access_members_through_pointer__4,__local_access_members_through_pointer__5,__local_access_members_through_pointer__6,__local_access_members_through_pointer__7,__local_access_members_through_pointer__ptr,__local_access_members_through_pointer__8 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,,,,
-; def update_members_through_pointer params=__zpabi_update_members_through_pointer__ptr_0,__zpabi_update_members_through_pointer__ptr_1,__zpabi_update_members_through_pointer__a_0,__zpabi_update_members_through_pointer__a_1,__zpabi_update_members_through_pointer__b_0,__zpabi_update_members_through_pointer__b_1,__zpabi_update_members_through_pointer__inner_ptr_0,__zpabi_update_members_through_pointer__inner_ptr_1 locals=__local_update_members_through_pointer__0,__local_update_members_through_pointer__1,__local_update_members_through_pointer__2,__local_update_members_through_pointer__3,__local_update_members_through_pointer__4,__local_update_members_through_pointer__5,__local_update_members_through_pointer__6,__local_update_members_through_pointer__7,__local_update_members_through_pointer__8,__local_update_members_through_pointer__9,__local_update_members_through_pointer__ptr,__local_update_members_through_pointer__10 indirect=false in_cycle=false param_regs=A,X,,,,,,
+; def update_members_through_pointer params=__zpabi_update_members_through_pointer__ptr_0,__zpabi_update_members_through_pointer__ptr_1,__zpabi_update_members_through_pointer__a_0,__zpabi_update_members_through_pointer__a_1,__zpabi_update_members_through_pointer__b_0,__zpabi_update_members_through_pointer__b_1,__zpabi_update_members_through_pointer__inner_ptr_0,__zpabi_update_members_through_pointer__inner_ptr_1 locals=__local_update_members_through_pointer__0,__local_update_members_through_pointer__1,__local_update_members_through_pointer__2,__local_update_members_through_pointer__ptr,__local_update_members_through_pointer__3 indirect=false in_cycle=false param_regs=A,X,,,,,,
 ; ext malloc params=__zpabi_malloc__size_0,__zpabi_malloc__size_1,__zpabi_malloc__size_2,__zpabi_malloc__size_3
 ; item access_members_through_pointer section=.text local=false zero=false
 ; item update_members_through_pointer section=.text local=false zero=false
@@ -167,81 +160,30 @@ update_members_through_pointer:
    SUBROUTINE
 
    STA   __local_update_members_through_pointer__ptr
-   STX   __local_update_members_through_pointer__10
+   STX   __local_update_members_through_pointer__3
    LDA   __zpabi_update_members_through_pointer__a_0
    LDY   #$00
    STA   (__local_update_members_through_pointer__ptr),Y
    LDA   __zpabi_update_members_through_pointer__b_0
    INY
    STA   (__local_update_members_through_pointer__ptr),Y
-   DEY
-   LDA   (__zpabi_update_members_through_pointer__inner_ptr_0),Y
-   STA   __local_update_members_through_pointer__9
-   INY
-   LDA   (__zpabi_update_members_through_pointer__inner_ptr_0),Y
-   STA   __local_update_members_through_pointer__8
-   INY
-   LDA   (__zpabi_update_members_through_pointer__inner_ptr_0),Y
-   STA   __local_update_members_through_pointer__7
-   INY
-   LDA   (__zpabi_update_members_through_pointer__inner_ptr_0),Y
-   STA   __local_update_members_through_pointer__6
-   INY
-   LDA   (__zpabi_update_members_through_pointer__inner_ptr_0),Y
-   STA   __local_update_members_through_pointer__5
-   INY
-   LDA   (__zpabi_update_members_through_pointer__inner_ptr_0),Y
-   STA   __local_update_members_through_pointer__4
-   INY
-   LDA   (__zpabi_update_members_through_pointer__inner_ptr_0),Y
-   STA   __local_update_members_through_pointer__3
-   INY
+   LDX   #$0A
+.copy@4:
+   DEX
+   TXA
+   TAY
    LDA   (__zpabi_update_members_through_pointer__inner_ptr_0),Y
    STA   __local_update_members_through_pointer__2
-   INY
-   LDA   (__zpabi_update_members_through_pointer__inner_ptr_0),Y
-   STA   __local_update_members_through_pointer__1
-   INY
-   LDA   (__zpabi_update_members_through_pointer__inner_ptr_0),Y
-   STA   __local_update_members_through_pointer__0
-   LDA   __local_update_members_through_pointer__ptr
+   TXA
    CLC
-   ADC   #$02
-   STA   __local_update_members_through_pointer__ptr
-   BCC   .carry_inc@1
-   INC   __local_update_members_through_pointer__10
-.carry_inc@1:
-   STA   DPTR
-   LDA   __local_update_members_through_pointer__10
-   STA   DPTR+1
-   LDA   __local_update_members_through_pointer__9
-   LDY   #$00
-   STA   (__local_update_members_through_pointer__ptr),Y
-   LDA   __local_update_members_through_pointer__8
-   INY
-   STA   (DPTR),Y
-   LDA   __local_update_members_through_pointer__7
-   INY
-   STA   (DPTR),Y
-   LDA   __local_update_members_through_pointer__6
-   INY
-   STA   (DPTR),Y
-   LDA   __local_update_members_through_pointer__5
-   INY
-   STA   (DPTR),Y
-   LDA   __local_update_members_through_pointer__4
-   INY
-   STA   (DPTR),Y
-   LDA   __local_update_members_through_pointer__3
-   INY
-   STA   (DPTR),Y
+   ADC   __local_update_members_through_pointer__ptr
+   STA   __local_update_members_through_pointer__0
+   LDA   #$00
+   ADC   __local_update_members_through_pointer__3
+   STA   __local_update_members_through_pointer__1
    LDA   __local_update_members_through_pointer__2
-   INY
-   STA   (DPTR),Y
-   LDA   __local_update_members_through_pointer__1
-   INY
-   STA   (DPTR),Y
-   LDA   __local_update_members_through_pointer__0
-   INY
-   STA   (DPTR),Y
+   LDY   #$02
+   STA   (__local_update_members_through_pointer__0),Y
+   TXA
+   BNE   .copy@4
    RTS

@@ -46,8 +46,8 @@ int main(void) { return f(t); }
 }
 
 TEST_CASE("cse sim: one element's address for a read and a write") {
-  // Each `GetAddress(T)` has its own destination, and the pass keys both
-  // by `T`, so `T + a` and `T + b` are each built once. swap(700, 3)
+  // Each `GetAddress(T)` has its own destination, and the pass keys every
+  // one by `T`, so `T + a` and `T + b` are each built once. swap(700, 3)
   // exchanges 1 and 7, and bump(3) takes T[3] from 1 to 2.
   const std::string src = R"c(#include <stdint.h>
 uint8_t T[1000];

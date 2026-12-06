@@ -12,10 +12,10 @@ namespace c6502::passes {
 // `IndexedSymbolStore` of `o` at the index `b` and that offset, and each
 // `(g + z) + k` reassociated as `(g + k) + z`, with `g + k` in a new
 // temporary `<dst>.base`. An address with two to four such byte terms,
-// on an `o` of integers or pointers that spans at most 256 bytes, is
-// indexed by the terms' sum taken in a byte, in new `unsigned char`
-// temporaries `<address>.sum`. A no-op without a symbol table or SSA names,
-// or with an empty set of SSA names.
+// on an `o` of scalars that spans at most 256 bytes, is indexed by the
+// terms' sum taken in a byte, in new `unsigned char` temporaries
+// `<address>.sum`. A no-op without a symbol table or SSA names, or with
+// an empty set of SSA names.
 tac_ast::Function static_indexed_access(tac_ast::Function fn, const framework::PassContext& ctx);
 
 }  // namespace c6502::passes

@@ -137,7 +137,7 @@ TEST_CASE("static_indexed_access: constant added to index") {
 }
 
 TEST_CASE("static_indexed_access: small 2-D and 3-D arrays") {
-  // C, S, and W span at most 255 bytes, so `o[r][c]` reads `o,X` with
+  // C, S, and W span at most 255 bytes, so `o[r][c]` uses `o,X` with
   // the row's offset and the column summed in a byte. E spans 256
   // bytes, so `c99_to_tac` scales its row index in 16 bits (one past
   // its end is offset 256), and the pass leaves it to the pointer. P is

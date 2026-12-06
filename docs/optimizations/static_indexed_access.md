@@ -64,8 +64,8 @@ did.
 
 A subscript of a small 2-D or 3-D array adds one zero-extended byte
 per dimension, as in `(&o + ZeroExtend(r * 3)) + ZeroExtend(c)` for
-`o[r][c]` on a `uint8_t o[11][3]`. When `o` is an array of integers or
-pointers that spans at most 256 bytes, the pass adds the byte terms
+`o[r][c]` on a `uint8_t o[11][3]`. When `o` is an array of scalars
+that spans at most 256 bytes, the pass adds the byte terms
 in a byte, into a new `unsigned char` temporary `<address>.sum`, and
 indexes `o` by the sum. Every byte of `o` lies within 255 bytes of its
 start, and C defines an access only inside the object, so the terms
@@ -148,8 +148,8 @@ routine does the same, with a byte offset it keeps in `prompt_offset`.
   ZeroExtend(b)`, optionally plus a constant, where `o` is a static
   object, `b` is one byte, and each intermediate is an SSA value.
 - The same with two to four `ZeroExtend(b)` terms, each `b` a 1-byte
-  constant or SSA value, when `o` is an array of integers or pointers
-  of at most 256 bytes.
+  constant or SSA value, when `o` is an array of scalars of at most
+  256 bytes.
 - For the reassociation, an `Add` of such a sum and a nonzero
   constant.
 

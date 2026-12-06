@@ -104,15 +104,16 @@ shifts by an `int` 1, so in Zork's `instr_call` the index of
 
 An operand that holds `GetAddress` of a static object or a function
 goes in the key as that object's name, since its address is the same
-wherever the function takes it. Each subscript of `T[a] = T[b]` takes
-`T`'s address into its own temporary, so without this the two `&T + a`
-would have different operands. A `uint16_t a` is also converted to
-`int` by a `Copy` of its own in each subscript, which copy propagation
-keeps because it changes signedness, so such a `Copy` from an SSA value
-is matched too, and the second becomes a copy of the first. With both,
-the store reuses the read's
-address, and `uint8_t t = T[a]; T[a] = T[b]; T[b] = t;` on a global
-array of 1,000 bytes builds `T + a` and `T + b` once each. The
+wherever the function takes it. In `uint8_t t = T[a]; T[a] = T[b];`
+each subscript takes `T`'s address into its own temporary, so without
+this the read's `&T + a` and the store's would have different
+operands. A `uint16_t a` is also converted to `int` by a `Copy` of its
+own in each subscript, which copy propagation keeps because it changes
+signedness, so a `Copy` from an SSA value to a different C type is
+matched too, and the second becomes a copy of the first. With both,
+the store reuses the read's address, and `uint8_t t = T[a]; T[a] =
+T[b]; T[b] = t;` on a global array of 1,000 bytes builds `T + a` and
+`T + b` once each. The
 `GetAddress` instructions themselves stay separate, since naming a
 link-time address again costs nothing and one held across the function
 would take a register or two zero-page bytes.
@@ -137,8 +138,9 @@ would take a register or two zero-page bytes.
   twice with a global `g`. Those names aren't SSA values, so another
   function or a pointer could change them between the two reads.
 - A volatile load, which C99 §6.7.3 requires to happen each time.
-- `GetAddress`, calls, Phis, and any `Copy` other than one that
-  changes signedness, which the pass doesn't match.
+- `GetAddress`, calls, Phis, and any `Copy` other than one to a
+  different C type from an SSA value that doesn't hold an address,
+  which the pass doesn't match.
 - An address computed from `GetAddress` of an automatic object. Its
   frame position is fixed too, but the pass keys only static objects
   and functions by name.

@@ -60,9 +60,9 @@ struct StaticBase {
   ir::Type_val z;
 };
 
-// Returns the size in bytes of `t`, an integer or pointer type or an
-// array of them, or none for an array of unknown size, a struct, a
-// union, or any other type.
+// Returns the size in bytes of `t`, a scalar type that
+// `split_tables::width` sizes or an array of such types, or none for an
+// array of unknown size, a struct, a union, or any other type.
 std::optional<Int> scalar_array_bytes(const c99::Type_data_type& t) {
   const c99::Type_data_type* p = &t;
   for (;;) {
@@ -93,8 +93,10 @@ struct Address {
   ir::Type_val index;
   Int offset = 0;
   std::vector<ir::Type_val> more;
-  // Whether the terms are summed in a byte (`Walker::summed`), which a
-  // further constant mustn't push past 255.
+  // Whether the terms are summed in a byte (`Walker::summed`). A
+  // constant added to such an address must be from 0 to 255, since a
+  // negative one would let the terms of an access inside `obj` sum
+  // past 255.
   bool byte_sum = false;
 };
 
@@ -159,8 +161,7 @@ class Walker {
   // the rewrite reads it at the access. Every byte of `o` lies within
   // 255 bytes of its start, and C defines an access only inside the
   // object (C99 §6.5.6.8), so the terms of any access the program may
-  // make sum to at most 255, and the sum taken in a byte is exact. The
-  // constant terms go in the offset and the others in the index.
+  // make sum to at most 255, and the sum taken in a byte is exact.
   std::optional<Address> summed(const ir::Type_val& v) const {
     std::vector<ir::Type_val> terms;
     const ir::Type_val* cur = &v;
@@ -239,8 +240,8 @@ class Walker {
         if (auto base = static_base(*a)) {
           return Address{std::move(base->obj), std::move(base->index), *off};
         }
-        // A constant past the terms keeps their sum within a byte only
-        // when it isn't negative, which `const16` gives as 0x10000 + k.
+        // A constant added after the terms keeps their sum within a byte
+        // only when it isn't negative, which `const16` gives as 0x10000 + k.
         if (auto s = summed(*a); s && *off <= 0xFF) {
           s->offset += *off;
           return s;

@@ -132,9 +132,9 @@ class Keys {
 
   // An SSA value that holds the address of a static object or a
   // function is keyed by the object's name, since the address is the
-  // same wherever it's taken. The two `GetAddress(T)` of `T[a] = T[b]`
-  // then give `&T + a` one key. The `GetAddress`es themselves aren't
-  // merged, since a link-time address costs nothing to name again and
+  // same wherever it's taken. The `GetAddress(T)` of the read `T[a]`
+  // and the one of a later store to `T[a]` then give `&T + a` one key.
+  // The `GetAddress`es themselves aren't merged, since a link-time address costs nothing to name again and
   // a merged one would be held in a register or zero page.
   std::optional<std::string> operand(const ir::Type_val& v) const {
     if (const auto* var = std::get_if<ir::Var>(&v)) {
@@ -209,9 +209,10 @@ class Keys {
         return std::pair{kPure, std::move(key)};
       }
       case K::Copy: {
-        // A Copy that changes signedness at one width, which copy
-        // propagation keeps, as each subscript `T[i]` with a `uint16_t i`
-        // converts `i` to `int` in a Copy of its own. A Copy of a constant
+        // A Copy from an SSA value to a different C type is matched, since
+        // copy propagation keeps one that changes signedness, and each
+        // subscript `T[i]` with a `uint16_t i` converts `i` to `int` in a
+        // Copy of its own. A Copy of a constant
         // or of an address isn't matched, since copy propagation would
         // then forward the earlier name in place of the value.
         const auto* src = std::get_if<ir::Var>(&std::get<ir::Copy>(instr).src);

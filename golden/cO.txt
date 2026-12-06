@@ -258,7 +258,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_PAY_FOR=0
 status 0
 file prog_t sha256 f41d5870168ef30af9b0c01c134c4d164ca61efb24e6e7880ed1d562f672d992 27652
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 250deb20f82e7d3d294a13e590198ec832001a3c15d639f2c4a7caf52570b9d7 67168
+file unit.o sha256 42749a5e15af605374cb5d88ee62b78d0e1750aa1bd5c12a00b8da7333a028b5 67164
 end
 job examples/ali_baba/combat.c
 run ["c6502", "examples/ali_baba/combat.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -271,7 +271,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_ATTACK_TA
 status 0
 file prog_t sha256 22da2326950c9b0321c592badf9136c44ae92df529e6f758271150a1b362a208 42092
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 c04e60dc0afb31a1bdbe47bdd2b773ca25ec333957cc449e2572fd1a6336b741 119936
+file unit.o sha256 fa2e35f0edb2bbee76858e323b2320c98fcd6c5945551e69d11721f2ba061a68 119936
 end
 job examples/ali_baba/display.c
 run ["c6502", "examples/ali_baba/display.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -297,7 +297,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=BLINK_ALT_C
 status 0
 file prog_t sha256 7585f2f3c753922803aec46564a9dfed1ad9695e9f3716a280f75df12ee76459 27444
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 83e88790d3368d4272761a0fb48abea7048272321b75292b658307460a541aed 66008
+file unit.o sha256 9699150ea326fac5839cf37fc5a926bbb575f674ff03536b618a905eafec123f 66008
 end
 job examples/ali_baba/events.c
 run ["c6502", "examples/ali_baba/events.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -310,7 +310,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_CHEST_MES
 status 0
 file prog_t sha256 c4e6a00053dcd6124d0e785c5a6b5aa25dedd4e3fc94d552f30c6348db5f8780 31236
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 569d8155fdaa3f332a85ecff57a022bc967dfaad0f2d397e4019bd3d3d38155d 79584
+file unit.o sha256 f203f2a0b07cb06827d91c4f932fedb1c8b65c77291a59051557a885d006bb39 79580
 end
 job examples/ali_baba/hrcg.c
 run ["c6502", "examples/ali_baba/hrcg.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -323,7 +323,7 @@ status 0
 file prog sha256 7cb3c4de67460a2292e64a1a6bd92074feda4648d8e9b9f65296a31da8ecdf85 23268
 file prog_t sha256 7b5666e2d35edf89d881d6a3cf0d48d447b7f99250fba74d15c98095eefe2349 24976
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e1921af9b1cbe4e55ce902f7d29fd27e57c6cc917c46d4b70b4b85e19e40ee1a 57744
+file unit.o sha256 2071c835b7781d82483c16136492e807c5b6154ab58f5e16d14b80feff3a0374 57744
 end
 job examples/ali_baba/init.c
 run ["c6502", "examples/ali_baba/init.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -349,7 +349,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=ANIM_INDEX=
 status 0
 file prog_t sha256 b3cedc1c8562234742e1bc2ba42b3cfaed0a66cf8a257742e302891d89a35d74 41240
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 bc1707253afa2d0753e64ce2ced081f152595ad445789d77cb13cbe006bbf069 127380
+file unit.o sha256 a05925d3bc85e107f64a609151cfc351cb6b2da0d182d0fbdb0e76fbe5929fa4 127380
 end
 job examples/ali_baba/main.c
 run ["c6502", "examples/ali_baba/main.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -375,7 +375,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=GAME_SIG_SE
 status 0
 file prog_t sha256 227321aa01c7b410a5e19adf6ce86f43711624df5985bb4897d2cee646c79f30 26416
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 828590ba86b06be2fe0c2389f62717d644be7c61b930a3befd0837e6fbd1ee13 58688
+file unit.o sha256 3a5d2ea616727363a70d0a85a67868fcf19f5b045c51879c8c402294ac4c670c 58688
 end
 job examples/ali_baba/sound.c
 run ["c6502", "examples/ali_baba/sound.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -388,7 +388,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=BORDER_ANIM
 status 0
 file prog_t sha256 6cb0aaf7bddd4db98d1cde818bbc41ede2c03e5bdbbbc1db9a3ee208ccbefee7 21484
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a319b48d41263c454a86c3818f4c63f4f1eb2d3bd21158a912ae9dc23626836b 41032
+file unit.o sha256 2bc905a65273b6167d81cf7d8f55b182f7c5bd2f9d78e0313726a077800a9d3e 41032
 end
 job examples/ali_baba/text.c
 run ["c6502", "examples/ali_baba/text.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -401,7 +401,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=delay_with_
 status 0
 file prog_t sha256 11ba848919534f79380a26ba21bedb78951f1a20f95e6565ad02df34aaa2ea54 24304
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 652daa0d8f6c0c6afa18315bd3056935862ac17abbb0b678fdaf87ac60f9886c 53144
+file unit.o sha256 b15c6bab1e4036c40527e96c57ba858abe05a733562d93e9e14cf68dbf0d8134 53140
 end
 job examples/ali_baba/turn.c
 run ["c6502", "examples/ali_baba/turn.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -427,7 +427,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=SOUND_ON=0x
 status 1
 stderr "c6502: link error: no output section in the script takes `cold_restart` (section .cold_restart, unit.o)\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 541d914e88a2c5d0cacc63a9f64c968dc06d0a827e8270e7ecd8d4598dcaee5e 61584
+file unit.o sha256 bf55a6a577657146c1a89e9a3d96f9efa39b458c15402be37e636c9c3199f645 61584
 end
 job examples/lode_runner/editor.c
 run ["c6502", "examples/lode_runner/editor.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -453,7 +453,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=add_and_upd
 status 0
 file prog_t sha256 ecea76b7bb7bee2f44bd1d8e376049203169902ac4c24b85d7d6df5a514c8aac 32868
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3ab97312cccc84a0b79b67163f8ab99e7c075ebe7d15b228370adbe1aacddf45 96960
+file unit.o sha256 74d39f512c4337593f2d3ff9290901f62b5003bec69fd7d08e8868a7316e02ea 96960
 end
 job examples/lode_runner/hiscore.c
 run ["c6502", "examples/lode_runner/hiscore.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -466,7 +466,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=access_hi_s
 status 0
 file prog_t sha256 b3617bd0ea157a396551019d9b633901c8116af3ad1907c1f821f74000e86988 16660
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a6804df77caf0f151da7a632209f92c8521d0a30fd8ae517cb807fbffe238b61 34224
+file unit.o sha256 b6ffd2ec34e93c091db188eb8a302f89868d775d5516297b2aea822eeca9c29c 34224
 end
 job examples/lode_runner/input.c
 run ["c6502", "examples/lode_runner/input.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -492,7 +492,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=draw_sprite
 status 0
 file prog_t sha256 a8e56639a64915c4f79a673581eef710388749706ab6746c9a4648c51bef181b 18108
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a8a5c1035a27966c53b2884f5b71c9b7edda4379f79eebf39d605edd8965777e 42144
+file unit.o sha256 b8e6c8d33c93b7154d7570e22b6b47f44666451685710ed3b8a6ce74bfea3440 42140
 end
 job examples/lode_runner/main.c
 run ["c6502", "examples/lode_runner/main.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -557,7 +557,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=row_to_addr
 status 0
 file prog_t sha256 41e3583593812638cf68478ed74b71437175e62cad2d82ca58e44c95cf29e239 19032
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 6f1c876b774e107ac96042fbad2e89905e6112e5ce0d184250104733713f702e 43896
+file unit.o sha256 08ba5aa9d2d13b541a7ccd51d56ecda1152b492d39d64c9a4c55d481dd3a04a2 43892
 end
 job examples/lode_runner/timers.c
 run ["c6502", "examples/lode_runner/timers.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -583,7 +583,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=put_status_
 status 0
 file prog_t sha256 8ce1aa1e65940ba82b3602fa29be6588371b3802be7664ec2af584b6391b1d3c 21184
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b14ca32ee0f589148158d4ec66738107e1ef07c57a8dc3349d6a38b2cd9dafd0 55440
+file unit.o sha256 cc1ff56cdff93b6ebf4f9a43cd9d51cc61dfdf3701c35ceb8ca36c749fe42881 55440
 end
 job examples/zork/decode.c
 run ["c6502", "examples/zork/decode.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -596,7 +596,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=buffer_char
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 424ed64a0484e96b627552cb3c1bba69c6ab6b4a7739ed47d3220b9cb90bb7de 68220
+file unit.o sha256 56c1cc56623886358d1c8c6e7ff7ba41a9b1eb3c0b77dadf0afad1d12573b0bd 68220
 end
 job examples/zork/disk.c
 run ["c6502", "examples/zork/disk.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -700,7 +700,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=buffer_char
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1ef68634970240b0f23fa289744dea27b46a344cc2c3ef3a63f70865065523a1 27420
+file unit.o sha256 8718ba6ad811323f88bbb5cc6c4846294e779ba29fd4f4b851a20b81e568fd17 27420
 end
 job examples/zork/save.c
 run ["c6502", "examples/zork/save.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]

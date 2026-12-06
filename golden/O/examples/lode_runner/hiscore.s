@@ -5,10 +5,10 @@ PLAYER_Y_ADJ	EQU	$03
 PLAYER_ANIM_STATE	EQU	$04
 PLAYER_FACING_DIRECTION	EQU	$05
 HARGS	EQU	$06
-SSP	EQU	$0B
-FP	EQU	$0D
-DPTR	EQU	$0F
-kbd_entry_index	EQU	$11
+SSP	EQU	$07
+FP	EQU	$09
+DPTR	EQU	$0B
+kbd_entry_index	EQU	$0D
 GUARD_LOC_COL	EQU	$12
 GUARD_LOC_ROW	EQU	$13
 GUARD_ANIM_STATE	EQU	$14
@@ -268,7 +268,7 @@ DISK_IO	EQU	$C088
 ; zp DEMO_RUNNING size=1 at=$AC def=false init=
 ; zp LEVEL_SAVED size=1 at=$AD def=false init=
 ; zp BLOCK_DATA size=33 at=$DF def=false init=
-; runtime hargs_size=5 hargs_need=0
+; runtime hargs_size=1 hargs_need=0
 ; @zp-link-meta-end
 
 hi_score_screen:

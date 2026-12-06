@@ -3,8 +3,14 @@ TEXT_STREAM_PTR	EQU	$06
 RWTS_IOB_PTR	EQU	$08
 NULL_PAGE_HIGH	EQU	$0A
 HARGS	EQU	$10
-SSP	EQU	$1B
-FP	EQU	$1D
+SSP	EQU	$11
+FP	EQU	$13
+DPTR	EQU	$15
+hrcg_row_address@ret	EQU	$17
+hrcg_saved_valid	EQU	$19
+hrcg_saved_ch	EQU	$1A
+hrcg_next	EQU	$1B
+hrcg_saved_cv	EQU	$1C
 MONITOR_YSAV1_1F	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21
@@ -16,12 +22,6 @@ MONITOR_GBAS	EQU	$26
 BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
-DPTR	EQU	$60
-hrcg_row_address@ret	EQU	$62
-hrcg_saved_valid	EQU	$64
-hrcg_saved_ch	EQU	$65
-hrcg_next	EQU	$66
-hrcg_saved_cv	EQU	$67
 __local_hrcg_cout__old	EQU	$80
 __zpabi_modify_current_stats__add	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
@@ -443,6 +443,11 @@ WAIT	EQU	$FCA8
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=
 ; zp NULL_PAGE_HIGH size=6 at=$0A def=false init=
+; zp hrcg_row_address@ret size=2 at=auto def=true init= local=true
+; zp hrcg_saved_valid size=1 at=auto def=true init=$00 weight=6 local=true
+; zp hrcg_saved_ch size=1 at=auto def=true init=$00 weight=5 local=true
+; zp hrcg_next size=1 at=auto def=true init=$00 weight=4 local=true
+; zp hrcg_saved_cv size=1 at=auto def=true init=$00 weight=4 local=true
 ; zp MONITOR_YSAV1_1F size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=
@@ -454,18 +459,13 @@ WAIT	EQU	$FCA8
 ; zp BASL size=2 at=$28 def=false init=
 ; zp DOS_ZP size=38 at=$2A def=false init=
 ; zp DISK_VM_ZP size=16 at=$50 def=false init=
-; zp hrcg_row_address@ret size=2 at=auto def=true init= local=true
-; zp hrcg_saved_valid size=1 at=auto def=true init=$00 weight=6 local=true
-; zp hrcg_saved_ch size=1 at=auto def=true init=$00 weight=5 local=true
-; zp hrcg_next size=1 at=auto def=true init=$00 weight=4 local=true
-; zp hrcg_saved_cv size=1 at=auto def=true init=$00 weight=4 local=true
 ; zp MENU_DESC_PTR size=2 at=$C0 def=false init=
 ; zp MENU_OPTION_PTR size=2 at=$C2 def=false init=
 ; zp TUNE_PC size=2 at=$E4 def=false init=
 ; zp MOB_PTR size=2 at=$F4 def=false init=
 ; zp ENTITY_PTR size=2 at=$F8 def=false init=
 ; zp CHAR_PTR size=2 at=$FA def=false init=
-; runtime hargs_size=11 hargs_need=0
+; runtime hargs_size=1 hargs_need=0
 ; @zp-link-meta-end
 
 hrcg_row_address:

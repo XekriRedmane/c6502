@@ -368,13 +368,12 @@ OrderedMap<std::string, Int> access_weights(const tac::Program& prog) {
 }
 
 ZpGlobals plan_zero_page(const tac::Program& prog, const SymbolTable& symbols,
-                         const TypeTable* types, bool promote,
-                         const HargsNeed& unoptimized_hargs_need) {
+                         const TypeTable* types, bool promote, const HargsNeed& hargs_need) {
   if (promote) {
     const OrderedMap<std::string, Int> weights = access_weights(prog);
-    return allocate_zp_globals(symbols, types, unoptimized_hargs_need, &weights);
+    return allocate_zp_globals(symbols, types, hargs_need, &weights);
   }
-  return allocate_zp_globals(symbols, types, unoptimized_hargs_need, nullptr);
+  return allocate_zp_globals(symbols, types, hargs_need, nullptr);
 }
 
 }  // namespace c6502::passes

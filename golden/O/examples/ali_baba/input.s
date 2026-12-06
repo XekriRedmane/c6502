@@ -51,23 +51,23 @@ __local_draw_option__o	EQU	$8E
 __local_setup_input__i	EQU	$8E
 __local_draw_option__1	EQU	$8F
 __local_setup_input__0	EQU	$8F
-__local_setup_input__1	EQU	$90
 __local_check_input__dir	EQU	$91
-__local_setup_input__2	EQU	$91
 __local_check_input__2	EQU	$92
 __local_setup_input__3	EQU	$92
 __local_read_paddle__0	EQU	$93
 __local_setup_input__4	EQU	$93
-__local_setup_input__n	EQU	$94
-__local_format_slot_number__ones	EQU	$95
+__local_setup_input__5	EQU	$94
 __local_joy_to_zone__old_zone	EQU	$95
-__local_option__0	EQU	$95
-__local_check_combat_eligibility__0	EQU	$96
-__local_option__1	EQU	$96
-__local_check_combat_eligibility__1	EQU	$97
-__local_option__2	EQU	$97
-__local_option__3	EQU	$98
-__local_option__n	EQU	$99
+__local_setup_input__6	EQU	$95
+__local_setup_input__n	EQU	$96
+__local_format_slot_number__ones	EQU	$97
+__local_option__0	EQU	$97
+__local_check_combat_eligibility__0	EQU	$98
+__local_option__1	EQU	$98
+__local_check_combat_eligibility__1	EQU	$99
+__local_option__2	EQU	$99
+__local_option__3	EQU	$9A
+__local_option__n	EQU	$9B
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 TUNE_PC	EQU	$E4
@@ -284,7 +284,7 @@ WAIT	EQU	$FCA8
 ; def settings_speed_down params= locals= indirect=false in_cycle=false
 ; def settings_speed_up params= locals= indirect=false in_cycle=false
 ; def setup_data_iob params= locals= indirect=false in_cycle=false
-; def setup_input params=__zpabi_setup_input__m_0,__zpabi_setup_input__m_1 locals=__local_setup_input__m,__local_setup_input__i,__local_setup_input__0,__local_setup_input__1,__local_setup_input__2,__local_setup_input__3,__local_setup_input__4,__local_setup_input__n indirect=false in_cycle=false param_regs=A,X
+; def setup_input params=__zpabi_setup_input__m_0,__zpabi_setup_input__m_1 locals=__local_setup_input__m,__local_setup_input__i,__local_setup_input__0,__local_setup_input__1,__local_setup_input__2,__local_setup_input__3,__local_setup_input__4,__local_setup_input__5,__local_setup_input__6,__local_setup_input__n indirect=false in_cycle=false param_regs=A,X
 ; def slot_dec params= locals= indirect=false in_cycle=false
 ; def slot_dec_enter params= locals= indirect=false in_cycle=false
 ; def slot_dec_reenter params= locals= indirect=false in_cycle=false
@@ -878,40 +878,37 @@ setup_input:
    BEQ   .i13_if_end@2
    LDY   #$06
    LDA   (option@ret),Y
-   STA   __local_setup_input__3
+   STA   __local_setup_input__5
    INY
    LDA   (option@ret),Y
-   STA   __local_setup_input__4
+   STA   __local_setup_input__6
    LDY   #$00
-   LDA   (__local_setup_input__3),Y
-   STA   __local_setup_input__2
+   LDA   (__local_setup_input__5),Y
+   STA   __local_setup_input__4
    INY
-   LDA   #<INPUT_BUFFER
-   CLC
-   ADC   (option@ret),Y
+   LDA   (option@ret),Y
+   STA   __local_setup_input__3
+   LDA   #$00
    STA   __local_setup_input__0
-   LDA   #>INPUT_BUFFER
-   ADC   #$00
-   STA   __local_setup_input__1
-   LDX   #$00
-   BEQ   .i13_i4_loop@1_start
+   JMP   .i13_i4_loop@1_start
 .setup_input@rot@1:
-   TXA
-   ADC   __local_setup_input__3
+   ADC   __local_setup_input__5
    STA   __local_setup_input__m
    LDA   #$00
-   ADC   __local_setup_input__4
+   ADC   __local_setup_input__6
    STA   __local_setup_input__i
-   LDY   #$01
    LDA   (__local_setup_input__m),Y
    STA   __local_setup_input__m
-   TXA
-   TAY
+   CLC
+   LDA   __local_setup_input__0
+   ADC   __local_setup_input__3
+   TAX
    LDA   __local_setup_input__m
-   STA   (__local_setup_input__0),Y
-   INX
+   STA   INPUT_BUFFER,X
+   INC   __local_setup_input__0
 .i13_i4_loop@1_start:
-   CPX   __local_setup_input__2
+   LDA   __local_setup_input__0
+   CMP   __local_setup_input__4
    BCC   .setup_input@rot@1
 .i13_if_end@2:
    DEC   __local_setup_input__n

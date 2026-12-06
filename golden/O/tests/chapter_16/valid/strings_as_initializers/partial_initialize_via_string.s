@@ -6,12 +6,12 @@ __local_main__0	EQU	$80
 __local_test_automatic_nested__expected	EQU	$82
 __local_test_static_nested__expected	EQU	$82
 __local_test_automatic_nested__0	EQU	$83
-__local_test_static_nested__0	EQU	$83
-__local_test_static_nested__j_1	EQU	$84
 __local_test_automatic_nested__2	EQU	$85
-__local_test_static_nested__i	EQU	$85
+__local_test_static_nested__j_1	EQU	$85
 __local_test_automatic_nested__k_1	EQU	$86
+__local_test_static_nested__j_0	EQU	$86
 __local_test_automatic_nested__j_1	EQU	$87
+__local_test_static_nested__i	EQU	$87
 __local_test_automatic_nested__j_0	EQU	$88
 __local_test_automatic_nested__i_1	EQU	$89
 __local_test_automatic_nested__i_0	EQU	$8A
@@ -22,7 +22,7 @@ __local_test_automatic_nested__nested_auto	EQU	$8B
 ; def test_automatic params= locals=__local_test_automatic__aut_3,__local_test_automatic__aut_2,__local_test_automatic__aut_1,__local_test_automatic__aut_0 indirect=false in_cycle=false
 ; def test_automatic_nested params= locals=__local_test_automatic_nested__expected,__local_test_automatic_nested__0,__local_test_automatic_nested__1,__local_test_automatic_nested__2,__local_test_automatic_nested__k_1,__local_test_automatic_nested__j_1,__local_test_automatic_nested__j_0,__local_test_automatic_nested__i_1,__local_test_automatic_nested__i_0,__local_test_automatic_nested__nested_auto,__local_test_automatic_nested__4,__local_test_automatic_nested__5,__local_test_automatic_nested__6,__local_test_automatic_nested__7,__local_test_automatic_nested__8,__local_test_automatic_nested__9,__local_test_automatic_nested__10,__local_test_automatic_nested__11,__local_test_automatic_nested__12,__local_test_automatic_nested__13,__local_test_automatic_nested__14,__local_test_automatic_nested__15,__local_test_automatic_nested__16,__local_test_automatic_nested__17,__local_test_automatic_nested__18 indirect=false in_cycle=false
 ; def test_static params= locals=__local_test_static__0 indirect=false in_cycle=false
-; def test_static_nested params= locals=__local_test_static_nested__expected,__local_test_static_nested__0,__local_test_static_nested__j_1,__local_test_static_nested__i indirect=false in_cycle=false
+; def test_static_nested params= locals=__local_test_static_nested__expected,__local_test_static_nested__0,__local_test_static_nested__1,__local_test_static_nested__j_1,__local_test_static_nested__j_0,__local_test_static_nested__i indirect=false in_cycle=false
 ; call main -> test_automatic
 ; call main -> test_automatic_nested
 ; call main -> test_static
@@ -66,24 +66,23 @@ test_static_nested:
 
    LDA   #$00
    STA   __local_test_static_nested__i
-   LDX   #$00
+   LDY   #$00
 .loop@0_start:
    LDA   __local_test_static_nested__i
    SEC
    SBC   #$03
-   TXA
+   TYA
    SBC   #$00
    BVC   .jcmp_novf@0
    EOR   #$80
 .jcmp_novf@0:
-   BMI   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
-   LDY   #$00
+   BPL   .loop@0_break
    LDA   #$00
-   STA   __local_test_static_nested__j_1
+   STA   __local_test_static_nested__j_0
+   LDX   #$00
+   STX   __local_test_static_nested__j_1
 .loop@1_start:
-   TYA
+   LDA   __local_test_static_nested__j_0
    SEC
    SBC   #$04
    LDA   __local_test_static_nested__j_1
@@ -95,22 +94,15 @@ test_static_nested:
    LDA   __local_test_static_nested__i
    ASL
    ASL
-   STA   __local_test_static_nested__expected
-   LDA   #<nested_static_arr
    CLC
-   ADC   __local_test_static_nested__expected
-   STA   __local_test_static_nested__expected
-   LDA   #>nested_static_arr
-   ADC   #$00
-   STA   __local_test_static_nested__0
-   LDA   (__local_test_static_nested__expected),Y
-   STA   __local_test_static_nested__0
-   CPX   #$00
+   ADC   __local_test_static_nested__j_0
+   TAX
+   CPY   #$00
    BNE   .and_false@12
    LDA   __local_test_static_nested__i
    CMP   #$01
    BNE   .and_false@12
-   TYA
+   LDA   __local_test_static_nested__j_0
    ORA   __local_test_static_nested__j_1
    BNE   .test_static_nested@cthread@0
    LDA   #$62
@@ -119,7 +111,8 @@ test_static_nested:
 .test_static_nested@cthread@0:
    LDA   __local_test_static_nested__j_1
    BNE   .and_false@12
-   CPY   #$01
+   LDA   __local_test_static_nested__j_0
+   CMP   #$01
    BEQ   .test_static_nested@ssa_block@8
 .and_false@12:
    LDA   #$00
@@ -130,14 +123,14 @@ test_static_nested:
    STA   __local_test_static_nested__expected
 .if_end@14:
 .if_end@10:
-   LDA   __local_test_static_nested__0
+   LDA   nested_static_arr,X
    CMP   __local_test_static_nested__expected
    BEQ   .if_end@15
    LDX   #$00
    TXA
    RTS
 .if_end@15:
-   INY
+   INC   __local_test_static_nested__j_0
    BNE   .loop@1_start
    INC   __local_test_static_nested__j_1
    JMP   .loop@1_start
@@ -146,7 +139,7 @@ test_static_nested:
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
-   INX
+   INY
    JMP   .loop@0_start
 .loop@0_break:
    JMP   test_static_nested@tail0
@@ -216,9 +209,9 @@ test_automatic_nested:
    BVC   .jcmp_novf@2
    EOR   #$80
 .jcmp_novf@2:
-   BMI   .lb_skip@7
+   BMI   .lb_skip@6
    JMP   .loop@2_break
-.lb_skip@7:
+.lb_skip@6:
    LDA   #$00
    STA   __local_test_automatic_nested__j_0
    LDY   #$00
@@ -232,9 +225,9 @@ test_automatic_nested:
    BVC   .jcmp_novf@3
    EOR   #$80
 .jcmp_novf@3:
-   BMI   .lb_skip@6
+   BMI   .lb_skip@5
    JMP   .loop@3_break
-.lb_skip@6:
+.lb_skip@5:
    LDY   #$00
    LDA   #$00
    STA   __local_test_automatic_nested__k_1
@@ -247,9 +240,9 @@ test_automatic_nested:
    BVC   .jcmp_novf@4
    EOR   #$80
 .jcmp_novf@4:
-   BMI   .lb_skip@5
+   BMI   .lb_skip@4
    JMP   .loop@4_break
-.lb_skip@5:
+.lb_skip@4:
    LDA   #>__local_test_automatic_nested__nested_auto
    STA   __local_test_automatic_nested__2
    LDA   __local_test_automatic_nested__i_0
@@ -355,23 +348,23 @@ test_automatic_nested:
    RTS
 .if_end@48:
    INY
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@3
    JMP   .loop@4_start
-.lb_skip@4:
+.lb_skip@3:
    INC   __local_test_automatic_nested__k_1
    JMP   .loop@4_start
 .loop@4_break:
    INC   __local_test_automatic_nested__j_0
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@2
    JMP   .loop@3_start
-.lb_skip@3:
+.lb_skip@2:
    INC   __local_test_automatic_nested__j_1
    JMP   .loop@3_start
 .loop@3_break:
    INC   __local_test_automatic_nested__i_0
-   BEQ   .lb_skip@2
+   BEQ   .lb_skip@1
    JMP   .loop@2_start
-.lb_skip@2:
+.lb_skip@1:
    INC   __local_test_automatic_nested__i_1
    JMP   .loop@2_start
 .loop@2_break:

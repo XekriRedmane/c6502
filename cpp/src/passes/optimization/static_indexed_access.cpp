@@ -1,10 +1,13 @@
 #include "passes/optimization/static_indexed_access.h"
 
 #include <map>
+#include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "bit_precise.h"
+#include "passes/optimization/split_tables.h"
 
 namespace c6502::passes {
 
@@ -57,10 +60,44 @@ struct StaticBase {
   ir::Type_val z;
 };
 
+// Returns the size in bytes of `t`, a scalar type that
+// `split_tables::width` sizes or an array of such types, or none for an
+// array of unknown size, a struct, a union, or any other type.
+std::optional<Int> scalar_array_bytes(const c99::Type_data_type& t) {
+  const c99::Type_data_type* p = &t;
+  for (;;) {
+    if (const auto* c = std::get_if<c99::Const>(p)) {
+      p = &*c->referenced_type;
+    } else if (const auto* v = std::get_if<c99::Volatile>(p)) {
+      p = &*v->referenced_type;
+    } else {
+      break;
+    }
+  }
+  if (const auto* a = std::get_if<c99::Array>(p)) {
+    if (a->size < 1) {
+      return std::nullopt;
+    }
+    const auto elem = scalar_array_bytes(*a->element_type);
+    return elem ? std::optional<Int>(*elem * a->size) : std::nullopt;
+  }
+  const auto w = split_tables::width(*p);
+  return w ? std::optional<Int>(*w) : std::nullopt;
+}
+
+// A static object's address plus a sum of byte terms and a constant.
+// `index` is the first term, and `more` holds any others, which the
+// rewrite adds to `index` in a byte.
 struct Address {
   std::string obj;
   ir::Type_val index;
   Int offset = 0;
+  std::vector<ir::Type_val> more;
+  // Whether the terms are summed in a byte (`Walker::summed`). A
+  // constant added to such an address must be from 0 to 255, since a
+  // negative one would let the terms of an access inside `obj` sum
+  // past 255.
+  bool byte_sum = false;
 };
 
 class Walker {
@@ -117,9 +154,78 @@ class Walker {
     return std::nullopt;
   }
 
+  // Returns `v` as `GetAddress(o) + ZeroExtend(b1) + ... + ZeroExtend(bn)`
+  // for n from 2 to 4, grouped as `o[r][c]` and `&o[i] + j` give it, with
+  // the address in the innermost add. `o` is static and spans at most
+  // 256 bytes, and each `bi` is a 1-byte constant or SSA value, since
+  // the rewrite reads it at the access. Every byte of `o` lies within
+  // 255 bytes of its start, and C defines an access only inside the
+  // object (C99 §6.5.6.8), so the terms of any access the program may
+  // make sum to at most 255, and the sum taken in a byte is exact.
+  std::optional<Address> summed(const ir::Type_val& v) const {
+    std::vector<ir::Type_val> terms;
+    const ir::Type_val* cur = &v;
+    for (int n = 0; n < 3; ++n) {
+      const ir::Type_instruction* d = def_of(*cur);
+      const auto* add = d != nullptr ? std::get_if<ir::Binary>(d) : nullptr;
+      if (add == nullptr || !std::holds_alternative<ir::Add>(add->op)) {
+        return std::nullopt;
+      }
+      const ir::ZeroExtend* term = nullptr;
+      const ir::Type_val* rest = nullptr;
+      const std::pair<const ir::Type_val*, const ir::Type_val*> orders[] = {
+          {&add->src1, &add->src2}, {&add->src2, &add->src1}};
+      for (const auto& [r, z] : orders) {
+        const ir::Type_instruction* zd = def_of(*z);
+        const auto* ze = zd != nullptr ? std::get_if<ir::ZeroExtend>(zd) : nullptr;
+        if (ze != nullptr && one_byte(ze->src)) {
+          term = ze;
+          rest = r;
+          break;
+        }
+      }
+      if (term == nullptr) {
+        return std::nullopt;
+      }
+      terms.push_back(term->src);
+      cur = rest;
+      auto base = static_base(*cur);
+      if (!base) {
+        continue;
+      }
+      const Symbol* sym = symbols_.find(base->obj);
+      const auto size = sym != nullptr ? scalar_array_bytes(sym->type) : std::nullopt;
+      if (!size || *size > 256) {
+        return std::nullopt;
+      }
+      terms.push_back(base->index);
+      Address out{.obj = std::move(base->obj),
+                  .index = ir::Constant{.const_ = ir::ConstUChar{.value = 0}},
+                  .byte_sum = true};
+      bool have_index = false;
+      for (auto& t : terms) {
+        if (const auto* c = std::get_if<ir::Constant>(&t)) {
+          out.offset += asdl::floor_mod(*bit_precise::raw_value(c->const_), 256);
+        } else if (!ctx_.ssa_dsts->contains(std::get<ir::Var>(t).name)) {
+          return std::nullopt;
+        } else if (!have_index) {
+          out.index = std::move(t);
+          have_index = true;
+        } else {
+          out.more.push_back(std::move(t));
+        }
+      }
+      return out;
+    }
+    return std::nullopt;
+  }
+
   std::optional<Address> address(const ir::Type_val& v) const {
     if (auto base = static_base(v)) {
       return Address{std::move(base->obj), std::move(base->index), 0};
+    }
+    if (auto s = summed(v)) {
+      return s;
     }
     const ir::Type_instruction* d = def_of(v);
     const auto* add = d != nullptr ? std::get_if<ir::Binary>(d) : nullptr;
@@ -128,13 +234,42 @@ class Walker {
           {&add->src1, &add->src2}, {&add->src2, &add->src1}};
       for (const auto& [a, k] : orders) {
         const auto off = const16(*k);
-        auto base = static_base(*a);
-        if (off && base) {
+        if (!off) {
+          continue;
+        }
+        if (auto base = static_base(*a)) {
           return Address{std::move(base->obj), std::move(base->index), *off};
+        }
+        // A constant added after the terms is taken only from 0 to 255, as
+        // `Address::byte_sum` explains. `const16` gives a negative k as
+        // 0x10000 + k.
+        if (auto s = summed(*a); s && *off <= 0xFF) {
+          s->offset += *off;
+          return s;
         }
       }
     }
     return std::nullopt;
+  }
+
+  // Returns the index of `hit`, after appending to `out` the byte adds
+  // of its other terms into temporaries named after `addr`, the Var
+  // that `address` matched.
+  ir::Type_val index_of(const Address& hit, const ir::Type_val& addr, Instrs& out) const {
+    const std::string& like = std::get<ir::Var>(addr).name;
+    ir::Type_val index = hit.index;
+    for (const auto& t : hit.more) {
+      std::string name = like + ".sum";
+      for (int n = 1; ctx_.symbols->contains(name); ++n) {
+        name = like + ".sum" + std::to_string(n);
+      }
+      ctx_.symbols->insert_or_assign(name, Symbol{.type = c99::UChar{}, .attrs = LocalAttr{}});
+      ctx_.ssa_dsts->insert(name);
+      const ir::Var sum{.name = name};
+      out.push_back(ir::Binary{.op = ir::Add{}, .src1 = index, .src2 = t, .dst = sum});
+      index = sum;
+    }
+    return index;
   }
 
   std::optional<Instrs> reassociate(const ir::Binary& ins) const {
@@ -194,7 +329,7 @@ ir::Function static_indexed_access(ir::Function fn, const PassContext& ctx) {
         const auto& i = std::get<ir::Load>(ins);
         if (auto hit = w.address(i.src_ptr)) {
           repl = ir::IndexedLoad{.name = hit->obj,
-                                 .index = hit->index,
+                                 .index = w.index_of(*hit, i.src_ptr, out),
                                  .dst = i.dst,
                                  .is_volatile = i.is_volatile,
                                  .offset = hit->offset};
@@ -205,7 +340,7 @@ ir::Function static_indexed_access(ir::Function fn, const PassContext& ctx) {
         const auto& i = std::get<ir::Store>(ins);
         if (auto hit = w.address(i.dst_ptr)) {
           repl = ir::IndexedSymbolStore{.name = hit->obj,
-                                        .index = hit->index,
+                                        .index = w.index_of(*hit, i.dst_ptr, out),
                                         .src = i.src,
                                         .is_volatile = i.is_volatile,
                                         .offset = hit->offset};
@@ -218,9 +353,9 @@ ir::Function static_indexed_access(ir::Function fn, const PassContext& ctx) {
         if (!j) {
           break;
         }
-        if (auto hit = w.address(i.ptr)) {
+        if (auto hit = w.address(i.ptr); hit && !(hit->byte_sum && *j > 0xFF)) {
           repl = ir::IndexedLoad{.name = hit->obj,
-                                 .index = hit->index,
+                                 .index = w.index_of(*hit, i.ptr, out),
                                  .dst = i.dst,
                                  .is_volatile = i.is_volatile,
                                  .offset = hit->offset + *j};
@@ -233,9 +368,9 @@ ir::Function static_indexed_access(ir::Function fn, const PassContext& ctx) {
         if (!j) {
           break;
         }
-        if (auto hit = w.address(i.ptr)) {
+        if (auto hit = w.address(i.ptr); hit && !(hit->byte_sum && *j > 0xFF)) {
           repl = ir::IndexedSymbolStore{.name = hit->obj,
-                                        .index = hit->index,
+                                        .index = w.index_of(*hit, i.ptr, out),
                                         .src = i.src,
                                         .is_volatile = i.is_volatile,
                                         .offset = hit->offset + *j};

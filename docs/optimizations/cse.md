@@ -102,6 +102,22 @@ writes `i * 2` as a shift by an `unsigned char` 1, and C's `i << 1`
 shifts by an `int` 1, so in Zork's `instr_call` the index of
 `OPERANDS[i + 1]` and the `i << 1` beside it are one shift.
 
+An operand that holds `GetAddress` of a static object or a function
+goes in the key as that object's name, since its address is the same
+wherever the function takes it. In `uint8_t t = T[a]; T[a] = T[b];`
+each subscript takes `T`'s address into its own temporary, so without
+the name in the key the read's `&T + a` and the store's would have
+different operands. A `uint16_t a` is also converted to `int` by a
+`Copy` of its own in each subscript, which copy propagation keeps
+because it changes signedness, so a `Copy` from an SSA value to a
+different C type is matched too, and the store's `Copy` becomes a
+copy of the read's. With both, the store reuses the read's address,
+and `uint8_t t = T[a]; T[a] = T[b]; T[b] = t;` on a global array of
+1,000 bytes builds `T + a` and `T + b` once each. The `GetAddress`
+instructions themselves stay separate, since naming a link-time
+address again costs nothing and one held across the function would
+take a register or two zero-page bytes.
+
 - A pure computation is reused from any earlier instruction in the
   same block or in a block that dominates this one.
 - A non-volatile `Load`, `IndexedLoad`, `IndexedConstLoad`, or
@@ -122,7 +138,14 @@ shifts by an `int` 1, so in Zork's `instr_call` the index of
   twice with a global `g`. Those names aren't SSA values, so another
   function or a pointer could change them between the two reads.
 - A volatile load, which C99 §6.7.3 requires to happen each time.
-- `Copy`, `GetAddress`, calls, and Phis, which the pass doesn't match.
+- `GetAddress`, calls, Phis, and a `Copy` that keeps its C type or
+  copies a constant or an address. The pass doesn't match any of them.
+- An add of two link-time values, such as `&player + 22`. Each use
+  names it as `player+22` at no cost, and a merged one would be held
+  in zero page and read through `(zp),Y`.
+- An address computed from `GetAddress` of an automatic object. Its
+  frame position is fixed too, but the pass keys only static objects
+  and functions by name.
 
 ## Related
 

@@ -1130,9 +1130,10 @@ that module's header, such as `asm_liveness.a_dead_at` for
   lowest free run below `$80` after the runtime's block, which
   `choose_layout` places once the fixed objects are known;
   `plan_zero_page` sizes HARGS from a trial `tac_to_asm` of the TAC
-  that codegen lowers, the optimized TAC under `-O`, since the TAC
-  optimizer can narrow an inline byte product to a `mul8` call, and
-  `context_of` in codegen_stage.cpp makes the
+  that codegen lowers, which under `-O` is the optimized TAC, since
+  the TAC optimizer can narrow an inline byte product to a `mul8`
+  call that uses more of HARGS; and `context_of` in codegen_stage.cpp
+  makes the
   layout and the objects the `AsmContext` of a compile), and after
   codegen turns their
   `StaticVariable`s into `__zp_init`, which stores their initial

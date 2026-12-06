@@ -78,9 +78,9 @@ OrderedMap<std::string, asdl::Int> access_weights(const tac_ast::Program& prog);
 
 // Returns `allocate_zp_globals` for a unit whose unoptimized TAC is
 // `prog`, with the weights of `access_weights` when `promote` (under
-// -O). `hargs_need` returns the HARGS bytes of the TAC that codegen
-// lowers, which is the optimized TAC under -O, and sizes HARGS when the
-// runtime's block has to move.
+// -O). `hargs_need` returns the number of HARGS bytes used by the TAC
+// that codegen lowers (the optimized TAC under -O). That number sizes
+// HARGS when the runtime's block has to move.
 ZpGlobals plan_zero_page(const tac_ast::Program& prog, const SymbolTable& symbols,
                          const TypeTable* types, bool promote, const HargsNeed& hargs_need);
 

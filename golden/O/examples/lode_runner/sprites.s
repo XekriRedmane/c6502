@@ -26,7 +26,9 @@ GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
 __local_half_screen_col_for__col	EQU	$80
 __local_screen_row_for__row	EQU	$80
-__zpabi_shifted_pixels__b	EQU	$80
+__local_shifted_pixels__b	EQU	$81
+__local_shifted_pixels__0	EQU	$83
+__local_shifted_pixels__table_1	EQU	$84
 GAME_COLNUM	EQU	$85
 GAME_ROWNUM	EQU	$86
 DRAW_PAGE	EQU	$87
@@ -96,10 +98,6 @@ __local_compute_shifted_sprite__data	EQU	$C0
 __local_compute_shifted_sprite__3	EQU	$C1
 __local_compute_shifted_sprite__4	EQU	$C2
 __local_compute_shifted_sprite__5	EQU	$C3
-__local_shifted_pixels__table	EQU	$C4
-__local_shifted_pixels__0	EQU	$C5
-__local_shifted_pixels__high	EQU	$C6
-__local_shifted_pixels__1	EQU	$C7
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -167,7 +165,7 @@ DISK_IO	EQU	$C088
 ; def erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row locals=__local_erase_sprite_at_pixel_coords__0,__local_erase_sprite_at_pixel_coords__sprite,__local_erase_sprite_at_pixel_coords__1,__local_erase_sprite_at_pixel_coords__2,__local_erase_sprite_at_pixel_coords__3,__local_erase_sprite_at_pixel_coords__b,__local_erase_sprite_at_pixel_coords__4,__local_erase_sprite_at_pixel_coords__5,__local_erase_sprite_at_pixel_coords__row,__local_erase_sprite_at_pixel_coords__i,__local_erase_sprite_at_pixel_coords__6,__local_erase_sprite_at_pixel_coords__7 indirect=false in_cycle=false param_regs=A,X,Y
 ; def half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj locals=__local_half_screen_col_for__col,__local_half_screen_col_for__0 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj locals=__local_screen_row_for__row,__local_screen_row_for__0 indirect=false in_cycle=false param_regs=A,X nz=true
-; def shifted_pixels params=__zpabi_shifted_pixels__table_0,__zpabi_shifted_pixels__table_1,__zpabi_shifted_pixels__b locals=__local_shifted_pixels__table,__local_shifted_pixels__0,__local_shifted_pixels__high,__local_shifted_pixels__1 indirect=false in_cycle=false param_regs=A,X,
+; def shifted_pixels params=__zpabi_shifted_pixels__table_0,__zpabi_shifted_pixels__table_1,__zpabi_shifted_pixels__b locals=__local_shifted_pixels__b,__local_shifted_pixels__table_0,__local_shifted_pixels__0,__local_shifted_pixels__table_1 indirect=false in_cycle=false param_regs=A,X,Y
 ; ext DSKFORM params=
 ; ext RWTS params=__zpabi_RWTS__iob_0,__zpabi_RWTS__iob_1 param_regs=Y,A carry=true
 ; ext SEEKABS params=__zpabi_SEEKABS__track param_regs=A
@@ -305,19 +303,20 @@ DISK_IO	EQU	$C088
 shifted_pixels:
    SUBROUTINE
 
-   STA   __local_shifted_pixels__table
-   STX   __local_shifted_pixels__0
+   STX   __local_shifted_pixels__table_1
+   STY   __local_shifted_pixels__b
    CLC
-   ADC   #$80
-   STA   __local_shifted_pixels__high
-   TXA
-   ADC   #$00
-   STA   __local_shifted_pixels__1
-   LDY   __zpabi_shifted_pixels__b
-   LDA   (__local_shifted_pixels__table),Y
-   STA   shifted_pixels@ret
-   LDA   (__local_shifted_pixels__high),Y
+   ADC   __local_shifted_pixels__b
+   STA   __local_shifted_pixels__0
+   BCC   .carry_inc@0
+   INC   __local_shifted_pixels__table_1
+.carry_inc@0:
+   LDY   #$80
+   LDA   (__local_shifted_pixels__0),Y
    STA   shifted_pixels@ret+1
+   LDY   #$00
+   LDA   (__local_shifted_pixels__0),Y
+   STA   shifted_pixels@ret
    RTS
 
 compute_shifted_sprite:
@@ -341,9 +340,9 @@ compute_shifted_sprite:
    LDA   __local_compute_shifted_sprite__shift
    CLC
    STA   __local_compute_shifted_sprite__data
-   BCC   .carry_inc@0
+   BCC   .carry_inc@1
    INC   __local_compute_shifted_sprite__3
-.carry_inc@0:
+.carry_inc@1:
    LDA   #$00
    STA   __local_compute_shifted_sprite__i
 .loop@0_start:
@@ -351,9 +350,9 @@ compute_shifted_sprite:
    BCS   .loop@0_break
    LDY   #$00
    LDA   (__local_compute_shifted_sprite__data),Y
-   STA   __zpabi_shifted_pixels__b
-   LDX   __local_compute_shifted_sprite__4
+   TAY
    LDA   __local_compute_shifted_sprite__5
+   LDX   __local_compute_shifted_sprite__4
    JSR   shifted_pixels
    LDY   #$00
    LDA   (shifted_pixels@ret),Y
@@ -364,9 +363,9 @@ compute_shifted_sprite:
    STA   BLOCK_DATA+1,X
    LDY   #$68
    LDA   (__local_compute_shifted_sprite__data),Y
-   STA   __zpabi_shifted_pixels__b
-   LDX   __local_compute_shifted_sprite__4
+   TAY
    LDA   __local_compute_shifted_sprite__5
+   LDX   __local_compute_shifted_sprite__4
    JSR   shifted_pixels
    LDA   __local_compute_shifted_sprite__i
    CLC
@@ -384,9 +383,9 @@ compute_shifted_sprite:
    LDA   __local_compute_shifted_sprite__data
    ADC   #$D0
    STA   __local_compute_shifted_sprite__data
-   BCC   .carry_inc@1
+   BCC   .carry_inc@2
    INC   __local_compute_shifted_sprite__3
-.carry_inc@1:
+.carry_inc@2:
    TXA
    CLC
    ADC   #$03
@@ -425,9 +424,9 @@ draw_sprite:
    CLC
    ADC   __local_draw_sprite__6
    STA   __local_draw_sprite__1
-   BCC   .carry_inc@2
+   BCC   .carry_inc@3
    INC   __local_draw_sprite__2
-.carry_inc@2:
+.carry_inc@3:
    LDY   #$00
    LDA   (__local_draw_sprite__1),Y
    AND   __local_draw_sprite__4

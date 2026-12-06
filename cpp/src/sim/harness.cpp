@@ -59,7 +59,7 @@ bool Simulation::step() {
   return true;
 }
 
-SimResult Simulation::run(std::uint64_t max_cycles) {
+SimResult Simulation::run(std::uint64_t max_cycles, AtLimit at_limit) {
   for (std::uint32_t addr = 0; addr < 0x10000; ++addr) {
     if (cpu.has_trap(static_cast<std::uint16_t>(addr))) cpu.clear_trap(static_cast<std::uint16_t>(addr));
   }
@@ -72,6 +72,12 @@ SimResult Simulation::run(std::uint64_t max_cycles) {
   Cpu::Limits limits;
   limits.max_cycles = max_cycles;
   const Cpu::RunResult ran = cpu.run(limits);
+  if (ran.stop == Cpu::Stop::kCycles && at_limit == AtLimit::kThrow) {
+    char pc[8];
+    std::snprintf(pc, sizeof pc, "$%04X", cpu.pc);
+    throw CycleLimitError("the run reached its limit of " + std::to_string(max_cycles) +
+                          " cycles before main returned, at PC " + pc);
+  }
   SimResult out;
   out.a = cpu.a;
   out.x = cpu.x;

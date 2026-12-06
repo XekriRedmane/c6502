@@ -82,10 +82,15 @@ TEST_CASE("sim harness: a program runs from the boot stub to its BRK") {
 
 TEST_CASE("sim harness: a run stops at its limit on the cycles") {
   sim::Simulation s = build_sim("volatile int v;\nint main(void) { for (;;) v++; }\n");
-  const sim::SimResult r = s.run(10'000);
+  const sim::SimResult r = s.run(10'000, sim::AtLimit::kReturn);
   CHECK(r.timed_out);
   CHECK(r.cycles >= 10'000);
   CHECK(r.cycles < 10'010);
+}
+
+TEST_CASE("sim harness: a run that reaches its limit throws unless told to return") {
+  sim::Simulation s = build_sim("volatile int v;\nint main(void) { for (;;) v++; }\n");
+  CHECK_THROWS_AS(s.run(10'000), sim::CycleLimitError);
 }
 
 TEST_CASE("sim harness: a program with no main isn't loaded") {

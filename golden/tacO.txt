@@ -128,7 +128,7 @@ end
 job examples/ali_baba/init.c
 run ["c6502", "examples/ali_baba/init.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 3f519fe2665b5af5de4d2fda16ca5de6b5e21a5fd4dd9944fa02ccb7bdc9fe99 53000
+file out.txt sha256 a173815e5c7e638e206f1a102feb3effc103d7a31218ccb963e995b754539fd3 54266
 end
 job examples/ali_baba/input.c
 run ["c6502", "examples/ali_baba/input.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -178,7 +178,7 @@ end
 job examples/lode_runner/hiscore.c
 run ["c6502", "examples/lode_runner/hiscore.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 2873f3e3b7e3746c7f5b9ade203cfb1f851ae0c29361d654f5fe18965deb9397 40629
+file out.txt sha256 e7806bb4e3ada95b74578e4b92946855177c9db3bce7643b4063b97e1d0c560a 40468
 end
 job examples/lode_runner/input.c
 run ["c6502", "examples/lode_runner/input.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -203,7 +203,7 @@ end
 job examples/lode_runner/screen.c
 run ["c6502", "examples/lode_runner/screen.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 2ef78f9a71a95756834c22fcf382294b0c304fe8c4ea5c7b206dd45c64f6b64d 37812
+file out.txt sha256 b00e69189354ac2ee1be8cd800232614ea98be34b7b479b473f44b366a691947 37584
 end
 job examples/lode_runner/sound.c
 run ["c6502", "examples/lode_runner/sound.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -213,7 +213,7 @@ end
 job examples/lode_runner/sprites.c
 run ["c6502", "examples/lode_runner/sprites.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 010a0e6bcefed7cc6bb07a3a86bbb764de5b49c3339d5ec6df6efccb59fa7b4c 42131
+file out.txt sha256 76944583d4ccf02c1ccb68a8bba17f39adc2f406bccafe37354574cf0c6b7f74 42048
 end
 job examples/lode_runner/timers.c
 run ["c6502", "examples/lode_runner/timers.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -648,7 +648,7 @@ end
 job tests/chapter_10/valid/static_local_multiple_scopes.c
 run ["c6502", "tests/chapter_10/valid/static_local_multiple_scopes.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 a3532fe2b76a4721e28160c3a15240af2dac3cc520cd631c2ac093b2a13f789e 3269
+file out.txt sha256 5c5c9d13343dcd0712aa59fb246ba6f01cb47634ec39a98579c0146deac30dd0 3295
 end
 job tests/chapter_10/valid/static_local_uninitialized.c
 run ["c6502", "tests/chapter_10/valid/static_local_uninitialized.c", "--tac", "-O", "-o", "out.txt"]
@@ -673,7 +673,7 @@ end
 job tests/chapter_10/valid/tentative_definition.c
 run ["c6502", "tests/chapter_10/valid/tentative_definition.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 fe07072aea9cb7cb9415c9ccd4ebce543594e7daa3f6d00fb49bcf8306e028e1 1657
+file out.txt sha256 3504a61a10ab34fc99c0f9b719a11fa0b507902e7b7475168e9aed3eada47da7 1683
 end
 job tests/chapter_10/valid/type_before_storage_class.c
 run ["c6502", "tests/chapter_10/valid/type_before_storage_class.c", "--tac", "-O", "-o", "out.txt"]
@@ -1903,7 +1903,7 @@ end
 job tests/chapter_15/valid/subscripting/addition_subscript_equivalence.c
 run ["c6502", "tests/chapter_15/valid/subscripting/addition_subscript_equivalence.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 07f5f5d4c1c1d95cc5dd4ca0bd7ed3d8b028460215cf6036bf98ed3e3d475525 14980
+file out.txt sha256 9492eb4cfbfcad4cc05d7519e2900494d0181db439b2b321a606c83eedf79b1c 15187
 end
 job tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c
 run ["c6502", "tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c", "--tac", "-O", "-o", "out.txt"]
@@ -2853,7 +2853,7 @@ end
 job tests/chapter_17/valid/void_pointer/memory_management_functions.c
 run ["c6502", "tests/chapter_17/valid/void_pointer/memory_management_functions.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 95df7e22e20d93c22f2e4b10a1b9c24b9b3761b3d8240f39505d63209bbda61e 10898
+file out.txt sha256 bb3aa4354d078f2d4203cff791b8cc7b799a1ef40624dc627b54e3dc7cead2ba 10201
 end
 job tests/chapter_17/valid/void_pointer/simple.c
 run ["c6502", "tests/chapter_17/valid/void_pointer/simple.c", "--tac", "-O", "-o", "out.txt"]
@@ -3913,7 +3913,7 @@ end
 job tests/chapter_18/valid/extra_credit/member_access/nested_union_access.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/member_access/nested_union_access.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 34fd00af0dfe6764abb046bd621f47d1570dcba8f97f8a502e8cf8f8eebc30ff 40707
+file out.txt sha256 a6ced71570956e0fec071301ef39da34855d96d9e54226a45b021f8f6668004c 40588
 end
 job tests/chapter_18/valid/extra_credit/member_access/static_union_access.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/member_access/static_union_access.c", "--tac", "-O", "-o", "out.txt"]
@@ -4243,7 +4243,7 @@ end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/stack_clobber.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/struct_copy/stack_clobber.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 89a04853083fa7dbb9a0c34839cbe64cc48be3a5b97775f0311fadf14ed7da11 31440
+file out.txt sha256 4a0f3ff75e6e8a8a887a66019f2050ab5675af45f56e41ac194d88028e330c51 31465
 end
 job tests/chapter_18/valid/parameters/incomplete_param_type.c
 run ["c6502", "tests/chapter_18/valid/parameters/incomplete_param_type.c", "--tac", "-O", "-o", "out.txt"]
@@ -4393,7 +4393,7 @@ end
 job tests/chapter_18/valid/params_and_returns/stack_clobber.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/stack_clobber.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 307e9caa1003fde2ad01d592efb629d8590650af00d12aca06ec0dd7d81f7844 94508
+file out.txt sha256 6600053a6f8d657cb24535b7b8e9acb3ec14ec957a856badad8efe2b468ef208 94495
 end
 job tests/chapter_18/valid/params_and_returns/temporary_lifetime.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/temporary_lifetime.c", "--tac", "-O", "-o", "out.txt"]
@@ -5063,7 +5063,7 @@ end
 job tests/chapter_19/unreachable_code_elimination/remove_jump_keep_label.c
 run ["c6502", "tests/chapter_19/unreachable_code_elimination/remove_jump_keep_label.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 04ee61439eb5795330e0a62aefb6999c1718d38e134174ac997cb5257f4d1e58 2421
+file out.txt sha256 749de77e79491b7c9d3e28c81d2d3eb8785d61821094aca4d5c4ee65f30cb600 2447
 end
 job tests/chapter_19/unreachable_code_elimination/remove_useless_starting_label.c
 run ["c6502", "tests/chapter_19/unreachable_code_elimination/remove_useless_starting_label.c", "--tac", "-O", "-o", "out.txt"]

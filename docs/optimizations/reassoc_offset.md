@@ -67,7 +67,8 @@ zero-page bytes, followed by `LDY #$01; LDA (__local_sum2__2),Y` and
   `x` does. A global, or a local whose address is taken, does only
   when no instruction between the two adds writes it, calls, stores,
   or is a label. `g1` doesn't in `unsigned long l0 = g1 + 0; ... g1
-  += l1; g1 += l0;`, where `g1 += l1` comes between.
+  += l1; g1 += l0;`, where `g1 += l1` comes between, and `g` doesn't in
+  `sum = 0; sum += g; bump(); sum += g;`, where the call can change it.
 - `p`, `x`, `%off`, and the outer destination all have the same byte
   width. A pointer counts as 2 bytes. Addition at one fixed width
   wraps, so `p + (x + k)` and `(p + x) + k` give the same bits.

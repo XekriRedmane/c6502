@@ -151,7 +151,7 @@ TEST_CASE("address_attr: wait through pointer") {
       INFO("optimize=" << optimize << " key=" << key);
       auto s = build_sim(src, optimize);
       s.cpu.memory[0xC000] = static_cast<std::uint8_t>(key);
-      auto result = s.run(20'000);
+      auto result = s.run(20'000, sim::AtLimit::kReturn);
       CHECK(result.timed_out == waits);
       if (!waits) {
         CHECK(result.return_int() == 7);

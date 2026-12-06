@@ -425,6 +425,7 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [One add with the carry set for `p + b + 1`](carry_in_add.md). Folds the two 16-bit adds of `p + b + 1` into one that starts with `SEC`.
 - [OR-with-zero absorb](or_zero_absorb.md). Rewrites `LDA #0; ORA x` as `LDA x` before move coalescing.
 - [Outlined runs](outline_runs.md). Moves a run of instructions that several places in a unit repeat into a function of its own, which each place calls.
+- [Page loops](page_loops.md). Rewrites a loop over a 16-bit index into byte arrays as a loop over pages, with a byte index in Y and pointers that step once a page, and merges two nested loops over whole rows of a 2-D array into one.
 - [PHA and PLA removal](dead_pha_pla.md). Drops a PHA/PLA pair around instructions that leave A untouched.
 - [Private local pools](zp_local_pools.md). Gives each eligible function body-local zero-page bytes that no coexisting function uses.
 - [Prologue synthesis](prologue_synthesis.md). Adds a soft-stack prologue and epilogue only to functions that need a frame.
@@ -522,23 +523,24 @@ against them whenever a pass is added or moved.
       8. [Unreachable code elimination](unreachable_code_elimination.md)
       9. [Common subexpression elimination](cse.md)
       10. [Loop-invariant code motion](licm.md)
-      11. [Induction-variable strength reduction](induction.md)
-      12. [Copy propagation](copy_propagation.md)
-      13. [Dead-store elimination](dead_store_elimination.md)
-      14. [A global read after it's stored](read_stored_global.md)
-      15. [Copy folding](copy_folding.md)
-      16. [Combining added constants](reassoc_const.md)
-      17. [Moving a constant out of an offset](reassoc_offset.md)
-      18. [Direct member access](direct_member_access.md)
-      19. [Indexed store to a fixed address](recognize_indexed_store.md)
-      20. [Indexed load from a fixed address](recognize_indexed_load.md)
-      21. [Truncate of an extend](truncate_extend_fold.md), then an
+      11. [Page loops](page_loops.md)
+      12. [Induction-variable strength reduction](induction.md)
+      13. [Copy propagation](copy_propagation.md)
+      14. [Dead-store elimination](dead_store_elimination.md)
+      15. [A global read after it's stored](read_stored_global.md)
+      16. [Copy folding](copy_folding.md)
+      17. [Combining added constants](reassoc_const.md)
+      18. [Moving a constant out of an offset](reassoc_offset.md)
+      19. [Direct member access](direct_member_access.md)
+      20. [Indexed store to a fixed address](recognize_indexed_store.md)
+      21. [Indexed load from a fixed address](recognize_indexed_load.md)
+      22. [Truncate of an extend](truncate_extend_fold.md), then an
           extend of an extend
-      22. [Sinking increments](sink_increment.md)
-      23. [Sinking an AND past a bit test](sink_and_past_branch.md)
-      24. [Narrowing widened arithmetic](narrow_widened_arith.md)
-      25. [Narrowing arithmetic on values from 0 to 255](narrow_byte_range.md)
-      26. [Narrowing a bitwise operation on a byte](narrow_byte_bitwise.md)
+      23. [Sinking increments](sink_increment.md)
+      24. [Sinking an AND past a bit test](sink_and_past_branch.md)
+      25. [Narrowing widened arithmetic](narrow_widened_arith.md)
+      26. [Narrowing arithmetic on values from 0 to 255](narrow_byte_range.md)
+      27. [Narrowing a bitwise operation on a byte](narrow_byte_bitwise.md)
    6. [A choice of offsets from one pointer](phi_offset.md)
    7. [Indexed access to a static array of structs](static_indexed_access.md)
    8. [Indirect-indexed access through a pointer](recognize_indirect_indexed.md)

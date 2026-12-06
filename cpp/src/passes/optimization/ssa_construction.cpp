@@ -13,6 +13,7 @@
 #include "errors.h"
 #include "passes/optimization/cfg.h"
 #include "passes/optimization/var_visit.h"
+#include "passes/type_checking_types.h"
 
 namespace c6502::passes {
 
@@ -138,7 +139,9 @@ Names identify_promotable(const Cfg& cfg, const SymbolTable& symbols) {
     if (sym == nullptr || !std::holds_alternative<LocalAttr>(sym->attrs)) {
       continue;
     }
-    if (is_volatile_qualified(&sym->type) || !is_scalar(sym->type)) {
+    // A `const` local is written only by its initializer, so it takes
+    // SSA names like any other scalar.
+    if (is_volatile_qualified(&sym->type) || !is_scalar(type_checking::strip_quals(sym->type))) {
       continue;
     }
     promotable.insert(name);

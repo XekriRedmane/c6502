@@ -67,4 +67,20 @@ int main(void) {
 )c", 457);
 }
 
+// The first `sum += g` reads g before the call changes it. Reassociating
+// `(0 + g) + g` as `(g + g) + 0` would read both at the second add.
+TEST_CASE("reassoc_offset_licm sim: a global read before a call that changes it") {
+  check_both(R"c(#include <stdint.h>
+uint16_t g = 5;
+void bump(void) { g += 3; }
+int main(void) {
+    uint16_t sum = 0;
+    sum += g;
+    bump();
+    sum += g;
+    return sum;
+}
+)c", 13);
+}
+
 }  // namespace c6502::suite

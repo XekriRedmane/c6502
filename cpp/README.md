@@ -179,6 +179,7 @@ cpp/
       address_taken_zp.*, lower_data_load_address.*,
                       replace_pseudoregisters.*, zp_slot_naming.*   the
                       end of the stage
+      slot_prefix.h   the start of each function's slot symbols
       optimization/   the TAC optimizer, with pool, register_allocation,
                       the interference graph, and var_visit
       optimization/framework.*, value_range.*, tac_stage.*   the TAC

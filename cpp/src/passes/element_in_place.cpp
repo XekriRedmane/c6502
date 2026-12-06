@@ -14,6 +14,7 @@
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/inc_peephole.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -351,7 +352,7 @@ bool writes_whole(const ir::Type_instruction& ins, const ir::Type_operand& t) {
 // shift sets C too), LDA sets N and Z, and STA sets no flag.
 std::vector<std::size_t> sites(const ir::Function& fn, const SymbolAddrs& slots) {
   const auto& instrs = fn.instructions;
-  const std::string prefix = "__local_" + fn.name + "__";
+  const std::string prefix = local_slot_prefix(fn.name);
   const NameSet taken = named_labels(instrs);
   std::vector<std::size_t> out;
   for (std::size_t i = 0; i + 2 < instrs.size(); ++i) {

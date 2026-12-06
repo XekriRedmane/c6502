@@ -161,7 +161,7 @@ OrderedMap<std::string, std::string> slot_symbols(std::string_view fn_name,
                                                   const SymbolTable*, const TypeTable*) {
   OrderedMap<std::string, std::string> out;
   OrderedMap<std::string, asdl::Int> used;
-  const std::string prefix = "__local_" + std::string(fn_name) + "__";
+  const std::string prefix = local_slot_prefix(fn_name);
   for (const auto& [pname, addr] : assignments) {
     const auto [source, byte_index] = parse_pseudo_name(pname);
     if (!source) {

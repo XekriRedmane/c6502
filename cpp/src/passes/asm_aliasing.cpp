@@ -53,6 +53,7 @@
 #include <optional>
 
 #include "passes/asm_operands.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -120,15 +121,11 @@ std::optional<asdl::Int> zp_address(const ir::Data& data, const AsmContext& ctx,
   return std::nullopt;
 }
 
-// Returns a parameter slot's symbol up to and including its last `__`,
-// `__zpabi_f__` for `__zpabi_f__p_0`, which is the same for every
-// parameter slot of the function, or "" for any other name.
+// Returns a parameter slot's `zpabi_slot_prefix`, `__zpabi_f__` for
+// `__zpabi_f__p_0`, which is the same for every parameter slot of the
+// function, or "" for any other name.
 std::string_view param_slot_owner(std::string_view name) {
-  if (!name.starts_with("__zpabi_")) {
-    return {};
-  }
-  const std::size_t last = name.rfind("__");
-  return last == 0 ? std::string_view{} : name.substr(0, last + 2);
+  return name.starts_with("__zpabi_") ? slot_owner_prefix(name) : std::string_view{};
 }
 
 // Returns whether two `Data` operands with different names, at least
@@ -385,17 +382,13 @@ NameSet unreachable_by_pointer(const ir::Program& prog) {
     }
   }
   const auto own_slot = [&](const std::string& name) {
-    const std::string* owner = nullptr;
-    int owners = 0;
+    const std::string_view owner = slot_owner_prefix(name);
     for (const auto& f : named) {
-      for (const char* prefix : {"__local_", "__zpabi_"}) {
-        if (starts_with(name, std::string(prefix) + f + "__")) {
-          ++owners;
-          owner = &f;
-        }
+      if (owner == local_slot_prefix(f) || owner == zpabi_slot_prefix(f)) {
+        return defined.count(f) != 0;
       }
     }
-    return owners == 1 && defined.count(*owner) != 0;
+    return false;
   };
   NameSet out;
   for (const auto& name : statics) {

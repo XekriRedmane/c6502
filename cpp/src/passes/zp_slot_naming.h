@@ -9,6 +9,7 @@
 #include "asdl/runtime.h"
 #include "ordered_map.h"
 #include "passes/address_taken_zp.h"
+#include "passes/slot_prefix.h"
 #include "passes/zp_local_allocation.h"
 
 namespace c6502::passes {
@@ -38,10 +39,13 @@ std::pair<std::optional<std::string>, asdl::Int> parse_pseudo_name(std::string_v
 
 // Returns the zp_abi slot symbols of a function's parameters, by
 // parameter and then by byte, low byte first, as `abi_selection` numbers
-// them: `__zpabi_<fn>__<param>` for a one-byte parameter and
-// `__zpabi_<fn>__<param>_<k>` for each byte of a wider one. A name goes
-// through `source_spelling`, and an unnamed parameter of a declaration
-// (none) is spelled by its position, which no C identifier can spell.
+// them: `<prefix><param>` for a one-byte parameter and
+// `<prefix><param>_<k>` for each byte of a wider one, after
+// `zpabi_slot_prefix`. A name goes through `source_spelling`, and an
+// unnamed parameter of a declaration (none) is spelled by its position,
+// which no C identifier can spell. A name that ends with `_<digits>` is
+// spelled with that last `_` turned into `@`, so that a one-byte `a_0`
+// can't take the name of byte 0 of a wider `a`.
 // The linker binds a declaration's symbols to the definition's by
 // position, so the spellings needn't match across units. Throws
 // `InternalError` when the two lists aren't the same length.

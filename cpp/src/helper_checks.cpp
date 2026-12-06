@@ -16,6 +16,7 @@
 #include "passes/inc_peephole.h"
 #include "passes/optimization_asm/cfg.h"
 #include "passes/redundant_load.h"
+#include "passes/slot_prefix.h"
 #include "sim/assembler.h"
 
 namespace c6502::helper_checks {
@@ -400,7 +401,7 @@ Values function_values(const ir::Function& fn, const HelperContext& hctx) {
 
   // asm_dead_store.
   const NameSet taken = asm_dead_store::collect_address_taken_names(instrs);
-  const std::string prefix = "__local_" + fn.name + "__";
+  const std::string prefix = passes::local_slot_prefix(fn.name);
   out.emplace_back("collect_address_taken_names", names(taken));
   {
     std::vector<std::string> xs;

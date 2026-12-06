@@ -29,6 +29,7 @@
 
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -51,8 +52,8 @@ bool any_operand(const ir::Type_instruction& instr, Fn&& fn) {
 
 std::optional<std::size_t> find_entry_local_save_idx(
     const std::vector<ir::Type_instruction>& instrs, const std::string& fn_name) {
-  const std::string zpabi_prefix = "__zpabi_" + fn_name + "__";
-  const std::string local_prefix = "__local_" + fn_name + "__";
+  const std::string zpabi_prefix = zpabi_slot_prefix(fn_name);
+  const std::string local_prefix = local_slot_prefix(fn_name);
   for (std::size_t i = 0; i < instrs.size(); ++i) {
     const auto& instr = instrs[i];
     if (isa<ir::Label>(instr)) {

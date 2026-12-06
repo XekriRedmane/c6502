@@ -9,6 +9,7 @@
 
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -88,7 +89,7 @@ std::optional<Match> match(const ir::Type_instruction* w, const std::string& pre
 void rewrite_function(ir::Function& fn, const AsmContext& ctx,
                       const SymbolAddrs* zp_slot_symbols) {
   auto& instrs = fn.instructions;
-  const std::string prefix = "__local_" + fn.name + "__";
+  const std::string prefix = local_slot_prefix(fn.name);
   std::size_t i = 0;
   while (i + 13 <= instrs.size()) {
     const auto found = match(&instrs[i], prefix);

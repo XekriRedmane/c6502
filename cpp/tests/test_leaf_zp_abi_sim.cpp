@@ -88,4 +88,39 @@ int main(void) { struct P p = make(1, 20, 7); return p.a + p.b; }
   CHECK(sim_return_int(src) == 47);
 }
 
+// A name that holds `__`, or one that ends with `_` or `_<digits>`, is a
+// C identifier, and the slot symbols built from it must still name one
+// byte each. Each function's leading `pad` arrives in A and X, so the
+// parameters after it arrive in their slots.
+TEST_CASE("leaf_zp_abi sim: parameters of f and f__g keep apart") {
+  // Spelled plainly, `f`'s parameter `g__x` and `f__g`'s parameter `x`
+  // would both be `__zpabi_f__g__x_<k>`. `f` holds its parameters across
+  // the call of `f__g`, so the two must be different bytes.
+  const std::string src = R"c(
+int f__g(int pad, int x, int y) { return pad + x * 2 + y; }
+int f(int pad, int g__x, int y) { int r = f__g(pad, y, g__x); return r + g__x - y; }
+int main(void) { return f(1, 100, 7) + f(2, 30, 4); }
+)c";
+  CHECK(sim_return_int(src) == 274);
+}
+
+TEST_CASE("leaf_zp_abi sim: locals of f and f__g keep apart") {
+  // Spelled plainly, `f`'s local `g__x` and `f__g`'s local `x` would both
+  // be `__local_f__g__x_<k>`. `g__x` is live across the call of `f__g`.
+  const std::string src = R"c(
+int f__g(int n) { int x = n + 5; int k; for (k = 0; k < 3; k++) x = x * 2 + k; return x; }
+int f(int n) { int g__x; int s = 0; for (g__x = 0; g__x < n; g__x++) s += f__g(g__x); return s + g__x; }
+int main(void) { return f(5); }
+)c";
+  CHECK(sim_return_int(src) == 305);
+}
+
+TEST_CASE("leaf_zp_abi sim: a parameter a_0 keeps apart from byte 0 of a") {
+  const std::string src = R"c(
+int f(int pad, int a, char a_0) { return pad + a + a_0 * 3; }
+int main(void) { return f(1, 1000, 7) + f(2, 2, 5); }
+)c";
+  CHECK(sim_return_int(src) == 1041);
+}
+
 }  // namespace c6502::suite

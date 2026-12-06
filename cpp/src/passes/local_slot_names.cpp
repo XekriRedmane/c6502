@@ -57,7 +57,7 @@ OrderedMap<asdl::Int, std::string> local_slot_names(std::string_view fn_name,
     }
   }
 
-  const std::string prefix = "__local_" + std::string(fn_name) + "__";
+  const std::string prefix = local_slot_prefix(fn_name);
   asdl::Int temp_counter = 0;
   std::set<std::string, std::less<>> used_names;
   const auto next_temp_name = [&]() {

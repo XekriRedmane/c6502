@@ -70,6 +70,7 @@
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
 #include "passes/decimal_arith.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -240,7 +241,7 @@ std::optional<ir::Mov> reload(const ir::Function& fn, std::size_t i,
     return std::nullopt;
   }
   const auto* data = as<ir::Data>(ins->src);
-  if (data == nullptr || !data->name.starts_with("__local_" + fn.name + "__")) {
+  if (data == nullptr || !data->name.starts_with(local_slot_prefix(fn.name))) {
     return std::nullopt;
   }
   const std::size_t s = state.origin.at(*key);

@@ -76,6 +76,7 @@
 #include "passes/asm_aliasing.h"
 #include "passes/decimal_arith.h"
 #include "passes/operand_rewrite.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -550,7 +551,7 @@ std::vector<std::string> coalesce(
     const SymbolAddrs& slot_symbols,
     const std::unordered_map<std::string, std::string>& all_owners) {
   const std::vector<ir::Type_instruction>& instrs = fn.instructions;
-  const std::string prefix = "__local_" + fn.name + "__";
+  const std::string prefix = local_slot_prefix(fn.name);
   const std::unordered_set<std::string> slot_set(slots.begin(), slots.end());
   std::unordered_set<std::string> callee_set;
   for (const auto& [sym, g] : callee) {

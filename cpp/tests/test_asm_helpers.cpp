@@ -413,11 +413,13 @@ TEST_CASE("unreachable_by_pointer") {
                                                      mov(data("__local_g__b"), kA),
                                                      ir::Call{.name = "f__x"},
                                                      mov(data("__local_f__x__c"), kA),
+                                                     mov(data("__local_f@@x__d"), kA),
                                                      ret()}},
                    }};
   // `t`'s address is taken. `__local_g__b` belongs to no function
-  // defined here, and `__local_f__x__c` could be `f`'s or `f__x`'s.
-  CHECK(unreachable_by_pointer(prog) == NameSet{"__local_f__a", "s"});
+  // defined here, and neither does `__local_f@@x__d`, `f__x`'s.
+  // `__local_f__x__c` is `f`'s local `x__c`.
+  CHECK(unreachable_by_pointer(prog) == NameSet{"__local_f__a", "__local_f__x__c", "s"});
 }
 
 TEST_CASE("pointer bytes and slot pointers") {

@@ -9,6 +9,7 @@
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -183,7 +184,7 @@ bool matches_pattern(const ir::Type_instruction& a, const ir::Type_instruction& 
 }
 
 std::set<std::string> own_private_slots(const ir::Function& fn) {
-  const std::string prefix = "__local_" + fn.name + "__";
+  const std::string prefix = local_slot_prefix(fn.name);
   std::set<std::string> names;
   std::set<std::string> taken;
   for (const auto& ins : fn.instructions) {

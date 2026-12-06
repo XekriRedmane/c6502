@@ -7134,7 +7134,9 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_slot_of_function_defined
       "])\n");
 }
 
-TEST_CASE("redundant_load: TestStoreThroughPointer.test_slot_whose_owner_is_ambiguous_kept") {
+// `__local_f__x__c` is `f`'s local `x__c`, since `f__x`'s slots start
+// with `__local_f@@x__`, so the store through a pointer leaves it alone.
+TEST_CASE("redundant_load: TestStoreThroughPointer.test_slot_with_underscores_in_its_name_dropped") {
   check_pass_case(
       "redundant_load",
       "{\"args\": [], \"kwargs\": {}}",
@@ -7159,7 +7161,6 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_slot_whose_owner_is_ambi
       "    Mov(Data(\"__local_f__x__c\" 0) Reg(X) false)\n"
       "    Mov(Imm(9) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Mov(Data(\"__local_f__x__c\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
       "    Return(false false false)\n"
       "  ])\n"

@@ -32,7 +32,50 @@ asdl::Int parse_digits(std::string_view s) {
   return v;
 }
 
+std::string underscores_to_at(std::string_view s) {
+  std::string out(s);
+  std::replace(out.begin(), out.end(), '_', '@');
+  return out;
+}
+
+std::string slot_function_spelling(std::string_view fn_name) {
+  if (fn_name.find("__") == std::string_view::npos && !fn_name.ends_with('_')) {
+    return std::string(fn_name);
+  }
+  return underscores_to_at(fn_name);
+}
+
+std::string param_spelling(std::string_view name) {
+  std::string out(name);
+  const auto at = out.rfind('_');
+  if (at != std::string::npos && all_digits(std::string_view(out).substr(at + 1))) {
+    out[at] = '@';
+  }
+  return out;
+}
+
+constexpr std::string_view kZpabiPrefix = "__zpabi_";
+constexpr std::string_view kLocalPrefix = "__local_";
+
 }  // namespace
+
+std::string zpabi_slot_prefix(std::string_view fn_name) {
+  return std::string(kZpabiPrefix) + slot_function_spelling(fn_name) + "__";
+}
+
+std::string local_slot_prefix(std::string_view fn_name) {
+  return std::string(kLocalPrefix) + slot_function_spelling(fn_name) + "__";
+}
+
+std::string_view slot_owner_prefix(std::string_view name) {
+  for (const std::string_view kind : {kZpabiPrefix, kLocalPrefix}) {
+    if (name.starts_with(kind)) {
+      const auto sep = name.find("__", kind.size());
+      return sep == std::string_view::npos ? std::string_view{} : name.substr(0, sep + 2);
+    }
+  }
+  return {};
+}
 
 std::string register_param_local(std::string_view param) {
   return std::string(param) + std::string(kRegisterParamSuffix);
@@ -81,10 +124,11 @@ std::vector<std::string> param_slot_symbols(std::string_view fn_name,
     throw InternalError("param_slot_symbols: the parameters' names and sizes differ in number");
   }
   std::vector<std::string> out;
-  const std::string prefix = "__zpabi_" + std::string(fn_name) + "__";
+  const std::string prefix = zpabi_slot_prefix(fn_name);
   for (std::size_t index = 0; index < param_names.size(); ++index) {
-    const std::string spelling =
-        param_names[index] ? source_spelling(*param_names[index]) : std::to_string(index);
+    const std::string spelling = param_names[index]
+                                     ? param_spelling(source_spelling(*param_names[index]))
+                                     : std::to_string(index);
     const asdl::Int size = param_sizes[index];
     if (size == 1) {
       out.push_back(prefix + spelling);
@@ -123,7 +167,7 @@ SlotNamesByFunction compute_local_slot_names(const LocalPools& local_pools,
       for (std::size_t k = 0; k < pool.size(); ++k) {
         const std::string* sym = overrides.find(pool[k]);
         names.push_back(sym != nullptr ? *sym
-                                       : "__local_" + fn_name + "__" + std::to_string(k));
+                                       : local_slot_prefix(fn_name) + std::to_string(k));
       }
       out.insert_or_assign(fn_name, std::move(names));
       continue;

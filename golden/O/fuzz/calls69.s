@@ -231,62 +231,32 @@ f1:
    STA   HARGS+3
    JSR   sdivmod32
    LDA   HARGS+8
-   STA   $87
-   LDA   HARGS+9
-   STA   $86
-   LDA   HARGS+10
-   STA   $85
-   LDA   HARGS+11
-   STA   $84
-   LDA   #$01
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@6:
-   BCC   .mul_skip@7
-   CLC
-   ADC   $C0
-.mul_skip@7:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@6
    STA   $83
-   LDA   HARGS
+   LDA   HARGS+9
    STA   $82
-   LDA   $83
-   BMI   .sx_neg@8
-   LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
-   LDA   #$FF
-.sx_done@9:
+   LDA   HARGS+10
    STA   $81
+   LDA   HARGS+11
    STA   $80
-   LDA   $84
-   CMP   $80
    BNE   .thread@0
-   LDA   $85
-   CMP   $81
+   LDA   $81
    BNE   .thread@0
-   LDA   $86
-   CMP   $83
+   LDA   $82
    BNE   .thread@0
-   LDA   $87
-   CMP   $82
-   BEQ   .cmp_true@10
+   LDA   $83
+   CMP   $C0
+   BEQ   .cmp_true@6
 .thread@0:
    LDA   #$00
-   BEQ   .cmp_end@11
-.cmp_true@10:
+   BEQ   .cmp_end@7
+.cmp_true@6:
    LDA   #$01
-.cmp_end@11:
+.cmp_end@7:
    STA   $C6
    LDA   #$00
-   BPL   .sx_done@14
+   BPL   .sx_done@10
    LDA   #$FF
-.sx_done@14:
+.sx_done@10:
    STA   $C5
    STA   $C4
    LDA   #<f2
@@ -302,9 +272,9 @@ f1:
    SBC   $C5
    LDA   #$00
    SBC   $C4
-   BVC   .cmp_novf@15
+   BVC   .cmp_novf@11
    EOR   #$80
-.cmp_novf@15:
+.cmp_novf@11:
    ASL
    LDA   #$00
    ROL
@@ -443,15 +413,15 @@ f0:
    STA   __local_f0__p0_0
    LDA   #$00
    CMP   __zpabi_f0__p1_1
-   BNE   .cmp_end@17
+   BNE   .cmp_end@13
    LDA   __local_f0__r_0
    CMP   __local_f0__p0_0
-   BEQ   .cmp_true@16
+   BEQ   .cmp_true@12
    LDA   #$00
-   BEQ   .cmp_end@17
-.cmp_true@16:
+   BEQ   .cmp_end@13
+.cmp_true@12:
    LDA   #$01
-.cmp_end@17:
+.cmp_end@13:
    STA   __local_f0__r_0
    LDA   __zpabi_f0__p2_3
    BNE   .thread@2
@@ -462,13 +432,13 @@ f0:
    BNE   .thread@2
    LDA   __zpabi_f0__p2_0
    CMP   __zpabi_f0__p2_0
-   BEQ   .cmp_true@19
+   BEQ   .cmp_true@15
 .thread@2:
    LDA   #$00
-   BEQ   .cmp_end@20
-.cmp_true@19:
+   BEQ   .cmp_end@16
+.cmp_true@15:
    LDA   #$01
-.cmp_end@20:
+.cmp_end@16:
    STA   __local_f0__0
    LDA   __zpabi_f0__p2_0
    STA   HARGS
@@ -519,12 +489,12 @@ main:
    STA   __local_main__m_1
    LDA   __local_main__addr_%72+2
    STA   __local_main__m_2
-   BMI   .sx_neg@22
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@23
-.sx_neg@22:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@23:
+.sx_done@19:
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__m_0

@@ -18,38 +18,43 @@ __local_test_partial__3	EQU	$85
 __local_test_preserve_stack__arr_2	EQU	$85
 __local_test_simple__3	EQU	$85
 __local_test_non_constant_and_type_conversion__4	EQU	$86
-__local_test_partial__4	EQU	$86
+__local_test_partial__k_1	EQU	$86
 __local_test_preserve_stack__arr_0	EQU	$86
-__local_test_simple__4	EQU	$86
+__local_test_simple__j_1	EQU	$86
 __local_test_non_constant_and_type_conversion__5	EQU	$87
-__local_test_partial__5	EQU	$87
+__local_test_partial__k_0	EQU	$87
 __local_test_preserve_stack__arr_1	EQU	$87
-__local_test_simple__j_1	EQU	$87
+__local_test_simple__j_0	EQU	$87
 __local_test_non_constant_and_type_conversion__6	EQU	$88
-__local_test_partial__k_1	EQU	$88
-__local_test_simple__j_0	EQU	$88
+__local_test_partial__4	EQU	$88
+__local_test_simple__4	EQU	$88
 __local_test_non_constant_and_type_conversion__7	EQU	$89
-__local_test_partial__k_0	EQU	$89
-__local_test_simple__i_1	EQU	$89
+__local_test_partial__5	EQU	$89
+__local_test_simple__5	EQU	$89
 __local_test_non_constant_and_type_conversion__8	EQU	$8A
 __local_test_partial__j	EQU	$8A
-__local_test_simple__i_0	EQU	$8A
+__local_test_simple__6	EQU	$8A
 __local_test_non_constant_and_type_conversion__9	EQU	$8B
-__local_test_partial__i_1	EQU	$8B
-__local_test_simple__arr	EQU	$8B
+__local_test_partial__6	EQU	$8B
 __local_test_non_constant_and_type_conversion__negative_four	EQU	$8C
-__local_test_partial__i_0	EQU	$8C
-__local_test_partial__expected_1	EQU	$8D
+__local_test_simple__8	EQU	$8C
+__local_test_partial__8	EQU	$8D
+__local_test_simple__i_1	EQU	$8D
 __local_test_non_constant_and_type_conversion__arr	EQU	$8E
-__local_test_partial__expected_0	EQU	$8E
-__local_test_partial__first_half_only	EQU	$8F
+__local_test_partial__i_1	EQU	$8E
+__local_test_simple__i_0	EQU	$8E
+__local_test_partial__i_0	EQU	$8F
+__local_test_simple__arr	EQU	$8F
+__local_test_partial__expected_1	EQU	$90
+__local_test_partial__expected_0	EQU	$91
+__local_test_partial__first_half_only	EQU	$92
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def test_non_constant_and_type_conversion params= locals=__local_test_non_constant_and_type_conversion__0,__local_test_non_constant_and_type_conversion__1,__local_test_non_constant_and_type_conversion__2,__local_test_non_constant_and_type_conversion__3,__local_test_non_constant_and_type_conversion__4,__local_test_non_constant_and_type_conversion__5,__local_test_non_constant_and_type_conversion__6,__local_test_non_constant_and_type_conversion__7,__local_test_non_constant_and_type_conversion__8,__local_test_non_constant_and_type_conversion__9,__local_test_non_constant_and_type_conversion__negative_four,__local_test_non_constant_and_type_conversion__11,__local_test_non_constant_and_type_conversion__arr,__local_test_non_constant_and_type_conversion__13,__local_test_non_constant_and_type_conversion__14,__local_test_non_constant_and_type_conversion__15,__local_test_non_constant_and_type_conversion__16,__local_test_non_constant_and_type_conversion__17,__local_test_non_constant_and_type_conversion__18,__local_test_non_constant_and_type_conversion__19,__local_test_non_constant_and_type_conversion__20,__local_test_non_constant_and_type_conversion__21,__local_test_non_constant_and_type_conversion__22,__local_test_non_constant_and_type_conversion__23,__local_test_non_constant_and_type_conversion__24,__local_test_non_constant_and_type_conversion__25,__local_test_non_constant_and_type_conversion__26,__local_test_non_constant_and_type_conversion__27,__local_test_non_constant_and_type_conversion__28,__local_test_non_constant_and_type_conversion__29,__local_test_non_constant_and_type_conversion__30,__local_test_non_constant_and_type_conversion__31,__local_test_non_constant_and_type_conversion__32,__local_test_non_constant_and_type_conversion__33,__local_test_non_constant_and_type_conversion__34,__local_test_non_constant_and_type_conversion__35,__local_test_non_constant_and_type_conversion__36,__local_test_non_constant_and_type_conversion__37,__local_test_non_constant_and_type_conversion__38,__local_test_non_constant_and_type_conversion__39,__local_test_non_constant_and_type_conversion__40,__local_test_non_constant_and_type_conversion__41,__local_test_non_constant_and_type_conversion__42,__local_test_non_constant_and_type_conversion__43,__local_test_non_constant_and_type_conversion__44,__local_test_non_constant_and_type_conversion__45,__local_test_non_constant_and_type_conversion__46,__local_test_non_constant_and_type_conversion__47,__local_test_non_constant_and_type_conversion__48,__local_test_non_constant_and_type_conversion__49,__local_test_non_constant_and_type_conversion__50,__local_test_non_constant_and_type_conversion__51,__local_test_non_constant_and_type_conversion__52,__local_test_non_constant_and_type_conversion__53,__local_test_non_constant_and_type_conversion__54,__local_test_non_constant_and_type_conversion__55,__local_test_non_constant_and_type_conversion__56,__local_test_non_constant_and_type_conversion__57,__local_test_non_constant_and_type_conversion__58,__local_test_non_constant_and_type_conversion__59 indirect=false in_cycle=false
-; def test_partial params= locals=__local_test_partial__0,__local_test_partial__1,__local_test_partial__2,__local_test_partial__3,__local_test_partial__4,__local_test_partial__5,__local_test_partial__k_1,__local_test_partial__k_0,__local_test_partial__j,__local_test_partial__i_1,__local_test_partial__i_0,__local_test_partial__expected_1,__local_test_partial__expected_0,__local_test_partial__first_half_only,__local_test_partial__7,__local_test_partial__8,__local_test_partial__9,__local_test_partial__10,__local_test_partial__11,__local_test_partial__12,__local_test_partial__13,__local_test_partial__14,__local_test_partial__15,__local_test_partial__16,__local_test_partial__17,__local_test_partial__18,__local_test_partial__19,__local_test_partial__20,__local_test_partial__21,__local_test_partial__22,__local_test_partial__23,__local_test_partial__24,__local_test_partial__25,__local_test_partial__26,__local_test_partial__27,__local_test_partial__28,__local_test_partial__29,__local_test_partial__30,__local_test_partial__31,__local_test_partial__32,__local_test_partial__33,__local_test_partial__34,__local_test_partial__35,__local_test_partial__36,__local_test_partial__37,__local_test_partial__38,__local_test_partial__39,__local_test_partial__40,__local_test_partial__41,__local_test_partial__42,__local_test_partial__43,__local_test_partial__44,__local_test_partial__45,__local_test_partial__46,__local_test_partial__47,__local_test_partial__48,__local_test_partial__49,__local_test_partial__50,__local_test_partial__51,__local_test_partial__52,__local_test_partial__53,__local_test_partial__54,__local_test_partial__55,__local_test_partial__56,__local_test_partial__57,__local_test_partial__58,__local_test_partial__59,__local_test_partial__60,__local_test_partial__61,__local_test_partial__62,__local_test_partial__63,__local_test_partial__64,__local_test_partial__65,__local_test_partial__66,__local_test_partial__67,__local_test_partial__68,__local_test_partial__69,__local_test_partial__70,__local_test_partial__71,__local_test_partial__72,__local_test_partial__73,__local_test_partial__74,__local_test_partial__75,__local_test_partial__76,__local_test_partial__77,__local_test_partial__78,__local_test_partial__79,__local_test_partial__80,__local_test_partial__81,__local_test_partial__82,__local_test_partial__83,__local_test_partial__84,__local_test_partial__85,__local_test_partial__86,__local_test_partial__87,__local_test_partial__88,__local_test_partial__89,__local_test_partial__90,__local_test_partial__91,__local_test_partial__92,__local_test_partial__93,__local_test_partial__94,__local_test_partial__95,__local_test_partial__96,__local_test_partial__97,__local_test_partial__98,__local_test_partial__99,__local_test_partial__100,__local_test_partial__101 indirect=false in_cycle=false
+; def test_partial params= locals=__local_test_partial__0,__local_test_partial__1,__local_test_partial__2,__local_test_partial__3,__local_test_partial__k_1,__local_test_partial__k_0,__local_test_partial__4,__local_test_partial__5,__local_test_partial__j,__local_test_partial__6,__local_test_partial__7,__local_test_partial__8,__local_test_partial__i_1,__local_test_partial__i_0,__local_test_partial__expected_1,__local_test_partial__expected_0,__local_test_partial__first_half_only,__local_test_partial__10,__local_test_partial__11,__local_test_partial__12,__local_test_partial__13,__local_test_partial__14,__local_test_partial__15,__local_test_partial__16,__local_test_partial__17,__local_test_partial__18,__local_test_partial__19,__local_test_partial__20,__local_test_partial__21,__local_test_partial__22,__local_test_partial__23,__local_test_partial__24,__local_test_partial__25,__local_test_partial__26,__local_test_partial__27,__local_test_partial__28,__local_test_partial__29,__local_test_partial__30,__local_test_partial__31,__local_test_partial__32,__local_test_partial__33,__local_test_partial__34,__local_test_partial__35,__local_test_partial__36,__local_test_partial__37,__local_test_partial__38,__local_test_partial__39,__local_test_partial__40,__local_test_partial__41,__local_test_partial__42,__local_test_partial__43,__local_test_partial__44,__local_test_partial__45,__local_test_partial__46,__local_test_partial__47,__local_test_partial__48,__local_test_partial__49,__local_test_partial__50,__local_test_partial__51,__local_test_partial__52,__local_test_partial__53,__local_test_partial__54,__local_test_partial__55,__local_test_partial__56,__local_test_partial__57,__local_test_partial__58,__local_test_partial__59,__local_test_partial__60,__local_test_partial__61,__local_test_partial__62,__local_test_partial__63,__local_test_partial__64,__local_test_partial__65,__local_test_partial__66,__local_test_partial__67,__local_test_partial__68,__local_test_partial__69,__local_test_partial__70,__local_test_partial__71,__local_test_partial__72,__local_test_partial__73,__local_test_partial__74,__local_test_partial__75,__local_test_partial__76,__local_test_partial__77,__local_test_partial__78,__local_test_partial__79,__local_test_partial__80,__local_test_partial__81,__local_test_partial__82,__local_test_partial__83,__local_test_partial__84,__local_test_partial__85,__local_test_partial__86,__local_test_partial__87,__local_test_partial__88,__local_test_partial__89,__local_test_partial__90,__local_test_partial__91,__local_test_partial__92,__local_test_partial__93,__local_test_partial__94,__local_test_partial__95,__local_test_partial__96,__local_test_partial__97,__local_test_partial__98,__local_test_partial__99,__local_test_partial__100,__local_test_partial__101,__local_test_partial__102,__local_test_partial__103,__local_test_partial__104 indirect=false in_cycle=false
 ; def test_preserve_stack params= locals=__local_test_preserve_stack__arr_5,__local_test_preserve_stack__arr_4,__local_test_preserve_stack__arr_3,__local_test_preserve_stack__arr_2,__local_test_preserve_stack__arr_0,__local_test_preserve_stack__arr_1 indirect=false in_cycle=false
-; def test_simple params= locals=__local_test_simple__0,__local_test_simple__1,__local_test_simple__2,__local_test_simple__3,__local_test_simple__4,__local_test_simple__j_1,__local_test_simple__j_0,__local_test_simple__i_1,__local_test_simple__i_0,__local_test_simple__arr,__local_test_simple__6,__local_test_simple__7,__local_test_simple__8,__local_test_simple__9,__local_test_simple__10,__local_test_simple__11,__local_test_simple__12,__local_test_simple__13,__local_test_simple__14,__local_test_simple__15,__local_test_simple__16,__local_test_simple__17,__local_test_simple__18,__local_test_simple__19,__local_test_simple__20,__local_test_simple__21,__local_test_simple__22 indirect=false in_cycle=false
+; def test_simple params= locals=__local_test_simple__0,__local_test_simple__1,__local_test_simple__2,__local_test_simple__3,__local_test_simple__j_1,__local_test_simple__j_0,__local_test_simple__4,__local_test_simple__5,__local_test_simple__6,__local_test_simple__7,__local_test_simple__8,__local_test_simple__i_1,__local_test_simple__i_0,__local_test_simple__arr,__local_test_simple__10,__local_test_simple__11,__local_test_simple__12,__local_test_simple__13,__local_test_simple__14,__local_test_simple__15,__local_test_simple__16,__local_test_simple__17,__local_test_simple__18,__local_test_simple__19,__local_test_simple__20,__local_test_simple__21,__local_test_simple__22,__local_test_simple__23,__local_test_simple__24,__local_test_simple__25,__local_test_simple__26 indirect=false in_cycle=false
 ; def three params= locals= indirect=false in_cycle=false
 ; call main -> test_non_constant_and_type_conversion
 ; call main -> test_partial
@@ -114,9 +119,38 @@ test_simple:
    BVC   .jcmp_novf@0
    EOR   #$80
 .jcmp_novf@0:
-   BMI   .lb_skip@3
+   BMI   .lb_skip@1
    JMP   .loop@0_break
-.lb_skip@3:
+.lb_skip@1:
+   LDA   #>__local_test_simple__arr
+   STA   __local_test_simple__8
+   LDA   __local_test_simple__i_0
+   ASL
+   STA   __local_test_simple__1
+   ASL
+   CLC
+   ADC   __local_test_simple__1
+   STA   __local_test_simple__0
+   LDA   #<__local_test_simple__arr
+   CLC
+   ADC   __local_test_simple__0
+   STA   __local_test_simple__6
+   BCC   .carry_inc@0
+   INC   __local_test_simple__8
+.carry_inc@0:
+   LDA   __local_test_simple__i_0
+   ASL
+   STA   __local_test_simple__0
+   LDA   __local_test_simple__i_1
+   ROL
+   STA   __local_test_simple__1
+   LDA   __local_test_simple__0
+   CLC
+   ADC   __local_test_simple__i_0
+   STA   __local_test_simple__5
+   LDA   __local_test_simple__1
+   ADC   __local_test_simple__i_1
+   STA   __local_test_simple__4
    LDA   #$00
    STA   __local_test_simple__j_0
    LDY   #$00
@@ -130,76 +164,43 @@ test_simple:
    BVC   .jcmp_novf@1
    EOR   #$80
 .jcmp_novf@1:
-   BMI   .lb_skip@2
-   JMP   .loop@1_break
-.lb_skip@2:
-   LDA   #>__local_test_simple__arr
-   STA   __local_test_simple__3
-   LDA   __local_test_simple__i_0
-   ASL
-   STA   __local_test_simple__1
-   ASL
-   CLC
-   ADC   __local_test_simple__1
-   STA   __local_test_simple__0
-   LDA   #<__local_test_simple__arr
-   CLC
-   ADC   __local_test_simple__0
-   STA   __local_test_simple__1
-   BCC   .carry_inc@0
-   INC   __local_test_simple__3
-.carry_inc@0:
+   BPL   .loop@1_break
    LDA   __local_test_simple__j_0
    ASL
    CLC
-   ADC   __local_test_simple__1
+   ADC   __local_test_simple__6
    STA   __local_test_simple__0
-   LDA   __local_test_simple__3
+   LDA   __local_test_simple__8
    ADC   #$00
    STA   __local_test_simple__1
    LDY   #$00
    LDA   (__local_test_simple__0),Y
-   STA   __local_test_simple__4
+   STA   __local_test_simple__3
    INY
    LDA   (__local_test_simple__0),Y
-   STA   __local_test_simple__3
-   LDA   __local_test_simple__i_0
-   ASL
-   STA   __local_test_simple__1
-   LDA   __local_test_simple__i_1
-   ROL
    STA   __local_test_simple__2
-   LDA   __local_test_simple__1
-   CLC
-   ADC   __local_test_simple__i_0
-   STA   __local_test_simple__0
-   LDA   __local_test_simple__2
-   ADC   __local_test_simple__i_1
-   STA   __local_test_simple__1
-   LDA   __local_test_simple__0
+   LDA   __local_test_simple__5
    CLC
    ADC   __local_test_simple__j_0
    STA   __local_test_simple__0
-   LDA   __local_test_simple__1
+   LDA   __local_test_simple__4
    ADC   __local_test_simple__j_1
    STA   __local_test_simple__1
    INC   __local_test_simple__0
    BNE   .inc_done@0
    INC   __local_test_simple__1
 .inc_done@0:
-   LDA   __local_test_simple__3
+   LDA   __local_test_simple__2
    CMP   __local_test_simple__1
    BNE   .jcmp_skip@2
-   LDA   __local_test_simple__4
+   LDA   __local_test_simple__3
    CMP   __local_test_simple__0
    BEQ   .if_end@0
 .jcmp_skip@2:
    JMP   test_simple@tail1
 .if_end@0:
    INC   __local_test_simple__j_0
-   BEQ   .lb_skip@1
-   JMP   .loop@1_start
-.lb_skip@1:
+   BNE   .loop@1_start
    INC   __local_test_simple__j_1
    JMP   .loop@1_start
 .loop@1_break:
@@ -240,10 +241,10 @@ test_partial:
    STY   __local_test_partial__first_half_only+4
    STA   __local_test_partial__first_half_only+5
    LDA   #$12
-   STA   __local_test_partial__4
+   STA   __local_test_partial__k_1
 .clear@1:
-   DEC   __local_test_partial__4
-   LDA   __local_test_partial__4
+   DEC   __local_test_partial__k_1
+   LDA   __local_test_partial__k_1
    CLC
    ADC   #<__local_test_partial__first_half_only
    STA   __local_test_partial__0
@@ -253,7 +254,7 @@ test_partial:
    LDA   #$00
    LDY   #$06
    STA   (__local_test_partial__0),Y
-   LDA   __local_test_partial__4
+   LDA   __local_test_partial__k_1
    BNE   .clear@1
    LDA   #$04
    STA   __local_test_partial__first_half_only+24
@@ -266,10 +267,10 @@ test_partial:
    STY   __local_test_partial__first_half_only+28
    STA   __local_test_partial__first_half_only+29
    LDA   #$42
-   STA   __local_test_partial__4
+   STA   __local_test_partial__k_1
 .clear@2:
-   DEC   __local_test_partial__4
-   LDA   __local_test_partial__4
+   DEC   __local_test_partial__k_1
+   LDA   __local_test_partial__k_1
    CLC
    ADC   #<__local_test_partial__first_half_only
    STA   __local_test_partial__0
@@ -279,7 +280,7 @@ test_partial:
    LDA   #$00
    LDY   #$1E
    STA   (__local_test_partial__0),Y
-   LDA   __local_test_partial__4
+   LDA   __local_test_partial__k_1
    BNE   .clear@2
    LDA   #$01
    STA   __local_test_partial__expected_0
@@ -297,9 +298,27 @@ test_partial:
    BVC   .jcmp_novf@3
    EOR   #$80
 .jcmp_novf@3:
-   BMI   .lb_skip@9
+   BMI   .lb_skip@6
    JMP   .loop@2_break
-.lb_skip@9:
+.lb_skip@6:
+   LDA   #>__local_test_partial__first_half_only
+   STA   __local_test_partial__8
+   LDA   __local_test_partial__i_0
+   ASL
+   ASL
+   ASL
+   STA   __local_test_partial__1
+   ASL
+   CLC
+   ADC   __local_test_partial__1
+   STA   __local_test_partial__0
+   LDA   #<__local_test_partial__first_half_only
+   CLC
+   ADC   __local_test_partial__0
+   STA   __local_test_partial__6
+   BCC   .carry_inc@1
+   INC   __local_test_partial__8
+.carry_inc@1:
    LDA   #$00
    STA   __local_test_partial__j
    LDX   #$00
@@ -312,9 +331,22 @@ test_partial:
    BVC   .jcmp_novf@4
    EOR   #$80
 .jcmp_novf@4:
-   BMI   .lb_skip@8
+   BMI   .lb_skip@5
    JMP   .loop@3_break
-.lb_skip@8:
+.lb_skip@5:
+   LDA   __local_test_partial__j
+   ASL
+   ASL
+   STA   __local_test_partial__1
+   ASL
+   CLC
+   ADC   __local_test_partial__1
+   CLC
+   ADC   __local_test_partial__6
+   STA   __local_test_partial__5
+   LDA   __local_test_partial__8
+   ADC   #$00
+   STA   __local_test_partial__4
    LDA   #$00
    STA   __local_test_partial__k_0
    LDY   #$00
@@ -331,43 +363,12 @@ test_partial:
    BMI   .lb_skip@7
    JMP   .loop@4_break
 .lb_skip@7:
-   LDA   #>__local_test_partial__first_half_only
-   STA   __local_test_partial__5
-   LDA   __local_test_partial__i_0
-   ASL
-   ASL
-   ASL
-   STA   __local_test_partial__1
-   ASL
-   CLC
-   ADC   __local_test_partial__1
-   STA   __local_test_partial__0
-   LDA   #<__local_test_partial__first_half_only
-   CLC
-   ADC   __local_test_partial__0
-   STA   __local_test_partial__2
-   BCC   .carry_inc@1
-   INC   __local_test_partial__5
-.carry_inc@1:
-   LDA   __local_test_partial__j
-   ASL
-   ASL
-   STA   __local_test_partial__1
-   ASL
-   CLC
-   ADC   __local_test_partial__1
-   CLC
-   ADC   __local_test_partial__2
-   STA   __local_test_partial__1
-   BCC   .carry_inc@2
-   INC   __local_test_partial__5
-.carry_inc@2:
    LDA   __local_test_partial__k_0
    ASL
    CLC
-   ADC   __local_test_partial__1
+   ADC   __local_test_partial__5
    STA   __local_test_partial__2
-   LDA   __local_test_partial__5
+   LDA   __local_test_partial__4
    ADC   #$00
    STA   __local_test_partial__3
    LDY   #$00
@@ -422,23 +423,23 @@ test_partial:
 .inc_done@3:
 .if_end@7:
    INC   __local_test_partial__k_0
-   BEQ   .lb_skip@6
+   BEQ   .lb_skip@4
    JMP   .loop@4_start
-.lb_skip@6:
+.lb_skip@4:
    INC   __local_test_partial__k_1
    JMP   .loop@4_start
 .loop@4_break:
    INC   __local_test_partial__j
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@3
    JMP   .loop@3_start
-.lb_skip@5:
+.lb_skip@3:
    INX
    JMP   .loop@3_start
 .loop@3_break:
    INC   __local_test_partial__i_0
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@2
    JMP   .loop@2_start
-.lb_skip@4:
+.lb_skip@2:
    INC   __local_test_partial__i_1
    JMP   .loop@2_start
 .loop@2_break:
@@ -560,38 +561,38 @@ test_non_constant_and_type_conversion:
    STA   __local_test_non_constant_and_type_conversion__1
    LDA   __local_test_non_constant_and_type_conversion__arr+7
    CMP   #$40
-   BEQ   .lb_skip@18
-   JMP   .test_non_constant_and_type_conversion@jthread@1
-.lb_skip@18:
-   LDA   __local_test_non_constant_and_type_conversion__1
-   CMP   #$59
-   BEQ   .lb_skip@17
-   JMP   .test_non_constant_and_type_conversion@jthread@1
-.lb_skip@17:
-   LDA   __local_test_non_constant_and_type_conversion__2
    BEQ   .lb_skip@16
    JMP   .test_non_constant_and_type_conversion@jthread@1
 .lb_skip@16:
-   LDA   __local_test_non_constant_and_type_conversion__3
+   LDA   __local_test_non_constant_and_type_conversion__1
+   CMP   #$59
    BEQ   .lb_skip@15
    JMP   .test_non_constant_and_type_conversion@jthread@1
 .lb_skip@15:
-   LDA   __local_test_non_constant_and_type_conversion__4
+   LDA   __local_test_non_constant_and_type_conversion__2
    BEQ   .lb_skip@14
    JMP   .test_non_constant_and_type_conversion@jthread@1
 .lb_skip@14:
-   LDA   __local_test_non_constant_and_type_conversion__5
+   LDA   __local_test_non_constant_and_type_conversion__3
    BEQ   .lb_skip@13
    JMP   .test_non_constant_and_type_conversion@jthread@1
 .lb_skip@13:
-   LDA   __local_test_non_constant_and_type_conversion__6
+   LDA   __local_test_non_constant_and_type_conversion__4
    BEQ   .lb_skip@12
    JMP   .test_non_constant_and_type_conversion@jthread@1
 .lb_skip@12:
-   LDA   __local_test_non_constant_and_type_conversion__7
+   LDA   __local_test_non_constant_and_type_conversion__5
    BEQ   .lb_skip@11
    JMP   .test_non_constant_and_type_conversion@jthread@1
 .lb_skip@11:
+   LDA   __local_test_non_constant_and_type_conversion__6
+   BEQ   .lb_skip@10
+   JMP   .test_non_constant_and_type_conversion@jthread@1
+.lb_skip@10:
+   LDA   __local_test_non_constant_and_type_conversion__7
+   BEQ   .lb_skip@9
+   JMP   .test_non_constant_and_type_conversion@jthread@1
+.lb_skip@9:
    LDA   __local_test_non_constant_and_type_conversion__arr+8
    STA   __local_test_non_constant_and_type_conversion__7
    LDA   __local_test_non_constant_and_type_conversion__arr+9
@@ -681,9 +682,9 @@ test_non_constant_and_type_conversion:
    ORA   __local_test_non_constant_and_type_conversion__2
    ORA   __local_test_non_constant_and_type_conversion__1
    ORA   __local_test_non_constant_and_type_conversion__0
-   BEQ   .lb_skip@10
+   BEQ   .lb_skip@8
    JMP   .test_non_constant_and_type_conversion@jthread@3
-.lb_skip@10:
+.lb_skip@8:
    LDA   __local_test_non_constant_and_type_conversion__arr+32
    LDX   __local_test_non_constant_and_type_conversion__arr+33
    STX   __local_test_non_constant_and_type_conversion__6

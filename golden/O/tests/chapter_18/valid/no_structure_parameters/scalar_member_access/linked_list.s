@@ -19,7 +19,6 @@ __local_main__arr	EQU	$8D
 __local_array_to_list__0	EQU	$95
 __local_array_to_list__1	EQU	$96
 __local_array_to_list__2	EQU	$97
-__local_array_to_list__3	EQU	$98
 __local_array_to_list__i_1	EQU	$99
 __local_array_to_list__i_0	EQU	$9A
 __local_array_to_list__current	EQU	$9B
@@ -63,12 +62,20 @@ array_to_list:
    LDA   __local_array_to_list__5
    STA   DPTR
    STX   DPTR+1
-   STA   __local_array_to_list__current
    LDA   #$00
    INY
    STA   (__local_array_to_list__5),Y
    INY
    STA   (DPTR),Y
+   LDA   __local_array_to_list__array
+   CLC
+   ADC   #$02
+   STA   __local_array_to_list__array
+   BCC   .carry_inc@0
+   INC   __local_array_to_list__7
+.carry_inc@0:
+   LDA   __local_array_to_list__5
+   STA   __local_array_to_list__current
    STX   __local_array_to_list__4
    LDA   #$01
    STA   __local_array_to_list__i_0
@@ -87,10 +94,13 @@ array_to_list:
    JMP   .loop@0_break
 .lb_skip@0:
    JSR   array_to_list@run0
-   LDY   __local_array_to_list__current
-   STY   DPTR
-   LDY   __local_array_to_list__4
-   STY   DPTR+1
+   STA   __local_array_to_list__1
+   CLC
+   LDA   __local_array_to_list__current
+   STA   DPTR
+   LDA   __local_array_to_list__4
+   STA   DPTR+1
+   LDA   __local_array_to_list__1
    LDY   #$02
    STA   (__local_array_to_list__current),Y
    TXA
@@ -109,24 +119,8 @@ array_to_list:
    STA   (__local_array_to_list__0),Y
    INY
    STA   (DPTR),Y
-   LDA   __local_array_to_list__i_0
-   ASL
-   STA   __local_array_to_list__2
-   LDA   __local_array_to_list__i_1
-   ROL
-   STA   __local_array_to_list__3
-   LDA   __local_array_to_list__array
-   CLC
-   ADC   __local_array_to_list__2
-   STA   __local_array_to_list__0
-   LDA   __local_array_to_list__7
-   ADC   __local_array_to_list__3
-   STA   __local_array_to_list__1
-   LDY   #$00
-   LDA   (__local_array_to_list__0),Y
-   STA   __local_array_to_list__3
-   INY
-   LDA   (__local_array_to_list__0),Y
+   LDY   #$01
+   LDA   (__local_array_to_list__array),Y
    STA   __local_array_to_list__2
    INY
    LDA   (__local_array_to_list__current),Y
@@ -134,8 +128,8 @@ array_to_list:
    INY
    LDA   (__local_array_to_list__current),Y
    STA   __local_array_to_list__1
-   LDA   __local_array_to_list__3
    LDY   #$00
+   LDA   (__local_array_to_list__array),Y
    STA   (__local_array_to_list__0),Y
    LDA   __local_array_to_list__2
    INY
@@ -150,6 +144,12 @@ array_to_list:
    BNE   .inc_done@0
    INC   __local_array_to_list__i_1
 .inc_done@0:
+   LDA   __local_array_to_list__array
+   ADC   #$02
+   STA   __local_array_to_list__array
+   BCC   .carry_inc@1
+   INC   __local_array_to_list__7
+.carry_inc@1:
    LDA   __local_array_to_list__0
    STA   __local_array_to_list__current
    JMP   .loop@0_start
@@ -237,9 +237,9 @@ main:
    LDA   __local_main__i
    CLC
    ADC   #$01
-   BCC   .carry_inc@0
+   BCC   .carry_inc@2
    INX
-.carry_inc@0:
+.carry_inc@2:
    RTS
 .if_end@0:
    LDY   #$02

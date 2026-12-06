@@ -155,7 +155,18 @@ std::optional<DefUseRewrite> multiply(const ir::Binary& binary, const ir::Var& d
   if (!mb || *mb > 0xFF) {
     return std::nullopt;
   }
-  const bool forms[] = {byte_form(binary.src1, s), byte_form(binary.src2, s)};
+  // An extend of a constant counts as a byte. Constant folding turns it
+  // into a 2-byte constant, so rewriting the multiply around a new
+  // extend would repeat on every round of the fixed point.
+  const auto byte_or_extended_constant = [&](const ir::Type_val& v) {
+    const auto* var = std::get_if<ir::Var>(&v);
+    const ir::Type_instruction* def =
+        var != nullptr && s.ctx.ssa_dsts->contains(var->name) ? s.env.def_of(*var) : nullptr;
+    const auto* ext = def != nullptr ? std::get_if<ir::ZeroExtend>(def) : nullptr;
+    return byte_form(v, s) ||
+           (ext != nullptr && std::holds_alternative<ir::Constant>(ext->src) && byte_form(ext->src, s));
+  };
+  const bool forms[] = {byte_or_extended_constant(binary.src1), byte_or_extended_constant(binary.src2)};
   if (forms[0] && forms[1]) {
     return std::nullopt;
   }

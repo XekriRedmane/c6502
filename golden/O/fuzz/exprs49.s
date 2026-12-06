@@ -38,13 +38,10 @@ check:
    LDA   v5
    BNE   .or_true@0
    LDA   #$00
-   STA   __local_check__fail
-   JMP   .or_end@1
+   BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
-   STA   __local_check__fail
 .or_end@1:
-   LDA   #$33
    STA   HARGS
    LDA   #$00
    LDX   #$08
@@ -52,7 +49,7 @@ check:
 .mul_loop@0:
    BCC   .mul_skip@1
    CLC
-   ADC   __local_check__fail
+   ADC   #$33
 .mul_skip@1:
    ROR
    ROR   HARGS

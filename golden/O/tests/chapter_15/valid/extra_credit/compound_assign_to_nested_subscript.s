@@ -12,19 +12,22 @@ __local_main__6	EQU	$86
 __local_main__7	EQU	$87
 __local_main__j_1	EQU	$88
 __local_main__j_0	EQU	$89
-__local_main__i_1	EQU	$8A
-__local_main__i_0	EQU	$8B
-__local_main__8	EQU	$8C
-__local_main__9	EQU	$8D
-__local_main__10	EQU	$8E
-__local_main__11	EQU	$8F
-__local_main__12	EQU	$90
-__local_main__13	EQU	$91
-__local_main__14	EQU	$92
-__local_main__15	EQU	$93
+__local_main__8	EQU	$8A
+__local_main__9	EQU	$8B
+__local_main__10	EQU	$8C
+__local_main__11	EQU	$8D
+__local_main__12	EQU	$8E
+__local_main__i_1	EQU	$8F
+__local_main__13	EQU	$90
+__local_main__14	EQU	$91
+__local_main__17	EQU	$94
+__local_main__18	EQU	$95
+__local_main__19	EQU	$96
+__local_main__20	EQU	$97
+__local_main__i_0	EQU	$98
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__j_1,__local_main__j_0,__local_main__i_1,__local_main__i_0,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__j_1,__local_main__j_0,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__i_1,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__i_0,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; item long_nested_arr section=.data local=false zero=false
 ; item dbl_nested_arr section=.data local=false zero=false
@@ -114,11 +117,11 @@ main:
    RTS
 .if_end@1:
    LDA   #$00
-   STA   __local_main__i_0
+   STA   __local_main__13
    LDY   #$00
    STY   __local_main__i_1
 .loop@0_start:
-   LDA   __local_main__i_0
+   LDA   __local_main__13
    SEC
    SBC   #$02
    LDA   __local_main__i_1
@@ -126,9 +129,30 @@ main:
    BVC   .jcmp_novf@2
    EOR   #$80
 .jcmp_novf@2:
-   BMI   .lb_skip@9
+   BMI   .lb_skip@8
    JMP   .loop@0_break
-.lb_skip@9:
+.lb_skip@8:
+   LDA   __local_main__13
+   ASL
+   STA   __local_main__0
+   LDA   __local_main__i_1
+   ROL
+   STA   __local_main__1
+   LDA   __local_main__0
+   CLC
+   ADC   __local_main__13
+   STA   __local_main__12
+   LDA   __local_main__1
+   ADC   __local_main__i_1
+   STA   __local_main__11
+   LDA   __local_main__13
+   ASL
+   ASL
+   STA   __local_main__1
+   ASL
+   CLC
+   ADC   __local_main__1
+   STA   __local_main__10
    LDA   #$00
    STA   __local_main__j_0
    STY   __local_main__j_1
@@ -141,41 +165,27 @@ main:
    BVC   .jcmp_novf@3
    EOR   #$80
 .jcmp_novf@3:
-   BMI   .lb_skip@8
+   BMI   .lb_skip@7
    JMP   .loop@1_break
-.lb_skip@8:
+.lb_skip@7:
    LDA   __local_main__i_1
    BNE   .if_end@4
-   LDA   __local_main__i_0
+   LDA   __local_main__13
    CMP   #$01
-   BNE   .vthread@0
+   BNE   .if_end@4
    LDA   __local_main__j_1
    BNE   .if_end@4
    LDA   __local_main__j_0
    CMP   #$02
-   BNE   .lb_skip@7
+   BNE   .lb_skip@9
    JMP   .loop@1_break
-.lb_skip@7:
+.lb_skip@9:
 .if_end@4:
-   LDA   __local_main__i_0
-.vthread@0:
-   ASL
-   STA   __local_main__1
-   LDA   __local_main__i_1
-   ROL
-   STA   __local_main__2
-   LDA   __local_main__1
-   CLC
-   ADC   __local_main__i_0
-   STA   __local_main__0
-   LDA   __local_main__2
-   ADC   __local_main__i_1
-   STA   __local_main__1
-   LDA   __local_main__0
+   LDA   __local_main__12
    CLC
    ADC   __local_main__j_0
    STA   __local_main__0
-   LDA   __local_main__1
+   LDA   __local_main__11
    ADC   __local_main__j_1
    STA   __local_main__7
    LDA   __local_main__0
@@ -194,19 +204,11 @@ main:
 .sx_done@5:
    STA   __local_main__5
    STA   __local_main__4
-   LDA   __local_main__i_0
-   ASL
-   ASL
-   STA   __local_main__1
-   ASL
-   CLC
-   ADC   __local_main__1
-   STA   __local_main__3
    LDA   __local_main__j_0
    ASL
    ASL
    CLC
-   ADC   __local_main__3
+   ADC   __local_main__10
    TAX
    LDA   long_nested_arr,X
    STA   __local_main__3
@@ -238,7 +240,7 @@ main:
    INC   __local_main__j_1
    JMP   .loop@1_start
 .loop@1_break:
-   INC   __local_main__i_0
+   INC   __local_main__13
    BEQ   .lb_skip@5
    JMP   .loop@0_start
 .lb_skip@5:
@@ -313,14 +315,14 @@ main:
    RTS
 .if_end@6:
    LDA   #$00
-   STA   __local_main__15
+   STA   __local_main__i_0
    LDY   #$00
-   STY   __local_main__14
+   STY   __local_main__20
 .loop@2_start:
-   LDA   __local_main__15
+   LDA   __local_main__i_0
    SEC
    SBC   #$03
-   LDA   __local_main__14
+   LDA   __local_main__20
    SBC   #$00
    BVC   .jcmp_novf@8
    EOR   #$80
@@ -328,15 +330,27 @@ main:
    BMI   .lb_skip@4
    JMP   .loop@2_break
 .lb_skip@4:
+   LDA   __local_main__i_0
+   ASL
+   STA   __local_main__18
+   LDA   __local_main__20
+   ROL
+   STA   __local_main__19
+   LDA   __local_main__i_0
+   ASL
+   ASL
+   ASL
+   ASL
+   STA   __local_main__17
    LDA   #$00
-   STA   __local_main__13
+   STA   __local_main__14
    LDY   #$00
-   STY   __local_main__12
+   STY   __local_main__13
 .loop@3_start:
-   LDA   __local_main__13
+   LDA   __local_main__14
    SEC
    SBC   #$02
-   LDA   __local_main__12
+   LDA   __local_main__13
    SBC   #$00
    BVC   .jcmp_novf@9
    EOR   #$80
@@ -344,32 +358,25 @@ main:
    BMI   .lb_skip@3
    JMP   .loop@3_break
 .lb_skip@3:
-   LDA   __local_main__14
+   LDA   __local_main__20
    BNE   .if_end@9
-   LDA   __local_main__15
+   LDA   __local_main__i_0
    CMP   #$01
-   BNE   .vthread@1
-   LDA   __local_main__12
    BNE   .if_end@9
    LDA   __local_main__13
+   BNE   .if_end@9
+   LDA   __local_main__14
    CMP   #$01
    BNE   .lb_skip@2
    JMP   .loop@3_continue
 .lb_skip@2:
 .if_end@9:
-   LDA   __local_main__15
-.vthread@1:
-   ASL
-   STA   __local_main__2
    LDA   __local_main__14
-   ROL
-   STA   __local_main__3
-   LDA   __local_main__13
    CLC
-   ADC   __local_main__2
+   ADC   __local_main__18
    STA   __local_main__1
-   LDA   __local_main__12
-   ADC   __local_main__3
+   LDA   __local_main__13
+   ADC   __local_main__19
    STA   __local_main__0
    LDA   __local_main__1
    CLC
@@ -378,31 +385,25 @@ main:
    LDA   __local_main__0
    ADC   #$00
    STA   HARGS+1
-   LDA   __local_main__15
-   ASL
-   ASL
-   ASL
-   ASL
-   STA   __local_main__3
-   LDA   __local_main__13
+   LDA   __local_main__14
    ASL
    ASL
    ASL
    CLC
-   ADC   __local_main__3
+   ADC   __local_main__17
    TAX
    LDA   dbl_nested_arr,X
-   STA   __local_main__11
-   LDA   dbl_nested_arr+1,X
-   STA   __local_main__10
-   LDA   dbl_nested_arr+2,X
-   STA   __local_main__9
-   LDA   dbl_nested_arr+3,X
-   STA   __local_main__8
-   LDA   dbl_nested_arr+4,X
-   STA   __local_main__i_0
-   LDA   dbl_nested_arr+5,X
    STA   __local_main__i_1
+   LDA   dbl_nested_arr+1,X
+   STA   __local_main__12
+   LDA   dbl_nested_arr+2,X
+   STA   __local_main__11
+   LDA   dbl_nested_arr+3,X
+   STA   __local_main__10
+   LDA   dbl_nested_arr+4,X
+   STA   __local_main__9
+   LDA   dbl_nested_arr+5,X
+   STA   __local_main__8
    LDA   dbl_nested_arr+6,X
    STA   __local_main__j_0
    LDA   dbl_nested_arr+7,X
@@ -414,22 +415,22 @@ main:
    LDA   __local_main__j_0
    CMP   HARGS+8
    BNE   .jcmp_skip@10
-   LDA   __local_main__i_1
+   LDA   __local_main__8
    CMP   HARGS+7
    BNE   .jcmp_skip@10
-   LDA   __local_main__i_0
+   LDA   __local_main__9
    CMP   HARGS+6
    BNE   .jcmp_skip@10
-   LDA   __local_main__8
+   LDA   __local_main__10
    CMP   HARGS+5
    BNE   .jcmp_skip@10
-   LDA   __local_main__9
+   LDA   __local_main__11
    CMP   HARGS+4
    BNE   .jcmp_skip@10
-   LDA   __local_main__10
+   LDA   __local_main__12
    CMP   HARGS+3
    BNE   .jcmp_skip@10
-   LDA   __local_main__11
+   LDA   __local_main__i_1
    CMP   HARGS+2
    BEQ   .if_end@10
 .jcmp_skip@10:
@@ -438,18 +439,18 @@ main:
    RTS
 .if_end@10:
 .loop@3_continue:
-   INC   __local_main__13
+   INC   __local_main__14
    BEQ   .lb_skip@1
    JMP   .loop@3_start
 .lb_skip@1:
-   INC   __local_main__12
+   INC   __local_main__13
    JMP   .loop@3_start
 .loop@3_break:
-   INC   __local_main__15
+   INC   __local_main__i_0
    BEQ   .lb_skip@0
    JMP   .loop@2_start
 .lb_skip@0:
-   INC   __local_main__14
+   INC   __local_main__20
    JMP   .loop@2_start
 .loop@2_break:
    LDX   #$00

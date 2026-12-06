@@ -589,8 +589,13 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
   if (f.use_count(var_name(ins.src_ptr)) != 1) {
     return std::nullopt;
   }
+  // The address may be computed in another block that every path to
+  // the load passes, such as the preheader of a loop whose body reads an
+  // element the loop doesn't change. Each intermediate is private and
+  // defined once, so it holds the same value at the load, and
+  // `unchanged` checks the byte the extend reads.
   const auto p = f.single_def(ins.src_ptr);
-  if (!p || *p > k || f.blocks[*p] != f.blocks[k] || !f.is_private(ins.src_ptr, symbols)) {
+  if (!p || !f.between(*p, k) || !f.is_private(ins.src_ptr, symbols)) {
     return std::nullopt;
   }
   const auto* add = std::get_if<ir::Binary>(&f.instrs[*p]);
@@ -622,7 +627,7 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
     // path to the load passes it and that no path from it to the load
     // writes the byte it extends.
     const auto s = f.single_def(*s_val);
-    if (!s || *s > *p || f.blocks[*s] != f.blocks[k] || !f.is_private(*s_val, symbols)) {
+    if (!s || !f.between(*s, *p) || !f.is_private(*s_val, symbols)) {
       return std::nullopt;
     }
     const auto z_val = scaled_by(f.instrs[*s], width);
@@ -637,8 +642,7 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
     if (!is_byte(ext->src, symbols, true)) {
       return std::nullopt;
     }
-    if ((f.blocks[*z] == f.blocks[k] && *z > *s) ||
-        !unchanged(f, *z, k, var_name(ext->src), symbols)) {
+    if (!f.between(*z, *s) || !unchanged(f, *z, k, var_name(ext->src), symbols)) {
       return std::nullopt;
     }
     return Read{.function = fn.name,

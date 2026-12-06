@@ -392,6 +392,7 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [Indexed load from a fixed address](recognize_indexed_load.md). Turns a byte load through a constant address plus a byte index into `LDA C,X`.
 - [Indexed store to a fixed address](recognize_indexed_store.md). Turns a byte store through a constant address plus a byte index into `STA C,X`.
 - [Indirect-indexed access through a pointer](recognize_indirect_indexed.md). Turns a byte access through a pointer plus a byte index or constant into `(zp),Y`.
+- [Induction-variable strength reduction](induction.md). Keeps a 16-bit address or offset that a loop computes from its counter in a variable of its own, stepped by a constant on each pass.
 - [Inlining small functions](inline_functions.md). Replaces the calls of a `static` function with copies of its body, when the copies are estimated to take no more bytes than the calls and the function.
 - [INY and CPY for an incremented table byte](index_inc_cmp_y.md). Does table-byte plus or minus one and its compare in Y instead of a temporary.
 - [Join store](join_store.md). Stores a value each arm of a branch leaves in a slot straight into the memory the join copies it to.
@@ -406,8 +407,8 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [Loop test at the bottom](rotate_loop_test.md). Moves a loop's test to its bottom, and drops the first test when it's known to pass.
 - [Loop unrolling](unroll.md). Replaces a counted for loop marked `[[c6502::unroll]]` with one body copy per iteration.
 - [Loop-carried value in A](promote_loop_carried_to_a.md). Keeps an incremented register parameter in A across its loop.
+- [Loop-invariant code motion](licm.md). Moves loop-invariant extends, truncates, and arithmetic to the loop's preheader.
 - [Loop-invariant compare key in A](loop_invariant_a.md). Keeps a loop's compare key in A and swaps the compare operands.
-- [Loop-invariant extends and truncates](licm.md). Moves loop-invariant extends and truncates to the loop's preheader.
 - [Members of a static object computed in place](in_place_member_update.md). Computes a value stored into a static struct's member in the member's bytes, and turns `s.m++` into INC.
 - [Memory constant propagation](mem_const_prop.md). Replaces reads of bytes known to hold a constant in a block with immediates.
 - [Memory value propagation](memory_value_propagation.md). Rewrites reads of staged zero-page bytes, and `(DPTR),Y`, to their original source.
@@ -513,23 +514,24 @@ against them whenever a pass is added or moved.
       7. [Jump threading on a constant](jump_thread.md)
       8. [Unreachable code elimination](unreachable_code_elimination.md)
       9. [Common subexpression elimination](cse.md)
-      10. [Loop-invariant extends and truncates](licm.md)
-      11. [Copy propagation](copy_propagation.md)
-      12. [Dead-store elimination](dead_store_elimination.md)
-      13. [A global read after it's stored](read_stored_global.md)
-      14. [Copy folding](copy_folding.md)
-      15. [Combining added constants](reassoc_const.md)
-      16. [Moving a constant out of an offset](reassoc_offset.md)
-      17. [Direct member access](direct_member_access.md)
-      18. [Indexed store to a fixed address](recognize_indexed_store.md)
-      19. [Indexed load from a fixed address](recognize_indexed_load.md)
-      20. [Truncate of an extend](truncate_extend_fold.md), then an
+      10. [Loop-invariant code motion](licm.md)
+      11. [Induction-variable strength reduction](induction.md)
+      12. [Copy propagation](copy_propagation.md)
+      13. [Dead-store elimination](dead_store_elimination.md)
+      14. [A global read after it's stored](read_stored_global.md)
+      15. [Copy folding](copy_folding.md)
+      16. [Combining added constants](reassoc_const.md)
+      17. [Moving a constant out of an offset](reassoc_offset.md)
+      18. [Direct member access](direct_member_access.md)
+      19. [Indexed store to a fixed address](recognize_indexed_store.md)
+      20. [Indexed load from a fixed address](recognize_indexed_load.md)
+      21. [Truncate of an extend](truncate_extend_fold.md), then an
           extend of an extend
-      21. [Sinking increments](sink_increment.md)
-      22. [Sinking an AND past a bit test](sink_and_past_branch.md)
-      23. [Narrowing widened arithmetic](narrow_widened_arith.md)
-      24. [Narrowing arithmetic on values from 0 to 255](narrow_byte_range.md)
-      25. [Narrowing a bitwise operation on a byte](narrow_byte_bitwise.md)
+      22. [Sinking increments](sink_increment.md)
+      23. [Sinking an AND past a bit test](sink_and_past_branch.md)
+      24. [Narrowing widened arithmetic](narrow_widened_arith.md)
+      25. [Narrowing arithmetic on values from 0 to 255](narrow_byte_range.md)
+      26. [Narrowing a bitwise operation on a byte](narrow_byte_bitwise.md)
    6. [A choice of offsets from one pointer](phi_offset.md)
    7. [Indexed access to a static array of structs](static_indexed_access.md)
    8. [Indirect-indexed access through a pointer](recognize_indirect_indexed.md)

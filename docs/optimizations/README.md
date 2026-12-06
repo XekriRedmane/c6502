@@ -452,6 +452,7 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [Static const reads](static_const_fold.md). Replaces reads of static const scalars, including fixed-address const pointers, with their values.
 - [Store X or Y directly](via_a_store_fold.md). Turns `TXA; STA M` into `STX M` (and TYA into STY) when A is dead, and copies bytes and constants through X or Y while A holds a value.
 - [Strength reduction](strength_reduction.md). Rewrites multiply, divide, and modulo by constants as shifts, masks, adds, or copies.
+- [Strings after the JSR without the attribute](inline_string_choice.md). Passes a `static` function's string literal arguments in the bytes after each `JSR`, when every call passes one and the calls save more than the function and the helpers cost.
 - [Struct results written in place](sret_elision.md). Passes a local's address as the hidden pointer of a call that returns a struct into it, and keeps a returned local in the caller's storage.
 - [Subtract-and-test fusion](sub1_test_zero_peephole.md). Drops `LDA #0; CMP i` after `SBC #1` and branches on the inverted carry.
 - [Tables split into low and high bytes](split_tables.md). Stores a table of 2-byte elements read by a byte index as its low bytes and then its high bytes, so the index needs no shift.
@@ -485,15 +486,18 @@ against them whenever a pass is added or moved.
 1. Parse. Then, on the AST:
    1. [Loop unrolling](unroll.md)
    2. Identifier resolution, string lifting, label resolution, loop
-      labeling, type checking, and translation to TAC, with [a
-      compound assignment's call first](calls_first.md).
-   3. [Inlining small functions](inline_functions.md), over the whole
+      labeling, and type checking.
+   3. [Strings after the JSR without the
+      attribute](inline_string_choice.md), over the whole program.
+   4. Translation to TAC, with [a compound assignment's call
+      first](calls_first.md).
+   5. [Inlining small functions](inline_functions.md), over the whole
       program.
-   4. [Dead function elimination](dead_functions.md), over the whole
+   6. [Dead function elimination](dead_functions.md), over the whole
       program.
-   5. [A pointer returned in zero page](return_in_zero_page.md)
-   6. [Zero-page promotion](zp_promotion.md)
-   7. [Row-address tables](row_address_tables.md), over the whole
+   7. [A pointer returned in zero page](return_in_zero_page.md)
+   8. [Zero-page promotion](zp_promotion.md)
+   9. [Row-address tables](row_address_tables.md), over the whole
       program.
 2. TAC optimizer, once per function:
    1. [Signed countdown loop rotation](loop_rotate.md)

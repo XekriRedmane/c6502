@@ -243,3 +243,34 @@ TEST_CASE("inline_string: a routine at a fixed address takes its string after th
     CHECK(suite::contains(text, "$4F, $4B, $00"));
   }
 }
+
+TEST_CASE("inline_string: -O chooses a static function every call passes a literal to") {
+  std::string calls;
+  for (int k = 0; k < 20; ++k) calls += "    show(\"M" + std::to_string(k) + "\");\n";
+  const std::string chosen =
+      compiled("unsigned char out[8];\n"
+               "static void show(const char *s) { out[0] = s[0]; out[1] = s[1]; }\n"
+               "int main(void) {\n" + calls + "    return out[1];\n}\n");
+  CHECK(suite::contains(chosen, "JSR inline_str_arg"));
+  CHECK(suite::contains(chosen, "DC.B $4D, $31, $39, $00"));
+  // Two calls don't pay for the helpers.
+  const std::string few = compiled("unsigned char out[8];\n"
+                                   "static void show(const char *s) { out[0] = s[0]; out[1] = s[1]; }\n"
+                                   "int main(void) { show(\"A\"); show(\"B\"); return out[0]; }\n");
+  CHECK_FALSE(suite::contains(few, "inline_str_arg"));
+  // A call with anything but a literal, or an address taken, rules it out.
+  const std::string mixed = compiled("unsigned char out[8];\nconst char *m = \"Q\";\n"
+                                     "static void show(const char *s) { out[0] = s[0]; out[1] = s[1]; }\n"
+                                     "int main(void) {\n" + calls + "    show(m);\n    return out[1];\n}\n");
+  CHECK_FALSE(suite::contains(mixed, "inline_str_arg"));
+  const std::string taken = compiled("unsigned char out[8];\n"
+                                     "static void show(const char *s) { out[0] = s[0]; out[1] = s[1]; }\n"
+                                     "void (*keep)(const char *) = show;\n"
+                                     "int main(void) {\n" + calls + "    return out[1];\n}\n");
+  CHECK_FALSE(suite::contains(taken, "inline_str_arg"));
+  // A function with external linkage is never chosen.
+  const std::string global = compiled("unsigned char out[8];\n"
+                                      "void show(const char *s) { out[0] = s[0]; out[1] = s[1]; }\n"
+                                      "int main(void) {\n" + calls + "    return out[1];\n}\n");
+  CHECK_FALSE(suite::contains(global, "inline_str_arg"));
+}

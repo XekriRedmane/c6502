@@ -223,8 +223,15 @@ std::vector<std::optional<std::string>> assign_param_registers(
   return per_byte;
 }
 
+// Returns whether a marker asks for something only zp_abi gives, which
+// makes it an error for the function not to have zp_abi. The marker
+// `-O` gives a parameter it chooses for the inline string doesn't: a
+// function that can't have zp_abi takes that parameter on the soft
+// stack like any pointer, and its calls pass the literal's address.
 bool any_marker(const Markers& markers) {
-  return std::any_of(markers.begin(), markers.end(), [](const std::string& m) { return !m.empty(); });
+  return std::any_of(markers.begin(), markers.end(), [](const std::string& m) {
+    return !m.empty() && m != inline_string::kInferredMarker;
+  });
 }
 
 // Returns whether a marker names a register or an address for some

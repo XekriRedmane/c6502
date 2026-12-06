@@ -6,7 +6,9 @@ namespace c99 = ::c6502::c99_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
-bool is_marker(std::string_view marker) { return marker == kInlineStringMarker; }
+bool is_marker(std::string_view marker) {
+  return marker == kInlineStringMarker || marker == kInferredMarker;
+}
 
 bool names_arrival(std::string_view marker) { return !marker.empty() && !is_marker(marker); }
 

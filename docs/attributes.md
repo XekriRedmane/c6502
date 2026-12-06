@@ -497,6 +497,11 @@ that is a few percent.
 - When the function needs the end of the string, or wants to change
   the parameter and pass it on, which the rules above forbid.
 
+For a `static` function whose every call passes a literal, `-O` makes
+the choice without the attribute when the calls save more than the
+function and the helpers cost
+([optimizations/inline_string_choice.md](optimizations/inline_string_choice.md)).
+
 ### `return_bool_in_carry`
 
 A function declared with this attribute returns its result in the

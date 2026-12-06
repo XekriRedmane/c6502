@@ -13,6 +13,7 @@
 #include "c99_to_tac.h"
 #include "errors.h"
 #include "passes/abi_selection.h"
+#include "passes/inline_string.h"
 #include "passes/optimization/optimizer.h"
 #include "passes/optimization/var_visit.h"
 
@@ -406,7 +407,11 @@ class Inliner {
     if (decl == nullptr || decl->abi_annotation) {
       return false;
     }
-    if (decl->noreturn || abi_selection::has_register_request(*decl)) {
+    // A function that takes an inline string has calls whose argument is
+    // the literal's array (passes/inline_string.h), which the body can't
+    // take in place of the parameter.
+    if (decl->noreturn || abi_selection::has_register_request(*decl) ||
+        inline_string::param_index(*decl)) {
       return false;
     }
     const auto* ftype = std::get_if<c99::FunType>(&sym->type);

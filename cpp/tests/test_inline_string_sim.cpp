@@ -2,8 +2,9 @@
 // simulator in both pipelines, with each convention the attribute meets:
 // results in A and X, in HARGS, in the carry flag, through a hidden
 // struct pointer, and as N and Z; a parameter in Y; a call in a jump
-// table's case; a string passed on; and a routine at a fixed address.
-// The last case links two units that disagree on the attribute.
+// table's case; a string passed on; a routine at a fixed address; and
+// the inference for `static` functions. The last case links two units
+// that disagree on the attribute.
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -176,6 +177,19 @@ int main(void) {
 }
 )c",
              (65 + 66) * 2, kRomSum);
+}
+
+TEST_CASE("inline_string sim: a static function -O chooses runs as it did") {
+  std::string calls;
+  int expected = 0;
+  for (int k = 0; k < 20; ++k) {
+    calls += "    show(\"M" + std::to_string(k % 10) + "\");\n";
+    expected = (expected + 'M' + '0' + k % 10) & 0xFF;
+  }
+  check_runs("unsigned char acc;\n"
+             "static void show(const char *s) { while (*s) acc += *s++; }\n"
+             "int main(void) {\n" + calls + "    return acc;\n}\n",
+             expected);
 }
 
 TEST_CASE("inline_string sim: units that disagree on the attribute don't link") {

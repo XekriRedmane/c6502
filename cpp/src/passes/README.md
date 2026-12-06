@@ -605,7 +605,8 @@ that module's header, such as `asm_liveness.a_dead_at` for
 - `identifier_resolution.h` — pass 2 (see below).
 - `inline_string.h` — what every stage asks about an
   `[[c6502::inline_string]]` parameter: its markers in
-  `function_decl.param_registers` ("inline"), the register `S` that
+  `function_decl.param_registers` ("inline" for the attribute,
+  "inline-chosen" for `-O`'s choice), the register `S` that
   `select_abi` gives its bytes in a zp_abi layout so that no caller
   writes them and no slot holds them, and whether an argument is a
   string literal (`str@N` after the type checker's conversions).
@@ -614,6 +615,11 @@ that module's header, such as `asm_liveness.a_dead_at` for
   calls `inline_str_arg` at the function's start and `inline_str_ret`
   before each return (docs/calling_conventions.md, "Strings after the
   JSR").
+- `inline_string_choice.h` — `choose_inline_strings`. Under `-O`, on
+  the type-checked program, marks the parameter of a `static`
+  function whose every call passes a string literal and whose calls
+  save more than the function and the helpers cost
+  (docs/optimizations/inline_string_choice.md).
 - `inc_peephole.h` — multi-byte INC peephole (see below).
 - `inc_low_byte_test.h` — `apply_inc_low_byte_test`. After an INC
   chain `INC M0; BNE done; INC M1; ...; done:`, a test of the low byte

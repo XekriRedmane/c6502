@@ -1,7 +1,7 @@
 // The parameter whose string literal argument follows the caller's JSR,
-// marked `[[c6502::inline_string]]` (docs/attributes.md,
-// "inline_string", and docs/calling_conventions.md, "Strings after the
-// JSR").
+// marked `[[c6502::inline_string]]` or chosen for a `static` function by
+// `-O` (docs/attributes.md, "inline_string", and
+// docs/calling_conventions.md, "Strings after the JSR").
 //
 // The parser records the attribute as the marker `kInlineStringMarker`
 // in the parameter's entry of `function_decl.param_registers`, which
@@ -23,10 +23,16 @@
 
 namespace c6502::passes::inline_string {
 
+// The marker of the attribute, and the marker `-O` gives the parameter
+// of a `static` function it chooses (passes/inline_string_choice.h).
+// The two differ only in what happens when the function can't have
+// zp_abi: the attribute's is an error, and the chosen one takes the
+// pointer on the soft stack.
 inline constexpr std::string_view kInlineStringMarker = "inline";
+inline constexpr std::string_view kInferredMarker = "inline-chosen";
 inline constexpr std::string_view kInlineStringRegister = "S";
 
-// Returns whether a `param_registers` marker is the inline-string one.
+// Returns whether a `param_registers` marker is either inline-string one.
 bool is_marker(std::string_view marker);
 
 // Returns whether a marker asks for a register or a zero-page address,

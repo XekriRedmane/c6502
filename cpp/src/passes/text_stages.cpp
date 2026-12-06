@@ -6,6 +6,7 @@
 #include "c99_to_tac.h"
 #include "parser.h"
 #include "passes/front_end.h"
+#include "passes/inline_string_choice.h"
 #include "passes/optimization/dead_functions.h"
 #include "passes/optimization/inline_functions.h"
 #include "passes/optimization/optimizer.h"
@@ -34,6 +35,9 @@ TacStage tac_stage(const std::string& text, bool optimize, bool inline_calls) {
   c99_ast::Program prog = resolved(text, optimize);
   type_checking::CheckedProgram tables = type_checking::check_program(prog);
   TacStage out{.symbols = std::move(tables.symbols), .types = std::move(tables.types)};
+  if (optimize) {
+    choose_inline_strings(prog);
+  }
   out.tac = c99_to_tac::translate_program(prog, out.symbols, &out.types);
   if (optimize) {
     if (inline_calls) {

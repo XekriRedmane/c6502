@@ -2762,7 +2762,7 @@ found null
 end
 job tests/chapter_17/valid/sizeof/sizeof_derived_types.c
 tacsim ["tests/chapter_17/valid/sizeof/sizeof_derived_types.c"]
-front {"type": "NotImplementedError", "message": "array size must be an integer constant"}
+front {"type": "TypeCheckError", "message": "sizeof type: the array type is 200000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds"}
 end
 job tests/chapter_17/valid/sizeof/sizeof_expressions.c
 tacsim ["tests/chapter_17/valid/sizeof/sizeof_expressions.c"]

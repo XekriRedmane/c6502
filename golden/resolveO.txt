@@ -2792,8 +2792,8 @@ file out.txt sha256 e67b8f3f71eee518f01f7b7878cf0f1ba861c12c931244551c5480a128e7
 end
 job tests/chapter_17/valid/sizeof/sizeof_derived_types.c
 run ["c6502", "tests/chapter_17/valid/sizeof/sizeof_derived_types.c", "--resolve", "-O", "-o", "out.txt"]
-status 1
-stderr "tests/chapter_17/valid/sizeof/sizeof_derived_types.c: error: array size must be an integer constant\n"
+status 0
+file out.txt sha256 e6c50481b1e336684b4ff44186b58e5288add6a5cb97b23053f279d23bb33122 10363
 end
 job tests/chapter_17/valid/sizeof/sizeof_expressions.c
 run ["c6502", "tests/chapter_17/valid/sizeof/sizeof_expressions.c", "--resolve", "-O", "-o", "out.txt"]

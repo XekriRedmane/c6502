@@ -2793,7 +2793,7 @@ end
 job tests/chapter_17/valid/sizeof/sizeof_derived_types.c
 run ["c6502", "tests/chapter_17/valid/sizeof/sizeof_derived_types.c", "--tac", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_17/valid/sizeof/sizeof_derived_types.c: error: array size must be an integer constant\n"
+stderr "tests/chapter_17/valid/sizeof/sizeof_derived_types.c: error: sizeof type: the array type is 200000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 end
 job tests/chapter_17/valid/sizeof/sizeof_expressions.c
 run ["c6502", "tests/chapter_17/valid/sizeof/sizeof_expressions.c", "--tac", "-o", "out.txt"]

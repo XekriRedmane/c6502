@@ -70,9 +70,8 @@ largest value of c6502's 16-bit `size_t`.
   `libraries/sizeof_extern_client.c` declare `double
   large_array[1000][2000]`, 16000000 bytes.
 - chapter_17: `sizeof/sizeof_derived_types.c` takes
-  `sizeof(int[4294967297L][100000000])`, and the parser rejects the
-  size with "array size must be an integer constant". Why the parser
-  gives that message for this size hasn't been traced.
+  `sizeof(int[4294967297L][100000000])`, whose element type
+  `int[100000000]` is already 200000000 bytes.
 
 ## Valid in C23 (chapter_18 `invalid_parse`, compiled)
 

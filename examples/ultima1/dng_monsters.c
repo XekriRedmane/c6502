@@ -1,15 +1,17 @@
 /*
     dng_monsters.c -- the dungeon's monsters: stocking a level, their
-    turns, their attacks, and the distance that decides what each does.
+    turns, their attacks, and the distance from each to the player.
 
     Translates from DNG: MON_TURNS, MON_NEXT, MON_STRIKE, MON_DAMAGE,
     THIEF_STEAL, CUBE_ARMOUR, GREMLIN_FOOD, LEVEL_INIT, MON_XY,
     RND_CELL, MUL_ADD, MON_DIST, SLOT_SAVE, DIST, SQRT_STEP, FIGHT_FLAG,
     STEP_X, STEP_Y, and NEG_TMP.
 
-    A monster next to the player attacks it. One farther away, but
-    less than four cells away, steps one cell toward the player, across
-    if it can and otherwise up or down. Walls, hidden trapdoors, force
+    A monster beside the player, north, south, east, or west, attacks.
+    Its distance is 1 with a remainder of 0. Any other monster less than
+    four cells away steps one cell toward the player, across if it can
+    and otherwise up or down. That includes a monster diagonally next to
+    the player, whose distance is 1 with a remainder of 1. Walls, hidden trapdoors, force
     fields, and other monsters stop a monster, and doors and secret
     doors don't.
 
@@ -21,6 +23,10 @@
       monsters' turns, which the original does by returning from
       MON_TURNS in the middle of its loop, and here mon_strike()
       returns false.
+    - LEVEL_INIT and MON_KILLED each have a copy of the code that puts
+      a random free kind on the map, and OPEN_CMD has a copy of its
+      pick of a free kind. Here they call mon_spawn() and
+      mon_pick_free().
     - MUL_ADD adds A * Y to the 16-bit ACC by adding A Y times, and
       here its callers multiply. MON_XY loads a monster's cell into X
       and Y, and here its callers index mon_x and mon_y.
@@ -32,7 +38,7 @@
     - The mind whipper's mental attack halves the low byte of the
       intelligence, adds 5, and stores the low byte, keeping the high
       byte. Here the whole intelligence is set. The two differ only for
-      an intelligence above 255, and the game keeps it below 100.
+      an intelligence above 255.
 */
 #include "dng.h"
 
@@ -145,10 +151,10 @@ static void mon_move(uint8_t slot, uint8_t x, uint8_t y)
 /* Deals monster slot's ordinary blow, a random 1 to 256 hits. */
 static void mon_damage(uint8_t slot)
 {
-    /* The limit can pass 255, as it's level + slot * level^2, and the
-     * sample is meant to be 16 bits. But the original rolls the
-     * sample's high byte only when it's already nonzero, which it never
-     * is, so the damage is at most 256. */
+    /* The limit, level + slot * level^2, can pass 255, but the original
+     * rolls the sample's high byte only when that byte is already
+     * nonzero, and it's zeroed before the loop. So the sample is one
+     * rnd() byte, and the damage is at most 256. */
     uint16_t limit = dng_level + LEVEL_SQ[dng_level] * slot;
     uint16_t sample;
     do {
@@ -251,9 +257,6 @@ void mon_turns(void)
                 return;
             continue;
         }
-        /* The original compares the remainder in place of the distance
-         * when the distance is 1, and that remainder is 1, so a
-         * monster one cell away diagonally steps too. */
         if (d.root >= 4)
             continue;
         uint8_t tx = mon_x[slot] + step_toward(dng_x, mon_x[slot]);

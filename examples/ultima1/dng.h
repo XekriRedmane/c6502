@@ -11,10 +11,11 @@
 
     A cell is one byte. The low four bits are the feature (FEAT_xxx),
     and the high four bits are the slot (1-5) of the monster standing on
-    the cell, or 0. A level has five monsters, one per slot, and the
-    slot is also the monster's kind: its name is STR_MONSTERS entry
-    slot + mon_base. Walls, secret doors, and every feature from $A up
-    block walking.
+    the cell, or 0. A level has five kinds of monster, one per slot,
+    and at most one monster of each kind is on the map, so the slot
+    also names the monster. Its name is STR_MONSTERS entry slot +
+    mon_base. Walls, secret doors, every feature from $A up, and
+    monsters block walking.
 
     The player's cell is (dng_x, dng_y), a column and a row 0-10, and
     the facing vector (dng_dx, dng_dy) is one of (0, 1) south, (0, -1)
@@ -86,7 +87,7 @@ extern uint8_t mon_y[6];
 extern uint16_t mon_hp[6];
 
 /* The experience won from kills since entering the dungeon. Climbing
- * out of level 1 pays twice it as hit points. */
+ * out of level 1 pays twice this experience as hit points. */
 extern uint16_t winnings;
 
 /* Returns the cell one step ahead of the player. */
@@ -119,9 +120,9 @@ enum : uint8_t {
     point at (127, 63). The GEOM_xxx constants below are offsets into
     the pool, and DNG_GEOM[GEOM_xxx + d] is the value at depth d. The
     original's code reads the four wall tables at d + 1 too, and reads
-    some tables at an offset of one or two more than their start, which
-    has its own name below. The names say what the code draws with
-    each one.
+    the GEOM_DOOR_XL_FAR and GEOM_DOOR_XR_FAR tables at one and two
+    past their starts, and each of those four offsets has a name of its
+    own below. The names say what the code draws with each one.
 */
 extern const uint8_t DNG_GEOM[194];
 enum : uint8_t {
@@ -179,8 +180,9 @@ void mon_spawn(void);
 uint8_t mon_pick_free(void);
 /* Returns a random interior coordinate, 1-9. */
 uint8_t rnd_cell(void);
-/* Gives each monster on the map its turn. A monster next to the player
- * attacks, and one within four cells steps toward the player. */
+/* Gives each monster on the map its turn. A monster beside the player,
+ * north, south, east, or west, attacks, and any other monster less
+ * than four cells away steps toward the player. */
 void mon_turns(void);
 /* Set when a monster attacks, so that the prompt is printed again
  * below the attack's messages. */

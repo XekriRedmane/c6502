@@ -7,8 +7,8 @@
 
     A shape is a run of (x, y, flag) triples ending with an x and a y
     of 0. Each x and y is a signed offset of a point from the middle of
-    the view and from the shape's baseline, and the flag says whether a
-    line is drawn to the point (nonzero) or the pen moves there (0).
+    the view and from the shape's baseline. A nonzero flag draws a line
+    to the point, and a flag of 0 moves the pen there.
     Moving draws a line of no length, which plots the point. Every shape
     starts with a move. The farther the shape, the more times each
     offset is halved, so the same outline shrinks with distance.

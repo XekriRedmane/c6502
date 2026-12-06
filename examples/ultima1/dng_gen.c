@@ -15,9 +15,10 @@
     1. Each cell between two pillars, with one coordinate odd and the
        other even, gets an opening, a secret door, or a door, 6, 6, and
        8 times in 20.
-    2. 2 * level + 1 of the 16 cells listed in WALL_POS_A and WALL_POS_B
-       get a wall, or a force field 96 times in 256. Odd levels swap
-       the two lists' roles, which transposes the cells.
+    2. 2 * level + 1 times, a random one of the 16 cells listed in
+       WALL_POS_A and WALL_POS_B gets a wall, or a force field 96 times
+       in 256. Odd levels swap the two lists' roles, which transposes
+       the cells.
     3. level random cells between pillars get a chest or a coffin.
     4. The cell south of the arrival cell (1, 1) is opened, and ladders
        go at (7, 3) and (3, 7), down and up on even levels and up and
@@ -40,8 +41,8 @@ static const uint8_t WALL_POS_B[16] = {
     0x05, 0x06, 0x06, 0x06, 0x08, 0x08, 0x09, 0x09,
 };
 
-/* Pass 1's features, picked from at random. The trapdoors are made
- * secret doors when picked. */
+/* Pass 1's features, picked from at random. Entries 2 and 3, a
+ * trapdoor and a hole, become secret doors when picked. */
 static const uint8_t EDGE_FEATURE[20] = {
     0x00, 0x00, 0x02, 0x09, 0x00, 0x00, 0x03, 0x03, 0x03, 0x03,
     0x00, 0x00, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04,

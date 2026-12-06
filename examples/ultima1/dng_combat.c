@@ -26,8 +26,9 @@
       Here they're parameters. The original's other uses of its scratch
       bytes (ACC, ACC_HI, ADDEND, ADDEND_HI, TMP_CNT, RANGE_CNT, and
       KILL_SLOT) are locals.
-    - TREASURE and MUL_ADD multiply and divide by repeated addition and
-      subtraction, and here the C multiplies and divides.
+    - TREASURE divides by repeated subtraction and multiplies through
+      MUL_ADD, and MON_KILLED multiplies the slot by the level by
+      repeated addition. Here the C multiplies and divides.
     - TREASURE prints the silver with PRINT_NUM16, whose high byte is
       left over from the count of gold. That count is at most 11, so the
       high byte is 0, and here the silver is printed alone.
@@ -118,9 +119,10 @@ static void treasure(void)
     char_out('!');
 }
 
-/* Takes monster slot off the map at (x, y), puts a new monster on it,
- * pays rnd(1 to 5 * slot * level) experience, up to 9999, completes
- * the monster's quest, and pays treasure. */
+/* Takes monster slot off the map at (x, y), puts a monster of a random
+ * free kind on the map with mon_spawn(), pays rnd(1 to 5 * slot *
+ * level) experience, up to 9999, completes the monster's quest, and
+ * pays treasure. */
 static void mon_killed(uint8_t slot, uint8_t x, uint8_t y)
 {
     mon_free[slot] = 1;
@@ -379,7 +381,7 @@ void cast_cmd(void)
         return;
     }
     /* Prayer is never used up, but its count is still decremented,
-     * so it wraps from 0 to 255. */
+     * so it can wrap from 0 to 255. */
     player.owned_spells[s]--;
     str_nth_cap(STR_SPELLS, s);
     if (s != 0 && player.class != 2) {

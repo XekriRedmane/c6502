@@ -12,8 +12,8 @@
 
     The player arrives at (1, 1) of level 1, facing south, every time,
     since nothing saves a position in the dungeon. Each turn draws the
-    view, ends the game when hits or food reach 0, and waits for a
-    command. While no key comes, the monsters move and a turn's food and
+    view, calls dng_death() when the hits or the food reach 0, and waits
+    for a command. While no key comes, the monsters move and a turn's food and
     time are charged.
 
     Departures from the original:
@@ -26,12 +26,13 @@
       two-dimensional DNG_MAP. NEGATE is C's unary minus, and AHEAD_XY,
       which returns the cell ahead's column and row, is cell_ahead(),
       which returns a pointer to the cell.
-    - DNG_PROMPT and KEY_SHORT return the key in the Z flag, and
-      GET_COMMAND's "Huh?" is the carry. Here they're return values.
-    - WINNINGS holds 0 when the overlay is loaded, and nothing in the
-      original zeroes it, since every entry loads the overlay afresh.
-      Here dng_entry() zeroes it, since a C object without an
-      initializer may hold anything.
+    - KEY_SHORT reports a timeout in the Z flag, and GET_COMMAND
+      reports "Huh?" in the carry. Here they're return values.
+    - WINNINGS is 0 in the overlay's file, and nothing in the original
+      zeroes it, since every entry loads the overlay afresh. Here
+      dng_entry() zeroes it as well, although winnings has no
+      initializer and dng.ld keeps .bss in the overlay's image, so its
+      bytes are already 0 in the file.
     - MON_HP and MON_HP_HI, the low and high bytes of the monsters' hit
       points, are one array of uint16_t, mon_hp.
 */
@@ -84,7 +85,7 @@ static uint8_t key_short(void)
 }
 
 /* Prints the prompt and waits for a command, returning its index
- * (CMD_xxx). Each time the keyboard has been polled without a key, the
+ * (CMD_xxx). Each time 128 polls of the keyboard pass without a key, the
  * monsters move and a turn is charged, a hundredth of a food and a
  * tenth of a move. The prompt is printed again after a monster's
  * attack, and after a key that's no command. */

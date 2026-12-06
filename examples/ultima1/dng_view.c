@@ -12,9 +12,10 @@
 
     The view is drawn one depth at a time, from the player's own cell
     (depth 0) forward, until a wall, a door, or a monster that can't be
-    seen through ends it. At each depth the cell ahead decides what's
-    drawn across the passage, and the cells to its left and right decide
-    whether the passage has a wall or an opening on that side. Every
+    seen through ends it. At each depth, what's drawn across the
+    passage depends on the cell ahead, and whether the passage has a
+    wall or an opening on each side depends on the cells to its left
+    and right. Every
     line is drawn with line_to(), from coordinates that DNG_GEOM gives
     for the depth (dng.h), so the passage narrows toward the vanishing
     point. A primitive's chained lines start where the line before ended.
@@ -26,9 +27,9 @@
 
     Departures from the original:
 
-    - MON_SLOT is the monster nibble of the cell ahead here, view_mon,
-      and the monsters' turns keep their own slot in a local. The
-      original shares the byte.
+    - MON_SLOT holds both the monster nibble of the cell ahead and the
+      slot that MON_TURNS, LEVEL_INIT, MON_KILLED, and OPEN_CMD work
+      on. Here the first is view_mon, and the others are locals.
     - The BOX_xxx corners of the coffin are locals of draw_coffin().
     - DNG_DRAW tests the depth before drawing a side door, and both
       branches make the same call, so here there's one call.
@@ -72,8 +73,8 @@ static uint8_t view_r_prev;
 /* Set when the cell ahead ends the walk down the passage. */
 static bool view_blocked;
 
-/* Returns whether a side cell with feature f shows a wall, which a
- * door and a secret door do too. */
+/* Returns whether a cell with feature f is drawn as a wall, as a wall,
+ * a secret door, and a door are. */
 static bool shows_wall(uint8_t f)
 {
     return f == FEAT_WALL || f == FEAT_SECRET || f == FEAT_DOOR;
@@ -95,7 +96,8 @@ static uint8_t ahead_feat(void)
 }
 
 /* Draws a coffin, a box on the floor of the cell ahead, unless a
- * monster that can't be seen through stands on it. */
+ * monster other than a gelatinous cube or an invisible seeker stands
+ * on it. */
 static void draw_coffin(void)
 {
     if (view_mon != 0) {
@@ -155,7 +157,7 @@ static void draw_ladder_shaft(void)
     }
 }
 
-/* Draws a force field in the cell ahead, three red bars across it. */
+/* Draws a force field in the cell ahead, three orange bars across it. */
 static void draw_field(void)
 {
     color_set(5);
@@ -180,8 +182,8 @@ static void draw_ladder_dn(void)
     line_to(g[GEOM_HOLE_XL], g[GEOM_NEAR_Y]);
 }
 
-/* Draws the hole in the ceiling that a ladder up goes through, the
- * floor's hole mirrored about row 127 / 2. */
+/* Draws the hole in the ceiling that a ladder up goes through, which
+ * is the floor's hole upside down, with each row y drawn at 127 - y. */
 static void draw_ladder_up(void)
 {
     const uint8_t *g = DNG_GEOM + view_depth;
@@ -193,7 +195,8 @@ static void draw_ladder_up(void)
 
 /* Draws an opening in the left wall: the near corner (except at depth
  * 0), the ceiling's and floor's edges across the opening, and the far
- * corner unless a wall goes on past it. */
+ * corner, unless the cell straight ahead of this one is drawn as a
+ * wall. */
 static void draw_open_l(void)
 {
     const uint8_t *g = DNG_GEOM + view_depth;
@@ -288,8 +291,9 @@ static void draw_door_r(void)
 
 /* Draws what stands in an open cell ahead, its side walls and
  * openings, and the hole of a ladder or a trapdoor. Names a coffin or
- * a chest in the message area, and draws the chest one depth nearer,
- * so that it stands in front of the cell's far edge. */
+ * a chest in the message area. The chest gets view_depth halvings, one
+ * more than a monster in the same cell, so it's drawn at half the size
+ * of a mimic there. */
 static void draw_open_cell(void)
 {
     if (view_cell == FEAT_COFFIN) {

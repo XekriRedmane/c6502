@@ -18,12 +18,16 @@
 
     The front end accepts only a Disk II, which it recognizes by the
     bytes of its slot's ROM. After rwts_format() (gen_rwts.c) has
-    written the tracks, format_volume() writes the volume as ProDOS's
-    Filer formats one: the boot loader in blocks 0 and 1, the volume
-    directory in blocks 2 to 5, and the volume bitmap from block 6, in
-    which a set bit marks a free block.
+    written the tracks, format_volume() writes the volume the way
+    ProDOS's Filer formats one, with the boot loaders in blocks 0 and 1,
+    the volume directory in blocks 2 to 5, and the volume bitmap from
+    block 6, in which a set bit marks a free block.
 
     Departures from the original:
+
+    - NO_DISKII, CONFIRM_FMT, DO_FORMAT, and WRITE_VOLDIR jump back to
+      FORMAT_RESTART when the disk isn't formatted. Here each returns
+      false, and format_entry() loops.
 
     - DO_FORMAT saves zero page $D0-$DD in ZP_SAVE before RWTS_FORMAT,
       which keeps its scratch there, and puts them back after it. The
@@ -39,12 +43,17 @@
       FV_VECTOR. c6502 can't link a call through a function pointer,
       so fv_bitmap_io() writes the address into the file library's
       mlib_jmp (mlib.h) and calls it at $B700.
-    - FV_WRCNT is the block number of FV_WR3, the block that
-      fv_write_block() writes next, and it's fv_wr3.block_num here.
+    - FV_WRCNT is the block number in FV_WR3, which FV_WRITE_BLOCK
+      increments before each write, and it's fv_wr3.block_num here.
     - The MLI returns its error in A and the carry set. Here each MLI
       and driver call's error is a return value, 0 for success.
     - The front end's prompts take their text from the bytes after the
-      JSR (gen_main.c).
+      JSR, and here they take arguments, as in gen_main.c.
+    - When a WRITE_BLOCK of a full bitmap block fails, FV_FILL_BITMAP
+      pulls a second byte from the stack, though it has already pulled
+      the count of used blocks that it pushed. That second byte belongs
+      to FV_FILL_BITMAP's return address, so its RTS returns to a wrong
+      address. Here fv_fill_bitmap() returns the error.
     - BOOT_IMAGE is 1,010 bytes, and FV_WR2 writes the 512 bytes from
       BOOT_IMAGE + 512 as block 1, which takes in the first 14 of the
       16 zero bytes of RW_BSS after it. Here BOOT_IMAGE is the 1,024
@@ -81,10 +90,9 @@ struct driver_result {
     mlib_jmp_run() does, and returns the called routine's A, X, and
     carry.
 
-    TODO: compiler bug. c6502 can't declare a routine that returns a
-    value in Y, so a STATUS call's high byte of the size, which the
-    driver returns in Y, is lost, and fv_bitmap_io() takes the size to
-    be less than 256 blocks. The formatter reaches the STATUS call only
+    TODO: c6502 can't declare a routine that returns a value in Y, so
+    the high byte of a STATUS call's size, which the driver returns in
+    Y, is lost, and fv_bitmap_io() keeps only the size's low byte. The formatter reaches the STATUS call only
     for a device that isn't a Disk II, which the front end refuses.
 */
 [[c6502::zp_abi, c6502::return_bool_in_carry, c6502::address(0xB700)]]
@@ -99,8 +107,9 @@ static uint8_t fmt_drive;
  * original, is the unit the formatter formats. */
 static struct block_parms rdblk_param = { 3, 0, MLIB_IOBUF, 2 };
 
-/* ProDOS's boot loader, which the formatter writes as blocks 0 and 1
- * so that the player disk boots. It's data in this overlay. */
+/* The boot blocks of a ProDOS volume, which the formatter writes as
+ * blocks 0 and 1. Block 0 is ProDOS's boot loader, and block 1 is the
+ * Apple III's SOS boot loader. */
 static const uint8_t BOOT_IMAGE[1024] = {
     0x01, 0x38, 0xB0, 0x03, 0x4C, 0x32, 0xA1, 0x86, 0x43, 0xC9, 0x03, 0x08,
     0x8A, 0x29, 0x70, 0x4A, 0x4A, 0x4A, 0x4A, 0x09, 0xC0, 0x85, 0x49, 0xA0,
@@ -221,7 +230,7 @@ static void fv_fill_page(uint8_t *p, uint8_t value)
     } while (++i != 0);
 }
 
-/* Fill the 512-byte buffer with zeros (fv_zero_blk) or $FF
+/* Fills the 512-byte buffer with zeros (fv_zero_blk) or $FF
  * (fv_ff_blk). */
 static void fv_zero_blk(void)
 {
@@ -404,9 +413,6 @@ static uint8_t fv_fill_bitmap(void)
         fv_set_bits(used);
         uint8_t err = fv_write_block();
         if (err != 0) {
-            /* The original pulls a byte here that it pulled already, a
-             * byte of FV_FILL_BITMAP's return address, and its RTS then
-             * returns to a wrong address. */
             return err;
         }
         used = 0;
@@ -587,8 +593,9 @@ void format_entry(void)
         MON_CH = 16;
         MON_CV = 11;
         print_digit(fmt_drive);
-        /* The keys are read with the cursor just right of the
-         * parentheses, and an accepted digit prints there. */
+        /* The keys are read, and an accepted digit prints, two columns
+         * right of the closing parenthesis, beside the default in the
+         * parentheses. */
         MON_CH = 19;
         MON_CV = 9;
         for (;;) {

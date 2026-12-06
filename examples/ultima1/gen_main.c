@@ -426,8 +426,6 @@ static void pick_name(void)
             }
             len--;
             player.name[len] = 0;
-            /* Only the cursor moves back. The next character drawn
-             * covers the old one. */
             MON_CH--;
             continue;
         }

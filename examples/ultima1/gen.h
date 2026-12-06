@@ -60,14 +60,13 @@ static_assert(sizeof(struct block_parms) == 6);
 /* ---- Shared by GEN's units ---------------------------------------------- */
 
 /* GEN's initial game-state image, 13 pages, which LAUNCH_GAME copies
- * to GAME_VARS. The volume name that the formatter writes is in it, at
- * IMG_PLAYER: a length byte at IMG_PLAYER + 3 and "U1.PLAYER" after it. */
+ * to GAME_VARS. The formatter takes the volume name from it, a length
+ * byte at IMG_PLAYER + 3 followed by "U1.PLAYER". */
 extern const uint8_t GAME_IMAGE[13 * 256];
 constexpr uint16_t IMG_PLAYER = 0xCC6;
 
-/* Moves the cursor to column 2 of row 20, clears the rows from there
- * to the bottom of the window with clear_lines(), and prints the
- * message text (engine.h). */
+/* Moves the cursor to column 2 of row 20, clears from there with
+ * clear_lines(), and prints text with msg_print() (engine.h). */
 void prompt_line(const char *text);
 /* Prints "Press Space to continue: " on row 21, waits for any key, and
  * clears from row 20 with clear_from20(). */
@@ -89,20 +88,24 @@ void border_draw(void);
 /* Moves the cursor to column 1 of row 1. */
 void home_cursor(void);
 
-/* Asks for the slot and drive of a new player disk, and formats it
- * after the player confirms. Returns when the disk is formatted or the
- * player presses Escape at the drive's prompt. */
+/* Asks for the slot and drive of a new player disk and formats the
+ * disk, asking the player to confirm first when the disk already
+ * reads. Returns when the disk is formatted or the player presses
+ * Escape at the drive's prompt. */
 void format_entry(void);
 /* Formats the disk in unit unit (DSSS0000) as an empty ProDOS volume
- * named U1.PLAYER, writing the boot blocks, the volume directory, and
- * the bitmap from the 512-byte buffer buf. Returns 0, or the MLI's or
- * the device driver's error. */
+ * named U1.PLAYER. Writes the boot blocks, then the volume directory
+ * and the bitmap, building each of their blocks in the 512-byte buffer
+ * buf. Returns 0, PRODOS_ERR_NO_DEVICE when no entry of GP_DEVLST has
+ * the unit's slot and drive, or the MLI's or the device driver's
+ * error. A unit whose GP_DEVLST entry has $F in its low four bits is
+ * left as it is, and the result is 0. */
 uint8_t format_volume(uint8_t unit, uint8_t *buf);
 /* Writes the 35 tracks of 16 sectors of an empty disk in the Disk II
- * of unit unit, checking each track as it goes. Returns 0, or
+ * of unit unit, checking each track as it goes. Returns 0,
  * PRODOS_ERR_IO when a track can't be written and read back,
- * PRODOS_ERR_WRITE_PROTECTED, or $33 or $34 when the drive's speed is
- * out of range. */
+ * PRODOS_ERR_WRITE_PROTECTED when the disk is write-protected, $33
+ * when the drive spins too slowly, or $34 when it spins too fast. */
 uint8_t rwts_format(uint8_t unit);
 
 #endif

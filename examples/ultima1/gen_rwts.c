@@ -31,12 +31,11 @@
     between the fields, and the number of them in the gap before each
     address field, rw_count, sets how long a track is.
 
-    Four of the original's labels name a different job from the one
-    their routines do. RW_READ_DATA
-    writes an address field, RW_WRITE_SECTOR writes a data field,
-    RW_READ_ADDR reads a data field, and RW_FIND_ADDR reads an address
-    field. RW_VERIFY_TRACK writes a whole track and then checks it. The
-    C keeps the names and its comments say what each routine does.
+    Some of the original's labels name a job other than the one their
+    routines do. RW_READ_DATA writes an address field, RW_READ_ADDR
+    reads a data field, and RW_VERIFY_TRACK writes a whole track before
+    it checks it. The C keeps the original's names, and the comment on
+    each function says what it does.
 
     Departures from the original:
 
@@ -54,7 +53,8 @@
       volume, which nothing reads after the motor's first wait.
     - FMT_GEOM's four bytes are the constants SYNC_MIN, SYNC_MAX,
       FORMAT_PASSES, and RETRIES. RW_RETRY, RW_SECMAP, RW_SWIDX, and
-      RW_SEEKDLT, which hold one routine's state, are its locals.
+      RW_SEEKDLT hold state that lasts only through one call, and they
+      are locals of the routines that use them.
     - RW_FIND_ADDR counts its tries in a 16-bit counter from $FCFC up to
       $10000, and RW_READ_ADDR in Y from $20 down to 0. Here
       find_prologue() takes the number of nibbles each reads, 771 and
@@ -79,13 +79,14 @@ enum : uint8_t {
     DISK_Q7H = 0xF,         /* write mode */
 };
 
-/* The fewest self-sync nibbles before an address field that leave the
- * fields readable, and one fewer than the most that let 16 sectors fit
- * on a track (FMT_GEOM, FMT_GEOM+1). */
+/* The bounds on the self-sync nibbles before each address field
+ * (FMT_GEOM, FMT_GEOM+1). When the gaps that let 16 sectors fit on a
+ * track are shorter than SYNC_MIN, the drive spins too fast, and when
+ * they're SYNC_MAX or longer, it spins too slowly. */
 constexpr uint8_t SYNC_MIN = 0x0E;
 constexpr uint8_t SYNC_MAX = 0x1B;
-/* How many times rw_verify_track() writes a track before it gives up
- * (FMT_GEOM+2). */
+/* How many times rw_verify_track() writes a track that doesn't read
+ * back before it gives up (FMT_GEOM+2). */
 constexpr uint8_t FORMAT_PASSES = 0x03;
 /* The tries at reading a field before the formatter gives up
  * (FMT_GEOM+3). */
@@ -99,8 +100,8 @@ constexpr uint8_t RW_ODD_EVEN = 0xAA;
 /* The delays after turning a stepper phase on (SEEK_DELAY_A) and after
  * turning the last one off (SEEK_DELAY_B), in units of
  * rw_write_delay(), indexed by how far the arm is from the start or the
- * end of its move, whichever is nearer, up to 11. The arm speeds up and
- * slows down. */
+ * end of its move, whichever is nearer, up to 11, so that the arm
+ * speeds up at the start of a move and slows down at the end. */
 static const uint8_t SEEK_DELAY_A[12] = {
     0x01, 0x30, 0x28, 0x24, 0x20, 0x1E, 0x1D, 0x1C, 0x1C, 0x1C, 0x1C, 0x1C,
 };
@@ -222,8 +223,8 @@ static void write_44(uint8_t value)
 }
 
 /* Reads nibbles until it has read the prologue D5 AA third, and returns
- * true, or until it has read tries nibbles that didn't continue a
- * prologue, and returns false. */
+ * true, or until it has read tries nibbles in looking for a D5, and
+ * returns false. The nibbles read after a D5 aren't counted. */
 static bool find_prologue(uint16_t tries, uint8_t third)
 {
     while (tries-- != 0) {
@@ -257,8 +258,8 @@ static bool rw_read_addr(void)
     return read_nib() == 0xDE && read_nib() == 0xAA;
 }
 
-/* Reads an address field into found_sector, and returns true when its
- * checksum and its epilogue are right. */
+/* Reads an address field, keeping its sector number in found_sector,
+ * and returns true when its checksum and its epilogue are right. */
 static bool rw_find_addr(void)
 {
     if (!find_prologue(771, 0x96)) {
@@ -337,14 +338,15 @@ static void rw_write_sector(void)
 /*
     Writes the 16 sectors of the track under the arm, and reads them
     back. Returns true when every sector's address and data fields read
-    back, and false when the disk is write-protected or the track won't
-    read back.
+    back. Returns false when the disk is write-protected, when the gaps
+    would have to be shorter than SYNC_MIN, or when the track doesn't
+    read back in FORMAT_PASSES writes.
 
-    The sectors take 16 times the length of a sector and its gap, which
-    depends on the drive's speed. When the track is too long, the last
-    sector overwrites the start of the first, and the first address
-    field read after the first sector isn't sector 0's. The routine then
-    shortens the gaps by one nibble, down to SYNC_MIN, and writes the
+    The sectors take 16 times the length of a sector and its gap, and
+    the room on a track depends on the drive's speed. When the track is
+    too long, the last sector overwrites the start of the first, and the
+    first address field read after the track is written isn't sector
+    0's. The routine then shortens the gaps by one nibble and writes the
     track again, starting just after sector 15 so that the new track
     starts where the old one did.
 */
@@ -390,8 +392,6 @@ check_next:                     /* .LABC6 */
         goto miss;
     }
 check:                          /* .LABCE */
-    /* A sector number above 15 indexes past the 16 bytes of RW_SECMAP
-     * in the original, which reads and writes the bytes after it. */
     if (!rw_read_addr() || (secmap[found_sector] & 0x80)) {
         goto miss;
     }
@@ -432,8 +432,9 @@ static uint8_t rw_fmt_done(uint8_t status)
     to track 0, waits for the motor's speed, and formats each track with
     rw_verify_track(). After each track it reads back sector 0's fields.
     Returns 0 on success, 1 when a track won't read back, 2 when the
-    disk is write-protected, 3 when the gaps that fit are too long, and
-    4 when they're too short, so that the drive is too fast or too slow.
+    disk is write-protected, 3 when the gaps that fit are too long,
+    which means the drive spins too slowly, and 4 when they're too
+    short, which means it spins too fast.
 */
 static uint8_t rw_format_disk(uint8_t unit)
 {
@@ -444,13 +445,14 @@ static uint8_t rw_format_disk(uint8_t unit)
         (void)DISK_IO[rw_drvsel + DISK_DRIVE1];
     }
     (void)DISK_IO[rw_drvsel + DISK_MOTOR_ON];
-    /* The arm can be anywhere, so the first seek starts from track 40,
+    /* The arm can be anywhere, so the first seek starts from track 80,
      * past the last track, and runs the arm against its stop at track
      * 0. */
     rw_ta = 0xD7;
     rw_halftrk = 0x50;
     rw_seek_phase(0);
-    /* The seek's delays count too. */
+    /* The motor's wait ends when rw_ta wraps to 0, and the seek's
+     * passes of rw_write_delay() count toward it. */
     while (rw_ta != 0) {
         rw_write_delay(rw_ta);
     }

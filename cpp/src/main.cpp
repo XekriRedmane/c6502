@@ -314,6 +314,10 @@ int cmd_check_captures(const std::vector<std::string>& args) {
       std::printf("MISMATCH %s: %s, first difference on line %zu\n",
                   where.c_str(), call.pass.c_str(),
                   first_difference(got, call.output));
+      if (!got_dir.empty()) {
+        fs::create_directories(got_dir);
+        std::ofstream(got_dir / path.filename(), std::ios::binary) << got;
+      }
     }
   }
   for (const auto& [name, count] : ported) {

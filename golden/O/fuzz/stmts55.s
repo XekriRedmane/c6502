@@ -397,20 +397,10 @@ f14:
 main:
    SUBROUTINE
 
-   SEC
    JSR   f8@run0
    LDY   #$00
    STY   z4+7
-   STY   __local_main__1
-   BCS   .carry_inc@1
-   DEC   __local_main__1
-.carry_inc@1:
-   AND   #$FF
-   LDX   __local_main__1
-   SEC
-   BCS   .carry_inc@2
-   DEX
-.carry_inc@2:
+   LDX   #$00
    JSR   f14
    LDA   g3
    STA   __local_main__8

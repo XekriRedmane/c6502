@@ -1,5 +1,14 @@
 signed char g0 = 195;
 unsigned int g1 = 36;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 long f2(long p0, unsigned int p1, unsigned char p2) {
     unsigned char l0 = g1;
     unsigned char l1 = g1;
@@ -11,6 +20,7 @@ static signed char f1(int * pp) {
     long l1 = ((((int)(l0))) | (((unsigned long)(g1))));
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(l1);
+    l0 += ssum("\x7F\x05x", (unsigned char)(g0)) ^ sfwd((unsigned char)(g0), "HELLO");
     return (((*pp)) & (l0));
 }
 bool f0(unsigned char p0, unsigned long p1, unsigned char p2, unsigned char p3) {

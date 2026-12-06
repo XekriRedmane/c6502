@@ -7,6 +7,15 @@ struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 58;
 signed char g1 = 99;
 unsigned long g2 = 16;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 int f4(_BitInt(12) p0, _BitInt(12) p1, unsigned int p2, unsigned int p3) {
     unsigned _BitInt(18) l0 = ((int)(((p3) << ((p3) & 7))));
     unsigned int l1 = g0;
@@ -29,14 +38,16 @@ struct s3 f2(int p0, long p1, long p2) {
     r.a = (int)(32767);
     return r;
 }
-int f1(unsigned char p0, signed char p1, unsigned long p2, long p3, unsigned char py) {
+int f1(const char *ps [[c6502::inline_string]], unsigned char p0, signed char p1, unsigned long p2, long p3, unsigned char py) {
     unsigned int l0 = (-((p1) ^ (g0)));
     signed char l1 = g1;
     long l2 = (((~1000)) - (((g1) * (p3))));
     l0 += py + (g0);
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    l0 += ssum("\x7F\x05x", (unsigned char)(((l2) ^ (3)))) ^ sfwd((unsigned char)(((long)(p3))), "\xC1\xFF");
     return l0;
 }
-struct s4 f0(int p0, register unsigned char p1, long p2, unsigned long p3, unsigned char py) {
+struct s4 f0(int p0, register unsigned char p1, long p2, unsigned long p3, unsigned char py, const char *ps [[c6502::inline_string]]) {
     unsigned _BitInt(18) l0 = 2;
     unsigned char l1 = (~((p2) / ((255) | 1)));
     l0 += py + (((1) <= (p2)));
@@ -44,7 +55,7 @@ struct s4 f0(int p0, register unsigned char p1, long p2, unsigned long p3, unsig
     return (struct s4){(unsigned char)(p2), (int)(((((p1) || (p3))) & (((l1) / ((g1) | 1)))))};
 }
 int main(void) {
-    struct s4 m = f0(273, 104, 74, 264, 223);
+    struct s4 m = f0(273, 104, 74, 264, 223, "\x7F\x05x");
     long r = ((long)m.a + (long)m.b);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));

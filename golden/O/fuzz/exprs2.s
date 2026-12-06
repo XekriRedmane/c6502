@@ -10,8 +10,6 @@ __local_check__r_1	EQU	$85
 __local_check__r_0	EQU	$86
 __local_check__0	EQU	$87
 __local_check__1	EQU	$88
-__local_check__2	EQU	$89
-__local_check__3	EQU	$8A
 
 ; @zp-link-meta-begin
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3 indirect=false in_cycle=false
@@ -86,16 +84,16 @@ check:
    STA   __local_check__r_3
    LDA   v4
    ORA   v2
-   STA   __local_check__3
+   STA   __local_check__1
    LDA   v4+1
    ORA   v2+1
-   STA   __local_check__2
+   STA   __local_check__0
    LDA   v4+2
    ORA   v2+2
-   STA   __local_check__1
+   STA   __local_check__r_0
    LDA   __local_check__r_3
    ORA   v2+3
-   STA   __local_check__0
+   STA   __local_check__r_1
    LDA   v0
    BMI   .sx_neg@4
    LDA   #$00
@@ -103,27 +101,27 @@ check:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   __local_check__r_1
+   STA   __local_check__r_3
    BMI   .sx_neg@6
    LDA   #$00
    BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDX   v0
-   STX   HARGS+4
-   LDX   __local_check__r_1
-   STX   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
-   LDA   __local_check__3
-   STA   HARGS
-   LDA   __local_check__2
-   STA   HARGS+1
    LDA   __local_check__1
-   STA   HARGS+2
+   STA   HARGS
    LDA   __local_check__0
+   STA   HARGS+1
+   LDA   __local_check__r_0
+   STA   HARGS+2
+   LDA   __local_check__r_1
    STA   HARGS+3
+   LDA   v0
+   STA   HARGS+4
+   LDA   __local_check__r_3
+   STA   HARGS+5
    JSR   udivmod32
    LDA   HARGS+8
    EOR   v2

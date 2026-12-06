@@ -81,10 +81,10 @@ __local_f5__6	EQU	$AD
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__p0 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__it_1,__local_f0__r_3,__local_f0__r_2,__local_f0__r_1,__local_f0__r_0,__local_f0__l0_1,__local_f0__l0_0,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6 indirect=false in_cycle=false param_regs=A,X,Y
 ; def f1 params= locals=__local_f1__0,__local_f1__1,__local_f1__it_1,__local_f1__it_0,__local_f1__l0,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__box5,__local_f1__6,__local_f1__t0,__local_f1__8,__local_f1__9,__local_f1__10,__local_f1__11 indirect=false in_cycle=false carry=true
-; def f2 params=__zpabi_f2__0_0,__zpabi_f2__0_1,__zpabi_f2__py locals=__local_f2__r_2,__local_f2__r_1,__local_f2__r_0,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6 indirect=false in_cycle=false param_regs=A,X,Y
-; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p1_2,__zpabi_f3__p1_3,__zpabi_f3__p2_0,__zpabi_f3__p2_1,__zpabi_f3__p2_2,__zpabi_f3__p2_3 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__5,__local_f3__6,__local_f3__7,__local_f3__8,__local_f3__9,__local_f3__10,__local_f3__11,__local_f3__box5,__local_f3__13,__local_f3__14,__local_f3__15,__local_f3__16,__local_f3__17 indirect=false in_cycle=false
+; def f2 params=__zpabi_f2__0_0,__zpabi_f2__0_1,__zpabi_f2__py,__zpabi_f2__ps_0,__zpabi_f2__ps_1 locals=__local_f2__r_2,__local_f2__r_1,__local_f2__r_0,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6 indirect=false in_cycle=false param_regs=A,X,Y,S,S
+; def f3 params=__zpabi_f3__ps_0,__zpabi_f3__ps_1,__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p1_2,__zpabi_f3__p1_3,__zpabi_f3__p2_0,__zpabi_f3__p2_1,__zpabi_f3__p2_2,__zpabi_f3__p2_3 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__5,__local_f3__6,__local_f3__7,__local_f3__8,__local_f3__9,__local_f3__10,__local_f3__11,__local_f3__box5,__local_f3__13,__local_f3__14,__local_f3__15,__local_f3__16,__local_f3__17 indirect=false in_cycle=false param_regs=S,S,,,,,,,,,,,,
 ; def f4 params= locals=__local_f4__0,__local_f4__1,__local_f4__box5,__local_f4__3 indirect=false in_cycle=false
-; def f5 params=__zpabi_f5__pp_0,__zpabi_f5__pp_1 locals=__local_f5__0,__local_f5__1,__local_f5__2,__local_f5__3,__local_f5__4,__local_f5__5,__local_f5__pp,__local_f5__6,__local_f5__7,__local_f5__8,__local_f5__9 indirect=false in_cycle=false param_regs=A,X
+; def f5 params=__zpabi_f5__pp_0,__zpabi_f5__pp_1,__zpabi_f5__ps_0,__zpabi_f5__ps_1 locals=__local_f5__0,__local_f5__1,__local_f5__2,__local_f5__3,__local_f5__4,__local_f5__5,__local_f5__pp,__local_f5__6,__local_f5__7,__local_f5__8,__local_f5__9 indirect=false in_cycle=false param_regs=A,X,S,S
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__m,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17 indirect=false in_cycle=false
 ; call f0 -> f4
 ; call f1 -> f2
@@ -177,6 +177,7 @@ f5:
    LDA   __local_f5__1
    DEY
    STA   (__local_f5__pp),Y
+   JSR   inline_str_ret
    LDA   __local_f5__4
    RTS
 
@@ -215,6 +216,7 @@ f4:
    LDX   #>__local_f4__box5
    LDA   #<__local_f4__box5
    JSR   f5
+   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
    LDA   #$00
    STA   HARGS+8
    LDY   #$00
@@ -346,6 +348,7 @@ f3:
    LDX   #>__local_f3__box5
    LDA   #<__local_f3__box5
    JSR   f5
+   DC.B  $00
    STA   __local_f3__1
    ORA   #$00
    BMI   .sx_neg@7
@@ -394,11 +397,13 @@ f3:
    LDA   HARGS+4
    CLC
    ADC   __local_f3__2
-   STA   __local_f3__0
+   STA   __local_f3__1
    LDA   HARGS+5
    ADC   __local_f3__3
-   TAX
-   LDA   __local_f3__0
+   STA   __local_f3__0
+   JSR   inline_str_ret
+   LDX   __local_f3__0
+   LDA   __local_f3__1
    RTS
 
 f2:
@@ -525,6 +530,7 @@ f2:
    LDA   #$00
    LDY   #$02
    STA   (__local_f2__5),Y
+   JSR   inline_str_ret
    RTS
 
 f2@run1:
@@ -581,7 +587,7 @@ f1:
    STA   __local_f1__it_0
    LDY   #$00
    STY   __local_f1__it_1
-.loop@0_start:
+.loop@2_start:
    LDA   __local_f1__it_0
    SEC
    SBC   #$03
@@ -590,20 +596,21 @@ f1:
    BVC   .jcmp_novf@25
    EOR   #$80
 .jcmp_novf@25:
-   BPL   .loop@0_break
+   BPL   .loop@2_break
    LDX   #>__local_f1__box5
    LDA   #<__local_f1__box5
    JSR   f5
+   DC.B  $00
    CLC
    ADC   __local_f1__it_0
    CLC
    ADC   __local_f1__l0
    STA   __local_f1__l0
    INC   __local_f1__it_0
-   BNE   .loop@0_start
+   BNE   .loop@2_start
    INC   __local_f1__it_1
-   JMP   .loop@0_start
-.loop@0_break:
+   JMP   .loop@2_start
+.loop@2_break:
    LDA   __local_f1__l0
    CLC
    ADC   __local_f1__box5
@@ -612,6 +619,7 @@ f1:
    LDX   #>__local_f1__t0
    LDY   __local_f1__2
    JSR   f2
+   DC.B  $48, $45, $4C, $4C, $4F, $00
    LDA   __local_f1__t0
    STA   __local_f1__l0
    LDA   __local_f1__t0+1
@@ -740,7 +748,7 @@ f0:
    STA   __local_f0__r_3
    LDY   #$00
    STY   __local_f0__it_1
-.loop@1_start:
+.loop@3_start:
    LDA   __local_f0__r_3
    SEC
    SBC   #$03
@@ -749,7 +757,7 @@ f0:
    BVC   .jcmp_novf@32
    EOR   #$80
 .jcmp_novf@32:
-   BPL   .loop@1_break
+   BPL   .loop@3_break
    JSR   f4
    LDA   HARGS+8
    CLC
@@ -766,10 +774,10 @@ f0:
    ADC   __local_f0__r_6
    STA   __local_f0__l0_1
    INC   __local_f0__r_3
-   BNE   .loop@1_start
+   BNE   .loop@3_start
    INC   __local_f0__it_1
-   JMP   .loop@1_start
-.loop@1_break:
+   JMP   .loop@3_start
+.loop@3_break:
    LDA   g2
    CLC
    ADC   __local_f0__l0_0

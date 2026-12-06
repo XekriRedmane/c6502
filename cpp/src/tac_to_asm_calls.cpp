@@ -3,8 +3,10 @@
 #include <utility>
 
 #include "errors.h"
+#include "passes/inline_string.h"
 #include "passes/optimization_asm/parallel_copies.h"
 #include "passes/pointer_restage.h"
+#include "rtlib/helpers.h"
 #include "tac_to_asm_translator.h"
 
 namespace c6502::tac_to_asm {
@@ -97,23 +99,18 @@ bool restage(const Translator& t, const tac::Type_val& ptr, const ir::Type_opera
 // per byte into `Stack(off)`, packed from `Stack(1)` in source order,
 // for a soft-stack callee or an indirect call.
 Instrs softstack_arg_writes(const Translator& t, const std::vector<tac::Type_val>& args) {
-  std::vector<int> sizes;
-  int total = 0;
+  std::vector<ir::Type_operand> bytes;
   for (const auto& a : args) {
-    sizes.push_back(t.size_of(a));
-    total += sizes.back();
+    for (auto& b : t.arg_bytes(a)) {
+      bytes.push_back(std::move(b));
+    }
   }
-  if (total == 0) {
+  if (bytes.empty()) {
     return {};
   }
-  Instrs out{ir::AllocateStack{.bytes = total}};
-  int off = 1;
-  for (std::size_t i = 0; i < args.size(); ++i) {
-    const ir::Type_operand arg_op = translate_val(args[i]);
-    for (int k = 0; k < sizes[i]; ++k) {
-      out.push_back(ir::Mov{.src = byte_at(arg_op, k), .dst = ir::Stack{off + k}});
-    }
-    off += sizes[i];
+  Instrs out{ir::AllocateStack{.bytes = static_cast<asdl::Int>(bytes.size())}};
+  for (std::size_t k = 0; k < bytes.size(); ++k) {
+    out.push_back(ir::Mov{.src = std::move(bytes[k]), .dst = ir::Stack{static_cast<asdl::Int>(k + 1)}});
   }
   return out;
 }
@@ -137,13 +134,18 @@ Instrs zp_arg_writes(Translator& t, const std::vector<tac::Type_val>& args,
   std::vector<std::pair<std::string, ir::Type_operand>> reg_writes;
   std::size_t flat_idx = 0;
   for (const auto& arg : args) {
-    const ir::Type_operand arg_op = translate_val(arg);
-    const int sz = t.size_of(arg);
+    std::vector<ir::Type_operand> bytes = t.arg_bytes(arg);
+    const int sz = static_cast<int>(bytes.size());
     for (int k = 0; k < sz; ++k) {
       const std::size_t i = flat_idx + static_cast<std::size_t>(k);
       const std::optional<std::string> target_reg =
           i < layout.param_registers.size() ? layout.param_registers[i] : std::nullopt;
-      ir::Type_operand src = byte_at(arg_op, k);
+      ir::Type_operand src = std::move(bytes[static_cast<std::size_t>(k)]);
+      if (passes::inline_string::is_register(target_reg)) {
+        // The string follows the JSR, and no byte of its address is
+        // written.
+        continue;
+      }
       if (!target_reg) {
         if (i >= layout.slot_symbols.size()) {
           throw InternalError("list index out of range");
@@ -265,6 +267,46 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
   const passes::ParamLayout* layout = abi.find(name);
   const auto* zp = layout != nullptr ? std::get_if<passes::ZpLayout>(layout) : nullptr;
   Instrs emitted;
+  // The string literal of an inline-string parameter, which follows the
+  // JSR. A call of such a function without one passes the calling
+  // function's own string on, and `tail_call` makes it a `JMP`, which
+  // leaves the original return address for the callee to read.
+  std::optional<std::string> inline_bytes;
+  const bool takes_string = zp != nullptr && takes_inline_string(name);
+  if (takes_string) {
+    for (const auto& a : call.args) {
+      if (const auto* v = as<tac::Var>(a); v != nullptr && !inline_bytes) {
+        inline_bytes = literal_bytes(v->name);
+      }
+    }
+    if (!inline_bytes && !fixes_return) {
+      // Without -O the calling function takes its string as a pointer on
+      // the soft stack, and has no JSR with a string after it to pass on.
+      throw CompileError("AbiSelectionError",
+                         "function `" + current_fn_name.value_or("?") +
+                             "` passes its `inline_string` parameter on to `" + name +
+                             "`, whose string follows the JSR, but without -O `" +
+                             current_fn_name.value_or("?") +
+                             "` takes its own string as a pointer; compile with -O");
+    }
+  }
+  // In a function that takes an inline string, a call right before a
+  // return that returns its value calls `inline_str_ret` first, so that
+  // `tail_call` can make the call a `JMP`. A call that passes the
+  // string on needs no `inline_str_ret`, since the callee returns past
+  // the string itself. A call that saves values on the hardware stack
+  // has pushed them by now, and `inline_str_ret` finds the return
+  // address only at the top, so the `Ret` calls it after the pulls.
+  if (fixes_return && !call.hw_stack_save && tac_list != nullptr &&
+      static_cast<std::size_t>(tac_index) + 1 < tac_list->size()) {
+    const auto* ret = as<tac::Ret>((*tac_list)[static_cast<std::size_t>(tac_index) + 1]);
+    if (ret != nullptr && (!ret->val || (call.dst && *ret->val == *call.dst))) {
+      if (!takes_string || inline_bytes) {
+        emitted.push_back(ir::Call{.name = rtlib::kInlineStrRet});
+      }
+      return_fixed = true;
+    }
+  }
   std::vector<std::string> reg_args;
   if (zp != nullptr) {
     append(emitted, zp_arg_writes(*this, call.args, *zp));
@@ -274,15 +316,44 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
     // by `dead_a_arith`, which would otherwise take the Call to kill A
     // without reading it.
     for (const auto& r : zp->param_registers) {
-      if (r && !r->empty() && std::find(reg_args.begin(), reg_args.end(), *r) == reg_args.end()) {
+      if (r && !r->empty() && !passes::inline_string::is_register(r) &&
+          std::find(reg_args.begin(), reg_args.end(), *r) == reg_args.end()) {
         reg_args.push_back(*r);
       }
     }
   } else {
     append(emitted, softstack_arg_writes(*this, call.args));
   }
-  emitted.push_back(
-      ir::Call{.name = name, .reg_args = reg_args, .preserves = preserved_registers(*this, name)});
+  const bool passes_on = takes_string && !inline_bytes;
+  emitted.push_back(ir::Call{.name = name,
+                             .reg_args = reg_args,
+                             .preserves = preserved_registers(*this, name),
+                             .inline_string = std::move(inline_bytes)});
+  // A call that passes the inline string on never returns here, because
+  // the callee returns past the string to this function's caller. So the
+  // function's exit follows the call directly, and `tail_call` makes the
+  // pair a `JMP` whatever the TAC has after the call, such as the label
+  // of a return that other paths share. A result that this function
+  // returns unconverted, from a callee that returns it in the same place
+  // (`same_return`), is already where the exit leaves it. Any other use
+  // of the result stays, and leaves the call a `JSR`, which
+  // `check_inline_string_jumps` rejects.
+  if (passes_on) {
+    const tac::Ret* next = nullptr;
+    if (tac_list != nullptr && static_cast<std::size_t>(tac_index) + 1 < tac_list->size()) {
+      next = as<tac::Ret>((*tac_list)[static_cast<std::size_t>(tac_index) + 1]);
+    }
+    if (!call.dst) {
+      emitted.push_back(exit(false, false));
+      ret_lowered = next != nullptr;
+      return emitted;
+    }
+    if (next != nullptr && next->val && *next->val == *call.dst && same_return(name)) {
+      emitted.push_back(result_exit(size_of(*call.dst)));
+      ret_lowered = true;
+      return emitted;
+    }
+  }
   // A call with no destination is a call of a void callee, and nothing
   // is captured.
   if (!call.dst) {

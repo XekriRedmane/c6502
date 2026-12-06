@@ -14,12 +14,10 @@ __local_test_nested_auto_without_null_byte__4	EQU	$88
 __local_test_nested_static_without_null_byte__4	EQU	$88
 __local_test_nested_auto_without_null_byte__5	EQU	$89
 __local_test_nested_static_without_null_byte__5	EQU	$89
-__local_test_nested_static_without_null_byte__6	EQU	$8A
 __local_test_nested_auto_without_null_byte__7	EQU	$8B
-__local_test_nested_static_without_null_byte__7	EQU	$8B
 __local_test_nested_auto_without_null_byte__8	EQU	$8C
-__local_test_nested_auto_without_null_byte__10	EQU	$8E
-__local_test_nested_auto_without_null_byte__nested	EQU	$8F
+__local_test_nested_auto_without_null_byte__9	EQU	$8D
+__local_test_nested_auto_without_null_byte__nested	EQU	$8E
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
@@ -28,9 +26,9 @@ __local_test_nested_auto_without_null_byte__nested	EQU	$8F
 ; def test_flat_static_with_null_byte params= locals=__local_test_flat_static_with_null_byte__0 indirect=false in_cycle=false
 ; def test_flat_static_without_null_byte params= locals=__local_test_flat_static_without_null_byte__0 indirect=false in_cycle=false
 ; def test_nested_auto_with_null_byte params= locals=__local_test_nested_auto_with_null_byte__nested_auto_7,__local_test_nested_auto_with_null_byte__nested_auto_6,__local_test_nested_auto_with_null_byte__nested_auto_5,__local_test_nested_auto_with_null_byte__nested_auto_4,__local_test_nested_auto_with_null_byte__nested_auto_3,__local_test_nested_auto_with_null_byte__nested_auto_2,__local_test_nested_auto_with_null_byte__nested_auto_1,__local_test_nested_auto_with_null_byte__nested_auto_0 indirect=false in_cycle=false
-; def test_nested_auto_without_null_byte params= locals=__local_test_nested_auto_without_null_byte__0,__local_test_nested_auto_without_null_byte__1,__local_test_nested_auto_without_null_byte__2,__local_test_nested_auto_without_null_byte__3,__local_test_nested_auto_without_null_byte__4,__local_test_nested_auto_without_null_byte__5,__local_test_nested_auto_without_null_byte__6,__local_test_nested_auto_without_null_byte__7,__local_test_nested_auto_without_null_byte__8,__local_test_nested_auto_without_null_byte__9,__local_test_nested_auto_without_null_byte__10,__local_test_nested_auto_without_null_byte__nested,__local_test_nested_auto_without_null_byte__12,__local_test_nested_auto_without_null_byte__13,__local_test_nested_auto_without_null_byte__14,__local_test_nested_auto_without_null_byte__15,__local_test_nested_auto_without_null_byte__16,__local_test_nested_auto_without_null_byte__17,__local_test_nested_auto_without_null_byte__18,__local_test_nested_auto_without_null_byte__19 indirect=false in_cycle=false
+; def test_nested_auto_without_null_byte params= locals=__local_test_nested_auto_without_null_byte__0,__local_test_nested_auto_without_null_byte__1,__local_test_nested_auto_without_null_byte__2,__local_test_nested_auto_without_null_byte__3,__local_test_nested_auto_without_null_byte__4,__local_test_nested_auto_without_null_byte__5,__local_test_nested_auto_without_null_byte__6,__local_test_nested_auto_without_null_byte__7,__local_test_nested_auto_without_null_byte__8,__local_test_nested_auto_without_null_byte__9,__local_test_nested_auto_without_null_byte__nested,__local_test_nested_auto_without_null_byte__11,__local_test_nested_auto_without_null_byte__12,__local_test_nested_auto_without_null_byte__13,__local_test_nested_auto_without_null_byte__14,__local_test_nested_auto_without_null_byte__15,__local_test_nested_auto_without_null_byte__16,__local_test_nested_auto_without_null_byte__17,__local_test_nested_auto_without_null_byte__18 indirect=false in_cycle=false
 ; def test_nested_static_with_null_byte params= locals=__local_test_nested_static_with_null_byte__0 indirect=false in_cycle=false
-; def test_nested_static_without_null_byte params= locals=__local_test_nested_static_without_null_byte__0,__local_test_nested_static_without_null_byte__1,__local_test_nested_static_without_null_byte__2,__local_test_nested_static_without_null_byte__3,__local_test_nested_static_without_null_byte__4,__local_test_nested_static_without_null_byte__5,__local_test_nested_static_without_null_byte__6,__local_test_nested_static_without_null_byte__7 indirect=false in_cycle=false
+; def test_nested_static_without_null_byte params= locals=__local_test_nested_static_without_null_byte__0,__local_test_nested_static_without_null_byte__1,__local_test_nested_static_without_null_byte__2,__local_test_nested_static_without_null_byte__3,__local_test_nested_static_without_null_byte__4,__local_test_nested_static_without_null_byte__5 indirect=false in_cycle=false
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
 ; call main -> test_flat_auto_with_null_byte
 ; call main -> test_flat_auto_without_null_byte
@@ -196,10 +194,6 @@ test_flat_static_without_null_byte:
 test_nested_static_without_null_byte:
    SUBROUTINE
 
-   LDA   #<nested
-   STA   __local_test_nested_static_without_null_byte__7
-   LDA   #>nested
-   STA   __local_test_nested_static_without_null_byte__6
    LDA   #<(nested+3)
    STA   __local_test_nested_static_without_null_byte__5
    LDA   #>(nested+3)
@@ -222,8 +216,8 @@ test_nested_static_without_null_byte:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@1
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_test_nested_static_without_null_byte__6
-   LDA   __local_test_nested_static_without_null_byte__7
+   LDX   #>nested
+   LDA   #<nested
    JSR   strcmp
    STX   __local_test_nested_static_without_null_byte__0
    ORA   __local_test_nested_static_without_null_byte__0
@@ -290,32 +284,27 @@ test_nested_auto_without_null_byte:
    LDA   #$6B
    STA   __local_test_nested_auto_without_null_byte__nested+7
    STY   __local_test_nested_auto_without_null_byte__nested+8
-   LDA   #>__local_test_nested_auto_without_null_byte__nested
-   STA   __local_test_nested_auto_without_null_byte__10
    LDA   #<__local_test_nested_auto_without_null_byte__nested
-   CLC
    STA   __local_test_nested_auto_without_null_byte__8
-   BCC   .carry_inc@0
-   INC   __local_test_nested_auto_without_null_byte__10
-.carry_inc@0:
    LDA   #>__local_test_nested_auto_without_null_byte__nested
+   STA   __local_test_nested_auto_without_null_byte__9
    STA   __local_test_nested_auto_without_null_byte__7
    LDA   #<__local_test_nested_auto_without_null_byte__nested
    CLC
    ADC   #$03
    STA   __local_test_nested_auto_without_null_byte__5
-   BCC   .carry_inc@1
+   BCC   .carry_inc@0
    INC   __local_test_nested_auto_without_null_byte__7
-.carry_inc@1:
+.carry_inc@0:
    LDA   #>__local_test_nested_auto_without_null_byte__nested
    STA   __local_test_nested_auto_without_null_byte__4
    LDA   #<__local_test_nested_auto_without_null_byte__nested
    CLC
    ADC   #$06
    STA   __local_test_nested_auto_without_null_byte__2
-   BCC   .carry_inc@2
+   BCC   .carry_inc@1
    INC   __local_test_nested_auto_without_null_byte__4
-.carry_inc@2:
+.carry_inc@1:
    LDA   #<str@4
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@4
@@ -330,7 +319,7 @@ test_nested_auto_without_null_byte:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@5
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_test_nested_auto_without_null_byte__10
+   LDX   __local_test_nested_auto_without_null_byte__9
    LDA   __local_test_nested_auto_without_null_byte__8
    JSR   strcmp
    STX   __local_test_nested_auto_without_null_byte__0

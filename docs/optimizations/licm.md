@@ -192,3 +192,6 @@ tables](split_tables.md) reads a table whose element's address this
 pass moved out of a loop. [Asm-level LICM](asm_licm.md) hoists
 constant stores out of loops in the 6502 assembly. [Common
 subexpression elimination](cse.md) runs just before this pass.
+[Indirect-indexed access](recognize_indirect_indexed.md) runs after
+the fixed point and makes a pointer plus a constant offset, which it
+moves out of its loop by these rules (`hoist_loop_invariants_of`).

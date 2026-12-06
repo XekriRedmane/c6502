@@ -22,12 +22,13 @@ __local_f3__2	EQU	$88
 __local_main__8	EQU	$88
 __local_f3__3	EQU	$89
 __local_f3__pp	EQU	$8A
+__local_f0__0	EQU	$8B
 __local_f3__4	EQU	$8B
 __local_f0__1	EQU	$8C
 __local_f0__2	EQU	$8D
 
 ; @zp-link-meta-begin
-; def f0 params= locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3 indirect=false in_cycle=false carry=true
+; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4 indirect=false in_cycle=false param_regs=S,S carry=true
 ; def f1 params= locals= indirect=false in_cycle=false
 ; def f2 params= locals= indirect=false in_cycle=false
 ; def f3 params=__zpabi_f3__pp_0,__zpabi_f3__pp_1 locals=__local_f3__0,__local_f3__1,__local_f3__it_1,__local_f3__it_0,__local_f3__l0_3,__local_f3__l0_2,__local_f3__l0_1,__local_f3__l0_0,__local_f3__2,__local_f3__3,__local_f3__pp,__local_f3__4,__local_f3__5,__local_f3__6 indirect=false in_cycle=false param_regs=A,X nz=true
@@ -736,9 +737,11 @@ f0:
    ADC   __local_f0__2
    ORA   __local_f0__1
    BEQ   .cmp_end@14
-   SEC
-   RTS
+   LDA   #$01
 .cmp_end@14:
+   STA   __local_f0__0
+   JSR   inline_str_ret
+   LDA   __local_f0__0
    CMP   #$01
    RTS
 
@@ -746,6 +749,7 @@ main:
    SUBROUTINE
 
    JSR   f0
+   DC.B  $C1, $FF, $00
    LDA   #$00
    ROL
    STA   __local_main__8

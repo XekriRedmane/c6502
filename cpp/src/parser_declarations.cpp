@@ -64,7 +64,7 @@ struct EnumValues {
 // sorted order for the message that lists them.
 const std::vector<std::string_view>& c6502_attribute_names() {
   static const std::vector<std::string_view> kNames = {
-      "address", "keep",    "preserves_x", "preserves_y", "return_bool_in_carry",
+      "address", "inline_string", "keep",    "preserves_x", "preserves_y", "return_bool_in_carry",
       "save_hardware_stack", "section", "unroll",      "zeropage",    "zp_abi"};
   return kNames;
 }

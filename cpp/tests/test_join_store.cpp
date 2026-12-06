@@ -26,9 +26,9 @@ const std::string kLo = R"(Data("m" 0))";
 std::string diamond(const std::string& join, const std::string& x_dst = kT,
                     const std::string& k_dst = kT, const std::string& x_tail = "",
                     const std::string& x_exit = R"(Jump(".end" []) )") {
-  return R"(Mov(Data("c" 0) Reg(A) false) Branch(EQ ".else") Call("g" [] []) )"
+  return R"(Mov(Data("c" 0) Reg(A) false) Branch(EQ ".else") Call("g" [] [] None) )"
          "Mov(Reg(X) " + x_dst + " false) " + x_tail + x_exit +
-         R"(Label(".else") Call("h" [] []) )"
+         R"(Label(".else") Call("h" [] [] None) )"
          "Mov(Imm(0) " + k_dst + " false) " + R"(Label(".end") )" + join +
          "Return(false false false)";
 }
@@ -65,7 +65,7 @@ TEST_CASE("join_store leaves the join alone") {
   }
   SUBCASE("a call after an arm's store") {
     // The call might read M, which would now be written before it.
-    const std::string text = diamond(kJoin, kT, kT, R"(Call("k" [] []) )");
+    const std::string text = diamond(kJoin, kT, kT, R"(Call("k" [] [] None) )");
     CHECK(run(text) == expect(text));
   }
 }

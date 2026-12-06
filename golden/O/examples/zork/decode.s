@@ -472,12 +472,13 @@ get_nonstack_var:
    LDA   GLOBAL_ZVARS_ADDR+1
    ADC   __local_get_nonstack_var__var
    STA   __local_get_nonstack_var__2
-   LDY   #$00
+   LDY   #$01
    LDA   (__local_get_nonstack_var__1),Y
-   STA   __local_get_nonstack_var__0
-   INY
+   STA   __local_get_nonstack_var__var
+   DEY
    LDA   (__local_get_nonstack_var__1),Y
-   LDX   __local_get_nonstack_var__0
+   TAX
+   LDA   __local_get_nonstack_var__var
    RTS
 
 set_nonstack_var:

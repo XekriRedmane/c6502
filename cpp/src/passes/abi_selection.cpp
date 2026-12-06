@@ -6,6 +6,7 @@
 
 #include "errors.h"
 #include "passes/call_edges.h"
+#include "passes/inline_string.h"
 #include "passes/optimization/var_visit.h"
 #include "passes/recursion_saves.h"
 #include "passes/replace_pseudoregisters.h"
@@ -137,7 +138,7 @@ std::vector<std::optional<std::string>> assign_param_registers(
   OrderedMap<char, std::string> taken;
   for (std::size_t i = 0; i < markers.size(); ++i) {
     const std::string& marker = markers[i];
-    if (marker.empty() || marker == "auto") {
+    if (marker.empty() || marker == "auto" || inline_string::is_marker(marker)) {
       continue;
     }
     const std::string pname = param_name(fn_decl, i);
@@ -163,6 +164,13 @@ std::vector<std::optional<std::string>> assign_param_registers(
     const std::string& marker = markers[i];
     if (marker.empty()) {
       per_byte.insert(per_byte.end(), static_cast<std::size_t>(n_bytes), std::nullopt);
+      continue;
+    }
+    // The bytes of an inline-string parameter follow the caller's JSR,
+    // and no caller writes them anywhere.
+    if (inline_string::is_marker(marker)) {
+      per_byte.insert(per_byte.end(), static_cast<std::size_t>(n_bytes),
+                      std::string(inline_string::kInlineStringRegister));
       continue;
     }
     const c99::Type_data_type* param_t = ft != nullptr ? &strip_quals(ft->params[i]) : nullptr;
@@ -215,8 +223,31 @@ std::vector<std::optional<std::string>> assign_param_registers(
   return per_byte;
 }
 
+// Returns whether some marker names an arrival that only zp_abi gives,
+// which makes it an error for the function not to have zp_abi. The
+// marker that `-O` gives the inline-string parameter it chooses doesn't
+// count. A function with that marker that can't have zp_abi takes the
+// parameter on the soft stack like any pointer, and its calls pass the
+// literal's address.
 bool any_marker(const Markers& markers) {
-  return std::any_of(markers.begin(), markers.end(), [](const std::string& m) { return !m.empty(); });
+  return std::any_of(markers.begin(), markers.end(), [](const std::string& m) {
+    return !m.empty() && m != inline_string::kInferredMarker;
+  });
+}
+
+// Returns whether some marker names a register or an address for its
+// parameter, which leaves the others to the zero-page slots. An
+// inline-string marker names neither, so beside one alone the other
+// parameters still take A, X, and Y by position.
+bool any_arrival_marker(const Markers& markers) {
+  return std::any_of(markers.begin(), markers.end(),
+                     [](const std::string& m) { return inline_string::names_arrival(m); });
+}
+
+// Returns whether `r` is a register a parameter byte arrives in, which
+// the inline-string bytes' `S` isn't.
+bool is_arrival_register(const std::optional<std::string>& r) {
+  return r.has_value() && !r->empty() && !inline_string::is_register(r);
 }
 
 // Gives Y to the first one-byte integer parameter of `ft` that has no
@@ -244,9 +275,8 @@ std::vector<std::optional<std::string>> default_param_registers(
     const std::string& name, const c99::Type_function_decl& fn_decl,
     const std::vector<asdl::Int>& per_param_bytes,
     std::vector<std::optional<std::string>> per_byte, bool y_param) {
-  const bool any_reg = std::any_of(per_byte.begin(), per_byte.end(),
-                                   [](const auto& r) { return r.has_value() && !r->empty(); });
-  if (name == "main" || any_reg || any_marker(fn_decl.param_registers)) {
+  const bool any_reg = std::any_of(per_byte.begin(), per_byte.end(), is_arrival_register);
+  if (name == "main" || any_reg || any_arrival_marker(fn_decl.param_registers)) {
     return per_byte;
   }
   const auto* ft = fun_type_of(fn_decl);
@@ -260,6 +290,10 @@ std::vector<std::optional<std::string>> default_param_registers(
     const auto& t = strip_quals(ft->params[i]);
     const bool scalar = isa<c99::Pointer>(t) || is_integer_type(t);
     const auto bytes = static_cast<std::size_t>(per_param_bytes[i]);
+    if (bytes != 0 && inline_string::is_register(per_byte.at(flat))) {
+      flat += bytes;
+      continue;
+    }
     if (!scalar || bytes > free.size()) {
       break;
     }
@@ -288,6 +322,8 @@ std::string describe_markers(const c99::Type_function_decl& fn, const Markers& m
     }
     if (m.empty()) {
       out += "`" + pname + "`";
+    } else if (inline_string::is_marker(m)) {
+      out += "`" + pname + " inline_string`";
     } else if (starts_with_at(m)) {
       out += "`" + pname + " zeropage($" + hex2(marker_address(m)) + ")`";
     } else if (m == "auto") {
@@ -464,9 +500,8 @@ ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_
   std::vector<asdl::Int> sizes = per_param_bytes;
   sizes.insert(sizes.begin(), 2);
   layout.slot_symbols = param_slot_symbols(name, names, sizes);
-  const bool positional = std::none_of(named.begin(), named.end(),
-                                       [](const auto& r) { return r.has_value(); }) &&
-                          !any_marker(fn_decl.param_registers);
+  const bool positional = std::none_of(named.begin(), named.end(), is_arrival_register) &&
+                          !any_arrival_marker(fn_decl.param_registers);
   named.insert(named.begin(), 2, std::nullopt);
   if (positional) {
     named[0] = "A";
@@ -595,6 +630,9 @@ std::string request_words(const c99::Type_function_decl& fn_decl) {
   for (const auto& m : fn_decl.param_registers) {
     if (starts_with_at(m)) {
       return "a `zeropage(addr)` parameter";
+    }
+    if (inline_string::is_marker(m)) {
+      return "an `inline_string` parameter";
     }
   }
   return "a `register` parameter or local";
@@ -805,9 +843,9 @@ OrderedMap<std::string, ZpLayout> fixed_address_layouts(const tac::Program& prog
     if (ann == nullptr || *ann != "zp_abi") {
       if (any_marker(fn_decl.param_registers)) {
         fail("function `" + name +
-             "` has a fixed address and a `register` or `zeropage(addr)` parameter but no "
-             "`[[c6502::zp_abi]]`; without zp_abi its arguments go on the soft stack, so "
-             "declare it `[[c6502::zp_abi, c6502::address(...)]]`");
+             "` has a fixed address and a `register`, `zeropage(addr)`, or `inline_string` "
+             "parameter but no `[[c6502::zp_abi]]`; without zp_abi its arguments go on the "
+             "soft stack, so declare it `[[c6502::zp_abi, c6502::address(...)]]`");
       }
       continue;
     }

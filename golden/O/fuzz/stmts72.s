@@ -861,19 +861,19 @@ main:
    STA   __local_main__1
    LDA   __local_main__8
    ADC   #$00
-   BCC   .carry_inc@4
+   BCC   .carry_inc@2
    INC   __local_main__2
-   BNE   .carry_inc@4
+   BNE   .carry_inc@2
    INC   __local_main__l32_0
-   BNE   .carry_inc@4
+   BNE   .carry_inc@2
    INC   __local_main__l32_3
-   BNE   .carry_inc@4
+   BNE   .carry_inc@2
    INC   __local_main__7
-   BNE   .carry_inc@4
+   BNE   .carry_inc@2
    INC   __local_main__6
-   BNE   .carry_inc@4
+   BNE   .carry_inc@2
    INC   __local_main__5
-.carry_inc@4:
+.carry_inc@2:
    STA   __local_main__3
    LDA   __local_main__5
    AND   #$01
@@ -925,9 +925,9 @@ main:
    LDA   gs6+7
    SBC   #$00
    STA   __local_main__1
-   BCS   .carry_inc@5
+   BCS   .carry_inc@3
    DEC   __local_main__5
-.carry_inc@5:
+.carry_inc@3:
    LDA   __local_main__0
    STA   __local_main__2
    LDA   __local_main__5
@@ -1004,15 +1004,15 @@ main:
    SEC
    SBC   #$01
    STA   __local_main__0
-   BCS   .carry_inc@9
+   BCS   .carry_inc@7
    CPX   #$01
    DEX
-   BCS   .carry_inc@9
+   BCS   .carry_inc@7
    CPY   #$01
    DEY
-   BCS   .carry_inc@9
+   BCS   .carry_inc@7
    DEC   __local_main__l32_3
-.carry_inc@9:
+.carry_inc@7:
    LDA   __local_main__l32_0
    CLC
    ADC   z4

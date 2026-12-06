@@ -17,20 +17,22 @@ struct s5 f3(unsigned char p0, unsigned char py) {
     r.c = (int)(((((l1) <= (p0))) >> ((((l1) - (g0))) & 7)));
     return r;
 }
-[[c6502::return_bool_in_carry]] bool f2(int p0, unsigned char py) {
+[[c6502::return_bool_in_carry]] bool f2(const char *ps [[c6502::inline_string]], int p0, unsigned char py) {
     long l0 = ((g1) < (((p0) & (3))));
     int l1 = p0;
     l0 += py + (((1000) % ((255) | 1)));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return p0;
 }
-[[c6502::return_bool_in_carry]] static bool f1(unsigned long p0, signed char p1, register int p2, int * pp) {
+[[c6502::return_bool_in_carry]] static bool f1(const char *ps [[c6502::inline_string]], unsigned long p0, signed char p1, register int p2, int * pp) {
     long l0 = g1;
     signed char l1 = g0;
     unsigned char l2 = (((-l1)) * (((p1) & (g0))));
     *pp += (int)(((3) + (0)));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return ((((l2) - (p1))) % ((((p1) >= (p2))) | 1));
 }
-[[c6502::return_bool_in_carry]] bool f0(int p0, signed char p1, int * pp, unsigned char py) {
+[[c6502::return_bool_in_carry]] bool f0(int p0, signed char p1, int * pp, unsigned char py, const char *ps [[c6502::inline_string]]) {
     long l0 = p0;
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(p0);
@@ -39,7 +41,7 @@ struct s5 f3(unsigned char p0, unsigned char py) {
 }
 int main(void) {
     int mbox = 5;
-    long r = (long)f0(216, 196, &mbox, 90);
+    long r = (long)f0(216, 196, &mbox, 90, "A");
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

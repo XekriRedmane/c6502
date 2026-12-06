@@ -702,6 +702,82 @@ const ir::Type_const* constant_of(const ir::Type_val& v) {
   return c != nullptr ? &c->const_ : nullptr;
 }
 
+// Returns the width in bytes of `v` when it names an integer or pointer
+// variable in `symbols`, or nothing otherwise.
+std::optional<int> int_or_pointer_bytes(const ir::Type_val& v, const SymbolTable* symbols) {
+  const auto* var = std::get_if<ir::Var>(&v);
+  if (symbols == nullptr || var == nullptr) {
+    return std::nullopt;
+  }
+  const Symbol* sym = symbols->find(var->name);
+  if (sym == nullptr) {
+    return std::nullopt;
+  }
+  const c99::Type_data_type& t = strip_qualifiers(sym->type);
+  if (asdl::isa<c99::Float, c99::Double>(t)) {
+    return std::nullopt;
+  }
+  return scalar_size(t);
+}
+
+// Returns whether `x op c` is `x` for every `x` of `x_bytes` bytes, and
+// with `c_first` whether `c op x` is.
+bool is_identity(BK op, const ir::Type_const& c, int x_bytes, bool c_first) {
+  const auto layout = bit_precise::integer_const_layout(c);
+  if (!layout) {
+    return false;
+  }
+  const asdl::Int value = raw(c);
+  switch (op) {
+    case BK::Add:
+    case BK::BitwiseOr:
+    case BK::BitwiseXor:
+      return value == 0;
+    case BK::Subtract:
+    case BK::LeftShift:
+    case BK::RightShift:
+      return !c_first && value == 0;
+    case BK::Multiply:
+      return operand_value(c) == 1;
+    case BK::Divide:
+      return !c_first && operand_value(c) == 1;
+    case BK::BitwiseAnd: {
+      // A narrower all-ones constant would be widened to `x`'s width
+      // first, and a zero-extended one clears the top bytes.
+      if (layout->bytes != x_bytes) {
+        return false;
+      }
+      const asdl::Int mask = (asdl::Int(1) << bits_of(*layout)) - 1;
+      return (value & mask) == mask;
+    }
+    default:
+      return false;
+  }
+}
+
+// Returns `Copy(x, dst)` when `b` is `x op c` or `c op x` with `c` the
+// constant that leaves `x` unchanged, and `x` an integer or pointer as
+// wide as `dst`. A pointer's addend is already scaled to bytes, so
+// `p + 0` is `p` whatever `p` points to.
+std::optional<ir::Type_instruction> fold_identity(const ir::Binary& b,
+                                                  const SymbolTable* symbols) {
+  const ir::Type_const* c1 = constant_of(b.src1);
+  const ir::Type_const* c2 = constant_of(b.src2);
+  if ((c1 == nullptr) == (c2 == nullptr)) {
+    return std::nullopt;
+  }
+  const bool c_first = c1 != nullptr;
+  const ir::Type_val& x = c_first ? b.src2 : b.src1;
+  const auto x_bytes = int_or_pointer_bytes(x, symbols);
+  if (!x_bytes || int_or_pointer_bytes(b.dst, symbols) != x_bytes) {
+    return std::nullopt;
+  }
+  if (!is_identity(ir::kind(b.op), c_first ? *c1 : *c2, *x_bytes, c_first)) {
+    return std::nullopt;
+  }
+  return ir::Copy{.src = x, .dst = b.dst};
+}
+
 std::optional<std::pair<const ir::Type_val*, const ir::Type_val*>> conversion_operands(
     const ir::Type_instruction& instr) {
   switch (ir::kind(instr)) {
@@ -763,6 +839,9 @@ FoldResult fold(const ir::Type_instruction& instr, const SymbolTable* symbols) {
       const ir::Type_const* c1 = constant_of(b.src1);
       const ir::Type_const* c2 = constant_of(b.src2);
       if (c1 == nullptr || c2 == nullptr) {
+        if (auto copy = fold_identity(b, symbols)) {
+          return replaced(std::move(*copy));
+        }
         break;
       }
       const BK k = ir::kind(b.op);

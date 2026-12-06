@@ -61,17 +61,11 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   #>__local_main__nested_multi_string
-   STA   __local_main__2
-   CLC
-   BCC   .carry_inc@0
-   INC   __local_main__2
-.carry_inc@0:
    LDA   #<str@1
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@1
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_main__2
+   LDX   #>__local_main__nested_multi_string
    LDA   #<__local_main__nested_multi_string
    JSR   strcmp
    STX   __local_main__0
@@ -87,9 +81,9 @@ main:
    CLC
    ADC   #$03
    STA   __local_main__0
-   BCC   .carry_inc@1
+   BCC   .carry_inc@0
    INC   __local_main__2
-.carry_inc@1:
+.carry_inc@0:
    LDA   #<str@2
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@2

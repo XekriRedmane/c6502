@@ -1,10 +1,20 @@
 long g0 = 155;
 int g1 = 22;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 unsigned int f2(long p0, long p1) {
     unsigned int l0 = ((((g0) >= (p1))) / ((((g0) <= (g1))) | 1));
     unsigned long l1 = ((g0) < (((g1) % ((l0) | 1))));
     unsigned long l2 = ((((3) + (p0))) - (((g1) - (p0))));
     unsigned long l3 = ((unsigned long)(((32767) & (p1))));
+    l2 += ssum("\x7F\x05x", (unsigned char)(p0)) ^ sfwd((unsigned char)((-g1)), "A");
     return ((l3) - (g0));
 }
 signed char f1(int * pp, unsigned long p0, unsigned char p1, register int p2) {
@@ -18,6 +28,7 @@ static unsigned int f0(void) {
     unsigned char l1 = l0;
     unsigned char l2 = (-0);
     int l3 = 255;
+    l2 += ssum("ab cd ef gh", (unsigned char)(((l1) < (7)))) ^ sfwd((unsigned char)(l1), "HELLO");
     unsigned int (*fp)(long, long) = f2;
     l0 ^= fp(l0, ((g1) & (l3)));
     g0 += l0;

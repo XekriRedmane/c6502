@@ -311,27 +311,13 @@ f1:
    STA   HARGS+7
    JSR   mul32
    LDA   HARGS+8
-   STA   $80
-   LDA   HARGS+9
-   STA   $83
-   LDA   HARGS+10
-   STA   $82
-   LDA   HARGS+11
-   STA   $81
-   LDA   $83
    STA   $87
-   LDA   $82
+   LDA   HARGS+9
    STA   $86
-   LDA   $81
+   LDA   HARGS+10
    STA   $85
-   LDA   $80
-   SEC
+   LDA   HARGS+11
    STA   $84
-   LDA   $86
-   STA   $86
-   BCS   .carry_inc@0
-   DEC   $85
-.carry_inc@0:
    LDY   #$08
    LDA   (FP),Y
    BMI   .sx_neg@5
@@ -372,16 +358,16 @@ f1:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   $84
-   LDY   #$01
-   STA   (SSP),Y
    LDA   $87
-   INY
+   LDY   #$01
    STA   (SSP),Y
    LDA   $86
    INY
    STA   (SSP),Y
    LDA   $85
+   INY
+   STA   (SSP),Y
+   LDA   $84
    INY
    STA   (SSP),Y
    LDA   $83

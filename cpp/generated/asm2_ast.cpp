@@ -1356,6 +1356,65 @@ Call read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Call>) {
   return read_body_Call(r);
 }
 
+void write(::c6502::asdl::Writer& w, const InlineBytes& v) {
+  w.write_name("InlineBytes");
+  w.open();
+  w.write_string(v.bytes);
+  w.close();
+}
+
+static InlineBytes read_body_InlineBytes(::c6502::asdl::Reader& r) {
+  r.open();
+  std::string f0 = r.read_string();
+  r.close();
+  return InlineBytes{std::move(f0)};
+}
+
+void repr(std::string& out, const InlineBytes& v) {
+  out += "InlineBytes(";
+  out += "bytes=";
+  out += ::c6502::pyrepr::string(v.bytes);
+  out += ")";
+}
+
+void pretty(std::string& out, const InlineBytes& v, int depth) {
+  out += "InlineBytes(";
+  newline(out, depth + 1);
+  out += "bytes=";
+  out += ::c6502::pcpp::py_repr(v.bytes);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+InlineBytes read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<InlineBytes>) {
+  r.expect_name("InlineBytes");
+  return read_body_InlineBytes(r);
+}
+
+void write(::c6502::asdl::Writer& w, const StackPointerToX&) {
+  w.write_name("StackPointerToX");
+}
+
+static StackPointerToX read_body_StackPointerToX(::c6502::asdl::Reader& r) {
+  (void)r;
+  return StackPointerToX{};
+}
+
+void repr(std::string& out, const StackPointerToX&) {
+  out += "StackPointerToX(";
+  out += ")";
+}
+
+void pretty(std::string& out, const StackPointerToX&, int) {
+  out += "StackPointerToX()";
+}
+
+StackPointerToX read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<StackPointerToX>) {
+  r.expect_name("StackPointerToX");
+  return read_body_StackPointerToX(r);
+}
+
 void write(::c6502::asdl::Writer& w, const ClearCarry&) {
   w.write_name("ClearCarry");
 }
@@ -2439,6 +2498,12 @@ void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
     case 30:
       write(w, *std::get_if<30>(&v));
       return;
+    case 31:
+      write(w, *std::get_if<31>(&v));
+      return;
+    case 32:
+      write(w, *std::get_if<32>(&v));
+      return;
   }
 }
 
@@ -2537,6 +2602,12 @@ void repr(std::string& out, const Type_instruction& v) {
     case 30:
       repr(out, *std::get_if<30>(&v));
       return;
+    case 31:
+      repr(out, *std::get_if<31>(&v));
+      return;
+    case 32:
+      repr(out, *std::get_if<32>(&v));
+      return;
   }
 }
 
@@ -2634,6 +2705,12 @@ void pretty(std::string& out, const Type_instruction& v, int depth) {
       return;
     case 30:
       pretty(out, *std::get_if<30>(&v), depth);
+      return;
+    case 31:
+      pretty(out, *std::get_if<31>(&v), depth);
+      return;
+    case 32:
+      pretty(out, *std::get_if<32>(&v), depth);
       return;
   }
 }
@@ -2738,6 +2815,9 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
       }
       break;
     case 11:
+      if (name == "InlineBytes") {
+        return read_body_InlineBytes(r);
+      }
       if (name == "RotateRight") {
         return read_body_RotateRight(r);
       }
@@ -2748,6 +2828,11 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
     case 12:
       if (name == "ClearDecimal") {
         return read_body_ClearDecimal(r);
+      }
+      break;
+    case 15:
+      if (name == "StackPointerToX") {
+        return read_body_StackPointerToX(r);
       }
       break;
     case 17:

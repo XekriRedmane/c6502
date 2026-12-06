@@ -142,9 +142,10 @@ static void print_the_mon(void)
     msg_print("! ");
 }
 
-/* Prints the digit d, skips a column, and prints text. A new line is
- * started first when the cursor is past column 20. */
-static void coin_digit(uint8_t d, const char *text)
+/* Prints the digit d, skips a column, and prints text, which follows
+ * the JSR as in the original. A new line is started first when the
+ * cursor is past column 20. */
+static void coin_digit(uint8_t d, const char *text [[c6502::inline_string]])
 {
     if (MON_CH >= 21)
         putch_nl_col1();

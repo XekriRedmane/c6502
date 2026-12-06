@@ -62,15 +62,17 @@ __local_validate_two_structs__8	EQU	$8C
 __local_validate_full_initialization__9	EQU	$8D
 __local_validate_two_structs__9	EQU	$8D
 __local_validate_full_initialization__ptr	EQU	$8E
-__local_validate_two_structs__ptr1	EQU	$8E
+__local_validate_two_structs__10	EQU	$8E
 __local_validate_full_initialization__10	EQU	$8F
-__local_validate_two_structs__10	EQU	$8F
+__local_validate_two_structs__11	EQU	$8F
+__local_validate_two_structs__ptr1	EQU	$90
+__local_validate_two_structs__12	EQU	$91
 
 ; @zp-link-meta-begin
 ; def validate_converted params=__zpabi_validate_converted__ptr_0,__zpabi_validate_converted__ptr_1 locals=__local_validate_converted__0,__local_validate_converted__1,__local_validate_converted__2,__local_validate_converted__3,__local_validate_converted__4,__local_validate_converted__5,__local_validate_converted__6,__local_validate_converted__7,__local_validate_converted__8,__local_validate_converted__9,__local_validate_converted__ptr,__local_validate_converted__10 indirect=false in_cycle=false param_regs=A,X
 ; def validate_full_initialization params=__zpabi_validate_full_initialization__ptr_0,__zpabi_validate_full_initialization__ptr_1 locals=__local_validate_full_initialization__0,__local_validate_full_initialization__1,__local_validate_full_initialization__2,__local_validate_full_initialization__3,__local_validate_full_initialization__4,__local_validate_full_initialization__5,__local_validate_full_initialization__6,__local_validate_full_initialization__7,__local_validate_full_initialization__8,__local_validate_full_initialization__9,__local_validate_full_initialization__ptr,__local_validate_full_initialization__10 indirect=false in_cycle=false param_regs=A,X
 ; def validate_partial_initialization params=__zpabi_validate_partial_initialization__ptr_0,__zpabi_validate_partial_initialization__ptr_1,__zpabi_validate_partial_initialization__expected_msg_0,__zpabi_validate_partial_initialization__expected_msg_1 locals=__local_validate_partial_initialization__0,__local_validate_partial_initialization__1,__local_validate_partial_initialization__2,__local_validate_partial_initialization__3,__local_validate_partial_initialization__4,__local_validate_partial_initialization__5,__local_validate_partial_initialization__6,__local_validate_partial_initialization__7,__local_validate_partial_initialization__ptr,__local_validate_partial_initialization__8 indirect=false in_cycle=false param_regs=A,X,,
-; def validate_two_structs params=__zpabi_validate_two_structs__ptr1_0,__zpabi_validate_two_structs__ptr1_1,__zpabi_validate_two_structs__ptr2_0,__zpabi_validate_two_structs__ptr2_1 locals=__local_validate_two_structs__0,__local_validate_two_structs__1,__local_validate_two_structs__2,__local_validate_two_structs__3,__local_validate_two_structs__4,__local_validate_two_structs__5,__local_validate_two_structs__6,__local_validate_two_structs__7,__local_validate_two_structs__8,__local_validate_two_structs__9,__local_validate_two_structs__ptr1,__local_validate_two_structs__10 indirect=false in_cycle=false param_regs=A,X,,
+; def validate_two_structs params=__zpabi_validate_two_structs__ptr1_0,__zpabi_validate_two_structs__ptr1_1,__zpabi_validate_two_structs__ptr2_0,__zpabi_validate_two_structs__ptr2_1 locals=__local_validate_two_structs__0,__local_validate_two_structs__1,__local_validate_two_structs__2,__local_validate_two_structs__3,__local_validate_two_structs__4,__local_validate_two_structs__5,__local_validate_two_structs__6,__local_validate_two_structs__7,__local_validate_two_structs__8,__local_validate_two_structs__9,__local_validate_two_structs__10,__local_validate_two_structs__11,__local_validate_two_structs__ptr1,__local_validate_two_structs__12 indirect=false in_cycle=false param_regs=A,X,,
 ; ext calloc params=__zpabi_calloc__nmemb_0,__zpabi_calloc__nmemb_1,__zpabi_calloc__nmemb_2,__zpabi_calloc__nmemb_3,__zpabi_calloc__size_0,__zpabi_calloc__size_1,__zpabi_calloc__size_2,__zpabi_calloc__size_3
 ; ext malloc params=__zpabi_malloc__size_0,__zpabi_malloc__size_1,__zpabi_malloc__size_2,__zpabi_malloc__size_3
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
@@ -469,7 +471,7 @@ validate_two_structs:
    SUBROUTINE
 
    STA   __local_validate_two_structs__ptr1
-   STX   __local_validate_two_structs__10
+   STX   __local_validate_two_structs__12
    LDY   #$00
    LDA   (__zpabi_validate_two_structs__ptr2_0),Y
    STA   __local_validate_two_structs__0
@@ -505,8 +507,15 @@ validate_two_structs:
    BEQ   .lb_skip@27
    JMP   .validate_two_structs@jthread@5
 .lb_skip@27:
-   LDY   #$02
-   LDA   (__zpabi_validate_two_structs__ptr2_0),Y
+   LDA   __zpabi_validate_two_structs__ptr2_0
+   CLC
+   ADC   #$02
+   STA   __local_validate_two_structs__10
+   LDA   __zpabi_validate_two_structs__ptr2_1
+   ADC   #$00
+   STA   __local_validate_two_structs__11
+   LDY   #$00
+   LDA   (__local_validate_two_structs__10),Y
    CMP   #$78
    BEQ   .lb_skip@26
    JMP   .validate_two_structs@jthread@5
@@ -522,7 +531,7 @@ validate_two_structs:
    STA   __local_validate_two_structs__1
    INY
    LDA   (__zpabi_validate_two_structs__ptr2_0),Y
-   CMP   __local_validate_two_structs__10
+   CMP   __local_validate_two_structs__12
    BEQ   .lb_skip@24
    JMP   .validate_two_structs@jthread@5
 .lb_skip@24:
@@ -644,22 +653,15 @@ validate_two_structs:
    LDA   __local_validate_two_structs__ptr1
    CLC
    ADC   #$02
-   STA   __local_validate_two_structs__2
-   BCC   .carry_inc@0
-   INC   __local_validate_two_structs__10
-.carry_inc@0:
-   LDA   __zpabi_validate_two_structs__ptr2_0
-   CLC
-   ADC   #$02
-   STA   __local_validate_two_structs__1
-   LDA   __zpabi_validate_two_structs__ptr2_1
-   ADC   #$00
    STA   __local_validate_two_structs__0
-   LDA   __local_validate_two_structs__10
-   CMP   __local_validate_two_structs__0
+   BCC   .carry_inc@0
+   INC   __local_validate_two_structs__12
+.carry_inc@0:
+   LDA   __local_validate_two_structs__12
+   CMP   __local_validate_two_structs__11
    BNE   .if_end@50
-   LDA   __local_validate_two_structs__2
-   CMP   __local_validate_two_structs__1
+   LDA   __local_validate_two_structs__0
+   CMP   __local_validate_two_structs__10
    BNE   .if_end@50
 .tail@0:
    LDX   #$00

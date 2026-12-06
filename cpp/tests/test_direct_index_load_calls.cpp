@@ -135,7 +135,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Call(\"foo\" [] [])\n"
+      "    Call(\"foo\" [] [] None)\n"
       "    Return(false false false)\n"
       "  ])\n"
       "])\n"
@@ -143,7 +143,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(X) false)\n"
-      "    Call(\"foo\" [] [])\n"
+      "    Call(\"foo\" [] [] None)\n"
       "    Return(false false false)\n"
       "  ])\n"
       "])\n");

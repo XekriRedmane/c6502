@@ -14,16 +14,17 @@ __local_f3__0	EQU	$86
 __local_f3__1	EQU	$87
 __local_f3__2	EQU	$88
 __local_f3__box4	EQU	$89
-__local_f4__0	EQU	$8C
-__local_f4__1	EQU	$8D
+__local_f4__r_1	EQU	$8B
+__local_f4__r_0	EQU	$8C
+__local_f4__0	EQU	$8D
 __local_f4__pp	EQU	$8E
-__local_f4__2	EQU	$8F
+__local_f4__1	EQU	$8F
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
 ; def f1 params= locals= indirect=false in_cycle=false
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__pp_0,__zpabi_f3__pp_1 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__box4,__local_f3__4 indirect=false in_cycle=false param_regs=,,,,A,X,,
-; def f4 params=__zpabi_f4__pp_0,__zpabi_f4__pp_1 locals=__local_f4__r,__local_f4__0,__local_f4__1,__local_f4__pp,__local_f4__2 indirect=false in_cycle=false param_regs=A,X
+; def f4 params=__zpabi_f4__pp_0,__zpabi_f4__pp_1,__zpabi_f4__ps_0,__zpabi_f4__ps_1 locals=__local_f4__r_1,__local_f4__r_0,__local_f4__0,__local_f4__pp,__local_f4__1 indirect=false in_cycle=false param_regs=A,X,S,S
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
 ; call f0 -> f1
@@ -199,7 +200,7 @@ f4:
    SUBROUTINE
 
    STA   __local_f4__pp
-   STX   __local_f4__2
+   STX   __local_f4__1
    LDA   g1
    ORA   #$01
    STA   HARGS+1
@@ -218,24 +219,29 @@ f4:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f4__1
+   STA   __local_f4__0
    LDY   #$01
    LDA   (__local_f4__pp),Y
-   STA   __local_f4__0
+   STA   __local_f4__r_0
    DEY
    LDA   (__local_f4__pp),Y
    CLC
-   ADC   __local_f4__1
+   ADC   __local_f4__0
    BCC   .carry_inc@0
-   INC   __local_f4__0
+   INC   __local_f4__r_0
 .carry_inc@0:
    LDY   #$00
    STA   (__local_f4__pp),Y
-   LDA   __local_f4__0
+   LDA   __local_f4__r_0
    INY
    STA   (__local_f4__pp),Y
    LDA   #$E8
-   LDX   #$03
+   STA   __local_f4__r_0
+   LDA   #$03
+   STA   __local_f4__r_1
+   JSR   inline_str_ret
+   LDX   __local_f4__r_1
+   LDA   __local_f4__r_0
    RTS
 
 f3:
@@ -271,6 +277,7 @@ f3:
    LDX   #>__local_f3__box4
    LDA   #<__local_f3__box4
    JSR   f4
+   DC.B  $7F, $05, $78, $00
    LDA   #$01
    CLC
    ADC   g1
@@ -755,6 +762,7 @@ f0:
    LDX   $81
    LDA   $80
    JSR   f4
+   DC.B  $00
    STA   $80
    STX   $82
    CLC

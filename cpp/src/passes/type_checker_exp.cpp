@@ -135,6 +135,7 @@ Type check_var(TypeChecker& tc, ir::Var& e) {
     fail("can't take the address of " + pyrepr::string(e.name) +
          ", which returns its result in the carry flag");
   }
+  tc.check_inline_string_address(e.name);
   e.data_type = sym->type;
   return sym->type;
 }
@@ -551,7 +552,9 @@ Type check_function_call(TypeChecker& tc, ir::FunctionCall& e) {
   } else {
     fail("variable " + pyrepr::string(e.name) + " called as a function");
   }
-  return tc.check_call_args(e.data_type, pyrepr::string(e.name), fn_type, e.args);
+  Type result = tc.check_call_args(e.data_type, pyrepr::string(e.name), fn_type, e.args);
+  tc.check_inline_string_call(e.name, e.args);
+  return result;
 }
 
 Type check_indirect_call(TypeChecker& tc, ir::IndirectCall& e) {

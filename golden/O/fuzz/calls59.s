@@ -15,18 +15,37 @@ __local_f3__8	EQU	$88
 __local_f3__9	EQU	$89
 __local_f3__10	EQU	$8A
 __local_f3__11	EQU	$8B
+__local_sfwd__1	EQU	$8E
+__local_sfwd__2	EQU	$8F
+__local_sfwd__3	EQU	$90
+__local_sfwd__4	EQU	$91
+__local_sfwd__k	EQU	$92
+__local_ssum__t_1	EQU	$93
+__local_ssum__t_0	EQU	$94
+__local_ssum__0	EQU	$95
+__local_ssum__1	EQU	$96
+__local_ssum__2	EQU	$97
+__local_ssum__s_0	EQU	$98
+__local_ssum__s_1	EQU	$99
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params= locals= indirect=true in_cycle=false
-; def f3 params= locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__5,__local_f3__6,__local_f3__7,__local_f3__8,__local_f3__9,__local_f3__10,__local_f3__11 indirect=false in_cycle=false
+; def f3 params= locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__5,__local_f3__6,__local_f3__7,__local_f3__8,__local_f3__9,__local_f3__10,__local_f3__11,__local_f3__12 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
+; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__0,__local_sfwd__1,__local_sfwd__2,__local_sfwd__3,__local_sfwd__4,__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
+; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s_0,__local_ssum__s_1,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
 ; call f0 -> f1
 ; call f0 -> f2
+; call f3 -> sfwd
+; call f3 -> ssum
 ; call main -> f0
 ; call rec -> rec
+; call sfwd -> ssum
+; item ssum section=.text local=false zero=false
+; item sfwd section=.text local=false zero=false
 ; item rec section=.text local=false zero=false
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
@@ -34,9 +53,84 @@ __local_f3__11	EQU	$8B
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; zp g0 size=5 at=auto def=true init=$05,$00,$00,$00,$00 weight=19
+; zp g0 size=5 at=auto def=true init=$05,$00,$00,$00,$00 weight=23
 ; runtime hargs_size=32 hargs_need=25
 ; @zp-link-meta-end
+
+ssum:
+   SUBROUTINE
+
+   STA   __local_ssum__t_0
+   JSR   inline_str_arg
+   STA   __local_ssum__s_0
+   STX   __local_ssum__s_1
+   LDY   #$00
+   STY   __local_ssum__t_1
+   BEQ   .loop@0_continue
+.ssum@rot@0:
+   LDA   __local_ssum__t_0
+   ASL
+   STA   __local_ssum__0
+   LDA   __local_ssum__t_1
+   ROL
+   STA   __local_ssum__1
+   LDA   __local_ssum__0
+   CLC
+   ADC   __local_ssum__t_0
+   STA   __local_ssum__t_0
+   LDA   __local_ssum__1
+   ADC   __local_ssum__t_1
+   STA   __local_ssum__t_1
+   INC   __local_ssum__s_0
+   BNE   .inc_done@0
+   INC   __local_ssum__s_1
+.inc_done@0:
+   LDA   __local_ssum__t_0
+   CLC
+   ADC   __local_ssum__2
+   STA   __local_ssum__t_0
+   BCC   .loop@0_continue
+   INC   __local_ssum__t_1
+.loop@0_continue:
+   LDY   #$00
+   LDA   (__local_ssum__s_0),Y
+   STA   __local_ssum__2
+   BNE   .ssum@rot@0
+   JSR   inline_str_ret
+   LDX   __local_ssum__t_1
+   LDA   __local_ssum__t_0
+   RTS
+
+sfwd:
+   SUBROUTINE
+
+   STA   __local_sfwd__k
+   CLC
+   ADC   g0
+   STA   __local_sfwd__4
+   LDA   g0+1
+   ADC   #$00
+   STA   __local_sfwd__3
+   LDA   g0+2
+   ADC   #$00
+   STA   __local_sfwd__2
+   LDA   g0+3
+   ADC   #$00
+   STA   __local_sfwd__1
+   LDA   g0+4
+   ADC   #$00
+   LDX   __local_sfwd__4
+   STX   g0
+   LDX   __local_sfwd__3
+   STX   g0+1
+   LDX   __local_sfwd__2
+   STX   g0+2
+   LDX   __local_sfwd__1
+   STX   g0+3
+   AND   #$3F
+   STA   g0+4
+   LDA   __local_sfwd__k
+   JMP   ssum
 
 rec:
    SUBROUTINE
@@ -159,9 +253,9 @@ rec:
    JSR   rec
    STA   $80
    INC   $80
-   BNE   .inc_done@0
+   BNE   .inc_done@1
    INX
-.inc_done@0:
+.inc_done@1:
    LDA   $80
 
    ; epilogue
@@ -246,11 +340,11 @@ f3:
    CMP   g0
    BNE   .or_true@1
    LDA   #$00
-   STA   __local_f3__4
+   STA   __local_f3__7
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
-   STA   __local_f3__4
+   STA   __local_f3__7
 .or_end@2:
    LDY   #$03
    LDA   (FP),Y
@@ -270,7 +364,7 @@ f3:
    LDY   #$01
    LDA   (DPTR),Y
    STA   __local_f3__5
-   LDA   __local_f3__4
+   LDA   __local_f3__7
    BMI   .sx_neg@3
    LDA   #$00
    BEQ   .sx_done@4
@@ -280,9 +374,12 @@ f3:
    STA   __local_f3__3
    STA   __local_f3__2
    STA   __local_f3__1
+   LDA   __local_f3__7
+   STA   __local_f3__4
+   LDA   __local_f3__3
    AND   #$3F
    STA   __local_f3__0
-   LDA   __local_f3__4
+   LDA   __local_f3__7
    CLC
    SBC   g0
    LDA   __local_f3__3
@@ -298,9 +395,9 @@ f3:
    CLC
    ADC   __local_f3__6
    STA   __local_f3__0
-   BCC   .carry_inc@0
+   BCC   .carry_inc@1
    INC   __local_f3__5
-.carry_inc@0:
+.carry_inc@1:
    LDY   #$03
    LDA   (FP),Y
    STA   DPTR
@@ -319,6 +416,25 @@ f3:
    LDA   __local_f3__5
    LDY   #$01
    STA   (DPTR),Y
+   LDA   g0
+   SEC
+   SBC   g0
+   LDA   g0+1
+   SBC   g0+1
+   LDA   g0+2
+   SBC   g0+2
+   LDA   g0+3
+   SBC   g0+3
+   LDA   g0+4
+   SBC   g0+4
+   LDA   #$00
+   ROL
+   JSR   ssum
+   DC.B  $00
+   LDA   __local_f3__7
+   EOR   __local_f3__7
+   JSR   sfwd
+   DC.B  $41, $00
    LDA   g0
    EOR   g0
    STA   __local_f3__9
@@ -463,20 +579,18 @@ f2:
    STA   $C6
    LDA   $C9
    EOR   #$FF
-   STA   $81
+   STA   $80
    LDA   $C8
    EOR   #$FF
    STA   $C5
-   LDY   #$0F
-   LDA   (FP),Y
-   STA   $80
-   LDA   $81
+   LDA   $80
    SEC
-   SBC   $80
+   LDY   #$0F
+   SBC   (FP),Y
    STA   $C4
-   BCS   .carry_inc@1
+   BCS   .carry_inc@2
    DEC   $C5
-.carry_inc@1:
+.carry_inc@2:
    LDY   #$11
    LDA   (FP),Y
    ORA   #$01
@@ -1602,13 +1716,13 @@ main:
    CLC
    ADC   $80
    STA   $84
-   BCC   .carry_inc@2
+   BCC   .carry_inc@3
    INC   $87
-   BNE   .carry_inc@2
+   BNE   .carry_inc@3
    INC   $86
-   BNE   .carry_inc@2
+   BNE   .carry_inc@3
    INC   $85
-.carry_inc@2:
+.carry_inc@3:
    LDA   g0
    STA   $83
    LDA   g0+1

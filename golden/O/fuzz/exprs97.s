@@ -13,11 +13,10 @@ __local_check__fail	EQU	$88
 __local_check__0	EQU	$89
 __local_check__1	EQU	$8A
 __local_check__2	EQU	$8B
-__local_check__3	EQU	$8C
-__local_check__v0	EQU	$8E
+__local_check__v0	EQU	$8D
 
 ; @zp-link-meta-begin
-; def check params=__zpabi_check__v0,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v4_2,__zpabi_check__v4_3,__zpabi_check__v5 locals=__local_check__fail,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__v1,__local_check__v0 indirect=false in_cycle=false param_regs=A,X,Y,,,,,,,
+; def check params=__zpabi_check__v0,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v4_2,__zpabi_check__v4_3,__zpabi_check__v5 locals=__local_check__fail,__local_check__0,__local_check__1,__local_check__2,__local_check__v1,__local_check__v0 indirect=false in_cycle=false param_regs=A,X,Y,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
@@ -36,9 +35,9 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__3
    STA   __local_check__2
    STA   __local_check__1
+   STA   __local_check__fail
    LDA   __zpabi_check__v3_0
    SEC
    SBC   __local_check__v0
@@ -54,11 +53,11 @@ check:
    TXA
    SEC
    SBC   __zpabi_check__v4_0
-   LDA   __local_check__3
-   SBC   __zpabi_check__v4_1
    LDA   __local_check__2
-   SBC   __zpabi_check__v4_2
+   SBC   __zpabi_check__v4_1
    LDA   __local_check__1
+   SBC   __zpabi_check__v4_2
+   LDA   __local_check__fail
    SBC   __zpabi_check__v4_3
    LDA   #$00
    ROL

@@ -187,11 +187,11 @@ TEST_CASE("branch_value_thread tests a byte once") {
 
 TEST_CASE("tail_call makes a call and a return a jump") {
   const auto in = function(R"(
-    Call("g" ["A"] []) Return(true false false) Jump(".r" []) Label(".r")
-    Return(false false false) Call("h" [] []) Ret(0 2 false false [] false))");
+    Call("g" ["A"] [] None) Return(true false false) Jump(".r" []) Label(".r")
+    Return(false false false) Call("h" [] [] None) Ret(0 2 false false [] false))");
   const auto want = function(R"(
     Jump("g" ["A"]) Return(false false false) Label(".r")
-    Return(false false false) Call("h" [] []) Ret(0 2 false false [] false))");
+    Return(false false false) Call("h" [] [] None) Ret(0 2 false false [] false))");
   CHECK(dump(apply_tail_call(in)) == dump(want));
 }
 
@@ -331,7 +331,7 @@ TEST_CASE("short_jumps branches on a flag that every path to the JMP knows") {
       Label(".end") Return(false false false))");
     CHECK(dump(apply_short_jumps(meet)) == dump(meet));
     const auto call = function(R"(
-      Mov(Imm(1) Reg(A) false) Call("g" [] []) Jump(".end" [])
+      Mov(Imm(1) Reg(A) false) Call("g" [] [] None) Jump(".end" [])
       Label(".end") Return(false false false))");
     CHECK(dump(apply_short_jumps(call)) == dump(call));
   }
@@ -373,7 +373,7 @@ TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
   }
   SUBCASE("the N and Z a promised callee leaves aren't taken as known") {
     const auto call = function(R"(
-      Mov(Imm(1) Reg(A) false) Call("g" [] []) Jump(".end" []) Label(".end")
+      Mov(Imm(1) Reg(A) false) Call("g" [] [] None) Jump(".end" []) Label(".end")
       Return(true false false))");
     CHECK(dump(apply_short_jumps(call, NameSet{"f", "g"})) == dump(call));
   }
@@ -399,19 +399,19 @@ TEST_CASE("outline_runs calls a run that two functions repeat") {
   const std::string setup = R"(
     Mov(Data("ops" 2) Reg(A) false) Mov(Reg(A) Data("__zpabi_cs__b_0" 0) false)
     Mov(Data("ops" 3) Reg(A) false) Mov(Reg(A) Data("__zpabi_cs__b_1" 0) false)
-    Call("cs" [] []))";
+    Call("cs" [] [] None))";
   const auto in = top_level(R"(Function("g" true [] [)" + setup +
                           R"( Mov(Reg(A) Data("r" 0) false) Return(false false false)])
     Function("h" true [] [)" + setup +
                           R"( Mov(Reg(A) Data("s" 0) false) Return(false false false)]))");
   const auto want = top_level(R"(
-    Function("g" true [] [Call("g@run0" [] []) Mov(Reg(A) Data("r" 0) false)
+    Function("g" true [] [Call("g@run0" [] [] None) Mov(Reg(A) Data("r" 0) false)
       Return(false false false)])
     Function("g@run0" false [] [
       Mov(Data("ops" 2) Reg(A) false) Mov(Reg(A) Data("__zpabi_cs__b_0" 0) false)
       Mov(Data("ops" 3) Reg(A) false) Mov(Reg(A) Data("__zpabi_cs__b_1" 0) false)
       Jump("cs" [])])
-    Function("h" true [] [Call("g@run0" [] []) Mov(Reg(A) Data("s" 0) false)
+    Function("h" true [] [Call("g@run0" [] [] None) Mov(Reg(A) Data("s" 0) false)
       Return(false false false)]))");
   std::vector<NewFunction> made;
   CHECK(dump(apply_outline_runs(in, nullptr, {}, &made)) == dump(want));
@@ -445,7 +445,7 @@ TEST_CASE("ret_slot_coalescing keeps a copy of F@ret in F@ret") {
     StaticVariable("g@ret" false [ZeroInit(2)])
     Function("g" true [] [Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("g@ret" 0) false)
       Mov(Reg(A) Data("g@ret" 1) false) Return(false false false)])
-    Function("f" true [] [Call("g" [] []) Mov(Data("g@ret" 0) Reg(A) false)
+    Function("f" true [] [Call("g" [] [] None) Mov(Data("g@ret" 0) Reg(A) false)
       Mov(Reg(A) Data("__local_f__p_0" 0) false) Mov(Data("g@ret" 1) Reg(A) false)
       Mov(Reg(A) Data("__local_f__p_1" 0) false) Inc(Data("__local_f__p_0" 0))
       Mov(Data("__local_f__p_0" 0) Reg(A) false) Mov(Data("__local_f__p_1" 0) Reg(X) false)
@@ -454,7 +454,7 @@ TEST_CASE("ret_slot_coalescing keeps a copy of F@ret in F@ret") {
     StaticVariable("g@ret" false [ZeroInit(2)])
     Function("g" true [] [Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("g@ret" 0) false)
       Mov(Reg(A) Data("g@ret" 1) false) Return(false false false)])
-    Function("f" true [] [Call("g" [] []) Mov(Data("g@ret" 0) Reg(A) false)
+    Function("f" true [] [Call("g" [] [] None) Mov(Data("g@ret" 0) Reg(A) false)
       Mov(Reg(A) Data("g@ret" 0) false) Mov(Data("g@ret" 1) Reg(A) false)
       Mov(Reg(A) Data("g@ret" 1) false) Inc(Data("g@ret" 0))
       Mov(Data("g@ret" 0) Reg(A) false) Mov(Data("g@ret" 1) Reg(X) false)

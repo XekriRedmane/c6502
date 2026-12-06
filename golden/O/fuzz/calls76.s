@@ -24,7 +24,7 @@ __local_main__5	EQU	$8A
 __local_main__m_0	EQU	$8C
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p2 locals=__local_f0__r indirect=false in_cycle=false param_regs=,,,,,A
+; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p2,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__r_1,__local_f0__r_0 indirect=false in_cycle=false param_regs=,,,,,A,S,S changes=__zpabi_f0__p0_0,__zpabi_f0__p0_1
 ; def f1 params= locals= indirect=false in_cycle=false
 ; def f2 params= locals= indirect=true in_cycle=false
 ; def f3 params= locals= indirect=true in_cycle=false
@@ -1154,8 +1154,9 @@ f1:
 f0:
    SUBROUTINE
 
-   LDA   __zpabi_f0__p0_0
+   JSR   inline_str_ret
    LDX   __zpabi_f0__p0_1
+   LDA   __zpabi_f0__p0_0
    RTS
 
 main:
@@ -1172,6 +1173,7 @@ main:
    STA   __zpabi_f0__p1_1
    LDA   #$58
    JSR   f0
+   DC.B  $C1, $FF, $00
    STA   __local_main__m_0
    TXA
    BMI   .sx_neg@28

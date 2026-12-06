@@ -41,16 +41,17 @@ long f1(unsigned long p0, unsigned char py) {
     g0 += l3;
     return (((!1000)) || (((l1) > (l3))));
 }
-struct s3 f0(unsigned _BitInt(18) p0, unsigned int p1, register unsigned char p2) {
+struct s3 f0(unsigned _BitInt(18) p0, unsigned int p1, register unsigned char p2, const char *ps [[c6502::inline_string]]) {
     unsigned long l0 = ((((2) % ((g1) | 1))) < (((p1) & (p1))));
     unsigned char l1 = ((g0) ^ (((unsigned long)(l0))));
     unsigned char l2 = ((((p2) == (l1))) || ((~255)));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     struct s3 r;
     r.a = (int)(p0);
     return r;
 }
 int main(void) {
-    struct s3 m = f0(296, 268, 88);
+    struct s3 m = f0(296, 268, 88, "\xC1\xFF");
     long r = ((long)m.a);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));

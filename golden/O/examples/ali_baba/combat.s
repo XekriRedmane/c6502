@@ -1618,8 +1618,9 @@ map_value_to_string:
    JMP   .loop@13_continue
 .map_value_to_string@rot@1:
    LDY   #$00
+   LDA   (__local_map_value_to_string__verb),Y
    SEC
-   ADC   (__local_map_value_to_string__verb),Y
+   ADC   __local_map_value_to_string__verb
    STA   __local_map_value_to_string__verb
    BCC   .loop@13_continue
    INC   __local_map_value_to_string__1

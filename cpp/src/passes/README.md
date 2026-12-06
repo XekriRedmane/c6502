@@ -381,7 +381,11 @@ that module's header, such as `asm_liveness.a_dead_at` for
 - `tail_call.h` — `apply_tail_call`. `JSR f; RTS` becomes `JMP f`,
   and a `JMP` to a label whose first instruction is a bare `RTS`
   becomes that `RTS`, so a switch case ending in a call and `break`
-  becomes `JMP f`.
+  becomes `JMP f`. A call with an inline string, and a call of
+  `inline_str_ret`, stay `JSR`s, since each callee reads the return
+  address the `JSR` pushes. `check_inline_string_jumps`, at the end
+  of `optimized_region`, rejects a call that passes its caller's
+  inline string on and didn't become a `JMP`.
 - `tail_merge.h` — `apply_tail_merge`. Turns `Bcc L; <tail>; L:`
   into `B!cc T` when the same return tail (2 or more instructions
   ending in `Return`, such as `LDX #0; TXA; RTS`) appears later at
@@ -599,6 +603,23 @@ that module's header, such as `asm_liveness.a_dead_at` for
   every flag are dead on both sides, and drops `LDA #0; ROL A; CMP
   #1` (one carry function returning another's result).
 - `identifier_resolution.h` — pass 2 (see below).
+- `inline_string.h` — the queries every stage makes about an
+  `[[c6502::inline_string]]` parameter: its markers in
+  `function_decl.param_registers` ("inline" for the attribute,
+  "inline-chosen" for `-O`'s choice), the register `S` that
+  `select_abi` gives its bytes in a zp_abi layout so that no caller
+  writes them and no slot holds them, and whether an argument is a
+  string literal (`str@N` after the type checker's conversions).
+  `c99_to_tac` passes such a literal as its array, `Var(str@N)`, and
+  `tac_to_asm` puts its bytes on the asm `Call` (`inline_string`), and
+  calls `inline_str_arg` at the function's start when the body reads
+  the string and `inline_str_ret` before each return
+  (docs/calling_conventions.md, "Strings after the JSR").
+- `inline_string_choice.h` — `choose_inline_strings`. Under `-O`, on
+  the type-checked program, marks the parameter of a `static`
+  function whose every call passes a string literal and whose calls
+  save more than the function and the helpers cost
+  (docs/optimizations/inline_string_choice.md).
 - `inc_peephole.h` — multi-byte INC peephole (see below).
 - `inc_low_byte_test.h` — `apply_inc_low_byte_test`. After an INC
   chain `INC M0; BNE done; INC M1; ...; done:`, a test of the low byte
@@ -1054,6 +1075,10 @@ that module's header, such as `asm_liveness.a_dead_at` for
 - `type_checker.h` — pass 6 (see below). The queries of c99 types it
   shares with the other front-end passes are in `type_checking_types.h`,
   and the symbol and type tables it builds in `type_checking.h`.
+  `type_checker_inline.cpp` holds its rules for an
+  `[[c6502::inline_string]]` parameter: the declaration, each call's
+  argument, the function's address, and the calls that pass the
+  string on.
 - `via_a_store_fold.h` — `apply_via_a_store_fold`. Folds
   `Mov(Reg(X), Reg(A)); Mov(Reg(A), Data|ZP)` to `Mov(Reg(X),
   Data|ZP)` (TXA;STA → STX), same shape for Y, when A and the flags

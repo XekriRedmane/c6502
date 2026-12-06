@@ -52,6 +52,10 @@
 //     `PHP`, and `PullStatus` is `PLP`.
 //   * `SetDecimal` is `SED` and `ClearDecimal` is `CLD`, which only the
 //     expansion of a packed BCD `DecimalArith` makes.
+//   * `StackPointerToX` is `TSX`, which only two runtime helpers write.
+//   * `InlineBytes` follows a `JSR` to a function with an
+//     `[[c6502::inline_string]]` parameter, and is the string's bytes as
+//     `dc.b` lines, as a `StringInit` is.
 //   * `Xor(src1, src2, dst)` is `EOR <src>`, with `dst` and one source
 //     `Reg(A)`. The other source gives the addressing mode.
 //   * `And` is `AND` and `Or` is `ORA`, with the operands of `Add`.
@@ -236,6 +240,25 @@ void check_byte(std::string_view label, asdl::Int v) {
 }
 
 std::string hex2(asdl::Int v) { return pyrepr::hex(v, 2); }
+
+// Returns `bytes` as `dc.b` lines of hexadecimal bytes, 16 to a line,
+// where dasm's string form would need care with NULs, unprintable
+// bytes, and quotes.
+std::vector<std::string> dc_b_lines(const std::vector<int>& bytes) {
+  std::vector<std::string> lines;
+  for (std::size_t start = 0; start < bytes.size(); start += 16) {
+    std::string row;
+    for (std::size_t k = start; k < bytes.size() && k < start + 16; ++k) {
+      if (k != start) {
+        row += ", ";
+      }
+      row += '$';
+      row += hex2(bytes[k]);
+    }
+    lines.push_back(instr_line("dc.b", row));
+  }
+  return lines;
+}
 
 const char* reg_letter(const ir::Type_reg& r) {
   switch (ir::kind(r)) {
@@ -1049,6 +1072,15 @@ Lines Emitter::instruction(const ir::Type_instruction& instr) const {
       return {instr_line("SED")};
     case ir::Kind_instruction::ClearDecimal:
       return {instr_line("CLD")};
+    case ir::Kind_instruction::StackPointerToX:
+      return {instr_line("TSX")};
+    case ir::Kind_instruction::InlineBytes: {
+      std::vector<int> bytes;
+      for (const std::uint32_t c : pyrepr::code_points(std::get<ir::InlineBytes>(instr).bytes)) {
+        bytes.push_back(static_cast<int>(c & 0xFF));
+      }
+      return dc_b_lines(bytes);
+    }
     case ir::Kind_instruction::Xor: {
       // EOR is `A = A ^ <imm or mem>`. One source is A and the other
       // gives the addressing mode, in either order.
@@ -1319,9 +1351,7 @@ Lines Emitter::static_variable(const ir::StaticVariable& sv) const {
         break;
       }
       case ir::Kind_static_init::StringInit: {
-        // `bytes` cells: the string's bytes, then zeros. They are written
-        // as hexadecimal bytes, 16 to a line, where dasm's string form
-        // would need care with NULs, unprintable bytes, and quotes.
+        // `bytes` cells: the string's bytes, then zeros.
         const auto& s = std::get<ir::StringInit>(item);
         const std::vector<std::uint32_t> chars = pyrepr::code_points(s.str);
         const asdl::Int n = s.bytes;
@@ -1338,16 +1368,8 @@ Lines Emitter::static_variable(const ir::StaticVariable& sv) const {
         while (static_cast<asdl::Int>(static_cast<long long>(bytes.size())) < n) {
           bytes.push_back(0);
         }
-        for (std::size_t start = 0; start < bytes.size(); start += 16) {
-          std::string row;
-          for (std::size_t k = start; k < bytes.size() && k < start + 16; ++k) {
-            if (k != start) {
-              row += ", ";
-            }
-            row += '$';
-            row += hex2(bytes[k]);
-          }
-          lines.push_back(instr_line("dc.b", row));
+        for (std::string& line : dc_b_lines(bytes)) {
+          lines.push_back(std::move(line));
         }
         break;
       }

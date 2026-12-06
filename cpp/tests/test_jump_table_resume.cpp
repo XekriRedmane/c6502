@@ -30,11 +30,11 @@ std::string switch_of(const std::vector<std::string>& bodies) {
     cases += "Label(\".c" + v + "\") " + bodies[k] + " ";
   }
   return chain + R"(Jump(".def" []) )" + cases +
-         R"(Label(".def") Call("huh" [] []) Label(".brk") Return(false false false))";
+         R"(Label(".def") Call("huh" [] [] None) Label(".brk") Return(false false false))";
 }
 
 std::string call_case(int k) {
-  return "Call(\"f" + std::to_string(k) + "\" [] []) Jump(\".brk\" [])";
+  return "Call(\"f" + std::to_string(k) + "\" [] [] None) Jump(\".brk\" [])";
 }
 
 std::string run(const std::vector<std::string>& bodies) {
@@ -54,7 +54,7 @@ TEST_CASE("jump_tables names the functions of cases that only call one, and retu
     Branch(CS ".def")
     JumpTable(".jtab@0" "Y" 0 ["f0" "f1" "f2" "f3" "f4" "f5" "f6" "f7" "f8"] ".brk")
     Label(".def")
-    Call("huh" [] [])
+    Call("huh" [] [] None)
     Label(".brk")
     Return(false false false)
   )"));
@@ -86,7 +86,7 @@ TEST_CASE("jump_tables pops the pushed address at the start of a case only the t
     Mov(Imm(2) Data("m" 0) false)
     Jump(".brk" [])
     Label(".def")
-    Call("huh" [] [])
+    Call("huh" [] [] None)
     Label(".brk")
     Return(false false false)
   )"));
@@ -101,7 +101,7 @@ TEST_CASE("jump_tables keeps the stubs when the pops would cost more than they s
   const std::string out = run(bodies);
   CHECK(out.find("JumpTable") != std::string::npos);
   CHECK(out.find("Pop") == std::string::npos);
-  CHECK(out.find(R"(Call("f0" [] []))") != std::string::npos);
+  CHECK(out.find(R"(Call("f0" [] [] None))") != std::string::npos);
 }
 
 // A case that only jumps to a function costs its pops and the 3 bytes
@@ -128,12 +128,12 @@ TEST_CASE("jump_tables keeps the stub of a case whose call reads X or Y") {
     INFO(reg);
     std::vector<std::string> bodies;
     for (int k = 0; k < 9; ++k) {
-      bodies.push_back(k == 0 ? std::string("Call(\"f0\" [\"") + reg + "\"] []) Jump(\".brk\" [])"
+      bodies.push_back(k == 0 ? std::string("Call(\"f0\" [\"") + reg + "\"] [] None) Jump(\".brk\" [])"
                               : call_case(k));
     }
     const std::string out = run(bodies);
     CHECK(out.find(R"(["f0" )") == std::string::npos);
-    CHECK(out.find(std::string("Call(\"f0\" [\"") + reg + "\"] [])") != std::string::npos);
+    CHECK(out.find(std::string("Call(\"f0\" [\"") + reg + "\"] [] None)") != std::string::npos);
   }
 }
 
@@ -142,7 +142,7 @@ TEST_CASE("jump_tables keeps the register an argument of a case's call holds at 
   // a copy that copy_through_index would make through a dead X.
   std::vector<std::string> bodies;
   for (int k = 0; k < 9; ++k) {
-    bodies.push_back(k == 0 ? R"(Call("f0" ["X"] []) Jump(".brk" []))" : call_case(k));
+    bodies.push_back(k == 0 ? R"(Call("f0" ["X"] [] None) Jump(".brk" []))" : call_case(k));
   }
   const std::string text =
       R"(Mov(Imm(5) Reg(X) false) Mov(Data("n" 0) Reg(A) false)
@@ -160,11 +160,11 @@ TEST_CASE("jump_tables keeps the register an argument of a case's call holds at 
 TEST_CASE("jump_tables leaves a case that sets its call's argument register first as it is") {
   std::vector<std::string> bodies;
   for (int k = 0; k < 9; ++k) {
-    bodies.push_back(k == 0 ? R"(Mov(Imm(7) Reg(X) false) Call("f0" ["X"] []) Jump(".brk" []))"
+    bodies.push_back(k == 0 ? R"(Mov(Imm(7) Reg(X) false) Call("f0" ["X"] [] None) Jump(".brk" []))"
                             : call_case(k));
   }
   const std::string out = run(bodies);
-  CHECK(out.find("Mov(Imm(7) Reg(X) false)\nCall(\"f0\" [\"X\"] [])") != std::string::npos);
+  CHECK(out.find("Mov(Imm(7) Reg(X) false)\nCall(\"f0\" [\"X\"] [] None)") != std::string::npos);
   CHECK(out.find(R"(["f0" )") == std::string::npos);
 }
 
@@ -173,7 +173,7 @@ TEST_CASE("jump_tables returns to no function that a register is passed to") {
   // dispatch wouldn't see g's read, which f may leave X for.
   std::vector<std::string> bodies;
   for (int k = 0; k < 9; ++k) {
-    bodies.push_back("Call(\"f" + std::to_string(k) + R"(" [] ["X"]) Jump("g" ["X"]))");
+    bodies.push_back("Call(\"f" + std::to_string(k) + R"(" [] ["X"] None) Jump("g" ["X"]))");
   }
   const std::string out = run(bodies);
   CHECK(out.find("JumpTable") != std::string::npos);

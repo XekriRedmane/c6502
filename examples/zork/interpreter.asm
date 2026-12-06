@@ -270,9 +270,9 @@ __main_end	EQU	$0962
 __main_load_end	EQU	$0962
 __text_load	EQU	$0962
 __text_start	EQU	$0962
-__text_size	EQU	$0FD2
-__text_end	EQU	$1934
-__text_load_end	EQU	$1934
+__text_size	EQU	$0FD3
+__text_end	EQU	$1935
+__text_load_end	EQU	$1935
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -593,12 +593,13 @@ get_nonstack_var:
    LDA   GLOBAL_ZVARS_ADDR+1
    ADC   __local_divu16__partial_1
    STA   __local_divu16__quotient
-   LDY   #$00
+   LDY   #$01
    LDA   (__local_divu16__0),Y
-   STA   __local_divu16__partial_0
-   INY
+   STA   __local_divu16__partial_1
+   DEY
    LDA   (__local_divu16__0),Y
-   LDX   __local_divu16__partial_0
+   TAX
+   LDA   __local_divu16__partial_1
    RTS
 get_const_word:
    SUBROUTINE
@@ -721,15 +722,15 @@ do_0op:
    BCS   .default@16
    ASL
    TAY
-   LDA   $0ACE,Y
+   LDA   $0ACF,Y
    PHA
    LDA   .jtab@0,Y
    PHA
    RTS
 .jtab@0:
-   DC.B  $E4, $0A, $E7, $0A, $2A, $11, $ED, $0A
-   DC.B  $FF, $0A, $F6, $31, $97, $32, $FF, $2B
-   DC.B  $F6, $0A, $8A, $09, $05, $2C, $3D, $12
+   DC.B  $E5, $0A, $E8, $0A, $2B, $11, $EE, $0A
+   DC.B  $00, $0B, $F6, $31, $97, $32, $FF, $2B
+   DC.B  $F7, $0A, $8A, $09, $05, $2C, $3E, $12
 .case@4:
    JMP   branch@tail1
 .case@5:
@@ -756,16 +757,16 @@ do_1op:
 .lb_skip@0:
    ASL
    TAY
-   LDA   $0B16,Y
+   LDA   $0B17,Y
    PHA
    LDA   .jtab@1,Y
    PHA
    RTS
 .jtab@1:
-   DC.B  $34, $0B, $81, $14, $46, $15, $52, $15
-   DC.B  $1D, $17, $8B, $0A, $A6, $0A, $42, $0B
-   DC.B  $1B, $2C, $21, $13, $4A, $0B, $4F, $0B
-   DC.B  $54, $0B, $5F, $0B, $67, $0B, $6F, $0B
+   DC.B  $35, $0B, $82, $14, $47, $15, $53, $15
+   DC.B  $1E, $17, $8C, $0A, $A7, $0A, $43, $0B
+   DC.B  $1B, $2C, $22, $13, $4B, $0B, $50, $0B
+   DC.B  $55, $0B, $60, $0B, $68, $0B, $70, $0B
 .case@18:
    TXA
    ORA   OPERANDS
@@ -819,15 +820,15 @@ do_var:
 .lb_skip@2:
    ASL
    TAY
-   LDA   $0B92,Y
+   LDA   $0B93,Y
    PHA
    LDA   .jtab@3,Y
    PHA
    RTS
 .jtab@3:
-   DC.B  $A4, $0B, $42, $0C, $73, $0C, $49, $17
-   DC.B  $B0, $2D, $94, $0C, $99, $0C, $BA, $18
-   DC.B  $A0, $0C, $A7, $0C
+   DC.B  $A5, $0B, $43, $0C, $74, $0C, $4A, $17
+   DC.B  $B0, $2D, $95, $0C, $9A, $0C, $BB, $18
+   DC.B  $A1, $0C, $A8, $0C
 .case@61:
    LDA   OPERANDS
    ORA   OPERANDS+1
@@ -1149,19 +1150,19 @@ do_2op:
 .lb_skip@1:
    ASL
    TAY
-   LDA   $0DE5,Y
+   LDA   $0DE6,Y
    PHA
    LDA   .jtab@2,Y
    PHA
    RTS
 .jtab@2:
-   DC.B  $1B, $2C, $15, $0E, $76, $0E, $8A, $0E
-   DC.B  $99, $0E, $A8, $0E, $60, $15, $BE, $0E
-   DC.B  $DB, $0E, $EB, $0E, $C2, $15, $D1, $15
-   DC.B  $E7, $15, $F8, $0E, $61, $13, $05, $0F
-   DC.B  $20, $0F, $42, $16, $A5, $16, $E7, $16
-   DC.B  $39, $0F, $47, $0F, $E1, $17, $64, $18
-   DC.B  $A2, $18
+   DC.B  $1B, $2C, $16, $0E, $77, $0E, $8B, $0E
+   DC.B  $9A, $0E, $A9, $0E, $61, $15, $BF, $0E
+   DC.B  $DC, $0E, $EC, $0E, $C3, $15, $D2, $15
+   DC.B  $E8, $15, $F9, $0E, $62, $13, $06, $0F
+   DC.B  $21, $0F, $43, $16, $A6, $16, $E8, $16
+   DC.B  $3A, $0F, $48, $0F, $E2, $17, $65, $18
+   DC.B  $A3, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -3000,7 +3001,7 @@ is_dict_separator:
    LDA   (get_dictionary_addr@ret),Y
    TAX
    LDA   __local_dec_var__0
-   BEQ   .tail@1
+   BEQ   .tail@0
 .loop@2_start:
    INY
    CMP   (get_dictionary_addr@ret),Y
@@ -3010,7 +3011,7 @@ is_dict_separator:
 .if_end@8:
    DEX
    BNE   .loop@2_start
-.tail@1:
+.tail@0:
    CLC
    RTS
 is_separator:
@@ -3128,25 +3129,25 @@ match_dictionary_word:
    INC   __local_dump_buffer_to_printer__2
 .carry_inc@4:
 .loop@9_start:
-   LDY   #$00
    LDA   ZCHAR_SCRATCH2+1
+   LDY   #$00
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@0
+   BCC   .tail@1
    BNE   .if_end@41
    INY
    LDA   ZCHAR_SCRATCH2
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@0
+   BCC   .tail@1
    BNE   .if_end@41
    INY
    LDA   ZCHAR_SCRATCH2+3
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@0
+   BCC   .tail@1
    BNE   .if_end@41
    INY
    LDA   ZCHAR_SCRATCH2+2
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@0
+   BCC   .tail@1
    BNE   .if_end@41
    LDA   __local_match_dictionary_word__entry_0
    SBC   Z_HEADER_ADDR
@@ -3175,7 +3176,7 @@ match_dictionary_word:
 .carry_inc@6:
    ORA   __local_dump_buffer_to_printer__2
    BNE   .carry_inc@4
-.tail@0:
+.tail@1:
    LDX   #$00
    TXA
    RTS

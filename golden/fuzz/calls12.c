@@ -15,12 +15,13 @@ static int f5(signed char p0, signed char p1, signed char p2) {
     l0 += rec(3, (int)(((long)(l0))));
     return ((unsigned char)(((l2) ^ (l2))));
 }
-unsigned char f4(unsigned char py) {
+unsigned char f4(unsigned char py, const char *ps [[c6502::inline_string]]) {
     long l0 = ((((g1) & (100))) ^ (g0));
     long l1 = l0;
     long l2 = 7;
     unsigned long l3 = l2;
     l0 += py + (l3);
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return ((((l0) << ((g0) & 7))) && (((l1) >> ((g1) & 7))));
 }
 bool f3(signed char p0, unsigned char py) {
@@ -31,7 +32,7 @@ bool f3(signed char p0, unsigned char py) {
     int (*fp)(signed char, signed char, signed char) = f5;
     for (int it = 0; it < 3; it++) l1 += (fp((!l2), ((g1) % ((g1) | 1)), ((g0) >= (l2)))) + it;
     g1 += l1;
-    for (int it = 0; it < 3; it++) l1 += (f4(g1)) + it;
+    for (int it = 0; it < 3; it++) l1 += (f4(g1, "\x7F\x05x")) + it;
     l1 += rec(3, (int)(((g0) > (g1))));
     return l0;
 }
@@ -41,7 +42,7 @@ long f2(unsigned int p0) {
     long l2 = ((((unsigned long)(g1))) << (((-l1)) & 7));
     if (f3(((l0) <= (7)), ((unsigned long)(100)))) l2 += 3; else l2 ^= 5;
     g0 += l2;
-    l1 ^= f4(((p0) > (g0)));
+    l1 ^= f4(((p0) > (g0)), "A");
     l2 += rec(3, (int)(((l2) <= (l0))));
     return ((((g1) && (g1))) % ((((l2) >> ((100) & 7))) | 1));
 }

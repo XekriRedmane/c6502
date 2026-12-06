@@ -376,8 +376,16 @@ void instruction(const in::Type_instruction& instr, Instrs& outs) {
       outs.push_back(out::Sub{.src = operand(s.src), .dst = operand(s.dst)});
       return;
     }
-    case in::Kind_instruction::Call:
-      outs.push_back(out::Call{.name = std::get<in::Call>(instr).name});
+    case in::Kind_instruction::Call: {
+      const auto& c = std::get<in::Call>(instr);
+      outs.push_back(out::Call{.name = c.name});
+      if (c.inline_string) {
+        outs.push_back(out::InlineBytes{.bytes = *c.inline_string});
+      }
+      return;
+    }
+    case in::Kind_instruction::StackPointerToX:
+      outs.push_back(out::StackPointerToX{});
       return;
     case in::Kind_instruction::ClearCarry:
       outs.push_back(out::ClearCarry{});

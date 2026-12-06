@@ -42,7 +42,7 @@ TEST_CASE("the region reports the slots slot_coalescing makes a function write")
   // `apply_slot_coalescing` renames to the parameter's slot.
   const auto in = top_level(R"(Function("m" true [] [
     Mov(Data("__zpabi_m__a_0" 0) Reg(A) false) Mov(Reg(A) Data("__local_m__a_0" 0) false)
-    Call("q" [] []) Mov(Data("__local_m__a_0" 0) Reg(A) false)
+    Call("q" [] [] None) Mov(Data("__local_m__a_0" 0) Reg(A) false)
     Mov(Reg(A) Data("out" 0) false) Return(false false false)]))");
   RegionArgs args;
   args.slot_symbols = {{"__zpabi_m__a_0", 0x80}, {"__local_m__a_0", 0x81}};

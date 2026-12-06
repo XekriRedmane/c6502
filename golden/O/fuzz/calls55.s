@@ -233,16 +233,16 @@ f2:
 f1:
    SUBROUTINE
 
-   ; prologue: 29 arg bytes, 5 local bytes, 5 callee-saved bytes
+   ; prologue: 29 arg bytes, 4 local bytes, 4 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$07
+   SBC   #$06
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$06
+   LDY   #$05
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -263,15 +263,8 @@ f1:
    LDA   $C3
    INY
    STA   (FP),Y
-   LDA   $C4
-   INY
-   STA   (FP),Y
 
-   LDY   #$18
-   LDA   (FP),Y
-   AND   (FP),Y
-   STA   $80
-   INY
+   LDY   #$17
    LDA   (FP),Y
    AND   (FP),Y
    STA   $83
@@ -283,12 +276,13 @@ f1:
    LDA   (FP),Y
    AND   (FP),Y
    STA   $81
-   LDY   #$24
+   INY
+   LDA   (FP),Y
+   AND   (FP),Y
+   STA   $80
+   LDY   #$23
    LDA   (FP),Y
    CLC
-   ADC   $80
-   STA   $80
-   LDA   #$00
    ADC   $83
    STA   $83
    LDA   #$00
@@ -297,48 +291,31 @@ f1:
    LDA   #$00
    ADC   $81
    STA   $81
-   SEC
-   LDA   $82
-   STA   $82
-   BCS   .carry_inc@0
-   DEC   $81
-.carry_inc@0:
-   LDY   #$20
-   LDA   (FP),Y
-   CLC
+   LDA   #$00
    ADC   $80
    STA   $80
-   INY
+   LDY   #$1F
    LDA   (FP),Y
+   CLC
    ADC   $83
-   STA   $83
+   STA   $C3
    INY
    LDA   (FP),Y
    ADC   $82
-   STA   $82
-   INY
-   LDA   (FP),Y
-   ADC   $81
-   STA   $81
-   LDA   $83
    STA   $C2
-   LDA   $82
+   INY
+   LDA   (FP),Y
+   ADC   $81
    STA   $C1
-   LDA   $81
-   STA   $C4
-   LDA   $80
-   SEC
+   INY
+   LDA   (FP),Y
+   ADC   $80
    STA   $C0
-   LDA   $C1
-   STA   $C1
-   BCS   .carry_inc@1
-   DEC   $C4
-.carry_inc@1:
    LDA   #<f2
    STA   $89
    LDA   #>f2
    STA   $8A
-   LDA   $C4
+   LDA   $C0
    BMI   .sx_neg@1
    LDA   #$00
    BEQ   .sx_done@2
@@ -349,9 +326,9 @@ f1:
    STA   $82
    STA   $81
    STA   $80
-   LDA   $C0
+   LDA   $C3
    SEC
-   LDY   #$10
+   LDY   #$0F
    SBC   (FP),Y
    LDA   $C2
    INY
@@ -359,7 +336,7 @@ f1:
    LDA   $C1
    INY
    SBC   (FP),Y
-   LDA   $C4
+   LDA   $C0
    INY
    SBC   (FP),Y
    LDA   $83
@@ -381,8 +358,8 @@ f1:
    LDA   #$00
    ROL
    STA   $88
-   LDA   $C0
-   LDY   #$18
+   LDA   $C3
+   LDY   #$17
    ORA   (FP),Y
    STA   $87
    LDA   $C2
@@ -393,7 +370,7 @@ f1:
    INY
    ORA   (FP),Y
    STA   $85
-   LDA   $C4
+   LDA   $C0
    INY
    ORA   (FP),Y
    STA   $84
@@ -408,7 +385,7 @@ f1:
    LDA   #$FF
 .sx_done@5:
    STA   $81
-   CMP   $C4
+   CMP   $C0
    BNE   .cmp_true@6
    CMP   $C1
    BNE   .cmp_true@6
@@ -416,7 +393,7 @@ f1:
    CMP   $C2
    BNE   .cmp_true@6
    LDA   $83
-   CMP   $C0
+   CMP   $C3
    BNE   .cmp_true@6
    LDA   #$00
    BEQ   .cmp_end@7
@@ -468,7 +445,7 @@ f1:
    STA   $81
    LDA   HARGS+19
    STA   $80
-   LDA   $C0
+   LDA   $C3
    EOR   $83
    STA   $C3
    LDA   $C2
@@ -477,10 +454,10 @@ f1:
    LDA   $C1
    EOR   $81
    STA   $C1
-   LDA   $C4
+   LDA   $C0
    EOR   $80
    STA   $C0
-   LDY   #$08
+   LDY   #$07
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -571,12 +548,9 @@ f1:
    INY
    LDA   (FP),Y
    STA   $C3
-   INY
-   LDA   (FP),Y
-   STA   $C4
    CLC
    LDA   FP
-   ADC   #$24
+   ADC   #$23
    STA   SSP
    LDA   FP+1
    ADC   #$00

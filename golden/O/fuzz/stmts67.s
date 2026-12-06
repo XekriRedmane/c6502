@@ -10,10 +10,8 @@ gp9	EQU	$34
 g3	EQU	$36
 g2	EQU	$38
 g1	EQU	$40
-__local_main__0	EQU	$80
 __zpabi_f20__p23_0	EQU	$80
 __zpabi_f26__p27_0	EQU	$80
-__local_main__1	EQU	$81
 __zpabi_f20__p23_1	EQU	$81
 __zpabi_f26__p27_1	EQU	$81
 __zpabi_f26__p27_2	EQU	$82
@@ -71,7 +69,7 @@ __local_mix__3	EQU	$B2
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f10 -> mix
 ; call f20 -> f10
@@ -905,15 +903,9 @@ main:
 
    LDY   #$00
    LDA   (gp9),Y
-   STA   __local_main__1
+   STA   __zpabi_f10__p13_0
    INY
    LDA   (gp9),Y
-   STA   __local_main__0
-   LDA   #$00
-   EOR   __local_main__1
-   STA   __zpabi_f10__p13_0
-   LDA   #$00
-   EOR   __local_main__0
    STA   __zpabi_f10__p13_1
    LDA   g2
    STA   __zpabi_f10__p11_0
@@ -926,7 +918,7 @@ main:
    LDA   #$02
    STA   __zpabi_f10__p12_0
    JSR   f26@run4
-   STA   __local_main__0
+   STA   __zpabi_mix__v_0
    BMI   .sx_neg@24
    LDA   #$00
    BEQ   .sx_done@25
@@ -935,10 +927,7 @@ main:
 .sx_done@25:
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   LDA   __local_main__0
-   STA   __zpabi_mix__v_0
-   JSR   mix
+   JSR   fin0@run0
    LDA   #$FF
    STA   __zpabi_f10__p11_0
    STA   __zpabi_f10__p11_1

@@ -8087,8 +8087,8 @@ found null
 end
 job golden/fuzz/calls0.c
 tacsim ["golden/fuzz/calls0.c"]
-result {"value": 22}
-optimized {"value": 22}
+result {"value": 60}
+optimized {"value": 60}
 found null
 end
 job golden/fuzz/calls1.c
@@ -8237,14 +8237,14 @@ found null
 end
 job golden/fuzz/calls25.c
 tacsim ["golden/fuzz/calls25.c"]
-result {"value": 228}
-optimized {"value": 228}
+result {"value": 408}
+optimized {"value": 408}
 found null
 end
 job golden/fuzz/calls26.c
 tacsim ["golden/fuzz/calls26.c"]
-result {"value": 462}
-optimized {"value": 462}
+result {"value": 454}
+optimized {"value": 454}
 found null
 end
 job golden/fuzz/calls27.c
@@ -8261,8 +8261,8 @@ found null
 end
 job golden/fuzz/calls29.c
 tacsim ["golden/fuzz/calls29.c"]
-result {"value": 257}
-optimized {"value": 257}
+result {"value": 513}
+optimized {"value": 513}
 found null
 end
 job golden/fuzz/calls30.c
@@ -8303,14 +8303,14 @@ found null
 end
 job golden/fuzz/calls36.c
 tacsim ["golden/fuzz/calls36.c"]
-result {"value": 73}
-optimized {"value": 73}
+result {"value": 108}
+optimized {"value": 108}
 found null
 end
 job golden/fuzz/calls37.c
 tacsim ["golden/fuzz/calls37.c"]
-result {"value": 41}
-optimized {"value": 41}
+result {"value": 34}
+optimized {"value": 34}
 found null
 end
 job golden/fuzz/calls38.c
@@ -8327,8 +8327,8 @@ found null
 end
 job golden/fuzz/calls40.c
 tacsim ["golden/fuzz/calls40.c"]
-result {"value": 96}
-optimized {"value": 96}
+result {"value": 873}
+optimized {"value": 873}
 found null
 end
 job golden/fuzz/calls41.c
@@ -8351,14 +8351,14 @@ found null
 end
 job golden/fuzz/calls44.c
 tacsim ["golden/fuzz/calls44.c"]
-result {"value": 166}
-optimized {"value": 166}
+result {"value": 371}
+optimized {"value": 371}
 found null
 end
 job golden/fuzz/calls45.c
 tacsim ["golden/fuzz/calls45.c"]
-result {"value": 463}
-optimized {"value": 463}
+result {"value": 1103}
+optimized {"value": 1103}
 found null
 end
 job golden/fuzz/calls46.c
@@ -8369,14 +8369,14 @@ found null
 end
 job golden/fuzz/calls47.c
 tacsim ["golden/fuzz/calls47.c"]
-result {"value": 29}
-optimized {"value": 29}
+result {"value": 443}
+optimized {"value": 443}
 found null
 end
 job golden/fuzz/calls48.c
 tacsim ["golden/fuzz/calls48.c"]
-result {"value": 6087}
-optimized {"value": 6087}
+result {"value": -21637}
+optimized {"value": -21637}
 found null
 end
 job golden/fuzz/calls49.c
@@ -8423,8 +8423,8 @@ found null
 end
 job golden/fuzz/calls56.c
 tacsim ["golden/fuzz/calls56.c"]
-result {"value": 59}
-optimized {"value": 59}
+result {"value": 123}
+optimized {"value": 123}
 found null
 end
 job golden/fuzz/calls57.c
@@ -8489,14 +8489,14 @@ found null
 end
 job golden/fuzz/calls67.c
 tacsim ["golden/fuzz/calls67.c"]
-result {"value": 196}
-optimized {"value": 196}
+result {"value": 764}
+optimized {"value": 764}
 found null
 end
 job golden/fuzz/calls68.c
 tacsim ["golden/fuzz/calls68.c"]
-result {"value": 156}
-optimized {"value": 156}
+result {"value": 732}
+optimized {"value": 732}
 found null
 end
 job golden/fuzz/calls69.c
@@ -8519,8 +8519,8 @@ found null
 end
 job golden/fuzz/calls72.c
 tacsim ["golden/fuzz/calls72.c"]
-result {"value": 165}
-optimized {"value": 165}
+result {"value": 164}
+optimized {"value": 164}
 found null
 end
 job golden/fuzz/calls73.c
@@ -8591,8 +8591,8 @@ found null
 end
 job golden/fuzz/calls84.c
 tacsim ["golden/fuzz/calls84.c"]
-result {"value": 187}
-optimized {"value": 187}
+result {"value": 197}
+optimized {"value": 197}
 found null
 end
 job golden/fuzz/calls85.c
@@ -8615,8 +8615,8 @@ found null
 end
 job golden/fuzz/calls88.c
 tacsim ["golden/fuzz/calls88.c"]
-result {"value": 169}
-optimized {"value": 169}
+result {"value": 301}
+optimized {"value": 301}
 found null
 end
 job golden/fuzz/calls89.c
@@ -8627,14 +8627,14 @@ found null
 end
 job golden/fuzz/calls90.c
 tacsim ["golden/fuzz/calls90.c"]
-result {"value": 156}
-optimized {"value": 156}
+result {"value": 809}
+optimized {"value": 809}
 found null
 end
 job golden/fuzz/calls91.c
 tacsim ["golden/fuzz/calls91.c"]
-result {"value": 1}
-optimized {"value": 1}
+result {"value": 30}
+optimized {"value": 30}
 found null
 end
 job golden/fuzz/calls92.c

@@ -135,7 +135,19 @@ module ASM {
         -- `preserves_y` on a routine with a fixed address. Empty means
         -- the call clobbers X and Y; `asm_liveness.call_preserves`
         -- reads it.
-        | Call(identifier name, string* reg_args, string* preserves)
+        --
+        -- `inline_string` is set on a call to a function with a
+        -- `[[c6502::inline_string]]` parameter: the bytes of the
+        -- string literal argument, its terminating NUL included, which
+        -- the emitter writes right after the `JSR`, so the instruction
+        -- is 3 bytes plus the string's. The callee returns to the byte
+        -- after the NUL, so control comes back after the bytes. None on
+        -- every other call, and on a call that passes the caller's own
+        -- inline string on, which `tail_call` has to make a `JMP`
+        -- (docs/calling_conventions.md, "Strings after the JSR"). A
+        -- call with the bytes can't become a `JMP`, since the callee
+        -- finds the string through the return address the `JSR` pushes.
+        | Call(identifier name, string* reg_args, string* preserves, string? inline_string)
         | ClearCarry
         | SetCarry
         | Inc(operand dst)
@@ -205,6 +217,12 @@ module ASM {
         -- and the simulator's assembler.
         | SetDecimal
         | ClearDecimal
+        -- TSX. Only the runtime helpers `inline_str_arg` and
+        -- `inline_str_ret` write it, to reach the return address of
+        -- the function that called them on the hardware stack, and
+        -- `ir_check.check_asm` rejects it anywhere else, as it does
+        -- SetDecimal.
+        | StackPointerToX
         | Compare(operand left, operand right)
         -- BitTest(src) — emits `BIT src` (NMOS 6502: zp and abs
         -- addressing only). Sets N to bit 7 of src, V to bit 6 of

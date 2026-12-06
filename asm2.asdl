@@ -48,6 +48,14 @@ module ASM2 {
         | Add(operand src, operand dst)
         | Sub(operand src, operand dst)
         | Call(identifier name)
+        -- The bytes of a string literal that follow a `JSR` to a
+        -- function with a `[[c6502::inline_string]]` parameter
+        -- (asm.asdl's `Call.inline_string`). `asm_to_asm2` puts one
+        -- right after the Call, and the emitter writes them as
+        -- `DC.B` lines.
+        | InlineBytes(string bytes)
+        -- TSX, which only two runtime helpers write (asm.asdl).
+        | StackPointerToX
         | ClearCarry
         | SetCarry
         | Inc(operand dst)

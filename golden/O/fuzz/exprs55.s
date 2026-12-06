@@ -99,16 +99,13 @@ check:
    SBC   #$00
    LDA   #$00
    SBC   __local_check__r
-   LDA   #$00
-   ROL
-   CLC
-   ORA   #$00
-   BEQ   .if_end@6
+   BCC   .if_end@6
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
 .if_end@6:
    LDA   #$07
+   CLC
    SBC   v5
    LDA   #$00
    SBC   v5+1

@@ -35,7 +35,6 @@ __local_main__mbox	EQU	$95
 __local_f0__0	EQU	$99
 __local_f0__1	EQU	$9A
 __local_f0__3	EQU	$9C
-__local_f0__pp	EQU	$9F
 __local_f0__6	EQU	$A0
 __local_f0__7	EQU	$A1
 __local_f0__8	EQU	$A2
@@ -189,8 +188,6 @@ f1:
 f0:
    SUBROUTINE
 
-   STA   __local_f0__pp
-   STX   __local_f0__6
    LDA   __zpabi_f0__p0_0
    ORA   #$01
    STA   HARGS+4
@@ -238,20 +235,6 @@ f0:
    LDA   g2+1
    AND   #$7F
    STA   __local_f0__7
-   LDY   #$01
-   LDA   (__local_f0__pp),Y
-   STA   __local_f0__1
-   DEY
-   LDA   (__local_f0__pp),Y
-   CLC
-   BCC   .carry_inc@1
-   INC   __local_f0__1
-.carry_inc@1:
-   LDY   #$00
-   STA   (__local_f0__pp),Y
-   LDA   __local_f0__1
-   INY
-   STA   (__local_f0__pp),Y
    LDA   __zpabi_f0__py
    CLC
    ADC   g0
@@ -259,7 +242,7 @@ f0:
    ADC   __zpabi_f1__p3_0
    STA   __local_f0__6
    STA   __local_f0__box1
-   DEY
+   LDY   #$00
    STY   __local_f0__box1+1
    EOR   #$FF
    STA   __zpabi_f1__p3_0

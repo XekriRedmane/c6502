@@ -230,14 +230,14 @@ uint8_t idle_poll(void)
     return key;
 }
 
-void popup_text(const char *text)
+void popup_text(const char *text [[c6502::inline_string]])
 {
     popup_frame();
     win_shrink();
     msg_print(text);
 }
 
-void popup_text_nf(const char *text)
+void popup_text_nf(const char *text [[c6502::inline_string]])
 {
     win_save();
     view_clear();

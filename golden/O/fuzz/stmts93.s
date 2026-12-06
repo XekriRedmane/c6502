@@ -10,8 +10,7 @@ __zpabi_mix__v_1	EQU	$83
 __zpabi_mix__v_2	EQU	$84
 __zpabi_mix__v_3	EQU	$85
 __local_f7__p8	EQU	$86
-__local_main__w15	EQU	$86
-__local_main__0	EQU	$87
+__local_main__w15	EQU	$87
 __local_main__1	EQU	$88
 __local_mix__0	EQU	$89
 __local_mix__1	EQU	$8A
@@ -23,7 +22,7 @@ __local_mix__3	EQU	$8C
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
-; def main params= locals=__local_main__w15,__local_main__0,__local_main__1 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__w15,__local_main__1 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f7 -> mix
 ; call fin0 -> mix
@@ -209,31 +208,31 @@ main:
    SUBROUTINE
 
    LDA   ga4+2
-   STA   __local_main__0
+   STA   __local_main__w15
    SEC
    SBC   #$01
    STA   ga4+2
    BCS   .carry_inc@0
    DEC   ga4+3
 .carry_inc@0:
-   LDA   __local_main__0
+   LDA   __local_main__w15
    STA   z3
-   LDA   #$00
-   STA   __local_main__w15
-.loop@0_start:
+   LDY   #$00
+   STY   __local_main__w15
+.vthread@1:
    INC   __local_main__w15
    LDA   __local_main__w15
    CMP   #$03
-   BCC   .loop@0_start
+   BCC   .vthread@1
    LDA   ga4+6
    STA   __local_main__1
    LDA   ga4+7
-   STA   __local_main__0
+   STA   __local_main__w15
    LDA   gs5+1
    SBC   __local_main__1
-   LDA   #$00
-   SBC   __local_main__0
-   LDA   #$00
+   TYA
+   SBC   __local_main__w15
+   TYA
    ROL
    LDX   gp6
    STX   DPTR

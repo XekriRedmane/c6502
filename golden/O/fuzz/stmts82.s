@@ -208,14 +208,12 @@ f8:
    STA   HARGS+4
    JSR   asl32
    LDA   HARGS+5
-   SEC
    STA   __zpabi_mix__v_0
    LDA   HARGS+6
    STA   __zpabi_mix__v_1
    LDA   HARGS+7
    STA   __zpabi_mix__v_2
    LDA   HARGS+8
-   SBC   #$00
    JSR   f8@run4
    ASL
    LDA   #$00

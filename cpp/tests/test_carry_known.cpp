@@ -49,14 +49,14 @@ TEST_CASE("carry_known keeps the setter") {
   SUBCASE("after a call") {
     // The first SEC is dead, since the call overwrites C. The second is
     // needed, since C is unknown after the call.
-    const std::string rest = R"(Call("g" [] []) SetCarry )" + kSbcS + kRet;
+    const std::string rest = R"(Call("g" [] [] None) SetCarry )" + kSbcS + kRet;
     CHECK(run("SetCarry " + rest) == expect(rest));
   }
   SUBCASE("a dead setter before the one the add reads") {
     // One CLC stays before the ADC. Done in one step, the first went as
     // dead and the second as redundant after it.
-    CHECK(run(R"(Call("g" [] []) ClearCarry )" + kLdaS + "ClearCarry " + kAdcS + kRet) ==
-          expect(R"(Call("g" [] []) ClearCarry )" + kLdaS + kAdcS + kRet));
+    CHECK(run(R"(Call("g" [] [] None) ClearCarry )" + kLdaS + "ClearCarry " + kAdcS + kRet) ==
+          expect(R"(Call("g" [] [] None) ClearCarry )" + kLdaS + kAdcS + kRet));
   }
 }
 

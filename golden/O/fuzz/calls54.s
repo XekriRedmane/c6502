@@ -398,12 +398,9 @@ f2:
    LDA   (__zpabi_f2__pp_0),Y
    CLC
    ADC   __local_f2__3
-   BCC   .carry_inc@2
+   BCC   .carry_inc@1
    INC   __local_f2__0
-   CLC
-   BCC   .carry_inc@2
-   INC   __local_f2__0
-.carry_inc@2:
+.carry_inc@1:
    LDY   #$00
    STA   (__zpabi_f2__pp_0),Y
    LDA   __local_f2__0
@@ -511,9 +508,9 @@ f0:
    LDA   __local_f0__2
    CLC
    ADC   __local_f0__0
-   BCC   .carry_inc@3
+   BCC   .carry_inc@2
    INC   __local_f0__1
-.carry_inc@3:
+.carry_inc@2:
    LDY   #$00
    STA   (__zpabi_f0__pp_0),Y
    LDA   __local_f0__1

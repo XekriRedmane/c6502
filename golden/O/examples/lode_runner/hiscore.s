@@ -465,10 +465,10 @@ record_hi_score_data_to_disk:
 .loop@4_start:
    CPX   __local_record_hi_score_data_to_disk__5
    BNE   .record_hi_score_data_to_disk@rot@1
-   CLC
    LDX   __local_record_hi_score_data_to_disk__5
    LDA   #$A0
    STA   HI_SCORES,X
+   CLC
    STA   HI_SCORES+1,X
    STA   HI_SCORES+2,X
    LDA   LEVELNUM
@@ -482,10 +482,9 @@ record_hi_score_data_to_disk:
    INC   __local_record_hi_score_data_to_disk__2
 .carry_inc@0:
    LDA   SCORE+3
-   LDY   #$00
-   STA   (__local_record_hi_score_data_to_disk__1),Y
+   STA   HI_SCORES+4,X
    LDA   SCORE+2
-   INY
+   LDY   #$01
    STA   (__local_record_hi_score_data_to_disk__1),Y
    LDA   SCORE+1
    INY

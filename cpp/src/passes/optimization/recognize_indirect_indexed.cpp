@@ -5,6 +5,7 @@
 
 #include "bit_precise.h"
 #include "passes/optimization/extend_add_chain.h"
+#include "passes/optimization/licm.h"
 #include "passes/optimization/narrow_widened_arith.h"
 #include "passes/optimization/split_tables.h"
 
@@ -461,8 +462,50 @@ std::optional<DefUseRewrite> finish(const Access& m, const PassContext& ctx,
   return r;
 }
 
+bool is_pointer_var(const ir::Var& v, const SymbolTable* symbols) {
+  const Symbol* sym = symbols != nullptr ? symbols->find(v.name) : nullptr;
+  if (sym == nullptr) {
+    return false;
+  }
+  const auto* c = std::get_if<c99::Const>(&sym->type);
+  return asdl::isa<c99::Pointer>(c != nullptr ? *c->referenced_type : sym->type);
+}
+
+// Returns the access through `p` with Y = 0 when the address is `%t =
+// Copy(p)`, used once, of a pointer `p` that nothing writes between the
+// Copy and the access.
+// Constant folding makes such a Copy from `p + 0`, and copy propagation
+// leaves it when SSA didn't rename `p`, as for a pointer whose address
+// is taken.
+std::optional<DefUseRewrite> through_copy(const Access& m, const DefUseEnv& env,
+                                          const PassContext& ctx, const UseCounts& uses) {
+  if (ctx.symbols == nullptr || ctx.ssa_dsts == nullptr) {
+    return std::nullopt;
+  }
+  const ir::Var& addr = *m.addr;
+  if (!ctx.is_ssa(addr.name) || use_count(uses, addr.name) != 1) {
+    return std::nullopt;
+  }
+  const auto it = env.def_idx.find(addr.name);
+  if (it == env.def_idx.end()) {
+    return std::nullopt;
+  }
+  const auto& d = env.instructions[it->second];
+  const auto* copy = d ? std::get_if<ir::Copy>(&*d) : nullptr;
+  const auto* p = copy != nullptr ? std::get_if<ir::Var>(&copy->src) : nullptr;
+  if (p == nullptr || !is_pointer_var(*p, ctx.symbols) ||
+      !var_unchanged(*p, it->second, m.at, env, ctx)) {
+    return std::nullopt;
+  }
+  const ir::Type_val index = ir::Constant{.const_ = ir::ConstUChar{.value = 0}};
+  return finish(m, ctx, *p, index, {addr.name}, {}, env);
+}
+
+// Returns the rewrite of access `m`, and adds the `<addr>.base` pointer
+// that the rewrite computes, if there is one, to `bases`.
 std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& env,
-                                            const PassContext& ctx, const UseCounts& uses) {
+                                            const PassContext& ctx, const UseCounts& uses,
+                                            NameSet& bases) {
   const ir::Var& addr = *m.addr;
   const auto chain = recognize_extend_add_chain(addr, env, ctx, uses);
   if (chain) {
@@ -472,11 +515,16 @@ std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& en
     return finish(m, ctx, shared->base, shared->idx_var, {}, {}, env);
   }
   if (auto moved = offset_from_extend_chain(m, env, ctx, uses)) {
-    return finish(m, ctx, moved->ptr, moved->index, {}, std::move(moved->pre), env);
+    const std::string base = std::get<ir::Var>(moved->ptr).name;
+    auto r = finish(m, ctx, moved->ptr, moved->index, {}, std::move(moved->pre), env);
+    if (r) {
+      bases.insert(base);
+    }
+    return r;
   }
   const auto const_chain = const_offset_chain(addr, env, ctx, uses);
   if (!const_chain) {
-    return std::nullopt;
+    return through_copy(m, env, ctx, uses);
   }
   const auto& [ptr, index] = *const_chain;
   std::vector<std::string> drop;
@@ -495,7 +543,8 @@ std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& en
 ir::Function recognize_indirect_indexed(ir::Function fn, const PassContext& ctx) {
   const UseCounts uses = count_uses(fn.instructions);
   std::size_t next = 0;
-  return framework::run_def_use(
+  NameSet bases;
+  ir::Function out = framework::run_def_use(
       std::move(fn), ctx, [&](const ir::Type_instruction& instr, const DefUseEnv& env) {
         Access m;
         m.at = next++;
@@ -514,8 +563,15 @@ ir::Function recognize_indirect_indexed(ir::Function fn, const PassContext& ctx)
         } else {
           return std::optional<DefUseRewrite>();
         }
-        return rewrite_access(m, env, ctx, uses);
+        return rewrite_access(m, env, ctx, uses, bases);
       });
+  // `offset_from_extend_chain` puts each `<addr>.base = p + k` just
+  // before its access, which is often inside a loop that doesn't change
+  // `p`. LICM has already run, so the pass moves those adds itself.
+  if (bases.empty()) {
+    return out;
+  }
+  return hoist_loop_invariants_of(std::move(out), ctx, bases);
 }
 
 }  // namespace c6502::passes

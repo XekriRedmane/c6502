@@ -21,7 +21,6 @@ __local_check__4	EQU	$90
 __local_check__v1	EQU	$91
 __local_check__5	EQU	$92
 __local_check__6	EQU	$93
-__local_check__7	EQU	$94
 __local_check__11	EQU	$98
 __local_check__12	EQU	$99
 __local_check__v0_1	EQU	$9A
@@ -195,10 +194,6 @@ check:
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
-   LDX   __local_check__v0_0
-   STX   __local_check__7
-   LDX   __local_check__v0_1
-   STX   __local_check__6
    STA   __local_check__v1
    LDA   __zpabi_check__v4
    BMI   .sx_neg@13
@@ -234,10 +229,10 @@ check:
    BNE   .thread@0
    CMP   __local_check__1
    BNE   .thread@0
-   LDA   __local_check__6
+   LDA   __local_check__v0_1
    CMP   __local_check__2
    BNE   .thread@0
-   LDA   __local_check__7
+   LDA   __local_check__v0_0
    CMP   __local_check__3
    BEQ   .cmp_true@15
 .thread@0:

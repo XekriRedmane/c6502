@@ -37,9 +37,10 @@ unsigned int f3(void) {
     l0 += box5;
     return ((((g1) & (g2))) / ((g1) | 1));
 }
-[[c6502::return_bool_in_carry]] bool f2(long p0, unsigned long p1) {
+[[c6502::return_bool_in_carry]] bool f2(const char *ps [[c6502::inline_string]], long p0, unsigned long p1) {
     unsigned long l0 = ((((p0) <= (g0))) > (7));
     long l1 = ((unsigned int)(l0));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     int box4 = (int)(l0);
     l0 ^= f4(&box4, 2, ((255) && (l0)), p1, ((int)(g0)));
     l0 += box4;
@@ -53,7 +54,7 @@ unsigned int f3(void) {
     register unsigned char ry = (unsigned char)(l0);
     return g1;
 }
-unsigned long f0(signed char p0, unsigned long p1) {
+unsigned long f0(signed char p0, unsigned long p1, const char *ps [[c6502::inline_string]]) {
     long l0 = ((((g2) + (1))) | (((p1) << ((p1) & 7))));
     unsigned long l1 = ((((p0) % ((g0) | 1))) <= (l0));
     signed char l2 = g1;
@@ -62,7 +63,7 @@ unsigned long f0(signed char p0, unsigned long p1) {
     return ((((l2) != (g1))) % ((g2) | 1));
 }
 int main(void) {
-    long r = (long)f0(34, 145);
+    long r = (long)f0(34, 145, "A");
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));
 }

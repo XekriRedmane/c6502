@@ -159,6 +159,22 @@ declared `register`, since the draw from `rng` that decides
 `register` for it would shift every later draw from `rng`, and the
 seed's other choices would then depend on whether it has `py`.
 
+About 30% of the functions that -O gives zp_abi, and that aren't
+called through a pointer, take a parameter
+`const char *ps [[c6502::inline_string]]`, first or last, whose
+string literal argument each call writes after its `JSR`
+([attributes.md](../docs/attributes.md#inline_string)). Most of them
+add the string's bytes into a local, and the others never read it,
+so that the function calls only `inline_str_ret`. In about 30% of the
+seeds, two more functions take one: `ssum` returns a sum over its
+string and a byte parameter, and `sfwd` passes its own string on to
+`ssum` as its last action, which -O makes a `JMP`. Any function may
+call both. The literals include the empty string, a tab byte of
+Ultima I's text, and bytes with bit 7 set. Those choices come from a
+stream of their own, `irng`, and the argument drawn for `ps` takes no
+draw from `rng`, so the rest of a seed's program is the same as
+without them.
+
 In half the seeds that have `rec`, it keeps a 1-byte and a 4-byte
 local live across its recursive call, marked
 `[[c6502::save_hardware_stack]]`, so it gets a private pool and saves

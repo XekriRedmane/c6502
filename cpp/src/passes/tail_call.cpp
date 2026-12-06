@@ -1,10 +1,14 @@
 #include "passes/tail_call.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <utility>
 #include <vector>
 
+#include "errors.h"
 #include "passes/asm_liveness.h"
+#include "passes/inline_string.h"
+#include "rtlib/helpers.h"
 
 namespace c6502::passes {
 
@@ -49,7 +53,12 @@ void rewrite_function(ir::Function& fn) {
   std::size_t i = 0;
   while (i < instrs.size()) {
     if (i + 1 < instrs.size() && isa<ir::Return>(instrs[i + 1])) {
-      if (auto* call = as<ir::Call>(instrs[i])) {
+      // A call followed by an inline string stays a `JSR`, since the
+      // callee finds the string through the return address it pushes.
+      // So does a call of `inline_str_ret`, which finds its caller's
+      // return address just above its own.
+      if (auto* call = as<ir::Call>(instrs[i]);
+          call != nullptr && !call->inline_string && !rtlib::reads_return_address(call->name)) {
         out.push_back(ir::Jump{.target = std::move(call->name),
                                .reg_args = std::move(call->reg_args)});
         i += 2;
@@ -71,6 +80,35 @@ asm_ast::Program apply_tail_call(asm_ast::Program prog) {
     }
   }
   return prog;
+}
+
+void check_inline_string_jumps(const asm_ast::Program& prog, const AbiLayouts& abi) {
+  NameSet takes_string;
+  for (const auto& [name, layout] : abi) {
+    if (layout && std::any_of(layout->param_registers.begin(), layout->param_registers.end(),
+                              [](const auto& r) { return inline_string::is_register(r); })) {
+      takes_string.insert(name);
+    }
+  }
+  for (const auto& tl : prog.top_level) {
+    const auto* fn = as<ir::Function>(tl);
+    if (fn == nullptr) {
+      continue;
+    }
+    for (const auto& ins : fn->instructions) {
+      const auto* call = as<ir::Call>(ins);
+      if (call != nullptr && !call->inline_string && takes_string.contains(call->name)) {
+        throw CompileError(
+            "AbiSelectionError",
+            "function `" + fn->name + "` passes its `inline_string` parameter on to `" +
+                call->name + "`, and the call couldn't become a `JMP` to `" + call->name +
+                "`. The string follows the original JSR, so `" + call->name +
+                "` has to start with that JSR's return address on top of the hardware stack, "
+                "which needs a jump from a function with no soft-stack frame to tear down, and "
+                "with nothing between the call and the return");
+      }
+    }
+  }
 }
 
 }  // namespace c6502::passes

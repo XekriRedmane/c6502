@@ -494,8 +494,6 @@ f19:
    EOR   #$FF
    STA   gs8+2
 .if_end@3:
-   LDA   __local_f19__p21
-   STA   __local_f19__l24
    LDA   z4
    BMI   .sx_neg@17
    LDA   #$00
@@ -509,7 +507,7 @@ f19:
    LDA   z4
    STA   __zpabi_f11__p13_0
    LDX   #$00
-   LDA   __local_f19__l24
+   LDA   __local_f19__p21
    JSR   f11
    STA   __local_f19__l24
    BMI   .sx_neg@19

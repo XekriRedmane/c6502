@@ -389,20 +389,11 @@ f13:
 f21:
    SUBROUTINE
 
-   LDY   #$00
+   LDY   #$01
    LDA   (gp6),Y
-   STA   __local_f21__1
-   INY
-   LDA   (gp6),Y
-   STA   __local_f21__0
-   LDA   #$00
-   EOR   __local_f21__1
-   STA   __local_f21__1
-   LDA   #$00
-   EOR   __local_f21__0
-   ORA   __local_f21__1
-   BEQ   .if_end@3
    DEY
+   ORA   (gp6),Y
+   BEQ   .if_end@3
    LDA   (gp7),Y
    STA   __local_f21__1
    CLC

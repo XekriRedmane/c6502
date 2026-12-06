@@ -45,9 +45,9 @@ TEST_CASE("direct_index_load fuses LDA M; TAX when A is dead") {
                     Return(false false false))"));
   }
   SUBCASE("a call after the pair writes A") {
-    CHECK(run(R"(Mov(ZP(128 0) Reg(A) false) Mov(Reg(A) Reg(X) false) Call("foo" [] [])
+    CHECK(run(R"(Mov(ZP(128 0) Reg(A) false) Mov(Reg(A) Reg(X) false) Call("foo" [] [] None)
                  Return(false false false))") ==
-          expect(R"(Mov(ZP(128 0) Reg(X) false) Call("foo" [] []) Return(false false false))"));
+          expect(R"(Mov(ZP(128 0) Reg(X) false) Call("foo" [] [] None) Return(false false false))"));
   }
   SUBCASE("an element indexed by Y into X") {
     // `LDX abs,Y` exists.

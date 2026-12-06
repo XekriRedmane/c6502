@@ -838,7 +838,7 @@ f0:
    STA   $C3
    LDY   #$00
    STY   $C2
-.loop@1_start:
+.loop@2_start:
    LDA   $C3
    SEC
    SBC   #$03
@@ -848,7 +848,7 @@ f0:
    EOR   #$80
 .jcmp_novf@27:
    BMI   .lb_skip@1
-   JMP   .loop@1_break
+   JMP   .loop@2_break
 .lb_skip@1:
    LDA   $D6
    SEC
@@ -916,11 +916,11 @@ f0:
    STA   $C4
    INC   $C3
    BEQ   .lb_skip@0
-   JMP   .loop@1_start
+   JMP   .loop@2_start
 .lb_skip@0:
    INC   $C2
-   JMP   .loop@1_start
-.loop@1_break:
+   JMP   .loop@2_start
+.loop@2_break:
    LDY   #$1A
    LDA   (FP),Y
    ORA   $D0

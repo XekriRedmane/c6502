@@ -946,6 +946,13 @@ bool Simulator::is_aggregate_var(const ir::Type_val& v) const {
   return info.aggregate;
 }
 
+bool Simulator::is_array_var(const ir::Type_val& v) const {
+  const auto* var = asdl::as<ir::Var>(v);
+  if (var == nullptr) return false;
+  const SymInfo& info = sym_info(var->name);
+  return info.sym != nullptr && asdl::isa<c99::Array>(strip_qualifiers(info.sym->type));
+}
+
 bool Simulator::is_local_aggregate(const std::string& name) const {
   const SymInfo& info = sym_info(name);
   if (info.sym == nullptr || info.is_static) return false;
@@ -1040,11 +1047,13 @@ int Simulator::dst_width(const ir::Type_val& v) const {
 
 std::vector<Int> Simulator::call_args(Frame& frame, const std::vector<ir::Type_val>& args) {
   // A struct or union argument passes its address, and the callee
-  // copies the bytes from there into its own region.
+  // copies the bytes from there into its own region. An argument that
+  // names an array is the string literal of an inline-string parameter
+  // (passes/inline_string.h), which passes its address too.
   std::vector<Int> out;
   out.reserve(args.size());
   for (const auto& a : args) {
-    if (is_aggregate_var(a)) {
+    if (is_aggregate_var(a) || is_array_var(a)) {
       out.push_back(Int(address_of(frame, a)));
     } else {
       out.push_back(Int(read(frame, a).value));

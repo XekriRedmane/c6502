@@ -160,6 +160,17 @@ into `(line + x) + 0x2000` so that it shares `line + x` with
 with Y = `k`, since several such offsets share `q` where each would
 need a pointer of its own.
 
+The same rewrite takes a sum read by one access, as in `p[300 + i]`
+in a loop over a byte `i`. Loop-invariant code motion has run by the
+time the pass makes `t`, so the pass moves each `t` it makes as
+[LICM](licm.md) would (`hoist_loop_invariants_of`), which puts `t`
+in the loop's preheader when `p` doesn't change in the loop and the
+loop makes no call. The loop then reads `(t),Y` with no 16-bit add
+on each pass. Lode Runner's
+`draw_sprite_at_pixel_coords` and `erase_sprite_at_pixel_coords` in
+examples/lode_runner/sprites.c add 0x20 to the row pointer's high
+byte once per row that way, rather than once per byte.
+
 Lode Runner's wipe draws a block of the closing or opening circle
 with
 
@@ -176,6 +187,20 @@ the branch loads Y with `c->byte` and reads and writes `(line),Y`,
 and the opening branch adds 0x20 to a copy of `line`'s high byte.
 Together with the same shapes in `sprites.c` and `level.c`, the pass
 makes the program 79 bytes shorter.
+
+## A copy of a pointer
+
+A `Load` or `Store` through `%t = Copy(p)`, where `%t` has no other
+reader and `p` is a pointer variable, becomes `(p),Y` with Y = 0, and
+the `Copy` goes (`through_copy`). Copy propagation leaves such a
+`Copy` when SSA didn't rename `p`, as for a parameter whose address
+is taken. [Constant folding](constant_folding.md) makes one from `p +
+0`, the address of `p[0]`, which the second shape in "When it
+applies" took, with Y = 0, before the fold. `p` must not be volatile, and nothing may write `p` between
+the `Copy` and the access, which must be in the same block with no
+call or store between them. With `use(&p); return p[0];`, the load is
+`LDY #$00; LDA (p),Y`, where without the rewrite it copied `p` into a
+second zero-page pair first.
 
 ## What it leaves alone
 

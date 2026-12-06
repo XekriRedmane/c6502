@@ -91,14 +91,14 @@ TEST_CASE("dead_a_arith follows the liveness of A and the flags") {
   }
   SUBCASE("a call that takes A") {
     // The load that sets up an argument in A has to stay.
-    check_kept(R"(Mov(Imm(16) Reg(A) false) Call("snd_delay_down" ["A" "X"] [])
+    check_kept(R"(Mov(Imm(16) Reg(A) false) Call("snd_delay_down" ["A" "X"] [] None)
                   Return(false false false))");
   }
   SUBCASE("a call that doesn't take A") {
     // A callee may return in A, so an LDA before the call is dead.
-    CHECK(run(R"(Mov(Imm(16) Reg(A) false) Call("some_void_fn" [] [])
+    CHECK(run(R"(Mov(Imm(16) Reg(A) false) Call("some_void_fn" [] [] None)
                  Return(false false false))") ==
-          expect(R"(Call("some_void_fn" [] []) Return(false false false))"));
+          expect(R"(Call("some_void_fn" [] [] None) Return(false false false))"));
   }
   SUBCASE("a tail call that takes A") {
     check_kept(R"(Mov(Imm(16) Reg(A) false) Jump("snd_delay_down" ["A" "X"]))");

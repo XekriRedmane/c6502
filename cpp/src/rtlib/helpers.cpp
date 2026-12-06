@@ -494,6 +494,98 @@ ir::Function bin16_to_bcd() {
   return helper("bin16_to_bcd", std::move(body));
 }
 
+// The byte at $0100+k of the hardware stack, indexed by X after a TSX.
+ir::Type_operand stack_byte(int k) {
+  return ir::IndexedData{.name = "", .offset = 0x100 + k, .index = ir::X{}};
+}
+ir::Type_operand dptr(int k) { return ir::Data{.name = "DPTR", .offset = k}; }
+
+// Returns the address of the string after the JSR that called the
+// function that calls this helper, in A (low) and X (high). That
+// function's return address R, the address of the JSR's last byte, sits
+// at $0103,X and $0104,X after the TSX, above this helper's own, and the
+// string starts at R + 1. The PHA comes after the TSX, so X still
+// indexes R. Y is left alone, so a parameter that arrives in Y survives.
+// It takes 16 bytes, and 37 cycles with the JSR.
+//
+//     TSX
+//     CLC
+//     LDA $0103,X
+//     ADC #1
+//     PHA
+//     LDA $0104,X
+//     ADC #0
+//     TAX
+//     PLA
+//     RTS
+ir::Function inline_str_arg() {
+  return helper(kInlineStrArg, {ir::StackPointerToX{}, ir::ClearCarry{},
+                                mov(stack_byte(3), reg_a()), ir::Add{.src = imm(1), .dst = reg_a()},
+                                ir::Push{.src = reg_a()}, mov(stack_byte(4), reg_a()),
+                                ir::Add{.src = imm(0), .dst = reg_a()}, mov(reg_a(), reg_x()),
+                                ir::Pop{.dst = reg_a()}, ret()});
+}
+
+// Makes the function that calls this helper return past the string
+// after its JSR. The return address R at $0103,X and $0104,X after the
+// TSX is copied into DPTR, Y walks from 1 (the string's first byte) to
+// the NUL, stepping DPTR's high byte each time Y wraps to 0, and R is
+// replaced by the NUL's address, DPTR + Y, so the function's RTS goes
+// to the byte after the NUL. It clobbers A, X, Y, the flags, and DPTR,
+// which compiled code keeps nothing in across a call. It takes 39
+// bytes, and 60 cycles with the JSR plus 12 for each byte before the
+// NUL (a few more where `(DPTR),Y` crosses a page).
+//
+//     TSX
+//     LDA $0103,X
+//     STA DPTR
+//     LDA $0104,X
+//     STA DPTR+1
+//     LDY #1
+//   loop:
+//     LDA (DPTR),Y
+//     BEQ found
+//     INY
+//     BNE loop
+//     INC DPTR+1
+//     BNE loop
+//   found:
+//     TYA
+//     CLC
+//     ADC DPTR
+//     STA $0103,X
+//     LDA DPTR+1
+//     ADC #0
+//     STA $0104,X
+//     RTS
+ir::Function inline_str_ret() {
+  const std::string loop = ".inline_str_ret_loop";
+  const std::string found = ".inline_str_ret_found";
+  return helper(kInlineStrRet,
+                {ir::StackPointerToX{},
+                 mov(stack_byte(3), reg_a()),
+                 mov(reg_a(), dptr(0)),
+                 mov(stack_byte(4), reg_a()),
+                 mov(reg_a(), dptr(1)),
+                 mov(imm(1), ir::Reg{.reg = ir::Y{}}),
+                 label(loop),
+                 mov(ir::IndirectY{}, reg_a()),
+                 branch(ir::EQ{}, found),
+                 ir::Inc{.dst = ir::Reg{.reg = ir::Y{}}},
+                 branch(ir::NE{}, loop),
+                 ir::Inc{.dst = dptr(1)},
+                 branch(ir::NE{}, loop),
+                 label(found),
+                 mov(ir::Reg{.reg = ir::Y{}}, reg_a()),
+                 ir::ClearCarry{},
+                 ir::Add{.src = dptr(0), .dst = reg_a()},
+                 mov(reg_a(), stack_byte(3)),
+                 mov(dptr(1), reg_a()),
+                 ir::Add{.src = imm(0), .dst = reg_a()},
+                 mov(reg_a(), stack_byte(4)),
+                 ret()});
+}
+
 std::vector<ir::Function> build_helpers() {
   return {
       mul8(),
@@ -515,6 +607,8 @@ std::vector<ir::Function> build_helpers() {
       asr_wide("asr32", 4),
       lsr_wide("lsr32", 4),
       bin16_to_bcd(),
+      inline_str_arg(),
+      inline_str_ret(),
   };
 }
 
@@ -567,6 +661,10 @@ std::string helper_dump() {
   ir::Program prog;
   for (const ir::Function& fn : all_helper_functions()) prog.top_level.emplace_back(fn);
   return asdl::dump(prog);
+}
+
+bool reads_return_address(const std::string& name) {
+  return name == kInlineStrArg || name == kInlineStrRet;
 }
 
 const std::vector<std::string>& decimal_mode_helpers() {

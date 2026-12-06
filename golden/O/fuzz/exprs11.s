@@ -106,13 +106,13 @@ check:
 .lnot_true@4:
    LDA   #$01
 .lnot_end@5:
-   STA   __local_check__2
+   STA   __local_check__1
    LDA   #$00
    BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
    STA   __local_check__r
-   ORA   __local_check__2
+   ORA   __local_check__1
    ORA   __local_check__r
    BEQ   .if_end@1
    LDA   __local_check__fail_0

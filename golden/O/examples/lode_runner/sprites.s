@@ -68,36 +68,39 @@ __local_draw_sprite_at_pixel_coords__sprite	EQU	$AF
 __local_erase_sprite_at_pixel_coords__sprite	EQU	$AF
 __local_draw_sprite__1	EQU	$B0
 __local_draw_sprite_at_pixel_coords__1	EQU	$B0
-__local_erase_sprite_at_pixel_coords__1	EQU	$B0
 __local_draw_sprite__2	EQU	$B1
 __local_draw_sprite__i	EQU	$B2
 __local_draw_sprite_at_pixel_coords__b	EQU	$B2
+__local_erase_sprite_at_pixel_coords__b	EQU	$B2
 __local_draw_sprite__row	EQU	$B3
 __local_draw_sprite_at_pixel_coords__3	EQU	$B3
-__local_erase_sprite_at_pixel_coords__b	EQU	$B3
+__local_erase_sprite_at_pixel_coords__3	EQU	$B3
 __local_draw_sprite__3	EQU	$B4
 __local_draw_sprite_at_pixel_coords__4	EQU	$B4
 __local_erase_sprite_at_pixel_coords__4	EQU	$B4
 __local_draw_sprite__4	EQU	$B5
-__local_draw_sprite_at_pixel_coords__row	EQU	$B5
+__local_draw_sprite_at_pixel_coords__5	EQU	$B5
 __local_erase_sprite_at_pixel_coords__5	EQU	$B5
 __local_draw_sprite__5	EQU	$B6
-__local_draw_sprite_at_pixel_coords__i	EQU	$B6
-__local_erase_sprite_at_pixel_coords__row	EQU	$B6
+__local_draw_sprite_at_pixel_coords__6	EQU	$B6
+__local_erase_sprite_at_pixel_coords__6	EQU	$B6
 __local_draw_sprite__6	EQU	$B7
-__local_draw_sprite_at_pixel_coords__screens_differ	EQU	$B7
-__local_erase_sprite_at_pixel_coords__i	EQU	$B7
+__local_draw_sprite_at_pixel_coords__row	EQU	$B7
+__local_erase_sprite_at_pixel_coords__row	EQU	$B7
 __local_draw_sprite__page	EQU	$B8
-__local_draw_sprite_at_pixel_coords__5	EQU	$B8
-__local_erase_sprite_at_pixel_coords__6	EQU	$B8
-__local_draw_sprite_at_pixel_coords__6	EQU	$B9
+__local_draw_sprite_at_pixel_coords__i	EQU	$B8
+__local_erase_sprite_at_pixel_coords__i	EQU	$B8
+__local_draw_sprite_at_pixel_coords__screens_differ	EQU	$B9
 __local_erase_sprite_at_pixel_coords__7	EQU	$B9
-__local_compute_shifted_sprite__shift	EQU	$BA
-__local_compute_shifted_sprite__i	EQU	$BF
-__local_compute_shifted_sprite__data	EQU	$C0
-__local_compute_shifted_sprite__3	EQU	$C1
-__local_compute_shifted_sprite__4	EQU	$C2
-__local_compute_shifted_sprite__5	EQU	$C3
+__local_draw_sprite_at_pixel_coords__7	EQU	$BA
+__local_erase_sprite_at_pixel_coords__8	EQU	$BA
+__local_draw_sprite_at_pixel_coords__8	EQU	$BB
+__local_compute_shifted_sprite__shift	EQU	$BC
+__local_compute_shifted_sprite__i	EQU	$C1
+__local_compute_shifted_sprite__data	EQU	$C2
+__local_compute_shifted_sprite__3	EQU	$C3
+__local_compute_shifted_sprite__4	EQU	$C4
+__local_compute_shifted_sprite__5	EQU	$C5
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -159,10 +162,10 @@ DISK_IO	EQU	$C088
 ; @zp-link-meta-begin
 ; def compute_shifted_sprite params=__zpabi_compute_shifted_sprite__sprite,__zpabi_compute_shifted_sprite__shift locals=__local_compute_shifted_sprite__shift,__local_compute_shifted_sprite__sprite,__local_compute_shifted_sprite__0,__local_compute_shifted_sprite__1,__local_compute_shifted_sprite__2,__local_compute_shifted_sprite__i,__local_compute_shifted_sprite__data,__local_compute_shifted_sprite__3,__local_compute_shifted_sprite__4,__local_compute_shifted_sprite__5 indirect=false in_cycle=false param_regs=A,X
 ; def draw_sprite params=__zpabi_draw_sprite__sprite,__zpabi_draw_sprite__page locals=__local_draw_sprite__sprite,__local_draw_sprite__0,__local_draw_sprite__1,__local_draw_sprite__2,__local_draw_sprite__i,__local_draw_sprite__row,__local_draw_sprite__3,__local_draw_sprite__4,__local_draw_sprite__5,__local_draw_sprite__6,__local_draw_sprite__page indirect=false in_cycle=false param_regs=A,X
-; def draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row locals=__local_draw_sprite_at_pixel_coords__0,__local_draw_sprite_at_pixel_coords__sprite,__local_draw_sprite_at_pixel_coords__1,__local_draw_sprite_at_pixel_coords__2,__local_draw_sprite_at_pixel_coords__b,__local_draw_sprite_at_pixel_coords__3,__local_draw_sprite_at_pixel_coords__4,__local_draw_sprite_at_pixel_coords__row,__local_draw_sprite_at_pixel_coords__i,__local_draw_sprite_at_pixel_coords__screens_differ,__local_draw_sprite_at_pixel_coords__5,__local_draw_sprite_at_pixel_coords__6 indirect=false in_cycle=false param_regs=A,X,Y nz=true
+; def draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row locals=__local_draw_sprite_at_pixel_coords__0,__local_draw_sprite_at_pixel_coords__sprite,__local_draw_sprite_at_pixel_coords__1,__local_draw_sprite_at_pixel_coords__2,__local_draw_sprite_at_pixel_coords__b,__local_draw_sprite_at_pixel_coords__3,__local_draw_sprite_at_pixel_coords__4,__local_draw_sprite_at_pixel_coords__5,__local_draw_sprite_at_pixel_coords__6,__local_draw_sprite_at_pixel_coords__row,__local_draw_sprite_at_pixel_coords__i,__local_draw_sprite_at_pixel_coords__screens_differ,__local_draw_sprite_at_pixel_coords__7,__local_draw_sprite_at_pixel_coords__8 indirect=false in_cycle=false param_regs=A,X,Y nz=true
 ; def draw_sprite_page1 params=__zpabi_draw_sprite_page1__sprite locals=__local_draw_sprite_page1__sprite indirect=false in_cycle=false param_regs=A
 ; def draw_sprite_page2 params=__zpabi_draw_sprite_page2__sprite locals=__local_draw_sprite_page2__sprite indirect=false in_cycle=false param_regs=A
-; def erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row locals=__local_erase_sprite_at_pixel_coords__0,__local_erase_sprite_at_pixel_coords__sprite,__local_erase_sprite_at_pixel_coords__1,__local_erase_sprite_at_pixel_coords__2,__local_erase_sprite_at_pixel_coords__3,__local_erase_sprite_at_pixel_coords__b,__local_erase_sprite_at_pixel_coords__4,__local_erase_sprite_at_pixel_coords__5,__local_erase_sprite_at_pixel_coords__row,__local_erase_sprite_at_pixel_coords__i,__local_erase_sprite_at_pixel_coords__6,__local_erase_sprite_at_pixel_coords__7 indirect=false in_cycle=false param_regs=A,X,Y
+; def erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row locals=__local_erase_sprite_at_pixel_coords__0,__local_erase_sprite_at_pixel_coords__sprite,__local_erase_sprite_at_pixel_coords__1,__local_erase_sprite_at_pixel_coords__2,__local_erase_sprite_at_pixel_coords__b,__local_erase_sprite_at_pixel_coords__3,__local_erase_sprite_at_pixel_coords__4,__local_erase_sprite_at_pixel_coords__5,__local_erase_sprite_at_pixel_coords__6,__local_erase_sprite_at_pixel_coords__row,__local_erase_sprite_at_pixel_coords__i,__local_erase_sprite_at_pixel_coords__7,__local_erase_sprite_at_pixel_coords__8 indirect=false in_cycle=false param_regs=A,X,Y
 ; def half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj locals=__local_half_screen_col_for__col,__local_half_screen_col_for__0 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj locals=__local_screen_row_for__row,__local_screen_row_for__0 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def shifted_pixels params=__zpabi_shifted_pixels__table_0,__zpabi_shifted_pixels__table_1,__zpabi_shifted_pixels__b locals=__local_shifted_pixels__b,__local_shifted_pixels__table_0,__local_shifted_pixels__0,__local_shifted_pixels__table_1 indirect=false in_cycle=false param_regs=A,X,Y
@@ -333,16 +336,10 @@ compute_shifted_sprite:
    LDA   shifted_pixels@ret
    CLC
    ADC   #<SPRITE_DATA
-   STA   __local_compute_shifted_sprite__shift
+   STA   __local_compute_shifted_sprite__data
    LDA   #$00
    ADC   #>SPRITE_DATA
    STA   __local_compute_shifted_sprite__3
-   LDA   __local_compute_shifted_sprite__shift
-   CLC
-   STA   __local_compute_shifted_sprite__data
-   BCC   .carry_inc@1
-   INC   __local_compute_shifted_sprite__3
-.carry_inc@1:
    LDA   #$00
    STA   __local_compute_shifted_sprite__i
 .loop@0_start:
@@ -373,8 +370,8 @@ compute_shifted_sprite:
    CLC
    TAX
    LDY   #$00
-   LDA   BLOCK_DATA,X
-   ORA   (shifted_pixels@ret),Y
+   LDA   (shifted_pixels@ret),Y
+   ORA   BLOCK_DATA,X
    STA   BLOCK_DATA,X
    INY
    LDA   (shifted_pixels@ret),Y
@@ -383,9 +380,9 @@ compute_shifted_sprite:
    LDA   __local_compute_shifted_sprite__data
    ADC   #$D0
    STA   __local_compute_shifted_sprite__data
-   BCC   .carry_inc@2
+   BCC   .carry_inc@1
    INC   __local_compute_shifted_sprite__3
-.carry_inc@2:
+.carry_inc@1:
    TXA
    CLC
    ADC   #$03
@@ -424,9 +421,9 @@ draw_sprite:
    CLC
    ADC   __local_draw_sprite__6
    STA   __local_draw_sprite__1
-   BCC   .carry_inc@3
+   BCC   .carry_inc@2
    INC   __local_draw_sprite__2
-.carry_inc@3:
+.carry_inc@2:
    LDY   #$00
    LDA   (__local_draw_sprite__1),Y
    AND   __local_draw_sprite__4
@@ -479,7 +476,7 @@ erase_sprite_at_pixel_coords:
    STA   __local_erase_sprite_at_pixel_coords__sprite
    STY   __local_erase_sprite_at_pixel_coords__row
    LDA   HALF_SCREEN_COL_BYTE_TABLE,X
-   STA   __local_erase_sprite_at_pixel_coords__7
+   STA   __local_erase_sprite_at_pixel_coords__8
    LDA   HALF_SCREEN_COL_SHIFT_TABLE,X
    STA   __local_erase_sprite_at_pixel_coords__0
    LDX   __local_erase_sprite_at_pixel_coords__0
@@ -489,11 +486,11 @@ erase_sprite_at_pixel_coords:
    CMP   #$05
    BCS   .cond_else@2
    LDA   #$02
-   STA   __local_erase_sprite_at_pixel_coords__6
+   STA   __local_erase_sprite_at_pixel_coords__7
    BNE   .cond_end@3
 .cond_else@2:
    LDA   #$03
-   STA   __local_erase_sprite_at_pixel_coords__6
+   STA   __local_erase_sprite_at_pixel_coords__7
 .cond_end@3:
    LDA   #$00
    STA   __local_erase_sprite_at_pixel_coords__i
@@ -501,17 +498,22 @@ erase_sprite_at_pixel_coords:
    LDX   #$20
    LDA   __local_erase_sprite_at_pixel_coords__row
    JSR   row_to_addr
+   STA   __local_erase_sprite_at_pixel_coords__5
+   STX   __local_erase_sprite_at_pixel_coords__6
+   STA   __local_erase_sprite_at_pixel_coords__3
+   TXA
+   CLC
+   ADC   #$20
    STA   __local_erase_sprite_at_pixel_coords__4
-   STX   __local_erase_sprite_at_pixel_coords__5
    LDA   #$00
    STA   __local_erase_sprite_at_pixel_coords__b
    BEQ   .loop@3_start
 .erase_sprite_at_pixel_coords@rot@1:
-   LDA   __local_erase_sprite_at_pixel_coords__7
+   LDA   __local_erase_sprite_at_pixel_coords__8
    ADC   __local_erase_sprite_at_pixel_coords__b
    CLC
    TAY
-   LDA   (__local_erase_sprite_at_pixel_coords__4),Y
+   LDA   (__local_erase_sprite_at_pixel_coords__5),Y
    STA   __local_erase_sprite_at_pixel_coords__sprite
    LDA   __local_erase_sprite_at_pixel_coords__i
    ADC   __local_erase_sprite_at_pixel_coords__b
@@ -519,20 +521,12 @@ erase_sprite_at_pixel_coords:
    LDA   BLOCK_DATA,X
    EOR   #$7F
    AND   __local_erase_sprite_at_pixel_coords__sprite
-   STA   __local_erase_sprite_at_pixel_coords__1
-   CLC
-   LDA   __local_erase_sprite_at_pixel_coords__4
-   STA   __local_erase_sprite_at_pixel_coords__0
-   LDA   __local_erase_sprite_at_pixel_coords__5
-   ADC   #$20
-   STA   __local_erase_sprite_at_pixel_coords__sprite
-   LDA   __local_erase_sprite_at_pixel_coords__1
-   ORA   (__local_erase_sprite_at_pixel_coords__0),Y
-   STA   (__local_erase_sprite_at_pixel_coords__4),Y
+   ORA   (__local_erase_sprite_at_pixel_coords__3),Y
+   STA   (__local_erase_sprite_at_pixel_coords__5),Y
    INC   __local_erase_sprite_at_pixel_coords__b
 .loop@3_start:
    LDA   __local_erase_sprite_at_pixel_coords__b
-   CMP   __local_erase_sprite_at_pixel_coords__6
+   CMP   __local_erase_sprite_at_pixel_coords__7
    BCC   .erase_sprite_at_pixel_coords@rot@1
    INC   __local_erase_sprite_at_pixel_coords__row
    LDA   __local_erase_sprite_at_pixel_coords__i
@@ -549,7 +543,7 @@ draw_sprite_at_pixel_coords:
    STA   __local_draw_sprite_at_pixel_coords__sprite
    STY   __local_draw_sprite_at_pixel_coords__row
    LDA   HALF_SCREEN_COL_BYTE_TABLE,X
-   STA   __local_draw_sprite_at_pixel_coords__6
+   STA   __local_draw_sprite_at_pixel_coords__8
    LDA   HALF_SCREEN_COL_SHIFT_TABLE,X
    STA   __local_draw_sprite_at_pixel_coords__0
    LDX   __local_draw_sprite_at_pixel_coords__0
@@ -559,43 +553,39 @@ draw_sprite_at_pixel_coords:
    CMP   #$05
    BCS   .cond_else@4
    LDA   #$02
-   STA   __local_draw_sprite_at_pixel_coords__5
+   STA   __local_draw_sprite_at_pixel_coords__7
    BNE   .cond_end@5
 .cond_else@4:
    LDA   #$03
-   STA   __local_draw_sprite_at_pixel_coords__5
+   STA   __local_draw_sprite_at_pixel_coords__7
 .cond_end@5:
    LDA   #$00
    STA   __local_draw_sprite_at_pixel_coords__screens_differ
    STA   __local_draw_sprite_at_pixel_coords__i
-.loop@4_start:
-   CMP   #$21
-   BCS   .loop@4_break
+.draw_sprite_at_pixel_coords@rot@4:
    LDX   #$20
    LDA   __local_draw_sprite_at_pixel_coords__row
    JSR   row_to_addr
+   STA   __local_draw_sprite_at_pixel_coords__5
+   STX   __local_draw_sprite_at_pixel_coords__6
    STA   __local_draw_sprite_at_pixel_coords__3
-   STX   __local_draw_sprite_at_pixel_coords__4
+   TXA
+   CLC
+   ADC   #$20
+   STA   __local_draw_sprite_at_pixel_coords__4
    LDA   #$00
    STA   __local_draw_sprite_at_pixel_coords__b
    BEQ   .loop@5_start
 .draw_sprite_at_pixel_coords@rot@3:
-   LDA   __local_draw_sprite_at_pixel_coords__6
+   LDA   __local_draw_sprite_at_pixel_coords__8
    ADC   __local_draw_sprite_at_pixel_coords__b
    CLC
    TAY
-   LDA   (__local_draw_sprite_at_pixel_coords__3),Y
+   LDA   (__local_draw_sprite_at_pixel_coords__5),Y
    STA   __local_draw_sprite_at_pixel_coords__1
-   LDA   __local_draw_sprite_at_pixel_coords__3
-   STA   __local_draw_sprite_at_pixel_coords__0
-   LDA   __local_draw_sprite_at_pixel_coords__4
-   ADC   #$20
-   STA   __local_draw_sprite_at_pixel_coords__sprite
-   LDA   __local_draw_sprite_at_pixel_coords__1
-   EOR   (__local_draw_sprite_at_pixel_coords__0),Y
+   EOR   (__local_draw_sprite_at_pixel_coords__3),Y
    STA   __local_draw_sprite_at_pixel_coords__0
    LDA   __local_draw_sprite_at_pixel_coords__i
-   CLC
    ADC   __local_draw_sprite_at_pixel_coords__b
    TAX
    LDA   BLOCK_DATA,X
@@ -605,19 +595,19 @@ draw_sprite_at_pixel_coords:
    STA   __local_draw_sprite_at_pixel_coords__screens_differ
    LDA   __local_draw_sprite_at_pixel_coords__1
    ORA   __local_draw_sprite_at_pixel_coords__sprite
-   STA   (__local_draw_sprite_at_pixel_coords__3),Y
+   STA   (__local_draw_sprite_at_pixel_coords__5),Y
    INC   __local_draw_sprite_at_pixel_coords__b
 .loop@5_start:
    LDA   __local_draw_sprite_at_pixel_coords__b
-   CMP   __local_draw_sprite_at_pixel_coords__5
+   CMP   __local_draw_sprite_at_pixel_coords__7
    BCC   .draw_sprite_at_pixel_coords@rot@3
    INC   __local_draw_sprite_at_pixel_coords__row
    LDA   __local_draw_sprite_at_pixel_coords__i
    CLC
    ADC   #$03
    STA   __local_draw_sprite_at_pixel_coords__i
-   JMP   .loop@4_start
-.loop@4_break:
+   CMP   #$21
+   BCC   .draw_sprite_at_pixel_coords@rot@4
    LDA   __local_draw_sprite_at_pixel_coords__screens_differ
    RTS
 

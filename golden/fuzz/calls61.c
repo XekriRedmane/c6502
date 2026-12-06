@@ -27,11 +27,12 @@ bool f4(register _BitInt(2) p0, unsigned long p1) {
     l0 += box5;
     return p1;
 }
-struct s4 f3(_BitInt(16) p0, unsigned char py) {
+struct s4 f3(_BitInt(16) p0, unsigned char py, const char *ps [[c6502::inline_string]]) {
     int l0 = ((255) << (((~2)) & 7));
     _BitInt(2) l1 = g0;
     unsigned char l2 = ((l1) == (p0));
     l0 += py + (((l1) + (1000)));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     for (int it = 0; it < 3; it++) l2 += (f4(p0, l2)) + it;
     l0 += rec(3, (int)(((l2) | (l0))));
     struct s4 r;
@@ -52,10 +53,11 @@ bool f1(unsigned long p0, unsigned char py) {
     l1 += rec(3, (int)(((l0) * (g0))));
     return ((((l0) / ((2) | 1))) ^ (l0));
 }
-[[c6502::return_bool_in_carry]] static bool f0(unsigned long p0, unsigned long p1, register unsigned char p2) {
+[[c6502::return_bool_in_carry]] static bool f0(const char *ps [[c6502::inline_string]], unsigned long p0, unsigned long p1, register unsigned char p2) {
     _BitInt(2) l0 = ((signed char)(((p2) > (100))));
     unsigned long l1 = p1;
     long l2 = ((((p1) == (g0))) << ((((p0) - (p0))) & 7));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     if (f4(((g0) << ((255) & 7)), ((p1) & (l0)))) l1 += 3; else l1 ^= 5;
     g0 += l1;
     int box5 = (int)(l0);
@@ -66,7 +68,7 @@ bool f1(unsigned long p0, unsigned char py) {
     return p1;
 }
 int main(void) {
-    long r = (long)f0(157, 128, 217);
+    long r = (long)f0("\xC1\xFF", 157, 128, 217);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));
 }

@@ -67,7 +67,7 @@ TEST_CASE("tac_to_asm: test_preserves.py::TestCalls::test_call_carries_the_set (
       "output\n"
       "Program([\n"
       "  Function(\"g\" true [] [\n"
-      "    Call(\"f\" [] [\"X\" \"Y\"])\n"
+      "    Call(\"f\" [] [\"X\" \"Y\"] None)\n"
       "    Ret(0 0 false false [] false)\n"
       "  ])\n"
       "])\n");
@@ -132,7 +132,7 @@ TEST_CASE("tac_to_asm: test_preserves.py::TestCalls::test_plain_call_clobbers (c
       "output\n"
       "Program([\n"
       "  Function(\"g\" true [] [\n"
-      "    Call(\"f\" [] [])\n"
+      "    Call(\"f\" [] [] None)\n"
       "    Ret(0 0 false false [] false)\n"
       "  ])\n"
       "])\n");

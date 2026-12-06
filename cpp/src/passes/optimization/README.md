@@ -156,6 +156,10 @@ These run in this order in each sweep of the fixed point.
   BcdSubtract)` of two constants folds at its dst's width with
   `builtin_functions.bcd_add` / `bcd_sub` (`fold_bcd`). Every other
   pass treats those two ops as an opaque pure binary operation.
+  A Binary of an integer or pointer variable and the constant that
+  leaves it unchanged (`x + 0`, `x * 1`, `x & ~0`, and the rest), whose
+  dst has the variable's width, becomes a Copy of the variable
+  (`fold_identity`).
 - `distribute_constant.h` — `DistributeConstant` (raw
   FixedpointPass, right after `ConstantFold`). `(x ± c) * k`, with
   the sum single-use and `x` an SSA `ZeroExtend` of a byte, becomes
@@ -296,6 +300,10 @@ These run in this order in each sweep of the fixed point.
   costs a helper call or a loop. A 2-byte one moves too, unless it is
   an address plus a constant or the loop makes a call. Any other
   operation, and a `GetAddress`, moves only with a moved reader.
+  `hoist_loop_invariants_of`, for a pass that runs after LICM, applies
+  the same rules to only the instructions that define the names it's
+  given. A named instruction that moves only with a moved reader stays
+  unless the reader is named too.
 - `page_loops.h` — `make_page_loops` (`PageLoops`, raw
   FixedpointPass, right before `reduce_induction_strength`). A counted
   loop over a 16-bit counter from 0 by 1 (`counted`) becomes a loop
@@ -512,7 +520,12 @@ These run in this order in each sweep of the fixed point.
   ZeroExtend(i)) + k` with `k` outside 0-255, read by one 1-byte
   access, is `(t),Y` with `t = p + k` made just before the access
   (`offset_from_extend_chain`), as CSE leaves `background[x]` for
-  `background = line + 0x2000`.
+  `background = line + 0x2000`. Each such `t` then moves to its
+  loop's preheader as LICM would move it (`licm.h`'s
+  `hoist_loop_invariants_of`), since LICM has already run.
+  A Load or Store through `%t = Copy(p)` of a pointer that SSA didn't
+  rename, which constant folding makes from `p + 0`, is `(p),Y` with
+  Y = 0 when `p` is unchanged at the access (`through_copy`).
   It runs after the fixed point so that any pointer that's going to
   fold to a Constant (through the const-static fold) has already done
   so. Running it earlier would lock in `(zp),Y` for a chain that would

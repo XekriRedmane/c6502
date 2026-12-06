@@ -956,7 +956,7 @@ f1:
 f0:
    SUBROUTINE
 
-   ; prologue: 11 arg bytes, 63 local bytes
+   ; prologue: 13 arg bytes, 63 local bytes
    SEC
    LDA   SSP
    SBC   #$41
@@ -975,11 +975,11 @@ f0:
    LDA   SSP+1
    STA   FP+1
 
-   LDY   #$48
+   LDY   #$4A
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$49
+   LDY   #$4B
    LDA   (FP),Y
    LDY   #$02
    STA   (FP),Y
@@ -997,14 +997,14 @@ f0:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$4C
+   LDY   #$4E
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$44
+   LDY   #$46
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
@@ -1057,7 +1057,7 @@ f0:
    STA   (FP),Y
    LDA   g0
    BEQ   .and_false@2
-   LDY   #$44
+   LDY   #$46
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1099,13 +1099,13 @@ f0:
    LDA   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   LDY   #$46
+   LDY   #$48
    LDA   (FP),Y
    LDY   #$18
    ORA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
-   LDY   #$47
+   LDY   #$49
    LDA   (FP),Y
    LDY   #$19
    ORA   (FP),Y
@@ -1168,7 +1168,7 @@ f0:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$48
+   LDY   #$4A
    LDA   (FP),Y
    STA   HARGS
    INY
@@ -1218,22 +1218,22 @@ f0:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$4B
+   LDY   #$4D
    LDA   (FP),Y
    LDY   #$2F
    CMP   (FP),Y
    BNE   .thread@2
-   LDY   #$4A
+   LDY   #$4C
    LDA   (FP),Y
    LDY   #$2E
    CMP   (FP),Y
    BNE   .thread@2
-   LDY   #$49
+   LDY   #$4B
    LDA   (FP),Y
    LDY   #$2D
    CMP   (FP),Y
    BNE   .thread@2
-   LDY   #$48
+   LDY   #$4A
    LDA   (FP),Y
    LDY   #$2C
    CMP   (FP),Y
@@ -1356,7 +1356,7 @@ f0:
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$4C
+   ADC   #$4E
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -1421,7 +1421,7 @@ main:
    STA   (FP),Y
    SEC
    LDA   SSP
-   SBC   #$0B
+   SBC   #$0D
    STA   SSP
    LDA   SSP+1
    SBC   #$00
@@ -1433,6 +1433,12 @@ main:
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$02
+   STA   (SSP),Y
+   LDA   #<str@0
+   INY
+   STA   (SSP),Y
+   LDA   #>str@0
+   INY
    STA   (SSP),Y
    LDA   #$B2
    INY
@@ -1448,23 +1454,23 @@ main:
    STA   (SSP),Y
    LDY   #$01
    LDA   (FP),Y
-   LDY   #$07
+   LDY   #$09
    STA   (SSP),Y
    LDY   #$02
    LDA   (FP),Y
-   LDY   #$08
+   LDY   #$0A
    STA   (SSP),Y
    LDY   #$03
    LDA   (FP),Y
-   LDY   #$09
+   LDY   #$0B
    STA   (SSP),Y
    LDY   #$04
    LDA   (FP),Y
-   LDY   #$0A
+   LDY   #$0C
    STA   (SSP),Y
    LDY   #$05
    LDA   (FP),Y
-   LDY   #$0B
+   LDY   #$0D
    STA   (SSP),Y
    JSR   f0
    LDY   #$06
@@ -1737,6 +1743,9 @@ main:
    TAX
    PLA
    RTS
+
+str@0:
+   DC.B  $C1, $FF, $00
 
 g0:
    DC.B  $11

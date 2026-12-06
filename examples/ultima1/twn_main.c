@@ -383,14 +383,7 @@ static void load_at(const char *path, void *addr)
     map_index = player.place % 21 - 13;
     load_at("TCMAPS", TCMAPS_DIR);
     load_at("MAPCHARS", MAPCHARS_BANK);
-    /* TODO: compiler bug. `TOWN_MAP = *TCMAPS_DIR[2 + map_index];`
-     * copies through a 764-byte temporary on the soft stack, and -O
-     * fails with "ValueError: offset 256 out of range for 6502"
-     * (C:/w/twn/bug_struct_copy.c). */
-    const uint8_t *src = (const uint8_t *)TCMAPS_DIR[2 + map_index];
-    uint8_t *dst = (uint8_t *)&TOWN_MAP;
-    for (uint16_t i = 0; i < sizeof TOWN_MAP; i++)
-        dst[i] = src[i];
+    TOWN_MAP = *TCMAPS_DIR[2 + map_index];
     map_draw();
     twn_dispatch();
 }

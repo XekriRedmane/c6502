@@ -3,8 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__1	EQU	$81
-__local_main__2	EQU	$82
-__local_main__3	EQU	$83
 __local_main__a	EQU	$86
 __local_main__ptr	EQU	$88
 __local_subscript_pointer_to_pointer__1	EQU	$8B
@@ -41,22 +39,15 @@ subscript_pointer_to_pointer:
 main:
    SUBROUTINE
 
-   LDA   #$03
-   STA   __local_main__a
    LDA   #$00
    STA   __local_main__a+1
    LDA   #<__local_main__a
    STA   __local_main__ptr
-   STA   __local_main__2
-   LDY   #>__local_main__a
-   STY   __local_main__3
-   LDY   #$00
-   LDA   (__local_main__2),Y
-   STA   __local_main__1
-   INY
-   LDA   (__local_main__2),Y
+   LDA   #$03
+   STA   __local_main__a
+   LDA   #$00
    BNE   .jcmp_skip@0
-   LDA   __local_main__1
+   LDA   #$03
    CMP   #$03
    BEQ   .if_end@1
 .jcmp_skip@0:

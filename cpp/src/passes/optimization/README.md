@@ -517,6 +517,9 @@ These run in this order in each sweep of the fixed point.
   access, is `(t),Y` with `t = p + k` made just before the access
   (`offset_from_extend_chain`), as CSE leaves `background[x]` for
   `background = line + 0x2000`.
+  A Load or Store through `%t = Copy(p)` of a pointer that SSA didn't
+  rename, which constant folding makes from `p + 0`, is `(p),Y` with
+  Y = 0 when `p` is unchanged at the access (`through_copy`).
   It runs after the fixed point so that any pointer that's going to
   fold to a Constant (through the const-static fold) has already done
   so. Running it earlier would lock in `(zp),Y` for a chain that would

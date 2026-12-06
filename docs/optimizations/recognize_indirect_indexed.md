@@ -177,6 +177,20 @@ and the opening branch adds 0x20 to a copy of `line`'s high byte.
 Together with the same shapes in `sprites.c` and `level.c`, the pass
 makes the program 79 bytes shorter.
 
+## A copy of a pointer
+
+A `Load` or `Store` through `%t = Copy(p)`, where `%t` has no other
+reader and `p` is a pointer variable, becomes `(p),Y` with Y = 0, and
+the `Copy` goes (`through_copy`). Copy propagation leaves such a
+`Copy` when SSA didn't rename `p`, as for a parameter whose address
+is taken. [Constant folding](constant_folding.md) makes one from `p +
+0`, the address of `p[0]`, which the second shape above took before
+the fold. `p` must not be volatile, and nothing may write `p` between
+the `Copy` and the access, which must be in the same block with no
+call or store between them. With `use(&p); return p[0];`, the load is
+`LDY #$00; LDA (p),Y`, where without the rewrite it copied `p` into a
+second zero-page pair first.
+
 ## What it leaves alone
 
 - A `signed char` index, which C99 promotes with a `SignExtend`. Y

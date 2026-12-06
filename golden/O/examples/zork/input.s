@@ -603,8 +603,8 @@ instr_sread:
    LDA   #$00
    STA   BUFF_END
 .i0_if_end@0:
-   LDA   __local_instr_sread__left
    LDY   #$00
+   LDA   __local_instr_sread__left
    CMP   (text),Y
    BCC   .i0_if_end@1
    LDA   (text),Y
@@ -647,12 +647,10 @@ instr_sread:
    LDA   #$01
    STA   input_ptr
 .loop@10_start:
-   LDY   #$01
+   LDY   #$00
    LDA   (parse),Y
-   STA   __local_instr_sread__z
-   DEY
-   LDA   (parse),Y
-   CMP   __local_instr_sread__z
+   INY
+   CMP   (parse),Y
    BNE   .if_end@45
    RTS
 .if_end@45:

@@ -96,6 +96,7 @@ __local_instr_get_prop__2	EQU	$E7
 __local_instr_insert_obj__3	EQU	$E7
 __local_attr_ptr_and_mask__n	EQU	$E8
 __local_instr_insert_obj__4	EQU	$E8
+__local_attr_ptr_and_mask__0	EQU	$E9
 __local_instr_insert_obj__5	EQU	$E9
 BUFF_END	EQU	$EB
 BUFF_LINE_LEN	EQU	$EC
@@ -145,7 +146,7 @@ COUT1	EQU	$FDF0
 ; def next_property params=__zpabi_next_property__y locals=__local_next_property__0,__local_next_property__y indirect=false in_cycle=false param_regs=A
 ; def print_obj params=__zpabi_print_obj__obj locals=__local_print_obj__obj,__local_print_obj__0,__local_print_obj__1,__local_print_obj__2 indirect=false in_cycle=false param_regs=A
 ; def remove_obj params= locals=__local_remove_obj__child,__local_remove_obj__0,__local_remove_obj__1,__local_remove_obj__2,__local_remove_obj__3,__local_remove_obj__4 indirect=false in_cycle=false
-; def set_attr_word params=__zpabi_set_attr_word__word_0,__zpabi_set_attr_word__word_1 locals=__local_set_attr_word__word_0,__local_set_attr_word__0,__local_set_attr_word__word_1 indirect=false in_cycle=false param_regs=A,X
+; def set_attr_word params=__zpabi_set_attr_word__word_0,__zpabi_set_attr_word__word_1 locals=__local_set_attr_word__word_1,__local_set_attr_word__word_0 indirect=false in_cycle=false param_regs=A,X
 ; def store_and_branch_on params=__zpabi_store_and_branch_on__related locals=__local_store_and_branch_on__related indirect=false in_cycle=false param_regs=A
 ; ext A_mod_3 params=__zpabi_A_mod_3__a param_regs=A
 ; ext CLREOL params=
@@ -590,13 +591,12 @@ attr_ptr_and_mask:
 .loop@1_start:
    LDA   __local_attr_ptr_and_mask__n
    BNE   .attr_ptr_and_mask@rot@0
-   LDY   #$01
+   LDY   #$00
    LDA   (attr_ptr),Y
-   STA   __local_attr_ptr_and_mask__n
-   DEY
+   STA   __local_attr_ptr_and_mask__0
+   INY
    LDA   (attr_ptr),Y
-   TAX
-   LDA   __local_attr_ptr_and_mask__n
+   LDX   __local_attr_ptr_and_mask__0
    RTS
 
 set_attr_word:

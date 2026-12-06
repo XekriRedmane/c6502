@@ -131,3 +131,22 @@ TEST_CASE("recognize_indirect_indexed: a global pointer stored a constant on ano
   CHECK(suite::contains(body, "LDA   (P),Y"));
   CHECK_FALSE(suite::contains(body, "ADC"));
 }
+
+TEST_CASE("recognize_indirect_indexed: p[0] on a pointer whose address is taken reads through p") {
+  // `p + 0` folds to a Copy of `p`, which copy propagation keeps, since
+  // SSA doesn't rename a local whose address is taken. The load reads
+  // through `p` itself, with no copy of `p` into a second pair.
+  const std::string text = suite::codegen(
+      "#include <stdint.h>\n"
+      "void use(uint8_t **q);\n"
+      "uint8_t first(uint8_t *p) {\n"
+      "    use(&p);\n"
+      "    return p[0];\n"
+      "}\n",
+      true);
+  const std::size_t at = text.find("first:");
+  REQUIRE(at != std::string::npos);
+  const std::string body = text.substr(at);
+  CHECK(suite::contains(body, "LDA   (__local_first__p),Y"));
+  CHECK_FALSE(suite::contains(body, "LDA   __local_first__p\n"));
+}

@@ -622,7 +622,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=A_mod_3=0x9
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4011898f131162dcc936fd9a3e2171ddba39abafa9515fa24e57d003cabc449f 46088
+file unit.o sha256 29b9f6eaf9e23c1847f590fdec8b09c07b8752e4153a38f40690575c00cac687 45996
 end
 job examples/zork/main.c
 run ["c6502", "examples/zork/main.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -661,7 +661,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=branch=0x90
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 85461112860ed7607b5a5e80a3bd9a3079915d209c8385034689df8ea827aabe 51316
+file unit.o sha256 2d7e028bb186e2f250a7c20b9c340ceae5165fb265171f6b0b658fefcf1bd45a 51340
 end
 job examples/zork/output.c
 run ["c6502", "examples/zork/output.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -3842,10 +3842,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 a3e3108270de4c1cc4115e5e4767f1af4204b0d0d570b7a0ccf8e7da0edb37a8 2704
-file prog_t sha256 d526c97be61d00f9d163d1eb2ba2669419107593a4178d0465b80579d31fbba9 4476
+file prog sha256 448d355e4e773c63d848649af270878ad3512a7dc70d0b93e5418624df985776 2688
+file prog_t sha256 669e3cb2be878cb921c528437438a590bbb914ee08a5bd5093e85bae49178670 4464
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 79fe9ae55a5cbc7d5f589f97b2534726cf342718d5c872108e74b474a62e4874 4828
+file unit.o sha256 08793aaaf11edf34c6d294c819629f55510f2e7eee3cfb8251eebd91e2fcc328 4440
 end
 job tests/chapter_15/valid/subscripting/subscript_precedence.c
 run ["c6502", "tests/chapter_15/valid/subscripting/subscript_precedence.c", "-c", "-O", "-o", "unit.o"]
@@ -7178,9 +7178,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `dsub` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=d2i=0x9002", "--defsym=d2l=0x9004", "--defsym=dadd=0x9006", "--defsym=ddiv=0x9008", "--defsym=dmul=0x900A", "--defsym=dsub=0x900C", "--defsym=l2d=0x900E", "-o", "prog_t"]
 status 0
-file prog_t sha256 e517c867bd6bec07af1cdf0c0de6f4e461bdb783dcd24c74cd3b57d219c511a4 15996
+file prog_t sha256 3a6abcbf8e7fa627dedb51513cd7e2b8e44252955aafd170c93cb8f896621125 15988
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1cb5f5bee98da7cc4a45cc4541eb562cef206508b036479c9dc3b1f6bf1c25de 60900
+file unit.o sha256 416a56e7b0edc7431e40f5b7815004c4a3556dfa05e48197843e0c06c8a080fa 60884
 end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/dot.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/dot.c", "-c", "-O", "-o", "unit.o"]

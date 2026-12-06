@@ -273,6 +273,23 @@ int main(void) {
   }
 }
 
+TEST_CASE("recognize_indirect_indexed: p[0] on a pointer whose address is taken") {
+  std::string src = R"c(#include <stdint.h>
+uint8_t data[4] = {5, 6, 7, 8};
+void step(uint8_t **q) { *q += 2; }
+uint8_t first(uint8_t *p) {
+    step(&p);
+    return p[0];
+}
+int main(void) { return first(data); }
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    auto out = build_sim(src, optimize).run(5'000'000);
+    CHECK(out.return_int() == 7);
+  }
+}
+
 }  // namespace indirect_indexed_correctness
 
 }  // namespace

@@ -183,7 +183,7 @@ end
 job examples/lode_runner/input.c
 run ["c6502", "examples/lode_runner/input.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 3370db754eeb0930cca5039a07cb435fc678d6db815fe7be7341ab01b3b71ce6 78965
+file out.txt sha256 794ce51b21f45e78ba7368a04c6c65eb1d39b3a5b86c094a19d08f7db93310a0 78940
 end
 job examples/lode_runner/level.c
 run ["c6502", "examples/lode_runner/level.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -228,7 +228,7 @@ end
 job examples/zork/decode.c
 run ["c6502", "examples/zork/decode.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 910c504355da8a32e6326b5d61f491d0b2e320cb94d1fdb59e92738301355225 127546
+file out.txt sha256 ea782d0f4fc8c8e1c7b56e077a64c204efae845cde246137eb5b855e72cc264b 127523
 end
 job examples/zork/disk.c
 run ["c6502", "examples/zork/disk.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
@@ -238,7 +238,7 @@ end
 job examples/zork/input.c
 run ["c6502", "examples/zork/input.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 c91c41d78b0fe8e1300a49a1586a24a9fee9256960344cddba1cc6bbe786092e 90343
+file out.txt sha256 bb3b21b8ae5dda8c8661712878bb2123a7b7df2d25b9e5673c9cd5535e5d8e88 90411
 end
 job examples/zork/main.c
 run ["c6502", "examples/zork/main.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
@@ -253,7 +253,7 @@ end
 job examples/zork/objects.c
 run ["c6502", "examples/zork/objects.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 8fce6e5ccc3a2fce93808043714e58cf7c3bedf817b365dca7f1c78a27aeec79 65930
+file out.txt sha256 1a2104f9d384361f5564a74722926ee3d0371c472198038f65afbf71cdf68dd1 65855
 end
 job examples/zork/output.c
 run ["c6502", "examples/zork/output.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
@@ -273,7 +273,7 @@ end
 job examples/zork/save.c
 run ["c6502", "examples/zork/save.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 bbc6036850c0b9241efecb6a6b2a8807166dc25c6d510edfdeeeac1a87527e3a 22476
+file out.txt sha256 2c139b7e4329a46820f717392fd51cf00759d3487351772eb0bf6742120d651c 22430
 end
 job examples/zork/zstring.c
 run ["c6502", "examples/zork/zstring.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
@@ -1933,7 +1933,7 @@ end
 job tests/chapter_15/valid/subscripting/subscript_pointer.c
 run ["c6502", "tests/chapter_15/valid/subscripting/subscript_pointer.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 863e48bc93a857fa0b6681b11429f4c02a13b6423413cbc8639560c1e2339ae5 3558
+file out.txt sha256 f6c5f52fa62033dbac1f22a2871a60622d9621debdbe4836780bbc506b94afa1 3537
 end
 job tests/chapter_15/valid/subscripting/subscript_precedence.c
 run ["c6502", "tests/chapter_15/valid/subscripting/subscript_precedence.c", "--tac", "-O", "-o", "out.txt"]
@@ -4148,7 +4148,7 @@ end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/arrow.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/arrow.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 a8d101f7f919f83b294c043645159b8e7619d7b99c9eb547c6d3f531e223cc6d 40276
+file out.txt sha256 3dc6001deded728595fce2b8632efaaa508230d0a98f09fdaf900472c02bab6c 40241
 end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/dot.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/dot.c", "--tac", "-O", "-o", "out.txt"]

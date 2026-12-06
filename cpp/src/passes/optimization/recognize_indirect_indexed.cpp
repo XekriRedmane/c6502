@@ -461,6 +461,44 @@ std::optional<DefUseRewrite> finish(const Access& m, const PassContext& ctx,
   return r;
 }
 
+bool is_pointer_var(const ir::Var& v, const SymbolTable* symbols) {
+  const Symbol* sym = symbols != nullptr ? symbols->find(v.name) : nullptr;
+  if (sym == nullptr) {
+    return false;
+  }
+  const auto* c = std::get_if<c99::Const>(&sym->type);
+  return asdl::isa<c99::Pointer>(c != nullptr ? *c->referenced_type : sym->type);
+}
+
+// Returns the access through `p` with Y = 0 when the address is `%t =
+// Copy(p)`, used once, of a pointer `p` that nothing writes in between.
+// Constant folding makes such a Copy from `p + 0`, and copy propagation
+// leaves it when SSA didn't rename `p`, as for a pointer whose address
+// is taken.
+std::optional<DefUseRewrite> through_copy(const Access& m, const DefUseEnv& env,
+                                          const PassContext& ctx, const UseCounts& uses) {
+  if (ctx.symbols == nullptr || ctx.ssa_dsts == nullptr) {
+    return std::nullopt;
+  }
+  const ir::Var& addr = *m.addr;
+  if (!ctx.is_ssa(addr.name) || use_count(uses, addr.name) != 1) {
+    return std::nullopt;
+  }
+  const auto it = env.def_idx.find(addr.name);
+  if (it == env.def_idx.end()) {
+    return std::nullopt;
+  }
+  const auto& d = env.instructions[it->second];
+  const auto* copy = d ? std::get_if<ir::Copy>(&*d) : nullptr;
+  const auto* p = copy != nullptr ? std::get_if<ir::Var>(&copy->src) : nullptr;
+  if (p == nullptr || !is_pointer_var(*p, ctx.symbols) ||
+      !var_unchanged(*p, it->second, m.at, env, ctx)) {
+    return std::nullopt;
+  }
+  const ir::Type_val index = ir::Constant{.const_ = ir::ConstUChar{.value = 0}};
+  return finish(m, ctx, *p, index, {addr.name}, {}, env);
+}
+
 std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& env,
                                             const PassContext& ctx, const UseCounts& uses) {
   const ir::Var& addr = *m.addr;
@@ -476,7 +514,7 @@ std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& en
   }
   const auto const_chain = const_offset_chain(addr, env, ctx, uses);
   if (!const_chain) {
-    return std::nullopt;
+    return through_copy(m, env, ctx, uses);
   }
   const auto& [ptr, index] = *const_chain;
   std::vector<std::string> drop;

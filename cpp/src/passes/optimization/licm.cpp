@@ -28,9 +28,9 @@ using BK = ir::Kind_binary_operator;
 
 // What moving an instruction out of its loop is worth on its own.
 enum class Gain {
-  // An extend or `Truncate` of a value that doesn't move only with a
-  // reader. It lowers to byte copies and a fill byte, so a moved one
-  // never costs more than it did in the loop.
+  // An extend or `Truncate` whose operand isn't a value that moves only
+  // with a reader. It lowers to byte copies, plus a fill byte for an
+  // extend, so a moved one never costs more than it did in the loop.
   kAlways,
   // A value that costs a helper call or a shift loop, or a 2-byte value
   // that isn't an address plus a constant.
@@ -44,8 +44,7 @@ enum class Gain {
   kWithReader,
 };
 
-// One instruction that may move: its operands, its destination, and
-// its gain.
+// An instruction that may move out of its loop.
 struct Candidate {
   std::vector<const ir::Type_val*> operands;
   const ir::Type_val* dst = nullptr;
@@ -56,7 +55,7 @@ struct Candidate {
 
 // Returns whether `b` lowers to a helper call or a loop: a multiply,
 // a divide or modulo, a shift by a variable, or a shift by a constant
-// that `inline_shift_ok` turns down.
+// for which `inline_shift_ok` returns false.
 bool costly_binary(const ir::Binary& b, const SymbolTable* symbols, int width) {
   switch (ir::kind(b.op)) {
     case BK::Multiply:
@@ -91,7 +90,7 @@ std::optional<Candidate> candidate(const ir::Type_instruction& instr, const Symb
   if (const auto* t = std::get_if<ir::Truncate>(&instr)) {
     return Candidate{{&t->src}, &t->dst, Gain::kAlways};
   }
-  // Without the symbol table nothing says how wide a value is.
+  // Without the symbol table the width of a value is unknown.
   if (symbols == nullptr) {
     return std::nullopt;
   }
@@ -205,9 +204,9 @@ tac_ast::Function hoist_loop_invariants(tac_ast::Function fn, const PassContext&
       }
     }
 
-    // A value kept across a call in the loop needs bytes that the callee
-    // leaves alone, or a save and a restore, which cost more than
-    // computing a 2-byte value again.
+    // A value kept across a call in the loop has to sit in bytes that
+    // the callee leaves alone, or be saved and restored, which costs
+    // more than computing a 2-byte value again.
     bool calls = false;
     for (const auto bid : body.items()) {
       for (const auto& instr : cfg.blocks.at(static_cast<int>(bid)).instructions) {

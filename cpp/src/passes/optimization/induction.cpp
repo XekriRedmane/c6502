@@ -523,12 +523,12 @@ bool Reducer::stays_in_byte(const Induction& iv, int header, const PyIntSet& bod
   return lo + iv.step >= 0 && hi + iv.step <= 255;
 }
 
-// Returns whether `a` reads a table that `apply_split_tables` may split
-// into byte planes once the loop indexes it by a byte: an array of at
-// most 256 `const` scalars of the size `a` scales the byte by, outside
-// zero page and at no fixed address. Stepping a pointer through it
-// would keep the table whole, and a read of a split table takes `LDA
-// lo,X` and `LDA hi,X`.
+// Returns whether `a` is the address of an element of a table that
+// `apply_split_tables` may split into byte planes once the loop
+// indexes it by a byte: an array of at most 256 `const` scalars of the
+// size `a` scales the byte by, outside zero page and at no fixed
+// address. Stepping a pointer through it would keep the table whole,
+// and a read of a split table takes `LDA lo,X` and `LDA hi,X`.
 bool Reducer::feeds_split_table(const Affine& a) const {
   if (!a.extended) {
     return false;
@@ -578,7 +578,8 @@ std::string Reducer::fresh_typed(const std::string& base, const c99::Type_data_t
 // Appends to `out` the instructions, for the loop's preheader, that
 // compute `a` with the induction variable at its value on entry, and
 // returns the result, or none when a term can't be computed there. The
-// sums take `root`'s type, and the products `unsigned int`.
+// sums take `root`'s type, and the products, the negation, and the
+// zero extend take `unsigned int`.
 std::optional<ir::Type_val> Reducer::start_value(const std::string& root, const Affine& a,
                                                  std::vector<ir::Type_instruction>& out) {
   const c99::Type_data_type uint_type = c99::UInt{};
@@ -757,9 +758,9 @@ bool Reducer::reduce_loop(int header, const PyIntSet& body) {
 
   // The values to reduce, in the order of the blocks and of the
   // instructions in them: each value that the loop computes in affine
-  // form and that something other than another affine value or a
-  // `Truncate` reads. A value read only as its low byte costs less
-  // computed in a byte than stepped in two.
+  // form and that something other than another affine value in the
+  // loop, or a `Truncate`, reads. A value read only as its low byte
+  // costs less computed in one byte than stepped in two.
   std::map<std::string, std::size_t, std::less<>> plain_uses;
   for (const int bid : cfg_.block_order) {
     for (const auto& instr : cfg_.blocks.at(bid).instructions) {
@@ -812,12 +813,12 @@ bool Reducer::reduce_loop(int header, const PyIntSet& body) {
       const auto stride = static_cast<std::uint16_t>(a->scale * iv.step);
       const bool unit = a->scale == 1 || a->scale == 0xFFFF;
       // A byte index with no scale reads through `(zp),Y` or `abs,X`
-      // as it is. A wide index with no scale gains only when the step
-      // is an increment or a decrement, which replaces the add of the
-      // base with `INC` or `DEC`.
-      // Across a call the new variable needs bytes that the callee
-      // leaves alone, or a save and a restore, which an increment
-      // doesn't pay for.
+      // as it is. A wide index with no scale gains only when it adds a
+      // base other than a constant and the step is an increment or a
+      // decrement, which replaces the add of the base with `INC` or
+      // `DEC`. Across a call the new variable has to sit in bytes that
+      // the callee leaves alone, or be saved and restored, which costs
+      // more than the increment saves.
       if (unit && (a->extended || !a->has_var_term() || (stride != 1 && stride != 0xFFFF) || calls)) {
         continue;
       }
@@ -928,9 +929,9 @@ tac_ast::Function reduce_induction_strength(tac_ast::Function fn, const PassCont
   Cfg cfg = tac_cfg::build_cfg(fn);
   bool changed = false;
   for (const auto& [header, body] : tac_cfg::natural_loops(cfg)) {
-    // A change moves instructions, so each loop after it needs a fresh
-    // index of definitions. The next round of the fixed point takes
-    // the other loops.
+    // A change moves instructions, which leaves the index of definitions
+    // stale for the loops after it, so the pass stops at the first
+    // change. The next round of the fixed point takes the other loops.
     Reducer reducer(cfg, ctx);
     if (reducer.reduce_loop(header, body)) {
       changed = true;

@@ -24,14 +24,14 @@ than it would have. The pass sorts each instruction into one of three
 kinds.
 
 - An extend or `Truncate` of a value defined outside the loop always
-  moves. It lowers to byte copies and a fill byte, so it never costs
-  more outside the loop than inside it.
+  moves. It lowers to byte copies, plus a fill byte for an extend, so
+  it never costs more outside the loop than inside it.
 - A 2-byte `Binary` or `Unary`, and one that lowers to a helper call
   or a loop (a multiply, a divide, a remainder, a shift by a variable
-  or by a constant that `inline_shift_ok` turns down, a floating-point
-  operation, or `BinToBcd`), moves by itself. A 2-byte result is
-  stored to memory wherever it's computed, so reading it from memory
-  in the loop costs no more than computing it there did.
+  or by a constant for which `inline_shift_ok` returns false, a
+  floating-point operation, or `BinToBcd`), moves by itself. A 2-byte
+  result is stored to memory wherever it's computed, so reading it
+  from memory in the loop costs no more than computing it there did.
 - Anything else moves only when a moved instruction reads it. A byte
   result used once can stay in A between its computation and its
   reader, and kept across the loop it would cost a store and a load.
@@ -43,8 +43,8 @@ kinds.
 
 In a loop that makes a call, only the instructions that lower to a
 helper call or a loop move by themselves. A value kept across a call
-needs bytes that the callee leaves alone, or a save and a restore,
-which cost more than computing a 2-byte value again.
+has to sit in bytes that the callee leaves alone, or be saved and
+restored, which costs more than computing a 2-byte value again.
 
 ## Example
 
@@ -127,12 +127,13 @@ Ret()
 ```
 
 The multiplies and the adds are 2 bytes wide, so they move by
-themselves, and the multiplies would call a helper or loop on every
-pass. The extends of the parameters move as they always have, and the
-`GetAddress` moves because a moved add reads it. The add of the
-column stays, since the column changes on every pass, and later
-passes turn it into a read through `(p),Y`. The loop of the final
-code is 12 bytes, and `row` shrinks from 94 bytes to 83.
+themselves, and the multiplies would call a helper or run a loop on
+every pass. The extends of the parameters move because an extend of
+a value defined outside the loop always does, and the `GetAddress`
+moves because a moved add reads it. The add of the column stays,
+since the column changes on every pass, and later passes turn it
+into a read through `(p),Y`. The loop of the final code is 12
+bytes, and `row` shrinks from 94 bytes to 83.
 
 ```
 .row@rot@0:
@@ -158,7 +159,8 @@ code is 12 bytes, and `row` shrinks from 94 bytes to 83.
   the loop defines. An instruction whose operand was defined by a
   moved instruction becomes movable in turn, so chains move together.
 - Without a symbol table, which some unit tests pass, only the
-  extends and `Truncate` move, since nothing says how wide a value is.
+  extends and `Truncate` move, since the width of a value is unknown
+  without it.
 
 Inner loops are taken first, so that what moves out of an inner loop
 into its preheader can move on out of the loop around it in the same

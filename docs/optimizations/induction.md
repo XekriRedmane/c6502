@@ -175,9 +175,10 @@ it.
 - The value doesn't add an unscaled byte counter. `p + ZeroExtend(i)`
   reads as `(p),Y` or `abs,X` with `i` in the index register, which a
   stepped pointer can't beat. An unscaled 2-byte counter qualifies
-  when the value adds a loop-invariant variable to it, the step is 1
-  or -1, and the loop makes no call, since the step is then `INC` or
-  `DEC` where the add of the base was a 16-bit add.
+  when the value adds a loop-invariant value other than a constant
+  to it, the step is 1 or -1, and the loop makes no call, since the
+  step is then `INC` or `DEC` where the add of the base was a 16-bit
+  add.
 - A byte counter isn't scaled by a multiple of 256, which only moves
   the byte into the high byte.
 - The value doesn't scale a byte counter by the element size of a
@@ -198,9 +199,10 @@ and the set of SSA names.
 
 - A value of one byte, such as `i * 3` used as the index of a table
   of at most 256 bytes.
-- `base + ZeroExtend(i)` and `base + i` with no scale and no variable
-  base, which the indexed addressing modes or the counter itself
-  already give.
+- `base + ZeroExtend(i)` with no scale, which the indexed addressing
+  modes read with `i` in the index register, and `i + c` with no
+  scale and a constant `c`, which costs no more than the counter
+  itself.
 - A byte counter that a test doesn't keep from wrapping, such as
   `do { ... T[i * 3] ... } while (++i != 4);` starting at 250, or one
   compared as a signed byte, which bounds it only from -128 to 127.

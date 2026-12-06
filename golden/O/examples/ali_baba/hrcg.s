@@ -725,7 +725,7 @@ hrcg_cout:
    LDY   TEXT_COL
    STA   (BASL),Y
    LDX   #$00
-   BEQ   .i9_loop@6_start
+   CLC
 .hrcg_cout@rot@3:
    TXA
    TAY
@@ -737,7 +737,6 @@ hrcg_cout:
    ADC   #$04
    STA   hrcg_row_address@ret+1
    INX
-.i9_loop@6_start:
    CPX   #$08
    BCC   .hrcg_cout@rot@3
    INC   TEXT_COL

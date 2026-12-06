@@ -176,7 +176,6 @@ test_for_loop_char:
    LDX   #$00
    LDA   #$7F
    STA   __local_test_for_loop_char__s
-   BNE   .loop@0_start
 .test_for_loop_char@rot@0:
    BEQ   .loop@0_break
    INC   __local_test_for_loop_char__counter
@@ -184,8 +183,6 @@ test_for_loop_char:
    INX
 .inc_done@0:
    DEC   __local_test_for_loop_char__s
-.loop@0_start:
-   LDA   __local_test_for_loop_char__s
    BPL   .test_for_loop_char@rot@0
 .loop@0_break:
    CPX   #$00

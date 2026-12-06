@@ -818,7 +818,6 @@ detect_lack_of_joystick:
    STA   __local_detect_lack_of_joystick__n_0
    LDY   #$10
    STY   __local_detect_lack_of_joystick__n_1
-   BNE   .loop@30_start
 .detect_lack_of_joystick@rot@5:
    LDA   PADDL
    ORA   PADDL+1

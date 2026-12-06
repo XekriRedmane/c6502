@@ -767,11 +767,14 @@ that module's header, such as `asm_liveness.a_dead_at` for
 - `rotate_loop_test.h` — `apply_rotate_loop_test`. A loop that
   tests at its top and ends with `JMP L` gets its test at the bottom,
   inverted to branch back to the body, and is entered with a `JMP` to
-  the test, or at the body when `entry_passes` evaluates the test to
+  the test, or at the body when `entry_state` evaluates the test to
   pass on the constants the straight-line code before the loop
   leaves, every register and flag the test writes is dead at the
-  body, and the test writes no memory and reads no volatile byte
-  (`test_effects_dead`), as `DEC i` in the test of `i-- != 0` does.
+  body or holds the same known value before and after the test, and
+  the test writes no memory and reads no volatile byte
+  (`entry_fixup`), as `DEC i` in the test of `i-- != 0` does. A known
+  carry that differs is set with a `CLC` or `SEC` in front of the
+  body.
   The test is one branch to the label right after the `JMP`
   back, and the loop is at most 112 bytes. Runs once, after
   `loop_invariant_a` and before `expand_long_branches`.

@@ -311,7 +311,7 @@ f11:
    JSR   fin1@run0
    LDA   #$00
    STA   __local_f11__i17
-   BEQ   .loop@1_start
+   CLC
 .f11@rot@0:
    LDA   g1
    ADC   #$03
@@ -338,7 +338,6 @@ f11:
    ORA   __local_f11__i17
    JSR   fin1@run0
    INC   __local_f11__i17
-.loop@1_start:
    LDA   __local_f11__i17
    CMP   #$03
    BCC   .f11@rot@0
@@ -395,7 +394,6 @@ main:
    STA   __local_main__l18
    LDA   #$00
    STA   __local_main__i20
-   BEQ   .loop@2_start
 .main@rot@1:
    AND   #$03
    TAX
@@ -410,7 +408,6 @@ main:
    EOR   z4+1
    STA   gs6+2
    INC   __local_main__i20
-.loop@2_start:
    LDA   __local_main__i20
    CMP   #$03
    BCC   .main@rot@1

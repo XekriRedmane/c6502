@@ -756,7 +756,6 @@ show_anim_line:
    STX   __local_show_anim_line__rows_1
    LDA   #$51
    STA   GAME_ROWNUM
-   BNE   .loop@4_start
 .show_anim_line@rot@2:
    LDX   #$20
    JSR   row_to_addr
@@ -778,7 +777,7 @@ show_anim_line:
    STA   __local_show_anim_line__3
    LDA   #$00
    STA   __local_show_anim_line__i
-   BEQ   .loop@5_start
+   CLC
 .show_anim_line@rot@1:
    ADC   __local_show_anim_line__3
    TAX
@@ -793,12 +792,10 @@ show_anim_line:
    LDY   #$0D
    STA   (__local_show_anim_line__y),Y
    INC   __local_show_anim_line__i
-.loop@5_start:
    LDA   __local_show_anim_line__i
    CMP   #$0E
    BCC   .show_anim_line@rot@1
    INC   GAME_ROWNUM
-.loop@4_start:
    LDA   GAME_ROWNUM
    CMP   #$5F
    BCC   .show_anim_line@rot@2

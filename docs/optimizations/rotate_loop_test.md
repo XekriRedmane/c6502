@@ -108,8 +108,8 @@ the instruction before it is a jump or a return, and when the test is
 known to pass on entry. The pass knows that by running the test on
 the values that the straight-line code in front of `L` leaves in A, X,
 Y, and memory: loads, stores, transfers, compares, increments and
-decrements, and `SEC` and `CLC`, all of immediates or of bytes that
-code stored. Anything else, a label, and a volatile access make the
+decrements, `AND`, `ORA`, and `EOR`, and `SEC` and `CLC`, all of
+immediates or of bytes that code stored. Anything else, a label, and a volatile access make the
 values unknown, and then the `JMP` stays. A label at the start of the
 function is where the function is entered, so control falls into it,
 and the values there are unknown.
@@ -118,10 +118,29 @@ Entering at the body also skips what the test leaves in the registers
 and the flags, which the body may read, since otherwise the body runs
 only after the test. So the entry `JMP` is left out only when every
 register the test writes, and N, Z, C, and V, are each dead at the
-start of the body. After `LDA i; CMP #1; BCS exit`, C is clear in the
-body, and [carry already known](carry_known.md) may drop the `CLC` of
-an increment there. Entered at the body, the first increment would
-add the carry from before the loop.
+start of the body or hold the same known value before the test as
+after it. After `LDA i; CMP #1; BCS exit`, C is clear in the body, and
+[carry already known](carry_known.md) may drop the `CLC` of an
+increment there. Entered at the body, the first increment would add
+the carry from before the loop. When the carry the test leaves is
+known and the one before the loop isn't, a `CLC` or `SEC` in front of
+the body sets it, 1 byte where the entry took a 2-byte branch or a
+3-byte `JMP`. A counted loop's body often starts by adding to the
+counter that the test loaded into A, and the code in front of the loop
+has just stored the counter's first value from A:
+
+```
+   LDA   #$00
+   STA   __local_fill__x
+   CLC
+.fill@rot@0:
+   ADC   __local_fill__2
+   ...
+   INC   __local_fill__x
+   LDA   __local_fill__x
+   CMP   #$0B
+   BCC   .fill@rot@0
+```
 
 The first pass also skips anything else the test does, so the entry
 `JMP` stays when the test writes memory, with a store or an `INC`,

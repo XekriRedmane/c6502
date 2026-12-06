@@ -17,11 +17,18 @@
 //     EXIT:
 //
 // When the test is known to pass the first time, the entry `JMP` goes
-// too, and the loop is entered at the body. `entry_passes` evaluates
+// too, and the loop is entered at the body. `entry_state` evaluates
 // the test on the constants that the straight-line code in front of the
-// loop leaves in the registers and in memory, and `test_effects_dead`
-// checks that the body doesn't read a register or flag the test sets,
-// and that the test writes no memory and reads no volatile byte.
+// loop leaves in the registers and in memory, and `entry_fixup` checks
+// that the test writes no memory and reads no volatile byte, and that
+// the body finds what the test would have left: each register and flag
+// the test sets is dead at the body, or holds the same known value
+// before the test as after it. A known carry that differs is set with
+// a `CLC` or `SEC` in front of the body, 1 byte in place of the entry's
+// 2-byte branch or 3-byte `JMP`. A counted loop's body often starts by
+// reading the counter the test left in A, which the code in front of
+// the loop has just stored from A, and adds to it with the carry the
+// test's `BCC` left clear.
 //
 // Eligibility
 //
@@ -140,35 +147,6 @@ bool has_side_effect(const ir::Type_instruction& ins) {
   return !isa<ir::Compare, ir::BitTest, ir::SetCarry, ir::ClearCarry, ir::Branch>(ins);
 }
 
-bool test_effects_dead(const InstrVec& instrs, const LabelMap& labels, Span test,
-                       std::size_t body) {
-  for (const auto& ins : test) {
-    if (has_side_effect(ins)) {
-      return false;
-    }
-  }
-  bool a = false;
-  bool x = false;
-  bool y = false;
-  for (const auto& ins : test) {
-    if (const auto* r = dst_reg(ins)) {
-      a = a || isa<ir::A>(*r);
-      x = x || isa<ir::X>(*r);
-      y = y || isa<ir::Y>(*r);
-    }
-    if (sets_up_y(ins)) {
-      y = true;
-    }
-  }
-  if ((a && !a_dead_at(instrs, labels, body)) ||
-      (x && !x_dead_at(instrs, labels, body)) ||
-      (y && !y_dead_at(instrs, labels, body))) {
-    return false;
-  }
-  return flags_dead_at(instrs, labels, body) && c_dead_at(instrs, labels, body) &&
-         v_dead_at(instrs, labels, body);
-}
-
 int reg_index(const ir::Type_operand& op) {
   const auto* r = as<ir::Reg>(op);
   if (r == nullptr) {
@@ -233,6 +211,19 @@ class State {
         set_nz(v);
         return;
       }
+      case ir::Kind_instruction::And:
+      case ir::Kind_instruction::Or: {
+        const bool is_and = isa<ir::And>(ins);
+        const auto& src = is_and ? std::get<ir::And>(ins).src : std::get<ir::Or>(ins).src;
+        const auto& dst = is_and ? std::get<ir::And>(ins).dst : std::get<ir::Or>(ins).dst;
+        logic(dst, value(src), value(dst), is_and ? '&' : '|');
+        return;
+      }
+      case ir::Kind_instruction::Xor: {
+        const auto& x = std::get<ir::Xor>(ins);
+        logic(x.dst, value(x.src1), value(x.src2), '^');
+        return;
+      }
       case ir::Kind_instruction::SetCarry:
         c_ = true;
         return;
@@ -246,6 +237,11 @@ class State {
         return;
     }
   }
+
+  std::optional<int> reg(ir::Kind_reg r) const { return regs_[static_cast<int>(r)]; }
+  std::optional<bool> n() const { return n_; }
+  std::optional<bool> z() const { return z_; }
+  std::optional<bool> c() const { return c_; }
 
   std::optional<bool> branch_taken(const ir::Type_condition& cond) const {
     std::optional<bool> flag;
@@ -300,6 +296,18 @@ class State {
     return std::nullopt;
   }
 
+  // Writes `a op b` to `dst` (A, since `AND`, `ORA`, and `EOR` leave
+  // their result there) and sets N and Z from it.
+  void logic(const ir::Type_operand& dst, std::optional<int> a, std::optional<int> b,
+             char op) {
+    std::optional<int> v;
+    if (a && b) {
+      v = op == '&' ? (*a & *b) : op == '|' ? (*a | *b) : (*a ^ *b);
+    }
+    write(dst, v);
+    set_nz(v);
+  }
+
   void set_nz(std::optional<int> v) {
     if (!v) {
       n_.reset();
@@ -350,8 +358,11 @@ class State {
   std::optional<bool> c_;
 };
 
-bool entry_passes(const InstrVec& instrs, std::size_t l, Span test,
-                  const AsmContext& ctx) {
+// Returns the states in front of the test and after it, when the
+// test's branch out of the loop is known not to be taken the first
+// time, or none.
+std::optional<std::pair<State, State>> entry_state(const InstrVec& instrs, std::size_t l,
+                                                   Span test, const AsmContext& ctx) {
   std::size_t start = l;
   while (start > 0 && !isa<ir::Label, ir::Jump, ir::Branch, ir::Return, ir::Ret>(
                           instrs[start - 1])) {
@@ -361,11 +372,69 @@ bool entry_passes(const InstrVec& instrs, std::size_t l, Span test,
   for (std::size_t k = start; k < l; ++k) {
     state.step(instrs[k]);
   }
+  State before = state;
   for (std::size_t k = 0; k + 1 < test.size(); ++k) {
     state.step(test[k]);
   }
   const auto taken = state.branch_taken(std::get<ir::Branch>(test.back()).cond);
-  return taken.has_value() && !*taken;
+  if (!taken.has_value() || *taken) {
+    return std::nullopt;
+  }
+  return std::make_pair(std::move(before), std::move(state));
+}
+
+// Returns the instructions that go in front of the body when the loop
+// can be entered there, skipping the test, or none when it can't.
+std::optional<InstrVec> entry_fixup(const InstrVec& instrs, const LabelMap& labels, Span test,
+                                    std::size_t body, const State& before,
+                                    const State& after) {
+  for (const auto& ins : test) {
+    if (has_side_effect(ins)) {
+      return std::nullopt;
+    }
+  }
+  bool a = false;
+  bool x = false;
+  bool y = false;
+  for (const auto& ins : test) {
+    if (const auto* r = dst_reg(ins)) {
+      a = a || isa<ir::A>(*r);
+      x = x || isa<ir::X>(*r);
+      y = y || isa<ir::Y>(*r);
+    }
+    if (sets_up_y(ins)) {
+      y = true;
+    }
+  }
+  const auto same = [&](ir::Kind_reg r) {
+    return before.reg(r).has_value() && before.reg(r) == after.reg(r);
+  };
+  if ((a && !same(ir::Kind_reg::A) && !a_dead_at(instrs, labels, body)) ||
+      (x && !same(ir::Kind_reg::X) && !x_dead_at(instrs, labels, body)) ||
+      (y && !same(ir::Kind_reg::Y) && !y_dead_at(instrs, labels, body))) {
+    return std::nullopt;
+  }
+  const bool nz_same = before.n().has_value() && before.z().has_value() &&
+                       before.n() == after.n() && before.z() == after.z();
+  if (!nz_same && !flags_dead_at(instrs, labels, body)) {
+    return std::nullopt;
+  }
+  if (!v_dead_at(instrs, labels, body)) {
+    return std::nullopt;
+  }
+  InstrVec out;
+  if (!(before.c().has_value() && before.c() == after.c()) &&
+      !c_dead_at(instrs, labels, body)) {
+    if (!after.c().has_value()) {
+      return std::nullopt;
+    }
+    if (*after.c()) {
+      out.push_back(ir::SetCarry{});
+    } else {
+      out.push_back(ir::ClearCarry{});
+    }
+  }
+  return out;
 }
 
 std::optional<InstrVec> rotate_one(const InstrVec& instrs, const std::string& fn_name,
@@ -414,9 +483,16 @@ std::optional<InstrVec> rotate_one(const InstrVec& instrs, const std::string& fn
     const bool falls_in =
         l == 0 || !isa<ir::Jump, ir::Return, ir::Ret>(instrs[l - 1]);
     InstrVec entry;
-    if (falls_in && !(entry_passes(instrs, l, test, ctx) &&
-                      test_effects_dead(instrs, labels, test, *end + 1))) {
-      entry.push_back(ir::Jump{.target = jump->target});
+    if (falls_in) {
+      std::optional<InstrVec> fixup;
+      if (auto states = entry_state(instrs, l, test, ctx)) {
+        fixup = entry_fixup(instrs, labels, test, *end + 1, states->first, states->second);
+      }
+      if (fixup) {
+        entry = std::move(*fixup);
+      } else {
+        entry.push_back(ir::Jump{.target = jump->target});
+      }
     }
     InstrVec out;
     out.reserve(instrs.size() + 2);

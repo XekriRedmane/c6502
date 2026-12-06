@@ -490,13 +490,11 @@ get_level_from_keyboard:
    STA   saved_game_colnum
    LDA   #$00
    STA   kbd_entry_index
-   BEQ   .loop@0_start
 .get_level_from_keyboard@rot@0:
    TAX
    LDA   DIGITS,X
    JSR   put_digit
    INC   kbd_entry_index
-.loop@0_start:
    LDA   kbd_entry_index
    CMP   #$03
    BCC   .get_level_from_keyboard@rot@0

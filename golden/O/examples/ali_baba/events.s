@@ -1284,7 +1284,6 @@ init_drop_gold:
    STA   __local_init_drop_gold__mask
    LDY   #$80
    STY   __local_init_drop_gold__2
-   JMP   .i2_loop@13_continue
 .init_drop_gold@rot@5:
    LDA   __local_init_drop_gold__4
    AND   __local_init_drop_gold__mask
@@ -1295,7 +1294,6 @@ init_drop_gold:
    BNE   .i2_loop@13_break
    LSR   __local_init_drop_gold__2
    ROR   __local_init_drop_gold__mask
-.i2_loop@13_continue:
    LDA   __local_init_drop_gold__mask
    ORA   __local_init_drop_gold__2
    BNE   .init_drop_gold@rot@5

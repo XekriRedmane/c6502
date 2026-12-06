@@ -103,6 +103,40 @@ TEST_CASE("rotate_loop_test reads the entry value from memory") {
   CHECK_FALSE(contains(out, ir::Jump{.target = ".top"}));
 }
 
+TEST_CASE("rotate_loop_test enters at a body that reads what the test leaves") {
+  // `x = 0; while (x != 11) ... t + x ...`: the body adds to the A the
+  // test loaded, which A already holds from the store of 0, and with
+  // the carry the compare clears, which a CLC gives in place of the
+  // entry jump.
+  const Instrs test = {mov(data("i"), kA), ir::Compare{.left = kA, .right = imm(11)}};
+  const Instrs body = {ir::Add{.src = data("t"), .dst = kA}, mov(kA, data("i"))};
+  const Instrs out = run(loop({mov(imm(0), kA), mov(kA, data("i"))}, test, body));
+  CHECK(out == Instrs{
+                   mov(imm(0), kA),
+                   mov(kA, data("i")),
+                   ir::ClearCarry{},
+                   label(".f@rot@0"),
+                   ir::Add{.src = data("t"), .dst = kA},
+                   mov(kA, data("i")),
+                   mov(data("i"), kA),
+                   ir::Compare{.left = kA, .right = imm(11)},
+                   ir::Branch{.cond = ir::NE{}, .target = ".f@rot@0"},
+                   label(".exit"),
+                   ir::Return{},
+               });
+  SUBCASE("A holding another value keeps the jump") {
+    const Instrs other =
+        run(loop({mov(imm(0), kA), mov(kA, data("i")), mov(imm(7), kA)}, test, body));
+    CHECK(contains(other, ir::Jump{.target = ".top"}));
+  }
+}
+
+TEST_CASE("rotate_loop_test evaluates an ORA of a known A") {
+  // `ORA #$00` tests the 8 that A holds, so the first test passes.
+  const Instrs out = run(loop({mov(imm(8), kA)}, {ir::Or{.src = imm(0), .dst = kA}}));
+  CHECK_FALSE(contains(out, ir::Jump{.target = ".top"}));
+}
+
 TEST_CASE("rotate_loop_test forgets the entry value at a call") {
   const Instrs out = run(loop({mov(imm(0), kX), ir::Call{.name = "g"}}, kCpx6));
   CHECK(out[2] == ir::Type_instruction{ir::Jump{.target = ".top"}});

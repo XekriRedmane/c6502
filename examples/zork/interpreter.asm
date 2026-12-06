@@ -270,9 +270,9 @@ __main_end	EQU	$0967
 __main_load_end	EQU	$0967
 __text_load	EQU	$0967
 __text_start	EQU	$0967
-__text_size	EQU	$0FE4
-__text_end	EQU	$194B
-__text_load_end	EQU	$194B
+__text_size	EQU	$0FDD
+__text_end	EQU	$1944
+__text_load_end	EQU	$1944
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -612,7 +612,6 @@ get_const_word:
 get_var_content:
    SUBROUTINE
    JSR   get_next_code_byte
-   ORA   #$00
    BNE   .if_end@8
    JMP   pop
 .if_end@8:
@@ -675,7 +674,6 @@ store_result:
    STX   __local_divu16__partial_1
    JSR   get_next_code_byte
    STA   __local_instr_sread__index
-   ORA   #$00
    BNE   .if_else@7
    LDX   __local_divu16__partial_1
    LDA   __local_divu16__partial_0
@@ -725,15 +723,15 @@ do_0op:
    BCS   .default@16
    ASL
    TAY
-   LDA   $0AD7,Y
+   LDA   $0AD3,Y
    PHA
    LDA   .jtab@0,Y
    PHA
    RTS
 .jtab@0:
-   DC.B  $ED, $0A, $F0, $0A, $39, $11, $F6, $0A
-   DC.B  $08, $0B, $F8, $31, $99, $32, $FF, $2B
-   DC.B  $FF, $0A, $8F, $09, $05, $2C, $4C, $12
+   DC.B  $E9, $0A, $EC, $0A, $34, $11, $F2, $0A
+   DC.B  $04, $0B, $F8, $31, $99, $32, $FF, $2B
+   DC.B  $FB, $0A, $8F, $09, $05, $2C, $47, $12
 .case@4:
    JMP   branch@tail1
 .case@5:
@@ -760,16 +758,16 @@ do_1op:
 .lb_skip@0:
    ASL
    TAY
-   LDA   $0B1F,Y
+   LDA   $0B1B,Y
    PHA
    LDA   .jtab@1,Y
    PHA
    RTS
 .jtab@1:
-   DC.B  $3D, $0B, $95, $14, $5C, $15, $68, $15
-   DC.B  $33, $17, $94, $0A, $AF, $0A, $4B, $0B
-   DC.B  $1B, $2C, $31, $13, $53, $0B, $58, $0B
-   DC.B  $5D, $0B, $68, $0B, $70, $0B, $78, $0B
+   DC.B  $39, $0B, $8E, $14, $55, $15, $61, $15
+   DC.B  $2C, $17, $90, $0A, $AB, $0A, $47, $0B
+   DC.B  $1B, $2C, $2C, $13, $4F, $0B, $54, $0B
+   DC.B  $59, $0B, $64, $0B, $6C, $0B, $74, $0B
 .case@18:
    TXA
    ORA   OPERANDS
@@ -823,15 +821,15 @@ do_var:
 .lb_skip@2:
    ASL
    TAY
-   LDA   $0B9B,Y
+   LDA   $0B97,Y
    PHA
    LDA   .jtab@3,Y
    PHA
    RTS
 .jtab@3:
-   DC.B  $AD, $0B, $4E, $0C, $7F, $0C, $5F, $17
-   DC.B  $B0, $2D, $A0, $0C, $A5, $0C, $D1, $18
-   DC.B  $AC, $0C, $B3, $0C
+   DC.B  $A9, $0B, $48, $0C, $79, $0C, $58, $17
+   DC.B  $B0, $2D, $9A, $0C, $9F, $0C, $CA, $18
+   DC.B  $A6, $0C, $AD, $0C
 .case@61:
    LDA   OPERANDS
    ORA   OPERANDS+1
@@ -863,7 +861,6 @@ do_var:
    STA   Z_PC+2
    JSR   get_next_code_byte
    STA   __local_branch__hi
-   ORA   #$00
    BEQ   .i0_if_end@21
    LDY   #$00
    STY   __local_do_2op__2
@@ -1154,19 +1151,19 @@ do_2op:
 .lb_skip@1:
    ASL
    TAY
-   LDA   $0DF2,Y
+   LDA   $0DEC,Y
    PHA
    LDA   .jtab@2,Y
    PHA
    RTS
 .jtab@2:
-   DC.B  $1B, $2C, $22, $0E, $83, $0E, $97, $0E
-   DC.B  $A7, $0E, $B7, $0E, $76, $15, $CE, $0E
-   DC.B  $EB, $0E, $FB, $0E, $D8, $15, $E7, $15
-   DC.B  $FD, $15, $08, $0F, $72, $13, $15, $0F
-   DC.B  $30, $0F, $58, $16, $BB, $16, $FD, $16
-   DC.B  $49, $0F, $57, $0F, $F7, $17, $7B, $18
-   DC.B  $B9, $18
+   DC.B  $1B, $2C, $1C, $0E, $7D, $0E, $91, $0E
+   DC.B  $A1, $0E, $B1, $0E, $6F, $15, $C8, $0E
+   DC.B  $E5, $0E, $F5, $0E, $D1, $15, $E0, $15
+   DC.B  $F6, $15, $02, $0F, $6D, $13, $0F, $0F
+   DC.B  $2A, $0F, $51, $16, $B4, $16, $F6, $16
+   DC.B  $43, $0F, $51, $0F, $F0, $17, $74, $18
+   DC.B  $B2, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1610,6 +1607,7 @@ get_alphabet:
 .if_end@17:
    LDY   #$FF
    STY   SHIFT_ALPHABET
+   TAX
    RTS
 get_next_zchar:
    SUBROUTINE
@@ -2132,7 +2130,6 @@ print_zstring:
    JMP   .loop@0_start
 .if_else@8:
    JSR   get_alphabet
-   ORA   #$00
    BNE   .if_else@10
    LDA   #$5B
 .xjump@0:

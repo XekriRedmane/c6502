@@ -84,6 +84,9 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
     if (d.carry) {
       line += " carry=true";
     }
+    if (d.nz) {
+      line += " nz=true";
+    }
     lines.push_back(std::move(line));
   }
   for (const auto& e : meta.externs) {
@@ -96,6 +99,9 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
     }
     if (e.carry) {
       line += " carry=true";
+    }
+    if (e.nz) {
+      line += " nz=true";
     }
     lines.push_back(std::move(line));
   }
@@ -430,6 +436,7 @@ void parse_record(std::string_view text, LinkMetadata& out) {
     d.pinned = parse_pinned(r, r.get("pinned"));
     d.changes = split_csv(r.get("changes"));
     d.carry = r.is_true("carry");
+    d.nz = r.is_true("nz");
     out.defs.push_back(std::move(d));
   } else if (kind == "ext") {
     if (parts.size() < 3) r.malformed();
@@ -440,6 +447,7 @@ void parse_record(std::string_view text, LinkMetadata& out) {
     e.param_regs = split_csv(r.get("param_regs"));
     e.pinned = parse_pinned(r, r.get("pinned"));
     e.carry = r.is_true("carry");
+    e.nz = r.is_true("nz");
     out.externs.push_back(std::move(e));
   } else if (kind == "share") {
     SlotShare share;

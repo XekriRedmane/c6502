@@ -5,35 +5,38 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 int g0 = 170;
-unsigned char f3(int p0) {
+unsigned char f3(int p0, unsigned char py) {
     unsigned char l0 = (((!g0)) * ((!g0)));
+    l0 += py + (((p0) ^ (p0)));
     return ((p0) % ((((unsigned long)(l0))) | 1));
 }
 long f2(void) {
     long l0 = ((((g0) + (g0))) % ((g0) | 1));
-    unsigned char (*fp)(int) = f3;
-    l0 ^= fp(l0);
+    unsigned char (*fp)(int, unsigned char) = f3;
+    l0 ^= fp(l0, g0);
     g0 += l0;
     return ((((g0) < (l0))) >> ((l0) & 7));
 }
-struct s2 f1(unsigned long p0, unsigned char p1, unsigned long p2) {
+struct s2 f1(unsigned long p0, unsigned char p1, unsigned long p2, unsigned char py) {
     signed char l0 = ((unsigned char)(((0) <= (p2))));
     unsigned int l1 = p1;
+    l0 += py + (((32767) + (255)));
     struct s2 r;
     r.a = (unsigned char)(((((p1) >= (p1))) || (((p1) != (1)))));
     r.b = (signed char)(((((g0) >> ((p0) & 7))) - (((100) >= (p2)))));
     return r;
 }
-unsigned int f0(void) {
+unsigned int f0(unsigned char py) {
     long l0 = ((g0) || (((g0) || (g0))));
     int l1 = ((((l0) >> ((g0) & 7))) % ((100) | 1));
     long l2 = l1;
-    l0 ^= (f1(((l0) > (l2)), ((g0) | (l1)), 7)).b;
+    l0 += py + (((l1) / ((l1) | 1)));
+    l0 ^= (f1(((l0) > (l2)), ((g0) | (l1)), 7, ((l1) == (g0)))).b;
     l0 ^= f2();
     return l1;
 }
 int main(void) {
-    long r = (long)f0();
+    long r = (long)f0(38);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));
 }

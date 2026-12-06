@@ -13,16 +13,17 @@ bool f1(void) {
     g0 += l0;
     return ((((g1) >= (l0))) ^ (g0));
 }
-[[c6502::return_bool_in_carry]] bool f0(int p0, unsigned int p1, unsigned char p2, int p3) {
+[[c6502::return_bool_in_carry]] static bool f0(int p0, unsigned int p1, unsigned char p2, int p3, unsigned char py) {
     unsigned long l0 = (~p1);
     signed char l1 = ((signed char)(((p1) ^ (g0))));
     unsigned int l2 = 2;
     signed char l3 = l0;
     register unsigned char ry = (unsigned char)(l0);
+    l0 += py + (p3);
     return ((((l2) | (g1))) != (l2));
 }
 int main(void) {
-    long r = (long)f0(276, 105, 122, 227);
+    long r = (long)f0(276, 105, 122, 227, 194);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

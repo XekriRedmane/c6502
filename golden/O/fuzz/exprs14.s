@@ -13,24 +13,24 @@ __zpabi_check__v3_0	EQU	$87
 __zpabi_check__v3_1	EQU	$88
 __zpabi_check__v3_2	EQU	$89
 __zpabi_check__v3_3	EQU	$8A
-__zpabi_check__v4	EQU	$8B
-__zpabi_check__v5_0	EQU	$8C
-__zpabi_check__v5_1	EQU	$8D
-__zpabi_check__v5_2	EQU	$8E
-__zpabi_check__v5_3	EQU	$8F
-__local_check__fail_1	EQU	$91
-__local_check__fail_0	EQU	$92
-__local_check__0	EQU	$93
-__local_check__1	EQU	$94
-__local_check__2	EQU	$95
-__local_check__3	EQU	$96
-__local_check__4	EQU	$97
-__local_check__5	EQU	$98
-__local_check__6	EQU	$99
+__zpabi_check__v5_0	EQU	$8B
+__zpabi_check__v5_1	EQU	$8C
+__zpabi_check__v5_2	EQU	$8D
+__zpabi_check__v5_3	EQU	$8E
+__local_check__fail_1	EQU	$90
+__local_check__fail_0	EQU	$91
+__local_check__0	EQU	$92
+__local_check__1	EQU	$93
+__local_check__2	EQU	$94
+__local_check__3	EQU	$95
+__local_check__4	EQU	$96
+__local_check__5	EQU	$97
+__local_check__6	EQU	$98
+__local_check__v4	EQU	$99
 __local_check__v0	EQU	$9A
 
 ; @zp-link-meta-begin
-; def check params=__zpabi_check__v0,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v1_2,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2,__zpabi_check__v5_3 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__v0,__local_check__7,__local_check__8,__local_check__9,__local_check__10 indirect=false in_cycle=false param_regs=A,,,,,,,,,,,,,,,,
+; def check params=__zpabi_check__v0,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v1_2,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2,__zpabi_check__v5_3 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__v4,__local_check__v0,__local_check__7,__local_check__8,__local_check__9,__local_check__10 indirect=false in_cycle=false param_regs=A,,,,,,,,,,,,Y,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
@@ -42,7 +42,8 @@ check:
    SUBROUTINE
 
    STA   __local_check__v0
-   LDA   __zpabi_check__v4
+   STY   __local_check__v4
+   TYA
    BMI   .sx_neg@0
    LDA   #$00
    BEQ   .sx_done@1
@@ -54,7 +55,7 @@ check:
    STA   __local_check__fail_1
    LDA   __zpabi_check__v5_0
    CLC
-   ADC   __zpabi_check__v4
+   ADC   __local_check__v4
    STA   __local_check__1
    LDA   __zpabi_check__v5_1
    ADC   __local_check__0
@@ -194,7 +195,7 @@ check:
    LDA   #$00
    ROL
    STA   __local_check__2
-   LDA   __zpabi_check__v4
+   LDA   __local_check__v4
    LDX   __zpabi_check__v3_0
    BEQ   .shift_done@4
 .shift_loop@3:
@@ -311,7 +312,7 @@ check:
    STX   __local_check__3
    AND   #$3F
    STA   __local_check__2
-   LDA   __zpabi_check__v4
+   LDA   __local_check__v4
    BMI   .sx_neg@15
    LDA   #$00
    BEQ   .sx_done@16
@@ -319,7 +320,7 @@ check:
    LDA   #$FF
 .sx_done@16:
    STA   HARGS+5
-   LDX   __zpabi_check__v4
+   LDX   __local_check__v4
    STX   HARGS+4
    AND   #$3F
    STA   HARGS+6
@@ -353,18 +354,6 @@ check:
 main:
    SUBROUTINE
 
-   LDA   #$20
-   STA   __zpabi_check__v1_2
-   LDA   #$46
-   STA   __zpabi_check__v2_0
-   LDA   #$06
-   STA   __zpabi_check__v2_1
-   LDA   #$80
-   STA   __zpabi_check__v2_2
-   LDA   #$4A
-   STA   __zpabi_check__v2_3
-   LDA   #$0C
-   STA   __zpabi_check__v4
    LDA   #$00
    STA   __zpabi_check__v1_0
    STA   __zpabi_check__v1_1
@@ -375,6 +364,17 @@ main:
    STA   __zpabi_check__v5_0
    STA   __zpabi_check__v5_1
    STA   __zpabi_check__v5_2
-   LDY   #$80
-   STY   __zpabi_check__v5_3
+   LDA   #$20
+   STA   __zpabi_check__v1_2
+   LDA   #$46
+   STA   __zpabi_check__v2_0
+   LDA   #$06
+   STA   __zpabi_check__v2_1
+   LDA   #$4A
+   STA   __zpabi_check__v2_3
+   LDA   #$80
+   STA   __zpabi_check__v2_2
+   STA   __zpabi_check__v5_3
+   LDY   #$0C
+   LDA   #$00
    JMP   check

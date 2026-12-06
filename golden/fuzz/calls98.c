@@ -12,15 +12,16 @@ unsigned _BitInt(56) g2 = 72;
     register unsigned char ry = (unsigned char)(l0);
     return ((unsigned long)(((g0) << ((g1) & 7))));
 }
-unsigned _BitInt(56) f3(register int p0) {
+static unsigned _BitInt(56) f3(register int p0) {
     unsigned long l0 = ((unsigned char)(((255) >= (3))));
     return ((((g0) == (1000))) >= (g2));
 }
-[[c6502::return_bool_in_carry]] bool f2(long p0, unsigned long p1, signed char p2) {
+[[c6502::return_bool_in_carry]] bool f2(long p0, unsigned long p1, signed char p2, unsigned char py) {
     _BitInt(44) l0 = 0;
     int l1 = ((g0) && (((g1) != (p2))));
     unsigned long l2 = ((((g0) < (p0))) & (((signed char)(p1))));
     unsigned long l3 = ((p0) == (g0));
+    l0 += py + (((p0) << ((7) & 7)));
     l3 ^= f3(((p0) % ((p2) | 1)));
     return ((l0) < (((l1) % ((p0) | 1))));
 }
@@ -31,12 +32,13 @@ unsigned long f1(void) {
     unsigned int l3 = ((l0) >= (l1));
     return ((g0) >= (g0));
 }
-struct s3 f0(register unsigned int p0, _BitInt(44) p1, signed char p2) {
+struct s3 f0(register unsigned int p0, _BitInt(44) p1, signed char p2, unsigned char py) {
     long l0 = g0;
     unsigned int l1 = g1;
     unsigned long l2 = ((((p0) - (g2))) * (l1));
     int l3 = ((((l2) < (g0))) <= (((unsigned long)(l0))));
-    l3 ^= f2(((3) - (l1)), ((g0) % ((p0) | 1)), ((3) | (l3)));
+    l0 += py + ((-l3));
+    l3 ^= f2(((3) - (l1)), ((g0) % ((p0) | 1)), ((3) | (l3)), ((g2) >> ((l3) & 7)));
     l0 ^= f1();
     g1 += l0;
     struct s3 r;
@@ -44,7 +46,7 @@ struct s3 f0(register unsigned int p0, _BitInt(44) p1, signed char p2) {
     return r;
 }
 int main(void) {
-    struct s3 m = f0(264, 32, 280);
+    struct s3 m = f0(264, 32, 280, 185);
     long r = ((long)m.a);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));

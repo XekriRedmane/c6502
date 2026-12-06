@@ -1861,11 +1861,11 @@ f1:
    LDA   SSP+1
    STA   FP+1
 
-   LDY   #$A2
+   LDY   #$A4
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$A3
+   LDY   #$A5
    LDA   (FP),Y
    LDY   #$02
    STA   (FP),Y
@@ -1898,7 +1898,7 @@ f1:
    LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   LDY   #$9E
+   LDY   #$A0
    LDA   (FP),Y
    BEQ   .and_false@10
    LDY   #$06
@@ -1953,19 +1953,19 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$9F
+   LDY   #$A1
    LDA   (FP),Y
    LDY   #$0E
    AND   (FP),Y
    LDY   #$11
    STA   (FP),Y
-   LDY   #$A0
+   LDY   #$A2
    LDA   (FP),Y
    LDY   #$0F
    AND   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   LDY   #$A1
+   LDY   #$A3
    LDA   (FP),Y
    LDY   #$10
    AND   (FP),Y
@@ -2064,7 +2064,7 @@ f1:
 .sx_done@95:
    LDY   #$22
    STA   (FP),Y
-   LDY   #$9E
+   LDY   #$A0
    LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
@@ -2228,7 +2228,7 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$A8
+   LDY   #$9E
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -2259,19 +2259,19 @@ f1:
    LDY   #$41
    LDA   (FP),Y
    SEC
-   LDY   #$A2
+   LDY   #$A4
    SBC   (FP),Y
    LDY   #$42
    LDA   (FP),Y
-   LDY   #$A3
+   LDY   #$A5
    SBC   (FP),Y
    LDY   #$43
    LDA   (FP),Y
-   LDY   #$A4
+   LDY   #$A6
    SBC   (FP),Y
    LDY   #$44
    LDA   (FP),Y
-   LDY   #$A5
+   LDY   #$A7
    SBC   (FP),Y
    LDA   #$00
    ROL
@@ -2293,7 +2293,7 @@ f1:
    ADC   (FP),Y
    LDY   #$48
    STA   (FP),Y
-   LDY   #$A8
+   LDY   #$9E
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -2480,11 +2480,11 @@ f1:
    LDA   (FP),Y
    LDY   #$66
    STA   (FP),Y
-   LDY   #$A6
+   LDY   #$A8
    LDA   (FP),Y
    LDY   #$67
    STA   (FP),Y
-   LDY   #$A7
+   LDY   #$A9
    LDA   (FP),Y
    LDY   #$68
    STA   (FP),Y
@@ -2534,7 +2534,7 @@ f1:
 .sx_done@109:
    LDY   #$6F
    STA   (FP),Y
-   LDY   #$9E
+   LDY   #$A0
    LDA   (FP),Y
    LDY   #$70
    STA   (FP),Y
@@ -2549,20 +2549,20 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$9F
+   LDY   #$A1
    LDA   (FP),Y
    CLC
    LDY   #$70
    ADC   (FP),Y
    LDY   #$73
    STA   (FP),Y
-   LDY   #$A0
+   LDY   #$A2
    LDA   (FP),Y
    LDY   #$71
    ADC   (FP),Y
    LDY   #$74
    STA   (FP),Y
-   LDY   #$A1
+   LDY   #$A3
    LDA   (FP),Y
    LDY   #$72
    ADC   (FP),Y
@@ -2754,7 +2754,7 @@ f1:
 .if_end@12:
    LDA   g0
    BEQ   .and_false@14
-   LDY   #$A6
+   LDY   #$A8
    LDA   (FP),Y
    INY
    ORA   (FP),Y

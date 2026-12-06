@@ -4,11 +4,11 @@ unsigned int g1 = 58;
     long l0 = ((((p1) == (p0))) * (((1000) == (p0))));
     return p1;
 }
-[[c6502::return_bool_in_carry]] bool f3(unsigned long p0, unsigned long p1, signed char p2, unsigned int p3) {
+[[c6502::return_bool_in_carry]] static bool f3(unsigned long p0, unsigned long p1, signed char p2, unsigned int p3) {
     long l0 = g0;
     return ((((3) * (g1))) <= (((p0) - (1))));
 }
-unsigned long f2(register int p0, signed char p1, unsigned char p2, long p3) {
+static unsigned long f2(register int p0, signed char p1, unsigned char p2, long p3) {
     unsigned char l0 = g0;
     unsigned char l1 = (~p0);
     unsigned int l2 = ((p3) >= (((255) / ((p3) | 1))));
@@ -17,7 +17,7 @@ unsigned long f2(register int p0, signed char p1, unsigned char p2, long p3) {
     g1 += l2;
     return p0;
 }
-int f1(int p0, unsigned long p1, int * pp) {
+static int f1(int * pp, int p0, unsigned long p1) {
     signed char l0 = ((((p0) < (p1))) || (((p0) % ((p0) | 1))));
     unsigned long l1 = ((((g0) && (l0))) | (((p1) / ((p1) | 1))));
     register unsigned char ry = (unsigned char)(l0);
@@ -26,18 +26,19 @@ int f1(int p0, unsigned long p1, int * pp) {
     l1 ^= f2(((p1) >= (ry)), g1, ((l1) | (p1)), ((g1) - (l1)));
     return ((p0) | (((p0) & (p0))));
 }
-unsigned long f0(unsigned char p0, unsigned long p1, int * pp) {
+unsigned long f0(int * pp, unsigned char p0, unsigned long p1, unsigned char py) {
     long l0 = ((((unsigned char)(p0))) >= (((g0) >> ((g1) & 7))));
     long l1 = p1;
     long l2 = l1;
     *pp += (int)(((l2) <= (7)));
+    l0 += py + (((g0) <= (l0)));
     l0 ^= f3(((1000) < (p1)), ((1000) << ((g1) & 7)), ((g1) % ((255) | 1)), ((255) << ((p1) & 7)));
     g1 += l0;
     return ((p0) / ((((p1) | (7))) | 1));
 }
 int main(void) {
     int mbox = 5;
-    long r = (long)f0(61, 254, &mbox);
+    long r = (long)f0(&mbox, 61, 254, 250);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

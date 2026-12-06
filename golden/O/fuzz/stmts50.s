@@ -58,8 +58,8 @@ __local_mix__3	EQU	$AB
 
 ; @zp-link-meta-begin
 ; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__p11_2,__zpabi_f10__p11_3,__zpabi_f10__pp12_0,__zpabi_f10__pp12_1 locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3 indirect=false in_cycle=false
-; def f16 params= locals=__local_f16__w19,__local_f16__0,__local_f16__1,__local_f16__2,__local_f16__3,__local_f16__4,__local_f16__5,__local_f16__6,__local_f16__7,__local_f16__8,__local_f16__9,__local_f16__10,__local_f16__11,__local_f16__12,__local_f16__13,__local_f16__14,__local_f16__15,__local_f16__16,__local_f16__17 indirect=false in_cycle=false
-; def f20 params= locals=__local_f20__0,__local_f20__1,__local_f20__l22_0,__local_f20__l22_1,__local_f20__2,__local_f20__3,__local_f20__i24,__local_f20__4,__local_f20__5,__local_f20__6,__local_f20__7 indirect=false in_cycle=false
+; def f16 params= locals=__local_f16__w19,__local_f16__0,__local_f16__1,__local_f16__2,__local_f16__3,__local_f16__4,__local_f16__5,__local_f16__6,__local_f16__7,__local_f16__8,__local_f16__9,__local_f16__10,__local_f16__11,__local_f16__12,__local_f16__13,__local_f16__14,__local_f16__15,__local_f16__16,__local_f16__17 indirect=false in_cycle=false nz=true
+; def f20 params= locals=__local_f20__0,__local_f20__1,__local_f20__l22_0,__local_f20__l22_1,__local_f20__2,__local_f20__3,__local_f20__i24,__local_f20__4,__local_f20__5,__local_f20__6,__local_f20__7 indirect=false in_cycle=false nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -734,6 +734,7 @@ f20:
    DEY
    STY   g3+1
    STA   g3
+   TAX
    RTS
 .case@15:
    LDA   #$00

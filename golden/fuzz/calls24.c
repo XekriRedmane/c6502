@@ -14,22 +14,25 @@ int f5(void) {
     unsigned int l3 = ((255) >> ((((l0) >> ((3) & 7))) & 7));
     return g0;
 }
-int f4(void) {
+int f4(unsigned char py) {
     int l0 = ((int)(((g1) > (g1))));
+    l0 += py + (((g0) ^ (2)));
     return 1000;
 }
-bool f3(long p0, unsigned char p1) {
+static bool f3(long p0, unsigned char p1, unsigned char py) {
     unsigned char l0 = ((((g1) / ((p0) | 1))) != (((unsigned long)(32767))));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += py + (((l0) <= (2)));
     return ((p1) << ((((g2) >> ((l0) & 7))) & 7));
 }
-struct s4 f2(unsigned long p0, unsigned int p1, unsigned long p2) {
+struct s4 f2(unsigned long p0, unsigned int p1, unsigned long p2, unsigned char py) {
     unsigned int l0 = ((((100) % ((g1) | 1))) >> ((p2) & 7));
     unsigned char l1 = (~3);
     unsigned int l2 = l1;
     long l3 = (((-p2)) < (((g0) ^ (l1))));
     register unsigned char ry = (unsigned char)(l0);
-    l1 ^= f3(g1, ((l3) > (g0)));
+    l0 += py + (((l1) | (g0)));
+    l1 ^= f3(g1, ((l3) > (g0)), ((l2) & (g1)));
     l3 ^= f5();
     g1 += l3;
     struct s4 r;
@@ -37,12 +40,12 @@ struct s4 f2(unsigned long p0, unsigned int p1, unsigned long p2) {
     r.b = (int)(((p1) && (((p0) && (1)))));
     return r;
 }
-bool f1(int * pp) {
+static bool f1(int * pp) {
     unsigned char l0 = ((((g2) << ((g0) & 7))) <= (((2) % ((g2) | 1))));
     long l1 = 3;
     unsigned int l2 = ((((g1) > (3))) | (((g2) ^ (g1))));
     *pp += (int)(((l0) - (32767)));
-    if (f3((((*pp)) ^ (l2)), (~0))) l2 += 3; else l2 ^= 5;
+    if (f3((((*pp)) ^ (l2)), (~0), ((g2) || (g1)))) l2 += 3; else l2 ^= 5;
     g0 += l2;
     return ((((100) + (g1))) < (((l1) & (l2))));
 }
@@ -51,7 +54,7 @@ unsigned char f0(unsigned long p0, signed char p1) {
     unsigned char l1 = ((((g0) % ((p0) | 1))) >= (((g2) & (l0))));
     long l2 = ((((p0) >> ((l1) & 7))) ^ (p0));
     unsigned int l3 = ((((p0) >= (g2))) <= (((l0) <= (l1))));
-    struct s4 t0 = f2(((1) % ((0) | 1)), l2, ((long)(g0)));
+    struct s4 t0 = f2(((1) % ((0) | 1)), l2, ((long)(g0)), l2);
     l2 ^= ((long)t0.a + (long)t0.b);
     g0 += l2;
     return ((l3) || (((32767) % ((l0) | 1))));

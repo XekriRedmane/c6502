@@ -17,7 +17,7 @@ __local_f3__2	EQU	$82
 ; call f0 -> f2
 ; call f1 -> f2
 ; call main -> f0
-; item f3 section=.text local=false zero=false
+; item f3 section=.text local=true zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false

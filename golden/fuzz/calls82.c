@@ -43,16 +43,17 @@ bool f1(void) {
     l3 += rec(3, (int)(((g0) >= (g1))));
     return ((((l1) - (g0))) | (((l0) == (7))));
 }
-[[c6502::return_bool_in_carry]] bool f0(_BitInt(60) p0, unsigned char p1, unsigned int p2) {
+[[c6502::return_bool_in_carry]] bool f0(_BitInt(60) p0, unsigned char p1, unsigned int p2, unsigned char py) {
     unsigned long l0 = ((((p2) > (p1))) == (((p1) != (p2))));
     unsigned long l1 = ((unsigned _BitInt(26))(((p2) % ((p0) | 1))));
     signed char l2 = ((((unsigned _BitInt(26))(g1))) ^ (((2) * (g1))));
     unsigned char l3 = ((((l1) > (255))) == (((p2) <= (255))));
+    l0 += py + (l3);
     l0 += rec(3, (int)(((2) | (p1))));
     return l3;
 }
 int main(void) {
-    long r = (long)f0(299, 87, 19);
+    long r = (long)f0(299, 87, 19, 286);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

@@ -18,7 +18,6 @@ BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
 __local_random_events__i	EQU	$80
-__zpabi_modify_current_stats__add	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_adj_drop__0	EQU	$81
@@ -239,21 +238,21 @@ CLREOL	EQU	$FC9C
 WAIT	EQU	$FCA8
 
 ; @zp-link-meta-begin
-; def adj_drop params=__zpabi_adj_drop__down locals=__local_adj_drop__0,__local_adj_drop__1,__local_adj_drop__down indirect=false in_cycle=false param_regs=A
-; def adj_drop_dec params= locals=__local_adj_drop_dec__0 indirect=false in_cycle=false
-; def adj_drop_inc params= locals=__local_adj_drop_inc__0 indirect=false in_cycle=false
+; def adj_drop params=__zpabi_adj_drop__down locals=__local_adj_drop__0,__local_adj_drop__1,__local_adj_drop__down indirect=false in_cycle=false param_regs=A nz=true
+; def adj_drop_dec params= locals=__local_adj_drop_dec__0 indirect=false in_cycle=false nz=true
+; def adj_drop_inc params= locals=__local_adj_drop_inc__0 indirect=false in_cycle=false nz=true
 ; def check_can_leave params= locals=__local_check_can_leave__0,__local_check_can_leave__1 indirect=false in_cycle=false carry=true
 ; def check_location_match params= locals=__local_check_location_match__0 indirect=false in_cycle=false
 ; def check_scene_events params= locals= indirect=false in_cycle=false
-; def drop_gold_exec params= locals=__local_drop_gold_exec__0,__local_drop_gold_exec__1 indirect=false in_cycle=false
+; def drop_gold_exec params= locals=__local_drop_gold_exec__0,__local_drop_gold_exec__1 indirect=false in_cycle=false nz=true
 ; def event_faction_scene_cont params=__zpabi_event_faction_scene_cont__index locals=__local_event_faction_scene_cont__0,__local_event_faction_scene_cont__1,__local_event_faction_scene_cont__index indirect=false in_cycle=false param_regs=A
 ; def event_spawn_mob params= locals=__local_event_spawn_mob__0,__local_event_spawn_mob__index indirect=false in_cycle=false
 ; def find_mob_by_faction params=__zpabi_find_mob_by_faction__faction locals=__local_find_mob_by_faction__link,__local_find_mob_by_faction__faction indirect=false in_cycle=false param_regs=A carry=true
-; def flush_pending_xp params= locals=__local_flush_pending_xp__0,__local_flush_pending_xp__1,__local_flush_pending_xp__2 indirect=false in_cycle=false
+; def flush_pending_xp params= locals=__local_flush_pending_xp__0,__local_flush_pending_xp__1,__local_flush_pending_xp__2 indirect=false in_cycle=false nz=true
 ; def inc_stat params=__zpabi_inc_stat__field_0,__zpabi_inc_stat__field_1 locals=__local_inc_stat__0,__local_inc_stat__1,__local_inc_stat__field,__local_inc_stat__2 indirect=false in_cycle=false param_regs=A,X
 ; def init_drop_display params= locals=__local_init_drop_display__0,__local_init_drop_display__1,__local_init_drop_display__i indirect=false in_cycle=false
-; def init_drop_gold params= locals=__local_init_drop_gold__0,__local_init_drop_gold__1,__local_init_drop_gold__mask,__local_init_drop_gold__2,__local_init_drop_gold__3,__local_init_drop_gold__4 indirect=false in_cycle=false
-; def pick_random_char params= locals=__local_pick_random_char__0,__local_pick_random_char__1 indirect=false in_cycle=false
+; def init_drop_gold params= locals=__local_init_drop_gold__0,__local_init_drop_gold__1,__local_init_drop_gold__mask,__local_init_drop_gold__2,__local_init_drop_gold__3,__local_init_drop_gold__4 indirect=false in_cycle=false nz=true
+; def pick_random_char params= locals=__local_pick_random_char__0,__local_pick_random_char__1 indirect=false in_cycle=false nz=true
 ; def pick_random_mob params= locals=__local_pick_random_mob__index,__local_pick_random_mob__0,__local_pick_random_mob__1,__local_pick_random_mob__2,__local_pick_random_mob__remaining indirect=false in_cycle=false
 ; def pickup_treasure params=__zpabi_pickup_treasure__ev_0,__zpabi_pickup_treasure__ev_1 locals=__local_pickup_treasure__gold_hi,__local_pickup_treasure__0,__local_pickup_treasure__i,__local_pickup_treasure__1,__local_pickup_treasure__2,__local_pickup_treasure__ev,__local_pickup_treasure__3 indirect=false in_cycle=false param_regs=A,X
 ; def process_char_events params=__zpabi_process_char_events__index locals=__local_process_char_events__0,__local_process_char_events__e,__local_process_char_events__1,__local_process_char_events__index indirect=false in_cycle=false param_regs=A
@@ -274,38 +273,38 @@ WAIT	EQU	$FCA8
 ; ext VTABZ params=__zpabi_VTABZ__row param_regs=A
 ; ext WAIT params=__zpabi_WAIT__a param_regs=A
 ; ext ai_choose_target params=
-; ext anim_check_frame params=
-; ext anim_tick_and_wait params=
+; ext anim_check_frame params= nz=true
+; ext anim_tick_and_wait params= nz=true
 ; ext appearance_to_fontchar params=__zpabi_appearance_to_fontchar__appearance param_regs=A
 ; ext apply_damage_to_current params=__zpabi_apply_damage_to_current__damage param_regs=A
-; ext attack_down params=
-; ext attack_left params=
-; ext attack_right params=
-; ext attack_up params=
+; ext attack_down params= nz=true
+; ext attack_left params= nz=true
+; ext attack_right params= nz=true
+; ext attack_up params= nz=true
 ; ext auto_heal params=
 ; ext border_anim_step params=
-; ext browse_handler params=
-; ext cancel_scenario params=
-; ext char_select_here params=
-; ext char_select_home params=
-; ext char_select_init params=
-; ext char_select_next params=
-; ext char_select_prev params=
-; ext check_adjacent_threats params=__zpabi_check_adjacent_threats__pos param_regs=A
+; ext browse_handler params= nz=true
+; ext cancel_scenario params= nz=true
+; ext char_select_here params= nz=true
+; ext char_select_home params= nz=true
+; ext char_select_init params= nz=true
+; ext char_select_next params= nz=true
+; ext char_select_prev params= nz=true
+; ext check_adjacent_threats params=__zpabi_check_adjacent_threats__pos param_regs=A nz=true
 ; ext check_at_boundary params=__zpabi_check_at_boundary__pos param_regs=A
 ; ext check_attack_eligible params= carry=true
-; ext check_encounter params=__zpabi_check_encounter__pos param_regs=A
+; ext check_encounter params=__zpabi_check_encounter__pos param_regs=A nz=true
 ; ext check_hostile params=__zpabi_check_hostile__other_0,__zpabi_check_hostile__other_1 param_regs=A,X carry=true
-; ext check_threats_here params=
+; ext check_threats_here params= nz=true
 ; ext clamp_char_field params=
 ; ext classify_entity_type params=__zpabi_classify_entity_type__e_0,__zpabi_classify_entity_type__e_1 param_regs=A,X
 ; ext clear_map params=
 ; ext clear_restricted params=
 ; ext cold_restart params=
-; ext colrow_to_pos params=__zpabi_colrow_to_pos__col,__zpabi_colrow_to_pos__row param_regs=A,X
+; ext colrow_to_pos params=__zpabi_colrow_to_pos__col,__zpabi_colrow_to_pos__row param_regs=A,X nz=true
 ; ext commit_move params=
-; ext configure_input params=
-; ext continue_game params=
+; ext configure_input params= nz=true
+; ext continue_game params= nz=true
 ; ext dec_threshold_wrap params=
 ; ext delay_with_animation params=
 ; ext disk_read params= carry=true
@@ -314,59 +313,59 @@ WAIT	EQU	$FCA8
 ; ext display_char_stats params=
 ; ext display_message params=__zpabi_display_message__index param_regs=A
 ; ext display_message_loop params=__zpabi_display_message_loop__msg_0,__zpabi_display_message_loop__msg_1 param_regs=A,X
-; ext display_shop params=__zpabi_display_shop__ev_0,__zpabi_display_shop__ev_1 param_regs=A,X
+; ext display_shop params=__zpabi_display_shop__ev_0,__zpabi_display_shop__ev_1 param_regs=A,X nz=true
 ; ext display_status_bar params=
 ; ext draw_blink_alt params=
 ; ext draw_blink_normal params=
 ; ext draw_char_at_pos params=__zpabi_draw_char_at_pos__pos param_regs=A
-; ext enter_char_select params=
+; ext enter_char_select params= nz=true
 ; ext enter_combat_state params=__zpabi_enter_combat_state__pos param_regs=A
 ; ext enter_location params=
-; ext enter_save_game_slot params=
-; ext enter_scenario_disk params=
+; ext enter_save_game_slot params= nz=true
+; ext enter_scenario_disk params= nz=true
 ; ext fill_map params=
-; ext find_attack_target params=
+; ext find_attack_target params= nz=true
 ; ext find_entity_at_pos params=__zpabi_find_entity_at_pos__pos param_regs=A
 ; ext find_first_pc params= carry=true
-; ext find_nearest_event params=
+; ext find_nearest_event params= nz=true
 ; ext find_next_pc_wrap params=
 ; ext find_prev_pc params=
 ; ext first_group_member params=
 ; ext font_pos_to_text_pos params=
-; ext format_scenario_disk params=
+; ext format_scenario_disk params= nz=true
 ; ext game_init params=
 ; ext get_char_record params=__zpabi_get_char_record__index param_regs=A
-; ext get_entity_fontchar params=__zpabi_get_entity_fontchar__e_0,__zpabi_get_entity_fontchar__e_1 param_regs=A,X
+; ext get_entity_fontchar params=__zpabi_get_entity_fontchar__e_0,__zpabi_get_entity_fontchar__e_1 param_regs=A,X nz=true
 ; ext get_input_table_ptr params=
 ; ext get_mob_data params=__zpabi_get_mob_data__index param_regs=A
 ; ext handle_encounter params=__zpabi_handle_encounter__ev_0,__zpabi_handle_encounter__ev_1 param_regs=A,X
-; ext handle_event_slot params=__zpabi_handle_event_slot__ev_0,__zpabi_handle_event_slot__ev_1 param_regs=A,X
-; ext handle_mob_encounter params=
+; ext handle_event_slot params=__zpabi_handle_event_slot__ev_0,__zpabi_handle_event_slot__ev_1 param_regs=A,X nz=true
+; ext handle_mob_encounter params= nz=true
 ; ext hrcg_cout params=__zpabi_hrcg_cout__c param_regs=A
 ; ext hrcg_init params=
 ; ext idle_anim_handler params=
 ; ext inc_threshold_wrap params=
 ; ext init_attack_display params=
-; ext init_char_select params=
-; ext init_world params=
-; ext input_loop params=__zpabi_input_loop__m_0,__zpabi_input_loop__m_1 param_regs=A,X
+; ext init_char_select params= nz=true
+; ext init_world params= nz=true
+; ext input_loop params=__zpabi_input_loop__m_0,__zpabi_input_loop__m_1 param_regs=A,X nz=true
 ; ext integrity_fail params=
 ; ext load_char_name_ptr params=
 ; ext load_char_to_fa params=__zpabi_load_char_to_fa__index param_regs=A
 ; ext main params=
-; ext manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from param_regs=A,X
-; ext menu_attack_target params=
-; ext menu_check_attack params=
-; ext menu_drop_dec params=
-; ext menu_drop_gold params=
-; ext menu_drop_inc params=
-; ext menu_game_settings params=
-; ext menu_game_settings_enter params=
-; ext menu_other_options params=
-; ext menu_see_your_lot params=
-; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,
+; ext manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from param_regs=A,X nz=true
+; ext menu_attack_target params= nz=true
+; ext menu_check_attack params= nz=true
+; ext menu_drop_dec params= nz=true
+; ext menu_drop_gold params= nz=true
+; ext menu_drop_inc params= nz=true
+; ext menu_game_settings params= nz=true
+; ext menu_game_settings_enter params= nz=true
+; ext menu_other_options params= nz=true
+; ext menu_see_your_lot params= nz=true
+; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,Y
 ; ext next_group_member params=
-; ext npc_move_ai params=
+; ext npc_move_ai params= nz=true
 ; ext num_to_decimal params=__zpabi_num_to_decimal__value_0,__zpabi_num_to_decimal__value_1,__zpabi_num_to_decimal__out_0,__zpabi_num_to_decimal__out_1 param_regs=A,X,,
 ; ext pick_random_member params=
 ; ext pos_to_colrow params=__zpabi_pos_to_colrow__pos param_regs=A
@@ -379,8 +378,8 @@ WAIT	EQU	$FCA8
 ; ext print_member_name params=
 ; ext print_mob_name params=
 ; ext print_string params=__zpabi_print_string__s_0,__zpabi_print_string__s_1 param_regs=A,X
-; ext random_in_range params=__zpabi_random_in_range__limit param_regs=A
-; ext read_keyboard params=
+; ext random_in_range params=__zpabi_random_in_range__limit param_regs=A nz=true
+; ext read_keyboard params= nz=true
 ; ext render_font_char params=
 ; ext render_font_char_direct params=__zpabi_render_font_char_direct__charset_sel param_regs=A
 ; ext reorder_char params=__zpabi_reorder_char__m_0,__zpabi_reorder_char__m_1 param_regs=A,X
@@ -390,12 +389,12 @@ WAIT	EQU	$FCA8
 ; ext retire_character params=
 ; ext run_chain params=__zpabi_run_chain__state param_regs=A
 ; ext rwts_dispatch params=__zpabi_rwts_dispatch__command param_regs=A carry=true
-; ext save_game params=
+; ext save_game params= nz=true
 ; ext scene_loop params=__zpabi_scene_loop__scene param_regs=A
 ; ext scene_setup params=
 ; ext scroll_status_line params=
-; ext select_combat_target params=
-; ext select_someone_else params=
+; ext select_combat_target params= nz=true
+; ext select_someone_else params= nz=true
 ; ext set_blink_target params=
 ; ext set_char_state params=__zpabi_set_char_state__state param_regs=A
 ; ext set_cursor_row21 params=
@@ -403,33 +402,33 @@ WAIT	EQU	$FCA8
 ; ext set_restricted params=
 ; ext set_text_window_bottom params=
 ; ext set_text_window_wrap params=
-; ext settings_danger_down params=
-; ext settings_danger_up params=
+; ext settings_danger_down params= nz=true
+; ext settings_danger_up params= nz=true
 ; ext settings_display_init params=
-; ext settings_speed_down params=
-; ext settings_speed_up params=
+; ext settings_speed_down params= nz=true
+; ext settings_speed_up params= nz=true
 ; ext setup_char_sprite params=
 ; ext setup_input params=__zpabi_setup_input__m_0,__zpabi_setup_input__m_1 param_regs=A,X
 ; ext setup_scene_display params=
 ; ext setup_text_pos params=__zpabi_setup_text_pos__name_0,__zpabi_setup_text_pos__name_1 param_regs=A,X
 ; ext setup_text_pos_col20 params=__zpabi_setup_text_pos_col20__name_0,__zpabi_setup_text_pos_col20__name_1 param_regs=A,X
-; ext shop_buy_handler params=
+; ext shop_buy_handler params= nz=true
 ; ext show_locked_msg params=
-; ext slot_dec_enter params=
-; ext slot_dec_reenter params=
-; ext slot_inc_enter params=
-; ext slot_inc_reenter params=
+; ext slot_dec_enter params= nz=true
+; ext slot_dec_reenter params= nz=true
+; ext slot_inc_enter params= nz=true
+; ext slot_inc_reenter params= nz=true
 ; ext start_combat params=
-; ext start_game_input params=
-; ext step_prng params=
-; ext teardown_input params=
+; ext start_game_input params= nz=true
+; ext step_prng params= nz=true
+; ext teardown_input params= nz=true
 ; ext text_renderer params=
 ; ext text_renderer_no_pause params=
 ; ext tick_anim_counter params=
 ; ext timed_wait params=
-; ext toggle_sound params=
+; ext toggle_sound params= nz=true
 ; ext tune_player params=__zpabi_tune_player__tune,__zpabi_tune_player__strength param_regs=A,X
-; ext use_scenario_disk params=
+; ext use_scenario_disk params= nz=true
 ; ext verify_disk_io params=
 ; ext verify_integrity params=
 ; call adj_drop -> init_drop_gold
@@ -738,7 +737,6 @@ pickup_treasure:
    JSR   inc_stat
    LDA   #$03
    JSR   random_in_range
-   ORA   #$00
    BEQ   .if_end@14
    RTS
 .if_end@14:
@@ -827,10 +825,8 @@ pickup_treasure:
    STA   __local_pickup_treasure__1
    LDA   (__local_pickup_treasure__ev),Y
    STA   __local_pickup_treasure__2
-   LDA   #$01
-   STA   __zpabi_modify_current_stats__add
    LDX   __local_pickup_treasure__1
-   LDA   __local_pickup_treasure__2
+   DEY
    JSR   modify_current_stats
    LDY   #$04
    LDA   (ENTITY_PTR),Y
@@ -917,7 +913,6 @@ pick_random_mob:
 .vthread@0:
    JSR   random_in_range
    STA   __local_pick_random_mob__remaining
-   ORA   #$00
    BEQ   .loop@7_start
    LDA   #$01
    STA   __local_pick_random_mob__index
@@ -1423,10 +1418,9 @@ adj_drop_dec:
 drop_gold_exec:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __zpabi_modify_current_stats__add
-   LDX   DROP_AMOUNT+1
    LDA   DROP_AMOUNT
+   LDX   DROP_AMOUNT+1
+   LDY   #$00
    JSR   modify_current_stats
    LDA   #$19
    JSR   random_in_range

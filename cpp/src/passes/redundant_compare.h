@@ -21,6 +21,16 @@ namespace c6502::passes {
 // zero-page globals.
 asm_ast::Program apply_redundant_compare(asm_ast::Program prog, const AsmContext& ctx);
 
+// Drops each compare of a register with 0, and each `ORA #$00`, `AND
+// #$FF`, and `EOR #$00`, whose flags the instruction that set the
+// register already set, as `apply_redundant_compare` does, where a call
+// of a function in `ctx.nz_returns` counts as setting N and Z from A.
+// It runs after every pass that may put an instruction between a call
+// and the test of its result, such as the `LDX` that restores a loop
+// counter in X after the call (`loop_counter_to_x`), since those passes
+// take the flags to be dead after a call.
+asm_ast::Program apply_tests_after_nz_calls(asm_ast::Program prog, const AsmContext& ctx);
+
 namespace redundant_compare {
 
 // The operand `Reg(A)`.
@@ -56,8 +66,11 @@ LabelRefs refs_with_tables(Instrs instrs);
 // instruction before it. Every one of them must have set the flags
 // from `reg`. A label it meets twice, a label a `JumpTable` or a label
 // operand names, and the function's start all count as not.
+//
+// With `ctx`, a call of a function that `ctx` says returns its byte with
+// N and Z set from it sets the flags from A.
 bool flags_from(Instrs instrs, std::size_t c, const asm_ast::Type_operand& reg,
-                const LabelRefs* refs = nullptr);
+                const LabelRefs* refs = nullptr, const AsmContext* ctx = nullptr);
 
 }  // namespace redundant_compare
 

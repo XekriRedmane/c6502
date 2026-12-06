@@ -11,15 +11,16 @@ signed char f5(unsigned long p0, unsigned int p1) {
     unsigned char l0 = ((g1) == (100));
     return g2;
 }
-struct s2 f4(unsigned char p0) {
+struct s2 f4(unsigned char p0, unsigned char py) {
     unsigned char l0 = ((((1000) | (g2))) & (((g0) | (1000))));
     int l1 = ((2) | (((unsigned int)(l0))));
+    l0 += py + (((g2) & (255)));
     signed char (*fp)(unsigned long, unsigned int) = f5;
     l0 ^= fp(((g1) <= (p0)), ((long)(g0)));
     g2 += l0;
     return (struct s2){(unsigned char)(((((32767) << ((g2) & 7))) >> ((((g0) > (p0))) & 7))), (signed char)(((signed char)(((g2) > (7)))))};
 }
-unsigned long f3(void) {
+static unsigned long f3(void) {
     signed char l0 = ((((int)(g0))) >= (((g2) < (g0))));
     return ((l0) || (((g1) < (l0))));
 }
@@ -33,7 +34,7 @@ bool f2(int * pp) {
     for (int it = 0; it < 3; it++) l3 += (fp(((signed char)(l1)), g2)) + it;
     return ((_BitInt(16))((((*pp)) >> ((g1) & 7))));
 }
-struct s3 f1(void) {
+static struct s3 f1(void) {
     unsigned int l0 = ((((g0) * (g0))) != ((!g2)));
     long l1 = ((((l0) * (g2))) < (((g2) | (255))));
     unsigned long l2 = (((-255)) % ((((unsigned int)(g2))) | 1));
@@ -46,15 +47,16 @@ struct s3 f1(void) {
     l3 += box2;
     return (struct s3){(int)(((((int)(0))) << ((g1) & 7)))};
 }
-[[c6502::return_bool_in_carry]] bool f0(void) {
+[[c6502::return_bool_in_carry]] bool f0(unsigned char py) {
     unsigned _BitInt(26) l0 = ((unsigned char)(((g1) / ((g1) | 1))));
+    l0 += py + (((l0) & (g2)));
     for (int it = 0; it < 3; it++) { struct s3 t0 = f1(); l0 += ((long)t0.a) + it; }
     g1 += l0;
-    for (int it = 0; it < 3; it++) { struct s2 t1 = f4(((g1) || (g1))); l0 += ((long)t1.a + (long)t1.b) + it; }
+    for (int it = 0; it < 3; it++) { struct s2 t1 = f4(((g1) || (g1)), g0); l0 += ((long)t1.a + (long)t1.b) + it; }
     return ((((g1) & (g2))) | (((g2) ^ (l0))));
 }
 int main(void) {
-    long r = (long)f0();
+    long r = (long)f0(15);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));
 }

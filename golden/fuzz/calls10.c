@@ -27,7 +27,7 @@ bool f1(int * pp) {
     l3 ^= ((long)t0.a);
     return ((((signed char)((*pp)))) || (((l1) - (g1))));
 }
-union u2 f0(signed char p0) {
+static union u2 f0(signed char p0) {
     long l0 = g0;
     l0 ^= (f2()).a;
     g0 += l0;

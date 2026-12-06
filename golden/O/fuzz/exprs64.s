@@ -5,28 +5,28 @@ DPTR	EQU	$24
 __zpabi_check__v0_0	EQU	$80
 __zpabi_check__v0_1	EQU	$81
 __zpabi_check__v0_2	EQU	$82
-__zpabi_check__v1	EQU	$83
-__zpabi_check__v2	EQU	$84
-__zpabi_check__v3_0	EQU	$85
-__zpabi_check__v3_1	EQU	$86
-__zpabi_check__v4_0	EQU	$87
-__zpabi_check__v4_1	EQU	$88
-__zpabi_check__v5_0	EQU	$89
-__zpabi_check__v5_1	EQU	$8A
-__zpabi_check__v5_2	EQU	$8B
-__local_check__fail_1	EQU	$8D
-__local_check__fail_0	EQU	$8E
-__local_check__0	EQU	$8F
-__local_check__1	EQU	$90
-__local_check__2	EQU	$91
-__local_check__3	EQU	$92
-__local_check__4	EQU	$93
-__local_check__5	EQU	$94
-__local_check__6	EQU	$95
-__local_check__7	EQU	$96
+__zpabi_check__v2	EQU	$83
+__zpabi_check__v3_0	EQU	$84
+__zpabi_check__v3_1	EQU	$85
+__zpabi_check__v4_0	EQU	$86
+__zpabi_check__v4_1	EQU	$87
+__zpabi_check__v5_0	EQU	$88
+__zpabi_check__v5_1	EQU	$89
+__zpabi_check__v5_2	EQU	$8A
+__local_check__fail_1	EQU	$8C
+__local_check__fail_0	EQU	$8D
+__local_check__0	EQU	$8E
+__local_check__1	EQU	$8F
+__local_check__2	EQU	$90
+__local_check__3	EQU	$91
+__local_check__4	EQU	$92
+__local_check__5	EQU	$93
+__local_check__6	EQU	$94
+__local_check__7	EQU	$95
+__local_check__v1	EQU	$97
 
 ; @zp-link-meta-begin
-; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8 indirect=false in_cycle=false
+; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__v1 indirect=false in_cycle=false param_regs=,,,Y,,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
@@ -37,6 +37,7 @@ __local_check__7	EQU	$96
 check:
    SUBROUTINE
 
+   STY   __local_check__v1
    LDA   __zpabi_check__v0_2
    BNE   .jcmp_skip@0
    LDA   __zpabi_check__v0_1
@@ -180,7 +181,7 @@ check:
    LDA   #$00
    ADC   #$00
    STA   __local_check__4
-   LDA   __zpabi_check__v1
+   LDA   __local_check__v1
    BEQ   .and_false@6
    LDA   #$01
    STA   __local_check__3
@@ -324,7 +325,6 @@ main:
    LDA   #$00
    STA   __zpabi_check__v0_1
    STA   __zpabi_check__v0_2
-   STA   __zpabi_check__v1
    STA   __zpabi_check__v3_0
    STA   __zpabi_check__v3_1
    LDA   #$80
@@ -339,4 +339,5 @@ main:
    LDA   #$01
    STA   __zpabi_check__v0_0
    STA   __zpabi_check__v5_2
+   LDY   #$00
    JMP   check

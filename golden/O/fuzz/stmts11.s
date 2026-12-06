@@ -10,31 +10,32 @@ __zpabi_f7__p8_0	EQU	$80
 __zpabi_f7__p8_1	EQU	$81
 __zpabi_f7__p8_2	EQU	$82
 __zpabi_f7__p8_3	EQU	$83
-__zpabi_f7__p9	EQU	$84
-__zpabi_mix__v_0	EQU	$85
-__zpabi_mix__v_1	EQU	$86
-__zpabi_mix__v_2	EQU	$87
-__zpabi_mix__v_3	EQU	$88
-__local_main__w18	EQU	$89
-__local_main__0	EQU	$8A
-__local_main__1	EQU	$8B
-__local_main__2	EQU	$8C
-__local_main__3	EQU	$8D
-__local_main__l17	EQU	$8E
-__local_main__4	EQU	$8F
-__local_f7__w14	EQU	$90
-__local_f7__l12_1	EQU	$91
-__local_f7__0	EQU	$92
-__local_f7__p9	EQU	$93
-__local_f7__w15	EQU	$94
-__local_f7__l11	EQU	$95
+__zpabi_mix__v_0	EQU	$84
+__zpabi_mix__v_1	EQU	$85
+__zpabi_mix__v_2	EQU	$86
+__zpabi_mix__v_3	EQU	$87
+__local_main__w18	EQU	$88
+__local_main__0	EQU	$89
+__local_main__1	EQU	$8A
+__local_main__2	EQU	$8B
+__local_main__3	EQU	$8C
+__local_main__l17	EQU	$8D
+__local_main__4	EQU	$8E
+__local_f7__w14	EQU	$8F
+__local_f7__l12_1	EQU	$90
+__local_f7__0	EQU	$91
+__local_f7__p9	EQU	$92
+__local_f7__w15	EQU	$93
+__local_f7__l11	EQU	$94
+__local_f7__1	EQU	$95
+__local_f7__2	EQU	$96
 __local_mix__0	EQU	$97
 __local_mix__1	EQU	$98
 __local_mix__2	EQU	$99
 __local_mix__3	EQU	$9A
 
 ; @zp-link-meta-begin
-; def f7 params=__zpabi_f7__p8_0,__zpabi_f7__p8_1,__zpabi_f7__p8_2,__zpabi_f7__p8_3,__zpabi_f7__p9 locals=__local_f7__w14,__local_f7__l12_1,__local_f7__0,__local_f7__p9,__local_f7__w15,__local_f7__l11,__local_f7__1 indirect=false in_cycle=false
+; def f7 params=__zpabi_f7__p8_0,__zpabi_f7__p8_1,__zpabi_f7__p8_2,__zpabi_f7__p8_3,__zpabi_f7__p9 locals=__local_f7__w14,__local_f7__l12_1,__local_f7__0,__local_f7__p9,__local_f7__w15,__local_f7__l11,__local_f7__1,__local_f7__2 indirect=false in_cycle=false param_regs=,,,,Y nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def main params= locals=__local_main__w18,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__l17,__local_main__4 indirect=false in_cycle=false
@@ -175,12 +176,13 @@ fin1@run1:
 f7:
    SUBROUTINE
 
+   STY   __local_f7__p9
    LDA   #$02
-   STA   __local_f7__w14
+   STA   __local_f7__w15
    LDA   #$00
-   STA   __local_f7__l12_1
-   STA   __local_f7__0
-   STA   __local_f7__p9
+   STA   __local_f7__l11
+   STA   __local_f7__1
+   STA   __local_f7__2
    STA   __local_f7__l11
    LDY   #$01
    LDA   (gp6),Y
@@ -205,8 +207,7 @@ f7:
    STA   __local_f7__w15
    LDA   #$00
    STA   __local_f7__w14
-   LDA   __zpabi_f7__p9
-   STA   __local_f7__p9
+   CLC
    JMP   .loop@2_continue
 .f7@rot@0:
    DEC   __local_f7__p9
@@ -223,8 +224,6 @@ f7:
    LDA   __local_f7__0
    STA   __local_f7__w14
 .loop@2_continue:
-   LDA   __local_f7__w14
-   CLC
    ADC   #$01
    STA   __local_f7__0
    LDA   __local_f7__w14
@@ -238,7 +237,7 @@ f7:
    JSR   fin1@run1
    JMP   .switch@0_break
 .default@3:
-   LDA   __zpabi_f7__p9
+   LDA   __local_f7__p9
    RTS
 .switch@0_break:
    LDY   #$00
@@ -422,8 +421,7 @@ main:
    STA   __zpabi_f7__p8_1
    STA   __zpabi_f7__p8_2
    STA   __zpabi_f7__p8_3
-   LDA   #$80
-   STA   __zpabi_f7__p9
+   LDY   #$80
    JSR   f7
    STA   __local_main__l17
    LDA   #$00

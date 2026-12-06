@@ -1,6 +1,6 @@
 unsigned long g0 = 107;
 unsigned long g1 = 72;
-unsigned long f3(long p0, unsigned int p1, signed char p2) {
+static unsigned long f3(long p0, unsigned int p1, signed char p2) {
     unsigned long l0 = (!((p2) & (p1)));
     signed char l1 = ((l0) || (((g1) / ((1) | 1))));
     return ((32767) << ((((g0) <= (g0))) & 7));

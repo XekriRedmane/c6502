@@ -6,8 +6,6 @@ DPTR	EQU	$24
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__result,__local_main__my_struct_0 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
-; item main@run4 section=.text local=true zero=false
-; item main@run3 section=.text local=true zero=false
 ; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
@@ -32,76 +30,15 @@ main:
    BEQ   .case@2
    JMP   .default@3
 .case@1:
-   JSR   main@run1
+   JSR   main@run0
    STA   HARGS+5
    LDA   #$34
-   JSR   main@run2
+   JSR   main@run1
    LDA   #$3E
-   JSR   main@run3
-   RTS
-.case@2:
-   JSR   main@run1
-   STA   HARGS+5
-   LDA   #$26
-   JSR   main@run2
-   LDA   #$28
-   JSR   main@run3
-   RTS
-.default@3:
-   JSR   main@run1
-   STY   HARGS+5
-   STY   HARGS+6
-   STY   HARGS+7
-   STY   HARGS+8
-   JSR   main@run4
-   STY   HARGS+13
-   STY   HARGS+14
-   JSR   main@run0
-   RTS
-
-main@run4:
-   SUBROUTINE
-
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   RTS
-
-main@run3:
-   SUBROUTINE
-
+.xjump@0:
    STA   HARGS+14
    LDA   #$40
-   JMP   main@run0
-
-main@run2:
-   SUBROUTINE
-
-   STA   HARGS+6
-   LDA   #$40
-   STA   HARGS+7
-   TYA
-   STA   HARGS+8
-   JSR   main@run4
-   STA   HARGS+13
-   RTS
-
-main@run1:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   RTS
-
-main@run0:
-   SUBROUTINE
-
+.xjump@1:
    STA   HARGS+15
    JSR   dadd
    LDA   HARGS+16
@@ -123,4 +60,54 @@ main@run0:
    JSR   d2i
    LDA   HARGS+8
    LDX   HARGS+9
+   RTS
+.case@2:
+   JSR   main@run0
+   STA   HARGS+5
+   LDA   #$26
+   JSR   main@run1
+   LDA   #$28
+   BNE   .xjump@0
+.default@3:
+   JSR   main@run0
+   STY   HARGS+5
+   STY   HARGS+6
+   STY   HARGS+7
+   STY   HARGS+8
+   JSR   main@run2
+   STY   HARGS+13
+   STY   HARGS+14
+   JMP   .xjump@1
+
+main@run2:
+   SUBROUTINE
+
+   STY   HARGS+9
+   STY   HARGS+10
+   STY   HARGS+11
+   STY   HARGS+12
+   RTS
+
+main@run1:
+   SUBROUTINE
+
+   STA   HARGS+6
+   LDA   #$40
+   STA   HARGS+7
+   TYA
+   STA   HARGS+8
+   JSR   main@run2
+   STA   HARGS+13
+   RTS
+
+main@run0:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   HARGS
+   LDY   #$00
+   STY   HARGS+1
+   STY   HARGS+2
+   STY   HARGS+3
+   STY   HARGS+4
    RTS

@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <functional>
 #include <map>
 #include <optional>
 #include <string>
@@ -22,7 +23,6 @@ namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
-constexpr std::size_t kMaxTail = 4;
 constexpr long kBranchReach = 120;
 
 using Instructions = std::vector<ir::Type_instruction>;
@@ -32,34 +32,108 @@ bool is_control(const ir::Type_instruction& ins) {
   return isa<ir::Label, ir::Branch, ir::Jump, ir::Return, ir::Ret>(ins);
 }
 
-std::optional<std::size_t> tail_at(const Instructions& instrs, std::size_t i) {
-  for (std::size_t n = 2; n <= kMaxTail; ++n) {
-    if (i + n > instrs.size()) {
-      return std::nullopt;
-    }
-    const auto& last = instrs[i + n - 1];
-    if (isa<ir::Return>(last)) {
-      for (std::size_t k = i; k < i + n - 1; ++k) {
-        if (is_control(instrs[k])) {
-          return std::nullopt;
-        }
+// The return tail that starts at each instruction: its length, which is
+// 0 where no tail starts, and a hash of its instructions, which the
+// copies of one tail share. A tail is the instructions up to and
+// including the next `Return`, at least 2 of them, with no label,
+// branch, jump, or other exit before the end. The hashes are built from
+// the `Return` backwards, so finding every tail takes time linear in
+// the function's length.
+struct Tails {
+  std::vector<std::size_t> length;
+  std::vector<std::size_t> hash;
+
+  explicit Tails(const Instructions& instrs)
+      : length(instrs.size(), 0), hash(instrs.size(), 0) {
+    std::optional<std::size_t> ret;
+    std::size_t h = 0;
+    for (std::size_t k = instrs.size(); k-- > 0;) {
+      const auto& ins = instrs[k];
+      const std::size_t own = std::hash<std::string>{}(asdl::dump(ins));
+      if (isa<ir::Return>(ins)) {
+        ret = k;
+        h = own;
+        continue;
       }
-      return n;
-    }
-    if (is_control(last)) {
-      return std::nullopt;
+      if (is_control(ins)) {
+        ret.reset();
+        continue;
+      }
+      if (ret) {
+        h = own ^ (h + 0x9E3779B97F4A7C15ULL + (own << 6) + (own >> 2));
+        hash[k] = h;
+        length[k] = *ret - k + 1;
+      }
     }
   }
-  return std::nullopt;
+
+  std::optional<std::size_t> at(std::size_t i) const {
+    if (i >= length.size() || length[i] == 0) {
+      return std::nullopt;
+    }
+    return length[i];
+  }
+};
+
+bool same_tail(const Instructions& instrs, std::size_t a, std::size_t b, std::size_t n) {
+  for (std::size_t k = 0; k < n; ++k) {
+    if (!(instrs[a + k] == instrs[b + k])) {
+      return false;
+    }
+  }
+  return true;
 }
 
-std::string tail_key(const Instructions& instrs, std::size_t i, std::size_t n) {
-  std::string key;
-  for (std::size_t k = i; k < i + n; ++k) {
-    key += asdl::dump(instrs[k]);
+// The copies of each tail, by hash and length, in the order of the
+// function.
+class Copies {
+ public:
+  void add(const Tails& tails, std::size_t i) {
+    by_key_[key(tails, i)].push_back(i);
   }
-  return key;
-}
+
+  // Returns the last copy of the tail at `i`, which may be `i` itself.
+  std::optional<std::size_t> last(const Instructions& instrs, const Tails& tails,
+                                  std::size_t i) const {
+    const auto it = by_key_.find(key(tails, i));
+    if (it == by_key_.end()) {
+      return std::nullopt;
+    }
+    for (auto c = it->second.rbegin(); c != it->second.rend(); ++c) {
+      if (*c == i || same_tail(instrs, *c, i, tails.length[i])) {
+        return *c;
+      }
+    }
+    return std::nullopt;
+  }
+
+  // Returns whether the tail at `i` has a copy other than `i`.
+  bool other(const Instructions& instrs, const Tails& tails, std::size_t i) const {
+    const auto it = by_key_.find(key(tails, i));
+    if (it == by_key_.end()) {
+      return false;
+    }
+    return std::any_of(it->second.begin(), it->second.end(), [&](std::size_t c) {
+      return c != i && same_tail(instrs, c, i, tails.length[i]);
+    });
+  }
+
+  bool empty() const { return by_key_.empty(); }
+
+ private:
+  static std::pair<std::size_t, std::size_t> key(const Tails& tails, std::size_t i) {
+    return {tails.hash[i], tails.length[i]};
+  }
+
+  struct KeyHash {
+    std::size_t operator()(const std::pair<std::size_t, std::size_t>& k) const {
+      return k.first ^ (k.second * 0x9E3779B97F4A7C15ULL);
+    }
+  };
+
+  std::unordered_map<std::pair<std::size_t, std::size_t>, std::vector<std::size_t>, KeyHash>
+      by_key_;
+};
 
 bool in_reach(const Instructions& instrs, std::size_t b, std::size_t keep) {
   const std::size_t lo = std::min(b + 1, keep);
@@ -90,13 +164,14 @@ std::string fresh_label(long& counter, LabelSet& labels) {
 
 void retarget_function(ir::Function& fn, long& counter, LabelSet& labels) {
   Instructions& instrs = fn.instructions;
-  std::unordered_map<std::string, std::size_t> last_copy;
+  const Tails tails(instrs);
+  Copies copies;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
-    if (const auto n = tail_at(instrs, i)) {
-      last_copy[tail_key(instrs, i, *n)] = i;
+    if (tails.at(i)) {
+      copies.add(tails, i);
     }
   }
-  if (last_copy.empty()) {
+  if (copies.empty()) {
     return;
   }
   const LabelMap position(instrs);
@@ -117,11 +192,10 @@ void retarget_function(ir::Function& fn, long& counter, LabelSet& labels) {
     while (start < instrs.size() && isa<ir::Label>(instrs[start])) {
       start += 1;
     }
-    const auto n = tail_at(instrs, start);
-    if (!n) {
+    if (!tails.at(start)) {
       continue;
     }
-    const std::size_t keep = last_copy.at(tail_key(instrs, start, *n));
+    const std::size_t keep = *copies.last(instrs, tails, start);
     if (keep == start) {
       continue;
     }
@@ -164,13 +238,14 @@ void retarget_function(ir::Function& fn, long& counter, LabelSet& labels) {
 
 void rewrite_function(ir::Function& fn, long& counter, LabelSet& labels) {
   Instructions& instrs = fn.instructions;
+  const Tails tails(instrs);
   std::vector<std::pair<std::size_t, std::size_t>> sites;
   for (std::size_t b = 0; b < instrs.size(); ++b) {
     const auto* branch = as<ir::Branch>(instrs[b]);
     if (branch == nullptr) {
       continue;
     }
-    const auto n = tail_at(instrs, b + 1);
+    const auto n = tails.at(b + 1);
     if (!n) {
       continue;
     }
@@ -181,6 +256,17 @@ void rewrite_function(ir::Function& fn, long& counter, LabelSet& labels) {
     }
     sites.emplace_back(b, *n);
   }
+  // A tail with no other copy stays where it is, and the copies of
+  // shorter tails inside it can still be the ones kept.
+  Copies every;
+  for (std::size_t i = 0; i < instrs.size(); ++i) {
+    if (tails.at(i)) {
+      every.add(tails, i);
+    }
+  }
+  std::erase_if(sites, [&](const std::pair<std::size_t, std::size_t>& site) {
+    return !every.other(instrs, tails, site.first + 1);
+  });
   if (sites.empty()) {
     return;
   }
@@ -190,39 +276,35 @@ void rewrite_function(ir::Function& fn, long& counter, LabelSet& labels) {
       inside[k] = true;
     }
   }
-  std::unordered_map<std::string, std::size_t> last_copy;
+  Copies copies;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
-    if (inside[i]) {
-      continue;
-    }
-    if (const auto n = tail_at(instrs, i)) {
-      last_copy[tail_key(instrs, i, *n)] = i;
+    if (!inside[i] && tails.at(i)) {
+      copies.add(tails, i);
     }
   }
   std::map<std::size_t, std::string> insert_label;
-  std::unordered_map<std::string, std::string> target_of;
+  std::unordered_map<std::size_t, std::string> target_of;
   std::map<std::size_t, ir::Branch> rewrite;
   std::map<std::size_t, std::size_t> site_length;
   for (const auto& [b, n] : sites) {
     site_length[b] = n;
-    const std::string key = tail_key(instrs, b + 1, n);
-    const auto kept = last_copy.find(key);
-    if (kept == last_copy.end()) {
+    const auto kept = copies.last(instrs, tails, b + 1);
+    if (!kept) {
       continue;
     }
-    const std::size_t keep = kept->second;
+    const std::size_t keep = *kept;
     if (keep == b + 1) {
       continue;
     }
-    if (!target_of.contains(key)) {
+    if (!target_of.contains(keep)) {
       const ir::Label* prev =
           keep > 0 ? as<ir::Label>(instrs[keep - 1]) : nullptr;
       if (prev != nullptr) {
-        target_of[key] = prev->name;
+        target_of[keep] = prev->name;
       } else {
         const std::string name = fresh_label(counter, labels);
         insert_label[keep] = name;
-        target_of[key] = name;
+        target_of[keep] = name;
       }
     }
     if (!in_reach(instrs, b, keep)) {
@@ -230,7 +312,7 @@ void rewrite_function(ir::Function& fn, long& counter, LabelSet& labels) {
     }
     rewrite[b] = ir::Branch{
         .cond = long_branches::invert(std::get<ir::Branch>(instrs[b]).cond),
-        .target = target_of[key]};
+        .target = target_of[keep]};
   }
   if (rewrite.empty()) {
     return;

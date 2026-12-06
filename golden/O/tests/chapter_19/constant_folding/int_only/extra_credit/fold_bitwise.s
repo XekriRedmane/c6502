@@ -18,20 +18,13 @@ DPTR	EQU	$24
 ; item target_and section=.text local=false zero=false
 ; item target_and@tail2 section=.text local=true zero=false
 ; item target_and@tail0 section=.text local=true zero=false
-; item target_and@tail0@tail3 section=.text local=true zero=false
-; item target_and@tail0@tail3@tail4 section=.text local=true zero=false
-; item target_and@tail0@tail3@tail4@tail5 section=.text local=true zero=false
-; item target_and@tail0@tail3@tail4@tail5@tail6 section=.text local=true zero=false
-; item target_and@tail0@tail3@tail4@tail5@tail6@tail7 section=.text local=true zero=false
 ; item target_or section=.text local=false zero=false
 ; item target_or@tail1 section=.text local=true zero=false
-; item target_or@tail1@tail8 section=.text local=true zero=false
+; item target_or@tail1@tail3 section=.text local=true zero=false
 ; item target_xor section=.text local=false zero=false
 ; item target_shift_left section=.text local=false zero=false
 ; item target_shift_right section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false
-; item main@run0 section=.text local=true zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 
@@ -56,31 +49,6 @@ target_and@tail2:
 target_and@tail0:
    SUBROUTINE
 
-   JMP   target_and@tail0@tail3
-
-target_and@tail0@tail3:
-   SUBROUTINE
-
-   JMP   target_and@tail0@tail3@tail4
-
-target_and@tail0@tail3@tail4:
-   SUBROUTINE
-
-   JMP   target_and@tail0@tail3@tail4@tail5
-
-target_and@tail0@tail3@tail4@tail5:
-   SUBROUTINE
-
-   JMP   target_and@tail0@tail3@tail4@tail5@tail6
-
-target_and@tail0@tail3@tail4@tail5@tail6:
-   SUBROUTINE
-
-   JMP   target_and@tail0@tail3@tail4@tail5@tail6@tail7
-
-target_and@tail0@tail3@tail4@tail5@tail6@tail7:
-   SUBROUTINE
-
    STY   HARGS+21
    STY   HARGS+22
    STA   HARGS+23
@@ -101,9 +69,9 @@ target_or@tail1:
    STA   HARGS+18
    STY   HARGS+19
    LDA   #$00
-   JMP   target_or@tail1@tail8
+   JMP   target_or@tail1@tail3
 
-target_or@tail1@tail8:
+target_or@tail1@tail3:
    SUBROUTINE
 
    STA   HARGS+20
@@ -126,7 +94,7 @@ target_shift_left:
    LDA   #$00
    STA   HARGS+16
    STA   HARGS+17
-   JMP   target_or@tail1@tail8
+   JMP   target_or@tail1@tail3
 
 target_shift_right:
    SUBROUTINE
@@ -165,7 +133,14 @@ main:
    BEQ   .if_end@0
 .jcmp_skip@0:
    LDA   #$01
-   JSR   main@run0
+.xjump@0:
+   STA   HARGS+16
+   LDA   #$00
+   STA   HARGS+17
+   LDY   #$00
+.xjump@1:
+   STY   HARGS+18
+   STY   HARGS+19
    JMP   target_and@tail2
 .if_end@0:
    JSR   target_or
@@ -191,8 +166,7 @@ main:
    BEQ   .if_end@1
 .jcmp_skip@1:
    LDA   #$02
-   JSR   main@run1
-   JMP   target_and@tail0@tail3
+   BNE   .xjump@0
 .if_end@1:
    JSR   target_xor
    LDA   HARGS+23
@@ -217,8 +191,7 @@ main:
    BEQ   .if_end@2
 .jcmp_skip@2:
    LDA   #$03
-   JSR   main@run1
-   JMP   target_and@tail0@tail3@tail4
+   BNE   .xjump@0
 .if_end@2:
    JSR   target_shift_left
    LDA   HARGS+23
@@ -241,8 +214,7 @@ main:
    BEQ   .if_end@3
 .jcmp_skip@3:
    LDA   #$04
-   JSR   main@run1
-   JMP   target_and@tail0@tail3@tail4@tail5
+   JMP   .xjump@0
 .if_end@3:
    JSR   target_shift_right
    LDA   HARGS+23
@@ -266,32 +238,10 @@ main:
    BEQ   .if_end@4
 .jcmp_skip@4:
    LDA   #$05
-   JSR   main@run1
-   JMP   target_and@tail0@tail3@tail4@tail5@tail6
+   JMP   .xjump@0
 .if_end@4:
    LDA   #$00
    STA   HARGS+16
    LDY   #$00
    STY   HARGS+17
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   JMP   target_and@tail0@tail3@tail4@tail5@tail6@tail7
-
-main@run1:
-   SUBROUTINE
-
-   JSR   main@run0
-   STY   HARGS+20
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   STA   HARGS+16
-   LDA   #$00
-   STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
-   RTS
+   JMP   .xjump@1

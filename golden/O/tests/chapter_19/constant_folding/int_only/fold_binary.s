@@ -51,48 +51,32 @@ __local_target_lt_true__0	EQU	$90
 ; call main -> target_sub
 ; item target_add section=.text local=false zero=false
 ; item target_add@tail3 section=.text local=true zero=false
-; item target_add@tail2 section=.text local=true zero=false
-; item target_add@tail2@tail6 section=.text local=true zero=false
-; item target_add@tail2@tail4 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9@tail10 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18@tail19 section=.text local=true zero=false
-; item target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18@tail19@tail20 section=.text local=true zero=false
+; item target_add@tail3@tail5 section=.text local=true zero=false
+; item target_add@tail3@tail4 section=.text local=true zero=false
 ; item target_sub section=.text local=false zero=false
-; item target_sub@run4 section=.text local=true zero=false
+; item target_sub@run1 section=.text local=true zero=false
 ; item target_mult section=.text local=false zero=false
 ; item target_div section=.text local=false zero=false
 ; item target_rem section=.text local=false zero=false
+; item target_rem@tail1 section=.text local=true zero=false
 ; item target_rem@tail0 section=.text local=true zero=false
-; item target_rem@tail0@tail5 section=.text local=true zero=false
-; item target_rem@tail0@tail5@run2 section=.text local=true zero=false
 ; item target_eq_true section=.text local=false zero=false
 ; item target_eq_false section=.text local=false zero=false
-; item target_eq_false@tail1 section=.text local=true zero=false
+; item target_eq_false@tail2 section=.text local=true zero=false
+; item target_eq_false@tail2@run3 section=.text local=true zero=false
 ; item target_neq_true section=.text local=false zero=false
 ; item target_neq_false section=.text local=false zero=false
 ; item target_gt_true section=.text local=false zero=false
 ; item target_gt_false section=.text local=false zero=false
 ; item target_ge_true section=.text local=false zero=false
 ; item target_ge_false section=.text local=false zero=false
-; item target_ge_false@run3 section=.text local=true zero=false
-; item target_ge_false@tail21 section=.text local=true zero=false
+; item target_ge_false@run2 section=.text local=true zero=false
+; item target_ge_false@tail6 section=.text local=true zero=false
 ; item target_lt_true section=.text local=false zero=false
 ; item target_lt_false section=.text local=false zero=false
 ; item target_le_true section=.text local=false zero=false
 ; item target_le_false section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item val_to_negate section=.data local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
@@ -113,91 +97,16 @@ target_add@tail3:
    LDA   #$00
    STA   HARGS+18
    LDY   #$00
-   JMP   target_add@tail2
-
-target_add@tail2:
-   SUBROUTINE
-
    STY   HARGS+19
-   JMP   target_add@tail2@tail6
+   JMP   target_add@tail3@tail5
 
-target_add@tail2@tail6:
+target_add@tail3@tail5:
    SUBROUTINE
 
    STY   HARGS+20
-   JMP   target_add@tail2@tail4
+   JMP   target_add@tail3@tail4
 
-target_add@tail2@tail4:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7
-
-target_add@tail2@tail4@tail7:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8
-
-target_add@tail2@tail4@tail7@tail8:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9
-
-target_add@tail2@tail4@tail7@tail8@tail9:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10
-
-target_add@tail2@tail4@tail7@tail8@tail9@tail10:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11
-
-target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12
-
-target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13
-
-target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14
-
-target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15
-
-target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16
-
-target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17
-
-target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18
-
-target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18@tail19
-
-target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18@tail19:
-   SUBROUTINE
-
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18@tail19@tail20
-
-target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18@tail19@tail20:
+target_add@tail3@tail4:
    SUBROUTINE
 
    STY   HARGS+21
@@ -209,16 +118,16 @@ target_sub:
    SUBROUTINE
 
    LDA   #$03
-   JSR   target_sub@run4
+   JSR   target_sub@run1
    STA   HARGS+18
    LDA   #$80
    STA   HARGS+19
    LDA   #$FF
    STA   HARGS+20
    LDY   #$FF
-   JMP   target_add@tail2@tail4
+   JMP   target_add@tail3@tail4
 
-target_sub@run4:
+target_sub@run1:
    SUBROUTINE
 
    STA   HARGS+16
@@ -238,7 +147,7 @@ target_mult:
    LDA   #$00
    STA   HARGS+19
    LDY   #$00
-   JMP   target_add@tail2@tail6
+   JMP   target_add@tail3@tail5
 
 target_div:
    SUBROUTINE
@@ -249,72 +158,72 @@ target_div:
 target_rem:
    SUBROUTINE
 
+   JMP   target_rem@tail1
+
+target_rem@tail1:
+   SUBROUTINE
+
+   LDA   #$01
+   JSR   target_sub@run1
+   LDY   #$00
    JMP   target_rem@tail0
 
 target_rem@tail0:
    SUBROUTINE
 
-   LDA   #$01
-   JMP   target_rem@tail0@tail5
-
-target_rem@tail0@tail5:
-   SUBROUTINE
-
-   JSR   target_rem@tail0@tail5@run2
-   JMP   target_add@tail2
-
-target_rem@tail0@tail5@run2:
-   SUBROUTINE
-
-   JSR   target_sub@run4
-   LDY   #$00
    STY   HARGS+18
-   RTS
+   STY   HARGS+19
+   JMP   target_add@tail3@tail5
 
 target_eq_true:
    SUBROUTINE
 
-   JMP   target_rem@tail0
+   JMP   target_rem@tail1
 
 target_eq_false:
    SUBROUTINE
 
-   JMP   target_eq_false@tail1
+   JMP   target_eq_false@tail2
 
-target_eq_false@tail1:
+target_eq_false@tail2:
+   SUBROUTINE
+
+   JSR   target_eq_false@tail2@run3
+   JMP   target_rem@tail0
+
+target_eq_false@tail2@run3:
    SUBROUTINE
 
    LDA   #$00
    STA   HARGS+16
    LDY   #$00
    STY   HARGS+17
-   STY   HARGS+18
-   JMP   target_add@tail2
+   RTS
 
 target_neq_true:
    SUBROUTINE
 
-   JMP   target_rem@tail0
+   JMP   target_rem@tail1
 
 target_neq_false:
    SUBROUTINE
 
-   JMP   target_eq_false@tail1
+   JMP   target_eq_false@tail2
 
 target_gt_true:
    SUBROUTINE
 
-   JMP   target_rem@tail0
+   JMP   target_rem@tail1
 
 target_gt_false:
    SUBROUTINE
 
-   JMP   target_eq_false@tail1
+   JMP   target_eq_false@tail2
 
 target_ge_true:
    SUBROUTINE
 
-   JMP   target_rem@tail0
+   JMP   target_rem@tail1
 
 target_ge_false:
    SUBROUTINE
@@ -335,11 +244,11 @@ target_ge_false:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   JSR   target_ge_false@run3
+   JSR   target_ge_false@run2
    LDA   __local_target_ge_false__0
-   JMP   target_ge_false@tail21
+   JMP   target_ge_false@tail6
 
-target_ge_false@run3:
+target_ge_false@run2:
    SUBROUTINE
 
    STA   HARGS+18
@@ -350,10 +259,10 @@ target_ge_false@run3:
    STA   HARGS+23
    RTS
 
-target_ge_false@tail21:
+target_ge_false@tail6:
    SUBROUTINE
 
-   JSR   target_sub@run4
+   JSR   target_sub@run1
    RTS
 
 target_lt_true:
@@ -375,24 +284,24 @@ target_lt_true:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   JSR   target_ge_false@run3
+   JSR   target_ge_false@run2
    LDA   __local_target_lt_true__0
-   JMP   target_ge_false@tail21
+   JMP   target_ge_false@tail6
 
 target_lt_false:
    SUBROUTINE
 
-   JMP   target_eq_false@tail1
+   JMP   target_eq_false@tail2
 
 target_le_true:
    SUBROUTINE
 
-   JMP   target_rem@tail0
+   JMP   target_rem@tail1
 
 target_le_false:
    SUBROUTINE
 
-   JMP   target_eq_false@tail1
+   JMP   target_eq_false@tail2
 
 main:
    SUBROUTINE
@@ -417,6 +326,11 @@ main:
    CMP   #$2C
    BEQ   .if_end@0
 .jcmp_skip@4:
+   LDA   #$01
+.xjump@0:
+   JSR   target_sub@run1
+   LDY   #$00
+.xjump@1:
    JMP   target_rem@tail0
 .if_end@0:
    JSR   target_sub
@@ -471,7 +385,7 @@ main:
    BEQ   .if_end@1
 .jcmp_skip@5:
    LDA   #$02
-   JMP   target_rem@tail0@tail5
+   JMP   .xjump@0
 .if_end@1:
    JSR   target_mult
    LDA   HARGS+23
@@ -495,9 +409,7 @@ main:
    BEQ   .if_end@2
 .jcmp_skip@6:
    LDA   #$03
-   JSR   target_rem@tail0@tail5@run2
-   STY   HARGS+19
-   JMP   target_add@tail2@tail6
+   JMP   .xjump@0
 .if_end@2:
    JSR   target_div
    LDA   HARGS+23
@@ -520,8 +432,7 @@ main:
    BEQ   .if_end@3
 .jcmp_skip@7:
    LDA   #$04
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7
+   JMP   .xjump@0
 .if_end@3:
    JSR   target_rem
    LDA   HARGS+23
@@ -543,96 +454,84 @@ main:
    BEQ   .if_end@4
 .jcmp_skip@8:
    LDA   #$05
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8
+   JMP   .xjump@0
 .if_end@4:
    JSR   target_eq_false
-   JSR   main@run1
+   JSR   main@run0
    BEQ   .if_end@5
    LDA   #$06
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9
+   JMP   .xjump@0
 .if_end@5:
    JSR   target_eq_true
-   JSR   main@run1
+   JSR   main@run0
    BNE   .if_end@6
    LDA   #$07
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10
+   JMP   .xjump@0
 .if_end@6:
    JSR   target_neq_false
-   JSR   main@run1
+   JSR   main@run0
    BEQ   .if_end@7
    LDA   #$08
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11
+   JMP   .xjump@0
 .if_end@7:
    JSR   target_neq_true
-   JSR   main@run1
+   JSR   main@run0
    BNE   .if_end@8
    LDA   #$09
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12
+   JMP   .xjump@0
 .if_end@8:
    JSR   target_gt_false
-   JSR   main@run1
+   JSR   main@run0
    BEQ   .if_end@9
    LDA   #$0A
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13
+   JMP   .xjump@0
 .if_end@9:
    JSR   target_gt_true
-   JSR   main@run1
+   JSR   main@run0
    BNE   .if_end@10
    LDA   #$0B
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14
+   JMP   .xjump@0
 .if_end@10:
    JSR   target_ge_false
-   JSR   main@run1
+   JSR   main@run0
    BEQ   .if_end@11
    LDA   #$0C
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15
+   JMP   .xjump@0
 .if_end@11:
    JSR   target_ge_true
-   JSR   main@run1
+   JSR   main@run0
    BNE   .if_end@12
    LDA   #$0D
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16
+   JMP   .xjump@0
 .if_end@12:
    JSR   target_lt_false
-   JSR   main@run1
+   JSR   main@run0
    BEQ   .if_end@13
    LDA   #$0E
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17
+   JMP   .xjump@0
 .if_end@13:
    JSR   target_lt_true
-   JSR   main@run1
+   JSR   main@run0
    BNE   .if_end@14
    LDA   #$0F
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18
+   JMP   .xjump@0
 .if_end@14:
    JSR   target_le_false
-   JSR   main@run1
+   JSR   main@run0
    BEQ   .if_end@15
    LDA   #$10
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18@tail19
+   JMP   .xjump@0
 .if_end@15:
    JSR   target_le_true
-   JSR   main@run1
+   JSR   main@run0
    BNE   .if_end@16
    LDA   #$11
-   JSR   main@run0
-   JMP   target_add@tail2@tail4@tail7@tail8@tail9@tail10@tail11@tail12@tail13@tail14@tail15@tail16@tail17@tail18@tail19@tail20
+   JMP   .xjump@0
 .if_end@16:
-   JMP   target_eq_false@tail1
+   JSR   target_eq_false@tail2@run3
+   JMP   .xjump@1
 
-main@run1:
+main@run0:
    SUBROUTINE
 
    LDA   HARGS+16
@@ -643,14 +542,6 @@ main@run1:
    ORA   HARGS+21
    ORA   HARGS+22
    ORA   HARGS+23
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   JSR   target_rem@tail0@tail5@run2
-   STY   HARGS+19
-   STY   HARGS+20
    RTS
 
 val_to_negate:

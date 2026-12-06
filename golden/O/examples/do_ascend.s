@@ -23,13 +23,7 @@ do_ascend:
    LDA   player_col
    LDX   __local_do_ascend__asc_floor
    CMP   floor_ceil,X
-   BNE   .if_end@0
-   LDX   #$04
-   LDA   #$05
-   JSR   sfx_tone
-   DEC   beam_tick
-   RTS
-.if_end@0:
+   BEQ   .tail@0
    SEC
    SBC   #$04
    STA   player_col
@@ -37,6 +31,7 @@ do_ascend:
    BNE   .if_end@1
    LDA   #$00
    STA   move_dir
+.tail@0:
    LDX   #$04
    LDA   #$05
    JSR   sfx_tone

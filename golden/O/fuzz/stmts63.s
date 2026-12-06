@@ -558,6 +558,7 @@ f22:
    LDA   __local_f22__5
    STA   HARGS+16
    LDA   __local_f22__4
+.xjump@0:
    STA   HARGS+17
    LDA   __local_f22__3
    STA   HARGS+18
@@ -608,17 +609,15 @@ f22:
    BPL   .sx_done@24
    LDA   #$FF
 .sx_done@24:
-   LDX   __local_f22__4
-   STX   HARGS+16
-   LDX   #$00
-   STX   HARGS+17
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   AND   #$07
-   STA   HARGS+22
-   RTS
+   STA   __local_f22__3
+   STA   __local_f22__2
+   STA   __local_f22__p23
+   STA   __local_f22__1
+   STA   __zpabi_mix__v_0
+   LDA   __local_f22__4
+   STA   HARGS+16
+   LDA   #$00
+   BEQ   .xjump@0
 
 f22@run5:
    SUBROUTINE

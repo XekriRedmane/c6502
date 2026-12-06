@@ -83,11 +83,14 @@ targets that label instead.
 
 - A conditional branch to label L is followed by a tail and then by
   L itself.
-- The tail is 2 to 4 instructions ending in a `Return`, with no
+- The tail is 2 or more instructions ending in a `Return`, with no
   label, branch, jump, or other exit before the end. Since nothing in
   it can be entered or left partway, it computes the same result
   wherever it runs, given the same registers and flags, and a branch
-  carries those over unchanged.
+  carries those over unchanged. A function that returns a 3-byte
+  struct through the hidden pointer ends each return with a store of
+  every member through it, a tail of 8 instructions and 13 bytes with
+  its `RTS`, and two returns of the same value share all of it.
 - An identical tail, compared instruction by instruction, appears
   elsewhere in the function outside the tails being removed. The pass
   keeps the last such copy.

@@ -142,7 +142,7 @@ check:
    STA   __local_check__r_1
    LDA   #$00
    STA   __local_check__r_2
-   JMP   .and_end@5
+   BEQ   .and_end@5
 .and_false@4:
    LDA   #$00
    STA   __local_check__r_1

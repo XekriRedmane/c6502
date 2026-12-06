@@ -31,7 +31,7 @@ main:
    STA   __local_main__i
    BCS   .loop@0_start
    DEX
-   JMP   .loop@0_start
+   BCC   .loop@0_start
 .loop@0_break:
    CPX   #$FF
    BNE   .thread@0

@@ -46,7 +46,7 @@ refresh_hit_entities:
    LDA   hit_spr_neg_hi,X
    STA   __zpabi_draw_sprite_opaque__tile_src_1
    LDA   hit_spr_neg_lo,X
-   JMP   .if_end@2
+   BCC   .if_end@2
 .if_else@3:
    LDX   __zpabi_refresh_hit_entities__sprite_xref
    LDA   hit_spr_pos_hi,X

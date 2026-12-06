@@ -667,7 +667,7 @@ run_chain:
    ORA   #$00
    BEQ   .i0_if_else@15
    STA   MOVE_POINTS
-   JMP   .i0_if_end@14
+   BNE   .i0_if_end@14
 .i0_if_else@15:
    LDA   #$01
    JSR   random_in_range
@@ -820,11 +820,11 @@ move_loop:
    CMP   #$02
    BCS   .vthread@1
    DEC   CURRENT_ROW
-   JMP   .if_end@35
+   BCC   .if_end@35
 .vthread@1:
    BNE   .if_else@38
    INC   CURRENT_ROW
-   JMP   .if_end@37
+   BCS   .if_end@37
 .if_else@38:
    CMP   #$03
    BNE   .if_else@40

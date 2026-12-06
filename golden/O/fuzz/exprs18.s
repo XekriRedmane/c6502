@@ -126,7 +126,7 @@ check:
    LDA   #$00
    STA   __local_check__5
    STA   __local_check__4
-   JMP   .or_end@5
+   BEQ   .or_end@5
 .or_true@4:
    LDA   #$01
    STA   __local_check__5

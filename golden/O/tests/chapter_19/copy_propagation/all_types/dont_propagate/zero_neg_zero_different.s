@@ -64,7 +64,7 @@ target:
 .target@asm_ssa_split@0:
    LDA   #$00
    STA   __local_target__result_7
-   JMP   .if_end@0
+   BEQ   .if_end@0
 
 main:
    SUBROUTINE

@@ -189,7 +189,7 @@ f1:
    BEQ   .and_false@2
    LDA   #$01
    STA   __local_f1__1
-   JMP   .and_end@3
+   BNE   .and_end@3
 .and_false@2:
    LDA   #$00
    STA   __local_f1__1

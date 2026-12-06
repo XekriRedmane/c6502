@@ -114,11 +114,11 @@ target:
 .target@asm_ssa_split@3:
    LDA   #$9C
    STA   __local_target__z_0
-   JMP   .if_else@5
+   BNE   .if_else@5
 .target@asm_ssa_split@4:
    LDA   #$9B
    STA   __local_target__z_0
-   JMP   .if_else@5
+   BNE   .if_else@5
 
 main:
    SUBROUTINE

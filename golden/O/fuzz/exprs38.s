@@ -301,7 +301,7 @@ check:
 .check@ssa_block@21:
    LDA   #$00
    STA   __local_check__9
-   JMP   .or_end@18
+   BEQ   .or_end@18
 .or_true@17:
    LDA   #$01
    STA   __local_check__9

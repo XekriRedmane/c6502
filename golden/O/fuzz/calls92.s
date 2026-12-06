@@ -416,7 +416,7 @@ f2:
    LDA   #$00
    STA   __local_f2__5
    STA   __local_f2__4
-   JMP   .sx_done@23
+   BEQ   .sx_done@23
 .and_false@4:
    LDA   #$01
    STA   __local_f2__5
@@ -795,7 +795,7 @@ f0:
    BCS   .or_true@12
    LDA   #$00
    STA   __local_f0__7
-   JMP   .or_end@13
+   BEQ   .or_end@13
 .or_true@12:
    LDA   #$01
    STA   __local_f0__7

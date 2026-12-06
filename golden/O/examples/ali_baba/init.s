@@ -522,7 +522,7 @@ move_border_icons:
    LDA   __local_move_border_icons__cell
    JSR   draw_border_cell
    LDY   #$00
-   JMP   .if_end@0
+   BEQ   .if_end@0
 .if_else@1:
    LDX   __local_move_border_icons__cell
    LDA   border_glyph,X
@@ -601,7 +601,7 @@ anim_border_icons:
    JMP   draw_border_cell
 .anim_border_icons@asm_ssa_split@0:
    LDY   __zpabi_anim_border_icons__to
-   JMP   .if_end@5
+   BCC   .if_end@5
 
 border_anim_step:
    SUBROUTINE

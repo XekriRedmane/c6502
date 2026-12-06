@@ -263,7 +263,7 @@ f10:
    JSR   fin2@run2
    LDA   #$00
    STA   __zpabi_mix__v_0
-   JMP   .loop@0_continue
+   BEQ   .loop@0_continue
 .f10@rot@0:
    LDA   g4
    BMI   .sx_neg@10
@@ -327,7 +327,7 @@ f10:
    LDA   #$00
    STA   __zpabi_f10__p12_1
    CLC
-   JMP   .loop@1_continue
+   BEQ   .loop@1_continue
 .f10@rot@1:
    LDA   #$00
    STA   g3

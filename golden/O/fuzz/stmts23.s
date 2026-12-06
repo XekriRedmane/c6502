@@ -678,7 +678,7 @@ main:
 .main@asm_ssa_split@0:
    LDA   #$FF
    STA   __local_main__l24_0
-   JMP   .vthread@0
+   BNE   .vthread@0
 .main@asm_ssa_split@1:
    LDA   #$FF
    STA   __local_main__l24_0

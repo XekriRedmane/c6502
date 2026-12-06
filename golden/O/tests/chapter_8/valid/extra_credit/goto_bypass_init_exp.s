@@ -17,7 +17,7 @@ main:
    LDA   #$00
    STA   __local_main__i_0
    STA   __local_main__i_1
-   JMP   .main@target
+   BEQ   .main@target
 .loop@0_start:
    LDA   __local_main__i_0
    SEC

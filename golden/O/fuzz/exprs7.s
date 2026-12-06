@@ -318,7 +318,7 @@ check:
    LDA   #$00
    STA   __local_check__7
    STA   __local_check__6
-   JMP   .or_end@9
+   BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
    STA   __local_check__7

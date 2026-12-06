@@ -179,7 +179,7 @@ main:
    STA   HARGS+16
    LDY   #$00
    STY   HARGS+17
-   JMP   .xjump@1
+   BEQ   .xjump@1
 .main@asm_ssa_split@0:
    LDA   #$03
    STA   __local_main__w_0

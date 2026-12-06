@@ -359,7 +359,7 @@ f1:
    STA   __local_f1__l2_0
    BCC   .if_end@4
    INC   __local_f1__l2_1
-   JMP   .if_end@4
+   BCS   .if_end@4
 .if_else@5:
    LDA   __local_f1__3
    EOR   #$05

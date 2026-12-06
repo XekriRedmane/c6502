@@ -449,7 +449,7 @@ f3:
    BMI   .or_true@1
    LDA   #$00
    STA   $81
-   JMP   .or_end@2
+   BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
    STA   $81
@@ -458,7 +458,7 @@ f3:
    BNE   .or_true@3
    LDA   #$00
    STA   $80
-   JMP   .or_end@4
+   BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
    STA   $80
@@ -1134,7 +1134,7 @@ f1:
    BNE   .or_true@7
    LDA   #$00
    STA   $81
-   JMP   .or_end@8
+   BEQ   .or_end@8
 .or_true@7:
    LDA   #$01
    STA   $81

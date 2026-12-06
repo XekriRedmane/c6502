@@ -289,7 +289,7 @@ f17:
    LDA   #$00
    STA   __local_f17__5
    STA   __local_f17__4
-   JMP   .cond_end@1
+   BEQ   .cond_end@1
 .cond_else@0:
    LDA   #$FF
    STA   __local_f17__7

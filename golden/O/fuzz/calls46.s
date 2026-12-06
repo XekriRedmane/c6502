@@ -293,7 +293,7 @@ f1:
    STA   $83
    LDA   #$00
    STA   $82
-   JMP   .and_end@1
+   BEQ   .and_end@1
 .and_false@0:
    LDA   #$00
    STA   $83
@@ -544,7 +544,7 @@ f0:
    BEQ   .and_false@2
    LDA   #$01
    STA   $81
-   JMP   .and_end@3
+   BNE   .and_end@3
 .and_false@2:
    LDA   #$00
    STA   $81

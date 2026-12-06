@@ -4,7 +4,7 @@
 [cpp/src/passes/short_jumps.h](../../cpp/src/passes/short_jumps.h)
 shortens jumps once the branches have their final reach. It runs once,
 right after long-branch expansion, at the end of the `-O` asm
-pipeline, and makes four changes, each of which only removes bytes, so
+pipeline, and makes three changes, each of which only removes bytes, so
 no branch falls out of reach.
 
 - A `JMP .L`, or a [jump table](jump_table.md)'s entry for `.L`, where
@@ -16,22 +16,28 @@ no branch falls out of reach.
 - A label that nothing names any more, after an instruction that
   doesn't fall through, goes, and so does the code after it up to the
   next label. That's each stub the first change leaves behind.
-- `LDA #k` or `LDX #k` followed by `JMP .L` becomes `BEQ .L` for `k`
-  of 0 and `BNE .L` otherwise, when `.L` is within a branch's reach
-  with a byte to spare each way. The load sets Z, so the branch is
-  always taken. An `LDY #k` is left out, because the emitter drops an
-  `LDY #k` when Y holds `k` already (cpp/src/passes/y_peephole.h), and
-  the branch would then read the flags of the instruction before. `tac_to_asm` lowers a comparison kept
-  as a value as `Bcc t; LDA #0; JMP end; t: LDA #1; end:`, whose
-  `JMP` is one of these.
-- A conditional branch followed by `JMP .L`, with no label between,
-  becomes the branch and then the branch on the opposite condition to
-  `.L`, under the same condition on reach. The `JMP` runs only when
-  the first branch isn't taken, so the opposite condition holds there.
-  [Jump threading on known compares](known_compare_thread.md) can
-  leave `BEQ .a; JMP .b` where neither `.a` nor `.b` comes next, and
-  Lode Runner's `handle_timers` has a `JMP .i2_if_end@15` after a
-  `BNE` that becomes `BEQ .i2_if_end@15`.
+- A `JMP .L` to a label in the function becomes a branch that is
+  always taken, when one of the flags N, Z, C, or V has a known value
+  on every path to the `JMP` and `.L` is within a branch's reach with a
+  byte to spare each way. The branch is `BEQ` or `BNE` for a known Z,
+  `BMI` or `BPL` for N, `BCS` or `BCC` for C, and `BVS` or `BVC` for
+  V. A load of a constant sets N and Z, a store of a constant is
+  `LDA #k; STA m` and sets them too, `CLC` and `SEC` set C, and a
+  conditional branch gives its flag one value on the path it takes
+  and the other on the path that falls through. Stores, `INC` and
+  `DEC`, and the logical operations keep the flags they don't set, and
+  a call, an addition, or any instruction whose effect isn't certain
+  forgets them. A label's flags are those that agree on every path
+  into it, its fall-through and each branch and jump to it, and
+  nothing is known at a label that a jump table or an operand names.
+  `tac_to_asm` lowers a comparison kept as a value as `Bcc t; LDA #0;
+  JMP end; t: LDA #1; end:`, whose `JMP` is one of these, and so is
+  the `JMP` that ends an arm of an `if` or `?:` that stores a constant.
+  An `LDY #k` sets the flags only where the emitter is known to write
+  it, because the emitter drops an `LDY #k` when Y holds `k` already
+  (cpp/src/passes/y_peephole.h), and the branch would then read the
+  flags of the instruction before it. The pass follows Y as the
+  emitter does, from the last label, `JSR`, or `TAY`.
 
 A jump table's entry is the address the dispatch's `RTS` goes to
 minus one, so an entry may name any function. The function returns
@@ -116,17 +122,16 @@ off the rest of Zork's interpreter.
 - A stub goes only when no branch, jump, jump table, or operand names
   its label, and the instruction before the label is a `JMP`, `RTS`,
   or jump table.
-- The instruction before a `JMP` that becomes a branch is a `Mov` of
-  an immediate into A or X, or a conditional branch, and the
-  `JMP`'s target is a label in the function. The displacement is measured on the code as it stands,
-  less a byte, since the `JMP` itself loses one.
+- A flag has a known value on every path to a `JMP` that becomes a
+  branch, and the `JMP`'s target is a label in the function. The
+  displacement is measured on the code as it stands, less a byte,
+  since the `JMP` itself loses one.
 
 ## What it leaves alone
 
 - A branch to a stub, since a branch can't leave its function. The
   stub stays for it.
-- A `JMP` after anything but a load of a constant or a conditional
-  branch, since the flags aren't known there.
+- A `JMP` where no flag has the same known value on every path to it.
 - The unoptimized pipeline.
 
 ## Related

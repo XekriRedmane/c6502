@@ -338,7 +338,7 @@ f11:
    STA   __zpabi_f11__p14_0
    LDA   #$00
    STA   __zpabi_mix__v_1
-   JMP   .loop@1_continue
+   BEQ   .loop@1_continue
 .f11@rot@0:
    JSR   f7
    STA   __zpabi_mix__v_0

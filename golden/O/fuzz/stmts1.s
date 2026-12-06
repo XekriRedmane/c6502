@@ -363,7 +363,7 @@ f17:
    JSR   mix
    LDA   #$00
    STA   __zpabi_mix__v_0
-   JMP   .loop@7_continue
+   BEQ   .loop@7_continue
 .f17@rot@0:
    LDA   @11.s26
    LDX   #$FF

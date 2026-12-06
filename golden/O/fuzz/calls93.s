@@ -234,7 +234,7 @@ f5:
    BEQ   .and_false@1
    LDA   #$01
    STA   $80
-   JMP   .and_end@2
+   BNE   .and_end@2
 .and_false@1:
    LDA   #$00
    STA   $80
@@ -285,7 +285,7 @@ f5:
    BEQ   .and_false@3
    LDA   #$01
    STA   $84
-   JMP   .and_end@4
+   BNE   .and_end@4
 .and_false@3:
    LDA   #$00
    STA   $84
@@ -499,7 +499,7 @@ f3:
    LDA   #$00
    STA   $C1
    STA   $C0
-   JMP   .or_end@6
+   BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
    STA   $C1

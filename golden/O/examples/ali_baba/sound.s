@@ -616,23 +616,23 @@ tune_player:
    STA   TUNE_ACTION_VEC
    LDA   #$7A
    STA   TUNE_ACTION_VEC+1
-   JMP   .switch@7_break
+   BNE   .switch@7_break
 .case@12:
    LDA   #$7F
    STA   TUNE_ACTION_VEC
    LDA   #$7A
    STA   TUNE_ACTION_VEC+1
-   JMP   .switch@7_break
+   BNE   .switch@7_break
 .case@13:
    RTS
 .case@14:
    LDA   #$0F
    STA   TUNE_PRNG_MASK
-   JMP   .switch@7_break
+   BNE   .switch@7_break
 .case@15:
    LDA   #$00
    STA   TUNE_PRNG_MASK
-   JMP   .switch@7_break
+   BEQ   .switch@7_break
 .default@16:
    LDA   TUNE_LOOP_CTR
    CMP   __local_tune_player__tune

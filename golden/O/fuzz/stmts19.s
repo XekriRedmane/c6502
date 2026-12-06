@@ -481,7 +481,7 @@ f17:
    STA   __local_f17__3
    LDA   #$00
    STA   __local_f17__2
-   JMP   .cond_end@3
+   BEQ   .cond_end@3
 .cond_else@2:
    LDY   #$00
    LDA   (gp8),Y

@@ -311,7 +311,7 @@ f11:
    JSR   fin1@run0
    LDA   #$00
    STA   __local_f11__i17
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .f11@rot@0:
    LDA   g1
    ADC   #$03
@@ -395,7 +395,7 @@ main:
    STA   __local_main__l18
    LDA   #$00
    STA   __local_main__i20
-   JMP   .loop@2_start
+   BEQ   .loop@2_start
 .main@rot@1:
    AND   #$03
    TAX

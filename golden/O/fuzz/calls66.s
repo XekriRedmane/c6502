@@ -474,7 +474,7 @@ f0:
    BEQ   .and_false@3
    LDA   #$01
    STA   $8E
-   JMP   .vthread@0
+   BNE   .vthread@0
 .and_false@3:
    LDA   #$00
    STA   $8E
@@ -610,7 +610,7 @@ f0:
    LDA   #$00
    STA   $C1
    STA   $C0
-   JMP   .or_end@8
+   BEQ   .or_end@8
 .or_true@7:
    LDA   #$01
    STA   $C1
@@ -712,7 +712,7 @@ f0:
    STA   $8D
    LDA   #$00
    STA   $8C
-   JMP   .and_end@12
+   BEQ   .and_end@12
 .and_false@11:
    LDA   #$00
    STA   $8D

@@ -642,7 +642,7 @@ update_event_list:
    STA   __local_update_event_list__e
    BCC   .loop@0_start
    INC   __local_update_event_list__1
-   JMP   .loop@0_start
+   BCS   .loop@0_start
 
 trigger_scene_event:
    SUBROUTINE

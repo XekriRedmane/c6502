@@ -214,7 +214,7 @@ f3:
    LDA   #$00
    STA   $88
    STA   $87
-   JMP   .or_end@2
+   BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
    STA   $88
@@ -594,7 +594,7 @@ f1:
    INC   $C1
    BNE   .if_end@5
    INC   $C0
-   JMP   .if_end@5
+   BCS   .if_end@5
 .if_else@6:
    LDA   $C3
    EOR   #$05

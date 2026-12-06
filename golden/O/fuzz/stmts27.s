@@ -421,7 +421,7 @@ main:
    JSR   f7
    LDA   #$00
    STA   __local_main__w26
-   JMP   .loop@1_continue
+   BEQ   .loop@1_continue
 .main@rot@0:
    LDA   __local_main__1
    AND   #$03

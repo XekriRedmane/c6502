@@ -990,7 +990,7 @@ apply_damage:
    STA   __local_apply_damage__tune
    LDA   #$00
    STA   __local_apply_damage__0
-   JMP   .stdbit_test@32
+   BEQ   .stdbit_test@32
 .stdbit_body@31:
    LSR   __local_apply_damage__tune
    INC   __local_apply_damage__0
@@ -1471,7 +1471,7 @@ resolve_attack:
    BPL   .i10_cond_else@106
    LDA   #$17
    STA   __local_resolve_attack__m
-   JMP   .i10_cond_end@107
+   BNE   .i10_cond_end@107
 .i10_cond_else@106:
    LDY   #$18
    STY   __local_resolve_attack__m
@@ -2118,7 +2118,7 @@ handle_event_slot:
    ORA   EVENT_SUB_VALUE
    LDY   #$02
    STA   (__local_handle_event_slot__ev),Y
-   JMP   .if_end@145
+   BNE   .if_end@145
 .if_else@146:
    LDA   #$FE
    LDY   #$00
@@ -2175,7 +2175,7 @@ handle_mob_encounter:
    BPL   .if_else@152
    LDA   #$04
    STA   __local_handle_mob_encounter__courage
-   JMP   .if_end@151
+   BNE   .if_end@151
 .if_else@152:
    CMP   #$1D
    BCC   .if_end@153

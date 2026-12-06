@@ -420,7 +420,7 @@ reset_game:
    STA   GAME_MODE
    STA   DISK_LEVEL_LOC
    STA   __local_reset_game__row
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .reset_game@rot@0:
    LDX   #$20
    JSR   row_to_addr

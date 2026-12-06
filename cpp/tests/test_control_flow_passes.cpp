@@ -301,6 +301,52 @@ TEST_CASE("short_jumps keeps the JMP after an LDY #k that the text may drop") {
   CHECK(dump(apply_short_jumps(in)) == dump(in));
 }
 
+TEST_CASE("short_jumps branches on a flag that every path to the JMP knows") {
+  SUBCASE("a store keeps the Z of the constant loaded before it") {
+    const auto in = function(R"(
+      Branch(EQ ".t") Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("x" 0) false)
+      Jump(".end" []) Label(".t") Mov(Imm(0) Data("x" 0) false) Jump(".end" [])
+      Label(".end") Return(false false false))");
+    const auto want = function(R"(
+      Branch(EQ ".t") Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("x" 0) false)
+      Branch(NE ".end") Label(".t") Mov(Imm(0) Data("x" 0) false) Branch(EQ ".end")
+      Label(".end") Return(false false false))");
+    CHECK(dump(apply_short_jumps(in)) == dump(want));
+  }
+  SUBCASE("C from a CLC reaches the JMP past loads and a label only it falls into") {
+    const auto in = function(R"(
+      Branch(EQ ".t") ClearCarry Label(".m") Mov(Data("x" 0) Reg(A) false)
+      Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
+      Return(false false false))");
+    const auto want = function(R"(
+      Branch(EQ ".t") ClearCarry Label(".m") Mov(Data("x" 0) Reg(A) false)
+      Branch(CC ".end") Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
+      Return(false false false))");
+    CHECK(dump(apply_short_jumps(in)) == dump(want));
+  }
+  SUBCASE("the paths into a label meet, and a call forgets the flags") {
+    const auto meet = function(R"(
+      Branch(EQ ".m") Mov(Imm(1) Reg(A) false) Label(".m") Jump(".end" [])
+      Label(".end") Return(false false false))");
+    CHECK(dump(apply_short_jumps(meet)) == dump(meet));
+    const auto call = function(R"(
+      Mov(Imm(1) Reg(A) false) Call("g" [] []) Jump(".end" [])
+      Label(".end") Return(false false false))");
+    CHECK(dump(apply_short_jumps(call)) == dump(call));
+  }
+  SUBCASE("an LDY #k counts when Y is known to hold another value") {
+    const auto in = function(R"(
+      Branch(EQ ".t") Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false)
+      Mov(Imm(1) Reg(Y) false) Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false)
+      Label(".end") Return(false false false))");
+    const auto want = function(R"(
+      Branch(EQ ".t") Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false)
+      Mov(Imm(1) Reg(Y) false) Branch(NE ".end") Label(".t") Mov(Imm(1) Reg(A) false)
+      Label(".end") Return(false false false))");
+    CHECK(dump(apply_short_jumps(in)) == dump(want));
+  }
+}
+
 TEST_CASE("shared_tails moves a common tail into a function of its own") {
   const std::string tail = R"(
     Mov(Reg(A) Data("__zpabi_store__v_0" 0) false) Mov(Imm(0) Reg(A) false)

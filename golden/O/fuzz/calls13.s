@@ -734,7 +734,7 @@ f2:
    BNE   .or_true@3
    LDA   #$00
    STA   $8D
-   JMP   .or_end@4
+   BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
    STA   $8D
@@ -1610,7 +1610,7 @@ f0:
    LDA   #$00
    STA   $CB
    STA   $CA
-   JMP   .or_end@6
+   BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
    STA   $CB

@@ -436,7 +436,7 @@ check:
    BNE   .or_true@10
    LDA   #$00
    STA   __local_check__7
-   JMP   .or_end@11
+   BEQ   .or_end@11
 .or_true@10:
    LDA   #$01
    STA   __local_check__7
@@ -573,7 +573,7 @@ check:
    BCC   .or_true@13
    LDA   #$00
    STA   __local_check__1
-   JMP   .or_end@14
+   BEQ   .or_end@14
 .or_true@13:
    LDA   #$01
    STA   __local_check__1

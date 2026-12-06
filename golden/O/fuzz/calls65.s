@@ -342,7 +342,7 @@ f3:
    STA   __local_f3__l0_0
    BCC   .if_end@8
    INC   __local_f3__l0_1
-   JMP   .if_end@8
+   BCS   .if_end@8
 .if_else@9:
    LDA   __local_f3__8
    EOR   #$05
@@ -435,7 +435,7 @@ f0:
    BEQ   .and_false@12
    LDA   #$00
    STA   __local_f0__2
-   JMP   .and_end@13
+   BEQ   .and_end@13
 .and_false@12:
    LDA   #$01
    STA   __local_f0__2

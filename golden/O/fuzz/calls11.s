@@ -250,7 +250,7 @@ f3:
    STA   __local_f3__2
    LDA   #$00
    STA   __local_f3__3
-   JMP   .and_end@3
+   BEQ   .and_end@3
 .and_false@2:
    LDA   #$00
    STA   __local_f3__2
@@ -558,7 +558,7 @@ f1:
    BMI   .or_true@4
    LDA   #$00
    STA   __local_f1__l0
-   JMP   .or_end@5
+   BEQ   .or_end@5
 .or_true@4:
    LDA   #$01
    STA   __local_f1__l0
@@ -691,7 +691,7 @@ f0:
    BNE   .or_true@10
    LDA   #$00
    STA   __local_f0__r_5
-   JMP   .or_end@11
+   BEQ   .or_end@11
 .or_true@10:
    LDA   #$01
    STA   __local_f0__r_5
@@ -778,7 +778,7 @@ f0:
    BEQ   .and_false@12
    LDA   #$01
    STA   __local_f0__r_5
-   JMP   .and_end@13
+   BNE   .and_end@13
 .and_false@12:
    LDA   #$00
    STA   __local_f0__r_5

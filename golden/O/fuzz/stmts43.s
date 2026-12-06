@@ -585,7 +585,7 @@ f18:
 .if_end@6:
    LDA   #$00
    STA   __local_f18__w24
-   JMP   .loop@2_continue
+   BEQ   .loop@2_continue
 .f18@rot@0:
    LDY   #$00
    LDA   (gp7),Y
@@ -716,7 +716,7 @@ main:
    LDA   #$00
    STA   __zpabi_f8__p9_1
    CLC
-   JMP   .loop@11_continue
+   BEQ   .loop@11_continue
 .main@rot@1:
    DEC   __local_main__l27
    LDA   __local_main__0

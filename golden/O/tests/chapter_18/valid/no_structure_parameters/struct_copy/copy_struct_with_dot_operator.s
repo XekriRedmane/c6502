@@ -198,7 +198,7 @@ test_copy_from_conditional:
    STA   __local_test_copy_from_conditional__small_struct_3
    LDA   #$3F
    STA   __local_test_copy_from_conditional__small_struct_4
-   JMP   .cond_end@55
+   BNE   .cond_end@55
 .cond_else@54:
    LDA   #$00
    STA   __local_test_copy_from_conditional__small_struct_0
@@ -241,7 +241,7 @@ test_copy_from_conditional:
    STA   __local_test_copy_from_conditional__small_struct_3
    LDA   #$3F
    STA   __local_test_copy_from_conditional__small_struct_4
-   JMP   .cond_end@66
+   BNE   .cond_end@66
 .cond_else@65:
    LDA   #$00
    STA   __local_test_copy_from_conditional__small_struct_0

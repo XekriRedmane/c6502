@@ -578,7 +578,7 @@ f1:
    BNE   .or_true@0
    LDA   #$00
    STA   $83
-   JMP   .or_end@1
+   BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
    STA   $83

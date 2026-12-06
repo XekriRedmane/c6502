@@ -343,7 +343,7 @@ main:
    STA   NUM_IMAGE_PAGES
    LDA   #$01
    STA   __local_main__sector
-   JMP   .loop@3_start
+   BNE   .loop@3_start
 .main@rot@1:
    STA   disk_sector
    LDA   #$00

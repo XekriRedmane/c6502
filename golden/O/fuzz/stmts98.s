@@ -479,7 +479,7 @@ f16:
    BNE   .or_true@4
    LDA   #$00
    STA   __local_f16__1
-   JMP   .or_end@5
+   BEQ   .or_end@5
 .or_true@4:
    LDA   #$01
    STA   __local_f16__1

@@ -417,7 +417,7 @@ remove_obj:
    LDA   (__local_remove_obj__2),Y
    INY
    STA   (get_object_addr@ret),Y
-   JMP   .if_end@1
+   BNE   .if_end@1
 .if_else@2:
 .loop@0_start:
    JSR   get_object_addr

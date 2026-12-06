@@ -255,7 +255,7 @@ f16:
    STA   __local_f16__l20_3
    LDA   #$00
    STA   __local_f16__w22
-   JMP   .loop@10_continue
+   BEQ   .loop@10_continue
 .f16@rot@0:
    LDY   #$00
    LDA   (gp9),Y

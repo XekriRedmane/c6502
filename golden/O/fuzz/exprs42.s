@@ -137,7 +137,7 @@ check:
    BEQ   .and_false@5
    LDA   #$02
    STA   __local_check__3
-   JMP   .and_end@6
+   BNE   .and_end@6
 .and_false@5:
    LDA   #$01
    STA   __local_check__3
@@ -159,7 +159,7 @@ check:
    BEQ   .and_false@7
    LDA   #$01
    STA   __local_check__1
-   JMP   .and_end@8
+   BNE   .and_end@8
 .and_false@7:
    LDA   #$00
    STA   __local_check__1

@@ -703,7 +703,7 @@ instr_sread:
    INC   char_count
    DEC   input_count
    INC   input_ptr
-   JMP   .instr_sread@search
+   BCS   .instr_sread@search
 .if_end@51:
    LDY   input_ptr
    LDA   (text),Y

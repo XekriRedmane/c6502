@@ -31,7 +31,7 @@ main:
    STA   __local_main__a
    BCC   .loop@0_continue
    INX
-   JMP   .loop@0_continue
+   BCS   .loop@0_continue
 .loop@0_break:
    LDA   __local_main__a
    RTS

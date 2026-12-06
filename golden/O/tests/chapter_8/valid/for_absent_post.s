@@ -18,7 +18,7 @@ main:
    STA   __local_main__a_0
    LDY   #$FF
    STY   __local_main__a_1
-   JMP   .loop@0_start
+   BNE   .loop@0_start
 .main@rot@0:
    INC   __local_main__a_0
    BNE   .loop@0_start

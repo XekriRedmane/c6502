@@ -480,7 +480,7 @@ main:
    BEQ   .if_end@3
    LDA   #$00
    STA   __local_main__w24
-   JMP   .loop@8_continue
+   BEQ   .loop@8_continue
 .main@rot@0:
    LDA   __local_main__0
    BNE   .loop@8_break

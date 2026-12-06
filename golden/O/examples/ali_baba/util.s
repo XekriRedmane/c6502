@@ -847,7 +847,7 @@ random_in_range:
    BCC   .if_else@18
    LDA   #$06
    STA   __local_random_in_range__shift
-   JMP   .if_end@17
+   BNE   .if_end@17
 .if_else@18:
    LDY   #$00
    STY   __local_random_in_range__shift
@@ -1021,7 +1021,7 @@ cold_restart:
    STA   __local_cold_restart__p
    LDY   #$A5
    STY   __local_cold_restart__0
-   JMP   .loop@11_start
+   BNE   .loop@11_start
 .cold_restart@rot@5:
    LDA   #$A5
    LDY   #$00

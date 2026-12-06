@@ -226,7 +226,7 @@ smc_body_draw:
    BNE   .if_else@15
    LDA   #$00
    STA   __local_smc_body_draw__pose
-   JMP   .if_end@14
+   BEQ   .if_end@14
 .if_else@15:
    LDA   __local_smc_body_draw__lo
    BEQ   .cond_else@16
@@ -451,7 +451,7 @@ drift_step:
    SBC   #$03
    BCS   .if_end@39
    DEC   __local_drift_step__pos_1
-   JMP   .if_end@39
+   BCC   .if_end@39
 .if_else@40:
    LDA   __local_drift_step__0
    CLC
@@ -517,7 +517,7 @@ companion_update:
    BNE   .if_else@44
    LDA   #$01
    STA   companion_state,X
-   JMP   .if_end@43
+   BNE   .if_end@43
 .if_else@44:
    LDA   companion_dir,X
    BPL   .cond_else@45

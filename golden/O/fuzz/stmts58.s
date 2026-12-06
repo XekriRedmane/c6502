@@ -406,7 +406,7 @@ main:
 .case@2:
    LDA   #$00
    STA   __local_main__w18
-   JMP   .loop@3_continue
+   BEQ   .loop@3_continue
 .main@rot@1:
    DEC   gs6+1
    LDA   __local_main__1
@@ -509,7 +509,7 @@ main:
    STA   z4
    LDA   #$00
    STA   z4+1
-   JMP   .switch@6_break
+   BEQ   .switch@6_break
 .case@9:
    JSR   fin0@run3
 .case@10:

@@ -855,7 +855,7 @@ setup_input:
    LDY   #$00
    LDA   (MENU_DESC_PTR),Y
    STA   __local_setup_input__n
-   JMP   .i13_loop@2_start
+   BCS   .i13_loop@2_start
 .setup_input@rot@2:
    JSR   option
    LDY   #$00
@@ -875,7 +875,7 @@ setup_input:
    STA   __local_setup_input__3
    LDA   #$00
    STA   __local_setup_input__0
-   JMP   .i13_i4_loop@1_start
+   BEQ   .i13_i4_loop@1_start
 .setup_input@rot@1:
    ADC   __local_setup_input__5
    STA   __local_setup_input__m

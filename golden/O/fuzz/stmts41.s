@@ -215,7 +215,7 @@ f8:
 
    LDA   #$00
    STA   __local_f8__w13
-   JMP   .loop@0_continue
+   BEQ   .loop@0_continue
 .f8@rot@0:
    LDA   #$00
    STA   __zpabi_mix__v_0
@@ -338,7 +338,7 @@ f14:
    ROR   gs5+1
    LDA   #$00
    STA   __local_f14__i19
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .f14@rot@1:
    AND   #$03
    TAX
@@ -393,7 +393,7 @@ f20:
    BNE   .lb_skip@0
    JMP   .switch@2_break
 .lb_skip@0:
-   JMP   .default@5
+   BNE   .default@5
 .case@3:
    LDA   __local_f20__p21_0
    CLC

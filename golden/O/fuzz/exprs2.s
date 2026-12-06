@@ -69,7 +69,7 @@ check:
    LDA   #$00
    STA   __local_check__fail_0
    STA   __local_check__fail_1
-   JMP   .if_end@2
+   BEQ   .if_end@2
 .check@ssa_block@3:
    LDA   #$01
    STA   __local_check__fail_0

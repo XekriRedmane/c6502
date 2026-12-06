@@ -142,7 +142,7 @@ check:
    BNE   .and_false@3
    LDA   #$01
    STA   __local_check__1
-   JMP   .and_end@4
+   BNE   .and_end@4
 .and_false@3:
    LDA   #$00
    STA   __local_check__1

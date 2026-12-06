@@ -1011,7 +1011,7 @@ f0:
    STA   __local_f0__l0_0
    BCC   .if_end@8
    INC   __local_f0__l0_1
-   JMP   .if_end@8
+   BCS   .if_end@8
 .if_else@9:
    LDA   __local_f0__r_4
    EOR   #$05

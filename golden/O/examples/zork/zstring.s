@@ -307,7 +307,7 @@ print_zstring:
    STA   ZCODE_PAGE_VALID2
    LDA   #$FF
    STA   SHIFT_ALPHABET
-   JMP   .loop@0_start
+   BNE   .loop@0_start
 .if_else@4:
    CMP   #$04
    BCS   .if_else@6

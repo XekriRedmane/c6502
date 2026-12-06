@@ -451,8 +451,8 @@ Modifier flag (orthogonal to the stage flags; applies to `--tac`,
       a table of case addresses, the `JumpTable` asm instruction),
       `apply_copy_through_index` (a byte copied through X or Y while
       A is busy), `expand_long_branches`, `apply_short_jumps` (jumps
-      to tail-call stubs go to the function, and `LDA #k; JMP` becomes
-      a branch in reach), `asm_to_asm2`, `emit_program`.
+      to tail-call stubs go to the function, and a `JMP` where a flag's
+      value is known becomes a branch in reach), `asm_to_asm2`, `emit_program`.
 
   Also enables the default zp_abi calling convention: every function
   that is eligible (no IndirectCall, not in a call-graph cycle,

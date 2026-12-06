@@ -456,7 +456,7 @@ f23:
    STA   ga6+2
    BCS   .if_end@8
    DEC   ga6+3
-   JMP   .if_end@8
+   BCC   .if_end@8
 .if_else@9:
    JSR   f10
 .if_end@8:

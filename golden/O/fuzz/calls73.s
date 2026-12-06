@@ -753,7 +753,7 @@ f1:
    STA   $83
    LDA   #$00
    STA   $82
-   JMP   .and_end@4
+   BEQ   .and_end@4
 .and_false@3:
    LDA   #$00
    STA   $83

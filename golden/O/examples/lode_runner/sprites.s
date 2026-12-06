@@ -443,7 +443,7 @@ draw_sprite:
    AND   __local_draw_sprite__3
    ORA   BLOCK_DATA+1,X
    STA   (__local_draw_sprite__1),Y
-   JMP   .if_end@0
+   BCC   .if_end@0
 .if_else@1:
    LDA   BLOCK_DATA+1,X
    LDY   #$01
@@ -491,7 +491,7 @@ erase_sprite_at_pixel_coords:
    BCS   .cond_else@2
    LDA   #$02
    STA   __local_erase_sprite_at_pixel_coords__6
-   JMP   .cond_end@3
+   BNE   .cond_end@3
 .cond_else@2:
    LDA   #$03
    STA   __local_erase_sprite_at_pixel_coords__6
@@ -506,7 +506,7 @@ erase_sprite_at_pixel_coords:
    STX   __local_erase_sprite_at_pixel_coords__5
    LDA   #$00
    STA   __local_erase_sprite_at_pixel_coords__b
-   JMP   .loop@3_start
+   BEQ   .loop@3_start
 .erase_sprite_at_pixel_coords@rot@1:
    LDA   __local_erase_sprite_at_pixel_coords__7
    ADC   __local_erase_sprite_at_pixel_coords__b
@@ -560,7 +560,7 @@ draw_sprite_at_pixel_coords:
    BCS   .cond_else@4
    LDA   #$02
    STA   __local_draw_sprite_at_pixel_coords__5
-   JMP   .cond_end@5
+   BNE   .cond_end@5
 .cond_else@4:
    LDA   #$03
    STA   __local_draw_sprite_at_pixel_coords__5
@@ -578,7 +578,7 @@ draw_sprite_at_pixel_coords:
    STX   __local_draw_sprite_at_pixel_coords__4
    LDA   #$00
    STA   __local_draw_sprite_at_pixel_coords__b
-   JMP   .loop@5_start
+   BEQ   .loop@5_start
 .draw_sprite_at_pixel_coords@rot@3:
    LDA   __local_draw_sprite_at_pixel_coords__6
    ADC   __local_draw_sprite_at_pixel_coords__b

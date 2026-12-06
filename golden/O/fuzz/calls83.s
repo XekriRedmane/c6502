@@ -274,7 +274,7 @@ f5:
    BNE   .or_true@1
    LDA   #$00
    STA   $81
-   JMP   .or_end@2
+   BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
    STA   $81
@@ -1169,7 +1169,7 @@ f1:
    BNE   .or_true@5
    LDA   #$00
    STA   $C0
-   JMP   .or_end@6
+   BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
    STA   $C0
@@ -1201,7 +1201,7 @@ f1:
    BNE   .or_true@7
    LDA   #$00
    STA   $81
-   JMP   .vthread@0
+   BEQ   .vthread@0
 .or_true@7:
    LDA   #$01
    STA   $81
@@ -1527,7 +1527,7 @@ f1:
    LDA   #$00
    STA   $81
    STA   $80
-   JMP   .or_end@10
+   BEQ   .or_end@10
 .or_true@9:
    LDA   #$01
    STA   $81

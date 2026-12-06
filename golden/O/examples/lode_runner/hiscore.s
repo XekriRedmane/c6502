@@ -348,7 +348,7 @@ hi_score_screen:
    JSR   put_string
    LDA   #$00
    STA   __local_hi_score_screen__i
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .hi_score_screen@rot@0:
    ADC   __local_hi_score_screen__3
    STA   __local_hi_score_screen__0

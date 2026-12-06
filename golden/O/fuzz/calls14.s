@@ -86,7 +86,7 @@ f2:
    STA   __local_f2__0
    LDA   #$00
    STA   __local_f2__1
-   JMP   .and_end@1
+   BEQ   .and_end@1
 .and_false@0:
    LDA   #$00
    STA   __local_f2__0

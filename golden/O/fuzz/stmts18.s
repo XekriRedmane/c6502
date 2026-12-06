@@ -622,7 +622,7 @@ f26:
 .if_end@4:
    LDA   #$00
    STA   __local_f26__w34
-   JMP   .loop@4_continue
+   BEQ   .loop@4_continue
 .f26@rot@1:
    LDA   g1
    BMI   .sx_neg@29

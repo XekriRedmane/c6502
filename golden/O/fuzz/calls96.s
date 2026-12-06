@@ -151,7 +151,7 @@ f2:
    BNE   .or_true@0
    LDA   #$00
    STA   __local_f2__p2_0
-   JMP   .or_end@1
+   BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
    STA   __local_f2__p2_0
@@ -526,7 +526,7 @@ f0:
    BNE   .or_true@8
    LDA   #$00
    STA   __local_f0__compound_literal_0
-   JMP   .or_end@9
+   BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
    STA   __local_f0__compound_literal_0

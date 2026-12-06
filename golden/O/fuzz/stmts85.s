@@ -306,7 +306,7 @@ main:
    STA   __local_main__l13
    LDA   #$00
    STA   __local_main__w16
-   JMP   .loop@14_continue
+   BEQ   .loop@14_continue
 .main@rot@0:
    LSR   __local_main__l13
    LDA   __local_main__l13

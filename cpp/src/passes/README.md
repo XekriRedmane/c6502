@@ -348,12 +348,12 @@ that module's header, such as `asm_liveness.a_dead_at` for
   whose first instruction is a `JMP f` out of the function (no
   `reg_args` on either) goes to `f`, and so does a table's
   `return_to`; a label nothing names after a terminator goes, with its
-  code up to the next label; and `LDA` /
-  `LDX` / `LDY #k; JMP .L` becomes `BEQ` (k = 0) or `BNE .L` when the
-  branch reaches with a byte to spare each way, and so does a `JMP .L`
-  right after a conditional branch, which becomes the branch on the
-  opposite condition. Each change only
-  removes bytes, so no branch falls out of reach.
+  code up to the next label; and a `JMP .L` where every path to it
+  leaves N, Z, C, or V with a known value (from a load of a constant,
+  a `CLC` or `SEC`, or a conditional branch, through the stores after
+  it) becomes the branch on that flag when the branch reaches with a
+  byte to spare each way. Each change only removes bytes, so no branch
+  falls out of reach.
 - `tail_call.h` — `apply_tail_call`. `JSR f; RTS` becomes `JMP f`,
   and a `JMP` to a label whose first instruction is a bare `RTS`
   becomes that `RTS`, so a switch case ending in a call and `break`

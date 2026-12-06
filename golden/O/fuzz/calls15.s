@@ -471,7 +471,7 @@ f1:
    STA   $CB
    LDA   #$00
    STA   $CA
-   JMP   .and_end@1
+   BEQ   .and_end@1
 .and_false@0:
    LDA   #$00
    STA   $CB
@@ -881,7 +881,7 @@ f0:
    BEQ   .and_false@2
    LDA   #$01
    STA   __local_f0__0
-   JMP   .and_end@3
+   BNE   .and_end@3
 .and_false@2:
    LDA   #$00
    STA   __local_f0__0

@@ -612,7 +612,7 @@ enter_location:
 .enter_location@rot@1:
    LDA   VIEW_MIN_COL
    STA   FONT_COL
-   JMP   .loop@5_start
+   BCS   .loop@5_start
 .enter_location@rot@0:
    LDX   FONT_ROW
    LDA   FONT_COL
@@ -659,11 +659,11 @@ enter_location:
    STA   (CHAR_PTR),Y
    LDA   VIEW_MIN_ROW
    STA   FONT_ROW
-   JMP   .i3_loop@1_start
+   BCC   .i3_loop@1_start
 .enter_location@rot@3:
    LDA   VIEW_MIN_COL
    STA   FONT_COL
-   JMP   .i3_loop@2_start
+   BCS   .i3_loop@2_start
 .enter_location@rot@2:
    LDX   FONT_ROW
    LDA   FONT_COL
@@ -788,7 +788,7 @@ setup_scene_display:
 .setup_scene_display@asm_ssa_split@0:
    LDA   #$00
    STA   __local_setup_scene_display__wait
-   JMP   .if_end@28
+   BEQ   .if_end@28
 
 scene_setup:
    SUBROUTINE
@@ -984,7 +984,7 @@ scene_loop:
    LDA   SCENE_TEXT_DATA+255
    BEQ   .loop@7_break
    STA   SCENE_NUMBER
-   JMP   .loop@7_start
+   BNE   .loop@7_start
 .loop@7_break:
    JSR   set_text_window_bottom
    LDA   #$00

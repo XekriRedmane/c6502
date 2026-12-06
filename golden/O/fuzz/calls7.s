@@ -580,7 +580,7 @@ f2:
    BEQ   .and_false@1
    LDA   #$01
    STA   __local_f2__9
-   JMP   .and_end@2
+   BNE   .and_end@2
 .and_false@1:
    LDA   #$00
    STA   __local_f2__9
@@ -935,7 +935,7 @@ f1:
    INC   __local_f1__4
    BNE   .if_end@11
    INC   __local_f1__l2_1
-   JMP   .if_end@11
+   BCS   .if_end@11
 .if_else@12:
    LDA   __local_f1__1
    EOR   #$05
@@ -1033,7 +1033,7 @@ f0:
    BEQ   .and_false@13
    LDA   #$01
    STA   __zpabi_f4__p0
-   JMP   .and_end@14
+   BNE   .and_end@14
 .and_false@13:
    LDA   #$00
    STA   __zpabi_f4__p0

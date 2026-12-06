@@ -280,7 +280,7 @@ check:
    BNE   .or_true@7
    LDA   #$00
    STA   __local_check__r_2
-   JMP   .vthread@0
+   BEQ   .vthread@0
 .or_true@7:
    LDA   #$01
    STA   __local_check__r_2

@@ -49,7 +49,7 @@ main:
    STA   __local_main__acc_0
    LDA   #$00
    STA   __local_main__acc_1
-   JMP   .switch@1_break
+   BEQ   .switch@1_break
 .case@3:
    LDA   __local_main__acc_0
    ASL

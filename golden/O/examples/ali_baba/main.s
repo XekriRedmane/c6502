@@ -575,7 +575,7 @@ toggle_sound:
    STA   S_SOUND_IS_ON+11
    LDA   #$A0
    STA   S_SOUND_IS_ON+12
-   JMP   .if_end@13
+   BNE   .if_end@13
 .if_else@14:
    LDA   #$C6
    STA   S_SOUND_IS_ON+11

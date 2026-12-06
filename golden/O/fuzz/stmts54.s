@@ -331,7 +331,7 @@ f14:
    STA   gs8+9
    LDA   #$00
    STA   __local_f14__w20
-   JMP   .loop@0_continue
+   BEQ   .loop@0_continue
 .f14@rot@0:
    LDA   #$00
    LDY   #$00
@@ -356,7 +356,7 @@ f14:
    ORA   __local_f14__p15_1
    BEQ   .cond_else@2
    LDA   __local_f14__7
-   JMP   .cond_end@3
+   BCC   .cond_end@3
 .cond_else@2:
    TYA
 .cond_end@3:

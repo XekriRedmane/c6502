@@ -968,7 +968,7 @@ f2:
    INC   $C2
    BNE   .if_end@3
    INC   $C1
-   JMP   .if_end@3
+   BCS   .if_end@3
 .if_else@4:
    LDA   $C0
    EOR   #$05
@@ -1058,7 +1058,7 @@ f2:
    STA   $C3
    LDA   #$00
    STA   $C2
-   JMP   .and_end@6
+   BEQ   .and_end@6
 .and_false@5:
    LDA   #$00
    STA   $C3

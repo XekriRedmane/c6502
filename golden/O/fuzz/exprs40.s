@@ -49,7 +49,7 @@ check:
    BEQ   .and_false@0
    LDA   #$01
    STA   __local_check__fail_0
-   JMP   .vthread@0
+   BNE   .vthread@0
 .and_false@0:
    LDA   #$00
    STA   __local_check__fail_0

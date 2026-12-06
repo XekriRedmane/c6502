@@ -362,7 +362,7 @@ read_joystick_for_command:
    BCC   .if_else@13
    LDA   #$CC
    STA   KEY_COMMAND_LR
-   JMP   .if_end@12
+   BNE   .if_end@12
 .if_else@13:
    LDX   paddle_thresholds
    LDA   PADDLE_VALUES
@@ -370,7 +370,7 @@ read_joystick_for_command:
    BCC   .if_else@15
    LDA   #$CA
    STA   KEY_COMMAND_LR
-   JMP   .if_end@14
+   BNE   .if_end@14
 .if_else@15:
    LDA   #$C0
    STA   KEY_COMMAND_LR
@@ -818,7 +818,7 @@ detect_lack_of_joystick:
    STA   __local_detect_lack_of_joystick__n_0
    LDY   #$10
    STY   __local_detect_lack_of_joystick__n_1
-   JMP   .loop@30_start
+   BNE   .loop@30_start
 .detect_lack_of_joystick@rot@5:
    LDA   PADDL
    ORA   PADDL+1

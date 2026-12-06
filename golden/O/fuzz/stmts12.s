@@ -447,7 +447,7 @@ f23:
    BEQ   .and_false@9
    LDA   #$01
    STA   __zpabi_f15__p18
-   JMP   .and_end@10
+   BNE   .and_end@10
 .and_false@9:
    LDA   #$00
    STA   __zpabi_f15__p18

@@ -564,7 +564,7 @@ f0:
    LDA   #$00
    STA   $84
    STA   $83
-   JMP   .or_end@4
+   BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
    STA   $84

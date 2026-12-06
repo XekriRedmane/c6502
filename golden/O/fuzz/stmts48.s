@@ -244,7 +244,7 @@ f6:
    STY   gs4+6
    STY   gs4+7
    STA   gs4+8
-   JMP   .switch@0_break
+   BEQ   .switch@0_break
 .default@3:
    LDX   #$03
 .f6@rot@0:

@@ -332,7 +332,7 @@ check:
    STA   __local_check__3
    LDA   #$00
    STA   __local_check__2
-   JMP   .and_end@10
+   BEQ   .and_end@10
 .and_false@9:
    LDA   #$00
    STA   __local_check__3

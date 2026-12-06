@@ -169,7 +169,7 @@ check:
    STA   __local_check__16
    LDA   #$00
    STA   __local_check__14
-   JMP   .and_end@3
+   BEQ   .and_end@3
 .and_false@2:
    LDA   #$00
    STA   __local_check__16

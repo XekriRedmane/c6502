@@ -224,7 +224,7 @@ f8:
    BNE   .default@6
    LDA   #$00
    STA   __local_f8__w16
-   JMP   .loop@4_continue
+   BEQ   .loop@4_continue
 .f8@rot@0:
    LDA   __zpabi_f8__p11
    STA   __zpabi_mix__v_0

@@ -294,7 +294,7 @@ f7:
    LDA   g1
    BEQ   .cond_else@1
    BPL   .cond_end@2
-   BMI   .cond_end@2
+   BNE   .cond_end@2
 .cond_else@1:
    LDA   #$00
 .cond_end@2:

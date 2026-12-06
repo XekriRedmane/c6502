@@ -577,7 +577,7 @@ main:
    BEQ   .cond_else@6
    LDA   #$00
    STA   __zpabi_f13__p15_0
-   JMP   .cond_end@7
+   BEQ   .cond_end@7
 .cond_else@6:
    LDA   #$02
    STA   __zpabi_f13__p15_0

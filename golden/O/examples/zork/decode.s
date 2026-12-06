@@ -679,7 +679,7 @@ branch_to_offset:
 .branch_to_offset@asm_ssa_split@0:
    LDA   #$00
    STA   __local_branch_to_offset__pages_1
-   JMP   .if_end@10
+   BEQ   .if_end@10
 
 branch:
    SUBROUTINE
@@ -706,7 +706,7 @@ branch:
    STA   __local_branch__condition
    LDA   #$00
    STA   __local_branch__offset_1
-   JMP   .if_end@15
+   BEQ   .if_end@15
 .if_else@16:
    LDA   __local_branch__offset_1
    AND   #$3F
@@ -1041,7 +1041,7 @@ do_2op:
    SBC   OPERANDS+1
    BVC   .cmp_novf@12
    EOR   #$80
-   JMP   .cmp_novf@12
+   BVS   .cmp_novf@12
 .case@38:
    JSR   dec_var
    SEC
@@ -1050,7 +1050,7 @@ do_2op:
    SBC   __local_do_2op__2
    BVC   .cmp_novf@12
    EOR   #$80
-   JMP   .cmp_novf@12
+   BVS   .cmp_novf@12
 .case@39:
    JSR   inc_var
    STA   __local_do_2op__0
@@ -1062,7 +1062,7 @@ do_2op:
    SBC   __local_do_2op__equal
    BVC   .cmp_novf@12
    EOR   #$80
-   JMP   .cmp_novf@12
+   BVS   .cmp_novf@12
 .case@41:
    LDA   OPERANDS
    AND   __local_do_2op__1
@@ -1237,7 +1237,7 @@ do_var:
    STA   __local_do_var__args
    LDY   #$00
    STY   __local_do_var__i
-   JMP   .i0_loop@2_continue
+   BEQ   .i0_loop@2_continue
 .do_var@rot@0:
    LDA   __local_do_var__i
    ASL
@@ -1380,7 +1380,7 @@ do_instruction:
    STA   OPERANDS
    LDA   #$00
    STA   OPERANDS+1
-   JMP   .if_end@37
+   BEQ   .if_end@37
 .if_else@38:
    JSR   get_var_content
    STA   OPERANDS

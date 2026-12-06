@@ -386,7 +386,7 @@ main:
    JSR   fin0@run1
    LDA   #$00
    STA   __local_main__i15
-   JMP   .loop@0_start
+   BEQ   .loop@0_start
 .main@rot@0:
    LDA   ga4+1
    EOR   #$05

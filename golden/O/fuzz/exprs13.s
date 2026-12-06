@@ -182,7 +182,7 @@ check:
    BNE   .or_true@5
    LDA   #$00
    STA   __local_check__3
-   JMP   .or_end@6
+   BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
    STA   __local_check__3

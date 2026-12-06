@@ -456,7 +456,7 @@ f4:
    BEQ   .and_false@3
    LDA   #$01
    STA   __local_f4__compound_literal_0
-   JMP   .and_end@4
+   BNE   .and_end@4
 .and_false@3:
    LDA   #$00
    STA   __local_f4__compound_literal_0
@@ -922,7 +922,7 @@ f2:
    BNE   .or_true@7
    LDA   #$00
    STA   __local_f2__it_0
-   JMP   .or_end@8
+   BEQ   .or_end@8
 .or_true@7:
    LDA   #$01
    STA   __local_f2__it_0
@@ -1044,7 +1044,7 @@ f2:
    BEQ   .and_false@9
    LDA   #$01
    STA   __zpabi_f4__p2
-   JMP   .and_end@10
+   BNE   .and_end@10
 .and_false@9:
    LDA   #$00
    STA   __zpabi_f4__p2
@@ -1255,7 +1255,7 @@ f1:
    BNE   .or_true@11
    LDA   #$00
    STA   $80
-   JMP   .or_end@12
+   BEQ   .or_end@12
 .or_true@11:
    LDA   #$01
    STA   $80

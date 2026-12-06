@@ -270,7 +270,7 @@ check:
    BEQ   .and_false@8
    LDA   #$01
    STA   __local_check__r_2
-   JMP   .vthread@0
+   BNE   .vthread@0
 .and_false@8:
    LDA   #$00
    STA   __local_check__r_2

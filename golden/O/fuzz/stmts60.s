@@ -231,7 +231,7 @@ f9:
    BNE   .or_true@0
    LDA   #$00
    STA   __local_f9__2
-   JMP   .or_end@1
+   BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
    STA   __local_f9__2
@@ -318,7 +318,7 @@ main:
    JSR   fin0@run1
    LDA   #$00
    STA   __local_main__w25
-   JMP   .loop@5_continue
+   BEQ   .loop@5_continue
 .main@rot@0:
    LDA   g2
    ORA   #$5A

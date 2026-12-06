@@ -77,7 +77,11 @@ changing the passes that the code doesn't show.
   except the carry of `return_bool_in_carry`. `inc_peephole`,
   `carry_inc`, and others leave Z, C, and V different from the code
   they replace and depend on this. A lowering that reads a flag
-  across operations breaks them.
+  across operations breaks them. `short_jumps` is the exception: it
+  runs after every such peephole and turns a `JMP` into a branch on a
+  flag that earlier instructions set, so no pass after it may change
+  what an instruction does to the flags. `shared_tails` and
+  `outline_runs` move code whole, and `JSR` and `RTS` keep the flags.
 - A `(zp),Y` base is never named by another function's slot, since
   the linker may place that slot elsewhere (`Emitter::pick_symbol`
   in cpp/src/asm_emit.cpp). `asm_aliasing.through_slot_pointer` keeps

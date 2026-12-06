@@ -386,7 +386,7 @@ f11:
    STA   ga4+12
    STA   ga4+13
    STA   ga4+14
-   JMP   .cond_end@6
+   BEQ   .cond_end@6
 .cond_else@5:
    LDA   z3
    STA   ga4+8

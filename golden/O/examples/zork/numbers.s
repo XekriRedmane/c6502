@@ -388,7 +388,7 @@ instr_mul:
    LDA   #$00
    STA   __local_instr_mul__product_0
    STA   __local_instr_mul__product_1
-   JMP   .i0_loop@0_continue
+   BEQ   .i0_loop@0_continue
 .instr_mul@rot@1:
    LDA   __zpabi_check_sign__b_0
    LSR

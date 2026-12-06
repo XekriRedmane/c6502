@@ -41,7 +41,7 @@ check:
    BNE   .or_true@0
    LDA   #$00
    STA   __local_check__fail_0
-   JMP   .or_end@1
+   BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
    STA   __local_check__fail_0
@@ -221,7 +221,7 @@ check:
    BEQ   .and_false@11
    LDA   #$01
    STA   __local_check__5
-   JMP   .and_end@12
+   BNE   .and_end@12
 .and_false@11:
    LDA   #$00
    STA   __local_check__5
@@ -299,7 +299,7 @@ check:
    BEQ   .and_false@15
    LDA   #$01
    STA   __local_check__1
-   JMP   .and_end@16
+   BNE   .and_end@16
 .and_false@15:
    LDA   #$00
    STA   __local_check__1

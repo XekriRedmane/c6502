@@ -73,7 +73,7 @@ main:
    JSR   main@run2
    STY   HARGS+13
    STY   HARGS+14
-   JMP   .xjump@1
+   BEQ   .xjump@1
 
 main@run2:
    SUBROUTINE

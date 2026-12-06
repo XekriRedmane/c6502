@@ -924,7 +924,7 @@ f0:
    LDA   #$00
    STA   $C1
    STA   $C0
-   JMP   .or_end@6
+   BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
    STA   $C1

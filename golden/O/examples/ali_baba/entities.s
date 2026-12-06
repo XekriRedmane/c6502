@@ -793,7 +793,7 @@ reorder_char:
    STA   __local_reorder_char__2
    BCC   .loop@3_continue
    INC   __local_reorder_char__3
-   JMP   .loop@3_continue
+   BCS   .loop@3_continue
 .reorder_char@rot@2:
    JSR   get_mob_data
    STA   __local_reorder_char__1
@@ -962,7 +962,7 @@ follow_link:
    BNE   .cond_else@51
    LDA   #$00
    STA   MOB_PTR+1
-   JMP   .cond_end@52
+   BEQ   .cond_end@52
 .cond_else@51:
    JSR   get_mob_data
    STX   MOB_PTR+1

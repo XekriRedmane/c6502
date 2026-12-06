@@ -68,7 +68,7 @@ check:
    LDA   #$00
    STA   __local_check__fail_1
    STA   __local_check__2
-   JMP   .or_end@2
+   BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
    STA   __local_check__2
@@ -281,7 +281,7 @@ check:
    STA   __local_check__4
    LDA   #$00
    STA   __local_check__3
-   JMP   .and_end@11
+   BEQ   .and_end@11
 .and_false@10:
    LDA   #$00
    STA   __local_check__4

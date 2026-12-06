@@ -426,7 +426,7 @@ handle_timers:
    JSR   erase_guard
    LDA   #$01
    STA   GAME_ROWNUM
-   JMP   .i2_i1_loop@2_continue
+   BNE   .i2_i1_loop@2_continue
 .handle_timers@rot@0:
    INC   GUARD_RESURRECT_COL
    LDA   GUARD_RESURRECT_COL
@@ -465,7 +465,7 @@ handle_timers:
    BEQ   .lb_skip@0
    JMP   .i2_i1_loop@1_start
 .lb_skip@0:
-   JMP   .i2_if_end@15
+   BEQ   .i2_if_end@15
 .i2_if_else@16:
    CMP   #$07
    BNE   .i2_if_end@18

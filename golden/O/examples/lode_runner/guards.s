@@ -986,7 +986,7 @@ try_guard_move_down:
    JSR   enter_cell
    LDA   #$00
    STA   GUARD_Y_ADJ
-   JMP   .if_end@73
+   BEQ   .if_end@73
 .if_else@74:
    JSR   check_for_gold_picked_up_by_guard
 .if_end@73:
@@ -1056,7 +1056,7 @@ try_guard_move_left:
    JSR   enter_cell
    LDA   #$04
    STA   GUARD_X_ADJ
-   JMP   .if_end@84
+   BNE   .if_end@84
 .if_else@85:
    JSR   check_for_gold_picked_up_by_guard
 .if_end@84:
@@ -1133,7 +1133,7 @@ try_guard_move_right:
    JSR   enter_cell
    LDA   #$00
    STA   GUARD_X_ADJ
-   JMP   .if_end@97
+   BEQ   .if_end@97
 .if_else@98:
    JSR   check_for_gold_picked_up_by_guard
 .if_end@97:
@@ -1249,7 +1249,7 @@ guard_take_move:
    BCS   .i18_i13_if_end@152
    LDA   __local_guard_take_move__0
    STA   __local_guard_take_move__c
-   JMP   .i18_loop@12_start
+   BCC   .i18_loop@12_start
 .i18_i13_if_end@152:
 .i18_i13_if_end@151:
    LDA   __local_guard_take_move__0
@@ -1302,7 +1302,7 @@ guard_take_move:
    BCS   .i18_i14_if_end@161
    LDA   __local_guard_take_move__0
    STA   __local_guard_take_move__c
-   JMP   .i18_loop@13_start
+   BCC   .i18_loop@13_start
 .i18_i14_if_end@161:
 .i18_i14_if_end@160:
    LDA   __local_guard_take_move__0
@@ -1379,7 +1379,7 @@ guard_take_move:
    JSR   enter_cell
    LDA   #$04
    STA   GUARD_Y_ADJ
-   JMP   .i17_if_end@64
+   BNE   .i17_if_end@64
 .i17_if_else@65:
    JSR   check_for_gold_picked_up_by_guard
 .i17_if_end@64:
@@ -1551,7 +1551,7 @@ guard_find_candidate_row_below:
    RTS
 .if_end@135:
    STA   __local_guard_find_candidate_row_below__right_row
-   JMP   .if_end@133
+   BCC   .if_end@133
 .if_else@134:
    INX
    STX   __local_guard_find_candidate_row_below__right_row
@@ -1602,7 +1602,7 @@ guard_find_candidate_row_below:
    RTS
 .guard_find_candidate_row_below@asm_ssa_split@0:
    STX   __local_guard_find_candidate_row_below__right_row
-   JMP   .if_end@132
+   BEQ   .if_end@132
 
 consider_column:
    SUBROUTINE

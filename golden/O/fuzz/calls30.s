@@ -332,7 +332,7 @@ f4:
    BNE   .or_true@3
    LDA   #$00
    STA   __zpabi_f4__p1_0
-   JMP   .or_end@4
+   BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
    STA   __zpabi_f4__p1_0

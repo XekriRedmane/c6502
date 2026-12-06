@@ -133,7 +133,7 @@ end
 job examples/ali_baba/input.c
 run ["c6502", "examples/ali_baba/input.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 d5e7ba9930f66f7538dced8782ce0d3efd8860dc416c6c1436c134c0031b21bf 161048
+file out.txt sha256 dba9214ac881366422d2e2ade8b3764ce5a4aad68eadcdcb27b4c9a9b64a3cbf 161498
 end
 job examples/ali_baba/main.c
 run ["c6502", "examples/ali_baba/main.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -223,7 +223,7 @@ end
 job examples/lode_runner/wipe.c
 run ["c6502", "examples/lode_runner/wipe.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 d85397858ca3b9006c9d8460837e49dd89ddc03421140677be237f996bacfe1f 60238
+file out.txt sha256 6a732d6af9d07936590ef7ef1fc08ef209d642e89f3f5d679d551426eb7d120f 60700
 end
 job examples/zork/decode.c
 run ["c6502", "examples/zork/decode.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
@@ -1808,7 +1808,7 @@ end
 job tests/chapter_15/valid/extra_credit/compound_assign_to_nested_subscript.c
 run ["c6502", "tests/chapter_15/valid/extra_credit/compound_assign_to_nested_subscript.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 bb7c5e0aa6752a7c2fac9654bdac6c87dad24c0744cbd99facfcdd9fcebf482b 18695
+file out.txt sha256 3541a8593d0fed2f4b288f4684b96318359f7c60e53795cc9b5b50bee778adde 19312
 end
 job tests/chapter_15/valid/extra_credit/compound_assign_to_subscripted_val.c
 run ["c6502", "tests/chapter_15/valid/extra_credit/compound_assign_to_subscripted_val.c", "--tac", "-O", "-o", "out.txt"]
@@ -1928,7 +1928,7 @@ end
 job tests/chapter_15/valid/subscripting/subscript_nested.c
 run ["c6502", "tests/chapter_15/valid/subscripting/subscript_nested.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 89a09c5a260fc50da0065de1527fd086c195a417d9b29aeed616b7036c783184 31698
+file out.txt sha256 9bf3cba5979f8c2df16d0da767f82d3ec17c6d74897fae35807b007fb505c3a7 32235
 end
 job tests/chapter_15/valid/subscripting/subscript_pointer.c
 run ["c6502", "tests/chapter_15/valid/subscripting/subscript_pointer.c", "--tac", "-O", "-o", "out.txt"]
@@ -2338,12 +2338,12 @@ end
 job tests/chapter_16/valid/strings_as_initializers/literals_and_compound_initializers.c
 run ["c6502", "tests/chapter_16/valid/strings_as_initializers/literals_and_compound_initializers.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 e7a1613385bd20499cde81dfa2040eb04de01c5416a1813896a58de513373257 11901
+file out.txt sha256 66af2797c45b3df4266831a5aa8b144d11bccc7ca687e1748e63cff7e6fc4b79 12506
 end
 job tests/chapter_16/valid/strings_as_initializers/partial_initialize_via_string.c
 run ["c6502", "tests/chapter_16/valid/strings_as_initializers/partial_initialize_via_string.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 b71bcfb498c72c03f74ef598d810d9ed24b8c6fae09b977a962db9b0056c795f 31121
+file out.txt sha256 f09253bb7e70e15f6f5f8a575fdcbff06ab27b8413d17ed419595c88a748c4b1 31731
 end
 job tests/chapter_16/valid/strings_as_initializers/simple.c
 run ["c6502", "tests/chapter_16/valid/strings_as_initializers/simple.c", "--tac", "-O", "-o", "out.txt"]

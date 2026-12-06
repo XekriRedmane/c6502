@@ -136,5 +136,52 @@ TEST_CASE("static_indexed_access: constant added to index") {
   CHECK(!contains(u, "t+1,"));
 }
 
+TEST_CASE("static_indexed_access: small 2-D and 3-D arrays") {
+  // C, S, and W span at most 255 bytes, so `o[r][c]` reads `o,X` with
+  // the row's offset and the column summed in a byte. E spans 256
+  // bytes, so `c99_to_tac` scales its row index in 16 bits (one past
+  // its end is offset 256), and the pass leaves it to the pointer. P is
+  // 300 bytes and keeps the pointer too.
+  std::string src = R"c(
+        #include <stdint.h>
+        uint8_t C[11][3];
+        uint8_t S[7][14][2];
+        uint16_t W[4][8];
+        uint8_t E[2][128];
+        uint8_t P[3][100];
+        uint8_t screen[3];
+        void row(uint8_t r) {
+            for (uint8_t c = 0; c < 3; c++) screen[c] = C[r][c];
+        }
+        uint8_t strip(uint8_t f, uint8_t line, uint8_t col) {
+            return S[f][line - 0x95][col - 7];
+        }
+        uint16_t word(uint8_t r, uint8_t c) { return W[r][c]; }
+        void put(uint8_t r, uint8_t c, uint8_t v) { C[r][c + 1] = v; }
+        uint8_t edge(uint8_t r, uint8_t c) { return E[r][c]; }
+        uint8_t big(uint8_t r, uint8_t c) { return P[r][c]; }
+        int main(void) {
+            for (uint8_t i = 0; i < 33; i++) ((uint8_t *)C)[i] = i;
+            S[6][13][1] = 77;
+            S[2][5][0] = 9;
+            W[3][7] = 1234;
+            E[1][127] = 55;
+            P[2][99] = 66;
+            row(10);
+            put(4, 1, 99);
+            return screen[0] + screen[2] + strip(6, 0x95 + 13, 8) + strip(2, 0x95 + 5, 7)
+                + word(3, 7) + C[4][2] + edge(1, 127) + big(2, 99);
+        }
+        )c";
+  check(src, 30 + 32 + 77 + 9 + 1234 + 99 + 55 + 66);
+  auto asm_of = codegen_o(src);
+  for (const char* name : {"row", "strip", "word", "put"}) {
+    INFO(name);
+    auto body = between(asm_of, std::string("\n") + name + ":\n", "RTS");
+    CHECK(!contains(replace_all(replace_all(body, "#<", ""), "#>", ""), "("));
+  }
+  CHECK(contains(between(asm_of, "\nbig:\n", "RTS"), "),Y"));
+}
+
 }  // namespace
 }  // namespace c6502::suite

@@ -62,6 +62,23 @@ The rewrite is exact for any size of object: `abs,X` adds the index
 to the full 16-bit address `o+m`, as the `Load` through `o + i + m`
 did.
 
+A subscript of a small 2-D or 3-D array adds one zero-extended byte
+per dimension, as in `(&o + ZeroExtend(r * 3)) + ZeroExtend(c)` for
+`o[r][c]` on a `uint8_t o[11][3]`. When `o` is an array of integers or
+pointers that spans at most 256 bytes, the pass adds the byte terms
+in a byte, into a new `unsigned char` temporary `<address>.sum`, and
+indexes `o` by the sum. Every byte of `o` lies within 255 bytes of its
+start, and C defines an access only inside the object, so the terms
+of any access the program may make sum to at most 255 and the byte
+sum is exact. A row index that walks off its row with a column past
+the row's end still lands inside `o`, so it gets the same byte as the
+16-bit add did. Up to four terms are summed, and a constant term goes
+in the offset. A constant added after the terms is taken only when it
+is from 0 to 255, since a negative one would let the terms sum past a
+byte. Without this, [indirect-indexed access](recognize_indirect_indexed.md)
+takes the last term as Y and adds the others to `o`'s address in two
+zero-page bytes.
+
 A pointer to a member that's passed on, rather than read through, is
 `(&o + i) + m`. The pass rewrites it as `(&o + m) + i`, so the
 constant part is one link-time address, which
@@ -130,6 +147,9 @@ routine does the same, with a byte offset it keeps in `prompt_offset`.
   `IndirectIndexedStore` with a constant index) is `GetAddress(o) +
   ZeroExtend(b)`, optionally plus a constant, where `o` is a static
   object, `b` is one byte, and each intermediate is an SSA value.
+- The same with two to four `ZeroExtend(b)` terms, each `b` a 1-byte
+  constant or SSA value, when `o` is an array of integers or pointers
+  of at most 256 bytes.
 - For the reassociation, an `Add` of such a sum and a nonzero
   constant.
 
@@ -142,6 +162,11 @@ it, and dead-code elimination removes it otherwise.
   isn't a link-time address.
 - An index wider than a byte, as in an array of more than 255 bytes,
   or of one element.
+- Several byte terms on an array of structs, since the pass has no
+  struct layouts to size it, or on an array of unknown size. An array
+  of 256 bytes takes the byte sum, but `c99_to_tac` scales its row
+  index in 16 bits, because one past its end is offset 256, so a 2-D
+  array of 256 bytes isn't matched.
 - A volatile access is rewritten too, with `is_volatile` kept.
 
 ## Related

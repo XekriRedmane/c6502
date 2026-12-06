@@ -19,7 +19,7 @@
     What doesn't fit in the region goes in over, after the sections of
     STUPH and the engine that resident.ld puts there. TWN's part of
     over holds 1,241 bytes, twn_shops.o's data, which is mostly the
-    shops' 48 names. The region is 1,111 bytes too small for TWN
+    shops' 48 names. The region is 1,154 bytes too small for TWN
     without them.
 */
 MEMORY

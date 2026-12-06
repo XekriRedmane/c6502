@@ -17,7 +17,7 @@
     - The loops over the townspeople keep the slot in NPC_IDX, which
       the routines they call read. Here the slot is a parameter.
     - RAND_ADJ leaves the cell it picks in ZP_TX and ZP_TY, and here
-      rand_adj() writes it to a struct pos.
+      rand_adj() returns it as a struct pos.
     - NPC_DIST also leaves its result in DIST_LO, which nothing reads.
     - WANDER_BARD adds $80 to the wisdom before its roll and doesn't
       use the sum, which looks like the start of a check against
@@ -106,7 +106,7 @@ void cmd_attack(void)
     for (;;) {
         col += dx;
         row += dy;
-        cell_probe(col, row, &c);
+        c = cell_probe(col, row);
         if (c.code >= 0x16 && !c.open)
             break;
         if (--range == 0) {
@@ -179,12 +179,13 @@ static uint8_t rand_step(void)
     return 1;
 }
 
-/* Writes a random cell next to, or at, the person in slot slot to *p.
- * TODO: compiler bug. It should return the struct (twn.h, npc_at()). */
-static void rand_adj(uint8_t slot, struct pos *p)
+/* Returns a random cell next to, or at, the person in slot slot. */
+static struct pos rand_adj(uint8_t slot)
 {
-    p->col = TOWN_MAP.npc_x[slot] + rand_step();
-    p->row = TOWN_MAP.npc_y[slot] + rand_step();
+    struct pos p;
+    p.col = TOWN_MAP.npc_x[slot] + rand_step();
+    p.row = TOWN_MAP.npc_y[slot] + rand_step();
+    return p;
 }
 
 /* The guard next to the player attacks. A blow that takes more hits
@@ -239,16 +240,13 @@ static void guard_step(uint8_t slot)
     uint8_t row = y + dy;
     bool across = rnd() & 0x80;
     for (uint8_t tries = 0; tries < 2; tries++) {
-        struct cell c;
         if (across) {
-            cell_probe(col, TOWN_MAP.npc_y[slot], &c);
-            if (c.open) {
+            if (cell_probe(col, TOWN_MAP.npc_y[slot]).open) {
                 row = TOWN_MAP.npc_y[slot];
                 move_npc(slot, col, row, GLYPH_GUARD);
             }
         } else {
-            cell_probe(TOWN_MAP.npc_x[slot], row, &c);
-            if (c.open) {
+            if (cell_probe(TOWN_MAP.npc_x[slot], row).open) {
                 col = TOWN_MAP.npc_x[slot];
                 move_npc(slot, col, row, GLYPH_GUARD);
             }
@@ -263,10 +261,8 @@ static void guard_step(uint8_t slot)
  * is, he sometimes sings. */
 static void wander_bard(uint8_t slot)
 {
-    struct pos to;
-    rand_adj(slot, &to);
-    struct cell c;
-    cell_probe(to.col, to.row, &c);
+    struct pos to = rand_adj(slot);
+    struct cell c = cell_probe(to.col, to.row);
     if (c.open) {
         move_npc(slot, to.col, to.row, GLYPH_JESTER);
         return;
@@ -298,10 +294,8 @@ static void wander_bard(uint8_t slot)
  * open, except onto a cell of code $6D. */
 static void wander_push(uint8_t slot)
 {
-    struct pos to;
-    rand_adj(slot, &to);
-    struct cell c;
-    cell_probe(to.col, to.row, &c);
+    struct pos to = rand_adj(slot);
+    struct cell c = cell_probe(to.col, to.row);
     if (!c.open || c.code == 0x6D)
         return;
     move_npc(slot, to.col, to.row, GLYPH_WENCH);

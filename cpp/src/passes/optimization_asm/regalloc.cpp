@@ -40,6 +40,8 @@
 //     `preserves_y` leaves that one alone.
 //   * No interference with another node already pinned to the same
 //     register.
+//   * The register holds no value still to be read right after any of
+//     the node's definitions, such as a call's result in X.
 //
 // X and Y are independent, so a node in X and one in Y may interfere
 // freely, and several nodes that don't interfere may share one
@@ -281,6 +283,34 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
     return false;
   };
 
+  // Returns whether the register `reg` holds a value that is still to be
+  // read right after a definition of `name`, which the pinning would
+  // overwrite. The liveness of pseudos can't show it, since that value
+  // is in the register itself, as a call's 2-byte result is in A and X
+  // until `Mov(A, lo); Mov(X, hi)` copies it out. With `lo` in X, the
+  // first copy would be `TAX` and the second would read `lo`.
+  const Instrs all = liveness.cfg.function_instructions;
+  const LabelMap labels(all);
+  const auto live_at_def = [&](const std::string& name, char reg) {
+    const auto it = def_positions_rep.find(name);
+    if (it == def_positions_rep.end()) {
+      return false;
+    }
+    for (const auto& [bid, idx] : it->second) {
+      const std::size_t at = liveness.cfg.blocks[static_cast<std::size_t>(bid)].begin + idx;
+      // A Phi's copies go at the ends of the predecessors, where the
+      // register has to be dead at the block's entry.
+      const std::size_t from = asdl::isa<ir::Phi>(all[at]) ? at : at + 1;
+      if (from >= all.size()) {
+        continue;
+      }
+      if (!(reg == 'X' ? x_dead_at(all, labels, from) : y_dead_at(all, labels, from))) {
+        return true;
+      }
+    }
+    return false;
+  };
+
   const auto can_pin = [&](const std::string& name, char reg) {
     // The eligibility is per register: a name may go in X only when
     // it's in `eligible_x`, and in Y only when it's in `eligible_y`.
@@ -309,7 +339,7 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
         return false;
       }
     }
-    if (clobbered_in_live_range(name, reg)) {
+    if (clobbered_in_live_range(name, reg) || live_at_def(name, reg)) {
       return false;
     }
     return true;

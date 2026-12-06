@@ -139,8 +139,15 @@ unless a later promotion such as
 [counter_to_index_reg](counter_to_index_reg.md) moves it.
 
 A pin succeeds only if the node is one byte wide, isn't live across a
-call, has no neighbor already in the same register, and no other
-instruction writes that register while the name is live. A is never
+call, has no neighbor already in the same register, no other
+instruction writes that register while the name is live, and the
+register holds no value that is still to be read where the name is
+defined. The last is about a value in the register itself, which the
+liveness of pseudos doesn't show: after `uint16_t v = get();` the
+result's high byte is in X until `Mov(X, hi)` copies it out, so the
+low byte, defined by `Mov(A, lo)` just before, can't go in X. With it
+there, `arr[(uint8_t)v] = v >> 8` compiled to `JSR get; TAX; STA
+arr,X` and stored the low byte. A is never
 a color, because the asm IR routes nearly every operation through
 it.
 

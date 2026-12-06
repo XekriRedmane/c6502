@@ -74,3 +74,19 @@ program spa 0x8956
 program gen 0x8956
 
 program tm 0x8956
+tm_main.c     tm  OVERLAY_ENTRY
+tm_math.c     tm  MUL8           BCD_WEIGHTS2
+tm_main.c     tm  TM_ENTRY       DISPATCH_TBL
+tm_attack.c   tm  TM_ATTACK      PICK_DIR
+tm_spells.c   tm  TM_CAST        TM_INFORM
+tm_main.c     tm  TM_QUIT        TM_ZTATS
+tm_mondain.c  tm  TM_MOVE_N      SCREEN_FLASH
+tm_main.c     tm  TM_PASS        ANIM_CNT
+tm_mondain.c  tm  SCENE_TICK     TM_DEATH
+tm_cells.c    tm  SCENE_REDRAW   REND_BSS
+tm_mondain.c  tm  NEGATE_SIGN
+tm_render.c   tm  SCENE_CLEAR    BLIT_LINE
+tm_cells.c    tm  COORD_SUB      CELL_COL
+tm_attack.c   tm  CELL_INDEX     BITMASK_TBL
+tm_main.c     tm  POPUP_TEXT     DRAW_SOCKET
+tm_render.c   tm  CRAFT_GFX

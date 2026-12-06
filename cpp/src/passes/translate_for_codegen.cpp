@@ -10,6 +10,7 @@
 #include "passes/optimization/optimizer.h"
 #include "passes/optimization/row_address_tables.h"
 #include "passes/optimization/split_tables.h"
+#include "passes/optimization/sret_elision.h"
 #include "passes/return_in_zero_page.h"
 
 namespace c6502::passes {
@@ -33,6 +34,8 @@ tac_ast::Program optimized_tac(tac_ast::Program tac, SymbolTable& symbols, const
   tac = apply_row_address_tables(std::move(tac), &symbols, &types);
   pass_order::ran("optimize_tac");
   tac = optimize_program(std::move(tac), &symbols);
+  pass_order::ran("elide_sret_copies");
+  tac = elide_sret_copies(std::move(tac), &symbols, &types);
   pass_order::ran("dispatch_const_pointer_arrays");
   tac = dispatch_const_pointer_arrays(std::move(tac), &symbols);
   pass_order::ran("split_tables");

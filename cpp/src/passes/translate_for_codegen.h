@@ -19,9 +19,9 @@ tac_ast::Program translate_for_codegen(c99_ast::Program& prog, SymbolTable& symb
 
 // Runs the TAC passes at the start of the `-O` pipeline on the
 // unoptimized TAC `tac` and returns the TAC that code generation lowers:
-// the tables of row addresses, the TAC optimizer, the dispatch of small
-// const-pointer arrays, and the split tables. Each may add symbols to
-// `symbols`.
+// the tables of row addresses, the TAC optimizer, the elision of the
+// copies of struct results, the dispatch of small const-pointer arrays,
+// and the split tables. Each may add symbols to `symbols`.
 tac_ast::Program optimized_tac(tac_ast::Program tac, SymbolTable& symbols, const TypeTable& types);
 
 }  // namespace c6502::passes

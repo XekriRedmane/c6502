@@ -171,6 +171,7 @@ const std::map<std::string, std::vector<std::string>> kModules = {
     // `optimized_tac` (cpp/src/passes/translate_for_codegen.cpp).
     {"row_address_tables", {"passes.optimization.row_address_tables"}},
     {"optimize_tac", {"passes.optimization.optimizer"}},
+    {"elide_sret_copies", {"passes.optimization.sret_elision"}},
     {"dispatch_const_pointer_arrays", {"passes.optimization.dispatch_pointer_array"}},
     {"split_tables", {"passes.optimization.split_tables"}},
     // `optimized_front` (cpp/src/passes/optimized_front.cpp).

@@ -6564,7 +6564,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=pass_params
 status 1
 stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['pass_params_and_return_in_mem']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7019f03e7117d93957af7735d7ae06a7ba6a900ccbbcf0a1014a465cd0318e28 135528
+file unit.o sha256 c083912408ba0cfa01832f2337cc8415ba01b8a7202f7f4d6ce08c7e27ce7f33 118064
 end
 job tests/chapter_18/valid/extra_credit/member_access/nested_union_access.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/member_access/nested_union_access.c", "-c", "-O", "-o", "unit.o"]
@@ -7674,9 +7674,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `return_int_struct`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=pass_and_return_regs=0x9000", "--defsym=return_double_struct=0x9002", "--defsym=return_int_struct=0x9004", "--defsym=return_mixed=0x9006", "--defsym=return_mixed2=0x9008", "--defsym=return_on_stack=0x900A", "--defsym=return_two_double_struct=0x900C", "--defsym=return_two_int_struct=0x900E", "--defsym=strcmp=0x9010", "--defsym=strncmp=0x9012", "-o", "prog_t"]
 status 0
-file prog_t sha256 f84684b60c44ae496618548300db2a3cbd266c30811660a608a8a5173d6772d4 19916
+file prog_t sha256 74d7b1a126d4fd4a35d639f50dc2d9c4cd9101d98d1dca1d09e068d97164324d 19488
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 188c5e8f7ba9007752341d97de386c67e72ab496ce2bd2f2e5c1e0865bd6913a 45684
+file unit.o sha256 21da914b175b7dd17ccd0ef42cde7eacd8d8cf710e9519755ba2708ebd645495 44056
 end
 job tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes.c", "-c", "-O", "-o", "unit.o"]
@@ -7717,10 +7717,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 2166a5e03fde8e70ca7c1b134c75a659008a50d4d54d4af9288fc179987a0ded 2944
-file prog_t sha256 cc8600e603db221bf6485fa8c0caa625dc803f2e860b16e8e86b15fc86dfe988 4720
+file prog sha256 d7e0e9eaa8c0349338427ca749a96f21c7b92047fcec41406b2565e1ca497351 2804
+file prog_t sha256 b9bdc2c35a2c0a4ec337fd7260f09b23b30753d2b534de0c4734edf81bc8ad44 4580
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 bfdd6fa332f9087f3dbdbc76c6eb23187202c36b1eacc677db614b7ce59ca99d 6352
+file unit.o sha256 204f07a6d0041d935f591716047c1939ea65bd7a4461a64b8c81f6305c5d545e 5976
 end
 job tests/chapter_18/valid/params_and_returns/return_pointer_in_rax.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_pointer_in_rax.c", "-c", "-O", "-o", "unit.o"]
@@ -7770,9 +7770,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `i2d` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=i2d=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 49149f0a441fb039da9dd2254e90d9d1f0e05e33109effcb3a6868e1db09186f 6404
+file prog_t sha256 2b10750f114af16d86c378eec3d0585c68c1e2e41e4dfd8750601585d064c97b 6048
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 60a138e9ba217df71805ccd6cab54d7d39b3f3c10b1eda9eea2805bb5ca0c684 11304
+file unit.o sha256 920b8d8c4d4b76b80a0e19f29ba7bb784430572876dbc25230dc9f0cbf00002a 10364
 end
 job tests/chapter_18/valid/params_and_returns/stack_clobber.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/stack_clobber.c", "-c", "-O", "-o", "unit.o"]
@@ -15564,10 +15564,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 e3cba1a54ba8e65c04f03a202ecdcc6246c178e7213c4ad0fbe37357ff11d8da 11312
-file prog_t sha256 f12622de3b4a71d1d8eb8263138d4473134e3f4bfd7eb2673b13d5eb396b5336 12468
+file prog sha256 8c6422e7b2e607269182e22ac9f0ac14274d8551f4bbcad470dae8eeed2e4509 11284
+file prog_t sha256 69d639e756c459409b8be2ffa8c5bb072653282976878447ed27b0f374dbd179 12444
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 278e9c43932d6655fc7136c07fab59d805c22517d6b24fa2dc059217ed8082ba 34160
+file unit.o sha256 6a919f20bc5ad5a93bbe87417824df69c7bca403efddd15d596f8e0a52c548cb 34072
 end
 job golden/fuzz/calls1.c
 run ["c6502", "golden/fuzz/calls1.c", "-c", "-O", "-o", "unit.o"]
@@ -15619,7 +15619,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f2']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 cf9e032f5650e0f8164180636162e8b62ab9b6c7c02f9d2e2cbdf8de99eb3d9d 28096
+file unit.o sha256 652b4806a08c94bf52796cd3faa223faa809ead9b21c6416401f34749508f2c0 27756
 end
 job golden/fuzz/calls5.c
 run ["c6502", "golden/fuzz/calls5.c", "-c", "-O", "-o", "unit.o"]
@@ -15707,10 +15707,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 dfa8ecf6212d55ec1e632baa46c08b684a42c97a5779b686dcba39a307f6023a 10944
-file prog_t sha256 d81bad32dcfd3e2e83615a70441abafdc725fe065e5f1609eac3b228a18f3a63 11440
+file prog sha256 c5b7ea211d3f648668f569d9145fa63b096e80a846520d73df9087f9c4c02a6e 10892
+file prog_t sha256 028e2302397836f4d13ef3b65e1e7628732b3723db66cc1baad9ccb4c7f1d863 11388
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 efea06e3345c604fb25fec6e7ed88d1173869f010b68aedc60ddf6795aac5dc8 35984
+file unit.o sha256 8017bdb72580f7c7274fce7738f388864c3bc947200bd2d2a6a8d3089580fc54 35552
 end
 job golden/fuzz/calls12.c
 run ["c6502", "golden/fuzz/calls12.c", "-c", "-O", "-o", "unit.o"]
@@ -15736,7 +15736,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f1', 'f2']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 646fe9237565a2f345c35c05f4d456343ef4b68928e7700e005da5d30271ce50 53572
+file unit.o sha256 dab8359881572edae1645ecd5e062c62015e4d894949b90d1e63850190858a84 53500
 end
 job golden/fuzz/calls14.c
 run ["c6502", "golden/fuzz/calls14.c", "-c", "-O", "-o", "unit.o"]
@@ -15762,7 +15762,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f2']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d1ed6482436f1f20acfb6c98eef74ecc58faaeb938f3c6e91a744394ed4fa0dc 28412
+file unit.o sha256 793498b64290bdd725951b4e5877032e9a45eab62ac624190ee9ee1e3c342f45 28288
 end
 job golden/fuzz/calls16.c
 run ["c6502", "golden/fuzz/calls16.c", "-c", "-O", "-o", "unit.o"]
@@ -15876,10 +15876,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 32bbb3a4b653a92dc4fb20cfc344a0c5a819eac6ae42f1919ff7a8d5b1d5dd8a 7816
-file prog_t sha256 ffcfd8f5df3b22e21611605e13f160a14c2e7b8c8791b4f01ee3be1f2270e84d 8128
+file prog sha256 f4d71218016d1f7c2fb28de70f2b13a1a9c245b28978fd0bb29e103e35d10560 7792
+file prog_t sha256 b2bfa4b12d11f04b909e2e77ae9d936164f9b89ab43e3320ceb7a31b332c7a8e 8104
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 96e2805d57dd40e8b04a13dc335e3211f0f3f68c08e9923209e5e64fc393fecf 21836
+file unit.o sha256 c55f76ca5a9dc614231e3fbc77503dc6ce0c580a96af5005d18597a32cdd3dcd 21748
 end
 job golden/fuzz/calls25.c
 run ["c6502", "golden/fuzz/calls25.c", "-c", "-O", "-o", "unit.o"]
@@ -15902,10 +15902,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 e4738072aa33c51e8d238df78bd8953e3ef8f645bb42818d7efad9b4274d793a 8616
-file prog_t sha256 0bd68d077051e7affcff4b4546c9ae9cde89ffc0bc5e700920ab991e6b3bef5f 9464
+file prog sha256 b71ef8984425a2c9e6a2dd36ed17c6c21c48ac69d8f354748eba72996e3594ad 8588
+file prog_t sha256 a12884e3c18b9eaf365dc280637a8ca400a514217a57c5948fd71370cbcac351 9436
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1e1c4cb4dec2d2af70b15ac369183fdb819010cf7f22019f2810c95e15451e06 26260
+file unit.o sha256 a4fde2f8583782531685a520138866819183b266c268adb8558ebe746bc0edaa 26104
 end
 job golden/fuzz/calls27.c
 run ["c6502", "golden/fuzz/calls27.c", "-c", "-O", "-o", "unit.o"]
@@ -16006,10 +16006,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 c65af085e2b041f142ebc4cf62d192f5314f406b0f8346d24252b42ce2c427f9 9252
-file prog_t sha256 ba6296dc059abae30256f3cbab53c8199b3bf53caf7c53738c2ec0c4f635af03 9680
+file prog sha256 24d968fdb0e5573a0043c9396700cd0608388e6620894dff86a22ba1ecb84db4 9228
+file prog_t sha256 d516b5db163feea610487ac30e8e0cb02b94d22c2754362ed4bea793d4dea85d 9656
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 87fd2c98d9f97803afe8963f11e8919dee37ba45aa1d1b722ed2c323cc00dd81 23828
+file unit.o sha256 bdf866b06a00322349157b04244bb14c80fb8786d2f305142258a6b1e4af927a 23700
 end
 job golden/fuzz/calls35.c
 run ["c6502", "golden/fuzz/calls35.c", "-c", "-O", "-o", "unit.o"]
@@ -16045,10 +16045,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 eba4443ca71a7e3162b848ef3c20cef629dca077c8a86bae3f71cedca55c2233 7016
-file prog_t sha256 886d0bd5b3ee09443958227de78522a4bcf797e0e000cc6b9521d0ebda341d26 8168
+file prog sha256 6fff5dc0c501acb07e7ffb8361ff1502d55c6234f7eef106d63c397a5cf2a517 6992
+file prog_t sha256 b7f09919b03c9b27290b1dbb67a26ec515f80aa2fea9d29f44c482aacf3ea43b 8144
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 91f285bd4dd896651471d1d624fbc1d6785c4544d478a6aa7ba7da61df330305 22396
+file unit.o sha256 73e09423b5a26e2abaa8b79e08d754a7fa620c5ce8b2b6475885e45e5f24236b 22272
 end
 job golden/fuzz/calls38.c
 run ["c6502", "golden/fuzz/calls38.c", "-c", "-O", "-o", "unit.o"]
@@ -16061,7 +16061,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2', 'f4']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 6b900680b5d8f71eda7d8dc2935b816925c18bb117c2f2d7457fd0e81ae8351f 35024
+file unit.o sha256 b260557156a6b17b3ff48e243529b059030a24af4196e6585374b6e839d18662 34700
 end
 job golden/fuzz/calls39.c
 run ["c6502", "golden/fuzz/calls39.c", "-c", "-O", "-o", "unit.o"]
@@ -16152,7 +16152,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f3']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1ae99c2cbfa2877d617eb85b1d9a89d2af08ca5c694797eadfef0c9a680d48d7 35772
+file unit.o sha256 d52a86a1d2bf32768d14d5aed7b49efe41421d7f18148431cc450c298e34a422 35428
 end
 job golden/fuzz/calls46.c
 run ["c6502", "golden/fuzz/calls46.c", "-c", "-O", "-o", "unit.o"]
@@ -16344,10 +16344,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 412801f0d7748c61891818200b0416a42d0ed705be0de99eb91f5eb301d1c128 7128
-file prog_t sha256 357459c5523a9efd19c40022c42c4dc40b4c12751c87ef216eb90ae01459d8d0 8060
+file prog sha256 c52a04ea087f7fa0ee954fba67506b424ad67666873a3fd56a8f3542774fc798 7104
+file prog_t sha256 d693203a24d4314b89b2e1e1bdb87d57d2848965064f957776e78d869cb5873b 8040
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 64850b7aa79b48cc1b9fde2e233caed326c34025d91e4306093748eb97b5a8b0 22680
+file unit.o sha256 0c6ed880157c3aad446306dcd676686437f8a2bc5607278bbffe214fff218f50 22556
 end
 job golden/fuzz/calls61.c
 run ["c6502", "golden/fuzz/calls61.c", "-c", "-O", "-o", "unit.o"]
@@ -16386,7 +16386,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=mul64=0x900
 status 1
 stderr "c6502: link error: function(s) on a cycle in their own TU's call graph (recursion is supported only when every call in the cycle is marked `[[c6502::save_hardware_stack]]`): ['rec']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e673e5f56a05cd9fcc48196b087a072db5aa93af3e174be978d2279d6622b279 50192
+file unit.o sha256 5852e1bbccfe6ee77d867880fc09d17a5cac770aaedcfdb19e3845a1b5e28136 50088
 end
 job golden/fuzz/calls64.c
 run ["c6502", "golden/fuzz/calls64.c", "-c", "-O", "-o", "unit.o"]
@@ -16464,7 +16464,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 5f59f36b2854bd2826a32386cfea6a5671ff315dad54023dad43261734f664a4 15888
+file unit.o sha256 90756c293722e5fb56a390762618733114f93dcc5272cf4baf5158c35f418f7e 15768
 end
 job golden/fuzz/calls70.c
 run ["c6502", "golden/fuzz/calls70.c", "-c", "-O", "-o", "unit.o"]
@@ -16656,10 +16656,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 b6146f732a68a12b6f0f340212dc8b36fdaadbf6fb424a08e07eb2523be20687 9488
-file prog_t sha256 464ca4e686d0074caa534e569ef2ae1a1b93e20f4a9315aadee5e0f61a099522 10420
+file prog sha256 141a9480ea1ba906468d46aa6fcf8805f76e9448756210f442528654527fec03 9452
+file prog_t sha256 689763a614d271b1b17af847bcc264346528abbb37ffee98c10d31afb4f4bad4 10384
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a3467cd67cb190ec41d06e3ad07906efda3a7acf977f15cc17cd2a80b1edef26 29116
+file unit.o sha256 25c662b9c542c1026a34b51b8b21ed373cb92fc29b9cb58f9e99a1d16c3e4dbd 28784
 end
 job golden/fuzz/calls85.c
 run ["c6502", "golden/fuzz/calls85.c", "-c", "-O", "-o", "unit.o"]
@@ -16682,10 +16682,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 affb41e4bf64017cc22169df4b650f9494adda80de3d140c08a710b3e5fe30b6 6436
-file prog_t sha256 020eeda158f4aa297434f1f4d74584d2e872529d14f7ae4846a60228251be3d9 7888
+file prog sha256 d27ddb14a79609c9d4970b34aff85f55b0f3d312befe5b218cf7b730f9bcc3e6 6376
+file prog_t sha256 af0620b8c87fd4b504374be65de0c533b910cf59151bc2c4975e02beb3402fd9 7828
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 039a5817088e9900b0615191d833affb4d302b54732b82fdb0f1a865cde3762c 17264
+file unit.o sha256 e5f7fa5af557fa7cbf7b1bdbede81777c7cc525b3c9842751df12a9495336491 17036
 end
 job golden/fuzz/calls87.c
 run ["c6502", "golden/fuzz/calls87.c", "-c", "-O", "-o", "unit.o"]
@@ -16776,7 +16776,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f2', 'f3']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 48de19a505b027b9c60b8f1bc531d42f518777937c554d064884084564275560 39700
+file unit.o sha256 2b580bb484f8fe9874d22f8f326236bedab0c651c368d4948432e5a569d692fe 39664
 end
 job golden/fuzz/calls94.c
 run ["c6502", "golden/fuzz/calls94.c", "-c", "-O", "-o", "unit.o"]
@@ -16813,9 +16813,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `lsr64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=lsr64=0x9000", "--defsym=udivmod64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 d2b4ce11a282a6bd8ece6ba8f6fee6008d140ff42e7ba4dab1d2b3bca1e44070 9524
+file prog_t sha256 cddff6163131777f9953b6ae8e9a0e6996dbd5788c0891468109126811a5a063 9504
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 65a406d338c832c2fa928fff778732e5a83d06ce44e99641bc5fc6cd39f45d68 27264
+file unit.o sha256 22cb827ec590a055bb2e7657af72ab96210699df2e55a895dacece762ef9d3ab 27144
 end
 job golden/fuzz/calls97.c
 run ["c6502", "golden/fuzz/calls97.c", "-c", "-O", "-o", "unit.o"]

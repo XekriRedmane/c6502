@@ -41,15 +41,15 @@ __local_f1__0	EQU	$94
 __local_main__0	EQU	$94
 __local_f1__1	EQU	$95
 __local_main__1	EQU	$95
-__local_main__m_2	EQU	$96
-__local_main__m_1	EQU	$97
+__local_main__2	EQU	$96
+__local_main__3	EQU	$97
 __local_f1__box2	EQU	$98
-__local_main__m_0	EQU	$98
-__local_main__2	EQU	$99
-__local_main__3	EQU	$9A
-__local_main__4	EQU	$9B
-__local_main__5	EQU	$9C
-__local_main__addr_%138	EQU	$9D
+__local_main__4	EQU	$98
+__local_main__5	EQU	$99
+__local_main__6	EQU	$9A
+__local_main__7	EQU	$9B
+__local_main__8	EQU	$9C
+__local_main__m	EQU	$9D
 __local_f0__compound_literal_2	EQU	$A2
 __local_f0__compound_literal_1	EQU	$A3
 __local_f0__compound_literal_0	EQU	$A4
@@ -76,7 +76,7 @@ __local_f2__5	EQU	$BB
 ; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p3_0,__zpabi_f2__p3_1,__zpabi_f2__p3_2,__zpabi_f2__p3_3,__zpabi_f2__pp_0,__zpabi_f2__pp_1 locals=__local_f2__p2_1,__local_f2__p2_0,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5 indirect=false in_cycle=false param_regs=,,,,A,X,,,,,, carry=true
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1,__zpabi_f3__p2_0,__zpabi_f3__p2_1,__zpabi_f3__p3,__zpabi_f3__pp_0,__zpabi_f3__pp_1 locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false param_regs=,,,,A,,,X,, carry=true
 ; def f4 params=__zpabi_f4__p0,__zpabi_f4__p1_0,__zpabi_f4__p1_1 locals= indirect=false in_cycle=false param_regs=A,,
-; def main params= locals=__local_main__0,__local_main__1,__local_main__m_2,__local_main__m_1,__local_main__m_0,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__addr_%138,__local_main__7,__local_main__8,__local_main__9,__local_main__10 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__m,__local_main__10,__local_main__11,__local_main__12,__local_main__13 indirect=false in_cycle=false
 ; call f0 -> f2
 ; call f0 -> f4
 ; call f1 -> f2
@@ -596,15 +596,15 @@ main:
    STA   __zpabi_f0__p0_2
    STA   __zpabi_f0__p0_3
    STA   __zpabi_f0__p0_4
-   LDX   #>__local_main__addr_%138
-   LDA   #<__local_main__addr_%138
+   LDX   #>__local_main__m
+   LDA   #<__local_main__m
    JSR   f0
-   LDA   __local_main__addr_%138
-   STA   __local_main__m_0
-   LDA   __local_main__addr_%138+1
-   STA   __local_main__m_1
-   LDA   __local_main__addr_%138+2
-   STA   __local_main__m_2
+   LDA   __local_main__m
+   STA   __local_main__4
+   LDA   __local_main__m+1
+   STA   __local_main__3
+   LDA   __local_main__m+2
+   STA   __local_main__2
    BMI   .sx_neg@17
    LDA   #$00
    BEQ   .sx_done@18
@@ -613,45 +613,45 @@ main:
 .sx_done@18:
    STA   __local_main__1
    STA   __local_main__0
-   LDA   __local_main__m_0
+   LDA   __local_main__4
    CLC
-   ADC   __local_main__m_1
-   STA   __local_main__5
+   ADC   __local_main__3
+   STA   __local_main__8
    LDA   #$00
-   ADC   __local_main__m_2
-   STA   __local_main__4
+   ADC   __local_main__2
+   STA   __local_main__7
    LDA   #$00
    ADC   __local_main__1
-   STA   __local_main__3
+   STA   __local_main__6
    LDA   #$00
    ADC   __local_main__0
-   STA   __local_main__2
+   STA   __local_main__5
    LDA   g0
    EOR   g1
-   STA   __local_main__m_1
-   LDA   __local_main__5
-   EOR   __local_main__m_1
-   STA   __local_main__m_1
-   LDA   __local_main__4
+   STA   __local_main__3
+   LDA   __local_main__8
+   EOR   __local_main__3
+   STA   __local_main__3
+   LDA   __local_main__7
    EOR   g0+1
-   STA   __local_main__m_2
-   LDA   __local_main__3
+   STA   __local_main__2
+   LDA   __local_main__6
    EOR   g0+2
    STA   HARGS+2
-   LDA   __local_main__2
+   LDA   __local_main__5
    EOR   g0+3
    STA   HARGS+3
-   LDA   __local_main__m_1
+   LDA   __local_main__3
    STA   HARGS
-   LDA   __local_main__m_2
+   LDA   __local_main__2
    STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
    JSR   asr32
-   LDA   __local_main__m_1
+   LDA   __local_main__3
    EOR   HARGS+5
    STA   __local_main__0
-   LDA   __local_main__m_2
+   LDA   __local_main__2
    EOR   HARGS+6
    TAX
    LDA   __local_main__0

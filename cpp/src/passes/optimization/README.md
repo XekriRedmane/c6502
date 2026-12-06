@@ -661,8 +661,12 @@ These run on the whole program, outside `PhaseDriver`, from
   puts `merge=true` on its `item` line, and the linker keeps one copy
   of the halves several units make with the same bytes
   (`linker.merge_identical`).
+- `sret_elision.h` — `elide_sret_copies`. It runs in `optimized_tac`
+  right after `optimize_program`, on non-SSA TAC. A call's hidden
+  pointer to a temporary that is then copied into a local becomes the
+  local's address (docs/optimizations/sret_elision.md).
 - `dispatch_pointer_array.h` — `dispatch_const_pointer_arrays`. It runs
-  in `optimized_tac` after `optimize_program`, on non-SSA TAC. It
+  right after `elide_sret_copies`, on non-SSA TAC. It
   recognizes the `Binary(LeftShift|Multiply, i, 1|2) + IndexedLoad(arr,
   _, %ptr) + IndirectIndexedLoad(%ptr, j, %v)` chain when `arr` is a
   file-scope `static T * const[N]` (const elements, checked in the

@@ -1304,17 +1304,9 @@ f1:
    STA   $85
    INY
    LDA   (FP),Y
-   STA   $80
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   STA   $84
-   LDA   $81
    CLC
-   ADC   $80
-   STA   $82
+   ADC   $81
+   STA   $84
    BCC   .carry_inc@2
    INC   $87
    BNE   .carry_inc@2
@@ -1322,7 +1314,12 @@ f1:
    BNE   .carry_inc@2
    INC   $85
 .carry_inc@2:
-   LDA   $84
+   LDY   #$0B
+   LDA   (FP),Y
+   STA   $83
+   INY
+   LDA   (FP),Y
+   STA   $82
    BMI   .sx_neg@58
    LDA   #$00
    BEQ   .sx_done@59
@@ -1331,12 +1328,12 @@ f1:
 .sx_done@59:
    STA   $81
    STA   $80
-   LDA   $82
+   LDA   $84
    CLC
    ADC   $83
    STA   $83
    LDA   $87
-   ADC   $84
+   ADC   $82
    STA   $82
    LDA   $86
    ADC   $81
@@ -1905,17 +1902,9 @@ f0:
    STA   $92
    INY
    LDA   (FP),Y
-   STA   $8C
-   INY
-   LDA   (FP),Y
-   STA   $8F
-   INY
-   LDA   (FP),Y
-   STA   $90
-   LDA   $8D
    CLC
-   ADC   $8C
-   STA   $8E
+   ADC   $8D
+   STA   $90
    BCC   .carry_inc@3
    INC   $93
    BNE   .carry_inc@3
@@ -1923,7 +1912,12 @@ f0:
    BNE   .carry_inc@3
    INC   $92
 .carry_inc@3:
-   LDA   $90
+   LDY   #$19
+   LDA   (FP),Y
+   STA   $8F
+   INY
+   LDA   (FP),Y
+   STA   $8E
    BMI   .sx_neg@84
    LDA   #$00
    BEQ   .sx_done@85
@@ -1932,12 +1926,12 @@ f0:
 .sx_done@85:
    STA   $8D
    STA   $8C
-   LDA   $8E
+   LDA   $90
    CLC
    ADC   $8F
    STA   $8F
    LDA   $93
-   ADC   $90
+   ADC   $8E
    STA   $8E
    LDA   $91
    ADC   $8D

@@ -16,17 +16,17 @@ __zpabi_f0__p3_0	EQU	$84
 __zpabi_f0__p3_1	EQU	$85
 __zpabi_f0__p3_2	EQU	$86
 __zpabi_f0__p3_3	EQU	$87
-__local_main__m_4	EQU	$88
-__local_main__m_0	EQU	$89
-__local_main__0	EQU	$8A
-__local_main__m_6	EQU	$8B
-__local_main__m_5	EQU	$8C
-__local_main__m_3	EQU	$8D
-__local_main__m_2	EQU	$8E
-__local_main__m_1	EQU	$8F
-__local_main__1	EQU	$90
-__local_main__2	EQU	$91
-__local_main__addr_%114	EQU	$92
+__local_main__0	EQU	$88
+__local_main__1	EQU	$89
+__local_main__2	EQU	$8A
+__local_main__3	EQU	$8B
+__local_main__4	EQU	$8C
+__local_main__5	EQU	$8D
+__local_main__6	EQU	$8E
+__local_main__7	EQU	$8F
+__local_main__8	EQU	$90
+__local_main__9	EQU	$91
+__local_main__m	EQU	$92
 __local_f0__r_6	EQU	$9B
 __local_f0__r_2	EQU	$9F
 __local_f0__r_1	EQU	$A0
@@ -38,7 +38,7 @@ __local_f0__1	EQU	$A3
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params= locals= indirect=true in_cycle=false
 ; def f3 params= locals=__local_f3__compound_literal,__local_f3__0,__local_f3__1,__local_f3__2 indirect=false in_cycle=false
-; def main params= locals=__local_main__m_4,__local_main__m_0,__local_main__0,__local_main__m_6,__local_main__m_5,__local_main__m_3,__local_main__m_2,__local_main__m_1,__local_main__1,__local_main__2,__local_main__addr_%114,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__m,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18 indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
 ; call main -> f0
 ; call rec -> rec
@@ -916,54 +916,51 @@ main:
    STA   __zpabi_f0__p0_1
    STA   __zpabi_f0__p3_2
    STA   __zpabi_f0__p3_3
-   LDX   #>__local_main__addr_%114
-   LDA   #<__local_main__addr_%114
+   LDX   #>__local_main__m
+   LDA   #<__local_main__m
    JSR   f0
-   LDA   __local_main__addr_%114+1
-   STA   __local_main__m_1
-   LDA   __local_main__addr_%114+2
-   STA   __local_main__m_2
-   LDA   __local_main__addr_%114+3
-   STA   __local_main__m_3
-   LDA   __local_main__addr_%114+4
-   STA   __local_main__m_4
-   LDA   __local_main__addr_%114+5
-   STA   __local_main__m_5
-   LDA   __local_main__addr_%114+6
-   STA   __local_main__m_6
-   LDA   __local_main__addr_%114
+   LDA   __local_main__m+1
+   STA   __local_main__7
+   LDA   __local_main__m+2
+   STA   __local_main__6
+   LDA   __local_main__m+3
+   STA   __local_main__5
+   LDA   __local_main__m
    CLC
-   ADC   __local_main__m_4
-   STA   __local_main__0
+   ADC   __local_main__m+4
+   STA   __local_main__4
    BCC   .carry_inc@1
-   INC   __local_main__m_1
+   INC   __local_main__7
    BNE   .carry_inc@1
-   INC   __local_main__m_2
+   INC   __local_main__6
    BNE   .carry_inc@1
-   INC   __local_main__m_3
+   INC   __local_main__5
 .carry_inc@1:
-   LDA   __local_main__m_6
+   LDA   __local_main__m+5
+   STA   __local_main__3
+   LDA   __local_main__m+6
+   STA   __local_main__2
    BMI   .sx_neg@33
    LDA   #$00
    BEQ   .sx_done@34
 .sx_neg@33:
    LDA   #$FF
 .sx_done@34:
-   STA   __local_main__m_0
-   STA   __local_main__m_4
-   LDA   __local_main__0
-   CLC
-   ADC   __local_main__m_5
-   STA   __local_main__2
-   LDA   __local_main__m_1
-   ADC   __local_main__m_6
    STA   __local_main__1
-   LDA   __local_main__m_2
-   ADC   __local_main__m_0
-   STA   __local_main__m_1
-   LDA   __local_main__m_3
-   ADC   __local_main__m_4
-   STA   __local_main__m_2
+   STA   __local_main__0
+   LDA   __local_main__4
+   CLC
+   ADC   __local_main__3
+   STA   __local_main__9
+   LDA   __local_main__7
+   ADC   __local_main__2
+   STA   __local_main__8
+   LDA   __local_main__6
+   ADC   __local_main__1
+   STA   __local_main__7
+   LDA   __local_main__5
+   ADC   __local_main__0
+   STA   __local_main__6
    LDA   g0
    BMI   .sx_neg@35
    LDA   #$00
@@ -971,43 +968,43 @@ main:
 .sx_neg@35:
    LDA   #$FF
 .sx_done@36:
-   STA   __local_main__0
-   STA   __local_main__m_3
+   STA   __local_main__2
+   STA   __local_main__5
    LDA   g0
    EOR   g1
-   STA   __local_main__m_6
-   LDA   __local_main__0
-   EOR   g1+1
-   STA   __local_main__0
-   LDA   __local_main__m_3
-   STA   __local_main__m_0
-   STA   __local_main__m_4
+   STA   __local_main__3
    LDA   __local_main__2
-   EOR   __local_main__m_6
-   STA   __local_main__m_6
-   LDA   __local_main__1
-   EOR   __local_main__0
+   EOR   g1+1
+   STA   __local_main__2
+   LDA   __local_main__5
+   STA   __local_main__1
    STA   __local_main__0
-   LDA   __local_main__m_1
-   EOR   __local_main__m_0
+   LDA   __local_main__9
+   EOR   __local_main__3
+   STA   __local_main__3
+   LDA   __local_main__8
+   EOR   __local_main__2
+   STA   __local_main__2
+   LDA   __local_main__7
+   EOR   __local_main__1
    STA   HARGS+2
-   LDA   __local_main__m_2
-   EOR   __local_main__m_4
+   LDA   __local_main__6
+   EOR   __local_main__0
    STA   HARGS+3
-   LDA   __local_main__m_6
+   LDA   __local_main__3
    STA   HARGS
-   LDA   __local_main__0
+   LDA   __local_main__2
    STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
    JSR   asr32
-   LDA   __local_main__m_6
+   LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__m_4
-   LDA   __local_main__0
+   STA   __local_main__0
+   LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__m_4
+   LDA   __local_main__0
    RTS
 
 __zp_init:

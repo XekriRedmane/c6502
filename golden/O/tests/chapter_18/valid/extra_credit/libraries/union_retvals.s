@@ -125,7 +125,6 @@ __zpabi_test_union_array__u_2	EQU	$82
 __zpabi_test_xmm_and_gp__u_2	EQU	$82
 __zpabi_test_xmm_and_gp_nested__u_2	EQU	$82
 __local_pass_params_and_return_in_mem__result_14	EQU	$83
-__local_return_has_dbl_struct__result_12	EQU	$83
 __zpabi_malloc__size_3	EQU	$83
 __zpabi_pass_borderline_union__i3_1	EQU	$83
 __zpabi_pass_gp_union_in_memory__two_xmm_3	EQU	$83
@@ -779,16 +778,8 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; ext test_xmm_and_gp_nested params=__zpabi_test_xmm_and_gp_nested__u_0,__zpabi_test_xmm_and_gp_nested__u_1,__zpabi_test_xmm_and_gp_nested__u_2,__zpabi_test_xmm_and_gp_nested__u_3,__zpabi_test_xmm_and_gp_nested__u_4,__zpabi_test_xmm_and_gp_nested__u_5,__zpabi_test_xmm_and_gp_nested__u_6,__zpabi_test_xmm_and_gp_nested__u_7,__zpabi_test_xmm_and_gp_nested__u_8,__zpabi_test_xmm_and_gp_nested__u_9,__zpabi_test_xmm_and_gp_nested__u_10,__zpabi_test_xmm_and_gp_nested__u_11,__zpabi_test_xmm_and_gp_nested__u_12,__zpabi_test_xmm_and_gp_nested__u_13,__zpabi_test_xmm_and_gp_nested__u_14,__zpabi_test_xmm_and_gp_nested__u_15
 ; call pass_params_and_return_in_mem -> exit
 ; item return_one_double section=.text local=false zero=false
-; item return_one_double@run4 section=.text local=true zero=false
-; item return_one_double@run3 section=.text local=true zero=false
-; item return_one_double@run3@run7 section=.text local=true zero=false
-; item return_one_double@run0 section=.text local=true zero=false
-; item return_one_double@run0@run1 section=.text local=true zero=false
 ; item return_one_int_nested section=.text local=false zero=false
-; item return_one_int_nested@run6 section=.text local=true zero=false
-; item return_one_int_nested@run5 section=.text local=true zero=false
 ; item return_has_dbl_struct section=.text local=false zero=false
-; item return_has_dbl_struct@run2 section=.text local=true zero=false
 ; item return_two_arrs section=.text local=false zero=false
 ; item return_scalar_and_struct section=.text local=false zero=false
 ; item return_xmm_and_gp section=.text local=false zero=false
@@ -803,59 +794,26 @@ return_one_double:
 
    STA   __local_return_one_double__0
    STX   __local_return_one_double__1
-   JSR   return_one_double@run3
    LDY   #$00
+   TYA
    STA   (__local_return_one_double__0),Y
-   JSR   return_one_double@run0
-   LDY   #$04
-   STA   (DPTR),Y
+   INY
+   STA   (__local_return_one_double__0),Y
+   INY
+   STA   (__local_return_one_double__0),Y
+   INY
+   STA   (__local_return_one_double__0),Y
+   INY
+   STA   (__local_return_one_double__0),Y
    LDA   #$B0
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_double__0),Y
    LDA   #$6E
-   JSR   return_one_double@run4
-   RTS
-
-return_one_double@run4:
-   SUBROUTINE
-
-   LDY   #$06
-   STA   (DPTR),Y
+   INY
+   STA   (__local_return_one_double__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
-   RTS
-
-return_one_double@run3:
-   SUBROUTINE
-
-   LDY   #$00
-   JSR   return_one_double@run3@run7
-   TYA
-   RTS
-
-return_one_double@run3@run7:
-   SUBROUTINE
-
-   STA   DPTR
-   STX   DPTR+1
-   RTS
-
-return_one_double@run0:
-   SUBROUTINE
-
-   LDY   #$01
-   STA   (DPTR),Y
-   JSR   return_one_double@run0@run1
-   RTS
-
-return_one_double@run0@run1:
-   SUBROUTINE
-
-   LDY   #$02
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_double__0),Y
    RTS
 
 return_one_int_nested:
@@ -863,34 +821,27 @@ return_one_int_nested:
 
    STA   __local_return_one_int_nested__0
    STX   __local_return_one_int_nested__1
-   JSR   return_one_double@run3
    LDY   #$00
+   TYA
    STA   (__local_return_one_int_nested__0),Y
-   JSR   return_one_double@run0
-   LDA   #$40
-   JSR   return_one_int_nested@run5
-   LDA   #$C3
-   JSR   return_one_int_nested@run6
-   RTS
-
-return_one_int_nested@run6:
-   SUBROUTINE
-
-   LDY   #$06
-   STA   (DPTR),Y
-   LDA   #$C0
    INY
-   STA   (DPTR),Y
-   RTS
-
-return_one_int_nested@run5:
-   SUBROUTINE
-
-   LDY   #$04
-   STA   (DPTR),Y
+   STA   (__local_return_one_int_nested__0),Y
+   INY
+   STA   (__local_return_one_int_nested__0),Y
+   INY
+   STA   (__local_return_one_int_nested__0),Y
+   LDA   #$40
+   INY
+   STA   (__local_return_one_int_nested__0),Y
    LDA   #$4A
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_int_nested__0),Y
+   LDA   #$C3
+   INY
+   STA   (__local_return_one_int_nested__0),Y
+   LDA   #$C0
+   INY
+   STA   (__local_return_one_int_nested__0),Y
    RTS
 
 return_has_dbl_struct:
@@ -902,44 +853,45 @@ return_has_dbl_struct:
    TYA
    STA   __local_return_has_dbl_struct__result_8
    STY   __local_return_has_dbl_struct__result_9
-   STA   __local_return_has_dbl_struct__result_12
-   LDA   __local_return_has_dbl_struct__0
-   JSR   return_one_double@run3@run7
-   TYA
-   LDY   #$00
    STA   (__local_return_has_dbl_struct__0),Y
-   JSR   return_one_double@run0
-   JSR   return_one_int_nested@run5
+   INY
+   STA   (__local_return_has_dbl_struct__0),Y
+   INY
+   STA   (__local_return_has_dbl_struct__0),Y
+   INY
+   STA   (__local_return_has_dbl_struct__0),Y
+   INY
+   STA   (__local_return_has_dbl_struct__0),Y
+   LDA   #$4A
+   INY
+   STA   (__local_return_has_dbl_struct__0),Y
    LDA   #$93
-   JSR   return_one_double@run4
-   LDA   __local_return_has_dbl_struct__result_8
-   LDY   #$08
-   STA   (DPTR),Y
-   LDA   __local_return_has_dbl_struct__result_9
-   JSR   return_has_dbl_struct@run2
-   LDA   __local_return_has_dbl_struct__result_12
-   LDY   #$0C
-   STA   (DPTR),Y
-   LDA   #$85
    INY
-   STA   (DPTR),Y
-   LDA   #$BA
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
-   RTS
-
-return_has_dbl_struct@run2:
-   SUBROUTINE
-
+   STA   (__local_return_has_dbl_struct__0),Y
+   LDA   __local_return_has_dbl_struct__result_8
+   INY
+   STA   (__local_return_has_dbl_struct__0),Y
+   LDY   #$0C
+   STA   (__local_return_has_dbl_struct__0),Y
+   LDA   __local_return_has_dbl_struct__result_9
    LDY   #$09
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
+   LDA   #$85
+   LDY   #$0D
+   STA   (__local_return_has_dbl_struct__0),Y
+   LDA   #$BA
+   INY
+   STA   (__local_return_has_dbl_struct__0),Y
+   LDA   #$40
+   INY
+   STA   (__local_return_has_dbl_struct__0),Y
    RTS
 
 return_two_arrs:
@@ -951,48 +903,51 @@ return_two_arrs:
    STY   __local_return_two_arrs__result_1
    DEY
    STY   __local_return_two_arrs__result_6
-   JSR   return_one_double@run3@run7
    LDA   #$00
-   LDY   #$00
+   INY
    STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__result_1
-   JSR   return_one_double@run0
+   INY
+   STA   (__local_return_two_arrs__16),Y
+   INY
+   STA   (__local_return_two_arrs__16),Y
+   INY
+   STA   (__local_return_two_arrs__16),Y
    LDA   #$FC
-   LDY   #$04
-   STA   (DPTR),Y
+   INY
+   STA   (__local_return_two_arrs__16),Y
    LDA   #$FF
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
+   LDY   #$07
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__result_6
-   INY
-   STA   (DPTR),Y
-   LDA   #$FF
-   INY
-   STA   (DPTR),Y
+   DEY
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__7
-   INY
-   STA   (DPTR),Y
+   LDY   #$08
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__8
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__9
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__10
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__11
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__12
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__13
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__14
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    RTS
 
 return_scalar_and_struct:
@@ -1002,30 +957,30 @@ return_scalar_and_struct:
    STX   __local_return_scalar_and_struct__1
    LDY   #$00
    STY   __local_return_scalar_and_struct__result_2
-   JSR   return_one_double@run3@run7
    LDA   #$8D
-   LDY   #$00
    STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
-   LDA   __local_return_scalar_and_struct__result_2
-   JSR   return_one_double@run0@run1
-   LDA   #$00
+   STA   (__local_return_scalar_and_struct__0),Y
    LDY   #$04
-   STA   (DPTR),Y
-   LDA   #$72
+   STA   (__local_return_scalar_and_struct__0),Y
+   LDA   __local_return_scalar_and_struct__result_2
+   LDY   #$02
+   STA   (__local_return_scalar_and_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_scalar_and_struct__0),Y
+   LDA   #$72
+   LDY   #$05
+   STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$20
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$0B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$41
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_scalar_and_struct__0),Y
    RTS
 
 return_xmm_and_gp:
@@ -1033,24 +988,33 @@ return_xmm_and_gp:
 
    STA   __local_return_xmm_and_gp__0
    STX   __local_return_xmm_and_gp__1
-   JSR   return_one_double@run3
    LDY   #$00
+   TYA
    STA   (__local_return_xmm_and_gp__0),Y
-   JSR   return_one_double@run0
+   INY
+   STA   (__local_return_xmm_and_gp__0),Y
+   INY
+   STA   (__local_return_xmm_and_gp__0),Y
+   INY
+   STA   (__local_return_xmm_and_gp__0),Y
    LDA   #$04
-   LDY   #$04
-   STA   (DPTR),Y
+   INY
+   STA   (__local_return_xmm_and_gp__0),Y
    LDA   #$6A
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_xmm_and_gp__0),Y
    LDA   #$E8
-   JSR   return_one_int_nested@run6
+   INY
+   STA   (__local_return_xmm_and_gp__0),Y
+   LDA   #$C0
+   INY
+   STA   (__local_return_xmm_and_gp__0),Y
    LDA   #$48
-   LDY   #$08
-   STA   (DPTR),Y
+   INY
+   STA   (__local_return_xmm_and_gp__0),Y
    LDA   #$F4
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_xmm_and_gp__0),Y
    RTS
 
 return_contains_union_array:
@@ -1062,88 +1026,93 @@ return_contains_union_array:
    STY   __local_return_contains_union_array__result_2
    LDY   #$33
    STY   __local_return_contains_union_array__result_9
-   JSR   return_one_double@run3@run7
    LDA   #$9A
    LDY   #$00
    STA   (__local_return_contains_union_array__0),Y
    LDA   #$99
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
+   LDY   #$05
+   STA   (__local_return_contains_union_array__0),Y
    LDA   __local_return_contains_union_array__result_2
-   JSR   return_one_double@run0@run1
-   LDY   #$04
-   STA   (DPTR),Y
-   LDA   #$99
+   LDY   #$02
+   STA   (__local_return_contains_union_array__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
+   INY
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$C9
-   INY
-   STA   (DPTR),Y
+   LDY   #$06
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$BF
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$33
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
+   LDY   #$0D
+   STA   (__local_return_contains_union_array__0),Y
    LDA   __local_return_contains_union_array__result_9
-   JSR   return_has_dbl_struct@run2
-   LDY   #$0C
-   STA   (DPTR),Y
-   LDA   #$33
+   LDY   #$09
+   STA   (__local_return_contains_union_array__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
+   INY
+   STA   (__local_return_contains_union_array__0),Y
+   INY
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$D3
-   INY
-   STA   (DPTR),Y
+   LDY   #$0E
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$BF
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$90
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$1E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$C4
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$BC
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$E6
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$42
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$34
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$26
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$F5
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$6B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$FC
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$42
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    RTS
 
 pass_params_and_return_in_mem:
@@ -1739,26 +1708,25 @@ return_struct_with_union:
 
    STA   __local_return_struct_with_union__0
    STX   __local_return_struct_with_union__1
-   JSR   return_one_double@run3@run7
    LDA   #$C3
    LDY   #$00
    STA   (__local_return_struct_with_union__0),Y
    LDA   #$DD
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    LDA   #$64
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    LDA   #$6F
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    LDA   #$6E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    LDA   #$65
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    RTS

@@ -31,39 +31,36 @@ return_in_mem:
    STY   __local_return_in_mem__result_8
    LDY   #$00
    STY   __local_return_in_mem__result_9
-   STA   DPTR
-   STX   DPTR+1
    LDA   #$01
    STA   (__local_return_in_mem__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__0),Y
+   LDY   #$03
+   STA   (__local_return_in_mem__0),Y
    LDA   __local_return_in_mem__result_2
-   INY
-   STA   (DPTR),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
+   DEY
+   STA   (__local_return_in_mem__0),Y
    LDA   __local_return_in_mem__result_4
-   INY
-   STA   (DPTR),Y
+   LDY   #$04
+   STA   (__local_return_in_mem__0),Y
    LDA   __local_return_in_mem__result_5
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__0),Y
    LDA   __local_return_in_mem__result_8
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__0),Y
    LDA   __local_return_in_mem__result_9
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__0),Y
    RTS

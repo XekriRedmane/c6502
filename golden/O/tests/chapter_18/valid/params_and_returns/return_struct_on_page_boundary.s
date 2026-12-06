@@ -28,39 +28,36 @@ return_struct:
    STA   on_page_boundary+8
    LDA   #$FD
    STA   on_page_boundary+7
-   LDA   __local_return_struct__0
-   STA   DPTR
-   STX   DPTR+1
    LDA   on_page_boundary
    LDY   #$00
    STA   (__local_return_struct__0),Y
    LDA   on_page_boundary+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct__0),Y
    LDA   on_page_boundary+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct__0),Y
    LDA   on_page_boundary+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct__0),Y
    LDA   on_page_boundary+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct__0),Y
    LDA   on_page_boundary+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct__0),Y
    LDA   on_page_boundary+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct__0),Y
    LDA   on_page_boundary+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct__0),Y
    LDA   on_page_boundary+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct__0),Y
    LDA   on_page_boundary+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct__0),Y
    RTS
 
 main:

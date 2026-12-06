@@ -163,6 +163,26 @@ TEST_CASE("struct_return: a function returning a wide struct and its caller get 
   }));
 }
 
+TEST_CASE("struct_return: each return writes through the hidden pointer itself") {
+  // The pointer holds the address of the caller's temporary, which the
+  // stores can't overlap, so no return copies it into DPTR first.
+  const std::string asm_text = codegen(
+      "struct cell { unsigned char code, slot; _Bool open; };\n"
+      "unsigned char map[64];\n"
+      "struct cell at(unsigned char i) {\n"
+      "    struct cell c = {0x60, 0, 0};\n"
+      "    if (i >= 64) return c;\n"
+      "    c.code = map[i];\n"
+      "    c.open = c.code >= 0x60;\n"
+      "    return c;\n"
+      "}\n"
+      "unsigned char use(unsigned char i) { return at(i).open; }\n",
+      true);
+  for (const std::string& line : function_body(asm_text, "at")) {
+    CHECK_FALSE(contains(line, "DPTR"));
+  }
+}
+
 TEST_CASE("struct_return: the hidden pointer takes position 0 in the slot names") {
   // With a parameter that names a register, the pointer gets bytes of
   // its own, named after position 0. The unnamed second parameter is

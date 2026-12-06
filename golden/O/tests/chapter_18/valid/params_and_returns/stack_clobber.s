@@ -139,7 +139,6 @@ __local_validate_mixed_struct__code	EQU	$A5
 __local_return_mixed_struct__0	EQU	$A6
 __local_validate_two_int_struct__i_1	EQU	$A6
 __local_return_mixed_struct__1	EQU	$A7
-__local_return_two_xmm_struct__retval_12	EQU	$A7
 __local_validate_irregular_stack_struct__0	EQU	$A7
 __local_validate_two_int_struct__i_0	EQU	$A7
 __local_validate_irregular_stack_struct__1	EQU	$A8
@@ -235,12 +234,9 @@ __local_return_stack_struct__1	EQU	$CD
 ; call validate_two_int_struct -> exit
 ; item validate_stack_bytes section=.text local=false zero=false
 ; item return_int_struct section=.text local=false zero=false
-; item return_int_struct@run3 section=.text local=true zero=false
-; item return_int_struct@run2 section=.text local=true zero=false
-; item return_int_struct@run0 section=.text local=true zero=false
 ; item validate_one_int_struct section=.text local=false zero=false
 ; item test_int_struct section=.text local=false zero=false
-; item test_int_struct@run1 section=.text local=true zero=false
+; item test_int_struct@run0 section=.text local=true zero=false
 ; item test_int_struct@tail0 section=.text local=true zero=false
 ; item return_two_int_struct section=.text local=false zero=false
 ; item validate_two_int_struct section=.text local=false zero=false
@@ -300,40 +296,20 @@ return_int_struct:
    STA   __local_return_int_struct__0
    STX   __local_return_int_struct__1
    LDY   #$00
-   JSR   return_int_struct@run2
    TYA
-   LDY   #$00
    STA   (__local_return_int_struct__0),Y
-   JSR   return_int_struct@run3
-   LDY   #$05
-   STA   (DPTR),Y
    INY
-   STA   (DPTR),Y
-   RTS
-
-return_int_struct@run3:
-   SUBROUTINE
-
-   LDY   #$01
-   STA   (DPTR),Y
-   JMP   return_int_struct@run0
-
-return_int_struct@run2:
-   SUBROUTINE
-
-   STA   DPTR
-   STX   DPTR+1
-   RTS
-
-return_int_struct@run0:
-   SUBROUTINE
-
-   LDY   #$02
-   STA   (DPTR),Y
+   STA   (__local_return_int_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_int_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_int_struct__0),Y
+   INY
+   STA   (__local_return_int_struct__0),Y
+   INY
+   STA   (__local_return_int_struct__0),Y
+   INY
+   STA   (__local_return_int_struct__0),Y
    RTS
 
 validate_one_int_struct:
@@ -452,7 +428,7 @@ test_int_struct:
    LDA   __local_test_int_struct__bytes_14
    STA   to_validate+14
    LDA   __local_test_int_struct__bytes_15
-   JSR   test_int_struct@run1
+   JSR   test_int_struct@run0
    LDA   #$01
    JSR   validate_stack_bytes
    LDX   #$00
@@ -460,7 +436,7 @@ test_int_struct:
    JSR   validate_one_int_struct
    JMP   test_int_struct@tail0
 
-test_int_struct@run1:
+test_int_struct@run0:
    SUBROUTINE
 
    STA   to_validate+15
@@ -479,52 +455,51 @@ return_two_int_struct:
 
    STA   __local_return_two_int_struct__0
    STX   __local_return_two_int_struct__1
-   JSR   return_int_struct@run2
    LDA   #$14
    LDY   #$00
    STA   (__local_return_two_int_struct__0),Y
    LDA   #$15
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$16
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$17
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$18
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$19
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1A
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1C
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1D
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1F
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$20
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$21
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$22
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    RTS
 
 validate_two_int_struct:
@@ -671,7 +646,7 @@ test_two_int_struct:
    LDA   __local_test_two_int_struct__bytes_14
    STA   to_validate+14
    LDA   __local_test_two_int_struct__bytes_15
-   JSR   test_int_struct@run1
+   JSR   test_int_struct@run0
    LDA   #$03
    JSR   validate_stack_bytes
    LDX   #$00
@@ -820,7 +795,7 @@ test_one_double_struct:
    LDA   __local_test_one_double_struct__bytes_14
    STA   to_validate+14
    LDA   __local_test_one_double_struct__bytes_15
-   JSR   test_int_struct@run1
+   JSR   test_int_struct@run0
    LDA   #$05
    JSR   validate_stack_bytes
    LDX   #$00
@@ -837,44 +812,45 @@ return_two_xmm_struct:
    TYA
    STA   __local_return_two_xmm_struct__retval_8
    STY   __local_return_two_xmm_struct__retval_9
-   STA   __local_return_two_xmm_struct__retval_12
-   LDA   __local_return_two_xmm_struct__0
-   JSR   return_int_struct@run2
-   TYA
-   LDY   #$00
    STA   (__local_return_two_xmm_struct__0),Y
-   JSR   return_int_struct@run3
+   INY
+   STA   (__local_return_two_xmm_struct__0),Y
+   INY
+   STA   (__local_return_two_xmm_struct__0),Y
+   INY
+   STA   (__local_return_two_xmm_struct__0),Y
+   INY
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$50
-   LDY   #$05
-   STA   (DPTR),Y
+   INY
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$6D
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   __local_return_two_xmm_struct__retval_8
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
+   LDY   #$0C
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   __local_return_two_xmm_struct__retval_9
+   LDY   #$09
+   STA   (__local_return_two_xmm_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   LDA   __local_return_two_xmm_struct__retval_12
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$32
-   INY
-   STA   (DPTR),Y
+   LDY   #$0D
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$85
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    RTS
 
 validate_two_doubles_struct:
@@ -1026,7 +1002,7 @@ test_two_doubles_struct:
    LDA   __local_test_two_doubles_struct__bytes_14
    STA   to_validate+14
    LDA   __local_test_two_doubles_struct__bytes_15
-   JSR   test_int_struct@run1
+   JSR   test_int_struct@run0
    LDA   #$07
    JSR   validate_stack_bytes
    LDX   #$00
@@ -1041,27 +1017,29 @@ return_mixed_struct:
    STX   __local_return_mixed_struct__1
    LDY   #$00
    STY   __local_return_mixed_struct__retval_2
-   JSR   return_int_struct@run2
    LDA   #$7D
-   LDY   #$00
    STA   (__local_return_mixed_struct__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
-   LDA   __local_return_mixed_struct__retval_2
-   JSR   return_int_struct@run0
-   LDA   #$00
+   STA   (__local_return_mixed_struct__0),Y
    LDY   #$05
-   STA   (DPTR),Y
-   LDA   #$32
+   STA   (__local_return_mixed_struct__0),Y
+   LDA   __local_return_mixed_struct__retval_2
+   LDY   #$02
+   STA   (__local_return_mixed_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_mixed_struct__0),Y
+   INY
+   STA   (__local_return_mixed_struct__0),Y
+   LDA   #$32
+   LDY   #$06
+   STA   (__local_return_mixed_struct__0),Y
    LDA   #$85
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_mixed_struct__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_mixed_struct__0),Y
    RTS
 
 validate_mixed_struct:
@@ -1183,7 +1161,7 @@ test_mixed_struct:
    LDA   __local_test_mixed_struct__bytes_14
    STA   to_validate+14
    LDA   __local_test_mixed_struct__bytes_15
-   JSR   test_int_struct@run1
+   JSR   test_int_struct@run0
    LDA   #$09
    JSR   validate_stack_bytes
    LDX   #$00
@@ -1196,91 +1174,90 @@ return_stack_struct:
 
    STA   __local_return_stack_struct__0
    STX   __local_return_stack_struct__1
-   JSR   return_int_struct@run2
    LDA   #$5A
    LDY   #$00
    STA   (__local_return_stack_struct__0),Y
    LDA   #$5B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$5C
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$5D
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$5E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$5F
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$60
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$61
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$62
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$63
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$64
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$65
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$66
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$67
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$68
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$69
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6A
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6C
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6D
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6F
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$70
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$71
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$72
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$73
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$74
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$75
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    RTS
 
 validate_stack_struct:
@@ -1453,7 +1430,7 @@ test_stack_struct:
    LDA   __local_test_stack_struct__bytes_14
    STA   to_validate+14
    LDA   __local_test_stack_struct__bytes_15
-   JSR   test_int_struct@run1
+   JSR   test_int_struct@run0
    LDA   #$0B
    JSR   validate_stack_bytes
    LDX   #$00
@@ -1466,64 +1443,63 @@ return_irregular_stack_struct:
 
    STA   __local_return_irregular_stack_struct__0
    STX   __local_return_irregular_stack_struct__1
-   JSR   return_int_struct@run2
    LDA   #$46
    LDY   #$00
    STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$47
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$48
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$49
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4A
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4C
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4D
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4F
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$50
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$51
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$52
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$53
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$54
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$55
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$56
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$57
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$58
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    RTS
 
 validate_irregular_stack_struct:
@@ -1678,7 +1654,7 @@ test_irregular_stack_struct:
    LDA   __local_test_irregular_stack_struct__bytes_14
    STA   to_validate+14
    LDA   __local_test_irregular_stack_struct__bytes_15
-   JSR   test_int_struct@run1
+   JSR   test_int_struct@run0
    LDA   #$0D
    JSR   validate_stack_bytes
    LDX   #$00

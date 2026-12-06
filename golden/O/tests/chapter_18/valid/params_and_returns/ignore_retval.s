@@ -124,52 +124,48 @@ return_in_mem:
    ROL   globl2+12
    ROL
    STA   globl2+13
-   LDA   __local_return_in_mem__8
-   STA   DPTR
-   LDA   __local_return_in_mem__9
-   STA   DPTR+1
    LDA   globl2
    LDY   #$00
    STA   (__local_return_in_mem__8),Y
    LDA   globl2+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    LDA   globl2+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_in_mem__8),Y
    RTS
 
 main:

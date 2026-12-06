@@ -133,7 +133,15 @@ make:
    LDA   tab,X
    LDY   #$00
    STA   (__local_make__0),Y
-   ...
+   LDA   __local_make__r_1
+   INY
+   STA   (__local_make__0),Y
+   LDA   __local_make__r_2
+   INY
+   STA   (__local_make__0),Y
+   TXA
+   INY
+   STA   (__local_make__0),Y
    RTS
 
 use:
@@ -151,7 +159,7 @@ use:
 6502 writes through a pointer only with `(zp),Y`, and `i` arrives in
 its slot because the pointer has taken A and X. `use` reads `x.a` and
 `x.c` from its temporary, `__local_use__addr_%14`, and has no copy of
-`x` of its own. The two functions take 75 bytes, where they took 182
+`x` of its own. The two functions take 67 bytes, where they took 182
 when both used the soft stack.
 
 When a parameter of the function names a register or a zero-page

@@ -79,6 +79,16 @@ bool restage(const Translator& t, const tac::Type_val& ptr, const ir::Type_opera
   if (var == nullptr || t.symbols == nullptr) {
     return false;
   }
+  // The hidden sret pointer holds the address of the caller's
+  // temporary, which is never one of the bytes that hold the pointer. A
+  // soft-stack function keeps the pointer in its frame, where each copy
+  // into DPTR would be a `(FP),Y` load of both bytes.
+  if (var->name.starts_with(".sret.") && t.current_fn_name) {
+    const passes::ParamLayout* layout = t.abi.find(*t.current_fn_name);
+    if (layout != nullptr && std::holds_alternative<passes::ZpLayout>(*layout)) {
+      return true;
+    }
+  }
   const passes::Symbol* sym = t.symbols->find(var->name);
   return sym != nullptr && passes::pointer_restage::restage_store(&sym->type, offset, n, t.types);
 }

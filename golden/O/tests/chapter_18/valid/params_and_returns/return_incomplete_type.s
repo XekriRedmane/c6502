@@ -66,18 +66,16 @@ increment_struct:
    STA   __local_increment_struct__4
    STX   __local_increment_struct__5
    INC   __zpabi_increment_struct__param_0
-   STA   DPTR
-   STX   DPTR+1
    LDA   __zpabi_increment_struct__param_0
    LDY   #$00
    STA   (__local_increment_struct__4),Y
    LDA   __zpabi_increment_struct__param_1
    INY
-   STA   (DPTR),Y
+   STA   (__local_increment_struct__4),Y
    LDA   __zpabi_increment_struct__param_2
    INY
-   STA   (DPTR),Y
+   STA   (__local_increment_struct__4),Y
    LDA   __zpabi_increment_struct__param_3
    INY
-   STA   (DPTR),Y
+   STA   (__local_increment_struct__4),Y
    RTS

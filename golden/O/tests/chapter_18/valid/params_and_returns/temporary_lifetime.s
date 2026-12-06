@@ -34,26 +34,23 @@ f:
    STY   __local_f__retval_2
    INY
    STY   __local_f__retval_4
-   STA   DPTR
-   STX   DPTR+1
    LDA   #$01
    LDY   #$00
    STA   (__local_f__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_f__0),Y
+   LDY   #$03
+   STA   (__local_f__0),Y
    LDA   __local_f__retval_2
-   INY
-   STA   (DPTR),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
+   DEY
+   STA   (__local_f__0),Y
    LDA   __local_f__retval_4
-   INY
-   STA   (DPTR),Y
+   LDY   #$04
+   STA   (__local_f__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_f__0),Y
    RTS
 
 main:

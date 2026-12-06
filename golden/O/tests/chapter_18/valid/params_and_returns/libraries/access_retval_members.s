@@ -36,22 +36,19 @@ return_small_struct:
    STX   __local_return_small_struct__1
    LDY   #$00
    STY   __local_return_small_struct__i_3
-   STA   DPTR
-   STX   DPTR+1
    LDA   #$65
    STA   (__local_return_small_struct__0),Y
    LDA   #$66
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_small_struct__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_small_struct__0),Y
+   LDY   #$04
+   STA   (__local_return_small_struct__0),Y
    LDA   __local_return_small_struct__i_3
-   INY
-   STA   (DPTR),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
+   DEY
+   STA   (__local_return_small_struct__0),Y
    RTS
 
 return_nested_struct:
@@ -94,55 +91,51 @@ return_nested_struct:
    INY
    STA   (__local_return_nested_struct__0),Y
 .if_end@0:
-   LDA   __local_return_nested_struct__2
-   STA   DPTR
-   LDA   __local_return_nested_struct__3
-   STA   DPTR+1
    LDA   @3.ret
    LDY   #$00
    STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+14
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    RTS
 
 @3.ret:

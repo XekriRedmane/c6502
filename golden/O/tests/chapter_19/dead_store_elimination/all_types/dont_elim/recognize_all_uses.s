@@ -452,27 +452,24 @@ test_copytooffset:
    LDY   #$FF
    STY   __zpabi_test_copytooffset__arg_1
 .if_end@11:
-   LDA   __local_test_copytooffset__0
-   STA   DPTR
-   STX   DPTR+1
    LDA   #$65
    LDY   #$00
    STA   (__local_test_copytooffset__0),Y
    LDA   __local_test_copytooffset__my_struct_1
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copytooffset__0),Y
    LDA   __zpabi_test_copytooffset__arg_0
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copytooffset__0),Y
    LDA   __zpabi_test_copytooffset__arg_1
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copytooffset__0),Y
    LDA   __local_test_copytooffset__my_struct_4
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copytooffset__0),Y
    LDA   __local_test_copytooffset__my_struct_5
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copytooffset__0),Y
    RTS
 
 test_store:

@@ -75,7 +75,6 @@ __local_fun9__1	EQU	$81
 ; item fun1 section=.text local=false zero=false
 ; item fun2 section=.text local=false zero=false
 ; item fun3 section=.text local=false zero=false
-; item fun3@run0 section=.text local=true zero=false
 ; item fun4 section=.text local=false zero=false
 ; item fun5 section=.text local=false zero=false
 ; item fun6 section=.text local=false zero=false
@@ -118,23 +117,15 @@ fun3:
 
    STA   __local_fun3__0
    STX   __local_fun3__1
-   JSR   fun3@run0
    LDA   globvar_3
    LDY   #$00
    STA   (__local_fun3__0),Y
    LDA   globvar_3+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun3__0),Y
    LDA   globvar_3+2
    INY
-   STA   (DPTR),Y
-   RTS
-
-fun3@run0:
-   SUBROUTINE
-
-   STA   DPTR
-   STX   DPTR+1
+   STA   (__local_fun3__0),Y
    RTS
 
 fun4:
@@ -142,19 +133,18 @@ fun4:
 
    STA   __local_fun4__0
    STX   __local_fun4__1
-   JSR   fun3@run0
    LDA   globvar_4
    LDY   #$00
    STA   (__local_fun4__0),Y
    LDA   globvar_4+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun4__0),Y
    LDA   globvar_4+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun4__0),Y
    LDA   globvar_4+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun4__0),Y
    RTS
 
 fun5:
@@ -162,22 +152,21 @@ fun5:
 
    STA   __local_fun5__0
    STX   __local_fun5__1
-   JSR   fun3@run0
    LDA   globvar_5
    LDY   #$00
    STA   (__local_fun5__0),Y
    LDA   globvar_5+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun5__0),Y
    LDA   globvar_5+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun5__0),Y
    LDA   globvar_5+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun5__0),Y
    LDA   globvar_5+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun5__0),Y
    RTS
 
 fun6:
@@ -185,25 +174,24 @@ fun6:
 
    STA   __local_fun6__0
    STX   __local_fun6__1
-   JSR   fun3@run0
    LDA   globvar_6
    LDY   #$00
    STA   (__local_fun6__0),Y
    LDA   globvar_6+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun6__0),Y
    LDA   globvar_6+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun6__0),Y
    LDA   globvar_6+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun6__0),Y
    LDA   globvar_6+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun6__0),Y
    LDA   globvar_6+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun6__0),Y
    RTS
 
 fun7:
@@ -211,28 +199,27 @@ fun7:
 
    STA   __local_fun7__0
    STX   __local_fun7__1
-   JSR   fun3@run0
    LDA   globvar_7
    LDY   #$00
    STA   (__local_fun7__0),Y
    LDA   globvar_7+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun7__0),Y
    LDA   globvar_7+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun7__0),Y
    LDA   globvar_7+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun7__0),Y
    LDA   globvar_7+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun7__0),Y
    LDA   globvar_7+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun7__0),Y
    LDA   globvar_7+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun7__0),Y
    RTS
 
 fun8:
@@ -240,31 +227,30 @@ fun8:
 
    STA   __local_fun8__0
    STX   __local_fun8__1
-   JSR   fun3@run0
    LDA   globvar_8
    LDY   #$00
    STA   (__local_fun8__0),Y
    LDA   globvar_8+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun8__0),Y
    LDA   globvar_8+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun8__0),Y
    LDA   globvar_8+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun8__0),Y
    LDA   globvar_8+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun8__0),Y
    LDA   globvar_8+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun8__0),Y
    LDA   globvar_8+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun8__0),Y
    LDA   globvar_8+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun8__0),Y
    RTS
 
 fun9:
@@ -272,34 +258,33 @@ fun9:
 
    STA   __local_fun9__0
    STX   __local_fun9__1
-   JSR   fun3@run0
    LDA   globvar_9
    LDY   #$00
    STA   (__local_fun9__0),Y
    LDA   globvar_9+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun9__0),Y
    LDA   globvar_9+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun9__0),Y
    LDA   globvar_9+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun9__0),Y
    LDA   globvar_9+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun9__0),Y
    LDA   globvar_9+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun9__0),Y
    LDA   globvar_9+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun9__0),Y
    LDA   globvar_9+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun9__0),Y
    LDA   globvar_9+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun9__0),Y
    RTS
 
 fun10:
@@ -307,37 +292,36 @@ fun10:
 
    STA   __local_fun10__0
    STX   __local_fun10__1
-   JSR   fun3@run0
    LDA   globvar_10
    LDY   #$00
    STA   (__local_fun10__0),Y
    LDA   globvar_10+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun10__0),Y
    LDA   globvar_10+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun10__0),Y
    LDA   globvar_10+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun10__0),Y
    LDA   globvar_10+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun10__0),Y
    LDA   globvar_10+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun10__0),Y
    LDA   globvar_10+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun10__0),Y
    LDA   globvar_10+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun10__0),Y
    LDA   globvar_10+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun10__0),Y
    LDA   globvar_10+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun10__0),Y
    RTS
 
 fun11:
@@ -345,40 +329,39 @@ fun11:
 
    STA   __local_fun11__0
    STX   __local_fun11__1
-   JSR   fun3@run0
    LDA   globvar_11
    LDY   #$00
    STA   (__local_fun11__0),Y
    LDA   globvar_11+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun11__0),Y
    LDA   globvar_11+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun11__0),Y
    LDA   globvar_11+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun11__0),Y
    LDA   globvar_11+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun11__0),Y
    LDA   globvar_11+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun11__0),Y
    LDA   globvar_11+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun11__0),Y
    LDA   globvar_11+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun11__0),Y
    LDA   globvar_11+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun11__0),Y
    LDA   globvar_11+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun11__0),Y
    LDA   globvar_11+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun11__0),Y
    RTS
 
 fun12:
@@ -386,43 +369,42 @@ fun12:
 
    STA   __local_fun12__0
    STX   __local_fun12__1
-   JSR   fun3@run0
    LDA   globvar_12
    LDY   #$00
    STA   (__local_fun12__0),Y
    LDA   globvar_12+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    LDA   globvar_12+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    LDA   globvar_12+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    LDA   globvar_12+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    LDA   globvar_12+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    LDA   globvar_12+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    LDA   globvar_12+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    LDA   globvar_12+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    LDA   globvar_12+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    LDA   globvar_12+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    LDA   globvar_12+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    RTS
 
 fun13:
@@ -430,46 +412,45 @@ fun13:
 
    STA   __local_fun13__0
    STX   __local_fun13__1
-   JSR   fun3@run0
    LDA   globvar_13
    LDY   #$00
    STA   (__local_fun13__0),Y
    LDA   globvar_13+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    RTS
 
 fun14:
@@ -477,49 +458,48 @@ fun14:
 
    STA   __local_fun14__0
    STX   __local_fun14__1
-   JSR   fun3@run0
    LDA   globvar_14
    LDY   #$00
    STA   (__local_fun14__0),Y
    LDA   globvar_14+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    RTS
 
 fun15:
@@ -527,52 +507,51 @@ fun15:
 
    STA   __local_fun15__0
    STX   __local_fun15__1
-   JSR   fun3@run0
    LDA   globvar_15
    LDY   #$00
    STA   (__local_fun15__0),Y
    LDA   globvar_15+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+14
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    RTS
 
 fun16:
@@ -580,55 +559,54 @@ fun16:
 
    STA   __local_fun16__0
    STX   __local_fun16__1
-   JSR   fun3@run0
    LDA   globvar_16
    LDY   #$00
    STA   (__local_fun16__0),Y
    LDA   globvar_16+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+14
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+15
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    RTS
 
 fun17:
@@ -636,58 +614,57 @@ fun17:
 
    STA   __local_fun17__0
    STX   __local_fun17__1
-   JSR   fun3@run0
    LDA   globvar_17
    LDY   #$00
    STA   (__local_fun17__0),Y
    LDA   globvar_17+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+14
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+15
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+16
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    RTS
 
 fun18:
@@ -695,61 +672,60 @@ fun18:
 
    STA   __local_fun18__0
    STX   __local_fun18__1
-   JSR   fun3@run0
    LDA   globvar_18
    LDY   #$00
    STA   (__local_fun18__0),Y
    LDA   globvar_18+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+14
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+15
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+16
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+17
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    RTS
 
 fun19:
@@ -757,64 +733,63 @@ fun19:
 
    STA   __local_fun19__0
    STX   __local_fun19__1
-   JSR   fun3@run0
    LDA   globvar_19
    LDY   #$00
    STA   (__local_fun19__0),Y
    LDA   globvar_19+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+14
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+15
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+16
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+17
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+18
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    RTS
 
 fun20:
@@ -822,67 +797,66 @@ fun20:
 
    STA   __local_fun20__0
    STX   __local_fun20__1
-   JSR   fun3@run0
    LDA   globvar_20
    LDY   #$00
    STA   (__local_fun20__0),Y
    LDA   globvar_20+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+14
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+15
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+16
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+17
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+18
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+19
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    RTS
 
 fun21:
@@ -890,70 +864,69 @@ fun21:
 
    STA   __local_fun21__0
    STX   __local_fun21__1
-   JSR   fun3@run0
    LDA   globvar_21
    LDY   #$00
    STA   (__local_fun21__0),Y
    LDA   globvar_21+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+14
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+15
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+16
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+17
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+18
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+19
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+20
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    RTS
 
 fun22:
@@ -961,73 +934,72 @@ fun22:
 
    STA   __local_fun22__0
    STX   __local_fun22__1
-   JSR   fun3@run0
    LDA   globvar_22
    LDY   #$00
    STA   (__local_fun22__0),Y
    LDA   globvar_22+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+14
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+15
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+16
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+17
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+18
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+19
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+20
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+21
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    RTS
 
 fun23:
@@ -1035,76 +1007,75 @@ fun23:
 
    STA   __local_fun23__0
    STX   __local_fun23__1
-   JSR   fun3@run0
    LDA   globvar_23
    LDY   #$00
    STA   (__local_fun23__0),Y
    LDA   globvar_23+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+14
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+15
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+16
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+17
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+18
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+19
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+20
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+21
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+22
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    RTS
 
 fun24:
@@ -1112,77 +1083,76 @@ fun24:
 
    STA   __local_fun24__0
    STX   __local_fun24__1
-   JSR   fun3@run0
    LDA   globvar_24
    LDY   #$00
    STA   (__local_fun24__0),Y
    LDA   globvar_24+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+10
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+11
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+12
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+13
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+14
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+15
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+16
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+17
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+18
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+19
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+20
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+21
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+22
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+23
    INY
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    RTS

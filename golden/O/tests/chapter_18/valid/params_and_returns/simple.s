@@ -82,45 +82,41 @@ double_members:
    LDA   #$FF
 .sx_done@1:
    STA   __local_double_members__retval_10
-   LDA   __local_double_members__0
-   STA   DPTR
-   LDA   __local_double_members__1
-   STA   DPTR+1
    LDA   HARGS+2
    LDY   #$00
    STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_1
    INY
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_2
    INY
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_3
    INY
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_4
    INY
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_5
    INY
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_6
    INY
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_7
    INY
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_8
    INY
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_9
    INY
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_10
    INY
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    RTS
 
 main:

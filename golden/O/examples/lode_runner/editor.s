@@ -138,7 +138,7 @@ DISK_IO	EQU	$C088
 ; def dont_manipulate_master_disk params= locals= indirect=false in_cycle=false
 ; def edit_level params= locals= indirect=false in_cycle=false
 ; def edit_level_key_loop params= locals=__local_edit_level_key_loop__0,__local_edit_level_key_loop__1,__local_edit_level_key_loop__2,__local_edit_level_key_loop__3 indirect=false in_cycle=false
-; def editor_clear_high_scores params= locals=__local_editor_clear_high_scores__i indirect=false in_cycle=false
+; def editor_clear_high_scores params= locals=__local_editor_clear_high_scores__0 indirect=false in_cycle=false
 ; def editor_clear_level params= locals=__local_editor_clear_level__0 indirect=false in_cycle=false
 ; def editor_command_loop params= locals=__local_editor_command_loop__0 indirect=false in_cycle=false
 ; def editor_edit_level params= locals=__local_editor_edit_level__0 indirect=false in_cycle=false
@@ -832,9 +832,9 @@ editor_clear_high_scores:
    JSR   bad_data_disk
    JMP   start_level_editor
 .if_end@17:
-   LDA   #$00
-   TAX
+   LDX   #$00
 .editor_clear_high_scores@rot@7:
+   LDA   #$00
    STA   HI_SCORES,X
    INX
    CPX   #$50

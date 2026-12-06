@@ -313,7 +313,9 @@ These run in this order in each sweep of the fixed point.
 - `dead_store_elimination.h` — `EliminateDeadStores` (raw
   FixedpointPass, an SSA-aware liveness over the whole def-use graph).
   It drops pure defs with no reads. A call stays for its side effects,
-  and loses its unused dst.
+  and loses its unused dst. It runs once more after the
+  PostFixedpointPasses, which leave the address arithmetic of an
+  access they make indexed unread.
 - `read_stored_global.h` — `read_stored_globals`
   (`ReadStoredGlobals`, FixedpointPass, right before
   `FoldCopiesInFixedpoint`). It matches `Binary(..., T); Copy(T, G)`
@@ -736,6 +738,7 @@ fn → rotate_signed_countdown_loops (PreSsaPass, one-shot)
    → hoist_subtract_to_compare     (PostFixedpointPass, one-shot)
    → hoist_divmod_pairs            (PostFixedpointPass, one-shot)
    → count_loops_down              (PostFixedpointPass, one-shot)
+   → eliminate_dead_stores         (PostFixedpointPass, one-shot)
    → from_ssa                      (owned by PhaseDriver)
    → fold_copies_post_destruction  (PostDestructionPass, one-shot)
    → move_steps_onto_edges         (PostDestructionPass, one-shot)

@@ -4,7 +4,17 @@
 [cpp/src/passes/optimization/dead_store_elimination.h](../../cpp/src/passes/optimization/dead_store_elimination.h)
 removes TAC instructions whose result nothing reads. It runs on
 SSA-form TAC in the optimizer's fixed point, right after copy
-propagation, and only under `-O`.
+propagation, and only under `-O`. It runs once more after the passes
+that follow the fixed point, since `static_indexed_access` and
+`recognize_indirect_indexed` replace a load or store through a computed
+address with an indexed one and leave the address's arithmetic unread.
+Left in place, that arithmetic reaches the asm optimizer as adds into
+A whose result nothing reads, and an add that reads a loop counter
+keeps the counter out of X and Y (`hwreg_eligibility`). Only the asm
+passes after the coloring could then move the counter to a register,
+and they give up on most functions with another use of X, such as
+`player.c[t]++` after `for (uint8_t i = 0; i < 4; i++) player.c[i] =
+0;`.
 
 In SSA form a renamed variable has one definition, so the definition
 is dead exactly when the name appears nowhere in the function as an

@@ -3542,9 +3542,9 @@ instr_sread:
    CLC
    ADC   #$04
    STA   token_idx
-   CLC
    LDY   #$01
    LDA   (parse),Y
+   CLC
    ADC   #$01
    STA   (parse),Y
    LDA   #$00

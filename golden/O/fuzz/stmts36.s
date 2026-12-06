@@ -460,13 +460,13 @@ main:
 .loop@15_start:
    AND   #$03
    ASL
-   CLC
    TAX
    LDA   ga6,X
    STA   __zpabi_mix__v_3
    LDA   ga6+1,X
    STA   __zpabi_mix__v_2
    LDA   __zpabi_mix__v_3
+   CLC
    ADC   #$FF
    STA   __zpabi_mix__v_3
    BCC   .carry_inc@3

@@ -521,9 +521,9 @@ validate_two_int_struct:
    EOR   #$80
 .jcmp_novf@1:
    BPL   .loop@1_break
-   CLC
    LDX   __local_validate_two_int_struct__i_0
    TXA
+   CLC
    ADC   #$14
    STA   __local_validate_two_int_struct__1
    LDA   __local_validate_two_int_struct__i_1
@@ -1279,9 +1279,9 @@ validate_stack_struct:
    EOR   #$80
 .jcmp_novf@4:
    BPL   .loop@2_break
-   CLC
    LDX   __local_validate_stack_struct__i_0
    TXA
+   CLC
    ADC   #$5A
    STA   __local_validate_stack_struct__1
    LDA   __local_validate_stack_struct__i_1
@@ -1521,9 +1521,9 @@ validate_irregular_stack_struct:
    EOR   #$80
 .jcmp_novf@6:
    BPL   .loop@3_break
-   CLC
    LDX   __local_validate_irregular_stack_struct__i_0
    TXA
+   CLC
    ADC   #$46
    STA   __local_validate_irregular_stack_struct__1
    LDA   __local_validate_irregular_stack_struct__i_1

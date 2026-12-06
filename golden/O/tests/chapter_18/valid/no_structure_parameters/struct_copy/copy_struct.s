@@ -156,11 +156,9 @@ test_auto@tail0:
 test_static:
    SUBROUTINE
 
-   LDA   #$09
-   STA   __local_test_static__1
+   LDX   #$09
 .copy@8:
-   DEC   __local_test_static__1
-   LDX   __local_test_static__1
+   DEX
    LDA   @5.x,X
    STA   @6.y,X
    TXA

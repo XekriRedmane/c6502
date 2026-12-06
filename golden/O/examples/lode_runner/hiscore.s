@@ -312,29 +312,29 @@ hi_score_screen:
    ASL
    ASL
    ASL
-   STA   __local_hi_score_screen__i
+   STA   __local_hi_score_screen__1
    LDA   #<HI_SCORES
    CLC
-   ADC   __local_hi_score_screen__i
+   ADC   __local_hi_score_screen__1
    STA   __local_hi_score_screen__3
    LDA   #>HI_SCORES
    ADC   #$00
    STA   __local_hi_score_screen__2
-   LDX   __local_hi_score_screen__i
+   LDX   __local_hi_score_screen__1
    LDA   HI_SCORES+3,X
    BEQ   .if_end@2
    LDA   HI_SCORES,X
    JSR   put_char
-   LDX   __local_hi_score_screen__i
+   LDX   __local_hi_score_screen__1
    LDA   HI_SCORES+1,X
    JSR   put_char
-   LDX   __local_hi_score_screen__i
+   LDX   __local_hi_score_screen__1
    LDA   HI_SCORES+2,X
    JSR   put_char
    LDX   #>str@2
    LDA   #<str@2
    JSR   put_string
-   LDX   __local_hi_score_screen__i
+   LDX   __local_hi_score_screen__1
    LDA   HI_SCORES+3,X
    JSR   to_decimal3
    LDA   DIGITS
@@ -470,7 +470,6 @@ record_hi_score_data_to_disk:
 .loop@4_start:
    CPX   __local_record_hi_score_data_to_disk__5
    BNE   .record_hi_score_data_to_disk@rot@1
-   CLC
    LDX   __local_record_hi_score_data_to_disk__5
    LDA   #$A0
    STA   HI_SCORES,X
@@ -481,6 +480,7 @@ record_hi_score_data_to_disk:
    LDA   #>(HI_SCORES+4)
    STA   __local_record_hi_score_data_to_disk__3
    TXA
+   CLC
    ADC   #<(HI_SCORES+4)
    STA   __local_record_hi_score_data_to_disk__2
    BCC   .carry_inc@0

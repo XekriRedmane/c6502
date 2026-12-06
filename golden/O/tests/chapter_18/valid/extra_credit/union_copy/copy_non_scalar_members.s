@@ -95,20 +95,16 @@ test_dot:
    LDA   @7.my_union+6
    STA   __local_test_dot__my_simple_union_0
    TXA
-   BNE   .jcmp_skip@0
+   BNE   .tail@0
    LDA   __local_test_dot__my_simple_union_0
    CMP   #$01
    BNE   .tail@0
    LDA   __local_test_dot__my_simple_union_3
    CMP   #$86
-   BNE   .tail@0
+   BNE   .test_dot@jthread@1
    LDA   __local_test_dot__my_simple_union_2
    CMP   #$A0
-   BEQ   .if_end@3
-.jcmp_skip@0:
-   TXA
-   RTS
-.if_end@3:
+   BNE   .tail@0
    LDA   #$2D
    STA   @7.my_union
    LDY   #$00
@@ -118,11 +114,9 @@ test_dot:
    LDA   #$2D
    CMP   #$2D
    BNE   .tail@0
-   LDA   #$08
-   STA   __local_test_dot__my_simple_union_0
+   LDX   #$08
 .copy@5:
-   DEC   __local_test_dot__my_simple_union_0
-   LDX   __local_test_dot__my_simple_union_0
+   DEX
    LDA   @7.my_union,X
    STA   @8.another_struct,X
    TXA

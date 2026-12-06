@@ -51,11 +51,10 @@ __local_find_first_pc__1	EQU	$87
 __local_compute_checksum__p_1	EQU	$88
 __local_copy_pc_name_to_buf__m	EQU	$88
 __local_get_mob_data__index	EQU	$88
-__local_copy_pc_name_to_buf__0	EQU	$89
+__local_copy_pc_name_to_buf__i	EQU	$89
 __local_get_mob_data__0	EQU	$89
-__local_copy_pc_name_to_buf__i	EQU	$8B
-__local_copy_pc_name_to_buf__2	EQU	$8C
-__local_copy_pc_name_to_buf__3	EQU	$8D
+__local_copy_pc_name_to_buf__0	EQU	$8A
+__local_copy_pc_name_to_buf__1	EQU	$8B
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 TUNE_PC	EQU	$E4
@@ -235,7 +234,7 @@ WAIT	EQU	$FCA8
 ; def cold_restart params= locals=__local_cold_restart__p,__local_cold_restart__0 indirect=false in_cycle=false
 ; def colrow_to_pos params=__zpabi_colrow_to_pos__col,__zpabi_colrow_to_pos__row locals=__local_colrow_to_pos__row,__local_colrow_to_pos__0,__local_colrow_to_pos__col indirect=false in_cycle=false param_regs=A,X
 ; def compute_checksum params=__zpabi_compute_checksum__p_0,__zpabi_compute_checksum__p_1,__zpabi_compute_checksum__end_0,__zpabi_compute_checksum__end_1 locals=__local_compute_checksum__lo,__local_compute_checksum__hi,__local_compute_checksum__0,__local_compute_checksum__p_0,__local_compute_checksum__p_1 indirect=false in_cycle=false param_regs=A,X,,
-; def copy_pc_name_to_buf params=__zpabi_copy_pc_name_to_buf__m_0,__zpabi_copy_pc_name_to_buf__m_1 locals=__local_copy_pc_name_to_buf__m,__local_copy_pc_name_to_buf__0,__local_copy_pc_name_to_buf__1,__local_copy_pc_name_to_buf__i,__local_copy_pc_name_to_buf__2,__local_copy_pc_name_to_buf__3 indirect=false in_cycle=false param_regs=A,X
+; def copy_pc_name_to_buf params=__zpabi_copy_pc_name_to_buf__m_0,__zpabi_copy_pc_name_to_buf__m_1 locals=__local_copy_pc_name_to_buf__m,__local_copy_pc_name_to_buf__i,__local_copy_pc_name_to_buf__0,__local_copy_pc_name_to_buf__1 indirect=false in_cycle=false param_regs=A,X
 ; def delay_with_animation params= locals=__local_delay_with_animation__n indirect=false in_cycle=false
 ; def dispatch_on_mode params= locals= indirect=false in_cycle=false
 ; def find_first_pc params= locals=__local_find_first_pc__index,__local_find_first_pc__0,__local_find_first_pc__1 indirect=false in_cycle=false carry=true
@@ -698,25 +697,25 @@ copy_pc_name_to_buf:
    SUBROUTINE
 
    STA   __local_copy_pc_name_to_buf__m
-   STX   __local_copy_pc_name_to_buf__0
+   STX   __local_copy_pc_name_to_buf__i
    STA   MOB_PTR
    STX   MOB_PTR+1
    LDY   #$00
    LDA   (__local_copy_pc_name_to_buf__m),Y
-   STA   __local_copy_pc_name_to_buf__2
+   STA   __local_copy_pc_name_to_buf__0
    INY
    LDA   (__local_copy_pc_name_to_buf__m),Y
-   STA   __local_copy_pc_name_to_buf__3
+   STA   __local_copy_pc_name_to_buf__1
    LDA   #$01
    STA   __local_copy_pc_name_to_buf__i
 .copy_pc_name_to_buf@rot@3:
    LDY   #$00
-   LDA   (__local_copy_pc_name_to_buf__2),Y
+   LDA   (__local_copy_pc_name_to_buf__0),Y
    SEC
    SBC   __local_copy_pc_name_to_buf__i
    BMI   .cond_else@10
    LDY   __local_copy_pc_name_to_buf__i
-   LDA   (__local_copy_pc_name_to_buf__2),Y
+   LDA   (__local_copy_pc_name_to_buf__0),Y
    JMP   .cond_end@11
 .cond_else@10:
    LDA   #$20

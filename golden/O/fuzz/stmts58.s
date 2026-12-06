@@ -414,7 +414,6 @@ main:
    LDA   __local_main__1
    AND   #$03
    ASL
-   CLC
    TAX
    LDA   ga5,X
    AND   #$03
@@ -423,6 +422,7 @@ main:
    STA   ga5+1,X
    LDA   __local_main__0
    STA   ga5,X
+   CLC
    ADC   #$80
    STA   __zpabi_mix__v_0
    LDA   #$00

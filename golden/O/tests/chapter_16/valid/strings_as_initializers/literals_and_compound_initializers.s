@@ -8,13 +8,13 @@ __local_main__j_1	EQU	$82
 __local_main__j_0	EQU	$83
 __local_main__2	EQU	$84
 __local_main__3	EQU	$85
-__local_main__4	EQU	$86
+__local_main__i_0	EQU	$86
 __local_main__i_1	EQU	$87
-__local_main__i_0	EQU	$88
+__local_main__4	EQU	$88
 __local_main__auto_array	EQU	$89
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__j_1,__local_main__j_0,__local_main__2,__local_main__3,__local_main__4,__local_main__i_1,__local_main__i_0,__local_main__auto_array,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__j_1,__local_main__j_0,__local_main__2,__local_main__3,__local_main__i_0,__local_main__i_1,__local_main__4,__local_main__auto_array,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; item str@0 section=.rodata local=true zero=false
 ; item str@1 section=.rodata local=true zero=false
@@ -52,7 +52,7 @@ main:
    LDA   __local_main__i_0
    ASL
    ASL
-   STA   __local_main__i_1
+   STA   __local_main__3
    LDA   #$00
    STA   __local_main__2
    LDX   #$00
@@ -67,9 +67,9 @@ main:
    EOR   #$80
 .jcmp_novf@1:
    BPL   .loop@1_break
-   CLC
    LDA   __local_main__2
-   ADC   __local_main__i_1
+   CLC
+   ADC   __local_main__3
    TAX
    LDA   static_array,X
    STA   __local_main__j_1
@@ -80,7 +80,7 @@ main:
    LDA   #$FF
 .sx_done@3:
    STA   __local_main__1
-   LDA   __local_main__i_1
+   LDA   __local_main__3
    CLC
    ADC   __local_main__2
    TAX
@@ -107,11 +107,11 @@ main:
    JMP   .loop@0_start
 .loop@0_break:
    LDA   #$00
-   STA   __local_main__i_0
+   STA   __local_main__4
    LDY   #$00
    STY   __local_main__i_1
 .loop@2_start:
-   LDA   __local_main__i_0
+   LDA   __local_main__4
    SEC
    SBC   #$02
    LDA   __local_main__i_1
@@ -120,14 +120,14 @@ main:
    EOR   #$80
 .jcmp_novf@5:
    BPL   .loop@2_break
-   LDA   __local_main__i_0
+   LDA   __local_main__4
    ASL
    CLC
-   ADC   __local_main__i_0
-   STA   __local_main__4
+   ADC   __local_main__4
+   STA   __local_main__i_0
    LDA   #<__local_main__auto_array
    CLC
-   ADC   __local_main__4
+   ADC   __local_main__i_0
    STA   __local_main__2
    LDA   #>__local_main__auto_array
    ADC   #$00
@@ -151,7 +151,7 @@ main:
    STA   __local_main__1
    TYA
    CLC
-   ADC   __local_main__4
+   ADC   __local_main__i_0
    TAX
    LDA   __local_main__1
    CMP   str@1,X
@@ -165,7 +165,7 @@ main:
    INC   __local_main__j_1
    JMP   .loop@3_start
 .loop@3_break:
-   INC   __local_main__i_0
+   INC   __local_main__4
    BNE   .loop@2_start
    INC   __local_main__i_1
    JMP   .loop@2_start

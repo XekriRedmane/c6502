@@ -703,10 +703,10 @@ enable_next_level_ladders:
    LDA   LEVEL_BG@lo,X
    STA   __local_enable_next_level_ladders__3
    STA   __local_enable_next_level_ladders__1
-   LDA   LEVEL_BG@hi,X
-   STA   __local_enable_next_level_ladders__4
    LDA   LEVEL_MAP@hi,X
    STA   __local_enable_next_level_ladders__2
+   LDA   LEVEL_BG@hi,X
+   STA   __local_enable_next_level_ladders__4
    LDY   __local_enable_next_level_ladders__6
    LDA   (__local_enable_next_level_ladders__3),Y
    BEQ   .if_end@23

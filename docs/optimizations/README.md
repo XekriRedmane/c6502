@@ -538,11 +538,12 @@ against them whenever a pass is added or moved.
    9. [Compare and subtract of the same operands](compare_subtract.md)
    10. [A divide and a remainder computed together](divmod_hoist.md)
    11. [A loop counted down to 0](count_down.md)
-   12. SSA destruction.
-   13. [Copy folding](copy_folding.md), once more.
-   14. [A step moved onto its edge](step_on_edge.md)
-   15. [Byte-by-byte three-way compare](three_way_compare.md)
-   16. *Fixed point*: [branching directly on `&&` and
+   12. [Dead-store elimination](dead_store_elimination.md), once more.
+   13. SSA destruction.
+   14. [Copy folding](copy_folding.md), once more.
+   15. [A step moved onto its edge](step_on_edge.md)
+   16. [Byte-by-byte three-way compare](three_way_compare.md)
+   17. *Fixed point*: [branching directly on `&&` and
       `||`](short_circuit_jump_fold.md), then [jump threading on
       known compares](known_compare_thread.md)
 3. [Dispatch on a small pointer table](dispatch_pointer_array.md),

@@ -3,16 +3,16 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
-__local_main__i	EQU	$81
-__local_main__1	EQU	$82
-__local_main__2	EQU	$83
-__local_main__3	EQU	$84
-__local_main__4	EQU	$85
-__local_main__5	EQU	$86
-__local_main__6	EQU	$87
+__local_main__1	EQU	$81
+__local_main__2	EQU	$82
+__local_main__3	EQU	$83
+__local_main__4	EQU	$84
+__local_main__5	EQU	$85
+__local_main__6	EQU	$86
+__local_main__7	EQU	$87
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__i,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item my_union section=.data local=true zero=false
@@ -52,11 +52,10 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   #$00
-   STA   __local_main__i
+   LDX   #$00
    LDY   #$00
 .loop@0_start:
-   LDA   __local_main__i
+   TXA
    SEC
    SBC   #$04
    TYA
@@ -65,11 +64,12 @@ main:
    EOR   #$80
 .jcmp_novf@1:
    BPL   .loop@0_break
-   LDX   __local_main__i
+   LDA   my_union,X
+   STA   __local_main__0
    LDA   #$00
    CMP   #$FF
    BNE   .jcmp_skip@2
-   LDA   my_union,X
+   LDA   __local_main__0
    CMP   #$FF
    BEQ   .if_end@1
 .jcmp_skip@2:
@@ -77,16 +77,15 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   INC   __local_main__i
+   INX
    BNE   .loop@0_start
    INY
    JMP   .loop@0_start
 .loop@0_break:
-   LDA   #$04
-   STA   __local_main__i
+   LDX   #$04
    LDY   #$00
 .loop@1_start:
-   LDA   __local_main__i
+   TXA
    SEC
    SBC   #$08
    TYA
@@ -95,14 +94,13 @@ main:
    EOR   #$80
 .jcmp_novf@3:
    BPL   .loop@1_break
-   LDX   __local_main__i
    LDA   my_union,X
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$07
    RTS
 .if_end@2:
-   INC   __local_main__i
+   INX
    BNE   .loop@1_start
    INY
    JMP   .loop@1_start
@@ -130,6 +128,9 @@ main:
    JSR   main@run0
    LDY   #$00
    LDA   (DPTR),Y
+   STA   __local_main__7
+   INY
+   LDA   (DPTR),Y
    STA   __local_main__6
    INY
    LDA   (DPTR),Y
@@ -148,28 +149,24 @@ main:
    STA   __local_main__1
    INY
    LDA   (DPTR),Y
-   STA   __local_main__i
-   INY
-   LDA   (DPTR),Y
    STA   __local_main__0
-   LDA   __local_main__6
+   LDA   __local_main__7
+   ORA   __local_main__6
    ORA   __local_main__5
    ORA   __local_main__4
    ORA   __local_main__3
    ORA   __local_main__2
    ORA   __local_main__1
-   ORA   __local_main__i
    ORA   __local_main__0
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$03
    RTS
 .if_end@3:
-   LDA   #$00
-   STA   __local_main__i
+   LDX   #$00
    LDY   #$00
 .loop@2_start:
-   LDA   __local_main__i
+   TXA
    SEC
    SBC   #$06
    TYA
@@ -178,14 +175,13 @@ main:
    EOR   #$80
 .jcmp_novf@4:
    BPL   .loop@2_break
-   LDX   __local_main__i
    LDA   my_union,X
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$04
    RTS
 .if_end@4:
-   INC   __local_main__i
+   INX
    BNE   .loop@2_start
    INY
    JMP   .loop@2_start

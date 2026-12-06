@@ -5,13 +5,13 @@ DPTR	EQU	$24
 __local_main__0	EQU	$80
 __local_main__addr_%21	EQU	$82
 __local_main__x	EQU	$94
+__local_return_struct__0	EQU	$A6
 __local_return_struct__1	EQU	$A7
 __local_return_struct__2	EQU	$A8
-__local_return_struct__3	EQU	$A9
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__addr_%21,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__x,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__34,__local_main__35,__local_main__36,__local_main__37 indirect=false in_cycle=false
-; def return_struct params=__zpabi_return_struct__0_0,__zpabi_return_struct__0_1 locals=__local_return_struct__0,__local_return_struct__1,__local_return_struct__2,__local_return_struct__3 indirect=false in_cycle=false param_regs=A,X
+; def return_struct params=__zpabi_return_struct__0_0,__zpabi_return_struct__0_1 locals=__local_return_struct__0,__local_return_struct__1,__local_return_struct__2 indirect=false in_cycle=false param_regs=A,X
 ; call main -> return_struct
 ; item return_struct section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -21,8 +21,8 @@ __local_return_struct__3	EQU	$A9
 return_struct:
    SUBROUTINE
 
-   STA   __local_return_struct__2
-   STX   __local_return_struct__3
+   STA   __local_return_struct__1
+   STX   __local_return_struct__2
    LDA   #$0C
    STA   on_page_boundary+17
    LDA   #$FF
@@ -31,14 +31,15 @@ return_struct:
    STA   on_page_boundary+8
    LDA   #$FD
    STA   on_page_boundary+7
-   LDA   #$12
-   STA   __local_return_struct__1
+   LDX   #$12
 .copy@0:
-   DEC   __local_return_struct__1
-   LDX   __local_return_struct__1
+   DEX
    LDA   on_page_boundary,X
-   LDY   __local_return_struct__1
-   STA   (__local_return_struct__2),Y
+   STA   __local_return_struct__0
+   TXA
+   TAY
+   LDA   __local_return_struct__0
+   STA   (__local_return_struct__1),Y
    TXA
    BNE   .copy@0
    RTS

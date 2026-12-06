@@ -22,7 +22,7 @@ __zpabi_mix__v_2	EQU	$88
 __zpabi_f7__p8_3	EQU	$89
 __zpabi_mix__v_3	EQU	$89
 __zpabi_f7__p8_4	EQU	$8A
-__local_f11__i17	EQU	$8D
+__local_f11__i17	EQU	$8C
 __local_f7__0	EQU	$92
 __local_mix__0	EQU	$92
 __local_mix__1	EQU	$93
@@ -32,7 +32,7 @@ __local_mix__3	EQU	$95
 __local_f7__6	EQU	$98
 
 ; @zp-link-meta-begin
-; def f11 params=__zpabi_f11__p12_0,__zpabi_f11__p12_1,__zpabi_f11__p13_0,__zpabi_f11__p13_1,__zpabi_f11__p13_2,__zpabi_f11__p13_3,__zpabi_f11__p13_4,__zpabi_f11__p13_5 locals=__local_f11__0,__local_f11__1,__local_f11__i17,__local_f11__2,__local_f11__3,__local_f11__4,__local_f11__5 indirect=false in_cycle=false param_regs=A,X,,,,,,
+; def f11 params=__zpabi_f11__p12_0,__zpabi_f11__p12_1,__zpabi_f11__p13_0,__zpabi_f11__p13_1,__zpabi_f11__p13_2,__zpabi_f11__p13_3,__zpabi_f11__p13_4,__zpabi_f11__p13_5 locals=__local_f11__0,__local_f11__i17,__local_f11__1,__local_f11__2,__local_f11__3,__local_f11__4,__local_f11__5 indirect=false in_cycle=false param_regs=A,X,,,,,,
 ; def f7 params=__zpabi_f7__p8_0,__zpabi_f7__p8_1,__zpabi_f7__p8_2,__zpabi_f7__p8_3,__zpabi_f7__p8_4 locals=__local_f7__0,__local_f7__1,__local_f7__2,__local_f7__3,__local_f7__4,__local_f7__5,__local_f7__6 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
@@ -298,10 +298,10 @@ f11:
    STA   __zpabi_f7__p8_1
    LDA   #$FF
    SBC   z4+2
-   STA   __local_f11__i17
+   STA   __zpabi_f7__p8_2
    LDA   #$FF
    SBC   z4+3
-   STA   __zpabi_f7__p8_3
+   STA   __local_f11__i17
    LDA   #$FF
    SBC   z4+4
    SEC
@@ -352,10 +352,10 @@ f11:
    STA   __zpabi_f7__p8_1
    LDA   #$DC
    SBC   __zpabi_f11__p13_2
-   STA   __local_f11__i17
+   STA   __zpabi_f7__p8_2
    LDA   #$AC
    SBC   __zpabi_f11__p13_3
-   STA   __zpabi_f7__p8_3
+   STA   __local_f11__i17
    LDA   #$00
    SBC   __zpabi_f11__p13_4
    SEC
@@ -378,7 +378,7 @@ f11:
 f11@run1:
    SUBROUTINE
 
-   STX   __zpabi_f7__p8_2
+   STX   __zpabi_f7__p8_3
    EOR   #$01
    SBC   #$01
    STA   __zpabi_f7__p8_4

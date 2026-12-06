@@ -11,6 +11,7 @@
 // lists on a function of a program, `c99_to_tac`'s TAC of the program
 // below or of an example, and the symbols the function names, without
 // the statics, which give the same result.
+#include <algorithm>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -196,7 +197,11 @@ TEST_CASE("the driver's table lists Python's passes in its order") {
   for (const auto* list : {&d.pre_ssa, &d.pre_fixedpoint, &d.fixedpoint, &d.post_fixedpoint,
                            &d.post_destruction, &d.post_destruction_fixedpoint}) {
     for (const NamedPass& p : *list) {
-      table.push_back("tac_" + std::string(p.name));
+      // A pass the driver runs twice has one signature, at its first run.
+      const std::string name = "tac_" + std::string(p.name);
+      if (std::find(table.begin(), table.end(), name) == table.end()) {
+        table.push_back(name);
+      }
     }
   }
   std::vector<std::string> signatures;

@@ -124,13 +124,14 @@ return_in_mem:
    ROL   globl2+12
    ROL
    STA   globl2+13
-   LDA   #$0E
-   STA   __local_return_in_mem__1
+   LDX   #$0E
 .copy@0:
-   DEC   __local_return_in_mem__1
-   LDX   __local_return_in_mem__1
+   DEX
    LDA   globl2,X
-   LDY   __local_return_in_mem__1
+   STA   __local_return_in_mem__0
+   TXA
+   TAY
+   LDA   __local_return_in_mem__0
    STA   (__local_return_in_mem__8),Y
    TXA
    BNE   .copy@0

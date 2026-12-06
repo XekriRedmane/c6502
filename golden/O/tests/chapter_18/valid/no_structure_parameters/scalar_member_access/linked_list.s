@@ -94,13 +94,10 @@ array_to_list:
    JMP   .loop@0_break
 .lb_skip@0:
    JSR   array_to_list@run0
-   STA   __local_array_to_list__1
-   CLC
-   LDA   __local_array_to_list__current
-   STA   DPTR
-   LDA   __local_array_to_list__4
-   STA   DPTR+1
-   LDA   __local_array_to_list__1
+   LDY   __local_array_to_list__current
+   STY   DPTR
+   LDY   __local_array_to_list__4
+   STY   DPTR+1
    LDY   #$02
    STA   (__local_array_to_list__current),Y
    TXA
@@ -145,6 +142,7 @@ array_to_list:
    INC   __local_array_to_list__i_1
 .inc_done@0:
    LDA   __local_array_to_list__array
+   CLC
    ADC   #$02
    STA   __local_array_to_list__array
    BCC   .carry_inc@1

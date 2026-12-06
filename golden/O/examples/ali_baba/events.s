@@ -41,12 +41,12 @@ __local_pickup_treasure__0	EQU	$83
 __local_process_char_events__e	EQU	$83
 __local_event_faction_scene_cont__index	EQU	$84
 __local_pick_random_mob__1	EQU	$84
-__local_pickup_treasure__i	EQU	$84
+__local_pickup_treasure__1	EQU	$84
 __local_process_char_events__1	EQU	$84
 __local_update_event_list__0	EQU	$84
 __local_init_drop_gold__1	EQU	$85
 __local_pick_random_mob__2	EQU	$85
-__local_pickup_treasure__1	EQU	$85
+__local_pickup_treasure__ev	EQU	$85
 __local_process_char_events__index	EQU	$85
 __local_update_event_list__pos	EQU	$85
 __local_event_spawn_mob__index	EQU	$86
@@ -56,16 +56,14 @@ __local_pickup_treasure__2	EQU	$86
 __local_update_event_list__e	EQU	$86
 __local_init_drop_gold__2	EQU	$87
 __local_pick_random_char__0	EQU	$87
-__local_pickup_treasure__ev	EQU	$87
 __local_update_event_list__1	EQU	$87
 __local_find_mob_by_faction__faction	EQU	$88
+__local_inc_stat__1	EQU	$88
 __local_init_drop_gold__3	EQU	$88
-__local_pickup_treasure__3	EQU	$88
 __local_update_event_list__2	EQU	$88
+__local_inc_stat__field	EQU	$89
 __local_init_drop_gold__4	EQU	$89
-__local_inc_stat__1	EQU	$8A
-__local_inc_stat__field	EQU	$8B
-__local_inc_stat__2	EQU	$8C
+__local_inc_stat__2	EQU	$8A
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 TUNE_PC	EQU	$E4
@@ -251,11 +249,11 @@ WAIT	EQU	$FCA8
 ; def find_mob_by_faction params=__zpabi_find_mob_by_faction__faction locals=__local_find_mob_by_faction__link,__local_find_mob_by_faction__faction indirect=false in_cycle=false param_regs=A carry=true
 ; def flush_pending_xp params= locals=__local_flush_pending_xp__0,__local_flush_pending_xp__1,__local_flush_pending_xp__2 indirect=false in_cycle=false
 ; def inc_stat params=__zpabi_inc_stat__field_0,__zpabi_inc_stat__field_1 locals=__local_inc_stat__0,__local_inc_stat__1,__local_inc_stat__field,__local_inc_stat__2 indirect=false in_cycle=false param_regs=A,X
-; def init_drop_display params= locals=__local_init_drop_display__0,__local_init_drop_display__1,__local_init_drop_display__i indirect=false in_cycle=false
+; def init_drop_display params= locals= indirect=false in_cycle=false
 ; def init_drop_gold params= locals=__local_init_drop_gold__0,__local_init_drop_gold__1,__local_init_drop_gold__mask,__local_init_drop_gold__2,__local_init_drop_gold__3,__local_init_drop_gold__4 indirect=false in_cycle=false
 ; def pick_random_char params= locals=__local_pick_random_char__0,__local_pick_random_char__1 indirect=false in_cycle=false
 ; def pick_random_mob params= locals=__local_pick_random_mob__index,__local_pick_random_mob__0,__local_pick_random_mob__1,__local_pick_random_mob__2,__local_pick_random_mob__remaining indirect=false in_cycle=false
-; def pickup_treasure params=__zpabi_pickup_treasure__ev_0,__zpabi_pickup_treasure__ev_1 locals=__local_pickup_treasure__gold_hi,__local_pickup_treasure__0,__local_pickup_treasure__i,__local_pickup_treasure__1,__local_pickup_treasure__2,__local_pickup_treasure__ev,__local_pickup_treasure__3 indirect=false in_cycle=false param_regs=A,X
+; def pickup_treasure params=__zpabi_pickup_treasure__ev_0,__zpabi_pickup_treasure__ev_1 locals=__local_pickup_treasure__gold_hi,__local_pickup_treasure__0,__local_pickup_treasure__1,__local_pickup_treasure__ev,__local_pickup_treasure__2 indirect=false in_cycle=false param_regs=A,X
 ; def process_char_events params=__zpabi_process_char_events__index locals=__local_process_char_events__0,__local_process_char_events__e,__local_process_char_events__1,__local_process_char_events__index indirect=false in_cycle=false param_regs=A
 ; def random_events params= locals=__local_random_events__i,__local_random_events__0 indirect=false in_cycle=false
 ; def scan_and_reorder params= locals= indirect=false in_cycle=false
@@ -704,12 +702,12 @@ pickup_treasure:
    SUBROUTINE
 
    STA   __local_pickup_treasure__ev
-   STX   __local_pickup_treasure__3
+   STX   __local_pickup_treasure__2
    LDA   #$00
    JSR   set_char_state
    LDA   __local_pickup_treasure__ev
    STA   MOB_PTR
-   LDA   __local_pickup_treasure__3
+   LDA   __local_pickup_treasure__2
    STA   MOB_PTR+1
    JSR   commit_move
    LDY   #$01
@@ -824,35 +822,32 @@ pickup_treasure:
    SBC   #$C9
 .if_end@15:
    LDY   #$02
-   STA   __local_pickup_treasure__1
+   STA   __local_pickup_treasure__0
    LDA   (__local_pickup_treasure__ev),Y
-   STA   __local_pickup_treasure__2
+   STA   __local_pickup_treasure__1
    LDA   #$01
    STA   __zpabi_modify_current_stats__add
-   LDX   __local_pickup_treasure__1
-   LDA   __local_pickup_treasure__2
+   LDX   __local_pickup_treasure__0
+   LDA   __local_pickup_treasure__1
    JSR   modify_current_stats
    LDY   #$04
    LDA   (ENTITY_PTR),Y
    CMP   #$15
    BCS   .if_end@20
-   LDA   #$00
-   STA   __local_pickup_treasure__i
+   LDX   #$00
 .pickup_treasure@rot@0:
-   LDX   __local_pickup_treasure__i
    LDA   #$20
    STA   S_CHEST_MESSAGE+39,X
    STA   S_CHEST_MESSAGE+72,X
-   INC   __local_pickup_treasure__i
-   LDA   __local_pickup_treasure__i
-   CMP   #$05
+   INX
+   CPX   #$05
    BCC   .pickup_treasure@rot@0
    LDA   #<(S_CHEST_MESSAGE+39)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(S_CHEST_MESSAGE+39)
    STA   __zpabi_num_to_decimal__out_1
-   LDX   __local_pickup_treasure__1
-   LDA   __local_pickup_treasure__2
+   LDX   __local_pickup_treasure__0
+   LDA   __local_pickup_treasure__1
    JSR   num_to_decimal
    LDY   #$0D
    LDA   (ENTITY_PTR),Y

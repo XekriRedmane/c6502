@@ -97,6 +97,7 @@ PhaseDriver make_driver() {
       {"hoist_subtract_to_compare", &hoist_subtract_to_compare, "HoistSubtractToCompare"},
       {"hoist_divmod_pairs", &hoist_divmod_pairs, "HoistDivmodPairs"},
       {"count_loops_down", &count_loops_down, "CountLoopsDown"},
+      {"eliminate_dead_stores", &eliminate_dead_stores, "EliminateDeadStores"},
   };
   d.post_destruction = {
       {"fold_copies_post_destruction", &fold_copies_post_destruction, "FoldCopiesPostDestruction"},

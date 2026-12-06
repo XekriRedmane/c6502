@@ -444,9 +444,9 @@ f16:
 .case@6:
    LDA   __local_f16__3
    AND   #$03
-   CLC
    TAX
    LDA   ga6,X
+   CLC
    ADC   #$01
    STA   __local_f16__2
    STA   ga6,X

@@ -91,13 +91,14 @@ return_nested_struct:
    INY
    STA   (__local_return_nested_struct__0),Y
 .if_end@0:
-   LDA   #$0F
-   STA   __local_return_nested_struct__1
+   LDX   #$0F
 .copy@1:
-   DEC   __local_return_nested_struct__1
-   LDX   __local_return_nested_struct__1
+   DEX
    LDA   @3.ret,X
-   LDY   __local_return_nested_struct__1
+   STA   __local_return_nested_struct__0
+   TXA
+   TAY
+   LDA   __local_return_nested_struct__0
    STA   (__local_return_nested_struct__2),Y
    TXA
    BNE   .copy@1

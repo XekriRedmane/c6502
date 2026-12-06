@@ -250,11 +250,12 @@ class Descent {
 
   // parser.py's `_checker_with_named_constants`: a type checker holding
   // the named constants in scope that `exp` names (`Binding::constant`),
-  // as objects of their types with their values. When one is a
-  // structure or a union, or `layouts` is set, it has the layouts of the
-  // struct and union bodies parsed so far too, a tag declared again in
-  // an inner scope with its latest body.
-  passes::type_checking::TypeChecker checker_with_named_constants(const Exp& exp, bool layouts);
+  // as objects of their types with their values, the types of the other
+  // objects in the operands of its `sizeof` expressions, and the layouts
+  // of the struct and union bodies visible here. Throws ParserError when
+  // the type of such an object names a tag that an inner declaration
+  // hides here.
+  passes::type_checking::TypeChecker checker_with_named_constants(const Exp& exp);
 
   // parser.py's `_expression_type`: the type of the expression `exp` for
   // `keyword` (`typeof`, `typeof_unqual`, or `auto`), which the type
@@ -433,9 +434,6 @@ std::vector<std::string> names_in(const Exp& exp);
 // share one value, which the type checker keeps by name for a
 // `constexpr` one.
 void name_literals(Exp& exp);
-
-// parser.py's `_has_literal`: whether `exp` has a compound literal in it.
-bool has_literal(const Exp& exp);
 
 // parser.py's `_unqualified`: `t` without its outer `const` and
 // `volatile`.

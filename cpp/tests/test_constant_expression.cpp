@@ -121,7 +121,8 @@ TEST_CASE("an error names a named constant as the program spells it") {
   const ce::NamedConstants scope(
       [](const c99_ast::Type_exp&) -> std::optional<ce::NamedConstant> {
         return ce::NamedConstant{.type = c99_ast::Double{}, .value = {}};
-      });
+      },
+      nullptr);
   const std::pair<const char*, const char*> cases[] = {
       {R"(Var("@3.d" Double))", "named constant `d` doesn't"},
       {R"(Var("g" Double))", "named constant `g` doesn't"},

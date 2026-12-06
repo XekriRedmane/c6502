@@ -205,9 +205,11 @@ class ParseContext {
   // enumerator's value pushes its own entry, so each enumerator is
   // checked against its own enum's type.
   std::vector<std::optional<c99_ast::Type_data_type>> enum_types;
-  // Each struct/union body parsed so far, so the constant expressions
-  // the parser folds can use a member of a `constexpr` structure.
-  std::vector<c99_ast::Type_struct_decl> struct_bodies;
+  // Each struct/union body parsed so far, with the scope that declares
+  // its tag, so the constant expressions the parser folds can take the
+  // size of a structure and use a member of a `constexpr` one, with the
+  // body visible where the expression is.
+  std::vector<std::pair<ScopePtr, c99_ast::Type_struct_decl>> struct_bodies;
   // The specifiers of each declaration whose `decl_specs` has ended and
   // whose own action hasn't run yet, so `init_declarator` can tell, as
   // soon as a declarator ends, whether it declared a typedef name and

@@ -142,7 +142,7 @@ std::vector<ir::Type_declaration> drain_inline_struct_bodies(ParseContext& ctx,
       sd.members.push_back(ir::Type_member_decl{.name = name, .data_type = type});
     }
     out.push_back(ir::StructDecl{.struct_decl = sd});
-    ctx.struct_bodies.push_back(sd);
+    ctx.struct_bodies.emplace_back(ctx.tag_scope(s.tag), sd);
     s.body.reset();
   }
   return out;

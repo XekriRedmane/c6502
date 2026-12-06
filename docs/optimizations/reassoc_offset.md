@@ -63,6 +63,12 @@ zero-page bytes, followed by `LDY #$01; LDA (__local_sum2__2),Y` and
   an SSA-renamed `%off` that nothing else reads.
 - `%off` is defined by an `Add` of a constant `k` and a variable `x`,
   in either order.
+- The rewrite reads `x` at the outer add, so `x` must hold there the
+  value the inner add read. An SSA-renamed `x` does. Any other `x`
+  must be non-volatile, with no label, jump, return, call, store, or
+  write of `x` between the two adds. In `sum += g; bump(); sum += g;`
+  with `sum` starting at 0, the call changes the global `g`, and
+  `(g + g) + 0` would read the changed value twice.
 - `p`, `x`, `%off`, and the outer destination all have the same byte
   width. A pointer counts as 2 bytes. Addition at one fixed width
   wraps, so `p + (x + k)` and `(p + x) + k` give the same bits.

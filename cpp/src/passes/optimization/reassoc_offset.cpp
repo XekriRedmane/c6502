@@ -43,6 +43,47 @@ std::optional<std::pair<const ir::Type_val*, const ir::Type_val*>> split_const(
   return std::nullopt;
 }
 
+// Returns whether `x` holds at `instrs[end]` the value it held at
+// `instrs[start]`, since the rewrite reads at the outer add the `x` that
+// the inner add read. An SSA-renamed `x` always does. Any other `x` must
+// be non-volatile, with nothing between the two that ends a block, calls,
+// stores, or writes `x`. A global read after two loops that each add to
+// it took the second value for both reads otherwise.
+bool unchanged(const ir::Var& x, std::size_t start, std::size_t end,
+               const framework::Instrs& instrs, const PassContext& ctx) {
+  if (ctx.is_ssa(x.name)) {
+    return true;
+  }
+  const Symbol* sym = ctx.symbols->find(x.name);
+  if (sym == nullptr || start >= end) {
+    return false;
+  }
+  for (const c99::Type_data_type* t = &sym->type;;) {
+    if (asdl::isa<c99::Volatile>(*t)) {
+      return false;
+    }
+    const auto* c = std::get_if<c99::Const>(t);
+    if (c == nullptr) {
+      break;
+    }
+    t = &*c->referenced_type;
+  }
+  for (std::size_t k = start + 1; k < end; ++k) {
+    const auto& ins = instrs[k];
+    if (asdl::isa<ir::Label, ir::Ret, ir::Jump, ir::JumpIfTrue, ir::JumpIfFalse, ir::JumpIfCmp,
+                  ir::JumpIfMasked, ir::FunctionCall, ir::IndirectCall, ir::Store, ir::IndexedStore,
+                  ir::IndexedSymbolStore, ir::IndirectIndexedStore>(ins)) {
+      return false;
+    }
+    for (const auto name : defs_in(ins)) {
+      if (name == x.name) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 void register_temp(const PassContext& ctx, const std::string& like, const std::string& name) {
   if (!ctx.symbols->contains(name)) {
     ctx.symbols->insert_or_assign(name,
@@ -105,7 +146,7 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
       if (!w || w != width(ctx, *p) || w != width(ctx, *off)) {
         continue;
       }
-      if (width(ctx, *x) != w) {
+      if (width(ctx, *x) != w || !unchanged(std::get<ir::Var>(*x), j->second, i, instrs, ctx)) {
         continue;
       }
       const std::string tmp = dst->name + ".ra";

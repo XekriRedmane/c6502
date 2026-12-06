@@ -582,7 +582,10 @@ anim_border_icons:
    RTS
 .if_end@4:
    ORA   #$00
-   BNE   .anim_border_icons@asm_ssa_split@0
+   BEQ   .anim_border_icons@ssa_block@2
+   LDY   __zpabi_anim_border_icons__to
+   BCC   .if_end@5
+.anim_border_icons@ssa_block@2:
    LDA   __zpabi_anim_border_icons__to
    ADC   #$09
    TAY
@@ -599,9 +602,6 @@ anim_border_icons:
    LDX   #$00
    LDA   __local_anim_border_icons__from
    JMP   draw_border_cell
-.anim_border_icons@asm_ssa_split@0:
-   LDY   __zpabi_anim_border_icons__to
-   BCC   .if_end@5
 
 border_anim_step:
    SUBROUTINE

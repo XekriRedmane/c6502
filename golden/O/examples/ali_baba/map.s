@@ -773,7 +773,11 @@ setup_scene_display:
    SUBROUTINE
 
    LDA   CHAR_AI_MODE
-   BNE   .setup_scene_display@asm_ssa_split@0
+   BEQ   .setup_scene_display@ssa_block@1
+   LDA   #$00
+   STA   __local_setup_scene_display__wait
+   BEQ   .if_end@28
+.setup_scene_display@ssa_block@1:
    LDX   #$00
    LDA   #$08
    JSR   tune_player
@@ -785,10 +789,6 @@ setup_scene_display:
    LDA   __local_setup_scene_display__wait
    STA   WAIT_LOOP_COUNT
    JMP   timed_wait
-.setup_scene_display@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_setup_scene_display__wait
-   BEQ   .if_end@28
 
 scene_setup:
    SUBROUTINE

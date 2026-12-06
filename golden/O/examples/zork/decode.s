@@ -640,7 +640,11 @@ branch_to_offset:
    STA   __local_branch_to_offset__offset_0
    STX   __local_branch_to_offset__pages_0
    TXA
-   BPL   .branch_to_offset@asm_ssa_split@0
+   BMI   .branch_to_offset@ssa_block@1
+   LDA   #$00
+   STA   __local_branch_to_offset__pages_1
+   BEQ   .if_end@10
+.branch_to_offset@ssa_block@1:
    LDA   #$01
    STA   __local_branch_to_offset__pages_1
 .if_end@10:
@@ -676,10 +680,6 @@ branch_to_offset:
    LDA   #$00
    STA   ZCODE_PAGE_VALID
    RTS
-.branch_to_offset@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_branch_to_offset__pages_1
-   BEQ   .if_end@10
 
 branch:
    SUBROUTINE

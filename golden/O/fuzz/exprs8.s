@@ -31,9 +31,12 @@ check:
    STA   __local_check__v0
    STX   __local_check__v1
    CMP   #$FF
-   BNE   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .check@ssa_block@1
+   LDA   #$00
+   STA   __local_check__fail
+   LDX   #$00
+   BEQ   .if_end@0
+.check@ssa_block@1:
    LDA   #$01
    STA   __local_check__fail
    LDX   #$00
@@ -147,11 +150,6 @@ check:
 .if_end@9:
    LDA   __local_check__fail
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail
-   LDX   #$00
-   JMP   .if_end@0
 
 main:
    SUBROUTINE

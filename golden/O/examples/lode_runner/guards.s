@@ -1540,7 +1540,10 @@ guard_find_candidate_row_below:
    LDA   (__local_guard_find_candidate_row_below__0),Y
    BEQ   .loop@7_continue
    TYA
-   BEQ   .guard_find_candidate_row_below@asm_ssa_split@0
+   BNE   .guard_find_candidate_row_below@asm_ssa_block@5
+   STX   __local_guard_find_candidate_row_below__right_row
+   BEQ   .if_end@132
+.guard_find_candidate_row_below@asm_ssa_block@5:
    DEY
    LDA   (__local_guard_find_candidate_row_below__0),Y
    CMP   #$04
@@ -1600,9 +1603,6 @@ guard_find_candidate_row_below:
 .loop@7_break:
    LDA   #$0F
    RTS
-.guard_find_candidate_row_below@asm_ssa_split@0:
-   STX   __local_guard_find_candidate_row_below__right_row
-   BEQ   .if_end@132
 
 consider_column:
    SUBROUTINE

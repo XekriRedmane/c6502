@@ -1363,7 +1363,10 @@ format_slot_number:
    LDA   slot_number
    STA   __local_format_slot_number__ones
    CMP   #$0A
-   BCC   .format_slot_number@asm_ssa_split@0
+   BCS   .format_slot_number@ssa_block@1
+   LDA   #$A0
+   BNE   .if_end@44
+.format_slot_number@ssa_block@1:
    SBC   #$0A
    STA   __local_format_slot_number__ones
    LDA   #$B1
@@ -1376,9 +1379,6 @@ format_slot_number:
    STA   S_CONTINUE_GAME_NUMBER+23
    STA   S_SAVE_IN_SLOT+27
    RTS
-.format_slot_number@asm_ssa_split@0:
-   LDA   #$A0
-   BNE   .if_end@44
 
 slot_update:
    SUBROUTINE

@@ -604,9 +604,11 @@ f26:
    LDA   #$00
    ADC   #$00
    ORA   __zpabi_mix__v_0
-   BNE   .lb_skip@1
-   JMP   .f26@asm_ssa_split@0
-.lb_skip@1:
+   BNE   .f26@ssa_block@2
+   LDA   __zpabi_f26__p29_0
+   STA   __local_f26__p29
+   JMP   .if_end@4
+.f26@ssa_block@2:
    LDA   __zpabi_f26__p29_0
    EOR   #$81
    STA   __local_f26__p29
@@ -673,10 +675,6 @@ f26:
    LDX   #$00
    LDA   #$01
    RTS
-.f26@asm_ssa_split@0:
-   LDA   __zpabi_f26__p29_0
-   STA   __local_f26__p29
-   JMP   .if_end@4
 
 main:
    SUBROUTINE
@@ -773,13 +771,13 @@ main:
    CMP   #$04
    BEQ   .case@12
    CMP   #$06
-   BNE   .lb_skip@4
-   JMP   .case@14
-.lb_skip@4:
-   CMP   #$07
    BNE   .lb_skip@3
-   JMP   .case@15
+   JMP   .case@14
 .lb_skip@3:
+   CMP   #$07
+   BNE   .lb_skip@2
+   JMP   .case@15
+.lb_skip@2:
    JMP   .default@16
 .case@12:
    LDA   #$00
@@ -787,9 +785,9 @@ main:
 .loop@13_start:
    LDA   __local_main__i38
    CMP   #$02
-   BCC   .lb_skip@2
+   BCC   .lb_skip@1
    JMP   .switch@11_break
-.lb_skip@2:
+.lb_skip@1:
    LDA   g3
    EOR   z4
    STA   __local_main__3

@@ -87,9 +87,12 @@ check:
    ORA   HARGS+9
    ORA   HARGS+10
    ORA   HARGS+11
-   BNE   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .check@ssa_block@1
+   LDA   #$00
+   STA   __local_check__fail_0
+   STA   __local_check__fail_1
+   BEQ   .if_end@0
+.check@ssa_block@1:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
@@ -191,10 +194,10 @@ check:
    STA   __local_check__r
    LDA   __local_check__0
    EOR   __local_check__r
-   BEQ   .vthread@0
+   BEQ   .check@ssa_block@9
    LDA   v2
    BNE   .if_end@8
-.vthread@0:
+.check@ssa_block@9:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
@@ -278,11 +281,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
-   JMP   .if_end@0
 
 main:
    SUBROUTINE

@@ -258,7 +258,7 @@ __local_print_zstring__c_0	EQU	$FE
 __local_store_with_sign__n_1	EQU	$FE
 __local_buffer_char__0	EQU	$FF
 __local_store_with_sign__n_0	EQU	$FF
-__main_size	EQU	$0166
+__main_size	EQU	$0162
 BUFF_AREA	EQU	$0200
 __tables_size	EQU	$0200
 __text_rest_size	EQU	$0758
@@ -266,13 +266,13 @@ SLOT1_SCRATCH	EQU	$0779
 __main_load	EQU	$0800
 __main_start	EQU	$0800
 restart	EQU	$0800
-__main_end	EQU	$0966
-__main_load_end	EQU	$0966
-__text_load	EQU	$0966
-__text_start	EQU	$0966
+__main_end	EQU	$0962
+__main_load_end	EQU	$0962
+__text_load	EQU	$0962
+__text_start	EQU	$0962
 __text_size	EQU	$0FD9
-__text_end	EQU	$193F
-__text_load_end	EQU	$193F
+__text_end	EQU	$193B
+__text_load_end	EQU	$193B
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -351,6 +351,9 @@ main:
    LDA   #$36
    STA   PREV_PAGE_TABLE+1
    LDY   #$00
+   BEQ   .loop@2_start
+.main@rot@1:
+   TAY
 .loop@2_start:
    LDA   #$00
    STA   (PAGE_L_TABLE),Y
@@ -366,9 +369,7 @@ main:
    STA   (PREV_PAGE_TABLE),Y
    LDA   __local_main__sector
    CMP   #$80
-   BEQ   .lb_skip@0
-   JMP   .main@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .main@rot@1
    LDA   #$FF
    LDY   #$7F
    STA   (NEXT_PAGE_TABLE),Y
@@ -402,7 +403,7 @@ main:
    LDA   #$01
    STA   __local_main__sector
    BNE   .loop@3_start
-.main@rot@1:
+.main@rot@2:
    STA   disk_sector
    LDA   #$00
    STA   disk_sector+1
@@ -420,7 +421,7 @@ main:
 .loop@3_start:
    LDA   __local_main__sector
    CMP   NUM_IMAGE_PAGES
-   BNE   .main@rot@1
+   BNE   .main@rot@2
    LDY   #$01
    LDA   (Z_HEADER_ADDR),Y
    LSR
@@ -500,13 +501,10 @@ main:
 .loop@4_start:
    JSR   do_instruction
    JMP   .loop@4_start
-.main@asm_ssa_split@0:
-   TAY
-   JMP   .loop@2_start
 
-; Disassembly of section .text at $0966
+; Disassembly of section .text at $0962
    SEG   text
-   ORG   $0966
+   ORG   $0962
 push:
    SUBROUTINE
    STA   __local_divu16__0
@@ -725,15 +723,15 @@ do_0op:
    BCS   .default@16
    ASL
    TAY
-   LDA   $0AD6,Y
+   LDA   $0AD2,Y
    PHA
    LDA   .jtab@0,Y
    PHA
    RTS
 .jtab@0:
-   DC.B  $EC, $0A, $EF, $0A, $33, $11, $F5, $0A
-   DC.B  $07, $0B, $F6, $31, $97, $32, $FF, $2B
-   DC.B  $FE, $0A, $8E, $09, $05, $2C, $46, $12
+   DC.B  $E8, $0A, $EB, $0A, $2F, $11, $F1, $0A
+   DC.B  $03, $0B, $F6, $31, $97, $32, $FF, $2B
+   DC.B  $FA, $0A, $8A, $09, $05, $2C, $42, $12
 .case@4:
    JMP   branch@tail1
 .case@5:
@@ -760,16 +758,16 @@ do_1op:
 .lb_skip@0:
    ASL
    TAY
-   LDA   $0B1E,Y
+   LDA   $0B1A,Y
    PHA
    LDA   .jtab@1,Y
    PHA
    RTS
 .jtab@1:
-   DC.B  $3C, $0B, $8C, $14, $51, $15, $5D, $15
-   DC.B  $28, $17, $93, $0A, $AE, $0A, $4A, $0B
-   DC.B  $1B, $2C, $2A, $13, $52, $0B, $57, $0B
-   DC.B  $5C, $0B, $67, $0B, $6F, $0B, $77, $0B
+   DC.B  $38, $0B, $88, $14, $4D, $15, $59, $15
+   DC.B  $24, $17, $8F, $0A, $AA, $0A, $46, $0B
+   DC.B  $1B, $2C, $26, $13, $4E, $0B, $53, $0B
+   DC.B  $58, $0B, $63, $0B, $6B, $0B, $73, $0B
 .case@18:
    TXA
    ORA   OPERANDS
@@ -823,15 +821,15 @@ do_var:
 .lb_skip@2:
    ASL
    TAY
-   LDA   $0B9A,Y
+   LDA   $0B96,Y
    PHA
    LDA   .jtab@3,Y
    PHA
    RTS
 .jtab@3:
-   DC.B  $AC, $0B, $4C, $0C, $7D, $0C, $54, $17
-   DC.B  $B0, $2D, $9E, $0C, $A3, $0C, $C5, $18
-   DC.B  $AA, $0C, $B1, $0C
+   DC.B  $A8, $0B, $48, $0C, $79, $0C, $50, $17
+   DC.B  $B0, $2D, $9A, $0C, $9F, $0C, $C1, $18
+   DC.B  $A6, $0C, $AD, $0C
 .case@61:
    LDA   OPERANDS
    ORA   OPERANDS+1
@@ -1154,19 +1152,19 @@ do_2op:
 .lb_skip@1:
    ASL
    TAY
-   LDA   $0DEF,Y
+   LDA   $0DEB,Y
    PHA
    LDA   .jtab@2,Y
    PHA
    RTS
 .jtab@2:
-   DC.B  $1B, $2C, $1F, $0E, $80, $0E, $94, $0E
-   DC.B  $A3, $0E, $B2, $0E, $6B, $15, $C8, $0E
-   DC.B  $E5, $0E, $F5, $0E, $CD, $15, $DC, $15
-   DC.B  $F2, $15, $02, $0F, $6A, $13, $0F, $0F
-   DC.B  $2A, $0F, $4D, $16, $B0, $16, $F2, $16
-   DC.B  $43, $0F, $51, $0F, $EC, $17, $6F, $18
-   DC.B  $AD, $18
+   DC.B  $1B, $2C, $1B, $0E, $7C, $0E, $90, $0E
+   DC.B  $9F, $0E, $AE, $0E, $67, $15, $C4, $0E
+   DC.B  $E1, $0E, $F1, $0E, $C9, $15, $D8, $15
+   DC.B  $EE, $15, $FE, $0E, $66, $13, $0B, $0F
+   DC.B  $26, $0F, $49, $16, $AC, $16, $EE, $16
+   DC.B  $3F, $0F, $4D, $0F, $E8, $17, $6B, $18
+   DC.B  $A9, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1989,7 +1987,7 @@ remove_obj:
    STA   (get_object_addr@ret),Y
    BNE   .if_end@1
 .if_else@2:
-.loop@0_start:
+.remove_obj@asm_ssa_split@0:
    JSR   get_object_addr
    LDY   #$05
    LDA   (get_object_addr@ret),Y
@@ -2260,7 +2258,11 @@ branch_to_offset:
    STA   __local_branch_to_offset__offset_0
    STX   __local_branch_to_offset__pages_0
    TXA
-   BPL   .branch_to_offset@asm_ssa_split@0
+   BMI   .branch_to_offset@ssa_block@1
+   LDA   #$00
+   STA   __local_branch_to_offset__pages_1
+   BEQ   .if_end@10
+.branch_to_offset@ssa_block@1:
    LDA   #$01
    STA   __local_branch_to_offset__pages_1
 .if_end@10:
@@ -2296,10 +2298,6 @@ branch_to_offset:
    LDA   #$00
    STA   ZCODE_PAGE_VALID
    RTS
-.branch_to_offset@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_branch_to_offset__pages_1
-   BEQ   .if_end@10
 instr_get_child:
    SUBROUTINE
    LDA   OPERANDS
@@ -3163,6 +3161,7 @@ match_dictionary_word:
    RTS
 .if_end@41:
 .if_end@43:
+.match_dictionary_word@asm_ssa_split@3:
    LDA   __local_match_dictionary_word__entry_0
    CLC
    ADC   __local_match_dictionary_word__8

@@ -74,9 +74,12 @@ check:
    SBC   __local_check__fail_0
    LDA   __zpabi_check__v3_3
    SBC   __local_check__fail_1
-   BCS   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BCS   .check@ssa_block@1
+   LDA   #$00
+   STA   __local_check__fail_0
+   STA   __local_check__fail_1
+   BEQ   .if_end@0
+.check@ssa_block@1:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
@@ -344,11 +347,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
-   JMP   .if_end@0
 
 main:
    SUBROUTINE

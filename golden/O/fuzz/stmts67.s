@@ -757,7 +757,7 @@ f26:
 .case@16:
    LDA   __zpabi_f26__p28_0
    AND   #$5A
-   BNE   .if_end@0
+   BNE   .switch@13_break
    LDA   g2
    ORA   z4
    STA   __zpabi_f10__p11_0
@@ -780,7 +780,6 @@ f26:
    LDA   #$01
    STA   __zpabi_f10__p12_0
    JSR   f26@run5
-.if_end@0:
 .case@18:
 .switch@13_break:
    LDA   #$00

@@ -1016,15 +1016,15 @@ event_spawn_mob:
    STA   __local_event_spawn_mob__index
    LDY   #$08
    LDA   (CHAR_PTR),Y
-   BEQ   .if_end@31
+   BEQ   .event_spawn_mob@asm_ssa_split@0
    JSR   pick_random_char
    STA   __local_event_spawn_mob__index
    LDY   #$08
    LDA   (CHAR_PTR),Y
    BEQ   .if_end@32
    RTS
+.event_spawn_mob@asm_ssa_split@0:
 .if_end@32:
-.if_end@31:
    LDY   #$05
    LDA   (CHAR_PTR),Y
    AND   #$60

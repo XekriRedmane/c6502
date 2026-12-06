@@ -3050,6 +3050,91 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_unused_top_bytes_go (10)
       "");
 }
 
+TEST_CASE("from_ssa: a taken edge's block goes in front of a merge nothing falls into") {
+  // `.p` ends in a `Jump` to `.m`, so the block for the branch's edge
+  // to `.m` goes right before `.m` and falls into it.
+  check_stage_case(
+      "from_ssa",
+      "{\"args\": [], \"kwargs\": {}}",
+      "Function(\"f\" false [] [\n"
+      "  Label(\".f@asm_ssa_block@0\")\n"
+      "  Mov(Imm(1) Pseudo(\"v.b0.v1\" 0) false)\n"
+      "  Mov(Data(\"flag\" 0) Reg(A) false)\n"
+      "  Compare(Reg(A) Imm(0))\n"
+      "  Branch(EQ \".m\")\n"
+      "  Label(\".p\")\n"
+      "  Mov(Imm(2) Pseudo(\"v.b0.v2\" 0) false)\n"
+      "  Jump(\".m\" [])\n"
+      "  Label(\".m\")\n"
+      "  Phi(Pseudo(\"v.b0.v3\" 0) [AsmPhiArg(\".f@asm_ssa_block@0\" Pseudo(\"v.b0.v1\" 0)) "
+      "AsmPhiArg(\".p\" Pseudo(\"v.b0.v2\" 0))])\n"
+      "  Mov(Pseudo(\"v.b0.v3\" 0) Reg(A) false)\n"
+      "  Mov(Reg(A) Data(\"out\" 0) false)\n"
+      "  Return(false false false)\n"
+      "])\n",
+      "Function(\"f\" false [] [\n"
+      "  Label(\".f@asm_ssa_block@0\")\n"
+      "  Mov(Imm(1) Pseudo(\"v.b0.v1\" 0) false)\n"
+      "  Mov(Data(\"flag\" 0) Reg(A) false)\n"
+      "  Compare(Reg(A) Imm(0))\n"
+      "  Branch(EQ \".f@asm_ssa_split@0\")\n"
+      "  Label(\".p\")\n"
+      "  Mov(Imm(2) Pseudo(\"v.b0.v2\" 0) false)\n"
+      "  Mov(Pseudo(\"v.b0.v2\" 0) Pseudo(\"v.b0.v3\" 0) false)\n"
+      "  Jump(\".m\" [])\n"
+      "  Label(\".f@asm_ssa_split@0\")\n"
+      "  Mov(Pseudo(\"v.b0.v1\" 0) Pseudo(\"v.b0.v3\" 0) false)\n"
+      "  Jump(\".m\" [])\n"
+      "  Label(\".m\")\n"
+      "  Mov(Pseudo(\"v.b0.v3\" 0) Reg(A) false)\n"
+      "  Mov(Reg(A) Data(\"out\" 0) false)\n"
+      "  Return(false false false)\n"
+      "])\n",
+      "");
+}
+
+TEST_CASE("from_ssa: a taken edge's block goes after its branch, which is inverted") {
+  // `.p` falls into `.m`, so the block for the branch's edge to `.m`
+  // goes right after the branch, and the branch goes around it to `.p`
+  // on the opposite condition.
+  check_stage_case(
+      "from_ssa",
+      "{\"args\": [], \"kwargs\": {}}",
+      "Function(\"f\" false [] [\n"
+      "  Label(\".f@asm_ssa_block@0\")\n"
+      "  Mov(Imm(1) Pseudo(\"v.b0.v1\" 0) false)\n"
+      "  Mov(Data(\"flag\" 0) Reg(A) false)\n"
+      "  Compare(Reg(A) Imm(0))\n"
+      "  Branch(EQ \".m\")\n"
+      "  Label(\".p\")\n"
+      "  Mov(Imm(2) Pseudo(\"v.b0.v2\" 0) false)\n"
+      "  Label(\".m\")\n"
+      "  Phi(Pseudo(\"v.b0.v3\" 0) [AsmPhiArg(\".f@asm_ssa_block@0\" Pseudo(\"v.b0.v1\" 0)) "
+      "AsmPhiArg(\".p\" Pseudo(\"v.b0.v2\" 0))])\n"
+      "  Mov(Pseudo(\"v.b0.v3\" 0) Reg(A) false)\n"
+      "  Mov(Reg(A) Data(\"out\" 0) false)\n"
+      "  Return(false false false)\n"
+      "])\n",
+      "Function(\"f\" false [] [\n"
+      "  Label(\".f@asm_ssa_block@0\")\n"
+      "  Mov(Imm(1) Pseudo(\"v.b0.v1\" 0) false)\n"
+      "  Mov(Data(\"flag\" 0) Reg(A) false)\n"
+      "  Compare(Reg(A) Imm(0))\n"
+      "  Branch(NE \".p\")\n"
+      "  Label(\".f@asm_ssa_split@0\")\n"
+      "  Mov(Pseudo(\"v.b0.v1\" 0) Pseudo(\"v.b0.v3\" 0) false)\n"
+      "  Jump(\".m\" [])\n"
+      "  Label(\".p\")\n"
+      "  Mov(Imm(2) Pseudo(\"v.b0.v2\" 0) false)\n"
+      "  Mov(Pseudo(\"v.b0.v2\" 0) Pseudo(\"v.b0.v3\" 0) false)\n"
+      "  Label(\".m\")\n"
+      "  Mov(Pseudo(\"v.b0.v3\" 0) Reg(A) false)\n"
+      "  Mov(Reg(A) Data(\"out\" 0) false)\n"
+      "  Return(false false false)\n"
+      "])\n",
+      "");
+}
+
 TEST_CASE("from_ssa: both edges of a branch to the label after it get the move") {
   // `.p` ends in a branch to `.m`, the label right after it, so the Phi
   // at `.m` has an argument from `.p` for each edge. The split block of

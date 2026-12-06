@@ -535,16 +535,16 @@ hrcg_clear_from:
    SUBROUTINE
 
    STA   __local_hrcg_clear_from__row
+   JMP   .loop@2_start
+.hrcg_clear_from@rot@1:
+   LDX   #$00
 .loop@2_start:
    JSR   hrcg_fill_line
    INC   __local_hrcg_clear_from__row
    LDA   __local_hrcg_clear_from__row
    CMP   WNDBTM
-   BCC   .hrcg_clear_from@asm_ssa_split@0
+   BCC   .hrcg_clear_from@rot@1
    RTS
-.hrcg_clear_from@asm_ssa_split@0:
-   LDX   #$00
-   BEQ   .loop@2_start
 
 hrcg_line_feed:
    SUBROUTINE
@@ -596,13 +596,13 @@ hrcg_line_feed:
    BEQ   .i5_loop@3_start
    LDY   #$00
    BEQ   .i5_loop@5_start
-.hrcg_line_feed@rot@1:
+.hrcg_line_feed@rot@2:
    LDA   (hrcg_row_address@ret),Y
    STA   (__local_hrcg_line_feed__dst),Y
    INY
 .i5_loop@5_start:
    CPY   WNDWDTH
-   BCC   .hrcg_line_feed@rot@1
+   BCC   .hrcg_line_feed@rot@2
    LDA   __local_hrcg_line_feed__2
    CLC
    ADC   #$04
@@ -686,9 +686,9 @@ hrcg_cout:
    CPX   #$20
    BCC   .if_else@28
    ORA   #$00
-   BEQ   .lb_skip@13
+   BEQ   .lb_skip@12
    JMP   .if_end@27
-.lb_skip@13:
+.lb_skip@12:
    TXA
    SBC   #$20
    STA   __local_hrcg_cout__0
@@ -726,7 +726,7 @@ hrcg_cout:
    STA   (BASL),Y
    LDX   #$00
    BEQ   .i9_loop@6_start
-.hrcg_cout@rot@2:
+.hrcg_cout@rot@3:
    TXA
    TAY
    LDA   (__local_hrcg_cout__2),Y
@@ -739,21 +739,21 @@ hrcg_cout:
    INX
 .i9_loop@6_start:
    CPX   #$08
-   BCC   .hrcg_cout@rot@2
+   BCC   .hrcg_cout@rot@3
    INC   TEXT_COL
    LDA   TEXT_COL
    CMP   WNDWDTH
-   BCS   .lb_skip@12
+   BCS   .lb_skip@11
    JMP   .if_end@27
-.lb_skip@12:
+.lb_skip@11:
    LDA   #$00
    STA   TEXT_COL
    JMP   hrcg_line_feed
 .if_else@28:
    CPX   #$1B
-   BCC   .lb_skip@11
+   BCC   .lb_skip@10
    JMP   .if_end@30
-.lb_skip@11:
+.lb_skip@10:
    CMP   #$40
    BNE   .if_else@32
    CPX   #$13
@@ -762,9 +762,9 @@ hrcg_cout:
    RTS
 .i4_if_else@23:
    CPX   #$17
-   BEQ   .lb_skip@10
+   BEQ   .lb_skip@9
    JMP   .if_end@31
-.lb_skip@10:
+.lb_skip@9:
    LDA   #$01
    STA   hrcg+1
    RTS
@@ -778,37 +778,37 @@ hrcg_cout:
    CPX   #$04
    BEQ   .i8_case@11
    CPX   #$06
-   BNE   .lb_skip@9
-   JMP   .i8_case@12
-.lb_skip@9:
-   CPX   #$09
    BNE   .lb_skip@8
-   JMP   .i8_case@13
+   JMP   .i8_case@12
 .lb_skip@8:
-   CPX   #$0B
+   CPX   #$09
    BNE   .lb_skip@7
-   JMP   .i8_case@14
+   JMP   .i8_case@13
 .lb_skip@7:
-   CPX   #$0C
+   CPX   #$0B
    BNE   .lb_skip@6
-   JMP   .i8_case@15
+   JMP   .i8_case@14
 .lb_skip@6:
-   CPX   #$0E
+   CPX   #$0C
    BNE   .lb_skip@5
-   JMP   .i8_case@16
+   JMP   .i8_case@15
 .lb_skip@5:
-   CPX   #$0F
+   CPX   #$0E
    BNE   .lb_skip@4
-   JMP   .i8_case@17
+   JMP   .i8_case@16
 .lb_skip@4:
-   CPX   #$10
+   CPX   #$0F
    BNE   .lb_skip@3
-   JMP   .i8_case@18
+   JMP   .i8_case@17
 .lb_skip@3:
-   CPX   #$16
+   CPX   #$10
    BNE   .lb_skip@2
-   JMP   .i8_case@19
+   JMP   .i8_case@18
 .lb_skip@2:
+   CPX   #$16
+   BNE   .lb_skip@1
+   JMP   .i8_case@19
+.lb_skip@1:
    RTS
 .i8_case@8:
    LDA   #$80
@@ -839,15 +839,15 @@ hrcg_cout:
    LDX   hrcg_saved_ch
    STX   TEXT_COL
    CMP   hrcg_saved_ch
-   BCS   .lb_skip@1
+   BCS   .lb_skip@0
    JMP   .i8_switch@7_break
-.lb_skip@1:
+.lb_skip@0:
    JMP   hrcg_line_feed
 .i8_case@11:
    LDA   hrcg_saved_valid
-   BNE   .lb_skip@0
-   JMP   .i8_switch@7_break
-.lb_skip@0:
+   BNE   .i8_i0_if_end@17
+   RTS
+.i8_i0_if_end@17:
    LDA   #$05
    STA   __local_hrcg_cout__0
 .i8_i0_copy@18:

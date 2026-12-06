@@ -529,7 +529,7 @@ match_dictionary_word:
    LDA   ZCHAR_SCRATCH2+2
    CMP   (__local_match_dictionary_word__entry_0),Y
    BCC   .tail@0
-   BNE   .if_end@43
+   BNE   .match_dictionary_word@asm_ssa_split@3
    LDA   __local_match_dictionary_word__entry_0
    SBC   Z_HEADER_ADDR
    STA   __local_match_dictionary_word__0
@@ -538,6 +538,7 @@ match_dictionary_word:
    TAX
    LDA   __local_match_dictionary_word__0
    RTS
+.match_dictionary_word@asm_ssa_split@3:
 .if_end@43:
 .if_end@41:
    LDA   __local_match_dictionary_word__entry_0

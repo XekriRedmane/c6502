@@ -26,7 +26,10 @@ f:
    STX   __local_f__src_1
    LDA   __zpabi_f__flag_0
    ORA   __zpabi_f__flag_1
-   BEQ   .f@asm_ssa_split@0
+   BNE   .f@ssa_block@1
+   LDA   __local_f__0
+   JMP   .if_end@0
+.f@ssa_block@1:
    LDA   #$41
    LDX   #$00
 .if_end@0:
@@ -34,9 +37,6 @@ f:
    LDX   __local_f__src_1
    LDA   __local_f__0
    RTS
-.f@asm_ssa_split@0:
-   LDA   __local_f__0
-   JMP   .if_end@0
 
 main:
    SUBROUTINE

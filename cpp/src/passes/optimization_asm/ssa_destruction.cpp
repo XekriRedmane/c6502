@@ -81,6 +81,53 @@ std::vector<std::optional<std::string>> block_leading_label_index(
   return out;
 }
 
+ir::Type_condition inverted(const ir::Type_condition& cond) {
+  switch (ir::kind(cond)) {
+    case ir::Kind_condition::CC:
+      return ir::CS{};
+    case ir::Kind_condition::CS:
+      return ir::CC{};
+    case ir::Kind_condition::EQ:
+      return ir::NE{};
+    case ir::Kind_condition::NE:
+      return ir::EQ{};
+    case ir::Kind_condition::MI:
+      return ir::PL{};
+    case ir::Kind_condition::PL:
+      return ir::MI{};
+    case ir::Kind_condition::VC:
+      return ir::VS{};
+    case ir::Kind_condition::VS:
+      return ir::VC{};
+  }
+  return cond;
+}
+
+// The most moves a split block put right after its branch may take,
+// one for each `Phi` of its merge.
+constexpr std::size_t kMaxInlineSplitMoves = 2;
+
+// Returns the number of `Phi`s in the block whose leading label is
+// `label`.
+std::size_t phi_count(const std::vector<ir::Type_instruction>& instrs, const std::string& label) {
+  std::size_t n = 0;
+  bool in_block = false;
+  for (const auto& instr : instrs) {
+    if (const auto* l = as<ir::Label>(instr)) {
+      if (in_block) {
+        break;
+      }
+      in_block = l->name == label;
+    } else if (in_block) {
+      if (!isa<ir::Phi>(instr)) {
+        break;
+      }
+      ++n;
+    }
+  }
+  return n;
+}
+
 std::string mint_split_label(const std::string& fn_name, int n) {
   return "." + fn_name + "@asm_ssa_split@" + std::to_string(n);
 }
@@ -124,8 +171,14 @@ void rewrite_phi_pred_label(std::vector<ir::Type_instruction>& instrs,
 // where they can't change the branch's flags. There are two cases.
 //   - `Branch(cond, M_label)` to M, the branch's taken target. A new
 //     label `L_split` is made, the branch goes to it, and `Label(L_split);
-//     Jump(M_label)` goes at the end of the function. The moves go
-//     between the label and the jump later.
+//     Jump(M_label)` goes right before the labels in front of M when
+//     the instruction before them doesn't fall through, so the block
+//     falls into M and `branch_to_next_drop` drops its jump. Otherwise
+//     it goes right after the branch, which is inverted to go to the
+//     label it fell through to, and failing that (when the fall-through
+//     edge is split too) at the end of the function. The moves go
+//     between the label and the jump later. At the end of the function
+//     the block often takes a long branch to reach it and a `JMP` back.
 //   - `Branch(cond, _)` followed in source order by `Label(M)`, so that
 //     M is the branch's fall-through. `Label(L_split)` goes between the
 //     branch and `Label(M)`, and the branch falls through into the new
@@ -141,13 +194,18 @@ ir::Function split_critical_edges_for_phi_merges(const ir::Function& fn) {
     return fn;
   }
   int split_counter = 0;
-  // The fall-through inserts change the order of the instructions, so
-  // they are applied after the taken edges, from the last to the first.
   // Each is (insert position, new label, label of the merge).
   std::vector<std::tuple<std::size_t, std::string, std::string>> fall_through_inserts;
-  // Each is (new label, label of the merge, label of the predecessor).
-  std::vector<std::tuple<std::string, std::string, std::string>> taken_appends;
+  // Each is (new label, label of the merge, label of the predecessor,
+  // index of the branch).
+  std::vector<std::tuple<std::string, std::string, std::string, std::size_t>> taken_appends;
   const auto pred_label_at = block_leading_label_index(instrs);
+  std::unordered_map<std::string, std::size_t> label_at;
+  for (std::size_t i = 0; i < instrs.size(); ++i) {
+    if (const auto* l = as<ir::Label>(instrs[i])) {
+      label_at.emplace(l->name, i);
+    }
+  }
 
   for (std::size_t i = 0; i < instrs.size(); ++i) {
     const auto* branch = as<ir::Branch>(instrs[i]);
@@ -163,7 +221,7 @@ ir::Function split_critical_edges_for_phi_merges(const ir::Function& fn) {
     }
     if (phi_merges.contains(branch->target)) {
       std::string split_label = mint_split_label(fn.name, split_counter++);
-      taken_appends.emplace_back(split_label, branch->target, *p_label);
+      taken_appends.emplace_back(split_label, branch->target, *p_label, i);
       instrs[i] = ir::Branch{.cond = branch->cond, .target = split_label};
     }
     const std::size_t next_idx = i + 1;
@@ -175,28 +233,67 @@ ir::Function split_critical_edges_for_phi_merges(const ir::Function& fn) {
     }
   }
 
-  std::vector<ir::Type_instruction> appended;
-  for (const auto& [split_label, target_label, old_pred_label] : taken_appends) {
-    appended.push_back(ir::Label{.name = split_label});
-    appended.push_back(ir::Jump{.target = target_label});
+  // Each is (insert position, instructions), applied from the last
+  // position to the first, so that an insert doesn't move the positions
+  // of those still to go. A fall-through insert and a taken block put
+  // after its branch follow a `Branch`, each its own, and a taken block
+  // put in front of its merge follows a `Jump`, `Return`, or `Ret`, so
+  // no two kinds share a position. Taken blocks that share one keep
+  // their order.
+  std::set<std::size_t> split_fall_through;
+  for (const auto& insert : fall_through_inserts) {
+    split_fall_through.insert(std::get<0>(insert) - 1);
+  }
+  std::vector<std::pair<std::size_t, std::vector<ir::Type_instruction>>> inserts;
+  for (const auto& [split_label, target_label, old_pred_label, branch_at] : taken_appends) {
+    std::size_t at = label_at.at(target_label);
+    while (at > 0 && isa<ir::Label>(instrs[at - 1])) {
+      --at;
+    }
+    const auto* next = branch_at + 1 < instrs.size() ? as<ir::Label>(instrs[branch_at + 1])
+                                                     : nullptr;
+    if (at > 0 && isa<ir::Jump, ir::Return, ir::Ret>(instrs[at - 1])) {
+      // In front of the merge.
+    } else if (next != nullptr && !split_fall_through.contains(branch_at) &&
+               phi_count(instrs, target_label) <= kMaxInlineSplitMoves) {
+      // Right after the branch, which goes around it on the opposite
+      // condition to the block it fell into, so the branch stays short
+      // and the block's jump back to M is short too. A block of many
+      // moves stays at the end, where it doesn't push the code after
+      // the branch out of other branches' reach.
+      const auto& branch = std::get<ir::Branch>(instrs[branch_at]);
+      instrs[branch_at] = ir::Branch{.cond = inverted(branch.cond), .target = next->name};
+      at = branch_at + 1;
+    } else {
+      at = instrs.size();
+    }
+    inserts.emplace_back(at, std::vector<ir::Type_instruction>{
+                                 ir::Label{.name = split_label}, ir::Jump{.target = target_label}});
     rewrite_phi_pred_label(instrs, target_label, old_pred_label, split_label);
   }
-  // The inserts go in from the last position to the first, so that an
-  // insert doesn't move the positions of those still to go. The
-  // positions are distinct, since each follows its own branch.
-  std::stable_sort(fall_through_inserts.begin(), fall_through_inserts.end(),
-                   [](const auto& a, const auto& b) { return std::get<0>(a) > std::get<0>(b); });
   for (const auto& [insert_pos, split_label, target_label] : fall_through_inserts) {
     // The merge's predecessor by the fall-through is the block that
     // holds the branch at `insert_pos - 1`.
     const auto& old_pred_label = pred_label_at[insert_pos - 1];
-    instrs.insert(instrs.begin() + static_cast<std::ptrdiff_t>(insert_pos),
-                  ir::Label{.name = split_label});
     if (old_pred_label) {
       rewrite_phi_pred_label(instrs, target_label, *old_pred_label, split_label);
     }
+    inserts.emplace_back(insert_pos,
+                         std::vector<ir::Type_instruction>{ir::Label{.name = split_label}});
   }
-  instrs.insert(instrs.end(), appended.begin(), appended.end());
+  std::stable_sort(inserts.begin(), inserts.end(),
+                   [](const auto& a, const auto& b) { return a.first > b.first; });
+  for (std::size_t k = 0; k < inserts.size();) {
+    std::size_t end = k;
+    std::vector<ir::Type_instruction> run;
+    while (end < inserts.size() && inserts[end].first == inserts[k].first) {
+      run.insert(run.end(), inserts[end].second.begin(), inserts[end].second.end());
+      ++end;
+    }
+    instrs.insert(instrs.begin() + static_cast<std::ptrdiff_t>(inserts[k].first), run.begin(),
+                  run.end());
+    k = end;
+  }
   return ir::Function{.name = fn.name,
                       .is_global = fn.is_global,
                       .params = fn.params,

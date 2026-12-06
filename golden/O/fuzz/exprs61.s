@@ -134,9 +134,12 @@ check:
    ORA   __local_check__r_4
    ORA   __local_check__r_6
    ORA   __local_check__fail
-   BNE   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .check@ssa_block@3
+   LDA   #$00
+   STA   __local_check__fail
+   LDX   #$00
+   BEQ   .if_end@2
+.check@ssa_block@3:
    LDA   #$01
    STA   __local_check__fail
    LDX   #$00
@@ -464,11 +467,6 @@ check:
 .if_end@11:
    LDA   __local_check__fail
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail
-   LDX   #$00
-   JMP   .if_end@2
 
 main:
    SUBROUTINE

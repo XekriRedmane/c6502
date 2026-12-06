@@ -19,12 +19,12 @@ target:
 
    STX   __local_target__i
    ORA   __local_target__i
-   BEQ   .target@asm_ssa_split@0
-   LDA   #$03
+   BNE   .target@ssa_block@1
+   LDA   #$02
    LDX   #$00
    RTS
-.target@asm_ssa_split@0:
-   LDA   #$02
+.target@ssa_block@1:
+   LDA   #$03
    LDX   #$00
    RTS
 

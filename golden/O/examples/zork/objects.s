@@ -418,13 +418,13 @@ remove_obj:
    INY
    STA   (get_object_addr@ret),Y
    BNE   .if_end@1
+.remove_obj@asm_ssa_split@0:
 .if_else@2:
-.loop@0_start:
    JSR   get_object_addr
    LDY   #$05
    LDA   (get_object_addr@ret),Y
    CMP   OPERANDS
-   BNE   .loop@0_start
+   BNE   .remove_obj@asm_ssa_split@0
    LDA   (__local_remove_obj__2),Y
    STA   (get_object_addr@ret),Y
 .if_end@1:

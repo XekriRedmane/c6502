@@ -293,6 +293,9 @@ main:
    LDA   #>(page_tables+384)
    STA   PREV_PAGE_TABLE+1
    LDY   #$00
+   BEQ   .loop@2_start
+.main@rot@1:
+   TAY
 .loop@2_start:
    LDA   #$00
    STA   (PAGE_L_TABLE),Y
@@ -308,9 +311,7 @@ main:
    STA   (PREV_PAGE_TABLE),Y
    LDA   __local_main__sector
    CMP   #$80
-   BEQ   .lb_skip@0
-   JMP   .main@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .main@rot@1
    LDA   #$FF
    LDY   #$7F
    STA   (NEXT_PAGE_TABLE),Y
@@ -344,7 +345,7 @@ main:
    LDA   #$01
    STA   __local_main__sector
    BNE   .loop@3_start
-.main@rot@1:
+.main@rot@2:
    STA   disk_sector
    LDA   #$00
    STA   disk_sector+1
@@ -362,7 +363,7 @@ main:
 .loop@3_start:
    LDA   __local_main__sector
    CMP   NUM_IMAGE_PAGES
-   BNE   .main@rot@1
+   BNE   .main@rot@2
    LDY   #$01
    LDA   (Z_HEADER_ADDR),Y
    LSR
@@ -442,9 +443,6 @@ main:
 .loop@4_start:
    JSR   do_instruction
    JMP   .loop@4_start
-.main@asm_ssa_split@0:
-   TAY
-   JMP   .loop@2_start
 
 instr_restart:
    SUBROUTINE

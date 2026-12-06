@@ -397,10 +397,9 @@ main:
    STA   (gp6),Y
    LDA   #$00
    STA   __local_main__w26
+   STY   g2+1
 .loop@0_start:
    STA   g2
-   LDA   #$00
-   STA   g2+1
    INC   __local_main__w26
    LDA   __local_main__w26
    BEQ   .loop@0_start

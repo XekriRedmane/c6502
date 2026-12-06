@@ -441,16 +441,16 @@ play_high_tone:
    DEY
    BNE   .loop@2_keep_start
    DEC   __local_play_high_tone__clicks
-   BNE   .play_high_tone@asm_ssa_split@0
-   DEC   __local_play_high_tone__duration
-   BNE   .play_high_tone@asm_ssa_split@1
-   RTS
-.play_high_tone@asm_ssa_split@0:
+   BEQ   .loop@0_continue
    LDY   __local_play_high_tone__freq
    JMP   .loop@1_start
-.play_high_tone@asm_ssa_split@1:
+.loop@0_continue:
+   DEC   __local_play_high_tone__duration
+   BEQ   .play_high_tone@asm_ssa_block@1
    LDY   __local_play_high_tone__freq
    JMP   .loop@0_start
+.play_high_tone@asm_ssa_block@1:
+   RTS
 
 play_low_tone:
    SUBROUTINE
@@ -470,16 +470,16 @@ play_low_tone:
    INC   tone_padding
    INC   tone_padding
    DEC   __local_play_low_tone__clicks
-   BNE   .play_low_tone@asm_ssa_split@0
-   DEC   __local_play_low_tone__duration
-   BNE   .play_low_tone@asm_ssa_split@1
-   RTS
-.play_low_tone@asm_ssa_split@0:
+   BEQ   .loop@3_continue
    LDY   __local_play_low_tone__freq
    JMP   .loop@4_start
-.play_low_tone@asm_ssa_split@1:
+.loop@3_continue:
+   DEC   __local_play_low_tone__duration
+   BEQ   .play_low_tone@asm_ssa_block@1
    LDY   __local_play_low_tone__freq
    JMP   .loop@3_start
+.play_low_tone@asm_ssa_block@1:
+   RTS
 
 tune_player:
    SUBROUTINE

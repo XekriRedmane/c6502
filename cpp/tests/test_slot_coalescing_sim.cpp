@@ -74,5 +74,46 @@ TEST_CASE("slot_coalescing: multiply and divide") {
   }
 }
 
+// `main` keeps `l13` in its soft-stack frame, and its address goes to
+// `f8` through `LoadAddress(Frame(1), __local_main__0)`, which writes
+// the high byte into the next slot, `__local_main__1`. The pass took
+// `__local_main__1` for a copy of nothing into `f8`'s `pp10` slot and
+// renamed it, so `f8` got the address's low byte with a stale high byte
+// (`stmts` seed 84098).
+const std::string kLoadAddress = R"c(
+unsigned long long g1 = 256;
+unsigned long z4 [[c6502::zeropage]] = 128;
+unsigned long *gp7 = &z4;
+unsigned char hits;
+void f8(int p9, unsigned int *pp10) {
+    if ((*pp10 ^= 129) == 0)
+        hits++;
+}
+int main(void) {
+    unsigned int l13 = 65535;
+    volatile int l14 = 2;
+    unsigned char w15 = 0;
+    unsigned char w16;
+    do {
+        w16 = 0;
+        do {
+            f8(30, &l13);
+            l14 = (g1 ^= 1) - 255;
+        } while (++w16 < 2);
+        *gp7 |= 3;
+    } while (++w15 < 4);
+    return hits + (l13 == 65535 ? 7 : 1);
+}
+)c";
+
+TEST_CASE("slot_coalescing: the high byte a LoadAddress writes keeps its slot") {
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    auto r = build_sim(kLoadAddress, optimize).run();
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 7);
+  }
+}
+
 }  // namespace
 }  // namespace c6502::suite

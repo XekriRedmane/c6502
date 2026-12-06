@@ -36,10 +36,11 @@ constexpr uint8_t NPC_SLOTS = 16;
 constexpr uint8_t NPC_NONE = 0xFF;
 
 /* The kinds of townspeople, the values of npc_type below $FF, which
- * index STR_NPCS and NPC_GLYPH. A merchant never moves. Guards chase
- * and fight the player once the player has been caught stealing or
- * has hit someone, the jester wanders and steals, and the wench
- * wanders. */
+ * index STR_NPCS and NPC_GLYPH. The king, the merchants, and the
+ * princess never move. Until the player has been caught stealing or
+ * has hit someone, the jester and the wench wander, and the jester
+ * steals. After that, only the guards move, and they chase and fight
+ * the player. */
 enum : uint8_t {
     NPC_KING,
     NPC_MERCHANT,
@@ -155,7 +156,6 @@ void cell_probe(uint8_t col, uint8_t row, struct cell *c);
 
 /* ---- twn_combat.c ------------------------------------------------------- */
 
-/* The Attack command. */
 void cmd_attack(void);
 /* Gives every townsperson a turn. */
 void town_tick(void);
@@ -165,7 +165,6 @@ uint8_t npc_dist(uint8_t slot);
 
 /* ---- twn_drop.c ------------------------------------------------------------ */
 
-/* The Drop and Steal commands. */
 void cmd_drop(void);
 void cmd_steal(void);
 /* Reads a number of up to four digits, echoing it, and returns it.
@@ -177,7 +176,6 @@ void cap_coin(void);
 
 /* ---- twn_shops.c ----------------------------------------------------------- */
 
-/* The Transact command. */
 void cmd_transact(void);
 /* Prints an item's line of a shop's list at the cursor, "c) Mace - 9",
  * and starts a new line at column 1. */
@@ -202,16 +200,18 @@ void shop_debit(uint16_t price);
 void shop_sold(void);
 void shop_done(void);
 void shop_toopoor(void);
-/* The prices. price_by_wis() and price_by_int() scale the item's index
- * by the player's wisdom or intelligence, and price_weapon() and
- * price_transport() scale its ITEM_COST. */
+/* Each returns the price of item item. price_by_wis() and
+ * price_by_int() scale the item's index by the player's wisdom or
+ * intelligence, and price_weapon() and price_transport() scale its
+ * ITEM_COST. */
 uint16_t price_by_wis(uint8_t item);
 uint16_t price_by_int(uint8_t item);
 uint16_t price_weapon(uint8_t item);
 uint16_t price_transport(uint8_t item);
 /* The square of each index 0-15, the base cost of item i. */
 extern const uint8_t ITEM_COST[16];
-/* Clears rows 6-13 of the popup and puts the cursor on row 10. */
+/* Clears rows 7-14, the popup's message rows, and puts the cursor on
+ * row 10. */
 void clear_msgs(void);
 /* Empties the keyboard, waits up to 24 vdelay(0)s for a key, and
  * empties the keyboard again. */

@@ -7,10 +7,11 @@
     DROP_PICK, CMD_STEAL, NUM_INPUT, RND_BITS, RND_BITS2, and BIT_DIST.
 
     Pence dropped on the cell of code $61 come back as hits, half again
-    as many as the pence, and sometimes as a spell. Weapons and armour
-    are dropped all of a kind at once. Stealing works only on the
-    counters of the armour, food, and weapon shops, and a thief is
-    caught less often than anyone else.
+    as many as the pence, and one time in 16 also as a spell. Weapons
+    and armour are dropped all of a kind at once. Stealing works only
+    on the cells of codes $65, $67, and $69, which are counters of the
+    armour, food, and weapon shops, and a thief is caught less often
+    than anyone else.
 
     Departures from the original:
 
@@ -20,17 +21,18 @@
       the bytes after its JSR, and patches each item's letter into the
       text "a) " and the table into its call of STR_NTH_CAP. Here they're
       parameters, and drop_pick() prints the letter with char_out().
-    - When nothing is owned, DROP_PICK drops its caller's return address
-      and returns past it, so that DROP_WEAPON and DROP_ARMOUR don't
-      redraw the map. Otherwise they redraw it after the popup. Here
-      drop_pick() redraws the map itself when it showed the popup.
+    - When nothing is owned, DROP_PICK pulls its own return address off
+      the stack and so returns to its caller's caller, which keeps
+      DROP_WEAPON and DROP_ARMOUR from redrawing the map. Otherwise
+      they redraw it after the popup. Here drop_pick() redraws the map
+      itself when it showed the popup.
     - NUM_INPUT keeps the last three values of the number in a history,
       and a backspace pops the last one back. Here a backspace divides
       the number by 10, which gives the same value, since each digit
       added multiplies the number by 10 and adds the digit.
-    - BIT_DIST forms its product by shifting and adding, in PRICE, which
-      it leaves holding the whole product. Here it multiplies, and
-      PRICE is a return value of the price routines.
+    - BIT_DIST forms its product by shifting and adding into PRICE, the
+      price routines' result, and leaves the whole product there. Here
+      it multiplies, and returns only the high byte.
 */
 #include "twn.h"
 
@@ -181,8 +183,8 @@ static uint8_t drop_pick(uint8_t count, const uint8_t *owned, const uint8_t *nam
     return item;
 }
 
-/* Drop Weapon and Drop Armour. Each drops every one of the kind picked. A
- * readied kind is unreadied. */
+/* Drop Weapon and Drop Armour. Each drops every one of the kind
+ * picked, and unreadies the kind when it was readied. */
 static void drop_weapon(void)
 {
     uint8_t item = drop_pick(15, player.owned_weapons, STR_WEAPONS);
@@ -250,9 +252,10 @@ static uint8_t rnd_bits2(void)
     return bit_dist(bit_dist(r, r), r);
 }
 
-/* The Steal command. At the counter of the armour, food, or weapon shop, the
- * player takes a random armour, 2 to 30 bags of food, or a random
- * weapon, usually one below the pistol. A thief is caught 38 times in
+/* The Steal command. On a cell of code $65, $67, or $69, a counter of
+ * the armour, food, or weapon shop, the player takes a random armour,
+ * 2 to 30 bags of food, or a random weapon, usually one below the
+ * pistol. A thief is caught 38 times in
  * 256, anyone else 77 times in 256, and anyone already caught always.
  * Being caught sets aggro. */
 void cmd_steal(void)

@@ -71,8 +71,8 @@ void buy_armour(void)
 
 /* Sells packs of 10 food at 1 to 5 pence a pack, less for a cleverer
  * player, up to 6,655 packs at once. The food is the number of packs
- * times 10 in 16 bits, so 6,554 packs or more give 65,536 fewer
- * food than they cost, as in the original. */
+ * times 10 in 16 bits, so 6,554 packs or more give 65,536 less food
+ * than the packs hold, as in the original. */
 void buy_food(void)
 {
     uint8_t steps = (uint8_t)player.stats[STAT_INT] / 20;

@@ -25,10 +25,11 @@
     - SHOP_NAME patches the name table into its call of STR_NTH, and the
       town's index is the operand of its LDX, which OVERLAY_ENTRY
       patches. Here both are arguments of str_nth().
-    - The price routines leave the price in PRICE, and take the item in
-      X and the factor in ZP_T0. Here they take the item and return the
-      price. PRICE_MUL multiplies by repeated addition, and here each
-      price is a multiplication.
+    - The price routines take the item in X and leave the price in
+      PRICE, and PRICE_MUL, which they share, takes the factor in
+      ZP_T0. Here they take the item and return the price. PRICE_MUL
+      multiplies by repeated addition, and here each price is a
+      multiplication.
     - The handlers print each line of their lists, and end each trade,
       with the same instructions, which here are print_ware() and
       shop_echo().
@@ -147,9 +148,10 @@ static void shop_open(uint8_t shop)
 
 /* ---- The Transact command ------------------------------------------------- */
 
-/* The Transact command. At a counter, reads B or S and runs the shop's buying or
- * selling, then redraws the map over the popup. Nobody trades with a
- * player who has been caught stealing or has hit someone. */
+/* The Transact command. At a counter, reads B or S and runs the shop's
+ * buying or selling, then redraws the map over the popup. Nobody
+ * trades with a player who has been caught stealing or has hit
+ * someone. */
 void cmd_transact(void)
 {
     if (aggro) {

@@ -7,18 +7,21 @@
     ISQRT, and WEAPON_HITKIND.
 
     Until the player has been caught stealing or has hit someone, the
-    jester and the wench wander one cell at a time, and the jester
-    sings or steals when the player is in his way. After that, each
-    guard within 8 cells steps toward the player, and each guard next
-    to the player attacks.
+    jester and the wench wander one cell at a time. The jester steals
+    from the player when the player is in his way, and sometimes sings
+    when something else is. After that, each guard within 8 cells
+    steps toward the player, and each guard next to the player attacks.
 
     Departures from the original:
 
     - The loops over the townspeople keep the slot in NPC_IDX, which
       the routines they call read. Here the slot is a parameter.
     - RAND_ADJ leaves the cell it picks in ZP_TX and ZP_TY, and here
-      rand_adj() writes it to a struct pos. NPC_DIST leaves its result in DIST_LO
-      too, which nothing reads.
+      rand_adj() writes it to a struct pos.
+    - NPC_DIST also leaves its result in DIST_LO, which nothing reads.
+    - WANDER_BARD adds $80 to the wisdom before its roll and doesn't
+      use the sum, which looks like the start of a check against
+      wisdom. Here the sum is left out.
     - NPC_DIST and ISQRT form the squares by repeated addition and the
       square root by subtracting odd numbers. Here the squares are
       multiplications, and isqrt() subtracts the odd numbers.
@@ -256,8 +259,8 @@ static void guard_step(uint8_t slot)
 
 /* The jester in slot slot steps to a random cell next to him when
  * it's open. When the player is in the way, he takes one of each
- * weapon the player has and hasn't readied, and when the player is
- * not, he sometimes sings. */
+ * weapon the player has and hasn't readied, and when something else
+ * is, he sometimes sings. */
 static void wander_bard(uint8_t slot)
 {
     struct pos to;
@@ -283,9 +286,7 @@ static void wander_bard(uint8_t slot)
             stolen++;
         }
     }
-    /* The weapons are gone whether or not the roll below says so. The
-     * original also adds $80 to the wisdom here, which looks like the
-     * start of a check against wisdom, and doesn't use the sum. */
+    /* The weapons are gone whether or not the roll below says so. */
     if (rnd() < stolen) {
         MON_CV = 23;
         idle_msg = true;

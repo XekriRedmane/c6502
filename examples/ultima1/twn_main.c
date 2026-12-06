@@ -11,8 +11,8 @@
 
     The loop reads a command, runs it, and gives the townspeople their
     turn. While it waits for a key, it gives them a turn and charges
-    the player a pass about every 128 polls of the keyboard, so the town
-    goes on without the player.
+    the player a pass after every 128 polls of the keyboard that bring
+    no key, so the town goes on without the player.
 
     Departures from the original:
 
@@ -32,9 +32,9 @@
     - NPC_AT returns the slot of the person it found in HIT_SLOT, and
       the code and whether the cell is open in A and the carry. Here
       npc_at() writes all three to a struct cell.
-    - TWN_LOOP leaves the dispatch's own loop by jumping back into
-      MAP_PROMPT, which is also the subroutine that reads a command.
-      Here read_command() holds both loops.
+    - MAP_PROMPT and TWN_LOOP are two entries of the subroutine that
+      reads a command, and it branches back to each of them to loop.
+      Here read_command() holds the two loops, one inside the other.
 */
 #include "twn.h"
 
@@ -210,8 +210,8 @@ static void cmd_quit(void)
     beep_huh();
 }
 
-/* The Ready command. Readies a spell, a weapon, or an armour, after S, W, or A,
- * and redraws the map over the picker. */
+/* The Ready command. Readies a spell, a weapon, or an armour, after S,
+ * W, or A, and redraws the map over the picker. */
 static void cmd_ready(void)
 {
     uint8_t key = key_idle();

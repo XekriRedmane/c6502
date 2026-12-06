@@ -6,11 +6,11 @@
     HINT_QUEST, PUB_HINT_TBL, BUY_TRANSPORT, TRANSPORT_PRICE, and
     TRANSPORT_TERRAIN.
 
-    A drink costs a penny. Each drink past a quarter of the player's
-    stamina, with the wench next to the player, ends in a seduction
-    that costs half the player's coin and a point of wisdom. Otherwise
-    the keeper sometimes tells one of the eight rumours, which are the
-    game's hints.
+    A drink costs a penny. Once the drinks of this visit number a
+    quarter of the player's stamina or more, a drink with the wench
+    next to the player ends in a seduction that costs half the
+    player's coin and a point of wisdom. Otherwise the keeper usually
+    tells one of the eight rumours, which are the game's hints.
 
     The transport shop sells only what can be parked in the cells
     around the town's entrance, which OUT recorded in

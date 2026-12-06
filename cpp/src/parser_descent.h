@@ -400,6 +400,8 @@ class Descent {
   std::optional<Exp> pending_primary;
 
  private:
+  void apply_inline_rules(c99_ast::Program& p) const;
+
   ParseContext& ctx_;
   const lark_table::Table& table_;
   TokenStream stream_;

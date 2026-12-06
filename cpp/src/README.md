@@ -1025,6 +1025,28 @@ of composing the declarator, so no `auto` reaches the AST. A
 function, a parameter, a typedef, and more than one declarator in an
 inferring declaration are rejected.
 
+### inline
+
+The function specifier `inline` (C23 §6.7.5) is in the grammar's
+`specifier` rule, and `split_specifiers` sets `SplitSpecs::is_inline`.
+It's an error on a parameter, a typedef, and an object. Each function
+declaration and definition records what it said in
+`ParseContext::function_specs`, and the action of `start` applies the
+rules of §6.7.5p7, which hold over the whole unit, in
+`Descent::apply_inline_rules` (cpp/src/parser_descent.cpp). A function
+with external linkage that is declared `inline` must be defined in
+the unit, and `main` can't be `inline`. When every file-scope
+declaration of `f` says `inline` and none says `extern`, the
+definition is an inline definition: its body moves to a `static`
+function named `@inline.f` (`kInlinePrefix` in cpp/src/parser.h), a
+declaration of `@inline.f` follows the first declaration of `f`, and
+the definition of `f` loses its body. No `inline` reaches the AST.
+Identifier resolution sends each direct call of an external `f` whose
+`@inline.f` it has seen to `@inline.f`, and leaves every other use
+naming `f`, the external definition. Inside `@inline.f` it rejects a
+reference to an identifier with internal linkage and a non-const
+object or compound literal with static storage (§6.7.5p3).
+
 ### Enumerations
 
 `enum` (C99 §6.7.2.2), like `typedef`, never reaches the AST. The
@@ -1269,6 +1291,27 @@ width AND signedness; `@N.orig` parameter naming preserved from
 identifier_resolution; implicit `Ret(0)` appended at fall-off;
 pointer-arithmetic byte-scaling via `translate_pointer_arithmetic`).
 
+A copy of a struct or union of at least `kCopyLoopBytes` (4) bytes
+between static objects and objects reached through pointers, and a
+copy of any struct or union of more than 255 bytes, is made by
+`emit_copy_bytes` (cpp/src/c99_to_tac_lvalues.cpp) with a loop for
+each 256 bytes, which counts a byte index down and moves one byte from
+the source's place to the destination's in each pass (`copy_by_loop`).
+Any other copy is a `Copy`, `Load`, or `Store` of the whole value,
+which tac_to_asm unrolls a byte at a time, so that the optimizer can
+follow the value of a local through it. The loop covers an
+assignment, an initializer, a `return` through the sret pointer,
+either arm of a `?:`, and a read of `*p`, `a[i]`, `s.m`, or `p->m`
+into a temporary, such as an argument. A place is a variable, or a
+member of one at a constant offset, by name, or any other lvalue by
+its address, so a copy from one object to another needs no temporary
+of the struct's size. Under `-O` the loop is `DEY; LDA a,Y; STA b,Y;
+TYA; BNE` on named places and `(zp),Y` through pointers. An
+assignment whose value goes unused (`translate_effect`) copies nothing
+back out of its destination. The loops of a function share their
+temporaries (`copy_temp`). The comment at `kCopyLoopBytes` has the
+measurements.
+
 ## tac_to_asm
 
 `tac_to_asm::translate_program` (cpp/src/tac_to_asm.h) — `tac_ast`
@@ -1291,27 +1334,6 @@ facts cut across the whole translation.
   through asm2, which `asm_emit` writes as several instructions. No width
   tagging — the 6502 is an 8-bit machine, every operand is one
   byte. That makes `tac_to_asm` the single home of all multi-byte
-A copy of a struct or union of at least `kCopyLoopBytes` (4) bytes
-between static objects and objects reached through pointers, and a
-copy of any struct or union of more than 255 bytes, is made by
-`emit_copy_bytes` (cpp/src/c99_to_tac_lvalues.cpp) with a loop for
-each 256 bytes, which counts a byte index down and moves one byte from
-the source's place to the destination's in each pass (`copy_by_loop`).
-Any other copy is a `Copy`, `Load`, or `Store` of the whole value,
-which tac_to_asm unrolls a byte at a time, so that the optimizer can
-follow the value of a local through it. The loop covers an
-assignment, an initializer, a `return` through the sret pointer,
-either arm of a `?:`, and a read of `*p`, `a[i]`, `s.m`, or `p->m`
-into a temporary, such as an argument. A place is a variable, or a
-member of one at a constant offset, by name, or any other lvalue by
-its address, so a copy from one object to another needs no temporary
-of the struct's size. Under `-O` the loop is `DEY; LDA a,Y; STA b,Y;
-TYA; BNE` on named places and `(zp),Y` through pointers. An
-assignment whose value goes unused (`translate_effect`) copies nothing
-back out of its destination. The loops of a function share their
-temporaries (`copy_temp`). The comment at `kCopyLoopBytes` has the
-measurements.
-
   lowering: for each TAC instruction whose operands are wider than
   1 byte, the translator emits a sequence of byte-level asm atoms,
   typically one pass per byte with the 6502's carry flag threading

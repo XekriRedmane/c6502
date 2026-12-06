@@ -17,8 +17,8 @@ namespace ir = ::c6502::c99_ast;
 using ::c6502::asdl::as;
 
 // The bytes of the two runtime helpers, `inline_str_arg` and
-// `inline_str_ret` (rtlib/helpers.cpp), which a program with no other
-// inline-string function links in for the chosen ones.
+// `inline_str_ret` (rtlib/helpers.cpp), which a program links in for
+// the chosen functions when no other function of the unit calls them.
 constexpr long kHelperBytes = 16 + 39;
 // The bytes a call saves: the two immediate loads of the literal's
 // address into A and X, or more when the parameter would be in a slot.
@@ -129,8 +129,6 @@ bool uses_helpers(const ir::Type_function_decl& fd, std::size_t index,
   if (reads != passed) {
     return true;
   }
-  // Whether each return follows a call that passes the string on, and
-  // whether every path ends in one.
   bool bare_return = false;
   std::function<bool(const ir::Type_statement&)> ends_passing;
   std::function<bool(const ir::Type_block&)> blk = [&](const ir::Type_block& b) {
@@ -218,8 +216,9 @@ void choose_inline_strings(ir::Program& prog) {
     }
   }
   // The helpers are in the program already when a function the unit
-  // defines with the attribute calls one. A call of such a function, or
-  // of a routine at a fixed address with the attribute, calls neither.
+  // defines with the attribute calls one. A call of a function with the
+  // attribute, whether the unit defines it or only declares it, or of a
+  // routine at a fixed address with the attribute, calls neither helper.
   const OrderedMap<std::string, std::size_t> inline_params = inline_string::param_indexes(prog);
   bool helpers_linked = false;
   for (const auto& d : prog.declaration) {

@@ -105,7 +105,13 @@ functions together have to save more than the helpers' 55 bytes too,
 or none is chosen. A call of a function declared with the attribute,
 or of a routine at a fixed address that has it, calls neither helper,
 and neither does a function that only passes its string on, so none
-of those counts.
+of those counts. The test counts a function whose body ends in a loop
+or a `switch` as calling `inline_str_ret`, because either can be left
+without a return. A function that ends in a `switch` whose every
+case, `default` included, ends by passing the string on therefore
+counts, although its end can't be reached and `-O` gives it no call
+of `inline_str_ret`, and the unit may then choose functions that
+together save less than the helpers' 55 bytes.
 
 The estimate is too low in two places. A call whose argument would be
 in zero-page bytes saves 8, and a function that never reads the

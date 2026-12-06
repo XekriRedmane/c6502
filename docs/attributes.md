@@ -380,19 +380,18 @@ JSR", traces a call byte by byte.
   or any other label, counts when `return;` follows it, as in
   `case 1: g(text); return;`. A call that ends the last case of a
   `switch` with no `return;` after it doesn't count, even when the
-  `switch` ends the function, because the case leaves the `switch`
-  through a jump to its end, which comes between the call and the
-  return. A function that
-  passes its string on can't assign to the parameter, increment it, or
-  take its address anywhere in its body, since the function it passes
-  the string to reads the bytes after the original `JSR`, whatever the
-  parameter holds. A function that only reads its string may advance
-  the parameter, as `msg_print` does. With `-O`, the call becomes a
-  `JMP`. It has to, because a `JSR` would push a return address that
-  the callee would read in place of the original one. When the call
-  can't become a `JMP`, the compile stops with an error (see below).
-  The parameter may also go to an ordinary pointer parameter of any
-  function, at any point, like any pointer.
+  `switch` ends the function, because the `switch`'s break label, where
+  the dispatch goes when no case matches, comes between the call and
+  the return. A function that passes its string on can't assign to the
+  parameter, increment it, or take its address anywhere in its body,
+  since the function it passes the string to reads the bytes after the
+  original `JSR`, whatever the parameter holds. A function that only
+  reads its string may advance the parameter, as `msg_print` does.
+  With `-O`, the call becomes a `JMP`. It has to, because a `JSR` would
+  push a return address that the callee would read in place of the
+  original one. When the call can't become a `JMP`, the compile stops
+  with an error (see below). The parameter may also go to an ordinary
+  pointer parameter of any function, at any point, like any pointer.
 - **The function** isn't `main`, which the startup code calls with no
   string after the `JSR`. Its address can't be taken, so it can't be
   called through a pointer, which would pass a pointer. Every

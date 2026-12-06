@@ -145,9 +145,9 @@ TEST_CASE("inline_string: a call under a case or default label followed by retur
   CHECK(has_line(pick, "JMP say"));
   CHECK(has_line(pick, "JMP shout"));
   CHECK_FALSE(has_line(pick, "JSR inline_str_ret"));
-  // A call that ends the last case with no `return;` after it leaves the
-  // switch through a jump to its end, so it isn't the function's last
-  // action.
+  // A call that ends the last case with no `return;` after it is
+  // followed by the switch's break label, where the dispatch goes when
+  // no case matches, so the label comes between the call and the return.
   check_error(kSay +
                   "void last(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
                   "    switch (k) {\n"
@@ -307,8 +307,9 @@ TEST_CASE("inline_string: -O chooses a static function every call passes a liter
 }
 
 TEST_CASE("inline_string: -O counts the helpers as linked only when a function it defines calls one") {
-  // Five calls save 20 bytes and `show` spends 6, which pays only when
-  // the helpers are in the program already.
+  // Five calls save 20 bytes and `show` spends 6, and 14 bytes don't pay
+  // for the helpers, so `show` is chosen only when they're in the
+  // program already.
   std::string calls;
   for (int k = 0; k < 5; ++k) calls += "    show(\"M" + std::to_string(k) + "\");\n";
   const std::string show = "static void show(const char *s) { out[0] = s[0]; out[1] = s[1]; }\n";
@@ -321,7 +322,7 @@ TEST_CASE("inline_string: -O counts the helpers as linked only when a function i
   // helper.
   CHECK_FALSE(chosen(compiled("unsigned char out[8];\n" + rom + show +
                               "int main(void) {\n" + calls + "    rom(\"R\");\n    return out[1];\n}\n")));
-  // Nor does a function that only passes its string on.
+  // A function that only passes its string on calls no helper either.
   CHECK_FALSE(chosen(compiled("unsigned char out[8];\n" + rom + show +
                               "void fwd(const char *s [[c6502::inline_string]]) { rom(s); }\n"
                               "int main(void) {\n" + calls + "    fwd(\"F\");\n    return out[1];\n}\n")));

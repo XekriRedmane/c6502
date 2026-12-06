@@ -440,10 +440,12 @@ flowchart TD
     units that reached a name in zero
     page that the program puts above $FF
     assembled again from their text`"]:::step
-    relax["`**ld::relax, merge_identical**
+    relax["`**ld::relax, merge_identical,**
+    **make_split_tables**
     absolute operands the program puts
-    in zero page shortened, and
-    duplicate tables kept once`"]:::step
+    in zero page shortened, duplicate
+    tables kept once, and tables in
+    byte planes made`"]:::step
     own["`**the linker's own unit**
     __zp_init, with the startup copies
     and clears of a script, and __spill`"]:::step

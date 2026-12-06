@@ -38,12 +38,12 @@ __local_find_nearest_event__nearest_dist	EQU	$84
 __local_shop_buy_handler__2	EQU	$84
 __local_display_shop__ev	EQU	$85
 __local_evaluate_direction__0	EQU	$85
+__local_shop_buy_handler__3	EQU	$85
 __local_display_shop__3	EQU	$86
 __local_evaluate_direction__test_pos	EQU	$86
 __local_find_nearest_event__1	EQU	$86
-__local_shop_buy_handler__3	EQU	$86
+__local_shop_buy_handler__4	EQU	$86
 __local_find_nearest_event__ev	EQU	$87
-__local_shop_buy_handler__4	EQU	$87
 __local_show_item__0	EQU	$87
 __local_evaluate_direction__2	EQU	$88
 __local_find_nearest_event__2	EQU	$88
@@ -242,7 +242,7 @@ WAIT	EQU	$FCA8
 ; def manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from locals=__local_manhattan_distance__from,__local_manhattan_distance__pos,__local_manhattan_distance__0,__local_manhattan_distance__1,__local_manhattan_distance__2 indirect=false in_cycle=false param_regs=A,X
 ; def next_slot params= locals= indirect=false in_cycle=false
 ; def npc_move_ai params= locals=__local_npc_move_ai__0,__local_npc_move_ai__best_score,__local_npc_move_ai__dir,__local_npc_move_ai__1,__local_npc_move_ai__2 indirect=false in_cycle=false
-; def shop_buy_handler params= locals=__local_shop_buy_handler__0,__local_shop_buy_handler__armor,__local_shop_buy_handler__1,__local_shop_buy_handler__2,__local_shop_buy_handler__n,__local_shop_buy_handler__3,__local_shop_buy_handler__4 indirect=false in_cycle=false
+; def shop_buy_handler params= locals=__local_shop_buy_handler__0,__local_shop_buy_handler__armor,__local_shop_buy_handler__1,__local_shop_buy_handler__2,__local_shop_buy_handler__3,__local_shop_buy_handler__4 indirect=false in_cycle=false
 ; def show_item params= locals=__local_show_item__0,__local_show_item__1,__local_show_item__i,__local_show_item__to,__local_show_item__2,__local_show_item__3,__local_show_item__4,__local_show_item__5 indirect=false in_cycle=false
 ; ext CLREOL params=
 ; ext CLREOP params=
@@ -1155,13 +1155,10 @@ shop_buy_handler:
    STA   __local_shop_buy_handler__3
    LDX   #$00
 .loop@10_start:
-   TXA
-   CMP   #$05
+   CPX   #$05
    BCC   .lb_skip@0
    JMP   .loop@10_break
 .lb_skip@0:
-   ASL
-   TAY
    LDA   WEAPON_EFFECT_ADDRS,X
    STA   __local_shop_buy_handler__armor
    LDA   __local_shop_buy_handler__3
@@ -1179,6 +1176,8 @@ shop_buy_handler:
    LDA   #$09
    STA   __local_shop_buy_handler__2
 .i0_cond_end@55:
+   LDA   SHOP_EFFECT_TABLE,X
+   STA   __local_shop_buy_handler__1
    LDY   #$05
    LDA   (ENTITY_PTR),Y
    LSR
@@ -1186,7 +1185,7 @@ shop_buy_handler:
    LSR
    AND   #$03
    STA   __local_shop_buy_handler__armor
-   LDA   SHOP_EFFECT_TABLE,X
+   LDA   __local_shop_buy_handler__1
    CLC
    ADC   LOCATION_STYLE_BITS
    CLC
@@ -1195,10 +1194,10 @@ shop_buy_handler:
    STA   (ENTITY_PTR),Y
    JMP   .if_end@57
 .if_else@58:
-   LDA   ARMOR_EFFECT_ADDRS,Y
+   LDA   ARMOR_EFFECT_ADDRS,X
    STA   __local_shop_buy_handler__armor
    LDA   __local_shop_buy_handler__3
-   CMP   ARMOR_EFFECT_ADDRS+1,Y
+   CMP   ARMOR_EFFECT_ADDRS+5,X
    BNE   .if_end@59
    LDA   __local_shop_buy_handler__4
    CMP   __local_shop_buy_handler__armor
@@ -1267,8 +1266,4 @@ WEAPON_EFFECT_ADDRS:
    DC.B  $0B, $11, $17, $1D, $23, $72, $72, $72, $72, $72
 
 ARMOR_EFFECT_ADDRS:
-   DC.W  $7249
-   DC.W  $724D
-   DC.W  $7251
-   DC.W  $7255
-   DC.W  $7259
+   DC.B  $49, $4D, $51, $55, $59, $72, $72, $72, $72, $72

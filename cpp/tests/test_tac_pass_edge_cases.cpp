@@ -12,6 +12,7 @@
 #include "passes/optimization/narrow_widened_arith.h"
 #include "passes/optimization/row_address_tables.h"
 #include "passes/optimization/sink_and_past_branch.h"
+#include "passes/optimization/split_tables.h"
 #include "passes/optimization/static_const_fold.h"
 #include "passes/optimization/ssa_construction.h"
 #include "passes/optimization/ssa_destruction.h"
@@ -54,6 +55,41 @@ std::vector<T> instrs_of(const ir::Function& fn) {
   }
   return out;
 }
+
+// Returns a program of a 200-element table T of `const unsigned` and a
+// function f whose instructions are `body`, and fills `symbols` with T,
+// the bytes i and c, and the ints the bodies below use.
+ir::Program split_table_program(const std::string& body, c6502::passes::SymbolTable& symbols) {
+  namespace c99 = c6502::c99_ast;
+  symbols = locals({"i", "c"}, {"%z", "%a", "%s", "%p", "%d", "sum"});
+  symbols.insert_or_assign(
+      "T", c6502::passes::Symbol{
+               .type = c99::Array{.element_type = c99::Const{.referenced_type = c99::UInt{}},
+                                  .size = 200},
+               .attrs = c6502::passes::StaticAttr{.initial_value = c6502::passes::Tentative{}}});
+  return c6502::asdl::load<ir::Program>(
+      "Program([\n"
+      "  StaticVariable(\"T\" false Pointer [ZeroInit(400)])\n"
+      "  Function(\"f\" true [] [\n" +
+      body + "  ])\n])\n");
+}
+
+// The header and the body of a loop that reads T[i], as `-O` leaves
+// them. The header (`kLoopRead`) extends the counter above its test, and
+// the body (`kLoopBody`) reads the table.
+constexpr const char* kLoopRead =
+    "    ZeroExtend(Var(\"i\") Var(\"%z\"))\n"
+    "    JumpIfCmp(GreaterOrEqual Var(\"i\") Constant(ConstUChar(200)) \"L_break\")\n";
+constexpr const char* kLoopBody =
+    "    GetAddress(Var(\"T\") Var(\"%a\"))\n"
+    "    Binary(LeftShift Var(\"%z\") Constant(ConstInt(1)) Var(\"%s\"))\n"
+    "    Binary(Add Var(\"%a\") Var(\"%s\") Var(\"%p\"))\n"
+    "    Load(Var(\"%p\") Var(\"%d\") false)\n"
+    "    Binary(Add Var(\"sum\") Var(\"%d\") Var(\"sum\"))\n"
+    "    Binary(Add Var(\"i\") Constant(ConstUChar(1)) Var(\"i\"))\n"
+    "    Jump(\"L_start\")\n"
+    "    Label(\"L_break\")\n"
+    "    Ret(Var(\"sum\"))\n";
 
 constexpr const char* kCountdownLoop =
     "Function(\"f\" true [] [\n"
@@ -424,4 +460,134 @@ TEST_CASE("apply_row_address_tables leaves an array of structs it can't size") {
   c6502::passes::TypeTable types;
   types.insert_or_assign("s", c6502::passes::StructLayout{.tag = "s"});
   CHECK(c6502::passes::apply_row_address_tables(prog, &symbols, &types) == prog);
+}
+
+TEST_CASE("apply_split_tables splits a read whose index is extended in the loop's header") {
+  c6502::passes::SymbolTable symbols;
+  const auto prog = split_table_program(std::string("    Copy(Constant(ConstUChar(0)) Var(\"i\"))\n"
+                                                    "    Label(\"L_start\")\n") +
+                                            kLoopRead + kLoopBody,
+                                        symbols);
+  const auto out = c6502::passes::apply_split_tables(prog, &symbols);
+  const auto& fn = std::get<ir::Function>(out.top_level.at(1));
+  const auto reads = instrs_of<ir::IndexedLoad>(fn);
+  REQUIRE(reads.size() == 1);
+  CHECK(reads[0].name == "T");
+  CHECK(reads[0].index == ir::Type_val{ir::Var{.name = "i"}});
+  CHECK(reads[0].plane == 200);
+  CHECK(instrs_of<ir::Load>(fn).empty());
+  CHECK(instrs_of<ir::ZeroExtend>(fn).empty());
+  CHECK(instrs_of<ir::GetAddress>(fn).empty());
+}
+
+TEST_CASE("apply_split_tables leaves a read whose index a path from the extend writes") {
+  c6502::passes::SymbolTable symbols;
+  const auto prog = split_table_program(
+      std::string("    Copy(Constant(ConstUChar(0)) Var(\"i\"))\n"
+                  "    Label(\"L_start\")\n") +
+          kLoopRead +
+          "    JumpIfCmp(Equal Var(\"c\") Constant(ConstUChar(0)) \"L_read\")\n"
+          "    Binary(Add Var(\"i\") Constant(ConstUChar(1)) Var(\"i\"))\n"
+          "    Label(\"L_read\")\n" +
+          kLoopBody,
+      symbols);
+  CHECK(c6502::passes::apply_split_tables(prog, &symbols) == prog);
+}
+
+namespace {
+
+// Returns a program of `globals` and then a function f that returns T[i]
+// as `c99_to_tac` writes it, for a table T of 4 `const unsigned` with
+// external linkage, and fills `symbols` with T and f's names.
+ir::Program global_table_program(const std::string& globals,
+                                 c6502::passes::SymbolTable& symbols) {
+  namespace c99 = c6502::c99_ast;
+  symbols = locals({"i", "%s"}, {"%d"});
+  symbols.insert_or_assign(
+      "T", c6502::passes::Symbol{
+               .type = c99::Array{.element_type = c99::Const{.referenced_type = c99::UInt{}},
+                                  .size = 4},
+               .attrs = c6502::passes::StaticAttr{.initial_value = c6502::passes::Tentative{},
+                                                  .is_global = true}});
+  return c6502::asdl::load<ir::Program>(
+      "Program([\n" + globals +
+      "  Function(\"f\" true [\"i\"] [\n"
+      "    Binary(LeftShift Var(\"i\") Constant(ConstUChar(1)) Var(\"%s\"))\n"
+      "    IndexedLoad(\"T\" Var(\"%s\") Var(\"%d\") false 0 0)\n"
+      "    Ret(Var(\"%d\"))\n"
+      "  ])\n"
+      "])\n");
+}
+
+// Checks the type of `T@split` in `symbols` and returns its attributes.
+const c6502::passes::StaticAttr& split_copy(const c6502::passes::SymbolTable& symbols) {
+  const c6502::passes::Symbol* copy = symbols.find("T@split");
+  REQUIRE(copy != nullptr);
+  const auto s = c6502::passes::split_tables::split_of("T@split", *copy);
+  REQUIRE(s.has_value());
+  CHECK(s->table == "T");
+  CHECK(s->width == 2);
+  CHECK(s->count == 4);
+  return std::get<c6502::passes::StaticAttr>(copy->attrs);
+}
+
+}  // namespace
+
+TEST_CASE("apply_split_tables reads an extern table through its copy in byte planes") {
+  c6502::passes::SymbolTable symbols;
+  const auto prog = global_table_program("", symbols);
+  const auto out = c6502::passes::apply_split_tables(prog, &symbols);
+  const auto reads = instrs_of<ir::IndexedLoad>(std::get<ir::Function>(out.top_level.at(0)));
+  REQUIRE(reads.size() == 1);
+  CHECK(reads[0].name == "T@split");
+  CHECK(reads[0].index == ir::Type_val{ir::Var{.name = "i"}});
+  CHECK(reads[0].plane == 4);
+  const auto& attrs = split_copy(symbols);
+  CHECK(attrs.is_global);
+  CHECK(std::holds_alternative<c6502::passes::NoInitializer>(attrs.initial_value));
+  CHECK(symbols.find("T") != nullptr);
+}
+
+TEST_CASE("apply_split_tables defines an external table's copy in place of the table") {
+  c6502::passes::SymbolTable symbols;
+  const auto prog = global_table_program(
+      "  StaticVariable(\"T\" true Pointer [UIntInit(4660) UIntInit(22136) UIntInit(39612) "
+      "UIntInit(57072)])\n",
+      symbols);
+  const auto out = c6502::passes::apply_split_tables(prog, &symbols);
+  const auto& sv = std::get<ir::StaticVariable>(out.top_level.at(0));
+  CHECK(sv.name == "T@split");
+  CHECK(sv.is_global);
+  // The init holds the low bytes of 0x1234, 0x5678, 0x9ABC, and 0xDEF0,
+  // then their high bytes.
+  REQUIRE(sv.init.size() == 1);
+  CHECK(std::get<ir::StringInit>(sv.init[0]).bytes == 8);
+  CHECK(instrs_of<ir::IndexedLoad>(std::get<ir::Function>(out.top_level.at(1)))[0].name ==
+        "T@split");
+  CHECK(split_copy(symbols).is_global);
+}
+
+TEST_CASE("apply_split_tables leaves an external table that the unit names another way") {
+  c6502::passes::SymbolTable symbols;
+  auto prog = global_table_program("", symbols);
+  auto& fn = std::get<ir::Function>(prog.top_level.at(0));
+  fn.instructions.insert(fn.instructions.begin(),
+                         ir::GetAddress{.operand = ir::Var{.name = "T"}, .dst = ir::Var{.name = "%d"}});
+  CHECK(c6502::passes::apply_split_tables(prog, &symbols) == prog);
+  CHECK(symbols.find("T@split") == nullptr);
+}
+
+TEST_CASE("apply_split_tables leaves a read that a path reaches without the extend") {
+  c6502::passes::SymbolTable symbols;
+  const auto prog = split_table_program(
+      "    JumpIfCmp(Equal Var(\"c\") Constant(ConstUChar(0)) \"L_read\")\n"
+      "    ZeroExtend(Var(\"i\") Var(\"%z\"))\n"
+      "    Label(\"L_read\")\n"
+      "    GetAddress(Var(\"T\") Var(\"%a\"))\n"
+      "    Binary(LeftShift Var(\"%z\") Constant(ConstInt(1)) Var(\"%s\"))\n"
+      "    Binary(Add Var(\"%a\") Var(\"%s\") Var(\"%p\"))\n"
+      "    Load(Var(\"%p\") Var(\"%d\") false)\n"
+      "    Ret(Var(\"%d\"))\n",
+      symbols);
+  CHECK(c6502::passes::apply_split_tables(prog, &symbols) == prog);
 }

@@ -84,9 +84,13 @@ multi-byte add-1 lowering emits this shape.
   as when SSA destruction routes the sum through a temporary.
 
 The `INC` chain leaves C unchanged where the `ADC` chain would set
-it. Nothing reads that carry, since c6502 never reads a flag across
-separate operations and every add and subtract starts with its own
-`CLC` or `SEC`.
+it, so C must be dead after the chain. Every add and subtract starts
+with its own `CLC` or `SEC`, so it nearly always is. The exception is
+a wider add whose next byte [carry INC](carry_inc.md) has already
+rewritten as a `BCC` around an `INC`, which reads the carry of this
+chain's last byte. In `(v0 && v5) + -(unsigned long)65535`, the low
+byte adds 1 and the byte above it only takes in the carry, so the low
+byte keeps its `CLC; ADC #1`.
 
 ## Related
 

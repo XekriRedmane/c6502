@@ -16,7 +16,8 @@
 //     `build_local_slot_symbols`, and `bind_extern_params`.
 //  8. `reassemble`, which assembles a unit again from its `.c6502.asm`
 //     when a name it reached in zero page lands above $FF.
-//  9. `ld::relax` on every section, and `merge_identical`.
+//  9. `ld::relax` on every section, `merge_identical`, and
+//     `make_split_tables`.
 // 10. The assembly of the linker's own code (`init_lines`, `__spill`,
 //     and `data_lines` for a promoted object put back in the data
 //     segment).
@@ -234,6 +235,7 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
   }
 
   merge_identical(objects, metas);
+  make_split_tables(objects, metas);
 
   std::vector<std::string> own_lines = init_lines(merged.zp_objects, startup);
   Int spill_size = 0;

@@ -31,6 +31,9 @@ struct Cfg {
   bool operator==(const Cfg&) const = default;
 };
 
+// Returns the label a jump goes to, or null for any other instruction.
+const std::string* jump_target(const tac_ast::Type_instruction& instr);
+
 // Returns whether `instr` ends a block: a `Ret`, a `Jump`, or a
 // conditional jump.
 bool is_terminator(const tac_ast::Type_instruction& instr);

@@ -9,6 +9,7 @@
 #include "errors.h"
 #include "passes/abi_selection.h"
 #include "passes/ir_check.h"
+#include "passes/optimization/split_tables.h"
 #include "passes/optimized_front.h"
 #include "passes/replace_pseudoregisters.h"
 #include "passes/slot_sharing.h"
@@ -159,6 +160,12 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
     args.meta = build_metadata(tac, front.abi, front.local_pools, &front.slot_names_by_fn,
                                &changes, &carry);
     args.meta->shares = front.shares;
+    for (const auto& [name, sym] : tables.symbols) {
+      if (const auto s = split_tables::split_of(name, sym)) {
+        args.meta->splits.push_back(
+            SplitMeta{.name = name, .table = s->table, .width = s->width, .count = s->count});
+      }
+    }
     args.meta->hargs_size = zp.layout.hargs_size;
     args.zp = zp;
     args.footprints = tables.footprints;

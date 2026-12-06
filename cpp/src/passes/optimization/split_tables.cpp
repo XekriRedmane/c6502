@@ -9,6 +9,7 @@
 
 #include "bit_precise.h"
 #include "errors.h"
+#include "passes/optimization/cfg.h"
 #include "passes/optimization/var_visit.h"
 
 namespace c6502::passes::split_tables {
@@ -89,6 +90,25 @@ std::optional<int> width(const c99_ast::Type_data_type& t) {
   }
 }
 
+std::string split_name(const std::string& table) { return table + "@split"; }
+
+std::optional<SplitOf> split_of(const std::string& name, const Symbol& sym) {
+  constexpr std::string_view kSuffix = "@split";
+  if (name.size() <= kSuffix.size() || !name.ends_with(kSuffix) ||
+      !std::holds_alternative<StaticAttr>(sym.attrs)) {
+    return std::nullopt;
+  }
+  const auto* planes = std::get_if<c99_ast::Array>(&sym.type);
+  const auto* plane = planes == nullptr ? nullptr : std::get_if<c99_ast::Array>(&*planes->element_type);
+  const auto* byte = plane == nullptr ? nullptr : std::get_if<c99_ast::Const>(&*plane->element_type);
+  if (byte == nullptr || !std::holds_alternative<c99_ast::UChar>(*byte->referenced_type)) {
+    return std::nullopt;
+  }
+  return SplitOf{.table = name.substr(0, name.size() - kSuffix.size()),
+                 .width = static_cast<int>(planes->size),
+                 .count = plane->size};
+}
+
 }  // namespace c6502::passes::split_tables
 
 namespace c6502::passes {
@@ -99,10 +119,16 @@ namespace ir = ::c6502::tac_ast;
 namespace c99 = ::c6502::c99_ast;
 using Instrs = std::vector<ir::Type_instruction>;
 
+// A table the pass may split. A table with external linkage (`global`)
+// keeps its layout for the other units, and its reads go to its copy in
+// byte planes. `defined` is set when the unit defines the table, and
+// `cells` then holds its bytes.
 struct Table {
   int width = 0;
   int count = 0;
   std::vector<ValueTree> cells;
+  bool global = false;
+  bool defined = true;
 };
 
 using Tables = OrderedMap<std::string, Table>;
@@ -182,43 +208,69 @@ std::optional<std::vector<ValueTree>> init_cells(const std::vector<ir::Type_stat
   return out;
 }
 
+// Returns the element width and count of `sym` when it's a table the
+// pass may split: a static outside zero page, at no fixed address, that
+// is an array of 2 to 256 `const`, non-volatile scalars of at least 2
+// bytes.
+std::optional<std::pair<int, int>> table_shape(const Symbol& sym) {
+  const auto* attrs = std::get_if<StaticAttr>(&sym.attrs);
+  if (attrs == nullptr || attrs->zeropage || attrs->address) {
+    return std::nullopt;
+  }
+  const auto* arr = std::get_if<c99::Array>(&sym.type);
+  if (arr == nullptr || arr->size < 2 || arr->size > 256) {
+    return std::nullopt;
+  }
+  const auto* c = std::get_if<c99::Const>(&*arr->element_type);
+  if (c == nullptr) {
+    return std::nullopt;
+  }
+  const c99::Type_data_type& elem = *c->referenced_type;
+  if (std::holds_alternative<c99::Volatile>(elem)) {
+    return std::nullopt;
+  }
+  const auto w = split_tables::width(elem);
+  if (!w || *w < 2) {
+    return std::nullopt;
+  }
+  return std::pair{*w, static_cast<int>(arr->size)};
+}
+
+// Returns the tables the pass may split. A table with internal linkage
+// must be defined in the unit, and one with external linkage may be only
+// declared. A table the unit defines must have an initializer that
+// `init_cells` reads, so that the unit can define its byte planes.
 Tables candidates(const ir::Program& prog, const SymbolTable& symbols) {
   Tables out;
+  OrderedMap<std::string, const ir::StaticVariable*> defined;
   for (const auto& tl : prog.top_level) {
-    const auto* sv = std::get_if<ir::StaticVariable>(&tl);
-    if (sv == nullptr || sv->is_global) {
+    if (const auto* sv = std::get_if<ir::StaticVariable>(&tl)) {
+      defined.insert_or_assign(sv->name, sv);
+    }
+  }
+  for (const auto& [name, sym] : symbols) {
+    const auto* attrs = std::get_if<StaticAttr>(&sym.attrs);
+    const auto shape = table_shape(sym);
+    if (attrs == nullptr || !shape || name.find('@') != std::string::npos) {
       continue;
     }
-    const Symbol* sym = symbols.find(sv->name);
-    if (sym == nullptr) {
+    const auto [w, count] = *shape;
+    const ir::StaticVariable* const* sv = defined.find(name);
+    if (sv == nullptr) {
+      if (attrs->is_global) {
+        out.insert_or_assign(name,
+                             Table{.width = w, .count = count, .global = true, .defined = false});
+      }
       continue;
     }
-    const auto* attrs = std::get_if<StaticAttr>(&sym->attrs);
-    if (attrs == nullptr || attrs->zeropage || attrs->address) {
+    auto cells = init_cells((*sv)->init);
+    if (!cells || static_cast<asdl::Int>(cells->size()) != w * count) {
       continue;
     }
-    const auto* arr = std::get_if<c99::Array>(&sym->type);
-    if (arr == nullptr || arr->size < 2 || arr->size > 256) {
-      continue;
-    }
-    const auto* c = std::get_if<c99::Const>(&*arr->element_type);
-    if (c == nullptr) {
-      continue;
-    }
-    const c99::Type_data_type& elem = *c->referenced_type;
-    if (std::holds_alternative<c99::Volatile>(elem)) {
-      continue;
-    }
-    const auto w = split_tables::width(elem);
-    if (!w || *w < 2) {
-      continue;
-    }
-    auto cells = init_cells(sv->init);
-    if (!cells || static_cast<asdl::Int>(cells->size()) != *w * arr->size) {
-      continue;
-    }
-    out.insert_or_assign(
-        sv->name, Table{.width = *w, .count = static_cast<int>(arr->size), .cells = std::move(*cells)});
+    out.insert_or_assign(name, Table{.width = w,
+                                     .count = count,
+                                     .cells = std::move(*cells),
+                                     .global = (*sv)->is_global});
   }
   return out;
 }
@@ -309,44 +361,6 @@ std::optional<ir::Type_val> scaled_by(const ir::Type_instruction& ins, int width
   return std::nullopt;
 }
 
-bool unchanged(const Instrs& instrs, std::size_t start, std::size_t end, const std::string& var,
-               const SymbolTable& symbols) {
-  const Symbol* sym = symbols.find(var);
-  bool automatic = sym != nullptr && !std::holds_alternative<StaticAttr>(sym->attrs);
-  if (automatic) {
-    for (const auto& ins : instrs) {
-      const auto* g = std::get_if<ir::GetAddress>(&ins);
-      if (g == nullptr) {
-        continue;
-      }
-      const auto* o = std::get_if<ir::Var>(&g->operand);
-      if (o != nullptr && o->name == var) {
-        automatic = false;
-        break;
-      }
-    }
-  }
-  for (std::size_t k = start + 1; k < end && k < instrs.size(); ++k) {
-    const auto& ins = instrs[k];
-    for (const auto d : defs_in(ins)) {
-      if (d == var) {
-        return false;
-      }
-    }
-    if (automatic) {
-      continue;
-    }
-    if (std::holds_alternative<ir::FunctionCall>(ins) ||
-        std::holds_alternative<ir::IndirectCall>(ins) || std::holds_alternative<ir::Store>(ins) ||
-        std::holds_alternative<ir::IndexedStore>(ins) ||
-        std::holds_alternative<ir::IndexedSymbolStore>(ins) ||
-        std::holds_alternative<ir::IndirectIndexedStore>(ins)) {
-      return false;
-    }
-  }
-  return true;
-}
-
 std::optional<int> dst_width(const ir::Type_val& v, const SymbolTable& symbols) {
   const auto* var = std::get_if<ir::Var>(&v);
   if (var == nullptr) {
@@ -368,12 +382,43 @@ struct FunctionFacts {
   std::map<std::string, std::vector<std::size_t>, std::less<>> defs;
   std::vector<int> blocks;
   OrderedMap<std::string, std::size_t> uses;
+  std::vector<std::vector<std::size_t>> succs;
+  std::vector<std::vector<std::size_t>> preds;
+  NameSet address_taken;
 
   explicit FunctionFacts(const Instrs& in)
-      : instrs(in), blocks(block_starts(in)), uses(count_uses(in)) {
+      : instrs(in), blocks(block_starts(in)), uses(count_uses(in)), succs(in.size()),
+        preds(in.size()) {
+    std::map<std::string, std::size_t, std::less<>> labels;
     for (std::size_t k = 0; k < in.size(); ++k) {
       for (const auto d : defs_in(in[k])) {
         defs[std::string(d)].push_back(k);
+      }
+      if (const auto* l = std::get_if<ir::Label>(&in[k])) {
+        labels.emplace(l->name, k);
+      }
+      if (const auto* g = std::get_if<ir::GetAddress>(&in[k])) {
+        if (const auto* o = std::get_if<ir::Var>(&g->operand)) {
+          address_taken.insert(o->name);
+        }
+      }
+    }
+    for (std::size_t k = 0; k < in.size(); ++k) {
+      const std::string* target = tac_cfg::jump_target(in[k]);
+      const bool falls_through =
+          !std::holds_alternative<ir::Ret>(in[k]) && !std::holds_alternative<ir::Jump>(in[k]);
+      if (falls_through && k + 1 < in.size()) {
+        succs[k].push_back(k + 1);
+      }
+      if (target != nullptr) {
+        const auto it = labels.find(*target);
+        if (it == labels.end()) {
+          throw InternalError("split_tables: a jump to the missing label " + *target);
+        }
+        succs[k].push_back(it->second);
+      }
+      for (const std::size_t s : succs[k]) {
+        preds[s].push_back(k);
       }
     }
   }
@@ -394,7 +439,101 @@ struct FunctionFacts {
     }
     return it->second.front();
   }
+
+  // Returns a flag for each instruction that lies on some path from
+  // `from` to `to` that doesn't pass `from` again, which includes `to`
+  // only when `to` is in a loop that leaves `from` out. Returns none when
+  // a path from the function's start reaches `to` without passing
+  // `from`, so that the value `from` defines may not be the one `to`
+  // reads.
+  std::optional<std::vector<bool>> between(std::size_t from, std::size_t to) const {
+    const std::size_t n = instrs.size();
+    if (to == 0 && from != 0) {
+      return std::nullopt;
+    }
+    const auto walk = [&](std::size_t start, const std::vector<std::vector<std::size_t>>& edges,
+                          std::vector<bool>& seen) {
+      std::vector<std::size_t> work;
+      for (const std::size_t e : edges[start]) {
+        if (e != from && !seen[e]) {
+          seen[e] = true;
+          work.push_back(e);
+        }
+      }
+      while (!work.empty()) {
+        const std::size_t k = work.back();
+        work.pop_back();
+        for (const std::size_t e : edges[k]) {
+          if (e != from && !seen[e]) {
+            seen[e] = true;
+            work.push_back(e);
+          }
+        }
+      }
+    };
+    std::vector<bool> forward(n);
+    std::vector<bool> backward(n);
+    walk(from, succs, forward);
+    walk(to, preds, backward);
+    if (from != 0 && backward[0]) {
+      return std::nullopt;
+    }
+    std::vector<bool> out(n);
+    for (std::size_t k = 0; k < n; ++k) {
+      out[k] = forward[k] && backward[k];
+    }
+    return out;
+  }
+
+  // Returns whether `v` is an automatic variable whose address isn't
+  // taken, which nothing but its own definitions can change.
+  bool is_private(const ir::Type_val& v, const SymbolTable& symbols) const {
+    const auto* var = std::get_if<ir::Var>(&v);
+    if (var == nullptr) {
+      return false;
+    }
+    const Symbol* sym = symbols.find(var->name);
+    return sym != nullptr && std::holds_alternative<LocalAttr>(sym->attrs) &&
+           !address_taken.contains(var->name);
+  }
 };
+
+// Returns whether `var` holds the same value at `end` as at `start`, on
+// every path between them, and whether `start` comes before `end` on
+// every path from the function's start.
+bool unchanged(const FunctionFacts& f, std::size_t start, std::size_t end, const std::string& var,
+               const SymbolTable& symbols) {
+  const auto region = f.between(start, end);
+  if (!region) {
+    return false;
+  }
+  const Symbol* sym = symbols.find(var);
+  const bool automatic = sym != nullptr && !std::holds_alternative<StaticAttr>(sym->attrs) &&
+                         !f.address_taken.contains(var);
+  const Instrs& instrs = f.instrs;
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    if (!(*region)[k]) {
+      continue;
+    }
+    const auto& ins = instrs[k];
+    for (const auto d : defs_in(ins)) {
+      if (d == var) {
+        return false;
+      }
+    }
+    if (automatic) {
+      continue;
+    }
+    if (std::holds_alternative<ir::FunctionCall>(ins) ||
+        std::holds_alternative<ir::IndirectCall>(ins) || std::holds_alternative<ir::Store>(ins) ||
+        std::holds_alternative<ir::IndexedStore>(ins) ||
+        std::holds_alternative<ir::IndexedSymbolStore>(ins) ||
+        std::holds_alternative<ir::IndirectIndexedStore>(ins)) {
+      return false;
+    }
+  }
+  return true;
+}
 
 const std::string& var_name(const ir::Type_val& v) { return std::get<ir::Var>(v).name; }
 
@@ -422,14 +561,14 @@ std::optional<Read> indexed_read(const ir::Function& fn, const FunctionFacts& f,
                 .chain = {}};
   }
   const auto s = f.single_def(ins.index);
-  if (!s || *s > k || f.blocks[*s] != f.blocks[k]) {
+  if (!s || !f.is_private(ins.index, symbols)) {
     return std::nullopt;
   }
   const auto i = scaled_by(f.instrs[*s], width);
   if (!i || !is_byte(*i, symbols, false)) {
     return std::nullopt;
   }
-  if (!unchanged(f.instrs, *s, k, var_name(*i), symbols)) {
+  if (!unchanged(f, *s, k, var_name(*i), symbols)) {
     return std::nullopt;
   }
   return Read{.function = fn.name,
@@ -451,7 +590,7 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
     return std::nullopt;
   }
   const auto p = f.single_def(ins.src_ptr);
-  if (!p || *p > k || f.blocks[*p] != f.blocks[k]) {
+  if (!p || *p > k || f.blocks[*p] != f.blocks[k] || !f.is_private(ins.src_ptr, symbols)) {
     return std::nullopt;
   }
   const auto* add = std::get_if<ir::Binary>(&f.instrs[*p]);
@@ -462,7 +601,7 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
       {&add->src1, &add->src2}, {&add->src2, &add->src1}};
   for (const auto& [a_val, s_val] : orders) {
     const auto a = f.single_def(*a_val);
-    if (!a || f.blocks[*a] != f.blocks[k]) {
+    if (!a || !f.is_private(*a_val, symbols) || !f.between(*a, k)) {
       continue;
     }
     const auto* get = std::get_if<ir::GetAddress>(&f.instrs[*a]);
@@ -478,13 +617,17 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
     if (dst_width(ins.dst, symbols) != width) {
       return std::nullopt;
     }
+    // The extend may be in another block, such as the header of a loop
+    // whose body reads the table, since `unchanged` checks that every
+    // path to the load passes it and that no path from it to the load
+    // writes the byte it extends.
     const auto s = f.single_def(*s_val);
-    if (!s || f.blocks[*s] != f.blocks[k]) {
+    if (!s || *s > *p || f.blocks[*s] != f.blocks[k] || !f.is_private(*s_val, symbols)) {
       return std::nullopt;
     }
     const auto z_val = scaled_by(f.instrs[*s], width);
     const auto z = z_val ? f.single_def(*z_val) : std::nullopt;
-    if (!z || f.blocks[*z] != f.blocks[k]) {
+    if (!z || !f.is_private(*z_val, symbols)) {
       return std::nullopt;
     }
     const auto* ext = std::get_if<ir::ZeroExtend>(&f.instrs[*z]);
@@ -494,7 +637,8 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
     if (!is_byte(ext->src, symbols, true)) {
       return std::nullopt;
     }
-    if (!unchanged(f.instrs, *z, k, var_name(ext->src), symbols)) {
+    if ((f.blocks[*z] == f.blocks[k] && *z > *s) ||
+        !unchanged(f, *z, k, var_name(ext->src), symbols)) {
       return std::nullopt;
     }
     return Read{.function = fn.name,
@@ -586,19 +730,20 @@ ir::Function rewrite_function(ir::Function fn, const std::vector<const Read*>& r
   Instrs instrs = std::move(fn.instructions);
   std::set<std::string, std::less<>> chain_names;
   for (const Read* r : reads) {
-    const int count = tables.at(r->table).count;
+    const Table& table = tables.at(r->table);
     ir::Type_val index = r->index;
     asdl::Int offset = r->element;
     if (std::holds_alternative<ir::Constant>(index)) {
       index = ir::Constant{.const_ = ir::ConstUChar{.value = offset}};
       offset = 0;
     }
-    instrs[r->at] = ir::IndexedLoad{.name = r->table,
+    instrs[r->at] = ir::IndexedLoad{.name = table.global ? split_tables::split_name(r->table)
+                                                         : r->table,
                                     .index = std::move(index),
                                     .dst = r->dst,
                                     .is_volatile = false,
                                     .offset = offset,
-                                    .plane = count};
+                                    .plane = table.count};
     chain_names.insert(r->chain.begin(), r->chain.end());
   }
   while (true) {
@@ -629,6 +774,14 @@ ir::Function rewrite_function(ir::Function fn, const std::vector<const Read*>& r
   }
   fn.instructions = std::move(instrs);
   return fn;
+}
+
+// Returns the type of a table's copy in byte planes,
+// `const unsigned char[width][count]`, one row per plane.
+c99::Type_data_type split_type(const Table& table) {
+  c99::Type_data_type plane = c99::Array{
+      .element_type = c99::Const{.referenced_type = c99::UChar{}}, .size = table.count};
+  return c99::Array{.element_type = std::move(plane), .size = table.width};
 }
 
 }  // namespace
@@ -696,7 +849,6 @@ ir::Program apply_split_tables(ir::Program prog, SymbolTable* symbols) {
         }
       }
       sv->init = split_tables::plane_init(planes);
-      sv->is_global = false;
       ValueTree values;
       values.kind = ValueTree::Kind::kTuple;
       for (auto& plane : planes) {
@@ -707,12 +859,30 @@ ir::Program apply_split_tables(ir::Program prog, SymbolTable* symbols) {
       const Symbol& old = symbols->at(sv->name);
       StaticAttr attrs;
       attrs.initial_value = Initial{.value = values};
-      attrs.is_global = false;
+      attrs.is_global = table.global;
       attrs.section = std::get<StaticAttr>(old.attrs).section;
+      if (table.global) {
+        // Every reference to the table in the unit is a read that now
+        // goes to the copy, so the unit defines only the copy. The linker
+        // makes the table from the copy when another unit names the table.
+        sv->name = split_tables::split_name(sv->name);
+        symbols->insert_or_assign(sv->name, Symbol{.type = split_type(table), .attrs = attrs});
+        continue;
+      }
+      sv->is_global = false;
       Symbol sym{.type = c99::Array{.element_type = c99::Const{.referenced_type = c99::UChar{}},
                                     .size = static_cast<asdl::Int>(values.items.size())},
                  .attrs = std::move(attrs)};
       symbols->insert_or_assign(sv->name, std::move(sym));
+    }
+  }
+  for (const auto& name : chosen) {
+    const Table& table = tables.at(name);
+    if (!table.defined) {
+      symbols->insert_or_assign(
+          split_tables::split_name(name),
+          Symbol{.type = split_type(table),
+                 .attrs = StaticAttr{.initial_value = NoInitializer{}, .is_global = true}});
     }
   }
   return prog;

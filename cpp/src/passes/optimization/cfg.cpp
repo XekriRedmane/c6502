@@ -13,8 +13,6 @@ namespace tac = ::c6502::tac_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
-namespace {
-
 const std::string* jump_target(const tac::Type_instruction& instr) {
   switch (tac::kind(instr)) {
     case tac::Kind_instruction::Jump:
@@ -31,8 +29,6 @@ const std::string* jump_target(const tac::Type_instruction& instr) {
       return nullptr;
   }
 }
-
-}  // namespace
 
 bool is_terminator(const tac::Type_instruction& instr) {
   return isa<tac::Ret>(instr) || jump_target(instr) != nullptr;

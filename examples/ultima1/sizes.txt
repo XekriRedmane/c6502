@@ -32,8 +32,39 @@ makeindata_logo.c makeindata  MI_PAYLOAD_IMAGE
 makeindata_art.c  makeindata  MI_ART_IMAGE      MI_TITLE_STREAM
 
 program stuph 0x0800
+# orig_sizes.awk counts the bytes of a label written on a SUBROUTINE
+# line (VDELAY, PLOT, DEATH, RESPAWN, and others) with the label before
+# it. So VEC_FRAME_SYNC's row holds VDELAY's 31 bytes and goes with
+# stuph_machine.c, SPEED_RESTORE's holds PLOT's 18, and SFX_TOGGLE's
+# holds DEATH's and RESPAWN's 139 and goes with engine_modes.c.
+stuph_banks.c    stuph  FONT_BANK      PLAYER_TILE
+-                stuph  VEC_LIB_INIT   VEC_ACCEL_NUDGE # callers call the routines by name
+stuph_machine.c  stuph  VEC_FRAME_SYNC PAGE_COPY
+stuph_draw.c     stuph  COLOR_SET      COLOR_ODD
+stuph_machine.c  stuph  GS_SPEED       INT_NUM
+stuph_input.c    stuph  KEY_XSAV       DITHER_IX
+stuph_machine.c  stuph  INT_HANDLER    SPEED_RESTORE
+stuph_draw.c     stuph  PLOT_PAIR      TILE_ROLL
+stuph_machine.c  stuph  SFX_TBL        FRAME_SYNC
+stuph_input.c    stuph  DRAW_MAP       RND_STATE
+-                stuph  RND_SPARE      STUPH_FILL      # bytes no code reads, and the zero fill to $1FFF
 
 program miu1 0x7000
+engine_boot.c    miu1   MIU1_ENTRY
+engine_modes.c   miu1   DEATH_IMG
+engine_strings.c miu1   STR_RACES      STR_PLACES
+engine_modes.c   miu1   DISK_PROMPT    PAGE1_LOCK
+engine_state.c   miu1   LOC_NAME
+engine_popups.c  miu1   WIN_SAVE_BUF
+engine_text.c    miu1   CAP_FLAG
+engine_state.c   miu1   PATH_PLAYER    DMG_AMT
+engine_popups.c  miu1   SAVE_PAGE_TGL  HILITE_IDX
+engine_text.c    miu1   TICK_FOOD      TICK_MOVE
+engine_state.c   miu1   DIR_STR_PTR    OBJ_UNDER
+engine_text.c    miu1   MSG_GETC       MOVE_CNT_INC
+engine_popups.c  miu1   STATS_DRAW     SOUND_TOGGLE
+engine_modes.c   miu1   SFX_TOGGLE     GAME_LOAD
+engine_boot.c    miu1   OVERLAY_ENTRY
 
 program out 0x8956
 

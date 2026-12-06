@@ -11483,10 +11483,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 1945b4d38c7762cfd6308d12914c1c454304a7366f6f6c0df795c908bf821570 1556
-file prog_t sha256 defdbc788c6bf75e782dc128720e494faed95246286418be4b90ddbcf0e7e1c5 3328
+file prog sha256 b30b49a6316a9e0331bef034b68abdfe1fcb30949cb445ee8279850e019a9d98 1376
+file prog_t sha256 4df31cffd4462216e0931370eb3543cb5d8de9dccb6bfab037cf154de43d9ad9 3148
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 66d8b5f40467959194ebee8c23bf5bdad87cca4469e193ba3bc0963d3affc48d 1836
+file unit.o sha256 e1955ffc46a02a7b8b186a1805056bac5d8c78254a2c423e7a582dd0927eaee0 952
 end
 job tests/chapter_5/valid/extra_credit/compound_bitwise_or.c
 run ["c6502", "tests/chapter_5/valid/extra_credit/compound_bitwise_or.c", "-c", "-O", "-o", "unit.o"]
@@ -15161,10 +15161,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 414e72bc98ff855dbd47f5390cb2efad2819de2308eaba6243197b65230b567b 5716
-file prog_t sha256 a302b7df57f1ef0ca8d783928b64b9c51840de7fe5aa0df6267bbb761c0cd99d 7296
+file prog sha256 5b01031384cadb2d2da03bba7eb2bacc1f78bfcd872f39184d3de63aea7c7bd0 5640
+file prog_t sha256 7bf25479c96a6831d16b3f2359cb37c7775a45a36ea9ac2144c9b6a3937e1c12 7220
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a7e7917763800c08a546e622872c2c2118f687466a5c1ac1154a24bdb33f26ef 20616
+file unit.o sha256 f5c0bd10cde700d7a178479615227fbe5c12b9f524610f47c486388c76e09295 20272
 end
 job golden/fuzz/stmts70.c
 run ["c6502", "golden/fuzz/stmts70.c", "-c", "-O", "-o", "unit.o"]
@@ -16464,7 +16464,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ed045a8320d29fb1ad6ea0b52cbb09fe009b23a9ccb9d9b51d687cda104a04fd 13804
+file unit.o sha256 0c7923e23195de57b70b3f34f6118f7d831f02664dae51c8f145a94b104a9a86 13180
 end
 job golden/fuzz/calls70.c
 run ["c6502", "golden/fuzz/calls70.c", "-c", "-O", "-o", "unit.o"]
@@ -17501,10 +17501,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 08ad29e03432027024214a8992adceb5090a1958f77d04283addf852e12e8e1e 3876
-file prog_t sha256 b3bd2c083f7262d50913be126d00fff33224acc01ba0ce5ae8d8188041e91dd3 5596
+file prog sha256 0b508e798339174b93d86d560add480f9613ccaa15d0b83ae25ac464596f5bd6 3872
+file prog_t sha256 4ae615cd00c2d73da47e4a64f2abbe33b83ab01b66d474246256ff5242fbfeb1 5588
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3212833eb3d6137743e29e5541547b6d151738dcb647f785899eb63535e61f0b 11232
+file unit.o sha256 75cf2b259679fc97cad4ba751480512a01b406707cf2a4058c0e25273c19b628 11088
 end
 job golden/fuzz/exprs50.c
 run ["c6502", "golden/fuzz/exprs50.c", "-c", "-O", "-o", "unit.o"]
@@ -18073,10 +18073,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 5ac69403bd8173578f7115bfbb22d70f1faa480fa7fbceb18a96a8da9530a920 4224
-file prog_t sha256 e63e527c1cafca50f1133963622309ae6f9facf13811e0bc58e2379af24b605f 5284
+file prog sha256 a9787fb0da42922036664ee30447952c496a3521d5d9967d6864f5b4d757f068 4080
+file prog_t sha256 905937c866be1d87c18b87d402aa91d4f7cd392c469601d02fc76dcdf27f506b 5136
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ffd3eea2fd8707c47f1e787cc20dd5d5d50914b09997749c494826b2fa015d09 10348
+file unit.o sha256 f803933ff67fd6689008bf52ce682e78833a04b35249e16f24afcaf702b1b969 9508
 end
 job golden/fuzz/exprs94.c
 run ["c6502", "golden/fuzz/exprs94.c", "-c", "-O", "-o", "unit.o"]

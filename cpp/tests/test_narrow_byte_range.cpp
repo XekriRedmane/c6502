@@ -8,6 +8,7 @@
 
 #include "compile_case.h"
 #include "doctest.h"
+#include "stage_case.h"
 
 namespace {
 
@@ -93,6 +94,30 @@ TEST_CASE("narrow_byte_range: a product of two bytes is inline") {
                              "f");
   CHECK(suite::contains(b, "ROR   HARGS"));
   CHECK_FALSE(suite::contains(b, "mul16"));
+}
+
+TEST_CASE("narrow_byte_range: a product of an extended constant stays as it is") {
+  // Rewritten around a new extend, the multiply came back each round of
+  // the fixed point with the constant one extend further away, and the
+  // fixed point ran into its cap without folding `40 * 31`.
+  const std::string uint_symbol =
+      "{\"object\": \"passes.type_checking.Symbol\", \"fields\": {\"type\": {\"asdl\": "
+      "\"c99_ast\", \"dump\": \"UInt\\n\"}, \"attrs\": {\"object\": "
+      "\"passes.type_checking.LocalAttr\", \"fields\": {\"register\": false, \"was_bool\": "
+      "false}}}}";
+  const std::string function =
+      "Function(\"f\" true [] [\n"
+      "  ZeroExtend(Constant(ConstUChar(40)) Var(\"%1.1\"))\n"
+      "  Binary(Multiply Var(\"%1.1\") Constant(ConstUInt(31)) Var(\"%2.1\"))\n"
+      "  Ret(Var(\"%2.1\"))\n"
+      "])\n";
+  c6502::testing::check_stage_case(
+      "tac_narrow_byte_range",
+      "{\"args\": [], \"kwargs\": {\"symbols\": {\"object\": \"passes.type_checking.SymbolTable\", "
+      "\"fields\": {\"_table\": {\"dict\": [[\"%1.1\", " +
+          uint_symbol + "], [\"%2.1\", " + uint_symbol +
+          "]]}}}, \"ssa_dsts\": {\"set\": [\"%1.1\", \"%2.1\"]}}}",
+      function, function, "");
 }
 
 TEST_CASE("narrow_byte_range: a product of a word and a byte calls mul16") {

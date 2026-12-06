@@ -15,14 +15,14 @@ __zpabi_check__v5_3	EQU	$89
 __local_check__fail_1	EQU	$8B
 __local_check__fail_0	EQU	$8C
 __local_check__0	EQU	$8D
-__local_check__v0_1	EQU	$8E
-__local_check__v0_0	EQU	$8F
-__local_check__1	EQU	$90
-__local_check__2	EQU	$91
-__local_check__3	EQU	$92
+__local_check__1	EQU	$8E
+__local_check__2	EQU	$8F
+__local_check__3	EQU	$90
+__local_check__4	EQU	$91
+__local_check__5	EQU	$92
 
 ; @zp-link-meta-begin
-; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v3,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2,__zpabi_check__v5_3 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__v0_1,__local_check__v0_0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,
+; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v3,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2,__zpabi_check__v5_3 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
@@ -33,79 +33,50 @@ __local_check__3	EQU	$92
 check:
    SUBROUTINE
 
-   STA   __local_check__v0_0
-   STX   __local_check__v0_1
-   LDA   #$01
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@0:
-   BCC   .mul_skip@1
-   CLC
-.mul_skip@1:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@0
-   STA   __local_check__0
-   LDA   HARGS
-   EOR   #$FF
-   STA   __local_check__fail_0
-   LDA   __local_check__0
-   EOR   #$FF
-   CMP   #$FF
-   BNE   .jcmp_skip@2
-   LDA   __local_check__fail_0
-   CMP   #$FF
-   BNE   .lb_skip@0
+   STX   __local_check__fail_1
+   ORA   __local_check__fail_1
+   BEQ   .lb_skip@1
    JMP   .check@asm_ssa_split@0
-.lb_skip@0:
-.jcmp_skip@2:
-   LDA   #$02
-   STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
-.if_end@1:
-   LDA   __local_check__v0_0
-   ORA   __local_check__v0_1
-   BNE   .if_end@6
+.lb_skip@1:
    LDA   __zpabi_check__v4
    BEQ   .check@ssa_block@6
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1
-   BNE   .if_end@6
+   BEQ   .lb_skip@0
+   JMP   .check@asm_ssa_split@0
+.lb_skip@0:
 .check@ssa_block@6:
-   LDA   __local_check__fail_0
-   ORA   #$04
+   LDA   #$04
    STA   __local_check__fail_0
    LDA   #$00
    STA   __local_check__fail_1
 .if_end@6:
    LDA   __zpabi_check__v2_0
    AND   __zpabi_check__v5_0
-   STA   __local_check__v0_1
+   STA   __local_check__1
    LDA   __zpabi_check__v2_1
    AND   __zpabi_check__v5_1
    STA   __local_check__0
    LDA   __zpabi_check__v1_0
    SEC
-   SBC   __local_check__v0_1
+   SBC   __local_check__1
    LDA   __zpabi_check__v1_1
    SBC   __local_check__0
    BCS   .if_end@7
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0
+   LDA   #$00
+   STA   __local_check__fail_1
 .if_end@7:
    LDA   __zpabi_check__v3
-   BMI   .sx_neg@3
+   BMI   .sx_neg@0
    LDA   #$00
-   BEQ   .sx_done@4
-.sx_neg@3:
+   BEQ   .sx_done@1
+.sx_neg@0:
    LDA   #$FF
-.sx_done@4:
-   STA   __local_check__3
+.sx_done@1:
+   STA   __local_check__5
    STA   HARGS+1
    LDA   __zpabi_check__v3
    STA   HARGS
@@ -116,15 +87,15 @@ check:
    JSR   udivmod16
    LDA   HARGS+6
    EOR   #$FF
-   STA   __local_check__v0_1
+   STA   __local_check__1
    LDA   HARGS+7
    EOR   #$FF
    CMP   #$FF
-   BNE   .jcmp_skip@5
-   LDA   __local_check__v0_1
+   BNE   .jcmp_skip@2
+   LDA   __local_check__1
    CMP   #$FE
    BEQ   .if_end@8
-.jcmp_skip@5:
+.jcmp_skip@2:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
@@ -132,10 +103,10 @@ check:
    SEC
    LDA   #$00
    SBC   __zpabi_check__v3
-   STA   __local_check__1
+   STA   __local_check__3
    LDA   #$00
-   SBC   __local_check__3
-   STA   __local_check__v0_0
+   SBC   __local_check__5
+   STA   __local_check__2
    LDA   #$00
    STA   HARGS
    STA   HARGS+1
@@ -144,64 +115,64 @@ check:
    LDA   __zpabi_check__v2_1
    STA   HARGS+3
    JSR   sdivmod16
-   LDA   __local_check__1
+   LDA   __local_check__3
    SEC
    SBC   HARGS+4
    STA   HARGS+2
-   LDA   __local_check__v0_0
+   LDA   __local_check__2
    SBC   HARGS+5
    STA   HARGS+3
    LDA   __zpabi_check__v3
    STA   HARGS
-   LDA   __local_check__3
+   LDA   __local_check__5
    STA   HARGS+1
    JSR   sdivmod16
    LDA   HARGS+5
    CMP   #$FF
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@3
    LDA   HARGS+4
    CMP   #$FF
    BEQ   .if_end@9
-.jcmp_skip@6:
+.jcmp_skip@3:
    LDA   __local_check__fail_0
    ORA   #$20
    STA   __local_check__fail_0
 .if_end@9:
    LDA   __zpabi_check__v1_1
-   BMI   .sx_neg@7
+   BMI   .sx_neg@4
    LDA   #$00
-   BEQ   .sx_done@8
-.sx_neg@7:
+   BEQ   .sx_done@5
+.sx_neg@4:
    LDA   #$FF
-.sx_done@8:
-   STA   __local_check__2
+.sx_done@5:
+   STA   __local_check__4
    LDA   #$FB
    SEC
    SBC   __zpabi_check__v3
    LDA   #$FF
-   SBC   __local_check__3
-   BVC   .cmp_novf@9
+   SBC   __local_check__5
+   BVC   .cmp_novf@6
    EOR   #$80
-.cmp_novf@9:
+.cmp_novf@6:
    ASL
    LDA   #$00
    ROL
-   STA   __local_check__v0_0
+   STA   __local_check__2
    LDA   #$00
-   BPL   .sx_done@11
+   BPL   .sx_done@8
    LDA   #$FF
-.sx_done@11:
-   STA   __local_check__v0_1
+.sx_done@8:
+   STA   __local_check__1
    STA   __local_check__0
    LDA   #$00
    SEC
-   SBC   __local_check__v0_0
+   SBC   __local_check__2
    STA   HARGS+4
    LDA   #$00
    SBC   #$00
    STA   HARGS+5
-   LDA   __local_check__v0_0
-   SBC   __local_check__v0_1
+   LDA   __local_check__2
+   SBC   __local_check__1
    STA   HARGS+6
    LDA   #$00
    SBC   __local_check__0
@@ -210,21 +181,21 @@ check:
    STA   HARGS
    LDA   __zpabi_check__v1_1
    STA   HARGS+1
-   LDA   __local_check__2
+   LDA   __local_check__4
    STA   HARGS+2
    STA   HARGS+3
    JSR   udivmod32
    LDA   HARGS+15
-   BNE   .jcmp_skip@12
+   BNE   .jcmp_skip@9
    LDA   HARGS+14
-   BNE   .jcmp_skip@12
+   BNE   .jcmp_skip@9
    LDA   HARGS+13
    CMP   #$E2
-   BNE   .jcmp_skip@12
+   BNE   .jcmp_skip@9
    LDA   HARGS+12
    CMP   #$15
    BEQ   .if_end@10
-.jcmp_skip@12:
+.jcmp_skip@9:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
@@ -236,7 +207,7 @@ check:
    LDA   #$00
    STA   __local_check__fail_0
    STA   __local_check__fail_1
-   JMP   .if_end@1
+   JMP   .if_end@6
 
 main:
    SUBROUTINE

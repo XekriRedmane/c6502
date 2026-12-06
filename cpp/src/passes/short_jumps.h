@@ -1,6 +1,7 @@
 #pragma once
 
 #include "asm_ast.h"
+#include "passes/asm_context.h"
 
 namespace c6502::passes {
 
@@ -8,7 +9,10 @@ namespace c6502::passes {
 // at the top of short_jumps.cpp describes: a jump to a stub that only
 // tail-calls another function goes there itself, the stubs nothing
 // reaches go, and a `JMP` where a flag's value is known becomes a
-// branch on that flag when its label is in reach.
-asm_ast::Program apply_short_jumps(asm_ast::Program prog);
+// branch on that flag when its label is in reach. `promised` and
+// `noreturn` are those of `check_nz_returns` (nz_return.h), whose
+// verdict on the program the branches leave as it was.
+asm_ast::Program apply_short_jumps(asm_ast::Program prog, const NameSet& promised = {},
+                                   const NameSet& noreturn = {});
 
 }  // namespace c6502::passes

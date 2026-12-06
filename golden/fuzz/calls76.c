@@ -10,8 +10,9 @@ struct s4 f4(void) {
     signed char l0 = 1000;
     return (struct s4){(unsigned char)(((((g1) != (g0))) & (((l0) || (g0))))), (int)(((unsigned long)(((1) * (g1)))))};
 }
-_BitInt(49) f3(unsigned long p0) {
+static _BitInt(49) f3(unsigned long p0, unsigned char py) {
     int l0 = ((g1) != (((g1) - (g1))));
+    l0 += py + (g0);
     struct s4 (*fp)() = f4;
     struct s4 t0 = fp();
     l0 ^= ((long)t0.a + (long)t0.b);
@@ -22,18 +23,19 @@ bool f2(void) {
     _BitInt(49) l0 = ((((g0) ^ (g0))) && (((g1) & (g1))));
     long l1 = ((((unsigned _BitInt(18))(l0))) != (((g0) == (g1))));
     unsigned char l2 = 7;
-    l2 ^= f3(32767);
+    l2 ^= f3(32767, (!g1));
     g1 += l2;
     struct s4 (*fp)() = f4;
     l2 ^= (fp()).a;
     return (((!100)) / ((0) | 1));
 }
-long f1(unsigned long p0) {
+long f1(unsigned long p0, unsigned char py) {
     unsigned char l0 = ((((unsigned int)(g0))) % ((((p0) > (p0))) | 1));
     unsigned _BitInt(18) l1 = ((((l0) || (g0))) && (((g1) == (p0))));
     int l2 = ((((int)(g0))) == (((g0) >> ((g1) & 7))));
     _BitInt(49) l3 = ((((7) * (l2))) * (((g1) - (p0))));
-    l0 ^= f3(1);
+    l0 += py + (((l2) - (7)));
+    l0 ^= f3(1, g0);
     g0 += l0;
     if (f2()) l3 += 3; else l3 ^= 5;
     g0 += l3;

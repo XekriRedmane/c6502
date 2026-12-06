@@ -24,9 +24,6 @@ GUARD_PATTERNS	EQU	$60
 GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
 __local_add_and_update_score__bcd_points_1	EQU	$80
-__zpabi_draw_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_erase_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_play_note__y	EQU	$80
 __local_add_and_update_score__i	EQU	$81
 __local_clear_page__page_0	EQU	$81
 __local_put_string__s_0	EQU	$81
@@ -69,15 +66,15 @@ DEMO_MOVE	EQU	$AA
 DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
-__local_put_status_draw__line179	EQU	$AE
-__local_put_status_draw__0	EQU	$AF
-__local_put_status_draw__line178	EQU	$B0
-__local_put_status_draw__1	EQU	$B1
-__local_put_status_draw__line177	EQU	$B2
-__local_put_status_draw__2	EQU	$B3
-__local_put_status_draw__line176	EQU	$B4
-__local_put_status_draw__3	EQU	$B5
-__local_put_status_draw__4	EQU	$B6
+__local_put_status_draw__0	EQU	$AE
+__local_put_status_draw__1	EQU	$AF
+__local_put_status_draw__2	EQU	$B0
+__local_put_status_draw__3	EQU	$B1
+__local_put_status_draw__4	EQU	$B2
+__local_put_status_draw__5	EQU	$B3
+__local_put_status_draw__6	EQU	$B4
+__local_put_status_draw__7	EQU	$B5
+__local_put_status_draw__8	EQU	$B6
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -139,7 +136,7 @@ DISK_IO	EQU	$C088
 ; @zp-link-meta-begin
 ; def add_and_update_score params=__zpabi_add_and_update_score__bcd_points_0,__zpabi_add_and_update_score__bcd_points_1 locals=__local_add_and_update_score__bcd_points_1,__local_add_and_update_score__i,__local_add_and_update_score__0 indirect=false in_cycle=false param_regs=A,X
 ; def bcd_to_decimal2 params=__zpabi_bcd_to_decimal2__bcd locals=__local_bcd_to_decimal2__bcd indirect=false in_cycle=false param_regs=A
-; def char_to_sprite_num params=__zpabi_char_to_sprite_num__c locals=__local_char_to_sprite_num__0,__local_char_to_sprite_num__i,__local_char_to_sprite_num__c indirect=false in_cycle=false param_regs=A
+; def char_to_sprite_num params=__zpabi_char_to_sprite_num__c locals=__local_char_to_sprite_num__0,__local_char_to_sprite_num__i,__local_char_to_sprite_num__c indirect=false in_cycle=false param_regs=A nz=true
 ; def clear_hgr1 params= locals= indirect=false in_cycle=false
 ; def clear_hgr2 params= locals= indirect=false in_cycle=false
 ; def clear_page params=__zpabi_clear_page__page_0,__zpabi_clear_page__page_1 locals=__local_clear_page__pages,__local_clear_page__page_0,__local_clear_page__page_1 indirect=false in_cycle=false param_regs=A,X
@@ -149,7 +146,7 @@ DISK_IO	EQU	$C088
 ; def put_digit params=__zpabi_put_digit__digit locals=__local_put_digit__digit indirect=false in_cycle=false param_regs=A
 ; def put_status params= locals= indirect=false in_cycle=false
 ; def put_status_byte params=__zpabi_put_status_byte__n,__zpabi_put_status_byte__col locals=__local_put_status_byte__col,__local_put_status_byte__n indirect=false in_cycle=false param_regs=A,X
-; def put_status_draw params= locals=__local_put_status_draw__line179,__local_put_status_draw__0,__local_put_status_draw__line178,__local_put_status_draw__1,__local_put_status_draw__line177,__local_put_status_draw__2,__local_put_status_draw__line176,__local_put_status_draw__3,__local_put_status_draw__4 indirect=false in_cycle=false
+; def put_status_draw params= locals=__local_put_status_draw__0,__local_put_status_draw__1,__local_put_status_draw__2,__local_put_status_draw__3,__local_put_status_draw__4,__local_put_status_draw__5,__local_put_status_draw__6,__local_put_status_draw__7,__local_put_status_draw__8 indirect=false in_cycle=false
 ; def put_status_level params= locals= indirect=false in_cycle=false
 ; def put_status_lives params= locals= indirect=false in_cycle=false
 ; def put_string params=__zpabi_put_string__s_0,__zpabi_put_string__s_1 locals=__local_put_string__0,__local_put_string__s_0,__local_put_string__s_1 indirect=false in_cycle=false param_regs=A,X
@@ -160,7 +157,7 @@ DISK_IO	EQU	$C088
 ; ext SEEKABS params=__zpabi_SEEKABS__track param_regs=A
 ; ext access_compressed_level_data params=__zpabi_access_compressed_level_data__command param_regs=A
 ; ext access_disk_or_reset_game params=
-; ext access_hi_score_data_from_disk params=__zpabi_access_hi_score_data_from_disk__command param_regs=A
+; ext access_hi_score_data_from_disk params=__zpabi_access_hi_score_data_from_disk__command param_regs=A nz=true
 ; ext append_note params=__zpabi_append_note__pitch,__zpabi_append_note__duration param_regs=A,X
 ; ext bad_data_disk params=
 ; ext beep params=
@@ -169,14 +166,14 @@ DISK_IO	EQU	$C088
 ; ext compress_and_save_level_data params=
 ; ext detect_lack_of_joystick params=
 ; ext draw_guard_sprite params=__zpabi_draw_guard_sprite__sprite param_regs=A
-; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,
+; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,Y nz=true
 ; ext draw_sprite_page1 params=__zpabi_draw_sprite_page1__sprite param_regs=A
 ; ext draw_sprite_page2 params=__zpabi_draw_sprite_page2__sprite param_regs=A
 ; ext editor_command_loop params=
 ; ext enable_next_level_ladders params=
 ; ext erase_guard params=
-; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,
-; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
+; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,Y
+; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X nz=true
 ; ext handle_timers params=
 ; ext hi_score_screen params=
 ; ext init_game_data params=
@@ -188,17 +185,17 @@ DISK_IO	EQU	$C088
 ; ext long_delay params=
 ; ext move_guards params=
 ; ext move_player params=
-; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,
+; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,Y
 ; ext play_sound params= carry=true
 ; ext record_hi_score_data_to_disk params=
 ; ext reset_game params=
-; ext screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj param_regs=A,X
+; ext screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj param_regs=A,X nz=true
 ; ext sound_delay params=__zpabi_sound_delay__index param_regs=A
 ; ext sound_delay1 params=__zpabi_sound_delay1__count param_regs=A
 ; ext spinning_game_over params= carry=true
 ; ext start_level_editor params=
-; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A
-; ext wait_for_key_with_cursor_page_1 params=__zpabi_wait_for_key_with_cursor_page_1__cursor param_regs=A
+; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A nz=true
+; ext wait_for_key_with_cursor_page_1 params=__zpabi_wait_for_key_with_cursor_page_1__cursor param_regs=A nz=true
 ; ext wait_key params=
 ; call add_and_update_score -> bcd_to_decimal2
 ; call add_and_update_score -> put_digit
@@ -345,57 +342,57 @@ put_status_draw:
    CMP   #$40
    BNE   .cond_else@0
    LDA   #<HGR2
-   STA   __local_put_status_draw__line179
+   STA   __local_put_status_draw__0
    LDA   #>HGR2
-   STA   __local_put_status_draw__4
+   STA   __local_put_status_draw__8
    JMP   .cond_end@1
 .cond_else@0:
    LDA   #<HGR1
-   STA   __local_put_status_draw__line179
-   LDY   #>HGR1
-   STY   __local_put_status_draw__4
-.cond_end@1:
-   LDA   __local_put_status_draw__line179
-   CLC
-   ADC   #$50
-   STA   __local_put_status_draw__line176
-   LDA   __local_put_status_draw__4
-   ADC   #$03
-   STA   __local_put_status_draw__3
-   LDA   __local_put_status_draw__line179
-   CLC
-   ADC   #$50
-   STA   __local_put_status_draw__line177
-   LDA   __local_put_status_draw__4
-   ADC   #$07
-   STA   __local_put_status_draw__2
-   LDA   __local_put_status_draw__line179
-   CLC
-   ADC   #$50
-   STA   __local_put_status_draw__line178
-   LDA   __local_put_status_draw__4
-   ADC   #$0B
-   STA   __local_put_status_draw__1
-   LDA   __local_put_status_draw__line179
-   CLC
-   ADC   #$50
-   STA   __local_put_status_draw__line179
-   LDA   __local_put_status_draw__4
-   ADC   #$0F
    STA   __local_put_status_draw__0
+   LDY   #>HGR1
+   STY   __local_put_status_draw__8
+.cond_end@1:
+   LDA   __local_put_status_draw__0
+   CLC
+   ADC   #$50
+   STA   __local_put_status_draw__6
+   LDA   __local_put_status_draw__8
+   ADC   #$03
+   STA   __local_put_status_draw__7
+   LDA   __local_put_status_draw__0
+   CLC
+   ADC   #$50
+   STA   __local_put_status_draw__4
+   LDA   __local_put_status_draw__8
+   ADC   #$07
+   STA   __local_put_status_draw__5
+   LDA   __local_put_status_draw__0
+   CLC
+   ADC   #$50
+   STA   __local_put_status_draw__2
+   LDA   __local_put_status_draw__8
+   ADC   #$0B
+   STA   __local_put_status_draw__3
+   LDA   __local_put_status_draw__0
+   CLC
+   ADC   #$50
+   STA   __local_put_status_draw__0
+   LDA   __local_put_status_draw__8
+   ADC   #$0F
+   STA   __local_put_status_draw__1
    LDY   #$27
 .loop@2_start:
    LDA   #$AA
-   STA   (__local_put_status_draw__line176),Y
-   STA   (__local_put_status_draw__line177),Y
-   STA   (__local_put_status_draw__line178),Y
-   STA   (__local_put_status_draw__line179),Y
+   STA   (__local_put_status_draw__6),Y
+   STA   (__local_put_status_draw__4),Y
+   STA   (__local_put_status_draw__2),Y
+   STA   (__local_put_status_draw__0),Y
    DEY
    LDA   #$D5
-   STA   (__local_put_status_draw__line176),Y
-   STA   (__local_put_status_draw__line177),Y
-   STA   (__local_put_status_draw__line178),Y
-   STA   (__local_put_status_draw__line179),Y
+   STA   (__local_put_status_draw__6),Y
+   STA   (__local_put_status_draw__4),Y
+   STA   (__local_put_status_draw__2),Y
+   STA   (__local_put_status_draw__0),Y
    DEY
    BPL   .loop@2_start
    LDA   #$10

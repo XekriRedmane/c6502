@@ -22,6 +22,7 @@
 - [[codebase/size-table-and-link]]
 - [[codebase/t3-restarts]]
 - [[codebase/tac-interpreter]]
+- [[codebase/tac-loop-shapes]]
 - [[codebase/type-checker-rechecks]]
 - [[codebase/user-docs]]
 - [[codebase/worktree-guard]]

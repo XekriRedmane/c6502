@@ -19,7 +19,7 @@ __local_f2__0	EQU	$80
 ; call main -> f0
 ; call rec -> rec
 ; item rec section=.text local=false zero=false
-; item f2 section=.text local=false zero=false
+; item f2 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -183,7 +183,7 @@ rec:
 f2:
    SUBROUTINE
 
-   ; prologue: 6 arg bytes, 0 local bytes
+   ; prologue: 7 arg bytes, 0 local bytes
    SEC
    LDA   SSP
    SBC   #$02
@@ -230,7 +230,7 @@ f2:
    PHA
    CLC
    LDA   FP
-   ADC   #$08
+   ADC   #$09
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -617,9 +617,9 @@ f0:
    STA   HARGS+1
    JSR   udivmod32
    LDA   HARGS+12
-   STA   $82
+   STA   $83
    LDA   HARGS+13
-   STA   $81
+   STA   $82
    LDA   $C2
    BEQ   .cmp_true@13
    LDA   #$00
@@ -627,10 +627,16 @@ f0:
 .cmp_true@13:
    LDA   #$01
 .cmp_end@12:
+   STA   $81
+   LDA   #$FF
+   SEC
+   SBC   $C3
+   LDA   #$00
+   ROL
    STA   $80
    SEC
    LDA   SSP
-   SBC   #$06
+   SBC   #$07
    STA   SSP
    LDA   SSP+1
    SBC   #$00
@@ -642,6 +648,9 @@ f0:
    INY
    STA   (SSP),Y
    LDA   #$64
+   INY
+   STA   (SSP),Y
+   LDA   $83
    INY
    STA   (SSP),Y
    LDA   $82

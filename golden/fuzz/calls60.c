@@ -13,9 +13,10 @@ unsigned long f4(long p0) {
     register unsigned char ry = (unsigned char)(l0);
     return ((l1) | (((long)(0))));
 }
-union u2 f3(unsigned char p0) {
+union u2 f3(unsigned char p0, unsigned char py) {
     int l0 = ((p0) + (((unsigned char)(g1))));
     int l1 = ((((g0) && (g0))) && (((2) | (1000))));
+    l0 += py + ((!g0));
     union u2 r;
     r.a = (int)(((p0) ^ (p0)));
     return r;
@@ -32,16 +33,17 @@ signed char f1(register unsigned char p0) {
     unsigned char l1 = p0;
     long l2 = g0;
     unsigned char l3 = ((((l1) != (l2))) / ((((g0) + (p0))) | 1));
-    for (int it = 0; it < 3; it++) { union u2 t0 = f3(((l1) <= (g0))); l0 += ((long)t0.a + (long)t0.b) + it; }
+    for (int it = 0; it < 3; it++) { union u2 t0 = f3(((l1) <= (g0)), l0); l0 += ((long)t0.a + (long)t0.b) + it; }
     g0 += l0;
     l3 ^= f4(l0);
     return ((((32767) >= (l3))) - (((int)(l2))));
 }
-struct s4 f0(void) {
+struct s4 f0(unsigned char py) {
     signed char l0 = ((((g0) && (g0))) - (g1));
     signed char l1 = 100;
     unsigned long l2 = (!1);
     long l3 = ((((1) | (l1))) - (l0));
+    l0 += py + (((l0) || (l3)));
     if (f2()) l0 += 3; else l0 ^= 5;
     g1 += l0;
     struct s4 r;
@@ -50,7 +52,7 @@ struct s4 f0(void) {
     return r;
 }
 int main(void) {
-    struct s4 m = f0();
+    struct s4 m = f0(226);
     long r = ((long)m.a + (long)m.b);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));

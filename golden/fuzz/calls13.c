@@ -35,11 +35,12 @@ struct s5 f3(unsigned _BitInt(48) p0, register int p1, long p2) {
     r.c = (int)((-0));
     return r;
 }
-bool f2(int p0, unsigned char p1) {
+static bool f2(int p0, unsigned char p1, unsigned char py) {
     signed char l0 = ((((signed char)(p1))) > (((p0) * (g0))));
     long l1 = ((((32767) | (g1))) > (((0) || (p1))));
     unsigned _BitInt(48) l2 = 7;
     long l3 = p0;
+    l0 += py + (l3);
     l3 ^= (f3(l0, ((255) - (l0)), l2)).b;
     g0 += l3;
     struct s5 (*fp)(unsigned _BitInt(48), unsigned long, unsigned _BitInt(48)) = f4;
@@ -48,10 +49,11 @@ bool f2(int p0, unsigned char p1) {
     l1 += rec(3, (int)(1000));
     return ((l0) - (32767));
 }
-struct s5 f1(signed char p0, unsigned _BitInt(48) p1, int * pp) {
+struct s5 f1(int * pp, signed char p0, unsigned _BitInt(48) p1, unsigned char py) {
     unsigned _BitInt(48) l0 = p1;
     long l1 = (-g0);
     *pp += (int)(((l0) == (l0)));
+    l0 += py + (255);
     struct s5 (*fp)(unsigned _BitInt(48), unsigned long, unsigned _BitInt(48)) = f4;
     struct s5 t2 = fp(((l0) >= (l1)), p0, 1000);
     l1 ^= ((long)t2.a + (long)t2.b + (long)t2.c);

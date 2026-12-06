@@ -13,7 +13,7 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-union u2 f4(signed char p0, long p1, unsigned int p2, int * pp) {
+static union u2 f4(int * pp, signed char p0, long p1, unsigned int p2) {
     long l0 = ((((p0) >= (g1))) % ((g0) | 1));
     long l1 = ((int)(((p0) && (g1))));
     int l2 = ((((signed char)(1))) << ((((p2) < (p1))) & 7));
@@ -26,8 +26,8 @@ unsigned long f3(unsigned char p0) {
     long l2 = p0;
     signed char l3 = ((((32767) - (255))) ^ (((l2) <= (0))));
     int box4 = (int)(l0);
-    union u2 (*fp)(signed char, long, unsigned int, int *) = f4;
-    l0 ^= (fp(((int)(l2)), l0, ((unsigned long)(g0)), &box4)).b;
+    union u2 (*fp)(int *, signed char, long, unsigned int) = f4;
+    l0 ^= (fp(&box4, ((int)(l2)), l0, ((unsigned long)(g0)))).b;
     l0 += box4;
     return ((l2) * (g0));
 }
@@ -36,7 +36,7 @@ long f2(int * pp) {
     *pp += (int)(g1);
     return ((((g0) % ((100) | 1))) == (((g1) && ((*pp)))));
 }
-signed char f1(unsigned long p0, unsigned long p1, int * pp) {
+signed char f1(int * pp, unsigned long p0, unsigned long p1) {
     signed char l0 = ((((p1) % ((g1) | 1))) - (((g0) > (p0))));
     *pp += (int)(g1);
     int box2 = (int)(l0);
@@ -44,8 +44,8 @@ signed char f1(unsigned long p0, unsigned long p1, int * pp) {
     l0 += box2;
     g1 += l0;
     int box4 = (int)(l0);
-    union u2 (*fp)(signed char, long, unsigned int, int *) = f4;
-    l0 ^= (fp(((p1) >> ((p0) & 7)), ((l0) & (l0)), ((p1) <= (1)), &box4)).b;
+    union u2 (*fp)(int *, signed char, long, unsigned int) = f4;
+    l0 ^= (fp(&box4, ((p1) >> ((p0) & 7)), ((l0) & (l0)), ((p1) <= (1)))).b;
     l0 += box4;
     l0 += rec(3, (int)(g1));
     return ((((l0) <= ((*pp)))) << ((p0) & 7));

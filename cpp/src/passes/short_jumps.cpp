@@ -24,7 +24,11 @@
 // the code generator doesn't otherwise do (cpp/src/passes/CLAUDE.md).
 // The passes after this one move code into other functions whole, and
 // a `JSR` and an `RTS` leave the flags, so they keep what the branch
-// reads.
+// reads. A call counts as forgetting every flag, so no branch reads the
+// N and Z of a call whose callee promises them (nz_return.h). The
+// promise's check takes a branch to fall through as well as to go, so
+// a `JMP` becomes a branch only where that extra way leaves the check's
+// states as they were (`keeps_nz_walks`).
 #include "passes/short_jumps.h"
 
 #include <cstddef>
@@ -40,6 +44,7 @@
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/long_branches.h"
+#include "passes/nz_return.h"
 #include "sim/assembler.h"
 
 namespace c6502::passes {
@@ -431,7 +436,27 @@ std::optional<ir::Type_condition> always_taken(const Known& k) {
   return std::nullopt;
 }
 
-Instructions known_flag_jumps_to_branches(Instructions instrs) {
+// Returns whether a branch in place of the `JMP` at `k` leaves both
+// walks of `check_nz_returns` as they were. Those walks take a branch
+// to fall through as well, so the branch adds a way into the
+// instruction after it that no run takes. The way changes nothing when
+// it brings N and Z from A, or when the instruction after already has
+// them from something else.
+bool keeps_nz_walks(const NzStates& nz, std::size_t k) {
+  if (k + 1 >= nz.size()) {
+    return true;
+  }
+  for (std::size_t entry = 0; entry < 2; ++entry) {
+    const std::optional<bool>& here = nz[k][entry];
+    const std::optional<bool>& next = nz[k + 1][entry];
+    if (here.has_value() && !*here && !(next.has_value() && !*next)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+Instructions known_flag_jumps_to_branches(Instructions instrs, const NzStates* nz) {
   std::unordered_map<std::string, long> labels;
   std::vector<long> addrs;
   addrs.reserve(instrs.size());
@@ -452,7 +477,7 @@ Instructions known_flag_jumps_to_branches(Instructions instrs) {
       continue;
     }
     const std::optional<ir::Type_condition> cond = always_taken(*before[k]);
-    if (!cond) {
+    if (!cond || (nz != nullptr && !keeps_nz_walks(*nz, k))) {
       continue;
     }
     const long disp = labels.at(jump->target) - (addrs[k] + 2);
@@ -466,12 +491,31 @@ Instructions known_flag_jumps_to_branches(Instructions instrs) {
 
 }  // namespace
 
-asm_ast::Program apply_short_jumps(asm_ast::Program prog) {
+asm_ast::Program apply_short_jumps(asm_ast::Program prog, const NameSet& promised,
+                                   const NameSet& noreturn) {
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      Instructions instrs = thread_to_tail_calls(fn->instructions);
-      instrs = drop_dead_stubs(std::move(instrs));
-      fn->instructions = known_flag_jumps_to_branches(std::move(instrs));
+      fn->instructions = drop_dead_stubs(thread_to_tail_calls(fn->instructions));
+    }
+  }
+  // Every branch that the flags allow is taken when the promise still
+  // checks with them, and otherwise only those that `keeps_nz_walks`
+  // allows, which leave the check's verdict as it was.
+  asm_ast::Program all = prog;
+  for (auto& tl : all.top_level) {
+    if (auto* fn = as<ir::Function>(tl)) {
+      fn->instructions = known_flag_jumps_to_branches(std::move(fn->instructions), nullptr);
+    }
+  }
+  if (promised.empty() || !broken_nz_return(all, promised, noreturn)) {
+    return all;
+  }
+  const auto nz = nz_states(prog, promised, noreturn);
+  for (auto& tl : prog.top_level) {
+    if (auto* fn = as<ir::Function>(tl)) {
+      const auto it = nz.find(fn->name);
+      fn->instructions = known_flag_jumps_to_branches(std::move(fn->instructions),
+                                                      it == nz.end() ? nullptr : &it->second);
     }
   }
   return prog;

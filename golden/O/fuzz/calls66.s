@@ -16,19 +16,20 @@ __zpabi_f1__p1_5	EQU	$85
 __zpabi_f2__p2_3	EQU	$85
 __zpabi_f2__p2_4	EQU	$86
 __zpabi_f2__p2_5	EQU	$87
-__local_f2__0	EQU	$88
+__zpabi_f2__py	EQU	$88
 __local_f1__3	EQU	$89
-__local_f2__1	EQU	$89
-__local_f2__p3_1	EQU	$8A
+__local_f2__0	EQU	$89
+__local_f2__1	EQU	$8A
 __local_f1__p0_0	EQU	$8B
-__local_f2__p3_0	EQU	$8B
-__local_f2__2	EQU	$8C
-__local_f2__3	EQU	$8D
+__local_f2__p3_1	EQU	$8B
+__local_f2__p3_0	EQU	$8C
+__local_f2__2	EQU	$8D
+__local_f2__3	EQU	$8E
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p1_2,__zpabi_f1__p1_3,__zpabi_f1__p1_4,__zpabi_f1__p1_5 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__p0_1,__local_f1__p0_0 indirect=false in_cycle=false param_regs=A,X,,,,,, carry=true
-; def f2 params=__zpabi_f2__p0,__zpabi_f2__p1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3,__zpabi_f2__p2_4,__zpabi_f2__p2_5,__zpabi_f2__p3_0,__zpabi_f2__p3_1 locals=__local_f2__0,__local_f2__1,__local_f2__p3_1,__local_f2__p3_0,__local_f2__2,__local_f2__3 indirect=false in_cycle=false param_regs=,,,,,,,,A,X carry=true
+; def f2 params=__zpabi_f2__p0,__zpabi_f2__p1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3,__zpabi_f2__p2_4,__zpabi_f2__p2_5,__zpabi_f2__p3_0,__zpabi_f2__p3_1,__zpabi_f2__py locals=__local_f2__0,__local_f2__1,__local_f2__p3_1,__local_f2__p3_0,__local_f2__2,__local_f2__3 indirect=false in_cycle=false param_regs=,,,,,,,,A,X, carry=true
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
 ; call f0 -> f1
@@ -37,7 +38,7 @@ __local_f2__3	EQU	$8D
 ; call main -> f0
 ; call rec -> rec
 ; item rec section=.text local=false zero=false
-; item f2 section=.text local=false zero=false
+; item f2 section=.text local=true zero=false
 ; item f2@tail0 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
@@ -201,6 +202,17 @@ f2:
    SUBROUTINE
 
    STA   __local_f2__p3_0
+   STX   __local_f2__p3_1
+   LDA   g1
+   ORA   g1+1
+   ORA   g1+2
+   ORA   g1+3
+   BEQ   .and_false@1
+   TXA
+   ORA   __local_f2__p3_0
+   BNE   .and_end@2
+.and_false@1:
+.and_end@2:
    TXA
    BMI   .sx_neg@1
    LDA   #$00
@@ -214,8 +226,8 @@ f2:
    LDA   g1
    AND   __local_f2__p3_0
    STA   __local_f2__p3_0
-   TXA
-   AND   g1+1
+   LDA   g1+1
+   AND   __local_f2__p3_1
    STA   __local_f2__p3_1
    LDA   g1+2
    AND   __local_f2__1
@@ -305,16 +317,16 @@ f1:
    ORA   HARGS+19
    ORA   HARGS+20
    ORA   HARGS+21
-   BNE   .or_true@1
+   BNE   .or_true@3
    LDA   __zpabi_f1__p1_0
    ORA   __zpabi_f1__p1_1
    ORA   __zpabi_f1__p1_2
    ORA   __zpabi_f1__p1_3
    ORA   __zpabi_f1__p1_4
    ORA   __zpabi_f1__p1_5
-   BEQ   .or_end@2
-.or_true@1:
-.or_end@2:
+   BEQ   .or_end@4
+.or_true@3:
+.or_end@4:
    LDA   g0
    SEC
    SBC   g0
@@ -408,15 +420,15 @@ f0:
    LDA   (FP),Y
    LDY   #$13
    LDA   (FP),Y
-   STA   $8C
+   STA   $8D
    INY
    LDA   (FP),Y
-   STA   $8D
+   STA   $8E
    CPX   #$00
    BEQ   .shift_done@8
 .shift_loop@7:
-   ASL   $8C
-   ROL   $8D
+   ASL   $8D
+   ROL   $8E
    DEX
    BNE   .shift_loop@7
 .shift_done@8:
@@ -427,18 +439,21 @@ f0:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   STA   $89
+   STA   $8A
    LDY   #$13
    LDA   (FP),Y
-   STA   $8B
+   STA   $8C
    INY
    LDA   (FP),Y
-   STA   $8A
-   LDA   $89
+   STA   $8B
+   LDA   $8A
    AND   #$07
-   STA   $88
-   LDA   $8B
+   STA   $89
+   LDA   $8C
    CLC
+   INY
+   SBC   (FP),Y
+   LDA   $8B
    INY
    SBC   (FP),Y
    LDA   $8A
@@ -447,16 +462,13 @@ f0:
    LDA   $89
    INY
    SBC   (FP),Y
-   LDA   $88
-   INY
-   SBC   (FP),Y
    LDA   #$00
    ROL
-   STA   $88
-   LDA   $8C
-   SEC
-   SBC   $88
+   STA   $89
    LDA   $8D
+   SEC
+   SBC   $89
+   LDA   $8E
    SBC   #$00
    BVC   .cmp_novf@11
    EOR   #$80
@@ -471,13 +483,13 @@ f0:
    ORA   g0+3
    ORA   g0+4
    ORA   g0+5
-   BEQ   .and_false@3
+   BEQ   .and_false@5
    LDA   #$01
-   STA   $8E
+   STA   $8F
    BNE   .vthread@0
-.and_false@3:
+.and_false@5:
    LDA   #$00
-   STA   $8E
+   STA   $8F
    LDA   #$01
 .vthread@0:
    SEC
@@ -494,7 +506,7 @@ f0:
    SBC   (FP),Y
    LDA   #$00
    ROL
-   STA   $8D
+   STA   $8E
    LDA   g1
    SEC
    SBC   g1
@@ -506,45 +518,54 @@ f0:
    SBC   g1+3
    LDA   #$00
    ROL
-   STA   $8C
+   STA   $8D
    LDA   #$00
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
+   STA   $8C
    STA   $8B
    STA   $8A
    STA   $89
-   STA   $88
-   LDA   $8C
+   LDA   $8D
    STA   __zpabi_f2__p2_0
    LDA   #$00
    STA   __zpabi_f2__p2_1
-   LDA   $8B
+   LDA   $8C
    STA   __zpabi_f2__p2_2
-   LDA   $8A
+   LDA   $8B
    STA   __zpabi_f2__p2_3
-   LDA   $89
+   LDA   $8A
    STA   __zpabi_f2__p2_4
-   LDA   $88
+   LDA   $89
    AND   #$0F
    STA   __zpabi_f2__p2_5
    LDA   g0
-   STA   $88
+   STA   $89
    LDX   g0+1
-   LDA   $8E
+   LDY   #$13
+   LDA   (FP),Y
+   LDY   #$19
+   EOR   (FP),Y
+   STA   __zpabi_f2__py
+   LDA   $8F
    STA   __zpabi_f2__p0
-   LDA   $8D
+   LDA   $8E
    STA   __zpabi_f2__p1
-   LDA   $88
+   LDA   $89
    JSR   f2
    LDA   #$00
    ROL
-   STA   $88
-   BEQ   .if_else@6
+   STA   $89
+   BEQ   .if_else@8
    LDY   #$15
    LDA   (FP),Y
    CLC
    ADC   #$03
+   STA   $8E
+   INY
+   LDA   (FP),Y
+   ADC   #$00
    STA   $8D
    INY
    LDA   (FP),Y
@@ -554,31 +575,27 @@ f0:
    LDA   (FP),Y
    ADC   #$00
    STA   $8B
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
    STA   $8A
    LDA   #$00
    ADC   #$00
    STA   $89
-   LDA   #$00
-   ADC   #$00
-   STA   $88
-   LDA   $8D
+   LDA   $8E
    STA   $CD
-   LDA   $8C
+   LDA   $8D
    STA   $CC
-   LDA   $8B
+   LDA   $8C
    STA   $CB
-   LDA   $8A
+   LDA   $8B
    STA   $CA
-   LDA   $89
+   LDA   $8A
    STA   $C9
-   LDA   $88
+   LDA   $89
    AND   #$0F
    STA   $C8
-   JMP   .if_end@5
-.if_else@6:
+   JMP   .if_end@7
+.if_else@8:
    LDY   #$15
    LDA   (FP),Y
    EOR   #$05
@@ -595,7 +612,7 @@ f0:
    LDA   #$00
    STA   $C9
    STA   $C8
-.if_end@5:
+.if_end@7:
    LDY   #$15
    LDA   (FP),Y
    INY
@@ -604,19 +621,19 @@ f0:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .or_true@7
+   BNE   .or_true@9
    LDA   $C2
-   BNE   .or_true@7
+   BNE   .or_true@9
    LDA   #$00
    STA   $C1
    STA   $C0
-   BEQ   .or_end@8
-.or_true@7:
+   BEQ   .or_end@10
+.or_true@9:
    LDA   #$01
    STA   $C1
    LDA   #$00
    STA   $C0
-.or_end@8:
+.or_end@10:
    LDY   #$19
    LDA   (FP),Y
    STA   HARGS
@@ -631,30 +648,30 @@ f0:
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4
-   STA   $8D
+   STA   $8E
    LDA   HARGS+5
-   STA   $8C
+   STA   $8D
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
+   STA   $8C
    STA   $8B
    STA   $8A
    STA   $89
-   STA   $88
-   LDA   $8D
+   LDA   $8E
    STA   __zpabi_f1__p1_0
-   LDA   $8C
+   LDA   $8D
    STA   __zpabi_f1__p1_1
-   LDA   $8B
+   LDA   $8C
    STA   __zpabi_f1__p1_2
-   LDA   $8A
+   LDA   $8B
    STA   __zpabi_f1__p1_3
-   LDA   $89
+   LDA   $8A
    STA   __zpabi_f1__p1_4
-   LDA   $88
+   LDA   $89
    AND   #$0F
    STA   __zpabi_f1__p1_5
    LDX   $C0
@@ -662,8 +679,8 @@ f0:
    JSR   f1
    LDA   #$00
    ROL
-   STA   $88
-   BEQ   .if_else@10
+   STA   $89
+   BEQ   .if_else@12
    LDA   $C2
    CLC
    ADC   #$03
@@ -671,14 +688,14 @@ f0:
    LDA   #$00
    ADC   #$00
    STA   $C0
-   JMP   .if_end@9
-.if_else@10:
+   JMP   .if_end@11
+.if_else@12:
    LDA   $C2
    EOR   #$05
    STA   $C1
    LDA   #$00
    STA   $C0
-.if_end@9:
+.if_end@11:
    SEC
    LDA   SSP
    SBC   #$04
@@ -707,31 +724,31 @@ f0:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .and_false@11
+   BEQ   .and_false@13
    LDA   #$01
-   STA   $8D
-   LDA   #$00
-   STA   $8C
-   BEQ   .and_end@12
-.and_false@11:
+   STA   $8E
    LDA   #$00
    STA   $8D
+   BEQ   .and_end@14
+.and_false@13:
+   LDA   #$00
+   STA   $8E
    LDY   #$00
-   STY   $8C
-.and_end@12:
+   STY   $8D
+.and_end@14:
    ORA   #$00
    BPL   .sx_done@17
    LDA   #$FF
 .sx_done@17:
+   STA   $8C
    STA   $8B
    STA   $8A
    STA   $89
-   STA   $88
-   LDA   $8D
+   LDA   $8E
    STA   $C5
    LDA   #$00
    STA   $C4
-   LDA   $8B
+   LDA   $8C
    STA   $C3
    STA   $C2
    STA   $C1
@@ -765,14 +782,14 @@ f0:
    JSR   udivmod64
    LDA   $C5
    AND   HARGS+24
-   STA   $88
+   STA   $89
    LDY   #$11
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   $88
+   LDA   $89
    LDY   #$00
    STA   (DPTR),Y
    LDA   $C7

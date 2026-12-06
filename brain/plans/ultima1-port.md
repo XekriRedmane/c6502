@@ -109,6 +109,14 @@ returns, the YARPGen miscompiles (seeds 70038 and 5193), LICM, and
 the C-side fixes (struct assignment for map copies, workaround
 removal, BCD builtins in engine_text.c).
 
+### Y parameter and N/Z merged (6 Dec 2026)
+
+The merge failed one doctest whose check searched slot names (a byte
+holding a Y parameter took a compound literal's name); the test now
+checks the code (538ce42c). Table: C code 46,925, +8.4% (code +21.1%).
+Running: loop counters to X/Y, page loops and nest merging, jump
+layout and known-flag branches, the inline-argument convention.
+
 ### Round 3 analysis (6 Dec 2026)
 
 C:/w/u1loop/analysis3/round3.md. At a4d2a3a0: +9.6% total, code
@@ -132,6 +140,17 @@ pointer) cost 1,630 bytes over 365 calls, a sixth of the code gap.
 Only a convention where the compiler emits a string argument after the
 JSR and the callee reads it from the return address closes it. That's
 Robert's decision (an attribute, or inference); asked on 6 Dec 2026.
+He chose the attribute for functions other units call, plus inference
+for static functions, and asked that the attribute and its limitations
+and requirements be documented very thoroughly (docs/attributes.md,
+calling_conventions.md, an optimization document for the inference).
+Implemented as `[[c6502::inline_string]]` on t3/inline-string-arg-convention
+(runtime helpers inline_str_arg 16 bytes and inline_str_ret 39 bytes,
+which scans to the NUL at the return; +93 cycles per call plus 12 per
+byte). Ultima I: code+data 93,252 -> 91,544 (-1,708); the strings now
+count as code in the C columns. Open: prove the body's own walk ends
+past the NUL to drop the second scan (cycles); STR_NTH_CAP's inline
+table address and the file library's inline paths aren't covered.
 Without it, only cas_main, spa_combat, and engine_modes reach 5% by
 compiler work; with it, cas_king, twn_drop, and tm_spells too. out_main
 (~+35%), intro_show (~+33%), out_world (~+34%), makeindata.c (~+27%),
@@ -207,6 +226,17 @@ them stale (out.ld's out_world.o 2,063 is now 1,959). Either drop the
 counts from the comments (sizes.txt and the README carry sizes) or
 refresh them all once the loop ends; units that now fit should move
 back out of `over`.
+
+From page loops: out_main.c's out_entry copies OBJ_HP from
+map[3328 + i] without a page loop, and its pointer's high byte is
+recomputed every pass (LICM doesn't hoist it after the first page loop
+shares map's pointer). Cause found: the TAC optimizer has no x + 0
+identity, so `map` stays `Add 0, GetAddress(MAP_BASE)` and
+static_indexed_access can't use MAP_BASE+3328,X; and
+recognize_indirect_indexed (after LICM) puts `p + k` for k > 255 right
+before the access. Fix: a constant-fold rule turning x+0, 0+x, x-0 into
+a Copy where widths match (golden review needed); fallback, put p + k
+in the preheader when p is loop-invariant.
 
 Cleanups: 25 test files' headers cite `tests/*.py` files that no
 longer exist (the repository's Python was deleted); narrow_widened_arith.cpp's

@@ -30,6 +30,7 @@
 #include "passes/function_local_sizing.h"
 #include "passes/ir_check.h"
 #include "passes/lower_data_load_address.h"
+#include "passes/nz_return.h"
 #include "passes/optimization/pool.h"
 #include "passes/optimization_asm/optimizer.h"
 #include "passes/prologue_synthesis.h"
@@ -117,6 +118,7 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
   Abi abi = select_abi(tac, c99, &types);
   choose_global_carry_returns(tac, symbols, abi);
   choose_carry_returns(tac, symbols);
+  out.nz_returns = choose_nz_returns(tac, c99, symbols, abi, &types);
   const Cycles recursion = recursive_pool_functions(tac, abi);
   const NameSet pooled = pool_eligible(tac, abi);
   NameSet recursion_names;

@@ -74,14 +74,25 @@ changing the passes that the code doesn't show.
   `(zp),Y` shift, so `expand_soft_stack_shifts` spells out a shift of
   a `Frame` or `Stack` byte through A before those peepholes run.
 - The generated code never reads a flag that an earlier operation set,
-  except the carry of `return_bool_in_carry`. `inc_peephole`,
+  except the carry of `return_bool_in_carry` and, under `-O`, N and Z
+  after a call of a function in `AsmContext::nz_returns`
+  (nz_return.h). `apply_nz_returns` makes the callee set those at its
+  return, and `apply_tests_after_nz_calls` drops the caller's test.
+  Both run after the last peephole fixed point and after the passes
+  that insert code after a call, so no flag is read across a call or
+  a return while those earlier passes run. `inc_peephole`,
   `carry_inc`, and others leave Z, C, and V different from the code
-  they replace and depend on this. A lowering that reads a flag
-  across operations breaks them. `short_jumps` is the exception: it
-  runs after every such peephole and turns a `JMP` into a branch on a
-  flag that earlier instructions set, so no pass after it may change
-  what an instruction does to the flags. `shared_tails` and
-  `outline_runs` move code whole, and `JSR` and `RTS` keep the flags.
+  they replace and depend on this. A lowering that reads a flag across
+  operations breaks them. `short_jumps` runs after all of these and
+  turns a `JMP` into a branch on a flag that earlier instructions set,
+  so no pass after it may change what an instruction does to the
+  flags. It takes a call to leave every flag unknown, so it never
+  reads the N and Z of a promised call, and it adds and removes no
+  instruction that sets a flag. `check_nz_returns` takes a branch to
+  fall through too, so `short_jumps` makes a branch only where the
+  path into the next instruction, which no run takes, leaves the
+  check's states as they were. `shared_tails` and `outline_runs` move
+  code whole, and `JSR` and `RTS` keep the flags.
 - A `(zp),Y` base is never named by another function's slot, since
   the linker may place that slot elsewhere (`Emitter::pick_symbol`
   in cpp/src/asm_emit.cpp). `asm_aliasing.through_slot_pointer` keeps

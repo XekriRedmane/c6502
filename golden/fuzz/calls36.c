@@ -12,10 +12,11 @@ long f4(unsigned long p0, unsigned char p1, long p2) {
     unsigned char l3 = ((g0) - (((p0) || (l1))));
     return p1;
 }
-bool f3(register unsigned int p0, int * pp) {
+bool f3(register unsigned int p0, int * pp, unsigned char py) {
     int l0 = ((((g0) & (p0))) == ((!g0)));
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(p0);
+    l0 += py + ((((*pp)) % ((1) | 1)));
     return ((((l0) >= (ry))) & (((2) > ((*pp)))));
 }
 struct s1 f2(unsigned int p0, register unsigned int p1, int p2) {
@@ -23,7 +24,7 @@ struct s1 f2(unsigned int p0, register unsigned int p1, int p2) {
     unsigned long l1 = p1;
     unsigned char l2 = ((((l1) >= (32767))) && (((0) & (l0))));
     int box3 = (int)(l0);
-    if (f3(((l2) | (l1)), &box3)) l0 += 3; else l0 ^= 5;
+    if (f3(((l2) | (l1)), &box3, ((1) <= (p0)))) l0 += 3; else l0 ^= 5;
     l0 += box3;
     return (struct s1){(unsigned char)(((signed char)(p1)))};
 }

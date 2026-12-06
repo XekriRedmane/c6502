@@ -14,28 +14,27 @@ __zpabi_f7__p8_4	EQU	$84
 __zpabi_f7__p8_5	EQU	$85
 __zpabi_f7__p8_6	EQU	$86
 __zpabi_f7__p8_7	EQU	$87
-__zpabi_f7__p9	EQU	$88
-__zpabi_f7__p10	EQU	$89
-__zpabi_mix__v_0	EQU	$8A
-__zpabi_mix__v_1	EQU	$8B
-__zpabi_mix__v_2	EQU	$8C
-__zpabi_mix__v_3	EQU	$8D
-__local_main__0	EQU	$8F
-__local_main__1	EQU	$90
-__local_main__2	EQU	$91
-__local_main__3	EQU	$92
-__local_main__l17	EQU	$93
-__local_main__4	EQU	$94
-__local_f7__w14	EQU	$95
-__local_f7__w16	EQU	$96
-__local_f7__l11_0	EQU	$9A
-__local_mix__0	EQU	$9B
-__local_mix__1	EQU	$9C
-__local_mix__2	EQU	$9D
-__local_mix__3	EQU	$9E
+__zpabi_f7__p10	EQU	$88
+__zpabi_mix__v_0	EQU	$89
+__zpabi_mix__v_1	EQU	$8A
+__zpabi_mix__v_2	EQU	$8B
+__zpabi_mix__v_3	EQU	$8C
+__local_main__0	EQU	$8E
+__local_main__1	EQU	$8F
+__local_main__2	EQU	$90
+__local_main__3	EQU	$91
+__local_main__l17	EQU	$92
+__local_main__4	EQU	$93
+__local_f7__w14	EQU	$94
+__local_f7__w16	EQU	$95
+__local_f7__l11_0	EQU	$99
+__local_mix__0	EQU	$9A
+__local_mix__1	EQU	$9B
+__local_mix__2	EQU	$9C
+__local_mix__3	EQU	$9D
 
 ; @zp-link-meta-begin
-; def f7 params=__zpabi_f7__p8_0,__zpabi_f7__p8_1,__zpabi_f7__p8_2,__zpabi_f7__p8_3,__zpabi_f7__p8_4,__zpabi_f7__p8_5,__zpabi_f7__p8_6,__zpabi_f7__p8_7,__zpabi_f7__p9,__zpabi_f7__p10 locals=__local_f7__w14,__local_f7__w16,__local_f7__0,__local_f7__p10,__local_f7__l11_1,__local_f7__l11_0 indirect=false in_cycle=false
+; def f7 params=__zpabi_f7__p8_0,__zpabi_f7__p8_1,__zpabi_f7__p8_2,__zpabi_f7__p8_3,__zpabi_f7__p8_4,__zpabi_f7__p8_5,__zpabi_f7__p8_6,__zpabi_f7__p8_7,__zpabi_f7__p9,__zpabi_f7__p10 locals=__local_f7__w14,__local_f7__w16,__local_f7__0,__local_f7__p10,__local_f7__l11_1,__local_f7__l11_0 indirect=false in_cycle=false param_regs=,,,,,,,,Y,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def main params= locals=__local_main__w20,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__l17,__local_main__4 indirect=false in_cycle=false
@@ -435,7 +434,7 @@ main:
    LDA   g1
    CLC
    ADC   ga3+2
-   STA   __zpabi_f7__p9
+   TAY
    LDA   __local_main__1
    STA   __zpabi_f7__p8_0
    LDA   __local_main__0

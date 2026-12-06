@@ -11,40 +11,39 @@ __zpabi_f0__p0_2	EQU	$82
 __zpabi_f0__p0_3	EQU	$83
 __zpabi_f0__p1_0	EQU	$84
 __zpabi_f0__p1_1	EQU	$85
-__zpabi_f0__p2	EQU	$86
-__zpabi_f1__pp_0	EQU	$87
-__zpabi_f1__pp_1	EQU	$88
-__local_main__0	EQU	$89
-__local_main__1	EQU	$8A
-__local_main__2	EQU	$8B
-__local_main__m_1	EQU	$8C
-__local_main__m_0	EQU	$8D
-__local_main__3	EQU	$8E
-__local_f0__compound_literal	EQU	$91
-__local_f0__0	EQU	$92
-__local_f0__1	EQU	$93
-__local_f0__2	EQU	$94
-__local_f0__it_1	EQU	$97
-__local_f0__it_0	EQU	$98
-__local_f0__l0_3	EQU	$99
-__local_f0__l0_2	EQU	$9A
-__local_f0__l0_1	EQU	$9B
-__local_f0__l0_0	EQU	$9C
-__local_f0__box1	EQU	$9D
-__local_f1__0	EQU	$9F
-__local_f1__1	EQU	$A0
-__local_f1__2	EQU	$A1
-__local_f1__3	EQU	$A2
-__local_f1__4	EQU	$A3
-__local_f1__5	EQU	$A4
-__local_f1__6	EQU	$A5
-__local_f1__7	EQU	$A6
-__local_f1__p0_1	EQU	$A7
-__local_f1__p0_0	EQU	$A8
+__zpabi_f1__pp_0	EQU	$86
+__zpabi_f1__pp_1	EQU	$87
+__local_main__0	EQU	$88
+__local_main__1	EQU	$89
+__local_main__2	EQU	$8A
+__local_main__m_1	EQU	$8B
+__local_main__m_0	EQU	$8C
+__local_main__3	EQU	$8D
+__local_f0__compound_literal	EQU	$90
+__local_f0__0	EQU	$91
+__local_f0__1	EQU	$92
+__local_f0__2	EQU	$93
+__local_f0__it_1	EQU	$96
+__local_f0__it_0	EQU	$97
+__local_f0__l0_3	EQU	$98
+__local_f0__l0_2	EQU	$99
+__local_f0__l0_1	EQU	$9A
+__local_f0__l0_0	EQU	$9B
+__local_f0__box1	EQU	$9C
+__local_f1__0	EQU	$9E
+__local_f1__1	EQU	$9F
+__local_f1__2	EQU	$A0
+__local_f1__3	EQU	$A1
+__local_f1__4	EQU	$A2
+__local_f1__5	EQU	$A3
+__local_f1__6	EQU	$A4
+__local_f1__7	EQU	$A5
+__local_f1__p0_1	EQU	$A6
+__local_f1__p0_0	EQU	$A7
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p2 locals=__local_f0__compound_literal,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__it_1,__local_f0__it_0,__local_f0__l0_3,__local_f0__l0_2,__local_f0__l0_1,__local_f0__l0_0,__local_f0__box1,__local_f0__6 indirect=false in_cycle=false
-; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__pp_0,__zpabi_f1__pp_1 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__5,__local_f1__6,__local_f1__7,__local_f1__p0_1,__local_f1__p0_0 indirect=false in_cycle=false param_regs=A,X,,
+; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p2 locals=__local_f0__compound_literal,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__it_1,__local_f0__it_0,__local_f0__l0_3,__local_f0__l0_2,__local_f0__l0_1,__local_f0__l0_0,__local_f0__box1,__local_f0__6 indirect=false in_cycle=false param_regs=,,,,,,Y
+; def f1 params=__zpabi_f1__pp_0,__zpabi_f1__pp_1,__zpabi_f1__p0_0,__zpabi_f1__p0_1 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__5,__local_f1__6,__local_f1__7,__local_f1__p0_1,__local_f1__p0_0 indirect=false in_cycle=false param_regs=,,A,X
 ; def f2 params=__zpabi_f2__p0 locals=__local_f2__0,__local_f2__p0 indirect=false in_cycle=false param_regs=A
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__m_1,__local_main__m_0,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
 ; call f0 -> f1
@@ -253,7 +252,7 @@ f0:
    LDA   __local_f0__l0_0
    SEC
    SBC   #$07
-   STA   __local_f0__1
+   STA   __local_f0__compound_literal
    LDA   __local_f0__l0_1
    SBC   #$00
    TAX
@@ -261,7 +260,7 @@ f0:
    STA   __zpabi_f1__pp_0
    LDA   #>__local_f0__box1
    STA   __zpabi_f1__pp_1
-   LDA   __local_f0__1
+   LDA   __local_f0__compound_literal
    JSR   f1
    LDA   __local_f0__it_1
    BMI   .sx_neg@14
@@ -361,15 +360,14 @@ main:
 
    LDA   #$F5
    STA   __zpabi_f0__p0_0
+   LDA   #$33
+   STA   __zpabi_f0__p1_0
    LDA   #$00
    STA   __zpabi_f0__p0_1
    STA   __zpabi_f0__p0_2
    STA   __zpabi_f0__p0_3
    STA   __zpabi_f0__p1_1
-   LDA   #$33
-   STA   __zpabi_f0__p1_0
-   LDA   #$30
-   STA   __zpabi_f0__p2
+   LDY   #$30
    JSR   f0
    STA   __local_main__m_0
    STX   __local_main__m_1

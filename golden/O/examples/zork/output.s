@@ -115,9 +115,9 @@ COUT1	EQU	$FDF0
 ; ext WAIT params=__zpabi_WAIT__a param_regs=A
 ; ext branch params=__zpabi_branch__condition param_regs=A
 ; ext do_instruction params=
-; ext get_alphabet params=
-; ext get_next_code_byte params=
-; ext get_next_code_byte2 params=
+; ext get_alphabet params= nz=true
+; ext get_next_code_byte params= nz=true
+; ext get_next_code_byte2 params= nz=true
 ; ext get_next_code_word params=
 ; ext get_next_zchar params= carry=true
 ; ext inc_sector_and_read params= carry=true

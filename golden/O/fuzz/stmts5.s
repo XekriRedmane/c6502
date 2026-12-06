@@ -6,27 +6,27 @@ z3	EQU	$26
 z4	EQU	$28
 z5	EQU	$30
 g1	EQU	$32
-__zpabi_f8__p11	EQU	$80
-__zpabi_f8__pp12_0	EQU	$81
-__zpabi_f8__pp12_1	EQU	$82
-__zpabi_mix__v_0	EQU	$83
-__zpabi_mix__v_1	EQU	$84
-__zpabi_mix__v_2	EQU	$85
-__zpabi_mix__v_3	EQU	$86
-__local_main__0	EQU	$87
-__local_main__1	EQU	$88
-__local_main__2	EQU	$89
-__local_main__l19	EQU	$8B
-__local_f8__w16	EQU	$8F
-__local_f8__0	EQU	$90
-__local_f8__p10	EQU	$92
-__local_mix__0	EQU	$94
-__local_mix__1	EQU	$95
-__local_mix__2	EQU	$96
-__local_mix__3	EQU	$97
+__zpabi_f8__pp12_0	EQU	$80
+__zpabi_f8__pp12_1	EQU	$81
+__zpabi_mix__v_0	EQU	$82
+__zpabi_mix__v_1	EQU	$83
+__zpabi_mix__v_2	EQU	$84
+__zpabi_mix__v_3	EQU	$85
+__local_main__0	EQU	$86
+__local_main__1	EQU	$87
+__local_main__2	EQU	$88
+__local_main__l19	EQU	$8A
+__local_f8__w16	EQU	$8E
+__local_f8__0	EQU	$8F
+__local_f8__p11	EQU	$90
+__local_f8__p10	EQU	$91
+__local_mix__0	EQU	$93
+__local_mix__1	EQU	$94
+__local_mix__2	EQU	$95
+__local_mix__3	EQU	$96
 
 ; @zp-link-meta-begin
-; def f8 params=__zpabi_f8__p9,__zpabi_f8__p10,__zpabi_f8__p11,__zpabi_f8__pp12_0,__zpabi_f8__pp12_1 locals=__local_f8__w16,__local_f8__0,__local_f8__p11,__local_f8__p10,__local_f8__1 indirect=false in_cycle=false param_regs=A,X,,, changes=__zpabi_f8__p11
+; def f8 params=__zpabi_f8__p9,__zpabi_f8__p10,__zpabi_f8__p11,__zpabi_f8__pp12_0,__zpabi_f8__pp12_1 locals=__local_f8__w16,__local_f8__0,__local_f8__p11,__local_f8__p10,__local_f8__1 indirect=false in_cycle=false param_regs=A,X,Y,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -204,6 +204,7 @@ f8:
    SUBROUTINE
 
    STX   __local_f8__p10
+   STY   __local_f8__p11
    LDA   ga6+4
    CLC
    ADC   #$FF
@@ -226,7 +227,7 @@ f8:
    STA   __local_f8__w16
    BEQ   .loop@4_continue
 .f8@rot@0:
-   LDA   __zpabi_f8__p11
+   LDA   __local_f8__p11
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1
@@ -238,7 +239,7 @@ f8:
    STA   gs7+1
    AND   __local_f8__p10
    BNE   .loop@4_break
-   INC   __zpabi_f8__p11
+   INC   __local_f8__p11
    LDA   __local_f8__0
    STA   __local_f8__w16
 .loop@4_continue:
@@ -322,7 +323,7 @@ main:
    LDA   gs7+2
    CLC
    ADC   __local_main__1
-   STA   __zpabi_f8__p11
+   TAY
    LDA   #<__local_main__l19
    STA   __zpabi_f8__pp12_0
    LDA   #>__local_main__l19

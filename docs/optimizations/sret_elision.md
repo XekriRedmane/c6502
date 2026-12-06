@@ -56,8 +56,9 @@ struct cell probe(uint8_t i)
 probe:
    STA   __local_probe__0
    STX   __local_probe__1
-   LDX   #>__local_probe__addr_%15
+   STY   __local_probe__i
    LDA   #<__local_probe__addr_%15
+   LDX   #>__local_probe__addr_%15
    JSR   at
    LDA   __local_probe__addr_%15
    STA   __local_probe__compound_literal_0
@@ -66,7 +67,7 @@ probe:
    LDA   __local_probe__addr_%15+2
    STA   __local_probe__compound_literal_2
    BEQ   .if_end@4
-   LDA   __zpabi_at__i
+   LDA   __local_probe__i
    CMP   px
    BNE   .if_end@4
    LDA   #$2F
@@ -91,11 +92,12 @@ probe:
 probe:
    STA   __local_probe__0
    STX   __local_probe__1
+   STY   __local_probe__compound_literal_1
    JSR   at
    LDY   #$02
    LDA   (__local_probe__0),Y
    BEQ   .if_end@4
-   LDA   __zpabi_at__i
+   LDA   __local_probe__compound_literal_1
    CMP   px
    BNE   .if_end@4
    LDA   #$2F
@@ -109,7 +111,11 @@ These are two complete compiles, with the pass turned off and on, and
 `...` marks the lines they share. `c` lives in the storage of
 `probe`'s caller. A and X still hold its address at the `JSR`, so `at`
 writes it there, `c.open` is read through the pointer, and `return c`
-has nothing left to copy. `probe` goes from 64 bytes to 36.
+has nothing left to copy. `probe` goes from 66 bytes to 38. `i`
+arrives in Y. With the pass on, the byte that keeps `i` is named
+after the `0x2F` literal, because a pool byte takes the name of the
+first source variable colored to it, and the literal's own stores go
+straight through the pointer.
 
 ## How it works
 

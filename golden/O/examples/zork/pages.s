@@ -93,8 +93,8 @@ COUT1	EQU	$FDF0
 
 ; @zp-link-meta-begin
 ; def find_index_of_page_table params=__zpabi_find_index_of_page_table__page_0,__zpabi_find_index_of_page_table__page_1 locals=__local_find_index_of_page_table__compound_literal_1,__local_find_index_of_page_table__compound_literal_0,__local_find_index_of_page_table__page_1,__local_find_index_of_page_table__page_0 indirect=false in_cycle=false param_regs=A,X carry=true
-; def get_next_code_byte params= locals=__local_get_next_code_byte__found_1,__local_get_next_code_byte__page,__local_get_next_code_byte__found_0,__local_get_next_code_byte__0 indirect=false in_cycle=false
-; def get_next_code_byte2 params= locals=__local_get_next_code_byte2__found_1,__local_get_next_code_byte2__page,__local_get_next_code_byte2__found_0,__local_get_next_code_byte2__0 indirect=false in_cycle=false
+; def get_next_code_byte params= locals=__local_get_next_code_byte__found_1,__local_get_next_code_byte__page,__local_get_next_code_byte__found_0,__local_get_next_code_byte__0 indirect=false in_cycle=false nz=true
+; def get_next_code_byte2 params= locals=__local_get_next_code_byte2__found_1,__local_get_next_code_byte2__page,__local_get_next_code_byte2__found_0,__local_get_next_code_byte2__0 indirect=false in_cycle=false nz=true
 ; def get_next_code_word params= locals=__local_get_next_code_word__0,__local_get_next_code_word__1 indirect=false in_cycle=false
 ; def load_address params=__zpabi_load_address__addr_0,__zpabi_load_address__addr_1 locals=__local_load_address__addr_1 indirect=false in_cycle=false param_regs=A,X
 ; def load_packed_address params=__zpabi_load_packed_address__addr_0,__zpabi_load_packed_address__addr_1 locals=__local_load_packed_address__addr_1 indirect=false in_cycle=false param_regs=A,X
@@ -117,7 +117,7 @@ COUT1	EQU	$FDF0
 ; ext dump_buffer_to_printer params=
 ; ext dump_buffer_to_screen params=
 ; ext dump_buffer_with_more params=
-; ext get_alphabet params=
+; ext get_alphabet params= nz=true
 ; ext get_next_zchar params= carry=true
 ; ext home params=
 ; ext inc_sector_and_read params= carry=true

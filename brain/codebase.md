@@ -20,6 +20,7 @@
 - [[codebase/reducing-ir-check-failures]]
 - [[codebase/size-table-and-link]]
 - [[codebase/t3-restarts]]
+- [[codebase/tac-loop-shapes]]
 - [[codebase/tac-interpreter]]
 - [[codebase/type-checker-rechecks]]
 - [[codebase/user-docs]]

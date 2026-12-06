@@ -137,9 +137,9 @@ COUT1	EQU	$FDF0
 ; ext dump_buffer_to_printer params=
 ; ext dump_buffer_to_screen params=
 ; ext dump_buffer_with_more params=
-; ext get_alphabet params=
-; ext get_next_code_byte params=
-; ext get_next_code_byte2 params=
+; ext get_alphabet params= nz=true
+; ext get_next_code_byte params= nz=true
+; ext get_next_code_byte2 params= nz=true
 ; ext get_next_code_word params=
 ; ext get_next_zchar params= carry=true
 ; ext home params=

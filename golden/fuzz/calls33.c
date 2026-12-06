@@ -8,8 +8,9 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-bool f3(register int p0, int p1, long p2) {
+static bool f3(register int p0, int p1, long p2, unsigned char py) {
     int l0 = ((((p0) || (g2))) - (((signed char)(p2))));
+    l0 += py + (l0);
     l0 += rec(3, (int)(g2));
     return ((((l0) + (p0))) || (((p0) + (p1))));
 }

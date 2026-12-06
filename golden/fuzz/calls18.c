@@ -6,15 +6,16 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-[[c6502::return_bool_in_carry]] bool f3(register unsigned int p0, _BitInt(14) p1, int * pp) {
+[[c6502::return_bool_in_carry]] static bool f3(register unsigned int p0, _BitInt(14) p1, int * pp, unsigned char py) {
     unsigned char l0 = g0;
     int l1 = ((((l0) / ((l0) | 1))) != (((g0) * (l0))));
     int l2 = ((g0) || (255));
     *pp += (int)(((l2) != (1)));
+    l0 += py + (((2) & (l2)));
     l1 += rec(3, (int)(((g0) > (l2))));
     return (*pp);
 }
-bool f2(int p0, unsigned int p1, int * pp) {
+static bool f2(int p0, unsigned int p1, int * pp) {
     signed char l0 = ((((255) || (g0))) != (((g0) <= (p1))));
     _BitInt(14) l1 = ((((p1) != (7))) || (100));
     int l2 = ((((l1) % ((p1) | 1))) * ((~g0)));
@@ -22,7 +23,7 @@ bool f2(int p0, unsigned int p1, int * pp) {
     *pp += (int)(((int)(g0)));
     return ((l2) * (((1000) ^ (p1))));
 }
-long f1(long p0) {
+static long f1(long p0) {
     unsigned long l0 = 1;
     unsigned int l1 = ((((255) == (7))) * (((3) + (p0))));
     _BitInt(22) l2 = ((g0) + (l0));
@@ -35,14 +36,15 @@ long f1(long p0) {
     l0 += rec(3, (int)(l2));
     return ((3) & (l2));
 }
-_BitInt(14) f0(register _BitInt(14) p0) {
+static _BitInt(14) f0(register _BitInt(14) p0, unsigned char py) {
     _BitInt(14) l0 = g0;
     _BitInt(14) l1 = g0;
+    l0 += py + (((p0) <= (l0)));
     l1 += rec(3, (int)(l0));
     return ((((3) % ((p0) | 1))) | (((unsigned long)(7))));
 }
 int main(void) {
-    long r = (long)f0(244);
+    long r = (long)f0(244, 13);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));
 }

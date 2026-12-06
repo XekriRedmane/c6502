@@ -22,10 +22,9 @@ __local_test_copy__c	EQU	$8C
 __local_validate_array__0	EQU	$90
 __local_validate_array__1	EQU	$91
 __local_validate_array__2	EQU	$92
-__local_validate_array__i_1	EQU	$93
-__local_validate_array__i_0	EQU	$94
-__local_validate_array__char_array_1	EQU	$95
-__local_validate_array__char_array_0	EQU	$96
+__local_validate_array__i	EQU	$93
+__local_validate_array__char_array	EQU	$94
+__local_validate_array__3	EQU	$95
 
 ; @zp-link-meta-begin
 ; def increment_y params= locals= indirect=false in_cycle=false
@@ -35,7 +34,7 @@ __local_validate_array__char_array_0	EQU	$96
 ; def test_copy_to_offset params= locals=__local_test_copy_to_offset__0,__local_test_copy_to_offset__1,__local_test_copy_to_offset__2,__local_test_copy_to_offset__container,__local_test_copy_to_offset__4,__local_test_copy_to_offset__5,__local_test_copy_to_offset__6,__local_test_copy_to_offset__7,__local_test_copy_to_offset__8,__local_test_copy_to_offset__9 indirect=false in_cycle=false
 ; def test_load params= locals=__local_test_load__a_2,__local_test_load__a_1,__local_test_load__a_0 indirect=false in_cycle=false
 ; def test_store params= locals=__local_test_store__0,__local_test_store__1,__local_test_store__2,__local_test_store__struct_array,__local_test_store__4,__local_test_store__5,__local_test_store__6,__local_test_store__7,__local_test_store__8,__local_test_store__9,__local_test_store__10,__local_test_store__11 indirect=false in_cycle=false
-; def validate_array params=__zpabi_validate_array__char_array_0,__zpabi_validate_array__char_array_1,__zpabi_validate_array__start_0,__zpabi_validate_array__start_1,__zpabi_validate_array__code_0,__zpabi_validate_array__code_1 locals=__local_validate_array__0,__local_validate_array__1,__local_validate_array__2,__local_validate_array__i_1,__local_validate_array__i_0,__local_validate_array__char_array_1,__local_validate_array__char_array_0 indirect=false in_cycle=false param_regs=A,X,,,,
+; def validate_array params=__zpabi_validate_array__char_array_0,__zpabi_validate_array__char_array_1,__zpabi_validate_array__start_0,__zpabi_validate_array__start_1,__zpabi_validate_array__code_0,__zpabi_validate_array__code_1 locals=__local_validate_array__0,__local_validate_array__1,__local_validate_array__2,__local_validate_array__i,__local_validate_array__char_array,__local_validate_array__3 indirect=false in_cycle=false param_regs=A,X,,,,
 ; def validate_static params=__zpabi_validate_static__start_0,__zpabi_validate_static__start_1,__zpabi_validate_static__code_0,__zpabi_validate_static__code_1 locals=__local_validate_static__start_1 indirect=false in_cycle=false param_regs=A,X,,
 ; ext exit params=__zpabi_exit__status_0,__zpabi_exit__status_1 param_regs=A,X
 ; call main -> increment_y
@@ -79,55 +78,36 @@ __local_validate_array__char_array_0	EQU	$96
 validate_array:
    SUBROUTINE
 
-   STA   __local_validate_array__char_array_0
-   STX   __local_validate_array__char_array_1
-   LDA   #$00
-   STA   __local_validate_array__i_0
+   STA   __local_validate_array__char_array
+   STX   __local_validate_array__3
    LDY   #$00
-   STY   __local_validate_array__i_1
+   STY   __local_validate_array__i
 .loop@0_start:
-   LDA   __local_validate_array__i_0
-   SEC
-   SBC   #$03
-   LDA   __local_validate_array__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
-   LDA   __local_validate_array__char_array_0
-   CLC
-   ADC   __local_validate_array__i_0
-   STA   __local_validate_array__0
-   LDA   __local_validate_array__char_array_1
-   ADC   __local_validate_array__i_1
-   STA   __local_validate_array__1
-   LDY   #$00
-   LDA   (__local_validate_array__0),Y
+   LDY   __local_validate_array__i
+   LDA   (__local_validate_array__char_array),Y
    STA   __local_validate_array__2
-   LDA   __zpabi_validate_array__start_0
+   TYA
    CLC
-   ADC   __local_validate_array__i_0
+   ADC   __zpabi_validate_array__start_0
    STA   __local_validate_array__1
    LDA   __zpabi_validate_array__start_1
-   ADC   __local_validate_array__i_1
+   ADC   #$00
    STA   __local_validate_array__0
    LDA   #$00
    CMP   __local_validate_array__0
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   __local_validate_array__2
    CMP   __local_validate_array__1
    BEQ   .if_end@0
-.jcmp_skip@1:
+.jcmp_skip@0:
    LDX   __zpabi_validate_array__code_1
    LDA   __zpabi_validate_array__code_0
    JSR   exit
 .if_end@0:
-   INC   __local_validate_array__i_0
+   INC   __local_validate_array__i
+   LDA   __local_validate_array__i
+   CMP   #$03
    BNE   .loop@0_start
-   INC   __local_validate_array__i_1
-   JMP   .loop@0_start
-.loop@0_break:
    RTS
 
 increment_y:
@@ -420,9 +400,9 @@ test_copy_to_offset:
    LDA   #>__local_test_copy_to_offset__container
    STA   __local_test_copy_to_offset__1
    INC   __local_test_copy_to_offset__0
-   BNE   .inc_done@1
+   BNE   .inc_done@0
    INC   __local_test_copy_to_offset__1
-.inc_done@1:
+.inc_done@0:
    LDA   __local_test_copy_to_offset__0
    STA   DPTR
    LDA   __local_test_copy_to_offset__1

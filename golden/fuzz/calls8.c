@@ -18,7 +18,7 @@ signed char f3(long p0, unsigned int p1) {
     l0 += rec(3, (int)(g1));
     return p0;
 }
-unsigned int f2(void) {
+static unsigned int f2(void) {
     unsigned long l0 = ((((g1) && (g0))) - (((g0) << ((g0) & 7))));
     unsigned int l1 = l0;
     unsigned int l2 = g1;

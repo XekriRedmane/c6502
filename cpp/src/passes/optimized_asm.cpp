@@ -24,9 +24,11 @@
 #include "passes/long_branches.h"
 #include "passes/loop_counter_to_x.h"
 #include "passes/loop_invariant_a.h"
+#include "passes/nz_return.h"
 #include "passes/outline_runs.h"
 #include "passes/peephole_fixedpoint.h"
 #include "passes/promote_loop_carried_to_a.h"
+#include "passes/redundant_compare.h"
 #include "passes/ret_slot_coalescing.h"
 #include "passes/rotate_loop_test.h"
 #include "passes/short_jumps.h"
@@ -83,16 +85,21 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = apply_jump_tables(std::move(prog));
   pass_order::ran("copy_through_index");
   prog = apply_copy_through_index(std::move(prog), ctx, &args.slot_symbols);
+  const NameSet nz = ctx.nz_returns != nullptr ? *ctx.nz_returns : NameSet{};
+  pass_order::ran("nz_returns");
+  prog = apply_nz_returns(std::move(prog), nz, args.noreturn);
+  prog = apply_tests_after_nz_calls(std::move(prog), ctx);
   pass_order::ran("long_branches");
   prog = expand_long_branches(std::move(prog));
   pass_order::ran("short_jumps");
-  prog = apply_short_jumps(std::move(prog));
+  prog = apply_short_jumps(std::move(prog), nz, args.noreturn);
   pass_order::ran("shared_tails");
   prog = apply_shared_tails(std::move(prog), &args.zp_names, args.slot_addrs,
                             &out.new_functions);
   pass_order::ran("outline_runs");
   prog = apply_outline_runs(std::move(prog), &args.zp_names, args.slot_addrs,
                             &out.new_functions);
+  check_nz_returns(prog, nz, args.noreturn);
   out.prog = std::move(prog);
   return out;
 }

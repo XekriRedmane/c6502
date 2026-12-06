@@ -1,17 +1,18 @@
 signed char g0 = 65;
 signed char g1 = 126;
 unsigned int g2 = 120;
-long f3(void) {
+static long f3(void) {
     long l0 = g0;
     unsigned int l1 = ((((1) / ((g2) | 1))) | (((32767) && (255))));
     int l2 = 1000;
     long l3 = ((((l2) > (l1))) & (g0));
     return ((l2) + (((l2) ^ (l1))));
 }
-signed char f2(signed char p0, signed char p1, int * pp) {
+signed char f2(int * pp, signed char p0, signed char p1, unsigned char py) {
     unsigned int l0 = ((((g2) <= (p0))) | (((32767) || (32767))));
     unsigned int l1 = ((((255) >= (g0))) ^ (((g2) + (g2))));
     *pp += (int)(((g2) << ((l1) & 7)));
+    l0 += py + (((l1) <= (g0)));
     return 1;
 }
 [[c6502::return_bool_in_carry]] bool f1(register int p0, unsigned long p1, unsigned char p2) {
@@ -20,7 +21,7 @@ signed char f2(signed char p0, signed char p1, int * pp) {
     l0 ^= f3();
     g0 += l0;
     int box2 = (int)(l0);
-    l0 ^= f2(7, ((ry) >> ((p0) & 7)), &box2);
+    l0 ^= f2(&box2, 7, ((ry) >> ((p0) & 7)), ((1000) <= (7)));
     l0 += box2;
     return g0;
 }

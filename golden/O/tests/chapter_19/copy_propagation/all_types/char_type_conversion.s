@@ -2,18 +2,18 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__zpabi_print_some_chars__c	EQU	$80
-__zpabi_print_some_chars__d	EQU	$81
-__local_target__c	EQU	$84
-__local_callee__0	EQU	$85
+__zpabi_print_some_chars__d	EQU	$80
+__local_target__c	EQU	$83
+__local_callee__0	EQU	$84
+__local_print_some_chars__c	EQU	$84
+__local_callee__s	EQU	$85
 __local_print_some_chars__b	EQU	$85
-__local_callee__s	EQU	$86
-__local_callee__c	EQU	$87
+__local_callee__c	EQU	$86
 
 ; @zp-link-meta-begin
 ; def callee params=__zpabi_callee__c,__zpabi_callee__s locals=__local_callee__0,__local_callee__s,__local_callee__c indirect=false in_cycle=false param_regs=A,X
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
-; def print_some_chars params=__zpabi_print_some_chars__a,__zpabi_print_some_chars__b,__zpabi_print_some_chars__c,__zpabi_print_some_chars__d locals=__local_print_some_chars__b,__local_print_some_chars__a indirect=false in_cycle=false param_regs=A,X,,
+; def print_some_chars params=__zpabi_print_some_chars__a,__zpabi_print_some_chars__b,__zpabi_print_some_chars__c,__zpabi_print_some_chars__d locals=__local_print_some_chars__c,__local_print_some_chars__b,__local_print_some_chars__a indirect=false in_cycle=false param_regs=A,X,Y,
 ; def target params=__zpabi_target__c,__zpabi_target__s locals=__local_target__s,__local_target__c indirect=false in_cycle=false param_regs=A,X
 ; ext putchar params=__zpabi_putchar__c_0,__zpabi_putchar__c_1 param_regs=A,X
 ; call main -> target
@@ -31,13 +31,14 @@ print_some_chars:
    SUBROUTINE
 
    STX   __local_print_some_chars__b
+   STY   __local_print_some_chars__c
    LDX   #$00
    JSR   putchar
    LDX   #$00
    LDA   __local_print_some_chars__b
    JSR   putchar
    LDX   #$00
-   LDA   __zpabi_print_some_chars__c
+   LDA   __local_print_some_chars__c
    JSR   putchar
    LDX   #$00
    LDA   __zpabi_print_some_chars__d
@@ -74,9 +75,9 @@ target:
    SUBROUTINE
 
    STA   __local_target__c
-   STA   __zpabi_print_some_chars__c
    STX   __zpabi_print_some_chars__d
    LDX   #$42
+   LDY   __local_target__c
    LDA   #$43
    JSR   print_some_chars
    LDX   __local_target__c

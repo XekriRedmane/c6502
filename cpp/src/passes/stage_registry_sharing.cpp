@@ -132,6 +132,11 @@ struct LinkMetadataC {
       ListOf<Str>::encode(out, d.changes);
       out += ", \"carry\": ";
       BoolC::encode(out, d.carry);
+      // Written only when set, so the frozen records, which predate the
+      // field, read the same.
+      if (d.nz) {
+        out += ", \"nz\": true";
+      }
       out += "}}";
     }
     out += "], \"externs\": [";
@@ -152,6 +157,9 @@ struct LinkMetadataC {
       Pinned::encode(out, e.pinned);
       out += ", \"carry\": ";
       BoolC::encode(out, e.carry);
+      if (e.nz) {
+        out += ", \"nz\": true";
+      }
       out += "}}";
     }
     out += "], \"calls\": ";

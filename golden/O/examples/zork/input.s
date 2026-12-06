@@ -113,7 +113,7 @@ COUT	EQU	$FDED
 COUT1	EQU	$FDF0
 
 ; @zp-link-meta-begin
-; def get_alphabet_for_char params=__zpabi_get_alphabet_for_char__c locals=__local_get_alphabet_for_char__c indirect=false in_cycle=false param_regs=A
+; def get_alphabet_for_char params=__zpabi_get_alphabet_for_char__c locals=__local_get_alphabet_for_char__c indirect=false in_cycle=false param_regs=A nz=true
 ; def get_dictionary_addr params= locals=__local_get_dictionary_addr__0,__local_get_dictionary_addr__1 indirect=false in_cycle=false
 ; def instr_sread params= locals=__local_instr_sread__z,__local_instr_sread__dest,__local_instr_sread__left,__local_instr_sread__0,__local_instr_sread__1,__local_instr_sread__2,__local_instr_sread__index indirect=false in_cycle=false
 ; def is_dict_separator params=__zpabi_is_dict_separator__c locals=__local_is_dict_separator__0,__local_is_dict_separator__n,__local_is_dict_separator__1,__local_is_dict_separator__2,__local_is_dict_separator__c indirect=false in_cycle=false param_regs=A carry=true
@@ -139,9 +139,9 @@ COUT1	EQU	$FDF0
 ; ext dump_buffer_to_printer params=
 ; ext dump_buffer_to_screen params=
 ; ext dump_buffer_with_more params=
-; ext get_alphabet params=
-; ext get_next_code_byte params=
-; ext get_next_code_byte2 params=
+; ext get_alphabet params= nz=true
+; ext get_next_code_byte params= nz=true
+; ext get_next_code_byte2 params= nz=true
 ; ext get_next_code_word params=
 ; ext get_next_zchar params= carry=true
 ; ext home params=

@@ -8,7 +8,7 @@ signed char g1 = 37;
     register unsigned char ry = (unsigned char)(l0);
     return ((int)(((g0) <= (l2))));
 }
-[[c6502::return_bool_in_carry]] bool f1(long p0, long p1, unsigned long p2, int * pp) {
+[[c6502::return_bool_in_carry]] static bool f1(long p0, long p1, unsigned long p2, int * pp) {
     unsigned long l0 = ((unsigned int)(((g0) == (p0))));
     unsigned int l1 = ((((p0) << ((l0) & 7))) > (((0) << ((p0) & 7))));
     register unsigned char ry = (unsigned char)(l0);

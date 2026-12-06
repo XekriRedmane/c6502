@@ -655,7 +655,7 @@ f1:
 f0:
    SUBROUTINE
 
-   ; prologue: 3 arg bytes, 7 local bytes, 7 callee-saved bytes
+   ; prologue: 4 arg bytes, 7 local bytes, 7 callee-saved bytes
    SEC
    LDA   SSP
    SBC   #$09
@@ -864,7 +864,7 @@ f0:
    STA   $C6
    CLC
    LDA   FP
-   ADC   #$0C
+   ADC   #$0D
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -885,7 +885,7 @@ main:
 
    SEC
    LDA   SSP
-   SBC   #$03
+   SBC   #$04
    STA   SSP
    LDA   SSP+1
    SBC   #$00
@@ -897,6 +897,9 @@ main:
    INY
    STA   (SSP),Y
    LDA   #$1B
+   INY
+   STA   (SSP),Y
+   LDA   #$EC
    INY
    STA   (SSP),Y
    JSR   f0

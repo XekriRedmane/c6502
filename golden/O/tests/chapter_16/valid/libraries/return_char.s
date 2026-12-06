@@ -4,9 +4,9 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 
 ; @zp-link-meta-begin
-; def return_char params= locals= indirect=false in_cycle=false
-; def return_schar params= locals= indirect=false in_cycle=false
-; def return_uchar params= locals= indirect=false in_cycle=false
+; def return_char params= locals= indirect=false in_cycle=false nz=true
+; def return_schar params= locals= indirect=false in_cycle=false nz=true
+; def return_uchar params= locals= indirect=false in_cycle=false nz=true
 ; item return_char section=.text local=false zero=false
 ; item return_schar section=.text local=false zero=false
 ; item return_uchar section=.text local=false zero=false

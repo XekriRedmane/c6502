@@ -25,7 +25,7 @@ __local_mix__2	EQU	$8F
 __local_mix__3	EQU	$90
 
 ; @zp-link-meta-begin
-; def f14 params=__zpabi_f14__p15 locals=__local_f14__0,__local_f14__1 indirect=false in_cycle=false param_regs=A
+; def f14 params=__zpabi_f14__p15 locals=__local_f14__0,__local_f14__1 indirect=false in_cycle=false param_regs=A nz=true
 ; def f20 params= locals=__local_f20__l22,__local_f20__0,__local_f20__1,__local_f20__2,__local_f20__3 indirect=false in_cycle=false
 ; def f9 params= locals=__local_f9__i13,__local_f9__0,__local_f9__1,__local_f9__2,__local_f9__i12 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
@@ -415,7 +415,6 @@ f20:
    LDA   g4
    JSR   f14
    STA   __local_f20__l22
-   ORA   #$00
    BMI   .sx_neg@20
    LDA   #$00
    BEQ   .sx_done@21

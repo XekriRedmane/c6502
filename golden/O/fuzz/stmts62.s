@@ -39,8 +39,8 @@ __local_mix__2	EQU	$A0
 __local_mix__3	EQU	$A1
 
 ; @zp-link-meta-begin
-; def f12 params=__zpabi_f12__p13_0,__zpabi_f12__p13_1,__zpabi_f12__p13_2,__zpabi_f12__p13_3,__zpabi_f12__p14_0,__zpabi_f12__p14_1,__zpabi_f12__p14_2,__zpabi_f12__p14_3 locals=__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3 indirect=false in_cycle=false
-; def f18 params=__zpabi_f18__p19 locals=__local_f18__w24,__local_f18__0,__local_f18__1,__local_f18__2,__local_f18__l22,__local_f18__p19,__local_f18__3 indirect=false in_cycle=false param_regs=A
+; def f12 params=__zpabi_f12__p13_0,__zpabi_f12__p13_1,__zpabi_f12__p13_2,__zpabi_f12__p13_3,__zpabi_f12__p14_0,__zpabi_f12__p14_1,__zpabi_f12__p14_2,__zpabi_f12__p14_3 locals=__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3 indirect=false in_cycle=false nz=true
+; def f18 params=__zpabi_f18__p19 locals=__local_f18__w24,__local_f18__0,__local_f18__1,__local_f18__2,__local_f18__l22,__local_f18__p19,__local_f18__3 indirect=false in_cycle=false param_regs=A nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -478,7 +478,6 @@ f18:
    STA   __zpabi_f12__p14_1
    JSR   f12
    STA   __local_f18__w24
-   ORA   #$00
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15

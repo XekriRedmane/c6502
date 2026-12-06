@@ -11,39 +11,37 @@ __zpabi_f23__p25_0	EQU	$80
 __zpabi_f23__p25_1	EQU	$81
 __zpabi_f15__p17_0	EQU	$82
 __zpabi_f15__p17_1	EQU	$83
-__zpabi_f15__p18	EQU	$84
-__zpabi_mix__v_0	EQU	$85
-__zpabi_mix__v_1	EQU	$86
-__zpabi_mix__v_2	EQU	$87
-__zpabi_mix__v_3	EQU	$88
-__local_f23__0	EQU	$89
-__local_main__w30	EQU	$89
-__local_main__0	EQU	$8A
-__local_f23__2	EQU	$8B
-__local_main__1	EQU	$8B
-__local_f23__3	EQU	$8C
-__local_main__2	EQU	$8C
-__local_main__l27_1	EQU	$8D
-__local_main__l27_0	EQU	$8E
-__local_f23__p24_1	EQU	$91
-__local_f23__p24_0	EQU	$92
-__local_f15__1	EQU	$94
-__local_f15__w22	EQU	$95
-__local_f15__2	EQU	$96
-__local_f15__6	EQU	$9A
-__local_f15__l20	EQU	$9B
-__local_f8__0	EQU	$9D
-__local_f8__pp9	EQU	$9E
-__local_f8__1	EQU	$9F
-__local_mix__0	EQU	$A0
-__local_mix__1	EQU	$A1
-__local_mix__2	EQU	$A2
-__local_mix__3	EQU	$A3
+__zpabi_mix__v_0	EQU	$84
+__zpabi_mix__v_1	EQU	$85
+__zpabi_mix__v_2	EQU	$86
+__zpabi_mix__v_3	EQU	$87
+__local_f23__0	EQU	$88
+__local_main__w30	EQU	$88
+__local_main__0	EQU	$89
+__local_f23__2	EQU	$8A
+__local_main__1	EQU	$8A
+__local_main__2	EQU	$8B
+__local_main__l27_1	EQU	$8C
+__local_main__l27_0	EQU	$8D
+__local_f23__p24_1	EQU	$90
+__local_f23__p24_0	EQU	$91
+__local_f15__1	EQU	$93
+__local_f15__w22	EQU	$94
+__local_f15__2	EQU	$95
+__local_f15__6	EQU	$99
+__local_f15__l20	EQU	$9A
+__local_f8__0	EQU	$9C
+__local_f8__pp9	EQU	$9D
+__local_f8__1	EQU	$9E
+__local_mix__0	EQU	$9F
+__local_mix__1	EQU	$A0
+__local_mix__2	EQU	$A1
+__local_mix__3	EQU	$A2
 
 ; @zp-link-meta-begin
-; def f15 params=__zpabi_f15__p16_0,__zpabi_f15__p16_1,__zpabi_f15__p17_0,__zpabi_f15__p17_1,__zpabi_f15__p18 locals=__local_f15__0,__local_f15__1,__local_f15__w22,__local_f15__2,__local_f15__3,__local_f15__4,__local_f15__5,__local_f15__6,__local_f15__l20,__local_f15__8 indirect=false in_cycle=false param_regs=A,X,,,
-; def f23 params=__zpabi_f23__p24_0,__zpabi_f23__p24_1,__zpabi_f23__p25_0,__zpabi_f23__p25_1 locals=__local_f23__0,__local_f23__1,__local_f23__2,__local_f23__3,__local_f23__4,__local_f23__5,__local_f23__6,__local_f23__7,__local_f23__p24_1,__local_f23__p24_0 indirect=false in_cycle=false param_regs=A,X,,
-; def f8 params=__zpabi_f8__pp9_0,__zpabi_f8__pp9_1 locals=__local_f8__0,__local_f8__pp9,__local_f8__1 indirect=false in_cycle=false param_regs=A,X
+; def f15 params=__zpabi_f15__p16_0,__zpabi_f15__p16_1,__zpabi_f15__p17_0,__zpabi_f15__p17_1,__zpabi_f15__p18 locals=__local_f15__0,__local_f15__1,__local_f15__w22,__local_f15__2,__local_f15__3,__local_f15__4,__local_f15__5,__local_f15__6,__local_f15__l20,__local_f15__8 indirect=false in_cycle=false param_regs=A,X,,,Y
+; def f23 params=__zpabi_f23__p24_0,__zpabi_f23__p24_1,__zpabi_f23__p25_0,__zpabi_f23__p25_1 locals=__local_f23__0,__local_f23__1,__local_f23__2,__local_f23__3,__local_f23__4,__local_f23__5,__local_f23__6,__local_f23__7,__local_f23__p24_1,__local_f23__p24_0 indirect=false in_cycle=false param_regs=A,X,, nz=true
+; def f8 params=__zpabi_f8__pp9_0,__zpabi_f8__pp9_1 locals=__local_f8__0,__local_f8__pp9,__local_f8__1 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
@@ -276,7 +274,6 @@ f15:
    LDA   #<__local_f15__l20
    JSR   f8
    STA   __zpabi_mix__v_0
-   ORA   #$00
    BMI   .sx_neg@2
    LDA   #$00
    BEQ   .sx_done@3
@@ -439,25 +436,20 @@ f23:
    SBC   gs5+2
    TYA
    ROL
-   STA   __local_f23__3
+   STA   __local_f23__2
    LDA   z3
    ORA   z3+1
    BEQ   .and_false@9
    LDA   g1
    BEQ   .and_false@9
-   LDA   #$01
-   STA   __zpabi_f15__p18
-   BNE   .and_end@10
+   INY
 .and_false@9:
-   LDA   #$00
-   STA   __zpabi_f15__p18
-.and_end@10:
    LDA   z3
    STA   __zpabi_f15__p17_0
    LDA   z3+1
    STA   __zpabi_f15__p17_1
+   LDA   __local_f23__2
    LDX   #$00
-   LDA   __local_f23__3
    JSR   f15
    LDA   gs5+1
    RTS

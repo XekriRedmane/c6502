@@ -7,11 +7,11 @@ struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 184;
 unsigned int g1 = 122;
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
-struct s2 f3(signed char p0, long p1) {
+static struct s2 f3(signed char p0, long p1) {
     int l0 = ((((g0) ^ (p1))) || (((p0) && (g0))));
     return (struct s2){(unsigned char)(((p0) || (((g0) < (g1))))), (signed char)(l0)};
 }
-signed char f2(int p0, unsigned char p1, int * pp) {
+static signed char f2(int p0, unsigned char p1, int * pp) {
     int l0 = p1;
     int l1 = ((p1) * (g0));
     *pp += (int)(((g0) < (g0)));

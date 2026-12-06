@@ -6,24 +6,26 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 26;
 signed char g1 = 93;
-struct s4 f5(signed char p0, unsigned long p1, int * pp) {
+struct s4 f5(signed char p0, unsigned long p1, int * pp, unsigned char py) {
     unsigned long l0 = ((((p0) ^ (g1))) <= (((g0) ^ (0))));
     unsigned char l1 = ((p0) - (((p1) | (7))));
     *pp += (int)(((p0) | (l0)));
+    l0 += py + (((g1) % ((0) | 1)));
     return (struct s4){(unsigned char)(p1), (int)(255)};
 }
-[[c6502::return_bool_in_carry]] bool f4(unsigned long p0, long p1, long p2, signed char p3, int * pp) {
+[[c6502::return_bool_in_carry]] bool f4(unsigned long p0, long p1, long p2, signed char p3, int * pp, unsigned char py) {
     long l0 = ((p0) >= (((g1) << ((p3) & 7))));
     *pp += (int)(((p1) / ((g1) | 1)));
+    l0 += py + (((p3) / ((l0) | 1)));
     int box5 = (int)(l0);
-    struct s4 (*fp)(signed char, unsigned long, int *) = f5;
-    struct s4 t0 = fp(((p2) | (p3)), ((int)(p1)), &box5);
+    struct s4 (*fp)(signed char, unsigned long, int *, unsigned char) = f5;
+    struct s4 t0 = fp(((p2) | (p3)), ((int)(p1)), &box5, p1);
     l0 ^= ((long)t0.a + (long)t0.b);
     l0 += box5;
     g1 += l0;
     return ((((p1) < (g0))) && ((!0)));
 }
-bool f3(long p0, register unsigned char p1, register signed char p2) {
+static bool f3(long p0, register unsigned char p1, register signed char p2) {
     unsigned long l0 = ((((g1) > (p1))) << (((~7)) & 7));
     unsigned char l1 = ((((7) && (2))) && (p1));
     int l2 = 1;
@@ -34,13 +36,14 @@ bool f3(long p0, register unsigned char p1, register signed char p2) {
     long l0 = ((((255) & (p1))) >> ((((255) & (p0))) & 7));
     if (f3(((32767) == (32767)), ((int)(l0)), g0)) l0 += 3; else l0 ^= 5;
     int box5 = (int)(l0);
-    struct s4 (*fp)(signed char, unsigned long, int *) = f5;
-    l0 ^= (fp(((p2) - (g1)), p0, &box5)).a;
+    struct s4 (*fp)(signed char, unsigned long, int *, unsigned char) = f5;
+    l0 ^= (fp(((p2) - (g1)), p0, &box5, ((g1) >= (p0)))).a;
     l0 += box5;
     return ((p1) + (((g0) * (l0))));
 }
-int f1(long p0, unsigned long p1) {
+int f1(long p0, unsigned long p1, unsigned char py) {
     int l0 = (((~g0)) / ((((g0) ^ (g0))) | 1));
+    l0 += py + (((7) * (g1)));
     l0 ^= f2(p1, g0, p1);
     return ((((p0) >= (g0))) & (((3) == (g0))));
 }

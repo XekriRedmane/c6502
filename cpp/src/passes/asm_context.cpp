@@ -49,6 +49,16 @@ bool AsmContext::in_pointer_proof(std::string_view name) const {
          pointer_proof->find(name) != pointer_proof->end();
 }
 
+bool AsmContext::returns_nz(std::string_view name) const {
+  return nz_returns != nullptr && nz_returns->find(name) != nz_returns->end();
+}
+
+AsmContext AsmContext::with_nz_returns(NameSet names) const {
+  AsmContext out = *this;
+  out.nz_returns = std::make_shared<const NameSet>(std::move(names));
+  return out;
+}
+
 AsmContext AsmContext::with_pointer_proof(NameSet names) const {
   AsmContext out = *this;
   out.pointer_proof = std::make_shared<const NameSet>(std::move(names));

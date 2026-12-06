@@ -6,44 +6,47 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned int g0 = 42;
 unsigned _BitInt(42) g1 = 147;
-int f5(signed char p0) {
+int f5(signed char p0, unsigned char py) {
     unsigned int l0 = g0;
     unsigned _BitInt(42) l1 = ((((g1) - (p0))) * (((1) >= (2))));
     unsigned _BitInt(42) l2 = ((unsigned char)(((l0) == (l0))));
     long l3 = ((l2) | (((g1) * (l2))));
+    l0 += py + (((long)(g0)));
     return ((g0) % ((l1) | 1));
 }
-struct s2 f4(signed char p0, int * pp) {
+struct s2 f4(int * pp, signed char p0) {
     unsigned long l0 = g1;
     unsigned char l1 = ((((l0) > (7))) % ((g0) | 1));
     int l2 = ((((unsigned int)(g1))) ^ (((7) <= (g1))));
     unsigned char l3 = ((((l2) && (1))) != (((l0) != (g0))));
     *pp += (int)(((l3) + (32767)));
-    int (*fp)(signed char) = f5;
-    l3 ^= fp((((*pp)) & (l2)));
+    int (*fp)(signed char, unsigned char) = f5;
+    l3 ^= fp((((*pp)) & (l2)), g1);
     g1 += l3;
     return (struct s2){(unsigned char)(l3), (signed char)(g1)};
 }
-signed char f3(long p0, unsigned int p1, unsigned char p2) {
+static signed char f3(long p0, unsigned int p1, unsigned char p2, unsigned char py) {
     unsigned int l0 = ((p1) * (((g1) != (p1))));
-    int (*fp)(signed char) = f5;
-    l0 ^= fp(((p1) == (p0)));
+    l0 += py + (((p0) / ((g0) | 1)));
+    int (*fp)(signed char, unsigned char) = f5;
+    l0 ^= fp(((p1) == (p0)), p1);
     g1 += l0;
     int box4 = (int)(l0);
-    for (int it = 0; it < 3; it++) { struct s2 t0 = f4(((100) > (l0)), &box4); l0 += ((long)t0.a + (long)t0.b) + it; }
+    for (int it = 0; it < 3; it++) { struct s2 t0 = f4(&box4, ((100) > (l0))); l0 += ((long)t0.a + (long)t0.b) + it; }
     l0 += box4;
     g1 += l0;
     return p2;
 }
-bool f2(void) {
+bool f2(unsigned char py) {
     unsigned char l0 = g1;
     unsigned long l1 = ((unsigned char)(l0));
+    l0 += py + (((l1) % ((g0) | 1)));
     int box4 = (int)(l0);
-    l0 ^= (f4(((7) > (l0)), &box4)).a;
+    l0 ^= (f4(&box4, ((7) > (l0)))).a;
     l0 += box4;
     return ((((l0) ^ (g1))) < (((unsigned int)(g0))));
 }
-bool f1(unsigned long p0, int * pp) {
+static bool f1(int * pp, unsigned long p0) {
     long l0 = 7;
     long l1 = 7;
     int l2 = ((((unsigned long)(g0))) | (((1000) - (g0))));
@@ -56,8 +59,8 @@ bool f0(signed char p0, unsigned int p1, signed char p2) {
     unsigned long l1 = ((32767) & (p1));
     long l2 = ((((p0) * (1))) % ((((l1) & (l1))) | 1));
     long l3 = p0;
-    int (*fp)(signed char) = f5;
-    for (int it = 0; it < 3; it++) l1 += (fp(((unsigned long)(p1)))) + it;
+    int (*fp)(signed char, unsigned char) = f5;
+    for (int it = 0; it < 3; it++) l1 += (fp(((unsigned long)(p1)), ((l0) >= (p1)))) + it;
     return ((p2) >> ((((l3) | (l2))) & 7));
 }
 int main(void) {

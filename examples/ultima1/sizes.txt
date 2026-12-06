@@ -87,6 +87,38 @@ out_places.c   out    STR_SIGNS       LM_QUEST
 out_combat.c   out    WEAP_RANGE
 
 program twn 0x8956
+twn_main.c    twn  OVERLAY_ENTRY   CMD_PASS
+twn_combat.c  twn  CMD_ATTACK
+twn_main.c    twn  CMD_CAST
+twn_drop.c    twn  CMD_DROP        DROP_PICK
+twn_main.c    twn  CMD_GET         CMD_READY
+twn_drop.c    twn  CMD_STEAL
+twn_shops.c   twn  CMD_TRANSACT    SHOP_NAME
+twn_buy.c     twn  BUY_ARMOUR
+twn_shops.c   twn  SHOP_REFUSE     SHOP_NOTHING_A
+twn_buy.c     twn  BUY_FOOD        WEAPON_PRICE_AT
+twn_sell.c    twn  SELL_WEAPON
+twn_buy.c     twn  BUY_SPELL
+twn_pub.c     twn  BUY_PUB         TRANSPORT_PRICE
+twn_sell.c    twn  SELL_ARMOUR     SELL_PUB
+twn_shops.c   twn  SHOP_DEBIT      PRICE_MUL
+twn_main.c    twn  CMD_UNLOCK      CMD_ZTATS
+twn_combat.c  twn  TOWN_TICK       WANDER_PUSH
+twn_main.c    twn  CMD_INFORM      NPC_AT
+twn_combat.c  twn  RAND_STEP       RAND_ADJ
+twn_drop.c    twn  NUM_INPUT       BIT_DIST
+-             twn  SCROLL_WAIT                     # nothing calls it
+twn_combat.c  twn  NPC_DIST        ISQRT
+-             twn  AIRCAR_PRICE    DELAY3          # nothing calls them
+twn_shops.c   twn  CLEAR_MSGS      SHOP_NAME_POOL
+twn_main.c    twn  STR_NPCS        MAP_ROW_HI
+twn_combat.c  twn  WEAPON_HITKIND
+twn_main.c    twn  NPC_GLYPH
+twn_shops.c   twn  NPC_SHOPCLASS
+twn_pub.c     twn  TRANSPORT_TERRAIN
+twn_shops.c   twn  ITEM_COST       SHOP_SELL_TBL
+twn_pub.c     twn  PUB_HINT_TBL
+twn_buy.c     twn  TWN_BSS
 
 program cas 0x8956
 cas_main.c    cas  OVERLAY_ENTRY   CMD_PASS

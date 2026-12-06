@@ -98,4 +98,21 @@ int main(void) {
 )c") == PipelineReturns{8, 8});
 }
 
+TEST_CASE("bitint sim: a negative bit-precise constant keeps a signed compare signed") {
+  // 1369799137055485958 is past `_BitInt(61)`'s maximum and wraps to a
+  // negative value, whose 8-byte constant is the bit pattern
+  // 17510700201551343622. nonnegative_compare took that pattern for a
+  // positive value and made `a >= 2` unsigned under -O (stmts seed
+  // 50094).
+  CHECK(both_paths(R"c(
+int main(void) {
+    int r = 0;
+    _BitInt(61) a = (_BitInt(61))1369799137055485958ULL;
+    if (a >= (signed char)2) r += 1;
+    if (a < 0) r += 2;
+    return r;
+}
+)c") == PipelineReturns{2, 2});
+}
+
 }  // namespace c6502::suite

@@ -99,7 +99,9 @@ std::optional<Unsigned> unsigned_operands(const ir::Type_val& src1, const ir::Ty
       if (std::holds_alternative<ir::ConstChar>(c->const_)) {
         return std::nullopt;
       }
-      if (*bit_precise::raw_value(c->const_) <= 0) {
+      // The constant's raw value is its bit pattern, which is never
+      // negative, so the sign comes from reading it at its class.
+      if (bit_precise::const_value(c->const_) <= 0) {
         return std::nullopt;
       }
     } else if (!value_range::max_value(*v, def_of, ctx.symbols, ctx.ssa_dsts)) {

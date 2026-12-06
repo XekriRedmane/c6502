@@ -119,7 +119,7 @@ and the search for a load into X or Y at any other write of that
 register, such as an `INX` or a transfer. A 16-bit value loaded for an
 add or a compare comes in as `LDA m; LDX m+1`, and the high byte is
 parked with `STX`, so following X covers it. The source must be one
-of these.
+of the following operands.
 
 - An `Imm`, `ImmLabelLow`, or `ImmLabelHigh` operand, which no
   instruction can change.
@@ -191,21 +191,22 @@ would then be rematerialized as that earlier value.
 - A read into the index register of an indexed source, such as `LDX
   local` after `LDA tab,X; STA local`. The 6502 has no `LDX abs,X` or
   `LDY abs,Y`.
-- A read from a source that costs more than the slot, while the slot
-  stays read elsewhere. A load of an absolute byte or of an `abs,X` / `abs,Y` element takes
-  3 bytes and a cycle more than a load of a zero-page slot, so such a
-  rewrite pays for itself only through the store into the slot, 2
-  bytes, which goes once nothing reads the slot. The pass makes it only
-  for at most two reads (`costs_more`), and only when every read of
-  the slot in the function is rewritten (`store_dies`) or no path from
-  the store reads the slot before storing to it again
-  (`asm_dead_store.mem_dead_after`). In the second case the pass drops
-  the store itself, since the slot holds other values elsewhere in the
-  function. Ultima I's `mon_hit` (`examples/ultima1/out_combat.c`)
-  parks the high bytes of two fields in `__local_mon_hit__0` four
-  times. A source in zero
-  page, or an immediate, costs what the slot costs, and the pass
-  rewrites a read from one whatever else reads the slot.
+- A read from a source that costs more than the slot (`costs_more`),
+  while the store into the slot has to stay. A load of an absolute
+  byte or of an `abs,X` / `abs,Y` element takes 3 bytes, a byte and a
+  cycle more than a load of a zero-page slot, so such a rewrite pays
+  for itself only through the store into the slot, 2 bytes, which then
+  has to go. The pass makes it for at most two reads
+  (`kMaxDearerReads`), and only when every read of the slot in the
+  function is rewritten (`store_dies`) or no path from the store reads
+  the slot before storing to it again (`asm_dead_store.mem_dead_after`).
+  In the second case the pass drops the store itself, since the slot
+  holds other values elsewhere in the function. Ultima I's `mon_hit`
+  (`examples/ultima1/out_combat.c`) parks the high bytes of two fields
+  in `__local_mon_hit__0` four times, so no one store's reads are all
+  the reads of the slot, and the second case drops each store. A
+  source in zero page, or an immediate, costs what the slot costs, and
+  the pass rewrites a read from one whatever else reads the slot.
 
 ## Related
 

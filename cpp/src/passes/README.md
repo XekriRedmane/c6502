@@ -302,9 +302,9 @@ that module's header, such as `asm_liveness.a_dead_at` for
   a table of case addresses minus one, which `asm_emit` and the sim's
   assembler write out. A, N/Z, C, and the index (Y, else X) must be
   dead at every case and the default, and the table shorter than the
-  chain. Runs once after the last `carry_known`, before
-  `expand_long_branches`, so no pass that follows control flow sees
-  it. `ir_check` checks its targets. Where it saves bytes, the entries
+  chain once the call-only stubs described below are counted. Runs
+  once after the last `carry_known`, before `expand_long_branches`, so
+  no pass that follows control flow sees it. `ir_check` checks its targets. Where it saves bytes, the entries
   of the cases that are only `JSR f; JMP end` name `f`, the table's
   `return_to` is `end`, which the dispatch pushes, and every other
   case starts with `PLA; PLA`, in place or in a `.jtpop@N` stub.
@@ -346,8 +346,9 @@ that module's header, such as `asm_liveness.a_dead_at` for
 - `short_jumps.h` — `apply_short_jumps`. Runs once right after
   `expand_long_branches`. A `JMP .L` or a `JumpTable` entry `.L`
   whose first instruction is a `JMP f` out of the function (no
-  `reg_args` on either) goes to `f`, and so does a table's `return_to`; a label nothing names after a
-  terminator goes, with its code up to the next label; and `LDA` /
+  `reg_args` on either) goes to `f`, and so does a table's
+  `return_to`; a label nothing names after a terminator goes, with its
+  code up to the next label; and `LDA` /
   `LDX` / `LDY #k; JMP .L` becomes `BEQ` (k = 0) or `BNE .L` when the
   branch reaches with a byte to spare each way, and so does a `JMP .L`
   right after a conditional branch, which becomes the branch on the

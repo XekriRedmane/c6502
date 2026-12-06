@@ -1,5 +1,5 @@
 // The memory liveness of asm_dead_store after a `JumpTable`, which
-// `copy_through_index` asks for after `apply_jump_tables` has run.
+// `copy_through_index` reads after `apply_jump_tables` has run.
 #include "asm_text.h"
 #include "doctest.h"
 #include "passes/asm_context.h"

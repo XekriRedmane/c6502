@@ -38,8 +38,9 @@ bool src_eligible(const ir::Type_operand& src) {
 // Returns whether `other` can be loaded before `src` is read, in place
 // of after `tmp` is written. An element of a named table indexed by a
 // register stays inside the table in a valid program, so it can't be
-// a differently named `tmp`. It can't be indexed by a Y that loading
-// `src` through a pointer sets.
+// a differently named `tmp`. The element can't be indexed by Y when
+// `src` is read through a pointer, since the pointer's `LDY` would then
+// come after the element's read instead of before it.
 bool other_alias_safe(const ir::Type_operand& other, const ir::Type_operand& tmp,
                       const ir::Type_operand& src) {
   if (isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(other)) {

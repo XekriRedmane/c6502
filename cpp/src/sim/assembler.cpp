@@ -991,7 +991,8 @@ void Emitter::jump_table(std::int64_t addr, const ir::JumpTable& jt, Bytes& out)
     fail("jump table " + pyrepr::string(jt.table) + " isn't where expected");
   }
   if (jt.return_to) {
-    // `ASL; TAY`, then the push, then the rest of the dispatch.
+    // `ASL; TAY` (or `TAX`), then the push, then the rest of the
+    // dispatch.
     Bytes dispatch;
     jump_table_dispatch(jt.index, Int(start) - jt.base * 2, dispatch);
     out.insert(out.end(), dispatch.begin(), dispatch.begin() + 2);

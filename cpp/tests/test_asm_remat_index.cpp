@@ -1,5 +1,5 @@
 // `remat` on a staging store of X or Y, and on a static the function
-// writes elsewhere: the read of the slot loads the static again when
+// writes elsewhere. The read of the slot loads the static again when
 // nothing between the load and the read writes the byte it reads.
 #include <string>
 

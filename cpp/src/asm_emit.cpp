@@ -961,8 +961,9 @@ Lines Emitter::load_address(const ir::Type_operand& src, const ir::Type_operand&
 // Returns a dispatch on A through a table of addresses minus one: the
 // value doubled is the index, the target's address minus one goes on
 // the stack high byte first, and `RTS` pulls it and adds one. A
-// `return_to` goes on the stack first, the same way, for a target that
-// is a function to return to.
+// `return_to` goes on the stack before the target's address, also minus
+// one and high byte first, so that a target that is a function returns
+// to it.
 Lines jump_table(const ir::JumpTable& t) {
   const std::string at =
       t.base == 0 ? t.table : t.table + "-" + pyrepr::integer(2 * t.base);

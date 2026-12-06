@@ -148,16 +148,16 @@ return through it. When only the table enters the case (no other code
 names its label, and the code before it doesn't fall into it), the pass
 puts `PLA; PLA` at its start, which costs 2 bytes. Otherwise it puts a
 stub of `PLA; PLA; JMP case`, labelled `.jtpop@N`, after the dispatch
-and points the entry there, which costs 5. The default, which the
-bounds check also branches to, gets such a stub for the values that no
-case names. A case that only jumps to a function, which is how
-[tail call](tail_call.md) leaves `case k: return f();`, costs 3 bytes
-more, since [shorter jumps](short_jumps.md) would otherwise name the
-function in the table and drop the case. The push costs 6 bytes, and
-the pass makes the change only when the stubs it removes save more
-than the push and the pops cost.
-When the stubs go to different places, it picks the place that saves
-the most.
+and points the entry there, which costs 5. A default that does more
+than call a function gets such a stub for the values that no case
+names, since the bounds check also branches to it. A case that only
+jumps to a function, which is how [tail call](tail_call.md) leaves
+`case k: return f();`, costs 3 bytes more, since
+[shorter jumps](short_jumps.md) would otherwise name the function in
+the table and drop the case. The push costs 6 bytes, and the pass
+makes the change only when the stubs it removes save more than the
+push and the pops cost. When the stubs jump to different places, the
+pass pushes the place that saves the most.
 
 A call-only case reached through the table takes 1 cycle more than
 through its stub (the push's 10 cycles in place of the `JSR` and `JMP`,
@@ -168,7 +168,7 @@ commands through a table of 26 entries, for 18 cases, 13 of which only
 call a handler. Its default calls `query_mark` and falls into the code
 after the switch, so the 8 values with no case point at `query_mark`
 too, and only the other five cases pop the address. The code of
-`cas_main.c` is 65 bytes shorter.
+`cas_main.c` is 65 bytes shorter than with the stubs.
 
 ## What it leaves alone
 

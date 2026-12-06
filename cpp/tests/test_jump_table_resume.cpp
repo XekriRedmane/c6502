@@ -1,6 +1,6 @@
-// The tables of `apply_jump_tables` whose cases only call a function:
-// the entries name the functions, the dispatch pushes the switch's
-// continuation as `return_to`, and every other case pops it.
+// The tables of `apply_jump_tables` whose cases only call a function.
+// The entries name the functions, the dispatch pushes the code after
+// the switch as `return_to`, and every other case pops that address.
 #include <string>
 #include <vector>
 
@@ -102,9 +102,10 @@ TEST_CASE("jump_tables keeps the stubs when the pops would cost more than they s
   CHECK(out.find(R"(Call("f0" [] []))") != std::string::npos);
 }
 
-// Each case that only jumps to a function would lose the 3 bytes that
-// short jumps saves by naming the function in the table, on top of its
-// pops, which here outweighs the four stubs.
+// A case that only jumps to a function costs its pops and the 3 bytes
+// that short jumps would save by naming the function in the table. The
+// push and the five such cases here cost 31 bytes, and the four
+// call-only stubs save 24.
 TEST_CASE("jump_tables counts a case that only jumps to a function as the stub short jumps would drop") {
   std::vector<std::string> bodies;
   for (int k = 0; k < 9; ++k) {
@@ -278,8 +279,8 @@ TEST_CASE("jump_tables: random dispatch switches run as without -O") {
     const auto plain = build_sim(src, false).run().return_int();
     CHECK(build_sim(src, true).run().return_int() == plain);
   }
-  // Enough of the programs take the form under test for the run to
-  // say something about it.
+  // A quarter of the programs or more take the form under test, or the
+  // run would test little of it.
   CHECK(resumed >= 15);
 }
 

@@ -149,8 +149,8 @@ TEST_CASE("cmp_through_tmp_fold leaves the unsafe shapes alone") {
     }
   }
   SUBCASE("an element indexed by the Y that the source's pointer read sets") {
-    // `IndirectZp` loads Y with its offset, which the element read after
-    // it uses, so the element can't be read before it.
+    // The load of the `IndirectZp` source sets Y to its offset, and the
+    // element is indexed by that Y, so the element can't be read first.
     const std::string text = lda("IndirectZp(144 2)") + sta(kT) +
                              lda(R"(IndexedData("tbl" 0 Y))") + cmp(kT) + kRet;
     CHECK(run(text) == expect(text));

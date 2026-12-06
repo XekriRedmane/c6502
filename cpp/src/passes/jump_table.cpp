@@ -88,9 +88,9 @@ std::vector<Case> chain_at(const Instructions& instrs, std::size_t i,
 constexpr long kStubBytes = 6;
 
 // Returns the instructions with the chain from `i` to `end` replaced by
-// a table, when the table is shorter than the chain, or when it is at
-// most `kStubBytes` a case longer, which `resume_through_table` may
-// make up for. Sets `excess` to the table's bytes less the chain's.
+// a table, when the table is shorter than the chain, or longer by less
+// than `kStubBytes` for each case, which `resume_through_table` may make
+// up for. Sets `excess` to the table's bytes less the chain's.
 std::optional<Instructions> table_for(const Instructions& instrs, std::size_t i,
                                       std::size_t end,
                                       const std::vector<Case>& pairs,
@@ -236,8 +236,8 @@ std::map<std::string, int> references(const Instructions& instrs, std::size_t sk
   return out;
 }
 
-// Where a table's target begins: the first of the labels in front of
-// it, and the first instruction that isn't a label.
+// Where a table's target begins, given as the first of the labels in
+// front of it and the first instruction after those labels.
 struct Place {
   std::size_t first_label = 0;
   std::size_t code = 0;
@@ -254,8 +254,9 @@ Place place_of(const Instructions& instrs, std::size_t at) {
   return p;
 }
 
-// Whether only the table names the labels at `p`, and no instruction
-// falls into them, so code put after them runs only from the table.
+// Returns whether only the table names the labels at `p` and no
+// instruction falls into them, so that code put after them runs only
+// from the table.
 bool entered_only_from_table(const Instructions& instrs, const Place& p,
                              const std::map<std::string, int>& refs) {
   if (p.first_label == 0 || falls_through(instrs[p.first_label - 1])) {
@@ -276,8 +277,8 @@ bool entered_only_from_table(const Instructions& instrs, const Place& p,
 struct CallCase {
   std::string callee;
   std::string resume;
-  // One past the stub, which is the `JMP`, or the `JSR` alone when it
-  // falls into `resume`.
+  // One past the stub's last instruction, which is the `JMP`, or the
+  // `JSR` when it falls into `resume`.
   std::size_t end = 0;
   // The stub's bytes, which go when only the table enters it.
   long bytes = 0;
@@ -302,7 +303,7 @@ std::optional<CallCase> call_case(const Instructions& instrs, const Place& p) {
   return std::nullopt;
 }
 
-// The push of `return_to` in the dispatch.
+// The bytes of the push of `return_to` in the dispatch.
 constexpr long kPush = 6;
 // `PLA; PLA` at the start of a case only the table enters.
 constexpr long kPopInPlace = 2;
@@ -311,18 +312,17 @@ constexpr long kPopStub = 5;
 // The `JMP f` of a case that only jumps to a function.
 constexpr long kTailCallStub = 3;
 
-// Points the entries of the table at `t` that only call a function at
-// that function, and makes the dispatch push the address the cases go
-// on at, so that the function's `RTS` returns there. The table names
-// the callee where it named `JSR callee; JMP resume`. Every other case
-// pops the pushed address first, with `PLA; PLA` at its start when
-// only the table enters it, or through a stub of `PLA; PLA; JMP case`
-// after the dispatch. Makes the change only when the stubs it removes
-// outweigh the push and the pops, and sets `saving` to the bytes it
-// saves. The function starts with the X, Y,
-// memory, and stack depth that the stub's `JSR` gave it (A and the
-// flags are dead at every case), and returns to the same place in the
-// same state, so its calling convention doesn't matter.
+// Points each entry of the table at `t` that named `JSR callee; JMP
+// resume` at `callee`, and makes the dispatch push `resume`, so that
+// the callee's `RTS` returns there. Every other case pops the pushed
+// address first, with `PLA; PLA` at its start when only the table
+// enters it, or through a stub of `PLA; PLA; JMP case` after the
+// dispatch. Returns the rewritten instructions, and sets `saving_out`
+// to the bytes they save, only when the stubs removed outweigh the
+// push and the pops. The callee starts with the X, Y, memory, and
+// stack depth that the stub's `JSR` gave it (A and the flags are dead
+// at every case), and returns to the same place in the same state, so
+// its calling convention doesn't matter.
 std::optional<Instructions> resume_through_table(const Instructions& instrs, std::size_t t,
                                                  asdl::Int& counter, long& saving_out) {
   const auto& table = std::get<ir::JumpTable>(instrs[t]);
@@ -405,8 +405,6 @@ std::optional<Instructions> resume_through_table(const Instructions& instrs, std
       resume_at >= 0 ? std::optional(place_of(instrs, static_cast<std::size_t>(resume_at)).code)
                      : std::nullopt;
   const ir::Type_instruction pop = ir::Pop{.dst = ir::Reg{.reg = ir::A{}}};
-  // What each place's entries become, the stubs to drop, the places
-  // that pop in place, and the pop stubs after the dispatch.
   std::vector<std::string> entry(places.size());
   std::vector<std::pair<std::size_t, std::size_t>> drop;
   std::set<std::size_t> pop_at;

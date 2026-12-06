@@ -43,7 +43,7 @@ void Descent::parse_block_item(std::vector<ir::Type_block_item>& items) {
   if (at(t.ATTR_OPEN)) {
     attrs = parse_attribute_specifier_seq();
   }
-  if (!at_declaration_specifier() && !(attrs && at(t.SEMICOLON))) {
+  if (!at_declaration_specifier() && !at_static_assert() && !(attrs && at(t.SEMICOLON))) {
     ir::Type_statement stmt = parse_statement_after(std::move(attrs));
     items.push_back(ir::S{.statement = std::move(stmt)});
     return;

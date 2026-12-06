@@ -307,7 +307,7 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('$END', '')
 end
 job tests/chapter_1/invalid_parse/extra_junk.c
 tacsim ["tests/chapter_1/invalid_parse/extra_junk.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'foo') at line 6, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'foo') at line 6, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_1/invalid_parse/invalid_function_name.c
 tacsim ["tests/chapter_1/invalid_parse/invalid_function_name.c"]
@@ -319,7 +319,7 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('INTEGER_CO
 end
 job tests/chapter_1/invalid_parse/missing_type.c
 tacsim ["tests/chapter_1/invalid_parse/missing_type.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'main') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'main') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_1/invalid_parse/misspelled_keyword.c
 tacsim ["tests/chapter_1/invalid_parse/misspelled_keyword.c"]
@@ -343,7 +343,7 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('RPAREN', '
 end
 job tests/chapter_1/invalid_parse/unclosed_brace.c
 tacsim ["tests/chapter_1/invalid_parse/unclosed_brace.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('$END', '') at line 2, column 13.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('$END', '') at line 2, column 13.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n"}
 end
 job tests/chapter_1/invalid_parse/unclosed_paren.c
 tacsim ["tests/chapter_1/invalid_parse/unclosed_paren.c"]
@@ -433,7 +433,7 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('COLON', ':
 end
 job tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c
 tacsim ["tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'x') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'x') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_10/invalid_parse/extra_credit/static_label.c
 tacsim ["tests/chapter_10/invalid_parse/extra_credit/static_label.c"]
@@ -2883,7 +2883,7 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('GOTO', 'go
 end
 job tests/chapter_18/invalid_parse/extra_credit/label_inside_struct_decl.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/label_inside_struct_decl.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'foo') at line 5, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'foo') at line 5, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/extra_credit/labeled_struct_decl.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/labeled_struct_decl.c"]
@@ -2907,11 +2907,11 @@ front {"type": "ParserError", "message": "struct/union specifier cannot combine 
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_decl_empty_member_list.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/union_decl_empty_member_list.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('RBRACE', '}') at line 1, column 10.\nExpected one of: \n\t* ALT_BOOL\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('RBRACE', '}') at line 1, column 10.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_decl_extra_semicolon.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/union_decl_extra_semicolon.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('SEMICOLON', ';') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('SEMICOLON', ';') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_empty_initializer.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/union_empty_initializer.c"]
@@ -2937,11 +2937,11 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('SEMICOLON'
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_member_storage_class.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/union_member_storage_class.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('STATIC', 'static') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('STATIC', 'static') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_struct_tag.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/union_struct_tag.c"]
@@ -2965,19 +2965,19 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('STATIC', '
 end
 job tests/chapter_18/invalid_parse/struct_decl_double_semicolon.c
 tacsim ["tests/chapter_18/invalid_parse/struct_decl_double_semicolon.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('SEMICOLON', ';') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('SEMICOLON', ';') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/struct_decl_empty_member_list.c
 tacsim ["tests/chapter_18/invalid_parse/struct_decl_empty_member_list.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('RBRACE', '}') at line 1, column 11.\nExpected one of: \n\t* ALT_BOOL\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('RBRACE', '}') at line 1, column 11.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/struct_decl_extra_semicolon.c
 tacsim ["tests/chapter_18/invalid_parse/struct_decl_extra_semicolon.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('SEMICOLON', ';') at line 2, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('SEMICOLON', ';') at line 2, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c
 tacsim ["tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 's') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 's') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/struct_decl_missing_end_semicolon.c
 tacsim ["tests/chapter_18/invalid_parse/struct_decl_missing_end_semicolon.c"]
@@ -3013,11 +3013,11 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('RBRACE', '
 end
 job tests/chapter_18/invalid_parse/struct_member_no_type.c
 tacsim ["tests/chapter_18/invalid_parse/struct_member_no_type.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/struct_member_storage_class.c
 tacsim ["tests/chapter_18/invalid_parse/struct_member_storage_class.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('STATIC', 'static') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('STATIC', 'static') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/var_decl_bad_tag_1.c
 tacsim ["tests/chapter_18/invalid_parse/var_decl_bad_tag_1.c"]
@@ -6201,7 +6201,7 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('COLON', ':
 end
 job tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c
 tacsim ["tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'label') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('IDENTIFIER', 'label') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_6/invalid_parse/extra_credit/label_without_statement.c
 tacsim ["tests/chapter_6/invalid_parse/extra_credit/label_without_statement.c"]
@@ -6233,7 +6233,7 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('SEMICOLON'
 end
 job tests/chapter_6/invalid_parse/mismatched_nesting.c
 tacsim ["tests/chapter_6/invalid_parse/mismatched_nesting.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('ELSE', 'else') at line 7, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('ELSE', 'else') at line 7, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n"}
 end
 job tests/chapter_6/invalid_parse/wrong_ternary_delimiter.c
 tacsim ["tests/chapter_6/invalid_parse/wrong_ternary_delimiter.c"]
@@ -6531,11 +6531,11 @@ found null
 end
 job tests/chapter_7/invalid_parse/extra_brace.c
 tacsim ["tests/chapter_7/invalid_parse/extra_brace.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('RETURN', 'return') at line 5, column 5.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('RETURN', 'return') at line 5, column 5.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_7/invalid_parse/missing_brace.c
 tacsim ["tests/chapter_7/invalid_parse/missing_brace.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('$END', '') at line 5, column 1.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ELSE\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('$END', '') at line 5, column 1.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ELSE\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n"}
 end
 job tests/chapter_7/invalid_parse/missing_semicolon.c
 tacsim ["tests/chapter_7/invalid_parse/missing_semicolon.c"]

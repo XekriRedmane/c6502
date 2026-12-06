@@ -944,6 +944,11 @@ visible from the grammar alone:
   named constant. For the folds in the parser, `name_literals`
   names each literal in the copy, since identifier_resolution hasn't
   run yet.
+- A static assertion (`static_assert_decl`, C23 §6.7.11) is a
+  `declaration` and a `struct_declaration` alternative. Its action
+  folds the condition with `fold_integer_constant` and throws
+  ParserError when it is 0, so it leaves nothing in the AST.
+  `_Static_assert` is the terminal `ALT_STATIC_ASSERT`.
 - Case-label expressions go through a `constant_exp` wrapper around
   `conditional_exp` — the wrapper is a hook for the §6.6 validator
   in cpp/src/passes/constant_expression.h.

@@ -4,7 +4,8 @@
 // (`TagHead`), the lexer that retypes a typedef name and opens and
 // closes scopes (`TokenStream`), and the rewording of syntax errors
 // that `raise_syntax_error` applies (`c23_keyword_as_name`,
-// `enum_type_without_list`, and the note about GCC's `__attribute__`).
+// `enum_type_without_list`, attributes before `static_assert`, and the
+// note about GCC's `__attribute__`).
 //
 // The parser is a recursive descent written by hand. `TokenStream`
 // gives it the tokens, and feeds each one it takes to a
@@ -367,8 +368,8 @@ std::optional<std::string> enum_type_without_list(const lark::UnexpectedToken& e
 
 // Throws what parser.py's `parse` raises for the syntax error `e`, an
 // UnexpectedToken or an UnexpectedCharacters: a ParserError with the
-// message of `c23_keyword_as_name` or `enum_type_without_list` when one
-// applies, else `e` itself, whose terminals are already sorted, or,
+// message for attributes before `static_assert`, `c23_keyword_as_name`,
+// or `enum_type_without_list` when one applies, else `e` itself, whose terminals are already sorted, or,
 // when the source holds `__attribute__` anywhere, a ParserError with
 // `e`'s message and a note that c6502 takes C23 attributes. `source` is
 // the text of the parse, and `ctx` its context.

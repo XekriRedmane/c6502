@@ -227,8 +227,11 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
   // to R the pair is `Mov(Reg(R), Reg(A)); Mov(Reg(A), Reg(R))`, a
   // transfer of R to itself that `rewrite_redundant_transfers` drops
   // later. So it doesn't clobber R for `name`'s live range, since the
-  // value placed in R is `name`'s.
-  const auto is_self_transfer_chain = [&](int bid, std::size_t idx, const std::string& name) {
+  // value placed in R is `name`'s. Any other `Mov(Reg(A), _)` after the
+  // load of `name` writes R some other way, such as the `LDY #0` of a
+  // store through a pointer, `Mov(Reg(A), Indirect(0))`.
+  const auto is_self_transfer_chain = [&](int bid, std::size_t idx, const std::string& name,
+                                          char reg) {
     if (idx == 0) {
       return false;
     }
@@ -239,6 +242,10 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
     }
     const auto* src = asdl::as<ir::Reg>(instr->src);
     if (src == nullptr || !asdl::isa<ir::A>(src->reg)) {
+      return false;
+    }
+    const auto* to = asdl::as<ir::Reg>(instr->dst);
+    if (to == nullptr || !(reg == 'X' ? asdl::isa<ir::X>(to->reg) : asdl::isa<ir::Y>(to->reg))) {
       return false;
     }
     const auto* prev = asdl::as<ir::Mov>(instrs[idx - 1]);
@@ -271,7 +278,7 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
       if (def_pos_set.contains(Position{bid, idx})) {
         continue;
       }
-      if (is_self_transfer_chain(bid, idx, name)) {
+      if (is_self_transfer_chain(bid, idx, name, reg)) {
         continue;
       }
       for (const auto& live_name : liveness.live_after(bid, idx)) {

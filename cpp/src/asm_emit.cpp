@@ -960,20 +960,24 @@ Lines Emitter::load_address(const ir::Type_operand& src, const ir::Type_operand&
 
 // Returns a dispatch on A through a table of addresses minus one: the
 // value doubled is the index, the target's address minus one goes on
-// the stack high byte first, and `RTS` pulls it and adds one.
+// the stack high byte first, and `RTS` pulls it and adds one. A
+// `return_to` goes on the stack first, the same way, for a target that
+// is a function to return to.
 Lines jump_table(const ir::JumpTable& t) {
   const std::string at =
       t.base == 0 ? t.table : t.table + "-" + pyrepr::integer(2 * t.base);
-  Lines out{
-      instr_line("ASL"),
-      instr_line("TA" + t.index),
-      instr_line("LDA", at + "+1," + t.index),
-      instr_line("PHA"),
-      instr_line("LDA", at + "," + t.index),
-      instr_line("PHA"),
-      instr_line("RTS"),
-      t.table + ":",
-  };
+  Lines out{instr_line("ASL"), instr_line("TA" + t.index)};
+  if (t.return_to) {
+    out.push_back(instr_line("LDA", "#>(" + *t.return_to + "-1)"));
+    out.push_back(instr_line("PHA"));
+    out.push_back(instr_line("LDA", "#<(" + *t.return_to + "-1)"));
+    out.push_back(instr_line("PHA"));
+  }
+  for (std::string line : {instr_line("LDA", at + "+1," + t.index), instr_line("PHA"),
+                           instr_line("LDA", at + "," + t.index), instr_line("PHA"),
+                           instr_line("RTS"), t.table + ":"}) {
+    out.push_back(std::move(line));
+  }
   for (const auto& target : t.targets) {
     out.push_back(instr_line("DC.W", target + "-1"));
   }

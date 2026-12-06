@@ -112,7 +112,8 @@ that module's header, such as `asm_liveness.a_dead_at` for
   another function, a tail call, to write C and V as a `Call` does,
   since the callee reads no flag it's given. The register walks
   (`a_dead_at`, `x_dead_at`, `y_dead_at`) take a `JumpTable` to read A,
-  write its index register, and go to each of its targets. `kills_a` counts every move
+  write its index register, and go to each of its targets and its
+  `return_to`. `kills_a` counts every move
   `asm_emit` writes through A: a load into A, a move from memory or a
   constant into memory (`LDA src; STA dst`), a move between X and
   Y (`TXA; TAY`), and a move from X or Y to the soft stack or through
@@ -303,7 +304,12 @@ that module's header, such as `asm_liveness.a_dead_at` for
   dead at every case and the default, and the table shorter than the
   chain. Runs once after the last `carry_known`, before
   `expand_long_branches`, so no pass that follows control flow sees
-  it. `ir_check` checks its targets.
+  it. `ir_check` checks its targets. Where it saves bytes, the entries
+  of the cases that are only `JSR f; JMP end` name `f`, the table's
+  `return_to` is `end`, which the dispatch pushes, and every other
+  case starts with `PLA; PLA`, in place or in a `.jtpop@N` stub.
+  `table_labels` (asm_operands.h) gives the targets and the
+  `return_to`, which every pass that reads a table's labels uses.
 - `join_store.h` — `apply_join_store`. A join's `LDA t; STA M`, with
   `t` one of the function's own `__local_*` slots and `M` a byte with
   no index, goes into each way in: the last store to `t` on each of at
@@ -340,7 +346,7 @@ that module's header, such as `asm_liveness.a_dead_at` for
 - `short_jumps.h` — `apply_short_jumps`. Runs once right after
   `expand_long_branches`. A `JMP .L` or a `JumpTable` entry `.L`
   whose first instruction is a `JMP f` out of the function (no
-  `reg_args` on either) goes to `f`; a label nothing names after a
+  `reg_args` on either) goes to `f`, and so does a table's `return_to`; a label nothing names after a
   terminator goes, with its code up to the next label; and `LDA` /
   `LDX` / `LDY #k; JMP .L` becomes `BEQ` (k = 0) or `BNE .L` when the
   branch reaches with a byte to spare each way, and so does a `JMP .L`

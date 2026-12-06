@@ -444,7 +444,7 @@ int ret_size(const ir::Ret& r) {
   return size + 1;  // RTS
 }
 
-int jump_table_dispatch_size();
+int jump_table_size(const ir::JumpTable& jt);
 
 int Sizer::instr_size(const ir::Type_instruction& instr) const {
   const ir::Type_operand a = ir::Reg{.reg = ir::A{}};
@@ -497,7 +497,7 @@ int Sizer::instr_size(const ir::Type_instruction& instr) const {
     case ir::Kind_instruction::Jump:
       return 3;  // JSR abs, JMP abs
     case ir::Kind_instruction::JumpTable:
-      return jump_table_dispatch_size() + 2 * static_cast<int>(std::get<ir::JumpTable>(instr).targets.size());
+      return jump_table_size(std::get<ir::JumpTable>(instr));
     case ir::Kind_instruction::Branch:
       return 2;  // Bxx rel
     case ir::Kind_instruction::Label:
@@ -976,12 +976,36 @@ int jump_table_dispatch_size() {
   return size;
 }
 
+// `LDA #hi; PHA; LDA #lo; PHA` of a `return_to`.
+constexpr int kReturnToPush = 6;
+
+int jump_table_size(const ir::JumpTable& jt) {
+  return jump_table_dispatch_size() + (jt.return_to ? kReturnToPush : 0) +
+         2 * static_cast<int>(jt.targets.size());
+}
+
 void Emitter::jump_table(std::int64_t addr, const ir::JumpTable& jt, Bytes& out) const {
-  const std::int64_t start = addr + jump_table_dispatch_size();
+  const std::int64_t start =
+      addr + jump_table_dispatch_size() + (jt.return_to ? kReturnToPush : 0);
   if (const auto it = syms_.find(jt.table); it != syms_.end() && it->second != start) {
     fail("jump table " + pyrepr::string(jt.table) + " isn't where expected");
   }
-  jump_table_dispatch(jt.index, Int(start) - jt.base * 2, out);
+  if (jt.return_to) {
+    // `ASL; TAY`, then the push, then the rest of the dispatch.
+    Bytes dispatch;
+    jump_table_dispatch(jt.index, Int(start) - jt.base * 2, dispatch);
+    out.insert(out.end(), dispatch.begin(), dispatch.begin() + 2);
+    const std::int64_t back = (lookup(*jt.return_to) - 1) & 0xFFFF;
+    out.push_back(op_code("LDA", Mode::kImm));
+    out.push_back(static_cast<std::uint8_t>(back >> 8));
+    out.push_back(implied("PHA"));
+    out.push_back(op_code("LDA", Mode::kImm));
+    out.push_back(static_cast<std::uint8_t>(back & 0xFF));
+    out.push_back(implied("PHA"));
+    out.insert(out.end(), dispatch.begin() + 2, dispatch.end());
+  } else {
+    jump_table_dispatch(jt.index, Int(start) - jt.base * 2, out);
+  }
   for (const std::string& t : jt.targets) {
     abs_word((Int(lookup(t)) - 1) & Int(0xFFFF), out);
   }

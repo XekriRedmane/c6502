@@ -810,38 +810,40 @@ setup_input:
    STX   MENU_DESC_PTR+1
    LDY   #$02
    LDA   (__local_setup_input__m),Y
-   CMP   #$01
-   BEQ   .i11_case@10
-   CMP   #$02
-   BEQ   .i11_case@11
-   CMP   #$03
-   BEQ   .i11_case@12
-   CMP   #$04
-   BEQ   .i11_case@13
-   CMP   #$05
-   BEQ   .i11_case@14
-   CMP   #$06
-   BEQ   .i11_case@15
-   BNE   .i11_switch@9_break
-.i11_case@10:
-   JSR   configure_input
+   CMP   #$07
+   BCS   .i11_switch@9_break
+   ASL
+   TAY
+   LDA   #>(.i11_switch@9_break-1)
+   PHA
+   LDA   #<(.i11_switch@9_break-1)
+   PHA
+   LDA   .jtab@0+1,Y
+   PHA
+   LDA   .jtab@0,Y
+   PHA
+   RTS
+.jtab@0:
+   DC.W  .jtpop@1-1
+   DC.W  configure_input-1
+   DC.W  .i11_case@11-1
+   DC.W  init_attack_display-1
+   DC.W  init_drop_display-1
+   DC.W  format_slot_number-1
+   DC.W  format_slot_number-1
+.jtpop@1:
+   PLA
+   PLA
    JMP   .i11_switch@9_break
 .i11_case@11:
+   PLA
+   PLA
    JSR   settings_display_init
    LDA   #$B0
    CLC
    ADC   ANIM_INDEX
    STA   S_GAME_SPEED+14
    JMP   .i11_switch@9_break
-.i11_case@12:
-   JSR   init_attack_display
-   JMP   .i11_switch@9_break
-.i11_case@13:
-   JSR   init_drop_display
-   JMP   .i11_switch@9_break
-.i11_case@14:
-.i11_case@15:
-   JSR   format_slot_number
 .i11_switch@9_break:
    LDX   #$00
 .setup_input@rot@0:

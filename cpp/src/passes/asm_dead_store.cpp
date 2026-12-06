@@ -67,6 +67,11 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
     if (is_opaque(next)) {
       return false;
     }
+    // A table with a `return_to` calls the functions its entries name.
+    if (const auto* table = as<ir::JumpTable>(next);
+        table != nullptr && table->return_to && !is_private) {
+      return false;
+    }
     if (const auto* jump = as<ir::Jump>(next)) {
       if (!labels.contains(jump->target)) {
         if (!is_dead_at_tail_call(target, &address_taken_names)) {
@@ -146,7 +151,7 @@ std::vector<std::size_t> successors(Instrs instrs, std::size_t i,
   }
   if (const auto* table = as<ir::JumpTable>(ins)) {
     std::vector<std::size_t> out;
-    for (const auto& target : table->targets) {
+    for (const auto& target : table_labels(*table)) {
       if (const long tgt = labels.find(target); tgt >= 0) {
         out.push_back(static_cast<std::size_t>(tgt));
       }

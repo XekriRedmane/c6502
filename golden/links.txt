@@ -167,10 +167,10 @@ cd .
 run ["c6502", "-O", "-T", "examples/ali_baba/ali_baba.ld", "examples/ali_baba/main.c", "examples/ali_baba/init.c", "examples/ali_baba/turn.c", "examples/ali_baba/input.c", "examples/ali_baba/combat.c", "examples/ali_baba/ai.c", "examples/ali_baba/events.c", "examples/ali_baba/entities.c", "examples/ali_baba/map.c", "examples/ali_baba/display.c", "examples/ali_baba/util.c", "examples/ali_baba/text.c", "examples/ali_baba/sound.c", "examples/ali_baba/hrcg.c", "-o", "ali_baba_sources"]
 status 0
 file ai.o sha256 bbe66c778a7a0ec09c50cd384dacde68f589a7f222f076d0fae7f2a218be6790 66692
-file ali_baba sha256 25e5893a62d2d18c5e41f46ae99fda4ceaa752d9e0804d1568aefac141f56fc5 145740
-file ali_baba_default sha256 27cad9296ea60c672e613435fb9959106f40b8bb105d1aa47ac62cd8e084f332 144768
-file ali_baba_sim sha256 d3581c5c2b8410cbf78a0b1167241bf8a25fcaa51fb7ce69aea2b28463584037 146992
-file ali_baba_sources sha256 25e5893a62d2d18c5e41f46ae99fda4ceaa752d9e0804d1568aefac141f56fc5 145740
+file ali_baba sha256 25c6eb49c27b96f09c1b446b91721526e525aae841d9732f71f619a0e8d35a71 144392
+file ali_baba_default sha256 72e8159ab195a7449db9221d98d6a973da2f9c8150eb5d16e3b5242913aff146 143420
+file ali_baba_sim sha256 4d5298da392757bda9b549cb75624f7df0e36f42694f45987dd1ca9073c3997e 145644
+file ali_baba_sources sha256 25c6eb49c27b96f09c1b446b91721526e525aae841d9732f71f619a0e8d35a71 144392
 file all/ai.o sha256 bbe66c778a7a0ec09c50cd384dacde68f589a7f222f076d0fae7f2a218be6790 66692
 file all/combat.o sha256 72b59d4988834717cc2e8562fa5fd5e811984181108078f57dd0fd6535e626e2 119240
 file all/display.o sha256 b0632ae1c01766a0c1e626479fc31dffd45bd21c8d4e47327b7aeaf059485095 40744
@@ -178,12 +178,12 @@ file all/entities.o sha256 9699150ea326fac5839cf37fc5a926bbb575f674ff03536b618a9
 file all/events.o sha256 508d7398a5b4ace2d4c43f74ac5b51fdf623e3a397104bd46bf777352d11062e 79036
 file all/hrcg.o sha256 36b3df6b30e5a84d8f1c2fc9e4d3379e82ca91df27b89b39b5dcd5a2f17874d3 56596
 file all/init.o sha256 a7a953f211d621d917437959e3f6e54a3fedac27918a0edcd07e7d957264fb33 60332
-file all/input.o sha256 eab2661ab2eb53dea97bbc65a3f72c879376e721771efb2b94e881c85c2b6b81 125816
+file all/input.o sha256 b51ed793c7b1a5d4d83d551c19bb636f6c2c64c4c8bca01e7dcc97215b034bad 125772
 file all/main.o sha256 224bee061bc01fab40aa347d2e01cf7beb94a609389938e598153f992427d8f9 38736
 file all/map.o sha256 f48b1c0884e6e4633d21f5884f9147930f208173bcdcb16ccea2a3b8ae824784 58452
 file all/sound.o sha256 2bc905a65273b6167d81cf7d8f55b182f7c5bd2f9d78e0313726a077800a9d3e 41032
 file all/text.o sha256 524bf45a7a61cb3b85c83fac8f4c30e347d93bbb1c6c4e4f042d3a1a0a29c5da 52888
-file all/turn.o sha256 34f9c5d5abdfb969161d08feea290e9b8349a6c0045f09f5b05eb8704ab5616e 61700
+file all/turn.o sha256 b7b83a0246d2efc683e0caff70184f28416fe71ba77055ee49f50e9b58fddd0f 57068
 file all/util.o sha256 8487f7fc09f6c8c1241b8f8dc1b3f8692e96a199248b76fd363d6fa82d302455 61356
 file combat.o sha256 72b59d4988834717cc2e8562fa5fd5e811984181108078f57dd0fd6535e626e2 119240
 file display.o sha256 b0632ae1c01766a0c1e626479fc31dffd45bd21c8d4e47327b7aeaf059485095 40744
@@ -191,12 +191,12 @@ file entities.o sha256 9699150ea326fac5839cf37fc5a926bbb575f674ff03536b618a905ea
 file events.o sha256 508d7398a5b4ace2d4c43f74ac5b51fdf623e3a397104bd46bf777352d11062e 79036
 file hrcg.o sha256 36b3df6b30e5a84d8f1c2fc9e4d3379e82ca91df27b89b39b5dcd5a2f17874d3 56596
 file init.o sha256 a7a953f211d621d917437959e3f6e54a3fedac27918a0edcd07e7d957264fb33 60332
-file input.o sha256 eab2661ab2eb53dea97bbc65a3f72c879376e721771efb2b94e881c85c2b6b81 125816
+file input.o sha256 b51ed793c7b1a5d4d83d551c19bb636f6c2c64c4c8bca01e7dcc97215b034bad 125772
 file main.o sha256 224bee061bc01fab40aa347d2e01cf7beb94a609389938e598153f992427d8f9 38736
 file map.o sha256 f48b1c0884e6e4633d21f5884f9147930f208173bcdcb16ccea2a3b8ae824784 58452
 file sound.o sha256 2bc905a65273b6167d81cf7d8f55b182f7c5bd2f9d78e0313726a077800a9d3e 41032
 file text.o sha256 524bf45a7a61cb3b85c83fac8f4c30e347d93bbb1c6c4e4f042d3a1a0a29c5da 52888
-file turn.o sha256 34f9c5d5abdfb969161d08feea290e9b8349a6c0045f09f5b05eb8704ab5616e 61700
+file turn.o sha256 b7b83a0246d2efc683e0caff70184f28416fe71ba77055ee49f50e9b58fddd0f 57068
 file util.o sha256 8487f7fc09f6c8c1241b8f8dc1b3f8692e96a199248b76fd363d6fa82d302455 61356
 end
 job errors damaged files and bad links

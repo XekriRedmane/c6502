@@ -165,11 +165,17 @@ module ASM {
         -- RTS`, which goes to the target for the value, and then the
         -- table, at label `table`, one word per target, its address
         -- minus one (`DC.W target-1`). A, the index register, and
-        -- N/Z are clobbered. `passes/jump_table.py` makes it from a
+        -- N/Z are clobbered. `passes/jump_table.cpp` makes it from a
         -- chain of compares, after every pass that follows control
         -- flow.
+        --
+        -- With `return_to`, the dispatch pushes `return_to - 1` (`LDA
+        -- #>(return_to-1); PHA; LDA #<(return_to-1); PHA`) after the
+        -- `TAY` or `TAX` and before the target's address, so a target that is a
+        -- function returns to `return_to`. Every target that is a label
+        -- pops those two bytes before anything else.
         | JumpTable(identifier table, string index, int base,
-                    identifier* targets)
+                    identifier* targets, identifier? return_to)
         -- DecimalArith(subtract, left, right, dst) is packed BCD
         -- addition or subtraction (TAC `BcdAdd` / `BcdSubtract`), one
         -- byte of each operand per element of the lists, low byte

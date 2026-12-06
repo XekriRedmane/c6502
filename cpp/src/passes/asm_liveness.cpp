@@ -113,7 +113,8 @@ bool path_dead_from(Instrs instrs, std::size_t start, const LabelMap& labels,
       if (table->index == reg_name(reg)) {
         return true;
       }
-      for (const auto& t : table->targets) {
+      // A target that is a function returns to `return_to`.
+      for (const auto& t : table_labels(*table)) {
         const long tgt = labels.find(t);
         if (tgt >= 0) {
           stack.push_back(static_cast<std::size_t>(tgt));

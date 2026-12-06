@@ -33,7 +33,12 @@ no branch falls out of reach.
 
 A jump table's entry is the address the dispatch's `RTS` goes to
 minus one, so an entry may name any function. The function returns
-to the switch's caller, as it would from the stub's `JMP`.
+to the switch's caller, as it would from the stub's `JMP`. A table
+with a `return_to` ([jump tables](jump_table.md)) has no such entries,
+since each of its label targets starts with the pops of the pushed
+address. When the code at its `return_to` is a jump to another
+function, the first change makes the dispatch push that function's
+address instead, so the case's function returns into it.
 
 ## Example
 

@@ -19,8 +19,13 @@ using Exp = ir::Type_exp;
 using Int = asdl::Int;
 using K = ir::Kind_data_type;
 
-std::vector<NamedConstantResolver>& resolvers() {
-  thread_local std::vector<NamedConstantResolver> stack;
+struct Installed {
+  NamedConstantResolver resolver;
+  const TypeTable* types;
+};
+
+std::vector<Installed>& resolvers() {
+  thread_local std::vector<Installed> stack;
   return stack;
 }
 
@@ -118,10 +123,23 @@ Int sizeof_type(const Type& t) {
       const auto& a = std::get<ir::Array>(s);
       return sizeof_type(*a.element_type) * a.size;
     }
+    case K::Structure:
+    case K::Union: {
+      const TypeTable* types = resolvers().empty() ? nullptr : resolvers().back().types;
+      if (types != nullptr) {
+        const auto* st = std::get_if<ir::Structure>(&s);
+        const std::string& tag = st != nullptr ? st->tag : std::get<ir::Union>(s).tag;
+        const StructLayout* layout = types->find(tag);
+        if (layout != nullptr && layout->complete) {
+          return layout->size;
+        }
+      }
+      break;
+    }
     default:
-      throw ConstantExpressionError("sizeof of incomplete or function type: " +
-                                    asdl::py_repr(s));
+      break;
   }
+  throw ConstantExpressionError("sizeof of incomplete or function type: " + asdl::py_repr(s));
 }
 
 // A `bool` target gets 0 or 1 (C99 §6.3.1.2).
@@ -408,8 +426,9 @@ Result evaluate_binary(const ir::Binary& exp) {
 
 }  // namespace
 
-NamedConstants::NamedConstants(NamedConstantResolver resolver) {
-  resolvers().push_back(std::move(resolver));
+NamedConstants::NamedConstants(NamedConstantResolver resolver,
+                               const TypeTable* types) {
+  resolvers().push_back(Installed{.resolver = std::move(resolver), .types = types});
 }
 
 NamedConstants::~NamedConstants() { resolvers().pop_back(); }
@@ -418,7 +437,7 @@ std::optional<NamedConstant> named_constant(const Exp& exp) {
   if (resolvers().empty() || !asdl::isa<ir::Var, ir::Dot, ir::CompoundLiteral>(exp)) {
     return std::nullopt;
   }
-  const NamedConstantResolver resolver = resolvers().back();
+  const NamedConstantResolver resolver = resolvers().back().resolver;
   return resolver(exp);
 }
 

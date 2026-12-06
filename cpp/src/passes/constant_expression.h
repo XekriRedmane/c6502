@@ -39,12 +39,14 @@ struct NamedConstant {
 using NamedConstantResolver =
     std::function<std::optional<NamedConstant>(const c99_ast::Type_exp&)>;
 
-// Makes `resolver` give the values of named constants for as long as the
-// object lives. The stack of resolvers is kept per thread, and the
-// innermost one is used.
+// Makes `resolver` give the values of named constants, and `types` the
+// layouts that `sizeof` of a structure or union reads, for as long as
+// the object lives. The stack of resolvers is kept per thread, and the
+// innermost one is used. When `types` is null, `sizeof` of a structure
+// or union throws ConstantExpressionError.
 class NamedConstants {
  public:
-  explicit NamedConstants(NamedConstantResolver resolver);
+  NamedConstants(NamedConstantResolver resolver, const TypeTable* types);
   ~NamedConstants();
   NamedConstants(const NamedConstants&) = delete;
   NamedConstants& operator=(const NamedConstants&) = delete;

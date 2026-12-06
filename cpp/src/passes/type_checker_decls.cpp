@@ -113,7 +113,8 @@ std::optional<Int> evaluate_or_none(const Exp& e) {
 void TypeChecker::check_program(ir::Program& prog) {
   const std::vector<std::string> library = stdbit_functions::add_definitions(prog.declaration);
   {
-    const ce::NamedConstants resolver([this](const Exp& e) { return named_constant(e); });
+    const ce::NamedConstants resolver([this](const Exp& e) { return named_constant(e); },
+                                      &types);
     for (auto& d : prog.declaration) {
       check_file_scope_declaration(d);
     }

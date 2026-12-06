@@ -944,6 +944,11 @@ visible from the grammar alone:
   named constant. For the folds in the parser, `name_literals`
   names each literal in the copy, since identifier_resolution hasn't
   run yet.
+- A static assertion (`static_assert_decl`, C23 §6.7.11) is a
+  `declaration` and a `struct_declaration` alternative. Its action
+  folds the condition with `fold_integer_constant` and throws
+  ParserError when it is 0, so it leaves nothing in the AST.
+  `_Static_assert` is the terminal `ALT_STATIC_ASSERT`.
 - Case-label expressions go through a `constant_exp` wrapper around
   `conditional_exp` — the wrapper is a hook for the §6.6 validator
   in cpp/src/passes/constant_expression.h.
@@ -1199,9 +1204,11 @@ widths before the type checker runs, so `init_declarator` folds a
 (`fold_named_constant`) and puts `(type, value)` on its `Binding`'s
 `constant`. `fold_integer_constant` gives its type checker those of
 the names in the expression (`checker_with_named_constants` in
-cpp/src/parser_folds.cpp), and, when one is a structure, the struct
-bodies parsed so far (`ParseContext::struct_bodies`,
-the latest body of each tag).
+cpp/src/parser_folds.cpp), the types of the other objects in the
+operands of its `sizeof` expressions, so that `sizeof g` folds, and
+the layouts of the struct and union bodies visible where the
+expression is (`ParseContext::struct_bodies`, which records the scope
+that declares each body's tag), so that `sizeof(struct s)` folds.
 
 A static initializer folds `+`, `-`, `*`, and `/` of `float` and
 `double` constants with cpp/src/fp_arith.h (`fp_folds` in

@@ -73,7 +73,8 @@ class NotImplemented : public CompileError {
 // The terminals of c99.lark, which the descent compares token types
 // with, as `t.LPAREN`. `END` is Lark's `$END`, the end of the input.
 #define C6502_PARSER_TERMINALS(X)                                                              \
-  X(ALT_BOOL) X(ALT_THREAD_LOCAL) X(AMP) X(AMP_ASSIGN) X(ANDAND) X(ARROW) X(ASSIGN)            \
+  X(ALT_BOOL) X(ALT_STATIC_ASSERT) X(ALT_THREAD_LOCAL) X(AMP) X(AMP_ASSIGN) X(ANDAND) X(ARROW)    \
+  X(ASSIGN)                                                                                    \
   X(ATTR_OPEN) X(AUTO) X(BANG) X(BITINT) X(BITINT_INTEGER) X(BOOL) X(BREAK) X(CARET)           \
   X(CARET_ASSIGN) X(CASE) X(CHAR) X(CHAR_CONSTANT) X(COLON) X(COLONCOLON) X(COMMA) X(COMPLEX)  \
   X(CONST) X(CONSTEXPR) X(CONTINUE) X(DEFAULT) X(DO) X(DOT) X(DOUBLE) X(DOUBLE_CONSTANT)       \
@@ -85,7 +86,7 @@ class NotImplemented : public CompileError {
   X(PIPE_ASSIGN) X(PLUS) X(PLUSPLUS) X(PLUS_ASSIGN) X(QUESTION) X(RBRACE) X(RBRACKET)          \
   X(REGISTER) X(RESTRICT) X(RETURN) X(RPAREN) X(RSHIFT) X(RSHIFT_ASSIGN) X(SEMICOLON)          \
   X(SHORT) X(SIGNED) X(SIZEOF) X(SLASH) X(SLASH_ASSIGN) X(STAR) X(STAR_ASSIGN) X(STATIC)       \
-  X(STRING_LITERAL) X(STRUCT) X(SWITCH) X(THREAD_LOCAL) X(TILDE) X(TRUE) X(TYPEDEF)            \
+  X(STATIC_ASSERT) X(STRING_LITERAL) X(STRUCT) X(SWITCH) X(THREAD_LOCAL) X(TILDE) X(TRUE) X(TYPEDEF)            \
   X(TYPEDEF_NAME) X(TYPEOF) X(TYPEOF_UNQUAL) X(UBITINT_INTEGER) X(UINT_INTEGER)                \
   X(ULONG_INTEGER) X(UNION) X(UNSIGNED) X(VOID) X(VOLATILE) X(WHILE)
 
@@ -195,6 +196,7 @@ class Descent {
   // class, a qualifier, a type specifier, a typedef name, or `typeof`.
   // An `[[` before a declaration is the caller's to take first.
   bool at_declaration_specifier() const;
+  bool at_static_assert() const { return at(t.STATIC_ASSERT) || at(t.ALT_STATIC_ASSERT); }
   // Returns whether the lookahead can begin a specifier-qualifier list,
   // and so a `type_name`: a qualifier, a type specifier, a typedef name,
   // or `typeof`.
@@ -248,13 +250,14 @@ class Descent {
   // isn't one.
   asdl::Int fold_integer_constant(const Exp& exp);
 
-  // parser.py's `_checker_with_named_constants`: a type checker holding
-  // the named constants in scope that `exp` names (`Binding::constant`),
-  // as objects of their types with their values. When one is a
-  // structure or a union, or `layouts` is set, it has the layouts of the
-  // struct and union bodies parsed so far too, a tag declared again in
-  // an inner scope with its latest body.
-  passes::type_checking::TypeChecker checker_with_named_constants(const Exp& exp, bool layouts);
+  // Returns a type checker holding the named constants in scope that
+  // `exp` names (`Binding::constant`), as objects of their types with
+  // their values, the types of the other objects in the operands of its
+  // `sizeof` expressions, and the layouts of the struct and union bodies
+  // visible at this point of the parse. Throws ParserError when the type
+  // of one of those other objects names a tag that an inner declaration
+  // hides at this point.
+  passes::type_checking::TypeChecker checker_with_named_constants(const Exp& exp);
 
   // parser.py's `_expression_type`: the type of the expression `exp` for
   // `keyword` (`typeof`, `typeof_unqual`, or `auto`), which the type
@@ -285,11 +288,11 @@ class Descent {
   Attributes parse_attribute_specifier_seq();
 
   // `declaration` (`function_decl`, `var_decl` with its alternative
-  // `tag_only_decl`, `attribute_declaration`, or `enum_tag_decl`) after
-  // its leading attributes, `prefix`, which the caller has taken, since
-  // a block item that starts with attributes can be a statement too.
-  // Returns the value of the alternative's action, which `declaration`
-  // passes on.
+  // `tag_only_decl`, `attribute_declaration`, `enum_tag_decl`, or
+  // `static_assert_decl`) after its leading attributes, `prefix`, which
+  // the caller has taken, since a block item that starts with attributes
+  // can be a statement too. Returns the value of the alternative's
+  // action, which `declaration` passes on.
   DeclList parse_declaration(std::optional<Attributes> prefix);
 
   // `var_decl`, or its alternative `tag_only_decl`, after its leading
@@ -433,9 +436,6 @@ std::vector<std::string> names_in(const Exp& exp);
 // share one value, which the type checker keeps by name for a
 // `constexpr` one.
 void name_literals(Exp& exp);
-
-// parser.py's `_has_literal`: whether `exp` has a compound literal in it.
-bool has_literal(const Exp& exp);
 
 // parser.py's `_unqualified`: `t` without its outer `const` and
 // `volatile`.

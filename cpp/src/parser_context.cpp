@@ -326,7 +326,27 @@ namespace {
 // names, by their terminals in c99.lark.
 constexpr std::string_view kC23KeywordTerminals[] = {
     "BOOL", "TRUE", "FALSE", "NULLPTR", "CONSTEXPR", "THREAD_LOCAL", "TYPEOF", "TYPEOF_UNQUAL",
+    "STATIC_ASSERT",
 };
+
+// Returns the message for the syntax error `e` when it's on a static
+// assertion's keyword right after a `]`, as in `[[maybe_unused]]
+// static_assert(1);`, and nothing for any other error. An identifier
+// can follow attributes, so `c23_keyword_as_name` matches this error
+// too, and `raise_syntax_error` tries this function before it.
+std::optional<std::string> static_assert_after_bracket(const lark::UnexpectedToken& e,
+                                                       const ParseContext& ctx) {
+  const lark_table::Table& table = lark_table::c99_table();
+  const std::string_view type = table.name(e.token().type);
+  const int before = ctx.recent.first;
+  if ((type != "STATIC_ASSERT" && type != "ALT_STATIC_ASSERT") || before < 0 ||
+      table.name(before) != "RBRACKET") {
+    return std::nullopt;
+  }
+  return "line " + std::to_string(e.line()) + ", column " + std::to_string(e.column()) + ": `" +
+         e.token().value +
+         "` begins a declaration of its own, which takes no attributes (C23 §6.7.11)";
+}
 
 }  // namespace
 
@@ -372,7 +392,10 @@ std::optional<std::string> enum_type_without_list(const lark::UnexpectedToken& e
 void raise_syntax_error(const CompileError& e, std::string_view source,
                         const ParseContext& ctx) {
   if (const auto* token = dynamic_cast<const lark::UnexpectedToken*>(&e)) {
-    std::optional<std::string> message = c23_keyword_as_name(*token, ctx);
+    std::optional<std::string> message = static_assert_after_bracket(*token, ctx);
+    if (!message) {
+      message = c23_keyword_as_name(*token, ctx);
+    }
     if (!message) {
       message = enum_type_without_list(*token, ctx);
     }

@@ -30,10 +30,13 @@ bool fold_error(const CompileError& e, bool not_implemented) {
          (not_implemented && type == "NotImplementedError");
 }
 
-// Returns whether `t` is a structure or a union, under its qualifiers.
-bool is_aggregate_tag(const Type& t) {
-  const Type& u = unqualified(t);
-  return std::holds_alternative<ir::Structure>(u) || std::holds_alternative<ir::Union>(u);
+void add_object_type(tc::TypeChecker& checker, const std::string& name, const Type& object_type) {
+  passes::IdAttr attrs = passes::LocalAttr{};
+  if (std::holds_alternative<ir::FunType>(object_type)) {
+    attrs = passes::FunAttr{.defined = false, .is_global = true};
+  }
+  checker.symbols.insert_or_assign(name,
+                                   passes::Symbol{.type = object_type, .attrs = std::move(attrs)});
 }
 
 }  // namespace
@@ -78,14 +81,6 @@ void name_literals(Exp& exp) {
   });
 }
 
-bool has_literal(const Exp& exp) {
-  bool found = false;
-  walk_exp(exp, [&](const Exp& e) {
-    found = found || std::holds_alternative<ir::CompoundLiteral>(e);
-  });
-  return found;
-}
-
 namespace {
 
 // Marks the calls `walk` visits, as parser.py's `_mark_hw_stack_save`
@@ -124,41 +119,61 @@ void mark_hw_stack_save(std::vector<ir::Type_declaration>& decls) {
   });
 }
 
-tc::TypeChecker Descent::checker_with_named_constants(const Exp& exp, bool layouts) {
+tc::TypeChecker Descent::checker_with_named_constants(const Exp& exp) {
   tc::TypeChecker checker;
-  std::vector<std::pair<std::string, std::pair<Type, passes::ValueTree>>> constants;
-  for (const std::string& name : names_in(exp)) {
-    const Binding* binding = ctx_.lookup(name);
-    if (binding != nullptr && binding->constant) {
-      constants.emplace_back(name, *binding->constant);
+  // Each tag's latest body from the scope that declares the tag visible
+  // at this point of the parse, in the order those bodies were parsed. A
+  // body whose scope has ended, or
+  // whose tag an inner declaration hides, would give the wrong layout.
+  OrderedMap<std::string, const ir::Type_struct_decl*> visible;
+  for (const auto& [scope, sd] : ctx_.struct_bodies) {
+    if (scope != ctx_.tag_scope(sd.tag)) {
+      continue;
     }
+    visible.erase(sd.tag);
+    visible.insert_or_assign(sd.tag, &sd);
   }
-  const bool any_aggregate = std::any_of(constants.begin(), constants.end(), [](const auto& c) {
-    return is_aggregate_tag(c.second.first);
-  });
-  if (layouts || any_aggregate) {
-    // Each tag's latest body, in the order of the latest bodies.
-    OrderedMap<std::string, const ir::Type_struct_decl*> latest;
-    for (const ir::Type_struct_decl& sd : ctx_.struct_bodies) {
-      latest.erase(sd.tag);
-      latest.insert_or_assign(sd.tag, &sd);
-    }
-    for (const auto& [tag, sd] : latest) {
-      ir::Type_struct_decl copy = *sd;
-      try {
-        checker.check_struct_decl(copy);
-      } catch (const CompileError& e) {
-        if (e.python_type() != "TypeCheckError" && e.python_type() != "NotImplementedError") {
-          throw;
-        }
+  for (const auto& [tag, sd] : visible) {
+    ir::Type_struct_decl copy = *sd;
+    try {
+      checker.check_struct_decl(copy);
+    } catch (const CompileError& e) {
+      if (e.python_type() != "TypeCheckError" && e.python_type() != "NotImplementedError") {
+        throw;
       }
     }
   }
-  for (auto& [name, constant] : constants) {
-    checker.symbols.insert_or_assign(name,
-                                     passes::Symbol{.type = constant.first, .attrs = passes::LocalAttr{}});
-    checker.constexpr_values.insert_or_assign(
-        name, ce::NamedConstant{.type = constant.first, .value = constant.second});
+  for (const std::string& name : names_in(exp)) {
+    const Binding* binding = ctx_.lookup(name);
+    if (binding != nullptr && binding->constant) {
+      const auto& [type, value] = *binding->constant;
+      checker.symbols.insert_or_assign(name,
+                                       passes::Symbol{.type = type, .attrs = passes::LocalAttr{}});
+      checker.constexpr_values.insert_or_assign(name,
+                                                ce::NamedConstant{.type = type, .value = value});
+    }
+  }
+  // An object that isn't a named constant can be in an integer constant
+  // expression only in the operand of `sizeof` (C23 §6.6p8), so the
+  // checker gets the types of those objects alone and reports any other
+  // object as an undeclared name.
+  std::vector<std::string> sized;
+  walk_exp(exp, [&](const Exp& e) {
+    if (const auto* s = std::get_if<ir::SizeOfExp>(&e)) {
+      for (const std::string& name : names_in(*s->exp)) {
+        if (std::find(sized.begin(), sized.end(), name) == sized.end()) {
+          sized.push_back(name);
+        }
+      }
+    }
+  });
+  for (const std::string& name : sized) {
+    const Binding* binding = ctx_.lookup(name);
+    if (binding == nullptr || !binding->object_type || checker.constexpr_values.contains(name)) {
+      continue;
+    }
+    check_typeof_tags(*binding, "sizeof", name);
+    add_object_type(checker, name, *binding->object_type);
   }
   return checker;
 }
@@ -166,10 +181,10 @@ tc::TypeChecker Descent::checker_with_named_constants(const Exp& exp, bool layou
 asdl::Int Descent::fold_integer_constant(const Exp& exp) {
   Exp copy = exp;
   name_literals(copy);
-  tc::TypeChecker checker = checker_with_named_constants(copy, has_literal(copy));
+  tc::TypeChecker checker = checker_with_named_constants(copy);
   try {
     const ce::NamedConstants resolver(
-        [&checker](const Exp& e) { return checker.named_constant(e); });
+        [&checker](const Exp& e) { return checker.named_constant(e); }, &checker.types);
     checker.check_exp(copy);
     return ce::evaluate_integer_constant_expression(copy).first;
   } catch (const CompileError& e) {
@@ -208,27 +223,20 @@ Type Descent::expression_type(const Exp& exp, std::string_view keyword,
   }
   Exp copy = exp;
   name_literals(copy);
-  tc::TypeChecker checker = checker_with_named_constants(copy, true);
+  tc::TypeChecker checker = checker_with_named_constants(copy);
   for (const std::string& name : names_in(copy)) {
     const Binding* binding = ctx_.lookup(name);
     if (binding == nullptr || !binding->object_type) {
       continue;
     }
     check_typeof_tags(*binding, keyword, name);
-    if (checker.constexpr_values.contains(name)) {
-      continue;
+    if (!checker.constexpr_values.contains(name)) {
+      add_object_type(checker, name, *binding->object_type);
     }
-    const Type& object_type = *binding->object_type;
-    passes::IdAttr attrs = passes::LocalAttr{};
-    if (std::holds_alternative<ir::FunType>(object_type)) {
-      attrs = passes::FunAttr{.defined = false, .is_global = true};
-    }
-    checker.symbols.insert_or_assign(
-        name, passes::Symbol{.type = object_type, .attrs = std::move(attrs)});
   }
   try {
     const ce::NamedConstants resolver(
-        [&checker](const Exp& e) { return checker.named_constant(e); });
+        [&checker](const Exp& e) { return checker.named_constant(e); }, &checker.types);
     return checker.check_exp(copy);
   } catch (const CompileError& e) {
     if (!fold_error(e, false)) {
@@ -242,19 +250,18 @@ Type Descent::expression_type(const Exp& exp, std::string_view keyword,
 
 std::optional<std::pair<Type, passes::ValueTree>> Descent::fold_named_constant(
     const Type& data_type, const Exp& init) {
-  const bool aggregate = is_aggregate_tag(data_type);
   if (std::holds_alternative<ir::Array>(data_type)) {
     return std::nullopt;
   }
   Exp copy = init;
   name_literals(copy);
-  tc::TypeChecker checker = checker_with_named_constants(copy, aggregate || has_literal(copy));
+  tc::TypeChecker checker = checker_with_named_constants(copy);
   ir::Type_var_decl vd{
       .name = "@constexpr", .init = std::move(copy), .data_type = data_type,
       .storage_class = ir::Static{}};
   try {
     const ce::NamedConstants resolver(
-        [&checker](const Exp& e) { return checker.named_constant(e); });
+        [&checker](const Exp& e) { return checker.named_constant(e); }, &checker.types);
     checker.check_block_var(vd);
   } catch (const CompileError& e) {
     if (!fold_error(e, true)) {

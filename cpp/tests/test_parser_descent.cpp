@@ -69,7 +69,6 @@ ir::Type_exp walk_sample() {
 TEST_CASE("the walks visit the expressions in the order of the fields") {
   ir::Type_exp e = walk_sample();
   CHECK(P::names_in(e) == std::vector<std::string>{"f", "a", "b"});
-  CHECK(P::has_literal(e));
   P::name_literals(e);
   const auto& comma = std::get<ir::Comma>(*std::get<ir::Binary>(e).right);
   CHECK(std::get<ir::CompoundLiteral>(*comma.left).name == "@fold1.compound_literal");

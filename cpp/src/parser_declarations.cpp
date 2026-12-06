@@ -142,7 +142,7 @@ std::vector<ir::Type_declaration> drain_inline_struct_bodies(ParseContext& ctx,
       sd.members.push_back(ir::Type_member_decl{.name = name, .data_type = type});
     }
     out.push_back(ir::StructDecl{.struct_decl = sd});
-    ctx.struct_bodies.push_back(sd);
+    ctx.struct_bodies.emplace_back(ctx.tag_scope(s.tag), sd);
     s.body.reset();
   }
   return out;
@@ -272,6 +272,7 @@ class Declarations {
   Type enum_type_specifier();
   void enumerator_list();
   std::vector<std::pair<std::string, Type>> struct_declaration();
+  void static_assert_decl();
 
   // --- Declarators ---
   enum class Mode { kNamed, kAbstract, kEither };
@@ -520,6 +521,12 @@ std::vector<std::pair<std::string, Type>> Declarations::struct_declaration() {
   std::optional<Attributes> attrs;
   if (p_.at(t_.ATTR_OPEN)) {
     attrs = p_.parse_attribute_specifier_seq();
+  }
+  // `attrs` isn't checked, because the recognizer rejects the keyword
+  // after attributes.
+  if (p_.at_static_assert()) {
+    static_assert_decl();
+    return {};
   }
   const std::vector<Spec> leaves = specifier_list(false, std::nullopt, std::nullopt);
   std::vector<Declarator> decls;
@@ -1088,7 +1095,51 @@ void Declarations::declarator_action(const Declarator& d) {
 
 // --- Declarations ---
 
+// A static assertion (C23 §6.7.11) declares nothing, so its action
+// only checks it.
+void Declarations::static_assert_decl() {
+  const lark::Token keyword = p_.take();
+  p_.expect(t_.LPAREN);
+  const Exp condition = p_.parse_constant_exp();
+  std::optional<std::string> message;
+  if (p_.at(t_.COMMA)) {
+    p_.take();
+    message.emplace();
+    do {
+      std::string_view text = p_.expect(t_.STRING_LITERAL).value;
+      if (text.starts_with('L')) {
+        text.remove_prefix(1);
+      }
+      *message += text.substr(1, text.size() - 2);
+    } while (p_.at(t_.STRING_LITERAL));
+  }
+  p_.expect(t_.RPAREN);
+  p_.expect(t_.SEMICOLON);
+  p_.action("static_assert_decl", [&] {
+    asdl::Int value = 0;
+    try {
+      value = p_.fold_integer_constant(condition);
+    } catch (const ParserError& e) {
+      throw ParserError("the condition of `" + keyword.value +
+                        "` must be an integer constant expression (C23 §6.7.11p2): " + e.what());
+    }
+    // The diagnostic has to include the message's text (C23 §6.7.11p2),
+    // which is shown as written, escapes and all. The token's line
+    // counts the lines of the preprocessor's output, so it isn't shown.
+    if (value == 0) {
+      throw ParserError("static assertion failed" +
+                        (message ? ": \"" + *message + "\"" : std::string()));
+    }
+  });
+}
+
 DeclList Declarations::declaration(std::optional<Attributes> prefix) {
+  // `prefix` isn't checked, because the recognizer rejects the keyword
+  // after attributes.
+  if (p_.at_static_assert()) {
+    static_assert_decl();
+    return DeclList{};
+  }
   if (prefix && p_.at(t_.SEMICOLON)) {
     p_.take();
     return p_.action("attribute_declaration", [&] {

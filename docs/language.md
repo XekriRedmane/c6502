@@ -134,6 +134,17 @@ object at file scope has internal linkage, and c6502 takes its
 may also compute with floating constants, as `1.0 / 3.0`, in the type
 of the operation, `float` or `double`.
 
+## `static_assert`
+
+C23's `static_assert(condition, "message");` and
+`static_assert(condition);` work at file scope, in a block, and among
+a struct's or union's members, and so does C11's spelling
+`_Static_assert`. The condition is an integer constant expression,
+which may take `sizeof` of a type or an object and use named
+constants. When it is 0, the compile fails with "static assertion
+failed" and the message as written in the source. An assertion
+leaves nothing in the program.
+
 ## Storage classes on a compound literal
 
 C23's storage-class specifiers on a compound literal work. `(static

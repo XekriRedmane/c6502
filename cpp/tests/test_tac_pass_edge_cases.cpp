@@ -74,8 +74,9 @@ ir::Program split_table_program(const std::string& body, c6502::passes::SymbolTa
       body + "  ])\n])\n");
 }
 
-// The read of T[i] in a loop's body, as `-O` leaves it: the extend of
-// the counter is in the loop's header, above the test.
+// The header and the body of a loop that reads T[i], as `-O` leaves
+// them. The header (`kLoopRead`) extends the counter above its test, and
+// the body (`kLoopBody`) reads the table.
 constexpr const char* kLoopRead =
     "    ZeroExtend(Var(\"i\") Var(\"%z\"))\n"
     "    JumpIfCmp(GreaterOrEqual Var(\"i\") Constant(ConstUChar(200)) \"L_break\")\n";
@@ -495,9 +496,9 @@ TEST_CASE("apply_split_tables leaves a read whose index a path from the extend w
 
 namespace {
 
-// Returns a function that returns T[i] for a table T of 4 `const
-// unsigned`, as `c99_to_tac` writes it, after `globals`, and fills
-// `symbols` with T, of external linkage, and the function's names.
+// Returns a program of `globals` and then a function f that returns T[i]
+// as `c99_to_tac` writes it, for a table T of 4 `const unsigned` with
+// external linkage, and fills `symbols` with T and f's names.
 ir::Program global_table_program(const std::string& globals,
                                  c6502::passes::SymbolTable& symbols) {
   namespace c99 = c6502::c99_ast;
@@ -518,7 +519,7 @@ ir::Program global_table_program(const std::string& globals,
       "])\n");
 }
 
-// Returns the split copy's symbol after a check of its type.
+// Checks the type of `T@split` in `symbols` and returns its attributes.
 const c6502::passes::StaticAttr& split_copy(const c6502::passes::SymbolTable& symbols) {
   const c6502::passes::Symbol* copy = symbols.find("T@split");
   REQUIRE(copy != nullptr);
@@ -557,7 +558,8 @@ TEST_CASE("apply_split_tables defines an external table's copy in place of the t
   const auto& sv = std::get<ir::StaticVariable>(out.top_level.at(0));
   CHECK(sv.name == "T@split");
   CHECK(sv.is_global);
-  // The low bytes of 0x1234, 0x5678, 0x9ABC, and 0xDEF0, then the high.
+  // The init holds the low bytes of 0x1234, 0x5678, 0x9ABC, and 0xDEF0,
+  // then their high bytes.
   REQUIRE(sv.init.size() == 1);
   CHECK(std::get<ir::StringInit>(sv.init[0]).bytes == 8);
   CHECK(instrs_of<ir::IndexedLoad>(std::get<ir::Function>(out.top_level.at(1)))[0].name ==

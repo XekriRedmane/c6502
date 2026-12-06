@@ -4,8 +4,8 @@
 [cpp/src/passes/optimization/split_tables.h](../../cpp/src/passes/optimization/split_tables.h)
 stores a `const` table of 2-byte elements (or wider ones) as the low
 bytes of every element followed by the high bytes, when the unit reads
-it only by an index that fits in a byte. Each read then
-uses the element number as the index, with no shift.
+it only by an index that fits in a byte. Each read then uses the
+element number as the index, with no shift.
 `optimized_tac` in cpp/src/passes/translate_for_codegen.cpp calls it
 on the whole program right after the
 [dispatch on a small pointer table](dispatch_pointer_array.md), so its
@@ -22,8 +22,11 @@ reason.
 
 The read is an `IndexedLoad` whose `plane` field is N. Byte k of the
 element at index `i` is at `T + offset + i + k * N`, which
-`tac_to_asm` lowers as `LDA T+offset+k*N,X`. The table keeps its name,
-and its symbol becomes an array of `const` bytes in the new order.
+`tac_to_asm` lowers as `LDA T+offset+k*N,X`. A table with internal
+linkage keeps its name, and its symbol becomes an array of `const`
+bytes in the new order. A table with external linkage keeps its layout,
+and the reads go to a copy, as "Tables with external linkage" below
+describes.
 An element that's an address becomes two `AddressByteInit` bytes,
 written `DC.B <(name+k)` and `DC.B >(name+k)`.
 
@@ -89,16 +92,17 @@ so the read after the split starts with `TAX`.
 The table must be a one-dimensional array of at most 256 elements
 whose type is a `const` scalar of at least 2 bytes, outside zero page
 and at no fixed address. A table with internal linkage must be defined
-in the unit, and a table with external linkage defined in the unit
-must be too, in both cases with an initializer of integers, floating
-constants, or addresses. Every reference to it in the unit must be one
-of these reads, each into a destination as wide as an element.
+in the unit, and a table with external linkage may be only declared
+there. A table that the unit defines must have an initializer of
+integers, floating constants, or addresses. Every reference to the
+table in the unit must be one of these reads, each into a destination
+as wide as an element.
 
 - `IndexedLoad(T, s, dst, offset=o)`, where `o` is a multiple of the
   element size `w` and `s` is a constant multiple of `w`, or is
-  defined once in the function, as `i << log2(w)` or `i * w` for a
-  one-byte `i`. This is the shape `c99_to_tac` writes for a table of
-  at most 255 bytes.
+  defined once in the function, at a point that every path to the read
+  passes, as `i << log2(w)` or `i * w` for a one-byte `i`. This is the
+  shape `c99_to_tac` writes for a table of at most 255 bytes.
 - `Load(p, dst)` with `p = GetAddress(T) + (ZeroExtend(i) <<
   log2(w))`, where every intermediate is defined once and `p` has no
   other reader. The add and the shift are in the load's block. The

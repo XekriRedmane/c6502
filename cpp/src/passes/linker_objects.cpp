@@ -16,8 +16,10 @@
 // 6. `ld::relax` runs on every section, and then `merge_identical`
 //    keeps one copy of each table of row addresses that several units
 //    make with the same bytes. `make_split_tables` then makes each
-//    table in byte planes that a unit reads and no object defines,
-//    after `reassemble`, which would drop a section it added.
+//    table, or its copy in byte planes, that a unit names and no object
+//    defines from the other. It runs after `reassemble`, since
+//    `reassemble` rebuilds a unit from its text and would drop a
+//    section that `make_split_tables` added.
 // 7. `unit` builds the layout's unit of each object, and after the
 //    layout `output_symbols` gives the executable's symbol table, which
 //    `ld::executable` writes.
@@ -376,8 +378,9 @@ void merge_identical(ld::Objects& objects, std::vector<LinkMetadata>& metas) {
 
 namespace {
 
-// Returns a section like `sym`'s that holds its `size` bytes, each moved
-// to the offset `to` gives for its own, with their relocations. A 2-byte
+// Returns a section with the name, type, flags, and alignment of `sym`'s
+// that holds the `size` bytes at `sym`, the byte at offset p moved to
+// `to(p)`, with their relocations. A 2-byte
 // address becomes a relocation for each of its bytes, since the two
 // bytes no longer sit side by side. `what` names the source in errors.
 elf::SectionPtr permuted(const elf::Symbol& sym, std::int64_t size,

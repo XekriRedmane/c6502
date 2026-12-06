@@ -210,7 +210,8 @@ std::optional<std::vector<ValueTree>> init_cells(const std::vector<ir::Type_stat
 
 // Returns the element width and count of `sym` when it's a table the
 // pass may split: a static outside zero page, at no fixed address, that
-// is an array of 2 to 256 `const` scalars of at least 2 bytes.
+// is an array of 2 to 256 `const`, non-volatile scalars of at least 2
+// bytes.
 std::optional<std::pair<int, int>> table_shape(const Symbol& sym) {
   const auto* attrs = std::get_if<StaticAttr>(&sym.attrs);
   if (attrs == nullptr || attrs->zeropage || attrs->address) {
@@ -235,10 +236,10 @@ std::optional<std::pair<int, int>> table_shape(const Symbol& sym) {
   return std::pair{*w, static_cast<int>(arr->size)};
 }
 
-// Returns the tables the pass may split. One with internal linkage needs
-// its definition in the unit, and one with external linkage needs it
-// when the unit defines it, so that the unit can define its copy in byte
-// planes.
+// Returns the tables the pass may split. A table with internal linkage
+// must be defined in the unit, and one with external linkage may be only
+// declared. A table the unit defines must have an initializer that
+// `init_cells` reads, so that the unit can define its byte planes.
 Tables candidates(const ir::Program& prog, const SymbolTable& symbols) {
   Tables out;
   OrderedMap<std::string, const ir::StaticVariable*> defined;
@@ -616,9 +617,10 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
     if (dst_width(ins.dst, symbols) != width) {
       return std::nullopt;
     }
-    // The shift and the add are in the load's block. The extend may be
-    // anywhere above them, such as the header of a loop whose body
-    // reads the table, since `unchanged` then checks every path from it.
+    // The extend may be in another block, such as the header of a loop
+    // whose body reads the table, since `unchanged` checks that every
+    // path to the load passes it and that no path from it to the load
+    // writes the byte it extends.
     const auto s = f.single_def(*s_val);
     if (!s || *s > *p || f.blocks[*s] != f.blocks[k] || !f.is_private(*s_val, symbols)) {
       return std::nullopt;
@@ -774,7 +776,8 @@ ir::Function rewrite_function(ir::Function fn, const std::vector<const Read*>& r
   return fn;
 }
 
-// The type of a table's copy in byte planes, one row per plane.
+// Returns the type of a table's copy in byte planes,
+// `const unsigned char[width][count]`, one row per plane.
 c99::Type_data_type split_type(const Table& table) {
   c99::Type_data_type plane = c99::Array{
       .element_type = c99::Const{.referenced_type = c99::UChar{}}, .size = table.count};
@@ -859,8 +862,9 @@ ir::Program apply_split_tables(ir::Program prog, SymbolTable* symbols) {
       attrs.is_global = table.global;
       attrs.section = std::get<StaticAttr>(old.attrs).section;
       if (table.global) {
-        // The unit's reads were all of these, so it keeps only the copy.
-        // The linker makes the table from it when another unit names it.
+        // Every reference to the table in the unit is a read that now
+        // goes to the copy, so the unit defines only the copy. The linker
+        // makes the table from the copy when another unit names the table.
         sv->name = split_tables::split_name(sv->name);
         symbols->insert_or_assign(sv->name, Symbol{.type = split_type(table), .attrs = attrs});
         continue;

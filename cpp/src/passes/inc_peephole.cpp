@@ -138,9 +138,9 @@ std::optional<Match> try_match(Instrs instrs, std::size_t start) {
     m.mem_ops.push_back(*next);
     m.consumed += 3;
   }
-  // carry_inc's `BCC` over the next byte's `INC` reads the carry of the
-  // add's last byte, though c6502 otherwise never reads a flag across
-  // operations, and the INC chain leaves C as it was.
+  // The INC chain leaves C as it was, where the ADC chain sets it. A
+  // `BCC` over the next byte's `INC`, which carry_inc writes, reads the
+  // carry of the add's last byte.
   if (!c_dead_at(instrs, start + m.consumed)) {
     return std::nullopt;
   }

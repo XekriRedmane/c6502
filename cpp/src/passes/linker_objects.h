@@ -104,14 +104,15 @@ void merge_identical(ld::Objects& objects, std::vector<LinkMetadata>& metas);
 // Makes the tables in byte planes that the units' `split` records name
 // (`SplitMeta`). For each one, when some unit names the split copy and
 // no object defines it, the copy is made from the table in the table's
-// object, and it takes the table's place when no unit names the table.
-// When some unit names the table and no object defines it, the table is
-// made the same way from the split copy. A made section is added after
-// its source in the source's object and in `metas`. Throws
-// `CompileError("LinkError", ...)` when two records of one copy differ,
-// when a named copy has no source to be made from, and when the source
-// is shorter than the records give or holds a relocation that doesn't
-// fill whole bytes.
+// object. The copy takes the table's place when no unit names the table
+// and the table's section holds nothing else. When some unit names the
+// table and no object defines it, the table is made the same way from
+// the split copy. A made section is added after its source in the
+// source's object and in `metas`. Throws `CompileError("LinkError",
+// ...)` when two records of one copy differ, when a named copy has no
+// source to be made from, and when the source is shorter than the
+// records give or holds a relocation other than a 1-byte one or a
+// 2-byte address.
 void make_split_tables(ld::Objects& objects, std::vector<LinkMetadata>& metas);
 
 // The symbol a relocation of unit `unit` names, as `contents` compares

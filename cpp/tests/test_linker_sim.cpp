@@ -351,8 +351,9 @@ TEST_CASE("linker: tables of row addresses that differ stay apart") {
   CHECK(linked.result == 35 + 171 * 2 + 8 * 3 + 9 * 5);
 }
 
-// A table of 130 pointers, one more than fits byte offsets, so that a
-// read in C's layout adds a 16-bit offset to the table's address. Its
+// A table of 130 pointers, 260 bytes, more than the 255 that a byte
+// offset reaches, so that a read in C's layout adds a 16-bit offset to
+// the table's address. Its
 // elements are relocations, which the linker splits into a low byte and
 // a high byte when it moves them into byte planes.
 const std::string kPointers =

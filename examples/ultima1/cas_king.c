@@ -64,7 +64,7 @@ static void king_pence(void)
 
 /* Gives this castle's quest, unless one is open. An even castle's quest
  * is to find place 2 of continent 3 - player.cont, and an odd castle's
- * is to kill one of the monsters 30 + 5 * player.cont. */
+ * is to kill a monster of kind 30 + 5 * player.cont. */
 static void quest_assign(void)
 {
     msg_print("service");
@@ -89,8 +89,8 @@ static void quest_assign(void)
     map_draw();
 }
 
-/* Tells the prophecy of the player's continent and gives its gem. The
- * fourth also gives the King's permission to take nine items from the
+/* Tells the prophecy of the player's continent and gives its gem.
+ * Continent 3's King also gives permission to take nine items from the
  * storerooms. */
 static void quest_reward_hint(void)
 {
@@ -156,8 +156,9 @@ static void quest_complete(void)
 }
 
 /* The Transact command, an audience with the King, given from the cell
- * in front of him. He refuses an angry audience, rewards a quest done,
- * and otherwise takes pence for hit points or gives a quest. */
+ * in front of him. He refuses the player once king_reject is set,
+ * rewards a quest done, and otherwise takes pence for hit points or
+ * gives a quest. */
 void cmd_transact(void)
 {
     msg_print(" with King");

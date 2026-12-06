@@ -102,7 +102,7 @@ static uint8_t mul8(uint8_t a, uint8_t m)
     return (uint16_t)(a * (uint8_t)(~m & 0x7F)) >> 8;
 }
 
-/* Returns mul8() of a random byte by itself, which is 15 at most. */
+/* Returns mul8() of a random byte by itself, which is at most 63. */
 static uint8_t rnd_byte(void)
 {
     uint8_t r = rnd();
@@ -313,7 +313,8 @@ static void storeroom_find(uint8_t code)
 {
     msg_print("~Thou dost find~");
     if (code == CELL_STORE_ARMOUR) {
-        /* rnd_byte() is 15 at most, so the armour is always 1. */
+        /* rnd_byte() favors small values, so about two armours in three
+         * are leather armour (1). */
         uint8_t a;
         do {
             a = rnd_byte() >> 3 & 7;

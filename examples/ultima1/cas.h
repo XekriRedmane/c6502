@@ -8,9 +8,8 @@
     MAPCHARS, the glyph bank that draws them, at $B000, and copies the
     castle's record into the live map at $B400. The player walks the
     map, talks to the King, who hands out quests and gems, takes things
-    from the storerooms, fights the guards, and, in a castle with a
-    Princess, rescues her. Stepping west off column 0 leaves for the
-    outdoors.
+    from the storerooms, fights the guards, and rescues the Princess.
+    Stepping west off column 0 leaves for the outdoors.
 
     Terminology. A cell is one byte of the map, a glyph of MAPCHARS. A
     cell code is what cell_at() returns for a cell, which is the map's
@@ -98,7 +97,7 @@ enum : uint8_t {
     GLYPH_GUARD = 0x2F,
     CELL_NPC = 0x30,          /* cell_at() returns CELL_NPC + the person's kind */
     GLYPH_JESTER = 0x5C,
-    GLYPH_WALKER = 0x5F,      /* the Princess, and anyone else who drifts */
+    GLYPH_WALKER = 0x5F,      /* the Princess, the merchant, and the wench */
     CELL_FLOOR = 0x60,        /* also cell_at()'s code off the map */
     CELL_ALTAR_STAT = 0x61,   /* pence dropped here raise an attribute */
     CELL_ALTAR_WEAPON = 0x62, /* pence dropped here give a weapon */
@@ -124,9 +123,9 @@ struct cell {
 /* The castle, 0-7, which picks its quest flag, its Princess's name, and
  * the column of its quest's name. */
 extern uint8_t castle_idx;
-/* Nonzero once the player has attacked or been caught stealing. The
- * King then refuses an audience, and the Princess and the guards close
- * in on the player. */
+/* Nonzero once the player has struck at the King, landed a blow on
+ * anyone, or been caught stealing. The King then refuses an audience,
+ * and the Princess and the guards close in on the player. */
 extern uint8_t king_reject;
 /* The key the player has found: 0 none, 1 silver, 2 gold. */
 extern uint8_t key_kind;
@@ -167,7 +166,8 @@ uint16_t add_cap(uint16_t value);
 /* The Attack command. */
 void cmd_attack(void);
 /* The people's turn, after every command and whenever no key comes.
- * Guards strike a player standing next to them. */
+ * Once king_reject is set, the guards strike a player standing next to
+ * them. */
 void castle_tick(void);
 
 /* ---- cas_items.c -------------------------------------------------------- */

@@ -30,7 +30,7 @@
 */
 #include "cas.h"
 
-/* The kinds of person, by their NPC_xxx index. */
+/* The name of each kind of person, by its NPC_xxx index. */
 static const uint8_t STR_NPCS[36] =
     "Kin\xE7"
     "Merchan\xF4"
@@ -47,9 +47,9 @@ static const uint8_t WEAPON_HITKIND[16] = {
 
 /* ---- Moving people --------------------------------------------------------- */
 
-/* Returns -1, 0, or 1, the step from a toward b. The original takes the
- * sign of the byte b - a, which is the order of the two for the columns
- * and rows of the map. */
+/* Returns -1, 0, or 1, the step from a toward b. The sign of the byte
+ * b - a, which the original takes too, orders the two because the map's
+ * columns and rows are all below 128. */
 static int8_t step_toward(uint8_t a, uint8_t b)
 {
     int8_t d = (int8_t)(uint8_t)(b - a);
@@ -136,9 +136,9 @@ static void attack_miss(void)
     msg_print("Missed!");
 }
 
-/* Empties the slot of the person killed, the person of kind kind at
- * column x, row y, and awards the experience. A dead jester leaves a
- * key, silver or gold at even odds. */
+/* Empties the slot of the person killed, whose kind is kind and who
+ * stood at column x, row y, and awards the experience. A dead jester
+ * leaves a key, silver or gold at even odds. */
 static void attack_kill(uint8_t slot, uint8_t kind, uint8_t x, uint8_t y)
 {
     CASTLE_MAP.npc_type[slot] = NPC_NONE;
@@ -190,7 +190,7 @@ static void attack_hit(uint8_t kind, uint8_t x, uint8_t y)
     } while (damage == 0 || damage >= limit);
     sfx_play(SFX_RUMBLE);
     uint8_t slot = hit_slot;
-    /* The person in slot 0 takes no damage in place 0. */
+    /* Lord British, the King in slot 0 of place 0, takes no damage. */
     if (slot != 0 || player.place != 0) {
         uint16_t hp = CASTLE_MAP.npc_hp_lo[slot] | CASTLE_MAP.npc_hp_hi[slot] << 8;
         uint16_t left = hp - damage;
@@ -214,8 +214,8 @@ void cmd_attack(void)
     msg_print("with ");
     str_nth(STR_WEAPONS_S, player.ready_weapon);
     uint8_t weapon = player.ready_weapon;
-    /* The bow and weapons 8-10 shoot, and in a castle they get only a
-     * question mark. */
+    /* The rope and spikes (4) and the amulet, wand, and staff (8-10)
+     * don't strike, so they get only a question mark. */
     if (weapon == 4 || (weapon >= 8 && weapon < 11)) {
         query_mark();
         return;
@@ -347,10 +347,12 @@ static void guard_home(void)
     }
 }
 
-/* The jester's turn. The jester steps to a random open cell next to him.
- * Bumping into the player, he takes one of each weapon the player owns
- * and hasn't readied, and with the player's wisdom against him the
- * player notices. Otherwise he may sing of the key he carries. */
+/* The jester's turn. He picks a random cell next to him and steps there
+ * if it's open. If it's the player's cell, he takes one of each weapon
+ * the player owns other than the readied one, and the player notices on
+ * a roll that the player's wisdom makes likelier. If the cell is closed
+ * for another reason, he sings of the key he carries about one turn in
+ * six. */
 static void wander_jester(uint8_t slot)
 {
     struct cell_xy t = rand_adj(slot);
@@ -381,8 +383,8 @@ static void wander_jester(uint8_t slot)
     }
 }
 
-/* The turn of the Princess, or of anyone else who drifts: a step to a
- * random open cell next to her. */
+/* The Princess's turn. She picks a random cell next to her and steps
+ * there if it's open. */
 static void wander_drift(uint8_t slot)
 {
     struct cell_xy t = rand_adj(slot);

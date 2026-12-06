@@ -210,8 +210,9 @@ static void move_step(int8_t dx, int8_t dy)
 }
 
 /* Greets the Princess, gives the player her reward, and, if the player
- * is a space ace, tells of the time machine, which OUT then parks in
- * the northwest. Then leaves for the outdoors. */
+ * has destroyed 20 enemy craft and has 7,000 experience points, tells
+ * of the time machine, which OUT then parks in the northwest. Then
+ * leaves for the outdoors. */
 [[noreturn]] static void princess_rescue(void)
 {
     popup_frame();

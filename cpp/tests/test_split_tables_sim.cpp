@@ -80,6 +80,26 @@ TEST_CASE("split_tables: long table read in a loop") {
   CHECK(!contains(body, "ASL"));
 }
 
+TEST_CASE("split_tables: long table read through an address taken before a loop") {
+  // `p` is computed in the function's first block and read in the
+  // loop's body.
+  std::string src = R"c(
+        #include <stdint.h>
+        static const uint16_t T[200] = {[7] = 0x0102};
+        uint16_t sum_row(uint8_t i, uint8_t n) {
+            const uint16_t *p = &T[i];
+            uint16_t sum = 0;
+            while (n--) sum += *p;
+            return sum;
+        }
+        int main(void) { return sum_row(7, 3); }
+        )c";
+  check(src, 3 * 0x0102);
+  auto body = between(codegen_o(src), "\nsum_row:\n", "RTS");
+  CHECK(contains(body, "T+200,X"));
+  CHECK(!contains(body, "),Y"));
+}
+
 TEST_CASE("split_tables: pointer table") {
   // Nine pointers, one more than the dispatch on a small
   // pointer table takes.

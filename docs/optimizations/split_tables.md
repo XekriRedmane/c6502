@@ -105,11 +105,12 @@ as wide as an element.
   shape `c99_to_tac` writes for a table of at most 255 bytes.
 - `Load(p, dst)` with `p = GetAddress(T) + (ZeroExtend(i) <<
   log2(w))`, where every intermediate is defined once and `p` has no
-  other reader. The add and the shift are in the load's block. The
-  extend and the `GetAddress` may be in any block that every path to
-  the load passes, which is where `-O` leaves the extend of a loop's
-  counter, in the loop's header above its test. This is the shape for
-  a longer table.
+  other reader. Each of them may be in any block that every path to
+  the load passes, with the extend before the shift and the shift
+  before the add on every path. `-O` leaves the extend of a loop's
+  counter in the loop's header above its test, and a pointer to an
+  element taken before a loop is read in the loop's body. This is the
+  shape for a longer table.
 
 Each intermediate is an automatic variable whose address isn't taken.
 The function is no longer in SSA form, so the pass checks that `i`

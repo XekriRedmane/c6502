@@ -1,5 +1,6 @@
-// A local that a path reads before writing it, whose value there is
-// indeterminate: under -O the function gets no soft-stack frame for it.
+// A local that a path reads before writing it has an indeterminate
+// value there, and under -O the function gets no soft-stack frame for
+// it.
 #include <string>
 
 #include "compile_case.h"

@@ -383,9 +383,8 @@ std::vector<std::optional<asdl::Int>> pinned_addrs(const std::string& name,
   return pinned;
 }
 
-// Returns whether `fn_decl` returns a struct or union through a hidden
-// sret pointer, which is one of more than 2 bytes from a function
-// without `return_bool_in_carry`.
+// Returns whether `fn_decl` returns its struct or union through a
+// hidden sret pointer (`type_checking::returns_through_sret`).
 bool returns_through_sret(const c99::Type_function_decl& fn_decl, const TypeTable* types) {
   return type_checking::returns_through_sret(fn_decl.data_type, fn_decl.carry_return, types);
 }
@@ -418,11 +417,12 @@ ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_
     return layout;
   }
   // The hidden sret pointer of a function that returns a struct or union
-  // of more than 2 bytes is its first TAC parameter, so it goes in front
-  // of the others here too. It takes position 0 in the slot names, so an
-  // unnamed parameter is named by its position counted from 1. Like any
-  // leading pointer, it arrives in A and X, unless a parameter names a
-  // register or an address, and then it gets two bytes of its own.
+  // of more than 2 bytes is its first TAC parameter, so its two bytes
+  // come first in the slot names and the registers too. They take
+  // position 0 in the slot names, so an unnamed declared parameter is
+  // named by its position counted from 1. Like any leading pointer, the
+  // pointer arrives in A and X, unless a parameter names a register or
+  // an address, and then it arrives in its two slots.
   if (byte_count + 2 > available) {
     fail("function `" + name + "` declared `[[c6502::zp_abi]]` has " +
          pyrepr::integer(byte_count) + " parameter bytes and a 2-byte pointer to its result, "

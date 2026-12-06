@@ -1,7 +1,8 @@
-// A function that returns a struct or union: one of 1 or 2 bytes comes
-// back in A (and X) with no hidden pointer, the code of the callee and
-// the caller, what the compiler rejects, and the runs of programs that
-// return structs and unions of each size in both pipelines.
+// Tests of a function that returns a struct or union. They check that
+// one of 1 or 2 bytes comes back in A (and X) with no hidden pointer,
+// the code of the callee and the caller, what the compiler rejects, and
+// the runs of programs that return structs and unions of each size in
+// both pipelines.
 #include <algorithm>
 #include <string>
 #include <vector>

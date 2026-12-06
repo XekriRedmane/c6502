@@ -378,8 +378,8 @@ ParamSlots param_slots(const std::string& name, const Abi& abi, const SymbolTabl
   ParamSlots out;
   asdl::Int flat = 0;
   // The hidden sret pointer comes first, as it does in the TAC
-  // function's parameters and a call's arguments, and no value is kept
-  // in its bytes.
+  // function's parameters and a call's arguments, and its bytes are
+  // never shared.
   const auto* attrs = std::get_if<FunAttr>(&sym->attrs);
   const std::size_t hidden =
       type_checking::returns_through_sret(sym->type, attrs != nullptr && attrs->carry_return, types)

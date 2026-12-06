@@ -89,8 +89,8 @@
 //   temporary of the result type. A call that returns a struct or union
 //   of more than 2 bytes passes the address of a temporary slot as a
 //   hidden first argument, and a smaller one writes the slot as a
-//   scalar call writes its result. The
-//   builtins lower to TAC operators (`translate_builtin`).
+//   scalar call writes its result. The builtins lower to TAC operators
+//   (`translate_builtin`).
 // - `a[i]` is the address `a + i * sizeof *a` and a `Load` through it,
 //   or an `IndexedLoad` of a static array of at most 256 bytes. The type
 //   checker made each decay of an array an `AddressOf`, so `arr[i]` and

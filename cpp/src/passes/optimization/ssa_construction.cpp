@@ -289,12 +289,12 @@ struct Renamer {
   }
 
   // Returns the value of `orig` at the end of the block being visited,
-  // for a Phi argument: its newest name, or 0 when no definition
-  // reaches there. The local is then read before it's written on that
-  // path, and its value is indeterminate (C23 §6.7.11), so any value
-  // does. Its own name would be a value live on entry to the function,
-  // which the asm optimizer kept in a soft-stack frame
-  // (examples/ultima1/tm_main.c's idle_poll()).
+  // for a Phi argument. That's its newest name, or a 0 of its type when
+  // no definition reaches there, since the local is then read before
+  // it's written on that path and its value is indeterminate (C23
+  // §6.7.11). Its own name would make the local live on entry to the
+  // function, and the asm optimizer then keeps it in a soft-stack frame,
+  // as it would in examples/ultima1/tm_main.c's idle_poll().
   ir::Type_val reaching(const std::string& orig) const {
     const auto& stack = stacks.find(orig)->second;
     if (!stack.empty()) {

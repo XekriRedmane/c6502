@@ -120,7 +120,7 @@ std::optional<asdl::Int> zp_address(const ir::Data& data, const AsmContext& ctx,
   return std::nullopt;
 }
 
-// Returns the part of a parameter slot's symbol before its last `__`,
+// Returns a parameter slot's symbol up to and including its last `__`,
 // `__zpabi_f__` for `__zpabi_f__p_0`, which is the same for every
 // parameter slot of the function, or "" for any other name.
 std::string_view param_slot_owner(std::string_view name) {

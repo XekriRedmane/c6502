@@ -51,7 +51,8 @@ A struct or union of 1 or 2 bytes comes back in registers, as an
 integer of its size does, so a function that returns two byte values
 in a struct costs no more than one that returns an `int`. The caller
 stores A and X into its copy of the result and reads the members
-from there.
+from there, and under `-O` a member can stay in its register, as
+`open` does in `use` below.
 
 ```c
 #include <stdint.h>
@@ -159,14 +160,15 @@ use:
 6502 writes through a pointer only with `(zp),Y`, and `i` arrives in
 its slot because the pointer has taken A and X. `use` reads `x.a` and
 `x.c` from its temporary, `__local_use__addr_%14`, and has no copy of
-`x` of its own. The two functions take 67 bytes, where they took 182
-when both used the soft stack.
+`x` of its own. The two functions take 67 bytes, against 182 with
+both on the soft stack.
 
-When a parameter of the function names a register or a zero-page
-address, the pointer gets two bytes of its own instead, named after
-position 0 (`__zpabi_make__0_0` and `__zpabi_make__0_1`), and an
-unnamed declared parameter is then named by its position counted from
-1, so the second one is `__zpabi_make__2`.
+The pointer's two slots are named after position 0,
+`__zpabi_make__0_0` and `__zpabi_make__0_1`, so an unnamed declared
+parameter is named by its position counted from 1, and the second
+one is `__zpabi_make__2`. When a parameter of the function names a
+register or a zero-page address, the pointer arrives in those two
+slots in place of A and X.
 
 A `return_bool_in_carry` function returns a struct of a value and a
 `bool` in A, X, and the carry flag instead, whatever its size

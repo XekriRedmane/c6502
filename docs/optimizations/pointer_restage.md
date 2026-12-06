@@ -115,8 +115,8 @@ or union of more than 2 bytes
 ([calling_conventions.md](../calling_conventions.md), "Returning a
 struct or union") needs none of these conditions. It holds the address
 of the caller's temporary, which the compiler made and which is never
-one of the bytes that hold the pointer, so a store through it reads
-the pointer again whatever it writes. Each `return` copies its value
+one of the bytes that hold the pointer, so the pointer can be copied
+into DPTR again after any store through it. Each `return` copies its value
 through the pointer, so a function with several `return`s saves the
 8 bytes of a copy into DPTR at each of them.
 

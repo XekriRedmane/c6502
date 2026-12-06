@@ -225,9 +225,9 @@ these are true.
   the other, even through soft-stack functions in between.
 
 A function declared but not defined in the translation unit gets
-zp_abi under the parameter-size rule, since there's
-no body to check, unless its address is taken, which the same scan
-finds for declared functions too. A routine with
+zp_abi under the parameter-size rule, since there's no body to
+check, unless its address is taken, which the same scan finds for
+declared functions too. A routine with
 `[[c6502::address(addr)]]` takes its convention from its
 declaration alone.
 

@@ -134,8 +134,9 @@ so that the rest of a seed's program doesn't depend on them.
 
 About 30% of the other functions return a struct or union, one of
 1 or 2 bytes, which comes back in A (and X), or one of 3 or 7 bytes,
-which comes back through the hidden sret pointer ([calling_conventions.md](../docs/calling_conventions.md),
-"Returning a struct or union"). A function builds its result member
+which comes back through the hidden sret pointer
+([calling_conventions.md](../docs/calling_conventions.md), "Returning
+a struct or union"). A function builds its result member
 by member or as a compound literal, and a caller reads it whole into
 a local, inside a loop or not, or reads one member straight from the
 call. Those choices, and every member's value after the first, come

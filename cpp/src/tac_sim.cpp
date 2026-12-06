@@ -866,7 +866,7 @@ std::optional<Int> Simulator::finish_call(const std::string& name, const Return&
   const Int value = *ret.value;
   const auto* attrs = std::get_if<passes::FunAttr>(&sym.attrs);
   if (is_aggregate(ret_type) && (attrs == nullptr || !attrs->carry_return)) {
-    // A struct or union of 1 or 2 bytes, in A (and X).
+    // A struct or union of 1 or 2 bytes comes back whole in A (and X).
     return value;
   }
   if (is_aggregate(ret_type)) {
@@ -1363,10 +1363,10 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
       const auto& r = std::get<ir::Ret>(ins);
       if (!r.val) return Return{std::nullopt, 0};
       if (is_aggregate_var(*r.val)) {
-        // A struct or union of 1 or 2 bytes, or a `return_bool_in_carry`
-        // struct, the only aggregates a Ret carries, since the others go
-        // through the sret pointer. Its bytes travel as one
-        // little-endian integer.
+        // A Ret carries an aggregate only for a struct or union of 1 or 2
+        // bytes or a `return_bool_in_carry` struct, since the others go
+        // through the sret pointer. Its bytes travel as one little-endian
+        // integer.
         const std::int64_t size = size_of(symbol(std::get<ir::Var>(*r.val).name).type);
         const std::int64_t addr = address_of(frame, *r.val);
         return Return{memory_.load_int(addr, size), size};

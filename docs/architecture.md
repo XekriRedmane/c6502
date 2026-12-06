@@ -341,8 +341,7 @@ comes back from `HARGS+8` up, and one of 5, 6, or 7 bytes from
 `HARGS+16` up. A struct or union of 1 or 2 bytes comes back in A
 (and X) as an integer of its size does, and a wider one through a
 hidden pointer to the caller's storage, passed as the first argument.
-A
-`return_bool_in_carry` function returns its `bool` in C.
+A `return_bool_in_carry` function returns its `bool` in C.
 
 ### The helpers' exchange block
 

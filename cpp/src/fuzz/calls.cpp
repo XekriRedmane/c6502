@@ -335,7 +335,6 @@ GeneratedProgram make_program(Int seed) {
     // and an aggregate's other members draw from `srng`.
     const std::string value = gen.expr(vars, 2);
     if (const Aggregate* agg = aggregate_of(sigs[i].ret)) {
-      // A union is written through its first member only.
       const bool is_union = agg->type.rfind("union", 0) == 0;
       const std::size_t written = is_union ? 1 : agg->members.size();
       std::vector<std::string> values{value};

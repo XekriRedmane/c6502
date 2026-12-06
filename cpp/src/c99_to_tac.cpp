@@ -29,7 +29,7 @@
 //   `Ret` of 0 of the return type is appended (C99 §5.1.2.2.3 gives
 //   that for `main`, and c6502 applies it to every function so that
 //   every TAC function ends in a `Ret`), or `Ret(None)` for a `void`
-//   function or one that returns a struct.
+//   function or one that returns a struct or union.
 // - A declaration `T x = e;` evaluates `e` and copies it into `x`, the
 //   same TAC as the assignment `x = e`, and a bare `T x;` emits nothing.
 //   An aggregate's initializer list is stored into its bytes
@@ -2233,10 +2233,11 @@ tac::Function Translator::translate_function_decl(const c99::Type_function_decl&
   // implicit `return 0`, of the declared return type's class, so that
   // every TAC function ends in a `Ret`. A `void` function returns no
   // value, which is legal to fall off (C99 §6.9.1p12), and so does one
-  // that returns a struct, whose last `return` wrote through the sret
-  // pointer.
+  // that returns a struct or union, since a caller that uses the value
+  // of a call that falls off the end has undefined behavior, whether the
+  // value comes back through the sret pointer or in registers.
   if (instrs.empty() || !std::holds_alternative<tac::Ret>(instrs.back())) {
-    if (std::holds_alternative<c99::Void>(ret_type) || sret) {
+    if (asdl::isa<c99::Void, c99::Structure, c99::Union>(ret_type)) {
       instrs.push_back(tac::Ret{});
     } else {
       instrs.push_back(tac::Ret{.val = tac_const_val(ret_type, 0)});

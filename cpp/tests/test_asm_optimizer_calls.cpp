@@ -860,12 +860,17 @@ TEST_CASE("apply_coloring: f1 synthetic cases (7)") {
       "  Mov(IndexedData(\"arr\" 2 X) Reg(A) false)\n"
       "  Return(false false false)\n"
       "])\n",
+      // The run ends at L1, and `arr+2,X` after it reads the X the chain
+      // sets, so the chain stays. Python's pass dropped it here and left
+      // that X undefined.
       "Function(\"f\" true [] [\n"
-      "  Mov(IndexedData(\"arr\" 0 Y) Reg(A) false)\n"
+      "  Mov(Reg(Y) Reg(A) false)\n"
+      "  Mov(Reg(A) Reg(X) false)\n"
+      "  Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "  Xor(Reg(A) Imm(1) Reg(A))\n"
       "  Pop(Reg(A))\n"
       "  LoadAddress(Pseudo(\"@t\" 0) Data(\"__local_f__0\" 0))\n"
-      "  Mov(IndexedData(\"arr\" 1 Y) Reg(A) false)\n"
+      "  Mov(IndexedData(\"arr\" 1 X) Reg(A) false)\n"
       "  Label(\"L1\")\n"
       "  Mov(IndexedData(\"arr\" 2 X) Reg(A) false)\n"
       "  Return(false false false)\n"

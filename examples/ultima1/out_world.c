@@ -395,7 +395,6 @@ struct sign_abs {
     uint8_t abs;
 };
 
-/* Returns the sign and absolute value of d. */
 static struct sign_abs sign_abs(int8_t d)
 {
     if (d > 0)

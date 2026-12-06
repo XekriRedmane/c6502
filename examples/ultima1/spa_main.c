@@ -43,10 +43,9 @@
       physics_move().
     - The original clears the grid's 242 bytes as one run, with a loop
       that indexes them from BSS_TOP, the byte before the grid. Here
-      one loop clears each array as a run of its 121 bytes, the low
-      and the high array together, since the two arrays are separate
-      objects in C and one run across both would write past the end
-      of ENEMY_GRID_LO.
+      one loop over 121 bytes clears both arrays, because they're
+      separate objects in C, and a run of 242 bytes from ENEMY_GRID_LO
+      would write past its end.
 */
 #include "spa.h"
 

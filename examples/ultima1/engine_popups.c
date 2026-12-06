@@ -28,10 +28,11 @@
     Departures from the original:
 
     - READY_CMD dispatches through READY_VEC with an RTS to READY_S,
-      READY_W, or READY_A, which differ only in the arguments of their
-      MENU_PICK calls. Here the index into READY_KEYS picks those
-      arguments from the table READY_MENUS, and ready_cmd() makes the
-      one call.
+      READY_W, or READY_A, which differ only in the readied item they
+      load and store and in the inline arguments of their MENU_PICK
+      calls. Here the index into READY_KEYS picks the readied item and
+      those arguments from the table READY_MENUS, and ready_cmd() makes
+      the one call.
     - MENU_PICK takes its count, owned-item array, and name table from
       the bytes after its JSR, and writes the table into MENU_TBL, the
       inline argument of MENU_NAME's call of STR_NTH_CAP, and the count
@@ -233,8 +234,8 @@ const uint8_t READY_CLASSES[27] =
  * index into READY_CLASSES. */
 static const uint8_t READY_KEYS[3] = { 'S', 'W', 'A' };
 
-/* The menu menu_pick() shows for a class: its item count, the owned
- * array and name table it takes, and the readied slot it sets. */
+/* The arguments of a class's menu_pick() call, and the readied item
+ * that ready_cmd() replaces with the call's result. */
 struct ready_menu {
     uint8_t count;
     const uint8_t *owned;

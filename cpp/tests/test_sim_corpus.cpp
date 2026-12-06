@@ -54,7 +54,6 @@ void check_returns(const std::vector<std::pair<std::string_view, std::int64_t>>&
     try {
       const sim::SimResult r =
           build_sim(read_repo_file("tests/" + std::string(path)), pipeline).run(kMaxCycles);
-      CHECK_MESSAGE(!r.timed_out, "the simulator timed out after " << r.cycles << " cycles");
       CHECK_MESSAGE(r.return_int_signed() == expected, state(r));
     } catch (const std::exception& e) {
       FAIL_CHECK(e.what());

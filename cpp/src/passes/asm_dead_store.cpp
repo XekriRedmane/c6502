@@ -144,6 +144,15 @@ std::vector<std::size_t> successors(Instrs instrs, std::size_t i,
     }
     return out;
   }
+  if (const auto* table = as<ir::JumpTable>(ins)) {
+    std::vector<std::size_t> out;
+    for (const auto& target : table->targets) {
+      if (const long tgt = labels.find(target); tgt >= 0) {
+        out.push_back(static_cast<std::size_t>(tgt));
+      }
+    }
+    return out;
+  }
   if (i + 1 < instrs.size()) {
     return {i + 1};
   }

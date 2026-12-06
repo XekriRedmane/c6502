@@ -23,7 +23,8 @@ bool is_opaque(const asm_ast::Type_instruction& instr);
 NameSet collect_address_taken_names(Instrs instrs);
 
 // Returns the indices of the instructions that can run right after
-// `instrs[i]`, which are none for a `Ret` / `Return`.
+// `instrs[i]`, which are none for a `Ret` / `Return`, and the labels of
+// its targets for a `JumpTable`.
 std::vector<std::size_t> successors(Instrs instrs, std::size_t i,
                                     const LabelMap& labels);
 

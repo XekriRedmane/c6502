@@ -104,6 +104,43 @@ TEST_CASE("fuzz: a program wrong on every path reduces to a main that returns no
   CHECK(fuzz::reduce(src, still_fails) == "// expect: 4\nint main(void) {\n}\n");
 }
 
+TEST_CASE("fuzz: the reducer keeps the line that ends a loop") {
+  // Deleting `i = i + 1;` leaves a loop that never ends, which used to
+  // hang the TAC interpreter and the reducer with it.
+  const std::string src =
+      "// expect: 4\n"
+      "int main(void) {\n"
+      "    int i = 0;\n"
+      "    while (i < 3) {\n"
+      "        i = i + 1;\n"
+      "    }\n"
+      "    return i;\n"
+      "}\n";
+  const std::string endless =
+      "// expect: 4\n"
+      "int main(void) {\n"
+      "    int i = 0;\n"
+      "    while (i < 3) {\n"
+      "    }\n"
+      "    return i;\n"
+      "}\n";
+  const fuzz::Runner r = runner();
+  CHECK(r.run_tac(endless) == fuzz::Result(std::string("TIMEOUT")));
+  CHECK_FALSE(fuzz::falls_off_end(r, endless));
+  CHECK_FALSE(fuzz::tac_results(r, endless).has_value());
+  const fuzz::Predicate still_fails = fuzz::make_predicate(r, src, fuzz::Failure::kPaths);
+  REQUIRE(still_fails(src));
+  CHECK_FALSE(still_fails(endless));
+  CHECK(fuzz::reduce(src, still_fails) ==
+        "// expect: 4\n"
+        "int main(void) {\n"
+        "    int i = 0;\n"
+        "    while (i < 3) {\n"
+        "        i = i + 1;\n"
+        "    }\n"
+        "}\n");
+}
+
 TEST_CASE("fuzz: a path's error is its Python class and the message's first 120 characters") {
   const fuzz::Runner r = runner();
   const fuzz::Result tac = r.run_tac("int main(void) { return x; }\n");

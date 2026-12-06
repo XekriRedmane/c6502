@@ -22,6 +22,11 @@
 // stricter than C, which allows the fall-off when the caller ignores the
 // value, and the generators always end such a function with a `return`.
 //
+// Deleting a line can also leave a loop that never ends. Every run of
+// the TAC interpreter here stops at `kMaxTacSteps`, and a run of the
+// simulator at `kMaxCycles`, so such a candidate gives `TIMEOUT` or no
+// `TacResults` and doesn't fail the same way.
+//
 // The reducer doesn't rule out the other kinds of undefined behavior an
 // operand replacement can bring in, such as a shift by too many places
 // or signed overflow, so a reduced program has to be checked for them by

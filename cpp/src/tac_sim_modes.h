@@ -30,11 +30,14 @@ Translated translate(const std::string& source, const passes::FrontEndOptions& o
 
 // What `main` returns on the TAC of `t`, and on the TAC after the TAC
 // optimizer. `optimized` is empty when the first run raised an error.
+// Each run stops after `step_limit` instructions, as `tac_sim::run_main`
+// does.
 struct PlainAndOptimized {
   tac_sim::Outcome plain;
   std::optional<tac_sim::Outcome> optimized;
 };
-PlainAndOptimized run_plain_and_optimized(Translated t);
+PlainAndOptimized run_plain_and_optimized(Translated t,
+                                          std::optional<std::uint64_t> step_limit = std::nullopt);
 
 // The first step of the TAC optimizer after which `main` returns
 // something other than on the unoptimized TAC, with the function the
@@ -53,9 +56,10 @@ std::optional<ChangingPass> first_changing_pass(Translated& t);
 // of a function, other than `main`, that returns a value. A program that
 // the front end rejects, or whose run raises another of the
 // interpreter's errors, gives false, and a compiler bug throws its
-// `InternalError`.
+// `InternalError`. So does a run that goes past `step_limit`
+// instructions.
 bool falls_off_end(const std::string& source, const passes::FrontEndOptions& options,
-                   std::string& err);
+                   std::string& err, std::optional<std::uint64_t> step_limit = std::nullopt);
 
 // Returns an outcome as the JSON of check-golden's `result` and
 // `optimized` lines: `{"value": <int or null>}`, or `{"error": {"type":

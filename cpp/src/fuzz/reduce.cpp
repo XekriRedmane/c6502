@@ -82,7 +82,7 @@ bool falls_off_end(const Runner& runner, const std::string& src) {
   std::string err;
   std::vector<diagnostics::CompileWarning> warnings;
   diagnostics::Collecting block(warnings);
-  return tac_sim_modes::falls_off_end(src, front_options(runner), err);
+  return tac_sim_modes::falls_off_end(src, front_options(runner), err, kMaxTacSteps);
 }
 
 std::optional<TacResults> tac_results(const Runner& runner, const std::string& src) {
@@ -95,7 +95,8 @@ std::optional<TacResults> tac_results(const Runner& runner, const std::string& s
       diagnostics::Collecting block(warnings);
       t = tac_sim_modes::translate(src, front_options(runner), err);
     }
-    const tac_sim_modes::PlainAndOptimized r = tac_sim_modes::run_plain_and_optimized(std::move(t));
+    const tac_sim_modes::PlainAndOptimized r =
+        tac_sim_modes::run_plain_and_optimized(std::move(t), kMaxTacSteps);
     if (r.plain.error_type || !r.optimized || r.optimized->error_type) return std::nullopt;
     return TacResults{r.plain.value, r.optimized->value};
   } catch (const CompileError&) {

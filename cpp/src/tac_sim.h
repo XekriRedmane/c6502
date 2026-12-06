@@ -61,7 +61,8 @@ inline constexpr std::size_t kMaxCallDepth = 100000;
 // own, and `KeyError`, `ValueError`, `OverflowError`, `AttributeError`,
 // `UnicodeEncodeError`, and `RecursionError` for the others) and its
 // `str()`. A `KeyError`'s message is the key's `repr`, as Python's
-// `str()` of one gives it.
+// `str()` of one gives it. The C++ interpreter adds `TimeoutError` for a
+// run past `Simulator::set_step_limit`.
 class SimError : public std::runtime_error {
  public:
   SimError(std::string python_type, const std::string& message)
@@ -163,6 +164,12 @@ class Simulator {
   // was given, or none.
   std::optional<std::int64_t> address_of_name(const std::string& name) const;
 
+  // Limits the instructions that the simulator's calls run in all, so
+  // that a program whose loop never ends raises
+  // `SimError("TimeoutError", ...)` instead of running forever. With
+  // none, the default, there is no limit.
+  void set_step_limit(std::optional<std::uint64_t> limit) { step_limit_ = limit; }
+
  private:
   struct FunctionInfo;
   struct Frame;
@@ -215,6 +222,8 @@ class Simulator {
   std::unordered_map<std::int64_t, std::string> addr_to_function_;
   mutable std::unordered_map<std::string, std::unique_ptr<SymInfo>> sym_cache_;
   std::vector<std::unique_ptr<Frame>> frames_;
+  std::optional<std::uint64_t> step_limit_;
+  std::uint64_t steps_ = 0;
 };
 
 // What a run of `main` gives: its result, or the Python class and
@@ -229,8 +238,10 @@ struct Outcome {
 
 // Runs `main` of `program` with no arguments, as
 // `Simulator(program, symbols, types).call("main", [])` does, and
-// returns its result or the `SimError` it raised.
+// returns its result or the `SimError` it raised. A run past
+// `step_limit` instructions raises `TimeoutError`.
 Outcome run_main(const tac_ast::Program& program, const passes::SymbolTable& symbols,
-                 const passes::TypeTable* types);
+                 const passes::TypeTable* types,
+                 std::optional<std::uint64_t> step_limit = std::nullopt);
 
 }  // namespace c6502::tac_sim

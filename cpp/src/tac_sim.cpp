@@ -790,6 +790,10 @@ std::optional<Int> Simulator::call(const std::string& name, const std::vector<In
       if (frame.pc >= fn.instructions.size()) {
         fail(fn.name + ": ran past end without Ret");
       }
+      if (step_limit_ && ++steps_ > *step_limit_) {
+        throw SimError("TimeoutError",
+                       "stopped after " + std::to_string(*step_limit_) + " instructions");
+      }
       const ir::Type_instruction& ins = fn.instructions[frame.pc];
       frame.pc += 1;
       std::optional<Return> ret = step(frame, ins);
@@ -1398,10 +1402,11 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
 }
 
 Outcome run_main(const ir::Program& program, const passes::SymbolTable& symbols,
-                 const passes::TypeTable* types) {
+                 const passes::TypeTable* types, std::optional<std::uint64_t> step_limit) {
   Outcome out;
   try {
     Simulator sim(program, symbols, types);
+    sim.set_step_limit(step_limit);
     out.value = sim.call("main", {});
   } catch (const SimError& e) {
     out.error_type = e.python_type();

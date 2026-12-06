@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <map>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -21,6 +22,22 @@ namespace c6502::sim {
 
 inline constexpr std::int64_t kDefaultOrigin = 0x0800;
 inline constexpr std::uint64_t kDefaultMaxCycles = 10'000'000;
+
+// A run that reached its limit on the cycles before the boot stub's
+// BRK, which is a failure unless the caller passed `AtLimit::kReturn`.
+class CycleLimitError : public std::runtime_error {
+ public:
+  using std::runtime_error::runtime_error;
+};
+
+// What `Simulation::run` does when the cycles reach the limit. A program
+// that is stopped there leaves whatever its loop had in A and X, so
+// reading a return value from it gives a result that passes or fails by
+// chance.
+enum class AtLimit {
+  kThrow,   // throw `CycleLimitError`
+  kReturn,  // return the state, with `timed_out` set
+};
 
 // The state when a run stopped at the boot stub's BRK, or at the limit
 // on the cycles, which sets `timed_out`.
@@ -69,9 +86,10 @@ class Simulation {
 
   // Steps until the byte at PC is $00 or the cycles reach `max_cycles`,
   // with the hooks of `runtime.hooks` as they are when it starts.
-  // Throws the `HookError` of a hook that fails and the `CpuError` of a
-  // step py65 can't take.
-  SimResult run(std::uint64_t max_cycles = kDefaultMaxCycles);
+  // Throws the `HookError` of a hook that fails, the `CpuError` of a
+  // step py65 can't take, and, unless `at_limit` is `kReturn`,
+  // `CycleLimitError` when the cycles reach `max_cycles`.
+  SimResult run(std::uint64_t max_cycles = kDefaultMaxCycles, AtLimit at_limit = AtLimit::kThrow);
 
   // Returns the address of the symbol `name`, and throws
   // `std::out_of_range` naming it when the program has none.

@@ -19,7 +19,8 @@ namespace c6502::suite {
 namespace {
 
 // `out` is volatile, since the optimizer drops a store that no path to
-// a return can read, and `stop` never returns.
+// a return can read, and `stop` never returns, so a run of the program
+// ends at its limit on the cycles.
 const std::string kProgram = R"c(
 volatile unsigned char out[3];
 [[noreturn]] void stop(unsigned char code);
@@ -48,7 +49,7 @@ TEST_CASE("noreturn_call: a run stops in the call") {
   for (bool optimize : {false, true}) {
     INFO("optimize=" << optimize);
     sim::Simulation s = build_sim(kProgram, optimize);
-    s.run(200'000);
+    CHECK(s.run(200'000, sim::AtLimit::kReturn).timed_out);
     CHECK(out_bytes(s) == Bytes{25, 0, 7});
   }
 }
@@ -123,7 +124,7 @@ TEST_CASE("noreturn_call: a game that starts over runs in one unit") {
   CHECK_FALSE_MESSAGE(soft_stack(asm_text), asm_text);
   CHECK(contains(body(asm_text, "deep"), "JMP   reset_game"));
   sim::Simulation s = build_sim(src, Pipeline::kOptimized);
-  s.run(500'000);
+  CHECK(s.run(500'000, sim::AtLimit::kReturn).timed_out);
   CHECK(out_bytes(s) == kGameOut);
 }
 
@@ -149,7 +150,7 @@ TEST_CASE("noreturn_call: a game that starts over links from two units and runs"
   CHECK(search(R"(JMP   (main|reset_game)\n\.if_end)", code));
   CHECK_FALSE_MESSAGE(soft_stack(code), code);
   sim::Simulation s = build_linked_sim(d.file("game"));
-  s.run(500'000);
+  CHECK(s.run(500'000, sim::AtLimit::kReturn).timed_out);
   CHECK(out_bytes(s) == kGameOut);
 }
 

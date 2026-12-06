@@ -80,13 +80,13 @@ void check_differential(int shard) {
     const std::string source = read_repo_file("tests/" + std::string(path));
     sim::SimResult unopt, opt;
     try {
-      unopt = build_sim(source, Pipeline::kUnoptimized).run(kMaxCycles);
+      unopt = build_sim(source, Pipeline::kUnoptimized).run(kMaxCycles, sim::AtLimit::kReturn);
     } catch (const std::exception& e) {
       FAIL_CHECK("unopt compile/sim error: " << e.what());
       continue;
     }
     try {
-      opt = build_sim(source, Pipeline::kOptimized).run(kMaxCycles);
+      opt = build_sim(source, Pipeline::kOptimized).run(kMaxCycles, sim::AtLimit::kReturn);
     } catch (const std::exception& e) {
       FAIL_CHECK("opt compile/sim error: " << e.what());
       continue;

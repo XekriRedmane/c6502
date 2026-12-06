@@ -3469,16 +3469,16 @@ f2:
 f1:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 65 local bytes
+   ; prologue: 2 arg bytes, 70 local bytes
    SEC
    LDA   SSP
-   SBC   #$43
+   SBC   #$48
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$42
+   LDY   #$47
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -3517,11 +3517,11 @@ f1:
    INY
    ORA   (FP),Y
    BNE   .or_true@12
-   LDY   #$44
+   LDY   #$49
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDY   #$45
+   LDY   #$4A
    LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
@@ -3901,17 +3901,51 @@ f1:
    LDA   (FP),Y
    LDY   #$41
    STA   (FP),Y
+   LDY   #$3E
+   LDA   (FP),Y
+   LDY   #$42
+   STA   (FP),Y
+   CLC
+   LDA   FP
+   ADC   #$43
+   LDY   #$45
+   STA   (FP),Y
+   LDA   FP+1
+   ADC   #$00
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$41
+   LDA   (FP),Y
+   LDY   #$00
+   STA   (DPTR),Y
+   LDY   #$42
+   LDA   (FP),Y
+   LDY   #$01
+   STA   (DPTR),Y
+   LDY   #$44
+   LDA   (FP),Y
+   TAX
+   DEY
+   LDA   (FP),Y
 
    ; epilogue
    PHA
+   TXA
+   PHA
    CLC
    LDA   FP
-   ADC   #$45
+   ADC   #$4A
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$47
    LDA   (FP),Y
    TAX
    INY
@@ -3919,6 +3953,8 @@ f1:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAX
    PLA
    RTS
 

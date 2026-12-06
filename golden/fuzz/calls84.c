@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 _BitInt(2) g0 = 1;
 [[c6502::return_bool_in_carry]] bool f4(register unsigned char p0, signed char p1, unsigned int p2, unsigned int p3) {
     signed char l0 = ((g0) >> (((!p2)) & 7));
@@ -32,15 +38,20 @@ signed char f3(signed char p0) {
     if (f4(((1000) <= (l0)), ((l2) <= (p3)), l1, ((p1) + (p0)))) l0 += 3; else l0 ^= 5;
     return ((((g0) && (p3))) % ((((l1) && (l1))) | 1));
 }
-unsigned int f0(register _BitInt(2) p0, unsigned long p1, int p2) {
+struct s5 f0(register _BitInt(2) p0, unsigned long p1, int p2) {
     unsigned char l0 = g0;
     _BitInt(23) l1 = ((((g0) ^ (g0))) >> ((((p0) ^ (p0))) & 7));
     l1 ^= f3(((p0) >> ((p0) & 7)));
     g0 += l1;
-    return p2;
+    struct s5 r;
+    r.a = (long)(p2);
+    r.b = (unsigned char)(((p1) << ((l0) & 7)));
+    r.c = (int)(((((32767) + (p0))) || (p0)));
+    return r;
 }
 int main(void) {
-    long r = (long)f0(107, 171, 99);
+    struct s5 m = f0(107, 171, 99);
+    long r = ((long)m.a + (long)m.b + (long)m.c);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));
 }

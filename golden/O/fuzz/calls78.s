@@ -13,11 +13,14 @@ __zpabi_f1__p2_0	EQU	$85
 __zpabi_f1__p2_1	EQU	$86
 __zpabi_f1__p2_2	EQU	$87
 __zpabi_f1__p2_3	EQU	$88
+__local_f1__0	EQU	$89
 __local_f1__1	EQU	$8A
+__local_f1__2	EQU	$8B
+__local_f1__r	EQU	$8C
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
-; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3 locals=__local_f1__0,__local_f1__1 indirect=false in_cycle=false
+; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__r indirect=false in_cycle=false
 ; def f2 params= locals= indirect=true in_cycle=false
 ; def f3 params= locals=__local_f3__0 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
@@ -30,7 +33,7 @@ __local_f1__1	EQU	$8A
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; zp g0 size=2 at=auto def=true init=$AA,$00 weight=14
+; zp g0 size=2 at=auto def=true init=$AA,$00 weight=15
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
 
@@ -320,23 +323,46 @@ f1:
    CMP   #$01
    BNE   .or_true@0
    LDA   #$00
-   STA   __local_f1__1
+   STA   __local_f1__r
    JMP   .or_end@1
 .or_true@0:
    LDA   #$01
-   STA   __local_f1__1
-   LDA   #$00
+   STA   __local_f1__r
 .or_end@1:
-   ORA   #$00
-   BPL   .sx_done@16
-   LDA   #$FF
-.sx_done@16:
-   STA   HARGS+10
-   STA   HARGS+11
-   LDA   __local_f1__1
-   STA   HARGS+8
+   LDA   __zpabi_f1__p0_0
+   AND   #$07
+   TAX
+   LDA   g0
+   STA   __local_f1__1
+   LDA   g0+1
+   STA   __local_f1__2
+   CPX   #$00
+   BEQ   .shift_done@16
+.shift_loop@15:
+   LDA   __local_f1__2
+   ASL
+   ROR   __local_f1__2
+   ROR   __local_f1__1
+   DEX
+   BNE   .shift_loop@15
+.shift_done@16:
+   LDA   #$64
+   SEC
+   SBC   __zpabi_f1__p2_0
    LDA   #$00
-   STA   HARGS+9
+   SBC   __zpabi_f1__p2_1
+   LDA   #$00
+   SBC   __zpabi_f1__p2_2
+   LDA   #$00
+   SBC   __zpabi_f1__p2_3
+   LDA   #$00
+   ROL
+   STA   __local_f1__0
+   LDA   __local_f1__1
+   SEC
+   SBC   __local_f1__0
+   TAX
+   LDA   __local_f1__r
    RTS
 
 f0:

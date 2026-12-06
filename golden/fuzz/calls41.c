@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned int g0 = 42;
 unsigned _BitInt(42) g1 = 147;
 int f5(signed char p0) {
@@ -7,7 +13,7 @@ int f5(signed char p0) {
     long l3 = ((l2) | (((g1) * (l2))));
     return ((g0) % ((l1) | 1));
 }
-_BitInt(26) f4(signed char p0, int * pp) {
+struct s2 f4(signed char p0, int * pp) {
     unsigned long l0 = g1;
     unsigned char l1 = ((((l0) > (7))) % ((g0) | 1));
     int l2 = ((((unsigned int)(g1))) ^ (((7) <= (g1))));
@@ -16,7 +22,7 @@ _BitInt(26) f4(signed char p0, int * pp) {
     int (*fp)(signed char) = f5;
     l3 ^= fp((((*pp)) & (l2)));
     g1 += l3;
-    return l3;
+    return (struct s2){(unsigned char)(l3), (signed char)(g1)};
 }
 signed char f3(long p0, unsigned int p1, unsigned char p2) {
     unsigned int l0 = ((p1) * (((g1) != (p1))));
@@ -24,7 +30,7 @@ signed char f3(long p0, unsigned int p1, unsigned char p2) {
     l0 ^= fp(((p1) == (p0)));
     g1 += l0;
     int box4 = (int)(l0);
-    for (int it = 0; it < 3; it++) l0 += (f4(((100) > (l0)), &box4)) + it;
+    for (int it = 0; it < 3; it++) { struct s2 t0 = f4(((100) > (l0)), &box4); l0 += ((long)t0.a + (long)t0.b) + it; }
     l0 += box4;
     g1 += l0;
     return p2;
@@ -33,7 +39,7 @@ bool f2(void) {
     unsigned char l0 = g1;
     unsigned long l1 = ((unsigned char)(l0));
     int box4 = (int)(l0);
-    l0 ^= f4(((7) > (l0)), &box4);
+    l0 ^= (f4(((7) > (l0)), &box4)).a;
     l0 += box4;
     return ((((l0) ^ (g1))) < (((unsigned int)(g0))));
 }

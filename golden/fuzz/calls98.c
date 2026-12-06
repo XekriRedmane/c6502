@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 90;
 _BitInt(44) g1 = 15;
 unsigned _BitInt(56) g2 = 72;
@@ -25,7 +31,7 @@ unsigned long f1(void) {
     unsigned int l3 = ((l0) >= (l1));
     return ((g0) >= (g0));
 }
-unsigned char f0(register unsigned int p0, _BitInt(44) p1, signed char p2) {
+struct s3 f0(register unsigned int p0, _BitInt(44) p1, signed char p2) {
     long l0 = g0;
     unsigned int l1 = g1;
     unsigned long l2 = ((((p0) - (g2))) * (l1));
@@ -33,10 +39,13 @@ unsigned char f0(register unsigned int p0, _BitInt(44) p1, signed char p2) {
     l3 ^= f2(((3) - (l1)), ((g0) % ((p0) | 1)), ((3) | (l3)));
     l0 ^= f1();
     g1 += l0;
-    return ((((3) << ((p2) & 7))) == (((g1) && (3))));
+    struct s3 r;
+    r.a = (int)(((((3) << ((p2) & 7))) == (((g1) && (3)))));
+    return r;
 }
 int main(void) {
-    long r = (long)f0(264, 32, 280);
+    struct s3 m = f0(264, 32, 280);
+    long r = ((long)m.a);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));
 }

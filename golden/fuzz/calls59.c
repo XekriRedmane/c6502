@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned _BitInt(38) g0 = 5;
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
 long f3(int * pp) {
@@ -30,17 +36,18 @@ long f1(unsigned long p0) {
     g0 += l3;
     return ((l1) | (p0));
 }
-signed char f0(signed char p0, unsigned _BitInt(38) p1, _BitInt(5) p2, unsigned _BitInt(38) p3) {
+union u2 f0(signed char p0, unsigned _BitInt(38) p1, _BitInt(5) p2, unsigned _BitInt(38) p3) {
     unsigned int l0 = ((((p0) * (p1))) && (((g0) || (32767))));
     unsigned _BitInt(38) l1 = p0;
     _BitInt(5) l2 = ((((l1) && (32767))) + (((p1) * (l0))));
     l0 ^= f2(p2, ((0) >= (g0)), ((p0) > (2)), l2);
     g0 += l0;
     l1 ^= f1(255);
-    return ((255) + (p0));
+    return (union u2){(int)(((255) + (p0)))};
 }
 int main(void) {
-    long r = (long)f0(84, 267, 128, 89);
+    union u2 m = f0(84, 267, 128, 89);
+    long r = ((long)m.a + (long)m.b);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));
 }

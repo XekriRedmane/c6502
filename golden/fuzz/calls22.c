@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 156;
 unsigned char f3(signed char p0, unsigned long p1, unsigned long p2, long p3, int * pp) {
     unsigned _BitInt(30) l0 = p0;
@@ -5,7 +11,7 @@ unsigned char f3(signed char p0, unsigned long p1, unsigned long p2, long p3, in
     *pp += (int)(100);
     return p0;
 }
-signed char f2(signed char p0, long p1, long p2, unsigned _BitInt(30) p3, int * pp) {
+union u2 f2(signed char p0, long p1, long p2, unsigned _BitInt(30) p3, int * pp) {
     unsigned int l0 = ((unsigned _BitInt(8))(((p2) | (p2))));
     signed char l1 = l0;
     *pp += (int)(((p1) % ((l1) | 1)));
@@ -14,7 +20,9 @@ signed char f2(signed char p0, long p1, long p2, unsigned _BitInt(30) p3, int * 
     l0 ^= fp(((1000) >> ((p2) & 7)), ((p1) / ((l0) | 1)), ((0) * (l0)), ((l1) - (p2)), &box3);
     l0 += box3;
     g0 += l0;
-    return ((((unsigned _BitInt(8))(p1))) | (((p2) - (l1))));
+    union u2 r;
+    r.a = (int)(((((unsigned _BitInt(8))(p1))) | (((p2) - (l1)))));
+    return r;
 }
 signed char f1(int p0, unsigned _BitInt(30) p1) {
     unsigned _BitInt(8) l0 = ((int)(((p0) & (p0))));

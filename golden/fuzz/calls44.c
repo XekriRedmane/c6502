@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 long g0 = 179;
 signed char g1 = 45;
 unsigned int g2 = 57;
@@ -13,18 +19,18 @@ int f5(void) {
     long l1 = 3;
     return ((g0) >> ((((l0) + (g1))) & 7));
 }
-int f4(signed char p0, unsigned long p1) {
+struct s1 f4(signed char p0, unsigned long p1) {
     int l0 = p1;
     int (*fp)() = f5;
     l0 ^= fp();
-    return g0;
+    return (struct s1){(unsigned char)(g0)};
 }
 [[c6502::return_bool_in_carry]] bool f3(unsigned char p0, signed char p1, long p2, signed char p3) {
     long l0 = ((((p3) >> ((p3) & 7))) * (((p2) % ((p1) | 1))));
     int (*fp)() = f5;
     l0 ^= fp();
     g1 += l0;
-    for (int it = 0; it < 3; it++) l0 += (f4(2, g1)) + it;
+    for (int it = 0; it < 3; it++) { struct s1 t0 = f4(2, g1); l0 += ((long)t0.a) + it; }
     g1 += l0;
     return g2;
 }
@@ -34,7 +40,7 @@ unsigned int f2(int p0, signed char p1) {
     int (*fp)() = f5;
     l0 ^= fp();
     g1 += l0;
-    for (int it = 0; it < 3; it++) l0 += (f4(g2, p0)) + it;
+    for (int it = 0; it < 3; it++) { struct s1 t1 = f4(g2, p0); l0 += ((long)t1.a) + it; }
     g2 += l0;
     l0 += rec(3, (int)(((l1) * (l0))));
     return ((((0) / ((p1) | 1))) || (p1));

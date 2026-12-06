@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 67;
 int g1 = 193;
 unsigned int g2 = 67;
@@ -13,12 +19,12 @@ int f4(unsigned long p0) {
     l0 += rec(3, (int)(((p0) ^ (g2))));
     return g0;
 }
-unsigned _BitInt(35) f3(unsigned char p0, signed char p1, unsigned int p2) {
+struct s4 f3(unsigned char p0, signed char p1, unsigned int p2) {
     long l0 = ((((1000) | (g0))) >= (((g2) - (0))));
     unsigned _BitInt(35) l1 = g1;
     int l2 = ((((g1) >> ((g1) & 7))) >= (((p0) < (255))));
     long l3 = ((((g1) >= (l1))) * (((p2) - (p2))));
-    return (((~0)) % ((p2) | 1));
+    return (struct s4){(unsigned char)((((~0)) % ((p2) | 1))), (int)((((-p1)) && (((l1) / ((l3) | 1)))))};
 }
 bool f2(unsigned int p0, register int p1, unsigned long p2) {
     unsigned _BitInt(59) l0 = ((unsigned long)(((g2) || (7))));

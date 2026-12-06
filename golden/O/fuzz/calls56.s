@@ -2,9 +2,9 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_f2__0	EQU	$80
+__local_f2__compound_literal	EQU	$80
 __zpabi_f0__p0_0	EQU	$80
-__local_f2__1	EQU	$81
+__local_f2__0	EQU	$81
 __zpabi_f0__p0_1	EQU	$81
 __zpabi_f0__p0_2	EQU	$82
 __zpabi_f0__p0_3	EQU	$83
@@ -34,7 +34,7 @@ __local_f0__11	EQU	$9C
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__pp_0,__zpabi_f0__pp_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__11 indirect=false in_cycle=false
 ; def f1 params= locals= indirect=true in_cycle=false
-; def f2 params= locals=__local_f2__0,__local_f2__1 indirect=false in_cycle=false
+; def f2 params= locals=__local_f2__compound_literal,__local_f2__0 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__mbox,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
 ; call f1 -> rec
@@ -238,16 +238,16 @@ f2:
 .sx_neg@1:
    LDA   #$FF
 .sx_done@2:
-   STA   __local_f2__0
+   STA   __local_f2__compound_literal
    LDY   #$03
    LDA   (FP),Y
    CLC
    ADC   (FP),Y
-   STA   __local_f2__1
-   LDA   __local_f2__0
-   ADC   __local_f2__0
    STA   __local_f2__0
-   ORA   __local_f2__1
+   LDA   __local_f2__compound_literal
+   ADC   __local_f2__compound_literal
+   STA   __local_f2__compound_literal
+   ORA   __local_f2__0
    BNE   .and_end@2
 .and_false@1:
 .and_end@2:

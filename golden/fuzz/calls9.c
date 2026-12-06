@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 int g0 = 68;
 unsigned char g1 = 47;
 unsigned long g2 = 1;
@@ -24,19 +30,22 @@ signed char f3(int * pp) {
     g2 += l0;
     return ((((l1) > (ry))) % (((*pp)) | 1));
 }
-unsigned char f2(unsigned long p0, unsigned int p1, unsigned char p2, int * pp) {
+struct s4 f2(unsigned long p0, unsigned int p1, unsigned char p2, int * pp) {
     unsigned long l0 = (~((g0) || (g1)));
     signed char l1 = p2;
     *pp += (int)(((l0) || (p1)));
     l1 += rec(3, (int)(p2));
-    return l1;
+    struct s4 r;
+    r.a = (unsigned char)(l1);
+    r.b = (int)(p1);
+    return r;
 }
-long f1(void) {
+struct s5 f1(void) {
     unsigned int l0 = ((((unsigned char)(g1))) - (((g1) * (0))));
     l0 ^= f5();
     g0 += l0;
     l0 += rec(3, (int)(((g2) + (l0))));
-    return ((unsigned int)(l0));
+    return (struct s5){(long)(((unsigned int)(l0))), (unsigned char)(((unsigned long)(((int)(g1))))), (int)(((1000) > (7)))};
 }
 [[c6502::return_bool_in_carry]] bool f0(void) {
     unsigned int l0 = ((g0) - ((-1)));

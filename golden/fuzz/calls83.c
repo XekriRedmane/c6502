@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned char g0 = 32;
 unsigned _BitInt(7) g1 = 8;
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
@@ -58,17 +64,18 @@ bool f1(int p0, unsigned long p1, long p2) {
     l1 += rec(3, (int)(((p2) || (l2))));
     return ((((g0) * (l1))) > (((p0) >= (p0))));
 }
-unsigned int f0(long p0, int * pp) {
+union u2 f0(long p0, int * pp) {
     unsigned _BitInt(7) l0 = ((((g1) >= (p0))) / ((((unsigned long)(g1))) | 1));
     int l1 = ((((g1) || (g0))) && (((l0) + (1000))));
     _BitInt(57) l2 = ((l0) == (((p0) / ((l1) | 1))));
     _BitInt(57) l3 = 7;
     *pp += (int)(l2);
-    return ((unsigned int)(g0));
+    return (union u2){(int)(((unsigned int)(g0)))};
 }
 int main(void) {
     int mbox = 5;
-    long r = (long)f0(257, &mbox);
+    union u2 m = f0(257, &mbox);
+    long r = ((long)m.a + (long)m.b);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

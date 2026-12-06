@@ -824,10 +824,10 @@ f2:
 .lb_skip@1:
    LDA   $C8
    EOR   $CB
-   STA   $84
+   STA   $83
    LDA   $C7
    EOR   $C4
-   STA   $83
+   STA   $82
    LDY   #$0F
    LDA   (FP),Y
    STA   DPTR
@@ -857,10 +857,6 @@ f2:
    ASL
    LDA   #$00
    ROL
-   STA   $82
-   LDA   $C3
-   STA   $81
-   LDA   $C2
    STA   $80
    SEC
    LDA   SSP
@@ -869,13 +865,13 @@ f2:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   $84
+   LDA   $83
    LDY   #$01
    STA   (SSP),Y
-   LDA   $83
+   LDA   $82
    INY
    STA   (SSP),Y
-   LDA   $82
+   LDA   $80
    INY
    STA   (SSP),Y
    LDA   $C9
@@ -884,10 +880,10 @@ f2:
    LDA   $CA
    INY
    STA   (SSP),Y
-   LDA   $81
+   LDA   $C3
    INY
    STA   (SSP),Y
-   LDA   $80
+   LDA   $C2
    INY
    STA   (SSP),Y
    JSR   f3
@@ -1223,14 +1219,10 @@ f1:
    CLC
    LDY   #$0A
    ADC   (FP),Y
+   STA   $C0
    BCC   .carry_inc@0
    INC   $C1
-   CLC
 .carry_inc@0:
-   STA   $C0
-   BCC   .carry_inc@1
-   INC   $C1
-.carry_inc@1:
    LDA   #<f4
    STA   $82
    LDA   #>f4

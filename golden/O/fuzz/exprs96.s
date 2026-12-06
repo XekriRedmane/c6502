@@ -97,26 +97,14 @@ check:
    STA   __local_check__fail_1
 .if_end@0:
    LDA   __zpabi_check__v1_0
-   STA   HARGS
-   LDA   __zpabi_check__v1_1
-   STA   HARGS+1
-   LDA   __zpabi_check__v1_2
-   STA   HARGS+2
-   LDA   __zpabi_check__v1_3
-   STA   HARGS+3
-   LDA   __zpabi_check__v1_4
-   JSR   check@run0
-   STA   HARGS+8
-   JSR   asl64
-   LDA   HARGS+9
    STA   __local_check__6
-   LDA   HARGS+10
+   LDA   __zpabi_check__v1_1
    STA   __local_check__5
-   LDA   HARGS+11
+   LDA   __zpabi_check__v1_2
    STA   __local_check__4
-   LDA   HARGS+12
+   LDA   __zpabi_check__v1_3
    STA   __local_check__8
-   LDA   HARGS+13
+   LDA   __zpabi_check__v1_4
    AND   #$03
    STA   __local_check__7
    LDA   __zpabi_check__v3_1

@@ -41,16 +41,15 @@ __local_test_wonky_array__13	EQU	$93
 __local_test_wonky_array__15	EQU	$95
 __local_test_wonky_array__16	EQU	$96
 __local_test_wonky_array__18	EQU	$98
-__local_test_contains_struct_array_array__19	EQU	$99
+__local_test_contains_struct_array_array__arr	EQU	$9B
 __local_test_wonky_array__wonky_array	EQU	$9B
-__local_test_contains_struct_array_array__arr	EQU	$9C
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
-; def test_contains_struct_array_array params= locals=__local_test_contains_struct_array_array__0,__local_test_contains_struct_array_array__1,__local_test_contains_struct_array_array__2,__local_test_contains_struct_array_array__3,__local_test_contains_struct_array_array__4,__local_test_contains_struct_array_array__5,__local_test_contains_struct_array_array__6,__local_test_contains_struct_array_array__7,__local_test_contains_struct_array_array__8,__local_test_contains_struct_array_array__9,__local_test_contains_struct_array_array__10,__local_test_contains_struct_array_array__11,__local_test_contains_struct_array_array__12,__local_test_contains_struct_array_array__13,__local_test_contains_struct_array_array__14,__local_test_contains_struct_array_array__15,__local_test_contains_struct_array_array__16,__local_test_contains_struct_array_array__17,__local_test_contains_struct_array_array__18,__local_test_contains_struct_array_array__19,__local_test_contains_struct_array_array__20,__local_test_contains_struct_array_array__21,__local_test_contains_struct_array_array__arr,__local_test_contains_struct_array_array__23,__local_test_contains_struct_array_array__24,__local_test_contains_struct_array_array__25,__local_test_contains_struct_array_array__26,__local_test_contains_struct_array_array__27,__local_test_contains_struct_array_array__28,__local_test_contains_struct_array_array__29,__local_test_contains_struct_array_array__30,__local_test_contains_struct_array_array__31,__local_test_contains_struct_array_array__32,__local_test_contains_struct_array_array__33,__local_test_contains_struct_array_array__34,__local_test_contains_struct_array_array__35,__local_test_contains_struct_array_array__36,__local_test_contains_struct_array_array__37,__local_test_contains_struct_array_array__38,__local_test_contains_struct_array_array__39,__local_test_contains_struct_array_array__40,__local_test_contains_struct_array_array__41,__local_test_contains_struct_array_array__42,__local_test_contains_struct_array_array__43,__local_test_contains_struct_array_array__44,__local_test_contains_struct_array_array__45,__local_test_contains_struct_array_array__46,__local_test_contains_struct_array_array__47,__local_test_contains_struct_array_array__48,__local_test_contains_struct_array_array__49,__local_test_contains_struct_array_array__50,__local_test_contains_struct_array_array__51 indirect=false in_cycle=false
+; def test_contains_struct_array_array params= locals=__local_test_contains_struct_array_array__0,__local_test_contains_struct_array_array__1,__local_test_contains_struct_array_array__2,__local_test_contains_struct_array_array__3,__local_test_contains_struct_array_array__4,__local_test_contains_struct_array_array__5,__local_test_contains_struct_array_array__6,__local_test_contains_struct_array_array__7,__local_test_contains_struct_array_array__8,__local_test_contains_struct_array_array__9,__local_test_contains_struct_array_array__10,__local_test_contains_struct_array_array__11,__local_test_contains_struct_array_array__12,__local_test_contains_struct_array_array__13,__local_test_contains_struct_array_array__14,__local_test_contains_struct_array_array__15,__local_test_contains_struct_array_array__16,__local_test_contains_struct_array_array__17,__local_test_contains_struct_array_array__18,__local_test_contains_struct_array_array__19,__local_test_contains_struct_array_array__20,__local_test_contains_struct_array_array__arr,__local_test_contains_struct_array_array__22,__local_test_contains_struct_array_array__23,__local_test_contains_struct_array_array__24,__local_test_contains_struct_array_array__25,__local_test_contains_struct_array_array__26,__local_test_contains_struct_array_array__27,__local_test_contains_struct_array_array__28,__local_test_contains_struct_array_array__29,__local_test_contains_struct_array_array__30,__local_test_contains_struct_array_array__31,__local_test_contains_struct_array_array__32,__local_test_contains_struct_array_array__33,__local_test_contains_struct_array_array__34,__local_test_contains_struct_array_array__35,__local_test_contains_struct_array_array__36,__local_test_contains_struct_array_array__37,__local_test_contains_struct_array_array__38,__local_test_contains_struct_array_array__39,__local_test_contains_struct_array_array__40,__local_test_contains_struct_array_array__41,__local_test_contains_struct_array_array__42,__local_test_contains_struct_array_array__43,__local_test_contains_struct_array_array__44,__local_test_contains_struct_array_array__45,__local_test_contains_struct_array_array__46,__local_test_contains_struct_array_array__47,__local_test_contains_struct_array_array__48,__local_test_contains_struct_array_array__49,__local_test_contains_struct_array_array__50 indirect=false in_cycle=false
 ; def test_eightbytes params= locals=__local_test_eightbytes__0,__local_test_eightbytes__1,__local_test_eightbytes__2,__local_test_eightbytes__3,__local_test_eightbytes__4,__local_test_eightbytes__5,__local_test_eightbytes__6,__local_test_eightbytes__7,__local_test_eightbytes__8,__local_test_eightbytes__9,__local_test_eightbytes__10,__local_test_eightbytes__s,__local_test_eightbytes__12,__local_test_eightbytes__13 indirect=false in_cycle=false
 ; def test_internal_padding params= locals=__local_test_internal_padding__0,__local_test_internal_padding__1,__local_test_internal_padding__2,__local_test_internal_padding__3,__local_test_internal_padding__4,__local_test_internal_padding__5,__local_test_internal_padding__6,__local_test_internal_padding__7 indirect=false in_cycle=false
-; def test_sixteen_bytes params= locals=__local_test_sixteen_bytes__0,__local_test_sixteen_bytes__1,__local_test_sixteen_bytes__2,__local_test_sixteen_bytes__3,__local_test_sixteen_bytes__4,__local_test_sixteen_bytes__5,__local_test_sixteen_bytes__6,__local_test_sixteen_bytes__7,__local_test_sixteen_bytes__8,__local_test_sixteen_bytes__9,__local_test_sixteen_bytes__10,__local_test_sixteen_bytes__11,__local_test_sixteen_bytes__12,__local_test_sixteen_bytes__13,__local_test_sixteen_bytes__14,__local_test_sixteen_bytes__15,__local_test_sixteen_bytes__16,__local_test_sixteen_bytes__17,__local_test_sixteen_bytes__18,__local_test_sixteen_bytes__19,__local_test_sixteen_bytes__20,__local_test_sixteen_bytes__21 indirect=false in_cycle=false
+; def test_sixteen_bytes params= locals=__local_test_sixteen_bytes__0,__local_test_sixteen_bytes__1,__local_test_sixteen_bytes__2,__local_test_sixteen_bytes__3,__local_test_sixteen_bytes__4,__local_test_sixteen_bytes__5,__local_test_sixteen_bytes__6,__local_test_sixteen_bytes__7,__local_test_sixteen_bytes__8,__local_test_sixteen_bytes__9,__local_test_sixteen_bytes__10,__local_test_sixteen_bytes__11,__local_test_sixteen_bytes__12,__local_test_sixteen_bytes__13,__local_test_sixteen_bytes__14,__local_test_sixteen_bytes__15,__local_test_sixteen_bytes__16,__local_test_sixteen_bytes__17,__local_test_sixteen_bytes__18,__local_test_sixteen_bytes__19 indirect=false in_cycle=false
 ; def test_three_bytes params= locals=__local_test_three_bytes__0,__local_test_three_bytes__1,__local_test_three_bytes__2,__local_test_three_bytes__3,__local_test_three_bytes__4,__local_test_three_bytes__5,__local_test_three_bytes__6,__local_test_three_bytes__7,__local_test_three_bytes__8,__local_test_three_bytes__9,__local_test_three_bytes__10,__local_test_three_bytes__11,__local_test_three_bytes__12,__local_test_three_bytes__13 indirect=false in_cycle=false
 ; def test_wonky_array params= locals=__local_test_wonky_array__0,__local_test_wonky_array__1,__local_test_wonky_array__2,__local_test_wonky_array__3,__local_test_wonky_array__4,__local_test_wonky_array__5,__local_test_wonky_array__6,__local_test_wonky_array__7,__local_test_wonky_array__8,__local_test_wonky_array__9,__local_test_wonky_array__10,__local_test_wonky_array__11,__local_test_wonky_array__12,__local_test_wonky_array__13,__local_test_wonky_array__14,__local_test_wonky_array__15,__local_test_wonky_array__16,__local_test_wonky_array__17,__local_test_wonky_array__18,__local_test_wonky_array__19,__local_test_wonky_array__20,__local_test_wonky_array__wonky_array,__local_test_wonky_array__22,__local_test_wonky_array__23,__local_test_wonky_array__24,__local_test_wonky_array__25,__local_test_wonky_array__26,__local_test_wonky_array__27,__local_test_wonky_array__28,__local_test_wonky_array__29,__local_test_wonky_array__30,__local_test_wonky_array__31,__local_test_wonky_array__32,__local_test_wonky_array__33,__local_test_wonky_array__34,__local_test_wonky_array__35,__local_test_wonky_array__36,__local_test_wonky_array__37,__local_test_wonky_array__38,__local_test_wonky_array__39,__local_test_wonky_array__40,__local_test_wonky_array__41,__local_test_wonky_array__42,__local_test_wonky_array__43,__local_test_wonky_array__44,__local_test_wonky_array__45,__local_test_wonky_array__46,__local_test_wonky_array__47,__local_test_wonky_array__48,__local_test_wonky_array__49,__local_test_wonky_array__50,__local_test_wonky_array__51,__local_test_wonky_array__52,__local_test_wonky_array__53,__local_test_wonky_array__54,__local_test_wonky_array__55,__local_test_wonky_array__56,__local_test_wonky_array__57,__local_test_wonky_array__58,__local_test_wonky_array__59,__local_test_wonky_array__60,__local_test_wonky_array__61,__local_test_wonky_array__62,__local_test_wonky_array__63,__local_test_wonky_array__64,__local_test_wonky_array__65,__local_test_wonky_array__66,__local_test_wonky_array__67,__local_test_wonky_array__68,__local_test_wonky_array__69,__local_test_wonky_array__70,__local_test_wonky_array__71,__local_test_wonky_array__72,__local_test_wonky_array__73,__local_test_wonky_array__74,__local_test_wonky_array__75,__local_test_wonky_array__76,__local_test_wonky_array__77,__local_test_wonky_array__78,__local_test_wonky_array__79,__local_test_wonky_array__80,__local_test_wonky_array__81,__local_test_wonky_array__82,__local_test_wonky_array__83,__local_test_wonky_array__84,__local_test_wonky_array__85,__local_test_wonky_array__86,__local_test_wonky_array__87,__local_test_wonky_array__88,__local_test_wonky_array__89,__local_test_wonky_array__90,__local_test_wonky_array__91,__local_test_wonky_array__92,__local_test_wonky_array__93,__local_test_wonky_array__94,__local_test_wonky_array__95,__local_test_wonky_array__96,__local_test_wonky_array__97,__local_test_wonky_array__98,__local_test_wonky_array__99,__local_test_wonky_array__100,__local_test_wonky_array__101,__local_test_wonky_array__102,__local_test_wonky_array__103,__local_test_wonky_array__104,__local_test_wonky_array__105,__local_test_wonky_array__106,__local_test_wonky_array__107,__local_test_wonky_array__108,__local_test_wonky_array__109,__local_test_wonky_array__110,__local_test_wonky_array__111,__local_test_wonky_array__112,__local_test_wonky_array__113,__local_test_wonky_array__114,__local_test_wonky_array__115 indirect=false in_cycle=false
 ; ext malloc params=__zpabi_malloc__size_0,__zpabi_malloc__size_1,__zpabi_malloc__size_2,__zpabi_malloc__size_3
@@ -430,31 +429,8 @@ test_sixteen_bytes:
    BNE   .jcmp_skip@16
    LDA   __local_test_sixteen_bytes__3
    CMP   #$08
-   BEQ   .if_end@20
-.jcmp_skip@16:
-   LDX   #$00
-   TXA
-   RTS
-.if_end@20:
-   LDA   #<(@20.s+3)
-   SEC
-   SBC   #<@20.s
-   STA   __local_test_sixteen_bytes__3
-   LDA   #>(@20.s+3)
-   SBC   #>@20.s
-   STA   __local_test_sixteen_bytes__2
-   JSR   test_eightbytes@run0
-   STA   __local_test_sixteen_bytes__1
-   JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@17
-   LDA   __local_test_sixteen_bytes__1
-   BNE   .jcmp_skip@17
-   LDA   __local_test_sixteen_bytes__2
-   BNE   .jcmp_skip@17
-   LDA   __local_test_sixteen_bytes__3
-   CMP   #$08
    BEQ   .if_end@21
-.jcmp_skip@17:
+.jcmp_skip@16:
    LDX   #$00
    TXA
    RTS
@@ -469,15 +445,15 @@ test_sixteen_bytes:
    JSR   test_eightbytes@run0
    STA   __local_test_sixteen_bytes__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@18
+   BNE   .jcmp_skip@17
    LDA   __local_test_sixteen_bytes__1
-   BNE   .jcmp_skip@18
+   BNE   .jcmp_skip@17
    LDA   __local_test_sixteen_bytes__2
-   BNE   .jcmp_skip@18
+   BNE   .jcmp_skip@17
    LDA   __local_test_sixteen_bytes__3
    CMP   #$09
    BEQ   .if_end@22
-.jcmp_skip@18:
+.jcmp_skip@17:
    LDX   #$00
    TXA
    RTS
@@ -492,26 +468,26 @@ test_sixteen_bytes:
    JSR   test_eightbytes@run0
    STA   __local_test_sixteen_bytes__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@19
+   BNE   .jcmp_skip@18
    LDA   __local_test_sixteen_bytes__1
-   BNE   .jcmp_skip@19
+   BNE   .jcmp_skip@18
    LDA   __local_test_sixteen_bytes__2
-   BNE   .jcmp_skip@19
+   BNE   .jcmp_skip@18
    LDA   __local_test_sixteen_bytes__3
    CMP   #$0A
    BEQ   .if_end@23
-.jcmp_skip@19:
+.jcmp_skip@18:
    LDX   #$00
    TXA
    RTS
 .if_end@23:
    LDA   #>(@20.s+5)
    CMP   #>(@20.s+5)
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@19
    LDA   #<(@20.s+5)
    CMP   #<(@20.s+5)
    BEQ   .if_end@24
-.jcmp_skip@20:
+.jcmp_skip@19:
    LDX   #$00
    TXA
    RTS
@@ -526,15 +502,15 @@ test_sixteen_bytes:
    JSR   test_eightbytes@run0
    STA   __local_test_sixteen_bytes__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@21
+   BNE   .jcmp_skip@20
    LDA   __local_test_sixteen_bytes__1
-   BNE   .jcmp_skip@21
+   BNE   .jcmp_skip@20
    LDA   __local_test_sixteen_bytes__2
-   BNE   .jcmp_skip@21
+   BNE   .jcmp_skip@20
    LDA   __local_test_sixteen_bytes__3
    CMP   #$0A
    BEQ   .if_end@25
-.jcmp_skip@21:
+.jcmp_skip@20:
    LDX   #$00
    TXA
    RTS
@@ -549,15 +525,15 @@ test_sixteen_bytes:
    JSR   test_eightbytes@run0
    STA   __local_test_sixteen_bytes__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@22
+   BNE   .jcmp_skip@21
    LDA   __local_test_sixteen_bytes__1
-   BNE   .jcmp_skip@22
+   BNE   .jcmp_skip@21
    LDA   __local_test_sixteen_bytes__2
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   __local_test_sixteen_bytes__3
    CMP   #$0D
    BEQ   .if_end@26
-.jcmp_skip@22:
+.jcmp_skip@21:
    LDX   #$00
    TXA
    RTS
@@ -572,45 +548,45 @@ test_sixteen_bytes:
    JSR   test_eightbytes@run0
    STA   __local_test_sixteen_bytes__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   __local_test_sixteen_bytes__1
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   __local_test_sixteen_bytes__2
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   __local_test_sixteen_bytes__3
    CMP   #$10
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   #>@20.s
    CMP   #>@20.s
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   #<@20.s
    CMP   #<@20.s
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   #>(@20.s+2)
    CMP   #>(@20.s+2)
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   #<(@20.s+2)
    CMP   #<(@20.s+2)
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   #>(@20.s+3)
    CMP   #>(@20.s+3)
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   #<(@20.s+3)
    CMP   #<(@20.s+3)
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   #>(@20.s+4)
    CMP   #>(@20.s+4)
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   #<(@20.s+4)
    CMP   #<(@20.s+4)
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   #>(@20.s+5)
    CMP   #>(@20.s+5)
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@27
    LDA   #<(@20.s+5)
    CMP   #<(@20.s+5)
    BEQ   .if_end@32
-.jcmp_skip@28:
+.jcmp_skip@27:
    LDX   #$00
    TXA
    RTS
@@ -657,20 +633,20 @@ test_wonky_array:
    JSR   test_eightbytes@run0
    STA   __local_test_wonky_array__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   __local_test_wonky_array__1
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   __local_test_wonky_array__2
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   __local_test_wonky_array__3
    CMP   #$39
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   __local_test_wonky_array__15
    CMP   __local_test_wonky_array__18
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   __local_test_wonky_array__13
    CMP   __local_test_wonky_array__16
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   #<(__local_test_wonky_array__wonky_array+40)
    SEC
    SBC   #<__local_test_wonky_array__wonky_array
@@ -681,27 +657,27 @@ test_wonky_array:
    JSR   test_eightbytes@run0
    STA   __local_test_wonky_array__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   __local_test_wonky_array__1
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   __local_test_wonky_array__2
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   __local_test_wonky_array__3
    CMP   #$28
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   #>(__local_test_wonky_array__wonky_array+57)
    CMP   __local_test_wonky_array__18
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   #<(__local_test_wonky_array__wonky_array+57)
    CMP   __local_test_wonky_array__16
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   #>(__local_test_wonky_array__wonky_array+95)
    CMP   __local_test_wonky_array__6
-   BNE   .jcmp_skip@33
+   BNE   .jcmp_skip@32
    LDA   #<(__local_test_wonky_array__wonky_array+95)
    CMP   __local_test_wonky_array__4
    BEQ   .if_end@37
-.jcmp_skip@33:
+.jcmp_skip@32:
    JMP   test_eightbytes@tail1
 .if_end@37:
    JMP   test_eightbytes@tail0
@@ -710,32 +686,26 @@ test_contains_struct_array_array:
    SUBROUTINE
 
    LDA   #>__local_test_contains_struct_array_array__arr
-   STA   __local_test_contains_struct_array_array__19
-   CLC
-   BCC   .carry_inc@5
-   INC   __local_test_contains_struct_array_array__19
-.carry_inc@5:
-   LDA   #>__local_test_contains_struct_array_array__arr
    STA   __local_test_contains_struct_array_array__12
    LDA   #<__local_test_contains_struct_array_array__arr
    CLC
    ADC   #$0A
    STA   __local_test_contains_struct_array_array__10
-   BCC   .carry_inc@6
+   BCC   .carry_inc@5
    INC   __local_test_contains_struct_array_array__12
-.carry_inc@6:
+.carry_inc@5:
    LDA   #<__local_test_contains_struct_array_array__arr
    AND   #$03
    BEQ   .if_end@38
    JMP   test_eightbytes@tail1
 .if_end@38:
-   LDA   __local_test_contains_struct_array_array__19
+   LDA   #>__local_test_contains_struct_array_array__arr
    CMP   #>__local_test_contains_struct_array_array__arr
-   BNE   .jcmp_skip@34
+   BNE   .jcmp_skip@33
    LDA   #<__local_test_contains_struct_array_array__arr
    CMP   #<__local_test_contains_struct_array_array__arr
    BEQ   .if_end@39
-.jcmp_skip@34:
+.jcmp_skip@33:
    LDX   #$00
    TXA
    RTS
@@ -750,15 +720,15 @@ test_contains_struct_array_array:
    JSR   test_eightbytes@run0
    STA   __local_test_contains_struct_array_array__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@35
+   BNE   .jcmp_skip@34
    LDA   __local_test_contains_struct_array_array__1
-   BNE   .jcmp_skip@35
+   BNE   .jcmp_skip@34
    LDA   __local_test_contains_struct_array_array__2
-   BNE   .jcmp_skip@35
+   BNE   .jcmp_skip@34
    LDA   __local_test_contains_struct_array_array__3
    CMP   #$04
    BEQ   .if_end@40
-.jcmp_skip@35:
+.jcmp_skip@34:
    LDX   #$00
    TXA
    RTS
@@ -773,26 +743,26 @@ test_contains_struct_array_array:
    JSR   test_eightbytes@run0
    STA   __local_test_contains_struct_array_array__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@36
+   BNE   .jcmp_skip@35
    LDA   __local_test_contains_struct_array_array__1
-   BNE   .jcmp_skip@36
+   BNE   .jcmp_skip@35
    LDA   __local_test_contains_struct_array_array__2
-   BNE   .jcmp_skip@36
+   BNE   .jcmp_skip@35
    LDA   __local_test_contains_struct_array_array__3
    CMP   #$08
    BEQ   .if_end@41
-.jcmp_skip@36:
+.jcmp_skip@35:
    LDX   #$00
    TXA
    RTS
 .if_end@41:
    LDA   #>(__local_test_contains_struct_array_array__arr+10)
    CMP   __local_test_contains_struct_array_array__12
-   BNE   .jcmp_skip@37
+   BNE   .jcmp_skip@36
    LDA   #<(__local_test_contains_struct_array_array__arr+10)
    CMP   __local_test_contains_struct_array_array__10
    BEQ   .if_end@42
-.jcmp_skip@37:
+.jcmp_skip@36:
    LDX   #$00
    TXA
    RTS
@@ -807,15 +777,15 @@ test_contains_struct_array_array:
    JSR   test_eightbytes@run0
    STA   __local_test_contains_struct_array_array__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@38
+   BNE   .jcmp_skip@37
    LDA   __local_test_contains_struct_array_array__1
-   BNE   .jcmp_skip@38
+   BNE   .jcmp_skip@37
    LDA   __local_test_contains_struct_array_array__2
-   BNE   .jcmp_skip@38
+   BNE   .jcmp_skip@37
    LDA   __local_test_contains_struct_array_array__3
    CMP   #$20
    BEQ   .if_end@43
-.jcmp_skip@38:
+.jcmp_skip@37:
    LDX   #$00
    TXA
    RTS
@@ -830,14 +800,14 @@ test_contains_struct_array_array:
    JSR   test_eightbytes@run0
    STA   __local_test_contains_struct_array_array__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@41
+   BNE   .jcmp_skip@40
    LDA   __local_test_contains_struct_array_array__1
-   BNE   .jcmp_skip@41
+   BNE   .jcmp_skip@40
    LDA   __local_test_contains_struct_array_array__2
-   BNE   .jcmp_skip@41
+   BNE   .jcmp_skip@40
    LDA   __local_test_contains_struct_array_array__3
    CMP   #$04
-   BNE   .jcmp_skip@41
+   BNE   .jcmp_skip@40
    LDA   #<(__local_test_contains_struct_array_array__arr+14)
    SEC
    SBC   #<__local_test_contains_struct_array_array__arr
@@ -848,14 +818,14 @@ test_contains_struct_array_array:
    JSR   test_eightbytes@run0
    STA   __local_test_contains_struct_array_array__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@41
+   BNE   .jcmp_skip@40
    LDA   __local_test_contains_struct_array_array__1
-   BNE   .jcmp_skip@41
+   BNE   .jcmp_skip@40
    LDA   __local_test_contains_struct_array_array__2
-   BNE   .jcmp_skip@41
+   BNE   .jcmp_skip@40
    LDA   __local_test_contains_struct_array_array__3
    CMP   #$28
-   BNE   .jcmp_skip@41
+   BNE   .jcmp_skip@40
    LDA   #<(__local_test_contains_struct_array_array__arr+23)
    SEC
    SBC   #<__local_test_contains_struct_array_array__arr
@@ -866,15 +836,15 @@ test_contains_struct_array_array:
    JSR   test_eightbytes@run0
    STA   __local_test_contains_struct_array_array__1
    JSR   test_eightbytes@run0
-   BNE   .jcmp_skip@41
+   BNE   .jcmp_skip@40
    LDA   __local_test_contains_struct_array_array__1
-   BNE   .jcmp_skip@41
+   BNE   .jcmp_skip@40
    LDA   __local_test_contains_struct_array_array__2
-   BNE   .jcmp_skip@41
+   BNE   .jcmp_skip@40
    LDA   __local_test_contains_struct_array_array__3
    CMP   #$40
    BEQ   .if_end@46
-.jcmp_skip@41:
+.jcmp_skip@40:
    LDX   #$00
    TXA
    RTS

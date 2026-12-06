@@ -14,13 +14,11 @@ __local_check__0	EQU	$89
 __local_check__1	EQU	$8A
 __local_check__3	EQU	$8C
 __local_check__4	EQU	$8D
-__local_check__5	EQU	$8E
-__local_check__6	EQU	$8F
-__local_check__v2	EQU	$90
-__local_check__v0	EQU	$91
+__local_check__v2	EQU	$8E
+__local_check__v0	EQU	$8F
 
 ; @zp-link-meta-begin
-; def check params=__zpabi_check__v0,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v2,__zpabi_check__v3,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__v2,__local_check__v0 indirect=false in_cycle=false param_regs=A,,,Y,,,,
+; def check params=__zpabi_check__v0,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v2,__zpabi_check__v3,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__v2,__local_check__v0 indirect=false in_cycle=false param_regs=A,,,Y,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
@@ -100,15 +98,13 @@ check:
    STA   __local_check__0
    LDA   __zpabi_check__v5_0
    AND   __local_check__1
-   STA   __local_check__6
+   STA   __local_check__4
    LDA   __zpabi_check__v5_1
    AND   __local_check__0
-   STA   __local_check__5
-   LDA   __local_check__v2
-   SEC
-   STA   __local_check__4
+   STA   __local_check__3
    LDA   #$01
-   SBC   __local_check__4
+   SEC
+   SBC   __local_check__v2
    JSR   check@run0
    BVC   .cmp_novf@8
    EOR   #$80
@@ -118,9 +114,9 @@ check:
    ROL
    EOR   #$01
    STA   __local_check__0
-   LDA   __local_check__5
+   LDA   __local_check__3
    BNE   .if_end@3
-   LDA   __local_check__6
+   LDA   __local_check__4
    CMP   __local_check__0
    BNE   .if_end@3
    LDA   __local_check__fail_0

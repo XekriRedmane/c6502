@@ -338,32 +338,22 @@ f2:
    STA   $80
    JSR   sfwd
    DC.B  $41, $00
-   STA   $80
-   STX   $81
+   STA   $81
+   STX   $80
    LDA   $C1
-   EOR   $80
-   STA   $80
-   LDA   $C0
    EOR   $81
    STA   $C5
+   LDA   $C0
+   EOR   $80
+   STA   $C4
    BMI   .sx_neg@9
    LDA   #$00
    BEQ   .sx_done@10
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   STA   $C4
    STA   $C3
-   LDA   $80
-   CLC
    STA   $C2
-   BCC   .carry_inc@2
-   INC   $C5
-   BNE   .carry_inc@2
-   INC   $C4
-   BNE   .carry_inc@2
-   INC   $C3
-.carry_inc@2:
    LDA   #<f3
    STA   $C0
    LDA   #>f3
@@ -387,16 +377,16 @@ f2:
    LDA   $80
    AND   $CA
    STA   $81
+   LDA   $C2
+   CMP   #$00
+   BNE   .thread@0
    LDA   $C3
    CMP   #$00
    BNE   .thread@0
    LDA   $C4
-   CMP   #$00
-   BNE   .thread@0
-   LDA   $C5
    CMP   $C6
    BNE   .thread@0
-   LDA   $C2
+   LDA   $C5
    CMP   $C7
    BEQ   .cmp_true@11
 .thread@0:
@@ -442,7 +432,7 @@ f2:
    STA   DPTR+1
    JSR   icall
    STA   $80
-   LDA   $C2
+   LDA   $C5
    EOR   $80
    STA   $82
    LDA   g1
@@ -510,9 +500,9 @@ f2:
    CLC
    ADC   $82
    STA   $80
-   BCC   .carry_inc@3
+   BCC   .carry_inc@2
    INC   $81
-.carry_inc@3:
+.carry_inc@2:
    LDY   #$0F
    LDA   (FP),Y
    STA   DPTR
@@ -683,13 +673,13 @@ f0:
    CLC
    ADC   g0
    STA   g0
-   BCC   .carry_inc@4
+   BCC   .carry_inc@3
    INC   g0+1
-   BNE   .carry_inc@4
+   BNE   .carry_inc@3
    INC   g0+2
-   BNE   .carry_inc@4
+   BNE   .carry_inc@3
    INC   g0+3
-.carry_inc@4:
+.carry_inc@3:
    LDA   #<f3
    STA   $C3
    LDA   #>f3
@@ -787,13 +777,13 @@ f0:
    CLC
    ADC   $C2
    STA   g0
-   BCC   .carry_inc@5
+   BCC   .carry_inc@4
    INC   g0+1
-   BNE   .carry_inc@5
+   BNE   .carry_inc@4
    INC   g0+2
-   BNE   .carry_inc@5
+   BNE   .carry_inc@4
    INC   g0+3
-.carry_inc@5:
+.carry_inc@4:
    LDA   $C2
    SEC
    LDY   #$0C

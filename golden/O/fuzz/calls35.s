@@ -476,28 +476,17 @@ f0:
    LDA   __zpabi_f0__p1_0
    CLC
    ADC   __zpabi_f0__p1_0
-   STA   HARGS
+   STA   __local_f0__l0_2
    LDA   __zpabi_f0__p1_1
    ADC   __zpabi_f0__p1_1
-   STA   HARGS+1
+   STA   __local_f0__l0_3
    LDA   __zpabi_f0__p1_2
    ADC   __zpabi_f0__p1_2
-   STA   HARGS+2
+   STA   __local_f0__it_0
    LDA   __zpabi_f0__p1_3
    ADC   __zpabi_f0__p1_3
-   STA   HARGS+3
-   LDA   #$00
-   STA   HARGS+4
-   JSR   lsr32
-   LDA   HARGS+5
-   STA   __local_f0__l0_2
-   LDA   HARGS+6
-   STA   __local_f0__l0_3
-   LDA   HARGS+7
-   STA   __local_f0__it_0
-   LDA   HARGS+8
    STA   __local_f0__it_1
-   LDA   __local_f0__p2
+   TYA
    CLC
    SBC   g0
    LDA   #$00

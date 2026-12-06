@@ -119,22 +119,10 @@ check:
 .if_end@1:
    LDA   __local_check__v0
    BNE   .and_false@2
-   LDA   #$00
-   EOR   __zpabi_check__v3_0
-   STA   __local_check__3
-   LDA   #$00
-   EOR   __zpabi_check__v3_1
-   STA   __local_check__2
-   LDA   #$00
-   EOR   __zpabi_check__v3_2
-   STA   __local_check__1
-   LDA   #$00
-   EOR   __zpabi_check__v3_3
-   STA   __local_check__0
-   LDA   __local_check__3
-   ORA   __local_check__2
-   ORA   __local_check__1
-   ORA   __local_check__0
+   LDA   __zpabi_check__v3_0
+   ORA   __zpabi_check__v3_1
+   ORA   __zpabi_check__v3_2
+   ORA   __zpabi_check__v3_3
    BEQ   .and_false@2
    LDA   #$01
    STA   __local_check__3

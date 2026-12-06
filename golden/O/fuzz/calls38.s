@@ -827,24 +827,20 @@ f2:
    LDY   #$0C
    LDA   (FP),Y
    AND   #$07
-   TAX
+   STA   $81
    INY
    LDA   (FP),Y
    STA   $C2
-   CPX   #$00
+   LDX   $81
    BEQ   .shift_done@27
 .shift_loop@26:
    LSR   $C2
    DEX
    BNE   .shift_loop@26
 .shift_done@27:
-   LDY   #$0C
-   LDA   (FP),Y
-   AND   #$07
-   TAX
    LDA   #$02
    STA   $80
-   CPX   #$00
+   LDX   $81
    BEQ   .shift_done@29
 .shift_loop@28:
    LSR   $80

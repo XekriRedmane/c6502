@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__2	EQU	$82
 __local_main__flat_arr	EQU	$83
 __local_main__nested_array	EQU	$87
 
@@ -53,35 +52,21 @@ main:
    STA   __local_main__nested_array+8
    LDA   #$64
    STA   __local_main__nested_array+10
-   LDA   #>__local_main__nested_array
-   STA   __local_main__2
+   LDX   #>__local_main__nested_array
    LDA   #<__local_main__nested_array
-   CLC
-   BCC   .carry_inc@0
-   INC   __local_main__2
-.carry_inc@0:
-   LDX   __local_main__2
    JSR   puts
-   LDA   #>__local_main__nested_array
-   STA   __local_main__2
+   LDX   #>__local_main__nested_array
    LDA   #<__local_main__nested_array
    CLC
    ADC   #$06
-   BCC   .carry_inc@1
-   INC   __local_main__2
-.carry_inc@1:
-   LDX   __local_main__2
+   BCC   .carry_inc@0
+   INX
+.carry_inc@0:
    JSR   puts
    LDA   #$4A
    STA   __local_main__nested_array
-   LDA   #>__local_main__nested_array
-   STA   __local_main__2
+   LDX   #>__local_main__nested_array
    LDA   #<__local_main__nested_array
-   CLC
-   BCC   .carry_inc@2
-   INC   __local_main__2
-.carry_inc@2:
-   LDX   __local_main__2
    JSR   puts
    LDX   #$00
    TXA

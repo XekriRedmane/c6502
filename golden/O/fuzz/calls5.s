@@ -156,26 +156,22 @@ f3:
    STX   __zpabi_f3__p1
    LDA   __local_f3__p2
    EOR   __local_f3__0
-   STA   __local_f3__1
+   STA   __local_f3__p2
    LDA   #$00
    EOR   __zpabi_f3__p1
-   STA   __local_f3__p2
+   STA   __local_f3__1
    LDA   __local_f3__box4
    STA   __local_f3__0
    LDA   __local_f3__box4+1
    STA   __zpabi_f3__p1
-   LDA   __local_f3__1
+   LDA   __local_f3__p2
    CLC
    ADC   __local_f3__0
-   STA   __local_f3__1
-   LDA   __local_f3__p2
-   ADC   __zpabi_f3__p1
-   STA   __zpabi_f3__p1
-   LDA   __local_f3__2
    STA   __local_f3__0
-   LDA   __zpabi_f3__p1
-   BNE   .cmp_true@6
    LDA   __local_f3__1
+   ADC   __zpabi_f3__p1
+   BNE   .cmp_true@6
+   LDA   __local_f3__0
    CMP   __local_f3__p0
    BNE   .cmp_true@6
    LDA   #$00
@@ -184,7 +180,7 @@ f3:
    LDA   #$01
 .cmp_end@7:
    STA   __zpabi_f3__p1
-   LDA   __local_f3__0
+   LDA   __local_f3__2
    SEC
    SBC   __zpabi_f3__p1
    LDA   #$00

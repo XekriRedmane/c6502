@@ -263,7 +263,7 @@ f2:
    LSR
    LDA   __zpabi_f2__p0_2
    ROR
-   STA   __local_f2__5
+   STA   __local_f2__6
    LDA   __zpabi_f2__p0_1
    ROR
    STA   __local_f2__2
@@ -274,7 +274,7 @@ f2:
    ROR
    CLC
    ADC   __zpabi_f2__py
-   STA   __local_f2__0
+   STA   __local_f2__5
    LDA   #$00
    ADC   __local_f2__1
    STA   __local_f2__4
@@ -282,7 +282,7 @@ f2:
    ADC   __local_f2__2
    STA   __local_f2__3
    LDA   #$00
-   ADC   __local_f2__5
+   ADC   __local_f2__6
    STA   __local_f2__2
    BMI   .sx_neg@21
    LDA   #$00
@@ -291,23 +291,6 @@ f2:
    LDA   #$FF
 .sx_done@22:
    STA   __local_f2__1
-   STA   __local_f2__6
-   LDA   __local_f2__0
-   CLC
-   BCC   .carry_inc@0
-   INC   __local_f2__4
-   BNE   .carry_inc@0
-   INC   __local_f2__3
-   BNE   .carry_inc@0
-   INC   __local_f2__2
-   BNE   .carry_inc@0
-   INC   __local_f2__1
-   BNE   .carry_inc@0
-   INC   __local_f2__6
-.carry_inc@0:
-   AND   #$FF
-   STA   __local_f2__5
-   LDA   __local_f2__6
    AND   #$0F
    LDX   __local_f2__5
    STX   __local_f2__11

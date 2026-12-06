@@ -579,16 +579,14 @@ f2:
    STA   $C6
    LDA   $C9
    EOR   #$FF
-   STA   $81
+   STA   $80
    LDA   $C8
    EOR   #$FF
    STA   $C5
-   LDY   #$0F
-   LDA   (FP),Y
-   STA   $80
-   LDA   $81
+   LDA   $80
    SEC
-   SBC   $80
+   LDY   #$0F
+   SBC   (FP),Y
    STA   $C4
    BCS   .carry_inc@2
    DEC   $C5

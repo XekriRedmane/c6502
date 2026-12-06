@@ -884,11 +884,11 @@ f0:
    ORA   (FP),Y
    BEQ   .and_false@4
    LDA   #$01
-   STA   $81
+   STA   $C0
    JMP   .and_end@5
 .and_false@4:
    LDA   #$00
-   STA   $81
+   STA   $C0
 .and_end@5:
    LDY   #$09
    LDA   (FP),Y
@@ -905,12 +905,10 @@ f0:
    CPX   #$00
    BEQ   .shift_done@17
 .shift_loop@16:
-   LSR   $81
+   LSR   $C0
    DEX
    BNE   .shift_loop@16
 .shift_done@17:
-   LDA   $81
-   STA   $C0
    LDA   $C3
    AND   #$02
    STA   $84

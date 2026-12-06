@@ -115,24 +115,10 @@ int_array:
    BNE   .jcmp_skip@2
    LDA   __local_int_array__1
    CMP   #$03
-   BEQ   .if_end@3
+   BEQ   .if_end@4
 .jcmp_skip@2:
    LDX   #$00
    LDA   #$04
-   RTS
-.if_end@3:
-   LDY   #$00
-   LDA   (__local_int_array__7),Y
-   STA   __local_int_array__1
-   INY
-   LDA   (__local_int_array__7),Y
-   BNE   .jcmp_skip@3
-   LDA   __local_int_array__1
-   CMP   #$03
-   BEQ   .if_end@4
-.jcmp_skip@3:
-   LDX   #$00
-   LDA   #$05
    RTS
 .if_end@4:
    LDA   #>__local_int_array__arr
@@ -146,11 +132,11 @@ int_array:
 .carry_inc@3:
    LDA   __local_int_array__8
    CMP   __local_int_array__2
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@3
    LDA   __local_int_array__7
    CMP   __local_int_array__0
    BEQ   .if_end@5
-.jcmp_skip@4:
+.jcmp_skip@3:
    LDX   #$00
    LDA   #$06
    RTS
@@ -182,11 +168,11 @@ int_array:
 .carry_inc@4:
    LDA   __local_int_array__6
    CMP   __local_int_array__2
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@4
    LDA   __local_int_array__5
    CMP   __local_int_array__0
    BEQ   .if_end@6
-.jcmp_skip@5:
+.jcmp_skip@4:
    LDX   #$00
    LDA   #$07
    RTS
@@ -196,11 +182,11 @@ int_array:
    STA   __local_int_array__1
    INY
    LDA   (__local_int_array__5),Y
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __local_int_array__1
    CMP   #$06
    BEQ   .if_end@7
-.jcmp_skip@6:
+.jcmp_skip@5:
    LDX   #$00
    LDA   #$08
    RTS
@@ -232,11 +218,11 @@ int_array:
 .carry_inc@5:
    LDA   __local_int_array__4
    CMP   __local_int_array__2
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __local_int_array__3
    CMP   __local_int_array__0
    BEQ   .if_end@8
-.jcmp_skip@7:
+.jcmp_skip@6:
    LDX   #$00
    LDA   #$09
    RTS
@@ -246,11 +232,11 @@ int_array:
    STA   __local_int_array__1
    INY
    LDA   (__local_int_array__3),Y
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@7
    LDA   __local_int_array__1
    CMP   #$03
    BEQ   .if_end@9
-.jcmp_skip@8:
+.jcmp_skip@7:
    LDX   #$00
    LDA   #$0A
    RTS
@@ -273,11 +259,11 @@ int_array:
 .carry_inc@7:
    LDA   __local_int_array__4
    CMP   __local_int_array__2
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@8
    LDA   __local_int_array__3
    CMP   __local_int_array__0
    BEQ   .if_end@10
-.jcmp_skip@9:
+.jcmp_skip@8:
    LDX   #$00
    LDA   #$0B
    RTS
@@ -287,11 +273,11 @@ int_array:
    STA   __local_int_array__1
    INY
    LDA   (__local_int_array__3),Y
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@9
    LDA   __local_int_array__1
    CMP   #$04
    BEQ   .if_end@11
-.jcmp_skip@10:
+.jcmp_skip@9:
    LDX   #$00
    LDA   #$0C
    RTS
@@ -307,34 +293,34 @@ double_array:
    STA   __local_double_array__9
    LDA   @3.arr+47
    CMP   #$40
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@10
    LDA   @3.arr+46
    CMP   #$18
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@10
    LDA   @3.arr+45
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@10
    LDA   @3.arr+44
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@10
    LDA   @3.arr+43
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@10
    LDA   @3.arr+42
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@10
    LDA   @3.arr+41
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@10
    LDA   @3.arr+40
    BEQ   .if_end@13
-.jcmp_skip@11:
+.jcmp_skip@10:
    LDX   #$00
    LDA   #$01
    RTS
 .if_end@13:
    LDA   #>(@3.arr+40)
    CMP   #>(@3.arr+40)
-   BNE   .jcmp_skip@13
+   BNE   .jcmp_skip@12
    LDA   #<(@3.arr+40)
    CMP   #<(@3.arr+40)
    BEQ   .if_end@14
-.jcmp_skip@13:
+.jcmp_skip@12:
    LDX   #$00
    LDA   #$03
    RTS
@@ -368,80 +354,59 @@ double_array:
    STA   __local_double_array__1
    INY
    LDA   (__local_double_array__8),Y
+   STA   __local_double_array__0
    CMP   #$40
-   BNE   .jcmp_skip@14
+   BNE   .jcmp_skip@13
    LDA   __local_double_array__1
    CMP   #$08
-   BNE   .jcmp_skip@14
+   BNE   .jcmp_skip@13
    LDA   __local_double_array__2
-   BNE   .jcmp_skip@14
+   BNE   .jcmp_skip@13
    LDA   __local_double_array__3
-   BNE   .jcmp_skip@14
+   BNE   .jcmp_skip@13
    LDA   __local_double_array__4
-   BNE   .jcmp_skip@14
+   BNE   .jcmp_skip@13
    LDA   __local_double_array__5
-   BNE   .jcmp_skip@14
+   BNE   .jcmp_skip@13
    LDA   __local_double_array__6
-   BNE   .jcmp_skip@14
+   BNE   .jcmp_skip@13
    LDA   __local_double_array__7
    BEQ   .if_end@15
-.jcmp_skip@14:
+.jcmp_skip@13:
    LDX   #$00
    LDA   #$04
    RTS
 .if_end@15:
-   LDY   #$00
-   LDA   (__local_double_array__8),Y
-   STA   __local_double_array__7
-   INY
-   LDA   (__local_double_array__8),Y
-   STA   __local_double_array__6
-   INY
-   LDA   (__local_double_array__8),Y
-   STA   __local_double_array__5
-   INY
-   LDA   (__local_double_array__8),Y
-   STA   __local_double_array__4
-   INY
-   LDA   (__local_double_array__8),Y
-   STA   __local_double_array__3
-   INY
-   LDA   (__local_double_array__8),Y
-   STA   __local_double_array__2
-   INY
-   LDA   (__local_double_array__8),Y
-   STA   __local_double_array__1
-   INY
-   LDA   (__local_double_array__8),Y
+   LDA   __local_double_array__0
    CMP   #$40
-   BNE   .jcmp_skip@15
+   BNE   .jcmp_skip@14
    LDA   __local_double_array__1
    CMP   #$08
-   BNE   .jcmp_skip@15
+   BNE   .jcmp_skip@14
    LDA   __local_double_array__2
-   BNE   .jcmp_skip@15
+   BNE   .jcmp_skip@14
    LDA   __local_double_array__3
-   BNE   .jcmp_skip@15
+   BNE   .jcmp_skip@14
    LDA   __local_double_array__4
-   BNE   .jcmp_skip@15
+   BNE   .jcmp_skip@14
    LDA   __local_double_array__5
-   BNE   .jcmp_skip@15
+   BNE   .jcmp_skip@14
    LDA   __local_double_array__6
-   BNE   .jcmp_skip@15
+   BNE   .jcmp_skip@14
    LDA   __local_double_array__7
    BEQ   .if_end@16
-.jcmp_skip@15:
+.jcmp_skip@14:
    LDX   #$00
    LDA   #$05
    RTS
 .if_end@16:
    LDA   __local_double_array__9
    CMP   #>(@3.arr+16)
-   BNE   .jcmp_skip@16
+   BNE   .jcmp_skip@15
    LDA   __local_double_array__8
    CMP   #<(@3.arr+16)
    BEQ   .if_end@17
-.jcmp_skip@16:
+.jcmp_skip@15:
    LDX   #$00
    LDA   #$06
    RTS
@@ -467,11 +432,11 @@ double_array:
    ADC   __local_double_array__1
    STA   __local_double_array__11
    CMP   #>(@3.arr+40)
-   BNE   .jcmp_skip@17
+   BNE   .jcmp_skip@16
    LDA   __local_double_array__10
    CMP   #<(@3.arr+40)
    BEQ   .if_end@18
-.jcmp_skip@17:
+.jcmp_skip@16:
    LDX   #$00
    LDA   #$07
    RTS
@@ -500,23 +465,23 @@ double_array:
    INY
    LDA   (__local_double_array__10),Y
    CMP   #$40
-   BNE   .jcmp_skip@18
+   BNE   .jcmp_skip@17
    LDA   __local_double_array__1
    CMP   #$18
-   BNE   .jcmp_skip@18
+   BNE   .jcmp_skip@17
    LDA   __local_double_array__2
-   BNE   .jcmp_skip@18
+   BNE   .jcmp_skip@17
    LDA   __local_double_array__3
-   BNE   .jcmp_skip@18
+   BNE   .jcmp_skip@17
    LDA   __local_double_array__4
-   BNE   .jcmp_skip@18
+   BNE   .jcmp_skip@17
    LDA   __local_double_array__5
-   BNE   .jcmp_skip@18
+   BNE   .jcmp_skip@17
    LDA   __local_double_array__6
-   BNE   .jcmp_skip@18
+   BNE   .jcmp_skip@17
    LDA   __local_double_array__7
    BEQ   .if_end@19
-.jcmp_skip@18:
+.jcmp_skip@17:
    LDX   #$00
    LDA   #$08
    RTS
@@ -542,11 +507,11 @@ double_array:
    SBC   __local_double_array__1
    STA   __local_double_array__9
    CMP   #>(@3.arr+16)
-   BNE   .jcmp_skip@19
+   BNE   .jcmp_skip@18
    LDA   __local_double_array__8
    CMP   #<(@3.arr+16)
    BEQ   .if_end@20
-.jcmp_skip@19:
+.jcmp_skip@18:
    LDX   #$00
    LDA   #$09
    RTS
@@ -575,23 +540,23 @@ double_array:
    INY
    LDA   (__local_double_array__8),Y
    CMP   #$40
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@19
    LDA   __local_double_array__1
    CMP   #$08
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@19
    LDA   __local_double_array__2
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@19
    LDA   __local_double_array__3
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@19
    LDA   __local_double_array__4
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@19
    LDA   __local_double_array__5
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@19
    LDA   __local_double_array__6
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@19
    LDA   __local_double_array__7
    BEQ   .if_end@21
-.jcmp_skip@20:
+.jcmp_skip@19:
    LDX   #$00
    LDA   #$0A
    RTS
@@ -605,11 +570,11 @@ double_array:
 .carry_inc@9:
    LDA   __local_double_array__9
    CMP   #>(@3.arr+24)
-   BNE   .jcmp_skip@21
+   BNE   .jcmp_skip@20
    LDA   __local_double_array__8
    CMP   #<(@3.arr+24)
    BEQ   .if_end@22
-.jcmp_skip@21:
+.jcmp_skip@20:
    LDX   #$00
    LDA   #$0B
    RTS
@@ -638,23 +603,23 @@ double_array:
    INY
    LDA   (__local_double_array__8),Y
    CMP   #$40
-   BNE   .jcmp_skip@22
+   BNE   .jcmp_skip@21
    LDA   __local_double_array__1
    CMP   #$10
-   BNE   .jcmp_skip@22
+   BNE   .jcmp_skip@21
    LDA   __local_double_array__2
-   BNE   .jcmp_skip@22
+   BNE   .jcmp_skip@21
    LDA   __local_double_array__3
-   BNE   .jcmp_skip@22
+   BNE   .jcmp_skip@21
    LDA   __local_double_array__4
-   BNE   .jcmp_skip@22
+   BNE   .jcmp_skip@21
    LDA   __local_double_array__5
-   BNE   .jcmp_skip@22
+   BNE   .jcmp_skip@21
    LDA   __local_double_array__6
-   BNE   .jcmp_skip@22
+   BNE   .jcmp_skip@21
    LDA   __local_double_array__7
    BEQ   .if_end@23
-.jcmp_skip@22:
+.jcmp_skip@21:
    LDX   #$00
    LDA   #$0C
    RTS

@@ -273,25 +273,6 @@ f14:
    STX   __zpabi_f7__p9_1
    JSR   f7
 .if_end@2:
-   LDA   gs4+3
-   STA   HARGS
-   LDA   gs4+4
-   STA   HARGS+1
-   LDA   gs4+5
-   STA   HARGS+2
-   LDA   gs4+6
-   STA   HARGS+3
-   LDA   #$00
-   STA   HARGS+4
-   JSR   lsr32
-   LDA   HARGS+5
-   STA   gs4+3
-   LDA   HARGS+6
-   STA   gs4+4
-   LDA   HARGS+7
-   STA   gs4+5
-   LDA   HARGS+8
-   STA   gs4+6
    LDY   #$00
    LDA   (gp5),Y
    STA   __local_f14__2

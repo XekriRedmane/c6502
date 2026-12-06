@@ -290,17 +290,11 @@ test_store:
    LDY   #$00
    STA   (__local_test_store__0),Y
    JSR   test_store@run1
-   LDA   #>__local_test_store__struct_array
-   STA   __local_test_store__2
-   CLC
-   BCC   .carry_inc@1
-   INC   __local_test_store__2
-.carry_inc@1:
    LDA   #$6A
    STA   __zpabi_validate_array__start_0
    LDA   #$06
    JSR   test_copy@run0
-   LDX   __local_test_store__2
+   LDX   #>__local_test_store__struct_array
    LDA   #<__local_test_store__struct_array
    JSR   validate_array
    LDA   #>__local_test_store__struct_array
@@ -309,9 +303,9 @@ test_store:
    CLC
    ADC   #$03
    STA   __local_test_store__0
-   BCC   .carry_inc@2
+   BCC   .carry_inc@1
    INC   __local_test_store__2
-.carry_inc@2:
+.carry_inc@1:
    LDA   #$06
    STA   __zpabi_validate_array__start_0
    LDA   #$07
@@ -325,9 +319,9 @@ test_store:
    CLC
    ADC   #$06
    STA   __local_test_store__0
-   BCC   .carry_inc@3
+   BCC   .carry_inc@2
    INC   __local_test_store__2
-.carry_inc@3:
+.carry_inc@2:
    LDA   #$6D
    STA   __zpabi_validate_array__start_0
    LDA   #$08
@@ -424,9 +418,9 @@ test_copy_to_offset:
    CLC
    ADC   #$01
    STA   __local_test_copy_to_offset__0
-   BCC   .carry_inc@4
+   BCC   .carry_inc@3
    INC   __local_test_copy_to_offset__2
-.carry_inc@4:
+.carry_inc@3:
    LDA   #$0C
    STA   __zpabi_validate_array__start_0
    JSR   test_copy@run0
@@ -439,9 +433,9 @@ test_copy_to_offset:
    CLC
    ADC   #$04
    STA   __local_test_copy_to_offset__0
-   BCC   .carry_inc@5
+   BCC   .carry_inc@4
    INC   __local_test_copy_to_offset__2
-.carry_inc@5:
+.carry_inc@4:
    LDA   #$73
    STA   __zpabi_validate_array__start_0
    LDA   #$0D

@@ -782,9 +782,6 @@ f0:
    INY
    STA   (FP),Y
 
-   LDY   #$16
-   LDA   (FP),Y
-   STA   $81
    LDY   #$0E
    LDA   (FP),Y
    SEC
@@ -810,9 +807,11 @@ f0:
    STA   HARGS+2
    LDA   #$00
    STA   HARGS+3
-   STA   HARGS+1
-   LDA   $81
+   LDY   #$16
+   LDA   (FP),Y
    STA   HARGS
+   LDA   #$00
+   STA   HARGS+1
    JSR   sdivmod16
    LDA   HARGS+6
    STA   $C5

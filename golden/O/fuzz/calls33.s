@@ -30,12 +30,11 @@ __local_f1__1	EQU	$8B
 __local_main__1	EQU	$8B
 __local_f1__2	EQU	$8C
 __local_main__2	EQU	$8C
-__local_f1__3	EQU	$8D
+__local_f1__l0_2	EQU	$8D
 __local_main__3	EQU	$8D
 __local_f1__l0_1	EQU	$8E
 __local_f1__l0_0	EQU	$8F
 __local_f1__l0_3	EQU	$90
-__local_f1__l0_2	EQU	$91
 __local_f2__p0_0	EQU	$94
 __local_f2__p0_1	EQU	$95
 __local_f2__0	EQU	$96
@@ -48,7 +47,7 @@ __local_rec__4	EQU	$9D
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2_0,__zpabi_f0__p2_1,__zpabi_f0__p2_2,__zpabi_f0__p2_3,__zpabi_f0__p3_0,__zpabi_f0__p3_1 locals= indirect=false in_cycle=false param_regs=,,,,,,,,,,A,X
-; def f1 params=__zpabi_f1__ps_0,__zpabi_f1__ps_1 locals=__local_f1__0,__local_f1__q,__local_f1__ps_1,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__l0_1,__local_f1__l0_0,__local_f1__l0_3,__local_f1__l0_2,__local_f1__4,__local_f1__5 indirect=false in_cycle=false param_regs=S,S
+; def f1 params=__zpabi_f1__ps_0,__zpabi_f1__ps_1 locals=__local_f1__0,__local_f1__q,__local_f1__ps_1,__local_f1__1,__local_f1__2,__local_f1__l0_2,__local_f1__l0_1,__local_f1__l0_0,__local_f1__l0_3,__local_f1__3,__local_f1__4,__local_f1__5 indirect=false in_cycle=false param_regs=S,S
 ; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3,__zpabi_f2__p3_0,__zpabi_f2__p3_1,__zpabi_f2__p3_2,__zpabi_f2__p3_3 locals=__local_f2__p0_0,__local_f2__p0_1,__local_f2__0,__local_f2__p1,__local_f2__1 indirect=false in_cycle=false param_regs=A,X,Y,,,,,,,, carry=true
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9 indirect=false in_cycle=false
 ; def rec params= locals=__local_rec__0,__local_rec__1,__local_rec__2,__local_rec__3,__local_rec__4 indirect=false in_cycle=true
@@ -59,6 +58,7 @@ __local_rec__4	EQU	$9D
 ; call rec -> rec saved
 ; item rec section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
+; item f2@run1 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f1@run0 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
@@ -260,12 +260,7 @@ f2:
    STX   __local_f2__p0_1
    STY   __local_f2__p1
    LDA   #$FF
-   CLC
-   SBC   g1
-   LDA   #$00
-   SBC   g1+1
-   LDA   #$00
-   ROL
+   JSR   f2@run1
    STA   __local_f2__0
    SEC
    LDA   SSP
@@ -315,6 +310,17 @@ f2:
    CMP   #$01
    RTS
 
+f2@run1:
+   SUBROUTINE
+
+   CLC
+   SBC   g1
+   LDA   #$00
+   SBC   g1+1
+   LDA   #$00
+   ROL
+   RTS
+
 f1:
    SUBROUTINE
 
@@ -360,14 +366,9 @@ f1:
    LDA   (__local_f1__q),Y
    STA   __local_f1__0
    BNE   .f1@rot@0
-   CLC
    LDA   g0
-   SBC   g1
-   TYA
-   SBC   g1+1
-   TYA
-   ROL
-   STA   __local_f1__2
+   JSR   f2@run1
+   TAY
    LDA   g0
    STA   __local_f1__ps_1
    LDA   g1
@@ -385,8 +386,8 @@ f1:
 .shift_done@7:
    LDA   __local_f1__1
    BMI   .sx_neg@8
-   TYA
-   JMP   .sx_done@9
+   LDA   #$00
+   BEQ   .sx_done@9
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
@@ -405,9 +406,8 @@ f1:
    LDA   #$00
    STA   __zpabi_f2__p3_2
    STA   __zpabi_f2__p3_3
-   TAX
-   LDY   __local_f1__2
    LDA   g0
+   LDX   #$00
    JSR   f2
    LDA   #$00
    ROL
@@ -415,8 +415,6 @@ f1:
    LDA   __local_f1__l0_0
    EOR   __local_f1__0
    STA   __local_f1__l0_0
-   LDA   __local_f1__l0_2
-   STA   __local_f1__3
    LDA   __local_f1__l0_3
    STA   __local_f1__2
    LDA   g0
@@ -460,7 +458,7 @@ f1:
    LDA   __local_f1__l0_1
    ADC   __local_f1__ps_1
    STA   HARGS+1
-   LDA   __local_f1__3
+   LDA   __local_f1__l0_2
    ADC   __local_f1__q
    STA   HARGS+2
    LDA   __local_f1__2

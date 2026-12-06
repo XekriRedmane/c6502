@@ -31,8 +31,6 @@ __local_check__3	EQU	$9A
 __local_check__4	EQU	$9B
 __local_check__5	EQU	$9C
 __local_check__6	EQU	$9D
-__local_check__7	EQU	$9E
-__local_check__8	EQU	$9F
 __local_check__v2	EQU	$A6
 
 ; @zp-link-meta-begin
@@ -49,9 +47,9 @@ check:
 
    STY   __local_check__v2
    LDA   #$00
-   BNE   .lb_skip@1
+   BNE   .lb_skip@0
    JMP   .check@asm_ssa_split@0
-.lb_skip@1:
+.lb_skip@0:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
@@ -183,9 +181,7 @@ check:
    ORA   __zpabi_check__v4_1
    ORA   __zpabi_check__v4_2
    ORA   __zpabi_check__v4_3
-   BNE   .lb_skip@0
-   JMP   .if_end@4
-.lb_skip@0:
+   BEQ   .if_end@4
    LDA   __local_check__v2
    STA   HARGS
    LDA   #$00
@@ -214,52 +210,19 @@ check:
    LDA   __zpabi_check__v0_7
    STA   HARGS+15
    JSR   sdivmod64
-   LDA   HARGS+25
-   STA   __local_check__6
-   LDA   HARGS+26
-   STA   __local_check__5
-   LDA   HARGS+27
-   STA   __local_check__4
-   LDA   HARGS+28
-   STA   __local_check__3
-   LDA   HARGS+29
-   STA   __local_check__2
-   LDA   HARGS+30
-   STA   __local_check__1
    LDA   HARGS+31
-   STA   __local_check__8
-   LDA   HARGS+24
-   CLC
-   BCC   .carry_inc@0
-   INC   __local_check__6
-   BNE   .carry_inc@0
-   INC   __local_check__5
-   BNE   .carry_inc@0
-   INC   __local_check__4
-   BNE   .carry_inc@0
-   INC   __local_check__3
-   BNE   .carry_inc@0
-   INC   __local_check__2
-   BNE   .carry_inc@0
-   INC   __local_check__1
-   BNE   .carry_inc@0
-   INC   __local_check__8
-.carry_inc@0:
-   AND   #$FF
-   STA   __local_check__7
-   LDA   __local_check__8
    AND   #$03
    EOR   #$02
    SEC
    SBC   #$02
    STA   __local_check__0
-   LDA   __local_check__7
-   ORA   __local_check__6
-   ORA   __local_check__5
-   ORA   __local_check__4
-   ORA   __local_check__3
-   ORA   __local_check__2
-   ORA   __local_check__1
+   LDA   HARGS+24
+   ORA   HARGS+25
+   ORA   HARGS+26
+   ORA   HARGS+27
+   ORA   HARGS+28
+   ORA   HARGS+29
+   ORA   HARGS+30
    ORA   __local_check__0
    BEQ   .if_end@4
    LDA   __local_check__fail_0
@@ -407,23 +370,15 @@ check:
    STA   __local_check__0
    LDA   #$00
    CMP   __local_check__0
-   BNE   .cmp_end@26
+   BNE   .if_end@9
    LDA   #$01
    CMP   __local_check__1
-   BNE   .thread@1
+   BNE   .if_end@9
    LDA   #$23
-   BNE   .thread@1
+   BNE   .if_end@9
    LDA   __local_check__6
    CMP   __local_check__2
-   BEQ   .cmp_true@25
-.thread@1:
-   LDA   #$00
-   BEQ   .cmp_end@26
-.cmp_true@25:
-   LDA   #$01
-.cmp_end@26:
-   ORA   #$00
-   BEQ   .if_end@9
+   BNE   .if_end@9
    LDA   __local_check__fail_0
    ORA   #$80
    STA   __local_check__fail_0

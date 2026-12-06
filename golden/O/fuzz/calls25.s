@@ -143,7 +143,7 @@ f5:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   __local_f5__0
+   STA   __local_f5__1
    LDY   #$0A
    LDA   (FP),Y
    STA   DPTR
@@ -152,18 +152,14 @@ f5:
    STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
-   STA   __local_f5__1
-   CLC
-   BCC   .carry_inc@1
-   INC   __local_f5__1
-.carry_inc@1:
+   STA   __local_f5__0
    LDY   #$0A
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f5__0
+   LDA   __local_f5__1
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$0A
@@ -172,7 +168,7 @@ f5:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f5__1
+   LDA   __local_f5__0
    LDY   #$01
    STA   (DPTR),Y
    LDX   #$00
@@ -1147,15 +1143,15 @@ main:
    CLC
    ADC   $C3
    STA   $8C
-   BCC   .carry_inc@2
+   BCC   .carry_inc@1
    INC   $C4
    CLC
-.carry_inc@2:
+.carry_inc@1:
    ADC   #$E9
    STA   $C2
-   BCC   .carry_inc@3
+   BCC   .carry_inc@2
    INC   $C4
-.carry_inc@3:
+.carry_inc@2:
    LDA   #$03
    JSR   ssum
    DC.B  $48, $45, $4C, $4C, $4F, $00

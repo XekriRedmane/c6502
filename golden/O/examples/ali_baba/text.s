@@ -17,6 +17,7 @@ MONITOR_GBAS	EQU	$26
 BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
+__local_display_message__0	EQU	$80
 __local_text_renderer__stream_1	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
@@ -36,6 +37,7 @@ __local_display_message_loop__msg_1	EQU	$86
 __local_num_to_decimal__out	EQU	$86
 __local_num_to_decimal__0	EQU	$87
 __local_num_to_decimal__packed	EQU	$88
+__local_print_centered_plus_col__0	EQU	$88
 __local_print_centered_plus_col__s	EQU	$8A
 __local_print_centered_plus_col__2	EQU	$8B
 __local_print_string__i	EQU	$8D
@@ -641,16 +643,16 @@ display_message:
    STA   MSG_LINE_COUNT
    JMP   .loop@3_start
 .display_message@rot@2:
-   LDY   #$00
    LDA   __local_display_message__msg_0
    SEC
-   ADC   (__local_display_message__msg_0),Y
+   ADC   __local_display_message__0
    STA   __local_display_message__msg_0
    BCC   .loop@4_continue
    INC   __local_display_message__msg_1
 .loop@4_continue:
    LDY   #$00
    LDA   (__local_display_message__msg_0),Y
+   STA   __local_display_message__0
    BNE   .display_message@rot@2
    INC   __local_display_message__msg_0
    BNE   .inc_done@1
@@ -692,9 +694,9 @@ display_message_loop:
 .if_end@19:
    INC   MSG_LINE_COUNT
    LDY   #$00
-   LDA   __local_display_message_loop__msg_0
+   LDA   (__local_display_message_loop__msg_0),Y
    SEC
-   ADC   (__local_display_message_loop__msg_0),Y
+   ADC   __local_display_message_loop__msg_0
    STA   __local_display_message_loop__msg_0
    BCC   .carry_inc@1
    INC   __local_display_message_loop__msg_1
@@ -782,9 +784,11 @@ print_centered_plus_col:
    STA   __local_print_centered_plus_col__s
    STX   __local_print_centered_plus_col__2
    LDY   #$00
+   LDA   (__local_print_centered_plus_col__s),Y
+   STA   __local_print_centered_plus_col__0
    LDA   #$28
    SEC
-   SBC   (__local_print_centered_plus_col__s),Y
+   SBC   __local_print_centered_plus_col__0
    CLC
    ADC   #$01
    ROR

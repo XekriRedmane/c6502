@@ -77,7 +77,7 @@ f3:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   __local_f3__0
+   STA   __local_f3__1
    LDY   #$03
    LDA   (FP),Y
    STA   DPTR
@@ -86,18 +86,14 @@ f3:
    STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
-   STA   __local_f3__1
-   CLC
-   BCC   .carry_inc@0
-   INC   __local_f3__1
-.carry_inc@0:
+   STA   __local_f3__0
    LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f3__0
+   LDA   __local_f3__1
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$03
@@ -106,7 +102,7 @@ f3:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f3__1
+   LDA   __local_f3__0
    LDY   #$01
    STA   (DPTR),Y
    LDA   g0

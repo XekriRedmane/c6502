@@ -414,7 +414,6 @@ f1:
    ROL
    STA   $C2
    LDA   #$00
-   STA   $80
    BPL   .sx_done@4
    LDA   #$FF
 .sx_done@4:
@@ -444,8 +443,8 @@ f1:
    STA   HARGS+1
    LDY   #$FF
    STY   HARGS+4
-   STA   HARGS+5
    INY
+   STY   HARGS+5
    STY   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
@@ -586,10 +585,13 @@ f1:
    BEQ   .i0_and_false@5
    LDA   #$01
    STA   $83
+   LDA   #$00
+   STA   $82
    JMP   .i0_and_end@6
 .i0_and_false@5:
    LDA   #$00
    STA   $83
+   STA   $82
 .i0_and_end@6:
    LDA   $86
    ORA   $81
@@ -618,20 +620,16 @@ f1:
    STA   DPTR+1
    LDY   #$00
    LDA   ($84),Y
-   STA   $83
+   STA   $81
    INY
    LDA   ($84),Y
-   STA   $82
-   LDA   $C7
-   STA   $81
-   LDA   $C6
    STA   $80
-   LDA   $83
+   LDA   $81
    CLC
-   ADC   $81
+   ADC   $C7
    STA   $81
-   LDA   $82
-   ADC   $80
+   LDA   $80
+   ADC   $C6
    STA   $80
    STA   ($84),Y
    LDA   $81

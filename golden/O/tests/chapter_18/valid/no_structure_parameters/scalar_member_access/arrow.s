@@ -66,26 +66,26 @@ __local_test_exp_result_member__7	EQU	$A5
 __local_test_static__7	EQU	$A5
 __local_test_auto__autom_10	EQU	$A6
 __local_test_exp_result_member__s1	EQU	$A6
-__local_test_static__d_ptr	EQU	$A6
+__local_test_static__8	EQU	$A6
 __local_test_auto__autom_9	EQU	$A7
-__local_test_static__8	EQU	$A7
+__local_test_static__9	EQU	$A7
 __local_test_auto__4	EQU	$A8
-__local_test_static__9	EQU	$A8
+__local_test_static__10	EQU	$A8
 __local_test_auto__5	EQU	$A9
-__local_test_static__10	EQU	$A9
+__local_test_static__11	EQU	$A9
 __local_test_auto__autom_8	EQU	$AA
 __local_test_auto__autom_7	EQU	$AB
-__local_test_static__12	EQU	$AB
+__local_test_static__13	EQU	$AB
 __local_test_auto__autom_6	EQU	$AC
-__local_test_static__13	EQU	$AC
+__local_test_static__14	EQU	$AC
 __local_test_auto__autom_5	EQU	$AD
-__local_test_static__14	EQU	$AD
+__local_test_static__15	EQU	$AD
 __local_test_auto__autom_4	EQU	$AE
-__local_test_static__15	EQU	$AE
+__local_test_static__16	EQU	$AE
 __local_test_auto__autom_3	EQU	$AF
-__local_test_static__16	EQU	$AF
+__local_test_static__17	EQU	$AF
 __local_test_auto__autom_2	EQU	$B0
-__local_test_static__17	EQU	$B0
+__local_test_static__18	EQU	$B0
 __local_test_auto__autom_1	EQU	$B1
 __local_test_auto__autom_0	EQU	$B2
 __local_test_auto__chr	EQU	$B3
@@ -97,7 +97,7 @@ __local_test_exp_result_member__s2	EQU	$B5
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def test_auto params= locals=__local_test_auto__0,__local_test_auto__1,__local_test_auto__2,__local_test_auto__3,__local_test_auto__autom_13,__local_test_auto__autom_14,__local_test_auto__autom_12,__local_test_auto__autom_11,__local_test_auto__autom_10,__local_test_auto__autom_9,__local_test_auto__4,__local_test_auto__5,__local_test_auto__autom_8,__local_test_auto__autom_7,__local_test_auto__autom_6,__local_test_auto__autom_5,__local_test_auto__autom_4,__local_test_auto__autom_3,__local_test_auto__autom_2,__local_test_auto__autom_1,__local_test_auto__autom_0,__local_test_auto__chr,__local_test_auto__7,__local_test_auto__8 indirect=false in_cycle=false
 ; def test_exp_result_member params= locals=__local_test_exp_result_member__0,__local_test_exp_result_member__1,__local_test_exp_result_member__2,__local_test_exp_result_member__3,__local_test_exp_result_member__4,__local_test_exp_result_member__5,__local_test_exp_result_member__6,__local_test_exp_result_member__7,__local_test_exp_result_member__s1,__local_test_exp_result_member__9,__local_test_exp_result_member__10,__local_test_exp_result_member__11,__local_test_exp_result_member__12,__local_test_exp_result_member__13,__local_test_exp_result_member__14,__local_test_exp_result_member__15,__local_test_exp_result_member__16,__local_test_exp_result_member__17,__local_test_exp_result_member__18,__local_test_exp_result_member__19,__local_test_exp_result_member__20,__local_test_exp_result_member__21,__local_test_exp_result_member__22,__local_test_exp_result_member__s2,__local_test_exp_result_member__24,__local_test_exp_result_member__25,__local_test_exp_result_member__26,__local_test_exp_result_member__27,__local_test_exp_result_member__28,__local_test_exp_result_member__29,__local_test_exp_result_member__30,__local_test_exp_result_member__31,__local_test_exp_result_member__32,__local_test_exp_result_member__33,__local_test_exp_result_member__34,__local_test_exp_result_member__35,__local_test_exp_result_member__36,__local_test_exp_result_member__37 indirect=false in_cycle=false
-; def test_static params= locals=__local_test_static__0,__local_test_static__1,__local_test_static__2,__local_test_static__3,__local_test_static__4,__local_test_static__5,__local_test_static__6,__local_test_static__7,__local_test_static__d_ptr,__local_test_static__8,__local_test_static__9,__local_test_static__10,__local_test_static__11,__local_test_static__12,__local_test_static__13,__local_test_static__14,__local_test_static__15,__local_test_static__16,__local_test_static__17,__local_test_static__18,__local_test_static__19,__local_test_static__20,__local_test_static__21 indirect=false in_cycle=false
+; def test_static params= locals=__local_test_static__0,__local_test_static__1,__local_test_static__2,__local_test_static__3,__local_test_static__4,__local_test_static__5,__local_test_static__6,__local_test_static__7,__local_test_static__8,__local_test_static__9,__local_test_static__10,__local_test_static__11,__local_test_static__12,__local_test_static__13,__local_test_static__14,__local_test_static__15,__local_test_static__16,__local_test_static__17,__local_test_static__18,__local_test_static__19,__local_test_static__20,__local_test_static__21,__local_test_static__22 indirect=false in_cycle=false
 ; ext calloc params=__zpabi_calloc__nmemb_0,__zpabi_calloc__nmemb_1,__zpabi_calloc__nmemb_2,__zpabi_calloc__nmemb_3,__zpabi_calloc__size_0,__zpabi_calloc__size_1,__zpabi_calloc__size_2,__zpabi_calloc__size_3
 ; call main -> test_auto
 ; call main -> test_exp_result_member
@@ -766,13 +766,13 @@ test_static:
    STA   (@16.stat_ptr),Y
    JSR   get_double
    LDA   HARGS+16
-   STA   __local_test_static__10
+   STA   __local_test_static__11
    LDA   HARGS+17
-   STA   __local_test_static__9
+   STA   __local_test_static__10
    LDA   HARGS+18
-   STA   __local_test_static__8
+   STA   __local_test_static__9
    LDA   HARGS+19
-   STA   __local_test_static__d_ptr
+   STA   __local_test_static__8
    LDA   HARGS+20
    STA   __local_test_static__7
    LDA   HARGS+21
@@ -790,13 +790,13 @@ test_static:
    LDX   HARGS+7
    STX   __local_test_static__0
    JSR   test_auto@run7
-   LDX   __local_test_static__10
+   LDX   __local_test_static__11
    STX   HARGS
-   LDX   __local_test_static__9
+   LDX   __local_test_static__10
    STX   HARGS+1
-   LDX   __local_test_static__8
+   LDX   __local_test_static__9
    STX   HARGS+2
-   LDX   __local_test_static__d_ptr
+   LDX   __local_test_static__8
    STX   HARGS+3
    LDX   __local_test_static__7
    STX   HARGS+4
@@ -1002,15 +1002,15 @@ test_static:
    STA   HARGS+6
    LDA   @15.stat+7
    JSR   test_auto@run5
-   STA   __local_test_static__17
+   STA   __local_test_static__18
    LDA   HARGS+9
-   STA   __local_test_static__16
+   STA   __local_test_static__17
    LDA   @15.stat+8
    ASL
-   STA   __local_test_static__15
+   STA   __local_test_static__16
    LDA   #$00
    ROL
-   STA   __local_test_static__14
+   STA   __local_test_static__15
    LDA   @15.stat+9
    STA   HARGS
    LDA   @15.stat+10
@@ -1020,15 +1020,15 @@ test_static:
    LDA   @15.stat+12
    JSR   test_auto@run4
    LDA   @15.stat+13
-   STA   __local_test_static__12
-   LDA   @15.stat+14
    STA   __local_test_static__13
+   LDA   @15.stat+14
+   STA   __local_test_static__14
    LDY   #$00
-   LDA   (__local_test_static__12),Y
+   LDA   (__local_test_static__13),Y
    STA   __zpabi_accept_params__dereferenced_ptr_0
-   LDA   __local_test_static__15
+   LDA   __local_test_static__16
    STA   __zpabi_accept_params__c_doubled_0
-   LDA   __local_test_static__14
+   LDA   __local_test_static__15
    STA   __zpabi_accept_params__c_doubled_1
    LDA   #$00
    STA   __zpabi_accept_params__dereferenced_ptr_1
@@ -1063,8 +1063,8 @@ test_static:
    STA   __zpabi_accept_params__ptr_0
    LDA   @15.stat+14
    STA   __zpabi_accept_params__ptr_1
-   LDX   __local_test_static__16
-   LDA   __local_test_static__17
+   LDX   __local_test_static__17
+   LDA   __local_test_static__18
    JSR   accept_params
    STX   __local_test_static__0
    ORA   __local_test_static__0

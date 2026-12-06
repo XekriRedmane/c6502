@@ -396,7 +396,7 @@ main:
    LDA   __local_main__w23
    EOR   g3+1
    STA   __zpabi_mix__v_1
-   TYA
+   LDA   #$00
    EOR   g3+2
    JSR   fin0@run3
 .if_end@5:

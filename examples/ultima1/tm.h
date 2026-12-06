@@ -44,13 +44,11 @@
 
 /* ---- The grid ------------------------------------------------------------ */
 
-/* TODO: compiler bug. c6502 rejects a constant of an enum with a fixed
- * underlying type as an array's size ("array size must be an integer
- * constant"), so the sizes of arrays here and in tm_render.c are
- * constexpr objects (reproducer C:/w/tm/enumsize2.c). */
-constexpr uint8_t GRID_COLS = 21;
-constexpr uint8_t GRID_ROWS = 11;
-constexpr uint8_t ACTOR_COUNT = 10;
+/* The grid's size, in cells. */
+enum : uint8_t {
+    GRID_COLS = 21,
+    GRID_ROWS = 11,
+};
 
 /* What a cell holds. Walking into anything but an empty cell or the
  * time machine burns the player. */
@@ -87,6 +85,7 @@ enum : uint8_t {
     ACTOR_MONDAIN_HURT = 7,   /* Mondain once the gem has fallen below 500 */
     ACTOR_MONDAIN_DOWN = 8,   /* Mondain struck down */
     ACTOR_SPARK = 9,          /* the flash that SCENE_REDRAW shows at random */
+    ACTOR_COUNT = 10,
     ALL_ACTORS = 0xFF,        /* place_shape()'s actor for every actor */
 };
 
@@ -113,11 +112,11 @@ extern bool gem_gone;
 extern uint8_t HGR1 [[c6502::address(0x2000)]][0x2000];
 extern uint8_t HGR2 [[c6502::address(0x4000)]][0x2000];
 
-/* Returns the address of scanline s on page 1.
- * TODO: compiler bug. c6502 rejects `static inline` with a syntax
- * error (reproducer C:/w/tm/inline.c), so this is an ordinary
- * function of tm_render.c. */
-uint8_t *hgr1_row(uint8_t s);
+/* Returns the address of scanline s on page 1. */
+static inline uint8_t *hgr1_row(uint8_t s)
+{
+    return (uint8_t *)(HGR_ROW_LO[s] | HGR_ROW_HI[s] << 8);
+}
 
 /* ---- The arithmetic (tm_math.c) ------------------------------------------ */
 

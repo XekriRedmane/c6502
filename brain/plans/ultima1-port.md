@@ -79,6 +79,55 @@ cse-element-addresses (dirty), licm (dirty), hargs (dirty),
 enum/struct-copy/inline and struct-return (nothing). Each is resumed
 with t3_thread_send to its child thread, a few at a time.
 
+### All twelve programs merged (5 Dec 2026, evening)
+
+The seven overlays merged after their comment reviews (main 9203f9df),
+and the README with the first full table went in as 71b73963. Total:
+original code 38,733 and data 47,297, C code 56,975 and data 46,303,
++20.0% (code +47.1%). Every program overflows into `over`. Running:
+the enum/struct-copy/inline fixes, the HARGS fix, P1 split tables, and
+the round-2 analysis of the overlays (C:/w/u1loop/analysis2/round2.md).
+Waiting to resume: P2+P4 (worktree t3/cse-element-addresses-2d-indexing),
+P3 (t3/licm-address-strength-reduction), struct returns (t3/8722e1a8),
+and the BCD rewrite of engine_text.c.
+
+### After round 1's merges (6 Dec 2026)
+
+Merged: HARGS sizing (307c6578), split tables (8aabbf9c), CSE of
+element addresses and 2-D byte-sum indexing (49a9ac25), enum sizes,
+struct copies as loops, inline (47d4f1a5). C code 56,975 -> 53,136,
+total +20.0% -> +15.6%. Programs: u1system +0.4, u1intro +31.9,
+makeindata +2.3, stuph +12.1, miu1 +12.1, out +40.3, twn +11.7, cas
++75.3, dng +9.9, spa +13.5, gen +7.5, tm +7.5. Running: struct
+returns, the YARPGen miscompiles (seeds 70038 and 5193), LICM, and
+the C-side fixes (struct assignment for map copies, workaround
+removal, BCD builtins in engine_text.c).
+
+### Round 2 analysis (5 Dec 2026, night)
+
+C:/w/u1loop/analysis2/round2.md. Struct returns cost ~4,200 bytes in
+the overlays (soft-stack frames up the call graph; 14 functions in
+CAS), the GEN struct copy 2,733, P2-P4 ~800. New patterns, ranked:
+(1) a signed byte tested ==0 or against a negative constant widened to
+16 bits, ~235, cmp_zero_jump_fold should follow SignExtend; (2) the
+first leftover one-byte parameter in Y, ~200, default_param_registers;
+(3) ORA #$00 after a call, ~190; (4) jump-table cases that only call a
+function, 6-byte JSR/JMP stubs, 162, jump_table; (5) a 16-bit static's
+high byte through X into a temporary, ~115, asm_remat; (6) a local
+maybe read uninitialized forces a soft-stack frame, 62 (tm idle_poll);
+(7) a wide shift masked to a byte calls lsr32, ~60,
+narrow_widened_arith; (8) a 16-bit switch with byte cases tests the
+high byte per case, ~60; (9) ranges from dominating branches unused,
+~60, value_range; (10) a value tested by a branch recomputed, ~30;
+(11) shared tails and long branches, 30-130.
+
+Runtime risk: no Ultima I program sets SSP at its entry, so any
+soft-stack function writes to an unknown address. The struct-return
+agent lists the soft-stack functions left after its change.
+C side: once register struct returns land, twn's npc_at, cell_probe,
+and rand_adj go back to returning structs; once struct copies are
+loops, cas_main and twn_main go back to struct assignment.
+
 ### Round 1 (5 Dec 2026)
 
 Wave 1 merged (946a6d88, 2e25c2d8, 62f24758), with static_assert and

@@ -80,4 +80,22 @@ void more(long *r) {
   }
 }
 
+TEST_CASE("bitint sim: a bit-precise constant cast to a narrower type keeps only the target's bits") {
+  // The fold kept the source's value in the narrower constant, so a
+  // condition read 256 as true under -O, and the unoptimized build
+  // stopped on the immediate 256 (stmts seed 50287).
+  CHECK(both_paths(R"c(
+int g;
+int main(void) {
+    int r = 0;
+    if (g || (unsigned char)((unsigned _BitInt(16))256)) r += 1;
+    if (g || (unsigned char)((unsigned _BitInt(62))2147483648ULL)) r += 2;
+    if (g || (signed char)((_BitInt(33))0x100)) r += 4;
+    if ((unsigned _BitInt(4))((unsigned _BitInt(40))0x123)) r += 8;
+    if ((unsigned _BitInt(4))((unsigned _BitInt(40))0x120)) r += 16;
+    return r;
+}
+)c") == PipelineReturns{8, 8});
+}
+
 }  // namespace c6502::suite

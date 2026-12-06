@@ -447,7 +447,16 @@ Val Translator::emit_bit_precise_cast(const Val& inner_val, const Type& source, 
     if (src_fp || tgt_fp) {
       return tac::Constant{.const_ = fold_fp_cast_constant(target, c->const_)};
     }
-    return tac_const_val(target, bit_precise::const_value(c->const_));
+    // An integer value is reduced to the target's bits here, since a
+    // narrower constant class holds whatever value it is given, and a
+    // condition or the asm reads that value whole.
+    asdl::Int value = bit_precise::const_value(c->const_);
+    if (is_integer_type(target)) {
+      const auto* b = std::get_if<c99::BitInt>(&target);
+      const int bits = b != nullptr ? static_cast<int>(b->width) : 8 * byte_width_of(target);
+      value = bit_precise::wrap(value, bits, !is_unsigned_integer(target));
+    }
+    return tac_const_val(target, value);
   }
   if (tgt_fp) {
     const Type wide_t = helper_type(source);

@@ -66,6 +66,22 @@ program out 0x8956
 program twn 0x8956
 
 program cas 0x8956
+cas_main.c    cas  OVERLAY_ENTRY   CMD_PASS
+cas_combat.c  cas  CMD_ATTACK      AWARD_EXP
+cas_items.c   cas  CMD_CAST        STOREROOM_FIND
+cas_king.c    cas  CMD_TRANSACT    CMD_ZTATS
+cas_combat.c  cas  CASTLE_TICK     WANDER_DRIFT
+cas_main.c    cas  CMD_INFORM      CELL_AT
+cas_combat.c  cas  RAND_STEP       RAND_ADJ
+cas_items.c   cas  NUM_INPUT       MUL8
+cas_king.c    cas  CLEAR_MSGS
+cas_combat.c  cas  NPC_DIST
+cas_main.c    cas  ADD_CAP                         # and the zeroed state after it, which every unit shares
+cas_combat.c  cas  STR_NPCS
+cas_main.c    cas  STR_PRINCESS    MAP_ROW_HI
+cas_combat.c  cas  WEAPON_HITKIND
+cas_main.c    cas  NPC_GLYPH
+cas_king.c    cas  CASTLE_COL
 
 program dng 0x8956
 

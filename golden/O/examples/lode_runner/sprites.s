@@ -375,8 +375,8 @@ compute_shifted_sprite:
    CLC
    TAX
    LDY   #$00
-   LDA   (shifted_pixels@ret),Y
-   ORA   BLOCK_DATA,X
+   LDA   BLOCK_DATA,X
+   ORA   (shifted_pixels@ret),Y
    STA   BLOCK_DATA,X
    INY
    LDA   (shifted_pixels@ret),Y
@@ -628,9 +628,9 @@ screen_row_for:
    TXA
    TAY
    LDX   __local_screen_row_for__row
-   LDA   ROW_OFFSET_TABLE,Y
+   LDA   SCREEN_ROW_TABLE,X
    CLC
-   ADC   SCREEN_ROW_TABLE,X
+   ADC   ROW_OFFSET_TABLE,Y
    RTS
 
 half_screen_col_for:
@@ -640,9 +640,9 @@ half_screen_col_for:
    TXA
    TAY
    LDX   __local_half_screen_col_for__col
-   LDA   COL_OFFSET_TABLE,Y
+   LDA   HALF_SCREEN_COL_TABLE,X
    CLC
-   ADC   HALF_SCREEN_COL_TABLE,X
+   ADC   COL_OFFSET_TABLE,Y
    RTS
 
 PIXEL_MASK0:

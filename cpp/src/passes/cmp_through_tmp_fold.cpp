@@ -35,12 +35,24 @@ bool src_eligible(const ir::Type_operand& src) {
              ir::IndirectY, ir::IndirectZpY, ir::IndirectZp>(src);
 }
 
-bool other_alias_safe(const ir::Type_operand& other, const ir::Type_operand& tmp) {
+// Returns whether `other` can be loaded before `src` is read, in place
+// of after `tmp` is written. An element of a named table indexed by a
+// register stays inside the table in a valid program, so it can't be
+// a differently named `tmp`. It can't be indexed by a Y that loading
+// `src` through a pointer sets.
+bool other_alias_safe(const ir::Type_operand& other, const ir::Type_operand& tmp,
+                      const ir::Type_operand& src) {
   if (isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(other)) {
     return true;
   }
   if (isa<ir::Data, ir::ZP>(other)) {
     return !operands_equal(other, tmp);
+  }
+  if (const auto* element = as<ir::IndexedData>(other)) {
+    const auto* staged = as<ir::Data>(tmp);
+    return !element->name.empty() && staged != nullptr && staged->name != element->name &&
+           !(isa<ir::Y>(element->index) &&
+             isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY>(src));
   }
   return false;
 }
@@ -180,7 +192,7 @@ bool matches_pattern(const ir::Type_instruction& a, const ir::Type_instruction& 
   if (!isa<ir::Compare>(d) && !alu_src_eligible(src)) {
     return false;
   }
-  return other_alias_safe(other, sta->dst);
+  return other_alias_safe(other, sta->dst, src);
 }
 
 std::set<std::string> own_private_slots(const ir::Function& fn) {

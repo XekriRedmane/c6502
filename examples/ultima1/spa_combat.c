@@ -1,7 +1,7 @@
 /*
-    spa_combat.c -- SPA's front-view commands: firing and the kill
-    count, the hyperjump, leaving the front view, and Ztats. Also the
-    viewport wipe and the enemy's turn.
+    spa_combat.c -- SPA's front-view commands (firing and the kill
+    count, the hyperjump, leaving the front view, and Ztats), the
+    viewport wipe, and the enemy's turn.
 
     Translates from SPA: CMD_FIRE, EXPLODE, RETICLE_RESET,
     RETICLE_STROKE, DRAW_CROSSHAIR, MSG_NOFUEL, BEEP_BAD, CMD_HYPER,
@@ -12,8 +12,9 @@
     The enemy is drawn in the front view at (ai_ret_x, ai_ret_y),
     larger as ai_aggro grows, and it moves away from the reticle each
     frame. A shot hits when the reticle is inside the enemy's shape.
-    Each kill takes an enemy out of the sector and counts toward Space
-    Ace, the rank the castle's princess asks for.
+    Each kill takes an enemy out of the sector and counts in
+    player.vessels, which CAS checks for the 20 kills of a Space Ace
+    before the rescued princess tells of the time machine.
 
     Departures from the original:
 
@@ -26,8 +27,8 @@
       loop. Here cmd_view() returns true, and front_view() returns.
     - ENEMY_AI adds the carry that RND leaves to the enemy's new
       column and row. In C, rnd() returns no carry, so none is added.
-      The carry is a pseudo-random bit of RND's state, so the enemy's
-      new place stays as random as it was.
+      The carry is the one out of RND's last addition, so leaving it
+      out moves the enemy's new place by a pixel at most.
     - CMD_HYPER copies 43 bytes of each star array to page 2 and back,
       one more than each holds. The 43rd of STAR_X is STAR_Y's first,
       and the 43rd of STAR_Y is the first byte of CELL_DECODE, each

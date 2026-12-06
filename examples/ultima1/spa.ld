@@ -15,7 +15,7 @@
     helpers, __zp_init, and __spill follow SPA's own sections in the
     region.
 
-    over holds 1,743 bytes of SPA, after the sections of STUPH and the
+    over holds 1,823 bytes of SPA, after the sections of STUPH and the
     engine that resident.ld puts there. They're spa_flight.o's code,
     because without it the region is 1,575 bytes too small for SPA.
 */

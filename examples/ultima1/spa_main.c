@@ -16,10 +16,10 @@
     main loop waits a moment for a key, runs the command it names, and
     then moves the craft by its velocity, unless the command went
     straight back to the top of the loop. Most handlers end by jumping
-    to the physics step, the turns to its second half, and a few to the
-    loop itself. Here each handler returns the step it goes on to
-    (enum spa_step), and spa_entry() runs the steps from a switch on
-    that state.
+    to the physics step, the turns to the part of it after the check
+    for a docked craft, and a few to the loop itself. Here each handler
+    returns the step it goes on to (enum spa_step), and spa_entry()
+    runs the steps from a switch on that state.
 
     Departures from the original:
 
@@ -41,8 +41,9 @@
       here. SHIP_X and SHIP_Y hold the craft's new position for a
       moment of the physics step, and they're locals of
       physics_move().
-    - The original clears the grid with a loop that indexes it from
-      BSS_TOP, the byte before it.
+    - The original clears the grid's 242 bytes with one loop that
+      indexes them from BSS_TOP, the byte before the grid. Here the
+      two arrays are cleared by row and column.
 */
 #include "spa.h"
 
@@ -253,9 +254,10 @@ static void stow_ship(void)
     choose_ship();
 }
 
-/* Docks at the base: stops the craft and redraws it without its flame.
- * A player who can pay the 500p fee and wears a space suit (armour 4
- * or 5) changes craft, and one with no suit dies when the doors open. */
+/* Docks at the base, which stops the craft and redraws it without its
+ * flame. A player who can pay the 500p fee and wears a space suit
+ * (armour 4 or 5) changes craft, and one with no suit dies when the
+ * doors open. */
 static void dock(void)
 {
     msg_print("Docked! Welcome to Base!");
@@ -330,7 +332,7 @@ static enum spa_step physics(void)
     return physics_move();
 }
 
-/* Answers a command that does nothing in space. */
+/* Marks a command that does nothing in space with query_mark()'s '?'. */
 static enum spa_step cmd_huh(void)
 {
     query_mark();
@@ -389,12 +391,13 @@ static enum spa_step spa_loop(void)
 }
 
 /*
-    Lifts off: seeds SPA's random numbers from the saved space position,
+    Lifts off. Seeds SPA's random numbers from the saved space position,
     counts down from 10 (a key cuts the count short), draws the stats
-    panel with its Shld and Fuel labels, scatters the stars, fills the
-    sector grid at random, with three enemies in sector (3, 3) and the
-    base in the starting sector (5, 5), places the actors, and runs the
-    main loop.
+    panel with its Shld and Fuel labels, scatters the stars, and fills
+    the sector grid at random. Sector (3, 3) gets three enemies, and
+    the starting sector (5, 5) gets a sun, a planet, the base, and a
+    berthed phantom and star cruiser. Then places the actors and runs
+    the main loop.
 */
 [[noreturn, c6502::section(".entry")]] void spa_entry(void)
 {

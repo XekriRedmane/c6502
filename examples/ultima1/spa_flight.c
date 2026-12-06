@@ -35,7 +35,7 @@
       speed the front view opened at, is speed_at_view.
     - DRAW_MODE is the blitter's mode, set by each of its callers just
       before the call, and here it's blit_shape_at()'s parameter.
-      SPEED_SUB is the high byte of DIV16's divisor, which nothing
+    - SPEED_SUB is the high byte of DIV16's divisor, which nothing
       writes, so cmd_view() divides by speed alone.
     - STAR_IDX, SFX_SAVE, SCAN_TIMEOUT, SCAN_GLYPH, SCAN_COL, and
       SCAN_ROW are locals.
@@ -273,9 +273,9 @@ struct pixel_jitter {
     uint8_t carry;
 };
 
-/* Returns a random offset from SPA's generator: an even number 0-254
- * when the generator's byte is even, and otherwise -33 to 31, with a
- * carry of 1 when that's not negative. */
+/* Returns a random offset from SPA's generator. The offset is the
+ * generator's byte when that byte is even, with a carry of 0, and
+ * otherwise -33 to 31, with a carry of 1 when it's not negative. */
 static struct pixel_jitter rng_step_pix(void)
 {
     uint8_t r = rng_step();
@@ -311,11 +311,12 @@ static uint8_t idle_poll(void)
 /*
     A star moves away from the reticle by an eighth of its distance
     across and a sixteenth of its distance down, plus a pixel. A star
-    that would leave the viewport is put back at random near the
-    reticle, with a click of the speaker. The stars are blue, and each
-    one's last place is erased at every speed but 1, so that the stars
-    leave trails at the height of a jump. The speaker clicks once per star at speeds of 3
-    and more. When the fuel runs out, the reticle is centered.
+    that would leave the viewport is put back at a random offset from
+    the reticle (rng_step_pix()), with a click of the speaker. The
+    stars are blue. Each star's last place is erased unless speed is 1,
+    so that the stars leave trails at the height of a jump. While speed
+    is 3 or more, the speaker clicks after each star but star 0. When
+    the fuel runs out, the reticle is centered.
 */
 void starfield_pan(void)
 {

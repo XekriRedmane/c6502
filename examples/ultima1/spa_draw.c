@@ -54,10 +54,11 @@ const uint8_t CRAFT_TYPE[3] = { 0x0C, 0x14, 0x1C };
     A shape is SHAPE_DX rows of SHAPE_WID screen bytes, SHAPE_HGT bytes
     in all, of which a byte's bits 0-6 are its seven pixels, left to
     right. The bit 7 of a shape's first copy picks the colors and is
-    clear in the shifted copies. The six bytes after each of the
-    enemy's shapes 0-8, times its size, are the six shifted copies,
-    which the blitter makes itself and never reads. BSS_TOP, the last
-    byte of the file, is the last byte of shape 35.
+    clear in the shifted copies. Each of the enemy's shapes 0-8 is
+    followed by six times its SHAPE_HGT bytes, which hold its six
+    shifted copies. The blitter makes those copies itself in SHAPE_BUF
+    and never reads these bytes. BSS_TOP, the last byte of the file,
+    is the last byte of shape 35.
 */
 const uint8_t SHAPE_XOFF[36] = {
     0x00, 0x01, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x0B, 0x0B, 0x0B,
@@ -483,12 +484,13 @@ static void shape_preshift(uint8_t width, uint8_t rows)
 }
 
 /*
-    Draws the shape with its center at (x, y), moved left and up by
-    SHAPE_XOFF and SHAPE_YOFF. Rows from 128 down are off the viewport
-    and aren't drawn, and neither are columns that plot() skips. While
-    draw_flag is negative, the drawing starts at the vertical blank,
-    and a shape that ends above row 125 waits a little more, so that
-    the beam is past it.
+    Draws the shape with its top left corner at x - SHAPE_XOFF and
+    y - SHAPE_YOFF, so that it's centered on (x, y). Rows 128-255,
+    which include rows above the top that wrapped around, are off the
+    viewport and aren't drawn, and neither are columns that plot()
+    skips. While draw_flag is negative, the drawing starts at the
+    vertical blank, and a shape that ends above row 125 waits a little
+    more, so that the beam is past it.
 */
 uint8_t blit_shape_at(uint8_t shape, uint8_t x, uint8_t y, uint8_t mode)
 {

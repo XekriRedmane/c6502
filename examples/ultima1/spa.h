@@ -2,7 +2,7 @@
     spa.h -- what the units of SPA, the space overlay, share.
 
     SPA is loaded at $8956 when the player lifts off in a space craft.
-    It flies the craft through an 8 x 8 grid of sectors, each a screen
+    It flies the craft through a 7 x 7 grid of sectors, each a screen
     of the nav view holding a sun, planets, a base, berthed craft, and
     enemies, which the front view shows as targets to shoot. The units
     are spa_main.c (the entry, the main loop, moving and docking),
@@ -19,7 +19,7 @@
     edges. The front view is the view ahead of the craft, a starfield
     streaming out of the reticle with the enemy drawn as a target. An
     actor is one of the ten things the nav view tracks, in the slots
-    below. A sector is a cell of the 8 x 8 grid, columns and rows 2-8
+    below. A sector is a cell of the 7 x 7 grid, columns and rows 2-8
     of ENEMY_GRID_LO and ENEMY_GRID_HI, and the craft is in the sector
     at column ZP_PLR_X and row ZP_PLR_Y (stuph.h), which SPA uses for
     that in place of a map position.
@@ -99,16 +99,17 @@ enum spa_step : uint8_t {
 
 /* The actor slots. Slot 0 is the sun, 1-3 the planets, 4 the base, 5-8
  * the berths below, left of, above, and right of the base, and 9 the
- * craft itself, which actor_dist() measures from. */
+ * craft itself, copied there so that actor_dist() can measure from it. */
 enum : uint8_t {
     ACTOR_SUN = 0,
     ACTOR_BASE = 4,
     ACTOR_BERTH = 5,
     ACTOR_SHIP = 9,
 };
-/* TODO: compiler bug. c6502 rejects a constant of the enum above as an
- * array size (C:/w/spa/bug_enum_array_size.c), so the number of slots
- * is a constexpr of its own. */
+/* TODO: compiler bug. c6502 rejects a constant of a fixed-type enum as
+ * an array size ("array size must be an integer constant"), although
+ * C23 6.6 makes it an integer constant expression, so the number of
+ * slots is a constexpr of its own. */
 constexpr uint8_t ACTOR_COUNT = 10;
 
 /* The shapes of the nav view. Shapes 1-8 are the enemy, from far to
@@ -124,7 +125,7 @@ enum : uint8_t {
     CELL_NW = 0,     /* the sun, 0 or 1 */
     CELL_NE = 1,     /* the planets, 0-3 */
     CELL_SW = 2,     /* the base, 0 or 1 */
-    CELL_CRAFT = 3,  /* 3-5: berthed craft of each kind, 6 the next */
+    CELL_CRAFT = 3,  /* 3-5: berthed craft of each kind; nothing reads 6 */
     CELL_ENEMY = 7,  /* the enemies, 0-3 */
 };
 
@@ -206,8 +207,8 @@ extern const int8_t THRUST_DY[4];
 
 /* spa_combat.c */
 
-/* True while a jump plays, which keeps the enemy from moving or
- * firing. */
+/* True while a jump plays. The enemy doesn't fire then, and one that
+ * runs off the viewport starts again far off, undrawn. */
 extern bool ai_fixed;
 
 /* spa_draw.c */
@@ -225,8 +226,9 @@ extern const uint8_t SHAPE_YOFF[36];
 
 /* spa_main.c */
 
-/* Bounces the craft off what it hit, with "Crunch!", and takes a hit
- * off the shield. Respawns when the shield is drained. */
+/* Bounces the craft off what it hit, with "Crunch!", and takes a
+ * quarter of the shield plus 5 off it. Respawns when the shield is
+ * drained. */
 void collide(void);
 
 /* spa_flight.c */
@@ -241,7 +243,7 @@ enum spa_step cmd_counter(void);
 enum spa_step cmd_hyper_blocked(void);
 /* Shows the sector scan, then redraws the nav view's actors. */
 enum spa_step cmd_scan(void);
-/* Shows the 8 x 8 grid of sectors in a popup, with the craft's sector
+/* Shows the 7 x 7 grid of sectors in a popup, with the craft's sector
  * blinking, and waits for a key. */
 void sector_scan(void);
 /* Opens the front view and runs it until the View command closes it. */
@@ -314,11 +316,11 @@ uint8_t blit_shape_at(uint8_t shape, uint8_t x, uint8_t y, uint8_t mode);
  * at a random place clear of them. */
 void place_actors(void);
 /* Burns units of fuel, emptying the tank at worst, and redraws the
- * stats panel. */
+ * stats panel. Emptying the tank puts out the flame. */
 void fuel_burn(uint8_t units);
 /* Draws the shield, fuel, experience, and coin in the stats panel. */
 void win_stats_draw(void);
-/* Charges a turn: 5 hundredths of a move and no food. */
+/* Charges a turn of 5 hundredths of a move and no food. */
 void spend_turn(void);
 
 #endif

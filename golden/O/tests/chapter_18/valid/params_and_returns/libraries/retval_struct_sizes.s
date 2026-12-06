@@ -2,35 +2,80 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+__local_fun10__0	EQU	$80
+__local_fun11__0	EQU	$80
+__local_fun12__0	EQU	$80
+__local_fun13__0	EQU	$80
+__local_fun14__0	EQU	$80
+__local_fun15__0	EQU	$80
+__local_fun16__0	EQU	$80
+__local_fun17__0	EQU	$80
+__local_fun18__0	EQU	$80
+__local_fun19__0	EQU	$80
+__local_fun20__0	EQU	$80
+__local_fun21__0	EQU	$80
+__local_fun22__0	EQU	$80
+__local_fun23__0	EQU	$80
+__local_fun24__0	EQU	$80
+__local_fun3__0	EQU	$80
+__local_fun4__0	EQU	$80
+__local_fun5__0	EQU	$80
+__local_fun6__0	EQU	$80
+__local_fun7__0	EQU	$80
+__local_fun8__0	EQU	$80
+__local_fun9__0	EQU	$80
+__local_fun10__1	EQU	$81
+__local_fun11__1	EQU	$81
+__local_fun12__1	EQU	$81
+__local_fun13__1	EQU	$81
+__local_fun14__1	EQU	$81
+__local_fun15__1	EQU	$81
+__local_fun16__1	EQU	$81
+__local_fun17__1	EQU	$81
+__local_fun18__1	EQU	$81
+__local_fun19__1	EQU	$81
+__local_fun20__1	EQU	$81
+__local_fun21__1	EQU	$81
+__local_fun22__1	EQU	$81
+__local_fun23__1	EQU	$81
+__local_fun24__1	EQU	$81
+__local_fun3__1	EQU	$81
+__local_fun4__1	EQU	$81
+__local_fun5__1	EQU	$81
+__local_fun6__1	EQU	$81
+__local_fun7__1	EQU	$81
+__local_fun8__1	EQU	$81
+__local_fun9__1	EQU	$81
 
 ; @zp-link-meta-begin
 ; def fun1 params= locals= indirect=false in_cycle=false
-; def fun10 params= locals= indirect=false in_cycle=false
-; def fun11 params= locals= indirect=false in_cycle=false
-; def fun12 params= locals= indirect=false in_cycle=false
-; def fun13 params= locals= indirect=false in_cycle=false
-; def fun14 params= locals= indirect=false in_cycle=false
-; def fun15 params= locals= indirect=false in_cycle=false
-; def fun16 params= locals= indirect=false in_cycle=false
-; def fun17 params= locals= indirect=false in_cycle=false
-; def fun18 params= locals= indirect=false in_cycle=false
-; def fun19 params= locals= indirect=false in_cycle=false
+; def fun10 params=__zpabi_fun10__0_0,__zpabi_fun10__0_1 locals=__local_fun10__0,__local_fun10__1 indirect=false in_cycle=false param_regs=A,X
+; def fun11 params=__zpabi_fun11__0_0,__zpabi_fun11__0_1 locals=__local_fun11__0,__local_fun11__1 indirect=false in_cycle=false param_regs=A,X
+; def fun12 params=__zpabi_fun12__0_0,__zpabi_fun12__0_1 locals=__local_fun12__0,__local_fun12__1 indirect=false in_cycle=false param_regs=A,X
+; def fun13 params=__zpabi_fun13__0_0,__zpabi_fun13__0_1 locals=__local_fun13__0,__local_fun13__1 indirect=false in_cycle=false param_regs=A,X
+; def fun14 params=__zpabi_fun14__0_0,__zpabi_fun14__0_1 locals=__local_fun14__0,__local_fun14__1 indirect=false in_cycle=false param_regs=A,X
+; def fun15 params=__zpabi_fun15__0_0,__zpabi_fun15__0_1 locals=__local_fun15__0,__local_fun15__1 indirect=false in_cycle=false param_regs=A,X
+; def fun16 params=__zpabi_fun16__0_0,__zpabi_fun16__0_1 locals=__local_fun16__0,__local_fun16__1 indirect=false in_cycle=false param_regs=A,X
+; def fun17 params=__zpabi_fun17__0_0,__zpabi_fun17__0_1 locals=__local_fun17__0,__local_fun17__1 indirect=false in_cycle=false param_regs=A,X
+; def fun18 params=__zpabi_fun18__0_0,__zpabi_fun18__0_1 locals=__local_fun18__0,__local_fun18__1 indirect=false in_cycle=false param_regs=A,X
+; def fun19 params=__zpabi_fun19__0_0,__zpabi_fun19__0_1 locals=__local_fun19__0,__local_fun19__1 indirect=false in_cycle=false param_regs=A,X
 ; def fun2 params= locals= indirect=false in_cycle=false
-; def fun20 params= locals= indirect=false in_cycle=false
-; def fun21 params= locals= indirect=false in_cycle=false
-; def fun22 params= locals= indirect=false in_cycle=false
-; def fun23 params= locals= indirect=false in_cycle=false
-; def fun24 params= locals= indirect=false in_cycle=false
-; def fun3 params= locals= indirect=false in_cycle=false
-; def fun4 params= locals= indirect=false in_cycle=false
-; def fun5 params= locals= indirect=false in_cycle=false
-; def fun6 params= locals= indirect=false in_cycle=false
-; def fun7 params= locals= indirect=false in_cycle=false
-; def fun8 params= locals= indirect=false in_cycle=false
-; def fun9 params= locals= indirect=false in_cycle=false
+; def fun20 params=__zpabi_fun20__0_0,__zpabi_fun20__0_1 locals=__local_fun20__0,__local_fun20__1 indirect=false in_cycle=false param_regs=A,X
+; def fun21 params=__zpabi_fun21__0_0,__zpabi_fun21__0_1 locals=__local_fun21__0,__local_fun21__1 indirect=false in_cycle=false param_regs=A,X
+; def fun22 params=__zpabi_fun22__0_0,__zpabi_fun22__0_1 locals=__local_fun22__0,__local_fun22__1 indirect=false in_cycle=false param_regs=A,X
+; def fun23 params=__zpabi_fun23__0_0,__zpabi_fun23__0_1 locals=__local_fun23__0,__local_fun23__1 indirect=false in_cycle=false param_regs=A,X
+; def fun24 params=__zpabi_fun24__0_0,__zpabi_fun24__0_1 locals=__local_fun24__0,__local_fun24__1 indirect=false in_cycle=false param_regs=A,X
+; def fun3 params=__zpabi_fun3__0_0,__zpabi_fun3__0_1 locals=__local_fun3__0,__local_fun3__1 indirect=false in_cycle=false param_regs=A,X
+; def fun4 params=__zpabi_fun4__0_0,__zpabi_fun4__0_1 locals=__local_fun4__0,__local_fun4__1 indirect=false in_cycle=false param_regs=A,X
+; def fun5 params=__zpabi_fun5__0_0,__zpabi_fun5__0_1 locals=__local_fun5__0,__local_fun5__1 indirect=false in_cycle=false param_regs=A,X
+; def fun6 params=__zpabi_fun6__0_0,__zpabi_fun6__0_1 locals=__local_fun6__0,__local_fun6__1 indirect=false in_cycle=false param_regs=A,X
+; def fun7 params=__zpabi_fun7__0_0,__zpabi_fun7__0_1 locals=__local_fun7__0,__local_fun7__1 indirect=false in_cycle=false param_regs=A,X
+; def fun8 params=__zpabi_fun8__0_0,__zpabi_fun8__0_1 locals=__local_fun8__0,__local_fun8__1 indirect=false in_cycle=false param_regs=A,X
+; def fun9 params=__zpabi_fun9__0_0,__zpabi_fun9__0_1 locals=__local_fun9__0,__local_fun9__1 indirect=false in_cycle=false param_regs=A,X
 ; item fun1 section=.text local=false zero=false
 ; item fun2 section=.text local=false zero=false
 ; item fun3 section=.text local=false zero=false
+; item fun3@run0 section=.text local=true zero=false
 ; item fun4 section=.text local=false zero=false
 ; item fun5 section=.text local=false zero=false
 ; item fun6 section=.text local=false zero=false
@@ -71,90 +116,36 @@ fun2:
 fun3:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun3__0
+   STX   __local_fun3__1
+   JSR   fun3@run0
    LDA   globvar_3
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun3__0),Y
    LDA   globvar_3+1
    INY
    STA   (DPTR),Y
    LDA   globvar_3+2
    INY
    STA   (DPTR),Y
+   RTS
 
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   DEY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+fun3@run0:
+   SUBROUTINE
+
+   STA   DPTR
+   STX   DPTR+1
    RTS
 
 fun4:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun4__0
+   STX   __local_fun4__1
+   JSR   fun3@run0
    LDA   globvar_4
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun4__0),Y
    LDA   globvar_4+1
    INY
    STA   (DPTR),Y
@@ -164,56 +155,17 @@ fun4:
    LDA   globvar_4+3
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun5:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun5__0
+   STX   __local_fun5__1
+   JSR   fun3@run0
    LDA   globvar_5
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun5__0),Y
    LDA   globvar_5+1
    INY
    STA   (DPTR),Y
@@ -226,56 +178,17 @@ fun5:
    LDA   globvar_5+4
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun6:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun6__0
+   STX   __local_fun6__1
+   JSR   fun3@run0
    LDA   globvar_6
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun6__0),Y
    LDA   globvar_6+1
    INY
    STA   (DPTR),Y
@@ -291,56 +204,17 @@ fun6:
    LDA   globvar_6+5
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun7:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun7__0
+   STX   __local_fun7__1
+   JSR   fun3@run0
    LDA   globvar_7
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun7__0),Y
    LDA   globvar_7+1
    INY
    STA   (DPTR),Y
@@ -359,56 +233,17 @@ fun7:
    LDA   globvar_7+6
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun8:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun8__0
+   STX   __local_fun8__1
+   JSR   fun3@run0
    LDA   globvar_8
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun8__0),Y
    LDA   globvar_8+1
    INY
    STA   (DPTR),Y
@@ -430,56 +265,17 @@ fun8:
    LDA   globvar_8+7
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun9:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun9__0
+   STX   __local_fun9__1
+   JSR   fun3@run0
    LDA   globvar_9
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun9__0),Y
    LDA   globvar_9+1
    INY
    STA   (DPTR),Y
@@ -504,56 +300,17 @@ fun9:
    LDA   globvar_9+8
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun10:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun10__0
+   STX   __local_fun10__1
+   JSR   fun3@run0
    LDA   globvar_10
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun10__0),Y
    LDA   globvar_10+1
    INY
    STA   (DPTR),Y
@@ -581,56 +338,17 @@ fun10:
    LDA   globvar_10+9
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun11:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun11__0
+   STX   __local_fun11__1
+   JSR   fun3@run0
    LDA   globvar_11
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun11__0),Y
    LDA   globvar_11+1
    INY
    STA   (DPTR),Y
@@ -661,56 +379,17 @@ fun11:
    LDA   globvar_11+10
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun12:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun12__0
+   STX   __local_fun12__1
+   JSR   fun3@run0
    LDA   globvar_12
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun12__0),Y
    LDA   globvar_12+1
    INY
    STA   (DPTR),Y
@@ -744,56 +423,17 @@ fun12:
    LDA   globvar_12+11
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun13:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun13__0
+   STX   __local_fun13__1
+   JSR   fun3@run0
    LDA   globvar_13
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun13__0),Y
    LDA   globvar_13+1
    INY
    STA   (DPTR),Y
@@ -830,56 +470,17 @@ fun13:
    LDA   globvar_13+12
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun14:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun14__0
+   STX   __local_fun14__1
+   JSR   fun3@run0
    LDA   globvar_14
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun14__0),Y
    LDA   globvar_14+1
    INY
    STA   (DPTR),Y
@@ -919,56 +520,17 @@ fun14:
    LDA   globvar_14+13
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun15:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun15__0
+   STX   __local_fun15__1
+   JSR   fun3@run0
    LDA   globvar_15
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun15__0),Y
    LDA   globvar_15+1
    INY
    STA   (DPTR),Y
@@ -1011,56 +573,17 @@ fun15:
    LDA   globvar_15+14
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun16:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun16__0
+   STX   __local_fun16__1
+   JSR   fun3@run0
    LDA   globvar_16
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun16__0),Y
    LDA   globvar_16+1
    INY
    STA   (DPTR),Y
@@ -1106,56 +629,17 @@ fun16:
    LDA   globvar_16+15
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun17:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun17__0
+   STX   __local_fun17__1
+   JSR   fun3@run0
    LDA   globvar_17
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun17__0),Y
    LDA   globvar_17+1
    INY
    STA   (DPTR),Y
@@ -1204,56 +688,17 @@ fun17:
    LDA   globvar_17+16
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun18:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun18__0
+   STX   __local_fun18__1
+   JSR   fun3@run0
    LDA   globvar_18
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun18__0),Y
    LDA   globvar_18+1
    INY
    STA   (DPTR),Y
@@ -1305,56 +750,17 @@ fun18:
    LDA   globvar_18+17
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun19:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun19__0
+   STX   __local_fun19__1
+   JSR   fun3@run0
    LDA   globvar_19
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun19__0),Y
    LDA   globvar_19+1
    INY
    STA   (DPTR),Y
@@ -1409,56 +815,17 @@ fun19:
    LDA   globvar_19+18
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun20:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun20__0
+   STX   __local_fun20__1
+   JSR   fun3@run0
    LDA   globvar_20
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun20__0),Y
    LDA   globvar_20+1
    INY
    STA   (DPTR),Y
@@ -1516,56 +883,17 @@ fun20:
    LDA   globvar_20+19
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun21:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun21__0
+   STX   __local_fun21__1
+   JSR   fun3@run0
    LDA   globvar_21
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun21__0),Y
    LDA   globvar_21+1
    INY
    STA   (DPTR),Y
@@ -1626,56 +954,17 @@ fun21:
    LDA   globvar_21+20
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun22:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun22__0
+   STX   __local_fun22__1
+   JSR   fun3@run0
    LDA   globvar_22
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun22__0),Y
    LDA   globvar_22+1
    INY
    STA   (DPTR),Y
@@ -1739,56 +1028,17 @@ fun22:
    LDA   globvar_22+21
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun23:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun23__0
+   STX   __local_fun23__1
+   JSR   fun3@run0
    LDA   globvar_23
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun23__0),Y
    LDA   globvar_23+1
    INY
    STA   (DPTR),Y
@@ -1855,56 +1105,17 @@ fun23:
    LDA   globvar_23+22
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 fun24:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_fun24__0
+   STX   __local_fun24__1
+   JSR   fun3@run0
    LDA   globvar_24
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_fun24__0),Y
    LDA   globvar_24+1
    INY
    STA   (DPTR),Y
@@ -1974,21 +1185,4 @@ fun24:
    LDA   globvar_24+23
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS

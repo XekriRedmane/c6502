@@ -6453,9 +6453,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 ba85fab41968a70e4d9f3f2c78b41f36d34725ac815cd0be093e07417de6137f 108732
+file prog_t sha256 5000c3c7c75d0c4f372a423951f5dc5252f5f5687376268178627f863538d2e8 109688
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7191edf569d6260647c4118049c7a73397c5e01cb2e123872da68c95cbd0c714 257772
+file unit.o sha256 d27c0a1eac62691df98625ea88a2920595483a11978ace98279c29c562be0fa4 259680
 end
 job tests/chapter_18/valid/extra_credit/libraries/classify_unions_client.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/classify_unions_client.c", "-c", "-O", "-o", "unit.o"]
@@ -6471,9 +6471,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 853a1a26a6129222598efca49df9e096f7c1a9caf24721cb903c9954b17ca213 85824
+file prog_t sha256 b26e594683413b1169dc0d8060654e5688df571bb97dd0436b1db17a6dc44d6f 86780
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 de832fdc195aab412a4cac74d5f6333e3e63a98a6093642f47f927e4da90933d 193944
+file unit.o sha256 a4ed34c1f90f56284dacccd28d3e0cd0c9be4b9deb7e7fc16e57ad5af36b77ab 195852
 end
 job tests/chapter_18/valid/extra_credit/libraries/param_passing_client.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/param_passing_client.c", "-c", "-O", "-o", "unit.o"]
@@ -6486,7 +6486,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=dmul=0x9000
 status 1
 stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['pass_borderline_xmm_union', 'pass_xmm_union_in_memory']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 97dae5033b1ea9dfe1f17fa5c22c75c7a675bc5846c68d9dffdfc144bc179293 166688
+file unit.o sha256 2784e4bf2aa82376604de2954d6aab1cfa8b12d96b1c5f6f878b164d458a720b 168596
 end
 job tests/chapter_18/valid/extra_credit/libraries/static_union_inits.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/static_union_inits.c", "-c", "-O", "-o", "unit.o"]
@@ -6549,9 +6549,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `exit`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=exit=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 aa03f4aa9bdf10e84076e6994e0bda610dd8c93936a67162ea9cf7c6ec67760b 72984
+file prog_t sha256 bbe02034153ea0e52a03d20ee15b430cff9d22780537a29e4b3e9275bf7595c7 74392
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 96a4a86bcf2143186f437df9e449013b2913bd6a3de95f088119acc3051b26a2 141224
+file unit.o sha256 5980bc64a21f282b55cf1ffd9e4da8c35f3e5e22bb71fc5ba2d55bcccecc82d8 140804
 end
 job tests/chapter_18/valid/extra_credit/libraries/union_retvals_client.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/union_retvals_client.c", "-c", "-O", "-o", "unit.o"]
@@ -6559,12 +6559,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['pass_params_and_return_in_mem', 'return_contains_union_array', 'return_has_dbl_struct', 'return_one_double', 'return_one_int_nested', 'return_scalar_and_struct', 'return_struct_with_union', 'return_two_arrs', 'return_xmm_and_gp']\n"
+stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['pass_params_and_return_in_mem']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=pass_params_and_return_in_mem=0x9000", "--defsym=return_contains_union_array=0x9002", "--defsym=return_has_dbl_struct=0x9004", "--defsym=return_one_double=0x9006", "--defsym=return_one_int_nested=0x9008", "--defsym=return_scalar_and_struct=0x900A", "--defsym=return_struct_with_union=0x900C", "--defsym=return_two_arrs=0x900E", "--defsym=return_xmm_and_gp=0x9010", "--defsym=strcmp=0x9012", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['pass_params_and_return_in_mem', 'return_contains_union_array', 'return_has_dbl_struct', 'return_one_double', 'return_one_int_nested', 'return_scalar_and_struct', 'return_struct_with_union', 'return_two_arrs', 'return_xmm_and_gp']\n"
+stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['pass_params_and_return_in_mem']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 45af4cd70803009ffc54ad72d6fb3e8455b2390c316d04bae73a6e392b2796d7 135524
+file unit.o sha256 7019f03e7117d93957af7735d7ae06a7ba6a900ccbbcf0a1014a465cd0318e28 135528
 end
 job tests/chapter_18/valid/extra_credit/member_access/nested_union_access.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/member_access/nested_union_access.c", "-c", "-O", "-o", "unit.o"]
@@ -6731,9 +6731,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `puts`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=puts=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 c24b491a90b837f4b301d92ea415f126c0eed71bbaa2ac6e863265e2b51be09f 5836
+file prog_t sha256 5c9d956bd6b48d10f4f3dc7db7e5197a7b58c5ba7d0c7dfd219394b3eb99351b 6004
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 14d55d3077fe2cc06e86770460e816f59ea7b1087cd42d0bc8967464ba10f8c2 11720
+file unit.o sha256 79a9259c88e3624fce8d7ceb01e247ede2ca45c4f036f55584dc40b638c573a2 12008
 end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/redeclare_union.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/semantic_analysis/redeclare_union.c", "-c", "-O", "-o", "unit.o"]
@@ -7256,9 +7256,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=malloc=0x9002", "--defsym=puts=0x9004", "--defsym=strcmp=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 b7d89e7c29424c45e30692a95e73cdcbd5728f11999b225d2b8e0114b49579f2 9264
+file prog_t sha256 d865b59d4c072d0b2bfdadac1cf0b27e13d0170d9b15aa68c284526bde2e576a 9432
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4bcce0d2c1d6859159832fd2425dcd2b4c339b490204d8656d8a18b576ece6d4 24788
+file unit.o sha256 d75e06e318b2d81526849659c433f792723be45690850a7edd5fa6734e5725a1 25076
 end
 job tests/chapter_18/valid/no_structure_parameters/semantic_analysis/namespaces.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/semantic_analysis/namespaces.c", "-c", "-O", "-o", "unit.o"]
@@ -7596,9 +7596,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `dmul` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=dmul=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 7c8607c10ab1fc64bc6a021ec27e66502d7d09c3b11a58eefe66fe72bf4830f8 6272
+file prog_t sha256 f9b9057a42031fffc241dac7277ace74f79f629e81c56cba5210535fc84cf6b7 6356
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 505944663b35f00123bc27bca76eeff6afbd05d257b8693ee900fe4a9e65e450 11956
+file unit.o sha256 dab88989f14de2f80450cc8bedc8ba4cafac3588e611844cc2858b74f292283f 10668
 end
 job tests/chapter_18/valid/params_and_returns/libraries/access_retval_members.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/access_retval_members.c", "-c", "-O", "-o", "unit.o"]
@@ -7609,9 +7609,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `calloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 44b738644917308087876b07c974e7e57246e305dfa126e2b75dca01ca4aaefe 4540
+file prog_t sha256 3ee1fc0a8cd02381acc286e35fdd952df00c2d7810da4b6cf2edb3d266f84b9c 4892
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 adb15006a905718ea356e2f2510de6392ebeee9fa7538966eba098867cae98f3 8248
+file unit.o sha256 8dafdd7466b4febb67b0e924bd890dacf98cb16f0edaaf27ef9f327fdcc19780 7692
 end
 job tests/chapter_18/valid/params_and_returns/libraries/access_retval_members_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/access_retval_members_client.c", "-c", "-O", "-o", "unit.o"]
@@ -7619,12 +7619,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['return_nested_struct', 'return_small_struct']\n"
+stderr "c6502: link error: unit.o: undefined symbol `return_small_struct`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=return_nested_struct=0x9000", "--defsym=return_small_struct=0x9002", "-o", "prog_t"]
-status 1
-stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['return_nested_struct', 'return_small_struct']\n"
+status 0
+file prog_t sha256 abe1440e52828c680800f6fd8db5ade0faad83a055fecc822dcf4939d641df75 12400
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 633869fdae470e109886be7c34535a2245cb3be771800c9f0de70e0c19d2578b 13300
+file unit.o sha256 6b494fb182b4b48334734c8d9060ae19b062bd1004e91fbb3d8e9d498be94279 15996
 end
 job tests/chapter_18/valid/params_and_returns/libraries/missing_retval.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/missing_retval.c", "-c", "-O", "-o", "unit.o"]
@@ -7634,10 +7634,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 e7819624c7eb26fdcc45313b90701de6946d686cda9d3cc78537974c97a7bd34 1492
-file prog_t sha256 3d5f3939c69b89a4bb723f9ff1b9df73f5a3d2403606cf1177efa90f42180347 3264
+file prog sha256 73827d755eca1bb1970581741535c90858386b231229c4e3eda0659632c2e8c6 1664
+file prog_t sha256 72732797a014084a7fd21853fd3af2ae454f895322fc80cf147c73b1d6f49d12 3440
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 5c00eb278ce26d45b4cf37e9b3964fafce552ea51cbdaaff49799d2a5710900c 2280
+file unit.o sha256 dd78a0302799f473001c92a21c3bc59bfa56e9b85c1a6aad5ea9afedc388940b 1676
 end
 job tests/chapter_18/valid/params_and_returns/libraries/missing_retval_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/missing_retval_client.c", "-c", "-O", "-o", "unit.o"]
@@ -7645,12 +7645,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['missing_return_value']\n"
+stderr "c6502: link error: unit.o: undefined symbol `missing_return_value`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=missing_return_value=0x9000", "-o", "prog_t"]
-status 1
-stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['missing_return_value']\n"
+status 0
+file prog_t sha256 bb0ca69b19143767757f588df949eb4121ba8e9870582147c38b19a8b8f90e2a 5392
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 91d305a2a89903c1d3fe3983ca2fd778f5da41238695b2fe77581e03195e0328 3500
+file unit.o sha256 74827cf7570404ef609d0b1174a38553e75f63b332d26eb1a2dc93a7325dee70 4200
 end
 job tests/chapter_18/valid/params_and_returns/libraries/return_calling_conventions.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/return_calling_conventions.c", "-c", "-O", "-o", "unit.o"]
@@ -7661,9 +7661,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 0b3a2e273e6d7e1c10968743ae6bae658413ab65cd380eab724f31852eea0a5a 12504
+file prog_t sha256 c7fac122111dbdcee54576e1529a03fea6bb0d678b14939e55f6f08a204e05a7 17232
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 14f79dbafdfac7df3ea36319bdacba85ae5a5a4d5746fbccc94f71112c591832 52752
+file unit.o sha256 d582a8167c277d43deaf39b446cc6c107ec07b27d979dc6007154a33761ee5c7 55160
 end
 job tests/chapter_18/valid/params_and_returns/libraries/return_calling_conventions_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/return_calling_conventions_client.c", "-c", "-O", "-o", "unit.o"]
@@ -7671,12 +7671,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['pass_and_return_regs', 'return_double_struct', 'return_int_struct', 'return_mixed', 'return_mixed2', 'return_on_stack', 'return_two_double_struct', 'return_two_int_struct']\n"
+stderr "c6502: link error: unit.o: undefined symbol `return_int_struct`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=pass_and_return_regs=0x9000", "--defsym=return_double_struct=0x9002", "--defsym=return_int_struct=0x9004", "--defsym=return_mixed=0x9006", "--defsym=return_mixed2=0x9008", "--defsym=return_on_stack=0x900A", "--defsym=return_two_double_struct=0x900C", "--defsym=return_two_int_struct=0x900E", "--defsym=strcmp=0x9010", "--defsym=strncmp=0x9012", "-o", "prog_t"]
-status 1
-stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['pass_and_return_regs', 'return_double_struct', 'return_int_struct', 'return_mixed', 'return_mixed2', 'return_on_stack', 'return_two_double_struct', 'return_two_int_struct']\n"
+status 0
+file prog_t sha256 f84684b60c44ae496618548300db2a3cbd266c30811660a608a8a5173d6772d4 19916
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 68f80effa88ab2835353a5903034e580d7335e0cd62548d134c2140bb6f34e36 43664
+file unit.o sha256 188c5e8f7ba9007752341d97de386c67e72ab496ce2bd2f2e5c1e0865bd6913a 45684
 end
 job tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes.c", "-c", "-O", "-o", "unit.o"]
@@ -7687,14 +7687,14 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `globvar_1`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=globvar_1=0x9000", "--defsym=globvar_10=0x9002", "--defsym=globvar_11=0x9004", "--defsym=globvar_12=0x9006", "--defsym=globvar_13=0x9008", "--defsym=globvar_14=0x900A", "--defsym=globvar_15=0x900C", "--defsym=globvar_16=0x900E", "--defsym=globvar_17=0x9010", "--defsym=globvar_18=0x9012", "--defsym=globvar_19=0x9014", "--defsym=globvar_2=0x9016", "--defsym=globvar_20=0x9018", "--defsym=globvar_21=0x901A", "--defsym=globvar_22=0x901C", "--defsym=globvar_23=0x901E", "--defsym=globvar_24=0x9020", "--defsym=globvar_3=0x9022", "--defsym=globvar_4=0x9024", "--defsym=globvar_5=0x9026", "--defsym=globvar_6=0x9028", "--defsym=globvar_7=0x902A", "--defsym=globvar_8=0x902C", "--defsym=globvar_9=0x902E", "-o", "prog_t"]
 status 0
-file prog_t sha256 899d430cc5c56f3a35b61bc93c8b5ee2ce018b1b07931ef00874826f3e877717 8936
+file prog_t sha256 e2d7904b0cae47ffc6e51626a1ed1d180962fe7a2efde2ac1a8e8cdd59303f5f 10908
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ad7d19b7b7ff153b7bf8d5b4c19566fd3f11315046aa558bc268b3010c714ef6 52560
+file unit.o sha256 ab89a824ae2e9ca9bff3aed956a624f2f21e5c4e0d0d03cc85a7e9186f0a6054 42040
 end
 job tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c", "-c", "-O", "-o", "unit.o"]
-status 1
-stderr "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c: error: function 'main': its locals need 597 bytes on the soft stack, but a frame holds at most 253 (local_bytes 597 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
+file unit.o sha256 2dacc4ed9a13d1d2443bca690ded8369e911417c1a820d9d219e49b237caabf1 82332
 end
 job tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c", "-c", "-O", "-o", "unit.o"]
@@ -7705,9 +7705,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `on_page_boundary`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=on_page_boundary=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 a07d25402042713b0300a9831ffbff3dac98081bb63279287368138f51b73183 6048
+file prog_t sha256 7189f522bcaff29a752a33a4bacbe1d731a5e614b81d1188c65d8c2e9bb98a36 6160
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3d35c8ebb7b138077b6facfab10ea62e0bd5480101a269161af6d512e9969e02 9756
+file unit.o sha256 54795ed41c8bd0a2dfbd14698972547c51973d12eaecfffd90aef7305ddc8fb6 8972
 end
 job tests/chapter_18/valid/params_and_returns/return_incomplete_type.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_incomplete_type.c", "-c", "-O", "-o", "unit.o"]
@@ -7717,10 +7717,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 81d7a6dbc79a5e67efe7692b0ba3937cf6368346db1e1d43f3cbd078b5230250 2712
-file prog_t sha256 207bd3fbbd2dac397e2c163dd0b0896aabc20fca0a8be191acf1f39a15461f34 4484
+file prog sha256 7e47b07b82df55218f877da49ec2ba35cf1ad6f205e1a984042baac7559949ae 2784
+file prog_t sha256 971e544a59ae8429de15b2cee760d11118f1a0579665b261d9aeb6aa61b6615c 4556
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 2659062fa92ea3cf22a885612d1c2a75a0087f4fc7a93bba67b58118f527a4c7 8092
+file unit.o sha256 6317b637a1043fae4a28af56e5c9ad26b2b0e8719f3d74907dc6ece5b080c348 5380
 end
 job tests/chapter_18/valid/params_and_returns/return_pointer_in_rax.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_pointer_in_rax.c", "-c", "-O", "-o", "unit.o"]
@@ -7730,10 +7730,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 ecb551780e0cc7522edded3692e8febf1992c28b7e0b125fbb9720b7b53f9a40 1932
-file prog_t sha256 53d4ff03b5ac3522d8d5970cbe076f35c0cc5aa12ea53ef749994f59d2afbe19 3708
+file prog sha256 6c4c245c4b2eae74bc353951d7b0680f8a035c694ad5f2cd4b7cfcea6b0cbcd7 2072
+file prog_t sha256 3ae1b1cbb8c7033d76db5d08ecb418e766a3eab3f1f072889f4615494a22eeae 3844
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 10655c03c3ba2301ce67141d12ef0d8e182e45aaaa34422531d3870a7ccacfc5 4396
+file unit.o sha256 f23ff8bb2596d45b97ea4e6427614c2af3d10b6ac986dd98c8d6f3a41f262bc1 3996
 end
 job tests/chapter_18/valid/params_and_returns/return_space_overlap.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_space_overlap.c", "-c", "-O", "-o", "unit.o"]
@@ -7741,12 +7741,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['overlap_with_globvar', 'overlap_with_pointer']\n"
+stderr "c6502: link error: unit.o: undefined symbol `overlap_with_globvar`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=globvar=0x9000", "--defsym=overlap_with_globvar=0x9002", "--defsym=overlap_with_pointer=0x9004", "-o", "prog_t"]
-status 1
-stderr "c6502: link error: function(s) call non-zp_abi externs that aren't defined in any input TU: main \u2192 ['overlap_with_globvar', 'overlap_with_pointer']\n"
+status 0
+file prog_t sha256 0ca5a665eb635e54c952baa6599e4305600a4bfb61e243e376b095f85cb1bd9a 6208
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 41382c30b30a5c7c7319779b6ac7984a9085aaa38ee0350220c98ccef9828492 8908
+file unit.o sha256 9a2eb619357f0c28c2ef1a0d05863b367f8fda83e88d624e47ee0312c45ab769 10040
 end
 job tests/chapter_18/valid/params_and_returns/return_struct_on_page_boundary.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_struct_on_page_boundary.c", "-c", "-O", "-o", "unit.o"]
@@ -7757,9 +7757,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `on_page_boundary`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=on_page_boundary=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 55bea9b351322cd9361d9aec9dca543afe5503a1318db107bcfa4f71bb185ca9 4932
+file prog_t sha256 060259220cac1bd1a6adee53c0090b679a0bf10fcb0b9d793eaf70b54eb2feb4 5044
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a7633dac675ad2b504365dc362237fdce4849a5fe3af02cb205111302e778798 7236
+file unit.o sha256 9e67a776f1ace64af5a6b2fbe3fb1ad8e97a72405f0e4051cd0aff22400be32c 6452
 end
 job tests/chapter_18/valid/params_and_returns/simple.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/simple.c", "-c", "-O", "-o", "unit.o"]
@@ -7770,9 +7770,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `i2d` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=i2d=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 67fb5c8ff296e86c163fae69ccab819ee9036ca925100ceae9f0ea3bb93109fa 6120
+file prog_t sha256 acf400702845d3d2d281b3041758fc2927a92b652f29fbd1f992a61b5e563028 6412
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 53681a979f100caf893e7a3da452130bfb7b417d76ca36bcea7e5637de7474fd 12616
+file unit.o sha256 8e36a1dff175c2747b7a98462b32fdb2e4c3ef01a7e3b10bfef3a9e11bf676ae 11248
 end
 job tests/chapter_18/valid/params_and_returns/stack_clobber.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/stack_clobber.c", "-c", "-O", "-o", "unit.o"]
@@ -7783,9 +7783,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=exit=0x9000", "--defsym=strcmp=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 5d3ba629f6cf5951d88457ec950d3d5bec59f4551300c065577e98101ad29c8b 36584
+file prog_t sha256 c64b2e1a8509399c220d24ab60642df3ecd0a01d258dcbcef1e597dd5d13ea33 37224
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 39959c433dd1eeff8bcb2d6676c49b583200e29333354c681b50cd89b6e01a4a 126316
+file unit.o sha256 61e0dccf094193daf8dd2a0d39b328ccb504b5bbc6db65c6a69ed3ebed2550d3 119080
 end
 job tests/chapter_18/valid/params_and_returns/temporary_lifetime.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/temporary_lifetime.c", "-c", "-O", "-o", "unit.o"]
@@ -7795,10 +7795,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 083cc83a1dd058d19c5301a57dc3cc30e806503f679cf7075a5cfa0311b9664b 3228
-file prog_t sha256 620faa4d45f35bc25b38c048031f2611bbdd0ff5e2e4ae12f322ced0397953bf 5004
+file prog sha256 145222f5511b607c2a4d15e73b5a1f78032d55488b2087b8dd1388d75efafc9f 3216
+file prog_t sha256 7ad150f18cbcc3e0ca06ddad21328d78fc8a3a2fb3c9bc4716f1acd1ddf6b0e6 4988
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 39a5313e04ef11cea4bdc48fc03db304ff6a44814265cdbcc3c4ddcdabce030f 7364
+file unit.o sha256 5a5aad8faf8877a7312688e035fa8506bdba22d932b6777c8ddef6a6d5a79d18 5648
 end
 job tests/chapter_19/constant_folding/all_types/extra_credit/cast_nan_not_executed.c
 run ["c6502", "tests/chapter_19/constant_folding/all_types/extra_credit/cast_nan_not_executed.c", "-c", "-O", "-o", "unit.o"]
@@ -8901,9 +8901,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `d2i` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=d2i=0x9000", "--defsym=d2ul=0x9002", "--defsym=l2d=0x9004", "--defsym=u2d=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 be5377356be3609a4648d2a909724dafe8c9d50366bcd8ce266bb53f22e0f813 20120
+file prog_t sha256 629a6eaad1ab1c1cc09689f0ac7a1284fdd9b3813cf469435a6922fad7a6216f 20408
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 358721a792236fcf7f888e27b8f5733b74ce21cb81641c0796c915435c4fe499 67712
+file unit.o sha256 e462fb370b727bfc77a21b1bd1b4a310f22edcb01d0a4a2d109a57a620b9dfcc 66928
 end
 job tests/chapter_19/dead_store_elimination/all_types/dont_elim/use_and_update.c
 run ["c6502", "tests/chapter_19/dead_store_elimination/all_types/dont_elim/use_and_update.c", "-c", "-O", "-o", "unit.o"]

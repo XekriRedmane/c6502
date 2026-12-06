@@ -2,9 +2,11 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+__zpabi_missing_return_value__i_0	EQU	$80
+__zpabi_missing_return_value__i_1	EQU	$81
 
 ; @zp-link-meta-begin
-; def missing_return_value params= locals= indirect=false in_cycle=false
+; def missing_return_value params=__zpabi_missing_return_value__0_0,__zpabi_missing_return_value__0_1,__zpabi_missing_return_value__i_0,__zpabi_missing_return_value__i_1 locals= indirect=false in_cycle=false param_regs=A,X,,
 ; item missing_return_value section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -12,57 +14,10 @@ DPTR	EQU	$24
 missing_return_value:
    SUBROUTINE
 
-   ; prologue: 4 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   LDY   #$05
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$0A
    LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$05
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   (__zpabi_missing_return_value__i_0),Y
    LDA   #$00
-   LDY   #$01
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$06
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDA   (FP),Y
-   TAX
    INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__zpabi_missing_return_value__i_0),Y
    RTS

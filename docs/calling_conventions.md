@@ -98,6 +98,68 @@ first argument, ahead of the declared ones, and the function's
 the members from the temporary. The temporary lives until the end of
 the full expression, so `f().m = 1` is rejected.
 
+Under zp_abi, the hidden pointer is the function's first parameter,
+so it arrives in A and X as a leading pointer does, and the declared
+parameters follow it. The caller's temporary is a local whose address
+is taken, which goes in the caller's zero-page bytes, so the pointer
+is a pair of immediates. Neither the function nor its callers need
+the soft stack, which matters for a program whose startup code never
+sets `SSP`.
+
+```c
+struct big { unsigned char a; unsigned int b; unsigned char c; };
+unsigned char tab[16];
+
+struct big make(unsigned char i) {
+    struct big r;
+    r.a = tab[i];
+    r.b = tab[i + 1] * 3u;
+    r.c = i;
+    return r;
+}
+
+unsigned char use(unsigned char i) {
+    struct big x = make(i);
+    return x.a + x.c;
+}
+```
+
+```
+make:
+   STA   __local_make__0
+   STX   __local_make__1
+   LDX   __zpabi_make__i
+   ...
+   LDA   tab,X
+   LDY   #$00
+   STA   (__local_make__0),Y
+   ...
+   RTS
+
+use:
+   STA   __zpabi_make__i
+   LDX   #>__local_use__addr_%14
+   LDA   #<__local_use__addr_%14
+   JSR   make
+   LDA   __local_use__addr_%14
+   CLC
+   ADC   __local_use__addr_%14+3
+   RTS
+```
+
+`make` stores the pointer into a zero-page pair of its own, since the
+6502 writes through a pointer only with `(zp),Y`, and `i` arrives in
+its slot because the pointer has taken A and X. `use` reads `x.a` and
+`x.c` from its temporary, `__local_use__addr_%14`, and has no copy of
+`x` of its own. The two functions take 75 bytes, where they took 182
+when both used the soft stack.
+
+When a parameter of the function names a register or a zero-page
+address, the pointer gets two bytes of its own instead, named after
+position 0 (`__zpabi_make__0_0` and `__zpabi_make__0_1`), and an
+unnamed declared parameter is then named by its position counted from
+1, so the second one is `__zpabi_make__2`.
+
 A `return_bool_in_carry` function returns a struct of a value and a
 `bool` in A, X, and the carry flag instead, whatever its size
 ([attributes.md](attributes.md)).
@@ -608,8 +670,6 @@ A function uses zp_abi with `-O` unless one of these is true.
   the soft stack.
 - Its arguments don't fit the 64 bytes of zero page set aside for
   them (`$80`-`$BF`).
-- It returns a struct or union of more than 2 bytes, other than a
-  `return_bool_in_carry` struct.
 - It calls a function that uses the soft stack and has no zero-page
   bytes of its own. Such a function may use `$80`-`$BF` as scratch,
   and that's where the caller's own parameters are, so they could be

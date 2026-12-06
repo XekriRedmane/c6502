@@ -275,8 +275,7 @@ found". C has one return value, so such a function returns a struct
 with exactly two members. The first is the value, a `char`, `unsigned
 char`, `signed char`, `int`, or `unsigned int`. The second is the
 flag, a `bool`. The value comes back in A (an `int` in A and X) and
-the flag in the carry. No memory is involved, so the function can
-still use `zp_abi`.
+the flag in the carry, and no memory is involved.
 
 ```c
 struct zchar { uint8_t code; bool end; };
@@ -969,6 +968,7 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | `in_*` on a struct, a union, or an array | Only an integer or a pointer is passed in registers. |
 | A pointer declared `register` without `in_*` | A `register` parameter by position takes A, then X, for numbers; name the registers for a pointer. |
 | A `zp_abi` routine with `address` that returns more than 2 bytes | Those come back in `HARGS`, where the routine doesn't put them. A pointer comes back in A and X, as a 2-byte integer does. |
+| A `zp_abi` routine with `address` that returns a struct or union of more than 2 bytes | It would come back through a hidden pointer to the caller's storage, which the routine doesn't read. |
 | Taking the address of a `zp_abi` routine with `address` | A call through a pointer passes its arguments on the soft stack. |
 | `preserves_x` or `preserves_y` on a function without `address`, or on a function definition | The compiler can't check that code it compiles keeps the promise. |
 | `preserves_x` on a routine that returns an `int` or `unsigned int` | The high byte of the result comes back in X. |

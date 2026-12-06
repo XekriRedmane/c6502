@@ -2,21 +2,20 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__val_3	EQU	$80
-__local_main__val_2	EQU	$81
-__local_main__val_1	EQU	$82
-__local_main__val_0	EQU	$83
-__local_main__arg_1	EQU	$84
-__local_main__arg_0	EQU	$85
-__local_main__addr_%2	EQU	$86
-__local_increment_struct__0	EQU	$8A
-__local_increment_struct__1	EQU	$8B
-__local_increment_struct__2	EQU	$8C
-__local_increment_struct__3	EQU	$8D
+__zpabi_increment_struct__param_0	EQU	$80
+__zpabi_increment_struct__param_1	EQU	$81
+__zpabi_increment_struct__param_2	EQU	$82
+__zpabi_increment_struct__param_3	EQU	$83
+__local_main__val_3	EQU	$84
+__local_main__val_2	EQU	$85
+__local_main__val_0	EQU	$87
+__local_main__addr_%2	EQU	$88
+__local_increment_struct__4	EQU	$90
+__local_increment_struct__5	EQU	$91
 
 ; @zp-link-meta-begin
-; def increment_struct params= locals=__local_increment_struct__0,__local_increment_struct__1,__local_increment_struct__2,__local_increment_struct__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__val_3,__local_main__val_2,__local_main__val_1,__local_main__val_0,__local_main__arg_1,__local_main__arg_0,__local_main__addr_%2,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
+; def increment_struct params=__zpabi_increment_struct__0_0,__zpabi_increment_struct__0_1,__zpabi_increment_struct__param_0,__zpabi_increment_struct__param_1,__zpabi_increment_struct__param_2,__zpabi_increment_struct__param_3 locals=__local_increment_struct__0,__local_increment_struct__1,__local_increment_struct__2,__local_increment_struct__3,__local_increment_struct__4,__local_increment_struct__5 indirect=false in_cycle=false param_regs=A,X,,,, changes=__zpabi_increment_struct__param_0,__zpabi_increment_struct__param_1,__zpabi_increment_struct__param_2,__zpabi_increment_struct__param_3
+; def main params= locals=__local_main__val_3,__local_main__val_2,__local_main__val_1,__local_main__val_0,__local_main__addr_%2,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; call main -> increment_struct
 ; item main section=.text local=false zero=false
 ; item increment_struct section=.text local=false zero=false
@@ -27,41 +26,14 @@ main:
    SUBROUTINE
 
    LDA   #$01
-   STA   __local_main__arg_0
+   STA   __zpabi_increment_struct__param_0
    LDA   #$00
-   STA   __local_main__arg_1
+   STA   __zpabi_increment_struct__param_1
    LDY   #$02
-   STY   __local_main__val_0
-   STA   __local_main__val_1
+   STY   __zpabi_increment_struct__param_2
+   STA   __zpabi_increment_struct__param_3
+   LDX   #>__local_main__addr_%2
    LDA   #<__local_main__addr_%2
-   STA   __local_main__val_3
-   LDA   #>__local_main__addr_%2
-   STA   __local_main__val_2
-   SEC
-   LDA   SSP
-   SBC   #$06
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_main__val_3
-   DEY
-   STA   (SSP),Y
-   LDA   __local_main__val_2
-   INY
-   STA   (SSP),Y
-   LDA   __local_main__arg_0
-   INY
-   STA   (SSP),Y
-   LDA   __local_main__arg_1
-   INY
-   STA   (SSP),Y
-   LDA   __local_main__val_0
-   INY
-   STA   (SSP),Y
-   LDA   __local_main__val_1
-   INY
-   STA   (SSP),Y
    JSR   increment_struct
    LDA   __local_main__addr_%2
    STA   __local_main__val_0
@@ -91,125 +63,21 @@ main:
 increment_struct:
    SUBROUTINE
 
-   ; prologue: 6 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   CLC
-   LDA   FP
-   ADC   #$05
-   STA   __local_increment_struct__1
-   LDA   FP+1
-   ADC   #$00
-   STA   __local_increment_struct__1+1
-   DEY
-   LDA   (__local_increment_struct__1),Y
-   STA   __local_increment_struct__3
-   DEY
-   LDA   (__local_increment_struct__1),Y
-   CLC
-   ADC   #$01
-   STA   __local_increment_struct__2
-   LDA   __local_increment_struct__3
-   ADC   #$00
-   STA   __local_increment_struct__3
-   CLC
-   LDA   FP
-   ADC   #$05
-   STA   __local_increment_struct__0
-   LDA   FP+1
-   ADC   #$00
-   STA   __local_increment_struct__0+1
-   LDA   __local_increment_struct__2
-   STA   (__local_increment_struct__0),Y
-   LDA   __local_increment_struct__3
-   INY
-   STA   (__local_increment_struct__0),Y
-   CLC
-   LDA   FP
-   ADC   #$05
-   STA   __local_increment_struct__1
-   LDA   FP+1
-   ADC   #$00
-   STA   __local_increment_struct__1+1
-   LDY   #$03
-   LDA   (__local_increment_struct__1),Y
-   STA   __local_increment_struct__3
-   DEY
-   LDA   (__local_increment_struct__1),Y
-   CLC
-   ADC   #$01
-   STA   __local_increment_struct__2
-   LDA   __local_increment_struct__3
-   ADC   #$00
-   STA   __local_increment_struct__3
-   CLC
-   LDA   FP
-   ADC   #$05
-   STA   __local_increment_struct__0
-   LDA   FP+1
-   ADC   #$00
-   STA   __local_increment_struct__0+1
-   LDA   __local_increment_struct__0
+   STA   __local_increment_struct__4
+   STX   __local_increment_struct__5
+   INC   __zpabi_increment_struct__param_0
    STA   DPTR
-   LDA   __local_increment_struct__1
-   STA   DPTR+1
-   LDA   __local_increment_struct__2
-   STA   (__local_increment_struct__0),Y
-   LDA   __local_increment_struct__3
-   INY
-   STA   (__local_increment_struct__0),Y
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   INY
-   LDA   (FP),Y
+   STX   DPTR+1
+   LDA   __zpabi_increment_struct__param_0
    LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$08
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
+   STA   (__local_increment_struct__4),Y
+   LDA   __zpabi_increment_struct__param_1
    INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (DPTR),Y
+   LDA   __zpabi_increment_struct__param_2
+   INY
+   STA   (DPTR),Y
+   LDA   __zpabi_increment_struct__param_3
+   INY
+   STA   (DPTR),Y
    RTS

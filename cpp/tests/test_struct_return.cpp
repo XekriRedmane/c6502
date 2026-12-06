@@ -2,6 +2,7 @@
 // back in A (and X) with no hidden pointer, the code of the callee and
 // the caller, what the compiler rejects, and the runs of programs that
 // return structs and unions of each size in both pipelines.
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -131,6 +132,83 @@ TEST_CASE("struct_return: the reproducer's probe") {
                  "    return use(4) + use(5) + use(40) + probe(50, 2).code;\n"
                  "}\n",
              0x70 + 0x60);
+}
+
+TEST_CASE("struct_return: a function returning a wide struct and its caller get zp_abi") {
+  // The hidden pointer to the result arrives in A and X, as a leading
+  // pointer parameter does, and the caller's temporary is in its zero
+  // page, so the address is a pair of immediates.
+  const std::string asm_text = codegen(
+      "struct big { unsigned char a; unsigned int b; unsigned char c; };\n"
+      "unsigned char tab[16];\n"
+      "struct big make(unsigned char i) {\n"
+      "    struct big r;\n"
+      "    r.a = tab[i];\n"
+      "    r.b = tab[i + 1] * 3u;\n"
+      "    r.c = i;\n"
+      "    return r;\n"
+      "}\n"
+      "unsigned char use(unsigned char i) { struct big x = make(i); return x.a + x.c; }\n",
+      true);
+  for (const char* fn : {"make", "use"}) {
+    INFO(fn);
+    for (const std::string& line : function_body(asm_text, fn)) {
+      CHECK_FALSE(contains(line, "SSP"));
+      CHECK_FALSE(contains(line, "FP"));
+    }
+  }
+  const std::vector<std::string> use = function_body(asm_text, "use");
+  CHECK(std::any_of(use.begin(), use.end(), [](const std::string& line) {
+    return line.rfind("LDA #<__local_use__", 0) == 0;
+  }));
+}
+
+TEST_CASE("struct_return: the hidden pointer takes position 0 in the slot names") {
+  // With a parameter that names a register, the pointer gets bytes of
+  // its own, named after position 0. The unnamed second parameter is
+  // then named by position 2, since the pointer counts as the first.
+  const std::string asm_text = codegen(
+      "struct big { long a; unsigned char b; };\n"
+      "struct big make(unsigned char k [[c6502::in_y]], unsigned char);\n"
+      "unsigned char use(void) { return make(3, 4).b; }\n",
+      true);
+  CHECK(contains(asm_text, "__zpabi_make__0_0"));
+  CHECK(contains(asm_text, "__zpabi_make__0_1"));
+  CHECK(contains(asm_text, "__zpabi_make__2"));
+}
+
+TEST_CASE("struct_return: a zp_abi routine with an address can't return a wide struct") {
+  const Error e = compile_error(Stage::kCodegen,
+                                "struct big { long a; unsigned char b; };\n"
+                                "[[c6502::zp_abi, c6502::address(0x6000)]] struct big rd(void);\n"
+                                "int main(void) { return rd().b; }\n",
+                                Options{});
+  CHECK_MESSAGE(contains(e.message, "hidden pointer"), e.message);
+}
+
+TEST_CASE("struct_return: wide structs, a recursive caller, and a call through a pointer") {
+  check_runs(
+      "struct big { unsigned char a; unsigned int b; unsigned char c; };\n"
+      "struct s5 { long a; unsigned char b; int c; };\n"
+      "unsigned char tab[16];\n"
+      "struct big make(unsigned char i, unsigned char j) {\n"
+      "    struct big r;\n"
+      "    r.a = tab[i];\n"
+      "    r.b = tab[j] * 3u;\n"
+      "    r.c = i ^ j;\n"
+      "    return r;\n"
+      "}\n"
+      "struct s5 five(int x) { return (struct s5){x * 1000L, 7, -x}; }\n"
+      "struct s5 (*fp)(int) = five;\n"
+      "int depth(int n) { return n == 0 ? make(1, 2).a : depth(n - 1) + five(n).b; }\n"
+      "int main(void) {\n"
+      "    for (unsigned char i = 0; i < 16; i++) tab[i] = i * 7;\n"
+      "    struct big x = make(5, 2);\n"
+      "    struct big y = make(3, 5);\n"
+      "    struct s5 f = fp(3);\n"
+      "    return x.a + y.c + x.b + (int)(f.a / 1000) + f.b + f.c + depth(2);\n"
+      "}\n",
+      35 + (3 ^ 5) + 42 + 3 + 7 - 3 + 7 + 14);
 }
 
 }  // namespace

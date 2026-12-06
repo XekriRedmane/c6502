@@ -2,34 +2,37 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__result_11	EQU	$80
-__local_main__result_10	EQU	$81
-__local_main__result_9	EQU	$82
-__local_main__result_8	EQU	$83
-__local_main__result_7	EQU	$84
-__local_main__result_6	EQU	$85
-__local_main__result_5	EQU	$86
-__local_main__result_4	EQU	$87
-__local_main__result_3	EQU	$88
-__local_main__result_2	EQU	$89
-__local_main__result_1	EQU	$8A
-__local_main__result_0	EQU	$8B
-__local_main__addr_%15	EQU	$8C
-__local_double_members__retval_11	EQU	$98
-__local_double_members__retval_10	EQU	$99
-__local_double_members__retval_9	EQU	$9A
-__local_double_members__retval_8	EQU	$9B
-__local_double_members__retval_7	EQU	$9C
-__local_double_members__retval_6	EQU	$9D
-__local_double_members__retval_5	EQU	$9E
-__local_double_members__retval_4	EQU	$9F
-__local_double_members__retval_3	EQU	$A0
-__local_double_members__retval_2	EQU	$A1
-__local_double_members__retval_1	EQU	$A2
-__local_double_members__retval_0	EQU	$A3
+__zpabi_double_members__p_0	EQU	$80
+__zpabi_double_members__p_1	EQU	$81
+__zpabi_double_members__p_2	EQU	$82
+__local_main__result_11	EQU	$83
+__local_main__result_10	EQU	$84
+__local_main__result_9	EQU	$85
+__local_main__result_8	EQU	$86
+__local_main__result_6	EQU	$88
+__local_main__result_5	EQU	$89
+__local_main__result_4	EQU	$8A
+__local_main__result_3	EQU	$8B
+__local_main__result_2	EQU	$8C
+__local_main__result_1	EQU	$8D
+__local_main__result_0	EQU	$8E
+__local_main__addr_%15	EQU	$8F
+__local_double_members__retval_11	EQU	$9B
+__local_double_members__retval_10	EQU	$9C
+__local_double_members__retval_9	EQU	$9D
+__local_double_members__retval_8	EQU	$9E
+__local_double_members__retval_7	EQU	$9F
+__local_double_members__retval_6	EQU	$A0
+__local_double_members__retval_5	EQU	$A1
+__local_double_members__retval_4	EQU	$A2
+__local_double_members__retval_3	EQU	$A3
+__local_double_members__retval_2	EQU	$A4
+__local_double_members__retval_1	EQU	$A5
+__local_double_members__0	EQU	$A7
+__local_double_members__1	EQU	$A8
 
 ; @zp-link-meta-begin
-; def double_members params= locals=__local_double_members__retval_11,__local_double_members__retval_10,__local_double_members__retval_9,__local_double_members__retval_8,__local_double_members__retval_7,__local_double_members__retval_6,__local_double_members__retval_5,__local_double_members__retval_4,__local_double_members__retval_3,__local_double_members__retval_2,__local_double_members__retval_1,__local_double_members__retval_0 indirect=false in_cycle=false
+; def double_members params=__zpabi_double_members__0_0,__zpabi_double_members__0_1,__zpabi_double_members__p_0,__zpabi_double_members__p_1,__zpabi_double_members__p_2 locals=__local_double_members__retval_11,__local_double_members__retval_10,__local_double_members__retval_9,__local_double_members__retval_8,__local_double_members__retval_7,__local_double_members__retval_6,__local_double_members__retval_5,__local_double_members__retval_4,__local_double_members__retval_3,__local_double_members__retval_2,__local_double_members__retval_1,__local_double_members__retval_0,__local_double_members__0,__local_double_members__1 indirect=false in_cycle=false param_regs=A,X,,, changes=__zpabi_double_members__p_0,__zpabi_double_members__p_1,__zpabi_double_members__p_2
 ; def main params= locals=__local_main__result_11,__local_main__result_10,__local_main__result_9,__local_main__result_8,__local_main__result_7,__local_main__result_6,__local_main__result_5,__local_main__result_4,__local_main__result_3,__local_main__result_2,__local_main__result_1,__local_main__result_0,__local_main__addr_%15,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11 indirect=false in_cycle=false
 ; call main -> double_members
 ; item double_members section=.text local=false zero=false
@@ -40,46 +43,17 @@ __local_double_members__retval_0	EQU	$A3
 double_members:
    SUBROUTINE
 
-   ; prologue: 5 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   CLC
-   LDA   FP
-   ADC   #$05
-   STA   __local_double_members__retval_9
-   LDA   FP+1
-   ADC   #$00
-   STA   __local_double_members__retval_9+1
-   LDY   #$00
-   LDA   (__local_double_members__retval_9),Y
+   STA   __local_double_members__0
+   STX   __local_double_members__1
+   LDA   __zpabi_double_members__p_0
    STA   __local_double_members__retval_11
-   INY
-   LDA   (__local_double_members__retval_9),Y
+   LDA   __zpabi_double_members__p_0+1
    ASL   __local_double_members__retval_11
    ROL
-   STA   __local_double_members__retval_10
    STA   HARGS+1
    LDA   __local_double_members__retval_11
    STA   HARGS
    JSR   i2d
-   LDA   HARGS+2
-   STA   __local_double_members__retval_0
    LDA   HARGS+3
    STA   __local_double_members__retval_1
    LDA   HARGS+4
@@ -94,19 +68,8 @@ double_members:
    STA   __local_double_members__retval_6
    LDA   HARGS+9
    STA   __local_double_members__retval_7
-   CLC
-   LDA   FP
-   ADC   #$05
-   STA   __local_double_members__retval_11
-   LDA   FP+1
-   ADC   #$00
-   STA   __local_double_members__retval_11+1
-   LDA   __local_double_members__retval_11
-   STA   DPTR
-   LDA   __local_double_members__retval_10
-   STA   DPTR+1
    LDY   #$02
-   LDA   (__local_double_members__retval_11),Y
+   LDA   __zpabi_double_members__p_0,Y
    ASL
    STA   __local_double_members__retval_8
    LDA   #$00
@@ -119,16 +82,13 @@ double_members:
    LDA   #$FF
 .sx_done@1:
    STA   __local_double_members__retval_10
-   STA   __local_double_members__retval_11
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   __local_double_members__0
    STA   DPTR
-   INY
-   LDA   (FP),Y
+   LDA   __local_double_members__1
    STA   DPTR+1
-   LDA   __local_double_members__retval_0
+   LDA   HARGS+2
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_1
    INY
    STA   (DPTR),Y
@@ -161,60 +121,19 @@ double_members:
    STA   (DPTR),Y
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$07
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 main:
    SUBROUTINE
 
    LDA   #$01
-   STA   __local_main__result_7
+   STA   __zpabi_double_members__p_0
    LDA   #$00
-   STA   __local_main__result_8
+   STA   __zpabi_double_members__p_1
    LDA   #$04
-   STA   __local_main__result_9
+   STA   __zpabi_double_members__p_2
+   LDX   #>__local_main__addr_%15
    LDA   #<__local_main__addr_%15
-   STA   __local_main__result_11
-   LDA   #>__local_main__addr_%15
-   STA   __local_main__result_10
-   SEC
-   LDA   SSP
-   SBC   #$05
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_main__result_11
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_main__result_10
-   INY
-   STA   (SSP),Y
-   LDA   __local_main__result_7
-   INY
-   STA   (SSP),Y
-   LDA   __local_main__result_8
-   INY
-   STA   (SSP),Y
-   LDA   __local_main__result_9
-   INY
-   STA   (SSP),Y
    JSR   double_members
    LDA   __local_main__addr_%15
    STA   __local_main__result_0

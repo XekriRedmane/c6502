@@ -13,9 +13,11 @@ __local_main__addr_%9	EQU	$8C
 __local_main__addr_%15	EQU	$92
 __local_f__retval_4	EQU	$99
 __local_f__retval_2	EQU	$9B
+__local_f__0	EQU	$9E
+__local_f__1	EQU	$9F
 
 ; @zp-link-meta-begin
-; def f params= locals=__local_f__retval_5,__local_f__retval_4,__local_f__retval_3,__local_f__retval_2,__local_f__retval_1,__local_f__retval_0 indirect=false in_cycle=false
+; def f params=__zpabi_f__0_0,__zpabi_f__0_1 locals=__local_f__retval_5,__local_f__retval_4,__local_f__retval_3,__local_f__retval_2,__local_f__retval_1,__local_f__retval_0,__local_f__0,__local_f__1 indirect=false in_cycle=false param_regs=A,X
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__addr_%3,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__addr_%9,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__addr_%15,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23 indirect=false in_cycle=false
 ; call main -> f
 ; item f section=.text local=false zero=false
@@ -26,36 +28,17 @@ __local_f__retval_2	EQU	$9B
 f:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_f__0
+   STX   __local_f__1
+   LDY   #$02
    STY   __local_f__retval_2
    INY
    STY   __local_f__retval_4
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STX   DPTR+1
    LDA   #$01
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_f__0),Y
    LDA   #$00
    INY
    STA   (DPTR),Y
@@ -71,89 +54,27 @@ f:
    LDA   #$00
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 main:
    SUBROUTINE
 
+   LDX   #>__local_main__addr_%3
    LDA   #<__local_main__addr_%3
-   STA   __local_main__0
-   LDA   #>__local_main__addr_%3
-   STA   __local_main__1
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_main__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_main__1
-   INY
-   STA   (SSP),Y
    JSR   f
    LDA   __local_main__addr_%3
    STA   __local_main__5
    LDA   __local_main__addr_%3+1
    STA   __local_main__4
+   LDX   #>__local_main__addr_%9
    LDA   #<__local_main__addr_%9
-   STA   __local_main__0
-   LDA   #>__local_main__addr_%9
-   STA   __local_main__1
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_main__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_main__1
-   INY
-   STA   (SSP),Y
    JSR   f
    LDA   __local_main__addr_%9+2
    STA   __local_main__3
    LDA   __local_main__addr_%9+3
    STA   __local_main__2
+   LDX   #>__local_main__addr_%15
    LDA   #<__local_main__addr_%15
-   STA   __local_main__0
-   LDA   #>__local_main__addr_%15
-   STA   __local_main__1
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_main__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_main__1
-   INY
-   STA   (SSP),Y
    JSR   f
    LDA   __local_main__addr_%15+4
    STA   __local_main__1

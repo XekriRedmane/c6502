@@ -8,15 +8,19 @@ __zpabi_calloc__nmemb_1	EQU	$81
 __zpabi_calloc__nmemb_2	EQU	$82
 __zpabi_calloc__nmemb_3	EQU	$83
 __zpabi_calloc__size_0	EQU	$84
+__local_return_small_struct__0	EQU	$85
 __zpabi_calloc__size_1	EQU	$85
+__local_return_small_struct__1	EQU	$86
 __zpabi_calloc__size_2	EQU	$86
 __zpabi_calloc__size_3	EQU	$87
 __local_return_nested_struct__0	EQU	$88
 __local_return_nested_struct__1	EQU	$89
+__local_return_nested_struct__2	EQU	$8A
+__local_return_nested_struct__3	EQU	$8B
 
 ; @zp-link-meta-begin
-; def return_nested_struct params= locals=__local_return_nested_struct__0,__local_return_nested_struct__1 indirect=false in_cycle=false
-; def return_small_struct params= locals=__local_return_small_struct__i_4,__local_return_small_struct__i_3,__local_return_small_struct__i_2,__local_return_small_struct__i_1,__local_return_small_struct__i_0 indirect=false in_cycle=false
+; def return_nested_struct params=__zpabi_return_nested_struct__0_0,__zpabi_return_nested_struct__0_1 locals=__local_return_nested_struct__0,__local_return_nested_struct__1,__local_return_nested_struct__2,__local_return_nested_struct__3 indirect=false in_cycle=false param_regs=A,X
+; def return_small_struct params=__zpabi_return_small_struct__0_0,__zpabi_return_small_struct__0_1 locals=__local_return_small_struct__i_4,__local_return_small_struct__i_3,__local_return_small_struct__i_2,__local_return_small_struct__i_1,__local_return_small_struct__i_0,__local_return_small_struct__0,__local_return_small_struct__1 indirect=false in_cycle=false param_regs=A,X
 ; ext calloc params=__zpabi_calloc__nmemb_0,__zpabi_calloc__nmemb_1,__zpabi_calloc__nmemb_2,__zpabi_calloc__nmemb_3,__zpabi_calloc__size_0,__zpabi_calloc__size_1,__zpabi_calloc__size_2,__zpabi_calloc__size_3
 ; call return_nested_struct -> calloc
 ; item return_small_struct section=.text local=false zero=false
@@ -28,36 +32,14 @@ __local_return_nested_struct__1	EQU	$89
 return_small_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_small_struct__0
+   STX   __local_return_small_struct__1
    LDY   #$00
    STY   __local_return_small_struct__i_3
-   LDY   #$03
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STX   DPTR+1
    LDA   #$65
-   LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_return_small_struct__0),Y
    LDA   #$66
    INY
    STA   (DPTR),Y
@@ -70,49 +52,14 @@ return_small_struct:
    LDA   #$00
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 return_nested_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_nested_struct__2
+   STX   __local_return_nested_struct__3
    LDA   @3.ret+8
-   STA   __local_return_nested_struct__1
    ORA   @3.ret+9
    BNE   .if_end@0
    LDA   #$01
@@ -131,10 +78,8 @@ return_nested_struct:
    TXA
    STA   @3.ret+9
    STA   __local_return_nested_struct__1
-   STA   DPTR+1
    LDA   @3.ret+8
    STA   __local_return_nested_struct__0
-   STA   DPTR
    LDA   #$0C
    LDY   #$00
    STA   (__local_return_nested_struct__0),Y
@@ -149,15 +94,13 @@ return_nested_struct:
    INY
    STA   (__local_return_nested_struct__0),Y
 .if_end@0:
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   __local_return_nested_struct__2
    STA   DPTR
-   INY
-   LDA   (FP),Y
+   LDA   __local_return_nested_struct__3
    STA   DPTR+1
    LDA   @3.ret
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_return_nested_struct__2),Y
    LDA   @3.ret+1
    INY
    STA   (DPTR),Y
@@ -200,23 +143,6 @@ return_nested_struct:
    LDA   @3.ret+14
    INY
    STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 @3.ret:

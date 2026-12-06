@@ -26,11 +26,9 @@ DISK_VM_ZP	EQU	$50
 __zpabi_modify_current_stats__add	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
-__zpabi_validate_input__o_0	EQU	$80
 __local_format_scenario_disk__tries	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
-__zpabi_validate_input__o_1	EQU	$81
 __local_transfer_game_data__0	EQU	$82
 __local_verify_disk_signature__tries	EQU	$83
 __local_input_loop__m	EQU	$84
@@ -314,7 +312,6 @@ WAIT	EQU	$FCA8
 ; ext WAIT params=__zpabi_WAIT__a param_regs=A
 ; ext adj_drop_dec params=
 ; ext adj_drop_inc params=
-; ext advance_sector params=
 ; ext ai_choose_target params=
 ; ext anim_check_frame params=
 ; ext anim_tick_and_wait params=
@@ -327,33 +324,27 @@ WAIT	EQU	$FCA8
 ; ext auto_heal params=
 ; ext border_anim_step params=
 ; ext browse_handler params=
-; ext call_input_init params=__zpabi_call_input_init__init param_regs=A
-; ext char_select_patch params=__zpabi_char_select_patch__home_enabled,__zpabi_char_select_patch__here_enabled param_regs=A,X
 ; ext check_adjacent_threats params=__zpabi_check_adjacent_threats__pos param_regs=A
 ; ext check_at_boundary params=__zpabi_check_at_boundary__pos param_regs=A
 ; ext check_attack_eligible params= carry=true
 ; ext check_can_leave params= carry=true
 ; ext check_encounter params=__zpabi_check_encounter__pos param_regs=A
 ; ext check_hostile params=__zpabi_check_hostile__other_0,__zpabi_check_hostile__other_1 param_regs=A,X carry=true
-; ext check_joystick params=
 ; ext check_scene_events params=
 ; ext check_threats_here params=
 ; ext clamp_char_field params=
 ; ext classify_entity_type params=__zpabi_classify_entity_type__e_0,__zpabi_classify_entity_type__e_1 param_regs=A,X
-; ext clear_input_buffer params=
 ; ext clear_map params=
 ; ext clear_restricted params=
 ; ext cold_restart params=
 ; ext colrow_to_pos params=__zpabi_colrow_to_pos__col,__zpabi_colrow_to_pos__row param_regs=A,X
 ; ext commit_move params=
-; ext copy_record_data params=__zpabi_copy_record_data__o_0,__zpabi_copy_record_data__o_1 param_regs=A,X
 ; ext dec_threshold_wrap params=
 ; ext delay_with_animation params=
 ; ext disk_read params= carry=true
 ; ext disk_write params= carry=true
 ; ext dispatch_on_mode params=
 ; ext display_char_stats params=
-; ext display_insert_msg params=
 ; ext display_message params=__zpabi_display_message__index param_regs=A
 ; ext display_message_loop params=__zpabi_display_message_loop__msg_0,__zpabi_display_message_loop__msg_1 param_regs=A,X
 ; ext display_shop params=__zpabi_display_shop__ev_0,__zpabi_display_shop__ev_1 param_regs=A,X
@@ -361,7 +352,6 @@ WAIT	EQU	$FCA8
 ; ext draw_blink_alt params=
 ; ext draw_blink_normal params=
 ; ext draw_char_at_pos params=__zpabi_draw_char_at_pos__pos param_regs=A
-; ext draw_input_options params=
 ; ext drop_gold_exec params=
 ; ext enter_combat_state params=__zpabi_enter_combat_state__pos param_regs=A
 ; ext enter_location params=
@@ -375,7 +365,6 @@ WAIT	EQU	$FCA8
 ; ext first_group_member params=
 ; ext flush_pending_xp params=
 ; ext font_pos_to_text_pos params=
-; ext format_disk_track params=
 ; ext game_init params=
 ; ext get_char_record params=__zpabi_get_char_record__index param_regs=A
 ; ext get_entity_fontchar params=__zpabi_get_entity_fontchar__e_0,__zpabi_get_entity_fontchar__e_1 param_regs=A,X
@@ -396,7 +385,6 @@ WAIT	EQU	$FCA8
 ; ext load_char_to_fa params=__zpabi_load_char_to_fa__index param_regs=A
 ; ext main params=
 ; ext manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from param_regs=A,X
-; ext menu_settings_init params=
 ; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,
 ; ext next_group_member params=
 ; ext npc_move_ai params=
@@ -417,7 +405,6 @@ WAIT	EQU	$FCA8
 ; ext random_in_range params=__zpabi_random_in_range__limit param_regs=A
 ; ext render_font_char params=
 ; ext render_font_char_direct params=__zpabi_render_font_char_direct__charset_sel param_regs=A
-; ext render_input_buffer params=
 ; ext reorder_char params=__zpabi_reorder_char__m_0,__zpabi_reorder_char__m_1 param_regs=A,X
 ; ext reorder_current_char params=
 ; ext reset_turn_pos params=
@@ -431,7 +418,6 @@ WAIT	EQU	$FCA8
 ; ext select_someone_else params=
 ; ext set_blink_target params=
 ; ext set_char_state params=__zpabi_set_char_state__state param_regs=A
-; ext set_cursor_pos params=__zpabi_set_cursor_pos__pos param_regs=A
 ; ext set_cursor_row21 params=
 ; ext set_inverse_video params=
 ; ext set_restricted params=
@@ -440,7 +426,6 @@ WAIT	EQU	$FCA8
 ; ext settings_display_init params=
 ; ext setup_char_sprite params=
 ; ext setup_scene_display params=
-; ext setup_slot_iob params=
 ; ext setup_text_pos params=__zpabi_setup_text_pos__name_0,__zpabi_setup_text_pos__name_1 param_regs=A,X
 ; ext setup_text_pos_col20 params=__zpabi_setup_text_pos_col20__name_0,__zpabi_setup_text_pos_col20__name_1 param_regs=A,X
 ; ext shop_buy_handler params=
@@ -455,10 +440,8 @@ WAIT	EQU	$FCA8
 ; ext trigger_scene_event params=__zpabi_trigger_scene_event__ev_0,__zpabi_trigger_scene_event__ev_1 param_regs=A,X
 ; ext tune_player params=__zpabi_tune_player__tune,__zpabi_tune_player__strength param_regs=A,X
 ; ext update_event_list params=__zpabi_update_event_list__pos,__zpabi_update_event_list__value_0,__zpabi_update_event_list__value_1 param_regs=A,,
-; ext validate_input params=__zpabi_validate_input__dir,__zpabi_validate_input__o_0,__zpabi_validate_input__o_1 param_regs=A,,
 ; ext verify_disk_io params=
 ; ext verify_integrity params=
-; ext write_disk_signature params=
 ; call cancel_scenario -> ensure_game_disk
 ; call char_select_here -> enter_char_select
 ; call char_select_home -> char_select_here

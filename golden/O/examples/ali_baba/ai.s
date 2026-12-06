@@ -261,13 +261,11 @@ WAIT	EQU	$FCA8
 ; ext anim_tick_and_wait params=
 ; ext appearance_to_fontchar params=__zpabi_appearance_to_fontchar__appearance param_regs=A
 ; ext apply_damage_to_current params=__zpabi_apply_damage_to_current__damage param_regs=A
-; ext apply_shop_effect params=__zpabi_apply_shop_effect__n param_regs=A
 ; ext attack_down params=
 ; ext attack_left params=
 ; ext attack_right params=
 ; ext attack_up params=
 ; ext auto_heal params=
-; ext award_xp params=__zpabi_award_xp__n param_regs=A
 ; ext border_anim_step params=
 ; ext cancel_scenario params=
 ; ext char_select_here params=
@@ -292,7 +290,6 @@ WAIT	EQU	$FCA8
 ; ext commit_move params=
 ; ext configure_input params=
 ; ext continue_game params=
-; ext current_slot params=
 ; ext dec_threshold_wrap params=
 ; ext delay_with_animation params=
 ; ext disk_read params= carry=true
@@ -340,7 +337,6 @@ WAIT	EQU	$FCA8
 ; ext init_world params=
 ; ext input_loop params=__zpabi_input_loop__m_0,__zpabi_input_loop__m_1 param_regs=A,X
 ; ext integrity_fail params=
-; ext join_party params=
 ; ext load_char_name_ptr params=
 ; ext load_char_to_fa params=__zpabi_load_char_to_fa__index param_regs=A
 ; ext main params=
@@ -356,7 +352,6 @@ WAIT	EQU	$FCA8
 ; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,
 ; ext next_group_member params=
 ; ext num_to_decimal params=__zpabi_num_to_decimal__value_0,__zpabi_num_to_decimal__value_1,__zpabi_num_to_decimal__out_0,__zpabi_num_to_decimal__out_1 param_regs=A,X,,
-; ext pending_xp params=__zpabi_pending_xp__armor param_regs=A
 ; ext pick_random_member params=
 ; ext pickup_treasure params=__zpabi_pickup_treasure__ev_0,__zpabi_pickup_treasure__ev_1 param_regs=A,X
 ; ext pos_to_colrow params=__zpabi_pos_to_colrow__pos param_regs=A

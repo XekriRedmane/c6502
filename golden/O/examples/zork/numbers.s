@@ -70,11 +70,9 @@ ZCHAR_SCRATCH1	EQU	$D3
 ZCHAR_SCRATCH2	EQU	$DA
 __zpabi_check_sign__b_0	EQU	$E0
 __zpabi_cout_string__s_0	EQU	$E0
-__zpabi_mulu16__b_0	EQU	$E0
 __zpabi_print_ascii_string__s_0	EQU	$E0
 __zpabi_check_sign__b_1	EQU	$E1
 __zpabi_cout_string__s_1	EQU	$E1
-__zpabi_mulu16__b_1	EQU	$E1
 __zpabi_print_ascii_string__s_1	EQU	$E1
 Z_ABBREV_TABLE	EQU	$E2
 __zpabi_divu16__divisor_0	EQU	$E4
@@ -169,7 +167,6 @@ COUT1	EQU	$FDF0
 ; ext internal_error params=
 ; ext load_address params=__zpabi_load_address__addr_0,__zpabi_load_address__addr_1 param_regs=A,X
 ; ext load_packed_address params=__zpabi_load_packed_address__addr_0,__zpabi_load_packed_address__addr_1 param_regs=A,X
-; ext mulu16 params=__zpabi_mulu16__a_0,__zpabi_mulu16__a_1,__zpabi_mulu16__b_0,__zpabi_mulu16__b_1 param_regs=A,X,,
 ; ext new_line params=
 ; ext please_insert_save_diskette params=
 ; ext please_reinsert_game_diskette params=

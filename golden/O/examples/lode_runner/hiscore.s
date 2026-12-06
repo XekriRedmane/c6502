@@ -144,7 +144,6 @@ DISK_IO	EQU	$C088
 ; ext append_note params=__zpabi_append_note__pitch,__zpabi_append_note__duration param_regs=A,X
 ; ext bad_data_disk params=
 ; ext bcd_to_decimal2 params=__zpabi_bcd_to_decimal2__bcd param_regs=A
-; ext beats params=__zpabi_beats__entry_0,__zpabi_beats__entry_1 param_regs=A,X
 ; ext beep params=
 ; ext char_to_sprite_num params=__zpabi_char_to_sprite_num__c param_regs=A
 ; ext check_for_input params=

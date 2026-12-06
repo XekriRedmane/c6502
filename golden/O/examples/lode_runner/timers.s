@@ -153,13 +153,10 @@ DISK_IO	EQU	$C088
 ; ext enable_next_level_ladders params=
 ; ext erase_guard params=
 ; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,
-; ext fill_hole params=__zpabi_fill_hole__i param_regs=A
-; ext guard_resurrections params=
 ; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
 ; ext hi_score_screen params=
 ; ext init_game_data params=
 ; ext iris_wipe params=
-; ext kill_guard_in_hole params=
 ; ext level_editor params=
 ; ext load_guard_data params=
 ; ext load_level params=__zpabi_load_level__verbatim param_regs=A

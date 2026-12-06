@@ -3171,7 +3171,7 @@ TEST_CASE("select_abi: test_carry_return_choice.TestGlobalChoice.test_static_lef
       "  ])\n"
       "  StaticVariable(\"g\" true UInt [ZeroInit(1)])\n"
       "])\n",
-      "{\"dict\": [[\"main\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [], \"addrs\": [], \"param_registers\": [], \"pinned\": []}}], [\"small\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [\"__zpabi_small__x\"], \"addrs\": [128], \"param_registers\": [\"A\"], \"pinned\": []}}]]}\n",
+      "{\"dict\": [[\"main\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [], \"addrs\": [], \"param_registers\": [], \"pinned\": []}}]]}\n",
       "");
 }
 
@@ -3639,7 +3639,7 @@ TEST_CASE("select_abi: test_zp_local_allocation.TestUnitFallback.test_register_p
       "  ])\n"
       "  StaticVariable(\"pool\" true Pointer [ZeroInit(128)])\n"
       "])\n",
-      "{\"dict\": [[\"f\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [\"__zpabi_f__a\", \"__zpabi_f__b\"], \"addrs\": [128, 129], \"param_registers\": [\"A\", \"X\"], \"pinned\": []}}], [\"main\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [], \"addrs\": [], \"param_registers\": [], \"pinned\": []}}], [\"g\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [\"__zpabi_g__x\"], \"addrs\": [128], \"param_registers\": [\"A\"], \"pinned\": []}}]]}\n",
+      "{\"dict\": [[\"f\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [\"__zpabi_f__a\", \"__zpabi_f__b\"], \"addrs\": [128, 129], \"param_registers\": [\"A\", \"X\"], \"pinned\": []}}], [\"main\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [], \"addrs\": [], \"param_registers\": [], \"pinned\": []}}]]}\n",
       "");
 }
 
@@ -3666,7 +3666,7 @@ TEST_CASE("select_abi: test_zp_local_allocation.TestUnitFallback.test_runs (call
       "  ])\n"
       "  StaticVariable(\"pool\" true Pointer [ZeroInit(128)])\n"
       "])\n",
-      "{\"dict\": [[\"f\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [\"__zpabi_f__a\", \"__zpabi_f__b\"], \"addrs\": [128, 129], \"param_registers\": [\"A\", \"X\"], \"pinned\": []}}], [\"main\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [], \"addrs\": [], \"param_registers\": [], \"pinned\": []}}], [\"g\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [\"__zpabi_g__x\"], \"addrs\": [128], \"param_registers\": [\"A\"], \"pinned\": []}}]]}\n",
+      "{\"dict\": [[\"f\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [\"__zpabi_f__a\", \"__zpabi_f__b\"], \"addrs\": [128, 129], \"param_registers\": [\"A\", \"X\"], \"pinned\": []}}], [\"main\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [], \"addrs\": [], \"param_registers\": [], \"pinned\": []}}]]}\n",
       "");
 }
 

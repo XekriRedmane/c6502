@@ -151,7 +151,6 @@ __local_write_to_sector__1	EQU	$E0
 __zpabi_check_sign__b_0	EQU	$E0
 __zpabi_copy_data_from_buff__dest_0	EQU	$E0
 __zpabi_copy_data_to_buff__src_0	EQU	$E0
-__zpabi_mulu16__b_0	EQU	$E0
 __zpabi_print_ascii_string__s_0	EQU	$E0
 __local_dec_var__0	EQU	$E1
 __local_inc_var__0	EQU	$E1
@@ -165,7 +164,6 @@ __local_write_to_sector__2	EQU	$E1
 __zpabi_check_sign__b_1	EQU	$E1
 __zpabi_copy_data_from_buff__dest_1	EQU	$E1
 __zpabi_copy_data_to_buff__src_1	EQU	$E1
-__zpabi_mulu16__b_1	EQU	$E1
 __zpabi_print_ascii_string__s_1	EQU	$E1
 Z_ABBREV_TABLE	EQU	$E2
 __rodata_size	EQU	$E2

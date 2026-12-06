@@ -223,7 +223,6 @@ WAIT	EQU	$FCA8
 ; ext attack_left params=
 ; ext attack_right params=
 ; ext attack_up params=
-; ext attract_screen params=
 ; ext auto_heal params=
 ; ext border_anim_step params=
 ; ext browse_handler params=
@@ -250,7 +249,6 @@ WAIT	EQU	$FCA8
 ; ext commit_move params=
 ; ext configure_input params=
 ; ext continue_game params=
-; ext dec_event_threshold params=
 ; ext delay_with_animation params=
 ; ext disk_read params= carry=true
 ; ext disk_write params= carry=true
@@ -291,7 +289,6 @@ WAIT	EQU	$FCA8
 ; ext hrcg_cout params=__zpabi_hrcg_cout__c param_regs=A
 ; ext hrcg_init params=
 ; ext idle_anim_handler params=
-; ext inc_event_threshold params=
 ; ext init_attack_display params=
 ; ext init_char_select params=
 ; ext init_drop_display params=
@@ -327,7 +324,6 @@ WAIT	EQU	$FCA8
 ; ext print_member_name params=
 ; ext print_mob_name params=
 ; ext print_string params=__zpabi_print_string__s_0,__zpabi_print_string__s_1 param_regs=A,X
-; ext process_mob_groups params=
 ; ext random_events params=
 ; ext random_in_range params=__zpabi_random_in_range__limit param_regs=A
 ; ext read_keyboard params=
@@ -363,7 +359,6 @@ WAIT	EQU	$FCA8
 ; ext setup_text_pos params=__zpabi_setup_text_pos__name_0,__zpabi_setup_text_pos__name_1 param_regs=A,X
 ; ext setup_text_pos_col20 params=__zpabi_setup_text_pos_col20__name_0,__zpabi_setup_text_pos_col20__name_1 param_regs=A,X
 ; ext shop_buy_handler params=
-; ext show_idle_status params=
 ; ext show_locked_msg params=
 ; ext slot_dec_enter params=
 ; ext slot_dec_reenter params=
@@ -371,7 +366,6 @@ WAIT	EQU	$FCA8
 ; ext slot_inc_reenter params=
 ; ext start_combat params=
 ; ext start_game_input params=
-; ext start_mob_turn params=
 ; ext step_prng params=
 ; ext teardown_input params=
 ; ext text_renderer params=

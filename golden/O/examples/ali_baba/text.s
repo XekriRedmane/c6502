@@ -344,7 +344,6 @@ WAIT	EQU	$FCA8
 ; ext menu_see_your_lot params=
 ; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,
 ; ext next_group_member params=
-; ext next_string params=__zpabi_next_string__s_0,__zpabi_next_string__s_1 param_regs=A,X
 ; ext npc_move_ai params=
 ; ext pick_random_member params=
 ; ext pickup_treasure params=__zpabi_pickup_treasure__ev_0,__zpabi_pickup_treasure__ev_1 param_regs=A,X
@@ -373,7 +372,6 @@ WAIT	EQU	$FCA8
 ; ext set_blink_target params=
 ; ext set_char_state params=__zpabi_set_char_state__state param_regs=A
 ; ext set_restricted params=
-; ext set_text_window_scroll params=
 ; ext settings_danger_down params=
 ; ext settings_danger_up params=
 ; ext settings_display_init params=

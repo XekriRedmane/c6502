@@ -1,7 +1,5 @@
 # cpp/src/binutils/CLAUDE.md
 
-[README.md](README.md) describes the files, the object format, the
-relocations, the addressing modes across units, and the disassembly.
 This file holds what a change here has to keep or update.
 
 - The usage and messages of `c6502cpp nm` and `c6502cpp objdump` name
@@ -12,7 +10,7 @@ This file holds what a change here has to keep or update.
   records in cpp/tests/frozen/binutils/. `check-frozen` has no
   `--update`, and no other tool writes the records, so a change made
   on purpose needs the record's output written by hand or the record
-  dropped (cpp/README.md, "The frozen captures").
+  dropped (cpp/src/frozen.h gives the format).
 - An executable has to hold the bytes dasm would assemble from the
   units' text with the program's addresses. `ld::relax` and
   `reassemble` together give that, and `relax` relies on deleting

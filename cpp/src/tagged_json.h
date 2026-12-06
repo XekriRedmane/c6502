@@ -1,8 +1,7 @@
 // The tagged JSON of tools/capture_passes.py's `encode`, read into the
 // C++ forms of the compile's tables and written back as Python's
-// `json.dumps(encode(v))` writes it, byte for byte. cpp/README.md ("The
-// compile's tables") describes the representation, and the capture
-// harness's docstring each form: JSON's own values for None, bools,
+// `json.dumps(encode(v))` writes it, byte for byte. The capture
+// harness's docstring described each form: JSON's own values for None, bools,
 // ints, strings, and lists, `{"tuple": [...]}`, `{"set": [...]}` sorted
 // by the elements' JSON, `{"dict": [[k, v], ...]}`, `{"range": [start,
 // stop, step]}`, `{"float": bits}`, `{"asdl": module, "dump": text}`,

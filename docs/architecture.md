@@ -8,13 +8,9 @@ can be read without the others, so a reader looking for one stage
 can go straight to it.
 
 The compiler is written in C++, in cpp/, whose build makes the
-executable `c6502cpp`. The "Layout"
-section of [../cpp/README.md](../cpp/README.md) lists the C++ files,
-the README.md of each directory has the details of its modules, and
-the comments at the top of the larger files describe their own
-lowerings. The optimizer has its own index,
-[optimizations/README.md](optimizations/README.md), and the calling
-conventions have [calling_conventions.md](calling_conventions.md).
+executable `c6502cpp`. The comments at the top of the larger files
+describe their own lowerings, and the calling conventions have
+[calling_conventions.md](calling_conventions.md).
 
 ## The pipeline
 
@@ -132,16 +128,16 @@ is why it isn't a box of its own.
 | Stage | Module | Detail |
 |---|---|---|
 | Preprocessing | `cpp/src/preprocessor.cpp`, `pcpp_*.cpp` | A port of pcpp. `include/` is on the search path. Flags `c6502cpp compile` doesn't know are passed to it. In `#if`, `true` is 1 and `false` is 0, as in C23, and each `_Bool` gets a warning (`cpp/src/diagnostics.h`). |
-| Parsing | `cpp/src/parser*.cpp`, `cpp/generated/c99_lalr.cpp`, `cpp/src/lexer.cpp` | LALR, with the AST built as each rule reduces, so that `typedef` names are known while parsing. See "Parser" in [../cpp/src/README.md](../cpp/src/README.md). |
-| Name resolution | `cpp/src/passes/identifier_resolution.cpp`, `string_lifting.cpp`, `label_resolution.cpp`, `loop_labeling.cpp` | [../cpp/src/passes/README.md](../cpp/src/passes/README.md), passes 2 to 5. string_lifting first rewrites designated initializers into positional lists (`cpp/src/passes/designators.cpp`). |
-| Type checking | `cpp/src/passes/type_checker*.cpp` | Promotions, conversions, and the symbol table. [../cpp/src/passes/README.md](../cpp/src/passes/README.md), pass 6 |
+| Parsing | `cpp/src/parser*.cpp`, `cpp/generated/c99_lalr.cpp`, `cpp/src/lexer.cpp` | LALR, with the AST built as each rule reduces, so that `typedef` names are known while parsing. |
+| Name resolution | `cpp/src/passes/identifier_resolution.cpp`, `string_lifting.cpp`, `label_resolution.cpp`, `loop_labeling.cpp` | string_lifting first rewrites designated initializers into positional lists (`cpp/src/passes/designators.cpp`). |
+| Type checking | `cpp/src/passes/type_checker*.cpp` | Promotions, conversions, and the symbol table. |
 | Translation to TAC | `cpp/src/c99_to_tac*.cpp` | The comment at the top of `c99_to_tac.cpp` maps each C construct to TAC. |
 | Translation to asm | `cpp/src/tac_to_asm*.cpp` | The comment at the top of `tac_to_asm.cpp` gives each lowering and each helper's layout. |
-| Pseudoregister replacement | `cpp/src/passes/replace_pseudoregisters.cpp` | [../cpp/src/passes/README.md](../cpp/src/passes/README.md), pass 9 |
-| The optimizer | `cpp/src/passes/translate_for_codegen.cpp`, `optimized_front.cpp`, `optimized_asm.cpp`, and the rest of `cpp/src/passes/` | [optimizations/README.md](optimizations/README.md) |
-| Lowering to asm2 | `cpp/src/passes/asm_to_asm2.cpp` | [../cpp/src/passes/README.md](../cpp/src/passes/README.md), pass 10 |
+| Pseudoregister replacement | `cpp/src/passes/replace_pseudoregisters.cpp` | Replaces each `Pseudo` operand with a concrete operand and lays out each function's frame. |
+| The optimizer | `cpp/src/passes/translate_for_codegen.cpp`, `optimized_front.cpp`, `optimized_asm.cpp`, and the rest of `cpp/src/passes/` | `pass_order::listing()` (`cpp/src/pass_order.h`) gives the order of the passes, and `c6502cpp pass-order` prints it. |
+| Lowering to asm2 | `cpp/src/passes/asm_to_asm2.cpp` | Expands the compound nodes, such as `FunctionPrologue` and `Ret`, into 6502 instructions. |
 | Emit | `cpp/src/asm_emit.cpp` | The comment at the top of the file gives the text for each instruction. |
-| Assembling | `cpp/src/binutils/assembler.cpp`, `cpp/src/binutils/elf.cpp` | [../cpp/src/binutils/README.md](../cpp/src/binutils/README.md) |
+| Assembling | `cpp/src/binutils/assembler.cpp`, `cpp/src/binutils/elf.cpp` | The object is an ELF32 file, which `cpp/src/binutils/elf.h` describes. |
 | Linking | `cpp/src/passes/linker.cpp`, `cpp/src/passes/link_layout.cpp`, `cpp/src/binutils/ld.cpp` | [linker_scripts.md](linker_scripts.md) and "Linking" below |
 
 The simulator's harness (`build_source_sim` in
@@ -317,8 +313,8 @@ example.
 [calling_conventions.md](calling_conventions.md) traces a call
 through each convention, with the frame's layout, the prologue, and
 the epilogue. The selection rules and the allocation of zp_abi slots
-and private pools are under "Call-graph-disjoint ZP allocation" in
-[../cpp/src/passes/README.md](../cpp/src/passes/README.md), and
+and private pools are in `cpp/src/passes/abi_selection.cpp`,
+`zp_slot_allocation.cpp`, and `zp_local_allocation.cpp`, and
 [leaf_zp_abi.md](leaf_zp_abi.md) describes the design of the
 convention.
 
@@ -407,7 +403,7 @@ allocates zero page from it.
 
 Each object holds one section for each function and object, its
 symbols, its relocations, the link metadata, and the assembly text it
-came from ([../cpp/src/binutils/README.md](../cpp/src/binutils/README.md)). The
+came from (`cpp/src/binutils/elf.h`). The
 linker treats every unit's zero-page slots as unplaced and places
 them again for the whole program, in this order.
 

@@ -3,8 +3,7 @@
 // Python compiler, one .xz archive per function under
 // cpp/tests/frozen/<kind>/, which
 // `c6502cpp check-frozen` unpacks into capture directories and checks
-// with `check-captures` and `check-binutils` (cpp/README.md, "The
-// frozen captures").
+// with `check-captures` and `check-binutils`.
 #pragma once
 
 #include <filesystem>

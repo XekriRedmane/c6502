@@ -1,23 +1,19 @@
 # cpp/src/passes/CLAUDE.md
 
-[README.md](README.md) describes the passes in this directory, and
-[docs/optimizations/](../../../docs/optimizations/README.md) has a
-document for each optimization. This file holds the rules for
-changing the passes that the code doesn't show.
+This file holds the rules for changing the passes that the code
+doesn't show.
 
 ## Adding or moving a pass
 
-- A new optimization needs a document in docs/optimizations/, an
-  entry in both of that README's indexes, and its module in
-  `kModules` in cpp/tests/test_optimization_docs.cpp
+- A new optimization needs a document in docs/optimizations/ and its
+  module in `kModules` in cpp/tests/test_optimization_docs.cpp
   ([docs/CLAUDE.md](../../../docs/CLAUDE.md)). The test reads the
-  order from `pass_order::listing()`, so it fails when a pass moves
-  and the "Pipeline order" list doesn't.
-- A peephole goes in `peephole_sweep` in peephole_fixedpoint.cpp, at
-  the place the docs list gives it. The fixed point compares whole
-  programs, so a pass that finds nothing has to return a program equal
-  to its input. One that reports a change it didn't make runs the
-  loop into `kPeepholeFixedpointCap` and an `InternalError`.
+  passes from `pass_order::listing()`.
+- A peephole goes in `peephole_sweep` in peephole_fixedpoint.cpp. The
+  fixed point compares whole programs, so a pass that finds nothing
+  has to return a program equal to its input. One that reports a
+  change it didn't make runs the loop into `kPeepholeFixedpointCap`
+  and an `InternalError`.
 
 ## Order that the code depends on
 
@@ -57,7 +53,7 @@ changing the passes that the code doesn't show.
   its `SED` and `CLD`.
 - Every pass that walks the call graph takes its edges from
   call_edges.h (`graph_calls`), so a call that abandons its caller is
-  left out everywhere alike. README.md lists the callers.
+  left out everywhere alike.
 - Every pass that keeps a value in X or Y across a call asks
   `asm_liveness.call_preserves`.
 - A pass that follows what Y holds counts an operand lowered with an
@@ -96,6 +92,19 @@ changing the passes that the code doesn't show.
   the expansion of `FunctionPrologue` and `Ret` in asm_to_asm2.cpp,
   and the two change together. `expand_long_branches` measures with
   `sim::instruction_size`, so a mismatch puts a branch out of reach.
+
+## Pitfalls of C++
+
+- A dispatch on several constructors is a `switch (ir::kind(x))` with
+  a `std::get` in each case. A helper of `asm_remat` written as
+  `std::visit` with a generic lambda was miscompiled by the Release
+  build of MSVC 19.36, which ran it as if the lambda returned false
+  for a `Sub` into A. GCC 12.2, MSVC's Debug build, and Clang with
+  `-fsanitize=address,undefined` ran the same source correctly.
+- A map that a pass iterates is a vector of pairs or an `OrderedMap`.
+  `std::unordered_map` iterates in an order that differs between
+  standard libraries, and the order of a pass's work shows in its
+  output.
 
 ## Decisions that look wrong
 

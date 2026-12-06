@@ -33,8 +33,8 @@ golden/O.txt holds each unit's `-S -O` text and golden/links.txt each
 linked program's digest. The plays of each game on a stand-in Apple II
 read files from its reverse-engineering project, which isn't in this
 repository, and the root README's "Running the tests" gives the
-variables that name them. [tests/README.md](../tests/README.md) has
-more on the tests that play them.
+variables that name them. cpp/tests/test_zork_interpreter_sim.cpp,
+test_lode_runner_sim.cpp, and test_ali_baba_sim.cpp play them.
 
 [zork/](zork/README.md) is all of `output/main.asm` of
 https://github.com/XekriRedmane/zorki-r15-reveng, Zork I's (r15) whole

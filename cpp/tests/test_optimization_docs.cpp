@@ -1,11 +1,7 @@
-// Checks docs/optimizations/README.md against the pipeline code, as
-// tests/test_optimization_docs.py did. The README lists every
-// optimization twice, alphabetically and in pipeline order. These cases
-// fail when a document is added without an index entry, when an index
-// entry has no document, and when a pass is added to or moved within
-// the pipeline without the pipeline-order list being updated to match.
+// Checks that each pass of the optimizer's drivers has a module with a
+// source and a document in docs/optimizations/.
 //
-// The order of the passes comes from `pass_order::listing()`
+// The passes come from `pass_order::listing()`
 // (src/pass_order.h), which `c6502cpp pass-order` prints. A pass is
 // matched to its document through its module in `kModules`, a dotted
 // name for the C++ source of the same path under cpp/src that defines
@@ -15,7 +11,6 @@
 #include <algorithm>
 #include <filesystem>
 #include <map>
-#include <regex>
 #include <set>
 #include <sstream>
 #include <string>
@@ -244,95 +239,25 @@ std::vector<std::string> modules_of(const Entry& entry) {
   return it->second;
 }
 
-// Returns the document stems of the passes `entries`, in order, with
-// each run of one stem collapsed, since one document can cover several
-// passes that run back to back (the carry-return peepholes).
-std::vector<std::string> stems(const std::vector<Entry>& entries) {
-  std::vector<std::string> out;
-  for (const Entry& e : entries) {
-    for (const std::string& m : modules_of(e)) {
-      const std::string s = doc_stem(m);
-      if (!s.empty() && (out.empty() || out.back() != s)) out.push_back(s);
-    }
-  }
-  return out;
-}
-
-bool is_subsequence(const std::vector<std::string>& needle, const std::vector<std::string>& hay) {
-  auto it = hay.begin();
-  for (const std::string& n : needle) {
-    it = std::find(it, hay.end(), n);
-    if (it == hay.end()) return false;
-    ++it;
-  }
-  return true;
-}
-
-// The README's lists as document stems: the alphabetical list, the
-// pipeline order up to the peephole fixed point, and the fixed point's
-// sweep, and the stems of the documents.
-struct Readme {
-  std::vector<std::string> alpha, order, peephole, docs;
+// The modules of the passes that have no document of their own: the
+// drivers, the SSA round trip's construction, liveness, interference,
+// and destruction, and the expansion of long branches, which make the
+// optimizations possible without being one.
+const std::set<std::string> kNoDocument = {
+    "passes.long_branches",
+    "passes.optimization.optimizer",
+    "passes.optimization_asm.interference",
+    "passes.optimization_asm.liveness",
+    "passes.optimization_asm.optimizer",
+    "passes.optimization_asm.ssa_construction",
+    "passes.optimization_asm.ssa_destruction",
 };
-
-std::vector<std::string> links(const std::string& text) {
-  static const std::regex link(R"(\]\(([a-z0-9_]+)\.md\))");
-  std::vector<std::string> out;
-  for (auto it = std::sregex_iterator(text.begin(), text.end(), link);
-       it != std::sregex_iterator(); ++it) {
-    out.push_back((*it)[1]);
-  }
-  return out;
-}
-
-Readme read_readme() {
-  const std::string text = suite::read_repo_file("docs/optimizations/README.md");
-  const std::size_t alpha = text.find("## Alphabetical list");
-  const std::size_t order = text.find("## Pipeline order");
-  const std::size_t peep =
-      text.find("The peephole fixed point (cpp/src/passes/peephole_fixedpoint.cpp)");
-  const std::size_t unopt = text.find("### Without `-O`");
-  REQUIRE(alpha != std::string::npos);
-  REQUIRE(order != std::string::npos);
-  REQUIRE(peep != std::string::npos);
-  REQUIRE(unopt != std::string::npos);
-  Readme r;
-  r.alpha = links(text.substr(alpha, order - alpha));
-  r.order = links(text.substr(order, peep - order));
-  r.peephole = links(text.substr(peep, unopt - peep));
-  for (const auto& f : std::filesystem::directory_iterator(docs_dir())) {
-    if (f.path().extension() == ".md" && f.path().filename() != "README.md") {
-      r.docs.push_back(f.path().stem().string());
-    }
-  }
-  std::sort(r.docs.begin(), r.docs.end());
-  return r;
-}
-
-std::string joined(const std::vector<std::string>& v) {
-  std::string out;
-  for (const auto& s : v) out += (out.empty() ? "" : " ") + s;
-  return out;
-}
 
 }  // namespace
 
-TEST_CASE("optimization_docs: every document is in the alphabetical list once") {
-  Readme r = read_readme();
-  std::sort(r.alpha.begin(), r.alpha.end());
-  CHECK(r.alpha == r.docs);
-}
-
-TEST_CASE("optimization_docs: every document is in the pipeline order") {
-  const Readme r = read_readme();
-  std::set<std::string> both(r.order.begin(), r.order.end());
-  both.insert(r.peephole.begin(), r.peephole.end());
-  CHECK(std::vector<std::string>(both.begin(), both.end()) == r.docs);
-}
-
 TEST_CASE("optimization_docs: every pass has a module with a source") {
-  // A pass added to a driver needs its module in `kModules` before the
-  // other cases can place it, and the module names a C++ source.
+  // A pass added to a driver needs its module in `kModules`, and the
+  // module names a C++ source.
   for (const auto& [driver, entries] : pass_order()) {
     for (const Entry& entry : entries) {
       for (std::string module : modules_of(entry)) {
@@ -345,47 +270,14 @@ TEST_CASE("optimization_docs: every pass has a module with a source") {
   }
 }
 
-TEST_CASE("optimization_docs: the peephole list matches the fixed point") {
-  const Readme r = read_readme();
-  CHECK(r.peephole == stems(pass_order()["peephole"]));
-}
-
-TEST_CASE("optimization_docs: the TAC driver's order is the README's") {
-  const Readme r = read_readme();
-  const std::vector<std::string> s = stems(pass_order()["tac"]);
-  CHECK_MESSAGE(is_subsequence(s, r.order),
-                "TAC driver order " << joined(s) << " isn't in the README's order");
-}
-
-TEST_CASE("optimization_docs: the asm optimizer's order is the README's") {
-  // `optimize_program` folds the const statics, runs the round trip of
-  // each function (`optimize_function`), and drops the dead statics.
-  const Readme r = read_readme();
-  auto order = pass_order();
-  const std::vector<Entry>& outer = order["asm_optimizer"];
-  std::vector<std::string> names;
-  for (const auto& e : outer) names.push_back(e.second);
-  REQUIRE(names == std::vector<std::string>{"fold_const_statics", "dead_static_elimination"});
-  std::vector<Entry> all{outer[0]};
-  const auto& fn = order["asm_optimizer.function"];
-  all.insert(all.end(), fn.begin(), fn.end());
-  all.push_back(outer[1]);
-  const std::vector<std::string> s = stems(all);
-  CHECK_MESSAGE(is_subsequence(s, r.order),
-                "asm optimizer order " << joined(s) << " isn't in the README's order");
-}
-
-TEST_CASE("optimization_docs: optimized_asm's order is the README's") {
-  // `optimized_asm` runs `optimized_front` (the TAC passes of
-  // `optimized_tac`, then code generation through `synthesize_prologue`)
-  // and then the back end's region.
-  const Readme r = read_readme();
-  auto order = pass_order();
-  std::vector<Entry> all = order["optimized_tac"];
-  for (const char* d : {"optimized_front", "optimized_asm"}) {
-    all.insert(all.end(), order[d].begin(), order[d].end());
+TEST_CASE("optimization_docs: every pass has a document") {
+  for (const auto& [driver, entries] : pass_order()) {
+    for (const Entry& entry : entries) {
+      for (const std::string& module : modules_of(entry)) {
+        if (kNoDocument.count(module) != 0) continue;
+        INFO(driver << " " << entry.second);
+        CHECK_MESSAGE(!doc_stem(module).empty(), module << " has no document");
+      }
+    }
   }
-  const std::vector<std::string> s = stems(all);
-  CHECK_MESSAGE(is_subsequence(s, r.order),
-                "optimized_asm order " << joined(s) << " isn't in the README's order");
 }

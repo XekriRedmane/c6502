@@ -5,6 +5,15 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned char g0 = 78;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 static int f5(int p0, unsigned char p1, unsigned long p2, int * pp, unsigned char py) {
     unsigned int l0 = ((((p1) <= (g0))) % ((((p1) * (p2))) | 1));
     signed char l1 = p1;
@@ -18,6 +27,7 @@ struct s3 f4(signed char p0, unsigned long p1, unsigned long p2, signed char p3)
     unsigned char l0 = ((signed char)(((p1) << ((p1) & 7))));
     long l1 = g0;
     unsigned long l2 = ((p0) * ((-p2)));
+    l1 += ssum("", (unsigned char)(((7) >> ((3) & 7)))) ^ sfwd((unsigned char)(((p0) <= (p3))), "\xC1\xFF");
     int box5 = (int)(l0);
     int (*fp)(int, unsigned char, unsigned long, int *, unsigned char) = f5;
     l0 ^= fp(((g0) >> ((l0) & 7)), p2, g0, &box5, ((p2) & (p1)));
@@ -40,17 +50,19 @@ long f3(unsigned char p0, long p1, unsigned char py) {
     g0 += l0;
     return ((((l0) * (p1))) >= (((g0) & (p1))));
 }
-signed char f2(unsigned long p0, unsigned long p1, unsigned char p2, long p3) {
+signed char f2(unsigned long p0, unsigned long p1, unsigned char p2, long p3, const char *ps [[c6502::inline_string]]) {
     unsigned int l0 = ((g0) != (((p0) > (3))));
     unsigned long l1 = p0;
     signed char l2 = (((~p0)) == (((0) != (p3))));
     register unsigned char ry = (unsigned char)(l0);
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return ((((p3) / ((p0) | 1))) / ((p1) | 1));
 }
 unsigned int f1(void) {
     signed char l0 = (((!g0)) && (((signed char)(g0))));
     int l1 = (((-l0)) || (l0));
     int l2 = ((((32767) & (g0))) < (l1));
+    l2 += ssum("HELLO", (unsigned char)(g0)) ^ sfwd((unsigned char)(((unsigned long)(32767))), "\x7F\x05x");
     l2 ^= f3(((l1) << ((l1) & 7)), ((l2) > (l0)), l1);
     g0 += l2;
     int box5 = (int)(l0);
@@ -62,8 +74,9 @@ unsigned int f1(void) {
 static int f0(unsigned char py) {
     unsigned int l0 = ((((g0) == (g0))) << ((((g0) & (g0))) & 7));
     l0 += py + (((g0) < (g0)));
+    l0 += ssum("HELLO", (unsigned char)(((unsigned long)(3)))) ^ sfwd((unsigned char)(l0), "");
     l0 ^= f3(l0, ((g0) / ((g0) | 1)), ((g0) * (7)));
-    l0 ^= f2(((unsigned int)(g0)), l0, ((3) || (g0)), g0);
+    l0 ^= f2(((unsigned int)(g0)), l0, ((3) || (g0)), g0, "\xC1\xFF");
     return ((((l0) + (l0))) / ((((g0) + (3))) | 1));
 }
 int main(void) {

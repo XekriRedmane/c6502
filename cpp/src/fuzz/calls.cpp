@@ -21,6 +21,26 @@ const std::map<std::string, int> kSize = {{"signed char", 1}, {"unsigned char", 
                                           {"long", 4},        {"unsigned long", 4}};
 
 constexpr const char* kPointer = "int *";
+constexpr const char* kString = "const char *";
+
+// The string literals passed to the inline-string parameters, among them
+// the empty string, a tab byte of Ultima I's text, and bytes with bit 7
+// set. None holds a NUL before its end, which the type checker rejects.
+const std::vector<std::string> kStrings = {"\"\"",          "\"A\"",       "\"HELLO\"",
+                                           "\"\\x7F\\x05x\"", "\"\\xC1\\xFF\"", "\"ab cd ef gh\""};
+
+// Two functions that take their string after the JSR, the second of
+// which passes its own string on to the first as its last action.
+constexpr const char* kStringFns =
+    "int ssum(const char *s [[c6502::inline_string]], unsigned char k) {\n"
+    "    int t = k;\n"
+    "    while (*s) t = t * 3 + (unsigned char)*s++;\n"
+    "    return t;\n"
+    "}\n"
+    "int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+    "    g0 += k;\n"
+    "    return ssum(s, k);\n"
+    "}";
 
 constexpr const char* kRec =
     "int rec(int d, int x) { if (d <= 0) return x & 255; "
@@ -271,13 +291,38 @@ GeneratedProgram make_program(Int seed) {
   const std::set<int> soft = soft_stack_functions(calls, calls_rec, pointer_called, saved_rec);
   auto reg_ok = [&](int i) { return soft.count(i) == 0; };
 
+  // The inline-string parameters come from a stream of their own too. A
+  // function -O gives zp_abi may take one, first or last, which needs
+  // zp_abi, and `ssum` and `sfwd` may be called from any function.
+  py_random::Random irng(seed * 67867967 + 13);
+  Generator igen(irng, types);
+  const bool use_string_fns = irng.random() < 0.3;
+  std::set<int> with_string;
+  for (int i = 0; i < n; ++i) {
+    if (reg_ok(i) && !pointer_called(i) && irng.random() < 0.3) {
+      std::vector<Param>& params = sigs[i].params;
+      const Param ps{kString, "ps"};
+      if (irng.random() < 0.5) {
+        params.insert(params.begin(), ps);
+      } else {
+        params.push_back(ps);
+      }
+      with_string.insert(i);
+    }
+  }
+
   std::vector<std::string> lines;
+  if (use_string_fns) lines.push_back(kStringFns);
   if (use_rec) lines.push_back(saved_rec ? kRecSaved : kRec);
   for (int i = n - 1; i >= 0; --i) {
     const std::vector<Param>& params = sigs[i].params;
     std::vector<std::string> decl;
     int reg_bytes = 0;
     for (const Param& p : params) {
+      if (p.type == kString) {
+        decl.push_back(p.type + p.name + " [[c6502::inline_string]]");
+        continue;
+      }
       std::string q;
       if (reg_ok(i) && p.type != kPointer && p.name != "py" && reg_bytes + size.at(p.type) <= 2 &&
           rng.random() < 0.4) {
@@ -289,7 +334,7 @@ GeneratedProgram make_program(Int seed) {
     std::vector<std::string> body;
     std::vector<std::string> vars;
     for (const Param& p : params) {
-      if (p.type != kPointer && p.name != "py") vars.push_back(p.name);
+      if (p.type != kPointer && p.type != kString && p.name != "py") vars.push_back(p.name);
     }
     vars.insert(vars.end(), globals.begin(), globals.end());
     const int n_locals = static_cast<int>(rng.randint(1, 4));
@@ -309,6 +354,16 @@ GeneratedProgram make_program(Int seed) {
     if (with_py.count(i) != 0) {
       body.push_back("    l0 += py + (" + ygen.expr(vars, 1) + ");");
     }
+    // A function that doesn't read its string still moves its return
+    // address past it.
+    if (with_string.count(i) != 0 && irng.random() < 0.8) {
+      body.push_back("    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;");
+    }
+    if (use_string_fns && irng.random() < 0.4) {
+      body.push_back("    " + irng.choice(locals_of(vars)) + " += ssum(" + irng.choice(kStrings) +
+                     ", (unsigned char)(" + igen.expr(vars, 1) + ")) ^ sfwd((unsigned char)(" +
+                     igen.expr(vars, 1) + "), " + irng.choice(kStrings) + ");");
+    }
     for (int j : calls[i]) {
       const std::string fj = "f" + std::to_string(j);
       const std::vector<Param>& cparams = sigs[j].params;
@@ -317,9 +372,10 @@ GeneratedProgram make_program(Int seed) {
       if (needs_box) body.push_back("    int " + box + " = (int)(l0);");
       std::vector<std::string> args;
       for (const Param& p : cparams) {
-        args.push_back(p.type == kPointer ? "&" + box
-                       : p.name == "py"   ? ygen.expr(vars, 1)
-                                          : gen.expr(vars, 1));
+        args.push_back(p.type == kPointer  ? "&" + box
+                       : p.type == kString ? irng.choice(kStrings)
+                       : p.name == "py"    ? ygen.expr(vars, 1)
+                                           : gen.expr(vars, 1));
       }
       std::string call = fj + "(" + join(args, ", ") + ")";
       if (pointer_called(j)) {
@@ -399,6 +455,8 @@ GeneratedProgram make_program(Int seed) {
     if (p.type == kPointer) {
       pre.push_back("    int mbox = 5;");
       margs.push_back("&mbox");
+    } else if (p.type == kString) {
+      margs.push_back(irng.choice(kStrings));
     } else if (p.name == "py") {
       margs.push_back(decimal(yrng.randint(0, 300)));
     } else {

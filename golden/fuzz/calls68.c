@@ -52,14 +52,15 @@ struct s1 f1(int * pp) {
     r.a = (unsigned char)(((3) & (ry)));
     return r;
 }
-static unsigned long f0(register unsigned int p0, long p1) {
+static unsigned long f0(const char *ps [[c6502::inline_string]], register unsigned int p0, long p1) {
     int l0 = p0;
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     l0 ^= f4(((p1) << ((g0) & 7)), ((p1) || (0)), ((1000) <= (p0)), ((p0) % ((3) | 1)));
     g0 += l0;
     return p1;
 }
 int main(void) {
-    long r = (long)f0(91, 29);
+    long r = (long)f0("\xC1\xFF", 91, 29);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));
 }

@@ -7,6 +7,15 @@ struct s5 { long a; unsigned char b; int c; };
 long g0 = 41;
 unsigned char g1 = 59;
 long g2 = 65;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 signed char f3(unsigned long p0, unsigned char p1, int p2, unsigned char py) {
     signed char l0 = ((((1) + (g0))) > (((100) & (g1))));
     unsigned int l1 = ((((signed char)(g1))) || (((g1) >> ((l0) & 7))));
@@ -19,6 +28,7 @@ struct s4 f2(void) {
     long l0 = ((((g2) <= (g2))) || (((g1) < (g2))));
     unsigned int l1 = ((((g1) >= (g1))) - (g2));
     long l2 = 0;
+    l2 += ssum("\x7F\x05x", (unsigned char)(l0)) ^ sfwd((unsigned char)(((g0) >= (l2))), "A");
     signed char (*fp)(unsigned long, unsigned char, int, unsigned char) = f3;
     l2 ^= fp(l1, ((g1) * (g2)), ((g0) & (l0)), ((l2) == (l1)));
     return (struct s4){(unsigned char)(((((unsigned char)(l2))) >= (((g1) || (l1))))), (int)(((((l0) % ((g0) | 1))) + (((l0) != (l0)))))};

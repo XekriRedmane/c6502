@@ -6,6 +6,15 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 long g0 = 39;
 int g1 = 58;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 unsigned long f4(long p0) {
     signed char l0 = (~((p0) && (p0)));
     unsigned int l1 = ((unsigned char)(((signed char)(p0))));
@@ -33,6 +42,7 @@ signed char f1(register unsigned char p0) {
     unsigned char l1 = p0;
     long l2 = g0;
     unsigned char l3 = ((((l1) != (l2))) / ((((g0) + (p0))) | 1));
+    l0 += ssum("A", (unsigned char)(((int)(g0)))) ^ sfwd((unsigned char)(((p0) || (g0))), "ab cd ef gh");
     for (int it = 0; it < 3; it++) { union u2 t0 = f3(((l1) <= (g0)), l0); l0 += ((long)t0.a + (long)t0.b) + it; }
     g0 += l0;
     l3 ^= f4(l0);

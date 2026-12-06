@@ -23,16 +23,17 @@ int f1(signed char p0, unsigned int p1, signed char p2, unsigned long p3) {
     unsigned char l3 = l2;
     return ((((0) >= (p2))) | (((2) / ((p1) | 1))));
 }
-unsigned int f0(int p0, unsigned int p1) {
+unsigned int f0(int p0, unsigned int p1, const char *ps [[c6502::inline_string]]) {
     signed char l0 = ((((p0) == (p0))) != (((g0) || (p0))));
     unsigned char l1 = ((1) * ((~l0)));
     int l2 = ((unsigned int)(((1) ^ (p1))));
     register unsigned char ry = (unsigned char)(l0);
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     l2 ^= f1(((l1) <= (g0)), ((l2) + (100)), ((l0) ^ (p0)), ((g0) * (1)));
     return ((((32767) * (l2))) & (((p0) >> ((3) & 7))));
 }
 int main(void) {
-    long r = (long)f0(65, 9);
+    long r = (long)f0(65, 9, "");
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));
 }

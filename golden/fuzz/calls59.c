@@ -5,12 +5,22 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned _BitInt(38) g0 = 5;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
 long f3(int * pp) {
     int l0 = ((unsigned long)(g0));
     _BitInt(5) l1 = ((l0) || (((l0) != (g0))));
     unsigned int l2 = l1;
     *pp += (int)(((l1) > (g0)));
+    l1 += ssum("", (unsigned char)(((g0) >= (g0)))) ^ sfwd((unsigned char)(((l1) ^ (l2))), "A");
     return ((((g0) ^ (g0))) < (((long)(l0))));
 }
 int f2(unsigned char p0, unsigned char p1, unsigned long p2, signed char p3, unsigned char py) {

@@ -28,17 +28,18 @@ union u2 f1(unsigned long p0, register signed char p1, long p2) {
     r.a = (int)(((int)(g0)));
     return r;
 }
-unsigned long f0(register unsigned char p0, unsigned long p1, unsigned long p2, unsigned int p3) {
+unsigned long f0(const char *ps [[c6502::inline_string]], register unsigned char p0, unsigned long p1, unsigned long p2, unsigned int p3) {
     int l0 = g0;
     int l1 = (((~p1)) == (((p0) % ((l0) | 1))));
     unsigned long l2 = ((((l0) >> ((p1) & 7))) - ((!l1)));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     for (int it = 0; it < 3; it++) { union u2 t0 = f1(p1, ((unsigned int)(l2)), ((g0) == (l0))); l1 += ((long)t0.a + (long)t0.b) + it; }
     g0 += l1;
     l2 += rec(3, (int)(((p2) ^ (p1))));
     return ((((32767) & (p3))) < (((255) == (255))));
 }
 int main(void) {
-    long r = (long)f0(60, 97, 66, 166);
+    long r = (long)f0("\xC1\xFF", 60, 97, 66, 166);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

@@ -38,19 +38,20 @@ bool f1(register int p0) {
     g1 += l2;
     return ((signed char)(((l0) || (l2))));
 }
-static unsigned long f0(void) {
+static unsigned long f0(const char *ps [[c6502::inline_string]]) {
     int l0 = g1;
     int l1 = g1;
     unsigned char l2 = ((((g1) == (l0))) & (((l1) != (g1))));
     long l3 = l1;
     register unsigned char ry = (unsigned char)(l0);
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     int box2 = (int)(l0);
     if (f2(&box2)) l1 += 3; else l1 ^= 5;
     l1 += box2;
     return ((((l1) - (g0))) > (0));
 }
 int main(void) {
-    long r = (long)f0();
+    long r = (long)f0("ab cd ef gh");
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

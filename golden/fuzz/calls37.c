@@ -7,11 +7,22 @@ struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 191;
 unsigned long g1 = 131;
 signed char g2 = 161;
-[[c6502::return_bool_in_carry]] static bool f2(int p0, unsigned long p1, unsigned char py) {
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
+[[c6502::return_bool_in_carry]] static bool f2(int p0, unsigned long p1, unsigned char py, const char *ps [[c6502::inline_string]]) {
     long l0 = ((long)(((g2) > (g0))));
     unsigned char l1 = ((unsigned long)(7));
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((signed char)(g2)));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    l0 += ssum("HELLO", (unsigned char)(((g1) >= (l1)))) ^ sfwd((unsigned char)(((g0) > (p0))), "\xC1\xFF");
     return ((g1) + (((p0) || (p1))));
 }
 static unsigned int f1(register unsigned char p0, register signed char p1, signed char p2, unsigned char py) {
@@ -20,7 +31,8 @@ static unsigned int f1(register unsigned char p0, register signed char p1, signe
     unsigned long l2 = l1;
     signed char l3 = ((p2) ^ (((0) - (p1))));
     l0 += py + (((l2) << ((g1) & 7)));
-    if (f2(((g1) == (g0)), ((l2) - (l3)), (-g1))) l1 += 3; else l1 ^= 5;
+    l0 += ssum("\x7F\x05x", (unsigned char)((!p1))) ^ sfwd((unsigned char)(((0) != (p1))), "");
+    if (f2(((g1) == (g0)), ((l2) - (l3)), (-g1), "HELLO")) l1 += 3; else l1 ^= 5;
     return ((((7) ^ (l1))) > (((g0) / ((100) | 1))));
 }
 static struct s4 f0(long p0, int p1, register unsigned int p2, unsigned char py) {
@@ -32,7 +44,7 @@ static struct s4 f0(long p0, int p1, register unsigned int p2, unsigned char py)
     l0 += py + ((!p1));
     for (int it = 0; it < 3; it++) l2 += (f1(((unsigned char)(7)), ((l2) * (g0)), l1, ((0) & (p2)))) + it;
     g0 += l2;
-    for (int it = 0; it < 3; it++) l1 += (f2(((l1) % ((p2) | 1)), ((1000) + (p1)), p1)) + it;
+    for (int it = 0; it < 3; it++) l1 += (f2(((l1) % ((p2) | 1)), ((1000) + (p1)), p1, "HELLO")) + it;
     struct s4 r;
     r.a = (unsigned char)(((3) <= (((l0) != (l3)))));
     r.b = (int)(p0);

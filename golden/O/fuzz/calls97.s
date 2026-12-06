@@ -2,6 +2,7 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+__local_f2__p0_1	EQU	$80
 __zpabi_f0__pp_0	EQU	$80
 __zpabi_f3__py	EQU	$80
 __local_f2__p0_0	EQU	$81
@@ -33,14 +34,13 @@ __local_f0__5	EQU	$93
 __local_f0__p0_0	EQU	$94
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1,__zpabi_f0__pp_0,__zpabi_f0__pp_1,__zpabi_f0__py locals=__local_f0__0,__local_f0__1,__local_f0__p1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__p0_1,__local_f0__5,__local_f0__p0_0 indirect=false in_cycle=false param_regs=A,X,Y,,, carry=true
-; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__py locals=__local_f2__p0_1,__local_f2__p0_0 indirect=false in_cycle=false param_regs=A,X,Y carry=true
+; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1,__zpabi_f0__pp_0,__zpabi_f0__pp_1,__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__0,__local_f0__1,__local_f0__p1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__p0_1,__local_f0__5,__local_f0__p0_0,__local_f0__6 indirect=false in_cycle=false param_regs=A,X,Y,,,,S,S carry=true
+; def f2 params=__zpabi_f2__ps_0,__zpabi_f2__ps_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__py locals=__local_f2__p0_1,__local_f2__p0_0,__local_f2__0 indirect=false in_cycle=false param_regs=S,S,A,X,Y carry=true
 ; def f3 params=__zpabi_f3__0_0,__zpabi_f3__0_1,__zpabi_f3__p0,__zpabi_f3__py locals=__local_f3__p0,__local_f3__r_6,__local_f3__0,__local_f3__1,__local_f3__r_4,__local_f3__r_3,__local_f3__r_2,__local_f3__r_1,__local_f3__r_0,__local_f3__2,__local_f3__3,__local_f3__4 indirect=false in_cycle=false param_regs=A,X,Y,
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__mbox,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
 ; call main -> f0
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
-; item f2@tail0 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item g0 section=.data local=false zero=false
@@ -132,15 +132,12 @@ f2:
    STA   __local_f2__p0_0
    TXA
    ORA   __local_f2__p0_0
-   JMP   f2@tail0
-
-f2@tail0:
-   SUBROUTINE
-
    BEQ   .cmp_end@4
-   SEC
-   RTS
+   LDA   #$01
 .cmp_end@4:
+   STA   __local_f2__p0_1
+   JSR   inline_str_ret
+   LDA   __local_f2__p0_1
    CMP   #$01
    RTS
 
@@ -255,7 +252,14 @@ f0:
    BNE   .shift_loop@16
 .shift_done@17:
    LDA   __local_f0__p0_0
-   JMP   f2@tail0
+   BEQ   .cmp_end@18
+   LDA   #$01
+.cmp_end@18:
+   STA   __local_f0__0
+   JSR   inline_str_ret
+   LDA   __local_f0__0
+   CMP   #$01
+   RTS
 
 main:
    SUBROUTINE
@@ -274,6 +278,7 @@ main:
    LDY   #$C4
    LDA   #$D8
    JSR   f0
+   DC.B  $41, $00
    LDA   #$00
    ROL
    STA   __local_main__4

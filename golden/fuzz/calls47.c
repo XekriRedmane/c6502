@@ -5,10 +5,20 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned int g0 = 141;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 static unsigned int f4(signed char p0) {
     long l0 = ((p0) ^ (((p0) >> ((g0) & 7))));
     long l1 = ((((g0) && (l0))) % ((((p0) || (g0))) | 1));
     unsigned int l2 = p0;
+    l2 += ssum("\xC1\xFF", (unsigned char)(((p0) ^ (p0)))) ^ sfwd((unsigned char)(((p0) < (l2))), "");
     return l2;
 }
 int f3(unsigned int p0, unsigned char p1, unsigned char p2, long p3, unsigned char py) {
@@ -27,6 +37,7 @@ static signed char f2(unsigned int p0, unsigned long p1, unsigned char py) {
     unsigned char l2 = ((((l0) + (32767))) <= (((p0) != (l1))));
     signed char l3 = (~((l2) >> ((l1) & 7)));
     l0 += py + (((3) >= (l2)));
+    l0 += ssum("\xC1\xFF", (unsigned char)(((l1) + (3)))) ^ sfwd((unsigned char)(((long)(l0))), "A");
     return ((((l3) || (g0))) - (((1) > (255))));
 }
 static struct s3 f1(void) {
@@ -44,6 +55,7 @@ static long f0(register unsigned int p0, long p1, signed char p2) {
     int l2 = ((((long)(p0))) << ((l0) & 7));
     unsigned long l3 = (((!p2)) != (g0));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += ssum("HELLO", (unsigned char)(((7) != (255)))) ^ sfwd((unsigned char)(((p2) << ((l3) & 7))), "\x7F\x05x");
     struct s3 t0 = f1();
     l3 ^= ((long)t0.a);
     l1 ^= f2(((p1) ^ (p1)), ((p2) * (p1)), ((p1) << ((p2) & 7)));

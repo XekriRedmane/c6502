@@ -316,7 +316,7 @@ TEST_CASE("translate_instruction: test_tac_to_asm.py::TestTranslateFunctionCall:
       {
         "AllocateStack(1)\n",
         "Mov(Imm(42) Stack(1) false)\n",
-        "Call(\"f\" [] [])\n",
+        "Call(\"f\" [] [] None)\n",
         "Mov(Reg(A) Pseudo(\"@0.t\" 0) false)\n"
       });
 }
@@ -332,7 +332,7 @@ TEST_CASE("translate_instruction: test_tac_to_asm.py::TestTranslateFunctionCall:
         "Mov(Imm(1) Stack(1) false)\n",
         "Mov(Imm(2) Stack(2) false)\n",
         "Mov(Imm(3) Stack(3) false)\n",
-        "Call(\"f\" [] [])\n",
+        "Call(\"f\" [] [] None)\n",
         "Mov(Reg(A) Pseudo(\"@0.t\" 0) false)\n"
       });
 }
@@ -344,7 +344,7 @@ TEST_CASE("translate_instruction: test_tac_to_asm.py::TestTranslateFunctionCall:
         "FunctionCall(\"f\" [] Var(\"@0.t\") false false)\n"
       },
       {
-        "Call(\"f\" [] [])\n",
+        "Call(\"f\" [] [] None)\n",
         "Mov(Reg(A) Pseudo(\"@0.t\" 0) false)\n"
       });
 }
@@ -358,7 +358,7 @@ TEST_CASE("translate_instruction: test_tac_to_asm.py::TestTranslateFunctionCall:
       {
         "AllocateStack(1)\n",
         "Mov(Pseudo(\"@0.x\" 0) Stack(1) false)\n",
-        "Call(\"f\" [] [])\n",
+        "Call(\"f\" [] [] None)\n",
         "Mov(Reg(A) Pseudo(\"@1.t\" 0) false)\n"
       });
 }

@@ -722,6 +722,69 @@ local as it starts. See
 "[`zeropage(addr)` on a parameter](attributes.md#zeropageaddr-on-a-parameter)"
 in attributes.md.
 
+### Strings after the JSR
+
+A parameter marked `[[c6502::inline_string]]` takes a string literal,
+whose bytes the caller writes right after its `JSR`
+([attributes.md](attributes.md#inline_string) gives the rules). This
+section follows one call through it, with the addresses a program
+might have. `title` calls `msg_print("HI")`, and the `JSR` is at
+`$0900`.
+
+```
+$0900   20 lo hi    JSR   msg_print
+$0903   48 49 00    DC.B  $48, $49, $00     "HI" and its NUL
+$0906               the code after the call
+```
+
+1. The `JSR` pushes `$0902`, the address of its own last byte, high
+   byte first, as every `JSR` does, and jumps. The stack pointer S now
+   points below the two bytes, so `$0101+S` holds `$02` and `$0102+S`
+   holds `$09`. That's the return address R.
+2. `msg_print` starts with `JSR inline_str_arg`, which pushes its own
+   return address below R. The helper's `TSX` copies S to X, so R is at
+   `$0103,X` and `$0104,X`, just above the helper's own. It adds 1 to
+   R and returns `$0903`, the address of `H`, in A and X. `msg_print`
+   stores them in its local, and from there the body reads the string
+   through `(zp),Y` like any pointer. R stays on the stack, where it
+   was.
+3. Before its return, `msg_print` calls `inline_str_ret`. The helper
+   copies R into `DPTR` and steps Y from 1, the string's first byte,
+   until `LDA (DPTR),Y` reads 0, at Y = 3. It writes R + Y, `$0905`,
+   the NUL's address, over R at `$0103,X` and `$0104,X`, and returns.
+   At each 256 bytes of string it adds 1 to `DPTR`'s high byte, so
+   that a string of any length works.
+4. `msg_print`'s `RTS` pulls `$0905`, adds 1, and goes on at `$0906`,
+   the first byte after the string.
+
+No byte of the string's address is written by the caller, and none is
+set aside for it. ABI selection gives each of the parameter's two
+bytes the register `S` in the function's layout, which every pass and
+the link metadata (`param_regs=...,S,S`) see as a byte that arrives in
+no slot. Only the call's `JSR` and the bytes after it carry the
+argument.
+
+A function that passes its own string on, as `msg_at(col, row, text)`
+ends with `msg_print(text)`, writes neither helper call around that
+call. With `-O` the call becomes `JMP msg_print`, so R is still on top
+of the stack when `msg_print` starts, and `msg_print` reads the bytes
+after `msg_at`'s caller's `JSR` and returns past them, to `msg_at`'s
+caller. `msg_at` calls `inline_str_arg` only if it reads `text` itself.
+
+```
+title:
+   LDX   #$02
+   LDA   #$0A
+   JSR   msg_at
+   DC.B  $55, $4C, $54, $49, $4D, $41, $00
+   ...
+
+msg_at:
+   STA   CH
+   STX   CV
+   JMP   msg_print
+```
+
 ### Locals
 
 A zp_abi function's locals get zero-page bytes by the same call-graph

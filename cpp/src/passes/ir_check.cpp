@@ -421,8 +421,16 @@ std::vector<std::string> asm_problems(const asm1::Function& fn, bool pseudos, bo
         problems.push_back(std::move(p));
       }
     }
-    if (k == asm1::Kind_instruction::SetDecimal || k == asm1::Kind_instruction::ClearDecimal) {
+    if (k == asm1::Kind_instruction::SetDecimal || k == asm1::Kind_instruction::ClearDecimal ||
+        k == asm1::Kind_instruction::StackPointerToX) {
       problems.push_back(constructor_name(instr) + " outside a runtime helper");
+    }
+    if (const auto* call = asdl::as<asm1::Call>(instr); call != nullptr && call->inline_string) {
+      const std::string& s = *call->inline_string;
+      if (s.empty() || s.back() != '\0' || s.find('\0') != s.size() - 1) {
+        problems.push_back("inline string of the call to " + call->name +
+                           " doesn't end with its only NUL");
+      }
     }
     const asm1::Type_operand* rmw = nullptr;
     switch (k) {

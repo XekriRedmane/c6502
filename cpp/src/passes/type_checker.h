@@ -276,6 +276,16 @@ class TypeChecker {
   // its value tree in the form of `Initial.value`, which
   // `named_constant` gives the evaluator.
   std::map<std::string, NamedConstant, std::less<>> constexpr_values;
+  // The index of each function's `[[c6502::inline_string]]` parameter,
+  // or none, from its first declaration, which every later one has to
+  // agree with (type_checker_inline.cpp).
+  std::map<std::string, std::optional<std::size_t>, std::less<>> inline_params;
+  // The text of each string literal, by the `str@N` name string lifting
+  // gave it, as the code points of its `String`.
+  std::map<std::string, std::string, std::less<>> literal_text;
+  // The name of the inline-string parameter of the function whose body
+  // is checked, or none.
+  std::optional<std::string> inline_param_name;
 
   void push_tag_scope();
   void pop_tag_scope();
@@ -337,6 +347,21 @@ class TypeChecker {
   void check_file_scope_var(c99_ast::Type_var_decl& vd);
   void check_file_scope_var_body(c99_ast::Type_var_decl& vd);
   void check_function_decl(c99_ast::Type_function_decl& fd);
+  // Checks the `[[c6502::inline_string]]` marker of a declaration: one
+  // parameter at most, of a pointer to a const character type, not on
+  // `main`, and the same parameter as every other declaration.
+  void check_inline_string_decl(const c99_ast::Type_function_decl& fd,
+                                const c99_ast::FunType& ftype);
+  // Throws when `name` is a function with an inline-string parameter,
+  // whose address a use of the name as a value takes.
+  void check_inline_string_address(const std::string& name) const;
+  // Throws unless the argument of a call of `callee` at its
+  // inline-string parameter is a string literal without a NUL before
+  // its end, or the calling function's own inline-string parameter.
+  void check_inline_string_call(const std::string& callee, std::vector<Exp>& args);
+  // Throws when the definition `fd` passes its inline-string parameter
+  // on other than as its last action, or changes it while passing it on.
+  void check_inline_string_forwards(c99_ast::Type_function_decl& fd);
   void add_or_merge_static_object(const std::string& name, const Type& type,
                                   const InitialValue& initial, bool is_global,
                                   const std::optional<c99_ast::Type_placement>& placement = {},

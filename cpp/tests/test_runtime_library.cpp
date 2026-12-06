@@ -48,8 +48,9 @@ using Objects = std::vector<std::pair<std::string, elf::ElfFile>>;
 TEST_CASE("closure adds the helpers a helper calls, in the library's order") {
   CHECK(passes::closure({"sdivmod32"}) == std::vector<std::string>{"udivmod32", "sdivmod32"});
   CHECK(passes::closure({"mul8", "fadd"}) == std::vector<std::string>{"mul8"});
-  CHECK(passes::helper_names().size() == 19);
+  CHECK(passes::helper_names().size() == 21);
   CHECK(passes::helper_names().contains("bin16_to_bcd"));
+  CHECK(passes::helper_names().contains("inline_str_ret"));
 }
 
 TEST_CASE("needed takes the helpers the objects name and nothing defines") {

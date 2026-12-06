@@ -70,7 +70,7 @@ TEST_CASE("dead_pha_pla keeps a pair it can't drop") {
     check_kept(around("Mov(Imm(153) Reg(A) false)"));
   }
   SUBCASE("the body calls") {
-    check_kept(around(R"(Call("some_helper" [] []))"));
+    check_kept(around(R"(Call("some_helper" [] [] None))"));
   }
   SUBCASE("the body branches") {
     check_kept(around(R"(Branch(EQ ".elsewhere"))"));

@@ -437,7 +437,7 @@ TEST_CASE("parse: test_c23_attributes.py::TestErrors::test_errors (call 2)") {
       "input-json\n"
       "\"[[c6502::bogus]] void f(void);\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"unknown attribute `c6502::bogus`; c6502's attributes are address, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"unknown attribute `c6502::bogus`; c6502's attributes are address, inline_string, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on\"}\n");
 }
 
 TEST_CASE("parse: test_c23_attributes.py::TestErrors::test_errors (call 3)") {

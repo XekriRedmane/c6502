@@ -1747,6 +1747,12 @@ void write(::c6502::asdl::Writer& w, const Call& v) {
     w.write_string(e);
   }
   w.end_seq(false, v.preserves.empty());
+  w.space();
+  if (v.inline_string) {
+    w.write_string((*v.inline_string));
+  } else {
+    w.write_none();
+  }
   w.close();
 }
 
@@ -1763,8 +1769,12 @@ static Call read_body_Call(::c6502::asdl::Reader& r) {
   while (!r.end_seq()) {
     f2.push_back(r.read_string());
   }
+  std::optional<std::string> f3;
+  if (!r.read_none()) {
+    f3 = r.read_string();
+  }
   r.close();
-  return Call{std::move(f0), std::move(f1), std::move(f2)};
+  return Call{std::move(f0), std::move(f1), std::move(f2), std::move(f3)};
 }
 
 void repr(std::string& out, const Call& v) {
@@ -1793,6 +1803,12 @@ void repr(std::string& out, const Call& v) {
     }
   }
   out += "]";
+  out += ", inline_string=";
+  if (v.inline_string) {
+    out += ::c6502::pyrepr::string((*v.inline_string));
+  } else {
+    out += "None";
+  }
   out += ")";
 }
 
@@ -1830,6 +1846,14 @@ void pretty(std::string& out, const Call& v, int depth) {
     }
     newline(out, depth + 1);
     out += ']';
+  }
+  out += ',';
+  newline(out, depth + 1);
+  out += "inline_string=";
+  if (v.inline_string) {
+    out += ::c6502::pcpp::py_repr((*v.inline_string));
+  } else {
+    out += "None";
   }
   out += ',';
   newline(out, depth);
@@ -2786,6 +2810,29 @@ ClearDecimal read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<ClearDecimal>) {
   return read_body_ClearDecimal(r);
 }
 
+void write(::c6502::asdl::Writer& w, const StackPointerToX&) {
+  w.write_name("StackPointerToX");
+}
+
+static StackPointerToX read_body_StackPointerToX(::c6502::asdl::Reader& r) {
+  (void)r;
+  return StackPointerToX{};
+}
+
+void repr(std::string& out, const StackPointerToX&) {
+  out += "StackPointerToX(";
+  out += ")";
+}
+
+void pretty(std::string& out, const StackPointerToX&, int) {
+  out += "StackPointerToX()";
+}
+
+StackPointerToX read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<StackPointerToX>) {
+  r.expect_name("StackPointerToX");
+  return read_body_StackPointerToX(r);
+}
+
 void write(::c6502::asdl::Writer& w, const Compare& v) {
   w.write_name("Compare");
   w.open();
@@ -3084,6 +3131,9 @@ void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
     case 31:
       write(w, *std::get_if<31>(&v));
       return;
+    case 32:
+      write(w, *std::get_if<32>(&v));
+      return;
   }
 }
 
@@ -3185,6 +3235,9 @@ void repr(std::string& out, const Type_instruction& v) {
     case 31:
       repr(out, *std::get_if<31>(&v));
       return;
+    case 32:
+      repr(out, *std::get_if<32>(&v));
+      return;
   }
 }
 
@@ -3285,6 +3338,9 @@ void pretty(std::string& out, const Type_instruction& v, int depth) {
       return;
     case 31:
       pretty(out, *std::get_if<31>(&v), depth);
+      return;
+    case 32:
+      pretty(out, *std::get_if<32>(&v), depth);
       return;
   }
 }
@@ -3401,6 +3457,11 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
     case 13:
       if (name == "AllocateStack") {
         return read_body_AllocateStack(r);
+      }
+      break;
+    case 15:
+      if (name == "StackPointerToX") {
+        return read_body_StackPointerToX(r);
       }
       break;
     case 16:

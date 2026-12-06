@@ -58,10 +58,10 @@ TEST_CASE("transfer_pm1_store folds a step through A into a step of X or Y") {
     const string local = R"(Data("__local_f__2" 0))";
     CHECK(run(mov("Imm(16)", kA) + mov(kA, local) + mov(kX, kA) + kSec + sbc(1) +
               mov(kA, ctr) + mov(local, kA) + mov("Imm(10)", kX) +
-              R"(Call("snd_delay_up" ["A" "X"] []) )" + kRts) ==
+              R"(Call("snd_delay_up" ["A" "X"] [] None) )" + kRts) ==
           expect(mov("Imm(16)", kA) + mov(kA, local) + dec(kX) + mov(kX, ctr) +
                  mov(local, kA) + mov("Imm(10)", kX) +
-                 R"(Call("snd_delay_up" ["A" "X"] []) )" + kRts));
+                 R"(Call("snd_delay_up" ["A" "X"] [] None) )" + kRts));
   }
   SUBCASE("when a branch reads N/Z, which INY sets as the ADC did") {
     // `get_next_code_byte2`'s `if (++Z_PC2_L == 0)`, from when Zork's

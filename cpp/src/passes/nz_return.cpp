@@ -25,6 +25,7 @@
 
 #include "errors.h"
 #include "passes/asm_operands.h"
+#include "passes/inline_string.h"
 #include "passes/replace_pseudoregisters.h"
 #include "passes/type_checking_types.h"
 
@@ -359,7 +360,8 @@ NameSet choose_nz_returns(const tac_ast::Program& prog, const c99_ast::Program& 
       continue;
     }
     const auto& markers = fd->function_decl->param_registers;
-    if (std::any_of(markers.begin(), markers.end(), [](const auto& m) { return !m.empty(); })) {
+    if (std::any_of(markers.begin(), markers.end(),
+                    [](const auto& m) { return inline_string::names_arrival(m); })) {
       spelled_out.insert(fd->function_decl->name);
     }
   }

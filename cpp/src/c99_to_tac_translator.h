@@ -185,6 +185,9 @@ struct Translator {
   std::optional<std::string> sret_param;
   // The labels of the loops marked `[[c6502::keep]]`.
   std::set<std::string, std::less<>> keep_loops;
+  // The index of each function's inline-string parameter, by name
+  // (passes/inline_string.h).
+  OrderedMap<std::string, std::size_t> inline_params;
 
   Translator(SymbolTable& symbols, TypeTable* types) : symbols(symbols), types(types) {}
 

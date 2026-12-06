@@ -252,6 +252,7 @@
 #include "bit_precise.h"
 #include "errors.h"
 #include "passes/in_place_member_update.h"
+#include "passes/inline_string.h"
 #include "passes/optimization/split_tables.h"
 #include "passes/optimization/var_visit.h"
 #include "passes/operand_rewrite.h"
@@ -259,6 +260,7 @@
 #include "passes/significant_bytes.h"
 #include "passes/type_checker.h"
 #include "passes/zp_slot_naming.h"
+#include "rtlib/helpers.h"
 #include "tac_to_asm_translator.h"
 
 namespace c6502::tac_to_asm {
@@ -825,6 +827,58 @@ ir::Type_operand Translator::named_byte(const std::string& name, asdl::Int k) co
   return ir::Data{name, k};
 }
 
+std::vector<ir::Type_operand> Translator::arg_bytes(const tac::Type_val& arg) const {
+  if (const auto* v = as<tac::Var>(arg)) {
+    const passes::Symbol* sym = symbol_of(symbols, v->name);
+    if (sym != nullptr && isa<c99::Array>(passes::type_checking::strip_quals(sym->type))) {
+      return {ir::ImmLabelLow{.name = v->name, .offset = 0},
+              ir::ImmLabelHigh{.name = v->name, .offset = 0}};
+    }
+  }
+  const ir::Type_operand op = translate_val(arg);
+  std::vector<ir::Type_operand> out;
+  const int n = size_of(arg);
+  for (int k = 0; k < n; ++k) {
+    out.push_back(byte_at(op, k));
+  }
+  return out;
+}
+
+std::optional<std::string> Translator::literal_bytes(const std::string& name) const {
+  if (!passes::inline_string::is_lifted_literal(name)) {
+    return std::nullopt;
+  }
+  const passes::Symbol* sym = symbol_of(symbols, name);
+  const auto* st = sym != nullptr ? std::get_if<passes::StaticAttr>(&sym->attrs) : nullptr;
+  const auto* init = st != nullptr ? std::get_if<passes::Initial>(&st->initial_value) : nullptr;
+  if (init == nullptr) {
+    return std::nullopt;
+  }
+  // Each byte as a code point in UTF-8, as the asm IR's strings hold
+  // them, up to and including the first NUL.
+  std::string out;
+  for (const passes::ValueTree& b : init->value.items) {
+    const auto byte = static_cast<unsigned>(static_cast<long long>(b.integer) & 0xFF);
+    if (byte < 0x80) {
+      out += static_cast<char>(byte);
+    } else {
+      out += static_cast<char>(0xC0 | (byte >> 6));
+      out += static_cast<char>(0x80 | (byte & 0x3F));
+    }
+    if (byte == 0) {
+      return out;
+    }
+  }
+  return std::nullopt;
+}
+
+bool Translator::takes_inline_string(const std::string& name) const {
+  const passes::ParamLayout* layout = abi.find(name);
+  const auto* zp = layout != nullptr ? std::get_if<passes::ZpLayout>(layout) : nullptr;
+  return zp != nullptr && std::any_of(zp->param_registers.begin(), zp->param_registers.end(),
+                                      [](const auto& r) { return passes::inline_string::is_register(r); });
+}
+
 // --- The driver ---
 
 ir::Program Translator::translate_program(const tac::Program& prog) {
@@ -892,7 +946,11 @@ Renames register_param_locals(Translator& t, const std::vector<std::string>& par
     const int n = t.size_of(tac::Var{p});
     const auto regs = slice(layout.param_registers, flat, static_cast<std::size_t>(n));
     flat += static_cast<std::size_t>(n);
-    if (std::none_of(regs.begin(), regs.end(), [](const auto& r) { return r.has_value(); })) {
+    // An inline-string parameter arrives after the JSR, and
+    // `inline_string_param_local` reads it.
+    if (std::none_of(regs.begin(), regs.end(), [](const auto& r) { return r.has_value(); }) ||
+        std::any_of(regs.begin(), regs.end(),
+                    [](const auto& r) { return passes::inline_string::is_register(r); })) {
       continue;
     }
     const std::string local = passes::register_param_local(p);
@@ -920,6 +978,55 @@ Renames register_param_locals(Translator& t, const std::vector<std::string>& par
         out.push_back(std::move(m));
       }
     }
+  }
+  return renames;
+}
+
+// Appends to `out` the call of `inline_str_arg` that gives the address
+// of the string after the JSR in A and X, and its copy into a local
+// that the body reads in place of the inline-string parameter, adds the
+// local to the symbol table, and returns `{parameter: local}`. It comes
+// after the register parameters' copies, since it writes A and X, and
+// the helper leaves Y alone. A parameter read only to pass the string
+// on needs no copy, since the callee reads the return address itself.
+Renames inline_string_param_local(Translator& t, const tac::Function& fn,
+                                  const passes::ZpLayout& layout, Instrs& out) {
+  Renames renames;
+  std::size_t flat = 0;
+  for (const auto& p : fn.params) {
+    const int n = t.size_of(tac::Var{p});
+    const auto regs = slice(layout.param_registers, flat, static_cast<std::size_t>(n));
+    flat += static_cast<std::size_t>(n);
+    if (regs.empty() || !passes::inline_string::is_register(regs[0])) {
+      continue;
+    }
+    std::size_t reads = 0;
+    std::size_t passed_on = 0;
+    for (const auto& ins : fn.instructions) {
+      for (const std::string_view u : passes::uses_in(ins)) {
+        reads += u == p ? 1 : 0;
+      }
+      if (const auto* call = as<tac::FunctionCall>(ins); call && t.takes_inline_string(call->name)) {
+        for (const auto& a : call->args) {
+          const auto* v = as<tac::Var>(a);
+          passed_on += v != nullptr && v->name == p ? 1 : 0;
+        }
+      }
+    }
+    if (reads == passed_on) {
+      continue;
+    }
+    const std::string local = passes::register_param_local(p);
+    renames.insert_or_assign(p, local);
+    if (t.symbols != nullptr) {
+      if (const passes::Symbol* sym = t.symbols->find(p)) {
+        passes::Symbol copy{.type = sym->type, .attrs = passes::LocalAttr{.register_ = false}};
+        t.symbols->insert_or_assign(local, std::move(copy));
+      }
+    }
+    out.push_back(ir::Call{.name = rtlib::kInlineStrArg, .preserves = {"Y"}});
+    out.push_back(ir::Mov{.src = reg_a(), .dst = ir::Pseudo{local, 0}});
+    out.push_back(ir::Mov{.src = reg_x(), .dst = ir::Pseudo{local, 1}});
   }
   return renames;
 }
@@ -1105,8 +1212,14 @@ ir::Function Translator::translate_function(const tac::Function& fn) {
            pinned_param_locals(*this, fn.params, *zp, out, copied != nullptr ? *copied : kNone)) {
         renames.insert_or_assign(k, std::move(v));
       }
+      for (auto& [k, v] : inline_string_param_local(*this, fn, *zp, out)) {
+        renames.insert_or_assign(k, std::move(v));
+      }
     }
   }
+  const bool prior_fixes = fixes_return;
+  fixes_return = takes_inline_string(name);
+  return_fixed = false;
   current_bindings = bindings.find(name);
   if (current_bindings == nullptr) {
     current_bindings = &kNoFunctionBindings;
@@ -1158,6 +1271,8 @@ ir::Function Translator::translate_function(const tac::Function& fn) {
     }
   }
   current_fn_name = prior_fn;
+  fixes_return = prior_fixes;
+  return_fixed = false;
   prev_tac = nullptr;
   if (!renames.empty()) {
     out = rename_pseudos(std::move(out), renames);
@@ -1179,8 +1294,18 @@ ir::Function Translator::translate_function(const tac::Function& fn) {
 Instrs Translator::translate_instruction(const tac::Type_instruction& instr) {
   using K = tac::Kind_instruction;
   switch (tac::kind(instr)) {
-    case K::Ret:
-      return translate_ret(std::get<tac::Ret>(instr).val);
+    case K::Ret: {
+      // A function that takes an inline string moves its return address
+      // past the string before it stages its value, unless the call just
+      // before did (`translate_function_call`).
+      Instrs out;
+      if (fixes_return && !return_fixed) {
+        out.push_back(ir::Call{.name = rtlib::kInlineStrRet});
+      }
+      return_fixed = false;
+      append(out, translate_ret(std::get<tac::Ret>(instr).val));
+      return out;
+    }
     case K::SignExtend: {
       const auto& i = std::get<tac::SignExtend>(instr);
       return translate_sign_extend(i.src, i.dst);

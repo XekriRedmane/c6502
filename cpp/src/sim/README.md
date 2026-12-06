@@ -36,8 +36,11 @@ and gives the boot stub's code.
   cpp/src/rtlib/ assembled at $E000, `icall` (`JMP (DPTR)`) after
   them, so that indirect calls run, and a trap address with a hook for
   each helper with no 6502 code (the 64-bit and floating-point ones),
-  which computes with cpp/src/fp_arith.h. The addresses are the same
-  for every layout.
+  which computes with cpp/src/fp_arith.h. The inline-string helpers
+  `inline_str_arg` and `inline_str_ret` come after the last trap, at
+  $E6D0 and $E6E0, so that the addresses of the others, which recorded
+  links were made with, didn't move when they were added. The
+  addresses are the same for every layout.
 - `harness.h` / `harness.cpp` hold `build_sim` of an asm program,
   `build_linked_sim` of a linked executable, `Simulation`,
   `SimResult`, and `defsym_args`, which gives the runtime's helper

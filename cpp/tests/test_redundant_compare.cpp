@@ -123,7 +123,7 @@ TEST_CASE("redundant_compare drops the test of a join whose every way in set the
   }
   SUBCASE("kept when a way in set them otherwise") {
     // The branch to `end` follows a call, whose flags aren't A's.
-    const std::string text = join("Call(\"g\" [] []) ", true);
+    const std::string text = join("Call(\"g\" [] [] None) ", true);
     CHECK(run(text) == expect(text));
   }
   SUBCASE("kept at a jump table's target") {

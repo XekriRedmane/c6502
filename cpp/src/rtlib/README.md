@@ -37,6 +37,21 @@ so it's named in `decimal_mode_helpers`, and the IR checks
 [docs/builtins.md](../../../docs/builtins.md) gives its algorithm,
 bytes, and cycles.
 
+`inline_str_arg` and `inline_str_ret` serve a function with an
+`[[c6502::inline_string]]` parameter, whose string follows the caller's
+`JSR` ([docs/calling_conventions.md](../../../docs/calling_conventions.md),
+"Strings after the JSR"). The function calls `inline_str_arg` as it
+starts, which returns one more than its return address in A and X, the
+string's address, and `inline_str_ret` before each return, which
+replaces the return address with the address of the string's NUL.
+Both reach that return address with `TSX` and `$0103,X`, just above
+their own, which the asm atom `StackPointerToX` gives them and which
+the IR checks reject in compiled code. They touch no `HARGS` byte, and
+`inline_str_ret` uses `DPTR` to scan the string.
+`reads_return_address` names them, so that `tail_call` and
+`outline_runs` never move a call of one into another function or turn
+it into a `JMP`.
+
 cpp/tests/frozen/rtlib_helpers.txt is a dump of the helpers, and
 cpp/tests/test_rtlib_helpers.cpp checks that the builders give it and
 that each helper's footprint is the number the test lists for it.
@@ -44,7 +59,10 @@ that each helper's footprint is the number the test lists for it.
 The simulator's runtime (cpp/src/sim/runtime.h) assembles every helper
 at `$E000` with `sim::assemble`, lays `icall` (`JMP (DPTR)`) after
 them, and runs a helper with no 6502 code (the 64-bit and
-floating-point ones) as a hook at a trap address after that.
+floating-point ones) as a hook at a trap address after that. The two
+inline-string helpers go after the last trap, so that the other
+helpers, `icall`, and the hooks keep the addresses that recorded links
+were made with.
 cpp/tests/test_runtime_helpers_sim.cpp tests the helpers through the
 harness, cpp/tests/test_runtime_library_sim.cpp through linked C, and
 cpp/tests/test_bin_to_bcd_sim.cpp runs `bin16_to_bcd` on the

@@ -478,6 +478,7 @@ int Sizer::instr_size(const ir::Type_instruction& instr) const {
     case ir::Kind_instruction::SetCarry:
     case ir::Kind_instruction::SetDecimal:
     case ir::Kind_instruction::ClearDecimal:
+    case ir::Kind_instruction::StackPointerToX:
     case ir::Kind_instruction::Push:
     case ir::Kind_instruction::Pop:
       return 1;
@@ -493,9 +494,13 @@ int Sizer::instr_size(const ir::Type_instruction& instr) const {
       return shift_size(std::get<ir::RotateLeft>(instr).dst);
     case ir::Kind_instruction::RotateRight:
       return shift_size(std::get<ir::RotateRight>(instr).dst);
-    case ir::Kind_instruction::Call:
+    case ir::Kind_instruction::Call: {
+      // JSR abs, and the bytes of an inline string after it.
+      const auto& s = std::get<ir::Call>(instr).inline_string;
+      return 3 + (s ? static_cast<int>(pyrepr::code_points(*s).size()) : 0);
+    }
     case ir::Kind_instruction::Jump:
-      return 3;  // JSR abs, JMP abs
+      return 3;  // JMP abs
     case ir::Kind_instruction::JumpTable:
       return jump_table_size(std::get<ir::JumpTable>(instr));
     case ir::Kind_instruction::Branch:
@@ -1267,6 +1272,9 @@ void Emitter::instr(const ir::Type_instruction& instr, std::int64_t addr, Bytes&
     case ir::Kind_instruction::ClearDecimal:
       out.push_back(implied("CLD"));
       return;
+    case ir::Kind_instruction::StackPointerToX:
+      out.push_back(implied("TSX"));
+      return;
     case ir::Kind_instruction::Inc:
       inc_dec(std::get<ir::Inc>(instr).dst, true, out);
       return;
@@ -1302,9 +1310,15 @@ void Emitter::instr(const ir::Type_instruction& instr, std::int64_t addr, Bytes&
       shift("ROR", std::get<ir::RotateRight>(instr).dst, out);
       return;
     case ir::Kind_instruction::Call: {
-      const std::int64_t to = lookup(std::get<ir::Call>(instr).name);
+      const auto& call = std::get<ir::Call>(instr);
+      const std::int64_t to = lookup(call.name);
       out.push_back(op_code("JSR", Mode::kAbs));
       abs_word(to, out);
+      if (call.inline_string) {
+        for (const std::uint32_t c : pyrepr::code_points(*call.inline_string)) {
+          out.push_back(static_cast<std::uint8_t>(c & 0xFF));
+        }
+      }
       return;
     }
     case ir::Kind_instruction::Jump: {

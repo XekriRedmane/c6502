@@ -141,6 +141,8 @@ struct Return;
 struct Add;
 struct Sub;
 struct Call;
+struct InlineBytes;
+struct StackPointerToX;
 struct ClearCarry;
 struct SetCarry;
 struct Inc;
@@ -167,7 +169,7 @@ struct BitTest;
 struct LoadAddress;
 struct Comment;
 struct Blank;
-using Type_instruction = std::variant<Mov, Return, Add, Sub, Call, ClearCarry, SetCarry, Inc, Dec, Push, Pop, SetDecimal, ClearDecimal, PushStatus, PullStatus, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, Branch, JumpTable, Compare, BitTest, LoadAddress, Comment, Blank>;
+using Type_instruction = std::variant<Mov, Return, Add, Sub, Call, InlineBytes, StackPointerToX, ClearCarry, SetCarry, Inc, Dec, Push, Pop, SetDecimal, ClearDecimal, PushStatus, PullStatus, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, Branch, JumpTable, Compare, BitTest, LoadAddress, Comment, Blank>;
 struct Mov {
   Type_operand src;
   Type_operand dst;
@@ -189,6 +191,13 @@ struct Sub {
 struct Call {
   std::string name;
   bool operator==(const Call& other) const;
+};
+struct InlineBytes {
+  std::string bytes;
+  bool operator==(const InlineBytes& other) const;
+};
+struct StackPointerToX {
+  bool operator==(const StackPointerToX& other) const;
 };
 struct ClearCarry {
   bool operator==(const ClearCarry& other) const;
@@ -418,6 +427,8 @@ enum class Kind_instruction : std::uint8_t {
   Add,
   Sub,
   Call,
+  InlineBytes,
+  StackPointerToX,
   ClearCarry,
   SetCarry,
   Inc,
@@ -584,6 +595,12 @@ inline bool Sub::operator==(const Sub& other) const {
 }
 inline bool Call::operator==(const Call& other) const {
   return name == other.name;
+}
+inline bool InlineBytes::operator==(const InlineBytes& other) const {
+  return bytes == other.bytes;
+}
+inline bool StackPointerToX::operator==(const StackPointerToX&) const {
+  return true;
 }
 inline bool ClearCarry::operator==(const ClearCarry&) const {
   return true;
@@ -769,6 +786,10 @@ void write(::c6502::asdl::Writer& w, const Sub& v);
 Sub read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Sub>);
 void write(::c6502::asdl::Writer& w, const Call& v);
 Call read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Call>);
+void write(::c6502::asdl::Writer& w, const InlineBytes& v);
+InlineBytes read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<InlineBytes>);
+void write(::c6502::asdl::Writer& w, const StackPointerToX& v);
+StackPointerToX read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<StackPointerToX>);
 void write(::c6502::asdl::Writer& w, const ClearCarry& v);
 ClearCarry read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<ClearCarry>);
 void write(::c6502::asdl::Writer& w, const SetCarry& v);
@@ -900,6 +921,8 @@ void repr(std::string& out, const Return& v);
 void repr(std::string& out, const Add& v);
 void repr(std::string& out, const Sub& v);
 void repr(std::string& out, const Call& v);
+void repr(std::string& out, const InlineBytes& v);
+void repr(std::string& out, const StackPointerToX& v);
 void repr(std::string& out, const ClearCarry& v);
 void repr(std::string& out, const SetCarry& v);
 void repr(std::string& out, const Inc& v);
@@ -980,6 +1003,8 @@ void pretty(std::string& out, const Return& v, int depth);
 void pretty(std::string& out, const Add& v, int depth);
 void pretty(std::string& out, const Sub& v, int depth);
 void pretty(std::string& out, const Call& v, int depth);
+void pretty(std::string& out, const InlineBytes& v, int depth);
+void pretty(std::string& out, const StackPointerToX& v, int depth);
 void pretty(std::string& out, const ClearCarry& v, int depth);
 void pretty(std::string& out, const SetCarry& v, int depth);
 void pretty(std::string& out, const Inc& v, int depth);

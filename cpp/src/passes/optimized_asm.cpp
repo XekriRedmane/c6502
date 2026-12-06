@@ -32,6 +32,7 @@
 #include "passes/ret_slot_coalescing.h"
 #include "passes/rotate_loop_test.h"
 #include "passes/short_jumps.h"
+#include "passes/tail_call.h"
 #include "passes/x_save_slot_load.h"
 
 namespace c6502::passes {
@@ -100,6 +101,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = apply_outline_runs(std::move(prog), &args.zp_names, args.slot_addrs,
                             &out.new_functions);
   check_nz_returns(prog, nz, args.noreturn);
+  check_inline_string_jumps(prog, args.abi);
   out.prog = std::move(prog);
   return out;
 }

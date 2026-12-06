@@ -23,7 +23,9 @@
 //     once pseudoregisters have been replaced.
 //   * Every `DecimalArith` has operands of the forms
 //     `decimal_arith::form_problems` accepts.
-//   * No `SetDecimal` or `ClearDecimal`.
+//   * No `SetDecimal`, `ClearDecimal`, or `StackPointerToX`.
+//   * A `Call`'s inline string ends with its one NUL, since the callee
+//     returns to the byte after the first NUL.
 //   * An `INC`, `DEC`, or shift of an array element (`IndexedData`) is
 //     indexed by X, since the 6502 has no abs,Y form of them.
 //

@@ -43,6 +43,25 @@ std::string helper_dump();
 // at the start of a packed BCD chain.
 const std::vector<std::string>& decimal_mode_helpers();
 
+// The helpers of the inline-string convention
+// (docs/calling_conventions.md, "Strings after the JSR"). A function
+// with an `[[c6502::inline_string]]` parameter calls `inline_str_arg`
+// as it starts, which returns the string's address, one more than the
+// return address on the hardware stack, in A (low) and X (high) and
+// leaves Y alone. It calls `inline_str_ret` before each return, which
+// finds the string's NUL and replaces the return address with the
+// NUL's address, so that its `RTS` lands on the byte after the NUL. Both
+// read the return address at $0103,X after a `TSX`, just above their
+// own, so each has to be called with nothing else pushed since the
+// function was entered. Neither touches HARGS.
+inline constexpr const char* kInlineStrArg = "inline_str_arg";
+inline constexpr const char* kInlineStrRet = "inline_str_ret";
+
+// Returns whether `name` is one of the two helpers above, which read
+// the return address of the function that calls them, so that a call
+// of one can't move into another function.
+bool reads_return_address(const std::string& name);
+
 // Throws `InternalError` when a helper reaches itself through the
 // helpers of `fns` that it calls or jumps to. A footprint
 // (passes::helper_footprints) counts the helpers a helper calls, which

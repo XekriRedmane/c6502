@@ -185,6 +185,13 @@ struct Translator {
   // by the index of the instruction that lowers each.
   std::map<int, Rotation> rotations;
   std::map<int, DivmodPair> divmod_pairs;
+  // Whether the function being translated takes an inline string, and
+  // so calls `inline_str_ret` before each return.
+  bool fixes_return = false;
+  // Set when the call just lowered took care of the return after it,
+  // by calling `inline_str_ret` before its arguments or by passing the
+  // inline string on, so that the `Ret` after it calls nothing.
+  bool return_fixed = false;
 
   // --- The queries every part reads (src/tac_to_asm.cpp) ---
 
@@ -227,6 +234,18 @@ struct Translator {
   // Returns byte `k` of the object `name` for an indexed access with a
   // constant index.
   ir::Type_operand named_byte(const std::string& name, asdl::Int k) const;
+  // Returns the bytes a call passes for the argument `arg`: those of its
+  // value, or for a variable that names an array, which only the string
+  // literal of an inline-string parameter is, the two bytes of its
+  // address.
+  std::vector<ir::Type_operand> arg_bytes(const tac::Type_val& arg) const;
+  // Returns whether `name`'s zp_abi layout gives a parameter the
+  // inline-string bytes `S`.
+  bool takes_inline_string(const std::string& name) const;
+  // Returns the bytes of the string literal `name` (a `str@N` static),
+  // its NUL included, as the code points of an asm `Call.inline_string`,
+  // or none when `name` is no string literal.
+  std::optional<std::string> literal_bytes(const std::string& name) const;
 
   // --- The driver (src/tac_to_asm.cpp) ---
 

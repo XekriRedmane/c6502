@@ -137,6 +137,7 @@
 #include "c99_to_tac_translator.h"
 #include "errors.h"
 #include "fp_arith.h"
+#include "passes/inline_string.h"
 #include "passes/recursion_saves.h"
 #include "passes/type_checker.h"
 #include "pyrepr.h"
@@ -2183,6 +2184,7 @@ void Translator::init_scalar(const c99::Type_var_decl& vd, Instrs& instrs) {
 tac::Program Translator::translate_program(c99::Program& prog) {
   erase_short(prog, symbols, types);
   erase_nullptr(prog, symbols, types);
+  inline_params = passes::inline_string::param_indexes(prog);
   tac::Program program;
   for (const c99::Type_declaration& d : prog.declaration) {
     if (auto fn = translate_top_level_declaration(d)) {

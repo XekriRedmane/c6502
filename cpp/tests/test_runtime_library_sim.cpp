@@ -340,10 +340,36 @@ TEST_CASE("runtime_library sim: bin16_to_bcd") {
   CHECK(own_helpers(folded.elf).empty());
 }
 
+TEST_CASE("runtime_library sim: inline_str_arg and inline_str_ret") {
+  // `len` reads its string through `inline_str_arg`'s address and
+  // returns past it through `inline_str_ret`. The 300-byte string makes
+  // `inline_str_ret`'s scan step DPTR's high byte, and the empty one has
+  // only its NUL.
+  const std::string src =
+      "#include <stdint.h>\n"
+      "uint16_t len(const char *s [[c6502::inline_string]]) {\n"
+      "    uint16_t n = 0;\n"
+      "    while (s[n]) n++;\n"
+      "    return n;\n"
+      "}\n"
+      "int main(void) {\n"
+      "    uint16_t a = len(\"ABC\");\n"
+      "    uint16_t b = len(\"" + std::string(300, 'x') + "\");\n"
+      "    uint16_t c = len(\"\");\n"
+      "    return a + 4 * b + 1000 * c;\n"
+      "}\n";
+  const Exe exe = build(src);
+  const std::set<std::string> own = keys(own_helpers(exe.elf));
+  CHECK(own.count("inline_str_arg") == 1);
+  CHECK(own.count("inline_str_ret") == 1);
+  CHECK(run_without_sim_helpers(exe).result == 3 + 4 * 300);
+}
+
 TEST_CASE("runtime_library sim: every helper is tested") {
   const std::set<std::string> tested = {"mul8",      "udivmod8",  "sdivmod8", "asl8",  "lsr8",  "asr8",  "mul16",
                                         "udivmod16", "sdivmod16", "asl16",    "lsr16", "asr16", "mul32", "udivmod32",
-                                        "sdivmod32", "asl32",     "lsr32",    "asr32", "bin16_to_bcd"};
+                                        "sdivmod32", "asl32",     "lsr32",    "asr32", "bin16_to_bcd",
+                                        "inline_str_arg", "inline_str_ret"};
   for (const std::string& name : helper_names()) CHECK_MESSAGE(tested.count(name) == 1, name);
 }
 

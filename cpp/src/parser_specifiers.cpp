@@ -12,6 +12,7 @@
 
 #include "bit_precise.h"
 #include "parser_declarations.h"
+#include "passes/inline_string.h"
 #include "passes/type_checking_types.h"
 #include "pyrepr.h"
 
@@ -765,10 +766,22 @@ std::string register_marker(const std::optional<AttrList>& specs, bool is_regist
   if (specs->size() != 1) {
     throw ParserError(
         "a parameter takes one attribute: `c6502::in_a`, `c6502::in_x`, `c6502::in_y`, or a "
-        "pair such as `c6502::in_ay`, naming the register it arrives in, or "
-        "`c6502::zeropage(addr)`, naming its zero-page address");
+        "pair such as `c6502::in_ay`, naming the register it arrives in, "
+        "`c6502::zeropage(addr)`, naming its zero-page address, or `c6502::inline_string`, "
+        "for a string that follows the JSR");
   }
   const auto& [name, arg] = (*specs)[0];
+  if (name == "inline_string") {
+    if (is_register) {
+      throw ParserError(
+          "a `register` parameter arrives in a register, so it can't also have "
+          "`[[c6502::inline_string]]`, whose string follows the JSR");
+    }
+    if (!arg.is_none()) {
+      throw ParserError("`c6502::inline_string` doesn't take an argument");
+    }
+    return std::string(passes::inline_string::kInlineStringMarker);
+  }
   if (name == "zeropage") {
     if (is_register) {
       throw ParserError(
@@ -832,6 +845,12 @@ FunctionAttributes extract_function_attributes(const std::optional<AttrList>& sp
             "`[[c6502::zeropage]]` places an object, not a function; saw it on " +
             std::string(where));
       }
+      if (name == "inline_string") {
+        throw ParserError(
+            "`[[c6502::inline_string]]` goes on the parameter whose string follows the JSR, not "
+            "on the function; saw it on " +
+            std::string(where));
+      }
       if (name == "zp_abi" || name == "return_bool_in_carry" || name == "preserves_x" ||
           name == "preserves_y") {
         if (!arg.is_none()) {
@@ -873,6 +892,12 @@ std::optional<ir::Type_placement> extract_object_placement(const std::optional<A
     seen.insert(spec_name);
     if (spec_name == "section") {
       continue;
+    }
+    if (spec_name == "inline_string") {
+      throw ParserError(
+          "`[[c6502::inline_string]]` goes on a function's parameter; saw it on object "
+          "declaration `" +
+          n + "`");
     }
     if (spec_name == "zp_abi" || spec_name == "return_bool_in_carry" ||
         spec_name == "preserves_x" || spec_name == "preserves_y") {

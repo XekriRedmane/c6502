@@ -6,6 +6,9 @@
 # labels the port leaves out, with the reason in a comment.
 
 program u1system 0x2000
+system_launcher.c  u1system  SYS_ENTRY   LAUNCH_INTRO
+-                  u1system  MLIB_MLI    MLIB_BUZZ      # callers call the library's routines by name
+system_mlib.c      u1system  MLIB_QUIET  MLIB_UNIT
 
 program u1intro 0x0800
 

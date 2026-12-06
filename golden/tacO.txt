@@ -98,7 +98,7 @@ end
 job examples/ali_baba/ai.c
 run ["c6502", "examples/ali_baba/ai.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 6eac4114e4905a2185773cc25db89a7677fae50dfe9b1a7a2f6fc23608bf7deb 95900
+file out.txt sha256 ec8b3cb9f81bdfa1e2b1ef4532cda33c578d73626fe6665e921a3aa09582f8eb 95940
 end
 job examples/ali_baba/combat.c
 run ["c6502", "examples/ali_baba/combat.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -653,7 +653,7 @@ end
 job tests/chapter_10/valid/static_local_uninitialized.c
 run ["c6502", "tests/chapter_10/valid/static_local_uninitialized.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 0d1b566ad01fd4d5317a32da69a521063103396c5c9d05e61253ace209644023 2331
+file out.txt sha256 cd5c031b99c2c178e9ed154db5475c1ef73e575e06ae6c3b621682c785cbbb0d 2375
 end
 job tests/chapter_10/valid/static_recursive_call.c
 run ["c6502", "tests/chapter_10/valid/static_recursive_call.c", "--tac", "-O", "-o", "out.txt"]
@@ -6843,7 +6843,7 @@ end
 job tests/chapter_8/valid/continue.c
 run ["c6502", "tests/chapter_8/valid/continue.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 54fa8bd34e9bdacbf4fcc5e93e2a834aa851c9cc33d66a8a26d446292c9f0357 4116
+file out.txt sha256 e5e853b39ec5722977eace0f6c4dad35e64847c31316a999fd127e8716b15f32 4156
 end
 job tests/chapter_8/valid/continue_empty_post.c
 run ["c6502", "tests/chapter_8/valid/continue_empty_post.c", "--tac", "-O", "-o", "out.txt"]

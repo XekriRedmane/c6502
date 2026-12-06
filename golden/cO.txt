@@ -256,9 +256,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `pos_to_colrow`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_PAY_FOR=0x9000", "--defsym=anim_tick_and_wait=0x9002", "--defsym=check_hostile=0x9004", "--defsym=delay_with_animation=0x9006", "--defsym=display_message=0x9008", "--defsym=find_entity_at_pos=0x900A", "--defsym=first_group_member=0x900C", "--defsym=load_char_name_ptr=0x900E", "--defsym=modify_current_stats=0x9010", "--defsym=next_group_member=0x9012", "--defsym=num_to_decimal=0x9014", "--defsym=pick_random_member=0x9016", "--defsym=pos_to_colrow=0x9018", "--defsym=print_member_name=0x901A", "--defsym=random_in_range=0x901C", "--defsym=scene_loop=0x901E", "--defsym=scroll_status_line=0x9020", "--defsym=set_cursor_row21=0x9022", "--defsym=setup_char_sprite=0x9024", "-o", "prog_t"]
 status 0
-file prog_t sha256 f41d5870168ef30af9b0c01c134c4d164ca61efb24e6e7880ed1d562f672d992 27652
+file prog_t sha256 2dbaa6fd0fcaa435cae9e4a0dde8f2e48d14aa489e64f38a9e90d70b55422fc8 27648
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 42749a5e15af605374cb5d88ee62b78d0e1750aa1bd5c12a00b8da7333a028b5 67164
+file unit.o sha256 c9a8134dfeaf8c3f678c853604492d932a0ed4c77b051d8d55581a106d469de2 67176
 end
 job examples/ali_baba/combat.c
 run ["c6502", "examples/ali_baba/combat.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -1290,10 +1290,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 b7932eb8d73079af599588577b879e7a3cae0ba6515e02e31393cf8fb4af1d25 1920
-file prog_t sha256 6eff00948dac2c46405bf89dd9f4f58444af7459203a3c35bfec56a7cda4645a 3688
+file prog sha256 e936314c2b61afb7bd4f7678bf4e770e05bf75450ec1c777c06088a8cde0d0e7 1848
+file prog_t sha256 213da334144f651e02731ba095390800e2f3c3b841f4011a391843b493aab056 3620
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3d6fa2aab40e7f4fd28cad28fd1c1c45609c5723492d7750e4996fda59f9da4c 3652
+file unit.o sha256 ebca987eb25fd4d196677528296a8a0606262392958548f67ada3dee7c0c9c14 2724
 end
 job tests/chapter_10/valid/static_recursive_call.c
 run ["c6502", "tests/chapter_10/valid/static_recursive_call.c", "-c", "-O", "-o", "unit.o"]
@@ -13040,10 +13040,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 f669eddb5222c3c527fd45e849d3d7f55d9b65f1f23b9e9e1dc6ff1ac4ba3989 2656
-file prog_t sha256 3c4fa1c5191678e70d60c313c51f9fa07554cd8a29f122cd6c5c48b6adf34d47 3896
+file prog sha256 ae92262ee5919bc346f2c117e3055693d10606c88534cb277e091f8c94287ae4 2648
+file prog_t sha256 a914ce3940f8e3248ee683e1c5b0a2a80e50b064e29d97bd71f1e6172ba9de29 3892
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0d883609fd1a8c55679e9eeb7040488f51cca0f11bc950a8911290755daa8f70 4964
+file unit.o sha256 32423d0813392da77a6401a0681d2d0333f3b93084bd17c55407a4247e0ceab5 4880
 end
 job tests/chapter_8/valid/continue_empty_post.c
 run ["c6502", "tests/chapter_8/valid/continue_empty_post.c", "-c", "-O", "-o", "unit.o"]

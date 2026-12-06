@@ -18,16 +18,16 @@ __local_main__sum_0	EQU	$85
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 4 local bytes
+   ; prologue: 0 arg bytes, 2 local bytes
    SEC
    LDA   SSP
-   SBC   #$06
+   SBC   #$04
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$05
+   LDY   #$03
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -42,11 +42,7 @@ main:
    STA   __local_main__sum_1
    STA   __local_main__i_0
    STA   __local_main__i_1
-   LDY   #$01
-   LDA   (FP),Y
    STA   __local_main__counter_0
-   INY
-   LDA   (FP),Y
    STA   __local_main__counter_1
 .loop@0_start:
    LDA   #$0A
@@ -83,7 +79,7 @@ main:
    ADC   #$00
    STA   __local_main__counter_1
    LDA   __local_main__i_0
-   LDY   #$03
+   LDY   #$01
    STA   (FP),Y
    LDA   __local_main__counter_0
    STA   __local_main__i_0
@@ -122,12 +118,12 @@ main:
    PHA
    CLC
    LDA   FP
-   ADC   #$06
+   ADC   #$04
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   LDY   #$03
    LDA   (FP),Y
    TAX
    INY

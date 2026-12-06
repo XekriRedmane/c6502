@@ -20,7 +20,7 @@ __zpabi_f2__p3_3	EQU	$8B
 
 ; @zp-link-meta-begin
 ; def f1 params= locals= indirect=true in_cycle=false
-; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p1_2,__zpabi_f2__p1_3,__zpabi_f2__p2,__zpabi_f2__p3_0,__zpabi_f2__p3_1,__zpabi_f2__p3_2,__zpabi_f2__p3_3 locals=__local_f2__0 indirect=false in_cycle=false param_regs=,,,,,,,,Y,,,,
+; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p1_2,__zpabi_f2__p1_3,__zpabi_f2__p2,__zpabi_f2__p3_0,__zpabi_f2__p3_1,__zpabi_f2__p3_2,__zpabi_f2__p3_3 locals=__local_f2__0 indirect=false in_cycle=false param_regs=,,,,,,,,Y,,,, nz=true
 ; def f3 params= locals= indirect=true in_cycle=false
 ; def f4 params= locals= indirect=true in_cycle=false
 ; def f5 params= locals=__local_f5__0,__local_f5__1 indirect=false in_cycle=false
@@ -1104,7 +1104,6 @@ main:
    LDY   #$01
    JSR   f2
    STA   $8D
-   ORA   #$00
    BMI   .sx_neg@35
    LDA   #$00
    BEQ   .sx_done@36

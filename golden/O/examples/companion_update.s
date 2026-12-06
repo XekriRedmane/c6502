@@ -63,7 +63,7 @@ __local_smc_body_draw__sprite_x	EQU	$99
 ; def player_catch params=__zpabi_player_catch__slot,__zpabi_player_catch__screen_x,__zpabi_player_catch__player_col locals=__local_player_catch__player_col,__local_player_catch__screen_x,__local_player_catch__slot indirect=false in_cycle=false param_regs=A,X,Y
 ; def smc_body_draw params=__zpabi_smc_body_draw__slot,__zpabi_smc_body_draw__sprite_x,__zpabi_smc_body_draw__sprite_y,__zpabi_smc_body_draw__frame_idx,__zpabi_smc_body_draw__state,__zpabi_smc_body_draw__page_flag locals=__local_smc_body_draw__hi,__local_smc_body_draw__lo,__local_smc_body_draw__pose,__local_smc_body_draw__0,__local_smc_body_draw__1,__local_smc_body_draw__sprite_y,__local_smc_body_draw__sprite_x,__local_smc_body_draw__2,__local_smc_body_draw__3,__local_smc_body_draw__4 indirect=false in_cycle=false param_regs=A,X,Y,,,
 ; ext draw_sprite params=__zpabi_draw_sprite__width,__zpabi_draw_sprite__height,__zpabi_draw_sprite__sprite_x,__zpabi_draw_sprite__sprite_y,__zpabi_draw_sprite__tile_src_0,__zpabi_draw_sprite__tile_src_1,__zpabi_draw_sprite__page_flag param_regs=A,X,Y,,,,
-; ext prng params=
+; ext prng params= nz=true
 ; call active_neg_step -> prng
 ; call active_pos_step -> prng
 ; call companion_update -> active_neg_step

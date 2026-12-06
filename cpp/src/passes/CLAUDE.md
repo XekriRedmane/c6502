@@ -74,10 +74,16 @@ changing the passes that the code doesn't show.
   `(zp),Y` shift, so `expand_soft_stack_shifts` spells out a shift of
   a `Frame` or `Stack` byte through A before those peepholes run.
 - The generated code never reads a flag that an earlier operation set,
-  except the carry of `return_bool_in_carry`. `inc_peephole`,
+  except the carry of `return_bool_in_carry` and, under `-O`, N and Z
+  after a call of a function in `AsmContext::nz_returns`
+  (nz_return.h). The callee sets those at its return in
+  `apply_nz_returns`, and the caller's test goes in
+  `apply_tests_after_nz_calls`, both after the last peephole fixed
+  point and the passes that insert code after a call, so none of those
+  sees a flag read across a call or a return. `inc_peephole`,
   `carry_inc`, and others leave Z, C, and V different from the code
-  they replace and depend on this. A lowering that reads a flag
-  across operations breaks them.
+  they replace and depend on this. A lowering that reads a flag across
+  operations breaks them.
 - A `(zp),Y` base is never named by another function's slot, since
   the linker may place that slot elsewhere (`Emitter::pick_symbol`
   in cpp/src/asm_emit.cpp). `asm_aliasing.through_slot_pointer` keeps

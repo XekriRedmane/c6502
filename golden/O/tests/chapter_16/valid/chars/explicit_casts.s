@@ -45,35 +45,35 @@ __local_main__1	EQU	$89
 ; def char_to_double params=__zpabi_char_to_double__c locals= indirect=false in_cycle=false param_regs=A
 ; def char_to_int params=__zpabi_char_to_int__c locals=__local_char_to_int__c indirect=false in_cycle=false param_regs=A
 ; def char_to_long params=__zpabi_char_to_long__c locals= indirect=false in_cycle=false param_regs=A
-; def char_to_schar params=__zpabi_char_to_schar__c locals=__local_char_to_schar__c indirect=false in_cycle=false param_regs=A
-; def char_to_uchar params=__zpabi_char_to_uchar__c locals=__local_char_to_uchar__c indirect=false in_cycle=false param_regs=A
+; def char_to_schar params=__zpabi_char_to_schar__c locals=__local_char_to_schar__c indirect=false in_cycle=false param_regs=A nz=true
+; def char_to_uchar params=__zpabi_char_to_uchar__c locals=__local_char_to_uchar__c indirect=false in_cycle=false param_regs=A nz=true
 ; def char_to_uint params=__zpabi_char_to_uint__c locals=__local_char_to_uint__c indirect=false in_cycle=false param_regs=A
 ; def char_to_ulong params=__zpabi_char_to_ulong__c locals= indirect=false in_cycle=false param_regs=A
-; def double_to_char params=__zpabi_double_to_char__d_0,__zpabi_double_to_char__d_1,__zpabi_double_to_char__d_2,__zpabi_double_to_char__d_3,__zpabi_double_to_char__d_4,__zpabi_double_to_char__d_5,__zpabi_double_to_char__d_6,__zpabi_double_to_char__d_7 locals=__local_double_to_char__0 indirect=false in_cycle=false
-; def double_to_uchar params=__zpabi_double_to_uchar__d_0,__zpabi_double_to_uchar__d_1,__zpabi_double_to_uchar__d_2,__zpabi_double_to_uchar__d_3,__zpabi_double_to_uchar__d_4,__zpabi_double_to_uchar__d_5,__zpabi_double_to_uchar__d_6,__zpabi_double_to_uchar__d_7 locals=__local_double_to_uchar__0 indirect=false in_cycle=false
-; def int_to_char params=__zpabi_int_to_char__i_0,__zpabi_int_to_char__i_1 locals=__local_int_to_char__i indirect=false in_cycle=false param_regs=A,X
-; def int_to_uchar params=__zpabi_int_to_uchar__i_0,__zpabi_int_to_uchar__i_1 locals=__local_int_to_uchar__i indirect=false in_cycle=false param_regs=A,X
-; def long_to_schar params=__zpabi_long_to_schar__l_0,__zpabi_long_to_schar__l_1,__zpabi_long_to_schar__l_2,__zpabi_long_to_schar__l_3 locals= indirect=false in_cycle=false
-; def long_to_uchar params=__zpabi_long_to_uchar__l_0,__zpabi_long_to_uchar__l_1,__zpabi_long_to_uchar__l_2,__zpabi_long_to_uchar__l_3 locals= indirect=false in_cycle=false
+; def double_to_char params=__zpabi_double_to_char__d_0,__zpabi_double_to_char__d_1,__zpabi_double_to_char__d_2,__zpabi_double_to_char__d_3,__zpabi_double_to_char__d_4,__zpabi_double_to_char__d_5,__zpabi_double_to_char__d_6,__zpabi_double_to_char__d_7 locals=__local_double_to_char__0 indirect=false in_cycle=false nz=true
+; def double_to_uchar params=__zpabi_double_to_uchar__d_0,__zpabi_double_to_uchar__d_1,__zpabi_double_to_uchar__d_2,__zpabi_double_to_uchar__d_3,__zpabi_double_to_uchar__d_4,__zpabi_double_to_uchar__d_5,__zpabi_double_to_uchar__d_6,__zpabi_double_to_uchar__d_7 locals=__local_double_to_uchar__0 indirect=false in_cycle=false nz=true
+; def int_to_char params=__zpabi_int_to_char__i_0,__zpabi_int_to_char__i_1 locals=__local_int_to_char__i indirect=false in_cycle=false param_regs=A,X nz=true
+; def int_to_uchar params=__zpabi_int_to_uchar__i_0,__zpabi_int_to_uchar__i_1 locals=__local_int_to_uchar__i indirect=false in_cycle=false param_regs=A,X nz=true
+; def long_to_schar params=__zpabi_long_to_schar__l_0,__zpabi_long_to_schar__l_1,__zpabi_long_to_schar__l_2,__zpabi_long_to_schar__l_3 locals= indirect=false in_cycle=false nz=true
+; def long_to_uchar params=__zpabi_long_to_uchar__l_0,__zpabi_long_to_uchar__l_1,__zpabi_long_to_uchar__l_2,__zpabi_long_to_uchar__l_3 locals= indirect=false in_cycle=false nz=true
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
-; def schar_to_char params=__zpabi_schar_to_char__u locals=__local_schar_to_char__u indirect=false in_cycle=false param_regs=A
+; def schar_to_char params=__zpabi_schar_to_char__u locals=__local_schar_to_char__u indirect=false in_cycle=false param_regs=A nz=true
 ; def schar_to_double params=__zpabi_schar_to_double__s locals=__local_schar_to_double__s indirect=false in_cycle=false param_regs=A
 ; def schar_to_int params=__zpabi_schar_to_int__s locals=__local_schar_to_int__s indirect=false in_cycle=false param_regs=A
 ; def schar_to_long params=__zpabi_schar_to_long__s locals=__local_schar_to_long__s indirect=false in_cycle=false param_regs=A
-; def schar_to_uchar params=__zpabi_schar_to_uchar__u locals=__local_schar_to_uchar__u indirect=false in_cycle=false param_regs=A
+; def schar_to_uchar params=__zpabi_schar_to_uchar__u locals=__local_schar_to_uchar__u indirect=false in_cycle=false param_regs=A nz=true
 ; def schar_to_uint params=__zpabi_schar_to_uint__s locals=__local_schar_to_uint__s indirect=false in_cycle=false param_regs=A
 ; def schar_to_ulong params=__zpabi_schar_to_ulong__s locals=__local_schar_to_ulong__s indirect=false in_cycle=false param_regs=A
-; def uchar_to_char params=__zpabi_uchar_to_char__u locals=__local_uchar_to_char__u indirect=false in_cycle=false param_regs=A
+; def uchar_to_char params=__zpabi_uchar_to_char__u locals=__local_uchar_to_char__u indirect=false in_cycle=false param_regs=A nz=true
 ; def uchar_to_double params=__zpabi_uchar_to_double__u locals= indirect=false in_cycle=false param_regs=A
 ; def uchar_to_int params=__zpabi_uchar_to_int__u locals=__local_uchar_to_int__u indirect=false in_cycle=false param_regs=A
 ; def uchar_to_long params=__zpabi_uchar_to_long__u locals= indirect=false in_cycle=false param_regs=A
-; def uchar_to_schar params=__zpabi_uchar_to_schar__u locals=__local_uchar_to_schar__u indirect=false in_cycle=false param_regs=A
+; def uchar_to_schar params=__zpabi_uchar_to_schar__u locals=__local_uchar_to_schar__u indirect=false in_cycle=false param_regs=A nz=true
 ; def uchar_to_uint params=__zpabi_uchar_to_uint__u locals=__local_uchar_to_uint__u indirect=false in_cycle=false param_regs=A
 ; def uchar_to_ulong params=__zpabi_uchar_to_ulong__u locals= indirect=false in_cycle=false param_regs=A
-; def uint_to_char params=__zpabi_uint_to_char__u_0,__zpabi_uint_to_char__u_1 locals=__local_uint_to_char__u indirect=false in_cycle=false param_regs=A,X
-; def uint_to_uchar params=__zpabi_uint_to_uchar__ui_0,__zpabi_uint_to_uchar__ui_1 locals=__local_uint_to_uchar__ui indirect=false in_cycle=false param_regs=A,X
-; def ulong_to_schar params=__zpabi_ulong_to_schar__l_0,__zpabi_ulong_to_schar__l_1,__zpabi_ulong_to_schar__l_2,__zpabi_ulong_to_schar__l_3 locals= indirect=false in_cycle=false
-; def ulong_to_uchar params=__zpabi_ulong_to_uchar__ul_0,__zpabi_ulong_to_uchar__ul_1,__zpabi_ulong_to_uchar__ul_2,__zpabi_ulong_to_uchar__ul_3 locals= indirect=false in_cycle=false
+; def uint_to_char params=__zpabi_uint_to_char__u_0,__zpabi_uint_to_char__u_1 locals=__local_uint_to_char__u indirect=false in_cycle=false param_regs=A,X nz=true
+; def uint_to_uchar params=__zpabi_uint_to_uchar__ui_0,__zpabi_uint_to_uchar__ui_1 locals=__local_uint_to_uchar__ui indirect=false in_cycle=false param_regs=A,X nz=true
+; def ulong_to_schar params=__zpabi_ulong_to_schar__l_0,__zpabi_ulong_to_schar__l_1,__zpabi_ulong_to_schar__l_2,__zpabi_ulong_to_schar__l_3 locals= indirect=false in_cycle=false nz=true
+; def ulong_to_uchar params=__zpabi_ulong_to_uchar__ul_0,__zpabi_ulong_to_uchar__ul_1,__zpabi_ulong_to_uchar__ul_2,__zpabi_ulong_to_uchar__ul_3 locals= indirect=false in_cycle=false nz=true
 ; call main -> char_to_int
 ; call main -> char_to_uchar
 ; call main -> char_to_ulong
@@ -142,31 +142,37 @@ __local_main__1	EQU	$89
 char_to_uchar:
    SUBROUTINE
 
+   TAX
    RTS
 
 char_to_schar:
    SUBROUTINE
 
+   TAX
    RTS
 
 uchar_to_char:
    SUBROUTINE
 
+   TAX
    RTS
 
 schar_to_char:
    SUBROUTINE
 
+   TAX
    RTS
 
 uchar_to_schar:
    SUBROUTINE
 
+   TAX
    RTS
 
 schar_to_uchar:
    SUBROUTINE
 
+   TAX
    RTS
 
 char_to_int:
@@ -355,11 +361,13 @@ uchar_to_double:
 int_to_char:
    SUBROUTINE
 
+   TAX
    RTS
 
 uint_to_char:
    SUBROUTINE
 
+   TAX
    RTS
 
 double_to_char:
@@ -405,11 +413,13 @@ ulong_to_schar:
 int_to_uchar:
    SUBROUTINE
 
+   TAX
    RTS
 
 uint_to_uchar:
    SUBROUTINE
 
+   TAX
    RTS
 
 long_to_uchar:
@@ -698,7 +708,6 @@ main:
    STA   __zpabi_long_to_schar__l_2
    STA   __zpabi_long_to_schar__l_3
    JSR   long_to_schar
-   ORA   #$00
    BEQ   .if_end@17
    LDX   #$00
    LDA   #$12

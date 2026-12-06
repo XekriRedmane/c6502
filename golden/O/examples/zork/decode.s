@@ -169,9 +169,9 @@ COUT1	EQU	$FDF0
 ; ext dump_buffer_to_printer params=
 ; ext dump_buffer_to_screen params=
 ; ext dump_buffer_with_more params=
-; ext get_alphabet params=
-; ext get_next_code_byte params=
-; ext get_next_code_byte2 params=
+; ext get_alphabet params= nz=true
+; ext get_next_code_byte params= nz=true
+; ext get_next_code_byte2 params= nz=true
 ; ext get_next_code_word params=
 ; ext get_next_zchar params= carry=true
 ; ext home params=
@@ -551,7 +551,6 @@ store_result:
    STX   __local_store_result__value_1
    JSR   get_next_code_byte
    STA   __local_store_result__0
-   ORA   #$00
    BNE   .if_else@7
    LDX   __local_store_result__value_1
    LDA   __local_store_result__value_0
@@ -577,7 +576,6 @@ get_var_content:
    SUBROUTINE
 
    JSR   get_next_code_byte
-   ORA   #$00
    BNE   .if_end@8
    JMP   pop
 .if_end@8:
@@ -1205,7 +1203,6 @@ do_var:
    STA   Z_PC+2
    JSR   get_next_code_byte
    STA   __local_do_var__1
-   ORA   #$00
    BEQ   .i0_if_end@21
    LDY   #$00
    STY   __local_do_var__args

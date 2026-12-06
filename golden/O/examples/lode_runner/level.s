@@ -138,7 +138,7 @@ DISK_IO	EQU	$C088
 ; @zp-link-meta-begin
 ; def access_compressed_level_data params=__zpabi_access_compressed_level_data__command locals=__local_access_compressed_level_data__0,__local_access_compressed_level_data__1,__local_access_compressed_level_data__2 indirect=false in_cycle=false param_regs=A
 ; def access_disk_or_reset_game params= locals=__local_access_disk_or_reset_game__0 indirect=false in_cycle=false
-; def access_hi_score_data_from_disk params=__zpabi_access_hi_score_data_from_disk__command locals=__local_access_hi_score_data_from_disk__0,__local_access_hi_score_data_from_disk__1,__local_access_hi_score_data_from_disk__differ indirect=false in_cycle=false param_regs=A
+; def access_hi_score_data_from_disk params=__zpabi_access_hi_score_data_from_disk__command locals=__local_access_hi_score_data_from_disk__0,__local_access_hi_score_data_from_disk__1,__local_access_hi_score_data_from_disk__differ indirect=false in_cycle=false param_regs=A nz=true
 ; def compress_and_save_level_data params= locals=__local_compress_and_save_level_data__0,__local_compress_and_save_level_data__1,__local_compress_and_save_level_data__row,__local_compress_and_save_level_data__low,__local_compress_and_save_level_data__index indirect=false in_cycle=false
 ; def enable_next_level_ladders params= locals=__local_enable_next_level_ladders__0,__local_enable_next_level_ladders__1,__local_enable_next_level_ladders__2,__local_enable_next_level_ladders__3,__local_enable_next_level_ladders__4,__local_enable_next_level_ladders__5,__local_enable_next_level_ladders__6,__local_enable_next_level_ladders__n indirect=false in_cycle=false
 ; def load_level params=__zpabi_load_level__verbatim locals=__local_load_level__sprite,__local_load_level__dst,__local_load_level__0,__local_load_level__src,__local_load_level__index indirect=false in_cycle=false param_regs=A
@@ -150,20 +150,20 @@ DISK_IO	EQU	$C088
 ; ext bad_data_disk params=
 ; ext bcd_to_decimal2 params=__zpabi_bcd_to_decimal2__bcd param_regs=A
 ; ext beep params=
-; ext char_to_sprite_num params=__zpabi_char_to_sprite_num__c param_regs=A
+; ext char_to_sprite_num params=__zpabi_char_to_sprite_num__c param_regs=A nz=true
 ; ext check_for_input params=
 ; ext clear_hgr1 params=
 ; ext clear_hgr2 params=
 ; ext cold_start params=
 ; ext detect_lack_of_joystick params=
 ; ext draw_guard_sprite params=__zpabi_draw_guard_sprite__sprite param_regs=A
-; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,Y
+; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,Y nz=true
 ; ext draw_sprite_page1 params=__zpabi_draw_sprite_page1__sprite param_regs=A
 ; ext draw_sprite_page2 params=__zpabi_draw_sprite_page2__sprite param_regs=A
 ; ext editor_command_loop params=
 ; ext erase_guard params=
 ; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,Y
-; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
+; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X nz=true
 ; ext handle_timers params=
 ; ext hi_score_screen params=
 ; ext init_game_data params=
@@ -187,14 +187,14 @@ DISK_IO	EQU	$C088
 ; ext record_hi_score_data_to_disk params=
 ; ext reset_game params=
 ; ext row_to_addr params=__zpabi_row_to_addr__row,__zpabi_row_to_addr__page param_regs=A,X
-; ext screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj param_regs=A,X
+; ext screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj param_regs=A,X nz=true
 ; ext sound_delay params=__zpabi_sound_delay__index param_regs=A
 ; ext sound_delay1 params=__zpabi_sound_delay1__count param_regs=A
 ; ext spinning_game_over params= carry=true
 ; ext start_level_editor params=
 ; ext to_decimal3 params=__zpabi_to_decimal3__n param_regs=A
-; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A
-; ext wait_for_key_with_cursor_page_1 params=__zpabi_wait_for_key_with_cursor_page_1__cursor param_regs=A
+; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A nz=true
+; ext wait_for_key_with_cursor_page_1 params=__zpabi_wait_for_key_with_cursor_page_1__cursor param_regs=A nz=true
 ; ext wait_key params=
 ; call access_compressed_level_data -> access_disk_or_reset_game
 ; call access_disk_or_reset_game -> RWTS

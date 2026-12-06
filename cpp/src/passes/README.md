@@ -104,7 +104,10 @@ that module's header, such as `asm_liveness.a_dead_at` for
   `flags_dead_at` covers N/Z, `c_dead_at` and `v_dead_at` one flag
   each, and `all_flags_dead_at` every flag, counting any branch as a
   read. A return ends flag liveness, except that a carry-flag return
-  (`save_c`, from `return_bool_in_carry`) reads C. `call_preserves`
+  (`save_c`, from `return_bool_in_carry`) reads C. N and Z stay dead
+  at a return even in a function that promises them (`nz_return.h`),
+  since `apply_nz_returns` sets them after every pass that asks.
+  `call_preserves`
   says whether a `Call` leaves X or Y alone (its `preserves` list,
   from `preserves_x` / `preserves_y` on a routine with an address);
   `kills_x` / `kills_y` use it, and so does every pass that keeps a
@@ -312,6 +315,27 @@ that module's header, such as `asm_liveness.a_dead_at` for
   the copy may touch `t` or `M`, call, or branch, and `t`, A, and N/Z
   must be dead after. `OPERANDS[0] = c ? f() : g();` stores the high
   byte straight into `OPERANDS+1` on each arm.
+- `nz_return.h` — `choose_nz_returns`, `apply_nz_returns`, and
+  `check_nz_returns`. Under `-O`, a zp_abi function that returns a
+  one-byte integer in A, with no carry return, no fixed address, and
+  a declaration that names no register or zero-page address for a
+  parameter, returns with N and Z set from A, and
+  `apply_tests_after_nz_calls` (redundant_compare.h) drops a caller's
+  `ORA #$00` / `CMP #$00` after the call (`AsmContext::nz_returns`). Every unit decides it from the
+  declaration, except that a `static` function makes the promise only
+  when one of its calls stores the result where a conditional jump
+  reads it or the caller returns it. codegen_stage.cpp marks the
+  functions `nz=true` on their `def` and `ext` lines, and
+  `linker.merge` rejects units that disagree. `apply_nz_returns` runs
+  after `copy_through_index`, before `apply_tests_after_nz_calls` and
+  `expand_long_branches`, and walks
+  each promised function forward, following labels and the unit's
+  own calls and tail calls, to a `TAX` before each return that
+  doesn't follow an instruction setting N and Z from A, or `JSR f;
+  TAX; RTS` for a tail call of a function that doesn't keep the
+  promise. `check_nz_returns` runs the same walk at the end of
+  `optimized_region`, after `apply_outline_runs`, and throws when a
+  promised function's return doesn't leave N and Z from A.
 - `outline_runs.h` — `apply_outline_runs`. Runs after
   `apply_shared_tails`, last in `optimized_region`. A run of
   straight-line instructions repeated in the unit (no label, branch,

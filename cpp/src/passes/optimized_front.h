@@ -45,6 +45,9 @@ struct OptimizedFront {
   // in zero page, for `apply_shared_tails` and `apply_outline_runs`.
   NameSet zp_names;
   std::set<asdl::Int> slot_addrs;
+  // The functions that return with N and Z set from their byte
+  // (`choose_nz_returns`).
+  NameSet nz_returns;
 };
 
 // Runs the pipeline on `tac`, the TAC program after

@@ -53,7 +53,7 @@ __local_mix__3	EQU	$B0
 ; @zp-link-meta-begin
 ; def f15 params=__zpabi_f15__p16,__zpabi_f15__p17_0,__zpabi_f15__p17_1,__zpabi_f15__pp18_0,__zpabi_f15__pp18_1 locals=__local_f15__p16,__local_f15__0,__local_f15__l19,__local_f15__2 indirect=false in_cycle=false param_regs=A,,,,
 ; def f22 params=__zpabi_f22__pp23_0,__zpabi_f22__pp23_1 locals=__local_f22__w28,__local_f22__0,__local_f22__1,__local_f22__2,__local_f22__3,__local_f22__4,__local_f22__5,__local_f22__6,__local_f22__7,__local_f22__8,__local_f22__9,__local_f22__10,__local_f22__11,__local_f22__i27,__local_f22__l24,__local_f22__l26,__local_f22__13,__local_f22__14,__local_f22__15,__local_f22__l25,__local_f22__17 indirect=false in_cycle=false param_regs=A,X
-; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p9_2,__zpabi_f8__p9_3,__zpabi_f8__p9_4,__zpabi_f8__p9_5,__zpabi_f8__p9_6,__zpabi_f8__p9_7,__zpabi_f8__pp10_0,__zpabi_f8__pp10_1 locals=__local_f8__0,__local_f8__1 indirect=false in_cycle=false
+; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p9_2,__zpabi_f8__p9_3,__zpabi_f8__p9_4,__zpabi_f8__p9_5,__zpabi_f8__p9_6,__zpabi_f8__p9_7,__zpabi_f8__pp10_0,__zpabi_f8__pp10_1 locals=__local_f8__0,__local_f8__1 indirect=false in_cycle=false nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -510,7 +510,6 @@ f22:
    STA   __zpabi_f8__pp10_1
    JSR   f8
    STA   __local_f22__l25
-   ORA   #$00
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15

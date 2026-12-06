@@ -167,7 +167,8 @@ LinkMetadata merge(const std::vector<LinkMetadata>& metas) {
         extern_param_conflicts.push_back(e.name);
       }
       const FunctionMeta* def = defs_by_name.find(e.name);
-      const auto check = [&](std::size_t param_bytes, const Arrivals& theirs, bool carry) {
+      const auto check = [&](std::size_t param_bytes, const Arrivals& theirs, bool carry,
+                             bool nz) {
         if (param_bytes == e.params.size() && theirs != arrivals(e)) {
           link_error("the units declare `" + e.name +
                      "` with different parameters in registers or at zero-page addresses; "
@@ -176,12 +177,15 @@ LinkMetadata merge(const std::vector<LinkMetadata>& metas) {
         if (carry != e.carry) {
           link_error(carry_conflict(e.name));
         }
+        if (nz != e.nz) {
+          link_error(nz_conflict(e.name));
+        }
       };
       if (existing) {
-        check(existing->params.size(), arrivals(*existing), existing->carry);
+        check(existing->params.size(), arrivals(*existing), existing->carry, existing->nz);
       }
       if (def != nullptr) {
-        check(def->params.size(), arrivals(*def), def->carry);
+        check(def->params.size(), arrivals(*def), def->carry, def->nz);
       }
     }
   }
@@ -218,6 +222,15 @@ LinkMetadata merge(const std::vector<LinkMetadata>& metas) {
                repr_sorted(names));
   }
   return merged;
+}
+
+std::string nz_conflict(std::string_view name) {
+  return "the units disagree on whether `" + std::string(name) +
+         "` returns its byte with N and Z set from it. Under -O, a function that returns a "
+         "one-byte integer does when it's zp_abi and its declaration names no register and no "
+         "zero-page address for a parameter, so a unit that takes its address, one that can't "
+         "give it zp_abi, or one whose declaration names a register sees it differently from "
+         "the others";
 }
 
 std::string carry_conflict(std::string_view name) {

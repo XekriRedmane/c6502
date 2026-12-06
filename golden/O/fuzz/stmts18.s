@@ -47,8 +47,8 @@ __local_mix__2	EQU	$A6
 __local_mix__3	EQU	$A7
 
 ; @zp-link-meta-begin
-; def f11 params=__zpabi_f11__p12_0,__zpabi_f11__p12_1,__zpabi_f11__p13_0,__zpabi_f11__p13_1,__zpabi_f11__p13_2,__zpabi_f11__p13_3 locals=__local_f11__0,__local_f11__1,__local_f11__p13_3,__local_f11__p13_2,__local_f11__p13_1,__local_f11__p13_0,__local_f11__i17,__local_f11__2,__local_f11__3 indirect=false in_cycle=false param_regs=A,X,,,, changes=__zpabi_f11__p13_0
-; def f19 params=__zpabi_f19__p20_0,__zpabi_f19__p20_1,__zpabi_f19__p21,__zpabi_f19__p22,__zpabi_f19__pp23_0,__zpabi_f19__pp23_1 locals=__local_f19__0,__local_f19__l24,__local_f19__1,__local_f19__p21 indirect=false in_cycle=false param_regs=A,X,Y,,,
+; def f11 params=__zpabi_f11__p12_0,__zpabi_f11__p12_1,__zpabi_f11__p13_0,__zpabi_f11__p13_1,__zpabi_f11__p13_2,__zpabi_f11__p13_3 locals=__local_f11__0,__local_f11__1,__local_f11__p13_3,__local_f11__p13_2,__local_f11__p13_1,__local_f11__p13_0,__local_f11__i17,__local_f11__2,__local_f11__3 indirect=false in_cycle=false param_regs=A,X,,,, changes=__zpabi_f11__p13_0 nz=true
+; def f19 params=__zpabi_f19__p20_0,__zpabi_f19__p20_1,__zpabi_f19__p21,__zpabi_f19__p22,__zpabi_f19__pp23_0,__zpabi_f19__pp23_1 locals=__local_f19__0,__local_f19__l24,__local_f19__1,__local_f19__p21 indirect=false in_cycle=false param_regs=A,X,Y,,, nz=true
 ; def f26 params=__zpabi_f26__p27,__zpabi_f26__p28,__zpabi_f26__p29_0,__zpabi_f26__p29_1,__zpabi_f26__pp30_0,__zpabi_f26__pp30_1 locals=__local_f26__w34,__local_f26__0,__local_f26__1,__local_f26__p29,__local_f26__p27,__local_f26__l31 indirect=false in_cycle=false param_regs=A,X,,,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
@@ -475,7 +475,6 @@ f19:
    LDA   __local_f19__0
    JSR   f11
    STA   __local_f19__0
-   ORA   #$00
    BMI   .sx_neg@15
    LDA   #$00
    BEQ   .sx_done@16
@@ -517,7 +516,6 @@ f19:
    LDA   __local_f19__l24
    JSR   f11
    STA   __local_f19__l24
-   ORA   #$00
    BMI   .sx_neg@19
    LDA   #$00
    BEQ   .sx_done@20

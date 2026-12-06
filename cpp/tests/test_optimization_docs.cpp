@@ -192,6 +192,7 @@ const std::map<std::string, std::vector<std::string>> kModules = {
     {"rotate_loop_test", {"passes.rotate_loop_test"}},
     {"jump_tables", {"passes.jump_table"}},
     {"copy_through_index", {"passes.via_a_store_fold"}},
+    {"nz_returns", {"passes.nz_return"}},
     {"long_branches", {"passes.long_branches"}},
     {"short_jumps", {"passes.short_jumps"}},
     {"shared_tails", {"passes.shared_tails"}},

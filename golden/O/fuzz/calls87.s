@@ -13,7 +13,7 @@ __zpabi_f1__p2_3	EQU	$85
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=true in_cycle=false
-; def f1 params=__zpabi_f1__p0,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3 locals= indirect=false in_cycle=false param_regs=A,,,,,,
+; def f1 params=__zpabi_f1__p0,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3 locals= indirect=false in_cycle=false param_regs=A,,,,,, nz=true
 ; def f2 params= locals= indirect=true in_cycle=false
 ; def f3 params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false

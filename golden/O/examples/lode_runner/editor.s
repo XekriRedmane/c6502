@@ -142,7 +142,7 @@ DISK_IO	EQU	$C088
 ; def editor_initialize_disk params= locals=__local_editor_initialize_disk__0,__local_editor_initialize_disk__saved_level indirect=false in_cycle=false
 ; def editor_move_level params= locals=__local_editor_move_level__0 indirect=false in_cycle=false
 ; def editor_play_level params= locals=__local_editor_play_level__0 indirect=false in_cycle=false
-; def editor_wait_for_key params= locals=__local_editor_wait_for_key__0 indirect=false in_cycle=false
+; def editor_wait_for_key params= locals=__local_editor_wait_for_key__0 indirect=false in_cycle=false nz=true
 ; def format_patch params=__zpabi_format_patch__slot16 locals=__local_format_patch__0,__local_format_patch__b,__local_format_patch__tries_1,__local_format_patch__tries_0,__local_format_patch__slot16 indirect=false in_cycle=false param_regs=X
 ; def get_level_from_keyboard params= locals=__local_get_level_from_keyboard__n,__local_get_level_from_keyboard__level indirect=false in_cycle=false carry=true
 ; def hit_key_to_continue params= locals= indirect=false in_cycle=false
@@ -156,12 +156,12 @@ DISK_IO	EQU	$C088
 ; ext SEEKABS params=__zpabi_SEEKABS__track param_regs=A
 ; ext access_compressed_level_data params=__zpabi_access_compressed_level_data__command param_regs=A
 ; ext access_disk_or_reset_game params=
-; ext access_hi_score_data_from_disk params=__zpabi_access_hi_score_data_from_disk__command param_regs=A
+; ext access_hi_score_data_from_disk params=__zpabi_access_hi_score_data_from_disk__command param_regs=A nz=true
 ; ext add_and_update_score params=__zpabi_add_and_update_score__bcd_points_0,__zpabi_add_and_update_score__bcd_points_1 param_regs=A,X
 ; ext append_note params=__zpabi_append_note__pitch,__zpabi_append_note__duration param_regs=A,X
 ; ext bcd_to_decimal2 params=__zpabi_bcd_to_decimal2__bcd param_regs=A
 ; ext beep params=
-; ext char_to_sprite_num params=__zpabi_char_to_sprite_num__c param_regs=A
+; ext char_to_sprite_num params=__zpabi_char_to_sprite_num__c param_regs=A nz=true
 ; ext check_for_input params=
 ; ext clear_hgr1 params=
 ; ext clear_hgr2 params=
@@ -169,13 +169,13 @@ DISK_IO	EQU	$C088
 ; ext compress_and_save_level_data params=
 ; ext detect_lack_of_joystick params=
 ; ext draw_guard_sprite params=__zpabi_draw_guard_sprite__sprite param_regs=A
-; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,Y
+; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,Y nz=true
 ; ext draw_sprite_page1 params=__zpabi_draw_sprite_page1__sprite param_regs=A
 ; ext draw_sprite_page2 params=__zpabi_draw_sprite_page2__sprite param_regs=A
 ; ext enable_next_level_ladders params=
 ; ext erase_guard params=
 ; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,Y
-; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
+; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X nz=true
 ; ext handle_timers params=
 ; ext hi_score_screen params=
 ; ext init_game_data params=
@@ -199,13 +199,13 @@ DISK_IO	EQU	$C088
 ; ext record_hi_score_data_to_disk params=
 ; ext reset_game params=
 ; ext row_to_addr params=__zpabi_row_to_addr__row,__zpabi_row_to_addr__page param_regs=A,X
-; ext screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj param_regs=A,X
+; ext screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj param_regs=A,X nz=true
 ; ext sound_delay params=__zpabi_sound_delay__index param_regs=A
 ; ext sound_delay1 params=__zpabi_sound_delay1__count param_regs=A
 ; ext spinning_game_over params= carry=true
 ; ext to_decimal3 params=__zpabi_to_decimal3__n param_regs=A
-; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A
-; ext wait_for_key_with_cursor_page_1 params=__zpabi_wait_for_key_with_cursor_page_1__cursor param_regs=A
+; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A nz=true
+; ext wait_for_key_with_cursor_page_1 params=__zpabi_wait_for_key_with_cursor_page_1__cursor param_regs=A nz=true
 ; ext wait_key params=
 ; call bad_data_disk -> hit_key_to_continue
 ; call bad_data_disk -> put_string
@@ -401,6 +401,7 @@ editor_wait_for_key:
    BNE   .if_end@0
    JMP   editor_command_loop
 .if_end@0:
+   TAX
    RTS
 
 start_message:
@@ -464,7 +465,6 @@ check_for_valid_data_disk:
 
    LDA   #$01
    JSR   access_hi_score_data_from_disk
-   ORA   #$00
    BNE   .if_end@1
    JSR   bad_data_disk
    JMP   start_level_editor
@@ -824,7 +824,6 @@ editor_clear_high_scores:
 .if_end@16:
    LDA   #$01
    JSR   access_hi_score_data_from_disk
-   ORA   #$00
    BNE   .if_end@17
    JSR   bad_data_disk
    JMP   start_level_editor
@@ -918,7 +917,6 @@ level_edit_save1:
    STA   __local_level_edit_save1__col
    LDA   #$01
    JSR   access_hi_score_data_from_disk
-   ORA   #$00
    BNE   .if_else@20
    JSR   bad_data_disk
    JMP   .if_end@19

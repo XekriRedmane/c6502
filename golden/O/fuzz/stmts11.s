@@ -35,7 +35,7 @@ __local_mix__2	EQU	$99
 __local_mix__3	EQU	$9A
 
 ; @zp-link-meta-begin
-; def f7 params=__zpabi_f7__p8_0,__zpabi_f7__p8_1,__zpabi_f7__p8_2,__zpabi_f7__p8_3,__zpabi_f7__p9 locals=__local_f7__w14,__local_f7__l12_1,__local_f7__0,__local_f7__p9,__local_f7__w15,__local_f7__l11,__local_f7__1,__local_f7__2 indirect=false in_cycle=false param_regs=,,,,Y
+; def f7 params=__zpabi_f7__p8_0,__zpabi_f7__p8_1,__zpabi_f7__p8_2,__zpabi_f7__p8_3,__zpabi_f7__p9 locals=__local_f7__w14,__local_f7__l12_1,__local_f7__0,__local_f7__p9,__local_f7__w15,__local_f7__l11,__local_f7__1,__local_f7__2 indirect=false in_cycle=false param_regs=,,,,Y nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def main params= locals=__local_main__w18,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__l17,__local_main__4 indirect=false in_cycle=false

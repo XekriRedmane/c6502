@@ -133,6 +133,14 @@ the top byte. `round_trip_load_drop` leaves
 `ORA #$00` where a load of a byte just stored comes after an
 instruction that doesn't set N and Z from A.
 
+Under `-O`, `apply_tests_after_nz_calls` applies the same rule once
+more, late in the back end, where a call of a function that returns
+its byte with N and Z set from it counts as setting them from A
+([N and Z at a byte function's return](nz_return.md)). It can't run
+in the peephole fixed point, because later passes such as
+[loop counter in X](loop_counter_to_x.md) put an `LDX` right after a
+call, which sets N and Z from X.
+
 The walk back from the compare also passes over conditional branches
 and follows a label to every way in: each branch or jump to it, and
 the fall-through from the instruction before it. Each must have set

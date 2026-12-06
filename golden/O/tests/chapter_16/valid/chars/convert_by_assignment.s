@@ -73,7 +73,7 @@ __local_main__uchar_array_2	EQU	$91
 ; def main params= locals=__local_main__uchar_array_1,__local_main__uchar_array_2,__local_main__uchar_array_0,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4 indirect=false in_cycle=false
 ; def return_extended_schar params=__zpabi_return_extended_schar__sc locals=__local_return_extended_schar__sc indirect=false in_cycle=false param_regs=A
 ; def return_extended_uchar params=__zpabi_return_extended_uchar__c locals=__local_return_extended_uchar__c indirect=false in_cycle=false param_regs=A
-; def return_truncated_long params=__zpabi_return_truncated_long__l_0,__zpabi_return_truncated_long__l_1,__zpabi_return_truncated_long__l_2,__zpabi_return_truncated_long__l_3 locals= indirect=false in_cycle=false
+; def return_truncated_long params=__zpabi_return_truncated_long__l_0,__zpabi_return_truncated_long__l_1,__zpabi_return_truncated_long__l_2,__zpabi_return_truncated_long__l_3 locals= indirect=false in_cycle=false nz=true
 ; call main -> check_char
 ; call main -> check_char_on_stack
 ; call main -> check_double

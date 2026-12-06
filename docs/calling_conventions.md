@@ -45,6 +45,25 @@ Results come back the same way under both conventions.
 A result in `HARGS` has to be picked up right after the call, before
 anything else uses `HARGS`.
 
+Under zp_abi, a function that returns a one-byte integer in A also
+returns with N and Z set from it, so a caller that tests the result
+branches straight after the `JSR`, as in `JSR next_key; BEQ none`,
+where it would otherwise spend 2 bytes and 2 cycles on `ORA #$00`.
+Most functions end by loading the result into A or computing it there,
+which sets the two flags, and the compiler puts a `TAX` before a
+return that ends otherwise, such as one after a call of a routine at
+a fixed address, which sets its flags as its own code does. The
+`TAX` is 1 byte and 2 cycles, and X holds nothing at the return of a
+function whose result is one byte. Every unit makes the same choice
+from the declaration, as it does for the carry return, and the linker
+rejects units that disagree. A function returning in the carry flag,
+a routine at a fixed address, a function whose declaration names a
+register or a zero-page address for a parameter, and `main` don't
+make this promise, and neither does a `static` function when none of
+its calls tests the result or returns it. A routine written in
+assembly that returns a byte is declared with its registers named,
+as `in_a` and the like, unless it keeps the promise itself.
+
 ### Returning a struct or union
 
 A struct or union of 1 or 2 bytes comes back in registers, as an

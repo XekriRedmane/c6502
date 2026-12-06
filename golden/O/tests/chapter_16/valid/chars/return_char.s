@@ -8,9 +8,9 @@ __local_main__2	EQU	$8A
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__char_array4_1,__local_main__char_array4_0,__local_main__0,__local_main__char_array3_2,__local_main__char_array3_1,__local_main__char_array3_0,__local_main__1,__local_main__char_array2_2,__local_main__char_array2_1,__local_main__char_array2_0,__local_main__2,__local_main__char_array_2,__local_main__char_array_1,__local_main__char_array_0 indirect=false in_cycle=false
-; def return_char params= locals= indirect=false in_cycle=false
-; def return_schar params= locals= indirect=false in_cycle=false
-; def return_uchar params= locals= indirect=false in_cycle=false
+; def return_char params= locals= indirect=false in_cycle=false nz=true
+; def return_schar params= locals= indirect=false in_cycle=false nz=true
+; def return_uchar params= locals= indirect=false in_cycle=false nz=true
 ; call main -> return_char
 ; call main -> return_schar
 ; call main -> return_uchar

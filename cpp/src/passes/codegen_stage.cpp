@@ -142,6 +142,7 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
   const AsmContext ctx = context_of(zp);
   OptimizedFront front = optimized_front(tac, tables.c99, tables.symbols, tables.types, zp,
                                          tables.statics, ctx);
+  const AsmContext region_ctx = ctx.with_nz_returns(front.nz_returns);
   RegionArgs region;
   region.slot_symbols = map_of(front.slot_symbols);
   region.zp_addrs = map_of(zp.addrs);
@@ -160,6 +161,12 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
     args.meta = build_metadata(tac, front.abi, front.local_pools, &front.slot_names_by_fn,
                                &changes, &carry);
     args.meta->shares = front.shares;
+    for (auto& d : args.meta->defs) {
+      d.nz = front.nz_returns.contains(d.name);
+    }
+    for (auto& e : args.meta->externs) {
+      e.nz = front.nz_returns.contains(e.name);
+    }
     for (const auto& [name, sym] : tables.symbols) {
       if (const auto s = split_tables::split_of(name, sym)) {
         args.meta->splits.push_back(
@@ -175,10 +182,10 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
     for (const auto& [fn, names] : preferred_symbols(front.bindings)) {
       args.preferred_symbols[fn] = names;
     }
-    out.emitted = optimized_text(std::move(front.prog), ctx, region, args);
+    out.emitted = optimized_text(std::move(front.prog), region_ctx, region, args);
   } else {
     OptimizedProgram finished =
-        optimized_program(std::move(front.prog), ctx, region, zp, tables.footprints);
+        optimized_program(std::move(front.prog), region_ctx, region, zp, tables.footprints);
     out.emitted.asm_prog = std::move(finished.prog);
     out.emitted.new_functions = std::move(finished.new_functions);
     out.harness_symbols = merged_symbol_addrs(pairs_of(front.slot_symbols), zp_equs(zp));

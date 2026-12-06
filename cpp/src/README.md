@@ -228,6 +228,14 @@ C++ names.
   records the `bool` before `c99_to_tac` erases
   it). The link metadata marks each such function `carry=true`, and
   the linker rejects units that disagree.
+- **N and Z at the return of a byte result.** Under `-O`, a zp_abi
+  function that returns a one-byte integer in A, other than one that
+  returns in the carry flag, has a fixed address, or names a register
+  or a zero-page address for a parameter, returns with N and Z set
+  from A, so a caller's test of the result after the call
+  goes (cpp/src/passes/nz_return.h). The link metadata marks each
+  such function `nz=true`, and the linker rejects units that
+  disagree.
 - **`[[c6502::save_hardware_stack]]`** before an expression
   statement, a `return`, or a block-scope declaration marks the calls
   in it (`hw_stack_save` on the c99 and TAC `FunctionCall`, set by the

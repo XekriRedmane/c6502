@@ -16,7 +16,7 @@ __local_add_then_div__a	EQU	$86
 ; def add_chars params=__zpabi_add_chars__c1,__zpabi_add_chars__c2,__zpabi_add_chars__c3 locals=__local_add_chars__c2,__local_add_chars__c3,__local_add_chars__c1 indirect=false in_cycle=false param_regs=A,X,Y
 ; def add_then_div params=__zpabi_add_then_div__a,__zpabi_add_then_div__b,__zpabi_add_then_div__c locals=__local_add_then_div__0,__local_add_then_div__b,__local_add_then_div__1,__local_add_then_div__c,__local_add_then_div__a indirect=false in_cycle=false param_regs=A,X,Y
 ; def complement params=__zpabi_complement__uc locals=__local_complement__uc indirect=false in_cycle=false param_regs=A
-; def decrement params=__zpabi_decrement__s locals=__local_decrement__s indirect=false in_cycle=false param_regs=A
+; def decrement params=__zpabi_decrement__s locals=__local_decrement__s indirect=false in_cycle=false param_regs=A nz=true
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def mixed_multiply params=__zpabi_mixed_multiply__s,__zpabi_mixed_multiply__u locals=__local_mixed_multiply__u,__local_mixed_multiply__s indirect=false in_cycle=false param_regs=A,X
 ; def negate params=__zpabi_negate__uc locals=__local_negate__uc indirect=false in_cycle=false param_regs=A

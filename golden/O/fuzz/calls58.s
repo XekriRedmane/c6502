@@ -36,7 +36,7 @@ __local_f2__5	EQU	$A3
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p2_0,__zpabi_f0__p2_1,__zpabi_f0__py locals=__local_f0__0,__local_f0__1,__local_f0__it_1,__local_f0__it_0,__local_f0__l1_0,__local_f0__l1_1,__local_f0__2,__local_f0__p2_1,__local_f0__p2_0,__local_f0__3,__local_f0__4 indirect=false in_cycle=false param_regs=,,,,A,X, carry=true
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__py locals=__local_f1__0 indirect=false in_cycle=false param_regs=,,,,A,X,,, carry=true
-; def f2 params=__zpabi_f2__py locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__7 indirect=false in_cycle=false param_regs=A
+; def f2 params=__zpabi_f2__py locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__7 indirect=false in_cycle=false param_regs=A nz=true
 ; def f3 params= locals= indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6 indirect=false in_cycle=false
 ; call f0 -> f1
@@ -264,7 +264,6 @@ f0:
    LDA   __zpabi_f0__p1_0
    JSR   f2
    STA   __local_f0__1
-   ORA   #$00
    BMI   .sx_neg@12
    LDA   #$00
    BEQ   .sx_done@13

@@ -124,6 +124,7 @@ LinkMetadata link_metadata(const Value& v) {
         .pinned = pinned_of(field(df, "pinned")),
         .changes = strings(field(df, "changes")),
         .carry = field(df, "carry").boolean,
+        .nz = df.get("nz") != nullptr && df.get("nz")->boolean,
     });
   }
   for (const auto& e : items_of(field(f, "externs"))) {
@@ -134,6 +135,7 @@ LinkMetadata link_metadata(const Value& v) {
         .param_regs = strings(field(ef, "param_regs")),
         .pinned = pinned_of(field(ef, "pinned")),
         .carry = field(ef, "carry").boolean,
+        .nz = ef.get("nz") != nullptr && ef.get("nz")->boolean,
     });
   }
   meta.calls = string_pairs(field(f, "calls"));

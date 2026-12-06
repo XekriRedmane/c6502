@@ -204,31 +204,31 @@ void accel_nudge(void)
  * do. */
 static char ram_path[5 + 16] = "/RAM/";
 
-/* Loads the file named in MLIB_PATH at its own address (at_aux) or at
+/* Loads the file named in mlib_path at its own address (at_aux) or at
  * addr, as file_load() and file_load_at() describe. */
 static uint8_t load_cached(bool at_aux, void *addr)
 {
     char *ram_name = ram_path + 5;
-    uint8_t len = MLIB_PATH[0];
+    uint8_t len = mlib_path.length;
     ram_name[len] = 0;
     for (uint8_t i = 0; i < len; i++)
-        ram_name[i] = (char)MLIB_PATH[1 + i];
+        ram_name[i] = mlib_path.text[i];
 
-    uint8_t quiet = MLIB_QUIET;
-    MLIB_QUIET = 0xFF;
+    uint8_t quiet = mlib_quiet;
+    mlib_quiet = 0xFF;
     bool big = (GP_MACHID & 0x30) == 0x30;
     uint8_t err = 0;
     if (!big || mlib_bload(ram_path) != 0) {
         err = at_aux ? mlib_bload(ram_name) : mlib_bload_at(addr, ram_name);
         if (err == 0 && big) {
-            err = mlib_bsave(PARM_RW.data_buffer, PARM_RW.trans_count, ram_path);
-            if (err == 9) {
+            err = mlib_bsave(parm_rw.data_buffer, parm_rw.trans_count, ram_path);
+            if (err == MLIB_ERR_VOLUME_FULL) {
                 mlib_destroy(ram_path);
                 err = 0;
             }
         }
     }
-    MLIB_QUIET = quiet;
+    mlib_quiet = quiet;
     return err;
 }
 

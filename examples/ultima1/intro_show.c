@@ -148,7 +148,7 @@ static uint8_t score_pos;
  * loads, seeds ZP_RAND, and runs the show. */
 [[noreturn, c6502::section(".entry")]] void intro_cold(void) {
     INTRO_FLAG = 0;
-    while (MLIB_BRUN("MAKE.INDATA")) {
+    while (mlib_brun("MAKE.INDATA") != 0) {
     }
     ZP_RAND[0] = 0xC7;
     ZP_RAND[1] = 0x55;
@@ -196,7 +196,7 @@ void key_launch(uint8_t key) {
         return;
     }
     (void)TXTPAGE2;
-    MLIB_BRUN("MI.U1");
+    mlib_brun("MI.U1");
 }
 
 static void pennant_swap(uint8_t action) {

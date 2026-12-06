@@ -22,7 +22,7 @@ files share.
 
 | Program | Loaded at | What it is | C files | Header |
 |---|---|---|---|---|
-| `u1system` | `$2000` | The launcher, and the file library it installs at `$B700` | `system_*.c` | `system.h` |
+| `u1system` | `$2000` | The launcher, and the file library it installs at `$B700` | `system_*.c` | `system.h`, and `mlib.h` for the file library |
 | `u1intro` | `$0800` | The title and the main menu | `intro_*.c` | `intro.h` |
 | `makeindata` | `$1E00` | Builds the two title screens, then is discarded | `makeindata*.c` | `makeindata.h` |
 | `stuph` | `$0800` | The resident library: glyphs, blitters, keyboard, sound, random numbers, file loading | `stuph_*.c` | `stuph.h` |
@@ -35,6 +35,12 @@ declaration it lacks goes in the program's own header.
 `prodos_mli.asm` is the only assembly in the port, because the MLI
 takes its arguments from the bytes after its `JSR`, which C can't
 write.
+
+`mlib.h` declares the file library that U1.SYSTEM installs at
+`$B700`, and `system.h`, `stuph.h`, and `intro.h` include it, so a
+unit that includes `stuph.h` or `engine.h` reaches the library too.
+Every program that calls the library links its own copy of
+`system_mlib.o` and `prodos_mli.o` at `$B700`, as `mlib.h` explains.
 
 The boot block (`boot1`) and the data files (`mapchars`, `tcmaps`,
 `nif`) aren't translated. The data files are loaded at fixed
@@ -156,11 +162,50 @@ From `examples/ultima1`, each unit compiles with
 ```
 
 and each program links with its linker script, `<program>.ld`, which
-places the program where the original's was. An overlay links with
-the library's and the engine's objects, with the overlay's entry at
-`$8956`. When a program's C doesn't fit the original's span yet, the
-script's region runs past it, and the script's comment says by how
-much, so that the loop can bring it back.
+places the program where the original's was.
+
+### Linking
+
+Each region of a linker script is the span the original's program
+occupies, and the link fails with a message when a region's contents
+don't fit. What doesn't fit goes in a region named `over`, at
+`$D000-$FFEF`, which is where ProDOS sits, so that the program can't
+run until `over` is empty. The script assigns units to `over` one by
+one, or one kind of section of a unit at a time (such as
+`engine_modes.o(.rodata .rodata.*)`), and its comment says how many
+bytes `over` holds, which units are there, and by how much each
+region is too small without them. As the loop shrinks the C, units
+move back out of `over`.
+
+An overlay's script, `<overlay>.ld`, is a copy of
+`overlay_template.ld` with its three `EDIT` places filled in. That
+template holds these parts.
+
+- STUPH's and the engine's sections, placed exactly as `resident.ld`
+  places them, so that each has the address it has in `resident.ld`'s
+  link. `engine_boot.o` is left out, because its startup code belongs
+  at `$8956`, where the overlay loads over it.
+- The stand-in file library, `system_mlib.o` and `prodos_mli.o`, at
+  `$B700` (`mlib.h`).
+- The overlay's own region, which starts at `$8956` and is as long as
+  the overlay's binary in `C:/w/u1orig/`. OUT's `out.bin` is 5,230
+  bytes, so OUT's region is `$8956-$9DC3`.
+- The overlay's entry, a function in a section named `.entry`, at
+  `$8956`, where `engine.h` declares `overlay_entry`.
+- `over`, with the sections of STUPH and the engine that `resident.ld`
+  puts there first, and the overlay's own after them, where
+  `resident.ld` puts `engine_boot.o`'s. The runtime library's helpers,
+  `__zp_init`, and `__spill` follow the overlay's sections in the
+  overlay's region.
+
+The overlay links with its own objects, the stand-in library, and
+every object of STUPH and the engine except `engine_boot.o`.
+
+```sh
+c6502cpp compile stuph_banks.o stuph_machine.o stuph_draw.o stuph_input.o \
+    engine_modes.o engine_popups.o engine_state.o engine_strings.o engine_text.o \
+    system_mlib.o prodos_mli.o out_*.o -T out.ld -o out.elf
+```
 
 Compile each unit with `C6502_CHECK_IR=1` in the environment too,
 which checks the compiler's IR after every pass. A compile that fails

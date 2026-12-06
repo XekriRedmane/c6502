@@ -42,7 +42,7 @@
       builds it at PREFIX_BUF+1.
     - GO_RESET jumps through RESET_VEC, and go_reset calls the library's
       mlib_jump_to, because c6502 can't link a call through a function
-      pointer (system.h).
+      pointer (mlib.h).
 */
 #include "system.h"
 
@@ -56,6 +56,7 @@ struct sys_header {
      * pathname. */
     char startup_path[64];
 };
+static_assert(sizeof(struct sys_header) == 68);
 
 struct sys_header sys_header [[c6502::section(".sys_header")]] = {
     .signature = { 0xEE, 0xEE },

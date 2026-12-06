@@ -30,9 +30,9 @@
     window, as menu_pick() does with its title.
 
     The file library at $B700 belongs to U1.SYSTEM, which installs it.
-    The declarations of it here are the ones this library and the engine
-    use, at the addresses of the original's vectors. They have to match
-    system.h's when that header exists.
+    mlib.h declares it, and this header includes mlib.h, so that the
+    library's units, the engine, and the overlays reach it by including
+    this header.
 */
 #ifndef ULTIMA1_STUPH_H
 #define ULTIMA1_STUPH_H
@@ -41,6 +41,7 @@
 #include <stdint.h>
 
 #include "apple2.h"
+#include "mlib.h"
 
 /* ---- Zero page the library shares with the game ---------------------- */
 
@@ -177,14 +178,14 @@ void lib_init(void);
  * releases it, and puts a IIgs back at the speed lib_init() found. */
 void lib_shutdown(void);
 
-/* Loads the file whose pathname mlib_parse_path() last put in MLIB_PATH,
+/* Loads the file whose pathname mlib_parse_path() last put in mlib_path,
  * at the address its directory entry gives (file_load) or at addr
  * (file_load_at). On a machine with 128K, the file is first looked for
  * as /RAM/<name>, and a file loaded from the disk is then saved there,
  * so that the next load reads no disk. The error buzz is off for the
  * whole call. Returns 0 when the file loaded, else the file library's
  * error code. A failure to save the /RAM copy also returns its error,
- * except error 9 (the volume is full), after which the copy is deleted
+ * except MLIB_ERR_VOLUME_FULL, after which the copy is deleted
  * and 0 returned. A /RAM copy loads at the address it was saved from,
  * where the first load from the disk put it, so file_load_at() puts
  * the file at addr only when it reads the disk. Callers retry through
@@ -308,57 +309,6 @@ void frame_sync(void);
  * slow an accelerator board. VDELAY isn't one of the vectors, but the
  * engine and the overlays call it at its fixed address, $15E9. */
 void vdelay(uint8_t units);
-
-/* ---- The file library at $B700, installed by U1.SYSTEM ---------------- */
-
-/*
-    The original's vectors take their arguments from the bytes after the
-    JSR, a path either inline or through an inline pointer. In C one
-    function stands for both forms. Each returns 0 on success and the
-    library's error code on failure. The library buzzes the speaker on an
-    error unless bit 7 of MLIB_QUIET is set.
-
-    c6502 links a call to a routine at a fixed address only when the
-    routine takes its arguments in registers and zero page (zp_abi), so
-    these take the path's address in A (low byte) and X (high byte), a
-    load or save address in $F0-$F1, and a save's length in $F2-$F3.
-    That convention is this header's choice, and U1.SYSTEM's C file
-    library has to take its arguments the same way at these addresses.
-*/
-/* Loads the file at path at the address its directory entry gives. */
-[[c6502::zp_abi, c6502::address(0xB71E)]]
-uint8_t mlib_bload(const char *path [[c6502::in_ax]]);
-/* Loads the file at path at addr. */
-[[c6502::zp_abi, c6502::address(0xB721)]]
-uint8_t mlib_bload_at(void *addr [[c6502::zeropage(0xF0)]], const char *path [[c6502::in_ax]]);
-/* Writes len bytes from addr to the file at path. A file that doesn't
- * exist is created, with addr as its load address. */
-[[c6502::zp_abi, c6502::address(0xB724)]]
-uint8_t mlib_bsave(const void *addr [[c6502::zeropage(0xF0)]], uint16_t len [[c6502::zeropage(0xF2)]],
-                   const char *path [[c6502::in_ax]]);
-/* Deletes the file at path. */
-[[c6502::zp_abi, c6502::address(0xB730)]]
-uint8_t mlib_destroy(const char *path [[c6502::in_ax]]);
-/* Copies the zero-terminated path into MLIB_PATH, for file_load(). */
-[[c6502::zp_abi, c6502::address(0xB736)]]
-void mlib_parse_path(const char *path [[c6502::in_ax]]);
-
-/* Bit 7 set turns off the error buzz. */
-extern uint8_t MLIB_QUIET [[c6502::address(0xB73C)]];
-/* The pathname of the last call, as ProDOS takes it, a length byte
- * followed by that many characters. */
-extern uint8_t MLIB_PATH [[c6502::address(0xBA79)]][65];
-/* The parameter block of the library's MLI READ and WRITE calls. After
- * a load, data_buffer is where the file went and trans_count how many
- * bytes it had. */
-struct mli_rw_params {
-    uint8_t param_count;
-    uint8_t ref_num;
-    uint8_t *data_buffer;
-    uint16_t request_count;
-    uint16_t trans_count;
-};
-extern struct mli_rw_params PARM_RW [[c6502::address(0xBAF0)]];
 
 /* ---- Shared by the library's own units -------------------------------- */
 

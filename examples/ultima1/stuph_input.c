@@ -40,7 +40,7 @@ static uint8_t anim_tower = 2;
 /* The file library's code at $B700, whose bytes pick the creatures'
  * frames, and the index that walks through it. The library's state is
  * among these bytes too, so they're reached through a pointer rather
- * than an object that would overlap stuph.h's MLIB_QUIET. */
+ * than an object that would overlap the library's objects (mlib.h). */
 static const uint8_t *const MLIB_CODE = (const uint8_t *)0xB700;
 static uint8_t dither_ix = 1;
 

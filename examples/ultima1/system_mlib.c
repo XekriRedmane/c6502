@@ -57,7 +57,7 @@
     - DO_BRUN (through CALL_LOADED) and DO_QUIT jump through an
       address. Here each calls mlib_jump_to, which writes the address
       into the JMP instruction mlib_jmp at $B700 and calls it, because
-      c6502 can't link a call through a function pointer (system.h).
+      c6502 can't link a call through a function pointer (mlib.h).
       mlib_jmp is where the original's vector MLIB_MLI was.
 */
 #include "system.h"
@@ -159,20 +159,15 @@ struct block_parms {
     uint16_t block_num;
 };
 
-/* TODO: compiler bug. c6502 doesn't parse static_assert, and it
- * reports sizeof of a complete struct at file scope as a sizeof of an
- * incomplete type, so these checks of the blocks' sizes are comments
- * until it does:
- *
- *   static_assert(sizeof(struct prodos_path) == 66);
- *   static_assert(sizeof(struct create_parms) == 12);
- *   static_assert(sizeof(struct rename_parms) == 5);
- *   static_assert(sizeof(struct file_info_parms) == 18);
- *   static_assert(sizeof(struct eof_parms) == 5);
- *   static_assert(sizeof(struct open_parms) == 6);
- *   static_assert(sizeof(struct rw_parms) == 8);
- *   static_assert(sizeof(struct block_parms) == 6);
- */
+static_assert(sizeof(struct create_parms) == 12);
+static_assert(sizeof(struct path_parms) == 3);
+static_assert(sizeof(struct rename_parms) == 5);
+static_assert(sizeof(struct file_info_parms) == 18);
+static_assert(sizeof(struct eof_parms) == 5);
+static_assert(sizeof(struct open_parms) == 6);
+static_assert(sizeof(struct newline_parms) == 4);
+static_assert(sizeof(struct close_parms) == 2);
+static_assert(sizeof(struct block_parms) == 6);
 
 uint8_t mlib_quiet;
 uint8_t mlib_err;
@@ -419,8 +414,9 @@ uint8_t mlib_bsave(const void *addr, uint16_t len, const char *path)
     return epilogue(err);
 }
 
-/* TODO: compiler bug. u1system.ld places the section .mlib_jmp at
- * $B700, where system.h declares mlib_jmp_run, and system.h says why. */
+/* TODO: compiler bug. Each program's linker script places the section
+ * .mlib_jmp at $B700, where mlib.h declares mlib_jmp_run, and mlib.h
+ * says why. */
 struct jmp_instruction mlib_jmp [[c6502::section(".mlib_jmp")]] = { .opcode = 0x4C };
 
 void mlib_jump_to(void *target)

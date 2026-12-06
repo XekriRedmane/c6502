@@ -9,6 +9,7 @@
 
 #include "bit_precise.h"
 #include "errors.h"
+#include "passes/optimization/cfg.h"
 #include "passes/optimization/var_visit.h"
 
 namespace c6502::passes::split_tables {
@@ -309,44 +310,6 @@ std::optional<ir::Type_val> scaled_by(const ir::Type_instruction& ins, int width
   return std::nullopt;
 }
 
-bool unchanged(const Instrs& instrs, std::size_t start, std::size_t end, const std::string& var,
-               const SymbolTable& symbols) {
-  const Symbol* sym = symbols.find(var);
-  bool automatic = sym != nullptr && !std::holds_alternative<StaticAttr>(sym->attrs);
-  if (automatic) {
-    for (const auto& ins : instrs) {
-      const auto* g = std::get_if<ir::GetAddress>(&ins);
-      if (g == nullptr) {
-        continue;
-      }
-      const auto* o = std::get_if<ir::Var>(&g->operand);
-      if (o != nullptr && o->name == var) {
-        automatic = false;
-        break;
-      }
-    }
-  }
-  for (std::size_t k = start + 1; k < end && k < instrs.size(); ++k) {
-    const auto& ins = instrs[k];
-    for (const auto d : defs_in(ins)) {
-      if (d == var) {
-        return false;
-      }
-    }
-    if (automatic) {
-      continue;
-    }
-    if (std::holds_alternative<ir::FunctionCall>(ins) ||
-        std::holds_alternative<ir::IndirectCall>(ins) || std::holds_alternative<ir::Store>(ins) ||
-        std::holds_alternative<ir::IndexedStore>(ins) ||
-        std::holds_alternative<ir::IndexedSymbolStore>(ins) ||
-        std::holds_alternative<ir::IndirectIndexedStore>(ins)) {
-      return false;
-    }
-  }
-  return true;
-}
-
 std::optional<int> dst_width(const ir::Type_val& v, const SymbolTable& symbols) {
   const auto* var = std::get_if<ir::Var>(&v);
   if (var == nullptr) {
@@ -368,12 +331,43 @@ struct FunctionFacts {
   std::map<std::string, std::vector<std::size_t>, std::less<>> defs;
   std::vector<int> blocks;
   OrderedMap<std::string, std::size_t> uses;
+  std::vector<std::vector<std::size_t>> succs;
+  std::vector<std::vector<std::size_t>> preds;
+  NameSet address_taken;
 
   explicit FunctionFacts(const Instrs& in)
-      : instrs(in), blocks(block_starts(in)), uses(count_uses(in)) {
+      : instrs(in), blocks(block_starts(in)), uses(count_uses(in)), succs(in.size()),
+        preds(in.size()) {
+    std::map<std::string, std::size_t, std::less<>> labels;
     for (std::size_t k = 0; k < in.size(); ++k) {
       for (const auto d : defs_in(in[k])) {
         defs[std::string(d)].push_back(k);
+      }
+      if (const auto* l = std::get_if<ir::Label>(&in[k])) {
+        labels.emplace(l->name, k);
+      }
+      if (const auto* g = std::get_if<ir::GetAddress>(&in[k])) {
+        if (const auto* o = std::get_if<ir::Var>(&g->operand)) {
+          address_taken.insert(o->name);
+        }
+      }
+    }
+    for (std::size_t k = 0; k < in.size(); ++k) {
+      const std::string* target = tac_cfg::jump_target(in[k]);
+      const bool falls_through =
+          !std::holds_alternative<ir::Ret>(in[k]) && !std::holds_alternative<ir::Jump>(in[k]);
+      if (falls_through && k + 1 < in.size()) {
+        succs[k].push_back(k + 1);
+      }
+      if (target != nullptr) {
+        const auto it = labels.find(*target);
+        if (it == labels.end()) {
+          throw InternalError("split_tables: a jump to the missing label " + *target);
+        }
+        succs[k].push_back(it->second);
+      }
+      for (const std::size_t s : succs[k]) {
+        preds[s].push_back(k);
       }
     }
   }
@@ -394,7 +388,101 @@ struct FunctionFacts {
     }
     return it->second.front();
   }
+
+  // Returns a flag for each instruction that lies on some path from
+  // `from` to `to` that doesn't pass `from` again, which includes `to`
+  // only when `to` is in a loop that leaves `from` out. Returns none when
+  // a path from the function's start reaches `to` without passing
+  // `from`, so that the value `from` defines may not be the one `to`
+  // reads.
+  std::optional<std::vector<bool>> between(std::size_t from, std::size_t to) const {
+    const std::size_t n = instrs.size();
+    if (to == 0 && from != 0) {
+      return std::nullopt;
+    }
+    const auto walk = [&](std::size_t start, const std::vector<std::vector<std::size_t>>& edges,
+                          std::vector<bool>& seen) {
+      std::vector<std::size_t> work;
+      for (const std::size_t e : edges[start]) {
+        if (e != from && !seen[e]) {
+          seen[e] = true;
+          work.push_back(e);
+        }
+      }
+      while (!work.empty()) {
+        const std::size_t k = work.back();
+        work.pop_back();
+        for (const std::size_t e : edges[k]) {
+          if (e != from && !seen[e]) {
+            seen[e] = true;
+            work.push_back(e);
+          }
+        }
+      }
+    };
+    std::vector<bool> forward(n);
+    std::vector<bool> backward(n);
+    walk(from, succs, forward);
+    walk(to, preds, backward);
+    if (from != 0 && backward[0]) {
+      return std::nullopt;
+    }
+    std::vector<bool> out(n);
+    for (std::size_t k = 0; k < n; ++k) {
+      out[k] = forward[k] && backward[k];
+    }
+    return out;
+  }
+
+  // Returns whether `v` is an automatic variable whose address isn't
+  // taken, which nothing but its own definitions can change.
+  bool is_private(const ir::Type_val& v, const SymbolTable& symbols) const {
+    const auto* var = std::get_if<ir::Var>(&v);
+    if (var == nullptr) {
+      return false;
+    }
+    const Symbol* sym = symbols.find(var->name);
+    return sym != nullptr && std::holds_alternative<LocalAttr>(sym->attrs) &&
+           !address_taken.contains(var->name);
+  }
 };
+
+// Returns whether `var` holds the same value at `end` as at `start`, on
+// every path between them, and whether `start` comes before `end` on
+// every path from the function's start.
+bool unchanged(const FunctionFacts& f, std::size_t start, std::size_t end, const std::string& var,
+               const SymbolTable& symbols) {
+  const auto region = f.between(start, end);
+  if (!region) {
+    return false;
+  }
+  const Symbol* sym = symbols.find(var);
+  const bool automatic = sym != nullptr && !std::holds_alternative<StaticAttr>(sym->attrs) &&
+                         !f.address_taken.contains(var);
+  const Instrs& instrs = f.instrs;
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    if (!(*region)[k]) {
+      continue;
+    }
+    const auto& ins = instrs[k];
+    for (const auto d : defs_in(ins)) {
+      if (d == var) {
+        return false;
+      }
+    }
+    if (automatic) {
+      continue;
+    }
+    if (std::holds_alternative<ir::FunctionCall>(ins) ||
+        std::holds_alternative<ir::IndirectCall>(ins) || std::holds_alternative<ir::Store>(ins) ||
+        std::holds_alternative<ir::IndexedStore>(ins) ||
+        std::holds_alternative<ir::IndexedSymbolStore>(ins) ||
+        std::holds_alternative<ir::IndirectIndexedStore>(ins)) {
+      return false;
+    }
+  }
+  return true;
+}
 
 const std::string& var_name(const ir::Type_val& v) { return std::get<ir::Var>(v).name; }
 
@@ -422,14 +510,14 @@ std::optional<Read> indexed_read(const ir::Function& fn, const FunctionFacts& f,
                 .chain = {}};
   }
   const auto s = f.single_def(ins.index);
-  if (!s || *s > k || f.blocks[*s] != f.blocks[k]) {
+  if (!s || !f.is_private(ins.index, symbols)) {
     return std::nullopt;
   }
   const auto i = scaled_by(f.instrs[*s], width);
   if (!i || !is_byte(*i, symbols, false)) {
     return std::nullopt;
   }
-  if (!unchanged(f.instrs, *s, k, var_name(*i), symbols)) {
+  if (!unchanged(f, *s, k, var_name(*i), symbols)) {
     return std::nullopt;
   }
   return Read{.function = fn.name,
@@ -451,7 +539,7 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
     return std::nullopt;
   }
   const auto p = f.single_def(ins.src_ptr);
-  if (!p || *p > k || f.blocks[*p] != f.blocks[k]) {
+  if (!p || *p > k || f.blocks[*p] != f.blocks[k] || !f.is_private(ins.src_ptr, symbols)) {
     return std::nullopt;
   }
   const auto* add = std::get_if<ir::Binary>(&f.instrs[*p]);
@@ -462,7 +550,7 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
       {&add->src1, &add->src2}, {&add->src2, &add->src1}};
   for (const auto& [a_val, s_val] : orders) {
     const auto a = f.single_def(*a_val);
-    if (!a || f.blocks[*a] != f.blocks[k]) {
+    if (!a || !f.is_private(*a_val, symbols) || !f.between(*a, k)) {
       continue;
     }
     const auto* get = std::get_if<ir::GetAddress>(&f.instrs[*a]);
@@ -478,13 +566,16 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
     if (dst_width(ins.dst, symbols) != width) {
       return std::nullopt;
     }
+    // The shift and the add are in the load's block. The extend may be
+    // anywhere above them, such as the header of a loop whose body
+    // reads the table, since `unchanged` then checks every path from it.
     const auto s = f.single_def(*s_val);
-    if (!s || f.blocks[*s] != f.blocks[k]) {
+    if (!s || *s > *p || f.blocks[*s] != f.blocks[k] || !f.is_private(*s_val, symbols)) {
       return std::nullopt;
     }
     const auto z_val = scaled_by(f.instrs[*s], width);
     const auto z = z_val ? f.single_def(*z_val) : std::nullopt;
-    if (!z || f.blocks[*z] != f.blocks[k]) {
+    if (!z || !f.is_private(*z_val, symbols)) {
       return std::nullopt;
     }
     const auto* ext = std::get_if<ir::ZeroExtend>(&f.instrs[*z]);
@@ -494,7 +585,8 @@ std::optional<Read> load_read(const ir::Function& fn, const FunctionFacts& f, st
     if (!is_byte(ext->src, symbols, true)) {
       return std::nullopt;
     }
-    if (!unchanged(f.instrs, *z, k, var_name(ext->src), symbols)) {
+    if ((f.blocks[*z] == f.blocks[k] && *z > *s) ||
+        !unchanged(f, *z, k, var_name(ext->src), symbols)) {
       return std::nullopt;
     }
     return Read{.function = fn.name,

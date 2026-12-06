@@ -95,20 +95,26 @@ as an element.
 
 - `IndexedLoad(T, s, dst, offset=o)`, where `o` is a multiple of the
   element size `w` and `s` is a constant multiple of `w`, or is
-  defined once in the function, earlier in the same block, as `i <<
-  log2(w)` or `i * w` for a one-byte `i`. This is the shape
-  `c99_to_tac` writes for a table of at most 255 bytes.
+  defined once in the function, as `i << log2(w)` or `i * w` for a
+  one-byte `i`. This is the shape `c99_to_tac` writes for a table of
+  at most 255 bytes.
 - `Load(p, dst)` with `p = GetAddress(T) + (ZeroExtend(i) <<
-  log2(w))`, where every intermediate is defined once, in the load's
-  block, and `p` has no other reader. This is the shape for a longer
-  table.
+  log2(w))`, where every intermediate is defined once and `p` has no
+  other reader. The add and the shift are in the load's block. The
+  extend and the `GetAddress` may be in any block that every path to
+  the load passes, which is where `-O` leaves the extend of a loop's
+  counter, in the loop's header above its test. This is the shape for
+  a longer table.
 
+Each intermediate is an automatic variable whose address isn't taken.
 The function is no longer in SSA form, so the pass checks that `i`
-holds the same value at the load as where the shift read it. Nothing
-in between may write `i`. When `i` is a static or its address is
-taken, nothing in between may call a function or store through a
-pointer either. An instruction of the old address computation goes
-once nothing reads its result.
+holds the same value at the load as where the shift or the extend read
+it. Nothing on a path from that read to the load may write `i`. When
+`i` is a static or its address is taken, nothing on such a path may
+call a function or store through a pointer either. A path that goes
+around a loop and back through the read doesn't count, since the read
+takes `i` again there. An instruction of the old address computation
+goes once nothing reads its result.
 
 ## What it leaves alone
 

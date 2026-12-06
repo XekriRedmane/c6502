@@ -61,6 +61,25 @@ TEST_CASE("split_tables: long table") {
   CHECK(contains(body, "T+200,X"));
 }
 
+TEST_CASE("split_tables: long table read in a loop") {
+  // `-O` extends the counter in the loop's header, above the test, and
+  // reads the table in the body.
+  std::string src = R"c(
+        #include <stdint.h>
+        static const uint16_t T[200] = {[40] = 0x0102, [41] = 0x0304, [82] = 0x7000};
+        uint16_t sum(void) {
+            uint16_t s = 0;
+            for (uint8_t i = 40; i < 83; i++) s += T[i];
+            return s;
+        }
+        int main(void) { return sum(); }
+        )c";
+  check(src, 0x0102 + 0x0304 + 0x7000);
+  auto body = between(codegen_o(src), "\nsum:\n", "RTS");
+  CHECK(contains(body, "T+200,X"));
+  CHECK(!contains(body, "ASL"));
+}
+
 TEST_CASE("split_tables: pointer table") {
   // Nine pointers, one more than the dispatch on a small
   // pointer table takes.

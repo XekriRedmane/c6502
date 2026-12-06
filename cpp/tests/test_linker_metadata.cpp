@@ -637,8 +637,8 @@ TEST_CASE("linker: test_carry_return_choice.py::TestLinked::test_units_disagree"
 }
 
 TEST_CASE("merge: units that disagree on an N/Z return are a link error") {
-  // A unit that tests the result after the call, against one whose
-  // definition doesn't promise the flags, in either order.
+  // A unit whose definition promises the flags, against a unit whose
+  // declaration doesn't, merged in either order.
   FunctionMeta d = def("next_key", {});
   d.nz = true;
   const LinkMetadata lib = with_defs({d});

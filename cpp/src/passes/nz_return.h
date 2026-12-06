@@ -1,14 +1,13 @@
 // The functions that return their byte with N and Z set from it, so
 // that a caller may branch on the result without testing it again.
 //
-// Under -O, every function the unit reaches through zp_abi that returns
-// a one-byte integer in A, other than one returning in the carry flag
-// or one at a fixed address, promises that N and Z match A at its
-// return (`choose_nz_returns`). Every unit decides that from the
-// declaration alone, as it does the carry return, so a caller in
-// another unit agrees with the definition, and the link metadata
-// carries `nz=true` on the `def` and `ext` lines so that the linker can
-// check it.
+// Under -O, a zp_abi function that returns a one-byte integer in A
+// promises that N and Z match A at its return, with the exceptions that
+// `choose_nz_returns` lists. Every unit decides that for a function with
+// external linkage from the declaration alone, as it does the carry
+// return, so a caller in another unit agrees with the definition, and
+// the link metadata carries `nz=true` on the `def` and `ext` lines so
+// that the linker can check it.
 //
 // A caller drops the `ORA #$00` or `CMP #$00` after such a call
 // (`redundant_compare`). The callee keeps the promise through

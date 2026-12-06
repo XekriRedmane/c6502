@@ -20,12 +20,11 @@ The promise has three parts.
   makes the promise whenever it's zp_abi in the unit, returns a
   one-byte integer, returns nothing in the carry flag, has no fixed
   address, isn't `main` or `noreturn`, and has a declaration that
-  names no register and no zero-page address for a parameter. Such a
-  declaration is how a routine written in assembly is declared, as
-  Ultima I's `prodos_mli` is, and the routine's code sets the flags as
-  it does. Every unit sees the same
-  declaration, so a unit that only calls the function decides as the
-  defining unit does, and the link metadata marks the function
+  names no register and no zero-page address for a parameter. A
+  declaration that names one is how a routine written in assembly is
+  declared, as Ultima I's `prodos_mli` is, and the routine's code sets
+  the flags as it does. Every unit sees the same declaration, so a
+  unit that only calls the function decides as the defining unit does, and the link metadata marks the function
   `nz=true` on its `def` and `ext` lines, which `linker.merge` checks.
   A `static` function's calls are all in its unit, so it makes the
   promise only when a call's result goes to a conditional jump or is

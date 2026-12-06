@@ -252,9 +252,10 @@ Walk walk(const ir::Function& fn, bool entry, const CalleeOk& callee_ok,
 // (`[0]`) and when it is entered with them set from A (`[1]`).
 using Statuses = std::map<std::string, std::array<bool, 2>, std::less<>>;
 
-// Returns the `callee_ok` of the walks, which reads `ok`, where a call
-// of a function `ok` doesn't hold counts when `promised` holds it, and,
-// with `trust`, so does a call of any function `promised` holds.
+// Returns the `callee_ok` of the walks. A call of a function of the unit
+// keeps the promise when `ok` says it does from the caller's state, and
+// a call of any other function does when `promised` holds it. With
+// `trust`, a call of any function of `promised` keeps it.
 auto oracle(const Statuses& ok, const NameSet& promised, bool trust) {
   return [&ok, &promised, trust](std::string_view name, bool in) {
     if (trust && promised.contains(name)) {

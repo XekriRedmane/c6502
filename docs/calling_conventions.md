@@ -120,8 +120,9 @@ the full expression, so `f().m = 1` is rejected.
 
 Under zp_abi, the hidden pointer is the function's first parameter,
 so it arrives in A and X as a leading pointer does, and the declared
-parameters follow it, the first one-byte one in Y. The caller's temporary is a local whose address
-is taken, which goes in the caller's zero-page bytes, so the pointer
+parameters follow it, with the first one-byte integer parameter in
+Y. The caller's temporary is a local whose address is taken, which
+goes in the caller's zero-page bytes, so the pointer
 is a pair of immediates. Neither the function nor its callers need
 the soft stack, which matters for a program whose startup code never
 sets `SSP`.
@@ -628,8 +629,8 @@ A parameter can also name the register it arrives in, with
 2-byte parameter a pair such as `in_xy`, low byte first. That makes it
 a register parameter, with or without `register`, and it may be any
 integer or pointer with a byte for each register. A declaration that
-names a register this way, or with `register`, gives no other
-parameter Y, and neither does the declaration of a routine at a fixed
+names a register this way, with `register`, or with a zero-page
+address gives no other parameter Y, and neither does the declaration of a routine at a fixed
 address, so `in_y` is how to declare a ROM or DOS routine that takes
 an argument there. A `register` parameter without the
 attribute still goes in A, then X, skipping a register another

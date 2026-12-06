@@ -873,14 +873,15 @@ bool may_write_y(const tac::Type_instruction& ins) {
 
 // Returns whether passing the `index`th TAC parameter of the `static`
 // function `fn` in Y, rather than in its slot, makes `fn` and its calls
-// in `prog` smaller, all of which this unit holds.
+// in `prog` smaller. Every call of a `static` function is in `prog`.
 //
 // A call whose argument is a constant or a variable in memory loads it
 // with `LDY` in place of `LDA; STA slot`, which saves 2 bytes, and one
 // whose argument is a temporary computed in A spends a 1-byte `TAY` in
 // place of the 2-byte `STA`. `fn` spends 2 bytes on a `STY` when it
 // reads the parameter after something that may change Y, or after a
-// label, where a loop may bring that back around. A tie keeps the slot.
+// label, which a loop may reach from code that changed Y. A tie keeps
+// the slot.
 bool y_param_pays(const tac::Program& prog, const tac::Function& fn, std::size_t index) {
   const std::string& param = fn.params.at(index);
   std::size_t last_read = 0;

@@ -138,22 +138,29 @@ has to allow for that.
 
 ## Pitfalls and decisions that look wrong
 
-- A caller relies on the flags a callee leaves in two cases only, and
-  both are promises that every unit derives from the declaration. One
+- A caller relies on the flags a callee leaves in two cases only. One
   is C from a `return_bool_in_carry` function, whether annotated or
   chosen by `-O`, which the `save_c` flag on `Ret` / `Return` marks
   live at the return. The other, under `-O`, is N and Z from a zp_abi
-  function that returns a one-byte integer in A, as
-  cpp/src/passes/nz_return.h sets out. Both sides of that promise act
-  late in `optimized_region`, after every pass that reads flag liveness
-  or puts code next to a call, such as the `LDX` that
-  `loop_counter_to_x` puts right after a call to restore its counter.
-  `apply_nz_returns` adds a `TAX` before a callee's return that needs
-  one, `apply_tests_after_nz_calls` then drops a caller's test of A
-  after such a call, and `check_nz_returns` throws an `InternalError`
-  when a later pass breaks a callee's promise. N and Z aren't live
-  after a call or at a return in `asm_liveness`, so a pass that runs
-  after those two has to keep the flags around calls and returns. Apart from those two, a pass that tracks flags
+  function that returns a one-byte integer in A, which
+  `choose_nz_returns` in cpp/src/passes/nz_return.h selects. Each unit
+  makes both choices for a function with external linkage from its
+  declaration alone, so a unit that only calls the function agrees
+  with the unit that defines it. A `static` function, which only its
+  own unit calls, is also chosen by how its calls use the result.
+  The passes on both sides of the N and Z promise run late in
+  `optimized_region`, after every pass that reads flag liveness or
+  puts code after a call, such as the `LDX` that `loop_counter_to_x`
+  puts right after a call to restore its counter. `apply_nz_returns`
+  adds a `TAX` before a callee's return that needs one,
+  `apply_tests_after_nz_calls` then drops a caller's test of A after a
+  call of such a callee, and `check_nz_returns` throws an
+  `InternalError` when a later pass breaks a callee's promise. No
+  check covers the caller's side. `asm_liveness` counts N and Z as
+  dead after a call and at a return, so a pass that runs after
+  `apply_tests_after_nz_calls` has to keep the flags a call leaves
+  until the branch after it, and the flags a promised function sets
+  until its return. In every other case a pass that tracks flags
   resets them at a call, and reading a callee's tail to learn what its
   flags hold at `RTS` is out of scope, since that state depends on the
   callee's last instruction.

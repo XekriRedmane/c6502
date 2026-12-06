@@ -248,8 +248,8 @@ GeneratedProgram make_program(Int seed) {
   // The choices that give a one-byte parameter the Y register come from
   // a stream of their own as well. A function may lead with its pointer,
   // which takes A and X, take an extra `unsigned char` parameter `py`
-  // after the others, or be `static`, which weighs its calls before
-  // choosing Y.
+  // after the others, or be `static`, in which case -O passes a parameter
+  // in Y only when that makes the function and its calls smaller.
   py_random::Random yrng(seed * 49979687 + 11);
   Generator ygen(yrng, types);
   std::set<int> internal;

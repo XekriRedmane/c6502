@@ -228,8 +228,8 @@ TEST_CASE("nz_return: a store through a pointer and a label are followed") {
 }
 
 TEST_CASE("nz_return: a shared tail that branches on its caller's flags passes them on") {
-  // `shared_tails` gives `mid` and its neighbors one tail that starts
-  // with the `BEQ` on their `AND`.
+  // `f@tail0` stands for a tail that `shared_tails` split off `f`, which
+  // starts with a `BEQ` on the flags of `f`'s `AND`.
   ir::Program prog = program({
       ir::Mov{.src = ir::Data{.name = "w", .offset = 1}, .dst = reg('A')},
       ir::And{.src = ir::Imm{.value = 4}, .dst = reg('A')},

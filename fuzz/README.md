@@ -151,11 +151,13 @@ in A, X, Y, and zero-page bytes"). To give that convention more
 cases, half the functions with a pointer parameter take it first, so
 that it fills A and X, about 30% of the functions take an extra
 `unsigned char py` after their other parameters, and about 30% are
-`static`, whose calls the compiler weighs before passing such a
-parameter in Y. `py` never gets `register`, since drawing for it
-would move the older choices' draws. Those choices, the argument each call passes for `py`, and the
-expression a body adds it to come from a stream of their own,
-`yrng`.
+`static`, which take such a parameter in Y only when that makes them
+and their calls smaller. The pointer's place, `py`, `static`, the
+argument each call passes for `py`, and the expression a body adds
+`py` to come from a stream of their own, `yrng`. `py` is never
+declared `register`, since the draw from `rng` that decides
+`register` for it would shift every later draw from `rng`, and the
+seed's other choices would then depend on whether it has `py`.
 
 In half the seeds that have `rec`, it keeps a 1-byte and a 4-byte
 local live across its recursive call, marked

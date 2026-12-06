@@ -146,11 +146,11 @@ read_sector:
 ```
 
 A parameter of a routine at a fixed address, or of a function whose
-declaration names a register for any parameter, arrives in Y only
-when it names Y. A
-`register` parameter without the attribute still goes in A, then X,
-skipping a register another parameter names, so `register uint8_t k`
-next to an `in_xy` parameter arrives in A. A function the compiler
+declaration names a register or an address for any parameter,
+arrives in Y only when it names Y. A `register` parameter without the
+attribute still goes in A, then X, skipping a register another
+parameter names, so `register uint8_t k` next to an `in_xy` parameter
+arrives in A. A function the compiler
 compiles can take parameters this way too. It copies each one into a
 local as it starts, which stays in the register when the body allows
 and is in its zero-page pool otherwise, so a register parameter takes

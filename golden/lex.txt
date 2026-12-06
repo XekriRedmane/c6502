@@ -3,7 +3,7 @@ define @sim_defsyms ["--defsym=asl16=0xE338", "--defsym=asl32=0xE377", "--defsym
 job examples/apply_bobble.c
 run ["c6502", "examples/apply_bobble.c", "--lex", "-o", "out.txt"]
 status 0
-file out.txt sha256 883be038acd3c99711adbbfbdd538a9afcec2124187e93bbd778189f70b1ca34 5770
+file out.txt sha256 303ee5b03cc239706a938ee6fdb28857ecc7057eacca3ac82eb566c013b9dc7f 5749
 end
 job examples/beam_target_draw.c
 run ["c6502", "examples/beam_target_draw.c", "--lex", "-o", "out.txt"]
@@ -83,7 +83,7 @@ end
 job examples/spawn_pos_dir.c
 run ["c6502", "examples/spawn_pos_dir.c", "--lex", "-o", "out.txt"]
 status 0
-file out.txt sha256 8367be1806ef3d8c069175fa415b942da5e4cfc1e45353136a137928f118ddbc 5598
+file out.txt sha256 f22c43457906dba8f0c8f7b410e901badf88ec5d603dc1b5635886c81c3fa22a 5577
 end
 job examples/special_inactive_draw.c
 run ["c6502", "examples/special_inactive_draw.c", "--lex", "-o", "out.txt"]
@@ -93,7 +93,7 @@ end
 job examples/step_pos.c
 run ["c6502", "examples/step_pos.c", "--lex", "-o", "out.txt"]
 status 0
-file out.txt sha256 36536ff9b545bc7e560d6b6cb74f515a8978690c25d42d82d6b3899ffe487dc5 6483
+file out.txt sha256 cb1154d76bcf08c3952c3f793b9ab6fb25920713cb9af62807ea504049dc78d9 6462
 end
 job examples/ali_baba/ai.c
 run ["c6502", "examples/ali_baba/ai.c", "-I", "examples/ali_baba", "--lex", "-o", "out.txt"]

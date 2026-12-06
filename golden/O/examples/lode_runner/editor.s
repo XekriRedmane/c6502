@@ -178,7 +178,6 @@ DISK_IO	EQU	$C088
 ; ext enable_next_level_ladders params=
 ; ext erase_guard params=
 ; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,
-; ext get_key_for_edit_level params=
 ; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
 ; ext handle_timers params=
 ; ext hi_score_screen params=
@@ -195,7 +194,6 @@ DISK_IO	EQU	$C088
 ; ext play_sound params= carry=true
 ; ext put_char params=__zpabi_put_char__c param_regs=A
 ; ext put_digit params=__zpabi_put_digit__digit param_regs=A
-; ext put_sprite_at_cursor params=__zpabi_put_sprite_at_cursor__sprite param_regs=A
 ; ext put_status params=
 ; ext put_status_draw params=
 ; ext put_status_level params=

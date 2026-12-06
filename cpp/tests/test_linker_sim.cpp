@@ -90,6 +90,24 @@ TEST_CASE("linker: an unnamed prototype and then the definition run") {
   }
 }
 
+// The first unit's `once` is `static`, and -O inlines its one call, so
+// the unit has no definition of it. The second unit's `once` is another
+// function with other parameters. The link metadata of the first unit
+// names no `once`, or the linker would compare the two functions'
+// parameter bytes and fail.
+TEST_CASE("linker: an inlined static function doesn't clash with another unit's function") {
+  const std::string a =
+      "#include <stdint.h>\n"
+      "static uint8_t once(uint8_t x) { return x + 1; }\n"
+      "uint8_t f(uint8_t x) { return once(x) * 3; }\n";
+  const std::string b =
+      "#include <stdint.h>\n"
+      "uint8_t f(uint8_t x);\n"
+      "uint16_t once(uint16_t a, uint8_t b) { return a * b; }\n"
+      "int main(void) { return f(2) + once(300, 2); }\n";
+  CHECK(link_units({a, b}).result == (2 + 1) * 3 + 600);
+}
+
 // A cycle whose every call is marked `[[c6502::save_hardware_stack]]`
 // links and runs, as Zork's print_zstring does.
 TEST_CASE("linker: a cycle whose calls save the hardware stack runs") {

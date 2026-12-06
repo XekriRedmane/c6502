@@ -281,8 +281,6 @@ WAIT	EQU	$FCA8
 ; ext draw_blink_alt params=
 ; ext draw_blink_normal params=
 ; ext draw_char_at_pos params=__zpabi_draw_char_at_pos__pos param_regs=A
-; ext draw_map_col params=
-; ext draw_map_entities params=
 ; ext drop_gold_exec params=
 ; ext enter_char_select params=
 ; ext enter_combat_state params=__zpabi_enter_combat_state__pos param_regs=A
@@ -318,8 +316,6 @@ WAIT	EQU	$FCA8
 ; ext input_loop params=__zpabi_input_loop__m_0,__zpabi_input_loop__m_1 param_regs=A,X
 ; ext load_char_name_ptr params=
 ; ext load_char_to_fa params=__zpabi_load_char_to_fa__index param_regs=A
-; ext load_map_tiles params=
-; ext load_scene_data params=
 ; ext main params=
 ; ext manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from param_regs=A,X
 ; ext menu_attack_target params=

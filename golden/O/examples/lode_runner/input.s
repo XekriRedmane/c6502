@@ -153,7 +153,6 @@ DISK_IO	EQU	$C088
 ; ext bcd_to_decimal2 params=__zpabi_bcd_to_decimal2__bcd param_regs=A
 ; ext beep params=
 ; ext char_to_sprite_num params=__zpabi_char_to_sprite_num__c param_regs=A
-; ext check_for_mode_1_input params=
 ; ext clear_hgr1 params=
 ; ext clear_hgr2 params=
 ; ext cold_start params=
@@ -179,7 +178,6 @@ DISK_IO	EQU	$C088
 ; ext move_guards params=
 ; ext move_player params=
 ; ext newline params=
-; ext paddle_timer_running params=
 ; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,
 ; ext play_sound params= carry=true
 ; ext put_char params=__zpabi_put_char__c param_regs=A
@@ -191,7 +189,6 @@ DISK_IO	EQU	$C088
 ; ext put_string params=__zpabi_put_string__s_0,__zpabi_put_string__s_1 param_regs=A,X
 ; ext record_hi_score_data_to_disk params=
 ; ext reset_game params=
-; ext return_handler params=
 ; ext row_to_addr params=__zpabi_row_to_addr__row,__zpabi_row_to_addr__page param_regs=A,X
 ; ext screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj param_regs=A,X
 ; ext sound_delay params=__zpabi_sound_delay__index param_regs=A
@@ -199,7 +196,6 @@ DISK_IO	EQU	$C088
 ; ext spinning_game_over params= carry=true
 ; ext start_level_editor params=
 ; ext to_decimal3 params=__zpabi_to_decimal3__n param_regs=A
-; ext wait_key_queued params=
 ; call check_for_input -> button_pressed
 ; call check_for_input -> clear_hgr2
 ; call check_for_input -> draw_sprite_page2

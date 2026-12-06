@@ -305,7 +305,6 @@ WAIT	EQU	$FCA8
 ; ext anim_check_frame params=
 ; ext anim_tick_and_wait params=
 ; ext appearance_to_fontchar params=__zpabi_appearance_to_fontchar__appearance param_regs=A
-; ext apply_damage_to_mob params=__zpabi_apply_damage_to_mob__damage param_regs=A
 ; ext border_anim_step params=
 ; ext browse_handler params=
 ; ext cancel_scenario params=
@@ -327,7 +326,6 @@ WAIT	EQU	$FCA8
 ; ext configure_input params=
 ; ext continue_game params=
 ; ext dec_threshold_wrap params=
-; ext defense params=__zpabi_defense__m_0,__zpabi_defense__m_1 param_regs=A,X
 ; ext delay_with_animation params=
 ; ext disk_read params= carry=true
 ; ext disk_write params= carry=true
@@ -358,14 +356,12 @@ WAIT	EQU	$FCA8
 ; ext game_init params=
 ; ext get_char_record params=__zpabi_get_char_record__index param_regs=A
 ; ext get_entity_fontchar params=__zpabi_get_entity_fontchar__e_0,__zpabi_get_entity_fontchar__e_1 param_regs=A,X
-; ext get_hostility params=__zpabi_get_hostility__group param_regs=A
 ; ext get_input_table_ptr params=
 ; ext get_mob_data params=__zpabi_get_mob_data__index param_regs=A
 ; ext hrcg_cout params=__zpabi_hrcg_cout__c param_regs=A
 ; ext hrcg_init params=
 ; ext idle_anim_handler params=
 ; ext inc_threshold_wrap params=
-; ext increment_hp params=
 ; ext init_char_select params=
 ; ext init_drop_display params=
 ; ext init_drop_gold params=
@@ -374,7 +370,6 @@ WAIT	EQU	$FCA8
 ; ext integrity_fail params=
 ; ext load_char_name_ptr params=
 ; ext load_char_to_fa params=__zpabi_load_char_to_fa__index param_regs=A
-; ext load_target_ptr params=
 ; ext main params=
 ; ext manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from param_regs=A,X
 ; ext menu_attack_target params=
@@ -386,7 +381,6 @@ WAIT	EQU	$FCA8
 ; ext menu_game_settings_enter params=
 ; ext menu_other_options params=
 ; ext menu_see_your_lot params=
-; ext mob_attack params=
 ; ext next_group_member params=
 ; ext npc_move_ai params=
 ; ext num_to_decimal params=__zpabi_num_to_decimal__value_0,__zpabi_num_to_decimal__value_1,__zpabi_num_to_decimal__out_0,__zpabi_num_to_decimal__out_1 param_regs=A,X,,
@@ -421,7 +415,6 @@ WAIT	EQU	$FCA8
 ; ext set_cursor_row21 params=
 ; ext set_inverse_video params=
 ; ext set_restricted params=
-; ext set_target_restricted params=
 ; ext set_text_window_bottom params=
 ; ext set_text_window_wrap params=
 ; ext settings_danger_down params=

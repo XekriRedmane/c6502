@@ -7,7 +7,7 @@ __local_apply_bobble__slot	EQU	$82
 
 ; @zp-link-meta-begin
 ; def apply_bobble params=__zpabi_apply_bobble__slot,__zpabi_apply_bobble__bobble_idx locals=__local_apply_bobble__0,__local_apply_bobble__1,__local_apply_bobble__slot indirect=false in_cycle=false param_regs=A,X
-; item apply_bobble section=.text local=true zero=false
+; item apply_bobble section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

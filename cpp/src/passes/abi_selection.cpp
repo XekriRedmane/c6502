@@ -821,6 +821,16 @@ OrderedMap<std::string, ZpLayout> fixed_address_layouts(const tac::Program& prog
   return out;
 }
 
+// Returns whether `fn_decl` is `static`. select_abi gives no extern
+// layout to a `static` function that the unit doesn't define, as when
+// -O inlined or dropped its definition, since no other unit can define
+// it. An extern layout would put an `ext` record for its name in the
+// link metadata, and the linker checks that record against any function
+// of the same name in another unit.
+static bool is_static(const c99::Type_function_decl& fn_decl) {
+  return fn_decl.storage_class && isa<c99::Static>(*fn_decl.storage_class);
+}
+
 Abi select_abi(const tac::Program& prog, const c99::Program& c99_prog, const TypeTable* types,
                const Pool& pool) {
   check_forward_def_match(c99_prog);
@@ -887,7 +897,7 @@ Abi select_abi(const tac::Program& prog, const c99::Program& c99_prog, const Typ
       continue;
     }
     const auto* const* fn_decl = decls.find(name);
-    if (fn_decl == nullptr) {
+    if (fn_decl == nullptr || is_static(**fn_decl)) {
       continue;
     }
     if (ann == "zp_abi") {
@@ -896,6 +906,9 @@ Abi select_abi(const tac::Program& prog, const c99::Program& c99_prog, const Typ
   }
   for (const auto& [name, fn_decl] : decls) {
     if (defined.count(name) != 0 || out.contains(name) || addressed.count(name) != 0) {
+      continue;
+    }
+    if (is_static(*fn_decl)) {
       continue;
     }
     const std::optional<std::string>* ann = annotations.find(name);

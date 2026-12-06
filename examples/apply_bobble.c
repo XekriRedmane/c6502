@@ -20,7 +20,7 @@ extern const uint8_t rescue_bobble[];          /* 7 signed step-Y deltas (bit 7 
 * Bit 7 set = descend (row += magnitude); bit 7 clear = ascend
 * (row -= magnitude).  Index is the post-decrement anim counter. */
 [[c6502::zp_abi]]
-static void apply_bobble(uint8_t slot, uint8_t bobble_idx)
+void apply_bobble(uint8_t slot, uint8_t bobble_idx)
 {
     uint8_t bobble    = rescue_bobble[bobble_idx];
     uint8_t magnitude = bobble & 0x7F;

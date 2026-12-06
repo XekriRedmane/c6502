@@ -240,6 +240,35 @@ estimate leaves out the length of the code around a call.
 - A block-scope `static` object would be shared correctly by the
   copies, since its name doesn't change, but such a function is left
   alone to keep the pass simple.
+- The `inline` specifier doesn't change the choice. The estimate
+  already inlines every function whose copies are estimated to take
+  no more bytes than its calls, and the specifier carries no
+  information about size.
+
+## Where the estimate is wrong
+
+Ultima I's tm.h defines `static inline uint8_t *hgr1_row(uint8_t s)`,
+which returns `HGR_ROW_LO[s] | HGR_ROW_HI[s] << 8`. It compiles to
+11 bytes and an `RTS`, which are a `TAX`, two `LDA abs,X`, and two
+stores of the result. Its optimized TAC costs 10 units, since each of
+its two widenings, its shift, and its OR counts 2, so the estimate
+puts a copy at 30 bytes and the inliner leaves every call of it in
+place. With every call replaced by the expression, tm_attack.c is 31 bytes smaller, because each of its
+three calls changes the result before using it, and tm_render.c is
+10 bytes larger, because its three calls read through the result as
+it is.
+
+Counting the instructions that only move bytes as 0 (a shift by whole
+bytes, an OR of values with no nonzero byte in common, and the
+widenings that feed them) inlines `hgr1_row`, but it also inlines
+Zork's `get_dictionary_addr` (input.c), which builds a word from two
+header bytes and adds it to a pointer. Its loads through a pointer
+and its 16-bit add take more than 3 bytes a unit, and with it and the
+`is_dict_separator` that calls it inlined, input.c is 242 bytes
+larger. Over the examples and the game ports, five units grow by 288
+bytes in all and tm_attack.c shrinks by 31. A measure that counts each
+kind of instruction by the bytes it compiles to, or a choice made for
+each call, would be needed to inline `hgr1_row` without that loss.
 
 ## Related
 

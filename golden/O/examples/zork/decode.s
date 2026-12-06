@@ -177,7 +177,6 @@ COUT1	EQU	$FDF0
 ; ext home params=
 ; ext inc_sector_and_read params= carry=true
 ; ext inc_sector_and_write params= carry=true
-; ext instr_call params=
 ; ext instr_clear_attr params=
 ; ext instr_div params=
 ; ext instr_get_child params=

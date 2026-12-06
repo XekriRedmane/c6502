@@ -167,7 +167,6 @@ DISK_IO	EQU	$C088
 ; ext handle_timers params=
 ; ext hi_score_screen params=
 ; ext iris_wipe params=
-; ext level_cleared params=
 ; ext level_editor params=
 ; ext load_guard_data params=
 ; ext load_level params=__zpabi_load_level__verbatim param_regs=A
@@ -190,7 +189,6 @@ DISK_IO	EQU	$C088
 ; ext sound_delay params=__zpabi_sound_delay__index param_regs=A
 ; ext sound_delay1 params=__zpabi_sound_delay1__count param_regs=A
 ; ext spinning_game_over params= carry=true
-; ext start_level params=
 ; ext start_level_editor params=
 ; ext to_decimal3 params=__zpabi_to_decimal3__n param_regs=A
 ; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A

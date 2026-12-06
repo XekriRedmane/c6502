@@ -269,7 +269,6 @@ WAIT	EQU	$FCA8
 ; ext check_threats_here params=
 ; ext clamp_char_field params=
 ; ext classify_entity_type params=__zpabi_classify_entity_type__e_0,__zpabi_classify_entity_type__e_1 param_regs=A,X
-; ext clear_hires_page1 params=
 ; ext clear_map params=
 ; ext clear_restricted params=
 ; ext cold_restart params=
@@ -289,7 +288,6 @@ WAIT	EQU	$FCA8
 ; ext display_status_bar params=
 ; ext draw_blink_alt params=
 ; ext draw_blink_normal params=
-; ext draw_border_labels params=
 ; ext draw_char_at_pos params=__zpabi_draw_char_at_pos__pos param_regs=A
 ; ext drop_gold_exec params=
 ; ext enter_char_select params=
@@ -321,12 +319,8 @@ WAIT	EQU	$FCA8
 ; ext inc_threshold_wrap params=
 ; ext init_attack_display params=
 ; ext init_char_select params=
-; ext init_disk_iob params=
 ; ext init_drop_display params=
 ; ext init_drop_gold params=
-; ext init_game_display params=
-; ext init_game_state params=
-; ext init_mob_count params=
 ; ext init_world params=
 ; ext input_loop params=__zpabi_input_loop__m_0,__zpabi_input_loop__m_1 param_regs=A,X
 ; ext integrity_fail params=
@@ -376,7 +370,6 @@ WAIT	EQU	$FCA8
 ; ext scene_setup params=
 ; ext scroll_status_line params=
 ; ext select_combat_target params=
-; ext select_input_mode params=
 ; ext select_someone_else params=
 ; ext set_blink_target params=
 ; ext set_char_state params=__zpabi_set_char_state__state param_regs=A

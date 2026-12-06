@@ -144,7 +144,6 @@ COUT1	EQU	$FDF0
 ; ext instr_test_attr params=
 ; ext load_address params=__zpabi_load_address__addr_0,__zpabi_load_address__addr_1 param_regs=A,X
 ; ext load_packed_address params=__zpabi_load_packed_address__addr_0,__zpabi_load_packed_address__addr_1 param_regs=A,X
-; ext locate_last_ram_page params=
 ; ext new_line params=
 ; ext please_insert_save_diskette params=
 ; ext please_reinsert_game_diskette params=

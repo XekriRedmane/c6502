@@ -228,24 +228,13 @@ DISK_IO	EQU	$C088
 ; ext clear_hgr2 params=
 ; ext cold_start params=
 ; ext compress_and_save_level_data params=
-; ext consider_move params=__zpabi_consider_move__dist,__zpabi_consider_move__action param_regs=A,X
 ; ext detect_lack_of_joystick params=
-; ext determine_guard_move params=
 ; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,
 ; ext draw_sprite_page1 params=__zpabi_draw_sprite_page1__sprite param_regs=A
 ; ext draw_sprite_page2 params=__zpabi_draw_sprite_page2__sprite param_regs=A
 ; ext editor_command_loop params=
 ; ext enable_next_level_ladders params=
 ; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,
-; ext guard_blocked_above params=
-; ext guard_do_nothing params=
-; ext guard_fall params=
-; ext guard_fall_into_row_below params=
-; ext guard_half_col params=
-; ext guard_left_col_limit params=__zpabi_guard_left_col_limit__row,__zpabi_guard_left_col_limit__col param_regs=A,X
-; ext guard_right_col_limit params=__zpabi_guard_right_col_limit__row,__zpabi_guard_right_col_limit__col param_regs=A,X
-; ext guard_run_at_player params=__zpabi_guard_run_at_player__row,__zpabi_guard_run_at_player__col param_regs=A,X
-; ext guard_screen_row params=
 ; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
 ; ext handle_timers params=
 ; ext hi_score_screen params=
@@ -255,7 +244,6 @@ DISK_IO	EQU	$C088
 ; ext load_level params=__zpabi_load_level__verbatim param_regs=A
 ; ext load_sound_data params=__zpabi_load_sound_data__notes_0,__zpabi_load_sound_data__notes_1 param_regs=A,X
 ; ext long_delay params=
-; ext move_guard params=
 ; ext move_player params=
 ; ext newline params=
 ; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,
@@ -275,9 +263,7 @@ DISK_IO	EQU	$C088
 ; ext sound_delay1 params=__zpabi_sound_delay1__count param_regs=A
 ; ext spinning_game_over params= carry=true
 ; ext start_level_editor params=
-; ext store_guard_data params=
 ; ext to_decimal3 params=__zpabi_to_decimal3__n param_regs=A
-; ext try_guard_move_up params=
 ; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A
 ; ext wait_for_key_with_cursor_page_1 params=__zpabi_wait_for_key_with_cursor_page_1__cursor param_regs=A
 ; ext wait_key params=

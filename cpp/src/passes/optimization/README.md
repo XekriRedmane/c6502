@@ -622,6 +622,13 @@ These run on the whole program, outside `PhaseDriver`, from
   call not in tail position, with `n * (kCallBytes + kArgumentByteCost
   * a + kResultByteCost * r) + 1`. A function with no call left is
   dropped. The document gives the measurements behind the constants.
+- `dead_functions.h` — `drop_dead_functions`. It runs in
+  `translate_for_codegen` (and the `--tac -O` stage) right after
+  `inline_functions`, also when inlining is off. It keeps each
+  function with external linkage, whose address is taken
+  (`abi_selection::address_taken`), or with a `section` or `address`
+  attribute, then each function a kept function calls, transitively,
+  and drops the rest.
 - `row_address_tables.h` — `apply_row_address_tables`. It runs at the
   start of `optimized_tac`, before `optimize_program`, on the TAC from
   `c99_to_tac`, since strength reduction would turn the multiply into

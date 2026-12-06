@@ -66,6 +66,7 @@
 #include <utility>
 
 #include "asm_emit.h"
+#include "binutils/opcodes.h"
 #include "errors.h"
 #include "passes/recursion_saves.h"
 #include "passes/runtime_layout.h"
@@ -778,12 +779,33 @@ void bind_extern_params(const LinkMetadata& merged, const std::vector<ExternMeta
 
 void drop_unused_locals(LinkMetadata& merged, const Objects& objects) {
   NameSet named;
+  // The locals reached beyond the byte their name gives: through their
+  // address, with an addend (`p+1`), or by an indexed or indirect
+  // instruction, which reads the opcode before the operand. A function's
+  // locals map to its bytes in order, so dropping an unnamed local behind
+  // one of these would move a byte that `digits,Y` or `(p),Y` reaches:
+  // `print_number` in examples/zork/numbers.c indexes `digits[5]`, whose
+  // last four bytes no relocation names.
   NameSet addressed;
+  const auto reaches_beyond = [](const elf::Section& s, const elf::Reloc& r) {
+    if (r.type == elf::R_MOS_ADDR16_LO || r.type == elf::R_MOS_ADDR16_HI || r.addend != 0) {
+      return true;
+    }
+    if (r.offset < 1 || r.offset > static_cast<std::int64_t>(s.data.size())) {
+      return false;
+    }
+    using M = binutils::opcodes::Mode;
+    const auto* e =
+        binutils::opcodes::decode(static_cast<std::uint8_t>(s.data[static_cast<std::size_t>(r.offset - 1)]));
+    return e != nullptr && (e->mode == M::kZpx || e->mode == M::kZpy || e->mode == M::kAbsx ||
+                            e->mode == M::kAbsy || e->mode == M::kInd || e->mode == M::kIndx ||
+                            e->mode == M::kIndy);
+  };
   for (const auto& [path, obj] : objects) {
     for (const elf::SectionPtr& s : obj.sections) {
       for (const elf::Reloc& r : s->relocs) {
         named.insert(r.symbol->name);
-        if (r.type == elf::R_MOS_ADDR16_LO || r.type == elf::R_MOS_ADDR16_HI) {
+        if (reaches_beyond(*s, r)) {
           addressed.insert(r.symbol->name);
         }
       }

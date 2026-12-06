@@ -61,7 +61,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `perspective_xoff_hi`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=companion_dir=0x9000", "--defsym=companion_pos_hi=0x9002", "--defsym=companion_pos_lo=0x9004", "--defsym=companion_row=0x9006", "--defsym=companion_state=0x9008", "--defsym=draw_sprite=0x900A", "--defsym=entity_hit_row=0x900C", "--defsym=entity_hit_state=0x900E", "--defsym=floor_thresh=0x9010", "--defsym=hit_flag=0x9012", "--defsym=perspective_xoff_hi=0x9014", "--defsym=perspective_xoff_lo=0x9016", "--defsym=prng=0x9018", "-o", "prog_t"]
 status 0
-file prog_t sha256 847d6258b59f12b13698cabf2c0129f1b4e31d40a553bf803769e8f683906b0c 13168
+file prog_t sha256 7a34bcd519093bc6e43277f3c126fd6f55acab516849d44db0ab793d8f025a64 13368
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 dcec30fa88d195298070553b3ea3fb7428a94e98e9ed2f42b8bbf74f89c7af0a 40268
 end
@@ -86,8 +86,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 7bad4ab7d3b3c3cd65c3ed622a5386a7c503be23b0cf7948b7c1a7495c246e15 3684
-file prog_t sha256 c270d50e2edb5784ef1edce298ade622abf1591909c1d387a52a80693954ac5f 5460
+file prog sha256 3fdd9c0940b889122ce83865445f1d383636dbb8f193913fe0865ee00e08ad47 3760
+file prog_t sha256 28f6e7ea5f63eb2a9bf4082d2d2a6196806f91e43b735f06fa50fca779dc672a 5536
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 0c748d458a9c6179a66c3ac80aef4d188562ae690c93f5f172d3187128bd9334 10252
 end
@@ -125,8 +125,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 425da5b5ee317bafe3bce91d747f783dd3e435597585a0535b4e35b6d6321042 2420
-file prog_t sha256 564840c96253df43925b9647111c53b09ebd798b6369f2c7f5b07e0821d6e76f 4192
+file prog sha256 864099acfcb5e9981a0018dfa8bab90f596e0f27ab915ec5fe8d0c26f2465edc 2492
+file prog_t sha256 679db3f05a3001136f0692bd98d30f775bdfc5bb1a80e03f8ef95fe481938a0b 4268
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 39e068d1e78a2f312f95663d04ee611c4bac23902db8f729f84ea00d0052d220 7288
 end
@@ -256,7 +256,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `pos_to_colrow`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_PAY_FOR=0x9000", "--defsym=anim_tick_and_wait=0x9002", "--defsym=check_hostile=0x9004", "--defsym=delay_with_animation=0x9006", "--defsym=display_message=0x9008", "--defsym=find_entity_at_pos=0x900A", "--defsym=first_group_member=0x900C", "--defsym=load_char_name_ptr=0x900E", "--defsym=modify_current_stats=0x9010", "--defsym=next_group_member=0x9012", "--defsym=num_to_decimal=0x9014", "--defsym=pick_random_member=0x9016", "--defsym=pos_to_colrow=0x9018", "--defsym=print_member_name=0x901A", "--defsym=random_in_range=0x901C", "--defsym=scene_loop=0x901E", "--defsym=scroll_status_line=0x9020", "--defsym=set_cursor_row21=0x9022", "--defsym=setup_char_sprite=0x9024", "-o", "prog_t"]
 status 0
-file prog_t sha256 cc571130288cfbb9339b9e8b418fee31110336e7edc812d2d917122f07ec92c2 27264
+file prog_t sha256 60aa8b20a0e4bed0effbbfd3f795ee8b6829f83aa49c97b794054c40a7915844 27408
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 24864b25e0c637218e3ee64f623a60e8936761b47aebfd446cfac72b91de78b1 65944
 end
@@ -269,7 +269,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `find_entity_at_pos`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_ATTACK_TARGET=0x9000", "--defsym=S_MISSES=0x9002", "--defsym=anim_tick_and_wait=0x9004", "--defsym=appearance_to_fontchar=0x9006", "--defsym=classify_entity_type=0x9008", "--defsym=clear_restricted=0x900A", "--defsym=colrow_to_pos=0x900C", "--defsym=commit_move=0x900E", "--defsym=delay_with_animation=0x9010", "--defsym=dispatch_on_mode=0x9012", "--defsym=display_message=0x9014", "--defsym=draw_char_at_pos=0x9016", "--defsym=find_entity_at_pos=0x9018", "--defsym=first_group_member=0x901A", "--defsym=get_entity_fontchar=0x901C", "--defsym=get_mob_data=0x901E", "--defsym=manhattan_distance=0x9020", "--defsym=next_group_member=0x9022", "--defsym=pos_to_colrow=0x9024", "--defsym=print_bottom_centered=0x9026", "--defsym=print_entity_name=0x9028", "--defsym=print_member_name=0x902A", "--defsym=print_mob_name=0x902C", "--defsym=random_in_range=0x902E", "--defsym=render_font_char=0x9030", "--defsym=reorder_char=0x9032", "--defsym=reorder_current_char=0x9034", "--defsym=reset_turn_pos=0x9036", "--defsym=scene_loop=0x9038", "--defsym=scroll_status_line=0x903A", "--defsym=set_blink_target=0x903C", "--defsym=set_char_state=0x903E", "--defsym=set_cursor_row21=0x9040", "--defsym=set_restricted=0x9042", "--defsym=step_prng=0x9044", "--defsym=timed_wait=0x9046", "--defsym=tune_player=0x9048", "--defsym=update_event_list=0x904A", "-o", "prog_t"]
 status 0
-file prog_t sha256 a07d80271b003b2fb09097f1a8d6689482fae9fb0e557041634d26c7cae87806 41744
+file prog_t sha256 8ff88a00a752dd039908198c91e04546ec573b9f667c679b485fa97b2b29845e 42364
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 296177e1990125492f5bc20e32a26f76ec7b3b108a6ce9de68491566c4d1ead6 119116
 end
@@ -295,7 +295,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `setup_text_pos_col20`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=BLINK_ALT_CHAR=0x9000", "--defsym=DEFAULT_CHAR=0x9002", "--defsym=check_at_boundary=0x9004", "--defsym=get_char_record=0x9006", "--defsym=get_mob_data=0x9008", "--defsym=pos_to_colrow=0x900A", "--defsym=print_bottom_centered=0x900C", "--defsym=print_ctrl_n=0x900E", "--defsym=print_string=0x9010", "--defsym=scroll_status_line=0x9012", "--defsym=set_cursor_row21=0x9014", "--defsym=setup_text_pos_col20=0x9016", "--defsym=step_prng=0x9018", "-o", "prog_t"]
 status 0
-file prog_t sha256 7585f2f3c753922803aec46564a9dfed1ad9695e9f3716a280f75df12ee76459 27444
+file prog_t sha256 4aa284c78718eac556a5155fcab347ebf7f24ece265148fa96e5db33e5a0bccf 27724
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 9699150ea326fac5839cf37fc5a926bbb575f674ff03536b618a905eafec123f 66008
 end
@@ -308,7 +308,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `step_prng`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_CHEST_MESSAGE=0x9000", "--defsym=S_DUCATS_TO_DROP=0x9002", "--defsym=apply_damage_to_current=0x9004", "--defsym=check_hostile=0x9006", "--defsym=clamp_char_field=0x9008", "--defsym=commit_move=0x900A", "--defsym=display_message=0x900C", "--defsym=display_message_loop=0x900E", "--defsym=get_char_record=0x9010", "--defsym=get_mob_data=0x9012", "--defsym=load_char_to_fa=0x9014", "--defsym=modify_current_stats=0x9016", "--defsym=num_to_decimal=0x9018", "--defsym=print_mob_name=0x901A", "--defsym=random_in_range=0x901C", "--defsym=reorder_char=0x901E", "--defsym=scene_loop=0x9020", "--defsym=scene_setup=0x9022", "--defsym=scroll_status_line=0x9024", "--defsym=set_char_state=0x9026", "--defsym=set_cursor_row21=0x9028", "--defsym=step_prng=0x902A", "-o", "prog_t"]
 status 0
-file prog_t sha256 ae53358cb8441f12ab8b5ce1cbea47e95d0cc9388295563c002ae90e8894e9d7 30820
+file prog_t sha256 732d70029bfb87903cd4e7354d4ae54a5a36ba1ea77b72794fe012166f0cef19 31252
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 93152585726503daec6c2036dd55b633040056d946857addb3b11fc231d43213 78408
 end
@@ -320,8 +320,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 e2b9c06c4cd116783d160203ffe45e45da9e8748316756ebe253287fb4201a4b 22768
-file prog_t sha256 951a7730a4a136c5b6321ff29fb2d07b726e9a674e21316a703b19de58702ac1 24476
+file prog sha256 e41b7a5041a7b3eafc6243c1d1621e6af75e670385423756c29777bbb786eaea 23096
+file prog_t sha256 f60d5798bf3bdf6d59bccbad932ea95dd472b60878e1ad756bbb4c8337124ddf 24804
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 1cfd79e7e01580df43398043cb42cf32ce78950021d09a7ef5041819ccd3cca1 56348
 end
@@ -347,7 +347,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `print_ctrl_ab`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=ANIM_INDEX=0x9000", "--defsym=TURN_ACTIVE=0x9002", "--defsym=anim_check_frame=0x9004", "--defsym=anim_tick_and_wait=0x9006", "--defsym=check_adjacent_threats=0x9008", "--defsym=check_attack_eligible=0x900A", "--defsym=check_encounter=0x900C", "--defsym=cold_restart=0x900E", "--defsym=dec_threshold_wrap=0x9010", "--defsym=disk_read=0x9012", "--defsym=disk_write=0x9014", "--defsym=display_char_stats=0x9016", "--defsym=display_message=0x9018", "--defsym=find_first_pc=0x901A", "--defsym=find_next_pc_wrap=0x901C", "--defsym=find_prev_pc=0x901E", "--defsym=hrcg_cout=0x9020", "--defsym=idle_anim_handler=0x9022", "--defsym=inc_threshold_wrap=0x9024", "--defsym=init_attack_display=0x9026", "--defsym=init_drop_display=0x9028", "--defsym=print_ctrl_ab=0x902A", "--defsym=print_ctrl_n=0x902C", "--defsym=print_string=0x902E", "--defsym=reorder_current_char=0x9030", "--defsym=rwts_dispatch=0x9032", "--defsym=scene_loop=0x9034", "--defsym=set_cursor_row21=0x9036", "--defsym=set_inverse_video=0x9038", "--defsym=settings_display_init=0x903A", "--defsym=step_prng=0x903C", "--defsym=tick_anim_counter=0x903E", "--defsym=tune_player=0x9040", "--defsym=verify_integrity=0x9042", "-o", "prog_t"]
 status 0
-file prog_t sha256 f29d4e960695d3ed2c4d0635aadf18a7566f82d34179d59ca849aae7ad73c655 40256
+file prog_t sha256 79784929bdc55f7c86c274d51fd8eca2ef8375191599151db0c1da8557e8d27a 40376
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 8c7b04dc88196b346f2d9c3ba5cb0d2381e02c1011a676312c577c02c264ee9a 125324
 end
@@ -373,7 +373,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `render_font_char`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=GAME_SIG_SECTOR=0x9000", "--defsym=GAME_SIG_TRACK=0x9002", "--defsym=anim_tick_and_wait=0x9004", "--defsym=appearance_to_fontchar=0x9006", "--defsym=clamp_char_field=0x9008", "--defsym=classify_entity_type=0x900A", "--defsym=colrow_to_pos=0x900C", "--defsym=display_message=0x900E", "--defsym=display_status_bar=0x9010", "--defsym=draw_blink_alt=0x9012", "--defsym=draw_blink_normal=0x9014", "--defsym=draw_char_at_pos=0x9016", "--defsym=find_entity_at_pos=0x9018", "--defsym=find_nearest_event=0x901A", "--defsym=first_group_member=0x901C", "--defsym=font_pos_to_text_pos=0x901E", "--defsym=get_char_record=0x9020", "--defsym=get_entity_fontchar=0x9022", "--defsym=load_char_name_ptr=0x9024", "--defsym=next_group_member=0x9026", "--defsym=pos_to_colrow=0x9028", "--defsym=print_bottom_centered=0x902A", "--defsym=print_member_name=0x902C", "--defsym=print_string=0x902E", "--defsym=random_in_range=0x9030", "--defsym=render_font_char=0x9032", "--defsym=reorder_char=0x9034", "--defsym=scroll_status_line=0x9036", "--defsym=set_cursor_row21=0x9038", "--defsym=set_text_window_bottom=0x903A", "--defsym=setup_char_sprite=0x903C", "--defsym=setup_text_pos=0x903E", "--defsym=step_prng=0x9040", "--defsym=text_renderer=0x9042", "--defsym=timed_wait=0x9044", "--defsym=tune_player=0x9046", "-o", "prog_t"]
 status 0
-file prog_t sha256 76004156e28d405cd3a3c95f09faf01be4ff6c340a5ee1300207b21888ac6d58 26296
+file prog_t sha256 58553f1ec24e41d39ed4bf52ed721a8d56d2dff89274b771212d215401677182 26584
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 afa6f74f0f0374f68e47f2a20c9a77baf737fee60c4cf6123a38aff5ef6d3843 58348
 end
@@ -399,7 +399,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `tune_player`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=delay_with_animation=0x9000", "--defsym=display_status_bar=0x9002", "--defsym=hrcg_cout=0x9004", "--defsym=render_font_char=0x9006", "--defsym=tune_player=0x9008", "-o", "prog_t"]
 status 0
-file prog_t sha256 c2dbbea297e2166222943a3c52664d4038da3ae6e2792f66553217dd657487b4 24176
+file prog_t sha256 d3228907c58132a5daeffbee837ba95de0c73011ca1d654b7e65fae51dccb2f5 24784
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 524bf45a7a61cb3b85c83fac8f4c30e347d93bbb1c6c4e4f042d3a1a0a29c5da 52888
 end
@@ -451,7 +451,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `add_and_update_score`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=add_and_update_score=0x9000", "--defsym=draw_sprite_at_pixel_coords=0x9002", "--defsym=draw_sprite_page2=0x9004", "--defsym=erase_sprite_at_pixel_coords=0x9006", "--defsym=half_screen_col_for=0x9008", "--defsym=load_sound_data=0x900A", "--defsym=screen_row_for=0x900C", "-o", "prog_t"]
 status 0
-file prog_t sha256 2b5a2e33ede5a23dadc1a9a49ea7dea57629c58c8df23f990261ad991d0c9027 31748
+file prog_t sha256 075d722979b5564ac2a8a6789591a86fdccfa80e782abb1560e6c7fcb3882209 32228
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 8c64792461b79290cf0fb6203de204a0f040f6f37c297c81dc70968a171db6de 94172
 end
@@ -464,7 +464,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `clear_hgr2`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=access_hi_score_data_from_disk=0x9000", "--defsym=bcd_to_decimal2=0x9002", "--defsym=beep=0x9004", "--defsym=char_to_sprite_num=0x9006", "--defsym=clear_hgr2=0x9008", "--defsym=long_delay=0x900A", "--defsym=newline=0x900C", "--defsym=put_char=0x900E", "--defsym=put_digit=0x9010", "--defsym=put_string=0x9012", "--defsym=to_decimal3=0x9014", "--defsym=wait_for_key=0x9016", "-o", "prog_t"]
 status 0
-file prog_t sha256 1639606b1ee88228c7824d80fe7de7271e5bea1e461161f4202a8d1985bd919e 16568
+file prog_t sha256 38a180254e55c5db706354495d7876831f9fe4b0e8c6fb9d8bb816bdc1079da9 16760
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 0f542355ad23cc86cdeac9b1e2053c70e59eecc98b63676599082921a83f2c9b 33784
 end
@@ -477,7 +477,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `put_status_lives`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=clear_hgr2=0x9000", "--defsym=draw_sprite_page1=0x9002", "--defsym=draw_sprite_page2=0x9004", "--defsym=hi_score_screen=0x9006", "--defsym=put_status_lives=0x9008", "-o", "prog_t"]
 status 0
-file prog_t sha256 c1e25c978c7bf97bd3577d8eccace8ffe523aea47c93bb05268fdf066ea68554 19152
+file prog_t sha256 5d6aba876fa36e994dbab2df072625aabba22fa6017ac88c330a6f3f0545319e 19220
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 9969d6be6c87327dac84f6304cdf1fa6d7700ef686e495e38a6ef4cab97ba1fe 44072
 end
@@ -490,7 +490,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `draw_sprite_page2`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=draw_sprite_at_pixel_coords=0x9000", "--defsym=draw_sprite_page2=0x9002", "--defsym=iris_wipe=0x9004", "--defsym=reset_game=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 160b56f05b962057856c7bb08017eedaa6acbac9807ab6d9329c510806f20325 18076
+file prog_t sha256 ed3668c25d3b0078aed6debe0afe4fae4237da63b8601cdfcff80a397885e19b 18264
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 c3361a737ce4174f9abe6eb1d4ea46071941e385cc50bb7a8119a2211e76ded0 42080
 end
@@ -516,7 +516,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `half_screen_col_for`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=add_and_update_score=0x9000", "--defsym=append_note=0x9002", "--defsym=check_for_input=0x9004", "--defsym=draw_sprite_at_pixel_coords=0x9006", "--defsym=draw_sprite_page1=0x9008", "--defsym=draw_sprite_page2=0x900A", "--defsym=erase_sprite_at_pixel_coords=0x900C", "--defsym=half_screen_col_for=0x900E", "--defsym=load_sound_data=0x9010", "--defsym=play_note=0x9012", "--defsym=screen_row_for=0x9014", "-o", "prog_t"]
 status 0
-file prog_t sha256 590f06df51e758deda03fde0be4f06df3482d1945feaf0ee91a3224091088bf2 23892
+file prog_t sha256 bc2b09cd774cbc86bf37713824d8c799b2c21ebfba31ce34b2bafc97903c0207 24000
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 ca21c9cdd3f3c1ce0fdeea79e0b1ae4cd27b8b0296d3bb573486b5fa96cd6caa 61952
 end
@@ -529,7 +529,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `draw_sprite_page2`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=draw_sprite_page1=0x9000", "--defsym=draw_sprite_page2=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 1d91ff3ad408cf59b4eef80698e3be29750c2c4d24ef4890cb61a540268f4583 17512
+file prog_t sha256 003561c474de842cb494a8315df9dd6c6d62e1c23af684c5a4c0a6cb5443f534 17640
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 021083ea3e40543241a6efab086d53139a9007b2ee80a2785341917f7a25ab39 37428
 end
@@ -541,8 +541,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 35926487c6f2cd208aa4cf42bad5a4dd8b8ff8a80722d0e85333dfdc8160c423 12720
-file prog_t sha256 08f4cc197f675bcb7887208e4396f37c9fde1f02da6febbd4b30210696642730 14492
+file prog sha256 17ba0b3a25ece778dcde62fe36a62e10eebdf767b367400da8e4c11ef22e7a0b 12792
+file prog_t sha256 592cc1442d59492550ebe70c85f5484b4f392a29b25b803692663336576cf548 14564
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 6012bd314307454180705160de874c2b105c4a6fd9e0ef0f654ad6b1c6bc81c4 25280
 end
@@ -555,7 +555,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `row_to_addr`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=row_to_addr=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 02e326e2aeba2ec8ce295990b9da81d9b09b814e8e80fb2f472ad761eaa6787a 19120
+file prog_t sha256 2c8df861fdfa820e4349f9296f9832e493790f74eeb0509cf47d367c61ad35fd 19684
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 0a1e0767de1abf0526aa0d39d35f18571d49f235566f289c981ba212c52c40b4 43704
 end
@@ -581,7 +581,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `row_to_addr`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=put_status_level=0x9000", "--defsym=put_status_lives=0x9002", "--defsym=row_to_addr=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 2354a159fe26e8795cc1eafff4b64107f629fa9f5cf610ff7df6beed242809bc 21080
+file prog_t sha256 c0bdde34ac3a21f04633f35646551d64fb3f48152895a4db04e5bd2508e34d09 21208
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 0de191e064fdea45d88276b1db1d2311d83a39c3e759f82c79c044817ba9f757 55188
 end
@@ -3231,8 +3231,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 c781728112fe42e21f15da80d0a15ffea77d1eae4ab7c8155934c8297f96f39c 2520
-file prog_t sha256 44198992df3954f1f58afe5ce8e0872025685ce3cbe724f02f78d3bafbbe25bf 4048
+file prog sha256 5917cef88923a3f941c6ac829927ab036379de483114d6e425d5db890c68e92f 2616
+file prog_t sha256 b8ea2efd3ce2ca4749896ceb2ad44e60f6b5c8f5ab11fa44a232f33b63298029 4144
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 8cebacb0d6b93a4622b85e69da62b1b68c10acea5a8aaf53be5543f05e6fa5d9 5996
 end
@@ -3283,8 +3283,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 be1d023da8f3a4c0b6abe9650ff8e05dc498f746145720aa7f5f3d176cf738ad 2088
-file prog_t sha256 14d4a5215bd1a79e88c3cf8c295f85da6413b549fcfd017098a572391eb5dd1b 3860
+file prog sha256 46160fc9b552ca8a37b7a02dc1306793d8d64759057ea48c09927aac913bcf6a 2976
+file prog_t sha256 a19078e73d7eb77cc101a1f8fd5077662cc62dd63cfd2ce800eeb1803ca0ae55 4748
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 2ca40a18e7dd3fda8f1e69ef4426dae5f569fa43c8460b46a457874eb7f163aa 5032
 end
@@ -3297,7 +3297,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `putchar`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=putchar=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 7c47394f9a7a91c4d7dff2fcbb0c2f9ca48c912eccebcd37b23deba702368994 4024
+file prog_t sha256 01cc8e315a8eeacf2a87e5f3136f79ae01e3c1fdcc17874a0dd293eae1528d20 4072
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 1a5d5ac0fd4c0cebb51697eeb9318ad43d9a3091d485ab313110b366957274cf 4572
 end
@@ -3465,8 +3465,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 e6c4c6b52775fc90dde96fdc97b4f6f6a906ff7b854f2a1ed87770ab79931618 2092
-file prog_t sha256 99a7c2d213c0b56e1b70cc3ebcc91d7471560e614c0da573761f92888a83b28e 3864
+file prog sha256 ae0a31cc463f4e1ad308ffe56d2d51c9fe5931b77439f784ee37438780e5e551 2140
+file prog_t sha256 272ce7a4d05ad60afbc4fcb889d82906d435dd4c47f1d519721933f0edd1774a 3912
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 ef4db679efc34e92a97f291dfc01a6c6172d916ff5a8c1db0f7e4c6c9e4c9986 3812
 end
@@ -3595,8 +3595,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 36a5867d99d01b0a0505d1a3bd65d0df2c4d537095c96c78b028746ef9d0a94c 2544
-file prog_t sha256 a1c820139c9c73377ae769e65765b7e10a18d17370393eca8136709cc87d3783 4320
+file prog sha256 9cd48b2f2ca8b86b2ce855ff0ae6e0cb711e76c2576adcf52c1591835c459166 2640
+file prog_t sha256 9d73c610f437aec80f8ee5d9e5186ce483f7508e0f7f3a63e55422465589d725 4416
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 1f49975da5c2cdf458e0c43b168669c28a2b1e2e2e52cc23a92af4dd78f1cce9 6776
 end
@@ -3648,7 +3648,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=mul64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 eef375ad4d43c459c577cbc0dd806c561e041ca31ef1b10d47517004ccd8f39e 15120
+file prog_t sha256 dc7eb168be154f46e1a4881142474c764954416b08725ca9bf70a5b17ab54b86 16992
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 893f1d87e48ee48891506a71eb225fe698ae8e22e024da50e33356d859f10f47 48500
 end
@@ -3673,8 +3673,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 55910749d8f8375b3adc1fddab4f777b6d72e6b90924a95d5554ce17bae927ac 9844
-file prog_t sha256 86318cde49d464fe2b7958a2babe73fc7e51f875971024c3b4a5c920c6fc8d06 10816
+file prog sha256 86e54a0ea290a8ac99c1332ee6956a304b68fadffe1d9ccffd57eb3d406fa8b0 10052
+file prog_t sha256 07aa80a9b21da1a547bec59085fec05790cbd41f0e820df115aa048e683d58c7 11024
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 662a66fe6681923b63af1056393d29f6ade1954e58412380959cea925d5cc3e3 34660
 end
@@ -3738,8 +3738,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 19e06fdd263e59604821e2c41230841f99bc220edd80787c9feb795f0220a174 51220
-file prog_t sha256 08a4ebcfd036db296cb4b382ec0728e2a82ac46fdfad98f864b33c9330e6730d 52460
+file prog sha256 c450bbde694a22b5892a879b48cfc1e54ccccec0f041273585994357e2b22094 51712
+file prog_t sha256 649e6150237527e7a69025a5a46c01d9f7abcb9bae63c487b07c4f0b0fa1d3ca 52948
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 46ac94aeecebc8a8a453b4ee291771412202e7f1b4a2a520be88331cc14796e5 94744
 end
@@ -3790,8 +3790,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 13e305c0a10286f32f310902ee8997dd03043d6d7f9ab79df79efb0f1108be9d 10424
-file prog_t sha256 41e426121ca795a0e7076f469c61e791869993d34d5812f8109f627ab83da5be 12192
+file prog sha256 708163fc370bd77cc5666cba4db0732a7ec0bdb43791684abc35dc3f9c6f879c 10592
+file prog_t sha256 5ab457ea78758ceebbffcbb65191ddea2d1608b6cd2d9ab124bd046dec78c91a 12356
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 fea94fd45abdded80fc3e2f0cdf73d4f5e87fe55da70504a61a1ce12005ea232 28744
 end
@@ -3829,8 +3829,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 b10cc744d0916f6b9ad71699b4ae36289ffee6d4ec10ba9c868394c97365a84a 11992
-file prog_t sha256 e81b236310551760f7b3908cd9d185416c923f684d0fe67f97633e721476c1fa 13764
+file prog sha256 6efc78ec13f09a9eb5e8967e5db8da3933b8780b843983283f7d0004dd20c59e 12344
+file prog_t sha256 4bcffc5d95a56fb230b704fe2c313ddb9600cc4c20237c5cf275d572f71ff1d8 14116
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 6f8db3997f91a0f4bc68511790bd6ae9c1e3622aa9a80c8c390d679efd405980 37972
 end
@@ -3842,8 +3842,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 448d355e4e773c63d848649af270878ad3512a7dc70d0b93e5418624df985776 2688
-file prog_t sha256 669e3cb2be878cb921c528437438a590bbb914ee08a5bd5093e85bae49178670 4464
+file prog sha256 43ed5444345e76eaf744ee51e706609aa7a9284a21657356ad122a22d0dcc2c3 2784
+file prog_t sha256 5d37ad2e657397cdfff45914ac9c6e612228a0284986460047fbae9a5dc54a62 4560
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 08793aaaf11edf34c6d294c819629f55510f2e7eee3cfb8251eebd91e2fcc328 4440
 end
@@ -4169,8 +4169,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 30f89723a19db53590a349c77f725f4a8be26f625035de95716bbab307f925da 5608
-file prog_t sha256 b6c653e166873109fee991767d53692dc847917c8cb630d0f65c6ac9278594b1 7240
+file prog sha256 2b3cf87fb084320c82fd6c61d124d4b8f216b8c676a4a10178d8af0e50263149 5684
+file prog_t sha256 309524669ec3dfd120bdc962bdfae7b79a0e4349c6cfc82d27731bde25a1e7fe 7316
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 16ee068d78190e424640dcd064ba94e5252e3f7d3696d03535791b9ed70d7328 15324
 end
@@ -4377,8 +4377,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 43f338a153d999abdaa25c7dbe92b6ae51ed1f3417b59c8cc2ebd865af89b206 3628
-file prog_t sha256 e291ff7b74de55822234b5ea858ae1b504fa6920f4b6c36af6f0b4b63a714079 5400
+file prog sha256 6961b8dc113f9ff6e15ccc9803c84a1df181227f07dad60e23877f5779a8713b 3764
+file prog_t sha256 da9da3facf97f1cbb25c378d1a1ceff3feea7f9f0d547dcaaacd9ea98e1519a1 5536
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 927e87a766ac5c0276844dec1641170538625dc00ffad00ee2f900e4bccf13b9 8732
 end
@@ -4651,7 +4651,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `puts`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=puts=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 598880706d788f301e022732a6b2253265dcfb81ca13110025fc64a1dc3d0858 3508
+file prog_t sha256 3ecb5d7d22d97040b3b1e39522cd93d3559884b04b2a129c60fd91da2a84caeb 3556
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 6e882582417af070545b158ff05d5e1437f4483d0800f3adad0e1299a962d100 2204
 end
@@ -4768,7 +4768,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strlen`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strlen=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 da68d30f3fd53c2a3698bfc175657be30a38ae210949c00ec7f69672c685b157 4528
+file prog_t sha256 d67e20fa7c943f2c7e53628b7e98c5e627e2453a65216f9b38235eb3cb8c9960 4816
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 9783b768d8ddab4559020f8d9a6453c24a68d2a111bc6245322f895580babe3f 6644
 end
@@ -5146,7 +5146,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `get_100_zeroed_bytes`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=fill_100_bytes=0x9000", "--defsym=free_bytes=0x9002", "--defsym=get_100_zeroed_bytes=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 514c59fc5444f12ac6fbecdcd027453779396de8d7ff905bdc0d91fa1c85c740 4388
+file prog_t sha256 27c671aa1b641a1e4cbaec34599a81d32c614ffcdb7e02df2d9177760ca8b495 4436
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 2428a45693d07471930a0da19de47c711cd080c27536fee1c0983bc53d3ae9a7 4796
 end
@@ -5398,7 +5398,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=free=0x9000", "--defsym=malloc=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 d11761924a9beb9fcda73fd407f28b3f96ce2aedad376f7cff93a483f6569368 4760
+file prog_t sha256 0d0e805a170c9fc07b4c0ee93c1bbc6c87078009f58131f3c81ecb5c1de8255d 4808
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 2463876cb2068c638c3dfb362484f64fe7f7194912d2671230e2c8303b1eb8ec 5868
 end
@@ -5411,7 +5411,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=aligned_alloc=0x9000", "--defsym=calloc=0x9002", "--defsym=free=0x9004", "--defsym=malloc=0x9006", "--defsym=realloc=0x9008", "-o", "prog_t"]
 status 0
-file prog_t sha256 80623e0013993682927d6c17a2aae6273e56a017f4f17e963364c178a80e86f3 6692
+file prog_t sha256 62b88feb5de289e5333d801be707b241d23cbb8e2b9ee25bed3dda5e561f7641 6740
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 21d4b9fb94b0076b6cd5e9052fa5a9ab2f7e3957f7c0c5c84589e3ebe38c7df9 12356
 end
@@ -6453,7 +6453,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 5000c3c7c75d0c4f372a423951f5dc5252f5f5687376268178627f863538d2e8 109688
+file prog_t sha256 e001c49b83d3bcdc155cff87f8fc1ff3925e9988cb45ef6aec75cc685c39f036 110376
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 d27c0a1eac62691df98625ea88a2920595483a11978ace98279c29c562be0fa4 259680
 end
@@ -6471,7 +6471,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 b26e594683413b1169dc0d8060654e5688df571bb97dd0436b1db17a6dc44d6f 86780
+file prog_t sha256 79d84b4059f8625d540b888b26b354c368f7b4111fdfca9a3b8a4f6454e76446 87136
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 a4ed34c1f90f56284dacccd28d3e0cd0c9be4b9deb7e7fc16e57ad5af36b77ab 195852
 end
@@ -6522,8 +6522,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 2bc6a5600bded46f768259b54b1b91f4e3869eb53756165b6ca48eee6f50380d 4924
-file prog_t sha256 54056a8d410dee8d4a445adda44e76080ce99948e35e1213b9ac5564f329e343 6700
+file prog sha256 015ae9fe0170ff977842a620f6aadf12f9e5a6ab14f925993d9cd53acce634bd 5296
+file prog_t sha256 4b4cb769c9556b6b151b9af33ef7b4032cbb62190674d53c8f4e10b7a48b42a8 7068
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 520888e947f0a20250c18c33c7c47b103fdcd90447ab3619e4fdffb434197d0b 13836
 end
@@ -6549,7 +6549,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `exit`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=exit=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 19412415b582a4388beac357d9633282332e0bbcb206222e3151f3c0aba749a0 73936
+file prog_t sha256 8e56939134de720405d443cae4bd6289ff7e6243c01a2921243dfd8043ab555b 84420
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 44bd39f84ba1d22a04d5f969ce71df243f7c5cdb38aa3e890fa824556286f44e 140492
 end
@@ -6666,7 +6666,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `calloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 44005bac0b06c348f366d32072f14b69f7bebc5475fa0c79ea3027556765032f 6132
+file prog_t sha256 2edc70e03222a44545450a88253c956294df562092dad00562179c95281f1cbb 6324
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 49a8a540bcfe0f06207ac44c96c98bc10eb6bf928c479903f8db3754a4cf85df 15020
 end
@@ -6757,7 +6757,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=malloc=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 e1c4f6b591f1e0cada0ca89e103cc27b9a65f0056eb2565a08d7be28cd76fb35 3928
+file prog_t sha256 d5bfdd0b4f9b182cc1520a4f1e1e301e997a4c5dc9cc1f6a67b3b8d9c3f71b42 3976
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 f23b862f65fd0dba49eff190f06458191ad15ead7de04ba0643de3ceed8064be 3420
 end
@@ -6861,7 +6861,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `calloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 4ae5d2ae0eb6e62964dff924ddcd0900dee61f19076091788def566ecf4276db 6236
+file prog_t sha256 fbd773db791acc36555537c1352ffbf45e5ee980a8803b82a44263c1df1d5e9b 6320
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 1a8bc6d7f12b4f39be254029f4357d0329a20625e7c8f15a18a4e9bb57af2016 15108
 end
@@ -6874,7 +6874,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=malloc=0x9000", "--defsym=strcmp=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 d3a3249dc4d7aeea621c7b433dce9cf97fc8938e2ea9fe12f4599e1087d49beb 11584
+file prog_t sha256 f94d214cb31eeeed13cf3c881fea7c659ed27269895e4cef89672459be0f7b8c 11904
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 ef92fda705d6e30114a7fe11ade7074dc2b460267cc376a1e2cfb4fd0498ab3c 29300
 end
@@ -6899,8 +6899,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 90324170769021e35ea6e891383a2cfcda3d32d2559e37ddf5e040e2b866a230 3168
-file prog_t sha256 556c6ced6274f0abd4f3d452763b7f5f3c842af16aa1681f9e85b7205132ad4d 4940
+file prog sha256 b6986833fa6527cd12430fb576ea1ce744b079c7e5d1ba42a878911cf8e88b74 3276
+file prog_t sha256 b05a977256a8c9002ce8e925f2efbe78f2c0e8b2938030d814497d266a737a15 5048
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 822b8f201be86ff6550e26b25ddf6f1de6e01d9a6a51783554e75c19bb194858 9284
 end
@@ -6952,7 +6952,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 e2d29f03a3bbed25914db0e341d08673b90377dc99f20f285eb186e800b62f9b 11852
+file prog_t sha256 3e1be89e0c246c262635f4e1232aeeb659526a9d7eeff7671aca0fed3472d4c1 11952
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 78d6c0bff60a7ea5c45ac24431ddc680aceaff62760b6dfeeb8688f4e6ae9b6b 37712
 end
@@ -6978,7 +6978,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 6fec94332ee74164d52d1e5efc4c3e94f23da5c55888bf29c804a55264f0c544 12824
+file prog_t sha256 1c60308a9e227c676d2c1a9b78238f1d8195bfd4f858fabe0894e9829a4534b9 13132
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 e19835d68297b0167282fe955fe2535a1c0d36d865e3b4e487e2a1a078715cb7 57408
 end
@@ -7048,7 +7048,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=dadd=0x9000", "--defsym=malloc=0x9002", "--defsym=puts=0x9004", "--defsym=strcmp=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 d4a2d94a916917592ccda24975e18334359f244e4d12166482a463f68701e94f 8808
+file prog_t sha256 af83c8b4b4a56e9af9f78bab54c7f29d30de7a36c7b5b95f7bfb8e5e62927da6 8952
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 6e6d2ddea3dfedd1dab69ca04519a435b934b7b229e17b2d4cc4e83ddcdf9966 21144
 end
@@ -7100,7 +7100,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `i2d` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=i2d=0x9000", "--defsym=malloc=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 abb9bba5ba3bd7a5ba632e695f6919546786c445e3d1556cf6914d800f30d3b9 7620
+file prog_t sha256 c15207e26a315fd6c7244844df6cb77f6dc95184d490d9472781dd56c0681610 7848
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 cc29bfb14138e5284c54de98c8b6d210a7ef900c631eee1672d85e0e25899f6d 19632
 end
@@ -7113,7 +7113,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `make_struct_inner`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=make_struct_inner=0x9000", "--defsym=make_struct_outer=0x9002", "--defsym=make_struct_outermost=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 d960a163f2713ed291cc4364caaf170e5c2246520fa446934abc904a1622add9 10880
+file prog_t sha256 06b84ded7d15f2f4f09e13a14296f0589cd9c7ee6ca13f4355451526b3bc209f 13084
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 2eb0e3e55a019c18d0f12bbb7aa69d768846a314be6dbc75dc92fc1febd4d9e3 36576
 end
@@ -7178,7 +7178,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `dsub` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=d2i=0x9002", "--defsym=d2l=0x9004", "--defsym=dadd=0x9006", "--defsym=ddiv=0x9008", "--defsym=dmul=0x900A", "--defsym=dsub=0x900C", "--defsym=l2d=0x900E", "-o", "prog_t"]
 status 0
-file prog_t sha256 e517c867bd6bec07af1cdf0c0de6f4e461bdb783dcd24c74cd3b57d219c511a4 15996
+file prog_t sha256 498da3d88c5cc975d98c096ecfd57cd7174b2f3ddd458139bb1b0ba413495629 16316
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 1cb5f5bee98da7cc4a45cc4541eb562cef206508b036479c9dc3b1f6bf1c25de 60900
 end
@@ -7191,7 +7191,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `i2d` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=d2i=0x9000", "--defsym=ddiv=0x9002", "--defsym=dmul=0x9004", "--defsym=i2d=0x9006", "--defsym=l2d=0x9008", "-o", "prog_t"]
 status 0
-file prog_t sha256 5ebb877adec491921843986c879af9ee33c9a3d876d6d0ad859f76f63a78a3bc 10468
+file prog_t sha256 c3b1efae0f7b248de50f348e3c2a2b2cc65fef39897c7b5eb3adbbba0e96273e 11156
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 a65b96572ae6a0bbdbb44782c64a5e02c7eba26ed3ca8c6dd582e47bf1644b84 37820
 end
@@ -7204,7 +7204,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=malloc=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 a38505dc4e2c3732134697e61cb35ea3165ee00e2c98c87cfeff2fdc3e57c2ae 6104
+file prog_t sha256 dd2fd8aa2ab6e596e95c4e7508f109cb16e78a1fd4778df6bc131d36b907111c 6172
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 96a5c12429cd1c05ed91a9faf4a1e18f9e00588cd3ed3941fa90a15d188ac130 12044
 end
@@ -7217,7 +7217,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `u2d` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=d2u=0x9002", "--defsym=malloc=0x9004", "--defsym=u2d=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 53a979561a91f78eb29a45af58a3ca89b7dc82ef5ae85d7d9c4f299ad87b5058 24652
+file prog_t sha256 63a90aa3150a040e92bbc8371d70ceec07a7b9684612964e9a25a9f9fbe5d551 25072
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 ff52150f1325b57263474e5f61b974a9a3961288db0b473bc8b4423de526ad40 99396
 end
@@ -7256,7 +7256,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=malloc=0x9002", "--defsym=puts=0x9004", "--defsym=strcmp=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 d865b59d4c072d0b2bfdadac1cf0b27e13d0170d9b15aa68c284526bde2e576a 9432
+file prog_t sha256 08c50ab6681d46175bdb9650202226034c7bc64b187fa51ac6372f830c0bfa0c 9560
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 d75e06e318b2d81526849659c433f792723be45690850a7edd5fa6734e5725a1 25076
 end
@@ -7282,7 +7282,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=dadd=0x9002", "--defsym=malloc=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 73bc8ea54a948f7c91d84b55feec3dc2e5b25a3cfc913c18685f85d91a474717 10612
+file prog_t sha256 06deb38f00090c1ff7e98372b5fb0c20a8b6bdd2529778e779bf99dc7fb56bf5 10676
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 05f20ecc687c9243802ec149d41fb151f7dff7b710bc13b62967064ec8ed7ac3 30300
 end
@@ -7386,7 +7386,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=malloc=0x9000", "--defsym=strcmp=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 cef9fc01c8a300a4a62de5bf93229915c25a0bddf4215af192006525bc442939 22444
+file prog_t sha256 5cf6d4e50cabb8e2502773c507dccdcb24e4fcddd0ad50bfdf449f3a90692204 22764
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 0510dd38db6ea9f9edabb77ccb84f1291cde21130ce03a59d7c53b064eef713e 64628
 end
@@ -7399,7 +7399,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=malloc=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 53f034c3e0b6a964128e9de0957fc1ee87f518b2733d83adf76e44b6553570fe 16556
+file prog_t sha256 ec9e5703385e5464d17419ba78f65975b3169040ad18459c76d029df9429cdd2 20428
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 49d54bbdd93c40d6c2e91174c6de1d46c278be8faef1201010f36a4411f8afd3 62668
 end
@@ -7476,8 +7476,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 3224e177c25621a6e972adb8d0380ce504bb8db482aeb230999d5927850b2791 7412
-file prog_t sha256 c1f2f14bc600628fb2bee9087f96defc413b1750a752f40e23e41ac7c9a61b24 9184
+file prog sha256 0bcc0e56eb6e8dc4346441f39aa22f9532452109fb4f1162a18e9e0cc9de8e45 8588
+file prog_t sha256 f78413e2e6362637eab554fbdcc1dc543fb8bfe1a44d535b50c99649637e81f2 10360
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 6d2186c017775f248c4f63d4112d0ce7a86ed2e7bc5f99dcaaf22768c112feed 26580
 end
@@ -7596,7 +7596,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `dmul` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=dmul=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 2691bfee91b7a531495c7a88af1175c8fe92bffc346186e023ac06160e2ddad8 6304
+file prog_t sha256 5ba321c7080685dba1b7fc9c89d9e23062e8db4622fd176034ac06641bc559ca 6568
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 ec4a3bb1424cc09cdfae077aae6a9b5ac9e1929c796dca517f0e27d10c5bdf2c 9724
 end
@@ -7609,7 +7609,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `calloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 6a606bd428ec1ca9dfdaa42e508784f9d725d1a2f32e8d30a974bd12c5113d5a 4828
+file prog_t sha256 25e8fb5cbe9aa18feca76923aeb63a2e171b23d2488591642c4592cfa1c88182 5156
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 301273652835b9d3124921fd62ac13de97e363ab132b973ef8dfb38fc2d2f66c 6708
 end
@@ -7661,7 +7661,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 b7dd05b6b2acd9e1957fd3b97e5e62cba8e297d129c7d37872640066da3edcda 16780
+file prog_t sha256 61a1d7fe7ed562cb1a82baa699dba44d6ebb2b03dbeb7be241a13d31b7c597c5 22708
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 a30b1a202373be62de4b0ae55482640426277676e97e59908aeaad05c07fbda7 55416
 end
@@ -7687,7 +7687,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `globvar_1`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=globvar_1=0x9000", "--defsym=globvar_10=0x9002", "--defsym=globvar_11=0x9004", "--defsym=globvar_12=0x9006", "--defsym=globvar_13=0x9008", "--defsym=globvar_14=0x900A", "--defsym=globvar_15=0x900C", "--defsym=globvar_16=0x900E", "--defsym=globvar_17=0x9010", "--defsym=globvar_18=0x9012", "--defsym=globvar_19=0x9014", "--defsym=globvar_2=0x9016", "--defsym=globvar_20=0x9018", "--defsym=globvar_21=0x901A", "--defsym=globvar_22=0x901C", "--defsym=globvar_23=0x901E", "--defsym=globvar_24=0x9020", "--defsym=globvar_3=0x9022", "--defsym=globvar_4=0x9024", "--defsym=globvar_5=0x9026", "--defsym=globvar_6=0x9028", "--defsym=globvar_7=0x902A", "--defsym=globvar_8=0x902C", "--defsym=globvar_9=0x902E", "-o", "prog_t"]
 status 0
-file prog_t sha256 62ef9617d8b9ee85fd2a32b59e50e4453aa8514f3974567b242d0281463d4b92 9812
+file prog_t sha256 8eee83b123d04270ecc5afcbd411ef773f26df96f3d52caf9b13e095d9847834 10852
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 d7fcdbf02d07270de5f48f7c06e7b9625d4f8c812e02b69c54e2170424bf6f91 22436
 end
@@ -7717,8 +7717,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 2166a5e03fde8e70ca7c1b134c75a659008a50d4d54d4af9288fc179987a0ded 2944
-file prog_t sha256 cc8600e603db221bf6485fa8c0caa625dc803f2e860b16e8e86b15fc86dfe988 4720
+file prog sha256 7bba223c588bd91904f093b8799eead3ec8a2e82b35b3aca27d309a26e2d05e7 3160
+file prog_t sha256 cbbbaac5e85464367d9f5bf5c9352455d6ac76cf663c478e4403b0fad0851e43 4936
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 bfdd6fa332f9087f3dbdbc76c6eb23187202c36b1eacc677db614b7ce59ca99d 6352
 end
@@ -7730,8 +7730,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 02849d30046caf1f80e0bea469e94f52e54a75a03f85ffa0f09f78eea34abd80 2068
-file prog_t sha256 accc42dbe986e0ce7d11e983cdd21d7b62793cd1097ab6bca374ae004e36bbf0 3840
+file prog sha256 db1551fdcf2cbc1e251eff07621f832c1dbc8ae340a0ace30fcbd3a3c004d8e9 2632
+file prog_t sha256 22de3dab68b4ddc5d0c1deb63cc892264b64b2e10389d167b4c4141b1b56fc0d 4404
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 eb6f7da0e6328d2c8ae47548b0bb2bf165773c740ef078bf0583a1718bf50415 4136
 end
@@ -7770,7 +7770,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `i2d` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=i2d=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 49149f0a441fb039da9dd2254e90d9d1f0e05e33109effcb3a6868e1db09186f 6404
+file prog_t sha256 5a14b2f0ec696738692cd97811877bedfc5f99be7a1ea70ae089c93944f30409 6484
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 60a138e9ba217df71805ccd6cab54d7d39b3f3c10b1eda9eea2805bb5ca0c684 11304
 end
@@ -7783,7 +7783,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=exit=0x9000", "--defsym=strcmp=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 4d29ad31e6f0141e6f89b203479a6b76df44109f25952057fa2f787c8009050d 36984
+file prog_t sha256 81638fc40c19a40a4cc5aac371e852e2b8caeb140496cc2ddb7432e25dcc311d 46668
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 ffce13c88d4c6464a5dac4bf88b27da66a4f12a4e2d92e2dbbf4ff5164858d93 120084
 end
@@ -7795,8 +7795,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 3bff5df6569510b3753974599ed2b51130ffc737f6f6246514838859c55afdec 3212
-file prog_t sha256 ca736528e9833959560f83f88a3dfbaee01e48d9840fdc72ff85072c38e6e95a 4984
+file prog sha256 d45ed4798fdabe6a1e865d5126ab7ad844fcce4fcf95b79f5009a5f1bd4daf4a 3436
+file prog_t sha256 c16cca444f7a6343f44036381ad74343af859e63fe2fdeb69244307789ef4bda 5208
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 24e685621c7edf890917d66ffa351eddbc92833f018b72066992efa49c8caa87 5608
 end
@@ -8094,8 +8094,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 a2194748fed0dc560feca1807013137435a329c60870db82aa9319153b94e1ca 3108
-file prog_t sha256 2d14f10bacfd383006a7c51f4da85286fec5c5da8b04f52bc9cd8dee02b3204b 4880
+file prog sha256 9daf551254a4fd45ba221e29f026da33986540068b7094fb9f76076d3a5338aa 3160
+file prog_t sha256 029213973dbeecb39199f46135249807fd4fa52f3529e8c9f9eaebec37159f33 4932
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 07b3a3ba9d89dda4928bb1055626f3b9795ac82802b78fe0e0d827297c859b11 6192
 end
@@ -8172,8 +8172,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 7e354382f4b4797df8c21584130b0c1ff8bb381086417b476a32c85913aa0d92 3996
-file prog_t sha256 ef798acffa51f843c7cc78efdbc1dbebb7c46aef98bc7be79c965d7e070e49c8 5768
+file prog sha256 dd01196b1b20aba0345b39603c3827c37c74093f8e13e68db4f3c24eced9fdfc 4132
+file prog_t sha256 bd7a0b3c4d23572ac775a75af57d11f9c431971af06b6545aeaabf45e13b7f0c 5904
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 fc0175de8297cbe0ca36dbbdb20a3163820c245042ccbdc11b0eff12b6bdb7cc 10416
 end
@@ -8394,7 +8394,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `exit`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=exit=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 af71a297ad87e0a49ef8cb92833e8a53ff9657b43885b896b6316b9d7660fe8a 5756
+file prog_t sha256 04c0e7e69279bc98d074fbe87c24c025f84a37a522b0f001423a37b7e7599ccf 5808
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 98c7c06967a9669c5a99252a93c838a7fb634437595a98bc6716b2d474a130b1 8868
 end
@@ -8901,7 +8901,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `d2i` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=d2i=0x9000", "--defsym=d2ul=0x9002", "--defsym=l2d=0x9004", "--defsym=u2d=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 7f2aa3a3fefd2eb6389b15417af363a25c7f28904a9e32c523ca5497113c5096 20532
+file prog_t sha256 c8c80e96b5047a5f30e012b4cc71fb3cbb1cd11832ac6cb0446c63b56128b2d4 21064
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 81c13e2d905170623fb75569f183d1a02d8120c2aa3d4f15c60b11b0f87c92b3 67348
 end
@@ -8913,8 +8913,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 1256e00b944e71802e0b90bf6c988eb2a15755c950ffff9176db7bfed616f0bf 1804
-file prog_t sha256 e757d5ae35f1ffa4b5d8a2e87b67b08e48ae27abd2374129c497549025b49509 3576
+file prog sha256 bf4b287b24f4514898a8d90f521806b202f25a339b2b737ae3970f7ee3501d16 1852
+file prog_t sha256 1c5ea4b22e471f02c95100ca8f81e51756f630baa082bcef5e513ff37211598e 3624
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 7f8e1a6aa67b6bb417a5246ef48af451f8d9e579684bdcbc680f9db8ed83ee81 2580
 end
@@ -9551,7 +9551,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `putchar`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=putchar=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 2f94418ffa69bb7fc87e4e5d1cdace09ff198e7659be495af002a3ca2caeb63c 3860
+file prog_t sha256 c88acdaca42ee4e6518eeb5606b5e68e423b4b887dd7c0dc6ec2951c0d83323a 3904
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 1fe015d35936c2af9b56a7c2e43e1fd7cea60951e68fb67884da463e6bff55fe 3044
 end
@@ -14368,8 +14368,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 258714a3087429039f230b22be246b1417fc2b7002f5d805da5d1aea08c03585 6648
-file prog_t sha256 1c1a31e2cef0ca390f5f037372eff41c75b26a9601517fe9adacc4ed475eef63 8364
+file prog sha256 058cbddfb9681dced0b9d7c84a8b0db20ac183ef813c85cfdf7fef407854057a 6876
+file prog_t sha256 59bfb9ad9d21c46cee4e0b3da69a4aaccdd106c1b4ad102163878b641e40ab49 8592
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 93a428c39ddce315ce89e8d882fd1142b881271b1c477213dcbbb13659d10656 24228
 end
@@ -14382,7 +14382,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `sdivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=sdivmod64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 d62db9ad8e9a3a5806bbd56a551765648fd3ebc8452943fee1abf9f364d2837c 9108
+file prog_t sha256 bdf6507130a30aad31521a1ba02475febb7fa8e0d85c4db9e6931da87896c331 9152
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 098d59f779648b45b69b753cd9a696e6753feff135ec1e73b31382273c2f237e 28264
 end
@@ -14589,8 +14589,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 65b8d71701ef9590941d528aa4acc0c3a901a29a7bceac87b322cb0f4e01b1d3 6032
-file prog_t sha256 c5aa898f670882ad3b71eb57597c01c4c8e0b42d5422459df068fd722223a46f 7748
+file prog sha256 19268d7ede46d117b3a9d005ec595bb926d022adcf2b24d2a1e49dfa48773a6c 6120
+file prog_t sha256 0bfeba36e31b36f1333ad7b1c9c772d183a00458e90cef1163c2837066bd4f71 7836
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 d77df9a4d34619b691148543d92032ef0be5e8758d0c51d498f07b5147da41f2 23032
 end
@@ -14823,8 +14823,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 51828321dbe580fb38bee05d56348784615b4373f48ab226d919daeacd0d7dda 7392
-file prog_t sha256 e32c862dbc0fe667f6129a494fec66627fe62c22bb73bbf63dbc7b513e5a7584 8788
+file prog sha256 146af25e99b4a84f1d71e31d22af2a5ab14464b77f2ec5d3bdb64cbf8ab0833d 7532
+file prog_t sha256 71f8d9a3942f70b58ebcf300ba7a6afc78e9e807594f4d01cdaf9c06fe3105e6 8928
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 658c90a060417d7acd4dbac6395b6bdc4da59455c3cb81641869c21cd84a69a3 28448
 end
@@ -14849,8 +14849,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 ad717fb1967cc10c6d92f547d11a144ebacacaa69cae326b713409f59d027084 5168
-file prog_t sha256 bf6e12d1d1ea88a7ef0a311524779c79ce1c76b54070d39d104b43e1da9b14b0 6756
+file prog sha256 06e2dfcd8eb20f8c20d69520a4f237b8af134f5a1b2f3c04b60961f0d31ec342 5212
+file prog_t sha256 b86aa3e0b300316b82974ba6c78b92614fd2c580388ed2fcc63d8174fe8ac81c 6800
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 10729c9b944fdfbe8533d0eaa7bd99188931da352ed6c26d90b1b8fc8ebc71cf 20248
 end
@@ -14901,8 +14901,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 13865e3d9a16c20583b6da3de1aeebe3e52173e592eb3a48ccb2298266548fe0 7392
-file prog_t sha256 8f3dfdafa884709d61a2d9c5adc1fc32d058f334293bd1a6b304713dcca08b2e 8576
+file prog sha256 620e1e51a6e51e9c6d7cfa778587e050d2efc4d226f7a43e5138637ddfacc64e 7436
+file prog_t sha256 54872052ce0c603c69979b029a952990f5debe0ae07f8d5d1aca9356b75bcc88 8620
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 6e11073f1f6668f207391362781541d1435d38941dd797dd6172377373dbec21 26148
 end
@@ -15461,7 +15461,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `lsr64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=lsr64=0x9000", "--defsym=mul64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 f6e3808d5ce9b96ec4f297831b968c82d556bb9aae6a5ccd9508beef6b435ee3 7144
+file prog_t sha256 2138b3681a0bbf37ccd9d2dcb12f6ef13b97b5d7c25de7a71f3c17737ce7a38b 7320
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 c9cc4c065eae83520ea13b58ccc02ca258aba150e3c39061b4d7168efab2857c 22280
 end
@@ -15499,8 +15499,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 3f0b9a9e40dd4febeca69b641c7047bfa8d076a2079acf99b56f758920c7c5a9 6024
-file prog_t sha256 390c784dfb3fb93559e9ed771f1eb48262fed95fce19ea5bd933c70c2b8cc03a 7744
+file prog sha256 3ee90666e735f473f6a0461944c728d6e79b1bf7a2df4d9b2e799cd1c9a50a48 6072
+file prog_t sha256 3683447a993e42a2a22f8eec50b8fe69c4356dadcad3ff78bc9119cdb11dbcfc 7788
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 7a6976cae706ccc44a2a730cce431f78beb3d62e42707015bdc1809adfbf4f59 24172
 end
@@ -15512,8 +15512,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 bd9ce0c4577789a0db9b76929d2ddb8ac2a7080587f5fe2a5648a082e365252d 6388
-file prog_t sha256 95a54a97f5ab5891482b1c657d63a64a22943d44f559bbc956d12833a5ea8bf8 8108
+file prog sha256 a5509731308157c691ce9472e3b5d9f8ca32fd2e4aacfd973d2e17a9310d5c48 6432
+file prog_t sha256 9fd5a597039780a149fb10e9e9f08f58082e45e0775cf718258775bf45b332c0 8152
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 c241677593ff67e51c0058047477bc14074b8f86f6f7c6f5941921a357f752a7 23924
 end
@@ -15564,8 +15564,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 e3cba1a54ba8e65c04f03a202ecdcc6246c178e7213c4ad0fbe37357ff11d8da 11312
-file prog_t sha256 f12622de3b4a71d1d8eb8263138d4473134e3f4bfd7eb2673b13d5eb396b5336 12468
+file prog sha256 346e30dcde8efc7f62c0107484d64e9161b3399136539b3d62fb67cbba08dba5 11432
+file prog_t sha256 981f0767e7061db9a451fc6372c15cd32c630e65bc9e2162b71450932cb89845 12592
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 278e9c43932d6655fc7136c07fab59d805c22517d6b24fa2dc059217ed8082ba 34160
 end
@@ -15694,8 +15694,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 6f69dcd55a779883aa8eb5b6614d0272a08455b853313942b7dd67673dc36b69 7396
-file prog_t sha256 147701402564a2a59f568e4945b38fff921a1a0a35fa4fdd91fe77d32d47f3c5 8220
+file prog sha256 1d1d19922fcce5deed4654d38717bbd57f3deae63aec91e9d2c4610eae3d1e50 7488
+file prog_t sha256 b1d8568191c1cc7727bff1da8cf0c7601a35c16522a47dc2e353afeecdee944e 8312
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 47dc0a098bcacc3573e729cd16df588d30f6840624faaefc06b73216a7694efd 24232
 end
@@ -15707,8 +15707,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 dfa8ecf6212d55ec1e632baa46c08b684a42c97a5779b686dcba39a307f6023a 10944
-file prog_t sha256 d81bad32dcfd3e2e83615a70441abafdc725fe065e5f1609eac3b228a18f3a63 11440
+file prog sha256 72e8649c264d24f3dbe5650fba8e6d2d5e6a1e19eb2c37a2a96f2b591c48ad7e 11340
+file prog_t sha256 a7084ce1ffec082f5b148cbb1a58c6d6f38aba8b359cbe60090d74543f76550c 11836
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 efea06e3345c604fb25fec6e7ed88d1173869f010b68aedc60ddf6795aac5dc8 35984
 end
@@ -15876,8 +15876,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 32bbb3a4b653a92dc4fb20cfc344a0c5a819eac6ae42f1919ff7a8d5b1d5dd8a 7816
-file prog_t sha256 ffcfd8f5df3b22e21611605e13f160a14c2e7b8c8791b4f01ee3be1f2270e84d 8128
+file prog sha256 007aac2ae4c0f4a108bb94315202083fbc1b4ea447dfcffa653a35ece3d7064f 7948
+file prog_t sha256 0b71526ffc17aa7d39c1c611e0144f5f7c7999fbadaae87cec733edc2ebc1a03 8260
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 96e2805d57dd40e8b04a13dc335e3211f0f3f68c08e9923209e5e64fc393fecf 21836
 end
@@ -15967,8 +15967,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 ca3977866d836f31d91f856a5dfd31e2269343f50841d513fe3deb083bacc4bc 3560
-file prog_t sha256 a74c7cabd2802186ba25beba4ffd4adf2ecc6b9ae9884f9cacfd34f964b2f007 5140
+file prog sha256 63af994ca394f91e9d17b1ebf1fce01dc85bb24b6f493bb64b715c1a5a904da5 3648
+file prog_t sha256 5e90c327b9240f2ff353bf8e8917ed85fb01de1a5f7e450a75cf6bae9afe2cf4 5228
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 27842e268a80a71e6639540169093b8647ee2244bf52d73ec1beef5ca514d968 8456
 end
@@ -16019,8 +16019,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 1424ced9c68be0072759a0ce887efcbb41aab64aeafe4465859f1cab63d99bee 9436
-file prog_t sha256 527e32407eb7cc0110e327c3d25f093f3e10d96ef5dd3da75852950511c85b08 10908
+file prog sha256 9eddb7ee75cf7c3ad0df20ba3600579d0c94b217b356fcb005461a9436e22f3c 9644
+file prog_t sha256 9ca93a80b488dfcbab8d502235c0c6933beec80dd700072bf5d58c871c23a503 11112
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 85e07d500395e3c03821f447c9f905939b274e06b7b5ea130cf53b11a52b7573 35632
 end
@@ -16344,8 +16344,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 412801f0d7748c61891818200b0416a42d0ed705be0de99eb91f5eb301d1c128 7128
-file prog_t sha256 357459c5523a9efd19c40022c42c4dc40b4c12751c87ef216eb90ae01459d8d0 8060
+file prog sha256 6444c98486fbd7db97dc53002dc9a526dbec01fd23100c36483281c6679b6ee4 7488
+file prog_t sha256 93be60b94c6943b284b54a7feb91992a285247bf997e0b142f312a92e1c0ca2c 8424
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 64850b7aa79b48cc1b9fde2e233caed326c34025d91e4306093748eb97b5a8b0 22680
 end
@@ -16357,8 +16357,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 50913e52fedd940579e8ca3634dd1c7e5a7e895567c3082bbd7d11624bcefe96 9176
-file prog_t sha256 6eadae5799f7f0509aef6d80e2289f9d14f941fa99f519e1b12de18d13373160 10236
+file prog sha256 fcf21e8799fd507837103c716c5c76f14b60df5d894905f00efa2b29d66ccc97 9264
+file prog_t sha256 bae2c7f50280f0d72c8032a04c340b010cb2b24b98b54ab08ae9eeb1ef451a64 10324
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 b611ad1abf19d2ecc6c0b1890e129b21969d043178ad9148b47b51f52e67a320 32252
 end
@@ -16396,8 +16396,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 3f77226c514e2ac8c22cb7b93d3eef0ae4edb477cd0fc48b471c5d56e00d998b 7016
-file prog_t sha256 68298105e52a8cb02c525adef68f61e5e96c905cb176e18747f08bde1eb9ef85 8204
+file prog sha256 ae4fc48f28c9a2d36987a18f809f446d85735c8c1f4ecb81bb6816316161d88b 7104
+file prog_t sha256 cb49d3fb8eaabefe1c5229849e55d773507cf5e1eaccf05ca7b0bef0fbbc7857 8292
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 1d2f812a1e9e8f9955fd7d1b0091810c3d0f290f5b34e8062d4578148754f5ec 17312
 end
@@ -16488,7 +16488,7 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog_t sha256 a643af398b51867fd55c61614559c5f8fa1ee6e1b807ac6386d28a8336a498f1 9184
+file prog_t sha256 216c880047d0fbc21bb8fb35579fda0d5307401eac8935d3a2ced160fb6ed1f5 9276
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 d36d864afd6ec8ff12bb1af6c43dffcfb15aaf61e282ba9511e430a874de4656 26820
 end
@@ -16682,8 +16682,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 585c0c8c21a88c8f6df8f2ba44c947819de9bcf229088cee6e244065a26fef44 6364
-file prog_t sha256 63a949a131efc228d49c68719bfb7035c642eba9b2f7e37e1a93d46865a9e97a 7816
+file prog sha256 6a92d9bdcc21c935be5f2611360f5fd3f5214fdc35b1f4d0a1bb862195294f79 6688
+file prog_t sha256 487f3f1534ba5a333ff2fe8fd30ce56cd0a906ada14208688762b5bb74dc0615 8140
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 44ece2a2cb5cb24d9658be07e78bb2d88252fa7ec7dab4419df79408badc36ec 16948
 end
@@ -16747,8 +16747,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 55923e4850b103285d08662afc16bed9993f69306eedf7ccbc6ff798f837ac29 7612
-file prog_t sha256 57b01d71a7b0c80e69eb42a315b4a7beb5ae8ef6c892fe5e346277ac47183d78 8168
+file prog sha256 65410ee3feca61521a191ae7d8f3f0450a143015c1699ee2572e47c59a87d1ae 7700
+file prog_t sha256 5d2e24ff8c32406edc136bb9761812c2e6b511793e709883a645a460edb0d1fd 8256
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 62d08159d26e59ff79b2a1a3ec070dcc2d2db1e34d2d2bb8848ee9a0068deb0a 20652
 end
@@ -16825,8 +16825,8 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 49a77b4470611c6da5bae24f8704a848afa699a1d65f627688f348685dd7cb11 5820
-file prog_t sha256 f00429bb4230f011688524caed89157f87ab8d8ec2180f3f04a61fbbb3dc9f6d 6844
+file prog sha256 e95f0d3dbba93415f22cfd0ffcda264baae4f9240eaccb7fc8ba77331a01fe9d 5908
+file prog_t sha256 38617eba0ffca334c886647d65d217591438d18ceba1a3112ba2daf47508566e 6932
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 240df57846714be6be31c9f251521b9ecc9ecf522ff0322902c485cbec03fd01 14784
 end

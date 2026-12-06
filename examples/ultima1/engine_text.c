@@ -24,13 +24,21 @@
       and the first character clears. Here it's the local cap of
       print_name_at().
     - BIN2BCD converts in decimal mode, adding BCD_POW, the power of two
-      of each set bit kept in BCD. bin2bcd() divides by
-      ten, and returns the digits where BIN2BCD leaves them in ZP_BCD.
+      of each set bit kept in BCD. bin2bcd() converts with
+      __c6502_bin_to_bcd, and returns the digits where BIN2BCD leaves
+      them in ZP_BCD. The builtin calls the runtime helper bin16_to_bcd,
+      which the linker adds from the runtime library, so the helper's
+      46 bytes are in each program that links this unit but not in the
+      unit's size.
     - DIGIT_OUT keeps whether a digit has shown in NUM_ZSTATE, which is
       the local shown of print_digits().
     - TICK and TICK_SND are one body entered with the carry clear or
-      set, and the BCD arithmetic is the 6502's decimal mode. TICK_FOOD
+      set, and tick_snd() queues the sound and calls tick(). TICK_FOOD
       and TICK_MOVE hold their arguments, which here are parameters.
+    - TICK and MOVE_CNT_INC test the carry out of their decimal-mode
+      SBC and ADC. tick() and move_cnt_inc() add and subtract with
+      __c6502_bcd_add and __c6502_bcd_sub, and since C can't read the
+      carry, they compare the bytes instead.
     - MOVE_CNT_INC carries into FOOD_FRAC, the byte after MOVE_CNT's
       ten, when all nine of MOVE_CNT's upper bytes are 99. move_cnt_inc()
       stops at MOVE_CNT's last byte. The count reaches that point after
@@ -247,12 +255,7 @@ void draw_borders(void)
 
 uint32_t bin2bcd(uint16_t value)
 {
-    uint32_t bcd = 0;
-    for (uint8_t shift = 0; value != 0; shift += 4) {
-        bcd |= (uint32_t)(value % 10) << shift;
-        value /= 10;
-    }
-    return bcd;
+    return __c6502_bin_to_bcd(value);
 }
 
 /* Prints the low ndigits digits of bcd, the most significant first,
@@ -361,34 +364,18 @@ uint8_t get_command(uint8_t key)
 
 /* ---- The cost of a turn ------------------------------------------------------ */
 
-/* Converts between a byte of two BCD digits and its value, 0-99. */
-static uint8_t from_bcd(uint8_t b)
-{
-    return (b >> 4) * 10 + (b & 0x0F);
-}
-
-static uint8_t to_bcd(uint8_t v)
-{
-    return (uint8_t)(v / 10 << 4 | v % 10);
-}
-
+/* BCD bytes order as their values do, so the subtraction borrows when
+ * food_frac < food_cost, and the addition carries when the sum comes
+ * out below the count it was added to. */
 void tick(uint8_t food_cost, uint8_t moves)
 {
-    uint8_t frac = from_bcd(player.food_frac);
-    uint8_t cost = from_bcd(food_cost);
-    if (frac < cost) {
-        frac += 100;
-        if (player.food != 0)
-            player.food--;
-    }
-    player.food_frac = to_bcd(frac - cost);
-    uint8_t sum = from_bcd(player.move_cnt[0]) + from_bcd(moves);
-    if (sum >= 100) {
-        player.move_cnt[0] = to_bcd(sum - 100);
+    if (player.food_frac < food_cost && player.food != 0)
+        player.food--;
+    player.food_frac = __c6502_bcd_sub(player.food_frac, food_cost);
+    uint8_t old = player.move_cnt[0];
+    player.move_cnt[0] = __c6502_bcd_add(old, moves);
+    if (player.move_cnt[0] < old)
         move_cnt_inc();
-    } else {
-        player.move_cnt[0] = to_bcd(sum);
-    }
 }
 
 void tick_snd(uint8_t food_cost, uint8_t moves)
@@ -400,10 +387,8 @@ void tick_snd(uint8_t food_cost, uint8_t moves)
 void move_cnt_inc(void)
 {
     for (uint8_t i = 1; i < 10; i++) {
-        if (player.move_cnt[i] != 0x99) {
-            player.move_cnt[i] = to_bcd(from_bcd(player.move_cnt[i]) + 1);
+        player.move_cnt[i] = __c6502_bcd_add(player.move_cnt[i], (uint8_t)1);
+        if (player.move_cnt[i] != 0)
             return;
-        }
-        player.move_cnt[i] = 0;
     }
 }

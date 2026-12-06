@@ -38,7 +38,7 @@
     stuph_input.o's code (689 bytes) is there because the region stuph
     is 106 bytes too small for the library. engine_modes.o's data, the
     skull and the disk names (992 bytes), is there because the region
-    engine is 838 bytes too small for the engine. engine_boot.o's
+    engine is 577 bytes too small for the engine. engine_boot.o's
     startup code and its data (124 bytes) are there because the startup
     code is 15 bytes longer than the original's, so nothing is at $8956.
     The startup code comes last in over, so that an overlay's own

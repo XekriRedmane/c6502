@@ -166,6 +166,35 @@ int main(void) {
              }());
 }
 
+TEST_CASE("inline_string sim: a string passed on from a branch of an if and the last case") {
+  check_runs(R"c(unsigned char out[4];
+void say(const char *s [[c6502::inline_string]]) { out[0] = s[0]; }
+void shout(const char *s [[c6502::inline_string]]) { out[1] = s[1]; }
+void only(unsigned char k, const char *s [[c6502::inline_string]]) {
+    if (k) say(s);
+}
+void both(unsigned char k, const char *s [[c6502::inline_string]]) {
+    if (k) say(s); else shout(s);
+}
+void last(unsigned char k, const char *s [[c6502::inline_string]]) {
+    switch (k) {
+    case 1:
+        shout(s);
+    }
+}
+int main(void) {
+    only(0, "XY");
+    only(1, "A");
+    both(0, "BC");
+    last(2, "DE");
+    last(1, "FG");
+    out[2] = 9;
+    return out[0] + out[1] * 2 + out[2];
+}
+)c",
+             'A' + 'G' * 2 + 9);
+}
+
 TEST_CASE("inline_string sim: a string passed on from under a case or default label") {
   check_runs(R"c(unsigned char out[4];
 void say(const char *s [[c6502::inline_string]]) { out[0] = s[0]; }

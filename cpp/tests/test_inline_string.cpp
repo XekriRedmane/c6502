@@ -145,17 +145,52 @@ TEST_CASE("inline_string: a call under a case or default label followed by retur
   CHECK(has_line(pick, "JMP say"));
   CHECK(has_line(pick, "JMP shout"));
   CHECK_FALSE(has_line(pick, "JSR inline_str_ret"));
-  // A call that ends the last case with no `return;` after it is
-  // followed by the switch's break label, where the dispatch goes when
-  // no case matches, so the label comes between the call and the return.
+  // A call that ends the last case of a switch that ends the function is
+  // its last action too, though the switch's break label, where the
+  // dispatch goes when no case matches, comes between it and the return.
+  const auto last = suite::function_body(
+      compiled(kSay +
+               "void last(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+               "    switch (k) {\n"
+               "    case 1:\n"
+               "        say(s);\n"
+               "    }\n"
+               "}\n"
+               "int main(void) { last(1, \"A\"); return out[0]; }\n"),
+      "last");
+  CHECK(has_line(last, "JMP say"));
+  // A case that falls through into the next one isn't.
   check_error(kSay +
-                  "void last(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+                  "void fall(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
                   "    switch (k) {\n"
                   "    case 1:\n"
                   "        say(s);\n"
+                  "    case 2:\n"
+                  "        out[3] = 1;\n"
                   "    }\n"
                   "}\n",
               "TypeCheckError", "other than as its last action");
+}
+
+TEST_CASE("inline_string: a call that ends a branch of an if at the end passes the string on") {
+  // The other path reaches the return that the call's path skips, so the
+  // label of that return follows the call in the TAC.
+  const std::string text = compiled(kSay +
+                                    "void shout(const char *s [[c6502::inline_string]]) { out[1] = *s; }\n"
+                                    "void only(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+                                    "    if (k) say(s);\n"
+                                    "}\n"
+                                    "void both(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+                                    "    if (k) say(s); else shout(s);\n"
+                                    "}\n"
+                                    "int main(void) { only(1, \"A\"); both(0, \"B\"); return out[0]; }\n");
+  const auto only = suite::function_body(text, "only");
+  CHECK(has_line(only, "JMP say"));
+  CHECK(has_line(only, "JSR inline_str_ret"));
+  const auto both = suite::function_body(text, "both");
+  CHECK(has_line(both, "JMP say"));
+  CHECK(has_line(both, "JMP shout"));
+  CHECK_FALSE(has_line(both, "JSR inline_str_ret"));
 }
 
 TEST_CASE("inline_string: a function that can't have zp_abi under -O is an error") {

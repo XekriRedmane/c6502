@@ -168,7 +168,8 @@ void TypeChecker::check_inline_string_forwards(ir::Type_function_decl& fd) {
   }
   // The calls in tail position: `return g(..., s, ...);`, an expression
   // statement `g(..., s, ...);` followed by `return;`, or one that ends
-  // the body or a branch of an `if` or a block that does.
+  // the body, or a branch of an `if`, a block, a labeled statement, or
+  // the body of a `switch` that does.
   std::set<const ir::FunctionCall*> tails;
   const auto call_of = [&](const ir::Type_exp& e) -> const ir::FunctionCall* {
     const auto* call = as<ir::FunctionCall>(strip_casts(e));
@@ -220,7 +221,10 @@ void TypeChecker::check_inline_string_forwards(ir::Type_function_decl& fd) {
     } else if (const auto* f = as<ir::ForStmt>(s)) {
       stmt(*f->body, false);
     } else if (const auto* sw = as<ir::SwitchStmt>(s)) {
-      stmt(*sw->body, false);
+      // The statement that ends the body of a `switch` in tail position
+      // is in tail position too, since leaving the `switch` ends the
+      // function. The ones before it fall through into the next case.
+      stmt(*sw->body, tail);
     } else if (const auto* cs = as<ir::CaseStmt>(s)) {
       // `case k: g(..., s, ...); return;` puts the call directly under
       // the label, and the `return;` after the label's statement.

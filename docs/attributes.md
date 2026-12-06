@@ -375,22 +375,26 @@ JSR", traces a call byte by byte.
   inline-string parameter, passed on as its last action, as `msg_at`
   passes `text`. The call has to be `return g(..., text, ...);`, a call
   statement followed by `return;` in the same block, or a call
-  statement that ends the function or a branch of an `if` or a block
-  that does. A call statement right under a `case` or `default` label,
-  or any other label, counts when `return;` follows it, as in
-  `case 1: g(text); return;`. A call that ends the last case of a
-  `switch` with no `return;` after it doesn't count, even when the
-  `switch` ends the function, because the `switch`'s break label, where
-  the dispatch goes when no case matches, comes between the call and
-  the return. A function that passes its string on can't assign to the
-  parameter, increment it, or take its address anywhere in its body,
-  since the function it passes the string to reads the bytes after the
-  original `JSR`, whatever the parameter holds. A function that only
-  reads its string may advance the parameter, as `msg_print` does.
-  With `-O`, the call becomes a `JMP`. It has to, because a `JSR` would
-  push a return address that the callee would read in place of the
-  original one. When the call can't become a `JMP`, the compile stops
-  with an error (see below). The parameter may also go to an ordinary
+  statement that ends the function, or ends a branch of an `if`, a
+  block, a labeled statement, or the body of a `switch` that does. So
+  `if (k) g(text);` and `if (k) g(text); else h(text);` at the end of a
+  function count, and so do `case 1: g(text); return;` and a call that
+  ends the last case of a `switch` that ends the function. A call in a
+  case that falls through into the next case, or in a loop with no
+  `return;` after it, doesn't count. A function that passes its string
+  on can't assign to the parameter, increment it, or take its address
+  anywhere in its body, since the function it passes the string to
+  reads the bytes after the original `JSR`, whatever the parameter
+  holds. A function that only reads its string may advance the
+  parameter, as `msg_print` does. With `-O`, the call becomes a `JMP`.
+  It has to, because a `JSR` would push a return address that the
+  callee would read in place of the original one. The call never
+  returns to the function, so the compiler puts the function's exit
+  right after it, whatever other paths reach the return. The one case
+  where the call can't become a `JMP` is a call whose result the
+  function converts or uses before returning it, as in
+  `return (int)g(text);` for a `g` that returns a byte, and that is an
+  error (see below). The parameter may also go to an ordinary
   pointer parameter of any function, at any point, like any pointer.
 - **The function** isn't `main`, which the startup code calls with no
   string after the `JSR`. Its address can't be taken, so it can't be

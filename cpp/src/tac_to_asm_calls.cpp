@@ -324,10 +324,35 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
   } else {
     append(emitted, softstack_arg_writes(*this, call.args));
   }
+  const bool passes_on = takes_string && !inline_bytes;
   emitted.push_back(ir::Call{.name = name,
                              .reg_args = reg_args,
                              .preserves = preserved_registers(*this, name),
                              .inline_string = std::move(inline_bytes)});
+  // A call that passes the inline string on never returns here: the
+  // callee returns past the string to this function's caller. So the
+  // function's exit follows the call directly, and `tail_call` makes the
+  // pair a `JMP` whatever the TAC has after the call, such as the label
+  // of a return that other paths share. A result the call returns as
+  // this function's own, unconverted, is already where the exit leaves
+  // it. Any other use of the result stays, and leaves the call a `JSR`,
+  // which `check_inline_string_jumps` rejects.
+  if (passes_on) {
+    const tac::Ret* next = nullptr;
+    if (tac_list != nullptr && static_cast<std::size_t>(tac_index) + 1 < tac_list->size()) {
+      next = as<tac::Ret>((*tac_list)[static_cast<std::size_t>(tac_index) + 1]);
+    }
+    if (!call.dst) {
+      emitted.push_back(exit(false, false));
+      ret_lowered = next != nullptr;
+      return emitted;
+    }
+    if (next != nullptr && next->val && *next->val == *call.dst && same_return(name)) {
+      emitted.push_back(result_exit(size_of(*call.dst)));
+      ret_lowered = true;
+      return emitted;
+    }
+  }
   // A call with no destination is a call of a void callee, and nothing
   // is captured.
   if (!call.dst) {

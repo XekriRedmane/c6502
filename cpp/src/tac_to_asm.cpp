@@ -872,6 +872,29 @@ std::optional<std::string> Translator::literal_bytes(const std::string& name) co
   return std::nullopt;
 }
 
+bool Translator::same_return(const std::string& name) const {
+  const c99::Type_data_type* mine = fn_return_type(current_fn_name);
+  const c99::Type_data_type* theirs = fn_return_type(name);
+  return mine != nullptr && theirs != nullptr &&
+         passes::type_checking::strip_quals(*mine) == passes::type_checking::strip_quals(*theirs) &&
+         returns_carry(current_fn_name) == returns_carry(name) &&
+         returns_carry_struct(current_fn_name) == returns_carry_struct(name);
+}
+
+ir::Type_instruction Translator::result_exit(int size) const {
+  if (returns_carry_struct(current_fn_name)) {
+    return exit(true, size - 1 == 2, true);
+  }
+  if (returns_carry(current_fn_name)) {
+    return exit(false, false, true);
+  }
+  const int reg_bytes = reg_return_bytes(fn_return_type(current_fn_name), size);
+  if (reg_bytes != 0) {
+    return exit(true, reg_bytes >= 2);
+  }
+  return exit(false, false);
+}
+
 bool Translator::takes_inline_string(const std::string& name) const {
   const passes::ParamLayout* layout = abi.find(name);
   const auto* zp = layout != nullptr ? std::get_if<passes::ZpLayout>(layout) : nullptr;
@@ -1220,6 +1243,7 @@ ir::Function Translator::translate_function(const tac::Function& fn) {
   const bool prior_fixes = fixes_return;
   fixes_return = takes_inline_string(name);
   return_fixed = false;
+  ret_lowered = false;
   current_bindings = bindings.find(name);
   if (current_bindings == nullptr) {
     current_bindings = &kNoFunctionBindings;
@@ -1273,6 +1297,7 @@ ir::Function Translator::translate_function(const tac::Function& fn) {
   current_fn_name = prior_fn;
   fixes_return = prior_fixes;
   return_fixed = false;
+  ret_lowered = false;
   prev_tac = nullptr;
   if (!renames.empty()) {
     out = rename_pseudos(std::move(out), renames);
@@ -1299,6 +1324,11 @@ Instrs Translator::translate_instruction(const tac::Type_instruction& instr) {
       // past the string before it stages its value, unless the call just
       // before did (`translate_function_call`).
       Instrs out;
+      if (ret_lowered) {
+        ret_lowered = false;
+        return_fixed = false;
+        return out;
+      }
       if (fixes_return && !return_fixed) {
         out.push_back(ir::Call{.name = rtlib::kInlineStrRet});
       }

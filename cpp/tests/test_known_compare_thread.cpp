@@ -37,6 +37,29 @@ TEST_CASE("tac_thread_known_compares: test_known_compare_thread.TestThreading.te
       "");
 }
 
+TEST_CASE("tac_thread_known_compares: a loop that only its own back edge reaches goes") {
+  // The `if` around the loop was decided false, so nothing reaches
+  // `.loop` but the loop's own jump. Left in, its read of `t` has no
+  // definition (YARPGen seed 91170 under C6502_CHECK_IR=1).
+  c6502::testing::check_stage_case(
+      "tac_thread_known_compares",
+      "{\"args\": [], \"kwargs\": {\"symbols\": {\"object\": \"passes.type_checking.SymbolTable\", \"fields\": {\"_table\": {\"dict\": [[\"x\", {\"object\": \"passes.type_checking.Symbol\", \"fields\": {\"type\": {\"asdl\": \"c99_ast\", \"dump\": \"UChar\\n\"}, \"attrs\": {\"object\": \"passes.type_checking.LocalAttr\", \"fields\": {\"register\": false, \"was_bool\": false}}}}]]}}}, \"ssa_dsts\": null}}",
+      "Function(\"f\" true [] [\n"
+      "  Jump(\".end\")\n"
+      "  Label(\".loop\")\n"
+      "  Copy(Var(\"t\") Var(\"x\"))\n"
+      "  JumpIfTrue(Var(\"x\") \".loop\")\n"
+      "  Label(\".end\")\n"
+      "  Ret(None)\n"
+      "])\n",
+      "Function(\"f\" true [] [\n"
+      "  Jump(\".end\")\n"
+      "  Label(\".end\")\n"
+      "  Ret(None)\n"
+      "])\n",
+      "");
+}
+
 TEST_CASE("tac_thread_known_compares: test_known_compare_thread.TestThreading.test_volatile_left_alone (standalone) (call 1)") {
   c6502::testing::check_stage_case(
       "tac_thread_known_compares",

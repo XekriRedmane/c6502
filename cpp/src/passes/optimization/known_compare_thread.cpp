@@ -511,37 +511,54 @@ ir::Function thread(ir::Function fn, const SymbolTable& symbols) {
 
 bool is_terminator(IK k) { return k == IK::Jump || k == IK::Ret; }
 
-std::optional<Instrs> drop_unreached(const Instrs& start) {
-  std::optional<Instrs> result;
-  const Instrs* instrs = &start;
-  while (true) {
-    std::set<std::string, std::less<>> named;
-    for (const auto& ins : *instrs) {
-      if (is_jump(ir::kind(ins))) {
-        named.insert(target_of(ins));
-      }
+// Returns `instrs` without the instructions that no path from the
+// function's entry reaches, or none when every one is reached. A block
+// that only unreached jumps name goes too, such as the loop inside an
+// `if` whose test this pass decided is false, whose own back edge names
+// its label. The loop's uses of values defined before it would
+// otherwise be left with no definition.
+std::optional<Instrs> drop_unreached(const Instrs& instrs) {
+  std::map<std::string, std::size_t, std::less<>> label_at;
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    if (const auto* l = std::get_if<ir::Label>(&instrs[k])) {
+      label_at.emplace(l->name, k);
     }
-    Instrs out;
-    bool dropping = false;
-    for (const auto& ins : *instrs) {
-      if (const auto* l = std::get_if<ir::Label>(&ins)) {
-        const bool unreached = dropping || (!out.empty() && is_terminator(ir::kind(out.back())));
-        if (unreached && !named.contains(l->name)) {
-          dropping = true;
-          continue;
-        }
-        dropping = false;
-      } else if (dropping) {
-        continue;
-      }
-      out.push_back(ins);
-    }
-    if (out.size() == instrs->size()) {
-      return result;
-    }
-    result = std::move(out);
-    instrs = &*result;
   }
+  std::vector<bool> reached(instrs.size(), false);
+  std::vector<std::size_t> work{0};
+  while (!work.empty()) {
+    std::size_t k = work.back();
+    work.pop_back();
+    while (k < instrs.size() && !reached[k]) {
+      reached[k] = true;
+      const IK kind = ir::kind(instrs[k]);
+      if (is_jump(kind)) {
+        if (const auto it = label_at.find(target_of(instrs[k])); it != label_at.end()) {
+          work.push_back(it->second);
+        }
+      }
+      if (is_terminator(kind)) {
+        break;
+      }
+      ++k;
+    }
+  }
+  // Only the blocks that start with a label go. The instructions after
+  // a `Jump` or `Ret` before the next label are left to later passes.
+  Instrs out;
+  bool dropping = false;
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    if (std::holds_alternative<ir::Label>(instrs[k])) {
+      dropping = !reached[k];
+    }
+    if (!dropping) {
+      out.push_back(instrs[k]);
+    }
+  }
+  if (out.size() == instrs.size()) {
+    return std::nullopt;
+  }
+  return out;
 }
 
 std::pair<std::size_t, std::vector<std::string>> label_run(const Instrs& instrs, std::size_t i) {

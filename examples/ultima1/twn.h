@@ -145,14 +145,10 @@ void map_draw(void);
 /* Draws glyph glyph at column col and row row of the map, and leaves
  * the message window selected. */
 void plot_glyph(uint8_t col, uint8_t row, uint8_t glyph);
-/* Writes what's at column col and row row of the map to *c (see struct
- * cell). cell_probe() also finds the player in the way.
- * TODO: compiler bug. Each should return the struct. A function that
- * returns a struct, and every function that calls it, gets the
- * soft-stack calling convention, whose stack pointer no overlay's
- * startup sets (C:/w/twn/struct_ret.c). */
-void npc_at(uint8_t col, uint8_t row, struct cell *c);
-void cell_probe(uint8_t col, uint8_t row, struct cell *c);
+/* Each returns what's at column col and row row of the map (see struct
+ * cell). cell_probe() also finds the player in the way. */
+struct cell npc_at(uint8_t col, uint8_t row);
+struct cell cell_probe(uint8_t col, uint8_t row);
 
 /* ---- twn_combat.c ------------------------------------------------------- */
 

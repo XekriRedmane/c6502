@@ -31,7 +31,7 @@
       rows, so the two tables have no counterpart.
     - NPC_AT returns the slot of the person it found in HIT_SLOT, and
       the code and whether the cell is open in A and the carry. Here
-      npc_at() writes all three to a struct cell.
+      npc_at() returns all three in a struct cell.
     - MAP_PROMPT and TWN_LOOP are two entries of the subroutine that
       reads a command, and it branches back to each of them to loop.
       Here read_command() holds the two loops, one inside the other.
@@ -124,34 +124,27 @@ void plot_glyph(uint8_t col, uint8_t row, uint8_t glyph)
     win_text();
 }
 
-void npc_at(uint8_t col, uint8_t row, struct cell *c)
+struct cell npc_at(uint8_t col, uint8_t row)
 {
-    c->open = false;
-    if (col >= TOWN_W || row >= TOWN_H) {
-        c->code = OFF_MAP_CODE;
-        return;
-    }
-    c->code = TOWN_MAP.cells[row][col];
-    if (c->code < OPEN_CODE)
-        return;
+    if (col >= TOWN_W || row >= TOWN_H)
+        return (struct cell){.code = OFF_MAP_CODE};
+    uint8_t code = TOWN_MAP.cells[row][col];
+    if (code < OPEN_CODE)
+        return (struct cell){.code = code};
     /* An empty slot's column is $FF, so no empty slot matches. */
     for (int8_t slot = NPC_SLOTS - 1; slot >= 0; slot--) {
-        if (TOWN_MAP.npc_x[slot] == col && TOWN_MAP.npc_y[slot] == row) {
-            c->code = TOWN_MAP.npc_type[slot] + NPC_CODE;
-            c->slot = (uint8_t)slot;
-            return;
-        }
+        if (TOWN_MAP.npc_x[slot] == col && TOWN_MAP.npc_y[slot] == row)
+            return (struct cell){TOWN_MAP.npc_type[slot] + NPC_CODE, (uint8_t)slot, false};
     }
-    c->open = true;
+    return (struct cell){.code = code, .open = true};
 }
 
-void cell_probe(uint8_t col, uint8_t row, struct cell *c)
+struct cell cell_probe(uint8_t col, uint8_t row)
 {
-    npc_at(col, row, c);
-    if (c->open && col == ZP_PLR_X && row == ZP_PLR_Y) {
-        c->code = PLAYER_CODE;
-        c->open = false;
-    }
+    struct cell c = npc_at(col, row);
+    if (c.open && col == ZP_PLR_X && row == ZP_PLR_Y)
+        return (struct cell){.code = PLAYER_CODE};
+    return c;
 }
 
 /* ---- The commands -------------------------------------------------------- */
@@ -170,9 +163,7 @@ static void cmd_move(uint8_t dx, uint8_t dy)
 {
     uint8_t col = ZP_PLR_X + dx;
     uint8_t row = ZP_PLR_Y + dy;
-    struct cell c;
-    cell_probe(col, row, &c);
-    if (c.open) {
+    if (cell_probe(col, row).open) {
         plot_glyph(ZP_PLR_X, ZP_PLR_Y, GLYPH_BLANK);
         ZP_PLR_X = col;
         ZP_PLR_Y = row;

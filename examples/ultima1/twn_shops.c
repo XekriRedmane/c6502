@@ -158,9 +158,7 @@ void cmd_transact(void)
         msg_print("~None will talk to thee!");
         return;
     }
-    struct cell here;
-    npc_at(ZP_PLR_X, ZP_PLR_Y, &here);
-    uint8_t counter = here.code;
+    uint8_t counter = npc_at(ZP_PLR_X, ZP_PLR_Y).code;
     if (counter < 0x64 || counter >= 0x6D) {
         msg_print("~Thou art not by a counter!");
         return;

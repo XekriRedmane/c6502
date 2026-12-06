@@ -309,16 +309,6 @@ WAIT	EQU	$FCA8
 ; ext handle_encounter params=__zpabi_handle_encounter__ev_0,__zpabi_handle_encounter__ev_1 param_regs=A,X
 ; ext handle_event_slot params=__zpabi_handle_event_slot__ev_0,__zpabi_handle_event_slot__ev_1 param_regs=A,X
 ; ext handle_mob_encounter params=
-; ext hrcg_advance_cursor params=
-; ext hrcg_control params=__zpabi_hrcg_control__code param_regs=A
-; ext hrcg_draw_char params=__zpabi_hrcg_draw_char__c,__zpabi_hrcg_draw_char__raw param_regs=A,X
-; ext hrcg_restore params=
-; ext hrcg_restore_column params=
-; ext hrcg_save params=
-; ext hrcg_scroll_up params=
-; ext hrcg_select_font params=__zpabi_hrcg_select_font__c param_regs=A
-; ext hrcg_set_top_left params=
-; ext hrcg_shifted_control params=__zpabi_hrcg_shifted_control__code param_regs=A
 ; ext idle_anim_handler params=
 ; ext inc_threshold_wrap params=
 ; ext init_attack_display params=

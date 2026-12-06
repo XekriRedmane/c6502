@@ -175,7 +175,6 @@ DPTR	EQU	$24
 
 ; @zp-link-meta-begin
 ; def main params= locals= indirect=false in_cycle=false
-; ext add1 params=__zpabi_add1__x param_regs=A
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end

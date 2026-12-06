@@ -69,6 +69,7 @@ C source
   → c99_to_tac                          → tac_ast
   → (-O: inline_functions — calls of small static functions
      replaced by copies of their bodies)
+  → (-O: drop_dead_functions — static functions that nothing calls)
   → (-O: return_pointers_in_zero_page — a static's pointer result in F@ret)
   → (-O: apply_row_address_tables — 2-D rows from a table of row addresses)
   → (-O: TAC fixed-point opts)
@@ -398,6 +399,10 @@ Modifier flag (orthogonal to the stage flags; applies to `--tac`,
      calls and the function (`Inliner::pays`, with constants fitted
      to the examples), and a function with no call left is dropped.
      See [docs/optimizations/inline_functions.md](../../docs/optimizations/inline_functions.md).
+     Then `drop_dead_functions`
+     (cpp/src/passes/optimization/dead_functions.h) drops each
+     `static` function that no call chain from a kept function
+     reaches. See [docs/optimizations/dead_functions.md](../../docs/optimizations/dead_functions.md).
   0b. Row-address tables (cpp/src/passes/optimization/row_address_tables.h) —
      `A[i]` on a static 2-D array whose rows aren't a power of two
      bytes long reads the row's address from a table of row addresses

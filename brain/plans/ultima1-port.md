@@ -67,6 +67,12 @@ the twelve programs (orig_sizes.awk on the dasm listings).
 
 ### Pacing
 
+The limit stopped every agent again at 6 Dec 2026, 02:00 or so, with
+four agents and a few comment reviews running. Three agents at a time
+leaves less work lost at a stop. After that stop: LICM, unused static
+functions, and the round-2 narrowing were resumed; the three suspected
+bugs (worktree t3/fix-zp-alias-and-fuzz-reduce) waits.
+
 On 5 Dec 2026 about fifteen agents ran at once (seven overlay
 translators, six compiler agents, comment reviews) and every one
 stopped at the account's five-hour limit. Run at most four agents at a
@@ -102,6 +108,39 @@ makeindata +2.3, stuph +12.1, miu1 +12.1, out +40.3, twn +11.7, cas
 returns, the YARPGen miscompiles (seeds 70038 and 5193), LICM, and
 the C-side fixes (struct assignment for map copies, workaround
 removal, BCD builtins in engine_text.c).
+
+### Struct returns merged (6 Dec 2026)
+
+zp_abi struct and union returns merged (−4,471 bytes of Ultima I code
+against the pre-round-1 main; no unit uses the soft stack). Open
+follow-ups: TWN's npc_at, cell_probe, and rand_adj go back to
+returning structs (a scratch copy came out 56 bytes larger in
+twn_main.c, cause unknown, a loop item); two code questions from the
+review to check with tests: asm_aliasing.cpp's param_slot_owner takes
+the text up to the last `__`, wrong for a parameter whose name holds
+`__`; zp_slot_allocation keeps make_layout's addrs for a function
+missing from the topological order, swapping an sret pointer's and the
+parameters' addresses.
+
+From TWN's struct returns (C:/w/u1loop/twn_struct_gap.md): (a) a
+returned struct is copied through a temporary; pass the address of a
+local whose address isn't taken as the hidden sret pointer, and keep a
+local that's returned unchanged in the function's own return slot
+(forward the incoming hidden pointer); (b) identical return tails
+longer than four instructions aren't shared (tail_merge's kMaxTail is
+4, and cross_jump ignores tails ending in RTS). From the dead-functions
+work: the inliner's cost estimate counts widenings that compile to
+nothing (docs/optimizations/inline_functions.md); a per-instruction
+byte estimate would inline TM's hgr1_row without inlining Zork's
+get_dictionary_addr.
+
+Refactor to do: the rule "an ordering is unsigned when either operand
+is unsigned" is copied three times (cmp_zero_jump_fold.cpp's
+is_unsigned_operand, tac_to_asm.cpp's Translator::is_unsigned_val,
+c99_to_tac.cpp's is_unsigned_integer); it should be one shared
+function. The copies already differ: is_unsigned_integer counts Bool as
+unsigned and the other two don't (harmless if bool is erased before
+the TAC passes, which CLAUDE.md says it is).
 
 ### Round 2 analysis (5 Dec 2026, night)
 

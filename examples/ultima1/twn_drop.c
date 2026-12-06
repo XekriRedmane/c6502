@@ -114,9 +114,7 @@ static void drop_pence(void)
         return;
     }
     player.coin -= amount;
-    struct cell here;
-    npc_at(ZP_PLR_X, ZP_PLR_Y, &here);
-    if (here.code != 0x61) {
+    if (npc_at(ZP_PLR_X, ZP_PLR_Y).code != 0x61) {
         msg_print("~Ok!");
         return;
     }
@@ -260,9 +258,7 @@ static uint8_t rnd_bits2(void)
  * Being caught sets aggro. */
 void cmd_steal(void)
 {
-    struct cell here;
-    npc_at(ZP_PLR_X, ZP_PLR_Y, &here);
-    uint8_t counter = here.code;
+    uint8_t counter = npc_at(ZP_PLR_X, ZP_PLR_Y).code;
     if (counter != 0x65 && counter != 0x67 && counter != 0x69) {
         msg_print("~Nothing here");
         query_mark();

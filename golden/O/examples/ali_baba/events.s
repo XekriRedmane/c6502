@@ -299,10 +299,8 @@ WAIT	EQU	$FCA8
 ; ext check_threats_here params=
 ; ext clamp_char_field params=
 ; ext classify_entity_type params=__zpabi_classify_entity_type__e_0,__zpabi_classify_entity_type__e_1 param_regs=A,X
-; ext clear_and_display params=__zpabi_clear_and_display__strings_0,__zpabi_clear_and_display__strings_1 param_regs=A,X
 ; ext clear_map params=
 ; ext clear_restricted params=
-; ext clear_treasure_digits params=
 ; ext cold_restart params=
 ; ext colrow_to_pos params=__zpabi_colrow_to_pos__col,__zpabi_colrow_to_pos__row param_regs=A,X
 ; ext commit_move params=
@@ -330,7 +328,6 @@ WAIT	EQU	$FCA8
 ; ext find_attack_target params=
 ; ext find_entity_at_pos params=__zpabi_find_entity_at_pos__pos param_regs=A
 ; ext find_first_pc params= carry=true
-; ext find_msb params=__zpabi_find_msb__v_0,__zpabi_find_msb__v_1 param_regs=A,X
 ; ext find_nearest_event params=
 ; ext find_next_pc_wrap params=
 ; ext find_prev_pc params=
@@ -382,7 +379,6 @@ WAIT	EQU	$FCA8
 ; ext print_member_name params=
 ; ext print_mob_name params=
 ; ext print_string params=__zpabi_print_string__s_0,__zpabi_print_string__s_1 param_regs=A,X
-; ext process_scene_groups params=
 ; ext random_in_range params=__zpabi_random_in_range__limit param_regs=A
 ; ext read_keyboard params=
 ; ext render_font_char params=

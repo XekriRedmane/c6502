@@ -19,6 +19,7 @@
 #include "passes/optimization/divmod_hoist.h"
 #include "passes/optimization/fold_producer_jumps.h"
 #include "passes/optimization/framework.h"
+#include "passes/optimization/induction.h"
 #include "passes/optimization/inline_functions.h"
 #include "passes/optimization/jump_thread.h"
 #include "passes/optimization/known_compare_thread.h"
@@ -264,6 +265,7 @@ std::vector<StageSignature> signatures() {
       tac_pass("tac_eliminate_common_subexpressions",
                &run_tac_pass<&eliminate_common_subexpressions>),
       tac_pass("tac_hoist_loop_invariants", &run_tac_pass<&hoist_loop_invariants>),
+      tac_pass("tac_reduce_induction_strength", &run_tac_pass<&reduce_induction_strength>),
       tac_pass("tac_copy_propagate", &run_tac_pass<&copy_propagate>),
       tac_pass("tac_eliminate_dead_stores", &run_tac_pass<&eliminate_dead_stores>),
       tac_pass("tac_read_stored_globals", &run_tac_pass<&read_stored_globals>),

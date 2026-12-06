@@ -9,7 +9,8 @@ namespace c6502::passes {
 // Translates the type-checked `prog` to TAC for code generation
 // (`c99_to_tac`, which changes `prog`, `symbols`, and `types` in place).
 // Under `-O` (`optimize`) it then inlines the calls of small `static`
-// functions, unless `inline_calls` is false, and returns each remaining
+// functions, unless `inline_calls` is false, drops the `static`
+// functions that nothing calls, and returns each remaining
 // `static` function's pointer result in a zero-page object of its own,
 // which adds the objects to `symbols` before `plan_zero_page` places
 // them.

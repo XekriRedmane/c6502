@@ -124,6 +124,7 @@ const std::map<std::string, std::vector<std::string>> kModules = {
     {"eliminate_unreachable_code", {"passes.optimization.unreachable_code_elimination"}},
     {"eliminate_common_subexpressions", {"passes.optimization.cse"}},
     {"hoist_loop_invariants", {"passes.optimization.licm"}},
+    {"reduce_induction_strength", {"passes.optimization.induction"}},
     {"copy_propagate", {}},
     {"eliminate_dead_stores", {"passes.optimization.dead_store_elimination"}},
     {"read_stored_globals", {"passes.optimization.read_stored_global"}},

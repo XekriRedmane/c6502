@@ -17,7 +17,7 @@ extern const uint8_t perspective_xoff_byte[]; /* byte-domain perspective X offse
 extern const uint8_t rescue_bobble[];          /* 7 signed step-Y deltas (bit 7 = sign) */
 
 [[c6502::zp_abi]]
-static void spawn_pos_dir(uint8_t slot)
+void spawn_pos_dir(uint8_t slot)
 {
     entity_active[slot]    = 0x01;
     rescue_dir[slot]       = 0x01;

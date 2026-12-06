@@ -14,6 +14,7 @@
 #include "passes/optimization/distribute_constant.h"
 #include "passes/optimization/divmod_hoist.h"
 #include "passes/optimization/fold_producer_jumps.h"
+#include "passes/optimization/induction.h"
 #include "passes/optimization/jump_thread.h"
 #include "passes/optimization/known_compare_thread.h"
 #include "passes/optimization/licm.h"
@@ -71,6 +72,7 @@ PhaseDriver make_driver() {
       {"eliminate_common_subexpressions", &eliminate_common_subexpressions,
        "EliminateCommonSubexpressions"},
       {"hoist_loop_invariants", &hoist_loop_invariants, "HoistLoopInvariants"},
+      {"reduce_induction_strength", &reduce_induction_strength, "ReduceInductionStrength"},
       {"copy_propagate", &copy_propagate, "CopyPropagate"},
       {"eliminate_dead_stores", &eliminate_dead_stores, "EliminateDeadStores"},
       {"read_stored_globals", &read_stored_globals, "ReadStoredGlobals"},

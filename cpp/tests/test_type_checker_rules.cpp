@@ -138,3 +138,24 @@ TEST_CASE("type checker: a subscript takes the pointer on either side") {
         "TypeCheckError: subscript needs a pointer/array operand and an integer operand; got "
         "Int() and Int()");
 }
+
+// `sizeof(char[70000])` gave 70000 truncated to 16 bits, and `char
+// a[70000];` compiled. An array type is at most SIZE_MAX bytes wherever
+// it's written.
+TEST_CASE("type checker: an array type larger than SIZE_MAX is rejected") {
+  const std::string too_big =
+      " bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's "
+      "address space holds";
+  CHECK(error_of("char a[65535];") == "no error");
+  CHECK(error_of("int f(void) { return sizeof(char[65535]); }") == "no error");
+  CHECK(error_of("char a[65536];") ==
+        "TypeCheckError: file-scope object 'a': the array type is 65536" + too_big);
+  CHECK(error_of("int f(void) { return sizeof(int[40000]); }") ==
+        "TypeCheckError: sizeof type: the array type is 80000" + too_big);
+  CHECK(error_of("int f(void) { return sizeof(char[300][300]); }") ==
+        "TypeCheckError: sizeof type: the array type is 90000" + too_big);
+  CHECK(error_of("struct s { char b[300]; }; struct s t[256];") ==
+        "TypeCheckError: file-scope object 't': the array type is 76800" + too_big);
+  CHECK(error_of("void f(void) { char *p = (char (*)[70000])0; }") ==
+        "TypeCheckError: cast target: the array type is 70000" + too_big);
+}

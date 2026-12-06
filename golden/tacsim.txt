@@ -1887,9 +1887,7 @@ found null
 end
 job tests/chapter_15/valid/initialization/static_nested.c
 tacsim ["tests/chapter_15/valid/initialization/static_nested.c"]
-result {"value": 5}
-optimized {"value": 5}
-found null
+front {"type": "TypeCheckError", "message": "file-scope object 'long_arr': the array type is 240000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds"}
 end
 job tests/chapter_15/valid/initialization/trailing_comma_initializer.c
 tacsim ["tests/chapter_15/valid/initialization/trailing_comma_initializer.c"]
@@ -2722,14 +2720,11 @@ found null
 end
 job tests/chapter_17/valid/libraries/sizeof_extern.c
 tacsim ["tests/chapter_17/valid/libraries/sizeof_extern.c"]
-result {"error": {"type": "TacSimError", "message": "unknown function: 'main'"}}
-found null
+front {"type": "TypeCheckError", "message": "file-scope object 'large_array': the array type is 16000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds"}
 end
 job tests/chapter_17/valid/libraries/sizeof_extern_client.c
 tacsim ["tests/chapter_17/valid/libraries/sizeof_extern_client.c"]
-result {"value": 0}
-optimized {"value": 0}
-found null
+front {"type": "TypeCheckError", "message": "file-scope object 'large_array': the array type is 16000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds"}
 end
 job tests/chapter_17/valid/libraries/test_for_memory_leaks.c
 tacsim ["tests/chapter_17/valid/libraries/test_for_memory_leaks.c"]

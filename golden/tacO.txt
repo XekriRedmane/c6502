@@ -1872,8 +1872,8 @@ file out.txt sha256 27dfb9f9ec48ac08e0dbd66d914a6e61fdef3c6c77ef5119afc160885cb0
 end
 job tests/chapter_15/valid/initialization/static_nested.c
 run ["c6502", "tests/chapter_15/valid/initialization/static_nested.c", "--tac", "-O", "-o", "out.txt"]
-status 0
-file out.txt sha256 67b5cb3118e51956115e32c9ce2a4781154166705d284e355e00645ae59fe400 27303
+status 1
+stderr "tests/chapter_15/valid/initialization/static_nested.c: error: file-scope object 'long_arr': the array type is 240000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 end
 job tests/chapter_15/valid/initialization/trailing_comma_initializer.c
 run ["c6502", "tests/chapter_15/valid/initialization/trailing_comma_initializer.c", "--tac", "-O", "-o", "out.txt"]
@@ -2752,13 +2752,13 @@ file out.txt sha256 997f6b21ff1968cfdaaca7f3de0d3bd81d00b6e4117d5f51745438b913c5
 end
 job tests/chapter_17/valid/libraries/sizeof_extern.c
 run ["c6502", "tests/chapter_17/valid/libraries/sizeof_extern.c", "--tac", "-O", "-o", "out.txt"]
-status 0
-file out.txt sha256 adbdb19a904ff4d2d0b00076be61ea05eaf2f610b112de10282efe2e1463efa1 209
+status 1
+stderr "tests/chapter_17/valid/libraries/sizeof_extern.c: error: file-scope object 'large_array': the array type is 16000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 end
 job tests/chapter_17/valid/libraries/sizeof_extern_client.c
 run ["c6502", "tests/chapter_17/valid/libraries/sizeof_extern_client.c", "--tac", "-O", "-o", "out.txt"]
-status 0
-file out.txt sha256 2a1f426e4549a0a4ad3c6e6803ccc8ec073d9ebcabcb7ced2285aed482ec6299 266
+status 1
+stderr "tests/chapter_17/valid/libraries/sizeof_extern_client.c: error: file-scope object 'large_array': the array type is 16000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 end
 job tests/chapter_17/valid/libraries/test_for_memory_leaks.c
 run ["c6502", "tests/chapter_17/valid/libraries/test_for_memory_leaks.c", "--tac", "-O", "-o", "out.txt"]

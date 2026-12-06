@@ -1872,8 +1872,8 @@ file out.txt sha256 c8261c8fcea945b2638d693954bdca1fcba5ba679aa34e31ba9a962a4307
 end
 job tests/chapter_15/valid/initialization/static_nested.c
 run ["c6502", "tests/chapter_15/valid/initialization/static_nested.c", "--tac", "-o", "out.txt"]
-status 0
-file out.txt sha256 7f714cfa1e7c549201ea0e2c383539e58ff153fd42d68b89ba41585a214f9a19 40066
+status 1
+stderr "tests/chapter_15/valid/initialization/static_nested.c: error: file-scope object 'long_arr': the array type is 240000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 end
 job tests/chapter_15/valid/initialization/trailing_comma_initializer.c
 run ["c6502", "tests/chapter_15/valid/initialization/trailing_comma_initializer.c", "--tac", "-o", "out.txt"]
@@ -2752,13 +2752,13 @@ file out.txt sha256 8c950be60cff04f76e16a0b1e008b318d4cfa779a7048e62dd8b711ee22c
 end
 job tests/chapter_17/valid/libraries/sizeof_extern.c
 run ["c6502", "tests/chapter_17/valid/libraries/sizeof_extern.c", "--tac", "-o", "out.txt"]
-status 0
-file out.txt sha256 adbdb19a904ff4d2d0b00076be61ea05eaf2f610b112de10282efe2e1463efa1 209
+status 1
+stderr "tests/chapter_17/valid/libraries/sizeof_extern.c: error: file-scope object 'large_array': the array type is 16000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 end
 job tests/chapter_17/valid/libraries/sizeof_extern_client.c
 run ["c6502", "tests/chapter_17/valid/libraries/sizeof_extern_client.c", "--tac", "-o", "out.txt"]
-status 0
-file out.txt sha256 c86cd08e01fe5e02f9da58205200b85f177d3711b301cc631718c94fa2024411 687
+status 1
+stderr "tests/chapter_17/valid/libraries/sizeof_extern_client.c: error: file-scope object 'large_array': the array type is 16000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 end
 job tests/chapter_17/valid/libraries/test_for_memory_leaks.c
 run ["c6502", "tests/chapter_17/valid/libraries/test_for_memory_leaks.c", "--tac", "-o", "out.txt"]

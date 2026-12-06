@@ -3680,16 +3680,16 @@ file unit.o sha256 f57a6a97007f8ab16614505326708d22bfc56556cf1eccfc3c98582284c25
 end
 job tests/chapter_15/valid/initialization/static_nested.c
 run ["c6502", "tests/chapter_15/valid/initialization/static_nested.c", "-c", "-O", "-o", "unit.o"]
-status 0
+status 1
+stderr "tests/chapter_15/valid/initialization/static_nested.c: error: file-scope object 'long_arr': the array type is 240000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: section .bss runs at $0E21 with 480000 bytes, outside the 6502's address space ($0000-$FFFF)\n"
+stderr "unit.o: error: No such file or directory\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .bss runs past the end of region ram by 449728 bytes\n"
+stderr "unit.o: error: No such file or directory\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e20daf89e83e8c2effb2257c0aed855e6c3609c9f3955ee9372ab68aa8b97f62 33276
 end
 job tests/chapter_15/valid/initialization/trailing_comma_initializer.c
 run ["c6502", "tests/chapter_15/valid/initialization/trailing_comma_initializer.c", "-c", "-O", "-o", "unit.o"]
@@ -5152,29 +5152,29 @@ file unit.o sha256 06fd4b87fa5b85a32016936eda98c5ef176d4937cf2504e40df73da421e10
 end
 job tests/chapter_17/valid/libraries/sizeof_extern.c
 run ["c6502", "tests/chapter_17/valid/libraries/sizeof_extern.c", "-c", "-O", "-o", "unit.o"]
-status 0
+status 1
+stderr "tests/chapter_17/valid/libraries/sizeof_extern.c: error: file-scope object 'large_array': the array type is 16000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: section .bss runs at $0800 with 16000000 bytes, outside the 6502's address space ($0000-$FFFF)\n"
+stderr "unit.o: error: No such file or directory\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .bss runs past the end of region ram by 15969280 bytes\n"
+stderr "unit.o: error: No such file or directory\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 98963a8df9ee76a825669f7537d51a60a777d7afba505955f6b2086fc54416a3 816
 end
 job tests/chapter_17/valid/libraries/sizeof_extern_client.c
 run ["c6502", "tests/chapter_17/valid/libraries/sizeof_extern_client.c", "-c", "-O", "-o", "unit.o"]
-status 0
+status 1
+stderr "tests/chapter_17/valid/libraries/sizeof_extern_client.c: error: file-scope object 'large_array': the array type is 16000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 0
+status 1
+stderr "unit.o: error: No such file or directory\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 0
-file prog sha256 45d1dd03da7f751661f0ba33c9ac669f243a85ed27307905c072c13d11595293 1372
-file prog_t sha256 7fa62c7a55c8d4edd2463523b531d3a61b89540e459ae79650dd6feee4f1f3e4 3148
+status 1
+stderr "unit.o: error: No such file or directory\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b87043affb6d23317d65dc40458d166c9df1a601e80cfd66a8e0f013abe4453a 940
 end
 job tests/chapter_17/valid/libraries/test_for_memory_leaks.c
 run ["c6502", "tests/chapter_17/valid/libraries/test_for_memory_leaks.c", "-c", "-O", "-o", "unit.o"]

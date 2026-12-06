@@ -1,0 +1,30 @@
+# The size map of the Ultima I port, which
+# .claude/skills/port-size-loop/size_table.sh reads. A "program" line
+# names one of the original's programs and its load address, and each
+# line after it gives a C unit and a range of the program's labels, in
+# the listing's order, that the unit translates. A unit of "-" marks
+# labels the port leaves out, with the reason in a comment.
+
+program u1system 0x2000
+
+program u1intro 0x0800
+
+program makeindata 0x1E00
+
+program stuph 0x0800
+
+program miu1 0x7000
+
+program out 0x8956
+
+program twn 0x8956
+
+program cas 0x8956
+
+program dng 0x8956
+
+program spa 0x8956
+
+program gen 0x8956
+
+program tm 0x8956

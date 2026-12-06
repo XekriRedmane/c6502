@@ -26,6 +26,7 @@
 
 ## Plans
 - [[plans/index]]
+- [[plans/ultima1-port]]
 
 ## Principles
 - [[principles/boundary-discipline]]

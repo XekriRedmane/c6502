@@ -155,6 +155,62 @@ TEST_CASE("typed_enum: asm sim") {
   }
 }
 
+// An enumeration constant is an integer constant expression whatever
+// its enum's underlying type (C23 §6.6p8, §6.7.3.3p13), so it can be an
+// array size, a `_BitInt` width, an enumerator's value, a case label, or
+// the condition of a static assertion. An array size written as one bare
+// constant of type `unsigned char`, `long long`, or `unsigned long long`
+// was rejected with "array size must be an integer constant".
+TEST_CASE("typed_enum: constants of every underlying type are integer constant expressions") {
+  const std::string program = R"c(
+#include <stdint.h>
+
+enum e8 : uint8_t { N = 4 };
+enum es : signed char { S = 3 };
+enum ell : long long { LL = 5 };
+enum eull : unsigned long long { ULL = 6 };
+enum eb : bool { B = true };
+enum eus : unsigned short { US = 7 };
+
+uint8_t a[N];
+uint8_t b[S];
+uint8_t c[LL];
+uint8_t d[ULL];
+uint8_t e[B];
+uint8_t f[US];
+uint8_t g[4ll];
+uint8_t h[4ull];
+
+static_assert(N == 4);
+enum e2 : uint8_t { P = N + 1, Q = ULL };
+_BitInt(N + 8) wide;
+
+int pick(uint8_t v) {
+    switch (v) {
+    case N: return 1;
+    case S: return 2;
+    case LL: return 3;
+    case ULL: return 4;
+    default: return 0;
+    }
+}
+
+int main(void) {
+    if (sizeof a != 4 || sizeof b != 3 || sizeof c != 5 || sizeof d != 6) return 1;
+    if (sizeof e != 1 || sizeof f != 7 || sizeof g != 4 || sizeof h != 4) return 2;
+    if (P != 5 || Q != 6 || sizeof wide != 2) return 3;
+    if (pick(4) != 1 || pick(3) != 2 || pick(5) != 3 || pick(6) != 4) return 4;
+    return 0;
+}
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    auto result = build_sim(program, optimize).run();
+    CHECK_FALSE(result.timed_out);
+    CHECK(result.return_int_signed() == 0);
+  }
+}
+
 }  // namespace programs
 
 }  // namespace

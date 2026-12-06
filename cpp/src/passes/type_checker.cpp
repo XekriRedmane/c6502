@@ -599,6 +599,17 @@ void check_well_formed_type(const Type& type, std::string_view where, const Type
       fail(w + ": array element type cannot be a function type (C99 §6.7.5.2.1)");
     }
     check_well_formed_type(*a->element_type, where, types, true, checker);
+    // `sizeof` gives a `size_t`, whose largest value is 65535 (C23
+    // §6.5.3.4p6, §7.21), and no object larger than that fits in the
+    // 6502's address space.
+    if (types != nullptr && a->size != 0) {
+      const Int bytes = sizeof_type(*a->element_type, types) * a->size;
+      if (bytes > Int(0xFFFF)) {
+        fail(w + ": the array type is " + asdl::int_to_string(bytes) +
+             " bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most "
+             "the 6502's address space holds");
+      }
+    }
     return;
   }
   if (const auto* p = std::get_if<ir::Pointer>(&t)) {

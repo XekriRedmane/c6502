@@ -52,8 +52,8 @@ for call. Those runs use files that aren't in this repository (see
   `long double` and hexadecimal floating constants are rejected, and
   `==` on `float` or `double` compares bit patterns, so `0.0 == -0.0`
   is false.
-- Variadic functions, bit-fields, variable-length arrays, `inline`,
-  and `_Complex` are rejected. So are a few initializer forms, such
+- Variadic functions, bit-fields, variable-length arrays, and
+  `_Complex` are rejected. So are a few initializer forms, such
   as the flat list for a nested array (`int a[2][3] = {1, 2, 3, 4, 5,
   6};`) and a struct member initialized by an expression of struct
   type. Designated initializers work, but without brace elision, so

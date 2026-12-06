@@ -59,12 +59,19 @@ literals were already adapted to c6502's integer widths, so splitting
   `no_structure_parameters/scalar_member_access/nested_struct.c`,
   `no_structure_parameters/size_and_offset_calculations/member_offsets.c`
 
-## An array too large for the address space (chapter_17 `valid`, rejected)
+## An array too large for the address space (chapter_15 and chapter_17 `valid`, rejected)
 
-- `sizeof/sizeof_derived_types.c` takes `sizeof(int[4294967297L][100000000])`,
-  and the parser rejects the size with "array size must be an integer
-  constant". Why the parser gives that message for this size hasn't
-  been traced.
+The type checker rejects an array type of more than 65535 bytes, the
+largest value of c6502's 16-bit `size_t`.
+
+- chapter_15: `initialization/static_nested.c` declares `long
+  long_arr[30][50][40]`, 240000 bytes.
+- chapter_17: `libraries/sizeof_extern.c` and
+  `libraries/sizeof_extern_client.c` declare `double
+  large_array[1000][2000]`, 16000000 bytes.
+- chapter_17: `sizeof/sizeof_derived_types.c` takes
+  `sizeof(int[4294967297L][100000000])`, whose element type
+  `int[100000000]` is already 200000000 bytes.
 
 ## Valid in C23 (chapter_18 `invalid_parse`, compiled)
 

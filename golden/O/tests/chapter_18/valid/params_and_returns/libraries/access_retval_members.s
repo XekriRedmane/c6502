@@ -112,7 +112,6 @@ return_nested_struct:
    STA   FP+1
 
    LDA   @3.ret+8
-   STA   __local_return_nested_struct__1
    ORA   @3.ret+9
    BNE   .if_end@0
    LDA   #$01
@@ -131,13 +130,14 @@ return_nested_struct:
    TXA
    STA   @3.ret+9
    STA   __local_return_nested_struct__1
-   STA   DPTR+1
    LDA   @3.ret+8
    STA   __local_return_nested_struct__0
    STA   DPTR
    LDA   #$0C
    LDY   #$00
    STA   (__local_return_nested_struct__0),Y
+   LDA   @3.ret+9
+   STA   DPTR+1
    LDA   #$0D
    INY
    STA   (__local_return_nested_struct__0),Y
@@ -149,57 +149,24 @@ return_nested_struct:
    INY
    STA   (__local_return_nested_struct__0),Y
 .if_end@0:
+   LDA   #$0F
+   STA   __local_return_nested_struct__1
+.copy@1:
+   DEC   __local_return_nested_struct__1
+   LDX   __local_return_nested_struct__1
+   LDA   @3.ret,X
+   STA   __local_return_nested_struct__0
    LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   @3.ret
-   LDY   #$00
+   LDA   __local_return_nested_struct__0
+   LDY   __local_return_nested_struct__1
    STA   (DPTR),Y
-   LDA   @3.ret+1
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+2
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+3
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+4
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+5
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+6
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+7
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+8
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+9
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+10
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+11
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+12
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+13
-   INY
-   STA   (DPTR),Y
-   LDA   @3.ret+14
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@1
 
    ; epilogue
    CLC

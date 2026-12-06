@@ -2,32 +2,53 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+__local_fun10__1	EQU	$81
+__local_fun11__1	EQU	$81
+__local_fun12__1	EQU	$81
+__local_fun13__1	EQU	$81
+__local_fun14__1	EQU	$81
+__local_fun15__1	EQU	$81
+__local_fun16__1	EQU	$81
+__local_fun17__1	EQU	$81
+__local_fun18__1	EQU	$81
+__local_fun19__1	EQU	$81
+__local_fun20__1	EQU	$81
+__local_fun21__1	EQU	$81
+__local_fun22__1	EQU	$81
+__local_fun23__1	EQU	$81
+__local_fun24__1	EQU	$81
+__local_fun4__1	EQU	$81
+__local_fun5__1	EQU	$81
+__local_fun6__1	EQU	$81
+__local_fun7__1	EQU	$81
+__local_fun8__1	EQU	$81
+__local_fun9__1	EQU	$81
 
 ; @zp-link-meta-begin
 ; def fun1 params= locals= indirect=false in_cycle=false
-; def fun10 params= locals= indirect=false in_cycle=false
-; def fun11 params= locals= indirect=false in_cycle=false
-; def fun12 params= locals= indirect=false in_cycle=false
-; def fun13 params= locals= indirect=false in_cycle=false
-; def fun14 params= locals= indirect=false in_cycle=false
-; def fun15 params= locals= indirect=false in_cycle=false
-; def fun16 params= locals= indirect=false in_cycle=false
-; def fun17 params= locals= indirect=false in_cycle=false
-; def fun18 params= locals= indirect=false in_cycle=false
-; def fun19 params= locals= indirect=false in_cycle=false
+; def fun10 params= locals=__local_fun10__0,__local_fun10__1 indirect=false in_cycle=false
+; def fun11 params= locals=__local_fun11__0,__local_fun11__1 indirect=false in_cycle=false
+; def fun12 params= locals=__local_fun12__0,__local_fun12__1 indirect=false in_cycle=false
+; def fun13 params= locals=__local_fun13__0,__local_fun13__1 indirect=false in_cycle=false
+; def fun14 params= locals=__local_fun14__0,__local_fun14__1 indirect=false in_cycle=false
+; def fun15 params= locals=__local_fun15__0,__local_fun15__1 indirect=false in_cycle=false
+; def fun16 params= locals=__local_fun16__0,__local_fun16__1 indirect=false in_cycle=false
+; def fun17 params= locals=__local_fun17__0,__local_fun17__1 indirect=false in_cycle=false
+; def fun18 params= locals=__local_fun18__0,__local_fun18__1 indirect=false in_cycle=false
+; def fun19 params= locals=__local_fun19__0,__local_fun19__1 indirect=false in_cycle=false
 ; def fun2 params= locals= indirect=false in_cycle=false
-; def fun20 params= locals= indirect=false in_cycle=false
-; def fun21 params= locals= indirect=false in_cycle=false
-; def fun22 params= locals= indirect=false in_cycle=false
-; def fun23 params= locals= indirect=false in_cycle=false
-; def fun24 params= locals= indirect=false in_cycle=false
+; def fun20 params= locals=__local_fun20__0,__local_fun20__1 indirect=false in_cycle=false
+; def fun21 params= locals=__local_fun21__0,__local_fun21__1 indirect=false in_cycle=false
+; def fun22 params= locals=__local_fun22__0,__local_fun22__1 indirect=false in_cycle=false
+; def fun23 params= locals=__local_fun23__0,__local_fun23__1 indirect=false in_cycle=false
+; def fun24 params= locals=__local_fun24__0,__local_fun24__1 indirect=false in_cycle=false
 ; def fun3 params= locals= indirect=false in_cycle=false
-; def fun4 params= locals= indirect=false in_cycle=false
-; def fun5 params= locals= indirect=false in_cycle=false
-; def fun6 params= locals= indirect=false in_cycle=false
-; def fun7 params= locals= indirect=false in_cycle=false
-; def fun8 params= locals= indirect=false in_cycle=false
-; def fun9 params= locals= indirect=false in_cycle=false
+; def fun4 params= locals=__local_fun4__0,__local_fun4__1 indirect=false in_cycle=false
+; def fun5 params= locals=__local_fun5__0,__local_fun5__1 indirect=false in_cycle=false
+; def fun6 params= locals=__local_fun6__0,__local_fun6__1 indirect=false in_cycle=false
+; def fun7 params= locals=__local_fun7__0,__local_fun7__1 indirect=false in_cycle=false
+; def fun8 params= locals=__local_fun8__0,__local_fun8__1 indirect=false in_cycle=false
+; def fun9 params= locals=__local_fun9__0,__local_fun9__1 indirect=false in_cycle=false
 ; item fun1 section=.text local=false zero=false
 ; item fun2 section=.text local=false zero=false
 ; item fun3 section=.text local=false zero=false
@@ -235,24 +256,22 @@ fun4:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$04
+   STA   __local_fun4__1
+.copy@0:
+   DEC   __local_fun4__1
+   LDX   __local_fun4__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_4
-   LDY   #$00
+   LDA   globvar_4,X
+   LDY   __local_fun4__1
    STA   (DPTR),Y
-   LDA   globvar_4+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_4+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_4+3
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@0
 
    ; epilogue
    CLC
@@ -294,27 +313,22 @@ fun5:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$05
+   STA   __local_fun5__1
+.copy@1:
+   DEC   __local_fun5__1
+   LDX   __local_fun5__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_5
-   LDY   #$00
+   LDA   globvar_5,X
+   LDY   __local_fun5__1
    STA   (DPTR),Y
-   LDA   globvar_5+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_5+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_5+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_5+4
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@1
 
    ; epilogue
    CLC
@@ -356,30 +370,22 @@ fun6:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$06
+   STA   __local_fun6__1
+.copy@2:
+   DEC   __local_fun6__1
+   LDX   __local_fun6__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_6
-   LDY   #$00
+   LDA   globvar_6,X
+   LDY   __local_fun6__1
    STA   (DPTR),Y
-   LDA   globvar_6+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_6+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_6+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_6+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_6+5
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@2
 
    ; epilogue
    CLC
@@ -421,33 +427,22 @@ fun7:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$07
+   STA   __local_fun7__1
+.copy@3:
+   DEC   __local_fun7__1
+   LDX   __local_fun7__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_7
-   LDY   #$00
+   LDA   globvar_7,X
+   LDY   __local_fun7__1
    STA   (DPTR),Y
-   LDA   globvar_7+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_7+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_7+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_7+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_7+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_7+6
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@3
 
    ; epilogue
    CLC
@@ -489,36 +484,22 @@ fun8:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$08
+   STA   __local_fun8__1
+.copy@4:
+   DEC   __local_fun8__1
+   LDX   __local_fun8__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_8
-   LDY   #$00
+   LDA   globvar_8,X
+   LDY   __local_fun8__1
    STA   (DPTR),Y
-   LDA   globvar_8+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_8+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_8+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_8+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_8+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_8+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_8+7
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@4
 
    ; epilogue
    CLC
@@ -560,39 +541,22 @@ fun9:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$09
+   STA   __local_fun9__1
+.copy@5:
+   DEC   __local_fun9__1
+   LDX   __local_fun9__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_9
-   LDY   #$00
+   LDA   globvar_9,X
+   LDY   __local_fun9__1
    STA   (DPTR),Y
-   LDA   globvar_9+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_9+8
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@5
 
    ; epilogue
    CLC
@@ -634,42 +598,22 @@ fun10:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$0A
+   STA   __local_fun10__1
+.copy@6:
+   DEC   __local_fun10__1
+   LDX   __local_fun10__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_10
-   LDY   #$00
+   LDA   globvar_10,X
+   LDY   __local_fun10__1
    STA   (DPTR),Y
-   LDA   globvar_10+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_10+9
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@6
 
    ; epilogue
    CLC
@@ -711,45 +655,22 @@ fun11:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$0B
+   STA   __local_fun11__1
+.copy@7:
+   DEC   __local_fun11__1
+   LDX   __local_fun11__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_11
-   LDY   #$00
+   LDA   globvar_11,X
+   LDY   __local_fun11__1
    STA   (DPTR),Y
-   LDA   globvar_11+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_11+10
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@7
 
    ; epilogue
    CLC
@@ -791,48 +712,22 @@ fun12:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$0C
+   STA   __local_fun12__1
+.copy@8:
+   DEC   __local_fun12__1
+   LDX   __local_fun12__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_12
-   LDY   #$00
+   LDA   globvar_12,X
+   LDY   __local_fun12__1
    STA   (DPTR),Y
-   LDA   globvar_12+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_12+11
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@8
 
    ; epilogue
    CLC
@@ -874,51 +769,22 @@ fun13:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$0D
+   STA   __local_fun13__1
+.copy@9:
+   DEC   __local_fun13__1
+   LDX   __local_fun13__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_13
-   LDY   #$00
+   LDA   globvar_13,X
+   LDY   __local_fun13__1
    STA   (DPTR),Y
-   LDA   globvar_13+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_13+12
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@9
 
    ; epilogue
    CLC
@@ -960,54 +826,22 @@ fun14:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$0E
+   STA   __local_fun14__1
+.copy@10:
+   DEC   __local_fun14__1
+   LDX   __local_fun14__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_14
-   LDY   #$00
+   LDA   globvar_14,X
+   LDY   __local_fun14__1
    STA   (DPTR),Y
-   LDA   globvar_14+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_14+13
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@10
 
    ; epilogue
    CLC
@@ -1049,57 +883,22 @@ fun15:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$0F
+   STA   __local_fun15__1
+.copy@11:
+   DEC   __local_fun15__1
+   LDX   __local_fun15__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_15
-   LDY   #$00
+   LDA   globvar_15,X
+   LDY   __local_fun15__1
    STA   (DPTR),Y
-   LDA   globvar_15+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_15+14
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@11
 
    ; epilogue
    CLC
@@ -1141,60 +940,22 @@ fun16:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$10
+   STA   __local_fun16__1
+.copy@12:
+   DEC   __local_fun16__1
+   LDX   __local_fun16__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_16
-   LDY   #$00
+   LDA   globvar_16,X
+   LDY   __local_fun16__1
    STA   (DPTR),Y
-   LDA   globvar_16+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_16+15
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@12
 
    ; epilogue
    CLC
@@ -1236,63 +997,22 @@ fun17:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$11
+   STA   __local_fun17__1
+.copy@13:
+   DEC   __local_fun17__1
+   LDX   __local_fun17__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_17
-   LDY   #$00
+   LDA   globvar_17,X
+   LDY   __local_fun17__1
    STA   (DPTR),Y
-   LDA   globvar_17+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_17+16
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@13
 
    ; epilogue
    CLC
@@ -1334,66 +1054,22 @@ fun18:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$12
+   STA   __local_fun18__1
+.copy@14:
+   DEC   __local_fun18__1
+   LDX   __local_fun18__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_18
-   LDY   #$00
+   LDA   globvar_18,X
+   LDY   __local_fun18__1
    STA   (DPTR),Y
-   LDA   globvar_18+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_18+17
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@14
 
    ; epilogue
    CLC
@@ -1435,69 +1111,22 @@ fun19:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$13
+   STA   __local_fun19__1
+.copy@15:
+   DEC   __local_fun19__1
+   LDX   __local_fun19__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_19
-   LDY   #$00
+   LDA   globvar_19,X
+   LDY   __local_fun19__1
    STA   (DPTR),Y
-   LDA   globvar_19+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_19+18
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@15
 
    ; epilogue
    CLC
@@ -1539,72 +1168,22 @@ fun20:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$14
+   STA   __local_fun20__1
+.copy@16:
+   DEC   __local_fun20__1
+   LDX   __local_fun20__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_20
-   LDY   #$00
+   LDA   globvar_20,X
+   LDY   __local_fun20__1
    STA   (DPTR),Y
-   LDA   globvar_20+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+18
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_20+19
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@16
 
    ; epilogue
    CLC
@@ -1646,75 +1225,22 @@ fun21:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$15
+   STA   __local_fun21__1
+.copy@17:
+   DEC   __local_fun21__1
+   LDX   __local_fun21__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_21
-   LDY   #$00
+   LDA   globvar_21,X
+   LDY   __local_fun21__1
    STA   (DPTR),Y
-   LDA   globvar_21+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+18
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+19
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_21+20
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@17
 
    ; epilogue
    CLC
@@ -1756,78 +1282,22 @@ fun22:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$16
+   STA   __local_fun22__1
+.copy@18:
+   DEC   __local_fun22__1
+   LDX   __local_fun22__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_22
-   LDY   #$00
+   LDA   globvar_22,X
+   LDY   __local_fun22__1
    STA   (DPTR),Y
-   LDA   globvar_22+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+18
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+19
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+20
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_22+21
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@18
 
    ; epilogue
    CLC
@@ -1869,81 +1339,22 @@ fun23:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$17
+   STA   __local_fun23__1
+.copy@19:
+   DEC   __local_fun23__1
+   LDX   __local_fun23__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_23
-   LDY   #$00
+   LDA   globvar_23,X
+   LDY   __local_fun23__1
    STA   (DPTR),Y
-   LDA   globvar_23+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+18
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+19
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+20
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+21
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_23+22
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@19
 
    ; epilogue
    CLC
@@ -1985,84 +1396,22 @@ fun24:
    LDA   SSP+1
    STA   FP+1
 
-   INY
+   LDA   #$18
+   STA   __local_fun24__1
+.copy@20:
+   DEC   __local_fun24__1
+   LDX   __local_fun24__1
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   globvar_24
-   LDY   #$00
+   LDA   globvar_24,X
+   LDY   __local_fun24__1
    STA   (DPTR),Y
-   LDA   globvar_24+1
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+2
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+3
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+4
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+5
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+6
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+7
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+8
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+9
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+10
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+11
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+12
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+13
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+14
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+15
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+16
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+17
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+18
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+19
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+20
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+21
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+22
-   INY
-   STA   (DPTR),Y
-   LDA   globvar_24+23
-   INY
-   STA   (DPTR),Y
+   TXA
+   BNE   .copy@20
 
    ; epilogue
    CLC

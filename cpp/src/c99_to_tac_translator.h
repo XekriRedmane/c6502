@@ -27,6 +27,7 @@
 #include "asdl/runtime.h"
 #include "c99_ast.h"
 #include "c99_to_tac.h"
+#include "ordered_map.h"
 #include "passes/type_checking.h"
 #include "tac_ast.h"
 
@@ -260,6 +261,32 @@ struct Translator {
                                    bool is_volatile, Instrs& instrs);
   Val translate_subscript_address(const Exp& array, const Exp& index, Instrs& instrs);
   Val translate_deref_address(const Exp& ptr, Instrs& instrs);
+
+  // --- Struct copies (src/c99_to_tac_lvalues.cpp) ---
+  // One side of a struct copy: the bytes from `offset` in the object
+  // `name`, or from the address in `ptr`.
+  struct CopyPlace {
+    std::optional<std::string> name;
+    asdl::Int offset = 0;
+    std::optional<Val> ptr;
+  };
+  // The temporaries the copy loops of the function being translated
+  // share, by role (`copy_temp`).
+  OrderedMap<std::string, tac::Var> copy_temps;
+  bool copy_by_loop(const std::optional<Type>& t, bool dst_automatic, bool src_automatic) const;
+  bool held_automatically(const Exp& e) const;
+  bool assignment_by_loop(const c99::Assignment& a) const;
+  tac::Var copy_temp(const std::string& role, const Type& t);
+  std::optional<CopyPlace> named_place(const Exp& e) const;
+  CopyPlace struct_place(const Exp& e, Instrs& instrs);
+  void emit_copy_bytes(const CopyPlace& dst, const CopyPlace& src, asdl::Int n, bool is_volatile,
+                       Instrs& instrs);
+  void copy_value(const Val& src, const tac::Var& dst, const std::optional<Type>& t,
+                  Instrs& instrs);
+  tac::Var load_value(const Val& addr, const std::optional<Type>& t, Instrs& instrs);
+  std::optional<Val> translate_struct_assignment(const c99::Assignment& a, bool want_value,
+                                                 Instrs& instrs);
+  void translate_effect(const Exp& exp, Instrs& instrs);
 
   // --- Conversions and the rest (src/c99_to_tac_conversions.cpp) ---
   Val translate_incdec(const c99::Type_incdec_op& op, const Exp& operand, Instrs& instrs,

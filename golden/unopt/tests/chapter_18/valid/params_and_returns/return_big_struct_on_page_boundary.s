@@ -6,16 +6,16 @@ DPTR	EQU	$24
 return_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 26 local bytes
+   ; prologue: 2 arg bytes, 36 local bytes
    SEC
    LDA   SSP
-   SBC   #$1C
+   SBC   #$26
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$1B
+   LDY   #$25
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -175,76 +175,84 @@ return_struct:
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
+   LDA   #$12
+   LDY   #$1B
+   STA   (FP),Y
+.copy@0:
+   SEC
+   SBC   #$01
+   LDY   #$1B
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<on_page_boundary
+   INY
+   STA   (FP),Y
+   LDA   #>on_page_boundary
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   LDY   #$1C
+   ADC   (FP),Y
+   LDY   #$20
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
    LDY   #$1D
+   ADC   (FP),Y
+   LDY   #$21
+   STA   (FP),Y
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   on_page_boundary
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$22
+   STA   (FP),Y
+   LDY   #$27
+   LDA   (FP),Y
+   CLC
+   LDY   #$1C
+   ADC   (FP),Y
+   LDY   #$23
+   STA   (FP),Y
+   LDY   #$28
+   LDA   (FP),Y
+   LDY   #$1D
+   ADC   (FP),Y
+   LDY   #$24
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$22
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   on_page_boundary+1
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+2
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+3
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+4
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+5
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+6
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+7
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+8
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+9
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+10
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+11
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+12
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+13
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+14
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+15
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+16
-   INY
-   STA   (DPTR),Y
-   LDA   on_page_boundary+17
-   INY
-   STA   (DPTR),Y
+   LDY   #$1B
+   LDA   (FP),Y
+   BNE   .copy@0
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$1E
+   ADC   #$28
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1B
+   LDY   #$25
    LDA   (FP),Y
    TAX
    INY
@@ -469,7 +477,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_else@1
+   BEQ   .if_else@2
    LDY   #$33
    LDA   (FP),Y
    LDY   #$36
@@ -510,7 +518,7 @@ main:
    INY
    ORA   (FP),Y
    BNE   .lb_skip@3
-   JMP   .if_end@0
+   JMP   .if_end@1
 .lb_skip@3:
    LDX   #$00
    LDA   #$01
@@ -538,7 +546,7 @@ main:
    TAX
    PLA
    RTS
-.if_else@1:
+.if_else@2:
    LDY   #$28
    LDA   (FP),Y
    BNE   .thread@1
@@ -561,7 +569,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_else@4
+   BEQ   .if_else@5
    LDY   #$33
    LDA   (FP),Y
    LDY   #$3E
@@ -602,7 +610,7 @@ main:
    INY
    ORA   (FP),Y
    BNE   .lb_skip@2
-   JMP   .if_end@3
+   JMP   .if_end@4
 .lb_skip@2:
    LDX   #$00
    LDA   #$02
@@ -630,7 +638,7 @@ main:
    TAX
    PLA
    RTS
-.if_else@4:
+.if_else@5:
    LDY   #$28
    LDA   (FP),Y
    BNE   .thread@2
@@ -653,7 +661,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_else@7
+   BEQ   .if_else@8
    LDY   #$33
    LDA   (FP),Y
    LDY   #$46
@@ -694,7 +702,7 @@ main:
    INY
    ORA   (FP),Y
    BNE   .lb_skip@1
-   JMP   .if_end@6
+   JMP   .if_end@7
 .lb_skip@1:
    LDX   #$00
    LDA   #$03
@@ -722,7 +730,7 @@ main:
    TAX
    PLA
    RTS
-.if_else@7:
+.if_else@8:
    LDY   #$28
    LDA   (FP),Y
    CMP   #$00
@@ -746,7 +754,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_else@10
+   BEQ   .if_else@11
    LDY   #$33
    LDA   (FP),Y
    LDY   #$4E
@@ -773,7 +781,7 @@ main:
    INY
    ORA   (FP),Y
    BNE   .lb_skip@0
-   JMP   .if_end@9
+   JMP   .if_end@10
 .lb_skip@0:
    LDX   #$00
    LDA   #$04
@@ -801,7 +809,7 @@ main:
    TAX
    PLA
    RTS
-.if_else@10:
+.if_else@11:
    CLC
    LDA   FP
    ADC   #$15
@@ -844,7 +852,7 @@ main:
    LDY   #$59
    STA   (FP),Y
    ORA   #$00
-   BEQ   .if_end@12
+   BEQ   .if_end@13
    LDX   #$00
    LDA   #$05
 
@@ -871,11 +879,11 @@ main:
    TAX
    PLA
    RTS
-.if_end@12:
-.if_end@9:
-.if_end@6:
-.if_end@3:
-.if_end@0:
+.if_end@13:
+.if_end@10:
+.if_end@7:
+.if_end@4:
+.if_end@1:
    LDY   #$27
    LDA   (FP),Y
    CLC

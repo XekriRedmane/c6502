@@ -411,16 +411,16 @@ access_members_through_pointer:
 update_members_through_pointer:
    SUBROUTINE
 
-   ; prologue: 8 arg bytes, 16 local bytes
+   ; prologue: 8 arg bytes, 14 local bytes
    SEC
    LDA   SSP
-   SBC   #$12
+   SBC   #$10
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$11
+   LDY   #$0F
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -430,11 +430,11 @@ update_members_through_pointer:
    LDA   SSP+1
    STA   FP+1
 
-   LDY   #$15
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$13
+   LDY   #$11
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -444,17 +444,17 @@ update_members_through_pointer:
    LDA   (FP),Y
    DEY
    STA   (DPTR),Y
-   LDY   #$17
+   LDY   #$15
    LDA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDY   #$13
+   LDY   #$11
    LDA   (FP),Y
    CLC
    ADC   #$01
    LDY   #$03
    STA   (FP),Y
-   LDY   #$14
+   LDY   #$12
    LDA   (FP),Y
    ADC   #$00
    LDY   #$04
@@ -469,62 +469,42 @@ update_members_through_pointer:
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDY   #$19
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$05
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$06
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$07
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$08
-   STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$09
-   STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$0B
-   STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$0C
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (DPTR),Y
-   LDY   #$0D
-   STA   (FP),Y
-   LDY   #$09
-   LDA   (DPTR),Y
-   LDY   #$0E
-   STA   (FP),Y
-   LDY   #$13
+   LDY   #$11
    LDA   (FP),Y
    CLC
    ADC   #$02
-   LDY   #$0F
+   LDY   #$05
    STA   (FP),Y
-   LDY   #$14
+   LDY   #$12
    LDA   (FP),Y
    ADC   #$00
-   LDY   #$10
+   LDY   #$06
+   STA   (FP),Y
+   LDA   #$0A
+   INY
+   STA   (FP),Y
+.copy@4:
+   SEC
+   SBC   #$01
+   LDY   #$07
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDY   #$17
+   LDA   (FP),Y
+   CLC
+   LDY   #$08
+   ADC   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$18
+   LDA   (FP),Y
+   LDY   #$09
+   ADC   (FP),Y
+   LDY   #$0B
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -532,56 +512,46 @@ update_members_through_pointer:
    INY
    LDA   (FP),Y
    STA   DPTR+1
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$0C
+   STA   (FP),Y
    LDY   #$05
+   LDA   (FP),Y
+   CLC
+   LDY   #$08
+   ADC   (FP),Y
+   LDY   #$0D
+   STA   (FP),Y
+   LDY   #$06
+   LDA   (FP),Y
+   LDY   #$09
+   ADC   (FP),Y
+   LDY   #$0E
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$0C
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
    LDY   #$07
    LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (DPTR),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (DPTR),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (DPTR),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (DPTR),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (DPTR),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (DPTR),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (DPTR),Y
+   BNE   .copy@4
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$1A
+   ADC   #$18
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   LDY   #$0F
    LDA   (FP),Y
    TAX
    INY

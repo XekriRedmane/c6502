@@ -9,6 +9,7 @@
 
 #include "builtin_functions.h"
 #include "errors.h"
+#include "parser.h"
 #include "pyrepr.h"
 
 namespace c6502::passes {
@@ -116,6 +117,8 @@ class Resolver {
 
  private:
   int counter_ = 0;
+  // The name of the function whose inline definition is being resolved.
+  std::optional<std::string> inline_definition_;
   std::unordered_map<std::string, Linkage> file_scope_;
   // The scope of a file-scope identifier begins after its declarator
   // (C99 §6.2.1p7).
@@ -312,12 +315,52 @@ class Resolver {
     return seed;
   }
 
+  // Rejects a reference to `name` from the body of an inline definition
+  // when `name` has internal linkage (C23 §6.7.5p3). The parser has given
+  // the definition its own name (parser::kInlinePrefix). The `typeof`
+  // operands in the definition's declarator are gone by now, since the
+  // parser replaced each with its type, so a reference there isn't
+  // caught.
+  void check_inline_reference(const std::string& name, const Entry& entry) const {
+    if (inline_definition_ && entry.linkage == Linkage::kInternal) {
+      fail("the inline definition of " + pyrepr::string(*inline_definition_) +
+           " refers to " + pyrepr::string(name) +
+           ", which has internal linkage; declare the function `static inline`, or `extern "
+           "inline` in one unit (C23 §6.7.5p3)");
+    }
+  }
+
+  // Rejects an object or compound literal of type `t` with static storage
+  // in the body of an inline definition unless it's const (C23
+  // §6.7.5p3). An array is const when its element type is.
+  void check_inline_static_object(const std::string& what, const ir::Type_data_type& t) const {
+    const ir::Type_data_type* element = &t;
+    while (const auto* a = std::get_if<ir::Array>(element)) {
+      element = &*a->element_type;
+    }
+    if (inline_definition_ && !std::holds_alternative<ir::Const>(*element)) {
+      fail("the inline definition of " + pyrepr::string(*inline_definition_) + " defines " +
+           what +
+           " with static storage that isn't const; declare the function `static inline`, or "
+           "`extern inline` in one unit (C23 §6.7.5p3)");
+    }
+  }
+
   void resolve_function_decl(ir::Type_function_decl& fd, bool file_scope) {
     resolve_type(fd.data_type);
     Scope param_scope = resolve_params(fd.params, fd.body.has_value());
     if (!fd.body) {
       return;
     }
+    std::optional<std::string> outer = inline_definition_;
+    if (fd.name.starts_with(parser::kInlinePrefix)) {
+      inline_definition_ = fd.name.substr(parser::kInlinePrefix.size());
+    }
+    struct Restore {
+      std::optional<std::string>& slot;
+      std::optional<std::string> value;
+      ~Restore() { slot = std::move(value); }
+    } restore{inline_definition_, std::move(outer)};
     // A parameter is in effect declared at the head of the body, so the
     // body's outermost block can't redeclare it (C99 §6.9.1p9).
     Scope seed = file_scope ? file_scope_seed() : Scope{};
@@ -380,6 +423,9 @@ class Resolver {
         return;
       case ir::Kind_declaration::VarDecl: {
         auto& vd = std::get<ir::VarDecl>(decl).var_decl;
+        if (is_static(vd.storage_class)) {
+          check_inline_static_object("object " + pyrepr::string(vd.name), vd.data_type);
+        }
         resolve_var_decl(vd, scope, block_scope_object_linkage(vd, scope));
         return;
       }
@@ -579,6 +625,7 @@ class Resolver {
           }
           fail("undeclared identifier " + pyrepr::string(v.name));
         }
+        check_inline_reference(v.name, it->second);
         v.name = it->second.resolved;
         v.data_type.reset();
         return;
@@ -657,6 +704,9 @@ class Resolver {
       }
       case ir::Kind_exp::CompoundLiteral: {
         auto& c = std::get<ir::CompoundLiteral>(exp);
+        if (is_static(c.storage_class)) {
+          check_inline_static_object("a compound literal", c.target_type);
+        }
         c.name = make_unique("compound_literal");
         resolve_type(c.target_type);
         resolve_exp(*c.init, scope);
@@ -718,7 +768,16 @@ class Resolver {
         if (it == scope.end()) {
           fail("undeclared identifier " + pyrepr::string(f.name));
         }
+        check_inline_reference(f.name, it->second);
         f.name = it->second.resolved;
+        // A direct call of a function with an inline definition in this
+        // unit uses that definition (parser::kInlinePrefix).
+        if (it->second.linkage == Linkage::kExternal) {
+          const std::string copy = std::string(parser::kInlinePrefix) + f.name;
+          if (seen_at_file_scope_.contains(copy)) {
+            f.name = copy;
+          }
+        }
         return;
       }
       case ir::Kind_exp::IndirectCall: {

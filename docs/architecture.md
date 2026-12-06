@@ -279,6 +279,7 @@ the rest.
 | `*`, `/`, `%`, or a shift by a variable of a 3-, 5-, 6-, or 7-byte integer | the helper of the next of 4 and 8 bytes, each operand extended in `HARGS` (zero-filled for `*` and `<<`, by its signedness otherwise), and the low bytes of the result loaded back |
 | a `<stdbit.h>` call, such as `stdc_leading_zeros(x)` | a loop between `.stdbit_body@N` and `.stdbit_test@N` that shifts a copy of `x` with `LSR` / `ROR` (or `ASL` / `ROL`) until it's zero, and counts the passes with `INC` or `DEC` of a byte (see docs/stdbit.md). A constant argument folds to its result. |
 | an automatic aggregate initialized by `= {}`, or the zero bytes a shorter list leaves | the run of zero bytes cleared by constant stores when it's under 9 bytes, and otherwise by a loop, `LDY #n; .clear@N: DEY; LDA #0; STA v,Y; TYA; BNE .clear@N` with `-O`, which takes the object's address in each pass when it's in a soft-stack frame. A static one is `DS.B` in `.bss`. |
+| a copy of a struct or union, by assignment, initializer, `return`, or `?:` | a loop for each 256 bytes from the source's place to the destination's when it's at least 4 bytes and neither side is a local, or when it's more than 255 bytes, `LDY #n; .copy@N: DEY; LDA a,Y; STA b,Y; TYA; BNE .copy@N` with `-O` between named objects, and `(zp),Y` for a side reached through a pointer, with no temporary of the struct's size. Otherwise a load and a store of each byte. |
 
 ## Runtime conventions
 

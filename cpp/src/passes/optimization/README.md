@@ -305,6 +305,12 @@ These run in this order in each sweep of the fixed point.
   to an address that `Form` gives as an invariant base plus the
   counter, read by 1-byte loads and stores, gives a pointer for each base that steps
   by 256 once a page, with the partial page first (`page_loop`).
+  Before either, two nested counted loops whose every address is a base
+  plus `W * y + x`, for an inner loop of W passes, become one loop of
+  `H * W` passes (`merge_nest`), which takes a 16-bit counter when it
+  makes more than 255. Header Phis that only other such Phis read are
+  dropped first (`without_dead_phis`), since dead-store elimination
+  removes them only later in the round.
 - `induction.h` — `reduce_induction_strength`
   (`ReduceInductionStrength`, raw FixedpointPass). It finds the 16-bit
   values a loop computes as `scale * i + base` from a counter `i` that

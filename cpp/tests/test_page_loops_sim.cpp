@@ -219,4 +219,102 @@ TEST_CASE("page loops sim: a copy steps the pointers once a page") {
   CHECK(text.find("@pageloop@") != std::string::npos);
 }
 
+// Nests over whole rows of 2-D arrays: a clear, a pass that reads the
+// next row of the array it writes, a swap of two arrays of four pages, a
+// nest whose inner loop calls a function, and a volatile array. The
+// outer counter is read after its nest. A nest whose inner loop stops
+// short of the row stays two loops, and gives the same result.
+TEST_CASE("page loops sim: nests over whole rows") {
+  const auto [a, b] = finished_paths(R"c(
+        #include <stdint.h>
+        uint16_t s1;
+        uint8_t T[11][11];
+        uint8_t FB[8][128];
+        uint8_t MB[8][128];
+        volatile uint8_t V[5][7];
+        uint8_t twice(uint8_t x) { return (uint8_t)(x + x); }
+        uint8_t clear(void) {
+            uint8_t y;
+            for (y = 0; y < 11; y++)
+                for (uint8_t x = 0; x < 11; x++)
+                    T[y][x] = 0;
+            return y;
+        }
+        void shift(void) {
+            for (uint8_t y = 0; y < 10; y++)
+                for (uint8_t x = 0; x < 11; x++)
+                    T[y][x] = T[y + 1][x] - T[y][x];
+        }
+        void swap(void) {
+            for (uint8_t s = 0; s < 8; s++)
+                for (uint8_t g = 0; g < 128; g++) {
+                    uint8_t t = FB[s][g];
+                    FB[s][g] = MB[s][g];
+                    MB[s][g] = t;
+                }
+        }
+        void calls(void) {
+            for (uint8_t y = 0; y < 11; y++)
+                for (uint8_t x = 0; x < 11; x++)
+                    T[y][x] = twice(T[y][x]);
+        }
+        void vol(void) {
+            for (uint8_t y = 0; y < 5; y++)
+                for (uint8_t x = 0; x < 7; x++)
+                    V[y][x] = T[y][x];
+        }
+        void part(void) {
+            for (uint8_t y = 0; y < 11; y++)
+                for (uint8_t x = 0; x < 10; x++)
+                    T[y][x] = 9;
+        }
+        uint16_t check(uint16_t sum) {
+            for (uint8_t y = 0; y < 11; y++)
+                for (uint8_t x = 0; x < 11; x++) {
+                    s1 += T[y][x];
+                    sum += s1;
+                }
+            return sum;
+        }
+        int main(void) {
+            for (uint16_t k = 0; k < 1024; k++) {
+                FB[k >> 7][k & 127] = (uint8_t)k;
+                MB[k >> 7][k & 127] = (uint8_t)(k >> 2);
+            }
+            for (uint8_t k = 0; k < 121; k++) T[k / 11][k % 11] = (uint8_t)(k * 5);
+            uint16_t sum = clear();
+            sum = check(sum);
+            for (uint8_t k = 0; k < 121; k++) T[k / 11][k % 11] = (uint8_t)(k * 5);
+            shift();
+            sum = check(sum);
+            calls();
+            sum = check(sum);
+            vol();
+            for (uint8_t y = 0; y < 5; y++) sum += V[y][6];
+            part();
+            sum = check(sum);
+            swap();
+            for (uint16_t k = 0; k < 1024; k += 9) sum += FB[k >> 7][k & 127] + MB[k >> 7][k & 127];
+            return (int)(sum & 0x7FFF);
+        }
+        )c");
+  CHECK(a == b);
+}
+
+// A clear of a 2-D array of 121 bytes is one loop with its index in X.
+TEST_CASE("page loops sim: a nest over a small array is one loop") {
+  const std::string text = codegen(R"c(
+        #include <stdint.h>
+        uint8_t T[11][11];
+        void clear(void) {
+            for (uint8_t y = 0; y < 11; y++)
+                for (uint8_t x = 0; x < 11; x++)
+                    T[y][x] = 0;
+        }
+        )c",
+                                   true);
+  CHECK(text.find("STA   T,X") != std::string::npos);
+  CHECK(text.find("#$79") != std::string::npos);
+}
+
 }  // namespace c6502::suite

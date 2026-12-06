@@ -424,7 +424,7 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [One add with the carry set for `p + b + 1`](carry_in_add.md). Folds the two 16-bit adds of `p + b + 1` into one that starts with `SEC`.
 - [OR-with-zero absorb](or_zero_absorb.md). Rewrites `LDA #0; ORA x` as `LDA x` before move coalescing.
 - [Outlined runs](outline_runs.md). Moves a run of instructions that several places in a unit repeat into a function of its own, which each place calls.
-- [Page loops](page_loops.md). Rewrites a loop over a 16-bit index into byte arrays as a loop over pages, with a byte index in Y and pointers that step once a page.
+- [Page loops](page_loops.md). Rewrites a loop over a 16-bit index into byte arrays as a loop over pages, with a byte index in Y and pointers that step once a page, and merges two nested loops over whole rows of a 2-D array into one.
 - [PHA and PLA removal](dead_pha_pla.md). Drops a PHA/PLA pair around instructions that leave A untouched.
 - [Private local pools](zp_local_pools.md). Gives each eligible function body-local zero-page bytes that no coexisting function uses.
 - [Prologue synthesis](prologue_synthesis.md). Adds a soft-stack prologue and epilogue only to functions that need a frame.

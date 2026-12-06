@@ -62,8 +62,21 @@ There are two rewrites.
         goto exit
 ```
 
-Both rewrites read and write the same bytes in the same order as the
-loop they replace, so source and destination arrays that overlap give
+Before either rewrite, the pass merges a nest of two counted loops that
+together walk a run of addresses one after another into one loop. The
+inner counter `x` runs from 0 to W - 1 and the outer counter `y` from
+0 to H - 1, and every address in the inner loop is a loop-invariant
+base plus `W * y + x`, as `a[y][x]` is for an array whose rows are W
+bytes long. The addresses then take the values base + k for k from 0 to
+H * W - 1, in the order the nest made them, so the inner loop becomes
+one loop over k with H * W passes, and the outer loop's body runs once.
+The array's own shape doesn't matter, only the coefficients of the two
+counters in each address. A merged loop of up to 255 passes has a byte
+counter, which the indexed loads and stores read in X. A longer one has
+a 16-bit counter, which the next round of the pass makes a page loop.
+
+All three rewrites read and write the same bytes in the same order as
+the loops they replace, so source and destination arrays that overlap give
 the same result, and a volatile access happens as often and in the
 same place. A reader of the counter after the loop gets the trip
 count, which is the counter's value when the original loop left.
@@ -151,6 +164,26 @@ pointers start at the arrays and `j`, in Y, starts at 0.
    RTS
 ```
 
+A clear of a 2-D array of 11 rows of 11 bytes is one loop of 121
+passes.
+
+```c
+#include <stdint.h>
+extern uint8_t T[11][11];
+void fill(void) { for (uint8_t y = 0; y < 11; y++) for (uint8_t x = 0; x < 11; x++) T[y][x] = 0; }
+```
+
+```
+   LDA   #$00
+   TAX
+.fill@rot@0:
+   STA   T,X
+   INX
+   CPX   #$79
+   BCC   .fill@rot@0
+   RTS
+```
+
 A copy of the 256 bytes of a page-aligned array `OBJ_HP` from
 `map[6144 + i]`, from Ultima I's `out_entry`, is the one-page form. The
 16-bit counter becomes `j`, and the two accesses read it in X.
@@ -182,7 +215,13 @@ A copy of the 256 bytes of a page-aligned array `OBJ_HP` from
   32767, and a compare of the counter's extension to a wider type
   limits it to the counter's range. A variable bound must be an
   unsigned `<` or a `!=`, of the counter itself, by a 16-bit SSA value
-  defined outside the loop.
+  defined outside the loop. A byte counter's test may also be the mask
+  test that the jump folds make of `i < 2^n`, which leaves once
+  `i & (256 - 2^n)` isn't 0, as `i < 128` tests bit 7.
+- The header's instructions between its Phi and its test are pure.
+  Those that only compute the test go with it, and the others, such as
+  a `ZeroExtend` of the counter that CSE has shared with the body, are
+  treated as code of the loop.
 - For more than one page, each value in the loop that depends on the
   counter is computed by copies, extends, truncations, adds,
   subtracts, multiplies by a constant, and shifts left by a constant,
@@ -194,6 +233,12 @@ A copy of the 256 bytes of a page-aligned array `OBJ_HP` from
   by another such value or as the address of a 1-byte `Load` or
   `Store`, and each address is a base plus the counter, with a
   coefficient of 1. There are at most four bases.
+- For a nest, both loops are counted loops with constant trip counts H
+  and W, and H * W is at most 65535. The outer loop holds exactly one
+  loop, and its blocks outside the inner loop run in a line and hold
+  only pure instructions, since they then run once. The values that
+  depend on either counter meet the conditions above, and each address,
+  computed in the inner loop, is a base plus `W * y + x`.
 
 ## What it leaves alone
 
@@ -206,6 +251,9 @@ A copy of the 256 bytes of a page-aligned array `OBJ_HP` from
   for a negative bound.
 - More than four bases, since each one takes a 2-byte zero-page
   pointer for the whole loop.
+- A nest whose inner loop covers part of a row, such as `x` from 7 to
+  9, or whose outer loop holds a call, a store, or a branch around the
+  inner loop.
 - A function outside SSA form, where the pass does nothing.
 
 ## Related

@@ -224,6 +224,9 @@ struct Counted {
   // The names of the step's add and of the copies that carry it to the
   // Phi, all in the latch.
   std::set<std::string, std::less<>> step_chain;
+  // The positions in the header of the instructions that only compute
+  // the test. The header's other instructions after the Phi stay.
+  std::set<std::size_t> test;
   // The trip count, a constant from 1 up, or a loop-invariant 16-bit
   // value that may be 0.
   std::optional<std::int64_t> trips;
@@ -328,10 +331,18 @@ class PageLoops {
   std::optional<ir::Type_val> clone(const std::string& name, Instrs& out);
   std::optional<ir::Type_val> emit_sum(const Form& f, const c99::Type_data_type& type,
                                        const std::string& like, Instrs& out);
+  void rebuild_header(const Counted& loop, Instrs head, const std::set<std::string, std::less<>>& drop);
+  std::set<std::pair<int, std::size_t>> control_of(const Counted& loop) const;
+  void start_loop(const PyIntSet& body);
+  bool find_addresses(const PyIntSet& body, const std::set<std::pair<int, std::size_t>>& skip,
+                      std::set<std::string, std::less<>>& derived,
+                      std::set<std::string, std::less<>>& roots);
+  void replace_after(const std::string& iv, const ir::Type_val& value);
   void close_loop(const Counted& loop, const std::string& j, const std::string& jn,
                   const ir::Type_val& end);
   void one_page(const Counted& loop);
   bool page_loop(int header, const PyIntSet& body);
+  bool merge_nest(int header, const PyIntSet& body);
 
   const ir::Function& fn_;
   const PassContext& ctx_;
@@ -504,18 +515,24 @@ std::optional<Counted> PageLoops::counted(int header, const PyIntSet& body) cons
     break;
   }
 
-  // The header's instructions between the Phi and the test only compute
-  // the test.
-  for (std::size_t i = 2; i + 1 < h.instructions.size(); ++i) {
+  // The header's instructions between the Phi and the test are pure. An
+  // instruction read only by the test, or by others read only by the
+  // test, belongs to the test. CSE can leave one that the body reads
+  // too, such as the `ZeroExtend(y)` of a row's address, and that one is
+  // kept with the loop's code.
+  const std::size_t term_at = h.instructions.size() - 1;
+  for (std::size_t i = term_at - 1; i >= 2; --i) {
     const auto& ins = h.instructions[i];
     const std::optional<std::string_view> d = framework::dst_name(ins);
     if (!pure(ins) || !d) {
       return std::nullopt;
     }
-    for (const auto& [ub, _] : uses(*d)) {
-      if (ub != header) {
-        return std::nullopt;
-      }
+    bool test_only = true;
+    for (const auto& [ub, pos] : uses(*d)) {
+      test_only = test_only && ub == header && (pos == term_at || c.test.contains(pos));
+    }
+    if (test_only) {
+      c.test.insert(i);
     }
   }
   const ir::Type_instruction& term = h.instructions.back();
@@ -553,6 +570,21 @@ std::optional<Counted> PageLoops::counted(int header, const PyIntSet& body) cons
     leave = negated(ir::kind(cmp->op));
     a = &cmp->src1;
     b = &cmp->src2;
+  } else if (const auto* m = std::get_if<ir::JumpIfMasked>(&term)) {
+    // A byte counter leaving the loop once any of its top bits is set,
+    // which is how the jump folds write `i < 2^n`: `i < 128` tests bit
+    // 7, and `i < 8` tests `i & 0xF8`.
+    const auto* v = std::get_if<ir::Var>(&m->val);
+    if (m->target != c.exit_label || !m->jump_when_nonzero || v == nullptr || v->name != c.iv ||
+        c.iv_width != 1 || m->mask < 0x80 || m->mask > 0xFE) {
+      return std::nullopt;
+    }
+    const std::int64_t low = 256 - static_cast<std::int64_t>(m->mask);
+    if ((low & (low - 1)) != 0) {
+      return std::nullopt;
+    }
+    c.trips = low;
+    return c;
   } else {
     return std::nullopt;
   }
@@ -927,19 +959,153 @@ void PageLoops::close_loop(const Counted& loop, const std::string& j, const std:
   const ir::Type_val trips =
       loop.trips ? ir::Type_val{*narrow_constant(ir::Constant{.const_ = ir::ConstInt{*loop.trips}}, 2, iv_unsigned)}
                  : ir::Type_val{*loop.trips_var};
-  for (const auto& [ub, at] : uses(loop.iv)) {
+  replace_after(loop.iv, trips);
+}
+
+// Replaces each read of the counter `iv` outside the loop being
+// rewritten with `value`, the counter's value when the loop leaves.
+void PageLoops::replace_after(const std::string& iv, const ir::Type_val& value) {
+  for (const auto& [ub, at] : uses(iv)) {
     if (region_->contains(ub)) {
       continue;
     }
     auto& ins = cfg_.blocks.find(ub)->instructions[at];
     ins = rewrite_uses_in(ins, [&](const ir::Type_val& v) -> std::optional<ir::Type_val> {
             const auto* var = std::get_if<ir::Var>(&v);
-            if (var != nullptr && var->name == loop.iv) {
-              return trips;
+            if (var != nullptr && var->name == iv) {
+              return value;
             }
             return std::nullopt;
           }).value_or(ins);
   }
+}
+
+// Replaces the header of `loop` with its label, then `head`, then the
+// instructions after its Phi that the test doesn't own (`Counted::test`)
+// and that don't define a name in `drop`. The test and the Phi go.
+void PageLoops::rebuild_header(const Counted& loop, Instrs head,
+                               const std::set<std::string, std::less<>>& drop) {
+  BasicBlock& h = *cfg_.blocks.find(loop.header);
+  Instrs out{h.instructions.front()};
+  out.insert(out.end(), std::make_move_iterator(head.begin()), std::make_move_iterator(head.end()));
+  for (std::size_t i = 2; i + 1 < h.instructions.size(); ++i) {
+    const std::optional<std::string_view> d = framework::dst_name(h.instructions[i]);
+    if (!loop.test.contains(i) && !(d && drop.contains(*d))) {
+      out.push_back(std::move(h.instructions[i]));
+    }
+  }
+  h.instructions = std::move(out);
+}
+
+// Returns the positions in `loop`'s header and latch that the rewrite
+// replaces: the header's Phi, its test, and the step of the counter.
+std::set<std::pair<int, std::size_t>> PageLoops::control_of(const Counted& loop) const {
+  std::set<std::pair<int, std::size_t>> skip{{loop.header, 0}, {loop.header, 1}};
+  skip.emplace(loop.header, cfg_.blocks.at(loop.header).instructions.size() - 1);
+  for (const std::size_t i : loop.test) {
+    skip.emplace(loop.header, i);
+  }
+  for (const auto& n : loop.step_chain) {
+    skip.insert(def_at_.at(n));
+  }
+  return skip;
+}
+
+// Clears the state of the last loop and makes `body` the loop being
+// rewritten.
+void PageLoops::start_loop(const PyIntSet& body) {
+  region_ = &body;
+  ranges_.clear();
+  forms_.clear();
+  invariant_.clear();
+  cloned_.clear();
+}
+
+// Finds the values in `body` that depend on the counters in `ranges_`,
+// leaving out the instructions at `skip` (the tests and the steps), and
+// among them the addresses that a 1-byte `Load` or `Store` reads, into
+// `derived` and `roots`. It returns false when such a value is read in
+// any other way, is read outside `body`, or has no `Form`.
+bool PageLoops::find_addresses(const PyIntSet& body, const std::set<std::pair<int, std::size_t>>& skip,
+                               std::set<std::string, std::less<>>& derived,
+                               std::set<std::string, std::less<>>& roots) {
+  for (const auto& [iv, _] : ranges_) {
+    derived.insert(iv);
+  }
+  for (bool grew = true; grew;) {
+    grew = false;
+    for (const auto bid : body.items()) {
+      const auto& instrs = cfg_.blocks.at(static_cast<int>(bid)).instructions;
+      for (std::size_t i = 0; i < instrs.size(); ++i) {
+        if (skip.contains({static_cast<int>(bid), i})) {
+          continue;
+        }
+        const auto& ins = instrs[i];
+        bool reads = false;
+        for (const std::string_view u : uses_in(ins)) {
+          reads = reads || derived.contains(u);
+        }
+        if (!reads || asdl::isa<ir::Load, ir::Store>(ins)) {
+          continue;
+        }
+        const std::optional<std::string_view> d = framework::dst_name(ins);
+        if (!d || !pure(ins)) {
+          return false;
+        }
+        if (derived.insert(std::string(*d)).second) {
+          grew = true;
+        }
+      }
+    }
+  }
+  const auto in_derived = [&](const ir::Type_val& v) {
+    const auto* var = std::get_if<ir::Var>(&v);
+    return var != nullptr && derived.contains(var->name);
+  };
+  for (const auto bid : body.items()) {
+    const auto& instrs = cfg_.blocks.at(static_cast<int>(bid)).instructions;
+    for (std::size_t i = 0; i < instrs.size(); ++i) {
+      if (skip.contains({static_cast<int>(bid), i})) {
+        continue;
+      }
+      if (const auto* l = std::get_if<ir::Load>(&instrs[i]); l != nullptr && in_derived(l->src_ptr)) {
+        if (width(l->dst) != 1) {
+          return false;
+        }
+        roots.insert(std::get<ir::Var>(l->src_ptr).name);
+      } else if (const auto* s = std::get_if<ir::Store>(&instrs[i])) {
+        if (in_derived(s->src)) {
+          return false;
+        }
+        if (in_derived(s->dst_ptr)) {
+          if (width(s->src) != 1) {
+            return false;
+          }
+          roots.insert(std::get<ir::Var>(s->dst_ptr).name);
+        }
+      }
+    }
+  }
+  if (roots.empty()) {
+    return false;
+  }
+  for (const auto& n : derived) {
+    if (ranges_.contains(n)) {
+      if (roots.contains(n)) {
+        return false;
+      }
+      continue;
+    }
+    for (const auto& [ub, _] : uses(n)) {
+      if (!body.contains(ub)) {
+        return false;
+      }
+    }
+    if (!form_of(ir::Var{.name = n})) {
+      return false;
+    }
+  }
+  return true;
 }
 
 // Rewrites the counted loop `loop`, whose trip count is a constant from
@@ -951,13 +1117,12 @@ void PageLoops::one_page(const Counted& loop) {
   const c99::Type_data_type uchar = c99::UChar{};
   const std::string j = fresh(version_base(loop.iv), uchar);
   const std::string jn = fresh(version_base(loop.iv), uchar);
-  BasicBlock& h = *cfg_.blocks.find(loop.header);
-  Instrs head{h.instructions.front(),
-              ir::Phi{.dst = ir::Var{.name = j},
-                      .args = {ir::PhiArg{.pred_label = loop.pre_label, .source = ir::Constant{.const_ = ir::ConstUChar{0}}},
-                               ir::PhiArg{.pred_label = loop.latch_label, .source = ir::Var{.name = jn}}}},
-              ir::ZeroExtend{.src = ir::Var{.name = j}, .dst = ir::Var{.name = loop.iv}}};
-  h.instructions = std::move(head);
+  rebuild_header(loop,
+                 {ir::Phi{.dst = ir::Var{.name = j},
+                          .args = {ir::PhiArg{.pred_label = loop.pre_label, .source = ir::Constant{.const_ = ir::ConstUChar{0}}},
+                                   ir::PhiArg{.pred_label = loop.latch_label, .source = ir::Var{.name = jn}}}},
+                  ir::ZeroExtend{.src = ir::Var{.name = j}, .dst = ir::Var{.name = loop.iv}}},
+                 {});
   close_loop(loop, j, jn, ir::Constant{.const_ = ir::ConstUChar{static_cast<std::uint8_t>(*loop.trips & 0xFF)}});
   const int exit_jump = new_block(fresh_label(), {ir::Jump{.target = loop.exit_label}});
   auto& order = cfg_.block_order;
@@ -996,112 +1161,24 @@ bool PageLoops::page_loop(int header, const PyIntSet& body) {
   if (!loop || loop->iv_width != 2) {
     return false;
   }
-  region_ = &body;
-  ranges_.clear();
-  forms_.clear();
-  invariant_.clear();
-  cloned_.clear();
+  start_loop(body);
   if (loop->trips && *loop->trips <= 256) {
     one_page(*loop);
     return true;
   }
   ranges_.emplace(loop->iv, loop->trips ? std::optional(std::pair<std::int64_t, std::int64_t>{0, *loop->trips - 1})
                                         : std::nullopt);
-
-  // The values that depend on the counter, other than the step and the
-  // test, and the loads and stores through them.
-  std::set<std::string, std::less<>> derived{loop->iv};
-  std::set<std::pair<int, std::size_t>> skip;
-  for (std::size_t i = 0; i < cfg_.blocks.at(header).instructions.size(); ++i) {
-    skip.emplace(header, i);
-  }
-  for (const auto& n : loop->step_chain) {
-    skip.insert(def_at_.at(n));
-  }
+  std::set<std::string, std::less<>> derived;
   std::set<std::string, std::less<>> roots;
-  for (bool grew = true; grew;) {
-    grew = false;
-    for (const auto bid : body.items()) {
-      const auto& instrs = cfg_.blocks.at(static_cast<int>(bid)).instructions;
-      for (std::size_t i = 0; i < instrs.size(); ++i) {
-        if (skip.contains({static_cast<int>(bid), i})) {
-          continue;
-        }
-        const auto& ins = instrs[i];
-        bool reads = false;
-        for (const std::string_view u : uses_in(ins)) {
-          reads = reads || derived.contains(u);
-        }
-        if (!reads) {
-          continue;
-        }
-        if (asdl::isa<ir::Load, ir::Store>(ins)) {
-          continue;
-        }
-        const std::optional<std::string_view> d = framework::dst_name(ins);
-        if (!d || !pure(ins)) {
-          return false;
-        }
-        if (derived.insert(std::string(*d)).second) {
-          grew = true;
-        }
-      }
-    }
-  }
-  for (const auto bid : body.items()) {
-    const auto& instrs = cfg_.blocks.at(static_cast<int>(bid)).instructions;
-    for (std::size_t i = 0; i < instrs.size(); ++i) {
-      if (skip.contains({static_cast<int>(bid), i})) {
-        continue;
-      }
-      const auto& ins = instrs[i];
-      const auto in_derived = [&](const ir::Type_val& v) {
-        const auto* var = std::get_if<ir::Var>(&v);
-        return var != nullptr && derived.contains(var->name);
-      };
-      if (const auto* l = std::get_if<ir::Load>(&ins)) {
-        if (in_derived(l->src_ptr)) {
-          if (width(l->dst) != 1) {
-            return false;
-          }
-          roots.insert(std::get<ir::Var>(l->src_ptr).name);
-        }
-      } else if (const auto* s = std::get_if<ir::Store>(&ins)) {
-        if (in_derived(s->src)) {
-          return false;
-        }
-        if (in_derived(s->dst_ptr)) {
-          if (width(s->src) != 1) {
-            return false;
-          }
-          roots.insert(std::get<ir::Var>(s->dst_ptr).name);
-        }
-      }
-    }
-  }
-  if (roots.empty() || roots.contains(loop->iv)) {
+  if (!find_addresses(body, control_of(*loop), derived, roots)) {
     return false;
   }
-  // Each value derived from the counter is read only in the loop, and
-  // each address is a base plus the counter.
-  for (const auto& n : derived) {
-    if (n == loop->iv) {
-      continue;
-    }
-    for (const auto& [ub, _] : uses(n)) {
-      if (!body.contains(ub)) {
-        return false;
-      }
-    }
-    const std::optional<Form> f = form_of(ir::Var{.name = n});
-    if (!f) {
+  // Each address is a base plus the counter, computed after the header.
+  for (const auto& r : roots) {
+    const Form f = *form_of(ir::Var{.name = r});
+    if (width(ir::Var{.name = r}) != 2 || f.ivs.size() != 1 ||
+        static_cast<std::uint16_t>(f.ivs.begin()->second) != 1 || def_block(r) == header) {
       return false;
-    }
-    if (roots.contains(n)) {
-      if (width(ir::Var{.name = n}) != 2 || f->ivs.size() != 1 ||
-          static_cast<std::uint16_t>(f->ivs.begin()->second) != 1) {
-        return false;
-      }
     }
   }
   using Key = decltype(Form{}.base_key());
@@ -1211,13 +1288,11 @@ bool PageLoops::page_loop(int header, const PyIntSet& body) {
   next.push_back(ir::Binary{.op = ir::Subtract{}, .src1 = ir::Var{.name = po}, .src2 = uc(1), .dst = ir::Var{.name = pn}});
   next.push_back(ir::JumpIfCmp{.op = ir::NotEqual{}, .src1 = ir::Var{.name = pn}, .src2 = uc(0), .target = outer_label});
 
-  // The new header: its label and the byte counter's Phi.
-  BasicBlock& h = *cfg_.blocks.find(header);
-  Instrs head{h.instructions.front(),
-              ir::Phi{.dst = ir::Var{.name = j},
-                      .args = {ir::PhiArg{.pred_label = outer_label, .source = ir::Var{.name = jo}},
-                               ir::PhiArg{.pred_label = loop->latch_label, .source = ir::Var{.name = jn}}}}};
-  h.instructions = std::move(head);
+  rebuild_header(*loop,
+                 {ir::Phi{.dst = ir::Var{.name = j},
+                          .args = {ir::PhiArg{.pred_label = outer_label, .source = ir::Var{.name = jo}},
+                                   ir::PhiArg{.pred_label = loop->latch_label, .source = ir::Var{.name = jn}}}}},
+                 derived);
 
   // The body: each address is its pointer plus the byte counter, and
   // the other values derived from the counter go.
@@ -1264,8 +1339,196 @@ bool PageLoops::page_loop(int header, const PyIntSet& body) {
   return true;
 }
 
+// Merges the loop with `header` and the one loop nested in it into one
+// loop, when together they walk a run of addresses one after another:
+// the inner counter `x` runs from 0 to W - 1, the outer counter `y`
+// from 0 to H - 1, and each address in the inner loop is a base plus
+// `W * y + x`, as `a[y][x]` is for an array of rows of W bytes. The
+// addresses then take the values base + k for k from 0 to H * W - 1 in
+// order, so one counter `k` makes the same accesses in the same order.
+// The inner loop becomes the merged loop, with `k` in place of `x` and
+// `H * W` as its trip count, and the outer loop runs its body once.
+//
+// Around the inner loop, the outer loop may hold only straight-line
+// code whose one effect is the values it computes, such as the address
+// of a row, since that code now runs once. A merged loop of more than
+// 255 passes has a 16-bit `k`, which `page_loop` takes next.
+bool PageLoops::merge_nest(int header, const PyIntSet& body) {
+  const std::vector<std::pair<int, PyIntSet>> loops = tac_cfg::natural_loops(cfg_);
+  const PyIntSet* inner_body = nullptr;
+  int inner_header = -1;
+  for (const auto& [h, b] : loops) {
+    if (h == header || !body.contains(h)) {
+      continue;
+    }
+    if (inner_body != nullptr) {
+      return false;
+    }
+    inner_header = h;
+    inner_body = &b;
+  }
+  if (inner_body == nullptr) {
+    return false;
+  }
+  const std::optional<Counted> outer = counted(header, body);
+  const std::optional<Counted> inner = counted(inner_header, *inner_body);
+  if (!outer || !inner || !outer->trips || !inner->trips || !body.contains(inner->exit) ||
+      !body.contains(inner->pre) || *outer->trips * *inner->trips > 0xFFFF) {
+    return false;
+  }
+  const std::int64_t rows = *outer->trips;
+  const std::int64_t cols = *inner->trips;
+  const std::int64_t total = rows * cols;
+  for (const auto bid : body.items()) {
+    const int b = static_cast<int>(bid);
+    if (b == header || inner_body->contains(b)) {
+      continue;
+    }
+    const BasicBlock& blk = cfg_.blocks.at(b);
+    if (blk.successors.size() != 1) {
+      return false;
+    }
+    for (const auto& ins : blk.instructions) {
+      if (!pure(ins) && !asdl::isa<ir::Label, ir::Jump>(ins)) {
+        return false;
+      }
+    }
+  }
+
+  start_loop(body);
+  ranges_.emplace(outer->iv, std::pair<std::int64_t, std::int64_t>{0, rows - 1});
+  ranges_.emplace(inner->iv, std::pair<std::int64_t, std::int64_t>{0, cols - 1});
+  std::set<std::pair<int, std::size_t>> skip = control_of(*outer);
+  skip.merge(control_of(*inner));
+  std::set<std::string, std::less<>> derived;
+  std::set<std::string, std::less<>> roots;
+  if (!find_addresses(body, skip, derived, roots)) {
+    return false;
+  }
+  for (const auto& r : roots) {
+    const Form f = *form_of(ir::Var{.name = r});
+    const auto coefficient = [&](const std::string& iv) {
+      const auto it = f.ivs.find(iv);
+      return it == f.ivs.end() ? std::uint16_t{0} : static_cast<std::uint16_t>(it->second);
+    };
+    if (width(ir::Var{.name = r}) != 2 || f.ivs.size() != 2 ||
+        coefficient(outer->iv) != static_cast<std::uint16_t>(cols) || coefficient(inner->iv) != 1 ||
+        !inner_body->contains(*def_block(r)) || def_block(r) == inner_header) {
+      return false;
+    }
+  }
+
+  const bool byte_counter = total <= 255;
+  const c99::Type_data_type k_type = byte_counter ? c99::Type_data_type{c99::UChar{}} : c99::Type_data_type{c99::UInt{}};
+  const auto k_const = [&](std::int64_t v) {
+    return byte_counter ? ir::Type_val{ir::Constant{.const_ = ir::ConstUChar{static_cast<std::uint8_t>(v)}}}
+                        : ir::Type_val{ir::Constant{.const_ = ir::ConstUInt{static_cast<std::uint16_t>(v)}}};
+  };
+  // The bases, computed once before the merged loop.
+  Instrs init;
+  std::map<std::string, std::pair<ir::Type_val, std::uint16_t>, std::less<>> base_of;
+  for (const auto& r : roots) {
+    Form f = *form_of(ir::Var{.name = r});
+    f.ivs.clear();
+    // A static object's address plus a constant stays apart, so that the
+    // access is `o+c,X`.
+    std::uint16_t offset = 0;
+    if (byte_counter && f.terms.size() == 1 && f.terms.begin()->first.front() == '&' &&
+        f.terms.begin()->second == 1) {
+      offset = static_cast<std::uint16_t>(f.constant);
+      f.constant = 0;
+    }
+    const std::optional<ir::Type_val> v = emit_sum(f, symbols_.at(r).type, r, init);
+    if (!v) {
+      return false;
+    }
+    base_of.insert_or_assign(r, std::pair{*v, offset});
+  }
+
+  const std::string k = fresh(version_base(inner->iv), k_type);
+  const std::string kn = fresh(version_base(inner->iv), k_type);
+  rebuild_header(*inner,
+                 {ir::Phi{.dst = ir::Var{.name = k},
+                          .args = {ir::PhiArg{.pred_label = inner->pre_label, .source = k_const(0)},
+                                   ir::PhiArg{.pred_label = inner->latch_label, .source = ir::Var{.name = kn}}}}},
+                 derived);
+  cfg_.blocks.find(inner_header)
+      ->instructions.push_back(ir::JumpIfCmp{.op = ir::GreaterOrEqual{},
+                                             .src1 = ir::Var{.name = k},
+                                             .src2 = k_const(total),
+                                             .target = inner->exit_label});
+  rebuild_header(*outer, {}, derived);
+
+  for (const auto bid : body.items()) {
+    const int b = static_cast<int>(bid);
+    if (b == header || b == inner_header) {
+      continue;
+    }
+    BasicBlock& blk = *cfg_.blocks.find(b);
+    Instrs out;
+    for (std::size_t i = 0; i < blk.instructions.size(); ++i) {
+      auto& ins = blk.instructions[i];
+      const std::optional<std::string_view> d = framework::dst_name(ins);
+      const bool last = i + 1 == blk.instructions.size();
+      if (d && (outer->step_chain.contains(*d) || inner->step_chain.contains(*d))) {
+        continue;
+      }
+      if (d && roots.contains(*d)) {
+        const std::string r(*d);
+        const auto& [base, offset] = base_of.at(r);
+        ir::Type_val index = ir::Var{.name = k};
+        if (byte_counter) {
+          const ir::Var z{.name = fresh(r + ".pl", c99::UInt{})};
+          out.push_back(ir::ZeroExtend{.src = ir::Var{.name = k}, .dst = z});
+          index = z;
+        }
+        if (offset == 0) {
+          out.push_back(ir::Binary{.op = ir::Add{}, .src1 = base, .src2 = index, .dst = ir::Var{.name = r}});
+        } else {
+          const ir::Var t{.name = fresh(r + ".pl", symbols_.at(r).type)};
+          out.push_back(ir::Binary{.op = ir::Add{}, .src1 = base, .src2 = index, .dst = t});
+          out.push_back(ir::Binary{.op = ir::Add{}, .src1 = t,
+                                   .src2 = ir::Constant{.const_ = ir::ConstUInt{offset}},
+                                   .dst = ir::Var{.name = r}});
+        }
+        continue;
+      }
+      if (d && derived.contains(*d)) {
+        continue;
+      }
+      if (b == inner->latch && last) {
+        out.push_back(ir::Binary{.op = ir::Add{}, .src1 = ir::Var{.name = k}, .src2 = k_const(1), .dst = ir::Var{.name = kn}});
+      }
+      if (b == outer->latch && last) {
+        out.push_back(ir::Jump{.target = outer->exit_label});
+        continue;
+      }
+      out.push_back(std::move(ins));
+    }
+    if (b == inner->pre) {
+      const bool jumps = !out.empty() && tac_cfg::is_terminator(out.back());
+      out.insert(out.end() - (jumps ? 1 : 0), init.begin(), init.end());
+    }
+    blk.instructions = std::move(out);
+  }
+  // After the merged loop, the outer counter holds its trip count.
+  const bool outer_unsigned = is_unsigned(ir::Var{.name = outer->iv}, &symbols_).value_or(true);
+  const ir::Type_val rows_val{*narrow_constant(ir::Constant{.const_ = ir::ConstInt{rows}},
+                                               outer->iv_width, outer_unsigned)};
+  replace_after(outer->iv, rows_val);
+  return true;
+}
+
+// Merges a nest of loops first, since a merged loop of more than 255
+// passes is a loop for `page_loop` on the next round.
 std::optional<ir::Function> PageLoops::run() {
-  for (const auto& [header, body] : tac_cfg::natural_loops(cfg_)) {
+  const std::vector<std::pair<int, PyIntSet>> loops = tac_cfg::natural_loops(cfg_);
+  for (const auto& [header, body] : loops) {
+    if (merge_nest(header, body)) {
+      return tac_cfg::cfg_to_function(fn_, cfg_);
+    }
+  }
+  for (const auto& [header, body] : loops) {
     if (page_loop(header, body)) {
       return tac_cfg::cfg_to_function(fn_, cfg_);
     }
@@ -1285,6 +1548,49 @@ int first_label_number(const ir::Function& fn) {
   return next;
 }
 
+// Returns `fn` without the Phis whose values nothing but such Phis
+// reads. SSA construction gives a loop's header a Phi for each local
+// declared in its body, such as `t` in `uint8_t t = a[y][x]; ...`, and
+// dead-store elimination drops them only later in the round, after
+// `counted` has refused a header with a Phi besides its counter's.
+ir::Function without_dead_phis(const ir::Function& fn) {
+  std::set<std::string, std::less<>> live;
+  std::map<std::string, const ir::Type_instruction*, std::less<>> phis;
+  std::vector<std::string> work;
+  for (const auto& ins : fn.instructions) {
+    if (const auto* phi = std::get_if<ir::Phi>(&ins)) {
+      phis.emplace(std::get<ir::Var>(phi->dst).name, &ins);
+      continue;
+    }
+    for (const std::string_view u : uses_in(ins)) {
+      if (live.emplace(u).second) {
+        work.emplace_back(u);
+      }
+    }
+  }
+  while (!work.empty()) {
+    const std::string name = std::move(work.back());
+    work.pop_back();
+    const auto it = phis.find(name);
+    if (it == phis.end()) {
+      continue;
+    }
+    for (const std::string_view u : uses_in(*it->second)) {
+      if (live.emplace(u).second) {
+        work.emplace_back(u);
+      }
+    }
+  }
+  framework::Instrs out;
+  for (const auto& ins : fn.instructions) {
+    const auto* phi = std::get_if<ir::Phi>(&ins);
+    if (phi == nullptr || live.contains(std::get<ir::Var>(phi->dst).name)) {
+      out.push_back(ins);
+    }
+  }
+  return framework::with_instructions(fn, std::move(out));
+}
+
 }  // namespace
 
 tac_ast::Function make_page_loops(tac_ast::Function fn, const PassContext& ctx) {
@@ -1294,16 +1600,20 @@ tac_ast::Function make_page_loops(tac_ast::Function fn, const PassContext& ctx) 
   int label_counter = first_label_number(fn);
   // Each rewrite moves blocks and instructions, so the analysis starts
   // again from the new function after each one. A rewritten loop no
-  // longer has a 16-bit counter, so the loop ends.
+  // longer has a 16-bit counter, and a merged nest is one loop, so the
+  // rounds end.
+  ir::Function work = without_dead_phis(fn);
+  bool changed = false;
   for (int round = 0; round < 64; ++round) {
-    PageLoops pass(fn, ctx, label_counter);
+    PageLoops pass(work, ctx, label_counter);
     std::optional<ir::Function> out = pass.run();
     if (!out) {
       break;
     }
-    fn = std::move(*out);
+    work = std::move(*out);
+    changed = true;
   }
-  return fn;
+  return changed ? work : fn;
 }
 
 }  // namespace c6502::passes

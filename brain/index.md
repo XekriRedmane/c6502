@@ -11,6 +11,7 @@
 - [[codebase/generated-files]]
 - [[codebase/git-bash-on-windows]]
 - [[codebase/golden-and-frozen-checks]]
+- [[codebase/grammar-changes]]
 - [[codebase/long-runs-and-scratch-scripts]]
 - [[codebase/mermaid-diagrams]]
 - [[codebase/msbuild-stale-builds]]

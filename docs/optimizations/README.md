@@ -375,7 +375,7 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [CPX and CPY](cpx_cpy_peephole.md). Rewrites `TXA; CMP` or `TYA; CMP` as CPX or CPY when A is dead.
 - [Cross jumping](cross_jump.md). Shares the instructions two blocks end with when both then jump to the same place.
 - [Dead A arithmetic](dead_a_arith.md). Deletes instructions that write only A and flags when neither is read later.
-- [Dead function elimination](dead_functions.md). Drops the `static` functions that nothing calls, directly or through other kept functions, and whose address isn't taken.
+- [Dead function elimination](dead_functions.md). Drops each `static` function that no kept function calls and whose address isn't taken.
 - [Dead label drop](dead_label_drop.md). Deletes labels that no jump, branch, or Phi argument names.
 - [Dead loop elimination](dead_loop_elimination.md). Deletes a side-effect-free loop whose values nothing reads afterward.
 - [Dead static elimination](dead_static.md). Drops internal-linkage static objects that no instruction or initializer references.

@@ -821,10 +821,12 @@ OrderedMap<std::string, ZpLayout> fixed_address_layouts(const tac::Program& prog
   return out;
 }
 
-// A `static` function without a definition here is one that -O inlined
-// or dropped. No other unit defines it, and an extern layout would put
-// an `ext` record for its name in the link metadata, which the linker
-// checks against another unit's function of the same name.
+// Returns whether `fn_decl` is `static`. select_abi gives no extern
+// layout to a `static` function that the unit doesn't define, as when
+// -O inlined or dropped its definition, since no other unit can define
+// it. An extern layout would put an `ext` record for its name in the
+// link metadata, and the linker checks that record against any function
+// of the same name in another unit.
 static bool is_static(const c99::Type_function_decl& fn_decl) {
   return fn_decl.storage_class && isa<c99::Static>(*fn_decl.storage_class);
 }

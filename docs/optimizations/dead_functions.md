@@ -4,17 +4,16 @@
 [cpp/src/passes/optimization/dead_functions.h](../../cpp/src/passes/optimization/dead_functions.h)
 drops each function with internal linkage that no call can reach. It
 runs once over the whole program under `-O`, right after
-[inlining](inline_functions.md), so a function whose last call was
-inlined is counted as uncalled, and before ABI selection, the call
+[inlining](inline_functions.md), and before ABI selection, the call
 graph, zero-page promotion, and the link metadata read the program,
 so none of them name the functions it drops.
 
 A header shared by several units often defines small helpers as
 `static inline` functions, and each unit that includes the header
 gets its own definition of each helper, whether it calls the helper
-or not. A function that a configuration's `#if` no longer calls, or
-whose calls were all inlined, is left the same way. Without the pass,
-each of these is emitted, assembled, and linked.
+or not. A function that a configuration's `#if` no longer calls is
+left the same way. Without the pass, each of these is emitted,
+assembled, and linked.
 
 ## Example
 
@@ -109,8 +108,7 @@ a group of functions that call only each other.
 
 c6502's C has no inline assembly, and no attribute names another
 function, so a call and a use of the address are the only ways for
-the unit's code to reach a function. A function the linker script
-places on purpose has a `section` attribute and is kept.
+the unit's code to reach a function.
 
 ## Results
 
@@ -123,8 +121,8 @@ Runner, and Ali Baba have no static function that nothing calls.
 
 ## When it applies
 
-Under `-O`, also when inlining is turned off. A function is dropped
-when all of these are true.
+The pass runs under `-O`, also when inlining is turned off. A
+function is dropped when all of these are true.
 
 - It has internal linkage (`is_global` is false). That includes the
   `@inline.f` copy of an inline definition, which identifier

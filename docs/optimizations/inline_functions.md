@@ -242,18 +242,18 @@ estimate leaves out the length of the code around a call.
   alone to keep the pass simple.
 - The `inline` specifier doesn't change the choice. The estimate
   already inlines every function whose copies are estimated to take
-  no more bytes than its calls, and the specifier says nothing about
-  bytes.
+  no more bytes than its calls, and the specifier carries no
+  information about size.
 
 ## Where the estimate is wrong
 
 Ultima I's tm.h defines `static inline uint8_t *hgr1_row(uint8_t s)`,
 which returns `HGR_ROW_LO[s] | HGR_ROW_HI[s] << 8`. It compiles to
-11 bytes and an `RTS`, and its optimized TAC costs 10 units, since
-each of its two widenings, its shift, and its OR counts 2. That
-estimates a copy at 30 bytes, where the body is a `TAX`, two `LDA
-abs,X`, and two stores of the result, and its calls stay calls. With every call replaced by the
-expression, tm_attack.c is 31 bytes smaller, because each of its
+11 bytes and an `RTS`, which are a `TAX`, two `LDA abs,X`, and two
+stores of the result. Its optimized TAC costs 10 units, since each of
+its two widenings, its shift, and its OR counts 2, so the estimate
+puts a copy at 30 bytes and the inliner leaves every call of it in
+place. With every call replaced by the expression, tm_attack.c is 31 bytes smaller, because each of its
 three calls changes the result before using it, and tm_render.c is
 10 bytes larger, because its three calls read through the result as
 it is.

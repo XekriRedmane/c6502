@@ -12,9 +12,9 @@ namespace {
 
 namespace ir = ::c6502::tac_ast;
 
-// A function placed in a named section or at an address may be reached
-// by the linker script or by the hardware, such as an interrupt handler
-// that a vector names by address, with no call in the unit.
+// A function placed in a named section or at an address may be entered
+// by a loader or by the hardware with no call in the unit, as an
+// interrupt handler is entered through the address a vector holds.
 bool placed(const std::string& name, const SymbolTable& symbols) {
   const Symbol* sym = symbols.find(name);
   const auto* a = sym == nullptr ? nullptr : std::get_if<FunAttr>(&sym->attrs);

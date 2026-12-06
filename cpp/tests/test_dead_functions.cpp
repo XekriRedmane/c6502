@@ -1,5 +1,5 @@
-// The `-S -O` text of programs with `static` functions that nothing
-// calls, which `drop_dead_functions` leaves out.
+// Checks which `static` functions `drop_dead_functions` leaves out of
+// the `-S -O` text of a program.
 #include <string>
 
 #include "compile_case.h"
@@ -48,8 +48,8 @@ void f(void) { g = 5; }
 
 TEST_CASE("dead_functions: a function called only from dropped functions is dropped too") {
   // `leaf` is called only by `middle`, which nothing calls, and `even`
-  // and `odd` call only each other. None of the four is inlined, since
-  // inlining is off.
+  // and `odd` call only each other. Inlining is off, so that only
+  // `drop_dead_functions` can remove them.
   const std::string text = optimized(R"(
 #include <stdint.h>
 uint8_t g;
@@ -81,8 +81,8 @@ void f(void) { middle(); }
 
 TEST_CASE("dead_functions: a static function whose address is taken is kept") {
   // Neither `by_pointer` nor `by_table` is called directly, but a call
-  // through `hook` or `table` reaches them, and `by_table`'s callee
-  // goes with it.
+  // through `hook` or `table` reaches them. `callee` is kept because
+  // `by_table` calls it.
   const std::string text = optimized(R"(
 #include <stdint.h>
 uint8_t g;

@@ -136,4 +136,29 @@ TEST_CASE("strength_reduction sim: a byte times every byte constant") {
   CHECK(r.return_int() == 0);
 }
 
+TEST_CASE("strength_reduction sim: a byte remainder by 1 stores one byte of zero") {
+  // YARPGen's seed 70485, reduced. The divisor folds to 1 and the
+  // remainder narrows to a byte. The zero that replaced the remainder was
+  // a 2-byte `ConstUInt`, which copy propagation moved into the store, so the store cleared
+  // arr_13[2] as well as arr_13[1]. The result has one base-3 digit per
+  // element, arr_13[0] most significant, which is 1 when the element
+  // still holds 105.
+  CHECK(both_paths(R"c(signed char var_8 = -118;
+unsigned char var_11 = 147;
+unsigned char arr_9[6] = {88, 88, 88, 88, 88, 88};
+unsigned char arr_13[6];
+void test() {
+    for (unsigned char i_2 = ((int)(unsigned char)var_8) - 135; i_2 < ((int)var_11) - 142; i_2 += 2)
+        arr_13[1] = (unsigned char)(((int)arr_9[i_2]) % ((int)(((bool)(signed char)11) || ((bool)(signed char)-36))));
+}
+int main() {
+    for (unsigned i = 0; i < 6; ++i) arr_13[i] = 105;
+    test();
+    int r = 0;
+    for (unsigned i = 0; i < 6; ++i) r = r * 3 + (arr_13[i] == 105);
+    return r;
+}
+)c") == PipelineReturns{283, 283});
+}
+
 }  // namespace c6502::suite

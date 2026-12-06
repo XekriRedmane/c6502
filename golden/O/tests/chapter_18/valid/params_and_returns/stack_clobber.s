@@ -4,20 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __zpabi_strcmp__s2_0	EQU	$80
 __zpabi_strcmp__s2_1	EQU	$81
-__local_test_int_struct__0	EQU	$82
-__local_test_irregular_stack_struct__0	EQU	$82
-__local_test_mixed_struct__0	EQU	$82
-__local_test_one_double_struct__0	EQU	$82
-__local_test_stack_struct__0	EQU	$82
-__local_test_two_doubles_struct__0	EQU	$82
-__local_test_two_int_struct__0	EQU	$82
-__local_test_int_struct__1	EQU	$83
-__local_test_irregular_stack_struct__1	EQU	$83
-__local_test_mixed_struct__1	EQU	$83
-__local_test_one_double_struct__1	EQU	$83
-__local_test_stack_struct__1	EQU	$83
-__local_test_two_doubles_struct__1	EQU	$83
-__local_test_two_int_struct__1	EQU	$83
 __local_test_int_struct__bytes_15	EQU	$84
 __local_test_irregular_stack_struct__bytes_15	EQU	$84
 __local_test_mixed_struct__bytes_15	EQU	$84
@@ -141,17 +127,18 @@ __local_validate_one_int_struct__i_1	EQU	$9C
 __local_validate_one_int_struct__i_0	EQU	$9D
 __local_validate_one_int_struct__code_1	EQU	$9E
 __local_validate_one_int_struct__code_0	EQU	$9F
-__local_return_int_struct__retval_1	EQU	$A0
-__local_return_one_xmm_struct__retval_3	EQU	$A0
-__local_return_one_xmm_struct__retval_2	EQU	$A1
-__local_return_one_xmm_struct__retval_1	EQU	$A2
+__local_return_int_struct__0	EQU	$A2
+__local_return_int_struct__1	EQU	$A3
 __local_return_mixed_struct__retval_2	EQU	$A3
 __local_validate_two_int_struct__0	EQU	$A3
+__local_return_one_xmm_struct__0	EQU	$A4
 __local_validate_one_double_struct__code	EQU	$A4
 __local_validate_two_int_struct__1	EQU	$A4
+__local_return_one_xmm_struct__1	EQU	$A5
 __local_validate_mixed_struct__code	EQU	$A5
+__local_return_mixed_struct__0	EQU	$A6
 __local_validate_two_int_struct__i_1	EQU	$A6
-__local_return_two_xmm_struct__retval_12	EQU	$A7
+__local_return_mixed_struct__1	EQU	$A7
 __local_validate_irregular_stack_struct__0	EQU	$A7
 __local_validate_two_int_struct__i_0	EQU	$A7
 __local_validate_irregular_stack_struct__1	EQU	$A8
@@ -167,23 +154,30 @@ __local_validate_irregular_stack_struct__code_0	EQU	$AD
 __local_validate_stack_bytes__0	EQU	$B0
 __local_validate_stack_struct__0	EQU	$B0
 __local_validate_stack_struct__1	EQU	$B1
-__local_return_two_xmm_struct__retval_1	EQU	$B2
+__local_return_two_int_struct__0	EQU	$B2
 __local_validate_stack_bytes__code_1	EQU	$B2
+__local_return_two_int_struct__1	EQU	$B3
 __local_validate_stack_bytes__code_0	EQU	$B3
 __local_validate_stack_struct__i_1	EQU	$B3
+__local_return_two_xmm_struct__0	EQU	$B4
 __local_validate_stack_struct__i_0	EQU	$B4
+__local_return_two_xmm_struct__1	EQU	$B5
 __local_validate_stack_struct__code_1	EQU	$B5
 __local_validate_stack_struct__code_0	EQU	$B6
+__local_return_irregular_stack_struct__0	EQU	$BA
+__local_return_irregular_stack_struct__1	EQU	$BB
+__local_return_stack_struct__0	EQU	$CC
+__local_return_stack_struct__1	EQU	$CD
 
 ; @zp-link-meta-begin
 ; def main params= locals= indirect=false in_cycle=false
-; def return_int_struct params= locals=__local_return_int_struct__retval_6,__local_return_int_struct__retval_5,__local_return_int_struct__retval_4,__local_return_int_struct__retval_3,__local_return_int_struct__retval_2,__local_return_int_struct__retval_1,__local_return_int_struct__retval_0 indirect=false in_cycle=false
-; def return_irregular_stack_struct params= locals=__local_return_irregular_stack_struct__retval_18,__local_return_irregular_stack_struct__retval_17,__local_return_irregular_stack_struct__retval_16,__local_return_irregular_stack_struct__retval_15,__local_return_irregular_stack_struct__retval_14,__local_return_irregular_stack_struct__retval_13,__local_return_irregular_stack_struct__retval_12,__local_return_irregular_stack_struct__retval_11,__local_return_irregular_stack_struct__retval_10,__local_return_irregular_stack_struct__retval_9,__local_return_irregular_stack_struct__retval_8,__local_return_irregular_stack_struct__retval_7,__local_return_irregular_stack_struct__retval_6,__local_return_irregular_stack_struct__retval_5,__local_return_irregular_stack_struct__retval_4,__local_return_irregular_stack_struct__retval_3,__local_return_irregular_stack_struct__retval_2,__local_return_irregular_stack_struct__retval_1,__local_return_irregular_stack_struct__retval_0 indirect=false in_cycle=false
-; def return_mixed_struct params= locals=__local_return_mixed_struct__retval_8,__local_return_mixed_struct__retval_7,__local_return_mixed_struct__retval_6,__local_return_mixed_struct__retval_5,__local_return_mixed_struct__retval_4,__local_return_mixed_struct__retval_3,__local_return_mixed_struct__retval_2,__local_return_mixed_struct__retval_1,__local_return_mixed_struct__retval_0 indirect=false in_cycle=false
-; def return_one_xmm_struct params= locals=__local_return_one_xmm_struct__retval_7,__local_return_one_xmm_struct__retval_6,__local_return_one_xmm_struct__retval_5,__local_return_one_xmm_struct__retval_4,__local_return_one_xmm_struct__retval_3,__local_return_one_xmm_struct__retval_2,__local_return_one_xmm_struct__retval_1,__local_return_one_xmm_struct__retval_0 indirect=false in_cycle=false
-; def return_stack_struct params= locals=__local_return_stack_struct__retval_27,__local_return_stack_struct__retval_26,__local_return_stack_struct__retval_25,__local_return_stack_struct__retval_24,__local_return_stack_struct__retval_23,__local_return_stack_struct__retval_22,__local_return_stack_struct__retval_21,__local_return_stack_struct__retval_20,__local_return_stack_struct__retval_19,__local_return_stack_struct__retval_18,__local_return_stack_struct__retval_17,__local_return_stack_struct__retval_16,__local_return_stack_struct__retval_15,__local_return_stack_struct__retval_14,__local_return_stack_struct__retval_13,__local_return_stack_struct__retval_12,__local_return_stack_struct__retval_11,__local_return_stack_struct__retval_10,__local_return_stack_struct__retval_9,__local_return_stack_struct__retval_8,__local_return_stack_struct__retval_7,__local_return_stack_struct__retval_6,__local_return_stack_struct__retval_5,__local_return_stack_struct__retval_4,__local_return_stack_struct__retval_3,__local_return_stack_struct__retval_2,__local_return_stack_struct__retval_1,__local_return_stack_struct__retval_0 indirect=false in_cycle=false
-; def return_two_int_struct params= locals=__local_return_two_int_struct__retval_14,__local_return_two_int_struct__retval_13,__local_return_two_int_struct__retval_12,__local_return_two_int_struct__retval_11,__local_return_two_int_struct__retval_10,__local_return_two_int_struct__retval_9,__local_return_two_int_struct__retval_8,__local_return_two_int_struct__retval_7,__local_return_two_int_struct__retval_6,__local_return_two_int_struct__retval_5,__local_return_two_int_struct__retval_4,__local_return_two_int_struct__retval_3,__local_return_two_int_struct__retval_2,__local_return_two_int_struct__retval_1,__local_return_two_int_struct__retval_0 indirect=false in_cycle=false
-; def return_two_xmm_struct params= locals=__local_return_two_xmm_struct__retval_15,__local_return_two_xmm_struct__retval_14,__local_return_two_xmm_struct__retval_13,__local_return_two_xmm_struct__retval_12,__local_return_two_xmm_struct__retval_11,__local_return_two_xmm_struct__retval_10,__local_return_two_xmm_struct__retval_9,__local_return_two_xmm_struct__retval_8,__local_return_two_xmm_struct__retval_7,__local_return_two_xmm_struct__retval_6,__local_return_two_xmm_struct__retval_5,__local_return_two_xmm_struct__retval_4,__local_return_two_xmm_struct__retval_3,__local_return_two_xmm_struct__retval_2,__local_return_two_xmm_struct__retval_1,__local_return_two_xmm_struct__retval_0 indirect=false in_cycle=false
+; def return_int_struct params=__zpabi_return_int_struct__0_0,__zpabi_return_int_struct__0_1 locals=__local_return_int_struct__retval_6,__local_return_int_struct__retval_5,__local_return_int_struct__retval_4,__local_return_int_struct__retval_3,__local_return_int_struct__retval_2,__local_return_int_struct__retval_1,__local_return_int_struct__retval_0,__local_return_int_struct__0,__local_return_int_struct__1 indirect=false in_cycle=false param_regs=A,X
+; def return_irregular_stack_struct params=__zpabi_return_irregular_stack_struct__0_0,__zpabi_return_irregular_stack_struct__0_1 locals=__local_return_irregular_stack_struct__retval_18,__local_return_irregular_stack_struct__retval_17,__local_return_irregular_stack_struct__retval_16,__local_return_irregular_stack_struct__retval_15,__local_return_irregular_stack_struct__retval_14,__local_return_irregular_stack_struct__retval_13,__local_return_irregular_stack_struct__retval_12,__local_return_irregular_stack_struct__retval_11,__local_return_irregular_stack_struct__retval_10,__local_return_irregular_stack_struct__retval_9,__local_return_irregular_stack_struct__retval_8,__local_return_irregular_stack_struct__retval_7,__local_return_irregular_stack_struct__retval_6,__local_return_irregular_stack_struct__retval_5,__local_return_irregular_stack_struct__retval_4,__local_return_irregular_stack_struct__retval_3,__local_return_irregular_stack_struct__retval_2,__local_return_irregular_stack_struct__retval_1,__local_return_irregular_stack_struct__retval_0,__local_return_irregular_stack_struct__0,__local_return_irregular_stack_struct__1 indirect=false in_cycle=false param_regs=A,X
+; def return_mixed_struct params=__zpabi_return_mixed_struct__0_0,__zpabi_return_mixed_struct__0_1 locals=__local_return_mixed_struct__retval_8,__local_return_mixed_struct__retval_7,__local_return_mixed_struct__retval_6,__local_return_mixed_struct__retval_5,__local_return_mixed_struct__retval_4,__local_return_mixed_struct__retval_3,__local_return_mixed_struct__retval_2,__local_return_mixed_struct__retval_1,__local_return_mixed_struct__retval_0,__local_return_mixed_struct__0,__local_return_mixed_struct__1 indirect=false in_cycle=false param_regs=A,X
+; def return_one_xmm_struct params=__zpabi_return_one_xmm_struct__0_0,__zpabi_return_one_xmm_struct__0_1 locals=__local_return_one_xmm_struct__retval_7,__local_return_one_xmm_struct__retval_6,__local_return_one_xmm_struct__retval_5,__local_return_one_xmm_struct__retval_4,__local_return_one_xmm_struct__retval_3,__local_return_one_xmm_struct__retval_2,__local_return_one_xmm_struct__retval_1,__local_return_one_xmm_struct__retval_0,__local_return_one_xmm_struct__0,__local_return_one_xmm_struct__1 indirect=false in_cycle=false param_regs=A,X
+; def return_stack_struct params=__zpabi_return_stack_struct__0_0,__zpabi_return_stack_struct__0_1 locals=__local_return_stack_struct__retval_27,__local_return_stack_struct__retval_26,__local_return_stack_struct__retval_25,__local_return_stack_struct__retval_24,__local_return_stack_struct__retval_23,__local_return_stack_struct__retval_22,__local_return_stack_struct__retval_21,__local_return_stack_struct__retval_20,__local_return_stack_struct__retval_19,__local_return_stack_struct__retval_18,__local_return_stack_struct__retval_17,__local_return_stack_struct__retval_16,__local_return_stack_struct__retval_15,__local_return_stack_struct__retval_14,__local_return_stack_struct__retval_13,__local_return_stack_struct__retval_12,__local_return_stack_struct__retval_11,__local_return_stack_struct__retval_10,__local_return_stack_struct__retval_9,__local_return_stack_struct__retval_8,__local_return_stack_struct__retval_7,__local_return_stack_struct__retval_6,__local_return_stack_struct__retval_5,__local_return_stack_struct__retval_4,__local_return_stack_struct__retval_3,__local_return_stack_struct__retval_2,__local_return_stack_struct__retval_1,__local_return_stack_struct__retval_0,__local_return_stack_struct__0,__local_return_stack_struct__1 indirect=false in_cycle=false param_regs=A,X
+; def return_two_int_struct params=__zpabi_return_two_int_struct__0_0,__zpabi_return_two_int_struct__0_1 locals=__local_return_two_int_struct__retval_14,__local_return_two_int_struct__retval_13,__local_return_two_int_struct__retval_12,__local_return_two_int_struct__retval_11,__local_return_two_int_struct__retval_10,__local_return_two_int_struct__retval_9,__local_return_two_int_struct__retval_8,__local_return_two_int_struct__retval_7,__local_return_two_int_struct__retval_6,__local_return_two_int_struct__retval_5,__local_return_two_int_struct__retval_4,__local_return_two_int_struct__retval_3,__local_return_two_int_struct__retval_2,__local_return_two_int_struct__retval_1,__local_return_two_int_struct__retval_0,__local_return_two_int_struct__0,__local_return_two_int_struct__1 indirect=false in_cycle=false param_regs=A,X
+; def return_two_xmm_struct params=__zpabi_return_two_xmm_struct__0_0,__zpabi_return_two_xmm_struct__0_1 locals=__local_return_two_xmm_struct__retval_15,__local_return_two_xmm_struct__retval_14,__local_return_two_xmm_struct__retval_13,__local_return_two_xmm_struct__retval_12,__local_return_two_xmm_struct__retval_11,__local_return_two_xmm_struct__retval_10,__local_return_two_xmm_struct__retval_9,__local_return_two_xmm_struct__retval_8,__local_return_two_xmm_struct__retval_7,__local_return_two_xmm_struct__retval_6,__local_return_two_xmm_struct__retval_5,__local_return_two_xmm_struct__retval_4,__local_return_two_xmm_struct__retval_3,__local_return_two_xmm_struct__retval_2,__local_return_two_xmm_struct__retval_1,__local_return_two_xmm_struct__retval_0,__local_return_two_xmm_struct__0,__local_return_two_xmm_struct__1 indirect=false in_cycle=false param_regs=A,X
 ; def test_int_struct params= locals=__local_test_int_struct__0,__local_test_int_struct__1,__local_test_int_struct__bytes_15,__local_test_int_struct__bytes_14,__local_test_int_struct__bytes_13,__local_test_int_struct__bytes_12,__local_test_int_struct__bytes_11,__local_test_int_struct__bytes_10,__local_test_int_struct__bytes_9,__local_test_int_struct__bytes_8,__local_test_int_struct__bytes_7,__local_test_int_struct__bytes_6,__local_test_int_struct__bytes_5,__local_test_int_struct__bytes_4,__local_test_int_struct__bytes_3,__local_test_int_struct__bytes_2,__local_test_int_struct__bytes_1,__local_test_int_struct__bytes_0,__local_test_int_struct__addr_%29,__local_test_int_struct__3,__local_test_int_struct__4,__local_test_int_struct__5,__local_test_int_struct__6,__local_test_int_struct__7,__local_test_int_struct__8 indirect=false in_cycle=false
 ; def test_irregular_stack_struct params= locals=__local_test_irregular_stack_struct__0,__local_test_irregular_stack_struct__1,__local_test_irregular_stack_struct__bytes_15,__local_test_irregular_stack_struct__bytes_14,__local_test_irregular_stack_struct__bytes_13,__local_test_irregular_stack_struct__bytes_12,__local_test_irregular_stack_struct__bytes_11,__local_test_irregular_stack_struct__bytes_10,__local_test_irregular_stack_struct__bytes_9,__local_test_irregular_stack_struct__bytes_8,__local_test_irregular_stack_struct__bytes_7,__local_test_irregular_stack_struct__bytes_6,__local_test_irregular_stack_struct__bytes_5,__local_test_irregular_stack_struct__bytes_4,__local_test_irregular_stack_struct__bytes_3,__local_test_irregular_stack_struct__bytes_2,__local_test_irregular_stack_struct__bytes_1,__local_test_irregular_stack_struct__bytes_0,__local_test_irregular_stack_struct__addr_%317,__local_test_irregular_stack_struct__3,__local_test_irregular_stack_struct__4,__local_test_irregular_stack_struct__5,__local_test_irregular_stack_struct__6,__local_test_irregular_stack_struct__7,__local_test_irregular_stack_struct__8,__local_test_irregular_stack_struct__9,__local_test_irregular_stack_struct__10,__local_test_irregular_stack_struct__11,__local_test_irregular_stack_struct__12,__local_test_irregular_stack_struct__13,__local_test_irregular_stack_struct__14,__local_test_irregular_stack_struct__15,__local_test_irregular_stack_struct__16,__local_test_irregular_stack_struct__17,__local_test_irregular_stack_struct__18,__local_test_irregular_stack_struct__19,__local_test_irregular_stack_struct__20 indirect=false in_cycle=false
 ; def test_mixed_struct params= locals=__local_test_mixed_struct__0,__local_test_mixed_struct__1,__local_test_mixed_struct__bytes_15,__local_test_mixed_struct__bytes_14,__local_test_mixed_struct__bytes_13,__local_test_mixed_struct__bytes_12,__local_test_mixed_struct__bytes_11,__local_test_mixed_struct__bytes_10,__local_test_mixed_struct__bytes_9,__local_test_mixed_struct__bytes_8,__local_test_mixed_struct__bytes_7,__local_test_mixed_struct__bytes_6,__local_test_mixed_struct__bytes_5,__local_test_mixed_struct__bytes_4,__local_test_mixed_struct__bytes_3,__local_test_mixed_struct__bytes_2,__local_test_mixed_struct__bytes_1,__local_test_mixed_struct__bytes_0,__local_test_mixed_struct__addr_%167,__local_test_mixed_struct__3,__local_test_mixed_struct__4,__local_test_mixed_struct__5,__local_test_mixed_struct__6,__local_test_mixed_struct__7,__local_test_mixed_struct__8,__local_test_mixed_struct__9,__local_test_mixed_struct__10 indirect=false in_cycle=false
@@ -299,67 +293,23 @@ validate_stack_bytes:
 return_int_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_int_struct__0
+   STX   __local_return_int_struct__1
    LDY   #$00
-   STY   __local_return_int_struct__retval_1
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
+   TYA
+   STA   (__local_return_int_struct__0),Y
    INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   #$00
-   LDY   #$00
-   STA   (DPTR),Y
-   LDA   __local_return_int_struct__retval_1
+   STA   (__local_return_int_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_int_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_int_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_int_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_int_struct__0),Y
    INY
-   STA   (DPTR),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_int_struct__0),Y
    RTS
 
 validate_one_int_struct:
@@ -430,23 +380,8 @@ test_int_struct:
    STA   __local_test_int_struct__bytes_14
    LDA   #$00
    STA   __local_test_int_struct__bytes_15
+   LDX   #>__local_test_int_struct__addr_%29
    LDA   #<__local_test_int_struct__addr_%29
-   STA   __local_test_int_struct__0
-   LDA   #>__local_test_int_struct__addr_%29
-   STA   __local_test_int_struct__1
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_test_int_struct__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_test_int_struct__1
-   INY
-   STA   (SSP),Y
    JSR   return_int_struct
    LDA   __local_test_int_struct__addr_%29
    STA   one_int_struct
@@ -518,93 +453,53 @@ test_int_struct@tail0:
 return_two_int_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_return_two_int_struct__0
+   STX   __local_return_two_int_struct__1
    LDA   #$14
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$15
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$16
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$17
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$18
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$19
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1A
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1C
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1D
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$1F
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$20
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$21
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_int_struct__0),Y
    LDA   #$22
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_two_int_struct__0),Y
    RTS
 
 validate_two_int_struct:
@@ -687,23 +582,8 @@ test_two_int_struct:
    STA   __local_test_two_int_struct__bytes_14
    LDA   #$00
    STA   __local_test_two_int_struct__bytes_15
+   LDX   #>__local_test_two_int_struct__addr_%87
    LDA   #<__local_test_two_int_struct__addr_%87
-   STA   __local_test_two_int_struct__0
-   LDA   #>__local_test_two_int_struct__addr_%87
-   STA   __local_test_two_int_struct__1
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_test_two_int_struct__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_test_two_int_struct__1
-   INY
-   STA   (SSP),Y
    JSR   return_two_int_struct
    LDA   __local_test_two_int_struct__addr_%87
    STA   two_int_struct
@@ -777,116 +657,28 @@ test_two_int_struct:
 return_one_xmm_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_one_xmm_struct__0
+   STX   __local_return_one_xmm_struct__1
    LDY   #$00
-   STY   __local_return_one_xmm_struct__retval_1
-   STY   __local_return_one_xmm_struct__retval_2
-   STY   __local_return_one_xmm_struct__retval_3
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
+   TYA
+   STA   (__local_return_one_xmm_struct__0),Y
    INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   #$00
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
+   STA   (__local_return_one_xmm_struct__0),Y
    INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   __local_return_one_xmm_struct__retval_1
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
+   STA   (__local_return_one_xmm_struct__0),Y
    INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   __local_return_one_xmm_struct__retval_2
-   LDY   #$02
-   STA   (DPTR),Y
+   STA   (__local_return_one_xmm_struct__0),Y
    INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   __local_return_one_xmm_struct__retval_3
-   DEY
-   STA   (DPTR),Y
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   #$00
-   STA   (DPTR),Y
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   (__local_return_one_xmm_struct__0),Y
    LDA   #$50
    INY
-   STA   (DPTR),Y
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   (__local_return_one_xmm_struct__0),Y
    LDA   #$6D
-   LDY   #$06
-   STA   (DPTR),Y
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
    INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   (__local_return_one_xmm_struct__0),Y
    LDA   #$40
-   LDY   #$07
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
    INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_one_xmm_struct__0),Y
    RTS
 
 validate_one_double_struct:
@@ -953,23 +745,8 @@ test_one_double_struct:
    STA   __local_test_one_double_struct__bytes_14
    LDA   #$00
    STA   __local_test_one_double_struct__bytes_15
+   LDX   #>__local_test_one_double_struct__addr_%109
    LDA   #<__local_test_one_double_struct__addr_%109
-   STA   __local_test_one_double_struct__0
-   LDA   #>__local_test_one_double_struct__addr_%109
-   STA   __local_test_one_double_struct__1
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_test_one_double_struct__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_test_one_double_struct__1
-   INY
-   STA   (SSP),Y
    JSR   return_one_xmm_struct
    LDA   __local_test_one_double_struct__addr_%109
    STA   one_double_struct
@@ -1029,98 +806,51 @@ test_one_double_struct:
 return_two_xmm_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_two_xmm_struct__0
+   STX   __local_return_two_xmm_struct__1
    LDY   #$00
-   STY   __local_return_two_xmm_struct__retval_1
    TYA
    STA   __local_return_two_xmm_struct__retval_8
    STY   __local_return_two_xmm_struct__retval_9
-   STA   __local_return_two_xmm_struct__retval_12
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
+   STA   (__local_return_two_xmm_struct__0),Y
    INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   #$00
-   LDY   #$00
-   STA   (DPTR),Y
-   LDA   __local_return_two_xmm_struct__retval_1
+   STA   (__local_return_two_xmm_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    INY
-   STA   (DPTR),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$50
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$6D
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   __local_return_two_xmm_struct__retval_8
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
+   LDY   #$0C
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   __local_return_two_xmm_struct__retval_9
+   LDY   #$09
+   STA   (__local_return_two_xmm_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   LDA   __local_return_two_xmm_struct__retval_12
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$32
-   INY
-   STA   (DPTR),Y
+   LDY   #$0D
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$85
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_xmm_struct__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_two_xmm_struct__0),Y
    RTS
 
 validate_two_doubles_struct:
@@ -1206,23 +936,8 @@ test_two_doubles_struct:
    STA   __local_test_two_doubles_struct__bytes_14
    LDA   #$00
    STA   __local_test_two_doubles_struct__bytes_15
+   LDX   #>__local_test_two_doubles_struct__addr_%137
    LDA   #<__local_test_two_doubles_struct__addr_%137
-   STA   __local_test_two_doubles_struct__0
-   LDA   #>__local_test_two_doubles_struct__addr_%137
-   STA   __local_test_two_doubles_struct__1
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_test_two_doubles_struct__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_test_two_doubles_struct__1
-   INY
-   STA   (SSP),Y
    JSR   return_two_xmm_struct
    LDA   __local_test_two_doubles_struct__addr_%137
    STA   two_doubles_struct
@@ -1298,75 +1013,33 @@ test_two_doubles_struct:
 return_mixed_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_mixed_struct__0
+   STX   __local_return_mixed_struct__1
    LDY   #$00
    STY   __local_return_mixed_struct__retval_2
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$7D
-   LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_return_mixed_struct__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_mixed_struct__0),Y
+   LDY   #$05
+   STA   (__local_return_mixed_struct__0),Y
    LDA   __local_return_mixed_struct__retval_2
+   LDY   #$02
+   STA   (__local_return_mixed_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_mixed_struct__0),Y
    INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_mixed_struct__0),Y
    LDA   #$32
-   INY
-   STA   (DPTR),Y
+   LDY   #$06
+   STA   (__local_return_mixed_struct__0),Y
    LDA   #$85
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_mixed_struct__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_mixed_struct__0),Y
    RTS
 
 validate_mixed_struct:
@@ -1436,23 +1109,8 @@ test_mixed_struct:
    STA   __local_test_mixed_struct__bytes_14
    LDA   #$00
    STA   __local_test_mixed_struct__bytes_15
+   LDX   #>__local_test_mixed_struct__addr_%167
    LDA   #<__local_test_mixed_struct__addr_%167
-   STA   __local_test_mixed_struct__0
-   LDA   #>__local_test_mixed_struct__addr_%167
-   STA   __local_test_mixed_struct__1
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_test_mixed_struct__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_test_mixed_struct__1
-   INY
-   STA   (SSP),Y
    JSR   return_mixed_struct
    LDA   __local_test_mixed_struct__addr_%167
    STA   mixed_struct
@@ -1514,132 +1172,92 @@ test_mixed_struct:
 return_stack_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_return_stack_struct__0
+   STX   __local_return_stack_struct__1
    LDA   #$5A
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$5B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$5C
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$5D
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$5E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$5F
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$60
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$61
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$62
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$63
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$64
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$65
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$66
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$67
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$68
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$69
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6A
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6C
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6D
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$6F
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$70
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$71
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$72
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$73
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$74
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_stack_struct__0),Y
    LDA   #$75
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_stack_struct__0),Y
    RTS
 
 validate_stack_struct:
@@ -1722,23 +1340,8 @@ test_stack_struct:
    STA   __local_test_stack_struct__bytes_14
    LDA   #$00
    STA   __local_test_stack_struct__bytes_15
+   LDX   #>__local_test_stack_struct__addr_%251
    LDA   #<__local_test_stack_struct__addr_%251
-   STA   __local_test_stack_struct__0
-   LDA   #>__local_test_stack_struct__addr_%251
-   STA   __local_test_stack_struct__1
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_test_stack_struct__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_test_stack_struct__1
-   INY
-   STA   (SSP),Y
    JSR   return_stack_struct
    LDA   __local_test_stack_struct__addr_%251
    STA   stack_struct
@@ -1838,105 +1441,65 @@ test_stack_struct:
 return_irregular_stack_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_return_irregular_stack_struct__0
+   STX   __local_return_irregular_stack_struct__1
    LDA   #$46
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$47
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$48
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$49
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4A
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4C
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4D
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$4F
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$50
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$51
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$52
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$53
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$54
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$55
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$56
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$57
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_irregular_stack_struct__0),Y
    LDA   #$58
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_irregular_stack_struct__0),Y
    RTS
 
 validate_irregular_stack_struct:
@@ -2019,23 +1582,8 @@ test_irregular_stack_struct:
    STA   __local_test_irregular_stack_struct__bytes_14
    LDA   #$00
    STA   __local_test_irregular_stack_struct__bytes_15
+   LDX   #>__local_test_irregular_stack_struct__addr_%317
    LDA   #<__local_test_irregular_stack_struct__addr_%317
-   STA   __local_test_irregular_stack_struct__0
-   LDA   #>__local_test_irregular_stack_struct__addr_%317
-   STA   __local_test_irregular_stack_struct__1
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_test_irregular_stack_struct__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_test_irregular_stack_struct__1
-   INY
-   STA   (SSP),Y
    JSR   return_irregular_stack_struct
    LDA   __local_test_irregular_stack_struct__addr_%317
    STA   irregular_stack_struct

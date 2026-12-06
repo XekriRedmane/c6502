@@ -30,34 +30,11 @@ foo:
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 2 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$03
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
    LDA   #$00
    STA   __local_main__i_0
    STA   __local_main__i_1
-   LDY   #$01
-   LDA   (FP),Y
    STA   __local_main__ret
-   INY
-   LDA   (FP),Y
-   TAX
+   LDX   #$00
 .loop@0_start:
    LDA   __local_main__i_0
    SEC
@@ -76,29 +53,6 @@ main:
    JMP   .loop@0_start
 .loop@0_break:
    LDA   __local_main__ret
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$03
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS
 
 @0.x:

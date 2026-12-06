@@ -582,6 +582,8 @@ SplitSpecs split_specifiers(const std::vector<Spec>& specs) {
         throw ParserError("`auto` appears twice in a declaration");
       }
       auto_ = true;
+    } else if (spec.type == t.INLINE) {
+      out.is_inline = true;
     } else {
       Storage s = Storage::kNone;
       if (spec.type == t.STATIC) {

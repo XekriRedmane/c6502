@@ -132,6 +132,18 @@ choice (cpp/src/passes/carry_return_choice.h). Those choices come from
 random streams of their own (`crng`, and `arng` for the attribute),
 so that the rest of a seed's program doesn't depend on them.
 
+About 30% of the other functions return a struct or union, one of
+1 or 2 bytes, which comes back in A (and X), or one of 3 or 7 bytes,
+which comes back through the hidden sret pointer
+([calling_conventions.md](../docs/calling_conventions.md), "Returning
+a struct or union"). A function builds its result member
+by member or as a compound literal, and a caller reads it whole into
+a local, inside a loop or not, or reads one member straight from the
+call. Those choices, and every member's value after the first, come
+from a stream of their own, `srng`. The first member's value is the
+expression the function would return if it returned a scalar, so the
+rest of the seed's program is the same as without them.
+
 In half the seeds that have `rec`, it keeps a 1-byte and a 4-byte
 local live across its recursive call, marked
 `[[c6502::save_hardware_stack]]`, so it gets a private pool and saves

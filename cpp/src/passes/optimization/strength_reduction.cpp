@@ -370,11 +370,10 @@ std::optional<ir::Type_const> zero_for_c99_type(const c99::Type_data_type& t) {
     case TK::ULongLong:
       return ir::ConstULongLong{0};
     case TK::Char:
-      return ir::ConstUInt{0};
-    case TK::SChar:
-      return ir::ConstInt{0};
     case TK::UChar:
-      return ir::ConstUInt{0};
+      return ir::ConstUChar{0};
+    case TK::SChar:
+      return ir::ConstChar{0};
     default:
       return std::nullopt;
   }

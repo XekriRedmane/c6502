@@ -4,6 +4,7 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
 __local_test_copy_from_conditional__small_struct_0	EQU	$82
+__local_test_copy_from_assignment__big_struct_5	EQU	$83
 __local_test_copy_from_conditional__small_struct_4	EQU	$83
 __local_test_copy_from_conditional__small_struct_3	EQU	$84
 __local_test_copy_from_conditional__small_struct_2	EQU	$85
@@ -296,26 +297,30 @@ test_copy_from_conditional:
 test_copy_from_assignment:
    SUBROUTINE
 
-   LDA   #$7F
-   STA   @16.big_struct2
-   STA   @17.small_struct
-   LDA   #$80
-   STA   @16.big_struct2+1
-   STA   @17.small_struct+1
-   LDA   #$3D
-   STA   @16.big_struct2+2
-   STA   @17.small_struct+2
-   LDA   #$3E
-   STA   @16.big_struct2+3
-   STA   @17.small_struct+3
-   LDA   #$F6
-   STA   @16.big_struct2+5
    LDA   #$F5
    STA   @16.big_struct2+6
+   LDA   #$7F
+   STA   @16.big_struct2
+   LDA   #$80
+   STA   @16.big_struct2+1
+   LDA   #$3D
+   STA   @16.big_struct2+2
+   LDA   #$3E
+   STA   @16.big_struct2+3
    LDA   #$3F
    STA   @16.big_struct2+4
-   STA   @17.small_struct+4
-   LDA   #$7F
+   LDA   #$F6
+   STA   @16.big_struct2+5
+   LDA   #$05
+   STA   __local_test_copy_from_assignment__big_struct_5
+.copy@76:
+   DEC   __local_test_copy_from_assignment__big_struct_5
+   LDX   __local_test_copy_from_assignment__big_struct_5
+   LDA   @16.big_struct2,X
+   STA   @17.small_struct,X
+   TXA
+   BNE   .copy@76
+   LDA   @17.small_struct
    CMP   #$7F
    BNE   .test_copy_from_assignment@jthread@9
    LDA   @17.small_struct+1
@@ -354,10 +359,10 @@ test_copy_from_assignment:
    LDA   @16.big_struct2+6
    BPL   .test_copy_from_assignment@jthread@9
    CMP   #$F5
-   BEQ   .if_end@97
+   BEQ   .if_end@98
 .test_copy_from_assignment@jthread@9:
    JMP   test_copy_from_member@tail1
-.if_end@97:
+.if_end@98:
    JMP   test_copy_from_member@tail0
 
 main:
@@ -366,49 +371,49 @@ main:
    JSR   test_copy_from_member
    STX   __local_main__0
    ORA   __local_main__0
-   BNE   .if_end@98
-   JMP   test_copy_from_member@tail0
-.if_end@98:
-   JSR   test_copy_to_member
-   STX   __local_main__0
-   ORA   __local_main__0
    BNE   .if_end@99
-   LDX   #$00
-   LDA   #$02
-   RTS
+   JMP   test_copy_from_member@tail0
 .if_end@99:
-   JSR   test_copy_from_nested_member
+   JSR   test_copy_to_member
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@100
    LDX   #$00
-   LDA   #$03
+   LDA   #$02
    RTS
 .if_end@100:
-   JSR   test_copy_to_nested_member
+   JSR   test_copy_from_nested_member
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@101
    LDX   #$00
-   LDA   #$04
+   LDA   #$03
    RTS
 .if_end@101:
-   JSR   test_copy_from_conditional
+   JSR   test_copy_to_nested_member
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@102
    LDX   #$00
-   LDA   #$06
+   LDA   #$04
    RTS
 .if_end@102:
-   JSR   test_copy_from_assignment
+   JSR   test_copy_from_conditional
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@103
    LDX   #$00
-   LDA   #$07
+   LDA   #$06
    RTS
 .if_end@103:
+   JSR   test_copy_from_assignment
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@104
+   LDX   #$00
+   LDA   #$07
+   RTS
+.if_end@104:
    JMP   test_copy_from_member@tail1
 
 @0.big_struct:

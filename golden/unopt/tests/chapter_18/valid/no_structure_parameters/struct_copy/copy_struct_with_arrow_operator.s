@@ -2824,16 +2824,16 @@ test_copy_to_nested_member_pointer:
 test_mixed_nested_access:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 239 local bytes
+   ; prologue: 0 arg bytes, 237 local bytes
    SEC
    LDA   SSP
-   SBC   #$F1
+   SBC   #$EF
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$F0
+   LDY   #$EE
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -3841,52 +3841,6 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$9F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$A0
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$A1
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$A2
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$A3
-   STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$A4
-   STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$A5
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$A6
-   STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$A7
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (DPTR),Y
-   LDY   #$A8
-   STA   (FP),Y
-   LDY   #$09
-   LDA   (DPTR),Y
-   LDY   #$A9
-   STA   (FP),Y
    CLC
    LDA   FP
    ADC   #$01
@@ -3900,88 +3854,104 @@ test_mixed_nested_access:
    LDA   (FP),Y
    CLC
    ADC   #$02
+   LDY   #$A2
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   ADC   #$00
+   LDY   #$A3
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$A4
+   STA   (FP),Y
+   LDY   #$01
+   LDA   (DPTR),Y
+   LDY   #$A5
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   ADC   #$02
+   LDY   #$A6
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   ADC   #$00
+   LDY   #$A7
+   STA   (FP),Y
+   LDA   #$0A
+   INY
+   STA   (FP),Y
+.copy@23:
+   SEC
+   SBC   #$01
+   LDY   #$A8
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDY   #$9E
+   LDA   (FP),Y
+   CLC
+   LDY   #$A9
+   ADC   (FP),Y
+   LDY   #$AB
+   STA   (FP),Y
+   LDY   #$9F
+   LDA   (FP),Y
+   LDY   #$AA
+   ADC   (FP),Y
    LDY   #$AC
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   ADC   #$00
-   LDY   #$AD
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
+   LDY   #$AD
+   STA   (FP),Y
+   LDY   #$A6
+   LDA   (FP),Y
+   CLC
+   LDY   #$A9
+   ADC   (FP),Y
    LDY   #$AE
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
+   LDY   #$A7
+   LDA   (FP),Y
+   LDY   #$AA
+   ADC   (FP),Y
    LDY   #$AF
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CLC
-   ADC   #$02
-   LDY   #$B0
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   ADC   #$00
-   LDY   #$B1
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$A0
+   LDY   #$AD
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDY   #$A1
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$A2
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
-   LDY   #$A3
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (DPTR),Y
-   LDY   #$A4
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (DPTR),Y
-   LDY   #$A5
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (DPTR),Y
-   LDY   #$A6
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (DPTR),Y
-   LDY   #$A7
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (DPTR),Y
    LDY   #$A8
    LDA   (FP),Y
-   LDY   #$08
-   STA   (DPTR),Y
-   LDY   #$A9
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (DPTR),Y
+   BNE   .copy@23
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$B2
+   LDY   #$B0
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3991,12 +3961,12 @@ test_mixed_nested_access:
    LDA   (FP),Y
    CLC
    ADC   #$02
-   LDY   #$B4
+   LDY   #$B2
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    ADC   #$00
-   LDY   #$B5
+   LDY   #$B3
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -4006,22 +3976,22 @@ test_mixed_nested_access:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   LDY   #$B6
+   LDY   #$B4
    STA   (FP),Y
    LDY   #$01
    LDA   (DPTR),Y
-   LDY   #$B7
+   LDY   #$B5
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    CLC
    ADC   #$02
-   LDY   #$B8
+   LDY   #$B6
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    ADC   #$00
-   LDY   #$B9
+   LDY   #$B7
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -4031,35 +4001,35 @@ test_mixed_nested_access:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   LDY   #$BA
+   LDY   #$B8
    STA   (FP),Y
    LDY   #$01
    LDA   (DPTR),Y
-   LDY   #$BB
+   LDY   #$B9
    STA   (FP),Y
    LDY   #$02
    LDA   (DPTR),Y
-   LDY   #$BC
+   LDY   #$BA
    STA   (FP),Y
    LDY   #$03
    LDA   (DPTR),Y
-   LDY   #$BD
+   LDY   #$BB
    STA   (FP),Y
    LDY   #$04
    LDA   (DPTR),Y
-   LDY   #$BE
+   LDY   #$BC
    STA   (FP),Y
    LDY   #$05
    LDA   (DPTR),Y
-   LDY   #$BF
+   LDY   #$BD
    STA   (FP),Y
    LDY   #$06
    LDA   (DPTR),Y
-   LDY   #$C0
+   LDY   #$BE
    STA   (FP),Y
    LDY   #$07
    LDA   (DPTR),Y
-   LDY   #$C1
+   LDY   #$BF
    STA   (FP),Y
    CMP   #$41
    BNE   .cmp_true@49
@@ -4096,7 +4066,7 @@ test_mixed_nested_access:
 .cmp_true@49:
    LDA   #$01
 .cmp_end@50:
-   LDY   #$C2
+   LDY   #$C0
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4106,12 +4076,12 @@ test_mixed_nested_access:
    INY
    ORA   (FP),Y
    BEQ   .lb_skip@4
-   JMP   .or_true@23
+   JMP   .or_true@24
 .lb_skip@4:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$C4
+   LDY   #$C2
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4121,12 +4091,12 @@ test_mixed_nested_access:
    LDA   (FP),Y
    CLC
    ADC   #$02
-   LDY   #$C6
+   LDY   #$C4
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    ADC   #$00
-   LDY   #$C7
+   LDY   #$C5
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -4136,16 +4106,27 @@ test_mixed_nested_access:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   LDY   #$C8
+   LDY   #$C6
    STA   (FP),Y
    LDY   #$01
    LDA   (DPTR),Y
-   LDY   #$C9
+   LDY   #$C7
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    CLC
    ADC   #$02
+   LDY   #$C8
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   ADC   #$00
+   LDY   #$C9
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   ADC   #$08
    LDY   #$CA
    STA   (FP),Y
    DEY
@@ -4155,28 +4136,17 @@ test_mixed_nested_access:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CLC
-   ADC   #$08
-   LDY   #$CC
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   ADC   #$00
-   LDY   #$CD
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   LDY   #$CE
+   LDY   #$CC
    STA   (FP),Y
    LDY   #$01
    LDA   (DPTR),Y
-   LDY   #$CF
+   LDY   #$CD
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -4187,14 +4157,14 @@ test_mixed_nested_access:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$CF
+   LDY   #$CD
    LDA   (FP),Y
-   LDY   #$D1
+   LDY   #$CF
    CMP   (FP),Y
    BNE   .cmp_true@52
-   LDY   #$CE
+   LDY   #$CC
    LDA   (FP),Y
-   LDY   #$D0
+   LDY   #$CE
    CMP   (FP),Y
    BNE   .cmp_true@52
    LDA   #$00
@@ -4202,7 +4172,7 @@ test_mixed_nested_access:
 .cmp_true@52:
    LDA   #$01
 .cmp_end@53:
-   LDY   #$D2
+   LDY   #$D0
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4211,26 +4181,26 @@ test_mixed_nested_access:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .or_true@23
+   BNE   .or_true@24
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .or_end@24
-.or_true@23:
+   JMP   .or_end@25
+.or_true@24:
    LDA   #$01
-   LDY   #$D4
+   LDY   #$D2
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@24:
-   LDY   #$D4
+.or_end@25:
+   LDY   #$D2
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_end@25
+   BEQ   .if_end@26
    LDX   #$00
    TXA
 
@@ -4240,12 +4210,12 @@ test_mixed_nested_access:
    PHA
    CLC
    LDA   FP
-   ADC   #$F1
+   ADC   #$EF
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$F0
+   LDY   #$EE
    LDA   (FP),Y
    TAX
    INY
@@ -4257,11 +4227,11 @@ test_mixed_nested_access:
    TAX
    PLA
    RTS
-.if_end@25:
+.if_end@26:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$D6
+   LDY   #$D4
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4271,11 +4241,25 @@ test_mixed_nested_access:
    LDA   (FP),Y
    CLC
    ADC   #$02
-   LDY   #$D8
+   LDY   #$D6
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    ADC   #$00
+   LDY   #$D7
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$00
+   LDA   (DPTR),Y
+   LDY   #$D8
+   STA   (FP),Y
+   LDY   #$01
+   LDA   (DPTR),Y
    LDY   #$D9
    STA   (FP),Y
    DEY
@@ -4287,20 +4271,6 @@ test_mixed_nested_access:
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$DA
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$DB
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$DC
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4316,7 +4286,7 @@ test_mixed_nested_access:
 .cmp_true@55:
    LDA   #$01
 .cmp_end@56:
-   LDY   #$DF
+   LDY   #$DD
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4326,12 +4296,12 @@ test_mixed_nested_access:
    INY
    ORA   (FP),Y
    BEQ   .lb_skip@3
-   JMP   .or_true@26
+   JMP   .or_true@27
 .lb_skip@3:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$E1
+   LDY   #$DF
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4341,12 +4311,12 @@ test_mixed_nested_access:
    LDA   (FP),Y
    CLC
    ADC   #$02
-   LDY   #$E3
+   LDY   #$E1
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    ADC   #$00
-   LDY   #$E4
+   LDY   #$E2
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -4356,22 +4326,22 @@ test_mixed_nested_access:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   LDY   #$E5
+   LDY   #$E3
    STA   (FP),Y
    LDY   #$01
    LDA   (DPTR),Y
-   LDY   #$E6
+   LDY   #$E4
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    CLC
    ADC   #$01
-   LDY   #$E7
+   LDY   #$E5
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    ADC   #$00
-   LDY   #$E8
+   LDY   #$E6
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -4381,7 +4351,7 @@ test_mixed_nested_access:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   LDY   #$E9
+   LDY   #$E7
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4397,7 +4367,7 @@ test_mixed_nested_access:
 .cmp_true@57:
    LDA   #$01
 .cmp_end@58:
-   LDY   #$EC
+   LDY   #$EA
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4406,26 +4376,26 @@ test_mixed_nested_access:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .or_true@26
+   BNE   .or_true@27
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .or_end@27
-.or_true@26:
+   JMP   .or_end@28
+.or_true@27:
    LDA   #$01
-   LDY   #$EE
+   LDY   #$EC
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@27:
-   LDY   #$EE
+.or_end@28:
+   LDY   #$EC
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_end@28
+   BEQ   .if_end@29
    LDX   #$00
    TXA
 
@@ -4435,7 +4405,7 @@ test_mixed_nested_access:
    PHA
    CLC
    LDA   FP
-   ADC   #$F1
+   ADC   #$EF
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -4452,7 +4422,7 @@ test_mixed_nested_access:
    TAX
    PLA
    RTS
-.if_end@28:
+.if_end@29:
    LDX   #$00
    LDA   #$01
 
@@ -4462,12 +4432,12 @@ test_mixed_nested_access:
    PHA
    CLC
    LDA   FP
-   ADC   #$F1
+   ADC   #$EF
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$F0
+   LDY   #$EE
    LDA   (FP),Y
    TAX
    INY
@@ -4780,7 +4750,7 @@ test_member_from_cast:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .or_true@29
+   BNE   .or_true@30
    LDY   #$19
    LDA   (FP),Y
    CLC
@@ -4837,26 +4807,26 @@ test_member_from_cast:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .or_true@29
+   BNE   .or_true@30
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .or_end@30
-.or_true@29:
+   JMP   .or_end@31
+.or_true@30:
    LDA   #$01
    LDY   #$31
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@30:
+.or_end@31:
    LDY   #$31
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_end@31
+   BEQ   .if_end@32
    LDX   #$00
    TXA
 
@@ -4883,7 +4853,7 @@ test_member_from_cast:
    TAX
    PLA
    RTS
-.if_end@31:
+.if_end@32:
    LDX   #$00
    LDA   #$01
 
@@ -4958,7 +4928,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_end@32
+   BEQ   .if_end@33
    LDX   #$00
    LDA   #$01
 
@@ -4985,7 +4955,7 @@ main:
    TAX
    PLA
    RTS
-.if_end@32:
+.if_end@33:
    JSR   test_copy_to_member_pointer
    LDY   #$05
    STA   (FP),Y
@@ -5011,7 +4981,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_end@33
+   BEQ   .if_end@34
    LDX   #$00
    LDA   #$02
 
@@ -5038,7 +5008,7 @@ main:
    TAX
    PLA
    RTS
-.if_end@33:
+.if_end@34:
    JSR   test_copy_from_nested_member_pointer
    LDY   #$09
    STA   (FP),Y
@@ -5064,7 +5034,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_end@34
+   BEQ   .if_end@35
    LDX   #$00
    LDA   #$03
 
@@ -5091,7 +5061,7 @@ main:
    TAX
    PLA
    RTS
-.if_end@34:
+.if_end@35:
    JSR   test_copy_to_nested_member_pointer
    LDY   #$0D
    STA   (FP),Y
@@ -5117,7 +5087,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_end@35
+   BEQ   .if_end@36
    LDX   #$00
    LDA   #$04
 
@@ -5144,7 +5114,7 @@ main:
    TAX
    PLA
    RTS
-.if_end@35:
+.if_end@36:
    JSR   test_mixed_nested_access
    LDY   #$11
    STA   (FP),Y
@@ -5170,7 +5140,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_end@36
+   BEQ   .if_end@37
    LDX   #$00
    LDA   #$05
 
@@ -5197,7 +5167,7 @@ main:
    TAX
    PLA
    RTS
-.if_end@36:
+.if_end@37:
    JSR   test_member_from_cast
    LDY   #$15
    STA   (FP),Y
@@ -5223,7 +5193,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_end@37
+   BEQ   .if_end@38
    LDX   #$00
    LDA   #$06
 
@@ -5250,7 +5220,7 @@ main:
    TAX
    PLA
    RTS
-.if_end@37:
+.if_end@38:
    LDX   #$00
    TXA
 

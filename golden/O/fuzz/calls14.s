@@ -31,16 +31,16 @@ __local_main__7	EQU	$8C
 __zpabi_f2__pp_0	EQU	$8C
 __local_main__8	EQU	$8D
 __zpabi_f2__pp_1	EQU	$8D
-__local_f1__0	EQU	$8E
+__local_f1__r	EQU	$8E
 __local_f1__l1	EQU	$8F
-__local_f1__2	EQU	$91
+__local_f1__1	EQU	$91
 __local_f1__box2	EQU	$94
 __local_f2__0	EQU	$97
 __local_f2__1	EQU	$98
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2_0,__zpabi_f0__p2_1 locals= indirect=false in_cycle=false param_regs=,,,,,A,X
-; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p1_2,__zpabi_f1__p1_3 locals=__local_f1__0,__local_f1__l1,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__box2,__local_f1__6,__local_f1__7 indirect=false in_cycle=false
+; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p1_2,__zpabi_f1__p1_3 locals=__local_f1__r,__local_f1__l1,__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__box2,__local_f1__5,__local_f1__6 indirect=false in_cycle=false
 ; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__pp_0,__zpabi_f2__pp_1 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3 indirect=false in_cycle=false carry=true
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10 indirect=false in_cycle=false
 ; call f1 -> f2
@@ -53,7 +53,7 @@ __local_f2__1	EQU	$98
 ; item g1 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g2 size=1 at=auto def=true init=$A8 weight=3
-; runtime hargs_size=32 hargs_need=12
+; runtime hargs_size=32 hargs_need=9
 ; @zp-link-meta-end
 
 f2:
@@ -116,7 +116,7 @@ f1:
 
    LDA   __zpabi_f1__p0_0
    EOR   g1
-   STA   __local_f1__2
+   STA   __local_f1__1
    LDA   __zpabi_f1__p0_1
    EOR   g1+1
    STA   __zpabi_f2__p0_0
@@ -125,9 +125,9 @@ f1:
    STA   __local_f1__l1
    LDA   __zpabi_f1__p0_3
    EOR   g1+3
-   STA   __local_f1__0
+   STA   __local_f1__r
    LDA   #$00
-   CMP   __local_f1__0
+   CMP   __local_f1__r
    BNE   .cmp_end@4
    CMP   __local_f1__l1
    BNE   .cmp_end@4
@@ -135,7 +135,7 @@ f1:
    CMP   __zpabi_f2__p0_0
    BNE   .thread@0
    LDA   g0
-   CMP   __local_f1__2
+   CMP   __local_f1__1
    BEQ   .cmp_true@3
 .thread@0:
    LDA   #$00
@@ -143,12 +143,12 @@ f1:
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
-   STA   __local_f1__2
+   STA   __local_f1__1
    LDA   __zpabi_f1__p0_0
    STA   __local_f1__box2
    LDA   #$00
    STA   __local_f1__box2+1
-   LDA   __local_f1__2
+   LDA   __local_f1__1
    CMP   __zpabi_f1__p0_0
    BNE   .cmp_true@6
    LDA   #$00
@@ -171,12 +171,12 @@ f1:
    STA   __zpabi_f2__pp_1
    JSR   f2
    BCC   .if_else@3
-   LDA   __local_f1__2
+   LDA   __local_f1__1
    CLC
    ADC   #$03
    JMP   .if_end@2
 .if_else@3:
-   LDA   __local_f1__2
+   LDA   __local_f1__1
    EOR   #$05
 .if_end@2:
    CLC
@@ -185,12 +185,7 @@ f1:
    ADC   g2
    STA   g2
    LDA   __zpabi_f1__p0_0
-   STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STA   HARGS+11
+   LDX   #$00
    RTS
 
 f0:

@@ -29,14 +29,15 @@
 //   `Ret` of 0 of the return type is appended (C99 §5.1.2.2.3 gives
 //   that for `main`, and c6502 applies it to every function so that
 //   every TAC function ends in a `Ret`), or `Ret(None)` for a `void`
-//   function or one that returns a struct.
+//   function or one that returns a struct or union.
 // - A declaration `T x = e;` evaluates `e` and copies it into `x`, the
 //   same TAC as the assignment `x = e`, and a bare `T x;` emits nothing.
 //   An aggregate's initializer list is stored into its bytes
 //   (`emit_initializer`).
-// - `return e;` is `Ret(e)`, and in a function that returns a struct it
-//   stores `e` through the hidden `.sret.<name>` parameter, the address
-//   of the caller's return slot, and then is `Ret(None)`.
+// - `return e;` is `Ret(e)`, and in a function that returns through a
+//   hidden sret pointer (`returns_through_sret`) it stores `e` through
+//   the `.sret.<name>` parameter, the address of the caller's return
+//   slot, and then is `Ret(None)`.
 // - `if` evaluates the condition and jumps around the then-branch with
 //   `JumpIfFalse` to `.if_end@N`, or to `.if_else@N` with a `Jump` past
 //   the else-branch.
@@ -85,9 +86,11 @@
 //   `x != 0`, or the low byte of a value that is already 0 or 1.
 // - A call evaluates its arguments in source order and emits a
 //   `FunctionCall`, or an `IndirectCall` through a pointer, into a
-//   temporary of the result type. A call that returns a struct passes
-//   the address of a temporary slot as a hidden first argument. The
-//   builtins lower to TAC operators (`translate_builtin`).
+//   temporary of the result type. A call that returns through the sret
+//   pointer passes the address of a temporary slot as a hidden first
+//   argument, and any other call that returns a struct or union writes
+//   the slot as a scalar call writes its result. The builtins lower to TAC operators
+//   (`translate_builtin`).
 // - `a[i]` is the address `a + i * sizeof *a` and a `Load` through it,
 //   or an `IndexedLoad` of a static array of at most 256 bytes. The type
 //   checker made each decay of an array an `AddressOf`, so `arr[i]` and
@@ -135,6 +138,7 @@
 #include "errors.h"
 #include "fp_arith.h"
 #include "passes/recursion_saves.h"
+#include "passes/type_checker.h"
 #include "pyrepr.h"
 
 namespace c6502::c99_to_tac {
@@ -2072,6 +2076,21 @@ bool Translator::returns_carry_struct(std::string_view fn_name) const {
   return ft != nullptr && asdl::isa<c99::Structure, c99::Union>(strip_quals(*ft->ret));
 }
 
+// Returns whether a function `fn_name` (null for a call through a
+// pointer) that returns `ret` returns it through a hidden sret pointer.
+// A struct or union of 1 or 2 bytes comes back in A (and X) instead,
+// and so does a `return_bool_in_carry` struct, with its flag in the
+// carry.
+bool Translator::returns_through_sret(const Type& ret, const std::string* fn_name) const {
+  if (!asdl::isa<c99::Structure, c99::Union>(strip_quals(ret))) {
+    return false;
+  }
+  if (fn_name != nullptr && returns_carry_struct(*fn_name)) {
+    return false;
+  }
+  return passes::type_checking::register_aggregate_bytes(ret, types) == 0;
+}
+
 // A temporary `%N`, or any name missing from the symbol table, has no
 // c99 qualifier.
 bool Translator::is_volatile_var(std::string_view name) const {
@@ -2136,6 +2155,13 @@ void Translator::write_volatile_var(const std::string& name, const Val& src, Ins
 
 // Lowers `T x = e;` at block scope for an initializer that isn't a list.
 void Translator::init_scalar(const c99::Type_var_decl& vd, Instrs& instrs) {
+  if (copy_by_loop(vd.data_type, true, held_automatically(*vd.init))) {
+    const CopyPlace src = struct_place(*vd.init, instrs);
+    emit_copy_bytes(CopyPlace{.name = vd.name}, src, sizeof_c99(unqualified(vd.data_type), types),
+                    is_volatile_quals(vd.data_type) || is_volatile_quals(data_type_of(*vd.init)),
+                    instrs);
+    return;
+  }
   const Val init_val = translate_value(*vd.init, instrs);
   if (volatile_scalar(c99::Var{.name = vd.name})) {
     write_volatile_var(vd.name, init_val, instrs);
@@ -2213,12 +2239,12 @@ tac::Function Translator::translate_function_decl(const c99::Type_function_decl&
     }
     return c99::Int{};
   }();
-  // A function that returns a struct or union gets a hidden first
+  // A function that returns through the sret pointer gets a hidden first
   // parameter holding the address of the caller's return slot. The
   // body's `return e;` stores `e` through it and returns no value, and
   // the caller passes the slot's address as the first argument.
   std::optional<std::string> sret;
-  if (asdl::isa<c99::Structure, c99::Union>(ret_type) && !returns_carry_struct(fd.name)) {
+  if (returns_through_sret(ret_type, &fd.name)) {
     sret = std::string(".sret.");
     *sret += fd.name;
     symbols.insert_or_assign(*sret, passes::Symbol{.type = c99::Pointer{.referenced_type = ret_type},
@@ -2226,6 +2252,7 @@ tac::Function Translator::translate_function_decl(const c99::Type_function_decl&
   }
   std::optional<std::string> prior = std::move(sret_param);
   sret_param = sret;
+  copy_temps = OrderedMap<std::string, tac::Var>{};
   Instrs instrs;
   translate_block(**fd.body, instrs);
   sret_param = std::move(prior);
@@ -2233,10 +2260,11 @@ tac::Function Translator::translate_function_decl(const c99::Type_function_decl&
   // implicit `return 0`, of the declared return type's class, so that
   // every TAC function ends in a `Ret`. A `void` function returns no
   // value, which is legal to fall off (C99 §6.9.1p12), and so does one
-  // that returns a struct, whose last `return` wrote through the sret
-  // pointer.
+  // that returns a struct or union, since a caller that uses the value
+  // of a call that falls off the end has undefined behavior, whether the
+  // value comes back through the sret pointer or in registers.
   if (instrs.empty() || !std::holds_alternative<tac::Ret>(instrs.back())) {
-    if (std::holds_alternative<c99::Void>(ret_type) || sret) {
+    if (asdl::isa<c99::Void, c99::Structure, c99::Union>(ret_type)) {
       instrs.push_back(tac::Ret{});
     } else {
       instrs.push_back(tac::Ret{.val = tac_const_val(ret_type, 0)});

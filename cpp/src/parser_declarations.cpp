@@ -124,7 +124,22 @@ bool is_simple_type_keyword(const Terminals& t, int k) {
 
 bool is_storage_keyword(const Terminals& t, int k) {
   return k == t.STATIC || k == t.EXTERN || k == t.REGISTER || k == t.TYPEDEF ||
-         k == t.CONSTEXPR || k == t.THREAD_LOCAL || k == t.ALT_THREAD_LOCAL || k == t.AUTO;
+         k == t.CONSTEXPR || k == t.THREAD_LOCAL || k == t.ALT_THREAD_LOCAL || k == t.AUTO ||
+         k == t.INLINE;
+}
+
+// Records a declaration of the function `name` with the specifiers of
+// `split` in `ctx.function_specs`. A definition is always at file scope.
+void note_function(ParseContext& ctx, const std::string& name, const SplitSpecs& split,
+                   bool definition) {
+  ParseContext::FunctionSpecs& f = ctx.function_specs[name];
+  f.any_inline = f.any_inline || split.is_inline;
+  if (definition || ctx.scopes.size() == 1) {
+    f.all_inline = f.all_inline && split.is_inline;
+    f.any_extern = f.any_extern || split.storage == Storage::kExtern;
+    f.any_static = f.any_static || split.storage == Storage::kStatic;
+  }
+  f.defined = f.defined || definition;
 }
 
 // The inline struct and union bodies in `specs`, as StructDecls, each
@@ -946,6 +961,11 @@ Param Declarations::parameter_declaration(std::optional<lark::Token> first) {
                         ", where the only storage-class specifier is `register`");
     }
     const SplitSpecs split = split_specifiers(specs);
+    if (split.is_inline) {
+      throw ParserError("`inline` can't go on " + where +
+                        ", since a function specifier goes only on the declaration of a "
+                        "function (C23 §6.7.5p2)");
+    }
     const bool is_register = split.storage == Storage::kRegister;
     if (split.storage != Storage::kNone && !is_register) {
       throw ParserError("storage class " + repr(storage_name(split.storage)) +
@@ -1299,6 +1319,7 @@ DeclList Declarations::function_decl(const std::optional<Attributes>& prefix,
                         "a typedef (C99 §6.9.1.2)");
     }
     ctx_.declare(a.name, object_binding(ctx_, a.type), ctx_.scopes.front());
+    note_function(ctx_, a.name, split, true);
     if (fa.address) {
       throw ParserError("function " + repr(a.name) +
                         " has `[[c6502::address(...)]]`, which names code that's already at that "
@@ -1477,6 +1498,10 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
     // marks the calls in its initializers.
     const bool hw_stack_save = take_hw_stack_save(prefix);
     if (split.storage == Storage::kTypedef) {
+      if (split.is_inline) {
+        throw ParserError("`inline` can't go on a typedef declaration, since a function "
+                          "specifier goes only on the declaration of a function (C23 §6.7.5p2)");
+      }
       if (hw_stack_save) {
         throw ParserError(
             "`[[c6502::save_hardware_stack]]` applies to the calls in a declaration's "
@@ -1567,6 +1592,7 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
           throw ParserError("storage class 'register' isn't permitted on function declaration " +
                             repr(name));
         }
+        note_function(ctx_, name, split, false);
         // A function declared through a typedef of a function type
         // (`F f;`) has no parameter names.
         if (!param_names) {
@@ -1590,6 +1616,11 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
         fd.noreturn = noreturn;
         out.decls.push_back(ir::FunctionDecl{.function_decl = std::move(fd)});
       } else {
+        if (split.is_inline) {
+          throw ParserError("`inline` can't go on object `" + name +
+                            "`, since a function specifier goes only on the declaration of a "
+                            "function (C23 §6.7.5p2)");
+        }
         const std::optional<AttrList> attr_specs =
             c6502_attributes(attrs, "object", "object declaration `" + name + "`");
         if (is_constexpr) {

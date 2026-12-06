@@ -60,10 +60,10 @@
 */
 #include "tm.h"
 
-/* A constexpr object, since c6502 rejects a constant of an enum with a
- * fixed underlying type as an array's size (tm.h). */
-constexpr uint8_t SPRITE_COUNT = 24;
-constexpr uint8_t NO_IMAGE = 0xFF;
+enum : uint8_t {
+    SPRITE_COUNT = 24,
+    NO_IMAGE = 0xFF,
+};
 
 /* The ways of drawing a sprite (BLIT_VEC). */
 enum : uint8_t {
@@ -264,11 +264,6 @@ void plot_vertex2(uint8_t actor, uint8_t frame, uint8_t count)
 }
 
 /* ---- Drawing ------------------------------------------------------------- */
-
-uint8_t *hgr1_row(uint8_t s)
-{
-    return (uint8_t *)(HGR_ROW_LO[s] | HGR_ROW_HI[s] << 8);
-}
 
 /* One stream of a shape's bytes. A byte at or above a threshold is a
  * pixel byte by itself, and any other starts a run of one value, whose

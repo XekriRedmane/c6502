@@ -9,6 +9,7 @@
 #include "passes/optimization/var_visit.h"
 #include "passes/recursion_saves.h"
 #include "passes/replace_pseudoregisters.h"
+#include "passes/type_checker.h"
 #include "passes/zp_local_allocation.h"
 #include "passes/zp_slot_naming.h"
 #include "pyrepr.h"
@@ -382,9 +383,10 @@ std::vector<std::optional<asdl::Int>> pinned_addrs(const std::string& name,
   return pinned;
 }
 
-bool returns_aggregate_without_carry(const c99::Type_function_decl& fn_decl) {
-  const auto* ft = fun_type_of(fn_decl);
-  return ft != nullptr && isa<c99::Structure, c99::Union>(*ft->ret) && !fn_decl.carry_return;
+// Returns whether `fn_decl` returns its struct or union through a
+// hidden sret pointer (`type_checking::returns_through_sret`).
+bool returns_through_sret(const c99::Type_function_decl& fn_decl, const TypeTable* types) {
+  return type_checking::returns_through_sret(fn_decl.data_type, fn_decl.carry_return, types);
 }
 
 ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_decl,
@@ -407,21 +409,51 @@ ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_
   for (const auto& p : fn_decl.params) {
     names.push_back(p.empty() ? std::nullopt : std::optional<std::string>(p));
   }
-  layout.slot_symbols = param_slot_symbols(name, names, per_param_bytes);
-  layout.param_registers = default_param_registers(
-      name, fn_decl, per_param_bytes, assign_param_registers(fn_decl, per_param_bytes, name));
+  std::vector<std::optional<std::string>> named = assign_param_registers(fn_decl, per_param_bytes, name);
   layout.pinned = pinned_addrs(name, fn_decl, per_param_bytes);
+  if (!returns_through_sret(fn_decl, types)) {
+    layout.slot_symbols = param_slot_symbols(name, names, per_param_bytes);
+    layout.param_registers = default_param_registers(name, fn_decl, per_param_bytes, std::move(named));
+    return layout;
+  }
+  // The hidden sret pointer is the function's first TAC parameter, so
+  // its two bytes come first in the slot names, the registers, and the
+  // pinned addresses. Its addresses go after the declared parameters'.
+  // It takes position 0 in the slot names, so an unnamed declared
+  // parameter is named by its position counted from 1. Like any leading
+  // pointer, the pointer arrives in A and X, unless a parameter is
+  // declared `register` or given a zero-page address, and then it
+  // arrives in its two slots.
+  if (byte_count + 2 > available) {
+    fail("function `" + name + "` declared `[[c6502::zp_abi]]` has " +
+         pyrepr::integer(byte_count) + " parameter bytes and a 2-byte pointer to its result, "
+         "exceeding the " + pyrepr::integer(available) + "-byte ZP window ($" +
+         hex2(window.start) + "-$" + hex2(window.stop - 1) + ")");
+  }
+  layout.addrs.emplace_back(window.start + byte_count);
+  layout.addrs.emplace_back(window.start + byte_count + 1);
+  names.insert(names.begin(), std::nullopt);
+  std::vector<asdl::Int> sizes = per_param_bytes;
+  sizes.insert(sizes.begin(), 2);
+  layout.slot_symbols = param_slot_symbols(name, names, sizes);
+  const bool positional = std::none_of(named.begin(), named.end(),
+                                       [](const auto& r) { return r.has_value(); }) &&
+                          !any_marker(fn_decl.param_registers);
+  named.insert(named.begin(), 2, std::nullopt);
+  if (positional) {
+    named[0] = "A";
+    named[1] = "X";
+  }
+  layout.param_registers = std::move(named);
+  if (!layout.pinned.empty()) {
+    layout.pinned.insert(layout.pinned.begin(), 2, std::nullopt);
+  }
   return layout;
 }
 
 ZpLayout validate_zp_abi(const tac::Function& fn, const c99::Type_function_decl& fn_decl,
                          const NameSet& address_taken, const CallGraph& callgraph,
                          const Pool& pool, const TypeTable* types) {
-  if (returns_aggregate_without_carry(fn_decl)) {
-    fail("function `" + fn.name +
-         "` declared `[[c6502::zp_abi]]` but returns a struct / union; the implicit "
-         "sret-pointer parameter doesn't fit the ZP-layout slot scheme");
-  }
   if (has_indirect_call(fn)) {
     fail("function `" + fn.name +
          "` declared `[[c6502::zp_abi]]` but its body contains an indirect call; the "
@@ -445,11 +477,6 @@ ZpLayout validate_zp_abi(const tac::Function& fn, const c99::Type_function_decl&
 ZpLayout validate_zp_abi_extern(const std::string& name, const c99::Type_function_decl& fn_decl,
                                 const NameSet& address_taken, const Pool& pool,
                                 const TypeTable* types) {
-  if (returns_aggregate_without_carry(fn_decl)) {
-    fail("function `" + name +
-         "` declared `[[c6502::zp_abi]]` but returns a struct / union; the implicit "
-         "sret-pointer parameter doesn't fit the ZP-layout slot scheme");
-  }
   if (address_taken.count(name) != 0) {
     fail("function `" + name +
          "` declared `[[c6502::zp_abi]]` but its address is taken somewhere in the program; "
@@ -574,7 +601,7 @@ NameSet names_used_as_values(const tac::Program& prog, const NameSet& names) {
 
 bool fits_return_registers(const c99::Type_data_type& ret) {
   const auto& t = strip_quals(ret);
-  if (isa<c99::Structure>(t)) {
+  if (isa<c99::Structure, c99::Union>(t)) {
     return true;
   }
   return isa<c99::Void, c99::Char, c99::SChar, c99::UChar, c99::Int, c99::UInt, c99::Pointer>(t);
@@ -767,6 +794,12 @@ OrderedMap<std::string, ZpLayout> fixed_address_layouts(const tac::Program& prog
       fail("zp_abi function `" + name +
            "` has a fixed address but returns a value that doesn't fit in A and X; anything "
            "wider than 2 bytes comes back in HARGS");
+    }
+    if (returns_through_sret(fn_decl, types)) {
+      fail("zp_abi function `" + name +
+           "` has a fixed address but returns a struct or union of more than 2 bytes; that "
+           "comes back through a hidden pointer to the caller's storage, which the code at that "
+           "address doesn't read");
     }
     ZpLayout layout = validate_zp_abi_extern(name, fn_decl, NameSet{}, pool, types);
     std::vector<std::optional<asdl::Int>> pinned = layout.pinned;

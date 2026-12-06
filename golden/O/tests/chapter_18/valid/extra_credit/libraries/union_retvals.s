@@ -125,7 +125,6 @@ __zpabi_test_union_array__u_2	EQU	$82
 __zpabi_test_xmm_and_gp__u_2	EQU	$82
 __zpabi_test_xmm_and_gp_nested__u_2	EQU	$82
 __local_pass_params_and_return_in_mem__result_14	EQU	$83
-__local_return_has_dbl_struct__result_12	EQU	$83
 __zpabi_malloc__size_3	EQU	$83
 __zpabi_pass_borderline_union__i3_1	EQU	$83
 __zpabi_pass_gp_union_in_memory__two_xmm_3	EQU	$83
@@ -243,8 +242,6 @@ __zpabi_test_xmm_and_gp__u_5	EQU	$85
 __zpabi_test_xmm_and_gp_nested__u_5	EQU	$85
 __local_pass_params_and_return_in_mem__result_11	EQU	$86
 __local_return_has_dbl_struct__result_9	EQU	$86
-__local_return_one_double__result_1	EQU	$86
-__local_return_one_int_nested__result_1	EQU	$86
 __local_return_scalar_and_struct__result_2	EQU	$86
 __zpabi_pass_borderline_union__i5_0	EQU	$86
 __zpabi_pass_gp_union_in_memory__two_xmm_6	EQU	$86
@@ -285,6 +282,7 @@ __zpabi_test_xmm_and_gp__u_6	EQU	$86
 __zpabi_test_xmm_and_gp_nested__u_6	EQU	$86
 __local_pass_params_and_return_in_mem__result_10	EQU	$87
 __local_return_has_dbl_struct__result_8	EQU	$87
+__local_return_struct_with_union__0	EQU	$87
 __zpabi_pass_borderline_union__i5_1	EQU	$87
 __zpabi_pass_gp_union_in_memory__two_xmm_7	EQU	$87
 __zpabi_pass_in_mem_first__mem_7	EQU	$87
@@ -320,8 +318,10 @@ __zpabi_test_union_array__u_7	EQU	$87
 __zpabi_test_xmm_and_gp__u_7	EQU	$87
 __zpabi_test_xmm_and_gp_nested__u_7	EQU	$87
 __local_pass_params_and_return_in_mem__result_9	EQU	$88
+__local_return_one_double__0	EQU	$88
+__local_return_one_int_nested__0	EQU	$88
+__local_return_struct_with_union__1	EQU	$88
 __local_return_two_arrs__7	EQU	$88
-__local_return_xmm_and_gp__result_1	EQU	$88
 __zpabi_pass_borderline_union__two_gp_0	EQU	$88
 __zpabi_pass_gp_union_in_memory__two_xmm_8	EQU	$88
 __zpabi_pass_in_mem_first__mem_8	EQU	$88
@@ -351,6 +351,9 @@ __zpabi_test_union_array__u_8	EQU	$88
 __zpabi_test_xmm_and_gp__u_8	EQU	$88
 __zpabi_test_xmm_and_gp_nested__u_8	EQU	$88
 __local_pass_params_and_return_in_mem__result_8	EQU	$89
+__local_return_one_double__1	EQU	$89
+__local_return_one_int_nested__1	EQU	$89
+__local_return_scalar_and_struct__0	EQU	$89
 __local_return_two_arrs__8	EQU	$89
 __zpabi_pass_borderline_union__two_gp_1	EQU	$89
 __zpabi_pass_gp_union_in_memory__two_xmm_9	EQU	$89
@@ -379,7 +382,9 @@ __zpabi_test_uneven_union_array__u_9	EQU	$89
 __zpabi_test_union_array__u_9	EQU	$89
 __zpabi_test_xmm_and_gp__u_9	EQU	$89
 __zpabi_test_xmm_and_gp_nested__u_9	EQU	$89
+__local_return_scalar_and_struct__1	EQU	$8A
 __local_return_two_arrs__9	EQU	$8A
+__local_return_xmm_and_gp__0	EQU	$8A
 __zpabi_pass_borderline_union__two_gp_2	EQU	$8A
 __zpabi_pass_gp_union_in_memory__two_xmm_10	EQU	$8A
 __zpabi_pass_in_mem_first__mem_10	EQU	$8A
@@ -405,6 +410,7 @@ __zpabi_test_two_eightbyte_has_struct__u_10	EQU	$8A
 __zpabi_test_union_array__u_10	EQU	$8A
 __zpabi_test_xmm_and_gp_nested__u_10	EQU	$8A
 __local_return_two_arrs__10	EQU	$8B
+__local_return_xmm_and_gp__1	EQU	$8B
 __zpabi_pass_borderline_union__two_gp_3	EQU	$8B
 __zpabi_pass_gp_union_in_memory__two_xmm_11	EQU	$8B
 __zpabi_pass_in_mem_first__mem_11	EQU	$8B
@@ -474,7 +480,6 @@ __zpabi_test_two_doubles__u_13	EQU	$8D
 __zpabi_test_two_eightbyte_has_struct__u_13	EQU	$8D
 __zpabi_test_union_array__u_13	EQU	$8D
 __zpabi_test_xmm_and_gp_nested__u_13	EQU	$8D
-__local_return_has_dbl_struct__result_1	EQU	$8E
 __local_return_two_arrs__13	EQU	$8E
 __zpabi_pass_borderline_union__two_gp_6	EQU	$8E
 __zpabi_pass_gp_union_in_memory__two_xmm_14	EQU	$8E
@@ -520,6 +525,7 @@ __zpabi_test_two_doubles__u_15	EQU	$8F
 __zpabi_test_two_eightbyte_has_struct__u_15	EQU	$8F
 __zpabi_test_union_array__u_15	EQU	$8F
 __zpabi_test_xmm_and_gp_nested__u_15	EQU	$8F
+__local_return_has_dbl_struct__0	EQU	$90
 __zpabi_pass_borderline_union__two_gp_8	EQU	$90
 __zpabi_pass_gp_union_in_memory__one_gp_struct_0	EQU	$90
 __zpabi_pass_in_mem_first__mem_16	EQU	$90
@@ -530,6 +536,7 @@ __zpabi_test_contains_large_struct__u_16	EQU	$90
 __zpabi_test_contains_union_array__u_16	EQU	$90
 __zpabi_test_lotsa_chars__u_16	EQU	$90
 __zpabi_test_lotsa_doubles__u_16	EQU	$90
+__local_return_has_dbl_struct__1	EQU	$91
 __local_return_two_arrs__result_6	EQU	$91
 __zpabi_pass_borderline_union__two_gp_9	EQU	$91
 __zpabi_pass_gp_union_in_memory__one_gp_struct_1	EQU	$91
@@ -588,12 +595,14 @@ __zpabi_pass_uneven_union_in_memory__mixed_regs_15	EQU	$97
 __zpabi_pass_unions_and_structs__two_xmm_9	EQU	$97
 __zpabi_test_contains_union_array__u_23	EQU	$97
 __zpabi_test_lotsa_doubles__u_23	EQU	$97
+__local_return_two_arrs__16	EQU	$98
 __zpabi_pass_gp_union_in_memory__i3_0	EQU	$98
 __zpabi_pass_in_mem_first__mixed_regs_0	EQU	$98
 __zpabi_pass_mixed_reg_in_memory__d4_0	EQU	$98
 __zpabi_pass_uneven_union_in_memory__one_gp_0	EQU	$98
 __zpabi_pass_unions_and_structs__two_xmm_10	EQU	$98
 __zpabi_test_contains_union_array__u_24	EQU	$98
+__local_return_two_arrs__17	EQU	$99
 __zpabi_pass_gp_union_in_memory__i3_1	EQU	$99
 __zpabi_pass_in_mem_first__mixed_regs_1	EQU	$99
 __zpabi_pass_mixed_reg_in_memory__d4_1	EQU	$99
@@ -637,11 +646,13 @@ __zpabi_pass_mixed_reg_in_memory__d4_7	EQU	$9F
 __zpabi_pass_uneven_union_in_memory__one_gp_7	EQU	$9F
 __zpabi_pass_unions_and_structs__one_gp_1	EQU	$9F
 __zpabi_test_contains_union_array__u_31	EQU	$9F
+__local_return_contains_union_array__0	EQU	$A0
 __zpabi_pass_gp_union_in_memory__one_gp_0	EQU	$A0
 __zpabi_pass_in_mem_first__mixed_regs_8	EQU	$A0
 __zpabi_pass_mixed_reg_in_memory__i1_0	EQU	$A0
 __zpabi_pass_uneven_union_in_memory__uneven_0	EQU	$A0
 __zpabi_pass_unions_and_structs__one_gp_2	EQU	$A0
+__local_return_contains_union_array__1	EQU	$A1
 __zpabi_pass_gp_union_in_memory__one_gp_1	EQU	$A1
 __zpabi_pass_in_mem_first__mixed_regs_9	EQU	$A1
 __zpabi_pass_mixed_reg_in_memory__i1_1	EQU	$A1
@@ -716,14 +727,14 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 
 ; @zp-link-meta-begin
 ; def pass_params_and_return_in_mem params= locals=__local_pass_params_and_return_in_mem__result_17,__local_pass_params_and_return_in_mem__result_16,__local_pass_params_and_return_in_mem__result_15,__local_pass_params_and_return_in_mem__result_14,__local_pass_params_and_return_in_mem__result_13,__local_pass_params_and_return_in_mem__result_12,__local_pass_params_and_return_in_mem__result_11,__local_pass_params_and_return_in_mem__result_10,__local_pass_params_and_return_in_mem__result_9,__local_pass_params_and_return_in_mem__result_8,__local_pass_params_and_return_in_mem__result_7,__local_pass_params_and_return_in_mem__result_6,__local_pass_params_and_return_in_mem__result_5,__local_pass_params_and_return_in_mem__result_4,__local_pass_params_and_return_in_mem__result_3,__local_pass_params_and_return_in_mem__result_2,__local_pass_params_and_return_in_mem__result_1,__local_pass_params_and_return_in_mem__result_0 indirect=false in_cycle=false
-; def return_contains_union_array params= locals=__local_return_contains_union_array__result_31,__local_return_contains_union_array__result_30,__local_return_contains_union_array__result_29,__local_return_contains_union_array__result_28,__local_return_contains_union_array__result_27,__local_return_contains_union_array__result_26,__local_return_contains_union_array__result_25,__local_return_contains_union_array__result_24,__local_return_contains_union_array__result_23,__local_return_contains_union_array__result_22,__local_return_contains_union_array__result_21,__local_return_contains_union_array__result_20,__local_return_contains_union_array__result_19,__local_return_contains_union_array__result_18,__local_return_contains_union_array__result_17,__local_return_contains_union_array__result_16,__local_return_contains_union_array__result_15,__local_return_contains_union_array__result_14,__local_return_contains_union_array__result_13,__local_return_contains_union_array__result_12,__local_return_contains_union_array__result_11,__local_return_contains_union_array__result_10,__local_return_contains_union_array__result_9,__local_return_contains_union_array__result_8,__local_return_contains_union_array__result_7,__local_return_contains_union_array__result_6,__local_return_contains_union_array__result_5,__local_return_contains_union_array__result_4,__local_return_contains_union_array__result_3,__local_return_contains_union_array__result_2,__local_return_contains_union_array__result_1,__local_return_contains_union_array__result_0 indirect=false in_cycle=false
-; def return_has_dbl_struct params= locals=__local_return_has_dbl_struct__result_15,__local_return_has_dbl_struct__result_14,__local_return_has_dbl_struct__result_13,__local_return_has_dbl_struct__result_12,__local_return_has_dbl_struct__result_11,__local_return_has_dbl_struct__result_10,__local_return_has_dbl_struct__result_9,__local_return_has_dbl_struct__result_8,__local_return_has_dbl_struct__result_7,__local_return_has_dbl_struct__result_6,__local_return_has_dbl_struct__result_5,__local_return_has_dbl_struct__result_4,__local_return_has_dbl_struct__result_3,__local_return_has_dbl_struct__result_2,__local_return_has_dbl_struct__result_1,__local_return_has_dbl_struct__result_0 indirect=false in_cycle=false
-; def return_one_double params= locals=__local_return_one_double__result_7,__local_return_one_double__result_6,__local_return_one_double__result_5,__local_return_one_double__result_4,__local_return_one_double__result_3,__local_return_one_double__result_2,__local_return_one_double__result_1,__local_return_one_double__result_0 indirect=false in_cycle=false
-; def return_one_int_nested params= locals=__local_return_one_int_nested__result_7,__local_return_one_int_nested__result_6,__local_return_one_int_nested__result_5,__local_return_one_int_nested__result_4,__local_return_one_int_nested__result_3,__local_return_one_int_nested__result_2,__local_return_one_int_nested__result_1,__local_return_one_int_nested__result_0 indirect=false in_cycle=false
-; def return_scalar_and_struct params= locals=__local_return_scalar_and_struct__result_8,__local_return_scalar_and_struct__result_7,__local_return_scalar_and_struct__result_6,__local_return_scalar_and_struct__result_5,__local_return_scalar_and_struct__result_4,__local_return_scalar_and_struct__result_3,__local_return_scalar_and_struct__result_2,__local_return_scalar_and_struct__result_1,__local_return_scalar_and_struct__result_0 indirect=false in_cycle=false
-; def return_struct_with_union params= locals=__local_return_struct_with_union__result_6,__local_return_struct_with_union__result_5,__local_return_struct_with_union__result_4,__local_return_struct_with_union__result_3,__local_return_struct_with_union__result_2,__local_return_struct_with_union__result_1,__local_return_struct_with_union__result_0 indirect=false in_cycle=false
-; def return_two_arrs params= locals=__local_return_two_arrs__result_0,__local_return_two_arrs__0,__local_return_two_arrs__1,__local_return_two_arrs__2,__local_return_two_arrs__3,__local_return_two_arrs__4,__local_return_two_arrs__5,__local_return_two_arrs__6,__local_return_two_arrs__7,__local_return_two_arrs__8,__local_return_two_arrs__9,__local_return_two_arrs__10,__local_return_two_arrs__11,__local_return_two_arrs__12,__local_return_two_arrs__13,__local_return_two_arrs__14,__local_return_two_arrs__result_7,__local_return_two_arrs__result_6,__local_return_two_arrs__result_5,__local_return_two_arrs__result_4,__local_return_two_arrs__result_3,__local_return_two_arrs__result_2,__local_return_two_arrs__result_1,__local_return_two_arrs__15 indirect=false in_cycle=false
-; def return_xmm_and_gp params= locals=__local_return_xmm_and_gp__result_9,__local_return_xmm_and_gp__result_8,__local_return_xmm_and_gp__result_7,__local_return_xmm_and_gp__result_6,__local_return_xmm_and_gp__result_5,__local_return_xmm_and_gp__result_4,__local_return_xmm_and_gp__result_3,__local_return_xmm_and_gp__result_2,__local_return_xmm_and_gp__result_1,__local_return_xmm_and_gp__result_0 indirect=false in_cycle=false
+; def return_contains_union_array params=__zpabi_return_contains_union_array__0_0,__zpabi_return_contains_union_array__0_1 locals=__local_return_contains_union_array__result_31,__local_return_contains_union_array__result_30,__local_return_contains_union_array__result_29,__local_return_contains_union_array__result_28,__local_return_contains_union_array__result_27,__local_return_contains_union_array__result_26,__local_return_contains_union_array__result_25,__local_return_contains_union_array__result_24,__local_return_contains_union_array__result_23,__local_return_contains_union_array__result_22,__local_return_contains_union_array__result_21,__local_return_contains_union_array__result_20,__local_return_contains_union_array__result_19,__local_return_contains_union_array__result_18,__local_return_contains_union_array__result_17,__local_return_contains_union_array__result_16,__local_return_contains_union_array__result_15,__local_return_contains_union_array__result_14,__local_return_contains_union_array__result_13,__local_return_contains_union_array__result_12,__local_return_contains_union_array__result_11,__local_return_contains_union_array__result_10,__local_return_contains_union_array__result_9,__local_return_contains_union_array__result_8,__local_return_contains_union_array__result_7,__local_return_contains_union_array__result_6,__local_return_contains_union_array__result_5,__local_return_contains_union_array__result_4,__local_return_contains_union_array__result_3,__local_return_contains_union_array__result_2,__local_return_contains_union_array__result_1,__local_return_contains_union_array__result_0,__local_return_contains_union_array__0,__local_return_contains_union_array__1 indirect=false in_cycle=false param_regs=A,X
+; def return_has_dbl_struct params=__zpabi_return_has_dbl_struct__0_0,__zpabi_return_has_dbl_struct__0_1 locals=__local_return_has_dbl_struct__result_15,__local_return_has_dbl_struct__result_14,__local_return_has_dbl_struct__result_13,__local_return_has_dbl_struct__result_12,__local_return_has_dbl_struct__result_11,__local_return_has_dbl_struct__result_10,__local_return_has_dbl_struct__result_9,__local_return_has_dbl_struct__result_8,__local_return_has_dbl_struct__result_7,__local_return_has_dbl_struct__result_6,__local_return_has_dbl_struct__result_5,__local_return_has_dbl_struct__result_4,__local_return_has_dbl_struct__result_3,__local_return_has_dbl_struct__result_2,__local_return_has_dbl_struct__result_1,__local_return_has_dbl_struct__result_0,__local_return_has_dbl_struct__0,__local_return_has_dbl_struct__1 indirect=false in_cycle=false param_regs=A,X
+; def return_one_double params=__zpabi_return_one_double__0_0,__zpabi_return_one_double__0_1 locals=__local_return_one_double__result_7,__local_return_one_double__result_6,__local_return_one_double__result_5,__local_return_one_double__result_4,__local_return_one_double__result_3,__local_return_one_double__result_2,__local_return_one_double__result_1,__local_return_one_double__result_0,__local_return_one_double__0,__local_return_one_double__1 indirect=false in_cycle=false param_regs=A,X
+; def return_one_int_nested params=__zpabi_return_one_int_nested__0_0,__zpabi_return_one_int_nested__0_1 locals=__local_return_one_int_nested__result_7,__local_return_one_int_nested__result_6,__local_return_one_int_nested__result_5,__local_return_one_int_nested__result_4,__local_return_one_int_nested__result_3,__local_return_one_int_nested__result_2,__local_return_one_int_nested__result_1,__local_return_one_int_nested__result_0,__local_return_one_int_nested__0,__local_return_one_int_nested__1 indirect=false in_cycle=false param_regs=A,X
+; def return_scalar_and_struct params=__zpabi_return_scalar_and_struct__0_0,__zpabi_return_scalar_and_struct__0_1 locals=__local_return_scalar_and_struct__result_8,__local_return_scalar_and_struct__result_7,__local_return_scalar_and_struct__result_6,__local_return_scalar_and_struct__result_5,__local_return_scalar_and_struct__result_4,__local_return_scalar_and_struct__result_3,__local_return_scalar_and_struct__result_2,__local_return_scalar_and_struct__result_1,__local_return_scalar_and_struct__result_0,__local_return_scalar_and_struct__0,__local_return_scalar_and_struct__1 indirect=false in_cycle=false param_regs=A,X
+; def return_struct_with_union params=__zpabi_return_struct_with_union__0_0,__zpabi_return_struct_with_union__0_1 locals=__local_return_struct_with_union__result_6,__local_return_struct_with_union__result_5,__local_return_struct_with_union__result_4,__local_return_struct_with_union__result_3,__local_return_struct_with_union__result_2,__local_return_struct_with_union__result_1,__local_return_struct_with_union__result_0,__local_return_struct_with_union__0,__local_return_struct_with_union__1 indirect=false in_cycle=false param_regs=A,X
+; def return_two_arrs params=__zpabi_return_two_arrs__0_0,__zpabi_return_two_arrs__0_1 locals=__local_return_two_arrs__result_0,__local_return_two_arrs__0,__local_return_two_arrs__1,__local_return_two_arrs__2,__local_return_two_arrs__3,__local_return_two_arrs__4,__local_return_two_arrs__5,__local_return_two_arrs__6,__local_return_two_arrs__7,__local_return_two_arrs__8,__local_return_two_arrs__9,__local_return_two_arrs__10,__local_return_two_arrs__11,__local_return_two_arrs__12,__local_return_two_arrs__13,__local_return_two_arrs__14,__local_return_two_arrs__result_7,__local_return_two_arrs__result_6,__local_return_two_arrs__result_5,__local_return_two_arrs__result_4,__local_return_two_arrs__result_3,__local_return_two_arrs__result_2,__local_return_two_arrs__result_1,__local_return_two_arrs__15,__local_return_two_arrs__16,__local_return_two_arrs__17 indirect=false in_cycle=false param_regs=A,X
+; def return_xmm_and_gp params=__zpabi_return_xmm_and_gp__0_0,__zpabi_return_xmm_and_gp__0_1 locals=__local_return_xmm_and_gp__result_9,__local_return_xmm_and_gp__result_8,__local_return_xmm_and_gp__result_7,__local_return_xmm_and_gp__result_6,__local_return_xmm_and_gp__result_5,__local_return_xmm_and_gp__result_4,__local_return_xmm_and_gp__result_3,__local_return_xmm_and_gp__result_2,__local_return_xmm_and_gp__result_1,__local_return_xmm_and_gp__result_0,__local_return_xmm_and_gp__0,__local_return_xmm_and_gp__1 indirect=false in_cycle=false param_regs=A,X
 ; ext exit params=__zpabi_exit__status_0,__zpabi_exit__status_1 param_regs=A,X
 ; ext malloc params=__zpabi_malloc__size_0,__zpabi_malloc__size_1,__zpabi_malloc__size_2,__zpabi_malloc__size_3
 ; ext pass_borderline_union params=__zpabi_pass_borderline_union__i1_0,__zpabi_pass_borderline_union__i1_1,__zpabi_pass_borderline_union__i2_0,__zpabi_pass_borderline_union__i2_1,__zpabi_pass_borderline_union__i3_0,__zpabi_pass_borderline_union__i3_1,__zpabi_pass_borderline_union__i4_0,__zpabi_pass_borderline_union__i4_1,__zpabi_pass_borderline_union__i5_0,__zpabi_pass_borderline_union__i5_1,__zpabi_pass_borderline_union__two_gp_0,__zpabi_pass_borderline_union__two_gp_1,__zpabi_pass_borderline_union__two_gp_2,__zpabi_pass_borderline_union__two_gp_3,__zpabi_pass_borderline_union__two_gp_4,__zpabi_pass_borderline_union__two_gp_5,__zpabi_pass_borderline_union__two_gp_6,__zpabi_pass_borderline_union__two_gp_7,__zpabi_pass_borderline_union__two_gp_8,__zpabi_pass_borderline_union__two_gp_9,__zpabi_pass_borderline_union__two_gp_10 param_regs=A,X,,,,,,,,,,,,,,,,,,,
@@ -781,631 +792,327 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 return_one_double:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_one_double__0
+   STX   __local_return_one_double__1
    LDY   #$00
-   STY   __local_return_one_double__result_1
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
+   TYA
+   STA   (__local_return_one_double__0),Y
    INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   #$00
-   LDY   #$00
-   STA   (DPTR),Y
-   LDA   __local_return_one_double__result_1
+   STA   (__local_return_one_double__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_double__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_double__0),Y
    INY
-   STA   (DPTR),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_double__0),Y
    LDA   #$B0
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_double__0),Y
    LDA   #$6E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_double__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_one_double__0),Y
    RTS
 
 return_one_int_nested:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_one_int_nested__0
+   STX   __local_return_one_int_nested__1
    LDY   #$00
-   STY   __local_return_one_int_nested__result_1
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
+   TYA
+   STA   (__local_return_one_int_nested__0),Y
    INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   #$00
-   LDY   #$00
-   STA   (DPTR),Y
-   LDA   __local_return_one_int_nested__result_1
+   STA   (__local_return_one_int_nested__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_int_nested__0),Y
    INY
-   STA   (DPTR),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_int_nested__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_int_nested__0),Y
    LDA   #$4A
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_int_nested__0),Y
    LDA   #$C3
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_one_int_nested__0),Y
    LDA   #$C0
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_one_int_nested__0),Y
    RTS
 
 return_has_dbl_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_has_dbl_struct__0
+   STX   __local_return_has_dbl_struct__1
    LDY   #$00
-   STY   __local_return_has_dbl_struct__result_1
    TYA
    STA   __local_return_has_dbl_struct__result_8
    STY   __local_return_has_dbl_struct__result_9
-   STA   __local_return_has_dbl_struct__result_12
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
+   STA   (__local_return_has_dbl_struct__0),Y
    INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   #$00
-   LDY   #$00
-   STA   (DPTR),Y
-   LDA   __local_return_has_dbl_struct__result_1
+   STA   (__local_return_has_dbl_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    INY
-   STA   (DPTR),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    LDA   #$4A
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    LDA   #$93
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    LDA   __local_return_has_dbl_struct__result_8
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
+   LDY   #$0C
+   STA   (__local_return_has_dbl_struct__0),Y
    LDA   __local_return_has_dbl_struct__result_9
+   LDY   #$09
+   STA   (__local_return_has_dbl_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   LDA   __local_return_has_dbl_struct__result_12
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    LDA   #$85
-   INY
-   STA   (DPTR),Y
+   LDY   #$0D
+   STA   (__local_return_has_dbl_struct__0),Y
    LDA   #$BA
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_has_dbl_struct__0),Y
    LDA   #$40
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_has_dbl_struct__0),Y
    RTS
 
 return_two_arrs:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_two_arrs__16
+   STX   __local_return_two_arrs__17
    LDY   #$00
    STY   __local_return_two_arrs__result_1
    DEY
    STY   __local_return_two_arrs__result_6
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
-   LDY   #$00
-   STA   (DPTR),Y
+   INY
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__result_1
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   #$FC
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   #$FF
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
+   LDY   #$07
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__result_6
-   INY
-   STA   (DPTR),Y
-   LDA   #$FF
-   INY
-   STA   (DPTR),Y
+   DEY
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__7
-   INY
-   STA   (DPTR),Y
+   LDY   #$08
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__8
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__9
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__10
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__11
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__12
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__13
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__14
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_two_arrs__16),Y
    RTS
 
 return_scalar_and_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_scalar_and_struct__0
+   STX   __local_return_scalar_and_struct__1
    LDY   #$00
    STY   __local_return_scalar_and_struct__result_2
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$8D
-   LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_scalar_and_struct__0),Y
+   LDY   #$04
+   STA   (__local_return_scalar_and_struct__0),Y
    LDA   __local_return_scalar_and_struct__result_2
+   LDY   #$02
+   STA   (__local_return_scalar_and_struct__0),Y
    INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$72
-   INY
-   STA   (DPTR),Y
+   LDY   #$05
+   STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$20
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$0B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$41
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_scalar_and_struct__0),Y
    RTS
 
 return_xmm_and_gp:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_xmm_and_gp__0
+   STX   __local_return_xmm_and_gp__1
    LDY   #$00
-   STY   __local_return_xmm_and_gp__result_1
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
+   TYA
+   STA   (__local_return_xmm_and_gp__0),Y
    INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   #$00
-   LDY   #$00
-   STA   (DPTR),Y
-   LDA   __local_return_xmm_and_gp__result_1
+   STA   (__local_return_xmm_and_gp__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_xmm_and_gp__0),Y
    INY
-   STA   (DPTR),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_xmm_and_gp__0),Y
    LDA   #$04
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_xmm_and_gp__0),Y
    LDA   #$6A
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_xmm_and_gp__0),Y
    LDA   #$E8
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_xmm_and_gp__0),Y
    LDA   #$C0
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_xmm_and_gp__0),Y
    LDA   #$48
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_xmm_and_gp__0),Y
    LDA   #$F4
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_xmm_and_gp__0),Y
    RTS
 
 return_contains_union_array:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_contains_union_array__0
+   STX   __local_return_contains_union_array__1
    LDY   #$99
    STY   __local_return_contains_union_array__result_2
    LDY   #$33
    STY   __local_return_contains_union_array__result_9
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$9A
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$99
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
+   LDY   #$05
+   STA   (__local_return_contains_union_array__0),Y
    LDA   __local_return_contains_union_array__result_2
+   LDY   #$02
+   STA   (__local_return_contains_union_array__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   LDA   #$99
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$C9
-   INY
-   STA   (DPTR),Y
+   LDY   #$06
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$BF
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$33
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
+   LDY   #$0D
+   STA   (__local_return_contains_union_array__0),Y
    LDA   __local_return_contains_union_array__result_9
+   LDY   #$09
+   STA   (__local_return_contains_union_array__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   LDA   #$33
-   INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$D3
-   INY
-   STA   (DPTR),Y
+   LDY   #$0E
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$BF
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$90
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$1E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$C4
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$BC
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$E6
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$42
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$34
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$26
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$F5
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$6B
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$FC
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_contains_union_array__0),Y
    LDA   #$42
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_contains_union_array__0),Y
    RTS
 
 pass_params_and_return_in_mem:
@@ -1999,67 +1706,27 @@ pass_params_and_return_in_mem:
 return_struct_with_union:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   INY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STA   __local_return_struct_with_union__0
+   STX   __local_return_struct_with_union__1
    LDA   #$C3
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    LDA   #$DD
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    LDA   #$64
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    LDA   #$6F
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    LDA   #$6E
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    LDA   #$65
    INY
-   STA   (DPTR),Y
+   STA   (__local_return_struct_with_union__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
+   STA   (__local_return_struct_with_union__0),Y
    RTS

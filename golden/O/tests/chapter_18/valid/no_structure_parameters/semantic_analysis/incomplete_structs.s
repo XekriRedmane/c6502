@@ -4,6 +4,7 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_use_struct_pointers__param_1	EQU	$80
 __zpabi_calloc__nmemb_0	EQU	$80
+__zpabi_incomplete_fun__x	EQU	$80
 __zpabi_malloc__size_0	EQU	$80
 __zpabi_strcmp__s2_0	EQU	$80
 __zpabi_calloc__nmemb_1	EQU	$81
@@ -49,6 +50,7 @@ __local_validate_struct__4	EQU	$8F
 ; def validate_incomplete_var params= locals=__local_validate_incomplete_var__0,__local_validate_incomplete_var__1 indirect=false in_cycle=false
 ; def validate_struct params=__zpabi_validate_struct__ptr_0,__zpabi_validate_struct__ptr_1 locals=__local_validate_struct__0,__local_validate_struct__1,__local_validate_struct__2,__local_validate_struct__3,__local_validate_struct__ptr,__local_validate_struct__4 indirect=false in_cycle=false param_regs=A,X
 ; ext calloc params=__zpabi_calloc__nmemb_0,__zpabi_calloc__nmemb_1,__zpabi_calloc__nmemb_2,__zpabi_calloc__nmemb_3,__zpabi_calloc__size_0,__zpabi_calloc__size_1,__zpabi_calloc__size_2,__zpabi_calloc__size_3
+; ext incomplete_fun params=__zpabi_incomplete_fun__0_0,__zpabi_incomplete_fun__0_1,__zpabi_incomplete_fun__x param_regs=A,X,
 ; ext malloc params=__zpabi_malloc__size_0,__zpabi_malloc__size_1,__zpabi_malloc__size_2,__zpabi_malloc__size_3
 ; ext puts params=__zpabi_puts__s_0,__zpabi_puts__s_1 param_regs=A,X
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,

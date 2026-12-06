@@ -342,6 +342,10 @@ void check_preserves(const std::string& name, const Type& ftype,
     fail("function " + pyrepr::string(name) + " has `preserves_x` but returns `" + c_type(ret) +
          "`, whose value member is 2 bytes, and the high byte of that comes back in X");
   }
+  if (has_x && register_aggregate_bytes(ret, types) == 2) {
+    fail("function " + pyrepr::string(name) + " has `preserves_x` but returns `" + c_type(ret) +
+         "`, a 2-byte struct or union whose second byte comes back in X");
+  }
 }
 
 std::optional<int> carry_struct_value_bytes(const Type& ret_type, const TypeTable* types) {
@@ -370,6 +374,29 @@ std::optional<int> carry_struct_value_bytes(const Type& ret_type, const TypeTabl
     return std::nullopt;
   }
   return n;
+}
+
+int register_aggregate_bytes(const Type& ret_type, const TypeTable* types) {
+  const Type& ret = strip_quals(ret_type);
+  if (!asdl::isa<ir::Structure, ir::Union>(ret) || types == nullptr) {
+    return 0;
+  }
+  // A declaration may return an incomplete type, which no call can use.
+  const std::string& tag = std::holds_alternative<ir::Structure>(ret)
+                               ? std::get<ir::Structure>(ret).tag
+                               : std::get<ir::Union>(ret).tag;
+  const StructLayout* layout = types->find(tag);
+  if (layout == nullptr || !layout->complete) {
+    return 0;
+  }
+  const Int size = sizeof_type(ret, types);
+  return size >= 1 && size <= 2 ? static_cast<int>(size) : 0;
+}
+
+bool returns_through_sret(const Type& fun_type, bool carry_return, const TypeTable* types) {
+  const auto* ft = std::get_if<ir::FunType>(&fun_type);
+  return ft != nullptr && !carry_return && asdl::isa<ir::Structure, ir::Union>(strip_quals(*ft->ret)) &&
+         register_aggregate_bytes(*ft->ret, types) == 0;
 }
 
 std::optional<std::string> merge_section(const std::string& name,
@@ -599,6 +626,17 @@ void check_well_formed_type(const Type& type, std::string_view where, const Type
       fail(w + ": array element type cannot be a function type (C99 §6.7.5.2.1)");
     }
     check_well_formed_type(*a->element_type, where, types, true, checker);
+    // `sizeof` gives a `size_t`, whose largest value is 65535 (C23
+    // §6.5.3.4p6, §7.21), and no object larger than that fits in the
+    // 6502's address space.
+    if (types != nullptr && a->size != 0) {
+      const Int bytes = sizeof_type(*a->element_type, types) * a->size;
+      if (bytes > Int(0xFFFF)) {
+        fail(w + ": the array type is " + asdl::int_to_string(bytes) +
+             " bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most "
+             "the 6502's address space holds");
+      }
+    }
     return;
   }
   if (const auto* p = std::get_if<ir::Pointer>(&t)) {

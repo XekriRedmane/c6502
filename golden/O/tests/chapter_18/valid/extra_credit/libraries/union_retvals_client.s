@@ -694,6 +694,14 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; ext pass_mixed_reg_in_memory params=__zpabi_pass_mixed_reg_in_memory__d1_0,__zpabi_pass_mixed_reg_in_memory__d1_1,__zpabi_pass_mixed_reg_in_memory__d1_2,__zpabi_pass_mixed_reg_in_memory__d1_3,__zpabi_pass_mixed_reg_in_memory__d1_4,__zpabi_pass_mixed_reg_in_memory__d1_5,__zpabi_pass_mixed_reg_in_memory__d1_6,__zpabi_pass_mixed_reg_in_memory__d1_7,__zpabi_pass_mixed_reg_in_memory__d2_0,__zpabi_pass_mixed_reg_in_memory__d2_1,__zpabi_pass_mixed_reg_in_memory__d2_2,__zpabi_pass_mixed_reg_in_memory__d2_3,__zpabi_pass_mixed_reg_in_memory__d2_4,__zpabi_pass_mixed_reg_in_memory__d2_5,__zpabi_pass_mixed_reg_in_memory__d2_6,__zpabi_pass_mixed_reg_in_memory__d2_7,__zpabi_pass_mixed_reg_in_memory__d3_0,__zpabi_pass_mixed_reg_in_memory__d3_1,__zpabi_pass_mixed_reg_in_memory__d3_2,__zpabi_pass_mixed_reg_in_memory__d3_3,__zpabi_pass_mixed_reg_in_memory__d3_4,__zpabi_pass_mixed_reg_in_memory__d3_5,__zpabi_pass_mixed_reg_in_memory__d3_6,__zpabi_pass_mixed_reg_in_memory__d3_7,__zpabi_pass_mixed_reg_in_memory__d4_0,__zpabi_pass_mixed_reg_in_memory__d4_1,__zpabi_pass_mixed_reg_in_memory__d4_2,__zpabi_pass_mixed_reg_in_memory__d4_3,__zpabi_pass_mixed_reg_in_memory__d4_4,__zpabi_pass_mixed_reg_in_memory__d4_5,__zpabi_pass_mixed_reg_in_memory__d4_6,__zpabi_pass_mixed_reg_in_memory__d4_7,__zpabi_pass_mixed_reg_in_memory__i1_0,__zpabi_pass_mixed_reg_in_memory__i1_1,__zpabi_pass_mixed_reg_in_memory__i2_0,__zpabi_pass_mixed_reg_in_memory__i2_1,__zpabi_pass_mixed_reg_in_memory__i3_0,__zpabi_pass_mixed_reg_in_memory__i3_1,__zpabi_pass_mixed_reg_in_memory__i4_0,__zpabi_pass_mixed_reg_in_memory__i4_1,__zpabi_pass_mixed_reg_in_memory__i5_0,__zpabi_pass_mixed_reg_in_memory__i5_1,__zpabi_pass_mixed_reg_in_memory__i6_0,__zpabi_pass_mixed_reg_in_memory__i6_1,__zpabi_pass_mixed_reg_in_memory__mixed_regs_0,__zpabi_pass_mixed_reg_in_memory__mixed_regs_1,__zpabi_pass_mixed_reg_in_memory__mixed_regs_2,__zpabi_pass_mixed_reg_in_memory__mixed_regs_3,__zpabi_pass_mixed_reg_in_memory__mixed_regs_4,__zpabi_pass_mixed_reg_in_memory__mixed_regs_5,__zpabi_pass_mixed_reg_in_memory__mixed_regs_6,__zpabi_pass_mixed_reg_in_memory__mixed_regs_7,__zpabi_pass_mixed_reg_in_memory__mixed_regs_8,__zpabi_pass_mixed_reg_in_memory__mixed_regs_9,__zpabi_pass_mixed_reg_in_memory__mixed_regs_10,__zpabi_pass_mixed_reg_in_memory__mixed_regs_11,__zpabi_pass_mixed_reg_in_memory__mixed_regs_12,__zpabi_pass_mixed_reg_in_memory__mixed_regs_13,__zpabi_pass_mixed_reg_in_memory__mixed_regs_14,__zpabi_pass_mixed_reg_in_memory__mixed_regs_15
 ; ext pass_uneven_union_in_memory params=__zpabi_pass_uneven_union_in_memory__i1_0,__zpabi_pass_uneven_union_in_memory__i1_1,__zpabi_pass_uneven_union_in_memory__i2_0,__zpabi_pass_uneven_union_in_memory__i2_1,__zpabi_pass_uneven_union_in_memory__i3_0,__zpabi_pass_uneven_union_in_memory__i3_1,__zpabi_pass_uneven_union_in_memory__i4_0,__zpabi_pass_uneven_union_in_memory__i4_1,__zpabi_pass_uneven_union_in_memory__i5_0,__zpabi_pass_uneven_union_in_memory__i5_1,__zpabi_pass_uneven_union_in_memory__mixed_regs_0,__zpabi_pass_uneven_union_in_memory__mixed_regs_1,__zpabi_pass_uneven_union_in_memory__mixed_regs_2,__zpabi_pass_uneven_union_in_memory__mixed_regs_3,__zpabi_pass_uneven_union_in_memory__mixed_regs_4,__zpabi_pass_uneven_union_in_memory__mixed_regs_5,__zpabi_pass_uneven_union_in_memory__mixed_regs_6,__zpabi_pass_uneven_union_in_memory__mixed_regs_7,__zpabi_pass_uneven_union_in_memory__mixed_regs_8,__zpabi_pass_uneven_union_in_memory__mixed_regs_9,__zpabi_pass_uneven_union_in_memory__mixed_regs_10,__zpabi_pass_uneven_union_in_memory__mixed_regs_11,__zpabi_pass_uneven_union_in_memory__mixed_regs_12,__zpabi_pass_uneven_union_in_memory__mixed_regs_13,__zpabi_pass_uneven_union_in_memory__mixed_regs_14,__zpabi_pass_uneven_union_in_memory__mixed_regs_15,__zpabi_pass_uneven_union_in_memory__one_gp_0,__zpabi_pass_uneven_union_in_memory__one_gp_1,__zpabi_pass_uneven_union_in_memory__one_gp_2,__zpabi_pass_uneven_union_in_memory__one_gp_3,__zpabi_pass_uneven_union_in_memory__one_gp_4,__zpabi_pass_uneven_union_in_memory__one_gp_5,__zpabi_pass_uneven_union_in_memory__one_gp_6,__zpabi_pass_uneven_union_in_memory__one_gp_7,__zpabi_pass_uneven_union_in_memory__uneven_0,__zpabi_pass_uneven_union_in_memory__uneven_1,__zpabi_pass_uneven_union_in_memory__uneven_2,__zpabi_pass_uneven_union_in_memory__uneven_3,__zpabi_pass_uneven_union_in_memory__uneven_4 param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ; ext pass_unions_and_structs params=__zpabi_pass_unions_and_structs__i1_0,__zpabi_pass_unions_and_structs__i1_1,__zpabi_pass_unions_and_structs__i2_0,__zpabi_pass_unions_and_structs__i2_1,__zpabi_pass_unions_and_structs__one_gp_struct_0,__zpabi_pass_unions_and_structs__one_gp_struct_1,__zpabi_pass_unions_and_structs__one_gp_struct_2,__zpabi_pass_unions_and_structs__one_gp_struct_3,__zpabi_pass_unions_and_structs__d1_0,__zpabi_pass_unions_and_structs__d1_1,__zpabi_pass_unions_and_structs__d1_2,__zpabi_pass_unions_and_structs__d1_3,__zpabi_pass_unions_and_structs__d1_4,__zpabi_pass_unions_and_structs__d1_5,__zpabi_pass_unions_and_structs__d1_6,__zpabi_pass_unions_and_structs__d1_7,__zpabi_pass_unions_and_structs__two_xmm_0,__zpabi_pass_unions_and_structs__two_xmm_1,__zpabi_pass_unions_and_structs__two_xmm_2,__zpabi_pass_unions_and_structs__two_xmm_3,__zpabi_pass_unions_and_structs__two_xmm_4,__zpabi_pass_unions_and_structs__two_xmm_5,__zpabi_pass_unions_and_structs__two_xmm_6,__zpabi_pass_unions_and_structs__two_xmm_7,__zpabi_pass_unions_and_structs__two_xmm_8,__zpabi_pass_unions_and_structs__two_xmm_9,__zpabi_pass_unions_and_structs__two_xmm_10,__zpabi_pass_unions_and_structs__two_xmm_11,__zpabi_pass_unions_and_structs__two_xmm_12,__zpabi_pass_unions_and_structs__two_xmm_13,__zpabi_pass_unions_and_structs__two_xmm_14,__zpabi_pass_unions_and_structs__two_xmm_15,__zpabi_pass_unions_and_structs__one_gp_0,__zpabi_pass_unions_and_structs__one_gp_1,__zpabi_pass_unions_and_structs__one_gp_2,__zpabi_pass_unions_and_structs__one_gp_3,__zpabi_pass_unions_and_structs__one_gp_4,__zpabi_pass_unions_and_structs__one_gp_5,__zpabi_pass_unions_and_structs__one_gp_6,__zpabi_pass_unions_and_structs__one_gp_7,__zpabi_pass_unions_and_structs__i3_0,__zpabi_pass_unions_and_structs__i3_1,__zpabi_pass_unions_and_structs__i4_0,__zpabi_pass_unions_and_structs__i4_1,__zpabi_pass_unions_and_structs__i5_0,__zpabi_pass_unions_and_structs__i5_1 param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+; ext return_contains_union_array params=__zpabi_return_contains_union_array__0_0,__zpabi_return_contains_union_array__0_1 param_regs=A,X
+; ext return_has_dbl_struct params=__zpabi_return_has_dbl_struct__0_0,__zpabi_return_has_dbl_struct__0_1 param_regs=A,X
+; ext return_one_double params=__zpabi_return_one_double__0_0,__zpabi_return_one_double__0_1 param_regs=A,X
+; ext return_one_int_nested params=__zpabi_return_one_int_nested__0_0,__zpabi_return_one_int_nested__0_1 param_regs=A,X
+; ext return_scalar_and_struct params=__zpabi_return_scalar_and_struct__0_0,__zpabi_return_scalar_and_struct__0_1 param_regs=A,X
+; ext return_struct_with_union params=__zpabi_return_struct_with_union__0_0,__zpabi_return_struct_with_union__0_1 param_regs=A,X
+; ext return_two_arrs params=__zpabi_return_two_arrs__0_0,__zpabi_return_two_arrs__0_1 param_regs=A,X
+; ext return_xmm_and_gp params=__zpabi_return_xmm_and_gp__0_0,__zpabi_return_xmm_and_gp__0_1 param_regs=A,X
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
 ; ext test_char_arr params=__zpabi_test_char_arr__u_0,__zpabi_test_char_arr__u_1,__zpabi_test_char_arr__u_2,__zpabi_test_char_arr__u_3,__zpabi_test_char_arr__u_4,__zpabi_test_char_arr__u_5,__zpabi_test_char_arr__u_6,__zpabi_test_char_arr__u_7,__zpabi_test_char_arr__u_8,__zpabi_test_char_arr__u_9,__zpabi_test_char_arr__u_10
 ; ext test_char_int_mixed params=__zpabi_test_char_int_mixed__u_0,__zpabi_test_char_int_mixed__u_1,__zpabi_test_char_int_mixed__u_2,__zpabi_test_char_int_mixed__u_3,__zpabi_test_char_int_mixed__u_4,__zpabi_test_char_int_mixed__u_5,__zpabi_test_char_int_mixed__u_6
@@ -871,19 +879,8 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   $83
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
+   LDX   $83
    LDA   $82
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
    JSR   return_one_double
    LDY   #$22
    LDA   (FP),Y
@@ -1083,19 +1080,8 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   $83
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
+   LDX   $83
    LDA   $82
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
    JSR   return_one_int_nested
    LDY   #$2A
    LDA   (FP),Y
@@ -1277,19 +1263,8 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   $83
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
+   LDX   $83
    LDA   $82
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
    JSR   return_has_dbl_struct
    LDY   #$32
    LDA   (FP),Y
@@ -1514,19 +1489,8 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   $83
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
+   LDX   $83
    LDA   $82
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
    JSR   return_two_arrs
    LDY   #$42
    LDA   (FP),Y
@@ -1757,19 +1721,8 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   $83
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
+   LDX   $83
    LDA   $82
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
    JSR   return_scalar_and_struct
    LDY   #$52
    LDA   (FP),Y
@@ -1961,19 +1914,8 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   $83
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
+   LDX   $83
    LDA   $82
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
    JSR   return_xmm_and_gp
    LDY   #$5B
    LDA   (FP),Y
@@ -2187,19 +2129,8 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   $83
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
+   LDX   $83
    LDA   $82
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
    JSR   return_contains_union_array
    LDY   #$65
    LDA   (FP),Y
@@ -2992,19 +2923,8 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   $83
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
+   LDX   $83
    LDA   $82
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
    JSR   return_struct_with_union
    LDY   #$A9
    LDA   (FP),Y

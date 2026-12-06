@@ -257,6 +257,7 @@
 #include "passes/operand_rewrite.h"
 #include "passes/replace_pseudoregisters.h"
 #include "passes/significant_bytes.h"
+#include "passes/type_checker.h"
 #include "passes/zp_slot_naming.h"
 #include "tac_to_asm_translator.h"
 
@@ -774,12 +775,13 @@ int Translator::reg_return_bytes(const c99::Type_data_type* ret_type, int size) 
 // Returns the number of bytes a return of type `ret_type` passes in the
 // 6502's registers: 1 (the low byte in A) for a 1-byte integer, and 2
 // (low in A, high in X) for `int`, `unsigned int`, and a pointer. A
-// wider type, void, and anything else come back in HARGS. A pointer
-// comes back as an `unsigned int` does. The rule against a positional
-// `register` parameter that's a pointer is about passing arguments, and
-// the caller stores the result in memory anyway, as a `(zp),Y` base
-// takes it.
-int Translator::return_reg_bytes(const c99::Type_data_type& ret_type) {
+// struct or union of 1 or 2 bytes comes back the same way, its first
+// byte in A. A wider type, void, and anything else come back in HARGS.
+// A pointer comes back as an `unsigned int` does. The rule against a
+// positional `register` parameter that's a pointer is about passing
+// arguments, and the caller stores the result in memory anyway, as a
+// `(zp),Y` base takes it.
+int Translator::return_reg_bytes(const c99::Type_data_type& ret_type) const {
   const auto& t = strip_qualifiers(&ret_type);
   if (isa<c99::Char, c99::SChar, c99::UChar>(t)) {
     return 1;
@@ -787,7 +789,7 @@ int Translator::return_reg_bytes(const c99::Type_data_type& ret_type) {
   if (isa<c99::Int, c99::UInt, c99::Pointer>(t)) {
     return 2;
   }
-  return 0;
+  return passes::type_checking::register_aggregate_bytes(t, types);
 }
 
 // Returns the compound `Ret`, whose frame sizes `replace_pseudoregisters`
@@ -1294,8 +1296,9 @@ Instrs Translator::translate_instruction(const tac::Type_instruction& instr) {
 }
 
 // Stages the return value, then exits. By the declared return type, a
-// 1-byte integer comes back in A, an `int`, an `unsigned int`, or a
-// pointer in A (low) and X (high), a 4-byte value at HARGS+8..11, and an
+// 1-byte integer comes back in A, an `int`, an `unsigned int`, a
+// pointer, or a 2-byte struct or union in A (low) and X (high), a
+// 1-byte struct or union in A, a 4-byte value at HARGS+8..11, and an
 // 8-byte one at HARGS+16..23. The epilogue keeps A and X across the
 // frame teardown (`save_a`, `save_x`). A wider value is left in HARGS,
 // which the SSP and FP arithmetic doesn't touch. The FP arithmetic

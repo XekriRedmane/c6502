@@ -313,12 +313,12 @@ end
 job tests/chapter_1/invalid_parse/extra_junk.c
 run ["c6502", "tests/chapter_1/invalid_parse/extra_junk.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/extra_junk.c: error: Unexpected token Token('IDENTIFIER', 'foo') at line 6, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/extra_junk.c: error: Unexpected token Token('IDENTIFIER', 'foo') at line 6, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/invalid_parse/invalid_function_name.c
 run ["c6502", "tests/chapter_1/invalid_parse/invalid_function_name.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/invalid_function_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '3') at line 1, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/invalid_function_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '3') at line 1, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/invalid_parse/keyword_wrong_case.c
 run ["c6502", "tests/chapter_1/invalid_parse/keyword_wrong_case.c", "--parse", "-o", "out.txt"]
@@ -328,7 +328,7 @@ end
 job tests/chapter_1/invalid_parse/missing_type.c
 run ["c6502", "tests/chapter_1/invalid_parse/missing_type.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/missing_type.c: error: Unexpected token Token('IDENTIFIER', 'main') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/missing_type.c: error: Unexpected token Token('IDENTIFIER', 'main') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/invalid_parse/misspelled_keyword.c
 run ["c6502", "tests/chapter_1/invalid_parse/misspelled_keyword.c", "--parse", "-o", "out.txt"]
@@ -358,12 +358,12 @@ end
 job tests/chapter_1/invalid_parse/unclosed_brace.c
 run ["c6502", "tests/chapter_1/invalid_parse/unclosed_brace.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/unclosed_brace.c: error: Unexpected token Token('$END', '') at line 2, column 13.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
+stderr "tests/chapter_1/invalid_parse/unclosed_brace.c: error: Unexpected token Token('$END', '') at line 2, column 13.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
 end
 job tests/chapter_1/invalid_parse/unclosed_paren.c
 run ["c6502", "tests/chapter_1/invalid_parse/unclosed_paren.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/unclosed_paren.c: error: Unexpected token Token('LBRACE', '{') at line 1, column 11.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/unclosed_paren.c: error: Unexpected token Token('LBRACE', '{') at line 1, column 11.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/valid/multi_digit.c
 run ["c6502", "tests/chapter_1/valid/multi_digit.c", "--parse", "-o", "out.txt"]
@@ -453,7 +453,7 @@ end
 job tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c
 run ["c6502", "tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c: error: Unexpected token Token('IDENTIFIER', 'x') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c: error: Unexpected token Token('IDENTIFIER', 'x') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_10/invalid_parse/extra_credit/static_label.c
 run ["c6502", "tests/chapter_10/invalid_parse/extra_credit/static_label.c", "--parse", "-o", "out.txt"]
@@ -733,7 +733,7 @@ end
 job tests/chapter_11/invalid_parse/long_constant_as_var.c
 run ["c6502", "tests/chapter_11/invalid_parse/long_constant_as_var.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_11/invalid_parse/long_constant_as_var.c: error: Unexpected token Token('LONG_INTEGER', '10l') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_11/invalid_parse/long_constant_as_var.c: error: Unexpected token Token('LONG_INTEGER', '10l') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_11/invalid_parse/missing_cast_parentheses.c
 run ["c6502", "tests/chapter_11/invalid_parse/missing_cast_parentheses.c", "--parse", "-o", "out.txt"]
@@ -743,7 +743,7 @@ end
 job tests/chapter_11/invalid_parse/var_name_long.c
 run ["c6502", "tests/chapter_11/invalid_parse/var_name_long.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_11/invalid_parse/var_name_long.c: error: Unexpected token Token('ASSIGN', '=') at line 3, column 14.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_11/invalid_parse/var_name_long.c: error: Unexpected token Token('ASSIGN', '=') at line 3, column 14.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_11/invalid_types/call_long_as_function.c
 run ["c6502", "tests/chapter_11/invalid_types/call_long_as_function.c", "--parse", "-o", "out.txt"]
@@ -1418,7 +1418,7 @@ end
 job tests/chapter_14/invalid_parse/malformed_function_declarator_2.c
 run ["c6502", "tests/chapter_14/invalid_parse/malformed_function_declarator_2.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_14/invalid_parse/malformed_function_declarator_2.c: error: Unexpected token Token('LPAREN', '(') at line 1, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_14/invalid_parse/malformed_function_declarator_2.c: error: Unexpected token Token('LPAREN', '(') at line 1, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_14/invalid_types/address_of_address.c
 run ["c6502", "tests/chapter_14/invalid_types/address_of_address.c", "--parse", "-o", "out.txt"]
@@ -2023,7 +2023,7 @@ end
 job tests/chapter_16/invalid_parse/string_literal_varname.c
 run ["c6502", "tests/chapter_16/invalid_parse/string_literal_varname.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_16/invalid_parse/string_literal_varname.c: error: Unexpected token Token('STRING_LITERAL', '\"x\"') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_16/invalid_parse/string_literal_varname.c: error: Unexpected token Token('STRING_LITERAL', '\"x\"') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_16/invalid_types/assign_to_string_literal.c
 run ["c6502", "tests/chapter_16/invalid_types/assign_to_string_literal.c", "--parse", "-o", "out.txt"]
@@ -2792,8 +2792,8 @@ file out.txt sha256 e67b8f3f71eee518f01f7b7878cf0f1ba861c12c931244551c5480a128e7
 end
 job tests/chapter_17/valid/sizeof/sizeof_derived_types.c
 run ["c6502", "tests/chapter_17/valid/sizeof/sizeof_derived_types.c", "--parse", "-o", "out.txt"]
-status 1
-stderr "tests/chapter_17/valid/sizeof/sizeof_derived_types.c: error: array size must be an integer constant\n"
+status 0
+file out.txt sha256 363b72983990599f2b2d5f0f9bd39b61b5fa7b25627096f2fd5e21d2abac9f56 10360
 end
 job tests/chapter_17/valid/sizeof/sizeof_expressions.c
 run ["c6502", "tests/chapter_17/valid/sizeof/sizeof_expressions.c", "--parse", "-o", "out.txt"]
@@ -3028,7 +3028,7 @@ end
 job tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c: error: Unexpected token Token('IDENTIFIER', 's') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c: error: Unexpected token Token('IDENTIFIER', 's') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/struct_decl_missing_end_semicolon.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_decl_missing_end_semicolon.c", "--parse", "-o", "out.txt"]
@@ -5733,7 +5733,7 @@ end
 job tests/chapter_5/invalid_parse/declare_keyword_as_var.c
 run ["c6502", "tests/chapter_5/invalid_parse/declare_keyword_as_var.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_5/invalid_parse/declare_keyword_as_var.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_5/invalid_parse/declare_keyword_as_var.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_5/invalid_parse/extra_credit/binary_decrement.c
 run ["c6502", "tests/chapter_5/invalid_parse/extra_credit/binary_decrement.c", "--parse", "-o", "out.txt"]
@@ -5768,7 +5768,7 @@ end
 job tests/chapter_5/invalid_parse/invalid_variable_name.c
 run ["c6502", "tests/chapter_5/invalid_parse/invalid_variable_name.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_5/invalid_parse/invalid_variable_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_5/invalid_parse/invalid_variable_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_5/invalid_parse/malformed_compound_assignment.c
 run ["c6502", "tests/chapter_5/invalid_parse/malformed_compound_assignment.c", "--parse", "-o", "out.txt"]
@@ -5803,7 +5803,7 @@ end
 job tests/chapter_5/invalid_parse/return_in_assignment.c
 run ["c6502", "tests/chapter_5/invalid_parse/return_in_assignment.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_5/invalid_parse/return_in_assignment.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_5/invalid_parse/return_in_assignment.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_5/invalid_semantics/declared_after_use.c
 run ["c6502", "tests/chapter_5/invalid_semantics/declared_after_use.c", "--parse", "-o", "out.txt"]
@@ -6173,7 +6173,7 @@ end
 job tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c
 run ["c6502", "tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c: error: Unexpected token Token('IDENTIFIER', 'label') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c: error: Unexpected token Token('IDENTIFIER', 'label') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_6/invalid_parse/extra_credit/label_without_statement.c
 run ["c6502", "tests/chapter_6/invalid_parse/extra_credit/label_without_statement.c", "--parse", "-o", "out.txt"]
@@ -6213,7 +6213,7 @@ end
 job tests/chapter_6/invalid_parse/mismatched_nesting.c
 run ["c6502", "tests/chapter_6/invalid_parse/mismatched_nesting.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_6/invalid_parse/mismatched_nesting.c: error: Unexpected token Token('ELSE', 'else') at line 7, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
+stderr "tests/chapter_6/invalid_parse/mismatched_nesting.c: error: Unexpected token Token('ELSE', 'else') at line 7, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
 end
 job tests/chapter_6/invalid_parse/wrong_ternary_delimiter.c
 run ["c6502", "tests/chapter_6/invalid_parse/wrong_ternary_delimiter.c", "--parse", "-o", "out.txt"]
@@ -6478,12 +6478,12 @@ end
 job tests/chapter_7/invalid_parse/extra_brace.c
 run ["c6502", "tests/chapter_7/invalid_parse/extra_brace.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_7/invalid_parse/extra_brace.c: error: Unexpected token Token('RETURN', 'return') at line 5, column 5.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_7/invalid_parse/extra_brace.c: error: Unexpected token Token('RETURN', 'return') at line 5, column 5.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_7/invalid_parse/missing_brace.c
 run ["c6502", "tests/chapter_7/invalid_parse/missing_brace.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_7/invalid_parse/missing_brace.c: error: Unexpected token Token('$END', '') at line 5, column 1.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ELSE\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
+stderr "tests/chapter_7/invalid_parse/missing_brace.c: error: Unexpected token Token('$END', '') at line 5, column 1.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ELSE\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
 end
 job tests/chapter_7/invalid_parse/missing_semicolon.c
 run ["c6502", "tests/chapter_7/invalid_parse/missing_semicolon.c", "--parse", "-o", "out.txt"]
@@ -7218,7 +7218,7 @@ end
 job tests/chapter_9/invalid_parse/trailing_comma_decl.c
 run ["c6502", "tests/chapter_9/invalid_parse/trailing_comma_decl.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_9/invalid_parse/trailing_comma_decl.c: error: Unexpected token Token('RPAREN', ')') at line 1, column 15.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ELLIPSIS\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_9/invalid_parse/trailing_comma_decl.c: error: Unexpected token Token('RPAREN', ')') at line 1, column 15.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ELLIPSIS\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_9/invalid_parse/unclosed_paren_decl.c
 run ["c6502", "tests/chapter_9/invalid_parse/unclosed_paren_decl.c", "--parse", "-o", "out.txt"]
@@ -7943,7 +7943,7 @@ end
 job golden/fuzz/calls0.c
 run ["c6502", "golden/fuzz/calls0.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 f1b66be18160024c4e0b33929c8f43bd41dc1d74614b3d2bdfbc9ec017bb9620 31301
+file out.txt sha256 f59494d58efd0db224ea2e59daf41585de238d6a8fadea429a2bb3b83e54f36c 42695
 end
 job golden/fuzz/calls1.c
 run ["c6502", "golden/fuzz/calls1.c", "--parse", "-o", "out.txt"]
@@ -7963,12 +7963,12 @@ end
 job golden/fuzz/calls4.c
 run ["c6502", "golden/fuzz/calls4.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 8c6b44a23f7746dc06026344711b107e1171896d74d8fa3196a1adb0d46cbba2 29444
+file out.txt sha256 795d5538637dad079fb729c14933a325e977573665860562062bb3f9349e1f83 41646
 end
 job golden/fuzz/calls5.c
 run ["c6502", "golden/fuzz/calls5.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 576ade8cc0040e7a444aabf4c53850dd6acb62446e6a4e4cd631926783aae9d1 34584
+file out.txt sha256 4fc051cc1531e2bc2c5e697c3b163e5fc49cff9193c4146f62ee5d914b795840 41371
 end
 job golden/fuzz/calls6.c
 run ["c6502", "golden/fuzz/calls6.c", "--parse", "-o", "out.txt"]
@@ -7978,27 +7978,27 @@ end
 job golden/fuzz/calls7.c
 run ["c6502", "golden/fuzz/calls7.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 4f41e33319a6ed7215a61b8790066406f05d0a13f0189ec3c3e8415c775e9f62 60762
+file out.txt sha256 c30d68927d8fbc9af7075599fed032f73e6589220b14601cc251560f006d1780 63625
 end
 job golden/fuzz/calls8.c
 run ["c6502", "golden/fuzz/calls8.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 b240a49d500c1683c8f8b5678e937311a0ddfc7d5896e39147d4386517aff435 37087
+file out.txt sha256 cfc5bca6be91f12aea0475f59561e09101e296dee824ea1d16d3b01d4088cb38 44376
 end
 job golden/fuzz/calls9.c
 run ["c6502", "golden/fuzz/calls9.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 db112e11f3c57a0caa90b450fcab0f529e0e77c120f1dc18a83f94963df02510 36332
+file out.txt sha256 08cd6923c8e628ae57ed65dc26abee2f98428374942fbad6cafca846bdb2cf73 42063
 end
 job golden/fuzz/calls10.c
 run ["c6502", "golden/fuzz/calls10.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 5b7e1e47a5b5681c5159a0452aab2b5d39a541138f4b4a985ce6d7675bcd0ff4 25226
+file out.txt sha256 7a4e6f160be3f7bf7258f9788ffc1e987605be01ecee087b61898a1c62bf5423 31801
 end
 job golden/fuzz/calls11.c
 run ["c6502", "golden/fuzz/calls11.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 4bf356f89f2db26b6ec7eacfef9433ae5ce3636e66f8010db2ce04ad37ac73d9 54459
+file out.txt sha256 6f3d744ee74912501ee8a1f12353a8931b431b3c09d2a8ce13a1c57812e8aada 65720
 end
 job golden/fuzz/calls12.c
 run ["c6502", "golden/fuzz/calls12.c", "--parse", "-o", "out.txt"]
@@ -8008,17 +8008,17 @@ end
 job golden/fuzz/calls13.c
 run ["c6502", "golden/fuzz/calls13.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 8fd851b1755040d8636aaf1fc4f08a1aee89f2f9c39606282a4fd9f54d0fbf53 52639
+file out.txt sha256 04f4760fd645510836295e3f0330d8d1fe5dc4678ca993960054d99fc88ab2fa 71828
 end
 job golden/fuzz/calls14.c
 run ["c6502", "golden/fuzz/calls14.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 9a10ac153df5d4653f9a676419aa45899c017994ab96218b4db8e17b6cfd369f 17131
+file out.txt sha256 93de08dc0af77d9496f119b73002d69808e418c649839ab8e5f5635ddeca1d1a 20153
 end
 job golden/fuzz/calls15.c
 run ["c6502", "golden/fuzz/calls15.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 b7f60479ca6cb5b87283b041a314b52383e6650ea0f3b184268d52c25bca3a4f 31931
+file out.txt sha256 ab280ce2e028087ad45fede3e0034c23fcc2158754c8282dec7958d8025b0277 37868
 end
 job golden/fuzz/calls16.c
 run ["c6502", "golden/fuzz/calls16.c", "--parse", "-o", "out.txt"]
@@ -8028,7 +8028,7 @@ end
 job golden/fuzz/calls17.c
 run ["c6502", "golden/fuzz/calls17.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 aa477ec91140861bc625a26f0fec2bfa014a1054a4431c2dfe57cf37be6eb47d 36392
+file out.txt sha256 a568867a0a84533de3261b0521e669eb6a821c0523bbadc7ac136125f9192aba 45333
 end
 job golden/fuzz/calls18.c
 run ["c6502", "golden/fuzz/calls18.c", "--parse", "-o", "out.txt"]
@@ -8038,7 +8038,7 @@ end
 job golden/fuzz/calls19.c
 run ["c6502", "golden/fuzz/calls19.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 333cb741f7d806c978060be7e6a3e03f18f93b712a83919ef29aad2f9c394db8 31341
+file out.txt sha256 0b4ace5ba2e1c1c3bc6c56b5ec988d30e5868f6c09fc1fad77e407f6e3df5904 38827
 end
 job golden/fuzz/calls20.c
 run ["c6502", "golden/fuzz/calls20.c", "--parse", "-o", "out.txt"]
@@ -8053,7 +8053,7 @@ end
 job golden/fuzz/calls22.c
 run ["c6502", "golden/fuzz/calls22.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 e8d52e7bcaf2363bcf8709c8afa2bd096997abd84ba1c1b31cdbbb61af3d98e7 38035
+file out.txt sha256 139cb9122560dcf7a4a80d95ae11dec7678d679ae81080b67044d5db24e32e72 41141
 end
 job golden/fuzz/calls23.c
 run ["c6502", "golden/fuzz/calls23.c", "--parse", "-o", "out.txt"]
@@ -8063,17 +8063,17 @@ end
 job golden/fuzz/calls24.c
 run ["c6502", "golden/fuzz/calls24.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 59d56d5e5917f8526c61f5249ce003c1252ad08925d122d7696b19f5f8b5d8ac 44460
+file out.txt sha256 1085f11413703c74acaf9b07f5321c7d5eb9edf689ec8329db4ceb80eca5928c 50265
 end
 job golden/fuzz/calls25.c
 run ["c6502", "golden/fuzz/calls25.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 8340605d3602a5e99cd992bd2c04553bf00db84d2eb69c318ca48e0b13d54fd4 51490
+file out.txt sha256 5e8057d5ef7b03ca1240ed687f5bd560bac721d6a50e381f02eabce49a82e382 54561
 end
 job golden/fuzz/calls26.c
 run ["c6502", "golden/fuzz/calls26.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 188b115d2171ea1c9218ce3f86548d04847bf00d18674f7a4ebce2e52cec36f4 34135
+file out.txt sha256 6fae966ef5ef0f91976f5db26036aa0de3ee607f318ea13a2fd92b60646de00f 43153
 end
 job golden/fuzz/calls27.c
 run ["c6502", "golden/fuzz/calls27.c", "--parse", "-o", "out.txt"]
@@ -8093,7 +8093,7 @@ end
 job golden/fuzz/calls30.c
 run ["c6502", "golden/fuzz/calls30.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 73b49c26ca8d77f57172e988b05fefe7ff3676ca45eae728b1eb3da3613d8905 41353
+file out.txt sha256 74163e938944aa0da99840df6548e850e39a06e700643ab2675e0d9a810d333c 45744
 end
 job golden/fuzz/calls31.c
 run ["c6502", "golden/fuzz/calls31.c", "--parse", "-o", "out.txt"]
@@ -8113,27 +8113,27 @@ end
 job golden/fuzz/calls34.c
 run ["c6502", "golden/fuzz/calls34.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 b20349f7a94b01de798abe2ac581a2e6c8c90a95b40582841a0ab8cabea52cbd 30569
+file out.txt sha256 d11cc2e19b6999712c09cd9db9c6dfae3658f9ac31e946d75b36014d75843c05 41242
 end
 job golden/fuzz/calls35.c
 run ["c6502", "golden/fuzz/calls35.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 818dc4424ac43f815d9534bd87276db32f063fbfaa78f2c1c40ef211207a959d 47717
+file out.txt sha256 d106832d9632ede0646c4550ae043db987d3056e3bc0fc974b1a3d87eedb2bc4 52607
 end
 job golden/fuzz/calls36.c
 run ["c6502", "golden/fuzz/calls36.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 58124c664df70089688daab91cf4940d4f79a4c5bd79100acedb5c7c43004fbe 36250
+file out.txt sha256 c669d9eddfeb7868681e567457990f0020c811b4faffffda3307fa9d13444db4 39015
 end
 job golden/fuzz/calls37.c
 run ["c6502", "golden/fuzz/calls37.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 9399d070905df05707c20fa1a740d38b37a0a8e41eb2a85d21cc429379e06e53 29703
+file out.txt sha256 6be97f5953b6b91bc25c2dc3ba9b601c48ce9291d934f0b3dd636bc93d4e149e 34658
 end
 job golden/fuzz/calls38.c
 run ["c6502", "golden/fuzz/calls38.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 f96f251319767ea1a4ed9ce118bfbad780f4d6bc476c18f3876ecfc38bf65717 40199
+file out.txt sha256 f518f81f878ab5323dda70467845aaa6a8c9e096f4fee5589ade4234bff6855b 50018
 end
 job golden/fuzz/calls39.c
 run ["c6502", "golden/fuzz/calls39.c", "--parse", "-o", "out.txt"]
@@ -8143,17 +8143,17 @@ end
 job golden/fuzz/calls40.c
 run ["c6502", "golden/fuzz/calls40.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 6e2ba5b5efa5a1fa270b693879d47f56a58dfcc52376d5a214682a2a338af75e 43777
+file out.txt sha256 4b977205a03e584eeeafff3c069d1a72aabd85a5efd3a1ecb37c515e2c6211d6 52245
 end
 job golden/fuzz/calls41.c
 run ["c6502", "golden/fuzz/calls41.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 a59063194fd5b81ec6d210da09bff007dad7f26c6b59682ee11fd83b58fcef1d 47630
+file out.txt sha256 df0e0a713dde16f250a79b5f38ecd8ff145e89792c090098f5363bdfcde921eb 52948
 end
 job golden/fuzz/calls42.c
 run ["c6502", "golden/fuzz/calls42.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 addf5550fd91c42e4ec3ce837fbe8a51d835d7f14c53b08d9990c403d65ddc1a 27614
+file out.txt sha256 744a2f14465eea41a3a3c660a05e579444953b0e2e9a86e7746f4f616a8f3ea6 32042
 end
 job golden/fuzz/calls43.c
 run ["c6502", "golden/fuzz/calls43.c", "--parse", "-o", "out.txt"]
@@ -8163,12 +8163,12 @@ end
 job golden/fuzz/calls44.c
 run ["c6502", "golden/fuzz/calls44.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 19805f33859e4e990916b3370f3c3b2184faafffd01a62aceb6f38b2e6faaba0 44528
+file out.txt sha256 add125245922d0f9e8c3f60f4fb95832f037027d31b668baceab9b7bc95107bd 50222
 end
 job golden/fuzz/calls45.c
 run ["c6502", "golden/fuzz/calls45.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 f205e6dfaaa83c965b195116e79ec7b12472b831e731beaab1bb481b6e492027 47933
+file out.txt sha256 53993b9091af87d95d3bc2acd323e98ead3e44d801f459f61925b4977a47e2ab 56836
 end
 job golden/fuzz/calls46.c
 run ["c6502", "golden/fuzz/calls46.c", "--parse", "-o", "out.txt"]
@@ -8178,27 +8178,27 @@ end
 job golden/fuzz/calls47.c
 run ["c6502", "golden/fuzz/calls47.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 990a119d3397b2253fdca35282c486ffce6b66166f0f79c61e5b80ae4d590cb4 36383
+file out.txt sha256 9c1a2ce96475ec1cdbfd0e99060898be176ec287060ea3d40f3df1d924c01ad5 40247
 end
 job golden/fuzz/calls48.c
 run ["c6502", "golden/fuzz/calls48.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 fccfcf3cb1554a0a64a4ed575c4d3ebb58e4b8cda33affb6f1f9346377b1091c 35237
+file out.txt sha256 1e29ab8786ee3f7fde2d12667eb27d86c37caaa19ae8da8031961f428ecb6e7c 42267
 end
 job golden/fuzz/calls49.c
 run ["c6502", "golden/fuzz/calls49.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 21be8062da4f7abbe15b1434f4d7fef301d5e45311ff66b9a43dd0004d38fbae 19101
+file out.txt sha256 d8934353ea0feac31299ed195b3a7699599e5b2e7fc5af59974c272a794ff293 22197
 end
 job golden/fuzz/calls50.c
 run ["c6502", "golden/fuzz/calls50.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 295cb72d90dce454db4c03bb81a9b024fe09faa8ae4614a44d7e17845c2e16dc 51248
+file out.txt sha256 88f37645a874c2e5aac627085f01ed18d9f6bf0b0898837bb2d3bd317672d1a0 55767
 end
 job golden/fuzz/calls51.c
 run ["c6502", "golden/fuzz/calls51.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 1a75ba78ee7c0895700fffe12af71b0c1b32342c98f9614d3aa1916a1e0f7bab 31244
+file out.txt sha256 1cec0881a0b1dac85cf71e72ff728a3f9eaa9bc3ade3d62d037741c979fbf8df 35571
 end
 job golden/fuzz/calls52.c
 run ["c6502", "golden/fuzz/calls52.c", "--parse", "-o", "out.txt"]
@@ -8208,7 +8208,7 @@ end
 job golden/fuzz/calls53.c
 run ["c6502", "golden/fuzz/calls53.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 3c2f6e591708636e988fc759d5dc7fdc8bf40c7302da36327d04b12a8615671a 31670
+file out.txt sha256 f9baef4de3270ffcdc1837b72ecabb55b893928185bd5fad0b293e506cf6adad 35716
 end
 job golden/fuzz/calls54.c
 run ["c6502", "golden/fuzz/calls54.c", "--parse", "-o", "out.txt"]
@@ -8223,7 +8223,7 @@ end
 job golden/fuzz/calls56.c
 run ["c6502", "golden/fuzz/calls56.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 9917e4f83d787825a75803df9549cb16ebc1d445088bfae887ae44a2f87ddff2 25641
+file out.txt sha256 04e347d67dcbb73fbeff312032a47a8881a0d5e4d3408e1354c7c374c241ecf4 29060
 end
 job golden/fuzz/calls57.c
 run ["c6502", "golden/fuzz/calls57.c", "--parse", "-o", "out.txt"]
@@ -8238,17 +8238,17 @@ end
 job golden/fuzz/calls59.c
 run ["c6502", "golden/fuzz/calls59.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 1df252f113592ef0e1a5c9c2b9f17a640493640c2174534b518bce1414307441 35856
+file out.txt sha256 25b968c66e56c47f432e34aa1260ea304a434dd1b55d7a12a8a1fac57b093318 39640
 end
 job golden/fuzz/calls60.c
 run ["c6502", "golden/fuzz/calls60.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 c3524410a7291e43c2b95c884965825976209654d6f7a8c5b43412ef4cdcbd9b 32637
+file out.txt sha256 4e3ca876daa6c1cb9e4f24101939a1099dcfc01b8d4177ab492d0e8a454dbc9d 41655
 end
 job golden/fuzz/calls61.c
 run ["c6502", "golden/fuzz/calls61.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 aabf7ddebed389faef63e922d49b49402a2b7e863e1238ee5ab5dc36004c6e98 54531
+file out.txt sha256 41a2c2431e107e42e2871a655f607fd26386e692392739d8675439be27b2b363 58637
 end
 job golden/fuzz/calls62.c
 run ["c6502", "golden/fuzz/calls62.c", "--parse", "-o", "out.txt"]
@@ -8258,7 +8258,7 @@ end
 job golden/fuzz/calls63.c
 run ["c6502", "golden/fuzz/calls63.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 a7ae3c8cc87314926b1612821ceeeed2e8efbd81ee8e3ab3281d2661fc64fffa 53573
+file out.txt sha256 f3386b2c558373f9eab1dd82aca90701b0d74c3f3eb76f70b072df40e263a387 59737
 end
 job golden/fuzz/calls64.c
 run ["c6502", "golden/fuzz/calls64.c", "--parse", "-o", "out.txt"]
@@ -8273,32 +8273,32 @@ end
 job golden/fuzz/calls66.c
 run ["c6502", "golden/fuzz/calls66.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 019d2f544c97a1f2fe48cd856c8c0a7a0058ad02277514bf0b33485c1aa23165 27099
+file out.txt sha256 8d9b6572b155b51e708e08b44416311b953f5beebe6e10143360685371cf475d 31408
 end
 job golden/fuzz/calls67.c
 run ["c6502", "golden/fuzz/calls67.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 13a6cab73b321730ed12c523fa927d6a5fc0f37763aed9dc6fef12e12a6b4e51 19391
+file out.txt sha256 c23576fd2b8d9bb87dadf0b292ade05f7fb03ecb853678e46832cb94fb592af0 23671
 end
 job golden/fuzz/calls68.c
 run ["c6502", "golden/fuzz/calls68.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 60847dbf2d2fee5f2579c79c9fea5ed05c2f46b6493dcfef6ea611e34aa4fabf 42934
+file out.txt sha256 562a658b8671ad6175d21472987c497e31541168cf0c5582318484abfd958ed1 47163
 end
 job golden/fuzz/calls69.c
 run ["c6502", "golden/fuzz/calls69.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 4ac64d2bf02c1c16741bfbe87745f1514845d4a671bbce87deae32dbff7a8e5b 18642
+file out.txt sha256 b254ce838e3154395fe1efe3823d2267affa3c7b5c749d9ff6fa9bebf1bc7f17 24544
 end
 job golden/fuzz/calls70.c
 run ["c6502", "golden/fuzz/calls70.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 3ac253123e05ea4abdd583fc00228b6e9f49e0dbbacd2e40e6619a5048e74de2 32565
+file out.txt sha256 ed97792d52aa5b4b90b7a3ad93ca4b3ce2324e4619c457b221adfaeff9a3c385 38006
 end
 job golden/fuzz/calls71.c
 run ["c6502", "golden/fuzz/calls71.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 6ea8671692ec5f52a862217b27ab7c6a80f6a72a3a5125de44c30029e3492581 36386
+file out.txt sha256 0d073fe1a0e706f889519aad695cfa8d91d214f9037c3bb869f54968f6f4a97f 40528
 end
 job golden/fuzz/calls72.c
 run ["c6502", "golden/fuzz/calls72.c", "--parse", "-o", "out.txt"]
@@ -8318,27 +8318,27 @@ end
 job golden/fuzz/calls75.c
 run ["c6502", "golden/fuzz/calls75.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 d5aa00a8a38525e4a82417e695a4de5c38d5151da20de54f7182ddcd06f30b4f 45925
+file out.txt sha256 2dc0c2b8111e6ff285c474f54b42394d3c6fe0fe618d6afa95bb362b8c341731 51572
 end
 job golden/fuzz/calls76.c
 run ["c6502", "golden/fuzz/calls76.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 1e08ed067a963e3b75a1bf3529884954782574e07fd0df40c26c9fef8a71e36f 33525
+file out.txt sha256 be72874bbe2fb189387292e5daca0fb23e5090547de64abf8220a5360db212db 40530
 end
 job golden/fuzz/calls77.c
 run ["c6502", "golden/fuzz/calls77.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 6b913cfcc782d4a1bcbeb30e4e6c6897e48c1576a25a2c1d84f8e0a72213e45f 52295
+file out.txt sha256 cd12ae2647c7a17fae8a99a2fed1c8f0a37b62adc9cc3a89613a3e8f17a5d0e8 65926
 end
 job golden/fuzz/calls78.c
 run ["c6502", "golden/fuzz/calls78.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 b4b183c6187343e9c8b4b13f22656903d34dde5fd75996c50448ff76f0ea7a6d 19647
+file out.txt sha256 239f6f5e7993e8d726ac5b752cf898b4b68b3e5ec4d5a0e5ab052a7810305cf5 24950
 end
 job golden/fuzz/calls79.c
 run ["c6502", "golden/fuzz/calls79.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 a280e30935ffb42ad3b7b15fe240432948162f778c27e152303a67beda92bd9e 32194
+file out.txt sha256 3f6564d45a533069ada2e78d0e24cb043802a0026c2adbd5137666d018c20335 36115
 end
 job golden/fuzz/calls80.c
 run ["c6502", "golden/fuzz/calls80.c", "--parse", "-o", "out.txt"]
@@ -8348,32 +8348,32 @@ end
 job golden/fuzz/calls81.c
 run ["c6502", "golden/fuzz/calls81.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 25e207c34d598473699992d04510aa7635c24ebb2c1627c1d541a3a91090acfd 37723
+file out.txt sha256 1be894df38f94b871df99011a55086b6a13d256c8f1b35e48838f0d6af715117 45390
 end
 job golden/fuzz/calls82.c
 run ["c6502", "golden/fuzz/calls82.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 07940c8b299977f77131588a210c7bb56c19d593c46c439b5926d5ef0fb3a33e 41385
+file out.txt sha256 a00e87bda52f382cd0eda83bc9d58138494b5878001dd74514e080dcb3e7008a 49162
 end
 job golden/fuzz/calls83.c
 run ["c6502", "golden/fuzz/calls83.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 50141e47c66f279475c2a5dec2aa455ab8c42580ff5944ef415f2d176698fcab 64666
+file out.txt sha256 497e6641aa9b23bc790bb02ba7a65a3482a5d7cfdb598e654f7b97f5fc2b3494 68425
 end
 job golden/fuzz/calls84.c
 run ["c6502", "golden/fuzz/calls84.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 e60dbf0f9bd2478fd052cdb42e58b6ae9066a332bc4a104ccab467e988152e42 42811
+file out.txt sha256 11bdca1cb9fb2d43470e02a1a63de482531451c5d74977e1971bdafd91586090 50213
 end
 job golden/fuzz/calls85.c
 run ["c6502", "golden/fuzz/calls85.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 3ad57578bcb69c39468e6cc7cc99e4c1260dce1a7f34ee443487f71dc6806971 33338
+file out.txt sha256 da45ed54d1e4bb9479fd96e520eb0eae3c34c1ef76f25828d6496dc57ca38d9c 39359
 end
 job golden/fuzz/calls86.c
 run ["c6502", "golden/fuzz/calls86.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 7b3c551640e69a67834d4707e46720cc4059d5ea8a19e945ee9e8e74c569098b 21191
+file out.txt sha256 2606e230e8624c10245f297aa33ae0270850cdea51e56905162b3a0dea2d9bd9 32054
 end
 job golden/fuzz/calls87.c
 run ["c6502", "golden/fuzz/calls87.c", "--parse", "-o", "out.txt"]
@@ -8383,12 +8383,12 @@ end
 job golden/fuzz/calls88.c
 run ["c6502", "golden/fuzz/calls88.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 3cd07a5ca5a8754914653b937f6e40797da8f465cd396b69ecbc0170785a3e37 53341
+file out.txt sha256 fb8534af27ad5b5c0f6908cad8913f210b44b1046eeec1ce2fdc4601eff439a4 56093
 end
 job golden/fuzz/calls89.c
 run ["c6502", "golden/fuzz/calls89.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 386c1042e3a0813a090e297274a85f357b4fd27f6a70fd486cad2eb9b2fbe794 31714
+file out.txt sha256 aaf333c452247a1604edfb921876475500013067191d9829210c7db6cdec9d55 36062
 end
 job golden/fuzz/calls90.c
 run ["c6502", "golden/fuzz/calls90.c", "--parse", "-o", "out.txt"]
@@ -8398,7 +8398,7 @@ end
 job golden/fuzz/calls91.c
 run ["c6502", "golden/fuzz/calls91.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 cc4fe6bc4e745931ab8224bf710644a0d9596e9204e72038cafc762eee307c72 27224
+file out.txt sha256 a20d026cd4a2bb92fffa188a5b87480fffc95ef34e2136e18cdd9b9ffad3d328 37596
 end
 job golden/fuzz/calls92.c
 run ["c6502", "golden/fuzz/calls92.c", "--parse", "-o", "out.txt"]
@@ -8408,7 +8408,7 @@ end
 job golden/fuzz/calls93.c
 run ["c6502", "golden/fuzz/calls93.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 dd4f1a39d372db459067b077e1ed8f19bc68dfdab99b21745d2002c0b99351b2 56888
+file out.txt sha256 3b65695bdbc038c784fa3d124713e26b4695d3643557b2cdd19c5c89dce0085e 64814
 end
 job golden/fuzz/calls94.c
 run ["c6502", "golden/fuzz/calls94.c", "--parse", "-o", "out.txt"]
@@ -8423,22 +8423,22 @@ end
 job golden/fuzz/calls96.c
 run ["c6502", "golden/fuzz/calls96.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 e30e2a74c0bd3464437f9b72382a6b1271b8cf159109a2bc86ac76d09d0c2f59 33242
+file out.txt sha256 51ebc3d56e08cc052d4dc044c5dcc65153604a0181ae4544864a13aa893671a2 38964
 end
 job golden/fuzz/calls97.c
 run ["c6502", "golden/fuzz/calls97.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 4a7f55c71d876a953377c928c596b6f8e117959d0b899180cdbae9e915a57488 19826
+file out.txt sha256 407a8918956184e1ae853d544585c311aa242e5849378b304a664aebc50e07c3 26096
 end
 job golden/fuzz/calls98.c
 run ["c6502", "golden/fuzz/calls98.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 37f44830e2940f4b6b2c066eca67398b0b647435ec6d3ded4bf9cf78151d1afa 31517
+file out.txt sha256 8f968dde33352b493cc1f65dc2bd4b4e02d21f93947f869e23be3733af20364d 35340
 end
 job golden/fuzz/calls99.c
 run ["c6502", "golden/fuzz/calls99.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 67ab46050cd2a521926e824ea00874af89f3ca66cd4bf89a976258d24aafd29b 51830
+file out.txt sha256 98432d8ba14d08bb18a7e30e3a9238edd1f173c5db6813748fc21577c148618b 56187
 end
 job golden/fuzz/exprs0.c
 run ["c6502", "golden/fuzz/exprs0.c", "--parse", "-o", "out.txt"]

@@ -220,17 +220,13 @@ main:
    LDA   #<x
    CLC
    ADC   __local_main__1
-   STA   __local_main__i_1
-   LDA   #>x
-   ADC   __local_main__0
-   STA   __local_main__i_0
-   LDA   #<x
-   CLC
-   ADC   __local_main__1
    STA   __local_main__11
    LDA   #>x
    ADC   __local_main__0
    STA   __local_main__10
+   STA   __local_main__i_0
+   LDA   __local_main__11
+   STA   __local_main__i_1
    LDA   #$00
    STA   __local_main__9
    LDY   #$00

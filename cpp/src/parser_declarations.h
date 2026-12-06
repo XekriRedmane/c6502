@@ -77,6 +77,9 @@ struct SplitSpecs {
   bool inferred = false;
   std::vector<Spec> qualifiers;
   Storage storage = Storage::kNone;
+  // The function specifier `inline` (C23 §6.7.5), which may appear more
+  // than once.
+  bool is_inline = false;
 };
 
 // One parameter of a function suffix, as `parameter_declaration`

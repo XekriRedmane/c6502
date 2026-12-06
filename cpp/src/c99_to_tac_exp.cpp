@@ -92,15 +92,23 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
   switch (c99::kind(stmt)) {
     case SK::Return: {
       // `return;` is `Ret(None)`, and the asm epilogue skips putting a
-      // value in A and X. In a function that returns a struct, the value
-      // is stored through the hidden `.sret.<name>` parameter, the
-      // caller's return slot, and the function returns no value.
+      // value in A and X. In a function that returns through the sret
+      // pointer (`returns_through_sret`), the value is stored through the
+      // hidden `.sret.<name>` parameter, the caller's return slot, and
+      // the function returns no value.
       const auto& r = std::get<c99::Return>(stmt);
       if (!r.exp) {
         instrs.push_back(tac::Ret{});
       } else if (sret_param) {
-        const Val val = translate_value(*r.exp, instrs);
-        instrs.push_back(tac::Store{.src = val, .dst_ptr = tac::Var{.name = *sret_param}});
+        const std::optional<Type>& t = data_type_of(*r.exp);
+        if (copy_by_loop(t, false, held_automatically(*r.exp))) {
+          const CopyPlace src = struct_place(*r.exp, instrs);
+          emit_copy_bytes(CopyPlace{.ptr = tac::Var{.name = *sret_param}}, src,
+                          sizeof_c99(unqualified(*t), types), is_volatile_quals(t), instrs);
+        } else {
+          const Val val = translate_value(*r.exp, instrs);
+          instrs.push_back(tac::Store{.src = val, .dst_ptr = tac::Var{.name = *sret_param}});
+        }
         instrs.push_back(tac::Ret{});
       } else {
         std::optional<Val> val = translate_exp(*r.exp, instrs);
@@ -110,7 +118,7 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
     }
     case SK::Expression:
       // The value goes unused, and the temporary that holds it is dead.
-      translate_exp(std::get<c99::Expression>(stmt).exp, instrs);
+      translate_effect(std::get<c99::Expression>(stmt).exp, instrs);
       return;
     case SK::IfStmt: {
       // `if (c) t` is `JumpIfFalse(c, end); t; Label(end)`, and with an
@@ -209,7 +217,7 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
       translate_statement(*s.body, instrs);
       instrs.push_back(tac::Label{.name = cont});
       if (s.post_clause) {
-        translate_exp(*s.post_clause, instrs);
+        translate_effect(*s.post_clause, instrs);
       }
       instrs.push_back(tac::Jump{.target = start});
       instrs.push_back(tac::Label{.name = brk});
@@ -271,7 +279,7 @@ void Translator::translate_for_init(const c99::Type_for_init& init, Instrs& inst
     return;
   }
   if (const auto& e = std::get<c99::InitExp>(init).exp) {
-    translate_exp(*e, instrs);
+    translate_effect(*e, instrs);
   }
 }
 
@@ -303,10 +311,12 @@ c99::Var Translator::materialize_compound_literal(const c99::CompoundLiteral& cl
 // Lowers a call to the function or function pointer `name`, or through
 // the evaluated function pointer `ptr`. The arguments are evaluated in
 // source order, so their temporaries get the lower numbers. A function
-// that returns a struct or union returns it through a slot the caller
-// allocates, whose address goes as the hidden first argument, and the
-// call's value is the slot, a struct-typed variable that the consumers
-// (an assignment's Copy, `.`, `->`) treat as any addressable struct.
+// that returns a struct or union of more than 2 bytes returns it
+// through a slot the caller allocates, whose address goes as the hidden
+// first argument, and the call's value is the slot, a struct-typed
+// variable that the consumers (an assignment's Copy, `.`, `->`) treat
+// as any addressable struct. A smaller one, and a `return_bool_in_carry`
+// struct, come back in registers, so the call writes the slot itself.
 std::optional<Val> Translator::translate_call(bool hw, const std::optional<Type>& data_type,
                                               const std::string* name, std::optional<Val> ptr,
                                               const std::vector<Exp>& args, Instrs& instrs) {
@@ -340,16 +350,7 @@ std::optional<Val> Translator::translate_call(bool hw, const std::optional<Type>
   if (data_type) {
     ret_t = unqualified(*data_type);
   }
-  if (!ptr && returns_carry_struct(*name)) {
-    // A `return_bool_in_carry` struct comes back in A (and X) and the
-    // carry flag, with no hidden pointer, so the call writes the slot
-    // itself. Its address can't be taken, so the call is always direct.
-    tac::Var slot = temp_var(ret_t);
-    instrs.push_back(tac::FunctionCall{
-        .name = *name, .args = std::move(arg_vals), .dst = slot, .hw_stack_save = hw, .noreturn = noreturn});
-    return slot;
-  }
-  if (ret_t && asdl::isa<c99::Structure, c99::Union>(*ret_t)) {
+  if (ret_t && returns_through_sret(*ret_t, ptr ? nullptr : name)) {
     tac::Var slot = temp_var(*ret_t);
     tac::Var addr = temp_var(Type{c99::Pointer{.referenced_type = *ret_t}});
     instrs.push_back(tac::GetAddress{.operand = slot, .dst = addr});
@@ -420,7 +421,7 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
       // `(void)e` evaluates `e` for its side effects, and the value is
       // discarded.
       if (std::holds_alternative<c99::Void>(c.target_type)) {
-        translate_exp(*c.exp, instrs);
+        translate_effect(*c.exp, instrs);
         return std::nullopt;
       }
       std::optional<Val> inner_val = translate_exp(*c.exp, instrs);
@@ -511,29 +512,26 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
         return fast;
       }
       const Val addr = translate_subscript_address(*s.array, *s.index, instrs);
-      tac::Var dst = temp_var(s.data_type);
-      instrs.push_back(tac::Load{.src_ptr = addr, .dst = dst, .is_volatile = is_volatile_quals(s.data_type)});
-      return dst;
+      return load_value(addr, s.data_type, instrs);
     }
     case EK::Dot: {
       const auto& d = std::get<c99::Dot>(*exp);
       const Val addr = translate_dot_address(*d.operand, d.member, instrs);
-      tac::Var dst = temp_var(d.data_type);
-      instrs.push_back(tac::Load{.src_ptr = addr, .dst = dst, .is_volatile = is_volatile_quals(d.data_type)});
-      return dst;
+      return load_value(addr, d.data_type, instrs);
     }
     case EK::Arrow: {
       const auto& a = std::get<c99::Arrow>(*exp);
       const Val addr = translate_arrow_address(*a.operand, a.member, instrs);
-      tac::Var dst = temp_var(a.data_type);
-      instrs.push_back(tac::Load{.src_ptr = addr, .dst = dst, .is_volatile = is_volatile_quals(a.data_type)});
-      return dst;
+      return load_value(addr, a.data_type, instrs);
     }
     case EK::Assignment: {
       // Identifier resolution accepts five lvalues: a variable, `*p`,
       // `a[i]`, `s.m`, and `p->m`.
       const auto& a = std::get<c99::Assignment>(*exp);
       const Exp& lval = *a.lval;
+      if (assignment_by_loop(a)) {
+        return translate_struct_assignment(a, true, instrs);
+      }
       const Val rval_val = translate_value(*a.rval, instrs);
       if (volatile_scalar(lval)) {
         // The assignment's value is the value stored (C99 §6.5.16p3), so
@@ -611,13 +609,13 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
       instrs.push_back(tac::JumpIfFalse{.condition = cond_val, .target = else_label});
       const std::optional<Val> t_val = translate_exp(*c.true_clause, instrs);
       if (dst) {
-        instrs.push_back(tac::Copy{.src = need(t_val), .dst = *dst});
+        copy_value(need(t_val), *dst, c.data_type, instrs);
       }
       instrs.push_back(tac::Jump{.target = end_label});
       instrs.push_back(tac::Label{.name = else_label});
       const std::optional<Val> f_val = translate_exp(*c.false_clause, instrs);
       if (dst) {
-        instrs.push_back(tac::Copy{.src = need(f_val), .dst = *dst});
+        copy_value(need(f_val), *dst, c.data_type, instrs);
       }
       instrs.push_back(tac::Label{.name = end_label});
       if (dst) {
@@ -629,7 +627,7 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
       // C99 §6.5.17: the left operand's value is discarded, and the
       // right one's is the expression's.
       const auto& c = std::get<c99::Comma>(*exp);
-      translate_exp(*c.left, instrs);
+      translate_effect(*c.left, instrs);
       return translate_exp(*c.right, instrs);
     }
     case EK::FunctionCall: {
@@ -679,9 +677,7 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
         }
       }
       const Val ptr_val = translate_value(*d.exp, instrs);
-      tac::Var dst = temp_var(d.data_type);
-      instrs.push_back(tac::Load{.src_ptr = ptr_val, .dst = dst, .is_volatile = is_volatile_quals(d.data_type)});
-      return dst;
+      return load_value(ptr_val, d.data_type, instrs);
     }
     case EK::AddressOf: {
       const auto& a = std::get<c99::AddressOf>(*exp);

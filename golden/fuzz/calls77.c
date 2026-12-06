@@ -1,11 +1,19 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned char g0 = 61;
 unsigned char g1 = 29;
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
-unsigned char f4(int * pp) {
+union u2 f4(int * pp) {
     int l0 = (((~0)) <= (((g0) % ((g1) | 1))));
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((unsigned int)(l0)));
-    return 1000;
+    union u2 r;
+    r.a = (int)(1000);
+    return r;
 }
 long f3(long p0, register unsigned int p1, int * pp) {
     unsigned long l0 = (!((unsigned int)(g0)));
@@ -15,7 +23,8 @@ long f3(long p0, register unsigned int p1, int * pp) {
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(3);
     int box4 = (int)(l0);
-    l3 ^= f4(&box4);
+    union u2 t0 = f4(&box4);
+    l3 ^= ((long)t0.a + (long)t0.b);
     l3 += box4;
     return ((((1000) || (l0))) + (g1));
 }
@@ -26,7 +35,7 @@ unsigned char f2(unsigned int p0, unsigned char p1, int p2, int p3, int * pp) {
     int l3 = ((l1) <= (((l0) << ((l0) & 7))));
     *pp += (int)(((7) / ((7) | 1)));
     int box4 = (int)(l0);
-    for (int it = 0; it < 3; it++) l1 += (f4(&box4)) + it;
+    for (int it = 0; it < 3; it++) { union u2 t1 = f4(&box4); l1 += ((long)t1.a + (long)t1.b) + it; }
     l1 += box4;
     int box3 = (int)(l0);
     l1 ^= f3(((32767) - (l3)), ((1) << ((p2) & 7)), &box3);
@@ -35,22 +44,28 @@ unsigned char f2(unsigned int p0, unsigned char p1, int p2, int p3, int * pp) {
     l0 += rec(3, (int)((((*pp)) - (p0))));
     return ((((p1) - (p1))) << (((!7)) & 7));
 }
-unsigned long f1(signed char p0, int p1, signed char p2, unsigned int p3, int * pp) {
+struct s5 f1(signed char p0, int p1, signed char p2, unsigned int p3, int * pp) {
     long l0 = ((long)(255));
     unsigned long l1 = p1;
     *pp += (int)(((l1) >= (l1)));
     l1 += rec(3, (int)(((l0) >> ((p3) & 7))));
-    return ((((g1) << ((p3) & 7))) >> ((((p2) == (32767))) & 7));
+    struct s5 r;
+    r.a = (long)(((((g1) << ((p3) & 7))) >> ((((p2) == (32767))) & 7)));
+    r.b = (unsigned char)(((int)(((p2) << ((l1) & 7)))));
+    r.c = (int)((*pp));
+    return r;
 }
 bool f0(unsigned char p0) {
     unsigned int l0 = 1000;
     long l1 = ((g1) || (((l0) == (p0))));
     int l2 = ((((255) + (g1))) <= (((l1) * (0))));
     int box1 = (int)(l0);
-    l0 ^= f1(((l1) > (1)), (-g0), g1, ((unsigned char)(7)), &box1);
+    struct s5 t2 = f1(((l1) > (1)), (-g0), g1, ((unsigned char)(7)), &box1);
+    l0 ^= ((long)t2.a + (long)t2.b + (long)t2.c);
     l0 += box1;
     int box4 = (int)(l0);
-    l1 ^= f4(&box4);
+    union u2 t3 = f4(&box4);
+    l1 ^= ((long)t3.a + (long)t3.b);
     l1 += box4;
     l1 += rec(3, (int)(l1));
     return 1000;

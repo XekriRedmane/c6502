@@ -287,8 +287,8 @@ get_prompted_number_from_user:
    STA   __zpabi_cout_string__s_1
    LDX   #$0A
    JSR   cout_string
-   CLC
    LDA   #<(prompts+15)
+   CLC
    ADC   __local_get_prompted_number_from_user__1
    STA   __zpabi_cout_string__s_0
    LDA   #>(prompts+15)

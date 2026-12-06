@@ -216,6 +216,18 @@ class ParseContext {
   // soon as a declarator ends, whether it declared a typedef name and
   // what type it names (parser_declarations.h).
   std::vector<std::shared_ptr<DeclSpecs>> decl_specs;
+  // What the declarations of each function name have said, for the rules
+  // of C23 §6.7.5p7 on an `inline` function with external linkage, which
+  // `Descent::apply_inline_rules` applies once the whole unit is read. A
+  // declaration at block scope counts toward `any_inline` only.
+  struct FunctionSpecs {
+    bool any_inline = false;
+    bool all_inline = true;
+    bool any_extern = false;
+    bool any_static = false;
+    bool defined = false;
+  };
+  OrderedMap<std::string, FunctionSpecs> function_specs;
 
   ScopePtr push_scope();
   // Removes `scope` from the stack, searching from the innermost scope

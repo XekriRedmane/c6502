@@ -320,10 +320,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 381188f26e9ee53859db2b53f512d8594289fc5b0120e2ecc741d370e7b258d0 20712
-file prog_t sha256 c8f244dffb5611f601775a8be5b6f2022d7ede552ba5e959235700a16d6b9422 21808
+file prog sha256 0e70399a94abf650247685e4f0c4a6b88f98399da6cfbc07226907cb019b020e 21052
+file prog_t sha256 802915f8b496a99c38ca59faaeacffd088e51a40dbc9d16903dde424136ca7a7 22152
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b9822b9ce676dac71a18984c3a0281e32e380df3161429f208eab42e97f7915b 105860
+file unit.o sha256 63db5382d8290eb05750f3db39d672f032fa9b5160c74e53190c7cf32ad612ff 108624
 end
 job examples/ali_baba/init.c
 run ["c6502", "examples/ali_baba/init.c", "-I", "examples/ali_baba", "-c", "-o", "unit.o"]
@@ -761,12 +761,12 @@ end
 job tests/chapter_1/invalid_parse/extra_junk.c
 run ["c6502", "tests/chapter_1/invalid_parse/extra_junk.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_1/invalid_parse/extra_junk.c: error: Unexpected token Token('IDENTIFIER', 'foo') at line 6, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/extra_junk.c: error: Unexpected token Token('IDENTIFIER', 'foo') at line 6, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/invalid_parse/invalid_function_name.c
 run ["c6502", "tests/chapter_1/invalid_parse/invalid_function_name.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_1/invalid_parse/invalid_function_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '3') at line 1, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/invalid_function_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '3') at line 1, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/invalid_parse/keyword_wrong_case.c
 run ["c6502", "tests/chapter_1/invalid_parse/keyword_wrong_case.c", "-c", "-o", "unit.o"]
@@ -776,7 +776,7 @@ end
 job tests/chapter_1/invalid_parse/missing_type.c
 run ["c6502", "tests/chapter_1/invalid_parse/missing_type.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_1/invalid_parse/missing_type.c: error: Unexpected token Token('IDENTIFIER', 'main') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/missing_type.c: error: Unexpected token Token('IDENTIFIER', 'main') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/invalid_parse/misspelled_keyword.c
 run ["c6502", "tests/chapter_1/invalid_parse/misspelled_keyword.c", "-c", "-o", "unit.o"]
@@ -806,12 +806,12 @@ end
 job tests/chapter_1/invalid_parse/unclosed_brace.c
 run ["c6502", "tests/chapter_1/invalid_parse/unclosed_brace.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_1/invalid_parse/unclosed_brace.c: error: Unexpected token Token('$END', '') at line 2, column 13.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
+stderr "tests/chapter_1/invalid_parse/unclosed_brace.c: error: Unexpected token Token('$END', '') at line 2, column 13.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
 end
 job tests/chapter_1/invalid_parse/unclosed_paren.c
 run ["c6502", "tests/chapter_1/invalid_parse/unclosed_paren.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_1/invalid_parse/unclosed_paren.c: error: Unexpected token Token('LBRACE', '{') at line 1, column 11.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/unclosed_paren.c: error: Unexpected token Token('LBRACE', '{') at line 1, column 11.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/valid/multi_digit.c
 run ["c6502", "tests/chapter_1/valid/multi_digit.c", "-c", "-o", "unit.o"]
@@ -957,7 +957,7 @@ end
 job tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c
 run ["c6502", "tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c: error: Unexpected token Token('IDENTIFIER', 'x') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c: error: Unexpected token Token('IDENTIFIER', 'x') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_10/invalid_parse/extra_credit/static_label.c
 run ["c6502", "tests/chapter_10/invalid_parse/extra_credit/static_label.c", "-c", "-o", "unit.o"]
@@ -1413,7 +1413,7 @@ end
 job tests/chapter_11/invalid_parse/long_constant_as_var.c
 run ["c6502", "tests/chapter_11/invalid_parse/long_constant_as_var.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_11/invalid_parse/long_constant_as_var.c: error: Unexpected token Token('LONG_INTEGER', '10l') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_11/invalid_parse/long_constant_as_var.c: error: Unexpected token Token('LONG_INTEGER', '10l') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_11/invalid_parse/missing_cast_parentheses.c
 run ["c6502", "tests/chapter_11/invalid_parse/missing_cast_parentheses.c", "-c", "-o", "unit.o"]
@@ -1423,7 +1423,7 @@ end
 job tests/chapter_11/invalid_parse/var_name_long.c
 run ["c6502", "tests/chapter_11/invalid_parse/var_name_long.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_11/invalid_parse/var_name_long.c: error: Unexpected token Token('ASSIGN', '=') at line 3, column 14.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_11/invalid_parse/var_name_long.c: error: Unexpected token Token('ASSIGN', '=') at line 3, column 14.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_11/invalid_types/call_long_as_function.c
 run ["c6502", "tests/chapter_11/invalid_types/call_long_as_function.c", "-c", "-o", "unit.o"]
@@ -2818,7 +2818,7 @@ end
 job tests/chapter_14/invalid_parse/malformed_function_declarator_2.c
 run ["c6502", "tests/chapter_14/invalid_parse/malformed_function_declarator_2.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_14/invalid_parse/malformed_function_declarator_2.c: error: Unexpected token Token('LPAREN', '(') at line 1, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_14/invalid_parse/malformed_function_declarator_2.c: error: Unexpected token Token('LPAREN', '(') at line 1, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_14/invalid_types/address_of_address.c
 run ["c6502", "tests/chapter_14/invalid_types/address_of_address.c", "-c", "-o", "unit.o"]
@@ -3672,16 +3672,16 @@ file unit.o sha256 0214278145621bef55eed8ea9c20dcc812543dc61cfd3972ff1ec782db78e
 end
 job tests/chapter_15/valid/initialization/static_nested.c
 run ["c6502", "tests/chapter_15/valid/initialization/static_nested.c", "-c", "-o", "unit.o"]
-status 0
+status 1
+stderr "tests/chapter_15/valid/initialization/static_nested.c: error: file-scope object 'long_arr': the array type is 240000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: section .bss runs at $1AF1 with 480000 bytes, outside the 6502's address space ($0000-$FFFF)\n"
+stderr "unit.o: error: No such file or directory\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .bss runs past the end of region ram by 449728 bytes\n"
+stderr "unit.o: error: No such file or directory\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 27a005f7d1214a0e3bc55d88a9d14b5e563c92beab91c9aec6918d44bbe3d0c6 59316
 end
 job tests/chapter_15/valid/initialization/trailing_comma_initializer.c
 run ["c6502", "tests/chapter_15/valid/initialization/trailing_comma_initializer.c", "-c", "-o", "unit.o"]
@@ -3935,7 +3935,7 @@ end
 job tests/chapter_16/invalid_parse/string_literal_varname.c
 run ["c6502", "tests/chapter_16/invalid_parse/string_literal_varname.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_16/invalid_parse/string_literal_varname.c: error: Unexpected token Token('STRING_LITERAL', '\"x\"') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_16/invalid_parse/string_literal_varname.c: error: Unexpected token Token('STRING_LITERAL', '\"x\"') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_16/invalid_types/assign_to_string_literal.c
 run ["c6502", "tests/chapter_16/invalid_types/assign_to_string_literal.c", "-c", "-o", "unit.o"]
@@ -5120,29 +5120,29 @@ file unit.o sha256 a9493076c33ffb6de0c58ceb604ae0dd9c97dc88023e2cd7e8f0cd3ddb34d
 end
 job tests/chapter_17/valid/libraries/sizeof_extern.c
 run ["c6502", "tests/chapter_17/valid/libraries/sizeof_extern.c", "-c", "-o", "unit.o"]
-status 0
+status 1
+stderr "tests/chapter_17/valid/libraries/sizeof_extern.c: error: file-scope object 'large_array': the array type is 16000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: section .bss runs at $0800 with 16000000 bytes, outside the 6502's address space ($0000-$FFFF)\n"
+stderr "unit.o: error: No such file or directory\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .bss runs past the end of region ram by 15969280 bytes\n"
+stderr "unit.o: error: No such file or directory\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 98963a8df9ee76a825669f7537d51a60a777d7afba505955f6b2086fc54416a3 816
 end
 job tests/chapter_17/valid/libraries/sizeof_extern_client.c
 run ["c6502", "tests/chapter_17/valid/libraries/sizeof_extern_client.c", "-c", "-o", "unit.o"]
-status 0
+status 1
+stderr "tests/chapter_17/valid/libraries/sizeof_extern_client.c: error: file-scope object 'large_array': the array type is 16000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 0
+status 1
+stderr "unit.o: error: No such file or directory\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 0
-file prog sha256 09aca3bf3315f2bdf4c5e710ece55d3daf991ccf387048d2f795e0dbd2e855c0 1516
-file prog_t sha256 ee52e993c3a5787f411ddc396a7d3e2bc2347afd5f4c9a72fbb250c8e19e9951 3288
+status 1
+stderr "unit.o: error: No such file or directory\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 15fa9365c148cfaafa2b924bbbb3e129477ad8b61b6fa896582a5845776c3e40 2424
 end
 job tests/chapter_17/valid/libraries/test_for_memory_leaks.c
 run ["c6502", "tests/chapter_17/valid/libraries/test_for_memory_leaks.c", "-c", "-o", "unit.o"]
@@ -5225,7 +5225,7 @@ end
 job tests/chapter_17/valid/sizeof/sizeof_derived_types.c
 run ["c6502", "tests/chapter_17/valid/sizeof/sizeof_derived_types.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_17/valid/sizeof/sizeof_derived_types.c: error: array size must be an integer constant\n"
+stderr "tests/chapter_17/valid/sizeof/sizeof_derived_types.c: error: sizeof type: the array type is 200000000 bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's address space holds\n"
 end
 job tests/chapter_17/valid/sizeof/sizeof_expressions.c
 run ["c6502", "tests/chapter_17/valid/sizeof/sizeof_expressions.c", "-c", "-o", "unit.o"]
@@ -5572,7 +5572,7 @@ end
 job tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c: error: Unexpected token Token('IDENTIFIER', 's') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c: error: Unexpected token Token('IDENTIFIER', 's') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/struct_decl_missing_end_semicolon.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_decl_missing_end_semicolon.c", "-c", "-o", "unit.o"]
@@ -6781,9 +6781,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `calloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 ea16ad2cfa74a1ee11af65e2c6772d244c0a8971c95a2f17d0057813ea982531 7700
+file prog_t sha256 fb72cb9acd61e58b977e1555cd51dff9131880e558eb7132133e27773b3de1e7 7752
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 24d005a43ab6e3c309acb20fb6b60b683a81f73c668e20d0778f1126c11d6a2f 41408
+file unit.o sha256 801941dad30ea3a283e0e9b28325f6e6962b2806e943c5f8368dfaeac0f7de83 41416
 end
 job tests/chapter_18/valid/extra_credit/union_copy/copy_thru_pointer.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/union_copy/copy_thru_pointer.c", "-c", "-o", "unit.o"]
@@ -6977,10 +6977,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 6272dfe504baf594a9808b3fd02bb363d34a7bacf5bdc54a08f5043d7a4f2881 2708
-file prog_t sha256 3f35631ed51b2cc94da09030adf1a39d3e77c2db85f408b0150c2712a87fe0de 4484
+file prog sha256 323dc7862b2ec9807a3a3a80127aa7e0d4b9a4c6ecc491641a1d82eb83a5bde7 2664
+file prog_t sha256 f1e6f9244eb8bef368c5844dc04994651d5f8ccbaefcede250f8d288cbf515a5 4436
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b6bfabb326fba2b8d0ddf9ba28da3a043aedd24f8f5c2e648749cd4da44a9d80 13468
+file unit.o sha256 eb1e4d306cda67624f680957e930c9582cd317e1554c9b7b19dfb2e106e12a1b 12648
 end
 job tests/chapter_18/valid/no_structure_parameters/libraries/param_struct_pointer_client.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/libraries/param_struct_pointer_client.c", "-c", "-o", "unit.o"]
@@ -7253,9 +7253,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 86a2594671d23e6c38b4f42ac5070304485b487626dda01d99b04c2e04c5a831 8964
+file prog_t sha256 2c615e4e8426389c36eb5f13af163b1b83e45d18e61d55dd26be6d9115a61712 9104
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 bb2764d82db38e0aa2e67772ce7548b3cb536869b9291cdf5f51e9be69fb7e69 49672
+file unit.o sha256 f7117037da6f2bc7687450564958e4c415cfa9a71087fe656827bdf5a3654df8 50860
 end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_through_pointer.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_through_pointer.c", "-c", "-o", "unit.o"]
@@ -7266,9 +7266,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=malloc=0x9000", "--defsym=strcmp=0x9002", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .text runs past the end of region rom by 4213 bytes\n"
+stderr "c6502: link error: section .text runs past the end of region rom by 4108 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f8be640512f7d70d86179c7cbb787ba59a6929996cf8a64db3796e32544c1a96 157044
+file unit.o sha256 1bbd548ef096df0e85e7b86066642aedd5853d2f2ebf3f4277bdef0f9bbd4e52 155796
 end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_with_arrow_operator.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_with_arrow_operator.c", "-c", "-o", "unit.o"]
@@ -7279,9 +7279,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=malloc=0x9002", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .text runs past the end of region rom by 1054 bytes\n"
+stderr "c6502: link error: section .text runs past the end of region rom by 986 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 00758f6dd6534adebd989f11a77acc0eb3c4e76331ded149022073fe0e8ad3bc 112608
+file unit.o sha256 9a5a304e9498ac42fcc2818f68ad563956e30e9b6c734205a5f8e4881290fd8d 111800
 end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_with_dot_operator.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_with_dot_operator.c", "-c", "-o", "unit.o"]
@@ -7291,10 +7291,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .text runs past the end of region rom by 3986 bytes\n"
-file prog sha256 d48751870c6b44e442bf8010fe071a578b252385c1136e22005dced0a140b929 23324
+stderr "c6502: link error: section .text runs past the end of region rom by 4026 bytes\n"
+file prog sha256 1fc22c17f6add60b98fb836408b1ab4a5028751c005354ad9c712b76362db2e0 23392
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0012453c9c1c8e7ed5ec7b50168c19564ba2b0d02d6256b84b39390712f0ac1d 156724
+file unit.o sha256 574a853724a24e0f6a5932ec329e2b879cf1594be9f310ceb6cba3ea024fa9c1 157204
 end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/stack_clobber.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/struct_copy/stack_clobber.c", "-c", "-o", "unit.o"]
@@ -7476,9 +7476,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `dmul` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=dmul=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 dead70071f5b9ae571f3843f0458ebbd4d4ff86ab09c9c5d69db1d32f23ad66b 5608
+file prog_t sha256 e0021d68da378b0a391b97ffe0d8859c92ed4f34b54000f89b6f3b5cae49b337 5572
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7149323895b5c781439592881346a2c661240bab355d20217d599bb756f10a86 25060
+file unit.o sha256 616d47778272a0f93f254be8e0fb1dd9aec95e23e206417f98709ed9f6d50880 24332
 end
 job tests/chapter_18/valid/params_and_returns/libraries/access_retval_members.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/access_retval_members.c", "-c", "-o", "unit.o"]
@@ -7489,9 +7489,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `calloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 8d03a1aca03b6192a8f1ffd6e170e5f8282ea40da29ba3c00f0748c505420e3c 4312
+file prog_t sha256 3128ef640b9ef2a301422f2a53c0a78cb60dcf4b5f2b388755ae35ad7d8cbf20 4356
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 247d47e3bd291c994cd8bbd6ed10b42682a6cf1825f1b8eeea9b6e0804c58b6e 12488
+file unit.o sha256 580460d18ecd23d884dac773c469979901ed8ab5dc77f2cde40ffd5b1471e765 12708
 end
 job tests/chapter_18/valid/params_and_returns/libraries/access_retval_members_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/access_retval_members_client.c", "-c", "-o", "unit.o"]
@@ -7551,14 +7551,14 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `globvar_1`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=globvar_1=0x9000", "--defsym=globvar_10=0x9002", "--defsym=globvar_11=0x9004", "--defsym=globvar_12=0x9006", "--defsym=globvar_13=0x9008", "--defsym=globvar_14=0x900A", "--defsym=globvar_15=0x900C", "--defsym=globvar_16=0x900E", "--defsym=globvar_17=0x9010", "--defsym=globvar_18=0x9012", "--defsym=globvar_19=0x9014", "--defsym=globvar_2=0x9016", "--defsym=globvar_20=0x9018", "--defsym=globvar_21=0x901A", "--defsym=globvar_22=0x901C", "--defsym=globvar_23=0x901E", "--defsym=globvar_24=0x9020", "--defsym=globvar_3=0x9022", "--defsym=globvar_4=0x9024", "--defsym=globvar_5=0x9026", "--defsym=globvar_6=0x9028", "--defsym=globvar_7=0x902A", "--defsym=globvar_8=0x902C", "--defsym=globvar_9=0x902E", "-o", "prog_t"]
 status 0
-file prog_t sha256 5f7b2c0ad8f9b0e607f70a03f5d4d63f1c0e615e0eba171e060e25ceb781a7e5 7700
+file prog_t sha256 47a5e9ecec4a0ed80634655b5d5113fe6b7d04a18ba159d8eae8a03a08643768 8596
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 cd9f6c5947bcdaf1a9d3c0b2a678fcb7314196a61007cdee3f6c20e50436d311 51704
+file unit.o sha256 51ad08ad645e7d290a177dc2432694b5594e1da6907ce2f55336bed7c75a02a5 55064
 end
 job tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c: error: function 'main': its locals need 888 bytes on the soft stack, but a frame holds at most 253 (local_bytes 888 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c: error: function 'main': its locals need 884 bytes on the soft stack, but a frame holds at most 253 (local_bytes 884 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c", "-c", "-o", "unit.o"]
@@ -7569,9 +7569,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `on_page_boundary`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=on_page_boundary=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 a67120d55c6e3831fb2ec2388d20a42e1dca3bde8a46ad1408a730c26df3c59e 5708
+file prog_t sha256 7d2720948fbfba07be61239c6d98647195ed6b813da5bc57dff58dde6c7a5eab 5732
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4896a803be5b11bb6019aced3df911dac9acd2e404997e37085efbf8771b804c 20712
+file unit.o sha256 e13e61c41162aa11b46aa7172d6429544e643b9e437846064709fd144f9cbefd 20556
 end
 job tests/chapter_18/valid/params_and_returns/return_incomplete_type.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_incomplete_type.c", "-c", "-o", "unit.o"]
@@ -7621,9 +7621,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `on_page_boundary`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=on_page_boundary=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 defdee9cd5b057f4aaff4bddcb2f032d28c2b7d740d7e39e6391f115568ef30d 4732
+file prog_t sha256 a25dc7708dfcb7f9247cefc5d91360594d38541420677ecbeeff3e5791880e52 4808
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 bff9f71b149a50994afebf8cde6a41d465e5af82fbe68d3354b1b898ebb8c594 15808
+file unit.o sha256 c1c2deb6b4280a85b881a701890d51a0e4b682e8b52f3fb2035ea353a5022e4d 16320
 end
 job tests/chapter_18/valid/params_and_returns/simple.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/simple.c", "-c", "-o", "unit.o"]
@@ -10917,7 +10917,7 @@ end
 job tests/chapter_5/invalid_parse/declare_keyword_as_var.c
 run ["c6502", "tests/chapter_5/invalid_parse/declare_keyword_as_var.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_5/invalid_parse/declare_keyword_as_var.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_5/invalid_parse/declare_keyword_as_var.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_5/invalid_parse/extra_credit/binary_decrement.c
 run ["c6502", "tests/chapter_5/invalid_parse/extra_credit/binary_decrement.c", "-c", "-o", "unit.o"]
@@ -10952,7 +10952,7 @@ end
 job tests/chapter_5/invalid_parse/invalid_variable_name.c
 run ["c6502", "tests/chapter_5/invalid_parse/invalid_variable_name.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_5/invalid_parse/invalid_variable_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_5/invalid_parse/invalid_variable_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_5/invalid_parse/malformed_compound_assignment.c
 run ["c6502", "tests/chapter_5/invalid_parse/malformed_compound_assignment.c", "-c", "-o", "unit.o"]
@@ -10987,7 +10987,7 @@ end
 job tests/chapter_5/invalid_parse/return_in_assignment.c
 run ["c6502", "tests/chapter_5/invalid_parse/return_in_assignment.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_5/invalid_parse/return_in_assignment.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_5/invalid_parse/return_in_assignment.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_5/invalid_semantics/declared_after_use.c
 run ["c6502", "tests/chapter_5/invalid_semantics/declared_after_use.c", "-c", "-o", "unit.o"]
@@ -11717,7 +11717,7 @@ end
 job tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c
 run ["c6502", "tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c: error: Unexpected token Token('IDENTIFIER', 'label') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c: error: Unexpected token Token('IDENTIFIER', 'label') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_6/invalid_parse/extra_credit/label_without_statement.c
 run ["c6502", "tests/chapter_6/invalid_parse/extra_credit/label_without_statement.c", "-c", "-o", "unit.o"]
@@ -11757,7 +11757,7 @@ end
 job tests/chapter_6/invalid_parse/mismatched_nesting.c
 run ["c6502", "tests/chapter_6/invalid_parse/mismatched_nesting.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_6/invalid_parse/mismatched_nesting.c: error: Unexpected token Token('ELSE', 'else') at line 7, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
+stderr "tests/chapter_6/invalid_parse/mismatched_nesting.c: error: Unexpected token Token('ELSE', 'else') at line 7, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
 end
 job tests/chapter_6/invalid_parse/wrong_ternary_delimiter.c
 run ["c6502", "tests/chapter_6/invalid_parse/wrong_ternary_delimiter.c", "-c", "-o", "unit.o"]
@@ -12366,12 +12366,12 @@ end
 job tests/chapter_7/invalid_parse/extra_brace.c
 run ["c6502", "tests/chapter_7/invalid_parse/extra_brace.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_7/invalid_parse/extra_brace.c: error: Unexpected token Token('RETURN', 'return') at line 5, column 5.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_7/invalid_parse/extra_brace.c: error: Unexpected token Token('RETURN', 'return') at line 5, column 5.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_7/invalid_parse/missing_brace.c
 run ["c6502", "tests/chapter_7/invalid_parse/missing_brace.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_7/invalid_parse/missing_brace.c: error: Unexpected token Token('$END', '') at line 5, column 1.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ELSE\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
+stderr "tests/chapter_7/invalid_parse/missing_brace.c: error: Unexpected token Token('$END', '') at line 5, column 1.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ELSE\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
 end
 job tests/chapter_7/invalid_parse/missing_semicolon.c
 run ["c6502", "tests/chapter_7/invalid_parse/missing_semicolon.c", "-c", "-o", "unit.o"]
@@ -13666,7 +13666,7 @@ end
 job tests/chapter_9/invalid_parse/trailing_comma_decl.c
 run ["c6502", "tests/chapter_9/invalid_parse/trailing_comma_decl.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_9/invalid_parse/trailing_comma_decl.c: error: Unexpected token Token('RPAREN', ')') at line 1, column 15.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ELLIPSIS\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_9/invalid_parse/trailing_comma_decl.c: error: Unexpected token Token('RPAREN', ')') at line 1, column 15.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ELLIPSIS\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_9/invalid_parse/unclosed_paren_decl.c
 run ["c6502", "tests/chapter_9/invalid_parse/unclosed_paren_decl.c", "-c", "-o", "unit.o"]
@@ -15364,10 +15364,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 5735a8003ee0dcc75dd5aa8e2091fb7fd9d818d5686bdab834f23457ef2413cf 7844
-file prog_t sha256 ee877df7b17f4ad7197ac2a05f610597196467215f6daf635145108ac082ac7d 9056
+file prog sha256 b061671cd87e7775fb82eb582eab65b630d467f33e0dbe71a83b9bc429805f2b 9252
+file prog_t sha256 d6ef9b0a811080605e0ca9f494c44a92e5356d42b38a83f8dbebb99714bdc9c2 10464
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 119e5e1eb7feaabe9ac692b394b2a1328ce8724e090c6922835f64391047d7b4 46764
+file unit.o sha256 e16a0fe4a99ce63c19106205906fce0d0df2c0ef1f2a68c99479481825656be3 60376
 end
 job golden/fuzz/calls1.c
 run ["c6502", "golden/fuzz/calls1.c", "-c", "-o", "unit.o"]
@@ -15417,9 +15417,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 eb2365c62cc08c8e980b94c161e794a3f057ff6a30ec9697f4d82d226ee63ab6 8048
+file prog_t sha256 e8c99d7d1cd7674adbb7ca6edf8982e3a4737200cef268285c1455d8d476d64d 9768
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b5bdfa4607109fac6930d11cd55e31a3604eccb78b508f00dde0ccb7c0ecc006 41076
+file unit.o sha256 5bd92b71f42acb622a2e25b3c0aed5bb6efdad8b5cea2784886afa930dc6e667 57092
 end
 job golden/fuzz/calls5.c
 run ["c6502", "golden/fuzz/calls5.c", "-c", "-o", "unit.o"]
@@ -15429,10 +15429,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 744f52c6677195a93ba68a0c7693788d5d0b913fe3ef283367c19b88df2421e5 7928
-file prog_t sha256 52431afaed55539585b4085c33483f2244e1a255958b9894559d8212a1a9abf3 8944
+file prog sha256 6ea993f998c19de03811f26e0a1c8e0237dae822ba486af4e8ccc0a2ddf5d937 8256
+file prog_t sha256 27d075d131702d41bc4cf1204f2e5794d3f98d85d9c02caa6537e1fa31717356 9276
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 47fb59596c512d97f0e3606be14722af585d6d677c1ffd95c97589fe1d6d6486 50888
+file unit.o sha256 d3bfd9d0d2d96bb1b4ddf96885e18b53721083765ff041f69dec1c41e7454894 54172
 end
 job golden/fuzz/calls6.c
 run ["c6502", "golden/fuzz/calls6.c", "-c", "-o", "unit.o"]
@@ -15455,10 +15455,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 00ccbcba88926c9866214c780ba4b76373e69d6d8f07b6adf12fe0836b0d2a47 13952
-file prog_t sha256 98384bc0fb7fb80f2fed8925696abd11f18c3644960a35badeb5117aab8a2d40 14136
+file prog sha256 f456acdb6f72c361bfefc0b5777faae31910776e5d4359cd3542f782abd51e48 13920
+file prog_t sha256 69c848adb723fa347e07ae057e0cd3f21d8abd56a342106ec33fb2037158aac0 14104
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9682bf9b8f11819d3193dc1c598bfcb0baf616c42d2db59116bafec68933b6bf 95696
+file unit.o sha256 18b68b987591af56ea3000de527d85eb13f92c5d1957d7dc885e6181c89e45d1 95852
 end
 job golden/fuzz/calls8.c
 run ["c6502", "golden/fuzz/calls8.c", "-c", "-o", "unit.o"]
@@ -15469,9 +15469,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 4d674436266bf55b6e04764ac25d12d1e56ecb3c91ab1382260a159b4ed11e67 8388
+file prog_t sha256 4b5a0cfeeb7de065f41bc0ea72cd008916b7bc3e54a4e1604635fa75765255b5 9060
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9c5cd522070050912de19448e21ffdac0ce53f53f55891e0f1d3665efdfb58f6 48020
+file unit.o sha256 d6e4b50b7ffa2053e9037356c75bb7ba7573998d92af7cd7ee45fbc9af3d4646 53444
 end
 job golden/fuzz/calls9.c
 run ["c6502", "golden/fuzz/calls9.c", "-c", "-o", "unit.o"]
@@ -15481,10 +15481,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 04c23ae332212da28349adcecd43770f3405278b8dc78c81a57b360372030c28 7564
-file prog_t sha256 c2cad4eae36d321e5d6d41c1eb1bdf5af49be03870b0455785b8d53d3138b914 8380
+file prog sha256 c3fea5e41f80c9f671c4b1ba9f93b9f7960b714420e483b14438a2c155c04c97 8060
+file prog_t sha256 b0ebcea56b84dd060bb42d52ef79825f6db7967feb4af5e7a142dcb0e8fba9c1 8876
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 26708f95665f6494b2532d3585f0ac6163ba794516d0924f20982b030867ad5c 48516
+file unit.o sha256 dbc4034b81ba6dcad346a93ac9a1f6427015917f64f1bbcfadd1863d38496bd0 53376
 end
 job golden/fuzz/calls10.c
 run ["c6502", "golden/fuzz/calls10.c", "-c", "-o", "unit.o"]
@@ -15494,10 +15494,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 f4b638daafe3b5a6eb7b99be51035d8d97cafad9cb07c2fc6dc5058119c7f5f7 8816
-file prog_t sha256 ade12c308b5ac7993b6f64149942a340c837b4149ff11e9dc360885ed6c54364 9696
+file prog sha256 2a9614d5e0e37119630bbc38c2a38ad8c6eae7003a85c788eacb5793d31f4b7e 8984
+file prog_t sha256 049947f92d1e80cb81af2dc39c1c6614b8cd2f39ff7d8b82e73583d13dad1fb6 9864
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d3975417d6f79bb51494c3ef2e5806c42a0ad107172601918db99a6c6ad4cdf1 58120
+file unit.o sha256 6757d3f4c0d7c92347ea2a2ace5e1461e4953c01610d3c848da0dd3852ff957b 59940
 end
 job golden/fuzz/calls11.c
 run ["c6502", "golden/fuzz/calls11.c", "-c", "-o", "unit.o"]
@@ -15507,10 +15507,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 42d6552858f479f91ba2f918182516e311937311b60e33efc4537f9cd27e9f9c 12608
-file prog_t sha256 3f7dbbb760362f1135d508c29c31208aac4f70ffd67ee8aba0ff48f740e18cb8 13288
+file prog sha256 536c7c6427895b31fe8547bc64a5c580e24bf8df2bfbbebd9939418538f52398 13976
+file prog_t sha256 028f6274d5fbe1f259dc0f7cee17e4e98e946499e8f9379c61a746c46bd9aa15 14656
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e106f121f9d5cfd411d4a650afcef0faf6a726f9df2a73454d40ff1fbeebfa74 85388
+file unit.o sha256 af143b86efe83956b5d11b6a73c10da66635480e99067dd0e469f812356b5e2a 98092
 end
 job golden/fuzz/calls12.c
 run ["c6502", "golden/fuzz/calls12.c", "-c", "-o", "unit.o"]
@@ -15531,12 +15531,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
+stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "--defsym=udivmod64=0x9002", "-o", "prog_t"]
-status 0
-file prog_t sha256 ec3f85a0d59dbf8c838d298a5d848f7e167854917f22c911d115b3c0b036df8e 13588
+status 1
+stderr "c6502: link error: section .text runs past the end of region rom by 1596 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 8826cc032af8f076ddde5627eb10eef16607e9b1de34c47c8e755bb1eed63b76 91424
+file unit.o sha256 a1a11b96b4302c43415d4c844bed2749afc1ade3bfd49992fbda606114b749cf 120648
 end
 job golden/fuzz/calls14.c
 run ["c6502", "golden/fuzz/calls14.c", "-c", "-o", "unit.o"]
@@ -15546,10 +15546,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 d7e01a98d9d644c5e05b4875ab4275408e46ae2948483788d7887011425eac6e 3764
-file prog_t sha256 ed90d2ca10a27c3a35154d866b0c59b141b652396ab93f213b7f31cb9a35f149 5400
+file prog sha256 62427e8ed47923812841b40f64850aeec495a8c4e53cc6b04b625520a239f8d1 3816
+file prog_t sha256 91b3796fc32ee972d9a67b13d5f8f67ff17093c091fc0dcc37f8c4df95648971 5448
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b02f8410053563c09037efcbb879793b9582da25a9b868ba67f2cef819eccca3 21976
+file unit.o sha256 46c1b7b021f0a06a8528244645c51bccd8eb99ba18b9b1b37ae8a7dbccd35def 22512
 end
 job golden/fuzz/calls15.c
 run ["c6502", "golden/fuzz/calls15.c", "-c", "-o", "unit.o"]
@@ -15560,9 +15560,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 b1c0e7933337d1abad1c07cd75a8512c2166e086ca5c0b79504255f0f53b7562 9456
+file prog_t sha256 ed02f0bacf9ce34be7950c9ba9b6d1a2c713d3d6593f9e7da2f154e658fad801 9908
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1aff5b8d24d95d4a2d6c15dda96833df926f2fb047ad01b381f7409c1e40f475 48952
+file unit.o sha256 65909be30254a69b7ed29adf4252c04317fde80f8537382424628ed5b9127852 54320
 end
 job golden/fuzz/calls16.c
 run ["c6502", "golden/fuzz/calls16.c", "-c", "-o", "unit.o"]
@@ -15586,9 +15586,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=udivmod64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 3150f5d26a4518f5f5ae45db75b1941bb4fa04769dd427a6fa471e92c02fbc33 11060
+file prog_t sha256 33dd6b6ec54e5a293b5e6b0aab5e25b470db5501b94f6df523bb3037083cf1e5 12152
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 86435ce1ed45e24bf7ff519b9c2f05b8ec5210e61cf6e44eb19aad85499f31bc 70820
+file unit.o sha256 dc243dc37b23980f7318b5e428207e30dbc5f5f82d3199b7f3926f3aec2a3474 80400
 end
 job golden/fuzz/calls18.c
 run ["c6502", "golden/fuzz/calls18.c", "-c", "-o", "unit.o"]
@@ -15612,9 +15612,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 34fc9541300a2668ce4cc7f583b1db8be65f036b112fe80124a8119495b25594 9068
+file prog_t sha256 29805b29965e74a9275bd5c241bf683f5a9dde92752216635c49603a369c674d 9732
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 6d463128ef230bb706f75a7ccc55bb14effdc1c2de82c6ab664abb1536483d0c 50664
+file unit.o sha256 bd8d6246188d48a5a243b9f95428c4c68f1bdedef486d18ec1b03dcab98677eb 57748
 end
 job golden/fuzz/calls20.c
 run ["c6502", "golden/fuzz/calls20.c", "-c", "-o", "unit.o"]
@@ -15651,9 +15651,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 3f47a2daa131c38b339fa234b30084da6a9fbd9663c2a68c23cf6c41fa27b7f0 9408
+file prog_t sha256 5655aec364f78b60e0c6995b91c60c0263fe585c6137a9b47e517c604a537b95 9468
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 bcc4d90486e2001630c3dd9d149ef0561fbec76ef70072e18c4d4fcb997b286c 57444
+file unit.o sha256 d2f5e9f6d88a810d71b76bad9d0d250159fdf8c9c8459ad9bfcc0f55f054f2ee 58168
 end
 job golden/fuzz/calls23.c
 run ["c6502", "golden/fuzz/calls23.c", "-c", "-o", "unit.o"]
@@ -15676,10 +15676,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 d57cfa1600d0ca6b88ee34ca3c88685e4108dbda485053c06eb69e6d9c4a9985 9764
-file prog_t sha256 5df373a0c3ca3472af08263910dc679ad25654f1e6e696ee4e2be2541dda94e2 10252
+file prog sha256 8910b592d205d6c527f5c4ca7cd7df30a42fd57a0edb79f4f9d35aa3ec34086b 10368
+file prog_t sha256 1dda4d7eacf91d6a45110abff66663ff59f6bb2177bb0e91060364be5d27f3fe 10852
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0b4501c2543a93fc5187ce8e4e592a81fcd9089ab461084b2441347e4094aaa4 65672
+file unit.o sha256 27319678cfd4b17e17c9473ffcf6889e0b7c39e4f474a6d898916cb404ef2fd7 70964
 end
 job golden/fuzz/calls25.c
 run ["c6502", "golden/fuzz/calls25.c", "-c", "-o", "unit.o"]
@@ -15690,9 +15690,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 4e6b08362dcae0d2d9ba1d16dad010327263327faad3bdc85b4010d97efb37a7 12412
+file prog_t sha256 e8b5ec5eda2a303a5c9d1a58e927ca6d7c8ea5d8d156d13b2c603634305587aa 12444
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 2539e7fbbff663789b5b04115f8bf0eb0f34a38ac34469ecb67a73f27457ea56 78492
+file unit.o sha256 4c07a9ffeb9791025b87a35998d75eab55f1a166056d2125949cdef5520ffcab 78872
 end
 job golden/fuzz/calls26.c
 run ["c6502", "golden/fuzz/calls26.c", "-c", "-o", "unit.o"]
@@ -15702,10 +15702,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 b4b364b149858a7b87185726a16c6324f3f01f82052adcc16454bac6e27295c5 9232
-file prog_t sha256 725a33fded7612bd0c8fe4369f00af4ec0c29fd66279a2e2d163bcf51892a679 10080
+file prog sha256 55c0968c71e0b0515d0030db963de9d41440dbec81bea4fdd738c0040748e0b0 10500
+file prog_t sha256 471bce13499d2d94c420ccf8e396c4366afdb188fe1fcfcf75f5d24d9f9529ea 11348
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 092a2830ee7961590e745e02000bb7ef44884c3e8f4e465abdaddcea5441a406 58912
+file unit.o sha256 259bbb777176e1954bcb655cd9b5e788fda16a171130910013a18daa4e7bfca0 71112
 end
 job golden/fuzz/calls27.c
 run ["c6502", "golden/fuzz/calls27.c", "-c", "-o", "unit.o"]
@@ -15754,10 +15754,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 8de7c2841a8c9d442ddb898dc30ca5a203fc34429a7f2a5550fcef7cdce22d03 9692
-file prog_t sha256 9ed388f42f50c720e01eacc5301c2cc7640ee731791d350a11ad71cc34770374 10340
+file prog sha256 d4b64b1c1daa8275addc7c217236ecbf2dc3752ff26db62deb9794458ee07781 9960
+file prog_t sha256 3b5d0565aa3935cc18518695f589d5c79fd13a931748c149ff7b30d0a13ea335 10604
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7952c0dc7a0be88f3656d5eff8237ffc940b2e95ac5c46438dc69632d70f4f75 61564
+file unit.o sha256 08328c86653dff2d85d2e58eb5e06b80ab8705c98d644fd511e65f3ba2369d8f 64048
 end
 job golden/fuzz/calls31.c
 run ["c6502", "golden/fuzz/calls31.c", "-c", "-o", "unit.o"]
@@ -15806,10 +15806,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 9b607d87e02326a5d911a9e4e477c040469585d6bdc544dc288c5253115ff00c 9300
-file prog_t sha256 364fa607ce0fbcf466ce766ee6e21fe3c7ccac3f773ab3480d9b704766c5f95c 9612
+file prog sha256 6e7fe8a025e36dd85332ed433ab1ad78cbd7c4aeb09a2bc66d4f0cd1c5654c70 10480
+file prog_t sha256 87b3742a1708e16031b1adad099f477652699eaad05daf9500a44909b23ddcec 10792
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7ea6d8bf6c0621d7d8e37fdf8e3ab98262d25ad35b53f47be5ca375a888ae26a 49320
+file unit.o sha256 2c6a30f098d6108e8a761a93fc5affebc6b5d20c1754f841355de34adcaaaa5c 60788
 end
 job golden/fuzz/calls35.c
 run ["c6502", "golden/fuzz/calls35.c", "-c", "-o", "unit.o"]
@@ -15819,10 +15819,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 86f83437d96561e3c3c26d53078fc19f93b28ec18b0985ae819e85bfa49242f5 11340
-file prog_t sha256 7c6b074ca48f4366928cf75d4b6124491c8e19795a8e5b0574b6a6bf65030022 12380
+file prog sha256 0956de9ca940e3adbbdb10e7763bb0edadda3891e5630b741dd2cabc6edc72e4 11396
+file prog_t sha256 68ecd64e2417902d25cbc05af9f867cf5859628259f1168c767fe2089a8e683a 12440
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 5adbe637f627799c98089c5c4d249eb59713d911ca4b462b28c084dd940be78d 83508
+file unit.o sha256 b1ac1b48d7dbd4105c2889a25ed566b92d84a04aaf0ae0975878f6a353a34fd5 83752
 end
 job golden/fuzz/calls36.c
 run ["c6502", "golden/fuzz/calls36.c", "-c", "-o", "unit.o"]
@@ -15832,10 +15832,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 706f5449a63c012bd188b117cac2a5b3ff049fe0d6091df50e2d9e62da2c4e30 8848
-file prog_t sha256 8c52a77e1c351eb18a526f5a43ea9e24698efc74c52f6ff71746042613794a42 9848
+file prog sha256 86dad5c89d7f21d28e259842a29773860c86e34dbadb613a31dbf657387b442a 8688
+file prog_t sha256 544809c0661e017900cd4c3c31861282d67ae3f5a0bb91ed0574d54a26743d84 9688
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 72569b1a9f39afef6028a56fa17c82d5a2c2426b8d445a07cc4c3669305a7829 54008
+file unit.o sha256 4ba68ced882e1a1d12790750e55436a6e5d61efb46ec4086f90d3f025d21cf8c 53228
 end
 job golden/fuzz/calls37.c
 run ["c6502", "golden/fuzz/calls37.c", "-c", "-o", "unit.o"]
@@ -15845,10 +15845,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 e45938e10251f827b4aaf036f5308bf267f04b037a910bb55475b86fa036088a 7316
-file prog_t sha256 4b2a4c89d406cf9ed55cd608ae4d79bd2f04eacbecf694807abc100947805cc9 8460
+file prog sha256 ec4a8022f68d1ebd02515af57ee9b751ade01de920132c5ac15f020400279f2a 7692
+file prog_t sha256 d19c87420efb64355f37bb6a07ba17c5b5eaf0d02d5eee832a21af829f592e1c 8836
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 c0c187caab16e6193f773d2580a281d6eba8a8dec22baf8b50504a593f86aac6 44340
+file unit.o sha256 b999aba1e111d6b904395fe105ca0fe441e7f253621d21c8f98ec0e22034d0f8 48736
 end
 job golden/fuzz/calls38.c
 run ["c6502", "golden/fuzz/calls38.c", "-c", "-o", "unit.o"]
@@ -15859,9 +15859,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 a4942a127dc921632db8c8dafdbcd6374a18349f9794af94ee26d177c0742ee6 11844
+file prog_t sha256 77e42544d7a3a356c37b1967f72d0a3ac70feaeaf093c0bb35819ce0e2ca77b3 13052
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 847655fdccc799227dbe36114201696d17db3d9a63b1a55562207e0db84dd47e 72224
+file unit.o sha256 52a0ab71aa2c49cf11d65a8789ae0296c36542f642ef916cddd87eced532394c 85296
 end
 job golden/fuzz/calls39.c
 run ["c6502", "golden/fuzz/calls39.c", "-c", "-o", "unit.o"]
@@ -15885,9 +15885,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 f9be11ed9c5ff3e7e771fc1b814731b69071c8ac51a31181c4353fb290781ab8 11072
+file prog_t sha256 517905d42737ca9722bbcf744e7c79480359275951df185e80da1708c262ff95 11632
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 aa4501cb789985edd97f365ee8a672ccb311fdca97858b57f9b6e927bd6535c3 67288
+file unit.o sha256 94ee9bfd7de67a176ff0bd9baf43e4632c3510a855c68da920f02c78c625ccea 73092
 end
 job golden/fuzz/calls41.c
 run ["c6502", "golden/fuzz/calls41.c", "-c", "-o", "unit.o"]
@@ -15898,9 +15898,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "--defsym=mul64=0x9002", "--defsym=udivmod64=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 d9b2e006fdeba6a9fc5185bfd0f7047a75493dc9b397e6df0927daac67483588 11836
+file prog_t sha256 36e5b93adaf5a4cb8ccca59587db23e388a5ab535008a3e57c63727bcced36fd 11908
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3c708d4aafd840134e567bdd31e5989f8f12cf8fd265882aacdb6b440b471ee9 83436
+file unit.o sha256 31bd40a86269b54d2c5ede2419c511b18b99cb181e07023720a1b4161aee5678 83656
 end
 job golden/fuzz/calls42.c
 run ["c6502", "golden/fuzz/calls42.c", "-c", "-o", "unit.o"]
@@ -15911,9 +15911,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=asl64=0x9000", "--defsym=mul64=0x9002", "--defsym=udivmod64=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 086cf550a8c0f515f44a634d31ea474c87b87af81f7a13a17e6eb80b71e0db1c 8580
+file prog_t sha256 040ad1516a6c7f8271e37a59cf68375f118246a460e46086df669c5eec8f59dc 8928
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4db89b11f542b49d780f405a7299f762efd88b2975c2f740ab3e3cef4ab4e56b 50488
+file unit.o sha256 60a60939fa03970b76f3cb76e4b42136b950ff42bab8d875fefea9e8dd89da44 53952
 end
 job golden/fuzz/calls43.c
 run ["c6502", "golden/fuzz/calls43.c", "-c", "-o", "unit.o"]
@@ -15937,9 +15937,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 e795afa16fa11893f269d6d6e938d8c303424e07f40df22acf4d07d17c043139 10420
+file prog_t sha256 f5a6e2fd9d16b4948044a1b892fee980d3452eaa9327d6853ab0852434a36649 10728
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 6f9488b454f01744340f37b8b32b7a26cb0a41ec1a99fbf0b982e9771f8c1722 63008
+file unit.o sha256 e5e301ffb341b57f1fadd2be9f78337357ca6df4633803fd06a80fecebfc0edd 66056
 end
 job golden/fuzz/calls45.c
 run ["c6502", "golden/fuzz/calls45.c", "-c", "-o", "unit.o"]
@@ -15950,9 +15950,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 de9c468783c974e58f942df6b4fea89503574db48a03d225a32326851dbb02e2 11576
+file prog_t sha256 e219538a0c2bfff8b4602bc315eb2060b6f3efecfe3e256ddce980e63e476c4e 12444
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f24703e483e77fdde28241559ca1ffe83a3c796c2a74a47f9b4a48264e7e4244 72972
+file unit.o sha256 fe9dfdac239b2492b3a1afb5d916077cf46b783cb17f789f98d5551bc1a6f29a 81756
 end
 job golden/fuzz/calls46.c
 run ["c6502", "golden/fuzz/calls46.c", "-c", "-o", "unit.o"]
@@ -15976,9 +15976,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 9d314ac7a7d4e9ac86bb1bd4ecccec0919066be3259de68e5a613eff46ca6998 9600
+file prog_t sha256 257b0555c43551429985c6e670d7e254113f55dc1e98539d335e491b0650f8c5 9788
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d85f440f0e0054af65c673785c32e0d8efa5e58863900607ee1df8e367a10a18 55504
+file unit.o sha256 4e8fc9476b6688c9703d8d8b5e9ff286fb7f1c6006e05709b1372da4ee04262a 57008
 end
 job golden/fuzz/calls48.c
 run ["c6502", "golden/fuzz/calls48.c", "-c", "-o", "unit.o"]
@@ -15988,10 +15988,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 479f8f37de690f4d98bd82d1d1d074c712339d8ed28956abaae5f081e5ada875 9140
-file prog_t sha256 a9b6c3b5054df97824ea63e88c96bd8df1d4d9a9d46f2e572f3c586857aef8ba 9272
+file prog sha256 4077def0a41114e984171aeeaa7091b0377f130d32eba0c1accdaa721a457f63 9436
+file prog_t sha256 fd2e38b266e6fe894b90e84854214dddbd43f5e0edaa713744acda6a8707e023 9568
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 2f8f1db0dfbe1660aaa4f5dd6a68416d9403e76b13f391419535c862a952e285 57944
+file unit.o sha256 305356b454576526782c399503556ef2ae75e49d58d878bbb7a9eb7ab4096c2c 61232
 end
 job golden/fuzz/calls49.c
 run ["c6502", "golden/fuzz/calls49.c", "-c", "-o", "unit.o"]
@@ -16001,10 +16001,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 3bad452a4ccdcf037bda1b9d909a875e250daf86c8634cbe08ee1b22986677a7 5140
-file prog_t sha256 634022301e0bf2f7035739a35acd1da26482577b7a24cffaec127fd25fa95631 6140
+file prog sha256 e55a47b98859cae3f5edb1c99fa3dff15ff4c1b1a328176508754622e84cfd37 5080
+file prog_t sha256 43a07bbe76a7948519b7c4f832a12e825e4319398873a44f1be4294cb151b74b 6080
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3fb792d1f38a8d31e5981346fe04bdad480f6d7a0066de840d067b6a8d5754df 26840
+file unit.o sha256 0daa02a53084c2f7cea97c410995375c6b55607332115d13e932fa269e92be7d 26696
 end
 job golden/fuzz/calls50.c
 run ["c6502", "golden/fuzz/calls50.c", "-c", "-o", "unit.o"]
@@ -16014,10 +16014,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 7c6d1bb497b8bd5fbf64579a6cccf9f2e577c88e4e9457a083dd84b35b511c94 13300
-file prog_t sha256 d4aef057191025dc621db4b5bb67806122cd733b8d77af4e75de010758c1511a 13652
+file prog sha256 c41842b3f17e6a99abd61e5a970166075ce9b67444986a06bdf07420dcb24577 13996
+file prog_t sha256 a0901f26924b0ef3dfe9eb6739028602d0fc695a9adafe6e86e4b9254c761b7b 14348
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f744b8f570a746762e47356e9599a66443f7bdfacdfe4d85a54194adc54bdeff 82764
+file unit.o sha256 2b8f60e759d6a0dbf2af21c4b9c47cce6fb3c647e4924b3304585f3804ac1ed0 88992
 end
 job golden/fuzz/calls51.c
 run ["c6502", "golden/fuzz/calls51.c", "-c", "-o", "unit.o"]
@@ -16028,9 +16028,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 91498edad8e748d0be0167ef6dbad2898a4b93f8e14c5e31c7d416a29050adda 8856
+file prog_t sha256 e2cdd3884953612af5d113a574e1ef4fa530001f5288fb575b0583898f65acd5 9384
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 602dfac90c9132e9830bbc2dae41baebdb86a3275e59115a66929c502a1c19e1 48936
+file unit.o sha256 1809e483e3f6b47e5e10136f63acccc90dff4cc97ff494442f1f0e867d55ce19 53804
 end
 job golden/fuzz/calls52.c
 run ["c6502", "golden/fuzz/calls52.c", "-c", "-o", "unit.o"]
@@ -16053,10 +16053,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 c853d22371f99fb234a0c02e1076318d9939de2fa2b32a3f145880de6197a385 7144
-file prog_t sha256 5577a3f802a1cf1b0fdf588bf9efdddb9d45aa2b7abe477953ebe2adee7b916e 8596
+file prog sha256 d0799470baceba6685d9dd474b14e00eb7f3755567c526b821a1ff0d138118ea 7408
+file prog_t sha256 b36ea91077608f5c9c33868dc121731c5443f82a161165d4ae0e00559a84c77a 8860
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 148ef9d167132fbe47ceda9ce0d5d8a3d5d3ce218f4dfe3d70d65d6923d0d9b1 44752
+file unit.o sha256 22e8381511427891f1d6fb852768fc3921dc5c98c3de6ea699cd1f54927616c6 47264
 end
 job golden/fuzz/calls54.c
 run ["c6502", "golden/fuzz/calls54.c", "-c", "-o", "unit.o"]
@@ -16093,9 +16093,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `sdivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=asr64=0x9000", "--defsym=icall=0x9002", "--defsym=sdivmod64=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 3e5d280dc711683b6d68ad5bcba9c6284b6957ec9f73be7a334c5ba822daa26e 7724
+file prog_t sha256 ce1bcc3f04eca4f8834b35f60a21184446dbfba2886823d0520f782cc6986c8d 7944
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ce3e632716bf2dbf725c7bb5d3ede1af52a6ac6c1e96c9f55ecec57b8fc84114 40492
+file unit.o sha256 a009a264a32a5e22d0e015684ef9b8f50a9a95b29afac165fffdb1427547eb60 42512
 end
 job golden/fuzz/calls57.c
 run ["c6502", "golden/fuzz/calls57.c", "-c", "-o", "unit.o"]
@@ -16132,9 +16132,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "--defsym=mul64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 03eb6a1456158059259b99d6439aeb6f2bea9b75151f9b518c547ab4b2ba82ec 10688
+file prog_t sha256 c9b66f411dcbf20002c869a1e4f7d8bca7f4fa90be180ddda00bd1d350d9aa6b 10908
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 fc150bcb1f69bc14156e4a793483bbc62967080dc4a2870bbdc058d521040b9c 69436
+file unit.o sha256 a4b6167a9ebaa0c217639d214e25a8e87fe59730fe1a68d1de6f0c541e281ef8 72016
 end
 job golden/fuzz/calls60.c
 run ["c6502", "golden/fuzz/calls60.c", "-c", "-o", "unit.o"]
@@ -16144,10 +16144,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 ca2da7afcbf41cf893caf84f71bdbd52cac71b30c70eea05e40c395aaf3d208a 8924
-file prog_t sha256 35c2afea8e4f4d69da31b94e011f36aa361906550eedb4b380e77a06f242fa0c 9404
+file prog sha256 f569bc8416fe3a9eff84f9bf0f7e18cf08461a4f94801510647c50aac04339c1 9732
+file prog_t sha256 f3e1ef836582a3578bfa8cf049ec57d8724273684ba6235165f3f533c927aee4 10212
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 5166275445521c7b8599cf809c000af8e8c9fc603e001bf7712ae8b0a16685ae 51348
+file unit.o sha256 9f47f32a2c47d153c458b1f6de4ba9487949c8947becb5e2a6f8b9c1faf8652d 59236
 end
 job golden/fuzz/calls61.c
 run ["c6502", "golden/fuzz/calls61.c", "-c", "-o", "unit.o"]
@@ -16157,10 +16157,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 94d5d170dfcdc43b3310c27778abec7a1b43c303cbf29dcef90b7a538b3ad2eb 11232
-file prog_t sha256 412945695bef10562226297361e6ef163a338fb4d037b9053b610d1d4c614810 11992
+file prog sha256 5f75e9635b31757b3eb817e1fd6cc8935cd02d6fe16c8bf5a6ead242ffc04015 11440
+file prog_t sha256 976b928c4112699e1baad02a341cef944fb48c547a3f3cb47a793b1b58e9b6ad 12200
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b9c7c7715a86ace077c66285a56cba8a1e6bd623999c030936923ea0fa0d2661 81000
+file unit.o sha256 e998322e249b70f93c140dca2b73ad5807dfd2eb1870274b86fa135ad58e0776 82876
 end
 job golden/fuzz/calls62.c
 run ["c6502", "golden/fuzz/calls62.c", "-c", "-o", "unit.o"]
@@ -16184,9 +16184,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=mul64=0x9000", "--defsym=udivmod64=0x9002", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .text runs past the end of region rom by 45 bytes\n"
+stderr "c6502: link error: section .text runs past the end of region rom by 431 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1a914fa507fafcad298d3ad377b714351d12dbb09296163359899983a2e5eae5 101540
+file unit.o sha256 9119b09beca0f3bae127fb6010df72c8a939287a6dba8c33fd5a92ee5f8a5c5c 106024
 end
 job golden/fuzz/calls64.c
 run ["c6502", "golden/fuzz/calls64.c", "-c", "-o", "unit.o"]
@@ -16223,9 +16223,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=udivmod64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 b9cd0692ccf8a8e3494e3716847c7b7e6e6d0bdfae2b1fdf306998cd6ba13e6a 8032
+file prog_t sha256 cf0c4b7ae58e6e1768f450520d7dcae33e7795f6a965c4d42f8013432250ea18 8452
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 95c7740b5608160c85433cc422dac5d9e8c990e5f99573bdfd3a8514f385d966 46260
+file unit.o sha256 004b8a1fa1226faa89617ff3973ffb547a1420cbf1b15145fab2575e7a159ceb 50616
 end
 job golden/fuzz/calls67.c
 run ["c6502", "golden/fuzz/calls67.c", "-c", "-o", "unit.o"]
@@ -16235,10 +16235,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 94c5004a153cdad0259121df82958529af38810ee41b250264e5caf764bf0ab5 6048
-file prog_t sha256 d933863539fa614ac858019cdf9309fe8739045972c9d4d4845b141548dcd349 6712
+file prog sha256 034a58b61c30774dbe75602f4d2758564d933baa11f5ffc0c09cc48e525a7797 6488
+file prog_t sha256 682316fac8cb0279b8d7ef3abddfb3fd91974a0994af13ccdfbb2d2174c0763a 7036
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 c90373d9f1df5903270bee618e10b6c627da7b566ea46e6569c17ec46b8e6700 32604
+file unit.o sha256 ef0bf26a637fe7780af4680b4200ca7fdd944593d189ab18d23dadfdaa96789d 35944
 end
 job golden/fuzz/calls68.c
 run ["c6502", "golden/fuzz/calls68.c", "-c", "-o", "unit.o"]
@@ -16249,9 +16249,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 abecd0df9635a324ff83c81fb2aa186b9ee1dd820d84837b1c67613a85661d5c 12200
+file prog_t sha256 63820b9015556b1be72d922184df825a1e970e43c0200d0cea9e1097f49ec7e2 12084
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 984898d6ec5c8893a68af8dab66f24e444612c85e5378324a6ac007084daff27 72796
+file unit.o sha256 e5abc8f955203a31b797892e0a2c77ee63de8ad3723dc5ec2c91ac851066e281 72528
 end
 job golden/fuzz/calls69.c
 run ["c6502", "golden/fuzz/calls69.c", "-c", "-o", "unit.o"]
@@ -16262,9 +16262,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 93ea46703b5b352a4a43664c354d84706d2ddd1394800dd06735e77794a2fb21 6668
+file prog_t sha256 33a6d8f3910703e3429e547d579008989c787b70ae3a5133e954d2353814b656 7404
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 222457b70d0b81172e58a19257e44dea0ad03847fa8419786cbb5f5fcbe5cd31 31788
+file unit.o sha256 03ad6b66980d6da086184406b1fcbecf8556c52b086ad7f10dfbd015a6fd4dc4 38664
 end
 job golden/fuzz/calls70.c
 run ["c6502", "golden/fuzz/calls70.c", "-c", "-o", "unit.o"]
@@ -16274,10 +16274,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 00c219887dd2ae3e217be9d51d90c19d3076dba250108fcd5ba05a50a7b4a09d 8052
-file prog_t sha256 3b6571b59c8d6d41727b45bf1125a9f822d32ccc8a5440007d1e030993c34a75 8884
+file prog sha256 f2f86b66a083cb8cb9f84e84b7e6145355c6b4efb6937286d64b40d3defc0efb 8580
+file prog_t sha256 6a8804a152439b97f07551036b6abf26cf86b234605245c285c7f0f84c8c8334 9408
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 182a65629b14b201b4cc08866310e2ae83aeee7b17d51d91c9a829b576743dac 50280
+file unit.o sha256 1e0be13b2cd5c474d9e431b01927a9039ff52fc2cd77365289281d9022cec471 54664
 end
 job golden/fuzz/calls71.c
 run ["c6502", "golden/fuzz/calls71.c", "-c", "-o", "unit.o"]
@@ -16285,12 +16285,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
+stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=lsr64=0x9000", "--defsym=mul64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 565ab05d2c4e81a28b87d1ea14c2b502d73b337ccf6058c22bb30b721cdec4fe 9632
+file prog_t sha256 003725974f7fcc3bb6fc7bd9842ddeb696c7b971e10b34e5499c1da74cfea7a7 10276
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4cc332b79126408a28098595a6fb00525087646b40e4dd58e134a24f247d75e5 57588
+file unit.o sha256 6e8edae86bacc5954ff44183a969dae5f00c7a64bcc40ff5994b351c5eed90d7 62944
 end
 job golden/fuzz/calls72.c
 run ["c6502", "golden/fuzz/calls72.c", "-c", "-o", "unit.o"]
@@ -16339,10 +16339,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 23fc0faa9c2b7ef19bb7f1f4e9848fff78e4212f4b3b4103c15c68e66b737d3e 11648
-file prog_t sha256 a831c3b84ca7d4ffaa6a507053d0b7042fb0d3bd6f093d2bf0b0e6df4f5d4398 12020
+file prog sha256 df727be7b4e0251f4782d834a31b221faaf35c8c9463d5ac909b638f13996d79 11984
+file prog_t sha256 810054f3feba4692eaaaa1e9411b1bee0690dfcd7a453e91895d3646c7e2bf57 12356
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1056d5139f65f520f086740445803a3ce554c73abf4c58b75b79df0d5eadc211 73296
+file unit.o sha256 70c7b021e43ba9b08f81fade1a20b28446d800ecb3fffce76a36ebc22ad5c6ef 76636
 end
 job golden/fuzz/calls76.c
 run ["c6502", "golden/fuzz/calls76.c", "-c", "-o", "unit.o"]
@@ -16353,9 +16353,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=asr64=0x9000", "--defsym=icall=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 ea399e972d99da1ae7984a53b502c5e20beea9bdcee92a1ba2e3307e969d84ef 10908
+file prog_t sha256 907628dc37a245542ab2a7a70382d16c9ea19ce5447feb8c66d3176e428e8219 11708
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 94741f00b6071824c36bbcb3692b20a641637cee8959bb329483766e3e6f96b3 70476
+file unit.o sha256 ebb7e33ed3958b034b8ba2f070c0b4a653840bb6f52088b7bc37c1f6851eb340 78948
 end
 job golden/fuzz/calls77.c
 run ["c6502", "golden/fuzz/calls77.c", "-c", "-o", "unit.o"]
@@ -16365,10 +16365,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 80521c9492b23d9ae20da18f7b9281b4e1115912801f0ecb5a50e38be6f50ca0 10612
-file prog_t sha256 a48eabbeca386b599d1f2eea22889e82d34f9648f58fccfbbe814dbf2005c3ed 11444
+file prog sha256 f4ed218eea92f67e5f78713b6bcd93799e2ff2efdee376081dc5c08f866c97f1 12508
+file prog_t sha256 f84b31dd14399b46907581f0fa63be9a02293a605ee9ad787745886550e12f42 13336
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 20f8d2f6e598be1814bb46678ee2621ff01217bf653823e6c6bf477b0d759e76 70548
+file unit.o sha256 5ebf0f0f61f74c1bac1f9871c74da4eb39a40a0b6c431608daef8eeae91869e2 88140
 end
 job golden/fuzz/calls78.c
 run ["c6502", "golden/fuzz/calls78.c", "-c", "-o", "unit.o"]
@@ -16379,9 +16379,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 23174acc08de8201bad5438389aae29cbb2f9e2681b32e7b074279498189fb01 7160
+file prog_t sha256 b04a003203ae547dd0e74f2353b3694a7b8333ad53beed3f1410dd1bd72c2013 7544
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 55a18bedb054024879d4a1629f07c53d9661fe0711eab016f9eba5f57070b236 36196
+file unit.o sha256 515404c83e335fa91398c1b4876ba18d5f8e70693c0b5b7e4717b6fadd774793 39288
 end
 job golden/fuzz/calls79.c
 run ["c6502", "golden/fuzz/calls79.c", "-c", "-o", "unit.o"]
@@ -16391,10 +16391,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 7130b518a5d0bf2f6e037068c66ff4cd8f262f38025a46b87fd1e4804c940d49 8016
-file prog_t sha256 9416885da68db8c7208f571ba536abe3c42fcb39c4ff29394e4d01e40608452f 8372
+file prog sha256 971eb60d3ccdea38e965c68c73f13ab58de81c43133643a50a3ead8fbee6c140 8224
+file prog_t sha256 c085d78dd175d5885b1f297e8f39f2c795ea3e2753b92190a759a28bb0d64c43 8576
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 444eb851780159c5f9a05ddbc85726fc973b32721242c70a7a9dc44e7d5205f2 44336
+file unit.o sha256 483e7a997f91902ac70f74b7411e08b344bcb9487ca8c98d132f24991b4ce02f 46212
 end
 job golden/fuzz/calls80.c
 run ["c6502", "golden/fuzz/calls80.c", "-c", "-o", "unit.o"]
@@ -16418,9 +16418,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 e6d6418f032ca57c2036bc91082cf593b8668ac8a399b366b3754a41698e8e61 10480
+file prog_t sha256 90444312f5d4b1f4e8a1e7034c5e53fb606f839d5132f874125aa86ce920fc8f 11124
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 397b4f3607874cafdb79b068a6a4a324d8e706593b3dc75985bed637e48f7b22 62228
+file unit.o sha256 717e815d632471d91391adbd67d64de668a2d9306d63536de51486f1fe8f028e 69616
 end
 job golden/fuzz/calls82.c
 run ["c6502", "golden/fuzz/calls82.c", "-c", "-o", "unit.o"]
@@ -16431,9 +16431,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `sdivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=sdivmod64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 22c2d2ccbd7ad431edda283e36130241d7553bd7e4d28df98c82d5518147403d 11440
+file prog_t sha256 fcc6d1fff37f15d04e549cd6b29fa815c9eeb866a6cc4b5805f7cf436ce55a0d 12444
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3d3ea0268a5d319f6918868b3b5e4844c006a932fcb2ac4e28b6afdf9a208bed 73092
+file unit.o sha256 9eea2f77fa5dc54e493b3e3ba6ae70728aaa2540ee5f5a5794422ce569940dfa 83464
 end
 job golden/fuzz/calls83.c
 run ["c6502", "golden/fuzz/calls83.c", "-c", "-o", "unit.o"]
@@ -16444,9 +16444,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `sdivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=mul64=0x9000", "--defsym=sdivmod64=0x9002", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .text runs past the end of region rom by 431 bytes\n"
+stderr "c6502: link error: section .text runs past the end of region rom by 683 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f5bd6fa2390d1bded632e9d4ed292a4b082216b3710a7c1634201a831896be9e 106624
+file unit.o sha256 4fd998b29e604f0537a179e9c90714ba19df88801346ff9eca75ce59a80c2733 109752
 end
 job golden/fuzz/calls84.c
 run ["c6502", "golden/fuzz/calls84.c", "-c", "-o", "unit.o"]
@@ -16456,10 +16456,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 26dcf3453963ab9371eeb3ed10eaa3d3aa8177882e6448f42fd05ffb6e552a8a 12852
-file prog_t sha256 7370889659b9660b3aaab7eb2fab233238dd550f32a0110495b4f5f4aa675715 13224
+file prog sha256 827ee512708244ca99b5dfa18d0ed34cfe3705b971b6654e2efd191325213d7f 13880
+file prog_t sha256 ea0f3c898300d9bb1427451506cbe72dcb207df4b20d8d020ae63acbe7fa2e28 14252
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e6293172c70347129cda16418bf0c32a16093757232601221630d9e329436711 78256
+file unit.o sha256 6040687dbc2380718a57c796c409176a00c217c3c68a2dfb560127a4b98204f6 87888
 end
 job golden/fuzz/calls85.c
 run ["c6502", "golden/fuzz/calls85.c", "-c", "-o", "unit.o"]
@@ -16469,10 +16469,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 0bcc6ed3e30ffd565b2bf4869f307de8b4c333987edacc69070cc8836ce27544 9324
-file prog_t sha256 d8de8159e9c9080098e025c03e3795ce5aa31a4434ba3178668861c7632d33ee 10032
+file prog sha256 fa8bccc2af74949ca7717af1562a7a7611241addefaa9e597757624166852256 9364
+file prog_t sha256 273234031f8bae2bb75d5ab735e03ac32d8124bd3348379fbb5cc29e99beb3f9 10072
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4c7e46c20605ca9d74170d88d9c14310dfe18b625a0baee90891f51dc5364e5b 55180
+file unit.o sha256 ce49105f7d918953dd88ef28bde9e7cb2ea32c522d5994c07fcfdd28809442a5 55512
 end
 job golden/fuzz/calls86.c
 run ["c6502", "golden/fuzz/calls86.c", "-c", "-o", "unit.o"]
@@ -16482,10 +16482,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 eda6e66adc0ff421bd8bcdb06ca6beb6200ee732daecb3221bcdafbd68580c5d 5956
-file prog_t sha256 078cafc145776d185356805a65df4c056034d50399f6cdd05ad6e14292b81ab1 6956
+file prog sha256 07e9a71673fc4c03459eb4ad7ce85f01a938cf3aae9f2aff2454748b95ae7771 7880
+file prog_t sha256 3078b84577a70830640e36a114eb1be5fadc154a61bfbc94fecc647f5edd59a3 8772
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a44c0a3be5e84cca3bb4cb322a3d6754ed876b2e6ffa085bb16e6de018758b28 30992
+file unit.o sha256 175a60206fc9caf19d50026c1cd977e5f9a0dbcafeb4c9f281ed33afe4a4e9f1 47840
 end
 job golden/fuzz/calls87.c
 run ["c6502", "golden/fuzz/calls87.c", "-c", "-o", "unit.o"]
@@ -16509,9 +16509,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `asr64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=asr64=0x9000", "--defsym=sdivmod64=0x9002", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .text runs past the end of region rom by 475 bytes\n"
+stderr "c6502: link error: section .text runs past the end of region rom by 538 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0b026b508a4f062786180751e1f1925344dc5bf4a6e4ab8010da7ae7d7066914 106492
+file unit.o sha256 87f97f3b7ee3a0d8c17d5a02c6e1b823ae2715ca2053dde86ca64f47f0a26919 107216
 end
 job golden/fuzz/calls89.c
 run ["c6502", "golden/fuzz/calls89.c", "-c", "-o", "unit.o"]
@@ -16522,9 +16522,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 d4bdbc8ca3b019f42eb3a70acea2804c7ada635abd261520045a4af3e1d44a9b 8436
+file prog_t sha256 40cc0aca5ba2b302a40e0430c4ddd70519693ee84dea37763ad8335cb9af18f2 8704
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4a4d8c75d9c7315cb94949d650c6c478062cdc35fc60f441949d29002a7c9428 48156
+file unit.o sha256 9e51f53c0f4c9360eee9fceec60ad0cfb677c729d988e9d81dc6b0e23de1126f 50664
 end
 job golden/fuzz/calls90.c
 run ["c6502", "golden/fuzz/calls90.c", "-c", "-o", "unit.o"]
@@ -16547,10 +16547,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 e4a0d15074fbf810ecbbbcfbbca597204bea5290e986a326966e31a649158cd4 7172
-file prog_t sha256 5435eda8f89c790b45ebf163617c9bc84183f0f5a55aafc7835f2e8f2706f103 8064
+file prog sha256 aebb5c68553fb44d096d1371bc58a4e5016365762e98d37eac36078fd9962be9 8672
+file prog_t sha256 b473d7adcd66d541f59f0bb933e94bf780027a0976f9220d1349a7b65a6d7be1 9208
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 da0ac2eab01f5e888bf2819820ef58f38e5abc0deebaca72b7f4b2ac15071fc2 39964
+file unit.o sha256 2259719e2adb2e34c74d0d4b389085423d34dd20cdc00387a1ab3d1363e22da8 51056
 end
 job golden/fuzz/calls92.c
 run ["c6502", "golden/fuzz/calls92.c", "-c", "-o", "unit.o"]
@@ -16574,9 +16574,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 387864dc6c6358dfb0a3e3965e1febacaff81eec1a8d98f6322d390f2f2b94b6 14016
+file prog_t sha256 f51176fd1ab000df94b42cfd9d3c3398394f607d13a5c78973c3842873596e7f 15348
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f17dbf2ad14358007d11aec125ddd7e075af6fdaa8657eb1c87e869b04104ae3 88628
+file unit.o sha256 5dbd0b90103f8cde9d4b15b806473a573579c0ad36028151d273f805e5636209 100192
 end
 job golden/fuzz/calls94.c
 run ["c6502", "golden/fuzz/calls94.c", "-c", "-o", "unit.o"]
@@ -16613,9 +16613,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `lsr64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=lsr64=0x9000", "--defsym=udivmod64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 490494c2f351121116ec5642b4bc919892665492703f1b4a68ba21da47641a5d 9860
+file prog_t sha256 e136807a81dacacdb72ecfe7fd4fc3ad73aa305d9d1ee8707329550826f9b447 10380
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7975e27caec4111f8296876685f30f4f5040f6ad9b315efba6699cbb1b45878e 65536
+file unit.o sha256 e5529f820854b80dacbd3158ca2aa4c143646f149f2ce12f6b15eb785392297f 70964
 end
 job golden/fuzz/calls97.c
 run ["c6502", "golden/fuzz/calls97.c", "-c", "-o", "unit.o"]
@@ -16625,10 +16625,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 6f21febc44ae0a2ed191a3ed560e0014759f919c3fb9f4cffa4b3bf7dcb6084d 5268
-file prog_t sha256 ee6377b794291bf10b10544332650b5ca19da0a03310b1bc88185c5c46a36457 6264
+file prog sha256 f888e392024026060f1497014ff8e1e3ea6791c232e253a60f4e1df7302a1e67 5804
+file prog_t sha256 105b8cb412b84cf00730626a402dbeb26b522765ba34a7e2ee23efa02e1a99ab 6804
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9a08197fe6d8642b7cf31700cfa6ef7107901862bd292e8d655d72985d7b0355 27076
+file unit.o sha256 49bce0c6f1a97c9d7229aab8b03ee44bb8adc369dbbe67168a9e4899fc4c9cef 32348
 end
 job golden/fuzz/calls98.c
 run ["c6502", "golden/fuzz/calls98.c", "-c", "-o", "unit.o"]
@@ -16639,9 +16639,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=mul64=0x9000", "--defsym=udivmod64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 892bcf0ef4b35a3fabdf42ac4c0a220f96f5ed07628291f7e1e4dcc74f3cf235 11308
+file prog_t sha256 746ddc1cb950cf5e1b5f3da9a0948fcab96e23d18af5596050b07d05ff78b5d9 11492
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 55f2773fd29410713e3dbcd102d68df4bc21f3ca3f39f967a8d0f7642d948855 68948
+file unit.o sha256 8c1a02c9d8c69cf24b2d3dcbf9e6be2b67dcf3aee9ba1d163f5311e6c51e700f 70548
 end
 job golden/fuzz/calls99.c
 run ["c6502", "golden/fuzz/calls99.c", "-c", "-o", "unit.o"]
@@ -16651,10 +16651,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 457907df9424b04236eca09dc721344479ddbb51da4c53ea8608a1db50c49a36 10808
-file prog_t sha256 d8a09b918ee4f52296cbe2165b0e1a6f516210581ac01a70055277271cc04150 11852
+file prog sha256 8a52c053e06b7af021491817a290e0a74e1dd97d688de57be671372392bd14c7 10796
+file prog_t sha256 c8eddfebf5f0640a6c29d47ac0eff546cb2624f0e44d2600a282d61105ae0c1c 11840
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 79a9070b03fca7dd592e954173a2a003bb6455d07fa8bce5008bfe777e694a6f 80132
+file unit.o sha256 80d509a988f36627c95a8376614fdef418fc46c98f11fbad16965e4a9ceebe67 80516
 end
 job golden/fuzz/exprs0.c
 run ["c6502", "golden/fuzz/exprs0.c", "-c", "-o", "unit.o"]

@@ -279,6 +279,7 @@ the rest.
 | `*`, `/`, `%`, or a shift by a variable of a 3-, 5-, 6-, or 7-byte integer | the helper of the next of 4 and 8 bytes, each operand extended in `HARGS` (zero-filled for `*` and `<<`, by its signedness otherwise), and the low bytes of the result loaded back |
 | a `<stdbit.h>` call, such as `stdc_leading_zeros(x)` | a loop between `.stdbit_body@N` and `.stdbit_test@N` that shifts a copy of `x` with `LSR` / `ROR` (or `ASL` / `ROL`) until it's zero, and counts the passes with `INC` or `DEC` of a byte (see docs/stdbit.md). A constant argument folds to its result. |
 | an automatic aggregate initialized by `= {}`, or the zero bytes a shorter list leaves | the run of zero bytes cleared by constant stores when it's under 9 bytes, and otherwise by a loop, `LDY #n; .clear@N: DEY; LDA #0; STA v,Y; TYA; BNE .clear@N` with `-O`, which takes the object's address in each pass when it's in a soft-stack frame. A static one is `DS.B` in `.bss`. |
+| a copy of a struct or union, by assignment, initializer, `return`, or `?:` | a loop for each 256 bytes from the source's place to the destination's when it's at least 4 bytes and neither side is a local, or when it's more than 255 bytes, `LDY #n; .copy@N: DEY; LDA a,Y; STA b,Y; TYA; BNE .copy@N` with `-O` between named objects, and `(zp),Y` for a side reached through a pointer, with no temporary of the struct's size. Otherwise a load and a store of each byte. |
 
 ## Runtime conventions
 
@@ -338,9 +339,10 @@ A 1-byte result comes back in A, and a 2-byte one in A (low) and X
 floating-point helpers write their results to, so `return a + b;`
 compiles with no copy of the result. A bit-precise type of 3 bytes
 comes back from `HARGS+8` up, and one of 5, 6, or 7 bytes from
-`HARGS+16` up. A struct comes back through a hidden pointer to the
-caller's storage, passed as the first argument. A
-`return_bool_in_carry` function returns its `bool` in C.
+`HARGS+16` up. A struct or union of 1 or 2 bytes comes back in A
+(and X) as an integer of its size does, and a wider one through a
+hidden pointer to the caller's storage, passed as the first argument.
+A `return_bool_in_carry` function returns its `bool` in C.
 
 ### The helpers' exchange block
 

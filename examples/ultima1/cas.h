@@ -29,11 +29,7 @@
 
 /* ---- The map ------------------------------------------------------------ */
 
-/* TODO: compiler bug. c6502 rejects an enumeration constant of an enum
- * with a fixed underlying type as an array's size ("array size must be
- * an integer constant"), so these sizes are in a plain enum where the
- * port's other constants are uint8_t. */
-enum {
+enum : uint8_t {
     MAP_COLS = 38,
     MAP_ROWS = 18,
     NPC_SLOTS = 16,

@@ -95,6 +95,7 @@
 #include "passes/call_edges.h"
 #include "passes/recursion_saves.h"
 #include "passes/replace_pseudoregisters.h"
+#include "passes/type_checker.h"
 
 namespace c6502::passes {
 
@@ -376,6 +377,18 @@ ParamSlots param_slots(const std::string& name, const Abi& abi, const SymbolTabl
   }
   ParamSlots out;
   asdl::Int flat = 0;
+  // The hidden sret pointer comes first, as it does in the TAC
+  // function's parameters and a call's arguments, and its bytes are
+  // never shared.
+  const auto* attrs = std::get_if<FunAttr>(&sym->attrs);
+  const std::size_t hidden =
+      type_checking::returns_through_sret(sym->type, attrs != nullptr && attrs->carry_return, types)
+          ? 1
+          : 0;
+  if (hidden != 0) {
+    out.emplace_back(std::nullopt);
+    flat = 2;
+  }
   const std::size_t n_slots = layout->slot_symbols.size();
   std::vector<std::optional<asdl::Int>> pinned = layout->pinned;
   if (pinned.empty()) {
@@ -400,7 +413,7 @@ ParamSlots param_slots(const std::string& name, const Abi& abi, const SymbolTabl
     flat += n;
     if (ok && defined != nullptr) {
       const auto& params = (*defined)->params;
-      ok = j < params.size() && !changed.at(name).contains(params[j]);
+      ok = j + hidden < params.size() && !changed.at(name).contains(params[j + hidden]);
     } else if (ok) {
       ok = asdl::isa<c99::Const>(t) && !is_volatile(t);
     }

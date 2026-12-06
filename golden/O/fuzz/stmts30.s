@@ -676,10 +676,10 @@ main:
    ORA   __local_main__w24
    BEQ   .loop@15_break
    JSR   f8
-   CLC
    LDX   __local_main__14
    INC   ga6,X
    LDA   __local_main__15
+   CLC
    ADC   ga6,X
    STA   g1
    LDA   __local_main__15

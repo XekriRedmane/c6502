@@ -17,7 +17,11 @@
 //   * calls inside loops, and globals updated across calls;
 //   * functions returning `bool`, half of them marked
 //     `[[c6502::return_bool_in_carry]]`, called for their value or as an
-//     `if` condition.
+//     `if` condition;
+//   * functions returning a struct or union of 1 or 2 bytes, which comes
+//     back in A (and X), or a wider one, which comes back through a
+//     hidden sret pointer, built member by member or as a compound
+//     literal, and read whole into a local or one member at a time.
 // The bodies compute random integer expressions over parameters, locals,
 // and call results, and keep earlier locals live across the calls.
 //

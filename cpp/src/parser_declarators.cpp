@@ -79,42 +79,13 @@ asdl::Int array_size(Descent& p, const ArraySuffix& suffix) {
   }
   const Exp& size = *suffix.size;
   const auto* constant = std::get_if<ir::Constant>(&size);
-  if (constant == nullptr) {
-    const asdl::Int value = fold_array_size(p, size);
-    if (value <= 0) {
-      throw ParserError("array size must be positive");
-    }
-    return value;
+  if (constant != nullptr && std::holds_alternative<ir::ConstNullptr>(constant->const_)) {
+    // An array size is an integer constant expression (C23 §6.7.7.3p1,
+    // §6.6p8), and `nullptr` has no integer type.
+    throw ParserError(
+        "array size must have integer type, and `nullptr` has type nullptr_t (C23 §6.7.7.3)");
   }
-  const ir::Type_const& c = constant->const_;
-  asdl::Int value = 0;
-  switch (ir::kind(c)) {
-    case ir::Kind_const::ConstNullptr:
-      // An array size is an integer constant expression (C23 §6.7.7.3p1,
-      // §6.6p8), and `nullptr` has no integer type.
-      throw ParserError(
-          "array size must have integer type, and `nullptr` has type nullptr_t (C23 §6.7.7.3)");
-    case ir::Kind_const::ConstInt:
-      value = std::get<ir::ConstInt>(c).value;
-      break;
-    case ir::Kind_const::ConstLong:
-      value = std::get<ir::ConstLong>(c).value;
-      break;
-    case ir::Kind_const::ConstUInt:
-      value = std::get<ir::ConstUInt>(c).value;
-      break;
-    case ir::Kind_const::ConstULong:
-      value = std::get<ir::ConstULong>(c).value;
-      break;
-    case ir::Kind_const::ConstBool:
-      value = std::get<ir::ConstBool>(c).value;
-      break;
-    case ir::Kind_const::ConstBitInt:
-      value = std::get<ir::ConstBitInt>(c).value;
-      break;
-    default:
-      throw NotImplemented("array size must be an integer constant");
-  }
+  const asdl::Int value = fold_array_size(p, size);
   if (value <= 0) {
     throw ParserError("array size must be positive");
   }

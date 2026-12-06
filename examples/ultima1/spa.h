@@ -105,12 +105,8 @@ enum : uint8_t {
     ACTOR_BASE = 4,
     ACTOR_BERTH = 5,
     ACTOR_SHIP = 9,
+    ACTOR_COUNT = 10,
 };
-/* TODO: compiler bug. c6502 rejects a constant of a fixed-type enum as
- * an array size ("array size must be an integer constant"), although
- * C23 6.6 makes it an integer constant expression, so the number of
- * slots is a constexpr of its own. */
-constexpr uint8_t ACTOR_COUNT = 10;
 
 /* The shapes of the nav view. Shapes 1-8 are the enemy, from far to
  * near, and 12-35 are the craft, as CRAFT_TYPE describes. */

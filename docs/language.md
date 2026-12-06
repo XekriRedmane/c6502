@@ -194,3 +194,29 @@ uint8_t;` declares the type, complete, before its constants, and a
 later definition must give the same type. That declaration has to
 stand alone, as C23 specifies, and a declaration or cast that names
 the type afterward writes `enum kind`.
+
+## `inline`
+
+The function specifier `inline` works as C23 §6.7.5 defines it. A
+`static inline` function is an ordinary `static` function, which `-O`
+inlines when it's small, as it does any other. For a function with
+external linkage, a definition whose file-scope declarations all have
+`inline` and none has `extern` is an inline definition, which
+provides no external definition of the function. c6502 compiles it as
+a `static` function named `@inline.f` and sends every direct call of
+`f` in the unit to it, so a program whose calls all see the inline
+definition needs no external definition. Any other use of `f`, such as
+`&f`, names the external definition, since a function has one address,
+and some unit has to provide it. A declaration with `extern`, as in
+`extern inline int f(int);` or a later `int f(int);`, makes the
+definition in that unit the external one.
+
+A function declared `inline` with external linkage has to be defined in
+the same unit. An inline definition can't define a modifiable object
+with static storage, and can't refer to an identifier with internal
+linkage, such as a `static` object or function. Those are errors, and
+so are `inline` on anything other than a function and on `main`, which
+the startup code calls. A reference to an identifier with internal
+linkage in a `typeof` operand of the definition's return or parameter
+types isn't caught, since the parser replaces the operand with its
+type.

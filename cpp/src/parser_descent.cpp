@@ -3,9 +3,12 @@
 #include "parser_descent.h"
 
 #include <memory>
+#include <set>
 #include <string>
+#include <vector>
 
 #include "parser.h"
+#include "pyrepr.h"
 
 namespace c6502::parser {
 
@@ -69,10 +72,72 @@ c99_ast::Program Descent::parse_start() {
         p.declaration.push_back(std::move(d));
       }
     }
+    apply_inline_rules(p);
     return p;
   });
   take();
   return program;
+}
+
+// Applies to `p` the rules of C23 §6.7.5p7 for a function with external
+// linkage, which depend on every declaration in the unit. A function
+// declared `inline` anywhere has to be defined in the unit. When every
+// file-scope declaration of `f` has `inline` and none has `extern`, its
+// definition is an inline definition, which provides no external
+// definition. The definition becomes the `static` function `@inline.f`
+// (`kInlinePrefix`), and a declaration of `f` without a body takes its
+// place. A function with internal linkage (one declared `static`) is an
+// ordinary function whether it's `inline` or not.
+void Descent::apply_inline_rules(c99_ast::Program& p) const {
+  std::set<std::string> inline_definitions;
+  for (const auto& [name, f] : ctx_.function_specs) {
+    if (name == "main" && f.any_inline) {
+      // C23 §6.7.5p4 forbids an inline `main` only in a hosted
+      // environment. c6502 rejects one in every case, because its
+      // startup code calls `main` by its external name.
+      throw ParserError("`main` can't be declared `inline`, since the startup code calls it "
+                        "(C23 §6.7.5p4)");
+    }
+    if (!f.any_inline || f.any_static) {
+      continue;
+    }
+    if (!f.defined) {
+      throw ParserError("function " + pyrepr::string(name) +
+                        " is declared `inline` and has external linkage, so it has to be "
+                        "defined in this translation unit (C23 §6.7.5p7)");
+    }
+    if (f.all_inline && !f.any_extern) {
+      inline_definitions.insert(name);
+    }
+  }
+  if (inline_definitions.empty()) {
+    return;
+  }
+  // The first file-scope declaration of `f` is followed by one of
+  // `@inline.f`, so that a call after it can name `@inline.f`.
+  std::set<std::string> declared;
+  std::vector<c99_ast::Type_declaration> out;
+  for (auto& d : p.declaration) {
+    auto* fd = std::get_if<c99_ast::FunctionDecl>(&d);
+    if (fd == nullptr || !inline_definitions.contains(fd->function_decl->name)) {
+      out.push_back(std::move(d));
+      continue;
+    }
+    const std::string name = fd->function_decl->name;
+    c99_ast::Type_function_decl copy = *fd->function_decl;
+    copy.name = std::string(kInlinePrefix) + name;
+    copy.storage_class = c99_ast::Static{};
+    if (fd->function_decl->body) {
+      fd->function_decl->body.reset();
+    } else {
+      copy.body.reset();
+    }
+    out.push_back(std::move(d));
+    if (declared.insert(name).second || copy.body) {
+      out.push_back(c99_ast::FunctionDecl{.function_decl = std::move(copy)});
+    }
+  }
+  p.declaration = std::move(out);
 }
 
 lark::Token Descent::expect(int terminal) {
@@ -104,7 +169,7 @@ bool Descent::at_declaration_specifier() const {
   const int k = kind();
   return at_type_name() || k == t.STATIC || k == t.EXTERN || k == t.REGISTER ||
          k == t.TYPEDEF || k == t.CONSTEXPR || k == t.THREAD_LOCAL ||
-         k == t.ALT_THREAD_LOCAL || k == t.AUTO;
+         k == t.ALT_THREAD_LOCAL || k == t.AUTO || k == t.INLINE;
 }
 
 bool Descent::at_compound_literal_storage() const {

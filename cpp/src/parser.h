@@ -24,4 +24,14 @@ namespace c6502::parser {
 // parameter list, and `[static N]`.
 c99_ast::Program parse(std::string_view source);
 
+// The prefix of the name `parse` gives an inline definition (C23
+// §6.7.5p7), `@inline.f` for the function `f`. The definition becomes a
+// `static` function of that name, which provides no external definition
+// of `f`, and a declaration of `f` without a body stays in its place.
+// Identifier resolution sends each direct call of `f` to `@inline.f`,
+// which the standard allows, while every other use of `f`, such as
+// `&f`, names the external definition, since a function has one
+// address. No identifier in a source can start with `@`.
+inline constexpr std::string_view kInlinePrefix = "@inline.";
+
 }  // namespace c6502::parser

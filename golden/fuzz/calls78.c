@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 int g0 = 170;
 unsigned char f3(int p0) {
     unsigned char l0 = (((!g0)) * ((!g0)));
@@ -10,16 +16,19 @@ long f2(void) {
     g0 += l0;
     return ((((g0) < (l0))) >> ((l0) & 7));
 }
-unsigned long f1(unsigned long p0, unsigned char p1, unsigned long p2) {
+struct s2 f1(unsigned long p0, unsigned char p1, unsigned long p2) {
     signed char l0 = ((unsigned char)(((0) <= (p2))));
     unsigned int l1 = p1;
-    return ((((p1) >= (p1))) || (((p1) != (1))));
+    struct s2 r;
+    r.a = (unsigned char)(((((p1) >= (p1))) || (((p1) != (1)))));
+    r.b = (signed char)(((((g0) >> ((p0) & 7))) - (((100) >= (p2)))));
+    return r;
 }
 unsigned int f0(void) {
     long l0 = ((g0) || (((g0) || (g0))));
     int l1 = ((((l0) >> ((g0) & 7))) % ((100) | 1));
     long l2 = l1;
-    l0 ^= f1(((l0) > (l2)), ((g0) | (l1)), 7);
+    l0 ^= (f1(((l0) > (l2)), ((g0) | (l1)), 7)).b;
     l0 ^= f2();
     return l1;
 }

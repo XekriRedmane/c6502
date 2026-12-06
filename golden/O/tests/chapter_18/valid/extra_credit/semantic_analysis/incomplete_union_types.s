@@ -4,6 +4,7 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_use_union_pointers__param_1	EQU	$80
 __zpabi_calloc__nmemb_0	EQU	$80
+__zpabi_incomplete_fun__x	EQU	$80
 __zpabi_calloc__nmemb_1	EQU	$81
 __zpabi_calloc__nmemb_2	EQU	$82
 __zpabi_calloc__nmemb_3	EQU	$83
@@ -24,6 +25,7 @@ __local_test_use_incomplete_union_pointers__4	EQU	$8E
 ; def test_use_incomplete_union_pointers params= locals=__local_test_use_incomplete_union_pointers__0,__local_test_use_incomplete_union_pointers__1,__local_test_use_incomplete_union_pointers__2,__local_test_use_incomplete_union_pointers__3,__local_test_use_incomplete_union_pointers__4 indirect=false in_cycle=false
 ; def use_union_pointers params=__zpabi_use_union_pointers__param_0,__zpabi_use_union_pointers__param_1 locals=__local_use_union_pointers__param_1,__local_use_union_pointers__param_0 indirect=false in_cycle=false param_regs=A,X
 ; ext calloc params=__zpabi_calloc__nmemb_0,__zpabi_calloc__nmemb_1,__zpabi_calloc__nmemb_2,__zpabi_calloc__nmemb_3,__zpabi_calloc__size_0,__zpabi_calloc__size_1,__zpabi_calloc__size_2,__zpabi_calloc__size_3
+; ext incomplete_fun params=__zpabi_incomplete_fun__0_0,__zpabi_incomplete_fun__0_1,__zpabi_incomplete_fun__x param_regs=A,X,
 ; ext puts params=__zpabi_puts__s_0,__zpabi_puts__s_1 param_regs=A,X
 ; call main -> test_block_scope_forward_decl
 ; call main -> test_use_incomplete_union_pointers

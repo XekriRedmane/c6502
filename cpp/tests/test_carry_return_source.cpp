@@ -149,6 +149,20 @@ TEST_CASE("carry_return: a struct in the carry has no hidden pointer") {
   CHECK_FALSE(suite::contains(tac, ".sret"));
 }
 
+TEST_CASE("carry_return: a struct function may fall off its end") {
+  // The implicit return at the end used to stop the compile with an
+  // internal error, since a struct has no TAC constant.
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const std::string asm_text =
+        suite::codegen(kZc + kCarry +
+                           "struct zc f(unsigned char x) { if (x) return (struct zc){x, 1}; }\n"
+                           "int main(void) { struct zc c = f(3); return c.end ? c.v : 0; }\n",
+                       optimize);
+    CHECK(suite::contains(asm_text, "f:"));
+  }
+}
+
 TEST_CASE("carry_return: the callee sets C and then loads the value") {
   const std::string asm_text =
       suite::codegen(kWv + "struct wv g;\n" + kCarry +

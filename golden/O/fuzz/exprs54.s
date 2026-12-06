@@ -65,10 +65,9 @@ check:
    EOR   __local_check__fail_1
    STA   __local_check__2
    LDA   #$00
-   LDY   #$00
    EOR   #$FF
    STA   __local_check__fail_0
-   TYA
+   LDA   #$00
    EOR   #$FF
    STA   __local_check__fail_1
    LDA   __local_check__1
@@ -115,20 +114,21 @@ check:
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
-   STY   __local_check__fail_1
+   LDA   #$00
+   STA   __local_check__fail_1
 .if_end@1:
    LDA   __local_check__v0
    BNE   .and_false@2
-   TYA
+   LDA   #$00
    EOR   __zpabi_check__v3_0
    STA   __local_check__3
-   TYA
+   LDA   #$00
    EOR   __zpabi_check__v3_1
    STA   __local_check__2
-   TYA
+   LDA   #$00
    EOR   __zpabi_check__v3_2
    STA   __local_check__1
-   TYA
+   LDA   #$00
    EOR   __zpabi_check__v3_3
    STA   __local_check__0
    LDA   __local_check__3
@@ -152,7 +152,8 @@ check:
    STA   HARGS+1
    LDA   __local_check__v0
    STA   HARGS+2
-   STY   HARGS+3
+   LDA   #$00
+   STA   HARGS+3
    JSR   udivmod16
    LDA   HARGS+4
    ORA   HARGS+5

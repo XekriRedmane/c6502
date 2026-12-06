@@ -1,13 +1,21 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned int g0 = 116;
 signed char g1 = 186;
 long g2 = 172;
-unsigned char f5(unsigned int p0, long p1, int * pp) {
+struct s1 f5(unsigned int p0, long p1, int * pp) {
     int l0 = p1;
     unsigned int l1 = ((((1000) & (g2))) < (((g1) || (g0))));
     unsigned char l2 = ((((g0) && (g2))) || (((g1) && (p0))));
     unsigned int l3 = ((((2) <= (0))) && (((g1) % ((g1) | 1))));
     *pp += (int)(l2);
-    return ((((l0) > (1))) != (g2));
+    struct s1 r;
+    r.a = (unsigned char)(((((l0) > (1))) != (g2)));
+    return r;
 }
 long f4(unsigned long p0, unsigned int p1, unsigned long p2, unsigned char p3, int * pp) {
     unsigned char l0 = (!((0) && (100)));
@@ -17,14 +25,15 @@ long f4(unsigned long p0, unsigned int p1, unsigned long p2, unsigned char p3, i
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((255) != (g0)));
     int box5 = (int)(l0);
-    for (int it = 0; it < 3; it++) l3 += (f5(((ry) > (p2)), ((7) && (l3)), &box5)) + it;
+    for (int it = 0; it < 3; it++) { struct s1 t0 = f5(((ry) > (p2)), ((7) && (l3)), &box5); l3 += ((long)t0.a) + it; }
     l3 += box5;
     return ((l1) % ((p2) | 1));
 }
 unsigned int f3(void) {
     unsigned int l0 = ((g1) >= (g2));
     int box5 = (int)(l0);
-    l0 ^= f5(((long)(g1)), ((g0) || (g0)), &box5);
+    struct s1 t1 = f5(((long)(g1)), ((g0) || (g0)), &box5);
+    l0 ^= ((long)t1.a);
     l0 += box5;
     return ((((g1) & (g2))) / ((g1) | 1));
 }

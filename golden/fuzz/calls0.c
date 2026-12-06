@@ -1,25 +1,31 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 66;
 unsigned _BitInt(32) g1 = 103;
-unsigned _BitInt(32) f5(void) {
+struct s4 f5(void) {
     long l0 = ((((g1) < (g1))) * (((g0) != (g1))));
     register unsigned char ry = (unsigned char)(l0);
-    return ((((32767) && (l0))) > (((255) != (ry))));
+    return (struct s4){(unsigned char)(((((32767) && (l0))) > (((255) != (ry))))), (int)(g0)};
 }
-signed char f4(void) {
+struct s4 f4(void) {
     unsigned long l0 = ((((g1) > (g0))) || (((1) - (g0))));
-    for (int it = 0; it < 3; it++) l0 += (f5()) + it;
-    return ((((0) & (g0))) >= (((g0) || (0))));
+    for (int it = 0; it < 3; it++) { struct s4 t0 = f5(); l0 += ((long)t0.a + (long)t0.b) + it; }
+    return (struct s4){(unsigned char)(((((0) & (g0))) >= (((g0) || (0))))), (int)(((((signed char)(g0))) >= (((0) >> ((g0) & 7)))))};
 }
 bool f3(unsigned _BitInt(32) p0, unsigned _BitInt(32) p1, long p2, signed char p3) {
     unsigned char l0 = p2;
     unsigned _BitInt(32) l1 = p0;
     unsigned char l2 = ((1000) & (((p3) & (0))));
-    for (int it = 0; it < 3; it++) l1 += (f5()) + it;
+    for (int it = 0; it < 3; it++) { struct s4 t1 = f5(); l1 += ((long)t1.a + (long)t1.b) + it; }
     return ((int)(((7) << ((l0) & 7))));
 }
-unsigned long f2(unsigned char p0, unsigned long p1, unsigned _BitInt(32) p2) {
+struct s5 f2(unsigned char p0, unsigned long p1, unsigned _BitInt(32) p2) {
     unsigned _BitInt(32) l0 = ((p1) >> ((((p2) % ((g1) | 1))) & 7));
-    return ((p2) <= (g0));
+    return (struct s5){(long)(((p2) <= (g0))), (unsigned char)(l0), (int)(l0)};
 }
 unsigned char f1(long p0, int p1, long p2, unsigned char p3) {
     signed char l0 = ((((p3) & (g1))) >> ((((0) < (1000))) & 7));
@@ -31,7 +37,7 @@ unsigned char f1(long p0, int p1, long p2, unsigned char p3) {
 bool f0(unsigned int p0, int p1) {
     signed char l0 = p0;
     l0 ^= f1(g0, p0, g0, ((0) == (1000)));
-    l0 ^= f4();
+    l0 ^= (f4()).a;
     g0 += l0;
     return g0;
 }

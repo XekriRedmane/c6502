@@ -10,21 +10,25 @@ __zpabi_f0__p0_2	EQU	$82
 __zpabi_f0__p0_3	EQU	$83
 __zpabi_f0__pp_0	EQU	$84
 __zpabi_f0__pp_1	EQU	$85
-__local_main__0	EQU	$86
-__local_main__2	EQU	$88
-__local_main__mbox	EQU	$8A
-__local_f0__0	EQU	$8C
-__local_f0__1	EQU	$8D
-__local_f0__2	EQU	$8E
+__local_main__m_0	EQU	$86
+__local_main__0	EQU	$87
+__local_main__m_1	EQU	$88
+__local_main__1	EQU	$89
+__local_main__2	EQU	$8A
+__local_main__3	EQU	$8B
+__local_main__mbox	EQU	$8C
+__local_f0__compound_literal	EQU	$8F
+__local_f0__0	EQU	$90
+__local_f0__1	EQU	$91
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__pp_0,__zpabi_f0__pp_1 locals=__local_f0__0,__local_f0__1,__local_f0__2 indirect=false in_cycle=false
+; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__pp_0,__zpabi_f0__pp_1 locals=__local_f0__compound_literal,__local_f0__0,__local_f0__1 indirect=false in_cycle=false
 ; def f1 params= locals= indirect=false in_cycle=false
 ; def f2 params= locals= indirect=false in_cycle=false
 ; def f3 params= locals= indirect=false in_cycle=false
 ; def f4 params= locals= indirect=false in_cycle=false
 ; def f5 params= locals= indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__mbox,__local_main__5 indirect=false in_cycle=false
+; def main params= locals=__local_main__m_0,__local_main__0,__local_main__m_1,__local_main__1,__local_main__2,__local_main__3,__local_main__mbox,__local_main__5,__local_main__6 indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
 ; call f1 -> f2
 ; call f1 -> f5
@@ -1659,7 +1663,7 @@ f0:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f0__0
+   STA   __local_f0__compound_literal
    LDA   #$00
    BPL   .sx_done@44
    LDA   #$FF
@@ -1669,7 +1673,7 @@ f0:
    LDA   g1
    ORA   #$01
    STA   HARGS+4
-   LDA   __local_f0__0
+   LDA   __local_f0__compound_literal
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
@@ -1680,19 +1684,19 @@ f0:
    JSR   udivmod32
    LDA   HARGS+8
    AND   #$7F
-   STA   __local_f0__2
+   STA   __local_f0__1
    LDA   g1
    BNE   .f0@jthread@0
    LDA   g0
    BEQ   .and_false@11
 .f0@jthread@0:
-   LDA   __local_f0__2
+   LDA   __local_f0__1
    CLC
    ADC   #$E8
-   STA   __local_f0__1
+   STA   __local_f0__0
    LDA   #$00
    ADC   #$03
-   ORA   __local_f0__1
+   ORA   __local_f0__0
    BNE   .and_end@12
 .and_false@11:
 .and_end@12:
@@ -1703,7 +1707,7 @@ f0:
    BNE   .cmp_end@46
    CMP   __zpabi_f0__p0_1
    BNE   .cmp_end@46
-   LDA   __local_f0__2
+   LDA   __local_f0__1
    CMP   __zpabi_f0__p0_0
    BEQ   .cmp_true@45
    LDA   #$00
@@ -1711,20 +1715,20 @@ f0:
 .cmp_true@45:
    LDA   #$01
 .cmp_end@46:
-   STA   __local_f0__2
+   STA   __local_f0__1
    LDY   #$01
    LDA   (__zpabi_f0__pp_0),Y
-   STA   __local_f0__1
+   STA   __local_f0__0
    DEY
    LDA   (__zpabi_f0__pp_0),Y
    CLC
-   ADC   __local_f0__2
+   ADC   __local_f0__1
    BCC   .carry_inc@0
-   INC   __local_f0__1
+   INC   __local_f0__0
 .carry_inc@0:
    LDY   #$00
    STA   (__zpabi_f0__pp_0),Y
-   LDA   __local_f0__1
+   LDA   __local_f0__0
    INY
    STA   (__zpabi_f0__pp_0),Y
    LDA   g0
@@ -1749,12 +1753,52 @@ main:
    LDA   #>__local_main__mbox
    STA   __zpabi_f0__pp_1
    JSR   f0
+   STA   __local_main__m_0
+   STX   __local_main__m_1
+   TXA
+   BMI   .sx_neg@48
+   LDA   #$00
+   BEQ   .sx_done@49
+.sx_neg@48:
+   LDA   #$FF
+.sx_done@49:
+   STA   __local_main__3
    STA   __local_main__2
+   LDA   __local_main__m_0
+   CLC
+   ADC   __local_main__m_0
+   STA   __local_main__0
+   BCC   .carry_inc@1
+   INC   __local_main__m_1
+   BNE   .carry_inc@1
+   INC   __local_main__3
+   BNE   .carry_inc@1
+   INC   __local_main__2
+.carry_inc@1:
    LDA   g0
    EOR   g1
-   STA   __local_main__0
+   STA   __local_main__m_0
+   LDA   __local_main__0
+   EOR   __local_main__m_0
+   STA   __local_main__1
+   LDA   __local_main__3
+   STA   HARGS+2
    LDA   __local_main__2
-   EOR   __local_main__0
+   STA   HARGS+3
+   LDA   __local_main__1
+   STA   HARGS
+   LDA   __local_main__m_1
+   STA   HARGS+1
+   LDA   #$10
+   STA   HARGS+4
+   JSR   asr32
+   LDA   __local_main__1
+   EOR   HARGS+5
+   STA   __local_main__m_0
+   LDA   __local_main__m_1
+   EOR   HARGS+6
+   TAX
+   LDA   __local_main__m_0
    RTS
 
 __zp_init:

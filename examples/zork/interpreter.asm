@@ -3652,8 +3652,8 @@ get_prompted_number_from_user:
    STA   __local_attr_ptr_and_mask__0
    LDX   #$0A
    JSR   cout_string
-   CLC
    LDA   #$60
+   CLC
    ADC   __local_branch__offset_1
    STA   __local_attr_ptr_and_mask__n
    LDA   #$34

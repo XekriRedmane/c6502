@@ -1,16 +1,25 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 long g0 = 182;
 unsigned int g1 = 183;
-int f3(unsigned int p0, int * pp) {
+struct s3 f3(unsigned int p0, int * pp) {
     int l0 = g1;
     *pp += (int)(((g0) != (l0)));
-    return g0;
+    struct s3 r;
+    r.a = (int)(g0);
+    return r;
 }
 bool f2(int * pp) {
     signed char l0 = g0;
     unsigned int l1 = ((g1) || (3));
     *pp += (int)(((l1) != (2)));
     int box3 = (int)(l0);
-    l0 ^= f3(l1, &box3);
+    struct s3 t0 = f3(l1, &box3);
+    l0 ^= ((long)t0.a);
     l0 += box3;
     g0 += l0;
     return ((((3) != ((*pp)))) == (((32767) << ((g1) & 7))));
@@ -24,7 +33,7 @@ bool f1(register int p0) {
     if (f2(&box2)) l0 += 3; else l0 ^= 5;
     l0 += box2;
     int box3 = (int)(l0);
-    l2 ^= f3(((l2) % ((32767) | 1)), &box3);
+    l2 ^= (f3(((l2) % ((32767) | 1)), &box3)).a;
     l2 += box3;
     g1 += l2;
     return ((signed char)(((l0) || (l2))));

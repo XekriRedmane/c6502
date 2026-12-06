@@ -658,12 +658,6 @@ f1:
    INY
    STA   (FP),Y
 
-   LDA   #$00
-   BPL   .sx_done@7
-   LDA   #$FF
-.sx_done@7:
-   STA   $C3
-   STA   $C2
    LDA   g0
    CLC
    SBC   g0
@@ -672,9 +666,9 @@ f1:
    STA   $C6
    LDA   #$00
    STA   $80
-   BPL   .sx_done@9
+   BPL   .sx_done@7
    LDA   #$FF
-.sx_done@9:
+.sx_done@7:
    STA   HARGS+2
    STA   HARGS+3
    LDY   #$0C
@@ -742,6 +736,8 @@ f1:
    STA   (FP),Y
    STA   $C5
    STA   $C4
+   STA   $C3
+   STA   $C2
    STA   $C1
    LDY   #$00
    STY   $C0
@@ -751,9 +747,9 @@ f1:
    SBC   #$03
    LDA   $C0
    SBC   #$00
-   BVC   .jcmp_novf@10
+   BVC   .jcmp_novf@8
    EOR   #$80
-.jcmp_novf@10:
+.jcmp_novf@8:
    BMI   .lb_skip@1
    JMP   .loop@1_break
 .lb_skip@1:
@@ -764,32 +760,32 @@ f1:
    STA   $89
    STA   $82
    LDA   #$00
-   BPL   .sx_done@12
+   BPL   .sx_done@10
    LDA   #$FF
-.sx_done@12:
+.sx_done@10:
    STA   $81
    STA   $80
    LDA   $C2
    CMP   $80
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   $C3
    CMP   $81
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   $C4
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   $C5
    CMP   $82
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   #$00
-   BEQ   .cmp_end@14
-.cmp_true@13:
+   BEQ   .cmp_end@12
+.cmp_true@11:
    LDA   #$01
-.cmp_end@14:
+.cmp_end@12:
    STA   $88
    LDA   #$00
-   BPL   .sx_done@17
+   BPL   .sx_done@15
    LDA   #$FF
-.sx_done@17:
+.sx_done@15:
    STA   $87
    STA   $86
    LDA   $C5
@@ -976,32 +972,32 @@ f0:
 
    LDY   #$08
    LDA   (FP),Y
-   BMI   .sx_neg@18
+   BMI   .sx_neg@16
    LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
+   BEQ   .sx_done@17
+.sx_neg@16:
    LDA   #$FF
-.sx_done@19:
+.sx_done@17:
    STA   $80
    LDY   #$0C
    LDA   (FP),Y
    CMP   $80
-   BNE   .cmp_true@20
+   BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
    LDY   #$08
    CMP   (FP),Y
-   BNE   .cmp_true@20
+   BNE   .cmp_true@18
    LDA   #$00
-   BEQ   .cmp_end@21
-.cmp_true@20:
+   BEQ   .cmp_end@19
+.cmp_true@18:
    LDA   #$01
-.cmp_end@21:
+.cmp_end@19:
    STA   $C0
    LDA   #$00
-   BPL   .sx_done@24
+   BPL   .sx_done@22
    LDA   #$FF
-.sx_done@24:
+.sx_done@22:
    STA   $C2
    STA   $C1
    JSR   f3

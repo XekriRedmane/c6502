@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 62;
 long g1 = 170;
 unsigned int g2 = 32;
@@ -5,13 +11,13 @@ signed char f5(unsigned long p0, unsigned int p1) {
     unsigned char l0 = ((g1) == (100));
     return g2;
 }
-unsigned long f4(unsigned char p0) {
+struct s2 f4(unsigned char p0) {
     unsigned char l0 = ((((1000) | (g2))) & (((g0) | (1000))));
     int l1 = ((2) | (((unsigned int)(l0))));
     signed char (*fp)(unsigned long, unsigned int) = f5;
     l0 ^= fp(((g1) <= (p0)), ((long)(g0)));
     g2 += l0;
-    return ((((32767) << ((g2) & 7))) >> ((((g0) > (p0))) & 7));
+    return (struct s2){(unsigned char)(((((32767) << ((g2) & 7))) >> ((((g0) > (p0))) & 7))), (signed char)(((signed char)(((g2) > (7)))))};
 }
 unsigned long f3(void) {
     signed char l0 = ((((int)(g0))) >= (((g2) < (g0))));
@@ -27,7 +33,7 @@ bool f2(int * pp) {
     for (int it = 0; it < 3; it++) l3 += (fp(((signed char)(l1)), g2)) + it;
     return ((_BitInt(16))((((*pp)) >> ((g1) & 7))));
 }
-int f1(void) {
+struct s3 f1(void) {
     unsigned int l0 = ((((g0) * (g0))) != ((!g2)));
     long l1 = ((((l0) * (g2))) < (((g2) | (255))));
     unsigned long l2 = (((-255)) % ((((unsigned int)(g2))) | 1));
@@ -38,13 +44,13 @@ int f1(void) {
     int box2 = (int)(l0);
     l3 ^= f2(&box2);
     l3 += box2;
-    return ((((int)(0))) << ((g1) & 7));
+    return (struct s3){(int)(((((int)(0))) << ((g1) & 7)))};
 }
 [[c6502::return_bool_in_carry]] bool f0(void) {
     unsigned _BitInt(26) l0 = ((unsigned char)(((g1) / ((g1) | 1))));
-    for (int it = 0; it < 3; it++) l0 += (f1()) + it;
+    for (int it = 0; it < 3; it++) { struct s3 t0 = f1(); l0 += ((long)t0.a) + it; }
     g1 += l0;
-    for (int it = 0; it < 3; it++) l0 += (f4(((g1) || (g1)))) + it;
+    for (int it = 0; it < 3; it++) { struct s2 t1 = f4(((g1) || (g1))); l0 += ((long)t1.a + (long)t1.b) + it; }
     return ((((g1) & (g2))) | (((g2) ^ (l0))));
 }
 int main(void) {

@@ -220,7 +220,7 @@ struct Translator {
   Instrs capture_reg_return(const ir::Type_operand& dst_op, int reg_bytes) const;
   // Returns the number of return bytes that come back in registers.
   int reg_return_bytes(const c99::Type_data_type* ret_type, int size) const;
-  static int return_reg_bytes(const c99::Type_data_type& ret_type);
+  int return_reg_bytes(const c99::Type_data_type& ret_type) const;
   // Returns the function's exit, a bare `Return` under `bare_exit` and
   // the compound `Ret` otherwise.
   ir::Type_instruction exit(bool save_a, bool save_x, bool save_c = false) const;

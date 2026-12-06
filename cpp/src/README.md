@@ -264,8 +264,10 @@ C++ names.
   letters. A `register` local uses **Y** only — exactly one byte. **A
   positional `register` parameter or local can't be a pointer.**
   Return values are type-driven
-  (no keyword): any return of ≤2 bytes, a pointer included, comes
-  back low byte in A, high byte in X; wider returns ride HARGS.
+  (no keyword): any return of ≤2 bytes, a pointer or a struct or
+  union included, comes back low byte in A, high byte in X; wider
+  returns ride HARGS, apart from a wider struct or union, which comes
+  back through a hidden pointer to the caller's storage.
   Requires zp_abi eligibility (no IndirectCall, no recursion, address
   not taken, params fit) — a `register` param/local on an ineligible
   function is a hard error. `&x` on a `register` object is a hard
@@ -1025,6 +1027,28 @@ of composing the declarator, so no `auto` reaches the AST. A
 function, a parameter, a typedef, and more than one declarator in an
 inferring declaration are rejected.
 
+### inline
+
+The function specifier `inline` (C23 §6.7.5) is in the grammar's
+`specifier` rule, and `split_specifiers` sets `SplitSpecs::is_inline`.
+It's an error on a parameter, a typedef, and an object. Each function
+declaration and definition records what it said in
+`ParseContext::function_specs`, and the action of `start` applies the
+rules of §6.7.5p7, which depend on every declaration in the unit, in
+`Descent::apply_inline_rules` (cpp/src/parser_descent.cpp). A function
+with external linkage that is declared `inline` must be defined in
+the unit, and `main` can't be `inline`. When every file-scope
+declaration of `f` has `inline` and none has `extern`, the
+definition is an inline definition. Its body moves to a `static`
+function named `@inline.f` (`kInlinePrefix` in cpp/src/parser.h), a
+declaration of `@inline.f` follows the first declaration of `f`, and
+the definition of `f` loses its body. No `inline` reaches the AST.
+Identifier resolution sends each direct call of an external `f` whose
+`@inline.f` it has seen to `@inline.f`, and leaves every other use
+naming `f`, the external definition. Inside `@inline.f` it rejects a
+reference to an identifier with internal linkage and a non-const
+object or compound literal with static storage (§6.7.5p3).
+
 ### Enumerations
 
 `enum` (C99 §6.7.2.2), like `typedef`, never reaches the AST. The
@@ -1268,6 +1292,28 @@ surrounding expression's `data_type`; const variants that carry
 width AND signedness; `@N.orig` parameter naming preserved from
 identifier_resolution; implicit `Ret(0)` appended at fall-off;
 pointer-arithmetic byte-scaling via `translate_pointer_arithmetic`).
+
+`copy_by_loop` is true for a copy of a struct or union of at least
+`kCopyLoopBytes` (4) bytes between static objects and objects reached
+through pointers, and for a copy of any struct or union of more than
+255 bytes. Such a copy is made by `emit_copy_bytes`
+(cpp/src/c99_to_tac_lvalues.cpp) with a loop for each 256 bytes, which
+counts a byte index down and moves one byte from the source's place to
+the destination's in each pass.
+Any other copy is a `Copy`, `Load`, or `Store` of the whole value,
+which tac_to_asm unrolls a byte at a time, so that the optimizer can
+follow the value of a local through it. The loop covers an
+assignment, an initializer, a `return` through the sret pointer,
+either arm of a `?:`, and a read of `*p`, `a[i]`, `s.m`, or `p->m`
+into a temporary, such as an argument. A place is a variable, or a
+member of one at a constant offset, by name, or any other lvalue by
+its address, so a copy from one object to another needs no temporary
+of the struct's size. Under `-O` the loop is `DEY; LDA a,Y; STA b,Y;
+TYA; BNE` on named places and `(zp),Y` through pointers. An
+assignment whose value goes unused (`translate_effect`) copies nothing
+back out of its destination. The loops of a function share their
+temporaries (`copy_temp`). The comment at `kCopyLoopBytes` has the
+measurements.
 
 ## tac_to_asm
 

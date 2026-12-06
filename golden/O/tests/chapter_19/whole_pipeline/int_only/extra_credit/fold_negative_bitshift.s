@@ -9,7 +9,6 @@ DPTR	EQU	$24
 ; call main -> target
 ; item target section=.text local=false zero=false
 ; item target@tail0 section=.text local=true zero=false
-; item target@tail0@tail1 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
@@ -27,11 +26,6 @@ target:
    JMP   target@tail0
 
 target@tail0:
-   SUBROUTINE
-
-   JMP   target@tail0@tail1
-
-target@tail0@tail1:
    SUBROUTINE
 
    STY   HARGS+19
@@ -75,6 +69,7 @@ main:
    LDA   #$00
    STA   HARGS+17
    LDY   #$00
+.xjump@0:
    STY   HARGS+18
    JMP   target@tail0
 .if_end@0:
@@ -82,5 +77,4 @@ main:
    STA   HARGS+16
    LDY   #$00
    STY   HARGS+17
-   STY   HARGS+18
-   JMP   target@tail0@tail1
+   JMP   .xjump@0

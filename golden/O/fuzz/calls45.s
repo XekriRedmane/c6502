@@ -5,22 +5,22 @@ DPTR	EQU	$24
 g1	EQU	$26
 g0	EQU	$27
 __local_f4__compound_literal	EQU	$80
-__local_main__m_4	EQU	$80
+__local_main__0	EQU	$80
 __local_f4__0	EQU	$81
-__local_main__m_0	EQU	$81
+__local_main__1	EQU	$81
 __local_f4__1	EQU	$82
-__local_main__0	EQU	$82
+__local_main__2	EQU	$82
 __local_f4__2	EQU	$83
-__local_main__m_6	EQU	$83
+__local_main__3	EQU	$83
 __local_f4__3	EQU	$84
-__local_main__m_5	EQU	$84
+__local_main__4	EQU	$84
 __local_f4__4	EQU	$85
-__local_main__m_3	EQU	$85
-__local_main__m_2	EQU	$86
-__local_main__m_1	EQU	$87
-__local_main__1	EQU	$88
-__local_main__2	EQU	$89
-__local_main__addr_%181	EQU	$8A
+__local_main__5	EQU	$85
+__local_main__6	EQU	$86
+__local_main__7	EQU	$87
+__local_main__8	EQU	$88
+__local_main__9	EQU	$89
+__local_main__m	EQU	$8A
 __local_f0__r_6	EQU	$93
 __local_f0__r_5	EQU	$94
 __local_f0__0	EQU	$95
@@ -48,7 +48,7 @@ __local_f2__4	EQU	$A7
 ; def f2 params=__zpabi_f2__pp_0,__zpabi_f2__pp_1 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__pp,__local_f2__4 indirect=false in_cycle=false param_regs=A,X
 ; def f3 params= locals= indirect=true in_cycle=false
 ; def f4 params= locals=__local_f4__compound_literal,__local_f4__0,__local_f4__1,__local_f4__2,__local_f4__3,__local_f4__4 indirect=false in_cycle=false
-; def main params= locals=__local_main__m_4,__local_main__m_0,__local_main__0,__local_main__m_6,__local_main__m_5,__local_main__m_3,__local_main__m_2,__local_main__m_1,__local_main__1,__local_main__2,__local_main__addr_%181,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__m,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18 indirect=false in_cycle=false
 ; def rec params= locals=__local_rec__0,__local_rec__1,__local_rec__2,__local_rec__3,__local_rec__4 indirect=false in_cycle=true
 ; call f0 -> f2
 ; call f0 -> rec
@@ -1172,54 +1172,51 @@ f0:
 main:
    SUBROUTINE
 
-   LDX   #>__local_main__addr_%181
-   LDA   #<__local_main__addr_%181
+   LDX   #>__local_main__m
+   LDA   #<__local_main__m
    JSR   f0
-   LDA   __local_main__addr_%181+1
-   STA   __local_main__m_1
-   LDA   __local_main__addr_%181+2
-   STA   __local_main__m_2
-   LDA   __local_main__addr_%181+3
-   STA   __local_main__m_3
-   LDA   __local_main__addr_%181+4
-   STA   __local_main__m_4
-   LDA   __local_main__addr_%181+5
-   STA   __local_main__m_5
-   LDA   __local_main__addr_%181+6
-   STA   __local_main__m_6
-   LDA   __local_main__addr_%181
+   LDA   __local_main__m+1
+   STA   __local_main__7
+   LDA   __local_main__m+2
+   STA   __local_main__6
+   LDA   __local_main__m+3
+   STA   __local_main__5
+   LDA   __local_main__m
    CLC
-   ADC   __local_main__m_4
-   STA   __local_main__0
+   ADC   __local_main__m+4
+   STA   __local_main__4
    BCC   .carry_inc@1
-   INC   __local_main__m_1
+   INC   __local_main__7
    BNE   .carry_inc@1
-   INC   __local_main__m_2
+   INC   __local_main__6
    BNE   .carry_inc@1
-   INC   __local_main__m_3
+   INC   __local_main__5
 .carry_inc@1:
-   LDA   __local_main__m_6
+   LDA   __local_main__m+5
+   STA   __local_main__3
+   LDA   __local_main__m+6
+   STA   __local_main__2
    BMI   .sx_neg@40
    LDA   #$00
    BEQ   .sx_done@41
 .sx_neg@40:
    LDA   #$FF
 .sx_done@41:
-   STA   __local_main__m_0
-   STA   __local_main__m_4
-   LDA   __local_main__0
-   CLC
-   ADC   __local_main__m_5
-   STA   __local_main__2
-   LDA   __local_main__m_1
-   ADC   __local_main__m_6
    STA   __local_main__1
-   LDA   __local_main__m_2
-   ADC   __local_main__m_0
-   STA   __local_main__m_1
-   LDA   __local_main__m_3
-   ADC   __local_main__m_4
-   STA   __local_main__m_2
+   STA   __local_main__0
+   LDA   __local_main__4
+   CLC
+   ADC   __local_main__3
+   STA   __local_main__9
+   LDA   __local_main__7
+   ADC   __local_main__2
+   STA   __local_main__8
+   LDA   __local_main__6
+   ADC   __local_main__1
+   STA   __local_main__7
+   LDA   __local_main__5
+   ADC   __local_main__0
+   STA   __local_main__6
    LDA   g1
    BMI   .sx_neg@42
    LDA   #$00
@@ -1227,47 +1224,47 @@ main:
 .sx_neg@42:
    LDA   #$FF
 .sx_done@43:
+   STA   __local_main__2
+   STA   __local_main__1
    STA   __local_main__0
-   STA   __local_main__m_0
-   STA   __local_main__m_4
    LDA   g0
    EOR   g1
-   STA   __local_main__m_6
+   STA   __local_main__3
    LDA   g0+1
+   EOR   __local_main__2
+   STA   __local_main__2
+   LDA   #$00
+   EOR   __local_main__1
+   STA   __local_main__1
+   LDA   #$00
    EOR   __local_main__0
    STA   __local_main__0
-   LDA   #$00
-   EOR   __local_main__m_0
-   STA   __local_main__m_0
-   LDA   #$00
-   EOR   __local_main__m_4
-   STA   __local_main__m_4
-   LDA   __local_main__2
-   EOR   __local_main__m_6
-   STA   __local_main__m_6
-   LDA   __local_main__1
-   EOR   __local_main__0
-   STA   __local_main__0
-   LDA   __local_main__m_1
-   EOR   __local_main__m_0
+   LDA   __local_main__9
+   EOR   __local_main__3
+   STA   __local_main__3
+   LDA   __local_main__8
+   EOR   __local_main__2
+   STA   __local_main__2
+   LDA   __local_main__7
+   EOR   __local_main__1
    STA   HARGS+2
-   LDA   __local_main__m_2
-   EOR   __local_main__m_4
+   LDA   __local_main__6
+   EOR   __local_main__0
    STA   HARGS+3
-   LDA   __local_main__m_6
+   LDA   __local_main__3
    STA   HARGS
-   LDA   __local_main__0
+   LDA   __local_main__2
    STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
    JSR   asr32
-   LDA   __local_main__m_6
+   LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__m_4
-   LDA   __local_main__0
+   STA   __local_main__0
+   LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__m_4
+   LDA   __local_main__0
    RTS
 
 __zp_init:

@@ -1,6 +1,7 @@
 #include "passes/cross_jump.h"
 
 #include <cstddef>
+#include <exception>
 #include <optional>
 #include <string>
 #include <tuple>
@@ -9,6 +10,7 @@
 
 #include "passes/asm_liveness.h"
 #include "passes/label_numbers.h"
+#include "sim/assembler.h"
 
 namespace c6502::passes {
 
@@ -22,13 +24,50 @@ bool is_stop(const ir::Type_instruction& ins) {
   return isa<ir::Label, ir::Branch, ir::Jump, ir::Return, ir::Ret>(ins);
 }
 
+// The fewest bytes that sharing a run before two returns has to save,
+// and the fewest instructions in the run. The block that loses its copy
+// takes a `JMP` in place of its run and its `RTS`, 3 bytes and 3
+// cycles, which `apply_short_jumps` can make a 2-byte branch. The sizes
+// come from `sim::instruction_size`, which counts an instruction on a
+// slot as 3 bytes even when the slot ends up in zero page. A run of two
+// instructions, such as `LDY slot; STA (p),Y` in Lode Runner's
+// `draw_wipe_block`, then looks like 3 bytes saved and saves 2, for 3
+// more cycles in a routine that runs for every block of a wipe.
+// Requiring 3 instructions as well leaves out those runs. A run of 3
+// that passes the size test and still saves only 2 bytes holds two
+// one-byte instructions and one instruction on a slot in zero page.
+constexpr long kMinReturnSaving = 3;
+constexpr std::size_t kMinReturnRun = 3;
+
 struct Destination {
   bool here = false;
   std::size_t at = 0;
   std::string name;
   std::vector<std::string> reg_args;
+  // For a `Return`, the registers and the carry it leaves live, as the
+  // bits A = 4, X = 2, and C = 1, and -1 for a jump.
+  int ret = -1;
   bool operator==(const Destination&) const = default;
 };
+
+Destination return_destination(const ir::Return& r) {
+  return Destination{.ret = (r.save_a ? 4 : 0) | (r.save_x ? 2 : 0) | (r.save_c ? 1 : 0)};
+}
+
+// Returns the size in bytes of `instrs[from, to)`, or none when one of
+// them has no size the simulator's assembler knows.
+std::optional<long> run_bytes(const std::vector<ir::Type_instruction>& instrs, std::size_t from,
+                              std::size_t to) {
+  long bytes = 0;
+  try {
+    for (std::size_t k = from; k < to; ++k) {
+      bytes += sim::instruction_size(instrs[k]);
+    }
+  } catch (const std::exception&) {
+    return std::nullopt;
+  }
+  return bytes;
+}
 
 Destination destination(const std::vector<ir::Type_instruction>& instrs,
                         const LabelMap& labels, const ir::Jump& jump) {
@@ -51,6 +90,8 @@ bool share_one(ir::Function& fn, asdl::Int& counter) {
   for (std::size_t k = 0; k < instrs.size(); ++k) {
     if (const auto* jump = as<ir::Jump>(instrs[k])) {
       jumps.emplace_back(k, destination(instrs, labels, *jump));
+    } else if (const auto* ret = as<ir::Return>(instrs[k])) {
+      jumps.emplace_back(k, return_destination(*ret));
     }
   }
   std::optional<std::tuple<std::size_t, std::size_t, std::size_t>> best;
@@ -65,6 +106,12 @@ bool share_one(ir::Function& fn, asdl::Int& counter) {
       while (n + 1 <= i && j > i + 1 + n && !is_stop(instrs[i - 1 - n]) &&
              instrs[i - 1 - n] == instrs[j - 1 - n]) {
         n += 1;
+      }
+      if (n >= 2 && jumps[a].second.ret >= 0) {
+        const std::optional<long> bytes = run_bytes(instrs, j - n, j);
+        if (n < kMinReturnRun || !bytes || *bytes + 1 - 3 < kMinReturnSaving) {
+          continue;
+        }
       }
       if (n >= 2 && (!best || n > std::get<2>(*best))) {
         best = std::make_tuple(i, j, n);

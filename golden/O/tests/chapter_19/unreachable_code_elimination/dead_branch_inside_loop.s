@@ -27,7 +27,6 @@ __local_target__result_0	EQU	$97
 ; item callee section=.text local=false zero=false
 ; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run0 section=.text local=true zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 
@@ -213,19 +212,7 @@ main:
    LDA   #$00
    STA   HARGS+17
    LDY   #$00
-   JSR   main@run0
-   RTS
-.if_end@1:
-   LDA   #$00
-   STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   JSR   main@run0
-   RTS
-
-main@run0:
-   SUBROUTINE
-
+.xjump@0:
    STY   HARGS+18
    STY   HARGS+19
    STY   HARGS+20
@@ -233,3 +220,9 @@ main@run0:
    STY   HARGS+22
    STA   HARGS+23
    RTS
+.if_end@1:
+   LDA   #$00
+   STA   HARGS+16
+   LDY   #$00
+   STY   HARGS+17
+   JMP   .xjump@0

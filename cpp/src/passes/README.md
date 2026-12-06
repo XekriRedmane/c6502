@@ -352,7 +352,7 @@ that module's header, such as `asm_liveness.a_dead_at` for
   becomes that `RTS`, so a switch case ending in a call and `break`
   becomes `JMP f`.
 - `tail_merge.h` — `apply_tail_merge`. Turns `Bcc L; <tail>; L:`
-  into `B!cc T` when the same return tail (2 to 4 instructions
+  into `B!cc T` when the same return tail (2 or more instructions
   ending in `Return`, such as `LDX #0; TXA; RTS`) appears later at
   label `T`, and the branch is within estimated reach. A branch or
   jump to a label in front of another copy of a tail goes to `T`
@@ -362,8 +362,11 @@ that module's header, such as `asm_liveness.a_dead_at` for
   the same register arguments) after the same run of instructions
   (no label, branch, jump, or return in it): the later run and its
   `JMP` become a `JMP` to the earlier run (a `.xjump@N` label if
-  needed), longest run first, until none is left. Runs after
-  `tail_merge`.
+  needed), longest run first, until none is left. Two `RTS`s that
+  leave the same registers and carry live count as the same place
+  when the run before them is 3 instructions and 5 bytes or more,
+  since a `JMP` in place of the later run and its `RTS` then saves
+  about 3 bytes or more. Runs after `tail_merge`.
 - `cmp_through_tmp_fold.h` — `apply_cmp_through_tmp_fold`. Folds
   the 4-instr `Mov(src, A); Mov(A, tmp); Mov(other, A); Compare(A,
   tmp)` shape (LDA src; STA tmp; LDA other; CMP tmp) to the 2-instr

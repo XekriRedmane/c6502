@@ -1630,17 +1630,9 @@ main:
    STA   $85
    INY
    LDA   (FP),Y
-   STA   $80
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   LDA   $81
    CLC
-   ADC   $80
-   STA   $82
+   ADC   $81
+   STA   $84
    BCC   .carry_inc@0
    INC   $87
    BNE   .carry_inc@0
@@ -1648,7 +1640,12 @@ main:
    BNE   .carry_inc@0
    INC   $85
 .carry_inc@0:
-   LDA   $83
+   LDY   #$08
+   LDA   (FP),Y
+   STA   $83
+   INY
+   LDA   (FP),Y
+   STA   $82
    BMI   .sx_neg@56
    LDA   #$00
    BEQ   .sx_done@57
@@ -1657,12 +1654,12 @@ main:
 .sx_done@57:
    STA   $81
    STA   $80
-   LDA   $82
+   LDA   $84
    CLC
-   ADC   $84
+   ADC   $83
    STA   $8B
    LDA   $87
-   ADC   $83
+   ADC   $82
    STA   $8A
    LDA   $86
    ADC   $81

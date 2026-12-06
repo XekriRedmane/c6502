@@ -73,6 +73,7 @@ C source
   → (-O: return_pointers_in_zero_page — a static's pointer result in F@ret)
   → (-O: apply_row_address_tables — 2-D rows from a table of row addresses)
   → (-O: TAC fixed-point opts)
+  → (-O: elide_sret_copies — a struct result written where it ends up)
   → (-O: dispatch_const_pointer_arrays, apply_split_tables — tables of
      2-byte elements as low bytes, then high bytes)
   → (-O: select_abi + allocate_zp_slots)

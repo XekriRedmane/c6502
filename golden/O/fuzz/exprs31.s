@@ -179,8 +179,6 @@ check:
    LDA   __zpabi_check__v4
    SEC
    SBC   #$FF
-   LDA   __local_check__6
-   SBC   #$FF
    BVC   .cmp_novf@10
    EOR   #$80
 .cmp_novf@10:

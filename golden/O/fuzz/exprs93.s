@@ -19,7 +19,6 @@ __local_check__v0_1	EQU	$8E
 __local_check__v0_0	EQU	$8F
 __local_check__1	EQU	$90
 __local_check__2	EQU	$91
-__local_check__3	EQU	$92
 
 ; @zp-link-meta-begin
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v3,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2,__zpabi_check__v5_3 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__v0_1,__local_check__v0_0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,
@@ -105,7 +104,7 @@ check:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   STA   __local_check__3
+   STA   __local_check__2
    STA   HARGS+1
    LDA   __zpabi_check__v3
    STA   HARGS
@@ -134,7 +133,7 @@ check:
    SBC   __zpabi_check__v3
    STA   __local_check__1
    LDA   #$00
-   SBC   __local_check__3
+   SBC   __local_check__2
    STA   __local_check__v0_0
    LDA   #$00
    STA   HARGS
@@ -153,7 +152,7 @@ check:
    STA   HARGS+3
    LDA   __zpabi_check__v3
    STA   HARGS
-   LDA   __local_check__3
+   LDA   __local_check__2
    STA   HARGS+1
    JSR   sdivmod16
    LDA   HARGS+5
@@ -178,8 +177,6 @@ check:
    LDA   #$FB
    SEC
    SBC   __zpabi_check__v3
-   LDA   #$FF
-   SBC   __local_check__3
    BVC   .cmp_novf@9
    EOR   #$80
 .cmp_novf@9:

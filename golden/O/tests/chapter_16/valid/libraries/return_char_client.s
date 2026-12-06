@@ -7,7 +7,7 @@ __local_main__char_array_1	EQU	$8C
 __local_main__char_array_0	EQU	$8D
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__char_array2_2,__local_main__char_array4_1,__local_main__char_array4_0,__local_main__0,__local_main__char_array3_2,__local_main__char_array3_1,__local_main__char_array3_0,__local_main__1,__local_main__char_array2_1,__local_main__char_array2_0,__local_main__2,__local_main__char_array_2,__local_main__char_array_1,__local_main__char_array_0,__local_main__3 indirect=false in_cycle=false
+; def main params= locals=__local_main__char_array4_1,__local_main__char_array4_0,__local_main__0,__local_main__char_array3_2,__local_main__char_array3_1,__local_main__char_array3_0,__local_main__1,__local_main__char_array2_2,__local_main__char_array2_1,__local_main__char_array2_0,__local_main__2,__local_main__char_array_2,__local_main__char_array_1,__local_main__char_array_0 indirect=false in_cycle=false
 ; ext return_char params=
 ; ext return_schar params=
 ; ext return_uchar params=

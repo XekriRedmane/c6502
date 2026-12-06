@@ -245,19 +245,17 @@ f7:
 .switch@0_break:
    LDY   #$00
    LDA   (gp5),Y
-   BMI   .thread@0
-   BEQ   .cmp_true@8
-.thread@0:
+   BEQ   .cmp_true@6
    LDA   #$00
-   BEQ   .cmp_end@9
-.cmp_true@8:
+   BEQ   .cmp_end@7
+.cmp_true@6:
    LDA   #$01
-.cmp_end@9:
+.cmp_end@7:
    STA   __local_f7__0
    LDA   #$00
-   BPL   .sx_done@12
+   BPL   .sx_done@9
    LDA   #$FF
-.sx_done@12:
+.sx_done@9:
    STA   __local_f7__l12_1
    STA   __local_f7__w14
    LDA   __zpabi_f7__p8_0
@@ -280,15 +278,15 @@ f7:
    LDA   #$00
    INY
    CMP   (gp6),Y
-   BNE   .cmp_true@13
+   BNE   .cmp_true@10
    LDA   #$07
    CMP   __local_f7__l12_1
-   BNE   .cmp_true@13
+   BNE   .cmp_true@10
    LDA   #$00
-   BEQ   .cmp_end@14
-.cmp_true@13:
+   BEQ   .cmp_end@11
+.cmp_true@10:
    LDA   #$01
-.cmp_end@14:
+.cmp_end@11:
    STA   __local_f7__w14
    LDA   #$7F
    CLC
@@ -379,12 +377,12 @@ main:
    STA   __local_main__2
    STA   (gp5),Y
    ORA   #$00
-   BMI   .sx_neg@16
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@17:
+.sx_done@14:
    STA   __local_main__1
    LDY   #$01
    LDA   (gp6),Y

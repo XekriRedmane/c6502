@@ -18,7 +18,6 @@ __zpabi_f0__p2	EQU	$86
 __local_f1__0	EQU	$87
 __zpabi_f2__p0_0	EQU	$87
 __zpabi_f2__p0_1	EQU	$88
-__local_f1__2	EQU	$89
 __zpabi_f2__p0_2	EQU	$89
 __zpabi_f2__p0_3	EQU	$8A
 __zpabi_f2__p1_0	EQU	$8B
@@ -64,7 +63,7 @@ __local_f3__4	EQU	$BD
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p1_4,__zpabi_f0__p1_5,__zpabi_f0__p2 locals=__local_f0__r,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__11,__local_f0__12,__local_f0__p0_1,__local_f0__p0_0,__local_f0__13,__local_f0__14,__local_f0__15 indirect=false in_cycle=false param_regs=A,X,,,,,,,
-; def f1 params= locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3 indirect=false in_cycle=false
+; def f1 params= locals=__local_f1__0 indirect=false in_cycle=false
 ; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p1_2,__zpabi_f2__p1_3,__zpabi_f2__p2 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__7 indirect=false in_cycle=false carry=true
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__5 indirect=false in_cycle=false param_regs=A,X
 ; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p1_0,__zpabi_f4__p1_1 locals=__local_f4__p0_1,__local_f4__p0_0,__local_f4__0,__local_f4__1 indirect=false in_cycle=false param_regs=A,X,, carry=true
@@ -333,38 +332,20 @@ f1:
    SUBROUTINE
 
    LDA   g0
-   BMI   .sx_neg@30
-   LDA   #$00
-   BEQ   .sx_done@31
-.sx_neg@30:
-   LDA   #$FF
-.sx_done@31:
-   STA   __local_f1__2
-   LDA   g0
-   BMI   .sx_neg@32
-   LDA   #$00
-   BEQ   .sx_done@33
-.sx_neg@32:
-   LDA   #$FF
-.sx_done@33:
-   STA   __local_f1__0
-   LDA   g0
    SEC
    SBC   g0
-   LDA   __local_f1__2
-   SBC   __local_f1__0
-   BVC   .cmp_novf@34
+   BVC   .cmp_novf@30
    EOR   #$80
-.cmp_novf@34:
+.cmp_novf@30:
    ASL
    LDA   #$00
    ROL
    EOR   #$01
    STA   __local_f1__0
    LDA   #$00
-   BPL   .sx_done@36
+   BPL   .sx_done@32
    LDA   #$FF
-.sx_done@36:
+.sx_done@32:
    STA   HARGS+10
    STA   HARGS+11
    LDA   __local_f1__0
@@ -380,12 +361,12 @@ f0:
    STX   __local_f0__p0_1
    LDA   g0
    STA   __local_f0__12
-   BMI   .sx_neg@37
+   BMI   .sx_neg@33
    LDA   #$00
-   BEQ   .sx_done@38
-.sx_neg@37:
+   BEQ   .sx_done@34
+.sx_neg@33:
    LDA   #$FF
-.sx_done@38:
+.sx_done@34:
    STA   __local_f0__11
    STA   __local_f0__10
    STA   __local_f0__9
@@ -430,19 +411,19 @@ f0:
    STA   HARGS+15
    JSR   mul64
    LDA   g0
-   BMI   .sx_neg@39
+   BMI   .sx_neg@35
    LDA   #$00
-   BEQ   .sx_done@40
-.sx_neg@39:
+   BEQ   .sx_done@36
+.sx_neg@35:
    LDA   #$FF
-.sx_done@40:
+.sx_done@36:
    STA   __local_f0__1
-   BMI   .sx_neg@41
+   BMI   .sx_neg@37
    LDA   #$00
-   BEQ   .sx_done@42
-.sx_neg@41:
+   BEQ   .sx_done@38
+.sx_neg@37:
    LDA   #$FF
-.sx_done@42:
+.sx_done@38:
    STA   __local_f0__0
    STA   __local_f0__r
    LDA   g0
@@ -458,9 +439,9 @@ f0:
    ROL
    STA   __local_f0__4
    LDA   #$00
-   BPL   .sx_done@44
+   BPL   .sx_done@40
    LDA   #$FF
-.sx_done@44:
+.sx_done@40:
    STA   __local_f0__3
    STA   __local_f0__2
    LDA   #$03
@@ -471,12 +452,12 @@ f0:
    SBC   __local_f0__7
    STA   __local_f0__0
    LDA   g0
-   BMI   .sx_neg@45
+   BMI   .sx_neg@41
    LDA   #$00
-   BEQ   .sx_done@46
-.sx_neg@45:
+   BEQ   .sx_done@42
+.sx_neg@41:
    LDA   #$FF
-.sx_done@46:
+.sx_done@42:
    STA   HARGS+1
    LDA   __local_f0__p0_0
    ORA   #$01
@@ -528,12 +509,12 @@ f0:
    LDA   __local_f0__9
    EOR   HARGS+11
    STA   __local_f0__1
-   BMI   .sx_neg@47
+   BMI   .sx_neg@43
    LDA   #$00
-   BEQ   .sx_done@48
-.sx_neg@47:
+   BEQ   .sx_done@44
+.sx_neg@43:
    LDA   #$FF
-.sx_done@48:
+.sx_done@44:
    STA   __local_f0__0
    STA   __local_f0__r
    LDA   g1
@@ -577,13 +558,13 @@ f0:
    LDA   #$00
    STA   __local_f0__2
    CPX   #$00
-   BEQ   .shift_done@50
-.shift_loop@49:
+   BEQ   .shift_done@46
+.shift_loop@45:
    ASL   __local_f0__1
    ROL   __local_f0__2
    DEX
-   BNE   .shift_loop@49
-.shift_done@50:
+   BNE   .shift_loop@45
+.shift_done@46:
    LDA   g1
    ORA   g1+1
    ORA   g1+2
@@ -602,13 +583,13 @@ f0:
    BNE   .thread@1
    LDA   __local_f0__1
    CMP   __local_f0__0
-   BEQ   .cmp_true@51
+   BEQ   .cmp_true@47
 .thread@1:
    LDA   #$00
-   BEQ   .cmp_end@52
-.cmp_true@51:
+   BEQ   .cmp_end@48
+.cmp_true@47:
    LDA   #$01
-.cmp_end@52:
+.cmp_end@48:
    LDX   #$00
    RTS
 
@@ -630,21 +611,21 @@ main:
    JSR   f0
    STA   __local_main__m_0
    TXA
-   BMI   .sx_neg@54
+   BMI   .sx_neg@50
    LDA   #$00
-   BEQ   .sx_done@55
-.sx_neg@54:
+   BEQ   .sx_done@51
+.sx_neg@50:
    LDA   #$FF
-.sx_done@55:
+.sx_done@51:
    STA   __local_main__9
    STA   __local_main__8
    LDA   g0
-   BMI   .sx_neg@56
+   BMI   .sx_neg@52
    LDA   #$00
-   BEQ   .sx_done@57
-.sx_neg@56:
+   BEQ   .sx_done@53
+.sx_neg@52:
    LDA   #$FF
-.sx_done@57:
+.sx_done@53:
    STA   __local_main__6
    STA   __local_main__5
    STA   __local_main__4

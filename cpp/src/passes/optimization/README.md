@@ -204,11 +204,12 @@ These run in this order in each sweep of the fixed point.
   `>> 8k` and `Truncate` temporaries (`try_wide_byte`).
   - `fold_cmp_zero_jump_at` (`kCmpZero`) fuses `Binary(cmp, ...);
     JumpIf*` into direct conditional jumps. `== 0` / `!= 0` traces
-    through ZeroExtend, and the ordering ops emit `JumpIfCmp(op, src1,
-    src2)` for the per-byte compare-chain lowering. Operand narrowing
-    through ZeroExtend folds `(uint8_t)i < 105` to the three
-    instructions `LDA / CMP / BCS`. Every narrowing reads the extend's
-    source at the compare, so `extend_source_unchanged` requires an
+    through ZeroExtend and SignExtend, and the ordering ops emit
+    `JumpIfCmp(op, src1, src2)` for the per-byte compare-chain
+    lowering. Operand narrowing through ZeroExtend folds `(uint8_t)i <
+    105` to the three instructions `LDA / CMP / BCS`, and through
+    SignExtend against a constant from -128 to 127 compares signed
+    bytes. Every narrowing reads the extend's source at the compare, so `extend_source_unchanged` requires an
     SSA-renamed source, or else no label, jump, store, call, or write to
     the source between the extend and the compare. `kAndZero` uses the
     same check.

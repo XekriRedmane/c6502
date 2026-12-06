@@ -2,10 +2,10 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__auto2_1	EQU	$84
+__local_main__auto2_1	EQU	$83
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__auto3_1,__local_main__auto3_0,__local_main__auto2_2,__local_main__auto2_1,__local_main__auto2_0,__local_main__auto1_4,__local_main__auto1_3,__local_main__auto1_2,__local_main__auto1_1,__local_main__auto1_0 indirect=false in_cycle=false
+; def main params= locals=__local_main__auto3_1,__local_main__auto3_0,__local_main__auto2_2,__local_main__auto2_1,__local_main__auto2_0,__local_main__auto1_4,__local_main__auto1_3,__local_main__auto1_2,__local_main__auto1_1,__local_main__auto1_0 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; item static1 section=.data local=false zero=false
 ; item static2 section=.data local=false zero=false
@@ -64,7 +64,18 @@ main:
    STA   __local_main__auto2_1
    LDY   #$61
    LDA   #$FC
-   BMI   .if_end@27
+   CMP   #$FC
+   BNE   .main@jthread@11
+   LDA   #$42
+   CMP   #$42
+   BNE   .main@jthread@11
+   LDA   #$04
+   CMP   #$04
+   BNE   .main@jthread@11
+   LDA   #$00
+   BNE   .main@jthread@11
+   BEQ   .if_end@27
+.main@jthread@11:
    LDX   #$00
    LDA   #$04
    RTS
@@ -72,7 +83,6 @@ main:
    LDA   static1+2
    BNE   .main@jthread@13
    LDA   __local_main__auto2_1
-   BPL   .main@jthread@13
    CMP   #$FF
    BNE   .main@jthread@13
    LDA   #$00

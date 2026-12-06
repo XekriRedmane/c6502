@@ -1180,8 +1180,6 @@ f0:
    SEC
    LDY   #$0B
    SBC   (FP),Y
-   LDA   #$00
-   SBC   $C7
    BVC   .cmp_novf@37
    EOR   #$80
 .cmp_novf@37:

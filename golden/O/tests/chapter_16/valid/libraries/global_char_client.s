@@ -4,7 +4,7 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
+; def main params= locals= indirect=false in_cycle=false
 ; ext update_global_chars params=
 ; call main -> update_global_chars
 ; item main section=.text local=false zero=false
@@ -29,13 +29,6 @@ main:
    RTS
 .if_end@1:
    LDA   sc
-   BMI   .sx_neg@0
-   LDA   #$00
-   BEQ   .sx_done@1
-.sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
-   ORA   sc
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -57,10 +50,8 @@ main:
    RTS
 .if_end@4:
    LDA   sc
-   BPL   .jcmp_skip@4
    CMP   #$F6
    BEQ   .if_end@5
-.jcmp_skip@4:
    LDX   #$00
    LDA   #$06
    RTS

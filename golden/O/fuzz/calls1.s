@@ -201,17 +201,10 @@ f1:
    LDA   #$07
    JSR   f2
    LDA   g0
-   BMI   .sx_neg@7
-   LDA   #$00
-   BEQ   .sx_done@8
-.sx_neg@7:
-   LDA   #$FF
-.sx_done@8:
-   ORA   g0
-   BEQ   .cmp_end@9
+   BEQ   .cmp_end@7
    SEC
    RTS
-.cmp_end@9:
+.cmp_end@7:
    CMP   #$01
    RTS
 
@@ -221,13 +214,13 @@ f0:
    STA   __local_f0__p0
    LDA   g0
    BEQ   .vthread@0
-   BMI   .sx_neg@10
+   BMI   .sx_neg@8
 .vthread@0:
    LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
+   BEQ   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
-.sx_done@11:
+.sx_done@9:
    STA   HARGS+1
    LDA   __zpabi_f0__p2_0
    ORA   #$01
@@ -249,9 +242,9 @@ f0:
    SBC   #$03
    LDA   __local_f0__it_1
    SBC   #$00
-   BVC   .jcmp_novf@12
+   BVC   .jcmp_novf@10
    EOR   #$80
-.jcmp_novf@12:
+.jcmp_novf@10:
    BPL   .loop@0_break
    JSR   f3
    LDA   HARGS+8
@@ -270,21 +263,21 @@ f0:
    ADC   __local_f0__l1
    STA   g1
    LDA   __local_f0__p0
-   BMI   .sx_neg@13
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@14
-.sx_neg@13:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@14:
+.sx_done@12:
    STA   __local_f0__0
    LDA   __local_f0__p0
    SEC
    SBC   #$E8
    LDA   __local_f0__0
    SBC   #$03
-   BVC   .cmp_novf@15
+   BVC   .cmp_novf@13
    EOR   #$80
-.cmp_novf@15:
+.cmp_novf@13:
    ASL
    LDA   #$00
    ROL
@@ -306,32 +299,32 @@ main:
    JSR   f0
    STA   __local_main__11
    ORA   #$00
+   BMI   .sx_neg@14
+   LDA   #$00
+   BEQ   .sx_done@15
+.sx_neg@14:
+   LDA   #$FF
+.sx_done@15:
+   STA   __local_main__10
+   STA   __local_main__9
+   STA   __local_main__8
+   LDA   g0
    BMI   .sx_neg@16
    LDA   #$00
    BEQ   .sx_done@17
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   STA   __local_main__10
-   STA   __local_main__9
-   STA   __local_main__8
-   LDA   g0
+   STA   __local_main__6
+   STA   __local_main__5
+   STA   __local_main__4
+   LDA   g1
    BMI   .sx_neg@18
    LDA   #$00
    BEQ   .sx_done@19
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   STA   __local_main__6
-   STA   __local_main__5
-   STA   __local_main__4
-   LDA   g1
-   BMI   .sx_neg@20
-   LDA   #$00
-   BEQ   .sx_done@21
-.sx_neg@20:
-   LDA   #$FF
-.sx_done@21:
    STA   __local_main__2
    STA   __local_main__1
    STA   __local_main__0

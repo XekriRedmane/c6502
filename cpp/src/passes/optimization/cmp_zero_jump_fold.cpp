@@ -332,6 +332,15 @@ std::optional<Pair> try_narrow_signed_compare(const ir::Type_binary_operator& op
   return std::nullopt;
 }
 
+std::optional<Pair> try_narrow_either_compare(const ir::Type_binary_operator& op,
+                                              const ir::Type_val& src1, const ir::Type_val& src2,
+                                              const Scope& s) {
+  if (auto narrowed = try_narrow_compare(src1, src2, s)) {
+    return narrowed;
+  }
+  return try_narrow_signed_compare(op, src1, src2, s);
+}
+
 bool is_constant_zero(const ir::Type_val& val) {
   const std::optional<asdl::Int> c = integer_value(val);
   return c && *c == 0;
@@ -349,7 +358,9 @@ const ir::Type_val* zero_compare_other_operand(const ir::Type_val& a, const ir::
   return nullptr;
 }
 
-ir::Type_val trace_through_zero_extend(ir::Type_val x, const Scope& s) {
+// Returns the value an extend chain starts from, for a test against
+// zero. Either extend of x is zero if and only if x is.
+ir::Type_val trace_through_extend(ir::Type_val x, const Scope& s) {
   for (;;) {
     const auto* v = std::get_if<ir::Var>(&x);
     if (v == nullptr || !read_sees_indexed_def(*v, s.use_count, s.ssa_dsts)) {
@@ -359,15 +370,23 @@ ir::Type_val trace_through_zero_extend(ir::Type_val x, const Scope& s) {
     if (!def_idx) {
       break;
     }
-    const auto* ext = std::get_if<ir::ZeroExtend>(&s.instrs[*def_idx]);
-    if (ext == nullptr) {
+    const ir::Type_instruction& def = s.instrs[*def_idx];
+    const ir::Type_val* src = nullptr;
+    const ir::Type_val* dst = nullptr;
+    if (const auto* z = std::get_if<ir::ZeroExtend>(&def)) {
+      src = &z->src;
+      dst = &z->dst;
+    } else if (const auto* e = std::get_if<ir::SignExtend>(&def)) {
+      src = &e->src;
+      dst = &e->dst;
+    } else {
       break;
     }
-    if (!source_unchanged(ext->src, ext->dst, static_cast<std::ptrdiff_t>(*def_idx), s.use_idx,
-                          s.instrs, s.ssa_dsts)) {
+    if (!source_unchanged(*src, *dst, static_cast<std::ptrdiff_t>(*def_idx), s.use_idx, s.instrs,
+                          s.ssa_dsts)) {
       break;
     }
-    ir::Type_val next = ext->src;
+    ir::Type_val next = *src;
     x = std::move(next);
   }
   return x;
@@ -472,17 +491,14 @@ std::optional<Instrs> fold_cmp_zero_jump_at(const Instrs& instrs, std::size_t i,
   if (op == BK::Equal || op == BK::NotEqual) {
     if (const ir::Type_val* x = zero_compare_other_operand(binop->src1, binop->src2)) {
       return Instrs{replacement_jump(op == BK::Equal, jmp->jump_if_true,
-                                     trace_through_zero_extend(*x, s), *jmp->target)};
+                                     trace_through_extend(*x, s), *jmp->target)};
     }
   }
   ir::Type_val src1 = binop->src1;
   ir::Type_val src2 = binop->src2;
-  if (auto narrowed = try_narrow_compare(src1, src2, s)) {
+  if (auto narrowed = try_narrow_either_compare(binop->op, src1, src2, s)) {
     src1 = std::move(narrowed->first);
     src2 = std::move(narrowed->second);
-  } else if (auto signed_pair = try_narrow_signed_compare(binop->op, src1, src2, s)) {
-    src1 = std::move(signed_pair->first);
-    src2 = std::move(signed_pair->second);
   }
   return Instrs{ir::JumpIfCmp{.op = adjusted_op_for_jumpif(binop->op, jmp->jump_if_true),
                               .src1 = std::move(src1),
@@ -503,7 +519,7 @@ std::optional<Instrs> narrow_value_compare_at(const Instrs& instrs, std::size_t 
   const std::optional<std::size_t> at = index_of(env.def_idx, dst->name);
   const std::ptrdiff_t use_idx = at && *at == i ? static_cast<std::ptrdiff_t>(i) : -1;
   const Scope s{instrs, env.def_idx, env.use_count, ctx.symbols, use_idx, ctx.ssa_dsts};
-  auto narrowed = try_narrow_compare(binop->src1, binop->src2, s);
+  auto narrowed = try_narrow_either_compare(binop->op, binop->src1, binop->src2, s);
   if (!narrowed) {
     return std::nullopt;
   }
@@ -521,7 +537,7 @@ std::optional<Instrs> narrow_jump_compare_at(const Instrs& instrs, std::size_t i
   }
   const Scope s{instrs,      env.def_idx, env.use_count, ctx.symbols, static_cast<std::ptrdiff_t>(i),
                 ctx.ssa_dsts};
-  auto narrowed = try_narrow_compare(jmp->src1, jmp->src2, s);
+  auto narrowed = try_narrow_either_compare(jmp->op, jmp->src1, jmp->src2, s);
   if (!narrowed) {
     return std::nullopt;
   }

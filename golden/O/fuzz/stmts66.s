@@ -559,12 +559,6 @@ main:
    SUBROUTINE
 
    LDA   z5
-   BMI   .sx_neg@8
-   LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
-   LDA   #$FF
-.sx_done@9:
    ASL
    LDA   #$00
    ROL
@@ -590,21 +584,21 @@ main:
    LDA   ga6+3,X
    EOR   #$FF
    CMP   g1+3
-   BNE   .cmp_true@10
+   BNE   .cmp_true@8
    LDA   __zpabi_mix__v_1
    CMP   g1+2
-   BNE   .cmp_true@10
+   BNE   .cmp_true@8
    LDA   __local_main__2
    CMP   g1+1
-   BNE   .cmp_true@10
+   BNE   .cmp_true@8
    LDA   __local_main__3
    CMP   g1
-   BNE   .cmp_true@10
+   BNE   .cmp_true@8
    LDA   #$00
-   BEQ   .cmp_end@11
-.cmp_true@10:
+   BEQ   .cmp_end@9
+.cmp_true@8:
    LDA   #$01
-.cmp_end@11:
+.cmp_end@9:
    STA   z5
    LDA   z4
    STA   __zpabi_mix__v_0
@@ -674,12 +668,12 @@ main:
    INC   __zpabi_mix__v_1
 .carry_inc@3:
    LDA   __zpabi_mix__v_1
-   BMI   .sx_neg@13
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@14
-.sx_neg@13:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@14:
+.sx_done@12:
    STA   __zpabi_mix__v_2
    JSR   fin0@run1
    JSR   fin0

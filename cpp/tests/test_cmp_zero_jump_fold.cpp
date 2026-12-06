@@ -107,6 +107,28 @@ TEST_CASE("cmp_zero_jump_fold: a signed byte >= 0 is a branch on the sign") {
   CHECK(suite::contains(text, "BPL"));
 }
 
+TEST_CASE("cmp_zero_jump_fold: a signed byte tested for 0 or ordered against a negative constant") {
+  // `dx == 0` tests the byte through its SignExtend, where the 2-byte
+  // test built the high byte from the sign (`.sx_neg`) and ORed it in.
+  // `sx < -10` reaches the jump while -10 is still a negation of 10, so
+  // the jump's compare narrows only after the constant is folded.
+  const std::string text = suite::codegen(R"(#include <stdint.h>
+int8_t sx, sy;
+uint8_t out;
+void lt_neg(void) { if (sx < -10) out = 1; }
+void both_zero(void) { if (sx == 0 && sy == 0) out = 2; }
+uint8_t lt_value(void) { return sx < -10; }
+int main(void) { lt_neg(); both_zero(); return out + lt_value(); }
+)",
+                                          true);
+  const std::string body = between(text, "both_zero:", "main:");
+  INFO(body);
+  CHECK_FALSE(suite::contains(text, ".sx_neg"));
+  CHECK_FALSE(suite::contains(text, "SBC   #$FF"));
+  CHECK(suite::contains(body, "LDA   sx\n   BNE"));
+  CHECK(suite::contains(body, "LDA   sy\n   BNE"));
+}
+
 TEST_CASE("cmp_zero_jump_fold: a switch on a byte compares bytes") {
   // Each compare of the SSA-renamed extended value narrows to the byte.
   const std::string text =

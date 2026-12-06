@@ -204,4 +204,58 @@ int main(void) {
 )c") == PipelineReturns{0b0111101, 0b0111101});
 }
 
+TEST_CASE("cmp_zero_jump_fold sim: a signed byte compared with a constant, as a jump and a value") {
+  // A sign-extended byte tested against 0 tests the byte, and one
+  // ordered against a constant from -128 to 127 compares bytes, whether
+  // the compare is a jump's or kept as a value. A constant outside a
+  // signed byte's range keeps the 2-byte compare.
+  const std::vector<int> values = {-128, -10, -9, -1, 0, 1, 74, 127};
+  const auto source = [&](const std::string& expr) {
+    std::string table;
+    for (std::size_t i = 0; i < values.size(); ++i) table += (i ? ", " : "") + std::to_string(values[i]);
+    const std::string n = std::to_string(values.size());
+    return "#include <stdint.h>\n"
+           "int8_t g[" + n + "] = {" + table + "};\n"
+           "int8_t x;\n"
+           "static uint8_t jump(void) { if (" + expr + ") return 1; return 0; }\n"
+           "static uint8_t value(void) { return " + expr + "; }\n"
+           "int main(void) {\n"
+           "    uint16_t n = 0;\n"
+           "    for (uint8_t i = 0; i < " + n + "; i++) {\n"
+           "        x = g[i];\n"
+           "        n = (uint16_t)(n << 2) | (uint16_t)(jump() << 1) | value();\n"
+           "    }\n"
+           "    return n;\n"
+           "}\n";
+  };
+  const std::vector<std::pair<std::string, std::function<bool(int)>>> cases = {
+      {"x == 0", [](int x) { return x == 0; }},
+      {"x != 0", [](int x) { return x != 0; }},
+      {"x < -10", [](int x) { return x < -10; }},
+      {"x <= -10", [](int x) { return x <= -10; }},
+      {"x > -10", [](int x) { return x > -10; }},
+      {"x >= -10", [](int x) { return x >= -10; }},
+      {"x == -1", [](int x) { return x == -1; }},
+      {"-128 < x", [](int x) { return -128 < x; }},
+      {"x >= 74", [](int x) { return x >= 74; }},
+      {"x > 127", [](int) { return false; }},
+      {"x < -200", [](int) { return false; }},
+      {"x != 300", [](int) { return true; }},
+      {"(unsigned int)x >= 5u", [](int x) { return (x & 0xFFFF) >= 5; }},
+      {"(unsigned int)x < 0xFF80u", [](int x) { return (x & 0xFFFF) < 0xFF80; }},
+      {"(unsigned int)x == 0xFFFFu", [](int x) { return x == -1; }},
+  };
+  for (const auto& [expr, pred] : cases) {
+    std::int64_t want = 0;
+    for (const int v : values) want = ((want << 2) | (pred(v) ? 3 : 0)) & 0xFFFF;
+    for (const bool optimize : {false, true}) {
+      INFO("expr=" << expr << " optimize=" << optimize);
+      SimOptions options;
+      options.optimize = optimize;
+      options.inline_calls = false;
+      CHECK(build_sim(source(expr), options).run().return_int() == want);
+    }
+  }
+}
+
 }  // namespace c6502::suite

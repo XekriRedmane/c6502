@@ -150,3 +150,24 @@ TEST_CASE("recognize_indirect_indexed: p[0] on a pointer whose address is taken 
   CHECK(suite::contains(body, "LDA   (__local_first__p),Y"));
   CHECK_FALSE(suite::contains(body, "LDA   __local_first__p\n"));
 }
+
+TEST_CASE("recognize_indirect_indexed: p + k for a far offset is added before the loop") {
+  // `p[300 + i]` reads through `(t),Y` with `t = p + 300` and Y = `i`.
+  // The add goes in the loop's preheader, since `p` doesn't change in
+  // the loop.
+  const std::string text = suite::codegen(
+      "#include <stdint.h>\n"
+      "uint8_t dst[256];\n"
+      "void copy_far(const uint8_t *p) {\n"
+      "    for (uint8_t i = 0; i < 200; i++)\n"
+      "        dst[i] = p[300 + i];\n"
+      "}\n",
+      true);
+  const std::size_t at = text.find("copy_far:");
+  REQUIRE(at != std::string::npos);
+  const std::size_t loop = text.find("\n.", at);
+  REQUIRE(loop != std::string::npos);
+  CHECK(suite::count(text.substr(at, loop - at), "ADC") == 2);
+  CHECK_FALSE(suite::contains(text.substr(loop), "ADC"));
+  CHECK(suite::contains(text.substr(loop), "LDA   (__local_copy_far__"));
+}

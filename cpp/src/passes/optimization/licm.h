@@ -12,4 +12,11 @@ namespace c6502::passes {
 // extends and `Truncate`s.
 tac_ast::Function hoist_loop_invariants(tac_ast::Function fn, const framework::PassContext& ctx);
 
+// Returns `fn` with each instruction that defines one of `names` moved
+// as `hoist_loop_invariants` would move it, and every other instruction
+// left in place. A pass that makes such an instruction after LICM has
+// run calls it.
+tac_ast::Function hoist_loop_invariants_of(tac_ast::Function fn, const framework::PassContext& ctx,
+                                           const NameSet& names);
+
 }  // namespace c6502::passes

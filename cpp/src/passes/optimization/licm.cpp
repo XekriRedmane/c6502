@@ -125,9 +125,9 @@ std::optional<Candidate> candidate(const ir::Type_instruction& instr, const Symb
   return std::nullopt;
 }
 
-}  // namespace
-
-tac_ast::Function hoist_loop_invariants(tac_ast::Function fn, const PassContext& ctx) {
+// Moves the loop invariants of `fn`, only those that define a name in
+// `only` when it isn't null.
+tac_ast::Function hoist(tac_ast::Function fn, const PassContext& ctx, const NameSet* only) {
   if (ctx.ssa_dsts == nullptr || ctx.ssa_dsts->empty()) {
     return fn;
   }
@@ -192,6 +192,7 @@ tac_ast::Function hoist_loop_invariants(tac_ast::Function fn, const PassContext&
           std::optional<Candidate> c = candidate(instrs[i], ctx.symbols);
           const auto* dst = c ? std::get_if<ir::Var>(c->dst) : nullptr;
           if (dst == nullptr || !ssa.contains(dst->name) ||
+              (only != nullptr && !only->contains(dst->name)) ||
               !std::all_of(c->operands.begin(), c->operands.end(),
                            [&](const ir::Type_val* v) { return invariant(*v); })) {
             continue;
@@ -302,6 +303,17 @@ tac_ast::Function hoist_loop_invariants(tac_ast::Function fn, const PassContext&
     return fn;
   }
   return tac_cfg::cfg_to_function(fn, cfg);
+}
+
+}  // namespace
+
+tac_ast::Function hoist_loop_invariants(tac_ast::Function fn, const PassContext& ctx) {
+  return hoist(std::move(fn), ctx, nullptr);
+}
+
+tac_ast::Function hoist_loop_invariants_of(tac_ast::Function fn, const PassContext& ctx,
+                                           const NameSet& names) {
+  return hoist(std::move(fn), ctx, &names);
 }
 
 }  // namespace c6502::passes

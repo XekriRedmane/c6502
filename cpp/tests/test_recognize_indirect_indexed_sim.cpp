@@ -273,6 +273,39 @@ int main(void) {
   }
 }
 
+TEST_CASE("recognize_indirect_indexed: a far offset added before the loop reads the right bytes") {
+  // `p + 300` and `p + 1000` are computed once, in the loops'
+  // preheaders, and `p` differs between the calls.
+  std::string src = R"c(#include <stdint.h>
+uint8_t buf[1300];
+uint8_t dst[200];
+void copy_far(const uint8_t *p) {
+    for (uint8_t i = 0; i < 200; i++)
+        dst[i] = p[300 + i];
+}
+void fill_far(uint8_t *p, uint8_t n) {
+    for (uint8_t i = 0; i < n; i++)
+        p[1000 + i] = i;
+}
+int main(void) {
+    for (uint16_t k = 0; k < sizeof buf; k++)
+        buf[k] = (uint8_t)(k >> 2);
+    copy_far(buf);
+    uint8_t a = dst[0] + dst[199];
+    copy_far(buf + 1);
+    uint8_t b = dst[3];
+    fill_far(buf + 2, 50);
+    return a + (b == (304 >> 2)) * 1000 + (buf[1051] == 49) * 2000 + (buf[1052] == (uint8_t)(1052 >> 2)) * 4000;
+}
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    auto out = build_sim(src, optimize).run(5'000'000);
+    CHECK_FALSE(out.timed_out);
+    CHECK(out.return_int() == (300 >> 2) + (499 >> 2) + 1000 + 2000 + 4000);
+  }
+}
+
 TEST_CASE("recognize_indirect_indexed: p[0] on a pointer whose address is taken") {
   std::string src = R"c(#include <stdint.h>
 uint8_t data[4] = {5, 6, 7, 8};

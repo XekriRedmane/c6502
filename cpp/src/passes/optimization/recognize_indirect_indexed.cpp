@@ -5,6 +5,7 @@
 
 #include "bit_precise.h"
 #include "passes/optimization/extend_add_chain.h"
+#include "passes/optimization/licm.h"
 #include "passes/optimization/narrow_widened_arith.h"
 #include "passes/optimization/split_tables.h"
 
@@ -499,8 +500,11 @@ std::optional<DefUseRewrite> through_copy(const Access& m, const DefUseEnv& env,
   return finish(m, ctx, *p, index, {addr.name}, {}, env);
 }
 
+// Returns the rewrite of access `m`, and adds each `<addr>.base` that it
+// computes to `bases`.
 std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& env,
-                                            const PassContext& ctx, const UseCounts& uses) {
+                                            const PassContext& ctx, const UseCounts& uses,
+                                            NameSet& bases) {
   const ir::Var& addr = *m.addr;
   const auto chain = recognize_extend_add_chain(addr, env, ctx, uses);
   if (chain) {
@@ -510,7 +514,12 @@ std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& en
     return finish(m, ctx, shared->base, shared->idx_var, {}, {}, env);
   }
   if (auto moved = offset_from_extend_chain(m, env, ctx, uses)) {
-    return finish(m, ctx, moved->ptr, moved->index, {}, std::move(moved->pre), env);
+    const std::string base = std::get<ir::Var>(moved->ptr).name;
+    auto r = finish(m, ctx, moved->ptr, moved->index, {}, std::move(moved->pre), env);
+    if (r) {
+      bases.insert(base);
+    }
+    return r;
   }
   const auto const_chain = const_offset_chain(addr, env, ctx, uses);
   if (!const_chain) {
@@ -533,7 +542,8 @@ std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& en
 ir::Function recognize_indirect_indexed(ir::Function fn, const PassContext& ctx) {
   const UseCounts uses = count_uses(fn.instructions);
   std::size_t next = 0;
-  return framework::run_def_use(
+  NameSet bases;
+  ir::Function out = framework::run_def_use(
       std::move(fn), ctx, [&](const ir::Type_instruction& instr, const DefUseEnv& env) {
         Access m;
         m.at = next++;
@@ -552,8 +562,14 @@ ir::Function recognize_indirect_indexed(ir::Function fn, const PassContext& ctx)
         } else {
           return std::optional<DefUseRewrite>();
         }
-        return rewrite_access(m, env, ctx, uses);
+        return rewrite_access(m, env, ctx, uses, bases);
       });
+  // `ptr + k` goes where `ptr + ZeroExtend(i) + k` was, which is often
+  // in a loop that `ptr` doesn't change in. LICM has run by now.
+  if (bases.empty()) {
+    return out;
+  }
+  return hoist_loop_invariants_of(std::move(out), ctx, bases);
 }
 
 }  // namespace c6502::passes

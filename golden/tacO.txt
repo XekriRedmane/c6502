@@ -213,7 +213,7 @@ end
 job examples/lode_runner/sprites.c
 run ["c6502", "examples/lode_runner/sprites.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 5739c5177c9ce96d0e04fb4f06ce3e556e2e98ab6bbb3297472bd28bb1a2378e 40916
+file out.txt sha256 a6b32722ce54ed2dce1c4fb2d06b37d18e79e42985adee862e72da7447d575f0 40916
 end
 job examples/lode_runner/timers.c
 run ["c6502", "examples/lode_runner/timers.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]

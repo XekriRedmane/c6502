@@ -160,6 +160,17 @@ into `(line + x) + 0x2000` so that it shares `line + x` with
 with Y = `k`, since several such offsets share `q` where each would
 need a pointer of its own.
 
+The same rewrite takes a sum read by one access, as in `p[300 + i]`
+in a loop over a byte `i`. Loop-invariant code motion has run by the
+time the pass makes `t`, so the pass moves each `t` it makes as
+[LICM](licm.md) would (`hoist_loop_invariants_of`), which puts `t`
+in the loop's preheader when `p` doesn't change in the loop and the
+loop makes no call. The loop then reads `(t),Y` with no 16-bit add
+on each pass. Lode Runner's
+`draw_sprite_at_pixel_coords` and `erase_sprite_at_pixel_coords` in
+examples/lode_runner/sprites.c add 0x20 to the row pointer's high
+byte once per row that way, rather than once per byte.
+
 Lode Runner's wipe draws a block of the closing or opening circle
 with
 

@@ -300,6 +300,9 @@ These run in this order in each sweep of the fixed point.
   costs a helper call or a loop. A 2-byte one moves too, unless it is
   an address plus a constant or the loop makes a call. Any other
   operation, and a `GetAddress`, moves only with a moved reader.
+  `hoist_loop_invariants_of` makes the same moves for only the
+  instructions that define the names it's given, for a pass that runs
+  after LICM.
 - `page_loops.h` — `make_page_loops` (`PageLoops`, raw
   FixedpointPass, right before `reduce_induction_strength`). A counted
   loop over a 16-bit counter from 0 by 1 (`counted`) becomes a loop
@@ -516,7 +519,9 @@ These run in this order in each sweep of the fixed point.
   ZeroExtend(i)) + k` with `k` outside 0-255, read by one 1-byte
   access, is `(t),Y` with `t = p + k` made just before the access
   (`offset_from_extend_chain`), as CSE leaves `background[x]` for
-  `background = line + 0x2000`.
+  `background = line + 0x2000`. Each such `t` then moves to its
+  loop's preheader as LICM would move it (`licm.h`'s
+  `hoist_loop_invariants_of`), since LICM has already run.
   A Load or Store through `%t = Copy(p)` of a pointer that SSA didn't
   rename, which constant folding makes from `p + 0`, is `(p),Y` with
   Y = 0 when `p` is unchanged at the access (`through_copy`).

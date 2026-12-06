@@ -166,6 +166,30 @@ int main(void) {
              }());
 }
 
+TEST_CASE("inline_string sim: a string passed on from under a case or default label") {
+  check_runs(R"c(unsigned char out[4];
+void say(const char *s [[c6502::inline_string]]) { out[0] = s[0]; }
+void shout(const char *s [[c6502::inline_string]]) { out[1] = s[1]; }
+void pick(unsigned char k, const char *s [[c6502::inline_string]]) {
+    switch (k) {
+    case 1:
+        say(s);
+        return;
+    default:
+        shout(s);
+        return;
+    }
+}
+int main(void) {
+    pick(1, "A");
+    pick(2, "BC");
+    out[2] = 9;
+    return out[0] + out[1] * 2 + out[2];
+}
+)c",
+             'A' + 'C' * 2 + 9);
+}
+
 TEST_CASE("inline_string sim: a routine at a fixed address reads the string after the JSR") {
   check_runs(R"c(extern unsigned char scratch [[c6502::address(0xF0)]][2];
 [[c6502::zp_abi, c6502::address(0xD200)]]

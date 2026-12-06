@@ -222,9 +222,11 @@ void TypeChecker::check_inline_string_forwards(ir::Type_function_decl& fd) {
     } else if (const auto* sw = as<ir::SwitchStmt>(s)) {
       stmt(*sw->body, false);
     } else if (const auto* cs = as<ir::CaseStmt>(s)) {
-      stmt(*cs->body, false);
+      // `case k: g(..., s, ...); return;` puts the call directly under
+      // the label, and the `return;` after the label's statement.
+      stmt(*cs->body, tail);
     } else if (const auto* ds = as<ir::DefaultStmt>(s)) {
-      stmt(*ds->body, false);
+      stmt(*ds->body, tail);
     } else if (const auto* l = as<ir::LabeledStmt>(s)) {
       stmt(*l->statement, tail);
     }

@@ -127,6 +127,37 @@ TEST_CASE("inline_string: the function's own string passes on only as its last a
                         "JSR inline_str_arg"));
 }
 
+TEST_CASE("inline_string: a call under a case or default label followed by return passes the string on") {
+  const std::string text = compiled(kSay +
+                                    "void shout(const char *s [[c6502::inline_string]]) { out[1] = *s; }\n"
+                                    "void pick(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+                                    "    switch (k) {\n"
+                                    "    case 1:\n"
+                                    "        say(s);\n"
+                                    "        return;\n"
+                                    "    default:\n"
+                                    "        shout(s);\n"
+                                    "        return;\n"
+                                    "    }\n"
+                                    "}\n"
+                                    "int main(void) { pick(1, \"A\"); return out[0]; }\n");
+  const auto pick = suite::function_body(text, "pick");
+  CHECK(has_line(pick, "JMP say"));
+  CHECK(has_line(pick, "JMP shout"));
+  CHECK_FALSE(has_line(pick, "JSR inline_str_ret"));
+  // A call that ends the last case with no `return;` after it leaves the
+  // switch through a jump to its end, so it isn't the function's last
+  // action.
+  check_error(kSay +
+                  "void last(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+                  "    switch (k) {\n"
+                  "    case 1:\n"
+                  "        say(s);\n"
+                  "    }\n"
+                  "}\n",
+              "TypeCheckError", "other than as its last action");
+}
+
 TEST_CASE("inline_string: a function that can't have zp_abi under -O is an error") {
   check_error("int down(const char *s [[c6502::inline_string]], int k) {\n"
               "    return k == 0 ? *s : down(\"X\", k - 1);\n"

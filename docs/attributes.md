@@ -376,9 +376,13 @@ JSR", traces a call byte by byte.
   passes `text`. The call has to be `return g(..., text, ...);`, a call
   statement followed by `return;` in the same block, or a call
   statement that ends the function or a branch of an `if` or a block
-  that does. A call statement right under a `case` or `default` label
-  doesn't count, even with `return;` after it, so a case writes
-  `case 1: { g(text); return; }` with the braces. A function that
+  that does. A call statement right under a `case` or `default` label,
+  or any other label, counts when `return;` follows it, as in
+  `case 1: g(text); return;`. A call that ends the last case of a
+  `switch` with no `return;` after it doesn't count, even when the
+  `switch` ends the function, because the case leaves the `switch`
+  through a jump to its end, which comes between the call and the
+  return. A function that
   passes its string on can't assign to the parameter, increment it, or
   take its address anywhere in its body, since the function it passes
   the string to reads the bytes after the original `JSR`, whatever the

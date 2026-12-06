@@ -108,7 +108,7 @@ Result Runner::run_asm(const std::string& src, bool optimize) const {
     sim::Simulation s = sim::build_source_sim(src, options, err);
     std::cerr << err;
     err.clear();
-    result = s.run(kMaxCycles);
+    result = s.run(kMaxCycles, sim::AtLimit::kReturn);
   } catch (const CompileError& e) {
     std::cerr << err;
     return error_result(e.python_type(), e.what());

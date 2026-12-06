@@ -54,7 +54,6 @@ void check_returns(const std::vector<std::pair<std::string_view, std::int64_t>>&
     try {
       const sim::SimResult r =
           build_sim(read_repo_file("tests/" + std::string(path)), pipeline).run(kMaxCycles);
-      CHECK_MESSAGE(!r.timed_out, "the simulator timed out after " << r.cycles << " cycles");
       CHECK_MESSAGE(r.return_int_signed() == expected, state(r));
     } catch (const std::exception& e) {
       FAIL_CHECK(e.what());
@@ -80,13 +79,13 @@ void check_differential(int shard) {
     const std::string source = read_repo_file("tests/" + std::string(path));
     sim::SimResult unopt, opt;
     try {
-      unopt = build_sim(source, Pipeline::kUnoptimized).run(kMaxCycles);
+      unopt = build_sim(source, Pipeline::kUnoptimized).run(kMaxCycles, sim::AtLimit::kReturn);
     } catch (const std::exception& e) {
       FAIL_CHECK("unopt compile/sim error: " << e.what());
       continue;
     }
     try {
-      opt = build_sim(source, Pipeline::kOptimized).run(kMaxCycles);
+      opt = build_sim(source, Pipeline::kOptimized).run(kMaxCycles, sim::AtLimit::kReturn);
     } catch (const std::exception& e) {
       FAIL_CHECK("opt compile/sim error: " << e.what());
       continue;

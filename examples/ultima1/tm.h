@@ -44,7 +44,6 @@
 
 /* ---- The grid ------------------------------------------------------------ */
 
-/* The grid's size, in cells. */
 enum : uint8_t {
     GRID_COLS = 21,
     GRID_ROWS = 11,

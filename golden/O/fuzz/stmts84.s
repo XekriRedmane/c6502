@@ -562,18 +562,18 @@ main:
 .case@22:
    LDA   g2
    ASL
-   STA   __local_main__0
+   STA   __local_main__2
    LDA   g2+1
    ROL
-   ASL   __local_main__0
+   ASL   __local_main__2
    ROL
-   ASL   __local_main__0
+   ASL   __local_main__2
    ROL
-   ASL   __local_main__0
+   ASL   __local_main__2
    ROL
    STA   g2+1
    STA   __zpabi_mix__v_1
-   LDA   __local_main__0
+   LDA   __local_main__2
    STA   g2
    STA   __zpabi_mix__v_0
    JSR   fin0@run1

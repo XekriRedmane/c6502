@@ -327,7 +327,7 @@ test_auto_arrow:
    SUBROUTINE
 
    LDA   #>__local_test_auto_arrow__s
-   STA   __local_test_auto_arrow__4
+   STA   __local_test_auto_arrow__3
    LDA   #<__local_test_auto_arrow__in
    STA   __local_test_auto_arrow__s+4
    LDA   #>__local_test_auto_arrow__in
@@ -341,9 +341,9 @@ test_auto_arrow:
    LDA   #<__local_test_auto_arrow__s
    CLC
    ADC   #$32
-   STA   __local_test_auto_arrow__2
+   STA   __local_test_auto_arrow__0
    BCC   .carry_inc@0
-   INC   __local_test_auto_arrow__4
+   INC   __local_test_auto_arrow__3
 .carry_inc@0:
    LDA   #$FB
    STA   __local_test_auto_arrow__s+50
@@ -385,9 +385,9 @@ test_auto_arrow:
    STA   __local_test_auto_arrow__s+45
    LDA   #$40
    STA   __local_test_auto_arrow__s+46
-   LDA   __local_test_auto_arrow__2
+   LDA   __local_test_auto_arrow__0
    STA   __local_test_auto_arrow__s+15
-   LDA   __local_test_auto_arrow__4
+   LDA   __local_test_auto_arrow__3
    STA   __local_test_auto_arrow__s+16
    LDA   __local_test_auto_arrow__s
    STA   __local_test_auto_arrow__3
@@ -456,7 +456,7 @@ test_auto_arrow:
    LDA   __local_test_auto_arrow__6
    BNE   .test_auto_arrow@jthread@3
    LDA   __local_test_auto_arrow__7
-   BNE   .test_auto_arrow@jthread@3
+   BNE   .tail@0
    INY
    LDA   (__local_test_auto_arrow__8),Y
    CMP   #$78
@@ -487,8 +487,6 @@ test_auto_arrow:
 .test_auto_arrow@jthread@3:
    JMP   test_auto_dot@tail1@tail2
 .if_end@26:
-   LDA   __local_test_auto_arrow__s+15
-   STA   __local_test_auto_arrow__0
    LDA   __local_test_auto_arrow__s+16
    STA   __local_test_auto_arrow__1
    LDA   #$7B
@@ -505,11 +503,11 @@ test_auto_arrow:
    CMP   #$7B
    BNE   .tail@0
    LDA   __local_test_auto_arrow__s+4
-   STA   __local_test_auto_arrow__0
+   STA   __local_test_auto_arrow__8
    LDA   __local_test_auto_arrow__s+5
-   STA   __local_test_auto_arrow__1
+   STA   __local_test_auto_arrow__9
    LDY   #$08
-   LDA   (__local_test_auto_arrow__0),Y
+   LDA   (__local_test_auto_arrow__8),Y
    CMP   #$78
    BEQ   .if_end@28
 .tail@0:

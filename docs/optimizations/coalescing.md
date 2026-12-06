@@ -21,7 +21,7 @@ reads and writes the same byte, which is the shape the
 [INC](inc_peephole.md) and [carry INC](carry_inc.md) peepholes
 rewrite.
 
-The pass merges three kinds of pairs, in this order.
+The pass merges four kinds of pairs, in this order.
 
 1. Move pairs. These are a `Mov(Pseudo a, Pseudo b)`, a Phi's
    destination with each of its Pseudo arguments, and an adjacent
@@ -38,6 +38,16 @@ The pass merges three kinds of pairs, in this order.
    operand's high byte is zero. When `P_a` and `P_b` share a byte,
    [carry INC](carry_inc.md) turns the three instructions into `BCC
    skip; INC P` (or `BCS skip; DEC P`).
+4. Sibling copies, two names of several bytes that the function
+   copies the same bytes of one Pseudo outside the graph into, by
+   either copy form. The usual case is two pointers returned by two
+   calls of one function, each copied out of the callee's `F@ret`. With both in one pair of bytes,
+   [result-slot coalescing](ret_slot_coalescing.md) renames that pair
+   to `F@ret`'s and both copies go. Without the merge, the coloring
+   can put the two pointers in overlapping pairs, such as `$BA-$BB`
+   and `$BB-$BC`, and only one of them can be renamed. That kept two
+   4-byte copies in the loop of Lode Runner's
+   `compute_shifted_sprite`, which runs for every sprite drawn.
 
 The merge is aggressive in the Chaitin style, with no check on the
 merged node's degree. If a merged node finds no free byte, the
@@ -153,6 +163,9 @@ A pair merges when all of these are true.
   would keep the two apart, and the function would step `msg` through
   a third pair, `l0 + 1` stored to `msg`. With the rule it does `INC
   msg; BNE; INC msg+1`, which is 8 bytes shorter.
+- For sibling copies, the two nodes have the same width, each name
+  sits at the same position in its node, and there's no interference
+  edge between them.
 - Neither `Mov` is volatile.
 
 Each round takes its pairs in instruction order, with the A-routed
@@ -176,6 +189,10 @@ nodes' edges, and it's live across a call when either input was.
   between them might change A.
 - A move pair of two different widths, unless the byte-copy round
   can line one up inside the other.
+- Two 1-byte copies of one location, such as two loads of a global
+  byte. Merged, they would be one value live across everything
+  between the loads, which in Lode Runner's `handle_timers` kept a
+  column number out of Y and made the function 17 bytes longer.
 
 ## Related
 

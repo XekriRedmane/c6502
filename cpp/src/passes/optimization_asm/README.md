@@ -67,8 +67,9 @@ covers `copy_propagation.h`.
   `regalloc` pins, P and Q together, to X or else Y after every other
   hint, and `carry_inc` then makes it `BCS skip; DEX`.
 - `coalescing.h` — `coalesce_moves`, aggressive (Chaitin-style) move
-  coalescing of the pairs a copy joins, so that both ends get one byte.
-  It keeps the merged classes in a union-find, and absorbs one node's
+  coalescing of the pairs a copy joins, so that both ends get one byte,
+  and of the pointers copied out of one callee's `F@ret`, so that
+  `ret_slot_coalescing` can rename them all to `F@ret`. It keeps the merged classes in a union-find, and absorbs one node's
   edges and `lives_across_call` flag into the other at each merge. Its
   `CoalesceResult.representative` maps every merged name to its
   representative, and `byte_offset` gives the position of a 1-byte

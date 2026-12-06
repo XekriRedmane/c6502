@@ -92,6 +92,7 @@ __local_erase_sprite_at_pixel_coords__6	EQU	$B8
 __local_draw_sprite_at_pixel_coords__6	EQU	$B9
 __local_erase_sprite_at_pixel_coords__7	EQU	$B9
 __local_compute_shifted_sprite__shift	EQU	$BA
+__local_compute_shifted_sprite__sprite	EQU	$BB
 __local_compute_shifted_sprite__i	EQU	$BF
 __local_compute_shifted_sprite__data	EQU	$C0
 __local_compute_shifted_sprite__3	EQU	$C1
@@ -324,7 +325,7 @@ shifted_pixels:
 compute_shifted_sprite:
    SUBROUTINE
 
-   STA   shifted_pixels@ret
+   STA   __local_compute_shifted_sprite__sprite
    STX   __local_compute_shifted_sprite__shift
    LDA   #<PIXEL_SHIFT_TABLE
    CLC
@@ -332,7 +333,7 @@ compute_shifted_sprite:
    LDA   #>PIXEL_SHIFT_TABLE
    ADC   __local_compute_shifted_sprite__shift
    STA   __local_compute_shifted_sprite__4
-   LDA   shifted_pixels@ret
+   LDA   __local_compute_shifted_sprite__sprite
    CLC
    ADC   #<SPRITE_DATA
    STA   __local_compute_shifted_sprite__shift

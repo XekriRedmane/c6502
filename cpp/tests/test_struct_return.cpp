@@ -314,17 +314,11 @@ const std::string kProbe =
 TEST_CASE("struct_return: a returned local lives in the caller's storage") {
   // `probe` hands its own hidden pointer to `at`, reads `c.open`
   // through it, and copies nothing at `return c`.
-  // The check reads the code, not the slot names. A pool byte is named
-  // after the first source variable colored to it, so the byte that
-  // keeps `i` after it arrives in Y can carry the name of the `0x2F`
-  // literal, whose stores go straight through the pointer.
   const std::string asm_text = codegen(kProbe, true);
   const std::vector<std::string> probe = function_body(asm_text, "probe");
   CHECK(std::none_of(probe.begin(), probe.end(), [](const std::string& line) {
     return line.rfind("LDA #<", 0) == 0 || line.rfind("LDX #>", 0) == 0;
   }));
-  // Only the return of the literal writes through the pointer, a store
-  // for each of the 3 members.
   CHECK(std::count_if(probe.begin(), probe.end(), [](const std::string& line) {
           return line.rfind("STA (", 0) == 0;
         }) == 3);

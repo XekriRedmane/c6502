@@ -112,9 +112,9 @@ These are two complete compiles, with the pass turned off and on, and
 `probe`'s caller. A and X still hold its address at the `JSR`, so `at`
 writes it there, `c.open` is read through the pointer, and `return c`
 has nothing left to copy. `probe` goes from 66 bytes to 38. `i`
-arrives in Y, and with the pass on, the byte that keeps it is named
+arrives in Y. With the pass on, the byte that keeps `i` is named
 after the `0x2F` literal, because a pool byte takes the name of the
-first source variable colored to it and the literal's stores now go
+first source variable colored to it, and the literal's own stores go
 straight through the pointer.
 
 ## How it works

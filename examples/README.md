@@ -2,9 +2,9 @@
 
 This directory holds real-world C sources that exercise the compiler
 end to end. The `.c` files at the top level are single routines of
-Apple II game code. The three subdirectories are whole Apple II games
+Apple II game code. The four subdirectories are whole Apple II games
 ported to C from reverse-engineered listings, and each is linked from
-several units with a linker script.
+several units with linker scripts.
 
 ## The single-routine examples
 
@@ -93,6 +93,19 @@ cpp/src/sim/ali_baba.h with the Disk II of cpp/src/sim/disk2.h, and
 compares every soft-switch access, Monitor call, and call into the
 disk code, and the disks they leave. Its README describes the
 comparison and each file's size against the original's.
+
+[ultima1/](ultima1/README.md) is `main.nw` of
+https://github.com/XekriRedmane/ultima1_reveng, Origin Systems' Ultima
+I (the 1986 remake) for the Apple II. Each of the original's ProDOS
+files is a program of its own here, with its own C files, header, and
+linker script: the launcher and its file library, the title, the
+title-screen builder, the resident library STUPH, the resident engine
+MI.U1, and the seven mode overlays. No harness plays it, and golden/
+doesn't hold its units. It exists for the size loop
+(`.claude/skills/port-size-loop/`), which compares each C file with
+the original's code and data and improves the compiler where the C is
+larger. Its `PORTING.md` holds the rules its translators followed, and
+its README holds the size table.
 
 ## Translating Zork's code
 

@@ -18,6 +18,7 @@
 - [[codebase/msvc-int128-alignment]]
 - [[codebase/parallel-agents]]
 - [[codebase/partial-commits]]
+- [[codebase/pointer-loads]]
 - [[codebase/reducing-ir-check-failures]]
 - [[codebase/t3-restarts]]
 - [[codebase/tac-interpreter]]

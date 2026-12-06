@@ -12,6 +12,27 @@ namespace c6502::suite {
 namespace {
 
 namespace inc_peephole_correctness {
+TEST_CASE("inc_peephole: an add of 1 whose next byte's BCC reads the carry") {
+  // The low byte of the sum adds 1, and carry_inc turns the next byte
+  // into a BCC around an INY, which reads the low byte's carry. The
+  // compare before it leaves C set on one path to the add and clear on
+  // the other (fuzz exprs seed 70314).
+  std::string src = R"c(int check(signed char v0, unsigned _BitInt(18) v4, int v5) {
+    int fail = 0;
+    if (v4 > v0 * v0) fail |= 16;
+    unsigned long r = ((v0 && v5) + -(unsigned long)65535) ^ (int)v5;
+    if (r != 65533) fail |= 32;
+    return fail;
+}
+int main(void) { return check((signed char)134, (unsigned _BitInt(18))0x0, 65535); }
+)c";
+  for (Pipeline p : {Pipeline::kUnoptimized, Pipeline::kOptimized}) {
+    auto result = build_sim(src, p).run(5'000'000);
+    CHECK_FALSE(result.timed_out);
+    CHECK((result.return_int() & 0xFFFF) == 0);
+  }
+}
+
 TEST_CASE("inc_peephole: loop counter 16bit correct sum") {
   // Sum 0..9 = 45. The loop-counter `i++` is the peephole
   // target.

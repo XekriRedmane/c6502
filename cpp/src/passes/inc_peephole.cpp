@@ -118,17 +118,6 @@ const ir::Type_operand* match_continuation_byte(Instrs instrs, std::size_t start
   return &i0->src;
 }
 
-// Loads, stores, and transfers leave C alone, and ADC reads it.
-bool carry_consumed_after(Instrs instrs, std::size_t idx) {
-  for (std::size_t j = idx; j < instrs.size(); ++j) {
-    if (isa<ir::Mov>(instrs[j])) {
-      continue;
-    }
-    return isa<ir::Add>(instrs[j]);
-  }
-  return false;
-}
-
 struct Match {
   std::size_t consumed = 0;
   std::vector<ir::Type_operand> mem_ops;
@@ -149,7 +138,10 @@ std::optional<Match> try_match(Instrs instrs, std::size_t start) {
     m.mem_ops.push_back(*next);
     m.consumed += 3;
   }
-  if (carry_consumed_after(instrs, start + m.consumed)) {
+  // carry_inc's `BCC` over the next byte's `INC` reads the carry of the
+  // add's last byte, though c6502 otherwise never reads a flag across
+  // operations, and the INC chain leaves C as it was.
+  if (!c_dead_at(instrs, start + m.consumed)) {
     return std::nullopt;
   }
   const bool any_indexed = std::any_of(m.mem_ops.begin(), m.mem_ops.end(),

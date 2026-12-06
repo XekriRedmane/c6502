@@ -109,6 +109,56 @@ returns, the YARPGen miscompiles (seeds 70038 and 5193), LICM, and
 the C-side fixes (struct assignment for map copies, workaround
 removal, BCD builtins in engine_text.c).
 
+### Round 3 analysis (6 Dec 2026)
+
+C:/w/u1loop/analysis3/round3.md. At a4d2a3a0: +9.6% total, code
++23.8%, 36 units over 5%. Ranked compiler patterns (~1,900 bytes): (1)
+loop counters in zero-page slots, ~334, loop_counter_to_x or regalloc
+[agent started]; (2) byte loops over a 16-bit index with 16-bit
+counters, ~283, a page-loop pass after strength reduction; (3) a
+one-byte parameter in Y, 214 [agent started]; (4) ORA #$00 after a
+call, 148 [same agent]; (5) JMP to code placed right after it, ~117,
+shared_tails and layout; (6) nested loops over a whole 2-D array not
+merged, ~116, same pass as (2); (7) a[y][x] op= v index recomputed,
+~104, cse and recognize_indexed_store; (8) JMP where a branch on a
+known flag would do, ~85, short_jumps. Smaller: struct-copy loop
+index in a slot 80, split-edge blocks at the function's end 68, loop
+entered by JMP to its known test 68, stores at the end of ?: arms not
+sunk 64, *p++ through a static pointer copies it 64.
+
+The finding that matters most: arguments after the JSR (MSG_PRINT,
+MSG_AT, STR_NTH_CAP take their text after the call; the C passes a
+pointer) cost 1,630 bytes over 365 calls, a sixth of the code gap.
+Only a convention where the compiler emits a string argument after the
+JSR and the callee reads it from the return address closes it. That's
+Robert's decision (an attribute, or inference); asked on 6 Dec 2026.
+Without it, only cas_main, spa_combat, and engine_modes reach 5% by
+compiler work; with it, cas_king, twn_drop, and tm_spells too. out_main
+(~+35%), intro_show (~+33%), out_world (~+34%), makeindata.c (~+27%),
+and the stuph units (~+23-25%) stay far over: the original's patched
+JSR dispatch, TXS resets, fall-through routines with several entries,
+register passing, shared SIGN_ABS, and MI_DECOMP's bit shuffle.
+
+C side (round 3): engine_popups.c ready_cmd's header says it switches
+on an index into READY_KEYS, but the C tests 'S', 'W', 'A' in an if
+chain (fix the code to the table, ~60 bytes, or the header);
+out_world.c mon_act writes sign and absolute value per axis where the
+original calls SIGN_ABS (~30 bytes); spa_main.c clears its grid by row
+and column with no reason in the header.
+
+### Table at 7812d44c (6 Dec 2026)
+
+After struct returns, dead static functions, LICM and induction, and
+TWN's struct returns: C code 48,331 (original 38,733), total +10.0%
+(code +24.8%). Programs: u1system +0.4, u1intro +28.3, makeindata
++2.2, stuph +11.2, miu1 +8.7, out +34.9, twn +12.1, cas +14.1, dng
++7.6, spa +8.4, gen +7.5, tm +6.7. 37 units are still over 5%; the
+largest are makeindata.c +50.7, out_main +71.2, intro_show +40.3,
+out_world +39.4, out_combat +36.9, stuph_input +35.9, twn_main +33.1.
+Running: round-2 narrowing, the three suspected bugs, struct-return
+copy elision and long return tails. Next: a round-3 analysis on the
+current code once those land.
+
 ### Struct returns merged (6 Dec 2026)
 
 zp_abi struct and union returns merged (−4,471 bytes of Ultima I code
@@ -133,6 +183,20 @@ work: the inliner's cost estimate counts widenings that compile to
 nothing (docs/optimizations/inline_functions.md); a per-instruction
 byte estimate would inline TM's hgr1_row without inlining Zork's
 get_dictionary_addr.
+
+From the round-2 narrowing work: (c) a byte compare of a constant
+stored in a local array leaves `LDA #$FC; CMP #$FC; BNE` that no asm
+pass folds (return_char.s, partial_initialization.s grew by it); (d) a
+test the optimizer settles late can leave a short-circuit's jumps with
+nothing between them; (e) a shorter unit moves every unit linked after
+it, and Lode Runner's play_note tone loop now straddles $7DFF/$7E00,
+so two branches pay a page-crossing cycle each pass (+0.3% to +0.6%
+cycles in its scripts); keeping a small loop from straddling a page is
+a possible layout improvement.
+
+Cleanups: 25 test files' headers cite `tests/*.py` files that no
+longer exist (the repository's Python was deleted); narrow_widened_arith.cpp's
+`rewrite()` names a Binary's index `trunc_idx`.
 
 Refactor to do: the rule "an ordering is unsigned when either operand
 is unsigned" is copied three times (cmp_zero_jump_fold.cpp's

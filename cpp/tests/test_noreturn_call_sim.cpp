@@ -19,8 +19,8 @@ namespace c6502::suite {
 namespace {
 
 // `out` is volatile, since the optimizer drops a store that no path to
-// a return can read, and `stop` never returns, so a run of the program
-// ends at its limit on the cycles.
+// a return can read. `stop` never returns, so a run of the program ends
+// at its limit on the cycles.
 const std::string kProgram = R"c(
 volatile unsigned char out[3];
 [[noreturn]] void stop(unsigned char code);

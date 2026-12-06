@@ -1798,11 +1798,11 @@ tests run programs on.
 - `Simulation::run` runs the CPU from the boot stub until the byte at
   PC is $00 or the cycles reach the limit (10,000,000 by default). A
   run that reaches the limit throws `CycleLimitError`, because the
-  registers then hold whatever the program's loop left in them, unless
-  the caller passes `AtLimit::kReturn`, as the fuzzers' runner and the
-  tests of a program that waits forever do. A trap runs its hook on
-  memory and returns as RTS does, in no cycles. `SimResult` holds the
-  registers, the cycles, memory, and `timed_out`, and its accessors read a return of one or two bytes
+  registers then hold whatever the program's loop left in them. With
+  `AtLimit::kReturn`, such a run returns its state with `timed_out`
+  set. A trap runs its hook on memory and returns as RTS does, in no
+  cycles. `SimResult` holds the registers, the cycles, memory, and
+  `timed_out`, and its accessors read a return of one or two bytes
   from A and X and one of four or eight bytes from the program's HARGS.
 - The hooks (the 64-bit helpers, the conversions, `fadd` to `ddiv`,
   and the orderings) compute with src/fp_arith.h, as the TAC

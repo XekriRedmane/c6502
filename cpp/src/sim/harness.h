@@ -23,24 +23,23 @@ namespace c6502::sim {
 inline constexpr std::int64_t kDefaultOrigin = 0x0800;
 inline constexpr std::uint64_t kDefaultMaxCycles = 10'000'000;
 
-// A run that reached its limit on the cycles before the boot stub's
-// BRK, which is a failure unless the caller passed `AtLimit::kReturn`.
+// Represents a run that reached its limit on the cycles before the boot
+// stub's BRK.
 class CycleLimitError : public std::runtime_error {
  public:
   using std::runtime_error::runtime_error;
 };
 
 // What `Simulation::run` does when the cycles reach the limit. A program
-// that is stopped there leaves whatever its loop had in A and X, so
-// reading a return value from it gives a result that passes or fails by
-// chance.
+// stopped there leaves whatever its loop had in A and X, so a check of a
+// return value read from it passes or fails by chance.
 enum class AtLimit {
   kThrow,   // throw `CycleLimitError`
   kReturn,  // return the state, with `timed_out` set
 };
 
-// The state when a run stopped at the boot stub's BRK, or at the limit
-// on the cycles, which sets `timed_out`.
+// The state when a run stopped at the boot stub's BRK, or, under
+// `AtLimit::kReturn`, at the limit on the cycles, which sets `timed_out`.
 struct SimResult {
   std::uint8_t a = 0;
   std::uint8_t x = 0;

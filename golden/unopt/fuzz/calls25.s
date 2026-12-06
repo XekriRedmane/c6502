@@ -471,16 +471,16 @@ f5:
 f4:
    SUBROUTINE
 
-   ; prologue: 10 arg bytes, 91 local bytes
+   ; prologue: 10 arg bytes, 93 local bytes
    SEC
    LDA   SSP
-   SBC   #$5D
+   SBC   #$5F
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$5C
+   LDY   #$5E
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -504,31 +504,31 @@ f4:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$5F
+   LDY   #$61
    LDA   (FP),Y
    LDY   #$01
    AND   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$60
+   LDY   #$62
    LDA   (FP),Y
    LDY   #$02
    AND   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$61
+   LDY   #$63
    LDA   (FP),Y
    LDY   #$03
    AND   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   LDY   #$62
+   LDY   #$64
    LDA   (FP),Y
    LDY   #$04
    AND   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   LDY   #$5F
+   LDY   #$61
    LDA   (FP),Y
    STA   HARGS
    INY
@@ -586,7 +586,7 @@ f4:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$5E
+   LDY   #$60
    LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
@@ -620,22 +620,22 @@ f4:
    STA   (FP),Y
    SEC
    LDA   #$00
-   LDY   #$63
+   LDY   #$65
    SBC   (FP),Y
    LDY   #$1E
    STA   (FP),Y
    LDA   #$00
-   LDY   #$64
+   LDY   #$66
    SBC   (FP),Y
    LDY   #$1F
    STA   (FP),Y
    LDA   #$00
-   LDY   #$65
+   LDY   #$67
    SBC   (FP),Y
    LDY   #$20
    STA   (FP),Y
    LDA   #$00
-   LDY   #$66
+   LDY   #$68
    SBC   (FP),Y
    LDY   #$21
    STA   (FP),Y
@@ -769,7 +769,7 @@ f4:
    DEX
    BNE   .shift_loop@24
 .shift_done@25:
-   LDY   #$63
+   LDY   #$65
    LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
@@ -958,14 +958,31 @@ f4:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$5A
+   CLC
+   LDA   FP
+   ADC   #$5A
+   LDY   #$5C
+   STA   (FP),Y
+   LDA   FP+1
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   LDY   #$58
+   LDA   (FP),Y
+   LDY   #$00
+   STA   (DPTR),Y
+   LDY   #$59
+   LDA   (FP),Y
+   LDY   #$01
+   STA   (DPTR),Y
    LDY   #$5B
-   STA   (FP),Y
+   LDA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y
@@ -976,12 +993,12 @@ f4:
    PHA
    CLC
    LDA   FP
-   ADC   #$67
+   ADC   #$69
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$5C
+   LDY   #$5E
    LDA   (FP),Y
    TAX
    INY

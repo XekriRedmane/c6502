@@ -1,13 +1,20 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 _BitInt(49) g0 = 51;
 long g1 = 13;
-signed char f4(void) {
+struct s4 f4(void) {
     signed char l0 = 1000;
-    return ((((g1) != (g0))) & (((l0) || (g0))));
+    return (struct s4){(unsigned char)(((((g1) != (g0))) & (((l0) || (g0))))), (int)(((unsigned long)(((1) * (g1)))))};
 }
 _BitInt(49) f3(unsigned long p0) {
     int l0 = ((g1) != (((g1) - (g1))));
-    signed char (*fp)() = f4;
-    l0 ^= fp();
+    struct s4 (*fp)() = f4;
+    struct s4 t0 = fp();
+    l0 ^= ((long)t0.a + (long)t0.b);
     g1 += l0;
     return ((((100) / ((100) | 1))) * (p0));
 }
@@ -17,8 +24,8 @@ bool f2(void) {
     unsigned char l2 = 7;
     l2 ^= f3(32767);
     g1 += l2;
-    signed char (*fp)() = f4;
-    l2 ^= fp();
+    struct s4 (*fp)() = f4;
+    l2 ^= (fp()).a;
     return (((!100)) / ((0) | 1));
 }
 long f1(unsigned long p0) {
@@ -32,14 +39,17 @@ long f1(unsigned long p0) {
     g0 += l3;
     return (((!1000)) || (((l1) > (l3))));
 }
-long f0(unsigned _BitInt(18) p0, unsigned int p1, register unsigned char p2) {
+struct s3 f0(unsigned _BitInt(18) p0, unsigned int p1, register unsigned char p2) {
     unsigned long l0 = ((((2) % ((g1) | 1))) < (((p1) & (p1))));
     unsigned char l1 = ((g0) ^ (((unsigned long)(l0))));
     unsigned char l2 = ((((p2) == (l1))) || ((~255)));
-    return p0;
+    struct s3 r;
+    r.a = (int)(p0);
+    return r;
 }
 int main(void) {
-    long r = (long)f0(296, 268, 88);
+    struct s3 m = f0(296, 268, 88);
+    long r = ((long)m.a);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

@@ -110,6 +110,16 @@ it reads from the pointer's referenced type. A byte store through a
 `uint8_t *` may write any object, so a store of a single byte between
 two wide ones still ends every fact.
 
+The hidden pointer through which a zp_abi function returns a struct
+or union of more than 2 bytes
+([calling_conventions.md](../calling_conventions.md), "Returning a
+struct or union") needs none of these conditions. It holds the address
+of the caller's temporary, which the compiler made and which is never
+one of the bytes that hold the pointer, so the pointer can be copied
+into DPTR again after any store through it. Each `return` copies its value
+through the pointer, so a function with several `return`s saves the
+8 bytes of a copy into DPTR at each of them.
+
 ## When it applies
 
 - Under `-O`, to a `Load` / `Store` and to an `IndirectIndexedLoad` /
@@ -118,7 +128,8 @@ two wide ones still ends every fact.
   zero-page slot, or a zero-page object (`pointer_in_zero_page`).
   Memory value propagation can remove only a copy of zero-page bytes,
   and a copy it leaves costs 8 bytes.
-- A store is non-volatile and meets the type conditions above.
+- A store is non-volatile and meets the type conditions above, or
+  goes through the hidden sret pointer of a zp_abi function.
 
 ## What it leaves alone
 

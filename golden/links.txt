@@ -166,12 +166,12 @@ status 0
 cd .
 run ["c6502", "-O", "-T", "examples/ali_baba/ali_baba.ld", "examples/ali_baba/main.c", "examples/ali_baba/init.c", "examples/ali_baba/turn.c", "examples/ali_baba/input.c", "examples/ali_baba/combat.c", "examples/ali_baba/ai.c", "examples/ali_baba/events.c", "examples/ali_baba/entities.c", "examples/ali_baba/map.c", "examples/ali_baba/display.c", "examples/ali_baba/util.c", "examples/ali_baba/text.c", "examples/ali_baba/sound.c", "examples/ali_baba/hrcg.c", "-o", "ali_baba_sources"]
 status 0
-file ai.o sha256 cdca45f8a59524bc442ab64c8b9688caef6f2bda832f5f3e9e631a6a394ae5f6 66684
-file ali_baba sha256 5edf28f4d061ca9b13d5a238b8a27ed12c87a9778322ca10a18a70634a01c57c 145800
-file ali_baba_default sha256 747f57643b5d70fa11fb4d9997cd0ba3a282d6f5df8a1c37f8bcf2ccf33f5553 144828
-file ali_baba_sim sha256 831c5eb03548e44454e244b47d02a69b79c4d2b382fbdf2d62a5bc2753c1e448 147052
-file ali_baba_sources sha256 5edf28f4d061ca9b13d5a238b8a27ed12c87a9778322ca10a18a70634a01c57c 145800
-file all/ai.o sha256 cdca45f8a59524bc442ab64c8b9688caef6f2bda832f5f3e9e631a6a394ae5f6 66684
+file ai.o sha256 bbe66c778a7a0ec09c50cd384dacde68f589a7f222f076d0fae7f2a218be6790 66692
+file ali_baba sha256 4e349743e4f7acc8f52625c2c86482a11ef26393b201e1337bd58dcb65a7b5b8 145792
+file ali_baba_default sha256 bf2a9f6e11862217c5d91e31733cd17b4915300b1f09d021699756023dc8e0af 144820
+file ali_baba_sim sha256 7bbdf803942ce526c9e4219de352599bf1d4b942e24211b339e222e1c856f0ff 147044
+file ali_baba_sources sha256 4e349743e4f7acc8f52625c2c86482a11ef26393b201e1337bd58dcb65a7b5b8 145792
+file all/ai.o sha256 bbe66c778a7a0ec09c50cd384dacde68f589a7f222f076d0fae7f2a218be6790 66692
 file all/combat.o sha256 72b59d4988834717cc2e8562fa5fd5e811984181108078f57dd0fd6535e626e2 119240
 file all/display.o sha256 b0632ae1c01766a0c1e626479fc31dffd45bd21c8d4e47327b7aeaf059485095 40744
 file all/entities.o sha256 9699150ea326fac5839cf37fc5a926bbb575f674ff03536b618a905eafec123f 66008

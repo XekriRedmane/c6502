@@ -275,8 +275,7 @@ found". C has one return value, so such a function returns a struct
 with exactly two members. The first is the value, a `char`, `unsigned
 char`, `signed char`, `int`, or `unsigned int`. The second is the
 flag, a `bool`. The value comes back in A (an `int` in A and X) and
-the flag in the carry. No memory is involved, so the function can
-still use `zp_abi`.
+the flag in the carry, and no memory is involved.
 
 ```c
 struct zchar { uint8_t code; bool end; };
@@ -969,12 +968,14 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | `in_*` on a struct, a union, or an array | Only an integer or a pointer is passed in registers. |
 | A pointer declared `register` without `in_*` | A `register` parameter by position takes A, then X, for numbers; name the registers for a pointer. |
 | A `zp_abi` routine with `address` that returns more than 2 bytes | Those come back in `HARGS`, where the routine doesn't put them. A pointer comes back in A and X, as a 2-byte integer does. |
+| A `zp_abi` routine with `address` that returns a struct or union of more than 2 bytes | It would come back through a hidden pointer to the caller's storage, which the routine doesn't read. |
 | Taking the address of a `zp_abi` routine with `address` | A call through a pointer passes its arguments on the soft stack. |
 | `preserves_x` or `preserves_y` on a function without `address`, or on a function definition | The compiler can't check that code it compiles keeps the promise. |
 | `preserves_x` on a routine that returns an `int` or `unsigned int` | The high byte of the result comes back in X. |
 | `return_bool_in_carry` on some declarations of a function but not all | A caller compiled without it would read A instead of the carry flag. |
 | `return_bool_in_carry` on a function returning a struct that isn't one value of 1 or 2 bytes followed by one `bool` | Only that shape fits in A, X, and the carry flag. |
 | `preserves_x` on a routine that returns a struct whose value is an `int` or `unsigned int` | The high byte of the value comes back in X. |
+| `preserves_x` on a routine that returns a struct or union of 2 bytes | Its second byte comes back in X. |
 | `unroll` or `keep` before anything but a `for` loop, or both on one loop | They describe a `for` loop, and an unrolled loop leaves no loop to keep. |
 | `save_hardware_stack` before an `if`, a loop, or a block | It would cover the calls in the statements nested inside. |
 | `save_hardware_stack` on a statement or declaration without a call, or on a call that can't recurse | There's nothing for it to save around. |

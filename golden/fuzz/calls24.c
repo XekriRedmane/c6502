@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned char g0 = 55;
 unsigned char g1 = 49;
 unsigned char g2 = 171;
@@ -17,7 +23,7 @@ bool f3(long p0, unsigned char p1) {
     register unsigned char ry = (unsigned char)(l0);
     return ((p1) << ((((g2) >> ((l0) & 7))) & 7));
 }
-unsigned char f2(unsigned long p0, unsigned int p1, unsigned long p2) {
+struct s4 f2(unsigned long p0, unsigned int p1, unsigned long p2) {
     unsigned int l0 = ((((100) % ((g1) | 1))) >> ((p2) & 7));
     unsigned char l1 = (~3);
     unsigned int l2 = l1;
@@ -26,7 +32,10 @@ unsigned char f2(unsigned long p0, unsigned int p1, unsigned long p2) {
     l1 ^= f3(g1, ((l3) > (g0)));
     l3 ^= f5();
     g1 += l3;
-    return ((((p0) + (l2))) | (((l2) | (100))));
+    struct s4 r;
+    r.a = (unsigned char)(((((p0) + (l2))) | (((l2) | (100)))));
+    r.b = (int)(((p1) && (((p0) && (1)))));
+    return r;
 }
 bool f1(int * pp) {
     unsigned char l0 = ((((g2) << ((g0) & 7))) <= (((2) % ((g2) | 1))));
@@ -42,7 +51,8 @@ unsigned char f0(unsigned long p0, signed char p1) {
     unsigned char l1 = ((((g0) % ((p0) | 1))) >= (((g2) & (l0))));
     long l2 = ((((p0) >> ((l1) & 7))) ^ (p0));
     unsigned int l3 = ((((p0) >= (g2))) <= (((l0) <= (l1))));
-    l2 ^= f2(((1) % ((0) | 1)), l2, ((long)(g0)));
+    struct s4 t0 = f2(((1) % ((0) | 1)), l2, ((long)(g0)));
+    l2 ^= ((long)t0.a + (long)t0.b);
     g0 += l2;
     return ((l3) || (((32767) % ((l0) | 1))));
 }

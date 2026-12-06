@@ -3,15 +3,15 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
-__local_main__1	EQU	$81
 __local_main__addr_%21	EQU	$82
 __local_main__x	EQU	$94
-__local_return_struct__0	EQU	$A6
 __local_return_struct__1	EQU	$A7
+__local_return_struct__2	EQU	$A8
+__local_return_struct__3	EQU	$A9
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__addr_%21,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__x,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__34,__local_main__35,__local_main__36,__local_main__37 indirect=false in_cycle=false
-; def return_struct params= locals=__local_return_struct__0,__local_return_struct__1 indirect=false in_cycle=false
+; def return_struct params=__zpabi_return_struct__0_0,__zpabi_return_struct__0_1 locals=__local_return_struct__0,__local_return_struct__1,__local_return_struct__2,__local_return_struct__3 indirect=false in_cycle=false param_regs=A,X
 ; call main -> return_struct
 ; item return_struct section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -21,25 +21,8 @@ __local_return_struct__1	EQU	$A7
 return_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 0 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
+   STA   __local_return_struct__2
+   STX   __local_return_struct__3
    LDA   #$0C
    STA   on_page_boundary+17
    LDA   #$FF
@@ -54,57 +37,17 @@ return_struct:
    DEC   __local_return_struct__1
    LDX   __local_return_struct__1
    LDA   on_page_boundary,X
-   STA   __local_return_struct__0
-   LDY   #$03
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   __local_return_struct__0
    LDY   __local_return_struct__1
-   STA   (DPTR),Y
+   STA   (__local_return_struct__2),Y
    TXA
    BNE   .copy@0
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
    RTS
 
 main:
    SUBROUTINE
 
+   LDX   #>__local_main__addr_%21
    LDA   #<__local_main__addr_%21
-   STA   __local_main__0
-   LDA   #>__local_main__addr_%21
-   STA   __local_main__1
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   __local_main__0
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   __local_main__1
-   INY
-   STA   (SSP),Y
    JSR   return_struct
    LDA   __local_main__addr_%21
    STA   __local_main__x

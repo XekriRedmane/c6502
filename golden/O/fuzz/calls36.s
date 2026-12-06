@@ -272,17 +272,6 @@ f2:
    STY   __zpabi_f3__pp_1
    JSR   f3
    LDA   __local_f2__p1
-   BMI   .sx_neg@15
-   LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
-   LDA   #$FF
-.sx_done@16:
-   STA   HARGS+9
-   STA   HARGS+10
-   STA   HARGS+11
-   LDA   __local_f2__p1
-   STA   HARGS+8
    RTS
 
 f1:
@@ -291,19 +280,19 @@ f1:
    STA   __local_f1__p0_0
    STX   __local_f1__p0_1
    LDA   g0
+   BMI   .sx_neg@15
+   LDA   #$00
+   BEQ   .sx_done@16
+.sx_neg@15:
+   LDA   #$FF
+.sx_done@16:
+   STA   __local_f1__2
    BMI   .sx_neg@17
    LDA   #$00
    BEQ   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
-   STA   __local_f1__2
-   BMI   .sx_neg@19
-   LDA   #$00
-   BEQ   .sx_done@20
-.sx_neg@19:
-   LDA   #$FF
-.sx_done@20:
    STA   __local_f1__1
    STA   __local_f1__0
    LDA   __zpabi_f1__p1_0
@@ -315,9 +304,9 @@ f1:
    SBC   __local_f1__1
    LDA   __zpabi_f1__p1_3
    SBC   __local_f1__0
-   BVC   .cmp_novf@21
+   BVC   .cmp_novf@19
    EOR   #$80
-.cmp_novf@21:
+.cmp_novf@19:
    ASL
    LDA   #$00
    ROL
@@ -326,17 +315,17 @@ f1:
    SBC   __local_f1__p0_0
    LDA   #$00
    SBC   __local_f1__p0_1
-   BVC   .cmp_novf@22
+   BVC   .cmp_novf@20
    EOR   #$80
-.cmp_novf@22:
+.cmp_novf@20:
    ASL
    LDA   #$00
    ROL
    STA   __local_f1__0
    LDA   #$00
-   BPL   .sx_done@24
+   BPL   .sx_done@22
    LDA   #$FF
-.sx_done@24:
+.sx_done@22:
    STA   HARGS+10
    STA   HARGS+11
    LDA   __local_f1__0
@@ -362,24 +351,24 @@ f0:
    SBC   #$00
    STA   __local_f0__2
    LDA   g0
-   BMI   .sx_neg@25
+   BMI   .sx_neg@23
    LDA   #$00
-   BEQ   .sx_done@26
-.sx_neg@25:
+   BEQ   .sx_done@24
+.sx_neg@23:
    LDA   #$FF
-.sx_done@26:
+.sx_done@24:
    STA   __local_f0__0
    LDA   __local_f0__2
    CMP   __local_f0__0
-   BNE   .cmp_true@27
+   BNE   .cmp_true@25
    LDA   __local_f0__it_1
    CMP   g0
-   BNE   .cmp_true@27
+   BNE   .cmp_true@25
    LDA   #$00
-   BEQ   .cmp_end@28
-.cmp_true@27:
+   BEQ   .cmp_end@26
+.cmp_true@25:
    LDA   #$01
-.cmp_end@28:
+.cmp_end@26:
    STA   __local_f0__5
    EOR   #$FF
    STA   __local_f0__l1_0
@@ -387,12 +376,12 @@ f0:
    EOR   #$FF
    STA   __local_f0__l1_1
    LDA   g0
-   BMI   .sx_neg@30
+   BMI   .sx_neg@28
    LDA   #$00
-   BEQ   .sx_done@31
-.sx_neg@30:
+   BEQ   .sx_done@29
+.sx_neg@28:
    LDA   #$FF
-.sx_done@31:
+.sx_done@29:
    STA   __local_f0__2
    LDA   __local_f0__l1_0
    SEC
@@ -417,19 +406,19 @@ f0:
    SBC   #$03
    LDA   __local_f0__it_1
    SBC   #$00
-   BVC   .jcmp_novf@32
+   BVC   .jcmp_novf@30
    EOR   #$80
-.jcmp_novf@32:
+.jcmp_novf@30:
    BMI   .lb_skip@1
    JMP   .loop@0_break
 .lb_skip@1:
    LDA   g0
-   BMI   .sx_neg@33
+   BMI   .sx_neg@31
    LDA   #$00
-   BEQ   .sx_done@34
-.sx_neg@33:
+   BEQ   .sx_done@32
+.sx_neg@31:
    LDA   #$FF
-.sx_done@34:
+.sx_done@32:
    STA   HARGS+1
    LDA   __local_f0__4
    ORA   #$01
@@ -441,12 +430,12 @@ f0:
    JSR   sdivmod16
    LDX   HARGS+5
    LDA   g0
-   BMI   .sx_neg@35
+   BMI   .sx_neg@33
    LDA   #$00
-   BEQ   .sx_done@36
-.sx_neg@35:
+   BEQ   .sx_done@34
+.sx_neg@33:
    LDA   #$FF
-.sx_done@36:
+.sx_done@34:
    STA   __local_f0__0
    LDA   __local_f0__p0
    CLC
@@ -489,12 +478,12 @@ f0:
    STA   __local_f0__0
    LDA   __local_f0__5
    CMP   #$64
-   BEQ   .cmp_true@37
+   BEQ   .cmp_true@35
    LDA   #$00
-   BEQ   .cmp_end@38
-.cmp_true@37:
+   BEQ   .cmp_end@36
+.cmp_true@35:
    LDA   #$01
-.cmp_end@38:
+.cmp_end@36:
    STA   __zpabi_f2__p2_0
    LDA   __local_f0__l1_0
    STA   __zpabi_f2__p0_0
@@ -504,11 +493,11 @@ f0:
    LDX   #$00
    LDA   __local_f0__0
    JSR   f2
+   STA   __local_f0__0
    LDA   __local_f0__4
-   EOR   HARGS+8
+   EOR   __local_f0__0
    STA   __local_f0__it_0
    LDA   __local_f0__3
-   EOR   HARGS+9
    STA   __local_f0__it_1
    LDA   __local_f0__5
    ASL
@@ -546,9 +535,9 @@ f0:
    LDA   #$00
 .or_end@9:
    ORA   #$00
-   BPL   .sx_done@40
+   BPL   .sx_done@38
    LDA   #$FF
-.sx_done@40:
+.sx_done@38:
    STA   HARGS+10
    STA   HARGS+11
    LDA   __local_f0__1
@@ -560,12 +549,12 @@ main:
    LDA   #$75
    JSR   f0
    LDA   g0
-   BMI   .sx_neg@41
+   BMI   .sx_neg@39
    LDA   #$00
-   BEQ   .sx_done@42
-.sx_neg@41:
+   BEQ   .sx_done@40
+.sx_neg@39:
    LDA   #$FF
-.sx_done@42:
+.sx_done@40:
    STA   __local_main__2
    STA   __local_main__1
    STA   __local_main__0

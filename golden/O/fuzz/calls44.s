@@ -328,11 +328,8 @@ f4:
    STA   DPTR+1
    JSR   icall
    LDA   g0
-   LDX   g0+1
 
    ; epilogue
-   PHA
-   TXA
    PHA
    CLC
    LDA   FP
@@ -349,8 +346,6 @@ f4:
    STA   FP+1
    TXA
    STA   FP
-   PLA
-   TAX
    PLA
    RTS
 
@@ -541,7 +536,9 @@ f3:
    BVC   .jcmp_novf@15
    EOR   #$80
 .jcmp_novf@15:
-   BPL   .loop@0_break
+   BMI   .lb_skip@1
+   JMP   .loop@0_break
+.lb_skip@1:
    LDA   g1
    STA   $83
    BMI   .sx_neg@16
@@ -576,12 +573,8 @@ f3:
    INY
    STA   (SSP),Y
    JSR   f4
-   CLC
-   ADC   $C1
-   STA   $83
-   TXA
-   ADC   $C0
    STA   $82
+   LDA   $C0
    BMI   .sx_neg@18
    LDA   #$00
    BEQ   .sx_done@19
@@ -589,6 +582,19 @@ f3:
    LDA   #$FF
 .sx_done@19:
    STA   $81
+   STA   $80
+   LDA   $82
+   CLC
+   ADC   $C1
+   STA   $83
+   LDA   #$00
+   ADC   $C0
+   STA   $82
+   LDA   #$00
+   ADC   $81
+   STA   $81
+   LDA   #$00
+   ADC   $80
    STA   $80
    LDA   $C5
    CLC
@@ -809,7 +815,7 @@ f2:
    CLC
    ADC   $C1
    STA   $81
-   TXA
+   LDA   #$00
    ADC   $C0
    STA   $80
    LDA   $C3

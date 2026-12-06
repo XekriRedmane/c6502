@@ -1,19 +1,29 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 long g0 = 45;
 int g1 = 174;
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
-int f3(int * pp) {
+struct s4 f3(int * pp) {
     signed char l0 = (-((g0) < (g0)));
     unsigned _BitInt(26) l1 = ((((3) * (l0))) && (((1) > (l0))));
     _BitInt(60) l2 = l1;
     *pp += (int)(((l2) && (g1)));
-    return (*pp);
+    struct s4 r;
+    r.a = (unsigned char)((*pp));
+    r.b = (int)((((((*pp)) <= (l2))) % ((((int)((*pp)))) | 1)));
+    return r;
 }
 bool f2(_BitInt(60) p0, unsigned char p1) {
     unsigned int l0 = p1;
     unsigned long l1 = ((p1) != (((p1) < (l0))));
     long l2 = ((((1000) >> ((g1) & 7))) << (((-l1)) & 7));
     int box3 = (int)(l0);
-    l1 ^= f3(&box3);
+    struct s4 t0 = f3(&box3);
+    l1 ^= ((long)t0.a + (long)t0.b);
     l1 += box3;
     g0 += l1;
     l0 += rec(3, (int)(g0));
@@ -27,7 +37,8 @@ bool f1(void) {
     if (f2(((g0) + (l0)), ((unsigned char)(7)))) l0 += 3; else l0 ^= 5;
     g0 += l0;
     int box3 = (int)(l0);
-    l3 ^= f3(&box3);
+    struct s4 t1 = f3(&box3);
+    l3 ^= ((long)t1.a + (long)t1.b);
     l3 += box3;
     l3 += rec(3, (int)(((g0) >= (g1))));
     return ((((l1) - (g0))) | (((l0) == (7))));

@@ -1282,8 +1282,15 @@ f0:
    CLC
    LDY   #$0B
    ADC   (FP),Y
+   STA   $80
+   LDA   #$00
+   ADC   $C7
+   TAX
+   LDA   $80
 
    ; epilogue
+   PHA
+   TXA
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -1324,6 +1331,8 @@ f0:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAX
    PLA
    RTS
 
@@ -1393,8 +1402,9 @@ main:
    INY
    STA   (SSP),Y
    JSR   f0
-   STA   $87
-   ORA   #$00
+   STA   $80
+   STX   $87
+   TXA
    BMI   .sx_neg@40
    LDA   #$00
    BEQ   .sx_done@41
@@ -1403,7 +1413,17 @@ main:
 .sx_done@41:
    STA   $86
    STA   $85
+   LDA   $80
+   CLC
+   ADC   $80
    STA   $84
+   BCC   .carry_inc@2
+   INC   $87
+   BNE   .carry_inc@2
+   INC   $86
+   BNE   .carry_inc@2
+   INC   $85
+.carry_inc@2:
    LDA   g0
    STA   $83
    LDA   g0+1
@@ -1412,16 +1432,16 @@ main:
    STA   $81
    LDA   g0+3
    STA   $80
-   LDA   $87
+   LDA   $84
    EOR   $83
    STA   $C1
-   LDA   $86
+   LDA   $87
    EOR   $82
    STA   $C0
-   LDA   $85
+   LDA   $86
    EOR   $81
    STA   HARGS+2
-   LDA   $84
+   LDA   $85
    EOR   $80
    STA   HARGS+3
    LDA   $C1

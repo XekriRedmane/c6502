@@ -1,3 +1,9 @@
+struct s1 { unsigned char a; };
+struct s2 { unsigned char a; signed char b; };
+struct s3 { int a; };
+union u2 { int a; unsigned char b; };
+struct s4 { unsigned char a; int b; };
+struct s5 { long a; unsigned char b; int c; };
 unsigned int g0 = 69;
 long g1 = 74;
 unsigned char g2 = 168;
@@ -6,7 +12,7 @@ unsigned char g2 = 168;
     *pp += (int)(((p0) & (g1)));
     return ((((l0) && (g1))) << ((p0) & 7));
 }
-unsigned long f1(long p0, unsigned long p1) {
+struct s3 f1(long p0, unsigned long p1) {
     unsigned char l0 = p0;
     unsigned char l1 = ((g0) == (((p0) ^ (g1))));
     unsigned _BitInt(32) l2 = l0;
@@ -15,7 +21,9 @@ unsigned long f1(long p0, unsigned long p1) {
     if (f2(((l1) != (l0)), &box2)) l1 += 3; else l1 ^= 5;
     l1 += box2;
     g2 += l1;
-    return l2;
+    struct s3 r;
+    r.a = (int)(l2);
+    return r;
 }
 _BitInt(5) f0(unsigned char p0, long p1, register unsigned int p2) {
     signed char l0 = p0;

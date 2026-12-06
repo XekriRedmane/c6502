@@ -1145,19 +1145,12 @@ f1:
    SBC   (FP),Y
    LDA   #$00
    ROL
-   STA   $80
-   LDA   #$00
-   BPL   .sx_done@29
-   LDA   #$FF
-.sx_done@29:
-   STA   HARGS+10
-   STA   HARGS+11
-   LDA   $80
-   STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
+   LDX   #$00
 
    ; epilogue
+   PHA
+   TXA
+   PHA
    CLC
    LDA   FP
    ADC   #$09
@@ -1173,6 +1166,9 @@ f1:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAX
+   PLA
    RTS
 
 f0:
@@ -1300,9 +1296,9 @@ f0:
    ORA   (FP),Y
    DEY
    ORA   (FP),Y
-   BEQ   .cmp_end@30
+   BEQ   .cmp_end@28
    LDA   #$01
-.cmp_end@30:
+.cmp_end@28:
 
    ; epilogue
    PHA

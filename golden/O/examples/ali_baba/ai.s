@@ -17,7 +17,7 @@ MONITOR_GBAS	EQU	$26
 BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
-__local_ai_choose_target__best_pos	EQU	$80
+__local_ai_choose_target__mode	EQU	$80
 __local_npc_move_ai__0	EQU	$80
 __zpabi_modify_current_stats__add	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
@@ -233,7 +233,7 @@ CLREOL	EQU	$FC9C
 WAIT	EQU	$FCA8
 
 ; @zp-link-meta-begin
-; def ai_choose_target params= locals=__local_ai_choose_target__best_pos,__local_ai_choose_target__best_strength,__local_ai_choose_target__0,__local_ai_choose_target__1 indirect=false in_cycle=false
+; def ai_choose_target params= locals=__local_ai_choose_target__mode,__local_ai_choose_target__best_strength,__local_ai_choose_target__0,__local_ai_choose_target__1 indirect=false in_cycle=false
 ; def browse_handler params= locals=__local_browse_handler__0 indirect=false in_cycle=false
 ; def display_shop params=__zpabi_display_shop__ev_0,__zpabi_display_shop__ev_1 locals=__local_display_shop__0,__local_display_shop__1,__local_display_shop__2,__local_display_shop__ev,__local_display_shop__3 indirect=false in_cycle=false param_regs=A,X
 ; def evaluate_direction params=__zpabi_evaluate_direction__dir,__zpabi_evaluate_direction__test_pos locals=__local_evaluate_direction__0,__local_evaluate_direction__test_pos,__local_evaluate_direction__1,__local_evaluate_direction__2,__local_evaluate_direction__dir,__local_evaluate_direction__3 indirect=false in_cycle=false param_regs=A,X
@@ -843,9 +843,9 @@ ai_choose_target:
    DEY
    LDA   (ENTITY_PTR),Y
    AND   #$1F
-   STA   __local_ai_choose_target__best_pos
+   STA   __local_ai_choose_target__mode
    LDA   __local_ai_choose_target__best_strength
-   CMP   __local_ai_choose_target__best_pos
+   CMP   __local_ai_choose_target__mode
    BCC   .if_else@39
    JSR   find_nearest_event
    STA   AI_TARGET_POS
@@ -867,10 +867,10 @@ ai_choose_target:
    BCC   .if_end@42
    LDY   #$03
    LDA   (MOB_PTR),Y
-   STA   __local_ai_choose_target__best_pos
+   STA   __local_ai_choose_target__mode
    LDA   (ENTITY_PTR),Y
    TAX
-   LDA   __local_ai_choose_target__best_pos
+   LDA   __local_ai_choose_target__mode
    JSR   manhattan_distance
    CMP   AI_TARGET_COL
    BCS   .if_end@43
@@ -899,6 +899,7 @@ ai_choose_target:
    JSR   first_group_member
    LDA   #$00
    STA   __local_ai_choose_target__best_strength
+   STA   __local_ai_choose_target__mode
 .loop@4_start:
    LDX   ENTITY_PTR+1
    LDA   ENTITY_PTR
@@ -912,7 +913,7 @@ ai_choose_target:
    LDY   #$03
    STA   __local_ai_choose_target__best_strength
    LDA   (MOB_PTR),Y
-   STA   __local_ai_choose_target__best_pos
+   STA   __local_ai_choose_target__mode
 .if_end@48:
 .if_end@47:
    JSR   next_group_member
@@ -921,9 +922,9 @@ ai_choose_target:
    LDA   __local_ai_choose_target__best_strength
    BNE   .cond_end@50
    LDA   EVENT_POS
-   STA   __local_ai_choose_target__best_pos
+   STA   __local_ai_choose_target__mode
 .cond_end@50:
-   LDA   __local_ai_choose_target__best_pos
+   LDA   __local_ai_choose_target__mode
    STA   AI_TARGET_POS
 .if_end@45:
 .if_end@40:

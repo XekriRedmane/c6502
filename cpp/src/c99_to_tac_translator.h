@@ -199,6 +199,7 @@ struct Translator {
   tac::Var temp_var(const std::optional<Type>& t) { return tac::Var{.name = make_temp(t)}; }
   std::string make_label(std::string_view prefix);
   bool returns_carry_struct(std::string_view fn_name) const;
+  bool returns_through_sret(const Type& ret, const std::string* fn_name) const;
   bool is_volatile_var(std::string_view name) const;
   bool volatile_scalar(const Exp& exp) const;
   tac::Var read_volatile_var(const std::string& name, Instrs& instrs);

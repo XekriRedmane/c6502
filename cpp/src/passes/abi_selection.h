@@ -23,12 +23,19 @@ struct SoftStackLayout {
 };
 
 // The zero-page convention. `slot_symbols[i]` names the slot of the
-// i-th parameter byte, low byte of the first parameter first.
-// `addrs[i]` is the address `zp_slot_allocation` gives that slot, or
-// none for a slot no instruction uses, and the list is empty before the
-// allocator runs. `param_registers[i]` is the register the byte arrives
-// in at the call ("A", "X", or "Y"), or none for a byte that arrives in
-// its slot. `pinned[i]` is the address `[[c6502::zeropage(addr)]]`
+// i-th parameter byte. The two bytes of a hidden sret pointer come
+// first, and then the declared parameters' bytes, low byte of the first
+// parameter first. `make_layout` fills `addrs` with consecutive
+// addresses from the start of the caller-saved window, the declared
+// parameters' bytes first and the sret pointer's two after them, so for
+// a function that returns through sret it doesn't run parallel to
+// `slot_symbols`. `zp_slot_allocation` replaces the list of each
+// function it allocates with one parallel to `slot_symbols`, where
+// `addrs[i]` is the address it gives that slot, or none for a byte that
+// arrives in a register and isn't in a shared slot.
+// `param_registers[i]` is the register the byte arrives in at the call
+// ("A", "X", or "Y"), or none for a byte that arrives in its slot.
+// `pinned[i]` is the address `[[c6502::zeropage(addr)]]`
 // fixes the byte at, or none. An empty `param_registers` or `pinned`
 // means that no byte has one.
 struct ZpLayout {

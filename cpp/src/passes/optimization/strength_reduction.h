@@ -22,9 +22,11 @@ namespace strength_reduction {
 // and for a qualified one, since the qualifiers aren't looked through.
 std::optional<int> scalar_int_size(const c99_ast::Type_data_type& t);
 
-// Returns the TAC zero constant for the c99 type `t`, or none. `char`
-// and `unsigned char` give a `ConstUInt` and `signed char` a
-// `ConstInt`, the promoted types, and a qualified type gives none.
+// Returns the TAC zero constant of the c99 type `t`'s width and
+// signedness, or none when `t` isn't an unqualified standard integer
+// type. A byte type gives a byte constant, because copy propagation can
+// move the zero into a store, and a wider constant makes the store write
+// past the destination's byte.
 std::optional<tac_ast::Type_const> zero_for_c99_type(const c99_ast::Type_data_type& t);
 
 // `value` as `2^a + 2^b` or `2^a - 2^b` with a > b >= 0.

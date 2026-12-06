@@ -78,6 +78,8 @@ as `tac_<name>`.
   `address_taken_zp.h`, `local_slot_names.h`, and the stage codecs
   (`tagged_json.h`) read a `Coloring` too.
 - `ssa_construction.h` — `to_ssa`. SSA construction (Cytron 1991).
+  A Phi argument from a path on which no definition reaches is a 0 of
+  the variable's type, since the local's value there is indeterminate.
 - `ssa_destruction.h` — `from_ssa`. Parallel-copy ordering by
   topological sort fixes the "lost copy" problem, and a cycle is broken
   with a fresh `.<funcname>@cycle_tmp@N`.

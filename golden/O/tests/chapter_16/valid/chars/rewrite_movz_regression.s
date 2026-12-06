@@ -44,12 +44,11 @@ __local_main__13	EQU	$A5
 __local_main__14	EQU	$A6
 __local_main__15	EQU	$A7
 __local_main__16	EQU	$A8
-__local_check_12_ints__0	EQU	$B5
-__local_check_12_ints__1	EQU	$B6
-__local_check_12_ints__a_0	EQU	$B8
+__local_check_12_ints__a_1	EQU	$B5
+__local_check_12_ints__a_0	EQU	$B6
 
 ; @zp-link-meta-begin
-; def check_12_ints params=__zpabi_check_12_ints__a_0,__zpabi_check_12_ints__a_1,__zpabi_check_12_ints__b_0,__zpabi_check_12_ints__b_1,__zpabi_check_12_ints__c_0,__zpabi_check_12_ints__c_1,__zpabi_check_12_ints__d_0,__zpabi_check_12_ints__d_1,__zpabi_check_12_ints__e_0,__zpabi_check_12_ints__e_1,__zpabi_check_12_ints__f_0,__zpabi_check_12_ints__f_1,__zpabi_check_12_ints__g_0,__zpabi_check_12_ints__g_1,__zpabi_check_12_ints__h_0,__zpabi_check_12_ints__h_1,__zpabi_check_12_ints__i_0,__zpabi_check_12_ints__i_1,__zpabi_check_12_ints__j_0,__zpabi_check_12_ints__j_1,__zpabi_check_12_ints__k_0,__zpabi_check_12_ints__k_1,__zpabi_check_12_ints__l_0,__zpabi_check_12_ints__l_1,__zpabi_check_12_ints__start_0,__zpabi_check_12_ints__start_1 locals=__local_check_12_ints__0,__local_check_12_ints__1,__local_check_12_ints__a_1,__local_check_12_ints__a_0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,
+; def check_12_ints params=__zpabi_check_12_ints__a_0,__zpabi_check_12_ints__a_1,__zpabi_check_12_ints__b_0,__zpabi_check_12_ints__b_1,__zpabi_check_12_ints__c_0,__zpabi_check_12_ints__c_1,__zpabi_check_12_ints__d_0,__zpabi_check_12_ints__d_1,__zpabi_check_12_ints__e_0,__zpabi_check_12_ints__e_1,__zpabi_check_12_ints__f_0,__zpabi_check_12_ints__f_1,__zpabi_check_12_ints__g_0,__zpabi_check_12_ints__g_1,__zpabi_check_12_ints__h_0,__zpabi_check_12_ints__h_1,__zpabi_check_12_ints__i_0,__zpabi_check_12_ints__i_1,__zpabi_check_12_ints__j_0,__zpabi_check_12_ints__j_1,__zpabi_check_12_ints__k_0,__zpabi_check_12_ints__k_1,__zpabi_check_12_ints__l_0,__zpabi_check_12_ints__l_1,__zpabi_check_12_ints__start_0,__zpabi_check_12_ints__start_1 locals=__local_check_12_ints__a_1,__local_check_12_ints__a_0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28 indirect=false in_cycle=false
 ; call main -> check_12_ints
 ; item main section=.text local=false zero=false
@@ -328,191 +327,185 @@ main@run1:
 check_12_ints:
    SUBROUTINE
 
-   STA   __local_check_12_ints__a_0
-   LDA   __zpabi_check_12_ints__start_0
-   STA   __local_check_12_ints__1
-   LDA   __zpabi_check_12_ints__start_1
-   STA   __local_check_12_ints__0
-   CPX   __local_check_12_ints__0
+   CPX   __zpabi_check_12_ints__start_1
    BNE   .jcmp_skip@0
-   LDA   __local_check_12_ints__a_0
-   CMP   __local_check_12_ints__1
+   CMP   __zpabi_check_12_ints__start_0
    BEQ   .if_end@1
 .jcmp_skip@0:
-   LDX   __local_check_12_ints__0
-   LDA   __local_check_12_ints__1
+   LDX   __zpabi_check_12_ints__start_1
+   LDA   __zpabi_check_12_ints__start_0
    RTS
 .if_end@1:
    LDA   __zpabi_check_12_ints__start_0
    CLC
    ADC   #$01
-   STA   __local_check_12_ints__1
+   STA   __local_check_12_ints__a_0
    JSR   check_12_ints@run0
-   STA   __local_check_12_ints__0
+   STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__b_1
-   CMP   __local_check_12_ints__0
+   CMP   __local_check_12_ints__a_1
    BNE   .jcmp_skip@1
    LDA   __zpabi_check_12_ints__b_0
-   CMP   __local_check_12_ints__1
+   CMP   __local_check_12_ints__a_0
    BEQ   .if_end@2
 .jcmp_skip@1:
-   LDX   __local_check_12_ints__0
-   LDA   __local_check_12_ints__1
+   LDX   __local_check_12_ints__a_1
+   LDA   __local_check_12_ints__a_0
    RTS
 .if_end@2:
    LDA   __zpabi_check_12_ints__start_0
    CLC
    ADC   #$02
-   STA   __local_check_12_ints__1
+   STA   __local_check_12_ints__a_0
    JSR   check_12_ints@run0
-   STA   __local_check_12_ints__0
+   STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__c_1
-   CMP   __local_check_12_ints__0
+   CMP   __local_check_12_ints__a_1
    BNE   .jcmp_skip@2
    LDA   __zpabi_check_12_ints__c_0
-   CMP   __local_check_12_ints__1
+   CMP   __local_check_12_ints__a_0
    BEQ   .if_end@3
 .jcmp_skip@2:
-   LDX   __local_check_12_ints__0
-   LDA   __local_check_12_ints__1
+   LDX   __local_check_12_ints__a_1
+   LDA   __local_check_12_ints__a_0
    RTS
 .if_end@3:
    LDA   __zpabi_check_12_ints__start_0
    CLC
    ADC   #$03
-   STA   __local_check_12_ints__1
+   STA   __local_check_12_ints__a_0
    JSR   check_12_ints@run0
-   STA   __local_check_12_ints__0
+   STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__d_1
-   CMP   __local_check_12_ints__0
+   CMP   __local_check_12_ints__a_1
    BNE   .jcmp_skip@3
    LDA   __zpabi_check_12_ints__d_0
-   CMP   __local_check_12_ints__1
+   CMP   __local_check_12_ints__a_0
    BEQ   .if_end@4
 .jcmp_skip@3:
-   LDX   __local_check_12_ints__0
-   LDA   __local_check_12_ints__1
+   LDX   __local_check_12_ints__a_1
+   LDA   __local_check_12_ints__a_0
    RTS
 .if_end@4:
    LDA   __zpabi_check_12_ints__start_0
    CLC
    ADC   #$04
-   STA   __local_check_12_ints__1
+   STA   __local_check_12_ints__a_0
    JSR   check_12_ints@run0
-   STA   __local_check_12_ints__0
+   STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__e_1
-   CMP   __local_check_12_ints__0
+   CMP   __local_check_12_ints__a_1
    BNE   .jcmp_skip@4
    LDA   __zpabi_check_12_ints__e_0
-   CMP   __local_check_12_ints__1
+   CMP   __local_check_12_ints__a_0
    BEQ   .if_end@5
 .jcmp_skip@4:
-   LDX   __local_check_12_ints__0
-   LDA   __local_check_12_ints__1
+   LDX   __local_check_12_ints__a_1
+   LDA   __local_check_12_ints__a_0
    RTS
 .if_end@5:
    LDA   __zpabi_check_12_ints__start_0
    CLC
    ADC   #$05
-   STA   __local_check_12_ints__1
+   STA   __local_check_12_ints__a_0
    JSR   check_12_ints@run0
-   STA   __local_check_12_ints__0
+   STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__f_1
-   CMP   __local_check_12_ints__0
+   CMP   __local_check_12_ints__a_1
    BNE   .jcmp_skip@5
    LDA   __zpabi_check_12_ints__f_0
-   CMP   __local_check_12_ints__1
+   CMP   __local_check_12_ints__a_0
    BEQ   .if_end@6
 .jcmp_skip@5:
-   LDX   __local_check_12_ints__0
-   LDA   __local_check_12_ints__1
+   LDX   __local_check_12_ints__a_1
+   LDA   __local_check_12_ints__a_0
    RTS
 .if_end@6:
    LDA   __zpabi_check_12_ints__start_0
    CLC
    ADC   #$06
-   STA   __local_check_12_ints__1
+   STA   __local_check_12_ints__a_0
    JSR   check_12_ints@run0
-   STA   __local_check_12_ints__0
+   STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__g_1
-   CMP   __local_check_12_ints__0
+   CMP   __local_check_12_ints__a_1
    BNE   .jcmp_skip@6
    LDA   __zpabi_check_12_ints__g_0
-   CMP   __local_check_12_ints__1
+   CMP   __local_check_12_ints__a_0
    BEQ   .if_end@7
 .jcmp_skip@6:
-   LDX   __local_check_12_ints__0
-   LDA   __local_check_12_ints__1
+   LDX   __local_check_12_ints__a_1
+   LDA   __local_check_12_ints__a_0
    RTS
 .if_end@7:
    LDA   __zpabi_check_12_ints__start_0
    CLC
    ADC   #$07
-   STA   __local_check_12_ints__1
+   STA   __local_check_12_ints__a_0
    JSR   check_12_ints@run0
-   STA   __local_check_12_ints__0
+   STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__h_1
-   CMP   __local_check_12_ints__0
+   CMP   __local_check_12_ints__a_1
    BNE   .jcmp_skip@7
    LDA   __zpabi_check_12_ints__h_0
-   CMP   __local_check_12_ints__1
+   CMP   __local_check_12_ints__a_0
    BEQ   .if_end@8
 .jcmp_skip@7:
-   LDX   __local_check_12_ints__0
-   LDA   __local_check_12_ints__1
+   LDX   __local_check_12_ints__a_1
+   LDA   __local_check_12_ints__a_0
    RTS
 .if_end@8:
    LDA   __zpabi_check_12_ints__start_0
    CLC
    ADC   #$08
-   STA   __local_check_12_ints__1
+   STA   __local_check_12_ints__a_0
    JSR   check_12_ints@run0
-   STA   __local_check_12_ints__0
+   STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__i_1
-   CMP   __local_check_12_ints__0
+   CMP   __local_check_12_ints__a_1
    BNE   .jcmp_skip@11
    LDA   __zpabi_check_12_ints__i_0
-   CMP   __local_check_12_ints__1
+   CMP   __local_check_12_ints__a_0
    BNE   .jcmp_skip@11
    LDA   __zpabi_check_12_ints__start_0
    CLC
    ADC   #$09
-   STA   __local_check_12_ints__1
+   STA   __local_check_12_ints__a_0
    JSR   check_12_ints@run0
-   STA   __local_check_12_ints__0
+   STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__j_1
-   CMP   __local_check_12_ints__0
+   CMP   __local_check_12_ints__a_1
    BNE   .jcmp_skip@11
    LDA   __zpabi_check_12_ints__j_0
-   CMP   __local_check_12_ints__1
+   CMP   __local_check_12_ints__a_0
    BNE   .jcmp_skip@11
    LDA   __zpabi_check_12_ints__start_0
    CLC
    ADC   #$0A
-   STA   __local_check_12_ints__1
+   STA   __local_check_12_ints__a_0
    JSR   check_12_ints@run0
-   STA   __local_check_12_ints__0
+   STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__k_1
-   CMP   __local_check_12_ints__0
+   CMP   __local_check_12_ints__a_1
    BNE   .jcmp_skip@11
    LDA   __zpabi_check_12_ints__k_0
-   CMP   __local_check_12_ints__1
+   CMP   __local_check_12_ints__a_0
    BNE   .jcmp_skip@11
    LDA   __zpabi_check_12_ints__start_0
    CLC
    ADC   #$0B
-   STA   __local_check_12_ints__1
+   STA   __local_check_12_ints__a_0
    JSR   check_12_ints@run0
-   STA   __local_check_12_ints__0
+   STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__l_1
-   CMP   __local_check_12_ints__0
+   CMP   __local_check_12_ints__a_1
    BNE   .jcmp_skip@11
    LDA   __zpabi_check_12_ints__l_0
-   CMP   __local_check_12_ints__1
+   CMP   __local_check_12_ints__a_0
    BEQ   .if_end@12
 .jcmp_skip@11:
-   LDX   __local_check_12_ints__0
-   LDA   __local_check_12_ints__1
+   LDX   __local_check_12_ints__a_1
+   LDA   __local_check_12_ints__a_0
    RTS
 .if_end@12:
    LDX   #$00

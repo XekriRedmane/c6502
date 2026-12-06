@@ -272,10 +272,10 @@ check:
 .lnot_true@18:
    LDA   #$01
 .lnot_end@19:
-   STA   __local_check__r_2
+   STA   __local_check__r_3
    LDA   #$00
    BNE   .jcmp_skip@20
-   LDA   __local_check__r_2
+   LDA   __local_check__r_3
    CMP   #$01
    BEQ   .if_end@9
 .jcmp_skip@20:

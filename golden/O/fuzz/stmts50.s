@@ -639,7 +639,7 @@ f16:
    LDA   g1
    SEC
    SBC   #$01
-   STA   __local_f16__2
+   STA   __zpabi_mix__v_0
    STA   g1
    BMI   .sx_neg@25
    LDA   #$00
@@ -648,8 +648,7 @@ f16:
    LDA   #$FF
 .sx_done@26:
    JSR   fin0@run2
-   LDA   __local_f16__2
-   JSR   fin0@run3
+   JSR   mix
 .default@12:
 .switch@8_break:
    LDY   #$00

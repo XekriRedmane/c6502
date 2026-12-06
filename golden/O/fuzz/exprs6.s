@@ -244,22 +244,22 @@ check:
    BEQ   .cmp_end@23
    LDA   #$01
 .cmp_end@23:
-   STA   __local_check__6
+   STA   __local_check__2
    LDA   #$00
    BPL   .sx_done@26
    LDA   #$FF
 .sx_done@26:
-   STA   __local_check__5
-   STA   __local_check__4
+   STA   __local_check__1
+   STA   __local_check__0
    LDA   __zpabi_check__v5_0
    SEC
-   SBC   __local_check__6
+   SBC   __local_check__2
    LDA   __zpabi_check__v5_1
    SBC   #$00
    LDA   __zpabi_check__v5_2
-   SBC   __local_check__5
+   SBC   __local_check__1
    LDA   __zpabi_check__v5_3
-   SBC   __local_check__4
+   SBC   __local_check__0
    LDA   #$00
    ROL
    EOR   #$01

@@ -9,7 +9,9 @@ under `-O`.
 
 The pass looks at one instruction at a time. A `Unary`, a `Binary`, or
 an integer or floating-point conversion whose operands are all
-`Constant`s becomes `Copy(Constant(result), dst)`. A `JumpIfTrue`,
+`Constant`s becomes `Copy(Constant(result), dst)`. A `Binary` of a
+variable and the constant that leaves the variable unchanged, such as
+`x + 0` or `x & 0xFFFF`, becomes `Copy(x, dst)`. A `JumpIfTrue`,
 `JumpIfFalse`, or `JumpIfCmp` whose outcome is known becomes a `Jump`
 or is dropped. A `Phi` whose arguments all name the same value becomes
 a `Copy` of it. An `IndexedLoad` from a `const` static array at a
@@ -91,6 +93,19 @@ is dropped from the output.
   signedness, in which case both are treated as unsigned. Comparisons
   fold only when both constants have the same variant. A comparison
   and a `!` each yield an `int` 0 or 1.
+- A `Binary` of an integer or pointer variable `x` and a constant,
+  where the destination has `x`'s width, and the operation is `x + 0`,
+  `0 + x`, `x - 0`, `x | 0`, `0 | x`, `x ^ 0`, `0 ^ x`, `x * 1`,
+  `1 * x`, `x / 1`, `x << 0`, or `x >> 0`, or `x & c` or `c & x` with
+  `c` all ones at `x`'s width. It becomes `Copy(x, dst)`, which reads
+  `x` once as the `Binary` did, and a `Copy` between two types of one
+  width copies the bytes, so the destination may differ from `x` in
+  signedness or be a pointer. A pointer's addend is already scaled to
+  bytes, so `p + 0` is `p` whatever `p` points to. Most of these come
+  up after other folds rather than in source, as `&a[0][0]` on a 2-D
+  array is `0 + &a` once the row offset has folded. As an `Add`, that
+  address can't become the base of an absolute,X access, and as a
+  `Copy` it propagates to its readers as `&a`.
 - A `SignExtend`, `ZeroExtend`, `Truncate`, or floating-point
   conversion of a `Constant`. The integer casts and the
   floating-to-integer conversions take their result type from the
@@ -131,8 +146,17 @@ is dropped from the output.
   `static uint16_t steps[4]` keeps its `ADC steps+4`.
 - A `Phi` whose arguments are different constants, since its value
   depends on the path taken.
-- Anything whose operand is a variable. The pass doesn't look up
-  definitions, so a constant reaches an operand only after
+- An identity whose result is wider or narrower than `x`, since the
+  result then needs an extend or a `Truncate`. `x & 0xFF` on an `int`
+  clears the high byte and stays, and so does `x & c` with an all-ones
+  `c` narrower than `x`, since `c` is widened first.
+- An identity on a floating-point value. `-0.0 + 0.0` is `+0.0`, so
+  `x + 0.0` isn't `x`.
+- `0 - x`, `1 / x`, and a shift of a constant by a variable, which
+  aren't identities in `x`. An annihilator such as `x * 0` or `x & 0`
+  stays too.
+- Any other instruction whose operand is a variable. The pass doesn't
+  look up definitions, so a constant reaches an operand only after
   [copy propagation](copy_propagation.md) puts it there.
 
 ## Related

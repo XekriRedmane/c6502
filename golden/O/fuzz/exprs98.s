@@ -289,14 +289,12 @@ check:
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
-   CLC
    STA   HARGS+4
    LDA   HARGS+9
    STA   HARGS+5
    LDA   HARGS+10
    STA   HARGS+6
    LDA   HARGS+11
-   ADC   #$00
    STA   HARGS+7
    JSR   check@run0
    JSR   mul32

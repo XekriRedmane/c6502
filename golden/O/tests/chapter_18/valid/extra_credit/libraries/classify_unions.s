@@ -2469,17 +2469,11 @@ test_union_array:
 test_uneven_union_array:
    SUBROUTINE
 
-   LDA   #>__zpabi_test_uneven_union_array__u_0
-   STA   __local_test_uneven_union_array__2
-   CLC
-   BCC   .carry_inc@1
-   INC   __local_test_uneven_union_array__2
-.carry_inc@1:
    LDA   #<str@3
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@3
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_test_uneven_union_array__2
+   LDX   #>__zpabi_test_uneven_union_array__u_0
    LDA   #<__zpabi_test_uneven_union_array__u_0
    JSR   strcmp
    STX   __local_test_uneven_union_array__0
@@ -2491,9 +2485,9 @@ test_uneven_union_array:
    CLC
    ADC   #$05
    STA   __local_test_uneven_union_array__0
-   BCC   .carry_inc@2
+   BCC   .carry_inc@1
    INC   __local_test_uneven_union_array__2
-.carry_inc@2:
+.carry_inc@1:
    LDA   #<str@4
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@4
@@ -2511,17 +2505,11 @@ test_uneven_union_array:
 test_has_small_struct_array:
    SUBROUTINE
 
-   LDA   #>__zpabi_test_has_small_struct_array__u_0
-   STA   __local_test_has_small_struct_array__2
-   CLC
-   BCC   .carry_inc@3
-   INC   __local_test_has_small_struct_array__2
-.carry_inc@3:
    LDA   #<str@5
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@5
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_test_has_small_struct_array__2
+   LDX   #>__zpabi_test_has_small_struct_array__u_0
    LDA   #<__zpabi_test_has_small_struct_array__u_0
    JSR   strcmp
    STX   __local_test_has_small_struct_array__0
@@ -2537,9 +2525,9 @@ test_has_small_struct_array:
    CLC
    ADC   #$04
    STA   __local_test_has_small_struct_array__0
-   BCC   .carry_inc@4
+   BCC   .carry_inc@2
    INC   __local_test_has_small_struct_array__2
-.carry_inc@4:
+.carry_inc@2:
    LDA   #<str@6
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@6
@@ -2560,9 +2548,9 @@ test_has_small_struct_array:
    CLC
    ADC   #$08
    STA   __local_test_has_small_struct_array__0
-   BCC   .carry_inc@5
+   BCC   .carry_inc@3
    INC   __local_test_has_small_struct_array__2
-.carry_inc@5:
+.carry_inc@3:
    LDA   #<str@7
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@7
@@ -3128,9 +3116,9 @@ test_contains_large_struct:
    CLC
    ADC   #$0A
    STA   __local_test_contains_large_struct__0
-   BCC   .carry_inc@6
+   BCC   .carry_inc@4
    INC   __local_test_contains_large_struct__2
-.carry_inc@6:
+.carry_inc@4:
    LDA   #<str@10
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@10
@@ -3148,61 +3136,37 @@ test_contains_large_struct:
 test_contains_union_array:
    SUBROUTINE
 
-   LDA   #>__zpabi_test_contains_union_array__u_0
-   STA   __local_test_contains_union_array__b_14
-   LDA   #<__zpabi_test_contains_union_array__u_0
-   CLC
-   STA   __local_test_contains_union_array__b_15
-   BCC   .carry_inc@7
-   INC   __local_test_contains_union_array__b_14
-.carry_inc@7:
-   LDY   #$00
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0
    STA   __local_test_contains_union_array__a_0
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+1
    STA   __local_test_contains_union_array__a_1
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+2
    STA   __local_test_contains_union_array__a_2
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+3
    STA   __local_test_contains_union_array__a_3
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+4
    STA   __local_test_contains_union_array__a_4
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+5
    STA   __local_test_contains_union_array__a_5
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+6
    STA   __local_test_contains_union_array__a_6
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+7
    STA   __local_test_contains_union_array__a_7
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+8
    STA   __local_test_contains_union_array__a_8
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+9
    STA   __local_test_contains_union_array__a_9
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+10
    STA   __local_test_contains_union_array__a_10
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+11
    STA   __local_test_contains_union_array__a_11
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+12
    STA   __local_test_contains_union_array__a_12
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+13
    STA   __local_test_contains_union_array__a_13
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+14
    STA   __local_test_contains_union_array__a_14
-   INY
-   LDA   (__local_test_contains_union_array__b_15),Y
+   LDA   __zpabi_test_contains_union_array__u_0+15
    STA   __local_test_contains_union_array__a_15
    LDA   #>__zpabi_test_contains_union_array__u_0
    STA   __local_test_contains_union_array__1
@@ -3210,9 +3174,9 @@ test_contains_union_array:
    CLC
    ADC   #$10
    STA   __local_test_contains_union_array__0
-   BCC   .carry_inc@8
+   BCC   .carry_inc@5
    INC   __local_test_contains_union_array__1
-.carry_inc@8:
+.carry_inc@5:
    LDY   #$00
    LDA   (__local_test_contains_union_array__0),Y
    STA   __local_test_contains_union_array__b_0

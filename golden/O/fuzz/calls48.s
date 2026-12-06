@@ -43,11 +43,15 @@ __local_main__1	EQU	$8E
 __local_f1__8	EQU	$8F
 __local_main__2	EQU	$8F
 __local_f1__9	EQU	$90
+__local_f0__r	EQU	$91
 __local_f1__py	EQU	$91
+__local_f0__0	EQU	$92
+__local_f0__1	EQU	$93
+__local_f0__2	EQU	$94
 __local_f0__3	EQU	$95
 __local_f0__4	EQU	$96
 __local_f0__5	EQU	$97
-__local_f0__py	EQU	$98
+__local_f0__6	EQU	$98
 __local_f0__box3	EQU	$99
 __local_f3__r	EQU	$9F
 __local_f3__0	EQU	$A0
@@ -65,7 +69,7 @@ __local_f4__p0_1	EQU	$AF
 __local_f4__p0_0	EQU	$B0
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__py locals=__local_f0__r,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__py,__local_f0__box3,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__11 indirect=false in_cycle=false param_regs=,,,,Y changes=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3
+; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__py locals=__local_f0__r,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__box3,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__11,__local_f0__12 indirect=false in_cycle=false param_regs=,,,,Y
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__pp_0,__zpabi_f1__pp_1,__zpabi_f1__py locals=__local_f1__r,__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__5,__local_f1__6,__local_f1__7,__local_f1__8,__local_f1__9,__local_f1__py indirect=false in_cycle=false param_regs=,,,,,,Y
 ; def f2 params=__zpabi_f2__p0,__zpabi_f2__py locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__py,__local_f2__p0,__local_f2__6 indirect=false in_cycle=false param_regs=A,X
 ; def f3 params=__zpabi_f3__p0,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p2,__zpabi_f3__p3,__zpabi_f3__pp_0,__zpabi_f3__pp_1,__zpabi_f3__py locals=__local_f3__r,__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__it_1,__local_f3__it_0,__local_f3__l2_3,__local_f3__l2_2,__local_f3__l2_1,__local_f3__l2_0,__local_f3__3 indirect=false in_cycle=false param_regs=A,,,X,,,, changes=__zpabi_f3__p1_0
@@ -623,36 +627,36 @@ f0:
    TYA
    CLC
    ADC   __zpabi_f0__p0_0
-   STA   __zpabi_f0__p0_0
+   STA   __local_f0__2
    LDA   #$00
    ADC   __zpabi_f0__p0_1
-   STA   __zpabi_f0__p0_1
+   STA   __local_f0__1
    LDA   #$00
    ADC   __zpabi_f0__p0_2
-   STA   __zpabi_f0__p0_2
+   STA   __local_f0__0
    LDA   #$00
    ADC   __zpabi_f0__p0_3
-   STA   __zpabi_f0__p0_3
+   STA   __local_f0__r
    LDA   __local_f0__5
    CLC
-   ADC   __zpabi_f0__p0_0
-   STA   __local_f0__py
+   ADC   __local_f0__2
+   STA   __local_f0__6
    LDA   #$00
-   ADC   __zpabi_f0__p0_1
+   ADC   __local_f0__1
    STA   __local_f0__5
    LDA   __local_f0__4
-   ADC   __zpabi_f0__p0_2
+   ADC   __local_f0__0
    STA   __local_f0__4
    LDA   __local_f0__3
-   ADC   __zpabi_f0__p0_3
+   ADC   __local_f0__r
    STA   __local_f0__3
-   LDA   __local_f0__py
+   LDA   __local_f0__6
    STA   __local_f0__box3
    LDA   __local_f0__5
    STA   __local_f0__box3+1
-   LDA   __local_f0__py
+   LDA   __local_f0__6
    SEC
-   SBC   __local_f0__py
+   SBC   __local_f0__6
    LDA   __local_f0__5
    SBC   __local_f0__5
    LDA   __local_f0__4
@@ -679,49 +683,49 @@ f0:
    STA   __zpabi_f3__pp_0
    LDA   #>__local_f0__box3
    STA   __zpabi_f3__pp_1
-   LDA   __local_f0__py
+   LDA   __local_f0__6
    JSR   f3
-   STA   __zpabi_f0__p0_3
-   LDA   __local_f0__py
-   EOR   __zpabi_f0__p0_3
-   STA   __local_f0__py
+   STA   __local_f0__r
+   LDA   __local_f0__6
+   EOR   __local_f0__r
+   STA   __local_f0__6
    LDA   __local_f0__box3
-   STA   __zpabi_f0__p0_0
+   STA   __local_f0__2
    LDA   __local_f0__box3+1
-   STA   __zpabi_f0__p0_1
+   STA   __local_f0__1
    BMI   .sx_neg@30
    LDA   #$00
    BEQ   .sx_done@31
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:
-   STA   __zpabi_f0__p0_2
-   STA   __zpabi_f0__p0_3
-   LDA   __local_f0__py
+   STA   __local_f0__0
+   STA   __local_f0__r
+   LDA   __local_f0__6
    CLC
-   ADC   __zpabi_f0__p0_0
-   STA   __zpabi_f0__p0_0
+   ADC   __local_f0__2
+   STA   __local_f0__2
    LDA   __local_f0__5
-   ADC   __zpabi_f0__p0_1
-   STA   __zpabi_f0__p0_1
+   ADC   __local_f0__1
+   STA   __local_f0__1
    LDA   __local_f0__4
-   ADC   __zpabi_f0__p0_2
-   STA   __zpabi_f0__p0_2
+   ADC   __local_f0__0
+   STA   __local_f0__0
    LDA   __local_f0__3
-   ADC   __zpabi_f0__p0_3
-   STA   __zpabi_f0__p0_3
+   ADC   __local_f0__r
+   STA   __local_f0__r
    LDA   g0
    CLC
-   ADC   __zpabi_f0__p0_0
+   ADC   __local_f0__2
    STA   g0
    LDA   g0+1
-   ADC   __zpabi_f0__p0_1
+   ADC   __local_f0__1
    STA   g0+1
    LDA   g0+2
-   ADC   __zpabi_f0__p0_2
+   ADC   __local_f0__0
    STA   g0+2
    LDA   g0+3
-   ADC   __zpabi_f0__p0_3
+   ADC   __local_f0__r
    STA   g0+3
    LDA   #$0E
    LDX   #$00

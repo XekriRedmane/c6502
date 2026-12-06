@@ -269,44 +269,21 @@ test_copy_array_members:
    STA   __local_test_copy_array_members__union_array+25
    STA   __local_test_copy_array_members__union_array+28
    STY   __local_test_copy_array_members__union_array+29
-   LDA   #>__local_test_copy_array_members__union_array
-   STA   __local_test_copy_array_members__1
-   LDA   #<__local_test_copy_array_members__union_array
-   CLC
-   STA   __local_test_copy_array_members__0
-   BCC   .carry_inc@0
-   INC   __local_test_copy_array_members__1
-.carry_inc@0:
-   LDY   #$00
-   LDA   (__local_test_copy_array_members__0),Y
+   LDA   #$66
    STA   __local_test_copy_array_members__another_union
-   INY
-   LDA   (__local_test_copy_array_members__0),Y
+   LDA   #$6F
    STA   __local_test_copy_array_members__another_union+1
-   INY
-   LDA   (__local_test_copy_array_members__0),Y
    STA   __local_test_copy_array_members__another_union+2
-   INY
-   LDA   (__local_test_copy_array_members__0),Y
+   LDA   #$62
    STA   __local_test_copy_array_members__another_union+3
-   INY
-   LDA   (__local_test_copy_array_members__0),Y
+   LDA   #$61
    STA   __local_test_copy_array_members__another_union+4
-   INY
-   LDA   (__local_test_copy_array_members__0),Y
+   LDA   #$72
    STA   __local_test_copy_array_members__another_union+5
-   INY
-   LDA   (__local_test_copy_array_members__0),Y
-   STA   __local_test_copy_array_members__another_union+6
-   INY
-   LDA   (__local_test_copy_array_members__0),Y
-   STA   __local_test_copy_array_members__another_union+7
-   INY
-   LDA   (__local_test_copy_array_members__0),Y
-   STA   __local_test_copy_array_members__another_union+8
-   INY
-   LDA   (__local_test_copy_array_members__0),Y
-   STA   __local_test_copy_array_members__another_union+9
+   STY   __local_test_copy_array_members__another_union+6
+   STY   __local_test_copy_array_members__another_union+7
+   STY   __local_test_copy_array_members__another_union+8
+   STY   __local_test_copy_array_members__another_union+9
    LDA   #$62
    STA   __local_test_copy_array_members__yet_another_union
    STA   __local_test_copy_array_members__yet_another_union+4
@@ -319,7 +296,7 @@ test_copy_array_members:
    LDA   #$68
    STA   __local_test_copy_array_members__yet_another_union+3
    STA   __local_test_copy_array_members__yet_another_union+7
-   LDA   #$00
+   TYA
    STA   __local_test_copy_array_members__yet_another_union+8
    STA   __local_test_copy_array_members__yet_another_union+9
    LDA   #>__local_test_copy_array_members__union_array
@@ -328,9 +305,9 @@ test_copy_array_members:
    CLC
    ADC   #$14
    STA   __local_test_copy_array_members__0
-   BCC   .carry_inc@1
+   BCC   .carry_inc@0
    INC   __local_test_copy_array_members__1
-.carry_inc@1:
+.carry_inc@0:
    STA   DPTR
    LDA   __local_test_copy_array_members__1
    STA   DPTR+1
@@ -364,17 +341,11 @@ test_copy_array_members:
    LDA   __local_test_copy_array_members__yet_another_union+9
    INY
    STA   (DPTR),Y
-   LDA   #>__local_test_copy_array_members__union_array
-   STA   __local_test_copy_array_members__2
-   CLC
-   BCC   .carry_inc@2
-   INC   __local_test_copy_array_members__2
-.carry_inc@2:
    LDA   #<str@0
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@0
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_test_copy_array_members__2
+   LDX   #>__local_test_copy_array_members__union_array
    LDA   #<__local_test_copy_array_members__union_array
    JSR   strcmp
    STX   __local_test_copy_array_members__0
@@ -386,9 +357,9 @@ test_copy_array_members:
    CLC
    ADC   #$0A
    STA   __local_test_copy_array_members__0
-   BCC   .carry_inc@3
+   BCC   .carry_inc@1
    INC   __local_test_copy_array_members__2
-.carry_inc@3:
+.carry_inc@1:
    LDA   #<str@1
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@1
@@ -405,9 +376,9 @@ test_copy_array_members:
    CLC
    ADC   #$14
    STA   __local_test_copy_array_members__0
-   BCC   .carry_inc@4
+   BCC   .carry_inc@2
    INC   __local_test_copy_array_members__2
-.carry_inc@4:
+.carry_inc@2:
    LDA   #<str@2
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@2

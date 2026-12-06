@@ -303,9 +303,6 @@ f2:
    LDA   $C1
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   #$00
-   EOR   $80
    STA   $82
    LDA   g1
    BNE   .or_true@8

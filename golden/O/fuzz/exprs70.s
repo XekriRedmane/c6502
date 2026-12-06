@@ -186,12 +186,11 @@ check:
 .cmp_true@7:
    LDA   #$01
 .cmp_end@8:
-   ORA   #$00
-   STA   __local_check__1
+   STA   __local_check__0
    LDA   #$00
    CMP   __zpabi_check__v4_1
    BNE   .cmp_true@10
-   LDA   __local_check__1
+   LDA   __local_check__0
    CMP   __zpabi_check__v4_0
    BNE   .cmp_true@10
    LDA   #$00

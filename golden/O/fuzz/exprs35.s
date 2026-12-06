@@ -175,12 +175,10 @@ check:
    LDA   __zpabi_check__v3_0
    CLC
    ADC   #$FF
-   STA   __local_check__1
+   STA   HARGS+2
    LDA   __zpabi_check__v3_1
    ADC   #$7F
    STA   HARGS+3
-   LDA   __local_check__1
-   STA   HARGS+2
    LDA   #$01
    STA   HARGS
    LDA   #$00

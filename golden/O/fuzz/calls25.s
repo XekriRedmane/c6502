@@ -69,7 +69,7 @@ f5:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   __local_f5__0
+   STA   __local_f5__1
    LDY   #$0A
    LDA   (FP),Y
    STA   DPTR
@@ -78,18 +78,14 @@ f5:
    STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
-   STA   __local_f5__1
-   CLC
-   BCC   .carry_inc@0
-   INC   __local_f5__1
-.carry_inc@0:
+   STA   __local_f5__0
    LDY   #$0A
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f5__0
+   LDA   __local_f5__1
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$0A
@@ -98,7 +94,7 @@ f5:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f5__1
+   LDA   __local_f5__0
    LDY   #$01
    STA   (DPTR),Y
    LDX   #$00
@@ -1022,15 +1018,15 @@ main:
    CLC
    ADC   $C2
    STA   $8C
-   BCC   .carry_inc@1
+   BCC   .carry_inc@0
    INC   $C3
    CLC
-.carry_inc@1:
+.carry_inc@0:
    ADC   #$E9
    STA   $C0
-   BCC   .carry_inc@2
+   BCC   .carry_inc@1
    INC   $C3
-.carry_inc@2:
+.carry_inc@1:
    LDA   g0
    ORA   #$01
    STA   HARGS+1

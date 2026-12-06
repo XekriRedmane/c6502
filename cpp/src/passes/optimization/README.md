@@ -156,6 +156,10 @@ These run in this order in each sweep of the fixed point.
   BcdSubtract)` of two constants folds at its dst's width with
   `builtin_functions.bcd_add` / `bcd_sub` (`fold_bcd`). Every other
   pass treats those two ops as an opaque pure binary operation.
+  A Binary of an integer or pointer variable and the constant that
+  leaves it unchanged (`x + 0`, `x * 1`, `x & ~0`, and the rest), whose
+  dst has the variable's width, becomes a Copy of the variable
+  (`fold_identity`).
 - `distribute_constant.h` — `DistributeConstant` (raw
   FixedpointPass, right after `ConstantFold`). `(x ± c) * k`, with
   the sum single-use and `x` an SSA `ZeroExtend` of a byte, becomes

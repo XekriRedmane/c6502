@@ -33,7 +33,6 @@ __local_main__3	EQU	$8D
 __local_f1__6	EQU	$8E
 __local_f1__7	EQU	$8F
 __local_f1__8	EQU	$90
-__local_f1__9	EQU	$91
 __local_f2__p0_0	EQU	$92
 __local_f2__p0_1	EQU	$93
 __local_f2__0	EQU	$94
@@ -57,6 +56,7 @@ __local_rec__4	EQU	$9B
 ; call rec -> rec saved
 ; item rec section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
+; item f2@run1 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f1@run0 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
@@ -258,12 +258,7 @@ f2:
    STX   __local_f2__p0_1
    STY   __local_f2__p1
    LDA   #$FF
-   CLC
-   SBC   g1
-   LDA   #$00
-   SBC   g1+1
-   LDA   #$00
-   ROL
+   JSR   f2@run1
    STA   __local_f2__0
    SEC
    LDA   SSP
@@ -313,6 +308,17 @@ f2:
    CMP   #$01
    RTS
 
+f2@run1:
+   SUBROUTINE
+
+   CLC
+   SBC   g1
+   LDA   #$00
+   SBC   g1+1
+   LDA   #$00
+   ROL
+   RTS
+
 f1:
    SUBROUTINE
 
@@ -330,17 +336,11 @@ f1:
    BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
-   STA   __local_f1__9
+   STA   __local_f1__5
    STA   __local_f1__8
-   CLC
-   LDY   #$00
    LDA   g0
-   SBC   g1
-   TYA
-   SBC   g1+1
-   TYA
-   ROL
-   STA   __local_f1__4
+   JSR   f2@run1
+   TAY
    LDA   g0
    STA   __zpabi_f2__p2_0
    LDA   g1
@@ -358,8 +358,8 @@ f1:
 .shift_done@7:
    LDA   __zpabi_f2__p2_1
    BMI   .sx_neg@8
-   TYA
-   JMP   .sx_done@9
+   LDA   #$00
+   BEQ   .sx_done@9
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
@@ -373,9 +373,8 @@ f1:
    LDA   #$00
    STA   __zpabi_f2__p3_2
    STA   __zpabi_f2__p3_3
-   TAX
-   LDY   __local_f1__4
    LDA   g0
+   LDX   #$00
    JSR   f2
    LDA   #$00
    ROL
@@ -385,8 +384,6 @@ f1:
    STA   __local_f1__7
    LDA   #$00
    STA   __local_f1__6
-   LDA   __local_f1__9
-   STA   __local_f1__5
    LDA   __local_f1__8
    STA   __local_f1__4
    LDA   g0

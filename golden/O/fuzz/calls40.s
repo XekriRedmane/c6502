@@ -867,13 +867,12 @@ f0:
    JSR   sdivmod32
    LDA   HARGS+8
    STA   $84
+   AND   g2
+   STA   $80
    LDY   #$09
    LDA   (FP),Y
-   STA   $81
-   LDA   $84
-   AND   g2
    CLC
-   ADC   $81
+   ADC   $80
    STA   $83
    LDA   #$00
    ADC   #$00

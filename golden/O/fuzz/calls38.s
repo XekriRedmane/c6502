@@ -667,7 +667,6 @@ f2:
 
    LDY   #$0C
    LDA   (FP),Y
-   STA   $80
    AND   #$07
    TAX
    INY

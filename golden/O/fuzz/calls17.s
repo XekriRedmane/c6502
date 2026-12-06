@@ -497,27 +497,15 @@ f2:
    LDA   __local_f2__t1_0
    CLC
    ADC   __local_f2__t1_1
-   STA   __local_f2__t1_1
-   LDA   #$00
-   ADC   __local_f2__2
-   STA   __local_f2__2
-   LDA   #$00
-   ADC   __local_f2__1
-   STA   __local_f2__1
-   LDA   #$00
-   ADC   __zpabi_f5__p2_7
-   STA   __zpabi_f5__p2_7
-   LDA   #$00
-   EOR   __local_f2__t1_1
    STA   __zpabi_f5__p2_0
    LDA   #$00
-   EOR   __local_f2__2
+   ADC   __local_f2__2
    STA   __local_f2__4
    LDA   #$00
-   EOR   __local_f2__1
+   ADC   __local_f2__1
    STA   __zpabi_f5__p2_2
    LDA   #$00
-   EOR   __zpabi_f5__p2_7
+   ADC   __zpabi_f5__p2_7
    STA   __local_f2__t1_0
    LDA   __local_f2__box5
    STA   __local_f2__t1_1

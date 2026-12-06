@@ -21,10 +21,11 @@ __local_check__v0_1	EQU	$92
 __local_check__v0_0	EQU	$93
 
 ; @zp-link-meta-begin
-; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4,__zpabi_check__v5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__v1,__local_check__v0_1,__local_check__v0_0 indirect=false in_cycle=false param_regs=A,X,Y,,,,,,, changes=__zpabi_check__v3_1,__zpabi_check__v4
+; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4,__zpabi_check__v5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__v1,__local_check__v0_1,__local_check__v0_0 indirect=false in_cycle=false param_regs=A,X,Y,,,,,,, changes=__zpabi_check__v4
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
+; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
@@ -206,16 +207,7 @@ check:
    ORA   #$10
    STA   __local_check__fail_0
 .if_end@10:
-   CLC
-   LDA   __zpabi_check__v3_2
-   STA   __local_check__1
-   LDA   __zpabi_check__v3_3
-   ADC   #$00
-   STA   __local_check__0
-   LDA   __zpabi_check__v3_0
-   ORA   __zpabi_check__v3_1
-   ORA   __local_check__1
-   ORA   __local_check__0
+   JSR   check@run0
    BEQ   .and_false@11
    LDA   __local_check__v0_0
    ORA   __local_check__v0_1
@@ -293,10 +285,7 @@ check:
    LDA   __local_check__v0_0
    ORA   __local_check__v0_1
    BEQ   .and_false@15
-   LDA   __zpabi_check__v3_0
-   ORA   __zpabi_check__v3_1
-   ORA   __zpabi_check__v3_2
-   ORA   __zpabi_check__v3_3
+   JSR   check@run0
    BEQ   .and_false@15
    LDA   #$01
    STA   __local_check__1
@@ -333,6 +322,15 @@ check:
    STA   __local_check__fail_0
    STA   __local_check__fail_1
    JMP   .if_end@4
+
+check@run0:
+   SUBROUTINE
+
+   LDA   __zpabi_check__v3_0
+   ORA   __zpabi_check__v3_1
+   ORA   __zpabi_check__v3_2
+   ORA   __zpabi_check__v3_3
+   RTS
 
 main:
    SUBROUTINE

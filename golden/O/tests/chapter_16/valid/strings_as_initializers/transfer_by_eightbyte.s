@@ -6,7 +6,6 @@ __zpabi_strcmp__s2_0	EQU	$80
 __zpabi_strcmp__s2_1	EQU	$81
 __local_main__0	EQU	$82
 __local_main__1	EQU	$83
-__local_main__2	EQU	$84
 __local_main__i	EQU	$86
 __local_main__strings	EQU	$87
 
@@ -66,17 +65,11 @@ main:
    STA   (__local_main__0),Y
    LDA   __local_main__i
    BNE   .clear@0
-   LDA   #>__local_main__strings
-   STA   __local_main__2
-   CLC
-   BCC   .carry_inc@0
-   INC   __local_main__2
-.carry_inc@0:
    LDA   #<str@0
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@0
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_main__2
+   LDX   #>__local_main__strings
    LDA   #<__local_main__strings
    JSR   strcmp
    STX   __local_main__0

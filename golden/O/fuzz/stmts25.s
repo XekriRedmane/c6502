@@ -385,10 +385,9 @@ f23:
    ASL
    ASL
    STA   z5
-   JSR   fin0@run4
-   LDA   #$00
-   EOR   __zpabi_mix__v_0
+   LDA   z3
    STA   __local_f23__2
+   LDA   z3+1
    LDA   #$FF
    EOR   #$FF
    STA   __zpabi_f14__p17_0

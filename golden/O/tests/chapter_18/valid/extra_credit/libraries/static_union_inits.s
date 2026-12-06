@@ -176,11 +176,11 @@ validate_uninitialized:
 validate_padded_union_array:
    SUBROUTINE
 
-   LDX   #>padded_union_array
    LDA   #<str@0
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@0
    STA   __zpabi_strcmp__s2_1
+   LDX   #>padded_union_array
    LDA   #<padded_union_array
    JSR   strcmp
    STX   __local_validate_padded_union_array__0

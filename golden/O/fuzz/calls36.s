@@ -168,18 +168,14 @@ f3:
    LDA   __local_f3__3
    CLC
    ADC   __zpabi_f3__py
-   STA   __local_f3__0
+   STA   __local_f3__1
    LDA   #$00
    ADC   #$00
-   STA   __local_f3__1
-   LDA   __local_f3__0
-   CLC
-   BCC   .carry_inc@0
-   INC   __local_f3__1
-.carry_inc@0:
+   STA   __local_f3__0
+   LDA   __local_f3__1
    SEC
    SBC   __local_f3__3
-   LDA   __local_f3__1
+   LDA   __local_f3__0
    SBC   #$00
    BVC   .cmp_novf@7
    EOR   #$80
@@ -528,9 +524,9 @@ f0:
    LDA   __local_f0__1
    CLC
    ADC   __local_f0__5
-   BCC   .carry_inc@1
+   BCC   .carry_inc@0
    INC   __local_f0__2
-.carry_inc@1:
+.carry_inc@0:
    ORA   __local_f0__2
    BNE   .or_true@8
    LDA   __local_f0__it_0

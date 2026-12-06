@@ -333,16 +333,10 @@ compute_shifted_sprite:
    LDA   shifted_pixels@ret
    CLC
    ADC   #<SPRITE_DATA
-   STA   __local_compute_shifted_sprite__shift
+   STA   __local_compute_shifted_sprite__data
    LDA   #$00
    ADC   #>SPRITE_DATA
    STA   __local_compute_shifted_sprite__3
-   LDA   __local_compute_shifted_sprite__shift
-   CLC
-   STA   __local_compute_shifted_sprite__data
-   BCC   .carry_inc@1
-   INC   __local_compute_shifted_sprite__3
-.carry_inc@1:
    LDA   #$00
    STA   __local_compute_shifted_sprite__i
 .loop@0_start:
@@ -373,8 +367,8 @@ compute_shifted_sprite:
    CLC
    TAX
    LDY   #$00
-   LDA   BLOCK_DATA,X
-   ORA   (shifted_pixels@ret),Y
+   LDA   (shifted_pixels@ret),Y
+   ORA   BLOCK_DATA,X
    STA   BLOCK_DATA,X
    INY
    LDA   (shifted_pixels@ret),Y
@@ -383,9 +377,9 @@ compute_shifted_sprite:
    LDA   __local_compute_shifted_sprite__data
    ADC   #$D0
    STA   __local_compute_shifted_sprite__data
-   BCC   .carry_inc@2
+   BCC   .carry_inc@1
    INC   __local_compute_shifted_sprite__3
-.carry_inc@2:
+.carry_inc@1:
    TXA
    CLC
    ADC   #$03
@@ -424,9 +418,9 @@ draw_sprite:
    CLC
    ADC   __local_draw_sprite__6
    STA   __local_draw_sprite__1
-   BCC   .carry_inc@3
+   BCC   .carry_inc@2
    INC   __local_draw_sprite__2
-.carry_inc@3:
+.carry_inc@2:
    LDY   #$00
    LDA   (__local_draw_sprite__1),Y
    AND   __local_draw_sprite__4

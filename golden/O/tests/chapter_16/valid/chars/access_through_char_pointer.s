@@ -17,14 +17,12 @@ __local_main__d	EQU	$88
 main:
    SUBROUTINE
 
-   LDA   #$64
-   STA   __local_main__x
    LDA   #$00
    STA   __local_main__x+1
    STA   __local_main__x+2
    STA   __local_main__x+3
-   LDY   #$00
-   LDA   __local_main__x,Y
+   LDA   #$64
+   STA   __local_main__x
    CMP   #$64
    BEQ   .if_end@0
    LDX   #$00

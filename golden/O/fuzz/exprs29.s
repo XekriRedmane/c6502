@@ -103,23 +103,13 @@ check:
    STA   __local_check__fail_0
 .if_end@1:
    LDA   __local_check__v3
-   BMI   .sx_neg@4
-   LDA   #$00
-   BEQ   .sx_done@5
-.sx_neg@4:
-   LDA   #$FF
-.sx_done@5:
-   STA   __local_check__4
-   LDA   __local_check__v3
-   STA   __local_check__1
-   LDA   __local_check__4
-   STA   __local_check__0
    BMI   .sx_neg@6
    LDA   #$00
    BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
+   STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    LDA   __zpabi_check__v0_0
@@ -130,10 +120,8 @@ check:
    STA   HARGS+2
    LDA   __zpabi_check__v0_3
    STA   HARGS+3
-   LDA   __local_check__1
+   LDA   __local_check__v3
    STA   HARGS+4
-   LDA   __local_check__0
-   STA   HARGS+5
    JSR   sdivmod32
    LDA   HARGS+11
    CMP   #$FF

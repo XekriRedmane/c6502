@@ -373,7 +373,7 @@ is_dict_separator:
    LDA   (get_dictionary_addr@ret),Y
    TAX
    LDA   __local_is_dict_separator__c
-   BEQ   .tail@1
+   BEQ   .tail@0
 .loop@2_start:
    INY
    CMP   (get_dictionary_addr@ret),Y
@@ -383,7 +383,7 @@ is_dict_separator:
 .if_end@8:
    DEX
    BNE   .loop@2_start
-.tail@1:
+.tail@0:
    CLC
    RTS
 
@@ -510,25 +510,25 @@ match_dictionary_word:
    INC   __local_match_dictionary_word__count_1
 .carry_inc@4:
 .loop@9_start:
-   LDY   #$00
    LDA   ZCHAR_SCRATCH2+1
+   LDY   #$00
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@0
+   BCC   .tail@1
    BNE   .if_end@41
    INY
    LDA   ZCHAR_SCRATCH2
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@0
+   BCC   .tail@1
    BNE   .if_end@41
    INY
    LDA   ZCHAR_SCRATCH2+3
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@0
+   BCC   .tail@1
    BNE   .if_end@43
    INY
    LDA   ZCHAR_SCRATCH2+2
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@0
+   BCC   .tail@1
    BNE   .if_end@43
    LDA   __local_match_dictionary_word__entry_0
    SBC   Z_HEADER_ADDR
@@ -556,7 +556,7 @@ match_dictionary_word:
 .carry_inc@6:
    ORA   __local_match_dictionary_word__count_1
    BNE   .loop@9_start
-.tail@0:
+.tail@1:
    LDX   #$00
    TXA
    RTS
@@ -603,8 +603,8 @@ instr_sread:
    LDA   #$00
    STA   BUFF_END
 .i0_if_end@0:
-   LDY   #$00
    LDA   __local_instr_sread__left
+   LDY   #$00
    CMP   (text),Y
    BCC   .i0_if_end@1
    LDA   (text),Y
@@ -647,10 +647,12 @@ instr_sread:
    LDA   #$01
    STA   input_ptr
 .loop@10_start:
-   LDY   #$00
+   LDY   #$01
    LDA   (parse),Y
-   INY
-   CMP   (parse),Y
+   STA   __local_instr_sread__z
+   DEY
+   LDA   (parse),Y
+   CMP   __local_instr_sread__z
    BNE   .if_end@45
    RTS
 .if_end@45:

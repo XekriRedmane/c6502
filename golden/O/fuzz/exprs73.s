@@ -131,6 +131,13 @@ check:
    LDA   __local_check__r_3
    EOR   #$FF
    STA   __local_check__1
+   LDA   v0
+   STA   HARGS
+   LDA   #$00
+   STA   HARGS+1
+   LDY   #$00
+   STY   HARGS+2
+   STA   HARGS+3
    LDA   v4
    STA   HARGS+4
    LDA   v4+1
@@ -139,13 +146,6 @@ check:
    STA   HARGS+6
    LDA   v4+3
    STA   HARGS+7
-   LDA   v0
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STA   HARGS+3
    JSR   sdivmod32
    LDA   HARGS+11
    BMI   .sx_neg@9

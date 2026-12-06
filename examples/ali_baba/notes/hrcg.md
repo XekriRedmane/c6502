@@ -57,7 +57,7 @@ No bug was hit. These cost bytes:
    compile to `AND #7` and three `LSR`s, and `0x80 * (row % 8)` to an
    `LSR` and a `ROR`, but `0x28 * (row / 8)` is two 16-bit shifts and
    a 16-bit add. A left shift whose result stays below 256 is a byte
-   shift (docs/optimizations/narrow_byte_range.md), so the high byte
+   shift, so the high byte
    of `row / 8 << 3` is 0 without a computation. hrcg_row_address is
    73 bytes.
 

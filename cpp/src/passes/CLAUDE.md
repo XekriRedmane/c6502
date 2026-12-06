@@ -5,10 +5,6 @@ doesn't show.
 
 ## Adding or moving a pass
 
-- A new optimization needs a document in docs/optimizations/ and its
-  module in `kModules` in cpp/tests/test_optimization_docs.cpp
-  ([docs/CLAUDE.md](../../../docs/CLAUDE.md)). The test reads the
-  passes from `pass_order::listing()`.
 - A peephole goes in `peephole_sweep` in peephole_fixedpoint.cpp. The
   fixed point compares whole programs, so a pass that finds nothing
   has to return a program equal to its input. One that reports a

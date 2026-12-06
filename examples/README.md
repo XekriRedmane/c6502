@@ -148,6 +148,4 @@ that the units agree and code that reads them stays plain C.
 
 Zork's `INY; STY Z_PC2_L; BEQ` to step the low byte and carry into
 the rest is `Z_PC2.lo++; if ((uint8_t)Z_PC2.lo == 0) { ...; if
-(Z_PC2.lo == 0) Z_PC2.hi++; }`, which compiles to `INC Z_PC2; BNE`
-(see docs/optimizations/in_place_member_update.md and
-inc_low_byte_test.md).
+(Z_PC2.lo == 0) Z_PC2.hi++; }`, which compiles to `INC Z_PC2; BNE`.

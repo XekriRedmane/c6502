@@ -31,7 +31,7 @@ A directory with a CLAUDE.md of its own keeps the rules for working
 there in it, so read that file before changing code in the directory.
 These directories are cpp/src/passes/ and its optimization/,
 optimization_asm/, and optimization_ast/, cpp/src/binutils/,
-cpp/src/rtlib/, cpp/src/sim/, docs/, examples/, fuzz/, include/, and
+cpp/src/rtlib/, cpp/src/sim/, examples/, fuzz/, include/, and
 tests/.
 
 ## Common commands
@@ -97,10 +97,6 @@ has to allow for that.
   made in the table by hand, and in the descent in
   cpp/src/parser_*.cpp, which follows the table's rule names. The `docs/*_grammar.txt` files are reference
   documentation that no tool reads.
-- A pass that's added to `-O` or moved fails
-  cpp/tests/test_optimization_docs.cpp until docs/optimizations/ and
-  the test's `kModules` are updated, as
-  [docs/CLAUDE.md](docs/CLAUDE.md) describes.
 - A change to the compiler's output that's made on purpose is taken
   into golden/ with `check-golden --update`, and the changed golden
   files are committed with it.

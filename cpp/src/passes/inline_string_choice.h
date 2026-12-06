@@ -1,6 +1,5 @@
 // The choice, under `-O`, of the `static` functions that take their
-// string after the JSR without `[[c6502::inline_string]]`
-// (docs/optimizations/inline_string_choice.md).
+// string after the JSR without `[[c6502::inline_string]]`.
 #pragma once
 
 #include "c99_ast.h"

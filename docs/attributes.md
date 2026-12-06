@@ -55,8 +55,7 @@ C23's standard attributes are accepted where C23 allows them:
 `fallthrough`, the last as `[[fallthrough]];` in a switch. Only
 `noreturn` (or `_Noreturn`) changes anything. Under `-O`, the
 code after a call to a function that any declaration marks with it is
-dropped, and the call becomes a `JMP`
-([docs/optimizations/noreturn_call.md](optimizations/noreturn_call.md)).
+dropped, and the call becomes a `JMP`.
 A `[[noreturn]]` function that returns anyway, which C23 leaves
 undefined, returns to code that may not be there. `unsequenced` and `reproducible` go after a parameter list,
 so c6502 rejects them. An attribute with any other prefix, such as
@@ -242,8 +241,7 @@ pointer where the callee reads it, as Zork's code does with
 `SCRATCH2`. A function that passes its own parameter on to another
 shares that one's bytes, and a caller that passes a local and still
 needs it afterwards can keep it in the callee's bytes when the callee
-leaves them alone. See
-[optimizations/slot_sharing.md](optimizations/slot_sharing.md).
+leaves them alone.
 
 ### `inline_string`
 
@@ -524,8 +522,7 @@ that is a few percent.
 
 For a `static` function whose every call passes a literal, `-O` makes
 the choice without the attribute when the calls save more than the
-function and the helpers cost
-([optimizations/inline_string_choice.md](optimizations/inline_string_choice.md)).
+function and the helpers cost.
 
 ### `return_bool_in_carry`
 
@@ -549,8 +546,7 @@ function's address, because a call through a pointer reads A.
 Under `-O`, a `static` function returning `bool` gets the same
 convention without the attribute when every call to it branches on
 the result or returns it from another such function, and its address
-isn't taken
-([carry_return_choice.md](optimizations/carry_return_choice.md)). A
+isn't taken. A
 `bool` function with external linkage gets it whenever it's zp_abi,
 since every unit can make that choice from the declaration, and
 The linker checks that the units agree. Such a function returns
@@ -622,8 +618,7 @@ zero-page object's initial value. The program's startup code has to
 call `__zp_init` before `main`.
 
 With `-O`, the compiler also moves the busiest scalar globals
-into the zero-page bytes left below `$80`, without the attribute
-([zero-page promotion](optimizations/zp_promotion.md)). The attribute
+into the zero-page bytes left below `$80`, without the attribute. The attribute
 is still the way to be sure a variable gets one of them.
 
 A program in several source files declares a shared object in a
@@ -833,9 +828,7 @@ The loop has to have a simple shape the compiler can count:
 - The loop ends within 256 iterations.
 
 A marked loop that doesn't fit this shape is a compile error, since
-the attribute states that the loop is to be unrolled. [Loop
-unrolling](optimizations/unroll.md) has the full rules, including
-which constants count.
+the attribute states that the loop is to be unrolled.
 
 ### `keep`
 
@@ -991,10 +984,6 @@ on the soft stack, which can grow much larger than 256 bytes. That's
 slower, but it doesn't depend on how deep the recursion goes. [The
 calling conventions guide](calling_conventions.md#limits) covers the
 limits of both stacks.
-
-[Saves around a recursive call](optimizations/recursion_saves.md)
-describes how the compiler decides what to save, for readers who
-want the details.
 
 ## Calling a ROM routine
 

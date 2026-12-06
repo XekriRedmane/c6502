@@ -202,7 +202,7 @@ needs to be. None blocked the translation.
    ```
 
    computes `(n - 1) * 9` as `n * 9 - 9`, whose product is of the byte
-   `n` (docs/optimizations/distribute_constant.md), and `option` is 57
+   `n`, and `option` is 57
    bytes. The offset takes 16 bits, since `n - 1` is -1 for an `n` of
    0, which C defines as `options[-1]`, and the 16 bits are needed for
    an `n` above 29, which no menu has. An offset computed as a

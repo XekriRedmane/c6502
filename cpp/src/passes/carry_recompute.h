@@ -6,7 +6,7 @@ namespace c6502::passes {
 
 // Drops each `LDA M; ASL A` (or `ROL A`, `LSR A`, `ROR A`) that sets C
 // to the bit of M that C already holds, when A and N/Z are dead after
-// it. docs/optimizations/carry_recompute.md gives the details.
+// it.
 asm_ast::Program apply_carry_recompute_drop(asm_ast::Program prog);
 
 }  // namespace c6502::passes

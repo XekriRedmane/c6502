@@ -106,7 +106,7 @@ None of the gaps below is a miscompile.
 1. **A byte times a multiplier of 1-4 runs eight passes of the 8-by-8
    multiply loop.** show_item's price is a byte times the tier plus 1,
    with the tier masked to 0-3, and its 16-bit result is the shift and
-   add loop of docs/optimizations/byte_product.md.
+   add loop that the compiler writes for a product of two bytes.
 
    ```c
    #include <stdint.h>

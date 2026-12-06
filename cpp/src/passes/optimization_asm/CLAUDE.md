@@ -3,11 +3,8 @@
 ## Adding or moving a step
 
 - Each step in `optimize_function` and `optimize_program`
-  (optimizer.cpp) is announced with `pass_order::ran`, and
-  cpp/tests/test_optimization_docs.cpp checks that each step it
-  announces has a module in `kModules` and a document. A new step
-  takes that call, its document, and its module in `kModules`, or the
-  test fails.
+  (optimizer.cpp) is announced with `pass_order::ran`, so that
+  `c6502cpp pass-order` lists it. A new step takes that call.
 - A step that check-frozen replays has its runner in
   `optimizer_stage.cpp`, `regalloc_stage.cpp`, or `ssa_stage.cpp`.
 - Both runs of the optimizer, the preliminary one that sizes the pools

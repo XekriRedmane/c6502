@@ -272,8 +272,7 @@ script places with the rest of the data. Without a script it goes at
 (the peepholes emptied it after the file sized its pool) gets no
 address. Parameter bytes that hold one value for several functions,
 possibly in different files, get one address, after the linker checks
-that nothing in the program writes them while a value is kept there
-([optimizations/slot_sharing.md](optimizations/slot_sharing.md)).
+that nothing in the program writes them while a value is kept there.
 
 ## Names
 
@@ -296,8 +295,7 @@ functions of a file share, a shared tail (`f@tail0`) or an outlined run
 
 Under `-O`, a file that indexes a 2-D array makes tables of the
 array's row addresses, one of their low bytes (`A@lo`) and one of
-their high bytes (`A@hi`)
-([optimizations/row_address_tables.md](optimizations/row_address_tables.md)).
+their high bytes (`A@hi`).
 Every file that indexes the array makes the same tables, so the linker
 keeps one copy of each. Two tables are the same when they have the
 same bytes and their relocations name the same things, an external

@@ -110,7 +110,6 @@ namespace c6502::passes {
 // instruction reachable from it reads, shortens a memory-to-memory move
 // whose store is dead to its load, and drops a dead `INC`, `DEC`, or
 // shift of a `__local_*` slot whose flags are dead too.
-// docs/optimizations/asm_dead_store.md gives the rules.
 // `zp_slot_symbols`, which may be null, gives the zero-page address of
 // each slot symbol.
 asm_ast::Program apply_asm_dead_store(asm_ast::Program prog, const AsmContext& ctx,

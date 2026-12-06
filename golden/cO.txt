@@ -464,9 +464,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `clear_hgr2`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=access_hi_score_data_from_disk=0x9000", "--defsym=bcd_to_decimal2=0x9002", "--defsym=beep=0x9004", "--defsym=char_to_sprite_num=0x9006", "--defsym=clear_hgr2=0x9008", "--defsym=long_delay=0x900A", "--defsym=newline=0x900C", "--defsym=put_char=0x900E", "--defsym=put_digit=0x9010", "--defsym=put_string=0x9012", "--defsym=to_decimal3=0x9014", "--defsym=wait_for_key=0x9016", "-o", "prog_t"]
 status 0
-file prog_t sha256 38e67ab2aa1655f1714b1853c7bfe0181fd25b827dd95c0bf33d18ed1c709451 16568
+file prog_t sha256 19c71350587b3abe1cc8460219d56154ccadade674a47a4fc4dc21a8372d0885 16552
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 81f4039bd61a59c1abf35b9f24b2a7f7aa5ecb48c4095e280a192067ebe849e1 33784
+file unit.o sha256 1889c35f149e0a9778aa37969b4eb810e1c72ea5be7aeea96e285f5c3efb2734 33568
 end
 job examples/lode_runner/input.c
 run ["c6502", "examples/lode_runner/input.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -529,9 +529,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `draw_sprite_page2`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=draw_sprite_page1=0x9000", "--defsym=draw_sprite_page2=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 1d91ff3ad408cf59b4eef80698e3be29750c2c4d24ef4890cb61a540268f4583 17512
+file prog_t sha256 48e005b32f2a7cb4319f1db65d5c9084049ff9919bad17954d1f5b7c175bc7f8 17464
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 021083ea3e40543241a6efab086d53139a9007b2ee80a2785341917f7a25ab39 37428
+file unit.o sha256 8c2ab1f121ad07e56c62f33d83c259e45f1c956d512a00172df26833aeab272b 37224
 end
 job examples/lode_runner/sound.c
 run ["c6502", "examples/lode_runner/sound.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -555,9 +555,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `row_to_addr`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=row_to_addr=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 41e3583593812638cf68478ed74b71437175e62cad2d82ca58e44c95cf29e239 19032
+file prog_t sha256 564fd520c7a56d672e8ad1dd0f9c7c11dd4c8c5fa945a9121c0ce2e993c6e06f 18920
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 08ba5aa9d2d13b541a7ccd51d56ecda1152b492d39d64c9a4c55d481dd3a04a2 43892
+file unit.o sha256 21de5f8173c7b705a2fe92ca98fd622a1ad6aa9c729f3e6b715a10bb95c66000 43652
 end
 job examples/lode_runner/timers.c
 run ["c6502", "examples/lode_runner/timers.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]

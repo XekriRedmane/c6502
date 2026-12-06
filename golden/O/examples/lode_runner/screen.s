@@ -69,15 +69,15 @@ DEMO_MOVE	EQU	$AA
 DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
-__local_put_status_draw__line179	EQU	$AE
-__local_put_status_draw__0	EQU	$AF
-__local_put_status_draw__line178	EQU	$B0
-__local_put_status_draw__1	EQU	$B1
-__local_put_status_draw__line177	EQU	$B2
-__local_put_status_draw__2	EQU	$B3
-__local_put_status_draw__line176	EQU	$B4
-__local_put_status_draw__3	EQU	$B5
-__local_put_status_draw__4	EQU	$B6
+__local_put_status_draw__0	EQU	$AE
+__local_put_status_draw__1	EQU	$AF
+__local_put_status_draw__2	EQU	$B0
+__local_put_status_draw__3	EQU	$B1
+__local_put_status_draw__4	EQU	$B2
+__local_put_status_draw__5	EQU	$B3
+__local_put_status_draw__6	EQU	$B4
+__local_put_status_draw__7	EQU	$B5
+__local_put_status_draw__8	EQU	$B6
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -149,7 +149,7 @@ DISK_IO	EQU	$C088
 ; def put_digit params=__zpabi_put_digit__digit locals=__local_put_digit__digit indirect=false in_cycle=false param_regs=A
 ; def put_status params= locals= indirect=false in_cycle=false
 ; def put_status_byte params=__zpabi_put_status_byte__n,__zpabi_put_status_byte__col locals=__local_put_status_byte__col,__local_put_status_byte__n indirect=false in_cycle=false param_regs=A,X
-; def put_status_draw params= locals=__local_put_status_draw__line179,__local_put_status_draw__0,__local_put_status_draw__line178,__local_put_status_draw__1,__local_put_status_draw__line177,__local_put_status_draw__2,__local_put_status_draw__line176,__local_put_status_draw__3,__local_put_status_draw__4 indirect=false in_cycle=false
+; def put_status_draw params= locals=__local_put_status_draw__0,__local_put_status_draw__1,__local_put_status_draw__2,__local_put_status_draw__3,__local_put_status_draw__4,__local_put_status_draw__5,__local_put_status_draw__6,__local_put_status_draw__7,__local_put_status_draw__8 indirect=false in_cycle=false
 ; def put_status_level params= locals= indirect=false in_cycle=false
 ; def put_status_lives params= locals= indirect=false in_cycle=false
 ; def put_string params=__zpabi_put_string__s_0,__zpabi_put_string__s_1 locals=__local_put_string__0,__local_put_string__s_0,__local_put_string__s_1 indirect=false in_cycle=false param_regs=A,X
@@ -345,57 +345,57 @@ put_status_draw:
    CMP   #$40
    BNE   .cond_else@0
    LDA   #<HGR2
-   STA   __local_put_status_draw__line179
+   STA   __local_put_status_draw__0
    LDA   #>HGR2
-   STA   __local_put_status_draw__4
+   STA   __local_put_status_draw__8
    JMP   .cond_end@1
 .cond_else@0:
    LDA   #<HGR1
-   STA   __local_put_status_draw__line179
-   LDY   #>HGR1
-   STY   __local_put_status_draw__4
-.cond_end@1:
-   LDA   __local_put_status_draw__line179
-   CLC
-   ADC   #$50
-   STA   __local_put_status_draw__line176
-   LDA   __local_put_status_draw__4
-   ADC   #$03
-   STA   __local_put_status_draw__3
-   LDA   __local_put_status_draw__line179
-   CLC
-   ADC   #$50
-   STA   __local_put_status_draw__line177
-   LDA   __local_put_status_draw__4
-   ADC   #$07
-   STA   __local_put_status_draw__2
-   LDA   __local_put_status_draw__line179
-   CLC
-   ADC   #$50
-   STA   __local_put_status_draw__line178
-   LDA   __local_put_status_draw__4
-   ADC   #$0B
-   STA   __local_put_status_draw__1
-   LDA   __local_put_status_draw__line179
-   CLC
-   ADC   #$50
-   STA   __local_put_status_draw__line179
-   LDA   __local_put_status_draw__4
-   ADC   #$0F
    STA   __local_put_status_draw__0
+   LDY   #>HGR1
+   STY   __local_put_status_draw__8
+.cond_end@1:
+   LDA   __local_put_status_draw__0
+   CLC
+   ADC   #$50
+   STA   __local_put_status_draw__6
+   LDA   __local_put_status_draw__8
+   ADC   #$03
+   STA   __local_put_status_draw__7
+   LDA   __local_put_status_draw__0
+   CLC
+   ADC   #$50
+   STA   __local_put_status_draw__4
+   LDA   __local_put_status_draw__8
+   ADC   #$07
+   STA   __local_put_status_draw__5
+   LDA   __local_put_status_draw__0
+   CLC
+   ADC   #$50
+   STA   __local_put_status_draw__2
+   LDA   __local_put_status_draw__8
+   ADC   #$0B
+   STA   __local_put_status_draw__3
+   LDA   __local_put_status_draw__0
+   CLC
+   ADC   #$50
+   STA   __local_put_status_draw__0
+   LDA   __local_put_status_draw__8
+   ADC   #$0F
+   STA   __local_put_status_draw__1
    LDY   #$27
 .loop@2_start:
    LDA   #$AA
-   STA   (__local_put_status_draw__line176),Y
-   STA   (__local_put_status_draw__line177),Y
-   STA   (__local_put_status_draw__line178),Y
-   STA   (__local_put_status_draw__line179),Y
+   STA   (__local_put_status_draw__6),Y
+   STA   (__local_put_status_draw__4),Y
+   STA   (__local_put_status_draw__2),Y
+   STA   (__local_put_status_draw__0),Y
    DEY
    LDA   #$D5
-   STA   (__local_put_status_draw__line176),Y
-   STA   (__local_put_status_draw__line177),Y
-   STA   (__local_put_status_draw__line178),Y
-   STA   (__local_put_status_draw__line179),Y
+   STA   (__local_put_status_draw__6),Y
+   STA   (__local_put_status_draw__4),Y
+   STA   (__local_put_status_draw__2),Y
+   STA   (__local_put_status_draw__0),Y
    DEY
    BPL   .loop@2_start
    LDA   #$10

@@ -178,7 +178,7 @@ end
 job examples/lode_runner/hiscore.c
 run ["c6502", "examples/lode_runner/hiscore.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 2873f3e3b7e3746c7f5b9ade203cfb1f851ae0c29361d654f5fe18965deb9397 40629
+file out.txt sha256 e7806bb4e3ada95b74578e4b92946855177c9db3bce7643b4063b97e1d0c560a 40468
 end
 job examples/lode_runner/input.c
 run ["c6502", "examples/lode_runner/input.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -203,7 +203,7 @@ end
 job examples/lode_runner/screen.c
 run ["c6502", "examples/lode_runner/screen.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 2ef78f9a71a95756834c22fcf382294b0c304fe8c4ea5c7b206dd45c64f6b64d 37812
+file out.txt sha256 b00e69189354ac2ee1be8cd800232614ea98be34b7b479b473f44b366a691947 37584
 end
 job examples/lode_runner/sound.c
 run ["c6502", "examples/lode_runner/sound.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -213,7 +213,7 @@ end
 job examples/lode_runner/sprites.c
 run ["c6502", "examples/lode_runner/sprites.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 010a0e6bcefed7cc6bb07a3a86bbb764de5b49c3339d5ec6df6efccb59fa7b4c 42131
+file out.txt sha256 76944583d4ccf02c1ccb68a8bba17f39adc2f406bccafe37354574cf0c6b7f74 42048
 end
 job examples/lode_runner/timers.c
 run ["c6502", "examples/lode_runner/timers.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]

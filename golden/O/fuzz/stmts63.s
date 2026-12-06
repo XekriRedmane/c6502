@@ -121,11 +121,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -771,53 +769,41 @@ main:
    LDA   #$04
    STA   HARGS+8
    JSR   asl64
-   LDA   HARGS+9
-   STA   __local_main__1
-   LDA   HARGS+10
-   STA   __local_main__0
-   LDA   HARGS+11
-   STA   __local_main__4
-   LDA   HARGS+12
-   STA   __local_main__3
-   LDA   HARGS+13
-   STA   __local_main__2
-   LDA   HARGS+14
-   STA   __local_main__8
    LDA   HARGS+15
    AND   #$7F
    STA   __local_main__7
    LDX   __local_main__9
-   LDA   __local_main__1
+   LDA   HARGS+9
    STA   ga4,X
-   LDA   __local_main__0
+   LDA   HARGS+10
    STA   ga4+1,X
-   LDA   __local_main__4
+   LDA   HARGS+11
    STA   ga4+2,X
-   LDA   __local_main__3
+   LDA   HARGS+12
    STA   ga4+3,X
-   LDA   __local_main__2
+   LDA   HARGS+13
    STA   ga4+4,X
-   LDA   __local_main__8
+   LDA   HARGS+14
    STA   ga4+5,X
    LDA   __local_main__7
    STA   ga4+6,X
-   LDA   __local_main__1
+   LDA   HARGS+9
    SEC
    SBC   #$FF
    STA   __local_main__1
-   LDA   __local_main__0
+   LDA   HARGS+10
    SBC   #$FF
    STA   __local_main__0
-   LDA   __local_main__4
+   LDA   HARGS+11
    SBC   #$00
    STA   __local_main__4
-   LDA   __local_main__3
+   LDA   HARGS+12
    SBC   #$00
    STA   __local_main__3
-   LDA   __local_main__2
+   LDA   HARGS+13
    SBC   #$00
    STA   __local_main__2
-   LDA   __local_main__8
+   LDA   HARGS+14
    SBC   #$00
    STA   __local_main__8
    BCS   .carry_inc@3

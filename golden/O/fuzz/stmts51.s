@@ -104,11 +104,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -524,9 +522,9 @@ main:
    BNE   .lb_skip@4
    JMP   .if_end@10
 .lb_skip@4:
+   LDA   gs7+2
+   STA   __local_main__1
    LDA   gs7+1
-   LDX   gs7+2
-   STX   __local_main__1
    SEC
    SBC   #$03
    BCS   .carry_inc@3
@@ -587,12 +585,10 @@ main:
    LDA   HARGS+11
    JSR   fin0@run3
    LDA   __local_main__l31
-   LDX   __local_main__l31+1
-   STX   __local_main__0
    SEC
    SBC   g1
    STA   __local_main__2
-   LDA   __local_main__0
+   LDA   __local_main__l31+1
    SBC   g1+1
    TAX
    LDA   __local_main__l32

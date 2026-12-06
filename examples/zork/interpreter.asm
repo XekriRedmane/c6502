@@ -270,9 +270,9 @@ __main_end	EQU	$0967
 __main_load_end	EQU	$0967
 __text_load	EQU	$0967
 __text_start	EQU	$0967
-__text_size	EQU	$0FE3
-__text_end	EQU	$194A
-__text_load_end	EQU	$194A
+__text_size	EQU	$0FE4
+__text_end	EQU	$194B
+__text_load_end	EQU	$194B
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -731,9 +731,9 @@ do_0op:
    PHA
    RTS
 .jtab@0:
-   DC.B  $ED, $0A, $F0, $0A, $38, $11, $F6, $0A
+   DC.B  $ED, $0A, $F0, $0A, $39, $11, $F6, $0A
    DC.B  $08, $0B, $F8, $31, $99, $32, $FF, $2B
-   DC.B  $FF, $0A, $8F, $09, $05, $2C, $4B, $12
+   DC.B  $FF, $0A, $8F, $09, $05, $2C, $4C, $12
 .case@4:
    JMP   branch@tail1
 .case@5:
@@ -766,9 +766,9 @@ do_1op:
    PHA
    RTS
 .jtab@1:
-   DC.B  $3D, $0B, $94, $14, $5B, $15, $67, $15
-   DC.B  $32, $17, $94, $0A, $AF, $0A, $4B, $0B
-   DC.B  $1B, $2C, $30, $13, $53, $0B, $58, $0B
+   DC.B  $3D, $0B, $95, $14, $5C, $15, $68, $15
+   DC.B  $33, $17, $94, $0A, $AF, $0A, $4B, $0B
+   DC.B  $1B, $2C, $31, $13, $53, $0B, $58, $0B
    DC.B  $5D, $0B, $68, $0B, $70, $0B, $78, $0B
 .case@18:
    TXA
@@ -829,9 +829,9 @@ do_var:
    PHA
    RTS
 .jtab@3:
-   DC.B  $AD, $0B, $4D, $0C, $7E, $0C, $5E, $17
-   DC.B  $B0, $2D, $9F, $0C, $A4, $0C, $D0, $18
-   DC.B  $AB, $0C, $B2, $0C
+   DC.B  $AD, $0B, $4E, $0C, $7F, $0C, $5F, $17
+   DC.B  $B0, $2D, $A0, $0C, $A5, $0C, $D1, $18
+   DC.B  $AC, $0C, $B3, $0C
 .case@61:
    LDA   OPERANDS
    ORA   OPERANDS+1
@@ -840,8 +840,8 @@ do_var:
    TXA
    JMP   store_result
 .i0_if_end@20:
-   LDA   FRAME_STACK_COUNT
    LDX   Z_PC
+   LDA   FRAME_STACK_COUNT
    JSR   __main_end
    LDX   FRAME_Z_SP+1
    LDA   FRAME_Z_SP
@@ -870,10 +870,11 @@ do_var:
    STA   __local_do_2op__1
 .i0_loop@1_start:
    LDX   __local_do_2op__2
-   LDA   LOCAL_ZVARS,X
-   STA   __local_do_2op__0
    LDA   LOCAL_ZVARS+1,X
-   LDX   __local_do_2op__0
+   STA   __local_do_2op__equal
+   LDA   LOCAL_ZVARS,X
+   TAX
+   LDA   __local_do_2op__equal
    JSR   __main_end
    JSR   get_next_code_byte
    STA   __local_do_2op__0
@@ -1153,19 +1154,19 @@ do_2op:
 .lb_skip@1:
    ASL
    TAY
-   LDA   $0DF1,Y
+   LDA   $0DF2,Y
    PHA
    LDA   .jtab@2,Y
    PHA
    RTS
 .jtab@2:
-   DC.B  $1B, $2C, $21, $0E, $82, $0E, $96, $0E
-   DC.B  $A6, $0E, $B6, $0E, $75, $15, $CD, $0E
-   DC.B  $EA, $0E, $FA, $0E, $D7, $15, $E6, $15
-   DC.B  $FC, $15, $07, $0F, $71, $13, $14, $0F
-   DC.B  $2F, $0F, $57, $16, $BA, $16, $FC, $16
-   DC.B  $48, $0F, $56, $0F, $F6, $17, $7A, $18
-   DC.B  $B8, $18
+   DC.B  $1B, $2C, $22, $0E, $83, $0E, $97, $0E
+   DC.B  $A7, $0E, $B7, $0E, $76, $15, $CE, $0E
+   DC.B  $EB, $0E, $FB, $0E, $D8, $15, $E7, $15
+   DC.B  $FD, $15, $08, $0F, $72, $13, $15, $0F
+   DC.B  $30, $0F, $58, $16, $BB, $16, $FD, $16
+   DC.B  $49, $0F, $57, $0F, $F7, $17, $7B, $18
+   DC.B  $B9, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC

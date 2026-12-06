@@ -115,11 +115,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -431,9 +429,9 @@ f19:
    STA   (gp9),Y
    JSR   fin0@run1
    INC   gs8+3
+   LDA   gs8+2
+   STA   __local_f19__1
    LDA   gs8+1
-   LDX   gs8+2
-   STX   __local_f19__1
    SEC
    SBC   #$01
    STA   __local_f19__0
@@ -487,10 +485,8 @@ f19:
    STA   __zpabi_mix__v_0
    JSR   mix
    LDA   gs8+1
-   LDX   gs8+2
-   STX   __local_f19__0
    ASL
-   LDA   __local_f19__0
+   LDA   gs8+2
    ROL
    STA   gs8+1
    LDA   #$00

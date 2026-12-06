@@ -11,8 +11,6 @@ __local_main__5	EQU	$85
 __local_main__addr_%3	EQU	$86
 __local_main__addr_%9	EQU	$8C
 __local_main__addr_%15	EQU	$92
-__local_f__retval_4	EQU	$99
-__local_f__retval_2	EQU	$9B
 __local_f__0	EQU	$9E
 __local_f__1	EQU	$9F
 
@@ -30,10 +28,6 @@ f:
 
    STA   __local_f__0
    STX   __local_f__1
-   LDY   #$02
-   STY   __local_f__retval_2
-   INY
-   STY   __local_f__retval_4
    LDA   #$01
    LDY   #$00
    STA   (__local_f__0),Y
@@ -42,10 +36,10 @@ f:
    STA   (__local_f__0),Y
    LDY   #$03
    STA   (__local_f__0),Y
-   LDA   __local_f__retval_2
+   LDA   #$02
    DEY
    STA   (__local_f__0),Y
-   LDA   __local_f__retval_4
+   LDA   #$03
    LDY   #$04
    STA   (__local_f__0),Y
    LDA   #$00

@@ -2058,6 +2058,12 @@ void write(::c6502::asdl::Writer& w, const JumpTable& v) {
     w.write_string(e);
   }
   w.end_seq(false, v.targets.empty());
+  w.space();
+  if (v.return_to) {
+    w.write_string((*v.return_to));
+  } else {
+    w.write_none();
+  }
   w.close();
 }
 
@@ -2071,8 +2077,12 @@ static JumpTable read_body_JumpTable(::c6502::asdl::Reader& r) {
   while (!r.end_seq()) {
     f3.push_back(r.read_string());
   }
+  std::optional<std::string> f4;
+  if (!r.read_none()) {
+    f4 = r.read_string();
+  }
   r.close();
-  return JumpTable{std::move(f0), std::move(f1), std::move(f2), std::move(f3)};
+  return JumpTable{std::move(f0), std::move(f1), std::move(f2), std::move(f3), std::move(f4)};
 }
 
 void repr(std::string& out, const JumpTable& v) {
@@ -2094,6 +2104,12 @@ void repr(std::string& out, const JumpTable& v) {
     }
   }
   out += "]";
+  out += ", return_to=";
+  if (v.return_to) {
+    out += ::c6502::pyrepr::string((*v.return_to));
+  } else {
+    out += "None";
+  }
   out += ")";
 }
 
@@ -2124,6 +2140,14 @@ void pretty(std::string& out, const JumpTable& v, int depth) {
     }
     newline(out, depth + 1);
     out += ']';
+  }
+  out += ',';
+  newline(out, depth + 1);
+  out += "return_to=";
+  if (v.return_to) {
+    out += ::c6502::pcpp::py_repr((*v.return_to));
+  } else {
+    out += "None";
   }
   out += ',';
   newline(out, depth);

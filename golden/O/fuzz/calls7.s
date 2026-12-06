@@ -1090,8 +1090,6 @@ f0:
    LDA   __local_f0__6
    EOR   __local_f0__0
    STA   __zpabi_f4__p2_1
-   LDA   __local_f0__5
-   STA   __zpabi_f4__p2_0
    LDA   __local_f0__box4
    STA   __local_f0__p1
    LDA   __local_f0__box4+1
@@ -1100,7 +1098,7 @@ f0:
    CLC
    ADC   __local_f0__p1
    STA   __local_f0__p1
-   LDA   __zpabi_f4__p2_0
+   LDA   __local_f0__5
    ADC   __local_f0__0
    STA   __local_f0__0
    LDA   g0

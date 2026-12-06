@@ -36,16 +36,27 @@ __local_test_static__0	EQU	$9E
 __local_test_auto__1	EQU	$9F
 __local_test_static__1	EQU	$9F
 __local_test_auto__2	EQU	$A0
+__local_test_static__2	EQU	$A0
 __local_test_auto__3	EQU	$A1
+__local_test_static__3	EQU	$A1
 __local_test_auto__autom_13	EQU	$A2
+__local_test_static__4	EQU	$A2
 __local_test_auto__autom_14	EQU	$A3
+__local_test_static__5	EQU	$A3
 __local_test_auto__autom_12	EQU	$A4
+__local_test_static__6	EQU	$A4
 __local_test_auto__autom_11	EQU	$A5
+__local_test_static__7	EQU	$A5
 __local_test_auto__autom_10	EQU	$A6
+__local_test_static__8	EQU	$A6
 __local_test_auto__autom_9	EQU	$A7
+__local_test_static__9	EQU	$A7
 __local_test_auto__autom_8	EQU	$A8
+__local_test_static__10	EQU	$A8
 __local_test_auto__autom_7	EQU	$A9
+__local_test_static__11	EQU	$A9
 __local_test_auto__autom_6	EQU	$AA
+__local_test_static__12	EQU	$AA
 __local_test_auto__autom_5	EQU	$AB
 __local_test_static__13	EQU	$AB
 __local_test_auto__autom_4	EQU	$AC
@@ -78,16 +89,14 @@ __local_accept_params__d_divided_0	EQU	$B6
 ; item accept_params@tail2 section=.text local=true zero=false
 ; item accept_params@tail1 section=.text local=true zero=false
 ; item test_auto section=.text local=false zero=false
-; item test_auto@run5 section=.text local=true zero=false
-; item test_auto@run5@run7 section=.text local=true zero=false
 ; item test_auto@run4 section=.text local=true zero=false
+; item test_auto@run4@run5 section=.text local=true zero=false
 ; item test_auto@run3 section=.text local=true zero=false
+; item test_auto@run2 section=.text local=true zero=false
 ; item test_auto@run1 section=.text local=true zero=false
 ; item test_auto@run0 section=.text local=true zero=false
 ; item test_auto@tail0 section=.text local=true zero=false
 ; item test_static section=.text local=false zero=false
-; item test_static@run6 section=.text local=true zero=false
-; item test_static@run2 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item l section=.data local=true zero=false
 ; item @12.stat section=.bss local=true zero=true
@@ -259,7 +268,7 @@ accept_params@tail1:
 test_auto:
    SUBROUTINE
 
-   JSR   test_auto@run5
+   JSR   test_auto@run4
    STA   __local_test_auto__autom_0
    LDA   HARGS+17
    STA   __local_test_auto__autom_1
@@ -277,7 +286,7 @@ test_auto:
    STA   __local_test_auto__autom_7
    LDA   #$7F
    STA   __local_test_auto__autom_8
-   JSR   test_auto@run3
+   JSR   test_auto@run2
    STA   __local_test_auto__autom_9
    LDA   HARGS+9
    STA   __local_test_auto__autom_10
@@ -367,7 +376,7 @@ test_auto:
    LDA   __local_test_auto__autom_11
    STA   HARGS+2
    LDA   __local_test_auto__autom_12
-   JSR   test_auto@run4
+   JSR   test_auto@run3
    LDY   #$00
    LDA   (__local_test_auto__autom_13),Y
    STA   __zpabi_accept_params__dereferenced_ptr_0
@@ -416,12 +425,12 @@ test_auto:
    ORA   __local_test_auto__0
    JMP   test_auto@tail0
 
-test_auto@run5:
+test_auto@run4:
    SUBROUTINE
 
    JSR   get_double
    JSR   test_auto@run0
-   JSR   test_auto@run5@run7
+   JSR   test_auto@run4@run5
    STY   HARGS+10
    STY   HARGS+11
    STY   HARGS+12
@@ -433,7 +442,7 @@ test_auto@run5:
    LDA   HARGS+16
    RTS
 
-test_auto@run5@run7:
+test_auto@run4@run5:
    SUBROUTINE
 
    LDA   #$00
@@ -442,7 +451,7 @@ test_auto@run5@run7:
    STY   HARGS+9
    RTS
 
-test_auto@run4:
+test_auto@run3:
    SUBROUTINE
 
    STA   HARGS+3
@@ -465,7 +474,7 @@ test_auto@run4:
    STA   __zpabi_accept_params__l_cast_7
    RTS
 
-test_auto@run3:
+test_auto@run2:
    SUBROUTINE
 
    LDA   l
@@ -491,7 +500,7 @@ test_auto@run1:
    SUBROUTINE
 
    STA   HARGS+7
-   JSR   test_auto@run5@run7
+   JSR   test_auto@run4@run5
    STA   HARGS+10
    LDA   #$20
    STA   HARGS+11
@@ -541,7 +550,7 @@ test_auto@tail0:
 test_static:
    SUBROUTINE
 
-   JSR   test_auto@run5
+   JSR   test_auto@run4
    STA   @12.stat
    LDA   HARGS+17
    STA   @12.stat+1
@@ -559,7 +568,7 @@ test_static:
    STA   @12.stat+7
    LDA   #$7F
    STA   @12.stat+8
-   JSR   test_auto@run3
+   JSR   test_auto@run2
    STA   @12.stat+9
    LDA   HARGS+9
    STA   @12.stat+10
@@ -571,42 +580,61 @@ test_static:
    STA   @12.stat+13
    LDA   #>@13.chr
    STA   @12.stat+14
-   JSR   test_static@run2
+   LDA   @12.stat
+   STA   __local_test_static__12
+   LDA   @12.stat+1
+   STA   __local_test_static__11
+   LDA   @12.stat+2
+   STA   __local_test_static__10
+   LDA   @12.stat+3
+   STA   __local_test_static__9
+   LDA   @12.stat+4
+   STA   __local_test_static__8
+   LDA   @12.stat+5
+   STA   __local_test_static__7
+   LDA   @12.stat+6
+   STA   __local_test_static__6
+   LDA   @12.stat+7
+   STA   __local_test_static__5
    CMP   #$42
    BNE   .test_static@jthread@2
-   LDA   __zpabi_accept_params__d_6
+   LDA   __local_test_static__6
    CMP   #$8D
    BNE   .test_static@jthread@2
-   LDA   __zpabi_accept_params__d_5
+   LDA   __local_test_static__7
    CMP   #$1A
    BNE   .test_static@jthread@2
-   LDA   __zpabi_accept_params__d_4
+   LDA   __local_test_static__8
    CMP   #$94
    BNE   .test_static@jthread@2
-   LDA   __zpabi_accept_params__d_3
+   LDA   __local_test_static__9
    CMP   #$A2
    BNE   .test_static@jthread@2
-   LDA   __zpabi_accept_params__d_2
+   LDA   __local_test_static__10
    BNE   .test_static@jthread@2
-   LDA   __zpabi_accept_params__d_1
+   LDA   __local_test_static__11
    BNE   .test_static@jthread@2
-   LDA   __zpabi_accept_params__d_0
+   LDA   __local_test_static__12
    BNE   .test_static@jthread@2
    LDA   @12.stat+8
-   STA   __zpabi_accept_params__c_0
+   STA   __local_test_static__4
    CMP   #$7F
    BNE   .test_static@jthread@2
-   JSR   test_static@run6
+   LDA   @12.stat+9
+   STA   __local_test_static__3
+   LDA   @12.stat+10
+   STA   __local_test_static__2
+   LDA   @12.stat+11
    STA   __local_test_static__1
    LDA   @12.stat+12
    BNE   .test_static@jthread@2
    LDA   __local_test_static__1
    CMP   #$01
    BNE   .test_static@jthread@2
-   LDA   __zpabi_accept_params__l_1
+   LDA   __local_test_static__2
    CMP   #$E2
    BNE   .test_static@jthread@2
-   LDA   __zpabi_accept_params__l_0
+   LDA   __local_test_static__3
    CMP   #$40
    BNE   .test_static@jthread@2
    LDA   @12.stat+13
@@ -621,28 +649,28 @@ test_static:
 .test_static@jthread@2:
    JMP   accept_params@tail1
 .if_end@33:
-   LDA   __zpabi_accept_params__d_7
+   LDA   __local_test_static__5
    CMP   #$42
    BNE   .test_static@jthread@3
-   LDA   __zpabi_accept_params__d_6
+   LDA   __local_test_static__6
    CMP   #$8D
    BNE   .test_static@jthread@3
-   LDA   __zpabi_accept_params__d_5
+   LDA   __local_test_static__7
    CMP   #$1A
    BNE   .test_static@jthread@3
-   LDA   __zpabi_accept_params__d_4
+   LDA   __local_test_static__8
    CMP   #$94
    BNE   .test_static@jthread@3
-   LDA   __zpabi_accept_params__d_3
+   LDA   __local_test_static__9
    CMP   #$A2
    BNE   .test_static@jthread@3
-   LDA   __zpabi_accept_params__d_2
+   LDA   __local_test_static__10
    BNE   .test_static@jthread@3
-   LDA   __zpabi_accept_params__d_1
+   LDA   __local_test_static__11
    BNE   .test_static@jthread@3
-   LDA   __zpabi_accept_params__d_0
+   LDA   __local_test_static__12
    BNE   .test_static@jthread@3
-   LDA   __zpabi_accept_params__c_0
+   LDA   __local_test_static__4
    CMP   #$7F
    BEQ   .if_end@36
 .test_static@jthread@3:
@@ -658,21 +686,21 @@ test_static:
    TXA
    RTS
 .if_end@37:
-   LDA   __zpabi_accept_params__d_0
+   LDA   __local_test_static__12
    STA   HARGS
-   LDA   __zpabi_accept_params__d_1
+   LDA   __local_test_static__11
    STA   HARGS+1
-   LDA   __zpabi_accept_params__d_2
+   LDA   __local_test_static__10
    STA   HARGS+2
-   LDA   __zpabi_accept_params__d_3
+   LDA   __local_test_static__9
    STA   HARGS+3
-   LDA   __zpabi_accept_params__d_4
+   LDA   __local_test_static__8
    STA   HARGS+4
-   LDA   __zpabi_accept_params__d_5
+   LDA   __local_test_static__7
    STA   HARGS+5
-   LDA   __zpabi_accept_params__d_6
+   LDA   __local_test_static__6
    STA   HARGS+6
-   LDA   __zpabi_accept_params__d_7
+   LDA   __local_test_static__5
    JSR   test_auto@run1
    STA   __local_test_static__18
    LDA   HARGS+9
@@ -690,7 +718,7 @@ test_static:
    LDA   @12.stat+11
    STA   HARGS+2
    LDA   @12.stat+12
-   JSR   test_auto@run4
+   JSR   test_auto@run3
    LDA   @12.stat+13
    STA   __local_test_static__13
    LDA   @12.stat+14
@@ -698,46 +726,12 @@ test_static:
    LDY   #$00
    LDA   (__local_test_static__13),Y
    STA   __zpabi_accept_params__dereferenced_ptr_0
-   JSR   test_static@run2
-   LDA   @12.stat+8
-   STA   __zpabi_accept_params__c_0
-   JSR   test_static@run6
-   LDX   @12.stat+12
-   STX   __local_test_static__0
-   LDX   __local_test_static__16
-   STX   __zpabi_accept_params__c_doubled_0
-   LDX   __local_test_static__15
-   STX   __zpabi_accept_params__c_doubled_1
-   LDX   #$00
-   STX   __zpabi_accept_params__dereferenced_ptr_1
-   STX   __zpabi_accept_params__c_1
-   STA   __zpabi_accept_params__l_2
-   LDA   __local_test_static__0
-   STA   __zpabi_accept_params__l_3
-   LDA   __local_test_static__13
-   STA   __zpabi_accept_params__ptr_0
-   LDA   __local_test_static__14
-   STA   __zpabi_accept_params__ptr_1
-   LDX   __local_test_static__17
-   LDA   __local_test_static__18
-   JSR   accept_params
-   STX   __local_test_static__0
-   ORA   __local_test_static__0
-   JMP   test_auto@tail0
-
-test_static@run6:
-   SUBROUTINE
-
-   LDA   @12.stat+9
-   STA   __zpabi_accept_params__l_0
-   LDA   @12.stat+10
-   STA   __zpabi_accept_params__l_1
-   LDA   @12.stat+11
-   RTS
-
-test_static@run2:
-   SUBROUTINE
-
+   LDA   __local_test_static__16
+   STA   __zpabi_accept_params__c_doubled_0
+   LDA   __local_test_static__15
+   STA   __zpabi_accept_params__c_doubled_1
+   LDA   #$00
+   STA   __zpabi_accept_params__dereferenced_ptr_1
    LDA   @12.stat
    STA   __zpabi_accept_params__d_0
    LDA   @12.stat+1
@@ -754,7 +748,28 @@ test_static@run2:
    STA   __zpabi_accept_params__d_6
    LDA   @12.stat+7
    STA   __zpabi_accept_params__d_7
-   RTS
+   LDA   @12.stat+8
+   STA   __zpabi_accept_params__c_0
+   LDA   #$00
+   STA   __zpabi_accept_params__c_1
+   LDA   @12.stat+9
+   STA   __zpabi_accept_params__l_0
+   LDA   @12.stat+10
+   STA   __zpabi_accept_params__l_1
+   LDA   @12.stat+11
+   STA   __zpabi_accept_params__l_2
+   LDA   @12.stat+12
+   STA   __zpabi_accept_params__l_3
+   LDA   __local_test_static__13
+   STA   __zpabi_accept_params__ptr_0
+   LDA   __local_test_static__14
+   STA   __zpabi_accept_params__ptr_1
+   LDX   __local_test_static__17
+   LDA   __local_test_static__18
+   JSR   accept_params
+   STX   __local_test_static__0
+   ORA   __local_test_static__0
+   JMP   test_auto@tail0
 
 main:
    SUBROUTINE

@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "passes/asm_liveness.h"
+#include "passes/asm_operands.h"
 #include "passes/inc_peephole.h"
 
 namespace c6502::passes {
@@ -124,7 +125,7 @@ std::optional<std::vector<ir::Type_instruction>> try_match_two_byte(Instrs instr
     } else if (const auto* j = as<ir::Jump>(x)) {
       refs += j->target == label->name;
     } else if (const auto* t = as<ir::JumpTable>(x)) {
-      for (const auto& target : t->targets) {
+      for (const auto& target : table_labels(*t)) {
         if (target == label->name) {
           ++refs;
           break;

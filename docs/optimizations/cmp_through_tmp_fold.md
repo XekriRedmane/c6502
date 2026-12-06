@@ -139,9 +139,19 @@ alone.
   either with its own `LDY` setup or with Y already loaded). When
   `src` uses Y, `other` must not be a soft-stack or pointer operand,
   because loading one of those emits an `LDY` first.
-- `other` is an immediate, or a `Data` or `ZP` operand that differs
-  from `tmp`. Any indexed, indirect, or soft-stack `other` is
-  rejected, since the pass can't rule out that it addresses `tmp`.
+- `other` is an immediate, a `Data` or `ZP` operand that differs from
+  `tmp`, or an element of a named table indexed by X or Y when `tmp` is
+  a `Data` operand of another name. In a valid program an indexed read
+  of a table stays inside the table, so it can't address `tmp`. The
+  element can't be indexed by Y when `src` is read through a pointer,
+  whose `LDY` would then come after the element's read instead of
+  before it. An indirect or soft-stack `other`, an element of a table
+  with no name (a raw address), and an element when `tmp` is a `ZP`
+  operand are rejected, since the pass can't rule out that they
+  address `tmp`. Ali Baba's `verify_disk_signature`
+  (`examples/ali_baba/input.c`) compares `SCENE_TEXT_DATA[i]` with
+  `DISK_SIGNATURE[i]` through a slot, and the pass makes it `LDA
+  SCENE_TEXT_DATA,X; CMP DISK_SIGNATURE,X`.
 - Dropping the store loses nothing. Either `tmp` is dead after the
   `CMP` on every path, by `asm_dead_store.mem_dead_after`, or `tmp` is
   one of the function's own `__local_*` slots, whose address it never

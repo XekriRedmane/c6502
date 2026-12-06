@@ -331,22 +331,16 @@ f0:
    STA   HARGS+2
    STA   HARGS+3
    LDA   g1
-   LDX   g1+1
-   STX   __local_f0__it_1
-   LDX   g1+2
-   STX   __local_f0__1
-   LDX   g1+3
-   STX   __local_f0__0
    CLC
    ADC   g2
    STA   HARGS+4
-   LDA   __local_f0__it_1
+   LDA   g1+1
    ADC   g2+1
    STA   HARGS+5
-   LDA   __local_f0__1
+   LDA   g1+2
    ADC   g2+2
    STA   HARGS+6
-   LDA   __local_f0__0
+   LDA   g1+3
    ADC   g2+3
    STA   HARGS+7
    LDA   __local_f0__l0_1
@@ -363,7 +357,7 @@ f0:
    LDA   __zpabi_f0__p1_0
    AND   #$07
    TAX
-   LDA   __local_f0__l0_0
+   LDA   HARGS+8
    STA   __local_f0__it_1
    LDA   #$00
    STA   __local_f0__it_0

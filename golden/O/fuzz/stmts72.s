@@ -149,11 +149,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -877,15 +875,9 @@ main:
    INC   __local_main__5
 .carry_inc@4:
    STA   __local_main__3
-   LDA   __local_main__1
-   STA   __local_main__4
-   LDA   __local_main__7
-   STA   __local_main__w35
-   LDA   __local_main__6
-   STA   __local_main__1
    LDA   __local_main__5
    AND   #$01
-   LDX   __local_main__4
+   LDX   __local_main__1
    STX   gs6+1
    LDX   __local_main__3
    STX   gs6+2
@@ -895,9 +887,9 @@ main:
    STX   gs6+4
    LDX   __local_main__l32_3
    STX   gs6+5
-   LDX   __local_main__w35
+   LDX   __local_main__7
    STX   gs6+6
-   LDX   __local_main__1
+   LDX   __local_main__6
    JSR   main@run1
    LDA   __local_main__9
    AND   #$07
@@ -909,38 +901,28 @@ main:
    BEQ   .lb_skip@1
    JMP   .default@24
 .lb_skip@1:
+   LDA   gs6+8
+   STA   __local_main__5
    LDA   gs6+1
-   LDX   gs6+2
-   STX   __local_main__l32_0
-   LDX   gs6+3
-   STX   __local_main__l32_3
-   LDX   gs6+4
-   STX   __local_main__w35
-   LDX   gs6+5
-   STX   __local_main__4
-   LDX   gs6+6
-   STX   __local_main__3
-   LDX   gs6+8
-   STX   __local_main__5
    SEC
    SBC   #$01
    STA   __local_main__0
-   LDA   __local_main__l32_0
+   LDA   gs6+2
    SBC   #$00
    STA   __local_main__l32_0
-   LDA   __local_main__l32_3
+   LDA   gs6+3
    SBC   #$00
    STA   __local_main__l32_3
-   LDA   __local_main__w35
+   LDA   gs6+4
    SBC   #$00
    STA   __local_main__w35
-   LDA   __local_main__4
+   LDA   gs6+5
    SBC   #$00
    STA   __local_main__4
-   LDA   __local_main__3
+   LDA   gs6+6
    SBC   #$00
    STA   __local_main__3
-   LDA   __local_main__1
+   LDA   gs6+7
    SBC   #$00
    STA   __local_main__1
    BCS   .carry_inc@5

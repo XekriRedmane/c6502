@@ -48,6 +48,7 @@
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_operands.h"
 #include "sim/assembler.h"
 
 namespace c6502::passes {
@@ -117,7 +118,7 @@ class FnInfo {
       } else if (const auto* jump = as<ir::Jump>(ins)) {
         refs_[jump->target].push_back(k);
       } else if (const auto* table = as<ir::JumpTable>(ins)) {
-        for (const auto& x : table->targets) {
+        for (const auto& x : table_labels(*table)) {
           refs_[x].push_back(k);
         }
       }

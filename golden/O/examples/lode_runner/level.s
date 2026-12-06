@@ -23,7 +23,6 @@ GUARD_GOLD_TIMER_START_VALUE	EQU	$5F
 GUARD_PATTERNS	EQU	$60
 GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
-__local_access_hi_score_data_from_disk__0	EQU	$80
 __local_compress_and_save_level_data__0	EQU	$80
 __local_load_level__sprite	EQU	$80
 __zpabi_draw_sprite_at_pixel_coords__row	EQU	$80
@@ -659,10 +658,8 @@ access_hi_score_data_from_disk:
    STA   __local_access_hi_score_data_from_disk__differ
    LDX   #$00
 .access_hi_score_data_from_disk@rot@6:
-   LDA   HI_SCORE_DATA_MARKER,X
-   STA   __local_access_hi_score_data_from_disk__0
    LDA   HI_SCORE_MARKER,X
-   EOR   __local_access_hi_score_data_from_disk__0
+   EOR   HI_SCORE_DATA_MARKER,X
    ORA   __local_access_hi_score_data_from_disk__differ
    STA   __local_access_hi_score_data_from_disk__differ
    INX

@@ -6,7 +6,6 @@ __local_main__0	EQU	$80
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
-__local_main__6	EQU	$86
 __local_main__ui	EQU	$8C
 
 ; @zp-link-meta-begin
@@ -20,16 +19,12 @@ main:
    SUBROUTINE
 
    LDA   ul
-   LDX   ul+1
-   STX   __local_main__6
-   LDX   ul+7
-   STX   __local_main__0
    AND   #$18
    STA   ul
-   LDA   __local_main__6
+   LDA   ul+1
    AND   #$FC
    STA   ul+1
-   LDA   __local_main__0
+   LDA   ul+7
    BNE   .jcmp_skip@0
    LDA   ul+6
    BNE   .jcmp_skip@0
@@ -56,7 +51,7 @@ main:
 .if_end@0:
    LDA   #$FF
    STA   ul+1
-   LDA   __local_main__0
+   LDA   ul+7
    BNE   .jcmp_skip@1
    LDA   ul+6
    BNE   .jcmp_skip@1

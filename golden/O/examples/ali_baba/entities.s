@@ -32,7 +32,6 @@ __local_classify_entity_type__1	EQU	$82
 __local_draw_char_at_pos__pos	EQU	$82
 __local_print_entity_name__1	EQU	$82
 __zpabi_adjust_pc_count__delta	EQU	$82
-__local_find_entity_at_pos__link	EQU	$83
 __local_get_entity_fontchar__sprite	EQU	$83
 __local_reorder_char__0	EQU	$83
 __local_find_entity_at_pos__ev	EQU	$84
@@ -554,12 +553,10 @@ find_entity_at_pos:
    LDA   (__local_find_entity_at_pos__ev),Y
    CMP   __local_find_entity_at_pos__pos
    BNE   .if_end@0
-   LDA   __local_find_entity_at_pos__ev
-   STA   __local_find_entity_at_pos__link
    TXA
    ORA   #$80
    TAX
-   LDA   __local_find_entity_at_pos__link
+   LDA   __local_find_entity_at_pos__ev
    RTS
 .if_end@0:
    LDY   #$02

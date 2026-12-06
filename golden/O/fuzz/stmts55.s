@@ -25,7 +25,6 @@ __local_main__7	EQU	$8B
 __local_main__8	EQU	$8C
 __local_f14__1	EQU	$8E
 __local_f14__2	EQU	$8F
-__local_f14__3	EQU	$90
 __local_f14__w18	EQU	$91
 __local_mix__0	EQU	$92
 __local_mix__1	EQU	$93
@@ -84,11 +83,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -300,20 +297,14 @@ f14:
    SUBROUTINE
 
    LDA   ga5
-   LDX   ga5+1
-   STX   __local_f14__2
-   LDX   ga5+2
-   STX   __local_f14__1
-   LDX   ga5+3
-   STX   __zpabi_mix__v_0
    ASL
-   LDA   __local_f14__2
+   LDA   ga5+1
    ROL
    STA   ga5
-   LDA   __local_f14__1
+   LDA   ga5+2
    ROL
    STA   ga5+1
-   LDA   __zpabi_mix__v_0
+   LDA   ga5+3
    ROL
    STA   ga5+2
    LDA   #$00
@@ -342,15 +333,13 @@ f14:
    ASL
    ASL
    TAX
-   LDA   ga5,X
-   STA   __local_f14__3
    LDA   ga5+1,X
    STA   __local_f14__2
    LDA   ga5+2,X
    STA   __local_f14__1
    LDA   ga5+3,X
    STA   __zpabi_mix__v_0
-   LDA   __local_f14__3
+   LDA   ga5,X
    ORA   __local_f14__2
    ORA   __local_f14__1
    ORA   __zpabi_mix__v_0

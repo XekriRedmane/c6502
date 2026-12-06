@@ -80,11 +80,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -355,26 +353,20 @@ main:
    STA   __local_main__l16
 .if_end@3:
    LDA   ga4+4
-   LDX   ga4+5
-   STX   __local_main__1
    SEC
    SBC   #$01
-   STA   __local_main__0
-   LDA   __local_main__1
-   SBC   #$00
-   STA   ga4+5
-   LDA   __local_main__0
+   BCS   .carry_inc@1
+   DEC   ga4+5
+.carry_inc@1:
    STA   ga4+4
    STA   z3
    JMP   .if_end@1
 .if_else@2:
-   LDA   gs5+3
-   STA   __local_main__2
    LDA   gs5+1
    EOR   #$80
    TAX
    JSR   main@run2
-   LDA   __local_main__2
+   LDA   gs5+3
    JSR   f8
    JSR   main@run5
 .if_end@1:

@@ -97,11 +97,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -322,13 +320,13 @@ f12:
    BNE   .inc_done@1
    INC   g2+1
 .inc_done@1:
+   LDA   gs6+2
+   STA   __local_f12__6
+   LDA   gs6+3
+   STA   __local_f12__5
+   LDA   gs6+4
+   STA   __local_f12__4
    LDA   gs6+1
-   LDX   gs6+2
-   STX   __local_f12__6
-   LDX   gs6+3
-   STX   __local_f12__5
-   LDX   gs6+4
-   STX   __local_f12__4
    CLC
    ADC   #$FF
    STA   __local_f12__w18

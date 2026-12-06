@@ -62,9 +62,9 @@ increment_struct:
 
    STA   __local_increment_struct__4
    STX   __local_increment_struct__5
+   LDA   __zpabi_increment_struct__param_0+1
+   STA   __local_increment_struct__3
    LDA   __zpabi_increment_struct__param_0
-   LDX   __zpabi_increment_struct__param_0+1
-   STX   __local_increment_struct__3
    CLC
    ADC   #$01
    BCC   .carry_inc@0
@@ -73,9 +73,9 @@ increment_struct:
    STA   __zpabi_increment_struct__param_0
    LDA   __local_increment_struct__3
    STA   __zpabi_increment_struct__param_0+1
+   LDA   __zpabi_increment_struct__param_0+3
+   STA   __local_increment_struct__3
    LDA   __zpabi_increment_struct__param_0+2
-   LDX   __zpabi_increment_struct__param_0+3
-   STX   __local_increment_struct__3
    CLC
    ADC   #$01
    BCC   .carry_inc@1

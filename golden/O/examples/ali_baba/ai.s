@@ -1172,8 +1172,6 @@ shop_buy_handler:
    LDA   #$09
    STA   __local_shop_buy_handler__2
 .i0_cond_end@55:
-   LDA   SHOP_EFFECT_TABLE,X
-   STA   __local_shop_buy_handler__1
    LDY   #$05
    LDA   (ENTITY_PTR),Y
    LSR
@@ -1181,7 +1179,7 @@ shop_buy_handler:
    LSR
    AND   #$03
    STA   __local_shop_buy_handler__armor
-   LDA   __local_shop_buy_handler__1
+   LDA   SHOP_EFFECT_TABLE,X
    CLC
    ADC   LOCATION_STYLE_BITS
    CLC

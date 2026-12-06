@@ -531,6 +531,10 @@ run_chain:
 .lb_skip@0:
    ASL
    TAY
+   LDA   #>(.loop@0_continue-1)
+   PHA
+   LDA   #<(.loop@0_continue-1)
+   PHA
    LDA   .jtab@1+1,Y
    PHA
    LDA   .jtab@1,Y
@@ -539,66 +543,72 @@ run_chain:
 .jtab@1:
    DC.W  .loop@0_break-1
    DC.W  .case@2-1
-   DC.W  .case@3-1
+   DC.W  move_loop-1
    DC.W  .case@4-1
-   DC.W  .case@5-1
-   DC.W  set_state_fight-1
-   DC.W  .case@7-1
-   DC.W  .case@8-1
-   DC.W  auto_heal-1
+   DC.W  .jtpop@2-1
+   DC.W  .case@6-1
+   DC.W  toggle_sound-1
+   DC.W  init_char_select-1
+   DC.W  .case@9-1
    DC.W  .case@10-1
-   DC.W  .case@11-1
-   DC.W  .case@12-1
-   DC.W  .case@13-1
-   DC.W  .case@14-1
-   DC.W  .case@15-1
-   DC.W  .case@16-1
-   DC.W  resolve_attack-1
-   DC.W  .case@18-1
-   DC.W  .case@19-1
-   DC.W  .case@20-1
-   DC.W  .case@21-1
-   DC.W  .case@22-1
-   DC.W  .case@23-1
-   DC.W  .case@24-1
-   DC.W  .case@25-1
-   DC.W  .case@26-1
-   DC.W  .case@27-1
-   DC.W  .case@28-1
-   DC.W  .case@29-1
-   DC.W  .case@30-1
-   DC.W  .case@31-1
-   DC.W  .case@32-1
-   DC.W  .case@33-1
-   DC.W  .case@34-1
-   DC.W  .case@35-1
-   DC.W  .case@36-1
-   DC.W  .case@37-1
-   DC.W  .case@38-1
-   DC.W  .case@39-1
-   DC.W  .case@40-1
-   DC.W  .case@41-1
-   DC.W  .case@42-1
-   DC.W  .case@43-1
-   DC.W  .case@44-1
-   DC.W  .case@45-1
-   DC.W  .case@46-1
-   DC.W  .case@47-1
-   DC.W  .case@48-1
-   DC.W  .case@49-1
-   DC.W  .case@50-1
-   DC.W  .case@51-1
-   DC.W  retire_character-1
-   DC.W  .case@53-1
-   DC.W  .case@54-1
-   DC.W  .case@55-1
-   DC.W  .case@56-1
-   DC.W  .case@57-1
-   DC.W  .case@58-1
-   DC.W  .case@59-1
+   DC.W  attack_right-1
+   DC.W  attack_left-1
+   DC.W  attack_up-1
+   DC.W  attack_down-1
+   DC.W  find_attack_target-1
+   DC.W  select_someone_else-1
+   DC.W  .case@17-1
+   DC.W  handle_mob_encounter-1
+   DC.W  teardown_input-1
+   DC.W  menu_see_your_lot-1
+   DC.W  menu_check_attack-1
+   DC.W  menu_other_options-1
+   DC.W  menu_game_settings-1
+   DC.W  menu_game_settings_enter-1
+   DC.W  settings_speed_up-1
+   DC.W  settings_speed_down-1
+   DC.W  settings_danger_up-1
+   DC.W  settings_danger_down-1
+   DC.W  menu_attack_target-1
+   DC.W  menu_drop_gold-1
+   DC.W  menu_drop_inc-1
+   DC.W  menu_drop_dec-1
+   DC.W  init_world-1
+   DC.W  slot_inc_enter-1
+   DC.W  slot_dec_enter-1
+   DC.W  enter_save_game_slot-1
+   DC.W  slot_inc_reenter-1
+   DC.W  slot_dec_reenter-1
+   DC.W  enter_scenario_disk-1
+   DC.W  enter_char_select-1
+   DC.W  char_select_init-1
+   DC.W  char_select_next-1
+   DC.W  char_select_prev-1
+   DC.W  char_select_here-1
+   DC.W  char_select_home-1
+   DC.W  start_game_input-1
+   DC.W  continue_game-1
+   DC.W  save_game-1
+   DC.W  cancel_scenario-1
+   DC.W  format_scenario_disk-1
+   DC.W  use_scenario_disk-1
+   DC.W  .case@52-1
+   DC.W  flush_pending_xp-1
+   DC.W  init_drop_gold-1
+   DC.W  adj_drop_inc-1
+   DC.W  adj_drop_dec-1
+   DC.W  drop_gold_exec-1
+   DC.W  shop_buy_handler-1
+   DC.W  browse_handler-1
+.jtpop@2:
+   PLA
+   PLA
+   JMP   .case@5
 .jtdef@0:
    RTS
 .case@2:
+   PLA
+   PLA
    LDA   #$01
    STA   TURN_ACTIVE
    LDY   #$03
@@ -671,6 +681,8 @@ run_chain:
    JSR   move_loop
    JMP   .loop@0_continue
 .case@4:
+   PLA
+   PLA
    LDA   #$00
    STA   TURN_ACTIVE
    JSR   check_and_restrict
@@ -697,157 +709,33 @@ run_chain:
    JMP   start_combat
 .i1_if_else@4:
    JMP   auto_heal
-.case@7:
-   JSR   toggle_sound
-   JMP   .loop@0_continue
-.case@8:
-   JSR   init_char_select
-   JMP   .loop@0_continue
+.case@6:
+   PLA
+   PLA
+   JMP   set_state_fight
+.case@9:
+   PLA
+   PLA
+   JMP   auto_heal
 .case@10:
+   PLA
+   PLA
    LDA   #$14
    JMP   enter_combat_state
-.case@11:
-   JSR   attack_right
-   JMP   .loop@0_continue
-.case@12:
-   JSR   attack_left
-   JMP   .loop@0_continue
-.case@13:
-   JSR   attack_up
-   JMP   .loop@0_continue
-.case@14:
-   JSR   attack_down
-   JMP   .loop@0_continue
-.case@15:
-   JSR   find_attack_target
-   JMP   .loop@0_continue
-.case@16:
-   JSR   select_someone_else
-   JMP   .loop@0_continue
-.case@18:
-   JSR   handle_mob_encounter
-   JMP   .loop@0_continue
+.case@17:
+   PLA
+   PLA
+   JMP   resolve_attack
 .case@19:
    JSR   teardown_input
    JMP   .loop@0_continue
-.case@20:
-   JSR   menu_see_your_lot
-   JMP   .loop@0_continue
-.case@21:
-   JSR   menu_check_attack
-   JMP   .loop@0_continue
-.case@22:
-   JSR   menu_other_options
-   JMP   .loop@0_continue
-.case@23:
-   JSR   menu_game_settings
-   JMP   .loop@0_continue
-.case@24:
-   JSR   menu_game_settings_enter
-   JMP   .loop@0_continue
-.case@25:
-   JSR   settings_speed_up
-   JMP   .loop@0_continue
-.case@26:
-   JSR   settings_speed_down
-   JMP   .loop@0_continue
-.case@27:
-   JSR   settings_danger_up
-   JMP   .loop@0_continue
-.case@28:
-   JSR   settings_danger_down
-   JMP   .loop@0_continue
-.case@29:
-   JSR   menu_attack_target
-   JMP   .loop@0_continue
-.case@30:
-   JSR   menu_drop_gold
-   JMP   .loop@0_continue
-.case@31:
-   JSR   menu_drop_inc
-   JMP   .loop@0_continue
-.case@32:
-   JSR   menu_drop_dec
-   JMP   .loop@0_continue
-.case@33:
-   JSR   init_world
-   JMP   .loop@0_continue
-.case@34:
-   JSR   slot_inc_enter
-   JMP   .loop@0_continue
-.case@35:
-   JSR   slot_dec_enter
-   JMP   .loop@0_continue
-.case@36:
-   JSR   enter_save_game_slot
-   JMP   .loop@0_continue
-.case@37:
-   JSR   slot_inc_reenter
-   JMP   .loop@0_continue
-.case@38:
-   JSR   slot_dec_reenter
-   JMP   .loop@0_continue
-.case@39:
-   JSR   enter_scenario_disk
-   JMP   .loop@0_continue
-.case@40:
-   JSR   enter_char_select
-   JMP   .loop@0_continue
-.case@41:
-   JSR   char_select_init
-   JMP   .loop@0_continue
-.case@42:
-   JSR   char_select_next
-   JMP   .loop@0_continue
-.case@43:
-   JSR   char_select_prev
-   JMP   .loop@0_continue
-.case@44:
-   JSR   char_select_here
-   JMP   .loop@0_continue
-.case@45:
-   JSR   char_select_home
-   JMP   .loop@0_continue
-.case@46:
-   JSR   start_game_input
-   JMP   .loop@0_continue
-.case@47:
-   JSR   continue_game
-   JMP   .loop@0_continue
-.case@48:
-   JSR   save_game
-   JMP   .loop@0_continue
-.case@49:
-   JSR   cancel_scenario
-   JMP   .loop@0_continue
-.case@50:
-   JSR   format_scenario_disk
-   JMP   .loop@0_continue
-.case@51:
-   JSR   use_scenario_disk
-   JMP   .loop@0_continue
-.case@53:
-   JSR   flush_pending_xp
-   JMP   .loop@0_continue
-.case@54:
-   JSR   init_drop_gold
-   JMP   .loop@0_continue
-.case@55:
-   JSR   adj_drop_inc
-   JMP   .loop@0_continue
-.case@56:
-   JSR   adj_drop_dec
-   JMP   .loop@0_continue
-.case@57:
-   JSR   drop_gold_exec
-   JMP   .loop@0_continue
-.case@58:
-   JSR   shop_buy_handler
-   JMP   .loop@0_continue
-.case@59:
-   JSR   browse_handler
-   JMP   .loop@0_continue
+.case@52:
+   PLA
+   PLA
+   JMP   retire_character
 .loop@0_break:
+   PLA
+   PLA
    RTS
 
 move_loop:

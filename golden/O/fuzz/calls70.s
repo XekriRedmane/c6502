@@ -376,10 +376,10 @@ f0:
    LDA   __zpabi_f1__p0_3
    EOR   #$FF
    STA   __local_f0__it_0
-   LDA   __local_f0__5
+   LDA   g0
    ORA   #$01
    STA   HARGS+2
-   LDA   __local_f0__4
+   LDA   g0+1
    STA   HARGS+3
    LDA   __zpabi_f1__p2_0
    STA   HARGS

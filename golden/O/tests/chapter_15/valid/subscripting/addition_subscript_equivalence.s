@@ -149,10 +149,10 @@ main:
    LDA   x+413
    STA   __local_main__6
    STA   __local_main__2
+   LDA   x+414
+   STA   __local_main__j_0
+   STA   __local_main__1
    LDA   x+415
-   LDX   x+414
-   STX   __local_main__j_0
-   STX   __local_main__1
    CMP   x+415
    BNE   .jcmp_skip@4
    LDA   __local_main__j_0

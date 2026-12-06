@@ -374,12 +374,9 @@ f4:
    STA   __local_f4__l1
    STA   __local_f4__compound_literal_0
    STA   __local_f4__compound_literal_1
-   LDA   __local_f4__1
-   STA   __local_f4__2
-   LDA   __local_f4__0
    AND   #$7F
    STA   __zpabi_f5__p0_0
-   LDA   __local_f4__2
+   LDA   __local_f4__1
    SEC
    SBC   __local_f4__9
    LDA   #$00

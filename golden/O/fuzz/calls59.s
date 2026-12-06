@@ -349,16 +349,12 @@ f3:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDX   __local_f3__11
-   STX   __local_f3__4
-   LDX   __local_f3__10
-   STX   __local_f3__3
    AND   #$3F
    STA   __local_f3__0
-   LDA   __local_f3__4
+   LDA   __local_f3__11
    CLC
    SBC   __local_f3__9
-   LDA   __local_f3__3
+   LDA   __local_f3__10
    SBC   __local_f3__8
    LDA   __local_f3__2
    SBC   __local_f3__7

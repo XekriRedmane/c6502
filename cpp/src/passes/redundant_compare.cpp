@@ -97,7 +97,8 @@ LabelRefs refs_with_tables(Instrs instrs) {
   LabelRefs out = label_refs(instrs);
   for (const auto& ins : instrs) {
     if (const auto* t = as<ir::JumpTable>(ins)) {
-      out.table_targets.insert(t->targets.begin(), t->targets.end());
+      const auto names = table_labels(*t);
+      out.table_targets.insert(names.begin(), names.end());
     }
   }
   return out;

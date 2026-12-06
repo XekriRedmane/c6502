@@ -109,11 +109,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -302,17 +300,11 @@ f8:
    ADC   __zpabi_f8__p9_3
    STA   gs6+7
    LDA   ga5+4
-   STA   __zpabi_mix__v_1
-   LDA   ga5+5
-   STA   __zpabi_mix__v_0
-   LDA   __zpabi_mix__v_1
    CLC
    ADC   #$01
-   STA   __zpabi_mix__v_1
-   LDA   __zpabi_mix__v_0
-   ADC   #$00
-   STA   ga5+5
-   LDA   __zpabi_mix__v_1
+   BCC   .carry_inc@3
+   INC   ga5+5
+.carry_inc@3:
    STA   ga5+4
    RTS
 .if_end@0:
@@ -386,8 +378,6 @@ f22:
    STA   __local_f22__0
    LDA   gs6+6
    STA   __local_f22__w28
-   LDA   gs6+7
-   STA   __zpabi_f8__p9_0
    LDA   __local_f22__1
    SEC
    SBC   #$01
@@ -398,9 +388,9 @@ f22:
    LDA   __local_f22__w28
    SBC   #$00
    STA   gs6+6
-   LDA   __zpabi_f8__p9_0
-   SBC   #$00
-   STA   gs6+7
+   BCS   .carry_inc@5
+   DEC   gs6+7
+.carry_inc@5:
    LDA   g1
    CLC
    ADC   __local_f22__1
@@ -416,8 +406,6 @@ f22:
    STX   gs6+2
    AND   #$07
    STA   gs6+3
-   LDA   gs6+4
-   STA   __local_f22__1
    LDA   gs6+1
    STA   __zpabi_f15__p17_0
    LDA   gs6+2
@@ -427,7 +415,7 @@ f22:
    STA   __zpabi_f15__pp18_0
    LDA   #>__local_f22__l26
    STA   __zpabi_f15__pp18_1
-   LDA   __local_f22__1
+   LDA   gs6+4
    JSR   f15
    LDY   #$00
    LDA   (gp7),Y
@@ -635,8 +623,6 @@ f22:
    STA   __local_f22__1
    LDA   gs6+6
    STA   __local_f22__0
-   LDA   gs6+7
-   STA   __local_f22__w28
    LDA   __zpabi_f8__p9_0
    SEC
    SBC   #$01
@@ -647,9 +633,9 @@ f22:
    LDA   __local_f22__0
    SBC   #$00
    STA   gs6+6
-   LDA   __local_f22__w28
-   SBC   #$00
-   STA   gs6+7
+   BCS   .carry_inc@4
+   DEC   gs6+7
+.carry_inc@4:
    LDA   __zpabi_f8__p9_0
    STA   gs6+1
    LDA   __local_f22__1
@@ -727,15 +713,13 @@ main:
    LDA   #$00
    STA   __local_main__l32+2
    STA   __local_main__l32+3
+   LDA   gs6+3
+   STA   __local_main__1
    LDA   gs6+1
-   LDX   gs6+2
-   STX   __local_main__2
-   LDX   gs6+3
-   STX   __local_main__1
    SEC
    SBC   #$01
    STA   __local_main__0
-   LDA   __local_main__2
+   LDA   gs6+2
    SBC   #$00
    BCS   .carry_inc@1
    DEC   __local_main__1

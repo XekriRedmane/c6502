@@ -19,7 +19,7 @@ __zpabi_mix__v_1	EQU	$86
 __zpabi_mix__v_2	EQU	$87
 __zpabi_mix__v_3	EQU	$88
 __local_main__0	EQU	$89
-__local_main__1	EQU	$8A
+__local_main__2	EQU	$8B
 __local_main__3	EQU	$8C
 __local_main__4	EQU	$8D
 __local_main__5	EQU	$8E
@@ -103,11 +103,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -418,13 +416,13 @@ f21:
    STY   gs5+3
    STA   gs5+4
 .if_end@3:
+   LDA   gs5+2
+   STA   __local_f21__2
+   LDA   gs5+3
+   STA   __local_f21__1
+   LDA   gs5+4
+   STA   __local_f21__0
    LDA   gs5+1
-   LDX   gs5+2
-   STX   __local_f21__2
-   LDX   gs5+3
-   STX   __local_f21__1
-   LDX   gs5+4
-   STX   __local_f21__0
    ORA   __local_f21__2
    ORA   __local_f21__1
    ORA   __local_f21__0
@@ -537,7 +535,7 @@ main:
    LDY   #$00
    STA   (gp7),Y
    LDA   __local_main__l27
-   STA   __local_main__1
+   STA   __zpabi_mix__v_0
    BMI   .sx_neg@10
    LDA   #$00
    BEQ   .sx_done@11
@@ -546,11 +544,11 @@ main:
 .sx_done@11:
    STA   __local_main__0
    LDA   g3
-   ORA   __local_main__1
+   ORA   __zpabi_mix__v_0
    STA   __local_main__3
    LDA   g3+1
    ORA   __local_main__0
-   STA   __zpabi_f13__p15_0
+   STA   __local_main__2
    LDA   __local_main__l27
    BMI   .sx_neg@12
    LDA   #$00
@@ -559,11 +557,11 @@ main:
    LDA   #$FF
 .sx_done@13:
    STA   __local_main__0
-   LDA   __local_main__1
+   LDA   __zpabi_mix__v_0
    SEC
    SBC   __local_main__3
    LDA   __local_main__0
-   SBC   __zpabi_f13__p15_0
+   SBC   __local_main__2
    BVC   .cmp_novf@14
    EOR   #$80
 .cmp_novf@14:
@@ -592,7 +590,7 @@ main:
    LDA   gs5+5
    STA   __local_main__3
    LDA   gs5+6
-   STA   __zpabi_f13__p15_0
+   STA   __local_main__2
    LDA   gs5+7
    STA   __local_main__5
    LDA   gs5+8
@@ -601,7 +599,7 @@ main:
    SEC
    SBC   #$01
    STA   gs5+5
-   LDA   __zpabi_f13__p15_0
+   LDA   __local_main__2
    SBC   #$00
    STA   gs5+6
    LDA   __local_main__5
@@ -613,23 +611,23 @@ main:
    TYA
    SEC
    SBC   ga4+1
-   STA   __local_main__1
+   STA   __zpabi_mix__v_0
    LDA   #$01
    SBC   #$00
    STA   __local_main__0
    LDA   __local_main__3
-   EOR   __local_main__1
+   EOR   __zpabi_mix__v_0
    STA   __local_main__3
-   LDA   __zpabi_f13__p15_0
+   LDA   __local_main__2
    EOR   __local_main__0
-   STA   __zpabi_f13__p15_0
+   STA   __local_main__2
    LDA   __local_main__5
-   STA   __local_main__1
+   STA   __zpabi_mix__v_0
    LDA   __local_main__4
    STA   __local_main__0
    LDA   __local_main__3
-   ORA   __zpabi_f13__p15_0
-   ORA   __local_main__1
+   ORA   __local_main__2
+   ORA   __zpabi_mix__v_0
    ORA   __local_main__0
    BNE   .lb_skip@0
    JMP   .switch@20_break
@@ -639,21 +637,21 @@ main:
    STA   __local_main__0
    INY
    LDA   (gp6),Y
-   STA   __local_main__1
+   STA   __zpabi_mix__v_0
    INC   __local_main__0
    BNE   .inc_done@1
-   INC   __local_main__1
+   INC   __zpabi_mix__v_0
 .inc_done@1:
    LDA   __local_main__0
    LDY   #$00
    STA   (gp6),Y
-   LDA   __local_main__1
+   LDA   __zpabi_mix__v_0
    INY
    STA   (gp6),Y
    STA   g2+1
    LDA   __local_main__0
    STA   g2
-   LDA   __local_main__1
+   LDA   __zpabi_mix__v_0
    BMI   .sx_neg@15
    LDA   #$00
    BEQ   .sx_done@16
@@ -678,11 +676,11 @@ main:
    STA   HARGS+3
    JSR   mul16
    LDX   HARGS+5
-   LDA   ga4+3
-   STA   __zpabi_f13__p15_0
    LDA   #$7F
    AND   gs5+1
    STA   __zpabi_f13__p16
+   LDA   ga4+3
+   STA   __zpabi_f13__p15_0
    LDA   #$00
    STA   __zpabi_f13__p15_1
    LDA   #<__local_main__l29
@@ -691,7 +689,7 @@ main:
    STA   __zpabi_f13__pp17_1
    LDA   HARGS+4
    JSR   f13
-   STA   __local_main__1
+   STA   __zpabi_mix__v_0
    TXA
    BMI   .sx_neg@17
    LDA   #$00
@@ -701,8 +699,6 @@ main:
 .sx_done@18:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
-   LDA   __local_main__1
-   STA   __zpabi_mix__v_0
    STX   __zpabi_mix__v_1
    JSR   mix
    LDA   ga4+1

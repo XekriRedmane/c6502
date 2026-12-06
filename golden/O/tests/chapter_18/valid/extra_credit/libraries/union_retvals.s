@@ -241,8 +241,6 @@ __zpabi_test_union_array__u_5	EQU	$85
 __zpabi_test_xmm_and_gp__u_5	EQU	$85
 __zpabi_test_xmm_and_gp_nested__u_5	EQU	$85
 __local_pass_params_and_return_in_mem__result_11	EQU	$86
-__local_return_has_dbl_struct__result_9	EQU	$86
-__local_return_scalar_and_struct__result_2	EQU	$86
 __zpabi_pass_borderline_union__i5_0	EQU	$86
 __zpabi_pass_gp_union_in_memory__two_xmm_6	EQU	$86
 __zpabi_pass_in_mem_first__mem_6	EQU	$86
@@ -537,7 +535,6 @@ __zpabi_test_contains_union_array__u_16	EQU	$90
 __zpabi_test_lotsa_chars__u_16	EQU	$90
 __zpabi_test_lotsa_doubles__u_16	EQU	$90
 __local_return_has_dbl_struct__1	EQU	$91
-__local_return_two_arrs__result_6	EQU	$91
 __zpabi_pass_borderline_union__two_gp_9	EQU	$91
 __zpabi_pass_gp_union_in_memory__one_gp_struct_1	EQU	$91
 __zpabi_pass_in_mem_first__mem_17	EQU	$91
@@ -579,8 +576,6 @@ __zpabi_pass_uneven_union_in_memory__mixed_regs_13	EQU	$95
 __zpabi_pass_unions_and_structs__two_xmm_7	EQU	$95
 __zpabi_test_contains_union_array__u_21	EQU	$95
 __zpabi_test_lotsa_doubles__u_21	EQU	$95
-__local_return_contains_union_array__result_9	EQU	$96
-__local_return_two_arrs__result_1	EQU	$96
 __zpabi_pass_gp_union_in_memory__i2_0	EQU	$96
 __zpabi_pass_in_mem_first__mem_22	EQU	$96
 __zpabi_pass_mixed_reg_in_memory__d3_6	EQU	$96
@@ -627,7 +622,6 @@ __zpabi_pass_mixed_reg_in_memory__d4_4	EQU	$9C
 __zpabi_pass_uneven_union_in_memory__one_gp_4	EQU	$9C
 __zpabi_pass_unions_and_structs__two_xmm_14	EQU	$9C
 __zpabi_test_contains_union_array__u_28	EQU	$9C
-__local_return_contains_union_array__result_2	EQU	$9D
 __zpabi_pass_gp_union_in_memory__i5_1	EQU	$9D
 __zpabi_pass_in_mem_first__mixed_regs_5	EQU	$9D
 __zpabi_pass_mixed_reg_in_memory__d4_5	EQU	$9D
@@ -852,7 +846,6 @@ return_has_dbl_struct:
    LDY   #$00
    TYA
    STA   __local_return_has_dbl_struct__result_8
-   STY   __local_return_has_dbl_struct__result_9
    STA   (__local_return_has_dbl_struct__0),Y
    INY
    STA   (__local_return_has_dbl_struct__0),Y
@@ -876,7 +869,7 @@ return_has_dbl_struct:
    STA   (__local_return_has_dbl_struct__0),Y
    LDY   #$0C
    STA   (__local_return_has_dbl_struct__0),Y
-   LDA   __local_return_has_dbl_struct__result_9
+   LDA   #$00
    LDY   #$09
    STA   (__local_return_has_dbl_struct__0),Y
    INY
@@ -899,14 +892,9 @@ return_two_arrs:
 
    STA   __local_return_two_arrs__16
    STX   __local_return_two_arrs__17
-   LDY   #$00
-   STY   __local_return_two_arrs__result_1
-   DEY
-   STY   __local_return_two_arrs__result_6
    LDA   #$00
-   INY
+   LDY   #$00
    STA   (__local_return_two_arrs__16),Y
-   LDA   __local_return_two_arrs__result_1
    INY
    STA   (__local_return_two_arrs__16),Y
    INY
@@ -919,13 +907,12 @@ return_two_arrs:
    LDA   #$FF
    INY
    STA   (__local_return_two_arrs__16),Y
-   LDY   #$07
+   INY
    STA   (__local_return_two_arrs__16),Y
-   LDA   __local_return_two_arrs__result_6
-   DEY
+   INY
    STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__7
-   LDY   #$08
+   INY
    STA   (__local_return_two_arrs__16),Y
    LDA   __local_return_two_arrs__8
    INY
@@ -955,22 +942,20 @@ return_scalar_and_struct:
 
    STA   __local_return_scalar_and_struct__0
    STX   __local_return_scalar_and_struct__1
-   LDY   #$00
-   STY   __local_return_scalar_and_struct__result_2
    LDA   #$8D
+   LDY   #$00
    STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$00
    INY
    STA   (__local_return_scalar_and_struct__0),Y
-   LDY   #$04
+   INY
    STA   (__local_return_scalar_and_struct__0),Y
-   LDA   __local_return_scalar_and_struct__result_2
-   LDY   #$02
+   INY
    STA   (__local_return_scalar_and_struct__0),Y
    INY
    STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$72
-   LDY   #$05
+   INY
    STA   (__local_return_scalar_and_struct__0),Y
    LDA   #$20
    INY
@@ -1022,27 +1007,22 @@ return_contains_union_array:
 
    STA   __local_return_contains_union_array__0
    STX   __local_return_contains_union_array__1
-   LDY   #$99
-   STY   __local_return_contains_union_array__result_2
-   LDY   #$33
-   STY   __local_return_contains_union_array__result_9
    LDA   #$9A
    LDY   #$00
    STA   (__local_return_contains_union_array__0),Y
    LDA   #$99
    INY
    STA   (__local_return_contains_union_array__0),Y
-   LDY   #$05
+   INY
    STA   (__local_return_contains_union_array__0),Y
-   LDA   __local_return_contains_union_array__result_2
-   LDY   #$02
+   INY
    STA   (__local_return_contains_union_array__0),Y
    INY
    STA   (__local_return_contains_union_array__0),Y
    INY
    STA   (__local_return_contains_union_array__0),Y
    LDA   #$C9
-   LDY   #$06
+   INY
    STA   (__local_return_contains_union_array__0),Y
    LDA   #$BF
    INY
@@ -1050,10 +1030,9 @@ return_contains_union_array:
    LDA   #$33
    INY
    STA   (__local_return_contains_union_array__0),Y
-   LDY   #$0D
+   INY
    STA   (__local_return_contains_union_array__0),Y
-   LDA   __local_return_contains_union_array__result_9
-   LDY   #$09
+   INY
    STA   (__local_return_contains_union_array__0),Y
    INY
    STA   (__local_return_contains_union_array__0),Y
@@ -1062,7 +1041,7 @@ return_contains_union_array:
    INY
    STA   (__local_return_contains_union_array__0),Y
    LDA   #$D3
-   LDY   #$0E
+   INY
    STA   (__local_return_contains_union_array__0),Y
    LDA   #$BF
    INY

@@ -90,11 +90,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -268,11 +266,9 @@ f10:
 .if_end@0:
    DEX
    BNE   .f10@rot@0
-   LDA   gs7+1
-   STA   __local_f10__i18
    LDA   __local_f10__i16
    AND   __zpabi_f10__p12_0
-   AND   __local_f10__i18
+   AND   gs7+1
    JSR   fin1@run0
    INC   __local_f10__i16
    JMP   .loop@0_start

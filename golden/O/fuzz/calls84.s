@@ -364,8 +364,6 @@ f1:
    STA   HARGS+4
    LDA   __zpabi_f1__p2_1
    STA   HARGS+5
-   LDA   __local_f1__12
-   STA   __local_f1__0
    LDA   __local_f1__p0
    STA   HARGS
    LDA   __local_f1__10
@@ -376,7 +374,7 @@ f1:
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+3
-   LDA   __local_f1__0
+   LDA   __local_f1__12
    STA   HARGS+6
    ASL
    LDA   #$00

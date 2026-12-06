@@ -83,11 +83,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -372,10 +370,11 @@ main:
    ASL
    STA   gs5+3
    LDA   gs5+1
-   LDX   gs5+2
-   STX   __local_main__0
    ORA   #$81
    STA   __local_main__1
+   LDA   gs5+2
+   STA   __local_main__0
+   LDA   __local_main__1
    STA   gs5+1
    ORA   __local_main__0
    BNE   .lb_skip@2

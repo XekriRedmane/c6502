@@ -75,8 +75,6 @@ check:
    ROL
    ORA   __zpabi_check__v3
    STA   __local_check__1
-   LDA   __local_check__10
-   STA   __local_check__0
    LDA   __local_check__v0_0
    EOR   #$FE
    STA   __local_check__fail_0
@@ -86,7 +84,7 @@ check:
    LDA   __local_check__1
    SEC
    SBC   __local_check__fail_0
-   LDA   __local_check__0
+   LDA   __local_check__10
    SBC   __local_check__fail_1
    LDA   #$00
    ROL

@@ -110,11 +110,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -393,9 +391,9 @@ f10:
    BCS   .loop@0_break
    ASL   g3
    ASL   g3
+   LDA   ga8+3
+   STA   __local_f10__1
    LDA   ga8+2
-   LDX   ga8+3
-   STX   __local_f10__1
    SEC
    SBC   #$01
    STA   __local_f10__0
@@ -640,9 +638,9 @@ main:
    JSR   fin0@run2
    JMP   .switch@2_break
 .case@6:
+   LDA   ga8+1
+   STA   __zpabi_mix__v_0
    LDA   ga8
-   LDX   ga8+1
-   STX   __zpabi_mix__v_0
    CLC
    ADC   #$81
    BCC   .carry_inc@2

@@ -27,7 +27,6 @@ __local_f18__p19	EQU	$8F
 __local_f10__0	EQU	$92
 __local_f10__1	EQU	$93
 __local_f10__2	EQU	$94
-__local_f10__3	EQU	$95
 __local_f10__p11	EQU	$96
 __local_f10__l16	EQU	$97
 __local_f5__l8	EQU	$99
@@ -91,11 +90,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -270,8 +267,6 @@ f10:
    LDA   HARGS+19
    STA   __zpabi_mix__v_3
    JSR   mix
-   LDA   gs4+1
-   STA   __local_f10__3
    LDA   #$00
    SEC
    SBC   #$80
@@ -282,7 +277,7 @@ f10:
    LDA   #$00
    SBC   #$00
    STA   __local_f10__0
-   LDA   __local_f10__3
+   LDA   gs4+1
    ORA   __local_f10__2
    ORA   __local_f10__1
    ORA   __local_f10__0
@@ -349,9 +344,9 @@ f18:
    LDA   @15.s24
    AND   #$05
    STA   @15.s24
+   LDA   ga3+3
+   STA   __local_f18__p20_1
    LDA   ga3+2
-   LDX   ga3+3
-   STX   __local_f18__p20_1
    SEC
    SBC   #$05
    BCS   .carry_inc@0
@@ -479,11 +474,9 @@ f18:
 .loop@3_break:
    LDA   gs4+2
    STA   __local_f18__p20_1
-   LDA   gs4+3
-   STA   __local_f18__0
    LDA   gs4+1
    STA   __local_f18__l22
-   LDA   __local_f18__0
+   LDA   gs4+3
    BNE   .cmp_true@17
    LDA   __local_f18__p20_1
    CMP   __local_f18__l22
@@ -564,11 +557,9 @@ main:
    JSR   mix
    LDA   g2
    JSR   fin0@run0
-   LDA   gs4+2
-   STA   __zpabi_mix__v_1
    LDA   gs4+3
    STA   __zpabi_mix__v_0
-   LDA   __zpabi_mix__v_1
+   LDA   gs4+2
    SEC
    SBC   #$5A
    STA   __zpabi_mix__v_1

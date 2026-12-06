@@ -269,21 +269,21 @@ test_partial:
    BEQ   .lb_skip@1
    JMP   .and_false@5
 .lb_skip@1:
+   LDA   __local_test_partial__arr+17
+   STA   __local_test_partial__6
+   LDA   __local_test_partial__arr+18
+   STA   __local_test_partial__5
+   LDA   __local_test_partial__arr+19
+   STA   __local_test_partial__4
+   LDA   __local_test_partial__arr+20
+   STA   __local_test_partial__3
+   LDA   __local_test_partial__arr+21
+   STA   __local_test_partial__2
+   LDA   __local_test_partial__arr+22
+   STA   __local_test_partial__1
+   LDA   __local_test_partial__arr+23
+   STA   __local_test_partial__0
    LDA   __local_test_partial__arr+16
-   LDX   __local_test_partial__arr+17
-   STX   __local_test_partial__6
-   LDX   __local_test_partial__arr+18
-   STX   __local_test_partial__5
-   LDX   __local_test_partial__arr+19
-   STX   __local_test_partial__4
-   LDX   __local_test_partial__arr+20
-   STX   __local_test_partial__3
-   LDX   __local_test_partial__arr+21
-   STX   __local_test_partial__2
-   LDX   __local_test_partial__arr+22
-   STX   __local_test_partial__1
-   LDX   __local_test_partial__arr+23
-   STX   __local_test_partial__0
    ORA   __local_test_partial__6
    ORA   __local_test_partial__5
    ORA   __local_test_partial__4
@@ -294,21 +294,21 @@ test_partial:
    BEQ   .lb_skip@0
    JMP   .and_false@5
 .lb_skip@0:
+   LDA   __local_test_partial__arr+25
+   STA   __local_test_partial__6
+   LDA   __local_test_partial__arr+26
+   STA   __local_test_partial__5
+   LDA   __local_test_partial__arr+27
+   STA   __local_test_partial__4
+   LDA   __local_test_partial__arr+28
+   STA   __local_test_partial__3
+   LDA   __local_test_partial__arr+29
+   STA   __local_test_partial__2
+   LDA   __local_test_partial__arr+30
+   STA   __local_test_partial__1
+   LDA   __local_test_partial__arr+31
+   STA   __local_test_partial__0
    LDA   __local_test_partial__arr+24
-   LDX   __local_test_partial__arr+25
-   STX   __local_test_partial__6
-   LDX   __local_test_partial__arr+26
-   STX   __local_test_partial__5
-   LDX   __local_test_partial__arr+27
-   STX   __local_test_partial__4
-   LDX   __local_test_partial__arr+28
-   STX   __local_test_partial__3
-   LDX   __local_test_partial__arr+29
-   STX   __local_test_partial__2
-   LDX   __local_test_partial__arr+30
-   STX   __local_test_partial__1
-   LDX   __local_test_partial__arr+31
-   STX   __local_test_partial__0
    ORA   __local_test_partial__6
    ORA   __local_test_partial__5
    ORA   __local_test_partial__4
@@ -317,21 +317,21 @@ test_partial:
    ORA   __local_test_partial__1
    ORA   __local_test_partial__0
    BNE   .and_false@5
+   LDA   __local_test_partial__arr+33
+   STA   __local_test_partial__6
+   LDA   __local_test_partial__arr+34
+   STA   __local_test_partial__5
+   LDA   __local_test_partial__arr+35
+   STA   __local_test_partial__4
+   LDA   __local_test_partial__arr+36
+   STA   __local_test_partial__3
+   LDA   __local_test_partial__arr+37
+   STA   __local_test_partial__2
+   LDA   __local_test_partial__arr+38
+   STA   __local_test_partial__1
+   LDA   __local_test_partial__arr+39
+   STA   __local_test_partial__0
    LDA   __local_test_partial__arr+32
-   LDX   __local_test_partial__arr+33
-   STX   __local_test_partial__6
-   LDX   __local_test_partial__arr+34
-   STX   __local_test_partial__5
-   LDX   __local_test_partial__arr+35
-   STX   __local_test_partial__4
-   LDX   __local_test_partial__arr+36
-   STX   __local_test_partial__3
-   LDX   __local_test_partial__arr+37
-   STX   __local_test_partial__2
-   LDX   __local_test_partial__arr+38
-   STX   __local_test_partial__1
-   LDX   __local_test_partial__arr+39
-   STX   __local_test_partial__0
    ORA   __local_test_partial__6
    ORA   __local_test_partial__5
    ORA   __local_test_partial__4

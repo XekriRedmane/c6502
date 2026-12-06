@@ -127,7 +127,7 @@ TEST_CASE("redundant_compare drops the test of a join whose every way in set the
     CHECK(run(text) == expect(text));
   }
   SUBCASE("kept at a jump table's target") {
-    const std::string text = kLda + "JumpTable(\"t\" \"Y\" 0 [\"end\"]) " + label("end") + ora0 +
+    const std::string text = kLda + "JumpTable(\"t\" \"Y\" 0 [\"end\"] None) " + label("end") + ora0 +
                              branch("NE", "L") + kRet + label("L") + kRet;
     CHECK(run(text) == expect(text));
   }

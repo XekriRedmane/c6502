@@ -64,11 +64,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -212,15 +210,12 @@ main:
 
    LDA   ga4+2
    STA   __local_main__0
-   LDA   ga4+3
-   STA   __local_main__w15
-   LDA   __local_main__0
    SEC
    SBC   #$01
    STA   ga4+2
-   LDA   __local_main__w15
-   SBC   #$00
-   STA   ga4+3
+   BCS   .carry_inc@0
+   DEC   ga4+3
+.carry_inc@0:
    LDA   __local_main__0
    STA   z3
    LDA   #$00

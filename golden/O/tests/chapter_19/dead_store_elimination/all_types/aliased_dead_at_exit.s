@@ -49,8 +49,8 @@ target:
    LDX   #>__local_target__x
    LDA   #<__local_target__x
    JSR   callee
-   LDA   __local_target__x
    LDX   __local_target__x+1
+   LDA   __local_target__x
    RTS
 
 main:

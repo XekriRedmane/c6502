@@ -11,7 +11,6 @@ __zpabi_f6__pp8_1	EQU	$81
 __local_main__0	EQU	$82
 __zpabi_f20__p21_2	EQU	$82
 __zpabi_f20__p21_3	EQU	$83
-__local_main__2	EQU	$84
 __zpabi_f20__p21_4	EQU	$84
 __zpabi_f20__p21_5	EQU	$85
 __local_main__l26	EQU	$86
@@ -98,11 +97,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -468,14 +465,12 @@ main:
    BNE   .default@21
 .case@18:
 .case@19:
-   LDA   g1
-   STA   __local_main__2
    LDX   g1+1
    LDA   #<__local_main__l26
    STA   __zpabi_f6__pp8_0
    LDA   #>__local_main__l26
    STA   __zpabi_f6__pp8_1
-   LDA   __local_main__2
+   LDA   g1
    JSR   f6
    STA   __zpabi_mix__v_0
    STX   __zpabi_mix__v_1
@@ -581,11 +576,11 @@ main:
    ORA   g1+1
    BEQ   .cond_else@6
    LDA   #$00
-   STA   __local_main__2
+   STA   __zpabi_f13__p15_0
    JMP   .cond_end@7
 .cond_else@6:
    LDA   #$02
-   STA   __local_main__2
+   STA   __zpabi_f13__p15_0
    LDA   #$00
 .cond_end@7:
    ORA   #$00
@@ -596,8 +591,6 @@ main:
    LDA   #$FF
 .sx_done@14:
    STA   __zpabi_f13__p15_3
-   LDA   __local_main__2
-   STA   __zpabi_f13__p15_0
    LDA   #$00
    STA   __zpabi_f13__p15_1
    STA   __zpabi_f13__p15_2

@@ -304,6 +304,7 @@ struct JumpTable {
   std::string index;
   ::c6502::asdl::Int base = 0;
   std::vector<std::string> targets;
+  std::optional<std::string> return_to;
   bool operator==(const JumpTable& other) const;
 };
 struct DecimalArith {
@@ -720,7 +721,8 @@ inline bool JumpTable::operator==(const JumpTable& other) const {
   return table == other.table
       && index == other.index
       && base == other.base
-      && targets == other.targets;
+      && targets == other.targets
+      && return_to == other.return_to;
 }
 inline bool DecimalArith::operator==(const DecimalArith& other) const {
   return subtract == other.subtract

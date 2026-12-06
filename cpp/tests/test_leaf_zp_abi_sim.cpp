@@ -73,4 +73,19 @@ TEST_CASE("leaf_zp_abi sim: a zp_abi caller and its callee get disjoint slots") 
   }
 }
 
+TEST_CASE("leaf_zp_abi sim: a function nothing calls gets slots like a called one") {
+  // `allocate_zp_slots` places the slots of every zp_abi function in the
+  // call graph's topological order, which holds `unused` too, though
+  // nothing calls it. Its sret pointer comes first in its slot symbols
+  // and last in `make_layout`'s addresses, so a function left out of
+  // that order would pair the two lists wrongly.
+  const std::string src = R"c(
+struct P { int a; int b; };
+struct P unused(int pad, int x, int y) { struct P p = {x + pad, y}; return p; }
+struct P make(int pad, int x, int y) { struct P p = {x * 2 + pad, y - 1}; return p; }
+int main(void) { struct P p = make(1, 20, 7); return p.a + p.b; }
+)c";
+  CHECK(sim_return_int(src) == 47);
+}
+
 }  // namespace c6502::suite

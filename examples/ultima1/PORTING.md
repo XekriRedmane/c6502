@@ -162,11 +162,50 @@ From `examples/ultima1`, each unit compiles with
 ```
 
 and each program links with its linker script, `<program>.ld`, which
-places the program where the original's was. An overlay links with
-the library's and the engine's objects, with the overlay's entry at
-`$8956`. When a program's C doesn't fit the original's span yet, the
-script's region runs past it, and the script's comment says by how
-much, so that the loop can bring it back.
+places the program where the original's was.
+
+### Linking
+
+Each region of a linker script is the span the original's program
+occupies, and the link fails with a message when a region's contents
+don't fit. What doesn't fit goes in a region named `over`, at
+`$D000-$FFEF`, which is where ProDOS sits, so that the program can't
+run until `over` is empty. The script assigns units to `over` one by
+one, or one kind of section of a unit at a time (such as
+`engine_modes.o(.rodata .rodata.*)`), and its comment says how many
+bytes `over` holds, which units are there, and by how much each
+region is too small without them. As the loop shrinks the C, units
+move back out of `over`.
+
+An overlay's script, `<overlay>.ld`, is a copy of
+`overlay_template.ld` with its three `EDIT` places filled in. That
+template holds these parts.
+
+- STUPH's and the engine's sections, placed exactly as `resident.ld`
+  places them, so that each has the address it has in `resident.ld`'s
+  link. `engine_boot.o` is left out, because its startup code
+  occupies `$8956`.
+- The stand-in file library, `system_mlib.o` and `prodos_mli.o`, at
+  `$B700` (`mlib.h`).
+- The overlay's own region, from `$8956` to the end of the original
+  overlay. The end is `$8956` plus the size of the overlay's binary in
+  `C:/w/u1orig/`, so OUT, whose `out.bin` is 5,230 bytes, ends at
+  `$9DC4`.
+- The overlay's entry, a function in a section named `.entry`, at
+  `$8956`, where `engine.h` declares `overlay_entry`.
+- `over`, with the sections that `resident.ld` puts there first and
+  the overlay's own after them. The runtime library's helpers,
+  `__zp_init`, and `__spill` follow the overlay's sections in its
+  region.
+
+The overlay links with every object of STUPH and the engine except
+`engine_boot.o`, the stand-in library, and its own objects.
+
+```sh
+c6502cpp compile stuph_banks.o stuph_machine.o stuph_draw.o stuph_input.o \
+    engine_modes.o engine_popups.o engine_state.o engine_strings.o engine_text.o \
+    system_mlib.o prodos_mli.o out_*.o -T out.ld -o out.elf
+```
 
 Compile each unit with `C6502_CHECK_IR=1` in the environment too,
 which checks the compiler's IR after every pass. A compile that fails

@@ -21,9 +21,12 @@
                          page 2 is cleared, so they have to lie between
                          $4000 and $5FFF, which art's size gives them.
 
-    The original's file runs to $5434, and the program has to end below
-    $6000, where the artwork goes. The link fails with a message if a
-    region overflows.
+    The original's file runs to $5434, so the region image, which holds
+    art and high, ends there. What doesn't fit goes in the region over,
+    at $D000-$FFEF, where ProDOS sits, so that the program can't run
+    until over is empty. over holds the decoder and the logo's
+    unpacker, 582 bytes, because image is 473 bytes too small for art
+    and high.
 
     Data in .bss has no separate section and is loaded as zeros with the
     code.
@@ -31,7 +34,8 @@
 MEMORY
 {
     low (rwx) : ORIGIN = 0x1E00, LENGTH = 0x2000 - 0x1E00
-    image (rwx) : ORIGIN = 0x2000, LENGTH = 0x6000 - 0x2000
+    image (rwx) : ORIGIN = 0x2000, LENGTH = 0x5435 - 0x2000
+    over (rwx) : ORIGIN = 0xD000, LENGTH = 0xFFF0 - 0xD000
 }
 
 SECTIONS
@@ -40,9 +44,12 @@ SECTIONS
     .art : { makeindata_art.o(.rodata.art) } > image
     .high : {
         makeindata_art.o(.rodata.title)
-        makeindata.o(.text.high)
-        makeindata_logo.o(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*)
+        makeindata_logo.o(.rodata .rodata.* .data .data.* .bss .bss.*)
     } > image
+    .over 0xD000 : {
+        makeindata.o(.text.high)
+        makeindata_logo.o(.text .text.*)
+    } > over
     .low : {
         *(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*)
     } > low

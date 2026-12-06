@@ -81,9 +81,8 @@ void MON_COUT(uint8_t c [[c6502::in_a]]);
 bool MON_IDROUTINE(void);
 /* Copies the bytes from the address in A1 ($3C-$3D) through the address
  * in A2 ($3E-$3F) to the address in A4 ($42-$43). Y indexes both the
- * source and the destination, and the copy is correct only when Y is 0
- * on entry. */
-[[c6502::zp_abi, c6502::address(0xFE2C)]] void MON_MOVE(void);
+ * source and the destination, so callers pass 0 as y. */
+[[c6502::zp_abi, c6502::address(0xFE2C)]] void MON_MOVE(uint8_t y [[c6502::in_y]]);
 /* MON_SETKBD points the input hook KSW at the keyboard, as IN#0 does,
  * and MON_SETVID points the output hook CSW at the screen, as PR#0
  * does. */

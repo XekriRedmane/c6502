@@ -13,16 +13,16 @@ callee:
 target:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 16 local bytes
+   ; prologue: 0 arg bytes, 21 local bytes
    SEC
    LDA   SSP
-   SBC   #$12
+   SBC   #$17
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$11
+   LDY   #$16
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -56,6 +56,37 @@ target:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   LDY   #$02
+   LDA   (FP),Y
+   LDY   #$08
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   SBC   #$FF
+   INY
+   LDA   (FP),Y
+   SBC   #$00
+   LDA   #$00
+   ROL
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
+   BEQ   .lb_skip@0
+   JMP   .default@4
+.lb_skip@0:
+   LDY   #$01
+   LDA   (FP),Y
+   LDY   #$0B
+   STA   (FP),Y
    CMP   #$01
    BEQ   .cmp_true@0
    LDA   #$00
@@ -63,7 +94,7 @@ target:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$07
+   LDY   #$0C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -73,7 +104,7 @@ target:
    INY
    ORA   (FP),Y
    BNE   .case@1
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    CMP   #$02
    BEQ   .cmp_true@2
@@ -82,7 +113,7 @@ target:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   LDY   #$09
+   LDY   #$0E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -92,7 +123,7 @@ target:
    INY
    ORA   (FP),Y
    BNE   .case@2
-   LDY   #$01
+   LDY   #$0B
    LDA   (FP),Y
    CMP   #$0A
    BEQ   .cmp_true@4
@@ -101,7 +132,7 @@ target:
 .cmp_true@4:
    LDA   #$01
 .cmp_end@5:
-   LDY   #$0B
+   LDY   #$10
    STA   (FP),Y
    LDA   #$00
    INY
@@ -114,7 +145,7 @@ target:
    JMP   .default@4
 .case@1:
    JSR   callee
-   LDY   #$0D
+   LDY   #$12
    STA   (FP),Y
    TXA
    INY
@@ -128,12 +159,12 @@ target:
    PHA
    CLC
    LDA   FP
-   ADC   #$12
+   ADC   #$17
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   LDY   #$16
    LDA   (FP),Y
    TAX
    INY
@@ -149,7 +180,7 @@ target:
    SEC
    LDA   #$00
    SBC   #$02
-   LDY   #$0F
+   LDY   #$14
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -159,7 +190,7 @@ target:
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$10
+   LDY   #$15
    LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
@@ -189,12 +220,12 @@ target:
    PHA
    CLC
    LDA   FP
-   ADC   #$12
+   ADC   #$17
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   LDY   #$16
    LDA   (FP),Y
    TAX
    INY

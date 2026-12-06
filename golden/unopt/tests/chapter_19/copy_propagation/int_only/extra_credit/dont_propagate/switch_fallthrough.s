@@ -6,16 +6,16 @@ DPTR	EQU	$24
 target:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 8 local bytes
+   ; prologue: 2 arg bytes, 13 local bytes
    SEC
    LDA   SSP
-   SBC   #$0A
+   SBC   #$0F
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$09
+   LDY   #$0E
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -31,20 +31,47 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$0C
+   LDY   #$10
    LDA   (FP),Y
-   BNE   .thread@0
+   LDY   #$03
+   STA   (FP),Y
+   LDY   #$11
+   LDA   (FP),Y
+   LDY   #$04
+   STA   (FP),Y
    DEY
    LDA   (FP),Y
+   CLC
+   SBC   #$FF
+   INY
+   LDA   (FP),Y
+   SBC   #$00
+   LDA   #$00
+   ROL
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
+   BEQ   .lb_skip@0
+   JMP   .default@3
+.lb_skip@0:
+   LDY   #$10
+   LDA   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
    CMP   #$01
    BEQ   .cmp_true@0
-.thread@0:
    LDA   #$00
    JMP   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$03
+   LDY   #$08
    STA   (FP),Y
    LDA   #$00
    INY
@@ -54,20 +81,16 @@ target:
    INY
    ORA   (FP),Y
    BNE   .case@1
-   LDY   #$0C
-   LDA   (FP),Y
-   BNE   .thread@1
-   DEY
+   LDY   #$07
    LDA   (FP),Y
    CMP   #$02
-   BEQ   .cmp_true@3
-.thread@1:
+   BEQ   .cmp_true@2
    LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
+   JMP   .cmp_end@3
+.cmp_true@2:
    LDA   #$01
-.cmp_end@4:
-   LDY   #$05
+.cmp_end@3:
+   LDY   #$0A
    STA   (FP),Y
    LDA   #$00
    INY
@@ -97,12 +120,12 @@ target:
    PHA
    CLC
    LDA   FP
-   ADC   #$0C
+   ADC   #$11
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   LDY   #$0E
    LDA   (FP),Y
    TAX
    INY
@@ -118,7 +141,7 @@ target:
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$07
+   LDY   #$0C
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -134,12 +157,12 @@ target:
    PHA
    CLC
    LDA   FP
-   ADC   #$0C
+   ADC   #$11
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   LDY   #$0E
    LDA   (FP),Y
    TAX
    INY

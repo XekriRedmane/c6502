@@ -613,17 +613,17 @@ end
 job tests/chapter_10/valid/extra_credit/switch_on_extern.c
 run ["c6502", "tests/chapter_10/valid/extra_credit/switch_on_extern.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 57f60463a246e037a7e48a363ca8a02df8f239fa6ad66d3a17061f5c68cf9571 3021
+file out.txt sha256 6dba00541b9c3cb184fa4640a49b0799ae78507b7d4f8b57275612d36bd82632 3698
 end
 job tests/chapter_10/valid/extra_credit/switch_skip_extern_decl.c
 run ["c6502", "tests/chapter_10/valid/extra_credit/switch_skip_extern_decl.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 566fa2718386329579499a648f37fd7c70b6762e30eb7009960281a54d2bce45 3312
+file out.txt sha256 75ade69ce76a6267d8affbb771564bf5d8bc0b165cbc084c3c6658e6536f0cd8 3986
 end
 job tests/chapter_10/valid/extra_credit/switch_skip_static_initializer.c
 run ["c6502", "tests/chapter_10/valid/extra_credit/switch_skip_static_initializer.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 a247480ed3b3b9a3fc45604d800bbf71a6d07c0e865d75e35f3d6865834411ae 1842
+file out.txt sha256 9e8f43fe02ffab9934a7819369e26165bad6b94055f36e52cf56c9cfc088778e 2521
 end
 job tests/chapter_10/valid/multiple_static_file_scope_vars.c
 run ["c6502", "tests/chapter_10/valid/multiple_static_file_scope_vars.c", "--tac", "-o", "out.txt"]
@@ -3958,7 +3958,7 @@ end
 job tests/chapter_18/valid/extra_credit/other_features/struct_decl_in_switch_statement.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/struct_decl_in_switch_statement.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 2cdb70e075907c63756b344053ab5a7b3f3c5f9ebd4385d4696f6fa1a55edf19 10126
+file out.txt sha256 b1c39955ab77b901391374bfc8a2e34c042b52cba6f3b2008c839a44cc78fa1c 10806
 end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c", "--tac", "-o", "out.txt"]
@@ -4703,7 +4703,7 @@ end
 job tests/chapter_19/copy_propagation/int_only/extra_credit/dont_propagate/switch_fallthrough.c
 run ["c6502", "tests/chapter_19/copy_propagation/int_only/extra_credit/dont_propagate/switch_fallthrough.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 5ff09842d735a009bd278ac08272c97ca89a51452525f036fbb873e248417f3b 2597
+file out.txt sha256 0958fceebcd91c38e230ad381d3e52826bafd81f4e98ffea55a6d24ef18a41fd 3271
 end
 job tests/chapter_19/copy_propagation/int_only/extra_credit/goto_define.c
 run ["c6502", "tests/chapter_19/copy_propagation/int_only/extra_credit/goto_define.c", "--tac", "-o", "out.txt"]
@@ -4718,12 +4718,12 @@ end
 job tests/chapter_19/copy_propagation/int_only/extra_credit/propagate_from_default.c
 run ["c6502", "tests/chapter_19/copy_propagation/int_only/extra_credit/propagate_from_default.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 1728756aec087a3a4555d0151a3916722e0fe17fef791dc35bfba9542cdf7d2e 5127
+file out.txt sha256 1eca5f456e2722dcefec98e7000886b51a954c1183168567e0ad5f63f8d45956 5803
 end
 job tests/chapter_19/copy_propagation/int_only/extra_credit/propagate_into_case.c
 run ["c6502", "tests/chapter_19/copy_propagation/int_only/extra_credit/propagate_into_case.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 f5a07dd633aab2370b9dbf338325ade0dbd320921e2f4f7727f827b4d25543d7 4143
+file out.txt sha256 2f78f52666c1d4aa9543cce229077aa781582f0432dce124c0b33e95556144c0 4817
 end
 job tests/chapter_19/copy_propagation/int_only/fig_19_8.c
 run ["c6502", "tests/chapter_19/copy_propagation/int_only/fig_19_8.c", "--tac", "-o", "out.txt"]
@@ -5023,7 +5023,7 @@ end
 job tests/chapter_19/unreachable_code_elimination/extra_credit/dead_in_switch_body.c
 run ["c6502", "tests/chapter_19/unreachable_code_elimination/extra_credit/dead_in_switch_body.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 2e8bf128333a8ddfb2ce5173753628e96584a23beb2749098cb4284fd430375d 4237
+file out.txt sha256 75aab7737c7126a115770852a89c2569214cfc267fa34c252fb894098c1537be 4913
 end
 job tests/chapter_19/unreachable_code_elimination/extra_credit/goto_skips_over_code.c
 run ["c6502", "tests/chapter_19/unreachable_code_elimination/extra_credit/goto_skips_over_code.c", "--tac", "-o", "out.txt"]
@@ -5038,7 +5038,7 @@ end
 job tests/chapter_19/unreachable_code_elimination/extra_credit/unreachable_switch_body.c
 run ["c6502", "tests/chapter_19/unreachable_code_elimination/extra_credit/unreachable_switch_body.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 e094e5c482b83c15043db306706796b8ab9c1ddd6d4f474672a294e3dbe70ebf 4586
+file out.txt sha256 f679a2edb301d7d8e33f8cc7f1e7a3acfdc82be552e9eb63265dacea11c2e498 5262
 end
 job tests/chapter_19/unreachable_code_elimination/infinite_loop.c
 run ["c6502", "tests/chapter_19/unreachable_code_elimination/infinite_loop.c", "--tac", "-o", "out.txt"]
@@ -5203,7 +5203,7 @@ end
 job tests/chapter_19/whole_pipeline/int_only/extra_credit/evaluate_switch.c
 run ["c6502", "tests/chapter_19/whole_pipeline/int_only/extra_credit/evaluate_switch.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 9586945b88767a088a6a70f91ba1b28fe695ce235b2da7f617600c39faa01bec 4130
+file out.txt sha256 9023d0b8e7f2a394665f6a35d0a2ee2d25d473443ba5077b179264ce52ac70bb 4795
 end
 job tests/chapter_19/whole_pipeline/int_only/extra_credit/fold_bitwise_compound_assignment.c
 run ["c6502", "tests/chapter_19/whole_pipeline/int_only/extra_credit/fold_bitwise_compound_assignment.c", "--tac", "-o", "out.txt"]
@@ -6923,7 +6923,7 @@ end
 job tests/chapter_8/valid/extra_credit/loop_in_switch.c
 run ["c6502", "tests/chapter_8/valid/extra_credit/loop_in_switch.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 799f860d19616e3526885f976ed65a2e80403acc8ff8572f83e37ff7780eb580 4027
+file out.txt sha256 cd268141b71ebd50679b902cf54ac9555e495d228fc60930031d15f87a4910aa 4701
 end
 job tests/chapter_8/valid/extra_credit/post_exp_incr.c
 run ["c6502", "tests/chapter_8/valid/extra_credit/post_exp_incr.c", "--tac", "-o", "out.txt"]
@@ -6943,7 +6943,7 @@ end
 job tests/chapter_8/valid/extra_credit/switch_break.c
 run ["c6502", "tests/chapter_8/valid/extra_credit/switch_break.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 632a15ad60b30d4f2367ddc8a9857b84119f014e43279719dc5a66fc7ffd1a80 1895
+file out.txt sha256 92bbe0aad7ed0f83e4b8f335905f4ca61e60ee1d963cd920ef347fce14a18511 2574
 end
 job tests/chapter_8/valid/extra_credit/switch_decl.c
 run ["c6502", "tests/chapter_8/valid/extra_credit/switch_decl.c", "--tac", "-o", "out.txt"]
@@ -6953,7 +6953,7 @@ end
 job tests/chapter_8/valid/extra_credit/switch_default.c
 run ["c6502", "tests/chapter_8/valid/extra_credit/switch_default.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 bda9b29c104fac3742689a972ae110f672349b9d2070872f457b7e8f5ef5b58d 2577
+file out.txt sha256 2b6c77c58d00373bd6b0c6771bac7e8a58d9e6a713d663c4218cda25d4bdd146 3251
 end
 job tests/chapter_8/valid/extra_credit/switch_default_fallthrough.c
 run ["c6502", "tests/chapter_8/valid/extra_credit/switch_default_fallthrough.c", "--tac", "-o", "out.txt"]
@@ -6988,7 +6988,7 @@ end
 job tests/chapter_8/valid/extra_credit/switch_in_loop.c
 run ["c6502", "tests/chapter_8/valid/extra_credit/switch_in_loop.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 afe161164f349d24e406a2cd2c67ffec6fe16059127ba3f407e97e2a3ea151b9 6624
+file out.txt sha256 5d564a92bca89289a4ae331857c20fecc1bd5a6168c289ee1c6eba97f0d733a1 7305
 end
 job tests/chapter_8/valid/extra_credit/switch_nested_cases.c
 run ["c6502", "tests/chapter_8/valid/extra_credit/switch_nested_cases.c", "--tac", "-o", "out.txt"]
@@ -7013,7 +7013,7 @@ end
 job tests/chapter_8/valid/extra_credit/switch_not_taken.c
 run ["c6502", "tests/chapter_8/valid/extra_credit/switch_not_taken.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 454c00407d43e6834aef4ad41288d2f71b40996971c9c033823ad429c8b6f6f4 2267
+file out.txt sha256 407b5b593d2891e9b5aad86a11725cb04f2eed94eeaf3fd255e488eb42f49bf4 2946
 end
 job tests/chapter_8/valid/extra_credit/switch_single_case.c
 run ["c6502", "tests/chapter_8/valid/extra_credit/switch_single_case.c", "--tac", "-o", "out.txt"]

@@ -6,16 +6,16 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 4 local bytes
+   ; prologue: 0 arg bytes, 9 local bytes
    SEC
    LDA   SSP
-   SBC   #$06
+   SBC   #$0B
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$05
+   LDY   #$0A
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -25,18 +25,42 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   a+1
-   BNE   .thread@0
    LDA   a
+   LDY   #$01
+   STA   (FP),Y
+   LDA   a+1
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   SBC   #$FF
+   INY
+   LDA   (FP),Y
+   SBC   #$00
+   LDA   #$00
+   ROL
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
+   BNE   .switch@0_break
+   LDA   a
+   INY
+   STA   (FP),Y
    CMP   #$01
    BEQ   .cmp_true@0
-.thread@0:
    LDA   #$00
    JMP   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$01
+   LDY   #$06
    STA   (FP),Y
    LDA   #$00
    INY
@@ -46,18 +70,16 @@ main:
    INY
    ORA   (FP),Y
    BNE   .case@1
-   LDA   a+1
-   BNE   .thread@1
-   LDA   a
+   LDY   #$05
+   LDA   (FP),Y
    CMP   #$03
-   BEQ   .cmp_true@3
-.thread@1:
+   BEQ   .cmp_true@2
    LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
+   JMP   .cmp_end@3
+.cmp_true@2:
    LDA   #$01
-.cmp_end@4:
-   LDY   #$03
+.cmp_end@3:
+   LDY   #$08
    STA   (FP),Y
    LDA   #$00
    INY
@@ -82,12 +104,12 @@ main:
    PHA
    CLC
    LDA   FP
-   ADC   #$06
+   ADC   #$0B
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   LDY   #$0A
    LDA   (FP),Y
    TAX
    INY
@@ -109,12 +131,12 @@ main:
    PHA
    CLC
    LDA   FP
-   ADC   #$06
+   ADC   #$0B
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   LDY   #$0A
    LDA   (FP),Y
    TAX
    INY

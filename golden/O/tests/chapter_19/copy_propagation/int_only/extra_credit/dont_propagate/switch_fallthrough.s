@@ -18,14 +18,10 @@ target:
 
    STA   __local_target__flag_0
    TXA
-   BNE   .jcmp_skip@0
+   BNE   .default@3
    LDA   __local_target__flag_0
    CMP   #$01
    BEQ   .case@1
-.jcmp_skip@0:
-   TXA
-   BNE   .default@3
-   LDA   __local_target__flag_0
    CMP   #$02
    BEQ   .target@asm_ssa_split@0
    BNE   .default@3

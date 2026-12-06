@@ -27,20 +27,12 @@ target:
 
    STA   __local_target__x_0
    TXA
-   BNE   .jcmp_skip@0
+   BNE   .default@4
    LDA   __local_target__x_0
    CMP   #$01
    BEQ   .case@1
-.jcmp_skip@0:
-   TXA
-   BNE   .jcmp_skip@1
-   LDA   __local_target__x_0
    CMP   #$02
    BEQ   .case@2
-.jcmp_skip@1:
-   TXA
-   BNE   .default@4
-   LDA   __local_target__x_0
    CMP   #$03
    BEQ   .case@3
    BNE   .default@4

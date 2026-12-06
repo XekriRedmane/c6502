@@ -17,6 +17,69 @@ using EK = c99::Kind_exp;
 const char kSaveThroughPointer[] =
     "`[[c6502::save_hardware_stack]]` can't apply to a call through a function pointer";
 
+// Returns the unsigned type of the switch's promoted control when the
+// switch can compare the control's low byte with each case, after one
+// test that the bytes above it are zero. That takes two cases or more,
+// every case value from 0 to 255, and a control of 2 bytes or more read
+// from an object or returned by a call. A promoted byte is left out,
+// since the comparison narrowing already sees through its extend. So is
+// a computed control, such as `(x >> 5)` or `(a || b) & 7`, whose small
+// range the optimizer uses to fold the comparisons. The test of the high
+// bytes would stay there as `x > 255` on a byte, which no pass folds.
+std::optional<Type> byte_switch_type(const c99::SwitchStmt& s) {
+  if (s.cases.size() < 2 || !s.promoted_type) {
+    return std::nullopt;
+  }
+  const c99::Type_exp* control = &s.control;
+  for (;;) {
+    const std::optional<Type>& t = data_type_of(*control);
+    if (!t || !is_integer_type(*t) || byte_width_of(*t) == 1) {
+      return std::nullopt;
+    }
+    const auto* cast = std::get_if<c99::Cast>(control);
+    if (cast == nullptr) {
+      break;
+    }
+    control = &*cast->exp;
+  }
+  switch (c99::kind(*control)) {
+    case EK::Var:
+    case EK::Dot:
+    case EK::Arrow:
+    case EK::Dereference:
+    case EK::Subscript:
+    case EK::FunctionCall:
+    case EK::IndirectCall:
+      break;
+    default:
+      return std::nullopt;
+  }
+  std::optional<Type> unsigned_type;
+  switch (c99::kind(*s.promoted_type)) {
+    case c99::Kind_data_type::Int:
+    case c99::Kind_data_type::UInt:
+      unsigned_type = Type{c99::UInt{}};
+      break;
+    case c99::Kind_data_type::Long:
+    case c99::Kind_data_type::ULong:
+      unsigned_type = Type{c99::ULong{}};
+      break;
+    case c99::Kind_data_type::LongLong:
+    case c99::Kind_data_type::ULongLong:
+      unsigned_type = Type{c99::ULongLong{}};
+      break;
+    default:
+      return std::nullopt;
+  }
+  for (const c99::Type_switch_case& c : s.cases) {
+    const std::optional<asdl::Int> v = const_int_or_none(&c.value);
+    if (!v || *v < 0 || *v > 255) {
+      return std::nullopt;
+    }
+  }
+  return unsigned_type;
+}
+
 // Calls `f` on each operand of `e` that is a field of its own (a list
 // of arguments or items isn't), in the order of the fields, for the
 // expressions whose operands are all evaluated before the operator.
@@ -233,16 +296,37 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
       // the body the switch's base label, so the `_break` suffix
       // matches. The type checker made each case's value a constant of
       // the promoted control type, so the comparisons are at one width.
+      // When every case fits in a byte, a control above 255 jumps to the
+      // default first, and the comparisons are of the control's low
+      // byte, so a compare chain tests the high bytes once and not at
+      // each case.
       const auto& s = std::get<c99::SwitchStmt>(stmt);
       const std::string brk = break_label(s.label);
-      const Val t_val = translate_value(s.control, instrs);
+      const std::string fallback = s.default_label ? *s.default_label : brk;
+      Val t_val = translate_value(s.control, instrs);
+      const std::optional<Type> byte_switch = byte_switch_type(s);
+      if (byte_switch) {
+        tac::Var u = temp_var(*byte_switch);
+        instrs.push_back(tac::Copy{.src = t_val, .dst = u});
+        tac::Var above = temp_var(Type{c99::Int{}});
+        instrs.push_back(tac::Binary{.op = tac::GreaterThan{},
+                                     .src1 = u,
+                                     .src2 = tac_const_val(*byte_switch, 255),
+                                     .dst = above});
+        instrs.push_back(tac::JumpIfTrue{.condition = above, .target = fallback});
+        tac::Var low = temp_var(Type{c99::UChar{}});
+        instrs.push_back(tac::Truncate{.src = t_val, .dst = low});
+        t_val = low;
+      }
       for (const c99::Type_switch_case& c : s.cases) {
-        const Val case_val = translate_value(c.value, instrs);
+        const Val case_val =
+            byte_switch ? tac_const_val(Type{c99::UChar{}}, *const_int_or_none(&c.value))
+                        : translate_value(c.value, instrs);
         tac::Var eq_temp = temp_var(Type{c99::Int{}});
         instrs.push_back(tac::Binary{.op = tac::Equal{}, .src1 = t_val, .src2 = case_val, .dst = eq_temp});
         instrs.push_back(tac::JumpIfTrue{.condition = eq_temp, .target = c.label});
       }
-      instrs.push_back(tac::Jump{.target = s.default_label ? *s.default_label : brk});
+      instrs.push_back(tac::Jump{.target = fallback});
       translate_statement(*s.body, instrs);
       instrs.push_back(tac::Label{.name = brk});
       return;

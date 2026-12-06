@@ -18,16 +18,12 @@ main:
    SUBROUTINE
 
    LDA   #$00
-   BNE   .jcmp_skip@0
-   LDA   #$01
-   CMP   #$01
-   BEQ   .case@1
-.jcmp_skip@0:
-   LDA   #$00
    BEQ   .lb_skip@0
    JMP   .default@3
 .lb_skip@0:
    LDA   #$01
+   CMP   #$01
+   BEQ   .case@1
    CMP   #$02
    BEQ   .case@2
    JMP   .default@3

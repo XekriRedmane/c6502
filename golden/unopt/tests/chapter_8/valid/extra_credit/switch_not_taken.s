@@ -6,16 +6,16 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 8 local bytes
+   ; prologue: 0 arg bytes, 13 local bytes
    SEC
    LDA   SSP
-   SBC   #$0A
+   SBC   #$0F
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$09
+   LDY   #$0E
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -33,13 +33,45 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   LDY   #$03
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$04
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   CLC
+   SBC   #$FF
+   INY
+   LDA   (FP),Y
+   SBC   #$00
+   LDA   #$00
+   ROL
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
+   BEQ   .lb_skip@0
+   JMP   .switch@0_break
+.lb_skip@0:
+   LDY   #$01
+   LDA   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   CMP   #$00
    BEQ   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$03
+   LDY   #$08
    STA   (FP),Y
    LDA   #$00
    INY
@@ -49,7 +81,7 @@ main:
    INY
    ORA   (FP),Y
    BNE   .case@1
-   LDY   #$01
+   LDY   #$07
    LDA   (FP),Y
    CMP   #$02
    BEQ   .cmp_true@2
@@ -58,7 +90,7 @@ main:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   LDY   #$05
+   LDY   #$0A
    STA   (FP),Y
    LDA   #$00
    INY
@@ -68,7 +100,7 @@ main:
    INY
    ORA   (FP),Y
    BNE   .case@2
-   LDY   #$01
+   LDY   #$07
    LDA   (FP),Y
    CMP   #$03
    BEQ   .cmp_true@4
@@ -77,7 +109,7 @@ main:
 .cmp_true@4:
    LDA   #$01
 .cmp_end@5:
-   LDY   #$07
+   LDY   #$0C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -98,12 +130,12 @@ main:
    PHA
    CLC
    LDA   FP
-   ADC   #$0A
+   ADC   #$0F
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   LDY   #$0E
    LDA   (FP),Y
    TAX
    INY
@@ -125,12 +157,12 @@ main:
    PHA
    CLC
    LDA   FP
-   ADC   #$0A
+   ADC   #$0F
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   LDY   #$0E
    LDA   (FP),Y
    TAX
    INY
@@ -152,12 +184,12 @@ main:
    PHA
    CLC
    LDA   FP
-   ADC   #$0A
+   ADC   #$0F
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   LDY   #$0E
    LDA   (FP),Y
    TAX
    INY
@@ -179,12 +211,12 @@ main:
    PHA
    CLC
    LDA   FP
-   ADC   #$0A
+   ADC   #$0F
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   LDY   #$0E
    LDA   (FP),Y
    TAX
    INY

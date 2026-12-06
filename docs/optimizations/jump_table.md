@@ -108,7 +108,13 @@ IRs, which `asm_emit` and the simulator's assembler write out.
 
 - A case that reads A, which still holds the value in the chain.
 - A chain whose compares aren't all of A with constants, such as the
-  2-byte compares of a switch on an `int`.
+  2-byte compares of a switch on an `int` with a case above 255 or
+  below 0. When every case is from 0 to 255 and the control is read
+  from an object or returned by a call, `c99_to_tac` makes the switch
+  on an `int`, a `long`, or their unsigned types jump to the default
+  when the control is above 255, and compares the control's low byte
+  with the cases (`byte_switch_type` in cpp/src/c99_to_tac_exp.cpp).
+  That chain is of bytes, and a table takes it.
 - The unoptimized pipeline.
 
 ## Related

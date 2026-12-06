@@ -4,7 +4,7 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 
 ; @zp-link-meta-begin
-; def main params= locals= indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def update_x params= locals= indirect=false in_cycle=false
 ; call main -> update_x
 ; item main section=.text local=false zero=false
@@ -17,17 +17,12 @@ main:
    SUBROUTINE
 
    JSR   update_x
-   LDA   x
-   ORA   x+1
-   BEQ   .case@1
    LDA   x+1
    BNE   .default@4
    LDA   x
+   BEQ   .case@1
    CMP   #$01
    BEQ   .case@2
-   LDA   x+1
-   BNE   .default@4
-   LDA   x
    CMP   #$04
    BEQ   .case@3
    BNE   .default@4

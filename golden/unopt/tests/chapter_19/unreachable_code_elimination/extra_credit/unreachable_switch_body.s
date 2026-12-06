@@ -6,16 +6,16 @@ DPTR	EQU	$24
 target:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 16 local bytes
+   ; prologue: 2 arg bytes, 21 local bytes
    SEC
    LDA   SSP
-   SBC   #$12
+   SBC   #$17
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$11
+   LDY   #$16
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -30,11 +30,11 @@ target:
    LDY   #$01
    LDA   (FP),Y
    SEC
-   LDY   #$13
+   LDY   #$18
    SBC   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   LDY   #$14
+   LDY   #$19
    SBC   (FP),Y
    BVC   .cmp_novf@0
    EOR   #$80
@@ -51,23 +51,50 @@ target:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .loop@1_break
-.lb_skip@0:
+.lb_skip@1:
+   LDY   #$01
+   LDA   (FP),Y
+   LDY   #$05
+   STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   BNE   .thread@0
+   LDY   #$06
+   STA   (FP),Y
    DEY
    LDA   (FP),Y
+   CLC
+   SBC   #$FF
+   INY
+   LDA   (FP),Y
+   SBC   #$00
+   LDA   #$00
+   ROL
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
+   BEQ   .lb_skip@0
+   JMP   .default@5
+.lb_skip@0:
+   LDY   #$01
+   LDA   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
    CMP   #$01
    BEQ   .cmp_true@1
-.thread@0:
    LDA   #$00
    JMP   .cmp_end@2
 .cmp_true@1:
    LDA   #$01
 .cmp_end@2:
-   LDY   #$05
+   LDY   #$0A
    STA   (FP),Y
    LDA   #$00
    INY
@@ -77,20 +104,16 @@ target:
    INY
    ORA   (FP),Y
    BNE   .case@3
-   LDY   #$02
-   LDA   (FP),Y
-   BNE   .thread@1
-   DEY
+   LDY   #$09
    LDA   (FP),Y
    CMP   #$02
-   BEQ   .cmp_true@4
-.thread@1:
+   BEQ   .cmp_true@3
    LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
+   JMP   .cmp_end@4
+.cmp_true@3:
    LDA   #$01
-.cmp_end@5:
-   LDY   #$07
+.cmp_end@4:
+   LDY   #$0C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -105,7 +128,7 @@ target:
    LDA   @1.x
    CLC
    ADC   #$01
-   LDY   #$09
+   LDY   #$0E
    STA   (FP),Y
    LDA   @1.x+1
    ADC   #$00
@@ -121,7 +144,7 @@ target:
    LDA   @1.x
    CLC
    ADC   #$02
-   LDY   #$0B
+   LDY   #$10
    STA   (FP),Y
    LDA   @1.x+1
    ADC   #$00
@@ -144,7 +167,7 @@ target:
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4
-   LDY   #$0D
+   LDY   #$12
    STA   (FP),Y
    LDA   HARGS+5
    INY
@@ -159,18 +182,18 @@ target:
    LDA   (FP),Y
    CLC
    ADC   #$01
-   LDY   #$0F
+   LDY   #$14
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
    ADC   #$00
-   LDY   #$10
+   LDY   #$15
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$10
+   LDY   #$15
    LDA   (FP),Y
    LDY   #$02
    STA   (FP),Y
@@ -185,12 +208,12 @@ target:
    PHA
    CLC
    LDA   FP
-   ADC   #$14
+   ADC   #$19
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   LDY   #$16
    LDA   (FP),Y
    TAX
    INY
@@ -212,12 +235,12 @@ target:
    PHA
    CLC
    LDA   FP
-   ADC   #$14
+   ADC   #$19
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   LDY   #$16
    LDA   (FP),Y
    TAX
    INY

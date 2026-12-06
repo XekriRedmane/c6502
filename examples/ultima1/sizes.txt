@@ -107,6 +107,53 @@ cas_main.c    cas  NPC_GLYPH
 cas_king.c    cas  CASTLE_COL
 
 program dng 0x8956
+dng_main.c     dng  DNG_ENTRY
+dng_view.c     dng  DNG_DRAW       DNG_MARCH
+dng_gen.c      dng  DNG_GEN
+dng_main.c     dng  DNG_PROMPT     MOVE_FWD
+-              dng  DEAD_HOOK      MOVE_XY        # unreferenced in DNG
+dng_main.c     dng  PASS_CMD
+dng_combat.c   dng  ATTACK_CMD     TREASURE
+dng_main.c     dng  KLIMB_CMD      GO_DOWN
+-              dng  FOOD_CLAMP                    # unreferenced in DNG
+dng_combat.c   dng  OPEN_CMD
+dng_main.c     dng  QUIT_CMD       READY_DNG
+dng_combat.c   dng  UNLOCK_CMD     LOOT_CELL
+dng_main.c     dng  ZTATS_CMD      DNG_DEATH
+dng_monsters.c dng  MON_TURNS      MUL_ADD
+dng_main.c     dng  INFORM_CMD     CELL_FEAT
+-              dng  RND_STEP       POPUP_NOTE     # unreferenced in DNG
+dng_monsters.c dng  MON_DIST
+dng_view.c     dng  DNG_GEOM       DRAW_DOOR_R
+-              dng  GLYPH_AT                      # unreferenced in DNG
+dng_gen.c      dng  SEED_RND       EDGE_PICK
+dng_main.c     dng  CELL_WRITE     AHEAD_XY
+dng_shape.c    dng  SHAPE_DRAW     SHAPE_SCALE_BYTE
+dng_main.c     dng  DNG_X          DNG_Y
+dng_combat.c   dng  TGT_X          TGT_Y
+dng_main.c     dng  DNG_DX         DNG_DY
+dng_view.c     dng  WORK_X         WORK_Y
+dng_combat.c   dng  ADDEND         TMP_CNT
+dng_shape.c    dng  SHAPE_SCALE
+dng_monsters.c dng  SLOT_SAVE
+dng_view.c     dng  VIEW_DEPTH
+dng_monsters.c dng  DIST           FIGHT_FLAG
+dng_view.c     dng  MON_SLOT
+dng_combat.c   dng  RANGE_CNT
+dng_monsters.c dng  STEP_X         NEG_TMP
+dng_gen.c      dng  SEED_A         SEED_B
+dng_main.c     dng  DNG_LEVEL      MON_HP_HI
+dng_view.c     dng  VIEW_CELL      VIEW_BLOCKED
+dng_main.c     dng  WINNINGS
+dng_combat.c   dng  KILL_SLOT
+dng_view.c     dng  BOX_XFL        BOX_YF
+dng_main.c     dng  DIR_STRS
+dng_combat.c   dng  STR_INCANT
+dng_gen.c      dng  WALL_POS_A     WALL_POS_B
+-              dng  ROW_OFFS                      # a table of 11 * row that no code reads
+dng_combat.c   dng  WPN_RANGE
+dng_gen.c      dng  EDGE_FEATURE   DNG_TEMPLATE
+dng_shape.c    dng  MON_SHAPES     SHAPE_STROKES
 
 program spa 0x8956
 spa_main.c    spa  OVERLAY_ENTRY  LAND

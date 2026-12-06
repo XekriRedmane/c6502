@@ -46,7 +46,7 @@ main:
    LDA   #$0A
    STA   __local_main__index
    LDY   #$00
-   BEQ   .loop@0_start
+   JMP   .loop@0_start
 .main@rot@0:
    ORA   __local_main__index
    BEQ   .loop@0_break

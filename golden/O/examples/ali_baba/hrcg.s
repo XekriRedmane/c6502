@@ -595,7 +595,7 @@ hrcg_line_feed:
    LDA   __local_hrcg_line_feed__n
    BEQ   .i5_loop@3_start
    LDY   #$00
-   BEQ   .i5_loop@5_start
+   JMP   .i5_loop@5_start
 .hrcg_line_feed@rot@1:
    LDA   (hrcg_row_address@ret),Y
    STA   (__local_hrcg_line_feed__dst),Y

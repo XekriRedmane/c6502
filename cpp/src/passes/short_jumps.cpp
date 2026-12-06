@@ -10,7 +10,7 @@
 // - A label that no branch, jump, jump table, or operand names any
 //   more, after an instruction that doesn't fall through, goes, and so
 //   does the code after it up to the next label.
-// - `LDA #k`, `LDX #k`, or `LDY #k` and then `JMP .L` to a label in the
+// - `LDA #k` or `LDX #k` and then `JMP .L` to a label in the
 //   function: the `JMP` becomes `BEQ .L` for `k` of 0 and `BNE .L`
 //   otherwise, when the branch reaches `.L` with a margin of a byte
 //   each way. So does a `JMP .L` right after a conditional branch,
@@ -179,7 +179,11 @@ Instructions constant_jumps_to_branches(Instructions instrs) {
     ir::Type_condition cond;
     const auto* mov = as<ir::Mov>(load);
     const ir::Imm* imm = mov != nullptr ? as<ir::Imm>(mov->src) : nullptr;
-    if (imm != nullptr && isa<ir::Reg>(mov->dst)) {
+    // An `LDY #k` is left out, since `apply_y_peephole` drops it from
+    // the text when Y already holds `k`, and the flags then come from
+    // the instruction before it.
+    const auto* reg = mov != nullptr ? as<ir::Reg>(mov->dst) : nullptr;
+    if (imm != nullptr && reg != nullptr && !isa<ir::Y>(reg->reg)) {
       cond = (imm->value & 0xFF) == 0 ? ir::Type_condition{ir::EQ{}}
                                       : ir::Type_condition{ir::NE{}};
     } else if (const auto* branch = as<ir::Branch>(load)) {

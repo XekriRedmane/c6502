@@ -289,6 +289,18 @@ TEST_CASE("short_jumps goes straight to a tail call and shortens jumps") {
   CHECK(dump(apply_short_jumps(in)) == dump(want));
 }
 
+TEST_CASE("short_jumps keeps the JMP after an LDY #k that the text may drop") {
+  // `apply_y_peephole` drops the second `LDY #$00`, since Y holds 0
+  // already, so a `BEQ` in place of the `JMP` would read the Z that
+  // `LDA x` leaves.
+  const auto in = function(R"(
+    Branch(EQ ".t")
+    Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false) Mov(Imm(0) Reg(Y) false)
+    Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
+    Return(false false false))");
+  CHECK(dump(apply_short_jumps(in)) == dump(in));
+}
+
 TEST_CASE("shared_tails moves a common tail into a function of its own") {
   const std::string tail = R"(
     Mov(Reg(A) Data("__zpabi_store__v_0" 0) false) Mov(Imm(0) Reg(A) false)

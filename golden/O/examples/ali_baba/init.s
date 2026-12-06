@@ -522,7 +522,7 @@ move_border_icons:
    LDA   __local_move_border_icons__cell
    JSR   draw_border_cell
    LDY   #$00
-   BEQ   .if_end@0
+   JMP   .if_end@0
 .if_else@1:
    LDX   __local_move_border_icons__cell
    LDA   border_glyph,X

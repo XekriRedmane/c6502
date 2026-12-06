@@ -16,10 +16,12 @@ no branch falls out of reach.
 - A label that nothing names any more, after an instruction that
   doesn't fall through, goes, and so does the code after it up to the
   next label. That's each stub the first change leaves behind.
-- `LDA #k`, `LDX #k`, or `LDY #k` followed by `JMP .L` becomes `BEQ
-  .L` for `k` of 0 and `BNE .L` otherwise, when `.L` is within a
-  branch's reach with a byte to spare each way. The load sets Z, so
-  the branch is always taken. `tac_to_asm` lowers a comparison kept
+- `LDA #k` or `LDX #k` followed by `JMP .L` becomes `BEQ .L` for `k`
+  of 0 and `BNE .L` otherwise, when `.L` is within a branch's reach
+  with a byte to spare each way. The load sets Z, so the branch is
+  always taken. An `LDY #k` is left out, because the emitter drops an
+  `LDY #k` when Y holds `k` already (cpp/src/passes/y_peephole.h), and
+  the branch would then read the flags of the instruction before. `tac_to_asm` lowers a comparison kept
   as a value as `Bcc t; LDA #0; JMP end; t: LDA #1; end:`, whose
   `JMP` is one of these.
 - A conditional branch followed by `JMP .L`, with no label between,
@@ -115,7 +117,7 @@ off the rest of Zork's interpreter.
   its label, and the instruction before the label is a `JMP`, `RTS`,
   or jump table.
 - The instruction before a `JMP` that becomes a branch is a `Mov` of
-  an immediate into A, X, or Y, or a conditional branch, and the
+  an immediate into A or X, or a conditional branch, and the
   `JMP`'s target is a label in the function. The displacement is measured on the code as it stands,
   less a byte, since the `JMP` itself loses one.
 

@@ -320,10 +320,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 7bb2e64cf7a79bae2356bdaf4ca2826ed2e212f2b655cb6c7a1894cbdb58c8e8 22736
-file prog_t sha256 d53bbb2faaae4caef4c68afefc3d15501b655e655d14b67aad16fcf0c96dd747 24448
+file prog sha256 1b1569972334f74ec2031a630e80a1104ad11641ff7d6677f195c565e7697c82 22740
+file prog_t sha256 b70d72a68385d31f6f8119bc51a41846a0a478a4ec11bb1d3fa8e828a8a11be0 24448
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0f011ec105edb61a030e55790f43f7c29046ce32abdf5b48a602e637bd9fbcf4 56340
+file unit.o sha256 f434f49eaec57602c4673e56a1c7ff255c81263ca0e7409d0f7080ec24e15532 56352
 end
 job examples/ali_baba/init.c
 run ["c6502", "examples/ali_baba/init.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -334,9 +334,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `render_font_char_direct`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=display_message=0x9000", "--defsym=fill_map=0x9002", "--defsym=hrcg_cout=0x9004", "--defsym=hrcg_init=0x9006", "--defsym=print_ctrl_ab=0x9008", "--defsym=print_fontchar_at_text_pos=0x900A", "--defsym=print_string=0x900C", "--defsym=random_in_range=0x900E", "--defsym=render_font_char_direct=0x9010", "--defsym=run_chain=0x9012", "--defsym=set_cursor_row21=0x9014", "--defsym=set_text_window_bottom=0x9016", "--defsym=set_text_window_wrap=0x9018", "--defsym=text_renderer=0x901A", "--defsym=tune_player=0x901C", "-o", "prog_t"]
 status 0
-file prog_t sha256 bc25fd050386a01c41f805056e0ec59d25f377d7859d597cff48afb3733df744 25748
+file prog_t sha256 3373acae1a6d558bf958e74d0a9fe7d2cce5b40c8a805dabc0f3e73eef661ff4 25748
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a7a953f211d621d917437959e3f6e54a3fedac27918a0edcd07e7d957264fb33 60332
+file unit.o sha256 5385766ac007dcf24a423fd3b67cf90b80913323b648f5f04b13a54850f0997f 60344
 end
 job examples/ali_baba/input.c
 run ["c6502", "examples/ali_baba/input.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -2104,10 +2104,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 1b024420dce337f8aa3a22ea7e71570561069b51b05c53e7d9d4280906ef48a2 1940
-file prog_t sha256 d5c93935c692ec48027e388a8dc15c08fd22b90318a542d86f0742e8e9eb59f0 3712
+file prog sha256 18bfabd13387e66ee89189c1f56c930888b375c7df9e2c1634337c349390dd43 1940
+file prog_t sha256 e091f3c81317b9b4ad8b34d7fc869d845dd5f505f1a0bb926d5a6b8fc4e4314f 3712
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 8472202338365929aa465492d66b3952e833495f6b3db1d1d66c6371c9306b11 3044
+file unit.o sha256 a96c46c703d0148f8fee3071f3de543261d3ccc05eaef8bcb8a9ad858c365693 3056
 end
 job tests/chapter_12/valid/type_specifiers/unsigned_type_specifiers.c
 run ["c6502", "tests/chapter_12/valid/type_specifiers/unsigned_type_specifiers.c", "-c", "-O", "-o", "unit.o"]

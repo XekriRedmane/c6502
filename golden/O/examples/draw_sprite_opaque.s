@@ -2,23 +2,23 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__zpabi_draw_sprite_opaque__sprite_x	EQU	$80
-__zpabi_draw_sprite_opaque__sprite_y	EQU	$81
-__zpabi_draw_sprite_opaque__tile_src_0	EQU	$82
-__zpabi_draw_sprite_opaque__tile_src_1	EQU	$83
-__zpabi_draw_sprite_opaque__page_flag	EQU	$84
-__local_draw_sprite_opaque__x	EQU	$86
-__local_draw_sprite_opaque__row_remain	EQU	$87
-__local_draw_sprite_opaque__1	EQU	$88
-__local_draw_sprite_opaque__2	EQU	$89
-__local_draw_sprite_opaque__h	EQU	$8A
-__local_draw_sprite_opaque__y	EQU	$8B
-__local_draw_sprite_opaque__3	EQU	$8C
-__local_draw_sprite_opaque__4	EQU	$8D
+__zpabi_draw_sprite_opaque__sprite_y	EQU	$80
+__zpabi_draw_sprite_opaque__tile_src_0	EQU	$81
+__zpabi_draw_sprite_opaque__tile_src_1	EQU	$82
+__zpabi_draw_sprite_opaque__page_flag	EQU	$83
+__local_draw_sprite_opaque__x	EQU	$85
+__local_draw_sprite_opaque__row_remain	EQU	$86
+__local_draw_sprite_opaque__1	EQU	$87
+__local_draw_sprite_opaque__2	EQU	$88
+__local_draw_sprite_opaque__h	EQU	$89
+__local_draw_sprite_opaque__y	EQU	$8A
+__local_draw_sprite_opaque__3	EQU	$8B
+__local_draw_sprite_opaque__4	EQU	$8C
+__local_draw_sprite_opaque__sprite_x	EQU	$8D
 __local_draw_sprite_opaque__width	EQU	$8E
 
 ; @zp-link-meta-begin
-; def draw_sprite_opaque params=__zpabi_draw_sprite_opaque__width,__zpabi_draw_sprite_opaque__height,__zpabi_draw_sprite_opaque__sprite_x,__zpabi_draw_sprite_opaque__sprite_y,__zpabi_draw_sprite_opaque__tile_src_0,__zpabi_draw_sprite_opaque__tile_src_1,__zpabi_draw_sprite_opaque__page_flag locals=__local_draw_sprite_opaque__0,__local_draw_sprite_opaque__x,__local_draw_sprite_opaque__row_remain,__local_draw_sprite_opaque__1,__local_draw_sprite_opaque__2,__local_draw_sprite_opaque__h,__local_draw_sprite_opaque__y,__local_draw_sprite_opaque__3,__local_draw_sprite_opaque__4,__local_draw_sprite_opaque__width indirect=false in_cycle=false param_regs=A,X,,,,,
+; def draw_sprite_opaque params=__zpabi_draw_sprite_opaque__width,__zpabi_draw_sprite_opaque__height,__zpabi_draw_sprite_opaque__sprite_x,__zpabi_draw_sprite_opaque__sprite_y,__zpabi_draw_sprite_opaque__tile_src_0,__zpabi_draw_sprite_opaque__tile_src_1,__zpabi_draw_sprite_opaque__page_flag locals=__local_draw_sprite_opaque__0,__local_draw_sprite_opaque__x,__local_draw_sprite_opaque__row_remain,__local_draw_sprite_opaque__1,__local_draw_sprite_opaque__2,__local_draw_sprite_opaque__h,__local_draw_sprite_opaque__y,__local_draw_sprite_opaque__3,__local_draw_sprite_opaque__4,__local_draw_sprite_opaque__sprite_x,__local_draw_sprite_opaque__width indirect=false in_cycle=false param_regs=A,X,Y,,,,
 ; item draw_sprite_opaque section=.text local=false zero=false
 ; item screen_row_addr_hi section=.rodata local=true zero=false
 ; item screen_row_addr_lo section=.rodata local=true zero=false
@@ -31,6 +31,7 @@ draw_sprite_opaque:
 
    STA   __local_draw_sprite_opaque__width
    STX   __local_draw_sprite_opaque__h
+   STY   __local_draw_sprite_opaque__sprite_x
    LDA   __zpabi_draw_sprite_opaque__page_flag
    BPL   .cond_else@0
    LDA   #<screen_row_addr_hi2
@@ -57,7 +58,7 @@ draw_sprite_opaque:
    STA   __local_draw_sprite_opaque__1
    LDA   __local_draw_sprite_opaque__width
    STA   __local_draw_sprite_opaque__row_remain
-   LDA   __zpabi_draw_sprite_opaque__sprite_x
+   LDA   __local_draw_sprite_opaque__sprite_x
    STA   __local_draw_sprite_opaque__x
    JMP   .loop@1_start
 .draw_sprite_opaque@rot@0:

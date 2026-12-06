@@ -123,13 +123,11 @@ __local_test_one_double_struct__addr_%109	EQU	$94
 __local_test_stack_struct__addr_%251	EQU	$94
 __local_test_two_doubles_struct__addr_%137	EQU	$94
 __local_test_two_int_struct__addr_%87	EQU	$94
-__local_validate_one_int_struct__i_1	EQU	$9C
-__local_validate_one_int_struct__i_0	EQU	$9D
-__local_validate_one_int_struct__code_1	EQU	$9E
-__local_validate_one_int_struct__code_0	EQU	$9F
+__local_validate_one_int_struct__i	EQU	$9C
+__local_validate_one_int_struct__code_1	EQU	$9D
+__local_validate_one_int_struct__code_0	EQU	$9E
 __local_return_int_struct__0	EQU	$A2
 __local_return_int_struct__1	EQU	$A3
-__local_return_mixed_struct__retval_2	EQU	$A3
 __local_validate_two_int_struct__0	EQU	$A3
 __local_return_one_xmm_struct__0	EQU	$A4
 __local_validate_one_double_struct__code	EQU	$A4
@@ -137,20 +135,17 @@ __local_validate_two_int_struct__1	EQU	$A4
 __local_return_one_xmm_struct__1	EQU	$A5
 __local_validate_mixed_struct__code	EQU	$A5
 __local_return_mixed_struct__0	EQU	$A6
-__local_validate_two_int_struct__i_1	EQU	$A6
+__local_validate_two_int_struct__i	EQU	$A6
 __local_return_mixed_struct__1	EQU	$A7
 __local_validate_irregular_stack_struct__0	EQU	$A7
-__local_validate_two_int_struct__i_0	EQU	$A7
+__local_validate_two_int_struct__code_1	EQU	$A7
 __local_validate_irregular_stack_struct__1	EQU	$A8
-__local_validate_two_int_struct__code_1	EQU	$A8
-__local_validate_two_int_struct__code_0	EQU	$A9
-__local_return_two_xmm_struct__retval_9	EQU	$AA
-__local_validate_irregular_stack_struct__i_1	EQU	$AA
+__local_validate_two_int_struct__code_0	EQU	$A8
+__local_validate_irregular_stack_struct__i	EQU	$AA
 __local_return_two_xmm_struct__retval_8	EQU	$AB
-__local_validate_irregular_stack_struct__i_0	EQU	$AB
-__local_validate_irregular_stack_struct__code_1	EQU	$AC
+__local_validate_irregular_stack_struct__code_1	EQU	$AB
+__local_validate_irregular_stack_struct__code_0	EQU	$AC
 __local_validate_two_doubles_struct__code	EQU	$AC
-__local_validate_irregular_stack_struct__code_0	EQU	$AD
 __local_validate_stack_bytes__0	EQU	$B0
 __local_validate_stack_struct__0	EQU	$B0
 __local_validate_stack_struct__1	EQU	$B1
@@ -158,12 +153,11 @@ __local_return_two_int_struct__0	EQU	$B2
 __local_validate_stack_bytes__code_1	EQU	$B2
 __local_return_two_int_struct__1	EQU	$B3
 __local_validate_stack_bytes__code_0	EQU	$B3
-__local_validate_stack_struct__i_1	EQU	$B3
+__local_validate_stack_struct__i	EQU	$B3
 __local_return_two_xmm_struct__0	EQU	$B4
-__local_validate_stack_struct__i_0	EQU	$B4
+__local_validate_stack_struct__code_1	EQU	$B4
 __local_return_two_xmm_struct__1	EQU	$B5
-__local_validate_stack_struct__code_1	EQU	$B5
-__local_validate_stack_struct__code_0	EQU	$B6
+__local_validate_stack_struct__code_0	EQU	$B5
 __local_return_irregular_stack_struct__0	EQU	$BA
 __local_return_irregular_stack_struct__1	EQU	$BB
 __local_return_stack_struct__0	EQU	$CC
@@ -185,14 +179,14 @@ __local_return_stack_struct__1	EQU	$CD
 ; def test_stack_struct params= locals=__local_test_stack_struct__0,__local_test_stack_struct__1,__local_test_stack_struct__bytes_15,__local_test_stack_struct__bytes_14,__local_test_stack_struct__bytes_13,__local_test_stack_struct__bytes_12,__local_test_stack_struct__bytes_11,__local_test_stack_struct__bytes_10,__local_test_stack_struct__bytes_9,__local_test_stack_struct__bytes_8,__local_test_stack_struct__bytes_7,__local_test_stack_struct__bytes_6,__local_test_stack_struct__bytes_5,__local_test_stack_struct__bytes_4,__local_test_stack_struct__bytes_3,__local_test_stack_struct__bytes_2,__local_test_stack_struct__bytes_1,__local_test_stack_struct__bytes_0,__local_test_stack_struct__addr_%251,__local_test_stack_struct__3,__local_test_stack_struct__4,__local_test_stack_struct__5,__local_test_stack_struct__6,__local_test_stack_struct__7,__local_test_stack_struct__8,__local_test_stack_struct__9,__local_test_stack_struct__10,__local_test_stack_struct__11,__local_test_stack_struct__12,__local_test_stack_struct__13,__local_test_stack_struct__14,__local_test_stack_struct__15,__local_test_stack_struct__16,__local_test_stack_struct__17,__local_test_stack_struct__18,__local_test_stack_struct__19,__local_test_stack_struct__20,__local_test_stack_struct__21,__local_test_stack_struct__22,__local_test_stack_struct__23,__local_test_stack_struct__24,__local_test_stack_struct__25,__local_test_stack_struct__26,__local_test_stack_struct__27,__local_test_stack_struct__28,__local_test_stack_struct__29 indirect=false in_cycle=false
 ; def test_two_doubles_struct params= locals=__local_test_two_doubles_struct__0,__local_test_two_doubles_struct__1,__local_test_two_doubles_struct__bytes_15,__local_test_two_doubles_struct__bytes_14,__local_test_two_doubles_struct__bytes_13,__local_test_two_doubles_struct__bytes_12,__local_test_two_doubles_struct__bytes_11,__local_test_two_doubles_struct__bytes_10,__local_test_two_doubles_struct__bytes_9,__local_test_two_doubles_struct__bytes_8,__local_test_two_doubles_struct__bytes_7,__local_test_two_doubles_struct__bytes_6,__local_test_two_doubles_struct__bytes_5,__local_test_two_doubles_struct__bytes_4,__local_test_two_doubles_struct__bytes_3,__local_test_two_doubles_struct__bytes_2,__local_test_two_doubles_struct__bytes_1,__local_test_two_doubles_struct__bytes_0,__local_test_two_doubles_struct__addr_%137,__local_test_two_doubles_struct__3,__local_test_two_doubles_struct__4,__local_test_two_doubles_struct__5,__local_test_two_doubles_struct__6,__local_test_two_doubles_struct__7,__local_test_two_doubles_struct__8,__local_test_two_doubles_struct__9,__local_test_two_doubles_struct__10,__local_test_two_doubles_struct__11,__local_test_two_doubles_struct__12,__local_test_two_doubles_struct__13,__local_test_two_doubles_struct__14,__local_test_two_doubles_struct__15,__local_test_two_doubles_struct__16,__local_test_two_doubles_struct__17 indirect=false in_cycle=false
 ; def test_two_int_struct params= locals=__local_test_two_int_struct__0,__local_test_two_int_struct__1,__local_test_two_int_struct__bytes_15,__local_test_two_int_struct__bytes_14,__local_test_two_int_struct__bytes_13,__local_test_two_int_struct__bytes_12,__local_test_two_int_struct__bytes_11,__local_test_two_int_struct__bytes_10,__local_test_two_int_struct__bytes_9,__local_test_two_int_struct__bytes_8,__local_test_two_int_struct__bytes_7,__local_test_two_int_struct__bytes_6,__local_test_two_int_struct__bytes_5,__local_test_two_int_struct__bytes_4,__local_test_two_int_struct__bytes_3,__local_test_two_int_struct__bytes_2,__local_test_two_int_struct__bytes_1,__local_test_two_int_struct__bytes_0,__local_test_two_int_struct__addr_%87,__local_test_two_int_struct__3,__local_test_two_int_struct__4,__local_test_two_int_struct__5,__local_test_two_int_struct__6,__local_test_two_int_struct__7,__local_test_two_int_struct__8,__local_test_two_int_struct__9,__local_test_two_int_struct__10,__local_test_two_int_struct__11,__local_test_two_int_struct__12,__local_test_two_int_struct__13,__local_test_two_int_struct__14,__local_test_two_int_struct__15,__local_test_two_int_struct__16 indirect=false in_cycle=false
-; def validate_irregular_stack_struct params=__zpabi_validate_irregular_stack_struct__code_0,__zpabi_validate_irregular_stack_struct__code_1 locals=__local_validate_irregular_stack_struct__0,__local_validate_irregular_stack_struct__1,__local_validate_irregular_stack_struct__2,__local_validate_irregular_stack_struct__i_1,__local_validate_irregular_stack_struct__i_0,__local_validate_irregular_stack_struct__code_1,__local_validate_irregular_stack_struct__code_0 indirect=false in_cycle=false param_regs=A,X
+; def validate_irregular_stack_struct params=__zpabi_validate_irregular_stack_struct__code_0,__zpabi_validate_irregular_stack_struct__code_1 locals=__local_validate_irregular_stack_struct__0,__local_validate_irregular_stack_struct__1,__local_validate_irregular_stack_struct__2,__local_validate_irregular_stack_struct__i,__local_validate_irregular_stack_struct__code_1,__local_validate_irregular_stack_struct__code_0 indirect=false in_cycle=false param_regs=A,X
 ; def validate_mixed_struct params=__zpabi_validate_mixed_struct__code_0,__zpabi_validate_mixed_struct__code_1 locals=__local_validate_mixed_struct__0,__local_validate_mixed_struct__1,__local_validate_mixed_struct__2,__local_validate_mixed_struct__3,__local_validate_mixed_struct__4,__local_validate_mixed_struct__5,__local_validate_mixed_struct__6,__local_validate_mixed_struct__7,__local_validate_mixed_struct__code indirect=false in_cycle=false param_regs=A,X
 ; def validate_one_double_struct params=__zpabi_validate_one_double_struct__code_0,__zpabi_validate_one_double_struct__code_1 locals=__local_validate_one_double_struct__0,__local_validate_one_double_struct__1,__local_validate_one_double_struct__2,__local_validate_one_double_struct__3,__local_validate_one_double_struct__4,__local_validate_one_double_struct__5,__local_validate_one_double_struct__6,__local_validate_one_double_struct__7,__local_validate_one_double_struct__code indirect=false in_cycle=false param_regs=A,X
-; def validate_one_int_struct params=__zpabi_validate_one_int_struct__code_0,__zpabi_validate_one_int_struct__code_1 locals=__local_validate_one_int_struct__0,__local_validate_one_int_struct__i_1,__local_validate_one_int_struct__i_0,__local_validate_one_int_struct__code_1,__local_validate_one_int_struct__code_0 indirect=false in_cycle=false param_regs=A,X
+; def validate_one_int_struct params=__zpabi_validate_one_int_struct__code_0,__zpabi_validate_one_int_struct__code_1 locals=__local_validate_one_int_struct__0,__local_validate_one_int_struct__i,__local_validate_one_int_struct__code_1,__local_validate_one_int_struct__code_0 indirect=false in_cycle=false param_regs=A,X
 ; def validate_stack_bytes params=__zpabi_validate_stack_bytes__code_0,__zpabi_validate_stack_bytes__code_1 locals=__local_validate_stack_bytes__0,__local_validate_stack_bytes__1,__local_validate_stack_bytes__code_1,__local_validate_stack_bytes__code_0 indirect=false in_cycle=false param_regs=A,X
-; def validate_stack_struct params=__zpabi_validate_stack_struct__code_0,__zpabi_validate_stack_struct__code_1 locals=__local_validate_stack_struct__0,__local_validate_stack_struct__1,__local_validate_stack_struct__2,__local_validate_stack_struct__i_1,__local_validate_stack_struct__i_0,__local_validate_stack_struct__code_1,__local_validate_stack_struct__code_0 indirect=false in_cycle=false param_regs=A,X
+; def validate_stack_struct params=__zpabi_validate_stack_struct__code_0,__zpabi_validate_stack_struct__code_1 locals=__local_validate_stack_struct__0,__local_validate_stack_struct__1,__local_validate_stack_struct__2,__local_validate_stack_struct__i,__local_validate_stack_struct__code_1,__local_validate_stack_struct__code_0 indirect=false in_cycle=false param_regs=A,X
 ; def validate_two_doubles_struct params=__zpabi_validate_two_doubles_struct__code_0,__zpabi_validate_two_doubles_struct__code_1 locals=__local_validate_two_doubles_struct__0,__local_validate_two_doubles_struct__1,__local_validate_two_doubles_struct__2,__local_validate_two_doubles_struct__3,__local_validate_two_doubles_struct__4,__local_validate_two_doubles_struct__5,__local_validate_two_doubles_struct__6,__local_validate_two_doubles_struct__7,__local_validate_two_doubles_struct__code indirect=false in_cycle=false param_regs=A,X
-; def validate_two_int_struct params=__zpabi_validate_two_int_struct__code_0,__zpabi_validate_two_int_struct__code_1 locals=__local_validate_two_int_struct__0,__local_validate_two_int_struct__1,__local_validate_two_int_struct__2,__local_validate_two_int_struct__i_1,__local_validate_two_int_struct__i_0,__local_validate_two_int_struct__code_1,__local_validate_two_int_struct__code_0 indirect=false in_cycle=false param_regs=A,X
+; def validate_two_int_struct params=__zpabi_validate_two_int_struct__code_0,__zpabi_validate_two_int_struct__code_1 locals=__local_validate_two_int_struct__0,__local_validate_two_int_struct__1,__local_validate_two_int_struct__2,__local_validate_two_int_struct__i,__local_validate_two_int_struct__code_1,__local_validate_two_int_struct__code_0 indirect=false in_cycle=false param_regs=A,X
 ; ext exit params=__zpabi_exit__status_0,__zpabi_exit__status_1 param_regs=A,X
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
 ; call main -> test_int_struct
@@ -318,31 +312,19 @@ validate_one_int_struct:
    STA   __local_validate_one_int_struct__code_0
    STX   __local_validate_one_int_struct__code_1
    LDA   #$00
-   STA   __local_validate_one_int_struct__i_0
-   LDY   #$00
-   STY   __local_validate_one_int_struct__i_1
+   STA   __local_validate_one_int_struct__i
 .loop@0_start:
-   LDA   __local_validate_one_int_struct__i_0
-   SEC
-   SBC   #$07
-   LDA   __local_validate_one_int_struct__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
-   LDX   __local_validate_one_int_struct__i_0
+   LDX   __local_validate_one_int_struct__i
    LDA   one_int_struct,X
    BEQ   .if_end@1
    LDX   __local_validate_one_int_struct__code_1
    LDA   __local_validate_one_int_struct__code_0
    JSR   exit
 .if_end@1:
-   INC   __local_validate_one_int_struct__i_0
+   INC   __local_validate_one_int_struct__i
+   LDA   __local_validate_one_int_struct__i
+   CMP   #$07
    BNE   .loop@0_start
-   INC   __local_validate_one_int_struct__i_1
-   JMP   .loop@0_start
-.loop@0_break:
    RTS
 
 test_int_struct:
@@ -508,43 +490,30 @@ validate_two_int_struct:
    STA   __local_validate_two_int_struct__code_0
    STX   __local_validate_two_int_struct__code_1
    LDA   #$00
-   STA   __local_validate_two_int_struct__i_0
-   LDY   #$00
-   STY   __local_validate_two_int_struct__i_1
+   STA   __local_validate_two_int_struct__i
 .loop@1_start:
-   LDA   __local_validate_two_int_struct__i_0
-   SEC
-   SBC   #$0F
-   LDA   __local_validate_two_int_struct__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@1
-   EOR   #$80
-.jcmp_novf@1:
-   BPL   .loop@1_break
-   LDX   __local_validate_two_int_struct__i_0
-   TXA
+   LDX   __local_validate_two_int_struct__i
    CLC
    ADC   #$14
    STA   __local_validate_two_int_struct__1
-   LDA   __local_validate_two_int_struct__i_1
+   LDA   #$00
    ADC   #$00
    STA   __local_validate_two_int_struct__0
    LDA   #$00
    CMP   __local_validate_two_int_struct__0
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@0
    LDA   two_int_struct,X
    CMP   __local_validate_two_int_struct__1
    BEQ   .if_end@2
-.jcmp_skip@2:
+.jcmp_skip@0:
    LDX   __local_validate_two_int_struct__code_1
    LDA   __local_validate_two_int_struct__code_0
    JSR   exit
 .if_end@2:
-   INC   __local_validate_two_int_struct__i_0
+   INC   __local_validate_two_int_struct__i
+   LDA   __local_validate_two_int_struct__i
+   CMP   #$0F
    BNE   .loop@1_start
-   INC   __local_validate_two_int_struct__i_1
-   JMP   .loop@1_start
-.loop@1_break:
    RTS
 
 test_two_int_struct:
@@ -687,24 +656,24 @@ validate_one_double_struct:
    STA   __local_validate_one_double_struct__code
    LDA   one_double_struct+7
    CMP   #$40
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   one_double_struct+6
    CMP   #$6D
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   one_double_struct+5
    CMP   #$50
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   one_double_struct+4
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   one_double_struct+3
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   one_double_struct+2
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   one_double_struct+1
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   one_double_struct
    BEQ   .if_end@3
-.jcmp_skip@3:
+.jcmp_skip@1:
    LDA   __local_validate_one_double_struct__code
    JSR   exit
 .if_end@3:
@@ -811,7 +780,6 @@ return_two_xmm_struct:
    LDY   #$00
    TYA
    STA   __local_return_two_xmm_struct__retval_8
-   STY   __local_return_two_xmm_struct__retval_9
    STA   (__local_return_two_xmm_struct__0),Y
    INY
    STA   (__local_return_two_xmm_struct__0),Y
@@ -835,7 +803,7 @@ return_two_xmm_struct:
    STA   (__local_return_two_xmm_struct__0),Y
    LDY   #$0C
    STA   (__local_return_two_xmm_struct__0),Y
-   LDA   __local_return_two_xmm_struct__retval_9
+   LDA   #$00
    LDY   #$09
    STA   (__local_return_two_xmm_struct__0),Y
    INY
@@ -1015,24 +983,22 @@ return_mixed_struct:
 
    STA   __local_return_mixed_struct__0
    STX   __local_return_mixed_struct__1
-   LDY   #$00
-   STY   __local_return_mixed_struct__retval_2
    LDA   #$7D
+   LDY   #$00
    STA   (__local_return_mixed_struct__0),Y
    LDA   #$00
    INY
    STA   (__local_return_mixed_struct__0),Y
-   LDY   #$05
+   INY
    STA   (__local_return_mixed_struct__0),Y
-   LDA   __local_return_mixed_struct__retval_2
-   LDY   #$02
+   INY
    STA   (__local_return_mixed_struct__0),Y
    INY
    STA   (__local_return_mixed_struct__0),Y
    INY
    STA   (__local_return_mixed_struct__0),Y
    LDA   #$32
-   LDY   #$06
+   INY
    STA   (__local_return_mixed_struct__0),Y
    LDA   #$85
    INY
@@ -1266,43 +1232,30 @@ validate_stack_struct:
    STA   __local_validate_stack_struct__code_0
    STX   __local_validate_stack_struct__code_1
    LDA   #$00
-   STA   __local_validate_stack_struct__i_0
-   LDY   #$00
-   STY   __local_validate_stack_struct__i_1
+   STA   __local_validate_stack_struct__i
 .loop@2_start:
-   LDA   __local_validate_stack_struct__i_0
-   SEC
-   SBC   #$1C
-   LDA   __local_validate_stack_struct__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@4
-   EOR   #$80
-.jcmp_novf@4:
-   BPL   .loop@2_break
-   LDX   __local_validate_stack_struct__i_0
-   TXA
+   LDX   __local_validate_stack_struct__i
    CLC
    ADC   #$5A
    STA   __local_validate_stack_struct__1
-   LDA   __local_validate_stack_struct__i_1
+   LDA   #$00
    ADC   #$00
    STA   __local_validate_stack_struct__0
    LDA   #$00
    CMP   __local_validate_stack_struct__0
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@2
    LDA   stack_struct,X
    CMP   __local_validate_stack_struct__1
    BEQ   .if_end@10
-.jcmp_skip@5:
+.jcmp_skip@2:
    LDX   __local_validate_stack_struct__code_1
    LDA   __local_validate_stack_struct__code_0
    JSR   exit
 .if_end@10:
-   INC   __local_validate_stack_struct__i_0
+   INC   __local_validate_stack_struct__i
+   LDA   __local_validate_stack_struct__i
+   CMP   #$1C
    BNE   .loop@2_start
-   INC   __local_validate_stack_struct__i_1
-   JMP   .loop@2_start
-.loop@2_break:
    RTS
 
 test_stack_struct:
@@ -1508,43 +1461,30 @@ validate_irregular_stack_struct:
    STA   __local_validate_irregular_stack_struct__code_0
    STX   __local_validate_irregular_stack_struct__code_1
    LDA   #$00
-   STA   __local_validate_irregular_stack_struct__i_0
-   LDY   #$00
-   STY   __local_validate_irregular_stack_struct__i_1
+   STA   __local_validate_irregular_stack_struct__i
 .loop@3_start:
-   LDA   __local_validate_irregular_stack_struct__i_0
-   SEC
-   SBC   #$13
-   LDA   __local_validate_irregular_stack_struct__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@6
-   EOR   #$80
-.jcmp_novf@6:
-   BPL   .loop@3_break
-   LDX   __local_validate_irregular_stack_struct__i_0
-   TXA
+   LDX   __local_validate_irregular_stack_struct__i
    CLC
    ADC   #$46
    STA   __local_validate_irregular_stack_struct__1
-   LDA   __local_validate_irregular_stack_struct__i_1
+   LDA   #$00
    ADC   #$00
    STA   __local_validate_irregular_stack_struct__0
    LDA   #$00
    CMP   __local_validate_irregular_stack_struct__0
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@3
    LDA   irregular_stack_struct,X
    CMP   __local_validate_irregular_stack_struct__1
    BEQ   .if_end@11
-.jcmp_skip@7:
+.jcmp_skip@3:
    LDX   __local_validate_irregular_stack_struct__code_1
    LDA   __local_validate_irregular_stack_struct__code_0
    JSR   exit
 .if_end@11:
-   INC   __local_validate_irregular_stack_struct__i_0
+   INC   __local_validate_irregular_stack_struct__i
+   LDA   __local_validate_irregular_stack_struct__i
+   CMP   #$13
    BNE   .loop@3_start
-   INC   __local_validate_irregular_stack_struct__i_1
-   JMP   .loop@3_start
-.loop@3_break:
    RTS
 
 test_irregular_stack_struct:

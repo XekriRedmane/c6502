@@ -138,12 +138,29 @@ has to allow for that.
 
 ## Pitfalls and decisions that look wrong
 
-- No caller relies on the flags a callee leaves. The only flag that
-  crosses a call is C from a `return_bool_in_carry` function, whether
-  annotated or chosen by `-O`, which the `save_c` flag on `Ret` /
-  `Return` marks live at the return. A pass that tracks flags resets
-  them at a call, and reading a callee's tail to learn what its flags
-  hold at `RTS` is out of scope, since that state depends on the
+- A caller relies on the flags a callee leaves in two cases only. One
+  is C from a `return_bool_in_carry` function, whether annotated or
+  chosen by `-O`, which the `save_c` flag on `Ret` / `Return` marks
+  live at the return. The other, under `-O`, is N and Z from a zp_abi
+  function that returns a one-byte integer in A, which
+  `choose_nz_returns` in cpp/src/passes/nz_return.h selects. Each unit
+  makes both choices for a function with external linkage from its
+  declaration alone, so a unit that only calls the function makes the
+  same choices as the unit that defines it. A `static` function, which
+  only its own unit calls, is also chosen by how its calls use the
+  result. `apply_nz_returns` on the callee's side and
+  `apply_tests_after_nz_calls` on the caller's run late in
+  `optimized_region`, after every pass that reads flag liveness or
+  puts code after a call, such as the `LDX` that `loop_counter_to_x`
+  puts right after a call to restore its counter. `check_nz_returns`
+  throws an `InternalError` when a later pass breaks a callee's
+  promise, and no check covers the caller's side. `asm_liveness`
+  counts N and Z as dead after a call and at a return, so a pass that
+  runs after `apply_tests_after_nz_calls` has to keep the flags a call
+  leaves until the branch after it, and the flags a promised function
+  sets until its return. In every other case a pass that tracks flags
+  resets them at a call, and reading a callee's tail to learn what its
+  flags hold at `RTS` is out of scope, since that state depends on the
   callee's last instruction.
 - `HARGS` is caller-saved, so a value a helper returns in `HARGS` must
   be read right after the `JSR`.

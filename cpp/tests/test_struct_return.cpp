@@ -232,5 +232,136 @@ TEST_CASE("struct_return: wide structs, a recursive caller, and a call through a
       35 + (3 ^ 5) + 42 + 3 + 7 - 3 + 7 + 14);
 }
 
+const std::string kPermute =
+    "struct s { unsigned char a, b, c; };\n"
+    "struct s rot(struct s v) { return (struct s){v.c, v.a, v.b}; }\n";
+
+TEST_CASE("struct_return: s = f(s) writes s while the callee reads its own copy") {
+  // `s` is passed by value and is also where the result goes, so the
+  // callee writes `s` through the hidden pointer while it reads its
+  // parameter, which holds a copy of `s` made before the call.
+  check_runs(kPermute +
+                 "int main(void) {\n"
+                 "    struct s v = {1, 2, 3};\n"
+                 "    v = rot(v);\n"
+                 "    v = rot(v);\n"
+                 "    return v.a * 100 + v.b * 10 + v.c;\n"
+                 "}\n",
+             231);
+}
+
+TEST_CASE("struct_return: a member stored before the call is replaced by the result") {
+  // The call writes `v` through the hidden pointer, so the 7 stored in
+  // `v.a` before it can't be read back after it.
+  check_runs(kPermute +
+                 "int main(void) {\n"
+                 "    struct s v;\n"
+                 "    v.a = 7;\n"
+                 "    v.b = 8;\n"
+                 "    unsigned char t = v.a;\n"
+                 "    v = rot((struct s){t, t + 1, t + 2});\n"
+                 "    return v.a * 100 + v.b * 10 + v.c + t * 1000;\n"
+                 "}\n",
+             7000 + 900 + 70 + 8);
+}
+
+TEST_CASE("struct_return: the result goes straight into a local whose address isn't taken") {
+  const std::string asm_text = codegen(kPermute +
+                                           "unsigned char use(struct s v) {\n"
+                                           "    struct s r = rot(v);\n"
+                                           "    return r.a + r.c;\n"
+                                           "}\n",
+                                       true);
+  const std::vector<std::string> use = function_body(asm_text, "use");
+  CHECK(std::none_of(use.begin(), use.end(),
+                     [](const std::string& line) { return contains(line, "addr_%"); }));
+}
+
+TEST_CASE("struct_return: a local whose address is taken still gets the temporary") {
+  // `g` may keep the pointer in `keep`, so `rot` could read `r` through
+  // it while it writes the result there.
+  const std::string asm_text = codegen(kPermute +
+                                           "struct s *keep;\n"
+                                           "void g(struct s *p);\n"
+                                           "unsigned char use(struct s v) {\n"
+                                           "    struct s r;\n"
+                                           "    g(&r);\n"
+                                           "    r = rot(v);\n"
+                                           "    return r.a + keep->c;\n"
+                                           "}\n",
+                                       true);
+  const std::vector<std::string> use = function_body(asm_text, "use");
+  CHECK(std::any_of(use.begin(), use.end(),
+                    [](const std::string& line) { return contains(line, "addr_%"); }));
+}
+
+const std::string kProbe =
+    "struct cell { unsigned char code, slot; _Bool open; };\n"
+    "unsigned char map[16];\n"
+    "unsigned char px;\n"
+    "struct cell at(unsigned char i) {\n"
+    "    if (i >= 16) return (struct cell){.code = 0x60};\n"
+    "    unsigned char code = map[i];\n"
+    "    if (code < 0x40) return (struct cell){.code = code};\n"
+    "    return (struct cell){.code = code, .open = true};\n"
+    "}\n"
+    "struct cell probe(unsigned char i) {\n"
+    "    struct cell c = at(i);\n"
+    "    if (c.open && i == px) return (struct cell){.code = 0x2F};\n"
+    "    return c;\n"
+    "}\n";
+
+TEST_CASE("struct_return: a returned local lives in the caller's storage") {
+  // `probe` hands its own hidden pointer to `at`, reads `c.open`
+  // through it, and copies nothing at `return c`.
+  const std::string asm_text = codegen(kProbe, true);
+  const std::vector<std::string> probe = function_body(asm_text, "probe");
+  CHECK(std::none_of(probe.begin(), probe.end(), [](const std::string& line) {
+    return line.rfind("LDA #<", 0) == 0 || line.rfind("LDX #>", 0) == 0;
+  }));
+  CHECK(std::count_if(probe.begin(), probe.end(), [](const std::string& line) {
+          return line.rfind("STA (", 0) == 0;
+        }) == 3);
+  check_runs(kProbe +
+                 "int main(void) {\n"
+                 "    map[3] = 0x50; map[4] = 0x10; px = 3;\n"
+                 "    struct cell a = probe(3), b = probe(4), c = probe(20);\n"
+                 "    map[3] = 0x45; px = 9;\n"
+                 "    struct cell d = probe(3);\n"
+                 "    return a.code + b.code + c.code + d.code + d.open * 1000 + a.open * 2000;\n"
+                 "}\n",
+             0x2F + 0x10 + 0x60 + 0x45 + 1000);
+}
+
+TEST_CASE("struct_return: a returned local that is also the argument") {
+  // `main` passes the address of `v` itself to `twice` and to `step`,
+  // and `twice` passes the address of its own `r` to `step` for
+  // `r = step(r)`, so each callee writes the result into the storage
+  // that its parameter `p` was copied from.
+  check_runs(
+      "struct s { unsigned char a, b, c; };\n"
+      "struct s step(struct s p) {\n"
+      "    struct s r;\n"
+      "    r.a = p.b + p.c;\n"
+      "    r.b = p.a + p.c;\n"
+      "    r.c = p.a + p.b;\n"
+      "    return r;\n"
+      "}\n"
+      "struct s twice(struct s p) {\n"
+      "    struct s r = step(p);\n"
+      "    r = step(r);\n"
+      "    return r;\n"
+      "}\n"
+      "int main(void) {\n"
+      "    struct s v = {1, 2, 3};\n"
+      "    v = twice(v);\n"
+      "    v = step(v);\n"
+      "    return v.a * 1000 + v.b * 10 + v.c;\n"
+      "}\n",
+      // `twice` gives {5, 4, 3} and then {7, 8, 9}, and `step` gives
+      // {17, 16, 15}.
+      17000 + 160 + 15);
+}
+
 }  // namespace
 }  // namespace c6502::suite

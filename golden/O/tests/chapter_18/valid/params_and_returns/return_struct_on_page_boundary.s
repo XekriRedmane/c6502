@@ -5,7 +5,6 @@ DPTR	EQU	$24
 __local_main__0	EQU	$80
 __local_main__addr_%18	EQU	$82
 __local_main__x	EQU	$8C
-__local_return_struct__0	EQU	$96
 __local_return_struct__1	EQU	$97
 __local_return_struct__2	EQU	$98
 
@@ -32,11 +31,9 @@ return_struct:
    LDX   #$0A
 .copy@0:
    DEX
-   LDA   on_page_boundary,X
-   STA   __local_return_struct__0
    TXA
    TAY
-   LDA   __local_return_struct__0
+   LDA   on_page_boundary,X
    STA   (__local_return_struct__1),Y
    TXA
    BNE   .copy@0

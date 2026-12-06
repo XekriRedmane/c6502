@@ -39,11 +39,10 @@ __local_mix__3	EQU	$93
 ; item fin0 section=.text local=false zero=false
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin0@tail0 section=.text local=true zero=false
-; item fin0@tail0@run2 section=.text local=true zero=false
+; item fin0@tail0@run1 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f8 section=.text local=false zero=false
-; item f8@run1 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
 ; item g1 section=.data local=false zero=false
@@ -70,11 +69,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -124,11 +121,11 @@ fin0@run0:
 fin0@tail0:
    SUBROUTINE
 
-   JSR   fin0@tail0@run2
+   JSR   fin0@tail0@run1
    STA   __zpabi_mix__v_3
    JMP   mix
 
-fin0@tail0@run2:
+fin0@tail0@run1:
    SUBROUTINE
 
    STA   __zpabi_mix__v_0
@@ -178,7 +175,7 @@ fin2:
    SUBROUTINE
 
    LDA   gs6+1
-   JSR   fin0@tail0@run2
+   JSR   fin0@tail0@run1
    JSR   fin0@run0
    LDA   gs6+2
    JMP   fin0@tail0
@@ -218,16 +215,7 @@ f8:
    CLC
    ADC   #$05
    STA   gs6+1
-   JSR   f8@run1
-   RTS
-.if_end@2:
-   LDA   #$02
-   JSR   f8@run1
-   RTS
-
-f8@run1:
-   SUBROUTINE
-
+.xjump@0:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
@@ -235,6 +223,9 @@ f8@run1:
    STY   HARGS+10
    STA   HARGS+11
    RTS
+.if_end@2:
+   LDA   #$02
+   BNE   .xjump@0
 
 main:
    SUBROUTINE
@@ -247,20 +238,16 @@ main:
    STA   __local_main__l17+3
    LDA   g1
    STA   z4
+   LDA   ga5+7
+   STA   __local_main__1
    LDA   ga5+4
-   LDX   ga5+5
-   STX   __local_main__3
-   LDX   ga5+6
-   STX   __local_main__2
-   LDX   ga5+7
-   STX   __local_main__1
    SEC
    SBC   #$01
    STA   __local_main__0
-   LDA   __local_main__3
+   LDA   ga5+5
    SBC   #$00
    STA   __local_main__3
-   LDA   __local_main__2
+   LDA   ga5+6
    SBC   #$00
    STA   __local_main__2
    BCS   .carry_inc@0

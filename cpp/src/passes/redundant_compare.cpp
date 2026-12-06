@@ -21,7 +21,10 @@
 // from the same value, as a load, a transfer, or an ALU operation on A
 // does, and C is dead after the compare, the compare goes too. Stores
 // may come between the two, since they leave the flags and the register
-// alone, except one lowered with an `LDY #off` setup.
+// alone, except one lowered with an `LDY #off` setup. In
+// `apply_tests_after_nz_calls`, which runs late, a call of a function
+// that returns its byte with N and Z set from it
+// (`AsmContext::returns_nz`, passes/nz_return.h) sets them from A too.
 //
 // A compare with the byte an add started from is the add's carry. The
 // sum `m + x` wraps below `m` exactly when the add carries out, so `CMP
@@ -97,7 +100,8 @@ LabelRefs refs_with_tables(Instrs instrs) {
   LabelRefs out = label_refs(instrs);
   for (const auto& ins : instrs) {
     if (const auto* t = as<ir::JumpTable>(ins)) {
-      out.table_targets.insert(t->targets.begin(), t->targets.end());
+      const auto names = table_labels(*t);
+      out.table_targets.insert(names.begin(), names.end());
     }
   }
   return out;
@@ -130,10 +134,13 @@ bool no_fall_through(const ir::Type_instruction& ins) {
 }
 
 bool flags_from_walk(Instrs instrs, std::size_t c, const ir::Type_operand& reg,
-                     const LabelRefs* refs, std::set<std::string>& seen) {
+                     const LabelRefs* refs, const AsmContext* ctx, std::set<std::string>& seen) {
   const auto& r = std::get<ir::Reg>(reg);
   for (std::size_t k = c; k-- > 0;) {
     const ir::Type_instruction& ins = instrs[k];
+    if (const auto* call = as<ir::Call>(ins)) {
+      return ctx != nullptr && isa<ir::A>(r.reg) && ctx->returns_nz(call->name);
+    }
     if (const auto* m = as<ir::Mov>(ins)) {
       if (!isa<ir::Reg>(m->dst) && isa<ir::Reg>(m->src) && !sets_up_y(ins)) {
         continue;
@@ -156,7 +163,7 @@ bool flags_from_walk(Instrs instrs, std::size_t c, const ir::Type_operand& reg,
             }
           }
           for (const long p : *preds) {
-            if (!flags_from_walk(instrs, static_cast<std::size_t>(p), reg, refs, seen)) {
+            if (!flags_from_walk(instrs, static_cast<std::size_t>(p), reg, refs, ctx, seen)) {
               return false;
             }
           }
@@ -189,9 +196,9 @@ bool flags_from_walk(Instrs instrs, std::size_t c, const ir::Type_operand& reg,
 }  // namespace
 
 bool flags_from(Instrs instrs, std::size_t c, const ir::Type_operand& reg,
-                const LabelRefs* refs) {
+                const LabelRefs* refs, const AsmContext* ctx) {
   std::set<std::string> seen;
-  return flags_from_walk(instrs, c, reg, refs, seen);
+  return flags_from_walk(instrs, c, reg, refs, ctx, seen);
 }
 
 }  // namespace redundant_compare
@@ -219,15 +226,17 @@ const ir::Type_instruction* compare_before(Instrs instrs, long b) {
   return b >= 0 ? &instrs[static_cast<std::size_t>(b)] : nullptr;
 }
 
+// With `nz`, a call of a function that `nz` says returns with N and Z
+// set from its byte counts as setting them from A.
 std::set<std::size_t> drop_compares_with_zero(Instrs instrs, const LabelMap& labels,
-                                              const LabelRefs& refs) {
+                                              const LabelRefs& refs, const AsmContext* nz) {
   std::set<std::size_t> drop;
   for (std::size_t c = 0; c < instrs.size(); ++c) {
     const ir::Type_instruction& ins = instrs[c];
     if (const auto* cmp = as<ir::Compare>(ins)) {
       const auto* imm = as<ir::Imm>(cmp->right);
       if (isa<ir::Reg>(cmp->left) && imm != nullptr && (imm->value & 0xFF) == 0 &&
-          flags_from(instrs, c, cmp->left, &refs) && c_dead_at(instrs, labels, c + 1)) {
+          flags_from(instrs, c, cmp->left, &refs, nz) && c_dead_at(instrs, labels, c + 1)) {
         drop.insert(c);
       }
       continue;
@@ -238,7 +247,7 @@ std::set<std::size_t> drop_compares_with_zero(Instrs instrs, const LabelMap& lab
       const ir::Type_operand& dst = is_or ? std::get<ir::Or>(ins).dst : std::get<ir::And>(ins).dst;
       const auto* imm = as<ir::Imm>(src);
       if (is_a(dst) && imm != nullptr && (imm->value & 0xFF) == (is_or ? 0 : 0xFF) &&
-          flags_from(instrs, c, dst, &refs)) {
+          flags_from(instrs, c, dst, &refs, nz)) {
         drop.insert(c);
       }
       continue;
@@ -246,7 +255,7 @@ std::set<std::size_t> drop_compares_with_zero(Instrs instrs, const LabelMap& lab
     if (const auto* x = as<ir::Xor>(ins)) {
       const auto* imm = as<ir::Imm>(x->src2);
       if (is_a(x->dst) && is_a(x->src1) && imm != nullptr && (imm->value & 0xFF) == 0 &&
-          flags_from(instrs, c, x->dst, &refs)) {
+          flags_from(instrs, c, x->dst, &refs, nz)) {
         drop.insert(c);
       }
     }
@@ -502,7 +511,7 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
     apply_rewrites(fn.instructions, carry);
     return;
   }
-  std::set<std::size_t> drop = drop_compares_with_zero(instrs, labels, refs);
+  std::set<std::size_t> drop = drop_compares_with_zero(instrs, labels, refs, nullptr);
   if (!drop.empty()) {
     drop_indexes(fn.instructions, drop);
     return;
@@ -559,6 +568,26 @@ asm_ast::Program apply_redundant_compare(asm_ast::Program prog, const AsmContext
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
       rewrite_function(*fn, ctx);
+    }
+  }
+  return prog;
+}
+
+asm_ast::Program apply_tests_after_nz_calls(asm_ast::Program prog, const AsmContext& ctx) {
+  if (ctx.nz_returns == nullptr || ctx.nz_returns->empty()) {
+    return prog;
+  }
+  for (auto& tl : prog.top_level) {
+    auto* fn = as<ir::Function>(tl);
+    if (fn == nullptr) {
+      continue;
+    }
+    const Instrs instrs = fn->instructions;
+    const LabelMap labels(instrs);
+    const LabelRefs refs = redundant_compare::refs_with_tables(instrs);
+    const std::set<std::size_t> drop = drop_compares_with_zero(instrs, labels, refs, &ctx);
+    if (!drop.empty()) {
+      drop_indexes(fn->instructions, drop);
     }
   }
   return prog;

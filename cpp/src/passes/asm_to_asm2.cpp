@@ -447,7 +447,11 @@ void instruction(const in::Type_instruction& instr, Instrs& outs) {
     case in::Kind_instruction::JumpTable: {
       const auto& t = std::get<in::JumpTable>(instr);
       outs.push_back(
-          out::JumpTable{.table = t.table, .index = t.index, .base = t.base, .targets = t.targets});
+          out::JumpTable{.table = t.table,
+                         .index = t.index,
+                         .base = t.base,
+                         .targets = t.targets,
+                         .return_to = t.return_to});
       return;
     }
     case in::Kind_instruction::Branch: {

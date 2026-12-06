@@ -19,6 +19,7 @@ __local_return_in_mem__9	EQU	$AD
 ; call main -> return_in_reg
 ; item return_in_reg section=.text local=false zero=false
 ; item return_in_mem section=.text local=false zero=false
+; item return_in_mem@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item globl section=.bss local=false zero=true
 ; item globl2 section=.data local=false zero=false
@@ -102,39 +103,29 @@ return_in_mem:
    LDA   __local_return_in_mem__1
    ADC   __local_return_in_mem__2
    STA   globl2+9
-   LDA   globl2+10
-   LDX   globl2+11
-   STX   __local_return_in_mem__2
-   LDX   globl2+12
-   STX   __local_return_in_mem__1
-   LDX   globl2+13
-   STX   __local_return_in_mem__0
-   ASL
-   STA   globl2+10
-   LDA   __local_return_in_mem__2
+   JSR   return_in_mem@run0
+   LDA   globl2+13
    ROL
-   STA   globl2+11
-   LDA   __local_return_in_mem__1
-   ROL
-   STA   globl2+12
-   LDA   __local_return_in_mem__0
-   ROL
-   ASL   globl2+10
-   ROL   globl2+11
-   ROL   globl2+12
+   JSR   return_in_mem@run0
    ROL
    STA   globl2+13
    LDX   #$0E
 .copy@0:
    DEX
-   LDA   globl2,X
-   STA   __local_return_in_mem__0
    TXA
    TAY
-   LDA   __local_return_in_mem__0
+   LDA   globl2,X
    STA   (__local_return_in_mem__8),Y
    TXA
    BNE   .copy@0
+   RTS
+
+return_in_mem@run0:
+   SUBROUTINE
+
+   ASL   globl2+10
+   ROL   globl2+11
+   ROL   globl2+12
    RTS
 
 main:

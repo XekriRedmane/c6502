@@ -413,7 +413,7 @@ test_copy_to_array_elem:
    JSR   strcmp
    STX   __local_test_copy_to_array_elem__0
    ORA   __local_test_copy_to_array_elem__0
-   BNE   .test_copy_to_array_elem@jthread@1
+   BNE   .test_copy_to_array_elem@jthread@4
    LDA   @12.arr+12
    STA   __local_test_copy_to_array_elem__1
    LDA   @12.arr+13
@@ -437,20 +437,17 @@ test_copy_to_array_elem:
    BNE   .test_copy_to_array_elem@jthread@4
    LDA   __local_test_copy_to_array_elem__3
    CMP   #$20
-   BEQ   .if_end@21
-.test_copy_to_array_elem@jthread@1:
-   JMP   test_copy_to_pointer@tail1
-.if_end@21:
+   BNE   .test_copy_to_array_elem@jthread@4
    LDA   @12.arr+3
    ORA   @12.arr+4
    BNE   .test_copy_to_array_elem@jthread@4
+   LDA   @12.arr+6
+   STA   __local_test_copy_to_array_elem__2
+   LDA   @12.arr+7
+   STA   __local_test_copy_to_array_elem__1
+   LDA   @12.arr+8
+   STA   __local_test_copy_to_array_elem__0
    LDA   @12.arr+5
-   LDX   @12.arr+6
-   STX   __local_test_copy_to_array_elem__2
-   LDX   @12.arr+7
-   STX   __local_test_copy_to_array_elem__1
-   LDX   @12.arr+8
-   STX   __local_test_copy_to_array_elem__0
    ORA   __local_test_copy_to_array_elem__2
    ORA   __local_test_copy_to_array_elem__1
    ORA   __local_test_copy_to_array_elem__0
@@ -460,9 +457,7 @@ test_copy_to_array_elem:
    LDA   @12.arr+19
    BEQ   .if_end@28
 .test_copy_to_array_elem@jthread@4:
-   LDX   #$00
-   TXA
-   RTS
+   JMP   test_copy_to_pointer@tail1
 .if_end@28:
    JMP   test_copy_to_pointer@tail0
 

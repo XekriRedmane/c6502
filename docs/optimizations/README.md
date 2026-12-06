@@ -82,7 +82,8 @@ flowchart TD
     over the program`"]:::tac
     tacopt["`**the TAC optimizer**
     optimize_program, once per function`"]:::tac
-    tables["`**dispatch_const_pointer_arrays,**
+    tables["`**elide_sret_copies,**
+    **dispatch_const_pointer_arrays,**
     **then apply_split_tables**
     over the program`"]:::tac
     abi["`**ABI selection**
@@ -416,6 +417,7 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [Move coalescing](coalescing.md). Merges copy-joined values in the interference graph so both share one byte, with Chaitin's rule for a copy when a byte joins a multi-byte value.
 - [Moving a constant out of an offset](reassoc_offset.md). Rewrites `p + (x + k)` as `(p + x) + k` so subscripts share `p + x`.
 - [Multi-byte INC](inc_peephole.md). Rewrites an in-place add of 1 to memory as an INC and BNE chain.
+- [N and Z at a byte function's return](nz_return.md). Makes a zp_abi function that returns a byte return with N and Z set from the byte, so its callers branch without testing the byte again, and puts a `TAX` before each return that needs one.
 - [Narrowing a bitwise operation on a byte](narrow_byte_bitwise.md). Does a promoted byte's `&`, `|`, or `^` at one byte when the result's high bytes are zero, so a comparison of it narrows.
 - [Narrowing arithmetic on values from 0 to 255](narrow_byte_range.md). Does a promoted byte's `/`, `%`, `>>`, and a `<<` that stays below 256 on one byte, and reads the operands of a 16-bit product of two such values as bytes, when the values are bounded by 255.
 - [Narrowing widened arithmetic](narrow_widened_arith.md). Does promoted byte arithmetic at one byte when only the low byte is used.
@@ -423,6 +425,7 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [One add with the carry set for `p + b + 1`](carry_in_add.md). Folds the two 16-bit adds of `p + b + 1` into one that starts with `SEC`.
 - [OR-with-zero absorb](or_zero_absorb.md). Rewrites `LDA #0; ORA x` as `LDA x` before move coalescing.
 - [Outlined runs](outline_runs.md). Moves a run of instructions that several places in a unit repeat into a function of its own, which each place calls.
+- [Page loops](page_loops.md). Rewrites a loop over a 16-bit index into byte arrays as a loop over pages, with a byte index in Y and pointers that step once a page, and merges two nested loops over whole rows of a 2-D array into one.
 - [PHA and PLA removal](dead_pha_pla.md). Drops a PHA/PLA pair around instructions that leave A untouched.
 - [Private local pools](zp_local_pools.md). Gives each eligible function body-local zero-page bytes that no coexisting function uses.
 - [Prologue synthesis](prologue_synthesis.md). Adds a soft-stack prologue and epilogue only to functions that need a frame.
@@ -450,6 +453,7 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [Static const reads](static_const_fold.md). Replaces reads of static const scalars, including fixed-address const pointers, with their values.
 - [Store X or Y directly](via_a_store_fold.md). Turns `TXA; STA M` into `STX M` (and TYA into STY) when A is dead, and copies bytes and constants through X or Y while A holds a value.
 - [Strength reduction](strength_reduction.md). Rewrites multiply, divide, and modulo by constants as shifts, masks, adds, or copies.
+- [Struct results written in place](sret_elision.md). Passes a local's address as the hidden pointer of a call that returns a struct into it, and keeps a returned local in the caller's storage.
 - [Subtract-and-test fusion](sub1_test_zero_peephole.md). Drops `LDA #0; CMP i` after `SBC #1` and branches on the inverted carry.
 - [Tables split into low and high bytes](split_tables.md). Stores a table of 2-byte elements read by a byte index as its low bytes and then its high bytes, so the index needs no shift.
 - [Tail call](tail_call.md). Turns `JSR f; RTS` into `JMP f` in frameless functions, and a jump to an RTS into the RTS.
@@ -515,23 +519,24 @@ against them whenever a pass is added or moved.
       8. [Unreachable code elimination](unreachable_code_elimination.md)
       9. [Common subexpression elimination](cse.md)
       10. [Loop-invariant code motion](licm.md)
-      11. [Induction-variable strength reduction](induction.md)
-      12. [Copy propagation](copy_propagation.md)
-      13. [Dead-store elimination](dead_store_elimination.md)
-      14. [A global read after it's stored](read_stored_global.md)
-      15. [Copy folding](copy_folding.md)
-      16. [Combining added constants](reassoc_const.md)
-      17. [Moving a constant out of an offset](reassoc_offset.md)
-      18. [Direct member access](direct_member_access.md)
-      19. [Indexed store to a fixed address](recognize_indexed_store.md)
-      20. [Indexed load from a fixed address](recognize_indexed_load.md)
-      21. [Truncate of an extend](truncate_extend_fold.md), then an
+      11. [Page loops](page_loops.md)
+      12. [Induction-variable strength reduction](induction.md)
+      13. [Copy propagation](copy_propagation.md)
+      14. [Dead-store elimination](dead_store_elimination.md)
+      15. [A global read after it's stored](read_stored_global.md)
+      16. [Copy folding](copy_folding.md)
+      17. [Combining added constants](reassoc_const.md)
+      18. [Moving a constant out of an offset](reassoc_offset.md)
+      19. [Direct member access](direct_member_access.md)
+      20. [Indexed store to a fixed address](recognize_indexed_store.md)
+      21. [Indexed load from a fixed address](recognize_indexed_load.md)
+      22. [Truncate of an extend](truncate_extend_fold.md), then an
           extend of an extend
-      22. [Sinking increments](sink_increment.md)
-      23. [Sinking an AND past a bit test](sink_and_past_branch.md)
-      24. [Narrowing widened arithmetic](narrow_widened_arith.md)
-      25. [Narrowing arithmetic on values from 0 to 255](narrow_byte_range.md)
-      26. [Narrowing a bitwise operation on a byte](narrow_byte_bitwise.md)
+      23. [Sinking increments](sink_increment.md)
+      24. [Sinking an AND past a bit test](sink_and_past_branch.md)
+      25. [Narrowing widened arithmetic](narrow_widened_arith.md)
+      26. [Narrowing arithmetic on values from 0 to 255](narrow_byte_range.md)
+      27. [Narrowing a bitwise operation on a byte](narrow_byte_bitwise.md)
    6. [A choice of offsets from one pointer](phi_offset.md)
    7. [Indexed access to a static array of structs](static_indexed_access.md)
    8. [Indirect-indexed access through a pointer](recognize_indirect_indexed.md)
@@ -546,7 +551,8 @@ against them whenever a pass is added or moved.
    17. *Fixed point*: [branching directly on `&&` and
       `||`](short_circuit_jump_fold.md), then [jump threading on
       known compares](known_compare_thread.md)
-3. [Dispatch on a small pointer table](dispatch_pointer_array.md),
+3. [Struct results written in place](sret_elision.md), then
+   [dispatch on a small pointer table](dispatch_pointer_array.md),
    then [tables split into low and high bytes](split_tables.md),
    each over the whole program.
 4. [Default zp_abi calling convention](zp_abi.md): ABI selection,
@@ -613,12 +619,14 @@ against them whenever a pass is added or moved.
 30. [Jump tables](jump_table.md)
 31. [Store X or Y directly](via_a_store_fold.md), for a byte copied
     through X or Y while A is busy.
-32. Long-branch expansion.
-33. [Shorter jumps](short_jumps.md)
-34. [Shared function tails](shared_tails.md)
-35. [Outlined runs](outline_runs.md)
-36. Zero-page global placement, and lowering to `asm2_ast`.
-37. Emit, followed by [redundant LDY setup](y_peephole.md) on the
+32. [N and Z at a byte function's return](nz_return.md)
+33. Long-branch expansion.
+34. [Shorter jumps](short_jumps.md)
+35. [Shared function tails](shared_tails.md)
+36. [Outlined runs](outline_runs.md), followed by the check that each
+    function that returns with N and Z set from its byte still does.
+37. Zero-page global placement, and lowering to `asm2_ast`.
+38. Emit, followed by [redundant LDY setup](y_peephole.md) on the
     emitted text.
 
 The peephole fixed point (cpp/src/passes/peephole_fixedpoint.cpp) runs

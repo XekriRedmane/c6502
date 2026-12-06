@@ -45,6 +45,25 @@ Results come back the same way under both conventions.
 A result in `HARGS` has to be picked up right after the call, before
 anything else uses `HARGS`.
 
+Under zp_abi, a function that returns a one-byte integer in A also
+returns with N and Z set from it, so a caller that tests the result
+branches straight after the `JSR`, as in `JSR next_key; BEQ none`,
+where it would otherwise spend 2 bytes and 2 cycles on `ORA #$00`.
+Most functions end by loading the result into A or computing it there,
+which sets the two flags, and the compiler puts a `TAX` before a
+return that ends otherwise, such as one after a call of a routine at
+a fixed address, which sets its flags as its own code does. The
+`TAX` is 1 byte and 2 cycles, and X holds nothing at the return of a
+function whose result is one byte. Every unit makes the same choice
+from the declaration, as it does for the carry return, and the linker
+rejects units that disagree. A function returning in the carry flag,
+a routine at a fixed address, a function whose declaration names a
+register or a zero-page address for a parameter, and `main` don't
+make this promise, and neither does a `static` function when none of
+its calls tests the result or returns it. A routine written in
+assembly that returns a byte is declared with its registers named,
+as `in_a` and the like, unless it keeps the promise itself.
+
 ### Returning a struct or union
 
 A struct or union of 1 or 2 bytes comes back in registers, as an
@@ -99,10 +118,17 @@ first argument, ahead of the declared ones, and the function's
 the members from the temporary. The temporary lives until the end of
 the full expression, so `f().m = 1` is rejected.
 
+Under `-O`, `s = f(...)` passes the address of `s` itself when `s` is
+a local whose address isn't taken, and a function that returns a
+local can keep that local in its caller's storage, so that `return s`
+copies nothing ([struct results written in
+place](optimizations/sret_elision.md)).
+
 Under zp_abi, the hidden pointer is the function's first parameter,
 so it arrives in A and X as a leading pointer does, and the declared
-parameters follow it. The caller's temporary is a local whose address
-is taken, which goes in the caller's zero-page bytes, so the pointer
+parameters follow it, with the first one-byte integer parameter in
+Y. The caller's temporary is a local whose address is taken, which
+goes in the caller's zero-page bytes, so the pointer
 is a pair of immediates. Neither the function nor its callers need
 the soft stack, which matters for a program whose startup code never
 sets `SSP`.
@@ -127,28 +153,29 @@ unsigned char use(unsigned char i) {
 
 ```
 make:
-   STA   __local_make__0
-   STX   __local_make__1
-   LDX   __zpabi_make__i
+   STA   __local_make__1
+   STX   __local_make__2
+   STY   __local_make__i
+   LDX   __local_make__i
    ...
    LDA   tab,X
    LDY   #$00
-   STA   (__local_make__0),Y
+   STA   (__local_make__1),Y
    LDA   __local_make__r_1
    INY
-   STA   (__local_make__0),Y
+   STA   (__local_make__1),Y
    LDA   __local_make__r_2
    INY
-   STA   (__local_make__0),Y
+   STA   (__local_make__1),Y
    TXA
    INY
-   STA   (__local_make__0),Y
+   STA   (__local_make__1),Y
    RTS
 
 use:
-   STA   __zpabi_make__i
-   LDX   #>__local_use__addr_%14
+   TAY
    LDA   #<__local_use__addr_%14
+   LDX   #>__local_use__addr_%14
    JSR   make
    LDA   __local_use__addr_%14
    CLC
@@ -158,9 +185,10 @@ use:
 
 `make` stores the pointer into a zero-page pair of its own, since the
 6502 writes through a pointer only with `(zp),Y`, and `i` arrives in
-its slot because the pointer has taken A and X. `use` reads `x.a` and
+Y because the pointer has taken A and X. `make` stores `i` before it
+writes through the pointer, which changes Y. `use` reads `x.a` and
 `x.c` from its temporary, `__local_use__addr_%14`, and has no copy of
-`x` of its own. The two functions take 67 bytes, against 182 with
+`x` of its own. The two functions take 68 bytes, against 182 with
 both on the soft stack.
 
 The pointer's two slots are named after position 0,
@@ -168,7 +196,8 @@ The pointer's two slots are named after position 0,
 parameter is named by its position counted from 1. An unnamed second
 parameter of `make` would be `__zpabi_make__2`. When a parameter of
 the function is declared `register` or given a zero-page address, the
-pointer arrives in those two slots in place of A and X.
+pointer arrives in those two slots in place of A and X, and no
+parameter arrives in Y unless the declaration names it.
 
 A `return_bool_in_carry` function returns a struct of a value and a
 `bool` in A, X, and the carry flag instead, whatever its size
@@ -432,13 +461,16 @@ With `-O`, a function that qualifies gets its arguments in
 zero-page bytes set aside for it, keeps its locals in zero page too,
 and has no prologue or epilogue. It's a plain body ending in `RTS`.
 
-### Arguments in A, X, and zero-page bytes
+### Arguments in A, X, Y, and zero-page bytes
 
 A function's leading parameters arrive in A and then X, as many whole
 integer or pointer parameters as fit in the two registers. So
 `f(unsigned char n)` takes `n` in A, `f(unsigned char a, unsigned
 char b)` takes `a` in A and `b` in X, and `f(const unsigned char *s)`
-takes `s` in A (the low byte) and X. The parameters after those each
+takes `s` in A (the low byte) and X. The first one-byte integer
+parameter after those arrives in Y, so `f(const unsigned char *s,
+unsigned char n)` takes `n` in Y, and `f(unsigned char a, unsigned
+char b, unsigned char c)` takes `c` in Y. The other parameters each
 get zero-page bytes set aside for them.
 
 ```c
@@ -492,7 +524,22 @@ __local_f__a; JMP g`, since the 6502 can't exchange A and X.
 Each argument byte that arrives in a register saves the call a 2-byte
 store into a zero-page byte, as in `LDA #$03; STA __zpabi_outer__a`,
 and a function that keeps the argument in memory pays 2 bytes once to
-store it.
+store it. A byte in Y saves 2 bytes when the call loads it with `LDY`
+from a constant or from memory, and 1 when the call computes it in A,
+where `TAY` takes the place of the store. Y is also the register of
+`(zp),Y` addressing, so a function that reaches memory through a
+pointer before it reads the parameter has to store it first.
+
+Every unit that calls a function has to put its arguments in the same
+places, and a unit that only declares a function doesn't see its
+body, so a function that other units can call takes its byte in Y
+whenever the declaration leaves one. A `static` function's calls are
+all in its own unit, and it takes the byte in Y only when that makes
+it and its calls smaller. Its calls save the bytes given above, and it spends 2
+on a `STY` when it reads the parameter after something that may
+change Y or after a label, where a loop may come back around. It keeps
+the slot when the two come out even (`y_param_pays` in
+cpp/src/passes/abi_selection.cpp).
 
 `main` keeps its parameters in zero-page bytes, since the startup code
 that calls it sets no register. So does a function whose declaration
@@ -521,30 +568,35 @@ for `a_0`, so that it can't take the name `__zpabi_f__a_0` of byte 0
 of a wider parameter `a`.
 
 ```c
-unsigned char three(unsigned char a, unsigned char b, unsigned char c) {
-    return a + b + c;
+unsigned char four(unsigned char a, unsigned char b, unsigned char c,
+                   unsigned char d) {
+    return a + b + c + d;
 }
 unsigned char g;
-void use(void) { g = three(1, 2, 3); }
+void use(void) { g = four(1, 2, 3, 4); }
 ```
 
 ```
-__zpabi_three__c	EQU	$80
+__zpabi_four__d	EQU	$80
 
-three:
-   STX   __local_three__b
+four:
+   STX   __local_four__b
+   STY   __local_four__c
    CLC
-   ADC   __local_three__b
+   ADC   __local_four__b
    CLC
-   ADC   __zpabi_three__c
+   ADC   __local_four__c
+   CLC
+   ADC   __zpabi_four__d
    RTS
 
 use:
-   LDA   #$03
-   STA   __zpabi_three__c
+   LDA   #$04
+   STA   __zpabi_four__d
    LDX   #$02
+   LDY   #$03
    LDA   #$01
-   JSR   three
+   JSR   four
    ...
 ```
 
@@ -582,11 +634,13 @@ A parameter can also name the register it arrives in, with
 `[[c6502::in_a]]`, `in_x`, or `in_y` after its name, or for a
 2-byte parameter a pair such as `in_xy`, low byte first. That makes it
 a register parameter, with or without `register`, and it may be any
-integer or pointer with a byte for each register. That's the only way
-to pass an argument in Y, so it's how to declare a ROM or DOS routine
-that takes one there. A `register` parameter without the
-attribute still goes in A, then X, skipping a register another
-parameter names, so a function can take up to three bytes in
+integer or pointer with a byte for each register. A declaration that
+names a register this way, with `register`, or with a zero-page
+address gives no other parameter Y, and neither does the declaration
+of a routine at a fixed address, so `in_y` is how to declare a ROM or
+DOS routine that takes an argument there. A `register` parameter
+without the attribute still goes in A, then X, skipping a register
+another parameter names, so a function can take up to three bytes in
 registers.
 "[`in_a`, `in_x`, and `in_y`](attributes.md#in_a-in_x-and-in_y)" in
 attributes.md lists the pairs and shows a call to DOS's RWTS, and

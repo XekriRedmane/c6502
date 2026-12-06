@@ -110,7 +110,7 @@ __local_test_copytooffset__1	EQU	$CF
 ; def test_load params=__zpabi_test_load__flag_0,__zpabi_test_load__flag_1,__zpabi_test_load__ptr1_0,__zpabi_test_load__ptr1_1,__zpabi_test_load__ptr2_0,__zpabi_test_load__ptr2_1 locals=__local_test_load__flag_1,__local_test_load__ptr1,__local_test_load__0,__local_test_load__flag_0 indirect=false in_cycle=false param_regs=A,X,,,,
 ; def test_sign_extend params=__zpabi_test_sign_extend__flag_0,__zpabi_test_sign_extend__flag_1,__zpabi_test_sign_extend__arg_0,__zpabi_test_sign_extend__arg_1 locals=__local_test_sign_extend__arg_1,__local_test_sign_extend__arg_0 indirect=false in_cycle=false param_regs=A,X,, changes=__zpabi_test_sign_extend__arg_0
 ; def test_store params=__zpabi_test_store__flag_0,__zpabi_test_store__flag_1,__zpabi_test_store__ptr1_0,__zpabi_test_store__ptr1_1,__zpabi_test_store__ptr2_0,__zpabi_test_store__ptr2_1,__zpabi_test_store__val_0,__zpabi_test_store__val_1,__zpabi_test_store__val_2,__zpabi_test_store__val_3 locals=__local_test_store__val_3,__local_test_store__val_2,__local_test_store__val_1,__local_test_store__val_0,__local_test_store__ptr1,__local_test_store__0 indirect=false in_cycle=false param_regs=A,X,,,,,,,, changes=__zpabi_test_store__val_0,__zpabi_test_store__val_1,__zpabi_test_store__val_3
-; def test_truncate params=__zpabi_test_truncate__flag_0,__zpabi_test_truncate__flag_1,__zpabi_test_truncate__arg_0,__zpabi_test_truncate__arg_1,__zpabi_test_truncate__arg_2,__zpabi_test_truncate__arg_3 locals=__local_test_truncate__arg,__local_test_truncate__flag_0 indirect=false in_cycle=false param_regs=A,X,,,,
+; def test_truncate params=__zpabi_test_truncate__flag_0,__zpabi_test_truncate__flag_1,__zpabi_test_truncate__arg_0,__zpabi_test_truncate__arg_1,__zpabi_test_truncate__arg_2,__zpabi_test_truncate__arg_3 locals=__local_test_truncate__arg,__local_test_truncate__flag_0 indirect=false in_cycle=false param_regs=A,X,,,, nz=true
 ; def test_uint_to_double params=__zpabi_test_uint_to_double__flag_0,__zpabi_test_uint_to_double__flag_1,__zpabi_test_uint_to_double__arg_0,__zpabi_test_uint_to_double__arg_1 locals=__local_test_uint_to_double__arg_1,__local_test_uint_to_double__arg_0 indirect=false in_cycle=false param_regs=A,X,,
 ; def test_zero_extend params=__zpabi_test_zero_extend__flag_0,__zpabi_test_zero_extend__flag_1,__zpabi_test_zero_extend__arg_0,__zpabi_test_zero_extend__arg_1 locals=__local_test_zero_extend__arg_1,__local_test_zero_extend__arg_0 indirect=false in_cycle=false param_regs=A,X,,
 ; call main -> test_add_ptr
@@ -440,8 +440,8 @@ test_copyfromoffset:
    STY   __zpabi_test_copyfromoffset__arg_2
    STA   __zpabi_test_copyfromoffset__arg_3
 .if_end@10:
-   LDA   __zpabi_test_copyfromoffset__arg_0+2
    LDX   __zpabi_test_copyfromoffset__arg_0+3
+   LDA   __zpabi_test_copyfromoffset__arg_0+2
    RTS
 
 test_copytooffset:

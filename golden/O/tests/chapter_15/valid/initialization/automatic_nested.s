@@ -660,21 +660,21 @@ test_non_constant_and_type_conversion:
 .test_non_constant_and_type_conversion@jthread@1:
    JMP   test_simple@tail1
 .if_end@16:
+   LDA   __local_test_non_constant_and_type_conversion__arr+25
+   STA   __local_test_non_constant_and_type_conversion__6
+   LDA   __local_test_non_constant_and_type_conversion__arr+26
+   STA   __local_test_non_constant_and_type_conversion__5
+   LDA   __local_test_non_constant_and_type_conversion__arr+27
+   STA   __local_test_non_constant_and_type_conversion__4
+   LDA   __local_test_non_constant_and_type_conversion__arr+28
+   STA   __local_test_non_constant_and_type_conversion__3
+   LDA   __local_test_non_constant_and_type_conversion__arr+29
+   STA   __local_test_non_constant_and_type_conversion__2
+   LDA   __local_test_non_constant_and_type_conversion__arr+30
+   STA   __local_test_non_constant_and_type_conversion__1
+   LDA   __local_test_non_constant_and_type_conversion__arr+31
+   STA   __local_test_non_constant_and_type_conversion__0
    LDA   __local_test_non_constant_and_type_conversion__arr+24
-   LDX   __local_test_non_constant_and_type_conversion__arr+25
-   STX   __local_test_non_constant_and_type_conversion__6
-   LDX   __local_test_non_constant_and_type_conversion__arr+26
-   STX   __local_test_non_constant_and_type_conversion__5
-   LDX   __local_test_non_constant_and_type_conversion__arr+27
-   STX   __local_test_non_constant_and_type_conversion__4
-   LDX   __local_test_non_constant_and_type_conversion__arr+28
-   STX   __local_test_non_constant_and_type_conversion__3
-   LDX   __local_test_non_constant_and_type_conversion__arr+29
-   STX   __local_test_non_constant_and_type_conversion__2
-   LDX   __local_test_non_constant_and_type_conversion__arr+30
-   STX   __local_test_non_constant_and_type_conversion__1
-   LDX   __local_test_non_constant_and_type_conversion__arr+31
-   STX   __local_test_non_constant_and_type_conversion__0
    ORA   __local_test_non_constant_and_type_conversion__6
    ORA   __local_test_non_constant_and_type_conversion__5
    ORA   __local_test_non_constant_and_type_conversion__4
@@ -685,21 +685,21 @@ test_non_constant_and_type_conversion:
    BEQ   .lb_skip@8
    JMP   .test_non_constant_and_type_conversion@jthread@3
 .lb_skip@8:
+   LDA   __local_test_non_constant_and_type_conversion__arr+33
+   STA   __local_test_non_constant_and_type_conversion__6
+   LDA   __local_test_non_constant_and_type_conversion__arr+34
+   STA   __local_test_non_constant_and_type_conversion__5
+   LDA   __local_test_non_constant_and_type_conversion__arr+35
+   STA   __local_test_non_constant_and_type_conversion__4
+   LDA   __local_test_non_constant_and_type_conversion__arr+36
+   STA   __local_test_non_constant_and_type_conversion__3
+   LDA   __local_test_non_constant_and_type_conversion__arr+37
+   STA   __local_test_non_constant_and_type_conversion__2
+   LDA   __local_test_non_constant_and_type_conversion__arr+38
+   STA   __local_test_non_constant_and_type_conversion__1
+   LDA   __local_test_non_constant_and_type_conversion__arr+39
+   STA   __local_test_non_constant_and_type_conversion__0
    LDA   __local_test_non_constant_and_type_conversion__arr+32
-   LDX   __local_test_non_constant_and_type_conversion__arr+33
-   STX   __local_test_non_constant_and_type_conversion__6
-   LDX   __local_test_non_constant_and_type_conversion__arr+34
-   STX   __local_test_non_constant_and_type_conversion__5
-   LDX   __local_test_non_constant_and_type_conversion__arr+35
-   STX   __local_test_non_constant_and_type_conversion__4
-   LDX   __local_test_non_constant_and_type_conversion__arr+36
-   STX   __local_test_non_constant_and_type_conversion__3
-   LDX   __local_test_non_constant_and_type_conversion__arr+37
-   STX   __local_test_non_constant_and_type_conversion__2
-   LDX   __local_test_non_constant_and_type_conversion__arr+38
-   STX   __local_test_non_constant_and_type_conversion__1
-   LDX   __local_test_non_constant_and_type_conversion__arr+39
-   STX   __local_test_non_constant_and_type_conversion__0
    ORA   __local_test_non_constant_and_type_conversion__6
    ORA   __local_test_non_constant_and_type_conversion__5
    ORA   __local_test_non_constant_and_type_conversion__4
@@ -708,21 +708,21 @@ test_non_constant_and_type_conversion:
    ORA   __local_test_non_constant_and_type_conversion__1
    ORA   __local_test_non_constant_and_type_conversion__0
    BNE   .test_non_constant_and_type_conversion@jthread@3
+   LDA   __local_test_non_constant_and_type_conversion__arr+41
+   STA   __local_test_non_constant_and_type_conversion__6
+   LDA   __local_test_non_constant_and_type_conversion__arr+42
+   STA   __local_test_non_constant_and_type_conversion__5
+   LDA   __local_test_non_constant_and_type_conversion__arr+43
+   STA   __local_test_non_constant_and_type_conversion__4
+   LDA   __local_test_non_constant_and_type_conversion__arr+44
+   STA   __local_test_non_constant_and_type_conversion__3
+   LDA   __local_test_non_constant_and_type_conversion__arr+45
+   STA   __local_test_non_constant_and_type_conversion__2
+   LDA   __local_test_non_constant_and_type_conversion__arr+46
+   STA   __local_test_non_constant_and_type_conversion__1
+   LDA   __local_test_non_constant_and_type_conversion__arr+47
+   STA   __local_test_non_constant_and_type_conversion__0
    LDA   __local_test_non_constant_and_type_conversion__arr+40
-   LDX   __local_test_non_constant_and_type_conversion__arr+41
-   STX   __local_test_non_constant_and_type_conversion__6
-   LDX   __local_test_non_constant_and_type_conversion__arr+42
-   STX   __local_test_non_constant_and_type_conversion__5
-   LDX   __local_test_non_constant_and_type_conversion__arr+43
-   STX   __local_test_non_constant_and_type_conversion__4
-   LDX   __local_test_non_constant_and_type_conversion__arr+44
-   STX   __local_test_non_constant_and_type_conversion__3
-   LDX   __local_test_non_constant_and_type_conversion__arr+45
-   STX   __local_test_non_constant_and_type_conversion__2
-   LDX   __local_test_non_constant_and_type_conversion__arr+46
-   STX   __local_test_non_constant_and_type_conversion__1
-   LDX   __local_test_non_constant_and_type_conversion__arr+47
-   STX   __local_test_non_constant_and_type_conversion__0
    ORA   __local_test_non_constant_and_type_conversion__6
    ORA   __local_test_non_constant_and_type_conversion__5
    ORA   __local_test_non_constant_and_type_conversion__4

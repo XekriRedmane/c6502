@@ -20,27 +20,25 @@ MONITOR_GBAS	EQU	$26
 BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
-__local_move_border_icon_list__first	EQU	$80
-__zpabi_anim_border_icons__to	EQU	$80
-__zpabi_draw_border_strings__first	EQU	$80
-__zpabi_modify_current_stats__add	EQU	$80
+__zpabi_draw_border_strings__last	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
-__zpabi_plot_title_glyphs__charset	EQU	$80
-__zpabi_print_at__col	EQU	$80
+__zpabi_print_at__row	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
-__zpabi_draw_border_strings__last	EQU	$81
+__local_anim_border_icons__to	EQU	$81
+__local_game_init__i.2.pl0	EQU	$81
+__local_move_border_icon_list__first	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
-__zpabi_print_at__row	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
-__local_anim_border_icons__limit	EQU	$82
-__local_game_init__i	EQU	$82
+__local_game_init__0	EQU	$82
 __local_move_border_icons__0	EQU	$82
 __local_anim_border_icons__from	EQU	$83
-__local_game_init__0	EQU	$83
+__local_game_init__1	EQU	$83
 __local_move_border_icons__cell	EQU	$83
-__local_game_init__1	EQU	$84
 __local_move_border_icons__first	EQU	$84
-__local_plot_title_glyphs__i	EQU	$85
+__local_plot_title_glyphs__i	EQU	$84
+__local_draw_border_strings__first	EQU	$85
+__local_plot_title_glyphs__charset	EQU	$85
+__local_print_at__s	EQU	$85
 __local_draw_border_strings__s_1	EQU	$86
 __local_plot_title_glyphs__end	EQU	$86
 __local_draw_border_strings__s_0	EQU	$87
@@ -218,15 +216,15 @@ CLREOL	EQU	$FC9C
 WAIT	EQU	$FCA8
 
 ; @zp-link-meta-begin
-; def anim_border_icons params=__zpabi_anim_border_icons__limit,__zpabi_anim_border_icons__from,__zpabi_anim_border_icons__to locals=__local_anim_border_icons__limit,__local_anim_border_icons__from indirect=false in_cycle=false param_regs=A,X,
+; def anim_border_icons params=__zpabi_anim_border_icons__limit,__zpabi_anim_border_icons__from,__zpabi_anim_border_icons__to locals=__local_anim_border_icons__to,__local_anim_border_icons__limit,__local_anim_border_icons__from indirect=false in_cycle=false param_regs=A,X,Y
 ; def border_anim_step params= locals=__local_border_anim_step__0 indirect=false in_cycle=false
 ; def draw_border_cell params=__zpabi_draw_border_cell__cell,__zpabi_draw_border_cell__glyph locals=__local_draw_border_cell__glyph,__local_draw_border_cell__cell indirect=false in_cycle=false param_regs=A,X
-; def draw_border_strings params=__zpabi_draw_border_strings__s_0,__zpabi_draw_border_strings__s_1,__zpabi_draw_border_strings__first,__zpabi_draw_border_strings__last locals=__local_draw_border_strings__i,__local_draw_border_strings__s_1,__local_draw_border_strings__s_0 indirect=false in_cycle=false param_regs=A,X,, changes=__zpabi_draw_border_strings__last
-; def game_init params= locals=__local_game_init__i,__local_game_init__0,__local_game_init__1 indirect=false in_cycle=false
+; def draw_border_strings params=__zpabi_draw_border_strings__s_0,__zpabi_draw_border_strings__s_1,__zpabi_draw_border_strings__first,__zpabi_draw_border_strings__last locals=__local_draw_border_strings__i,__local_draw_border_strings__first,__local_draw_border_strings__s_1,__local_draw_border_strings__s_0 indirect=false in_cycle=false param_regs=A,X,Y, changes=__zpabi_draw_border_strings__last
+; def game_init params= locals=__local_game_init__i.2.pl0,__local_game_init__0,__local_game_init__1 indirect=false in_cycle=false
 ; def move_border_icon_list params=__zpabi_move_border_icon_list__first locals=__local_move_border_icon_list__first indirect=false in_cycle=false param_regs=A
 ; def move_border_icons params=__zpabi_move_border_icons__first,__zpabi_move_border_icons__last locals=__local_move_border_icons__0,__local_move_border_icons__cell,__local_move_border_icons__first indirect=false in_cycle=false param_regs=A,X
-; def plot_title_glyphs params=__zpabi_plot_title_glyphs__first,__zpabi_plot_title_glyphs__end,__zpabi_plot_title_glyphs__charset locals=__local_plot_title_glyphs__i,__local_plot_title_glyphs__end indirect=false in_cycle=false param_regs=A,X,
-; def print_at params=__zpabi_print_at__s_0,__zpabi_print_at__s_1,__zpabi_print_at__col,__zpabi_print_at__row locals=__local_print_at__s indirect=false in_cycle=false param_regs=A,X,,
+; def plot_title_glyphs params=__zpabi_plot_title_glyphs__first,__zpabi_plot_title_glyphs__end,__zpabi_plot_title_glyphs__charset locals=__local_plot_title_glyphs__i,__local_plot_title_glyphs__charset,__local_plot_title_glyphs__end indirect=false in_cycle=false param_regs=A,X,Y
+; def print_at params=__zpabi_print_at__s_0,__zpabi_print_at__s_1,__zpabi_print_at__col,__zpabi_print_at__row locals=__local_print_at__col,__local_print_at__s indirect=false in_cycle=false param_regs=A,X,Y,
 ; def start_border_passes params= locals= indirect=false in_cycle=false
 ; ext CLREOL params=
 ; ext CLREOP params=
@@ -239,42 +237,42 @@ WAIT	EQU	$FCA8
 ; ext VTAB params=
 ; ext VTABZ params=__zpabi_VTABZ__row param_regs=A
 ; ext WAIT params=__zpabi_WAIT__a param_regs=A
-; ext adj_drop_dec params=
-; ext adj_drop_inc params=
+; ext adj_drop_dec params= nz=true
+; ext adj_drop_inc params= nz=true
 ; ext ai_choose_target params=
-; ext anim_check_frame params=
-; ext anim_tick_and_wait params=
+; ext anim_check_frame params= nz=true
+; ext anim_tick_and_wait params= nz=true
 ; ext appearance_to_fontchar params=__zpabi_appearance_to_fontchar__appearance param_regs=A
 ; ext apply_damage_to_current params=__zpabi_apply_damage_to_current__damage param_regs=A
-; ext attack_down params=
-; ext attack_left params=
-; ext attack_right params=
-; ext attack_up params=
+; ext attack_down params= nz=true
+; ext attack_left params= nz=true
+; ext attack_right params= nz=true
+; ext attack_up params= nz=true
 ; ext auto_heal params=
-; ext browse_handler params=
-; ext cancel_scenario params=
-; ext char_select_here params=
-; ext char_select_home params=
-; ext char_select_init params=
-; ext char_select_next params=
-; ext char_select_prev params=
-; ext check_adjacent_threats params=__zpabi_check_adjacent_threats__pos param_regs=A
+; ext browse_handler params= nz=true
+; ext cancel_scenario params= nz=true
+; ext char_select_here params= nz=true
+; ext char_select_home params= nz=true
+; ext char_select_init params= nz=true
+; ext char_select_next params= nz=true
+; ext char_select_prev params= nz=true
+; ext check_adjacent_threats params=__zpabi_check_adjacent_threats__pos param_regs=A nz=true
 ; ext check_at_boundary params=__zpabi_check_at_boundary__pos param_regs=A
 ; ext check_attack_eligible params= carry=true
 ; ext check_can_leave params= carry=true
-; ext check_encounter params=__zpabi_check_encounter__pos param_regs=A
+; ext check_encounter params=__zpabi_check_encounter__pos param_regs=A nz=true
 ; ext check_hostile params=__zpabi_check_hostile__other_0,__zpabi_check_hostile__other_1 param_regs=A,X carry=true
 ; ext check_scene_events params=
-; ext check_threats_here params=
+; ext check_threats_here params= nz=true
 ; ext clamp_char_field params=
 ; ext classify_entity_type params=__zpabi_classify_entity_type__e_0,__zpabi_classify_entity_type__e_1 param_regs=A,X
 ; ext clear_map params=
 ; ext clear_restricted params=
 ; ext cold_restart params=
-; ext colrow_to_pos params=__zpabi_colrow_to_pos__col,__zpabi_colrow_to_pos__row param_regs=A,X
+; ext colrow_to_pos params=__zpabi_colrow_to_pos__col,__zpabi_colrow_to_pos__row param_regs=A,X nz=true
 ; ext commit_move params=
-; ext configure_input params=
-; ext continue_game params=
+; ext configure_input params= nz=true
+; ext continue_game params= nz=true
 ; ext dec_threshold_wrap params=
 ; ext delay_with_animation params=
 ; ext disk_read params= carry=true
@@ -283,62 +281,62 @@ WAIT	EQU	$FCA8
 ; ext display_char_stats params=
 ; ext display_message params=__zpabi_display_message__index param_regs=A
 ; ext display_message_loop params=__zpabi_display_message_loop__msg_0,__zpabi_display_message_loop__msg_1 param_regs=A,X
-; ext display_shop params=__zpabi_display_shop__ev_0,__zpabi_display_shop__ev_1 param_regs=A,X
+; ext display_shop params=__zpabi_display_shop__ev_0,__zpabi_display_shop__ev_1 param_regs=A,X nz=true
 ; ext display_status_bar params=
 ; ext draw_blink_alt params=
 ; ext draw_blink_normal params=
 ; ext draw_char_at_pos params=__zpabi_draw_char_at_pos__pos param_regs=A
-; ext drop_gold_exec params=
-; ext enter_char_select params=
+; ext drop_gold_exec params= nz=true
+; ext enter_char_select params= nz=true
 ; ext enter_combat_state params=__zpabi_enter_combat_state__pos param_regs=A
 ; ext enter_location params=
-; ext enter_save_game_slot params=
-; ext enter_scenario_disk params=
+; ext enter_save_game_slot params= nz=true
+; ext enter_scenario_disk params= nz=true
 ; ext fill_map params=
-; ext find_attack_target params=
+; ext find_attack_target params= nz=true
 ; ext find_entity_at_pos params=__zpabi_find_entity_at_pos__pos param_regs=A
 ; ext find_first_pc params= carry=true
-; ext find_nearest_event params=
+; ext find_nearest_event params= nz=true
 ; ext find_next_pc_wrap params=
 ; ext find_prev_pc params=
 ; ext first_group_member params=
-; ext flush_pending_xp params=
+; ext flush_pending_xp params= nz=true
 ; ext font_pos_to_text_pos params=
-; ext format_scenario_disk params=
+; ext format_scenario_disk params= nz=true
 ; ext get_char_record params=__zpabi_get_char_record__index param_regs=A
-; ext get_entity_fontchar params=__zpabi_get_entity_fontchar__e_0,__zpabi_get_entity_fontchar__e_1 param_regs=A,X
+; ext get_entity_fontchar params=__zpabi_get_entity_fontchar__e_0,__zpabi_get_entity_fontchar__e_1 param_regs=A,X nz=true
 ; ext get_input_table_ptr params=
 ; ext get_mob_data params=__zpabi_get_mob_data__index param_regs=A
 ; ext handle_encounter params=__zpabi_handle_encounter__ev_0,__zpabi_handle_encounter__ev_1 param_regs=A,X
-; ext handle_event_slot params=__zpabi_handle_event_slot__ev_0,__zpabi_handle_event_slot__ev_1 param_regs=A,X
-; ext handle_mob_encounter params=
+; ext handle_event_slot params=__zpabi_handle_event_slot__ev_0,__zpabi_handle_event_slot__ev_1 param_regs=A,X nz=true
+; ext handle_mob_encounter params= nz=true
 ; ext hrcg_cout params=__zpabi_hrcg_cout__c param_regs=A
 ; ext hrcg_init params=
 ; ext idle_anim_handler params=
 ; ext inc_threshold_wrap params=
 ; ext init_attack_display params=
-; ext init_char_select params=
+; ext init_char_select params= nz=true
 ; ext init_drop_display params=
-; ext init_drop_gold params=
-; ext init_world params=
-; ext input_loop params=__zpabi_input_loop__m_0,__zpabi_input_loop__m_1 param_regs=A,X
+; ext init_drop_gold params= nz=true
+; ext init_world params= nz=true
+; ext input_loop params=__zpabi_input_loop__m_0,__zpabi_input_loop__m_1 param_regs=A,X nz=true
 ; ext integrity_fail params=
 ; ext load_char_name_ptr params=
 ; ext load_char_to_fa params=__zpabi_load_char_to_fa__index param_regs=A
 ; ext main params=
-; ext manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from param_regs=A,X
-; ext menu_attack_target params=
-; ext menu_check_attack params=
-; ext menu_drop_dec params=
-; ext menu_drop_gold params=
-; ext menu_drop_inc params=
-; ext menu_game_settings params=
-; ext menu_game_settings_enter params=
-; ext menu_other_options params=
-; ext menu_see_your_lot params=
-; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,
+; ext manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from param_regs=A,X nz=true
+; ext menu_attack_target params= nz=true
+; ext menu_check_attack params= nz=true
+; ext menu_drop_dec params= nz=true
+; ext menu_drop_gold params= nz=true
+; ext menu_drop_inc params= nz=true
+; ext menu_game_settings params= nz=true
+; ext menu_game_settings_enter params= nz=true
+; ext menu_other_options params= nz=true
+; ext menu_see_your_lot params= nz=true
+; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,Y
 ; ext next_group_member params=
-; ext npc_move_ai params=
+; ext npc_move_ai params= nz=true
 ; ext num_to_decimal params=__zpabi_num_to_decimal__value_0,__zpabi_num_to_decimal__value_1,__zpabi_num_to_decimal__out_0,__zpabi_num_to_decimal__out_1 param_regs=A,X,,
 ; ext pick_random_member params=
 ; ext pickup_treasure params=__zpabi_pickup_treasure__ev_0,__zpabi_pickup_treasure__ev_1 param_regs=A,X
@@ -353,8 +351,8 @@ WAIT	EQU	$FCA8
 ; ext print_mob_name params=
 ; ext print_string params=__zpabi_print_string__s_0,__zpabi_print_string__s_1 param_regs=A,X
 ; ext random_events params=
-; ext random_in_range params=__zpabi_random_in_range__limit param_regs=A
-; ext read_keyboard params=
+; ext random_in_range params=__zpabi_random_in_range__limit param_regs=A nz=true
+; ext read_keyboard params= nz=true
 ; ext render_font_char params=
 ; ext render_font_char_direct params=__zpabi_render_font_char_direct__charset_sel param_regs=A
 ; ext reorder_char params=__zpabi_reorder_char__m_0,__zpabi_reorder_char__m_1 param_regs=A,X
@@ -364,12 +362,12 @@ WAIT	EQU	$FCA8
 ; ext retire_character params=
 ; ext run_chain params=__zpabi_run_chain__state param_regs=A
 ; ext rwts_dispatch params=__zpabi_rwts_dispatch__command param_regs=A carry=true
-; ext save_game params=
+; ext save_game params= nz=true
 ; ext scene_loop params=__zpabi_scene_loop__scene param_regs=A
 ; ext scene_setup params=
 ; ext scroll_status_line params=
-; ext select_combat_target params=
-; ext select_someone_else params=
+; ext select_combat_target params= nz=true
+; ext select_someone_else params= nz=true
 ; ext set_blink_target params=
 ; ext set_char_state params=__zpabi_set_char_state__state param_regs=A
 ; ext set_cursor_row21 params=
@@ -377,35 +375,35 @@ WAIT	EQU	$FCA8
 ; ext set_restricted params=
 ; ext set_text_window_bottom params=
 ; ext set_text_window_wrap params=
-; ext settings_danger_down params=
-; ext settings_danger_up params=
+; ext settings_danger_down params= nz=true
+; ext settings_danger_up params= nz=true
 ; ext settings_display_init params=
-; ext settings_speed_down params=
-; ext settings_speed_up params=
+; ext settings_speed_down params= nz=true
+; ext settings_speed_up params= nz=true
 ; ext setup_char_sprite params=
 ; ext setup_input params=__zpabi_setup_input__m_0,__zpabi_setup_input__m_1 param_regs=A,X
 ; ext setup_scene_display params=
 ; ext setup_text_pos params=__zpabi_setup_text_pos__name_0,__zpabi_setup_text_pos__name_1 param_regs=A,X
 ; ext setup_text_pos_col20 params=__zpabi_setup_text_pos_col20__name_0,__zpabi_setup_text_pos_col20__name_1 param_regs=A,X
-; ext shop_buy_handler params=
+; ext shop_buy_handler params= nz=true
 ; ext show_locked_msg params=
-; ext slot_dec_enter params=
-; ext slot_dec_reenter params=
-; ext slot_inc_enter params=
-; ext slot_inc_reenter params=
+; ext slot_dec_enter params= nz=true
+; ext slot_dec_reenter params= nz=true
+; ext slot_inc_enter params= nz=true
+; ext slot_inc_reenter params= nz=true
 ; ext start_combat params=
-; ext start_game_input params=
-; ext step_prng params=
-; ext teardown_input params=
+; ext start_game_input params= nz=true
+; ext step_prng params= nz=true
+; ext teardown_input params= nz=true
 ; ext text_renderer params=
 ; ext text_renderer_no_pause params=
 ; ext tick_anim_counter params=
 ; ext timed_wait params=
-; ext toggle_sound params=
+; ext toggle_sound params= nz=true
 ; ext trigger_scene_event params=__zpabi_trigger_scene_event__ev_0,__zpabi_trigger_scene_event__ev_1 param_regs=A,X
 ; ext tune_player params=__zpabi_tune_player__tune,__zpabi_tune_player__strength param_regs=A,X
 ; ext update_event_list params=__zpabi_update_event_list__pos,__zpabi_update_event_list__value_0,__zpabi_update_event_list__value_1 param_regs=A,,
-; ext use_scenario_disk params=
+; ext use_scenario_disk params= nz=true
 ; ext verify_disk_io params=
 ; ext verify_integrity params=
 ; call anim_border_icons -> draw_border_cell
@@ -446,7 +444,6 @@ WAIT	EQU	$FCA8
 ; item draw_border_strings section=.text local=true zero=false
 ; item print_at section=.text local=true zero=false
 ; item game_init section=.text local=false zero=false
-; item game_init@run0 section=.text local=true zero=false
 ; item BORDER_ANIM_ON section=.data local=false zero=false
 ; item border_glyph section=.data local=true zero=false
 ; item border_row section=.rodata local=true zero=false
@@ -576,32 +573,33 @@ anim_border_icons:
    SUBROUTINE
 
    STX   __local_anim_border_icons__from
+   STY   __local_anim_border_icons__to
    JSR   random_in_range
    CMP   #$02
    BCC   .if_end@4
    RTS
 .if_end@4:
    ORA   #$00
-   BNE   .anim_border_icons@asm_ssa_split@0
-   LDA   __zpabi_anim_border_icons__to
+   BNE   .if_end@5
+   LDA   __local_anim_border_icons__to
    ADC   #$09
-   TAY
+   STA   __local_anim_border_icons__to
 .if_end@5:
    LDX   __local_anim_border_icons__from
-   LDA   border_glyph,X
-   STA   __local_anim_border_icons__limit
-   STA   border_glyph,Y
+   LDY   border_glyph,X
+   LDX   __local_anim_border_icons__to
+   TYA
+   STA   border_glyph,X
+   LDX   __local_anim_border_icons__from
    LDA   #$00
    STA   border_glyph,X
-   LDX   __local_anim_border_icons__limit
    TYA
+   TAX
+   LDA   __local_anim_border_icons__to
    JSR   draw_border_cell
    LDX   #$00
    LDA   __local_anim_border_icons__from
    JMP   draw_border_cell
-.anim_border_icons@asm_ssa_split@0:
-   LDY   __zpabi_anim_border_icons__to
-   JMP   .if_end@5
 
 border_anim_step:
    SUBROUTINE
@@ -643,18 +641,16 @@ border_anim_step:
    LDA   border_pass
    CMP   #$01
    BNE   .if_else@9
-   LDA   #$12
-   STA   __zpabi_anim_border_icons__to
    LDX   #$07
+   LDY   #$12
    LDA   #$04
    JSR   anim_border_icons
    JMP   .switch@1_break
 .if_else@9:
    ORA   #$00
    BNE   .switch@1_break
-   LDA   #$24
-   STA   __zpabi_anim_border_icons__to
    LDX   #$02
+   LDY   #$24
    TXA
    JSR   anim_border_icons
    JMP   .switch@1_break
@@ -670,6 +666,7 @@ plot_title_glyphs:
 
    STA   __local_plot_title_glyphs__i
    STX   __local_plot_title_glyphs__end
+   STY   __local_plot_title_glyphs__charset
    JMP   .loop@6_start
 .plot_title_glyphs@rot@0:
    LDX   __local_plot_title_glyphs__i
@@ -679,7 +676,7 @@ plot_title_glyphs:
    STA   TEXT_COL
    LDA   TITLE_GLYPH_ROW,X
    STA   TEXT_ROW
-   LDA   __zpabi_plot_title_glyphs__charset
+   LDA   __local_plot_title_glyphs__charset
    STA   FONT_CHARSET
    JSR   print_fontchar_at_text_pos
    INC   __local_plot_title_glyphs__i
@@ -694,6 +691,7 @@ draw_border_strings:
 
    STA   __local_draw_border_strings__s_0
    STX   __local_draw_border_strings__s_1
+   STY   __local_draw_border_strings__first
 .loop@7_start:
    LDX   __zpabi_draw_border_strings__last
    LDA   BORDER_LABEL_COL,X
@@ -704,7 +702,7 @@ draw_border_strings:
    LDA   __local_draw_border_strings__s_0
    JSR   print_string
    LDA   __zpabi_draw_border_strings__last
-   CMP   __zpabi_draw_border_strings__first
+   CMP   __local_draw_border_strings__first
    BNE   .draw_border_strings@ssa_split@1
    RTS
 .draw_border_strings@ssa_split@1:
@@ -714,10 +712,11 @@ draw_border_strings:
 print_at:
    SUBROUTINE
 
-   LDY   __zpabi_print_at__row
-   STY   TEXT_ROW
-   LDY   __zpabi_print_at__col
+   STA   __local_print_at__s
+   LDA   __zpabi_print_at__row
+   STA   TEXT_ROW
    STY   TEXT_COL
+   LDA   __local_print_at__s
    JMP   print_string
 
 game_init:
@@ -734,26 +733,18 @@ game_init:
    STA   __local_game_init__0
    LDA   #>HIRES_PAGE_1
    STA   __local_game_init__1
-   LDA   #$00
-   STA   __local_game_init__i
-   LDX   #$00
-   BEQ   .i0_loop@11_start
-.game_init@rot@1:
-   LDA   #$00
    LDY   #$00
+   LDA   #$20
+   STA   __local_game_init__i.2.pl0
+   TYA
+.game_init@pageloop@1:
+.i0_loop@11_start:
    STA   (__local_game_init__0),Y
-   INC   __local_game_init__i
-   BNE   .inc_done@0
-   INX
-.inc_done@0:
-   INC   __local_game_init__0
+   INY
    BNE   .i0_loop@11_start
    INC   __local_game_init__1
-.i0_loop@11_start:
-   SEC
-   TXA
-   SBC   #$20
-   BCC   .game_init@rot@1
+   DEC   __local_game_init__i.2.pl0
+   BNE   .game_init@pageloop@1
    LDA   TXTCLR
    LDA   MIXCLR
    LDA   TXTPAGE1
@@ -771,74 +762,74 @@ game_init:
    LDA   #>UI_TEXT_STREAM
    STA   TEXT_STREAM_PTR+1
    JSR   text_renderer
-   LDA   #$02
-   STA   __zpabi_plot_title_glyphs__charset
    LDX   #$03
+   LDY   #$02
    LDA   #$00
    JSR   plot_title_glyphs
    LDA   #$81
    JSR   hrcg_cout
    LDA   #$B2
    JSR   hrcg_cout
-   LDA   #$00
-   STA   __zpabi_draw_border_strings__first
    LDA   #$05
    STA   __zpabi_draw_border_strings__last
-   LDX   #>BORDER_STR_HORIZ
    LDA   #<BORDER_STR_HORIZ
+   LDX   #>BORDER_STR_HORIZ
+   LDY   #$00
    JSR   draw_border_strings
-   LDA   #$06
-   STA   __zpabi_draw_border_strings__first
    LDA   #$0F
    STA   __zpabi_draw_border_strings__last
-   LDX   #>BORDER_STR_VERT_L
    LDA   #<BORDER_STR_VERT_L
+   LDX   #>BORDER_STR_VERT_L
+   LDY   #$06
    JSR   draw_border_strings
-   LDA   #$10
-   STA   __zpabi_draw_border_strings__first
    LDA   #$19
    STA   __zpabi_draw_border_strings__last
-   LDX   #>BORDER_STR_VERT_R
    LDA   #<BORDER_STR_VERT_R
+   LDX   #>BORDER_STR_VERT_R
+   LDY   #$10
    JSR   draw_border_strings
-   LDA   #$01
-   STA   __zpabi_plot_title_glyphs__charset
    LDX   #$09
+   LDY   #$01
    LDA   #$03
    JSR   plot_title_glyphs
    JSR   print_ctrl_ab
-   LDA   #$00
-   STA   __zpabi_print_at__col
    LDA   #$15
    STA   __zpabi_print_at__row
-   LDX   #>S_COPYRIGHT
    LDA   #<S_COPYRIGHT
+   LDX   #>S_COPYRIGHT
+   LDY   #$00
    JSR   print_at
-   LDA   #$00
-   STA   __zpabi_print_at__col
    LDA   #$17
    STA   __zpabi_print_at__row
-   LDX   #>S_PRESS_SPACE_BOOT
    LDA   #<S_PRESS_SPACE_BOOT
+   LDX   #>S_PRESS_SPACE_BOOT
+   LDY   #$00
    JSR   print_at
    LDA   #$81
    JSR   hrcg_cout
    LDA   #$B5
    JSR   hrcg_cout
-   LDA   #$1E
-   STA   __zpabi_print_at__col
    LDA   #$15
    STA   __zpabi_print_at__row
-   LDX   #>S_DECOR_ROW1
    LDA   #<S_DECOR_ROW1
+   LDX   #>S_DECOR_ROW1
+   LDY   #$1E
    JSR   print_at
-   JSR   game_init@run0
-   LDX   #>S_DECOR_ROW2
+   LDA   TEXT_ROW
+   CLC
+   ADC   #$01
+   STA   __zpabi_print_at__row
    LDA   #<S_DECOR_ROW2
+   LDX   #>S_DECOR_ROW2
+   LDY   #$1E
    JSR   print_at
-   JSR   game_init@run0
-   LDX   #>S_DECOR_ROW3
+   LDA   TEXT_ROW
+   CLC
+   ADC   #$01
+   STA   __zpabi_print_at__row
    LDA   #<S_DECOR_ROW3
+   LDX   #>S_DECOR_ROW3
+   LDY   #$1E
    JSR   print_at
    LDA   #$03
    STA   border_next
@@ -893,10 +884,10 @@ game_init:
    LDA   #>(LOCATIONS+9)
    STA   CHAR_PTR+1
    JMP   .i2_loop@10_continue
-.game_init@rot@2:
+.game_init@rot@1:
    LDY   #$08
    LDA   (CHAR_PTR),Y
-   STA   __local_game_init__i
+   STA   __local_game_init__i.2.pl0
    CLC
    ADC   TOTAL_MOB_COUNT
    STA   TOTAL_MOB_COUNT
@@ -908,7 +899,7 @@ game_init:
    INC   CHAR_PTR+1
 .carry_inc@0:
    LDA   TOTAL_MOB_COUNT
-   CMP   __local_game_init__i
+   CMP   __local_game_init__i.2.pl0
    BCS   .i2_loop@10_continue
    INC   CHAR_PTR
    BNE   .i2_loop@10_continue
@@ -917,20 +908,9 @@ game_init:
    LDY   #$01
    LDA   (CHAR_PTR),Y
    CMP   #$FF
-   BNE   .game_init@rot@2
+   BNE   .game_init@rot@1
    LDA   #$01
    STA   CURRENT_PLAYER
-   RTS
-
-game_init@run0:
-   SUBROUTINE
-
-   LDA   TEXT_ROW
-   CLC
-   ADC   #$01
-   STA   __zpabi_print_at__row
-   LDA   #$1E
-   STA   __zpabi_print_at__col
    RTS
 
 BORDER_ANIM_ON:

@@ -2,18 +2,18 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__zpabi_check_char_ptr_argument__expected_val	EQU	$80
 __zpabi_get_dbl_array__n_0	EQU	$80
 __zpabi_memcmp__s2_0	EQU	$80
 __zpabi_set_doubles__n_0	EQU	$80
-__local_check_char_ptr_argument__pointer	EQU	$81
+__local_check_char_ptr_argument__expected_val	EQU	$81
 __zpabi_get_dbl_array__n_1	EQU	$81
 __zpabi_memcmp__s2_1	EQU	$81
 __zpabi_set_doubles__n_1	EQU	$81
-__local_check_char_ptr_argument__0	EQU	$82
+__local_check_char_ptr_argument__pointer	EQU	$82
 __zpabi_get_dbl_array__n_2	EQU	$82
 __zpabi_memcmp__n_0	EQU	$82
 __zpabi_set_doubles__n_2	EQU	$82
+__local_check_char_ptr_argument__1	EQU	$83
 __zpabi_get_dbl_array__n_3	EQU	$83
 __zpabi_memcmp__n_1	EQU	$83
 __zpabi_set_doubles__n_3	EQU	$83
@@ -60,7 +60,7 @@ __local_set_doubles__array_1	EQU	$C7
 __local_set_doubles__array_0	EQU	$C8
 
 ; @zp-link-meta-begin
-; def check_char_ptr_argument params=__zpabi_check_char_ptr_argument__pointer_0,__zpabi_check_char_ptr_argument__pointer_1,__zpabi_check_char_ptr_argument__expected_val locals=__local_check_char_ptr_argument__pointer,__local_check_char_ptr_argument__0 indirect=false in_cycle=false param_regs=A,X,
+; def check_char_ptr_argument params=__zpabi_check_char_ptr_argument__pointer_0,__zpabi_check_char_ptr_argument__pointer_1,__zpabi_check_char_ptr_argument__expected_val locals=__local_check_char_ptr_argument__0,__local_check_char_ptr_argument__expected_val,__local_check_char_ptr_argument__pointer,__local_check_char_ptr_argument__1 indirect=false in_cycle=false param_regs=A,X,Y
 ; def get_dbl_array params=__zpabi_get_dbl_array__n_0,__zpabi_get_dbl_array__n_1,__zpabi_get_dbl_array__n_2,__zpabi_get_dbl_array__n_3 locals=__local_get_dbl_array__0 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__long_ptr_array_4,__local_main__long_ptr_array_5,__local_main__long_ptr_array_2,__local_main__long_ptr_array_3,__local_main__long_ptr_array_0,__local_main__long_ptr_array_1,__local_main__some_other_ptr,__local_main__9,__local_main__arr1,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__arr2,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__arr3,__local_main__35,__local_main__36,__local_main__37,__local_main__38,__local_main__39,__local_main__40,__local_main__41,__local_main__42,__local_main__43,__local_main__44,__local_main__45 indirect=false in_cycle=false
 ; def return_dbl_ptr_as_void_ptr params=__zpabi_return_dbl_ptr_as_void_ptr__ptr_0,__zpabi_return_dbl_ptr_as_void_ptr__ptr_1 locals=__local_return_dbl_ptr_as_void_ptr__ptr indirect=false in_cycle=false param_regs=A,X
@@ -105,10 +105,11 @@ check_char_ptr_argument:
    SUBROUTINE
 
    STA   __local_check_char_ptr_argument__pointer
-   STX   __local_check_char_ptr_argument__0
+   STX   __local_check_char_ptr_argument__1
+   STY   __local_check_char_ptr_argument__expected_val
    LDY   #$00
    LDA   (__local_check_char_ptr_argument__pointer),Y
-   CMP   __zpabi_check_char_ptr_argument__expected_val
+   CMP   __local_check_char_ptr_argument__expected_val
    BEQ   .cmp_true@0
    LDA   #$00
    BEQ   .cmp_end@1
@@ -246,8 +247,8 @@ main:
    STA   (__local_main__2),Y
    INY
    STA   (DPTR),Y
-   STA   __zpabi_check_char_ptr_argument__expected_val
    LDA   __local_main__2
+   LDY   #$FF
    JSR   check_char_ptr_argument
    STX   __local_main__0
    ORA   __local_main__0

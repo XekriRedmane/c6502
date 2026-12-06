@@ -2,10 +2,8 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_return_mixed__retval_10	EQU	$80
 __zpabi_pass_and_return_regs__i_0	EQU	$80
 __zpabi_strncmp__s2_0	EQU	$80
-__local_return_on_stack__retval_15	EQU	$81
 __zpabi_pass_and_return_regs__i_1	EQU	$81
 __zpabi_strncmp__s2_1	EQU	$81
 __local_return_on_stack__retval_14	EQU	$82
@@ -15,14 +13,11 @@ __local_return_int_struct__0	EQU	$83
 __zpabi_pass_and_return_regs__d_1	EQU	$83
 __zpabi_strncmp__n_1	EQU	$83
 __local_return_int_struct__1	EQU	$84
-__local_return_on_stack__retval_12	EQU	$84
 __zpabi_pass_and_return_regs__d_2	EQU	$84
 __zpabi_strncmp__n_2	EQU	$84
-__local_return_on_stack__retval_11	EQU	$85
 __zpabi_pass_and_return_regs__d_3	EQU	$85
 __zpabi_strncmp__n_3	EQU	$85
 __local_return_on_stack__retval_10	EQU	$86
-__local_return_two_double_struct__retval_9	EQU	$86
 __zpabi_pass_and_return_regs__d_4	EQU	$86
 __zpabi_pass_and_return_regs__d_5	EQU	$87
 __local_return_double_struct__0	EQU	$88
@@ -38,7 +33,6 @@ __local_return_two_int_struct__1	EQU	$8B
 __zpabi_pass_and_return_regs__strct_1	EQU	$8B
 __local_return_mixed__1	EQU	$8C
 __zpabi_pass_and_return_regs__strct_2	EQU	$8C
-__local_return_two_double_struct__retval_2	EQU	$8D
 __zpabi_pass_and_return_regs__strct_3	EQU	$8D
 __zpabi_pass_and_return_regs__strct_4	EQU	$8E
 __zpabi_pass_and_return_regs__strct_5	EQU	$8F
@@ -209,27 +203,22 @@ return_two_double_struct:
 
    STA   __local_return_two_double_struct__0
    STX   __local_return_two_double_struct__1
-   LDY   #$99
-   STY   __local_return_two_double_struct__retval_2
-   LDY   #$33
-   STY   __local_return_two_double_struct__retval_9
    LDA   #$9A
    LDY   #$00
    STA   (__local_return_two_double_struct__0),Y
    LDA   #$99
    INY
    STA   (__local_return_two_double_struct__0),Y
-   LDY   #$05
+   INY
    STA   (__local_return_two_double_struct__0),Y
-   LDA   __local_return_two_double_struct__retval_2
-   LDY   #$02
+   INY
    STA   (__local_return_two_double_struct__0),Y
    INY
    STA   (__local_return_two_double_struct__0),Y
    INY
    STA   (__local_return_two_double_struct__0),Y
    LDA   #$21
-   LDY   #$06
+   INY
    STA   (__local_return_two_double_struct__0),Y
    LDA   #$40
    INY
@@ -237,10 +226,9 @@ return_two_double_struct:
    LDA   #$33
    INY
    STA   (__local_return_two_double_struct__0),Y
-   LDY   #$0D
+   INY
    STA   (__local_return_two_double_struct__0),Y
-   LDA   __local_return_two_double_struct__retval_9
-   LDY   #$09
+   INY
    STA   (__local_return_two_double_struct__0),Y
    INY
    STA   (__local_return_two_double_struct__0),Y
@@ -249,7 +237,7 @@ return_two_double_struct:
    INY
    STA   (__local_return_two_double_struct__0),Y
    LDA   #$1F
-   LDY   #$0E
+   INY
    STA   (__local_return_two_double_struct__0),Y
    LDA   #$40
    INY
@@ -262,7 +250,6 @@ return_mixed:
    STA   __local_return_mixed__0
    STX   __local_return_mixed__1
    LDY   #$00
-   STY   __local_return_mixed__retval_10
    TYA
    STA   (__local_return_mixed__0),Y
    INY
@@ -287,7 +274,7 @@ return_mixed:
    LDA   #$62
    INY
    STA   (__local_return_mixed__0),Y
-   LDA   __local_return_mixed__retval_10
+   LDA   #$00
    INY
    STA   (__local_return_mixed__0),Y
    RTS
@@ -334,14 +321,7 @@ return_on_stack:
    LDY   #$00
    TYA
    STA   __local_return_on_stack__retval_10
-   LDY   #$64
-   STY   __local_return_on_stack__retval_11
-   LDY   #$00
-   STY   __local_return_on_stack__retval_12
    STA   __local_return_on_stack__retval_14
-   LDY   #$2C
-   STY   __local_return_on_stack__retval_15
-   LDY   #$00
    STA   (__local_return_on_stack__0),Y
    INY
    STA   (__local_return_on_stack__0),Y
@@ -368,10 +348,10 @@ return_on_stack:
    LDA   __local_return_on_stack__retval_10
    INY
    STA   (__local_return_on_stack__0),Y
-   LDA   __local_return_on_stack__retval_11
+   LDA   #$64
    INY
    STA   (__local_return_on_stack__0),Y
-   LDA   __local_return_on_stack__retval_12
+   LDA   #$00
    INY
    STA   (__local_return_on_stack__0),Y
    INY
@@ -381,7 +361,7 @@ return_on_stack:
    STA   (__local_return_on_stack__0),Y
    LDY   #$10
    STA   (__local_return_on_stack__0),Y
-   LDA   __local_return_on_stack__retval_15
+   LDA   #$2C
    DEY
    STA   (__local_return_on_stack__0),Y
    RTS
@@ -519,13 +499,15 @@ pass_and_return_regs:
    JSR   leaf_call
    STX   __local_pass_and_return_regs__0
    ORA   __local_pass_and_return_regs__0
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@0
    JMP   .if_end@11
-.lb_skip@3:
+.lb_skip@0:
    LDA   #$01
+.xjump@0:
    STA   __local_pass_and_return_regs__retval+15
    LDA   #$00
    STA   __local_pass_and_return_regs__retval+16
+.xjump@1:
    LDA   __local_pass_and_return_regs__retval
    LDY   #$00
    STA   (__local_pass_and_return_regs__6),Y
@@ -620,66 +602,10 @@ pass_and_return_regs:
    BNE   .pass_and_return_regs@jthread@3
    LDA   __zpabi_pass_and_return_regs__c2_0
    CMP   #$63
-   BNE   .lb_skip@2
-   JMP   .if_end@20
-.lb_skip@2:
+   BEQ   .if_end@20
 .pass_and_return_regs@jthread@3:
    LDA   #$02
-   STA   __local_pass_and_return_regs__retval+15
-   LDA   #$00
-   STA   __local_pass_and_return_regs__retval+16
-   LDA   __local_pass_and_return_regs__retval
-   LDY   #$00
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+1
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+2
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+3
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+4
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+5
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+6
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+7
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+8
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+9
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+10
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+11
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+12
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+13
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+14
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+15
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+16
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   RTS
+   JMP   .xjump@0
 .if_end@20:
    LDA   __zpabi_pass_and_return_regs__o_i_e_0
    STA   __local_pass_and_return_regs__3
@@ -697,66 +623,10 @@ pass_and_return_regs:
    BNE   .jcmp_skip@0
    LDA   __local_pass_and_return_regs__3
    CMP   #$52
-   BNE   .lb_skip@1
-   JMP   .if_end@21
-.lb_skip@1:
+   BEQ   .if_end@21
 .jcmp_skip@0:
    LDA   #$03
-   STA   __local_pass_and_return_regs__retval+15
-   LDA   #$00
-   STA   __local_pass_and_return_regs__retval+16
-   LDA   __local_pass_and_return_regs__retval
-   LDY   #$00
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+1
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+2
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+3
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+4
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+5
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+6
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+7
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+8
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+9
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+10
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+11
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+12
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+13
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+14
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+15
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+16
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   RTS
+   JMP   .xjump@0
 .if_end@21:
    LDA   #<str@0
    STA   __zpabi_strcmp__s2_0
@@ -767,65 +637,9 @@ pass_and_return_regs:
    JSR   strcmp
    STX   __local_pass_and_return_regs__0
    ORA   __local_pass_and_return_regs__0
-   BNE   .lb_skip@0
-   JMP   .if_end@22
-.lb_skip@0:
+   BEQ   .if_end@22
    LDA   #$04
-   STA   __local_pass_and_return_regs__retval+15
-   LDA   #$00
-   STA   __local_pass_and_return_regs__retval+16
-   LDA   __local_pass_and_return_regs__retval
-   LDY   #$00
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+1
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+2
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+3
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+4
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+5
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+6
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+7
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+8
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+9
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+10
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+11
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+12
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+13
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+14
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+15
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+16
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   RTS
+   JMP   .xjump@0
 .if_end@22:
    LDA   #$64
    STA   __local_pass_and_return_regs__retval+11
@@ -833,56 +647,8 @@ pass_and_return_regs:
    STA   __local_pass_and_return_regs__retval+12
    LDY   #$00
    STY   __local_pass_and_return_regs__retval+13
-   LDA   __local_pass_and_return_regs__retval
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+1
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+2
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+3
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+4
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+5
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+6
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+7
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+8
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+9
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+10
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+11
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+12
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDY   #$0E
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+13
-   DEY
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+15
-   LDY   #$0F
-   STA   (__local_pass_and_return_regs__6),Y
-   LDA   __local_pass_and_return_regs__retval+16
-   INY
-   STA   (__local_pass_and_return_regs__6),Y
-   RTS
+   STA   __local_pass_and_return_regs__retval+14
+   JMP   .xjump@1
 
 str@0:
    DC.B  $7A, $79, $78, $77, $76, $75, $74, $00

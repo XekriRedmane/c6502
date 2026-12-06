@@ -5,8 +5,8 @@ DPTR	EQU	$24
 __local_char_lt_uchar__0	EQU	$80
 __local_multiply__0	EQU	$80
 __local_signed_char_le_char__0	EQU	$80
+__local_ternary__flag_1	EQU	$80
 __zpabi_char_lt_int__i_0	EQU	$80
-__zpabi_ternary__c	EQU	$80
 __zpabi_uchar_gt_long__l_0	EQU	$80
 __local_char_lt_uchar__u	EQU	$81
 __local_multiply__1	EQU	$81
@@ -15,11 +15,10 @@ __zpabi_uchar_gt_long__l_1	EQU	$81
 __local_char_lt_uchar__c	EQU	$82
 __local_signed_char_le_char__s	EQU	$82
 __zpabi_uchar_gt_long__l_2	EQU	$82
+__local_ternary__c	EQU	$83
 __zpabi_uchar_gt_long__l_3	EQU	$83
 __local_main__0	EQU	$84
-__local_ternary__flag_1	EQU	$8C
 __local_uchar_gt_long__uc	EQU	$8C
-__local_ternary__0	EQU	$8E
 
 ; @zp-link-meta-begin
 ; def char_lt_int params=__zpabi_char_lt_int__c,__zpabi_char_lt_int__i_0,__zpabi_char_lt_int__i_1 locals=__local_char_lt_int__c indirect=false in_cycle=false param_regs=A,,
@@ -27,7 +26,7 @@ __local_ternary__0	EQU	$8E
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; def multiply params= locals=__local_multiply__0,__local_multiply__1 indirect=false in_cycle=false
 ; def signed_char_le_char params=__zpabi_signed_char_le_char__s,__zpabi_signed_char_le_char__c locals=__local_signed_char_le_char__0,__local_signed_char_le_char__c,__local_signed_char_le_char__s indirect=false in_cycle=false param_regs=A,X
-; def ternary params=__zpabi_ternary__flag_0,__zpabi_ternary__flag_1,__zpabi_ternary__c locals=__local_ternary__flag_1,__local_ternary__flag_0,__local_ternary__0,__local_ternary__1 indirect=false in_cycle=false param_regs=A,X,
+; def ternary params=__zpabi_ternary__flag_0,__zpabi_ternary__flag_1,__zpabi_ternary__c locals=__local_ternary__flag_1,__local_ternary__flag_0,__local_ternary__0,__local_ternary__c indirect=false in_cycle=false param_regs=A,X,Y
 ; def uchar_gt_long params=__zpabi_uchar_gt_long__uc,__zpabi_uchar_gt_long__l_0,__zpabi_uchar_gt_long__l_1,__zpabi_uchar_gt_long__l_2,__zpabi_uchar_gt_long__l_3 locals=__local_uchar_gt_long__uc indirect=false in_cycle=false param_regs=A,,,,
 ; call main -> char_lt_int
 ; call main -> char_lt_uchar
@@ -51,29 +50,26 @@ ternary:
    SUBROUTINE
 
    STX   __local_ternary__flag_1
+   STY   __local_ternary__c
    ORA   __local_ternary__flag_1
    BEQ   .cond_else@0
-   LDA   __zpabi_ternary__c
+   TYA
    BMI   .sx_neg@0
    LDA   #$00
-   BEQ   .sx_done@1
+   BEQ   .cond_end@1
 .sx_neg@0:
    LDA   #$FF
-.sx_done@1:
-   STA   __local_ternary__0
-   LDA   __zpabi_ternary__c
-   STA   HARGS+16
-   JMP   .cond_end@1
+   BNE   .cond_end@1
 .cond_else@0:
    LDA   #$01
-   STA   HARGS+16
+   STA   __local_ternary__c
    LDA   #$00
-   STA   __local_ternary__0
 .cond_end@1:
-   LDA   __local_ternary__0
    STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
+   LDA   __local_ternary__c
+   STA   HARGS+16
    LDA   #$00
    STA   HARGS+20
    LDY   #$00
@@ -238,9 +234,8 @@ multiply:
 main:
    SUBROUTINE
 
-   LDA   #$F6
-   STA   __zpabi_ternary__c
    LDX   #$00
+   LDY   #$F6
    LDA   #$01
    JSR   ternary
    LDA   HARGS+23

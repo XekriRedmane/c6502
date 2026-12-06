@@ -68,8 +68,8 @@ target:
    STA   (DPTR),Y
    LDA   __local_target__4
    BNE   .clear@1
-   LDA   __local_target__nested+46
    LDX   __local_target__nested+47
+   LDA   __local_target__nested+46
    RTS
 
 main:

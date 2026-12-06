@@ -28,8 +28,6 @@ __local_main__w_0	EQU	$9B
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__z_7,__local_main__z_6,__local_main__z_5,__local_main__z_4,__local_main__z_3,__local_main__z_2,__local_main__z_1,__local_main__z_0,__local_main__y_3,__local_main__y_2,__local_main__y_1,__local_main__y_0,__local_main__x_7,__local_main__x_6,__local_main__x_5,__local_main__x_4,__local_main__x_3,__local_main__x_2,__local_main__x_1,__local_main__x_0,__local_main__w_7,__local_main__w_6,__local_main__w_5,__local_main__w_4,__local_main__w_3,__local_main__w_2,__local_main__w_1,__local_main__w_0 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
-; item main@run2 section=.text local=true zero=false
-; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item zero section=.bss local=true zero=true
 ; runtime hargs_size=32 hargs_need=32
@@ -50,7 +48,7 @@ main:
    JMP   .main@asm_ssa_split@0
 .lb_skip@0:
    LDA   #$03
-   JSR   main@run1
+   JSR   main@run0
    LDA   HARGS+24
    STA   __local_main__w_0
    LDA   HARGS+25
@@ -68,7 +66,7 @@ main:
    LDA   HARGS+31
    STA   __local_main__w_7
    LDA   #$0A
-   JSR   main@run1
+   JSR   main@run0
    LDA   HARGS+16
    STA   __local_main__x_0
    LDA   HARGS+17
@@ -117,7 +115,18 @@ main:
    BEQ   .if_end@1
 .jcmp_skip@0:
    LDA   #$01
-   JSR   main@run0
+.xjump@0:
+   STA   HARGS+16
+   LDA   #$00
+   STA   HARGS+17
+   LDY   #$00
+.xjump@1:
+   STY   HARGS+18
+   STY   HARGS+19
+   STY   HARGS+20
+   STY   HARGS+21
+   STY   HARGS+22
+   STA   HARGS+23
    RTS
 .if_end@1:
    LDA   __local_main__x_7
@@ -139,8 +148,7 @@ main:
    BEQ   .if_end@2
 .jcmp_skip@1:
    LDA   #$02
-   JSR   main@run0
-   RTS
+   BNE   .xjump@0
 .if_end@2:
    LDA   __local_main__y_3
    CMP   #$7F
@@ -153,8 +161,7 @@ main:
    BEQ   .vthread@0
 .jcmp_skip@2:
    LDA   #$03
-   JSR   main@run0
-   RTS
+   BNE   .xjump@0
 .vthread@0:
    LDA   __local_main__z_3
    CMP   #$80
@@ -166,15 +173,13 @@ main:
    BEQ   .if_end@4
 .jcmp_skip@3:
    LDA   #$04
-   JSR   main@run0
-   RTS
+   BNE   .xjump@0
 .if_end@4:
    LDA   #$00
    STA   HARGS+16
    LDY   #$00
    STY   HARGS+17
-   JSR   main@run2
-   RTS
+   JMP   .xjump@1
 .main@asm_ssa_split@0:
    LDA   #$03
    STA   __local_main__w_0
@@ -207,18 +212,7 @@ main:
    STA   __local_main__y_2
    JMP   .if_end@0
 
-main@run2:
-   SUBROUTINE
-
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
-   STA   HARGS+23
-   RTS
-
-main@run1:
+main@run0:
    SUBROUTINE
 
    STA   HARGS
@@ -240,16 +234,6 @@ main@run1:
    STY   HARGS+14
    STA   HARGS+15
    JMP   sdivmod64
-
-main@run0:
-   SUBROUTINE
-
-   STA   HARGS+16
-   LDA   #$00
-   STA   HARGS+17
-   LDY   #$00
-   JSR   main@run2
-   RTS
 
 zero:
    DS.B  8

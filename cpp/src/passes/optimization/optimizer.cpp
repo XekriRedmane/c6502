@@ -23,6 +23,7 @@
 #include "passes/optimization/narrow_byte_range.h"
 #include "passes/optimization/narrow_widened_arith.h"
 #include "passes/optimization/noreturn_call.h"
+#include "passes/optimization/page_loops.h"
 #include "passes/optimization/phi_constant_fold.h"
 #include "passes/optimization/phi_offset.h"
 #include "passes/optimization/read_stored_global.h"
@@ -72,6 +73,7 @@ PhaseDriver make_driver() {
       {"eliminate_common_subexpressions", &eliminate_common_subexpressions,
        "EliminateCommonSubexpressions"},
       {"hoist_loop_invariants", &hoist_loop_invariants, "HoistLoopInvariants"},
+      {"make_page_loops", &make_page_loops, "PageLoops"},
       {"reduce_induction_strength", &reduce_induction_strength, "ReduceInductionStrength"},
       {"copy_propagate", &copy_propagate, "CopyPropagate"},
       {"eliminate_dead_stores", &eliminate_dead_stores, "EliminateDeadStores"},

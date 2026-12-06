@@ -124,6 +124,7 @@ const std::map<std::string, std::vector<std::string>> kModules = {
     {"eliminate_unreachable_code", {"passes.optimization.unreachable_code_elimination"}},
     {"eliminate_common_subexpressions", {"passes.optimization.cse"}},
     {"hoist_loop_invariants", {"passes.optimization.licm"}},
+    {"make_page_loops", {"passes.optimization.page_loops"}},
     {"reduce_induction_strength", {"passes.optimization.induction"}},
     {"copy_propagate", {}},
     {"eliminate_dead_stores", {"passes.optimization.dead_store_elimination"}},
@@ -171,6 +172,7 @@ const std::map<std::string, std::vector<std::string>> kModules = {
     // `optimized_tac` (cpp/src/passes/translate_for_codegen.cpp).
     {"row_address_tables", {"passes.optimization.row_address_tables"}},
     {"optimize_tac", {"passes.optimization.optimizer"}},
+    {"elide_sret_copies", {"passes.optimization.sret_elision"}},
     {"dispatch_const_pointer_arrays", {"passes.optimization.dispatch_pointer_array"}},
     {"split_tables", {"passes.optimization.split_tables"}},
     // `optimized_front` (cpp/src/passes/optimized_front.cpp).
@@ -192,6 +194,7 @@ const std::map<std::string, std::vector<std::string>> kModules = {
     {"rotate_loop_test", {"passes.rotate_loop_test"}},
     {"jump_tables", {"passes.jump_table"}},
     {"copy_through_index", {"passes.via_a_store_fold"}},
+    {"nz_returns", {"passes.nz_return"}},
     {"long_branches", {"passes.long_branches"}},
     {"short_jumps", {"passes.short_jumps"}},
     {"shared_tails", {"passes.shared_tails"}},

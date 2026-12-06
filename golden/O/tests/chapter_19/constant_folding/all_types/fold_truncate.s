@@ -8,23 +8,23 @@ __local_main__2	EQU	$82
 __local_main__3	EQU	$83
 
 ; @zp-link-meta-begin
-; def implicit params= locals= indirect=false in_cycle=false
-; def int_to_char params= locals= indirect=false in_cycle=false
-; def int_to_schar params= locals= indirect=false in_cycle=false
-; def int_to_uchar params= locals= indirect=false in_cycle=false
-; def long_to_char params= locals= indirect=false in_cycle=false
+; def implicit params= locals= indirect=false in_cycle=false nz=true
+; def int_to_char params= locals= indirect=false in_cycle=false nz=true
+; def int_to_schar params= locals= indirect=false in_cycle=false nz=true
+; def int_to_uchar params= locals= indirect=false in_cycle=false nz=true
+; def long_to_char params= locals= indirect=false in_cycle=false nz=true
 ; def long_to_int params= locals= indirect=false in_cycle=false
-; def long_to_schar params= locals= indirect=false in_cycle=false
-; def long_to_uchar params= locals= indirect=false in_cycle=false
+; def long_to_schar params= locals= indirect=false in_cycle=false nz=true
+; def long_to_uchar params= locals= indirect=false in_cycle=false nz=true
 ; def long_to_uint params= locals= indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
-; def uint_to_char params= locals= indirect=false in_cycle=false
-; def uint_to_schar params= locals= indirect=false in_cycle=false
-; def uint_to_uchar params= locals= indirect=false in_cycle=false
-; def ulong_to_char params= locals= indirect=false in_cycle=false
+; def uint_to_char params= locals= indirect=false in_cycle=false nz=true
+; def uint_to_schar params= locals= indirect=false in_cycle=false nz=true
+; def uint_to_uchar params= locals= indirect=false in_cycle=false nz=true
+; def ulong_to_char params= locals= indirect=false in_cycle=false nz=true
 ; def ulong_to_int params= locals= indirect=false in_cycle=false
-; def ulong_to_schar params= locals= indirect=false in_cycle=false
-; def ulong_to_uchar params= locals= indirect=false in_cycle=false
+; def ulong_to_schar params= locals= indirect=false in_cycle=false nz=true
+; def ulong_to_uchar params= locals= indirect=false in_cycle=false nz=true
 ; def ulong_to_uint params= locals= indirect=false in_cycle=false
 ; call main -> implicit
 ; call main -> int_to_char
@@ -218,7 +218,6 @@ main:
 .if_end@2:
    JSR   long_to_schar
    STA   __local_main__3
-   ORA   #$00
    BMI   .sx_neg@3
    LDA   #$00
    BEQ   .sx_done@4
@@ -301,7 +300,6 @@ main:
 .if_end@7:
    JSR   ulong_to_schar
    STA   __local_main__3
-   ORA   #$00
    BMI   .sx_neg@9
    LDA   #$00
    BEQ   .sx_done@10
@@ -356,7 +354,6 @@ main:
 .if_end@10:
    JSR   int_to_schar
    STA   __local_main__3
-   ORA   #$00
    BMI   .sx_neg@13
    LDA   #$00
    BEQ   .sx_done@14

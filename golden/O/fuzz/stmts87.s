@@ -17,7 +17,6 @@ __zpabi_mix__v_1	EQU	$87
 __zpabi_mix__v_2	EQU	$88
 __zpabi_mix__v_3	EQU	$89
 __local_main__0	EQU	$8A
-__local_main__2	EQU	$8C
 __local_main__l25	EQU	$8E
 __local_f11__0	EQU	$90
 __local_f11__1	EQU	$91
@@ -42,7 +41,7 @@ __local_mix__2	EQU	$A6
 __local_mix__3	EQU	$A7
 
 ; @zp-link-meta-begin
-; def f11 params=__zpabi_f11__p12_0,__zpabi_f11__p12_1,__zpabi_f11__p13_0,__zpabi_f11__p13_1,__zpabi_f11__p14_0,__zpabi_f11__p14_1,__zpabi_f11__pp15_0,__zpabi_f11__pp15_1 locals=__local_f11__w21,__local_f11__0,__local_f11__1,__local_f11__2,__local_f11__3,__local_f11__p14_1,__local_f11__p14_0,__local_f11__l18,__local_f11__4,__local_f11__l17,__local_f11__5,__local_f11__6,__local_f11__7,__local_f11__8,__local_f11__9,__local_f11__10,__local_f11__11,__local_f11__12 indirect=false in_cycle=false param_regs=A,X,,,,,, changes=__zpabi_f11__p14_0,__zpabi_f11__p14_1
+; def f11 params=__zpabi_f11__p12_0,__zpabi_f11__p12_1,__zpabi_f11__p13_0,__zpabi_f11__p13_1,__zpabi_f11__p14_0,__zpabi_f11__p14_1,__zpabi_f11__pp15_0,__zpabi_f11__pp15_1 locals=__local_f11__w21,__local_f11__0,__local_f11__1,__local_f11__2,__local_f11__3,__local_f11__p14_1,__local_f11__p14_0,__local_f11__l18,__local_f11__4,__local_f11__l17,__local_f11__5,__local_f11__6,__local_f11__7,__local_f11__8,__local_f11__9,__local_f11__10,__local_f11__11,__local_f11__12 indirect=false in_cycle=false param_regs=A,X,,,,,, changes=__zpabi_f11__p14_0,__zpabi_f11__p14_1 nz=true
 ; def f7 params= locals=__local_f7__0,__local_f7__1,__local_f7__l9 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
@@ -90,11 +89,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -539,8 +536,6 @@ main:
 .inc_done@1:
 .case@15:
 .default@16:
-   LDA   __local_main__l25
-   STA   __local_main__2
    LDY   #$00
    LDA   (gp5),Y
    STA   __zpabi_f11__p13_0
@@ -553,7 +548,7 @@ main:
    LDA   #>__local_main__l25
    STA   __zpabi_f11__pp15_1
    LDX   #$00
-   LDA   __local_main__2
+   LDA   __local_main__l25
    JSR   f11
    JSR   f7
    STA   __zpabi_mix__v_0

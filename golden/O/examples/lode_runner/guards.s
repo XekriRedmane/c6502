@@ -27,25 +27,22 @@ GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
 __local_guard_can_cross__0	EQU	$80
 __local_guard_is_supported__0	EQU	$80
-__zpabi_consider_column__down	EQU	$80
-__zpabi_draw_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_erase_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_play_note__y	EQU	$80
+__local_try_guard_move_down__0	EQU	$80
+__local_try_guard_move_left__0	EQU	$80
+__local_try_guard_move_right__0	EQU	$80
+__zpabi_consider_column__up	EQU	$80
 __local_guard_can_cross__1	EQU	$81
 __local_guard_is_supported__1	EQU	$81
-__local_try_guard_move_down__0	EQU	$81
-__local_try_guard_move_left__0	EQU	$81
-__local_try_guard_move_right__0	EQU	$81
-__zpabi_consider_column__up	EQU	$81
+__local_pseudo_distance__col	EQU	$81
+__local_try_guard_move_down__1	EQU	$81
+__local_try_guard_move_left__1	EQU	$81
+__local_try_guard_move_right__1	EQU	$81
 __local_guard_can_cross__row	EQU	$82
-__local_pseudo_distance__col	EQU	$82
-__local_try_guard_move_down__1	EQU	$82
-__local_try_guard_move_left__1	EQU	$82
-__local_try_guard_move_right__1	EQU	$82
-__local_pseudo_distance__row	EQU	$83
-__local_try_guard_move_down__col	EQU	$83
-__local_try_guard_move_left__row	EQU	$84
-__local_try_guard_move_right__row	EQU	$84
+__local_pseudo_distance__row	EQU	$82
+__local_try_guard_move_down__col	EQU	$82
+__local_try_guard_move_left__row	EQU	$83
+__local_try_guard_move_right__row	EQU	$83
+__local_draw_gold_at_game_cell__0	EQU	$84
 GAME_COLNUM	EQU	$85
 GAME_ROWNUM	EQU	$86
 DRAW_PAGE	EQU	$87
@@ -103,29 +100,30 @@ __local_erase_guard__1	EQU	$BB
 __local_guard_drop_gold__1	EQU	$BB
 __local_leave_cell__1	EQU	$BB
 __local_check_for_gold_picked_up_by_guard__col	EQU	$BC
-__local_consider_column__col	EQU	$BC
+__local_consider_column__down	EQU	$BC
 __local_enter_cell__row	EQU	$BC
 __local_guard_drop_gold__2	EQU	$BC
 __local_inc_guard_anim_state__first	EQU	$BC
 __local_leave_cell__2	EQU	$BC
 __local_check_for_gold_picked_up_by_guard__row	EQU	$BD
-__local_consider_column__row	EQU	$BD
+__local_consider_column__col	EQU	$BD
 __local_leave_cell__row	EQU	$BD
-__local_guard_find_candidate_row_above__0	EQU	$BE
-__local_guard_find_candidate_row_below__right_row	EQU	$BE
-__local_guard_find_candidate_row_above__1	EQU	$BF
-__local_guard_find_candidate_row_below__0	EQU	$BF
-__local_guard_find_candidate_row_above__2	EQU	$C0
-__local_guard_find_candidate_row_below__1	EQU	$C0
-__local_guard_find_candidate_row_above__3	EQU	$C1
-__local_guard_find_candidate_row_below__2	EQU	$C1
-__local_guard_find_candidate_row_above__4	EQU	$C2
-__local_guard_find_candidate_row_below__3	EQU	$C2
-__local_guard_find_candidate_row_above__5	EQU	$C3
-__local_guard_find_candidate_row_below__row	EQU	$C3
-__local_guard_find_candidate_row_above__row	EQU	$C4
-__local_guard_find_candidate_row_below__col	EQU	$C4
-__local_guard_find_candidate_row_above__col	EQU	$C5
+__local_consider_column__row	EQU	$BE
+__local_guard_find_candidate_row_above__0	EQU	$BF
+__local_guard_find_candidate_row_below__right_row	EQU	$BF
+__local_guard_find_candidate_row_above__1	EQU	$C0
+__local_guard_find_candidate_row_below__0	EQU	$C0
+__local_guard_find_candidate_row_above__2	EQU	$C1
+__local_guard_find_candidate_row_below__1	EQU	$C1
+__local_guard_find_candidate_row_above__3	EQU	$C2
+__local_guard_find_candidate_row_below__2	EQU	$C2
+__local_guard_find_candidate_row_above__4	EQU	$C3
+__local_guard_find_candidate_row_below__3	EQU	$C3
+__local_guard_find_candidate_row_above__5	EQU	$C4
+__local_guard_find_candidate_row_below__row	EQU	$C4
+__local_guard_find_candidate_row_above__row	EQU	$C5
+__local_guard_find_candidate_row_below__col	EQU	$C5
+__local_guard_find_candidate_row_above__col	EQU	$C6
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -186,7 +184,7 @@ DISK_IO	EQU	$C088
 
 ; @zp-link-meta-begin
 ; def check_for_gold_picked_up_by_guard params= locals=__local_check_for_gold_picked_up_by_guard__0,__local_check_for_gold_picked_up_by_guard__1,__local_check_for_gold_picked_up_by_guard__col,__local_check_for_gold_picked_up_by_guard__row indirect=false in_cycle=false
-; def consider_column params=__zpabi_consider_column__row,__zpabi_consider_column__col,__zpabi_consider_column__down,__zpabi_consider_column__up locals=__local_consider_column__0,__local_consider_column__1,__local_consider_column__col,__local_consider_column__row indirect=false in_cycle=false param_regs=A,X,,
+; def consider_column params=__zpabi_consider_column__row,__zpabi_consider_column__col,__zpabi_consider_column__down,__zpabi_consider_column__up locals=__local_consider_column__0,__local_consider_column__1,__local_consider_column__down,__local_consider_column__col,__local_consider_column__row indirect=false in_cycle=false param_regs=A,X,Y,
 ; def draw_gold_at_game_cell params= locals=__local_draw_gold_at_game_cell__0 indirect=false in_cycle=false
 ; def draw_guard params= locals=__local_draw_guard__0 indirect=false in_cycle=false
 ; def draw_guard_sprite params=__zpabi_draw_guard_sprite__sprite locals=__local_draw_guard_sprite__0,__local_draw_guard_sprite__sprite indirect=false in_cycle=false param_regs=A
@@ -205,7 +203,7 @@ DISK_IO	EQU	$C088
 ; def move_guards params= locals=__local_move_guards__0,__local_move_guards__1,__local_move_guards__2,__local_move_guards__col,__local_move_guards__pattern indirect=false in_cycle=false
 ; def nudge_guard_towards_exact_column params= locals= indirect=false in_cycle=false
 ; def nudge_guard_towards_exact_row params= locals= indirect=false in_cycle=false
-; def pseudo_distance params=__zpabi_pseudo_distance__row,__zpabi_pseudo_distance__col locals=__local_pseudo_distance__col,__local_pseudo_distance__row indirect=false in_cycle=false param_regs=A,X
+; def pseudo_distance params=__zpabi_pseudo_distance__row,__zpabi_pseudo_distance__col locals=__local_pseudo_distance__col,__local_pseudo_distance__row indirect=false in_cycle=false param_regs=A,X nz=true
 ; def try_guard_move_down params= locals=__local_try_guard_move_down__0,__local_try_guard_move_down__1,__local_try_guard_move_down__col indirect=false in_cycle=false
 ; def try_guard_move_left params= locals=__local_try_guard_move_left__0,__local_try_guard_move_left__1,__local_try_guard_move_left__col,__local_try_guard_move_left__row indirect=false in_cycle=false
 ; def try_guard_move_right params= locals=__local_try_guard_move_right__0,__local_try_guard_move_right__1,__local_try_guard_move_right__col,__local_try_guard_move_right__row indirect=false in_cycle=false
@@ -214,26 +212,26 @@ DISK_IO	EQU	$C088
 ; ext SEEKABS params=__zpabi_SEEKABS__track param_regs=A
 ; ext access_compressed_level_data params=__zpabi_access_compressed_level_data__command param_regs=A
 ; ext access_disk_or_reset_game params=
-; ext access_hi_score_data_from_disk params=__zpabi_access_hi_score_data_from_disk__command param_regs=A
+; ext access_hi_score_data_from_disk params=__zpabi_access_hi_score_data_from_disk__command param_regs=A nz=true
 ; ext add_and_update_score params=__zpabi_add_and_update_score__bcd_points_0,__zpabi_add_and_update_score__bcd_points_1 param_regs=A,X
 ; ext append_note params=__zpabi_append_note__pitch,__zpabi_append_note__duration param_regs=A,X
 ; ext bad_data_disk params=
 ; ext bcd_to_decimal2 params=__zpabi_bcd_to_decimal2__bcd param_regs=A
 ; ext beep params=
-; ext char_to_sprite_num params=__zpabi_char_to_sprite_num__c param_regs=A
+; ext char_to_sprite_num params=__zpabi_char_to_sprite_num__c param_regs=A nz=true
 ; ext check_for_input params=
 ; ext clear_hgr1 params=
 ; ext clear_hgr2 params=
 ; ext cold_start params=
 ; ext compress_and_save_level_data params=
 ; ext detect_lack_of_joystick params=
-; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,
+; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,Y nz=true
 ; ext draw_sprite_page1 params=__zpabi_draw_sprite_page1__sprite param_regs=A
 ; ext draw_sprite_page2 params=__zpabi_draw_sprite_page2__sprite param_regs=A
 ; ext editor_command_loop params=
 ; ext enable_next_level_ladders params=
-; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,
-; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
+; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,Y
+; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X nz=true
 ; ext handle_timers params=
 ; ext hi_score_screen params=
 ; ext init_game_data params=
@@ -244,7 +242,7 @@ DISK_IO	EQU	$C088
 ; ext long_delay params=
 ; ext move_player params=
 ; ext newline params=
-; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,
+; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,Y
 ; ext play_sound params= carry=true
 ; ext put_char params=__zpabi_put_char__c param_regs=A
 ; ext put_digit params=__zpabi_put_digit__digit param_regs=A
@@ -256,14 +254,14 @@ DISK_IO	EQU	$C088
 ; ext record_hi_score_data_to_disk params=
 ; ext reset_game params=
 ; ext row_to_addr params=__zpabi_row_to_addr__row,__zpabi_row_to_addr__page param_regs=A,X
-; ext screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj param_regs=A,X
+; ext screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj param_regs=A,X nz=true
 ; ext sound_delay params=__zpabi_sound_delay__index param_regs=A
 ; ext sound_delay1 params=__zpabi_sound_delay1__count param_regs=A
 ; ext spinning_game_over params= carry=true
 ; ext start_level_editor params=
 ; ext to_decimal3 params=__zpabi_to_decimal3__n param_regs=A
-; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A
-; ext wait_for_key_with_cursor_page_1 params=__zpabi_wait_for_key_with_cursor_page_1__cursor param_regs=A
+; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A nz=true
+; ext wait_for_key_with_cursor_page_1 params=__zpabi_wait_for_key_with_cursor_page_1__cursor param_regs=A nz=true
 ; ext wait_key params=
 ; call check_for_gold_picked_up_by_guard -> draw_sprite_page2
 ; call check_for_gold_picked_up_by_guard -> erase_sprite_at_pixel_coords
@@ -665,9 +663,9 @@ erase_guard:
    LDX   GUARD_Y_ADJ
    LDA   GUARD_LOC_ROW
    JSR   screen_row_for
-   STA   __zpabi_erase_sprite_at_pixel_coords__row
-   LDX   __local_erase_guard__0
+   TAY
    LDA   __local_erase_guard__1
+   LDX   __local_erase_guard__0
    JMP   erase_sprite_at_pixel_coords
 
 draw_guard_sprite:
@@ -681,9 +679,9 @@ draw_guard_sprite:
    LDX   GUARD_Y_ADJ
    LDA   GUARD_LOC_ROW
    JSR   screen_row_for
-   STA   __zpabi_draw_sprite_at_pixel_coords__row
-   LDX   __local_draw_guard_sprite__0
+   TAY
    LDA   __local_draw_guard_sprite__sprite
+   LDX   __local_draw_guard_sprite__0
    JMP   draw_sprite_at_pixel_coords
 
 draw_guard:
@@ -702,9 +700,10 @@ draw_gold_at_game_cell:
    LDY   HALF_SCREEN_COL_TABLE,X
    LDX   GAME_ROWNUM
    LDA   SCREEN_ROW_TABLE,X
-   STA   __zpabi_draw_sprite_at_pixel_coords__row
+   STA   __local_draw_gold_at_game_cell__0
    TYA
    TAX
+   LDY   __local_draw_gold_at_game_cell__0
    LDA   #$07
    JMP   draw_sprite_at_pixel_coords
 
@@ -750,9 +749,10 @@ check_for_gold_picked_up_by_guard:
    LDY   HALF_SCREEN_COL_TABLE,X
    LDX   __local_check_for_gold_picked_up_by_guard__row
    LDA   SCREEN_ROW_TABLE,X
-   STA   __zpabi_erase_sprite_at_pixel_coords__row
+   STA   __local_check_for_gold_picked_up_by_guard__0
    TYA
    TAX
+   LDY   __local_check_for_gold_picked_up_by_guard__0
    LDA   #$07
    JMP   erase_sprite_at_pixel_coords
 
@@ -1208,12 +1208,11 @@ guard_take_move:
    STA   guard_action
    LDA   #$FF
    STA   best_guard_dist
-   LDA   #$04
-   STA   __zpabi_consider_column__down
    LDA   #$03
    STA   __zpabi_consider_column__up
-   LDX   GUARD_LOC_COL
    LDA   GUARD_LOC_ROW
+   LDX   GUARD_LOC_COL
+   LDY   #$04
    JSR   consider_column
    LDA   GUARD_LOC_COL
    STA   __local_guard_take_move__c
@@ -1258,10 +1257,10 @@ guard_take_move:
    BEQ   .i18_loop@12_start
 .guard_take_move@rot@1:
    LDA   #$01
-   STA   __zpabi_consider_column__down
    STA   __zpabi_consider_column__up
-   LDX   __local_guard_take_move__c
    LDA   GUARD_LOC_ROW
+   LDX   __local_guard_take_move__c
+   LDY   #$01
    JSR   consider_column
    INC   __local_guard_take_move__c
 .i18_loop@12_start:
@@ -1312,10 +1311,10 @@ guard_take_move:
    BEQ   .i18_loop@13_start
 .guard_take_move@rot@3:
    LDA   #$02
-   STA   __zpabi_consider_column__down
    STA   __zpabi_consider_column__up
-   LDX   __local_guard_take_move__c
    LDA   GUARD_LOC_ROW
+   LDX   __local_guard_take_move__c
+   LDY   #$02
    JSR   consider_column
    DEC   __local_guard_take_move__c
 .i18_loop@13_start:
@@ -1608,6 +1607,7 @@ consider_column:
 
    STA   __local_consider_column__row
    STX   __local_consider_column__col
+   STY   __local_consider_column__down
    CMP   #$0F
    BEQ   .consider_column@cthread@0
    LDX   __local_consider_column__row
@@ -1629,7 +1629,7 @@ consider_column:
    CMP   best_guard_dist
    BCS   .i0_if_end@162
    STA   best_guard_dist
-   LDA   __zpabi_consider_column__down
+   LDA   __local_consider_column__down
    STA   guard_action
 .i0_if_end@162:
 .if_end@166:

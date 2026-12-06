@@ -73,6 +73,7 @@ C source
   → (-O: return_pointers_in_zero_page — a static's pointer result in F@ret)
   → (-O: apply_row_address_tables — 2-D rows from a table of row addresses)
   → (-O: TAC fixed-point opts)
+  → (-O: elide_sret_copies — a struct result written where it ends up)
   → (-O: dispatch_const_pointer_arrays, apply_split_tables — tables of
      2-byte elements as low bytes, then high bytes)
   → (-O: select_abi + allocate_zp_slots)
@@ -228,6 +229,16 @@ C++ names.
   records the `bool` before `c99_to_tac` erases
   it). The link metadata marks each such function `carry=true`, and
   the linker rejects units that disagree.
+- **N and Z at the return of a byte result.** Under `-O`, a zp_abi
+  function that returns a one-byte integer in A returns with N and Z
+  set from A, so a caller's test of the result after the call goes.
+  `choose_nz_returns` (cpp/src/passes/nz_return.h) leaves out `main`,
+  a `noreturn` function, one that returns in the carry flag or has a
+  fixed address, one whose declaration names a register or a
+  zero-page address for a parameter, and a `static` function whose
+  calls neither test the result nor return it. The link metadata
+  marks each chosen function `nz=true`, and the linker rejects units
+  that disagree.
 - **`[[c6502::save_hardware_stack]]`** before an expression
   statement, a `return`, or a block-scope declaration marks the calls
   in it (`hw_stack_save` on the c99 and TAC `FunctionCall`, set by the
@@ -242,9 +253,13 @@ C++ names.
 - **Arguments in A and X by default.** Under `-O`, a zp_abi function
   whose declaration names no register (`register`, `in_*`, or
   `zeropage(addr)` on a parameter) takes its leading integer and
-  pointer parameters in A and then X, as many whole ones as fit, and
-  the rest in slots (`default_param_registers` in
-  cpp/src/passes/abi_selection.cpp).
+  pointer parameters in A and then X, as many whole ones as fit, the
+  first one-byte integer parameter after them in Y, and the rest in
+  slots (`default_param_registers` in
+  cpp/src/passes/abi_selection.cpp). A `static` function takes the Y
+  parameter only when `y_param_pays` finds that its calls save more
+  bytes than it spends, and a routine at a fixed address never takes
+  one by default.
   `main` keeps its slots. Every unit decides it from the declaration,
   and the link metadata's `param_regs` records it.
 - **The `register` keyword** requests 6502-register placement,

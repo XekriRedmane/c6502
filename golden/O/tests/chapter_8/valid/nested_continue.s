@@ -23,10 +23,8 @@ main:
    LDA   #$00
    STA   __local_main__x_1
    STA   __local_main__acc_0
-   LDY   #$00
-   STY   __local_main__acc_1
-   LDX   __local_main__acc_1
-   JMP   .loop@0_continue
+   LDX   #$00
+   BEQ   .loop@0_continue
 .main@rot@0:
    STA   __local_main__i_1
    LDA   __local_main__x_0

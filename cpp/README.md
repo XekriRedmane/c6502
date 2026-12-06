@@ -1602,8 +1602,8 @@ record (the input's dump, the `args` line, the `mutated` line, and the
 result), runs the call, and compares its result and the arguments it
 changed with the record. It reports `<name>: N calls, N round-trip`,
 and `M match, 0 differ` after it. `--got <dir>` writes the output of
-each stage call that differs from its record to a file named for the
-record, for comparing the two.
+each pass or stage call that differs from its record to a file named
+for the record, for comparing the two or for writing the record again.
 
 - A record of a pass of the TAC optimizer, `tac_<name>`, holds the
   function, the symbols the call read before it wrote them, in the
@@ -1797,8 +1797,11 @@ tests run programs on.
   arguments.
 - `Simulation::run` runs the CPU from the boot stub until the byte at
   PC is $00 or the cycles reach the limit (10,000,000 by default). A
-  trap runs its hook on memory and returns as RTS does, in no cycles.
-  `SimResult` holds the registers, the cycles, memory, and
+  run that reaches the limit throws `CycleLimitError`, because the
+  registers then hold whatever the program's loop left in them. With
+  `AtLimit::kReturn`, such a run returns its state with `timed_out`
+  set. A trap runs its hook on memory and returns as RTS does, in no
+  cycles. `SimResult` holds the registers, the cycles, memory, and
   `timed_out`, and its accessors read a return of one or two bytes
   from A and X and one of four or eight bytes from the program's HARGS.
 - The hooks (the 64-bit helpers, the conversions, `fadd` to `ddiv`,

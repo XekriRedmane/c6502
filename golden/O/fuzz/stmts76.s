@@ -7,46 +7,45 @@ g2	EQU	$28
 g1	EQU	$2A
 g3	EQU	$2E
 gp7	EQU	$30
-__local_f27__0	EQU	$80
 __zpabi_f18__pp21_0	EQU	$80
-__local_f27__1	EQU	$81
 __zpabi_f18__pp21_1	EQU	$81
-__local_f27__pp28	EQU	$82
 __zpabi_f9__p11_0	EQU	$82
-__local_f27__2	EQU	$83
 __zpabi_f9__p11_1	EQU	$83
-__local_f27__3	EQU	$84
-__zpabi_f9__p12	EQU	$84
-__local_f27__4	EQU	$85
-__zpabi_f9__pp13_0	EQU	$85
-__local_f27__l32	EQU	$86
-__zpabi_f9__pp13_1	EQU	$86
-__zpabi_mix__v_0	EQU	$87
-__zpabi_mix__v_1	EQU	$88
-__zpabi_mix__v_2	EQU	$89
-__zpabi_mix__v_3	EQU	$8A
-__local_f18__0	EQU	$8B
-__local_main__0	EQU	$8B
-__local_main__1	EQU	$8C
-__local_f18__2	EQU	$8D
-__local_f18__p20	EQU	$8E
-__local_main__5	EQU	$91
-__local_main__6	EQU	$92
-__local_f18__l25	EQU	$93
+__zpabi_f9__pp13_0	EQU	$84
+__zpabi_f9__pp13_1	EQU	$85
+__zpabi_mix__v_0	EQU	$86
+__zpabi_mix__v_1	EQU	$87
+__zpabi_mix__v_2	EQU	$88
+__zpabi_mix__v_3	EQU	$89
+__local_f18__0	EQU	$8A
+__local_f27__0	EQU	$8A
+__local_main__0	EQU	$8A
+__local_f27__1	EQU	$8B
+__local_main__1	EQU	$8B
+__local_f18__2	EQU	$8C
+__local_f27__pp28	EQU	$8C
+__local_f18__p20	EQU	$8D
+__local_f27__2	EQU	$8D
+__local_f27__3	EQU	$8E
+__local_f27__4	EQU	$8F
+__local_f27__l32	EQU	$90
+__local_main__5	EQU	$90
+__local_main__6	EQU	$91
+__local_f18__l25	EQU	$92
+__local_f9__p12	EQU	$93
+__local_f9__0	EQU	$94
 __local_f9__1	EQU	$95
-__local_f9__2	EQU	$96
 __local_f9__3	EQU	$97
 __local_f9__4	EQU	$98
-__local_f9__5	EQU	$99
-__local_mix__0	EQU	$9B
-__local_mix__1	EQU	$9C
-__local_mix__2	EQU	$9D
-__local_mix__3	EQU	$9E
+__local_mix__0	EQU	$9A
+__local_mix__1	EQU	$9B
+__local_mix__2	EQU	$9C
+__local_mix__3	EQU	$9D
 
 ; @zp-link-meta-begin
 ; def f18 params=__zpabi_f18__p19,__zpabi_f18__p20,__zpabi_f18__pp21_0,__zpabi_f18__pp21_1 locals=__local_f18__0,__local_f18__1,__local_f18__2,__local_f18__p20,__local_f18__3,__local_f18__4,__local_f18__5,__local_f18__6,__local_f18__l25 indirect=false in_cycle=false param_regs=A,X,,
 ; def f27 params=__zpabi_f27__pp28_0,__zpabi_f27__pp28_1 locals=__local_f27__0,__local_f27__1,__local_f27__pp28,__local_f27__2,__local_f27__3,__local_f27__4,__local_f27__l32 indirect=false in_cycle=false param_regs=A,X
-; def f9 params=__zpabi_f9__p10_0,__zpabi_f9__p10_1,__zpabi_f9__p11_0,__zpabi_f9__p11_1,__zpabi_f9__p12,__zpabi_f9__pp13_0,__zpabi_f9__pp13_1 locals=__local_f9__0,__local_f9__1,__local_f9__2,__local_f9__3,__local_f9__4,__local_f9__5,__local_f9__6 indirect=false in_cycle=false param_regs=A,X,,,,,
+; def f9 params=__zpabi_f9__p10_0,__zpabi_f9__p10_1,__zpabi_f9__p11_0,__zpabi_f9__p11_1,__zpabi_f9__p12,__zpabi_f9__pp13_0,__zpabi_f9__pp13_1 locals=__local_f9__p12,__local_f9__0,__local_f9__1,__local_f9__2,__local_f9__3,__local_f9__4,__local_f9__5 indirect=false in_cycle=false param_regs=A,X,,,Y,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -104,11 +103,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -232,11 +229,11 @@ fin2@run2:
 f9:
    SUBROUTINE
 
-   LDA   __zpabi_f9__p12
+   TYA
    AND   #$5A
-   STA   __zpabi_mix__v_1
+   STA   __local_f9__p12
    LDA   #$03
-   AND   __zpabi_mix__v_1
+   AND   __local_f9__p12
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1
@@ -245,21 +242,21 @@ f9:
    JSR   f9@run3
    LDY   #$00
    LDA   (DPTR),Y
-   STA   __local_f9__2
+   STA   __local_f9__1
    INY
    LDA   (DPTR),Y
-   STA   __local_f9__3
+   STA   __zpabi_mix__v_1
    LDX   #$05
 .shift_loop@0:
-   ASL   __local_f9__2
-   ROL   __local_f9__3
+   ASL   __local_f9__1
+   ROL   __zpabi_mix__v_1
    DEX
    BNE   .shift_loop@0
-   LDA   __local_f9__2
+   LDA   __local_f9__1
    LDY   #$00
    STA   (DPTR),Y
    JSR   f9@run3
-   LDA   __local_f9__3
+   LDA   __zpabi_mix__v_1
    LDY   #$01
    STA   (DPTR),Y
    DEY
@@ -271,12 +268,13 @@ f9:
    SBC   g2+1
    LDA   #$00
    ROL
-   STA   __zpabi_mix__v_1
-   LDA   __local_f9__2
-   EOR   __zpabi_mix__v_1
+   STA   __local_f9__p12
+   LDA   __local_f9__1
+   EOR   __local_f9__p12
    STA   __zpabi_mix__v_0
-   LDA   __local_f9__3
-   JSR   fin0@run0
+   LDA   #$00
+   STA   __zpabi_mix__v_2
+   JSR   fin0@run1
    LDA   #$FF
    SEC
    SBC   __zpabi_f9__p11_0
@@ -285,51 +283,50 @@ f9:
    JMP   .if_end@2
 .lb_skip@0:
    LDA   g1
-   STA   __local_f9__5
-   LDA   g1+1
    STA   __local_f9__4
-   LDA   g1+2
+   LDA   g1+1
    STA   __local_f9__3
+   LDA   g1+2
+   STA   __zpabi_mix__v_1
    LDA   g1+3
-   STA   __local_f9__2
+   STA   __local_f9__1
    LDY   #$01
    LDA   (gp7),Y
-   STA   __zpabi_mix__v_1
+   STA   __local_f9__p12
    DEY
    LDA   (gp7),Y
    ORA   #$05
-   STA   __local_f9__1
+   STA   __local_f9__0
    STA   (gp7),Y
-   LDA   __local_f9__5
-   CLC
-   ADC   __local_f9__1
-   STA   __local_f9__1
    LDA   __local_f9__4
-   ADC   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_1
+   CLC
+   ADC   __local_f9__0
+   STA   __local_f9__0
+   LDA   __local_f9__3
+   ADC   __local_f9__p12
+   STA   __local_f9__p12
    BCC   .carry_inc@0
-   INC   __local_f9__3
+   INC   __zpabi_mix__v_1
    BNE   .carry_inc@0
-   INC   __local_f9__2
+   INC   __local_f9__1
 .carry_inc@0:
-   LDA   __local_f9__1
+   LDA   __local_f9__0
+   ORA   __local_f9__p12
    ORA   __zpabi_mix__v_1
-   ORA   __local_f9__3
-   ORA   __local_f9__2
+   ORA   __local_f9__1
    BEQ   .if_end@3
    JSR   f9@run3
    LDY   #$00
    LDA   (DPTR),Y
-   STA   __local_f9__1
+   STA   __local_f9__0
    INY
    LDA   (DPTR),Y
-   STA   __zpabi_mix__v_1
-   LDA   __local_f9__1
+   STA   __local_f9__p12
+   LDA   __local_f9__0
    ORA   #$5A
    STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   __zpabi_mix__v_2
-   JSR   fin0@run1
+   LDA   __local_f9__p12
+   JSR   fin0@run0
    JSR   f9@run4
    JSR   f9@run4
 .if_end@3:
@@ -384,8 +381,7 @@ f18:
    INY
    LDA   (__zpabi_f18__pp21_0),Y
    STA   __zpabi_f9__p11_1
-   LDA   ga5+21
-   STA   __zpabi_f9__p12
+   LDY   ga5+21
    LDA   #<__local_f18__l25
    STA   __zpabi_f9__pp13_0
    LDA   #>__local_f18__l25

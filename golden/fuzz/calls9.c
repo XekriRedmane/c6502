@@ -30,10 +30,11 @@ signed char f3(int * pp) {
     g2 += l0;
     return ((((l1) > (ry))) % (((*pp)) | 1));
 }
-struct s4 f2(unsigned long p0, unsigned int p1, unsigned char p2, int * pp) {
+struct s4 f2(int * pp, unsigned long p0, unsigned int p1, unsigned char p2, unsigned char py) {
     unsigned long l0 = (~((g0) || (g1)));
     signed char l1 = p2;
     *pp += (int)(((l0) || (p1)));
+    l0 += py + ((~l1));
     l1 += rec(3, (int)(p2));
     struct s4 r;
     r.a = (unsigned char)(l1);
@@ -47,7 +48,7 @@ struct s5 f1(void) {
     l0 += rec(3, (int)(((g2) + (l0))));
     return (struct s5){(long)(((unsigned int)(l0))), (unsigned char)(((unsigned long)(((int)(g1))))), (int)(((1000) > (7)))};
 }
-[[c6502::return_bool_in_carry]] bool f0(void) {
+[[c6502::return_bool_in_carry]] static bool f0(void) {
     unsigned int l0 = ((g0) - ((-1)));
     signed char l1 = g0;
     return ((((g1) | (l1))) + (l1));

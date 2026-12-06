@@ -39,10 +39,6 @@ update_outer_struct:
    STA   global_outer+1
    STA   global_outer+2
    STA   global_outer+5
-   LDA   #$FF
-   STA   global_outer+3
-   STA   global_outer+4
-   TYA
    STA   global_outer+6
    STA   global_outer+7
    STA   global_outer+8
@@ -50,4 +46,7 @@ update_outer_struct:
    STA   global_outer+10
    STA   global_outer+11
    STA   global_outer+12
+   LDA   #$FF
+   STA   global_outer+3
+   STA   global_outer+4
    RTS

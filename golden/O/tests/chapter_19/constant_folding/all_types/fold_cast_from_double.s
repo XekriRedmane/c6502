@@ -7,10 +7,10 @@ __local_main__1	EQU	$81
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; def target_implicit params= locals= indirect=false in_cycle=false
-; def target_to_char params= locals= indirect=false in_cycle=false
+; def target_to_char params= locals= indirect=false in_cycle=false nz=true
 ; def target_to_int params= locals= indirect=false in_cycle=false
 ; def target_to_long params= locals= indirect=false in_cycle=false
-; def target_to_uchar params= locals= indirect=false in_cycle=false
+; def target_to_uchar params= locals= indirect=false in_cycle=false nz=true
 ; def target_to_uint params= locals= indirect=false in_cycle=false
 ; def target_to_ulong params= locals= indirect=false in_cycle=false
 ; call main -> target_implicit

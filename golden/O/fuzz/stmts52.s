@@ -84,11 +84,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -260,10 +258,10 @@ f7:
    SEC
    SBC   #$08
    STA   z4+5
+   LDA   g2
+   STA   __local_f7__0
+   LDA   g2+1
    LDA   ga5
-   LDX   g2
-   STX   __local_f7__0
-   LDX   g2+1
    AND   __local_f7__0
    STA   __local_f7__0
    LDA   z4

@@ -9,7 +9,7 @@ __local_main__1	EQU	$81
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def target_and_schar params= locals= indirect=false in_cycle=false
 ; def target_and_true_char params= locals= indirect=false in_cycle=false
-; def target_branch_char params= locals= indirect=false in_cycle=false
+; def target_branch_char params= locals= indirect=false in_cycle=false nz=true
 ; def target_not_char params= locals= indirect=false in_cycle=false
 ; def target_not_true_char params= locals= indirect=false in_cycle=false
 ; def target_not_uchar params= locals= indirect=false in_cycle=false

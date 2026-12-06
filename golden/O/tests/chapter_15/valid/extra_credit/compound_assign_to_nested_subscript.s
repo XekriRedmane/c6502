@@ -66,16 +66,14 @@ main:
    STA   __local_main__2
    LDA   HARGS+10
    STA   __local_main__1
-   LDA   HARGS+11
-   STA   __local_main__0
    LDX   __local_main__4
-   LDA   __local_main__3
+   LDA   HARGS+8
    STA   long_nested_arr+12,X
-   LDA   __local_main__2
+   LDA   HARGS+9
    STA   long_nested_arr+13,X
-   LDA   __local_main__1
+   LDA   HARGS+10
    STA   long_nested_arr+14,X
-   LDA   __local_main__0
+   LDA   HARGS+11
    STA   long_nested_arr+15,X
    CMP   #$FF
    BNE   .jcmp_skip@0

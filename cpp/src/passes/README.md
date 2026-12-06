@@ -104,15 +104,19 @@ that module's header, such as `asm_liveness.a_dead_at` for
   `flags_dead_at` covers N/Z, `c_dead_at` and `v_dead_at` one flag
   each, and `all_flags_dead_at` every flag, counting any branch as a
   read. A return ends flag liveness, except that a carry-flag return
-  (`save_c`, from `return_bool_in_carry`) reads C. `call_preserves`
-  says whether a `Call` leaves X or Y alone (its `preserves` list,
-  from `preserves_x` / `preserves_y` on a routine with an address);
+  (`save_c`, from `return_bool_in_carry`) reads C. N and Z stay dead
+  at a return even in a function that promises them (`nz_return.h`),
+  since `apply_nz_returns` runs after every pass that reads their
+  liveness. `call_preserves` says whether a `Call` leaves X or Y alone
+  (its `preserves` list, from `preserves_x` / `preserves_y` on a
+  routine with an address);
   `kills_x` / `kills_y` use it, and so does every pass that keeps a
   value in X or Y across a call. The flag walks take a `JMP` to
   another function, a tail call, to write C and V as a `Call` does,
   since the callee reads no flag it's given. The register walks
   (`a_dead_at`, `x_dead_at`, `y_dead_at`) take a `JumpTable` to read A,
-  write its index register, and go to each of its targets. `kills_a` counts every move
+  write its index register, and go to each of its targets and its
+  `return_to`. `kills_a` counts every move
   `asm_emit` writes through A: a load into A, a move from memory or a
   constant into memory (`LDA src; STA dst`), a move between X and
   Y (`TXA; TAY`), and a move from X or Y to the soft stack or through
@@ -301,9 +305,14 @@ that module's header, such as `asm_liveness.a_dead_at` for
   a table of case addresses minus one, which `asm_emit` and the sim's
   assembler write out. A, N/Z, C, and the index (Y, else X) must be
   dead at every case and the default, and the table shorter than the
-  chain. Runs once after the last `carry_known`, before
-  `expand_long_branches`, so no pass that follows control flow sees
-  it. `ir_check` checks its targets.
+  chain once the call-only stubs described below are counted. Runs
+  once after the last `carry_known`, before `expand_long_branches`, so
+  no pass that follows control flow sees it. `ir_check` checks its targets. Where it saves bytes, the entries
+  of the cases that are only `JSR f; JMP end` name `f`, the table's
+  `return_to` is `end`, which the dispatch pushes, and every other
+  case starts with `PLA; PLA`, in place or in a `.jtpop@N` stub.
+  `table_labels` (asm_operands.h) gives the targets and the
+  `return_to`, which every pass that reads a table's labels uses.
 - `join_store.h` — `apply_join_store`. A join's `LDA t; STA M`, with
   `t` one of the function's own `__local_*` slots and `M` a byte with
   no index, goes into each way in: the last store to `t` on each of at
@@ -312,6 +321,27 @@ that module's header, such as `asm_liveness.a_dead_at` for
   the copy may touch `t` or `M`, call, or branch, and `t`, A, and N/Z
   must be dead after. `OPERANDS[0] = c ? f() : g();` stores the high
   byte straight into `OPERANDS+1` on each arm.
+- `nz_return.h` — `choose_nz_returns`, `apply_nz_returns`, and
+  `check_nz_returns`. Under `-O`, a zp_abi function that returns a
+  one-byte integer in A, with no carry return, no fixed address, and
+  a declaration that names no register or zero-page address for a
+  parameter, returns with N and Z set from A, and
+  `apply_tests_after_nz_calls` (redundant_compare.h) drops a caller's
+  `ORA #$00` / `CMP #$00` after the call (`AsmContext::nz_returns`).
+  Every unit decides it from the declaration, except that a `static`
+  function makes the promise only when one of its calls stores the
+  result where a conditional jump reads it or the caller returns it.
+  codegen_stage.cpp marks the functions `nz=true` on their `def` and
+  `ext` lines, and `linker.merge` rejects units that disagree.
+  `apply_nz_returns` runs after `copy_through_index`, before
+  `apply_tests_after_nz_calls` and `expand_long_branches`. It walks
+  each promised function forward, following labels and the unit's own
+  calls and tail calls, and puts a `TAX` before each return that
+  doesn't follow an instruction setting N and Z from A. A tail call of
+  a function that doesn't keep the promise becomes `JSR f; TAX; RTS`.
+  `check_nz_returns` runs the same walk at the end of
+  `optimized_region`, after `apply_outline_runs`, and throws when a
+  promised function's return doesn't leave N and Z from A.
 - `outline_runs.h` — `apply_outline_runs`. Runs after
   `apply_shared_tails`, last in `optimized_region`. A run of
   straight-line instructions repeated in the unit (no label, branch,
@@ -340,8 +370,9 @@ that module's header, such as `asm_liveness.a_dead_at` for
 - `short_jumps.h` — `apply_short_jumps`. Runs once right after
   `expand_long_branches`. A `JMP .L` or a `JumpTable` entry `.L`
   whose first instruction is a `JMP f` out of the function (no
-  `reg_args` on either) goes to `f`; a label nothing names after a
-  terminator goes, with its code up to the next label; and `LDA` /
+  `reg_args` on either) goes to `f`, and so does a table's
+  `return_to`; a label nothing names after a terminator goes, with its
+  code up to the next label; and `LDA` /
   `LDX` / `LDY #k; JMP .L` becomes `BEQ` (k = 0) or `BNE .L` when the
   branch reaches with a byte to spare each way, and so does a `JMP .L`
   right after a conditional branch, which becomes the branch on the
@@ -352,7 +383,7 @@ that module's header, such as `asm_liveness.a_dead_at` for
   becomes that `RTS`, so a switch case ending in a call and `break`
   becomes `JMP f`.
 - `tail_merge.h` — `apply_tail_merge`. Turns `Bcc L; <tail>; L:`
-  into `B!cc T` when the same return tail (2 to 4 instructions
+  into `B!cc T` when the same return tail (2 or more instructions
   ending in `Return`, such as `LDX #0; TXA; RTS`) appears later at
   label `T`, and the branch is within estimated reach. A branch or
   jump to a label in front of another copy of a tail goes to `T`
@@ -362,8 +393,11 @@ that module's header, such as `asm_liveness.a_dead_at` for
   the same register arguments) after the same run of instructions
   (no label, branch, jump, or return in it): the later run and its
   `JMP` become a `JMP` to the earlier run (a `.xjump@N` label if
-  needed), longest run first, until none is left. Runs after
-  `tail_merge`.
+  needed), longest run first, until none is left. Two `RTS`s that
+  leave the same registers and carry live count as the same place
+  when the run before them is 3 instructions and 5 bytes or more,
+  since a `JMP` in place of the later run and its `RTS` then saves
+  about 3 bytes or more. Runs after `tail_merge`.
 - `cmp_through_tmp_fold.h` — `apply_cmp_through_tmp_fold`. Folds
   the 4-instr `Mov(src, A); Mov(A, tmp); Mov(other, A); Compare(A,
   tmp)` shape (LDA src; STA tmp; LDA other; CMP tmp) to the 2-instr

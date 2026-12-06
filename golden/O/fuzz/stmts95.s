@@ -28,7 +28,7 @@ __local_mix__3	EQU	$8E
 __local_f12__4	EQU	$8F
 
 ; @zp-link-meta-begin
-; def f12 params=__zpabi_f12__pp13_0,__zpabi_f12__pp13_1 locals=__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3,__local_f12__i16,__local_f12__pp13,__local_f12__4 indirect=false in_cycle=false param_regs=A,X
+; def f12 params=__zpabi_f12__pp13_0,__zpabi_f12__pp13_1 locals=__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3,__local_f12__i16,__local_f12__pp13,__local_f12__4 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def f8 params=__zpabi_f8__p9 locals=__local_f8__0,__local_f8__1,__local_f8__2,__local_f8__p9,__local_f8__3 indirect=false in_cycle=false param_regs=A
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
@@ -86,11 +86,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -274,11 +272,9 @@ f8:
    ADC   g1+1
    JSR   fin0@tail0@run7
    JSR   mix
-   LDA   ga5
-   STA   __zpabi_mix__v_1
    LDA   ga5+1
    STA   __local_f8__2
-   LDA   __zpabi_mix__v_1
+   LDA   ga5
    SEC
    SBC   #$03
    BCS   .carry_inc@0
@@ -553,17 +549,15 @@ main:
    ROL
    ASL   __local_main__2
    ROL
-   LDX   __local_main__2
-   STX   __local_main__1
    AND   #$01
    EOR   #$01
    STA   __local_main__0
    DEC   __local_main__0
-   LDA   __local_main__1
+   LDA   __local_main__2
    STA   z3
    LDA   __local_main__0
    STA   z3+1
-   LDA   __local_main__1
+   LDA   __local_main__2
    ORA   __local_main__0
    BEQ   .if_end@3
    LDA   z4

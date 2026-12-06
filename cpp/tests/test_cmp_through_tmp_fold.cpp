@@ -63,6 +63,16 @@ TEST_CASE("cmp_through_tmp_fold folds a compare through a temporary") {
     CHECK(run(lda("Imm(66)") + sta("ZP(132 0)") + lda(kO) + cmp("ZP(132 0)")) ==
           expect(lda(kO) + cmp("Imm(66)")));
   }
+  SUBCASE("an element of a named table as other") {
+    // `SCENE_TEXT_DATA[i] != DISK_SIGNATURE[i]` in Ali Baba's
+    // verify_disk_signature (examples/ali_baba/input.c), once remat has
+    // loaded the left side again from its table.
+    const std::string src = R"(IndexedData("DISK_SIGNATURE" 0 X))";
+    const std::string tmp = data("__local_f__0");
+    const std::string other = R"(IndexedData("SCENE_TEXT_DATA" 0 X))";
+    CHECK(run(lda(src) + sta(tmp) + lda(other) + cmp(tmp) + kRet) ==
+          expect(lda(other) + cmp(src) + kRet));
+  }
   SUBCASE("an element indexed by Y with a Data other") {
     // Safe, because a load of Data doesn't write Y.
     const std::string src = R"(IndexedData("tbl" 0 Y))";
@@ -130,6 +140,19 @@ TEST_CASE("cmp_through_tmp_fold leaves the unsafe shapes alone") {
   SUBCASE("an indirect other") {
     // The byte it reads at run time could be the temporary.
     const std::string text = lda(kS) + sta(kT) + lda("Indirect(0)") + cmp(kT);
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("an element of the temporary's own table, or of a table with no name") {
+    for (const char* other : {R"(IndexedData("T" 1 X))", R"(IndexedData("" 4096 X))"}) {
+      const std::string text = lda(kS) + sta(kT) + lda(other) + cmp(kT) + kRet;
+      CHECK(run(text) == expect(text));
+    }
+  }
+  SUBCASE("an element indexed by the Y that the source's pointer read sets") {
+    // The load of the `IndirectZp` source sets Y to its offset, and the
+    // element is indexed by that Y, so the element can't be read first.
+    const std::string text = lda("IndirectZp(144 2)") + sta(kT) +
+                             lda(R"(IndexedData("tbl" 0 Y))") + cmp(kT) + kRet;
     CHECK(run(text) == expect(text));
   }
   SUBCASE("a volatile store") {

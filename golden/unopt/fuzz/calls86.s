@@ -517,7 +517,7 @@ f1:
    LDA   SSP+1
    STA   FP+1
 
-   LDY   #$82
+   LDY   #$84
    LDA   (FP),Y
    SEC
    SBC   (FP),Y
@@ -564,7 +564,7 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$84
+   LDY   #$79
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -621,7 +621,7 @@ f1:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
-   LDY   #$84
+   LDY   #$79
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -1091,7 +1091,7 @@ f1:
 .sx_done@34:
    LDY   #$6D
    STA   (FP),Y
-   LDY   #$81
+   LDY   #$83
    LDA   (FP),Y
    LDY   #$6E
    STA   (FP),Y
@@ -1104,7 +1104,7 @@ f1:
 .sx_done@36:
    LDY   #$6F
    STA   (FP),Y
-   LDY   #$81
+   LDY   #$83
    LDA   (FP),Y
    LDY   #$70
    STA   (FP),Y

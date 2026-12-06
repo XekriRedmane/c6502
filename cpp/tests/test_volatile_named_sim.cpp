@@ -5,7 +5,6 @@
 // run reaches the limit on the cycles.
 #include <cstdint>
 #include <map>
-#include <optional>
 #include <regex>
 #include <string>
 #include <vector>
@@ -26,10 +25,10 @@ extern volatile unsigned char KBDSTRB [[c6502::address(0xC010)]];
 )c";
 
 sim::SimResult run(const std::string& src, bool optimize, const std::map<int, int>& mem = {},
-                   std::optional<std::uint64_t> max_cycles = std::nullopt) {
+                   std::uint64_t max_cycles = sim::kDefaultMaxCycles, sim::AtLimit at_limit = sim::AtLimit::kThrow) {
   sim::Simulation s = build_sim(src, optimize);
   for (const auto& [addr, value] : mem) s.cpu.memory[addr] = static_cast<std::uint8_t>(value);
-  return max_cycles ? s.run(*max_cycles) : s.run();
+  return s.run(max_cycles, at_limit);
 }
 
 int reads(const std::string& asm_text, const std::string& name) {
@@ -57,7 +56,7 @@ TEST_CASE("volatile_named sim: a wait loop reads KBD each time") {
   for (const bool optimize : {false, true}) {
     {
       INFO("optimize=" << optimize << " key=none");
-      CHECK(run(src, optimize, {{0xC000, 0x41}}, 20'000).timed_out);
+      CHECK(run(src, optimize, {{0xC000, 0x41}}, 20'000, sim::AtLimit::kReturn).timed_out);
     }
     {
       INFO("optimize=" << optimize << " key=C1");

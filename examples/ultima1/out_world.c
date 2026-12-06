@@ -388,6 +388,22 @@ static void mon_melee(uint8_t rec)
     draw_map();
 }
 
+/* The sign of a signed difference (-1, 0, or 1) and its absolute value,
+ * as SIGN_ABS returns them in Y and A. */
+struct sign_abs {
+    int8_t sign;
+    uint8_t abs;
+};
+
+static struct sign_abs sign_abs(int8_t d)
+{
+    if (d > 0)
+        return (struct sign_abs){ 1, (uint8_t)d };
+    if (d < 0)
+        return (struct sign_abs){ -1, (uint8_t)-d };
+    return (struct sign_abs){ 0, 0 };
+}
+
 /* Monster rec acts. It strikes a player one cell away along an axis.
  * At 2-3 cells along an axis, or 1-2 on a diagonal, which counts one
  * more, the four shooters (the dragon turtle, the pirate ship, the
@@ -397,19 +413,15 @@ static void mon_act(uint8_t rec)
 {
     uint8_t tx = player.obj_x[rec];
     uint8_t ty = player.obj_yc[rec] & 0x3F;
-    int8_t dx = (int8_t)(tx - ZP_PLR_X);
-    int8_t dy = (int8_t)(ty - ZP_PLR_Y);
-    int8_t sx = dx > 0 ? 1 : dx < 0 ? -1 : 0;
-    int8_t sy = dy > 0 ? 1 : dy < 0 ? -1 : 0;
-    uint8_t adx = (uint8_t)(dx < 0 ? -dx : dx);
-    uint8_t ady = (uint8_t)(dy < 0 ? -dy : dy);
+    struct sign_abs x = sign_abs((int8_t)(tx - ZP_PLR_X));
+    struct sign_abs y = sign_abs((int8_t)(ty - ZP_PLR_Y));
     uint8_t dist;
-    if (adx == 0)
-        dist = ady;
-    else if (ady == 0)
-        dist = adx;
-    else if (ady == adx)
-        dist = ady + 1;
+    if (x.abs == 0)
+        dist = y.abs;
+    else if (y.abs == 0)
+        dist = x.abs;
+    else if (y.abs == x.abs)
+        dist = y.abs + 1;
     else {
         mon_roam(rec);
         return;
@@ -421,8 +433,8 @@ static void mon_act(uint8_t rec)
             return;
         }
         for (uint8_t range = 2; range != 0; range--) {
-            tx -= sx;
-            ty -= sy;
+            tx -= x.sign;
+            ty -= y.sign;
             if (cell_type(tx, ty) == 3) {
                 mon_roam(rec);
                 return;

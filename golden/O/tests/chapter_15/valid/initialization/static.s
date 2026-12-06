@@ -649,45 +649,21 @@ test_local:
    STA   __local_test_local__0
    STX   __local_test_local__1
    ORA   __local_test_local__1
-   BEQ   .if_end@18
-   LDA   #$64
-   CLC
-   ADC   __local_test_local__0
-   BCC   .carry_inc@1
-   INX
-.carry_inc@1:
-   RTS
-.if_end@18:
+   BNE   .tail@1
    LDX   #>@7.local_uint_arr
    LDA   #<@7.local_uint_arr
    JSR   check_uint_arr
    STA   __local_test_local__0
    STX   __local_test_local__1
    ORA   __local_test_local__1
-   BEQ   .if_end@19
-   LDA   #$64
-   CLC
-   ADC   __local_test_local__0
-   BCC   .carry_inc@2
-   INX
-.carry_inc@2:
-   RTS
-.if_end@19:
+   BNE   .tail@1
    LDX   #>@8.local_long_arr
    LDA   #<@8.local_long_arr
    JSR   check_long_arr
    STA   __local_test_local__0
    STX   __local_test_local__1
    ORA   __local_test_local__1
-   BEQ   .if_end@20
-   LDA   #$64
-   CLC
-   ADC   __local_test_local__0
-   BCC   .carry_inc@3
-   INX
-.carry_inc@3:
-   RTS
-.if_end@20:
+   BNE   .tail@1
    LDX   #>@9.local_ulong_arr
    LDA   #<@9.local_ulong_arr
    JSR   check_ulong_arr
@@ -695,12 +671,13 @@ test_local:
    STX   __local_test_local__1
    ORA   __local_test_local__1
    BEQ   .if_end@21
+.tail@1:
    LDA   #$64
    CLC
    ADC   __local_test_local__0
-   BCC   .carry_inc@4
+   BCC   .carry_inc@1
    INX
-.carry_inc@4:
+.carry_inc@1:
    RTS
 .if_end@21:
    JMP   check_double_arr@tail0

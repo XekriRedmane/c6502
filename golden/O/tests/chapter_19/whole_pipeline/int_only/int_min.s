@@ -15,9 +15,7 @@ __local_main__7	EQU	$87
 ; def target params= locals= indirect=false in_cycle=false
 ; call main -> target
 ; item target section=.text local=false zero=false
-; item target@run0 section=.text local=true zero=false
 ; item target@tail0 section=.text local=true zero=false
-; item target@tail0@tail1 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
@@ -25,30 +23,19 @@ __local_main__7	EQU	$87
 target:
    SUBROUTINE
 
-   JSR   target@run0
+   LDA   #$00
+   STA   HARGS+16
+   LDY   #$00
+   STY   HARGS+17
    STA   HARGS+18
    LDA   #$80
    STA   HARGS+19
    LDA   #$FF
    STA   HARGS+20
-   LDY   #$FF
+   DEY
    JMP   target@tail0
 
-target@run0:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   RTS
-
 target@tail0:
-   SUBROUTINE
-
-   JMP   target@tail0@tail1
-
-target@tail0@tail1:
    SUBROUTINE
 
    STY   HARGS+21
@@ -108,13 +95,14 @@ main:
    LDA   #$00
    STA   HARGS+17
    LDY   #$00
+.xjump@0:
    STY   HARGS+18
    STY   HARGS+19
    STY   HARGS+20
    JMP   target@tail0
 .if_end@0:
-   JSR   target@run0
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   JMP   target@tail0@tail1
+   LDA   #$00
+   STA   HARGS+16
+   LDY   #$00
+   STY   HARGS+17
+   JMP   .xjump@0

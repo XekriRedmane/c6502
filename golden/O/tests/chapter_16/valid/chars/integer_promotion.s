@@ -2,23 +2,21 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_complement__uc	EQU	$80
-__local_negate__uc	EQU	$80
-__zpabi_add_chars__c3	EQU	$80
-__zpabi_add_then_div__c	EQU	$80
-__local_main__1	EQU	$82
-__local_add_chars__c2	EQU	$83
-__local_add_then_div__0	EQU	$83
-__local_add_then_div__b	EQU	$84
-__local_mixed_multiply__s	EQU	$84
-__local_add_then_div__1	EQU	$85
+__local_main__1	EQU	$81
+__local_add_chars__c2	EQU	$82
+__local_add_then_div__0	EQU	$82
+__local_complement__uc	EQU	$82
+__local_negate__uc	EQU	$82
+__local_add_then_div__b	EQU	$83
+__local_mixed_multiply__s	EQU	$83
+__local_add_then_div__1	EQU	$84
 __local_add_then_div__a	EQU	$86
 
 ; @zp-link-meta-begin
-; def add_chars params=__zpabi_add_chars__c1,__zpabi_add_chars__c2,__zpabi_add_chars__c3 locals=__local_add_chars__c2,__local_add_chars__c1 indirect=false in_cycle=false param_regs=A,X,
-; def add_then_div params=__zpabi_add_then_div__a,__zpabi_add_then_div__b,__zpabi_add_then_div__c locals=__local_add_then_div__0,__local_add_then_div__b,__local_add_then_div__1,__local_add_then_div__a indirect=false in_cycle=false param_regs=A,X,
+; def add_chars params=__zpabi_add_chars__c1,__zpabi_add_chars__c2,__zpabi_add_chars__c3 locals=__local_add_chars__c2,__local_add_chars__c3,__local_add_chars__c1 indirect=false in_cycle=false param_regs=A,X,Y
+; def add_then_div params=__zpabi_add_then_div__a,__zpabi_add_then_div__b,__zpabi_add_then_div__c locals=__local_add_then_div__0,__local_add_then_div__b,__local_add_then_div__1,__local_add_then_div__c,__local_add_then_div__a indirect=false in_cycle=false param_regs=A,X,Y
 ; def complement params=__zpabi_complement__uc locals=__local_complement__uc indirect=false in_cycle=false param_regs=A
-; def decrement params=__zpabi_decrement__s locals=__local_decrement__s indirect=false in_cycle=false param_regs=A
+; def decrement params=__zpabi_decrement__s locals=__local_decrement__s indirect=false in_cycle=false param_regs=A nz=true
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def mixed_multiply params=__zpabi_mixed_multiply__s,__zpabi_mixed_multiply__u locals=__local_mixed_multiply__u,__local_mixed_multiply__s indirect=false in_cycle=false param_regs=A,X
 ; def negate params=__zpabi_negate__uc locals=__local_negate__uc indirect=false in_cycle=false param_regs=A
@@ -48,9 +46,9 @@ add_chars:
    LDA   #$00
    ADC   #$00
    TAX
-   LDA   __local_add_chars__c2
+   TYA
    CLC
-   ADC   __zpabi_add_chars__c3
+   ADC   __local_add_chars__c2
    BCC   .carry_inc@0
    INX
 .carry_inc@0:
@@ -109,7 +107,7 @@ add_then_div:
    LDA   __local_add_then_div__1
    ADC   __local_add_then_div__0
    STA   __local_add_then_div__0
-   LDA   __zpabi_add_then_div__c
+   TYA
    BMI   .sx_neg@4
    LDA   #$00
    BEQ   .sx_done@5
@@ -121,8 +119,7 @@ add_then_div:
    STA   HARGS
    LDA   __local_add_then_div__0
    STA   HARGS+1
-   LDA   __zpabi_add_then_div__c
-   STA   HARGS+2
+   STY   HARGS+2
    JSR   sdivmod16
    LDA   HARGS+4
    LDX   HARGS+5
@@ -160,9 +157,8 @@ decrement:
 main:
    SUBROUTINE
 
-   LDA   #$6D
-   STA   __zpabi_add_chars__c3
    LDX   #$64
+   LDY   #$6D
    TXA
    JSR   add_chars
    CPX   #$01
@@ -196,9 +192,8 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   LDA   #$02
-   STA   __zpabi_add_then_div__c
    LDX   #$03
+   LDY   #$02
    LDA   #$7F
    JSR   add_then_div
    STA   __local_main__1

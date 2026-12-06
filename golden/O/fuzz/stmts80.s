@@ -41,9 +41,9 @@ __local_mix__2	EQU	$93
 __local_mix__3	EQU	$94
 
 ; @zp-link-meta-begin
-; def f12 params=__zpabi_f12__pp13_0,__zpabi_f12__pp13_1 locals=__local_f12__w18,__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3,__local_f12__4,__local_f12__5,__local_f12__6,__local_f12__7,__local_f12__i16,__local_f12__l15 indirect=false in_cycle=false param_regs=A,X
+; def f12 params=__zpabi_f12__pp13_0,__zpabi_f12__pp13_1 locals=__local_f12__w18,__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3,__local_f12__4,__local_f12__5,__local_f12__6,__local_f12__7,__local_f12__i16,__local_f12__l15 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def f19 params=__zpabi_f19__p20_0,__zpabi_f19__p20_1,__zpabi_f19__p21_0,__zpabi_f19__p21_1,__zpabi_f19__p21_2,__zpabi_f19__p21_3 locals=__local_f19__w27,__local_f19__0,__local_f19__l23,__local_f19__1,__local_f19__2,__local_f19__p20 indirect=false in_cycle=false param_regs=A,X,,,,
-; def f7 params= locals=__local_f7__l9,__local_f7__0 indirect=false in_cycle=false
+; def f7 params= locals=__local_f7__l9,__local_f7__0 indirect=false in_cycle=false nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -97,11 +97,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -322,13 +320,13 @@ f12:
    BNE   .inc_done@1
    INC   g2+1
 .inc_done@1:
+   LDA   gs6+2
+   STA   __local_f12__6
+   LDA   gs6+3
+   STA   __local_f12__5
+   LDA   gs6+4
+   STA   __local_f12__4
    LDA   gs6+1
-   LDX   gs6+2
-   STX   __local_f12__6
-   LDX   gs6+3
-   STX   __local_f12__5
-   LDX   gs6+4
-   STX   __local_f12__4
    CLC
    ADC   #$FF
    STA   __local_f12__w18

@@ -3,7 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __zpabi_calloc__nmemb_0	EQU	$80
-__local_return_small_struct__i_3	EQU	$81
 __zpabi_calloc__nmemb_1	EQU	$81
 __zpabi_calloc__nmemb_2	EQU	$82
 __zpabi_calloc__nmemb_3	EQU	$83
@@ -34,9 +33,8 @@ return_small_struct:
 
    STA   __local_return_small_struct__0
    STX   __local_return_small_struct__1
-   LDY   #$00
-   STY   __local_return_small_struct__i_3
    LDA   #$65
+   LDY   #$00
    STA   (__local_return_small_struct__0),Y
    LDA   #$66
    INY
@@ -44,10 +42,9 @@ return_small_struct:
    LDA   #$00
    INY
    STA   (__local_return_small_struct__0),Y
-   LDY   #$04
+   INY
    STA   (__local_return_small_struct__0),Y
-   LDA   __local_return_small_struct__i_3
-   DEY
+   INY
    STA   (__local_return_small_struct__0),Y
    RTS
 
@@ -94,11 +91,9 @@ return_nested_struct:
    LDX   #$0F
 .copy@1:
    DEX
-   LDA   @3.ret,X
-   STA   __local_return_nested_struct__0
    TXA
    TAY
-   LDA   __local_return_nested_struct__0
+   LDA   @3.ret,X
    STA   (__local_return_nested_struct__2),Y
    TXA
    BNE   .copy@1

@@ -51,6 +51,34 @@ void register_temp(const PassContext& ctx, const std::string& like, const std::s
   ctx.ssa_dsts->insert(name);
 }
 
+// Returns whether `x`, read by `instrs[from]`, holds the same value at
+// `instrs[to]`, where the rewrite reads it instead. An SSA-renamed name
+// does. Any other name, such as a global or a local whose address is
+// taken, does when no instruction in between writes it, calls, stores,
+// or is a label, which a loop could bring control back to.
+bool unchanged_between(const framework::Instrs& instrs, std::size_t from, std::size_t to,
+                       const std::string& x, const PassContext& ctx) {
+  if (ctx.is_ssa(x)) {
+    return true;
+  }
+  if (from >= to) {
+    return false;
+  }
+  for (std::size_t k = from + 1; k < to; ++k) {
+    const auto& ins = instrs[k];
+    if (asdl::isa<ir::Label, ir::FunctionCall, ir::IndirectCall, ir::Store, ir::IndexedStore,
+                  ir::IndexedSymbolStore, ir::IndirectIndexedStore>(ins)) {
+      return false;
+    }
+    for (const std::string_view d : defs_in(ins)) {
+      if (d == x) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 }  // namespace
 
 tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContext& ctx) {
@@ -105,7 +133,9 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
       if (!w || w != width(ctx, *p) || w != width(ctx, *off)) {
         continue;
       }
-      if (width(ctx, *x) != w) {
+      const auto* x_var = std::get_if<ir::Var>(x);
+      if (width(ctx, *x) != w || x_var == nullptr ||
+          !unchanged_between(instrs, j->second, i, x_var->name, ctx)) {
         continue;
       }
       const std::string tmp = dst->name + ".ra";

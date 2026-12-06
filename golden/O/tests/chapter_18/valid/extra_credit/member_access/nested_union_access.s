@@ -43,10 +43,9 @@ __local_test_array_of_union_pointers__5	EQU	$8F
 __local_test_auto_arrow__outer_1	EQU	$8F
 __local_test_array_of_union_pointers__6	EQU	$90
 __local_test_auto_arrow__inner	EQU	$90
-__local_test_array_of_union_pointers__i_1	EQU	$91
-__local_test_array_of_union_pointers__i_0	EQU	$92
+__local_test_array_of_union_pointers__i	EQU	$91
+__local_test_array_of_union_pointers__ptr_arr	EQU	$92
 __local_test_auto_dot__7	EQU	$92
-__local_test_array_of_union_pointers__ptr_arr	EQU	$93
 __local_test_auto_dot__8	EQU	$93
 __local_test_auto_dot__9	EQU	$94
 __local_test_auto_dot__10	EQU	$95
@@ -57,7 +56,7 @@ __local_test_auto_dot__14	EQU	$99
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
-; def test_array_of_union_pointers params= locals=__local_test_array_of_union_pointers__0,__local_test_array_of_union_pointers__1,__local_test_array_of_union_pointers__2,__local_test_array_of_union_pointers__3,__local_test_array_of_union_pointers__4,__local_test_array_of_union_pointers__5,__local_test_array_of_union_pointers__6,__local_test_array_of_union_pointers__i_1,__local_test_array_of_union_pointers__i_0,__local_test_array_of_union_pointers__ptr_arr,__local_test_array_of_union_pointers__8,__local_test_array_of_union_pointers__9,__local_test_array_of_union_pointers__10,__local_test_array_of_union_pointers__11,__local_test_array_of_union_pointers__12 indirect=false in_cycle=false
+; def test_array_of_union_pointers params= locals=__local_test_array_of_union_pointers__0,__local_test_array_of_union_pointers__1,__local_test_array_of_union_pointers__2,__local_test_array_of_union_pointers__3,__local_test_array_of_union_pointers__4,__local_test_array_of_union_pointers__5,__local_test_array_of_union_pointers__6,__local_test_array_of_union_pointers__i,__local_test_array_of_union_pointers__ptr_arr,__local_test_array_of_union_pointers__8,__local_test_array_of_union_pointers__9,__local_test_array_of_union_pointers__10,__local_test_array_of_union_pointers__11,__local_test_array_of_union_pointers__12 indirect=false in_cycle=false
 ; def test_array_of_unions params= locals=__local_test_array_of_unions__arr_16,__local_test_array_of_unions__arr_8,__local_test_array_of_unions__arr_3,__local_test_array_of_unions__arr_2,__local_test_array_of_unions__arr_1,__local_test_array_of_unions__arr_0 indirect=false in_cycle=false
 ; def test_auto_arrow params= locals=__local_test_auto_arrow__0,__local_test_auto_arrow__1,__local_test_auto_arrow__2,__local_test_auto_arrow__3,__local_test_auto_arrow__outer_0,__local_test_auto_arrow__outer_1,__local_test_auto_arrow__inner,__local_test_auto_arrow__5,__local_test_auto_arrow__6,__local_test_auto_arrow__7 indirect=false in_cycle=false
 ; def test_auto_dot params= locals=__local_test_auto_dot__z_0,__local_test_auto_dot__0,__local_test_auto_dot__1,__local_test_auto_dot__2,__local_test_auto_dot__3,__local_test_auto_dot__4,__local_test_auto_dot__5,__local_test_auto_dot__6,__local_test_auto_dot__7,__local_test_auto_dot__8,__local_test_auto_dot__9,__local_test_auto_dot__10,__local_test_auto_dot__11,__local_test_auto_dot__12,__local_test_auto_dot__13,__local_test_auto_dot__14,__local_test_auto_dot__z_1,__local_test_auto_dot__15,__local_test_auto_dot__y_13,__local_test_auto_dot__y_12,__local_test_auto_dot__y_1,__local_test_auto_dot__y_0,__local_test_auto_dot__16,__local_test_auto_dot__17,__local_test_auto_dot__18,__local_test_auto_dot__19,__local_test_auto_dot__20,__local_test_auto_dot__21 indirect=false in_cycle=false
@@ -78,12 +77,11 @@ __local_test_auto_dot__14	EQU	$99
 ; item test_auto_dot@tail0 section=.text local=true zero=false
 ; item test_static_dot section=.text local=false zero=false
 ; item test_auto_arrow section=.text local=false zero=false
-; item test_auto_arrow@run1 section=.text local=true zero=false
-; item test_auto_arrow@run1@run2 section=.text local=true zero=false
+; item test_auto_arrow@run0 section=.text local=true zero=false
 ; item test_static_arrow section=.text local=false zero=false
 ; item test_array_of_unions section=.text local=false zero=false
 ; item test_array_of_union_pointers section=.text local=false zero=false
-; item test_array_of_union_pointers@run0 section=.text local=true zero=false
+; item test_array_of_union_pointers@run1 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item @8.x section=.bss local=true zero=true
 ; item @9.y section=.bss local=true zero=true
@@ -214,21 +212,21 @@ test_static_dot:
    LDA   #$39
    CMP   #$39
    BNE   .tail@0
+   LDA   @10.z+9
+   STA   __local_test_static_dot__6
+   LDA   @10.z+10
+   STA   __local_test_static_dot__5
+   LDA   @10.z+11
+   STA   __local_test_static_dot__4
+   LDA   @10.z+12
+   STA   __local_test_static_dot__3
+   LDA   @10.z+13
+   STA   __local_test_static_dot__2
+   LDA   @10.z+14
+   STA   __local_test_static_dot__1
+   LDA   @10.z+15
+   STA   __local_test_static_dot__0
    LDA   @10.z+8
-   LDX   @10.z+9
-   STX   __local_test_static_dot__6
-   LDX   @10.z+10
-   STX   __local_test_static_dot__5
-   LDX   @10.z+11
-   STX   __local_test_static_dot__4
-   LDX   @10.z+12
-   STX   __local_test_static_dot__3
-   LDX   @10.z+13
-   STX   __local_test_static_dot__2
-   LDX   @10.z+14
-   STX   __local_test_static_dot__1
-   LDX   @10.z+15
-   STX   __local_test_static_dot__0
    ORA   __local_test_static_dot__6
    ORA   __local_test_static_dot__5
    ORA   __local_test_static_dot__4
@@ -270,7 +268,8 @@ test_auto_arrow:
    LDA   #$F6
    LDY   #$00
    STA   (__local_test_auto_arrow__outer_0),Y
-   JSR   test_auto_arrow@run1
+   LDA   #$FF
+   JSR   test_auto_arrow@run0
    LDY   #$00
    LDA   (__local_test_auto_arrow__outer_0),Y
    STA   __local_test_auto_arrow__0
@@ -328,19 +327,12 @@ test_auto_arrow:
 .if_end@21:
    JMP   test_auto_dot@tail0
 
-test_auto_arrow@run1:
+test_auto_arrow@run0:
    SUBROUTINE
 
-   LDA   #$FF
    LDY   #$01
    STA   (DPTR),Y
-   JSR   test_auto_arrow@run1@run2
-   RTS
-
-test_auto_arrow@run1@run2:
-   SUBROUTINE
-
-   LDY   #$02
+   INY
    STA   (DPTR),Y
    INY
    STA   (DPTR),Y
@@ -380,7 +372,8 @@ test_static_arrow:
    LDA   #$F6
    LDY   #$00
    STA   (__local_test_static_arrow__0),Y
-   JSR   test_auto_arrow@run1
+   LDA   #$FF
+   JSR   test_auto_arrow@run0
    LDY   #$00
    LDA   (@16.outer_ptr),Y
    STA   __local_test_static_arrow__0
@@ -507,27 +500,14 @@ test_array_of_union_pointers:
    SUBROUTINE
 
    LDA   #$00
-   STA   __local_test_array_of_union_pointers__i_0
-   LDY   #$00
-   STY   __local_test_array_of_union_pointers__i_1
+   STA   __local_test_array_of_union_pointers__i
 .loop@0_start:
-   LDA   __local_test_array_of_union_pointers__i_0
-   SEC
-   SBC   #$03
-   LDA   __local_test_array_of_union_pointers__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@10
-   EOR   #$80
-.jcmp_novf@10:
-   BMI   .lb_skip@3
-   JMP   .loop@0_break
-.lb_skip@3:
    LDA   #$01
    STA   __zpabi_calloc__nmemb_0
    LDA   #$08
-   JSR   test_array_of_union_pointers@run0
+   JSR   test_array_of_union_pointers@run1
    STA   __local_test_array_of_union_pointers__5
-   LDA   __local_test_array_of_union_pointers__i_0
+   LDA   __local_test_array_of_union_pointers__i
    ASL
    STA   __local_test_array_of_union_pointers__6
    LDA   #<__local_test_array_of_union_pointers__ptr_arr
@@ -546,7 +526,7 @@ test_array_of_union_pointers:
    LDA   #$01
    STA   __zpabi_calloc__nmemb_0
    LDA   #$04
-   JSR   test_array_of_union_pointers@run0
+   JSR   test_array_of_union_pointers@run1
    STA   __local_test_array_of_union_pointers__5
    LDA   #<__local_test_array_of_union_pointers__ptr_arr
    CLC
@@ -569,14 +549,6 @@ test_array_of_union_pointers:
    TXA
    INY
    STA   (DPTR),Y
-   LDA   __local_test_array_of_union_pointers__i_1
-   BMI   .sx_neg@11
-   LDA   #$00
-   BEQ   .sx_done@12
-.sx_neg@11:
-   LDA   #$FF
-.sx_done@12:
-   STA   __local_test_array_of_union_pointers__5
    LDA   #<__local_test_array_of_union_pointers__ptr_arr
    CLC
    ADC   __local_test_array_of_union_pointers__6
@@ -584,7 +556,7 @@ test_array_of_union_pointers:
    LDA   #>__local_test_array_of_union_pointers__ptr_arr
    ADC   #$00
    STA   __local_test_array_of_union_pointers__1
-   LDY   #$00
+   DEY
    LDA   (__local_test_array_of_union_pointers__0),Y
    STA   __local_test_array_of_union_pointers__2
    INY
@@ -598,21 +570,17 @@ test_array_of_union_pointers:
    LDA   (__local_test_array_of_union_pointers__2),Y
    STA   __local_test_array_of_union_pointers__1
    STA   DPTR+1
-   LDA   __local_test_array_of_union_pointers__i_0
+   LDA   __local_test_array_of_union_pointers__i
    DEY
    STA   (__local_test_array_of_union_pointers__0),Y
-   LDA   __local_test_array_of_union_pointers__i_1
-   INY
-   STA   (DPTR),Y
-   LDA   __local_test_array_of_union_pointers__5
-   JSR   test_auto_arrow@run1@run2
-   INC   __local_test_array_of_union_pointers__i_0
+   LDA   #$00
+   JSR   test_auto_arrow@run0
+   INC   __local_test_array_of_union_pointers__i
+   LDA   __local_test_array_of_union_pointers__i
+   CMP   #$03
    BEQ   .lb_skip@2
    JMP   .loop@0_start
 .lb_skip@2:
-   INC   __local_test_array_of_union_pointers__i_1
-   JMP   .loop@0_start
-.loop@0_break:
    LDA   __local_test_array_of_union_pointers__ptr_arr
    STA   __local_test_array_of_union_pointers__0
    LDA   __local_test_array_of_union_pointers__ptr_arr+1
@@ -702,7 +670,7 @@ test_array_of_union_pointers:
 .if_end@42:
    JMP   test_auto_dot@tail0
 
-test_array_of_union_pointers@run0:
+test_array_of_union_pointers@run1:
    SUBROUTINE
 
    STA   __zpabi_calloc__size_0

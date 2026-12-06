@@ -53,16 +53,25 @@ struct AsmContext {
   // `unreachable_by_pointer`, or null outside a pass that installs
   // them.
   std::shared_ptr<const NameSet> pointer_proof;
+  // The functions that return their byte in A with N and Z set from it
+  // (passes/nz_return.h), or null when no function does.
+  std::shared_ptr<const NameSet> nz_returns;
 
   bool is_user_zp_global(std::string_view name) const;
   // Returns the address of the user zero-page global `name`, or null.
   const asdl::Int* user_zp_address(std::string_view name) const;
   bool is_user_zp_byte(asdl::Int addr) const;
   bool in_pointer_proof(std::string_view name) const;
+  // Returns whether `name` returns with N and Z set from its byte in A.
+  bool returns_nz(std::string_view name) const;
 
   // Returns a copy of this context with `names` installed as the
   // pointer proof.
   AsmContext with_pointer_proof(NameSet names) const;
+
+  // Returns a copy of this context with `names` as the functions that
+  // return with N and Z set from their byte.
+  AsmContext with_nz_returns(NameSet names) const;
 };
 
 }  // namespace c6502::passes

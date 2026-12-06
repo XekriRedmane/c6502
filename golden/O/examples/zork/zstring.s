@@ -89,7 +89,7 @@ COUT1	EQU	$FDF0
 
 ; @zp-link-meta-begin
 ; def A_mod_3 params=__zpabi_A_mod_3__a locals=__local_A_mod_3__a indirect=false in_cycle=false param_regs=A
-; def get_alphabet params= locals=__local_get_alphabet__shift indirect=false in_cycle=false
+; def get_alphabet params= locals=__local_get_alphabet__shift indirect=false in_cycle=false nz=true
 ; def get_next_zchar params= locals=__local_get_next_zchar__compound_literal_1,__local_get_next_zchar__code indirect=false in_cycle=false carry=true
 ; def print_string_literal params= locals= indirect=false in_cycle=false
 ; def print_zstring params= locals=__local_print_zstring__ch,__local_print_zstring__c_0 indirect=false in_cycle=true
@@ -110,8 +110,8 @@ COUT1	EQU	$FDF0
 ; ext dump_buffer_to_printer params=
 ; ext dump_buffer_to_screen params=
 ; ext dump_buffer_with_more params=
-; ext get_next_code_byte params=
-; ext get_next_code_byte2 params=
+; ext get_next_code_byte params= nz=true
+; ext get_next_code_byte2 params= nz=true
 ; ext get_next_code_word params=
 ; ext home params=
 ; ext inc_sector_and_read params= carry=true
@@ -330,7 +330,6 @@ print_zstring:
    JMP   .loop@0_start
 .if_else@8:
    JSR   get_alphabet
-   ORA   #$00
    BNE   .if_else@10
    LDA   #$5B
 .xjump@0:
@@ -396,6 +395,7 @@ get_alphabet:
 .if_end@17:
    LDY   #$FF
    STY   SHIFT_ALPHABET
+   TAX
    RTS
 
 get_next_zchar:

@@ -6,7 +6,7 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 74;
 int g1 = 196;
-struct s2 f5(unsigned _BitInt(25) p0, register int p1, unsigned _BitInt(59) p2, unsigned long p3, int * pp) {
+struct s2 f5(int * pp, unsigned _BitInt(25) p0, register int p1, unsigned _BitInt(59) p2, unsigned long p3) {
     long l0 = g0;
     *pp += (int)(((p2) / ((p2) | 1)));
     struct s2 r;
@@ -18,11 +18,11 @@ struct s2 f5(unsigned _BitInt(25) p0, register int p1, unsigned _BitInt(59) p2, 
     long l0 = g1;
     signed char l1 = ((l0) || (((2) - (g0))));
     int box5 = (int)(l0);
-    l0 ^= (f5(((g1) >> ((1) & 7)), ((g0) ^ (g1)), ((l0) <= (l1)), ((l1) | (l1)), &box5)).a;
+    l0 ^= (f5(&box5, ((g1) >> ((1) & 7)), ((g0) ^ (g1)), ((l0) <= (l1)), ((l1) | (l1)))).a;
     l0 += box5;
     return ((((g0) & (100))) >= (((l0) >> ((g1) & 7))));
 }
-struct s2 f3(register unsigned int p0) {
+static struct s2 f3(register unsigned int p0) {
     unsigned char l0 = ((((g0) % ((g1) | 1))) < (((g0) == (p0))));
     struct s2 r;
     r.a = (unsigned char)(p0);
@@ -37,26 +37,28 @@ unsigned _BitInt(59) f2(register signed char p0, int * pp) {
     *pp += (int)(((g0) & (g0)));
     l2 ^= f4();
     int box5 = (int)(l0);
-    struct s2 t1 = f5(1, (~l0), ((g1) != (l0)), p0, &box5);
+    struct s2 t1 = f5(&box5, 1, (~l0), ((g1) != (l0)), p0);
     l0 ^= ((long)t1.a + (long)t1.b);
     l0 += box5;
     g0 += l0;
     return ((1) < (1000));
 }
-bool f1(unsigned _BitInt(59) p0, long p1, unsigned long p2) {
+static bool f1(unsigned _BitInt(59) p0, long p1, unsigned long p2, unsigned char py) {
     int l0 = ((((p1) ^ (p2))) >= (p2));
     unsigned _BitInt(59) l1 = g0;
+    l0 += py + (((255) >= (l1)));
     if (f4()) l0 += 3; else l0 ^= 5;
     return 0;
 }
-long f0(void) {
+long f0(unsigned char py) {
     unsigned _BitInt(25) l0 = ((((g0) | (g0))) ^ (g0));
     unsigned _BitInt(59) l1 = g1;
     int l2 = ((((l1) <= (g1))) & (((3) | (l1))));
+    l0 += py + (((l0) <= (l1)));
     return ((((2) != (l0))) - (g1));
 }
 int main(void) {
-    long r = (long)f0();
+    long r = (long)f0(252);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

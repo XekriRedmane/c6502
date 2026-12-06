@@ -82,9 +82,16 @@ Instructions thread_to_tail_calls(const Instructions& instrs) {
       }
     } else if (const auto* table = as<ir::JumpTable>(ins)) {
       ir::JumpTable copy = *table;
+      // A label target of a table with a `return_to` starts with the
+      // pops of the pushed address, so it is never a tail call.
       for (auto& t : copy.targets) {
         if (auto f = tail_call_at(instrs, labels, t)) {
           t = std::move(*f);
+        }
+      }
+      if (copy.return_to) {
+        if (auto f = tail_call_at(instrs, labels, *copy.return_to)) {
+          copy.return_to = std::move(*f);
         }
       }
       out.push_back(std::move(copy));
@@ -103,7 +110,9 @@ std::unordered_set<std::string> referenced(const Instructions& instrs) {
     } else if (const auto* branch = as<ir::Branch>(ins)) {
       out.insert(branch->target);
     } else if (const auto* table = as<ir::JumpTable>(ins)) {
-      out.insert(table->targets.begin(), table->targets.end());
+      for (auto& name : table_labels(*table)) {
+        out.insert(std::move(name));
+      }
     }
     const auto add_name = [&](const ir::Type_operand& op) {
       std::visit(

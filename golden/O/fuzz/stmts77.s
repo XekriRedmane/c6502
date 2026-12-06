@@ -48,8 +48,8 @@ __local_mix__3	EQU	$98
 
 ; @zp-link-meta-begin
 ; def f11 params=__zpabi_f11__pp12_0,__zpabi_f11__pp12_1 locals=__local_f11__l14,__local_f11__0,__local_f11__1,__local_f11__2,__local_f11__3,__local_f11__4,__local_f11__5,__local_f11__6 indirect=false in_cycle=false param_regs=A,X
-; def f16 params=__zpabi_f16__p17,__zpabi_f16__p18,__zpabi_f16__p19_0,__zpabi_f16__p19_1 locals=__local_f16__w22,__local_f16__p18,__local_f16__0,__local_f16__l20_3,__local_f16__l21,__local_f16__l20_2,__local_f16__l20_1,__local_f16__l20_0,__local_f16__1 indirect=false in_cycle=false param_regs=A,X,,
-; def f23 params=__zpabi_f23__pp24_0,__zpabi_f23__pp24_1 locals=__local_f23__0,__local_f23__1,__local_f23__pp24,__local_f23__2,__local_f23__l26 indirect=false in_cycle=false param_regs=A,X
+; def f16 params=__zpabi_f16__p17,__zpabi_f16__p18,__zpabi_f16__p19_0,__zpabi_f16__p19_1 locals=__local_f16__w22,__local_f16__p18,__local_f16__0,__local_f16__l20_3,__local_f16__l21,__local_f16__l20_2,__local_f16__l20_1,__local_f16__l20_0,__local_f16__1 indirect=false in_cycle=false param_regs=A,X,, nz=true
+; def f23 params=__zpabi_f23__pp24_0,__zpabi_f23__pp24_1 locals=__local_f23__0,__local_f23__1,__local_f23__pp24,__local_f23__2,__local_f23__l26 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0 indirect=false in_cycle=false
@@ -106,11 +106,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -414,6 +412,7 @@ f23:
    DEC   g2+1
 .carry_inc@1:
    DEC   g2
+   TAX
    RTS
 .default@14:
    LDA   gs8+2

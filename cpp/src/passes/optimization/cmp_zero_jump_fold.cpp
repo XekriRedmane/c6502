@@ -267,9 +267,48 @@ std::optional<Pair> try_narrow_compare(const ir::Type_val& src1, const ir::Type_
   return std::nullopt;
 }
 
-std::optional<Pair> try_narrow_signed_compare(const ir::Type_val& src1,
+// Returns whether `tac_to_asm` lowers an ordering of `val` as unsigned
+// (`Translator::is_unsigned_val`), which it does when either operand is.
+bool is_unsigned_operand(const ir::Type_val& val, const SymbolTable& symbols) {
+  if (const auto* c = std::get_if<ir::Constant>(&val)) {
+    const std::optional<bit_precise::ConstLayout> layout =
+        bit_precise::integer_const_layout(c->const_);
+    return layout && !layout->is_signed;
+  }
+  const Symbol* sym = symbols.find(std::get<ir::Var>(val).name);
+  if (sym == nullptr) {
+    return false;
+  }
+  const c99::Type_data_type* t = &sym->type;
+  for (;;) {
+    if (const auto* q = std::get_if<c99::Const>(t)) {
+      t = &*q->referenced_type;
+    } else if (const auto* q = std::get_if<c99::Volatile>(t)) {
+      t = &*q->referenced_type;
+    } else {
+      break;
+    }
+  }
+  if (const auto* b = std::get_if<c99::BitInt>(t)) {
+    return !b->is_signed;
+  }
+  return asdl::isa<c99::UInt, c99::ULong, c99::ULongLong, c99::Char, c99::UChar, c99::Pointer>(
+      *t);
+}
+
+std::optional<Pair> try_narrow_signed_compare(const ir::Type_binary_operator& op,
+                                              const ir::Type_val& src1,
                                               const ir::Type_val& src2, const Scope& s) {
   if (s.symbols == nullptr) {
+    return std::nullopt;
+  }
+  // The narrowed operands are signed bytes, so the narrowed ordering is
+  // signed, and it agrees with the wide one only when that was signed
+  // too. `(unsigned long long)c > 0` is true for a negative `c`, and
+  // `c > 0` is false.
+  const BK k = ir::kind(op);
+  if (k != BK::Equal && k != BK::NotEqual &&
+      (is_unsigned_operand(src1, *s.symbols) || is_unsigned_operand(src2, *s.symbols))) {
     return std::nullopt;
   }
   const auto info1 = narrow_through_sign_extend(src1, s);
@@ -440,7 +479,7 @@ std::optional<Instrs> fold_cmp_zero_jump_at(const Instrs& instrs, std::size_t i,
   if (auto narrowed = try_narrow_compare(src1, src2, s)) {
     src1 = std::move(narrowed->first);
     src2 = std::move(narrowed->second);
-  } else if (auto signed_pair = try_narrow_signed_compare(src1, src2, s)) {
+  } else if (auto signed_pair = try_narrow_signed_compare(binop->op, src1, src2, s)) {
     src1 = std::move(signed_pair->first);
     src2 = std::move(signed_pair->second);
   }

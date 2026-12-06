@@ -62,7 +62,10 @@ so the `JumpIfCmp` always jumps when its operator holds.
 - For `uint8_t a`, `a != 5` becomes `JumpIfCmp(==, @0.a, 5uc,
   .if_end@0)`, which lowers to `CMP #$05; BEQ .if_end@0`.
 - For `signed char a`, `a >= 0` becomes `JumpIfCmp(<, @0.a, 0c,
-  .if_end@0)`, which lowers to `ORA #$00; BMI .if_end@0`.
+  .if_end@0)`, which lowers to `ORA #$00; BMI .if_end@0`. An
+  ordering narrows through a `SignExtend` only when the wide compare
+  was signed, because the narrowed one is. `(unsigned int)a >= 5u`
+  holds for every negative `a`, and `a >= 5` holds for none of them.
 - For `uint16_t e`, `e > 0xFF` becomes `JumpIfCmp(<=, @0.e, 255u,
   .if_end@0)`. `tac_to_asm` lowers an unsigned compare of 2 bytes or
   more with a constant as `e < k` or `e >= k` with the constant on the

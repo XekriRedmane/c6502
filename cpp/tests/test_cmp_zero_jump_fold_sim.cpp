@@ -173,4 +173,34 @@ TEST_CASE("cmp_zero_jump_fold sim: a compare kept as a value narrows through its
   }
 }
 
+TEST_CASE("cmp_zero_jump_fold sim: an unsigned ordering of a sign-extended byte stays unsigned") {
+  // YARPGen's seed 70038, reduced. `(unsigned long long)(signed char)-1`
+  // is greater than 0, but the fold narrowed the compare through the
+  // SignExtend to the signed byte compare `-1 > 0`, so `test` stored
+  // var_5 and main returned 7.
+  CHECK(both_paths(R"c(unsigned char var_2 = 5;
+long long int var_5 = 7;
+long long int r;
+#define max(a,b) ((a) > (b) ? (a) : (b))
+void test() {
+    r = ((bool)max(((unsigned long long int)(signed char)-1), 0ULL)) ? (long long int)var_2 : var_5;
+}
+int main() {
+    test();
+    return (int)r;
+}
+)c") == PipelineReturns{5, 5});
+  // The same compare on a parameter, at 2 bytes. Bit i of the result is
+  // `(unsigned int)c >= 5u` for the i-th value of c.
+  CHECK(both_paths(R"c(#include <stdint.h>
+int8_t vals[] = {-3, 3, 5, 127, -128, -1, 0};
+static int ge5(int8_t c) { if ((unsigned int)c >= 5u) return 1; return 0; }
+int main(void) {
+    int n = 0;
+    for (int i = 0; i < 7; i++) n |= ge5(vals[i]) << i;
+    return n;
+}
+)c") == PipelineReturns{0b0111101, 0b0111101});
+}
+
 }  // namespace c6502::suite

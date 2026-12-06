@@ -7,6 +7,7 @@ __zpabi_draw_sprite__sprite_y	EQU	$81
 __zpabi_draw_sprite__tile_src_0	EQU	$82
 __zpabi_draw_sprite__tile_src_1	EQU	$83
 __zpabi_draw_sprite__page_flag	EQU	$84
+__local_floor_enemy_draw__0	EQU	$85
 __local_floor_enemy_draw__1	EQU	$86
 __local_floor_enemy_draw__2	EQU	$87
 __local_floor_enemy_draw__slot	EQU	$88
@@ -27,6 +28,8 @@ __local_floor_enemy_draw__page_flag	EQU	$89
 ; item floor_enemy_spr_s2_hi section=.rodata local=true zero=false
 ; item floor_enemy_spr_s3_lo section=.rodata local=true zero=false
 ; item floor_enemy_spr_s3_hi section=.rodata local=true zero=false
+; item floor_enemy_spr_lo section=.rodata local=true zero=false
+; item floor_enemy_spr_hi section=.rodata local=true zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -45,47 +48,18 @@ floor_enemy_draw:
    STA   __local_floor_enemy_draw__2
    LDA   proj_frame_idx,Y
    TAY
-   TXA
-   BEQ   .dispatch@0@case@0
-   CMP   #$01
-   BEQ   .dispatch@0@case@1
-   CMP   #$02
-   BEQ   .dispatch@0@case@2
-   LDA   floor_enemy_spr_s3_lo,Y
+   LDA   floor_enemy_spr_lo,X
+   STA   __local_floor_enemy_draw__0
+   LDA   floor_enemy_spr_lo+4,X
    STA   __local_floor_enemy_draw__1
-   JMP   .dispatch@0@end
-.dispatch@0@case@0:
-   LDA   floor_enemy_spr_s0_lo,Y
-   STA   __local_floor_enemy_draw__1
-   JMP   .dispatch@0@end
-.dispatch@0@case@1:
-   LDA   floor_enemy_spr_s1_lo,Y
-   STA   __local_floor_enemy_draw__1
-   JMP   .dispatch@0@end
-.dispatch@0@case@2:
-   LDA   floor_enemy_spr_s2_lo,Y
-   STA   __local_floor_enemy_draw__1
-.dispatch@0@end:
-   TXA
-   BEQ   .dispatch@1@case@0
-   CMP   #$01
-   BEQ   .dispatch@1@case@1
-   CMP   #$02
-   BEQ   .dispatch@1@case@2
-   LDA   floor_enemy_spr_s3_hi,Y
-   JMP   .dispatch@1@end
-.dispatch@1@case@0:
-   LDA   floor_enemy_spr_s0_hi,Y
-   JMP   .dispatch@1@end
-.dispatch@1@case@1:
-   LDA   floor_enemy_spr_s1_hi,Y
-   JMP   .dispatch@1@end
-.dispatch@1@case@2:
-   LDA   floor_enemy_spr_s2_hi,Y
-.dispatch@1@end:
-   STA   __zpabi_draw_sprite__tile_src_1
-   LDA   __local_floor_enemy_draw__1
+   LDA   (__local_floor_enemy_draw__0),Y
    STA   __zpabi_draw_sprite__tile_src_0
+   LDA   floor_enemy_spr_hi,X
+   STA   __local_floor_enemy_draw__0
+   LDA   floor_enemy_spr_hi+4,X
+   STA   __local_floor_enemy_draw__1
+   LDA   (__local_floor_enemy_draw__0),Y
+   STA   __zpabi_draw_sprite__tile_src_1
    LDA   enemy_y,X
    STA   __zpabi_draw_sprite__sprite_y
    LDA   __local_floor_enemy_draw__2
@@ -97,9 +71,7 @@ floor_enemy_draw:
    JSR   draw_sprite
 .loop@0_continue:
    DEC   __local_floor_enemy_draw__slot
-   BMI   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BPL   .loop@0_start
    RTS
 
 proj_screen_col:
@@ -149,3 +121,23 @@ floor_enemy_spr_s3_lo:
 
 floor_enemy_spr_s3_hi:
    DC.B  $8C, $8C, $8D, $8D, $8D, $8D, $8D
+
+floor_enemy_spr_lo:
+   DC.B  <floor_enemy_spr_s0_lo
+   DC.B  <floor_enemy_spr_s1_lo
+   DC.B  <floor_enemy_spr_s2_lo
+   DC.B  <floor_enemy_spr_s3_lo
+   DC.B  >floor_enemy_spr_s0_lo
+   DC.B  >floor_enemy_spr_s1_lo
+   DC.B  >floor_enemy_spr_s2_lo
+   DC.B  >floor_enemy_spr_s3_lo
+
+floor_enemy_spr_hi:
+   DC.B  <floor_enemy_spr_s0_hi
+   DC.B  <floor_enemy_spr_s1_hi
+   DC.B  <floor_enemy_spr_s2_hi
+   DC.B  <floor_enemy_spr_s3_hi
+   DC.B  >floor_enemy_spr_s0_hi
+   DC.B  >floor_enemy_spr_s1_hi
+   DC.B  >floor_enemy_spr_s2_hi
+   DC.B  >floor_enemy_spr_s3_hi

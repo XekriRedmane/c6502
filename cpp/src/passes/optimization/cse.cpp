@@ -113,13 +113,46 @@ bool is_commutative(BK op) {
 
 class Keys {
  public:
-  Keys(const NameSet& ssa, const SymbolTable& symbols) : ssa_(ssa), symbols_(symbols) {}
+  Keys(const NameSet& ssa, const SymbolTable& symbols, const ir::Function& fn)
+      : ssa_(ssa), symbols_(symbols) {
+    for (const auto& instr : fn.instructions) {
+      const auto* ga = std::get_if<ir::GetAddress>(&instr);
+      const auto* obj = ga != nullptr ? std::get_if<ir::Var>(&ga->operand) : nullptr;
+      const auto* dst = ga != nullptr ? std::get_if<ir::Var>(&ga->dst) : nullptr;
+      if (obj == nullptr || dst == nullptr || !ssa_.contains(dst->name)) {
+        continue;
+      }
+      const Symbol* sym = symbols_.find(obj->name);
+      if (sym != nullptr && (std::holds_alternative<StaticAttr>(sym->attrs) ||
+                             std::holds_alternative<FunAttr>(sym->attrs))) {
+        address_of_.insert_or_assign(dst->name, "&" + obj->name);
+      }
+    }
+  }
 
+  // An SSA value that holds the address of a static object or a
+  // function is keyed by the object's name, since the address is the
+  // same wherever it's taken. The two `GetAddress(T)` of `T[a] = T[b]`
+  // then give `&T + a` one key. The `GetAddress`es themselves aren't
+  // merged, since a link-time address costs nothing to name again and
+  // a merged one would be held in a register or zero page.
   std::optional<std::string> operand(const ir::Type_val& v) const {
-    if (const auto* var = std::get_if<ir::Var>(&v); var != nullptr && !ssa_.contains(var->name)) {
-      return std::nullopt;
+    if (const auto* var = std::get_if<ir::Var>(&v)) {
+      if (const auto it = address_of_.find(var->name); it != address_of_.end()) {
+        return it->second;
+      }
+      if (!ssa_.contains(var->name)) {
+        return std::nullopt;
+      }
     }
     return asdl::dump(v);
+  }
+
+  // Returns whether `v` is a constant or the address of a static object
+  // or a function.
+  bool link_time(const ir::Type_val& v) const {
+    const auto* var = std::get_if<ir::Var>(&v);
+    return var == nullptr || address_of_.contains(var->name);
   }
 
   const std::string& type(const std::string& name) {
@@ -152,6 +185,12 @@ class Keys {
         if (!a || !c) {
           return std::nullopt;
         }
+        // `&player + 22` is a link-time address that each use names as
+        // `player+22` for nothing, where a merged one would be held in
+        // zero page and read through `(zp),Y`.
+        if (link_time(b.src1) && link_time(b.src2)) {
+          return std::nullopt;
+        }
         const BK op = ir::kind(b.op);
         if (is_commutative(op) && *c < *a) {
           std::swap(a, c);
@@ -166,6 +205,21 @@ class Keys {
         add(std::to_string(static_cast<int>(op)));
         add(*a);
         add(*c);
+        add(type(dst_var->name));
+        return std::pair{kPure, std::move(key)};
+      }
+      case K::Copy: {
+        // A Copy that changes signedness at one width, which copy
+        // propagation keeps, as each subscript `T[i]` with a `uint16_t i`
+        // converts `i` to `int` in a Copy of its own. A Copy of a constant
+        // or of an address isn't matched, since copy propagation would
+        // then forward the earlier name in place of the value.
+        const auto* src = std::get_if<ir::Var>(&std::get<ir::Copy>(instr).src);
+        if (src == nullptr || !ssa_.contains(src->name) || address_of_.contains(src->name) ||
+            type(src->name) == type(dst_var->name)) {
+          return std::nullopt;
+        }
+        add(asdl::dump(*src));
         add(type(dst_var->name));
         return std::pair{kPure, std::move(key)};
       }
@@ -264,6 +318,7 @@ class Keys {
   const NameSet& ssa_;
   const SymbolTable& symbols_;
   std::map<std::string, std::string, std::less<>> types_;
+  std::map<std::string, std::string, std::less<>> address_of_;
 };
 
 }  // namespace
@@ -275,7 +330,7 @@ tac_ast::Function eliminate_common_subexpressions(tac_ast::Function fn, const Pa
   Cfg cfg = tac_cfg::build_cfg(fn);
   const OrderedMap<int, int> idom = tac_cfg::immediate_dominators(cfg);
   const OrderedMap<int, std::vector<int>> children = tac_cfg::dominator_tree_children(idom);
-  Keys keys(*ctx.ssa_dsts, *ctx.symbols);
+  Keys keys(*ctx.ssa_dsts, *ctx.symbols, fn);
   bool changed = false;
 
   struct Entry {

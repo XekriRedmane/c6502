@@ -214,33 +214,33 @@ main:
 .lb_skip@2:
    LDA   __local_main__i_0
    ASL
-   STA   __local_main__2
-   STX   __local_main__3
-   ROL   __local_main__3
-   ASL   __local_main__2
-   ROL   __local_main__3
-   LDA   __local_main__2
+   STA   __local_main__4
+   STX   __local_main__5
+   ROL   __local_main__5
+   ASL   __local_main__4
+   ROL   __local_main__5
+   LDA   __local_main__4
    ASL
-   STA   __local_main__0
-   LDA   __local_main__3
+   STA   __local_main__2
+   LDA   __local_main__5
    ROL
-   ASL   __local_main__0
+   ASL   __local_main__2
    ROL
-   STA   __local_main__1
-   LDA   __local_main__0
+   STA   __local_main__3
+   LDA   __local_main__2
    CLC
-   ADC   __local_main__2
-   STA   __local_main__j_1
-   LDA   __local_main__1
-   ADC   __local_main__3
-   STA   __local_main__5
+   ADC   __local_main__4
+   STA   __local_main__1
+   LDA   __local_main__3
+   ADC   __local_main__5
+   STA   __local_main__0
    LDA   #<x
    CLC
-   ADC   __local_main__j_1
-   STA   __local_main__0
+   ADC   __local_main__1
+   STA   __local_main__j_1
    LDA   #>x
-   ADC   __local_main__5
-   STA   __local_main__4
+   ADC   __local_main__0
+   STA   __local_main__5
    LDA   __local_main__j_0
    ASL
    STA   __local_main__2
@@ -249,11 +249,11 @@ main:
    ASL   __local_main__2
    ROL
    STA   __local_main__3
-   LDA   __local_main__0
+   LDA   __local_main__j_1
    CLC
    ADC   __local_main__2
    STA   __local_main__0
-   LDA   __local_main__4
+   LDA   __local_main__5
    ADC   __local_main__3
    STA   __local_main__1
    LDY   #$00
@@ -268,18 +268,11 @@ main:
    INY
    LDA   (__local_main__0),Y
    STA   __local_main__6
-   LDA   #<x
-   CLC
-   ADC   __local_main__j_1
-   STA   __local_main__1
-   LDA   #>x
-   ADC   __local_main__5
-   STA   __local_main__5
    LDA   __local_main__j_0
    ASL
    ASL
    CLC
-   ADC   __local_main__1
+   ADC   __local_main__j_1
    STA   __local_main__4
    BCC   .carry_inc@1
    INC   __local_main__5

@@ -296,6 +296,15 @@ These run in this order in each sweep of the fixed point.
   costs a helper call or a loop. A 2-byte one moves too, unless it is
   an address plus a constant or the loop makes a call. Any other
   operation, and a `GetAddress`, moves only with a moved reader.
+- `page_loops.h` — `make_page_loops` (`PageLoops`, raw
+  FixedpointPass, right before `reduce_induction_strength`). A counted
+  loop over a 16-bit counter from 0 by 1 (`counted`) becomes a loop
+  over 256-byte pages. A constant trip count up to 256 gives a byte
+  counter `j` whose extend replaces the old one (`one_page`). A larger
+  or variable count, when each value computed from the counter leads
+  to an address that `Form` gives as an invariant base plus the
+  counter, read by 1-byte loads and stores, gives a pointer for each base that steps
+  by 256 once a page, with the partial page first (`page_loop`).
 - `induction.h` — `reduce_induction_strength`
   (`ReduceInductionStrength`, raw FixedpointPass). It finds the 16-bit
   values a loop computes as `scale * i + base` from a counter `i` that
@@ -727,7 +736,7 @@ fn → rotate_signed_countdown_loops (PreSsaPass, one-shot)
       (the seven jump-fold rules, one merged RuleSet)
       → eliminate_dead_loops → thread_constant_jumps
       → eliminate_unreachable_code → cse → hoist_loop_invariants
-      → reduce_induction_strength
+      → make_page_loops → reduce_induction_strength
       → copy_propagate → eliminate_dead_stores → read_stored_globals
       → fold_copies_in_fixedpoint
       → reassoc_constants

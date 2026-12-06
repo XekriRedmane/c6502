@@ -33,7 +33,7 @@ __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_print_at__row	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_anim_border_icons__limit	EQU	$82
-__local_game_init__i	EQU	$82
+__local_game_init__i.2.pl0	EQU	$82
 __local_move_border_icons__0	EQU	$82
 __local_anim_border_icons__from	EQU	$83
 __local_game_init__0	EQU	$83
@@ -222,7 +222,7 @@ WAIT	EQU	$FCA8
 ; def border_anim_step params= locals=__local_border_anim_step__0 indirect=false in_cycle=false
 ; def draw_border_cell params=__zpabi_draw_border_cell__cell,__zpabi_draw_border_cell__glyph locals=__local_draw_border_cell__glyph,__local_draw_border_cell__cell indirect=false in_cycle=false param_regs=A,X
 ; def draw_border_strings params=__zpabi_draw_border_strings__s_0,__zpabi_draw_border_strings__s_1,__zpabi_draw_border_strings__first,__zpabi_draw_border_strings__last locals=__local_draw_border_strings__i,__local_draw_border_strings__s_1,__local_draw_border_strings__s_0 indirect=false in_cycle=false param_regs=A,X,, changes=__zpabi_draw_border_strings__last
-; def game_init params= locals=__local_game_init__i,__local_game_init__0,__local_game_init__1 indirect=false in_cycle=false
+; def game_init params= locals=__local_game_init__i.2.pl0,__local_game_init__0,__local_game_init__1 indirect=false in_cycle=false
 ; def move_border_icon_list params=__zpabi_move_border_icon_list__first locals=__local_move_border_icon_list__first indirect=false in_cycle=false param_regs=A
 ; def move_border_icons params=__zpabi_move_border_icons__first,__zpabi_move_border_icons__last locals=__local_move_border_icons__0,__local_move_border_icons__cell,__local_move_border_icons__first indirect=false in_cycle=false param_regs=A,X
 ; def plot_title_glyphs params=__zpabi_plot_title_glyphs__first,__zpabi_plot_title_glyphs__end,__zpabi_plot_title_glyphs__charset locals=__local_plot_title_glyphs__i,__local_plot_title_glyphs__end indirect=false in_cycle=false param_regs=A,X,
@@ -734,26 +734,18 @@ game_init:
    STA   __local_game_init__0
    LDA   #>HIRES_PAGE_1
    STA   __local_game_init__1
-   LDA   #$00
-   STA   __local_game_init__i
-   LDX   #$00
-   BEQ   .i0_loop@11_start
-.game_init@rot@1:
-   LDA   #$00
    LDY   #$00
+   LDA   #$20
+   STA   __local_game_init__i.2.pl0
+   TYA
+.game_init@pageloop@1:
+.i0_loop@11_start:
    STA   (__local_game_init__0),Y
-   INC   __local_game_init__i
-   BNE   .inc_done@0
-   INX
-.inc_done@0:
-   INC   __local_game_init__0
+   INY
    BNE   .i0_loop@11_start
    INC   __local_game_init__1
-.i0_loop@11_start:
-   SEC
-   TXA
-   SBC   #$20
-   BCC   .game_init@rot@1
+   DEC   __local_game_init__i.2.pl0
+   BNE   .game_init@pageloop@1
    LDA   TXTCLR
    LDA   MIXCLR
    LDA   TXTPAGE1
@@ -893,10 +885,10 @@ game_init:
    LDA   #>(LOCATIONS+9)
    STA   CHAR_PTR+1
    JMP   .i2_loop@10_continue
-.game_init@rot@2:
+.game_init@rot@1:
    LDY   #$08
    LDA   (CHAR_PTR),Y
-   STA   __local_game_init__i
+   STA   __local_game_init__i.2.pl0
    CLC
    ADC   TOTAL_MOB_COUNT
    STA   TOTAL_MOB_COUNT
@@ -908,7 +900,7 @@ game_init:
    INC   CHAR_PTR+1
 .carry_inc@0:
    LDA   TOTAL_MOB_COUNT
-   CMP   __local_game_init__i
+   CMP   __local_game_init__i.2.pl0
    BCS   .i2_loop@10_continue
    INC   CHAR_PTR
    BNE   .i2_loop@10_continue
@@ -917,7 +909,7 @@ game_init:
    LDY   #$01
    LDA   (CHAR_PTR),Y
    CMP   #$FF
-   BNE   .game_init@rot@2
+   BNE   .game_init@rot@1
    LDA   #$01
    STA   CURRENT_PLAYER
    RTS

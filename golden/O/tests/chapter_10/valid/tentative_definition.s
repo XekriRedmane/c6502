@@ -18,26 +18,15 @@ main:
 
    LDA   #$00
    STA   __local_main__i
-   LDX   #$00
 .loop@0_start:
-   LDA   __local_main__i
-   SEC
-   SBC   #$05
-   TXA
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
    INC   foo
    BNE   .inc_done@0
    INC   foo+1
 .inc_done@0:
    INC   __local_main__i
+   LDA   __local_main__i
+   CMP   #$05
    BNE   .loop@0_start
-   INX
-   JMP   .loop@0_start
-.loop@0_break:
    LDX   foo+1
    LDA   foo
    RTS

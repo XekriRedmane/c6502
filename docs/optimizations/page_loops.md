@@ -1,0 +1,219 @@
+# Page loops
+
+`make_page_loops` (the `PageLoops` pass) in
+[cpp/src/passes/optimization/page_loops.h](../../cpp/src/passes/optimization/page_loops.h)
+rewrites a loop over a 16-bit index as a loop over 256-byte pages,
+with a byte index that steps in each pass and pointers that step once
+a page. It runs in the TAC fixed-point loop under `-O`, on SSA form,
+right after [loop-invariant code motion](licm.md) and before
+[induction-variable strength reduction](induction.md), which would
+otherwise give each address a 16-bit pointer stepped in every pass.
+The unoptimized pipeline doesn't run it.
+
+C written without `<string.h>` copies and clears screens, maps, and
+buffers with loops such as `for (uint16_t i = 0; i < n; i++) dst[i] =
+src[i];`. Kept as written, each pass steps a 16-bit counter and a
+16-bit pointer for each array, and compares the counter's two bytes
+with `n`. The 6502 form keeps the index in Y, reads and writes through
+`(zp),Y`, and steps only the pointers' high bytes, once every 256
+bytes, with the count of pages in X. `INY; BNE` ends each pass.
+
+A *counted loop* here is a loop whose header has one Phi, a counter
+that starts at 0 and steps by 1 at the end of each pass, and whose
+header ends in the test that leaves the loop once the counter reaches
+the *trip count*, a constant or a 16-bit value the loop doesn't
+change. The counter's value in each pass is a number from 0 to the
+trip count less 1, and the accesses happen in that order.
+
+There are two rewrites.
+
+- A constant trip count from 1 to 256 takes one page. The counter is
+  then `ZeroExtend(j)` for a byte `j` in every pass, so the header
+  gets a byte Phi for `j` and defines the old counter as its extend,
+  and every reader of the counter in the loop stays as it is. The test
+  moves to the end of the loop, `j' = j + 1; if (j' != t) goto
+  header`, with `t` the trip count's low byte, which is 0 for 256.
+  This needs no condition on how the counter is read.
+- A larger or variable trip count `n` takes `(n + 255) / 256` pages.
+  Each address must be a loop-invariant base plus the counter. The
+  first page is the partial one, so that `j` ends every page by
+  wrapping to 0. `j` starts at `-n & 0xFF`, each base's pointer starts
+  that many bytes below the base, and the first byte accessed is the
+  base's. At the end of each page, each pointer steps by 256 and the
+  count of pages steps down. A count of 256 pages is held as 0, which
+  the test after the decrement reads as 256. A variable `n` of 0 skips
+  the loop before any of this, as the original test did.
+
+```
+        [if (n == 0) goto exit]          ; a variable n only
+        s = -(uint8_t)n                  ; where the first page starts
+        pages = (n >> 8) + (s != 0)
+        q = base - s                     ; one for each base
+  outer:
+        j0 = Phi(s, j')
+  header:
+        j = Phi(j0, j')
+        ... the body, with q + ZeroExtend(j) for base + i ...
+        j' = j + 1
+        if (j' != 0) goto header
+        q = q + 256
+        pages = pages - 1
+        if (pages != 0) goto outer
+        goto exit
+```
+
+Both rewrites read and write the same bytes in the same order as the
+loop they replace, so source and destination arrays that overlap give
+the same result, and a volatile access happens as often and in the
+same place. A reader of the counter after the loop gets the trip
+count, which is the counter's value when the original loop left.
+
+## Example
+
+The listing compares two complete compiles, before and after the pass
+was added.
+
+```c
+#include <stdint.h>
+extern uint8_t HGR2 [[c6502::address(0x4000)]][0x2000];
+extern uint8_t SAVE [[c6502::address(0x6000)]][0x2000];
+void copy_page2(void) { for (uint16_t i = 0; i < 0x2000; i++) SAVE[i] = HGR2[i]; }
+```
+
+### Before
+
+`copy_page2` is 58 bytes. Induction-variable strength reduction gives
+each array a pointer that steps in every pass, and the counter is kept
+in a slot and in X.
+
+```
+   LDA   #<HGR2
+   STA   __local_copy_page2__3
+   LDA   #>HGR2
+   STA   __local_copy_page2__4
+   LDA   #<SAVE
+   STA   __local_copy_page2__1
+   LDA   #>SAVE
+   STA   __local_copy_page2__2
+   LDA   #$00
+   STA   __local_copy_page2__i
+   LDX   #$00
+   BEQ   .loop@0_start
+.copy_page2@rot@0:
+   LDY   #$00
+   LDA   (__local_copy_page2__3),Y
+   STA   (__local_copy_page2__1),Y
+   INC   __local_copy_page2__i
+   BNE   .inc_done@0
+   INX
+.inc_done@0:
+   INC   __local_copy_page2__3
+   BNE   .inc_done@1
+   INC   __local_copy_page2__4
+.inc_done@1:
+   INC   __local_copy_page2__1
+   BNE   .loop@0_start
+   INC   __local_copy_page2__2
+.loop@0_start:
+   SEC
+   TXA
+   SBC   #$20
+   BCC   .copy_page2@rot@0
+   RTS
+```
+
+### After
+
+`copy_page2` is 35 bytes. The trip count is a multiple of 256, so the
+pointers start at the arrays and `j`, in Y, starts at 0.
+
+```
+   LDA   #<HGR2
+   STA   __local_copy_page2__3
+   LDA   #>HGR2
+   STA   __local_copy_page2__4
+   LDA   #<SAVE
+   STA   __local_copy_page2__1
+   LDA   #>SAVE
+   STA   __local_copy_page2__2
+   LDY   #$00
+   LDX   #$20
+.copy_page2@pageloop@2:
+.loop@0_start:
+   LDA   (__local_copy_page2__3),Y
+   STA   (__local_copy_page2__1),Y
+   INY
+   BNE   .loop@0_start
+   INC   __local_copy_page2__4
+   INC   __local_copy_page2__2
+   DEX
+   BNE   .copy_page2@pageloop@2
+   RTS
+```
+
+A copy of the 256 bytes of a page-aligned array `OBJ_HP` from
+`map[6144 + i]`, from Ultima I's `out_entry`, is the one-page form. The
+16-bit counter becomes `j`, and the two accesses read it in X.
+
+```
+   LDX   #$00
+.loop@0_start:
+   LDA   MAP_BASE+3328,X
+   STA   OBJ_HP,X
+   INX
+   BNE   .loop@0_start
+```
+
+## When it applies
+
+- The loop is a counted loop, with its counter of 2 bytes. The
+  preheader is the block laid out just before the header and has the
+  header as its only successor. The latch is the one block in the loop
+  that jumps back to the header, with a `Jump` as its last
+  instruction, and the step of the counter and the copies that carry
+  it to the Phi are in the latch and read only there.
+- No block of the loop but the header leaves it, and the block the
+  header leaves for has the header as its only predecessor and no
+  Phi.
+- The test keeps the loop running while `i < t`, `i != t`, or `i <= t`
+  holds, for a constant `t` (a trip count of `t`, or `t + 1` for
+  `<=`). The compare must read each value of the counter from 0 to the
+  trip count as itself, so a signed compare limits the trip count to
+  32767, and a compare of the counter's extension to a wider type
+  limits it to the counter's range. A variable bound must be an
+  unsigned `<` or a `!=`, of the counter itself, by a 16-bit SSA value
+  defined outside the loop.
+- For more than one page, each value in the loop that depends on the
+  counter is computed by copies, extends, truncations, adds,
+  subtracts, multiplies by a constant, and shifts left by a constant,
+  from the counter and from loop-invariant values (an SSA value
+  defined outside the loop, an object's address, or a static that is
+  `const` and not `volatile`, such as `static uint8_t *const p`). A
+  value of one byte must hold its exact value, from 0 to 255, for
+  every value of the counter. Each such value is read only in the loop,
+  by another such value or as the address of a 1-byte `Load` or
+  `Store`, and each address is a base plus the counter, with a
+  coefficient of 1. There are at most four bases.
+
+## What it leaves alone
+
+- A counter read for more than one page in any other way, such as
+  `dst[i] = (uint8_t)i`, a call's argument, or the index of a 2-byte
+  access, which could cross a page in the middle of its bytes.
+- A loop whose counter doesn't start at 0 or doesn't step by 1, a loop
+  with a `break` or a `return`, and a loop that counts down.
+- A signed `<` against a variable bound, which leaves the loop at once
+  for a negative bound.
+- More than four bases, since each one takes a 2-byte zero-page
+  pointer for the whole loop.
+- A function outside SSA form, where the pass does nothing.
+
+## Related
+
+- [Induction-variable strength reduction](induction.md) steps a
+  pointer in every pass for the 16-bit addresses of loops this pass
+  leaves alone.
+- [Indirect-indexed access through a pointer](recognize_indirect_indexed.md)
+  makes each access through a page's pointer `(zp),Y`, and
+  [indexed access to a static array](static_indexed_access.md) makes
+  each access of the one-page form `abs,X`.

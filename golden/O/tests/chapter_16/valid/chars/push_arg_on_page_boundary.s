@@ -12,11 +12,10 @@ __zpabi_foo__e_0	EQU	$86
 __zpabi_foo__e_1	EQU	$87
 __zpabi_foo__f_0	EQU	$88
 __zpabi_foo__f_1	EQU	$89
-__zpabi_foo__g	EQU	$8A
-__local_foo__0	EQU	$8C
+__local_foo__g	EQU	$8B
 
 ; @zp-link-meta-begin
-; def foo params=__zpabi_foo__a_0,__zpabi_foo__a_1,__zpabi_foo__b_0,__zpabi_foo__b_1,__zpabi_foo__c_0,__zpabi_foo__c_1,__zpabi_foo__d_0,__zpabi_foo__d_1,__zpabi_foo__e_0,__zpabi_foo__e_1,__zpabi_foo__f_0,__zpabi_foo__f_1,__zpabi_foo__g locals=__local_foo__0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,
+; def foo params=__zpabi_foo__a_0,__zpabi_foo__a_1,__zpabi_foo__b_0,__zpabi_foo__b_1,__zpabi_foo__c_0,__zpabi_foo__c_1,__zpabi_foo__d_0,__zpabi_foo__d_1,__zpabi_foo__e_0,__zpabi_foo__e_1,__zpabi_foo__f_0,__zpabi_foo__f_1,__zpabi_foo__g locals=__local_foo__g indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,Y
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> foo
 ; item foo section=.text local=false zero=false
@@ -27,14 +26,14 @@ __local_foo__0	EQU	$8C
 foo:
    SUBROUTINE
 
-   LDA   __zpabi_foo__g
+   TYA
    CLC
    ADC   #$01
-   STA   __local_foo__0
+   STA   __local_foo__g
    LDA   #$00
    ADC   #$00
    TAX
-   LDA   __local_foo__0
+   LDA   __local_foo__g
    RTS
 
 main:
@@ -51,8 +50,6 @@ main:
    STA   __zpabi_foo__e_1
    STA   __zpabi_foo__f_0
    STA   __zpabi_foo__f_1
-   LDA   zed
-   STA   __zpabi_foo__g
    LDX   #$00
-   TXA
+   LDY   zed
    JMP   foo

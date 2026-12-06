@@ -2,16 +2,15 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__zpabi_special_inactive_draw__page_flag	EQU	$80
-__zpabi_draw_sprite__sprite_x	EQU	$81
-__zpabi_draw_sprite__sprite_y	EQU	$82
-__zpabi_draw_sprite__tile_src_0	EQU	$83
-__zpabi_draw_sprite__tile_src_1	EQU	$84
-__zpabi_draw_sprite__page_flag	EQU	$85
+__zpabi_draw_sprite__sprite_y	EQU	$80
+__zpabi_draw_sprite__tile_src_0	EQU	$81
+__zpabi_draw_sprite__tile_src_1	EQU	$82
+__zpabi_draw_sprite__page_flag	EQU	$83
+__local_special_inactive_draw__page_flag	EQU	$84
 
 ; @zp-link-meta-begin
-; def special_inactive_draw params=__zpabi_special_inactive_draw__special_row,__zpabi_special_inactive_draw__special_pos_hi,__zpabi_special_inactive_draw__page_flag locals=__local_special_inactive_draw__0 indirect=false in_cycle=false param_regs=A,X,
-; ext draw_sprite params=__zpabi_draw_sprite__width,__zpabi_draw_sprite__height,__zpabi_draw_sprite__sprite_x,__zpabi_draw_sprite__sprite_y,__zpabi_draw_sprite__tile_src_0,__zpabi_draw_sprite__tile_src_1,__zpabi_draw_sprite__page_flag param_regs=A,X,,,,,
+; def special_inactive_draw params=__zpabi_special_inactive_draw__special_row,__zpabi_special_inactive_draw__special_pos_hi,__zpabi_special_inactive_draw__page_flag locals=__local_special_inactive_draw__page_flag indirect=false in_cycle=false param_regs=A,X,Y
+; ext draw_sprite params=__zpabi_draw_sprite__width,__zpabi_draw_sprite__height,__zpabi_draw_sprite__sprite_x,__zpabi_draw_sprite__sprite_y,__zpabi_draw_sprite__tile_src_0,__zpabi_draw_sprite__tile_src_1,__zpabi_draw_sprite__page_flag param_regs=A,X,Y,,,,
 ; call special_inactive_draw -> draw_sprite
 ; item special_inactive_draw section=.text local=false zero=false
 ; item proj_screen_col section=.rodata local=true zero=false
@@ -22,13 +21,13 @@ special_inactive_draw:
    SUBROUTINE
 
    STA   __zpabi_draw_sprite__sprite_y
-   LDA   proj_screen_col,X
-   STA   __zpabi_draw_sprite__sprite_x
+   STY   __local_special_inactive_draw__page_flag
+   LDY   proj_screen_col,X
    LDA   #<special_peek_sprite
    STA   __zpabi_draw_sprite__tile_src_0
    LDA   #>special_peek_sprite
    STA   __zpabi_draw_sprite__tile_src_1
-   LDA   __zpabi_special_inactive_draw__page_flag
+   LDA   __local_special_inactive_draw__page_flag
    STA   __zpabi_draw_sprite__page_flag
    LDX   #$06
    LDA   #$02

@@ -20,27 +20,25 @@ MONITOR_GBAS	EQU	$26
 BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
-__local_move_border_icon_list__first	EQU	$80
-__zpabi_anim_border_icons__to	EQU	$80
-__zpabi_draw_border_strings__first	EQU	$80
-__zpabi_modify_current_stats__add	EQU	$80
+__zpabi_draw_border_strings__last	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
-__zpabi_plot_title_glyphs__charset	EQU	$80
-__zpabi_print_at__col	EQU	$80
+__zpabi_print_at__row	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
-__zpabi_draw_border_strings__last	EQU	$81
+__local_anim_border_icons__to	EQU	$81
+__local_game_init__i	EQU	$81
+__local_move_border_icon_list__first	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
-__zpabi_print_at__row	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
-__local_anim_border_icons__limit	EQU	$82
-__local_game_init__i	EQU	$82
+__local_game_init__0	EQU	$82
 __local_move_border_icons__0	EQU	$82
 __local_anim_border_icons__from	EQU	$83
-__local_game_init__0	EQU	$83
+__local_game_init__1	EQU	$83
 __local_move_border_icons__cell	EQU	$83
-__local_game_init__1	EQU	$84
 __local_move_border_icons__first	EQU	$84
-__local_plot_title_glyphs__i	EQU	$85
+__local_plot_title_glyphs__i	EQU	$84
+__local_draw_border_strings__first	EQU	$85
+__local_plot_title_glyphs__charset	EQU	$85
+__local_print_at__s	EQU	$85
 __local_draw_border_strings__s_1	EQU	$86
 __local_plot_title_glyphs__end	EQU	$86
 __local_draw_border_strings__s_0	EQU	$87
@@ -218,15 +216,15 @@ CLREOL	EQU	$FC9C
 WAIT	EQU	$FCA8
 
 ; @zp-link-meta-begin
-; def anim_border_icons params=__zpabi_anim_border_icons__limit,__zpabi_anim_border_icons__from,__zpabi_anim_border_icons__to locals=__local_anim_border_icons__limit,__local_anim_border_icons__from indirect=false in_cycle=false param_regs=A,X,
+; def anim_border_icons params=__zpabi_anim_border_icons__limit,__zpabi_anim_border_icons__from,__zpabi_anim_border_icons__to locals=__local_anim_border_icons__to,__local_anim_border_icons__limit,__local_anim_border_icons__from indirect=false in_cycle=false param_regs=A,X,Y
 ; def border_anim_step params= locals=__local_border_anim_step__0 indirect=false in_cycle=false
 ; def draw_border_cell params=__zpabi_draw_border_cell__cell,__zpabi_draw_border_cell__glyph locals=__local_draw_border_cell__glyph,__local_draw_border_cell__cell indirect=false in_cycle=false param_regs=A,X
-; def draw_border_strings params=__zpabi_draw_border_strings__s_0,__zpabi_draw_border_strings__s_1,__zpabi_draw_border_strings__first,__zpabi_draw_border_strings__last locals=__local_draw_border_strings__i,__local_draw_border_strings__s_1,__local_draw_border_strings__s_0 indirect=false in_cycle=false param_regs=A,X,, changes=__zpabi_draw_border_strings__last
+; def draw_border_strings params=__zpabi_draw_border_strings__s_0,__zpabi_draw_border_strings__s_1,__zpabi_draw_border_strings__first,__zpabi_draw_border_strings__last locals=__local_draw_border_strings__i,__local_draw_border_strings__first,__local_draw_border_strings__s_1,__local_draw_border_strings__s_0 indirect=false in_cycle=false param_regs=A,X,Y, changes=__zpabi_draw_border_strings__last
 ; def game_init params= locals=__local_game_init__i,__local_game_init__0,__local_game_init__1 indirect=false in_cycle=false
 ; def move_border_icon_list params=__zpabi_move_border_icon_list__first locals=__local_move_border_icon_list__first indirect=false in_cycle=false param_regs=A
 ; def move_border_icons params=__zpabi_move_border_icons__first,__zpabi_move_border_icons__last locals=__local_move_border_icons__0,__local_move_border_icons__cell,__local_move_border_icons__first indirect=false in_cycle=false param_regs=A,X
-; def plot_title_glyphs params=__zpabi_plot_title_glyphs__first,__zpabi_plot_title_glyphs__end,__zpabi_plot_title_glyphs__charset locals=__local_plot_title_glyphs__i,__local_plot_title_glyphs__end indirect=false in_cycle=false param_regs=A,X,
-; def print_at params=__zpabi_print_at__s_0,__zpabi_print_at__s_1,__zpabi_print_at__col,__zpabi_print_at__row locals=__local_print_at__s indirect=false in_cycle=false param_regs=A,X,,
+; def plot_title_glyphs params=__zpabi_plot_title_glyphs__first,__zpabi_plot_title_glyphs__end,__zpabi_plot_title_glyphs__charset locals=__local_plot_title_glyphs__i,__local_plot_title_glyphs__charset,__local_plot_title_glyphs__end indirect=false in_cycle=false param_regs=A,X,Y
+; def print_at params=__zpabi_print_at__s_0,__zpabi_print_at__s_1,__zpabi_print_at__col,__zpabi_print_at__row locals=__local_print_at__col,__local_print_at__s indirect=false in_cycle=false param_regs=A,X,Y,
 ; def start_border_passes params= locals= indirect=false in_cycle=false
 ; ext CLREOL params=
 ; ext CLREOP params=
@@ -336,7 +334,7 @@ WAIT	EQU	$FCA8
 ; ext menu_game_settings_enter params=
 ; ext menu_other_options params=
 ; ext menu_see_your_lot params=
-; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,
+; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,Y
 ; ext next_group_member params=
 ; ext npc_move_ai params=
 ; ext num_to_decimal params=__zpabi_num_to_decimal__value_0,__zpabi_num_to_decimal__value_1,__zpabi_num_to_decimal__out_0,__zpabi_num_to_decimal__out_1 param_regs=A,X,,
@@ -446,7 +444,6 @@ WAIT	EQU	$FCA8
 ; item draw_border_strings section=.text local=true zero=false
 ; item print_at section=.text local=true zero=false
 ; item game_init section=.text local=false zero=false
-; item game_init@run0 section=.text local=true zero=false
 ; item BORDER_ANIM_ON section=.data local=false zero=false
 ; item border_glyph section=.data local=true zero=false
 ; item border_row section=.rodata local=true zero=false
@@ -576,32 +573,33 @@ anim_border_icons:
    SUBROUTINE
 
    STX   __local_anim_border_icons__from
+   STY   __local_anim_border_icons__to
    JSR   random_in_range
    CMP   #$02
    BCC   .if_end@4
    RTS
 .if_end@4:
    ORA   #$00
-   BNE   .anim_border_icons@asm_ssa_split@0
-   LDA   __zpabi_anim_border_icons__to
+   BNE   .if_end@5
+   LDA   __local_anim_border_icons__to
    ADC   #$09
-   TAY
+   STA   __local_anim_border_icons__to
 .if_end@5:
    LDX   __local_anim_border_icons__from
-   LDA   border_glyph,X
-   STA   __local_anim_border_icons__limit
-   STA   border_glyph,Y
+   LDY   border_glyph,X
+   LDX   __local_anim_border_icons__to
+   TYA
+   STA   border_glyph,X
+   LDX   __local_anim_border_icons__from
    LDA   #$00
    STA   border_glyph,X
-   LDX   __local_anim_border_icons__limit
    TYA
+   TAX
+   LDA   __local_anim_border_icons__to
    JSR   draw_border_cell
    LDX   #$00
    LDA   __local_anim_border_icons__from
    JMP   draw_border_cell
-.anim_border_icons@asm_ssa_split@0:
-   LDY   __zpabi_anim_border_icons__to
-   JMP   .if_end@5
 
 border_anim_step:
    SUBROUTINE
@@ -643,18 +641,16 @@ border_anim_step:
    LDA   border_pass
    CMP   #$01
    BNE   .if_else@9
-   LDA   #$12
-   STA   __zpabi_anim_border_icons__to
    LDX   #$07
+   LDY   #$12
    LDA   #$04
    JSR   anim_border_icons
    JMP   .switch@1_break
 .if_else@9:
    ORA   #$00
    BNE   .switch@1_break
-   LDA   #$24
-   STA   __zpabi_anim_border_icons__to
    LDX   #$02
+   LDY   #$24
    TXA
    JSR   anim_border_icons
    JMP   .switch@1_break
@@ -670,6 +666,7 @@ plot_title_glyphs:
 
    STA   __local_plot_title_glyphs__i
    STX   __local_plot_title_glyphs__end
+   STY   __local_plot_title_glyphs__charset
    JMP   .loop@6_start
 .plot_title_glyphs@rot@0:
    LDX   __local_plot_title_glyphs__i
@@ -679,7 +676,7 @@ plot_title_glyphs:
    STA   TEXT_COL
    LDA   TITLE_GLYPH_ROW,X
    STA   TEXT_ROW
-   LDA   __zpabi_plot_title_glyphs__charset
+   LDA   __local_plot_title_glyphs__charset
    STA   FONT_CHARSET
    JSR   print_fontchar_at_text_pos
    INC   __local_plot_title_glyphs__i
@@ -694,6 +691,7 @@ draw_border_strings:
 
    STA   __local_draw_border_strings__s_0
    STX   __local_draw_border_strings__s_1
+   STY   __local_draw_border_strings__first
 .loop@7_start:
    LDX   __zpabi_draw_border_strings__last
    LDA   BORDER_LABEL_COL,X
@@ -704,7 +702,7 @@ draw_border_strings:
    LDA   __local_draw_border_strings__s_0
    JSR   print_string
    LDA   __zpabi_draw_border_strings__last
-   CMP   __zpabi_draw_border_strings__first
+   CMP   __local_draw_border_strings__first
    BNE   .draw_border_strings@ssa_split@1
    RTS
 .draw_border_strings@ssa_split@1:
@@ -714,10 +712,11 @@ draw_border_strings:
 print_at:
    SUBROUTINE
 
-   LDY   __zpabi_print_at__row
-   STY   TEXT_ROW
-   LDY   __zpabi_print_at__col
+   STA   __local_print_at__s
+   LDA   __zpabi_print_at__row
+   STA   TEXT_ROW
    STY   TEXT_COL
+   LDA   __local_print_at__s
    JMP   print_string
 
 game_init:
@@ -771,74 +770,74 @@ game_init:
    LDA   #>UI_TEXT_STREAM
    STA   TEXT_STREAM_PTR+1
    JSR   text_renderer
-   LDA   #$02
-   STA   __zpabi_plot_title_glyphs__charset
    LDX   #$03
+   LDY   #$02
    LDA   #$00
    JSR   plot_title_glyphs
    LDA   #$81
    JSR   hrcg_cout
    LDA   #$B2
    JSR   hrcg_cout
-   LDA   #$00
-   STA   __zpabi_draw_border_strings__first
    LDA   #$05
    STA   __zpabi_draw_border_strings__last
-   LDX   #>BORDER_STR_HORIZ
    LDA   #<BORDER_STR_HORIZ
+   LDX   #>BORDER_STR_HORIZ
+   LDY   #$00
    JSR   draw_border_strings
-   LDA   #$06
-   STA   __zpabi_draw_border_strings__first
    LDA   #$0F
    STA   __zpabi_draw_border_strings__last
-   LDX   #>BORDER_STR_VERT_L
    LDA   #<BORDER_STR_VERT_L
+   LDX   #>BORDER_STR_VERT_L
+   LDY   #$06
    JSR   draw_border_strings
-   LDA   #$10
-   STA   __zpabi_draw_border_strings__first
    LDA   #$19
    STA   __zpabi_draw_border_strings__last
-   LDX   #>BORDER_STR_VERT_R
    LDA   #<BORDER_STR_VERT_R
+   LDX   #>BORDER_STR_VERT_R
+   LDY   #$10
    JSR   draw_border_strings
-   LDA   #$01
-   STA   __zpabi_plot_title_glyphs__charset
    LDX   #$09
+   LDY   #$01
    LDA   #$03
    JSR   plot_title_glyphs
    JSR   print_ctrl_ab
-   LDA   #$00
-   STA   __zpabi_print_at__col
    LDA   #$15
    STA   __zpabi_print_at__row
-   LDX   #>S_COPYRIGHT
    LDA   #<S_COPYRIGHT
+   LDX   #>S_COPYRIGHT
+   LDY   #$00
    JSR   print_at
-   LDA   #$00
-   STA   __zpabi_print_at__col
    LDA   #$17
    STA   __zpabi_print_at__row
-   LDX   #>S_PRESS_SPACE_BOOT
    LDA   #<S_PRESS_SPACE_BOOT
+   LDX   #>S_PRESS_SPACE_BOOT
+   LDY   #$00
    JSR   print_at
    LDA   #$81
    JSR   hrcg_cout
    LDA   #$B5
    JSR   hrcg_cout
-   LDA   #$1E
-   STA   __zpabi_print_at__col
    LDA   #$15
    STA   __zpabi_print_at__row
-   LDX   #>S_DECOR_ROW1
    LDA   #<S_DECOR_ROW1
+   LDX   #>S_DECOR_ROW1
+   LDY   #$1E
    JSR   print_at
-   JSR   game_init@run0
-   LDX   #>S_DECOR_ROW2
+   LDA   TEXT_ROW
+   CLC
+   ADC   #$01
+   STA   __zpabi_print_at__row
    LDA   #<S_DECOR_ROW2
+   LDX   #>S_DECOR_ROW2
+   LDY   #$1E
    JSR   print_at
-   JSR   game_init@run0
-   LDX   #>S_DECOR_ROW3
+   LDA   TEXT_ROW
+   CLC
+   ADC   #$01
+   STA   __zpabi_print_at__row
    LDA   #<S_DECOR_ROW3
+   LDX   #>S_DECOR_ROW3
+   LDY   #$1E
    JSR   print_at
    LDA   #$03
    STA   border_next
@@ -920,17 +919,6 @@ game_init:
    BNE   .game_init@rot@2
    LDA   #$01
    STA   CURRENT_PLAYER
-   RTS
-
-game_init@run0:
-   SUBROUTINE
-
-   LDA   TEXT_ROW
-   CLC
-   ADC   #$01
-   STA   __zpabi_print_at__row
-   LDA   #$1E
-   STA   __zpabi_print_at__col
    RTS
 
 BORDER_ANIM_ON:

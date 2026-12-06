@@ -17,52 +17,52 @@ __zpabi_f2__p2_1	EQU	$83
 __zpabi_f4__p0_3	EQU	$83
 __zpabi_f1__p2_0	EQU	$84
 __zpabi_f3__pp_0	EQU	$84
-__zpabi_f4__p1	EQU	$84
+__zpabi_f4__p2_0	EQU	$84
 __zpabi_f1__p2_1	EQU	$85
 __zpabi_f3__pp_1	EQU	$85
-__zpabi_f4__p2_0	EQU	$85
-__local_main__0	EQU	$86
-__zpabi_f4__p2_1	EQU	$86
-__local_main__1	EQU	$87
-__zpabi_f4__p2_2	EQU	$87
-__local_main__2	EQU	$88
-__zpabi_f4__p2_3	EQU	$88
-__local_main__3	EQU	$89
-__local_f0__0	EQU	$90
-__local_f0__1	EQU	$91
-__local_f0__2	EQU	$92
-__local_f0__it_1	EQU	$93
-__local_f0__it_0	EQU	$94
-__local_f0__l1_1	EQU	$95
-__local_f0__l1_0	EQU	$96
-__local_f0__3	EQU	$97
-__local_f0__4	EQU	$98
-__local_f0__5	EQU	$99
-__local_f0__p0	EQU	$9A
-__local_f1__0	EQU	$9D
-__local_f2__0	EQU	$9D
-__local_f1__1	EQU	$9E
-__local_f2__1	EQU	$9E
-__local_f1__2	EQU	$9F
-__local_f2__2	EQU	$9F
-__local_f2__3	EQU	$A0
-__local_f1__p0_1	EQU	$A1
-__local_f2__p1	EQU	$A1
-__local_f1__p0_0	EQU	$A2
-__local_f2__box3	EQU	$A2
-__local_f3__0	EQU	$A4
-__local_f3__1	EQU	$A5
-__local_f3__2	EQU	$A6
-__local_f3__3	EQU	$A7
+__zpabi_f4__p2_1	EQU	$85
+__zpabi_f3__py	EQU	$86
+__zpabi_f4__p2_2	EQU	$86
+__local_main__0	EQU	$87
+__zpabi_f4__p2_3	EQU	$87
+__local_main__1	EQU	$88
+__local_main__2	EQU	$89
+__local_main__3	EQU	$8A
+__local_f0__0	EQU	$91
+__local_f0__1	EQU	$92
+__local_f0__2	EQU	$93
+__local_f0__it_1	EQU	$94
+__local_f0__it_0	EQU	$95
+__local_f0__l1_1	EQU	$96
+__local_f0__l1_0	EQU	$97
+__local_f0__3	EQU	$98
+__local_f0__4	EQU	$99
+__local_f0__5	EQU	$9A
+__local_f0__p0	EQU	$9B
+__local_f1__0	EQU	$9E
+__local_f2__0	EQU	$9E
+__local_f1__1	EQU	$9F
+__local_f2__1	EQU	$9F
+__local_f1__2	EQU	$A0
+__local_f2__2	EQU	$A0
+__local_f2__3	EQU	$A1
+__local_f1__p0_1	EQU	$A2
+__local_f2__p1	EQU	$A2
+__local_f1__p0_0	EQU	$A3
+__local_f2__box3	EQU	$A3
+__local_f3__0	EQU	$A5
+__local_f3__1	EQU	$A6
+__local_f3__2	EQU	$A7
 __local_f3__p0_1	EQU	$A8
-__local_f3__p0_0	EQU	$A9
+__local_f3__3	EQU	$A9
+__local_f3__p0_0	EQU	$AA
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__p0 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__it_1,__local_f0__it_0,__local_f0__l1_1,__local_f0__l1_0,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__p0,__local_f0__6,__local_f0__7 indirect=false in_cycle=false param_regs=A
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p1_2,__zpabi_f1__p1_3,__zpabi_f1__p2_0,__zpabi_f1__p2_1 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__p0_1,__local_f1__p0_0 indirect=false in_cycle=false param_regs=A,X,,,,,,
 ; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2_0,__zpabi_f2__p2_1 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__p1,__local_f2__box3,__local_f2__5 indirect=false in_cycle=false param_regs=,,A,X,,
-; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__pp_0,__zpabi_f3__pp_1 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__p0_1,__local_f3__p0_0 indirect=false in_cycle=false param_regs=A,X,, carry=true
-; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p0_2,__zpabi_f4__p0_3,__zpabi_f4__p1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p2_2,__zpabi_f4__p2_3 locals= indirect=false in_cycle=false
+; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__pp_0,__zpabi_f3__pp_1,__zpabi_f3__py locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__p0_1,__local_f3__3,__local_f3__p0_0 indirect=false in_cycle=false param_regs=A,X,,, carry=true
+; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p0_2,__zpabi_f4__p0_3,__zpabi_f4__p1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p2_2,__zpabi_f4__p2_3 locals=__local_f4__p1 indirect=false in_cycle=false param_regs=,,,,Y,,,,
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9 indirect=false in_cycle=false
 ; call f0 -> f1
 ; call f0 -> f2
@@ -88,7 +88,7 @@ f4:
    ORA   __zpabi_f4__p2_2
    ORA   __zpabi_f4__p2_3
    BEQ   .and_false@0
-   LDA   __zpabi_f4__p1
+   TYA
    BNE   .and_end@1
 .and_false@0:
 .and_end@1:
@@ -101,8 +101,7 @@ f4:
    BEQ   .or_end@3
 .or_true@2:
 .or_end@3:
-   LDA   __zpabi_f4__p1
-   STA   HARGS+8
+   STY   HARGS+8
    LDA   #$00
    STA   HARGS+9
    LDY   #$00
@@ -162,14 +161,25 @@ f3:
    DEY
    STA   (__zpabi_f3__pp_0),Y
    LDA   (__zpabi_f3__pp_0),Y
-   STA   __local_f3__2
+   STA   __local_f3__p0_1
    INY
    LDA   (__zpabi_f3__pp_0),Y
-   STA   __local_f3__0
+   STA   __local_f3__2
    LDA   __local_f3__3
+   CLC
+   ADC   __zpabi_f3__py
+   STA   __local_f3__0
+   LDA   #$00
+   ADC   #$00
+   STA   __local_f3__1
+   LDA   __local_f3__0
+   CLC
+   BCC   .carry_inc@0
+   INC   __local_f3__1
+.carry_inc@0:
    SEC
    SBC   __local_f3__3
-   LDA   #$00
+   LDA   __local_f3__1
    SBC   #$00
    BVC   .cmp_novf@7
    EOR   #$80
@@ -179,10 +189,10 @@ f3:
    ROL
    EOR   #$01
    STA   __local_f3__1
-   LDA   __local_f3__2
+   LDA   __local_f3__p0_1
    SEC
    SBC   #$02
-   LDA   __local_f3__0
+   LDA   __local_f3__2
    SBC   #$00
    BVC   .cmp_novf@8
    EOR   #$80
@@ -266,10 +276,20 @@ f2:
    STA   __local_f2__box3+1
    LDA   __local_f2__0
    ORA   __local_f2__p1
-   LDY   #<__local_f2__box3
-   STY   __zpabi_f3__pp_0
-   LDY   #>__local_f2__box3
-   STY   __zpabi_f3__pp_1
+   STA   __local_f2__2
+   LDA   __zpabi_f2__p0_0
+   SEC
+   SBC   #$01
+   LDA   __zpabi_f2__p0_1
+   SBC   #$00
+   LDA   #$00
+   ROL
+   STA   __zpabi_f3__py
+   LDA   #<__local_f2__box3
+   STA   __zpabi_f3__pp_0
+   LDA   #>__local_f2__box3
+   STA   __zpabi_f3__pp_1
+   LDA   __local_f2__2
    JSR   f3
    LDA   __local_f2__p1
    RTS
@@ -508,9 +528,9 @@ f0:
    LDA   __local_f0__1
    CLC
    ADC   __local_f0__5
-   BCC   .carry_inc@0
+   BCC   .carry_inc@1
    INC   __local_f0__2
-.carry_inc@0:
+.carry_inc@1:
    ORA   __local_f0__2
    BNE   .or_true@8
    LDA   __local_f0__it_0

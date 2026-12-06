@@ -18,7 +18,6 @@ BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
 __local_random_events__i	EQU	$80
-__zpabi_modify_current_stats__add	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_adj_drop__0	EQU	$81
@@ -364,7 +363,7 @@ WAIT	EQU	$FCA8
 ; ext menu_game_settings_enter params=
 ; ext menu_other_options params=
 ; ext menu_see_your_lot params=
-; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,
+; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,Y
 ; ext next_group_member params=
 ; ext npc_move_ai params=
 ; ext num_to_decimal params=__zpabi_num_to_decimal__value_0,__zpabi_num_to_decimal__value_1,__zpabi_num_to_decimal__out_0,__zpabi_num_to_decimal__out_1 param_regs=A,X,,
@@ -827,10 +826,8 @@ pickup_treasure:
    STA   __local_pickup_treasure__1
    LDA   (__local_pickup_treasure__ev),Y
    STA   __local_pickup_treasure__2
-   LDA   #$01
-   STA   __zpabi_modify_current_stats__add
    LDX   __local_pickup_treasure__1
-   LDA   __local_pickup_treasure__2
+   DEY
    JSR   modify_current_stats
    LDY   #$04
    LDA   (ENTITY_PTR),Y
@@ -1423,10 +1420,9 @@ adj_drop_dec:
 drop_gold_exec:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __zpabi_modify_current_stats__add
-   LDX   DROP_AMOUNT+1
    LDA   DROP_AMOUNT
+   LDX   DROP_AMOUNT+1
+   LDY   #$00
    JSR   modify_current_stats
    LDA   #$19
    JSR   random_in_range

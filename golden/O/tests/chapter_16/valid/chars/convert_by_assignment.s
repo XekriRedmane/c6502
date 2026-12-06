@@ -53,7 +53,6 @@ __zpabi_check_char_on_stack__dummy6_0	EQU	$8A
 __zpabi_check_double__expected_2	EQU	$8A
 __zpabi_check_char_on_stack__dummy6_1	EQU	$8B
 __zpabi_check_double__expected_3	EQU	$8B
-__zpabi_check_char_on_stack__converted	EQU	$8C
 __zpabi_check_double__expected_4	EQU	$8C
 __local_check_char_on_stack__expected	EQU	$8D
 __zpabi_check_double__expected_5	EQU	$8D
@@ -64,7 +63,7 @@ __local_main__uchar_array_2	EQU	$91
 
 ; @zp-link-meta-begin
 ; def check_char params=__zpabi_check_char__converted,__zpabi_check_char__expected locals=__local_check_char__expected,__local_check_char__converted indirect=false in_cycle=false param_regs=A,X
-; def check_char_on_stack params=__zpabi_check_char_on_stack__expected,__zpabi_check_char_on_stack__dummy1_0,__zpabi_check_char_on_stack__dummy1_1,__zpabi_check_char_on_stack__dummy2_0,__zpabi_check_char_on_stack__dummy2_1,__zpabi_check_char_on_stack__dummy3_0,__zpabi_check_char_on_stack__dummy3_1,__zpabi_check_char_on_stack__dummy4_0,__zpabi_check_char_on_stack__dummy4_1,__zpabi_check_char_on_stack__dummy5_0,__zpabi_check_char_on_stack__dummy5_1,__zpabi_check_char_on_stack__dummy6_0,__zpabi_check_char_on_stack__dummy6_1,__zpabi_check_char_on_stack__converted locals=__local_check_char_on_stack__expected indirect=false in_cycle=false param_regs=A,,,,,,,,,,,,,
+; def check_char_on_stack params=__zpabi_check_char_on_stack__expected,__zpabi_check_char_on_stack__dummy1_0,__zpabi_check_char_on_stack__dummy1_1,__zpabi_check_char_on_stack__dummy2_0,__zpabi_check_char_on_stack__dummy2_1,__zpabi_check_char_on_stack__dummy3_0,__zpabi_check_char_on_stack__dummy3_1,__zpabi_check_char_on_stack__dummy4_0,__zpabi_check_char_on_stack__dummy4_1,__zpabi_check_char_on_stack__dummy5_0,__zpabi_check_char_on_stack__dummy5_1,__zpabi_check_char_on_stack__dummy6_0,__zpabi_check_char_on_stack__dummy6_1,__zpabi_check_char_on_stack__converted locals=__local_check_char_on_stack__converted,__local_check_char_on_stack__expected indirect=false in_cycle=false param_regs=A,,,,,,,,,,,,,Y
 ; def check_double params=__zpabi_check_double__converted_0,__zpabi_check_double__converted_1,__zpabi_check_double__converted_2,__zpabi_check_double__converted_3,__zpabi_check_double__converted_4,__zpabi_check_double__converted_5,__zpabi_check_double__converted_6,__zpabi_check_double__converted_7,__zpabi_check_double__expected_0,__zpabi_check_double__expected_1,__zpabi_check_double__expected_2,__zpabi_check_double__expected_3,__zpabi_check_double__expected_4,__zpabi_check_double__expected_5,__zpabi_check_double__expected_6,__zpabi_check_double__expected_7 locals=__local_check_double__0 indirect=false in_cycle=false
 ; def check_int params=__zpabi_check_int__converted_0,__zpabi_check_int__converted_1,__zpabi_check_int__expected_0,__zpabi_check_int__expected_1 locals=__local_check_int__converted_1,__local_check_int__converted_0 indirect=false in_cycle=false param_regs=A,X,,
 ; def check_long params=__zpabi_check_long__converted_0,__zpabi_check_long__converted_1,__zpabi_check_long__converted_2,__zpabi_check_long__converted_3,__zpabi_check_long__expected_0,__zpabi_check_long__expected_1,__zpabi_check_long__expected_2,__zpabi_check_long__expected_3 locals=__local_check_long__0 indirect=false in_cycle=false
@@ -250,8 +249,7 @@ check_char_on_stack:
    SUBROUTINE
 
    STA   __local_check_char_on_stack__expected
-   LDA   __zpabi_check_char_on_stack__converted
-   CMP   __local_check_char_on_stack__expected
+   CPY   __local_check_char_on_stack__expected
    JMP   check_char@tail0
 
 return_extended_uchar:
@@ -403,8 +401,8 @@ main:
    STA   __zpabi_check_char_on_stack__dummy5_1
    STA   __zpabi_check_char_on_stack__dummy6_0
    STA   __zpabi_check_char_on_stack__dummy6_1
-   LDA   #$F6
-   STA   __zpabi_check_char_on_stack__converted
+   LDY   #$F6
+   TYA
    JSR   check_char_on_stack
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1

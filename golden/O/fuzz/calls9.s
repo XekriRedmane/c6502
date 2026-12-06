@@ -48,7 +48,7 @@ __local_f0__2	EQU	$8D
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
-; item f0 section=.text local=false zero=false
+; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item g2 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
@@ -390,7 +390,7 @@ f3:
 f2:
    SUBROUTINE
 
-   ; prologue: 11 arg bytes, 0 local bytes
+   ; prologue: 12 arg bytes, 0 local bytes
    SEC
    LDA   SSP
    SBC   #$02
@@ -430,7 +430,7 @@ f2:
 .sx_neg@8:
    STA   $81
    STA   $80
-   LDY   #$0C
+   LDY   #$05
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -439,7 +439,7 @@ f2:
    LDY   #$00
    LDA   (DPTR),Y
    STA   $83
-   LDY   #$0C
+   LDY   #$05
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -452,7 +452,7 @@ f2:
    ORA   $81
    ORA   $80
    BNE   .or_true@7
-   LDY   #$09
+   LDY   #$0B
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -471,7 +471,7 @@ f2:
    LDA   $82
    ADC   #$00
    STA   $80
-   LDY   #$0C
+   LDY   #$05
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -480,7 +480,7 @@ f2:
    LDA   $81
    LDY   #$00
    STA   (DPTR),Y
-   LDY   #$0C
+   LDY   #$05
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -501,7 +501,7 @@ f2:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDY   #$0B
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
@@ -510,12 +510,12 @@ f2:
    STA   (SSP),Y
    JSR   rec
    STA   $80
-   LDY   #$0B
+   LDY   #$0D
    LDA   (FP),Y
    CLC
    ADC   $80
    STA   $82
-   LDY   #$09
+   LDY   #$0B
    LDA   (FP),Y
    STA   $81
    INY
@@ -540,7 +540,7 @@ f2:
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$0D
+   ADC   #$0E
    STA   SSP
    LDA   FP+1
    ADC   #$00

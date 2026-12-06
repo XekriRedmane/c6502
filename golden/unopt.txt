@@ -8383,8 +8383,8 @@ file out.s text unopt/fuzz/calls87.s
 end
 job golden/fuzz/calls88.c
 run ["c6502", "golden/fuzz/calls88.c", "-S", "-o", "out.s"]
-status 0
-file out.s text unopt/fuzz/calls88.s
+status 1
+stderr "golden/fuzz/calls88.c: error: function 'f3': its locals need 271 bytes on the soft stack, but a frame holds at most 253 (local_bytes 271 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job golden/fuzz/calls89.c
 run ["c6502", "golden/fuzz/calls89.c", "-S", "-o", "out.s"]

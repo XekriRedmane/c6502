@@ -25,10 +25,11 @@ GUARD_GOLD_TIMER_START_VALUE	EQU	$5F
 GUARD_PATTERNS	EQU	$60
 GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
-__zpabi_draw_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_erase_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_play_note__y	EQU	$80
-__local_move_player__note_y	EQU	$81
+__local_move_player__note_y	EQU	$80
+__local_try_moving_left__0	EQU	$83
+__local_try_moving_right__0	EQU	$83
+__local_try_moving_left__1	EQU	$84
+__local_try_moving_right__1	EQU	$84
 GAME_COLNUM	EQU	$85
 GAME_ROWNUM	EQU	$86
 DRAW_PAGE	EQU	$87
@@ -62,22 +63,19 @@ DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
 __local_keep_digging__0	EQU	$AE
-__local_try_moving_left__0	EQU	$AE
-__local_try_moving_right__0	EQU	$AE
+__local_run_or_swing__0	EQU	$AE
 __local_keep_digging__1	EQU	$AF
-__local_try_moving_left__1	EQU	$AF
-__local_try_moving_right__1	EQU	$AF
 __local_keep_digging__state	EQU	$B0
-__local_run_or_swing__0	EQU	$B0
+__local_leave_cell__2	EQU	$B0
+__local_run_or_swing__first	EQU	$B0
 __local_keep_digging__2	EQU	$B1
 __local_keep_digging__3	EQU	$B2
-__local_leave_cell__2	EQU	$B2
-__local_run_or_swing__first	EQU	$B2
 __local_keep_digging__col	EQU	$B3
 __local_keep_digging__row	EQU	$B4
 __local_keep_digging__4	EQU	$B5
 __local_keep_digging__5	EQU	$B6
 __local_keep_digging__6	EQU	$B7
+__local_check_for_gold_picked_up_by_player__0	EQU	$B9
 __local_draw_player__0	EQU	$B9
 __local_erase_player__0	EQU	$B9
 __local_draw_player__1	EQU	$BA
@@ -183,13 +181,13 @@ DISK_IO	EQU	$C088
 ; ext compress_and_save_level_data params=
 ; ext detect_lack_of_joystick params=
 ; ext draw_guard_sprite params=__zpabi_draw_guard_sprite__sprite param_regs=A
-; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,
+; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,Y
 ; ext draw_sprite_page1 params=__zpabi_draw_sprite_page1__sprite param_regs=A
 ; ext draw_sprite_page2 params=__zpabi_draw_sprite_page2__sprite param_regs=A
 ; ext editor_command_loop params=
 ; ext enable_next_level_ladders params=
 ; ext erase_guard params=
-; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,
+; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,Y
 ; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
 ; ext handle_timers params=
 ; ext hi_score_screen params=
@@ -202,7 +200,7 @@ DISK_IO	EQU	$C088
 ; ext long_delay params=
 ; ext move_guards params=
 ; ext newline params=
-; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,
+; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,Y
 ; ext play_sound params= carry=true
 ; ext put_char params=__zpabi_put_char__c param_regs=A
 ; ext put_digit params=__zpabi_put_digit__digit param_regs=A
@@ -418,9 +416,9 @@ erase_player:
    LDX   PLAYER_Y_ADJ
    LDA   PLAYER_ROW
    JSR   screen_row_for
-   STA   __zpabi_erase_sprite_at_pixel_coords__row
-   LDX   __local_erase_player__0
+   TAY
    LDA   __local_erase_player__1
+   LDX   __local_erase_player__0
    JMP   erase_sprite_at_pixel_coords
 
 draw_player:
@@ -436,9 +434,9 @@ draw_player:
    LDX   PLAYER_Y_ADJ
    LDA   PLAYER_ROW
    JSR   screen_row_for
-   STA   __zpabi_draw_sprite_at_pixel_coords__row
-   LDX   __local_draw_player__0
+   TAY
    LDA   __local_draw_player__1
+   LDX   __local_draw_player__0
    JSR   draw_sprite_at_pixel_coords
    ORA   #$00
    BEQ   .if_end@2
@@ -482,9 +480,10 @@ check_for_gold_picked_up_by_player:
    LDY   HALF_SCREEN_COL_TABLE,X
    LDX   GAME_ROWNUM
    LDA   SCREEN_ROW_TABLE,X
-   STA   __zpabi_erase_sprite_at_pixel_coords__row
+   STA   __local_check_for_gold_picked_up_by_player__0
    TYA
    TAX
+   LDY   __local_check_for_gold_picked_up_by_player__0
    LDA   #$07
    JSR   erase_sprite_at_pixel_coords
    LDX   #$02
@@ -810,17 +809,16 @@ keep_digging:
    LDA   PLAYER_ROW
    STA   __local_keep_digging__row
    CMP   #$0F
-   BCS   .tail@2
+   BCC   .if_end@52
+   LDA   #$00
+   STA   DIG_DIRECTION
+   RTS
+.if_end@52:
    LDA   __local_keep_digging__6
    BEQ   .if_else@54
    LDA   PLAYER_COL
    CMP   #$1B
-   BCC   .if_end@55
-.tail@2:
-   LDA   #$00
-   STA   DIG_DIRECTION
-   RTS
-.if_end@55:
+   BCS   .if_end@59
    ADC   #$01
    STA   __local_keep_digging__col
    JMP   .if_end@53
@@ -863,11 +861,8 @@ keep_digging:
    TAX
    DEX
    LDA   dig_tables,X
-   STA   __local_keep_digging__0
-   LDA   __local_keep_digging__2
-   STA   __zpabi_erase_sprite_at_pixel_coords__row
    LDX   __local_keep_digging__3
-   LDA   __local_keep_digging__0
+   LDY   __local_keep_digging__2
    JSR   erase_sprite_at_pixel_coords
 .if_end@59:
    LDA   #$00
@@ -960,11 +955,8 @@ keep_digging:
    TAX
    DEX
    LDA   dig_tables,X
-   STA   __local_keep_digging__0
-   LDA   __local_keep_digging__2
-   STA   __zpabi_erase_sprite_at_pixel_coords__row
    LDX   __local_keep_digging__3
-   LDA   __local_keep_digging__0
+   LDY   __local_keep_digging__2
    JSR   erase_sprite_at_pixel_coords
 .if_end@67:
    LDA   __local_keep_digging__col
@@ -973,11 +965,8 @@ keep_digging:
    STA   GAME_ROWNUM
    LDX   __local_keep_digging__state
    LDA   dig_tables,X
-   STA   __local_keep_digging__0
-   LDA   __local_keep_digging__2
-   STA   __zpabi_draw_sprite_at_pixel_coords__row
    LDX   __local_keep_digging__3
-   LDA   __local_keep_digging__0
+   LDY   __local_keep_digging__2
    JSR   draw_sprite_at_pixel_coords
    INC   GAME_ROWNUM
    LDX   __local_keep_digging__1
@@ -1086,9 +1075,8 @@ move_player:
 .if_end@84:
    LDA   NOT_FALLING
    BNE   .if_end@89
-   LDA   __local_move_player__note_y
-   STA   __zpabi_play_note__y
    LDX   #$08
+   LDY   __local_move_player__note_y
    LDA   #$64
    JSR   play_note
 .if_end@89:

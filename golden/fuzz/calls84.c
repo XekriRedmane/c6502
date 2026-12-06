@@ -13,7 +13,7 @@ _BitInt(2) g0 = 1;
     register unsigned char ry = (unsigned char)(l0);
     return l2;
 }
-signed char f3(signed char p0) {
+static signed char f3(signed char p0) {
     long l0 = p0;
     int l1 = ((((p0) / ((1000) | 1))) + (((g0) || (g0))));
     long l2 = (!l0);
@@ -28,7 +28,7 @@ signed char f3(signed char p0) {
     if (f4(((_BitInt(23))(l2)), g0, ((7) / ((l2) | 1)), ((255) && (g0)))) l2 += 3; else l2 ^= 5;
     return ((((l2) != (g0))) % ((l2) | 1));
 }
-[[c6502::return_bool_in_carry]] bool f1(register _BitInt(2) p0, _BitInt(23) p1, unsigned long p2, unsigned int p3, int * pp) {
+[[c6502::return_bool_in_carry]] static bool f1(int * pp, register _BitInt(2) p0, _BitInt(23) p1, unsigned long p2, unsigned int p3) {
     _BitInt(23) l0 = ((int)(p2));
     signed char l1 = ((((p0) && (l0))) ^ (((p1) & (g0))));
     unsigned long l2 = ((((l1) < (l0))) <= (((p0) / ((l0) | 1))));

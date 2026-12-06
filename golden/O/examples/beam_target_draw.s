@@ -2,16 +2,15 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__zpabi_draw_sprite__sprite_x	EQU	$80
-__zpabi_draw_sprite__sprite_y	EQU	$81
-__zpabi_draw_sprite__tile_src_0	EQU	$82
-__zpabi_draw_sprite__tile_src_1	EQU	$83
-__zpabi_draw_sprite__page_flag	EQU	$84
-__local_beam_target_draw__page_flag	EQU	$86
+__zpabi_draw_sprite__sprite_y	EQU	$80
+__zpabi_draw_sprite__tile_src_0	EQU	$81
+__zpabi_draw_sprite__tile_src_1	EQU	$82
+__zpabi_draw_sprite__page_flag	EQU	$83
+__local_beam_target_draw__page_flag	EQU	$85
 
 ; @zp-link-meta-begin
 ; def beam_target_draw params=__zpabi_beam_target_draw__page_flag locals=__local_beam_target_draw__state,__local_beam_target_draw__page_flag indirect=false in_cycle=false param_regs=A
-; ext draw_sprite params=__zpabi_draw_sprite__width,__zpabi_draw_sprite__height,__zpabi_draw_sprite__sprite_x,__zpabi_draw_sprite__sprite_y,__zpabi_draw_sprite__tile_src_0,__zpabi_draw_sprite__tile_src_1,__zpabi_draw_sprite__page_flag param_regs=A,X,,,,,
+; ext draw_sprite params=__zpabi_draw_sprite__width,__zpabi_draw_sprite__height,__zpabi_draw_sprite__sprite_x,__zpabi_draw_sprite__sprite_y,__zpabi_draw_sprite__tile_src_0,__zpabi_draw_sprite__tile_src_1,__zpabi_draw_sprite__page_flag param_regs=A,X,Y,,,,
 ; ext score_add params=
 ; call beam_target_draw -> draw_sprite
 ; call beam_target_draw -> score_add
@@ -42,8 +41,6 @@ beam_target_draw:
    BCC   .cond_end@3
    LDX   #$04
 .cond_end@3:
-   LDA   #$24
-   STA   __zpabi_draw_sprite__sprite_x
    LDA   beam_y
    STA   __zpabi_draw_sprite__sprite_y
    LDA   #<beam_spr
@@ -52,6 +49,7 @@ beam_target_draw:
    STA   __zpabi_draw_sprite__tile_src_1
    LDA   __local_beam_target_draw__page_flag
    STA   __zpabi_draw_sprite__page_flag
+   LDY   #$24
    LDA   #$02
    JSR   draw_sprite
    LDY   #$03

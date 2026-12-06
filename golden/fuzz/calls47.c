@@ -5,29 +5,31 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned int g0 = 141;
-unsigned int f4(signed char p0) {
+static unsigned int f4(signed char p0) {
     long l0 = ((p0) ^ (((p0) >> ((g0) & 7))));
     long l1 = ((((g0) && (l0))) % ((((p0) || (g0))) | 1));
     unsigned int l2 = p0;
     return l2;
 }
-int f3(unsigned int p0, unsigned char p1, unsigned char p2, long p3) {
+int f3(unsigned int p0, unsigned char p1, unsigned char p2, long p3, unsigned char py) {
     unsigned int l0 = ((((p3) + (100))) / ((((p1) % ((p1) | 1))) | 1));
     unsigned char l1 = (((-l0)) | (((p1) != (g0))));
     unsigned int l2 = ((l1) - (l0));
     long l3 = p1;
+    l0 += py + (l0);
     unsigned int (*fp)(signed char) = f4;
     for (int it = 0; it < 3; it++) l2 += (fp(l3)) + it;
     return ((((1) || (l0))) > (l1));
 }
-signed char f2(unsigned int p0, unsigned long p1) {
+static signed char f2(unsigned int p0, unsigned long p1, unsigned char py) {
     long l0 = 1;
     unsigned int l1 = ((32767) / ((((long)(l0))) | 1));
     unsigned char l2 = ((((l0) + (32767))) <= (((p0) != (l1))));
     signed char l3 = (~((l2) >> ((l1) & 7)));
+    l0 += py + (((3) >= (l2)));
     return ((((l3) || (g0))) - (((1) > (255))));
 }
-struct s3 f1(void) {
+static struct s3 f1(void) {
     long l0 = ((((g0) == (g0))) + (((0) + (g0))));
     unsigned int l1 = ((((l0) >= (g0))) == (((l0) <= (g0))));
     long l2 = ((((long)(g0))) == (g0));
@@ -36,7 +38,7 @@ struct s3 f1(void) {
     r.a = (int)(((signed char)(l2)));
     return r;
 }
-long f0(register unsigned int p0, long p1, signed char p2) {
+static long f0(register unsigned int p0, long p1, signed char p2) {
     unsigned long l0 = (-((long)(p0)));
     unsigned long l1 = ((((g0) < (p1))) / ((((int)(1000))) | 1));
     int l2 = ((((long)(p0))) << ((l0) & 7));
@@ -44,7 +46,7 @@ long f0(register unsigned int p0, long p1, signed char p2) {
     register unsigned char ry = (unsigned char)(l0);
     struct s3 t0 = f1();
     l3 ^= ((long)t0.a);
-    l1 ^= f2(((p1) ^ (p1)), ((p2) * (p1)));
+    l1 ^= f2(((p1) ^ (p1)), ((p2) * (p1)), ((p1) << ((p2) & 7)));
     return ry;
 }
 int main(void) {

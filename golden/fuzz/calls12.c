@@ -7,7 +7,7 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-int f5(signed char p0, signed char p1, signed char p2) {
+static int f5(signed char p0, signed char p1, signed char p2) {
     long l0 = p1;
     unsigned long l1 = 255;
     unsigned long l2 = ((((l1) <= (p0))) | (((p1) <= (p0))));
@@ -15,21 +15,23 @@ int f5(signed char p0, signed char p1, signed char p2) {
     l0 += rec(3, (int)(((long)(l0))));
     return ((unsigned char)(((l2) ^ (l2))));
 }
-unsigned char f4(void) {
+unsigned char f4(unsigned char py) {
     long l0 = ((((g1) & (100))) ^ (g0));
     long l1 = l0;
     long l2 = 7;
     unsigned long l3 = l2;
+    l0 += py + (l3);
     return ((((l0) << ((g0) & 7))) && (((l1) >> ((g1) & 7))));
 }
-bool f3(signed char p0) {
+bool f3(signed char p0, unsigned char py) {
     signed char l0 = ((255) - (g0));
     long l1 = ((((l0) | (l0))) + (((l0) % ((p0) | 1))));
     signed char l2 = ((((p0) >> ((g0) & 7))) != (l1));
+    l0 += py + (((signed char)(l1)));
     int (*fp)(signed char, signed char, signed char) = f5;
     for (int it = 0; it < 3; it++) l1 += (fp((!l2), ((g1) % ((g1) | 1)), ((g0) >= (l2)))) + it;
     g1 += l1;
-    for (int it = 0; it < 3; it++) l1 += (f4()) + it;
+    for (int it = 0; it < 3; it++) l1 += (f4(g1)) + it;
     l1 += rec(3, (int)(((g0) > (g1))));
     return l0;
 }
@@ -37,9 +39,9 @@ long f2(unsigned int p0) {
     unsigned char l0 = (~((g0) ^ (g1)));
     unsigned int l1 = ((signed char)(((l0) - (l0))));
     long l2 = ((((unsigned long)(g1))) << (((-l1)) & 7));
-    if (f3(((l0) <= (7)))) l2 += 3; else l2 ^= 5;
+    if (f3(((l0) <= (7)), ((unsigned long)(100)))) l2 += 3; else l2 ^= 5;
     g0 += l2;
-    l1 ^= f4();
+    l1 ^= f4(((p0) > (g0)));
     l2 += rec(3, (int)(((l2) <= (l0))));
     return ((((g1) && (g1))) % ((((l2) >> ((100) & 7))) | 1));
 }
@@ -52,7 +54,7 @@ long f1(long p0, int * pp) {
 }
 int f0(int p0, unsigned long p1, unsigned int p2) {
     signed char l0 = ((unsigned long)(((0) != (g1))));
-    l0 ^= f3(g0);
+    l0 ^= f3(g0, ((p0) > (p2)));
     g1 += l0;
     l0 += rec(3, (int)(((100) != (p0))));
     return ((g0) < (((p2) != (g0))));

@@ -24,9 +24,6 @@ GUARD_PATTERNS	EQU	$60
 GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
 __local_draw_brick__row	EQU	$80
-__zpabi_draw_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_erase_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_play_note__y	EQU	$80
 __local_draw_brick__0	EQU	$81
 GAME_COLNUM	EQU	$85
 GAME_ROWNUM	EQU	$86
@@ -146,13 +143,13 @@ DISK_IO	EQU	$C088
 ; ext compress_and_save_level_data params=
 ; ext detect_lack_of_joystick params=
 ; ext draw_guard_sprite params=__zpabi_draw_guard_sprite__sprite param_regs=A
-; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,
+; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,Y
 ; ext draw_sprite_page1 params=__zpabi_draw_sprite_page1__sprite param_regs=A
 ; ext draw_sprite_page2 params=__zpabi_draw_sprite_page2__sprite param_regs=A
 ; ext editor_command_loop params=
 ; ext enable_next_level_ladders params=
 ; ext erase_guard params=
-; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,
+; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,Y
 ; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
 ; ext hi_score_screen params=
 ; ext init_game_data params=
@@ -165,7 +162,7 @@ DISK_IO	EQU	$C088
 ; ext move_guards params=
 ; ext move_player params=
 ; ext newline params=
-; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,
+; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,Y
 ; ext play_sound params= carry=true
 ; ext put_char params=__zpabi_put_char__c param_regs=A
 ; ext put_digit params=__zpabi_put_digit__digit param_regs=A
@@ -497,9 +494,10 @@ handle_timers:
    LDY   HALF_SCREEN_COL_TABLE,X
    LDX   GAME_ROWNUM
    LDA   SCREEN_ROW_TABLE,X
-   STA   __zpabi_erase_sprite_at_pixel_coords__row
+   STA   __local_handle_timers__0
    TYA
    TAX
+   LDY   __local_handle_timers__0
    LDA   #$00
    JSR   erase_sprite_at_pixel_coords
 .if_end@24:

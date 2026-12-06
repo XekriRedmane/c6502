@@ -324,8 +324,10 @@ convention.
 
 A zp_abi function other than `main` takes its leading integer and
 pointer parameters in A and then X, as many whole parameters as fit in
-the two registers, unless its declaration names a register or an
-address for any parameter. The rest arrive in their
+the two registers, and the first one-byte integer parameter after them
+in Y, unless its declaration names a register or an address for any
+parameter. A `static` function takes that parameter in Y only when it
+and its calls come out smaller. The rest arrive in their
 `__zpabi_fn__param` slots. The callee copies a parameter that arrives
 in a register into a local, `__local_fn__param`, which the register
 allocator may keep in a register. A call is `LDA #3; JSR f` where an

@@ -2,8 +2,9 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-g2	EQU	$26
-g1	EQU	$28
+g0	EQU	$26
+g2	EQU	$28
+g1	EQU	$2A
 __local_f2__0	EQU	$80
 __local_main__0	EQU	$80
 __local_f2__1	EQU	$81
@@ -18,26 +19,16 @@ __local_main__5	EQU	$85
 __local_main__6	EQU	$86
 __local_main__7	EQU	$87
 __local_main__8	EQU	$88
-__local_f0__0	EQU	$8B
-__local_f0__1	EQU	$8C
-__local_f0__3	EQU	$8E
-__local_f0__4	EQU	$8F
-__local_f0__5	EQU	$90
-__local_f0__6	EQU	$91
-__local_f0__7	EQU	$92
 
 ; @zp-link-meta-begin
-; def f0 params= locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7 indirect=false in_cycle=false carry=true
 ; def f1 params= locals= indirect=true in_cycle=false carry=true
 ; def f2 params= locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10 indirect=false in_cycle=false
-; call main -> f0
-; item f2 section=.text local=false zero=false
+; item f2 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
-; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item g0 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; zp g0 size=2 at=auto def=true init=$58,$00 weight=13
 ; zp g2 size=2 at=auto def=true init=$B3,$00 weight=12
 ; zp g1 size=4 at=auto def=true init=$4E,$00,$00,$00 weight=15
 ; runtime hargs_size=32 hargs_need=9
@@ -46,7 +37,7 @@ __local_f0__7	EQU	$92
 f2:
    SUBROUTINE
 
-   ; prologue: 17 arg bytes, 0 local bytes
+   ; prologue: 18 arg bytes, 0 local bytes
    SEC
    LDA   SSP
    SBC   #$02
@@ -99,6 +90,12 @@ f2:
    SBC   __local_f2__0
    LDA   #$00
    ROL
+   STA   __local_f2__0
+   CLC
+   LDY   #$14
+   ADC   (FP),Y
+   CLC
+   ADC   #$03
    STA   __local_f2__1
    CPX   #$00
    BEQ   .shift_done@5
@@ -115,7 +112,7 @@ f2:
    PHA
    CLC
    LDA   FP
-   ADC   #$13
+   ADC   #$14
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -394,47 +391,52 @@ f1:
    ASL
    LDA   #$00
    ROL
-   STA   $8A
+   STA   $8B
    LDA   #$00
    BPL   .sx_done@27
    LDA   #$FF
 .sx_done@27:
+   STA   $8A
    STA   $89
-   STA   $88
    LDA   g2
-   STA   $87
+   STA   $88
    LDA   g1
-   STA   $86
+   STA   $87
    LDA   g1+1
-   STA   $85
+   STA   $86
    LDA   g1+2
-   STA   $84
+   STA   $85
    LDA   g1+3
-   STA   $83
+   STA   $84
    LDY   #$1F
    LDA   (FP),Y
    CLC
    SBC   #$00
    LDA   #$00
    ROL
-   STA   $82
+   STA   $83
    LDA   #$00
    BPL   .sx_done@29
    LDA   #$FF
 .sx_done@29:
+   STA   $82
    STA   $81
+   LDA   g0
    STA   $80
    SEC
    LDA   SSP
-   SBC   #$11
+   SBC   #$12
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   $8A
+   LDA   $8B
    LDY   #$01
    STA   (SSP),Y
    LDA   #$00
+   INY
+   STA   (SSP),Y
+   LDA   $8A
    INY
    STA   (SSP),Y
    LDA   $89
@@ -455,22 +457,22 @@ f1:
    LDA   $84
    INY
    STA   (SSP),Y
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
    LDA   $83
    INY
    STA   (SSP),Y
    LDA   #$00
    INY
    STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
    LDA   $82
-   INY
-   STA   (SSP),Y
-   LDA   #$00
    INY
    STA   (SSP),Y
    LDA   $81
@@ -490,12 +492,12 @@ f1:
    LDA   #$00
    ADC   $C0
    STA   $86
-   BMI   .sx_neg@30
+   BMI   .sx_neg@32
    LDA   #$00
-   BEQ   .sx_done@31
-.sx_neg@30:
+   BEQ   .sx_done@33
+.sx_neg@32:
    LDA   #$FF
-.sx_done@31:
+.sx_done@33:
    STA   $85
    STA   $84
    STA   $83
@@ -585,9 +587,9 @@ f1:
    LDA   #$00
 .or_end@1:
    ORA   #$00
-   BPL   .sx_done@33
+   BPL   .sx_done@35
    LDA   #$FF
-.sx_done@33:
+.sx_done@35:
    STA   $81
    STA   $80
    LDA   $CF
@@ -677,69 +679,63 @@ f1:
    PLP
    RTS
 
-f0:
+main:
    SUBROUTINE
 
    LDA   g1
    ASL
-   STA   __local_f0__4
+   STA   __local_main__4
    LDA   g1+1
    ROL
-   STA   __local_f0__5
+   STA   __local_main__5
    LDA   g1+2
    ROL
-   STA   __local_f0__6
+   STA   __local_main__6
    LDA   g1+3
    ROL
-   ASL   __local_f0__4
-   ROL   __local_f0__5
-   ROL   __local_f0__6
+   ASL   __local_main__4
+   ROL   __local_main__5
+   ROL   __local_main__6
    ROL
-   STA   __local_f0__7
+   STA   __local_main__7
    LDA   g1
    ORA   g1+1
    ORA   g1+2
    ORA   g1+3
-   BEQ   .and_false@2
+   BEQ   .i0_and_false@2
    LDA   #$01
-   STA   __local_f0__3
+   STA   __local_main__3
    LDA   #$00
-   BEQ   .and_end@3
-.and_false@2:
+   BEQ   .i0_and_end@3
+.i0_and_false@2:
    LDA   #$00
-   STA   __local_f0__3
-.and_end@3:
+   STA   __local_main__3
+.i0_and_end@3:
    ORA   #$00
-   BPL   .sx_done@35
+   BPL   .sx_done@37
    LDA   #$FF
-.sx_done@35:
-   STA   __local_f0__1
-   STA   __local_f0__0
-   LDA   __local_f0__3
+.sx_done@37:
+   STA   __local_main__1
+   STA   __local_main__0
+   LDA   __local_main__3
    SEC
-   SBC   __local_f0__4
+   SBC   __local_main__4
    LDA   #$00
-   SBC   __local_f0__5
-   LDA   __local_f0__1
-   SBC   __local_f0__6
-   LDA   __local_f0__0
-   SBC   __local_f0__7
-   RTS
-
-main:
-   SUBROUTINE
-
-   JSR   f0
+   SBC   __local_main__5
+   LDA   __local_main__1
+   SBC   __local_main__6
+   LDA   __local_main__0
+   SBC   __local_main__7
    LDA   #$00
    ROL
    STA   __local_main__8
    LDA   g0+1
-   BMI   .sx_neg@36
+   BMI   .sx_neg@38
    LDA   #$00
-   BEQ   .sx_done@37
-.sx_neg@36:
+   BEQ   .sx_done@39
+.sx_neg@38:
    LDA   #$FF
-.sx_done@37:
+.sx_done@39:
    STA   __local_main__5
    STA   __local_main__4
    LDA   g0
@@ -755,12 +751,12 @@ main:
    EOR   g1+3
    STA   __local_main__4
    LDA   g2+1
-   BMI   .sx_neg@38
+   BMI   .sx_neg@40
    LDA   #$00
-   BEQ   .sx_done@39
-.sx_neg@38:
+   BEQ   .sx_done@41
+.sx_neg@40:
    LDA   #$FF
-.sx_done@39:
+.sx_done@41:
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__7
@@ -803,17 +799,17 @@ main:
    LDA   __local_main__0
    RTS
 
-g0:
-   DC.W  $0058
-
 __zp_init:
    SUBROUTINE
 
    LDA   #$00
+   STA   g0+1
    STA   g1+1
    STA   g1+2
    STA   g1+3
    STA   g2+1
+   LDA   #$58
+   STA   g0
    LDA   #$4E
    STA   g1
    LDA   #$B3

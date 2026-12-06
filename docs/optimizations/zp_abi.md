@@ -44,9 +44,13 @@ Not every parameter gets a slot:
 
 - When nothing in the declaration names a register or an address for
   a parameter, the leading integer and pointer parameters arrive in A
-  and then X, as many whole ones as fit, and are handled as `register`
-  parameters are (`default_param_registers` in cpp/src/passes/abi_selection.cpp). `main`
-  keeps its slots, since the startup code sets no register.
+  and then X, as many whole ones as fit, and the first one-byte
+  integer parameter after them in Y, and all of them are handled as
+  `register` parameters are (`default_param_registers` in
+  cpp/src/passes/abi_selection.cpp). A `static` function takes the Y
+  parameter only when its calls save more bytes than it spends
+  (`y_param_pays`). `main` keeps its slots, since the startup code sets
+  no register.
 - A `register` parameter arrives in A, X, or Y, and the callee's
   first instructions copy it into a local of its own
   (`register_param_locals` in cpp/src/tac_to_asm.cpp), which the
@@ -166,32 +170,32 @@ main:
 ### After
 
 ```
-__zpabi_add3__c	EQU	$80
-__local_add3__b	EQU	$82
+__local_add3__b	EQU	$81
+__local_add3__c	EQU	$82
 
 add3:
    SUBROUTINE
 
    STX   __local_add3__b
+   STY   __local_add3__c
    CLC
    ADC   __local_add3__b
    CLC
-   ADC   __zpabi_add3__c
+   ADC   __local_add3__c
    RTS
 
 main:
    SUBROUTINE
 
-   LDA   #$03
-   STA   __zpabi_add3__c
    LDX   #$02
+   LDY   #$03
    LDA   #$01
    JMP   add3
 ```
 
-`add3` shrinks from 72 bytes to 9, and the call in `main` from 32
-bytes to 11. `a` and `b` arrive in A and X, as described above, and `c` in
-its slot.
+`add3` shrinks from 72 bytes to 11, and the call in `main` from 32
+bytes to 9. `a`, `b`, and `c` arrive in A, X, and Y, as described
+above.
 
 ## When it applies
 

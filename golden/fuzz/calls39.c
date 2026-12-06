@@ -25,18 +25,19 @@ unsigned _BitInt(6) f2(void) {
     l0 ^= f2();
     return ((((p1) == (p1))) >= (((1000) + (p0))));
 }
-[[c6502::return_bool_in_carry]] bool f0(int p0, signed char p1) {
+[[c6502::return_bool_in_carry]] bool f0(int p0, signed char p1, unsigned char py) {
     unsigned long l0 = ((((g1) && (g0))) > (((_BitInt(56))(p1))));
     long l1 = ((2) * (((g1) <= (2))));
     signed char l2 = l1;
     unsigned long l3 = ((((255) && (1))) < (((255) > (l1))));
+    l0 += py + (((l3) / ((0) | 1)));
     l2 ^= f1(((p1) ^ (32767)), ((p0) << ((100) & 7)));
     for (int it = 0; it < 3; it++) l1 += (f2()) + it;
     g1 += l1;
     return (~((l2) / ((p0) | 1)));
 }
 int main(void) {
-    long r = (long)f0(156, 27);
+    long r = (long)f0(156, 27, 236);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

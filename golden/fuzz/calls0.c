@@ -6,21 +6,23 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 66;
 unsigned _BitInt(32) g1 = 103;
-struct s4 f5(void) {
+struct s4 f5(unsigned char py) {
     long l0 = ((((g1) < (g1))) * (((g0) != (g1))));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += py + (0);
     return (struct s4){(unsigned char)(((((32767) && (l0))) > (((255) != (ry))))), (int)(g0)};
 }
 struct s4 f4(void) {
     unsigned long l0 = ((((g1) > (g0))) || (((1) - (g0))));
-    for (int it = 0; it < 3; it++) { struct s4 t0 = f5(); l0 += ((long)t0.a + (long)t0.b) + it; }
+    for (int it = 0; it < 3; it++) { struct s4 t0 = f5(((l0) + (g0))); l0 += ((long)t0.a + (long)t0.b) + it; }
     return (struct s4){(unsigned char)(((((0) & (g0))) >= (((g0) || (0))))), (int)(((((signed char)(g0))) >= (((0) >> ((g0) & 7)))))};
 }
-bool f3(unsigned _BitInt(32) p0, unsigned _BitInt(32) p1, long p2, signed char p3) {
+bool f3(unsigned _BitInt(32) p0, unsigned _BitInt(32) p1, long p2, signed char p3, unsigned char py) {
     unsigned char l0 = p2;
     unsigned _BitInt(32) l1 = p0;
     unsigned char l2 = ((1000) & (((p3) & (0))));
-    for (int it = 0; it < 3; it++) { struct s4 t1 = f5(); l1 += ((long)t1.a + (long)t1.b) + it; }
+    l0 += py + (((signed char)(p3)));
+    for (int it = 0; it < 3; it++) { struct s4 t1 = f5(((p3) != (g0))); l1 += ((long)t1.a + (long)t1.b) + it; }
     return ((int)(((7) << ((l0) & 7))));
 }
 struct s5 f2(unsigned char p0, unsigned long p1, unsigned _BitInt(32) p2) {

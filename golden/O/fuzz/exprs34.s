@@ -9,32 +9,32 @@ __zpabi_check__v0_3	EQU	$83
 __zpabi_check__v0_4	EQU	$84
 __zpabi_check__v0_5	EQU	$85
 __zpabi_check__v0_6	EQU	$86
-__zpabi_check__v1	EQU	$87
-__zpabi_check__v2	EQU	$88
-__zpabi_check__v3_0	EQU	$89
-__zpabi_check__v3_1	EQU	$8A
-__zpabi_check__v3_2	EQU	$8B
-__zpabi_check__v3_3	EQU	$8C
-__zpabi_check__v4_0	EQU	$8D
-__zpabi_check__v4_1	EQU	$8E
-__zpabi_check__v5	EQU	$8F
-__local_check__fail_1	EQU	$91
-__local_check__fail_0	EQU	$92
-__local_check__0	EQU	$93
-__local_check__1	EQU	$94
-__local_check__2	EQU	$95
-__local_check__3	EQU	$96
-__local_check__4	EQU	$97
-__local_check__5	EQU	$98
-__local_check__6	EQU	$99
-__local_check__7	EQU	$9A
-__local_check__8	EQU	$9B
-__local_check__9	EQU	$9C
-__local_check__10	EQU	$9D
-__local_check__11	EQU	$9E
+__zpabi_check__v2	EQU	$87
+__zpabi_check__v3_0	EQU	$88
+__zpabi_check__v3_1	EQU	$89
+__zpabi_check__v3_2	EQU	$8A
+__zpabi_check__v3_3	EQU	$8B
+__zpabi_check__v4_0	EQU	$8C
+__zpabi_check__v4_1	EQU	$8D
+__zpabi_check__v5	EQU	$8E
+__local_check__fail_1	EQU	$90
+__local_check__fail_0	EQU	$91
+__local_check__0	EQU	$92
+__local_check__1	EQU	$93
+__local_check__2	EQU	$94
+__local_check__3	EQU	$95
+__local_check__4	EQU	$96
+__local_check__5	EQU	$97
+__local_check__6	EQU	$98
+__local_check__7	EQU	$99
+__local_check__8	EQU	$9A
+__local_check__9	EQU	$9B
+__local_check__10	EQU	$9C
+__local_check__11	EQU	$9D
+__local_check__v1	EQU	$9E
 
 ; @zp-link-meta-begin
-; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v0_3,__zpabi_check__v0_4,__zpabi_check__v0_5,__zpabi_check__v0_6,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__10,__local_check__11,__local_check__12 indirect=false in_cycle=false
+; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v0_3,__zpabi_check__v0_4,__zpabi_check__v0_5,__zpabi_check__v0_6,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__10,__local_check__11,__local_check__v1,__local_check__12 indirect=false in_cycle=false param_regs=,,,,,,,Y,,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
@@ -46,6 +46,7 @@ __local_check__11	EQU	$9E
 check:
    SUBROUTINE
 
+   STY   __local_check__v1
    LDA   __zpabi_check__v2
    CMP   #$80
    BNE   .lb_skip@0
@@ -56,7 +57,7 @@ check:
    LDA   #$00
    STA   __local_check__fail_1
 .if_end@0:
-   LDA   __zpabi_check__v1
+   TYA
    BMI   .sx_neg@0
    LDA   #$00
    BEQ   .sx_done@1
@@ -64,7 +65,7 @@ check:
    LDA   #$FF
 .sx_done@1:
    STA   __local_check__11
-   LDA   __zpabi_check__v1
+   TYA
    BMI   .sx_neg@2
    LDA   #$00
    BEQ   .sx_done@3
@@ -75,7 +76,7 @@ check:
    STA   __local_check__9
    STA   __local_check__7
    LDA   __zpabi_check__v3_0
-   AND   __zpabi_check__v1
+   AND   __local_check__v1
    STA   HARGS
    LDA   __zpabi_check__v3_1
    AND   __local_check__10
@@ -194,7 +195,7 @@ check:
    STA   HARGS+2
    LDA   HARGS+15
    STA   HARGS+3
-   LDA   __zpabi_check__v1
+   LDA   __local_check__v1
    STA   HARGS+4
    LDA   __local_check__10
    STA   HARGS+5
@@ -286,7 +287,7 @@ check:
    LDA   #$FF
 .sx_done@20:
    STA   __local_check__1
-   LDA   __zpabi_check__v1
+   LDA   __local_check__v1
    CLC
    SBC   __zpabi_check__v3_0
    LDA   __local_check__10
@@ -338,7 +339,7 @@ check:
    STA   __local_check__3
    STA   __local_check__2
 .and_end@10:
-   LDA   __zpabi_check__v1
+   LDA   __local_check__v1
    STA   HARGS
    LDA   __local_check__11
    STA   HARGS+1
@@ -421,10 +422,10 @@ main:
    STA   __zpabi_check__v3_3
    STA   __zpabi_check__v4_0
    LDA   #$80
-   STA   __zpabi_check__v1
    STA   __zpabi_check__v2
    STA   __zpabi_check__v4_1
    LDA   #$01
    STA   __zpabi_check__v3_0
    STA   __zpabi_check__v5
+   LDY   #$80
    JMP   check

@@ -7,7 +7,7 @@ struct s5 { long a; unsigned char b; int c; };
 unsigned int g0 = 115;
 long g1 = 150;
 unsigned char g2 = 47;
-signed char f5(int * pp) {
+static signed char f5(int * pp) {
     long l0 = ((((g1) / ((g2) | 1))) | (((g0) | (0))));
     signed char l1 = ((((int)(g2))) / ((l0) | 1));
     unsigned char l2 = g0;
@@ -37,10 +37,11 @@ unsigned int f3(unsigned long p0, unsigned long p1, long p2) {
     g2 += l3;
     return ((((l2) * (l3))) + (((l1) << ((l1) & 7))));
 }
-struct s4 f2(void) {
+static struct s4 f2(unsigned char py) {
     int l0 = g2;
     unsigned char l1 = ((((l0) >= (g1))) % ((((g1) | (g2))) | 1));
     unsigned char l2 = ((((7) == (1))) == (((255) < (l0))));
+    l0 += py + (((g2) > (g1)));
     struct s4 r;
     r.a = (unsigned char)(((((g2) + (l1))) / ((((g2) - (g1))) | 1)));
     r.b = (int)(((((100) | (1000))) <= (g2)));
@@ -54,7 +55,7 @@ struct s4 f2(void) {
     int box5 = (int)(l0);
     for (int it = 0; it < 3; it++) l0 += (f5(&box5)) + it;
     l0 += box5;
-    struct s4 t0 = f2();
+    struct s4 t0 = f2(l0);
     l3 ^= ((long)t0.a + (long)t0.b);
     g1 += l3;
     return ((((32767) != (1000))) & (((l0) || (g2))));

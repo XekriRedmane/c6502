@@ -2,17 +2,17 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__zpabi_check_args__c	EQU	$80
-__zpabi_check_args__d	EQU	$81
-__zpabi_check_args__e	EQU	$82
-__zpabi_check_args__f	EQU	$83
-__zpabi_check_args__g	EQU	$84
-__zpabi_check_args__h	EQU	$85
+__zpabi_check_args__d	EQU	$80
+__zpabi_check_args__e	EQU	$81
+__zpabi_check_args__f	EQU	$82
+__zpabi_check_args__g	EQU	$83
+__zpabi_check_args__h	EQU	$84
+__local_check_args__c	EQU	$85
 __local_check_args__b	EQU	$86
 __local_check_args__a	EQU	$87
 
 ; @zp-link-meta-begin
-; def check_args params=__zpabi_check_args__a,__zpabi_check_args__b,__zpabi_check_args__c,__zpabi_check_args__d,__zpabi_check_args__e,__zpabi_check_args__f,__zpabi_check_args__g,__zpabi_check_args__h locals=__local_check_args__b,__local_check_args__a indirect=false in_cycle=false param_regs=A,X,,,,,,
+; def check_args params=__zpabi_check_args__a,__zpabi_check_args__b,__zpabi_check_args__c,__zpabi_check_args__d,__zpabi_check_args__e,__zpabi_check_args__f,__zpabi_check_args__g,__zpabi_check_args__h locals=__local_check_args__c,__local_check_args__b,__local_check_args__a indirect=false in_cycle=false param_regs=A,X,Y,,,,,
 ; item check_args section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -22,6 +22,7 @@ check_args:
 
    STA   __local_check_args__a
    STX   __local_check_args__b
+   STY   __local_check_args__c
    LDA   #$05
    CMP   __local_check_args__a
    BEQ   .if_end@0
@@ -37,7 +38,7 @@ check_args:
    RTS
 .if_end@1:
    LDA   #$75
-   CMP   __zpabi_check_args__c
+   CMP   __local_check_args__c
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03

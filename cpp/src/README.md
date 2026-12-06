@@ -242,9 +242,13 @@ C++ names.
 - **Arguments in A and X by default.** Under `-O`, a zp_abi function
   whose declaration names no register (`register`, `in_*`, or
   `zeropage(addr)` on a parameter) takes its leading integer and
-  pointer parameters in A and then X, as many whole ones as fit, and
-  the rest in slots (`default_param_registers` in
-  cpp/src/passes/abi_selection.cpp).
+  pointer parameters in A and then X, as many whole ones as fit, the
+  first one-byte integer parameter after them in Y, and the rest in
+  slots (`default_param_registers` in
+  cpp/src/passes/abi_selection.cpp). A `static` function takes the Y
+  parameter only when `y_param_pays` finds that its calls save more
+  bytes than it spends, and a routine at a fixed address never takes
+  one by default.
   `main` keeps its slots. Every unit decides it from the declaration,
   and the link metadata's `param_regs` records it.
 - **The `register` keyword** requests 6502-register placement,

@@ -19,30 +19,29 @@ DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
 __local_ai_choose_target__mode	EQU	$80
 __local_npc_move_ai__0	EQU	$80
-__zpabi_modify_current_stats__add	EQU	$80
+__local_shop_buy_handler__0	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_ai_choose_target__best_strength	EQU	$81
 __local_npc_move_ai__best_score	EQU	$81
-__local_shop_buy_handler__0	EQU	$81
+__local_shop_buy_handler__armor	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_display_shop__0	EQU	$82
 __local_npc_move_ai__dir	EQU	$82
-__local_shop_buy_handler__armor	EQU	$82
+__local_shop_buy_handler__1	EQU	$82
 __local_display_shop__1	EQU	$83
 __local_npc_move_ai__1	EQU	$83
-__local_shop_buy_handler__1	EQU	$83
+__local_shop_buy_handler__2	EQU	$83
 __local_display_shop__2	EQU	$84
 __local_find_nearest_event__nearest_dist	EQU	$84
-__local_shop_buy_handler__2	EQU	$84
+__local_shop_buy_handler__3	EQU	$84
 __local_display_shop__ev	EQU	$85
 __local_evaluate_direction__0	EQU	$85
-__local_shop_buy_handler__3	EQU	$85
+__local_shop_buy_handler__4	EQU	$85
 __local_display_shop__3	EQU	$86
 __local_evaluate_direction__test_pos	EQU	$86
 __local_find_nearest_event__1	EQU	$86
-__local_shop_buy_handler__4	EQU	$86
 __local_find_nearest_event__ev	EQU	$87
 __local_show_item__0	EQU	$87
 __local_evaluate_direction__2	EQU	$88
@@ -349,7 +348,7 @@ WAIT	EQU	$FCA8
 ; ext menu_game_settings_enter params=
 ; ext menu_other_options params=
 ; ext menu_see_your_lot params=
-; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,
+; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,Y
 ; ext next_group_member params=
 ; ext num_to_decimal params=__zpabi_num_to_decimal__value_0,__zpabi_num_to_decimal__value_1,__zpabi_num_to_decimal__out_0,__zpabi_num_to_decimal__out_1 param_regs=A,X,,
 ; ext pick_random_member params=
@@ -1128,10 +1127,9 @@ shop_buy_handler:
    LDA   #$3A
    RTS
 .if_end@56:
-   LDA   #$00
-   STA   __zpabi_modify_current_stats__add
-   LDX   SHOP_PRICE+1
    LDA   SHOP_PRICE
+   LDX   SHOP_PRICE+1
+   LDY   #$00
    JSR   modify_current_stats
    JSR   set_cursor_row21
    LDA   #$26

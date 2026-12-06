@@ -20,7 +20,6 @@ DISK_VM_ZP	EQU	$50
 __local_classify_entity_type__0	EQU	$80
 __local_draw_blink_alt__sprite	EQU	$80
 __zpabi_adjust_pc_count__m_0	EQU	$80
-__zpabi_modify_current_stats__add	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_classify_entity_type__e	EQU	$81
@@ -31,28 +30,28 @@ __zpabi_update_event_list__value_1	EQU	$81
 __local_classify_entity_type__1	EQU	$82
 __local_draw_char_at_pos__pos	EQU	$82
 __local_print_entity_name__1	EQU	$82
-__zpabi_adjust_pc_count__delta	EQU	$82
+__local_reorder_char__0	EQU	$82
 __local_find_entity_at_pos__link	EQU	$83
 __local_get_entity_fontchar__sprite	EQU	$83
-__local_reorder_char__0	EQU	$83
+__local_reorder_char__1	EQU	$83
 __local_find_entity_at_pos__ev	EQU	$84
 __local_get_entity_fontchar__0	EQU	$84
 __local_render_font_char_direct__0	EQU	$84
-__local_reorder_char__1	EQU	$84
+__local_reorder_char__link	EQU	$84
 __local_find_entity_at_pos__0	EQU	$85
 __local_get_entity_fontchar__e	EQU	$85
 __local_render_font_char_direct__1	EQU	$85
-__local_reorder_char__link	EQU	$85
+__local_reorder_char__2	EQU	$85
 __local_find_entity_at_pos__pos	EQU	$86
 __local_get_entity_fontchar__1	EQU	$86
 __local_render_font_char_direct__charset_sel	EQU	$86
-__local_reorder_char__2	EQU	$86
+__local_reorder_char__3	EQU	$86
 __local_appearance_to_fontchar__sprite	EQU	$87
-__local_reorder_char__3	EQU	$87
-__local_reorder_char__4	EQU	$88
-__local_reorder_char__5	EQU	$89
-__local_reorder_char__m	EQU	$8A
-__local_reorder_char__6	EQU	$8B
+__local_reorder_char__4	EQU	$87
+__local_reorder_char__5	EQU	$88
+__local_reorder_char__m	EQU	$89
+__local_reorder_char__6	EQU	$8A
+__local_adjust_pc_count__delta	EQU	$8E
 __local_adjust_pc_count__loc	EQU	$8F
 __local_adjust_pc_count__2	EQU	$90
 MENU_DESC_PTR	EQU	$C0
@@ -228,7 +227,7 @@ CLREOL	EQU	$FC9C
 WAIT	EQU	$FCA8
 
 ; @zp-link-meta-begin
-; def adjust_pc_count params=__zpabi_adjust_pc_count__loc_0,__zpabi_adjust_pc_count__loc_1,__zpabi_adjust_pc_count__m_0,__zpabi_adjust_pc_count__m_1,__zpabi_adjust_pc_count__delta locals=__local_adjust_pc_count__0,__local_adjust_pc_count__1,__local_adjust_pc_count__loc,__local_adjust_pc_count__2 indirect=false in_cycle=false param_regs=A,X,,,
+; def adjust_pc_count params=__zpabi_adjust_pc_count__loc_0,__zpabi_adjust_pc_count__loc_1,__zpabi_adjust_pc_count__m_0,__zpabi_adjust_pc_count__m_1,__zpabi_adjust_pc_count__delta locals=__local_adjust_pc_count__0,__local_adjust_pc_count__1,__local_adjust_pc_count__delta,__local_adjust_pc_count__loc,__local_adjust_pc_count__2 indirect=false in_cycle=false param_regs=A,X,,,Y
 ; def appearance_to_fontchar params=__zpabi_appearance_to_fontchar__appearance locals=__local_appearance_to_fontchar__sprite indirect=false in_cycle=false param_regs=A
 ; def classify_entity_type params=__zpabi_classify_entity_type__e_0,__zpabi_classify_entity_type__e_1 locals=__local_classify_entity_type__0,__local_classify_entity_type__e,__local_classify_entity_type__1 indirect=false in_cycle=false param_regs=A,X
 ; def draw_blink_alt params= locals=__local_draw_blink_alt__sprite indirect=false in_cycle=false
@@ -352,7 +351,7 @@ WAIT	EQU	$FCA8
 ; ext menu_game_settings_enter params=
 ; ext menu_other_options params=
 ; ext menu_see_your_lot params=
-; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,
+; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,Y
 ; ext npc_move_ai params=
 ; ext num_to_decimal params=__zpabi_num_to_decimal__value_0,__zpabi_num_to_decimal__value_1,__zpabi_num_to_decimal__out_0,__zpabi_num_to_decimal__out_1 param_regs=A,X,,
 ; ext pick_random_member params=
@@ -705,6 +704,7 @@ adjust_pc_count:
 
    STA   __local_adjust_pc_count__loc
    STX   __local_adjust_pc_count__2
+   STY   __local_adjust_pc_count__delta
    CPX   #>LOCATIONS
    BNE   .jcmp_skip@1
    CMP   #<LOCATIONS
@@ -716,7 +716,7 @@ adjust_pc_count:
    BCS   .if_end@26
    LDY   #$08
    LDA   (__local_adjust_pc_count__loc),Y
-   ADC   __zpabi_adjust_pc_count__delta
+   ADC   __local_adjust_pc_count__delta
    STA   (__local_adjust_pc_count__loc),Y
 .if_end@26:
    RTS
@@ -734,9 +734,8 @@ reorder_char:
    STA   __zpabi_adjust_pc_count__m_0
    LDA   __local_reorder_char__6
    STA   __zpabi_adjust_pc_count__m_1
-   LDA   #$FF
-   STA   __zpabi_adjust_pc_count__delta
    LDA   __local_reorder_char__0
+   LDY   #$FF
    JSR   adjust_pc_count
    LDA   __local_reorder_char__0
    CLC
@@ -786,9 +785,8 @@ reorder_char:
    STA   __zpabi_adjust_pc_count__m_0
    LDA   __local_reorder_char__6
    STA   __zpabi_adjust_pc_count__m_1
-   LDA   #$01
-   STA   __zpabi_adjust_pc_count__delta
    LDA   __local_reorder_char__0
+   LDY   #$01
    JSR   adjust_pc_count
    LDA   __local_reorder_char__0
    CLC

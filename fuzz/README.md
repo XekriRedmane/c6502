@@ -144,6 +144,19 @@ from a stream of their own, `srng`. The first member's value is the
 expression the function would return if it returned a scalar, so the
 rest of the seed's program is the same as without them.
 
+Under `-O`, the first one-byte parameter that a declaration leaves
+out of A and X arrives in Y
+([calling_conventions.md](../docs/calling_conventions.md), "Arguments
+in A, X, Y, and zero-page bytes"). To give that convention more
+cases, half the functions with a pointer parameter take it first, so
+that it fills A and X, about 30% of the functions take an extra
+`unsigned char py` after their other parameters, and about 30% are
+`static`, whose calls the compiler weighs before passing such a
+parameter in Y. `py` never gets `register`, since drawing for it
+would move the older choices' draws. Those choices, the argument each call passes for `py`, and the
+expression a body adds it to come from a stream of their own,
+`yrng`.
+
 In half the seeds that have `rec`, it keeps a 1-byte and a 4-byte
 local live across its recursive call, marked
 `[[c6502::save_hardware_stack]]`, so it gets a private pool and saves

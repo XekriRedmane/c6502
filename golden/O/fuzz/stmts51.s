@@ -7,15 +7,14 @@ z4	EQU	$28
 z5	EQU	$29
 g1	EQU	$2A
 __zpabi_f14__p16_0	EQU	$80
-__zpabi_f23__p25	EQU	$80
+__zpabi_f23__p26	EQU	$80
 __zpabi_f14__p16_1	EQU	$81
-__zpabi_f23__p26	EQU	$81
+__zpabi_f23__pp27_0	EQU	$81
 __zpabi_f14__p17_0	EQU	$82
-__zpabi_f23__pp27_0	EQU	$82
+__zpabi_f23__pp27_1	EQU	$82
 __zpabi_f14__p17_1	EQU	$83
-__zpabi_f23__pp27_1	EQU	$83
+__local_f23__1	EQU	$84
 __zpabi_f14__pp18_0	EQU	$84
-__local_f23__1	EQU	$85
 __zpabi_f14__pp18_1	EQU	$85
 __zpabi_mix__v_0	EQU	$86
 __zpabi_mix__v_1	EQU	$87
@@ -43,7 +42,7 @@ __local_mix__3	EQU	$9F
 ; @zp-link-meta-begin
 ; def f10 params= locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__4 indirect=false in_cycle=false
 ; def f14 params=__zpabi_f14__p15,__zpabi_f14__p16_0,__zpabi_f14__p16_1,__zpabi_f14__p17_0,__zpabi_f14__p17_1,__zpabi_f14__pp18_0,__zpabi_f14__pp18_1 locals=__local_f14__l21,__local_f14__0,__local_f14__1 indirect=false in_cycle=false param_regs=A,,,,,,
-; def f23 params=__zpabi_f23__p24_0,__zpabi_f23__p24_1,__zpabi_f23__p25,__zpabi_f23__p26,__zpabi_f23__pp27_0,__zpabi_f23__pp27_1 locals=__local_f23__0,__local_f23__1 indirect=false in_cycle=false param_regs=A,X,,,,
+; def f23 params=__zpabi_f23__p24_0,__zpabi_f23__p24_1,__zpabi_f23__p25,__zpabi_f23__p26,__zpabi_f23__pp27_0,__zpabi_f23__pp27_1 locals=__local_f23__0,__local_f23__1 indirect=false in_cycle=false param_regs=A,X,Y,,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
@@ -591,14 +590,14 @@ main:
    STX   __local_main__0
    SEC
    SBC   g1
-   STA   __local_main__2
+   STA   __local_main__3
    LDA   __local_main__0
    SBC   g1+1
    TAX
    LDA   __local_main__l32
    SEC
    SBC   ga6+6
-   STA   __zpabi_f23__p25
+   STA   __local_main__2
    JSR   f14@run2
    LDY   #$00
    LDA   (DPTR),Y
@@ -612,7 +611,8 @@ main:
    STA   __zpabi_f23__pp27_0
    LDA   #>__local_main__l31
    STA   __zpabi_f23__pp27_1
-   LDA   __local_main__2
+   LDA   __local_main__3
+   LDY   __local_main__2
    JSR   f23
    LDA   gs7+3
    STA   __local_main__1

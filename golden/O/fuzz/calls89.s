@@ -28,7 +28,7 @@ __local_rec__4	EQU	$84
 ; item g0 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g1 size=4 at=auto def=true init=$10,$00,$00,$00 weight=26
-; zp g2 size=2 at=auto def=true init=$6A,$00 weight=8
+; zp g2 size=2 at=auto def=true init=$6A,$00 weight=9
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
 
@@ -267,7 +267,7 @@ f2:
 f1:
    SUBROUTINE
 
-   ; prologue: 5 arg bytes, 9 local bytes, 9 callee-saved bytes
+   ; prologue: 6 arg bytes, 9 local bytes, 9 callee-saved bytes
    SEC
    LDA   SSP
    SBC   #$0B
@@ -314,13 +314,13 @@ f1:
    STA   (FP),Y
 
    LDA   g1
-   STA   $C8
+   STA   $C1
    LDA   g1+1
-   STA   $C7
+   STA   $C0
    LDA   g1+2
-   STA   $C6
+   STA   $C8
    LDA   g1+3
-   STA   $C5
+   STA   $C7
    LDY   #$0C
    LDA   (FP),Y
    BMI   .sx_neg@1
@@ -384,6 +384,28 @@ f1:
    LDA   #$01
 .cmp_end@6:
    STA   $C2
+   LDY   #$11
+   LDA   (FP),Y
+   CLC
+   LDY   #$0D
+   ADC   (FP),Y
+   STA   $81
+   LDA   #$00
+   INY
+   ADC   (FP),Y
+   STA   $80
+   LDA   $C1
+   CLC
+   ADC   $81
+   STA   $C6
+   LDA   $C0
+   ADC   $80
+   STA   $C5
+   BCC   .carry_inc@1
+   INC   $C8
+   BNE   .carry_inc@1
+   INC   $C7
+.carry_inc@1:
    LDA   #<f2
    STA   $C3
    LDA   #>f2
@@ -438,16 +460,16 @@ f1:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   $C8
+   LDA   $C6
    LDY   #$01
    STA   (SSP),Y
-   LDA   $C7
-   INY
-   STA   (SSP),Y
-   LDA   $C6
-   INY
-   STA   (SSP),Y
    LDA   $C5
+   INY
+   STA   (SSP),Y
+   LDA   $C8
+   INY
+   STA   (SSP),Y
+   LDA   $C7
    INY
    STA   (SSP),Y
    LDA   $84
@@ -527,17 +549,17 @@ f1:
 .sx_done@10:
    STA   $81
    STA   $80
-   LDA   $C8
+   LDA   $C6
    CLC
    ADC   $83
    STA   $83
-   LDA   $C7
+   LDA   $C5
    ADC   $82
    STA   $82
-   LDA   $C6
+   LDA   $C8
    ADC   $81
    STA   $81
-   LDA   $C5
+   LDA   $C7
    ADC   $80
    STA   $80
    LDA   $83
@@ -589,7 +611,7 @@ f1:
    STA   $C8
    CLC
    LDA   FP
-   ADC   #$10
+   ADC   #$11
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -610,7 +632,7 @@ f1:
 f0:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 4 local bytes, 4 callee-saved bytes
+   ; prologue: 1 arg bytes, 4 local bytes, 4 callee-saved bytes
    SEC
    LDA   SSP
    SBC   #$06
@@ -697,9 +719,9 @@ f0:
    ORA   $80
    STA   $C0
    LDA   g0
-   STA   $82
-   LDA   g0+1
    STA   $83
+   LDA   g0+1
+   STA   $84
    LDA   g1
    STA   $81
    LDA   g1+1
@@ -710,20 +732,22 @@ f0:
    CPX   #$00
    BEQ   .shift_done@14
 .shift_loop@13:
-   ASL   $82
-   ROL   $83
+   ASL   $83
+   ROL   $84
    DEX
    BNE   .shift_loop@13
 .shift_done@14:
    LDA   g2
    ORA   $81
-   STA   $81
+   STA   $82
    LDA   g2+1
    ORA   $80
+   STA   $81
+   LDA   g2
    STA   $80
    SEC
    LDA   SSP
-   SBC   #$05
+   SBC   #$06
    STA   SSP
    LDA   SSP+1
    SBC   #$00
@@ -731,10 +755,13 @@ f0:
    LDA   #$FF
    LDY   #$01
    STA   (SSP),Y
-   LDA   $82
+   LDA   $83
    INY
    STA   (SSP),Y
-   LDA   $83
+   LDA   $84
+   INY
+   STA   (SSP),Y
+   LDA   $82
    INY
    STA   (SSP),Y
    LDA   $81
@@ -794,7 +821,7 @@ f0:
    STA   $C3
    CLC
    LDA   FP
-   ADC   #$06
+   ADC   #$07
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -838,6 +865,16 @@ main:
    INY
    STA   (FP),Y
 
+   SEC
+   LDA   SSP
+   SBC   #$01
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   #$A0
+   DEY
+   STA   (SSP),Y
    JSR   f0
    LDA   #$00
    ROL

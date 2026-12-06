@@ -29,20 +29,22 @@ struct s3 f2(int p0, long p1, long p2) {
     r.a = (int)(32767);
     return r;
 }
-int f1(unsigned char p0, signed char p1, unsigned long p2, long p3) {
+int f1(unsigned char p0, signed char p1, unsigned long p2, long p3, unsigned char py) {
     unsigned int l0 = (-((p1) ^ (g0)));
     signed char l1 = g1;
     long l2 = (((~1000)) - (((g1) * (p3))));
+    l0 += py + (g0);
     return l0;
 }
-struct s4 f0(int p0, register unsigned char p1, long p2, unsigned long p3) {
+struct s4 f0(int p0, register unsigned char p1, long p2, unsigned long p3, unsigned char py) {
     unsigned _BitInt(18) l0 = 2;
     unsigned char l1 = (~((p2) / ((255) | 1)));
+    l0 += py + (((1) <= (p2)));
     for (int it = 0; it < 3; it++) { struct s3 t0 = f2(((p1) / ((p3) | 1)), ((1) + (g0)), p0); l1 += ((long)t0.a) + it; }
     return (struct s4){(unsigned char)(p2), (int)(((((p1) || (p3))) & (((l1) / ((g1) | 1)))))};
 }
 int main(void) {
-    struct s4 m = f0(273, 104, 74, 264);
+    struct s4 m = f0(273, 104, 74, 264, 223);
     long r = ((long)m.a + (long)m.b);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));

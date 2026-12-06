@@ -26,9 +26,6 @@ PADDLE_VALUES	EQU	$65
 __local_access_hi_score_data_from_disk__0	EQU	$80
 __local_compress_and_save_level_data__0	EQU	$80
 __local_load_level__sprite	EQU	$80
-__zpabi_draw_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_erase_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_play_note__y	EQU	$80
 __local_compress_and_save_level_data__1	EQU	$81
 __local_load_level__dst	EQU	$81
 __local_access_hi_score_data_from_disk__differ	EQU	$82
@@ -70,6 +67,7 @@ DEMO_MOVE	EQU	$AA
 DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
+__local_enable_next_level_ladders__0	EQU	$AE
 __local_access_compressed_level_data__1	EQU	$AF
 __local_enable_next_level_ladders__1	EQU	$AF
 __local_access_compressed_level_data__2	EQU	$B0
@@ -159,12 +157,12 @@ DISK_IO	EQU	$C088
 ; ext cold_start params=
 ; ext detect_lack_of_joystick params=
 ; ext draw_guard_sprite params=__zpabi_draw_guard_sprite__sprite param_regs=A
-; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,
+; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,Y
 ; ext draw_sprite_page1 params=__zpabi_draw_sprite_page1__sprite param_regs=A
 ; ext draw_sprite_page2 params=__zpabi_draw_sprite_page2__sprite param_regs=A
 ; ext editor_command_loop params=
 ; ext erase_guard params=
-; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,
+; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,Y
 ; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
 ; ext handle_timers params=
 ; ext hi_score_screen params=
@@ -177,7 +175,7 @@ DISK_IO	EQU	$C088
 ; ext move_guards params=
 ; ext move_player params=
 ; ext newline params=
-; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,
+; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,Y
 ; ext play_sound params= carry=true
 ; ext put_char params=__zpabi_put_char__c param_regs=A
 ; ext put_digit params=__zpabi_put_digit__digit param_regs=A
@@ -727,9 +725,10 @@ enable_next_level_ladders:
    LDY   HALF_SCREEN_COL_TABLE,X
    LDX   __local_enable_next_level_ladders__5
    LDA   SCREEN_ROW_TABLE,X
-   STA   __zpabi_draw_sprite_at_pixel_coords__row
+   STA   __local_enable_next_level_ladders__0
    TYA
    TAX
+   LDY   __local_enable_next_level_ladders__0
    LDA   #$03
    JSR   draw_sprite_at_pixel_coords
    LDX   __local_enable_next_level_ladders__n

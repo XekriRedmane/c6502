@@ -2,13 +2,13 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__zpabi_interlace_blit_p1__zp_blit_x_start	EQU	$80
-__zpabi_interlace_blit_p1__zp_blit_x_end	EQU	$81
+__zpabi_interlace_blit_p1__zp_blit_x_end	EQU	$80
+__local_interlace_blit_p1__x	EQU	$82
 __local_interlace_blit_p1__zp_blit_src	EQU	$83
 __local_interlace_blit_p1__1	EQU	$84
 
 ; @zp-link-meta-begin
-; def interlace_blit_p1 params=__zpabi_interlace_blit_p1__zp_blit_src_0,__zpabi_interlace_blit_p1__zp_blit_src_1,__zpabi_interlace_blit_p1__zp_blit_x_start,__zpabi_interlace_blit_p1__zp_blit_x_end locals=__local_interlace_blit_p1__0,__local_interlace_blit_p1__zp_blit_src,__local_interlace_blit_p1__1 indirect=false in_cycle=false param_regs=A,X,,
+; def interlace_blit_p1 params=__zpabi_interlace_blit_p1__zp_blit_src_0,__zpabi_interlace_blit_p1__zp_blit_src_1,__zpabi_interlace_blit_p1__zp_blit_x_start,__zpabi_interlace_blit_p1__zp_blit_x_end locals=__local_interlace_blit_p1__0,__local_interlace_blit_p1__x,__local_interlace_blit_p1__zp_blit_src,__local_interlace_blit_p1__1 indirect=false in_cycle=false param_regs=A,X,Y,
 ; item interlace_blit_p1 section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -18,10 +18,11 @@ interlace_blit_p1:
 
    STA   __local_interlace_blit_p1__zp_blit_src
    STX   __local_interlace_blit_p1__1
+   STY   __local_interlace_blit_p1__x
+   TYA
    LDY   #$00
-   LDX   __zpabi_interlace_blit_p1__zp_blit_x_start
-.loop@0_start:
-   CPX   #$28
+.vthread@0:
+   CMP   #$28
    BCC   .if_else@1
    TYA
    CLC
@@ -30,6 +31,7 @@ interlace_blit_p1:
    JMP   .if_end@0
 .if_else@1:
    LDA   (__local_interlace_blit_p1__zp_blit_src),Y
+   LDX   __local_interlace_blit_p1__x
    STA   $20A8,X
    STA   $2328,X
    STA   $21D0,X
@@ -205,9 +207,10 @@ interlace_blit_p1:
    STA   $2BD0,X
    INY
 .if_end@0:
-   DEX
-   CPX   __zpabi_interlace_blit_p1__zp_blit_x_end
+   DEC   __local_interlace_blit_p1__x
+   LDA   __local_interlace_blit_p1__x
+   CMP   __zpabi_interlace_blit_p1__zp_blit_x_end
    BEQ   .lb_skip@0
-   JMP   .loop@0_start
+   JMP   .vthread@0
 .lb_skip@0:
    RTS

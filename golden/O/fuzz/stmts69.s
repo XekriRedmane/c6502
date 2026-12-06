@@ -12,31 +12,31 @@ __zpabi_f14__p16_1	EQU	$81
 __zpabi_f6__p8_1	EQU	$81
 __zpabi_f14__p16_2	EQU	$82
 __zpabi_f14__p16_3	EQU	$83
-__zpabi_f14__p17	EQU	$84
-__zpabi_mix__v_0	EQU	$85
-__zpabi_mix__v_1	EQU	$86
-__zpabi_mix__v_2	EQU	$87
-__zpabi_mix__v_3	EQU	$88
-__local_f14__0	EQU	$89
-__local_f6__w12	EQU	$89
-__local_f14__1	EQU	$8A
-__local_f6__i11	EQU	$8A
-__local_main__2	EQU	$8B
-__local_main__3	EQU	$8C
-__local_main__4	EQU	$8D
-__local_main__5	EQU	$8E
-__local_main__i24	EQU	$8F
-__local_main__l21	EQU	$90
-__local_main__6	EQU	$91
-__local_main__7	EQU	$92
-__local_main__8	EQU	$93
-__local_mix__0	EQU	$94
-__local_mix__1	EQU	$95
-__local_mix__2	EQU	$96
-__local_mix__3	EQU	$97
+__zpabi_mix__v_0	EQU	$84
+__zpabi_mix__v_1	EQU	$85
+__zpabi_mix__v_2	EQU	$86
+__zpabi_mix__v_3	EQU	$87
+__local_f14__0	EQU	$88
+__local_f6__w12	EQU	$88
+__local_f14__1	EQU	$89
+__local_f6__i11	EQU	$89
+__local_f14__p17	EQU	$8A
+__local_main__2	EQU	$8A
+__local_main__3	EQU	$8B
+__local_main__4	EQU	$8C
+__local_main__5	EQU	$8D
+__local_main__i24	EQU	$8E
+__local_main__l21	EQU	$8F
+__local_main__6	EQU	$90
+__local_main__7	EQU	$91
+__local_main__8	EQU	$92
+__local_mix__0	EQU	$93
+__local_mix__1	EQU	$94
+__local_mix__2	EQU	$95
+__local_mix__3	EQU	$96
 
 ; @zp-link-meta-begin
-; def f14 params=__zpabi_f14__p15,__zpabi_f14__p16_0,__zpabi_f14__p16_1,__zpabi_f14__p16_2,__zpabi_f14__p16_3,__zpabi_f14__p17 locals=__local_f14__0,__local_f14__1 indirect=false in_cycle=false param_regs=A,,,,,
+; def f14 params=__zpabi_f14__p15,__zpabi_f14__p16_0,__zpabi_f14__p16_1,__zpabi_f14__p16_2,__zpabi_f14__p16_3,__zpabi_f14__p17 locals=__local_f14__0,__local_f14__1,__local_f14__p17 indirect=false in_cycle=false param_regs=A,,,,,Y
 ; def f6 params=__zpabi_f6__p7_0,__zpabi_f6__p7_1,__zpabi_f6__p8_0,__zpabi_f6__p8_1 locals=__local_f6__w12,__local_f6__i11,__local_f6__0,__local_f6__1 indirect=false in_cycle=false param_regs=A,X,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
@@ -259,6 +259,7 @@ f6:
 f14:
    SUBROUTINE
 
+   STY   __local_f14__p17
    LDA   __zpabi_f14__p16_0
    SEC
    SBC   g1
@@ -273,7 +274,7 @@ f14:
    LDA   __local_f14__0
    ADC   #$00
    JSR   fin0@run0
-   LDA   __zpabi_f14__p17
+   LDA   __local_f14__p17
    AND   #$07
    CMP   #$03
    BEQ   .case@13

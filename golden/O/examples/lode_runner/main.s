@@ -25,11 +25,8 @@ GUARD_PATTERNS	EQU	$60
 GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
 __local_init_game_data__n	EQU	$80
-__zpabi_draw_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_erase_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_play_note__y	EQU	$80
-__zpabi_poll_inputs__y	EQU	$80
-__local_poll_inputs__x	EQU	$83
+__local_poll_inputs__y	EQU	$81
+__local_poll_inputs__x	EQU	$82
 GAME_COLNUM	EQU	$85
 GAME_ROWNUM	EQU	$86
 DRAW_PAGE	EQU	$87
@@ -134,7 +131,7 @@ DISK_IO	EQU	$C088
 ; def long_delay params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def play_level params= locals= indirect=false in_cycle=false carry=true
-; def poll_inputs params=__zpabi_poll_inputs__mode,__zpabi_poll_inputs__x,__zpabi_poll_inputs__y locals=__local_poll_inputs__mode,__local_poll_inputs__y,__local_poll_inputs__x indirect=false in_cycle=false param_regs=A,X, changes=__zpabi_poll_inputs__y
+; def poll_inputs params=__zpabi_poll_inputs__mode,__zpabi_poll_inputs__x,__zpabi_poll_inputs__y locals=__local_poll_inputs__mode,__local_poll_inputs__y,__local_poll_inputs__x indirect=false in_cycle=false param_regs=A,X,Y
 ; def reset_game params= locals=__local_reset_game__0,__local_reset_game__p_0,__local_reset_game__p_1,__local_reset_game__1,__local_reset_game__2,__local_reset_game__row indirect=false in_cycle=false
 ; def show_hi_scores params= locals= indirect=false in_cycle=false
 ; def start_at_level_1 params= locals= indirect=false in_cycle=false
@@ -156,13 +153,13 @@ DISK_IO	EQU	$C088
 ; ext compress_and_save_level_data params=
 ; ext detect_lack_of_joystick params=
 ; ext draw_guard_sprite params=__zpabi_draw_guard_sprite__sprite param_regs=A
-; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,
+; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,Y
 ; ext draw_sprite_page1 params=__zpabi_draw_sprite_page1__sprite param_regs=A
 ; ext draw_sprite_page2 params=__zpabi_draw_sprite_page2__sprite param_regs=A
 ; ext editor_command_loop params=
 ; ext enable_next_level_ladders params=
 ; ext erase_guard params=
-; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,
+; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,Y
 ; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
 ; ext handle_timers params=
 ; ext hi_score_screen params=
@@ -174,7 +171,7 @@ DISK_IO	EQU	$C088
 ; ext move_guards params=
 ; ext move_player params=
 ; ext newline params=
-; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,
+; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,Y
 ; ext play_sound params= carry=true
 ; ext put_char params=__zpabi_put_char__c param_regs=A
 ; ext put_digit params=__zpabi_put_digit__digit param_regs=A
@@ -323,6 +320,7 @@ poll_inputs:
    SUBROUTINE
 
    STX   __local_poll_inputs__x
+   STY   __local_poll_inputs__y
 .loop@0_start:
    CMP   #$CB
    BEQ   .if_end@4
@@ -339,7 +337,7 @@ poll_inputs:
 .if_end@5:
    DEC   __local_poll_inputs__x
    BNE   .if_end@10
-   DEC   __zpabi_poll_inputs__y
+   DEC   __local_poll_inputs__y
    BNE   .if_end@10
    DEC   GAME_ROWNUM
    BEQ   .loop@0_break
@@ -392,9 +390,8 @@ main:
    LDA   TXTPAGE1
    LDA   HIRES
    LDA   KBDSTRB
-   LDA   #$02
-   STA   __zpabi_poll_inputs__y
    LDX   #$22
+   LDY   #$02
    LDA   #$CA
    JMP   poll_inputs
 
@@ -467,10 +464,9 @@ long_delay:
    JSR   wait_key
    LDA   #$03
    STA   GAME_ROWNUM
-   LDA   #$FF
-   STA   __zpabi_poll_inputs__y
-   LDX   #$FF
    LDA   INPUT_MODE
+   LDX   #$FF
+   LDY   #$FF
    JMP   poll_inputs
 
 append_level_cleared_note:

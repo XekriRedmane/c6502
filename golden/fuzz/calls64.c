@@ -1,13 +1,15 @@
 unsigned _BitInt(7) g0 = 137;
-unsigned long f5(long p0, unsigned long p1, unsigned _BitInt(19) p2, int p3, int * pp) {
+unsigned long f5(int * pp, long p0, unsigned long p1, unsigned _BitInt(19) p2, int p3, unsigned char py) {
     unsigned int l0 = ((7) - (((p1) >> ((p1) & 7))));
     int l1 = g0;
     *pp += (int)(p2);
+    l0 += py + (((1000) * (3)));
     return (((((*pp)) - (p0))) < (((p2) && (1))));
 }
-unsigned _BitInt(19) f4(register unsigned int p0, long p1, int p2) {
+static unsigned _BitInt(19) f4(register unsigned int p0, long p1, int p2, unsigned char py) {
     unsigned _BitInt(7) l0 = ((((int)(p2))) < (((p1) * (g0))));
     long l1 = p2;
+    l0 += py + (((1000) > (1000)));
     return l1;
 }
 signed char f3(long p0, unsigned int p1, unsigned int p2, unsigned char p3) {
@@ -20,7 +22,7 @@ signed char f2(int * pp) {
     *pp += (int)(g0);
     return l0;
 }
-unsigned _BitInt(7) f1(unsigned int p0, signed char p1, unsigned char p2) {
+static unsigned _BitInt(7) f1(unsigned int p0, signed char p1, unsigned char p2) {
     unsigned _BitInt(7) l0 = ((((p1) << ((p2) & 7))) < (((g0) + (p1))));
     unsigned long l1 = ((7) == (((7) << ((255) & 7))));
     unsigned long l2 = g0;

@@ -191,7 +191,7 @@ int main() {
 }
 )c") == PipelineReturns{5, 5});
   // The same compare on a parameter, at 2 bytes. Bit i of the result is
-  // `(unsigned int)c >= 5u` for the i-th value of c.
+  // `(unsigned int)c >= 5u` for c = vals[i].
   CHECK(both_paths(R"c(#include <stdint.h>
 int8_t vals[] = {-3, 3, 5, 127, -128, -1, 0};
 static int ge5(int8_t c) { if ((unsigned int)c >= 5u) return 1; return 0; }

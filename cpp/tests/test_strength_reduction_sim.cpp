@@ -140,8 +140,9 @@ TEST_CASE("strength_reduction sim: a byte remainder by 1 stores one byte of zero
   // YARPGen's seed 70485, reduced. The divisor folds to 1 and the
   // remainder narrows to a byte. Its zero was a 2-byte `ConstUInt`,
   // which copy propagation moved into the store, so the store cleared
-  // arr_13[2] as well as arr_13[1]. Digit i of the result in base 3 is
-  // whether arr_13[i] is still 105.
+  // arr_13[2] as well as arr_13[1]. The result has one base-3 digit per
+  // element, arr_13[0] most significant, which is 1 when the element
+  // still holds 105.
   CHECK(both_paths(R"c(signed char var_8 = -118;
 unsigned char var_11 = 147;
 unsigned char arr_9[6] = {88, 88, 88, 88, 88, 88};

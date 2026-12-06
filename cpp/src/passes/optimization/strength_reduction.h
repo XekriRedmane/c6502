@@ -23,8 +23,9 @@ namespace strength_reduction {
 std::optional<int> scalar_int_size(const c99_ast::Type_data_type& t);
 
 // Returns the TAC zero constant of the c99 type `t`'s width and
-// signedness, or none for a qualified type. A byte type gives a byte
-// constant, since the narrowing passes leave arithmetic on bytes.
+// signedness, or none when `t` isn't an unqualified standard integer
+// type. A byte type gives a byte constant, since the narrowing passes
+// leave arithmetic on bytes.
 std::optional<tac_ast::Type_const> zero_for_c99_type(const c99_ast::Type_data_type& t);
 
 // `value` as `2^a + 2^b` or `2^a - 2^b` with a > b >= 0.

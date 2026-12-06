@@ -267,8 +267,9 @@ std::optional<Pair> try_narrow_compare(const ir::Type_val& src1, const ir::Type_
   return std::nullopt;
 }
 
-// Returns whether `tac_to_asm` lowers an ordering of `val` as unsigned
-// (`Translator::is_unsigned_val`), which it does when either operand is.
+// Returns whether `Translator::is_unsigned_val` in `tac_to_asm` counts
+// `val` as unsigned. `tac_to_asm` lowers an ordering as unsigned when
+// either of its operands is unsigned.
 bool is_unsigned_operand(const ir::Type_val& val, const SymbolTable& symbols) {
   if (const auto* c = std::get_if<ir::Constant>(&val)) {
     const std::optional<bit_precise::ConstLayout> layout =

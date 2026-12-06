@@ -72,5 +72,17 @@ program dng 0x8956
 program spa 0x8956
 
 program gen 0x8956
+gen_main.c    gen  OVERLAY_ENTRY  STR_SEX
+-             gen  SAVE_SIG                      # no code reads it; the length is compared with immediates
+gen_main.c    gen  PLR_TEMPLATE
+gen_format.c  gen  FORMAT_ENTRY   WRITE_VOLDIR
+gen_main.c    gen  PROMPT_LINE    CLEAR_LINES
+gen_format.c  gen  RDBLK_PARAM    FMT_UNIT
+-             gen  ZP_SAVE                       # the C formatter keeps no scratch in zero page, so nothing is saved
+gen_main.c    gen  BORDER_DRAW    HOME_CURSOR
+gen_image.c   gen  GAME_IMAGE     IMG_PLAYER
+gen_format.c  gen  FORMAT_VOLUME  RW_BSS
+-             gen  PRO_PARAM                     # bytes no code reads
+gen_rwts.c    gen  RWTS_FORMAT    RW_SEEKDLT
 
 program tm 0x8956

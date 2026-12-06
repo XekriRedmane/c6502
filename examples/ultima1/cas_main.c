@@ -170,13 +170,7 @@ void cas_death(void)
             break;
         disk_prompt(DISK_ULTIMA);
     }
-    /* TODO: compiler bug. The assignment CASTLE_MAP = *TCMAPS_DIR[record]
-     * of the 768-byte struct stops the compiler with "offset 256 out of
-     * range for 6502" under -O, so the copy is a loop over the bytes. */
-    const uint8_t *src = (const uint8_t *)TCMAPS_DIR[record];
-    uint8_t *dst = (uint8_t *)&CASTLE_MAP;
-    for (uint16_t i = 0; i < sizeof CASTLE_MAP; i++)
-        dst[i] = src[i];
+    CASTLE_MAP = *TCMAPS_DIR[record];
     map_draw();
     for (;;) {
         if (player.stats[STAT_HITS] == 0 || player.food == 0)

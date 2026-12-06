@@ -664,7 +664,9 @@ These run on the whole program, outside `PhaseDriver`, from
 - `sret_elision.h` — `elide_sret_copies`. It runs in `optimized_tac`
   right after `optimize_program`, on non-SSA TAC. A call's hidden
   pointer to a temporary that is then copied into a local becomes the
-  local's address (docs/optimizations/sret_elision.md).
+  local's address, and a returned local whose every mention it can
+  rewrite moves into the caller's storage, reached through the
+  function's own hidden pointer (docs/optimizations/sret_elision.md).
 - `dispatch_pointer_array.h` — `dispatch_const_pointer_arrays`. It runs
   right after `elide_sret_copies`, on non-SSA TAC. It
   recognizes the `Binary(LeftShift|Multiply, i, 1|2) + IndexedLoad(arr,

@@ -21,7 +21,10 @@ tac_ast::Program translate_for_codegen(c99_ast::Program& prog, SymbolTable& symb
 // unoptimized TAC `tac` and returns the TAC that code generation lowers:
 // the tables of row addresses, the TAC optimizer, the elision of the
 // copies of struct results, the dispatch of small const-pointer arrays,
-// and the split tables. Each may add symbols to `symbols`.
-tac_ast::Program optimized_tac(tac_ast::Program tac, SymbolTable& symbols, const TypeTable& types);
+// and the split tables. Each may add symbols to `symbols`. `c99` is the
+// program `tac` was translated from, which the choice of each function's
+// calling convention reads.
+tac_ast::Program optimized_tac(tac_ast::Program tac, SymbolTable& symbols, const TypeTable& types,
+                               const c99_ast::Program& c99);
 
 }  // namespace c6502::passes

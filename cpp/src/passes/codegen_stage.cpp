@@ -253,7 +253,7 @@ StageResult codegen(StageTables& tables, const CodegenOptions& options) {
     return out;
   }
   const tac_ast::Program unoptimized = tac;
-  tac = optimized_tac(std::move(tac), tables.symbols, tables.types);
+  tac = optimized_tac(std::move(tac), tables.symbols, tables.types, tables.c99);
   out = optimized_stage(unoptimized, tac, tables, options.emit);
   out.tac = std::move(tac);
   return out;

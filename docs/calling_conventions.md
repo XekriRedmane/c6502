@@ -100,7 +100,9 @@ the members from the temporary. The temporary lives until the end of
 the full expression, so `f().m = 1` is rejected.
 
 Under `-O`, `s = f(...)` passes the address of `s` itself when `s` is
-a local whose address isn't taken ([struct results written in
+a local whose address isn't taken, and a function that returns a
+local can keep that local in its caller's storage, so that `return s`
+copies nothing ([struct results written in
 place](optimizations/sret_elision.md)).
 
 Under zp_abi, the hidden pointer is the function's first parameter,

@@ -451,7 +451,7 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [Static const reads](static_const_fold.md). Replaces reads of static const scalars, including fixed-address const pointers, with their values.
 - [Store X or Y directly](via_a_store_fold.md). Turns `TXA; STA M` into `STX M` (and TYA into STY) when A is dead, and copies bytes and constants through X or Y while A holds a value.
 - [Strength reduction](strength_reduction.md). Rewrites multiply, divide, and modulo by constants as shifts, masks, adds, or copies.
-- [Struct results written in place](sret_elision.md). Passes a local's address as the hidden pointer of a call that returns a struct into it.
+- [Struct results written in place](sret_elision.md). Passes a local's address as the hidden pointer of a call that returns a struct into it, and keeps a returned local in the caller's storage.
 - [Subtract-and-test fusion](sub1_test_zero_peephole.md). Drops `LDA #0; CMP i` after `SBC #1` and branches on the inverted carry.
 - [Tables split into low and high bytes](split_tables.md). Stores a table of 2-byte elements read by a byte index as its low bytes and then its high bytes, so the index needs no shift.
 - [Tail call](tail_call.md). Turns `JSR f; RTS` into `JMP f` in frameless functions, and a jump to an RTS into the RTS.

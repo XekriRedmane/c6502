@@ -295,5 +295,68 @@ TEST_CASE("struct_return: a local whose address is taken still gets the temporar
                     [](const std::string& line) { return contains(line, "addr_%"); }));
 }
 
+const std::string kProbe =
+    "struct cell { unsigned char code, slot; _Bool open; };\n"
+    "unsigned char map[16];\n"
+    "unsigned char px;\n"
+    "struct cell at(unsigned char i) {\n"
+    "    if (i >= 16) return (struct cell){.code = 0x60};\n"
+    "    unsigned char code = map[i];\n"
+    "    if (code < 0x40) return (struct cell){.code = code};\n"
+    "    return (struct cell){.code = code, .open = true};\n"
+    "}\n"
+    "struct cell probe(unsigned char i) {\n"
+    "    struct cell c = at(i);\n"
+    "    if (c.open && i == px) return (struct cell){.code = 0x2F};\n"
+    "    return c;\n"
+    "}\n";
+
+TEST_CASE("struct_return: a returned local lives in the caller's storage") {
+  // `probe` hands its own hidden pointer to `at`, reads `c.open`
+  // through it, and copies nothing at `return c`.
+  const std::string asm_text = codegen(kProbe, true);
+  const std::vector<std::string> probe = function_body(asm_text, "probe");
+  CHECK(std::none_of(probe.begin(), probe.end(), [](const std::string& line) {
+    return contains(line, "addr_%") || contains(line, "compound_literal");
+  }));
+  check_runs(kProbe +
+                 "int main(void) {\n"
+                 "    map[3] = 0x50; map[4] = 0x10; px = 3;\n"
+                 "    struct cell a = probe(3), b = probe(4), c = probe(20);\n"
+                 "    map[3] = 0x45; px = 9;\n"
+                 "    struct cell d = probe(3);\n"
+                 "    return a.code + b.code + c.code + d.code + d.open * 1000 + a.open * 2000;\n"
+                 "}\n",
+             0x2F + 0x10 + 0x60 + 0x45 + 1000);
+}
+
+TEST_CASE("struct_return: a returned local that is also the argument") {
+  // `step` keeps `r` in the caller's storage, which is `v` itself in
+  // `main`, while it reads its parameter `p`, a copy of `v`.
+  check_runs(
+      "struct s { unsigned char a, b, c; };\n"
+      "struct s step(struct s p) {\n"
+      "    struct s r;\n"
+      "    r.a = p.b + p.c;\n"
+      "    r.b = p.a + p.c;\n"
+      "    r.c = p.a + p.b;\n"
+      "    return r;\n"
+      "}\n"
+      "struct s twice(struct s p) {\n"
+      "    struct s r = step(p);\n"
+      "    r = step(r);\n"
+      "    return r;\n"
+      "}\n"
+      "int main(void) {\n"
+      "    struct s v = {1, 2, 3};\n"
+      "    v = twice(v);\n"
+      "    v = step(v);\n"
+      "    return v.a * 1000 + v.b * 10 + v.c;\n"
+      "}\n",
+      // `twice` gives {5, 4, 3} and then {7, 8, 9}, and `step` gives
+      // {17, 16, 15}.
+      17000 + 160 + 15);
+}
+
 }  // namespace
 }  // namespace c6502::suite

@@ -28,11 +28,6 @@
       which returns a pointer to the cell.
     - KEY_SHORT reports a timeout in the Z flag, and GET_COMMAND
       reports "Huh?" in the carry. Here they're return values.
-    - WINNINGS is 0 in the overlay's file, and nothing in the original
-      zeroes it, since every entry loads the overlay afresh. Here
-      dng_entry() zeroes it as well, although winnings has no
-      initializer and dng.ld keeps .bss in the overlay's image, so its
-      bytes are already 0 in the file.
     - MON_HP and MON_HP_HI, the low and high bytes of the monsters' hit
       points, are one array of uint16_t, mon_hp.
 */
@@ -341,7 +336,6 @@ static void inform_cmd(void)
     dng_dy = 1;
     dng_level = 1;
     dng_dx = 0;
-    winnings = 0;
     dng_gen();
     ZP_PAGE_TGL = 0x60;
     ZP_PAGE_XOR = 0x60;

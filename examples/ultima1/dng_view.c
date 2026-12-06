@@ -150,7 +150,7 @@ static void draw_ladder_shaft(void)
     line(g[GEOM_SHAFT_XL], top, g[GEOM_SHAFT_XL], bottom);
     line(g[GEOM_SHAFT_XR], top, g[GEOM_SHAFT_XR], bottom);
     uint8_t gap = g[GEOM_GAP];
-    uint8_t y = g[GEOM_WALL_YT + 1] + gap / 4;
+    uint8_t y = g[GEOM_WALL_YT] + gap / 4;
     for (uint8_t n = 4; n != 0; n--) {
         y += gap / 2 + gap;
         line(g[GEOM_SHAFT_XL], y, g[GEOM_SHAFT_XR], y);

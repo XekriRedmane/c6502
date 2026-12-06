@@ -4318,7 +4318,7 @@ end
 job tests/chapter_18/valid/params_and_returns/ignore_retval.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/ignore_retval.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 fa42bf6a1e0f04d4130991e84d6841e23143121184138b7745f02ef783421a76 9291
+file out.txt sha256 5013618f167c16871188b37dbc752a97a1ea9db4da576178c1fefaab6c9e1af2 8734
 end
 job tests/chapter_18/valid/params_and_returns/libraries/access_retval_members.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/access_retval_members.c", "--tac", "-O", "-o", "out.txt"]
@@ -4353,12 +4353,12 @@ end
 job tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 a3a0bb323a4bd9f9442afe69ab4569eb8321390d03e0190d8092f53d45834dd3 8874
+file out.txt sha256 08a38e658b27d4bddaaeaef589f93805942c8474058a3b06f8a9c541805dc2a5 8532
 end
 job tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 d8199c810fe141c864155f1072b7a61dc920b032d35cba960cb15a989a8f04ee 43157
+file out.txt sha256 73366c577b463bee21b033eb67add48a6c05d8d0a5b615b285e7e804d6ac4147 42519
 end
 job tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c", "--tac", "-O", "-o", "out.txt"]

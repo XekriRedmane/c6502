@@ -34,9 +34,10 @@
 //   same TAC as the assignment `x = e`, and a bare `T x;` emits nothing.
 //   An aggregate's initializer list is stored into its bytes
 //   (`emit_initializer`).
-// - `return e;` is `Ret(e)`, and in a function that returns a struct it
-//   stores `e` through the hidden `.sret.<name>` parameter, the address
-//   of the caller's return slot, and then is `Ret(None)`.
+// - `return e;` is `Ret(e)`, and in a function that returns a struct or
+//   union of more than 2 bytes it stores `e` through the hidden
+//   `.sret.<name>` parameter, the address of the caller's return slot,
+//   and then is `Ret(None)`.
 // - `if` evaluates the condition and jumps around the then-branch with
 //   `JumpIfFalse` to `.if_end@N`, or to `.if_else@N` with a `Jump` past
 //   the else-branch.
@@ -85,8 +86,10 @@
 //   `x != 0`, or the low byte of a value that is already 0 or 1.
 // - A call evaluates its arguments in source order and emits a
 //   `FunctionCall`, or an `IndirectCall` through a pointer, into a
-//   temporary of the result type. A call that returns a struct passes
-//   the address of a temporary slot as a hidden first argument. The
+//   temporary of the result type. A call that returns a struct or union
+//   of more than 2 bytes passes the address of a temporary slot as a
+//   hidden first argument, and a smaller one writes the slot as a
+//   scalar call writes its result. The
 //   builtins lower to TAC operators (`translate_builtin`).
 // - `a[i]` is the address `a + i * sizeof *a` and a `Load` through it,
 //   or an `IndexedLoad` of a static array of at most 256 bytes. The type
@@ -135,6 +138,7 @@
 #include "errors.h"
 #include "fp_arith.h"
 #include "passes/recursion_saves.h"
+#include "passes/type_checker.h"
 #include "pyrepr.h"
 
 namespace c6502::c99_to_tac {
@@ -2072,6 +2076,21 @@ bool Translator::returns_carry_struct(std::string_view fn_name) const {
   return ft != nullptr && asdl::isa<c99::Structure, c99::Union>(strip_quals(*ft->ret));
 }
 
+// Returns whether a function `fn_name` (none for a call through a
+// pointer) that returns `ret` returns it through a hidden sret pointer.
+// A struct or union of 1 or 2 bytes comes back in A (and X) instead,
+// and so does a `return_bool_in_carry` struct, with its flag in the
+// carry.
+bool Translator::returns_through_sret(const Type& ret, const std::string* fn_name) const {
+  if (!asdl::isa<c99::Structure, c99::Union>(strip_quals(ret))) {
+    return false;
+  }
+  if (fn_name != nullptr && returns_carry_struct(*fn_name)) {
+    return false;
+  }
+  return passes::type_checking::register_aggregate_bytes(ret, types) == 0;
+}
+
 // A temporary `%N`, or any name missing from the symbol table, has no
 // c99 qualifier.
 bool Translator::is_volatile_var(std::string_view name) const {
@@ -2213,12 +2232,13 @@ tac::Function Translator::translate_function_decl(const c99::Type_function_decl&
     }
     return c99::Int{};
   }();
-  // A function that returns a struct or union gets a hidden first
-  // parameter holding the address of the caller's return slot. The
-  // body's `return e;` stores `e` through it and returns no value, and
-  // the caller passes the slot's address as the first argument.
+  // A function that returns a struct or union of more than 2 bytes gets
+  // a hidden first parameter holding the address of the caller's return
+  // slot. The body's `return e;` stores `e` through it and returns no
+  // value, and the caller passes the slot's address as the first
+  // argument.
   std::optional<std::string> sret;
-  if (asdl::isa<c99::Structure, c99::Union>(ret_type) && !returns_carry_struct(fd.name)) {
+  if (returns_through_sret(ret_type, &fd.name)) {
     sret = std::string(".sret.");
     *sret += fd.name;
     symbols.insert_or_assign(*sret, passes::Symbol{.type = c99::Pointer{.referenced_type = ret_type},

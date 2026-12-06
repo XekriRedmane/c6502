@@ -9,6 +9,7 @@
 #include "passes/optimization/var_visit.h"
 #include "passes/recursion_saves.h"
 #include "passes/replace_pseudoregisters.h"
+#include "passes/type_checker.h"
 #include "passes/zp_local_allocation.h"
 #include "passes/zp_slot_naming.h"
 #include "pyrepr.h"
@@ -382,9 +383,11 @@ std::vector<std::optional<asdl::Int>> pinned_addrs(const std::string& name,
   return pinned;
 }
 
-bool returns_aggregate_without_carry(const c99::Type_function_decl& fn_decl) {
-  const auto* ft = fun_type_of(fn_decl);
-  return ft != nullptr && isa<c99::Structure, c99::Union>(*ft->ret) && !fn_decl.carry_return;
+// Returns whether `fn_decl` returns a struct or union through a hidden
+// sret pointer, which is one of more than 2 bytes from a function
+// without `return_bool_in_carry`.
+bool returns_through_sret(const c99::Type_function_decl& fn_decl, const TypeTable* types) {
+  return type_checking::returns_through_sret(fn_decl.data_type, fn_decl.carry_return, types);
 }
 
 ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_decl,
@@ -417,7 +420,7 @@ ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_
 ZpLayout validate_zp_abi(const tac::Function& fn, const c99::Type_function_decl& fn_decl,
                          const NameSet& address_taken, const CallGraph& callgraph,
                          const Pool& pool, const TypeTable* types) {
-  if (returns_aggregate_without_carry(fn_decl)) {
+  if (returns_through_sret(fn_decl, types)) {
     fail("function `" + fn.name +
          "` declared `[[c6502::zp_abi]]` but returns a struct / union; the implicit "
          "sret-pointer parameter doesn't fit the ZP-layout slot scheme");
@@ -445,7 +448,7 @@ ZpLayout validate_zp_abi(const tac::Function& fn, const c99::Type_function_decl&
 ZpLayout validate_zp_abi_extern(const std::string& name, const c99::Type_function_decl& fn_decl,
                                 const NameSet& address_taken, const Pool& pool,
                                 const TypeTable* types) {
-  if (returns_aggregate_without_carry(fn_decl)) {
+  if (returns_through_sret(fn_decl, types)) {
     fail("function `" + name +
          "` declared `[[c6502::zp_abi]]` but returns a struct / union; the implicit "
          "sret-pointer parameter doesn't fit the ZP-layout slot scheme");
@@ -574,7 +577,7 @@ NameSet names_used_as_values(const tac::Program& prog, const NameSet& names) {
 
 bool fits_return_registers(const c99::Type_data_type& ret) {
   const auto& t = strip_quals(ret);
-  if (isa<c99::Structure>(t)) {
+  if (isa<c99::Structure, c99::Union>(t)) {
     return true;
   }
   return isa<c99::Void, c99::Char, c99::SChar, c99::UChar, c99::Int, c99::UInt, c99::Pointer>(t);

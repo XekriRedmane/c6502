@@ -92,9 +92,10 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
   switch (c99::kind(stmt)) {
     case SK::Return: {
       // `return;` is `Ret(None)`, and the asm epilogue skips putting a
-      // value in A and X. In a function that returns a struct, the value
-      // is stored through the hidden `.sret.<name>` parameter, the
-      // caller's return slot, and the function returns no value.
+      // value in A and X. In a function that returns a struct or union
+      // of more than 2 bytes, the value is stored through the hidden
+      // `.sret.<name>` parameter, the caller's return slot, and the
+      // function returns no value.
       const auto& r = std::get<c99::Return>(stmt);
       if (!r.exp) {
         instrs.push_back(tac::Ret{});
@@ -303,10 +304,12 @@ c99::Var Translator::materialize_compound_literal(const c99::CompoundLiteral& cl
 // Lowers a call to the function or function pointer `name`, or through
 // the evaluated function pointer `ptr`. The arguments are evaluated in
 // source order, so their temporaries get the lower numbers. A function
-// that returns a struct or union returns it through a slot the caller
-// allocates, whose address goes as the hidden first argument, and the
-// call's value is the slot, a struct-typed variable that the consumers
-// (an assignment's Copy, `.`, `->`) treat as any addressable struct.
+// that returns a struct or union of more than 2 bytes returns it
+// through a slot the caller allocates, whose address goes as the hidden
+// first argument, and the call's value is the slot, a struct-typed
+// variable that the consumers (an assignment's Copy, `.`, `->`) treat
+// as any addressable struct. A smaller one, and a `return_bool_in_carry`
+// struct, come back in registers, so the call writes the slot itself.
 std::optional<Val> Translator::translate_call(bool hw, const std::optional<Type>& data_type,
                                               const std::string* name, std::optional<Val> ptr,
                                               const std::vector<Exp>& args, Instrs& instrs) {
@@ -340,16 +343,7 @@ std::optional<Val> Translator::translate_call(bool hw, const std::optional<Type>
   if (data_type) {
     ret_t = unqualified(*data_type);
   }
-  if (!ptr && returns_carry_struct(*name)) {
-    // A `return_bool_in_carry` struct comes back in A (and X) and the
-    // carry flag, with no hidden pointer, so the call writes the slot
-    // itself. Its address can't be taken, so the call is always direct.
-    tac::Var slot = temp_var(ret_t);
-    instrs.push_back(tac::FunctionCall{
-        .name = *name, .args = std::move(arg_vals), .dst = slot, .hw_stack_save = hw, .noreturn = noreturn});
-    return slot;
-  }
-  if (ret_t && asdl::isa<c99::Structure, c99::Union>(*ret_t)) {
+  if (ret_t && returns_through_sret(*ret_t, ptr ? nullptr : name)) {
     tac::Var slot = temp_var(*ret_t);
     tac::Var addr = temp_var(Type{c99::Pointer{.referenced_type = *ret_t}});
     instrs.push_back(tac::GetAddress{.operand = slot, .dst = addr});

@@ -101,6 +101,18 @@ void check_preserves(const std::string& name, const Type& ftype,
 // members, an integer of 1 or 2 bytes and then a `bool`), or none.
 // `types` may be null.
 std::optional<int> carry_struct_value_bytes(const Type& ret, const TypeTable* types);
+// Returns the size, 1 or 2, of a struct or union `ret` that a function
+// returns by value in A (and X) with no hidden sret pointer, or 0 for
+// any other type, including a larger struct or union. A
+// `return_bool_in_carry` function's struct takes its own convention,
+// which its callers check first. `types` may be null, and then the
+// answer is 0.
+int register_aggregate_bytes(const Type& ret, const TypeTable* types);
+// Returns whether a function of type `fun_type` returns a struct or
+// union through a hidden sret pointer, its first TAC parameter: one of
+// more than 2 bytes from a function without `return_bool_in_carry`
+// (`carry_return`). Anything that isn't a `FunType` gives false.
+bool returns_through_sret(const Type& fun_type, bool carry_return, const TypeTable* types);
 // Returns the section of `name` after another declaration, which has to
 // agree with the earlier one when both give one.
 std::optional<std::string> merge_section(const std::string& name,

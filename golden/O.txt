@@ -4359,7 +4359,7 @@ end
 job tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c", "-S", "-o", "out.s", "-O"]
 status 1
-stderr "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c: error: function 'main': its locals need 600 bytes on the soft stack, but a frame holds at most 253 (local_bytes 600 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c: error: function 'main': its locals need 597 bytes on the soft stack, but a frame holds at most 253 (local_bytes 597 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c", "-S", "-o", "out.s", "-O"]

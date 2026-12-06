@@ -35,13 +35,72 @@ Results come back the same way under both conventions.
 |---|---|
 | 1 byte (`char`, `bool`) | A |
 | 2 bytes (`int`, `unsigned int`, a pointer) | low byte in A, high byte in X |
-| anything wider than 2 bytes | the zero-page block `HARGS` |
+| a struct or union of 1 or 2 bytes | its first byte in A, its second in X |
+| a struct or union wider than 2 bytes | the caller's memory, through a pointer the caller passes (see "Returning a struct or union") |
+| any other type wider than 2 bytes | the zero-page block `HARGS` |
 | `bool` from a `return_bool_in_carry` function | the carry flag |
 | a struct of a value and a `bool` from a `return_bool_in_carry` function | the value in A (and X), the `bool` in the carry flag |
 | nothing (`void`) | nothing |
 
 A result in `HARGS` has to be picked up right after the call, before
 anything else uses `HARGS`.
+
+### Returning a struct or union
+
+A struct or union of 1 or 2 bytes comes back in registers, as an
+integer of its size does, so a function that returns two byte values
+in a struct costs no more than one that returns an `int`. The caller
+stores A and X into its copy of the result and reads the members
+from there.
+
+```c
+#include <stdint.h>
+#include <stdbool.h>
+
+uint8_t cells[18][38];
+struct cell { uint8_t code; bool open; };
+
+struct cell probe(uint8_t col, uint8_t row) {
+    struct cell c = {0x60, false};
+    if (col >= 38 || row >= 18) return c;
+    c.code = cells[row][col];
+    c.open = c.code >= 0x60;
+    return c;
+}
+
+uint8_t use(uint8_t col) {
+    struct cell c = probe(col, 3);
+    return c.open ? c.code : 0;
+}
+```
+
+```
+use:
+   LDX   #$03
+   JSR   probe
+   STA   __local_use__col
+   TXA
+   BNE   .cond_end@4
+   LDA   #$00
+   STA   __local_use__col
+.cond_end@4:
+   LDA   __local_use__col
+   RTS
+```
+
+`probe` ends with `TAX` for `open` and `LDA` of `code`, and `use`
+tests `open` straight from X.
+
+A wider struct or union comes back through a pointer. The caller
+passes the address of a temporary of the result's type as a hidden
+first argument, ahead of the declared ones, and the function's
+`return` copies its value through that pointer. The caller then reads
+the members from the temporary. The temporary lives until the end of
+the full expression, so `f().m = 1` is rejected.
+
+A `return_bool_in_carry` function returns a struct of a value and a
+`bool` in A, X, and the carry flag instead, whatever its size
+([attributes.md](attributes.md)).
 
 ## The soft stack
 
@@ -549,7 +608,8 @@ A function uses zp_abi with `-O` unless one of these is true.
   the soft stack.
 - Its arguments don't fit the 64 bytes of zero page set aside for
   them (`$80`-`$BF`).
-- It returns a struct or union.
+- It returns a struct or union of more than 2 bytes, other than a
+  `return_bool_in_carry` struct.
 - It calls a function that uses the soft stack and has no zero-page
   bytes of its own. Such a function may use `$80`-`$BF` as scratch,
   and that's where the caller's own parameters are, so they could be

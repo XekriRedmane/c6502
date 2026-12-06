@@ -206,8 +206,9 @@ these are true.
   names it (`int (*fp)(int) = f;`). A call through a pointer passes
   the arguments on the soft stack, so a function that can be called
   that way keeps the soft stack.
-- It doesn't return a struct or union, unless it's
-  `return_bool_in_carry`, whose struct comes back in A, X, and C.
+- It doesn't return a struct or union of more than 2 bytes, unless
+  it's `return_bool_in_carry`, whose struct comes back in A, X, and
+  C. A struct or union of 1 or 2 bytes comes back in A (and X).
 - Its parameters take at most 64 bytes, the size of `$80`-`$BF`.
 - Every function it calls directly uses zp_abi too, or has a
   [private local pool](zp_local_pools.md). A soft-stack callee
@@ -249,9 +250,9 @@ still live.
   that calls through a pointer. The target of a call through a
   pointer isn't known when the program is compiled, so that call
   always uses the soft stack.
-- A function that returns a struct or union. The hidden pointer to
-  the result isn't one of the declared parameters, so the slot
-  layout has no byte for it.
+- A function that returns a struct or union of more than 2 bytes.
+  The hidden pointer to the result isn't one of the declared
+  parameters, so the slot layout has no byte for it.
 - A caller of a soft-stack function without a private pool, such as
   a recursive function without the attribute, a function that calls
   through a pointer, or a routine with a fixed address that's

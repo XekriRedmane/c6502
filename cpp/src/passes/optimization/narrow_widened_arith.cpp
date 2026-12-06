@@ -362,10 +362,169 @@ std::optional<DefUseRewrite> narrow_compare(const ir::Binary& bin, const ir::Var
   return r;
 }
 
+// Returns the unsigned type of `width` bytes.
+std::optional<c99::Type_data_type> unsigned_of_width(int width) {
+  switch (width) {
+    case 1:
+      return c99::UChar{};
+    case 2:
+      return c99::UInt{};
+    case 4:
+      return c99::ULong{};
+    case 8:
+      return c99::ULongLong{};
+    default:
+      return std::nullopt;
+  }
+}
+
+int bit_length(asdl::Int v) {
+  int n = 0;
+  while (v > 0) {
+    v >>= 1;
+    ++n;
+  }
+  return n;
+}
+
+// Rewrites `m = (x >> s) & M`, with a constant `s` and a mask `M` from 0
+// to 255, to compute only the bytes of `x` that reach the result, and
+// extend that byte to `m`'s width. With k = s / 8 and r = s % 8, the
+// kept bits of the shift are bits r up to r + bits(M) of byte k of x,
+// and of byte k + 1 when they pass bit 7. A shift that only moves bytes
+// takes byte k, so the result reads one byte, or two bytes shifted
+// right by r at 16 bits. Every bit read lies inside x, so an arithmetic
+// shift brings none of its sign bits into the result.
+//
+//   m = (x >> 12) & 0x07, x 4 bytes:
+//     m.u = x                     (only for a signed x)
+//     m.w = m.u >> 8              (an inline byte move; x >> 8 if unsigned)
+//     m.p = Truncate(m.w)         (byte 1 of x)
+//     m.s = m.p >> 4
+//     m.m = m.s & 0x07            (left out for a mask of 0x0F)
+//     m = ZeroExtend(m.m)
+std::optional<DefUseRewrite> narrow_masked_shift(const ir::Binary& bin, std::size_t and_idx,
+                                                 const DefUseEnv& env, Run& run) {
+  const PassContext& ctx = run.ctx;
+  if (ir::kind(bin.op) != BK::BitwiseAnd || ctx.ssa_dsts == nullptr || ctx.symbols == nullptr) {
+    return std::nullopt;
+  }
+  const auto* dst = std::get_if<ir::Var>(&bin.dst);
+  const auto* mask_c = std::get_if<ir::Constant>(&bin.src2);
+  const auto* shifted = std::get_if<ir::Var>(&bin.src1);
+  if (dst == nullptr || mask_c == nullptr || shifted == nullptr ||
+      !ctx.ssa_dsts->contains(dst->name) || !ctx.ssa_dsts->contains(shifted->name)) {
+    return std::nullopt;
+  }
+  const std::optional<asdl::Int> mask = bit_precise::raw_value(mask_c->const_);
+  if (!mask || *mask <= 0 || *mask > 0xFF) {
+    return std::nullopt;
+  }
+  const ir::Type_instruction* def = env.def_of(*shifted);
+  const auto* shift = def ? std::get_if<ir::Binary>(def) : nullptr;
+  if (shift == nullptr || ir::kind(shift->op) != BK::RightShift) {
+    return std::nullopt;
+  }
+  const auto* x = std::get_if<ir::Var>(&shift->src1);
+  const auto* count_c = std::get_if<ir::Constant>(&shift->src2);
+  if (x == nullptr || count_c == nullptr) {
+    return std::nullopt;
+  }
+  const std::optional<asdl::Int> count = bit_precise::raw_value(count_c->const_);
+  const std::optional<int> width = byte_width(*dst, ctx.symbols);
+  const std::optional<bool> x_unsigned = is_unsigned(*x, ctx.symbols);
+  if (!count || !width || *width < 2 || byte_width(*x, ctx.symbols) != width ||
+      byte_width(*shifted, ctx.symbols) != width || !x_unsigned || *count < 0 ||
+      *count >= 8 * *width) {
+    return std::nullopt;
+  }
+  const int k = static_cast<int>(*count / 8);
+  const int r = static_cast<int>(*count % 8);
+  const bool one_byte = r + bit_length(*mask) <= 8;
+  // Two bytes help only when they are fewer than x's bytes, and their
+  // 16-bit shift has to be inline.
+  if (!one_byte && (k + 2 > *width || *width < 4 || !inline_shift_ok(2, r))) {
+    return std::nullopt;
+  }
+  const auto shift_at = env.def_idx.find(shifted->name);
+  if (shift_at == env.def_idx.end() || !var_unchanged(*x, shift_at->second, and_idx, env, ctx)) {
+    return std::nullopt;
+  }
+  const c99::Type_data_type wide_t = *unsigned_of_width(*width);
+  const c99::Type_data_type part_t = *unsigned_of_width(one_byte ? 1 : 2);
+  const auto temp = [&](const std::string& suffix, const c99::Type_data_type& t) {
+    ir::Var v{.name = dst->name + suffix};
+    ctx.symbols->insert_or_assign(v.name, Symbol{.type = t, .attrs = LocalAttr{}});
+    ctx.ssa_dsts->insert(v.name);
+    return v;
+  };
+  Instrs out;
+  ir::Type_val src = *x;
+  if (!*x_unsigned && k != 0) {
+    // A signed byte move would be a call to fill the sign bytes, which
+    // the result never reads.
+    const ir::Var u = temp(".u", wide_t);
+    out.push_back(ir::Copy{.src = src, .dst = u});
+    src = u;
+  }
+  if (k != 0) {
+    const ir::Var w = temp(".w", wide_t);
+    out.push_back(ir::Binary{.op = ir::RightShift{},
+                             .src1 = src,
+                             .src2 = ir::Constant{.const_ = ir::ConstInt{.value = 8 * k}},
+                             .dst = w});
+    src = w;
+  }
+  const ir::Var part = temp(".p", part_t);
+  out.push_back(ir::Truncate{.src = src, .dst = part});
+  src = part;
+  if (r != 0) {
+    const ir::Var s = temp(".s", part_t);
+    out.push_back(ir::Binary{
+        .op = ir::RightShift{},
+        .src1 = src,
+        .src2 = ir::Constant{.const_ = one_byte ? ir::Type_const{ir::ConstUChar{.value = r}}
+                                                : ir::Type_const{ir::ConstUInt{.value = r}}},
+        .dst = s});
+    src = s;
+  }
+  if (!one_byte) {
+    const ir::Var b = temp(".b", c99::UChar{});
+    out.push_back(ir::Truncate{.src = src, .dst = b});
+    src = b;
+  }
+  // A byte shifted right by r has only its low 8 - r bits left, and a
+  // mask that keeps all of them clears nothing.
+  const asdl::Int left = one_byte ? asdl::Int(0xFF) >> r : asdl::Int(0xFF);
+  if ((left & ~*mask) != 0) {
+    const ir::Var masked = temp(".m", c99::UChar{});
+    out.push_back(ir::Binary{.op = ir::BitwiseAnd{},
+                             .src1 = src,
+                             .src2 = ir::Constant{.const_ = ir::ConstUChar{.value = *mask}},
+                             .dst = masked});
+    src = masked;
+  }
+  out.push_back(ir::ZeroExtend{.src = src, .dst = *dst});
+  DefUseRewrite rw;
+  rw.is_rewrite = true;
+  rw.is_list = true;
+  rw.replacement = std::move(out);
+  // A shift with other readers stays for them. Two masks of one shift,
+  // which CSE gives, each read the byte, and CSE merges the reads.
+  if (count_of(run.counts, shifted->name) == 1) {
+    rw.drop_defs.push_back(shifted->name);
+  }
+  count_new_uses(run.counts, rw.replacement);
+  return rw;
+}
+
 std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const DefUseEnv& env,
                                      Run& run) {
   const std::size_t trunc_idx = run.at++;
   const PassContext& ctx = run.ctx;
+  if (const auto* bin = std::get_if<ir::Binary>(&instr)) {
+    return narrow_masked_shift(*bin, trunc_idx, env, run);
+  }
   const auto* trunc = std::get_if<ir::Truncate>(&instr);
   if (trunc == nullptr) {
     return std::nullopt;

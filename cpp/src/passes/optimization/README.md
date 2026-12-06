@@ -393,8 +393,12 @@ These run in this order in each sweep of the fixed point.
   volatile), or `int t = g + 1; h(); (uint8_t)t` would read `g` after
   `h` changed it. The Truncate's position is the one at which the walk
   calls the rewrite, since a global written by several Truncates has
-  another one as its last definition. The pass removes the dead
-  high-byte arithmetic that C99's `uint8_t op uint8_t`
+  another one as its last definition. It also rewrites `(x >> s) & M`,
+  with a constant `s` and `M` from 1 to 255, as the one byte of `x`
+  that the mask keeps (or two bytes shifted at 16 bits), extended to
+  the AND's width, so a 32-bit BCD's second digit is four `LSR`s of
+  its low byte and no `lsr32` (`narrow_masked_shift`). The pass
+  removes the dead high-byte arithmetic that C99's `uint8_t op uint8_t`
   integer-promotion-then-truncate idiom otherwise leaves in the IR. It
   runs after `sink_and_past_branch` inside the fixed point, because
   sink's strict trio of four instructions (`ZE; AND; Trunc;

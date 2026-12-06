@@ -98,12 +98,12 @@ end
 job examples/ali_baba/ai.c
 run ["c6502", "examples/ali_baba/ai.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 ec8b3cb9f81bdfa1e2b1ef4532cda33c578d73626fe6665e921a3aa09582f8eb 95940
+file out.txt sha256 1d388d330f0f8f9d9c27e9bcc09e99e970f01616e0ca89be49730866b8985341 96240
 end
 job examples/ali_baba/combat.c
 run ["c6502", "examples/ali_baba/combat.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 3e563a6fb9ff5a731c9a85e186369a19293689400d4688df9a88a9ad3a34d4cb 201216
+file out.txt sha256 900afa55da1347e758ebbed590b12b62580c601b3b418a328c647440e3e2baaa 201206
 end
 job examples/ali_baba/display.c
 run ["c6502", "examples/ali_baba/display.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -118,7 +118,7 @@ end
 job examples/ali_baba/events.c
 run ["c6502", "examples/ali_baba/events.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 08488f66cea0b459818c17979fc06469625d459a245f804b59f977cbfc60a039 100761
+file out.txt sha256 57e73fb3af9b8370f41ed027857cb0c662fad83419f0ac669f92d0b191cbacfb 100757
 end
 job examples/ali_baba/hrcg.c
 run ["c6502", "examples/ali_baba/hrcg.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -133,7 +133,7 @@ end
 job examples/ali_baba/input.c
 run ["c6502", "examples/ali_baba/input.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 dba9214ac881366422d2e2ade8b3764ce5a4aad68eadcdcb27b4c9a9b64a3cbf 161498
+file out.txt sha256 cedbbb07eeaa12c19c680633eee669354ce8f5af10f165163f6aabb31a79d57a 161500
 end
 job examples/ali_baba/main.c
 run ["c6502", "examples/ali_baba/main.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -143,7 +143,7 @@ end
 job examples/ali_baba/map.c
 run ["c6502", "examples/ali_baba/map.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 cab1c6fb21906481d7eaac20ac10f44360d1702c204a6004837420cd0a025fb6 61932
+file out.txt sha256 58cd485d11d06a88400544b9c1a87a4b6001f61cb97652ee81ab110ec8722341 62234
 end
 job examples/ali_baba/sound.c
 run ["c6502", "examples/ali_baba/sound.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -158,7 +158,7 @@ end
 job examples/ali_baba/turn.c
 run ["c6502", "examples/ali_baba/turn.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 f11ac4fba24565a97c691cf1039b1255f63cd726708ae9245275dec352a07e06 80204
+file out.txt sha256 b2b94f85cc4e7a6d7100e8c2d3495f82fc0cb66a9638ee6924adc3e2ff107859 80198
 end
 job examples/ali_baba/util.c
 run ["c6502", "examples/ali_baba/util.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -238,7 +238,7 @@ end
 job examples/zork/input.c
 run ["c6502", "examples/zork/input.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 a48be30ef9115abcd09c941c19805355062dfe951b1ab1101cd75d58ec9c78ed 90881
+file out.txt sha256 0801ca8c8a86a440670e4c3c70035f57835d01661068487600a78ded8d8a1a6a 90883
 end
 job examples/zork/main.c
 run ["c6502", "examples/zork/main.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
@@ -7863,7 +7863,7 @@ end
 job golden/fuzz/stmts84.c
 run ["c6502", "golden/fuzz/stmts84.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 7864793777980df40cc52bcacff3280c5ccf8097388227b8c9e793ab27f0d3ed 36961
+file out.txt sha256 da3d2e5559c7861386fc380b3b1067e1929a81d3c3723aef7b79d4ed69829936 36847
 end
 job golden/fuzz/stmts85.c
 run ["c6502", "golden/fuzz/stmts85.c", "--tac", "-O", "-o", "out.txt"]

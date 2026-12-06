@@ -214,21 +214,21 @@ test_static_dot:
    LDA   #$39
    CMP   #$39
    BNE   .tail@0
+   LDA   @10.z+9
+   STA   __local_test_static_dot__6
+   LDA   @10.z+10
+   STA   __local_test_static_dot__5
+   LDA   @10.z+11
+   STA   __local_test_static_dot__4
+   LDA   @10.z+12
+   STA   __local_test_static_dot__3
+   LDA   @10.z+13
+   STA   __local_test_static_dot__2
+   LDA   @10.z+14
+   STA   __local_test_static_dot__1
+   LDA   @10.z+15
+   STA   __local_test_static_dot__0
    LDA   @10.z+8
-   LDX   @10.z+9
-   STX   __local_test_static_dot__6
-   LDX   @10.z+10
-   STX   __local_test_static_dot__5
-   LDX   @10.z+11
-   STX   __local_test_static_dot__4
-   LDX   @10.z+12
-   STX   __local_test_static_dot__3
-   LDX   @10.z+13
-   STX   __local_test_static_dot__2
-   LDX   @10.z+14
-   STX   __local_test_static_dot__1
-   LDX   @10.z+15
-   STX   __local_test_static_dot__0
    ORA   __local_test_static_dot__6
    ORA   __local_test_static_dot__5
    ORA   __local_test_static_dot__4

@@ -197,8 +197,6 @@ check:
    LDA   __local_check__v0_0
    EOR   __local_check__v0_1
    STA   __local_check__v0_0
-   LDA   __local_check__4
-   STA   __local_check__v0_1
    LDA   __zpabi_check__v3_2
    EOR   __local_check__1
    STA   __local_check__1
@@ -208,7 +206,7 @@ check:
    LDA   __local_check__v0_0
    CLC
    SBC   #$00
-   LDA   __local_check__v0_1
+   LDA   __local_check__4
    SBC   #$00
    LDA   __local_check__1
    SBC   #$00

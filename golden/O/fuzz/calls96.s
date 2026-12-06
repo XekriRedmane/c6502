@@ -386,11 +386,9 @@ f0:
    STA   __local_f0__box2
    LDA   __local_f0__6
    STA   __local_f0__box2+1
-   LDA   g0
-   STA   __local_f0__compound_literal_1
    LDA   g0+1
    AND   #$01
-   LDX   __local_f0__compound_literal_1
+   LDX   g0
    STX   __zpabi_f2__p0_0
    EOR   #$01
    SEC
@@ -438,12 +436,10 @@ f0:
    STA   __local_f0__compound_literal_2
    LDA   __local_f0__7
    EOR   __local_f0__compound_literal_2
-   LDX   __local_f0__6
-   STX   __local_f0__compound_literal_2
    CLC
    ADC   __local_f0__box2
    STA   __local_f0__8
-   LDA   __local_f0__compound_literal_2
+   LDA   __local_f0__6
    ADC   __local_f0__box2+1
    STA   __local_f0__7
    BMI   .sx_neg@11

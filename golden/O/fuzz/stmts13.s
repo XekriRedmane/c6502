@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 z3	EQU	$26
 g1	EQU	$28
-__local_main__0	EQU	$80
 __zpabi_f6__p7_0	EQU	$80
 __zpabi_f6__p7_1	EQU	$81
 __zpabi_f6__p7_2	EQU	$82
@@ -82,11 +81,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -252,11 +249,9 @@ main:
    SUBROUTINE
 
    LDA   gs5+1
-   LDX   gs5+2
-   STX   __local_main__0
    SEC
    SBC   g2
-   LDA   __local_main__0
+   LDA   gs5+2
    SBC   g2+1
    LDA   #$00
    SBC   g2+2
@@ -280,11 +275,9 @@ main:
    AND   #$07
    CMP   #$01
    LDA   gs5+3
-   LDX   gs5+4
-   STX   __local_main__0
    CLC
    SBC   #$01
-   LDA   __local_main__0
+   LDA   gs5+4
    SBC   #$00
    LDA   #$00
    ROL
@@ -298,11 +291,9 @@ main:
    STA   g2+3
    JSR   f6@run2
    LDA   ga4
-   LDX   ga4+1
-   STX   __local_main__0
    SEC
    SBC   #$94
-   LDA   __local_main__0
+   LDA   ga4+1
    SBC   #$5B
    BVC   .cmp_novf@9
    EOR   #$80
@@ -320,8 +311,8 @@ main:
    STA   gs5+2
    LDX   #$04
 .main@rot@0:
-   LDA   ga4
    LSR   ga4+1
+   LDA   ga4
    ROR
    LSR   ga4+1
    ROR

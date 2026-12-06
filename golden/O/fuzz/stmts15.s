@@ -15,7 +15,6 @@ __local_main__0	EQU	$85
 __local_f9__1	EQU	$86
 __local_main__1	EQU	$86
 __local_f9__2	EQU	$87
-__local_main__2	EQU	$87
 __local_f9__3	EQU	$88
 __local_f13__1	EQU	$89
 __local_f13__2	EQU	$8A
@@ -87,11 +86,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -444,7 +441,6 @@ main:
    LDA   gs7+2
    AND   #$01
    LDY   #$FF
-   STY   __local_main__2
    EOR   #$01
    SEC
    SBC   #$01
@@ -461,7 +457,7 @@ main:
    INY
    LDA   (DPTR),Y
    STA   __local_main__l18
-   LDA   __local_main__2
+   LDA   #$FF
    SEC
    SBC   __local_main__0
    STA   __local_main__0

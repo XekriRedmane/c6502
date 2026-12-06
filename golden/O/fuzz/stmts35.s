@@ -67,15 +67,14 @@ __local_f16__1	EQU	$C4
 __local_f16__2	EQU	$C5
 __local_f16__3	EQU	$C6
 __local_f16__4	EQU	$C7
-__local_f16__5	EQU	$C8
 __local_f16__6	EQU	$C9
 __local_f16__7	EQU	$CA
 __local_f16__l22	EQU	$CD
 __local_f7__w13	EQU	$D3
+__local_f7__p8_4	EQU	$D5
 __local_f7__p8_3	EQU	$D6
 __local_f7__p8_2	EQU	$D7
 __local_f7__p8_1	EQU	$D8
-__local_f7__p8_0	EQU	$D9
 __local_f7__i15	EQU	$DA
 __local_f7__i14	EQU	$DB
 __local_mix__0	EQU	$E1
@@ -143,11 +142,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -354,7 +351,7 @@ f7:
    INC   __zpabi_mix__v_2
 .carry_inc@0:
    AND   #$FF
-   STA   __local_f7__p8_0
+   STA   __local_f7__p8_4
    LDA   __zpabi_mix__v_0
    STA   __local_f7__p8_1
    LDA   __local_f7__w13
@@ -373,7 +370,7 @@ f7:
    INY
    LDA   (__zpabi_f7__pp10_0),Y
    STA   __zpabi_mix__v_3
-   LDA   __local_f7__p8_0
+   LDA   __local_f7__p8_4
    AND   __zpabi_mix__v_0
    STA   __zpabi_mix__v_0
    LDA   __local_f7__p8_1
@@ -499,27 +496,21 @@ f16:
    BNE   .carry_inc@2
    INC   __local_f16__6
 .carry_inc@2:
-   LDA   __local_f16__3
-   STA   __local_f16__5
    LDA   __local_f16__2
    STA   __local_f16__4
-   LDA   __local_f16__1
-   STA   __local_f16__3
    LDA   __local_f16__0
    STA   __local_f16__2
-   LDA   __local_f16__7
-   STA   __local_f16__1
    LDA   __local_f16__6
    AND   #$0F
-   LDX   __local_f16__5
+   LDX   __local_f16__3
    STX   HARGS+16
    LDX   __local_f16__4
    STX   HARGS+17
-   LDX   __local_f16__3
+   LDX   __local_f16__1
    STX   HARGS+18
    LDX   __local_f16__2
    STX   HARGS+19
-   LDX   __local_f16__1
+   LDX   __local_f16__7
    STX   HARGS+20
    EOR   #$08
    SEC
@@ -855,8 +846,6 @@ main:
    LDA   #>__local_main__l32
    STA   __zpabi_f24__pp26_1
    JSR   f24
-   LDA   __local_main__l29
-   STA   __local_main__2
    JSR   main@run0
    STA   __zpabi_f16__p19
    LDA   #$00
@@ -866,7 +855,7 @@ main:
    STA   __zpabi_f16__p17_3
    STA   __zpabi_f16__p17_4
    STA   __zpabi_f16__p17_5
-   LDA   __local_main__2
+   LDA   __local_main__l29
    STA   __zpabi_f16__p18_0
    LDA   #$00
    STA   __zpabi_f16__p18_1

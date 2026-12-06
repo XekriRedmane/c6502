@@ -115,11 +115,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -266,15 +264,13 @@ f10:
 
    STA   __local_f10__pp11
    STX   __local_f10__2
-   LDA   @2.s14
-   STA   __local_f10__1
    LDY   #$00
    LDA   (__local_f10__pp11),Y
    CLC
    ADC   #$01
    STA   __local_f10__0
    STA   (__local_f10__pp11),Y
-   LDA   __local_f10__1
+   LDA   @2.s14
    ORA   __local_f10__0
    ORA   #$00
    BEQ   .if_else@1

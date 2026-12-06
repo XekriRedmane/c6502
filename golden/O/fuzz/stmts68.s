@@ -113,11 +113,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -709,20 +707,16 @@ main:
    STA   g2
    LDA   #$00
    STA   g2+1
+   LDA   gs6+4
+   STA   __local_main__1
    LDA   gs6+1
-   LDX   gs6+2
-   STX   __zpabi_f17__p19_1
-   LDX   gs6+3
-   STX   __zpabi_f17__p19_0
-   LDX   gs6+4
-   STX   __local_main__1
    SEC
    SBC   #$05
    STA   __local_main__0
-   LDA   __zpabi_f17__p19_1
+   LDA   gs6+2
    SBC   #$00
    STA   __zpabi_f17__p19_1
-   LDA   __zpabi_f17__p19_0
+   LDA   gs6+3
    SBC   #$00
    STA   __zpabi_f17__p19_0
    BCS   .carry_inc@0
@@ -742,14 +736,12 @@ main:
    ORA   __zpabi_f17__p19_0
    ORA   __local_main__1
    BEQ   .if_end@8
-   LDA   ga5+1
-   STA   __local_main__1
    LDA   gs6+5
    CLC
    ADC   #$81
    STA   __local_main__0
    STA   gs6+5
-   LDA   __local_main__1
+   LDA   ga5+1
    EOR   __local_main__0
    STA   ga5
    LDA   #$FF

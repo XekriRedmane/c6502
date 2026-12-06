@@ -374,9 +374,9 @@ compute_shifted_sprite:
    ADC   #$01
    CLC
    TAX
-   LDA   BLOCK_DATA,X
    LDY   #$00
-   ORA   (shifted_pixels@ret),Y
+   LDA   (shifted_pixels@ret),Y
+   ORA   BLOCK_DATA,X
    STA   BLOCK_DATA,X
    INY
    LDA   (shifted_pixels@ret),Y

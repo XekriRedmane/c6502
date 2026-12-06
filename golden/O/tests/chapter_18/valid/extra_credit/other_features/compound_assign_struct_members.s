@@ -821,21 +821,21 @@ main:
    LDA   #$0E
    RTS
 .if_end@29:
+   LDA   __local_main__o+33
+   STA   __local_main__6
+   LDA   __local_main__o+34
+   STA   __local_main__5
+   LDA   __local_main__o+35
+   STA   __local_main__4
+   LDA   __local_main__o+36
+   STA   __local_main__3
+   LDA   __local_main__o+37
+   STA   __local_main__2
+   LDA   __local_main__o+38
+   STA   __local_main__1
+   LDA   __local_main__o+39
+   STA   __local_main__0
    LDA   __local_main__o+32
-   LDX   __local_main__o+33
-   STX   __local_main__6
-   LDX   __local_main__o+34
-   STX   __local_main__5
-   LDX   __local_main__o+35
-   STX   __local_main__4
-   LDX   __local_main__o+36
-   STX   __local_main__3
-   LDX   __local_main__o+37
-   STX   __local_main__2
-   LDX   __local_main__o+38
-   STX   __local_main__1
-   LDX   __local_main__o+39
-   STX   __local_main__0
    ORA   __local_main__6
    ORA   __local_main__5
    ORA   __local_main__4

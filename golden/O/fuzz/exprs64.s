@@ -78,15 +78,13 @@ check:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   LDX   __local_check__9
-   STX   __local_check__1
    AND   #$07
    STA   __local_check__3
    LDA   __zpabi_check__v2
    SEC
    SBC   #$02
    STA   __local_check__0
-   LDA   __local_check__1
+   LDA   __local_check__9
    SBC   #$00
    STA   __local_check__1
    BCS   .carry_inc@0

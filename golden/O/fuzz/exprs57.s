@@ -170,19 +170,19 @@ check:
    SEC
    SBC   #$20
    STA   __local_check__8
-   LDA   __local_check__15
+   LDA   __local_check__7
    STA   HARGS+8
-   LDA   __local_check__14
+   LDA   __local_check__6
    STA   HARGS+9
-   LDA   __local_check__13
+   LDA   __local_check__5
    STA   HARGS+10
-   LDA   __local_check__12
+   LDA   __local_check__4
    STA   HARGS+11
-   LDA   __local_check__11
+   LDA   __local_check__3
    STA   HARGS+12
-   LDA   __local_check__10
+   LDA   __local_check__2
    STA   HARGS+13
-   LDA   __local_check__9
+   LDA   __local_check__1
    STA   HARGS+14
    LDA   __local_check__8
    STA   HARGS+15

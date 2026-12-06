@@ -103,11 +103,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -462,11 +460,9 @@ main:
    ASL
    CLC
    TAX
-   LDA   ga6,X
-   STA   __zpabi_mix__v_3
    LDA   ga6+1,X
    STA   __zpabi_mix__v_2
-   LDA   __zpabi_mix__v_3
+   LDA   ga6,X
    ADC   #$FF
    STA   __zpabi_mix__v_3
    BCC   .carry_inc@3
@@ -626,15 +622,12 @@ main:
    STA   g3+1
    LDA   gs7+2
    STA   __zpabi_mix__v_2
-   LDA   gs7+3
-   STA   __zpabi_mix__v_3
-   LDA   __zpabi_mix__v_2
    SEC
    SBC   #$01
    STA   gs7+2
-   LDA   __zpabi_mix__v_3
-   SBC   #$00
-   STA   gs7+3
+   BCS   .carry_inc@6
+   DEC   gs7+3
+.carry_inc@6:
    LDA   __local_main__w28
    AND   __zpabi_mix__v_2
    AND   #$07

@@ -86,7 +86,6 @@ __local_smc_body_draw__sprite_x	EQU	$9A
 ; item active_neg_step section=.text local=true zero=false
 ; item drift_step section=.text local=true zero=false
 ; item companion_update section=.text local=false zero=false
-; item companion_update@run1 section=.text local=true zero=false
 ; item companion_update@run0 section=.text local=true zero=false
 ; item proj_screen_col section=.rodata local=true zero=false
 ; item proj_frame_idx section=.rodata local=true zero=false
@@ -441,10 +440,10 @@ drift_step:
    STA   (__zpabi_drift_step__out_sprite_y_0),Y
    LDA   #$01
    STA   companion_state,X
-   LDA   companion_pos_hi,X
-   STA   __local_drift_step__pos_1
    LDA   companion_pos_lo,X
    STA   __local_drift_step__0
+   LDA   companion_pos_hi,X
+   STA   __local_drift_step__pos_1
    LDA   companion_dir,X
    BPL   .if_else@40
    LDA   __local_drift_step__0
@@ -500,12 +499,12 @@ companion_update:
    JSR   compute_screen_x
    STA   __local_companion_update__1
    LDX   __local_companion_update__1
-   JSR   companion_update@run0
+   LDY   proj_screen_col,X
+   LDA   proj_frame_idx,X
    LDX   __local_companion_update__slot
-   LDA   companion_state,X
-   STA   __zpabi_smc_body_draw__state
+   STA   __zpabi_smc_body_draw__frame_idx
    LDA   __local_companion_update__sprite_y
-   JSR   companion_update@run1
+   JSR   companion_update@run0
    LDA   __local_companion_update__slot
    JSR   smc_body_draw
    LDA   __zpabi_companion_update__player_col
@@ -554,12 +553,12 @@ companion_update:
    LDA   companion_row,X
    STA   __local_companion_update__1
    LDX   __local_companion_update__2
-   JSR   companion_update@run0
+   LDY   proj_screen_col,X
+   LDA   proj_frame_idx,X
    LDX   __local_companion_update__slot
-   LDA   companion_state,X
-   STA   __zpabi_smc_body_draw__state
+   STA   __zpabi_smc_body_draw__frame_idx
    LDA   __local_companion_update__1
-   JSR   companion_update@run1
+   JSR   companion_update@run0
    LDA   __local_companion_update__slot
    JSR   smc_body_draw
    LDA   __zpabi_companion_update__player_col
@@ -574,22 +573,16 @@ companion_update:
 .lb_skip@0:
    RTS
 
-companion_update@run1:
+companion_update@run0:
    SUBROUTINE
 
    STA   __zpabi_smc_body_draw__sprite_y
+   LDA   companion_state,X
+   STA   __zpabi_smc_body_draw__state
    LDA   __zpabi_companion_update__page_flag
    STA   __zpabi_smc_body_draw__page_flag
    TYA
    TAX
-   RTS
-
-companion_update@run0:
-   SUBROUTINE
-
-   LDY   proj_screen_col,X
-   LDA   proj_frame_idx,X
-   STA   __zpabi_smc_body_draw__frame_idx
    RTS
 
 proj_screen_col:

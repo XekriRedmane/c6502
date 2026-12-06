@@ -15,9 +15,7 @@ __local_f5__4	EQU	$84
 __zpabi_f1__pp_0	EQU	$84
 __local_f5__5	EQU	$85
 __zpabi_f1__pp_1	EQU	$85
-__local_f5__6	EQU	$86
 __local_f1__1	EQU	$87
-__local_f5__7	EQU	$87
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=true in_cycle=false
@@ -133,39 +131,19 @@ f5:
    STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
-   LDA   HARGS+16
-   LDX   HARGS+17
-   STX   __local_f5__4
-   LDX   HARGS+18
-   STX   __local_f5__3
-   LDX   HARGS+19
-   STX   __local_f5__2
-   LDX   HARGS+20
-   STX   __local_f5__1
-   LDX   HARGS+21
-   STX   __local_f5__0
-   STA   __local_f5__7
-   LDA   __local_f5__4
-   STA   __local_f5__6
-   LDA   __local_f5__3
-   STA   __local_f5__5
-   LDA   __local_f5__2
-   STA   __local_f5__4
-   LDA   __local_f5__1
-   STA   __local_f5__3
-   LDA   __local_f5__0
+   LDA   HARGS+21
    AND   #$03
    STA   __local_f5__2
-   LDA   __local_f5__7
+   LDA   HARGS+16
    ORA   #$01
    STA   HARGS+8
-   LDA   __local_f5__6
+   LDA   HARGS+17
    STA   HARGS+9
-   LDA   __local_f5__5
+   LDA   HARGS+18
    STA   HARGS+10
-   LDA   __local_f5__4
+   LDA   HARGS+19
    STA   HARGS+11
-   LDA   __local_f5__3
+   LDA   HARGS+20
    STA   HARGS+12
    LDA   __local_f5__2
    STA   HARGS+13
@@ -184,8 +162,8 @@ f5:
    STA   HARGS+14
    STA   HARGS+15
    JSR   udivmod64
-   LDA   HARGS+24
    LDX   HARGS+25
+   LDA   HARGS+24
 
    ; epilogue
    PHA

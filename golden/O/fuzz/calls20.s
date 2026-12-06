@@ -135,12 +135,10 @@ f2:
    STA   __local_f2__0
    LDA   __local_f2__4
    EOR   __local_f2__0
-   LDX   __local_f2__3
-   STX   __local_f2__0
    CLC
    ADC   __local_f2__box3
    STA   __local_f2__1
-   LDA   __local_f2__0
+   LDA   __local_f2__3
    ADC   __local_f2__box3+1
    STA   __local_f2__0
    LDA   __local_f2__1

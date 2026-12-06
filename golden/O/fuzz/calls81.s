@@ -17,7 +17,6 @@ __zpabi_f0__p2_1	EQU	$83
 __zpabi_f2__p0_3	EQU	$83
 __zpabi_f0__p3_0	EQU	$84
 __zpabi_f2__p1_0	EQU	$84
-__local_f5__r_1	EQU	$85
 __zpabi_f0__p3_1	EQU	$85
 __zpabi_f2__p1_1	EQU	$85
 __zpabi_f0__p3_2	EQU	$86
@@ -99,9 +98,7 @@ f5:
    LDA   SSP+1
    STA   FP+1
 
-   LDY   #$00
-   STY   __local_f5__r_1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -110,7 +107,6 @@ f5:
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
-   LDA   __local_f5__r_1
    INY
    STA   (DPTR),Y
    INY
@@ -121,7 +117,6 @@ f5:
    STA   (DPTR),Y
    INY
    STA   (DPTR),Y
-   LDA   #$00
    INY
    STA   (DPTR),Y
 

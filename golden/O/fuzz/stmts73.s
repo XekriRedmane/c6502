@@ -30,6 +30,9 @@ __local_main__l20	EQU	$95
 __local_main__w23	EQU	$96
 __local_main__l22	EQU	$97
 __local_f11__l16	EQU	$9A
+__local_f11__0	EQU	$9B
+__local_f11__1	EQU	$9C
+__local_f11__2	EQU	$9D
 __local_f11__3	EQU	$9E
 __local_f11__4	EQU	$9F
 __local_f11__5	EQU	$A0
@@ -95,11 +98,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -279,13 +280,13 @@ f11:
    STA   __local_f11__l16
    LDA   z6+1
    ROL
-   STA   __zpabi_mix__v_2
+   STA   __local_f11__0
    LDA   z6+2
    ROL
-   STA   __zpabi_mix__v_1
+   STA   __local_f11__1
    LDA   z6+3
    ROL
-   STA   __zpabi_mix__v_0
+   STA   __local_f11__2
    LDA   z6+4
    ROL
    STA   __local_f11__3
@@ -302,13 +303,13 @@ f11:
    CLC
    ADC   z6
    STA   z6
-   LDA   __zpabi_mix__v_2
+   LDA   __local_f11__0
    ADC   z6+1
    STA   z6+1
-   LDA   __zpabi_mix__v_1
+   LDA   __local_f11__1
    ADC   z6+2
    STA   z6+2
-   LDA   __zpabi_mix__v_0
+   LDA   __local_f11__2
    ADC   z6+3
    STA   z6+3
    LDA   __local_f11__3
@@ -336,11 +337,11 @@ f11:
    LDA   __local_f11__4
    STA   gs8+1
    LDA   g4
-   STA   __zpabi_mix__v_2
+   STA   __local_f11__0
    LDA   g4+1
    STA   __local_f11__l16
    LDA   __local_f11__4
-   AND   __zpabi_mix__v_2
+   AND   __local_f11__0
    STA   __zpabi_mix__v_0
    TYA
    AND   __local_f11__l16
@@ -350,52 +351,52 @@ f11:
    LDA   g1
    STA   __local_f11__l16
    LDA   g1+1
-   STA   __zpabi_mix__v_0
+   STA   __local_f11__2
    LDA   g1+2
-   STA   __zpabi_mix__v_1
+   STA   __local_f11__1
    LDA   g1+3
-   STA   __zpabi_mix__v_2
+   STA   __local_f11__0
    INC   __local_f11__l16
    BNE   .inc_done@0
-   INC   __zpabi_mix__v_0
+   INC   __local_f11__2
    BNE   .inc_done@0
-   INC   __zpabi_mix__v_1
+   INC   __local_f11__1
    BNE   .inc_done@0
-   INC   __zpabi_mix__v_2
+   INC   __local_f11__0
 .inc_done@0:
    LDA   __local_f11__l16
    STA   g1
-   LDA   __zpabi_mix__v_0
+   LDA   __local_f11__2
    STA   g1+1
-   LDA   __zpabi_mix__v_1
+   LDA   __local_f11__1
    STA   g1+2
-   LDA   __zpabi_mix__v_2
+   LDA   __local_f11__0
    STA   g1+3
    LDA   g1
-   STA   __zpabi_mix__v_2
+   STA   __local_f11__0
    LDA   g1+1
-   STA   __zpabi_mix__v_1
+   STA   __local_f11__1
    LDA   g1+2
-   STA   __zpabi_mix__v_0
+   STA   __local_f11__2
    LDA   g1+3
    STA   __local_f11__3
    ASL
    ROR   __local_f11__3
-   ROR   __zpabi_mix__v_0
-   ROR   __zpabi_mix__v_1
-   ROR   __zpabi_mix__v_2
-   LDA   __zpabi_mix__v_2
+   ROR   __local_f11__2
+   ROR   __local_f11__1
+   ROR   __local_f11__0
+   LDA   __local_f11__0
    STA   g1
-   LDA   __zpabi_mix__v_1
+   LDA   __local_f11__1
    STA   g1+1
-   LDA   __zpabi_mix__v_0
+   LDA   __local_f11__2
    STA   g1+2
    LDA   __local_f11__3
    STA   g1+3
    LDA   #$01
-   ORA   __zpabi_mix__v_2
-   ORA   __zpabi_mix__v_1
-   ORA   __zpabi_mix__v_0
+   ORA   __local_f11__0
+   ORA   __local_f11__1
+   ORA   __local_f11__2
    ORA   __local_f11__3
    BEQ   .if_else@1
    LDA   z6
@@ -420,27 +421,27 @@ f11:
    JSR   f11@run6
    JMP   .if_end@0
 .if_else@1:
+   LDA   gs8+6
+   STA   __local_f11__5
+   LDA   gs8+7
+   STA   __local_f11__4
+   LDA   gs8+8
+   STA   __local_f11__3
+   LDA   gs8+9
+   STA   __local_f11__2
+   LDA   gs8+10
+   STA   __local_f11__1
+   LDA   gs8+11
+   STA   __local_f11__0
+   LDA   gs8+12
+   STA   __local_f11__l16
    LDA   gs8+5
-   LDX   gs8+6
-   STX   __local_f11__5
-   LDX   gs8+7
-   STX   __local_f11__4
-   LDX   gs8+8
-   STX   __local_f11__3
-   LDX   gs8+9
-   STX   __zpabi_mix__v_0
-   LDX   gs8+10
-   STX   __zpabi_mix__v_1
-   LDX   gs8+11
-   STX   __zpabi_mix__v_2
-   LDX   gs8+12
-   STX   __local_f11__l16
    ORA   __local_f11__5
    ORA   __local_f11__4
    ORA   __local_f11__3
-   ORA   __zpabi_mix__v_0
-   ORA   __zpabi_mix__v_1
-   ORA   __zpabi_mix__v_2
+   ORA   __local_f11__2
+   ORA   __local_f11__1
+   ORA   __local_f11__0
    ORA   __local_f11__l16
    BEQ   .lnot_true@12
    LDA   #$00
@@ -448,7 +449,7 @@ f11:
 .lnot_true@12:
    LDA   #$01
 .lnot_end@13:
-   STA   __zpabi_mix__v_1
+   STA   __local_f11__1
    LDA   ga7+2
    BMI   .sx_neg@14
    LDA   #$00
@@ -459,13 +460,13 @@ f11:
    STA   __local_f11__l16
    LDA   ga7+2
    EOR   #$FF
-   STA   __zpabi_mix__v_2
+   STA   __local_f11__0
    LDA   __local_f11__l16
    EOR   #$FF
    STA   __local_f11__l16
-   LDA   __zpabi_mix__v_1
+   LDA   __local_f11__1
    SEC
-   SBC   __zpabi_mix__v_2
+   SBC   __local_f11__0
    LDA   #$00
    SBC   __local_f11__l16
    BVC   .cmp_novf@16
@@ -481,13 +482,13 @@ f11:
 .if_end@0:
    LDA   g3
    LDX   g3+1
-   STX   __zpabi_mix__v_2
+   STX   __local_f11__0
    LSR
    LSR
    LSR
    LSR
    STA   __local_f11__l16
-   LDA   __zpabi_mix__v_2
+   LDA   __local_f11__0
    ASL
    ASL
    ASL

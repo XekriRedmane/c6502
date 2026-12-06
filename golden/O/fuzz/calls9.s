@@ -22,7 +22,6 @@ __local_f3__2	EQU	$88
 __local_main__8	EQU	$88
 __local_f3__3	EQU	$89
 __local_f3__pp	EQU	$8A
-__local_f0__0	EQU	$8B
 __local_f3__4	EQU	$8B
 __local_f0__1	EQU	$8C
 __local_f0__2	EQU	$8D
@@ -281,19 +280,13 @@ f3:
    STA   __local_f3__l0_2
    STA   __local_f3__l0_3
    LDA   g2
-   LDX   g2+1
-   STX   __local_f3__it_1
-   LDX   g2+2
-   STX   __local_f3__1
-   LDX   g2+3
-   STX   __local_f3__0
    SEC
    SBC   __local_f3__3
-   LDA   __local_f3__it_1
+   LDA   g2+1
    SBC   #$00
-   LDA   __local_f3__1
+   LDA   g2+2
    SBC   __local_f3__l0_2
-   LDA   __local_f3__0
+   LDA   g2+3
    SBC   __local_f3__l0_3
    BVC   .cmp_novf@6
    EOR   #$80
@@ -736,12 +729,10 @@ f0:
    STA   __local_f0__2
    LDA   g1
    ORA   g0
-   LDX   __local_f0__2
-   STX   __local_f0__0
    CLC
    ADC   g0
    STA   __local_f0__1
-   LDA   __local_f0__0
+   LDA   __local_f0__2
    ADC   __local_f0__2
    ORA   __local_f0__1
    BEQ   .cmp_end@14

@@ -309,15 +309,13 @@ f4:
    STA   HARGS+10
    LDA   __local_f4__9
    STA   HARGS+11
-   LDA   __local_f4__8
-   STA   __local_f4__0
    LDA   __local_f4__3
    STA   HARGS
    LDA   __local_f4__2
    STA   HARGS+1
    LDA   __local_f4__1
    JSR   f4@run1
-   LDA   __local_f4__0
+   LDA   __local_f4__8
    JSR   f4@run0
    LDA   __local_f4__p0_1
    CLC

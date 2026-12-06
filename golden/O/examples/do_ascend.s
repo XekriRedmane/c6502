@@ -20,8 +20,8 @@ do_ascend:
    STA   __local_do_ascend__asc_floor
    TXA
    TAY
-   LDA   player_col
    LDX   __local_do_ascend__asc_floor
+   LDA   player_col
    CMP   floor_ceil,X
    BNE   .if_end@0
    LDX   #$04

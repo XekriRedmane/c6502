@@ -85,11 +85,11 @@ main:
    STA   __local_main__15
    LDA   HARGS+9
    STA   __local_main__14
-   LDA   __local_main__15
+   LDA   HARGS+8
    CLC
    ADC   __local_main__15
    STA   __local_main__13
-   LDA   __local_main__14
+   LDA   HARGS+9
    ADC   __local_main__14
    STA   __local_main__12
    LDA   #$02

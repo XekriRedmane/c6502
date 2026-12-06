@@ -50,9 +50,7 @@ __local_main__6	EQU	$9B
 __local_main__w31	EQU	$9C
 __local_main__7	EQU	$9D
 __local_main__l29	EQU	$9E
-__local_f6__0	EQU	$A2
 __local_f6__1	EQU	$A3
-__local_f6__2	EQU	$A4
 __local_f6__l11	EQU	$A7
 __local_mix__0	EQU	$A8
 __local_mix__1	EQU	$A9
@@ -114,11 +112,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -252,22 +248,10 @@ f6:
 .default@3:
    LDX   #$03
 .f6@rot@0:
-   LDA   gs4+9
-   LDY   gs4+10
-   STY   __local_f6__2
-   LDY   gs4+11
-   STY   __local_f6__1
-   LDY   gs4+12
-   STY   __local_f6__0
-   ASL
-   STA   gs4+9
-   LDA   __local_f6__2
-   ROL
-   STA   gs4+10
-   LDA   __local_f6__1
-   ROL
-   STA   gs4+11
-   LDA   __local_f6__0
+   ASL   gs4+9
+   ROL   gs4+10
+   ROL   gs4+11
+   LDA   gs4+12
    ROL
    ASL   gs4+9
    ROL   gs4+10
@@ -300,14 +284,13 @@ f14:
    LDA   #$FF
    STA   __local_f14__l15
    LDA   ga3+2
-   STA   __local_f14__w19
    LSR
    LSR
    LSR
    LSR
    LSR
    STA   __local_f14__2
-   LDA   __local_f14__w19
+   LDA   ga3+2
    ASL
    ASL
    ASL
@@ -479,13 +462,13 @@ f21:
 .sx_done@9:
    STA   __local_f21__6
    STA   __local_f21__5
+   LDA   gs4+10
+   STA   __local_f21__4
+   LDA   gs4+11
+   STA   __local_f21__1
+   LDA   gs4+12
+   STA   __zpabi_f6__p7_0
    LDA   gs4+9
-   LDX   gs4+10
-   STX   __local_f21__4
-   LDX   gs4+11
-   STX   __local_f21__1
-   LDX   gs4+12
-   STX   __zpabi_f6__p7_0
    CLC
    ADC   #$03
    STA   __local_f21__0
@@ -591,6 +574,7 @@ f21:
 .case@11:
 .case@12:
    LDA   gs4+9
+   EOR   #$81
    STA   __zpabi_f6__p7_0
    LDA   gs4+10
    STA   __local_f21__2
@@ -599,8 +583,6 @@ f21:
    LDA   gs4+12
    STA   __local_f21__0
    LDA   __zpabi_f6__p7_0
-   EOR   #$81
-   STA   __zpabi_f6__p7_0
    STA   gs4+9
    LDA   __local_f21__w27
    EOR   __zpabi_f6__p7_0
@@ -777,21 +759,13 @@ main:
    STA   __local_main__4
    STA   __local_main__3
    LDA   gs4+9
-   STA   __zpabi_f6__p9_0
-   LDA   gs4+10
-   STA   __zpabi_f6__p9_1
-   LDA   gs4+11
-   STA   __local_main__0
-   LDA   gs4+12
-   STA   __local_main__w30
-   LDA   __zpabi_f6__p9_0
    SEC
    SBC   __local_main__5
-   LDA   __zpabi_f6__p9_1
+   LDA   gs4+10
    SBC   #$00
-   LDA   __local_main__0
+   LDA   gs4+11
    SBC   __local_main__4
-   LDA   __local_main__w30
+   LDA   gs4+12
    SBC   __local_main__3
    BVC   .cmp_novf@22
    EOR   #$80

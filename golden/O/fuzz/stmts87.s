@@ -17,7 +17,6 @@ __zpabi_mix__v_1	EQU	$87
 __zpabi_mix__v_2	EQU	$88
 __zpabi_mix__v_3	EQU	$89
 __local_main__0	EQU	$8A
-__local_main__2	EQU	$8C
 __local_main__l25	EQU	$8E
 __local_f11__0	EQU	$90
 __local_f11__1	EQU	$91
@@ -90,11 +89,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -539,8 +536,6 @@ main:
 .inc_done@1:
 .case@15:
 .default@16:
-   LDA   __local_main__l25
-   STA   __local_main__2
    LDY   #$00
    LDA   (gp5),Y
    STA   __zpabi_f11__p13_0
@@ -553,7 +548,7 @@ main:
    LDA   #>__local_main__l25
    STA   __zpabi_f11__pp15_1
    LDX   #$00
-   LDA   __local_main__2
+   LDA   __local_main__l25
    JSR   f11
    JSR   f7
    STA   __zpabi_mix__v_0

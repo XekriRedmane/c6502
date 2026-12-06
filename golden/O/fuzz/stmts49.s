@@ -107,11 +107,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -302,14 +300,10 @@ f14:
 
    STA   __local_f14__p16_0
    STX   __local_f14__p16_1
-   LDA   ga5+2
-   STA   __local_f14__0
-   LDA   ga5+3
-   STA   __local_f14__w20
    LDA   #$7F
-   ORA   __local_f14__0
+   ORA   ga5+2
    STA   ga5+4
-   LDA   __local_f14__w20
+   LDA   ga5+3
    STA   ga5+5
    LDA   g1
    CLC

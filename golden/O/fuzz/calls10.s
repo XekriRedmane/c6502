@@ -42,7 +42,6 @@ __local_f2__0	EQU	$AF
 __local_f2__4	EQU	$B3
 __local_f2__5	EQU	$B4
 __local_f2__6	EQU	$B5
-__local_f2__12	EQU	$BB
 __local_f2__13	EQU	$BC
 __local_f2__21	EQU	$C4
 __local_f2__22	EQU	$C5
@@ -134,12 +133,12 @@ f2:
    SBC   __local_f2__13
    LDA   #$00
    ROL
-   STA   __local_f2__12
-   SEC
+   STA   __local_f2__4
    LDA   #$00
+   SEC
    SBC   g0
    STA   __local_f2__5
-   LDA   __local_f2__12
+   LDA   __local_f2__4
    SEC
    SBC   __local_f2__5
    STA   __local_f2__6

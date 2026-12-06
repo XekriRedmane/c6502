@@ -110,11 +110,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -422,14 +420,6 @@ f8:
    STA   __local_f8__5
    LDA   gs6+5
    STA   __local_f8__4
-   LDA   gs6+6
-   STA   __local_f8__3
-   LDA   gs6+7
-   STA   __local_f8__2
-   LDA   gs6+8
-   STA   __local_f8__1
-   LDA   gs6+9
-   STA   __local_f8__0
    LDA   __local_f8__7
    SEC
    SBC   #$01
@@ -443,18 +433,18 @@ f8:
    LDA   __local_f8__4
    SBC   #$00
    STA   gs6+5
-   LDA   __local_f8__3
+   LDA   gs6+6
    SBC   #$00
    STA   gs6+6
-   LDA   __local_f8__2
+   LDA   gs6+7
    SBC   #$00
    STA   gs6+7
-   LDA   __local_f8__1
+   LDA   gs6+8
    SBC   #$00
    STA   gs6+8
-   LDA   __local_f8__0
-   SBC   #$00
-   STA   gs6+9
+   BCS   .carry_inc@1
+   DEC   gs6+9
+.carry_inc@1:
    LDA   #$00
    BPL   .sx_done@11
    LDA   #$FF
@@ -499,21 +489,21 @@ f14:
    JSR   mix
    DEC   __local_f14__i20
    BNE   .f14@rot@0
+   LDA   gs6+3
+   STA   __local_f14__6
+   LDA   gs6+4
+   STA   __local_f14__5
+   LDA   gs6+5
+   STA   __local_f14__4
+   LDA   gs6+6
+   STA   __local_f14__3
+   LDA   gs6+7
+   STA   __local_f14__2
+   LDA   gs6+8
+   STA   __local_f14__1
+   LDA   gs6+9
+   STA   __local_f14__0
    LDA   gs6+2
-   LDX   gs6+3
-   STX   __local_f14__6
-   LDX   gs6+4
-   STX   __local_f14__5
-   LDX   gs6+5
-   STX   __local_f14__4
-   LDX   gs6+6
-   STX   __local_f14__3
-   LDX   gs6+7
-   STX   __local_f14__2
-   LDX   gs6+8
-   STX   __local_f14__1
-   LDX   gs6+9
-   STX   __local_f14__0
    CLC
    ADC   #$03
    STA   __local_f14__i20

@@ -78,22 +78,59 @@ read is left for this pass. Afterward, [asm dead-store elimination](asm_dead_sto
 drops the two `DPTR` stores, and `apply_dead_a_arith_elimination`
 drops the first `LDA glyph,X` along with the two loads of `p`.
 
+### A high byte parked through X
+
+`cap_food` in `examples/ultima1/twn_drop.c` clamps a 16-bit field to
+9999 with `if (player.food > 9999) player.food = 9999;`. The compare
+loads the field as `LDA; LDX` and parks the high byte.
+
+```
+   LDA   player+120
+   LDX   player+121
+   STX   __local_cap_food__0
+   SEC
+   SBC   #$10
+   LDA   __local_cap_food__0
+   SBC   #$27
+```
+
+The pass reads `player+121` again, since nothing stores to that byte
+before the read. The stores to `player+120` and `player+121` after the
+branch don't matter, because the load and the read are in one block.
+The `STX` goes, and with it the `LDX`, which nothing reads any more.
+
+```
+   LDA   player+120
+   SEC
+   SBC   #$10
+   LDA   player+121
+   SBC   #$27
+```
+
 ## When it applies
 
 The rewrite starts from a staging store, a `Mov` that isn't volatile
 into a `__local_*` slot at offset 0. The value stored is either the
 source of a memory-to-memory `Mov`, or the source of the nearest
-earlier load into A in the same block. The backward search for that
-load stops at any other instruction that writes A, such as an `ADC`,
-an `AND`, a shift of A, or a `PLA`. The source must be one of these.
+earlier load into the register stored (A, X, or Y) in the same block.
+The backward search for a load into A stops at any other instruction
+that writes A, such as an `ADC`, an `AND`, a shift of A, or a `PLA`,
+and the search for a load into X or Y at any other write of that
+register, such as an `INX` or a transfer. A 16-bit value loaded for an
+add or a compare comes in as `LDA m; LDX m+1`, and the high byte is
+parked with `STX`, so following X covers it. The source must be one
+of these.
 
 - An `Imm`, `ImmLabelLow`, or `ImmLabelHigh` operand, which no
   instruction can change.
-- A `Data` operand whose name is not the destination of any
-  instruction in the function, when nothing between the load and the
-  read stores through a pointer that can reach it.
-- An `IndexedData` operand under the same conditions on its name, when
-  nothing between the load and the read writes the index register.
+- A `Data` operand, when nothing between the load and the read stores
+  to the same byte of the same name, stores to an element of that name
+  indexed by a register, or stores through a pointer that can reach
+  it. Stores to the name elsewhere in the function don't matter, since
+  the load and the read are in one block.
+- An `IndexedData` operand, when nothing between the load and the read
+  stores to any byte of its name, stores through a pointer that can
+  reach it, or writes the index register.
   An operand lowered with an `LDY #off` setup (`Frame`, `Stack`,
   `Indirect`, `IndirectZp`) counts as a write to Y.
 
@@ -159,9 +196,15 @@ would then be rematerialized as that earlier value.
   3 bytes and a cycle more than a load of a zero-page slot, so such a
   rewrite pays for itself only through the store into the slot, 2
   bytes, which goes once nothing reads the slot. The pass makes it only
-  when every read of the slot in the function is rewritten and there
-  are at most two of them (`costs_more`, `store_dies`). A source in
-  zero page, or an immediate, costs what the slot costs, and the pass
+  for at most two reads (`costs_more`), and only when every read of
+  the slot in the function is rewritten (`store_dies`) or no path from
+  the store reads the slot before storing to it again
+  (`asm_dead_store.mem_dead_after`). In the second case the pass drops
+  the store itself, since the slot holds other values elsewhere in the
+  function. Ultima I's `mon_hit` (`examples/ultima1/out_combat.c`)
+  parks the high bytes of two fields in `__local_mon_hit__0` four
+  times. A source in zero
+  page, or an immediate, costs what the slot costs, and the pass
   rewrites a read from one whatever else reads the slot.
 
 ## Related

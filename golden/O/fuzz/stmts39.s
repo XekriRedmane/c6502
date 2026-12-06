@@ -91,11 +91,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -355,7 +353,7 @@ f16:
    STA   __local_f16__0
    LDA   HARGS+8
    STA   __local_f16__w20
-   LDA   __local_f16__2
+   LDA   HARGS+5
    LDY   #$00
    STA   (gp8),Y
    LDA   __local_f16__1

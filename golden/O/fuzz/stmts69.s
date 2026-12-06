@@ -21,8 +21,6 @@ __local_f14__0	EQU	$89
 __local_f6__w12	EQU	$89
 __local_f14__1	EQU	$8A
 __local_f6__i11	EQU	$8A
-__local_main__2	EQU	$8B
-__local_main__3	EQU	$8C
 __local_main__4	EQU	$8D
 __local_main__5	EQU	$8E
 __local_main__i24	EQU	$8F
@@ -85,11 +83,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -343,9 +339,7 @@ main:
 .loop@22_start:
    LDA   __local_main__i24
    CMP   #$03
-   BCC   .lb_skip@0
-   JMP   .loop@22_break
-.lb_skip@0:
+   BCS   .loop@22_break
    LDA   __local_main__l21
    LDX   __local_main__6
    STX   __zpabi_mix__v_0
@@ -365,19 +359,13 @@ main:
    LDA   ga4+1,X
    STA   __local_main__4
    LDA   gs5+5
-   LDX   gs5+6
-   STX   __local_main__2
-   LDX   gs5+7
-   STX   __zpabi_mix__v_0
-   LDX   gs5+8
-   STX   __zpabi_mix__v_1
    CLC
    SBC   __local_main__5
-   LDA   __local_main__2
+   LDA   gs5+6
    SBC   __local_main__4
-   LDA   __zpabi_mix__v_0
+   LDA   gs5+7
    SBC   #$00
-   LDA   __zpabi_mix__v_1
+   LDA   gs5+8
    SBC   #$00
    LDA   #$00
    ROL
@@ -413,14 +401,6 @@ main:
    LDA   g2
    EOR   #$03
    STA   g2
-   LDA   gs5+1
-   STA   __local_main__5
-   LDA   gs5+2
-   STA   __local_main__4
-   LDA   gs5+3
-   STA   __local_main__3
-   LDA   gs5+4
-   STA   __local_main__2
    LDA   #$05
    CLC
    ADC   g1
@@ -428,14 +408,14 @@ main:
    LDA   #$00
    ADC   g1+1
    STA   __zpabi_mix__v_1
-   LDA   __local_main__5
+   LDA   gs5+1
    SEC
    SBC   __zpabi_mix__v_0
-   LDA   __local_main__4
+   LDA   gs5+2
    SBC   __zpabi_mix__v_1
-   LDA   __local_main__3
+   LDA   gs5+3
    SBC   #$00
-   LDA   __local_main__2
+   LDA   gs5+4
    SBC   #$00
    LDA   #$00
    ROL

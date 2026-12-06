@@ -19,11 +19,8 @@ __local_f14__0	EQU	$86
 __local_main__0	EQU	$86
 __local_f14__2	EQU	$88
 __local_f14__3	EQU	$89
-__local_f14__4	EQU	$8A
 __local_main__l20	EQU	$8A
-__local_f14__5	EQU	$8B
 __local_main__4	EQU	$8B
-__local_f14__6	EQU	$8C
 __local_main__5	EQU	$8C
 __local_main__6	EQU	$8D
 __local_f7__0	EQU	$8E
@@ -83,11 +80,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -268,20 +263,14 @@ f14:
    SUBROUTINE
 
    LDA   gs6+1
-   LDX   gs6+2
-   STX   __local_f14__2
-   LDX   gs6+3
-   STX   __zpabi_mix__v_2
-   LDX   gs6+4
-   STX   __local_f14__0
    ASL
-   LDA   __local_f14__2
+   LDA   gs6+2
    ROL
    STA   __local_f14__3
-   LDA   __zpabi_mix__v_2
+   LDA   gs6+3
    ROL
    STA   __local_f14__2
-   LDA   __local_f14__0
+   LDA   gs6+4
    ROL
    STA   __zpabi_mix__v_2
    LDA   #$00
@@ -301,32 +290,22 @@ f14:
    STA   __zpabi_mix__v_1
    LDA   __local_f14__0
    JSR   fin0@run3
-   LDA   gs6+1
-   STA   __zpabi_mix__v_2
-   LDA   gs6+5
-   STA   __local_f14__6
-   LDA   gs6+6
-   STA   __local_f14__5
-   LDA   gs6+7
-   STA   __local_f14__4
-   LDA   gs6+8
-   STA   __local_f14__2
    LDA   g1
    SEC
-   SBC   __zpabi_mix__v_2
+   SBC   gs6+1
    STA   __zpabi_mix__v_2
-   LDA   __local_f14__6
+   LDA   gs6+5
    SEC
    SBC   @9.s18
    AND   __zpabi_mix__v_2
    STA   __local_f14__3
-   LDA   __local_f14__6
+   LDA   gs6+5
    STA   HARGS
-   LDA   __local_f14__5
+   LDA   gs6+6
    STA   HARGS+1
-   LDA   __local_f14__4
+   LDA   gs6+7
    STA   HARGS+2
-   LDA   __local_f14__2
+   LDA   gs6+8
    STA   HARGS+3
    LDA   #$07
    STA   HARGS+4
@@ -341,13 +320,9 @@ f14:
    LDA   HARGS+9
    STA   g2+1
    LDA   gs6+5
-   STA   __zpabi_mix__v_2
-   LDA   gs6+6
-   STA   __local_f14__0
-   LDA   __zpabi_mix__v_2
    AND   #$C1
    STA   __local_f14__2
-   LDA   __local_f14__0
+   LDA   gs6+6
    AND   #$18
    TAX
    LDA   g1

@@ -143,16 +143,12 @@ check:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDX   __local_check__2
-   STX   __local_check__1
-   LDX   __local_check__3
-   STX   __local_check__0
    AND   #$03
    STA   __local_check__r
-   LDA   __local_check__1
+   LDA   __local_check__2
    SEC
    SBC   v5
-   LDA   __local_check__0
+   LDA   __local_check__3
    SBC   v5+1
    LDA   __local_check__r
    SBC   v5+2

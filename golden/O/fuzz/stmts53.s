@@ -79,11 +79,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -370,11 +368,9 @@ f10:
    AND   #$03
    ASL
    TAX
-   LDA   ga7,X
-   STA   __local_f10__0
    LDA   ga7+1,X
    STA   __local_f10__1
-   LDA   __local_f10__0
+   LDA   ga7,X
    SEC
    SBC   #$01
    STA   __local_f10__0

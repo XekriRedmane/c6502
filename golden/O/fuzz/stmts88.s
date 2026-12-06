@@ -90,11 +90,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -304,15 +302,12 @@ f11:
    STA   (gp10),Y
 .if_end@0:
    LDA   gs9+5
-   LDX   gs9+6
-   STX   __zpabi_mix__v_0
    SEC
    SBC   #$FF
    STA   __local_f11__p13
-   LDA   __zpabi_mix__v_0
-   SBC   #$00
-   STA   gs9+6
-   LDA   __local_f11__p13
+   BCS   .carry_inc@0
+   DEC   gs9+6
+.carry_inc@0:
    STA   gs9+5
    DEC   g4
    INC   __zpabi_mix__v_2

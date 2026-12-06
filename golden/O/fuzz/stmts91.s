@@ -25,6 +25,7 @@ __zpabi_mix__v_0	EQU	$90
 __zpabi_mix__v_1	EQU	$91
 __zpabi_mix__v_2	EQU	$92
 __zpabi_mix__v_3	EQU	$93
+__local_f24__0	EQU	$94
 __local_f24__l27	EQU	$96
 __local_f24__2	EQU	$97
 __local_f24__w30	EQU	$98
@@ -110,11 +111,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -585,13 +584,11 @@ f24:
    LDA   #$01
 .lnot_end@27:
    TAX
-   LDA   ga3
-   STA   __zpabi_mix__v_2
    LDA   __local_f24__l27
-   STA   __zpabi_mix__v_3
+   STA   __local_f24__0
    LDA   __local_f24__2
-   LDA   __zpabi_mix__v_2
-   AND   __zpabi_mix__v_3
+   LDA   ga3
+   AND   __local_f24__0
    STA   __zpabi_f15__p18_0
    LDA   #$00
    STA   __zpabi_f15__p18_1
@@ -621,15 +618,13 @@ f24:
    STA   g2
 .if_end@3:
    LDA   __local_f24__l29
-   LDX   __local_f24__l29+1
-   STX   __local_f24__l27
-   LDX   __local_f24__l29+2
-   STX   __zpabi_mix__v_2
-   LDX   __local_f24__l29+3
-   STX   __zpabi_mix__v_3
    STA   __zpabi_mix__v_0
-   LDA   __local_f24__l27
+   LDA   __local_f24__l29+1
    STA   __zpabi_mix__v_1
+   LDA   __local_f24__l29+2
+   STA   __zpabi_mix__v_2
+   LDA   __local_f24__l29+3
+   STA   __zpabi_mix__v_3
    JSR   mix
    JMP   .loop@10_continue
 .if_else@2:

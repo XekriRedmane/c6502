@@ -129,7 +129,6 @@ __local_validate_one_int_struct__code_1	EQU	$9E
 __local_validate_one_int_struct__code_0	EQU	$9F
 __local_return_int_struct__0	EQU	$A2
 __local_return_int_struct__1	EQU	$A3
-__local_return_mixed_struct__retval_2	EQU	$A3
 __local_validate_two_int_struct__0	EQU	$A3
 __local_return_one_xmm_struct__0	EQU	$A4
 __local_validate_one_double_struct__code	EQU	$A4
@@ -144,7 +143,6 @@ __local_validate_two_int_struct__i_0	EQU	$A7
 __local_validate_irregular_stack_struct__1	EQU	$A8
 __local_validate_two_int_struct__code_1	EQU	$A8
 __local_validate_two_int_struct__code_0	EQU	$A9
-__local_return_two_xmm_struct__retval_9	EQU	$AA
 __local_validate_irregular_stack_struct__i_1	EQU	$AA
 __local_return_two_xmm_struct__retval_8	EQU	$AB
 __local_validate_irregular_stack_struct__i_0	EQU	$AB
@@ -811,7 +809,6 @@ return_two_xmm_struct:
    LDY   #$00
    TYA
    STA   __local_return_two_xmm_struct__retval_8
-   STY   __local_return_two_xmm_struct__retval_9
    STA   (__local_return_two_xmm_struct__0),Y
    INY
    STA   (__local_return_two_xmm_struct__0),Y
@@ -835,7 +832,7 @@ return_two_xmm_struct:
    STA   (__local_return_two_xmm_struct__0),Y
    LDY   #$0C
    STA   (__local_return_two_xmm_struct__0),Y
-   LDA   __local_return_two_xmm_struct__retval_9
+   LDA   #$00
    LDY   #$09
    STA   (__local_return_two_xmm_struct__0),Y
    INY
@@ -1015,24 +1012,22 @@ return_mixed_struct:
 
    STA   __local_return_mixed_struct__0
    STX   __local_return_mixed_struct__1
-   LDY   #$00
-   STY   __local_return_mixed_struct__retval_2
    LDA   #$7D
+   LDY   #$00
    STA   (__local_return_mixed_struct__0),Y
    LDA   #$00
    INY
    STA   (__local_return_mixed_struct__0),Y
-   LDY   #$05
+   INY
    STA   (__local_return_mixed_struct__0),Y
-   LDA   __local_return_mixed_struct__retval_2
-   LDY   #$02
+   INY
    STA   (__local_return_mixed_struct__0),Y
    INY
    STA   (__local_return_mixed_struct__0),Y
    INY
    STA   (__local_return_mixed_struct__0),Y
    LDA   #$32
-   LDY   #$06
+   INY
    STA   (__local_return_mixed_struct__0),Y
    LDA   #$85
    INY

@@ -249,11 +249,9 @@ check:
    BPL   .sx_done@20
    LDA   #$FF
 .sx_done@20:
-   LDX   __local_check__1
-   STX   __local_check__2
    AND   #$7F
    STA   __local_check__0
-   LDA   __local_check__2
+   LDA   __local_check__1
    CLC
    SBC   __local_check__5
    LDA   #$00

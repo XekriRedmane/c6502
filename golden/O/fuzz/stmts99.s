@@ -109,11 +109,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -490,23 +488,17 @@ f21:
    CMP   #$02
    BCC   .loop@12_start
    LDA   ga8+12
-   LDX   ga8+13
-   STX   __local_f21__1
-   LDX   ga8+14
-   STX   __local_f21__0
-   LDX   ga8+15
-   STX   __local_f21__l23
    SBC   #$01
    STA   __local_f21__w28
-   LDA   __local_f21__1
+   LDA   ga8+13
    SBC   #$00
    STA   __local_f21__1
-   LDA   __local_f21__0
+   LDA   ga8+14
    SBC   #$00
    STA   ga8+14
-   LDA   __local_f21__l23
-   SBC   #$00
-   STA   ga8+15
+   BCS   .carry_inc@1
+   DEC   ga8+15
+.carry_inc@1:
    LDA   __local_f21__w28
    STA   ga8+12
    LDA   __local_f21__1

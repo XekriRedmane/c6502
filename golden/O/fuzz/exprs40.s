@@ -305,21 +305,15 @@ check:
    LDA   __zpabi_check__v3_3
    EOR   #$FF
    STA   __local_check__4
-   LDA   __local_check__v0_0
-   STA   __local_check__3
-   LDA   __local_check__v0_1
-   STA   __local_check__2
-   LDA   __local_check__13
-   STA   __local_check__1
    LDA   __local_check__12
    AND   #$03
    STA   __local_check__0
-   LDA   __local_check__3
+   LDA   __local_check__v0_0
    SEC
    SBC   __local_check__7
-   LDA   __local_check__2
+   LDA   __local_check__v0_1
    SBC   __local_check__6
-   LDA   __local_check__1
+   LDA   __local_check__13
    SBC   __local_check__5
    LDA   __local_check__0
    SBC   __local_check__4

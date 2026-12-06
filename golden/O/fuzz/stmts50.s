@@ -119,11 +119,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -551,10 +549,8 @@ f16:
    JMP   .default@12
 .case@9:
    LDA   gs7+1
-   LDX   gs7+2
-   STX   __zpabi_mix__v_0
    ASL
-   LDA   __zpabi_mix__v_0
+   LDA   gs7+2
    ROL
    STA   __local_f16__0
    LDA   #$00
@@ -837,19 +833,13 @@ f20:
 .loop@16_break:
 .default@17:
    LDA   gs7+3
-   LDX   gs7+4
-   STX   __zpabi_mix__v_2
-   LDX   gs7+5
-   STX   __local_f20__1
-   LDX   gs7+6
-   STX   __zpabi_mix__v_1
    SEC
    SBC   #$FF
-   LDA   __zpabi_mix__v_2
+   LDA   gs7+4
    SBC   #$7F
-   LDA   __local_f20__1
+   LDA   gs7+5
    SBC   #$00
-   LDA   __zpabi_mix__v_1
+   LDA   gs7+6
    SBC   #$00
    BVC   .cmp_novf@35
    EOR   #$80
@@ -903,11 +893,9 @@ f20:
    JSR   fin0@run6
    LDA   __local_f20__1
    JSR   fin0@run3
-   LDA   gs7+1
-   STA   __zpabi_mix__v_1
    LDA   gs7+2
    STA   __local_f20__4
-   LDA   __zpabi_mix__v_1
+   LDA   gs7+1
    SEC
    SBC   #$01
    STA   __local_f20__i24

@@ -98,11 +98,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -415,25 +413,23 @@ f14:
    DEC   __local_f14__i21
    JMP   .loop@0_start
 .loop@0_break:
+   LDA   ga6+26
+   STA   __local_f14__6
+   LDA   ga6+27
+   STA   __local_f14__5
+   LDA   ga6+28
+   STA   __local_f14__4
+   LDA   ga6+29
+   STA   __local_f14__3
+   LDA   ga6+30
+   STA   __local_f14__2
+   LDA   ga6+31
+   STA   __local_f14__1
    LDA   ga6+24
-   LDX   ga6+25
-   STX   __local_f14__i21
-   LDX   ga6+26
-   STX   __local_f14__6
-   LDX   ga6+27
-   STX   __local_f14__5
-   LDX   ga6+28
-   STX   __local_f14__4
-   LDX   ga6+29
-   STX   __local_f14__3
-   LDX   ga6+30
-   STX   __local_f14__2
-   LDX   ga6+31
-   STX   __local_f14__1
    CLC
    ADC   gs7+1
    STA   __local_f14__0
-   LDA   __local_f14__i21
+   LDA   ga6+25
    ADC   gs7+2
    BCC   .carry_inc@2
    INC   __local_f14__6

@@ -2,11 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_return_in_mem__result_9	EQU	$82
-__local_return_in_mem__result_8	EQU	$83
-__local_return_in_mem__result_5	EQU	$86
-__local_return_in_mem__result_4	EQU	$87
-__local_return_in_mem__result_2	EQU	$89
 __local_return_in_mem__0	EQU	$8C
 __local_return_in_mem__1	EQU	$8D
 
@@ -21,46 +16,32 @@ return_in_mem:
 
    STA   __local_return_in_mem__0
    STX   __local_return_in_mem__1
-   LDY   #$00
-   STY   __local_return_in_mem__result_2
-   LDY   #$02
-   STY   __local_return_in_mem__result_4
-   LDY   #$00
-   STY   __local_return_in_mem__result_5
-   LDY   #$03
-   STY   __local_return_in_mem__result_8
-   LDY   #$00
-   STY   __local_return_in_mem__result_9
    LDA   #$01
+   LDY   #$00
    STA   (__local_return_in_mem__0),Y
    LDA   #$00
    INY
    STA   (__local_return_in_mem__0),Y
-   LDY   #$03
+   INY
    STA   (__local_return_in_mem__0),Y
-   LDA   __local_return_in_mem__result_2
-   DEY
+   INY
    STA   (__local_return_in_mem__0),Y
-   LDA   __local_return_in_mem__result_4
+   LDY   #$05
+   STA   (__local_return_in_mem__0),Y
+   INY
+   STA   (__local_return_in_mem__0),Y
+   INY
+   STA   (__local_return_in_mem__0),Y
+   LDY   #$09
+   STA   (__local_return_in_mem__0),Y
+   INY
+   STA   (__local_return_in_mem__0),Y
+   INY
+   STA   (__local_return_in_mem__0),Y
+   LDA   #$02
    LDY   #$04
    STA   (__local_return_in_mem__0),Y
-   LDA   __local_return_in_mem__result_5
-   INY
-   STA   (__local_return_in_mem__0),Y
-   INY
-   STA   (__local_return_in_mem__0),Y
-   LDA   #$00
-   INY
-   STA   (__local_return_in_mem__0),Y
-   LDA   __local_return_in_mem__result_8
-   INY
-   STA   (__local_return_in_mem__0),Y
-   LDA   __local_return_in_mem__result_9
-   INY
-   STA   (__local_return_in_mem__0),Y
-   INY
-   STA   (__local_return_in_mem__0),Y
-   LDA   #$00
-   INY
+   LDA   #$03
+   LDY   #$08
    STA   (__local_return_in_mem__0),Y
    RTS

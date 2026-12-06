@@ -107,22 +107,7 @@ main:
    STA   __local_main__3
    LDA   HARGS+23
    STA   __local_main__2
-   LDA   __local_main__9
-   STA   __zpabi_double_isnan__d_0
-   LDA   __local_main__8
-   STA   __zpabi_double_isnan__d_1
-   LDA   __local_main__7
-   STA   __zpabi_double_isnan__d_2
-   LDA   __local_main__6
-   STA   __zpabi_double_isnan__d_3
-   LDA   __local_main__5
-   STA   __zpabi_double_isnan__d_4
-   LDA   __local_main__4
-   STA   __zpabi_double_isnan__d_5
-   LDA   __local_main__3
-   STA   __zpabi_double_isnan__d_6
-   LDA   __local_main__2
-   JSR   main@run1
+   JSR   main@run0
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@0
@@ -171,22 +156,7 @@ main:
    STA   __local_main__3
    LDA   HARGS+23
    STA   __local_main__2
-   LDA   __local_main__9
-   STA   __zpabi_double_isnan__d_0
-   LDA   __local_main__8
-   STA   __zpabi_double_isnan__d_1
-   LDA   __local_main__7
-   STA   __zpabi_double_isnan__d_2
-   LDA   __local_main__6
-   STA   __zpabi_double_isnan__d_3
-   LDA   __local_main__5
-   STA   __zpabi_double_isnan__d_4
-   LDA   __local_main__4
-   STA   __zpabi_double_isnan__d_5
-   LDA   __local_main__3
-   STA   __zpabi_double_isnan__d_6
-   LDA   __local_main__2
-   JSR   main@run1
+   JSR   main@run0
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@1
@@ -209,7 +179,7 @@ main:
    LDA   __local_main__3
    STA   HARGS+6
    LDA   __local_main__2
-   JSR   main@run0
+   JSR   main@run1
    STA   HARGS+13
    LDA   #$10
    STA   HARGS+14
@@ -232,22 +202,7 @@ main:
    STA   __local_main__3
    LDA   HARGS+23
    STA   __local_main__2
-   LDA   __local_main__9
-   STA   __zpabi_double_isnan__d_0
-   LDA   __local_main__8
-   STA   __zpabi_double_isnan__d_1
-   LDA   __local_main__7
-   STA   __zpabi_double_isnan__d_2
-   LDA   __local_main__6
-   STA   __zpabi_double_isnan__d_3
-   LDA   __local_main__5
-   STA   __zpabi_double_isnan__d_4
-   LDA   __local_main__4
-   STA   __zpabi_double_isnan__d_5
-   LDA   __local_main__3
-   STA   __zpabi_double_isnan__d_6
-   LDA   __local_main__2
-   JSR   main@run1
+   JSR   main@run0
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@2
@@ -270,11 +225,39 @@ main:
    LDA   __local_main__3
    STA   HARGS+6
    LDA   __local_main__2
-   JSR   main@run0
+   JSR   main@run1
    STY   HARGS+13
    STY   HARGS+14
    STA   HARGS+15
    JSR   ddiv
+   JSR   main@run0
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@3
+   LDX   #$00
+   LDA   #$04
+   RTS
+.if_end@3:
+   LDX   #$00
+   TXA
+   RTS
+
+main@run1:
+   SUBROUTINE
+
+   STA   HARGS+7
+   LDA   #$00
+   STA   HARGS+8
+   LDY   #$00
+   STY   HARGS+9
+   STY   HARGS+10
+   STY   HARGS+11
+   STY   HARGS+12
+   RTS
+
+main@run0:
+   SUBROUTINE
+
    LDA   HARGS+16
    STA   __zpabi_double_isnan__d_0
    LDA   HARGS+17
@@ -290,36 +273,8 @@ main:
    LDA   HARGS+22
    STA   __zpabi_double_isnan__d_6
    LDA   HARGS+23
-   JSR   main@run1
-   STX   __local_main__0
-   ORA   __local_main__0
-   BNE   .if_end@3
-   LDX   #$00
-   LDA   #$04
-   RTS
-.if_end@3:
-   LDX   #$00
-   TXA
-   RTS
-
-main@run1:
-   SUBROUTINE
-
    STA   __zpabi_double_isnan__d_7
    JMP   double_isnan
-
-main@run0:
-   SUBROUTINE
-
-   STA   HARGS+7
-   LDA   #$00
-   STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   RTS
 
 @1.zero:
    DS.B  8

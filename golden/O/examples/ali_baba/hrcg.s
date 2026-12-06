@@ -684,9 +684,7 @@ hrcg_cout:
    RTS
 .if_else@26:
    CPX   #$20
-   BCS   .lb_skip@14
-   JMP   .if_else@28
-.lb_skip@14:
+   BCC   .if_else@28
    ORA   #$00
    BEQ   .lb_skip@13
    JMP   .if_end@27
@@ -703,10 +701,6 @@ hrcg_cout:
 .i9_and_false@5:
    LDX   __local_hrcg_cout__0
 .hrcg_cout@ssa_block@11:
-   LDA   hrcg+3
-   STA   hrcg_row_address@ret+1
-   LDA   hrcg+4
-   STA   hrcg_row_address@ret
    TXA
    LSR
    LSR
@@ -719,9 +713,9 @@ hrcg_cout:
    ASL
    ASL
    CLC
-   ADC   hrcg_row_address@ret+1
+   ADC   hrcg+3
    STA   __local_hrcg_cout__2
-   LDA   hrcg_row_address@ret
+   LDA   hrcg+4
    ADC   __local_hrcg_cout__0
    STA   __local_hrcg_cout__3
    LDX   TEXT_COL

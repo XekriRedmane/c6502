@@ -69,11 +69,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -307,13 +305,13 @@ f9:
    JSR   fin0@run0
 .switch@1_break:
    LDA   gs7+1
+   ORA   #$5A
    LDX   gs7+2
    STX   __zpabi_mix__v_0
    LDX   gs7+3
    STX   __zpabi_mix__v_1
    LDX   gs7+4
    STX   __zpabi_mix__v_2
-   ORA   #$5A
    STA   gs7+1
    ORA   __zpabi_mix__v_0
    ORA   __zpabi_mix__v_1

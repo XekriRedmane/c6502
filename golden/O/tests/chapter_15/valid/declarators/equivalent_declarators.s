@@ -151,8 +151,8 @@ test_array_of_pointers:
    LDA   __local_test_array_of_pointers__i_0
    ASL
    TAX
-   LDA   array_of_pointers,X
-   ORA   array_of_pointers+1,X
+   LDA   array_of_pointers+1,X
+   ORA   array_of_pointers,X
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04

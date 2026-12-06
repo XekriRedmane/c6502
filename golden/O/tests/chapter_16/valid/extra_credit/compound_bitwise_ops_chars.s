@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __zpabi_do_signed_ops__u_arr_0	EQU	$80
 __zpabi_do_signed_ops__u_arr_1	EQU	$81
-__local_main__1	EQU	$83
 __local_main__arr	EQU	$86
 __local_main__u_arr	EQU	$8B
 __local_do_unsigned_ops__0	EQU	$8F
@@ -141,50 +140,34 @@ main:
    LDA   #<__local_main__u_arr
    JSR   do_unsigned_ops
    LDA   __local_main__arr
-   BPL   .jcmp_skip@4
    CMP   #$B9
    BEQ   .if_end@0
-.jcmp_skip@4:
    LDX   #$00
    LDA   #$01
    RTS
 .if_end@0:
    LDA   __local_main__arr+1
-   BPL   .jcmp_skip@7
    CMP   #$FF
    BEQ   .if_end@1
-.jcmp_skip@7:
    LDX   #$00
    LDA   #$02
    RTS
 .if_end@1:
    LDA   __local_main__arr+2
-   BPL   .jcmp_skip@10
    CMP   #$F0
    BEQ   .if_end@2
-.jcmp_skip@10:
    LDX   #$00
    LDA   #$03
    RTS
 .if_end@2:
    LDA   __local_main__arr+3
-   BPL   .jcmp_skip@13
    CMP   #$80
    BEQ   .if_end@3
-.jcmp_skip@13:
    LDX   #$00
    LDA   #$04
    RTS
 .if_end@3:
    LDA   __local_main__arr+4
-   STA   __local_main__1
-   BMI   .sx_neg@14
-   LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
-   LDA   #$FF
-.sx_done@15:
-   ORA   __local_main__1
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05

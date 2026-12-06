@@ -192,8 +192,6 @@ check:
    LDA   #$01
    SEC
    SBC   __local_check__v0
-   LDA   #$00
-   SBC   __local_check__1
    BVC   .cmp_novf@10
    EOR   #$80
 .cmp_novf@10:

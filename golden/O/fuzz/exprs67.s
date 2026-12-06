@@ -49,12 +49,12 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__4
+   STA   __local_check__2
    LDA   __local_check__v0
    CLC
    ADC   #$FF
    STA   __local_check__1
-   LDA   __local_check__4
+   LDA   __local_check__2
    ADC   #$00
    STA   __local_check__0
    LDA   #$23
@@ -73,7 +73,7 @@ check:
    LDA   __local_check__v0
    SEC
    SBC   __zpabi_check__v5_0
-   LDA   __local_check__4
+   LDA   __local_check__2
    SBC   __zpabi_check__v5_1
    LDA   #$00
    ROL
@@ -137,9 +137,6 @@ check:
    STA   __local_check__2
    LDA   __zpabi_check__v4
    BEQ   .and_false@3
-   LDA   #$00
-   CMP   __local_check__4
-   BNE   .and_false@3
    LDA   #$02
    CMP   __local_check__v0
    BNE   .and_false@3

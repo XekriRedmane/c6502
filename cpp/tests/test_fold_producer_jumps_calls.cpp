@@ -1902,7 +1902,7 @@ TEST_CASE("tac_fold_producer_jumps: test_narrow_byte_bitwise.TestEndToEnd.test_b
       "  Binary(BitwiseOr Var(\"@2.n.13\") Constant(ConstInt(64)) Var(\"%35.1\"))\n"
       "  Label(\".if_end@6\")\n"
       "  Phi(Var(\"@2.n.15\") [PhiArg(\".if_end@5\" Var(\"@2.n.13\")) PhiArg(\".main@ssa_block@7\" Var(\"%35.1\"))])\n"
-      "  JumpIfCmp(LessOrEqual Var(\"%33.1\") Constant(ConstInt(-2)) \".if_end@7\")\n"
+      "  JumpIfCmp(LessOrEqual Var(\"%32.1\") Constant(ConstChar(-2)) \".if_end@7\")\n"
       "  Label(\".main@ssa_block@8\")\n"
       "  Binary(BitwiseOr Var(\"@2.n.15\") Constant(ConstInt(128)) Var(\"%39.1\"))\n"
       "  Label(\".if_end@7\")\n"

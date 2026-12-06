@@ -142,6 +142,43 @@ switch, and with that lookup only the last one would become `LSR
 ALIVE`. The other two would stay `LDA #$00; LSR; ROR ALIVE`, 12 bytes
 in all.
 
+## A wide shift masked to a byte
+
+Let `bits(M)` be the number of bits up to and including the highest
+set bit of `M`. `(x >> s) & M`, with a constant count `s` and a mask
+`M` from 1 to 255, keeps bits `s` to `s + bits(M) - 1` of `x`. With
+`k = s / 8` and `r = s % 8`, those are bits `r` and up of byte `k`,
+and of byte `k + 1` as well when `r + bits(M)` passes 8. The pass
+rewrites the AND (`narrow_masked_shift`) to take byte `k` with
+`Truncate(x >> 8k)`, which `tac_to_asm` lowers as a byte move, to
+shift that byte right by `r`, and to mask it. The result is extended
+back to the AND's width, so that its readers are unchanged, and the
+comparison narrowing and
+[truncate-of-extend folding](truncate_extend_fold.md) then read the
+byte. When two bytes are needed, they are truncated to 16 bits and
+shifted there, which the pass does only for an `x` of 4 or 8 bytes,
+when the 16-bit shift is inline and byte `k + 1` lies inside `x`.
+Every bit the result keeps lies inside `x`, so the kept bits are the
+same whether `x` is signed or unsigned. A signed `x` is copied into
+the unsigned type of its width before the byte move, since a signed
+byte move would be a call that fills the sign bytes. The AND is left
+out when the mask keeps every bit that the shift of one byte leaves,
+as `0x0F` does after a shift by 4.
+
+```c
+uint32_t bcd = bin2bcd(n);
+if (((bcd >> 4) & 0x0F) != 0)
+    digit((bcd >> 4) & 0x0F);
+```
+
+CSE leaves the test and the argument as two masks of one shift.
+Without the rewrite, that shift calls `lsr32` with the four bytes of
+`bcd` copied into `HARGS`. The rewrite makes each mask read the low
+byte of `bcd`, and a later CSE merges the two reads, so the code is
+`LDA HARGS+8; LSR; LSR; LSR; LSR; BEQ end; JSR digit`, where
+`HARGS+8` holds the low byte that `bin2bcd` returned. A shift with
+another reader stays for that reader.
+
 ## What it leaves alone
 
 - `/` and `%`, where high bytes of the operands move into the low

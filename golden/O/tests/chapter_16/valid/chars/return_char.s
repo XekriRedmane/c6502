@@ -2,12 +2,12 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$83
-__local_main__1	EQU	$87
-__local_main__2	EQU	$8B
+__local_main__0	EQU	$82
+__local_main__1	EQU	$86
+__local_main__2	EQU	$8A
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__char_array_0,__local_main__char_array4_1,__local_main__char_array4_0,__local_main__0,__local_main__char_array3_2,__local_main__char_array3_1,__local_main__char_array3_0,__local_main__1,__local_main__char_array2_2,__local_main__char_array2_1,__local_main__char_array2_0,__local_main__2,__local_main__char_array_2,__local_main__char_array_1,__local_main__3 indirect=false in_cycle=false
+; def main params= locals=__local_main__char_array4_1,__local_main__char_array4_0,__local_main__0,__local_main__char_array3_2,__local_main__char_array3_1,__local_main__char_array3_0,__local_main__1,__local_main__char_array2_2,__local_main__char_array2_1,__local_main__char_array2_0,__local_main__2,__local_main__char_array_2,__local_main__char_array_1,__local_main__char_array_0 indirect=false in_cycle=false
 ; def return_char params= locals= indirect=false in_cycle=false
 ; def return_schar params= locals= indirect=false in_cycle=false
 ; def return_uchar params= locals= indirect=false in_cycle=false
@@ -52,26 +52,26 @@ main:
    CMP   #$79
    BNE   .main@jthread@1
    LDA   #$86
-   BMI   .if_end@4
+   CMP   #$86
+   BNE   .main@jthread@1
+   LDA   #$FD
+   CMP   #$FD
+   BEQ   .if_end@4
 .main@jthread@1:
    LDX   #$00
    LDA   #$01
    RTS
 .if_end@4:
    LDA   __local_main__2
-   BPL   .jcmp_skip@6
    CMP   #$F6
    BEQ   .if_end@10
-.jcmp_skip@6:
    LDX   #$00
    LDA   #$02
    RTS
 .if_end@10:
    LDA   __local_main__1
-   BPL   .jcmp_skip@13
    CMP   #$F6
    BEQ   .if_end@16
-.jcmp_skip@13:
    LDX   #$00
    LDA   #$04
    RTS

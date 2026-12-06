@@ -31,14 +31,10 @@ target:
 
    STA   __local_target__flag_0
    TXA
-   BNE   .jcmp_skip@0
+   BNE   .default@3
    LDA   __local_target__flag_0
    CMP   #$01
    BEQ   .switch@0_break
-.jcmp_skip@0:
-   TXA
-   BNE   .default@3
-   LDA   __local_target__flag_0
    CMP   #$02
    BNE   .default@3
    LDX   #$00

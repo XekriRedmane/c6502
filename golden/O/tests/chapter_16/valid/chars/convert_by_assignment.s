@@ -55,25 +55,23 @@ __zpabi_check_char_on_stack__dummy6_1	EQU	$8B
 __zpabi_check_double__expected_3	EQU	$8B
 __zpabi_check_char_on_stack__converted	EQU	$8C
 __zpabi_check_double__expected_4	EQU	$8C
-__local_check_char_on_stack__0	EQU	$8D
+__local_check_char_on_stack__expected	EQU	$8D
 __zpabi_check_double__expected_5	EQU	$8D
-__local_check_char_on_stack__1	EQU	$8E
 __zpabi_check_double__expected_6	EQU	$8E
-__local_check_char_on_stack__expected	EQU	$8F
 __zpabi_check_double__expected_7	EQU	$8F
 __local_main__uchar_array_1	EQU	$90
 __local_main__uchar_array_2	EQU	$91
 
 ; @zp-link-meta-begin
 ; def check_char params=__zpabi_check_char__converted,__zpabi_check_char__expected locals=__local_check_char__expected,__local_check_char__converted indirect=false in_cycle=false param_regs=A,X
-; def check_char_on_stack params=__zpabi_check_char_on_stack__expected,__zpabi_check_char_on_stack__dummy1_0,__zpabi_check_char_on_stack__dummy1_1,__zpabi_check_char_on_stack__dummy2_0,__zpabi_check_char_on_stack__dummy2_1,__zpabi_check_char_on_stack__dummy3_0,__zpabi_check_char_on_stack__dummy3_1,__zpabi_check_char_on_stack__dummy4_0,__zpabi_check_char_on_stack__dummy4_1,__zpabi_check_char_on_stack__dummy5_0,__zpabi_check_char_on_stack__dummy5_1,__zpabi_check_char_on_stack__dummy6_0,__zpabi_check_char_on_stack__dummy6_1,__zpabi_check_char_on_stack__converted locals=__local_check_char_on_stack__0,__local_check_char_on_stack__1,__local_check_char_on_stack__expected indirect=false in_cycle=false param_regs=A,,,,,,,,,,,,,
+; def check_char_on_stack params=__zpabi_check_char_on_stack__expected,__zpabi_check_char_on_stack__dummy1_0,__zpabi_check_char_on_stack__dummy1_1,__zpabi_check_char_on_stack__dummy2_0,__zpabi_check_char_on_stack__dummy2_1,__zpabi_check_char_on_stack__dummy3_0,__zpabi_check_char_on_stack__dummy3_1,__zpabi_check_char_on_stack__dummy4_0,__zpabi_check_char_on_stack__dummy4_1,__zpabi_check_char_on_stack__dummy5_0,__zpabi_check_char_on_stack__dummy5_1,__zpabi_check_char_on_stack__dummy6_0,__zpabi_check_char_on_stack__dummy6_1,__zpabi_check_char_on_stack__converted locals=__local_check_char_on_stack__expected indirect=false in_cycle=false param_regs=A,,,,,,,,,,,,,
 ; def check_double params=__zpabi_check_double__converted_0,__zpabi_check_double__converted_1,__zpabi_check_double__converted_2,__zpabi_check_double__converted_3,__zpabi_check_double__converted_4,__zpabi_check_double__converted_5,__zpabi_check_double__converted_6,__zpabi_check_double__converted_7,__zpabi_check_double__expected_0,__zpabi_check_double__expected_1,__zpabi_check_double__expected_2,__zpabi_check_double__expected_3,__zpabi_check_double__expected_4,__zpabi_check_double__expected_5,__zpabi_check_double__expected_6,__zpabi_check_double__expected_7 locals=__local_check_double__0 indirect=false in_cycle=false
 ; def check_int params=__zpabi_check_int__converted_0,__zpabi_check_int__converted_1,__zpabi_check_int__expected_0,__zpabi_check_int__expected_1 locals=__local_check_int__converted_1,__local_check_int__converted_0 indirect=false in_cycle=false param_regs=A,X,,
 ; def check_long params=__zpabi_check_long__converted_0,__zpabi_check_long__converted_1,__zpabi_check_long__converted_2,__zpabi_check_long__converted_3,__zpabi_check_long__expected_0,__zpabi_check_long__expected_1,__zpabi_check_long__expected_2,__zpabi_check_long__expected_3 locals=__local_check_long__0 indirect=false in_cycle=false
 ; def check_uchar params=__zpabi_check_uchar__converted,__zpabi_check_uchar__expected locals=__local_check_uchar__expected,__local_check_uchar__converted indirect=false in_cycle=false param_regs=A,X
 ; def check_uint params=__zpabi_check_uint__converted_0,__zpabi_check_uint__converted_1,__zpabi_check_uint__expected_0,__zpabi_check_uint__expected_1 locals=__local_check_uint__converted_1,__local_check_uint__converted_0 indirect=false in_cycle=false param_regs=A,X,,
 ; def check_ulong params=__zpabi_check_ulong__converted_0,__zpabi_check_ulong__converted_1,__zpabi_check_ulong__converted_2,__zpabi_check_ulong__converted_3,__zpabi_check_ulong__expected_0,__zpabi_check_ulong__expected_1,__zpabi_check_ulong__expected_2,__zpabi_check_ulong__expected_3 locals=__local_check_ulong__0 indirect=false in_cycle=false
-; def main params= locals=__local_main__uchar_array_1,__local_main__uchar_array_2,__local_main__uchar_array_0,__local_main__array_0,__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
+; def main params= locals=__local_main__uchar_array_1,__local_main__uchar_array_2,__local_main__uchar_array_0,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4 indirect=false in_cycle=false
 ; def return_extended_schar params=__zpabi_return_extended_schar__sc locals=__local_return_extended_schar__sc indirect=false in_cycle=false param_regs=A
 ; def return_extended_uchar params=__zpabi_return_extended_uchar__c locals=__local_return_extended_uchar__c indirect=false in_cycle=false param_regs=A
 ; def return_truncated_long params=__zpabi_return_truncated_long__l_0,__zpabi_return_truncated_long__l_1,__zpabi_return_truncated_long__l_2,__zpabi_return_truncated_long__l_3 locals= indirect=false in_cycle=false
@@ -253,35 +251,8 @@ check_char_on_stack:
 
    STA   __local_check_char_on_stack__expected
    LDA   __zpabi_check_char_on_stack__converted
-   BMI   .sx_neg@19
-   LDA   #$00
-   BEQ   .sx_done@20
-.sx_neg@19:
-   LDA   #$FF
-.sx_done@20:
-   STA   __local_check_char_on_stack__1
-   LDA   __local_check_char_on_stack__expected
-   BMI   .sx_neg@21
-   LDA   #$00
-   BEQ   .sx_done@22
-.sx_neg@21:
-   LDA   #$FF
-.sx_done@22:
-   STA   __local_check_char_on_stack__0
-   LDA   __local_check_char_on_stack__1
-   CMP   __local_check_char_on_stack__0
-   BNE   .thread@5
-   LDA   __zpabi_check_char_on_stack__converted
    CMP   __local_check_char_on_stack__expected
-   BEQ   .cmp_true@23
-.thread@5:
-   LDA   #$00
-   BEQ   .cmp_end@24
-.cmp_true@23:
-   LDA   #$01
-.cmp_end@24:
-   LDX   #$00
-   RTS
+   JMP   check_char@tail0
 
 return_extended_uchar:
    SUBROUTINE
@@ -294,12 +265,12 @@ return_extended_schar:
 
    STA   __local_return_extended_schar__sc
    ORA   #$00
-   BMI   .sx_neg@26
+   BMI   .sx_neg@21
    LDA   #$00
-   BEQ   .sx_done@27
-.sx_neg@26:
+   BEQ   .sx_done@22
+.sx_neg@21:
    LDA   #$FF
-.sx_done@27:
+.sx_done@22:
    STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
@@ -498,11 +469,11 @@ main:
    JSR   return_extended_uchar
    STA   __local_main__uchar_array_2
    TXA
-   BNE   .jcmp_skip@28
+   BNE   .jcmp_skip@23
    LDA   __local_main__uchar_array_2
    CMP   #$F6
    BEQ   .if_end@12
-.jcmp_skip@28:
+.jcmp_skip@23:
    LDX   #$00
    LDA   #$0D
    RTS
@@ -511,29 +482,29 @@ main:
    JSR   return_extended_schar
    LDA   HARGS+23
    CMP   #$FF
-   BNE   .jcmp_skip@29
+   BNE   .jcmp_skip@24
    LDA   HARGS+22
    CMP   #$FF
-   BNE   .jcmp_skip@29
+   BNE   .jcmp_skip@24
    LDA   HARGS+21
    CMP   #$FF
-   BNE   .jcmp_skip@29
+   BNE   .jcmp_skip@24
    LDA   HARGS+20
    CMP   #$FF
-   BNE   .jcmp_skip@29
+   BNE   .jcmp_skip@24
    LDA   HARGS+19
    CMP   #$FF
-   BNE   .jcmp_skip@29
+   BNE   .jcmp_skip@24
    LDA   HARGS+18
    CMP   #$FF
-   BNE   .jcmp_skip@29
+   BNE   .jcmp_skip@24
    LDA   HARGS+17
    CMP   #$FF
-   BNE   .jcmp_skip@29
+   BNE   .jcmp_skip@24
    LDA   HARGS+16
    CMP   #$F6
    BEQ   .if_end@13
-.jcmp_skip@29:
+.jcmp_skip@24:
    LDX   #$00
    LDA   #$0E
    RTS
@@ -557,8 +528,6 @@ main:
    LDY   #$80
    ORA   #$00
    BNE   .main@jthread@1
-   TYA
-   BPL   .main@jthread@1
    CPY   #$80
    BEQ   .if_end@29
 .main@jthread@1:
@@ -591,12 +560,12 @@ main:
    RTS
 .if_end@40:
    LDA   @34.s_static+1
-   BMI   .sx_neg@36
+   BMI   .sx_neg@25
    TYA
-   JMP   .sx_done@37
-.sx_neg@36:
+   JMP   .sx_done@26
+.sx_neg@25:
    LDA   #$FF
-.sx_done@37:
+.sx_done@26:
    STA   __local_main__uchar_array_2
    STA   __local_main__uchar_array_1
    LDA   @34.s_static

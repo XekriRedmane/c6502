@@ -66,3 +66,29 @@ int main(void) {
   CHECK_FALSE(suite::contains(body, "ROL"));
   CHECK_FALSE(suite::contains(body, "JSR"));
 }
+
+TEST_CASE("narrow_widened_arith: a 32-bit shift masked to a nibble shifts one byte") {
+  // The second digit is bits 4 to 7 of the low byte, which four `LSR`s
+  // leave with nothing above them for the mask to clear. The test and
+  // the argument mask one shift, which CSE shares, and without the
+  // rewrite that shift is a call to `lsr32`.
+  const std::string body = between(R"(#include <stdint.h>
+uint32_t bcd = 0x1234;
+uint8_t out[2];
+static uint32_t get(void) { return bcd; }
+static void digit(uint8_t d) { out[d & 1] = d; }
+void coins(void) {
+    uint32_t b = get();
+    if ((b & 0x0F) != 0)
+        digit(b & 0x0F);
+    if (((b >> 4) & 0x0F) != 0)
+        digit((b >> 4) & 0x0F);
+}
+int main(void) { coins(); return out[0] + out[1]; }
+)",
+                                   "\ncoins:", "\nmain:");
+  INFO(body);
+  CHECK_FALSE(suite::contains(body, "lsr32"));
+  CHECK(suite::count(body, "   LSR\n   LSR\n   LSR\n   LSR\n") == 1);
+  CHECK_FALSE(suite::contains(body, "   LSR\n   AND"));
+}

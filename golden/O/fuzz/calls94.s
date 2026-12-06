@@ -25,7 +25,6 @@ __local_f0__1	EQU	$92
 __local_f0__5	EQU	$96
 __local_f0__6	EQU	$97
 __local_f0__7	EQU	$98
-__local_f1__0	EQU	$99
 __local_f1__1	EQU	$9A
 
 ; @zp-link-meta-begin
@@ -379,22 +378,12 @@ f2:
 f1:
    SUBROUTINE
 
-   LDA   __zpabi_f1__p2
-   BMI   .sx_neg@9
-   LDA   #$00
-   BEQ   .sx_done@10
-.sx_neg@9:
-   LDA   #$FF
-.sx_done@10:
-   STA   __local_f1__0
    LDA   #$00
    SEC
    SBC   __zpabi_f1__p2
-   LDA   #$00
-   SBC   __local_f1__0
-   BVC   .cmp_novf@11
+   BVC   .cmp_novf@9
    EOR   #$80
-.cmp_novf@11:
+.cmp_novf@9:
    ASL
    LDA   #$00
    ROL
@@ -423,13 +412,13 @@ f0:
    CPX   __local_f0__p0_1
    BNE   .thread@0
    CMP   __local_f0__p0_0
-   BEQ   .cmp_true@12
+   BEQ   .cmp_true@10
 .thread@0:
    LDA   #$00
-   BEQ   .cmp_end@13
-.cmp_true@12:
+   BEQ   .cmp_end@11
+.cmp_true@10:
    LDA   #$01
-.cmp_end@13:
+.cmp_end@11:
    STA   __zpabi_f1__p2
    LDA   g0
    ORA   g0+1
@@ -444,16 +433,16 @@ f0:
    LDA   #$01
    STA   __local_f0__1
    LDA   #$00
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
 .vthread@0:
    LDA   __zpabi_f1__p2
    CMP   __local_f0__1
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
    LDA   #$00
-   BEQ   .cmp_end@16
-.cmp_true@15:
+   BEQ   .cmp_end@14
+.cmp_true@13:
    LDA   #$01
-.cmp_end@16:
+.cmp_end@14:
    STA   __zpabi_f1__p2
    EOR   #$FF
    STA   __local_f0__0
@@ -468,9 +457,9 @@ f0:
    SBC   __local_f0__0
    LDA   g0+1
    SBC   #$00
-   BVC   .cmp_novf@20
+   BVC   .cmp_novf@18
    EOR   #$80
-.cmp_novf@20:
+.cmp_novf@18:
    ASL
    LDA   #$00
    ROL
@@ -487,12 +476,12 @@ f0:
    EOR   __local_f0__p0_0
    STA   __zpabi_f1__p2
    LDA   g0+1
-   BMI   .sx_neg@21
+   BMI   .sx_neg@19
    LDA   #$00
-   BEQ   .sx_done@22
-.sx_neg@21:
+   BEQ   .sx_done@20
+.sx_neg@19:
    LDA   #$FF
-.sx_done@22:
+.sx_done@20:
    STA   __zpabi_f1__p3_2
    STA   __zpabi_f1__p3_3
    LDA   g0
@@ -522,13 +511,13 @@ f0:
    SBC   __zpabi_f1__p2
    STA   __local_f0__1
    LDX   #$03
-.shift_loop@23:
+.shift_loop@21:
    LDA   __local_f0__p0_1
    ASL
    ROR   __local_f0__p0_1
    ROR   __local_f0__p0_0
    DEX
-   BNE   .shift_loop@23
+   BNE   .shift_loop@21
    LDA   __local_f0__0
    AND   __local_f0__p0_0
    STA   __local_f0__0
@@ -551,12 +540,12 @@ main:
    STA   __local_main__5
    STX   __local_main__4
    LDA   g0+1
-   BMI   .sx_neg@25
+   BMI   .sx_neg@23
    LDA   #$00
-   BEQ   .sx_done@26
-.sx_neg@25:
+   BEQ   .sx_done@24
+.sx_neg@23:
    LDA   #$FF
-.sx_done@26:
+.sx_done@24:
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__5

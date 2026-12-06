@@ -22,20 +22,12 @@ target:
 
    STA   __local_target__x_0
    TXA
-   BNE   .jcmp_skip@0
+   BNE   .default@4
    LDA   __local_target__x_0
    CMP   #$01
    BEQ   .case@1
-.jcmp_skip@0:
-   TXA
-   BNE   .jcmp_skip@1
-   LDA   __local_target__x_0
    CMP   #$02
    BEQ   .case@2
-.jcmp_skip@1:
-   TXA
-   BNE   .default@4
-   LDA   __local_target__x_0
    CMP   #$03
    BEQ   .case@3
    BNE   .default@4
@@ -68,21 +60,21 @@ main:
    JSR   target
    STA   __local_main__1
    TXA
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@0
    LDA   __local_main__1
    CMP   #$03
    BEQ   .if_end@0
-.jcmp_skip@3:
+.jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS
 .if_end@0:
    LDA   globvar+1
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@1
    LDA   globvar
    CMP   #$06
    BEQ   .if_end@1
-.jcmp_skip@4:
+.jcmp_skip@1:
    LDX   #$00
    LDA   #$02
    RTS

@@ -641,26 +641,16 @@ main:
 .if_end@11:
    LDA   #$FA
    JSR   uchar_to_schar
-   STA   __local_main__1
-   ORA   #$00
-   BPL   .jcmp_skip@22
-   LDA   __local_main__1
    CMP   #$FA
    BEQ   .if_end@12
-.jcmp_skip@22:
    LDX   #$00
    LDA   #$0D
    RTS
 .if_end@12:
    LDA   #$FA
    JSR   uchar_to_char
-   STA   __local_main__1
-   ORA   #$00
-   BPL   .jcmp_skip@25
-   LDA   __local_main__1
    CMP   #$FA
    BEQ   .if_end@13
-.jcmp_skip@25:
    LDX   #$00
    LDA   #$0E
    RTS

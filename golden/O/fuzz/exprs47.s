@@ -35,19 +35,9 @@ check:
 
    STA   __local_check__v0_0
    STX   __local_check__v0_1
-   LDA   __zpabi_check__v3
-   BMI   .sx_neg@0
-   LDA   #$00
-   BEQ   .sx_done@1
-.sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
-   STA   __local_check__fail_1
    LDA   #$80
    SEC
    SBC   __zpabi_check__v3
-   LDA   #$FF
-   SBC   __local_check__fail_1
    BVC   .cmp_novf@2
    EOR   #$80
 .cmp_novf@2:

@@ -937,26 +937,14 @@ f0:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   g1
-   STA   $81
-   BMI   .sx_neg@28
-   LDA   #$00
-   BEQ   .sx_done@29
-.sx_neg@28:
-   LDA   #$FF
-.sx_done@29:
-   STA   $80
-   LDA   #$00
-   CMP   $80
-   BNE   .cmp_end@31
    LDA   #$64
-   CMP   $81
-   BEQ   .cmp_true@30
+   CMP   g1
+   BEQ   .cmp_true@28
    LDA   #$00
-   BEQ   .cmp_end@31
-.cmp_true@30:
+   BEQ   .cmp_end@29
+.cmp_true@28:
    LDA   #$01
-.cmp_end@31:
+.cmp_end@29:
    STA   $80
    SEC
    LDA   SSP
@@ -974,12 +962,12 @@ f0:
    JSR   f3
    LDY   #$05
    LDA   (FP),Y
-   BEQ   .lnot_true@33
+   BEQ   .lnot_true@30
    LDA   #$00
-   BEQ   .lnot_end@34
-.lnot_true@33:
+   BEQ   .lnot_end@31
+.lnot_true@30:
    LDA   #$01
-.lnot_end@34:
+.lnot_end@31:
    ORA   #$E8
 
    ; epilogue
@@ -1062,12 +1050,12 @@ main:
    JSR   f0
    STA   $87
    ORA   #$00
-   BMI   .sx_neg@35
+   BMI   .sx_neg@32
    LDA   #$00
-   BEQ   .sx_done@36
-.sx_neg@35:
+   BEQ   .sx_done@33
+.sx_neg@32:
    LDA   #$FF
-.sx_done@36:
+.sx_done@33:
    STA   $86
    STA   $85
    STA   $84

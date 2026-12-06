@@ -4,7 +4,7 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
+; def main params= locals= indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; item from_long section=.bss local=false zero=true
 ; item from_double section=.data local=false zero=false
@@ -39,10 +39,8 @@ main:
    RTS
 .if_end@1:
    LDA   from_uint
-   BPL   .jcmp_skip@2
    CMP   #$81
    BEQ   .if_end@2
-.jcmp_skip@2:
    LDX   #$00
    LDA   #$03
    RTS
@@ -55,10 +53,8 @@ main:
    RTS
 .if_end@3:
    LDA   schar_from_uint
-   BPL   .jcmp_skip@5
    CMP   #$FA
    BEQ   .if_end@4
-.jcmp_skip@5:
    LDX   #$00
    LDA   #$05
    RTS
@@ -71,13 +67,6 @@ main:
    RTS
 .if_end@5:
    LDA   schar_from_double
-   BMI   .sx_neg@6
-   LDA   #$00
-   BEQ   .sx_done@7
-.sx_neg@6:
-   LDA   #$FF
-.sx_done@7:
-   ORA   schar_from_double
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07

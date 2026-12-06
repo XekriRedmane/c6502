@@ -4,7 +4,7 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 
 ; @zp-link-meta-begin
-; def main params= locals= indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; item a section=.data local=false zero=false
 ; item @0.x section=.data local=true zero=false
@@ -19,9 +19,6 @@ main:
    LDA   a
    CMP   #$01
    BEQ   .case@1
-   LDA   a+1
-   BNE   .switch@0_break
-   LDA   a
    CMP   #$03
    BEQ   .case@2
    BNE   .switch@0_break

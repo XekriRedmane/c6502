@@ -3,18 +3,17 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
-__local_test_copy_from_conditional__small_struct_0	EQU	$82
+__local_test_copy_from_conditional__small_struct_4	EQU	$82
 __local_test_copy_from_assignment__big_struct_5	EQU	$83
-__local_test_copy_from_conditional__small_struct_4	EQU	$83
-__local_test_copy_from_conditional__small_struct_3	EQU	$84
-__local_test_copy_from_conditional__small_struct_2	EQU	$85
-__local_test_copy_from_conditional__small_struct_1	EQU	$86
-__local_test_copy_from_conditional__0	EQU	$87
+__local_test_copy_from_conditional__small_struct_3	EQU	$83
+__local_test_copy_from_conditional__small_struct_2	EQU	$84
+__local_test_copy_from_conditional__small_struct_1	EQU	$85
+__local_test_copy_from_conditional__small_struct_0	EQU	$86
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def test_copy_from_assignment params= locals=__local_test_copy_from_assignment__big_struct_6,__local_test_copy_from_assignment__big_struct_5,__local_test_copy_from_assignment__big_struct_4,__local_test_copy_from_assignment__big_struct_3,__local_test_copy_from_assignment__big_struct_2,__local_test_copy_from_assignment__big_struct_1,__local_test_copy_from_assignment__big_struct_0 indirect=false in_cycle=false
-; def test_copy_from_conditional params= locals=__local_test_copy_from_conditional__small_struct_0,__local_test_copy_from_conditional__small_struct_4,__local_test_copy_from_conditional__small_struct_3,__local_test_copy_from_conditional__small_struct_2,__local_test_copy_from_conditional__small_struct_1,__local_test_copy_from_conditional__0,__local_test_copy_from_conditional__big_struct2_6,__local_test_copy_from_conditional__big_struct2_5,__local_test_copy_from_conditional__big_struct2_4,__local_test_copy_from_conditional__big_struct2_3,__local_test_copy_from_conditional__big_struct2_2,__local_test_copy_from_conditional__big_struct2_1,__local_test_copy_from_conditional__big_struct2_0,__local_test_copy_from_conditional__big_struct_6,__local_test_copy_from_conditional__big_struct_5,__local_test_copy_from_conditional__big_struct_4,__local_test_copy_from_conditional__big_struct_3,__local_test_copy_from_conditional__big_struct_2,__local_test_copy_from_conditional__big_struct_1,__local_test_copy_from_conditional__big_struct_0,__local_test_copy_from_conditional__addr_%293,__local_test_copy_from_conditional__2,__local_test_copy_from_conditional__3,__local_test_copy_from_conditional__4,__local_test_copy_from_conditional__5,__local_test_copy_from_conditional__6,__local_test_copy_from_conditional__7,__local_test_copy_from_conditional__addr_%327,__local_test_copy_from_conditional__9,__local_test_copy_from_conditional__10,__local_test_copy_from_conditional__11,__local_test_copy_from_conditional__12,__local_test_copy_from_conditional__13,__local_test_copy_from_conditional__14 indirect=false in_cycle=false
+; def test_copy_from_conditional params= locals=__local_test_copy_from_conditional__small_struct_4,__local_test_copy_from_conditional__small_struct_3,__local_test_copy_from_conditional__small_struct_2,__local_test_copy_from_conditional__small_struct_1,__local_test_copy_from_conditional__small_struct_0,__local_test_copy_from_conditional__0,__local_test_copy_from_conditional__1,__local_test_copy_from_conditional__big_struct2_6,__local_test_copy_from_conditional__big_struct2_5,__local_test_copy_from_conditional__big_struct2_4,__local_test_copy_from_conditional__big_struct2_3,__local_test_copy_from_conditional__big_struct2_2,__local_test_copy_from_conditional__big_struct2_1,__local_test_copy_from_conditional__big_struct2_0,__local_test_copy_from_conditional__big_struct_6,__local_test_copy_from_conditional__big_struct_5,__local_test_copy_from_conditional__big_struct_4,__local_test_copy_from_conditional__big_struct_3,__local_test_copy_from_conditional__big_struct_2,__local_test_copy_from_conditional__big_struct_1,__local_test_copy_from_conditional__big_struct_0,__local_test_copy_from_conditional__addr_%293,__local_test_copy_from_conditional__3,__local_test_copy_from_conditional__4,__local_test_copy_from_conditional__5,__local_test_copy_from_conditional__6,__local_test_copy_from_conditional__7,__local_test_copy_from_conditional__8,__local_test_copy_from_conditional__addr_%327,__local_test_copy_from_conditional__10,__local_test_copy_from_conditional__11,__local_test_copy_from_conditional__12,__local_test_copy_from_conditional__13,__local_test_copy_from_conditional__14,__local_test_copy_from_conditional__15 indirect=false in_cycle=false
 ; def test_copy_from_member params= locals=__local_test_copy_from_member__substruct_4,__local_test_copy_from_member__substruct_3,__local_test_copy_from_member__substruct_2,__local_test_copy_from_member__substruct_1,__local_test_copy_from_member__substruct_0,__local_test_copy_from_member__0,__local_test_copy_from_member__1,__local_test_copy_from_member__arr2_2,__local_test_copy_from_member__arr2_1,__local_test_copy_from_member__arr2_0,__local_test_copy_from_member__arr_2,__local_test_copy_from_member__arr_1,__local_test_copy_from_member__arr_0 indirect=false in_cycle=false
 ; def test_copy_from_nested_member params= locals=__local_test_copy_from_nested_member__0,__local_test_copy_from_nested_member__1,__local_test_copy_from_nested_member__biggest_struct,__local_test_copy_from_nested_member__3,__local_test_copy_from_nested_member__4,__local_test_copy_from_nested_member__5,__local_test_copy_from_nested_member__6,__local_test_copy_from_nested_member__7,__local_test_copy_from_nested_member__8,__local_test_copy_from_nested_member__9,__local_test_copy_from_nested_member__10 indirect=false in_cycle=false
 ; def test_copy_to_member params= locals=__local_test_copy_to_member__0,__local_test_copy_to_member__1,__local_test_copy_to_member__small_struct_4,__local_test_copy_to_member__small_struct_3,__local_test_copy_to_member__small_struct_2,__local_test_copy_to_member__small_struct_1,__local_test_copy_to_member__small_struct_0 indirect=false in_cycle=false
@@ -98,23 +97,18 @@ test_copy_to_member:
    STA   @4.big_struct+4
    LDA   #$FF
    STA   @4.big_struct
-   BPL   .test_copy_to_member@jthread@4
    CMP   #$FF
    BNE   .test_copy_to_member@jthread@4
    LDA   @4.big_struct+1
-   BPL   .test_copy_to_member@jthread@4
    CMP   #$FE
    BNE   .test_copy_to_member@jthread@4
    LDA   @4.big_struct+2
-   BPL   .test_copy_to_member@jthread@4
    CMP   #$FD
    BNE   .test_copy_to_member@jthread@4
    LDA   @4.big_struct+3
-   BPL   .test_copy_to_member@jthread@4
    CMP   #$FC
    BNE   .test_copy_to_member@jthread@4
    LDA   @4.big_struct+4
-   BPL   .test_copy_to_member@jthread@4
    CMP   #$FB
    BNE   .test_copy_to_member@jthread@4
    LDA   @4.big_struct+5
@@ -129,6 +123,8 @@ test_copy_to_member:
 test_copy_from_nested_member:
    SUBROUTINE
 
+   LDA   #$FF
+   STA   @7.small_struct
    LDA   #$FE
    STA   @7.small_struct+1
    LDA   #$FD
@@ -138,24 +134,18 @@ test_copy_from_nested_member:
    LDA   #$FB
    STA   @7.small_struct+4
    LDA   #$FF
-   STA   @7.small_struct
-   BPL   .test_copy_from_nested_member@jthread@3
    CMP   #$FF
    BNE   .test_copy_from_nested_member@jthread@3
    LDA   @7.small_struct+1
-   BPL   .test_copy_from_nested_member@jthread@3
    CMP   #$FE
    BNE   .test_copy_from_nested_member@jthread@3
    LDA   @7.small_struct+2
-   BPL   .test_copy_from_nested_member@jthread@3
    CMP   #$FD
    BNE   .test_copy_from_nested_member@jthread@3
    LDA   @7.small_struct+3
-   BPL   .test_copy_from_nested_member@jthread@3
    CMP   #$FC
    BNE   .test_copy_from_nested_member@jthread@3
    LDA   @7.small_struct+4
-   BPL   .test_copy_from_nested_member@jthread@3
    CMP   #$FB
    BEQ   .if_end@40
 .test_copy_from_nested_member@jthread@3:
@@ -169,25 +159,25 @@ test_copy_to_nested_member:
    LDY   #$00
    LDA   @9.small_struct
    CMP   #$32
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@0
    LDA   @9.small_struct+1
    CMP   #$33
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@0
    LDA   @9.small_struct+2
    CMP   #$34
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@0
    LDA   @9.small_struct+3
    CMP   #$35
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@0
    LDA   @9.small_struct+4
    CMP   #$36
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@0
    TYA
-   BNE   .jcmp_skip@20
+   BNE   .jcmp_skip@0
    BEQ   .if_end@53
    LDX   #$00
    RTS
-.jcmp_skip@20:
+.jcmp_skip@0:
    JMP   test_copy_from_member@tail1
 .if_end@53:
    JMP   test_copy_from_member@tail0
@@ -199,7 +189,7 @@ test_copy_from_conditional:
    ORA   @13.f+1
    BEQ   .cond_else@54
    LDA   #$7F
-   STA   __local_test_copy_from_conditional__0
+   STA   __local_test_copy_from_conditional__small_struct_0
    LDA   #$80
    STA   __local_test_copy_from_conditional__small_struct_1
    LDA   #$3D
@@ -211,7 +201,7 @@ test_copy_from_conditional:
    JMP   .cond_end@55
 .cond_else@54:
    LDA   #$00
-   STA   __local_test_copy_from_conditional__0
+   STA   __local_test_copy_from_conditional__small_struct_0
    LDA   #$01
    STA   __local_test_copy_from_conditional__small_struct_1
    LDA   #$02
@@ -221,14 +211,7 @@ test_copy_from_conditional:
    LDA   #$04
    STA   __local_test_copy_from_conditional__small_struct_4
 .cond_end@55:
-   LDA   __local_test_copy_from_conditional__0
-   BMI   .sx_neg@21
-   LDA   #$00
-   BEQ   .sx_done@22
-.sx_neg@21:
-   LDA   #$FF
-.sx_done@22:
-   ORA   __local_test_copy_from_conditional__0
+   LDA   __local_test_copy_from_conditional__small_struct_0
    BNE   .test_copy_from_conditional@jthread@3
    LDA   __local_test_copy_from_conditional__small_struct_1
    CMP   #$01
@@ -275,7 +258,6 @@ test_copy_from_conditional:
    CMP   #$7F
    BNE   .test_copy_from_conditional@jthread@7
    LDA   __local_test_copy_from_conditional__small_struct_1
-   BPL   .test_copy_from_conditional@jthread@7
    CMP   #$80
    BNE   .test_copy_from_conditional@jthread@7
    LDA   __local_test_copy_from_conditional__small_struct_2
@@ -324,7 +306,6 @@ test_copy_from_assignment:
    CMP   #$7F
    BNE   .test_copy_from_assignment@jthread@9
    LDA   @17.small_struct+1
-   BPL   .test_copy_from_assignment@jthread@9
    CMP   #$80
    BNE   .test_copy_from_assignment@jthread@9
    LDA   @17.small_struct+2
@@ -340,7 +321,6 @@ test_copy_from_assignment:
    CMP   #$7F
    BNE   .test_copy_from_assignment@jthread@9
    LDA   @16.big_struct2+1
-   BPL   .test_copy_from_assignment@jthread@9
    CMP   #$80
    BNE   .test_copy_from_assignment@jthread@9
    LDA   @16.big_struct2+2
@@ -353,11 +333,9 @@ test_copy_from_assignment:
    CMP   #$3F
    BNE   .test_copy_from_assignment@jthread@9
    LDA   @16.big_struct2+5
-   BPL   .test_copy_from_assignment@jthread@9
    CMP   #$F6
    BNE   .test_copy_from_assignment@jthread@9
    LDA   @16.big_struct2+6
-   BPL   .test_copy_from_assignment@jthread@9
    CMP   #$F5
    BEQ   .if_end@98
 .test_copy_from_assignment@jthread@9:

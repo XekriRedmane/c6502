@@ -45,14 +45,15 @@ std::optional<framework::Instrs> fold_cmp_zero_jump_at(const framework::Instrs& 
                                                        const framework::PassContext& ctx);
 
 // Narrows `instrs[i]`: a comparison whose operands narrow to unsigned
-// bytes compares the bytes, into the same dst. Returns the replacement,
-// or none.
+// bytes, or to signed bytes, compares the bytes, into the same dst.
+// Returns the replacement, or none.
 std::optional<framework::Instrs> narrow_value_compare_at(const framework::Instrs& instrs,
                                                          std::size_t i, framework::RuleEnv& env,
                                                          const framework::PassContext& ctx);
 
 // Narrows `instrs[i]`: a `JumpIfCmp` whose operands narrow to unsigned
-// bytes compares the bytes. Returns the replacement, or none.
+// bytes, or to signed bytes, compares the bytes. Returns the
+// replacement, or none.
 std::optional<framework::Instrs> narrow_jump_compare_at(const framework::Instrs& instrs,
                                                         std::size_t i, framework::RuleEnv& env,
                                                         const framework::PassContext& ctx);

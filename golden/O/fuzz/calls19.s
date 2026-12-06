@@ -621,19 +621,12 @@ f0:
    LDA   HARGS+13
    STA   $81
    LDA   $C2
-   BMI   .sx_neg@12
+   BEQ   .cmp_true@13
    LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
-   LDA   #$FF
-.sx_done@13:
-   ORA   $C2
-   BEQ   .cmp_true@15
-   LDA   #$00
-   BEQ   .cmp_end@14
-.cmp_true@15:
+   BEQ   .cmp_end@12
+.cmp_true@13:
    LDA   #$01
-.cmp_end@14:
+.cmp_end@12:
    STA   $80
    SEC
    LDA   SSP
@@ -669,12 +662,12 @@ f0:
    LDA   $C2
    EOR   $80
    STA   $81
-   BMI   .sx_neg@16
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@17:
+.sx_done@15:
    STA   $80
    SEC
    LDA   SSP
@@ -719,9 +712,9 @@ f0:
    ORA   HARGS+10
    ORA   $82
    ORA   $83
-   BEQ   .cmp_end@18
+   BEQ   .cmp_end@16
    LDA   #$01
-.cmp_end@18:
+.cmp_end@16:
 
    ; epilogue
    PHA

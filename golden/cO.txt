@@ -7717,10 +7717,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 7ae25848fb2d861963e6ce53491c966d210d3c1e2374033284e5ec97f286cf90 2780
-file prog_t sha256 08daffdbbd78db932479cef29cc195b4c4b7e7d6527a7ccd10dc9fb47ff454d3 4552
+file prog sha256 2166a5e03fde8e70ca7c1b134c75a659008a50d4d54d4af9288fc179987a0ded 2944
+file prog_t sha256 cc8600e603db221bf6485fa8c0caa625dc803f2e860b16e8e86b15fc86dfe988 4720
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 45d256ab39c13bb2cc64c901220588e6f44bc8d4a3810887f423c539f13c7271 5372
+file unit.o sha256 bfdd6fa332f9087f3dbdbc76c6eb23187202c36b1eacc677db614b7ce59ca99d 6352
 end
 job tests/chapter_18/valid/params_and_returns/return_pointer_in_rax.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_pointer_in_rax.c", "-c", "-O", "-o", "unit.o"]
@@ -8901,9 +8901,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `d2i` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=d2i=0x9000", "--defsym=d2ul=0x9002", "--defsym=l2d=0x9004", "--defsym=u2d=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 c6d8e2f1f6aa4557d533f1d57735546af3da7c3a2b08c88cceceadc55d165f02 20404
+file prog_t sha256 7f2aa3a3fefd2eb6389b15417af363a25c7f28904a9e32c523ca5497113c5096 20532
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f210233ccc1b574d6210560d89a5708a6e82fa635f17f5de0531a67bad6dea97 66916
+file unit.o sha256 81c13e2d905170623fb75569f183d1a02d8120c2aa3d4f15c60b11b0f87c92b3 67348
 end
 job tests/chapter_19/dead_store_elimination/all_types/dont_elim/use_and_update.c
 run ["c6502", "tests/chapter_19/dead_store_elimination/all_types/dont_elim/use_and_update.c", "-c", "-O", "-o", "unit.o"]

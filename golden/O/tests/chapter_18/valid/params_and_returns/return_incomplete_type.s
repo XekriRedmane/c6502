@@ -10,6 +10,7 @@ __local_main__val_3	EQU	$84
 __local_main__val_2	EQU	$85
 __local_main__val_0	EQU	$87
 __local_main__addr_%2	EQU	$88
+__local_increment_struct__3	EQU	$8F
 __local_increment_struct__4	EQU	$90
 __local_increment_struct__5	EQU	$91
 
@@ -65,7 +66,28 @@ increment_struct:
 
    STA   __local_increment_struct__4
    STX   __local_increment_struct__5
-   INC   __zpabi_increment_struct__param_0
+   LDA   __zpabi_increment_struct__param_0
+   LDX   __zpabi_increment_struct__param_0+1
+   STX   __local_increment_struct__3
+   CLC
+   ADC   #$01
+   BCC   .carry_inc@0
+   INC   __local_increment_struct__3
+.carry_inc@0:
+   STA   __zpabi_increment_struct__param_0
+   LDA   __local_increment_struct__3
+   STA   __zpabi_increment_struct__param_0+1
+   LDA   __zpabi_increment_struct__param_0+2
+   LDX   __zpabi_increment_struct__param_0+3
+   STX   __local_increment_struct__3
+   CLC
+   ADC   #$01
+   BCC   .carry_inc@1
+   INC   __local_increment_struct__3
+.carry_inc@1:
+   STA   __zpabi_increment_struct__param_0+2
+   LDA   __local_increment_struct__3
+   STA   __zpabi_increment_struct__param_0+3
    LDA   __zpabi_increment_struct__param_0
    LDY   #$00
    STA   (__local_increment_struct__4),Y

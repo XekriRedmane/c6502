@@ -96,6 +96,7 @@ __local_test_copytooffset__my_struct_1	EQU	$CC
 __local_test_store__ptr1	EQU	$CC
 __local_test_store__0	EQU	$CD
 __local_test_copytooffset__0	EQU	$CE
+__local_test_copyfromoffset__flag_0	EQU	$CF
 __local_test_copytooffset__1	EQU	$CF
 
 ; @zp-link-meta-begin
@@ -430,6 +431,15 @@ test_add_ptr:
 test_copyfromoffset:
    SUBROUTINE
 
+   STA   __local_test_copyfromoffset__flag_0
+   TXA
+   ORA   __local_test_copyfromoffset__flag_0
+   BEQ   .if_end@10
+   LDA   #$00
+   LDY   #$09
+   STY   __zpabi_test_copyfromoffset__arg_2
+   STA   __zpabi_test_copyfromoffset__arg_3
+.if_end@10:
    LDA   __zpabi_test_copyfromoffset__arg_0+2
    LDX   __zpabi_test_copyfromoffset__arg_0+3
    RTS

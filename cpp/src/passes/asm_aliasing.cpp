@@ -20,6 +20,12 @@
 //     the linker resolves, and `ZP(addr, off)` gives the address. Only
 //     the register allocator makes ZP operands, for slots in the pool,
 //     and the runtime's symbols are named as Data, never as ZP.
+//   * Data and Data alias when they have the same name and offset, and
+//     two different names with offsets 0 don't. With an offset on
+//     either, two parameter slots of one function alias when their
+//     addresses are equal or not known, since the bytes of a zp_abi
+//     parameter each have a symbol of their own and an access through
+//     the parameter's address offsets the first byte's symbol.
 //   * Frame and Frame alias when their offsets are equal, since
 //     different offsets from FP are different bytes of one frame, and
 //     so do Stack and Stack.
@@ -44,6 +50,7 @@
 #include "passes/asm_aliasing.h"
 
 #include <algorithm>
+#include <optional>
 
 #include "passes/asm_operands.h"
 
@@ -94,6 +101,60 @@ bool zp_data_alias(const ir::ZP& zp, const ir::Data& data, const AsmContext& ctx
   return true;
 }
 
+// Returns the zero-page address of the byte `data` names, when the
+// runtime layout, the compile's user zero-page objects, or the slot
+// addresses give its name one.
+std::optional<asdl::Int> zp_address(const ir::Data& data, const AsmContext& ctx,
+                                    const SymbolAddrs* zp_slot_symbols) {
+  if (const asdl::Int* user = ctx.user_zp_address(data.name)) {
+    return *user + data.offset;
+  }
+  if (const asdl::Int* base = ctx.layout.addr(data.name)) {
+    return *base + data.offset;
+  }
+  if (zp_slot_symbols != nullptr) {
+    if (const auto it = zp_slot_symbols->find(data.name); it != zp_slot_symbols->end()) {
+      return it->second + data.offset;
+    }
+  }
+  return std::nullopt;
+}
+
+// Returns the part of a parameter slot's symbol before its last `__`,
+// `__zpabi_f__` for `__zpabi_f__p_0`, which is the same for every
+// parameter slot of the function, or "" for any other name.
+std::string_view param_slot_owner(std::string_view name) {
+  if (!name.starts_with("__zpabi_")) {
+    return {};
+  }
+  const std::size_t last = name.rfind("__");
+  return last == 0 ? std::string_view{} : name.substr(0, last + 2);
+}
+
+// Returns whether two `Data` operands with different names, at least
+// one of them with an offset, may name the same byte. Each byte of a
+// zp_abi parameter has a slot symbol of its own, and an access through
+// the parameter's address names the first byte's symbol with an
+// offset, so `__zpabi_f__p_0+2` is the byte `__zpabi_f__p_2`. Only the
+// parameter slots of one function are taken to overlap that way. An
+// address-taken local is one symbol with offsets, and the zero-page
+// plan keeps a user zero-page object, a runtime symbol, and another
+// function's slots that may be live at the same time off each other's
+// bytes.
+bool zp_bytes_alias(const ir::Data& a, const ir::Data& b, const AsmContext& ctx,
+                    const SymbolAddrs* zp_slot_symbols) {
+  const std::string_view owner = param_slot_owner(a.name);
+  if (owner.empty() || owner != param_slot_owner(b.name)) {
+    return false;
+  }
+  const std::optional<asdl::Int> addr_a = zp_address(a, ctx, zp_slot_symbols);
+  const std::optional<asdl::Int> addr_b = zp_address(b, ctx, zp_slot_symbols);
+  if (addr_a && addr_b) {
+    return *addr_a == *addr_b;
+  }
+  return true;
+}
+
 }  // namespace
 
 bool is_zp_symbol(std::string_view name) {
@@ -113,7 +174,10 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
   const auto* da = as<ir::Data>(a);
   const auto* db = as<ir::Data>(b);
   if (da != nullptr && db != nullptr) {
-    return da->name == db->name && da->offset == db->offset;
+    if (da->name == db->name || (da->offset == 0 && db->offset == 0)) {
+      return da->name == db->name && da->offset == db->offset;
+    }
+    return zp_bytes_alias(*da, *db, ctx, options.zp_slot_symbols);
   }
   // Imm / ImmLabelLow / ImmLabelHigh are values, which never alias a
   // memory operand. `LDA #<label` loads the low byte of the label's

@@ -1,54 +1,3 @@
-// Removes the copies of a struct or union that comes back through the
-// hidden sret pointer (docs/calling_conventions.md, "Returning a struct
-// or union"). c99_to_tac lowers `s = f(...)` as a call that writes a
-// temporary of the caller's, whose address is the hidden first
-// argument, and then a copy of the temporary into `s`, and it lowers
-// `return s;` as a copy of `s` through the function's own hidden
-// pointer. This pass makes two rewrites of the optimized TAC.
-//
-// - Caller's copy. `GetAddress(T, A); call(A, ...); Copy(T, s)`, where
-//   the temporary `T` and the address `A` appear nowhere else, becomes
-//   `GetAddress(s, A); call(A, ...)`, so the callee writes `s` itself.
-//   `s` has to be an automatic local of the caller that isn't a
-//   parameter, isn't volatile, and whose address the function never
-//   takes otherwise. No other name can then reach `s`, so the callee
-//   can't read `s` while it writes its result there. C requires that
-//   of `s = f(...)`, since the store into `s` is sequenced after the
-//   call computes its value (C23 §6.5.16p3). A struct argument is
-//   copied into the callee's own parameter before the call, so
-//   `s = f(s)` reads that copy. `s` then has its address taken like
-//   the temporary had, which puts it in the caller's pool of zero
-//   page, away from the bytes of every function the call reaches. A
-//   call that saves the caller's locals around a recursive call
-//   (`hw_stack_save`) is left alone, since the saved `s` would be
-//   restored over the result.
-//
-// - Return slot. In a function with the hidden pointer `P`, a local
-//   `s` that some `return s;` returns can live in the caller's storage
-//   `*P` for the whole function. Each `Store(s, P)` then goes, each
-//   member access `IndexedLoad(s, k)` or `IndexedSymbolStore(s, k)`
-//   becomes the same access through `P` (`IndirectIndexedLoad`,
-//   `IndirectIndexedStore`), a whole copy into or out of `s` becomes a
-//   `Store` or `Load` through `P`, and a call that returned into `s`
-//   by the rewrite above gets `P` as its hidden argument. The caller
-//   passes the address of a temporary of its own, or of a local that
-//   the rule above keeps out of every other name's reach, so no other
-//   name in this function or in its callees reaches `*P`. A `return t;`
-//   of anything else writes `*P` when `s` is no longer read, since a
-//   `Ret` follows it.
-//
-//   `P` may only be the pointer of the `Store`s before each `Ret`, and
-//   every mention of `s` has to be one of the forms above. A member
-//   access through `P` takes `LDY #k; LDA (P),Y`, 2 bytes more than
-//   `LDA s+k`, and a copy through it about a byte more per byte, so
-//   the rewrite is made only when the copies of `s` at the returns,
-//   about 4 bytes per byte of `s` each, outweigh that. `s` also has to
-//   be filled whole by a call or a copy, since the asm optimizer already
-//   stores the values of a local that only member stores fill straight
-//   through `P`, and the function has to keep its parameters in zero
-//   page, since a soft-stack function loads `P` from its frame for
-//   each access.
-
 #include "passes/optimization/sret_elision.h"
 
 #include <algorithm>
@@ -152,7 +101,7 @@ bool is_volatile_type(const c99::Type_data_type& t) {
 }
 
 // Returns whether `name` is an automatic struct or union of `fn` that
-// isn't a parameter or volatile.
+// isn't a parameter, `register`, or volatile.
 bool automatic_aggregate(const std::string& name, const ir::Function& fn,
                          const SymbolTable& symbols) {
   if (std::find(fn.params.begin(), fn.params.end(), name) != fn.params.end()) {
@@ -201,8 +150,11 @@ std::optional<std::size_t> address_def(const Instrs& instrs, std::size_t call,
   return std::nullopt;
 }
 
-// The caller's copy: the call's hidden argument becomes the address of
-// the local the result is copied into.
+// Rewrites each `GetAddress(T, A); call(A, ...); Copy(T, s)` as
+// `GetAddress(s, A); call(A, ...)`, so that the callee writes the local
+// `s` itself. Only a local whose address the function never takes
+// otherwise is rewritten, so the callee can't read `s` while it writes
+// the result there.
 void elide_caller_copies(ir::Function& fn, const SymbolTable& symbols, const TypeTable* types) {
   Instrs& instrs = fn.instructions;
   const Counts counts = mentions(instrs);
@@ -312,7 +264,10 @@ std::optional<ir::Type_val> indirect_index(const ir::Type_val& index, asdl::Int 
 
 // Returns the estimated bytes that keeping `local` in the return slot
 // `ret` saves, or none when some mention of `local` can't be rewritten
-// to go through `ret`.
+// to go through `ret`. A member access through `ret` takes `LDY #k;
+// LDA (ret),Y`, 2 bytes more than `LDA local+k`, a whole copy through it
+// takes about a byte more per byte, and each copy of `local` at a
+// return that goes away is about 4 bytes per byte.
 std::optional<asdl::Int> slot_saving(const Instrs& instrs, const std::string& local,
                                      const std::string& ret, const Counts& counts,
                                      const std::set<std::string>& hidden_args,
@@ -321,10 +276,11 @@ std::optional<asdl::Int> slot_saving(const Instrs& instrs, const std::string& lo
   asdl::Int saved = 0;
   asdl::Int cost = 0;
   int seen = 0;
-  // Whether a call or a whole copy fills `local`. The asm optimizer
-  // already sends the values stored into the members of a local that
-  // only member stores fill straight through the pointer at the return,
-  // so moving such a local saves nothing.
+  // Whether a call or a whole copy fills `local`. A local that only
+  // member stores fill is left where it is. When those stores are of
+  // constants, the asm optimizer already writes each constant straight
+  // through the pointer at the return, and moving the local made each
+  // such function in the chapter tests' union_retvals.c a byte larger.
   bool filled_whole = false;
   for (std::size_t k = 0; k < instrs.size(); ++k) {
     const auto& ins = instrs[k];
@@ -361,7 +317,8 @@ std::optional<asdl::Int> slot_saving(const Instrs& instrs, const std::string& lo
         here = 1;
       }
     } else if (const auto* g = as<ir::GetAddress>(ins)) {
-      // A call that returns into `local`, from `elide_caller_copies`.
+      // The address of `local` may only be the hidden argument of a call
+      // that `elide_caller_copies` pointed at `local`.
       if (names(g->operand, local)) {
         const ir::Var* addr = var_of(g->dst);
         if (addr == nullptr || count_of(counts, addr->name) != 2 ||
@@ -380,8 +337,12 @@ std::optional<asdl::Int> slot_saving(const Instrs& instrs, const std::string& lo
   return saved - cost;
 }
 
-// The return slot: keeps the local that saves the most in the caller's
-// storage, reached through the function's hidden pointer.
+// Keeps the returned local that saves the most bytes in the caller's
+// storage for the whole function, and reaches it through the function's
+// hidden pointer. The caller passes the address of a temporary of its
+// own, of a local that `elide_caller_copies` rewrites only when no other
+// name reaches it, or its own hidden pointer, so no other name in this
+// function or its callees reaches that storage.
 void keep_in_return_slot(ir::Function& fn, const SymbolTable& symbols, const TypeTable* types) {
   if (fn.params.empty() || !fn.params.front().starts_with(".sret.")) {
     return;

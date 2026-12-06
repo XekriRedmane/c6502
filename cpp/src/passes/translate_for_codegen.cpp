@@ -41,10 +41,10 @@ tac_ast::Program optimized_tac(tac_ast::Program tac, SymbolTable& symbols, const
   pass_order::ran("optimize_tac");
   tac = optimize_program(std::move(tac), &symbols);
   pass_order::ran("elide_sret_copies");
-  // The conventions `optimized_front` chooses again for the TAC that
-  // comes out of here. None of the passes from here on changes what they
-  // depend on: the parameters, the calls, and the functions whose
-  // address is taken.
+  // `optimized_front` makes the same choice of conventions later, since
+  // none of the passes from here on changes what `select_abi` reads,
+  // which is the parameters, the calls, and the functions whose address
+  // is taken.
   std::set<std::string, std::less<>> zp_functions;
   for (const auto& [name, layout] : select_abi(tac, c99, &types)) {
     if (std::holds_alternative<ZpLayout>(layout)) {

@@ -119,12 +119,13 @@ The first is at the caller. `GetAddress(T, A); call(A, ...); Copy(T,
 s)` becomes `GetAddress(s, A); call(A, ...)`, so the callee writes
 `s` itself. `T` has to be one of translation's temporaries, named
 `%N`, which appears nowhere else, and `A` has to appear nowhere else
-either. `s` has to be an automatic local that isn't a parameter, isn't
-volatile, and whose address the function never takes otherwise.
+either. `s` has to be an automatic local that isn't a parameter,
+`register`, or volatile, and whose address the function never takes
+otherwise.
 Nothing but the hidden pointer can then reach `s`, so the callee can't
-read `s` while it writes the result there. C requires that of `s =
-f(...)`, since the store into `s` is sequenced after the call computes
-its value (C23 §6.5.16p3). A struct argument is copied into the
+read `s` while it writes the result there. That matches the meaning
+of `s = f(...)` in C, where the store into `s` is sequenced after the
+call computes its value (C23 §6.5.16p3). A struct argument is copied into the
 callee's own parameter before the call, so `s = f(s)` reads that copy.
 `s` then has its address taken as the temporary had, which places it
 in the caller's pool of zero page ([address-taken locals in zero
@@ -144,33 +145,36 @@ caller's storage `*P` for the whole function.
 - A call that the first rewrite made return into `s` gets `P` as its
   hidden argument.
 
-The caller passes the address of a temporary of its own, or of a local
-that the first rewrite keeps out of every other name's reach, so no
-other name in the function or in its callees reaches `*P`. A return
-of anything else stores it through `P` when `s` is no longer read,
-since a `Ret` follows the store.
+The caller passes the address of a temporary of its own, the address
+of a local that the first rewrite keeps out of every other name's
+reach, or its own hidden pointer, so no other name in the function or
+in its callees reaches `*P`. A return of any other value stores that
+value through `P` when `s` is no longer read, since a `Ret` follows
+the store.
 
 A member access through `P` takes `LDY #k; LDA (P),Y`, 2 bytes more
 than `LDA s+k`, and a whole copy through it takes about a byte more
 per byte. The pass weighs those against the copies at the returns,
 about 4 bytes for each byte of `s` at each one, and picks the local
-that saves the most. The accesses through `P` are slower too, by 2
-cycles each, which the copies they replace more than make up for when
-each return path reads a member or two.
+that saves the most. The accesses through `P` are slower too, by up
+to 4 cycles each, since `LDY #k` takes 2 and `LDA (P),Y` takes 2 more
+than `LDA s+k`. The copies they replace more than make up for that
+when each return path reads a member or two.
 
-`s` has to be filled whole somewhere, by a call or by a copy. A local
-that only member stores fill gains nothing, since the asm optimizer
-already sends each stored value straight through the pointer at the
-return and drops the store into the local. Moving such locals made
-`return_one_double`, `return_one_int_nested`, and `return_xmm_and_gp`
-in the chapter tests' `union_retvals.c` a byte larger each. The
+`s` has to be filled whole somewhere, by a call or by a copy. The
+members of `result` in `return_one_double`, `return_one_int_nested`,
+and `return_xmm_and_gp` in the chapter tests' `union_retvals.c` are
+stored with constants, and the asm optimizer already writes each
+constant straight through the pointer at the return and drops the
+local. Moving those locals made each function a byte larger. The
 function also has to keep its parameters in zero page, which
 `select_abi` decides, since a soft-stack function copies `P` from its
 frame into `DPTR` for each access. Moving the local of the soft-stack
 `pass_params_and_return_in_mem` in the same file made it 158 bytes
-larger. The pass asks `select_abi` for the conventions of the
-TAC it is given, which `optimized_front` then chooses again for the
-same parameters, calls, and functions whose address is taken.
+larger. `optimized_tac` calls `select_abi` on the TAC it gives the
+pass, and `optimized_front` later makes the same choice, since no pass
+in between changes the parameters, the calls, or the functions whose
+address is taken.
 
 ## When it applies
 
@@ -188,7 +192,7 @@ same parameters, calls, and functions whose address is taken.
 
 - A local whose address is taken, since the callee could reach it
   through that pointer while writing it.
-- A parameter, and a local with static storage.
+- A parameter, a `register` local, and a local with static storage.
 - A call that saves the caller's locals around a recursive call
   (`hw_stack_save`), whose restore of `s` would overwrite the result,
   and every return-slot rewrite in a function that makes such a call.

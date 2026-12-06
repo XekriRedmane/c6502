@@ -331,8 +331,10 @@ TEST_CASE("struct_return: a returned local lives in the caller's storage") {
 }
 
 TEST_CASE("struct_return: a returned local that is also the argument") {
-  // `step` keeps `r` in the caller's storage, which is `v` itself in
-  // `main`, while it reads its parameter `p`, a copy of `v`.
+  // `main` passes the address of `v` itself to `twice` and to `step`,
+  // and `twice` passes the address of its own `r` to `step` for
+  // `r = step(r)`, so each callee writes the result into the storage
+  // that its parameter `p` was copied from.
   check_runs(
       "struct s { unsigned char a, b, c; };\n"
       "struct s step(struct s p) {\n"

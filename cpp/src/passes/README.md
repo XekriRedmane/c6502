@@ -355,11 +355,10 @@ that module's header, such as `asm_liveness.a_dead_at` for
   (no label, branch, jump, or return in it): the later run and its
   `JMP` become a `JMP` to the earlier run (a `.xjump@N` label if
   needed), longest run first, until none is left. Two `RTS`s that
-  leave the same registers live count as the same place when the run
-  before them is 3 instructions and 5 bytes or more, since the later
-  run and its `RTS` then become a `JMP` about 3 bytes or more shorter.
-  Runs after
-  `tail_merge`.
+  leave the same registers and carry live count as the same place
+  when the run before them is 3 instructions and 5 bytes or more,
+  since a `JMP` in place of the later run and its `RTS` then saves
+  about 3 bytes or more. Runs after `tail_merge`.
 - `cmp_through_tmp_fold.h` — `apply_cmp_through_tmp_fold`. Folds
   the 4-instr `Mov(src, A); Mov(A, tmp); Mov(other, A); Compare(A,
   tmp)` shape (LDA src; STA tmp; LDA other; CMP tmp) to the 2-instr

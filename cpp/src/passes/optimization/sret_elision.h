@@ -10,8 +10,8 @@
 namespace c6502::passes {
 
 // Removes the copies of a struct or union that comes back through the
-// hidden sret pointer, as the comment at the top of sret_elision.cpp
-// describes. `symbols` and `types` tell the locals from the other names
+// hidden sret pointer, as docs/optimizations/sret_elision.md describes.
+// `symbols` and `types` tell the locals from the other names
 // and give their sizes. A returned local moves into the caller's storage
 // only in a function named in `zp_functions`, the functions that keep
 // their parameters in zero page, since a soft-stack function would load

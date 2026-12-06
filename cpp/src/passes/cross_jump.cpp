@@ -28,13 +28,14 @@ bool is_stop(const ir::Type_instruction& ins) {
 // and the fewest instructions in the run. The block that loses its copy
 // takes a `JMP` in place of its run and its `RTS`, 3 bytes and 3
 // cycles, which `apply_short_jumps` can make a 2-byte branch. The sizes
-// come from `sim::instruction_size`, which counts a slot that ends up in
-// zero page as 3 bytes, so a run of two such instructions, such as `LDY
-// slot; STA (p),Y` in Lode Runner's `draw_wipe_block`, looks like 3
-// bytes saved and saves 2 for 3 more cycles in a routine that runs for
-// every block of a wipe. Requiring 3 instructions as well leaves out
-// those runs, and a run of 3 that still saves only 2 bytes needs an
-// implied-mode instruction and a slot in zero page in it.
+// come from `sim::instruction_size`, which counts an instruction on a
+// slot as 3 bytes even when the slot ends up in zero page. A run of two
+// instructions, such as `LDY slot; STA (p),Y` in Lode Runner's
+// `draw_wipe_block`, then looks like 3 bytes saved and saves 2, for 3
+// more cycles in a routine that runs for every block of a wipe.
+// Requiring 3 instructions as well leaves out those runs. A run of 3
+// that passes the size test and still saves only 2 bytes holds two
+// one-byte instructions and one instruction on a slot in zero page.
 constexpr long kMinReturnSaving = 3;
 constexpr std::size_t kMinReturnRun = 3;
 
@@ -43,8 +44,8 @@ struct Destination {
   std::size_t at = 0;
   std::string name;
   std::vector<std::string> reg_args;
-  // For a `Return`, the registers and the carry it leaves live, as bits
-  // A, X, C from the top, and -1 for a jump.
+  // For a `Return`, the registers and the carry it leaves live, as the
+  // bits A = 4, X = 2, and C = 1, and -1 for a jump.
   int ret = -1;
   bool operator==(const Destination&) const = default;
 };
@@ -53,8 +54,8 @@ Destination return_destination(const ir::Return& r) {
   return Destination{.ret = (r.save_a ? 4 : 0) | (r.save_x ? 2 : 0) | (r.save_c ? 1 : 0)};
 }
 
-// Returns the bytes of `instrs[from, to)`, or none when one of them has
-// no size the simulator's assembler knows.
+// Returns the size in bytes of `instrs[from, to)`, or none when one of
+// them has no size the simulator's assembler knows.
 std::optional<long> run_bytes(const std::vector<ir::Type_instruction>& instrs, std::size_t from,
                               std::size_t to) {
   long bytes = 0;

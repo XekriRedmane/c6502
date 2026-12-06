@@ -6,6 +6,7 @@
 #include "passes/asm_aliasing.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes::asm_dead_store {
 
@@ -193,7 +194,7 @@ bool mem_dead_after(Instrs instrs, std::size_t idx, const ir::Type_operand& targ
 bool mem_dead_after(Instrs instrs, const LabelMap& labels, std::size_t idx,
                     const ir::Type_operand& target, const AsmContext& ctx,
                     std::string_view fn_name, const SymbolAddrs* zp_slot_symbols) {
-  const std::string local_prefix = "__local_" + std::string(fn_name) + "__";
+  const std::string local_prefix = local_slot_prefix(fn_name);
   return is_dead_cfg(instrs, idx, labels, ctx, zp_slot_symbols, local_prefix,
                      collect_address_taken_names(instrs), target);
 }
@@ -433,7 +434,7 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx,
   }
   const LabelMap labels(instrs);
   const NameSet address_taken_names = asm_dead_store::collect_address_taken_names(instrs);
-  const std::string local_prefix = "__local_" + fn.name + "__";
+  const std::string local_prefix = local_slot_prefix(fn.name);
   std::vector<ir::Type_instruction> out;
   out.reserve(instrs.size());
   bool changed = false;

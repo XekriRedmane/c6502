@@ -9,6 +9,7 @@
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -59,7 +60,7 @@ bool join_pair(const ir::Type_instruction& a, const ir::Type_instruction& b,
     return false;
   }
   const auto* t = as<ir::Data>(lda->src);
-  return t != nullptr && t->name.starts_with("__local_" + fn_name + "__") &&
+  return t != nullptr && t->name.starts_with(local_slot_prefix(fn_name)) &&
          is_reg_a(lda->dst) && is_reg_a(sta->src) && isa<ir::Data, ir::ZP>(sta->dst) &&
          sta->dst != lda->src;
 }

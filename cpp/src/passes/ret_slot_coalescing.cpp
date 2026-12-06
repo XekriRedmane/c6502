@@ -56,6 +56,7 @@
 #include "passes/asm_liveness.h"
 #include "passes/operand_rewrite.h"
 #include "passes/slot_coalescing.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -513,7 +514,7 @@ bool coalesce_one(ir::Function& fn, const std::string& ret, const std::string& f
                   const CallGraph& graph, const NameSet& unreachable,
                   const SymbolAddrs& slot_symbols, asdl::Int ret_addr) {
   const auto [lows, highs] =
-      copies_of(fn.instructions, ret, "__local_" + fn.name + "__");
+      copies_of(fn.instructions, ret, local_slot_prefix(fn.name));
   for (const auto& l0 : lows) {
     for (const auto& l1 : highs) {
       if (l0 == l1) {

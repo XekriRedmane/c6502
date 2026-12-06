@@ -11,6 +11,7 @@
 #include "asdl/runtime.h"
 #include "errors.h"
 #include "passes/call_edges.h"
+#include "passes/slot_prefix.h"
 #include "passes/slot_sharing.h"
 #include "pyrepr.h"
 
@@ -396,7 +397,7 @@ OrderedMap<std::string, Int> build_local_slot_symbols(
       if (names != nullptr) {
         out.insert_or_assign((*names)[k], pool[k]);
       } else {
-        out.insert_or_assign("__local_" + fn_name + "__" + std::to_string(k), pool[k]);
+        out.insert_or_assign(local_slot_prefix(fn_name) + std::to_string(k), pool[k]);
       }
     }
   }

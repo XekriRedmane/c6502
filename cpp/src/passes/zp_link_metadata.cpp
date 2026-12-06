@@ -12,6 +12,7 @@
 #include "errors.h"
 #include "passes/call_edges.h"
 #include "passes/recursion_saves.h"
+#include "passes/slot_prefix.h"
 #include "pyrepr.h"
 
 namespace c6502::passes {
@@ -210,7 +211,7 @@ LinkMetadata build_metadata(const tac_ast::Program& prog, const Abi& abi,
       meta.locals = *names;
     } else if (const auto* pool = local_pools.find(name)) {
       for (std::size_t k = 0; k < pool->size(); ++k) {
-        meta.locals.push_back("__local_" + name + "__" + std::to_string(k));
+        meta.locals.push_back(local_slot_prefix(name) + std::to_string(k));
       }
     }
     const ParamLayout* layout = abi.find(name);

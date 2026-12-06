@@ -106,6 +106,7 @@
 #include <string_view>
 
 #include "errors.h"
+#include "passes/slot_prefix.h"
 #include "passes/y_peephole.h"
 #include "pyrepr.h"
 
@@ -495,8 +496,8 @@ std::optional<std::string> Emitter::pick_symbol(asdl::Int address) const {
   }
   const std::vector<std::string>& candidates = it->second;
   if (current_) {
-    const std::string zpabi_prefix = "__zpabi_" + *current_ + "__";
-    const std::string local_prefix = "__local_" + *current_ + "__";
+    const std::string zpabi_prefix = passes::zpabi_slot_prefix(*current_);
+    const std::string local_prefix = passes::local_slot_prefix(*current_);
     for (const auto& sym : candidates) {
       if (sym.starts_with(zpabi_prefix) || sym.starts_with(local_prefix)) {
         return sym;

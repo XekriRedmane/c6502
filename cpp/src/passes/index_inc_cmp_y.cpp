@@ -9,6 +9,7 @@
 
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -47,7 +48,7 @@ bool is_load_indexed_by_x(const ir::Type_instruction& instr) {
 bool tmp_dead_after(const Instructions& instrs, const LabelMap& labels, std::size_t idx,
                     const ir::Type_operand& tmp, const std::string& fn_name,
                     const AsmContext& ctx) {
-  const std::string prefix = "__local_" + fn_name + "__";
+  const std::string prefix = local_slot_prefix(fn_name);
   if (const auto* d = as<ir::Data>(tmp)) {
     if (!starts_with(d->name, prefix)) {
       return false;

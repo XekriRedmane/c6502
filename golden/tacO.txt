@@ -7578,7 +7578,7 @@ end
 job golden/fuzz/stmts27.c
 run ["c6502", "golden/fuzz/stmts27.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 e92bc5d5030e86724ef02d1ea643f71e6dab9c185e815d65ba85fc83ebdd41b1 32547
+file out.txt sha256 d6afa870372f0993d58204d5302e81b7702625396c9c30ffdac079c52983abe2 32543
 end
 job golden/fuzz/stmts28.c
 run ["c6502", "golden/fuzz/stmts28.c", "--tac", "-O", "-o", "out.txt"]
@@ -7638,7 +7638,7 @@ end
 job golden/fuzz/stmts39.c
 run ["c6502", "golden/fuzz/stmts39.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 e5c5e53bd29f63f75e4f0bde3b8bd3609ecafed1444d04f7f07e711c0e378aaf 42469
+file out.txt sha256 8ac34c7d57c86f13d73225f304f9916fca7f118a1773427cf600cb88f956a845 42465
 end
 job golden/fuzz/stmts40.c
 run ["c6502", "golden/fuzz/stmts40.c", "--tac", "-O", "-o", "out.txt"]
@@ -7863,7 +7863,7 @@ end
 job golden/fuzz/stmts84.c
 run ["c6502", "golden/fuzz/stmts84.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 7864793777980df40cc52bcacff3280c5ccf8097388227b8c9e793ab27f0d3ed 36961
+file out.txt sha256 47832a4cd80059e912de0b2956771482d73ce2856f86092032b414d31cdeaffa 36962
 end
 job golden/fuzz/stmts85.c
 run ["c6502", "golden/fuzz/stmts85.c", "--tac", "-O", "-o", "out.txt"]
@@ -7898,7 +7898,7 @@ end
 job golden/fuzz/stmts91.c
 run ["c6502", "golden/fuzz/stmts91.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 56cb3c2b29d257b0f5529b27215d7b7dafcc73065f89646ce52976ebb1ae67a1 44455
+file out.txt sha256 bf8849187ec823850856eb89f9065ea899eaa03bb179b76928bf8652a8095c99 44451
 end
 job golden/fuzz/stmts92.c
 run ["c6502", "golden/fuzz/stmts92.c", "--tac", "-O", "-o", "out.txt"]
@@ -8518,7 +8518,7 @@ end
 job golden/fuzz/exprs15.c
 run ["c6502", "golden/fuzz/exprs15.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 ff2715ee116f163a31092f864a5205376c30327f6e0b546f42c2d95bd56e1ad4 14810
+file out.txt sha256 fc30fe3660b009bb73d5db90ca8bf9ce3694a4671bcb5f95f1c2f29b9d609611 14813
 end
 job golden/fuzz/exprs16.c
 run ["c6502", "golden/fuzz/exprs16.c", "--tac", "-O", "-o", "out.txt"]

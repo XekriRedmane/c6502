@@ -338,19 +338,12 @@ std::pair<Abi, OrderedMap<std::string, Int>> allocate_zp_slots(const tac::Progra
       updated.insert_or_assign(fn_name, layout);
       continue;
     }
+    // `build_callgraph` gives every ZpLayout function a node, so the loop
+    // above placed each one's slots.
     std::vector<std::optional<Int>> new_addrs;
-    if (own_addrs.contains(fn_name)) {
-      for (const auto& s : zp->slot_symbols) {
-        const Int* a = sym_to_addr.find(s);
-        new_addrs.push_back(a == nullptr ? std::nullopt : std::optional<Int>(*a));
-      }
-    } else {
-      new_addrs = zp->addrs;
-      for (std::size_t i = 0; i < zp->slot_symbols.size() && i < new_addrs.size(); ++i) {
-        if (new_addrs[i]) {
-          sym_to_addr.insert_or_assign(zp->slot_symbols[i], *new_addrs[i]);
-        }
-      }
+    for (const auto& s : zp->slot_symbols) {
+      const Int* a = sym_to_addr.find(s);
+      new_addrs.push_back(a == nullptr ? std::nullopt : std::optional<Int>(*a));
     }
     updated.insert_or_assign(fn_name, ZpLayout{.slot_symbols = zp->slot_symbols,
                                                .addrs = std::move(new_addrs),

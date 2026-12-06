@@ -80,7 +80,7 @@ Result Runner::run_tac(const std::string& src) const {
     }
     std::cerr << err;
     err.clear();
-    o = tac_sim::run_main(t.tac, t.symbols, &t.types);
+    o = tac_sim::run_main(t.tac, t.symbols, &t.types, kMaxTacSteps);
   } catch (const CompileError& e) {
     std::cerr << err;
     return error_result(e.python_type(), e.what());
@@ -91,6 +91,7 @@ Result Runner::run_tac(const std::string& src) const {
     std::cerr << err;
     return error_result("std::exception", e.what());
   }
+  if (o.error_type == "TimeoutError") return std::string("TIMEOUT");
   if (o.error_type) return error_result(*o.error_type, o.error_message);
   if (!o.value) return std::string("ERR non-int result None");
   return s16(static_cast<std::int64_t>(*o.value & 0xFFFF));

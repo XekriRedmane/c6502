@@ -7503,9 +7503,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 cb1d426dc4eb900f3d9bb841c84cf78d19f7d14384da5300721197d178ade87e 45788
+file prog_t sha256 28e203041d10f4151982227afc14c5116b4e957677ef92c6bb58cb28f527595f 45788
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a39141ebb73ba079c66f7a05d8c5444d46bea6195bfbb05aece5a14fedd984f2 122100
+file unit.o sha256 b490db77c8573c838650a7963fe004a03b0098a50c755da49f8f5ab50f9ae97c 122100
 end
 job tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c
 run ["c6502", "tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c", "-c", "-O", "-o", "unit.o"]

@@ -8,7 +8,8 @@
 // Each result is main's return as a signed 16-bit int, or the text
 // `ERR <class>: <message>` when the path raised (a rejection by the
 // compiler, an assembler error, a failed IR check, or a hook's or the
-// CPU's error), with the message cut to 120 characters, or `TIMEOUT`. A
+// CPU's error), with the message cut to 120 characters, or `TIMEOUT`
+// when the path ran past `kMaxCycles` or `kMaxTacSteps`. A
 // rejection is named by the Python class it stands for, a failed IR
 // check or another compiler bug is `InternalError`, and the CPU's error
 // is `CpuError`. The IR checks are on in every
@@ -27,6 +28,11 @@ namespace c6502::fuzz {
 
 // The cycles after which a run of the simulator counts as `TIMEOUT`.
 inline constexpr std::uint64_t kMaxCycles = 20'000'000;
+// The TAC instructions after which a run of the TAC interpreter counts
+// as `TIMEOUT`. A TAC instruction other than a label takes at least a
+// few cycles on the 6502, so a program that ends within `kMaxCycles`
+// ends within this many instructions too.
+inline constexpr std::uint64_t kMaxTacSteps = 20'000'000;
 
 enum class Mode { kTac, kUnopt, kOpt };
 inline constexpr Mode kModes[] = {Mode::kTac, Mode::kUnopt, Mode::kOpt};

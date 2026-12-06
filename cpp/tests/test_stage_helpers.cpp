@@ -57,6 +57,25 @@ TEST_CASE("param_slot_symbols spells each byte of each parameter") {
                                  "__zpabi_put__w_1"});
 }
 
+TEST_CASE("slot symbols keep functions and parameters apart when their names hold underscores") {
+  CHECK(zpabi_slot_prefix("f") == "__zpabi_f__");
+  CHECK(zpabi_slot_prefix("my_fn") == "__zpabi_my_fn__");
+  CHECK(zpabi_slot_prefix("f__g") == "__zpabi_f@@g__");
+  CHECK(local_slot_prefix("f_") == "__local_f@__");
+  CHECK(param_slot_symbols("f", {std::string("@1.g__x")}, {1}) ==
+        std::vector<std::string>{"__zpabi_f__g__x"});
+  CHECK(param_slot_symbols("f__g", {std::string("@1.x")}, {1}) ==
+        std::vector<std::string>{"__zpabi_f@@g__x"});
+  CHECK(param_slot_symbols("f", {std::string("@1.a"), std::string("@2.a_0")}, {2, 1}) ==
+        std::vector<std::string>{"__zpabi_f__a_0", "__zpabi_f__a_1", "__zpabi_f__a@0"});
+  CHECK(param_slot_symbols("f", {std::string("@1.int_struct_2")}, {2}) ==
+        std::vector<std::string>{"__zpabi_f__int_struct@2_0", "__zpabi_f__int_struct@2_1"});
+  CHECK(std::string(slot_owner_prefix("__zpabi_f__g__x")) == "__zpabi_f__");
+  CHECK(std::string(slot_owner_prefix("__local_f@@g__x_1")) == "__local_f@@g__");
+  CHECK(std::string(slot_owner_prefix("__zpabi_")) == "");
+  CHECK(std::string(slot_owner_prefix("FP")) == "");
+}
+
 TEST_CASE("the var_visit walks read and write what Python's do") {
   const tac::Type_instruction load = tac::IndexedLoad{
       .name = "arr", .index = tac::Var{.name = "i"}, .dst = tac::Var{.name = "t"}};

@@ -7,6 +7,7 @@
 
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -92,7 +93,7 @@ Instructions through_index(const Instructions& body, std::size_t begin,
 void copy_through_index_fn(ir::Function& fn, const AsmContext& ctx,
                            const SymbolAddrs* zp_slot_symbols) {
   Instructions instrs = fn.instructions;
-  const std::string prefix = "__local_" + fn.name + "__";
+  const std::string prefix = local_slot_prefix(fn.name);
   bool changed = false;
   std::size_t i = 0;
   while (i + 3 < instrs.size()) {

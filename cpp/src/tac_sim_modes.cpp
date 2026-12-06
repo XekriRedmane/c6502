@@ -53,11 +53,11 @@ std::string observed_json(const tac_sim::Outcome& o) {
 
 }  // namespace
 
-PlainAndOptimized run_plain_and_optimized(Translated t) {
-  PlainAndOptimized out{tac_sim::run_main(t.tac, t.symbols, &t.types), std::nullopt};
+PlainAndOptimized run_plain_and_optimized(Translated t, std::optional<std::uint64_t> step_limit) {
+  PlainAndOptimized out{tac_sim::run_main(t.tac, t.symbols, &t.types, step_limit), std::nullopt};
   if (!out.plain.error_type) {
     ir::Program opt = passes::optimize_program(std::move(t.tac), &t.symbols);
-    out.optimized = tac_sim::run_main(opt, t.symbols, &t.types);
+    out.optimized = tac_sim::run_main(opt, t.symbols, &t.types, step_limit);
   }
   return out;
 }
@@ -90,14 +90,14 @@ std::optional<ChangingPass> first_changing_pass(Translated& t) {
 }
 
 bool falls_off_end(const std::string& source, const passes::FrontEndOptions& options,
-                   std::string& err) {
+                   std::string& err, std::optional<std::uint64_t> step_limit) {
   std::optional<Translated> t;
   try {
     t = translate("void " + std::string(kFellOff) + "(void);\n" + source, options, err, true);
   } catch (const CompileError&) {
     return false;
   }
-  const tac_sim::Outcome o = tac_sim::run_main(t->tac, t->symbols, &t->types);
+  const tac_sim::Outcome o = tac_sim::run_main(t->tac, t->symbols, &t->types, step_limit);
   return o.error_type == "TacSimError" && o.error_message.find(kFellOff) != std::string::npos;
 }
 

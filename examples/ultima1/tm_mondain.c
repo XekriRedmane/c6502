@@ -8,18 +8,19 @@
     NEGATE_SIGN.
 
     Before the fight starts, the scene's turn only hints at Mondain's
-    chanting. Once it has started, Mondain steps toward the player, and
-    when he's within 6 cells he casts a spell half the time, and when
-    he's next to the player he strikes. While the gem is below 500 he
-    flees, and when he's cornered he regains 5 of the gem's hits a turn,
-    turning back to fight at 500. While he's down the gem regains 25 a
-    turn, and he gets up, fleeing, when it's back to 0.
+    chanting. Once the fight has started, Mondain strikes when he's next
+    to the player. Within 6 cells he casts a spell half the time and
+    otherwise steps toward the player, and farther away he always
+    steps. While the gem is below 500 he flees, and each turn he's
+    cornered the gem regains 5 hits, until at 500 he turns back to
+    fight. While he's down the gem regains 25 hits a turn, and he gets
+    up, fleeing, once the gem's hits are back to 0 or more.
 
     Departures from the original:
 
     - TM_MOVE_N, TM_MOVE_S, TM_MOVE_E, and TM_MOVE_W load the step and
       fall into the shared code. Here tm_move() takes the step.
-    - SCENE_TICK finds Mondain's step toward the player in ZP_M2 and
+    - SCENE_TICK computes Mondain's step toward the player in ZP_M2 and
       ZP_M3 and falls into MONDAIN_TURN, which passes them on to
       MONDAIN_STEP. Here they're parameters.
     - MONDAIN_TURN, fleeing, turns a step of 0 into a random one and
@@ -110,9 +111,10 @@ static int8_t step_toward(uint8_t a, uint8_t b)
     return a != b;
 }
 
-/* Moves Mondain one step: half the time across first if dx isn't 0,
- * else up or down if dy isn't 0 and that cell is empty, else across.
- * Returns whether he moved. */
+/* Moves Mondain one step into an empty cell. The step across (dx) is
+ * tried first half the time, then the step up or down (dy), then the
+ * step across. An axis whose step is 0 isn't tried. Returns whether he
+ * moved. */
 static bool mondain_step(int8_t dx, int8_t dy)
 {
     if (!((rnd_mod(2) != 0 && dx != 0 && cell_delta_x(dx) == CELL_EMPTY)
@@ -146,8 +148,8 @@ static void mondain_missed(void)
     respawn();
 }
 
-/* Takes dmg_amt from the player's hits, or kills the player when it's
- * as many or more. */
+/* Takes dmg_amt from the player's hits, or kills the player when
+ * dmg_amt is at least the player's hits. */
 static void mondain_hit(void)
 {
     msg_print("Hit! ");
@@ -160,9 +162,9 @@ static void mondain_hit(void)
     player.stats[STAT_HITS] -= dmg_amt;
 }
 
-/* Returns whether one of Mondain's attacks hits, with odds of base less
- * defence, in a byte. Odds with bit 7 set always hit, and the rest hit
- * when a random byte is below twice the odds. */
+/* Returns whether one of Mondain's attacks hits. The odds are base
+ * minus defence, taken as a byte. Odds with bit 7 set always hit, and
+ * the rest hit when a random byte is below twice the odds. */
 static bool odds_hit(uint8_t base, uint8_t defence)
 {
     uint8_t odds = base - defence;

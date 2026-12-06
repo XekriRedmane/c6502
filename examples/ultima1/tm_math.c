@@ -42,8 +42,9 @@ uint32_t mul16b(uint16_t a, uint16_t b)
 
 uint16_t div16(uint16_t n, uint16_t d, uint16_t *rem)
 {
-    /* The restoring division finds that 0 fits into every partial
-     * remainder, so each quotient bit is set and n is left over. */
+    /* Subtracting a divisor of 0 never borrows, so the restoring
+     * division sets every quotient bit and shifts all of n into the
+     * remainder. */
     if (d == 0) {
         *rem = n;
         return 0xFFFF;

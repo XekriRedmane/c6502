@@ -13,9 +13,10 @@
     chamber, puts the time machine, the player, Mondain, and the gem in
     their cells, and runs the command loop. Each turn of the loop gives
     the scene its turn, checks for starvation and death, and animates
-    the scene while waiting for a key. When no key comes, the player
-    passes. The game leaves the loop by dying (respawn()) or by winning
-    (tm_victory()).
+    the scene while waiting for a key. When no key comes in
+    idle_poll()'s time, turn_end() charges the turn, scene_redraw() may
+    flash a spark, and the scene takes its next turn. The game leaves
+    the loop by dying (respawn()) or by winning (tm_victory()).
 
     Departures from the original:
 
@@ -37,8 +38,8 @@
     - POPUP_TEXT and POPUP_TEXT_NF end by jumping to MSG_PRINT, which
       prints the text after their caller's JSR. Here the text is a
       parameter.
-    - DRAW_SOCKET keeps the socket's corners in $6C and $6D, which here
-      are its parameter x and x + 4.
+    - DRAW_SOCKET keeps the left and right ends of each line in $6C and
+      $6D, which here are its parameter x and x + 4.
 */
 #include "tm.h"
 

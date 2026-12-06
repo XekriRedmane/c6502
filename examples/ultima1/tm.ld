@@ -15,11 +15,11 @@
     its startup code belongs at $8956, where the overlay loads over it.
 
     The overlay's entry, tm_entry() in section .entry, goes at $8956,
-    where engine.h declares overlay_entry. What doesn't fit in the region goes in over, after
-    the sections of STUPH and the engine that resident.ld puts there,
-    where resident.ld puts engine_boot.o's. The runtime library's
-    helpers, __zp_init, and __spill follow the overlay's own sections
-    in the overlay's region.
+    where engine.h declares overlay_entry. What doesn't fit in the
+    region goes in over, after the sections of STUPH and the engine
+    that resident.ld puts there, where resident.ld puts engine_boot.o's.
+    The runtime library's helpers, __zp_init, and __spill follow the
+    overlay's own sections in the overlay's region.
 */
 MEMORY
 {

@@ -153,10 +153,11 @@ void tm_victory(void)
         disk_prompt(DISK_ULTIMA);
     RESET_VEC = quit_vec;
     PWREDUP = (uint8_t)(quit_vec >> 8) ^ 0xA5;
-    /* NIF loads at $4000, where it can't be shown, since it's 192 rows
-     * of 40 bytes, one after another. It's moved to $6000, MAP_BASE and
-     * the 4K after it, which runs over the engine at $7000. Nothing
-     * calls the engine after this. */
+    /* NIF loads on page 2 as 192 rows of 40 bytes one after another,
+     * which isn't the order of a hi-res page's rows, so the screen is
+     * copied to MAP_BASE, $6000-$7FFF, and page 2 is cleared for the
+     * scroll. The copy runs over the engine from $7000, and nothing
+     * after this calls the engine. */
     uint8_t *const nif = &MAP_BASE[0][0];
     for (uint16_t i = 0; i < 0x2000; i++) {
         nif[i] = HGR2[i];

@@ -9,15 +9,16 @@
 
     tm.h describes actors, frames, sprites, and passes. A sprite names an
     image, an offset from the actor's position, a way of drawing, and how
-    many passes it stays up for after the pass that shows it first. Its
-    image is the first of seven, one for each shift of 0 to 6 pixels
-    within a screen byte, and the actor's pixel column picks the shift.
-    An image is a width in screen bytes, a height in scanlines, and the
-    bytes, row by row. It's copied to the screen (BLIT_COPY), or XORed
-    onto it (BLIT_XOR), or it's a shape that shape_step() decodes
-    (BLIT_SHAPE). Every sprite of TM's has an offset of 0 and is copied,
-    and every cell's pixel column is a multiple of 7, so the shifts,
-    offsets, XOR, and shapes are never used.
+    many passes it stays up for after the pass that shows it first. The
+    renderer adds the shift of the sprite's pixel column within its
+    screen byte, 0 to 6, to the sprite's image number, so a sprite drawn
+    at any column would take seven images in a row. An image is a width
+    in screen bytes, a height in scanlines, and the bytes, row by row.
+    It's copied to the screen (BLIT_COPY), or XORed onto it (BLIT_XOR),
+    or it's a shape that shape_step() decodes (BLIT_SHAPE). Every sprite
+    of TM's has an offset of 0 and is copied, and every cell's pixel
+    column is a multiple of 7, so the shifts, offsets, XOR, and shapes
+    are never used, and TM has one image for each sprite.
 
     Departures from the original:
 
@@ -25,32 +26,33 @@
       in CRAFT_GFX, from which SETUP_SHAPE and SHAPE_NEXT make pointers
       in zero page ($D2-$FB) to each table of the sprites and the actors.
       SHAPE_NEXT saves the zero page there in $B600, and COPY_SCENE_ROW
-      puts it back afterward. Here the tables are arrays, and none of
-      the three exists.
+      puts it back afterward. Here the tables are arrays, so the
+      offsets, the pointers, and the saved copy aren't needed.
     - SCENE_CLEAR fills tables of x / 7 and x % 7, for x from 0 to 255,
       at $B400 and $B500, which ANIM_SETUP reads to find a pixel
       column's screen byte and shift, taking any column from 256 up as
       256 plus its low byte. Here the C divides by 7. The two give the
       same results for columns below 508, and no figure is drawn past
       column 259.
-    - The 16-bit values of the actors and sprites, their pixel columns,
-      their times, and the frame lists' and images' addresses, are kept
-      as a table of low bytes and a table of high bytes. Here each is
-      one table of 16-bit values, and each actor's frame list and each
-      image is an index into one array of all of them.
-    - ANIM_SETUP and ANIM_FRAME are one routine whose second entry also
-      sets up the zero-page pointers. Here they're anim_frame().
-      ANIM_SETUP keeps the actor it's drawing in CRAFT_GFX+2 and its
+    - The original keeps each 16-bit value of the actors and sprites
+      (the pixel columns, the times, and the addresses of the frame
+      lists and the images) as a table of low bytes and a table of high
+      bytes. Here each is one table of 16-bit values, and each actor's
+      frame list and each image is an index into one array of all of
+      them.
+    - ANIM_FRAME sets up the zero-page pointers, calls ANIM_SETUP, and
+      restores them, and CRAFT_REDRAW and PLOT_VERTEX2 call ANIM_SETUP
+      directly. Here both are anim_frame(). ANIM_SETUP keeps the actor it's drawing in CRAFT_GFX+2 and its
       sprite in CRAFT_GFX+4, and PLOT_VERTEX2 keeps its count in
       CRAFT_GFX+0, which here are locals.
     - ANIM_SETUP dispatches to the way of drawing through a JMP whose
       operand it copies from BLIT_VEC. Here the dispatch is a switch.
     - A sprite whose image is $FF is drawn with the image of the last
-      sprite drawn. Here it draws nothing. No sprite of TM's has no
-      image.
-    - SHAPE_STEP uses the zero-page bytes $BE-$C0 that hold the drawing
-      actor's frame list, so that the actor's next frame would come from
-      the wrong address. Here the frame list is unaffected.
+      sprite drawn. Here such a sprite draws nothing. Every sprite of
+      TM's has an image.
+    - SHAPE_STEP uses the zero-page bytes $BE-$C0 for its first stream,
+      and $BF-$C0 hold the address of the drawing actor's frame list, so
+      the actor's next frame would come from the wrong address. Here the frame list is unaffected.
     - SHAPE_STEP patches the compare and the branch that tell a byte
       from a run, the opcode and operand of the instruction that applies
       the shape's color mask, and the instruction that keeps the two
@@ -58,8 +60,8 @@
 */
 #include "tm.h"
 
-/* A constexpr object, since c6502 rejects an enum constant as an array
- * size (tm.h). */
+/* A constexpr object, since c6502 rejects a constant of an enum with a
+ * fixed underlying type as an array's size (tm.h). */
 constexpr uint8_t SPRITE_COUNT = 24;
 constexpr uint8_t NO_IMAGE = 0xFF;
 
@@ -252,7 +254,7 @@ void plot_vertex2(uint8_t actor, uint8_t frame, uint8_t count)
     else if (count != 0)
         n = count;
     actor_on[actor] = true;
-    /* A count of 0 runs 256 changes, as the original's does. */
+    /* An n of 0 runs 256 changes, as the original's does. */
     do {
         do
             anim_frame();
@@ -294,12 +296,10 @@ static uint8_t stream_next(struct shape_stream *s, bool counted)
 
 /*
     Draws the shape at shape in the screen bytes from col to col plus
-    its width less one, from scanline row down. A col
-    with bit 7 set takes the column and row from bytes 6 and 7 of the
-    shape. The shape's header gives its height, its width, whether its
-    two streams alternate, its color mask, and the offset of its second
-    stream, which starts at the shape. Its first stream starts after
-    the header.
+    its width less one, from scanline row down. A col with bit 7 set
+    takes the column and row from bytes 6 and 7 of the shape. The
+    shape's first stream starts after its 8-byte header, and the offset
+    of its second stream counts from the start of the shape.
 
     Offset  Field
       0     height in scanlines, 0 counting as 256

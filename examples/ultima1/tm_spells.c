@@ -8,14 +8,16 @@
     Five spells do something here. Magic Missile hits Mondain the way a
     blow does. Blink moves the player to a random empty cell, Create
     puts a force field in the next cell, and Destroy removes one. Kill
-    doubles the gem. Prayer has no effect, and the others aren't
-    applicable. Each spell but Prayer uses up one of the player's
-    charges of it, even when it fails.
+    doubles the gem's hits. Prayer has no effect, and the others aren't
+    applicable. Each of the five but Prayer uses up one of the player's
+    charges of it at the cast check, even when it then fails, and Blink
+    can use up several. An inapplicable spell, or a cast with no
+    direction chosen, uses up nothing.
 
     Getting the gem destroys it, which hurts the player for three
     quarters of the player's hits, rounded down to a multiple of 3.
-    Once the gem is gone, Mondain dies for good the next time it falls
-    below 0, or at once if he's already down.
+    Once the gem is gone, Mondain dies for good the next time a blow
+    takes the gem's hits below 0, or at once if he's already down.
 
     Departures from the original:
 
@@ -51,8 +53,9 @@ bool gem_gone;
 static const int8_t DIR_DX[4] = {0, 1, 0, -1};
 static const int8_t DIR_DY[4] = {-1, 0, 1, 0};
 
-/* Uses up a charge of the readied spell, and returns whether the spell
- * works. A spell fails one time in three, except for a cleric. Every
+/* Uses up a charge of the readied spell unless it's Prayer, and returns
+ * whether the spell works. A spell fails one time in three, except for
+ * a cleric. Every
  * spell but Create and Destroy fails when Mondain is 7 or more cells
  * away. After those checks, the odds of success are (128 + the
  * intelligence) in 256. */
@@ -80,7 +83,7 @@ static void spell_failed(void)
 }
 
 /* Sets the destination to the player's cell moved one step in
- * direction dir, and returns the destination's cell. */
+ * direction dir, and returns what the destination's cell holds. */
 static uint8_t step_from_player(uint8_t dir)
 {
     dst_y = ZP_PLR_Y + DIR_DY[dir];
@@ -105,8 +108,8 @@ static void spell_magic_missile(void)
         msg_print("~Missed!");
         return;
     }
-    /* The damage is a byte, so the amulet's, the wand's, and the
-     * staff's multiples of it wrap past 255, as the original's do. */
+    /* The damage is a byte, so the multiples for the amulet, the wand,
+     * the staff, and the triangle wrap past 255, as the original's do. */
     uint8_t damage = rnd_mod((uint8_t)player.stats[STAT_INT]);
     if (damage == 0)
         damage = 1;
@@ -128,8 +131,8 @@ static void spell_magic_missile(void)
 
 static void spell_blink(void)
 {
-    /* The original goes back to the cast check for each cell it finds
-     * taken, so each try uses up a charge and can fail. */
+    /* The original branches back to the cast check whenever the random
+     * cell is taken, so each try uses up a charge and can fail. */
     do {
         if (!cast_check()) {
             spell_failed();

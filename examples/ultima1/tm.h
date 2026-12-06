@@ -7,10 +7,11 @@
     and then runs the fight, which takes place on a grid of 21 x 11
     cells drawn in the map viewport. Mondain is shielded by the Gem of
     Immortality, whose hits are player.gem_hp, 1000 at the start.
-    Striking Mondain drains it, and he dies for good when it falls below
-    zero after the player has destroyed the gem with Get, or when the
-    player destroys the gem while he's struck down. Winning shows the
-    NIF screen and waits for Control-Reset.
+    Striking Mondain takes hits from the gem. He dies for good when a
+    blow takes the gem's hits below zero after the player has destroyed
+    the gem with Get, or when the player destroys the gem while he's
+    struck down. Winning shows the NIF screen and waits for
+    Control-Reset.
 
     Terminology. A cell is one square of the grid, cell_state[row][col],
     whose byte says what's there (CELL_EMPTY and the rest below). The
@@ -22,8 +23,9 @@
     is a sprite, which is one of 24 images and the number of passes the
     image stays up. A pass of the renderer, anim_frame(), draws the
     current frame of every actor that's on and moves each actor whose
-    time is up to its next frame. The renderer draws on page 1, the only
-    page while TM runs, since game_load() locks the display on page 1.
+    time is up to its next frame. The renderer draws on page 1, which
+    game_load() leaves as both the shown page and the draw page
+    (page1_lock()). Only the victory draws on page 2.
 
     A step on the grid is -1, 0, or 1 in each direction. The original
     stores one as $81, $00, or $01, a sign bit and a magnitude.
@@ -77,7 +79,7 @@ extern uint8_t dst_x, dst_y;
 enum : uint8_t {
     ACTOR_BLANK = 0,          /* a black cell, drawn to erase another actor */
     ACTOR_PLAYER = 1,
-    ACTOR_MONDAIN = 2,        /* Mondain while the gem holds him up */
+    ACTOR_MONDAIN = 2,        /* Mondain while the gem has 500 or more */
     ACTOR_GEM = 3,            /* the gem, before the player comes near */
     ACTOR_FIELD = 4,          /* a force field */
     ACTOR_CRAFT = 5,          /* the time machine */
@@ -202,7 +204,9 @@ void scene_redraw(void);
  * erases it there (cell_clear). */
 void cell_place(void);
 void cell_clear(void);
-/* Draw and erase Mondain at his cell, and the gem at its cell. */
+/* draw_mondain() and erase_mondain() draw and erase Mondain at his
+ * cell, and draw_gem() and draw_obj3() draw and erase the gem at its
+ * cell. Each marks the cell in cell_state. */
 void draw_mondain(void);
 void erase_mondain(void);
 void draw_gem(void);
@@ -215,10 +219,10 @@ void project_xy(uint8_t actor, uint8_t col, uint8_t row);
  * measures it. */
 uint8_t cell_distance(void);
 /* Each sets the destination to Mondain's cell moved by a step of d
- * along one axis and returns the destination's cell. */
+ * along one axis and returns what the destination's cell holds. */
 uint8_t cell_delta_x(int8_t d);
 uint8_t cell_delta_y(int8_t d);
-/* Returns the destination's cell. */
+/* Returns what the destination's cell holds. */
 uint8_t cell_lookup(void);
 /* Clears the viewport and draws every force field of the grid. */
 void craft_redraw(void);

@@ -199,7 +199,7 @@ local that's returned unchanged in the function's own return slot
 longer than four instructions aren't shared (tail_merge's kMaxTail is
 4, and cross_jump ignores tails ending in RTS). From the dead-functions
 work: the inliner's cost estimate counts widenings that compile to
-nothing (docs/optimizations/inline_functions.md); a per-instruction
+nothing; a per-instruction
 byte estimate would inline TM's hgr1_row without inlining Zork's
 get_dictionary_addr.
 
@@ -237,6 +237,28 @@ recognize_indirect_indexed (after LICM) puts `p + k` for k > 255 right
 before the access. Fix: a constant-fold rule turning x+0, 0+x, x-0 into
 a Copy where widths match (golden review needed); fallback, put p + k
 in the preheader when p is loop-invariant.
+
+Layout: Lode Runner's sound.c play_note tone loop keeps landing across
+a page boundary as code before it shrinks (seen in three separate
+changes, +0.05% to +0.6% cycles each time). A pass or link rule that
+keeps a small hot loop from straddling a page would end this.
+From loop counters: teach apply_jump_tables to take a chain of CPX
+compares.
+
+From inline_string's last review (no wrong code; estimate imprecision):
+uses_helpers ignores constant if conditions (`if (1) { rom(s); return; }`)
+and a switch without default whose cases cover every value, so the
+inference can link the 55 helper bytes for a 14-byte gain; a label
+nested in a skipped block makes it miss a helper call (loses savings
+only). tac_to_asm_calls.cpp's "A call with no destination is a call of
+a void callee" is wrong for a struct returned through the hidden
+pointer (the code is right).
+
+Measurement caveat (from the jump-layout work): the size table sums
+each unit's object, before the link, so it counts a tail `JMP g` that
+link_layout::fall_through removes when it places the function right
+before g. Round 3's rank 5 (~117 bytes) is this overcount, not code in
+the linked programs. The README should say so beside the table.
 
 Cleanups: 25 test files' headers cite `tests/*.py` files that no
 longer exist (the repository's Python was deleted); narrow_widened_arith.cpp's

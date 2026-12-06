@@ -108,9 +108,10 @@ as wide as an element.
   other reader. Each of them may be in any block that every path to
   the load passes, with the extend before the shift and the shift
   before the add on every path. `-O` leaves the extend of a loop's
-  counter in the loop's header above its test, and a pointer to an
-  element taken before a loop is read in the loop's body. This is the
-  shape for a longer table.
+  counter in the loop's header above its test, and
+  [loop-invariant code motion](licm.md) moves the whole address of an
+  element that a loop doesn't change to the loop's preheader. This is
+  the shape for a longer table.
 
 Each intermediate is an automatic variable whose address isn't taken.
 The function is no longer in SSA form, so the pass checks that `i`

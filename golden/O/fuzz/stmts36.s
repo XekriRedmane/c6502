@@ -36,14 +36,13 @@ __local_f9__5	EQU	$8F
 __local_main__6	EQU	$8F
 __local_main__7	EQU	$90
 __local_main__8	EQU	$91
-__local_main__9	EQU	$92
-__local_main__w28	EQU	$93
-__local_main__l26	EQU	$94
-__local_main__10	EQU	$95
-__local_mix__0	EQU	$96
-__local_mix__1	EQU	$97
-__local_mix__2	EQU	$98
-__local_mix__3	EQU	$99
+__local_main__w28	EQU	$92
+__local_main__l26	EQU	$93
+__local_main__9	EQU	$94
+__local_mix__0	EQU	$95
+__local_mix__1	EQU	$96
+__local_mix__2	EQU	$97
+__local_mix__3	EQU	$98
 
 ; @zp-link-meta-begin
 ; def f17 params=__zpabi_f17__p18,__zpabi_f17__p19,__zpabi_f17__pp20_0,__zpabi_f17__pp20_1 locals=__local_f17__w23,__local_f17__0,__local_f17__p19,__local_f17__1,__local_f17__2 indirect=false in_cycle=false param_regs=A,X,,
@@ -51,7 +50,7 @@ __local_mix__3	EQU	$99
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__i29,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__w28,__local_main__l26,__local_main__10 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__i29,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__w28,__local_main__l26,__local_main__9 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f17 -> mix
 ; call f9 -> mix
@@ -413,7 +412,7 @@ main:
    LDA   #$01
    STA   __local_main__l26
    LDA   #$00
-   STA   __local_main__10
+   STA   __local_main__9
    JSR   main@run2
    CLC
    ADC   #$05
@@ -478,37 +477,37 @@ main:
    STA   ga6+1,X
    LDA   __zpabi_mix__v_3
    ASL
-   STA   __local_main__6
+   STA   __local_main__5
    LDA   __zpabi_mix__v_2
    ROL
-   STA   __local_main__7
+   STA   __local_main__6
    LDA   #$00
-   STA   __local_main__8
-   ROL   __local_main__8
-   ROL
-   ASL   __local_main__6
+   STA   __local_main__7
    ROL   __local_main__7
-   ROL   __local_main__8
    ROL
-   STA   __local_main__9
-   LDA   __local_main__6
+   ASL   __local_main__5
+   ROL   __local_main__6
+   ROL   __local_main__7
+   ROL
+   STA   __local_main__8
+   LDA   __local_main__5
    CLC
    ADC   __zpabi_mix__v_3
-   STA   __local_main__5
-   LDA   __local_main__7
-   ADC   __zpabi_mix__v_2
    STA   __local_main__4
+   LDA   __local_main__6
+   ADC   __zpabi_mix__v_2
+   STA   __local_main__i29
    BCC   .carry_inc@4
-   INC   __local_main__8
+   INC   __local_main__7
    BNE   .carry_inc@4
-   INC   __local_main__9
+   INC   __local_main__8
 .carry_inc@4:
    STA   __zpabi_mix__v_1
-   LDA   __local_main__5
+   LDA   __local_main__4
    STA   __zpabi_mix__v_0
-   LDA   __local_main__8
+   LDA   __local_main__7
    STA   __zpabi_mix__v_2
-   LDA   __local_main__9
+   LDA   __local_main__8
    STA   __zpabi_mix__v_3
    JSR   mix
    LDA   __local_main__w28
@@ -532,7 +531,7 @@ main:
 .cond_else@4:
    LDA   __local_main__l26
    STA   HARGS
-   LDA   __local_main__10
+   LDA   __local_main__9
    STA   HARGS+1
    LDY   #$00
    LDA   (gp8),Y
@@ -550,6 +549,26 @@ main:
    JSR   fin0@run6
 .cond_end@5:
    JSR   mix
+   LDA   __local_main__4
+   STA   HARGS
+   LDA   __local_main__i29
+   STA   HARGS+1
+   LDA   __local_main__7
+   STA   HARGS+2
+   LDA   __local_main__8
+   STA   HARGS+3
+   LDA   #$03
+   STA   HARGS+4
+   LDA   #$00
+   STA   HARGS+5
+   LDY   #$00
+   STY   HARGS+6
+   STA   HARGS+7
+   JSR   sdivmod32
+   LDA   HARGS+8
+   STA   __local_main__5
+   LDA   HARGS+9
+   STA   __local_main__4
    LDA   #$04
    STA   __local_main__i29
 .loop@16_start:
@@ -628,26 +647,10 @@ main:
 .case@18:
 .case@19:
    LDA   __local_main__5
-   STA   HARGS
-   LDA   __local_main__4
-   STA   HARGS+1
-   LDA   __local_main__8
-   STA   HARGS+2
-   LDA   __local_main__9
-   STA   HARGS+3
-   LDA   #$03
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
-   STA   HARGS+7
-   JSR   sdivmod32
-   LDA   HARGS+8
    SEC
    SBC   #$05
    STA   z4
-   LDA   HARGS+9
+   LDA   __local_main__4
    SBC   #$00
    STA   z4+1
 .case@20:

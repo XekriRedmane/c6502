@@ -287,8 +287,10 @@ These run in this order in each sweep of the fixed point.
   `plane`.
 - `licm.h` — `hoist_loop_invariants` (`HoistLoopInvariants`, raw
   FixedpointPass). It moves a loop-invariant extend or `Truncate` to
-  the loop's preheader. Adds aren't moved, since one used once on a
-  conditional path costs a store and a load to hold across the loop.
+  the loop's preheader, and a loop-invariant `Binary` or `Unary` that
+  costs a helper call or a loop. A 2-byte one moves too, unless it is
+  an address plus a constant or the loop makes a call. Any other
+  operation, and a `GetAddress`, moves only with a moved reader.
 - `copy_propagation.h` — `copy_propagate` (`CopyPropagate`, raw
   FixedpointPass, a CFG-shaped forward dataflow). It's SSA-aware, and
   replaces every use of a Copy's dst with its src, through chains too.

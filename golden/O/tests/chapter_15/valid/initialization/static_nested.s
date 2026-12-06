@@ -17,38 +17,42 @@ __local_check_double_arr__2	EQU	$86
 __local_check_long_arr__2	EQU	$86
 __local_check_ulong_arr__2	EQU	$86
 __local_check_double_arr__3	EQU	$87
-__local_check_long_arr__3	EQU	$87
 __local_check_ulong_arr__3	EQU	$87
 __local_check_double_arr__4	EQU	$88
 __local_check_long_arr__4	EQU	$88
-__local_check_ulong_arr__4	EQU	$88
+__local_check_ulong_arr__k_1	EQU	$88
 __local_check_double_arr__5	EQU	$89
 __local_check_long_arr__5	EQU	$89
-__local_check_ulong_arr__5	EQU	$89
+__local_check_ulong_arr__k_0	EQU	$89
 __local_check_double_arr__6	EQU	$8A
-__local_check_long_arr__k_1	EQU	$8A
-__local_check_ulong_arr__k_1	EQU	$8A
+__local_check_long_arr__k	EQU	$8A
+__local_check_ulong_arr__4	EQU	$8A
 __local_check_double_arr__7	EQU	$8B
-__local_check_long_arr__k_0	EQU	$8B
-__local_check_ulong_arr__k_0	EQU	$8B
+__local_check_long_arr__6	EQU	$8B
+__local_check_ulong_arr__5	EQU	$8B
 __local_check_double_arr__arr	EQU	$8C
-__local_check_long_arr__j_1	EQU	$8C
+__local_check_long_arr__7	EQU	$8C
 __local_check_ulong_arr__j_1	EQU	$8C
 __local_check_double_arr__8	EQU	$8D
-__local_check_long_arr__j_0	EQU	$8D
+__local_check_long_arr__j_1	EQU	$8D
 __local_check_ulong_arr__j_0	EQU	$8D
-__local_check_long_arr__i_1	EQU	$8E
-__local_check_ulong_arr__i_1	EQU	$8E
-__local_check_long_arr__i_0	EQU	$8F
-__local_check_ulong_arr__i_0	EQU	$8F
-__local_check_long_arr__arr_1	EQU	$90
-__local_check_long_arr__arr_0	EQU	$91
-__local_check_ulong_arr__arr_0	EQU	$91
+__local_check_long_arr__j_0	EQU	$8E
+__local_check_ulong_arr__6	EQU	$8E
+__local_check_long_arr__8	EQU	$8F
+__local_check_ulong_arr__7	EQU	$8F
+__local_check_long_arr__9	EQU	$90
+__local_check_ulong_arr__i_1	EQU	$90
+__local_check_long_arr__i_1	EQU	$91
+__local_check_ulong_arr__i_0	EQU	$91
+__local_check_long_arr__i_0	EQU	$92
+__local_check_long_arr__arr_1	EQU	$93
+__local_check_ulong_arr__arr_0	EQU	$93
+__local_check_long_arr__arr_0	EQU	$94
 
 ; @zp-link-meta-begin
 ; def check_double_arr params=__zpabi_check_double_arr__arr_0,__zpabi_check_double_arr__arr_1 locals=__local_check_double_arr__0,__local_check_double_arr__1,__local_check_double_arr__2,__local_check_double_arr__3,__local_check_double_arr__4,__local_check_double_arr__5,__local_check_double_arr__6,__local_check_double_arr__7,__local_check_double_arr__arr,__local_check_double_arr__8 indirect=false in_cycle=false param_regs=A,X
-; def check_long_arr params=__zpabi_check_long_arr__arr_0,__zpabi_check_long_arr__arr_1 locals=__local_check_long_arr__0,__local_check_long_arr__1,__local_check_long_arr__2,__local_check_long_arr__3,__local_check_long_arr__4,__local_check_long_arr__5,__local_check_long_arr__k_1,__local_check_long_arr__k_0,__local_check_long_arr__j_1,__local_check_long_arr__j_0,__local_check_long_arr__i_1,__local_check_long_arr__i_0,__local_check_long_arr__arr_1,__local_check_long_arr__arr_0,__local_check_long_arr__6,__local_check_long_arr__7 indirect=false in_cycle=false param_regs=A,X
-; def check_ulong_arr params=__zpabi_check_ulong_arr__arr_0,__zpabi_check_ulong_arr__arr_1 locals=__local_check_ulong_arr__0,__local_check_ulong_arr__1,__local_check_ulong_arr__2,__local_check_ulong_arr__3,__local_check_ulong_arr__4,__local_check_ulong_arr__5,__local_check_ulong_arr__k_1,__local_check_ulong_arr__k_0,__local_check_ulong_arr__j_1,__local_check_ulong_arr__j_0,__local_check_ulong_arr__i_1,__local_check_ulong_arr__i_0,__local_check_ulong_arr__arr_1,__local_check_ulong_arr__arr_0 indirect=false in_cycle=false param_regs=A,X
+; def check_long_arr params=__zpabi_check_long_arr__arr_0,__zpabi_check_long_arr__arr_1 locals=__local_check_long_arr__0,__local_check_long_arr__1,__local_check_long_arr__2,__local_check_long_arr__3,__local_check_long_arr__4,__local_check_long_arr__5,__local_check_long_arr__k,__local_check_long_arr__6,__local_check_long_arr__7,__local_check_long_arr__j_1,__local_check_long_arr__j_0,__local_check_long_arr__8,__local_check_long_arr__9,__local_check_long_arr__i_1,__local_check_long_arr__i_0,__local_check_long_arr__arr_1,__local_check_long_arr__arr_0 indirect=false in_cycle=false param_regs=A,X
+; def check_ulong_arr params=__zpabi_check_ulong_arr__arr_0,__zpabi_check_ulong_arr__arr_1 locals=__local_check_ulong_arr__0,__local_check_ulong_arr__1,__local_check_ulong_arr__2,__local_check_ulong_arr__3,__local_check_ulong_arr__k_1,__local_check_ulong_arr__k_0,__local_check_ulong_arr__4,__local_check_ulong_arr__5,__local_check_ulong_arr__j_1,__local_check_ulong_arr__j_0,__local_check_ulong_arr__6,__local_check_ulong_arr__7,__local_check_ulong_arr__i_1,__local_check_ulong_arr__i_0,__local_check_ulong_arr__arr_1,__local_check_ulong_arr__arr_0 indirect=false in_cycle=false param_regs=A,X
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def test_global params= locals=__local_test_global__0,__local_test_global__1 indirect=false in_cycle=false
 ; def test_local params= locals=__local_test_local__0,__local_test_local__1 indirect=false in_cycle=false
@@ -312,40 +316,8 @@ check_long_arr:
    BVC   .jcmp_novf@4
    EOR   #$80
 .jcmp_novf@4:
-   BMI   .lb_skip@5
-   JMP   .loop@0_break
-.lb_skip@5:
-   LDA   #$00
-   STA   __local_check_long_arr__j_0
-   LDY   #$00
-   STY   __local_check_long_arr__j_1
-.loop@1_start:
-   LDA   __local_check_long_arr__j_0
-   SEC
-   SBC   #$32
-   LDA   __local_check_long_arr__j_1
-   SBC   #$00
-   BVC   .jcmp_novf@5
-   EOR   #$80
-.jcmp_novf@5:
-   BMI   .lb_skip@4
-   JMP   .loop@1_break
-.lb_skip@4:
-   LDA   #$00
-   STA   __local_check_long_arr__k_0
-   LDY   #$00
-   STY   __local_check_long_arr__k_1
-.loop@2_start:
-   LDA   __local_check_long_arr__k_0
-   SEC
-   SBC   #$28
-   LDA   __local_check_long_arr__k_1
-   SBC   #$00
-   BVC   .jcmp_novf@6
-   EOR   #$80
-.jcmp_novf@6:
    BMI   .lb_skip@3
-   JMP   .loop@2_break
+   JMP   .loop@0_break
 .lb_skip@3:
    LDA   __local_check_long_arr__i_0
    STA   HARGS
@@ -359,10 +331,26 @@ check_long_arr:
    LDA   __local_check_long_arr__arr_0
    CLC
    ADC   HARGS+4
-   STA   __local_check_long_arr__3
+   STA   __local_check_long_arr__9
    LDA   __local_check_long_arr__arr_1
    ADC   HARGS+5
-   STA   __local_check_long_arr__2
+   STA   __local_check_long_arr__8
+   LDA   #$00
+   STA   __local_check_long_arr__j_0
+   LDY   #$00
+   STY   __local_check_long_arr__j_1
+.loop@1_start:
+   LDA   __local_check_long_arr__j_0
+   SEC
+   SBC   #$32
+   LDA   __local_check_long_arr__j_1
+   SBC   #$00
+   BVC   .jcmp_novf@5
+   EOR   #$80
+.jcmp_novf@5:
+   BMI   .lb_skip@2
+   JMP   .loop@1_break
+.lb_skip@2:
    LDA   __local_check_long_arr__j_0
    STA   HARGS
    LDA   __local_check_long_arr__j_1
@@ -372,22 +360,35 @@ check_long_arr:
    LDA   #$00
    STA   HARGS+3
    JSR   mul16
-   LDA   __local_check_long_arr__3
+   LDA   __local_check_long_arr__9
    CLC
    ADC   HARGS+4
-   STA   __local_check_long_arr__1
-   LDA   __local_check_long_arr__2
+   STA   __local_check_long_arr__7
+   LDA   __local_check_long_arr__8
    ADC   HARGS+5
-   STA   __local_check_long_arr__5
-   LDA   __local_check_long_arr__k_0
+   STA   __local_check_long_arr__6
+   LDA   #$00
+   STA   __local_check_long_arr__k
+   LDX   #$00
+.loop@2_start:
+   LDA   __local_check_long_arr__k
+   SEC
+   SBC   #$28
+   TXA
+   SBC   #$00
+   BVC   .jcmp_novf@6
+   EOR   #$80
+.jcmp_novf@6:
+   BPL   .loop@2_break
+   LDA   __local_check_long_arr__k
    ASL
    ASL
    CLC
-   ADC   __local_check_long_arr__1
+   ADC   __local_check_long_arr__7
    STA   __local_check_long_arr__4
-   BCC   .carry_inc@0
-   INC   __local_check_long_arr__5
-.carry_inc@0:
+   LDA   __local_check_long_arr__6
+   ADC   #$00
+   STA   __local_check_long_arr__5
    LDY   #$01
    LDA   (__local_check_long_arr__4),Y
    STA   __local_check_long_arr__2
@@ -407,11 +408,9 @@ check_long_arr:
    LDA   #$05
    RTS
 .if_end@4:
-   INC   __local_check_long_arr__k_0
-   BEQ   .lb_skip@2
-   JMP   .loop@2_start
-.lb_skip@2:
-   INC   __local_check_long_arr__k_1
+   INC   __local_check_long_arr__k
+   BNE   .loop@2_start
+   INX
    JMP   .loop@2_start
 .loop@2_break:
    INC   __local_check_long_arr__j_0
@@ -447,9 +446,41 @@ check_ulong_arr:
    BVC   .jcmp_novf@7
    EOR   #$80
 .jcmp_novf@7:
-   BMI   .lb_skip@11
+   BMI   .lb_skip@9
    JMP   .loop@3_break
-.lb_skip@11:
+.lb_skip@9:
+   LDA   __local_check_ulong_arr__i_0
+   ASL
+   STA   __local_check_ulong_arr__k_1
+   LDA   __local_check_ulong_arr__i_1
+   ROL
+   ASL   __local_check_ulong_arr__k_1
+   ROL
+   ASL   __local_check_ulong_arr__k_1
+   ROL
+   ASL   __local_check_ulong_arr__k_1
+   ROL
+   STA   __local_check_ulong_arr__k_0
+   LDA   __local_check_ulong_arr__k_1
+   ASL
+   STA   __local_check_ulong_arr__2
+   LDA   __local_check_ulong_arr__k_0
+   ROL
+   STA   __local_check_ulong_arr__3
+   LDA   __local_check_ulong_arr__2
+   CLC
+   ADC   __local_check_ulong_arr__k_1
+   STA   __local_check_ulong_arr__1
+   LDA   __local_check_ulong_arr__3
+   ADC   __local_check_ulong_arr__k_0
+   STA   __local_check_ulong_arr__0
+   LDA   __local_check_ulong_arr__arr_0
+   CLC
+   ADC   __local_check_ulong_arr__1
+   STA   __local_check_ulong_arr__7
+   TXA
+   ADC   __local_check_ulong_arr__0
+   STA   __local_check_ulong_arr__6
    LDA   #$00
    STA   __local_check_ulong_arr__j_0
    LDY   #$00
@@ -463,9 +494,19 @@ check_ulong_arr:
    BVC   .jcmp_novf@8
    EOR   #$80
 .jcmp_novf@8:
-   BMI   .lb_skip@10
+   BMI   .lb_skip@8
    JMP   .loop@4_break
-.lb_skip@10:
+.lb_skip@8:
+   LDA   __local_check_ulong_arr__j_0
+   ASL
+   ASL
+   ASL
+   CLC
+   ADC   __local_check_ulong_arr__7
+   STA   __local_check_ulong_arr__5
+   LDA   __local_check_ulong_arr__6
+   ADC   #$00
+   STA   __local_check_ulong_arr__4
    LDA   #$00
    STA   __local_check_ulong_arr__k_0
    LDY   #$00
@@ -479,60 +520,18 @@ check_ulong_arr:
    BVC   .jcmp_novf@9
    EOR   #$80
 .jcmp_novf@9:
-   BMI   .lb_skip@9
+   BMI   .lb_skip@7
    JMP   .loop@5_break
-.lb_skip@9:
-   LDA   __local_check_ulong_arr__i_0
-   ASL
-   STA   __local_check_ulong_arr__4
-   LDA   __local_check_ulong_arr__i_1
-   ROL
-   ASL   __local_check_ulong_arr__4
-   ROL
-   ASL   __local_check_ulong_arr__4
-   ROL
-   ASL   __local_check_ulong_arr__4
-   ROL
-   STA   __local_check_ulong_arr__5
-   LDA   __local_check_ulong_arr__4
-   ASL
-   STA   __local_check_ulong_arr__2
-   LDA   __local_check_ulong_arr__5
-   ROL
-   STA   __local_check_ulong_arr__3
-   LDA   __local_check_ulong_arr__2
-   CLC
-   ADC   __local_check_ulong_arr__4
-   STA   __local_check_ulong_arr__1
-   LDA   __local_check_ulong_arr__3
-   ADC   __local_check_ulong_arr__5
-   STA   __local_check_ulong_arr__0
-   LDA   __local_check_ulong_arr__arr_0
-   CLC
-   ADC   __local_check_ulong_arr__1
-   STA   __local_check_ulong_arr__3
-   TXA
-   ADC   __local_check_ulong_arr__0
-   STA   __local_check_ulong_arr__1
-   LDA   __local_check_ulong_arr__j_0
-   ASL
-   ASL
-   ASL
-   CLC
-   ADC   __local_check_ulong_arr__3
-   STA   __local_check_ulong_arr__3
-   BCC   .carry_inc@1
-   INC   __local_check_ulong_arr__1
-.carry_inc@1:
+.lb_skip@7:
    LDA   __local_check_ulong_arr__k_0
    ASL
    ASL
    CLC
-   ADC   __local_check_ulong_arr__3
+   ADC   __local_check_ulong_arr__5
    STA   __local_check_ulong_arr__0
-   BCC   .carry_inc@2
-   INC   __local_check_ulong_arr__1
-.carry_inc@2:
+   LDA   __local_check_ulong_arr__4
+   ADC   #$00
+   STA   __local_check_ulong_arr__1
    LDY   #$00
    LDA   (__local_check_ulong_arr__0),Y
    STA   __local_check_ulong_arr__3
@@ -612,23 +611,23 @@ check_ulong_arr:
 .if_end@16:
 .if_end@9:
    INC   __local_check_ulong_arr__k_0
-   BEQ   .lb_skip@8
+   BEQ   .lb_skip@6
    JMP   .loop@5_start
-.lb_skip@8:
+.lb_skip@6:
    INC   __local_check_ulong_arr__k_1
    JMP   .loop@5_start
 .loop@5_break:
    INC   __local_check_ulong_arr__j_0
-   BEQ   .lb_skip@7
+   BEQ   .lb_skip@5
    JMP   .loop@4_start
-.lb_skip@7:
+.lb_skip@5:
    INC   __local_check_ulong_arr__j_1
    JMP   .loop@4_start
 .loop@4_break:
    INC   __local_check_ulong_arr__i_0
-   BEQ   .lb_skip@6
+   BEQ   .lb_skip@4
    JMP   .loop@3_start
-.lb_skip@6:
+.lb_skip@4:
    INC   __local_check_ulong_arr__i_1
    JMP   .loop@3_start
 .loop@3_break:
@@ -677,9 +676,9 @@ test_local:
    LDA   #$64
    CLC
    ADC   __local_test_local__0
-   BCC   .carry_inc@3
+   BCC   .carry_inc@0
    INX
-.carry_inc@3:
+.carry_inc@0:
    RTS
 .if_end@30:
    LDX   #>@13.local_long_arr
@@ -692,9 +691,9 @@ test_local:
    LDA   #$64
    CLC
    ADC   __local_test_local__0
-   BCC   .carry_inc@4
+   BCC   .carry_inc@1
    INX
-.carry_inc@4:
+.carry_inc@1:
    RTS
 .if_end@31:
    LDX   #>@14.local_ulong_arr
@@ -707,9 +706,9 @@ test_local:
    LDA   #$64
    CLC
    ADC   __local_test_local__0
-   BCC   .carry_inc@5
+   BCC   .carry_inc@2
    INX
-.carry_inc@5:
+.carry_inc@2:
    RTS
 .if_end@32:
    JMP   check_double_arr@tail0

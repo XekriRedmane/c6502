@@ -69,9 +69,9 @@ These have to change together.
   `Copy` on purpose.
 - `phi_constant_fold` doesn't take an extend, because `rotate_in`
   looks for a byte Phi of 0 and 1.
-- LICM moves extends and `Truncate`s and never adds, since an add used
-  once on a conditional path costs a store and a load to keep across
-  the loop.
+- LICM moves a byte add, or any other byte operation, only when a
+  moved instruction reads it, since a byte result used once can stay
+  in A, and kept across the loop it costs a store and a load.
 - `extend_add_chain` refuses a `SignExtend` index. X and Y are
   unsigned, so `p[-1]` would address `p + 255`.
 - Strength reduction makes the two-term multiply only when every

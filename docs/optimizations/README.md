@@ -405,8 +405,8 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [Loop test at the bottom](rotate_loop_test.md). Moves a loop's test to its bottom, and drops the first test when it's known to pass.
 - [Loop unrolling](unroll.md). Replaces a counted for loop marked `[[c6502::unroll]]` with one body copy per iteration.
 - [Loop-carried value in A](promote_loop_carried_to_a.md). Keeps an incremented register parameter in A across its loop.
+- [Loop-invariant code motion](licm.md). Moves loop-invariant extends, truncates, and arithmetic to the loop's preheader.
 - [Loop-invariant compare key in A](loop_invariant_a.md). Keeps a loop's compare key in A and swaps the compare operands.
-- [Loop-invariant extends and truncates](licm.md). Moves loop-invariant extends and truncates to the loop's preheader.
 - [Members of a static object computed in place](in_place_member_update.md). Computes a value stored into a static struct's member in the member's bytes, and turns `s.m++` into INC.
 - [Memory constant propagation](mem_const_prop.md). Replaces reads of bytes known to hold a constant in a block with immediates.
 - [Memory value propagation](memory_value_propagation.md). Rewrites reads of staged zero-page bytes, and `(DPTR),Y`, to their original source.
@@ -510,7 +510,7 @@ against them whenever a pass is added or moved.
       7. [Jump threading on a constant](jump_thread.md)
       8. [Unreachable code elimination](unreachable_code_elimination.md)
       9. [Common subexpression elimination](cse.md)
-      10. [Loop-invariant extends and truncates](licm.md)
+      10. [Loop-invariant code motion](licm.md)
       11. [Copy propagation](copy_propagation.md)
       12. [Dead-store elimination](dead_store_elimination.md)
       13. [A global read after it's stored](read_stored_global.md)

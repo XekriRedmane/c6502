@@ -144,9 +144,9 @@ TEST_CASE("page loops sim: overlapping source and destination") {
   CHECK(a == b);
 }
 
-// The other shapes of a counted loop: `<=`, `!=` with a variable count,
-// a signed counter, a body with a branch and a call, a volatile
-// destination, and a counter of one page read as a value.
+// `value` reads a counter of one page as a value, which the one-page
+// rewrite allows, and `ne(0)` takes the guard that skips a page loop
+// of no passes.
 TEST_CASE("page loops sim: other loop shapes") {
   const auto [a, b] = finished_paths(R"c(
         #include <stdint.h>
@@ -196,9 +196,9 @@ TEST_CASE("page loops sim: other loop shapes") {
 }
 
 // A copy of N bytes steps a byte index in each pass, and the pointers
-// only once a page. The 16-bit counter and the two pointers stepped in
-// each pass that it replaces took about 50 cycles a byte by the count of
-// their instructions.
+// only once a page. Without the pass, the 16-bit counter and the two
+// pointers stepped in each pass cost about 50 cycles a byte, counted
+// from their instructions, so a bound of 30 separates the two.
 const char* const kCopyTiming = R"c(
     #include <stdint.h>
     uint8_t src[600];
@@ -219,11 +219,8 @@ TEST_CASE("page loops sim: a copy steps the pointers once a page") {
   CHECK(text.find("@pageloop@") != std::string::npos);
 }
 
-// Nests over whole rows of 2-D arrays: a clear, a pass that reads the
-// next row of the array it writes, a swap of two arrays of four pages, a
-// nest whose inner loop calls a function, and a volatile array. The
-// outer counter is read after its nest. A nest whose inner loop stops
-// short of the row stays two loops, and gives the same result.
+// `clear` reads the outer counter after its nest, and `part`, whose
+// inner loop stops short of the row, stays two loops.
 TEST_CASE("page loops sim: nests over whole rows") {
   const auto [a, b] = finished_paths(R"c(
         #include <stdint.h>

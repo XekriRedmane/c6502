@@ -405,7 +405,7 @@ std::optional<Counted> PageLoops::counted(int header, const PyIntSet& body) cons
   if (back == nullptr || back->target != c.header_label) {
     return std::nullopt;
   }
-  // Every block of the loop but the header stays in the loop.
+  // Only the header leaves the loop.
   for (const auto bid : body.items()) {
     if (bid == header) {
       continue;
@@ -478,8 +478,9 @@ std::optional<Counted> PageLoops::counted(int header, const PyIntSet& body) cons
     }
     v = &copy->src;
   }
-  // The step: copies back to an add of 1, each in the latch and read
-  // only by the next.
+  // The Phi's value from the latch comes from an add of 1 to the
+  // counter, through copies. Each of these is in the latch and is read
+  // only by the next, and the last only by the Phi.
   std::string user = "";
   for (const ir::Type_val* v = next;;) {
     const auto* var = std::get_if<ir::Var>(v);
@@ -665,9 +666,10 @@ std::optional<Counted> PageLoops::counted(int header, const PyIntSet& body) cons
   return c;
 }
 
-// A value is invariant in the loop when it is a constant, an SSA name
-// defined outside the loop, or the result of a pure instruction in the
-// loop whose operands are invariant.
+// A value is invariant in the loop when it is a constant, a `const`
+// static (`fixed_static`), an SSA name defined outside the loop that
+// isn't a counter, or the result of a pure instruction in the loop
+// whose operands are invariant.
 bool PageLoops::invariant(const ir::Type_val& v) {
   if (std::holds_alternative<ir::Constant>(v)) {
     return true;
@@ -1129,15 +1131,16 @@ void PageLoops::one_page(const Counted& loop) {
   order.insert(std::find(order.begin(), order.end(), loop.latch) + 1, exit_jump);
 }
 
-// Rewrites the counted loop with `header` as a loop over pages, when
-// its 16-bit counter is read only as the offset of byte accesses from
-// loop-invariant addresses (and after the loop, where it holds the trip
-// count). A trip count from 1 to 256 takes one page (`one_page`).
+// Rewrites the counted loop with `header` as a loop over pages. A
+// constant trip count from 1 to 256 takes one page (`one_page`), however
+// the counter is read.
 //
-// A larger or variable trip count `n` takes `(n + 255) / 256` pages.
-// The first page is the partial one: `j` starts at `-n & 0xFF`, and
-// each base pointer starts that far below its base, so the first byte
-// accessed is still the base's. `j` wraps to 0 at the end of each page,
+// A larger or variable trip count `n` takes `(n + 255) / 256` pages,
+// when the 16-bit counter is read only as the offset of byte accesses
+// from loop-invariant addresses (and after the loop, where it holds the
+// trip count). The first page is the partial one. `j` starts at
+// `-n & 0xFF`, and each base pointer starts that far below its base, so
+// the first byte accessed is still the base's. `j` wraps to 0 at the end of each page,
 // where each pointer steps by 256 and the count of pages steps down.
 //
 //         [n == 0 goto exit]                 ; a variable n only
@@ -1152,6 +1155,7 @@ void PageLoops::one_page(const Counted& loop) {
 //   latch:
 //         j'' = j + 1
 //         if (j'' != 0) goto header
+//   next:
 //         q = q + 256
 //         pages = pages - 1
 //         if (pages != 0) goto outer
@@ -1173,7 +1177,8 @@ bool PageLoops::page_loop(int header, const PyIntSet& body) {
   if (!find_addresses(body, control_of(*loop), derived, roots)) {
     return false;
   }
-  // Each address is a base plus the counter, computed after the header.
+  // Each address must be a base plus the counter, computed in a block
+  // after the header.
   for (const auto& r : roots) {
     const Form f = *form_of(ir::Var{.name = r});
     if (width(ir::Var{.name = r}) != 2 || f.ivs.size() != 1 ||
@@ -1183,7 +1188,9 @@ bool PageLoops::page_loop(int header, const PyIntSet& body) {
   }
   using Key = decltype(Form{}.base_key());
   std::map<Key, std::size_t> base_index;
-  std::vector<std::pair<Form, std::string>> bases;  // with a root named for it
+  // Each base, with the first root at it, whose type and name the
+  // base's new values take.
+  std::vector<std::pair<Form, std::string>> bases;
   std::map<std::string, std::size_t, std::less<>> base_of;
   for (const auto& r : roots) {
     Form f = *form_of(ir::Var{.name = r});
@@ -1294,8 +1301,8 @@ bool PageLoops::page_loop(int header, const PyIntSet& body) {
                                    ir::PhiArg{.pred_label = loop->latch_label, .source = ir::Var{.name = jn}}}}},
                  derived);
 
-  // The body: each address is its pointer plus the byte counter, and
-  // the other values derived from the counter go.
+  // In the body, each address becomes its pointer plus the byte counter,
+  // and the other values derived from the counter are dropped.
   for (const auto bid : body.items()) {
     if (static_cast<int>(bid) == header) {
       continue;
@@ -1424,7 +1431,7 @@ bool PageLoops::merge_nest(int header, const PyIntSet& body) {
     return byte_counter ? ir::Type_val{ir::Constant{.const_ = ir::ConstUChar{static_cast<std::uint8_t>(v)}}}
                         : ir::Type_val{ir::Constant{.const_ = ir::ConstUInt{static_cast<std::uint16_t>(v)}}};
   };
-  // The bases, computed once before the merged loop.
+  // Each base is computed once, before the merged loop.
   Instrs init;
   std::map<std::string, std::pair<ir::Type_val, std::uint16_t>, std::less<>> base_of;
   for (const auto& r : roots) {
@@ -1552,7 +1559,8 @@ int first_label_number(const ir::Function& fn) {
 // reads. SSA construction gives a loop's header a Phi for each local
 // declared in its body, such as `t` in `uint8_t t = a[y][x]; ...`, and
 // dead-store elimination drops them only later in the round, after
-// `counted` has refused a header with a Phi besides its counter's.
+// `counted` has returned none for a header with a Phi besides its
+// counter's.
 ir::Function without_dead_phis(const ir::Function& fn) {
   std::set<std::string, std::less<>> live;
   std::map<std::string, const ir::Type_instruction*, std::less<>> phis;

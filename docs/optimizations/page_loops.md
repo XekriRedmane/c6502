@@ -33,7 +33,7 @@ There are two rewrites.
   and every reader of the counter in the loop stays as it is. The test
   moves to the end of the loop, `j' = j + 1; if (j' != t) goto
   header`, with `t` the trip count's low byte, which is 0 for 256.
-  This needs no condition on how the counter is read.
+  This rewrite places no condition on how the counter is read.
 - A larger or variable trip count `n` takes `(n + 255) / 256` pages.
   Each address must be a loop-invariant base plus the counter. The
   first page is the partial one, so that `j` ends every page by
@@ -75,7 +75,7 @@ counters in each address. A merged loop of up to 255 passes has a byte
 counter, which the indexed loads and stores read in X. A longer one has
 a 16-bit counter, which the next round of the pass makes a page loop.
 
-All three rewrites read and write the same bytes in the same order as
+The merge and both rewrites read and write the same bytes in the same order as
 the loops they replace, so source and destination arrays that overlap give
 the same result, and a volatile access happens as often and in the
 same place. A reader of the counter after the loop gets the trip
@@ -83,8 +83,7 @@ count, which is the counter's value when the original loop left.
 
 ## Example
 
-The listing compares two complete compiles, before and after the pass
-was added.
+Both listings are complete `-O` compiles, the first without the pass.
 
 ```c
 #include <stdint.h>
@@ -95,7 +94,7 @@ void copy_page2(void) { for (uint16_t i = 0; i < 0x2000; i++) SAVE[i] = HGR2[i];
 
 ### Before
 
-`copy_page2` is 58 bytes. Induction-variable strength reduction gives
+`copy_page2` is 54 bytes. Induction-variable strength reduction gives
 each array a pointer that steps in every pass, and the counter is kept
 in a slot and in X.
 
@@ -151,7 +150,7 @@ pointers start at the arrays and `j`, in Y, starts at 0.
    STA   __local_copy_page2__2
    LDY   #$00
    LDX   #$20
-.copy_page2@pageloop@2:
+.copy_page2@pageloop@1:
 .loop@0_start:
    LDA   (__local_copy_page2__3),Y
    STA   (__local_copy_page2__1),Y
@@ -160,7 +159,7 @@ pointers start at the arrays and `j`, in Y, starts at 0.
    INC   __local_copy_page2__4
    INC   __local_copy_page2__2
    DEX
-   BNE   .copy_page2@pageloop@2
+   BNE   .copy_page2@pageloop@1
    RTS
 ```
 
@@ -184,17 +183,25 @@ void fill(void) { for (uint8_t y = 0; y < 11; y++) for (uint8_t x = 0; x < 11; x
    RTS
 ```
 
-A copy of the 256 bytes of a page-aligned array `OBJ_HP` from
-`map[6144 + i]`, from Ultima I's `out_entry`, is the one-page form. The
-16-bit counter becomes `j`, and the two accesses read it in X.
+A copy of 256 bytes between two arrays at fixed addresses is the
+one-page form. The 16-bit counter becomes `j`, and the two accesses
+read it in X.
+
+```c
+#include <stdint.h>
+extern uint8_t HP [[c6502::address(0xB600)]][256];
+extern uint8_t MAP [[c6502::address(0x4000)]][0x1000];
+void load_hp(void) { for (uint16_t i = 0; i < sizeof HP; i++) HP[i] = MAP[3328 + i]; }
+```
 
 ```
    LDX   #$00
 .loop@0_start:
-   LDA   MAP_BASE+3328,X
-   STA   OBJ_HP,X
+   LDA   MAP+3328,X
+   STA   HP,X
    INX
    BNE   .loop@0_start
+   RTS
 ```
 
 ## When it applies
@@ -203,8 +210,9 @@ A copy of the 256 bytes of a page-aligned array `OBJ_HP` from
   preheader is the block laid out just before the header and has the
   header as its only successor. The latch is the one block in the loop
   that jumps back to the header, with a `Jump` as its last
-  instruction, and the step of the counter and the copies that carry
-  it to the Phi are in the latch and read only there.
+  instruction. The step of the counter and the copies that carry it
+  to the Phi are in the latch, and each is read only by the next, the
+  last only by the Phi.
 - No block of the loop but the header leaves it, and the block the
   header leaves for has the header as its only predecessor and no
   Phi.

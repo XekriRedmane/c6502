@@ -47,8 +47,7 @@ std::optional<std::pair<const ir::Type_val*, const ir::Type_val*>> split_const(
 // `instrs[start]`, since the rewrite reads at the outer add the `x` that
 // the inner add read. An SSA-renamed `x` always does. Any other `x` must
 // be non-volatile, with nothing between the two that ends a block, calls,
-// stores, or writes `x`. A global read after two loops that each add to
-// it took the second value for both reads otherwise.
+// stores, or writes `x`.
 bool unchanged(const ir::Var& x, std::size_t start, std::size_t end,
                const framework::Instrs& instrs, const PassContext& ctx) {
   if (ctx.is_ssa(x.name)) {

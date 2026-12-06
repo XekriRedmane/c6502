@@ -11,8 +11,25 @@ system_launcher.c  u1system  SYS_ENTRY   LAUNCH_INTRO
 system_mlib.c      u1system  MLIB_QUIET  MLIB_UNIT
 
 program u1intro 0x0800
+intro_show.c   u1intro  INTRO_ENTRY
+-              u1intro  INTRO_REPLAY_VEC        # nothing jumps to $0803 or $0806
+intro_show.c   u1intro  HGR_LINE_LO     FLASH_POS
+intro_actors.c u1intro  STRIP_PTRS      STRIP_SEQ
+intro_show.c   u1intro  V_STRIP_X       V_FRAME_CTR
+intro_actors.c u1intro  STRIP_DRAW      SPARKLE
+intro_show.c   u1intro  KEY_CHECK       KEY_LAUNCH
+intro_actors.c u1intro  STRIP_ON_BEAT   CURTAIN_DROP
+intro_show.c   u1intro  PENNANT_SWAP    NULL_HOOK
+intro_actors.c u1intro  BIRD_FLY        BIRD_RESET
+intro_show.c   u1intro  INTRO_COLD      INTRO_REPLAY
+intro_actors.c u1intro  BANNER_ROWS0    BANNER_GATE
+intro_show.c   u1intro  DISSOLVE
 
 program makeindata 0x1E00
+makeindata.c      makeindata  MI_ENTRY          MI_LOGO_BLIT
+-                 makeindata  MI_CODE_PAD                       # three BRKs that pad the code to $2000
+makeindata_logo.c makeindata  MI_PAYLOAD_IMAGE
+makeindata_art.c  makeindata  MI_ART_IMAGE      MI_TITLE_STREAM
 
 program stuph 0x0800
 

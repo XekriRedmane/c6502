@@ -1,9 +1,5 @@
 # cpp/src/passes/optimization/CLAUDE.md
 
-[README.md](README.md) describes the TAC optimizer: each file, each
-pass's place in the driver, and the per-function pipeline. Each pass's
-own document is docs/optimizations/<header stem>.md.
-
 ## Adding or moving a pass
 
 These have to change together.
@@ -13,12 +9,6 @@ These have to change together.
   `../translate_for_codegen.cpp` instead.
 - Its stage signature, `tac_<name>`, in `tac_stage.cpp`. Every pass in
   the driver has one, and check-frozen replays the captures through it.
-- Its document in docs/optimizations/, both of that directory's
-  indexes in its README.md, and its module in `kModules` in
-  cpp/tests/test_optimization_docs.cpp. The test reads the order from
-  `pass_order::listing()` and fails until the pipeline-order list
-  matches it.
-- The roster and the pipeline diagram in README.md here.
 - golden/, with `c6502cpp check-golden -j 12 --update`, when the
   output changes on purpose. Then run ctest, which runs check-golden,
   check-frozen, and the doctest cases.

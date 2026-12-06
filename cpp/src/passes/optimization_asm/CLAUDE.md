@@ -1,19 +1,12 @@
 # cpp/src/passes/optimization_asm/CLAUDE.md
 
-[README.md](README.md) describes the asm optimizer, its files, and the
-order of its steps.
-
 ## Adding or moving a step
 
 - Each step in `optimize_function` and `optimize_program`
-  (optimizer.cpp) is announced with `pass_order::ran`, and
-  cpp/tests/test_optimization_docs.cpp compares that order with the
-  pipeline-order list in docs/optimizations/README.md. A new step takes
-  that call, its place in the list, its document, and its module in
-  `kModules`, or the test fails.
+  (optimizer.cpp) is announced with `pass_order::ran`, so that
+  `c6502cpp pass-order` lists it. A new step takes that call.
 - A step that check-frozen replays has its runner in
   `optimizer_stage.cpp`, `regalloc_stage.cpp`, or `ssa_stage.cpp`.
-- Update the roster and the pipeline in README.md here.
 - Both runs of the optimizer, the preliminary one that sizes the pools
   and the final one, go through the same code, so a change shows up in
   each function's pool size as well as in its code.

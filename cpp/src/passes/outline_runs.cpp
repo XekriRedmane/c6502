@@ -26,7 +26,7 @@
 // after the run. The cost is 12 cycles at each place and two bytes of
 // the hardware stack while the run executes.
 //
-// Shared function tails (docs/optimizations/shared_tails.md) share code
+// Shared function tails (shared_tails.cpp) share code
 // that ends in a `JMP` or `RTS`. This pass takes code in the middle of
 // a function, which can't end in one.
 //

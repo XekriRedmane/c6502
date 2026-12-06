@@ -6,8 +6,7 @@
 namespace c6502::passes {
 
 // Retargets each branch and `JMP` of the program's functions whose
-// target's tests are decided on its edge, as
-// docs/optimizations/branch_value_thread.md describes. The labels it
+// target's tests are decided on its edge. The labels it
 // adds are `.vthread@N`, numbered across the program from one more than
 // the largest already there. `ctx` is the compile's context, which
 // `may_alias` reads.

@@ -1,5 +1,5 @@
 // The exceptions of the C++ compiler, which stand for the Python
-// compiler's (cpp/README.md, "Errors").
+// compiler's.
 #pragma once
 
 #include <stdexcept>

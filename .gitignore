@@ -231,7 +231,7 @@ fuzz_out/
 a.out
 examples/zork/interpreter
 
-# The C++ compiler's build tree (cpp/README.md).
+# The C++ compiler's build tree.
 cpp/build/
 
 # Obsidian's per-machine state in the brain/ vault.

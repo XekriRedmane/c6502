@@ -233,7 +233,7 @@ end
 job examples/zork/disk.c
 run ["c6502", "examples/zork/disk.c", "-I", "examples/zork", "--lex", "-o", "out.txt"]
 status 0
-file out.txt sha256 a9f181c5afb133ecbbc614478209a52aacff73bcb9f32786f775592b1a61042c 42122
+file out.txt sha256 d5712750e2a0a03f75df89fdfce6e5bb71362f9b5d7d11c635e4730c51602ea7 42122
 end
 job examples/zork/input.c
 run ["c6502", "examples/zork/input.c", "-I", "examples/zork", "--lex", "-o", "out.txt"]

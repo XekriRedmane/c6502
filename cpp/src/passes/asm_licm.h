@@ -13,8 +13,7 @@ namespace c6502::passes {
 // bytes of every function's natural loops to the loops' preheaders,
 // repeating on each function until nothing more moves. `zp_cells` maps
 // the compiler's zero-page slot symbols and the zero-page globals to
-// their addresses, and may be null. docs/optimizations/asm_licm.md
-// gives the shapes and the conditions.
+// their addresses, and may be null.
 asm_ast::Program apply_licm(asm_ast::Program prog, const AsmContext& ctx,
                             const SymbolAddrs* zp_cells = nullptr);
 

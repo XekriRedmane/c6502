@@ -1,8 +1,5 @@
 # fuzz/CLAUDE.md
 
-[README.md](README.md) describes the generators, the execution paths,
-the reducer, and `tac-passes`, with the commands.
-
 Run the fuzzers after changing a pass, the ABI selection, or the
 register allocator.
 
@@ -37,5 +34,7 @@ register allocator.
   suspects by hand instead, such as by taking `volatile` off one
   declaration at a time.
 - Run `tac-passes` first. When no TAC pass changes the result, the bug
-  is in `tac_to_asm` or an asm pass, and README.md's `tac-passes`
-  section says how to find which.
+  is in `tac_to_asm` or an asm pass. Find the asm pass by taking the
+  passes' calls out of cpp/src/passes/peephole_fixedpoint.cpp or
+  cpp/src/passes/optimized_asm.cpp one at a time, in a build of your
+  own, until the result comes out right.

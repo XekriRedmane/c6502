@@ -29,10 +29,10 @@ objdump, the TAC interpreter, a 6502 simulator, and the fuzzers.
 
 A directory with a CLAUDE.md of its own keeps the rules for working
 there in it, so read that file before changing code in the directory.
-These directories are cpp/src/passes/ and its optimization/,
-optimization_asm/, and optimization_ast/, cpp/src/binutils/,
-cpp/src/rtlib/, cpp/src/sim/, examples/, fuzz/, include/, and
-tests/.
+These directories are cpp/src/passes/, cpp/src/passes/optimization/,
+cpp/src/passes/optimization_asm/, cpp/src/passes/optimization_ast/,
+cpp/src/binutils/, cpp/src/rtlib/, cpp/src/sim/, examples/, fuzz/,
+include/, and tests/.
 
 ## Common commands
 

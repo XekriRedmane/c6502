@@ -546,10 +546,9 @@ function's address, because a call through a pointer reads A.
 Under `-O`, a `static` function returning `bool` gets the same
 convention without the attribute when every call to it branches on
 the result or returns it from another such function, and its address
-isn't taken. A
-`bool` function with external linkage gets it whenever it's zp_abi,
-since every unit can make that choice from the declaration, and
-The linker checks that the units agree. Such a function returns
+isn't taken. A `bool` function with external linkage gets it whenever
+it's zp_abi, since every unit can make that choice from the
+declaration, and the linker checks that the units agree. Such a function returns
 `unsigned char` to keep its result in A.
 
 #### A value and a flag

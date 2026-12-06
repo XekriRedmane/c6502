@@ -199,7 +199,7 @@ local that's returned unchanged in the function's own return slot
 longer than four instructions aren't shared (tail_merge's kMaxTail is
 4, and cross_jump ignores tails ending in RTS). From the dead-functions
 work: the inliner's cost estimate counts widenings that compile to
-nothing (docs/optimizations/inline_functions.md); a per-instruction
+nothing; a per-instruction
 byte estimate would inline TM's hgr1_row without inlining Zork's
 get_dictionary_addr.
 

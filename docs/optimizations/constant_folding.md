@@ -147,9 +147,10 @@ is dropped from the output.
 - A `Phi` whose arguments are different constants, since its value
   depends on the path taken.
 - An identity whose result is wider or narrower than `x`, since the
-  result then needs an extend or a `Truncate`. `x & 0xFF` on an `int`
-  clears the high byte and stays, and so does `x & c` with an all-ones
-  `c` narrower than `x`, since `c` is widened first.
+  result then needs an extend or a `Truncate`.
+- `x & c` with an all-ones `c` narrower than `x`. The `AND` widens `c`
+  to `x`'s width first, and a zero-extended `c` clears the top bytes
+  of `x`, as `x & 0xFF` on an `int` clears its high byte.
 - An identity on a floating-point value. `-0.0 + 0.0` is `+0.0`, so
   `x + 0.0` isn't `x`.
 - `0 - x`, `1 / x`, and a shift of a constant by a variable, which

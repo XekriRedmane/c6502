@@ -300,9 +300,10 @@ These run in this order in each sweep of the fixed point.
   costs a helper call or a loop. A 2-byte one moves too, unless it is
   an address plus a constant or the loop makes a call. Any other
   operation, and a `GetAddress`, moves only with a moved reader.
-  `hoist_loop_invariants_of` makes the same moves for only the
-  instructions that define the names it's given, for a pass that runs
-  after LICM.
+  `hoist_loop_invariants_of`, for a pass that runs after LICM, applies
+  the same rules to only the instructions that define the names it's
+  given, so one that moves only with a moved reader stays unless the
+  reader is named too.
 - `page_loops.h` — `make_page_loops` (`PageLoops`, raw
   FixedpointPass, right before `reduce_induction_strength`). A counted
   loop over a 16-bit counter from 0 by 1 (`counted`) becomes a loop

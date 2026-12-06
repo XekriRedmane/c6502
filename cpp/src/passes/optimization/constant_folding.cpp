@@ -702,8 +702,8 @@ const ir::Type_const* constant_of(const ir::Type_val& v) {
   return c != nullptr ? &c->const_ : nullptr;
 }
 
-// Returns the bytes of the integer or pointer that `v` names, or
-// nothing for any other type or when `symbols` doesn't know it.
+// Returns the width in bytes of `v` when it names an integer or pointer
+// variable in `symbols`, or nothing otherwise.
 std::optional<int> int_or_pointer_bytes(const ir::Type_val& v, const SymbolTable* symbols) {
   const auto* var = std::get_if<ir::Var>(&v);
   if (symbols == nullptr || var == nullptr) {

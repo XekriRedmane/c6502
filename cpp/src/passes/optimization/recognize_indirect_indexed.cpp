@@ -500,8 +500,8 @@ std::optional<DefUseRewrite> through_copy(const Access& m, const DefUseEnv& env,
   return finish(m, ctx, *p, index, {addr.name}, {}, env);
 }
 
-// Returns the rewrite of access `m`, and adds each `<addr>.base` that it
-// computes to `bases`.
+// Returns the rewrite of access `m`, and adds the `<addr>.base` pointer
+// that the rewrite computes, if there is one, to `bases`.
 std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& env,
                                             const PassContext& ctx, const UseCounts& uses,
                                             NameSet& bases) {

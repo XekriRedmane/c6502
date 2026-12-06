@@ -125,8 +125,8 @@ std::optional<Candidate> candidate(const ir::Type_instruction& instr, const Symb
   return std::nullopt;
 }
 
-// Moves the loop invariants of `fn`, only those that define a name in
-// `only` when it isn't null.
+// Moves the loop invariants of `fn`. When `only` isn't null, only the
+// invariants that define a name in `only` move.
 tac_ast::Function hoist(tac_ast::Function fn, const PassContext& ctx, const NameSet* only) {
   if (ctx.ssa_dsts == nullptr || ctx.ssa_dsts->empty()) {
     return fn;

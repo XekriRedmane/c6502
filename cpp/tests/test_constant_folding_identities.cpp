@@ -1,6 +1,7 @@
-// The identity folds of constant folding: a Binary of a variable and the
-// constant that leaves it unchanged becomes a Copy of the variable,
-// when the variable is an integer or pointer as wide as the result.
+// Tests the identity folds of constant folding. A Binary of a variable
+// and the constant that leaves it unchanged becomes a Copy of the
+// variable when the variable is an integer or pointer as wide as the
+// result.
 #include <string>
 
 #include "asdl/runtime.h"

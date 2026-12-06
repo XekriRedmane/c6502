@@ -14,8 +14,9 @@ tac_ast::Function hoist_loop_invariants(tac_ast::Function fn, const framework::P
 
 // Returns `fn` with each instruction that defines one of `names` moved
 // as `hoist_loop_invariants` would move it, and every other instruction
-// left in place. A pass that makes such an instruction after LICM has
-// run calls it.
+// left in place. An instruction that LICM moves only along with a moved
+// reader stays unless that reader defines one of `names` too. It's for
+// a pass that makes such an instruction after LICM has run.
 tac_ast::Function hoist_loop_invariants_of(tac_ast::Function fn, const framework::PassContext& ctx,
                                            const NameSet& names);
 

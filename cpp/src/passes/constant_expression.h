@@ -42,7 +42,8 @@ using NamedConstantResolver =
 // Makes `resolver` give the values of named constants, and `types` the
 // layouts that `sizeof` of a structure or union reads, for as long as
 // the object lives. The stack of resolvers is kept per thread, and the
-// innermost one is used.
+// innermost one is used. When `types` is null, `sizeof` of a structure
+// or union throws ConstantExpressionError.
 class NamedConstants {
  public:
   NamedConstants(NamedConstantResolver resolver, const TypeTable* types);

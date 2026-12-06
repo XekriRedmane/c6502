@@ -125,8 +125,6 @@ Int sizeof_type(const Type& t) {
     }
     case K::Structure:
     case K::Union: {
-      // The type checker has checked that the type is complete, and its
-      // table holds the layout.
       const TypeTable* types = resolvers().empty() ? nullptr : resolvers().back().types;
       if (types != nullptr) {
         const auto* st = std::get_if<ir::Structure>(&s);

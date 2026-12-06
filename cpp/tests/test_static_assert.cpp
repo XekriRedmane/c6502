@@ -1,5 +1,6 @@
-// C23's static assertions (§6.7.11), at file scope, in a block, and as a
-// member declaration (§6.7.2.1), in both spellings.
+// Tests of C23's static assertions (§6.7.11) at file scope, in a block,
+// and as a member declaration (§6.7.2.1), with both the `static_assert`
+// and the `_Static_assert` spelling.
 #include <string>
 
 #include "compile_case.h"

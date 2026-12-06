@@ -196,8 +196,6 @@ class Descent {
   // class, a qualifier, a type specifier, a typedef name, or `typeof`.
   // An `[[` before a declaration is the caller's to take first.
   bool at_declaration_specifier() const;
-  // Returns whether the lookahead begins a static assertion, as
-  // `static_assert` or `_Static_assert`.
   bool at_static_assert() const { return at(t.STATIC_ASSERT) || at(t.ALT_STATIC_ASSERT); }
   // Returns whether the lookahead can begin a specifier-qualifier list,
   // and so a `type_name`: a qualifier, a type specifier, a typedef name,
@@ -252,13 +250,13 @@ class Descent {
   // isn't one.
   asdl::Int fold_integer_constant(const Exp& exp);
 
-  // parser.py's `_checker_with_named_constants`: a type checker holding
-  // the named constants in scope that `exp` names (`Binding::constant`),
-  // as objects of their types with their values, the types of the other
-  // objects in the operands of its `sizeof` expressions, and the layouts
-  // of the struct and union bodies visible here. Throws ParserError when
-  // the type of such an object names a tag that an inner declaration
-  // hides here.
+  // Returns a type checker holding the named constants in scope that
+  // `exp` names (`Binding::constant`), as objects of their types with
+  // their values, the types of the other objects in the operands of its
+  // `sizeof` expressions, and the layouts of the struct and union bodies
+  // visible at this point of the parse. Throws ParserError when the type
+  // of one of those other objects names a tag that an inner declaration
+  // hides at this point.
   passes::type_checking::TypeChecker checker_with_named_constants(const Exp& exp);
 
   // parser.py's `_expression_type`: the type of the expression `exp` for

@@ -30,7 +30,6 @@ bool fold_error(const CompileError& e, bool not_implemented) {
          (not_implemented && type == "NotImplementedError");
 }
 
-// Gives `checker` the object or function `name` of type `object_type`.
 void add_object_type(tc::TypeChecker& checker, const std::string& name, const Type& object_type) {
   passes::IdAttr attrs = passes::LocalAttr{};
   if (std::holds_alternative<ir::FunType>(object_type)) {
@@ -122,8 +121,9 @@ void mark_hw_stack_save(std::vector<ir::Type_declaration>& decls) {
 
 tc::TypeChecker Descent::checker_with_named_constants(const Exp& exp) {
   tc::TypeChecker checker;
-  // Each tag's latest body in the scope that declares the tag visible
-  // here, in the order of those bodies. A body whose scope has ended, or
+  // Each tag's latest body from the scope that declares the tag visible
+  // at this point of the parse, in the order those bodies were parsed. A
+  // body whose scope has ended, or
   // whose tag an inner declaration hides, would give the wrong layout.
   OrderedMap<std::string, const ir::Type_struct_decl*> visible;
   for (const auto& [scope, sd] : ctx_.struct_bodies) {

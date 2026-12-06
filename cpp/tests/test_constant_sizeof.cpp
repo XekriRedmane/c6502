@@ -1,7 +1,7 @@
-// `sizeof` of a structure, and of an object, in integer constant
-// expressions: the array sizes, enumeration values, `constexpr`
-// initializers, and `_BitInt` widths the parser folds, and the static
-// initializers and `case` labels the type checker folds.
+// Tests of `sizeof` of a structure, and of an object, in the integer
+// constant expressions that the parser folds (array sizes, enumeration
+// values, `constexpr` initializers, and `_BitInt` widths) and in those
+// that the type checker folds (static initializers and `case` labels).
 #include <string>
 
 #include "compile_case.h"
@@ -24,7 +24,6 @@ char off[offsetof(struct m, b)];
 _BitInt(sizeof(struct s) * 4) bi;
 
 int inner(void) {
-    // The inner `struct s` hides the outer one only in this block.
     struct s { long x[4]; };
     char b[sizeof(struct s)];
     struct s v;

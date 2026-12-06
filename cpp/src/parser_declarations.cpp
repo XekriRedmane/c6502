@@ -522,7 +522,8 @@ std::vector<std::pair<std::string, Type>> Declarations::struct_declaration() {
   if (p_.at(t_.ATTR_OPEN)) {
     attrs = p_.parse_attribute_specifier_seq();
   }
-  // After attributes, the recognizer rejects the keyword.
+  // `attrs` isn't checked, because the recognizer rejects the keyword
+  // after attributes.
   if (p_.at_static_assert()) {
     static_assert_decl();
     return {};
@@ -1133,7 +1134,8 @@ void Declarations::static_assert_decl() {
 }
 
 DeclList Declarations::declaration(std::optional<Attributes> prefix) {
-  // After attributes, the recognizer rejects the keyword.
+  // `prefix` isn't checked, because the recognizer rejects the keyword
+  // after attributes.
   if (p_.at_static_assert()) {
     static_assert_decl();
     return DeclList{};

@@ -331,9 +331,9 @@ constexpr std::string_view kC23KeywordTerminals[] = {
 
 // Returns the message for the syntax error `e` when it's on a static
 // assertion's keyword right after a `]`, as in `[[maybe_unused]]
-// static_assert(1);`, and nothing for any other error. The keyword can
-// stand where a name could, so `c23_keyword_as_name` would say that it
-// was taken for one.
+// static_assert(1);`, and nothing for any other error. An identifier
+// can follow attributes, so `c23_keyword_as_name` matches this error
+// too, and `raise_syntax_error` tries this function before it.
 std::optional<std::string> static_assert_after_bracket(const lark::UnexpectedToken& e,
                                                        const ParseContext& ctx) {
   const lark_table::Table& table = lark_table::c99_table();

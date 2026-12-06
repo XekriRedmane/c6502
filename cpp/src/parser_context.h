@@ -207,9 +207,9 @@ class ParseContext {
   // checked against its own enum's type.
   std::vector<std::optional<c99_ast::Type_data_type>> enum_types;
   // Each struct/union body parsed so far, with the scope that declares
-  // its tag, so the constant expressions the parser folds can take the
-  // size of a structure and use a member of a `constexpr` one, with the
-  // body visible where the expression is.
+  // its tag, so that the constant expressions the parser folds can take
+  // the size of a structure, and use a member of a `constexpr` one, from
+  // the body that is visible where the expression is.
   std::vector<std::pair<ScopePtr, c99_ast::Type_struct_decl>> struct_bodies;
   // The specifiers of each declaration whose `decl_specs` has ended and
   // whose own action hasn't run yet, so `init_declarator` can tell, as
@@ -369,9 +369,10 @@ std::optional<std::string> enum_type_without_list(const lark::UnexpectedToken& e
 // Throws what parser.py's `parse` raises for the syntax error `e`, an
 // UnexpectedToken or an UnexpectedCharacters: a ParserError with the
 // message for attributes before `static_assert`, `c23_keyword_as_name`,
-// or `enum_type_without_list` when one applies, else `e` itself, whose terminals are already sorted, or,
-// when the source holds `__attribute__` anywhere, a ParserError with
-// `e`'s message and a note that c6502 takes C23 attributes. `source` is
+// or `enum_type_without_list` when one applies, else `e` itself, whose
+// terminals are already sorted, or, when the source holds
+// `__attribute__` anywhere, a ParserError with `e`'s message and a note
+// that c6502 takes C23 attributes. `source` is
 // the text of the parse, and `ctx` its context.
 [[noreturn]] void raise_syntax_error(const CompileError& e, std::string_view source,
                                      const ParseContext& ctx);

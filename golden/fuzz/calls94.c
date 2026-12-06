@@ -1,5 +1,5 @@
 int g0 = 77;
-unsigned int f3(unsigned long p0, unsigned char p1, int p2, int * pp) {
+unsigned int f3(int * pp, unsigned long p0, unsigned char p1, int p2) {
     signed char l0 = ((0) | (((p0) != (2))));
     unsigned int l1 = 32767;
     unsigned long l2 = ((((7) || (l1))) & ((~0)));
@@ -11,8 +11,8 @@ unsigned int f2(unsigned char p0, unsigned long p1) {
     unsigned int l1 = ((((g0) && (p0))) % ((p1) | 1));
     int l2 = ((l0) % ((l1) | 1));
     int box3 = (int)(l0);
-    unsigned int (*fp)(unsigned long, unsigned char, int, int *) = f3;
-    l2 ^= fp(((p0) == (p0)), ((int)(p0)), ((100) & (p0)), &box3);
+    unsigned int (*fp)(int *, unsigned long, unsigned char, int) = f3;
+    l2 ^= fp(&box3, ((p0) == (p0)), ((int)(p0)), ((100) & (p0)));
     l2 += box3;
     return ((l1) && (((l1) >> ((p1) & 7))));
 }

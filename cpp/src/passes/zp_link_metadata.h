@@ -29,6 +29,9 @@ struct FunctionMeta {
   std::vector<std::optional<asdl::Int>> pinned;
   std::vector<std::string> changes;
   bool carry = false;
+  // Whether the function returns its byte with N and Z set from it
+  // (passes/nz_return.h).
+  bool nz = false;
 };
 
 // A zp_abi function the unit declares without defining it.
@@ -38,6 +41,7 @@ struct ExternMeta {
   std::vector<std::string> param_regs;
   std::vector<std::optional<asdl::Int>> pinned;
   bool carry = false;
+  bool nz = false;
 };
 
 // A function or object the unit defines, with its section.

@@ -10,8 +10,6 @@ __local_check__r_0	EQU	$84
 __local_check__0	EQU	$85
 __local_check__1	EQU	$86
 __local_check__2	EQU	$87
-__local_check__3	EQU	$88
-__local_check__4	EQU	$89
 __local_check__7	EQU	$8C
 __local_check__8	EQU	$8D
 __local_check__9	EQU	$8E
@@ -110,18 +108,17 @@ check:
    BPL   .sx_done@6
    LDA   #$FF
 .sx_done@6:
-   STA   __local_check__4
-   STA   __local_check__3
+   STA   __local_check__0
    LDA   v2
    AND   v1
    STA   HARGS+8
    LDA   #$00
    AND   v1+1
    STA   HARGS+9
-   LDA   __local_check__4
+   LDA   __local_check__0
    AND   v1+2
    STA   HARGS+10
-   LDA   __local_check__3
+   LDA   __local_check__0
    AND   v1+3
    STA   HARGS+11
    LDA   __local_check__11

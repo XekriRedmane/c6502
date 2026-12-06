@@ -587,7 +587,7 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$2B
+   LDY   #$24
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -639,7 +639,7 @@ f1:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
-   LDY   #$2B
+   LDY   #$24
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -653,7 +653,7 @@ f1:
    LDA   (FP),Y
    LDY   #$01
    STA   (DPTR),Y
-   LDY   #$2B
+   LDY   #$24
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -670,11 +670,11 @@ f1:
    DEY
    LDA   (FP),Y
    SEC
-   LDY   #$29
+   LDY   #$2B
    SBC   (FP),Y
    LDY   #$18
    LDA   (FP),Y
-   LDY   #$2A
+   LDY   #$2C
    SBC   (FP),Y
    BVC   .cmp_novf@13
    EOR   #$80
@@ -688,7 +688,7 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$2B
+   LDY   #$24
    LDA   (FP),Y
    STA   DPTR
    INY

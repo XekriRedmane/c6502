@@ -2,70 +2,68 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__zpabi_companion_update__sprite_xref	EQU	$80
-__zpabi_companion_update__player_col	EQU	$81
-__zpabi_companion_update__player_floor	EQU	$82
-__zpabi_companion_update__hit_max	EQU	$83
-__zpabi_companion_update__page_flag	EQU	$84
-__local_active_neg_step__0	EQU	$85
-__local_active_pos_step__0	EQU	$85
-__zpabi_compute_screen_x__sprite_xref	EQU	$85
-__zpabi_drift_step__out_sprite_y_0	EQU	$85
-__zpabi_entity_proximity__hit_max	EQU	$85
-__zpabi_player_catch__player_col	EQU	$85
-__zpabi_smc_body_draw__sprite_y	EQU	$85
-__local_active_neg_step__1	EQU	$86
-__local_active_pos_step__1	EQU	$86
-__local_compute_screen_x__0	EQU	$86
-__local_player_catch__screen_x	EQU	$86
-__zpabi_drift_step__out_sprite_y_1	EQU	$86
-__zpabi_find_active_entity__out_row_0	EQU	$86
-__zpabi_smc_body_draw__frame_idx	EQU	$86
-__local_active_neg_step__player_floor	EQU	$87
-__local_active_pos_step__player_floor	EQU	$87
-__local_player_catch__slot	EQU	$87
-__zpabi_find_active_entity__out_row_1	EQU	$87
-__zpabi_smc_body_draw__state	EQU	$87
-__local_active_neg_step__slot	EQU	$88
-__local_active_pos_step__slot	EQU	$88
-__local_compute_screen_x__2	EQU	$88
-__local_drift_step__pos_1	EQU	$88
-__zpabi_smc_body_draw__page_flag	EQU	$88
-__local_compute_screen_x__3	EQU	$89
-__local_drift_step__0	EQU	$89
-__zpabi_draw_sprite__sprite_x	EQU	$89
-__local_compute_screen_x__slot	EQU	$8A
-__local_entity_proximity__screen_x	EQU	$8A
-__zpabi_draw_sprite__sprite_y	EQU	$8A
-__local_entity_proximity__slot	EQU	$8B
-__zpabi_draw_sprite__tile_src_0	EQU	$8B
-__local_entity_proximity__entity_row	EQU	$8C
-__zpabi_draw_sprite__tile_src_1	EQU	$8C
-__zpabi_draw_sprite__page_flag	EQU	$8D
-__local_companion_update__1	EQU	$90
-__local_companion_update__2	EQU	$91
-__local_companion_update__slot	EQU	$92
-__local_companion_update__player_y	EQU	$93
-__local_companion_update__sprite_y	EQU	$94
-__local_smc_body_draw__hi	EQU	$95
-__local_smc_body_draw__lo	EQU	$96
-__local_smc_body_draw__pose	EQU	$97
-__local_smc_body_draw__0	EQU	$98
-__local_smc_body_draw__1	EQU	$99
-__local_smc_body_draw__sprite_x	EQU	$9A
+__zpabi_companion_update__player_col	EQU	$80
+__zpabi_companion_update__player_floor	EQU	$81
+__zpabi_companion_update__hit_max	EQU	$82
+__zpabi_companion_update__page_flag	EQU	$83
+__local_active_neg_step__0	EQU	$84
+__local_active_pos_step__0	EQU	$84
+__local_compute_screen_x__0	EQU	$84
+__local_player_catch__player_col	EQU	$84
+__zpabi_drift_step__out_sprite_y_0	EQU	$84
+__zpabi_entity_proximity__hit_max	EQU	$84
+__zpabi_smc_body_draw__frame_idx	EQU	$84
+__local_active_neg_step__1	EQU	$85
+__local_active_pos_step__1	EQU	$85
+__local_player_catch__screen_x	EQU	$85
+__zpabi_drift_step__out_sprite_y_1	EQU	$85
+__zpabi_find_active_entity__out_row_0	EQU	$85
+__zpabi_smc_body_draw__state	EQU	$85
+__local_active_neg_step__player_floor	EQU	$86
+__local_active_pos_step__player_floor	EQU	$86
+__local_compute_screen_x__sprite_xref	EQU	$86
+__local_player_catch__slot	EQU	$86
+__zpabi_find_active_entity__out_row_1	EQU	$86
+__zpabi_smc_body_draw__page_flag	EQU	$86
+__local_active_neg_step__slot	EQU	$87
+__local_active_pos_step__slot	EQU	$87
+__local_compute_screen_x__2	EQU	$87
+__local_drift_step__pos_1	EQU	$87
+__zpabi_draw_sprite__sprite_y	EQU	$87
+__local_compute_screen_x__slot	EQU	$88
+__local_drift_step__0	EQU	$88
+__zpabi_draw_sprite__tile_src_0	EQU	$88
+__zpabi_draw_sprite__tile_src_1	EQU	$89
+__zpabi_draw_sprite__page_flag	EQU	$8A
+__local_companion_update__1	EQU	$8D
+__local_companion_update__2	EQU	$8E
+__local_companion_update__slot	EQU	$8F
+__local_companion_update__sprite_xref	EQU	$90
+__local_companion_update__player_y	EQU	$91
+__local_companion_update__sprite_y	EQU	$92
+__local_smc_body_draw__hi	EQU	$93
+__local_smc_body_draw__lo	EQU	$94
+__local_entity_proximity__screen_x	EQU	$95
+__local_smc_body_draw__pose	EQU	$95
+__local_entity_proximity__slot	EQU	$96
+__local_smc_body_draw__0	EQU	$96
+__local_entity_proximity__entity_row	EQU	$97
+__local_smc_body_draw__1	EQU	$97
+__local_smc_body_draw__sprite_y	EQU	$98
+__local_smc_body_draw__sprite_x	EQU	$99
 
 ; @zp-link-meta-begin
 ; def active_neg_step params=__zpabi_active_neg_step__slot,__zpabi_active_neg_step__player_floor locals=__local_active_neg_step__0,__local_active_neg_step__1,__local_active_neg_step__player_floor,__local_active_neg_step__slot indirect=false in_cycle=false param_regs=A,X
 ; def active_pos_step params=__zpabi_active_pos_step__slot,__zpabi_active_pos_step__player_floor locals=__local_active_pos_step__0,__local_active_pos_step__1,__local_active_pos_step__player_floor,__local_active_pos_step__slot indirect=false in_cycle=false param_regs=A,X
-; def companion_update params=__zpabi_companion_update__gate,__zpabi_companion_update__player_y,__zpabi_companion_update__sprite_xref,__zpabi_companion_update__player_col,__zpabi_companion_update__player_floor,__zpabi_companion_update__hit_max,__zpabi_companion_update__page_flag locals=__local_companion_update__gate,__local_companion_update__0,__local_companion_update__1,__local_companion_update__2,__local_companion_update__slot,__local_companion_update__player_y,__local_companion_update__sprite_y indirect=false in_cycle=false param_regs=A,X,,,,,
-; def compute_screen_x params=__zpabi_compute_screen_x__slot,__zpabi_compute_screen_x__player_y,__zpabi_compute_screen_x__sprite_xref locals=__local_compute_screen_x__0,__local_compute_screen_x__1,__local_compute_screen_x__2,__local_compute_screen_x__3,__local_compute_screen_x__slot indirect=false in_cycle=false param_regs=A,X,
+; def companion_update params=__zpabi_companion_update__gate,__zpabi_companion_update__player_y,__zpabi_companion_update__sprite_xref,__zpabi_companion_update__player_col,__zpabi_companion_update__player_floor,__zpabi_companion_update__hit_max,__zpabi_companion_update__page_flag locals=__local_companion_update__gate,__local_companion_update__0,__local_companion_update__1,__local_companion_update__2,__local_companion_update__slot,__local_companion_update__sprite_xref,__local_companion_update__player_y,__local_companion_update__sprite_y indirect=false in_cycle=false param_regs=A,X,Y,,,,
+; def compute_screen_x params=__zpabi_compute_screen_x__slot,__zpabi_compute_screen_x__player_y,__zpabi_compute_screen_x__sprite_xref locals=__local_compute_screen_x__0,__local_compute_screen_x__1,__local_compute_screen_x__sprite_xref,__local_compute_screen_x__2,__local_compute_screen_x__slot indirect=false in_cycle=false param_regs=A,X,Y
 ; def drift_step params=__zpabi_drift_step__slot,__zpabi_drift_step__out_sprite_y_0,__zpabi_drift_step__out_sprite_y_1 locals=__local_drift_step__pos_0,__local_drift_step__pos_1,__local_drift_step__0 indirect=false in_cycle=false param_regs=A,,
 ; def entity_proximity params=__zpabi_entity_proximity__slot,__zpabi_entity_proximity__screen_x,__zpabi_entity_proximity__hit_max locals=__local_entity_proximity__0,__local_entity_proximity__1,__local_entity_proximity__screen_x,__local_entity_proximity__slot,__local_entity_proximity__entity_row indirect=false in_cycle=false param_regs=A,X,
 ; def find_active_entity params=__zpabi_find_active_entity__hit_max,__zpabi_find_active_entity__out_row_0,__zpabi_find_active_entity__out_row_1 locals=__local_find_active_entity__0 indirect=false in_cycle=false param_regs=A,, carry=true
-; def player_catch params=__zpabi_player_catch__slot,__zpabi_player_catch__screen_x,__zpabi_player_catch__player_col locals=__local_player_catch__screen_x,__local_player_catch__slot indirect=false in_cycle=false param_regs=A,X,
-; def smc_body_draw params=__zpabi_smc_body_draw__slot,__zpabi_smc_body_draw__sprite_x,__zpabi_smc_body_draw__sprite_y,__zpabi_smc_body_draw__frame_idx,__zpabi_smc_body_draw__state,__zpabi_smc_body_draw__page_flag locals=__local_smc_body_draw__hi,__local_smc_body_draw__lo,__local_smc_body_draw__pose,__local_smc_body_draw__0,__local_smc_body_draw__1,__local_smc_body_draw__sprite_x,__local_smc_body_draw__2,__local_smc_body_draw__3,__local_smc_body_draw__4 indirect=false in_cycle=false param_regs=A,X,,,,
-; ext draw_sprite params=__zpabi_draw_sprite__width,__zpabi_draw_sprite__height,__zpabi_draw_sprite__sprite_x,__zpabi_draw_sprite__sprite_y,__zpabi_draw_sprite__tile_src_0,__zpabi_draw_sprite__tile_src_1,__zpabi_draw_sprite__page_flag param_regs=A,X,,,,,
-; ext prng params=
+; def player_catch params=__zpabi_player_catch__slot,__zpabi_player_catch__screen_x,__zpabi_player_catch__player_col locals=__local_player_catch__player_col,__local_player_catch__screen_x,__local_player_catch__slot indirect=false in_cycle=false param_regs=A,X,Y
+; def smc_body_draw params=__zpabi_smc_body_draw__slot,__zpabi_smc_body_draw__sprite_x,__zpabi_smc_body_draw__sprite_y,__zpabi_smc_body_draw__frame_idx,__zpabi_smc_body_draw__state,__zpabi_smc_body_draw__page_flag locals=__local_smc_body_draw__hi,__local_smc_body_draw__lo,__local_smc_body_draw__pose,__local_smc_body_draw__0,__local_smc_body_draw__1,__local_smc_body_draw__sprite_y,__local_smc_body_draw__sprite_x,__local_smc_body_draw__2,__local_smc_body_draw__3,__local_smc_body_draw__4 indirect=false in_cycle=false param_regs=A,X,Y,,,
+; ext draw_sprite params=__zpabi_draw_sprite__width,__zpabi_draw_sprite__height,__zpabi_draw_sprite__sprite_x,__zpabi_draw_sprite__sprite_y,__zpabi_draw_sprite__tile_src_0,__zpabi_draw_sprite__tile_src_1,__zpabi_draw_sprite__page_flag param_regs=A,X,Y,,,,
+; ext prng params= nz=true
 ; call active_neg_step -> prng
 ; call active_pos_step -> prng
 ; call companion_update -> active_neg_step
@@ -86,7 +84,6 @@ __local_smc_body_draw__sprite_x	EQU	$9A
 ; item active_neg_step section=.text local=true zero=false
 ; item drift_step section=.text local=true zero=false
 ; item companion_update section=.text local=false zero=false
-; item companion_update@run1 section=.text local=true zero=false
 ; item companion_update@run0 section=.text local=true zero=false
 ; item proj_screen_col section=.rodata local=true zero=false
 ; item proj_frame_idx section=.rodata local=true zero=false
@@ -115,22 +112,23 @@ compute_screen_x:
    SUBROUTINE
 
    STA   __local_compute_screen_x__slot
+   STY   __local_compute_screen_x__sprite_xref
    LDA   perspective_xoff_hi,X
-   STA   __local_compute_screen_x__3
+   STA   __local_compute_screen_x__2
    LDA   perspective_xoff_lo,X
    SEC
-   SBC   __zpabi_compute_screen_x__sprite_xref
-   STA   __local_compute_screen_x__2
+   SBC   __local_compute_screen_x__sprite_xref
+   STA   __local_compute_screen_x__sprite_xref
    BCS   .carry_inc@0
-   DEC   __local_compute_screen_x__3
+   DEC   __local_compute_screen_x__2
 .carry_inc@0:
    LDX   __local_compute_screen_x__slot
    LDA   companion_pos_lo,X
    SEC
-   SBC   __local_compute_screen_x__2
+   SBC   __local_compute_screen_x__sprite_xref
    STA   __local_compute_screen_x__0
    LDA   companion_pos_hi,X
-   SBC   __local_compute_screen_x__3
+   SBC   __local_compute_screen_x__2
    TAX
    LDA   __local_compute_screen_x__0
    RTS
@@ -216,6 +214,7 @@ smc_body_draw:
    SUBROUTINE
 
    STX   __local_smc_body_draw__sprite_x
+   STY   __local_smc_body_draw__sprite_y
    TAX
    LDA   companion_dir,X
    AND   #$80
@@ -294,13 +293,12 @@ smc_body_draw:
    STA   __zpabi_draw_sprite__tile_src_1
    LDA   __local_smc_body_draw__lo
    STA   __zpabi_draw_sprite__tile_src_0
-   LDA   __local_smc_body_draw__sprite_x
-   STA   __zpabi_draw_sprite__sprite_x
-   LDA   __zpabi_smc_body_draw__sprite_y
+   LDA   __local_smc_body_draw__sprite_y
    STA   __zpabi_draw_sprite__sprite_y
    LDA   __zpabi_smc_body_draw__page_flag
    STA   __zpabi_draw_sprite__page_flag
    LDX   #$08
+   LDY   __local_smc_body_draw__sprite_x
    LDA   #$03
    JMP   draw_sprite
 
@@ -316,20 +314,20 @@ player_catch:
 .player_catch@jthread@0:
    RTS
 .if_end@22:
-   LDA   __zpabi_player_catch__player_col
+   TYA
    SEC
    SBC   #$08
-   STA   __local_player_catch__screen_x
+   STA   __local_player_catch__player_col
    LDX   __local_player_catch__slot
    LDA   companion_row,X
-   STA   __local_player_catch__slot
-   LDA   __local_player_catch__screen_x
-   CMP   __local_player_catch__slot
+   STA   __local_player_catch__screen_x
+   LDA   __local_player_catch__player_col
+   CMP   __local_player_catch__screen_x
    BCC   .if_end@23
    RTS
 .if_end@23:
    ADC   #$1A
-   CMP   __local_player_catch__slot
+   CMP   __local_player_catch__screen_x
    BCS   .if_end@24
    RTS
 .if_end@24:
@@ -441,10 +439,10 @@ drift_step:
    STA   (__zpabi_drift_step__out_sprite_y_0),Y
    LDA   #$01
    STA   companion_state,X
-   LDA   companion_pos_hi,X
-   STA   __local_drift_step__pos_1
    LDA   companion_pos_lo,X
    STA   __local_drift_step__0
+   LDA   companion_pos_hi,X
+   STA   __local_drift_step__pos_1
    LDA   companion_dir,X
    BPL   .if_else@40
    LDA   __local_drift_step__0
@@ -477,6 +475,7 @@ companion_update:
    SUBROUTINE
 
    STX   __local_companion_update__player_y
+   STY   __local_companion_update__sprite_xref
    AND   #$80
    BEQ   .if_end@41
    RTS
@@ -493,25 +492,22 @@ companion_update:
    STA   __zpabi_drift_step__out_sprite_y_1
    TXA
    JSR   drift_step
-   LDA   __zpabi_companion_update__sprite_xref
-   STA   __zpabi_compute_screen_x__sprite_xref
-   LDX   __local_companion_update__player_y
    LDA   __local_companion_update__slot
+   LDX   __local_companion_update__player_y
+   LDY   __local_companion_update__sprite_xref
    JSR   compute_screen_x
    STA   __local_companion_update__1
    LDX   __local_companion_update__1
-   JSR   companion_update@run0
+   LDY   proj_screen_col,X
+   LDA   proj_frame_idx,X
    LDX   __local_companion_update__slot
-   LDA   companion_state,X
-   STA   __zpabi_smc_body_draw__state
-   LDA   __local_companion_update__sprite_y
-   JSR   companion_update@run1
+   JSR   companion_update@run0
+   LDY   __local_companion_update__sprite_y
    LDA   __local_companion_update__slot
    JSR   smc_body_draw
-   LDA   __zpabi_companion_update__player_col
-   STA   __zpabi_player_catch__player_col
-   LDX   __local_companion_update__1
    LDA   __local_companion_update__slot
+   LDX   __local_companion_update__1
+   LDY   __zpabi_companion_update__player_col
    JSR   player_catch
    JMP   .loop@1_continue
 .if_end@42:
@@ -534,10 +530,9 @@ companion_update:
    ORA   #$00
    BEQ   .loop@1_continue
 .if_end@43:
-   LDA   __zpabi_companion_update__sprite_xref
-   STA   __zpabi_compute_screen_x__sprite_xref
-   LDX   __local_companion_update__player_y
    LDA   __local_companion_update__slot
+   LDX   __local_companion_update__player_y
+   LDY   __local_companion_update__sprite_xref
    JSR   compute_screen_x
    STA   __local_companion_update__2
    TXA
@@ -554,18 +549,16 @@ companion_update:
    LDA   companion_row,X
    STA   __local_companion_update__1
    LDX   __local_companion_update__2
-   JSR   companion_update@run0
+   LDY   proj_screen_col,X
+   LDA   proj_frame_idx,X
    LDX   __local_companion_update__slot
-   LDA   companion_state,X
-   STA   __zpabi_smc_body_draw__state
-   LDA   __local_companion_update__1
-   JSR   companion_update@run1
+   JSR   companion_update@run0
+   LDY   __local_companion_update__1
    LDA   __local_companion_update__slot
    JSR   smc_body_draw
-   LDA   __zpabi_companion_update__player_col
-   STA   __zpabi_player_catch__player_col
-   LDX   __local_companion_update__2
    LDA   __local_companion_update__slot
+   LDX   __local_companion_update__2
+   LDY   __zpabi_companion_update__player_col
    JSR   player_catch
 .loop@1_continue:
    DEC   __local_companion_update__slot
@@ -574,22 +567,16 @@ companion_update:
 .lb_skip@0:
    RTS
 
-companion_update@run1:
+companion_update@run0:
    SUBROUTINE
 
-   STA   __zpabi_smc_body_draw__sprite_y
+   STA   __zpabi_smc_body_draw__frame_idx
+   LDA   companion_state,X
+   STA   __zpabi_smc_body_draw__state
    LDA   __zpabi_companion_update__page_flag
    STA   __zpabi_smc_body_draw__page_flag
    TYA
    TAX
-   RTS
-
-companion_update@run0:
-   SUBROUTINE
-
-   LDY   proj_screen_col,X
-   LDA   proj_frame_idx,X
-   STA   __zpabi_smc_body_draw__frame_idx
    RTS
 
 proj_screen_col:

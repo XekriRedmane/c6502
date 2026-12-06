@@ -27,8 +27,12 @@
 
     Departures from the original:
 
-    - READY_CMD dispatches through READY_VEC with an RTS, and here it's
-      a switch on the index into READY_KEYS.
+    - READY_CMD dispatches through READY_VEC with an RTS to READY_S,
+      READY_W, or READY_A, which differ only in the readied item they
+      load and store and in the inline arguments of their MENU_PICK
+      calls. Here the index into READY_KEYS picks the readied item and
+      those arguments from the table READY_MENUS, and ready_cmd() makes
+      the one call.
     - MENU_PICK takes its count, owned-item array, and name table from
       the bytes after its JSR, and writes the table into MENU_TBL, the
       inline argument of MENU_NAME's call of STR_NTH_CAP, and the count
@@ -226,29 +230,39 @@ const uint8_t READY_CLASSES[27] =
     "armour\xBA" /* 3: armour: */
     ;
 
+/* The keys that pick a class, whose position plus one is the class's
+ * index into READY_CLASSES. */
+static const uint8_t READY_KEYS[3] = { 'S', 'W', 'A' };
+
+/* The arguments of a class's menu_pick() call, and the readied item
+ * that ready_cmd() replaces with the call's result. */
+struct ready_menu {
+    uint8_t count;
+    const uint8_t *owned;
+    const uint8_t *names;
+    uint8_t *slot;
+};
+
+/* The menus of READY_S, READY_W, and READY_A, in READY_KEYS's order. */
+static const struct ready_menu READY_MENUS[3] = {
+    { 10, player.owned_spells, STR_SPELLS, &player.ready_spell },
+    { 15, player.owned_weapons, STR_WEAPONS, &player.ready_weapon },
+    { 5, player.owned_armour, STR_ARMOUR, &player.ready_armour },
+};
+
 void ready_cmd(uint8_t key)
 {
     MON_CH = 7;
-    uint8_t which = 0;
-    if (key == 'S')
-        which = 1;
-    else if (key == 'W')
-        which = 2;
-    else if (key == 'A')
-        which = 3;
+    uint8_t which = 3;
+    while (which != 0 && READY_KEYS[which - 1] != key)
+        which--;
     str_nth(READY_CLASSES, which);
     clr_eol();
     MON_CH++;
-    switch (which) {
-    case 1:
-        player.ready_spell = menu_pick(player.ready_spell, 10, player.owned_spells, STR_SPELLS);
-        break;
-    case 2:
-        player.ready_weapon = menu_pick(player.ready_weapon, 15, player.owned_weapons, STR_WEAPONS);
-        break;
-    case 3:
-        player.ready_armour = menu_pick(player.ready_armour, 5, player.owned_armour, STR_ARMOUR);
-        break;
+    if (which != 0) {
+        const struct ready_menu *menu = &READY_MENUS[which - 1];
+        uint8_t *slot = menu->slot;
+        *slot = menu_pick(*slot, menu->count, menu->owned, menu->names);
     }
 }
 

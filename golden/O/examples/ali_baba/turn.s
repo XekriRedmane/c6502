@@ -18,7 +18,6 @@ MONITOR_GBAS	EQU	$26
 BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
-__zpabi_modify_current_stats__add	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __zpabi_num_to_decimal__out_1	EQU	$81
@@ -222,41 +221,41 @@ WAIT	EQU	$FCA8
 ; ext VTAB params=
 ; ext VTABZ params=__zpabi_VTABZ__row param_regs=A
 ; ext WAIT params=__zpabi_WAIT__a param_regs=A
-; ext adj_drop_dec params=
-; ext adj_drop_inc params=
+; ext adj_drop_dec params= nz=true
+; ext adj_drop_inc params= nz=true
 ; ext ai_choose_target params=
-; ext anim_check_frame params=
-; ext anim_tick_and_wait params=
+; ext anim_check_frame params= nz=true
+; ext anim_tick_and_wait params= nz=true
 ; ext appearance_to_fontchar params=__zpabi_appearance_to_fontchar__appearance param_regs=A
 ; ext apply_damage_to_current params=__zpabi_apply_damage_to_current__damage param_regs=A
-; ext attack_down params=
-; ext attack_left params=
-; ext attack_right params=
-; ext attack_up params=
+; ext attack_down params= nz=true
+; ext attack_left params= nz=true
+; ext attack_right params= nz=true
+; ext attack_up params= nz=true
 ; ext auto_heal params=
 ; ext border_anim_step params=
-; ext browse_handler params=
-; ext cancel_scenario params=
-; ext char_select_here params=
-; ext char_select_home params=
-; ext char_select_init params=
-; ext char_select_next params=
-; ext char_select_prev params=
-; ext check_adjacent_threats params=__zpabi_check_adjacent_threats__pos param_regs=A
+; ext browse_handler params= nz=true
+; ext cancel_scenario params= nz=true
+; ext char_select_here params= nz=true
+; ext char_select_home params= nz=true
+; ext char_select_init params= nz=true
+; ext char_select_next params= nz=true
+; ext char_select_prev params= nz=true
+; ext check_adjacent_threats params=__zpabi_check_adjacent_threats__pos param_regs=A nz=true
 ; ext check_at_boundary params=__zpabi_check_at_boundary__pos param_regs=A
 ; ext check_attack_eligible params= carry=true
 ; ext check_can_leave params= carry=true
-; ext check_encounter params=__zpabi_check_encounter__pos param_regs=A
+; ext check_encounter params=__zpabi_check_encounter__pos param_regs=A nz=true
 ; ext check_hostile params=__zpabi_check_hostile__other_0,__zpabi_check_hostile__other_1 param_regs=A,X carry=true
 ; ext check_scene_events params=
-; ext check_threats_here params=
+; ext check_threats_here params= nz=true
 ; ext clamp_char_field params=
 ; ext classify_entity_type params=__zpabi_classify_entity_type__e_0,__zpabi_classify_entity_type__e_1 param_regs=A,X
 ; ext clear_map params=
 ; ext cold_restart params=
-; ext colrow_to_pos params=__zpabi_colrow_to_pos__col,__zpabi_colrow_to_pos__row param_regs=A,X
-; ext configure_input params=
-; ext continue_game params=
+; ext colrow_to_pos params=__zpabi_colrow_to_pos__col,__zpabi_colrow_to_pos__row param_regs=A,X nz=true
+; ext configure_input params= nz=true
+; ext continue_game params= nz=true
 ; ext dec_threshold_wrap params=
 ; ext delay_with_animation params=
 ; ext disk_read params= carry=true
@@ -265,63 +264,63 @@ WAIT	EQU	$FCA8
 ; ext display_char_stats params=
 ; ext display_message params=__zpabi_display_message__index param_regs=A
 ; ext display_message_loop params=__zpabi_display_message_loop__msg_0,__zpabi_display_message_loop__msg_1 param_regs=A,X
-; ext display_shop params=__zpabi_display_shop__ev_0,__zpabi_display_shop__ev_1 param_regs=A,X
+; ext display_shop params=__zpabi_display_shop__ev_0,__zpabi_display_shop__ev_1 param_regs=A,X nz=true
 ; ext display_status_bar params=
 ; ext draw_blink_alt params=
 ; ext draw_blink_normal params=
 ; ext draw_char_at_pos params=__zpabi_draw_char_at_pos__pos param_regs=A
-; ext drop_gold_exec params=
-; ext enter_char_select params=
+; ext drop_gold_exec params= nz=true
+; ext enter_char_select params= nz=true
 ; ext enter_combat_state params=__zpabi_enter_combat_state__pos param_regs=A
 ; ext enter_location params=
-; ext enter_save_game_slot params=
-; ext enter_scenario_disk params=
+; ext enter_save_game_slot params= nz=true
+; ext enter_scenario_disk params= nz=true
 ; ext fill_map params=
-; ext find_attack_target params=
+; ext find_attack_target params= nz=true
 ; ext find_entity_at_pos params=__zpabi_find_entity_at_pos__pos param_regs=A
 ; ext find_first_pc params= carry=true
-; ext find_nearest_event params=
+; ext find_nearest_event params= nz=true
 ; ext find_next_pc_wrap params=
 ; ext find_prev_pc params=
 ; ext first_group_member params=
-; ext flush_pending_xp params=
+; ext flush_pending_xp params= nz=true
 ; ext font_pos_to_text_pos params=
-; ext format_scenario_disk params=
+; ext format_scenario_disk params= nz=true
 ; ext game_init params=
 ; ext get_char_record params=__zpabi_get_char_record__index param_regs=A
-; ext get_entity_fontchar params=__zpabi_get_entity_fontchar__e_0,__zpabi_get_entity_fontchar__e_1 param_regs=A,X
+; ext get_entity_fontchar params=__zpabi_get_entity_fontchar__e_0,__zpabi_get_entity_fontchar__e_1 param_regs=A,X nz=true
 ; ext get_input_table_ptr params=
 ; ext get_mob_data params=__zpabi_get_mob_data__index param_regs=A
 ; ext handle_encounter params=__zpabi_handle_encounter__ev_0,__zpabi_handle_encounter__ev_1 param_regs=A,X
-; ext handle_event_slot params=__zpabi_handle_event_slot__ev_0,__zpabi_handle_event_slot__ev_1 param_regs=A,X
-; ext handle_mob_encounter params=
+; ext handle_event_slot params=__zpabi_handle_event_slot__ev_0,__zpabi_handle_event_slot__ev_1 param_regs=A,X nz=true
+; ext handle_mob_encounter params= nz=true
 ; ext hrcg_cout params=__zpabi_hrcg_cout__c param_regs=A
 ; ext hrcg_init params=
 ; ext idle_anim_handler params=
 ; ext inc_threshold_wrap params=
 ; ext init_attack_display params=
-; ext init_char_select params=
+; ext init_char_select params= nz=true
 ; ext init_drop_display params=
-; ext init_drop_gold params=
-; ext init_world params=
-; ext input_loop params=__zpabi_input_loop__m_0,__zpabi_input_loop__m_1 param_regs=A,X
+; ext init_drop_gold params= nz=true
+; ext init_world params= nz=true
+; ext input_loop params=__zpabi_input_loop__m_0,__zpabi_input_loop__m_1 param_regs=A,X nz=true
 ; ext integrity_fail params=
 ; ext load_char_name_ptr params=
 ; ext load_char_to_fa params=__zpabi_load_char_to_fa__index param_regs=A
 ; ext main params=
-; ext manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from param_regs=A,X
-; ext menu_attack_target params=
-; ext menu_check_attack params=
-; ext menu_drop_dec params=
-; ext menu_drop_gold params=
-; ext menu_drop_inc params=
-; ext menu_game_settings params=
-; ext menu_game_settings_enter params=
-; ext menu_other_options params=
-; ext menu_see_your_lot params=
-; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,
+; ext manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from param_regs=A,X nz=true
+; ext menu_attack_target params= nz=true
+; ext menu_check_attack params= nz=true
+; ext menu_drop_dec params= nz=true
+; ext menu_drop_gold params= nz=true
+; ext menu_drop_inc params= nz=true
+; ext menu_game_settings params= nz=true
+; ext menu_game_settings_enter params= nz=true
+; ext menu_other_options params= nz=true
+; ext menu_see_your_lot params= nz=true
+; ext modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add param_regs=A,X,Y
 ; ext next_group_member params=
-; ext npc_move_ai params=
+; ext npc_move_ai params= nz=true
 ; ext num_to_decimal params=__zpabi_num_to_decimal__value_0,__zpabi_num_to_decimal__value_1,__zpabi_num_to_decimal__out_0,__zpabi_num_to_decimal__out_1 param_regs=A,X,,
 ; ext pick_random_member params=
 ; ext pickup_treasure params=__zpabi_pickup_treasure__ev_0,__zpabi_pickup_treasure__ev_1 param_regs=A,X
@@ -336,8 +335,8 @@ WAIT	EQU	$FCA8
 ; ext print_mob_name params=
 ; ext print_string params=__zpabi_print_string__s_0,__zpabi_print_string__s_1 param_regs=A,X
 ; ext random_events params=
-; ext random_in_range params=__zpabi_random_in_range__limit param_regs=A
-; ext read_keyboard params=
+; ext random_in_range params=__zpabi_random_in_range__limit param_regs=A nz=true
+; ext read_keyboard params= nz=true
 ; ext render_font_char params=
 ; ext render_font_char_direct params=__zpabi_render_font_char_direct__charset_sel param_regs=A
 ; ext reorder_char params=__zpabi_reorder_char__m_0,__zpabi_reorder_char__m_1 param_regs=A,X
@@ -345,46 +344,46 @@ WAIT	EQU	$FCA8
 ; ext resolve_attack params=
 ; ext retire_character params=
 ; ext rwts_dispatch params=__zpabi_rwts_dispatch__command param_regs=A carry=true
-; ext save_game params=
+; ext save_game params= nz=true
 ; ext scene_loop params=__zpabi_scene_loop__scene param_regs=A
 ; ext scene_setup params=
 ; ext scroll_status_line params=
-; ext select_combat_target params=
-; ext select_someone_else params=
+; ext select_combat_target params= nz=true
+; ext select_someone_else params= nz=true
 ; ext set_blink_target params=
 ; ext set_cursor_row21 params=
 ; ext set_inverse_video params=
 ; ext set_text_window_bottom params=
 ; ext set_text_window_wrap params=
-; ext settings_danger_down params=
-; ext settings_danger_up params=
+; ext settings_danger_down params= nz=true
+; ext settings_danger_up params= nz=true
 ; ext settings_display_init params=
-; ext settings_speed_down params=
-; ext settings_speed_up params=
+; ext settings_speed_down params= nz=true
+; ext settings_speed_up params= nz=true
 ; ext setup_char_sprite params=
 ; ext setup_input params=__zpabi_setup_input__m_0,__zpabi_setup_input__m_1 param_regs=A,X
 ; ext setup_scene_display params=
 ; ext setup_text_pos params=__zpabi_setup_text_pos__name_0,__zpabi_setup_text_pos__name_1 param_regs=A,X
 ; ext setup_text_pos_col20 params=__zpabi_setup_text_pos_col20__name_0,__zpabi_setup_text_pos_col20__name_1 param_regs=A,X
-; ext shop_buy_handler params=
+; ext shop_buy_handler params= nz=true
 ; ext show_locked_msg params=
-; ext slot_dec_enter params=
-; ext slot_dec_reenter params=
-; ext slot_inc_enter params=
-; ext slot_inc_reenter params=
+; ext slot_dec_enter params= nz=true
+; ext slot_dec_reenter params= nz=true
+; ext slot_inc_enter params= nz=true
+; ext slot_inc_reenter params= nz=true
 ; ext start_combat params=
-; ext start_game_input params=
-; ext step_prng params=
-; ext teardown_input params=
+; ext start_game_input params= nz=true
+; ext step_prng params= nz=true
+; ext teardown_input params= nz=true
 ; ext text_renderer params=
 ; ext text_renderer_no_pause params=
 ; ext tick_anim_counter params=
 ; ext timed_wait params=
-; ext toggle_sound params=
+; ext toggle_sound params= nz=true
 ; ext trigger_scene_event params=__zpabi_trigger_scene_event__ev_0,__zpabi_trigger_scene_event__ev_1 param_regs=A,X
 ; ext tune_player params=__zpabi_tune_player__tune,__zpabi_tune_player__strength param_regs=A,X
 ; ext update_event_list params=__zpabi_update_event_list__pos,__zpabi_update_event_list__value_0,__zpabi_update_event_list__value_1 param_regs=A,,
-; ext use_scenario_disk params=
+; ext use_scenario_disk params= nz=true
 ; ext verify_disk_io params=
 ; ext verify_integrity params=
 ; call check_and_restrict -> check_encounter
@@ -531,6 +530,10 @@ run_chain:
 .lb_skip@0:
    ASL
    TAY
+   LDA   #>(.loop@0_continue-1)
+   PHA
+   LDA   #<(.loop@0_continue-1)
+   PHA
    LDA   .jtab@1+1,Y
    PHA
    LDA   .jtab@1,Y
@@ -539,66 +542,72 @@ run_chain:
 .jtab@1:
    DC.W  .loop@0_break-1
    DC.W  .case@2-1
-   DC.W  .case@3-1
+   DC.W  move_loop-1
    DC.W  .case@4-1
-   DC.W  .case@5-1
-   DC.W  set_state_fight-1
-   DC.W  .case@7-1
-   DC.W  .case@8-1
-   DC.W  auto_heal-1
+   DC.W  .jtpop@2-1
+   DC.W  .case@6-1
+   DC.W  toggle_sound-1
+   DC.W  init_char_select-1
+   DC.W  .case@9-1
    DC.W  .case@10-1
-   DC.W  .case@11-1
-   DC.W  .case@12-1
-   DC.W  .case@13-1
-   DC.W  .case@14-1
-   DC.W  .case@15-1
-   DC.W  .case@16-1
-   DC.W  resolve_attack-1
-   DC.W  .case@18-1
-   DC.W  .case@19-1
-   DC.W  .case@20-1
-   DC.W  .case@21-1
-   DC.W  .case@22-1
-   DC.W  .case@23-1
-   DC.W  .case@24-1
-   DC.W  .case@25-1
-   DC.W  .case@26-1
-   DC.W  .case@27-1
-   DC.W  .case@28-1
-   DC.W  .case@29-1
-   DC.W  .case@30-1
-   DC.W  .case@31-1
-   DC.W  .case@32-1
-   DC.W  .case@33-1
-   DC.W  .case@34-1
-   DC.W  .case@35-1
-   DC.W  .case@36-1
-   DC.W  .case@37-1
-   DC.W  .case@38-1
-   DC.W  .case@39-1
-   DC.W  .case@40-1
-   DC.W  .case@41-1
-   DC.W  .case@42-1
-   DC.W  .case@43-1
-   DC.W  .case@44-1
-   DC.W  .case@45-1
-   DC.W  .case@46-1
-   DC.W  .case@47-1
-   DC.W  .case@48-1
-   DC.W  .case@49-1
-   DC.W  .case@50-1
-   DC.W  .case@51-1
-   DC.W  retire_character-1
-   DC.W  .case@53-1
-   DC.W  .case@54-1
-   DC.W  .case@55-1
-   DC.W  .case@56-1
-   DC.W  .case@57-1
-   DC.W  .case@58-1
-   DC.W  .case@59-1
+   DC.W  attack_right-1
+   DC.W  attack_left-1
+   DC.W  attack_up-1
+   DC.W  attack_down-1
+   DC.W  find_attack_target-1
+   DC.W  select_someone_else-1
+   DC.W  .case@17-1
+   DC.W  handle_mob_encounter-1
+   DC.W  teardown_input-1
+   DC.W  menu_see_your_lot-1
+   DC.W  menu_check_attack-1
+   DC.W  menu_other_options-1
+   DC.W  menu_game_settings-1
+   DC.W  menu_game_settings_enter-1
+   DC.W  settings_speed_up-1
+   DC.W  settings_speed_down-1
+   DC.W  settings_danger_up-1
+   DC.W  settings_danger_down-1
+   DC.W  menu_attack_target-1
+   DC.W  menu_drop_gold-1
+   DC.W  menu_drop_inc-1
+   DC.W  menu_drop_dec-1
+   DC.W  init_world-1
+   DC.W  slot_inc_enter-1
+   DC.W  slot_dec_enter-1
+   DC.W  enter_save_game_slot-1
+   DC.W  slot_inc_reenter-1
+   DC.W  slot_dec_reenter-1
+   DC.W  enter_scenario_disk-1
+   DC.W  enter_char_select-1
+   DC.W  char_select_init-1
+   DC.W  char_select_next-1
+   DC.W  char_select_prev-1
+   DC.W  char_select_here-1
+   DC.W  char_select_home-1
+   DC.W  start_game_input-1
+   DC.W  continue_game-1
+   DC.W  save_game-1
+   DC.W  cancel_scenario-1
+   DC.W  format_scenario_disk-1
+   DC.W  use_scenario_disk-1
+   DC.W  .case@52-1
+   DC.W  flush_pending_xp-1
+   DC.W  init_drop_gold-1
+   DC.W  adj_drop_inc-1
+   DC.W  adj_drop_dec-1
+   DC.W  drop_gold_exec-1
+   DC.W  shop_buy_handler-1
+   DC.W  browse_handler-1
+.jtpop@2:
+   PLA
+   PLA
+   JMP   .case@5
 .jtdef@0:
    RTS
 .case@2:
+   PLA
+   PLA
    LDA   #$01
    STA   TURN_ACTIVE
    LDY   #$03
@@ -654,7 +663,6 @@ run_chain:
    CMP   #$02
    BCC   .i0_if_end@13
    JSR   random_in_range
-   ORA   #$00
    BEQ   .i0_if_else@15
    STA   MOVE_POINTS
    JMP   .i0_if_end@14
@@ -671,6 +679,8 @@ run_chain:
    JSR   move_loop
    JMP   .loop@0_continue
 .case@4:
+   PLA
+   PLA
    LDA   #$00
    STA   TURN_ACTIVE
    JSR   check_and_restrict
@@ -697,157 +707,33 @@ run_chain:
    JMP   start_combat
 .i1_if_else@4:
    JMP   auto_heal
-.case@7:
-   JSR   toggle_sound
-   JMP   .loop@0_continue
-.case@8:
-   JSR   init_char_select
-   JMP   .loop@0_continue
+.case@6:
+   PLA
+   PLA
+   JMP   set_state_fight
+.case@9:
+   PLA
+   PLA
+   JMP   auto_heal
 .case@10:
+   PLA
+   PLA
    LDA   #$14
    JMP   enter_combat_state
-.case@11:
-   JSR   attack_right
-   JMP   .loop@0_continue
-.case@12:
-   JSR   attack_left
-   JMP   .loop@0_continue
-.case@13:
-   JSR   attack_up
-   JMP   .loop@0_continue
-.case@14:
-   JSR   attack_down
-   JMP   .loop@0_continue
-.case@15:
-   JSR   find_attack_target
-   JMP   .loop@0_continue
-.case@16:
-   JSR   select_someone_else
-   JMP   .loop@0_continue
-.case@18:
-   JSR   handle_mob_encounter
-   JMP   .loop@0_continue
+.case@17:
+   PLA
+   PLA
+   JMP   resolve_attack
 .case@19:
    JSR   teardown_input
    JMP   .loop@0_continue
-.case@20:
-   JSR   menu_see_your_lot
-   JMP   .loop@0_continue
-.case@21:
-   JSR   menu_check_attack
-   JMP   .loop@0_continue
-.case@22:
-   JSR   menu_other_options
-   JMP   .loop@0_continue
-.case@23:
-   JSR   menu_game_settings
-   JMP   .loop@0_continue
-.case@24:
-   JSR   menu_game_settings_enter
-   JMP   .loop@0_continue
-.case@25:
-   JSR   settings_speed_up
-   JMP   .loop@0_continue
-.case@26:
-   JSR   settings_speed_down
-   JMP   .loop@0_continue
-.case@27:
-   JSR   settings_danger_up
-   JMP   .loop@0_continue
-.case@28:
-   JSR   settings_danger_down
-   JMP   .loop@0_continue
-.case@29:
-   JSR   menu_attack_target
-   JMP   .loop@0_continue
-.case@30:
-   JSR   menu_drop_gold
-   JMP   .loop@0_continue
-.case@31:
-   JSR   menu_drop_inc
-   JMP   .loop@0_continue
-.case@32:
-   JSR   menu_drop_dec
-   JMP   .loop@0_continue
-.case@33:
-   JSR   init_world
-   JMP   .loop@0_continue
-.case@34:
-   JSR   slot_inc_enter
-   JMP   .loop@0_continue
-.case@35:
-   JSR   slot_dec_enter
-   JMP   .loop@0_continue
-.case@36:
-   JSR   enter_save_game_slot
-   JMP   .loop@0_continue
-.case@37:
-   JSR   slot_inc_reenter
-   JMP   .loop@0_continue
-.case@38:
-   JSR   slot_dec_reenter
-   JMP   .loop@0_continue
-.case@39:
-   JSR   enter_scenario_disk
-   JMP   .loop@0_continue
-.case@40:
-   JSR   enter_char_select
-   JMP   .loop@0_continue
-.case@41:
-   JSR   char_select_init
-   JMP   .loop@0_continue
-.case@42:
-   JSR   char_select_next
-   JMP   .loop@0_continue
-.case@43:
-   JSR   char_select_prev
-   JMP   .loop@0_continue
-.case@44:
-   JSR   char_select_here
-   JMP   .loop@0_continue
-.case@45:
-   JSR   char_select_home
-   JMP   .loop@0_continue
-.case@46:
-   JSR   start_game_input
-   JMP   .loop@0_continue
-.case@47:
-   JSR   continue_game
-   JMP   .loop@0_continue
-.case@48:
-   JSR   save_game
-   JMP   .loop@0_continue
-.case@49:
-   JSR   cancel_scenario
-   JMP   .loop@0_continue
-.case@50:
-   JSR   format_scenario_disk
-   JMP   .loop@0_continue
-.case@51:
-   JSR   use_scenario_disk
-   JMP   .loop@0_continue
-.case@53:
-   JSR   flush_pending_xp
-   JMP   .loop@0_continue
-.case@54:
-   JSR   init_drop_gold
-   JMP   .loop@0_continue
-.case@55:
-   JSR   adj_drop_inc
-   JMP   .loop@0_continue
-.case@56:
-   JSR   adj_drop_dec
-   JMP   .loop@0_continue
-.case@57:
-   JSR   drop_gold_exec
-   JMP   .loop@0_continue
-.case@58:
-   JSR   shop_buy_handler
-   JMP   .loop@0_continue
-.case@59:
-   JSR   browse_handler
-   JMP   .loop@0_continue
+.case@52:
+   PLA
+   PLA
+   JMP   retire_character
 .loop@0_break:
+   PLA
+   PLA
    RTS
 
 move_loop:
@@ -900,7 +786,6 @@ move_loop:
    RTS
 .if_else@22:
    JSR   configure_input
-   ORA   #$00
    BNE   .if_end@30
    LDA   #$12
    RTS
@@ -910,7 +795,6 @@ move_loop:
    JSR   read_keyboard
    STA   __local_move_loop__dir
    STA   INPUT_DIR
-   ORA   #$00
    BNE   .if_end@31
    LDA   #$12
    RTS
@@ -957,7 +841,6 @@ move_loop:
    BNE   .if_end@41
    JSR   commit_move
    JSR   check_threats_here
-   ORA   #$00
    BEQ   .lb_skip@1
    JMP   .loop@61_start
 .lb_skip@1:

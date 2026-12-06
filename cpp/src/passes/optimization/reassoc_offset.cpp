@@ -43,52 +43,40 @@ std::optional<std::pair<const ir::Type_val*, const ir::Type_val*>> split_const(
   return std::nullopt;
 }
 
-// Returns whether `x` holds at `instrs[end]` the value it held at
-// `instrs[start]`, since the rewrite reads at the outer add the `x` that
-// the inner add read. An SSA-renamed `x` always does. Any other `x` must
-// be non-volatile, with nothing between the two that ends a block, calls,
-// stores, or writes `x`.
-bool unchanged(const ir::Var& x, std::size_t start, std::size_t end,
-               const framework::Instrs& instrs, const PassContext& ctx) {
-  if (ctx.is_ssa(x.name)) {
-    return true;
-  }
-  const Symbol* sym = ctx.symbols->find(x.name);
-  if (sym == nullptr || start >= end) {
-    return false;
-  }
-  for (const c99::Type_data_type* t = &sym->type;;) {
-    if (asdl::isa<c99::Volatile>(*t)) {
-      return false;
-    }
-    const auto* c = std::get_if<c99::Const>(t);
-    if (c == nullptr) {
-      break;
-    }
-    t = &*c->referenced_type;
-  }
-  for (std::size_t k = start + 1; k < end; ++k) {
-    const auto& ins = instrs[k];
-    if (asdl::isa<ir::Label, ir::Ret, ir::Jump, ir::JumpIfTrue, ir::JumpIfFalse, ir::JumpIfCmp,
-                  ir::JumpIfMasked, ir::FunctionCall, ir::IndirectCall, ir::Store, ir::IndexedStore,
-                  ir::IndexedSymbolStore, ir::IndirectIndexedStore>(ins)) {
-      return false;
-    }
-    for (const auto name : defs_in(ins)) {
-      if (name == x.name) {
-        return false;
-      }
-    }
-  }
-  return true;
-}
-
 void register_temp(const PassContext& ctx, const std::string& like, const std::string& name) {
   if (!ctx.symbols->contains(name)) {
     ctx.symbols->insert_or_assign(name,
                                   Symbol{.type = ctx.symbols->at(like).type, .attrs = LocalAttr{}});
   }
   ctx.ssa_dsts->insert(name);
+}
+
+// Returns whether `x`, read by `instrs[from]`, holds the same value at
+// `instrs[to]`, where the rewrite reads it instead. An SSA-renamed name
+// does. Any other name, such as a global or a local whose address is
+// taken, does when no instruction in between writes it, calls, stores,
+// or is a label, which a loop could bring control back to.
+bool unchanged_between(const framework::Instrs& instrs, std::size_t from, std::size_t to,
+                       const std::string& x, const PassContext& ctx) {
+  if (ctx.is_ssa(x)) {
+    return true;
+  }
+  if (from >= to) {
+    return false;
+  }
+  for (std::size_t k = from + 1; k < to; ++k) {
+    const auto& ins = instrs[k];
+    if (asdl::isa<ir::Label, ir::FunctionCall, ir::IndirectCall, ir::Store, ir::IndexedStore,
+                  ir::IndexedSymbolStore, ir::IndirectIndexedStore>(ins)) {
+      return false;
+    }
+    for (const std::string_view d : defs_in(ins)) {
+      if (d == x) {
+        return false;
+      }
+    }
+  }
+  return true;
 }
 
 }  // namespace
@@ -145,7 +133,9 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
       if (!w || w != width(ctx, *p) || w != width(ctx, *off)) {
         continue;
       }
-      if (width(ctx, *x) != w || !unchanged(std::get<ir::Var>(*x), j->second, i, instrs, ctx)) {
+      const auto* x_var = std::get_if<ir::Var>(x);
+      if (width(ctx, *x) != w || x_var == nullptr ||
+          !unchanged_between(instrs, j->second, i, x_var->name, ctx)) {
         continue;
       }
       const std::string tmp = dst->name + ".ra";

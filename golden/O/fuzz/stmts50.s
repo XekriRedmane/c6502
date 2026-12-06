@@ -58,8 +58,8 @@ __local_mix__3	EQU	$AB
 
 ; @zp-link-meta-begin
 ; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__p11_2,__zpabi_f10__p11_3,__zpabi_f10__pp12_0,__zpabi_f10__pp12_1 locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3 indirect=false in_cycle=false
-; def f16 params= locals=__local_f16__w19,__local_f16__0,__local_f16__1,__local_f16__2,__local_f16__3,__local_f16__4,__local_f16__5,__local_f16__6,__local_f16__7,__local_f16__8,__local_f16__9,__local_f16__10,__local_f16__11,__local_f16__12,__local_f16__13,__local_f16__14,__local_f16__15,__local_f16__16,__local_f16__17 indirect=false in_cycle=false
-; def f20 params= locals=__local_f20__0,__local_f20__1,__local_f20__l22_0,__local_f20__l22_1,__local_f20__2,__local_f20__3,__local_f20__i24,__local_f20__4,__local_f20__5,__local_f20__6,__local_f20__7 indirect=false in_cycle=false
+; def f16 params= locals=__local_f16__w19,__local_f16__0,__local_f16__1,__local_f16__2,__local_f16__3,__local_f16__4,__local_f16__5,__local_f16__6,__local_f16__7,__local_f16__8,__local_f16__9,__local_f16__10,__local_f16__11,__local_f16__12,__local_f16__13,__local_f16__14,__local_f16__15,__local_f16__16,__local_f16__17 indirect=false in_cycle=false nz=true
+; def f20 params= locals=__local_f20__0,__local_f20__1,__local_f20__l22_0,__local_f20__l22_1,__local_f20__2,__local_f20__3,__local_f20__i24,__local_f20__4,__local_f20__5,__local_f20__6,__local_f20__7 indirect=false in_cycle=false nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -119,11 +119,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -551,10 +549,8 @@ f16:
    JMP   .default@12
 .case@9:
    LDA   gs7+1
-   LDX   gs7+2
-   STX   __zpabi_mix__v_0
    ASL
-   LDA   __zpabi_mix__v_0
+   LDA   gs7+2
    ROL
    STA   __local_f16__0
    LDA   #$00
@@ -738,6 +734,7 @@ f20:
    DEY
    STY   g3+1
    STA   g3
+   TAX
    RTS
 .case@15:
    LDA   #$00
@@ -837,19 +834,13 @@ f20:
 .loop@16_break:
 .default@17:
    LDA   gs7+3
-   LDX   gs7+4
-   STX   __zpabi_mix__v_2
-   LDX   gs7+5
-   STX   __local_f20__1
-   LDX   gs7+6
-   STX   __zpabi_mix__v_1
    SEC
    SBC   #$FF
-   LDA   __zpabi_mix__v_2
+   LDA   gs7+4
    SBC   #$7F
-   LDA   __local_f20__1
+   LDA   gs7+5
    SBC   #$00
-   LDA   __zpabi_mix__v_1
+   LDA   gs7+6
    SBC   #$00
    BVC   .cmp_novf@35
    EOR   #$80
@@ -903,11 +894,9 @@ f20:
    JSR   fin0@run6
    LDA   __local_f20__1
    JSR   fin0@run3
-   LDA   gs7+1
-   STA   __zpabi_mix__v_1
    LDA   gs7+2
    STA   __local_f20__4
-   LDA   __zpabi_mix__v_1
+   LDA   gs7+1
    SEC
    SBC   #$01
    STA   __local_f20__i24

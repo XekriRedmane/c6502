@@ -109,6 +109,14 @@ returns, the YARPGen miscompiles (seeds 70038 and 5193), LICM, and
 the C-side fixes (struct assignment for map copies, workaround
 removal, BCD builtins in engine_text.c).
 
+### Y parameter and N/Z merged (6 Dec 2026)
+
+The merge failed one doctest whose check searched slot names (a byte
+holding a Y parameter took a compound literal's name); the test now
+checks the code (538ce42c). Table: C code 46,925, +8.4% (code +21.1%).
+Running: loop counters to X/Y, page loops and nest merging, jump
+layout and known-flag branches, the inline-argument convention.
+
 ### Round 3 analysis (6 Dec 2026)
 
 C:/w/u1loop/analysis3/round3.md. At a4d2a3a0: +9.6% total, code
@@ -132,6 +140,12 @@ pointer) cost 1,630 bytes over 365 calls, a sixth of the code gap.
 Only a convention where the compiler emits a string argument after the
 JSR and the callee reads it from the return address closes it. That's
 Robert's decision (an attribute, or inference); asked on 6 Dec 2026.
+He chose the attribute for functions other units call, plus inference
+for static functions, and asked that the attribute and its limitations
+and requirements be documented very thoroughly (docs/attributes.md,
+calling_conventions.md, an optimization document for the inference).
+An agent is implementing it and then applying it to the engine's text
+routines.
 Without it, only cas_main, spa_combat, and engine_modes reach 5% by
 compiler work; with it, cas_king, twn_drop, and tm_spells too. out_main
 (~+35%), intro_show (~+33%), out_world (~+34%), makeindata.c (~+27%),
@@ -193,6 +207,20 @@ it, and Lode Runner's play_note tone loop now straddles $7DFF/$7E00,
 so two branches pay a page-crossing cycle each pass (+0.3% to +0.6%
 cycles in its scripts); keeping a small loop from straddling a page is
 a possible layout improvement.
+
+From call-only jump-table cases: a non-call case ending in `JMP end`
+could end in RTS instead of starting with PLA PLA (~70 bytes over OUT
+and TWN's ~18 cases; needs an IR form later passes read as a jump to
+end). The asm_remat widening made Zork's do_var load in the other
+order (+1 byte, +0.1% instructions) and lost an outline_runs share in
+chapter 18's dot.c (+37 bytes); both open.
+
+The linker scripts' comments cite byte counts of each unit in `over`
+and how far each region falls short, and every compiler change makes
+them stale (out.ld's out_world.o 2,063 is now 1,959). Either drop the
+counts from the comments (sizes.txt and the README carry sizes) or
+refresh them all once the loop ends; units that now fit should move
+back out of `over`.
 
 Cleanups: 25 test files' headers cite `tests/*.py` files that no
 longer exist (the repository's Python was deleted); narrow_widened_arith.cpp's

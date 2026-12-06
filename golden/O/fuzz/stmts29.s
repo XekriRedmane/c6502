@@ -6,11 +6,8 @@ z4	EQU	$26
 z5	EQU	$2A
 z6	EQU	$2C
 g1	EQU	$30
-__local_f10__0	EQU	$80
 __zpabi_f12__p13_0	EQU	$80
-__local_f10__1	EQU	$81
 __zpabi_f12__p13_1	EQU	$81
-__local_f10__2	EQU	$82
 __zpabi_f12__p13_2	EQU	$82
 __zpabi_f12__p13_3	EQU	$83
 __zpabi_f12__p13_4	EQU	$84
@@ -46,7 +43,7 @@ __local_mix__2	EQU	$9A
 __local_mix__3	EQU	$9B
 
 ; @zp-link-meta-begin
-; def f10 params= locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3 indirect=false in_cycle=false
+; def f10 params= locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3 indirect=false in_cycle=false nz=true
 ; def f12 params=__zpabi_f12__p13_0,__zpabi_f12__p13_1,__zpabi_f12__p13_2,__zpabi_f12__p13_3,__zpabi_f12__p13_4,__zpabi_f12__p13_5,__zpabi_f12__p13_6,__zpabi_f12__p13_7 locals=__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3,__local_f12__4,__local_f12__5,__local_f12__6,__local_f12__7,__local_f12__8,__local_f12__9,__local_f12__10,__local_f12__11 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
@@ -100,11 +97,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -281,20 +276,14 @@ f10:
    SUBROUTINE
 
    LDA   gs8+2
-   LDX   gs8+3
-   STX   __local_f10__2
-   LDX   gs8+4
-   STX   __local_f10__1
-   LDX   gs8+5
-   STX   __local_f10__0
    ASL
-   LDA   __local_f10__2
+   LDA   gs8+3
    ROL
    STA   gs8+2
-   LDA   __local_f10__1
+   LDA   gs8+4
    ROL
    STA   gs8+3
-   LDA   __local_f10__0
+   LDA   gs8+5
    ROL
    STA   gs8+4
    LDA   #$00

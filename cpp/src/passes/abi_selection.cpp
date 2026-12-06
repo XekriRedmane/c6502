@@ -219,10 +219,31 @@ bool any_marker(const Markers& markers) {
   return std::any_of(markers.begin(), markers.end(), [](const std::string& m) { return !m.empty(); });
 }
 
+// Gives Y to the first one-byte integer parameter of `ft` that has no
+// register in `per_byte`, whose declared parameters start at byte
+// `lead` (2 after a hidden sret pointer).
+void give_y(const c99::FunType& ft, const std::vector<asdl::Int>& per_param_bytes,
+            std::size_t lead, std::vector<std::optional<std::string>>& per_byte) {
+  std::size_t flat = lead;
+  const std::size_t n = std::min(ft.params.size(), per_param_bytes.size());
+  for (std::size_t i = 0; i < n; ++i) {
+    const auto bytes = static_cast<std::size_t>(per_param_bytes[i]);
+    if (bytes == 1 && is_integer_type(strip_quals(ft.params[i])) && !per_byte.at(flat)) {
+      per_byte.at(flat) = "Y";
+      return;
+    }
+    flat += bytes;
+  }
+}
+
+// Returns `per_byte` with the registers that a declaration without
+// `register`, `in_*`, or `zeropage` gives: the leading whole parameters
+// that fit in A and X, and, with `y_param`, Y for the first one-byte
+// integer parameter after them.
 std::vector<std::optional<std::string>> default_param_registers(
     const std::string& name, const c99::Type_function_decl& fn_decl,
     const std::vector<asdl::Int>& per_param_bytes,
-    std::vector<std::optional<std::string>> per_byte) {
+    std::vector<std::optional<std::string>> per_byte, bool y_param) {
   const bool any_reg = std::any_of(per_byte.begin(), per_byte.end(),
                                    [](const auto& r) { return r.has_value() && !r->empty(); });
   if (name == "main" || any_reg || any_marker(fn_decl.param_registers)) {
@@ -247,6 +268,9 @@ std::vector<std::optional<std::string>> default_param_registers(
       free.erase(free.begin());
     }
     flat += bytes;
+  }
+  if (y_param) {
+    give_y(*ft, per_param_bytes, 0, per_byte);
   }
   return per_byte;
 }
@@ -389,8 +413,11 @@ bool returns_through_sret(const c99::Type_function_decl& fn_decl, const TypeTabl
   return type_checking::returns_through_sret(fn_decl.data_type, fn_decl.carry_return, types);
 }
 
+// Returns the zp_abi layout of `name`. `y_param` lets a declaration
+// that names no register pass a one-byte parameter in Y
+// (`default_param_registers`).
 ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_decl,
-                     const Pool& pool, const TypeTable* types) {
+                     const Pool& pool, const TypeTable* types, bool y_param) {
   const asdl::Int byte_count = param_byte_count(fn_decl, types);
   const Range window = pool.caller_saved();
   const asdl::Int available = window.stop - window.start;
@@ -413,7 +440,8 @@ ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_
   layout.pinned = pinned_addrs(name, fn_decl, per_param_bytes);
   if (!returns_through_sret(fn_decl, types)) {
     layout.slot_symbols = param_slot_symbols(name, names, per_param_bytes);
-    layout.param_registers = default_param_registers(name, fn_decl, per_param_bytes, std::move(named));
+    layout.param_registers =
+        default_param_registers(name, fn_decl, per_param_bytes, std::move(named), y_param);
     return layout;
   }
   // The hidden sret pointer is the function's first TAC parameter, so
@@ -421,9 +449,9 @@ ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_
   // pinned addresses. Its addresses go after the declared parameters'.
   // It takes position 0 in the slot names, so an unnamed declared
   // parameter is named by its position counted from 1. Like any leading
-  // pointer, the pointer arrives in A and X, unless a parameter is
-  // declared `register` or given a zero-page address, and then it
-  // arrives in its two slots.
+  // pointer, the pointer arrives in A and X, and a one-byte parameter
+  // may arrive in Y, unless a parameter is declared `register` or given
+  // a zero-page address, and then the pointer arrives in its two slots.
   if (byte_count + 2 > available) {
     fail("function `" + name + "` declared `[[c6502::zp_abi]]` has " +
          pyrepr::integer(byte_count) + " parameter bytes and a 2-byte pointer to its result, "
@@ -443,6 +471,9 @@ ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_
   if (positional) {
     named[0] = "A";
     named[1] = "X";
+    if (y_param) {
+      give_y(*fun_type_of(fn_decl), per_param_bytes, 2, named);
+    }
   }
   layout.param_registers = std::move(named);
   if (!layout.pinned.empty()) {
@@ -453,7 +484,7 @@ ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_
 
 ZpLayout validate_zp_abi(const tac::Function& fn, const c99::Type_function_decl& fn_decl,
                          const NameSet& address_taken, const CallGraph& callgraph,
-                         const Pool& pool, const TypeTable* types) {
+                         const Pool& pool, const TypeTable* types, bool y_param) {
   if (has_indirect_call(fn)) {
     fail("function `" + fn.name +
          "` declared `[[c6502::zp_abi]]` but its body contains an indirect call; the "
@@ -471,18 +502,18 @@ ZpLayout validate_zp_abi(const tac::Function& fn, const c99::Type_function_decl&
          "` declared `[[c6502::zp_abi]]` but its address is taken somewhere in the program; "
          "ZP-passing functions can't be reached through a function pointer");
   }
-  return make_layout(fn.name, fn_decl, pool, types);
+  return make_layout(fn.name, fn_decl, pool, types, y_param);
 }
 
 ZpLayout validate_zp_abi_extern(const std::string& name, const c99::Type_function_decl& fn_decl,
                                 const NameSet& address_taken, const Pool& pool,
-                                const TypeTable* types) {
+                                const TypeTable* types, bool y_param = true) {
   if (address_taken.count(name) != 0) {
     fail("function `" + name +
          "` declared `[[c6502::zp_abi]]` but its address is taken somewhere in the program; "
          "ZP-passing functions can't be reached through a function pointer");
   }
-  return make_layout(name, fn_decl, pool, types);
+  return make_layout(name, fn_decl, pool, types, y_param);
 }
 
 bool has_register_local_in_block(const c99::Type_block& block);
@@ -801,7 +832,9 @@ OrderedMap<std::string, ZpLayout> fixed_address_layouts(const tac::Program& prog
            "comes back through a hidden pointer to the caller's storage, which the code at that "
            "address doesn't read");
     }
-    ZpLayout layout = validate_zp_abi_extern(name, fn_decl, NameSet{}, pool, types);
+    // A routine at a fixed address takes its arguments where its
+    // declaration says, so no parameter goes in Y by default.
+    ZpLayout layout = validate_zp_abi_extern(name, fn_decl, NameSet{}, pool, types, false);
     std::vector<std::optional<asdl::Int>> pinned = layout.pinned;
     if (pinned.empty()) {
       pinned.resize(layout.param_registers.size());
@@ -820,6 +853,118 @@ OrderedMap<std::string, ZpLayout> fixed_address_layouts(const tac::Program& prog
   }
   return out;
 }
+
+namespace {
+
+// Returns whether the asm that `tac_to_asm` writes for `ins` may change
+// Y: a call, an access through a pointer or at an index, a jump table,
+// or an operation done by a runtime helper. The rest work in A and X.
+bool may_write_y(const tac::Type_instruction& ins) {
+  if (const auto* b = as<tac::Binary>(ins)) {
+    return isa<tac::Multiply, tac::Divide, tac::Modulo, tac::LeftShift, tac::RightShift,
+               tac::BcdAdd, tac::BcdSubtract>(b->op);
+  }
+  if (const auto* u = as<tac::Unary>(ins)) {
+    return isa<tac::BinToBcd>(u->op);
+  }
+  return !isa<tac::Copy, tac::Jump, tac::JumpIfTrue, tac::JumpIfFalse, tac::JumpIfCmp,
+              tac::JumpIfMasked, tac::Ret, tac::SignExtend, tac::ZeroExtend, tac::Truncate>(ins);
+}
+
+// Returns whether passing the `index`th TAC parameter of the `static`
+// function `fn` in Y, rather than in its slot, makes `fn` and its calls
+// in `prog` smaller. Every call of a `static` function is in `prog`.
+//
+// A call whose argument is a constant or a variable in memory loads it
+// with `LDY` in place of `LDA; STA slot`, which saves 2 bytes, and one
+// whose argument is a temporary computed in A spends a 1-byte `TAY` in
+// place of the 2-byte `STA`. `fn` spends 2 bytes on a `STY` when it
+// reads the parameter after something that may change Y, or after a
+// label, which a loop may reach from code that changed Y. A tie keeps
+// the slot.
+bool y_param_pays(const tac::Program& prog, const tac::Function& fn, std::size_t index) {
+  const std::string& param = fn.params.at(index);
+  std::size_t last_read = 0;
+  bool read = false;
+  for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
+    for (const std::string_view u : uses_in(fn.instructions[i])) {
+      if (u == param) {
+        last_read = i;
+        read = true;
+      }
+    }
+  }
+  int cost = 0;
+  for (std::size_t i = 0; read && i < last_read; ++i) {
+    const auto& ins = fn.instructions[i];
+    if (isa<tac::Label>(ins) || may_write_y(ins)) {
+      cost = 2;
+      break;
+    }
+  }
+  int saving = 0;
+  for (const auto& tl : prog.top_level) {
+    const auto* caller = std::get_if<tac::Function>(&tl);
+    if (caller == nullptr) {
+      continue;
+    }
+    for (const auto& ins : caller->instructions) {
+      const auto* call = as<tac::FunctionCall>(ins);
+      if (call == nullptr || call->name != fn.name || index >= call->args.size()) {
+        continue;
+      }
+      const auto* var = as<tac::Var>(call->args[index]);
+      saving += var != nullptr && var->name.starts_with('%') ? 1 : 2;
+    }
+  }
+  return saving > cost;
+}
+
+// Returns the TAC parameter of `fn_decl` whose byte is the `flat`th of
+// its layout, counting the hidden sret pointer's two bytes first when
+// `sret`.
+std::size_t param_at_byte(const c99::Type_function_decl& fn_decl, const TypeTable* types,
+                          bool sret, std::size_t flat) {
+  std::size_t start = sret ? 2 : 0;
+  if (flat < start) {
+    return 0;
+  }
+  const std::vector<asdl::Int> sizes = per_param_byte_sizes(fn_decl, types);
+  for (std::size_t i = 0; i < sizes.size(); ++i) {
+    const auto bytes = static_cast<std::size_t>(sizes[i]);
+    if (flat < start + bytes) {
+      return i + (sret ? 1 : 0);
+    }
+    start += bytes;
+  }
+  throw InternalError("parameter byte " + std::to_string(flat) + " is past the parameters");
+}
+
+// Returns the layout of the function `fn` that this unit defines. Every
+// unit has to give the same layout to a function that other units can
+// call, and they see only its declaration, so such a function takes a
+// one-byte parameter in Y whenever its declaration leaves one without a
+// register. A `static` function's calls are all in `prog`, so it takes
+// one only when `y_param_pays`.
+ZpLayout defined_layout(const tac::Program& prog, const tac::Function& fn,
+                        const c99::Type_function_decl& fn_decl, const NameSet& address_taken,
+                        const CallGraph& callgraph, const Pool& pool, const TypeTable* types) {
+  ZpLayout layout = validate_zp_abi(fn, fn_decl, address_taken, callgraph, pool, types, true);
+  if (!fn_decl.storage_class || !isa<c99::Static>(*fn_decl.storage_class)) {
+    return layout;
+  }
+  ZpLayout without_y = make_layout(fn.name, fn_decl, pool, types, false);
+  for (std::size_t b = 0; b < layout.param_registers.size(); ++b) {
+    if (layout.param_registers[b] != without_y.param_registers[b]) {
+      const bool sret = returns_through_sret(fn_decl, types);
+      const std::size_t index = param_at_byte(fn_decl, types, sret, b);
+      return y_param_pays(prog, fn, index) ? layout : without_y;
+    }
+  }
+  return layout;
+}
+
+}  // namespace
 
 // Returns whether `fn_decl` is `static`. select_abi gives no extern
 // layout to a `static` function that the unit doesn't define, as when
@@ -860,16 +1005,16 @@ Abi select_abi(const tac::Program& prog, const c99::Program& c99_prog, const Typ
              "` declared `[[c6502::zp_abi]]` but its c99 declaration is missing \xE2\x80\x94 "
              "internal error");
       }
-      out.insert_or_assign(fn->name,
-                           validate_zp_abi(*fn, *fn_decl, address_taken, callgraph, pool, types));
+      out.insert_or_assign(
+          fn->name, defined_layout(prog, *fn, *fn_decl, address_taken, callgraph, pool, types));
     } else if (!ann) {
       if (fn_decl == nullptr) {
         out.insert_or_assign(fn->name, SoftStackLayout{});
         continue;
       }
       try {
-        out.insert_or_assign(fn->name,
-                             validate_zp_abi(*fn, *fn_decl, address_taken, callgraph, pool, types));
+        out.insert_or_assign(
+            fn->name, defined_layout(prog, *fn, *fn_decl, address_taken, callgraph, pool, types));
       } catch (const CompileError& exc) {
         if (!is_abi_error(exc)) {
           throw;

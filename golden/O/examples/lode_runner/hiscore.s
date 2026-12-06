@@ -24,9 +24,6 @@ GUARD_GOLD_TIMER_START_VALUE	EQU	$5F
 GUARD_PATTERNS	EQU	$60
 GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
-__zpabi_draw_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_erase_sprite_at_pixel_coords__row	EQU	$80
-__zpabi_play_note__y	EQU	$80
 GAME_COLNUM	EQU	$85
 GAME_ROWNUM	EQU	$86
 DRAW_PAGE	EQU	$87
@@ -139,13 +136,13 @@ DISK_IO	EQU	$C088
 ; ext SEEKABS params=__zpabi_SEEKABS__track param_regs=A
 ; ext access_compressed_level_data params=__zpabi_access_compressed_level_data__command param_regs=A
 ; ext access_disk_or_reset_game params=
-; ext access_hi_score_data_from_disk params=__zpabi_access_hi_score_data_from_disk__command param_regs=A
+; ext access_hi_score_data_from_disk params=__zpabi_access_hi_score_data_from_disk__command param_regs=A nz=true
 ; ext add_and_update_score params=__zpabi_add_and_update_score__bcd_points_0,__zpabi_add_and_update_score__bcd_points_1 param_regs=A,X
 ; ext append_note params=__zpabi_append_note__pitch,__zpabi_append_note__duration param_regs=A,X
 ; ext bad_data_disk params=
 ; ext bcd_to_decimal2 params=__zpabi_bcd_to_decimal2__bcd param_regs=A
 ; ext beep params=
-; ext char_to_sprite_num params=__zpabi_char_to_sprite_num__c param_regs=A
+; ext char_to_sprite_num params=__zpabi_char_to_sprite_num__c param_regs=A nz=true
 ; ext check_for_input params=
 ; ext clear_hgr1 params=
 ; ext clear_hgr2 params=
@@ -153,14 +150,14 @@ DISK_IO	EQU	$C088
 ; ext compress_and_save_level_data params=
 ; ext detect_lack_of_joystick params=
 ; ext draw_guard_sprite params=__zpabi_draw_guard_sprite__sprite param_regs=A
-; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,
+; ext draw_sprite_at_pixel_coords params=__zpabi_draw_sprite_at_pixel_coords__sprite,__zpabi_draw_sprite_at_pixel_coords__half_col,__zpabi_draw_sprite_at_pixel_coords__row param_regs=A,X,Y nz=true
 ; ext draw_sprite_page1 params=__zpabi_draw_sprite_page1__sprite param_regs=A
 ; ext draw_sprite_page2 params=__zpabi_draw_sprite_page2__sprite param_regs=A
 ; ext editor_command_loop params=
 ; ext enable_next_level_ladders params=
 ; ext erase_guard params=
-; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,
-; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X
+; ext erase_sprite_at_pixel_coords params=__zpabi_erase_sprite_at_pixel_coords__sprite,__zpabi_erase_sprite_at_pixel_coords__half_col,__zpabi_erase_sprite_at_pixel_coords__row param_regs=A,X,Y
+; ext half_screen_col_for params=__zpabi_half_screen_col_for__col,__zpabi_half_screen_col_for__x_adj param_regs=A,X nz=true
 ; ext handle_timers params=
 ; ext init_game_data params=
 ; ext iris_wipe params=
@@ -172,7 +169,7 @@ DISK_IO	EQU	$C088
 ; ext move_guards params=
 ; ext move_player params=
 ; ext newline params=
-; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,
+; ext play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y param_regs=A,X,Y
 ; ext play_sound params= carry=true
 ; ext put_char params=__zpabi_put_char__c param_regs=A
 ; ext put_digit params=__zpabi_put_digit__digit param_regs=A
@@ -183,14 +180,14 @@ DISK_IO	EQU	$C088
 ; ext put_string params=__zpabi_put_string__s_0,__zpabi_put_string__s_1 param_regs=A,X
 ; ext reset_game params=
 ; ext row_to_addr params=__zpabi_row_to_addr__row,__zpabi_row_to_addr__page param_regs=A,X
-; ext screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj param_regs=A,X
+; ext screen_row_for params=__zpabi_screen_row_for__row,__zpabi_screen_row_for__y_adj param_regs=A,X nz=true
 ; ext sound_delay params=__zpabi_sound_delay__index param_regs=A
 ; ext sound_delay1 params=__zpabi_sound_delay1__count param_regs=A
 ; ext spinning_game_over params= carry=true
 ; ext start_level_editor params=
 ; ext to_decimal3 params=__zpabi_to_decimal3__n param_regs=A
-; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A
-; ext wait_for_key_with_cursor_page_1 params=__zpabi_wait_for_key_with_cursor_page_1__cursor param_regs=A
+; ext wait_for_key params=__zpabi_wait_for_key__cursor param_regs=A nz=true
+; ext wait_for_key_with_cursor_page_1 params=__zpabi_wait_for_key_with_cursor_page_1__cursor param_regs=A nz=true
 ; ext wait_key params=
 ; call hi_score_screen -> bcd_to_decimal2
 ; call hi_score_screen -> clear_hgr2
@@ -394,7 +391,6 @@ record_hi_score_data_to_disk:
 .if_end@6:
    LDA   #$01
    JSR   access_hi_score_data_from_disk
-   ORA   #$00
    BNE   .if_end@7
    RTS
 .if_end@7:

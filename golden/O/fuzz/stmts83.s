@@ -14,20 +14,19 @@ __zpabi_f8__p9_4	EQU	$84
 __zpabi_f8__p9_5	EQU	$85
 __zpabi_f8__p9_6	EQU	$86
 __zpabi_f8__p9_7	EQU	$87
-__zpabi_f8__p10	EQU	$88
-__zpabi_f8__pp11_0	EQU	$89
-__zpabi_f8__pp11_1	EQU	$8A
-__zpabi_mix__v_0	EQU	$8B
-__zpabi_mix__v_1	EQU	$8C
-__zpabi_mix__v_2	EQU	$8D
-__zpabi_mix__v_3	EQU	$8E
-__local_mix__0	EQU	$93
-__local_mix__1	EQU	$94
-__local_mix__2	EQU	$95
-__local_mix__3	EQU	$96
+__zpabi_f8__pp11_0	EQU	$88
+__zpabi_f8__pp11_1	EQU	$89
+__zpabi_mix__v_0	EQU	$8A
+__zpabi_mix__v_1	EQU	$8B
+__zpabi_mix__v_2	EQU	$8C
+__zpabi_mix__v_3	EQU	$8D
+__local_mix__0	EQU	$92
+__local_mix__1	EQU	$93
+__local_mix__2	EQU	$94
+__local_mix__3	EQU	$95
 
 ; @zp-link-meta-begin
-; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p9_2,__zpabi_f8__p9_3,__zpabi_f8__p9_4,__zpabi_f8__p9_5,__zpabi_f8__p9_6,__zpabi_f8__p9_7,__zpabi_f8__p10,__zpabi_f8__pp11_0,__zpabi_f8__pp11_1 locals=__local_f8__0,__local_f8__1,__local_f8__p9_1,__local_f8__p9_0 indirect=false in_cycle=false changes=__zpabi_f8__p9_0,__zpabi_f8__p9_1
+; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p9_2,__zpabi_f8__p9_3,__zpabi_f8__p9_4,__zpabi_f8__p9_5,__zpabi_f8__p9_6,__zpabi_f8__p9_7,__zpabi_f8__p10,__zpabi_f8__pp11_0,__zpabi_f8__pp11_1 locals=__local_f8__0,__local_f8__1,__local_f8__p9_1,__local_f8__p9_0 indirect=false in_cycle=false param_regs=,,,,,,,,Y,, changes=__zpabi_f8__p9_0,__zpabi_f8__p9_1
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
@@ -75,11 +74,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -219,7 +216,7 @@ f8:
    EOR   g4+1
    ORA   __zpabi_mix__v_0
    BEQ   .if_end@0
-   LDA   __zpabi_f8__p10
+   TYA
    BMI   .thread@0
    LDA   #$00
    BEQ   .vthread@0

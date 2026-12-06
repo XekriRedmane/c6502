@@ -1602,8 +1602,8 @@ record (the input's dump, the `args` line, the `mutated` line, and the
 result), runs the call, and compares its result and the arguments it
 changed with the record. It reports `<name>: N calls, N round-trip`,
 and `M match, 0 differ` after it. `--got <dir>` writes the output of
-each stage call that differs from its record to a file named for the
-record, for comparing the two.
+each pass or stage call that differs from its record to a file named
+for the record, for comparing the two or for writing the record again.
 
 - A record of a pass of the TAC optimizer, `tac_<name>`, holds the
   function, the symbols the call read before it wrote them, in the

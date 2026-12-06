@@ -417,6 +417,7 @@ The unoptimized pipeline runs the peephole fixed point once.
 - [Move coalescing](coalescing.md). Merges copy-joined values in the interference graph so both share one byte, with Chaitin's rule for a copy when a byte joins a multi-byte value.
 - [Moving a constant out of an offset](reassoc_offset.md). Rewrites `p + (x + k)` as `(p + x) + k` so subscripts share `p + x`.
 - [Multi-byte INC](inc_peephole.md). Rewrites an in-place add of 1 to memory as an INC and BNE chain.
+- [N and Z at a byte function's return](nz_return.md). Makes a zp_abi function that returns a byte return with N and Z set from the byte, so its callers branch without testing the byte again, and puts a `TAX` before each return that needs one.
 - [Narrowing a bitwise operation on a byte](narrow_byte_bitwise.md). Does a promoted byte's `&`, `|`, or `^` at one byte when the result's high bytes are zero, so a comparison of it narrows.
 - [Narrowing arithmetic on values from 0 to 255](narrow_byte_range.md). Does a promoted byte's `/`, `%`, `>>`, and a `<<` that stays below 256 on one byte, and reads the operands of a 16-bit product of two such values as bytes, when the values are bounded by 255.
 - [Narrowing widened arithmetic](narrow_widened_arith.md). Does promoted byte arithmetic at one byte when only the low byte is used.
@@ -617,12 +618,14 @@ against them whenever a pass is added or moved.
 30. [Jump tables](jump_table.md)
 31. [Store X or Y directly](via_a_store_fold.md), for a byte copied
     through X or Y while A is busy.
-32. Long-branch expansion.
-33. [Shorter jumps](short_jumps.md)
-34. [Shared function tails](shared_tails.md)
-35. [Outlined runs](outline_runs.md)
-36. Zero-page global placement, and lowering to `asm2_ast`.
-37. Emit, followed by [redundant LDY setup](y_peephole.md) on the
+32. [N and Z at a byte function's return](nz_return.md)
+33. Long-branch expansion.
+34. [Shorter jumps](short_jumps.md)
+35. [Shared function tails](shared_tails.md)
+36. [Outlined runs](outline_runs.md), followed by the check that each
+    function that returns with N and Z set from its byte still does.
+37. Zero-page global placement, and lowering to `asm2_ast`.
+38. Emit, followed by [redundant LDY setup](y_peephole.md) on the
     emitted text.
 
 The peephole fixed point (cpp/src/passes/peephole_fixedpoint.cpp) runs

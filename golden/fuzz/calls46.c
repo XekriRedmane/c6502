@@ -6,10 +6,11 @@ unsigned char f2(int p0, long p1, int p2, unsigned long p3) {
     long l2 = p2;
     return ((((p0) >> ((p2) & 7))) ^ (((32767) | (p0))));
 }
-int f1(void) {
+int f1(unsigned char py) {
     signed char l0 = g0;
     unsigned char l1 = ((((g1) <= (g0))) < (((g0) <= (g0))));
     int l2 = ((((g1) >> ((l1) & 7))) < (g0));
+    l0 += py + (((7) < (l0)));
     unsigned char (*fp)(int, long, int, unsigned long) = f2;
     for (int it = 0; it < 3; it++) l2 += (fp(((255) && (g0)), ((unsigned long)(l0)), ((1) | (l2)), 2)) + it;
     return ((l2) >= (g0));

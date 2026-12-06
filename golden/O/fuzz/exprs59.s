@@ -164,12 +164,9 @@ check:
    LDA   #$FF
 .sx_done@9:
    STA   __local_check__r_2
-   LDA   __local_check__r_1
-   STA   __local_check__r_0
-   LDA   __local_check__r_2
    AND   #$7F
    STA   __local_check__r_3
-   LDA   __local_check__r_0
+   LDA   __local_check__r_1
    ORA   __local_check__r_2
    ORA   __local_check__r_3
    BEQ   .if_end@9

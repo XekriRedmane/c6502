@@ -529,7 +529,7 @@ inline const std::vector<Case<AsmCheck>>& asm_cases() {
        {
            {R"~(Program([
   Function("f" true [] [
-    JumpTable("t" "Y" 0 [".a" "g" ".b"])
+    JumpTable("t" "Y" 0 [".a" "g" ".b"] None)
     Label(".a")
   ])
 ])

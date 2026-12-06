@@ -12,6 +12,7 @@
 
 #include "asdl/runtime.h"
 #include "errors.h"
+#include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
 #include "passes/optimization/cfg.h"
 #include "passes/optimization/var_visit.h"
@@ -396,7 +397,7 @@ std::vector<std::string> asm_problems(const asm1::Function& fn, bool pseudos, bo
         break;
       }
       case asm1::Kind_instruction::JumpTable:
-        for (const auto& t : std::get<asm1::JumpTable>(instr).targets) {
+        for (const auto& t : table_labels(std::get<asm1::JumpTable>(instr))) {
           if (t.starts_with('.') && !labels.contains(t)) {
             problems.push_back("jump table to missing label " + t);
           }

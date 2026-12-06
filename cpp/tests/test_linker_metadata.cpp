@@ -636,6 +636,21 @@ TEST_CASE("linker: test_carry_return_choice.py::TestLinked::test_units_disagree"
   CHECK(error_of([&] { linker::merge({main, lib}); }) == want);
 }
 
+TEST_CASE("merge: units that disagree on an N/Z return are a link error") {
+  // A unit whose definition promises the flags, against a unit whose
+  // declaration doesn't, merged in either order.
+  FunctionMeta d = def("next_key", {});
+  d.nz = true;
+  const LinkMetadata lib = with_defs({d});
+  const LinkMetadata main = with_externs({ext("next_key", {})});
+  const std::string want = "LinkError: " + linker::nz_conflict("next_key");
+  CHECK(error_of([&] { linker::merge({lib, main}); }) == want);
+  CHECK(error_of([&] { linker::merge({main, lib}); }) == want);
+  ExternMeta e = ext("next_key", {});
+  e.nz = true;
+  CHECK(error_of([&] { linker::merge({lib, with_externs({e})}); }) == "no error");
+}
+
 TEST_CASE("slot_sharing: test_slot_sharing.py::TestAcrossUnits::test_checks") {
   SlotShare s = share({{"add_page", {"__zpabi_add_page__p_0", "__zpabi_add_page__p_1"}}},
                       {"main"});

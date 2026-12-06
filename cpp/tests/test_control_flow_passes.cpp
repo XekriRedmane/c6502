@@ -278,12 +278,12 @@ TEST_CASE("expand_long_branches expands a branch out of reach") {
 TEST_CASE("short_jumps goes straight to a tail call and shortens jumps") {
   const auto in = function(R"(
     Compare(Reg(A) Imm(16)) Branch(CC ".s") Jump(".default" []) Label(".s")
-    JumpTable(".jtab@0" "Y" 0 [".a" ".default"]) Label(".a") Mov(Imm(0) Reg(A) false)
+    JumpTable(".jtab@0" "Y" 0 [".a" ".default"] None) Label(".a") Mov(Imm(0) Reg(A) false)
     Jump(".end" []) Mov(Imm(1) Reg(A) false) Label(".end") Return(false false false)
     Label(".default") Jump("internal_error" []))");
   const auto want = function(R"(
     Compare(Reg(A) Imm(16)) Branch(CC ".s") Jump("internal_error" []) Label(".s")
-    JumpTable(".jtab@0" "Y" 0 [".a" "internal_error"]) Label(".a")
+    JumpTable(".jtab@0" "Y" 0 [".a" "internal_error"] None) Label(".a")
     Mov(Imm(0) Reg(A) false) Branch(EQ ".end") Mov(Imm(1) Reg(A) false) Label(".end")
     Return(false false false))");
   CHECK(dump(apply_short_jumps(in)) == dump(want));

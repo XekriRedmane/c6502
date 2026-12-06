@@ -13,7 +13,12 @@
 //     stack;
 //   * `register` parameters (A and X) and a `register unsigned char`
 //     local (Y), on the functions that will get zp_abi;
-//   * pointer parameters that receive the address of a caller's local;
+//   * pointer parameters that receive the address of a caller's local,
+//     some of them ahead of the other parameters;
+//   * one-byte parameters left over after A and X, which -O passes in Y,
+//     some of them an extra `unsigned char py`, and `static` functions,
+//     which take such a parameter in Y only when that makes them and
+//     their calls smaller;
 //   * calls inside loops, and globals updated across calls;
 //   * functions returning `bool`, half of them marked
 //     `[[c6502::return_bool_in_carry]]`, called for their value or as an

@@ -234,10 +234,11 @@ namespace {
 // A zp_abi parameter's slot is named after the parameter, so a
 // declaration whose names differ from the definition's spells the same
 // byte differently, and an unnamed one spells it by position. Each
-// `put` here takes a leading `unsigned int`, which arrives in A and X,
-// so that the parameters after it arrive in their slots.
+// `put` here takes a leading `register unsigned int`, which arrives in A
+// and X and leaves the other parameters out of the registers, so that
+// they arrive in their slots.
 const std::string kPutDef =
-    "unsigned char put(unsigned int w, unsigned char c, int n) "
+    "unsigned char put(register unsigned int w, unsigned char c, int n) "
     "{ return w + c + n; }";
 
 std::tuple<long long, std::string, std::string> link_with(const std::string& decl) {
@@ -258,7 +259,7 @@ void check_bound_like_definition(const std::string& text,
 
 TEST_CASE("linker: a declaration's renamed parameters bind to the definition's slots") {
   const auto [rc, err, text] =
-      link_with("unsigned char put(unsigned int w, unsigned char x, int count);");
+      link_with("unsigned char put(register unsigned int w, unsigned char x, int count);");
   REQUIRE_MESSAGE(rc == 0, err);
   check_bound_like_definition(text, {
                                         {"__zpabi_put__x", "__zpabi_put__c"},
@@ -268,7 +269,8 @@ TEST_CASE("linker: a declaration's renamed parameters bind to the definition's s
 }
 
 TEST_CASE("linker: a declaration's unnamed parameters bind to the definition's slots") {
-  const auto [rc, err, text] = link_with("unsigned char put(unsigned int, unsigned char, int);");
+  const auto [rc, err, text] =
+      link_with("unsigned char put(register unsigned int, unsigned char, int);");
   REQUIRE_MESSAGE(rc == 0, err);
   check_bound_like_definition(text, {
                                         {"__zpabi_put__1", "__zpabi_put__c"},
@@ -282,10 +284,10 @@ TEST_CASE("linker: parameter names swapped between the units are a link error") 
   // second in the other.
   const auto [rc, err, text] = link_units({
       {"a.o",
-       "unsigned char put(unsigned int w, unsigned char a, "
+       "unsigned char put(register unsigned int w, unsigned char a, "
        "unsigned char b) { return w + a - b; }"},
       {"b.o",
-       "unsigned char put(unsigned int w, unsigned char b, "
+       "unsigned char put(register unsigned int w, unsigned char b, "
        "unsigned char a);"
        " int main(void) { return put(0, 4, 3); }"},
   });
@@ -297,7 +299,7 @@ TEST_CASE("linker: swapped names of different sizes don't collide") {
   // `n` and `c` swap, but one is 1 byte and the other 2, so their
   // symbols (`__zpabi_put__n` and `__zpabi_put__n_0`) differ.
   const auto [rc, err, text] =
-      link_with("unsigned char put(unsigned int w, unsigned char n, int c);");
+      link_with("unsigned char put(register unsigned int w, unsigned char n, int c);");
   REQUIRE_MESSAGE(rc == 0, err);
   check_bound_like_definition(text, {
                                         {"__zpabi_put__n", "__zpabi_put__c"},
@@ -307,7 +309,7 @@ TEST_CASE("linker: swapped names of different sizes don't collide") {
 
 TEST_CASE("linker: parameters of different sizes in the two units are a link error") {
   const auto [rc, err, text] =
-      link_with("unsigned char put(unsigned int w, unsigned char c, long n);");
+      link_with("unsigned char put(register unsigned int w, unsigned char c, long n);");
   CHECK(rc == 1);
   CHECK(suite::contains(err, "parameter byte"));
 }

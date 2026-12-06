@@ -90,11 +90,9 @@ main:
    LDA   __local_main__3
    CLC
    ADC   #$01
-   STA   __local_main__1
-   LDA   __local_main__2
-   ADC   #$00
-   STA   __local_main__x+1
-   LDA   __local_main__1
+   BCC   .carry_inc@1
+   INC   __local_main__x+1
+.carry_inc@1:
    STA   __local_main__x
    LDA   __local_main__2
    BNE   .jcmp_skip@4
@@ -122,11 +120,9 @@ main:
    LDA   __local_main__3
    SEC
    SBC   #$01
-   STA   __local_main__1
-   LDA   __local_main__2
-   SBC   #$00
-   STA   __local_main__x+1
-   LDA   __local_main__1
+   BCS   .carry_inc@2
+   DEC   __local_main__x+1
+.carry_inc@2:
    STA   __local_main__x
    LDA   __local_main__2
    BNE   .jcmp_skip@6
@@ -268,7 +264,7 @@ main:
    STA   __local_main__1
    LDA   HARGS+23
    STA   __local_main__0
-   LDA   __local_main__7
+   LDA   HARGS+16
    LDY   #$00
    STA   (__local_main__8),Y
    LDA   __local_main__6

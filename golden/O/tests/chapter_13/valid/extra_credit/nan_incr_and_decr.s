@@ -101,21 +101,6 @@ main:
    STA   __local_main__3
    LDA   HARGS+23
    STA   __local_main__2
-   LDA   __local_main__9
-   STA   __zpabi_double_isnan__d_0
-   LDA   __local_main__8
-   STA   __zpabi_double_isnan__d_1
-   LDA   __local_main__7
-   STA   __zpabi_double_isnan__d_2
-   LDA   __local_main__6
-   STA   __zpabi_double_isnan__d_3
-   LDA   __local_main__5
-   STA   __zpabi_double_isnan__d_4
-   LDA   __local_main__4
-   STA   __zpabi_double_isnan__d_5
-   LDA   __local_main__3
-   STA   __zpabi_double_isnan__d_6
-   LDA   __local_main__2
    JSR   main@run1
    STX   __local_main__0
    ORA   __local_main__0
@@ -157,21 +142,6 @@ main:
    STA   __local_main__11
    LDA   HARGS+23
    STA   __local_main__10
-   LDA   __local_main__17
-   STA   __zpabi_double_isnan__d_0
-   LDA   __local_main__16
-   STA   __zpabi_double_isnan__d_1
-   LDA   __local_main__15
-   STA   __zpabi_double_isnan__d_2
-   LDA   __local_main__14
-   STA   __zpabi_double_isnan__d_3
-   LDA   __local_main__13
-   STA   __zpabi_double_isnan__d_4
-   LDA   __local_main__12
-   STA   __zpabi_double_isnan__d_5
-   LDA   __local_main__11
-   STA   __zpabi_double_isnan__d_6
-   LDA   __local_main__10
    JSR   main@run1
    STX   __local_main__0
    ORA   __local_main__0
@@ -226,7 +196,8 @@ main:
    LDA   __local_main__11
    STA   __zpabi_double_isnan__d_6
    LDA   __local_main__10
-   JSR   main@run1
+   STA   __zpabi_double_isnan__d_7
+   JSR   double_isnan
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@2
@@ -249,7 +220,8 @@ main:
    LDA   __local_main__3
    STA   __zpabi_double_isnan__d_6
    LDA   __local_main__2
-   JSR   main@run1
+   STA   __zpabi_double_isnan__d_7
+   JSR   double_isnan
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@3
@@ -272,6 +244,21 @@ main@run2:
 main@run1:
    SUBROUTINE
 
+   LDA   HARGS+16
+   STA   __zpabi_double_isnan__d_0
+   LDA   HARGS+17
+   STA   __zpabi_double_isnan__d_1
+   LDA   HARGS+18
+   STA   __zpabi_double_isnan__d_2
+   LDA   HARGS+19
+   STA   __zpabi_double_isnan__d_3
+   LDA   HARGS+20
+   STA   __zpabi_double_isnan__d_4
+   LDA   HARGS+21
+   STA   __zpabi_double_isnan__d_5
+   LDA   HARGS+22
+   STA   __zpabi_double_isnan__d_6
+   LDA   HARGS+23
    STA   __zpabi_double_isnan__d_7
    JMP   double_isnan
 

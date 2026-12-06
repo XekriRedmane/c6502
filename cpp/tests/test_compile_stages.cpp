@@ -197,8 +197,8 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 
 ; @zp-link-meta-begin
-; def f params= locals=__local_f__0 indirect=false in_cycle=false
-; ext put params=__zpabi_put__0 param_regs=A
+; def f params= locals=__local_f__0 indirect=false in_cycle=false nz=true
+; ext put params=__zpabi_put__0 param_regs=A nz=true
 ; call f -> put
 ; item f section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0

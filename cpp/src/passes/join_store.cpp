@@ -9,6 +9,7 @@
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
+#include "passes/asm_operands.h"
 #include "passes/slot_prefix.h"
 
 namespace c6502::passes {
@@ -79,7 +80,7 @@ bool names_label(const ir::Type_instruction& ins, const std::set<std::string>& n
     return names.count(b->target) > 0;
   }
   if (const auto* t = as<ir::JumpTable>(ins)) {
-    for (const auto& target : t->targets) {
+    for (const auto& target : table_labels(*t)) {
       if (names.count(target) > 0) {
         return true;
       }

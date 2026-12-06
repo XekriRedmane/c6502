@@ -6,35 +6,35 @@ z4	EQU	$26
 z5	EQU	$28
 g1	EQU	$2A
 g2	EQU	$2C
-__zpabi_f14__p16	EQU	$80
-__zpabi_f14__p17_0	EQU	$81
-__zpabi_f14__p17_1	EQU	$82
-__zpabi_f8__p10_0	EQU	$83
-__zpabi_f8__p10_1	EQU	$84
-__zpabi_mix__v_0	EQU	$85
-__zpabi_mix__v_1	EQU	$86
-__zpabi_mix__v_2	EQU	$87
-__zpabi_mix__v_3	EQU	$88
-__local_f14__l19	EQU	$89
-__local_f14__0	EQU	$8A
-__local_main__1	EQU	$8A
-__local_f14__1	EQU	$8B
-__local_main__2	EQU	$8B
-__local_f14__2	EQU	$8C
-__local_main__3	EQU	$8C
-__local_f14__3	EQU	$8D
-__local_main__4	EQU	$8D
-__local_f14__4	EQU	$8E
-__local_main__5	EQU	$8E
-__local_f14__5	EQU	$8F
-__local_main__6	EQU	$8F
-__local_f14__6	EQU	$90
-__local_main__7	EQU	$90
-__local_f14__i21	EQU	$91
-__local_main__8	EQU	$91
-__local_main__w25	EQU	$93
+__zpabi_f14__p17_0	EQU	$80
+__zpabi_f14__p17_1	EQU	$81
+__zpabi_f8__p10_0	EQU	$82
+__zpabi_f8__p10_1	EQU	$83
+__zpabi_mix__v_0	EQU	$84
+__zpabi_mix__v_1	EQU	$85
+__zpabi_mix__v_2	EQU	$86
+__zpabi_mix__v_3	EQU	$87
+__local_f14__l19	EQU	$88
+__local_f14__0	EQU	$89
+__local_main__1	EQU	$89
+__local_f14__1	EQU	$8A
+__local_main__2	EQU	$8A
+__local_f14__2	EQU	$8B
+__local_main__3	EQU	$8B
+__local_f14__3	EQU	$8C
+__local_main__4	EQU	$8C
+__local_f14__4	EQU	$8D
+__local_main__5	EQU	$8D
+__local_f14__5	EQU	$8E
+__local_main__6	EQU	$8E
+__local_f14__6	EQU	$8F
+__local_main__7	EQU	$8F
+__local_f14__i21	EQU	$90
+__local_main__8	EQU	$90
+__local_f14__p16	EQU	$92
+__local_main__w25	EQU	$92
+__local_main__l22	EQU	$93
 __local_f8__0	EQU	$94
-__local_main__l22	EQU	$94
 __local_f8__p9_1	EQU	$96
 __local_f8__p9_0	EQU	$97
 __local_f8__4	EQU	$9A
@@ -44,7 +44,7 @@ __local_mix__2	EQU	$9D
 __local_mix__3	EQU	$9E
 
 ; @zp-link-meta-begin
-; def f14 params=__zpabi_f14__p15_0,__zpabi_f14__p15_1,__zpabi_f14__p16,__zpabi_f14__p17_0,__zpabi_f14__p17_1 locals=__local_f14__l19,__local_f14__0,__local_f14__1,__local_f14__2,__local_f14__3,__local_f14__4,__local_f14__5,__local_f14__6,__local_f14__i21,__local_f14__7,__local_f14__8 indirect=false in_cycle=false param_regs=A,X,,,
+; def f14 params=__zpabi_f14__p15_0,__zpabi_f14__p15_1,__zpabi_f14__p16,__zpabi_f14__p17_0,__zpabi_f14__p17_1 locals=__local_f14__l19,__local_f14__0,__local_f14__1,__local_f14__2,__local_f14__3,__local_f14__4,__local_f14__5,__local_f14__6,__local_f14__i21,__local_f14__7,__local_f14__p16,__local_f14__8 indirect=false in_cycle=false param_regs=A,X,Y,, nz=true
 ; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p10_0,__zpabi_f8__p10_1 locals=__local_f8__0,__local_f8__1,__local_f8__p9_1,__local_f8__p9_0,__local_f8__2,__local_f8__3,__local_f8__4 indirect=false in_cycle=false param_regs=A,X,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
@@ -98,11 +98,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1
@@ -333,6 +331,7 @@ f8@run2:
 f14:
    SUBROUTINE
 
+   STY   __local_f14__p16
    LDA   #$7F
    STA   __local_f14__l19
    LDA   #$00
@@ -415,25 +414,23 @@ f14:
    DEC   __local_f14__i21
    JMP   .loop@0_start
 .loop@0_break:
+   LDA   ga6+26
+   STA   __local_f14__6
+   LDA   ga6+27
+   STA   __local_f14__5
+   LDA   ga6+28
+   STA   __local_f14__4
+   LDA   ga6+29
+   STA   __local_f14__3
+   LDA   ga6+30
+   STA   __local_f14__2
+   LDA   ga6+31
+   STA   __local_f14__1
    LDA   ga6+24
-   LDX   ga6+25
-   STX   __local_f14__i21
-   LDX   ga6+26
-   STX   __local_f14__6
-   LDX   ga6+27
-   STX   __local_f14__5
-   LDX   ga6+28
-   STX   __local_f14__4
-   LDX   ga6+29
-   STX   __local_f14__3
-   LDX   ga6+30
-   STX   __local_f14__2
-   LDX   ga6+31
-   STX   __local_f14__1
    CLC
    ADC   gs7+1
    STA   __local_f14__0
-   LDA   __local_f14__i21
+   LDA   ga6+25
    ADC   gs7+2
    BCC   .carry_inc@2
    INC   __local_f14__6
@@ -511,7 +508,7 @@ f14:
    CLC
    ADC   __local_f14__l19
    STA   @9.s20
-   LDA   __zpabi_f14__p16
+   LDA   __local_f14__p16
    RTS
 
 main:

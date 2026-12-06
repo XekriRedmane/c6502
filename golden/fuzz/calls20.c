@@ -1,14 +1,14 @@
 unsigned char g0 = 83;
 int g1 = 6;
-bool f3(unsigned char p0, register unsigned int p1, unsigned int p2, int * pp) {
+bool f3(int * pp, unsigned char p0, register unsigned int p1, unsigned int p2) {
     signed char l0 = p1;
     *pp += (int)(g1);
     return (~((p1) || (7)));
 }
-unsigned long f2(register unsigned _BitInt(6) p0, unsigned char p1) {
+static unsigned long f2(register unsigned _BitInt(6) p0, unsigned char p1) {
     int l0 = (((~p1)) / ((p0) | 1));
     int box3 = (int)(l0);
-    l0 ^= f3(100, ((p0) / ((2) | 1)), ((l0) < (p0)), &box3);
+    l0 ^= f3(&box3, 100, ((p0) / ((2) | 1)), ((l0) < (p0)));
     l0 += box3;
     return ((((p0) % ((l0) | 1))) | (((p0) ^ (p1))));
 }
@@ -18,11 +18,11 @@ unsigned long f2(register unsigned _BitInt(6) p0, unsigned char p1) {
     l1 ^= f2(((g1) && (p0)), g1);
     g1 += l1;
     int box3 = (int)(l0);
-    if (f3(((p0) <= (p1)), ((unsigned _BitInt(64))(7)), g1, &box3)) l1 += 3; else l1 ^= 5;
+    if (f3(&box3, ((p0) <= (p1)), ((unsigned _BitInt(64))(7)), g1)) l1 += 3; else l1 ^= 5;
     l1 += box3;
     return ((g0) ^ (100));
 }
-[[c6502::return_bool_in_carry]] bool f0(unsigned long p0) {
+[[c6502::return_bool_in_carry]] static bool f0(unsigned long p0) {
     long l0 = ((((p0) + (g0))) > (((g0) % ((p0) | 1))));
     unsigned long l1 = ((long)(((255) && (g1))));
     return ((l0) % ((((g1) || (100))) | 1));

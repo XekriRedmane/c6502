@@ -7,10 +7,11 @@ struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 128;
 signed char g1 = 155;
 long g2 = 62;
-unsigned long f5(signed char p0, long p1, unsigned long p2, unsigned char p3) {
+unsigned long f5(signed char p0, long p1, unsigned long p2, unsigned char p3, unsigned char py) {
     unsigned int l0 = p0;
     unsigned int l1 = (!100);
     int l2 = ((p3) + (((32767) >> ((g2) & 7))));
+    l0 += py + (((g2) >> ((p2) & 7)));
     return p1;
 }
 bool f4(unsigned int p0, register unsigned int p1, long p2, unsigned int p3) {
@@ -20,20 +21,21 @@ bool f4(unsigned int p0, register unsigned int p1, long p2, unsigned int p3) {
     register unsigned char ry = (unsigned char)(l0);
     return ((((g0) <= (7))) > (((signed char)(l0))));
 }
-long f3(unsigned char p0) {
+long f3(unsigned char p0, unsigned char py) {
     unsigned char l0 = ((((g1) == (g1))) > (((g1) != (g1))));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += py + (((255) || (32767)));
     l0 ^= f4(((p0) & (100)), g0, 3, ((p0) | (p0)));
     g1 += l0;
     return ((((g0) - (ry))) * (((7) != (p0))));
 }
-struct s3 f2(signed char p0, int p1, signed char p2, int * pp) {
+struct s3 f2(int * pp, signed char p0, int p1, signed char p2) {
     long l0 = (((~p1)) / ((((unsigned long)(p1))) | 1));
     unsigned int l1 = ((((l0) << ((p2) & 7))) == (((g0) < (p0))));
     unsigned char l2 = p1;
     *pp += (int)(((l2) | (l1)));
-    unsigned long (*fp)(signed char, long, unsigned long, unsigned char) = f5;
-    for (int it = 0; it < 3; it++) l2 += (fp(p2, (((*pp)) > (32767)), ((g1) >= (p1)), ((l0) & (p1)))) + it;
+    unsigned long (*fp)(signed char, long, unsigned long, unsigned char, unsigned char) = f5;
+    for (int it = 0; it < 3; it++) l2 += (fp(p2, (((*pp)) > (32767)), ((g1) >= (p1)), ((l0) & (p1)), ((unsigned int)(l1)))) + it;
     g1 += l2;
     struct s3 r;
     r.a = (int)(p1);
@@ -50,7 +52,7 @@ struct s1 f1(int * pp) {
     r.a = (unsigned char)(((3) & (ry)));
     return r;
 }
-unsigned long f0(register unsigned int p0, long p1) {
+static unsigned long f0(register unsigned int p0, long p1) {
     int l0 = p0;
     l0 ^= f4(((p1) << ((g0) & 7)), ((p1) || (0)), ((1000) <= (p0)), ((p0) % ((3) | 1)));
     g0 += l0;

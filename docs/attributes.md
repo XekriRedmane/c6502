@@ -84,14 +84,18 @@ stack in main memory that the compiler manages with the `SSP` and `FP`
 pointers. That works for every function, but every argument costs
 several instructions to write and to read.
 
-A `zp_abi` function takes its arguments in the A and X registers and
-in zero page instead. When its declaration names no register and no
-address for any parameter, its leading integer and pointer parameters
-arrive in A and then X, as many whole parameters as fit in the two
-registers, and the rest in zero page. So `f(uint8_t a, uint8_t b)`
-takes `a` in A and `b` in X, and `f(const char *s)` takes the low byte
-of `s` in A and the high byte in X. `main` takes its parameters in
-zero page.
+A `zp_abi` function takes its arguments in the A, X, and Y registers
+and in zero page instead. When its declaration names no register and
+no address for any parameter, its leading integer and pointer
+parameters arrive in A and then X, as many whole parameters as fit in
+the two registers, the first one-byte integer parameter after them in
+Y, and the rest in zero page. So `f(uint8_t a, uint8_t b)` takes `a`
+in A and `b` in X, `f(const char *s)` takes the low byte of `s` in A
+and the high byte in X, and `f(const char *s, uint8_t n)` takes `n`
+in Y. A `static` function takes a parameter in Y only when that makes
+it and its calls smaller ([calling_conventions.md](calling_conventions.md),
+"Arguments in A, X, Y, and zero-page bytes"). `main` takes its
+parameters in zero page.
 
 When the declaration has `register` parameters, they alone go in
 registers, and the others in zero page. The first `register` byte
@@ -141,10 +145,12 @@ read_sector:
    JMP   RWTS
 ```
 
-Y is the one register that only a parameter naming it gets. A
-`register` parameter without the attribute still goes in A, then X,
-skipping a register another parameter names, so `register uint8_t k`
-next to an `in_xy` parameter arrives in A. A function the compiler
+A parameter of a routine at a fixed address, or of a function whose
+declaration names a register or an address for any parameter,
+arrives in Y only when it names Y. A `register` parameter without the
+attribute still goes in A, then X, skipping a register another
+parameter names, so `register uint8_t k` next to an `in_xy` parameter
+arrives in A. A function the compiler
 compiles can take parameters this way too. It copies each one into a
 local as it starts, which stays in the register when the body allows
 and is in its zero-page pool otherwise, so a register parameter takes

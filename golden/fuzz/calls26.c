@@ -13,7 +13,7 @@ long f3(unsigned int p0, int p1, unsigned char p2) {
     unsigned char l2 = ((((l0) <= (l1))) & (((p0) - (l1))));
     return l0;
 }
-struct s4 f2(register unsigned char p0, int * pp) {
+static struct s4 f2(register unsigned char p0, int * pp) {
     unsigned char l0 = p0;
     signed char l1 = ((long)(g2));
     signed char l2 = ((((l1) / ((p0) | 1))) <= (((g0) <= (32767))));
@@ -26,9 +26,10 @@ struct s4 f2(register unsigned char p0, int * pp) {
     r.b = (int)((((!(*pp))) && (l0)));
     return r;
 }
-struct s5 f1(unsigned long p0, register unsigned char p1, unsigned long p2) {
+struct s5 f1(unsigned long p0, register unsigned char p1, unsigned long p2, unsigned char py) {
     unsigned long l0 = ((((p2) != (7))) & (((p0) >> ((g1) & 7))));
     long l1 = 7;
+    l0 += py + (g2);
     int box2 = (int)(l0);
     l0 ^= (f2(((g2) >> ((l1) & 7)), &box2)).b;
     l0 += box2;
@@ -40,8 +41,9 @@ struct s5 f1(unsigned long p0, register unsigned char p1, unsigned long p2) {
     r.c = (int)(((g0) | (((7) * (g1)))));
     return r;
 }
-signed char f0(long p0, register unsigned char p1, unsigned long p2, unsigned int p3) {
+signed char f0(long p0, register unsigned char p1, unsigned long p2, unsigned int p3, unsigned char py) {
     int l0 = g1;
+    l0 += py + (((0) << ((p2) & 7)));
     int box2 = (int)(l0);
     struct s4 t1 = f2(((p3) & (p1)), &box2);
     l0 ^= ((long)t1.a + (long)t1.b);
@@ -51,7 +53,7 @@ signed char f0(long p0, register unsigned char p1, unsigned long p2, unsigned in
     return ((((unsigned long)(g2))) & (100));
 }
 int main(void) {
-    long r = (long)f0(178, 187, 123, 71);
+    long r = (long)f0(178, 187, 123, 71, 256);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));
 }

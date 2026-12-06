@@ -41,11 +41,9 @@ main:
 .if_end@0:
    LDA   y
    AND   #$FB
-   LDX   y+1
-   STX   __local_main__0
    EOR   #$0C
    STA   __local_main__1
-   LDA   __local_main__0
+   LDA   y+1
    ASL
    ROR   y+1
    LDA   __local_main__1

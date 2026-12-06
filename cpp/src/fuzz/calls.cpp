@@ -245,6 +245,26 @@ GeneratedProgram make_program(Int seed) {
     }
   }
   if (any_aggregate) out.insert(out.begin(), kAggregateDecls);
+  // The choices that give a one-byte parameter the Y register come from
+  // a stream of their own as well. A function may lead with its pointer,
+  // which takes A and X, take an extra `unsigned char` parameter `py`
+  // after the others, or be `static`, in which case -O passes a parameter
+  // in Y only when that makes the function and its calls smaller.
+  py_random::Random yrng(seed * 49979687 + 11);
+  Generator ygen(yrng, types);
+  std::set<int> internal;
+  std::set<int> with_py;
+  for (int i = 0; i < n; ++i) {
+    std::vector<Param>& params = sigs[i].params;
+    if (has_pointer(params) && yrng.random() < 0.5) {
+      std::rotate(params.begin(), params.end() - 1, params.end());
+    }
+    if (yrng.random() < 0.3) {
+      params.push_back({"unsigned char", "py"});
+      with_py.insert(i);
+    }
+    if (yrng.random() < 0.3) internal.insert(i);
+  }
   Generator sgen(srng, types);
   int n_temps = 0;
 
@@ -259,7 +279,7 @@ GeneratedProgram make_program(Int seed) {
     int reg_bytes = 0;
     for (const Param& p : params) {
       std::string q;
-      if (reg_ok(i) && p.type != kPointer && reg_bytes + size.at(p.type) <= 2 &&
+      if (reg_ok(i) && p.type != kPointer && p.name != "py" && reg_bytes + size.at(p.type) <= 2 &&
           rng.random() < 0.4) {
         q = "register ";
         reg_bytes += size.at(p.type);
@@ -269,7 +289,7 @@ GeneratedProgram make_program(Int seed) {
     std::vector<std::string> body;
     std::vector<std::string> vars;
     for (const Param& p : params) {
-      if (p.type != kPointer) vars.push_back(p.name);
+      if (p.type != kPointer && p.name != "py") vars.push_back(p.name);
     }
     vars.insert(vars.end(), globals.begin(), globals.end());
     const int n_locals = static_cast<int>(rng.randint(1, 4));
@@ -286,6 +306,9 @@ GeneratedProgram make_program(Int seed) {
       body.push_back("    *pp += (int)(" + gen.expr(vars, 1) + ");");
       vars.push_back("(*pp)");
     }
+    if (with_py.count(i) != 0) {
+      body.push_back("    l0 += py + (" + ygen.expr(vars, 1) + ");");
+    }
     for (int j : calls[i]) {
       const std::string fj = "f" + std::to_string(j);
       const std::vector<Param>& cparams = sigs[j].params;
@@ -293,7 +316,11 @@ GeneratedProgram make_program(Int seed) {
       const std::string box = "box" + std::to_string(j);
       if (needs_box) body.push_back("    int " + box + " = (int)(l0);");
       std::vector<std::string> args;
-      for (const Param& p : cparams) args.push_back(p.type == kPointer ? "&" + box : gen.expr(vars, 1));
+      for (const Param& p : cparams) {
+        args.push_back(p.type == kPointer ? "&" + box
+                       : p.name == "py"   ? ygen.expr(vars, 1)
+                                          : gen.expr(vars, 1));
+      }
       std::string call = fj + "(" + join(args, ", ") + ")";
       if (pointer_called(j)) {
         std::vector<std::string> ptypes;
@@ -359,7 +386,9 @@ GeneratedProgram make_program(Int seed) {
     }
     const std::string attr = marked.count(i) != 0 ? "[[c6502::return_bool_in_carry]] " : "";
     const std::string params_text = decl.empty() ? "void" : join(decl, ", ");
-    lines.push_back(attr + sigs[i].ret + " f" + std::to_string(i) + "(" + params_text + ") {");
+    const std::string linkage = internal.count(i) != 0 ? "static " : "";
+    lines.push_back(attr + linkage + sigs[i].ret + " f" + std::to_string(i) + "(" + params_text +
+                    ") {");
     lines.insert(lines.end(), body.begin(), body.end());
     lines.push_back("}");
   }
@@ -370,6 +399,8 @@ GeneratedProgram make_program(Int seed) {
     if (p.type == kPointer) {
       pre.push_back("    int mbox = 5;");
       margs.push_back("&mbox");
+    } else if (p.name == "py") {
+      margs.push_back(decimal(yrng.randint(0, 300)));
     } else {
       margs.push_back(decimal(rng.randint(0, 300)));
     }

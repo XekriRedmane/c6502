@@ -5,8 +5,6 @@ DPTR	EQU	$24
 __local_add_chars__c2	EQU	$80
 __local_test_for_loop_char__s	EQU	$80
 __zpabi_and_char__i_0	EQU	$80
-__zpabi_sub_char_from_pointer__idx	EQU	$80
-__zpabi_subscript_char__idx	EQU	$80
 __local_le__c1	EQU	$81
 __local_test_for_loop_char__counter	EQU	$81
 __zpabi_and_char__i_1	EQU	$81
@@ -16,10 +14,10 @@ __local_main__2	EQU	$84
 __local_main__3	EQU	$85
 __local_main__arr	EQU	$86
 __local_sub_char_from_pointer__ptr_0	EQU	$8E
-__local_subscript_char__0	EQU	$8E
-__local_sub_char_from_pointer__0	EQU	$8F
-__local_subscript_char__1	EQU	$8F
-__local_sub_char_from_pointer__1	EQU	$90
+__local_subscript_char__idx	EQU	$8E
+__local_sub_char_from_pointer__idx	EQU	$8F
+__local_subscript_char__0	EQU	$8F
+__local_sub_char_from_pointer__0	EQU	$90
 __local_subscript_char__ptr_0	EQU	$90
 
 ; @zp-link-meta-begin
@@ -29,8 +27,8 @@ __local_subscript_char__ptr_0	EQU	$90
 ; def le params=__zpabi_le__c1,__zpabi_le__c2 locals=__local_le__c2,__local_le__c1 indirect=false in_cycle=false param_regs=A,X
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__arr,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11 indirect=false in_cycle=false
 ; def or_char params=__zpabi_or_char__c1,__zpabi_or_char__c2 locals=__local_or_char__c2,__local_or_char__c1 indirect=false in_cycle=false param_regs=A,X
-; def sub_char_from_pointer params=__zpabi_sub_char_from_pointer__ptr_0,__zpabi_sub_char_from_pointer__ptr_1,__zpabi_sub_char_from_pointer__idx locals=__local_sub_char_from_pointer__ptr_0,__local_sub_char_from_pointer__0,__local_sub_char_from_pointer__1,__local_sub_char_from_pointer__ptr_1 indirect=false in_cycle=false param_regs=A,X,
-; def subscript_char params=__zpabi_subscript_char__ptr_0,__zpabi_subscript_char__ptr_1,__zpabi_subscript_char__idx locals=__local_subscript_char__0,__local_subscript_char__1,__local_subscript_char__ptr_0,__local_subscript_char__ptr_1 indirect=false in_cycle=false param_regs=A,X,
+; def sub_char_from_pointer params=__zpabi_sub_char_from_pointer__ptr_0,__zpabi_sub_char_from_pointer__ptr_1,__zpabi_sub_char_from_pointer__idx locals=__local_sub_char_from_pointer__ptr_0,__local_sub_char_from_pointer__idx,__local_sub_char_from_pointer__0,__local_sub_char_from_pointer__ptr_1 indirect=false in_cycle=false param_regs=A,X,Y
+; def subscript_char params=__zpabi_subscript_char__ptr_0,__zpabi_subscript_char__ptr_1,__zpabi_subscript_char__idx locals=__local_subscript_char__idx,__local_subscript_char__0,__local_subscript_char__ptr_0,__local_subscript_char__ptr_1 indirect=false in_cycle=false param_regs=A,X,Y
 ; def test_for_loop_char params= locals=__local_test_for_loop_char__s,__local_test_for_loop_char__counter indirect=false in_cycle=false
 ; call main -> add_chars
 ; call main -> and_char
@@ -91,48 +89,47 @@ subscript_char:
    SUBROUTINE
 
    STA   __local_subscript_char__ptr_0
-   LDA   __zpabi_subscript_char__idx
+   TYA
    ASL
-   STA   __local_subscript_char__1
+   STA   __local_subscript_char__0
    LDA   #$00
    ROL
-   STA   __local_subscript_char__0
+   STA   __local_subscript_char__idx
    LDA   __local_subscript_char__ptr_0
    CLC
-   ADC   __local_subscript_char__1
-   STA   __local_subscript_char__1
-   TXA
    ADC   __local_subscript_char__0
+   STA   __local_subscript_char__0
+   TXA
+   ADC   __local_subscript_char__idx
    STA   __local_subscript_char__ptr_0
    LDY   #$01
-   LDA   (__local_subscript_char__1),Y
+   LDA   (__local_subscript_char__0),Y
    TAX
    DEY
-   LDA   (__local_subscript_char__1),Y
+   LDA   (__local_subscript_char__0),Y
    RTS
 
 sub_char_from_pointer:
    SUBROUTINE
 
    STA   __local_sub_char_from_pointer__ptr_0
-   LDA   __zpabi_sub_char_from_pointer__idx
+   STY   __local_sub_char_from_pointer__idx
+   TYA
    BMI   .sx_neg@0
    LDA   #$00
    BEQ   .sx_done@1
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_sub_char_from_pointer__1
-   LDA   __zpabi_sub_char_from_pointer__idx
-   ASL
+   ASL   __local_sub_char_from_pointer__idx
+   ROL
    STA   __local_sub_char_from_pointer__0
-   ROL   __local_sub_char_from_pointer__1
    LDA   __local_sub_char_from_pointer__ptr_0
    SEC
-   SBC   __local_sub_char_from_pointer__0
+   SBC   __local_sub_char_from_pointer__idx
    STA   __local_sub_char_from_pointer__ptr_0
    TXA
-   SBC   __local_sub_char_from_pointer__1
+   SBC   __local_sub_char_from_pointer__0
    TAX
    LDA   __local_sub_char_from_pointer__ptr_0
    RTS
@@ -266,10 +263,9 @@ main:
    INY
    STY   __local_main__arr+6
    STA   __local_main__arr+7
-   LDA   #$02
-   STA   __zpabi_subscript_char__idx
-   LDX   #>__local_main__arr
    LDA   #<__local_main__arr
+   LDX   #>__local_main__arr
+   LDY   #$02
    JSR   subscript_char
    STA   __local_main__1
    TXA
@@ -287,14 +283,11 @@ main:
    LDA   #<__local_main__arr
    CLC
    ADC   #$02
-   STA   __local_main__0
    BCC   .carry_inc@0
    INC   __local_main__2
 .carry_inc@0:
-   LDA   #$01
-   STA   __zpabi_sub_char_from_pointer__idx
    LDX   __local_main__2
-   LDA   __local_main__0
+   LDY   #$01
    JSR   sub_char_from_pointer
    STA   __local_main__3
    TXA

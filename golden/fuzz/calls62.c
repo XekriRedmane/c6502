@@ -8,7 +8,7 @@ unsigned char f3(void) {
     l2 += rec(3, (int)(((100) * (255))));
     return ((((l3) || (l0))) > (((unsigned int)(l2))));
 }
-unsigned int f2(signed char p0, int p1, long p2, unsigned long p3, int * pp) {
+static unsigned int f2(signed char p0, int p1, long p2, unsigned long p3, int * pp) {
     signed char l0 = p0;
     int l1 = ((((7) && (p3))) >= (((p2) && (p1))));
     *pp += (int)(((p3) ^ (0)));
@@ -17,7 +17,7 @@ unsigned int f2(signed char p0, int p1, long p2, unsigned long p3, int * pp) {
     l0 += rec(3, (int)(((2) / ((l0) | 1))));
     return ((((p3) << ((p0) & 7))) << ((l1) & 7));
 }
-unsigned char f1(int * pp) {
+static unsigned char f1(int * pp) {
     unsigned long l0 = ((long)(((g0) % ((0) | 1))));
     unsigned long l1 = ((((g0) > (g0))) - (((0) && (l0))));
     *pp += (int)(((l1) / ((255) | 1)));
@@ -26,8 +26,9 @@ unsigned char f1(int * pp) {
     l0 += box2;
     return (*pp);
 }
-unsigned char f0(unsigned char p0, unsigned char p1, signed char p2, int p3) {
+unsigned char f0(unsigned char p0, unsigned char p1, signed char p2, int p3, unsigned char py) {
     unsigned long l0 = ((p3) != (((signed char)(p0))));
+    l0 += py + (p3);
     l0 ^= f3();
     g0 += l0;
     int box1 = (int)(l0);
@@ -38,7 +39,7 @@ unsigned char f0(unsigned char p0, unsigned char p1, signed char p2, int p3) {
     return p2;
 }
 int main(void) {
-    long r = (long)f0(254, 150, 43, 264);
+    long r = (long)f0(254, 150, 43, 264, 213);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));
 }

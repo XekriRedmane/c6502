@@ -278,10 +278,18 @@ struct Pair {
       const auto& ins = instrs[j];
       const Facts after = transfer(ins, *before[j]);
       std::vector<std::size_t> succ;
+      // A table's `return_to` follows a call, which leaves no facts.
+      std::optional<std::size_t> after_call;
       if (const auto* table = as<ir::JumpTable>(ins)) {
         for (const auto& x : table->targets) {
           if (const long k = labels.find(x); k >= 0) {
             succ.push_back(static_cast<std::size_t>(k));
+          }
+        }
+        if (table->return_to) {
+          if (const long k = labels.find(*table->return_to); k >= 0) {
+            after_call = static_cast<std::size_t>(k);
+            succ.push_back(*after_call);
           }
         }
       } else {
@@ -290,7 +298,7 @@ struct Pair {
       for (const std::size_t s : succ) {
         Facts state = after;
         if (const auto* label = as<ir::Label>(instrs[s]);
-            label != nullptr && named.contains(label->name)) {
+            s == after_call || (label != nullptr && named.contains(label->name))) {
           state = 0;
         }
         const std::optional<Facts> old = before[s];
@@ -429,6 +437,10 @@ std::optional<std::vector<ir::Type_instruction>> rewrite_pair(
       continue;
     }
     if (const auto* table = as<ir::JumpTable>(ins)) {
+      // The functions a `return_to` table calls may read `t`.
+      if (table->return_to) {
+        return std::nullopt;
+      }
       for (const auto& n : table->targets) {
         if (const long k = labels.find(n); k >= 0) {
           stack.push_back(static_cast<std::size_t>(k));

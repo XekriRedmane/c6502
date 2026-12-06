@@ -169,9 +169,9 @@ COUT1	EQU	$FDF0
 ; ext dump_buffer_to_printer params=
 ; ext dump_buffer_to_screen params=
 ; ext dump_buffer_with_more params=
-; ext get_alphabet params=
-; ext get_next_code_byte params=
-; ext get_next_code_byte2 params=
+; ext get_alphabet params= nz=true
+; ext get_next_code_byte params= nz=true
+; ext get_next_code_byte2 params= nz=true
 ; ext get_next_code_word params=
 ; ext get_next_zchar params= carry=true
 ; ext home params=
@@ -551,7 +551,6 @@ store_result:
    STX   __local_store_result__value_1
    JSR   get_next_code_byte
    STA   __local_store_result__0
-   ORA   #$00
    BNE   .if_else@7
    LDX   __local_store_result__value_1
    LDA   __local_store_result__value_0
@@ -577,7 +576,6 @@ get_var_content:
    SUBROUTINE
 
    JSR   get_next_code_byte
-   ORA   #$00
    BNE   .if_end@8
    JMP   pop
 .if_end@8:
@@ -1182,8 +1180,8 @@ do_var:
    TXA
    JMP   store_result
 .i0_if_end@20:
-   LDA   FRAME_STACK_COUNT
    LDX   Z_PC
+   LDA   FRAME_STACK_COUNT
    JSR   push
    LDX   FRAME_Z_SP+1
    LDA   FRAME_Z_SP
@@ -1205,17 +1203,17 @@ do_var:
    STA   Z_PC+2
    JSR   get_next_code_byte
    STA   __local_do_var__1
-   ORA   #$00
    BEQ   .i0_if_end@21
    LDY   #$00
    STY   __local_do_var__args
    STA   __local_do_var__i
 .i0_loop@1_start:
    LDX   __local_do_var__args
-   LDA   LOCAL_ZVARS,X
-   STA   __local_do_var__0
    LDA   LOCAL_ZVARS+1,X
-   LDX   __local_do_var__0
+   STA   __local_do_var__n
+   LDA   LOCAL_ZVARS,X
+   TAX
+   LDA   __local_do_var__n
    JSR   push
    JSR   get_next_code_byte
    STA   __local_do_var__0

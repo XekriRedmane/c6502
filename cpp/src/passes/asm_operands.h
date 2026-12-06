@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string>
 #include <type_traits>
 #include <variant>
 #include <vector>
@@ -65,6 +66,16 @@ void for_each_operand(const asm_ast::Type_instruction& instr, Fn&& fn) {
         }
       },
       instr);
+}
+
+// Returns the names a table's dispatch can go to, which are its targets
+// and its `return_to`, where a target that is a function returns.
+inline std::vector<std::string> table_labels(const asm_ast::JumpTable& table) {
+  std::vector<std::string> out = table.targets;
+  if (table.return_to) {
+    out.push_back(*table.return_to);
+  }
+  return out;
 }
 
 }  // namespace c6502::passes

@@ -16,18 +16,19 @@ signed char f5(int * pp) {
     l0 += rec(3, (int)(((g0) * (l2))));
     return ((g1) | (((l0) & (255))));
 }
-int f4(unsigned char p0, register unsigned int p1) {
+int f4(unsigned char p0, register unsigned int p1, unsigned char py) {
     unsigned long l0 = ((g1) != (((p1) * (g1))));
     unsigned int l1 = g2;
     signed char l2 = ((p1) >> ((((p1) ^ (g0))) & 7));
     unsigned long l3 = ((((100) | (p0))) <= (((long)(g2))));
+    l0 += py + (((g0) * (p1)));
     return g2;
 }
 unsigned int f3(long p0) {
     int l0 = ((((g1) > (g0))) || (g0));
     unsigned char l1 = ((g0) / ((2) | 1));
     long l2 = ((((l0) ^ (g0))) % ((((g2) + (g1))) | 1));
-    l0 ^= f4(p0, ((p0) % ((1000) | 1)));
+    l0 ^= f4(p0, ((p0) % ((1000) | 1)), ((g2) == (l1)));
     g2 += l0;
     int box5 = (int)(l0);
     signed char (*fp)(int *) = f5;
@@ -59,9 +60,10 @@ unsigned long f2(unsigned char p0) {
     l0 += rec(3, (int)(g1));
     return p2;
 }
-struct s5 f0(signed char p0, long p1, long p2, signed char p3) {
+struct s5 f0(signed char p0, long p1, long p2, signed char p3, unsigned char py) {
     int l0 = ((((g0) << ((2) & 7))) + (p0));
     signed char l1 = ((signed char)(((signed char)(p0))));
+    l0 += py + (0);
     l0 += rec(3, (int)(3));
     struct s5 r;
     r.a = (long)(g1);
@@ -70,7 +72,7 @@ struct s5 f0(signed char p0, long p1, long p2, signed char p3) {
     return r;
 }
 int main(void) {
-    struct s5 m = f0(258, 285, 218, 13);
+    struct s5 m = f0(258, 285, 218, 13, 154);
     long r = ((long)m.a + (long)m.b + (long)m.c);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));

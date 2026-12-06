@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
@@ -239,6 +240,28 @@ long find_a_producer(const InstrVec& instrs, std::size_t i) {
   return -1;
 }
 
+// Returns the index of the load into `reg` (X or Y) that the store at
+// `i` stores, in the same block, or -1 when something else may have
+// written `reg` last.
+long find_index_producer(const InstrVec& instrs, std::size_t i, const ir::Type_reg& reg) {
+  for (long k = static_cast<long>(i) - 1; k >= 0; --k) {
+    const ir::Type_instruction& instr = instrs[static_cast<std::size_t>(k)];
+    if (is_block_boundary(instr)) {
+      return -1;
+    }
+    if (const auto* mov = as<ir::Mov>(instr)) {
+      const auto* dst = as<ir::Reg>(mov->dst);
+      if (dst != nullptr && dst->reg.index() == reg.index()) {
+        return isa<ir::Reg>(mov->src) ? -1 : k;
+      }
+    }
+    if (writes_reg(instr, reg) || (isa<ir::X>(reg) ? kills_x(instr) : kills_y(instr))) {
+      return -1;
+    }
+  }
+  return -1;
+}
+
 std::optional<std::pair<ir::Type_operand, std::size_t>> classify_stage_def(
     const InstrVec& instrs, std::size_t i) {
   const auto* defn = as<ir::Mov>(instrs[i]);
@@ -251,6 +274,17 @@ std::optional<std::pair<ir::Type_operand, std::size_t>> classify_stage_def(
   }
   if (is_recomputable_shape(defn->src)) {
     return std::make_pair(defn->src, i);
+  }
+  if (const auto* reg = as<ir::Reg>(defn->src); reg != nullptr && !isa<ir::A>(reg->reg)) {
+    const long prod_idx = find_index_producer(instrs, i, reg->reg);
+    if (prod_idx < 0) {
+      return std::nullopt;
+    }
+    const auto& producer = std::get<ir::Mov>(instrs[static_cast<std::size_t>(prod_idx)]);
+    if (producer.is_volatile || !is_recomputable_shape(producer.src)) {
+      return std::nullopt;
+    }
+    return std::make_pair(producer.src, static_cast<std::size_t>(prod_idx));
   }
   if (is_reg_a(defn->src)) {
     const long prod_idx = find_a_producer(instrs, i);
@@ -287,15 +321,13 @@ class Pass {
  private:
   static NameSet collect_unaliased_statics(const ir::Program& prog);
 
-  void rewrite_uses(InstrVec& out, const NameSet& writable) const;
+  void rewrite_uses(InstrVec& out, const std::string& fn_name) const;
   std::vector<std::size_t> eligible_uses(const InstrVec& out, std::size_t i,
                                          const ir::Type_operand& recomp,
                                          std::size_t range_start,
-                                         const std::string& local_name,
-                                         const NameSet& writable) const;
+                                         const std::string& local_name) const;
   bool can_remat(const ir::Type_operand& recomp, const InstrVec& instrs,
-                 std::size_t def_idx, std::size_t use_idx,
-                 const NameSet& writable) const;
+                 std::size_t def_idx, std::size_t use_idx) const;
   bool store_may_reach(const ir::Type_operand& dst,
                        const ir::Type_operand& recomp) const;
   bool is_zero_page_name(const std::string& name) const;
@@ -498,21 +530,29 @@ bool Pass::store_may_reach(const ir::Type_operand& dst,
   return may_alias(dst, recomp, ctx_);
 }
 
+// Returns whether a store to `dst` may change the byte `recomp` reads,
+// when both name the same object: always for an element indexed by a
+// register, and for two plain bytes only at the same offset.
+bool writes_same_byte(const ir::Type_operand& dst, const ir::Type_operand& recomp) {
+  if (!isa<ir::Data, ir::IndexedData>(dst) || operand_name(dst) != operand_name(recomp)) {
+    return false;
+  }
+  const auto* a = as<ir::Data>(dst);
+  const auto* b = as<ir::Data>(recomp);
+  return a == nullptr || b == nullptr || a->offset == b->offset;
+}
+
 bool Pass::can_remat(const ir::Type_operand& recomp, const InstrVec& instrs,
-                     std::size_t def_idx, std::size_t use_idx,
-                     const NameSet& writable) const {
+                     std::size_t def_idx, std::size_t use_idx) const {
   if (isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(recomp)) {
     return true;
   }
   if (!isa<ir::Data, ir::IndexedData>(recomp)) {
     return false;
   }
-  if (writable.find(operand_name(recomp)) != writable.end()) {
-    return false;
-  }
   for (std::size_t k = def_idx + 1; k < use_idx; ++k) {
     for (const auto& dst : dsts_of(instrs[k])) {
-      if (store_may_reach(dst, recomp)) {
+      if (store_may_reach(dst, recomp) || writes_same_byte(dst, recomp)) {
         return false;
       }
     }
@@ -540,8 +580,7 @@ bool Pass::can_remat(const ir::Type_operand& recomp, const InstrVec& instrs,
 std::vector<std::size_t> Pass::eligible_uses(const InstrVec& out, std::size_t i,
                                              const ir::Type_operand& recomp,
                                              std::size_t range_start,
-                                             const std::string& local_name,
-                                             const NameSet& writable) const {
+                                             const std::string& local_name) const {
   std::vector<std::size_t> uses;
   const auto* indexed = as<ir::IndexedData>(recomp);
   for (std::size_t j = i + 1; j < out.size(); ++j) {
@@ -561,7 +600,7 @@ std::vector<std::size_t> Pass::eligible_uses(const InstrVec& out, std::size_t i,
         continue;
       }
     }
-    if (!can_remat(recomp, out, range_start, j, writable)) {
+    if (!can_remat(recomp, out, range_start, j)) {
       break;
     }
     uses.push_back(j);
@@ -569,7 +608,10 @@ std::vector<std::size_t> Pass::eligible_uses(const InstrVec& out, std::size_t i,
   return uses;
 }
 
-void Pass::rewrite_uses(InstrVec& out, const NameSet& writable) const {
+void Pass::rewrite_uses(InstrVec& out, const std::string& fn_name) const {
+  // The indices of the staging stores that the rewrite leaves with no
+  // reader.
+  std::set<std::size_t> dead;
   for (std::size_t i = 0; i < out.size(); ++i) {
     const auto stage = classify_stage_def(out, i);
     if (!stage) {
@@ -578,18 +620,51 @@ void Pass::rewrite_uses(InstrVec& out, const NameSet& writable) const {
     const auto& [recomp, range_start] = *stage;
     const std::string local_name = std::get<ir::Data>(std::get<ir::Mov>(out[i]).dst).name;
     const std::vector<std::size_t> uses =
-        eligible_uses(out, i, recomp, range_start, local_name, writable);
+        eligible_uses(out, i, recomp, range_start, local_name);
     if (uses.empty()) {
       continue;
     }
-    if (costs_more(recomp, local_name) && !store_dies(out, uses, local_name)) {
+    // A read of the source takes a byte more than a read of the slot,
+    // which the store's two bytes pay for only when the store goes.
+    const bool dearer = costs_more(recomp, local_name) && !store_dies(out, uses, local_name);
+    if (dearer && uses.size() > kMaxDearerReads) {
       continue;
     }
+    InstrVec reads;
     for (const std::size_t j : uses) {
-      auto& cur = std::get<ir::Mov>(out[j]);
+      reads.push_back(out[j]);
+      const auto& cur = std::get<ir::Mov>(out[j]);
       out[j] = ir::Mov{.src = recomp, .dst = cur.dst, .is_volatile = cur.is_volatile};
     }
+    if (!dearer) {
+      continue;
+    }
+    // Other reads of the slot remain, so the rewrite stands only when no
+    // path from the store reads the slot before storing to it again, and
+    // the store is then dropped.
+    if (asm_dead_store::mem_dead_after(out, i, ir::Data{.name = local_name, .offset = 0}, ctx_,
+                                       fn_name, &slots_)) {
+      dead.insert(i);
+    } else {
+      for (std::size_t k = 0; k < uses.size(); ++k) {
+        out[uses[k]] = reads[k];
+      }
+    }
   }
+  if (dead.empty()) {
+    return;
+  }
+  InstrVec kept;
+  kept.reserve(out.size());
+  for (std::size_t i = 0; i < out.size(); ++i) {
+    if (!dead.contains(i)) {
+      kept.push_back(std::move(out[i]));
+    } else if (const auto& mov = std::get<ir::Mov>(out[i]); !isa<ir::Reg>(mov.src)) {
+      // `LDA src; STA slot` leaves A holding `src`.
+      kept.push_back(ir::Mov{.src = mov.src, .dst = ir::Reg{.reg = ir::A{}}, .is_volatile = false});
+    }
+  }
+  out = std::move(kept);
 }
 
 InstrVec Pass::drop_dead_stage_dsts(InstrVec instrs) const {
@@ -620,16 +695,8 @@ InstrVec Pass::drop_dead_stage_dsts(InstrVec instrs) const {
 }
 
 void Pass::rewrite_function(ir::Function& fn) const {
-  NameSet writable;
-  for (const auto& instr : fn.instructions) {
-    for (const auto& dst : dsts_of(instr)) {
-      if (isa<ir::Data, ir::IndexedData>(dst)) {
-        writable.insert(operand_name(dst));
-      }
-    }
-  }
   InstrVec out = fn.instructions;
-  rewrite_uses(out, writable);
+  rewrite_uses(out, fn.name);
   fn.instructions = drop_dead_stage_dsts(std::move(out));
 }
 

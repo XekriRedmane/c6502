@@ -53,7 +53,7 @@ __local_mix__2	EQU	$9E
 __local_mix__3	EQU	$9F
 
 ; @zp-link-meta-begin
-; def f15 params=__zpabi_f15__pp16_0,__zpabi_f15__pp16_1 locals=__local_f15__l17,__local_f15__0,__local_f15__1,__local_f15__2,__local_f15__3,__local_f15__4,__local_f15__5,__local_f15__6,__local_f15__i20,__local_f15__pp16,__local_f15__7 indirect=false in_cycle=false param_regs=A,X
+; def f15 params=__zpabi_f15__pp16_0,__zpabi_f15__pp16_1 locals=__local_f15__l17,__local_f15__0,__local_f15__1,__local_f15__2,__local_f15__3,__local_f15__4,__local_f15__5,__local_f15__6,__local_f15__i20,__local_f15__pp16,__local_f15__7 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def f8 params= locals=__local_f8__0,__local_f8__1,__local_f8__2,__local_f8__3,__local_f8__w14 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
@@ -104,11 +104,9 @@ mix:
    LDA   #$00
    ROL
    ORA   __local_mix__2
-   LDX   __local_mix__3
-   STX   __local_mix__0
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__0
+   LDA   __local_mix__3
    EOR   __zpabi_mix__v_1
    STA   __local_mix__0
    LDA   __local_mix__1

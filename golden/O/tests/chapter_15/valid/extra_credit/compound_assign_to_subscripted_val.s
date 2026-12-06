@@ -116,20 +116,14 @@ main:
    LDA   HARGS+23
    STA   HARGS+7
    JSR   d2ul
-   LDA   HARGS+9
-   STA   __local_main__2
-   LDA   HARGS+10
-   STA   __local_main__1
-   LDA   HARGS+11
-   STA   __local_main__0
    LDX   __local_main__4
    LDA   HARGS+8
    STA   unsigned_arr,X
-   LDA   __local_main__2
+   LDA   HARGS+9
    STA   unsigned_arr+1,X
-   LDA   __local_main__1
+   LDA   HARGS+10
    STA   unsigned_arr+2,X
-   LDA   __local_main__0
+   LDA   HARGS+11
    STA   unsigned_arr+3,X
    LDA   idx
    ASL
@@ -330,16 +324,14 @@ main:
    STA   __local_main__2
    LDA   HARGS+14
    STA   __local_main__1
-   LDA   HARGS+15
-   STA   __local_main__0
    LDX   __local_main__4
-   LDA   __local_main__3
+   LDA   HARGS+12
    STA   unsigned_arr,X
-   LDA   __local_main__2
+   LDA   HARGS+13
    STA   unsigned_arr+1,X
-   LDA   __local_main__1
+   LDA   HARGS+14
    STA   unsigned_arr+2,X
-   LDA   __local_main__0
+   LDA   HARGS+15
    STA   unsigned_arr+3,X
    BNE   .jcmp_skip@5
    LDA   __local_main__1
@@ -374,13 +366,13 @@ main:
    LDA   #$06
    RTS
 .if_end@5:
+   LDA   unsigned_arr+5
+   STA   __local_main__2
+   LDA   unsigned_arr+6
+   STA   __local_main__1
+   LDA   unsigned_arr+7
+   STA   __local_main__0
    LDA   unsigned_arr+4
-   LDX   unsigned_arr+5
-   STX   __local_main__2
-   LDX   unsigned_arr+6
-   STX   __local_main__1
-   LDX   unsigned_arr+7
-   STX   __local_main__0
    ORA   __local_main__2
    ORA   __local_main__1
    ORA   __local_main__0

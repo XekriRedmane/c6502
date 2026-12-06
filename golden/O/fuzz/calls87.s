@@ -13,16 +13,16 @@ __zpabi_f1__p2_3	EQU	$85
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=true in_cycle=false
-; def f1 params=__zpabi_f1__p0,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3 locals= indirect=false in_cycle=false param_regs=A,,,,,,
+; def f1 params=__zpabi_f1__p0,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3 locals= indirect=false in_cycle=false param_regs=A,,,,,, nz=true
 ; def f2 params= locals= indirect=true in_cycle=false
 ; def f3 params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; call f0 -> f2
 ; call main -> f0
 ; item f3 section=.text local=false zero=false
-; item f2 section=.text local=false zero=false
+; item f2 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
-; item f0 section=.text local=false zero=false
+; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item g2 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
@@ -332,7 +332,7 @@ f1:
 f0:
    SUBROUTINE
 
-   ; prologue: 5 arg bytes, 7 local bytes, 7 callee-saved bytes
+   ; prologue: 6 arg bytes, 7 local bytes, 7 callee-saved bytes
    SEC
    LDA   SSP
    SBC   #$09
@@ -422,12 +422,12 @@ f0:
    ROL
    EOR   #$01
    LDY   #$00
-   STA   $C6
+   STA   $84
    TYA
    EOR   #$04
    SEC
    SBC   #$04
-   STA   $C5
+   STA   $83
    LDY   #$0A
    LDA   (FP),Y
    BMI   .sx_neg@7
@@ -465,7 +465,7 @@ f0:
    LDY   #$0A
    LDA   (FP),Y
    EOR   $80
-   STA   $C4
+   STA   $C6
    INY
    LDA   (FP),Y
    SEC
@@ -499,15 +499,41 @@ f0:
 .cmp_true@13:
    LDA   #$01
 .cmp_end@14:
-   STA   $81
    LDY   #$00
    STA   $C3
    TYA
    EOR   #$04
-   STA   $80
    SEC
    SBC   #$04
    STA   $C2
+   LDA   g2
+   STA   $81
+   LDA   g2+1
+   STA   $80
+   LDY   #$0F
+   LDA   (FP),Y
+   CLC
+   ADC   $81
+   STA   $81
+   LDA   #$00
+   ADC   $80
+   STA   $80
+   LDA   $84
+   CLC
+   ADC   $81
+   STA   $81
+   LDA   $83
+   ADC   $80
+   AND   #$07
+   STA   $80
+   LDA   $81
+   STA   $C5
+   LDA   $80
+   EOR   #$04
+   STA   $80
+   SEC
+   SBC   #$04
+   STA   $C4
    LDA   #<f3
    STA   $C0
    LDA   #>f3
@@ -539,7 +565,7 @@ f0:
    SEC
    SBC   #$04
    STA   $82
-   LDA   $C5
+   LDA   $C4
    BMI   .sx_neg@16
    LDA   #$00
    BEQ   .sx_done@17
@@ -548,11 +574,11 @@ f0:
 .sx_done@17:
    STA   $81
    STA   $80
-   LDA   $C6
+   LDA   $C5
    SEC
    LDY   #$0B
    SBC   (FP),Y
-   LDA   $C5
+   LDA   $C4
    INY
    SBC   (FP),Y
    LDA   $81
@@ -595,10 +621,10 @@ f0:
    JSR   icall
    STA   $81
    STX   $80
-   LDA   $C6
+   LDA   $C5
    EOR   $81
    STA   $83
-   LDA   $C5
+   LDA   $C4
    EOR   $80
    STA   $82
    BMI   .sx_neg@19
@@ -679,7 +705,7 @@ f0:
    LDA   $80
    LDY   #$01
    STA   (SSP),Y
-   LDA   $C4
+   LDA   $C6
    INY
    STA   (SSP),Y
    LDA   #$00
@@ -745,7 +771,7 @@ f0:
    STA   $C6
    CLC
    LDA   FP
-   ADC   #$0E
+   ADC   #$0F
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -791,7 +817,7 @@ main:
 
    SEC
    LDA   SSP
-   SBC   #$05
+   SBC   #$06
    STA   SSP
    LDA   SSP+1
    SBC   #$00
@@ -808,6 +834,9 @@ main:
    LDA   #$00
    INY
    STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   LDA   #$EA
    INY
    STA   (SSP),Y
    JSR   f0

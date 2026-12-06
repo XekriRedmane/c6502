@@ -57,7 +57,7 @@
     - DO_BRUN (through CALL_LOADED) and DO_QUIT jump through an
       address. Here each calls mlib_jump_to, which writes the address
       into the JMP instruction mlib_jmp at $B700 and calls it, because
-      c6502 can't link a call through a function pointer (system.h).
+      c6502 can't link a call through a function pointer (mlib.h).
       mlib_jmp is where the original's vector MLIB_MLI was.
 */
 #include "system.h"
@@ -419,8 +419,9 @@ uint8_t mlib_bsave(const void *addr, uint16_t len, const char *path)
     return epilogue(err);
 }
 
-/* TODO: compiler bug. u1system.ld places the section .mlib_jmp at
- * $B700, where system.h declares mlib_jmp_run, and system.h says why. */
+/* TODO: compiler bug. Each program's linker script places the section
+ * .mlib_jmp at $B700, where mlib.h declares mlib_jmp_run, and mlib.h
+ * says why. */
 struct jmp_instruction mlib_jmp [[c6502::section(".mlib_jmp")]] = { .opcode = 0x4C };
 
 void mlib_jump_to(void *target)

@@ -1,11 +1,12 @@
 /*
     intro.h -- what the units of U1.INTRO, the title sequence, share.
     That is the screen and the artwork they draw from, the actors'
-    state, the mailbox byte at $03CE, and the one call into the file
-    library that U1.SYSTEM installs.
+    state, and the mailbox byte at $03CE.
 
     U1.INTRO runs before the resident library (STUPH) and the engine
-    (MI.U1) are loaded, so it includes only apple2.h.
+    (MI.U1) are loaded, so it includes only apple2.h and mlib.h, the
+    file library that U1.SYSTEM installs, whose mlib_brun() runs
+    MAKE.INDATA and MI.U1.
 */
 #ifndef ULTIMA1_INTRO_H
 #define ULTIMA1_INTRO_H
@@ -13,6 +14,7 @@
 #include <stdint.h>
 
 #include "apple2.h"
+#include "mlib.h"
 
 /* ---- Memory and calls outside the program --------------------------------- */
 
@@ -25,18 +27,6 @@ extern uint8_t INTRO_FLAG [[c6502::address(0x03CE)]];
 /* The two bytes of the additive generator that paces the horse and
  * twinkles the star. INTRO_COLD seeds them with $C7, $55. */
 extern uint8_t ZP_RAND [[c6502::zeropage(0x4E)]][2];
-
-/*
-    Loads the BIN file named by path, a NUL-terminated ASCII string, at
-    the load address in its directory entry, and calls it. Returns true
-    (carry set) when the load failed. The vector is in the file library
-    that U1.SYSTEM installs at $B700. The original passes the name in
-    the bytes after its JSR, and the C passes a pointer to it in X (low
-    byte) and Y (high byte), so U1.SYSTEM's translation of the library
-    has to give the vector at $B70C this convention.
-*/
-[[c6502::zp_abi, c6502::return_bool_in_carry, c6502::address(0xB70C)]]
-bool MLIB_BRUN(const char *path [[c6502::in_xy]]);
 
 /* ---- The screen ----------------------------------------------------------- */
 

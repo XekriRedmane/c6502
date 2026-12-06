@@ -22,7 +22,7 @@ files share.
 
 | Program | Loaded at | What it is | C files | Header |
 |---|---|---|---|---|
-| `u1system` | `$2000` | The launcher, and the file library it installs at `$B700` | `system_*.c` | `system.h` |
+| `u1system` | `$2000` | The launcher, and the file library it installs at `$B700` | `system_*.c` | `system.h`, and `mlib.h` for the file library |
 | `u1intro` | `$0800` | The title and the main menu | `intro_*.c` | `intro.h` |
 | `makeindata` | `$1E00` | Builds the two title screens, then is discarded | `makeindata*.c` | `makeindata.h` |
 | `stuph` | `$0800` | The resident library: glyphs, blitters, keyboard, sound, random numbers, file loading | `stuph_*.c` | `stuph.h` |
@@ -35,6 +35,12 @@ declaration it lacks goes in the program's own header.
 `prodos_mli.asm` is the only assembly in the port, because the MLI
 takes its arguments from the bytes after its `JSR`, which C can't
 write.
+
+`mlib.h` declares the file library that U1.SYSTEM installs at
+`$B700`, and `system.h`, `stuph.h`, and `intro.h` include it, so a
+unit that includes `stuph.h` or `engine.h` reaches the library too.
+Every program that calls the library links its own copy of
+`system_mlib.o` and `prodos_mli.o` at `$B700`, as `mlib.h` explains.
 
 The boot block (`boot1`) and the data files (`mapchars`, `tcmaps`,
 `nif`) aren't translated. The data files are loaded at fixed

@@ -15,7 +15,7 @@
     the file after what comes before it, and the launcher copies each
     from its load address (__page1_load, __mlib_load) to its run
     address (__page1_start, __mlib_start) with MON_MOVE. The library's
-    section .mlib_jmp is at $B700, where system.h declares mlib_jmp_run.
+    section .mlib_jmp is at $B700, where mlib.h declares mlib_jmp_run.
 
     .rest takes what the script doesn't name, which is the linker's
     __zp_init. The linker writes it because .page1 and .mlib have load

@@ -22,6 +22,13 @@
     go in the engine's region, with everything else the script doesn't
     name.
 
+    The file library, system_mlib.o and prodos_mli.o, is linked in at
+    $B700 as u1system.ld places it, as a stand-in for the copy that
+    U1.SYSTEM installs there, because c6502 can't call the C functions
+    of a separately linked program (mlib.h). STUPH's own two MLI calls,
+    which allocate and free its interrupt handler, go through the
+    stand-in's prodos_mli.
+
     An overlay's script places these sections the same way and leaves
     out engine_boot.o, whose startup code would take the overlay's
     $8956.
@@ -38,6 +45,7 @@ MEMORY
     stuph (rwx) : ORIGIN = 0x15A0, LENGTH = 0x2000 - 0x15A0 + 117
     engine (rwx) : ORIGIN = 0x7006, LENGTH = 0x8956 - 0x7006 + 844
     boot (rwx) : ORIGIN = 0x8956, LENGTH = 0x89BD - 0x8956 + 15
+    mlib (rwx) : ORIGIN = 0xB700, LENGTH = 0xBB00 - 0xB700
 }
 
 SECTIONS
@@ -54,8 +62,13 @@ SECTIONS
         stuph_machine.o(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*)
         stuph_draw.o(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*)
         stuph_input.o(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*)
-        prodos_mli.o(.text)
     } > stuph
+
+    .mlib 0xB700 : {
+        system_mlib.o(.mlib_jmp)
+        system_mlib.o(.text .rodata .data .bss)
+        prodos_mli.o(.text)
+    } > mlib
 
     .miu1_entry 0x7000 : { engine_boot.o(.miu1_entry) }
     .quit_stub 0x7003 : { engine_modes.o(.quit_stub) }

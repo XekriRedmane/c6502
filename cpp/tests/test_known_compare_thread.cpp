@@ -38,8 +38,8 @@ TEST_CASE("tac_thread_known_compares: test_known_compare_thread.TestThreading.te
 }
 
 TEST_CASE("tac_thread_known_compares: a loop that only its own back edge reaches goes") {
-  // The `if` around the loop was decided false, so nothing reaches
-  // `.loop` but the loop's own jump. Left in, its read of `t` has no
+  // The `if` around the loop has been threaded to `.end`, so nothing
+  // reaches `.loop` but the loop's own jump. Left in, its read of `t` has no
   // definition (YARPGen seed 91170 under C6502_CHECK_IR=1).
   c6502::testing::check_stage_case(
       "tac_thread_known_compares",

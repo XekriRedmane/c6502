@@ -20,12 +20,13 @@
 // too, and the loop is entered at the body. `entry_state` evaluates
 // the test on the constants that the straight-line code in front of the
 // loop leaves in the registers and in memory, and `entry_fixup` checks
-// that the test writes no memory and reads no volatile byte, and that
-// the body finds what the test would have left: each register and flag
-// the test sets is dead at the body, or holds the same known value
-// before the test as after it. A known carry that differs is set with
-// a `CLC` or `SEC` in front of the body, 1 byte in place of the entry's
-// 2-byte branch or 3-byte `JMP`. A counted loop's body often starts by
+// that the test writes no memory and reads no volatile byte. Each
+// register the test writes, N and Z, and C must also be dead at the
+// body or hold the same known value before the test as after it, and
+// V, which the evaluation doesn't follow, must be dead. When C differs
+// and the test leaves a known carry, a `CLC` or `SEC` in front of the
+// body sets it, 1 byte in place of the entry's 2-byte branch or 3-byte
+// `JMP`. A counted loop's body often starts by
 // reading the counter the test left in A, which the code in front of
 // the loop has just stored from A, and adds to it with the carry the
 // test's `BCC` left clear.

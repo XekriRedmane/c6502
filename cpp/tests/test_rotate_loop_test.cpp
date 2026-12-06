@@ -104,10 +104,10 @@ TEST_CASE("rotate_loop_test reads the entry value from memory") {
 }
 
 TEST_CASE("rotate_loop_test enters at a body that reads what the test leaves") {
-  // `x = 0; while (x != 11) ... t + x ...`: the body adds to the A the
-  // test loaded, which A already holds from the store of 0, and with
-  // the carry the compare clears, which a CLC gives in place of the
-  // entry jump.
+  // The loop is `i = 0; while (i != 11) i = t + i;`. The body adds `t`
+  // to the `i` that the test loaded into A, which A already holds from
+  // the store of 0, with the carry that the compare clears, so a `CLC`
+  // takes the place of the entry jump.
   const Instrs test = {mov(data("i"), kA), ir::Compare{.left = kA, .right = imm(11)}};
   const Instrs body = {ir::Add{.src = data("t"), .dst = kA}, mov(kA, data("i"))};
   const Instrs out = run(loop({mov(imm(0), kA), mov(kA, data("i"))}, test, body));

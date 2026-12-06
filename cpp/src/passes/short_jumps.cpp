@@ -23,12 +23,13 @@
 // The rewrite reads flags that instructions before the `JMP` set, which
 // the code generator doesn't otherwise do (cpp/src/passes/CLAUDE.md).
 // The passes after this one move code into other functions whole, and
-// a `JSR` and an `RTS` leave the flags, so they keep what the branch
-// reads. A call counts as forgetting every flag, so no branch reads the
-// N and Z of a call whose callee promises them (nz_return.h). The
-// promise's check takes a branch to fall through as well as to go, so
-// a `JMP` becomes a branch only where that extra way leaves the check's
-// states as they were (`keeps_nz_walks`).
+// a `JSR` and an `RTS` leave the flags, so those passes keep the flags
+// the branch reads. A call counts as forgetting every flag, so no
+// branch reads the N and Z of a call whose callee promises them
+// (nz_return.h). The promise's check takes a branch to fall through as
+// well as to go. When the branches that the flags allow make the check
+// fail, a `JMP` becomes a branch only where that extra way leaves the
+// check's states as they were (`keeps_nz_walks`).
 #include "passes/short_jumps.h"
 
 #include <cstddef>
@@ -169,15 +170,16 @@ Instructions drop_dead_stubs(Instructions instrs) {
   return out;
 }
 
-// What `apply_y_peephole` knows of Y in the emitted text, which decides
-// whether it drops an `LDY #k`: a value from 0 to 255, nothing (after a
-// label, a `JSR`, or a `TAY`), or a value the walk here doesn't follow
-// (after the `LDY #off` of an operand's setup).
+// What `apply_y_peephole` has recorded of Y in the emitted text, which
+// decides whether it drops an `LDY #k`. It is a value from 0 to 255,
+// nothing (after a label, a `JSR`, or a `TAY`), or a value the walk
+// here doesn't follow (after the `LDY #off` of an operand's setup).
 constexpr int kYFree = -1;
 constexpr int kYOpaque = -2;
 
 // What the flags N, Z, C, and V hold before an instruction, each empty
-// when it isn't known, and what the emitter knows of Y there.
+// when it isn't known, and what `apply_y_peephole` has recorded of Y
+// there.
 struct Known {
   std::optional<bool> n;
   std::optional<bool> z;
@@ -226,9 +228,10 @@ bool plain_operand(const ir::Type_operand& op) {
   return isa<ir::Reg, ir::Data, ir::ZP, ir::IndexedData>(op);
 }
 
-// Returns what the emitter knows of Y after `ins`, which neither loads Y
-// with a constant nor steps it, given `y` before it. An instruction the
-// walk doesn't know to leave Y alone may emit an `LDY #k` of its own.
+// Returns what `apply_y_peephole` has recorded of Y after `ins`, which
+// neither loads Y with a constant nor steps it, given `y` before it. An
+// instruction that the walk doesn't list as leaving Y alone may emit an
+// `LDY #k` of its own.
 int y_after(int y, const ir::Type_instruction& ins) {
   if (sets_up_y(ins)) {
     return kYOpaque;
@@ -237,8 +240,8 @@ int y_after(int y, const ir::Type_instruction& ins) {
     return kYFree;
   }
   if (const auto* mov = as<ir::Mov>(ins)) {
-    // `TAY`, `TXA; TAY`, `LDY m`, and `LDY #<name` give the emitter
-    // nothing to follow.
+    // `TAY`, `TXA; TAY`, `LDY m`, and `LDY #<name` leave
+    // `apply_y_peephole` with no value of Y.
     return is_reg_y(mov->dst) ? kYFree : y;
   }
   if (kills_y(ins)) {
@@ -262,22 +265,22 @@ Known after(const Known& k, const ir::Type_instruction& ins) {
   const auto* dec = as<ir::Dec>(ins);
   const ir::Type_operand* step_dst = inc != nullptr ? &inc->dst : dec != nullptr ? &dec->dst
                                                                                   : nullptr;
-  // N and Z.
   const ir::Imm* imm = mov != nullptr ? as<ir::Imm>(mov->src) : nullptr;
   std::optional<int> loaded;
   bool keep_nz = false;
   if (imm != nullptr && is_reg_y(mov->dst)) {
     const int value = static_cast<int>(asdl::floor_mod(imm->value, 256));
-    // The emitter drops the `LDY` when it knows Y holds `value`, and
-    // writes an `LDY`, `INY`, or `DEY` that sets N and Z from `value`
-    // otherwise.
+    // `apply_y_peephole` drops the `LDY` when its record of Y holds
+    // `value`, and otherwise writes an `LDY`, `INY`, or `DEY` that sets
+    // N and Z from `value`.
     if (k.y == value) {
       keep_nz = true;
     } else if (k.y != kYOpaque) {
       loaded = value;
     }
   } else if (imm != nullptr && (isa<ir::Reg>(mov->dst) || isa<ir::Data, ir::ZP>(mov->dst))) {
-    // A constant goes into memory as `LDA #k; STA m`.
+    // A constant goes into A or X as `LDA #k` or `LDX #k`, and into
+    // memory as `LDA #k; STA m`.
     loaded = static_cast<int>(asdl::floor_mod(imm->value, 256));
   } else if (mov != nullptr) {
     keep_nz = !sets_flags(ins);
@@ -291,8 +294,8 @@ Known after(const Known& k, const ir::Type_instruction& ins) {
     out.n = k.n;
     out.z = k.z;
   }
-  // C. `INC`, `DEC`, and the transfers leave it, and only the plain
-  // operands are sure to be written without an `ADC` or a `SBC`.
+  // `INC`, `DEC`, and the transfers leave C, but only a step of a plain
+  // operand is sure to be written without an `ADC` or a `SBC`.
   const bool plain_step = step_dst != nullptr && plain_operand(*step_dst);
   if (isa<ir::SetCarry>(ins)) {
     out.c = true;
@@ -302,8 +305,7 @@ Known after(const Known& k, const ir::Type_instruction& ins) {
                                 ir::Pop>(ins)) {
     out.c = k.c;
   }
-  // V. Only `ADC`, `SBC`, `BIT`, `CLV`, and code that calls out change
-  // it.
+  // Only `ADC`, `SBC`, `BIT`, `CLV`, and code that calls out change V.
   bool plain_shift = false;
   std::visit(
       [&](const auto& i) {
@@ -320,7 +322,6 @@ Known after(const Known& k, const ir::Type_instruction& ins) {
           ir::Push, ir::Pop>(ins)) {
     out.v = k.v;
   }
-  // Y.
   if (imm != nullptr && is_reg_y(mov->dst)) {
     out.y = static_cast<int>(asdl::floor_mod(imm->value, 256));
   } else if (step_dst != nullptr && is_reg_y(*step_dst)) {
@@ -439,9 +440,10 @@ std::optional<ir::Type_condition> always_taken(const Known& k) {
 // Returns whether a branch in place of the `JMP` at `k` leaves both
 // walks of `check_nz_returns` as they were. Those walks take a branch
 // to fall through as well, so the branch adds a way into the
-// instruction after it that no run takes. The way changes nothing when
-// it brings N and Z from A, or when the instruction after already has
-// them from something else.
+// instruction after it that no run takes. A way that brings N and Z
+// from A leaves the state of an instruction the walk reaches as it was,
+// and so does any way into an instruction that already has them from
+// something else.
 bool keeps_nz_walks(const NzStates& nz, std::size_t k) {
   if (k + 1 >= nz.size()) {
     return true;
@@ -498,9 +500,6 @@ asm_ast::Program apply_short_jumps(asm_ast::Program prog, const NameSet& promise
       fn->instructions = drop_dead_stubs(thread_to_tail_calls(fn->instructions));
     }
   }
-  // Every branch that the flags allow is taken when the promise still
-  // checks with them, and otherwise only those that `keeps_nz_walks`
-  // allows, which leave the check's verdict as it was.
   asm_ast::Program all = prog;
   for (auto& tl : all.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {

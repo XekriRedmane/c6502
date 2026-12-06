@@ -511,12 +511,12 @@ ir::Function thread(ir::Function fn, const SymbolTable& symbols) {
 
 bool is_terminator(IK k) { return k == IK::Jump || k == IK::Ret; }
 
-// Returns `instrs` without the instructions that no path from the
-// function's entry reaches, or none when every one is reached. A block
-// that only unreached jumps name goes too, such as the loop inside an
-// `if` whose test this pass decided is false, whose own back edge names
-// its label. The loop's uses of values defined before it would
-// otherwise be left with no definition.
+// Returns `instrs` without the labeled blocks that no path from the
+// function's entry reaches, or none when no block goes. A block that
+// only unreached jumps name goes too, such as the loop inside an `if`
+// whose test this pass threads to false, whose own back edge names its
+// label. The loop's uses of values defined before it would otherwise
+// be left with no definition.
 std::optional<Instrs> drop_unreached(const Instrs& instrs) {
   std::map<std::string, std::size_t, std::less<>> label_at;
   for (std::size_t k = 0; k < instrs.size(); ++k) {

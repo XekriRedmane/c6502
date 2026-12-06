@@ -89,10 +89,11 @@ changing the passes that the code doesn't show.
   flags. It takes a call to leave every flag unknown, so it never
   reads the N and Z of a promised call, and it adds and removes no
   instruction that sets a flag. `check_nz_returns` takes a branch to
-  fall through too, so `short_jumps` makes a branch only where the
-  path into the next instruction, which no run takes, leaves the
-  check's states as they were. `shared_tails` and `outline_runs` move
-  code whole, and `JSR` and `RTS` keep the flags.
+  fall through too. When the branches that the flags allow make that
+  check fail, `short_jumps` makes a branch only where the path into
+  the next instruction, which no run takes, leaves the check's states
+  as they were. `shared_tails` and `outline_runs` move code whole, and
+  `JSR` and `RTS` keep the flags.
 - A `(zp),Y` base is never named by another function's slot, since
   the linker may place that slot elsewhere (`Emitter::pick_symbol`
   in cpp/src/asm_emit.cpp). `asm_aliasing.through_slot_pointer` keeps

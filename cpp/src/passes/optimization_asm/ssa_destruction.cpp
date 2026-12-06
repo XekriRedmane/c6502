@@ -173,12 +173,13 @@ void rewrite_phi_pred_label(std::vector<ir::Type_instruction>& instrs,
 //     label `L_split` is made, the branch goes to it, and `Label(L_split);
 //     Jump(M_label)` goes right before the labels in front of M when
 //     the instruction before them doesn't fall through, so the block
-//     falls into M and `branch_to_next_drop` drops its jump. Otherwise
-//     it goes right after the branch, which is inverted to go to the
-//     label it fell through to, and failing that (when the fall-through
-//     edge is split too) at the end of the function. The moves go
-//     between the label and the jump later. At the end of the function
+//     falls into M and `branch_to_next_drop` drops its jump. Otherwise,
+//     when a label follows the branch, the fall-through edge isn't
+//     split too, and M has at most `kMaxInlineSplitMoves` `Phi`s, it
+//     goes right after the branch, which is inverted to go to that
+//     label. Failing both, it goes at the end of the function, where
 //     the block often takes a long branch to reach it and a `JMP` back.
+//     The moves go between the label and the jump later.
 //   - `Branch(cond, _)` followed in source order by `Label(M)`, so that
 //     M is the branch's fall-through. `Label(L_split)` goes between the
 //     branch and `Label(M)`, and the branch falls through into the new
@@ -253,14 +254,12 @@ ir::Function split_critical_edges_for_phi_merges(const ir::Function& fn) {
     const auto* next = branch_at + 1 < instrs.size() ? as<ir::Label>(instrs[branch_at + 1])
                                                      : nullptr;
     if (at > 0 && isa<ir::Jump, ir::Return, ir::Ret>(instrs[at - 1])) {
-      // In front of the merge.
     } else if (next != nullptr && !split_fall_through.contains(branch_at) &&
                phi_count(instrs, target_label) <= kMaxInlineSplitMoves) {
-      // Right after the branch, which goes around it on the opposite
-      // condition to the block it fell into, so the branch stays short
-      // and the block's jump back to M is short too. A block of many
-      // moves stays at the end, where it doesn't push the code after
-      // the branch out of other branches' reach.
+      // Next to the branch, both the inverted branch and the block's
+      // jump back to M stay short. A block of many moves goes at the end
+      // instead, where it doesn't push the code after the branch out of
+      // other branches' reach.
       const auto& branch = std::get<ir::Branch>(instrs[branch_at]);
       instrs[branch_at] = ir::Branch{.cond = inverted(branch.cond), .target = next->name};
       at = branch_at + 1;

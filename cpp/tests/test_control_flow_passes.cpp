@@ -349,10 +349,10 @@ TEST_CASE("short_jumps branches on a flag that every path to the JMP knows") {
 }
 
 TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
-  // `f` promises to return its byte with N and Z set from it. A `BNE`
-  // in place of the `JMP` after `LDX #1` would also fall through, in
-  // the eyes of `check_nz_returns`, into `.a` with N and Z from X, and
-  // the `RTS` there would then fail the check.
+  // `f` promises to return its byte with N and Z set from it. The walk
+  // of `check_nz_returns` takes a `BNE` in place of the `JMP` after
+  // `LDX #1` to fall through into `.a` with N and Z from X, and the
+  // `RTS` there would then fail the check.
   const NameSet promised = {"f"};
   const auto in = function(R"(
     Mov(Data("x" 0) Reg(A) false) Branch(EQ ".a") Mov(Imm(1) Reg(X) false)

@@ -288,11 +288,14 @@ std::optional<CallCase> call_case(const Instructions& instrs, const Place& p) {
   if (p.code + 1 >= instrs.size()) {
     return std::nullopt;
   }
+  // A call that takes a register argument stays a stub, and so does a
+  // jump that passes one, since the register walks at the dispatch
+  // would see neither read once the table names the function.
   const auto* call = as<ir::Call>(instrs[p.code]);
-  if (call == nullptr) {
+  if (call == nullptr || !call->reg_args.empty()) {
     return std::nullopt;
   }
-  if (const auto* jump = as<ir::Jump>(instrs[p.code + 1])) {
+  if (const auto* jump = as<ir::Jump>(instrs[p.code + 1]); jump != nullptr && jump->reg_args.empty()) {
     return CallCase{
         .callee = call->name, .resume = jump->target, .end = p.code + 2, .bytes = 6};
   }
@@ -321,8 +324,9 @@ constexpr long kTailCallStub = 3;
 // to the bytes they save, only when the stubs removed outweigh the
 // push and the pops. The callee starts with the X, Y, memory, and
 // stack depth that the stub's `JSR` gave it (A and the flags are dead
-// at every case), and returns to the same place in the same state, so
-// its calling convention doesn't matter.
+// at every case), and returns to the same place in the same state.
+// `call_case` takes no call with a register argument, which the
+// register walks wouldn't see in a function the table names.
 std::optional<Instructions> resume_through_table(const Instructions& instrs, std::size_t t,
                                                  asdl::Int& counter, long& saving_out) {
   const auto& table = std::get<ir::JumpTable>(instrs[t]);

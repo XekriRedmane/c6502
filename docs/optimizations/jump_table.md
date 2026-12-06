@@ -137,9 +137,15 @@ table:
 
 `f` starts with the same X, Y, memory, and hardware stack depth that
 the stub's `JSR` gave it, and returns to the same place in the same
-state, so neither its parameters nor the flags and registers it leaves
-matter. A is dead at every case, so its different value there doesn't
-matter either. A case that is `JSR f` followed by the label of `end`,
+state, so the flags and registers it leaves don't matter. A is dead at
+every case, so its different value there doesn't matter either. A
+call whose callee takes a parameter in X or Y (`reg_args` on the
+`Call`), and a `JMP end` that passes one to another function, keep
+their stub. The register walks of asm_liveness see a register read at
+a `JSR` in the function, but not one read by a function the table
+names, so a pass after this one, such as `apply_copy_through_index`,
+would take the register for dead at the dispatch and could overwrite
+the argument. A case that is `JSR f` followed by the label of `end`,
 such as a default that falls into the code after the switch, counts as
 a 3-byte stub.
 

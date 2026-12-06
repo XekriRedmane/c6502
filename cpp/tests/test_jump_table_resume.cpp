@@ -7,6 +7,8 @@
 #include "asm_text.h"
 #include "compile_case.h"
 #include "doctest.h"
+#include "passes/asm_context.h"
+#include "passes/copy_through_index.h"
 #include "passes/jump_table.h"
 #include "sim_case.h"
 
@@ -114,6 +116,68 @@ TEST_CASE("jump_tables counts a case that only jumps to a function as the stub s
   const std::string out = run(bodies);
   CHECK(out.find("JumpTable") != std::string::npos);
   CHECK(out.find("Pop") == std::string::npos);
+}
+
+// A zp_abi callee whose parameter is in X or Y reads that register at
+// its `JSR` (`Call.reg_args`). Named in the table, the call is no
+// longer in the function, so the register walks would find the
+// register dead at the dispatch, and a pass after the tables could
+// clobber it between where it's set and the dispatch.
+TEST_CASE("jump_tables keeps the stub of a case whose call reads X or Y") {
+  for (const char* reg : {"X", "Y"}) {
+    INFO(reg);
+    std::vector<std::string> bodies;
+    for (int k = 0; k < 9; ++k) {
+      bodies.push_back(k == 0 ? std::string("Call(\"f0\" [\"") + reg + "\"] []) Jump(\".brk\" [])"
+                              : call_case(k));
+    }
+    const std::string out = run(bodies);
+    CHECK(out.find(R"(["f0" )") == std::string::npos);
+    CHECK(out.find(std::string("Call(\"f0\" [\"") + reg + "\"] [])") != std::string::npos);
+  }
+}
+
+TEST_CASE("jump_tables keeps the register an argument of a case's call holds at the dispatch") {
+  // X holds f0's argument across the dispatch, while A is parked around
+  // a copy that copy_through_index would make through a dead X.
+  std::vector<std::string> bodies;
+  for (int k = 0; k < 9; ++k) {
+    bodies.push_back(k == 0 ? R"(Call("f0" ["X"] []) Jump(".brk" []))" : call_case(k));
+  }
+  const std::string text =
+      R"(Mov(Imm(5) Reg(X) false) Mov(Data("n" 0) Reg(A) false)
+         Mov(Reg(A) Data("__local_f__t" 0) false) Mov(Data("m" 0) Reg(A) false)
+         Mov(Reg(A) Data("d" 0) false) )" +
+      switch_of(bodies).replace(0, std::string(R"(Mov(Data("n" 0) Reg(A) false) )").size(),
+                                R"(Mov(Data("__local_f__t" 0) Reg(A) false) )");
+  const auto tables = c6502::passes::apply_jump_tables(program(text));
+  const std::string out = instructions(
+      c6502::passes::apply_copy_through_index(tables, c6502::passes::AsmContext{}));
+  CHECK(out.find(R"(Mov(Data("m" 0) Reg(X) false))") == std::string::npos);
+  CHECK(out.find(R"(Mov(Imm(5) Reg(X) false))") != std::string::npos);
+}
+
+TEST_CASE("jump_tables leaves a case that sets its call's argument register first as it is") {
+  std::vector<std::string> bodies;
+  for (int k = 0; k < 9; ++k) {
+    bodies.push_back(k == 0 ? R"(Mov(Imm(7) Reg(X) false) Call("f0" ["X"] []) Jump(".brk" []))"
+                            : call_case(k));
+  }
+  const std::string out = run(bodies);
+  CHECK(out.find("Mov(Imm(7) Reg(X) false)\nCall(\"f0\" [\"X\"] [])") != std::string::npos);
+  CHECK(out.find(R"(["f0" )") == std::string::npos);
+}
+
+TEST_CASE("jump_tables returns to no function that a register is passed to") {
+  // `JSR f; JMP g` with g reading X: through the table, the walk at the
+  // dispatch wouldn't see g's read, which f may leave X for.
+  std::vector<std::string> bodies;
+  for (int k = 0; k < 9; ++k) {
+    bodies.push_back("Call(\"f" + std::to_string(k) + R"(" [] ["X"]) Jump("g" ["X"]))");
+  }
+  const std::string out = run(bodies);
+  CHECK(out.find("JumpTable") != std::string::npos);
+  CHECK(out.find(R"(] "g")") == std::string::npos);
 }
 
 namespace c6502::suite {

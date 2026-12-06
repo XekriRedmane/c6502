@@ -63,7 +63,7 @@ int main(void) {
 TEST_CASE("jump_table sim: a wide switch whose cases are bytes tests its high bytes first") {
   // Each control below whose low byte matches a case and whose high
   // bytes aren't zero, such as 0x0101 or -255 (0xFF01), goes to the
-  // default. The four-case switches dispatch through a table.
+  // default, or past `pick_none`'s switch, which has none.
   const char* src = R"c(
 #include <stdint.h>
 uint8_t r[24];

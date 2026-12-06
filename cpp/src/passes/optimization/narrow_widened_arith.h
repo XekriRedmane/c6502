@@ -23,9 +23,11 @@ bool var_unchanged(const tac_ast::Var& var, std::size_t start, std::size_t end,
 // Returns `fn` with each `Truncate` of a wide Binary on promoted
 // operands replaced by the Binary at the Truncate's width, and each
 // `(x >> s) & M` with a mask of one byte computed from the bytes of x
-// that the mask keeps, or `fn` itself when nothing changes. Outside SSA form, or without a symbol table, it
-// returns `fn`. A wide operand read through a new Truncate adds the
-// temporary `<src>.lo1` or `<src>.lo2` to the symbols and the SSA names.
+// that the mask keeps, or `fn` itself when nothing changes. Outside SSA
+// form, or without a symbol table, it returns `fn`. A wide operand read
+// through a new Truncate adds the temporary `<src>.lo1` or `<src>.lo2`
+// to the symbols and the SSA names, and a rewritten AND adds its
+// temporaries as `<dst>.` followed by one letter.
 tac_ast::Function apply_narrow_widened_arith(tac_ast::Function fn,
                                              const framework::PassContext& ctx);
 

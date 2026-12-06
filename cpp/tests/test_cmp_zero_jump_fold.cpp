@@ -108,8 +108,8 @@ TEST_CASE("cmp_zero_jump_fold: a signed byte >= 0 is a branch on the sign") {
 }
 
 TEST_CASE("cmp_zero_jump_fold: a signed byte tested for 0 or ordered against a negative constant") {
-  // `dx == 0` tests the byte through its SignExtend, where the 2-byte
-  // test built the high byte from the sign (`.sx_neg`) and ORed it in.
+  // `sx == 0` tests the byte through its SignExtend. The 2-byte test
+  // would build the high byte from the sign (`.sx_neg`) and OR it in.
   // `sx < -10` reaches the jump while -10 is still a negation of 10, so
   // the jump's compare narrows only after the constant is folded.
   const std::string text = suite::codegen(R"(#include <stdint.h>

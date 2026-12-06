@@ -156,8 +156,8 @@ becomes a compare with 99 only after the static's read is folded.
 It then narrows to `CMP #$63; BCS` in place of a 16-bit signed
 compare. `sx < -10` on an `int8_t sx` reaches the jump while -10 is
 still a `Negate` of 10, and narrows to the signed byte compare `SEC;
-SBC #$F6` and the overflow test once the constant is folded, where
-the 2-byte compare built the high byte from the sign first.
+SBC #$F6` and the overflow test once the constant is folded. The
+2-byte compare would first build the high byte from the sign.
 
 Copy propagation doesn't remove such a `Copy` when something else
 reads the extend's result, since the `Copy` changes the signedness,
@@ -182,9 +182,9 @@ Within a fold, the operands narrow in three ways.
   operand is followed back through any chain of `ZeroExtend`s and
   `SignExtend`s, and the jump tests the narrowest source. Either
   extend of `x` is zero if and only if `x` is, so `if (dx == 0 && dy
-  == 0)` on two `int8_t`s is `LDA dx; BNE; LDA dy; BNE`, where the
-  2-byte test built each high byte from the sign with `BMI; LDA #$00;
-  BEQ; LDA #$FF` and ORed it with the low byte.
+  == 0)` on two `int8_t`s is `LDA dx; BNE; LDA dy; BNE`. The 2-byte
+  test would build each high byte from the sign with `BMI; LDA #$00;
+  BEQ; LDA #$FF` and OR it with the low byte.
 - Both operands narrow to one byte when one of them is the result
   of a `ZeroExtend` from a `char` or `unsigned char` variable, and
   the other is either the same kind of value or an integer constant

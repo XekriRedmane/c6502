@@ -144,10 +144,11 @@ in all.
 
 ## A wide shift masked to a byte
 
-`(x >> s) & M`, with a constant count `s` and a mask `M` from 1 to
-255, keeps bits `s` up to `s + bits(M)` of `x`. With `k = s / 8` and
-`r = s % 8`, those are bits `r` and up of byte `k`, and of byte `k +
-1` as well when `r + bits(M)` passes 8. The pass rewrites the AND
+Let `bits(M)` be the number of bits up to and including the highest
+set bit of `M`. `(x >> s) & M`, with a constant count `s` and a mask
+`M` from 1 to 255, keeps bits `s` to `s + bits(M) - 1` of `x`. With
+`k = s / 8` and `r = s % 8`, those are bits `r` and up of byte `k`,
+and of byte `k + 1` as well when `r + bits(M)` passes 8. The pass rewrites the AND
 (`narrow_masked_shift`) to take byte `k` with `Truncate(x >> 8k)`,
 which `tac_to_asm` lowers as a byte move, to shift that byte right by
 `r`, and to mask it. The result is extended back to the AND's width,
@@ -156,10 +157,10 @@ so that its readers are unchanged, and the comparison narrowing and
 byte. When two bytes are needed, they are truncated to 16 bits and
 shifted there, which the pass does only for an `x` of 4 or 8 bytes,
 when the 16-bit shift is inline and byte `k + 1` lies inside `x`.
-Every bit the result keeps lies inside `x`, so a signed `x` gives the
-same result. Its value is copied into the unsigned type of its width
-before the byte move, since a signed one would be a call that fills
-the sign bytes. The AND is left out when the mask keeps every bit
+Every bit the result keeps lies inside `x`, so the kept bits are the
+same whether `x` is signed or unsigned. A signed `x` is copied into
+the unsigned type of its width before the byte move, since a signed
+byte move would be a call that fills the sign bytes. The AND is left out when the mask keeps every bit
 that the shift of one byte leaves, as `0x0F` does after a shift by 4.
 
 ```c
@@ -168,11 +169,13 @@ if (((bcd >> 4) & 0x0F) != 0)
     digit((bcd >> 4) & 0x0F);
 ```
 
-The test and the argument each called `lsr32` with the four bytes of
-`bcd` copied into `HARGS`. After the rewrite, both read the low byte
-of `bcd`, and the code is `LDA bcd; LSR; LSR; LSR; LSR; BEQ end; JSR
-digit`. The shift stays when it has another reader, and CSE merges two
-masks of one shift, which read the same byte.
+Without the rewrite, the test and the argument each call `lsr32` with
+the four bytes of `bcd` copied into `HARGS`. After the rewrite, both
+read the low byte of `bcd`, and the code is `LDA bcd; LSR; LSR; LSR;
+LSR; BEQ end; JSR digit`. The shift stays when it has another reader.
+When CSE has left two masks reading one shift, as it does here, each
+mask is rewritten to read the byte, and a later CSE merges the two
+reads.
 
 ## What it leaves alone
 

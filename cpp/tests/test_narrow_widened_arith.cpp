@@ -70,8 +70,8 @@ int main(void) {
 TEST_CASE("narrow_widened_arith: a 32-bit shift masked to a nibble shifts one byte") {
   // The second digit is bits 4 to 7 of the low byte, which four `LSR`s
   // leave with nothing above them for the mask to clear. The test and
-  // the argument mask one shift, which CSE shares, and had called
-  // `lsr32`.
+  // the argument mask one shift, which CSE shares, and without the
+  // rewrite that shift is a call to `lsr32`.
   const std::string body = between(R"(#include <stdint.h>
 uint32_t bcd = 0x1234;
 uint8_t out[2];

@@ -207,9 +207,11 @@ These run in this order in each sweep of the fixed point.
     through ZeroExtend and SignExtend, and the ordering ops emit
     `JumpIfCmp(op, src1, src2)` for the per-byte compare-chain
     lowering. Operand narrowing through ZeroExtend folds `(uint8_t)i <
-    105` to the three instructions `LDA / CMP / BCS`, and through
-    SignExtend against a constant from -128 to 127 compares signed
-    bytes. Every narrowing reads the extend's source at the compare, so `extend_source_unchanged` requires an
+    105` to the three instructions `LDA / CMP / BCS`, and operand
+    narrowing through SignExtend, against another sign-extended byte or
+    a constant from -128 to 127, compares signed bytes. Every narrowing
+    reads the extend's source at the compare, so
+    `extend_source_unchanged` requires an
     SSA-renamed source, or else no label, jump, store, call, or write to
     the source between the extend and the compare. `kAndZero` uses the
     same check.
@@ -402,7 +404,7 @@ These run in this order in each sweep of the fixed point.
   volatile), or `int t = g + 1; h(); (uint8_t)t` would read `g` after
   `h` changed it. The Truncate's position is the one at which the walk
   calls the rewrite, since a global written by several Truncates has
-  another one as its last definition. It also rewrites `(x >> s) & M`,
+  another one as its last definition. The pass also rewrites `(x >> s) & M`,
   with a constant `s` and `M` from 1 to 255, as the one byte of `x`
   that the mask keeps (or two bytes shifted at 16 bits), extended to
   the AND's width, so a 32-bit BCD's second digit is four `LSR`s of

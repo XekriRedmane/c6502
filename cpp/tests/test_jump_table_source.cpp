@@ -56,8 +56,8 @@ int main(void) {
 TEST_CASE("jump_table: a 16-bit switch whose cases are bytes tests its high byte once") {
   // The switch jumps to the default when the high byte isn't 0, and
   // compares the low byte with each case, which makes a byte chain that
-  // a table takes. `bonus` tested the high byte again at each case
-  // (`.jcmp_skip`).
+  // a table takes. A 2-byte chain in `bonus` would test the high byte
+  // again at each case (`.jcmp_skip`).
   const std::string text = suite::codegen(R"(
 #include <stdint.h>
 uint8_t r[14];

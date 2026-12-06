@@ -296,10 +296,10 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
       // the body the switch's base label, so the `_break` suffix
       // matches. The type checker made each case's value a constant of
       // the promoted control type, so the comparisons are at one width.
-      // When every case fits in a byte, a control above 255 jumps to the
-      // default first, and the comparisons are of the control's low
-      // byte, so a compare chain tests the high bytes once and not at
-      // each case.
+      // When `byte_switch_type` accepts the switch, a control above 255
+      // takes that same final jump before any case is compared, and each
+      // case is compared with the control's low byte, so the compare
+      // chain tests the high bytes once.
       const auto& s = std::get<c99::SwitchStmt>(stmt);
       const std::string brk = break_label(s.label);
       const std::string fallback = s.default_label ? *s.default_label : brk;

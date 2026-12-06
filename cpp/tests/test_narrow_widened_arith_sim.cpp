@@ -58,7 +58,7 @@ int main(void) {
 }
 
 TEST_CASE("narrow_widened_arith sim: a wide shift masked to a byte") {
-  // `(x >> s) & M` with M from 0 to 255 reads one byte of x, or two at
+  // `(x >> s) & M` with M from 1 to 255 reads one byte of x, or two at
   // 16 bits, and the results are stored both truncated to a byte and
   // kept wide. The counts reach bits of the top byte, where a signed
   // shift brings in sign bits that the mask may keep.

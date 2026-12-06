@@ -387,12 +387,12 @@ int bit_length(asdl::Int v) {
   return n;
 }
 
-// Rewrites `m = (x >> s) & M`, with a constant `s` and a mask `M` from 0
+// Rewrites `m = (x >> s) & M`, with a constant `s` and a mask `M` from 1
 // to 255, to compute only the bytes of `x` that reach the result, and
-// extend that byte to `m`'s width. With k = s / 8 and r = s % 8, the
-// kept bits of the shift are bits r up to r + bits(M) of byte k of x,
-// and of byte k + 1 when they pass bit 7. A shift that only moves bytes
-// takes byte k, so the result reads one byte, or two bytes shifted
+// extends the result byte to `m`'s width. With k = s / 8 and r = s % 8,
+// the mask keeps bits r to r + bit_length(M) - 1 of byte k of x, and of
+// byte k + 1 when those pass bit 7. A shift of x by 8k brings byte k to
+// the bottom, so the rewrite reads that one byte, or two bytes shifted
 // right by r at 16 bits. Every bit read lies inside x, so an arithmetic
 // shift brings none of its sign bits into the result.
 //
@@ -441,8 +441,8 @@ std::optional<DefUseRewrite> narrow_masked_shift(const ir::Binary& bin, std::siz
   const int k = static_cast<int>(*count / 8);
   const int r = static_cast<int>(*count % 8);
   const bool one_byte = r + bit_length(*mask) <= 8;
-  // Two bytes help only when they are fewer than x's bytes, and their
-  // 16-bit shift has to be inline.
+  // Two bytes save work only when x has more than two, byte k + 1 has
+  // to exist, and their 16-bit shift has to be inline.
   if (!one_byte && (k + 2 > *width || *width < 4 || !inline_shift_ok(2, r))) {
     return std::nullopt;
   }
@@ -509,8 +509,9 @@ std::optional<DefUseRewrite> narrow_masked_shift(const ir::Binary& bin, std::siz
   rw.is_rewrite = true;
   rw.is_list = true;
   rw.replacement = std::move(out);
-  // A shift with other readers stays for them. Two masks of one shift,
-  // which CSE gives, each read the byte, and CSE merges the reads.
+  // A shift with other readers stays for them. When CSE has left two
+  // masks reading one shift, each mask is rewritten to read the byte,
+  // and a later CSE merges the two reads.
   if (count_of(run.counts, shifted->name) == 1) {
     rw.drop_defs.push_back(shifted->name);
   }

@@ -37,6 +37,19 @@ AddressTakenAssignments compute_address_taken_assignments(const asm_ast::Program
                                                           const SymbolTable* symbols,
                                                           const TypeTable* types);
 
+// Returns, for each function of `prog` with a pool in `local_pools`
+// whose address-taken locals don't all fit in the bytes its coloring
+// leaves free, the bytes of the locals that don't fit. A pool is sized
+// from the first run of the optimizer, which colors the function's
+// values in the caller-saved and callee-saved ranges, and the run with
+// the pool packs them into the pool alone, where the coloring can take
+// more bytes (one more in `f4` of `calls` seed 70224).
+OrderedMap<std::string, asdl::Int> address_taken_shortfalls(const asm_ast::Program& prog,
+                                                            const LocalPools& local_pools,
+                                                            const ColoringsByFunction& colorings,
+                                                            const SymbolTable* symbols,
+                                                            const TypeTable* types);
+
 namespace address_taken_zp {
 
 // Returns the slot symbol of each pseudo in `assignments`, a function's

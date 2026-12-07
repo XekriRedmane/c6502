@@ -18,7 +18,7 @@ are empty. U1.INTRO and MAKE.INDATA are the exception to "nothing
 plays it": their translator ran both on a 6502 simulator against the
 originals and compared the screens and soft-switch accesses.
 
-The C is 3.9% larger than the original's code and data (see "Size").
+The C is 3.8% larger than the original's code and data (see "Size").
 The code columns alone don't compare, because the text that follows a
 `JSR` counts as code in the C's objects and as data in the original's
 listings.
@@ -103,27 +103,27 @@ and the units' objects.
 | File | Original code | Original data | C code | C data | Difference |
 |---|---:|---:|---:|---:|---:|
 | `system_launcher.c` | 376 | 282 | 431 | 278 | +7.8% |
-| `system_mlib.c` | 734 | 230 | 633 | 221 | -11.4% |
-| *u1system* | *1110* | *512* | *1064* | *499* | *-3.6%* |
+| `system_mlib.c` | 734 | 230 | 632 | 221 | -11.5% |
+| *u1system* | *1110* | *512* | *1063* | *499* | *-3.7%* |
 | `intro_show.c` | 745 | 447 | 906 | 691 | +34.0% |
 | `intro_actors.c` | 1143 | 130 | 1291 | 113 | +10.3% |
 | *u1intro* | *1888* | *577* | *2197* | *804* | *+21.7%* |
-| `makeindata.c` | 501 | 8 | 632 | 10 | +26.1% |
+| `makeindata.c` | 501 | 8 | 623 | 10 | +24.4% |
 | `makeindata_logo.c` | 0 | 1981 | 131 | 1872 | +1.1% |
 | `makeindata_art.c` | 0 | 11384 | 0 | 11384 | +0.0% |
-| *makeindata* | *501* | *13373* | *763* | *13266* | *+1.1%* |
+| *makeindata* | *501* | *13373* | *754* | *13266* | *+1.1%* |
 | `stuph_banks.c` | 0 | 3459 | 0 | 3459 | +0.0% |
 | `stuph_machine.c` | 920 | 71 | 1130 | 42 | +18.3% |
 | `stuph_draw.c` | 602 | 17 | 743 | 18 | +22.9% |
 | `stuph_input.c` | 479 | 22 | 561 | 16 | +15.2% |
 | *stuph* | *2001* | *3569* | *2434* | *3535* | *+7.2%* |
-| `engine_boot.c` | 100 | 6 | 113 | 6 | +12.3% |
+| `engine_boot.c` | 100 | 6 | 112 | 6 | +11.3% |
 | `engine_modes.c` | 247 | 997 | 323 | 961 | +3.2% |
 | `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% |
 | `engine_state.c` | 0 | 534 | 0 | 534 | +0.0% |
-| `engine_popups.c` | 1059 | 292 | 1471 | 70 | +14.1% |
-| `engine_text.c` | 746 | 19 | 881 | 0 | +15.2% |
-| *miu1* | *2152* | *4437* | *2788* | *4160* | *+5.4%* |
+| `engine_popups.c` | 1059 | 292 | 1431 | 70 | +11.1% |
+| `engine_text.c` | 746 | 19 | 874 | 0 | +14.2% |
+| *miu1* | *2152* | *4437* | *2740* | *4160* | *+4.7%* |
 | `out_main.c` | 683 | 94 | 1022 | 0 | +31.5% |
 | `out_combat.c` | 858 | 295 | 1282 | 58 | +16.2% |
 | `out_places.c` | 793 | 1034 | 1355 | 639 | +9.1% |
@@ -139,21 +139,21 @@ and the units' objects.
 | *twn* | *4995* | *3412* | *7339* | *1315* | *+2.9%* |
 | `cas_main.c` | 794 | 439 | 1174 | 94 | +2.8% |
 | `cas_combat.c` | 1283 | 243 | 1529 | 52 | +3.6% |
-| `cas_items.c` | 1004 | 328 | 1372 | 34 | +5.6% |
+| `cas_items.c` | 1004 | 328 | 1368 | 34 | +5.3% |
 | `cas_king.c` | 573 | 860 | 1454 | 8 | +2.0% |
-| *cas* | *3654* | *1870* | *5529* | *188* | *+3.5%* |
+| *cas* | *3654* | *1870* | *5525* | *188* | *+3.4%* |
 | `dng_main.c` | 745 | 376 | 1046 | 70 | -0.4% |
 | `dng_view.c` | 1915 | 287 | 1891 | 194 | -5.3% |
 | `dng_gen.c` | 360 | 187 | 407 | 185 | +8.2% |
-| `dng_combat.c` | 1570 | 514 | 2112 | 113 | +6.8% |
+| `dng_combat.c` | 1570 | 514 | 2108 | 113 | +6.6% |
 | `dng_monsters.c` | 1072 | 130 | 1220 | 1 | +1.6% |
-| `dng_shape.c` | 159 | 2568 | 168 | 2567 | +0.3% |
-| *dng* | *5821* | *4062* | *6844* | *3130* | *+0.9%* |
-| `spa_main.c` | 1082 | 729 | 1782 | 130 | +5.6% |
-| `spa_flight.c` | 1278 | 366 | 1624 | 136 | +7.1% |
-| `spa_combat.c` | 1248 | 235 | 1446 | 0 | -2.5% |
+| `dng_shape.c` | 159 | 2568 | 166 | 2567 | +0.2% |
+| *dng* | *5821* | *4062* | *6838* | *3130* | *+0.9%* |
+| `spa_main.c` | 1082 | 729 | 1781 | 130 | +5.5% |
+| `spa_flight.c` | 1278 | 366 | 1623 | 136 | +7.0% |
+| `spa_combat.c` | 1248 | 235 | 1445 | 0 | -2.6% |
 | `spa_draw.c` | 1299 | 3693 | 1305 | 3669 | -0.4% |
-| *spa* | *4907* | *5023* | *6157* | *3935* | *+1.6%* |
+| *spa* | *4907* | *5023* | *6154* | *3935* | *+1.6%* |
 | `gen_main.c` | 1150 | 933 | 2130 | 146 | +9.3% |
 | `gen_format.c` | 1107 | 1298 | 1482 | 1049 | +5.2% |
 | `gen_image.c` | 0 | 3289 | 0 | 3328 | +1.2% |
@@ -165,9 +165,9 @@ and the units' objects.
 | `tm_spells.c` | 706 | 386 | 1035 | 8 | -4.5% |
 | `tm_mondain.c` | 953 | 310 | 1205 | 0 | -4.6% |
 | `tm_cells.c` | 686 | 312 | 679 | 281 | -3.8% |
-| `tm_render.c` | 1046 | 1193 | 1120 | 1121 | +0.1% |
-| *tm* | *4865* | *3258* | *6634* | *1453* | *-0.4%* |
-| **Total** | **38733** | **47297** | **51699** | **37659** | **+3.9%** |
+| `tm_render.c` | 1046 | 1193 | 1117 | 1121 | -0.0% |
+| *tm* | *4865* | *3258* | *6631* | *1453* | *-0.5%* |
+| **Total** | **38733** | **47297** | **51625** | **37659** | **+3.8%** |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which

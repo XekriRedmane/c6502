@@ -65,7 +65,6 @@ DEMO_MOVE	EQU	$AA
 DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
-__local_check_joystick_or_delay__x	EQU	$AF
 __local_past_threshold__threshold	EQU	$B0
 __local_past_threshold__reading	EQU	$B1
 BLOCK_DATA	EQU	$DF
@@ -129,7 +128,7 @@ DISK_IO	EQU	$C088
 ; @zp-link-meta-begin
 ; def button_pressed params= locals=__local_button_pressed__0 indirect=false in_cycle=false carry=true
 ; def check_for_input params= locals=__local_check_for_input__sprite,__local_check_for_input__g,__local_check_for_input__z,__local_check_for_input__x,__local_check_for_input__0 indirect=false in_cycle=false
-; def check_joystick_or_delay params= locals=__local_check_joystick_or_delay__button,__local_check_joystick_or_delay__x indirect=false in_cycle=false carry=true
+; def check_joystick_or_delay params= locals=__local_check_joystick_or_delay__0 indirect=false in_cycle=false carry=true
 ; def detect_lack_of_joystick params= locals=__local_detect_lack_of_joystick__0,__local_detect_lack_of_joystick__1,__local_detect_lack_of_joystick__n_1,__local_detect_lack_of_joystick__n_0 indirect=false in_cycle=false
 ; def past_threshold params=__zpabi_past_threshold__reading,__zpabi_past_threshold__threshold locals=__local_past_threshold__threshold,__local_past_threshold__reading indirect=false in_cycle=false param_regs=A,X carry=true
 ; def poll_for_key params=__zpabi_poll_for_key__joystick_ends locals=__local_poll_for_key__0,__local_poll_for_key__n,__local_poll_for_key__joystick_ends indirect=false in_cycle=false param_regs=A carry=true
@@ -687,16 +686,15 @@ check_joystick_or_delay:
    LDA   INPUT_MODE
    CMP   #$CB
    BNE   .if_end@49
-   LDA   #$02
-   STA   __local_check_joystick_or_delay__x
+   LDX   #$02
 .loop@23_start:
-   LDA   __local_check_joystick_or_delay__x
+   TXA
    BEQ   .if_end@54
-   LDX   #$00
+   LDY   #$00
 .loop@24_keep_start:
-   DEX
+   DEY
    BNE   .loop@24_keep_start
-   DEC   __local_check_joystick_or_delay__x
+   DEX
    JMP   .loop@23_start
 .if_end@49:
    JSR   read_paddles
@@ -704,19 +702,24 @@ check_joystick_or_delay:
 .check_joystick_or_delay@rot@3:
    LDA   PADDLE_VALUES,X
    CMP   #$12
-   BCC   .tail@0
+   BCC   .check_joystick_or_delay@jthread@0
    CMP   #$3B
-   BCS   .tail@0
+   BCC   .if_end@52
+.check_joystick_or_delay@jthread@0:
+   STA   wait_result
+   SEC
+   RTS
+.if_end@52:
    INX
    CPX   #$02
    BCC   .check_joystick_or_delay@rot@3
-   LDA   BUTN1
-   BMI   .tail@0
-   LDA   BUTN0
+   LDX   BUTN1
+   BMI   .if_end@53
+   LDX   BUTN0
+.if_end@53:
+   TXA
    BPL   .if_end@54
-.tail@0:
-   STA   wait_result
-   SEC
+   STX   wait_result
    RTS
 .if_end@54:
    CLC
@@ -752,9 +755,13 @@ wait_for_key:
    STA   cursor_sprite
 .loop@27_start:
    LDA   cursor_sprite
-   BNE   .cond_end@60
-   LDA   #$0A
+   BEQ   .cond_else@59
+   TAX
+   JMP   .cond_end@60
+.cond_else@59:
+   LDX   #$0A
 .cond_end@60:
+   TXA
    JSR   draw_sprite_page2
    LDA   #$00
    JSR   poll_for_key

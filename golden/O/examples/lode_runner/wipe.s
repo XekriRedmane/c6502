@@ -78,31 +78,30 @@ DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
 __local_iris_wipe_step__0	EQU	$AE
-__local_show_anim_line__y	EQU	$AE
+__local_show_anim_line__0	EQU	$AE
 __local_iris_wipe_step__1	EQU	$AF
-__local_show_anim_line__x	EQU	$AF
+__local_show_anim_line__1	EQU	$AF
 __local_iris_wipe_step__2	EQU	$B0
 __local_iris_wipe_step__3	EQU	$B1
 __local_show_anim_line__i	EQU	$B1
 __local_iris_wipe_step__d_1	EQU	$B2
-__local_show_anim_line__1	EQU	$B2
+__local_show_anim_line__3	EQU	$B2
 __local_iris_wipe_step__d_0	EQU	$B3
-__local_show_anim_line__2	EQU	$B3
+__local_show_anim_line__4	EQU	$B3
 __local_iris_wipe_step__y	EQU	$B4
-__local_show_anim_line__3	EQU	$B4
+__local_show_anim_line__5	EQU	$B4
 __local_iris_wipe_step__x	EQU	$B5
 __local_show_anim_line__rows_0	EQU	$B5
-__local_div_by_7__x_0	EQU	$B6
+__local_div_by_7__x	EQU	$B6
 __local_draw_wipe_row__row_1	EQU	$B6
 __local_show_anim_line__rows_1	EQU	$B6
 __local_div_by_7__d_1	EQU	$B7
 __local_draw_wipe_row__row_0	EQU	$B7
+__local_div_by_7__0	EQU	$B8
 __local_div_by_7__1	EQU	$B9
-__local_div_by_7__q	EQU	$BA
+__local_div_by_7__n	EQU	$BA
 __local_draw_wipe_block__0	EQU	$BA
-__local_div_by_7__n_0	EQU	$BB
 __local_draw_wipe_block__1	EQU	$BB
-__local_div_by_7__x_1	EQU	$BC
 __local_draw_wipe_block__2	EQU	$BC
 __local_draw_wipe_block__3	EQU	$BD
 __local_draw_wipe_block__line	EQU	$BE
@@ -166,12 +165,12 @@ ROMIN_RDROM_WRRAM2	EQU	$C081
 DISK_IO	EQU	$C088
 
 ; @zp-link-meta-begin
-; def div_by_7 params=__zpabi_div_by_7__x_0,__zpabi_div_by_7__x_1,__zpabi_div_by_7__c_0,__zpabi_div_by_7__c_1 locals=__local_div_by_7__x_0,__local_div_by_7__d_1,__local_div_by_7__0,__local_div_by_7__1,__local_div_by_7__q,__local_div_by_7__n_0,__local_div_by_7__x_1 indirect=false in_cycle=false param_regs=A,X,,
+; def div_by_7 params=__zpabi_div_by_7__x_0,__zpabi_div_by_7__x_1,__zpabi_div_by_7__c_0,__zpabi_div_by_7__c_1 locals=__local_div_by_7__x,__local_div_by_7__d_1,__local_div_by_7__0,__local_div_by_7__1,__local_div_by_7__n indirect=false in_cycle=false param_regs=A,X,,
 ; def draw_wipe_block params=__zpabi_draw_wipe_block__line_0,__zpabi_draw_wipe_block__line_1,__zpabi_draw_wipe_block__c_0,__zpabi_draw_wipe_block__c_1 locals=__local_draw_wipe_block__0,__local_draw_wipe_block__1,__local_draw_wipe_block__2,__local_draw_wipe_block__3,__local_draw_wipe_block__line,__local_draw_wipe_block__4 indirect=false in_cycle=false param_regs=A,X,,
 ; def draw_wipe_row params=__zpabi_draw_wipe_row__row_0,__zpabi_draw_wipe_row__row_1,__zpabi_draw_wipe_row__east_0,__zpabi_draw_wipe_row__east_1,__zpabi_draw_wipe_row__west_0,__zpabi_draw_wipe_row__west_1 locals=__local_draw_wipe_row__row_1,__local_draw_wipe_row__row_0,__local_draw_wipe_row__0,__local_draw_wipe_row__1 indirect=false in_cycle=false param_regs=A,X,,,,
 ; def iris_wipe params= locals=__local_iris_wipe__r indirect=false in_cycle=false
 ; def iris_wipe_step params=__zpabi_iris_wipe_step__r locals=__local_iris_wipe_step__0,__local_iris_wipe_step__1,__local_iris_wipe_step__2,__local_iris_wipe_step__3,__local_iris_wipe_step__d_1,__local_iris_wipe_step__d_0,__local_iris_wipe_step__y,__local_iris_wipe_step__x indirect=false in_cycle=false param_regs=A
-; def show_anim_line params=__zpabi_show_anim_line__rows_0,__zpabi_show_anim_line__rows_1 locals=__local_show_anim_line__y,__local_show_anim_line__x,__local_show_anim_line__0,__local_show_anim_line__i,__local_show_anim_line__1,__local_show_anim_line__2,__local_show_anim_line__3,__local_show_anim_line__rows_0,__local_show_anim_line__rows_1 indirect=false in_cycle=false param_regs=A,X carry=true
+; def show_anim_line params=__zpabi_show_anim_line__rows_0,__zpabi_show_anim_line__rows_1 locals=__local_show_anim_line__0,__local_show_anim_line__1,__local_show_anim_line__2,__local_show_anim_line__i,__local_show_anim_line__3,__local_show_anim_line__4,__local_show_anim_line__5,__local_show_anim_line__rows_0,__local_show_anim_line__rows_1 indirect=false in_cycle=false param_regs=A,X carry=true
 ; def spinning_game_over params= locals=__local_spinning_game_over__0,__local_spinning_game_over__i indirect=false in_cycle=false carry=true
 ; def step_left params=__zpabi_step_left__c_0,__zpabi_step_left__c_1 locals=__local_step_left__0,__local_step_left__c,__local_step_left__1 indirect=false in_cycle=false param_regs=A,X
 ; def step_right params=__zpabi_step_right__c_0,__zpabi_step_right__c_1 locals=__local_step_right__0,__local_step_right__c,__local_step_right__1 indirect=false in_cycle=false param_regs=A,X
@@ -343,49 +342,54 @@ DISK_IO	EQU	$C088
 div_by_7:
    SUBROUTINE
 
-   STX   __local_div_by_7__x_1
+   STA   __local_div_by_7__x
+   TXA
+   TAY
+   LDA   __local_div_by_7__x
    CLC
    ADC   #$23
-   STA   __local_div_by_7__n_0
+   STA   __local_div_by_7__n
    BCC   .carry_inc@0
-   INC   __local_div_by_7__x_1
+   INY
 .carry_inc@0:
-   LDA   #$00
-   STA   __local_div_by_7__q
+   LDX   #$00
    LDA   #$C0
-   STA   __local_div_by_7__x_0
-   LDY   #$01
-   STY   __local_div_by_7__d_1
+   STA   __local_div_by_7__x
+   LDA   #$01
+   STA   __local_div_by_7__d_1
    JMP   .loop@0_start
 .div_by_7@rot@0:
-   ASL   __local_div_by_7__q
-   LDA   __local_div_by_7__n_0
+   TXA
+   ASL
+   TAX
+   LDA   __local_div_by_7__n
    SEC
-   SBC   __local_div_by_7__x_0
+   SBC   __local_div_by_7__x
    STA   __local_div_by_7__1
-   LDA   __local_div_by_7__x_1
+   TYA
    SBC   __local_div_by_7__d_1
+   STA   __local_div_by_7__0
    BCC   .if_end@0
-   INC   __local_div_by_7__q
-   STA   __local_div_by_7__x_1
+   INX
    LDA   __local_div_by_7__1
-   STA   __local_div_by_7__n_0
+   STA   __local_div_by_7__n
+   LDY   __local_div_by_7__0
 .if_end@0:
    LSR   __local_div_by_7__d_1
-   ROR   __local_div_by_7__x_0
+   ROR   __local_div_by_7__x
 .loop@0_start:
-   LDA   __local_div_by_7__x_0
+   LDA   __local_div_by_7__x
    SEC
    SBC   #$07
    LDA   __local_div_by_7__d_1
    SBC   #$00
    BCS   .div_by_7@rot@0
-   LDA   __local_div_by_7__q
+   TXA
    SEC
    SBC   #$05
    LDY   #$00
    STA   (__zpabi_div_by_7__c_0),Y
-   LDA   __local_div_by_7__n_0
+   LDA   __local_div_by_7__n
    INY
    STA   (__zpabi_div_by_7__c_0),Y
    RTS
@@ -757,8 +761,8 @@ show_anim_line:
 .show_anim_line@rot@2:
    LDX   #$20
    JSR   row_to_addr
-   STA   __local_show_anim_line__3
-   STX   __local_show_anim_line__2
+   STA   __local_show_anim_line__5
+   STX   __local_show_anim_line__4
    LDY   #$00
    LDA   (__local_show_anim_line__rows_0),Y
    INC   __local_show_anim_line__rows_0
@@ -766,29 +770,29 @@ show_anim_line:
    INC   __local_show_anim_line__rows_1
 .inc_done@2:
    ASL
-   STA   __local_show_anim_line__x
+   STA   __local_show_anim_line__1
    ASL
    ASL
    ASL
    SEC
-   SBC   __local_show_anim_line__x
-   STA   __local_show_anim_line__1
+   SBC   __local_show_anim_line__1
+   STA   __local_show_anim_line__3
    LDA   #$00
    STA   __local_show_anim_line__i
    JMP   .loop@5_start
 .show_anim_line@rot@1:
-   ADC   __local_show_anim_line__1
+   ADC   __local_show_anim_line__3
    TAX
    LDA   __local_show_anim_line__i
    CLC
-   ADC   __local_show_anim_line__3
-   STA   __local_show_anim_line__y
+   ADC   __local_show_anim_line__5
+   STA   __local_show_anim_line__0
    LDA   #$00
-   ADC   __local_show_anim_line__2
-   STA   __local_show_anim_line__x
+   ADC   __local_show_anim_line__4
+   STA   __local_show_anim_line__1
    LDA   ANIM_PIXELS,X
    LDY   #$0D
-   STA   (__local_show_anim_line__y),Y
+   STA   (__local_show_anim_line__0),Y
    INC   __local_show_anim_line__i
 .loop@5_start:
    LDA   __local_show_anim_line__i
@@ -799,17 +803,15 @@ show_anim_line:
    LDA   GAME_ROWNUM
    CMP   #$5F
    BCC   .show_anim_line@rot@2
-   LDA   anim_count
-   STA   __local_show_anim_line__x
-   LDY   #$FF
-   STY   __local_show_anim_line__y
-   JMP   .loop@6_keep_start
+   LDY   anim_count
+   LDX   #$FF
+   BNE   .loop@6_keep_start
 .loop@7_keep_start:
-   DEC   __local_show_anim_line__y
+   DEX
    BNE   .loop@7_keep_start
-   DEC   __local_show_anim_line__x
+   DEY
 .loop@6_keep_start:
-   LDA   __local_show_anim_line__x
+   TYA
    BNE   .loop@7_keep_start
    INC   anim_count
    LDA   INPUT_MODE

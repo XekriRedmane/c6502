@@ -15,7 +15,7 @@ __zpabi_mix__v_1	EQU	$85
 __zpabi_mix__v_2	EQU	$86
 __zpabi_mix__v_3	EQU	$87
 __local_f17__0	EQU	$88
-__local_main__w26	EQU	$88
+__local_main__l24	EQU	$88
 __local_main__0	EQU	$89
 __local_main__1	EQU	$8A
 __local_main__2	EQU	$8B
@@ -40,7 +40,7 @@ __local_mix__3	EQU	$9F
 ; def f7 params=__zpabi_f7__p8,__zpabi_f7__p9_0,__zpabi_f7__p9_1 locals=__local_f7__0,__local_f7__l12,__local_f7__p8,__local_f7__1,__local_f7__2 indirect=false in_cycle=false param_regs=A,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__w26,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
+; def main params= locals=__local_main__l24,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f14 -> f7
 ; call f17 -> f14
@@ -381,7 +381,7 @@ main:
    SUBROUTINE
 
    LDA   #$0B
-   STA   __local_main__w26
+   STA   __local_main__l24
    LDA   #$00
    STA   __local_main__0
    STA   __local_main__1
@@ -395,14 +395,12 @@ main:
    CLC
    ADC   #$03
    STA   (gp6),Y
-   LDA   #$00
-   STA   __local_main__w26
+   LDX   #$00
 .loop@0_start:
-   STA   g2
+   STX   g2
    LDA   #$00
    STA   g2+1
-   INC   __local_main__w26
-   LDA   __local_main__w26
+   INX
    BEQ   .loop@0_start
    LDA   g1
    ORA   #$03
@@ -419,11 +417,9 @@ main:
    STX   __zpabi_f7__p9_0
    STX   __zpabi_f7__p9_1
    JSR   f7
-   LDA   #$00
-   STA   __local_main__w26
-   JMP   .loop@1_continue
+   LDX   #$00
+   BEQ   .loop@1_continue
 .main@rot@0:
-   LDA   __local_main__1
    AND   #$03
    TAX
    LDA   __local_main__1
@@ -439,21 +435,20 @@ main:
    STA   __local_main__0
    LDA   #$00
    SBC   #$00
-   STA   __local_main__w26
+   STA   __local_main__l24
    LDA   __local_main__0
    LDY   #$00
    STA   (gp5),Y
-   LDA   __local_main__w26
+   LDA   __local_main__l24
    INY
    STA   (gp5),Y
-   LDA   __local_main__1
-   STA   __local_main__w26
+   LDX   __local_main__1
 .loop@1_continue:
+   TXA
    CLC
    ADC   #$01
    STA   __local_main__1
-   LDA   __local_main__w26
-   CMP   #$02
+   CPX   #$02
    BCC   .main@rot@0
    JSR   fin0
    JSR   fin1

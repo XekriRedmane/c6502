@@ -377,9 +377,9 @@ f11:
    ORA   z3+6
    ORA   z3+7
    BEQ   .cond_else@5
+   LDX   #$00
+   LDY   #$00
    LDA   #$00
-   STA   ga4+8
-   STA   ga4+9
    STA   ga4+10
    STA   ga4+11
    STA   ga4+12
@@ -387,10 +387,8 @@ f11:
    STA   ga4+14
    JMP   .cond_end@6
 .cond_else@5:
-   LDA   z3
-   STA   ga4+8
-   LDA   z3+1
-   STA   ga4+9
+   LDX   z3
+   LDY   z3+1
    LDA   z3+2
    STA   ga4+10
    LDA   z3+3
@@ -404,6 +402,8 @@ f11:
    LDA   z3+7
 .cond_end@6:
    AND   #$03
+   STX   ga4+8
+   STY   ga4+9
    EOR   #$02
    SEC
    SBC   #$02

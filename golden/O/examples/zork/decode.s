@@ -82,10 +82,11 @@ __zpabi_set_nonstack_var__value_1	EQU	$E1
 __zpabi_var_put__value_1	EQU	$E1
 Z_ABBREV_TABLE	EQU	$E2
 __local_do_instruction__0	EQU	$E5
-__local_do_instruction__v_0	EQU	$E6
-__local_do_instruction__forms	EQU	$E7
-__local_do_instruction__1	EQU	$E8
-__local_do_1op__0	EQU	$E9
+__local_do_instruction__forms	EQU	$E6
+__local_do_instruction__1	EQU	$E7
+__local_do_1op__0	EQU	$E8
+__local_dec_var__0	EQU	$EA
+__local_inc_var__0	EQU	$EA
 BUFF_END	EQU	$EB
 BUFF_LINE_LEN	EQU	$EC
 CURR_LINE	EQU	$ED
@@ -97,25 +98,23 @@ __local_do_var__0	EQU	$F1
 __local_do_2op__1	EQU	$F2
 __local_do_var__i	EQU	$F2
 __local_do_2op__2	EQU	$F3
-__local_do_var__args	EQU	$F3
+__local_do_var__x	EQU	$F3
 __local_do_var__1	EQU	$F4
 __local_branch__hi	EQU	$F6
-__local_dec_var__0	EQU	$F6
-__local_inc_var__0	EQU	$F6
+__local_var_get__var	EQU	$F6
 __local_branch__offset_1	EQU	$F7
-__local_var_get__var	EQU	$F7
+__local_var_get__0	EQU	$F7
 __local_branch__condition	EQU	$F8
-__local_var_get__0	EQU	$F8
-__local_get_nonstack_var__var	EQU	$F9
+__local_get_nonstack_var__var	EQU	$F8
+__local_get_nonstack_var__0	EQU	$F9
 __local_return_value__0	EQU	$F9
 __local_branch_to_offset__pages_0	EQU	$FA
-__local_get_nonstack_var__0	EQU	$FA
+__local_get_nonstack_var__1	EQU	$FA
 __local_return_value__1	EQU	$FA
 __local_branch_to_offset__offset_0	EQU	$FB
-__local_get_nonstack_var__1	EQU	$FB
+__local_get_nonstack_var__2	EQU	$FB
 __local_return_value__x	EQU	$FB
 __local_branch_to_offset__pages_1	EQU	$FC
-__local_get_nonstack_var__2	EQU	$FC
 __local_return_value__count	EQU	$FC
 __local_branch_to_offset__1	EQU	$FD
 __local_return_value__value_1	EQU	$FD
@@ -140,8 +139,8 @@ COUT1	EQU	$FDF0
 ; def do_0op params=__zpabi_do_0op__n locals=__local_do_0op__n indirect=false in_cycle=false param_regs=A
 ; def do_1op params=__zpabi_do_1op__n locals=__local_do_1op__0,__local_do_1op__n indirect=false in_cycle=false param_regs=A
 ; def do_2op params=__zpabi_do_2op__n locals=__local_do_2op__equal,__local_do_2op__0,__local_do_2op__1,__local_do_2op__2,__local_do_2op__3,__local_do_2op__4 indirect=false in_cycle=false param_regs=A
-; def do_instruction params= locals=__local_do_instruction__v_1,__local_do_instruction__0,__local_do_instruction__v_0,__local_do_instruction__forms,__local_do_instruction__1 indirect=false in_cycle=false
-; def do_var params=__zpabi_do_var__n locals=__local_do_var__n,__local_do_var__0,__local_do_var__i,__local_do_var__args,__local_do_var__1 indirect=false in_cycle=false param_regs=A
+; def do_instruction params= locals=__local_do_instruction__v,__local_do_instruction__0,__local_do_instruction__forms,__local_do_instruction__1 indirect=false in_cycle=false
+; def do_var params=__zpabi_do_var__n locals=__local_do_var__n,__local_do_var__0,__local_do_var__i,__local_do_var__x,__local_do_var__1 indirect=false in_cycle=false param_regs=A
 ; def get_const_word params= locals=__local_get_const_word__0,__local_get_const_word__1 indirect=false in_cycle=false
 ; def get_nonstack_var params=__zpabi_get_nonstack_var__var locals=__local_get_nonstack_var__var,__local_get_nonstack_var__0,__local_get_nonstack_var__1,__local_get_nonstack_var__2 indirect=false in_cycle=false param_regs=A
 ; def get_var_content params= locals=__local_get_var_content__0 indirect=false in_cycle=false
@@ -1205,10 +1204,10 @@ do_var:
    STA   __local_do_var__1
    BEQ   .i0_if_end@21
    LDY   #$00
-   STY   __local_do_var__args
+   STY   __local_do_var__x
    STA   __local_do_var__i
 .i0_loop@1_start:
-   LDX   __local_do_var__args
+   LDX   __local_do_var__x
    LDA   LOCAL_ZVARS+1,X
    STA   __local_do_var__n
    LDA   LOCAL_ZVARS,X
@@ -1218,22 +1217,20 @@ do_var:
    JSR   get_next_code_byte
    STA   __local_do_var__0
    JSR   get_next_code_byte
-   LDX   __local_do_var__args
+   LDX   __local_do_var__x
    STA   LOCAL_ZVARS+1,X
    LDA   __local_do_var__0
    STA   LOCAL_ZVARS,X
    INX
    INX
-   STX   __local_do_var__args
+   STX   __local_do_var__x
    DEC   __local_do_var__i
    BNE   .i0_loop@1_start
 .i0_if_end@21:
-   LDA   OPERAND_COUNT
-   SEC
-   SBC   #$01
-   STA   __local_do_var__args
-   LDY   #$00
-   STY   __local_do_var__i
+   LDY   OPERAND_COUNT
+   DEY
+   LDA   #$00
+   STA   __local_do_var__i
    JMP   .i0_loop@2_continue
 .do_var@rot@0:
    LDA   __local_do_var__i
@@ -1244,9 +1241,9 @@ do_var:
    LDA   OPERANDS+2,X
    STA   LOCAL_ZVARS+1,X
    INC   __local_do_var__i
-   DEC   __local_do_var__args
+   DEY
 .i0_loop@2_continue:
-   LDA   __local_do_var__args
+   TYA
    BNE   .do_var@rot@0
    LDX   #$00
    LDA   __local_do_var__1
@@ -1267,14 +1264,14 @@ do_var:
    ADC   OPERANDS+1
    STA   __local_do_var__n
    LDA   OPERANDS+2
-   STA   __local_do_var__args
+   STA   __local_do_var__x
    LDA   OPERANDS+3
-   ASL   __local_do_var__args
+   ASL   __local_do_var__x
    ROL
    STA   __local_do_var__1
    LDA   __local_do_var__0
    CLC
-   ADC   __local_do_var__args
+   ADC   __local_do_var__x
    STA   __local_do_var__0
    LDA   __local_do_var__n
    ADC   __local_do_var__1
@@ -1336,26 +1333,24 @@ do_instruction:
    AND   #$40
    BEQ   .cond_else@30
    JSR   get_var_content
-   STX   OPERANDS+1
    JMP   .cond_end@31
 .cond_else@30:
    JSR   get_next_code_byte
-   LDY   #$00
-   STY   OPERANDS+1
+   LDX   #$00
 .cond_end@31:
    STA   OPERANDS
+   STX   OPERANDS+1
    LDA   __local_do_instruction__1
    AND   #$20
    BEQ   .cond_else@32
    JSR   get_var_content
-   STX   OPERANDS+3
    JMP   .cond_end@33
 .cond_else@32:
    JSR   get_next_code_byte
-   LDY   #$00
-   STY   OPERANDS+3
+   LDX   #$00
 .cond_end@33:
    STA   OPERANDS+2
+   STX   OPERANDS+3
    LDA   #$02
    STA   OPERAND_COUNT
    LDA   __local_do_instruction__1
@@ -1367,25 +1362,21 @@ do_instruction:
    AND   #$30
    BNE   .if_else@36
    JSR   get_const_word
-   STA   OPERANDS
-   STX   OPERANDS+1
    JMP   .if_end@35
 .if_else@36:
    CMP   #$10
    BNE   .if_else@38
    JSR   get_next_code_byte
-   STA   OPERANDS
-   LDA   #$00
-   STA   OPERANDS+1
-   JMP   .if_end@37
+   LDX   #$00
+   BEQ   .if_end@37
 .if_else@38:
    JSR   get_var_content
-   STA   OPERANDS
-   STX   OPERANDS+1
 .if_end@37:
 .if_end@35:
-   LDA   #$01
-   STA   OPERAND_COUNT
+   LDY   #$01
+   STY   OPERAND_COUNT
+   STA   OPERANDS
+   STX   OPERANDS+1
    LDA   __local_do_instruction__1
    AND   #$0F
    JMP   do_1op
@@ -1403,8 +1394,9 @@ do_instruction:
    BNE   .if_else@41
    JSR   get_const_word
 .xjump@1:
-   STA   __local_do_instruction__v_0
-   STX   __local_do_instruction__0
+   STA   __local_do_instruction__0
+   TXA
+   TAY
    JMP   .if_end@40
 .if_else@41:
    CMP   #$80
@@ -1415,16 +1407,15 @@ do_instruction:
    CMP   #$40
    BNE   .loop@72_break
    JSR   get_next_code_byte
-   STA   __local_do_instruction__v_0
-   LDA   #$00
    STA   __local_do_instruction__0
+   LDY   #$00
 .if_end@40:
    LDA   OPERAND_COUNT
    ASL
    TAX
-   LDA   __local_do_instruction__v_0
-   STA   OPERANDS,X
    LDA   __local_do_instruction__0
+   STA   OPERANDS,X
+   TYA
    STA   OPERANDS+1,X
    INC   OPERAND_COUNT
    LDA   __local_do_instruction__forms

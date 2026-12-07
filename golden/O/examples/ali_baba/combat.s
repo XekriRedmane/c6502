@@ -26,15 +26,14 @@ __zpabi_num_to_decimal__out_0	EQU	$80
 __local_get_entity_threat__0	EQU	$81
 __local_handle_mob_encounter__0	EQU	$81
 __local_init_attack_display__i	EQU	$81
-__local_map_value_to_string__index	EQU	$81
+__local_map_value_to_string__verb	EQU	$81
 __local_pick_random_member__n	EQU	$81
 __zpabi_modify_char_stats__amount_1	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __local_init_attack_display__1	EQU	$82
-__local_map_value_to_string__verb	EQU	$82
+__local_map_value_to_string__1	EQU	$82
 __zpabi_update_event_list__value_0	EQU	$82
 __local_init_attack_display__2	EQU	$83
-__local_map_value_to_string__1	EQU	$83
 __zpabi_update_event_list__value_1	EQU	$83
 __local_check_encounter__ref_1	EQU	$84
 __local_handle_event_slot__0	EQU	$84
@@ -42,41 +41,40 @@ __local_init_attack_display__3	EQU	$84
 __local_check_encounter__ref_0	EQU	$85
 __local_handle_encounter__ev	EQU	$85
 __local_handle_event_slot__1	EQU	$85
-__local_handle_encounter__0	EQU	$86
+__local_handle_encounter__1	EQU	$86
 __local_handle_event_slot__ev	EQU	$86
 __local_handle_event_slot__2	EQU	$87
 __local_find_attack_target__1	EQU	$89
 __local_check_adjacent_threats__pos	EQU	$8A
-__local_resolve_attack__willingness	EQU	$8A
-__local_resolve_attack__m	EQU	$8B
-__local_player_attack__0	EQU	$8D
+__local_resolve_attack__m	EQU	$8A
+__local_resolve_attack__0	EQU	$8B
+__local_player_attack__0	EQU	$8C
+__local_player_attack__1	EQU	$8D
 __local_sum_hostile_at_pos__0	EQU	$8D
 __local_check_hostile__other	EQU	$8E
-__local_player_attack__1	EQU	$8E
+__local_player_attack__2	EQU	$8E
 __local_check_hostile__0	EQU	$8F
 __local_find_mob_at_same_pos__1	EQU	$8F
-__local_player_attack__2	EQU	$8F
+__local_player_attack__target	EQU	$8F
 __local_find_mob_at_same_pos__2	EQU	$90
-__local_player_attack__target	EQU	$90
-__local_find_mob_at_same_pos__link	EQU	$91
-__local_player_attack__3	EQU	$91
-__local_calc_combat_strength__0	EQU	$92
-__local_apply_damage__damage	EQU	$93
-__local_calc_combat_strength__1	EQU	$93
-__local_apply_damage__tune	EQU	$94
-__local_calc_combat_strength__weapon	EQU	$94
-__local_apply_damage__0	EQU	$95
-__local_calc_combat_strength__2	EQU	$95
-__local_apply_damage__rec	EQU	$96
-__local_apply_damage__1	EQU	$97
-__local_modify_char_stats__levels	EQU	$98
-__local_modify_char_stats__0	EQU	$99
-__local_modify_char_stats__threshold_1	EQU	$9A
-__local_modify_char_stats__threshold_0	EQU	$9B
-__local_modify_char_stats__gold_1	EQU	$9C
-__local_modify_char_stats__gold_0	EQU	$9D
-__local_modify_char_stats__rec	EQU	$9E
-__local_modify_char_stats__1	EQU	$9F
+__local_player_attack__3	EQU	$90
+__local_calc_combat_strength__0	EQU	$91
+__local_apply_damage__damage	EQU	$92
+__local_calc_combat_strength__1	EQU	$92
+__local_apply_damage__tune	EQU	$93
+__local_calc_combat_strength__weapon	EQU	$93
+__local_apply_damage__0	EQU	$94
+__local_calc_combat_strength__2	EQU	$94
+__local_apply_damage__rec	EQU	$95
+__local_apply_damage__1	EQU	$96
+__local_modify_char_stats__levels	EQU	$97
+__local_modify_char_stats__0	EQU	$98
+__local_modify_char_stats__threshold_1	EQU	$99
+__local_modify_char_stats__threshold_0	EQU	$9A
+__local_modify_char_stats__gold_1	EQU	$9B
+__local_modify_char_stats__gold_0	EQU	$9C
+__local_modify_char_stats__rec	EQU	$9D
+__local_modify_char_stats__1	EQU	$9E
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 TUNE_PC	EQU	$E4
@@ -260,31 +258,31 @@ WAIT	EQU	$FCA8
 ; def calc_combat_strength params= locals=__local_calc_combat_strength__0,__local_calc_combat_strength__1,__local_calc_combat_strength__weapon,__local_calc_combat_strength__2,__local_calc_combat_strength__3,__local_calc_combat_strength__4 indirect=false in_cycle=false
 ; def check_adjacent_threats params=__zpabi_check_adjacent_threats__pos locals=__local_check_adjacent_threats__m,__local_check_adjacent_threats__pos,__local_check_adjacent_threats__0 indirect=false in_cycle=false param_regs=A nz=true
 ; def check_attack_eligible params= locals=__local_check_attack_eligible__0 indirect=false in_cycle=false carry=true
-; def check_encounter params=__zpabi_check_encounter__pos locals=__local_check_encounter__result,__local_check_encounter__ref_1,__local_check_encounter__ref_0,__local_check_encounter__0 indirect=false in_cycle=false param_regs=A nz=true
+; def check_encounter params=__zpabi_check_encounter__pos locals=__local_check_encounter__pos,__local_check_encounter__ref_1,__local_check_encounter__ref_0,__local_check_encounter__0 indirect=false in_cycle=false param_regs=A nz=true
 ; def check_hostile params=__zpabi_check_hostile__other_0,__zpabi_check_hostile__other_1 locals=__local_check_hostile__other,__local_check_hostile__0 indirect=false in_cycle=false param_regs=A,X carry=true
 ; def check_threats_here params= locals=__local_check_threats_here__0 indirect=false in_cycle=false nz=true
 ; def enter_combat_state params=__zpabi_enter_combat_state__pos locals=__local_enter_combat_state__pos,__local_enter_combat_state__0 indirect=false in_cycle=false param_regs=A
 ; def event_prng_check params= locals=__local_event_prng_check__0 indirect=false in_cycle=false
 ; def find_attack_target params= locals=__local_find_attack_target__0,__local_find_attack_target__1 indirect=false in_cycle=false nz=true
-; def find_mob_at_same_pos params= locals=__local_find_mob_at_same_pos__0,__local_find_mob_at_same_pos__1,__local_find_mob_at_same_pos__2,__local_find_mob_at_same_pos__link indirect=false in_cycle=false nz=true
+; def find_mob_at_same_pos params= locals=__local_find_mob_at_same_pos__0,__local_find_mob_at_same_pos__1,__local_find_mob_at_same_pos__2 indirect=false in_cycle=false nz=true
 ; def get_entity_threat params= locals=__local_get_entity_threat__0 indirect=false in_cycle=false nz=true
-; def handle_encounter params=__zpabi_handle_encounter__ev_0,__zpabi_handle_encounter__ev_1 locals=__local_handle_encounter__dest,__local_handle_encounter__ev,__local_handle_encounter__0,__local_handle_encounter__1 indirect=false in_cycle=false param_regs=A,X
+; def handle_encounter params=__zpabi_handle_encounter__ev_0,__zpabi_handle_encounter__ev_1 locals=__local_handle_encounter__0,__local_handle_encounter__ev,__local_handle_encounter__1,__local_handle_encounter__2 indirect=false in_cycle=false param_regs=A,X
 ; def handle_event_slot params=__zpabi_handle_event_slot__ev_0,__zpabi_handle_event_slot__ev_1 locals=__local_handle_event_slot__0,__local_handle_event_slot__1,__local_handle_event_slot__ev,__local_handle_event_slot__2,__local_handle_event_slot__3 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def handle_mob_encounter params= locals=__local_handle_mob_encounter__courage,__local_handle_mob_encounter__0,__local_handle_mob_encounter__1 indirect=false in_cycle=false nz=true
 ; def init_attack_display params= locals=__local_init_attack_display__0,__local_init_attack_display__i,__local_init_attack_display__1,__local_init_attack_display__2,__local_init_attack_display__3 indirect=false in_cycle=false
-; def map_value_to_string params=__zpabi_map_value_to_string__value locals=__local_map_value_to_string__0,__local_map_value_to_string__index,__local_map_value_to_string__verb,__local_map_value_to_string__1 indirect=false in_cycle=false param_regs=A
+; def map_value_to_string params=__zpabi_map_value_to_string__value locals=__local_map_value_to_string__0,__local_map_value_to_string__verb,__local_map_value_to_string__1 indirect=false in_cycle=false param_regs=A
 ; def modify_char_stats params=__zpabi_modify_char_stats__rec_0,__zpabi_modify_char_stats__rec_1,__zpabi_modify_char_stats__amount_0,__zpabi_modify_char_stats__amount_1,__zpabi_modify_char_stats__add locals=__local_modify_char_stats__levels,__local_modify_char_stats__0,__local_modify_char_stats__threshold_1,__local_modify_char_stats__threshold_0,__local_modify_char_stats__gold_1,__local_modify_char_stats__gold_0,__local_modify_char_stats__rec,__local_modify_char_stats__1 indirect=false in_cycle=false param_regs=A,X,,,Y
 ; def modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add locals=__local_modify_current_stats__amount_1 indirect=false in_cycle=false param_regs=A,X,Y
 ; def next_colocated_mob params= locals=__local_next_colocated_mob__0 indirect=false in_cycle=false nz=true
 ; def pick_random_member params= locals=__local_pick_random_member__0,__local_pick_random_member__n indirect=false in_cycle=false
 ; def player_attack params= locals=__local_player_attack__0,__local_player_attack__1,__local_player_attack__2,__local_player_attack__target,__local_player_attack__3 indirect=false in_cycle=false
 ; def process_entity_script params= locals=__local_process_entity_script__0,__local_process_entity_script__entry,__local_process_entity_script__1 indirect=false in_cycle=false
-; def resolve_attack params= locals=__local_resolve_attack__willingness,__local_resolve_attack__m,__local_resolve_attack__0 indirect=false in_cycle=false
+; def resolve_attack params= locals=__local_resolve_attack__m,__local_resolve_attack__0 indirect=false in_cycle=false
 ; def select_combat_target params= locals=__local_select_combat_target__0 indirect=false in_cycle=false nz=true
 ; def select_someone_else params= locals= indirect=false in_cycle=false nz=true
 ; def show_locked_msg params= locals= indirect=false in_cycle=false
 ; def start_combat params= locals= indirect=false in_cycle=false
-; def sum_hostile_at_pos params=__zpabi_sum_hostile_at_pos__pos locals=__local_sum_hostile_at_pos__threat,__local_sum_hostile_at_pos__0 indirect=false in_cycle=false param_regs=A
+; def sum_hostile_at_pos params=__zpabi_sum_hostile_at_pos__pos locals=__local_sum_hostile_at_pos__pos,__local_sum_hostile_at_pos__0 indirect=false in_cycle=false param_regs=A
 ; ext CLREOL params=
 ; ext CLREOP params=
 ; ext DISK_BOOT_ROM params=
@@ -679,12 +677,12 @@ check_encounter:
    STA   __local_check_encounter__ref_1
    JSR   find_mob_at_same_pos
    BNE   .if_end@1
-   LDA   #$00
+   LDX   #$00
    BEQ   .loop@0_break
 .if_end@1:
    CMP   #$01
    BNE   .if_end@2
-   LDA   #$01
+   LDX   #$01
    BNE   .loop@0_break
 .if_end@2:
    LDY   #$06
@@ -696,13 +694,14 @@ check_encounter:
    LDA   __local_check_encounter__ref_0
    JSR   check_hostile
    BCC   .loop@0_start
-   LDA   #$02
+   LDX   #$02
 .loop@0_break:
 .if_end@0:
-   STA   ENCOUNTER_RESULT
+   STX   ENCOUNTER_RESULT
+   TXA
    RTS
 .check_encounter@asm_ssa_split@0:
-   LDA   #$00
+   LDX   #$00
    BEQ   .if_end@0
 
 check_encounter@run3:
@@ -722,24 +721,27 @@ find_mob_at_same_pos:
    STA   COLOCATE_POS
    DEY
    LDA   (MOB_PTR),Y
-   STA   __local_find_mob_at_same_pos__link
-   STA   COLOCATE_LINK
-   STY   COLOCATE_WRAPPED
+   TAX
+   STX   COLOCATE_LINK
+   LDA   #$02
+   STA   COLOCATE_WRAPPED
 .loop@1_start:
-   LDA   __local_find_mob_at_same_pos__link
+   TXA
    BNE   .if_end@6
    LDA   #$01
    STA   COLOCATE_WRAPPED
    LDY   #$02
    LDA   (CHAR_PTR),Y
+   TAX
 .if_end@6:
+   TXA
    JSR   get_mob_data
    STA   __local_find_mob_at_same_pos__1
    STX   __local_find_mob_at_same_pos__2
    LDY   #$02
    LDA   (__local_find_mob_at_same_pos__1),Y
-   STA   __local_find_mob_at_same_pos__link
-   CMP   COLOCATE_LINK
+   TAX
+   CPX   COLOCATE_LINK
    BNE   .if_end@7
    LDA   #$00
    RTS
@@ -750,7 +752,8 @@ find_mob_at_same_pos:
    BNE   .loop@1_start
    LDA   __local_find_mob_at_same_pos__1
    STA   MOB_PTR
-   STX   MOB_PTR+1
+   LDA   __local_find_mob_at_same_pos__2
+   STA   MOB_PTR+1
    LDA   COLOCATE_WRAPPED
    RTS
 
@@ -871,10 +874,11 @@ sum_hostile_at_pos:
    AND   #$1F
    CLC
    ADC   ADJACENT_THREAT
+   TAX
    BPL   .if_end@22
-   LDA   #$7F
+   LDX   #$7F
 .if_end@22:
-   STA   ADJACENT_THREAT
+   STX   ADJACENT_THREAT
 .if_end@21:
    JSR   find_mob_at_same_pos
    CMP   #$02
@@ -981,15 +985,17 @@ apply_damage:
    JSR   set_cursor_row21
    LDA   __local_apply_damage__damage
    ORA   #$01
-   STA   __local_apply_damage__tune
+   TAX
    LDA   #$00
    STA   __local_apply_damage__damage
    JMP   .stdbit_test@32
 .stdbit_body@31:
-   LSR   __local_apply_damage__tune
+   TXA
+   LSR
+   TAX
    INC   __local_apply_damage__damage
 .stdbit_test@32:
-   LDA   __local_apply_damage__tune
+   TXA
    BNE   .stdbit_body@31
    LDA   #$03
    CLC
@@ -1321,41 +1327,41 @@ resolve_attack:
    LDA   (ENTITY_PTR),Y
    STA   __local_resolve_attack__m
    AND   #$1F
-   STA   __local_resolve_attack__willingness
+   TAX
    LDA   __local_resolve_attack__m
    AND   #$20
    BEQ   .if_end@60
    LDA   __local_resolve_attack__m
    AND   #$EF
    STA   (ENTITY_PTR),Y
-   LDA   __local_resolve_attack__willingness
+   TXA
    CLC
    ADC   #$18
-   STA   __local_resolve_attack__willingness
+   TAX
 .if_end@60:
    LDA   (MOB_PTR),Y
    AND   #$40
    BEQ   .if_end@61
-   LDA   __local_resolve_attack__willingness
+   TXA
    SEC
    SBC   #$04
-   STA   __local_resolve_attack__willingness
+   TAX
 .if_end@61:
    LDA   (MOB_PTR),Y
    BPL   .if_end@62
-   LDA   __local_resolve_attack__willingness
+   TXA
    CLC
    ADC   #$08
-   STA   __local_resolve_attack__willingness
+   TAX
 .if_end@62:
    LDY   #$0F
    LDA   (MOB_PTR),Y
    AND   #$04
    BEQ   .if_end@63
-   LDA   __local_resolve_attack__willingness
+   TXA
    CLC
    ADC   #$06
-   STA   __local_resolve_attack__willingness
+   TAX
 .if_end@63:
    LDA   (MOB_PTR),Y
    AND   #$03
@@ -1366,25 +1372,25 @@ resolve_attack:
    BEQ   .case@12
    BNE   .switch@9_break
 .case@10:
-   LDA   __local_resolve_attack__willingness
+   TXA
    CLC
    ADC   #$03
-   STA   __local_resolve_attack__willingness
+   TAX
    JMP   .switch@9_break
 .case@11:
-   DEC   __local_resolve_attack__willingness
+   DEX
    JMP   .switch@9_break
 .case@12:
-   LDA   __local_resolve_attack__willingness
+   TXA
    SEC
    SBC   #$03
-   STA   __local_resolve_attack__willingness
+   TAX
 .switch@9_break:
    JSR   resolve_attack@run6
    BCS   .if_end@64
-   LDA   __local_resolve_attack__willingness
+   TXA
    ADC   #$18
-   STA   __local_resolve_attack__willingness
+   TAX
 .if_end@64:
    LDY   #$03
    LDA   (ENTITY_PTR),Y
@@ -1400,27 +1406,34 @@ resolve_attack:
    AND   #$0F
    SEC
    SBC   TARGET_DEFENSE
+   STA   __local_resolve_attack__m
+   TXA
    CLC
-   ADC   __local_resolve_attack__willingness
-   STA   __local_resolve_attack__willingness
+   ADC   __local_resolve_attack__m
+   TAX
 .if_end@65:
-   LDA   __local_resolve_attack__willingness
+   TXA
    BPL   .if_else@67
-   LDA   #$00
+   LDX   #$00
    BEQ   .if_end@66
 .if_else@67:
-   CMP   #$1F
-   BCC   .if_end@68
-   LDA   #$1E
+   TXA
+   SEC
+   SBC   #$1F
+   BVC   .jcmp_novf@0
+   EOR   #$80
+.jcmp_novf@0:
+   BMI   .if_end@68
+   LDX   #$1E
 .if_end@68:
 .if_end@66:
-   STA   COMBAT_WILLINGNESS
+   STX   COMBAT_WILLINGNESS
 .if_end@58:
    LDA   #$1F
    JSR   random_in_range
-   STA   __local_resolve_attack__willingness
+   STA   __local_resolve_attack__m
    LDA   COMBAT_WILLINGNESS
-   CMP   __local_resolve_attack__willingness
+   CMP   __local_resolve_attack__m
    BCS   .lb_skip@1
    JMP   .if_end@69
 .lb_skip@1:
@@ -1458,11 +1471,11 @@ resolve_attack:
    LDA   MOB_DEFENSE
    BPL   .i10_cond_else@106
    LDA   #$17
-   STA   __local_resolve_attack__m
+   STA   __local_resolve_attack__0
    JMP   .i10_cond_end@107
 .i10_cond_else@106:
    LDY   #$18
-   STY   __local_resolve_attack__m
+   STY   __local_resolve_attack__0
 .i10_cond_end@107:
    LDA   MOB_DEFENSE
    AND   #$0F
@@ -1473,7 +1486,7 @@ resolve_attack:
    SEC
    SBC   MOB_DEFENSE
    STA   COMBAT_STRENGTH
-   LDA   __local_resolve_attack__m
+   LDA   __local_resolve_attack__0
    JSR   display_message
    JMP   .xjump@0
 .i10_if_else@109:
@@ -1482,7 +1495,7 @@ resolve_attack:
    LDA   #$34
    JMP   display_message
 .i10_if_else@111:
-   LDA   __local_resolve_attack__m
+   LDA   __local_resolve_attack__0
    CLC
    ADC   #$02
    JMP   display_message
@@ -1583,52 +1596,56 @@ calc_combat_strength:
    JSR   random_in_range
    CLC
    ADC   COMBAT_STRENGTH
-   CLC
-   ADC   #$01
-   CMP   #$1F
+   TAX
+   INX
+   CPX   #$1F
    BCC   .cond_end@83
-   LDA   #$1F
+   LDX   #$1F
 .cond_end@83:
-   STA   COMBAT_STRENGTH
+   STX   COMBAT_STRENGTH
    RTS
 
 map_value_to_string:
    SUBROUTINE
 
-   STA   __local_map_value_to_string__index
-   CMP   #$10
+   TAX
+   CPX   #$10
    BCC   .if_else@85
+   TXA
    LSR
    LSR
    AND   #$03
    ORA   #$0C
-   STA   __local_map_value_to_string__index
+   TAX
    JMP   .if_end@84
 .if_else@85:
-   CMP   #$08
+   CPX   #$08
    BCC   .if_end@86
+   TXA
    LSR
    AND   #$03
    ORA   #$08
-   STA   __local_map_value_to_string__index
+   TAX
 .if_end@86:
 .if_end@84:
    LDA   #<ATTACK_VERB_STRINGS
    STA   __local_map_value_to_string__verb
-   LDY   #>ATTACK_VERB_STRINGS
-   STY   __local_map_value_to_string__1
+   LDA   #>ATTACK_VERB_STRINGS
+   STA   __local_map_value_to_string__1
    JMP   .loop@13_continue
 .map_value_to_string@rot@1:
    LDY   #$00
+   LDA   __local_map_value_to_string__verb
    SEC
    ADC   (__local_map_value_to_string__verb),Y
    STA   __local_map_value_to_string__verb
    BCC   .loop@13_continue
    INC   __local_map_value_to_string__1
 .loop@13_continue:
-   DEC   __local_map_value_to_string__index
+   DEX
    BNE   .map_value_to_string@rot@1
    LDX   __local_map_value_to_string__1
+   LDA   __local_map_value_to_string__verb
    JMP   print_bottom_centered
 
 player_attack:
@@ -1881,7 +1898,7 @@ handle_encounter:
    SUBROUTINE
 
    STA   __local_handle_encounter__ev
-   STX   __local_handle_encounter__0
+   STX   __local_handle_encounter__1
    LDA   #$00
    JSR   set_char_state
    LDY   #$01
@@ -1929,14 +1946,17 @@ handle_encounter:
    LDY   #$01
    LDA   (__local_handle_encounter__ev),Y
    AND   #$3F
+   TAX
    BNE   .if_end@129
    JSR   step_prng
    LSR
    LSR
    AND   #$1C
    ORA   #$01
+   TAX
 .if_end@129:
-   STA   ACTIVE_CHAR
+   STX   ACTIVE_CHAR
+   TXA
    LSR
    BCC   .if_end@130
    LDY   #$04

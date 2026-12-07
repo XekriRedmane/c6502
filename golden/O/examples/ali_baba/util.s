@@ -43,10 +43,10 @@ __local_compute_checksum__lo	EQU	$84
 __local_random_in_range__limit	EQU	$84
 __local_compute_checksum__hi	EQU	$85
 __local_compute_checksum__0	EQU	$86
-__local_find_first_pc__0	EQU	$86
+__local_find_first_pc__1	EQU	$86
 __local_step_prng__1	EQU	$86
 __local_compute_checksum__p_0	EQU	$87
-__local_find_first_pc__1	EQU	$87
+__local_find_first_pc__2	EQU	$87
 __local_compute_checksum__p_1	EQU	$88
 __local_copy_pc_name_to_buf__m	EQU	$88
 __local_get_mob_data__index	EQU	$88
@@ -236,7 +236,7 @@ WAIT	EQU	$FCA8
 ; def copy_pc_name_to_buf params=__zpabi_copy_pc_name_to_buf__m_0,__zpabi_copy_pc_name_to_buf__m_1 locals=__local_copy_pc_name_to_buf__m,__local_copy_pc_name_to_buf__i,__local_copy_pc_name_to_buf__0,__local_copy_pc_name_to_buf__1 indirect=false in_cycle=false param_regs=A,X
 ; def delay_with_animation params= locals=__local_delay_with_animation__n indirect=false in_cycle=false
 ; def dispatch_on_mode params= locals= indirect=false in_cycle=false
-; def find_first_pc params= locals=__local_find_first_pc__index,__local_find_first_pc__0,__local_find_first_pc__1 indirect=false in_cycle=false carry=true
+; def find_first_pc params= locals=__local_find_first_pc__0,__local_find_first_pc__1,__local_find_first_pc__2 indirect=false in_cycle=false carry=true
 ; def find_next_pc params= locals=__local_find_next_pc__m,__local_find_next_pc__0 indirect=false in_cycle=false
 ; def find_next_pc_wrap params= locals= indirect=false in_cycle=false
 ; def find_prev_pc params= locals=__local_find_prev_pc__prev,__local_find_prev_pc__start,__local_find_prev_pc__0 indirect=false in_cycle=false
@@ -730,25 +730,28 @@ copy_pc_name_to_buf:
 find_first_pc:
    SUBROUTINE
 
-   LDA   LOCATIONS+2
+   LDX   LOCATIONS+2
    JMP   .loop@4_continue
 .find_first_pc@rot@4:
-   STA   BROWSE_CHAR_INDEX
+   STX   BROWSE_CHAR_INDEX
+   TXA
    JSR   get_mob_data
-   STA   __local_find_first_pc__0
-   STX   __local_find_first_pc__1
+   STA   __local_find_first_pc__1
+   STX   __local_find_first_pc__2
    LDY   #$04
-   LDA   (__local_find_first_pc__0),Y
+   LDA   (__local_find_first_pc__1),Y
    CMP   #$15
    BCS   .if_end@12
-   LDA   __local_find_first_pc__0
+   LDA   __local_find_first_pc__1
    JSR   copy_pc_name_to_buf
    SEC
    RTS
 .if_end@12:
    LDY   #$02
-   LDA   (__local_find_first_pc__0),Y
+   LDA   (__local_find_first_pc__1),Y
+   TAX
 .loop@4_continue:
+   TXA
    BNE   .find_first_pc@rot@4
    CLC
    RTS

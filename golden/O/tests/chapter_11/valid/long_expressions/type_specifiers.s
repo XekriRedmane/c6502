@@ -26,21 +26,20 @@ __zpabi_my_function__z_4	EQU	$94
 __zpabi_my_function__z_5	EQU	$95
 __zpabi_my_function__z_6	EQU	$96
 __zpabi_my_function__z_7	EQU	$97
-__local_main__i_7	EQU	$98
-__local_main__i_6	EQU	$99
-__local_main__i_5	EQU	$9A
-__local_main__i_4	EQU	$9B
-__local_main__i_3	EQU	$9C
-__local_main__i_2	EQU	$9D
-__local_main__i_1	EQU	$9E
-__local_main__i_0	EQU	$9F
-__local_main__sum_1	EQU	$A0
-__local_main__sum_0	EQU	$A1
-__local_my_function__0	EQU	$A2
-__local_my_function__1	EQU	$A3
+__local_main__i_6	EQU	$98
+__local_main__i_5	EQU	$99
+__local_main__i_4	EQU	$9A
+__local_main__i_3	EQU	$9B
+__local_main__i_2	EQU	$9C
+__local_main__i_1	EQU	$9D
+__local_main__i_0	EQU	$9E
+__local_main__sum_1	EQU	$9F
+__local_main__sum_0	EQU	$A0
+__local_my_function__0	EQU	$A1
+__local_my_function__1	EQU	$A2
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__i_7,__local_main__i_6,__local_main__i_5,__local_main__i_4,__local_main__i_3,__local_main__i_2,__local_main__i_1,__local_main__i_0,__local_main__sum_1,__local_main__sum_0 indirect=false in_cycle=false
+; def main params= locals=__local_main__i_6,__local_main__i_5,__local_main__i_4,__local_main__i_3,__local_main__i_2,__local_main__i_1,__local_main__i_0,__local_main__sum_1,__local_main__sum_0 indirect=false in_cycle=false
 ; def my_function params=__zpabi_my_function__x_0,__zpabi_my_function__x_1,__zpabi_my_function__x_2,__zpabi_my_function__x_3,__zpabi_my_function__x_4,__zpabi_my_function__x_5,__zpabi_my_function__x_6,__zpabi_my_function__x_7,__zpabi_my_function__y_0,__zpabi_my_function__y_1,__zpabi_my_function__y_2,__zpabi_my_function__y_3,__zpabi_my_function__y_4,__zpabi_my_function__y_5,__zpabi_my_function__y_6,__zpabi_my_function__y_7,__zpabi_my_function__z_0,__zpabi_my_function__z_1,__zpabi_my_function__z_2,__zpabi_my_function__z_3,__zpabi_my_function__z_4,__zpabi_my_function__z_5,__zpabi_my_function__z_6,__zpabi_my_function__z_7 locals=__local_my_function__0,__local_my_function__1 indirect=false in_cycle=false
 ; call main -> my_function
 ; item my_function section=.text local=false zero=false
@@ -92,8 +91,9 @@ main:
    STA   __local_main__i_4
    STA   __local_main__i_5
    STA   __local_main__i_6
-   STA   __local_main__i_7
+   LDX   #$00
 .loop@0_start:
+   TXA
    BPL   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
@@ -123,8 +123,7 @@ main:
    STA   HARGS+5
    LDA   __local_main__i_6
    STA   HARGS+6
-   LDA   __local_main__i_7
-   STA   HARGS+7
+   STX   HARGS+7
    LDA   #$02
    STA   HARGS+8
    LDA   #$00
@@ -151,8 +150,7 @@ main:
    STA   __local_main__i_5
    LDA   HARGS+22
    STA   __local_main__i_6
-   LDA   HARGS+23
-   STA   __local_main__i_7
+   LDX   HARGS+23
    JMP   .loop@0_start
 .loop@0_break:
    LDA   a+7
@@ -206,10 +204,10 @@ main:
    STA   __zpabi_my_function__z_6
    STA   __zpabi_my_function__z_7
    JSR   my_function
-   STA   __local_main__i_6
+   STA   __local_main__i_5
    TXA
    BNE   .jcmp_skip@1
-   LDA   __local_main__i_6
+   LDA   __local_main__i_5
    CMP   #$06
    BEQ   .if_end@3
 .jcmp_skip@1:

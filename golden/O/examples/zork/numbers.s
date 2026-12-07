@@ -4,10 +4,6 @@ FP	EQU	$03
 DPTR	EQU	$05
 remainder	EQU	$07
 sign_bit	EQU	$09
-__local_divu16__partial_1	EQU	$0B
-__local_divu16__partial_0	EQU	$0C
-__local_divu16__0	EQU	$0D
-__local_divu16__quotient	EQU	$0F
 __monitor_zp_1f	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21
@@ -76,27 +72,29 @@ __zpabi_cout_string__s_1	EQU	$E1
 __zpabi_print_ascii_string__s_1	EQU	$E1
 Z_ABBREV_TABLE	EQU	$E2
 __zpabi_divu16__divisor_0	EQU	$E4
-__local_instr_mul__product_1	EQU	$E5
+__local_instr_mul__product	EQU	$E5
 __zpabi_divu16__divisor_1	EQU	$E5
 __local_instr_div__quotient	EQU	$E6
-__local_instr_mul__product_0	EQU	$E6
+__local_instr_mul__a_1	EQU	$E6
 __local_instr_random__0	EQU	$E6
 __local_instr_div__0	EQU	$E7
-__local_instr_mul__1	EQU	$E7
-__local_instr_mul__a_1	EQU	$E8
+__local_check_sign__a_1	EQU	$E8
 __local_instr_random__2	EQU	$E8
-__local_store_with_sign__n_1	EQU	$E9
-__local_store_with_sign__n_0	EQU	$EA
+__local_store_with_sign__n_1	EQU	$E8
+__local_check_sign__a_0	EQU	$E9
+__local_store_with_sign__n_0	EQU	$E9
 BUFF_END	EQU	$EB
 BUFF_LINE_LEN	EQU	$EC
 CURR_LINE	EQU	$ED
 PRINTER_CSW	EQU	$EE
-__local_check_sign__a_1	EQU	$F0
-__local_check_sign__a_0	EQU	$F1
 __local_print_number__count	EQU	$F2
 __local_print_number__n_1	EQU	$F4
 __local_print_number__n_0	EQU	$F5
 __local_print_number__digits	EQU	$F6
+__local_divu16__partial_1	EQU	$FC
+__local_divu16__0	EQU	$FD
+__local_divu16__i	EQU	$FE
+__local_divu16__quotient	EQU	$FF
 BUFF_AREA	EQU	$0200
 SLOT1_SCRATCH	EQU	$0779
 restart	EQU	$0800
@@ -112,10 +110,10 @@ COUT1	EQU	$FDF0
 
 ; @zp-link-meta-begin
 ; def check_sign params=__zpabi_check_sign__a_0,__zpabi_check_sign__a_1,__zpabi_check_sign__b_0,__zpabi_check_sign__b_1 locals=__local_check_sign__a_1,__local_check_sign__a_0,__local_check_sign__0 indirect=false in_cycle=false param_regs=A,X,,
-; def divu16 params=__zpabi_divu16__dividend_0,__zpabi_divu16__dividend_1,__zpabi_divu16__divisor_0,__zpabi_divu16__divisor_1 locals=__local_divu16__fits,__local_divu16__partial_1,__local_divu16__partial_0,__local_divu16__0,__local_divu16__i,__local_divu16__quotient indirect=false in_cycle=false param_regs=A,X,,
+; def divu16 params=__zpabi_divu16__dividend_0,__zpabi_divu16__dividend_1,__zpabi_divu16__divisor_0,__zpabi_divu16__divisor_1 locals=__local_divu16__fits,__local_divu16__partial_1,__local_divu16__0,__local_divu16__i,__local_divu16__quotient indirect=false in_cycle=false param_regs=A,X,,
 ; def instr_div params= locals=__local_instr_div__quotient,__local_instr_div__0 indirect=false in_cycle=false
 ; def instr_mod params= locals=__local_instr_mod__0 indirect=false in_cycle=false
-; def instr_mul params= locals=__local_instr_mul__0,__local_instr_mul__product_1,__local_instr_mul__product_0,__local_instr_mul__1,__local_instr_mul__a_1 indirect=false in_cycle=false
+; def instr_mul params= locals=__local_instr_mul__0,__local_instr_mul__product,__local_instr_mul__a_1 indirect=false in_cycle=false
 ; def instr_random params= locals=__local_instr_random__0,__local_instr_random__1,__local_instr_random__2 indirect=false in_cycle=false
 ; def print_number params=__zpabi_print_number__n_0,__zpabi_print_number__n_1 locals=__local_print_number__0,__local_print_number__1,__local_print_number__count,__local_print_number__2,__local_print_number__n_1,__local_print_number__n_0,__local_print_number__digits,__local_print_number__4,__local_print_number__5,__local_print_number__6,__local_print_number__7 indirect=false in_cycle=false param_regs=A,X
 ; def store_with_sign params=__zpabi_store_with_sign__n_0,__zpabi_store_with_sign__n_1 locals=__local_store_with_sign__n_1,__local_store_with_sign__n_0 indirect=false in_cycle=false param_regs=A,X
@@ -284,21 +282,21 @@ divu16:
    SUBROUTINE
 
    STA   __local_divu16__quotient
+   LDY   #$00
    LDA   #$00
-   STA   __local_divu16__partial_0
    STA   __local_divu16__partial_1
-   LDY   #$11
+   LDA   #$11
+   STA   __local_divu16__i
 .divu16@rot@0:
-   LDA   __local_divu16__partial_0
+   TYA
    SEC
    SBC   __zpabi_divu16__divisor_0
    STA   __local_divu16__0
    LDA   __local_divu16__partial_1
    SBC   __zpabi_divu16__divisor_1
    BCC   .divu16@asm_ssa_split@0
+   LDY   __local_divu16__0
    STA   __local_divu16__partial_1
-   LDA   __local_divu16__0
-   STA   __local_divu16__partial_0
    LDA   #$01
 .if_end@1:
    LSR
@@ -306,16 +304,17 @@ divu16:
    TXA
    ROL
    TAX
-   ROL   __local_divu16__partial_0
+   TYA
+   ROL
+   TAY
    ROL   __local_divu16__partial_1
-   DEY
+   DEC   __local_divu16__i
    BNE   .divu16@rot@0
    LDA   __local_divu16__partial_1
    LSR
    STA   remainder+1
-   LDA   __local_divu16__partial_0
-   ROR
-   STA   remainder
+   STY   remainder
+   ROR   remainder
    LDA   __local_divu16__quotient
    RTS
 .divu16@asm_ssa_split@0:
@@ -367,7 +366,7 @@ instr_mul:
 
    JSR   instr_mul@run0
    JSR   check_sign
-   STA   __local_instr_mul__1
+   STA   __local_instr_mul__product
    STX   __local_instr_mul__a_1
    LDA   __zpabi_check_sign__b_1
    BNE   .if_else@7
@@ -375,33 +374,32 @@ instr_mul:
    CMP   #$02
    BNE   .vthread@0
 .xjump@0:
-   ASL   __local_instr_mul__1
+   ASL   __local_instr_mul__product
    ROL   __local_instr_mul__a_1
    JMP   .if_end@4
 .vthread@0:
    CMP   #$04
    BNE   .if_else@7
-   ASL   __local_instr_mul__1
+   ASL   __local_instr_mul__product
    ROL   __local_instr_mul__a_1
    JMP   .xjump@0
 .if_else@7:
-   LDA   #$00
-   STA   __local_instr_mul__product_0
-   STA   __local_instr_mul__product_1
-   JMP   .i0_loop@0_continue
+   LDX   #$00
+   LDY   #$00
+   BEQ   .i0_loop@0_continue
 .instr_mul@rot@1:
    LDA   __zpabi_check_sign__b_0
    LSR
    BCC   .i0_if_end@0
-   LDA   __local_instr_mul__product_0
+   TXA
    CLC
-   ADC   __local_instr_mul__1
-   STA   __local_instr_mul__product_0
-   LDA   __local_instr_mul__product_1
+   ADC   __local_instr_mul__product
+   TAX
+   TYA
    ADC   __local_instr_mul__a_1
-   STA   __local_instr_mul__product_1
+   TAY
 .i0_if_end@0:
-   ASL   __local_instr_mul__1
+   ASL   __local_instr_mul__product
    ROL   __local_instr_mul__a_1
    LSR   __zpabi_check_sign__b_1
    ROR   __zpabi_check_sign__b_0
@@ -409,13 +407,11 @@ instr_mul:
    LDA   __zpabi_check_sign__b_0
    ORA   __zpabi_check_sign__b_1
    BNE   .instr_mul@rot@1
-   LDA   __local_instr_mul__product_0
-   STA   __local_instr_mul__1
-   LDA   __local_instr_mul__product_1
-   STA   __local_instr_mul__a_1
+   STX   __local_instr_mul__product
+   STY   __local_instr_mul__a_1
 .if_end@4:
    LDX   __local_instr_mul__a_1
-   LDA   __local_instr_mul__1
+   LDA   __local_instr_mul__product
    JMP   store_with_sign
 
 instr_mul@run0:

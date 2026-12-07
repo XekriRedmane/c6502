@@ -26,22 +26,20 @@ __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_display_message__msg_1	EQU	$82
 __local_num_to_decimal__value_1	EQU	$82
-__local_text_renderer__at_0	EQU	$82
-__local_display_message__index	EQU	$83
-__local_num_to_decimal__k	EQU	$84
-__local_display_message_loop__msg_0	EQU	$85
-__local_num_to_decimal__started	EQU	$85
+__local_text_renderer__at	EQU	$82
+__local_display_message_loop__msg_0	EQU	$84
+__local_num_to_decimal__started	EQU	$84
+__local_display_message_loop__msg_1	EQU	$85
+__local_num_to_decimal__out	EQU	$85
 __local_render_stream__i	EQU	$85
-__local_display_message_loop__msg_1	EQU	$86
-__local_num_to_decimal__out	EQU	$86
-__local_num_to_decimal__0	EQU	$87
-__local_num_to_decimal__packed	EQU	$88
-__local_print_centered_plus_col__s	EQU	$8A
-__local_print_centered_plus_col__2	EQU	$8B
-__local_print_string__i	EQU	$8D
-__local_print_string__1	EQU	$8E
-__local_print_string__s	EQU	$8F
-__local_print_string__2	EQU	$90
+__local_num_to_decimal__0	EQU	$86
+__local_num_to_decimal__packed	EQU	$87
+__local_print_centered_plus_col__s	EQU	$89
+__local_print_centered_plus_col__2	EQU	$8A
+__local_print_string__i	EQU	$8C
+__local_print_string__1	EQU	$8D
+__local_print_string__s	EQU	$8E
+__local_print_string__2	EQU	$8F
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 TUNE_PC	EQU	$E4
@@ -215,9 +213,9 @@ CLREOL	EQU	$FC9C
 WAIT	EQU	$FCA8
 
 ; @zp-link-meta-begin
-; def display_message params=__zpabi_display_message__index locals=__local_display_message__0,__local_display_message__msg_0,__local_display_message__msg_1,__local_display_message__index indirect=false in_cycle=false param_regs=A
+; def display_message params=__zpabi_display_message__index locals=__local_display_message__0,__local_display_message__msg_0,__local_display_message__msg_1 indirect=false in_cycle=false param_regs=A
 ; def display_message_loop params=__zpabi_display_message_loop__msg_0,__zpabi_display_message_loop__msg_1 locals=__local_display_message_loop__count,__local_display_message_loop__msg_0,__local_display_message_loop__msg_1 indirect=false in_cycle=false param_regs=A,X
-; def num_to_decimal params=__zpabi_num_to_decimal__value_0,__zpabi_num_to_decimal__value_1,__zpabi_num_to_decimal__out_0,__zpabi_num_to_decimal__out_1 locals=__local_num_to_decimal__value_1,__local_num_to_decimal__value_0,__local_num_to_decimal__k,__local_num_to_decimal__started,__local_num_to_decimal__out,__local_num_to_decimal__0,__local_num_to_decimal__packed,__local_num_to_decimal__2,__local_num_to_decimal__3 indirect=false in_cycle=false param_regs=A,X,,
+; def num_to_decimal params=__zpabi_num_to_decimal__value_0,__zpabi_num_to_decimal__value_1,__zpabi_num_to_decimal__out_0,__zpabi_num_to_decimal__out_1 locals=__local_num_to_decimal__value_1,__local_num_to_decimal__value_0,__local_num_to_decimal__started,__local_num_to_decimal__out,__local_num_to_decimal__0,__local_num_to_decimal__packed,__local_num_to_decimal__2,__local_num_to_decimal__3 indirect=false in_cycle=false param_regs=A,X,,
 ; def print_bottom_centered params=__zpabi_print_bottom_centered__s_0,__zpabi_print_bottom_centered__s_1 locals=__local_print_bottom_centered__s indirect=false in_cycle=false param_regs=A,X
 ; def print_centered_plus_col params=__zpabi_print_centered_plus_col__s_0,__zpabi_print_centered_plus_col__s_1 locals=__local_print_centered_plus_col__0,__local_print_centered_plus_col__1,__local_print_centered_plus_col__s,__local_print_centered_plus_col__2 indirect=false in_cycle=false param_regs=A,X
 ; def print_ctrl_ab params= locals= indirect=false in_cycle=false
@@ -231,7 +229,7 @@ WAIT	EQU	$FCA8
 ; def set_text_window_bottom params= locals= indirect=false in_cycle=false
 ; def set_text_window_upper_left params=__zpabi_set_text_window_upper_left__row locals=__local_set_text_window_upper_left__row indirect=false in_cycle=false param_regs=A
 ; def set_text_window_wrap params= locals= indirect=false in_cycle=false
-; def text_renderer params= locals=__local_text_renderer__stream_1,__local_text_renderer__stream_0,__local_text_renderer__at_0,__local_text_renderer__0 indirect=false in_cycle=false
+; def text_renderer params= locals=__local_text_renderer__stream_1,__local_text_renderer__stream_0,__local_text_renderer__at,__local_text_renderer__0 indirect=false in_cycle=false
 ; def text_renderer_no_pause params= locals= indirect=false in_cycle=false
 ; ext CLREOL params=
 ; ext CLREOP params=
@@ -486,14 +484,18 @@ num_to_decimal:
    STA   __local_num_to_decimal__0
    LDA   #$00
    STA   __local_num_to_decimal__started
-   LDA   #$05
-   STA   __local_num_to_decimal__k
-   JMP   .loop@0_start
+   LDX   #$05
+   BNE   .loop@0_start
 .num_to_decimal@rot@0:
+   TXA
    LSR
    TAY
    LDA   __local_num_to_decimal__packed,Y
+   STA   __local_num_to_decimal__value_1
+   TXA
+   LSR
    BCC   .cond_else@0
+   LDA   __local_num_to_decimal__value_1
    LSR
    LSR
    LSR
@@ -501,13 +503,14 @@ num_to_decimal:
    STA   __local_num_to_decimal__value_1
    JMP   .cond_end@1
 .cond_else@0:
+   LDA   __local_num_to_decimal__value_1
    AND   #$0F
    STA   __local_num_to_decimal__value_1
 .cond_end@1:
    BNE   .num_to_decimal@ssa_block@7
    LDA   __local_num_to_decimal__started
    BNE   .num_to_decimal@ssa_block@7
-   LDA   __local_num_to_decimal__k
+   TXA
    BNE   .if_end@6
 .num_to_decimal@ssa_block@7:
    LDA   #$B0
@@ -522,9 +525,8 @@ num_to_decimal:
    BNE   .loop@0_start
    INC   __local_num_to_decimal__0
 .loop@0_start:
-   DEC   __local_num_to_decimal__k
-   LDA   __local_num_to_decimal__k
-   CMP   #$FF
+   DEX
+   CPX   #$FF
    BNE   .num_to_decimal@rot@0
    RTS
 
@@ -595,11 +597,11 @@ text_renderer:
 
    LDA   #$00
    JSR   render_stream
-   STA   __local_text_renderer__at_0
+   STA   __local_text_renderer__at
 .loop@2_continue:
    CPX   #$01
    BNE   .jcmp_skip@0
-   ORA   #$00
+   CMP   #$00
    BEQ   .loop@2_break
 .jcmp_skip@0:
    LDX   #$00
@@ -614,11 +616,11 @@ text_renderer:
    STA   TEXT_STREAM_PTR
    LDA   __local_text_renderer__stream_1
    STA   TEXT_STREAM_PTR+1
-   LDA   __local_text_renderer__at_0
+   LDA   __local_text_renderer__at
    CLC
    ADC   #$01
    JSR   render_stream
-   STA   __local_text_renderer__at_0
+   STA   __local_text_renderer__at
    JMP   .loop@2_continue
 .loop@2_break:
    RTS
@@ -632,7 +634,7 @@ text_renderer_no_pause:
 display_message:
    SUBROUTINE
 
-   STA   __local_display_message__index
+   TAX
    LDA   LOCATIONS+5
    STA   __local_display_message__msg_0
    LDA   LOCATIONS+6
@@ -656,9 +658,9 @@ display_message:
    BNE   .inc_done@1
    INC   __local_display_message__msg_1
 .inc_done@1:
-   DEC   __local_display_message__index
+   DEX
 .loop@3_start:
-   LDA   __local_display_message__index
+   TXA
    BNE   .loop@4_continue
    LDX   __local_display_message__msg_1
    LDA   __local_display_message__msg_0

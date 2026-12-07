@@ -89,7 +89,7 @@ COUT	EQU	$FDED
 COUT1	EQU	$FDF0
 
 ; @zp-link-meta-begin
-; def do_rwts_on_sector params=__zpabi_do_rwts_on_sector__command locals=__local_do_rwts_on_sector__command,__local_do_rwts_on_sector__s indirect=false in_cycle=false param_regs=A carry=true
+; def do_rwts_on_sector params=__zpabi_do_rwts_on_sector__command locals=__local_do_rwts_on_sector__command indirect=false in_cycle=false param_regs=A carry=true
 ; def inc_sector_and_read params= locals=__local_inc_sector_and_read__0 indirect=false in_cycle=false carry=true
 ; def inc_sector_and_write params= locals=__local_inc_sector_and_write__0 indirect=false in_cycle=false carry=true
 ; def read_from_sector params= locals=__local_read_from_sector__0 indirect=false in_cycle=false carry=true
@@ -258,11 +258,13 @@ do_rwts_on_sector:
    STA   iob+9
    LDA   #$03
    STA   iob+4
-   LDA   disk_sector
+   LDY   disk_sector
    LDX   disk_sector+1
-   SEC
 .loop@0_continue:
+   TYA
+   SEC
    SBC   SECTORS_PER_TRACK
+   TAY
    BCS   .thread@0
    CPX   #$01
    DEX
@@ -271,6 +273,7 @@ do_rwts_on_sector:
    INC   iob+4
    JMP   .loop@0_continue
 .loop@0_break:
+   TYA
    ADC   SECTORS_PER_TRACK
    STA   iob+5
    LDA   #>iob

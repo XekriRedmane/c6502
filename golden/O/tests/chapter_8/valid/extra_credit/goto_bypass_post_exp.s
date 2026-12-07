@@ -4,10 +4,9 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__i_1	EQU	$80
 __local_main__i_0	EQU	$81
-__local_main__sum	EQU	$82
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__i_1,__local_main__i_0,__local_main__sum indirect=false in_cycle=false
+; def main params= locals=__local_main__i_1,__local_main__i_0 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -15,13 +14,13 @@ __local_main__sum	EQU	$82
 main:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __local_main__sum
+   LDY   #$00
    LDX   #$00
+   LDA   #$00
    STA   __local_main__i_0
    STA   __local_main__i_1
 .main@lbl:
-   INC   __local_main__sum
+   INY
    BNE   .inc_done@0
    INX
 .inc_done@0:
@@ -38,5 +37,5 @@ main:
    EOR   #$80
 .jcmp_novf@0:
    BPL   .main@lbl
-   LDA   __local_main__sum
+   TYA
    RTS

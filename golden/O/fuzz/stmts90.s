@@ -15,7 +15,7 @@ __zpabi_f10__pp14_0	EQU	$82
 __zpabi_f20__pp23_0	EQU	$82
 __zpabi_f10__pp14_1	EQU	$83
 __zpabi_f20__pp23_1	EQU	$83
-__local_f10__w19	EQU	$84
+__local_f10__l16	EQU	$84
 __zpabi_mix__v_0	EQU	$84
 __local_f10__0	EQU	$85
 __zpabi_mix__v_1	EQU	$85
@@ -43,7 +43,7 @@ __local_mix__2	EQU	$9A
 __local_mix__3	EQU	$9B
 
 ; @zp-link-meta-begin
-; def f10 params=__zpabi_f10__p11,__zpabi_f10__p12,__zpabi_f10__p13_0,__zpabi_f10__p13_1,__zpabi_f10__pp14_0,__zpabi_f10__pp14_1 locals=__local_f10__w19,__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__4,__local_f10__l15,__local_f10__5 indirect=false in_cycle=false param_regs=A,X,,,, nz=true
+; def f10 params=__zpabi_f10__p11,__zpabi_f10__p12,__zpabi_f10__p13_0,__zpabi_f10__p13_1,__zpabi_f10__pp14_0,__zpabi_f10__pp14_1 locals=__local_f10__l16,__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__4,__local_f10__l15,__local_f10__5 indirect=false in_cycle=false param_regs=A,X,,,, nz=true
 ; def f20 params=__zpabi_f20__p21_0,__zpabi_f20__p21_1,__zpabi_f20__p22_0,__zpabi_f20__p22_1,__zpabi_f20__pp23_0,__zpabi_f20__pp23_1 locals=__local_f20__p21_0,__local_f20__p21_1,__local_f20__0,__local_f20__1,__local_f20__i27,__local_f20__2,__local_f20__3 indirect=false in_cycle=false param_regs=A,X,,,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
@@ -236,7 +236,7 @@ f10:
    LDA   #$80
    STA   __local_f10__5
    LDA   #$00
-   STA   __local_f10__w19
+   STA   __local_f10__l16
    LDA   #$80
    STA   __local_f10__0
    LDA   #$00
@@ -244,9 +244,9 @@ f10:
    STA   __local_f10__2
    LDA   __local_f10__l15
    LDX   __local_f10__5
-   STX   __local_f10__w19
+   STX   __local_f10__l16
    ASL
-   LDA   __local_f10__w19
+   LDA   __local_f10__l16
    ROL
    STA   __local_f10__0
    LDA   #$00
@@ -274,10 +274,10 @@ f10:
    JMP   .switch@0_break
 .case@1:
    LDA   z5
-   STA   __local_f10__w19
+   STA   __local_f10__l16
    LDA   z5+1
    LDA   gs7+3
-   EOR   __local_f10__w19
+   EOR   __local_f10__l16
    AND   #$07
    CMP   #$02
    BEQ   .case@3
@@ -291,11 +291,11 @@ f10:
    STA   __local_f10__1
    LDA   __local_f10__2
    ASL
-   STA   __local_f10__w19
+   STA   __local_f10__l16
    LDA   __local_f10__1
    ROL
    STA   __local_f10__0
-   LDA   __local_f10__w19
+   LDA   __local_f10__l16
    CLC
    ADC   __local_f10__2
    STA   ga6+2
@@ -330,29 +330,27 @@ f10:
    LDA   __local_f10__5
    JMP   .switch@0_break
 .default@10:
-   LDA   #$00
-   STA   __local_f10__w19
-   CLC
-   JMP   .loop@12_continue
+   LDX   #$00
+   BEQ   .loop@12_continue
 .f10@rot@0:
    LDA   g3
-   STA   __local_f10__w19
+   STA   __local_f10__l16
    BNE   .carry_inc@0
    DEC   g3+1
 .carry_inc@0:
    DEC   g3
    LDA   __local_f10__0
-   AND   __local_f10__w19
+   AND   __local_f10__l16
    STA   __local_f10__l15
    LDA   #$00
    STA   __local_f10__5
-   LDA   __local_f10__0
-   STA   __local_f10__w19
+   LDX   __local_f10__0
 .loop@12_continue:
+   TXA
+   CLC
    ADC   #$01
    STA   __local_f10__0
-   LDA   __local_f10__w19
-   CMP   #$02
+   CPX   #$02
    BCC   .f10@rot@0
 .case@13:
 .case@14:

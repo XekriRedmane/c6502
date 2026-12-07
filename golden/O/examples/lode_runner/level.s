@@ -275,8 +275,9 @@ DISK_IO	EQU	$C088
 load_level:
    SUBROUTINE
 
+   TAX
 .loop@11_start:
-   STA   VERBATIM
+   STX   VERBATIM
    LDA   #$FF
    STA   PLAYER_COL
    LDA   #$00
@@ -529,7 +530,7 @@ load_level:
    LDA   #$00
    STA   DISK_LEVEL_LOC
    INC   GUARD_PATTERN_OFFSET
-   LDA   #$01
+   LDX   #$01
    JMP   .loop@11_start
 
 compress_and_save_level_data:

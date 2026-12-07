@@ -31,7 +31,6 @@ __local_main__0	EQU	$92
 __local_f16__3	EQU	$93
 __local_main__1	EQU	$93
 __local_f16__p17	EQU	$94
-__local_main__2	EQU	$94
 __local_f16__l21	EQU	$95
 __local_main__l25	EQU	$A0
 __local_mix__0	EQU	$AB
@@ -569,8 +568,7 @@ main:
    LDA   gs8+2
    ORA   gs8+3
    BEQ   .cond_else@5
-   LDA   g2
-   STA   __local_main__2
+   LDY   g2
    BMI   .sx_neg@22
    LDA   #$00
    BEQ   .sx_done@23
@@ -580,8 +578,7 @@ main:
    TAX
    JMP   .cond_end@6
 .cond_else@5:
-   LDA   gs8+1
-   STA   __local_main__2
+   LDY   gs8+1
    BMI   .sx_neg@24
    LDA   #$00
    BEQ   .sx_done@25
@@ -596,7 +593,7 @@ main:
    STA   __zpabi_f9__p11_1
    JSR   f16@run0
    JSR   main@run6
-   LDA   __local_main__2
+   TYA
    JSR   f9
    LDA   ga7+16
    SEC

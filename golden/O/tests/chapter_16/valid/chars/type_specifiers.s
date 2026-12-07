@@ -2,10 +2,10 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__loop_counter	EQU	$81
+__local_main__d	EQU	$80
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__d,__local_main__loop_counter indirect=false in_cycle=false
+; def main params= locals=__local_main__d indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; item a section=.data local=true zero=false
 ; item b section=.data local=true zero=false
@@ -37,21 +37,20 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   LDA   #$00
-   STA   __local_main__loop_counter
+   LDY   #$00
    LDX   #$00
-   LDY   #$64
+   LDA   #$64
+   STA   __local_main__d
 .main@rot@0:
-   INC   __local_main__loop_counter
+   INY
    BNE   .inc_done@0
    INX
 .inc_done@0:
-   DEY
+   DEC   __local_main__d
    BNE   .main@rot@0
    CPX   #$00
    BNE   .jcmp_skip@0
-   LDA   __local_main__loop_counter
-   CMP   #$64
+   CPY   #$64
    BEQ   .if_end@3
 .jcmp_skip@0:
    LDX   #$00

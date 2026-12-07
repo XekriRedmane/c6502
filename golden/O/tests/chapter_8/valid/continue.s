@@ -2,15 +2,15 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__counter_1	EQU	$80
-__local_main__counter_0	EQU	$81
+__local_main__0	EQU	$80
+__local_main__1	EQU	$81
 __local_main__i_1	EQU	$82
 __local_main__i_0	EQU	$83
 __local_main__sum_1	EQU	$84
 __local_main__sum_0	EQU	$85
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__counter_1,__local_main__counter_0,__local_main__i_1,__local_main__i_0,__local_main__sum_1,__local_main__sum_0 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__i_1,__local_main__i_0,__local_main__sum_1,__local_main__sum_0 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
@@ -18,32 +18,13 @@ __local_main__sum_0	EQU	$85
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 2 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$03
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
    LDA   #$00
    STA   __local_main__sum_0
    STA   __local_main__sum_1
    STA   __local_main__i_0
    STA   __local_main__i_1
-   STA   __local_main__counter_0
-   STA   __local_main__counter_1
+   LDX   #$00
+   LDY   #$00
 .loop@0_start:
    LDA   #$0A
    SEC
@@ -74,24 +55,16 @@ main:
    LDA   __local_main__i_0
    CLC
    ADC   #$01
-   STA   __local_main__counter_0
+   STA   __local_main__1
    LDA   __local_main__i_1
    ADC   #$00
-   STA   __local_main__counter_1
-   LDA   __local_main__i_0
-   LDY   #$01
-   STA   (FP),Y
-   LDA   __local_main__counter_0
+   STA   __local_main__0
+   LDX   __local_main__i_0
+   LDA   __local_main__1
    STA   __local_main__i_0
-   LDA   (FP),Y
-   STA   __local_main__counter_0
-   LDA   __local_main__i_1
-   INY
-   STA   (FP),Y
-   LDA   __local_main__counter_1
+   LDY   __local_main__i_1
+   LDA   __local_main__0
    STA   __local_main__i_1
-   LDA   (FP),Y
-   STA   __local_main__counter_1
    JMP   .loop@0_start
 .loop@0_break:
    LDA   __local_main__sum_1
@@ -99,39 +72,14 @@ main:
    LDA   __local_main__sum_0
    CMP   #$05
    BNE   .and_false@1
-   LDA   __local_main__counter_1
+   CPY   #$00
    BNE   .and_false@1
-   LDA   __local_main__counter_0
-   CMP   #$0A
+   CPX   #$0A
    BNE   .and_false@1
    LDA   #$01
    LDX   #$00
-   BEQ   .and_end@2
+   RTS
 .and_false@1:
    LDA   #$00
    LDX   #$00
-.and_end@2:
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$03
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS

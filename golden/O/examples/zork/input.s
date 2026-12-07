@@ -90,10 +90,9 @@ PRINTER_CSW	EQU	$EE
 __local_match_dictionary_word__0	EQU	$F0
 __local_print_status_line__1	EQU	$F1
 __local_print_status_line__2	EQU	$F2
-__local_is_dict_separator__c	EQU	$F4
+__local_is_dict_separator__c	EQU	$F3
 __local_match_dictionary_word__count_0	EQU	$F4
 __local_match_dictionary_word__5	EQU	$F6
-__local_match_dictionary_word__6	EQU	$F7
 __local_match_dictionary_word__count_1	EQU	$F9
 __local_match_dictionary_word__8	EQU	$FA
 __local_match_dictionary_word__entry_0	EQU	$FB
@@ -116,7 +115,7 @@ COUT1	EQU	$FDF0
 ; def get_alphabet_for_char params=__zpabi_get_alphabet_for_char__c locals=__local_get_alphabet_for_char__c indirect=false in_cycle=false param_regs=A nz=true
 ; def get_dictionary_addr params= locals=__local_get_dictionary_addr__0,__local_get_dictionary_addr__1 indirect=false in_cycle=false
 ; def instr_sread params= locals=__local_instr_sread__z,__local_instr_sread__dest,__local_instr_sread__left,__local_instr_sread__0,__local_instr_sread__1,__local_instr_sread__2,__local_instr_sread__index indirect=false in_cycle=false
-; def is_dict_separator params=__zpabi_is_dict_separator__c locals=__local_is_dict_separator__0,__local_is_dict_separator__n,__local_is_dict_separator__1,__local_is_dict_separator__2,__local_is_dict_separator__c indirect=false in_cycle=false param_regs=A carry=true
+; def is_dict_separator params=__zpabi_is_dict_separator__c locals=__local_is_dict_separator__0,__local_is_dict_separator__1,__local_is_dict_separator__2,__local_is_dict_separator__c indirect=false in_cycle=false param_regs=A carry=true
 ; def is_separator params=__zpabi_is_separator__c locals=__local_is_separator__0,__local_is_separator__c indirect=false in_cycle=false param_regs=A carry=true
 ; def is_std_separator params=__zpabi_is_std_separator__c locals=__local_is_std_separator__0,__local_is_std_separator__c indirect=false in_cycle=false param_regs=A carry=true
 ; def match_dictionary_word params= locals=__local_match_dictionary_word__0,__local_match_dictionary_word__1,__local_match_dictionary_word__2,__local_match_dictionary_word__3,__local_match_dictionary_word__count_0,__local_match_dictionary_word__4,__local_match_dictionary_word__5,__local_match_dictionary_word__6,__local_match_dictionary_word__7,__local_match_dictionary_word__count_1,__local_match_dictionary_word__8,__local_match_dictionary_word__entry_0,__local_match_dictionary_word__entry_1 indirect=false in_cycle=false
@@ -458,13 +457,15 @@ match_dictionary_word:
    ASL
    ASL
    ASL
-   STA   __local_match_dictionary_word__6
-   INY
-   LDA   (get_dictionary_addr@ret),Y
-   INY
-   STA   __local_match_dictionary_word__count_1
-   LDA   (get_dictionary_addr@ret),Y
    STA   __local_match_dictionary_word__5
+   INY
+   LDA   (get_dictionary_addr@ret),Y
+   STA   __local_match_dictionary_word__count_0
+   INY
+   LDA   (get_dictionary_addr@ret),Y
+   TAX
+   LDA   __local_match_dictionary_word__count_0
+   STA   __local_match_dictionary_word__count_1
    INY
    TYA
    CLC
@@ -476,15 +477,15 @@ match_dictionary_word:
 .loop@8_start:
    LDA   __local_match_dictionary_word__entry_0
    CLC
-   ADC   __local_match_dictionary_word__6
+   ADC   __local_match_dictionary_word__5
    STA   __local_match_dictionary_word__entry_0
    BCC   .carry_inc@1
    INC   __local_match_dictionary_word__entry_1
 .carry_inc@1:
-   LDA   __local_match_dictionary_word__5
+   TXA
    SEC
    SBC   #$10
-   STA   __local_match_dictionary_word__5
+   TAX
    BCS   .carry_inc@2
    DEC   __local_match_dictionary_word__count_1
 .carry_inc@2:
@@ -497,12 +498,12 @@ match_dictionary_word:
 .loop@8_break:
    LDA   __local_match_dictionary_word__entry_0
    SEC
-   SBC   __local_match_dictionary_word__6
+   SBC   __local_match_dictionary_word__5
    STA   __local_match_dictionary_word__entry_0
    BCS   .carry_inc@3
    DEC   __local_match_dictionary_word__entry_1
 .carry_inc@3:
-   LDA   __local_match_dictionary_word__5
+   TXA
    CLC
    ADC   #$10
    STA   __local_match_dictionary_word__count_0

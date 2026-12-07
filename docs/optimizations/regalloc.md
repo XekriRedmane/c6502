@@ -117,7 +117,7 @@ then pins names in this order.
    `register` parameter passed in X gets an X hint, and if the hint
    fails the parameter stays in its zp_abi slot. Within each group,
    names with more references go first.
-3. Last, a name with a carry hint goes in X, or else Y: the upper byte
+3. Then a name with a carry hint goes in X, or else Y: the upper byte
    of an add or subtract of a byte, `Mov(P, A); ADC|SBC #0; Mov(A,
    Q)` (`hints_carry`), where P is a Phi, a value a loop carries
    round. P and Q go in the same register or neither does
@@ -131,12 +131,35 @@ then pins names in this order.
    of the 16-bit sector number in `do_rwts_on_sector`
    (`examples/zork/disk.c`) lives in X this way, as in
    Zork's code.
+4. Last, a Phi's destination with no hint goes in X, or else Y, when
+   it's at a loop header (a block with a predecessor it dominates), a
+   value the loop carries round, such as an outer loop's counter that
+   indexes nothing, or when it joins computed values after an `if`.
+   Each use the eligibility allows is as short or shorter in a
+   register: `LDX #k` for `LDA #k; STA M`, `TXA` for `LDA M`, `CPX #k`
+   for `LDA M; CMP #k`, and `INX` for `INC M`. Three kinds of Phi are
+   better in A and are left out.
+   - A join of constants is a bool made from a compare, and in X it
+     keeps the jump threading after the coloring from branching on the
+     compare itself.
+   - A value that is only loaded into A and stored from A stays in A
+     once the peepholes drop its byte. Joined after an `if`, it's
+     computed in A on each arm and used in A after the join, where X
+     would cost a `TAX` on each arm and a `TXA` after it, as in Zork's
+     `get_next_zchar`. A loop's value of that kind is left out only when
+     A carries it into arithmetic with a memory operand, as the low byte
+     of `s` in `while (s >= k) s -= k;` is `SBC k` alone, since a
+     counter's `+ 1` and its compare with a constant are `INX` and `CPX
+     #n` in X.
+   - A value compared with three or more constants is what a switch
+     dispatches on, and in X its compares are `CPX`, which [jump
+     tables](jump_table.md) don't take. `run_chain` in
+     `examples/ali_baba/turn.c` lost its table that way and grew by 362
+     bytes.
 
-The allocator makes no attempt to pin an eligible name with no hint
-and no `register` keyword, and the name takes a byte like any other. A
-loop counter that never serves as an index therefore stays in memory,
-unless a later promotion such as
-[counter_to_index_reg](counter_to_index_reg.md) moves it.
+The allocator makes no attempt to pin any other eligible name with no
+hint and no `register` keyword, and the name takes a byte like any
+other.
 
 A pin succeeds only if the node is one byte wide, isn't live across a
 call, has no neighbor already in the same register, no other

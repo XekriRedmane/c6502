@@ -32,7 +32,7 @@ __local_edit_level_key_loop__1	EQU	$81
 __local_format_patch__b	EQU	$81
 __local_editor_initialize_disk__saved_level	EQU	$82
 __local_format_patch__tries_1	EQU	$82
-__local_get_level_from_keyboard__n	EQU	$82
+__local_get_level_from_keyboard__0	EQU	$82
 __local_format_patch__tries_0	EQU	$83
 __local_get_level_from_keyboard__level	EQU	$83
 __local_format_patch__slot16	EQU	$84
@@ -144,7 +144,7 @@ DISK_IO	EQU	$C088
 ; def editor_play_level params= locals=__local_editor_play_level__0 indirect=false in_cycle=false
 ; def editor_wait_for_key params= locals=__local_editor_wait_for_key__0 indirect=false in_cycle=false nz=true
 ; def format_patch params=__zpabi_format_patch__slot16 locals=__local_format_patch__0,__local_format_patch__b,__local_format_patch__tries_1,__local_format_patch__tries_0,__local_format_patch__slot16 indirect=false in_cycle=false param_regs=X
-; def get_level_from_keyboard params= locals=__local_get_level_from_keyboard__n,__local_get_level_from_keyboard__level indirect=false in_cycle=false carry=true
+; def get_level_from_keyboard params= locals=__local_get_level_from_keyboard__0,__local_get_level_from_keyboard__level indirect=false in_cycle=false carry=true
 ; def hit_key_to_continue params= locals= indirect=false in_cycle=false
 ; def level_edit_change_level params= locals=__local_level_edit_change_level__0 indirect=false in_cycle=false
 ; def level_edit_save1 params= locals=__local_level_edit_save1__0,__local_level_edit_save1__col,__local_level_edit_save1__row indirect=false in_cycle=false
@@ -555,8 +555,7 @@ get_level_from_keyboard:
    CLC
    ADC   #$03
    STA   GAME_COLNUM
-   LDA   DIGITS
-   STA   __local_get_level_from_keyboard__n
+   LDY   DIGITS
    LDA   #$00
    STA   __local_get_level_from_keyboard__level
    LDX   #$00
@@ -569,12 +568,11 @@ get_level_from_keyboard:
    BCC   .carry_inc@0
    INX
 .carry_inc@0:
-   DEC   __local_get_level_from_keyboard__n
+   DEY
 .loop@7_start:
-   LDA   __local_get_level_from_keyboard__n
+   TYA
    BNE   .get_level_from_keyboard@rot@2
-   LDA   DIGITS+1
-   STA   __local_get_level_from_keyboard__n
+   LDY   DIGITS+1
    JMP   .loop@8_start
 .get_level_from_keyboard@rot@3:
    LDA   __local_get_level_from_keyboard__level
@@ -584,14 +582,14 @@ get_level_from_keyboard:
    BCC   .carry_inc@1
    INX
 .carry_inc@1:
-   DEC   __local_get_level_from_keyboard__n
+   DEY
 .loop@8_start:
-   LDA   __local_get_level_from_keyboard__n
+   TYA
    BNE   .get_level_from_keyboard@rot@3
    LDA   __local_get_level_from_keyboard__level
    CLC
    ADC   DIGITS+2
-   STA   __local_get_level_from_keyboard__n
+   STA   __local_get_level_from_keyboard__0
    BCC   .carry_inc@2
    INX
 .carry_inc@2:
@@ -600,16 +598,13 @@ get_level_from_keyboard:
    SEC
    RTS
 .if_end@8:
-   LDA   __local_get_level_from_keyboard__n
+   LDA   __local_get_level_from_keyboard__0
    STA   LEVELNUM
    SEC
    SBC   #$01
    STA   DISK_LEVEL_LOC
    SEC
    SBC   #$96
-   TYA
-   ROL
-   CMP   #$01
    RTS
 
 level_editor:

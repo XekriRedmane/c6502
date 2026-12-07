@@ -28,7 +28,6 @@ __zpabi_update_event_list__value_0	EQU	$80
 __local_format_scenario_disk__tries	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
-__local_transfer_game_data__0	EQU	$82
 __local_verify_disk_signature__tries	EQU	$83
 __local_input_loop__m	EQU	$84
 __local_transfer_game_data__left	EQU	$84
@@ -1212,12 +1211,13 @@ configure_input:
    STA   GAME_INPUT_TABLE+1
    LDA   TURN_ACTIVE
    BEQ   .cond_else@39
-   LDA   MOVE_POINTS
+   LDX   MOVE_POINTS
    JMP   .cond_end@40
 .cond_else@39:
-   LDA   #$00
+   LDX   #$00
 .cond_end@40:
-   STA   GAME_INPUT_OPTIONS
+   STX   GAME_INPUT_OPTIONS
+   TXA
    RTS
 
 get_input_table_ptr:
@@ -1640,19 +1640,16 @@ transfer_game_data:
    ROL
    TAX
    BEQ   .i10_cond_else@57
-   LDA   slot_number
-   SEC
-   SBC   #$01
-   STA   __local_transfer_game_data__0
+   LDY   slot_number
+   DEY
    JMP   .i10_cond_end@58
 .i10_cond_else@57:
-   LDA   slot_number
-   STA   __local_transfer_game_data__0
+   LDY   slot_number
 .i10_cond_end@58:
-   LDA   SAVE_TRACK_BASE,X
-   ASL   __local_transfer_game_data__0
+   TYA
+   ASL
    CLC
-   ADC   __local_transfer_game_data__0
+   ADC   SAVE_TRACK_BASE,X
    JSR   verify_game_disk@run0
    LDA   #<LOCATIONS
    LDY   #$08

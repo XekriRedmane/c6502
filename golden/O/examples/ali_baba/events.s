@@ -23,7 +23,7 @@ __zpabi_update_event_list__value_0	EQU	$80
 __local_adj_drop__0	EQU	$81
 __local_check_can_leave__1	EQU	$81
 __local_flush_pending_xp__1	EQU	$81
-__local_scan_for_hostile__0	EQU	$81
+__local_scan_for_hostile__1	EQU	$81
 __local_trigger_scene_event__ev	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
@@ -32,7 +32,7 @@ __local_drop_gold_exec__0	EQU	$82
 __local_flush_pending_xp__2	EQU	$82
 __local_pick_random_mob__index	EQU	$82
 __local_pickup_treasure__gold_hi	EQU	$82
-__local_scan_for_hostile__1	EQU	$82
+__local_scan_for_hostile__2	EQU	$82
 __local_trigger_scene_event__1	EQU	$82
 __local_adj_drop__down	EQU	$83
 __local_drop_gold_exec__1	EQU	$83
@@ -245,7 +245,7 @@ WAIT	EQU	$FCA8
 ; def drop_gold_exec params= locals=__local_drop_gold_exec__0,__local_drop_gold_exec__1 indirect=false in_cycle=false nz=true
 ; def event_faction_scene_cont params=__zpabi_event_faction_scene_cont__index locals=__local_event_faction_scene_cont__0,__local_event_faction_scene_cont__1,__local_event_faction_scene_cont__index indirect=false in_cycle=false param_regs=A
 ; def event_spawn_mob params= locals=__local_event_spawn_mob__0,__local_event_spawn_mob__index indirect=false in_cycle=false
-; def find_mob_by_faction params=__zpabi_find_mob_by_faction__faction locals=__local_find_mob_by_faction__link,__local_find_mob_by_faction__faction indirect=false in_cycle=false param_regs=A carry=true
+; def find_mob_by_faction params=__zpabi_find_mob_by_faction__faction locals=__local_find_mob_by_faction__0,__local_find_mob_by_faction__faction indirect=false in_cycle=false param_regs=A carry=true
 ; def flush_pending_xp params= locals=__local_flush_pending_xp__0,__local_flush_pending_xp__1,__local_flush_pending_xp__2 indirect=false in_cycle=false nz=true
 ; def inc_stat params=__zpabi_inc_stat__field_0,__zpabi_inc_stat__field_1 locals=__local_inc_stat__0,__local_inc_stat__1,__local_inc_stat__field,__local_inc_stat__2 indirect=false in_cycle=false param_regs=A,X
 ; def init_drop_display params= locals= indirect=false in_cycle=false
@@ -256,7 +256,7 @@ WAIT	EQU	$FCA8
 ; def process_char_events params=__zpabi_process_char_events__index locals=__local_process_char_events__0,__local_process_char_events__e,__local_process_char_events__1,__local_process_char_events__index indirect=false in_cycle=false param_regs=A
 ; def random_events params= locals=__local_random_events__i,__local_random_events__0 indirect=false in_cycle=false
 ; def scan_and_reorder params= locals= indirect=false in_cycle=false
-; def scan_for_hostile params= locals=__local_scan_for_hostile__link,__local_scan_for_hostile__0,__local_scan_for_hostile__1 indirect=false in_cycle=false
+; def scan_for_hostile params= locals=__local_scan_for_hostile__0,__local_scan_for_hostile__1,__local_scan_for_hostile__2 indirect=false in_cycle=false
 ; def trigger_scene_event params=__zpabi_trigger_scene_event__ev_0,__zpabi_trigger_scene_event__ev_1 locals=__local_trigger_scene_event__0,__local_trigger_scene_event__ev,__local_trigger_scene_event__1 indirect=false in_cycle=false param_regs=A,X
 ; def update_event_list params=__zpabi_update_event_list__pos,__zpabi_update_event_list__value_0,__zpabi_update_event_list__value_1 locals=__local_update_event_list__0,__local_update_event_list__pos,__local_update_event_list__e,__local_update_event_list__1,__local_update_event_list__2,__local_update_event_list__3 indirect=false in_cycle=false param_regs=A,, changes=__zpabi_update_event_list__value_0
 ; ext CLREOL params=
@@ -977,6 +977,7 @@ find_mob_by_faction:
    STA   __local_find_mob_by_faction__faction
    LDY   #$02
    LDA   (CHAR_PTR),Y
+   TAX
    JMP   .loop@10_start
 .find_mob_by_faction@rot@2:
    JSR   get_mob_data
@@ -994,7 +995,9 @@ find_mob_by_faction:
 .if_end@30:
    LDY   #$02
    LDA   (MOB_PTR),Y
+   TAX
 .loop@10_start:
+   TXA
    BNE   .find_mob_by_faction@rot@2
    CLC
    RTS
@@ -1119,24 +1122,28 @@ scan_for_hostile:
    STX   MOB_PTR+1
    LDY   #$02
    LDA   (CHAR_PTR),Y
+   TAX
    JMP   .loop@12_start
 .scan_for_hostile@rot@4:
-   CMP   SCENE_GROUP_IDX
+   CPX   SCENE_GROUP_IDX
    BNE   .if_end@42
-   LDY   #$01
-   STY   SCENE_FOUND_FLAG
+   LDA   #$01
+   STA   SCENE_FOUND_FLAG
 .if_end@42:
+   TXA
    JSR   get_mob_data
-   STA   __local_scan_for_hostile__0
-   STX   __local_scan_for_hostile__1
+   STA   __local_scan_for_hostile__1
+   STX   __local_scan_for_hostile__2
    JSR   check_hostile
    BCC   .if_end@43
    LDA   #$01
    STA   SCENE_HOSTILE_FLAG
 .if_end@43:
    LDY   #$02
-   LDA   (__local_scan_for_hostile__0),Y
+   LDA   (__local_scan_for_hostile__1),Y
+   TAX
 .loop@12_start:
+   TXA
    BNE   .scan_for_hostile@rot@4
    RTS
 

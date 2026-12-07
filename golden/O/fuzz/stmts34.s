@@ -9,7 +9,6 @@ __zpabi_mix__v_0	EQU	$80
 __zpabi_mix__v_1	EQU	$81
 __zpabi_mix__v_2	EQU	$82
 __zpabi_mix__v_3	EQU	$83
-__local_main__w15	EQU	$85
 __local_main__l14	EQU	$86
 __local_f8__2	EQU	$8A
 __local_f8__3	EQU	$8B
@@ -25,7 +24,7 @@ __local_mix__3	EQU	$91
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__w15,__local_main__l14,__local_main__2 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__l14,__local_main__3 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f8 -> mix
 ; call fin0 -> mix
@@ -277,7 +276,7 @@ main:
    STA   __local_main__l14
    LDA   #$00
    STA   __local_main__l14+1
-   STA   __local_main__w15
+   LDX   #$00
 .loop@1_start:
    LDA   g3
    CLC
@@ -288,9 +287,8 @@ main:
    LDA   #$00
    INY
    STA   (gp7),Y
-   INC   __local_main__w15
-   LDA   __local_main__w15
-   CMP   #$02
+   INX
+   CPX   #$02
    BCC   .loop@1_start
    LDX   #>__local_main__l14
    LDA   #<__local_main__l14

@@ -24,21 +24,21 @@ __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_ai_choose_target__best_strength	EQU	$81
 __local_npc_move_ai__best_score	EQU	$81
-__local_shop_buy_handler__armor	EQU	$81
+__local_shop_buy_handler__1	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_display_shop__0	EQU	$82
 __local_npc_move_ai__dir	EQU	$82
-__local_shop_buy_handler__1	EQU	$82
+__local_shop_buy_handler__2	EQU	$82
 __local_display_shop__1	EQU	$83
 __local_npc_move_ai__1	EQU	$83
-__local_shop_buy_handler__2	EQU	$83
+__local_shop_buy_handler__3	EQU	$83
 __local_display_shop__2	EQU	$84
 __local_find_nearest_event__nearest_dist	EQU	$84
-__local_shop_buy_handler__3	EQU	$84
+__local_shop_buy_handler__4	EQU	$84
 __local_display_shop__ev	EQU	$85
 __local_evaluate_direction__0	EQU	$85
-__local_shop_buy_handler__4	EQU	$85
+__local_shop_buy_handler__5	EQU	$85
 __local_display_shop__3	EQU	$86
 __local_evaluate_direction__test_pos	EQU	$86
 __local_find_nearest_event__1	EQU	$86
@@ -239,7 +239,7 @@ WAIT	EQU	$FCA8
 ; def manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from locals=__local_manhattan_distance__from,__local_manhattan_distance__pos,__local_manhattan_distance__0,__local_manhattan_distance__1,__local_manhattan_distance__2 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def next_slot params= locals= indirect=false in_cycle=false
 ; def npc_move_ai params= locals=__local_npc_move_ai__0,__local_npc_move_ai__best_score,__local_npc_move_ai__dir,__local_npc_move_ai__1,__local_npc_move_ai__2 indirect=false in_cycle=false nz=true
-; def shop_buy_handler params= locals=__local_shop_buy_handler__0,__local_shop_buy_handler__armor,__local_shop_buy_handler__1,__local_shop_buy_handler__2,__local_shop_buy_handler__3,__local_shop_buy_handler__4 indirect=false in_cycle=false nz=true
+; def shop_buy_handler params= locals=__local_shop_buy_handler__0,__local_shop_buy_handler__1,__local_shop_buy_handler__2,__local_shop_buy_handler__3,__local_shop_buy_handler__4,__local_shop_buy_handler__5 indirect=false in_cycle=false nz=true
 ; def show_item params= locals=__local_show_item__0,__local_show_item__1,__local_show_item__2,__local_show_item__3,__local_show_item__4 indirect=false in_cycle=false nz=true
 ; ext CLREOL params=
 ; ext CLREOP params=
@@ -1128,13 +1128,13 @@ shop_buy_handler:
    STA   __local_shop_buy_handler__0
    LDA   shop+1
    ADC   #$00
-   STA   __local_shop_buy_handler__armor
+   STA   __local_shop_buy_handler__1
    LDY   #$00
    LDA   (__local_shop_buy_handler__0),Y
-   STA   __local_shop_buy_handler__4
+   STA   __local_shop_buy_handler__5
    INY
    LDA   (__local_shop_buy_handler__0),Y
-   STA   __local_shop_buy_handler__3
+   STA   __local_shop_buy_handler__4
    LDX   #$00
 .loop@10_start:
    CPX   #$05
@@ -1142,21 +1142,21 @@ shop_buy_handler:
    JMP   .loop@10_break
 .lb_skip@0:
    LDA   WEAPON_EFFECT_ADDRS,X
-   STA   __local_shop_buy_handler__armor
-   LDA   __local_shop_buy_handler__3
+   STA   __local_shop_buy_handler__1
+   LDA   __local_shop_buy_handler__4
    CMP   WEAPON_EFFECT_ADDRS+5,X
    BNE   .if_else@58
-   LDA   __local_shop_buy_handler__4
-   CMP   __local_shop_buy_handler__armor
+   LDA   __local_shop_buy_handler__5
+   CMP   __local_shop_buy_handler__1
    BNE   .if_else@58
    CPX   #$03
    BCS   .i0_cond_else@54
    LDA   #$07
-   STA   __local_shop_buy_handler__2
+   STA   __local_shop_buy_handler__3
    JMP   .i0_cond_end@55
 .i0_cond_else@54:
    LDA   #$09
-   STA   __local_shop_buy_handler__2
+   STA   __local_shop_buy_handler__3
 .i0_cond_end@55:
    LDY   #$05
    LDA   (ENTITY_PTR),Y
@@ -1164,32 +1164,32 @@ shop_buy_handler:
    LSR
    LSR
    AND   #$03
-   STA   __local_shop_buy_handler__armor
+   STA   __local_shop_buy_handler__1
    LDA   SHOP_EFFECT_TABLE,X
    CLC
    ADC   LOCATION_STYLE_BITS
    CLC
-   ADC   __local_shop_buy_handler__armor
-   LDY   __local_shop_buy_handler__2
+   ADC   __local_shop_buy_handler__1
+   LDY   __local_shop_buy_handler__3
    STA   (ENTITY_PTR),Y
    JMP   .if_end@57
 .if_else@58:
    LDA   ARMOR_EFFECT_ADDRS,X
-   STA   __local_shop_buy_handler__armor
-   LDA   __local_shop_buy_handler__3
+   STA   __local_shop_buy_handler__1
+   LDA   __local_shop_buy_handler__4
    CMP   ARMOR_EFFECT_ADDRS+5,X
    BNE   .if_end@59
-   LDA   __local_shop_buy_handler__4
-   CMP   __local_shop_buy_handler__armor
+   LDA   __local_shop_buy_handler__5
+   CMP   __local_shop_buy_handler__1
    BNE   .if_end@59
    LDY   #$0B
    LDA   (ENTITY_PTR),Y
-   STA   __local_shop_buy_handler__armor
+   STA   __local_shop_buy_handler__1
    AND   #$E0
    STA   (ENTITY_PTR),Y
-   LDA   __local_shop_buy_handler__armor
+   LDA   __local_shop_buy_handler__1
    AND   #$1F
-   STA   __local_shop_buy_handler__armor
+   STA   __local_shop_buy_handler__1
    LDY   #$08
    LDA   (ENTITY_PTR),Y
    LSR
@@ -1198,35 +1198,37 @@ shop_buy_handler:
    LSR
    AND   #$07
    CLC
-   ADC   __local_shop_buy_handler__armor
-   STA   __local_shop_buy_handler__1
+   ADC   __local_shop_buy_handler__1
+   STA   __local_shop_buy_handler__2
    LDA   XP_AWARD_TABLE,X
    CLC
    ADC   LOCATION_STYLE_BITS
-   STA   __local_shop_buy_handler__armor
+   TAY
    JMP   .i7_loop@9_continue
 .shop_buy_handler@rot@6:
-   LDA   __local_shop_buy_handler__armor
+   TYA
    SBC   #$10
-   STA   __local_shop_buy_handler__armor
+   TAY
 .i7_loop@9_continue:
+   TYA
    LSR
    LSR
    LSR
    LSR
    AND   #$07
    STA   __local_shop_buy_handler__0
-   CMP   __local_shop_buy_handler__1
+   CMP   __local_shop_buy_handler__2
    BCS   .shop_buy_handler@rot@6
-   LDA   __local_shop_buy_handler__armor
+   TYA
+   LDY   #$08
    STA   (ENTITY_PTR),Y
    LDY   #$0B
    LDA   (ENTITY_PTR),Y
-   STA   __local_shop_buy_handler__armor
-   LDA   __local_shop_buy_handler__1
+   STA   __local_shop_buy_handler__1
+   LDA   __local_shop_buy_handler__2
    SEC
    SBC   __local_shop_buy_handler__0
-   ORA   __local_shop_buy_handler__armor
+   ORA   __local_shop_buy_handler__1
    STA   (ENTITY_PTR),Y
 .if_end@59:
 .if_end@57:

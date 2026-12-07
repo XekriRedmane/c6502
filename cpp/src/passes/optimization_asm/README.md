@@ -97,7 +97,10 @@ covers `copy_propagation.h`.
   It colors 1-byte SSA names to zero page from `Pool(start=0x80)` (by
   default caller-saved `[0x80, 0xC0)` and callee-saved `[0xC0,
   0x100)`), and gives multi-byte names contiguous blocks of their
-  width. A value is pinned to X or Y only when nothing in its live
+  width. After the hinted names, it offers X and then Y to the Phis at
+  loop headers and the joins of computed values
+  (docs/optimizations/regalloc.md gives the Phis it leaves out). A
+  value is pinned to X or Y only when nothing in its live
   range writes the register, and an operand reached with `LDY #off`
   writes Y. So does a `Pseudo` that `replace_pseudoregisters` puts in
   the frame later, which `optimizer.frame_names` lists for

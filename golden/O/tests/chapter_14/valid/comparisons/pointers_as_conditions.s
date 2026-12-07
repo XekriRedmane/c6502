@@ -2,16 +2,16 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__i	EQU	$80
-__local_main__0	EQU	$81
-__local_main__1	EQU	$82
+__local_main__0	EQU	$80
+__local_main__1	EQU	$81
+__local_main__2	EQU	$82
 __local_main__ptr_0	EQU	$83
 __local_main__ptr_1	EQU	$84
 __local_main__x	EQU	$85
 
 ; @zp-link-meta-begin
 ; def get_null_pointer params= locals= indirect=false in_cycle=false
-; def main params= locals=__local_main__i,__local_main__0,__local_main__1,__local_main__ptr_0,__local_main__ptr_1,__local_main__x,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__ptr_0,__local_main__ptr_1,__local_main__x,__local_main__4,__local_main__5,__local_main__6 indirect=false in_cycle=false
 ; call main -> get_null_pointer
 ; item get_null_pointer section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -33,9 +33,9 @@ main:
    LDA   #>__local_main__x
    STA   __local_main__ptr_1
    JSR   get_null_pointer
-   STA   __local_main__1
-   STX   __local_main__i
-   ORA   __local_main__i
+   STA   __local_main__2
+   STX   __local_main__0
+   ORA   __local_main__0
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$01
@@ -59,42 +59,41 @@ main:
    ORA   #>__local_main__x
    BEQ   .cond_else@8
    LDA   #$01
-   STA   __local_main__0
+   STA   __local_main__1
    JMP   .cond_end@9
 .cond_else@8:
    LDA   #$02
-   STA   __local_main__0
+   STA   __local_main__1
 .cond_end@9:
-   LDA   __local_main__1
-   ORA   __local_main__i
+   LDA   __local_main__2
+   ORA   __local_main__0
    BEQ   .cond_else@10
    LDA   #$03
-   STA   __local_main__i
+   STA   __local_main__0
    JMP   .cond_end@11
 .cond_else@10:
    LDA   #$04
-   STA   __local_main__i
+   STA   __local_main__0
 .cond_end@11:
-   LDA   __local_main__0
+   LDA   __local_main__1
    CMP   #$01
    BEQ   .if_end@12
    LDX   #$00
    LDA   #$05
    RTS
 .if_end@12:
-   LDA   __local_main__i
+   LDA   __local_main__0
    CMP   #$04
    BEQ   .if_end@13
    LDX   #$00
    LDA   #$06
    RTS
 .if_end@13:
-   LDA   #$00
-   STA   __local_main__i
+   LDY   #$00
    LDX   #$00
    BEQ   .loop@0_continue
 .main@rot@0:
-   LDA   __local_main__i
+   TYA
    SEC
    SBC   #$0A
    TXA
@@ -108,7 +107,7 @@ main:
    STA   __local_main__ptr_1
    JMP   .loop@0_continue
 .if_end@14:
-   INC   __local_main__i
+   INY
    BNE   .loop@0_continue
    INX
 .loop@0_continue:
@@ -117,8 +116,7 @@ main:
    BNE   .main@rot@0
    CPX   #$00
    BNE   .jcmp_skip@1
-   LDA   __local_main__i
-   CMP   #$0A
+   CPY   #$0A
    BEQ   .if_end@15
 .jcmp_skip@1:
    LDX   #$00

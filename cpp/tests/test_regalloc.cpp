@@ -578,9 +578,10 @@ TEST_CASE("regalloc: both carry bytes go in X, or neither") {
   CHECK(coloring_json(passes::color_graph(fn, g, std::nullopt, nullptr, &pinning)) ==
         R"({"object": "passes.optimization.register_allocation.Coloring", "fields": {"assignments": {"dict": [["h0", 128]]}, "spilled": {"set": []}, "pool": {"object": "passes.optimization.pool.Pool", "fields": {"start": 128}}, "hwreg_assignments": {"dict": [["h1", "X"], ["h2", "X"]]}}})");
   // After coalescing, the pair's second name has left the graph, so the
-  // first one isn't pinned either.
+  // carry round doesn't pin the first one, and the last round puts it in
+  // X as a value the loop carries round.
   CHECK(coloring_json(color(kCarryLoop)) ==
-        R"({"object": "passes.optimization.register_allocation.Coloring", "fields": {"assignments": {"dict": [["h1", 128]]}, "spilled": {"set": []}, "pool": {"object": "passes.optimization.pool.Pool", "fields": {"start": 128}}, "hwreg_assignments": {"dict": []}}})");
+        R"({"object": "passes.optimization.register_allocation.Coloring", "fields": {"assignments": {"dict": []}, "spilled": {"set": []}, "pool": {"object": "passes.optimization.pool.Pool", "fields": {"start": 128}}, "hwreg_assignments": {"dict": [["h1", "X"]]}}})");
 }
 
 TEST_CASE("regalloc: a value stays in Y across a call that preserves Y") {

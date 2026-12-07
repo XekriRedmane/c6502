@@ -7,15 +7,15 @@ z4	EQU	$26
 g2	EQU	$29
 g3	EQU	$2A
 g1	EQU	$2C
-__local_main__w21	EQU	$80
+__local_main__l20	EQU	$80
 __zpabi_f7__p8_0	EQU	$80
-__local_main__l20	EQU	$81
+__local_main__0	EQU	$81
 __zpabi_f7__p8_1	EQU	$81
-__local_main__0	EQU	$82
+__local_main__1	EQU	$82
 __zpabi_f7__p8_2	EQU	$82
-__local_main__1	EQU	$83
+__local_main__2	EQU	$83
 __zpabi_f7__p8_3	EQU	$83
-__local_main__2	EQU	$84
+__local_main__3	EQU	$84
 __zpabi_f7__p9_0	EQU	$84
 __zpabi_f7__p9_1	EQU	$85
 __zpabi_f7__p10_0	EQU	$86
@@ -28,19 +28,19 @@ __zpabi_mix__v_0	EQU	$8C
 __zpabi_mix__v_1	EQU	$8D
 __zpabi_mix__v_2	EQU	$8E
 __zpabi_mix__v_3	EQU	$8F
-__local_f7__w18	EQU	$90
-__local_f7__i16	EQU	$94
-__local_mix__0	EQU	$96
-__local_mix__1	EQU	$97
-__local_mix__2	EQU	$98
-__local_mix__3	EQU	$99
+__local_f7__0	EQU	$90
+__local_f7__i16	EQU	$93
+__local_mix__0	EQU	$95
+__local_mix__1	EQU	$96
+__local_mix__2	EQU	$97
+__local_mix__3	EQU	$98
 
 ; @zp-link-meta-begin
-; def f7 params=__zpabi_f7__p8_0,__zpabi_f7__p8_1,__zpabi_f7__p8_2,__zpabi_f7__p8_3,__zpabi_f7__p9_0,__zpabi_f7__p9_1,__zpabi_f7__p10_0,__zpabi_f7__p10_1,__zpabi_f7__p10_2,__zpabi_f7__p10_3,__zpabi_f7__pp11_0,__zpabi_f7__pp11_1 locals=__local_f7__w18,__local_f7__0,__local_f7__1,__local_f7__2,__local_f7__i16,__local_f7__l13 indirect=false in_cycle=false
+; def f7 params=__zpabi_f7__p8_0,__zpabi_f7__p8_1,__zpabi_f7__p8_2,__zpabi_f7__p8_3,__zpabi_f7__p9_0,__zpabi_f7__p9_1,__zpabi_f7__p10_0,__zpabi_f7__p10_1,__zpabi_f7__p10_2,__zpabi_f7__p10_3,__zpabi_f7__pp11_0,__zpabi_f7__pp11_1 locals=__local_f7__0,__local_f7__1,__local_f7__2,__local_f7__i16,__local_f7__l13 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0 indirect=false in_cycle=false
-; def main params= locals=__local_main__w21,__local_main__l20,__local_main__0,__local_main__1,__local_main__2 indirect=false in_cycle=false
+; def main params= locals=__local_main__l20,__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f7 -> mix
 ; call fin0 -> mix
@@ -204,38 +204,36 @@ f7:
    STA   __local_f7__i16
 .f7@rot@0:
    LDA   gs6+2
-   STA   __local_f7__w18
+   STA   __local_f7__0
    CLC
    ADC   #$01
    STA   gs6+2
-   LDA   __local_f7__w18
+   LDA   __local_f7__0
    STA   @5.s15
    LDA   z4
    ORA   z4+1
    BEQ   .cond_else@0
-   LDA   ga5+1
-   STA   __zpabi_mix__v_0
+   LDX   ga5+1
    LDA   #$00
    BEQ   .cond_end@1
 .cond_else@0:
    LDA   #$00
    AND   gs6+1
-   STA   __zpabi_mix__v_0
+   TAX
    LDA   #$00
 .cond_end@1:
+   STX   __zpabi_mix__v_0
    LDY   #$00
    STY   __zpabi_mix__v_1
    STY   __zpabi_mix__v_2
    JSR   fin0@run2
-   LDA   #$00
-   STA   __local_f7__w18
-.loop@2_start:
+   LDX   #$00
    LDA   #$01
+.vthread@0:
    STA   gs6+1
-   INC   __local_f7__w18
-   LDA   __local_f7__w18
-   CMP   #$03
-   BCC   .loop@2_start
+   INX
+   CPX   #$03
+   BCC   .vthread@0
    DEC   __local_f7__i16
    BNE   .f7@rot@0
    LDY   #$00
@@ -257,28 +255,26 @@ main:
    STA   __local_main__l20
    CLC
    ADC   g1
-   STA   __local_main__2
+   STA   __local_main__3
    LDA   g1+1
    ADC   #$00
-   STA   __local_main__1
+   STA   __local_main__2
    LDA   g1+2
    ADC   #$00
-   STA   __local_main__0
+   STA   __local_main__1
    LDA   g1+3
    ADC   #$00
-   STA   __local_main__w21
-   LDA   __local_main__2
+   STA   __local_main__0
+   LDA   __local_main__3
+   ORA   __local_main__2
    ORA   __local_main__1
    ORA   __local_main__0
-   ORA   __local_main__w21
    BEQ   .if_end@2
-   LDA   #$00
-   STA   __local_main__w21
+   LDX   #$00
 .loop@3_start:
    LSR   __local_main__l20
-   INC   __local_main__w21
-   LDA   __local_main__w21
-   CMP   #$04
+   INX
+   CPX   #$04
    BCC   .loop@3_start
    LDA   z4
    ORA   #$01

@@ -16,11 +16,11 @@ __zpabi_mix__v_1	EQU	$85
 __zpabi_mix__v_2	EQU	$86
 __zpabi_mix__v_3	EQU	$87
 __local_f23__0	EQU	$88
-__local_main__w30	EQU	$88
-__local_main__0	EQU	$89
+__local_main__0	EQU	$88
+__local_main__1	EQU	$89
 __local_f23__2	EQU	$8A
-__local_main__1	EQU	$8A
-__local_main__2	EQU	$8B
+__local_main__2	EQU	$8A
+__local_main__3	EQU	$8B
 __local_main__l27_1	EQU	$8C
 __local_main__l27_0	EQU	$8D
 __local_f23__p24_1	EQU	$90
@@ -45,7 +45,7 @@ __local_mix__3	EQU	$A2
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
-; def main params= locals=__local_main__w30,__local_main__0,__local_main__1,__local_main__2,__local_main__l27_1,__local_main__l27_0 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__l27_1,__local_main__l27_0 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f15 -> f8
 ; call f15 -> mix
@@ -496,25 +496,21 @@ main:
    STA   __local_main__l27_0
    LDA   #$7F
    STA   __local_main__l27_1
-   LDA   #$00
-   STA   __local_main__w30
+   LDX   #$00
 .loop@10_continue:
+   TXA
+   CLC
+   ADC   #$01
+   STA   __local_main__3
+   CPX   #$02
+   BCS   .loop@10_break
+   LDX   #$00
+.loop@11_continue:
+   TXA
    CLC
    ADC   #$01
    STA   __local_main__2
-   LDA   __local_main__w30
-   CMP   #$02
-   BCC   .lb_skip@2
-   JMP   .loop@10_break
-.lb_skip@2:
-   LDA   #$00
-   STA   __local_main__w30
-.loop@11_continue:
-   CLC
-   ADC   #$01
-   STA   __local_main__1
-   LDA   __local_main__w30
-   CMP   #$04
+   CPX   #$04
    BCS   .loop@11_break
    LDY   #$00
    LDA   (gp6),Y
@@ -533,23 +529,23 @@ main:
 .case@14:
    LDA   __local_main__l27_0
    ASL
-   STA   __local_main__w30
+   STA   __local_main__0
    LDA   __local_main__l27_1
    ROL
-   ASL   __local_main__w30
+   ASL   __local_main__0
    ROL
-   STA   __local_main__0
-   LDA   __local_main__w30
+   STA   __local_main__1
+   LDA   __local_main__0
    CLC
    ADC   __local_main__l27_0
    STA   __local_main__l27_0
-   LDA   __local_main__0
+   LDA   __local_main__1
    ADC   __local_main__l27_1
    STA   __local_main__l27_1
    JMP   .switch@12_break
 .case@15:
    LDA   #$00
-   AND   __local_main__2
+   AND   __local_main__3
    LDY   #$00
    STA   (gp7),Y
    JMP   .switch@12_break
@@ -562,12 +558,10 @@ main:
    EOR   z3+1
    STA   __local_main__l27_1
 .switch@12_break:
-   LDA   __local_main__1
-   STA   __local_main__w30
+   LDX   __local_main__2
    JMP   .loop@11_continue
 .loop@11_break:
-   LDA   __local_main__2
-   STA   __local_main__w30
+   LDX   __local_main__3
    JMP   .loop@10_continue
 .loop@10_break:
    JSR   fin0

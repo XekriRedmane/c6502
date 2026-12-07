@@ -622,12 +622,13 @@ f17:
    ORA   __local_f17__1
    ORA   __local_f17__0
    BEQ   .cond_else@4
-   LDA   g1
+   LDX   g1
    BPL   .cond_end@5
-   RTS
+   BMI   .cond_end@5
 .cond_else@4:
-   LDA   ga6+6
+   LDX   ga6+6
 .cond_end@5:
+   TXA
    RTS
 
 f17@run7:

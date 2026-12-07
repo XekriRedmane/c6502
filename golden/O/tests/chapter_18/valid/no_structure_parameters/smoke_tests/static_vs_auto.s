@@ -7,10 +7,9 @@ __local_main__0	EQU	$82
 __local_main__1	EQU	$83
 __local_main__autom_3	EQU	$84
 __local_main__autom_1	EQU	$85
-__local_main__i	EQU	$86
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__autom_2,__local_main__autom_0,__local_main__0,__local_main__1,__local_main__autom_3,__local_main__autom_1,__local_main__i indirect=false in_cycle=false
+; def main params= locals=__local_main__autom_2,__local_main__autom_0,__local_main__0,__local_main__1,__local_main__autom_3,__local_main__autom_1 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; item @2.stat section=.data local=true zero=false
 ; runtime hargs_size=32 hargs_need=0
@@ -19,11 +18,10 @@ __local_main__i	EQU	$86
 main:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __local_main__i
+   LDY   #$00
    LDX   #$00
 .loop@0_start:
-   LDA   __local_main__i
+   TYA
    SEC
    SBC   #$0A
    TXA
@@ -36,7 +34,6 @@ main:
 .lb_skip@1:
    LDA   #$00
    STA   __local_main__autom_1
-   LDY   #$02
    STA   __local_main__autom_3
    LDA   #$01
    CLC
@@ -45,7 +42,7 @@ main:
    BCC   .carry_inc@0
    INC   __local_main__autom_1
 .carry_inc@0:
-   TYA
+   LDA   #$02
    CLC
    ADC   #$01
    STA   __local_main__0
@@ -62,8 +59,7 @@ main:
 .inc_done@1:
    CPX   #$00
    BNE   .if_end@0
-   LDA   __local_main__i
-   CMP   #$09
+   CPY   #$09
    BNE   .if_end@0
    LDA   @2.stat
    STA   __local_main__autom_0
@@ -96,11 +92,11 @@ main:
    BEQ   .if_end@6
 .main@jthread@1:
    LDX   #$00
-   TYA
+   LDA   #$02
    RTS
 .if_end@6:
 .if_end@0:
-   INC   __local_main__i
+   INY
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:

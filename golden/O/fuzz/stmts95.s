@@ -21,14 +21,13 @@ __local_f12__1	EQU	$8A
 __local_f12__2	EQU	$8B
 __local_mix__0	EQU	$8B
 __local_mix__1	EQU	$8C
-__local_f12__i16	EQU	$8D
+__local_f12__pp13	EQU	$8D
 __local_mix__2	EQU	$8D
-__local_f12__pp13	EQU	$8E
+__local_f12__4	EQU	$8E
 __local_mix__3	EQU	$8E
-__local_f12__4	EQU	$8F
 
 ; @zp-link-meta-begin
-; def f12 params=__zpabi_f12__pp13_0,__zpabi_f12__pp13_1 locals=__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3,__local_f12__i16,__local_f12__pp13,__local_f12__4 indirect=false in_cycle=false param_regs=A,X nz=true
+; def f12 params=__zpabi_f12__pp13_0,__zpabi_f12__pp13_1 locals=__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3,__local_f12__pp13,__local_f12__4 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def f8 params=__zpabi_f8__p9 locals=__local_f8__0,__local_f8__1,__local_f8__2,__local_f8__p9,__local_f8__3 indirect=false in_cycle=false param_regs=A
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
@@ -396,11 +395,9 @@ f12:
 
    STA   __local_f12__pp13
    STX   __local_f12__4
-   LDA   #$00
-   STA   __local_f12__i16
+   LDX   #$00
 .loop@0_start:
-   LDA   __local_f12__i16
-   CMP   #$02
+   CPX   #$02
    BCC   .lb_skip@1
    JMP   .loop@0_break
 .lb_skip@1:
@@ -425,7 +422,7 @@ f12:
    JMP   .default@6
 .case@2:
    LDA   g2
-   LDX   g2+1
+   LDY   g2+1
    AND   #$05
    STA   g2
    LDA   #$00
@@ -445,15 +442,15 @@ f12:
    STA   gs6+3
    LDA   __local_f12__2
    STA   gs6+4
-   LDA   __local_f12__i16
+   TXA
    EOR   __local_f12__0
    STA   __local_f12__1
    LDA   #$00
    EOR   __local_f12__2
    AND   #$01
    EOR   #$01
-   LDX   __local_f12__1
-   STX   g1
+   LDY   __local_f12__1
+   STY   g1
    SEC
    SBC   #$01
    STA   g1+1
@@ -508,7 +505,7 @@ f12:
    LDA   #$00
    STA   z4+1
 .switch@1_break:
-   LDA   __local_f12__i16
+   TXA
    AND   #$07
    CMP   #$03
    BNE   .default@9
@@ -522,7 +519,7 @@ f12:
 .default@9:
 .switch@7_break:
 .loop@0_continue:
-   INC   __local_f12__i16
+   INX
    JMP   .loop@0_start
 .loop@0_break:
    LDA   @5.s15

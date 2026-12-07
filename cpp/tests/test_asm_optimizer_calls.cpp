@@ -1181,8 +1181,14 @@ TEST_CASE("optimize_function: f1 synthetic cases (1)") {
       "  Mov(Reg(A) Data(\"out\" 2) false)\n"
       "  Return(false false false)\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Mov(Data(\\\"in\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Pseudo(\\\"%y.b0.v1\\\" 0) false)\\n  Mov(Data(\\\"in\\\" 1) Reg(A) false)\\n  Branch(EQ \\\"L1\\\")\\n  Label(\\\".f@asm_ssa_block@1\\\")\\n  Mov(Data(\\\"in\\\" 2) Reg(A) false)\\n  Mov(Reg(A) ZP(128 0) false)\\n  Mov(ZP(128 0) ZP(128 0) false)\\n  Jump(\\\"L2\\\" [])\\n  Label(\\\"L1\\\")\\n  Mov(Data(\\\"in\\\" 3) Reg(A) false)\\n  Mov(Reg(A) ZP(128 0) false)\\n  Mov(ZP(128 0) ZP(128 0) false)\\n  Label(\\\"L2\\\")\\n  Mov(ZP(128 0) Reg(A) false)\\n  Add(Pseudo(\\\"%y.b0.v1\\\" 0) Reg(A))\\n  Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n  Mov(ZP(128 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 1) false)\\n  Mov(Pseudo(\\\"%y.b0.v1\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 2) false)\\n  Return(false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": [[\"%x.b0.v3\", 128], [\"%x.b0.v1\", 128], [\"%x.b0.v2\", 128]]}, \"spilled\": {\"set\": [\"%y.b0"
-      ".v1\"]}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]}",
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Mov(Data(\\\"in\\\" 0) Reg(A) false)\\n "
+      " Mov(Reg(A) Pseudo(\\\"%y.b0.v1\\\" 0) false)\\n  Mov(Data(\\\"in\\\" 1) Reg(A) false)\\n  Branch(EQ \\\"L1\\\")\\n  Label(\\\".f@asm_ssa_block@1\\\")\\n  Mov(D"
+      "ata(\\\"in\\\" 2) Reg(A) false)\\n  Mov(Reg(A) ZP(128 0) false)\\n  Mov(ZP(128 0) ZP(128 0) false)\\n  Jump(\\\"L2\\\" [])\\n  Label(\\\"L1\\\")\\n  Mov(Data(\\"
+      "\"in\\\" 3) Reg(A) false)\\n  Mov(Reg(A) ZP(128 0) false)\\n  Mov(ZP(128 0) ZP(128 0) false)\\n  Label(\\\"L2\\\")\\n  Mov(ZP(128 0) Reg(A) false)\\n  Add(Pseud"
+      "o(\\\"%y.b0.v1\\\" 0) Reg(A))\\n  Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n  Mov(ZP(128 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 1) false)\\n  Mov(Pseudo"
+      "(\\\"%y.b0.v1\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 2) false)\\n  Return(false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.regist"
+      "er_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": [[\"%x.b0.v3\", 128], [\"%x.b0.v1\", 128], [\"%x.b0.v2\", 128]]}, \"spilled\": {\"set\": [\"%"
+      "y.b0.v1\"]}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]}",
       "");
 }
 
@@ -1261,8 +1267,15 @@ TEST_CASE("optimize_function: f1 synthetic cases (5)") {
       "  Mov(Reg(A) Data(\"out\" 2) false)\n"
       "  Return(false false false)\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Mov(Data(\\\"in\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Pseudo(\\\"%y.b0.v1\\\" 0) false)\\n  Mov(Data(\\\"in\\\" 1) Reg(A) false)\\n  Branch(EQ \\\"L1\\\")\\n  Label(\\\".f@asm_ssa_block@1\\\")\\n  Mov(Data(\\\"in\\\" 2) Reg(A) false)\\n  Mov(Reg(A) Pseudo(\\\"%x.b0.v1\\\" 0) false)\\n  Mov(Pseudo(\\\"%x.b0.v1\\\" 0) Pseudo(\\\"%x.b0.v3\\\" 0) false)\\n  Jump(\\\"L2\\\" [])\\n  Label(\\\"L1\\\")\\n  Mov(Data(\\\"in\\\" 3) Reg(A) false)\\n  Mov(Reg(A) Pseudo(\\\"%x.b0.v2\\\" 0) false)\\n  Mov(Pseudo(\\\"%x.b0.v2\\\" 0) Pseudo(\\\"%x.b0.v3\\\" 0) false)\\n  Label(\\\"L2\\\")\\n  Mov(Pseudo(\\\"%x.b0.v3\\\" 0) Reg(A) false)\\n  Add(Pseudo(\\\"%y.b0.v1\\\" 0) Reg(A))\\n  Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n  Mov(Pseudo(\\\"%x.b0.v3\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 1) false)\\n  Mov(Pseudo(\\\"%y.b0.v1\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 2) false)\\n  Return(false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assig"
-      "nments\": {\"dict\": []}, \"spilled\": {\"set\": [\"%x.b0.v1\", \"%x.b0.v2\", \"%x.b0.v3\", \"%y.b0.v1\"]}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]}",
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Mov(Data(\\\"in\\\" 0) Reg(A) false)\\n "
+      " Mov(Reg(A) Pseudo(\\\"%y.b0.v1\\\" 0) false)\\n  Mov(Data(\\\"in\\\" 1) Reg(A) false)\\n  Branch(EQ \\\"L1\\\")\\n  Label(\\\".f@asm_ssa_block@1\\\")\\n  Mov(D"
+      "ata(\\\"in\\\" 2) Reg(A) false)\\n  Mov(Reg(A) Pseudo(\\\"%x.b0.v1\\\" 0) false)\\n  Mov(Pseudo(\\\"%x.b0.v1\\\" 0) Pseudo(\\\"%x.b0.v3\\\" 0) false)\\n  Jump("
+      "\\\"L2\\\" [])\\n  Label(\\\"L1\\\")\\n  Mov(Data(\\\"in\\\" 3) Reg(A) false)\\n  Mov(Reg(A) Pseudo(\\\"%x.b0.v2\\\" 0) false)\\n  Mov(Pseudo(\\\"%x.b0.v2\\\" 0)"
+      " Pseudo(\\\"%x.b0.v3\\\" 0) false)\\n  Label(\\\"L2\\\")\\n  Mov(Pseudo(\\\"%x.b0.v3\\\" 0) Reg(A) false)\\n  Add(Pseudo(\\\"%y.b0.v1\\\" 0) Reg(A))\\n  Mov(Reg"
+      "(A) Data(\\\"out\\\" 0) false)\\n  Mov(Pseudo(\\\"%x.b0.v3\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 1) false)\\n  Mov(Pseudo(\\\"%y.b0.v1\\\" 0) Reg"
+      "(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 2) false)\\n  Return(false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\""
+      ", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": [\"%x.b0.v1\", \"%x.b0.v2\", \"%x.b0.v3\", \"%y.b0.v1\"]}, \"pool\": {\"object\": \"passe"
+      "s.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]}",
       "");
 }
 

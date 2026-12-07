@@ -6,7 +6,6 @@ __local_add_chars__c2	EQU	$80
 __local_test_for_loop_char__s	EQU	$80
 __zpabi_and_char__i_0	EQU	$80
 __local_le__c1	EQU	$81
-__local_test_for_loop_char__counter	EQU	$81
 __zpabi_and_char__i_1	EQU	$81
 __local_main__0	EQU	$82
 __local_main__1	EQU	$83
@@ -29,7 +28,7 @@ __local_subscript_char__ptr_0	EQU	$90
 ; def or_char params=__zpabi_or_char__c1,__zpabi_or_char__c2 locals=__local_or_char__c2,__local_or_char__c1 indirect=false in_cycle=false param_regs=A,X
 ; def sub_char_from_pointer params=__zpabi_sub_char_from_pointer__ptr_0,__zpabi_sub_char_from_pointer__ptr_1,__zpabi_sub_char_from_pointer__idx locals=__local_sub_char_from_pointer__ptr_0,__local_sub_char_from_pointer__idx,__local_sub_char_from_pointer__0,__local_sub_char_from_pointer__ptr_1 indirect=false in_cycle=false param_regs=A,X,Y
 ; def subscript_char params=__zpabi_subscript_char__ptr_0,__zpabi_subscript_char__ptr_1,__zpabi_subscript_char__idx locals=__local_subscript_char__idx,__local_subscript_char__0,__local_subscript_char__ptr_0,__local_subscript_char__ptr_1 indirect=false in_cycle=false param_regs=A,X,Y
-; def test_for_loop_char params= locals=__local_test_for_loop_char__s,__local_test_for_loop_char__counter indirect=false in_cycle=false
+; def test_for_loop_char params= locals=__local_test_for_loop_char__s indirect=false in_cycle=false
 ; call main -> add_chars
 ; call main -> and_char
 ; call main -> divide_chars
@@ -168,15 +167,14 @@ or_char:
 test_for_loop_char:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __local_test_for_loop_char__counter
+   LDY   #$00
    LDX   #$00
    LDA   #$7F
    STA   __local_test_for_loop_char__s
    JMP   .loop@0_start
 .test_for_loop_char@rot@0:
    BEQ   .loop@0_break
-   INC   __local_test_for_loop_char__counter
+   INY
    BNE   .inc_done@0
    INX
 .inc_done@0:
@@ -187,8 +185,7 @@ test_for_loop_char:
 .loop@0_break:
    CPX   #$00
    BNE   .thread@0
-   LDA   __local_test_for_loop_char__counter
-   CMP   #$7F
+   CPY   #$7F
    BEQ   .cmp_true@2
 .thread@0:
    LDA   #$00

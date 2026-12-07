@@ -25,8 +25,6 @@ GUARD_PATTERNS	EQU	$60
 GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
 __local_init_game_data__n	EQU	$80
-__local_poll_inputs__y	EQU	$81
-__local_poll_inputs__x	EQU	$82
 GAME_COLNUM	EQU	$85
 GAME_ROWNUM	EQU	$86
 DRAW_PAGE	EQU	$87
@@ -131,7 +129,7 @@ DISK_IO	EQU	$C088
 ; def long_delay params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def play_level params= locals= indirect=false in_cycle=false carry=true
-; def poll_inputs params=__zpabi_poll_inputs__mode,__zpabi_poll_inputs__x,__zpabi_poll_inputs__y locals=__local_poll_inputs__mode,__local_poll_inputs__y,__local_poll_inputs__x indirect=false in_cycle=false param_regs=A,X,Y
+; def poll_inputs params=__zpabi_poll_inputs__mode,__zpabi_poll_inputs__x,__zpabi_poll_inputs__y locals=__local_poll_inputs__mode indirect=false in_cycle=false param_regs=A,X,Y
 ; def reset_game params= locals=__local_reset_game__0,__local_reset_game__p_0,__local_reset_game__p_1,__local_reset_game__1,__local_reset_game__2,__local_reset_game__row indirect=false in_cycle=false
 ; def show_hi_scores params= locals= indirect=false in_cycle=false
 ; def start_at_level_1 params= locals= indirect=false in_cycle=false
@@ -319,8 +317,6 @@ show_hi_scores:
 poll_inputs:
    SUBROUTINE
 
-   STX   __local_poll_inputs__x
-   STY   __local_poll_inputs__y
 .loop@0_start:
    CMP   #$CB
    BEQ   .if_end@4
@@ -335,9 +331,9 @@ poll_inputs:
    BPL   .if_end@5
    JMP   key_pressed
 .if_end@5:
-   DEC   __local_poll_inputs__x
+   DEX
    BNE   .if_end@10
-   DEC   __local_poll_inputs__y
+   DEY
    BNE   .if_end@10
    DEC   GAME_ROWNUM
    BEQ   .loop@0_break

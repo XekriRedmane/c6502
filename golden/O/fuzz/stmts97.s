@@ -12,9 +12,9 @@ __zpabi_mix__v_1	EQU	$81
 __zpabi_mix__v_2	EQU	$82
 __zpabi_mix__v_3	EQU	$83
 __local_f20__l22	EQU	$86
-__local_f9__i13	EQU	$86
+__local_f9__0	EQU	$86
 __local_f20__0	EQU	$87
-__local_f9__0	EQU	$87
+__local_f9__1	EQU	$87
 __local_f20__1	EQU	$88
 __local_f20__2	EQU	$89
 __local_f20__3	EQU	$8A
@@ -27,7 +27,7 @@ __local_mix__3	EQU	$90
 ; @zp-link-meta-begin
 ; def f14 params=__zpabi_f14__p15 locals=__local_f14__0,__local_f14__1 indirect=false in_cycle=false param_regs=A nz=true
 ; def f20 params= locals=__local_f20__l22,__local_f20__0,__local_f20__1,__local_f20__2,__local_f20__3 indirect=false in_cycle=false
-; def f9 params= locals=__local_f9__i13,__local_f9__0,__local_f9__1,__local_f9__2,__local_f9__i12 indirect=false in_cycle=false
+; def f9 params= locals=__local_f9__0,__local_f9__1,__local_f9__2,__local_f9__3,__local_f9__i12 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
@@ -247,9 +247,7 @@ f9:
 
    LDA   #$00
    STA   __local_f9__i12
-.loop@0_start:
-   LDA   __local_f9__i12
-   BNE   .loop@0_break
+.f9@rot@1:
    LDA   g1+1
    BMI   .sx_neg@12
    LDA   #$00
@@ -257,8 +255,8 @@ f9:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
+   STA   __local_f9__1
    STA   __local_f9__0
-   STA   __local_f9__i13
    LDA   g1
    CLC
    ADC   #$3F
@@ -266,10 +264,10 @@ f9:
    LDA   g1+1
    ADC   #$00
    STA   __zpabi_mix__v_1
-   LDA   __local_f9__0
+   LDA   __local_f9__1
    ADC   #$00
    STA   __zpabi_mix__v_2
-   LDA   __local_f9__i13
+   LDA   __local_f9__0
    ADC   #$00
    STA   __zpabi_mix__v_3
    JSR   mix
@@ -283,8 +281,7 @@ f9:
    BCS   .div_loop@14
    ADC   #$05
    STA   __local_f9__0
-   LDY   #$02
-   STY   __local_f9__i13
+   LDX   #$02
 .f9@rot@0:
    LDA   __local_f9__0
    BEQ   .if_end@0
@@ -296,11 +293,10 @@ f9:
    DEC   @1.s11+1
 .carry_inc@0:
 .if_end@0:
-   DEC   __local_f9__i13
+   DEX
    BNE   .f9@rot@0
    INC   __local_f9__i12
-   JMP   .loop@0_start
-.loop@0_break:
+   BEQ   .f9@rot@1
    LDY   #$00
    LDA   (gp8),Y
    STA   __zpabi_mix__v_0
@@ -309,22 +305,22 @@ f9:
    JSR   fin0@run4
    LDY   #$00
    LDA   (gp8),Y
-   STA   __local_f9__i13
+   STA   __local_f9__0
    INY
    LDA   (gp8),Y
-   STA   __local_f9__0
-   INC   __local_f9__i13
-   BNE   .inc_done@0
+   STA   __local_f9__1
    INC   __local_f9__0
+   BNE   .inc_done@0
+   INC   __local_f9__1
 .inc_done@0:
-   LDA   __local_f9__i13
+   LDA   __local_f9__0
    LDY   #$00
    STA   (gp8),Y
-   LDA   __local_f9__0
+   LDA   __local_f9__1
    INY
    STA   (gp8),Y
-   LDA   __local_f9__i13
-   ORA   __local_f9__0
+   LDA   __local_f9__0
+   ORA   __local_f9__1
    BEQ   .if_end@1
    LDA   @1.s11
    SEC
@@ -334,21 +330,21 @@ f9:
    DEC   @1.s11+1
 .carry_inc@1:
    AND   gs7+1
-   STA   __local_f9__i13
+   STA   __local_f9__0
    LDA   @1.s11+1
    AND   gs7+2
    TAX
-   LDA   __local_f9__i13
+   LDA   __local_f9__0
    RTS
 .if_end@1:
    LDY   #$00
    LDA   (gp8),Y
    EOR   z5
-   STA   __local_f9__i13
+   STA   __local_f9__0
    INY
    LDA   (gp8),Y
    TAX
-   LDA   __local_f9__i13
+   LDA   __local_f9__0
    RTS
 
 f14:

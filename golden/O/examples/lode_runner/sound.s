@@ -27,7 +27,9 @@ __local_play_sound__0	EQU	$80
 __local_load_sound_data__notes_0	EQU	$81
 __local_play_sound__i	EQU	$81
 __local_load_sound_data__notes_1	EQU	$82
+__local_play_note__x	EQU	$82
 __local_append_note__duration	EQU	$83
+__local_play_note__pitch	EQU	$83
 GAME_COLNUM	EQU	$85
 GAME_ROWNUM	EQU	$86
 DRAW_PAGE	EQU	$87
@@ -60,10 +62,6 @@ DEMO_MOVE	EQU	$AA
 DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
-__local_play_note__duration	EQU	$AE
-__local_play_note__y	EQU	$AF
-__local_play_note__x	EQU	$B0
-__local_play_note__pitch	EQU	$B1
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -124,12 +122,12 @@ DISK_IO	EQU	$C088
 
 ; @zp-link-meta-begin
 ; def append_note params=__zpabi_append_note__pitch,__zpabi_append_note__duration locals=__local_append_note__duration,__local_append_note__pitch indirect=false in_cycle=false param_regs=A,X
-; def beep params= locals=__local_beep__x,__local_beep__n indirect=false in_cycle=false
+; def beep params= locals= indirect=false in_cycle=false
 ; def load_sound_data params=__zpabi_load_sound_data__notes_0,__zpabi_load_sound_data__notes_1 locals=__local_load_sound_data__0,__local_load_sound_data__notes_0,__local_load_sound_data__notes_1 indirect=false in_cycle=false param_regs=A,X
-; def play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y locals=__local_play_note__duration,__local_play_note__y,__local_play_note__x,__local_play_note__pitch indirect=false in_cycle=false param_regs=A,X,Y
+; def play_note params=__zpabi_play_note__pitch,__zpabi_play_note__duration,__zpabi_play_note__y locals=__local_play_note__x,__local_play_note__pitch indirect=false in_cycle=false param_regs=A,X,Y
 ; def play_sound params= locals=__local_play_sound__0,__local_play_sound__i indirect=false in_cycle=false carry=true
 ; def sound_delay params=__zpabi_sound_delay__index locals=__local_sound_delay__0 indirect=false in_cycle=false param_regs=A
-; def sound_delay1 params=__zpabi_sound_delay1__count locals=__local_sound_delay1__y,__local_sound_delay1__count indirect=false in_cycle=false param_regs=A
+; def sound_delay1 params=__zpabi_sound_delay1__count locals= indirect=false in_cycle=false param_regs=A
 ; ext DSKFORM params=
 ; ext RWTS params=__zpabi_RWTS__iob_0,__zpabi_RWTS__iob_1 param_regs=Y,A carry=true
 ; ext SEEKABS params=__zpabi_SEEKABS__track param_regs=A
@@ -276,17 +274,17 @@ sound_delay1:
 beep:
    SUBROUTINE
 
-   LDY   #$C0
+   LDX   #$C0
 .beep@rot@0:
-   LDX   #$80
+   LDY   #$80
 .loop@3_keep_start:
-   DEX
+   DEY
    BNE   .loop@3_keep_start
    LDA   ENABLE_SOUND
    BEQ   .if_end@0
    LDA   SPKR
 .if_end@0:
-   DEY
+   DEX
    BNE   .beep@rot@0
    RTS
 
@@ -295,17 +293,15 @@ play_note:
 
    STA   __local_play_note__pitch
    STX   __local_play_note__x
-   STY   __local_play_note__y
-   STX   __local_play_note__duration
 .loop@4_start:
    LDA   ENABLE_SOUND
    BEQ   .if_end@1
    LDA   SPKR
 .if_end@1:
 .loop@5_start:
-   DEC   __local_play_note__y
+   DEY
    BNE   .if_end@4
-   DEC   __local_play_note__duration
+   DEX
    BNE   .if_end@4
    RTS
 .if_end@4:

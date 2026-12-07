@@ -19,7 +19,7 @@ __zpabi_mix__v_2	EQU	$84
 __zpabi_f15__p17_1	EQU	$85
 __zpabi_mix__v_3	EQU	$85
 __local_main__0	EQU	$86
-__local_main__w25	EQU	$87
+__local_main__1	EQU	$87
 __local_main__l24	EQU	$89
 __local_f15__0	EQU	$8B
 __local_f9__l13	EQU	$8B
@@ -39,7 +39,7 @@ __local_mix__3	EQU	$93
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__w25,__local_main__1,__local_main__l24,__local_main__3 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__l24,__local_main__4 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f9 -> mix
 ; call fin0 -> mix
@@ -319,8 +319,7 @@ main:
    LDA   #$1F
    STA   __zpabi_mix__v_0
    JSR   fin0@run1
-   LDA   #$00
-   STA   __local_main__w25
+   LDX   #$00
    BEQ   .loop@5_continue
 .main@rot@0:
    LDA   g2
@@ -333,14 +332,14 @@ main:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    JSR   mix
-   LDA   __local_main__0
-   STA   __local_main__w25
+   LDX   __local_main__0
 .loop@5_continue:
+   TXA
    CLC
    ADC   #$01
    STA   __local_main__0
-   LDA   __local_main__w25
-   BEQ   .main@rot@0
+   CPX   #$01
+   BCC   .main@rot@0
    LDA   ga6+4
    STA   ga6+2
    LDA   ga6+5
@@ -363,13 +362,13 @@ main:
    LDA   #$80
    SEC
    SBC   __local_main__0
-   STA   __local_main__w25
+   STA   __local_main__1
    LDA   #$00
    SBC   #$00
    STA   __local_main__0
    LDA   g1
    SEC
-   SBC   __local_main__w25
+   SBC   __local_main__1
    STA   __zpabi_mix__v_0
    LDA   g1+1
    SBC   __local_main__0
@@ -387,12 +386,12 @@ main:
    LDA   HARGS+2
    JSR   f9
    LDA   ga6+6
-   STA   __local_main__w25
+   STA   __local_main__1
    LDA   ga6+7
    STA   __local_main__0
    SEC
    LDA   #$00
-   SBC   __local_main__w25
+   SBC   __local_main__1
    STA   __zpabi_f15__p16_0
    LDA   #$00
    SBC   __local_main__0

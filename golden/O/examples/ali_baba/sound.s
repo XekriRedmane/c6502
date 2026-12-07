@@ -29,10 +29,8 @@ __local_tune_player__strength	EQU	$82
 __local_tune_player__tune	EQU	$83
 __local_play_high_tone__clicks	EQU	$85
 __local_play_low_tone__clicks	EQU	$85
-__local_play_high_tone__duration	EQU	$86
-__local_play_low_tone__duration	EQU	$86
-__local_play_high_tone__freq	EQU	$87
-__local_play_low_tone__freq	EQU	$87
+__local_play_high_tone__freq	EQU	$86
+__local_play_low_tone__freq	EQU	$86
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 tone_padding	EQU	$E3
@@ -207,8 +205,8 @@ CLREOL	EQU	$FC9C
 WAIT	EQU	$FCA8
 
 ; @zp-link-meta-begin
-; def play_high_tone params=__zpabi_play_high_tone__freq,__zpabi_play_high_tone__duration,__zpabi_play_high_tone__first locals=__local_play_high_tone__clicks,__local_play_high_tone__duration,__local_play_high_tone__freq indirect=false in_cycle=false param_regs=A,X,
-; def play_low_tone params=__zpabi_play_low_tone__freq,__zpabi_play_low_tone__duration,__zpabi_play_low_tone__first locals=__local_play_low_tone__clicks,__local_play_low_tone__duration,__local_play_low_tone__freq indirect=false in_cycle=false param_regs=A,X,
+; def play_high_tone params=__zpabi_play_high_tone__freq,__zpabi_play_high_tone__duration,__zpabi_play_high_tone__first locals=__local_play_high_tone__clicks,__local_play_high_tone__freq indirect=false in_cycle=false param_regs=A,X,
+; def play_low_tone params=__zpabi_play_low_tone__freq,__zpabi_play_low_tone__duration,__zpabi_play_low_tone__first locals=__local_play_low_tone__clicks,__local_play_low_tone__freq indirect=false in_cycle=false param_regs=A,X,
 ; def tune_player params=__zpabi_tune_player__tune,__zpabi_tune_player__strength locals=__local_tune_player__x,__local_tune_player__strength,__local_tune_player__tune,__local_tune_player__0 indirect=false in_cycle=false param_regs=A,X
 ; ext CLREOL params=
 ; ext CLREOP params=
@@ -429,7 +427,6 @@ play_high_tone:
    SUBROUTINE
 
    STA   __local_play_high_tone__freq
-   STX   __local_play_high_tone__duration
    LDY   __zpabi_play_high_tone__first
 .loop@0_start:
    LDA   #$0A
@@ -444,7 +441,7 @@ play_high_tone:
    LDY   __local_play_high_tone__freq
    JMP   .loop@1_start
 .loop@0_continue:
-   DEC   __local_play_high_tone__duration
+   DEX
    BEQ   .play_high_tone@asm_ssa_block@1
    LDY   __local_play_high_tone__freq
    JMP   .loop@0_start
@@ -455,7 +452,6 @@ play_low_tone:
    SUBROUTINE
 
    STA   __local_play_low_tone__freq
-   STX   __local_play_low_tone__duration
    LDY   __zpabi_play_low_tone__first
 .loop@3_start:
    LDA   #$0A
@@ -473,7 +469,7 @@ play_low_tone:
    LDY   __local_play_low_tone__freq
    JMP   .loop@4_start
 .loop@3_continue:
-   DEC   __local_play_low_tone__duration
+   DEX
    BEQ   .play_low_tone@asm_ssa_block@1
    LDY   __local_play_low_tone__freq
    JMP   .loop@3_start

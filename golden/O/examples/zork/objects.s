@@ -94,7 +94,7 @@ __local_instr_put_prop__1	EQU	$E6
 __local_instr_clear_attr__3	EQU	$E7
 __local_instr_get_prop__2	EQU	$E7
 __local_instr_insert_obj__3	EQU	$E7
-__local_attr_ptr_and_mask__n	EQU	$E8
+__local_attr_ptr_and_mask__attr	EQU	$E8
 __local_instr_insert_obj__4	EQU	$E8
 __local_attr_ptr_and_mask__0	EQU	$E9
 __local_instr_insert_obj__5	EQU	$E9
@@ -103,8 +103,8 @@ BUFF_LINE_LEN	EQU	$EC
 CURR_LINE	EQU	$ED
 PRINTER_CSW	EQU	$EE
 __local_get_property_ptr__0	EQU	$F0
-__local_remove_obj__2	EQU	$F3
-__local_remove_obj__3	EQU	$F4
+__local_remove_obj__3	EQU	$F3
+__local_remove_obj__4	EQU	$F4
 __local_get_object_addr__0	EQU	$F6
 __local_get_object_addr__1	EQU	$F7
 __local_get_object_addr__2	EQU	$F8
@@ -124,7 +124,7 @@ COUT	EQU	$FDED
 COUT1	EQU	$FDF0
 
 ; @zp-link-meta-begin
-; def attr_ptr_and_mask params= locals=__local_attr_ptr_and_mask__n,__local_attr_ptr_and_mask__0 indirect=false in_cycle=false
+; def attr_ptr_and_mask params= locals=__local_attr_ptr_and_mask__attr,__local_attr_ptr_and_mask__0 indirect=false in_cycle=false
 ; def get_object_addr params=__zpabi_get_object_addr__obj locals=__local_get_object_addr__0,__local_get_object_addr__1,__local_get_object_addr__2,__local_get_object_addr__3,__local_get_object_addr__obj indirect=false in_cycle=false param_regs=A
 ; def get_property_len params=__zpabi_get_property_len__y locals=__local_get_property_len__0 indirect=false in_cycle=false param_regs=A
 ; def get_property_num params=__zpabi_get_property_num__y locals=__local_get_property_num__0 indirect=false in_cycle=false param_regs=A
@@ -145,7 +145,7 @@ COUT1	EQU	$FDF0
 ; def instr_test_attr params= locals=__local_instr_test_attr__0,__local_instr_test_attr__1 indirect=false in_cycle=false
 ; def next_property params=__zpabi_next_property__y locals=__local_next_property__0,__local_next_property__y indirect=false in_cycle=false param_regs=A
 ; def print_obj params=__zpabi_print_obj__obj locals=__local_print_obj__obj,__local_print_obj__0,__local_print_obj__1,__local_print_obj__2 indirect=false in_cycle=false param_regs=A
-; def remove_obj params= locals=__local_remove_obj__child,__local_remove_obj__0,__local_remove_obj__1,__local_remove_obj__2,__local_remove_obj__3,__local_remove_obj__4 indirect=false in_cycle=false
+; def remove_obj params= locals=__local_remove_obj__0,__local_remove_obj__1,__local_remove_obj__2,__local_remove_obj__3,__local_remove_obj__4,__local_remove_obj__5 indirect=false in_cycle=false
 ; def set_attr_word params=__zpabi_set_attr_word__word_0,__zpabi_set_attr_word__word_1 locals=__local_set_attr_word__word_1,__local_set_attr_word__word_0 indirect=false in_cycle=false param_regs=A,X
 ; def store_and_branch_on params=__zpabi_store_and_branch_on__related locals=__local_store_and_branch_on__related indirect=false in_cycle=false param_regs=A
 ; ext A_mod_3 params=__zpabi_A_mod_3__a param_regs=A
@@ -400,9 +400,9 @@ remove_obj:
    LDA   OPERANDS
    JSR   get_object_addr
    LDA   get_object_addr@ret
-   STA   __local_remove_obj__2
-   LDA   get_object_addr@ret+1
    STA   __local_remove_obj__3
+   LDA   get_object_addr@ret+1
+   STA   __local_remove_obj__4
    LDY   #$04
    LDA   (get_object_addr@ret),Y
    BNE   .if_end@0
@@ -411,28 +411,31 @@ remove_obj:
    JSR   get_object_addr
    LDY   #$06
    LDA   (get_object_addr@ret),Y
-   CMP   OPERANDS
+   TAX
+   CPX   OPERANDS
    BNE   .if_else@2
    DEY
-   LDA   (__local_remove_obj__2),Y
+   LDA   (__local_remove_obj__3),Y
    INY
    STA   (get_object_addr@ret),Y
    BNE   .if_end@1
 .remove_obj@asm_ssa_split@0:
 .if_else@2:
+   TXA
    JSR   get_object_addr
    LDY   #$05
    LDA   (get_object_addr@ret),Y
-   CMP   OPERANDS
+   TAX
+   CPX   OPERANDS
    BNE   .remove_obj@asm_ssa_split@0
-   LDA   (__local_remove_obj__2),Y
+   LDA   (__local_remove_obj__3),Y
    STA   (get_object_addr@ret),Y
 .if_end@1:
    LDA   #$00
    LDY   #$04
-   STA   (__local_remove_obj__2),Y
+   STA   (__local_remove_obj__3),Y
    INY
-   STA   (__local_remove_obj__2),Y
+   STA   (__local_remove_obj__3),Y
    RTS
 
 instr_remove_obj:
@@ -562,11 +565,11 @@ attr_ptr_and_mask:
    LDA   get_object_addr@ret+1
    STA   attr_ptr+1
    LDA   OPERANDS+2
-   STA   __local_attr_ptr_and_mask__n
+   STA   __local_attr_ptr_and_mask__attr
    CMP   #$10
    BCC   .if_end@4
    SBC   #$10
-   STA   __local_attr_ptr_and_mask__n
+   STA   __local_attr_ptr_and_mask__attr
    LDA   attr_ptr
    CLC
    ADC   #$02
@@ -581,15 +584,15 @@ attr_ptr_and_mask:
    STA   attr_mask+1
    LDA   #$0F
    SEC
-   SBC   __local_attr_ptr_and_mask__n
-   STA   __local_attr_ptr_and_mask__n
+   SBC   __local_attr_ptr_and_mask__attr
+   TAX
    JMP   .loop@1_start
 .attr_ptr_and_mask@rot@0:
    ASL   attr_mask
    ROL   attr_mask+1
-   DEC   __local_attr_ptr_and_mask__n
+   DEX
 .loop@1_start:
-   LDA   __local_attr_ptr_and_mask__n
+   TXA
    BNE   .attr_ptr_and_mask@rot@0
    LDY   #$00
    LDA   (attr_ptr),Y

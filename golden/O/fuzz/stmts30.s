@@ -17,31 +17,31 @@ __zpabi_mix__v_2	EQU	$82
 __local_f15__2	EQU	$83
 __zpabi_mix__v_3	EQU	$83
 __local_f15__3	EQU	$84
-__local_main__w24	EQU	$84
+__local_main__0	EQU	$84
 __local_f15__4	EQU	$85
-__local_main__w25	EQU	$85
+__local_main__l22	EQU	$85
 __local_f15__5	EQU	$86
-__local_main__l22	EQU	$86
+__local_main__1	EQU	$86
 __local_f15__6	EQU	$87
-__local_main__0	EQU	$87
+__local_main__2	EQU	$87
 __local_f15__i20	EQU	$88
-__local_main__1	EQU	$88
+__local_main__3	EQU	$88
 __local_f15__pp16	EQU	$89
-__local_main__2	EQU	$89
+__local_main__4	EQU	$89
 __local_f15__7	EQU	$8A
-__local_main__3	EQU	$8A
-__local_main__4	EQU	$8B
-__local_main__5	EQU	$8C
-__local_main__6	EQU	$8D
-__local_main__7	EQU	$8E
-__local_main__8	EQU	$8F
-__local_main__9	EQU	$90
-__local_main__10	EQU	$91
-__local_main__11	EQU	$92
-__local_main__12	EQU	$93
-__local_main__13	EQU	$94
-__local_main__14	EQU	$95
-__local_main__15	EQU	$96
+__local_main__5	EQU	$8A
+__local_main__6	EQU	$8B
+__local_main__7	EQU	$8C
+__local_main__8	EQU	$8D
+__local_main__9	EQU	$8E
+__local_main__10	EQU	$8F
+__local_main__11	EQU	$90
+__local_main__12	EQU	$91
+__local_main__13	EQU	$92
+__local_main__14	EQU	$93
+__local_main__15	EQU	$94
+__local_main__16	EQU	$95
+__local_main__17	EQU	$96
 __local_f8__0	EQU	$97
 __local_f8__1	EQU	$98
 __local_f8__2	EQU	$99
@@ -58,7 +58,7 @@ __local_mix__3	EQU	$9F
 ; def fin0 params= locals=__local_fin0__0 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__w24,__local_main__w25,__local_main__l22,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__l22,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f8 -> mix
 ; call fin0 -> mix
@@ -532,11 +532,13 @@ f15:
 .switch@2_break:
    LDA   g1
    BEQ   .cond_else@11
-   LDA   g2
+   LDX   g2
    BPL   .cond_end@12
-   RTS
+   BMI   .cond_end@12
 .cond_else@11:
+   TAX
 .cond_end@12:
+   TXA
    RTS
 
 main:
@@ -588,24 +590,23 @@ main:
    STA   gs7+8
    LDA   #$00
    STA   __local_main__l22
-   STA   __local_main__w24
+   LDX   #$00
 .loop@15_continue:
+   TXA
    CLC
    ADC   #$01
-   STA   __local_main__15
-   LDA   __local_main__w24
-   CMP   #$03
+   STA   __local_main__17
+   CPX   #$03
    BCC   .lb_skip@3
    JMP   .loop@15_break
 .lb_skip@3:
-   LDA   __local_main__15
    AND   #$03
-   STA   __local_main__14
-   LDX   __local_main__14
+   STA   __local_main__16
+   LDX   __local_main__16
    LDA   ga6,X
    SEC
    SBC   #$03
-   STA   __local_main__13
+   STA   __local_main__15
    STA   ga6,X
    BMI   .sx_neg@31
    LDA   #$00
@@ -613,34 +614,40 @@ main:
 .sx_neg@31:
    LDA   #$FF
 .sx_done@32:
+   STA   __local_main__14
+   STA   __local_main__13
    STA   __local_main__12
    STA   __local_main__11
    STA   __local_main__10
    STA   __local_main__9
    STA   __local_main__8
-   STA   __local_main__7
-   STA   __local_main__6
    LDA   #$00
    SEC
-   SBC   __local_main__15
-   STA   __local_main__5
+   SBC   __local_main__17
+   STA   __local_main__7
    JSR   main@run3
+   STA   __local_main__6
+   JSR   main@run3
+   STA   __local_main__5
+   LDA   #$80
+   SBC   #$00
    STA   __local_main__4
    JSR   main@run3
    STA   __local_main__3
-   LDA   #$80
-   SBC   #$00
+   JSR   main@run3
    STA   __local_main__2
    JSR   main@run3
    STA   __local_main__1
    JSR   main@run3
    STA   __local_main__0
-   JSR   main@run3
-   STA   __local_main__w25
-   JSR   main@run3
-   STA   __local_main__w24
-   LDA   __local_main__13
+   LDA   __local_main__15
    SEC
+   SBC   __local_main__7
+   STA   __local_main__7
+   LDA   __local_main__14
+   SBC   __local_main__6
+   STA   __local_main__6
+   LDA   __local_main__13
    SBC   __local_main__5
    STA   __local_main__5
    LDA   __local_main__12
@@ -659,35 +666,29 @@ main:
    SBC   __local_main__0
    STA   __local_main__0
    LDA   __local_main__7
-   SBC   __local_main__w25
-   STA   __local_main__w25
-   LDA   __local_main__6
-   SBC   __local_main__w24
-   STA   __local_main__w24
-   LDA   __local_main__5
+   ORA   __local_main__6
+   ORA   __local_main__5
    ORA   __local_main__4
    ORA   __local_main__3
    ORA   __local_main__2
    ORA   __local_main__1
    ORA   __local_main__0
-   ORA   __local_main__w25
-   ORA   __local_main__w24
    BEQ   .loop@15_break
    JSR   f8
-   LDX   __local_main__14
+   LDX   __local_main__16
    INC   ga6,X
-   LDA   __local_main__15
+   LDA   __local_main__17
    CLC
    ADC   ga6,X
    STA   g1
-   LDA   __local_main__15
-   ORA   __local_main__15
+   LDA   __local_main__17
+   ORA   __local_main__17
    STA   z4
    LDA   #$00
    STA   z4+1
    STA   z4+2
    STA   z4+3
-   STA   __local_main__w25
+   LDX   #$00
 .loop@16_start:
    LDA   __local_main__l22
    SEC
@@ -695,12 +696,10 @@ main:
    STA   __local_main__l22
    AND   #$07
    CMP   #$02
-   INC   __local_main__w25
-   LDA   __local_main__w25
-   CMP   #$02
+   INX
+   CPX   #$02
    BCC   .loop@16_start
-   LDA   __local_main__15
-   STA   __local_main__w24
+   LDX   __local_main__17
    JMP   .loop@15_continue
 .loop@15_break:
    JSR   fin0

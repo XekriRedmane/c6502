@@ -14,15 +14,15 @@ __local_main__0	EQU	$86
 __local_main__2	EQU	$88
 __local_main__3	EQU	$89
 __local_main__l24	EQU	$8E
-__local_f10__w16	EQU	$92
+__local_f10__0	EQU	$92
 __local_f17__0	EQU	$92
-__local_f10__0	EQU	$93
+__local_f10__1	EQU	$93
 __local_f17__1	EQU	$93
-__local_f10__1	EQU	$94
+__local_f10__2	EQU	$94
 __local_f17__l18	EQU	$94
-__local_f10__2	EQU	$95
+__local_f10__3	EQU	$95
 __local_f17__2	EQU	$95
-__local_f10__3	EQU	$96
+__local_f10__4	EQU	$96
 __local_f10__p11_1	EQU	$99
 __local_f10__p11_0	EQU	$9A
 __local_mix__0	EQU	$9C
@@ -31,7 +31,7 @@ __local_mix__2	EQU	$9E
 __local_mix__3	EQU	$9F
 
 ; @zp-link-meta-begin
-; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__pp12_0,__zpabi_f10__pp12_1 locals=__local_f10__w16,__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__4,__local_f10__5,__local_f10__p11_1,__local_f10__p11_0,__local_f10__6 indirect=false in_cycle=false param_regs=A,X,,
+; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__pp12_0,__zpabi_f10__pp12_1 locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__4,__local_f10__5,__local_f10__6,__local_f10__p11_1,__local_f10__p11_0,__local_f10__7 indirect=false in_cycle=false param_regs=A,X,,
 ; def f17 params= locals=__local_f17__0,__local_f17__1,__local_f17__l18,__local_f17__2,__local_f17__3 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
@@ -229,45 +229,48 @@ f10:
 
    STA   __local_f10__p11_0
    STX   __local_f10__p11_1
-   LDA   #$00
-   STA   __local_f10__w16
+   LDX   #$00
 .loop@0_continue:
+   TXA
    CLC
    ADC   #$01
-   STA   __local_f10__3
-   LDA   __local_f10__w16
-   BEQ   .lb_skip@0
+   STA   __local_f10__4
+   CPX   #$01
+   BCC   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
    LDA   gs7+1
    AND   #$01
    STA   gs7+1
-   LDA   __local_f10__3
+   LDA   __local_f10__4
    ASL
    LDA   #$00
    ROL
    JSR   fin1@run2
    LDY   #$03
    LDA   (__zpabi_f10__pp12_0),Y
-   STA   __local_f10__0
+   STA   __local_f10__1
    LDY   #$00
    LDA   (__zpabi_f10__pp12_0),Y
    SEC
    SBC   #$5A
-   STA   __local_f10__w16
+   STA   __local_f10__0
+   INY
+   LDA   (__zpabi_f10__pp12_0),Y
+   SBC   #$00
+   STA   __local_f10__3
    INY
    LDA   (__zpabi_f10__pp12_0),Y
    SBC   #$00
    STA   __local_f10__2
-   INY
-   LDA   (__zpabi_f10__pp12_0),Y
-   SBC   #$00
-   STA   __local_f10__1
    BCS   .carry_inc@0
-   DEC   __local_f10__0
+   DEC   __local_f10__1
 .carry_inc@0:
-   LDA   __local_f10__w16
+   LDA   __local_f10__0
    LDY   #$00
+   STA   (__zpabi_f10__pp12_0),Y
+   LDA   __local_f10__3
+   INY
    STA   (__zpabi_f10__pp12_0),Y
    LDA   __local_f10__2
    INY
@@ -275,24 +278,20 @@ f10:
    LDA   __local_f10__1
    INY
    STA   (__zpabi_f10__pp12_0),Y
-   LDA   __local_f10__0
-   INY
-   STA   (__zpabi_f10__pp12_0),Y
    LDA   #$00
    SEC
-   SBC   __local_f10__w16
+   SBC   __local_f10__0
    STA   __zpabi_mix__v_0
    LDA   #$80
-   SBC   __local_f10__2
+   SBC   __local_f10__3
    STA   __zpabi_mix__v_1
    LDA   #$00
-   SBC   __local_f10__1
+   SBC   __local_f10__2
    STA   __zpabi_mix__v_2
    LDA   #$00
-   SBC   __local_f10__0
+   SBC   __local_f10__1
    JSR   fin0@run0
-   LDA   __local_f10__3
-   STA   __local_f10__w16
+   LDX   __local_f10__4
    JMP   .loop@0_continue
 .loop@0_break:
    LDA   z5
@@ -302,28 +301,27 @@ f10:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
+   STA   __local_f10__1
    STA   __local_f10__0
-   STA   __local_f10__w16
    LDA   ga6+4
-   SEC
    SBC   g4
    STA   __zpabi_mix__v_0
    LDA   ga6+5
    SBC   #$00
    STA   __zpabi_mix__v_1
    LDA   ga6+6
-   SBC   __local_f10__0
+   SBC   __local_f10__1
    STA   __zpabi_mix__v_2
    LDA   ga6+7
-   SBC   __local_f10__w16
+   SBC   __local_f10__0
    JSR   fin0@run0
    LDA   #$09
    EOR   __local_f10__p11_0
-   STA   __local_f10__w16
+   STA   __local_f10__0
    LDA   #$00
    EOR   __local_f10__p11_1
    TAX
-   LDA   __local_f10__w16
+   LDA   __local_f10__0
    RTS
 
 f17:

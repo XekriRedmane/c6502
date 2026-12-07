@@ -23,11 +23,11 @@ __local_main__1	EQU	$89
 __local_main__2	EQU	$8A
 __local_main__4	EQU	$8C
 __local_main__l21	EQU	$8D
-__local_f11__w20	EQU	$8E
-__local_f11__p14	EQU	$8F
-__local_f11__0	EQU	$90
-__local_f11__1	EQU	$91
-__local_f11__2	EQU	$92
+__local_f11__p14	EQU	$8E
+__local_f11__0	EQU	$8F
+__local_f11__1	EQU	$90
+__local_f11__2	EQU	$91
+__local_f11__3	EQU	$92
 __local_f11__p12	EQU	$93
 __local_f11__l16	EQU	$94
 __local_f11__w19	EQU	$95
@@ -37,7 +37,7 @@ __local_mix__2	EQU	$99
 __local_mix__3	EQU	$9A
 
 ; @zp-link-meta-begin
-; def f11 params=__zpabi_f11__p12,__zpabi_f11__p13_0,__zpabi_f11__p13_1,__zpabi_f11__p14,__zpabi_f11__pp15_0,__zpabi_f11__pp15_1 locals=__local_f11__w20,__local_f11__p14,__local_f11__0,__local_f11__1,__local_f11__2,__local_f11__p12,__local_f11__l16,__local_f11__w19,__local_f11__3 indirect=false in_cycle=false param_regs=A,,,Y,,
+; def f11 params=__zpabi_f11__p12,__zpabi_f11__p13_0,__zpabi_f11__p13_1,__zpabi_f11__p14,__zpabi_f11__pp15_0,__zpabi_f11__pp15_1 locals=__local_f11__p14,__local_f11__0,__local_f11__1,__local_f11__2,__local_f11__3,__local_f11__p12,__local_f11__l16,__local_f11__w19,__local_f11__4 indirect=false in_cycle=false param_regs=A,,,Y,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -292,33 +292,33 @@ f11:
    LDA   g4
    CLC
    ADC   #$01
-   STA   __local_f11__2
+   STA   __local_f11__3
    LDA   g4+1
    ADC   #$00
-   STA   __local_f11__1
+   STA   __local_f11__2
    LDA   g4+2
    ADC   #$00
-   STA   __local_f11__0
+   STA   __local_f11__1
    LDA   g4+3
    ADC   #$00
-   LDX   __local_f11__2
+   LDX   __local_f11__3
    STX   g4
-   LDX   __local_f11__1
+   LDX   __local_f11__2
    STX   g4+1
-   LDX   __local_f11__0
+   LDX   __local_f11__1
    STX   g4+2
    STA   g4+3
    LDA   #$7F
    CLC
+   ADC   __local_f11__3
+   STA   __local_f11__1
+   LDA   #$00
    ADC   __local_f11__2
    STA   __local_f11__0
-   LDA   #$00
-   ADC   __local_f11__1
-   STA   __local_f11__w20
-   LDA   __local_f11__0
+   LDA   __local_f11__1
    LDY   #$00
    STA   (gp10),Y
-   LDA   __local_f11__w20
+   LDA   __local_f11__0
    INY
    STA   (gp10),Y
 .if_end@0:
@@ -335,15 +335,14 @@ f11:
    STA   z5
    LDA   #$00
    STA   z5+1
-   STA   __local_f11__w20
+   LDX   #$00
 .loop@5_start:
    LDA   __local_f11__p14
    EOR   #$03
    STA   __local_f11__p14
    STA   g1
-   INC   __local_f11__w20
-   LDA   __local_f11__w20
-   CMP   #$03
+   INX
+   CPX   #$03
    BCC   .loop@5_start
    LDA   __local_f11__l16
    BMI   .sx_neg@10

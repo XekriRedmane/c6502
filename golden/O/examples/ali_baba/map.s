@@ -25,13 +25,13 @@ __local_scene_setup__1	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_enter_location__1	EQU	$82
+__local_integrity_fail__offset	EQU	$82
 __local_load_scene_from_disk__tries	EQU	$82
 __local_scene_setup__2	EQU	$82
 __local_enter_location__2	EQU	$83
 __local_load_scene_from_disk__iob	EQU	$83
 __local_scene_setup__3	EQU	$83
 __local_enter_location__3	EQU	$84
-__local_integrity_fail__offset	EQU	$84
 __local_load_scene_from_disk__0	EQU	$84
 __local_scene_setup__4	EQU	$84
 __local_enter_location__4	EQU	$85
@@ -217,7 +217,7 @@ WAIT	EQU	$FCA8
 ; def draw_map_icon_b params= locals= indirect=false in_cycle=false
 ; def enter_location params= locals=__local_enter_location__0,__local_enter_location__1,__local_enter_location__2,__local_enter_location__3,__local_enter_location__4 indirect=false in_cycle=false
 ; def fill_map params= locals=__local_fill_map__0 indirect=false in_cycle=false
-; def integrity_fail params= locals=__local_integrity_fail__0,__local_integrity_fail__1,__local_integrity_fail__2,__local_integrity_fail__offset indirect=false in_cycle=false
+; def integrity_fail params= locals=__local_integrity_fail__0,__local_integrity_fail__offset indirect=false in_cycle=false
 ; def load_scene_from_disk params=__zpabi_load_scene_from_disk__scene locals=__local_load_scene_from_disk__scene,__local_load_scene_from_disk__tries,__local_load_scene_from_disk__iob,__local_load_scene_from_disk__0,__local_load_scene_from_disk__1 indirect=false in_cycle=false param_regs=A carry=true
 ; def rwts_dispatch params=__zpabi_rwts_dispatch__command locals=__local_rwts_dispatch__iob,__local_rwts_dispatch__0,__local_rwts_dispatch__command indirect=false in_cycle=false param_regs=A carry=true
 ; def scene_loop params=__zpabi_scene_loop__scene locals=__local_scene_loop__scene indirect=false in_cycle=false param_regs=A

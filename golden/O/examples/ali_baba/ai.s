@@ -24,21 +24,21 @@ __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_ai_choose_target__best_strength	EQU	$81
 __local_npc_move_ai__best_score	EQU	$81
-__local_shop_buy_handler__armor	EQU	$81
+__local_shop_buy_handler__1	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_display_shop__0	EQU	$82
 __local_npc_move_ai__dir	EQU	$82
-__local_shop_buy_handler__1	EQU	$82
+__local_shop_buy_handler__2	EQU	$82
 __local_display_shop__1	EQU	$83
 __local_npc_move_ai__1	EQU	$83
-__local_shop_buy_handler__2	EQU	$83
+__local_shop_buy_handler__3	EQU	$83
 __local_display_shop__2	EQU	$84
 __local_find_nearest_event__nearest_dist	EQU	$84
-__local_shop_buy_handler__3	EQU	$84
+__local_shop_buy_handler__4	EQU	$84
 __local_display_shop__ev	EQU	$85
 __local_evaluate_direction__0	EQU	$85
-__local_shop_buy_handler__4	EQU	$85
+__local_shop_buy_handler__5	EQU	$85
 __local_display_shop__3	EQU	$86
 __local_evaluate_direction__test_pos	EQU	$86
 __local_find_nearest_event__1	EQU	$86
@@ -46,19 +46,17 @@ __local_find_nearest_event__ev	EQU	$87
 __local_show_item__0	EQU	$87
 __local_evaluate_direction__2	EQU	$88
 __local_find_nearest_event__2	EQU	$88
+__local_show_item__1	EQU	$88
 __local_evaluate_direction__dir	EQU	$89
-__local_show_item__i	EQU	$89
-__local_show_item__to	EQU	$8A
+__local_show_item__2	EQU	$89
+__local_show_item__3	EQU	$8A
 __local_manhattan_distance__from	EQU	$8B
-__local_show_item__2	EQU	$8B
+__local_show_item__4	EQU	$8B
 __local_event_penalty__ev	EQU	$8C
 __local_manhattan_distance__pos	EQU	$8C
-__local_show_item__3	EQU	$8C
 __local_event_penalty__1	EQU	$8D
 __local_manhattan_distance__0	EQU	$8D
-__local_show_item__4	EQU	$8D
 __local_manhattan_distance__1	EQU	$8E
-__local_show_item__5	EQU	$8E
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 TUNE_PC	EQU	$E4
@@ -241,8 +239,8 @@ WAIT	EQU	$FCA8
 ; def manhattan_distance params=__zpabi_manhattan_distance__pos,__zpabi_manhattan_distance__from locals=__local_manhattan_distance__from,__local_manhattan_distance__pos,__local_manhattan_distance__0,__local_manhattan_distance__1,__local_manhattan_distance__2 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def next_slot params= locals= indirect=false in_cycle=false
 ; def npc_move_ai params= locals=__local_npc_move_ai__0,__local_npc_move_ai__best_score,__local_npc_move_ai__dir,__local_npc_move_ai__1,__local_npc_move_ai__2 indirect=false in_cycle=false nz=true
-; def shop_buy_handler params= locals=__local_shop_buy_handler__0,__local_shop_buy_handler__armor,__local_shop_buy_handler__1,__local_shop_buy_handler__2,__local_shop_buy_handler__3,__local_shop_buy_handler__4 indirect=false in_cycle=false nz=true
-; def show_item params= locals=__local_show_item__0,__local_show_item__1,__local_show_item__i,__local_show_item__to,__local_show_item__2,__local_show_item__3,__local_show_item__4,__local_show_item__5 indirect=false in_cycle=false nz=true
+; def shop_buy_handler params= locals=__local_shop_buy_handler__0,__local_shop_buy_handler__1,__local_shop_buy_handler__2,__local_shop_buy_handler__3,__local_shop_buy_handler__4,__local_shop_buy_handler__5 indirect=false in_cycle=false nz=true
+; def show_item params= locals=__local_show_item__0,__local_show_item__1,__local_show_item__2,__local_show_item__3,__local_show_item__4 indirect=false in_cycle=false nz=true
 ; ext CLREOL params=
 ; ext CLREOP params=
 ; ext DISK_BOOT_ROM params=
@@ -627,9 +625,9 @@ evaluate_direction:
    LDA   AI_TARGET_POS
    CMP   __local_evaluate_direction__test_pos
    BEQ   .if_end@15
-   CLC
    LDX   __local_evaluate_direction__dir
    LDA   DIR_SCORES,X
+   CLC
    ADC   #$09
    STA   DIR_SCORES,X
 .if_end@15:
@@ -639,9 +637,9 @@ evaluate_direction:
    JSR   manhattan_distance
    CMP   AI_BEST_DIST
    BCC   .if_end@18
-   CLC
    LDX   __local_evaluate_direction__dir
    LDA   DIR_SCORES,X
+   CLC
    ADC   #$02
    STA   DIR_SCORES,X
 .if_end@18:
@@ -664,15 +662,15 @@ evaluate_direction:
    BNE   .if_else@25
    LDA   __local_evaluate_direction__2
    JSR   event_penalty
-   CLC
    LDX   __local_evaluate_direction__dir
+   CLC
    ADC   DIR_SCORES,X
    STA   DIR_SCORES,X
    RTS
 .if_else@25:
-   CLC
    LDX   __local_evaluate_direction__dir
    LDA   DIR_SCORES,X
+   CLC
    ADC   #$07
    STA   DIR_SCORES,X
    RTS
@@ -709,9 +707,9 @@ npc_move_ai:
 .if_end@29:
    LDA   AI_PREV_DIR
    BEQ   .if_end@30
-   CLC
    TAX
    LDA   DIR_SCORES,X
+   CLC
    ADC   #$03
    STA   DIR_SCORES,X
 .if_end@30:
@@ -824,9 +822,9 @@ ai_choose_target:
    AND   #$C0
    ORA   __local_ai_choose_target__best_strength
    STA   (ENTITY_PTR),Y
-   CLC
    LDY   #$08
    LDA   (CHAR_PTR),Y
+   CLC
    ADC   #$01
    STA   (CHAR_PTR),Y
    INC   TOTAL_MOB_COUNT
@@ -971,10 +969,10 @@ show_item:
    LDA   shop
    CLC
    ADC   SHOP_ITEM_OFFSET
-   STA   __local_show_item__4
+   STA   __local_show_item__3
    LDA   shop+1
    ADC   #$00
-   STA   __local_show_item__5
+   STA   __local_show_item__4
    LDA   LOCATION_STYLE
    LSR
    LSR
@@ -984,7 +982,7 @@ show_item:
    AND   #$03
    STA   LOCATION_STYLE_BITS
    LDY   #$04
-   LDA   (__local_show_item__4),Y
+   LDA   (__local_show_item__3),Y
    STA   __local_show_item__0
    LDA   LOCATION_STYLE_BITS
    CLC
@@ -1005,25 +1003,18 @@ show_item:
    STA   SHOP_PRICE+1
    LDA   HARGS
    STA   SHOP_PRICE
-   LDA   #$00
-   STA   __local_show_item__i
+   LDX   #$00
 .show_item@rot@4:
-   LDX   __local_show_item__i
    LDA   #$20
    STA   S_PAY_FOR+5,X
-   INC   __local_show_item__i
-   LDA   __local_show_item__i
-   CMP   #$05
+   INX
+   CPX   #$05
    BCC   .show_item@rot@4
-   LDA   #$00
-   STA   __local_show_item__i
+   LDX   #$00
 .show_item@rot@5:
-   LDX   __local_show_item__i
-   LDA   #$20
    STA   S_PAY_FOR+16,X
-   INC   __local_show_item__i
-   LDA   __local_show_item__i
-   CMP   #$14
+   INX
+   CPX   #$14
    BCC   .show_item@rot@5
    LDA   #<(S_PAY_FOR+5)
    STA   __zpabi_num_to_decimal__out_0
@@ -1033,23 +1024,21 @@ show_item:
    LDA   SHOP_PRICE
    JSR   num_to_decimal
    LDY   #$02
-   LDA   (__local_show_item__4),Y
-   STA   __local_show_item__2
+   LDA   (__local_show_item__3),Y
+   STA   __local_show_item__1
    INY
-   LDA   (__local_show_item__4),Y
-   STA   __local_show_item__3
+   LDA   (__local_show_item__3),Y
+   STA   __local_show_item__2
    LDY   #$00
-   LDA   (__local_show_item__2),Y
+   LDA   (__local_show_item__1),Y
    TAY
-   SEC
-   SBC   #$01
-   STA   __local_show_item__to
+   TAX
+   DEX
 .loop@8_start:
-   LDA   (__local_show_item__2),Y
-   LDX   __local_show_item__to
+   LDA   (__local_show_item__1),Y
    STA   S_PAY_FOR+16,X
    DEY
-   DEC   __local_show_item__to
+   DEX
    BPL   .loop@8_start
    LDA   #$2D
    RTS
@@ -1139,13 +1128,13 @@ shop_buy_handler:
    STA   __local_shop_buy_handler__0
    LDA   shop+1
    ADC   #$00
-   STA   __local_shop_buy_handler__armor
+   STA   __local_shop_buy_handler__1
    LDY   #$00
    LDA   (__local_shop_buy_handler__0),Y
-   STA   __local_shop_buy_handler__4
+   STA   __local_shop_buy_handler__5
    INY
    LDA   (__local_shop_buy_handler__0),Y
-   STA   __local_shop_buy_handler__3
+   STA   __local_shop_buy_handler__4
    LDX   #$00
 .loop@10_start:
    CPX   #$05
@@ -1153,21 +1142,21 @@ shop_buy_handler:
    JMP   .loop@10_break
 .lb_skip@0:
    LDA   WEAPON_EFFECT_ADDRS,X
-   STA   __local_shop_buy_handler__armor
-   LDA   __local_shop_buy_handler__3
+   STA   __local_shop_buy_handler__1
+   LDA   __local_shop_buy_handler__4
    CMP   WEAPON_EFFECT_ADDRS+5,X
    BNE   .if_else@58
-   LDA   __local_shop_buy_handler__4
-   CMP   __local_shop_buy_handler__armor
+   LDA   __local_shop_buy_handler__5
+   CMP   __local_shop_buy_handler__1
    BNE   .if_else@58
    CPX   #$03
    BCS   .i0_cond_else@54
    LDA   #$07
-   STA   __local_shop_buy_handler__2
+   STA   __local_shop_buy_handler__3
    BNE   .i0_cond_end@55
 .i0_cond_else@54:
    LDA   #$09
-   STA   __local_shop_buy_handler__2
+   STA   __local_shop_buy_handler__3
 .i0_cond_end@55:
    LDY   #$05
    LDA   (ENTITY_PTR),Y
@@ -1175,32 +1164,32 @@ shop_buy_handler:
    LSR
    LSR
    AND   #$03
-   STA   __local_shop_buy_handler__armor
+   STA   __local_shop_buy_handler__1
    LDA   SHOP_EFFECT_TABLE,X
    CLC
    ADC   LOCATION_STYLE_BITS
    CLC
-   ADC   __local_shop_buy_handler__armor
-   LDY   __local_shop_buy_handler__2
+   ADC   __local_shop_buy_handler__1
+   LDY   __local_shop_buy_handler__3
    STA   (ENTITY_PTR),Y
    JMP   .if_end@57
 .if_else@58:
    LDA   ARMOR_EFFECT_ADDRS,X
-   STA   __local_shop_buy_handler__armor
-   LDA   __local_shop_buy_handler__3
+   STA   __local_shop_buy_handler__1
+   LDA   __local_shop_buy_handler__4
    CMP   ARMOR_EFFECT_ADDRS+5,X
    BNE   .if_end@59
-   LDA   __local_shop_buy_handler__4
-   CMP   __local_shop_buy_handler__armor
+   LDA   __local_shop_buy_handler__5
+   CMP   __local_shop_buy_handler__1
    BNE   .if_end@59
    LDY   #$0B
    LDA   (ENTITY_PTR),Y
-   STA   __local_shop_buy_handler__armor
+   STA   __local_shop_buy_handler__1
    AND   #$E0
    STA   (ENTITY_PTR),Y
-   LDA   __local_shop_buy_handler__armor
+   LDA   __local_shop_buy_handler__1
    AND   #$1F
-   STA   __local_shop_buy_handler__armor
+   STA   __local_shop_buy_handler__1
    LDY   #$08
    LDA   (ENTITY_PTR),Y
    LSR
@@ -1209,35 +1198,37 @@ shop_buy_handler:
    LSR
    AND   #$07
    CLC
-   ADC   __local_shop_buy_handler__armor
-   STA   __local_shop_buy_handler__1
+   ADC   __local_shop_buy_handler__1
+   STA   __local_shop_buy_handler__2
    LDA   XP_AWARD_TABLE,X
    CLC
    ADC   LOCATION_STYLE_BITS
-   STA   __local_shop_buy_handler__armor
+   TAY
    JMP   .i7_loop@9_continue
 .shop_buy_handler@rot@6:
-   LDA   __local_shop_buy_handler__armor
+   TYA
    SBC   #$10
-   STA   __local_shop_buy_handler__armor
+   TAY
 .i7_loop@9_continue:
+   TYA
    LSR
    LSR
    LSR
    LSR
    AND   #$07
    STA   __local_shop_buy_handler__0
-   CMP   __local_shop_buy_handler__1
+   CMP   __local_shop_buy_handler__2
    BCS   .shop_buy_handler@rot@6
-   LDA   __local_shop_buy_handler__armor
+   TYA
+   LDY   #$08
    STA   (ENTITY_PTR),Y
    LDY   #$0B
    LDA   (ENTITY_PTR),Y
-   STA   __local_shop_buy_handler__armor
-   LDA   __local_shop_buy_handler__1
+   STA   __local_shop_buy_handler__1
+   LDA   __local_shop_buy_handler__2
    SEC
    SBC   __local_shop_buy_handler__0
-   ORA   __local_shop_buy_handler__armor
+   ORA   __local_shop_buy_handler__1
    STA   (ENTITY_PTR),Y
 .if_end@59:
 .if_end@57:

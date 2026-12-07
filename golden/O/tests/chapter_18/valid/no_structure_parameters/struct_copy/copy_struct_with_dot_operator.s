@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
 __local_test_copy_from_conditional__small_struct_4	EQU	$82
-__local_test_copy_from_assignment__big_struct_5	EQU	$83
 __local_test_copy_from_conditional__small_struct_3	EQU	$83
 __local_test_copy_from_conditional__small_struct_2	EQU	$84
 __local_test_copy_from_conditional__small_struct_1	EQU	$85
@@ -279,8 +278,6 @@ test_copy_from_conditional:
 test_copy_from_assignment:
    SUBROUTINE
 
-   LDA   #$F5
-   STA   @16.big_struct2+6
    LDA   #$7F
    STA   @16.big_struct2
    LDA   #$80
@@ -293,11 +290,11 @@ test_copy_from_assignment:
    STA   @16.big_struct2+4
    LDA   #$F6
    STA   @16.big_struct2+5
-   LDA   #$05
-   STA   __local_test_copy_from_assignment__big_struct_5
+   LDA   #$F5
+   STA   @16.big_struct2+6
+   LDX   #$05
 .copy@76:
-   DEC   __local_test_copy_from_assignment__big_struct_5
-   LDX   __local_test_copy_from_assignment__big_struct_5
+   DEX
    LDA   @16.big_struct2,X
    STA   @17.small_struct,X
    TXA

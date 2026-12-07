@@ -28,7 +28,6 @@ __zpabi_update_event_list__value_0	EQU	$80
 __local_format_scenario_disk__tries	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
-__local_transfer_game_data__0	EQU	$82
 __local_verify_disk_signature__tries	EQU	$83
 __local_input_loop__m	EQU	$84
 __local_transfer_game_data__left	EQU	$84
@@ -48,23 +47,22 @@ __local_draw_option__o	EQU	$8E
 __local_setup_input__i	EQU	$8E
 __local_draw_option__1	EQU	$8F
 __local_setup_input__0	EQU	$8F
-__local_check_input__dir	EQU	$91
-__local_check_input__2	EQU	$92
+__local_check_input__1	EQU	$90
+__local_setup_input__1	EQU	$90
+__local_read_paddle__0	EQU	$91
+__local_setup_input__2	EQU	$91
 __local_setup_input__3	EQU	$92
-__local_read_paddle__0	EQU	$93
+__local_joy_to_zone__old_zone	EQU	$93
 __local_setup_input__4	EQU	$93
-__local_setup_input__5	EQU	$94
-__local_joy_to_zone__old_zone	EQU	$95
-__local_setup_input__6	EQU	$95
-__local_setup_input__n	EQU	$96
-__local_format_slot_number__ones	EQU	$97
-__local_option__0	EQU	$97
-__local_check_combat_eligibility__0	EQU	$98
-__local_option__1	EQU	$98
-__local_check_combat_eligibility__1	EQU	$99
-__local_option__2	EQU	$99
-__local_option__3	EQU	$9A
-__local_option__n	EQU	$9B
+__local_setup_input__n	EQU	$94
+__local_format_slot_number__ones	EQU	$95
+__local_option__0	EQU	$95
+__local_check_combat_eligibility__0	EQU	$96
+__local_option__1	EQU	$96
+__local_check_combat_eligibility__1	EQU	$97
+__local_option__2	EQU	$97
+__local_option__3	EQU	$98
+__local_option__n	EQU	$99
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 TUNE_PC	EQU	$E4
@@ -245,7 +243,7 @@ WAIT	EQU	$FCA8
 ; def char_select_next params= locals= indirect=false in_cycle=false nz=true
 ; def char_select_prev params= locals= indirect=false in_cycle=false nz=true
 ; def check_combat_eligibility params= locals=__local_check_combat_eligibility__0,__local_check_combat_eligibility__1 indirect=false in_cycle=false
-; def check_input params= locals=__local_check_input__0,__local_check_input__1,__local_check_input__dir,__local_check_input__2 indirect=false in_cycle=false nz=true
+; def check_input params= locals=__local_check_input__0,__local_check_input__1 indirect=false in_cycle=false nz=true
 ; def configure_input params= locals=__local_configure_input__0 indirect=false in_cycle=false nz=true
 ; def continue_game params= locals=__local_continue_game__0 indirect=false in_cycle=false nz=true
 ; def draw_option params=__zpabi_draw_option__o_0,__zpabi_draw_option__o_1 locals=__local_draw_option__0,__local_draw_option__o,__local_draw_option__1 indirect=false in_cycle=false param_regs=A,X
@@ -281,7 +279,7 @@ WAIT	EQU	$FCA8
 ; def settings_speed_down params= locals= indirect=false in_cycle=false nz=true
 ; def settings_speed_up params= locals= indirect=false in_cycle=false nz=true
 ; def setup_data_iob params= locals= indirect=false in_cycle=false
-; def setup_input params=__zpabi_setup_input__m_0,__zpabi_setup_input__m_1 locals=__local_setup_input__m,__local_setup_input__i,__local_setup_input__0,__local_setup_input__1,__local_setup_input__2,__local_setup_input__3,__local_setup_input__4,__local_setup_input__5,__local_setup_input__6,__local_setup_input__n indirect=false in_cycle=false param_regs=A,X
+; def setup_input params=__zpabi_setup_input__m_0,__zpabi_setup_input__m_1 locals=__local_setup_input__m,__local_setup_input__i,__local_setup_input__0,__local_setup_input__1,__local_setup_input__2,__local_setup_input__3,__local_setup_input__4,__local_setup_input__n indirect=false in_cycle=false param_regs=A,X
 ; def slot_dec params= locals= indirect=false in_cycle=false
 ; def slot_dec_enter params= locals= indirect=false in_cycle=false nz=true
 ; def slot_dec_reenter params= locals= indirect=false in_cycle=false nz=true
@@ -862,37 +860,37 @@ setup_input:
    BEQ   .i13_if_end@2
    LDY   #$06
    LDA   (option@ret),Y
-   STA   __local_setup_input__5
-   INY
-   LDA   (option@ret),Y
-   STA   __local_setup_input__6
-   LDY   #$00
-   LDA   (__local_setup_input__5),Y
-   STA   __local_setup_input__4
-   INY
-   LDA   (option@ret),Y
    STA   __local_setup_input__3
+   INY
+   LDA   (option@ret),Y
+   STA   __local_setup_input__4
+   LDY   #$00
+   LDA   (__local_setup_input__3),Y
+   STA   __local_setup_input__2
+   INY
+   LDA   (option@ret),Y
+   STA   __local_setup_input__1
    LDA   #$00
    STA   __local_setup_input__0
    BEQ   .i13_i4_loop@1_start
 .setup_input@rot@1:
-   ADC   __local_setup_input__5
+   ADC   __local_setup_input__3
    STA   __local_setup_input__m
    LDA   #$00
-   ADC   __local_setup_input__6
+   ADC   __local_setup_input__4
    STA   __local_setup_input__i
    LDA   (__local_setup_input__m),Y
    STA   __local_setup_input__m
-   CLC
    LDA   __local_setup_input__0
-   ADC   __local_setup_input__3
+   CLC
+   ADC   __local_setup_input__1
    TAX
    LDA   __local_setup_input__m
    STA   INPUT_BUFFER,X
    INC   __local_setup_input__0
 .i13_i4_loop@1_start:
    LDA   __local_setup_input__0
-   CMP   __local_setup_input__4
+   CMP   __local_setup_input__2
    BCC   .setup_input@rot@1
 .i13_if_end@2:
    DEC   __local_setup_input__n
@@ -1041,7 +1039,7 @@ check_input:
    SUBROUTINE
 
    LDA   KBD
-   STA   __local_check_input__2
+   STA   __local_check_input__1
    LDA   INPUT_MODE
    BEQ   .if_end@23
    LDA   #$C8
@@ -1090,13 +1088,10 @@ check_input:
    LDA   #$00
    RTS
 .if_end@23:
-   LDA   __local_check_input__2
+   LDA   __local_check_input__1
    BPL   .if_end@24
-   LDA   #$00
-   STA   __local_check_input__dir
+   LDX   #$00
 .check_input@rot@4:
-   LDX   __local_check_input__dir
-   LDA   __local_check_input__2
    CMP   DIR_KEYS,X
    BEQ   .check_input@jthread@1
    CMP   DIR_KEYS+5,X
@@ -1107,9 +1102,8 @@ check_input:
    TXA
    RTS
 .if_end@29:
-   INC   __local_check_input__dir
-   LDA   __local_check_input__dir
-   CMP   #$05
+   INX
+   CPX   #$05
    BCC   .check_input@rot@4
 .if_end@24:
    LDA   #$FF
@@ -1217,12 +1211,13 @@ configure_input:
    STA   GAME_INPUT_TABLE+1
    LDA   TURN_ACTIVE
    BEQ   .cond_else@39
-   LDA   MOVE_POINTS
+   LDX   MOVE_POINTS
    JMP   .cond_end@40
 .cond_else@39:
-   LDA   #$00
+   LDX   #$00
 .cond_end@40:
-   STA   GAME_INPUT_OPTIONS
+   STX   GAME_INPUT_OPTIONS
+   TXA
    RTS
 
 get_input_table_ptr:
@@ -1645,19 +1640,16 @@ transfer_game_data:
    ROL
    TAX
    BEQ   .i10_cond_else@57
-   LDA   slot_number
-   SEC
-   SBC   #$01
-   STA   __local_transfer_game_data__0
+   LDY   slot_number
+   DEY
    JMP   .i10_cond_end@58
 .i10_cond_else@57:
-   LDA   slot_number
-   STA   __local_transfer_game_data__0
+   LDY   slot_number
 .i10_cond_end@58:
-   LDA   SAVE_TRACK_BASE,X
-   ASL   __local_transfer_game_data__0
+   TYA
+   ASL
    CLC
-   ADC   __local_transfer_game_data__0
+   ADC   SAVE_TRACK_BASE,X
    JSR   verify_game_disk@run0
    LDA   #<LOCATIONS
    LDY   #$08
@@ -1684,18 +1676,18 @@ transfer_game_data:
    LDA   (RWTS_IOB_PTR),Y
    ADC   #$01
    STA   (RWTS_IOB_PTR),Y
-   CLC
    LDY   #$05
    LDA   (RWTS_IOB_PTR),Y
+   CLC
    ADC   #$01
    STA   (RWTS_IOB_PTR),Y
    CMP   #$0D
    BCC   .i0_if_end@59
    LDA   #$00
    STA   (RWTS_IOB_PTR),Y
-   CLC
    DEY
    LDA   (RWTS_IOB_PTR),Y
+   CLC
    ADC   #$01
    STA   (RWTS_IOB_PTR),Y
 .i0_if_end@59:

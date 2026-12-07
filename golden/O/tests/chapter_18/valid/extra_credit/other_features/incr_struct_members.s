@@ -275,7 +275,6 @@ main:
    LDA   __local_main__my_struct_5
    ADC   #$00
    STA   __local_main__1
-   CLC
    INY
    LDA   (__local_main__my_struct_4),Y
    STA   __local_main__my_struct_0
@@ -293,6 +292,7 @@ main:
    INY
    STA   (__local_main__my_struct_4),Y
    LDA   #$FA
+   CLC
    ADC   __local_main__0
    STA   __local_main__my_struct_0
    LDA   #$FF

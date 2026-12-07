@@ -4,13 +4,13 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 called_counter	EQU	$26
 __local_main__1	EQU	$81
-__local_target__y	EQU	$82
+__local_target__0	EQU	$82
 __local_callee__i_0	EQU	$85
 
 ; @zp-link-meta-begin
 ; def callee params=__zpabi_callee__i_0,__zpabi_callee__i_1 locals=__local_callee__i_1,__local_callee__i_0 indirect=false in_cycle=false param_regs=A,X
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
-; def target params= locals=__local_target__y,__local_target__0 indirect=false in_cycle=false
+; def target params= locals=__local_target__0,__local_target__1 indirect=false in_cycle=false
 ; call main -> target
 ; call target -> callee
 ; item callee section=.text local=false zero=false
@@ -68,16 +68,17 @@ callee:
 target:
    SUBROUTINE
 
-   LDA   #$03
+   LDY   #$03
    LDX   #$00
    BEQ   .loop@0_start
 .target@rot@0:
-   LDA   #$04
+   LDY   #$04
    LDX   #$00
 .loop@0_start:
+   TYA
    JSR   callee
-   STX   __local_target__y
-   ORA   __local_target__y
+   STX   __local_target__0
+   ORA   __local_target__0
    BNE   .target@rot@0
    LDX   #$00
    LDA   #$04

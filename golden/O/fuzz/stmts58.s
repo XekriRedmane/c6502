@@ -14,13 +14,12 @@ __zpabi_mix__v_1	EQU	$85
 __zpabi_mix__v_2	EQU	$86
 __zpabi_mix__v_3	EQU	$87
 __local_f7__0	EQU	$88
-__local_main__w18	EQU	$88
 __local_f7__1	EQU	$89
-__local_main__0	EQU	$89
+__local_main__1	EQU	$89
 __local_f7__2	EQU	$8A
-__local_main__i19	EQU	$8A
+__local_main__2	EQU	$8A
 __local_f7__3	EQU	$8B
-__local_main__1	EQU	$8B
+__local_main__3	EQU	$8B
 __local_f7__4	EQU	$8C
 __local_f7__5	EQU	$8D
 __local_f7__6	EQU	$8E
@@ -36,7 +35,7 @@ __local_mix__3	EQU	$98
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0 indirect=false in_cycle=false
-; def main params= locals=__local_main__w18,__local_main__0,__local_main__i19,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f7 -> mix
 ; call fin0 -> mix
@@ -389,38 +388,34 @@ main:
    LDA   gs6+1
    AND   #$07
    CMP   #$01
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .switch@0_break
-.lb_skip@2:
+.lb_skip@1:
    CMP   #$03
    BEQ   .case@2
    CMP   #$05
-   BNE   .lb_skip@1
-   JMP   .case@5
-.lb_skip@1:
+   BEQ   .case@5
    CMP   #$07
    BNE   .lb_skip@0
    JMP   .case@12
 .lb_skip@0:
    JMP   .switch@0_break
 .case@2:
-   LDA   #$00
-   STA   __local_main__w18
+   LDX   #$00
    BEQ   .loop@3_continue
 .main@rot@1:
    DEC   gs6+1
-   LDA   __local_main__1
    AND   #$03
    ASL
-   CLC
    TAX
    LDA   ga5,X
    AND   #$03
-   STA   __local_main__0
+   STA   __local_main__1
    LDA   #$00
    STA   ga5+1,X
-   LDA   __local_main__0
+   LDA   __local_main__1
    STA   ga5,X
+   CLC
    ADC   #$80
    STA   __zpabi_mix__v_0
    LDA   #$00
@@ -433,22 +428,20 @@ main:
    BCS   .carry_inc@2
    DEC   g2+1
 .carry_inc@2:
-   LDA   #$01
-   STA   __local_main__i19
+   LDX   #$01
 .main@rot@0:
    LDA   ga5+2
    ORA   #$5A
    STA   ga5+2
-   DEC   __local_main__i19
+   DEX
    BNE   .main@rot@0
-   LDA   __local_main__1
-   STA   __local_main__w18
+   LDX   __local_main__2
 .loop@3_continue:
+   TXA
    CLC
    ADC   #$01
-   STA   __local_main__1
-   LDA   __local_main__w18
-   CMP   #$04
+   STA   __local_main__2
+   CPX   #$04
    BCC   .main@rot@1
    LDA   #$FE
    STA   __zpabi_mix__v_0
@@ -470,7 +463,7 @@ main:
    ORA   g2
    BEQ   .if_end@2
    LDA   gs6+2
-   STA   __local_main__1
+   STA   __local_main__3
    BMI   .sx_neg@10
    LDA   #$00
    BEQ   .sx_done@11
@@ -479,11 +472,11 @@ main:
 .sx_done@11:
    AND   #$7F
    LDX   ga5+4
-   STX   __local_main__0
+   STX   __local_main__1
    CMP   ga5+5
    BNE   .thread@0
-   LDA   __local_main__1
-   CMP   __local_main__0
+   LDA   __local_main__3
+   CMP   __local_main__1
    BEQ   .cmp_true@12
 .thread@0:
    LDA   #$00

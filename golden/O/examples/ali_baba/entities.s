@@ -31,18 +31,18 @@ __local_classify_entity_type__1	EQU	$82
 __local_draw_char_at_pos__pos	EQU	$82
 __local_print_entity_name__1	EQU	$82
 __local_reorder_char__0	EQU	$82
-__local_get_entity_fontchar__sprite	EQU	$83
+__local_get_entity_fontchar__0	EQU	$83
 __local_reorder_char__1	EQU	$83
 __local_find_entity_at_pos__ev	EQU	$84
-__local_get_entity_fontchar__0	EQU	$84
+__local_get_entity_fontchar__1	EQU	$84
 __local_render_font_char_direct__0	EQU	$84
 __local_reorder_char__link	EQU	$84
-__local_find_entity_at_pos__0	EQU	$85
+__local_find_entity_at_pos__1	EQU	$85
 __local_get_entity_fontchar__e	EQU	$85
 __local_render_font_char_direct__1	EQU	$85
 __local_reorder_char__2	EQU	$85
 __local_find_entity_at_pos__pos	EQU	$86
-__local_get_entity_fontchar__1	EQU	$86
+__local_get_entity_fontchar__2	EQU	$86
 __local_render_font_char_direct__charset_sel	EQU	$86
 __local_reorder_char__3	EQU	$86
 __local_appearance_to_fontchar__sprite	EQU	$87
@@ -233,11 +233,11 @@ WAIT	EQU	$FCA8
 ; def draw_blink_char params= locals= indirect=false in_cycle=false
 ; def draw_blink_normal params= locals= indirect=false in_cycle=false
 ; def draw_char_at_pos params=__zpabi_draw_char_at_pos__pos locals=__local_draw_char_at_pos__0,__local_draw_char_at_pos__1,__local_draw_char_at_pos__pos indirect=false in_cycle=false param_regs=A
-; def find_entity_at_pos params=__zpabi_find_entity_at_pos__pos locals=__local_find_entity_at_pos__link,__local_find_entity_at_pos__ev,__local_find_entity_at_pos__0,__local_find_entity_at_pos__pos indirect=false in_cycle=false param_regs=A
+; def find_entity_at_pos params=__zpabi_find_entity_at_pos__pos locals=__local_find_entity_at_pos__0,__local_find_entity_at_pos__ev,__local_find_entity_at_pos__1,__local_find_entity_at_pos__pos indirect=false in_cycle=false param_regs=A
 ; def first_group_member params= locals=__local_first_group_member__link indirect=false in_cycle=false
-; def follow_link params=__zpabi_follow_link__link locals=__local_follow_link__link,__local_follow_link__0 indirect=false in_cycle=false param_regs=A
+; def follow_link params=__zpabi_follow_link__link locals=__local_follow_link__link indirect=false in_cycle=false param_regs=A
 ; def font_pos_to_text_pos params= locals= indirect=false in_cycle=false
-; def get_entity_fontchar params=__zpabi_get_entity_fontchar__e_0,__zpabi_get_entity_fontchar__e_1 locals=__local_get_entity_fontchar__sprite,__local_get_entity_fontchar__0,__local_get_entity_fontchar__e,__local_get_entity_fontchar__1 indirect=false in_cycle=false param_regs=A,X nz=true
+; def get_entity_fontchar params=__zpabi_get_entity_fontchar__e_0,__zpabi_get_entity_fontchar__e_1 locals=__local_get_entity_fontchar__0,__local_get_entity_fontchar__1,__local_get_entity_fontchar__e,__local_get_entity_fontchar__2 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def load_char_name_ptr params= locals=__local_load_char_name_ptr__0 indirect=false in_cycle=false
 ; def load_char_to_fa params=__zpabi_load_char_to_fa__index locals=__local_load_char_to_fa__index indirect=false in_cycle=false param_regs=A
 ; def next_group_member params= locals=__local_next_group_member__0 indirect=false in_cycle=false
@@ -543,11 +543,12 @@ find_entity_at_pos:
    STA   LOCATION_ID
    LDY   #$02
    LDA   (CHAR_PTR),Y
+   TAX
    JMP   .loop@0_start
 .find_entity_at_pos@rot@0:
    JSR   get_mob_data
    STA   __local_find_entity_at_pos__ev
-   STX   __local_find_entity_at_pos__0
+   STX   __local_find_entity_at_pos__1
    LDY   #$03
    LDA   (__local_find_entity_at_pos__ev),Y
    CMP   __local_find_entity_at_pos__pos
@@ -560,19 +561,21 @@ find_entity_at_pos:
 .if_end@0:
    LDY   #$02
    LDA   (__local_find_entity_at_pos__ev),Y
+   TAX
 .loop@0_start:
+   TXA
    BNE   .find_entity_at_pos@rot@0
    LDY   #$06
    LDA   (CHAR_PTR),Y
    STA   __local_find_entity_at_pos__ev
    INY
    LDA   (CHAR_PTR),Y
-   STA   __local_find_entity_at_pos__0
+   STA   __local_find_entity_at_pos__1
    JMP   .loop@1_start
 .find_entity_at_pos@rot@1:
    CMP   __local_find_entity_at_pos__pos
    BNE   .if_end@1
-   LDX   __local_find_entity_at_pos__0
+   LDX   __local_find_entity_at_pos__1
    LDA   __local_find_entity_at_pos__ev
    RTS
 .if_end@1:
@@ -581,7 +584,7 @@ find_entity_at_pos:
    ADC   #$03
    STA   __local_find_entity_at_pos__ev
    BCC   .loop@1_start
-   INC   __local_find_entity_at_pos__0
+   INC   __local_find_entity_at_pos__1
 .loop@1_start:
    LDY   #$00
    LDA   (__local_find_entity_at_pos__ev),Y
@@ -594,69 +597,71 @@ get_entity_fontchar:
    SUBROUTINE
 
    STA   __local_get_entity_fontchar__e
-   STX   __local_get_entity_fontchar__1
+   STX   __local_get_entity_fontchar__2
    LDA   #$01
    STA   FONT_CHARSET
    TXA
    BNE   .if_else@3
    ORA   __local_get_entity_fontchar__e
    BNE   .cond_else@4
-   LDA   BLINK_ALT_CHAR
+   LDX   BLINK_ALT_CHAR
    JMP   .if_end@2
 .cond_else@4:
-   LDA   DEFAULT_CHAR
+   LDX   DEFAULT_CHAR
    JMP   .if_end@2
 .if_else@3:
    BPL   .if_else@7
    LDA   __local_get_entity_fontchar__e
-   STA   __local_get_entity_fontchar__sprite
+   STA   __local_get_entity_fontchar__0
    TXA
    AND   #$7F
-   STA   __local_get_entity_fontchar__0
+   STA   __local_get_entity_fontchar__1
    LDY   #$04
-   LDA   (__local_get_entity_fontchar__sprite),Y
+   LDA   (__local_get_entity_fontchar__0),Y
    JSR   appearance_to_fontchar
+   TAX
    JMP   .if_end@6
 .if_else@7:
    LDY   #$01
    LDA   (__local_get_entity_fontchar__e),Y
-   STA   __local_get_entity_fontchar__0
+   STA   __local_get_entity_fontchar__1
    AND   #$C0
    BNE   .if_else@9
-   LDA   #$1B
+   LDX   #$1B
    BNE   .if_end@8
 .if_else@9:
    CMP   #$40
    BNE   .if_else@11
-   LDA   #$1C
+   LDX   #$1C
    BNE   .if_end@10
 .if_else@11:
    CMP   #$80
    BNE   .if_else@13
-   LDA   BLINK_ALT_CHAR
+   LDX   BLINK_ALT_CHAR
    JMP   .if_end@12
 .if_else@13:
-   LDA   __local_get_entity_fontchar__0
+   LDA   __local_get_entity_fontchar__1
    CMP   #$FE
    BNE   .if_else@15
    LDY   #$02
    LDA   (__local_get_entity_fontchar__e),Y
    AND   #$1F
+   TAX
    BNE   .if_end@14
-   LDA   BLINK_ALT_CHAR
+   LDX   BLINK_ALT_CHAR
    JMP   .if_end@14
 .if_else@15:
    CMP   #$D5
    BCC   .if_else@18
-   LDA   #$1D
+   LDX   #$1D
    BNE   .if_end@17
 .if_else@18:
    CMP   #$D2
    BCC   .if_else@20
-   LDA   #$18
+   LDX   #$18
    BNE   .if_end@19
 .if_else@20:
-   LDA   #$1A
+   LDX   #$1A
 .if_end@19:
 .if_end@17:
 .if_end@14:
@@ -665,7 +670,8 @@ get_entity_fontchar:
 .if_end@8:
 .if_end@6:
 .if_end@2:
-   STA   FONT_CHARNUM
+   STX   FONT_CHARNUM
+   TXA
    RTS
 
 appearance_to_fontchar:
@@ -959,14 +965,15 @@ follow_link:
 
    ORA   #$00
    BNE   .cond_else@51
-   LDA   #$00
-   STA   MOB_PTR+1
+   LDY   #$00
+   LDX   #$00
    BEQ   .cond_end@52
 .cond_else@51:
    JSR   get_mob_data
-   STX   MOB_PTR+1
+   TAY
 .cond_end@52:
-   STA   MOB_PTR
+   STY   MOB_PTR
+   STX   MOB_PTR+1
    RTS
 
 first_group_member:

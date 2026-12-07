@@ -22,7 +22,6 @@ MONITOR_GBAS	EQU	$26
 BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
-__local_hrcg_cout__old	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_hrcg_cout__0	EQU	$81
@@ -32,17 +31,16 @@ __local_hrcg_cout__2	EQU	$84
 __local_hrcg_cout__3	EQU	$85
 __local_hrcg_cout__c	EQU	$86
 __local_hrcg_clear_from__row	EQU	$87
-__local_hrcg_line_feed__n	EQU	$88
-__local_hrcg_line_feed__dst	EQU	$8B
-__local_hrcg_line_feed__2	EQU	$8C
-__local_hrcg_line_feed__row	EQU	$8D
-__local_hrcg_fill_line__col	EQU	$92
-__local_hrcg_row_address__0	EQU	$93
-__local_hrcg_row_address__1	EQU	$94
-__local_hrcg_row_address__row	EQU	$95
-__local_hrcg_row_address__2	EQU	$96
-__local_hrcg_row_address__3	EQU	$97
-__local_hrcg_row_address__col	EQU	$98
+__local_hrcg_line_feed__dst	EQU	$8A
+__local_hrcg_line_feed__2	EQU	$8B
+__local_hrcg_line_feed__row	EQU	$8C
+__local_hrcg_fill_line__col	EQU	$90
+__local_hrcg_row_address__0	EQU	$91
+__local_hrcg_row_address__1	EQU	$92
+__local_hrcg_row_address__row	EQU	$93
+__local_hrcg_row_address__2	EQU	$94
+__local_hrcg_row_address__3	EQU	$95
+__local_hrcg_row_address__col	EQU	$96
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 TUNE_PC	EQU	$E4
@@ -218,9 +216,9 @@ WAIT	EQU	$FCA8
 ; @zp-link-meta-begin
 ; def hrcg_clear_from params=__zpabi_hrcg_clear_from__row,__zpabi_hrcg_clear_from__col locals=__local_hrcg_clear_from__row indirect=false in_cycle=false param_regs=A,X
 ; def hrcg_cout params=__zpabi_hrcg_cout__c locals=__local_hrcg_cout__old,__local_hrcg_cout__0,__local_hrcg_cout__dst,__local_hrcg_cout__1,__local_hrcg_cout__2,__local_hrcg_cout__3,__local_hrcg_cout__c indirect=false in_cycle=false param_regs=A
-; def hrcg_fill_line params=__zpabi_hrcg_fill_line__row,__zpabi_hrcg_fill_line__col locals=__local_hrcg_fill_line__row,__local_hrcg_fill_line__n,__local_hrcg_fill_line__line,__local_hrcg_fill_line__0,__local_hrcg_fill_line__col indirect=false in_cycle=false param_regs=A,X
+; def hrcg_fill_line params=__zpabi_hrcg_fill_line__row,__zpabi_hrcg_fill_line__col locals=__local_hrcg_fill_line__row,__local_hrcg_fill_line__line,__local_hrcg_fill_line__0,__local_hrcg_fill_line__col indirect=false in_cycle=false param_regs=A,X
 ; def hrcg_init params= locals= indirect=false in_cycle=false
-; def hrcg_line_feed params= locals=__local_hrcg_line_feed__0,__local_hrcg_line_feed__n,__local_hrcg_line_feed__src,__local_hrcg_line_feed__1,__local_hrcg_line_feed__dst,__local_hrcg_line_feed__2,__local_hrcg_line_feed__row indirect=false in_cycle=false
+; def hrcg_line_feed params= locals=__local_hrcg_line_feed__0,__local_hrcg_line_feed__src,__local_hrcg_line_feed__1,__local_hrcg_line_feed__dst,__local_hrcg_line_feed__2,__local_hrcg_line_feed__row indirect=false in_cycle=false
 ; def hrcg_row_address params=__zpabi_hrcg_row_address__row,__zpabi_hrcg_row_address__col locals=__local_hrcg_row_address__0,__local_hrcg_row_address__1,__local_hrcg_row_address__row,__local_hrcg_row_address__2,__local_hrcg_row_address__3,__local_hrcg_row_address__col indirect=false in_cycle=false param_regs=A,X
 ; ext CLREOL params=
 ; ext CLREOP params=
@@ -567,14 +565,14 @@ hrcg_line_feed:
    LDA   __local_hrcg_line_feed__row
    CLC
    ADC   #$01
-   STA   hrcg_row_address@ret
+   STA   hrcg_row_address@ret+1
    LDA   #$00
    ADC   #$00
-   STA   __local_hrcg_line_feed__n
-   LDA   hrcg_row_address@ret
+   STA   hrcg_row_address@ret
+   LDA   hrcg_row_address@ret+1
    SEC
    SBC   WNDBTM
-   LDA   __local_hrcg_line_feed__n
+   LDA   hrcg_row_address@ret
    SBC   #$00
    BCS   .i5_loop@3_break
    LDX   #$00
@@ -588,10 +586,8 @@ hrcg_line_feed:
    LDX   #$00
    LDA   __local_hrcg_line_feed__row
    JSR   hrcg_row_address
-   LDA   #$08
-   STA   __local_hrcg_line_feed__n
+   LDX   #$08
 .i5_loop@4_start:
-   LDA   __local_hrcg_line_feed__n
    BEQ   .i5_loop@3_start
    LDY   #$00
    BEQ   .i5_loop@5_start
@@ -610,7 +606,7 @@ hrcg_line_feed:
    CLC
    ADC   #$04
    STA   hrcg_row_address@ret+1
-   DEC   __local_hrcg_line_feed__n
+   DEX
    JMP   .i5_loop@4_start
 .i5_loop@3_break:
    LDA   WNDBTM
@@ -685,9 +681,9 @@ hrcg_cout:
    CPX   #$20
    BCC   .if_else@28
    ORA   #$00
-   BEQ   .lb_skip@12
+   BEQ   .lb_skip@11
    JMP   .if_end@27
-.lb_skip@12:
+.lb_skip@11:
    TXA
    SBC   #$20
    STA   __local_hrcg_cout__0
@@ -741,17 +737,17 @@ hrcg_cout:
    INC   TEXT_COL
    LDA   TEXT_COL
    CMP   WNDWDTH
-   BCS   .lb_skip@11
+   BCS   .lb_skip@10
    JMP   .if_end@27
-.lb_skip@11:
+.lb_skip@10:
    LDA   #$00
    STA   TEXT_COL
    JMP   hrcg_line_feed
 .if_else@28:
    CPX   #$1B
-   BCC   .lb_skip@10
+   BCC   .lb_skip@9
    JMP   .if_end@30
-.lb_skip@10:
+.lb_skip@9:
    CMP   #$40
    BNE   .if_else@32
    CPX   #$13
@@ -760,9 +756,9 @@ hrcg_cout:
    RTS
 .i4_if_else@23:
    CPX   #$17
-   BEQ   .lb_skip@9
+   BEQ   .lb_skip@8
    JMP   .if_end@31
-.lb_skip@9:
+.lb_skip@8:
    LDA   #$01
    STA   hrcg+1
    RTS
@@ -776,9 +772,9 @@ hrcg_cout:
    CPX   #$04
    BEQ   .i8_case@11
    CPX   #$06
-   BNE   .lb_skip@8
+   BNE   .lb_skip@12
    JMP   .i8_case@12
-.lb_skip@8:
+.lb_skip@12:
    CPX   #$09
    BNE   .lb_skip@7
    JMP   .i8_case@13
@@ -817,11 +813,9 @@ hrcg_cout:
    BNE   .i8_i1_if_end@14
    LDA   #$01
    STA   hrcg_saved_valid
-   LDA   #$05
-   STA   __local_hrcg_cout__0
+   LDX   #$05
 .i8_i1_copy@15:
-   DEC   __local_hrcg_cout__0
-   LDX   __local_hrcg_cout__0
+   DEX
    LDA   hrcg,X
    STA   hrcg_saved,X
    TXA
@@ -846,11 +840,9 @@ hrcg_cout:
    BNE   .i8_i0_if_end@17
    RTS
 .i8_i0_if_end@17:
-   LDA   #$05
-   STA   __local_hrcg_cout__0
+   LDX   #$05
 .i8_i0_copy@18:
-   DEC   __local_hrcg_cout__0
-   LDX   __local_hrcg_cout__0
+   DEX
    LDA   hrcg_saved,X
    STA   hrcg,X
    TXA
@@ -897,29 +889,27 @@ hrcg_cout:
    LDA   TEXT_COL
    CLC
    ADC   WNDLFT
-   CMP   #$28
+   TAX
+   CPX   #$28
    BCC   .i8_i3_if_end@19
-   LDA   #$27
+   LDX   #$27
 .i8_i3_if_end@19:
-   STA   WNDLFT
+   STX   WNDLFT
    LDA   WNDWDTH
    SEC
    SBC   TEXT_COL
    STA   WNDWDTH
    LDA   #$00
    STA   TEXT_COL
-   LDA   TEXT_ROW
-   STA   __local_hrcg_cout__old
-   CMP   #$18
+   LDX   TEXT_ROW
+   CPX   #$18
    BCC   .i8_i3_if_end@20
-   LDA   #$17
-   STA   __local_hrcg_cout__old
+   LDX   #$17
 .i8_i3_if_end@20:
-   STA   WNDTOP
+   STX   WNDTOP
    LDA   hrcg_saved_valid
    BNE   .i8_i3_if_end@21
-   LDA   __local_hrcg_cout__old
-   STA   hrcg_saved_cv
+   STX   hrcg_saved_cv
 .i8_i3_if_end@21:
    JSR   VTAB
 .i8_switch@7_break:

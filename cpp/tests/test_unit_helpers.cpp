@@ -66,6 +66,69 @@ TEST_CASE("hwreg_pinning: TestApplyColoringHwReg::test_cross_transfer_rewrites_i
         ir::Type_operand{ir::IndexedData{.name = "arr", .offset = 0, .index = ir::Y{}}});
 }
 
+TEST_CASE("hwreg_pinning: a chain stays when the run ends before an access that reads X") {
+  // `TYA; TAX; LDA arr,X; TAY; LDA arr+1,X`: the `TAY` of another value
+  // pinned to Y ends the run, and `arr+1,X` still needs the X the chain
+  // set. Dropping the chain left `LDA arr,Y; TAY; LDA arr+1,X`.
+  const ir::Type_operand lo = ir::IndexedData{.name = "arr", .offset = 0, .index = ir::X{}};
+  const ir::Type_operand hi = ir::IndexedData{.name = "arr", .offset = 1, .index = ir::X{}};
+  const List in = {mov(kY, kA), mov(kA, kX), mov(lo, kA),           mov(kA, kY),
+                   mov(hi, kA), mov(kA, data("out")), ir::Return{}};
+  CHECK(c6502::passes::rewrite_redundant_transfers(in) == in);
+}
+
+TEST_CASE("hwreg_pinning: a chain stays when a split load ends the run before an X read") {
+  // `TYA; TAX; LDY arr,X; LDA arr+1,X`: indexed by Y, the `LDY` can't
+  // be encoded and becomes `LDA arr,Y; TAY`, which writes Y and ends the
+  // run, and `arr+1,X` still needs the X the chain set.
+  const ir::Type_operand lo = ir::IndexedData{.name = "arr", .offset = 0, .index = ir::X{}};
+  const ir::Type_operand hi = ir::IndexedData{.name = "arr", .offset = 1, .index = ir::X{}};
+  const List in = {mov(kY, kA), mov(kA, kX), mov(lo, kY), mov(hi, kA), mov(kA, data("out")),
+                   mov(kY, data("out", 1)), ir::Return{}};
+  CHECK(c6502::passes::rewrite_redundant_transfers(in) == in);
+}
+
+TEST_CASE("hwreg_pinning: a chain goes when X is dead where the run ends") {
+  // The same run with `LDX #0` after the `TAY`: X's old value is dead, so
+  // `arr,X` is indexed by Y and the chain goes.
+  const ir::Type_operand lo = ir::IndexedData{.name = "arr", .offset = 0, .index = ir::X{}};
+  const List result = c6502::passes::rewrite_redundant_transfers(
+      {mov(kY, kA), mov(kA, kX), mov(lo, kA), mov(kA, kY), mov(ir::Imm{.value = 0}, kX),
+       ir::Return{}});
+  REQUIRE(result.size() == 4);
+  CHECK(std::get<ir::Mov>(result[0]).src ==
+        ir::Type_operand{ir::IndexedData{.name = "arr", .offset = 0, .index = ir::Y{}}});
+}
+
+TEST_CASE("hwreg_pinning: a Phi's edge decides whether X is read after the run") {
+  // The run ends at the branch. On the path through L1 the Phi gets
+  // `Imm(10)`, a write of X, and on the path through L2 the `LDX #5`
+  // comes first, so X is dead and the chain goes, although the Phi's
+  // argument from L2 is `Reg(X)`.
+  const ir::Type_operand lo = ir::IndexedData{.name = "arr", .offset = 0, .index = ir::X{}};
+  const ir::Type_operand t = ir::IndexedData{.name = "t", .offset = 0, .index = ir::X{}};
+  const List in = {
+      ir::Label{.name = "L0"},
+      mov(kY, kA),
+      mov(kA, kX),
+      mov(lo, kA),
+      ir::Branch{.cond = ir::EQ{}, .target = "L2"},
+      ir::Label{.name = "L1"},
+      ir::Jump{.target = "L3"},
+      ir::Label{.name = "L2"},
+      mov(ir::Imm{.value = 5}, kX),
+      ir::Label{.name = "L3"},
+      ir::Phi{.dst = kX,
+              .args = {ir::AsmPhiArg{.pred_label = "L1", .source = ir::Imm{.value = 10}},
+                       ir::AsmPhiArg{.pred_label = "L2", .source = kX}}},
+      mov(t, kA),
+      ir::Return{}};
+  const List result = c6502::passes::rewrite_redundant_transfers(in);
+  REQUIRE(result.size() == in.size() - 2);
+  CHECK(std::get<ir::Mov>(result[1]).src ==
+        ir::Type_operand{ir::IndexedData{.name = "arr", .offset = 0, .index = ir::Y{}}});
+}
+
 TEST_CASE("hwreg_pinning: TestApplyColoringHwReg::test_match_transfer_chain_returns_letters") {
   // Python returns ("Y", "X", 2), the chain's two letters and its
   // length, which is always 2.

@@ -19,23 +19,22 @@ __zpabi_mix__v_2	EQU	$84
 __zpabi_f6__pp9_1	EQU	$85
 __zpabi_mix__v_3	EQU	$85
 __local_f15__l18	EQU	$86
-__local_f6__w14	EQU	$86
 __local_f15__p16_1	EQU	$87
-__local_f6__0	EQU	$87
+__local_f6__1	EQU	$87
 __local_f15__p16_0	EQU	$88
-__local_f6__1	EQU	$88
-__local_f6__2	EQU	$89
+__local_f6__2	EQU	$88
+__local_f6__3	EQU	$89
 __local_f6__l12	EQU	$8A
 __local_mix__0	EQU	$8A
 __local_f6__l11	EQU	$8B
 __local_mix__1	EQU	$8B
-__local_f6__3	EQU	$8C
+__local_f6__4	EQU	$8C
 __local_mix__2	EQU	$8C
 __local_mix__3	EQU	$8D
 
 ; @zp-link-meta-begin
 ; def f15 params=__zpabi_f15__p16_0,__zpabi_f15__p16_1,__zpabi_f15__pp17_0,__zpabi_f15__pp17_1 locals=__local_f15__l18,__local_f15__p16_1,__local_f15__p16_0 indirect=false in_cycle=false param_regs=A,X,, nz=true
-; def f6 params=__zpabi_f6__p7,__zpabi_f6__p8_0,__zpabi_f6__p8_1,__zpabi_f6__p8_2,__zpabi_f6__p8_3,__zpabi_f6__pp9_0,__zpabi_f6__pp9_1 locals=__local_f6__w14,__local_f6__0,__local_f6__1,__local_f6__2,__local_f6__l12,__local_f6__l11,__local_f6__3 indirect=false in_cycle=false param_regs=A,,,,,, nz=true
+; def f6 params=__zpabi_f6__p7,__zpabi_f6__p8_0,__zpabi_f6__p8_1,__zpabi_f6__p8_2,__zpabi_f6__p8_3,__zpabi_f6__pp9_0,__zpabi_f6__pp9_1 locals=__local_f6__0,__local_f6__1,__local_f6__2,__local_f6__3,__local_f6__l12,__local_f6__l11,__local_f6__4 indirect=false in_cycle=false param_regs=A,,,,,, nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0 indirect=false in_cycle=false
@@ -221,22 +220,20 @@ f6:
    LDA   #$03
    STA   __local_f6__l11
    LDA   #$00
-   STA   __local_f6__3
+   STA   __local_f6__4
    STA   __local_f6__l12
-   STA   __local_f6__w14
+   LDX   #$00
    BEQ   .loop@0_continue
 .f6@rot@1:
    LDA   gs5+2
    BEQ   .if_end@0
-   LDA   __local_f6__2
-   STA   __local_f6__w14
-   JMP   .loop@0_continue
+   LDX   __local_f6__3
+   BCC   .loop@0_continue
 .if_end@0:
    LDA   __local_f6__l11
    STA   gs5+1
-   LDA   __local_f6__3
-   LDA   #$00
-   STA   __local_f6__w14
+   LDA   __local_f6__4
+   LDX   #$00
    BEQ   .loop@1_continue
 .f6@rot@0:
    LDA   __local_f6__l12
@@ -247,37 +244,36 @@ f6:
    LDA   g2
    ORA   g2+1
    BNE   .loop@1_break
-   LDA   __local_f6__1
-   STA   __local_f6__w14
+   LDX   __local_f6__2
 .loop@1_continue:
+   TXA
    CLC
    ADC   #$01
-   STA   __local_f6__1
-   LDA   __local_f6__w14
-   CMP   #$04
+   STA   __local_f6__2
+   CPX   #$04
    BCC   .f6@rot@0
 .loop@1_break:
    LDA   gs5+1
    BEQ   .and_false@2
-   LDA   __local_f6__2
-   BNE   .vthread@0
+   LDA   __local_f6__3
+   BNE   .and_end@3
 .and_false@2:
-   LDA   __local_f6__2
-.vthread@0:
-   STA   __local_f6__w14
+.and_end@3:
+   LDX   __local_f6__3
 .loop@0_continue:
+   TXA
    CLC
    ADC   #$01
-   STA   __local_f6__2
-   LDA   __local_f6__w14
-   BEQ   .f6@rot@1
+   STA   __local_f6__3
+   CPX   #$01
+   BCC   .f6@rot@1
    LDA   ga4+1
-   STA   __local_f6__0
+   STA   __local_f6__1
    LSR
    LDA   #$00
    ROR
    CLC
-   ADC   __local_f6__0
+   ADC   __local_f6__1
    STA   ga4+1
    ORA   g1
    STA   g1

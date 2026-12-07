@@ -103,7 +103,12 @@ int main(void) {
     for (const std::string& line : lines) found = found || line == want;
     CHECK(found);
   }
+  // In `timers` the counter lives in X, and `--a[i]` reuses the `a[i]`
+  // its test loaded into A, so the element is read once and written
+  // once on each trip round the loop.
   const std::string body = between(text, "timers:", "main:");
-  CHECK_FALSE(suite::contains(body, "STA   a,X"));
-  CHECK(suite::contains(body, "DEC   a,X"));
+  CHECK(suite::contains(body, "DEX"));
+  CHECK_FALSE(suite::contains(body, "__local_timers"));
+  CHECK(suite::count(body, "LDA   a,X") == 1);
+  CHECK(suite::count(body, "a,X") == 2);
 }

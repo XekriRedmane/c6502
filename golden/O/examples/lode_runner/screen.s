@@ -24,14 +24,13 @@ GUARD_PATTERNS	EQU	$60
 GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
 __local_add_and_update_score__bcd_points_1	EQU	$80
+__local_clear_page__page_0	EQU	$80
 __local_add_and_update_score__i	EQU	$81
-__local_clear_page__page_0	EQU	$81
+__local_clear_page__page_1	EQU	$81
 __local_put_string__s_0	EQU	$81
 __local_row_to_addr__0	EQU	$81
-__local_clear_page__page_1	EQU	$82
 __local_put_string__s_1	EQU	$82
 __local_row_to_addr__page	EQU	$82
-__local_to_decimal3__n	EQU	$82
 __local_bcd_to_decimal2__bcd	EQU	$83
 __local_draw_at_cursor__sprite	EQU	$84
 GAME_COLNUM	EQU	$85
@@ -139,7 +138,7 @@ DISK_IO	EQU	$C088
 ; def char_to_sprite_num params=__zpabi_char_to_sprite_num__c locals=__local_char_to_sprite_num__0,__local_char_to_sprite_num__i,__local_char_to_sprite_num__c indirect=false in_cycle=false param_regs=A nz=true
 ; def clear_hgr1 params= locals= indirect=false in_cycle=false
 ; def clear_hgr2 params= locals= indirect=false in_cycle=false
-; def clear_page params=__zpabi_clear_page__page_0,__zpabi_clear_page__page_1 locals=__local_clear_page__pages,__local_clear_page__page_0,__local_clear_page__page_1 indirect=false in_cycle=false param_regs=A,X
+; def clear_page params=__zpabi_clear_page__page_0,__zpabi_clear_page__page_1 locals=__local_clear_page__page_0,__local_clear_page__page_1 indirect=false in_cycle=false param_regs=A,X
 ; def draw_at_cursor params=__zpabi_draw_at_cursor__sprite locals=__local_draw_at_cursor__sprite indirect=false in_cycle=false param_regs=A
 ; def newline params= locals= indirect=false in_cycle=false
 ; def put_char params=__zpabi_put_char__c locals=__local_put_char__c indirect=false in_cycle=false param_regs=A
@@ -151,7 +150,7 @@ DISK_IO	EQU	$C088
 ; def put_status_lives params= locals= indirect=false in_cycle=false
 ; def put_string params=__zpabi_put_string__s_0,__zpabi_put_string__s_1 locals=__local_put_string__0,__local_put_string__s_0,__local_put_string__s_1 indirect=false in_cycle=false param_regs=A,X
 ; def row_to_addr params=__zpabi_row_to_addr__row,__zpabi_row_to_addr__page locals=__local_row_to_addr__row,__local_row_to_addr__0,__local_row_to_addr__page indirect=false in_cycle=false param_regs=A,X
-; def to_decimal3 params=__zpabi_to_decimal3__n locals=__local_to_decimal3__n indirect=false in_cycle=false param_regs=A
+; def to_decimal3 params=__zpabi_to_decimal3__n locals= indirect=false in_cycle=false param_regs=A
 ; ext DSKFORM params=
 ; ext RWTS params=__zpabi_RWTS__iob_0,__zpabi_RWTS__iob_1 param_regs=Y,A carry=true
 ; ext SEEKABS params=__zpabi_SEEKABS__track param_regs=A
@@ -508,27 +507,29 @@ bcd_to_decimal2:
 to_decimal3:
    SUBROUTINE
 
-   STA   __local_to_decimal3__n
+   TAX
    LDA   #$00
    STA   DIGITS+1
    STA   DIGITS
    BEQ   .loop@4_continue
 .to_decimal3@rot@1:
    INC   DIGITS
+   TXA
    SBC   #$64
-   STA   __local_to_decimal3__n
+   TAX
 .loop@4_continue:
-   LDA   __local_to_decimal3__n
-   CMP   #$64
+   CPX   #$64
    BCS   .to_decimal3@rot@1
    BCC   .loop@5_continue
 .to_decimal3@rot@2:
    INC   DIGITS+1
+   TXA
    SBC   #$0A
+   TAX
 .loop@5_continue:
-   CMP   #$0A
+   CPX   #$0A
    BCS   .to_decimal3@rot@2
-   STA   DIGITS+2
+   STX   DIGITS+2
    RTS
 
 draw_at_cursor:

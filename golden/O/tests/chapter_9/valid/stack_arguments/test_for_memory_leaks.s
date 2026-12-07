@@ -32,11 +32,11 @@ __zpabi_lots_of_args__o_0	EQU	$9A
 __zpabi_lots_of_args__o_1	EQU	$9B
 __local_main__i_1	EQU	$9C
 __local_main__i_0	EQU	$9D
-__local_lots_of_args__0	EQU	$A0
+__local_lots_of_args__0	EQU	$9F
 
 ; @zp-link-meta-begin
 ; def lots_of_args params=__zpabi_lots_of_args__a_0,__zpabi_lots_of_args__a_1,__zpabi_lots_of_args__b_0,__zpabi_lots_of_args__b_1,__zpabi_lots_of_args__c_0,__zpabi_lots_of_args__c_1,__zpabi_lots_of_args__d_0,__zpabi_lots_of_args__d_1,__zpabi_lots_of_args__e_0,__zpabi_lots_of_args__e_1,__zpabi_lots_of_args__f_0,__zpabi_lots_of_args__f_1,__zpabi_lots_of_args__g_0,__zpabi_lots_of_args__g_1,__zpabi_lots_of_args__h_0,__zpabi_lots_of_args__h_1,__zpabi_lots_of_args__i_0,__zpabi_lots_of_args__i_1,__zpabi_lots_of_args__j_0,__zpabi_lots_of_args__j_1,__zpabi_lots_of_args__k_0,__zpabi_lots_of_args__k_1,__zpabi_lots_of_args__l_0,__zpabi_lots_of_args__l_1,__zpabi_lots_of_args__m_0,__zpabi_lots_of_args__m_1,__zpabi_lots_of_args__n_0,__zpabi_lots_of_args__n_1,__zpabi_lots_of_args__o_0,__zpabi_lots_of_args__o_1 locals=__local_lots_of_args__0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-; def main params= locals=__local_main__i_1,__local_main__i_0,__local_main__ret_1,__local_main__ret_0 indirect=false in_cycle=false
+; def main params= locals=__local_main__i_1,__local_main__i_0,__local_main__0 indirect=false in_cycle=false
 ; call main -> lots_of_args
 ; item lots_of_args section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -59,12 +59,11 @@ lots_of_args:
 main:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __zpabi_lots_of_args__l_0
-   STA   __zpabi_lots_of_args__l_1
-   STA   __local_main__i_0
    LDY   #$00
-   STY   __local_main__i_1
+   LDX   #$00
+   LDA   #$00
+   STA   __local_main__i_0
+   STA   __local_main__i_1
 .loop@0_start:
    LDA   __local_main__i_0
    SEC
@@ -97,12 +96,6 @@ main:
    STA   __zpabi_lots_of_args__j_0
    LDA   #$0B
    STA   __zpabi_lots_of_args__k_0
-   LDA   #$0D
-   STA   __zpabi_lots_of_args__m_0
-   LDA   #$0E
-   STA   __zpabi_lots_of_args__n_0
-   LDA   #$0F
-   STA   __zpabi_lots_of_args__o_0
    LDA   #$00
    STA   __zpabi_lots_of_args__b_1
    STA   __zpabi_lots_of_args__c_1
@@ -114,14 +107,22 @@ main:
    STA   __zpabi_lots_of_args__i_1
    STA   __zpabi_lots_of_args__j_1
    STA   __zpabi_lots_of_args__k_1
+   STY   __zpabi_lots_of_args__l_0
+   STX   __zpabi_lots_of_args__l_1
+   LDA   #$0D
+   STA   __zpabi_lots_of_args__m_0
+   LDA   #$0E
+   STA   __zpabi_lots_of_args__n_0
+   LDA   #$0F
+   STA   __zpabi_lots_of_args__o_0
+   LDA   #$00
    STA   __zpabi_lots_of_args__m_1
    STA   __zpabi_lots_of_args__n_1
    STA   __zpabi_lots_of_args__o_1
    LDX   #$00
    LDA   #$01
    JSR   lots_of_args
-   STA   __zpabi_lots_of_args__l_0
-   STX   __zpabi_lots_of_args__l_1
+   TAY
    INC   __local_main__i_0
    BEQ   .lb_skip@0
    JMP   .loop@0_start
@@ -129,10 +130,9 @@ main:
    INC   __local_main__i_1
    JMP   .loop@0_start
 .loop@0_break:
-   LDA   __zpabi_lots_of_args__l_1
+   CPX   #$00
    BNE   .thread@0
-   LDA   __zpabi_lots_of_args__l_0
-   CMP   #$78
+   CPY   #$78
    BEQ   .cmp_true@1
 .thread@0:
    LDA   #$00

@@ -311,40 +311,37 @@ TEST_CASE("stdbit: unused declarations leave nothing in the output") {
 }
 
 TEST_CASE("stdbit: the leading zeros of a byte") {
-  // Shift a copy right until it's zero, counting down from 8.
+  // Shift a copy right until it's zero, counting down from 8. The copy
+  // and the count are values the loop carries round, in X and Y.
   CHECK(f_body("stdc_leading_zeros(c)", "unsigned char c; unsigned r;") ==
-        std::vector<std::string>{"LDA c", "STA __local_f__1", "LDA #$08", "STA __local_f__0",
-                                 "BNE .stdbit_test@2", ".stdbit_body@1:", "LSR __local_f__1",
-                                 "DEC __local_f__0", ".stdbit_test@2:", "LDA __local_f__1",
-                                 "BNE .stdbit_body@1", "LDA __local_f__0", "STA r", "LDA #$00",
-                                 "STA r+1", "RTS"});
+        std::vector<std::string>{"LDX c", "LDY #$08", "BNE .stdbit_test@2", ".stdbit_body@1:",
+                                 "TXA", "LSR", "TAX", "DEY", ".stdbit_test@2:", "TXA",
+                                 "BNE .stdbit_body@1", "STY r", "LDA #$00", "STA r+1", "RTS"});
 }
 
 TEST_CASE("stdbit: the count of ones of an int") {
   // The low bit is tested with `LSR` of a copy in A, and then the two
-  // bytes shift right in place.
+  // bytes shift right in place. The count is in X.
   CHECK(f_body("stdc_count_ones(u)", "unsigned u; unsigned r;") ==
         std::vector<std::string>{"LDA u",
-                                 "STA __local_f__2",
+                                 "STA __local_f__1",
                                  "LDA u+1",
-                                 "STA __local_f__3",
-                                 "LDA #$00",
-                                 "STA __local_f__0",
+                                 "STA __local_f__2",
+                                 "LDX #$00",
                                  "BEQ .stdbit_test@2",
                                  ".stdbit_body@1:",
-                                 "LDA __local_f__2",
+                                 "LDA __local_f__1",
                                  "LSR",
                                  "BCC .stdbit_skip@3",
-                                 "INC __local_f__0",
+                                 "INX",
                                  ".stdbit_skip@3:",
-                                 "LSR __local_f__3",
-                                 "ROR __local_f__2",
+                                 "LSR __local_f__2",
+                                 "ROR __local_f__1",
                                  ".stdbit_test@2:",
-                                 "LDA __local_f__2",
-                                 "ORA __local_f__3",
+                                 "LDA __local_f__1",
+                                 "ORA __local_f__2",
                                  "BNE .stdbit_body@1",
-                                 "LDA __local_f__0",
-                                 "STA r",
+                                 "STX r",
                                  "LDA #$00",
                                  "STA r+1",
                                  "RTS"});

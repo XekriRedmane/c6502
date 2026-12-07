@@ -62,7 +62,7 @@ ZDECOMPRESS_STATE	EQU	$D0
 ZCHARS	EQU	$D1
 ZCHAR_SCRATCH1	EQU	$D3
 ZCHAR_SCRATCH2	EQU	$DA
-__local_print_zstring__ch	EQU	$E0
+__local_print_zstring__c_1	EQU	$E0
 __zpabi_cout_string__s_0	EQU	$E0
 __zpabi_print_ascii_string__s_0	EQU	$E0
 __local_print_zstring__c_0	EQU	$E1
@@ -88,11 +88,11 @@ COUT	EQU	$FDED
 COUT1	EQU	$FDF0
 
 ; @zp-link-meta-begin
-; def A_mod_3 params=__zpabi_A_mod_3__a locals=__local_A_mod_3__a indirect=false in_cycle=false param_regs=A
+; def A_mod_3 params=__zpabi_A_mod_3__a locals= indirect=false in_cycle=false param_regs=A
 ; def get_alphabet params= locals=__local_get_alphabet__shift indirect=false in_cycle=false nz=true
 ; def get_next_zchar params= locals=__local_get_next_zchar__compound_literal_1,__local_get_next_zchar__code indirect=false in_cycle=false carry=true
 ; def print_string_literal params= locals= indirect=false in_cycle=false
-; def print_zstring params= locals=__local_print_zstring__ch,__local_print_zstring__c_0 indirect=false in_cycle=true
+; def print_zstring params= locals=__local_print_zstring__c_1,__local_print_zstring__c_0 indirect=false in_cycle=true
 ; ext CLREOL params=
 ; ext COUT params=__zpabi_COUT__c param_regs=A
 ; ext COUT1 params=__zpabi_COUT1__c param_regs=A
@@ -258,7 +258,7 @@ print_zstring:
 .if_end@0:
    ORA   #$00
    BNE   .if_else@2
-   LDA   #$20
+   LDY   #$20
    JMP   .if_end@1
 .if_else@2:
    CMP   #$01
@@ -270,7 +270,7 @@ print_zstring:
    STA   __local_print_zstring__c_0
    INY
    LDA   (Z_ABBREV_TABLE),Y
-   STA   __local_print_zstring__ch
+   STA   __local_print_zstring__c_1
    LDX   __local_print_zstring__c_0
    LDA   LOCKED_ALPHABET
    PHA
@@ -286,7 +286,7 @@ print_zstring:
    PHA
    LDA   Z_PC2+2
    PHA
-   LDA   __local_print_zstring__ch
+   LDA   __local_print_zstring__c_1
    JSR   load_packed_address
    JSR   print_zstring
    PLA
@@ -335,6 +335,7 @@ print_zstring:
 .xjump@0:
    CLC
    ADC   __local_print_zstring__c_0
+   TAY
    JMP   .if_end@9
 .if_else@10:
    CMP   #$01
@@ -354,35 +355,41 @@ print_zstring:
    STA   __local_print_zstring__c_0
    JSR   get_next_zchar
    ORA   __local_print_zstring__c_0
+   TAY
    JMP   .if_end@13
 .if_else@14:
    CMP   #$07
    BNE   .if_else@16
    LDA   #$0D
    JSR   buffer_char
-   LDA   #$0A
+   LDY   #$0A
    BNE   .if_end@15
 .if_else@16:
    SEC
    SBC   #$08
    TAX
-   LDA   a2_table,X
+   LDY   a2_table,X
 .if_end@15:
 .if_end@13:
 .if_end@9:
 .if_end@1:
+   TYA
    JSR   buffer_char
    JMP   .loop@0_start
 
 A_mod_3:
    SUBROUTINE
 
+   TAX
    JMP   .loop@1_continue
 .A_mod_3@rot@0:
+   TXA
    SBC   #$03
+   TAX
 .loop@1_continue:
-   CMP   #$03
+   CPX   #$03
    BCS   .A_mod_3@rot@0
+   TXA
    RTS
 
 get_alphabet:

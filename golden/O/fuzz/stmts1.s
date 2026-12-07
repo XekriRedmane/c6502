@@ -37,9 +37,9 @@ __local_f29__w38	EQU	$97
 __local_f29__w37	EQU	$98
 __local_f29__l34	EQU	$99
 __local_f29__l35	EQU	$9B
-__local_f17__0	EQU	$9F
+__local_f17__1	EQU	$9F
 __local_f17__l24	EQU	$A0
-__local_f17__1	EQU	$A1
+__local_f17__2	EQU	$A1
 __local_f17__l25	EQU	$A2
 __local_f10__0	EQU	$A3
 __local_f10__1	EQU	$A4
@@ -52,7 +52,7 @@ __local_mix__3	EQU	$AA
 
 ; @zp-link-meta-begin
 ; def f10 params=__zpabi_f10__pp11_0,__zpabi_f10__pp11_1 locals=__local_f10__0,__local_f10__1,__local_f10__pp11,__local_f10__2 indirect=false in_cycle=false param_regs=A,X nz=true
-; def f17 params=__zpabi_f17__p18,__zpabi_f17__p19_0,__zpabi_f17__p19_1,__zpabi_f17__p19_2,__zpabi_f17__p19_3,__zpabi_f17__p20,__zpabi_f17__pp21_0,__zpabi_f17__pp21_1 locals=__local_f17__w27,__local_f17__0,__local_f17__l24,__local_f17__1,__local_f17__l25 indirect=false in_cycle=false param_regs=A,,,,,Y,, nz=true
+; def f17 params=__zpabi_f17__p18,__zpabi_f17__p19_0,__zpabi_f17__p19_1,__zpabi_f17__p19_2,__zpabi_f17__p19_3,__zpabi_f17__p20,__zpabi_f17__pp21_0,__zpabi_f17__pp21_1 locals=__local_f17__0,__local_f17__1,__local_f17__l24,__local_f17__2,__local_f17__l25 indirect=false in_cycle=false param_regs=A,,,,,Y,, nz=true
 ; def f29 params=__zpabi_f29__p30_0,__zpabi_f29__p30_1,__zpabi_f29__p30_2,__zpabi_f29__p30_3,__zpabi_f29__p31_0,__zpabi_f29__p31_1,__zpabi_f29__p31_2,__zpabi_f29__p31_3,__zpabi_f29__pp32_0,__zpabi_f29__pp32_1 locals=__local_f29__0,__local_f29__1,__local_f29__2,__local_f29__w38,__local_f29__w37,__local_f29__l34,__local_f29__4,__local_f29__l35,__local_f29__6,__local_f29__7 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
@@ -329,7 +329,7 @@ f17:
    LDA   #$7F
    STA   __local_f17__l24
    LDA   #$00
-   STA   __local_f17__1
+   STA   __local_f17__2
    STA   __local_f17__l25
    LDX   #>__local_f17__l25
    LDA   #<__local_f17__l25
@@ -360,8 +360,7 @@ f17:
    LDA   #$00
    STA   __zpabi_mix__v_1
    JSR   mix
-   LDA   #$00
-   STA   __zpabi_mix__v_0
+   LDX   #$00
    BEQ   .loop@7_continue
 .f17@rot@0:
    LDA   @11.s26
@@ -377,14 +376,13 @@ f17:
    LDA   #$FF
    STA   gs8+1
 .switch@8_break:
-   LDA   __local_f17__0
-   STA   __zpabi_mix__v_0
+   LDX   __local_f17__1
 .loop@7_continue:
+   TXA
    CLC
    ADC   #$01
-   STA   __local_f17__0
-   LDA   __zpabi_mix__v_0
-   CMP   #$04
+   STA   __local_f17__1
+   CPX   #$04
    BCC   .f17@rot@0
    LDA   gs8+2
    ASL
@@ -393,7 +391,7 @@ f17:
    STA   gs8+2
    LDA   __local_f17__l24
    STA   __zpabi_mix__v_0
-   LDA   __local_f17__1
+   LDA   __local_f17__2
    LDA   __zpabi_mix__v_0
    RTS
 

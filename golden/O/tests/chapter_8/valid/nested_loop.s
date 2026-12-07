@@ -6,10 +6,9 @@ __local_main__y_1	EQU	$80
 __local_main__y_0	EQU	$81
 __local_main__x_1	EQU	$82
 __local_main__x_0	EQU	$83
-__local_main__acc	EQU	$84
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__y_1,__local_main__y_0,__local_main__x_1,__local_main__x_0,__local_main__acc indirect=false in_cycle=false
+; def main params= locals=__local_main__y_1,__local_main__y_0,__local_main__x_1,__local_main__x_0 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -17,13 +16,12 @@ __local_main__acc	EQU	$84
 main:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __local_main__acc
+   LDY   #$00
    LDX   #$00
    LDA   #$64
    STA   __local_main__x_0
-   LDY   #$00
-   STY   __local_main__x_1
+   LDA   #$00
+   STA   __local_main__x_1
 .loop@0_continue:
    LDA   __local_main__x_0
    ORA   __local_main__x_1
@@ -37,11 +35,13 @@ main:
 .carry_inc@0:
    LDA   #$0A
    STA   __local_main__y_0
-   STY   __local_main__y_1
+   LDA   #$00
+   STA   __local_main__y_1
 .loop@1_continue:
+   LDA   __local_main__y_0
    ORA   __local_main__y_1
    BEQ   .loop@0_continue
-   INC   __local_main__acc
+   INY
    BNE   .inc_done@0
    INX
 .inc_done@0:
@@ -55,8 +55,7 @@ main:
 .loop@0_break:
    CPX   #$00
    BNE   .and_false@0
-   LDA   __local_main__acc
-   CMP   #$64
+   CPY   #$64
    BNE   .and_false@0
    LDA   __local_main__x_0
    ORA   __local_main__x_1
@@ -65,6 +64,6 @@ main:
    LDX   #$00
    RTS
 .and_false@0:
-   TYA
+   LDA   #$00
    LDX   #$00
    RTS

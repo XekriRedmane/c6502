@@ -82,7 +82,6 @@ __local_write_nested_complex__i_0	EQU	$9C
 __local_get_nested_addr__5	EQU	$9D
 __local_read_nested__5	EQU	$9D
 __local_read_nested_negated__5	EQU	$9D
-__local_read_static_nested__4	EQU	$9D
 __local_write_nested__5	EQU	$9D
 __local_write_nested_complex__i_1	EQU	$9D
 __local_get_subarray__nested_0	EQU	$9E
@@ -99,7 +98,7 @@ __local_write_nested_complex__5	EQU	$9F
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__nested_arr,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17 indirect=false in_cycle=false
 ; def read_nested params=__zpabi_read_nested__nested_arr_0,__zpabi_read_nested__nested_arr_1,__zpabi_read_nested__i_0,__zpabi_read_nested__i_1,__zpabi_read_nested__j_0,__zpabi_read_nested__j_1,__zpabi_read_nested__expected_0,__zpabi_read_nested__expected_1 locals=__local_read_nested__0,__local_read_nested__1,__local_read_nested__2,__local_read_nested__3,__local_read_nested__4,__local_read_nested__5,__local_read_nested__nested_arr_1,__local_read_nested__nested_arr_0 indirect=false in_cycle=false param_regs=A,X,,,,,,
 ; def read_nested_negated params=__zpabi_read_nested_negated__nested_arr_0,__zpabi_read_nested_negated__nested_arr_1,__zpabi_read_nested_negated__i_0,__zpabi_read_nested_negated__i_1,__zpabi_read_nested_negated__j_0,__zpabi_read_nested_negated__j_1,__zpabi_read_nested_negated__expected_0,__zpabi_read_nested_negated__expected_1 locals=__local_read_nested_negated__0,__local_read_nested_negated__1,__local_read_nested_negated__2,__local_read_nested_negated__3,__local_read_nested_negated__4,__local_read_nested_negated__5,__local_read_nested_negated__nested_arr_1,__local_read_nested_negated__nested_arr_0 indirect=false in_cycle=false param_regs=A,X,,,,,,
-; def read_static_nested params=__zpabi_read_static_nested__i_0,__zpabi_read_static_nested__i_1,__zpabi_read_static_nested__j_0,__zpabi_read_static_nested__j_1,__zpabi_read_static_nested__k_0,__zpabi_read_static_nested__k_1,__zpabi_read_static_nested__expected_0,__zpabi_read_static_nested__expected_1 locals=__local_read_static_nested__i,__local_read_static_nested__0,__local_read_static_nested__1,__local_read_static_nested__2,__local_read_static_nested__3,__local_read_static_nested__4 indirect=false in_cycle=false param_regs=A,X,,,,,,
+; def read_static_nested params=__zpabi_read_static_nested__i_0,__zpabi_read_static_nested__i_1,__zpabi_read_static_nested__j_0,__zpabi_read_static_nested__j_1,__zpabi_read_static_nested__k_0,__zpabi_read_static_nested__k_1,__zpabi_read_static_nested__expected_0,__zpabi_read_static_nested__expected_1 locals=__local_read_static_nested__i,__local_read_static_nested__0,__local_read_static_nested__1 indirect=false in_cycle=false param_regs=A,X,,,,,,
 ; def write_nested params=__zpabi_write_nested__nested_arr_0,__zpabi_write_nested__nested_arr_1,__zpabi_write_nested__i_0,__zpabi_write_nested__i_1,__zpabi_write_nested__j_0,__zpabi_write_nested__j_1,__zpabi_write_nested__new_val_0,__zpabi_write_nested__new_val_1 locals=__local_write_nested__0,__local_write_nested__1,__local_write_nested__2,__local_write_nested__3,__local_write_nested__4,__local_write_nested__5,__local_write_nested__nested_arr_1,__local_write_nested__nested_arr_0 indirect=false in_cycle=false param_regs=A,X,,,,,,
 ; def write_nested_complex params=__zpabi_write_nested_complex__i_0,__zpabi_write_nested_complex__i_1,__zpabi_write_nested_complex__j_0,__zpabi_write_nested_complex__j_1,__zpabi_write_nested_complex__k_0,__zpabi_write_nested_complex__k_1,__zpabi_write_nested_complex__val_0,__zpabi_write_nested_complex__val_1 locals=__local_write_nested_complex__0,__local_write_nested_complex__1,__local_write_nested_complex__2,__local_write_nested_complex__3,__local_write_nested_complex__i_0,__local_write_nested_complex__i_1,__local_write_nested_complex__4,__local_write_nested_complex__5 indirect=false in_cycle=false param_regs=A,X,,,,,,
 ; call main -> get_array
@@ -353,7 +352,7 @@ read_static_nested:
    ASL
    SEC
    SBC   __local_read_static_nested__0
-   STA   __local_read_static_nested__4
+   STA   __local_read_static_nested__1
    LDA   __zpabi_read_static_nested__j_0
    ASL
    STA   __local_read_static_nested__0
@@ -361,13 +360,13 @@ read_static_nested:
    ASL
    CLC
    ADC   __local_read_static_nested__0
-   STA   __local_read_static_nested__1
+   STA   __local_read_static_nested__0
    LDA   __zpabi_read_static_nested__k_0
    ASL
    CLC
-   ADC   __local_read_static_nested__1
+   ADC   __local_read_static_nested__0
    CLC
-   ADC   __local_read_static_nested__4
+   ADC   __local_read_static_nested__1
    TAX
    LDA   nested_arr+1,X
    CMP   __zpabi_read_static_nested__expected_1
@@ -436,17 +435,17 @@ write_nested_complex:
    CLC
    ADC   __local_write_nested_complex__i_0
    STA   __local_write_nested_complex__3
-   BCC   .carry_inc@5
+   BCC   .carry_inc@4
    INC   __local_write_nested_complex__1
-.carry_inc@5:
+.carry_inc@4:
    LDA   __zpabi_write_nested_complex__k_0
    ASL
    CLC
    ADC   __local_write_nested_complex__3
    STA   __local_write_nested_complex__0
-   BCC   .carry_inc@6
+   BCC   .carry_inc@5
    INC   __local_write_nested_complex__1
-.carry_inc@6:
+.carry_inc@5:
    LDA   __zpabi_write_nested_complex__val_0
    LDY   #$00
    STA   (__local_write_nested_complex__0),Y
@@ -563,9 +562,9 @@ main:
    CLC
    ADC   #$0C
    STA   __local_main__0
-   BCC   .carry_inc@7
+   BCC   .carry_inc@6
    INC   __local_main__2
-.carry_inc@7:
+.carry_inc@6:
    LDA   #$02
    STA   __zpabi_read_nested_negated__i_0
    LDA   #$01
@@ -664,9 +663,9 @@ main:
    CLC
    ADC   #$02
    STA   __local_main__4
-   BCC   .carry_inc@8
+   BCC   .carry_inc@7
    INC   __local_main__5
-.carry_inc@8:
+.carry_inc@7:
    LDA   __local_main__5
    CMP   #>(__local_main__nested_arr+8)
    BNE   .jcmp_skip@14

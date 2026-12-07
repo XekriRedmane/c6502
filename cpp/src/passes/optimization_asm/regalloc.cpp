@@ -30,7 +30,9 @@
 // of the LDX / LDY / STX / STY / INX / DEX / CPX / CPY kind. The pass
 // before the coloring then tries X or Y for the eligible nodes with a
 // hint (typically a pseudo that feeds the index setup `Mov(P, A);
-// Mov(A, X|Y)` before an `IndexedData` access).
+// Mov(A, X|Y)` before an `IndexedData` access). Last, it offers X and
+// then Y to the eligible Phi destinations that `color_graph` collects in
+// `loop_values`.
 //
 // The hard constraints on a node colored to a register:
 //
@@ -40,6 +42,8 @@
 //     `preserves_y` leaves that one alone.
 //   * No interference with another node already pinned to the same
 //     register.
+//   * The register holds no value still to be read right after any of
+//     the node's definitions, such as a call's result in X.
 //
 // X and Y are independent, so a node in X and one in Y may interfere
 // freely, and several nodes that don't interfere may share one
@@ -177,7 +181,8 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
                       OrderedMap<std::string, std::string>& hwreg_assignments,
                       const Liveness& liveness,
                       const OrderedMap<std::string, std::string>* rep_map_arg,
-                      const NameSet* frame_names) {
+                      const NameSet* frame_names, const NameSet& loop_values,
+                      bool loop_values_x_only) {
   // The positions of the writes of each register and of the definitions
   // of each pseudo. The interference graph has edges only between
   // pseudos and none with the registers, so a pseudo whose live range
@@ -225,8 +230,11 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
   // to R the pair is `Mov(Reg(R), Reg(A)); Mov(Reg(A), Reg(R))`, a
   // transfer of R to itself that `rewrite_redundant_transfers` drops
   // later. So it doesn't clobber R for `name`'s live range, since the
-  // value placed in R is `name`'s.
-  const auto is_self_transfer_chain = [&](int bid, std::size_t idx, const std::string& name) {
+  // value placed in R is `name`'s. Any other `Mov(Reg(A), _)` after the
+  // load of `name` writes R some other way, such as the `LDY #0` of a
+  // store through a pointer, `Mov(Reg(A), Indirect(0))`.
+  const auto is_self_transfer_chain = [&](int bid, std::size_t idx, const std::string& name,
+                                          char reg) {
     if (idx == 0) {
       return false;
     }
@@ -237,6 +245,10 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
     }
     const auto* src = asdl::as<ir::Reg>(instr->src);
     if (src == nullptr || !asdl::isa<ir::A>(src->reg)) {
+      return false;
+    }
+    const auto* to = asdl::as<ir::Reg>(instr->dst);
+    if (to == nullptr || !(reg == 'X' ? asdl::isa<ir::X>(to->reg) : asdl::isa<ir::Y>(to->reg))) {
       return false;
     }
     const auto* prev = asdl::as<ir::Mov>(instrs[idx - 1]);
@@ -269,13 +281,42 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
       if (def_pos_set.contains(Position{bid, idx})) {
         continue;
       }
-      if (is_self_transfer_chain(bid, idx, name)) {
+      if (is_self_transfer_chain(bid, idx, name, reg)) {
         continue;
       }
       for (const auto& live_name : liveness.live_after(bid, idx)) {
         if (resolve_rep(live_name) == name) {
           return true;
         }
+      }
+    }
+    return false;
+  };
+
+  // Returns whether the register `reg` holds a value that is still to be
+  // read right after a definition of `name`, which the pinning would
+  // overwrite. The liveness of pseudos can't show it, since that value
+  // is in the register itself, as a call's 2-byte result is in A and X
+  // until `Mov(A, lo); Mov(X, hi)` copies it out. With `lo` in X, the
+  // first copy would be `TAX` and the second would read `lo`.
+  const Instrs all = liveness.cfg.function_instructions;
+  const LabelMap labels(all);
+  const auto live_at_def = [&](const std::string& name, char reg) {
+    const auto it = def_positions_rep.find(name);
+    if (it == def_positions_rep.end()) {
+      return false;
+    }
+    for (const auto& [bid, idx] : it->second) {
+      const std::size_t at = liveness.cfg.blocks[static_cast<std::size_t>(bid)].begin + idx;
+      // A Phi's copies go at the ends of its predecessors, so for a Phi
+      // the register has to be dead from the block's entry, the Phi
+      // itself, and not only after it.
+      const std::size_t from = asdl::isa<ir::Phi>(all[at]) ? at : at + 1;
+      if (from >= all.size()) {
+        continue;
+      }
+      if (!(reg == 'X' ? x_dead_at(all, labels, from) : y_dead_at(all, labels, from))) {
+        return true;
       }
     }
     return false;
@@ -309,7 +350,7 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
         return false;
       }
     }
-    if (clobbered_in_live_range(name, reg)) {
+    if (clobbered_in_live_range(name, reg) || live_at_def(name, reg)) {
       return false;
     }
     return true;
@@ -436,6 +477,33 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
         break;
       }
       hwreg_assignments.erase(p);
+    }
+  }
+
+  // Last, the Phi destinations that `color_graph` collects in
+  // `loop_values` and that no earlier round pinned, such as an outer
+  // loop's counter that indexes nothing, go in X or else Y. Each use the
+  // eligibility allows is as short or shorter in a register. `LDX #k`
+  // replaces `LDA #k; STA M`, `TXA` replaces `LDA M`, `CPX` replaces
+  // `LDA M; CMP`, and `INX` replaces `INC M`. A peephole that fused a
+  // use with its neighbors no longer applies, though, and `LDA M; LSR;
+  // STA M` becomes `TXA; LSR; TAX` in place of `LSR M`.
+  //
+  // In a function with an address-taken local they go in X only. Such a
+  // local takes a frame slot when its pool has no room for it, which
+  // isn't known until after the coloring, and each access to the slot
+  // loads Y, so `compute_address_taken_assignments` throws on a coloring
+  // that keeps a value in Y there (`stmts` seed 94138).
+  for (const auto& name : by_priority(loop_values)) {
+    if (hwreg_assignments.contains(name)) {
+      continue;
+    }
+    if (loop_values_x_only) {
+      if (can_pin(name, 'X')) {
+        hwreg_assignments.insert_or_assign(name, "X");
+      }
+    } else {
+      try_pin_with_fallback(name, 'X');
     }
   }
 }
@@ -577,11 +645,172 @@ Coloring color_graph(const ir::Function& fn, const InterferenceGraph& graph,
   if (frame_names != nullptr) {
     in_frame = *frame_names;
   }
+  // The nodes of the Phis' destinations that `try_hwreg_assign` offers X
+  // and Y last. A Phi at a loop header (a block with a predecessor it
+  // dominates) holds a value the loop carries round, and any other Phi
+  // joins values after a branch. Some are left out because they do
+  // better in A. Away from a loop header, a join of constants is a bool
+  // made from a compare, and in a register it keeps the jump threading
+  // after the coloring from branching on the compare itself. The values
+  // only loaded into A and stored from A are left out away from a loop
+  // header (`stays_in_a`), and at one when A carries them into arithmetic
+  // (`stays_in_loop_a`). The value a switch dispatches on (`dispatched`)
+  // is left out everywhere.
+  const auto resolve = [&](const std::string& name) {
+    std::string cur = name;
+    while (rep_map != nullptr) {
+      const std::string* next = rep_map->find(cur);
+      if (next == nullptr) {
+        break;
+      }
+      cur = *next;
+    }
+    return cur;
+  };
+  const auto all_imm_args = [](const ir::Phi& phi) {
+    for (const auto& a : phi.args) {
+      if (!asdl::isa<ir::Imm>(std::get<ir::AsmPhiArg>(a).source)) {
+        return false;
+      }
+    }
+    return true;
+  };
+  // The nodes that are only loaded into A and stored from A. Joined after
+  // an `if`, such a value is computed in A on each arm and used in A after
+  // the join, where the peepholes keep it in A and drop its byte, and in
+  // X or Y each arm would end in `TAX` and the join start with `TXA`. A
+  // loop's value of that kind is left out when A carries it into
+  // arithmetic with a memory operand (`stays_in_loop_a`), as the low byte
+  // of `s` in `while (s >= k) s -= k;` is `SBC k` alone, and kept
+  // otherwise, since a counter's `+ 1` and its compare with a constant
+  // are `INX` and `CPX #n` in X.
+  NameSet stays_in_loop_a;
+  NameSet stays_in_a;
+  {
+    NameSet other;
+    NameSet into_alu;
+    const auto& instrs = fn.instructions;
+    for (std::size_t i = 0; i < instrs.size(); ++i) {
+      const auto& instr = instrs[i];
+      const auto* mov = asdl::as<ir::Mov>(instr);
+      for (const auto* op : optimizer::all_operands_in(instr)) {
+        const auto* p = asdl::as<ir::Pseudo>(*op);
+        if (p == nullptr) {
+          continue;
+        }
+        const ir::Type_operand* peer =
+            mov == nullptr ? nullptr : (op == &mov->src ? &mov->dst : &mov->src);
+        const auto* r = peer != nullptr ? asdl::as<ir::Reg>(*peer) : nullptr;
+        if (r == nullptr || !asdl::isa<ir::A>(r->reg)) {
+          if (!asdl::isa<ir::Phi>(instr)) {
+            other.insert(resolve(p->name));
+          }
+          continue;
+        }
+        stays_in_a.insert(resolve(p->name));
+        if (op != &mov->src) {
+          continue;
+        }
+        std::size_t k = i + 1;
+        while (k < instrs.size() && asdl::isa<ir::SetCarry, ir::ClearCarry>(instrs[k])) {
+          ++k;
+        }
+        if (k < instrs.size()) {
+          const ir::Type_operand* alu_src = nullptr;
+          if (const auto* a = asdl::as<ir::Add>(instrs[k])) {
+            alu_src = &a->src;
+          } else if (const auto* s = asdl::as<ir::Sub>(instrs[k])) {
+            alu_src = &s->src;
+          } else if (const auto* a = asdl::as<ir::And>(instrs[k])) {
+            alu_src = &a->src;
+          } else if (const auto* o = asdl::as<ir::Or>(instrs[k])) {
+            alu_src = &o->src;
+          }
+          if (alu_src != nullptr && !asdl::isa<ir::Imm>(*alu_src)) {
+            into_alu.insert(resolve(p->name));
+          }
+        }
+      }
+    }
+    std::erase_if(stays_in_a, [&](const std::string& n) { return other.contains(n); });
+    stays_in_loop_a = stays_in_a;
+    std::erase_if(stays_in_loop_a, [&](const std::string& n) { return !into_alu.contains(n); });
+  }
+  // The nodes compared with three or more constants, the value a switch
+  // dispatches on. In X its compares are `CPX`, and `apply_jump_tables`
+  // matches only compares of A, so a switch that would have had a table
+  // keeps its chain of compares. With the switch of `run_chain` in X,
+  // examples/ali_baba/turn.c grew by 362 bytes.
+  NameSet dispatched;
+  {
+    std::map<std::string, int, std::less<>> compares;
+    const auto& instrs = fn.instructions;
+    for (std::size_t i = 0; i < instrs.size(); ++i) {
+      const auto* cmp = asdl::as<ir::Compare>(instrs[i]);
+      if (cmp == nullptr || !asdl::isa<ir::Imm>(cmp->right)) {
+        continue;
+      }
+      // `Compare(P, #k)`, or `Mov(P, A); Compare(A, #k)`.
+      const auto* p = asdl::as<ir::Pseudo>(cmp->left);
+      const auto* r = asdl::as<ir::Reg>(cmp->left);
+      if (r != nullptr && asdl::isa<ir::A>(r->reg) && i > 0) {
+        if (const auto* mov = asdl::as<ir::Mov>(instrs[i - 1])) {
+          const auto* d = asdl::as<ir::Reg>(mov->dst);
+          if (d != nullptr && asdl::isa<ir::A>(d->reg)) {
+            p = asdl::as<ir::Pseudo>(mov->src);
+          }
+        }
+      }
+      if (p != nullptr && ++compares[resolve(p->name)] == 3) {
+        dispatched.insert(resolve(p->name));
+      }
+    }
+  }
+  NameSet loop_values;
+  const Cfg cfg = build_cfg(fn);
+  const Dominators doms = immediate_dominators(cfg);
+  const auto dominates = [&](int h, int b) {
+    while (b >= 0) {
+      if (b == h) {
+        return true;
+      }
+      const int up = doms.idom[static_cast<std::size_t>(b)];
+      if (up == b) {
+        return false;
+      }
+      b = up;
+    }
+    return false;
+  };
+  for (const auto& block : cfg.blocks) {
+    bool header = false;
+    for (const int p : block.predecessors) {
+      header = header || dominates(block.id, p);
+    }
+    for (const auto& instr : cfg.instructions(block.id)) {
+      const auto* phi = asdl::as<ir::Phi>(instr);
+      const auto* dst = phi != nullptr ? asdl::as<ir::Pseudo>(phi->dst) : nullptr;
+      if (dst == nullptr) {
+        continue;
+      }
+      const std::string rep = resolve(dst->name);
+      if (dispatched.contains(rep) || (header && stays_in_loop_a.contains(rep)) ||
+          (!header && (stays_in_a.contains(rep) || all_imm_args(*phi)))) {
+        continue;
+      }
+      loop_values.insert(rep);
+    }
+  }
+  bool address_taken = false;
+  for (const auto& instr : fn.instructions) {
+    const auto* la = asdl::as<ir::LoadAddress>(instr);
+    address_taken = address_taken || (la != nullptr && asdl::isa<ir::Pseudo>(la->src));
+  }
   while (true) {
     Coloring out{.pool = pool};
     if (pinning != nullptr) {
       try_hwreg_assign(graph, pinning->eligibility, out.hwreg_assignments, pinning->liveness,
-                       rep_map, &in_frame);
+                       rep_map, &in_frame, loop_values, address_taken);
     }
     color_bytes(graph, peo, pool, blocked_addrs, allowed_range, out);
     bool y_used = false;

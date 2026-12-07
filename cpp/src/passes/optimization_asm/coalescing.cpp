@@ -78,6 +78,14 @@
 // pointer used as a `(zp),Y` base that is advanced through 1-byte SSA
 // temporaries at the bottom of a loop.
 //
+// # Sibling copies
+//
+// A last round merges names of several bytes that are copies of one
+// location outside the graph, typically two pointers that two calls of
+// one function return in its `F@ret`. ret_slot_coalescing renames one
+// pair of a caller's bytes to `F@ret`'s, so the two copies have to be in
+// the same pair for both to go.
+//
 // The check at the level of bytes (`byte_edges`) applies Chaitin's rule
 // for a move: a copy's write of its destination doesn't make the
 // destination interfere with the copy's source, since both hold one
@@ -104,6 +112,8 @@
 // higher than either but no higher than their sum.
 #include "passes/optimization_asm/coalescing.h"
 
+#include <algorithm>
+#include <map>
 #include <optional>
 #include <set>
 #include <span>
@@ -621,10 +631,75 @@ std::vector<PseudoPair> carry_byte_pairs(const ir::Function& fn) {
   return out;
 }
 
+// Returns the groups of names of several bytes that `fn` copies the same
+// bytes of one `Pseudo` outside `graph` into, such as a callee's
+// `F@ret`, each group in the order of the first copies. The copy is a
+// memory-to-memory `Mov(loc, P)` or `Mov(loc, A); Mov(A, P)`. Two names
+// are in one group when each byte of one comes from the same byte of the
+// location as the same byte of the other.
+//
+// A 1-byte name is left out. Two loads of one global byte, merged, live
+// across everything between them, which can keep the merged node out of
+// X and Y where each load alone would have had a register.
+std::vector<std::vector<std::string>> sibling_copies(const ir::Function& fn,
+                                                     const InterferenceGraph& graph) {
+  const auto key_of = [&](const ir::Type_operand& src,
+                          const asdl::Int& dst_offset) -> std::optional<std::string> {
+    const auto* p = asdl::as<ir::Pseudo>(src);
+    if (p == nullptr || graph.nodes.contains(p->name)) {
+      return std::nullopt;
+    }
+    return p->name + " " + std::to_string(static_cast<long long>(p->offset - dst_offset));
+  };
+  std::map<std::string, std::vector<std::string>, std::less<>> groups;
+  std::vector<std::string> order;
+  const auto& instrs = fn.instructions;
+  for (std::size_t i = 0; i < instrs.size(); ++i) {
+    const auto* mov = asdl::as<ir::Mov>(instrs[i]);
+    const auto* dst = mov != nullptr ? asdl::as<ir::Pseudo>(mov->dst) : nullptr;
+    if (dst == nullptr || mov->is_volatile) {
+      continue;
+    }
+    const auto node = graph.nodes.find(dst->name);
+    if (node == graph.nodes.end() || node->second.width < 2) {
+      continue;
+    }
+    const ir::Type_operand* src = &mov->src;
+    if (is_reg_a(*src)) {
+      const auto* prev = i > 0 ? asdl::as<ir::Mov>(instrs[i - 1]) : nullptr;
+      if (prev == nullptr || prev->is_volatile || !is_reg_a(prev->dst)) {
+        continue;
+      }
+      src = &prev->src;
+    }
+    const std::optional<std::string> key = key_of(*src, dst->offset);
+    if (!key) {
+      continue;
+    }
+    auto [it, fresh] = groups.try_emplace(*key);
+    if (fresh) {
+      order.push_back(*key);
+    }
+    if (std::find(it->second.begin(), it->second.end(), dst->name) == it->second.end()) {
+      it->second.push_back(dst->name);
+    }
+  }
+  std::vector<std::vector<std::string>> out;
+  for (const auto& key : order) {
+    if (groups.at(key).size() > 1) {
+      out.push_back(groups.at(key));
+    }
+  }
+  return out;
+}
+
 }  // namespace
 
 CoalesceResult coalesce_moves(const ir::Function& fn, InterferenceGraph& graph) {
   const auto pairs = move_related_pairs(fn);
+  // Taken before any merge, since a source merged away leaves the graph
+  // and would then pass for a location outside it.
+  const auto siblings = sibling_copies(fn, graph);
   // Every graph name's width, taken before any merge removes names from
   // the graph. The check at the level of bytes has to see every member
   // of a coalesced class, including those the move pairs merged.
@@ -661,6 +736,21 @@ CoalesceResult coalesce_moves(const ir::Function& fn, InterferenceGraph& graph) 
   }
   for (const auto& [src, dst] : carry_byte_pairs(fn)) {
     merger.coalesce(*src, *dst);
+  }
+  for (const auto& group : siblings) {
+    for (std::size_t k = 1; k < group.size(); ++k) {
+      const std::string a_rep = uf.find(group[0]);
+      const std::string b_rep = uf.find(group[k]);
+      if (a_rep == b_rep || !graph.nodes.contains(a_rep) || !graph.nodes.contains(b_rep)) {
+        continue;
+      }
+      if (graph.nodes.at(a_rep).width != graph.nodes.at(b_rep).width ||
+          uf.offset(group[0]) != uf.offset(group[k]) || graph.has_edge(a_rep, b_rep)) {
+        continue;
+      }
+      merge(graph, a_rep, b_rep);
+      result.representative.insert_or_assign(b_rep, a_rep);
+    }
   }
   return result;
 }

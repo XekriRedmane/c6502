@@ -15,7 +15,6 @@ __zpabi_uchar_gt_long__l_1	EQU	$81
 __local_char_lt_uchar__c	EQU	$82
 __local_signed_char_le_char__s	EQU	$82
 __zpabi_uchar_gt_long__l_2	EQU	$82
-__local_ternary__c	EQU	$83
 __zpabi_uchar_gt_long__l_3	EQU	$83
 __local_main__0	EQU	$84
 __local_uchar_gt_long__uc	EQU	$8C
@@ -26,7 +25,7 @@ __local_uchar_gt_long__uc	EQU	$8C
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; def multiply params= locals=__local_multiply__0,__local_multiply__1 indirect=false in_cycle=false
 ; def signed_char_le_char params=__zpabi_signed_char_le_char__s,__zpabi_signed_char_le_char__c locals=__local_signed_char_le_char__0,__local_signed_char_le_char__c,__local_signed_char_le_char__s indirect=false in_cycle=false param_regs=A,X
-; def ternary params=__zpabi_ternary__flag_0,__zpabi_ternary__flag_1,__zpabi_ternary__c locals=__local_ternary__flag_1,__local_ternary__flag_0,__local_ternary__0,__local_ternary__c indirect=false in_cycle=false param_regs=A,X,Y
+; def ternary params=__zpabi_ternary__flag_0,__zpabi_ternary__flag_1,__zpabi_ternary__c locals=__local_ternary__flag_1,__local_ternary__flag_0,__local_ternary__0 indirect=false in_cycle=false param_regs=A,X,Y
 ; def uchar_gt_long params=__zpabi_uchar_gt_long__uc,__zpabi_uchar_gt_long__l_0,__zpabi_uchar_gt_long__l_1,__zpabi_uchar_gt_long__l_2,__zpabi_uchar_gt_long__l_3 locals=__local_uchar_gt_long__uc indirect=false in_cycle=false param_regs=A,,,,
 ; call main -> char_lt_int
 ; call main -> char_lt_uchar
@@ -50,7 +49,6 @@ ternary:
    SUBROUTINE
 
    STX   __local_ternary__flag_1
-   STY   __local_ternary__c
    ORA   __local_ternary__flag_1
    BEQ   .cond_else@0
    TYA
@@ -61,15 +59,13 @@ ternary:
    LDA   #$FF
    BNE   .cond_end@1
 .cond_else@0:
-   LDA   #$01
-   STA   __local_ternary__c
+   LDY   #$01
    LDA   #$00
 .cond_end@1:
+   STY   HARGS+16
    STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
-   LDA   __local_ternary__c
-   STA   HARGS+16
    LDA   #$00
    STA   HARGS+20
    LDY   #$00

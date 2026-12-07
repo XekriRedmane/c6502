@@ -17,7 +17,8 @@
 //     spelled. Each is named only at offset 0, never by an
 //     `IndexedData`, a `LoadAddress`, or a volatile access (a `volatile`
 //     local keeps bytes of its own), and only by instructions whose
-//     reads and writes the pass models.
+//     reads and writes the pass models. Neither is the byte after a
+//     `LoadAddress`'s destination, which it writes without naming.
 //   * The two are copy-related: one is written with the other's value,
 //     by `LDA P; STA L` (through any register) or a memory-to-memory
 //     `Mov`.
@@ -445,6 +446,18 @@ NameSet by_address(Instrs instrs, const NameSet& names,
                    const SymbolAddrs& slot_symbols) {
   std::set<asdl::Int> reached;
   for (const auto& ins : instrs) {
+    // A `LoadAddress` writes the byte after its destination without
+    // naming it, and that byte may be the next local's slot, read by its
+    // own name: `LoadAddress(Frame(1), __local_main__0)` and then `LDA
+    // __local_main__1`. Renamed to a callee's slot, `__local_main__1`
+    // would no longer be the byte the address went to.
+    if (const auto* la = as<ir::LoadAddress>(ins)) {
+      if (const auto* d = as<ir::Data>(la->dst)) {
+        if (const auto it = slot_symbols.find(d->name); it != slot_symbols.end()) {
+          reached.insert(it->second + d->offset + 1);
+        }
+      }
+    }
     for (const auto& op : instruction_operands(ins)) {
       if (const auto* zp = as<ir::ZP>(op)) {
         reached.insert(zp->address + zp->offset);

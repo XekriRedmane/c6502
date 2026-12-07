@@ -293,15 +293,17 @@ f7:
    BEQ   .if_end@0
    LDA   g1
    BEQ   .cond_else@1
+   TAX
    BPL   .cond_end@2
-   BNE   .cond_end@2
+   BMI   .cond_end@2
 .cond_else@1:
-   LDA   #$00
+   LDX   #$00
 .cond_end@2:
    ASL   @5.s13
    ROL   @5.s13+1
    ASL   @5.s13
    ROL   @5.s13+1
+   TXA
    CLC
    ADC   @5.s13
    AND   #$07

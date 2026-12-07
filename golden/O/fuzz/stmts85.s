@@ -9,8 +9,7 @@ __zpabi_mix__v_1	EQU	$81
 __zpabi_mix__v_2	EQU	$82
 __zpabi_mix__v_3	EQU	$83
 __local_f9__1	EQU	$85
-__local_main__w16	EQU	$85
-__local_main__l13	EQU	$86
+__local_main__1	EQU	$85
 __local_mix__0	EQU	$90
 __local_mix__1	EQU	$91
 __local_mix__2	EQU	$92
@@ -21,7 +20,7 @@ __local_mix__3	EQU	$93
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__w16,__local_main__l13,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f9 -> mix
 ; call fin0 -> mix
@@ -241,11 +240,11 @@ main:
    ASL
    ASL
    ASL
-   STA   __local_main__w16
+   STA   __local_main__1
    LDY   #$00
    STA   (DPTR),Y
    LDA   g2
-   AND   __local_main__w16
+   AND   __local_main__1
    AND   #$07
    BEQ   .switch@4_break
    CMP   #$04
@@ -302,15 +301,14 @@ main:
    LDA   #$00
    ROL
    STA   gs6+8
-   LDA   #$80
-   STA   __local_main__l13
-   LDA   #$00
-   STA   __local_main__w16
+   LDX   #$80
+   LDY   #$00
    BEQ   .loop@14_continue
 .main@rot@0:
-   LSR   __local_main__l13
-   LDA   __local_main__l13
-   STA   g2
+   TXA
+   LSR
+   TAX
+   STX   g2
    LDA   #$00
    STA   g2+1
    STA   g2+2
@@ -319,14 +317,13 @@ main:
    STA   g2+5
    STA   g2+6
    STA   g2+7
-   LDA   __zpabi_mix__v_0
-   STA   __local_main__w16
+   LDY   __zpabi_mix__v_0
 .loop@14_continue:
+   TYA
    CLC
    ADC   #$01
    STA   __zpabi_mix__v_0
-   LDA   __local_main__w16
-   CMP   #$04
+   CPY   #$04
    BCC   .main@rot@0
    LDA   gs6+1
    CLC

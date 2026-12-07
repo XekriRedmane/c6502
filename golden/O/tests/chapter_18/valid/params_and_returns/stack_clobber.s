@@ -492,8 +492,8 @@ validate_two_int_struct:
    LDA   #$00
    STA   __local_validate_two_int_struct__i
 .loop@1_start:
-   CLC
    LDX   __local_validate_two_int_struct__i
+   CLC
    ADC   #$14
    STA   __local_validate_two_int_struct__1
    LDA   #$00
@@ -1234,8 +1234,8 @@ validate_stack_struct:
    LDA   #$00
    STA   __local_validate_stack_struct__i
 .loop@2_start:
-   CLC
    LDX   __local_validate_stack_struct__i
+   CLC
    ADC   #$5A
    STA   __local_validate_stack_struct__1
    LDA   #$00
@@ -1463,8 +1463,8 @@ validate_irregular_stack_struct:
    LDA   #$00
    STA   __local_validate_irregular_stack_struct__i
 .loop@3_start:
-   CLC
    LDX   __local_validate_irregular_stack_struct__i
+   CLC
    ADC   #$46
    STA   __local_validate_irregular_stack_struct__1
    LDA   #$00

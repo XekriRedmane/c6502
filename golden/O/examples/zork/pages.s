@@ -71,13 +71,13 @@ Z_ABBREV_TABLE	EQU	$E2
 __local_get_next_code_byte2__page	EQU	$E5
 __local_get_next_code_byte__page	EQU	$E5
 __local_set_page_first__0	EQU	$E8
+__local_find_index_of_page_table__compound_literal_0	EQU	$E9
 __local_set_page_first__prev_first	EQU	$E9
+__local_find_index_of_page_table__page_0	EQU	$EA
 BUFF_END	EQU	$EB
 BUFF_LINE_LEN	EQU	$EC
 CURR_LINE	EQU	$ED
 PRINTER_CSW	EQU	$EE
-__local_find_index_of_page_table__page_1	EQU	$F2
-__local_find_index_of_page_table__page_0	EQU	$F3
 BUFF_AREA	EQU	$0200
 SLOT1_SCRATCH	EQU	$0779
 restart	EQU	$0800
@@ -92,7 +92,7 @@ COUT	EQU	$FDED
 COUT1	EQU	$FDF0
 
 ; @zp-link-meta-begin
-; def find_index_of_page_table params=__zpabi_find_index_of_page_table__page_0,__zpabi_find_index_of_page_table__page_1 locals=__local_find_index_of_page_table__compound_literal_1,__local_find_index_of_page_table__compound_literal_0,__local_find_index_of_page_table__page_1,__local_find_index_of_page_table__page_0 indirect=false in_cycle=false param_regs=A,X carry=true
+; def find_index_of_page_table params=__zpabi_find_index_of_page_table__page_0,__zpabi_find_index_of_page_table__page_1 locals=__local_find_index_of_page_table__compound_literal_1,__local_find_index_of_page_table__compound_literal_0,__local_find_index_of_page_table__page_0 indirect=false in_cycle=false param_regs=A,X carry=true
 ; def get_next_code_byte params= locals=__local_get_next_code_byte__found_1,__local_get_next_code_byte__page,__local_get_next_code_byte__found_0,__local_get_next_code_byte__0 indirect=false in_cycle=false nz=true
 ; def get_next_code_byte2 params= locals=__local_get_next_code_byte2__found_1,__local_get_next_code_byte2__page,__local_get_next_code_byte2__found_0,__local_get_next_code_byte2__0 indirect=false in_cycle=false nz=true
 ; def get_next_code_word params= locals=__local_get_next_code_word__0,__local_get_next_code_word__1 indirect=false in_cycle=false
@@ -290,14 +290,14 @@ find_index_of_page_table:
    SUBROUTINE
 
    STA   __local_find_index_of_page_table__page_0
-   STX   __local_find_index_of_page_table__page_1
+   STX   __local_find_index_of_page_table__compound_literal_0
    LDX   NUM_PAGE_TABLE_ENTRIES
    LDY   #$00
 .loop@0_start:
    CMP   (PAGE_L_TABLE),Y
    BNE   .if_end@5
    LDA   (PAGE_H_TABLE),Y
-   CMP   __local_find_index_of_page_table__page_1
+   CMP   __local_find_index_of_page_table__compound_literal_0
    BNE   .find_index_of_page_table@lia@1
    CLC
    TYA

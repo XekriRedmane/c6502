@@ -44,10 +44,13 @@
 #include "passes/optimization_asm/apply_coloring.h"
 
 #include <optional>
+#include <set>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "errors.h"
+#include "passes/asm_liveness.h"
 #include "passes/decimal_arith.h"
 #include "passes/local_slot_names.h"
 #include "pyrepr.h"
@@ -59,7 +62,7 @@ namespace {
 namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
-using Instrs = std::vector<ir::Type_instruction>;
+using InstrVec = std::vector<ir::Type_instruction>;
 using AddrNames = OrderedMap<asdl::Int, std::string>;
 
 ir::Type_operand hwreg_letter_to_op(const std::string& letter) {
@@ -208,7 +211,7 @@ bool is_unencodable_indexed_mov(const ir::Type_instruction& instr) {
 // `LDA abs,R` and then `TAR`. The single `LDR abs,R` doesn't exist, and
 // the pair loads the same value in one byte more. Returns nothing for a
 // store, which no such split can do, and for any other instruction.
-std::optional<Instrs> split_unencodable_indexed_load(const ir::Type_instruction& instr) {
+std::optional<InstrVec> split_unencodable_indexed_load(const ir::Type_instruction& instr) {
   const auto* m = as<ir::Mov>(instr);
   if (m == nullptr) {
     return std::nullopt;
@@ -221,13 +224,13 @@ std::optional<Instrs> split_unencodable_indexed_load(const ir::Type_instruction&
   const ir::Type_operand reg_a = ir::Reg{.reg = ir::A{}};
   // The half that reads memory keeps the volatile bit of the original
   // move. The transfer has no effect on memory, so it is never volatile.
-  return Instrs{ir::Mov{.src = m->src, .dst = reg_a, .is_volatile = m->is_volatile},
+  return InstrVec{ir::Mov{.src = m->src, .dst = reg_a, .is_volatile = m->is_volatile},
                 ir::Mov{.src = reg_a, .dst = m->dst}};
 }
 
 }  // namespace
 
-std::optional<TransferChain> match_transfer_chain(const Instrs& instrs, std::size_t start) {
+std::optional<TransferChain> match_transfer_chain(const InstrVec& instrs, std::size_t start) {
   if (start + 2 > instrs.size()) {
     return std::nullopt;
   }
@@ -356,6 +359,113 @@ bool instr_breaks_transfer_chain(const ir::Type_instruction& instr, char dst_reg
   return false;
 }
 
+// Returns whether index register `r` ('X' or 'Y') is dead at
+// `instrs[start]`, that is, whether every path forward writes it before
+// anything reads it. The instructions are still in SSA form, and a Phi's
+// copies happen on the edges into its block, so the walk keeps the label
+// of the block it comes from and takes only that edge's argument. An
+// argument `Reg(R)` reads R, and when the Phi's destination is R, any
+// other argument writes it. `asm_liveness.x_dead_at` counts a `Reg(X)`
+// argument as a read on every edge, so an X that an `LDX #5` on one edge
+// writes for the Phi counts as a read of the X live on another edge.
+bool index_reg_dead_from(const InstrVec& instrs, const LabelMap& labels, std::size_t start,
+                         char r) {
+  const auto is_r = [&](const ir::Type_operand& op) {
+    return isa<ir::Reg>(op) && reg_letter(op) == r;
+  };
+  std::string block;
+  for (std::size_t k = start; k-- > 0;) {
+    if (const auto* l = as<ir::Label>(instrs[k])) {
+      block = l->name;
+      break;
+    }
+  }
+  std::vector<std::pair<std::size_t, std::string>> stack{{start, block}};
+  std::set<std::pair<std::size_t, std::string>> seen;
+  while (!stack.empty()) {
+    auto [i, from] = stack.back();
+    stack.pop_back();
+    if (!seen.insert({i, from}).second) {
+      continue;
+    }
+    std::string pred;
+    bool path_done = false;
+    while (i < instrs.size() && !path_done) {
+      const auto& ins = instrs[i];
+      if (const auto* l = as<ir::Label>(ins)) {
+        pred = from;
+        from = l->name;
+        ++i;
+        continue;
+      }
+      if (const auto* phi = as<ir::Phi>(ins)) {
+        const ir::Type_operand* source = nullptr;
+        for (const auto& a : phi->args) {
+          const auto& arg = std::get<ir::AsmPhiArg>(a);
+          if (arg.pred_label == pred) {
+            source = &arg.source;
+          }
+        }
+        if (source == nullptr) {
+          // The walk can't tell which edge it came in on, so a `Reg(R)`
+          // argument on any edge counts as a read.
+          for (const auto& a : phi->args) {
+            if (is_r(std::get<ir::AsmPhiArg>(a).source)) {
+              return false;
+            }
+          }
+        } else if (is_r(*source)) {
+          return false;
+        } else if (is_r(phi->dst)) {
+          path_done = true;
+        }
+        ++i;
+        continue;
+      }
+      if (const auto* ret = as<ir::Return>(ins)) {
+        if (r == 'X' && ret->save_x) {
+          return false;
+        }
+        path_done = true;
+        continue;
+      }
+      if (const auto* ret = as<ir::Ret>(ins)) {
+        if (r == 'X' && ret->save_x) {
+          return false;
+        }
+        path_done = true;
+        continue;
+      }
+      if (r == 'X' ? reads_x(ins) : reads_y(ins)) {
+        return false;
+      }
+      if (r == 'X' ? kills_x(ins) : kills_y(ins)) {
+        path_done = true;
+        continue;
+      }
+      if (const auto* br = as<ir::Branch>(ins)) {
+        const long t = labels.find(br->target);
+        if (t < 0) {
+          return false;
+        }
+        stack.emplace_back(static_cast<std::size_t>(t), from);
+      } else if (const auto* jump = as<ir::Jump>(ins)) {
+        const long t = labels.find(jump->target);
+        if (t < 0) {
+          return false;
+        }
+        stack.emplace_back(static_cast<std::size_t>(t), from);
+        path_done = true;
+        continue;
+      } else if (isa<ir::JumpTable>(ins)) {
+        return false;
+      }
+      ++i;
+    }
+  }
+  return true;
+}
+
 }  // namespace
 
 // Removes the chains `Mov(Reg(R'), Reg(A)); Mov(Reg(A), Reg(R))` that
@@ -369,12 +479,14 @@ bool instr_breaks_transfer_chain(const ir::Type_instruction& instr, char dst_reg
 //
 // A chain with R != R' moves R' to R, and the value wanted in R is
 // already in R'. When `IndexedData` accesses indexed by R follow it
-// with no write of R, R', or A and no change of control flow between,
+// with no write of R or R' and no change of control flow between,
 // they are indexed by R' instead and the chain is dropped. When no
 // access is rewritten, the chain sets R up for some other use and
-// stays, since dropping it would leave R undefined there.
-Instrs rewrite_redundant_transfers(const Instrs& instrs) {
-  Instrs out;
+// stays, since dropping it would leave R undefined there. So does a
+// chain whose run ends at anything but a write of R while R is still
+// live, since the code after the run reads the R the chain set.
+InstrVec rewrite_redundant_transfers(const InstrVec& instrs) {
+  InstrVec out;
   std::size_t i = 0;
   const std::size_t n = instrs.size();
   while (i < n) {
@@ -400,9 +512,14 @@ Instrs rewrite_redundant_transfers(const Instrs& instrs) {
     // `STX abs,X` and `STY abs,Y` don't exist, so a `Mov` with the
     // `IndexedData` as its destination abandons the whole rewrite.
     std::size_t j = i + 2;
-    Instrs rewritten_run;
+    InstrVec rewritten_run;
     bool any_rewritten = false;
     bool aborted = false;
+    // `redefines_dst` is set when the run ends at a write of R, after
+    // which the R the chain set is dead. Otherwise `check_dead_at` is the
+    // index in `instrs` from which R has to be dead for the chain to go.
+    bool redefines_dst = false;
+    std::size_t check_dead_at = n;
     while (j < n) {
       const ir::Type_instruction& instr = instrs[j];
       auto rewritten = rewrite_index_in_instr(instr, chain->dst, chain->src);
@@ -413,8 +530,11 @@ Instrs rewrite_redundant_transfers(const Instrs& instrs) {
             rewritten_run.push_back(std::move(s));
           }
           ++j;
-          // The split ends in `Mov(Reg(A), Reg(dst))`, which writes the
-          // destination register and so ends the run.
+          // The split ends in `Mov(Reg(A), Reg(R'))`: the load went to the
+          // register that now indexes it, R', which ends the run with R
+          // perhaps still read after it, as in `LDY arr,X` becoming
+          // `LDA arr,Y; TAY` before `LDA arr+1,X`.
+          check_dead_at = j;
           break;
         }
         if (is_unencodable_indexed_mov(*rewritten)) {
@@ -427,8 +547,22 @@ Instrs rewrite_redundant_transfers(const Instrs& instrs) {
       rewritten_run.push_back(now);
       ++j;
       if (should_stop) {
+        const ir::Type_operand* d = instr_destination(now);
+        redefines_dst = d != nullptr && isa<ir::Reg>(*d) && reg_letter(*d) == chain->dst;
+        // The code after a write of R' may still read R, and so may the
+        // code that a label, branch, or call leads to. A stop that was
+        // rewritten reads R' and not R, so the walk starts after it, and
+        // otherwise at it.
+        check_dead_at = rewritten ? j : j - 1;
         break;
       }
+    }
+    // The run can end before an access that reads R, as when another
+    // value pinned to R' is written between two accesses:
+    // `LDA arr,Y; TAY; LDA arr+1,X`. The chain set R for that access, so
+    // it stays unless R is dead where the run ends.
+    if (any_rewritten && !aborted && !redefines_dst && check_dead_at < n) {
+      aborted = !index_reg_dead_from(instrs, LabelMap(instrs), check_dead_at, chain->dst);
     }
     if (any_rewritten && !aborted) {
       for (auto& r : rewritten_run) {
@@ -452,7 +586,7 @@ asm_ast::Function apply_coloring(asm_ast::Function fn, const Coloring& coloring,
   if (local_pool != nullptr && !local_pool->empty()) {
     addr_to_name = local_slot_names(fn.name, coloring, *local_pool);
   }
-  Instrs instrs;
+  InstrVec instrs;
   instrs.reserve(fn.instructions.size());
   for (const auto& instr : fn.instructions) {
     instrs.push_back(apply_to_instruction(instr, coloring, addr_to_name));

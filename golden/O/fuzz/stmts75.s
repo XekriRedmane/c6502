@@ -16,7 +16,7 @@ __zpabi_mix__v_1	EQU	$85
 __zpabi_mix__v_2	EQU	$86
 __zpabi_mix__v_3	EQU	$87
 __local_main__0	EQU	$88
-__local_f19__0	EQU	$89
+__local_f19__1	EQU	$89
 __local_main__1	EQU	$89
 __local_main__2	EQU	$8A
 __local_f19__l25	EQU	$8B
@@ -34,17 +34,16 @@ __local_f12__w18	EQU	$92
 __local_f12__3	EQU	$93
 __local_f12__4	EQU	$94
 __local_f12__5	EQU	$95
-__local_f12__w17	EQU	$96
-__local_f12__l15	EQU	$97
-__local_f12__6	EQU	$98
-__local_mix__0	EQU	$9A
-__local_mix__1	EQU	$9B
-__local_mix__2	EQU	$9C
-__local_mix__3	EQU	$9D
+__local_f12__l15	EQU	$96
+__local_f12__6	EQU	$97
+__local_mix__0	EQU	$99
+__local_mix__1	EQU	$9A
+__local_mix__2	EQU	$9B
+__local_mix__3	EQU	$9C
 
 ; @zp-link-meta-begin
-; def f12 params= locals=__local_f12__l13,__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__w18,__local_f12__3,__local_f12__4,__local_f12__5,__local_f12__w17,__local_f12__l15,__local_f12__6,__local_f12__7 indirect=false in_cycle=false
-; def f19 params=__zpabi_f19__p20,__zpabi_f19__p21_0,__zpabi_f19__p21_1,__zpabi_f19__pp22_0,__zpabi_f19__pp22_1 locals=__local_f19__w27,__local_f19__0,__local_f19__1,__local_f19__l25,__local_f19__2,__local_f19__3 indirect=false in_cycle=false param_regs=A,,,,
+; def f12 params= locals=__local_f12__l13,__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__w18,__local_f12__3,__local_f12__4,__local_f12__5,__local_f12__l15,__local_f12__6,__local_f12__7 indirect=false in_cycle=false
+; def f19 params=__zpabi_f19__p20,__zpabi_f19__p21_0,__zpabi_f19__p21_1,__zpabi_f19__pp22_0,__zpabi_f19__pp22_1 locals=__local_f19__0,__local_f19__1,__local_f19__2,__local_f19__l25,__local_f19__3,__local_f19__4 indirect=false in_cycle=false param_regs=A,,,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -322,24 +321,23 @@ f12:
    STA   __zpabi_mix__v_2
    LDA   HARGS+12
    JSR   fin0@run2
-   LDA   #$00
-   STA   __local_f12__w17
+   LDX   #$00
 .loop@0_start:
    LDA   z6
-   LDX   z6+1
-   STX   __local_f12__5
-   LDX   z6+2
-   STX   __local_f12__4
-   LDX   z6+3
-   STX   __local_f12__3
-   LDX   z6+4
-   STX   __local_f12__w18
-   LDX   z6+5
-   STX   __local_f12__2
-   LDX   z6+6
-   STX   __zpabi_mix__v_1
-   LDX   z6+7
-   STX   __local_f12__0
+   LDY   z6+1
+   STY   __local_f12__5
+   LDY   z6+2
+   STY   __local_f12__4
+   LDY   z6+3
+   STY   __local_f12__3
+   LDY   z6+4
+   STY   __local_f12__w18
+   LDY   z6+5
+   STY   __local_f12__2
+   LDY   z6+6
+   STY   __zpabi_mix__v_1
+   LDY   z6+7
+   STY   __local_f12__0
    SEC
    SBC   #$03
    STA   __local_f12__l13
@@ -380,7 +378,7 @@ f12:
    STA   z6+6
    LDA   __local_f12__0
    STA   z6+7
-   INC   __local_f12__w17
+   INX
    BNE   .lb_skip@1
    JMP   .loop@0_start
 .lb_skip@1:
@@ -680,14 +678,14 @@ f19:
    LDA   #$FF
    STA   __zpabi_mix__v_2
    JSR   fin0@run2
-   LDA   #$00
-   STA   __zpabi_mix__v_0
+   LDX   #$00
 .loop@4_continue:
+   TXA
    CLC
    ADC   #$01
-   STA   __local_f19__0
-   LDA   __zpabi_mix__v_0
-   BNE   .switch@2_break
+   STA   __local_f19__1
+   CPX   #$01
+   BCS   .switch@2_break
    LDA   z7
    STA   HARGS
    LDA   z7+1
@@ -727,8 +725,7 @@ f19:
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
    JSR   fin0@run2
-   LDA   __local_f19__0
-   STA   __zpabi_mix__v_0
+   LDX   __local_f19__1
    JMP   .loop@4_continue
 .case@8:
 .case@9:
@@ -783,19 +780,20 @@ main:
    ORA   __local_main__1
    ORA   __local_main__0
    BEQ   .cond_else@2
-   LDA   g4
-   STA   __zpabi_mix__v_0
-   LDA   g4+1
+   LDX   g4
+   LDY   g4+1
    JMP   .cond_end@3
 .cond_else@2:
    LDA   #$00
    SEC
    SBC   __local_main__w33
-   STA   __zpabi_mix__v_0
+   TAX
    LDA   #$00
    SBC   #$00
+   TAY
 .cond_end@3:
-   STA   __zpabi_mix__v_1
+   STX   __zpabi_mix__v_0
+   STY   __zpabi_mix__v_1
    JSR   f12@run0
    LDA   #$06
    STA   HARGS+8

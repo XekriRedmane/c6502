@@ -26,9 +26,9 @@ __local_main__1	EQU	$8D
 __local_main__i26	EQU	$90
 __local_main__l25_1	EQU	$91
 __local_main__l25_0	EQU	$92
-__local_f18__w24	EQU	$93
-__local_f18__0	EQU	$94
-__local_f18__1	EQU	$95
+__local_f18__0	EQU	$93
+__local_f18__1	EQU	$94
+__local_f18__2	EQU	$95
 __local_f18__l22	EQU	$97
 __local_f18__p19	EQU	$98
 __local_f12__1	EQU	$9B
@@ -40,7 +40,7 @@ __local_mix__3	EQU	$A1
 
 ; @zp-link-meta-begin
 ; def f12 params=__zpabi_f12__p13_0,__zpabi_f12__p13_1,__zpabi_f12__p13_2,__zpabi_f12__p13_3,__zpabi_f12__p14_0,__zpabi_f12__p14_1,__zpabi_f12__p14_2,__zpabi_f12__p14_3 locals=__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3 indirect=false in_cycle=false nz=true
-; def f18 params=__zpabi_f18__p19 locals=__local_f18__w24,__local_f18__0,__local_f18__1,__local_f18__2,__local_f18__l22,__local_f18__p19,__local_f18__3 indirect=false in_cycle=false param_regs=A nz=true
+; def f18 params=__zpabi_f18__p19 locals=__local_f18__0,__local_f18__1,__local_f18__2,__local_f18__3,__local_f18__l22,__local_f18__p19,__local_f18__4 indirect=false in_cycle=false param_regs=A nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -440,44 +440,44 @@ f18:
    LDA   #$FF
    STA   __local_f18__l22
    LDA   g4
-   STA   __local_f18__0
+   STA   __local_f18__1
    LDA   g4+1
-   STA   __local_f18__w24
+   STA   __local_f18__0
    LDA   #$FF
-   EOR   __local_f18__0
+   EOR   __local_f18__1
    STA   __zpabi_f12__p13_0
    LDA   #$FF
-   EOR   __local_f18__w24
-   STA   __local_f18__1
+   EOR   __local_f18__0
+   STA   __local_f18__2
    LDA   g4
-   STA   __local_f18__0
+   STA   __local_f18__1
    LDA   g4+1
-   STA   __local_f18__w24
+   STA   __local_f18__0
    LDA   #$00
    SEC
+   SBC   __local_f18__1
+   LDA   #$00
    SBC   __local_f18__0
    LDA   #$00
-   SBC   __local_f18__w24
-   LDA   #$00
    ROL
-   STA   __local_f18__w24
+   STA   __local_f18__0
    LDA   #$00
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
    STA   __zpabi_f12__p14_2
    STA   __zpabi_f12__p14_3
-   LDA   __local_f18__1
+   LDA   __local_f18__2
    STA   __zpabi_f12__p13_1
    LDA   #$00
    STA   __zpabi_f12__p13_2
    STA   __zpabi_f12__p13_3
-   LDA   __local_f18__w24
+   LDA   __local_f18__0
    STA   __zpabi_f12__p14_0
    LDA   #$00
    STA   __zpabi_f12__p14_1
    JSR   f12
-   STA   __local_f18__w24
+   STA   __local_f18__0
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
@@ -485,7 +485,7 @@ f18:
    LDA   #$FF
 .sx_done@15:
    JSR   fin1@run6
-   LDA   __local_f18__w24
+   LDA   __local_f18__0
    JSR   fin1@run5
    LDA   ga8+1
    STA   HARGS+4
@@ -518,40 +518,39 @@ f18:
    STA   __zpabi_f12__p14_1
    JSR   f18@run8
    LDA   gs9+1
-   STA   __local_f18__w24
-   LDA   gs9+2
    STA   __local_f18__0
-   LDA   gs9+3
+   LDA   gs9+2
    STA   __local_f18__1
+   LDA   gs9+3
+   STA   __local_f18__2
    LDA   gs9+4
-   ASL   __local_f18__w24
-   ROL   __local_f18__0
+   ASL   __local_f18__0
    ROL   __local_f18__1
+   ROL   __local_f18__2
    ROL
    STA   __zpabi_f12__p13_0
-   LDA   __local_f18__w24
-   STA   gs9+1
    LDA   __local_f18__0
-   STA   gs9+2
+   STA   gs9+1
    LDA   __local_f18__1
+   STA   gs9+2
+   LDA   __local_f18__2
    STA   gs9+3
    LDA   __zpabi_f12__p13_0
    STA   gs9+4
-   LDA   __local_f18__w24
-   ORA   __local_f18__0
+   LDA   __local_f18__0
    ORA   __local_f18__1
+   ORA   __local_f18__2
    ORA   __zpabi_f12__p13_0
    BNE   .lb_skip@2
    JMP   .if_end@2
 .lb_skip@2:
-   LDA   #$00
-   STA   __local_f18__w24
+   LDX   #$00
 .loop@8_continue:
+   TXA
    CLC
    ADC   #$01
-   STA   __local_f18__1
-   LDA   __local_f18__w24
-   CMP   #$04
+   STA   __local_f18__2
+   CPX   #$04
    BCC   .lb_skip@1
    JMP   .loop@8_break
 .lb_skip@1:
@@ -570,27 +569,27 @@ f18:
    STA   z7
    JMP   .switch@9_break
 .default@11:
-   LDA   __local_f18__1
+   LDA   __local_f18__2
    STA   gs9+5
 .switch@9_break:
    LDA   g4
-   STA   __local_f18__w24
-   LDA   g4+1
-   ASL   __local_f18__w24
-   ROL
-   ASL   __local_f18__w24
-   ROL
-   ASL   __local_f18__w24
-   ROL
-   ASL   __local_f18__w24
-   ROL
    STA   __local_f18__0
-   LDA   __local_f18__w24
-   STA   g4
+   LDA   g4+1
+   ASL   __local_f18__0
+   ROL
+   ASL   __local_f18__0
+   ROL
+   ASL   __local_f18__0
+   ROL
+   ASL   __local_f18__0
+   ROL
+   STA   __local_f18__1
    LDA   __local_f18__0
+   STA   g4
+   LDA   __local_f18__1
    STA   g4+1
-   LDA   __local_f18__w24
-   ORA   __local_f18__0
+   LDA   __local_f18__0
+   ORA   __local_f18__1
    BEQ   .if_end@3
    LDA   z5
    BMI   .sx_neg@16
@@ -599,22 +598,22 @@ f18:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   STA   __local_f18__0
+   STA   __local_f18__1
    LDA   z5
    SEC
    SBC   #$08
    BCS   .carry_inc@0
-   DEC   __local_f18__0
+   DEC   __local_f18__1
 .carry_inc@0:
    STA   g4
-   LDA   __local_f18__0
-   STA   g4+1
    LDA   __local_f18__1
+   STA   g4+1
+   LDA   __local_f18__2
    AND   #$03
    TAX
    LDA   ga8,X
    CLC
-   ADC   __local_f18__1
+   ADC   __local_f18__2
    STA   gs9+1
    LDA   #$00
    ADC   #$00
@@ -645,8 +644,7 @@ f18:
    STA   __zpabi_f12__p13_3
    STA   __zpabi_f12__p14_1
    JSR   f18@run8
-   LDA   __local_f18__1
-   STA   __local_f18__w24
+   LDX   __local_f18__2
    JMP   .loop@8_continue
 .loop@8_break:
 .if_end@2:

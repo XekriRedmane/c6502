@@ -66,9 +66,12 @@ int main(void) {
     const std::string& table = c.first;
     const std::string& global = c.second;
     INFO(table);
-    const std::string load = "   LDA   " + table + ",X";
-    CHECK(std::count(lines.begin(), lines.end(), load) == 1);
-    const auto at = std::find(lines.begin(), lines.end(), load);
+    // The loop counter may be in X or in Y.
+    const auto is_load = [&](const std::string& line) {
+      return line == "   LDA   " + table + ",X" || line == "   LDA   " + table + ",Y";
+    };
+    CHECK(std::count_if(lines.begin(), lines.end(), is_load) == 1);
+    const auto at = std::find_if(lines.begin(), lines.end(), is_load);
     REQUIRE(at != lines.end());
     REQUIRE(lines.end() - at > 2);
     CHECK(at[1].rfind("   STA   __local_main__", 0) == 0);

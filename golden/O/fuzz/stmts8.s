@@ -26,7 +26,7 @@ __zpabi_mix__v_2	EQU	$88
 __zpabi_mix__v_3	EQU	$89
 __local_main__0	EQU	$8A
 __local_main__1	EQU	$8B
-__local_f10__0	EQU	$8C
+__local_f10__2	EQU	$8C
 __local_main__2	EQU	$8C
 __local_main__l31	EQU	$8E
 __local_main__l30	EQU	$8F
@@ -42,7 +42,7 @@ __local_mix__2	EQU	$9C
 __local_mix__3	EQU	$9D
 
 ; @zp-link-meta-begin
-; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__p11_2,__zpabi_f10__p11_3,__zpabi_f10__p12_0,__zpabi_f10__p12_1 locals=__local_f10__w14,__local_f10__w15,__local_f10__0 indirect=false in_cycle=false changes=__zpabi_f10__p12_1
+; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__p11_2,__zpabi_f10__p11_3,__zpabi_f10__p12_0,__zpabi_f10__p12_1 locals=__local_f10__0,__local_f10__1,__local_f10__2 indirect=false in_cycle=false changes=__zpabi_f10__p12_1
 ; def f17 params=__zpabi_f17__pp18_0,__zpabi_f17__pp18_1 locals=__local_f17__0,__local_f17__1,__local_f17__2,__local_f17__3,__local_f17__pp18,__local_f17__4,__local_f17__5,__local_f17__6,__local_f17__7,__local_f17__8 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def f22 params=__zpabi_f22__p23,__zpabi_f22__p24_0,__zpabi_f22__p24_1,__zpabi_f22__p24_2,__zpabi_f22__p24_3,__zpabi_f22__pp25_0,__zpabi_f22__pp25_1 locals=__local_f22__0,__local_f22__1,__local_f22__p23 indirect=false in_cycle=false param_regs=A,,,,,, nz=true
 ; def fin0 params= locals=__local_fin0__0 indirect=false in_cycle=false
@@ -261,8 +261,7 @@ f10:
    SUBROUTINE
 
    JSR   fin2@run2
-   LDA   #$00
-   STA   __zpabi_mix__v_0
+   LDX   #$00
    BEQ   .loop@0_continue
 .f10@rot@0:
    LDA   g4
@@ -275,7 +274,7 @@ f10:
    STA   __zpabi_mix__v_0
    LDA   g4
    SEC
-   SBC   __local_f10__0
+   SBC   __local_f10__2
    LDA   __zpabi_mix__v_0
    SBC   #$00
    BVC   .cmp_novf@12
@@ -304,14 +303,13 @@ f10:
    LDA   #$00
    STA   __zpabi_mix__v_2
    JSR   fin0@run1
-   LDA   __local_f10__0
-   STA   __zpabi_mix__v_0
+   LDX   __local_f10__2
 .loop@0_continue:
+   TXA
    CLC
    ADC   #$01
-   STA   __local_f10__0
-   LDA   __zpabi_mix__v_0
-   CMP   #$02
+   STA   __local_f10__2
+   CPX   #$02
    BCC   .f10@rot@0
    LDA   __zpabi_f10__p12_0
    STA   __zpabi_mix__v_0
@@ -324,20 +322,18 @@ f10:
    LDA   __zpabi_mix__v_0
    ORA   __zpabi_f10__p12_1
    BEQ   .if_end@0
-   LDA   #$00
-   STA   __zpabi_f10__p12_1
-   CLC
+   LDX   #$00
    BEQ   .loop@1_continue
 .f10@rot@1:
    LDA   #$00
    STA   g3
-   LDA   __zpabi_mix__v_0
-   STA   __zpabi_f10__p12_1
+   LDX   __zpabi_mix__v_0
 .loop@1_continue:
+   TXA
+   CLC
    ADC   #$01
    STA   __zpabi_mix__v_0
-   LDA   __zpabi_f10__p12_1
-   CMP   #$04
+   CPX   #$04
    BCC   .f10@rot@1
 .if_end@0:
    LDX   #$00

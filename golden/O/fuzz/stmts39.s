@@ -21,11 +21,11 @@ __local_main__3	EQU	$87
 __local_main__l21	EQU	$88
 __local_main__4	EQU	$89
 __local_main__l23	EQU	$8A
-__local_f16__w20	EQU	$8B
-__local_f16__0	EQU	$8C
-__local_f16__1	EQU	$8D
-__local_f16__2	EQU	$8E
-__local_f16__3	EQU	$8F
+__local_f16__0	EQU	$8B
+__local_f16__1	EQU	$8C
+__local_f16__2	EQU	$8D
+__local_f16__3	EQU	$8E
+__local_f16__4	EQU	$8F
 __local_f16__l18	EQU	$90
 __local_f16__l19	EQU	$91
 __local_f9__0	EQU	$94
@@ -35,7 +35,7 @@ __local_mix__2	EQU	$96
 __local_mix__3	EQU	$97
 
 ; @zp-link-meta-begin
-; def f16 params=__zpabi_f16__p17_0,__zpabi_f16__p17_1 locals=__local_f16__w20,__local_f16__0,__local_f16__1,__local_f16__2,__local_f16__3,__local_f16__l18,__local_f16__l19,__local_f16__5,__local_f16__6 indirect=false in_cycle=false param_regs=A,X
+; def f16 params=__zpabi_f16__p17_0,__zpabi_f16__p17_1 locals=__local_f16__0,__local_f16__1,__local_f16__2,__local_f16__3,__local_f16__4,__local_f16__l18,__local_f16__l19,__local_f16__6,__local_f16__7 indirect=false in_cycle=false param_regs=A,X
 ; def f9 params=__zpabi_f9__p10,__zpabi_f9__p11,__zpabi_f9__p12,__zpabi_f9__pp13_0,__zpabi_f9__pp13_1 locals=__local_f9__0,__local_f9__1,__local_f9__2,__local_f9__p12 indirect=false in_cycle=false param_regs=A,X,Y,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
@@ -250,25 +250,24 @@ f16:
    JSR   fin0@run0
    LDA   #$03
    STA   __local_f16__l18
-   LDA   #$00
-   STA   __local_f16__w20
+   LDX   #$00
 .loop@6_continue:
+   TXA
    CLC
    ADC   #$01
-   STA   __local_f16__3
-   LDA   __local_f16__w20
-   CMP   #$02
+   STA   __local_f16__4
+   CPX   #$02
    BCC   .lb_skip@1
    JMP   .loop@6_break
 .lb_skip@1:
    LDA   gs6+3
-   STA   __local_f16__0
+   STA   __local_f16__1
    ORA   gs6+4
    BNE   .lb_skip@0
    JMP   .if_else@6
 .lb_skip@0:
    LDA   g1
-   STA   __local_f16__w20
+   STA   __local_f16__0
    SEC
    SBC   #$01
    STA   g1
@@ -290,7 +289,7 @@ f16:
    BCS   .carry_inc@0
    DEC   g1+6
 .carry_inc@0:
-   LDA   __local_f16__w20
+   LDA   __local_f16__0
    LDY   #$00
    STA   (gp7),Y
    JSR   f16@run3
@@ -303,30 +302,30 @@ f16:
    CLC
    ADC   #$01
    AND   #$3F
-   STA   __local_f16__w20
+   STA   __local_f16__0
    LDA   __local_f16__l18
    JSR   fin0@run0
-   LDA   __local_f16__w20
+   LDA   __local_f16__0
    STA   __local_f16__l18
    JMP   .if_end@5
 .if_else@6:
-   LDA   __local_f16__0
+   LDA   __local_f16__1
    ADC   gs6+1
-   STA   __local_f16__2
-   LDA   __local_f16__3
+   STA   __local_f16__3
+   LDA   __local_f16__4
    CLC
-   ADC   __local_f16__3
-   STA   __local_f16__1
+   ADC   __local_f16__4
+   STA   __local_f16__2
    LDY   #$00
    LDA   (gp8),Y
    STA   HARGS
-   LDA   __local_f16__3
+   LDA   __local_f16__4
    STA   HARGS+1
    JSR   mul8
    LDY   HARGS+2
    JSR   f16@run3
-   LDA   __local_f16__2
-   LDX   __local_f16__1
+   LDA   __local_f16__3
+   LDX   __local_f16__2
    JSR   f9
    JSR   f16@run1
 .if_end@5:
@@ -346,15 +345,18 @@ f16:
    STA   HARGS+4
    JSR   lsr32
    LDA   HARGS+5
-   STA   __local_f16__2
+   STA   __local_f16__3
    LDA   HARGS+6
-   STA   __local_f16__1
+   STA   __local_f16__2
    LDA   HARGS+7
-   STA   __local_f16__0
+   STA   __local_f16__1
    LDA   HARGS+8
-   STA   __local_f16__w20
+   STA   __local_f16__0
    LDA   HARGS+5
    LDY   #$00
+   STA   (gp8),Y
+   LDA   __local_f16__2
+   INY
    STA   (gp8),Y
    LDA   __local_f16__1
    INY
@@ -362,10 +364,7 @@ f16:
    LDA   __local_f16__0
    INY
    STA   (gp8),Y
-   LDA   __local_f16__w20
-   INY
-   STA   (gp8),Y
-   LDA   __local_f16__2
+   LDA   __local_f16__3
    LDY   #$00
    STA   (gp7),Y
    LDA   gs6+1
@@ -373,13 +372,12 @@ f16:
    ADC   #$03
    STA   __local_f16__l19
    CLC
-   ADC   __local_f16__3
+   ADC   __local_f16__4
    STA   gs6+1
    LDA   #$00
    ADC   #$00
    STA   gs6+2
-   LDA   __local_f16__3
-   STA   __local_f16__w20
+   LDX   __local_f16__4
    JMP   .loop@6_continue
 .loop@6_break:
    LDA   z3

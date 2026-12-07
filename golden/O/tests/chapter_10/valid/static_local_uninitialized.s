@@ -2,13 +2,12 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__ret	EQU	$80
-__local_main__i_1	EQU	$81
-__local_main__i_0	EQU	$82
+__local_main__i_1	EQU	$80
+__local_main__i_0	EQU	$81
 
 ; @zp-link-meta-begin
 ; def foo params= locals= indirect=false in_cycle=false
-; def main params= locals=__local_main__ret,__local_main__i_1,__local_main__i_0 indirect=false in_cycle=false
+; def main params= locals=__local_main__i_1,__local_main__i_0 indirect=false in_cycle=false
 ; call main -> foo
 ; item foo section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -33,7 +32,7 @@ main:
    LDA   #$00
    STA   __local_main__i_0
    STA   __local_main__i_1
-   STA   __local_main__ret
+   LDY   #$00
    LDX   #$00
 .loop@0_start:
    LDA   __local_main__i_0
@@ -46,13 +45,13 @@ main:
 .jcmp_novf@0:
    BPL   .loop@0_break
    JSR   foo
-   STA   __local_main__ret
+   TAY
    INC   __local_main__i_0
    BNE   .loop@0_start
    INC   __local_main__i_1
    JMP   .loop@0_start
 .loop@0_break:
-   LDA   __local_main__ret
+   TYA
    RTS
 
 @0.x:

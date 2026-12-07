@@ -16,7 +16,7 @@ __zpabi_mix__v_3	EQU	$83
 __local_main__l17	EQU	$84
 __local_f11__p13	EQU	$85
 __local_main__i20	EQU	$85
-__local_f11__w16	EQU	$86
+__local_f11__p12_0	EQU	$86
 __local_main__0	EQU	$86
 __local_main__1	EQU	$87
 __local_main__2	EQU	$88
@@ -26,20 +26,18 @@ __local_main__4	EQU	$8A
 __local_main__5	EQU	$8B
 __local_main__8	EQU	$8E
 __local_main__9	EQU	$8F
-__local_main__10	EQU	$90
-__local_main__11	EQU	$91
-__local_mix__0	EQU	$97
-__local_mix__1	EQU	$98
-__local_mix__2	EQU	$99
-__local_mix__3	EQU	$9A
+__local_mix__0	EQU	$95
+__local_mix__1	EQU	$96
+__local_mix__2	EQU	$97
+__local_mix__3	EQU	$98
 
 ; @zp-link-meta-begin
-; def f11 params=__zpabi_f11__p12_0,__zpabi_f11__p12_1,__zpabi_f11__p13 locals=__local_f11__p12_1,__local_f11__p13,__local_f11__w16,__local_f11__0,__local_f11__1,__local_f11__2,__local_f11__3 indirect=false in_cycle=false param_regs=A,X,Y
+; def f11 params=__zpabi_f11__p12_0,__zpabi_f11__p12_1,__zpabi_f11__p13 locals=__local_f11__p12_1,__local_f11__p13,__local_f11__p12_0,__local_f11__0,__local_f11__1,__local_f11__2,__local_f11__3 indirect=false in_cycle=false param_regs=A,X,Y
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
 ; def fin3 params= locals=__local_fin3__0,__local_fin3__1 indirect=false in_cycle=false
-; def main params= locals=__local_main__l17,__local_main__i20,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12 indirect=false in_cycle=false
+; def main params= locals=__local_main__l17,__local_main__i20,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f11 -> mix
 ; call fin0 -> mix
@@ -247,7 +245,7 @@ fin3:
 f11:
    SUBROUTINE
 
-   STA   __local_f11__w16
+   STA   __local_f11__p12_0
    STY   __local_f11__p13
    TXA
    BMI   .sx_neg@2
@@ -258,7 +256,7 @@ f11:
 .sx_done@3:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
-   LDA   __local_f11__w16
+   LDA   __local_f11__p12_0
    STA   __zpabi_mix__v_0
    STX   __zpabi_mix__v_1
    JSR   mix
@@ -266,8 +264,7 @@ f11:
    STA   gs9+5
    LDA   z6+1
    STA   gs9+6
-   LDA   #$00
-   STA   __local_f11__w16
+   LDX   #$00
 .loop@0_start:
    LDA   @3.s15
    CLC
@@ -309,17 +306,17 @@ f11:
 .carry_inc@0:
    STA   gs9+5
    DEC   g4
-   INC   __local_f11__w16
+   INX
    BEQ   .loop@0_start
    JSR   fin2@run1
-   STA   __local_f11__w16
+   STA   __local_f11__p12_0
    LDA   gs9+4
    STA   __local_f11__p13
    INC   __zpabi_mix__v_0
    BNE   .inc_done@1
    INC   __zpabi_mix__v_1
    BNE   .inc_done@1
-   INC   __local_f11__w16
+   INC   __local_f11__p12_0
    BNE   .inc_done@1
    INC   __local_f11__p13
 .inc_done@1:
@@ -327,7 +324,7 @@ f11:
    STA   gs9+1
    LDA   __zpabi_mix__v_1
    STA   gs9+2
-   LDA   __local_f11__w16
+   LDA   __local_f11__p12_0
    STA   gs9+3
    STA   __zpabi_mix__v_2
    LDA   __local_f11__p13
@@ -376,19 +373,15 @@ main:
    LDA   gs9+5
    ORA   gs9+6
    BEQ   .cond_else@1
-   LDA   g3
-   STA   __local_main__11
-   LDA   g3+1
-   STA   __local_main__10
+   LDX   g3
+   LDY   g3+1
    LDA   #$00
    STA   __local_main__9
    STA   __local_main__8
    BEQ   .sx_done@9
 .cond_else@1:
-   LDA   g2
-   STA   __local_main__11
-   LDA   g2+1
-   STA   __local_main__10
+   LDX   g2
+   LDY   g2+1
    LDA   g2+2
    STA   __local_main__9
    LDA   g2+3
@@ -411,10 +404,10 @@ main:
    LDA   __local_main__4
    EOR   gs9+4
    STA   __local_main__0
-   LDA   __local_main__11
+   TXA
    AND   __local_main__3
    STA   __zpabi_mix__v_0
-   LDA   __local_main__10
+   TYA
    AND   __local_main__2
    STA   __zpabi_mix__v_1
    LDA   __local_main__9

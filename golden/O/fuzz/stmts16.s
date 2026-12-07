@@ -14,8 +14,8 @@ __local_main__0	EQU	$84
 __local_main__1	EQU	$85
 __local_main__2	EQU	$86
 __local_main__3	EQU	$87
-__local_f8__i12	EQU	$89
-__local_f8__0	EQU	$8A
+__local_f8__1	EQU	$89
+__local_f8__2	EQU	$8A
 __local_f8__p9_1	EQU	$8B
 __local_f8__p9_0	EQU	$8C
 __local_mix__0	EQU	$8E
@@ -24,7 +24,7 @@ __local_mix__2	EQU	$90
 __local_mix__3	EQU	$91
 
 ; @zp-link-meta-begin
-; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p10 locals=__local_f8__w13,__local_f8__i12,__local_f8__0,__local_f8__p9_1,__local_f8__p9_0,__local_f8__1 indirect=false in_cycle=false param_regs=A,X,Y
+; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p10 locals=__local_f8__0,__local_f8__1,__local_f8__2,__local_f8__p9_1,__local_f8__p9_0,__local_f8__3 indirect=false in_cycle=false param_regs=A,X,Y
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0 indirect=false in_cycle=false
@@ -184,59 +184,52 @@ f8:
    STA   __local_f8__p9_0
    STX   __local_f8__p9_1
    LDA   z3
-   STA   __local_f8__0
+   STA   __local_f8__2
    INC   z3
    LDA   ga5+2
    CLC
    ADC   #$FF
-   STA   __local_f8__i12
+   STA   __local_f8__1
    LDA   #$00
    ADC   #$00
    STA   __zpabi_mix__v_1
-   LDA   __local_f8__0
-   ORA   __local_f8__i12
+   LDA   __local_f8__2
+   ORA   __local_f8__1
    STA   z4
    LDA   __zpabi_mix__v_1
    STA   z4+1
    LSR
    LDA   z4
    ROR
-   STA   __local_f8__i12
+   STA   __local_f8__1
    LDA   #$00
    ROR
-   ORA   __local_f8__i12
+   ORA   __local_f8__1
    BEQ   .if_end@0
-   LDA   #$02
-   STA   __local_f8__i12
+   LDX   #$02
 .f8@rot@0:
    LDA   gs6+1
    ORA   #$81
    STA   gs6+1
-   DEC   __local_f8__i12
+   DEX
    BNE   .f8@rot@0
 .if_end@0:
    LDA   g2+1
    LSR
    LDA   g2
    ROR
-   STA   __local_f8__i12
+   STA   __local_f8__1
    LDA   #$00
    ROR
    SEC
    SBC   g2
    STA   __zpabi_mix__v_0
-   LDA   __local_f8__i12
+   LDA   __local_f8__1
    SBC   g2+1
    JSR   fin0@run1
-   LDA   #$00
-   STA   __zpabi_mix__v_1
-.loop@1_continue:
-   CLC
-   ADC   #$01
-   STA   __local_f8__0
-   LDA   __zpabi_mix__v_1
-   CMP   #$04
-   BCS   .loop@1_break
+   LDX   #$00
+   BEQ   .loop@1_continue
+.f8@rot@1:
    LDA   gs6+1
    ASL
    ASL
@@ -245,10 +238,10 @@ f8:
    ASL
    STA   gs6+1
    STA   z3
-   LDA   __local_f8__0
+   LDA   __local_f8__2
    CLC
-   ADC   __local_f8__0
-   STA   __local_f8__i12
+   ADC   __local_f8__2
+   STA   __local_f8__1
    LDA   #$00
    ADC   #$00
    STA   __zpabi_mix__v_1
@@ -260,7 +253,7 @@ f8:
 .sx_done@7:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
-   LDA   __local_f8__i12
+   LDA   __local_f8__1
    STA   __zpabi_mix__v_0
    JSR   mix
    LDY   #$00
@@ -268,22 +261,26 @@ f8:
    STA   __zpabi_mix__v_1
    INY
    LDA   (gp7),Y
-   STA   __local_f8__i12
+   STA   __local_f8__1
    LDA   __zpabi_mix__v_1
    BNE   .carry_inc@0
-   DEC   __local_f8__i12
+   DEC   __local_f8__1
 .carry_inc@0:
    DEC   __zpabi_mix__v_1
    LDA   __zpabi_mix__v_1
    LDY   #$00
    STA   (gp7),Y
-   LDA   __local_f8__i12
+   LDA   __local_f8__1
    INY
    STA   (gp7),Y
-   LDA   __local_f8__0
-   STA   __zpabi_mix__v_1
-   JMP   .loop@1_continue
-.loop@1_break:
+   LDX   __local_f8__2
+.loop@1_continue:
+   TXA
+   CLC
+   ADC   #$01
+   STA   __local_f8__2
+   CPX   #$04
+   BCC   .f8@rot@1
    LDA   __local_f8__p9_0
    EOR   #$FF
    STA   __zpabi_mix__v_1

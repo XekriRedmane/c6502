@@ -81,7 +81,6 @@ main:
    BCS   .carry_inc@1
    DEC   __local_main__6
 .carry_inc@1:
-   CLC
    STA   DPTR
    LDA   __local_main__6
    STA   DPTR+1
@@ -90,6 +89,7 @@ main:
    STA   __local_main__1
    DEY
    LDA   (__local_main__5),Y
+   CLC
    ADC   #$04
    STA   __local_main__0
    BCC   .carry_inc@2

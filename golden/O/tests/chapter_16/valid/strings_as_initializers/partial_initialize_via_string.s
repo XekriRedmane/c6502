@@ -11,11 +11,11 @@ __local_test_static_nested__j_1	EQU	$84
 __local_test_automatic_nested__1	EQU	$85
 __local_test_static_nested__j_0	EQU	$85
 __local_test_automatic_nested__2	EQU	$86
+__local_test_static_nested__1	EQU	$86
 __local_test_automatic_nested__j_1	EQU	$87
+__local_test_static_nested__i	EQU	$87
 __local_test_automatic_nested__j_0	EQU	$88
-__local_test_static_nested__3	EQU	$88
 __local_test_automatic_nested__3	EQU	$89
-__local_test_static_nested__i	EQU	$89
 __local_test_automatic_nested__5	EQU	$8B
 __local_test_automatic_nested__i_1	EQU	$8C
 __local_test_automatic_nested__i_0	EQU	$8D
@@ -26,7 +26,7 @@ __local_test_automatic_nested__nested_auto	EQU	$8E
 ; def test_automatic params= locals=__local_test_automatic__aut_3,__local_test_automatic__aut_2,__local_test_automatic__aut_1,__local_test_automatic__aut_0 indirect=false in_cycle=false
 ; def test_automatic_nested params= locals=__local_test_automatic_nested__expected,__local_test_automatic_nested__0,__local_test_automatic_nested__k_1,__local_test_automatic_nested__1,__local_test_automatic_nested__2,__local_test_automatic_nested__j_1,__local_test_automatic_nested__j_0,__local_test_automatic_nested__3,__local_test_automatic_nested__4,__local_test_automatic_nested__5,__local_test_automatic_nested__i_1,__local_test_automatic_nested__i_0,__local_test_automatic_nested__nested_auto,__local_test_automatic_nested__7,__local_test_automatic_nested__8,__local_test_automatic_nested__9,__local_test_automatic_nested__10,__local_test_automatic_nested__11,__local_test_automatic_nested__12,__local_test_automatic_nested__13,__local_test_automatic_nested__14,__local_test_automatic_nested__15,__local_test_automatic_nested__16,__local_test_automatic_nested__17,__local_test_automatic_nested__18,__local_test_automatic_nested__19,__local_test_automatic_nested__20,__local_test_automatic_nested__21 indirect=false in_cycle=false
 ; def test_static params= locals=__local_test_static__0 indirect=false in_cycle=false
-; def test_static_nested params= locals=__local_test_static_nested__expected,__local_test_static_nested__0,__local_test_static_nested__j_1,__local_test_static_nested__j_0,__local_test_static_nested__1,__local_test_static_nested__2,__local_test_static_nested__3,__local_test_static_nested__i indirect=false in_cycle=false
+; def test_static_nested params= locals=__local_test_static_nested__expected,__local_test_static_nested__0,__local_test_static_nested__j_1,__local_test_static_nested__j_0,__local_test_static_nested__1,__local_test_static_nested__i indirect=false in_cycle=false
 ; call main -> test_automatic
 ; call main -> test_automatic_nested
 ; call main -> test_static
@@ -86,7 +86,7 @@ test_static_nested:
    LDA   __local_test_static_nested__i
    ASL
    ASL
-   STA   __local_test_static_nested__3
+   STA   __local_test_static_nested__1
    LDA   #$00
    STA   __local_test_static_nested__j_0
    LDX   #$00
@@ -101,9 +101,9 @@ test_static_nested:
    EOR   #$80
 .jcmp_novf@1:
    BPL   .loop@1_break
-   CLC
    LDA   __local_test_static_nested__j_0
-   ADC   __local_test_static_nested__3
+   CLC
+   ADC   __local_test_static_nested__1
    TAX
    CPY   #$00
    BNE   .and_false@12

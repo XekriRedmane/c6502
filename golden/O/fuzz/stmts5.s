@@ -16,8 +16,8 @@ __local_main__0	EQU	$86
 __local_main__1	EQU	$87
 __local_main__2	EQU	$88
 __local_main__l19	EQU	$8A
-__local_f8__w16	EQU	$8E
-__local_f8__0	EQU	$8F
+__local_f8__0	EQU	$8E
+__local_f8__1	EQU	$8F
 __local_f8__p11	EQU	$90
 __local_f8__p10	EQU	$91
 __local_mix__0	EQU	$93
@@ -26,7 +26,7 @@ __local_mix__2	EQU	$95
 __local_mix__3	EQU	$96
 
 ; @zp-link-meta-begin
-; def f8 params=__zpabi_f8__p9,__zpabi_f8__p10,__zpabi_f8__p11,__zpabi_f8__pp12_0,__zpabi_f8__pp12_1 locals=__local_f8__w16,__local_f8__0,__local_f8__p11,__local_f8__p10,__local_f8__1 indirect=false in_cycle=false param_regs=A,X,Y,,
+; def f8 params=__zpabi_f8__p9,__zpabi_f8__p10,__zpabi_f8__p11,__zpabi_f8__pp12_0,__zpabi_f8__pp12_1 locals=__local_f8__0,__local_f8__1,__local_f8__p11,__local_f8__p10,__local_f8__2 indirect=false in_cycle=false param_regs=A,X,Y,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -223,8 +223,7 @@ f8:
    BEQ   .switch@0_break
    CMP   #$05
    BNE   .default@6
-   LDA   #$00
-   STA   __local_f8__w16
+   LDX   #$00
    BEQ   .loop@4_continue
 .f8@rot@0:
    LDA   __local_f8__p11
@@ -240,22 +239,21 @@ f8:
    AND   __local_f8__p10
    BNE   .loop@4_break
    INC   __local_f8__p11
-   LDA   __local_f8__0
-   STA   __local_f8__w16
+   LDX   __local_f8__1
 .loop@4_continue:
+   TXA
    CLC
    ADC   #$01
-   STA   __local_f8__0
-   LDA   __local_f8__w16
-   CMP   #$02
+   STA   __local_f8__1
+   CPX   #$02
    BCC   .f8@rot@0
 .loop@4_break:
 .default@6:
 .switch@0_break:
    LDA   z3
-   STA   __local_f8__0
+   STA   __local_f8__1
    LDA   z3+1
-   STA   __local_f8__w16
+   STA   __local_f8__0
    BMI   .sx_neg@4
    LDA   #$00
    BEQ   .sx_done@5
@@ -264,9 +262,9 @@ f8:
 .sx_done@5:
    STA   HARGS+10
    STA   HARGS+11
-   LDA   __local_f8__0
+   LDA   __local_f8__1
    STA   HARGS+8
-   LDA   __local_f8__w16
+   LDA   __local_f8__0
    STA   HARGS+9
    RTS
 

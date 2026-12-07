@@ -21,18 +21,18 @@ __zpabi_mix__v_3	EQU	$8B
 __local_f12__0	EQU	$8C
 __local_main__0	EQU	$8C
 __local_f12__1	EQU	$8D
-__local_main__w18	EQU	$8D
+__local_main__1	EQU	$8D
 __local_f12__2	EQU	$8E
-__local_main__1	EQU	$8E
+__local_main__2	EQU	$8E
 __local_f12__3	EQU	$8F
-__local_main__2	EQU	$8F
+__local_main__3	EQU	$8F
 __local_f12__4	EQU	$90
-__local_main__3	EQU	$90
+__local_main__4	EQU	$90
 __local_f12__5	EQU	$91
-__local_main__4	EQU	$91
+__local_main__5	EQU	$91
 __local_f12__6	EQU	$92
-__local_main__5	EQU	$92
-__local_main__6	EQU	$93
+__local_main__6	EQU	$92
+__local_main__7	EQU	$93
 __local_f12__8	EQU	$94
 __local_f12__9	EQU	$95
 __local_f12__10	EQU	$96
@@ -48,7 +48,7 @@ __local_mix__3	EQU	$9B
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__w18,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f10 -> mix
 ; call f12 -> mix
@@ -443,35 +443,35 @@ main:
    JMP   .switch@6_break
 .lb_skip@0:
    LDA   ga7
-   STA   __local_main__2
+   STA   __local_main__3
    LDA   ga7+1
-   STA   __local_main__1
+   STA   __local_main__2
    BMI   .sx_neg@24
    LDA   #$00
    BEQ   .sx_done@25
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
-   STA   __local_main__w18
+   STA   __local_main__1
    STA   __local_main__0
    LDA   z6
    ORA   #$01
    STA   z6
-   LDA   __local_main__2
+   LDA   __local_main__3
    EOR   z6
+   STA   __local_main__3
+   LDA   __local_main__2
+   EOR   z6+1
    STA   __local_main__2
    LDA   __local_main__1
-   EOR   z6+1
-   STA   __local_main__1
-   LDA   __local_main__w18
    EOR   z6+2
-   STA   __local_main__w18
+   STA   __local_main__1
    LDA   __local_main__0
    EOR   z6+3
    STA   __local_main__0
-   LDA   __local_main__2
+   LDA   __local_main__3
+   ORA   __local_main__2
    ORA   __local_main__1
-   ORA   __local_main__w18
    ORA   __local_main__0
    BEQ   .if_end@1
    LDA   ga7+2
@@ -482,13 +482,13 @@ main:
    DEC   ga7+3
 .carry_inc@0:
    LDA   z4
-   STA   __local_main__6
+   STA   __local_main__7
    LDA   z4+1
-   STA   __local_main__5
+   STA   __local_main__6
    LDA   z4+2
-   STA   __local_main__4
+   STA   __local_main__5
    LDA   z4+3
-   STA   __local_main__3
+   STA   __local_main__4
    LDA   g1
    BMI   .sx_neg@26
    LDA   #$00
@@ -496,32 +496,31 @@ main:
 .sx_neg@26:
    LDA   #$FF
 .sx_done@27:
-   STA   __local_main__1
+   STA   __local_main__2
    BMI   .sx_neg@28
    LDA   #$00
    BEQ   .sx_done@29
 .sx_neg@28:
    LDA   #$FF
 .sx_done@29:
-   STA   __local_main__w18
+   STA   __local_main__1
    STA   __local_main__0
-   LDA   __local_main__6
+   LDA   __local_main__7
    CLC
    ADC   g1
    STA   gs8+2
+   LDA   __local_main__6
+   ADC   __local_main__2
+   STA   gs8+3
    LDA   __local_main__5
    ADC   __local_main__1
-   STA   gs8+3
-   LDA   __local_main__4
-   ADC   __local_main__w18
    STA   gs8+4
-   LDA   __local_main__3
+   LDA   __local_main__4
    ADC   __local_main__0
    STA   gs8+5
 .if_end@1:
 .switch@6_break:
-   LDA   #$00
-   STA   __local_main__w18
+   LDX   #$00
    BEQ   .loop@9_continue
 .main@rot@0:
    LDA   #$03
@@ -532,14 +531,13 @@ main:
    STA   __zpabi_mix__v_3
    JSR   mix
    JSR   f10
-   LDA   __local_main__0
-   STA   __local_main__w18
+   LDX   __local_main__0
 .loop@9_continue:
+   TXA
    CLC
    ADC   #$01
    STA   __local_main__0
-   LDA   __local_main__w18
-   CMP   #$03
+   CPX   #$03
    BCC   .main@rot@0
    LDA   gs8+2
    CLC

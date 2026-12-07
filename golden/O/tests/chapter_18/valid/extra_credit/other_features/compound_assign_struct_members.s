@@ -556,15 +556,11 @@ main:
    LDA   #$07
    RTS
 .if_end@6:
-   LDA   __local_main__o+8
-   STA   __local_main__4
-   LDA   __local_main__o+9
-   STA   __local_main__5
    LDY   #$09
-   LDA   (__local_main__4),Y
+   LDA   (__local_main__8),Y
    STA   __local_main__2
    INY
-   LDA   (__local_main__4),Y
+   LDA   (__local_main__8),Y
    STA   __local_main__3
    LDY   #$00
    LDA   (__local_main__2),Y
@@ -581,17 +577,16 @@ main:
    LDA   #$08
    RTS
 .if_end@7:
-   LDA   __local_main__4
+   LDA   __local_main__8
    SEC
    SBC   #$0B
    BCS   .carry_inc@2
-   DEC   __local_main__5
+   DEC   __local_main__9
 .carry_inc@2:
    STA   __local_main__o+8
    STA   __local_main__8
-   LDA   __local_main__5
+   LDA   __local_main__9
    STA   __local_main__o+9
-   STA   __local_main__9
    LDY   #$01
    LDA   (__local_main__8),Y
    STA   __local_main__6

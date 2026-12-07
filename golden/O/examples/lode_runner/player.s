@@ -78,10 +78,10 @@ __local_keep_digging__6	EQU	$B7
 __local_check_for_gold_picked_up_by_player__0	EQU	$B9
 __local_draw_player__0	EQU	$B9
 __local_erase_player__0	EQU	$B9
+__local_check_for_gold_picked_up_by_player__1	EQU	$BA
 __local_draw_player__1	EQU	$BA
 __local_erase_player__1	EQU	$BA
 __local_check_for_gold_picked_up_by_player__2	EQU	$BB
-__local_check_for_gold_picked_up_by_player__3	EQU	$BC
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -143,7 +143,7 @@ DISK_IO	EQU	$C088
 ; @zp-link-meta-begin
 ; def bg_row params=__zpabi_bg_row__row locals= indirect=false in_cycle=false param_regs=A
 ; def blocks_player params=__zpabi_blocks_player__sprite locals=__local_blocks_player__sprite indirect=false in_cycle=false param_regs=A carry=true
-; def check_for_gold_picked_up_by_player params= locals=__local_check_for_gold_picked_up_by_player__0,__local_check_for_gold_picked_up_by_player__1,__local_check_for_gold_picked_up_by_player__2,__local_check_for_gold_picked_up_by_player__3 indirect=false in_cycle=false
+; def check_for_gold_picked_up_by_player params= locals=__local_check_for_gold_picked_up_by_player__0,__local_check_for_gold_picked_up_by_player__1,__local_check_for_gold_picked_up_by_player__2 indirect=false in_cycle=false
 ; def climb params= locals= indirect=false in_cycle=false carry=true
 ; def draw_player params= locals=__local_draw_player__0,__local_draw_player__1,__local_draw_player__2 indirect=false in_cycle=false
 ; def enter_cell params= locals=__local_enter_cell__0,__local_enter_cell__1 indirect=false in_cycle=false
@@ -459,11 +459,11 @@ check_for_gold_picked_up_by_player:
 .if_end@5:
    LDX   PLAYER_ROW
    LDA   LEVEL_BG@lo,X
-   STA   __local_check_for_gold_picked_up_by_player__2
+   STA   __local_check_for_gold_picked_up_by_player__1
    LDA   LEVEL_BG@hi,X
-   STA   __local_check_for_gold_picked_up_by_player__3
+   STA   __local_check_for_gold_picked_up_by_player__2
    LDY   PLAYER_COL
-   LDA   (__local_check_for_gold_picked_up_by_player__2),Y
+   LDA   (__local_check_for_gold_picked_up_by_player__1),Y
    CMP   #$07
    BEQ   .if_end@6
    RTS
@@ -473,7 +473,7 @@ check_for_gold_picked_up_by_player:
    STX   GAME_ROWNUM
    STY   GAME_COLNUM
    LDA   #$00
-   STA   (__local_check_for_gold_picked_up_by_player__2),Y
+   STA   (__local_check_for_gold_picked_up_by_player__1),Y
    JSR   draw_sprite_page2
    LDX   GAME_COLNUM
    LDY   HALF_SCREEN_COL_TABLE,X

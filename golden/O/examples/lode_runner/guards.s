@@ -191,7 +191,7 @@ DISK_IO	EQU	$C088
 ; def enter_cell params=__zpabi_enter_cell__row,__zpabi_enter_cell__col locals=__local_enter_cell__0,__local_enter_cell__1,__local_enter_cell__row indirect=false in_cycle=false param_regs=A,X
 ; def erase_guard params= locals=__local_erase_guard__0,__local_erase_guard__1 indirect=false in_cycle=false
 ; def guard_can_cross params=__zpabi_guard_can_cross__row,__zpabi_guard_can_cross__col locals=__local_guard_can_cross__0,__local_guard_can_cross__1,__local_guard_can_cross__row indirect=false in_cycle=false param_regs=A,X carry=true
-; def guard_drop_gold params= locals=__local_guard_drop_gold__0,__local_guard_drop_gold__1,__local_guard_drop_gold__2,__local_guard_drop_gold__col indirect=false in_cycle=false
+; def guard_drop_gold params= locals=__local_guard_drop_gold__0,__local_guard_drop_gold__1,__local_guard_drop_gold__2 indirect=false in_cycle=false
 ; def guard_find_candidate_row_above params=__zpabi_guard_find_candidate_row_above__row,__zpabi_guard_find_candidate_row_above__col locals=__local_guard_find_candidate_row_above__0,__local_guard_find_candidate_row_above__1,__local_guard_find_candidate_row_above__2,__local_guard_find_candidate_row_above__3,__local_guard_find_candidate_row_above__4,__local_guard_find_candidate_row_above__5,__local_guard_find_candidate_row_above__row,__local_guard_find_candidate_row_above__col indirect=false in_cycle=false param_regs=A,X
 ; def guard_find_candidate_row_below params=__zpabi_guard_find_candidate_row_below__row,__zpabi_guard_find_candidate_row_below__col locals=__local_guard_find_candidate_row_below__right_row,__local_guard_find_candidate_row_below__0,__local_guard_find_candidate_row_below__1,__local_guard_find_candidate_row_below__2,__local_guard_find_candidate_row_below__3,__local_guard_find_candidate_row_below__row,__local_guard_find_candidate_row_below__col,__local_guard_find_candidate_row_below__4 indirect=false in_cycle=false param_regs=A,X
 ; def guard_is_supported params= locals=__local_guard_is_supported__0,__local_guard_is_supported__1 indirect=false in_cycle=false carry=true
@@ -767,14 +767,13 @@ guard_drop_gold:
    RTS
 .if_end@12:
    LDX   GUARD_LOC_ROW
-   LDA   GUARD_LOC_COL
+   LDY   GUARD_LOC_COL
    STX   GAME_ROWNUM
-   STA   GAME_COLNUM
+   STY   GAME_COLNUM
    LDA   LEVEL_BG@lo,X
    STA   __local_guard_drop_gold__1
    LDA   LEVEL_BG@hi,X
    STA   __local_guard_drop_gold__2
-   LDY   GUARD_LOC_COL
    LDA   (__local_guard_drop_gold__1),Y
    BNE   .if_else@14
    LDA   #$07

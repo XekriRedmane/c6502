@@ -104,6 +104,7 @@ Simulation build_sim(const asm_ast::Program& program, const passes::OrderedSymbo
   Simulation sim;
   sim.runtime = build_runtime(layout_of(slot_symbols));
   std::map<std::string, std::int64_t> extra = sim.runtime.symbols;
+  extra["__ssp_init"] = kSspInit;
   for (const auto& [name, addr] : slot_symbols) extra[name] = addr;
   AssembledProgram assembled = assemble(program, origin, extra);
   const auto main = assembled.symbols.find("main");
@@ -158,7 +159,11 @@ Simulation build_linked_sim(std::string_view exe_bytes, std::int64_t origin) {
   return sim;
 }
 
-std::map<std::string, std::int64_t> runtime_defsyms() { return build_runtime().symbols; }
+std::map<std::string, std::int64_t> runtime_defsyms() {
+  std::map<std::string, std::int64_t> out = build_runtime().symbols;
+  out["__ssp_init"] = kSspInit;
+  return out;
+}
 
 std::vector<std::string> defsym_args() {
   std::vector<std::string> out;

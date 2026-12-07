@@ -58,6 +58,7 @@ __local_f0__10	EQU	$9D
 ; item g0 section=.data local=false zero=false
 ; item g1 section=.data local=false zero=false
 ; runtime hargs_size=32 hargs_need=25
+; soft_stack
 ; @zp-link-meta-end
 
 ssum:

@@ -780,6 +780,7 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; item pass_params_and_return_in_mem section=.text local=false zero=false
 ; item return_struct_with_union section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
+; soft_stack
 ; @zp-link-meta-end
 
 return_one_double:

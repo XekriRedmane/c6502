@@ -36,6 +36,8 @@ struct EmitArgs {
   // program. Without it the output has no metadata block.
   std::optional<LinkMetadata> meta;
   std::map<std::string, NameSet, std::less<>> preferred_symbols;
+  // The functions that reset the stacks, for `apply_stack_resets`.
+  NameSet stack_resets;
 };
 
 // What a run gives: the text, the functions the region made, and the
@@ -61,12 +63,28 @@ struct OptimizedProgram {
   WrittenSlots coalesced_params;
   std::vector<NewFunction> new_functions;
   std::vector<ZpObjectMeta> zp_records;
+  // What `moves_ssp` returns for `prog`.
+  bool soft_stack = false;
 };
+
+// Returns whether a function of `prog` moves SSP, which a frame or
+// arguments passed on the soft stack do.
+bool moves_ssp(const asm_ast::Program& prog);
+
+// Returns `prog` with a `ResetStack` first in each function of `resets`,
+// the functions whose bodies start with `__c6502_reset_stack()`. It runs
+// after every pass, so that none meets the reset or moves code ahead of
+// it. The reset sets SSP too when `soft_stack` is set. Without -O
+// `soft_stack` is always set. With -O it is set when the unit moves SSP,
+// and the link metadata names the functions whose reset leaves SSP
+// alone, so that the linker can reject a program in which another unit
+// moves SSP.
+asm_ast::Program apply_stack_resets(asm_ast::Program prog, const NameSet& resets, bool soft_stack);
 
 // Runs the end of `optimized_asm` on `prog`, the program after
 // `synthesize_prologue`: the region, `link_records`, `place_zp_globals`,
-// and `check_shares`. The simulator harness assembles the program it
-// gives.
+// `apply_stack_resets`, and `check_shares`. The simulator harness
+// assembles the program it gives.
 OptimizedProgram optimized_program(asm_ast::Program prog, const AsmContext& ctx,
                                    const RegionArgs& region, const ZpGlobals& zp,
                                    const HelperFootprints& footprints);
@@ -79,8 +97,9 @@ EmitResult optimized_text(asm_ast::Program prog, const AsmContext& ctx, const Re
 
 // Runs the rest of code generation without `-O` on `prog`, the program
 // after `replace_pseudoregisters`: the unoptimized fixed point and long
-// branches (`unoptimized_region`), `place_zp_globals`, `lower_to_asm2`,
-// the link metadata when `args.meta` is given, and `emit_program`.
+// branches (`unoptimized_region`), `place_zp_globals`,
+// `apply_stack_resets`, `lower_to_asm2`, the link metadata when
+// `args.meta` is given, and `emit_program`.
 EmitResult unoptimized_text(asm_ast::Program prog, const AsmContext& ctx,
                             const SymbolAddrs& zp_addrs, const EmitArgs& args);
 

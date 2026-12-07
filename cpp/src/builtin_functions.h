@@ -17,6 +17,7 @@ namespace c6502::builtin_functions {
 inline constexpr std::string_view kBcdAdd = "__c6502_bcd_add";
 inline constexpr std::string_view kBcdSub = "__c6502_bcd_sub";
 inline constexpr std::string_view kBinToBcd = "__c6502_bin_to_bcd";
+inline constexpr std::string_view kResetStack = "__c6502_reset_stack";
 
 // C23's bit and byte utilities (§7.18), in the standard's order.
 const std::vector<std::string_view>& stdbit_operations();

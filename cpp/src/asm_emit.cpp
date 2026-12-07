@@ -52,7 +52,8 @@
 //     `PHP`, and `PullStatus` is `PLP`.
 //   * `SetDecimal` is `SED` and `ClearDecimal` is `CLD`, which only the
 //     expansion of a packed BCD `DecimalArith` makes.
-//   * `StackPointerToX` is `TSX`, which only two runtime helpers write.
+//   * `StackPointerToX` is `TSX`, which only two runtime helpers write,
+//     and `XToStackPointer` is `TXS`, which only a stack reset writes.
 //   * `InlineBytes` follows a `JSR` to a function with an
 //     `[[c6502::inline_string]]` parameter, and is the string's bytes as
 //     `dc.b` lines, as a `StringInit` is.
@@ -1078,6 +1079,8 @@ Lines Emitter::instruction(const ir::Type_instruction& instr) const {
       return {instr_line("CLD")};
     case ir::Kind_instruction::StackPointerToX:
       return {instr_line("TSX")};
+    case ir::Kind_instruction::XToStackPointer:
+      return {instr_line("TXS")};
     case ir::Kind_instruction::InlineBytes: {
       std::vector<int> bytes;
       for (const std::uint32_t c : pyrepr::code_points(std::get<ir::InlineBytes>(instr).bytes)) {

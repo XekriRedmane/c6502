@@ -286,6 +286,9 @@ class TypeChecker {
   // The name of the inline-string parameter of the function whose body
   // is checked, or none.
   std::optional<std::string> inline_param_name;
+  // The `__c6502_reset_stack()` that starts the body being checked, the
+  // one place the builtin may be called, or null.
+  const c99_ast::FunctionCall* reset_call = nullptr;
 
   void push_tag_scope();
   void pop_tag_scope();

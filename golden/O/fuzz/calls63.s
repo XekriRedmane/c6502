@@ -114,6 +114,7 @@ __local_ssum__s_1	EQU	$0211
 ; item __zp_init section=.text local=false zero=false
 ; zp g0 size=4 at=auto def=true init=$40,$00,$00,$00 weight=29
 ; runtime hargs_size=32 hargs_need=20
+; soft_stack
 ; @zp-link-meta-end
 
 ssum:

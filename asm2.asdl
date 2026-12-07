@@ -92,6 +92,8 @@ module ASM2 {
         | LoadAddress(operand src, operand dst)
         | Comment(string text)
         | Blank
+        -- TXS, which only the expansion of asm `ResetStack` writes.
+        | XToStackPointer
 
     operand = Imm(int value) | Reg(reg)
             | Stack(int offset) | Frame(int offset)

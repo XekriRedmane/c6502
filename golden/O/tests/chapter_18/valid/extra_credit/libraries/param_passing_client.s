@@ -745,6 +745,7 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; call main -> pass_xmm_union_in_memory
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
+; soft_stack
 ; @zp-link-meta-end
 
 main:

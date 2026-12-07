@@ -9,9 +9,10 @@ program's own names can't collide with them. A program can't declare
 one of them, and can't use one as a value, such as by taking its
 address.
 
-The three builtins this document describes work with packed BCD in
-the 6502's decimal mode. The functions of C23's `<stdbit.h>` are
-builtins too, named `__c6502_stdc_...`, and
+Three of the builtins this document describes work with packed BCD in
+the 6502's decimal mode, and the fourth makes a function into a place
+that the program restarts at, from any depth of calls. The functions
+of C23's `<stdbit.h>` are builtins too, named `__c6502_stdc_...`, and
 [stdbit.md](stdbit.md) describes them.
 
 | Builtin | Computes |
@@ -19,9 +20,11 @@ builtins too, named `__c6502_stdc_...`, and
 | `__c6502_bcd_add(a, b)` | `a + b` in packed BCD |
 | `__c6502_bcd_sub(a, b)` | `a - b` in packed BCD |
 | `__c6502_bin_to_bcd(x)` | the 16-bit `x` as five packed BCD digits |
+| `__c6502_reset_stack()` | nothing, and empties both stacks at its function's entry |
 
-The first two are described up to "Limits", and the third under
-"Converting a number to packed BCD".
+The first two are described up to "Limits", the third under
+"Converting a number to packed BCD", and the fourth under "Restarting
+at a function".
 
 ## Packed BCD
 
@@ -442,3 +445,114 @@ print_number:
 Shifting the whole `uint32_t` left by 4 for each digit reads more
 simply, but a 32-bit shift by 4 calls the helper `asl32`, and the
 function grows to 107 bytes.
+
+## Restarting at a function
+
+A game often goes back to its main loop or its title screen from deep
+inside a command, and drops every call it was in. In assembly that's
+`LDX #$FF`, `TXS`, and a `JMP` to the loop. In C, the loop's function
+starts with `__c6502_reset_stack()`, and any code restarts the loop
+by calling the function.
+
+```c
+[[noreturn]] void main_loop(void) {
+    __c6502_reset_stack();
+    for (;;) {
+        do_command(read_key());
+    }
+}
+```
+
+The call sits at the function's entry so that every way into the
+function empties the stacks, the first entry and each restart alike.
+The function sets S to `$FF`, and, when the program uses the soft
+stack, sets the soft stack pointer back to where the startup code put
+it, before it runs anything else. The
+callers' return addresses, frames, and arguments are then gone, and
+none of the callers runs again. Under `-O`, a call of the function is
+a `JMP`, as a call of any `[[noreturn]]` function without arguments
+is. Without `-O` it's a `JSR`, whose return address the reset
+discards.
+
+### What the compiler rejects
+
+| Mistake | Why it's an error |
+|---|---|
+| The call anywhere but as the first statement of a function's body, including inside a cast or another expression | The reset has to come before the function uses either stack, or it would discard the function's own frame. |
+| A call with arguments | There's nothing to pass. |
+| A function that isn't declared `[[noreturn]]` by any of its declarations | The code after a call of the function never runs, and the compiler treats a call as abandoning its caller only when the callee is declared `[[noreturn]]`. |
+| A function that returns a value | It has no caller to give the value to. |
+| A function with parameters | Its callers can pass the arguments on the soft stack, which the reset discards before the function reads them. |
+| A path through the function that reaches a `return` or the end of its body | The reset discarded the return address that the `RTS` would pop, so the `RTS` would continue after whatever address the bytes at `$0100` and `$0101` hold. Each path has to end in an endless loop or in a call of a `[[noreturn]]` function. A loop counts as endless only when its condition is a constant, such as `for (;;)` or `while (1)`. |
+| A link of a unit whose reset leaves SSP alone with a unit that moves SSP | See below. |
+
+The last rule is checked by the linker, and the others by the
+compiler.
+
+### What the reset sets
+
+`LDX #$FF` and `TXS` empty the hardware stack, which leaves X at
+`$FF`.
+
+When the program uses the soft stack, the reset also stores
+`__ssp_init` into SSP, which takes four more instructions and eight
+more bytes through A. `__ssp_init` is the value that the startup code
+gives SSP. The program defines it with `--defsym` or in its linker
+script, and the simulator's links define it as `$7FFF`. Whether the
+reset sets SSP depends on the unit that holds the function.
+
+- Without `-O`, the reset always sets SSP, since every function with
+  a frame or arguments keeps them on the soft stack.
+- With `-O`, the reset sets SSP when a function of the unit has a
+  frame on the soft stack or passes arguments on it ("Which functions
+  qualify" in [calling_conventions.md](calling_conventions.md) lists
+  when a function does). A program whose functions all use zp_abi never
+  moves SSP, so its reset is the two instructions, and the program
+  needn't define `__ssp_init`. The unit's link metadata names each
+  function whose reset leaves SSP alone, and the linker rejects a
+  program in which another unit compiled by c6502 moves SSP. A
+  hand-written assembly file that moves SSP carries no metadata, so
+  the linker's check doesn't cover it.
+
+FP isn't set. A function with a frame saves FP and sets it in its
+prologue, which runs after the reset, and that's the only state of FP
+the compiled code reads.
+
+### What the reset leaves alone
+
+- The decimal flag and the interrupt disable flag keep the values
+  they had at the call. Compiled code runs correctly only with the
+  decimal flag clear, and the BCD builtins clear it again before any
+  call can run (see "The decimal flag"). A restart from an interrupt handler leaves
+  interrupts masked, as the 6502 masked them on taking the interrupt,
+  since the `RTI` that would unmask them never runs. A program that
+  restarts from a handler has to unmask interrupts itself, such as by
+  calling an assembly routine that runs `CLI`.
+- A and Y hold whatever they held at the call, and A holds `__ssp_init`'s
+  high byte when the reset sets SSP. Compiled code reads no register
+  at a function's entry other than its parameters, and the function
+  has none.
+- Static objects, zero-page globals, and the zero-page bytes of the
+  abandoned functions keep their values. The bytes of page 1 below
+  the new S keep the abandoned return addresses until the stack grows
+  over them again.
+
+### How the rest of the compiler treats the restart
+
+A call of the function is a call of a `[[noreturn]]` function without
+arguments, which the compiler already takes to abandon its caller.
+Under `-O`, the code after the call is dropped, and liveness ends at
+the call, so no value of the caller is kept for after it. The call
+graph leaves the call out, so the function and its callers can share
+zero-page bytes, and a restart of a function that's still running
+isn't recursion. The link metadata leaves the call out too, for the
+same reason.
+
+The reset itself goes into the function after every optimization
+pass, as the first instruction, ahead of the prologue. No pass runs
+on it, so none can move code ahead of it or into another function,
+and with `C6502_CHECK_IR=1` a check rejects a reset anywhere else.
+
+The TAC interpreter drops every frame of the call when the function
+is entered and runs it as the only frame, so a program that restarts
+many times doesn't reach the interpreter's depth limit.

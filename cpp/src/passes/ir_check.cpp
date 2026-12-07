@@ -425,6 +425,9 @@ std::vector<std::string> asm_problems(const asm1::Function& fn, bool pseudos, bo
         k == asm1::Kind_instruction::StackPointerToX) {
       problems.push_back(constructor_name(instr) + " outside a runtime helper");
     }
+    if (k == asm1::Kind_instruction::ResetStack && &instr != &fn.instructions.front()) {
+      problems.push_back("ResetStack after the function's first instruction");
+    }
     if (const auto* call = asdl::as<asm1::Call>(instr); call != nullptr && call->inline_string) {
       const std::string& s = *call->inline_string;
       if (s.empty() || s.back() != '\0' || s.find('\0') != s.size() - 1) {

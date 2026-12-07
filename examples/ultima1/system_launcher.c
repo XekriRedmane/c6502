@@ -27,9 +27,9 @@
       from the addresses the linker gives (__page1_load and
       __mlib_load) as the original copies them from PAGE1_SRC and
       MLIB_SRC.
-    - SYS_INIT masks interrupts and sets the stack pointer to $FF,
-      which C can't do. ProDOS starts a system program with interrupts
-      as it left them, and the stack pointer wherever it was.
+    - SYS_INIT masks interrupts (SEI) before it resets the 6502 stack,
+      and C can't mask them. ProDOS starts a system program with
+      interrupts as it left them.
     - PRINT_INLINE prints the text that follows its JSR, and
       print_inline takes the text as its argument.
     - SYS_INIT, SYS_BANNER, SYS_INSTALL, and SYS_STARTUP fall into each
@@ -89,7 +89,7 @@ extern uint8_t __mlib_load[], __mlib_load_end[], __mlib_start[];
 }
 
 /* Stops the machine by jumping to the warm-reset vector. */
-[[c6502::section(".text.page1")]] void go_reset(void)
+[[noreturn, c6502::section(".text.page1")]] void go_reset(void)
 {
     mlib_jump_to(RESET_VEC);
 }
@@ -99,7 +99,7 @@ static const char startup_error [[c6502::section(".rodata.page1")]][] =
 
 /* Runs the startup file. If it can't be loaded, or it returns, shows
  * the library's error code and stops the machine. */
-[[c6502::section(".text.page1")]] void launch_intro(void)
+[[noreturn, c6502::section(".text.page1")]] void launch_intro(void)
 {
     uint8_t err = mlib_brun(sys_header.startup_path);
     MON_TABV(15);
@@ -160,7 +160,7 @@ static void sys_install(void)
  * relative, saves the startup pathname in SAVED_PATH, and runs the
  * startup file. With no startup pathname, it prints "Can't find a
  * startup file." and stops the machine. */
-static void sys_startup(void)
+[[noreturn]] static void sys_startup(void)
 {
     uint8_t len = sys_header.startup_length;
     if (len == 0) {
@@ -168,7 +168,6 @@ static void sys_startup(void)
         MON_CH = 6;
         print_inline("Can't find a startup file.\r");
         go_reset();
-        return;
     }
     sys_header.startup_path[len] = 0;
     mli_call(MLI_GET_PREFIX);
@@ -201,8 +200,9 @@ static void sys_startup(void)
  * startup file. It has external linkage so that -O doesn't inline it
  * into sys_entry, which has to be a JMP of three bytes for the system
  * file header to start at $2003. */
-void sys_init(void)
+[[noreturn]] void sys_init(void)
 {
+    __c6502_reset_stack();
     GP_IVERSION = 0x00;
     GP_IBAKVER = 0x01;
     MON_COUT(0x15);    /* Ctrl-U turns the 80-column firmware off */

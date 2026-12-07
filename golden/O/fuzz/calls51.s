@@ -40,6 +40,7 @@ __local_ssum__s_1	EQU	$87
 ; zp g1 size=1 at=auto def=true init=$3B weight=33
 ; zp g2 size=4 at=auto def=true init=$41,$00,$00,$00 weight=19
 ; runtime hargs_size=32 hargs_need=22
+; soft_stack
 ; @zp-link-meta-end
 
 ssum:

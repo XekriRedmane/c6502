@@ -98,6 +98,11 @@ struct LinkMetadata {
   std::vector<ItemMeta> items;
   std::vector<SlotShare> shares;
   std::vector<SplitMeta> splits;
+  // Whether the unit's code moves SSP, and the functions whose stack
+  // reset leaves SSP alone because the unit's code doesn't move it. The
+  // linker rejects a program that has both, in any of its units.
+  bool soft_stack = false;
+  std::vector<std::string> hardware_resets;
 };
 
 // Returns the metadata block as lines of the output, each a comment

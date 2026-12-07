@@ -102,6 +102,10 @@ struct FunAttr {
   std::vector<std::optional<asdl::Int>> param_zeropage;
   bool returns_bool = false;
   bool noreturn = false;
+  // Whether the definition's body starts with `__c6502_reset_stack()`,
+  // so that the function's entry resets the stacks and every call of it
+  // is a restart (docs/builtins.md).
+  bool reset_stack = false;
   bool operator==(const FunAttr&) const = default;
 };
 

@@ -3033,6 +3033,42 @@ Phi read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Phi>) {
   return read_body_Phi(r);
 }
 
+void write(::c6502::asdl::Writer& w, const ResetStack& v) {
+  w.write_name("ResetStack");
+  w.open();
+  w.write_bool(v.soft_stack);
+  w.close();
+}
+
+static ResetStack read_body_ResetStack(::c6502::asdl::Reader& r) {
+  r.open();
+  bool f0 = r.read_bool();
+  r.close();
+  return ResetStack{std::move(f0)};
+}
+
+void repr(std::string& out, const ResetStack& v) {
+  out += "ResetStack(";
+  out += "soft_stack=";
+  out += v.soft_stack ? "True" : "False";
+  out += ")";
+}
+
+void pretty(std::string& out, const ResetStack& v, int depth) {
+  out += "ResetStack(";
+  newline(out, depth + 1);
+  out += "soft_stack=";
+  out += v.soft_stack ? "True" : "False";
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+ResetStack read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<ResetStack>) {
+  r.expect_name("ResetStack");
+  return read_body_ResetStack(r);
+}
+
 void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
   switch (v.index()) {
     case 0:
@@ -3133,6 +3169,9 @@ void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
       return;
     case 32:
       write(w, *std::get_if<32>(&v));
+      return;
+    case 33:
+      write(w, *std::get_if<33>(&v));
       return;
   }
 }
@@ -3238,6 +3277,9 @@ void repr(std::string& out, const Type_instruction& v) {
     case 32:
       repr(out, *std::get_if<32>(&v));
       return;
+    case 33:
+      repr(out, *std::get_if<33>(&v));
+      return;
   }
 }
 
@@ -3342,6 +3384,9 @@ void pretty(std::string& out, const Type_instruction& v, int depth) {
     case 32:
       pretty(out, *std::get_if<32>(&v), depth);
       return;
+    case 33:
+      pretty(out, *std::get_if<33>(&v), depth);
+      return;
   }
 }
 
@@ -3436,6 +3481,9 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
       }
       if (name == "SetDecimal") {
         return read_body_SetDecimal(r);
+      }
+      if (name == "ResetStack") {
+        return read_body_ResetStack(r);
       }
       break;
     case 11:

@@ -22,6 +22,49 @@ using K = ir::Kind_data_type;
 
 std::string kw_of(bool is_union) { return is_union ? "union" : "struct"; }
 
+// Returns the `__c6502_reset_stack()` that is the first statement of
+// `body`, or null.
+const ir::FunctionCall* leading_reset_call(const ir::Type_block& body) {
+  const auto& items = std::get<ir::Block>(body).block_item;
+  if (items.empty()) {
+    return nullptr;
+  }
+  const auto* s = std::get_if<ir::S>(&items.front());
+  if (s == nullptr) {
+    return nullptr;
+  }
+  const auto* e = std::get_if<ir::Expression>(&*s->statement);
+  if (e == nullptr) {
+    return nullptr;
+  }
+  const auto* call = std::get_if<ir::FunctionCall>(&e->exp);
+  if (call == nullptr || call->name != builtin_functions::kResetStack) {
+    return nullptr;
+  }
+  return call;
+}
+
+// Throws unless the function `name` of type `ftype`, whose body starts
+// with `__c6502_reset_stack()`, is a `[[noreturn]] void name(void)`. A
+// call of it never comes back, since the reset discards its return
+// address, and it takes no arguments, since the reset also discards the
+// soft stack that a caller passes them on.
+void check_reset_function(const std::string& name, const ir::FunType& ftype, const FunAttr& attrs) {
+  const std::string head = pyrepr::string(name) + " starts with __c6502_reset_stack(), which " +
+                           "resets the stacks at its entry and makes every call of it a " +
+                           "restart that discards its callers, so ";
+  if (!is_void(*ftype.ret)) {
+    fail(head + "it has no caller to return a value to, and has to return void");
+  }
+  if (!ftype.params.empty()) {
+    fail(head + "it can't take parameters, whose arguments its callers pass on the soft stack "
+                "that the reset discards");
+  }
+  if (!attrs.noreturn) {
+    fail(head + "it has to be declared `[[noreturn]]`");
+  }
+}
+
 const std::string& tag_of(const Type& t) {
   if (const auto* s = std::get_if<ir::Structure>(&t)) {
     return s->tag;
@@ -448,16 +491,25 @@ void TypeChecker::check_function_decl(ir::Type_function_decl& fd) {
     symbols.insert_or_assign(p_name,
                              Symbol{.type = p_type, .attrs = LocalAttr{.register_ = !p_reg.empty()}});
   }
+  const ir::FunctionCall* reset = leading_reset_call(**fd.body);
+  if (reset != nullptr) {
+    auto& attrs = std::get<FunAttr>(symbols.find(fd.name)->attrs);
+    check_reset_function(fd.name, ftype, attrs);
+    attrs.reset_stack = true;
+  }
   std::optional<Type> saved = return_type;
   const bool saved_carry = carry_return;
   return_type = *ftype.ret;
   carry_return = fd.carry_return;
   const std::optional<std::string> saved_inline = inline_param_name;
   inline_param_name = inline_param;
+  const ir::FunctionCall* saved_reset = reset_call;
+  reset_call = reset;
   push_tag_scope();
   check_block(**fd.body);
   pop_tag_scope();
   check_inline_string_forwards(fd);
+  reset_call = saved_reset;
   inline_param_name = saved_inline;
   return_type = std::move(saved);
   carry_return = saved_carry;
@@ -613,7 +665,8 @@ void TypeChecker::add_or_merge_function(const std::string& name, const ir::FunTy
                                                          .preserves = std::move(preserves),
                                                          .section = section,
                                                          .param_zeropage = std::move(param_zeropage),
-                                                         .noreturn = merged_noreturn}});
+                                                         .noreturn = merged_noreturn,
+                                                         .reset_stack = prior->reset_stack}});
 }
 
 Type TypeChecker::check_call_args(std::optional<Type>& call_type, std::string_view label,
@@ -675,6 +728,13 @@ Type TypeChecker::check_builtin_call(ir::FunctionCall& exp) {
   }
   if (bf::find_stdbit_builtin(exp.name) != nullptr) {
     return check_stdbit_call(exp);
+  }
+  if (exp.name == bf::kResetStack) {
+    if (&exp != reset_call) {
+      fail("__c6502_reset_stack() can only be the first statement of a function's body, since it "
+           "resets the stacks at the function's entry, before the function has used either");
+    }
+    return ir::Void{};
   }
   throw InternalError("no type rule for builtin " + exp.name);
 }

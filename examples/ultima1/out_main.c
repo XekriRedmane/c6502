@@ -10,10 +10,10 @@
     Departures from the original:
 
     - OUT_MAIN resets the 6502 stack (LDX #$FF; TXS) on every lap, so
-      that a command can leave with JMP OUT_MAIN from any depth, which
-      C can't do. Here the turn loop is a loop, and cmd_cast() returns
-      false where CMD_CAST jumps back to OUT_MAIN, which skips the
-      world's turn.
+      that a command can leave with JMP OUT_MAIN from any depth. Here
+      out_main() resets the stack only at its entry, and its laps are a
+      loop. cmd_cast() calls out_main() where CMD_CAST jumps back to
+      OUT_MAIN, which skips the world's turn.
     - OUT_MAIN dispatches a command through a JSR whose operand it
       copies from CMD_TBL. Here the dispatch is a switch, and CMD_TBL
       is its cases.
@@ -36,7 +36,6 @@
 #include "out.h"
 
 static void resurrect(void);
-[[noreturn]] static void out_main(void);
 
 /* Takes up the outdoors where the player left them, moves the packed
  * map out of the way and expands the current continent, and starts
@@ -77,9 +76,7 @@ static void cmd_quit(void)
     clr_eol();
 }
 
-/* Runs command cmd, and returns whether the world takes its turn
- * after it. */
-static bool dispatch(uint8_t cmd)
+static void dispatch(uint8_t cmd)
 {
     switch (cmd) {
     case CMD_NORTH:
@@ -108,7 +105,8 @@ static bool dispatch(uint8_t cmd)
         cmd_board();
         break;
     case CMD_CAST:
-        return cmd_cast();
+        cmd_cast();
+        break;
     case CMD_ENTER:
         cmd_enter();
         break;
@@ -139,15 +137,16 @@ static bool dispatch(uint8_t cmd)
         query_mark();
         break;
     }
-    return true;
 }
 
-/* The turn loop. Each lap prints the prompt and waits for a key. A key
- * runs its command, and a turn that passes with none costs the idle
- * price. Either way the world then takes its turn. A player with no
- * hits or no food dies and is resurrected. */
-[[noreturn]] static void out_main(void)
+/* The turn loop, which a command restarts by calling out_main(). Each
+ * lap prints the prompt and waits for a key. A key runs its command,
+ * and a turn that passes with none costs the idle price. Either way the
+ * world then takes its turn. A player with no hits or no food dies and
+ * is resurrected. */
+[[noreturn]] void out_main(void)
 {
+    __c6502_reset_stack();
     for (;;) {
         msg_print("|\x0E");
         player_tile_set();
@@ -169,8 +168,9 @@ static bool dispatch(uint8_t cmd)
             }
             uint8_t cmd = get_command(key);
             /* "Huh?" still costs a turn. */
-            if (cmd == CMD_NONE || dispatch(cmd))
-                turn_pass();
+            if (cmd != CMD_NONE)
+                dispatch(cmd);
+            turn_pass();
             break;
         }
     }

@@ -66,6 +66,7 @@ __local_f4__py	EQU	$8A
 ; zp g1 size=4 at=auto def=true init=$59,$00,$00,$00 weight=38
 ; zp g0 size=4 at=auto def=true init=$87,$00,$00,$00 weight=22
 ; runtime hargs_size=32 hargs_need=22
+; soft_stack
 ; @zp-link-meta-end
 
 rec:

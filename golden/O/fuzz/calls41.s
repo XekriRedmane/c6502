@@ -27,6 +27,7 @@ __local_f5__5	EQU	$85
 ; item __zp_init section=.text local=false zero=false
 ; zp g0 size=2 at=auto def=true init=$2A,$00 weight=8
 ; runtime hargs_size=32 hargs_need=26
+; soft_stack
 ; @zp-link-meta-end
 
 f5:

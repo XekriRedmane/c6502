@@ -22,6 +22,7 @@ using Instrs = std::vector<out::Type_instruction>;
 
 constexpr const char* kSsp = "SSP";
 constexpr const char* kFp = "FP";
+constexpr const char* kSspInit = "__ssp_init";
 
 class FrameSize {
  public:
@@ -493,6 +494,15 @@ void instruction(const in::Type_instruction& instr, Instrs& outs) {
       return;
     case in::Kind_instruction::Phi:
       throw CompileError("TypeError", "asm_to_asm2: Phi node leaked past SSA destruction");
+    case in::Kind_instruction::ResetStack:
+      // `__ssp_init` is the value the startup code gives SSP, so its
+      // "address" is the value to store.
+      outs.push_back(out::Mov{.src = imm(0xFF), .dst = reg_x()});
+      outs.push_back(out::XToStackPointer{});
+      if (std::get<in::ResetStack>(instr).soft_stack) {
+        outs.push_back(out::LoadAddress{.src = data(kSspInit, 0), .dst = data(kSsp, 0)});
+      }
+      return;
   }
   throw InternalError("unexpected instruction");
 }

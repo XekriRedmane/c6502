@@ -261,6 +261,13 @@ module ASM {
         -- `asm_to_asm2`, `replace_pseudoregisters`, and the
         -- in-process sim assembler all reject them.
         | Phi(operand dst, asm_phi_arg* args)
+        -- The reset at the entry of a function whose body starts with
+        -- `__c6502_reset_stack()`, which is `LDX #$FF; TXS`, and with
+        -- `soft_stack` the stores of `__ssp_init` into SSP. Code
+        -- generation puts it first in the function after every pass
+        -- has run, so that no pass meets it, and `ir_check.check_asm`
+        -- rejects it anywhere else.
+        | ResetStack(bool soft_stack)
     asm_phi_arg = AsmPhiArg(identifier pred_label, operand source)
 
     -- Pseudo(name, offset): a stand-in operand minted by tac_to_asm

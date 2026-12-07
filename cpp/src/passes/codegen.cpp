@@ -1,5 +1,6 @@
 #include "passes/codegen.h"
 
+#include <algorithm>
 #include <utility>
 
 #include "asm_emit.h"
@@ -26,6 +27,33 @@ OrderedSymbolAddrs merged_symbol_addrs(OrderedSymbolAddrs first, const OrderedSy
   return first;
 }
 
+bool moves_ssp(const asm_ast::Program& prog) {
+  for (const auto& tl : prog.top_level) {
+    const auto* fn = std::get_if<asm_ast::Function>(&tl);
+    if (fn == nullptr) {
+      continue;
+    }
+    for (const auto& instr : fn->instructions) {
+      const auto* p = std::get_if<asm_ast::FunctionPrologue>(&instr);
+      if ((p != nullptr && p->arg_bytes + p->local_bytes != 0) ||
+          std::holds_alternative<asm_ast::AllocateStack>(instr)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+asm_ast::Program apply_stack_resets(asm_ast::Program prog, const NameSet& resets, bool soft_stack) {
+  for (auto& tl : prog.top_level) {
+    auto* fn = std::get_if<asm_ast::Function>(&tl);
+    if (fn != nullptr && resets.contains(fn->name)) {
+      fn->instructions.insert(fn->instructions.begin(), asm_ast::ResetStack{.soft_stack = soft_stack});
+    }
+  }
+  return prog;
+}
+
 OptimizedProgram optimized_program(asm_ast::Program prog, const AsmContext& ctx,
                                    const RegionArgs& region, const ZpGlobals& zp,
                                    const HelperFootprints& footprints) {
@@ -35,6 +63,8 @@ OptimizedProgram optimized_program(asm_ast::Program prog, const AsmContext& ctx,
   out.new_functions = std::move(r.new_functions);
   out.zp_records = link_records(r.prog, zp);
   out.prog = place_zp_globals(std::move(r.prog), zp, footprints);
+  out.soft_stack = moves_ssp(out.prog);
+  out.prog = apply_stack_resets(std::move(out.prog), region.stack_resets, out.soft_stack);
   ir_check::check_asm(out.prog, "the -O pipeline");
   check_shares(out.prog, region.shares);
   return out;
@@ -81,6 +111,11 @@ EmitResult optimized_text(asm_ast::Program prog, const AsmContext& ctx, const Re
     }
   }
   meta.items = section_items(out.asm_prog, sections);
+  meta.soft_stack = r.soft_stack;
+  if (!r.soft_stack) {
+    meta.hardware_resets.assign(region.stack_resets.begin(), region.stack_resets.end());
+    std::sort(meta.hardware_resets.begin(), meta.hardware_resets.end());
+  }
   asm_emit::EmitOptions options;
   options.zp_slot_symbols = merged_symbol_addrs(emit_slot_symbols, args.equs);
   options.link_metadata_lines = format_metadata(meta);
@@ -93,7 +128,8 @@ EmitResult unoptimized_text(asm_ast::Program prog, const AsmContext& ctx,
                             const SymbolAddrs& zp_addrs, const EmitArgs& args) {
   asm_ast::Program unplaced = unoptimized_region(std::move(prog), ctx, zp_addrs);
   EmitResult out;
-  out.asm_prog = place_zp_globals(unplaced, args.zp, args.footprints);
+  out.asm_prog = apply_stack_resets(place_zp_globals(unplaced, args.zp, args.footprints),
+                                    args.stack_resets, /*soft_stack=*/true);
   ir_check::check_asm(out.asm_prog, "the pipeline");
   out.asm2_prog = lower_to_asm2(out.asm_prog);
   asm_emit::EmitOptions options;
@@ -103,6 +139,7 @@ EmitResult unoptimized_text(asm_ast::Program prog, const AsmContext& ctx,
     meta.items = section_items(out.asm_prog, args.sections);
     meta.zp_objects = link_records(unplaced, args.zp);
     meta.hargs_need = hargs_need(out.asm_prog, args.footprints);
+    meta.soft_stack = moves_ssp(out.asm_prog);
     options.link_metadata_lines = format_metadata(meta);
   }
   out.text = asm_emit::emit_program(out.asm2_prog, ctx.layout, options);

@@ -162,15 +162,14 @@ class Reducer {
   // Reduces the values of the loop with `header` and `body`, and
   // returns whether it changed anything.
   bool reduce_loop(int header, const PyIntSet& body);
-  // Gives each byte the loop with `header` and `body` computes as a
-  // byte induction variable plus a loop-invariant byte that isn't a
-  // constant a variable of its own, stepped beside the induction
-  // variable, and returns whether it changed anything.
+  // Reduces the bytes of the loop with `header` and `body` that
+  // `reduce_byte_induction` describes, and returns whether it changed
+  // anything.
   bool reduce_byte_loop(int header, const PyIntSet& body);
 
  private:
   // The preheader, latch, and header of a loop with one of each, and
-  // the end of the header's Phis.
+  // the index of the header's first instruction after its Phis.
   struct Shape {
     BasicBlock* pre = nullptr;
     BasicBlock* latch = nullptr;
@@ -964,9 +963,10 @@ bool Reducer::reduce_loop(int header, const PyIntSet& body) {
   return true;
 }
 
-// The byte form of `affine`: a byte that is a byte induction variable,
-// plus or minus loop-invariant bytes. Everything is modulo 256, so the
-// form holds whatever the values wrap to.
+// Returns the form that `affine` returns for the byte `name`, when the
+// byte is a byte induction variable or its negation, plus or minus
+// loop-invariant bytes. The form is computed modulo 256, so it gives the
+// byte's value even where the sum wraps.
 std::optional<Affine> Reducer::byte_affine(const std::string& name) {
   if (const auto it = ivs_.find(name); it != ivs_.end()) {
     return it->second.width == 1 ? std::optional(Affine{.iv = name}) : std::nullopt;
@@ -1033,7 +1033,7 @@ bool Reducer::reduce_byte_loop(int header, const PyIntSet& body) {
   // that isn't a constant, and that something other than the
   // computation of another such byte reads. A form with constants only
   // is `abs+k,X` or one `ADC #k`, which a variable of its own can't
-  // beat. Across a call the new byte sits in a slot, where its start
+  // beat. Across a call the new byte sits in memory, where its start
   // value and its `INC` cost more than the add they replace.
   NameSet chain;
   for (const auto bid : body.items()) {
@@ -1112,8 +1112,8 @@ bool Reducer::reduce_byte_loop(int header, const PyIntSet& body) {
         changed = true;
         continue;
       }
-      // The start value: the form with the induction variable at its
-      // value on entry.
+      // The start value is the form evaluated with the induction
+      // variable at its value on entry.
       std::vector<ir::Type_instruction> code;
       const std::map<std::string, ir::Type_val, std::less<>> saved = cloned_;
       std::optional<ir::Type_val> acc;
@@ -1165,7 +1165,8 @@ bool Reducer::reduce_byte_loop(int header, const PyIntSet& body) {
           .dst = ir::Var{.name = p},
           .args = {ir::PhiArg{.pred_label = shape->pre_label, .source = *acc},
                    ir::PhiArg{.pred_label = shape->latch_label, .source = ir::Var{.name = next}}}});
-      // A stride from 128 up is a subtract, so that one of -1 is `DEY`.
+      // A stride from 128 up is written as a subtract, so that a stride
+      // of -1 becomes a decrement such as `DEY`.
       steps.push_back(stride < 0x80 ? binary(BK::Add, ir::Var{.name = p}, byte_constant(stride),
                                              ir::Var{.name = next})
                                     : binary(BK::Subtract, ir::Var{.name = p},
@@ -1226,10 +1227,10 @@ tac_ast::Function reduce_byte_induction(tac_ast::Function fn, const PassContext&
     return fn;
   }
   // A change shifts the positions that `Reducer` records, as in
-  // `reduce_induction_strength`, so the CFG is built again after each,
-  // and each loop is tried until none changes. A root that a change
-  // replaces reads the new variable, which is an induction variable
-  // itself, so it isn't a root again and the search ends.
+  // `reduce_induction_strength`, so the CFG is built again after each
+  // change, and the loops are tried until none changes. A root that a
+  // change replaces reads the new variable, which is an induction
+  // variable itself, so it isn't a root again and the search ends.
   for (bool again = true; again;) {
     again = false;
     Cfg cfg = tac_cfg::build_cfg(fn);

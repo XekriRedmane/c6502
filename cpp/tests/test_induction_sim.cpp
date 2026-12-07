@@ -140,8 +140,9 @@ TEST_CASE("induction sim: a counter that counts down") {
 // The byte index `col - 30 + line * 50` of a row of a 2-D table, read in
 // a loop that indexes the screen's row by `col`. The index becomes a
 // byte stepped beside `col`, so the inner loop is `LDA ART,X; STA
-// (row),Y; INX; INY`, where the add of the row's offset to `col - 30`
-// took 13 cycles more on each pass.
+// (row),Y; INY; INX`. Computing the index on each pass would take `TYA;
+// SEC; SBC #$1E; CLC; ADC offset; TAX`, 13 cycles in place of the
+// `INX`'s 2.
 const char* const kTableRow = R"c(
     #include <stdint.h>
     uint8_t ART[4][50];
@@ -170,8 +171,9 @@ TEST_CASE("induction sim: a table row's byte index steps beside the column") {
   CHECK(cycles_per_pass(kTableRow) < 4 * 25);
 }
 
-// A byte index that is a parameter plus the counter, which wraps past
-// 255 back to the start of the table. The stepped byte wraps with it.
+// A byte index that is a parameter plus the counter. With the parameter
+// at 240, the index wraps past 255 to the start of the table, and the
+// stepped byte wraps with it.
 const char* const kOffsetCopy = R"c(
     #include <stdint.h>
     uint8_t buf[256];
@@ -192,8 +194,8 @@ TEST_CASE("induction sim: a byte index that wraps steps beside the counter") {
   CHECK(cycles_per_pass(kOffsetCopy) < 25);
 }
 
-// A byte index that counts down while its counter counts up, a
-// parameter minus the counter.
+// A byte index that is a parameter minus the counter, so that the index
+// counts down while the counter counts up.
 TEST_CASE("induction sim: a byte index that subtracts the counter") {
   const auto [a, b] = both_paths(R"c(
         #include <stdint.h>

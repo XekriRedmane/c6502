@@ -219,6 +219,17 @@ std::size_t count_of(const UseCounts& counts, std::string_view name) {
   return n == nullptr ? 0 : *n;
 }
 
+// Returns `base`, or `base` with a number after it when the symbols hold
+// `base` already, since narrow_byte_range names its truncates
+// `<name>.lo<k>` too.
+std::string fresh_name(const PassContext& ctx, const std::string& base) {
+  std::string name = base;
+  for (int k = 1; ctx.symbols->contains(name); ++k) {
+    name = base + "." + std::to_string(k);
+  }
+  return name;
+}
+
 bool is_safe_op(const ir::Type_binary_operator& op) {
   switch (ir::kind(op)) {
     case BK::Add:
@@ -601,13 +612,13 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
   Instrs pre;
   const std::optional<ir::Type_val> narrow_s1 =
       narrow_operand(bin->src1, *dst_width, *dst_unsigned, env, bin_idx, trunc_idx,
-                     trunc_src->name + ".lo1", ctx, pre);
+                     fresh_name(ctx, trunc_src->name + ".lo1"), ctx, pre);
   if (!narrow_s1) {
     return std::nullopt;
   }
   const std::optional<ir::Type_val> narrow_s2 =
       narrow_operand(bin->src2, *dst_width, *dst_unsigned, env, bin_idx, trunc_idx,
-                     trunc_src->name + ".lo2", ctx, pre);
+                     fresh_name(ctx, trunc_src->name + ".lo2"), ctx, pre);
   if (!narrow_s2) {
     return std::nullopt;
   }

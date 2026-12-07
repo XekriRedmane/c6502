@@ -21,7 +21,6 @@ __local_check__6	EQU	$8C
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
-; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item v0 section=.data local=false zero=false
 ; item v1 section=.data local=false zero=false
@@ -45,9 +44,12 @@ check:
 .sx_done@1:
    STA   HARGS+6
    STA   HARGS+7
-   LDA   v0
-   STA   HARGS
-   JSR   check@run0
+   LDX   #$03
+.check@reroll@0:
+   LDA   v0,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    LDA   v3
    STA   HARGS+4
    LDA   v3+1
@@ -234,9 +236,12 @@ check:
 .sx_done@21:
    STA   __local_check__2
    STA   __local_check__1
-   JSR   check@run0
-   LDA   v0
-   STA   HARGS
+   LDX   #$03
+.check@reroll@1:
+   LDA   v0,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@1
    LDA   #$FF
    STA   HARGS+4
    LDA   #$00
@@ -339,17 +344,6 @@ check:
 .if_end@9:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
-   RTS
-
-check@run0:
-   SUBROUTINE
-
-   LDA   v0+1
-   STA   HARGS+1
-   LDA   v0+2
-   STA   HARGS+2
-   LDA   v0+3
-   STA   HARGS+3
    RTS
 
 main:

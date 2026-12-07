@@ -154,7 +154,7 @@ test_one_double:
    CLC
    LDA   FP
    ADC   #$2D
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -290,7 +290,7 @@ test_one_double:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$29
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -437,7 +437,7 @@ test_has_union_with_double:
    CLC
    LDA   FP
    ADC   #$1D
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -542,7 +542,7 @@ test_has_union_with_double:
    STA   (FP),Y
 .and_end@3:
    TAX
-   LDY   #$19
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -824,7 +824,7 @@ test_has_struct_with_double:
    INY
    STA   (FP),Y
 .and_end@7:
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -834,7 +834,7 @@ test_has_struct_with_double:
    CLC
    LDA   FP
    ADC   #$2F
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -939,7 +939,7 @@ test_has_struct_with_double:
    STA   (FP),Y
 .and_end@5:
    TAX
-   LDY   #$2B
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -1168,7 +1168,7 @@ test_one_int:
    STA   (FP),Y
 .and_end@9:
    TAX
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -1367,7 +1367,7 @@ test_one_int_nested:
    INY
    STA   (FP),Y
 .and_end@15:
-   LDY   #$14
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1377,7 +1377,7 @@ test_one_int_nested:
    CLC
    LDA   FP
    ADC   #$34
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1481,7 +1481,7 @@ test_one_int_nested:
    INY
    STA   (FP),Y
 .and_end@13:
-   LDY   #$22
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1491,7 +1491,7 @@ test_one_int_nested:
    CLC
    LDA   FP
    ADC   #$34
-   LDY   #$24
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1596,7 +1596,7 @@ test_one_int_nested:
    STA   (FP),Y
 .and_end@11:
    TAX
-   LDY   #$30
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -1716,7 +1716,7 @@ test_char_int_mixed:
    CLC
    LDA   FP
    ADC   #$17
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1792,7 +1792,7 @@ test_char_int_mixed:
    STA   (FP),Y
 .and_end@17:
    TAX
-   LDY   #$13
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -1908,7 +1908,7 @@ test_has_union:
    CLC
    LDA   FP
    ADC   #$1A
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1989,7 +1989,7 @@ test_has_union:
    STA   (FP),Y
 .and_end@19:
    TAX
-   LDY   #$16
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -2105,7 +2105,7 @@ test_has_struct_with_ints:
    CLC
    LDA   FP
    ADC   #$1A
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2186,7 +2186,7 @@ test_has_struct_with_ints:
    STA   (FP),Y
 .and_end@21:
    TAX
-   LDY   #$16
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -2500,7 +2500,7 @@ test_two_doubles:
    INY
    STA   (FP),Y
 .and_end@25:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2510,7 +2510,7 @@ test_two_doubles:
    CLC
    LDA   FP
    ADC   #$33
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2609,7 +2609,7 @@ test_two_doubles:
    STA   (FP),Y
 .and_end@23:
    TAX
-   LDY   #$2F
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -2756,7 +2756,7 @@ test_has_xmm_union:
    CLC
    LDA   FP
    ADC   #$4F
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2860,7 +2860,7 @@ test_has_xmm_union:
    INY
    STA   (FP),Y
 .and_end@33:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2870,7 +2870,7 @@ test_has_xmm_union:
    CLC
    LDA   FP
    ADC   #$4F
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2974,7 +2974,7 @@ test_has_xmm_union:
    INY
    STA   (FP),Y
 .and_end@31:
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3119,7 +3119,7 @@ test_has_xmm_union:
    INY
    STA   (FP),Y
 .and_end@29:
-   LDY   #$39
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3260,7 +3260,7 @@ test_has_xmm_union:
    STA   (FP),Y
 .and_end@27:
    TAX
-   LDY   #$4B
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -3438,7 +3438,7 @@ test_dbl_struct:
    CLC
    LDA   FP
    ADC   #$3D
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3573,7 +3573,7 @@ test_dbl_struct:
    INY
    STA   (FP),Y
 .and_end@37:
-   LDY   #$29
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3583,7 +3583,7 @@ test_dbl_struct:
    CLC
    LDA   FP
    ADC   #$3D
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3699,7 +3699,7 @@ test_dbl_struct:
    STA   (FP),Y
 .and_end@35:
    TAX
-   LDY   #$39
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -3877,7 +3877,7 @@ test_has_dbl_struct:
    CLC
    LDA   FP
    ADC   #$3D
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4012,7 +4012,7 @@ test_has_dbl_struct:
    INY
    STA   (FP),Y
 .and_end@41:
-   LDY   #$29
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4022,7 +4022,7 @@ test_has_dbl_struct:
    CLC
    LDA   FP
    ADC   #$3D
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4138,7 +4138,7 @@ test_has_dbl_struct:
    STA   (FP),Y
 .and_end@39:
    TAX
-   LDY   #$39
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -4258,7 +4258,7 @@ test_char_arr:
    CLC
    LDA   FP
    ADC   #$17
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4293,7 +4293,7 @@ test_char_arr:
 .sx_neg@110:
    LDA   #$FF
 .sx_done@111:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4340,7 +4340,7 @@ test_char_arr:
    STA   (FP),Y
 .and_end@43:
    TAX
-   LDY   #$13
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -4654,7 +4654,7 @@ test_two_arrs:
    INY
    STA   (FP),Y
 .and_end@49:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4746,7 +4746,7 @@ test_two_arrs:
 .sx_neg@127:
    LDA   #$FF
 .sx_done@128:
-   LDY   #$31
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4808,7 +4808,7 @@ test_two_arrs:
    INY
    STA   (FP),Y
 .and_end@47:
-   LDY   #$37
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4901,7 +4901,7 @@ test_two_arrs:
 .sx_neg@134:
    LDA   #$FF
 .sx_done@135:
-   LDY   #$47
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4958,7 +4958,7 @@ test_two_arrs:
    STA   (FP),Y
 .and_end@45:
    TAX
-   LDY   #$4D
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -5176,7 +5176,7 @@ test_two_eightbyte_has_struct:
    INY
    STA   (FP),Y
 .and_end@55:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5274,7 +5274,7 @@ test_two_eightbyte_has_struct:
    INY
    STA   (FP),Y
 .and_end@53:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5284,7 +5284,7 @@ test_two_eightbyte_has_struct:
    CLC
    LDA   FP
    ADC   #$33
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -5384,7 +5384,7 @@ test_two_eightbyte_has_struct:
    STA   (FP),Y
 .and_end@51:
    TAX
-   LDY   #$2F
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -5481,7 +5481,7 @@ test_two_structs:
    CLC
    LDA   FP
    ADC   #$24
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -5596,7 +5596,7 @@ test_two_structs:
    INY
    STA   (FP),Y
 .and_end@59:
-   LDY   #$16
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5671,7 +5671,7 @@ test_two_structs:
    STA   (FP),Y
 .and_end@57:
    TAX
-   LDY   #$20
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -5774,7 +5774,7 @@ test_has_nine_byte_struct:
 .sx_neg@165:
    LDA   #$FF
 .sx_done@166:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5921,7 +5921,7 @@ test_has_nine_byte_struct:
    INY
    STA   (FP),Y
 .or_end@61:
-   LDY   #$20
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5956,7 +5956,7 @@ test_has_nine_byte_struct:
    CLC
    LDA   FP
    ADC   #$4E
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -5991,7 +5991,7 @@ test_has_nine_byte_struct:
 .sx_neg@172:
    LDA   #$FF
 .sx_done@173:
-   LDY   #$28
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6073,7 +6073,7 @@ test_has_nine_byte_struct:
    RTS
 .if_end@63:
    LDA   #$00
-   LDY   #$30
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6090,7 +6090,7 @@ test_has_nine_byte_struct:
    ASL
    LDA   #$00
    ROL
-   LDY   #$32
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6149,7 +6149,7 @@ test_has_nine_byte_struct:
    INY
    STA   (FP),Y
 .cond_end@65:
-   LDY   #$38
+   DEY
    LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
@@ -6372,7 +6372,7 @@ test_has_uneven_union:
 .sx_neg@181:
    LDA   #$FF
 .sx_done@182:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6432,7 +6432,7 @@ test_has_uneven_union:
    CLC
    LDA   FP
    ADC   #$28
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -6520,7 +6520,7 @@ test_has_uneven_union:
    INY
    STA   (FP),Y
 .and_end@70:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -6594,7 +6594,7 @@ test_has_uneven_union:
    STA   (FP),Y
 .and_end@68:
    TAX
-   LDY   #$24
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -6697,7 +6697,7 @@ test_has_other_unions:
 .sx_neg@191:
    LDA   #$FF
 .sx_done@192:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6815,7 +6815,7 @@ test_has_other_unions:
    RTS
 .if_end@71:
    LDA   #$00
-   LDY   #$19
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6832,7 +6832,7 @@ test_has_other_unions:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6891,7 +6891,7 @@ test_has_other_unions:
    INY
    STA   (FP),Y
 .cond_end@73:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
@@ -7371,7 +7371,7 @@ test_union_array:
    STA   (FP),Y
 .and_end@76:
    TAX
-   LDY   #$2D
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -7631,7 +7631,7 @@ test_uneven_union_array:
    STA   (FP),Y
 .and_end@78:
    TAX
-   LDY   #$19
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -7849,7 +7849,7 @@ test_has_small_struct_array:
 .sx_neg@225:
    LDA   #$FF
 .sx_done@226:
-   LDY   #$17
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .thread@50
@@ -7887,7 +7887,7 @@ test_has_small_struct_array:
    INY
    STA   (FP),Y
 .and_end@88:
-   LDY   #$1A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -8006,7 +8006,7 @@ test_has_small_struct_array:
    INY
    STA   (FP),Y
 .and_end@86:
-   LDY   #$28
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -8084,7 +8084,7 @@ test_has_small_struct_array:
 .sx_neg@237:
    LDA   #$FF
 .sx_done@238:
-   LDY   #$34
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .thread@52
@@ -8122,7 +8122,7 @@ test_has_small_struct_array:
    INY
    STA   (FP),Y
 .and_end@84:
-   LDY   #$37
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -8241,7 +8241,7 @@ test_has_small_struct_array:
    INY
    STA   (FP),Y
 .and_end@82:
-   LDY   #$45
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -8319,7 +8319,7 @@ test_has_small_struct_array:
 .sx_neg@249:
    LDA   #$FF
 .sx_done@250:
-   LDY   #$51
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .thread@54
@@ -8358,7 +8358,7 @@ test_has_small_struct_array:
    STA   (FP),Y
 .and_end@80:
    TAX
-   LDY   #$54
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -8667,7 +8667,7 @@ test_gp_and_xmm:
    STA   (FP),Y
 .and_end@90:
    TAX
-   LDY   #$21
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -8779,7 +8779,7 @@ test_scalar_and_struct:
    CLC
    LDA   FP
    ADC   #$24
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -8925,7 +8925,7 @@ test_scalar_and_struct:
    STA   (FP),Y
 .and_end@92:
    TAX
-   LDY   #$20
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -9053,7 +9053,7 @@ test_has_two_unions:
    CLC
    LDA   FP
    ADC   #$1F
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -9225,7 +9225,7 @@ test_has_two_unions:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -9585,7 +9585,7 @@ test_small_struct_arr_and_dbl:
    STA   (FP),Y
 .and_end@96:
    TAX
-   LDY   #$31
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -9762,7 +9762,7 @@ test_xmm_and_gp:
    CLC
    LDA   FP
    ADC   #$23
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -9843,7 +9843,7 @@ test_xmm_and_gp:
    STA   (FP),Y
 .and_end@98:
    TAX
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -10020,7 +10020,7 @@ test_xmm_and_gp_nested:
    CLC
    LDA   FP
    ADC   #$23
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -10101,7 +10101,7 @@ test_xmm_and_gp_nested:
    STA   (FP),Y
 .and_end@100:
    TAX
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -10415,7 +10415,7 @@ test_lotsa_doubles:
    INY
    STA   (FP),Y
 .and_end@104:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -10557,7 +10557,7 @@ test_lotsa_doubles:
    STA   (FP),Y
 .and_end@102:
    TAX
-   LDY   #$33
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -10660,7 +10660,7 @@ test_lotsa_chars:
 .lnot_true@310:
    LDA   #$01
 .lnot_end@311:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10765,7 +10765,7 @@ test_contains_large_struct:
    CLC
    LDA   FP
    ADC   #$25
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -10880,7 +10880,7 @@ test_contains_large_struct:
    INY
    STA   (FP),Y
 .and_end@108:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -10890,7 +10890,7 @@ test_contains_large_struct:
    CLC
    LDA   FP
    ADC   #$25
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -10952,7 +10952,7 @@ test_contains_large_struct:
 .lnot_true@318:
    LDA   #$01
 .lnot_end@319:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10977,7 +10977,7 @@ test_contains_large_struct:
    STA   (FP),Y
 .and_end@106:
    TAX
-   LDY   #$21
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -11638,7 +11638,7 @@ test_contains_union_array:
    INY
    STA   (FP),Y
 .or_end@110:
-   LDY   #$6D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -11900,7 +11900,7 @@ test_contains_union_array:
    INY
    STA   (FP),Y
 .or_end@113:
-   LDY   #$90
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -11946,7 +11946,7 @@ test_contains_union_array:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$92
+   INY
    LDA   (FP),Y
    TAX
    INY

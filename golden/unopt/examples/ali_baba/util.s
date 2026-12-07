@@ -542,7 +542,7 @@ delay_with_animation:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1262,7 +1262,7 @@ get_char_record:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1513,7 +1513,7 @@ clamp_char_field:
    ASL
    LDA   #$00
    ROL
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1528,7 +1528,7 @@ clamp_char_field:
    LDA   MOB_PTR
    CLC
    ADC   #$06
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   MOB_PTR+1
    ADC   #$00
@@ -1780,7 +1780,7 @@ copy_pc_name_to_buf:
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   LDY   #$18
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -1848,7 +1848,7 @@ copy_pc_name_to_buf:
    INY
    STA   (FP),Y
 .cond_end@11:
-   LDY   #$22
+   DEY
    LDA   (FP),Y
    LDY   #$24
    STA   (FP),Y
@@ -2007,7 +2007,7 @@ is_player_character:
    ASL
    LDA   #$00
    ROL
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2606,7 +2606,7 @@ init_char_select:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2810,7 +2810,7 @@ random_in_range:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2878,7 +2878,7 @@ random_in_range:
    ASL
    LDA   #$00
    ROL
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3085,7 +3085,7 @@ random_in_range:
 .sx_neg@44:
    LDA   #$FF
 .sx_done@45:
-   LDY   #$3A
+   INY
    STA   (FP),Y
    LDA   #$00
    DEY
@@ -3098,7 +3098,7 @@ random_in_range:
    ASL
    LDA   #$00
    ROL
-   LDY   #$3B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

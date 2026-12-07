@@ -189,7 +189,7 @@ main:
    INY
    STA   (FP),Y
 .and_end@3:
-   LDY   #$13
+   DEY
    LDA   (FP),Y
    LDY   #$15
    STA   (FP),Y

@@ -57,7 +57,7 @@ test_jz:
    STA   (FP),Y
 .cond_end@2:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -138,7 +138,7 @@ test_jnz:
    STA   (FP),Y
 .or_end@5:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -1390,7 +1390,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$31
+   INY
    LDA   (FP),Y
    TAX
    INY

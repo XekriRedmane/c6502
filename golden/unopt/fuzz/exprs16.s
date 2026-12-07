@@ -497,7 +497,7 @@ check:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   LDY   #$4C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -570,7 +570,7 @@ check:
    JMP   .and_end@7
 .and_false@6:
    LDA   #$00
-   LDY   #$56
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -589,7 +589,7 @@ check:
    ASL
    LDA   #$00
    ROL
-   LDY   #$58
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

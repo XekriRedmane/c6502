@@ -29,22 +29,12 @@ int_to_double:
    STA   HARGS
    STX   HARGS+1
    JSR   i2d
-   LDA   HARGS+2
-   STA   HARGS+16
-   LDA   HARGS+3
-   STA   HARGS+17
-   LDA   HARGS+4
-   STA   HARGS+18
-   LDA   HARGS+5
-   STA   HARGS+19
-   LDA   HARGS+6
-   STA   HARGS+20
-   LDA   HARGS+7
-   STA   HARGS+21
-   LDA   HARGS+8
-   STA   HARGS+22
-   LDA   HARGS+9
-   STA   HARGS+23
+   LDX   #$07
+.int_to_double@reroll@0:
+   LDA   HARGS+2,X
+   STA   HARGS+16,X
+   DEX
+   BPL   .int_to_double@reroll@0
    RTS
 
 long_to_double:
@@ -67,22 +57,12 @@ long_to_double:
    LDA   __zpabi_long_to_double__l_7
    STA   HARGS+7
    JSR   ll2d
-   LDA   HARGS+8
-   STA   HARGS+16
-   LDA   HARGS+9
-   STA   HARGS+17
-   LDA   HARGS+10
-   STA   HARGS+18
-   LDA   HARGS+11
-   STA   HARGS+19
-   LDA   HARGS+12
-   STA   HARGS+20
-   LDA   HARGS+13
-   STA   HARGS+21
-   LDA   HARGS+14
-   STA   HARGS+22
-   LDA   HARGS+15
-   STA   HARGS+23
+   LDX   #$07
+.long_to_double@reroll@0:
+   LDA   HARGS+8,X
+   STA   HARGS+16,X
+   DEX
+   BPL   .long_to_double@reroll@0
    RTS
 
 main:

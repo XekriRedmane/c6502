@@ -21,7 +21,6 @@ __local_check__6	EQU	$8D
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
-; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item v0 section=.data local=false zero=false
 ; item v1 section=.data local=false zero=false
@@ -277,25 +276,31 @@ check:
    ORA   #$04
    STA   __local_check__fail_0
 .if_end@6:
-   JSR   check@run0
-   LDA   v0
-   STA   HARGS+4
-   LDA   v0+1
-   STA   HARGS+5
-   LDA   v0+2
-   STA   HARGS+6
-   LDA   v0+3
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@0:
+   LDA   v1,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
+   LDX   #$03
+.check@reroll@1:
+   LDA   v0,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@1
    JSR   udivmod32
-   LDA   HARGS+8
-   STA   HARGS+4
-   LDA   HARGS+9
-   STA   HARGS+5
-   LDA   HARGS+10
-   STA   HARGS+6
-   LDA   HARGS+11
-   STA   HARGS+7
-   JSR   check@run0
+   LDX   #$03
+.check@reroll@2:
+   LDA   HARGS+8,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@2
+   LDX   #$03
+.check@reroll@3:
+   LDA   v1,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@3
    JSR   mul32
    LDA   HARGS+11
    CMP   #$FF
@@ -419,14 +424,12 @@ check:
    STA   HARGS+4
    STA   HARGS+5
    STA   HARGS+6
-   LDA   v5
-   STA   HARGS+8
-   LDA   v5+1
-   STA   HARGS+9
-   LDA   v5+2
-   STA   HARGS+10
-   LDA   v5+3
-   STA   HARGS+11
+   LDX   #$03
+.check@reroll@4:
+   LDA   v5,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .check@reroll@4
    LDA   __local_check__0
    STA   HARGS
    LDA   #$00
@@ -473,19 +476,6 @@ check:
 .if_end@11:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
-   RTS
-
-check@run0:
-   SUBROUTINE
-
-   LDA   v1
-   STA   HARGS
-   LDA   v1+1
-   STA   HARGS+1
-   LDA   v1+2
-   STA   HARGS+2
-   LDA   v1+3
-   STA   HARGS+3
    RTS
 
 main:

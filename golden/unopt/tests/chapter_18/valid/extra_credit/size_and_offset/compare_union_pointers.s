@@ -116,7 +116,7 @@ main:
 .lnot_true@6:
    LDA   #$01
 .lnot_end@7:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -204,7 +204,7 @@ main:
    RTS
 .if_end@2:
    LDA   #<my_union
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #>my_union
    INY
@@ -268,7 +268,7 @@ main:
    RTS
 .if_end@3:
    LDA   #<my_union
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #>my_union
    INY
@@ -314,7 +314,7 @@ main:
 .lnot_true@14:
    LDA   #$01
 .lnot_end@15:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -374,7 +374,7 @@ main:
 .lnot_true@16:
    LDA   #$01
 .lnot_end@17:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -425,7 +425,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$21
+   INY
    LDA   (FP),Y
    TAX
    INY

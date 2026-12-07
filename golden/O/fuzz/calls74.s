@@ -247,7 +247,6 @@ f2:
 .sx_done@5:
    STA   $C1
    STA   $C0
-   LDY   #$06
    LDA   (FP),Y
    ASL
    LDA   #$00

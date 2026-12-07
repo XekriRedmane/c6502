@@ -99,7 +99,6 @@ __local_f4__p0_0	EQU	$B2
 ; item ssum section=.text local=false zero=false
 ; item sfwd section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
-; item f4@run1 section=.text local=true zero=false
 ; item f4@run0 section=.text local=true zero=false
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
@@ -226,21 +225,22 @@ f4:
    LDA   __local_f4__4
    STA   HARGS
    JSR   udivmod32
-   LDA   HARGS+12
-   STA   HARGS
-   LDA   HARGS+13
-   STA   HARGS+1
-   LDA   HARGS+14
-   STA   HARGS+2
-   LDA   HARGS+15
-   STA   HARGS+3
+   LDX   #$03
+.f4@reroll@0:
+   LDA   HARGS+12,X
+   STA   HARGS,X
+   DEX
+   BPL   .f4@reroll@0
    LDA   g0
    EOR   #$02
-   JSR   f4@run1
-   LDA   g0+2
-   STA   HARGS+6
-   LDA   g0+3
-   STA   HARGS+7
+   ORA   #$01
+   STA   HARGS+4
+   LDX   #$02
+.f4@reroll@1:
+   LDA   g0+1,X
+   STA   HARGS+5,X
+   DEX
+   BPL   .f4@reroll@1
    JSR   udivmod32
    LDA   HARGS+12
    STA   __local_f4__2
@@ -274,15 +274,6 @@ f4:
    EOR   #$01
    CLC
    ADC   HARGS+4
-   RTS
-
-f4@run1:
-   SUBROUTINE
-
-   ORA   #$01
-   STA   HARGS+4
-   LDA   g0+1
-   STA   HARGS+5
    RTS
 
 f4@run0:
@@ -454,7 +445,10 @@ f2:
    STA   __local_f2__p0
    STX   __local_f2__py
    LDA   g0
-   JSR   f4@run1
+   ORA   #$01
+   STA   HARGS+4
+   LDA   g0+1
+   STA   HARGS+5
    STA   HARGS+1
    LDA   g0+2
    STA   HARGS+6
@@ -626,7 +620,7 @@ f1:
    BCC   .carry_inc@3
    INC   __local_f1__3
 .carry_inc@3:
-   LDY   #$00
+   DEY
    STA   (__zpabi_f1__pp_0),Y
    LDA   __local_f1__3
    INY

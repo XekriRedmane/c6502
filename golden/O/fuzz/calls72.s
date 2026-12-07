@@ -164,7 +164,7 @@ f2:
    STA   __local_f2__1
    STA   __local_f2__0
    LDA   __local_f2__3
-   LDY   #$03
+   INY
    CMP   (FP),Y
    LDA   __local_f2__2
    INY
@@ -372,7 +372,6 @@ f1:
    LDA   #$FF
 .sx_done@14:
    STA   $D0
-   LDY   #$16
    LDA   (FP),Y
    BMI   .sx_neg@15
    LDA   #$00
@@ -387,7 +386,7 @@ f1:
    STA   $82
    STA   $81
    STA   $80
-   LDY   #$17
+   INY
    LDA   (FP),Y
    DEY
    CMP   (FP),Y
@@ -419,7 +418,6 @@ f1:
    LDA   #$00
    ROL
    STA   $81
-   LDY   #$1E
    LDA   (FP),Y
    BNE   .cmp_true@18
    DEY
@@ -899,14 +897,12 @@ main:
 .sx_done@43:
    STA   HARGS+6
    STA   HARGS+7
-   LDA   g1
-   STA   HARGS
-   LDA   g1+1
-   STA   HARGS+1
-   LDA   g1+2
-   STA   HARGS+2
-   LDA   g1+3
-   STA   HARGS+3
+   LDX   #$03
+.main@reroll@0:
+   LDA   g1,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    LDA   g0
    STA   HARGS+4
    LDA   g0+1
@@ -928,14 +924,12 @@ main:
    LDA   __local_main__1
    STA   HARGS+6
    STA   HARGS+7
-   LDA   HARGS+8
-   STA   HARGS
-   LDA   HARGS+9
-   STA   HARGS+1
-   LDA   HARGS+10
-   STA   HARGS+2
-   LDA   HARGS+11
-   STA   HARGS+3
+   LDX   #$03
+.main@reroll@1:
+   LDA   HARGS+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@1
    JSR   mul32
    LDA   HARGS+8
    AND   #$07

@@ -69,7 +69,7 @@ target:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -195,7 +195,7 @@ main:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -272,7 +272,7 @@ main:
    BPL   .sx_done@10
    LDA   #$FF
 .sx_done@10:
-   LDY   #$17
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -336,7 +336,7 @@ main:
    BPL   .sx_done@12
    LDA   #$FF
 .sx_done@12:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

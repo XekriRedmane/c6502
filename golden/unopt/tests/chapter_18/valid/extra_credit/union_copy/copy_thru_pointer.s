@@ -49,7 +49,7 @@ test_copy_to_pointer:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -199,7 +199,7 @@ test_copy_to_pointer:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$1D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -300,7 +300,7 @@ test_copy_to_pointer:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -363,7 +363,7 @@ test_copy_to_pointer:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$30
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -427,7 +427,7 @@ test_copy_to_pointer:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$39
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -491,7 +491,7 @@ test_copy_to_pointer:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$42
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -537,7 +537,7 @@ test_copy_to_pointer:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$44
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -932,7 +932,7 @@ test_copy_from_pointer:
    CLC
    LDA   FP
    ADC   #$2B
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1046,7 +1046,7 @@ test_copy_from_pointer:
    INY
    STA   (FP),Y
 .or_end@12:
-   LDY   #$4F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1056,7 +1056,7 @@ test_copy_from_pointer:
    CLC
    LDA   FP
    ADC   #$2B
-   LDY   #$51
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1140,7 +1140,7 @@ test_copy_from_pointer:
    INY
    STA   (FP),Y
 .or_end@10:
-   LDY   #$5D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1186,7 +1186,7 @@ test_copy_from_pointer:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$5F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2281,7 +2281,7 @@ test_copy_array_members:
    INY
    STA   (FP),Y
 .or_end@17:
-   LDY   #$9F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2383,7 +2383,7 @@ test_copy_array_members:
    INY
    STA   (FP),Y
 .or_end@15:
-   LDY   #$AB
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2581,7 +2581,7 @@ test_copy_array_members:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$B9
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2632,7 +2632,7 @@ main:
 .lnot_true@35:
    LDA   #$01
 .lnot_end@36:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2685,7 +2685,7 @@ main:
 .lnot_true@37:
    LDA   #$01
 .lnot_end@38:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2738,7 +2738,7 @@ main:
 .lnot_true@39:
    LDA   #$01
 .lnot_end@40:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2789,7 +2789,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY

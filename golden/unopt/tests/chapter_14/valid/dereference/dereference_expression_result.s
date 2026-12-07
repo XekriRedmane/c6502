@@ -200,7 +200,7 @@ main:
    LDY   #$10
    STA   (FP),Y
 .cond_end@2:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -265,7 +265,7 @@ main:
    LDA   one
    SEC
    SBC   #$01
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   one+1
    SBC   #$00
@@ -301,7 +301,7 @@ main:
    LDY   #$1A
    STA   (FP),Y
 .cond_end@5:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -364,7 +364,7 @@ main:
    RTS
 .if_end@6:
    LDA   #<one
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #>one
    INY
@@ -493,7 +493,7 @@ main:
    LDY   #$2A
    STA   (FP),Y
 .cond_end@9:
-   LDY   #$29
+   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -645,7 +645,7 @@ main:
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
-   LDY   #$37
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -696,7 +696,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$39
+   INY
    LDA   (FP),Y
    TAX
    INY

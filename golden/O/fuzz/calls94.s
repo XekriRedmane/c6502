@@ -263,7 +263,6 @@ f2:
    STA   $82
    STA   $81
    LDA   #$64
-   LDY   #$09
    AND   (FP),Y
    STA   $80
    SEC

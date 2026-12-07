@@ -309,7 +309,6 @@ f16:
    BEQ   .if_end@1
    LDA   gs8+1
    STA   __local_f16__l20_3
-   LDY   #$00
    LDA   (gp10),Y
    STA   __local_f16__1
    INY
@@ -321,7 +320,7 @@ f16:
    BCS   .carry_inc@0
    DEC   __local_f16__p18
 .carry_inc@0:
-   LDY   #$00
+   DEY
    STA   (gp10),Y
    LDA   __local_f16__p18
    INY

@@ -38,18 +38,12 @@ __local_check__6	EQU	$8F
 check:
    SUBROUTINE
 
-   LDA   v5+1
-   STA   HARGS+1
-   LDA   v5+2
-   STA   HARGS+2
-   LDA   v5+3
-   STA   HARGS+3
-   LDA   v5+4
-   STA   HARGS+4
-   LDA   v5+5
-   STA   HARGS+5
-   LDA   v5+6
-   STA   HARGS+6
+   LDX   #$05
+.check@reroll@0:
+   LDA   v5+1,X
+   STA   HARGS+1,X
+   DEX
+   BPL   .check@reroll@0
    LDA   #$00
    STA   HARGS+7
    LDA   v5

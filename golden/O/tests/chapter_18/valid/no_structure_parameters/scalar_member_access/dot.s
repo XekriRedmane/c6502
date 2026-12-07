@@ -89,10 +89,9 @@ __local_accept_params__d_divided_0	EQU	$B6
 ; item accept_params@tail2 section=.text local=true zero=false
 ; item accept_params@tail1 section=.text local=true zero=false
 ; item test_auto section=.text local=false zero=false
-; item test_auto@run4 section=.text local=true zero=false
-; item test_auto@run4@run5 section=.text local=true zero=false
 ; item test_auto@run3 section=.text local=true zero=false
 ; item test_auto@run2 section=.text local=true zero=false
+; item test_auto@run2@run4 section=.text local=true zero=false
 ; item test_auto@run1 section=.text local=true zero=false
 ; item test_auto@run0 section=.text local=true zero=false
 ; item test_auto@tail0 section=.text local=true zero=false
@@ -248,7 +247,15 @@ accept_params@tail1:
 test_auto:
    SUBROUTINE
 
-   JSR   test_auto@run4
+   JSR   get_double
+   LDX   #$07
+.test_auto@reroll@0:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .test_auto@reroll@0
+   JSR   test_auto@run2
+   LDA   HARGS+16
    STA   __local_test_auto__autom_0
    LDA   HARGS+17
    STA   __local_test_auto__autom_1
@@ -266,7 +273,14 @@ test_auto:
    STA   __local_test_auto__autom_7
    LDA   #$7F
    STA   __local_test_auto__autom_8
-   JSR   test_auto@run2
+   LDX   #$03
+.test_auto@reroll@1:
+   LDA   l,X
+   STA   HARGS,X
+   DEX
+   BPL   .test_auto@reroll@1
+   JSR   test_auto@run3
+   LDA   HARGS+8
    STA   __local_test_auto__autom_9
    LDA   HARGS+9
    STA   __local_test_auto__autom_10
@@ -339,7 +353,14 @@ test_auto:
    LDA   __local_test_auto__autom_6
    STA   HARGS+6
    LDA   __local_test_auto__autom_7
-   JSR   test_auto@run1
+   JSR   test_auto@run0
+.test_auto@reroll@2:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .test_auto@reroll@2
+   JSR   d2i
+   LDA   HARGS+8
    STA   __local_test_auto__3
    LDA   HARGS+9
    STA   __local_test_auto__2
@@ -356,7 +377,8 @@ test_auto:
    LDA   __local_test_auto__autom_11
    STA   HARGS+2
    LDA   __local_test_auto__autom_12
-   JSR   test_auto@run3
+   STA   HARGS+3
+   JSR   test_auto@run1
    LDY   #$00
    LDA   (__local_test_auto__autom_13),Y
    STA   __zpabi_accept_params__dereferenced_ptr_0
@@ -405,12 +427,22 @@ test_auto:
    ORA   __local_test_auto__0
    JMP   test_auto@tail0
 
-test_auto@run4:
+test_auto@run3:
    SUBROUTINE
 
-   JSR   get_double
-   JSR   test_auto@run0
-   JSR   test_auto@run4@run5
+   LDA   #$04
+   STA   HARGS+4
+   LDA   #$00
+   STA   HARGS+5
+   LDY   #$00
+   STY   HARGS+6
+   STA   HARGS+7
+   JMP   sdivmod32
+
+test_auto@run2:
+   SUBROUTINE
+
+   JSR   test_auto@run2@run4
    STY   HARGS+10
    STY   HARGS+11
    STY   HARGS+12
@@ -418,11 +450,9 @@ test_auto@run4:
    STA   HARGS+14
    LDA   #$40
    STA   HARGS+15
-   JSR   dmul
-   LDA   HARGS+16
-   RTS
+   JMP   dmul
 
-test_auto@run4@run5:
+test_auto@run2@run4:
    SUBROUTINE
 
    LDA   #$00
@@ -431,10 +461,9 @@ test_auto@run4@run5:
    STY   HARGS+9
    RTS
 
-test_auto@run3:
+test_auto@run1:
    SUBROUTINE
 
-   STA   HARGS+3
    JSR   l2d
    LDA   HARGS+4
    STA   __zpabi_accept_params__l_cast_0
@@ -454,33 +483,11 @@ test_auto@run3:
    STA   __zpabi_accept_params__l_cast_7
    RTS
 
-test_auto@run2:
-   SUBROUTINE
-
-   LDA   l
-   STA   HARGS
-   LDA   l+1
-   STA   HARGS+1
-   LDA   l+2
-   STA   HARGS+2
-   LDA   l+3
-   STA   HARGS+3
-   LDA   #$04
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
-   STA   HARGS+7
-   JSR   sdivmod32
-   LDA   HARGS+8
-   RTS
-
-test_auto@run1:
+test_auto@run0:
    SUBROUTINE
 
    STA   HARGS+7
-   JSR   test_auto@run4@run5
+   JSR   test_auto@run2@run4
    STA   HARGS+10
    LDA   #$20
    STA   HARGS+11
@@ -493,30 +500,7 @@ test_auto@run1:
    LDA   #$42
    STA   HARGS+15
    JSR   ddiv
-   JSR   test_auto@run0
-   JSR   d2i
-   LDA   HARGS+8
-   RTS
-
-test_auto@run0:
-   SUBROUTINE
-
-   LDA   HARGS+16
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
-   LDA   HARGS+20
-   STA   HARGS+4
-   LDA   HARGS+21
-   STA   HARGS+5
-   LDA   HARGS+22
-   STA   HARGS+6
-   LDA   HARGS+23
-   STA   HARGS+7
+   LDX   #$07
    RTS
 
 test_auto@tail0:
@@ -530,32 +514,35 @@ test_auto@tail0:
 test_static:
    SUBROUTINE
 
-   JSR   test_auto@run4
-   STA   @12.stat
-   LDA   HARGS+17
-   STA   @12.stat+1
-   LDA   HARGS+18
-   STA   @12.stat+2
-   LDA   HARGS+19
-   STA   @12.stat+3
-   LDA   HARGS+20
-   STA   @12.stat+4
-   LDA   HARGS+21
-   STA   @12.stat+5
-   LDA   HARGS+22
-   STA   @12.stat+6
-   LDA   HARGS+23
-   STA   @12.stat+7
+   JSR   get_double
+   LDX   #$07
+.test_static@reroll@0:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .test_static@reroll@0
+   JSR   test_auto@run2
+   LDX   #$07
+.test_static@reroll@1:
+   LDA   HARGS+16,X
+   STA   @12.stat,X
+   DEX
+   BPL   .test_static@reroll@1
    LDA   #$7F
    STA   @12.stat+8
-   JSR   test_auto@run2
-   STA   @12.stat+9
-   LDA   HARGS+9
-   STA   @12.stat+10
-   LDA   HARGS+10
-   STA   @12.stat+11
-   LDA   HARGS+11
-   STA   @12.stat+12
+   LDX   #$03
+.test_static@reroll@2:
+   LDA   l,X
+   STA   HARGS,X
+   DEX
+   BPL   .test_static@reroll@2
+   JSR   test_auto@run3
+   LDX   #$03
+.test_static@reroll@3:
+   LDA   HARGS+8,X
+   STA   @12.stat+9,X
+   DEX
+   BPL   .test_static@reroll@3
    LDA   #<@13.chr
    STA   @12.stat+13
    LDA   #>@13.chr
@@ -681,7 +668,14 @@ test_static:
    LDA   __local_test_static__6
    STA   HARGS+6
    LDA   __local_test_static__5
-   JSR   test_auto@run1
+   JSR   test_auto@run0
+.test_static@reroll@4:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .test_static@reroll@4
+   JSR   d2i
+   LDA   HARGS+8
    STA   __local_test_static__18
    LDA   HARGS+9
    STA   __local_test_static__17
@@ -691,14 +685,13 @@ test_static:
    LDA   #$00
    ROL
    STA   __local_test_static__15
-   LDA   @12.stat+9
-   STA   HARGS
-   LDA   @12.stat+10
-   STA   HARGS+1
-   LDA   @12.stat+11
-   STA   HARGS+2
-   LDA   @12.stat+12
-   JSR   test_auto@run3
+   LDX   #$03
+.test_static@reroll@5:
+   LDA   @12.stat+9,X
+   STA   HARGS,X
+   DEX
+   BPL   .test_static@reroll@5
+   JSR   test_auto@run1
    LDA   @12.stat+13
    STA   __local_test_static__13
    LDA   @12.stat+14

@@ -108,7 +108,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$7F
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -136,7 +136,7 @@ main:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$10
+   INY
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
@@ -416,7 +416,7 @@ main:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   LDY   #$2F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -511,7 +511,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$37
+   INY
    LDA   (FP),Y
    TAX
    INY

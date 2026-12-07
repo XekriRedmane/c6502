@@ -95,7 +95,6 @@ main:
    BCC   .carry_inc@2
    INC   __local_main__1
 .carry_inc@2:
-   LDY   #$06
    STA   (__local_main__5),Y
    LDA   __local_main__1
    INY

@@ -745,7 +745,7 @@ find_mob_at_same_pos:
    LDA   #$00
    RTS
 .if_end@7:
-   LDY   #$03
+   INY
    LDA   (__local_find_mob_at_same_pos__1),Y
    CMP   COLOCATE_POS
    BNE   .loop@1_start
@@ -1924,7 +1924,7 @@ handle_encounter:
    LDA   #$0A
    JMP   tune_player
 .if_end@126:
-   LDY   #$00
+   DEY
    LDA   (__local_handle_encounter__ev),Y
    STA   EVENT_POS
    LDA   #$01
@@ -2261,7 +2261,6 @@ modify_char_stats:
    SBC   __zpabi_modify_char_stats__amount_1
 .if_end@159:
    STA   __local_modify_char_stats__gold_1
-   LDY   #$0E
    STA   (__local_modify_char_stats__rec),Y
    LDA   __local_modify_char_stats__gold_0
    DEY

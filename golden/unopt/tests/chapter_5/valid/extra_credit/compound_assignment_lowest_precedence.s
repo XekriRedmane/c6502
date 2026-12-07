@@ -52,7 +52,7 @@ main:
    JMP   .or_end@1
 .or_true@0:
    LDA   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -294,7 +294,7 @@ main:
    INY
    STA   (FP),Y
 .and_end@13:
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -336,7 +336,7 @@ main:
    INY
    STA   (FP),Y
 .and_end@11:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -379,7 +379,7 @@ main:
    STA   (FP),Y
 .and_end@9:
    TAX
-   LDY   #$25
+   DEY
    LDA   (FP),Y
 
    ; epilogue

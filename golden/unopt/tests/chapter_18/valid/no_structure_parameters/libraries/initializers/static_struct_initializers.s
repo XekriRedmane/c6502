@@ -136,7 +136,7 @@ test_uninitialized:
    INY
    STA   (FP),Y
 .or_end@9:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -194,7 +194,7 @@ test_uninitialized:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$1A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -253,7 +253,7 @@ test_uninitialized:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -312,7 +312,7 @@ test_uninitialized:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$2C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -367,7 +367,7 @@ test_uninitialized:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$34
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -413,7 +413,7 @@ test_uninitialized:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$36
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -534,7 +534,7 @@ test_partially_initialized:
    JMP   .or_true@11
 .lb_skip@0:
    LDA   #<partial
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #>partial
    INY
@@ -618,7 +618,7 @@ test_partially_initialized:
    INY
    STA   (FP),Y
 .or_end@12:
-   LDY   #$17
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -651,7 +651,7 @@ test_partially_initialized:
    RTS
 .if_end@13:
    LDA   #<partial
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #>partial
    INY
@@ -743,7 +743,7 @@ test_partially_initialized:
    INY
    STA   (FP),Y
 .or_end@19:
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -802,7 +802,7 @@ test_partially_initialized:
    INY
    STA   (FP),Y
 .or_end@17:
-   LDY   #$30
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -857,7 +857,7 @@ test_partially_initialized:
    INY
    STA   (FP),Y
 .or_end@15:
-   LDY   #$38
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -903,7 +903,7 @@ test_partially_initialized:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$3A
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1024,7 +1024,7 @@ test_partial_inner_init:
    JMP   .or_true@25
 .lb_skip@2:
    LDA   #<partial_with_array
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #>partial_with_array
    INY
@@ -1108,7 +1108,7 @@ test_partial_inner_init:
    INY
    STA   (FP),Y
 .or_end@26:
-   LDY   #$17
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1116,7 +1116,7 @@ test_partial_inner_init:
    JMP   .or_true@23
 .lb_skip@1:
    LDA   #<partial_with_array
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #>partial_with_array
    INY
@@ -1190,7 +1190,7 @@ test_partial_inner_init:
    INY
    STA   (FP),Y
 .or_end@24:
-   LDY   #$24
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1261,7 +1261,7 @@ test_partial_inner_init:
    INY
    STA   (FP),Y
 .or_end@22:
-   LDY   #$2E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1294,7 +1294,7 @@ test_partial_inner_init:
    RTS
 .if_end@27:
    LDA   #<partial_with_array
-   LDY   #$30
+   INY
    STA   (FP),Y
    LDA   #>partial_with_array
    INY
@@ -1387,7 +1387,7 @@ test_partial_inner_init:
    INY
    STA   (FP),Y
 .or_end@29:
-   LDY   #$3E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1433,7 +1433,7 @@ test_partial_inner_init:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$40
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1601,7 +1601,7 @@ test_implicit_conversion:
    INY
    STA   (FP),Y
 .or_end@40:
-   LDY   #$13
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1609,7 +1609,7 @@ test_implicit_conversion:
    JMP   .or_true@37
 .lb_skip@5:
    LDA   #<converted
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #>converted
    INY
@@ -1683,7 +1683,7 @@ test_implicit_conversion:
    INY
    STA   (FP),Y
 .or_end@38:
-   LDY   #$20
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1691,7 +1691,7 @@ test_implicit_conversion:
    JMP   .or_true@35
 .lb_skip@4:
    LDA   #<converted
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   #>converted
    INY
@@ -1766,7 +1766,7 @@ test_implicit_conversion:
    INY
    STA   (FP),Y
 .or_end@36:
-   LDY   #$2D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1774,7 +1774,7 @@ test_implicit_conversion:
    JMP   .or_true@33
 .lb_skip@3:
    LDA   #<converted
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   #>converted
    INY
@@ -1849,7 +1849,7 @@ test_implicit_conversion:
    INY
    STA   (FP),Y
 .or_end@34:
-   LDY   #$3A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1920,7 +1920,7 @@ test_implicit_conversion:
    INY
    STA   (FP),Y
 .or_end@32:
-   LDY   #$44
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1966,7 +1966,7 @@ test_implicit_conversion:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$46
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -57,7 +57,7 @@ main:
    JMP   .main@end
 .if_end@0:
    LDA   #$09
-   LDY   #$01
+   DEY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -116,7 +116,7 @@ main:
    STA   (FP),Y
 .and_end@2:
    TAX
-   LDY   #$0B
+   DEY
    LDA   (FP),Y
 
    ; epilogue

@@ -137,7 +137,7 @@ validate_simple:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$10
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -280,7 +280,7 @@ validate_has_union:
    INY
    STA   (FP),Y
 .and_end@5:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -342,7 +342,7 @@ validate_has_union:
    STA   (FP),Y
 .and_end@3:
    TAX
-   LDY   #$17
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -409,7 +409,7 @@ validate_has_union_array:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -516,7 +516,7 @@ validate_has_union_array:
    JMP   .or_true@8
 .lb_skip@1:
    LDA   #<my_struct
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   #>my_struct
    INY
@@ -602,7 +602,7 @@ validate_has_union_array:
    INY
    STA   (FP),Y
 .or_end@9:
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -610,7 +610,7 @@ validate_has_union_array:
    JMP   .or_true@6
 .lb_skip@0:
    LDA   #<my_struct
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   #>my_struct
    INY
@@ -695,7 +695,7 @@ validate_has_union_array:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$31
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -890,7 +890,7 @@ validate_has_union_array:
    RTS
 .if_end@11:
    LDA   #<my_struct
-   LDY   #$45
+   INY
    STA   (FP),Y
    LDA   #>my_struct
    INY
@@ -968,7 +968,7 @@ validate_has_union_array:
    RTS
 .if_end@12:
    LDA   #<my_struct
-   LDY   #$4E
+   INY
    STA   (FP),Y
    LDA   #>my_struct
    INY
@@ -1084,7 +1084,7 @@ validate_has_union_array:
    INY
    STA   (FP),Y
 .or_end@14:
-   LDY   #$5F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1130,7 +1130,7 @@ validate_has_union_array:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$61
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1288,7 +1288,7 @@ validate_uninitialized:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1443,7 +1443,7 @@ validate_padded_union_array:
    RTS
 .if_end@17:
    LDA   #<padded_union_array
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #>padded_union_array
    INY
@@ -1563,7 +1563,7 @@ validate_padded_union_array:
    RTS
 .if_end@18:
    LDA   #<padded_union_array
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #>padded_union_array
    INY
@@ -1696,7 +1696,7 @@ validate_padded_union_array:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$25
+   INY
    LDA   (FP),Y
    TAX
    INY

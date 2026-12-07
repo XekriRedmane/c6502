@@ -107,7 +107,7 @@ test_dot:
    BNE   .tail@0
    LDA   #$2D
    STA   @7.my_union
-   LDY   #$00
+   INY
    STY   @7.my_union+1
    TXA
    BNE   .test_dot@jthread@1

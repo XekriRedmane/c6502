@@ -415,22 +415,12 @@ main:
    STA   HARGS+6
    LDA   #$3F
    STA   HARGS+7
-   LDA   zero
-   STA   HARGS+8
-   LDA   zero+1
-   STA   HARGS+9
-   LDA   zero+2
-   STA   HARGS+10
-   LDA   zero+3
-   STA   HARGS+11
-   LDA   zero+4
-   STA   HARGS+12
-   LDA   zero+5
-   STA   HARGS+13
-   LDA   zero+6
-   STA   HARGS+14
-   LDA   zero+7
-   STA   HARGS+15
+   LDX   #$07
+.main@reroll@0:
+   LDA   zero,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@0
    JSR   ddiv
    LDA   HARGS+16
    STA   __local_main__23

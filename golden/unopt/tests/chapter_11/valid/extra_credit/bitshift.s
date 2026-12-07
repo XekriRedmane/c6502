@@ -509,7 +509,7 @@ main:
    RTS
 .if_end@3:
    LDA   #$03
-   LDY   #$33
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -641,7 +641,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$49
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00

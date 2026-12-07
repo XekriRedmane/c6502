@@ -174,7 +174,7 @@ main:
 .lnot_true@3:
    LDA   #$01
 .lnot_end@4:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

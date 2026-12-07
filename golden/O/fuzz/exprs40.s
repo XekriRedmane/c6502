@@ -274,12 +274,12 @@ check:
    STY   HARGS+2
    STA   HARGS+3
    JSR   mul32
-   LDA   HARGS+8
-   STA   HARGS
-   LDA   HARGS+9
-   STA   HARGS+1
-   LDA   HARGS+10
-   STA   HARGS+2
+   LDX   #$02
+.check@reroll@0:
+   LDA   HARGS+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    LDA   HARGS+11
    AND   #$03
    STA   HARGS+3

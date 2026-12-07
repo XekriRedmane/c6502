@@ -411,7 +411,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$39
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$30
    INY
@@ -853,7 +853,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$4B
+   INY
    LDA   (FP),Y
    TAX
    INY

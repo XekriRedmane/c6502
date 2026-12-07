@@ -73,7 +73,7 @@ main:
    RTS
 .main@label_empty:
    LDA   #$64
-   LDY   #$01
+   DEY
    STA   (FP),Y
    LDA   #$00
    INY

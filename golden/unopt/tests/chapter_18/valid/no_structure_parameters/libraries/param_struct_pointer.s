@@ -395,7 +395,7 @@ access_members_through_pointer:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$21
+   INY
    LDA   (FP),Y
    TAX
    INY

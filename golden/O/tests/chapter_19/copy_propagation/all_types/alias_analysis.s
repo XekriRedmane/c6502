@@ -47,7 +47,7 @@ callee:
    RTS
 .if_end@0:
    LDA   #$FF
-   LDY   #$00
+   DEY
    STA   (__local_callee__ptr),Y
    INY
    STA   (__local_callee__ptr),Y

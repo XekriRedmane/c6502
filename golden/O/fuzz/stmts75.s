@@ -700,25 +700,21 @@ f19:
    STA   __local_f19__1
    CPX   #$01
    BCS   .switch@2_break
-   LDA   z7
-   STA   HARGS
-   LDA   z7+1
-   STA   HARGS+1
-   LDA   z7+2
-   STA   HARGS+2
-   LDA   z7+3
-   STA   HARGS+3
+   LDX   #$03
+.f19@reroll@0:
+   LDA   z7,X
+   STA   HARGS,X
+   DEX
+   BPL   .f19@reroll@0
    LDA   #$03
    STA   HARGS+4
    JSR   asr32
-   LDA   HARGS+5
-   STA   z7
-   LDA   HARGS+6
-   STA   z7+1
-   LDA   HARGS+7
-   STA   z7+2
-   LDA   HARGS+8
-   STA   z7+3
+   LDX   #$03
+.f19@reroll@1:
+   LDA   HARGS+5,X
+   STA   z7,X
+   DEX
+   BPL   .f19@reroll@1
    JSR   f12
    LDA   HARGS+8
    STA   __zpabi_mix__v_0

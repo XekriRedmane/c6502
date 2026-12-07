@@ -166,7 +166,7 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   LDY   #$00
+   DEY
    LDA   (__local_main__8),Y
    STA   HARGS+8
    INY
@@ -202,22 +202,12 @@ main:
    LDA   #$40
    STA   HARGS+7
    JSR   ddiv
-   LDA   HARGS+16
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
-   LDA   HARGS+20
-   STA   HARGS+4
-   LDA   HARGS+21
-   STA   HARGS+5
-   LDA   HARGS+22
-   STA   HARGS+6
-   LDA   HARGS+23
-   STA   HARGS+7
+   LDX   #$07
+.main@reroll@0:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    JSR   d2ul
    LDA   HARGS+11
    BNE   .jcmp_skip@4

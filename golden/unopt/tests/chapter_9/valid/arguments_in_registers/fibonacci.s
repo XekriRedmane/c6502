@@ -84,7 +84,7 @@ fib:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -298,7 +298,7 @@ main:
 .lnot_true@9:
    LDA   #$01
 .lnot_end@10:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

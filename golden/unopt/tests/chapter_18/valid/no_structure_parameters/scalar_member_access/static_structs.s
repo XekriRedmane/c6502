@@ -100,7 +100,7 @@ test_static_local:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$0B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -110,7 +110,7 @@ test_static_local:
 .lnot_true@0:
    LDA   #$01
 .lnot_end@1:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

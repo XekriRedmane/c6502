@@ -295,7 +295,6 @@ f3:
    STA   __local_f3__r_1
    LDA   __local_f3__0
    ADC   #$00
-   LDY   #$01
    STA   (__zpabi_f3__pp_0),Y
    LDA   __local_f3__r_1
    DEY
@@ -425,7 +424,6 @@ f2:
 .sx_done@14:
    STA   $C1
    STA   $C0
-   LDY   #$14
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y

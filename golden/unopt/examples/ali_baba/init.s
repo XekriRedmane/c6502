@@ -525,7 +525,7 @@ move_border_icons:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$25
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -695,7 +695,7 @@ start_border_passes:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -784,7 +784,7 @@ anim_border_icons:
    ASL
    LDA   #$00
    ROL
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1211,7 +1211,7 @@ border_anim_step:
    JMP   .switch@1_break
 .if_else@7:
    LDA   border_pass
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   border_pass
    SEC
@@ -1405,7 +1405,7 @@ plot_title_glyphs:
    ASL
    LDA   #$00
    ROL
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1630,7 +1630,7 @@ draw_border_strings:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$12
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2441,7 +2441,7 @@ select_input_mode:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2454,7 +2454,7 @@ select_input_mode:
    JMP   .loop@9_break
 .lb_skip@7:
    LDA   BUTN
-   LDY   #$10
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2501,7 +2501,7 @@ select_input_mode:
    JMP   .loop@9_continue
 .lb_skip@6:
    LDA   #$01
-   LDY   #$19
+   INY
    STA   (FP),Y
    STA   INPUT_MODE
    JSR   set_cursor_row21
@@ -2567,7 +2567,7 @@ select_input_mode:
    JMP   .loop@8_start
 .lb_skip@5:
    LDA   #$00
-   LDY   #$1F
+   INY
    STA   (FP),Y
    STA   INPUT_MODE
 
@@ -2701,7 +2701,7 @@ init_mob_count:
    LDA   CHAR_PTR
    CLC
    ADC   #$08
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   CHAR_PTR+1
    ADC   #$00
@@ -2816,7 +2816,7 @@ init_mob_count:
    ASL
    LDA   #$00
    ROL
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2966,7 +2966,7 @@ clear_hires_page1:
    JMP   .loop@11_break
 .lb_skip@10:
    LDA   #$00
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #<HIRES_PAGE_1
    INY

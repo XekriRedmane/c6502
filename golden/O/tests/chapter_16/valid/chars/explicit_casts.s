@@ -107,11 +107,11 @@ __local_main__1	EQU	$89
 ; item char_to_int section=.text local=false zero=false
 ; item char_to_uint section=.text local=false zero=false
 ; item char_to_long section=.text local=false zero=false
-; item char_to_long@tail1 section=.text local=true zero=false
+; item char_to_long@tail0 section=.text local=true zero=false
 ; item char_to_ulong section=.text local=false zero=false
 ; item char_to_double section=.text local=false zero=false
 ; item char_to_double@tail2 section=.text local=true zero=false
-; item char_to_double@tail0 section=.text local=true zero=false
+; item char_to_double@tail1 section=.text local=true zero=false
 ; item schar_to_int section=.text local=false zero=false
 ; item schar_to_uint section=.text local=false zero=false
 ; item schar_to_uint@run0 section=.text local=true zero=false
@@ -190,9 +190,9 @@ char_to_uint:
 char_to_long:
    SUBROUTINE
 
-   JMP   char_to_long@tail1
+   JMP   char_to_long@tail0
 
-char_to_long@tail1:
+char_to_long@tail0:
    SUBROUTINE
 
    STA   HARGS+8
@@ -206,7 +206,7 @@ char_to_long@tail1:
 char_to_ulong:
    SUBROUTINE
 
-   JMP   char_to_long@tail1
+   JMP   char_to_long@tail0
 
 char_to_double:
    SUBROUTINE
@@ -220,27 +220,17 @@ char_to_double@tail2:
    LDA   #$00
    STA   HARGS+1
    JSR   u2d
-   JMP   char_to_double@tail0
+   JMP   char_to_double@tail1
 
-char_to_double@tail0:
+char_to_double@tail1:
    SUBROUTINE
 
-   LDA   HARGS+2
-   STA   HARGS+16
-   LDA   HARGS+3
-   STA   HARGS+17
-   LDA   HARGS+4
-   STA   HARGS+18
-   LDA   HARGS+5
-   STA   HARGS+19
-   LDA   HARGS+6
-   STA   HARGS+20
-   LDA   HARGS+7
-   STA   HARGS+21
-   LDA   HARGS+8
-   STA   HARGS+22
-   LDA   HARGS+9
-   STA   HARGS+23
+   LDX   #$07
+.char_to_double@reroll@0:
+   LDA   HARGS+2,X
+   STA   HARGS+16,X
+   DEX
+   BPL   .char_to_double@reroll@0
    RTS
 
 schar_to_int:
@@ -329,7 +319,7 @@ schar_to_double:
    LDA   __local_schar_to_double__s
    STA   HARGS
    JSR   i2d
-   JMP   char_to_double@tail0
+   JMP   char_to_double@tail1
 
 uchar_to_int:
    SUBROUTINE
@@ -346,12 +336,12 @@ uchar_to_uint:
 uchar_to_long:
    SUBROUTINE
 
-   JMP   char_to_long@tail1
+   JMP   char_to_long@tail0
 
 uchar_to_ulong:
    SUBROUTINE
 
-   JMP   char_to_long@tail1
+   JMP   char_to_long@tail0
 
 uchar_to_double:
    SUBROUTINE

@@ -90,7 +90,7 @@ test_auto_dot:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -151,7 +151,7 @@ test_auto_dot:
    SEC
    LDA   #$00
    SBC   #$B3
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$15
@@ -413,7 +413,7 @@ test_auto_dot:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   LDY   #$51
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -655,7 +655,7 @@ test_auto_dot:
    CLC
    LDA   FP
    ADC   #$19
-   LDY   #$6C
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -781,7 +781,7 @@ test_auto_dot:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$7E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -827,7 +827,7 @@ test_auto_dot:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$80
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -920,7 +920,7 @@ test_static_dot:
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -981,7 +981,7 @@ test_static_dot:
    SEC
    LDA   #$00
    SBC   #$B3
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$15
@@ -1202,7 +1202,7 @@ test_static_dot:
    RTS
 .if_end@8:
    LDA   #<@10.z
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #>@10.z
    INY
@@ -1228,7 +1228,7 @@ test_static_dot:
    BPL   .sx_done@29
    LDA   #$FF
 .sx_done@29:
-   LDY   #$2B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1339,7 +1339,7 @@ test_static_dot:
    RTS
 .if_end@9:
    LDA   #<@10.z
-   LDY   #$38
+   INY
    STA   (FP),Y
    LDA   #>@10.z
    INY
@@ -1472,7 +1472,7 @@ test_static_dot:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$46
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1647,7 +1647,7 @@ test_auto_arrow:
    SEC
    LDA   #$00
    SBC   #$0A
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -1668,7 +1668,7 @@ test_auto_arrow:
 .sx_neg@37:
    LDA   #$FF
 .sx_done@38:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1848,7 +1848,7 @@ test_auto_arrow:
    INY
    STA   (FP),Y
 .or_end@15:
-   LDY   #$34
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1915,7 +1915,7 @@ test_auto_arrow:
 .sx_neg@45:
    LDA   #$FF
 .sx_done@46:
-   LDY   #$40
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1968,7 +1968,7 @@ test_auto_arrow:
    INY
    STA   (FP),Y
 .or_end@13:
-   LDY   #$44
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2131,7 +2131,7 @@ test_auto_arrow:
    INY
    STA   (FP),Y
 .or_end@20:
-   LDY   #$58
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2209,7 +2209,7 @@ test_auto_arrow:
    INY
    STA   (FP),Y
 .or_end@18:
-   LDY   #$63
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2255,7 +2255,7 @@ test_auto_arrow:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$65
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2397,7 +2397,7 @@ test_static_arrow:
    SEC
    LDA   #$00
    SBC   #$0A
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -2418,7 +2418,7 @@ test_static_arrow:
 .sx_neg@59:
    LDA   #$FF
 .sx_done@60:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2592,7 +2592,7 @@ test_static_arrow:
    INY
    STA   (FP),Y
 .or_end@26:
-   LDY   #$24
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2657,7 +2657,7 @@ test_static_arrow:
 .sx_neg@67:
    LDA   #$FF
 .sx_done@68:
-   LDY   #$30
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2710,7 +2710,7 @@ test_static_arrow:
    INY
    STA   (FP),Y
 .or_end@24:
-   LDY   #$34
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2869,7 +2869,7 @@ test_static_arrow:
    INY
    STA   (FP),Y
 .or_end@31:
-   LDY   #$48
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2945,7 +2945,7 @@ test_static_arrow:
    INY
    STA   (FP),Y
 .or_end@29:
-   LDY   #$53
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2991,7 +2991,7 @@ test_static_arrow:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$55
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -3050,7 +3050,7 @@ test_array_of_unions:
 .sx_neg@78:
    LDA   #$FF
 .sx_done@79:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3318,7 +3318,7 @@ test_array_of_unions:
 .sx_neg@88:
    LDA   #$FF
 .sx_done@89:
-   LDY   #$42
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3462,7 +3462,7 @@ test_array_of_unions:
    INY
    STA   (FP),Y
 .or_end@36:
-   LDY   #$53
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3568,7 +3568,7 @@ test_array_of_unions:
    INY
    STA   (FP),Y
 .or_end@34:
-   LDY   #$62
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3614,7 +3614,7 @@ test_array_of_unions:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$64
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -3667,7 +3667,7 @@ test_array_of_union_pointers:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3680,7 +3680,7 @@ test_array_of_union_pointers:
    JMP   .loop@0_break
 .lb_skip@8:
    LDA   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3689,7 +3689,7 @@ test_array_of_union_pointers:
    BPL   .sx_done@104
    LDA   #$FF
 .sx_done@104:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3810,7 +3810,7 @@ test_array_of_union_pointers:
    BPL   .sx_done@106
    LDA   #$FF
 .sx_done@106:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3949,7 +3949,7 @@ test_array_of_union_pointers:
 .sx_neg@107:
    LDA   #$FF
 .sx_done@108:
-   LDY   #$33
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4161,7 +4161,7 @@ test_array_of_union_pointers:
    BPL   .sx_done@112
    LDA   #$FF
 .sx_done@112:
-   LDY   #$53
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4303,7 +4303,7 @@ test_array_of_union_pointers:
    BPL   .sx_done@119
    LDA   #$FF
 .sx_done@119:
-   LDY   #$67
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4356,7 +4356,7 @@ test_array_of_union_pointers:
    INY
    STA   (FP),Y
 .or_end@41:
-   LDY   #$6B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4464,7 +4464,7 @@ test_array_of_union_pointers:
    BPL   .sx_done@126
    LDA   #$FF
 .sx_done@126:
-   LDY   #$7D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4517,7 +4517,7 @@ test_array_of_union_pointers:
    INY
    STA   (FP),Y
 .or_end@39:
-   LDY   #$81
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4563,7 +4563,7 @@ test_array_of_union_pointers:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$83
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -4614,7 +4614,7 @@ main:
 .lnot_true@130:
    LDA   #$01
 .lnot_end@131:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4667,7 +4667,7 @@ main:
 .lnot_true@132:
    LDA   #$01
 .lnot_end@133:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4720,7 +4720,7 @@ main:
 .lnot_true@134:
    LDA   #$01
 .lnot_end@135:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4773,7 +4773,7 @@ main:
 .lnot_true@136:
    LDA   #$01
 .lnot_end@137:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4826,7 +4826,7 @@ main:
 .lnot_true@138:
    LDA   #$01
 .lnot_end@139:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4879,7 +4879,7 @@ main:
 .lnot_true@140:
    LDA   #$01
 .lnot_end@141:
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4930,7 +4930,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$19
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -191,7 +191,7 @@ array_to_list:
    JMP   .loop@0_break
 .lb_skip@0:
    LDA   #$04
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -642,7 +642,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

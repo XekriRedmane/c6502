@@ -665,7 +665,7 @@ get_level_from_keyboard:
    ASL
    LDA   #$00
    ROL
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -896,7 +896,7 @@ get_level_from_keyboard:
    JMP   .switch@2_break
 .lb_skip@3:
    LDA   kbd_entry_index
-   LDY   #$2E
+   INY
    STA   (FP),Y
    LDA   kbd_entry_index
    SEC
@@ -943,7 +943,7 @@ get_level_from_keyboard:
    JMP   .switch@2_break
 .lb_skip@2:
    LDA   GAME_COLNUM
-   LDY   #$36
+   INY
    STA   (FP),Y
    LDA   GAME_COLNUM
    CLC
@@ -1013,7 +1013,7 @@ get_level_from_keyboard:
    ASL
    LDA   #$00
    ROL
-   LDY   #$44
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1026,7 +1026,7 @@ get_level_from_keyboard:
    JMP   .switch@2_break
 .lb_skip@1:
    LDA   kbd_entry_index
-   LDY   #$46
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1075,7 +1075,7 @@ get_level_from_keyboard:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$4C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1365,7 +1365,7 @@ get_level_from_keyboard:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$7A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1426,7 +1426,7 @@ level_editor:
    BPL   .sx_done@27
    LDA   #$FF
 .sx_done@27:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1478,7 +1478,7 @@ level_editor:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1659,7 +1659,7 @@ editor_play_level:
    LDA   saved_input_mode
    STA   INPUT_MODE
    LDA   #$03
-   LDY   #$04
+   INY
    STA   (FP),Y
    STA   GAME_MODE
    LDA   DISK_LEVEL_LOC
@@ -2020,7 +2020,7 @@ editor_move_level:
    LDA   DISK_LEVEL_LOC
    STA   editor_level_entry
    LDA   #<str@8
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDA   #>str@8
    INY
@@ -2069,7 +2069,7 @@ editor_move_level:
    LDA   DISK_LEVEL_LOC
    STA   saved_vtoc_data
    LDA   #<str@9
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #>str@9
    INY
@@ -2269,7 +2269,7 @@ editor_initialize_disk:
    RTS
 .if_end@15:
    LDA   DISK_LEVEL_LOC
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDA   #$04
    INY
@@ -2454,7 +2454,7 @@ editor_initialize_disk:
    ASL
    LDA   #$00
    ROL
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2862,7 +2862,7 @@ editor_clear_high_scores:
    RTS
 .if_end@16:
    LDA   #$01
-   LDY   #$0A
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -3077,7 +3077,7 @@ editor_command_loop:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4096,7 +4096,7 @@ edit_level_key_loop:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4387,7 +4387,7 @@ edit_level_key_loop:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4400,7 +4400,7 @@ edit_level_key_loop:
    JMP   .switch@25_break
 .lb_skip@14:
    LDA   GAME_COLNUM
-   LDY   #$31
+   INY
    STA   (FP),Y
    LDA   GAME_COLNUM
    CLC
@@ -4429,7 +4429,7 @@ edit_level_key_loop:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$35
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4442,7 +4442,7 @@ edit_level_key_loop:
    JMP   .switch@25_break
 .lb_skip@13:
    LDA   GAME_ROWNUM
-   LDY   #$37
+   INY
    STA   (FP),Y
    LDA   GAME_ROWNUM
    CLC
@@ -4676,7 +4676,7 @@ format_patch:
 .lnot_true@97:
    LDA   #$01
 .lnot_end@98:
-   LDY   #$12
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4758,7 +4758,7 @@ format_patch:
 .lnot_true@101:
    LDA   #$01
 .lnot_end@102:
-   LDY   #$20
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4840,7 +4840,7 @@ format_patch:
 .lnot_true@105:
    LDA   #$01
 .lnot_end@106:
-   LDY   #$2E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

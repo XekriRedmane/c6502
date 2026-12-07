@@ -100,7 +100,6 @@ main:
    STA   (FP),Y
    JMP   .main@first_if
 .if_end@1:
-   LDY   #$02
    LDA   (FP),Y
    TAX
    DEY

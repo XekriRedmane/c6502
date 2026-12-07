@@ -313,7 +313,6 @@ f2:
    LDA   #$FF
 .sx_done@2:
    STA   __local_f2__compound_literal
-   LDY   #$03
    LDA   (FP),Y
    CLC
    ADC   (FP),Y
@@ -334,7 +333,6 @@ f2:
    LDA   #$FF
 .sx_done@4:
    TAX
-   LDY   #$03
    LDA   (FP),Y
 
    ; epilogue
@@ -745,7 +743,7 @@ f0:
    INC   __local_f0__1
 .inc_done@2:
    LDA   __local_f0__0
-   LDY   #$00
+   DEY
    STA   (__local_f0__pp),Y
    LDA   __local_f0__1
    INY

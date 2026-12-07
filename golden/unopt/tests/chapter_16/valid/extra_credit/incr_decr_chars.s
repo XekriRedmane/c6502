@@ -119,7 +119,7 @@ main:
    RTS
 .if_end@0:
    LDA   #<@0.chars
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #>@0.chars
    INY
@@ -213,7 +213,7 @@ main:
    RTS
 .if_end@1:
    LDA   #<@0.chars
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #>@0.chars
    INY
@@ -307,7 +307,7 @@ main:
    RTS
 .if_end@2:
    LDA   #<@0.chars
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #>@0.chars
    INY
@@ -401,7 +401,7 @@ main:
    RTS
 .if_end@3:
    LDA   #<@0.chars
-   LDY   #$29
+   INY
    STA   (FP),Y
    LDA   #>@0.chars
    INY
@@ -509,7 +509,7 @@ main:
    RTS
 .if_end@4:
    LDA   @0.chars
-   LDY   #$35
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -563,7 +563,7 @@ main:
    RTS
 .if_end@5:
    LDA   @0.chars+1
-   LDY   #$3A
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -617,7 +617,7 @@ main:
    RTS
 .if_end@6:
    LDA   @0.chars+2
-   LDY   #$3F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -671,7 +671,7 @@ main:
    RTS
 .if_end@7:
    LDA   @0.chars+3
-   LDY   #$44
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -725,7 +725,7 @@ main:
    RTS
 .if_end@8:
    LDA   @0.chars+4
-   LDY   #$49
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -795,7 +795,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$80
-   LDY   #$50
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -824,7 +824,7 @@ main:
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
-   LDY   #$57
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@24
@@ -888,7 +888,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$5A
+   INY
    LDA   (FP),Y
    TAX
    INY

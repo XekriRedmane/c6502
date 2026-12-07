@@ -104,7 +104,7 @@ test_sum:
    ASL
    LDA   #$00
    ROL
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -222,7 +222,7 @@ test_sum:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY

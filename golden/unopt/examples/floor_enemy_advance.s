@@ -109,7 +109,7 @@ floor_enemy_advance:
    JMP   .if_else@1
 .lb_skip@4:
    LDA   jump_flag
-   LDY   #$12
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -132,7 +132,7 @@ floor_enemy_advance:
    JMP   .if_end@0
 .lb_skip@3:
    LDA   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
    STA   jump_flag
    LDY   #$96
@@ -189,7 +189,7 @@ floor_enemy_advance:
    JMP   .if_end@0
 .lb_skip@2:
    LDA   #$20
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   #$0A
    INY
@@ -548,7 +548,7 @@ floor_enemy_advance:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$67
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -727,7 +727,7 @@ floor_enemy_advance:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$8A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

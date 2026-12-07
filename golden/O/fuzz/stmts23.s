@@ -433,25 +433,21 @@ main:
 
    LDA   #$0E
    STA   __local_main__l25
-   LDA   z6
-   STA   HARGS
-   LDA   z6+1
-   STA   HARGS+1
-   LDA   z6+2
-   STA   HARGS+2
-   LDA   z6+3
-   STA   HARGS+3
+   LDX   #$03
+.main@reroll@0:
+   LDA   z6,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    LDA   #$05
    STA   HARGS+4
    JSR   asr32
-   LDA   HARGS+5
-   STA   z6
-   LDA   HARGS+6
-   STA   z6+1
-   LDA   HARGS+7
-   STA   z6+2
-   LDA   HARGS+8
-   STA   z6+3
+   LDX   #$03
+.main@reroll@1:
+   LDA   HARGS+5,X
+   STA   z6,X
+   DEX
+   BPL   .main@reroll@1
    LDA   g3
    CLC
    ADC   #$03
@@ -470,38 +466,12 @@ main:
    STA   __local_main__l24_0
    JMP   .if_end@2
 .main@ssa_block@1:
-   LDA   ga7+8
-   STA   HARGS
-   LDA   ga7+9
-   STA   HARGS+1
-   LDA   ga7+10
-   STA   HARGS+2
-   LDA   ga7+11
-   STA   HARGS+3
-   LDA   ga7+12
-   STA   HARGS+4
-   LDA   ga7+13
-   STA   HARGS+5
-   LDA   ga7+14
-   STA   HARGS+6
-   LDA   ga7+15
-   STA   HARGS+7
-   LDA   ga7+16
-   STA   HARGS+8
-   LDA   ga7+17
-   STA   HARGS+9
-   LDA   ga7+18
-   STA   HARGS+10
-   LDA   ga7+19
-   STA   HARGS+11
-   LDA   ga7+20
-   STA   HARGS+12
-   LDA   ga7+21
-   STA   HARGS+13
-   LDA   ga7+22
-   STA   HARGS+14
-   LDA   ga7+23
-   STA   HARGS+15
+   LDX   #$0F
+.main@reroll@2:
+   LDA   ga7+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@2
    JSR   mul64
    LDA   HARGS+16
    ORA   HARGS+17

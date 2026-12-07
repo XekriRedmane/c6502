@@ -872,7 +872,7 @@ f2:
    LDA   g0
    AND   #$07
    STA   HARGS+4
-   LDY   #$08
+   INY
    LDA   (FP),Y
    STA   HARGS
    INY
@@ -885,14 +885,12 @@ f2:
    LDA   (FP),Y
    STA   HARGS+3
    JSR   asl32
-   LDA   HARGS+5
-   STA   HARGS
-   LDA   HARGS+6
-   STA   HARGS+1
-   LDA   HARGS+7
-   STA   HARGS+2
-   LDA   HARGS+8
-   STA   HARGS+3
+   LDX   #$03
+.f2@reroll@0:
+   LDA   HARGS+5,X
+   STA   HARGS,X
+   DEX
+   BPL   .f2@reroll@0
    LDA   g0
    ORA   #$01
    STA   HARGS+4

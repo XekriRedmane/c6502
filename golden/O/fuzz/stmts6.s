@@ -297,14 +297,12 @@ f14:
    SBC   @9.s18
    AND   __zpabi_mix__v_2
    STA   __local_f14__3
-   LDA   gs6+5
-   STA   HARGS
-   LDA   gs6+6
-   STA   HARGS+1
-   LDA   gs6+7
-   STA   HARGS+2
-   LDA   gs6+8
-   STA   HARGS+3
+   LDX   #$03
+.f14@reroll@0:
+   LDA   gs6+5,X
+   STA   HARGS,X
+   DEX
+   BPL   .f14@reroll@0
    LDA   #$07
    STA   HARGS+4
    LDA   #$00

@@ -552,7 +552,7 @@ division:
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1054,7 +1054,7 @@ main:
 .lnot_true@18:
    LDA   #$01
 .lnot_end@19:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1094,7 +1094,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$00
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$94
@@ -1174,7 +1174,7 @@ main:
 .lnot_true@20:
    LDA   #$01
 .lnot_end@21:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1239,7 +1239,7 @@ main:
 .lnot_true@22:
    LDA   #$01
 .lnot_end@23:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1304,7 +1304,7 @@ main:
 .lnot_true@24:
    LDA   #$01
 .lnot_end@25:
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1370,7 +1370,7 @@ main:
 .lnot_true@26:
    LDA   #$01
 .lnot_end@27:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1435,7 +1435,7 @@ main:
 .lnot_true@28:
    LDA   #$01
 .lnot_end@29:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1486,7 +1486,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$21
+   INY
    LDA   (FP),Y
    TAX
    INY

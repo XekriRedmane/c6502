@@ -194,14 +194,12 @@ f6:
    STA   __local_f6__l10
    LDA   #$00
    STA   __local_f6__0
-   LDA   gs5+1
-   STA   HARGS
-   LDA   gs5+2
-   STA   HARGS+1
-   LDA   gs5+3
-   STA   HARGS+2
-   LDA   gs5+4
-   STA   HARGS+3
+   LDX   #$03
+.f6@reroll@0:
+   LDA   gs5+1,X
+   STA   HARGS,X
+   DEX
+   BPL   .f6@reroll@0
    LDA   #$03
    STA   HARGS+4
    JSR   lsr32

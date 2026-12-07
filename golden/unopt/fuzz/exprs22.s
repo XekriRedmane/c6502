@@ -186,7 +186,7 @@ check:
 .cmp_true@5:
    LDA   #$01
 .cmp_end@6:
-   LDY   #$1A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -333,7 +333,7 @@ check:
 .cmp_true@10:
    LDA   #$01
 .cmp_end@11:
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -390,7 +390,7 @@ check:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   LDY   #$37
+   INY
    STA   (FP),Y
    LDY   #$33
    LDA   (FP),Y

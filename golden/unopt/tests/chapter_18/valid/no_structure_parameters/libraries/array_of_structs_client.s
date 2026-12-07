@@ -125,7 +125,7 @@ main:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$21
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -244,7 +244,7 @@ main:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$30
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -366,7 +366,7 @@ main:
 .lnot_true@4:
    LDA   #$01
 .lnot_end@5:
-   LDY   #$3E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -406,7 +406,7 @@ main:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$40
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -443,7 +443,7 @@ main:
 .lnot_true@6:
    LDA   #$01
 .lnot_end@7:
-   LDY   #$44
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -494,7 +494,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$46
+   INY
    LDA   (FP),Y
    TAX
    INY

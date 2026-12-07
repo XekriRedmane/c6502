@@ -157,7 +157,7 @@ check_args:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$1C
+   INY
    STA   (FP),Y
    LDY   #$48
    LDA   (FP),Y
@@ -170,7 +170,7 @@ check_args:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$1E
+   INY
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
@@ -479,7 +479,7 @@ check_args:
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
-   LDY   #$3A
+   INY
    STA   (FP),Y
    LDY   #$4D
    LDA   (FP),Y
@@ -492,7 +492,7 @@ check_args:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   LDY   #$3C
+   INY
    STA   (FP),Y
    LDY   #$3A
    LDA   (FP),Y
@@ -621,7 +621,7 @@ check_args:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$45
+   INY
    LDA   (FP),Y
    TAX
    INY

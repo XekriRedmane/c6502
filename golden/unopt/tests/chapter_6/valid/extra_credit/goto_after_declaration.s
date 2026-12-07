@@ -90,7 +90,7 @@ main:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$09
+   DEY
    LDA   (FP),Y
 
    ; epilogue

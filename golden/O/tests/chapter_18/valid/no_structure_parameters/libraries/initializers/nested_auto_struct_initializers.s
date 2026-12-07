@@ -100,7 +100,7 @@ validate_full_initialization:
    LDA   __local_validate_full_initialization__3
    CMP   #$38
    BNE   .lb_skip@2
-   LDY   #$04
+   INY
    LDA   (__local_validate_full_initialization__ptr),Y
    STA   __local_validate_full_initialization__1
    INY
@@ -125,7 +125,7 @@ validate_full_initialization:
 .lb_skip@3:
    JMP   .validate_full_initialization@jthread@8
 .lb_skip@0:
-   LDY   #$09
+   INY
    LDA   (__local_validate_full_initialization__ptr),Y
    STA   __local_validate_full_initialization__1
    INY
@@ -403,7 +403,7 @@ validate_mixed_initialization:
    LDA   __local_validate_mixed_initialization__1
    CMP   #$16
    BNE   .lb_skip@7
-   LDY   #$0B
+   INY
    LDA   (__local_validate_mixed_initialization__ptr),Y
    STA   __local_validate_mixed_initialization__0
    INY
@@ -521,7 +521,7 @@ validate_array_of_structs:
    LDA   __local_validate_array_of_structs__3
    CMP   #$01
    BNE   .lb_skip@15
-   LDY   #$04
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__1
    INY
@@ -554,7 +554,7 @@ validate_array_of_structs:
    LDA   __local_validate_array_of_structs__1
    CMP   #$06
    BNE   .lb_skip@16
-   LDY   #$0B
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__0
    INY
@@ -632,7 +632,7 @@ validate_array_of_structs:
    TXA
    RTS
 .if_end@73:
-   LDY   #$19
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__3
    INY
@@ -654,7 +654,7 @@ validate_array_of_structs:
    LDA   __local_validate_array_of_structs__3
    CMP   #$65
    BNE   .lb_skip@17
-   LDY   #$1D
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__1
    INY
@@ -687,7 +687,7 @@ validate_array_of_structs:
    LDA   __local_validate_array_of_structs__1
    CMP   #$6A
    BNE   .lb_skip@18
-   LDY   #$24
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__0
    INY
@@ -765,7 +765,7 @@ validate_array_of_structs:
    TXA
    RTS
 .if_end@92:
-   LDY   #$32
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__3
    INY
@@ -787,7 +787,7 @@ validate_array_of_structs:
    LDA   __local_validate_array_of_structs__3
    CMP   #$C9
    BNE   .lb_skip@19
-   LDY   #$36
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__1
    INY

@@ -224,7 +224,7 @@ main:
    CLC
    LDA   FP
    ADC   #$17
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -396,7 +396,7 @@ main:
    CLC
    LDA   FP
    ADC   #$2C
-   LDY   #$34
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -501,7 +501,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$3F
+   INY
    LDA   (FP),Y
    TAX
    INY

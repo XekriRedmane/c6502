@@ -70,7 +70,6 @@ f5:
    STA   __local_f5__2
    STA   __local_f5__1
    STA   __local_f5__0
-   LDY   #$03
    LDA   (FP),Y
    STA   __local_f5__5
    LDA   __local_f5__3
@@ -125,14 +124,12 @@ f5:
    LDA   HARGS+16
    ORA   #$01
    STA   HARGS+8
-   LDA   HARGS+17
-   STA   HARGS+9
-   LDA   HARGS+18
-   STA   HARGS+10
-   LDA   HARGS+19
-   STA   HARGS+11
-   LDA   HARGS+20
-   STA   HARGS+12
+   LDX   #$03
+.f5@reroll@0:
+   LDA   HARGS+17,X
+   STA   HARGS+9,X
+   DEX
+   BPL   .f5@reroll@0
    LDA   __local_f5__2
    STA   HARGS+13
    LDA   g0
@@ -574,7 +571,7 @@ f2:
 
    ; epilogue
    PHA
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    STA   $C0
    CLC
@@ -713,7 +710,6 @@ f0:
    STA   $83
    STA   $82
    STA   $81
-   LDY   #$1D
    LDA   (FP),Y
    STA   $85
    LDA   $C1
@@ -768,7 +764,7 @@ f0:
    STA   $D2
    AND   #$03
    STA   $D1
-   LDY   #$1B
+   INY
    LDA   (FP),Y
    STA   $C7
    LDA   #$7F
@@ -803,7 +799,6 @@ f0:
    LDA   #$00
    STA   HARGS+6
    STA   HARGS+7
-   LDY   #$1A
    LDA   (FP),Y
    STA   HARGS
    JSR   udivmod32

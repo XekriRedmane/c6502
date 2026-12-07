@@ -41,7 +41,7 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$04
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -151,7 +151,7 @@ check:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDY   #$17
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -365,7 +365,7 @@ check:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$36
+   DEY
    LDA   (FP),Y
    LDY   #$38
    STA   (FP),Y
@@ -489,7 +489,7 @@ check:
    BPL   .sx_done@22
    LDA   #$FF
 .sx_done@22:
-   LDY   #$48
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -657,7 +657,7 @@ check:
 .sx_neg@31:
    LDA   #$FF
 .sx_done@32:
-   LDY   #$64
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -792,7 +792,7 @@ check:
 .sx_neg@38:
    LDA   #$FF
 .sx_done@39:
-   LDY   #$78
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -857,7 +857,7 @@ check:
 .sx_neg@40:
    LDA   #$FF
 .sx_done@41:
-   LDY   #$83
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

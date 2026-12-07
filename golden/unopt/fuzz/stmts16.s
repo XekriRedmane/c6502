@@ -170,7 +170,7 @@ fin0:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -282,7 +282,7 @@ fin0:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$10
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -632,7 +632,7 @@ fin2:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$10
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -826,7 +826,7 @@ f8:
    JMP   .if_end@0
 .lb_skip@2:
    LDA   #$00
-   LDY   #$1C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -848,7 +848,7 @@ f8:
    ASL
    LDA   #$00
    ROL
-   LDY   #$20
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -861,7 +861,7 @@ f8:
    JMP   .loop@0_break
 .lb_skip@1:
    LDA   #<gs6
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   #>gs6
    INY
@@ -940,7 +940,7 @@ f8:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDY   #$30
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1039,7 +1039,7 @@ f8:
    ASL
    LDA   #$00
    ROL
-   LDY   #$3F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1052,7 +1052,7 @@ f8:
    JMP   .loop@1_break
 .lb_skip@0:
    LDA   #<gs6
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDA   #>gs6
    INY
@@ -1133,7 +1133,7 @@ f8:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   LDY   #$4F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1227,7 +1227,7 @@ f8:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   LDY   #$66
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1302,7 +1302,7 @@ f8:
    BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
-   LDY   #$6E
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1506,7 +1506,7 @@ main:
    LDY   #$10
    STA   (FP),Y
 .cond_end@2:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1538,7 +1538,7 @@ main:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   LDY   #$17
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1626,7 +1626,7 @@ main:
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
-   LDY   #$25
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2013,7 +2013,7 @@ main:
 .lnot_true@27:
    LDA   #$01
 .lnot_end@28:
-   LDY   #$69
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

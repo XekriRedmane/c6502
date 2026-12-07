@@ -2123,7 +2123,7 @@ turn_dispatch:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2308,7 +2308,7 @@ game_turn_loop:
    ASL
    LDA   #$00
    ROL
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2479,7 +2479,7 @@ game_turn_loop:
    JMP   .if_else@9
 .lb_skip@61:
    LDA   MOVE_POINTS
-   LDY   #$33
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2497,7 +2497,7 @@ game_turn_loop:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$35
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2593,7 +2593,7 @@ game_turn_loop:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$45
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2617,7 +2617,7 @@ game_turn_loop:
    INY
    STA   (FP),Y
 .and_end@12:
-   LDY   #$47
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2669,7 +2669,7 @@ game_turn_loop:
    JMP   .if_end@14
 .if_else@15:
    LDA   #$01
-   LDY   #$4F
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -2780,7 +2780,7 @@ move_loop:
    JMP   .and_false@16
 .lb_skip@66:
    LDA   STEPS_TAKEN
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2841,7 +2841,7 @@ move_loop:
    INY
    STA   (FP),Y
 .or_end@19:
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2860,7 +2860,7 @@ move_loop:
    INY
    STA   (FP),Y
 .and_end@17:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2888,7 +2888,7 @@ move_loop:
    RTS
 .if_end@20:
    LDA   CHAR_AI_MODE
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3029,7 +3029,7 @@ move_loop:
    ASL
    LDA   #$00
    ROL
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3280,7 +3280,7 @@ move_loop:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$3B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3300,7 +3300,7 @@ move_loop:
 .lnot_true@158:
    LDA   #$01
 .lnot_end@159:
-   LDY   #$3E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3324,7 +3324,7 @@ move_loop:
    INY
    STA   (FP),Y
 .and_end@33:
-   LDY   #$40
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3352,7 +3352,7 @@ move_loop:
    RTS
 .if_end@34:
    LDA   #$00
-   LDY   #$42
+   INY
    STA   (FP),Y
    STA   ENCOUNTER_RESULT
    LDA   MOVE_POINTS
@@ -3393,7 +3393,7 @@ move_loop:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$49
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3706,7 +3706,7 @@ move_loop:
 .lnot_true@176:
    LDA   #$01
 .lnot_end@177:
-   LDY   #$73
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3730,7 +3730,7 @@ move_loop:
    INY
    STA   (FP),Y
 .and_end@45:
-   LDY   #$75
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3740,7 +3740,7 @@ move_loop:
 .lnot_true@178:
    LDA   #$01
 .lnot_end@179:
-   LDY   #$77
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3843,7 +3843,7 @@ move_loop:
    ASL
    LDA   #$00
    ROL
-   LDY   #$83
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3910,7 +3910,7 @@ move_loop:
    ASL
    LDA   #$00
    ROL
-   LDY   #$87
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3977,7 +3977,7 @@ move_loop:
    ASL
    LDA   #$00
    ROL
-   LDY   #$8B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4045,7 +4045,7 @@ move_loop:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$8F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4486,7 +4486,7 @@ end_turn:
    LDA   ENTITY_PTR
    CLC
    ADC   #$0C
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -4559,7 +4559,7 @@ end_turn:
 .sx_neg@190:
    LDA   #$FF
 .sx_done@191:
-   LDY   #$16
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00

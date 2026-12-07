@@ -116,7 +116,7 @@ main:
    RTS
 .if_end@0:
    LDA   #<global
-   LDY   #$0C
+   INY
    STA   (FP),Y
    LDA   #>global
    INY
@@ -305,7 +305,7 @@ main:
    RTS
 .if_end@2:
    LDA   #<global_outer
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #>global_outer
    INY
@@ -343,7 +343,7 @@ main:
    JMP   .or_true@3
 .lb_skip@1:
    LDA   #<global_outer
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #>global_outer
    INY
@@ -439,7 +439,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$35
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -472,7 +472,7 @@ main:
    RTS
 .if_end@5:
    LDA   #<global_outer
-   LDY   #$37
+   INY
    STA   (FP),Y
    LDA   #>global_outer
    INY
@@ -560,7 +560,7 @@ main:
    JMP   .or_true@6
 .lb_skip@0:
    LDA   #<global_outer
-   LDY   #$46
+   INY
    STA   (FP),Y
    LDA   #>global_outer
    INY
@@ -660,7 +660,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$55
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -706,7 +706,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$57
+   INY
    LDA   (FP),Y
    TAX
    INY

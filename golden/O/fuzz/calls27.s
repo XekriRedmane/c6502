@@ -76,7 +76,7 @@ f5:
    ORA   g0+2
    ORA   g0+3
    BNE   .or_true@0
-   LDY   #$04
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -269,7 +269,7 @@ f4:
 .sx_done@9:
    STA   $84
    STA   $81
-   LDY   #$0E
+   DEY
    LDA   (FP),Y
    STA   $83
    INY
@@ -636,7 +636,7 @@ main:
    SBC   #$00
    STA   SSP+1
    LDA   $84
-   LDY   #$01
+   DEY
    STA   (SSP),Y
    LDA   #$00
    INY

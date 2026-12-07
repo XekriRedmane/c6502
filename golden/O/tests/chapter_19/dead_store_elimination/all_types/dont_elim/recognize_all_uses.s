@@ -263,22 +263,12 @@ test_int_to_double:
 .if_end@3:
    STA   HARGS+3
    JSR   l2d
-   LDA   HARGS+4
-   STA   HARGS+16
-   LDA   HARGS+5
-   STA   HARGS+17
-   LDA   HARGS+6
-   STA   HARGS+18
-   LDA   HARGS+7
-   STA   HARGS+19
-   LDA   HARGS+8
-   STA   HARGS+20
-   LDA   HARGS+9
-   STA   HARGS+21
-   LDA   HARGS+10
-   STA   HARGS+22
-   LDA   HARGS+11
-   STA   HARGS+23
+   LDX   #$07
+.test_int_to_double@reroll@0:
+   LDA   HARGS+4,X
+   STA   HARGS+16,X
+   DEX
+   BPL   .test_int_to_double@reroll@0
    RTS
 .test_int_to_double@asm_ssa_split@0:
    LDA   __zpabi_test_int_to_double__arg_0
@@ -346,22 +336,12 @@ test_uint_to_double:
    STY   HARGS+1
 .if_end@5:
    JSR   u2d
-   LDA   HARGS+2
-   STA   HARGS+16
-   LDA   HARGS+3
-   STA   HARGS+17
-   LDA   HARGS+4
-   STA   HARGS+18
-   LDA   HARGS+5
-   STA   HARGS+19
-   LDA   HARGS+6
-   STA   HARGS+20
-   LDA   HARGS+7
-   STA   HARGS+21
-   LDA   HARGS+8
-   STA   HARGS+22
-   LDA   HARGS+9
-   STA   HARGS+23
+   LDX   #$07
+.test_uint_to_double@reroll@0:
+   LDA   HARGS+2,X
+   STA   HARGS+16,X
+   DEX
+   BPL   .test_uint_to_double@reroll@0
    RTS
 
 test_truncate:

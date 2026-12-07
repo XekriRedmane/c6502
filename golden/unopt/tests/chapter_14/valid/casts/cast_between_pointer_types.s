@@ -105,7 +105,7 @@ check_null_ptr_cast:
    PLA
    RTS
 .if_end@1:
-   LDY   #$03
+   INY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -137,7 +137,7 @@ check_null_ptr_cast:
    PLA
    RTS
 .if_end@2:
-   LDY   #$05
+   INY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -183,7 +183,7 @@ check_null_ptr_cast:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$07
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -242,7 +242,7 @@ check_round_trip:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -339,7 +339,7 @@ check_round_trip:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -419,7 +419,7 @@ check_round_trip:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1F
+   INY
    LDA   (FP),Y
    TAX
    INY

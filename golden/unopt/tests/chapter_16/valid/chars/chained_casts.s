@@ -48,7 +48,7 @@ main:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -86,7 +86,7 @@ main:
    RTS
 .if_end@0:
    LDA   ui
-   LDY   #$06
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -97,7 +97,7 @@ main:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   LDY   #$08
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -182,7 +182,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0F
+   INY
    LDA   (FP),Y
    TAX
    INY

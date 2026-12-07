@@ -123,22 +123,12 @@ division:
    STA   HARGS+13
    STA   HARGS+14
    STA   HARGS+15
-   LDA   l
-   STA   HARGS
-   LDA   l+1
-   STA   HARGS+1
-   LDA   l+2
-   STA   HARGS+2
-   LDA   l+3
-   STA   HARGS+3
-   LDA   l+4
-   STA   HARGS+4
-   LDA   l+5
-   STA   HARGS+5
-   LDA   l+6
-   STA   HARGS+6
-   LDA   l+7
-   STA   HARGS+7
+   LDX   #$07
+.division@reroll@0:
+   LDA   l,X
+   STA   HARGS,X
+   DEX
+   BPL   .division@reroll@0
    LDA   i
    STA   HARGS+8
    LDA   i+1

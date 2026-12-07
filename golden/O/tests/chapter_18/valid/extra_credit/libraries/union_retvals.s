@@ -1329,7 +1329,7 @@ pass_params_and_return_in_mem:
    LDA   FP+1
    ADC   #$00
    STA   __local_pass_params_and_return_in_mem__result_9+1
-   LDY   #$08
+   INY
    LDA   (__local_pass_params_and_return_in_mem__result_9),Y
    STA   __local_pass_params_and_return_in_mem__result_10
    INY
@@ -1385,7 +1385,7 @@ pass_params_and_return_in_mem:
    LDA   FP+1
    ADC   #$00
    STA   __local_pass_params_and_return_in_mem__result_9+1
-   LDY   #$10
+   INY
    LDA   (__local_pass_params_and_return_in_mem__result_9),Y
    STA   __local_pass_params_and_return_in_mem__result_10
    INY
@@ -1440,7 +1440,7 @@ pass_params_and_return_in_mem:
    LDA   FP+1
    ADC   #$00
    STA   __local_pass_params_and_return_in_mem__result_9+1
-   LDY   #$18
+   INY
    LDA   (__local_pass_params_and_return_in_mem__result_9),Y
    STA   __local_pass_params_and_return_in_mem__result_10
    INY

@@ -503,7 +503,7 @@ check_encounter:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -547,7 +547,7 @@ check_encounter:
    INY
    STA   (FP),Y
 .and_end@4:
-   LDY   #$26
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -555,7 +555,7 @@ check_encounter:
    JMP   .loop@0_start
 .lb_skip@1:
    LDA   #$02
-   LDY   #$28
+   INY
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
@@ -955,7 +955,7 @@ get_hostility:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1005,7 +1005,7 @@ get_hostility:
    INY
    STA   (FP),Y
 .and_end@10:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
@@ -1322,7 +1322,7 @@ check_hostile:
    INY
    STA   (FP),Y
 .and_end@13:
-   LDY   #$28
+   DEY
    LDA   (FP),Y
    LDY   #$2A
    STA   (FP),Y
@@ -1571,7 +1571,7 @@ check_adjacent_threats:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$20
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1686,7 +1686,7 @@ check_adjacent_threats:
    ASL
    LDA   #$00
    ROL
-   LDY   #$33
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1780,7 +1780,7 @@ check_adjacent_threats:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1893,7 +1893,7 @@ sum_hostile_at_pos:
 .lnot_true@36:
    LDA   #$01
 .lnot_end@37:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1961,7 +1961,7 @@ sum_hostile_at_pos:
    LDA   MOB_PTR
    CLC
    ADC   #$0F
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   MOB_PTR+1
    ADC   #$00
@@ -2010,7 +2010,7 @@ sum_hostile_at_pos:
 .lnot_true@38:
    LDA   #$01
 .lnot_end@39:
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2034,7 +2034,7 @@ sum_hostile_at_pos:
    INY
    STA   (FP),Y
 .and_end@20:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2044,7 +2044,7 @@ sum_hostile_at_pos:
    LDA   MOB_PTR
    CLC
    ADC   #$05
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   MOB_PTR+1
    ADC   #$00
@@ -2126,7 +2126,7 @@ sum_hostile_at_pos:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$2C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2184,7 +2184,7 @@ sum_hostile_at_pos:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$34
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2429,7 +2429,7 @@ next_colocated_mob:
    ASL
    LDA   #$00
    ROL
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2442,7 +2442,7 @@ next_colocated_mob:
    JMP   .loop@3_start
 .lb_skip@6:
    LDA   #$01
-   LDY   #$18
+   INY
    STA   (FP),Y
 
    ; epilogue
@@ -2642,7 +2642,7 @@ pick_random_member:
    ASL
    LDA   #$00
    ROL
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2697,7 +2697,7 @@ pick_random_member:
    INY
    STA   (FP),Y
 .and_end@26:
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2766,7 +2766,7 @@ check_attack_eligible:
 .cmp_true@53:
    LDA   #$01
 .cmp_end@54:
-   LDY   #$02
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2929,7 +2929,7 @@ apply_damage:
    ADC   #$01
    STA   (FP),Y
 .stdbit_test@32:
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    BNE   .stdbit_body@31
    INY
@@ -3193,7 +3193,7 @@ apply_damage:
    ASL
    LDA   #$00
    ROL
-   LDY   #$3E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3320,7 +3320,7 @@ apply_damage:
    ASL
    LDA   #$00
    ROL
-   LDY   #$50
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3357,7 +3357,7 @@ apply_damage:
    ASL
    LDA   #$00
    ROL
-   LDY   #$56
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3376,13 +3376,13 @@ apply_damage:
    JMP   .cond_end@38
 .cond_else@37:
    LDA   #$0B
-   LDY   #$58
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@38:
-   LDY   #$58
+   DEY
    LDA   (FP),Y
    LDY   #$52
    STA   (FP),Y
@@ -3391,7 +3391,7 @@ apply_damage:
    LDY   #$53
    STA   (FP),Y
 .cond_end@36:
-   LDY   #$52
+   DEY
    LDA   (FP),Y
    LDY   #$5A
    STA   (FP),Y
@@ -3477,7 +3477,7 @@ apply_damage:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$64
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3660,7 +3660,7 @@ apply_damage:
    LDY   #$78
    STA   (FP),Y
 .cond_end@41:
-   LDY   #$77
+   DEY
    LDA   (FP),Y
    LDY   #$7F
    STA   (FP),Y
@@ -4201,7 +4201,7 @@ auto_heal:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4231,7 +4231,7 @@ auto_heal:
    RTS
 .if_end@43:
    LDA   #$01
-   LDY   #$0C
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -4289,7 +4289,7 @@ auto_heal:
    RTS
 .if_end@44:
    LDA   #$00
-   LDY   #$12
+   INY
    STA   (FP),Y
    STA   HEAL_NOTIFIED
 .loop@7_start:
@@ -4315,7 +4315,7 @@ auto_heal:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4369,7 +4369,7 @@ auto_heal:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4417,7 +4417,7 @@ auto_heal:
    INY
    STA   (FP),Y
 .and_end@46:
-   LDY   #$25
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4704,7 +4704,7 @@ attack_right:
 .sx_neg@74:
    LDA   #$FF
 .sx_done@75:
-   LDY   #$04
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -4808,7 +4808,7 @@ attack_left:
 .sx_neg@76:
    LDA   #$FF
 .sx_done@77:
-   LDY   #$04
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -4912,7 +4912,7 @@ attack_up:
 .sx_neg@78:
    LDA   #$FF
 .sx_done@79:
-   LDY   #$04
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -5124,7 +5124,7 @@ find_attack_target:
 .lnot_true@83:
    LDA   #$01
 .lnot_end@84:
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5354,7 +5354,7 @@ init_attack_display:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5406,7 +5406,7 @@ init_attack_display:
 .sx_neg@90:
    LDA   #$FF
 .sx_done@91:
-   LDY   #$17
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -5474,7 +5474,7 @@ init_attack_display:
    INY
    STA   (FP),Y
 .cond_end@57:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
@@ -5791,7 +5791,7 @@ resolve_attack:
 .sx_neg@94:
    LDA   #$FF
 .sx_done@95:
-   LDY   #$1E
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -5861,7 +5861,7 @@ resolve_attack:
 .sx_neg@96:
    LDA   #$FF
 .sx_done@97:
-   LDY   #$2A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -5931,7 +5931,7 @@ resolve_attack:
 .sx_neg@98:
    LDA   #$FF
 .sx_done@99:
-   LDY   #$36
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -6009,7 +6009,7 @@ resolve_attack:
 .sx_neg@100:
    LDA   #$FF
 .sx_done@101:
-   LDY   #$44
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -6140,7 +6140,7 @@ resolve_attack:
 .sx_neg@108:
    LDA   #$FF
 .sx_done@109:
-   LDY   #$58
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -6172,7 +6172,7 @@ resolve_attack:
 .sx_neg@110:
    LDA   #$FF
 .sx_done@111:
-   LDY   #$5D
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -6204,7 +6204,7 @@ resolve_attack:
 .sx_neg@112:
    LDA   #$FF
 .sx_done@113:
-   LDY   #$62
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -6278,7 +6278,7 @@ resolve_attack:
    ASL
    LDA   #$00
    ROL
-   LDY   #$6F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6299,7 +6299,7 @@ resolve_attack:
 .sx_neg@115:
    LDA   #$FF
 .sx_done@116:
-   LDY   #$72
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -6457,7 +6457,7 @@ resolve_attack:
 .sx_neg@119:
    LDA   #$FF
 .sx_done@120:
-   LDY   #$8B
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -6490,7 +6490,7 @@ resolve_attack:
 .sx_neg@121:
    LDA   #$FF
 .sx_done@122:
-   LDY   #$90
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -6523,7 +6523,7 @@ resolve_attack:
 .sx_neg@123:
    LDA   #$FF
 .sx_done@124:
-   LDY   #$95
+   INY
    STA   (FP),Y
    LDA   #$1E
    DEY
@@ -6537,7 +6537,7 @@ resolve_attack:
    ASL
    LDA   #$00
    ROL
-   LDY   #$96
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6802,7 +6802,7 @@ calc_combat_strength:
    LDA   MOB_PTR
    CLC
    ADC   #$03
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   MOB_PTR+1
    ADC   #$00
@@ -6881,7 +6881,7 @@ calc_combat_strength:
    INY
    STA   (FP),Y
 .and_end@74:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -7065,7 +7065,7 @@ calc_combat_strength:
    INY
    STA   (FP),Y
 .or_end@77:
-   LDY   #$33
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -7128,13 +7128,13 @@ calc_combat_strength:
    JMP   .cond_end@80
 .cond_else@79:
    LDA   #$0D
-   LDY   #$3A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@80:
-   LDY   #$3A
+   DEY
    LDA   (FP),Y
    LDY   #$3C
    STA   (FP),Y
@@ -7194,7 +7194,7 @@ calc_combat_strength:
    RTS
 .if_end@81:
    LDA   #$81
-   LDY   #$42
+   INY
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
@@ -7295,7 +7295,7 @@ calc_combat_strength:
    ASL
    LDA   #$00
    ROL
-   LDY   #$52
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7329,7 +7329,7 @@ calc_combat_strength:
    INY
    STA   (FP),Y
 .cond_end@83:
-   LDY   #$56
+   DEY
    LDA   (FP),Y
    LDY   #$58
    STA   (FP),Y
@@ -7397,7 +7397,7 @@ map_value_to_string:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7477,7 +7477,7 @@ map_value_to_string:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7927,7 +7927,7 @@ player_attack:
    ASL
    LDA   #$00
    ROL
-   LDY   #$24
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8002,7 +8002,7 @@ player_attack:
    JMP   .if_end@87
 .lb_skip@20:
    LDA   COMBAT_STRENGTH
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8020,7 +8020,7 @@ player_attack:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$2D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8086,7 +8086,7 @@ player_attack:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$37
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8110,7 +8110,7 @@ player_attack:
    INY
    STA   (FP),Y
 .and_end@96:
-   LDY   #$39
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -8129,7 +8129,7 @@ player_attack:
    INY
    STA   (FP),Y
 .or_end@94:
-   LDY   #$3B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -8155,7 +8155,7 @@ player_attack:
    ASL
    LDA   #$00
    ROL
-   LDY   #$3F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8217,7 +8217,7 @@ player_attack:
    ASL
    LDA   #$00
    ROL
-   LDY   #$48
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8230,7 +8230,7 @@ player_attack:
    JMP   .if_end@98
 .lb_skip@16:
    LDA   #$03
-   LDY   #$4A
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -8440,7 +8440,7 @@ player_attack:
    ASL
    LDA   #$00
    ROL
-   LDY   #$59
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8491,7 +8491,7 @@ player_attack:
    ASL
    LDA   #$00
    ROL
-   LDY   #$61
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8515,7 +8515,7 @@ player_attack:
    INY
    STA   (FP),Y
 .and_end@102:
-   LDY   #$63
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -8936,7 +8936,7 @@ mob_attack:
    ASL
    LDA   #$00
    ROL
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -9067,13 +9067,13 @@ mob_attack:
    JMP   .cond_end@107
 .cond_else@106:
    LDA   #$18
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@107:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
@@ -9245,7 +9245,7 @@ mob_attack:
    ASL
    LDA   #$00
    ROL
-   LDY   #$38
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -9370,7 +9370,7 @@ get_entity_threat:
 .lnot_true@166:
    LDA   #$01
 .lnot_end@167:
-   LDY   #$02
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -9544,12 +9544,12 @@ get_entity_threat:
    JMP   .cond_end@115
 .cond_else@114:
    LDA   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .cond_end@115:
-   LDY   #$16
+   DEY
    LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
@@ -9615,7 +9615,7 @@ select_combat_target:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -9628,7 +9628,7 @@ select_combat_target:
    JMP   .if_end@116
 .lb_skip@27:
    LDA   CHAR_AI_MODE
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -9646,7 +9646,7 @@ select_combat_target:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -9695,7 +9695,7 @@ select_combat_target:
    LDA   MOB_PTR
    CLC
    ADC   #$05
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   MOB_PTR+1
    ADC   #$00
@@ -9766,7 +9766,7 @@ select_combat_target:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$1E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -9808,7 +9808,7 @@ select_combat_target:
 .lnot_true@177:
    LDA   #$01
 .lnot_end@178:
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -9899,7 +9899,7 @@ select_combat_target:
 .lnot_true@180:
    LDA   #$01
 .lnot_end@181:
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10237,7 +10237,7 @@ handle_encounter:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10250,7 +10250,7 @@ handle_encounter:
    JMP   .if_end@126
 .lb_skip@30:
    LDA   #$14
-   LDY   #$09
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -10329,7 +10329,7 @@ handle_encounter:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10477,7 +10477,7 @@ handle_encounter:
    ASL
    LDA   #$00
    ROL
-   LDY   #$26
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10760,7 +10760,7 @@ handle_encounter:
    LDA   ENTITY_PTR
    CLC
    ADC   #$04
-   LDY   #$4A
+   INY
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -10796,7 +10796,7 @@ handle_encounter:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$50
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10825,7 +10825,7 @@ handle_encounter:
    ASL
    LDA   #$00
    ROL
-   LDY   #$54
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10849,7 +10849,7 @@ handle_encounter:
    INY
    STA   (FP),Y
 .and_end@132:
-   LDY   #$56
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -11236,7 +11236,7 @@ handle_event_slot:
    ASL
    LDA   #$00
    ROL
-   LDY   #$18
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -11434,7 +11434,7 @@ handle_event_slot:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$30
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -11549,7 +11549,7 @@ handle_event_slot:
    JMP   .if_end@141
 .lb_skip@33:
    LDA   #$19
-   LDY   #$38
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -11627,7 +11627,7 @@ handle_event_slot:
    ASL
    LDA   #$00
    ROL
-   LDY   #$45
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -11773,7 +11773,7 @@ handle_event_slot:
    ASL
    LDA   #$00
    ROL
-   LDY   #$59
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -12015,7 +12015,7 @@ event_prng_check:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -12094,13 +12094,13 @@ event_prng_check:
    JMP   .cond_end@149
 .cond_else@148:
    LDA   #$01
-   LDY   #$0C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@149:
-   LDY   #$0C
+   DEY
    LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
@@ -12314,7 +12314,7 @@ handle_mob_encounter:
    LDA   ENTITY_PTR
    CLC
    ADC   #$05
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -12398,7 +12398,7 @@ handle_mob_encounter:
 .sx_neg@218:
    LDA   #$FF
 .sx_done@219:
-   LDY   #$19
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -12431,7 +12431,7 @@ handle_mob_encounter:
 .sx_neg@220:
    LDA   #$FF
 .sx_done@221:
-   LDY   #$1E
+   INY
    STA   (FP),Y
    LDA   #$1C
    DEY
@@ -12445,7 +12445,7 @@ handle_mob_encounter:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -12473,7 +12473,7 @@ handle_mob_encounter:
 .sx_neg@223:
    LDA   #$FF
 .sx_done@224:
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #$04
    STA   HARGS
@@ -12642,7 +12642,7 @@ handle_mob_encounter:
    ASL
    LDA   #$00
    ROL
-   LDY   #$38
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -12712,7 +12712,7 @@ handle_mob_encounter:
    LDY   #$42
    STA   (FP),Y
 .cond_end@157:
-   LDY   #$41
+   DEY
    LDA   (FP),Y
    LDY   #$45
    STA   (FP),Y
@@ -12761,7 +12761,7 @@ handle_mob_encounter:
 .lnot_true@229:
    LDA   #$01
 .lnot_end@230:
-   LDY   #$48
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -12776,7 +12776,7 @@ handle_mob_encounter:
    LDA   ENTITY_PTR
    CLC
    ADC   #$03
-   LDY   #$4A
+   INY
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -13193,7 +13193,7 @@ modify_char_stats:
    JMP   .loop@17_break
 .lb_skip@40:
    LDA   STAT_SCALE
-   LDY   #$2C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

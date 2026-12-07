@@ -49,7 +49,7 @@ target:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -93,7 +93,7 @@ target:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -137,7 +137,7 @@ target:
    BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
-   LDY   #$25
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -184,7 +184,7 @@ target:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$35
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -231,7 +231,7 @@ target:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   LDY   #$45
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -275,7 +275,7 @@ target:
    BPL   .sx_done@11
    LDA   #$FF
 .sx_done@11:
-   LDY   #$55
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -378,7 +378,7 @@ target:
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
-   LDY   #$65
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -481,7 +481,7 @@ target:
    BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
-   LDY   #$75
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -608,7 +608,7 @@ target:
    BPL   .sx_done@17
    LDA   #$FF
 .sx_done@17:
-   LDY   #$85
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -735,7 +735,7 @@ target:
    BPL   .sx_done@19
    LDA   #$FF
 .sx_done@19:
-   LDY   #$95
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -957,7 +957,7 @@ target:
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
-   LDY   #$AF
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1028,7 +1028,7 @@ target:
    JMP   .and_false@6
 .lb_skip@3:
    LDA   #$50
-   LDY   #$B7
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1037,7 +1037,7 @@ target:
    BPL   .sx_done@26
    LDA   #$FF
 .sx_done@26:
-   LDY   #$B9
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1119,7 +1119,7 @@ target:
    INY
    STA   (FP),Y
 .and_end@7:
-   LDY   #$C1
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1127,7 +1127,7 @@ target:
    JMP   .and_false@4
 .lb_skip@2:
    LDA   #$70
-   LDY   #$C3
+   INY
    STA   (FP),Y
    LDA   #$17
    INY
@@ -1139,7 +1139,7 @@ target:
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:
-   LDY   #$C5
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1221,7 +1221,7 @@ target:
    INY
    STA   (FP),Y
 .and_end@5:
-   LDY   #$CD
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1229,7 +1229,7 @@ target:
    JMP   .and_false@2
 .lb_skip@1:
    LDA   #$09
-   LDY   #$CF
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1238,7 +1238,7 @@ target:
    BPL   .sx_done@36
    LDA   #$FF
 .sx_done@36:
-   LDY   #$D1
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1320,7 +1320,7 @@ target:
    INY
    STA   (FP),Y
 .and_end@3:
-   LDY   #$D9
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1328,7 +1328,7 @@ target:
    JMP   .and_false@0
 .lb_skip@0:
    LDA   #$04
-   LDY   #$DB
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1337,7 +1337,7 @@ target:
    BPL   .sx_done@41
    LDA   #$FF
 .sx_done@41:
-   LDY   #$DD
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1419,7 +1419,7 @@ target:
    INY
    STA   (FP),Y
 .and_end@1:
-   LDY   #$E5
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1433,7 +1433,7 @@ target:
    BPL   .sx_done@46
    LDA   #$FF
 .sx_done@46:
-   LDY   #$E9
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1498,7 +1498,7 @@ target:
    BPL   .sx_done@48
    LDA   #$FF
 .sx_done@48:
-   LDY   #$F1
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

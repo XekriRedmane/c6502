@@ -41,7 +41,7 @@ target_jz_to_jmp:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -109,7 +109,7 @@ target_remove_jz:
    STA   (FP),Y
 .and_end@3:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -177,7 +177,7 @@ target_jnz_to_jmp:
    STA   (FP),Y
 .or_end@5:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -245,7 +245,7 @@ target_remove_jnz:
    STA   (FP),Y
 .or_end@7:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -523,7 +523,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   INY
    LDA   (FP),Y
    TAX
    INY

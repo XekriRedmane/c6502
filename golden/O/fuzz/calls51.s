@@ -453,12 +453,12 @@ f2:
    LDA   g0
    ORA   #$01
    STA   HARGS+4
-   LDA   g0+1
-   STA   HARGS+5
-   LDA   g0+2
-   STA   HARGS+6
-   LDA   g0+3
-   STA   HARGS+7
+   LDX   #$02
+.f2@reroll@0:
+   LDA   g0+1,X
+   STA   HARGS+5,X
+   DEX
+   BPL   .f2@reroll@0
    LDA   $CB
    STA   HARGS
    LDA   $CA

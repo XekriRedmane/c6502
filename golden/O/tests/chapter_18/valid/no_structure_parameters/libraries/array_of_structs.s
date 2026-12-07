@@ -92,7 +92,7 @@ validate_struct_array:
    LDA   #$01
    RTS
 .if_end@0:
-   LDY   #$01
+   INY
    LDA   (__local_validate_struct_array__8),Y
    STA   __local_validate_struct_array__7
    INY
@@ -131,7 +131,7 @@ validate_struct_array:
    LDA   __local_validate_struct_array__7
    CMP   __local_validate_struct_array__3
    BNE   .jcmp_skip@6
-   LDY   #$05
+   INY
    LDA   (__local_validate_struct_array__8),Y
    STA   __local_validate_struct_array__0
    LDA   __local_validate_struct_array__i_0

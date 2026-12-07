@@ -189,7 +189,7 @@ test_get_struct_ptr:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -222,7 +222,7 @@ test_get_struct_ptr:
    RTS
 .if_end@2:
    LDA   #$10
-   LDY   #$17
+   INY
    STA   (FP),Y
 .clear@3:
    SEC
@@ -394,7 +394,7 @@ test_get_struct_ptr:
    CLC
    LDA   FP
    ADC   #$1A
-   LDY   #$3F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -484,7 +484,7 @@ test_get_struct_ptr:
    INY
    STA   (FP),Y
 .or_end@9:
-   LDY   #$4C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -494,7 +494,7 @@ test_get_struct_ptr:
    CLC
    LDA   FP
    ADC   #$1A
-   LDY   #$4E
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -633,7 +633,7 @@ test_get_struct_ptr:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$60
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -643,7 +643,7 @@ test_get_struct_ptr:
    CLC
    LDA   FP
    ADC   #$1A
-   LDY   #$62
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -745,7 +745,7 @@ test_get_struct_ptr:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$70
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -791,7 +791,7 @@ test_get_struct_ptr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$72
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1213,7 +1213,7 @@ test_get_struct_pointer_member:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$26
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1517,7 +1517,7 @@ test_update_member_thru_retval:
    INY
    STA   (FP),Y
 .or_end@15:
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1563,7 +1563,7 @@ test_update_member_thru_retval:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1943,7 +1943,7 @@ test_update_nested_struct_thru_retval:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1994,7 +1994,7 @@ main:
 .lnot_true@35:
    LDA   #$01
 .lnot_end@36:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2047,7 +2047,7 @@ main:
 .lnot_true@37:
    LDA   #$01
 .lnot_end@38:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2100,7 +2100,7 @@ main:
 .lnot_true@39:
    LDA   #$01
 .lnot_end@40:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2153,7 +2153,7 @@ main:
 .lnot_true@41:
    LDA   #$01
 .lnot_end@42:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2204,7 +2204,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   INY
    LDA   (FP),Y
    TAX
    INY

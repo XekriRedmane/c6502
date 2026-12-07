@@ -84,7 +84,7 @@ fib:
    PLA
    RTS
 .if_else@3:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    SEC
    SBC   #$01

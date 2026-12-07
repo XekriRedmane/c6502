@@ -131,14 +131,12 @@ f4:
    LDA   g0
    AND   #$07
    STA   HARGS+4
-   LDA   g2
-   STA   HARGS
-   LDA   g2+1
-   STA   HARGS+1
-   LDA   g2+2
-   STA   HARGS+2
-   LDA   g2+3
-   STA   HARGS+3
+   LDX   #$03
+.f4@reroll@0:
+   LDA   g2,X
+   STA   HARGS,X
+   DEX
+   BPL   .f4@reroll@0
    JSR   asl32
    LDA   #$00
    CMP   g0+3
@@ -365,7 +363,6 @@ f2:
 .sx_done@19:
    STA   $83
    STA   $82
-   LDY   #$0E
    LDA   (FP),Y
    BMI   .sx_neg@20
    LDA   #$00
@@ -375,7 +372,7 @@ f2:
 .sx_done@21:
    STA   $81
    STA   $80
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    ORA   #$01
    STA   HARGS+4
@@ -395,12 +392,12 @@ f2:
    JSR   udivmod32
    LDA   HARGS+8
    STA   $C6
-   LDA   HARGS+9
-   STA   HARGS+1
-   LDA   HARGS+10
-   STA   HARGS+2
-   LDA   HARGS+11
-   STA   HARGS+3
+   LDX   #$02
+.f2@reroll@0:
+   LDA   HARGS+9,X
+   STA   HARGS+1,X
+   DEX
+   BPL   .f2@reroll@0
    LDY   #$0F
    LDA   (FP),Y
    AND   #$07
@@ -427,7 +424,6 @@ f2:
    STA   $82
    STA   $81
    STA   $80
-   LDY   #$0C
    LDA   (FP),Y
    CLC
    SBC   g0
@@ -651,7 +647,7 @@ f2:
    STA   $82
    STA   $81
    LDA   $C6
-   LDY   #$0D
+   DEY
    AND   (FP),Y
    STA   $80
    SEC

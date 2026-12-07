@@ -44,39 +44,19 @@ main:
    STY   HARGS+5
    STY   HARGS+6
    STA   HARGS+7
-   LDA   @1.zero
-   STA   HARGS+8
-   LDA   @1.zero+1
-   STA   HARGS+9
-   LDA   @1.zero+2
-   STA   HARGS+10
-   LDA   @1.zero+3
-   STA   HARGS+11
-   LDA   @1.zero+4
-   STA   HARGS+12
-   LDA   @1.zero+5
-   STA   HARGS+13
-   LDA   @1.zero+6
-   STA   HARGS+14
-   LDA   @1.zero+7
-   STA   HARGS+15
+   LDX   #$07
+.main@reroll@0:
+   LDA   @1.zero,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@0
    JSR   ddiv
-   LDA   HARGS+16
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
-   LDA   HARGS+20
-   STA   HARGS+4
-   LDA   HARGS+21
-   STA   HARGS+5
-   LDA   HARGS+22
-   STA   HARGS+6
-   LDA   HARGS+23
-   STA   HARGS+7
+   LDX   #$07
+.main@reroll@1:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@1
    LDA   #$CD
    STA   HARGS+8
    LDA   #$CC

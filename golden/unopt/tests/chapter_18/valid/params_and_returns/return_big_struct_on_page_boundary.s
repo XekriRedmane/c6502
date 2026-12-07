@@ -399,7 +399,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$29
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

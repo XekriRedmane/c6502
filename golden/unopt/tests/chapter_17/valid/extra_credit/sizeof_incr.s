@@ -38,7 +38,7 @@ main:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -76,7 +76,7 @@ main:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -114,7 +114,7 @@ main:
    RTS
 .vthread@0:
    LDA   #$00
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -148,7 +148,7 @@ main:
    RTS
 .cmp_true@6:
    LDA   #$01
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -186,7 +186,7 @@ main:
    RTS
 .vthread@1:
    LDA   #$00
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -220,7 +220,7 @@ main:
    RTS
 .cmp_true@10:
    LDA   #$01
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -349,7 +349,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@10:
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -373,7 +373,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@8:
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -406,7 +406,7 @@ main:
    RTS
 .if_end@11:
    LDA   #<@2.arr
-   LDY   #$20
+   INY
    STA   (FP),Y
    LDA   #>@2.arr
    INY
@@ -477,7 +477,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$24
+   INY
    LDA   (FP),Y
    TAX
    INY

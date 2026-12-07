@@ -384,7 +384,7 @@ sub_char_from_pointer:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   LDY   #$02
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -489,7 +489,7 @@ and_char:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -559,7 +559,7 @@ or_char:
    STA   (FP),Y
 .or_end@3:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -628,7 +628,7 @@ test_for_loop_char:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    DEY
@@ -641,7 +641,7 @@ test_for_loop_char:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -681,7 +681,7 @@ test_for_loop_char:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   LDY   #$0C
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -850,7 +850,7 @@ main:
    RTS
 .if_end@4:
    LDA   #$FA
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1010,7 +1010,7 @@ main:
 .lnot_true@19:
    LDA   #$01
 .lnot_end@20:
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1225,7 +1225,7 @@ main:
    RTS
 .if_end@8:
    LDA   #$01
-   LDY   #$2F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1357,7 +1357,7 @@ main:
    RTS
 .if_end@9:
    LDA   #$00
-   LDY   #$3D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1397,7 +1397,6 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$3E
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -1446,7 +1445,7 @@ main:
    RTS
 .if_end@11:
    LDA   #$00
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
@@ -1519,7 +1518,7 @@ main:
 .lnot_true@29:
    LDA   #$01
 .lnot_end@30:
-   LDY   #$46
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1570,7 +1569,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$48
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -329,14 +329,12 @@ f1:
    LDA   #$07
    EOR   __local_f1__l1
    STA   __local_f1__2
-   LDA   g0
-   STA   HARGS
-   LDA   g0+1
-   STA   HARGS+1
-   LDA   g0+2
-   STA   HARGS+2
-   LDA   g0+3
-   STA   HARGS+3
+   LDX   #$03
+.f1@reroll@0:
+   LDA   g0,X
+   STA   HARGS,X
+   DEX
+   BPL   .f1@reroll@0
    LDA   #$65
    STA   HARGS+4
    LDA   #$00
@@ -390,12 +388,12 @@ f0:
    LDA   g0
    ORA   #$01
    STA   HARGS+4
-   LDA   g0+1
-   STA   HARGS+5
-   LDA   g0+2
-   STA   HARGS+6
-   LDA   g0+3
-   STA   HARGS+7
+   LDX   #$02
+.f0@reroll@0:
+   LDA   g0+1,X
+   STA   HARGS+5,X
+   DEX
+   BPL   .f0@reroll@0
    LDA   g2
    STA   HARGS
    LDA   __zpabi_f2__p1_1

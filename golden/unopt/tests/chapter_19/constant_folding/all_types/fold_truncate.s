@@ -1029,7 +1029,7 @@ main:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   LDY   #$12
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1364,7 +1364,7 @@ main:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   LDY   #$33
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1561,7 +1561,7 @@ main:
 .sx_neg@35:
    LDA   #$FF
 .sx_done@36:
-   LDY   #$46
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1758,7 +1758,7 @@ main:
 .sx_neg@45:
    LDA   #$FF
 .sx_done@46:
-   LDY   #$59
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@47
@@ -1930,7 +1930,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$66
+   INY
    LDA   (FP),Y
    TAX
    INY

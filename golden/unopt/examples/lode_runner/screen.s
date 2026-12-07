@@ -167,7 +167,7 @@ clear_page:
    JMP   .loop@0_break
 .lb_skip@0:
    LDA   #$00
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -493,7 +493,7 @@ put_status_draw:
    LDY   #$08
    STA   (FP),Y
 .cond_end@1:
-   LDY   #$07
+   DEY
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
@@ -878,7 +878,7 @@ put_status_draw:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$4D
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -897,7 +897,7 @@ put_status_draw:
    JMP   .loop@2_start
 .lb_skip@1:
    LDA   #$10
-   LDY   #$50
+   INY
    STA   (FP),Y
    STA   GAME_ROWNUM
    LDA   #$00
@@ -1441,7 +1441,7 @@ add_and_update_score:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   LDY   #$10
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -1470,7 +1470,7 @@ add_and_update_score:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   LDY   #$14
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1686,7 +1686,7 @@ to_decimal3:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1699,7 +1699,7 @@ to_decimal3:
    JMP   .loop@4_break
 .lb_skip@4:
    LDA   #<DIGITS
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #>DIGITS
    INY
@@ -1785,7 +1785,7 @@ to_decimal3:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$14
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1798,7 +1798,7 @@ to_decimal3:
    JMP   .loop@5_break
 .lb_skip@3:
    LDA   #<DIGITS
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   #>DIGITS
    INY
@@ -2104,7 +2104,7 @@ char_to_sprite_num:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2133,7 +2133,7 @@ char_to_sprite_num:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2157,7 +2157,7 @@ char_to_sprite_num:
    INY
    STA   (FP),Y
 .and_end@5:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2278,7 +2278,7 @@ char_to_sprite_num:
    ASL
    LDA   #$00
    ROL
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

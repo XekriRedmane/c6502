@@ -67,7 +67,7 @@ test_add_constant_to_pointer:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$35
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -172,7 +172,7 @@ test_add_constant_to_pointer:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$44
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -316,7 +316,7 @@ test_add_constant_to_pointer:
    BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
-   LDY   #$58
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -995,7 +995,7 @@ test_add_pointer_to_int:
    STA   (FP),Y
 .and_end@3:
    TAX
-   LDY   #$29
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -1470,7 +1470,7 @@ test_add_different_index_types:
    INY
    STA   (FP),Y
 .and_end@11:
-   LDY   #$95
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1515,7 +1515,7 @@ test_add_different_index_types:
    INY
    STA   (FP),Y
 .and_end@9:
-   LDY   #$99
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1615,7 +1615,7 @@ test_add_different_index_types:
    STA   (FP),Y
 .and_end@7:
    TAX
-   LDY   #$A5
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -1960,7 +1960,7 @@ test_add_complex_expressions:
    STA   (FP),Y
 .and_end@15:
    TAX
-   LDY   #$2B
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -2892,7 +2892,7 @@ test_subtract_from_pointer:
    BPL   .sx_done@67
    LDA   #$FF
 .sx_done@67:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2937,7 +2937,7 @@ test_subtract_from_pointer:
    BPL   .sx_done@69
    LDA   #$FF
 .sx_done@69:
-   LDY   #$1D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2984,7 +2984,7 @@ test_subtract_from_pointer:
    BPL   .sx_done@71
    LDA   #$FF
 .sx_done@71:
-   LDY   #$23
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3031,7 +3031,7 @@ test_subtract_from_pointer:
    BPL   .sx_done@73
    LDA   #$FF
 .sx_done@73:
-   LDY   #$29
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3078,7 +3078,7 @@ test_subtract_from_pointer:
    BPL   .sx_done@75
    LDA   #$FF
 .sx_done@75:
-   LDY   #$2F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3232,7 +3232,7 @@ test_subtract_from_pointer:
    BPL   .sx_done@79
    LDA   #$FF
 .sx_done@79:
-   LDY   #$47
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4006,7 +4006,7 @@ test_subtract_different_index_types:
    INY
    STA   (FP),Y
 .and_end@23:
-   LDY   #$95
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4051,7 +4051,7 @@ test_subtract_different_index_types:
    INY
    STA   (FP),Y
 .and_end@21:
-   LDY   #$99
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4151,7 +4151,7 @@ test_subtract_different_index_types:
    STA   (FP),Y
 .and_end@19:
    TAX
-   LDY   #$A5
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -4806,7 +4806,7 @@ main:
 .lnot_true@116:
    LDA   #$01
 .lnot_end@117:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4859,7 +4859,7 @@ main:
 .lnot_true@118:
    LDA   #$01
 .lnot_end@119:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4912,7 +4912,7 @@ main:
 .lnot_true@120:
    LDA   #$01
 .lnot_end@121:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4965,7 +4965,7 @@ main:
 .lnot_true@122:
    LDA   #$01
 .lnot_end@123:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5018,7 +5018,7 @@ main:
 .lnot_true@124:
    LDA   #$01
 .lnot_end@125:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5071,7 +5071,7 @@ main:
 .lnot_true@126:
    LDA   #$01
 .lnot_end@127:
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5124,7 +5124,7 @@ main:
 .lnot_true@128:
    LDA   #$01
 .lnot_end@129:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5177,7 +5177,7 @@ main:
 .lnot_true@130:
    LDA   #$01
 .lnot_end@131:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5230,7 +5230,7 @@ main:
 .lnot_true@132:
    LDA   #$01
 .lnot_end@133:
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5283,7 +5283,7 @@ main:
 .lnot_true@134:
    LDA   #$01
 .lnot_end@135:
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5336,7 +5336,7 @@ main:
 .lnot_true@136:
    LDA   #$01
 .lnot_end@137:
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5387,7 +5387,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2D
+   INY
    LDA   (FP),Y
    TAX
    INY

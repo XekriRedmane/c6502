@@ -242,7 +242,6 @@ f7:
    BCS   .carry_inc@0
    DEC   __local_f7__0
 .carry_inc@0:
-   LDY   #$00
    STA   (gp5),Y
    LDA   __local_f7__0
    INY

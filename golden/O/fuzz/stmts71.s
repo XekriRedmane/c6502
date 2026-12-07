@@ -340,9 +340,7 @@ f14:
    STA   __local_f14__i21
 .loop@0_start:
    LDA   __local_f14__i21
-   BNE   .lb_skip@0
-   JMP   .loop@0_break
-.lb_skip@0:
+   BEQ   .loop@0_break
    LDA   g2
    LDX   g2+1
    STX   __local_f14__1
@@ -375,39 +373,21 @@ f14:
    DEC   g1+1
 .carry_inc@1:
 .switch@1_break:
-   LDA   ga6+8
-   STA   HARGS
-   LDA   ga6+9
-   STA   HARGS+1
-   LDA   ga6+10
-   STA   HARGS+2
-   LDA   ga6+11
-   STA   HARGS+3
-   LDA   ga6+12
-   STA   HARGS+4
-   LDA   ga6+13
-   STA   HARGS+5
-   LDA   ga6+14
-   STA   HARGS+6
-   LDA   ga6+15
-   STA   HARGS+7
+   LDX   #$07
+.f14@reroll@0:
+   LDA   ga6+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .f14@reroll@0
    LDA   #$04
    STA   HARGS+8
    JSR   asl64
-   LDA   HARGS+9
-   STA   ga6+8
-   LDA   HARGS+10
-   STA   ga6+9
-   LDA   HARGS+11
-   STA   ga6+10
-   LDA   HARGS+12
-   STA   ga6+11
-   LDA   HARGS+13
-   STA   ga6+12
-   LDA   HARGS+14
-   STA   ga6+13
-   LDA   HARGS+15
-   STA   ga6+14
+   LDX   #$06
+.f14@reroll@1:
+   LDA   HARGS+9,X
+   STA   ga6+8,X
+   DEX
+   BPL   .f14@reroll@1
    LDA   HARGS+16
    AND   #$07
    STA   ga6+15
@@ -526,9 +506,9 @@ main:
    ORA   __local_main__2
    ORA   __local_main__1
    ORA   __zpabi_mix__v_1
-   BNE   .lb_skip@3
+   BNE   .lb_skip@2
    JMP   .if_end@4
-.lb_skip@3:
+.lb_skip@2:
    LDA   #$00
    STA   __local_main__w25
 .loop@4_start:
@@ -598,9 +578,9 @@ main:
    BNE   .main@jthread@0
    LDA   gs7+1
    ORA   gs7+2
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .if_end@7
-.lb_skip@2:
+.lb_skip@1:
 .main@jthread@0:
    JSR   main@run4
    STA   __local_main__6
@@ -673,9 +653,9 @@ main:
    INC   __local_main__w25
    LDA   __local_main__w25
    CMP   #$02
-   BCS   .lb_skip@1
+   BCS   .lb_skip@0
    JMP   .loop@4_start
-.lb_skip@1:
+.lb_skip@0:
 .if_end@4:
    LDA   __local_main__l22
    EOR   #$03

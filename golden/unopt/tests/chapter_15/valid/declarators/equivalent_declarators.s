@@ -43,7 +43,7 @@ test_arr:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -105,7 +105,7 @@ test_arr:
 .sx_neg@1:
    LDA   #$FF
 .sx_done@2:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -455,7 +455,7 @@ test_ptr_to_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$13
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -508,7 +508,7 @@ test_array_of_pointers:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -721,7 +721,7 @@ test_array_of_pointers:
    RTS
 .if_end@4:
    LDA   #$00
-   LDY   #$17
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -738,7 +738,7 @@ test_array_of_pointers:
    ASL
    LDA   #$00
    ROL
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -88,7 +88,7 @@ main:
    RTS
 .if_end@0:
    LDA   #$0A
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -97,7 +97,7 @@ main:
    BPL   .sx_done@4
    LDA   #$FF
 .sx_done@4:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -196,7 +196,7 @@ main:
 .cmp_true@5:
    LDA   #$01
 .cmp_end@6:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -246,20 +246,20 @@ main:
    ORA   zero_int+1
    BNE   .or_true@2
    LDA   #$00
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    JMP   .or_end@3
 .or_true@2:
    LDA   #$01
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -305,7 +305,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$17
+   INY
    LDA   (FP),Y
    TAX
    INY

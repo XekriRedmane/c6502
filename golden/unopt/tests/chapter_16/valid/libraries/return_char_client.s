@@ -414,7 +414,7 @@ main:
    CLC
    LDA   FP
    ADC   #$02
-   LDY   #$48
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -493,7 +493,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$53
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -503,7 +503,7 @@ main:
    CLC
    LDA   FP
    ADC   #$02
-   LDY   #$55
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -582,7 +582,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$60
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -684,7 +684,7 @@ main:
    CLC
    LDA   FP
    ADC   #$16
-   LDY   #$68
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -816,7 +816,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@9:
-   LDY   #$7C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -826,7 +826,7 @@ main:
    CLC
    LDA   FP
    ADC   #$16
-   LDY   #$7E
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -905,7 +905,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$89
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -948,7 +948,7 @@ main:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   LDY   #$8C
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1014,7 +1014,7 @@ main:
    CLC
    LDA   FP
    ADC   #$26
-   LDY   #$91
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1132,7 +1132,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@15:
-   LDY   #$A3
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1205,7 +1205,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@13:
-   LDY   #$AE
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1293,7 +1293,7 @@ main:
    CLC
    LDA   FP
    ADC   #$36
-   LDY   #$B4
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1362,7 +1362,7 @@ main:
    CLC
    LDA   FP
    ADC   #$36
-   LDY   #$BF
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1441,7 +1441,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@19:
-   LDY   #$CA
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1487,7 +1487,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$CC
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -382,25 +382,21 @@ f12:
    JSR   fin0@run1
    JMP   .if_end@3
 .if_else@4:
-   LDA   g1
-   STA   HARGS
-   LDA   g1+1
-   STA   HARGS+1
-   LDA   g1+2
-   STA   HARGS+2
-   LDA   g1+3
-   STA   HARGS+3
+   LDX   #$03
+.f12@reroll@0:
+   LDA   g1,X
+   STA   HARGS,X
+   DEX
+   BPL   .f12@reroll@0
    LDA   #$02
    STA   HARGS+4
    JSR   asr32
-   LDA   HARGS+5
-   STA   g1
-   LDA   HARGS+6
-   STA   g1+1
-   LDA   HARGS+7
-   STA   g1+2
-   LDA   HARGS+8
-   STA   g1+3
+   LDX   #$03
+.f12@reroll@1:
+   LDA   HARGS+5,X
+   STA   g1,X
+   DEX
+   BPL   .f12@reroll@1
 .if_end@3:
    LDY   #$07
    LDA   (gp7),Y
@@ -565,7 +561,6 @@ f18:
    BEQ   .sx_done@14
 .if_end@6:
    LDX   #$00
-   LDY   #$00
    BEQ   .loop@2_continue
 .f18@rot@0:
    EOR   (gp7),Y

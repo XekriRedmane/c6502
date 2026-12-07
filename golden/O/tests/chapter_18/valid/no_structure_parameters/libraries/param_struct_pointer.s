@@ -70,7 +70,7 @@ access_members_through_pointer:
    TXA
    RTS
 .if_end@0:
-   LDY   #$01
+   INY
    LDA   (__local_access_members_through_pointer__ptr),Y
    STA   __local_access_members_through_pointer__0
    LDA   #$00
@@ -91,7 +91,7 @@ access_members_through_pointer:
    BCC   .carry_inc@0
    INC   __local_access_members_through_pointer__8
 .carry_inc@0:
-   LDY   #$00
+   DEY
    LDA   (__local_access_members_through_pointer__ptr),Y
    STA   __local_access_members_through_pointer__7
    INY

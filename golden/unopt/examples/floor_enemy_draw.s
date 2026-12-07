@@ -40,7 +40,7 @@ floor_enemy_draw:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$04
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -69,7 +69,7 @@ floor_enemy_draw:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$08
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -105,7 +105,7 @@ floor_enemy_draw:
    JMP   .loop@0_continue
 .lb_skip@0:
    TXA
-   LDY   #$0F
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@6
@@ -114,7 +114,7 @@ floor_enemy_draw:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$10
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -169,7 +169,7 @@ floor_enemy_draw:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -232,7 +232,7 @@ floor_enemy_draw:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   LDY   #$2B
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -348,7 +348,7 @@ floor_enemy_draw:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   LDY   #$45
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

@@ -58,7 +58,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -179,7 +179,7 @@ main:
    INY
    STA   (FP),Y
 .and_end@3:
-   LDY   #$17
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -217,7 +217,7 @@ main:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
 
    ; epilogue

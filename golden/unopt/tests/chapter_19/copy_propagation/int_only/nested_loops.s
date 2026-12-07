@@ -83,7 +83,7 @@ inner_loop1:
    INY
    STA   (FP),Y
 .or_end@9:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -124,7 +124,7 @@ inner_loop1:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -165,7 +165,7 @@ inner_loop1:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -206,7 +206,7 @@ inner_loop1:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -247,7 +247,7 @@ inner_loop1:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -293,7 +293,7 @@ inner_loop1:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$17
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -408,7 +408,7 @@ inner_loop2:
    INY
    STA   (FP),Y
 .or_end@22:
-   LDY   #$07
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -449,7 +449,7 @@ inner_loop2:
    INY
    STA   (FP),Y
 .or_end@20:
-   LDY   #$0B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -490,7 +490,7 @@ inner_loop2:
    INY
    STA   (FP),Y
 .or_end@18:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -531,7 +531,7 @@ inner_loop2:
    INY
    STA   (FP),Y
 .or_end@16:
-   LDY   #$13
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -572,7 +572,7 @@ inner_loop2:
    INY
    STA   (FP),Y
 .or_end@14:
-   LDY   #$17
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -664,7 +664,7 @@ inner_loop2:
    INY
    STA   (FP),Y
 .or_end@33:
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -705,7 +705,7 @@ inner_loop2:
    INY
    STA   (FP),Y
 .or_end@31:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -746,7 +746,7 @@ inner_loop2:
    INY
    STA   (FP),Y
 .or_end@29:
-   LDY   #$25
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -787,7 +787,7 @@ inner_loop2:
    INY
    STA   (FP),Y
 .or_end@27:
-   LDY   #$29
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -828,7 +828,7 @@ inner_loop2:
    INY
    STA   (FP),Y
 .or_end@25:
-   LDY   #$2D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -943,7 +943,7 @@ inner_loop3:
 .cmp_true@60:
    LDA   #$01
 .cmp_end@61:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1013,7 +1013,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@48:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1054,7 +1054,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@46:
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1095,7 +1095,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@44:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1136,7 +1136,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@42:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1177,7 +1177,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@40:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1269,7 +1269,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@59:
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1310,7 +1310,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@57:
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1351,7 +1351,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@55:
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1392,7 +1392,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@53:
-   LDY   #$2B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1433,7 +1433,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@51:
-   LDY   #$2F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1525,7 +1525,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@70:
-   LDY   #$35
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1566,7 +1566,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@68:
-   LDY   #$39
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1607,7 +1607,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@66:
-   LDY   #$3D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1648,7 +1648,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@64:
-   LDY   #$41
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1689,7 +1689,7 @@ inner_loop3:
    INY
    STA   (FP),Y
 .or_end@62:
-   LDY   #$45
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1944,7 +1944,7 @@ validate:
    INY
    STA   (FP),Y
 .or_end@81:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1985,7 +1985,7 @@ validate:
    INY
    STA   (FP),Y
 .or_end@79:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2026,7 +2026,7 @@ validate:
    INY
    STA   (FP),Y
 .or_end@77:
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2067,7 +2067,7 @@ validate:
    INY
    STA   (FP),Y
 .or_end@75:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2108,7 +2108,7 @@ validate:
    INY
    STA   (FP),Y
 .or_end@73:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2154,7 +2154,7 @@ validate:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$17
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2330,7 +2330,7 @@ target:
 .lnot_true@137:
    LDA   #$01
 .lnot_end@138:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2461,7 +2461,7 @@ target:
 .lnot_true@140:
    LDA   #$01
 .lnot_end@141:
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2592,7 +2592,7 @@ target:
 .lnot_true@143:
    LDA   #$01
 .lnot_end@144:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2632,7 +2632,7 @@ target:
    LDA   inner_flag
    CLC
    ADC   #$01
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   inner_flag+1
    ADC   #$00
@@ -2823,7 +2823,7 @@ target:
 .lnot_true@146:
    LDA   #$01
 .lnot_end@147:
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2874,7 +2874,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2D
+   INY
    LDA   (FP),Y
    TAX
    INY

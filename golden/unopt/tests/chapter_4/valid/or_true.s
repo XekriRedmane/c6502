@@ -47,14 +47,14 @@ main:
    LDA   #$03
    BNE   .or_true@2
    LDA   #$00
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    JMP   .or_end@3
 .or_true@2:
    LDA   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -83,7 +83,7 @@ main:
    JMP   .or_end@5
 .or_true@4:
    LDA   #$01
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

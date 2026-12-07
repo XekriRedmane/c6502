@@ -458,21 +458,21 @@ get_next_zchar:
 print_string_literal:
    SUBROUTINE
 
-   LDA   Z_PC
-   STA   Z_PC2
-   LDA   Z_PC+1
-   STA   Z_PC2+1
-   LDA   Z_PC+2
-   STA   Z_PC2+2
+   LDX   #$02
+.print_string_literal@reroll@0:
+   LDA   Z_PC,X
+   STA   Z_PC2,X
+   DEX
+   BPL   .print_string_literal@reroll@0
    LDA   #$00
    STA   ZCODE_PAGE_VALID2
    JSR   print_zstring
-   LDA   Z_PC2
-   STA   Z_PC
-   LDA   Z_PC2+1
-   STA   Z_PC+1
-   LDA   Z_PC2+2
-   STA   Z_PC+2
+   LDX   #$02
+.print_string_literal@reroll@1:
+   LDA   Z_PC2,X
+   STA   Z_PC,X
+   DEX
+   BPL   .print_string_literal@reroll@1
    LDA   ZCODE_PAGE_VALID2
    STA   ZCODE_PAGE_VALID
    LDA   ZCODE_PAGE_ADDR2

@@ -157,7 +157,7 @@ increment_struct:
    INC   __local_increment_struct__1
 .inc_done@0:
    LDA   __local_increment_struct__0
-   LDY   #$00
+   DEY
    STA   (__local_increment_struct__ptr),Y
    LDA   __local_increment_struct__1
    INY
@@ -259,7 +259,7 @@ check_struct:
    TXA
    RTS
 .if_end@0:
-   LDY   #$02
+   INY
    LDA   (__local_check_struct__ptr),Y
    STA   __local_check_struct__7
    INY

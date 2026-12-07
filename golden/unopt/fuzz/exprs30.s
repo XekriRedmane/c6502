@@ -72,7 +72,7 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -297,7 +297,7 @@ check:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   LDY   #$27
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -349,7 +349,7 @@ check:
    INY
    STA   (FP),Y
 .and_end@7:
-   LDY   #$2F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -365,7 +365,7 @@ check:
    SBC   #$00
    LDA   #$00
    ROL
-   LDY   #$31
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -439,7 +439,7 @@ check:
    INY
    STA   (FP),Y
 .and_end@5:
-   LDY   #$3B
+   DEY
    LDA   (FP),Y
    LDY   #$3D
    STA   (FP),Y
@@ -544,7 +544,7 @@ check:
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   LDY   #$4C
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -589,7 +589,7 @@ check:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   LDY   #$55
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -641,7 +641,7 @@ check:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   LDY   #$5D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -820,7 +820,7 @@ check:
 .sx_neg@36:
    LDA   #$FF
 .sx_done@37:
-   LDY   #$77
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -836,7 +836,7 @@ check:
 .sx_neg@38:
    LDA   #$FF
 .sx_done@39:
-   LDY   #$7B
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -853,7 +853,7 @@ check:
 .sx_neg@40:
    LDA   #$FF
 .sx_done@41:
-   LDY   #$7E
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -924,7 +924,7 @@ check:
 .lnot_true@42:
    LDA   #$01
 .lnot_end@43:
-   LDY   #$8C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -944,7 +944,7 @@ check:
 .sx_neg@44:
    LDA   #$FF
 .sx_done@45:
-   LDY   #$90
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1042,7 +1042,7 @@ check:
 .sx_neg@49:
    LDA   #$FF
 .sx_done@50:
-   LDY   #$9F
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1079,7 +1079,7 @@ check:
 .sx_neg@51:
    LDA   #$FF
 .sx_done@52:
-   LDY   #$A5
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1128,7 +1128,7 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$AC
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

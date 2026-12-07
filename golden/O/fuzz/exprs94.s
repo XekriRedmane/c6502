@@ -166,14 +166,12 @@ check:
    LDA   #$00
    STA   HARGS+2
    STA   HARGS+3
-   LDA   v4
-   STA   HARGS+4
-   LDA   v4+1
-   STA   HARGS+5
-   LDA   v4+2
-   STA   HARGS+6
-   LDA   v4+3
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@0:
+   LDA   v4,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@0
    JSR   sdivmod32
    LDA   HARGS+12
    EOR   #$FF

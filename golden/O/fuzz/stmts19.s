@@ -557,25 +557,21 @@ f17:
    LDX   __local_f17__2
    JSR   f9
    JSR   f17@run1
-   LDA   z5
-   STA   HARGS
-   LDA   z5+1
-   STA   HARGS+1
-   LDA   z5+2
-   STA   HARGS+2
-   LDA   z5+3
-   STA   HARGS+3
+   LDX   #$03
+.f17@reroll@0:
+   LDA   z5,X
+   STA   HARGS,X
+   DEX
+   BPL   .f17@reroll@0
    LDA   #$05
    STA   HARGS+4
    JSR   asl32
-   LDA   HARGS+5
-   STA   z5
-   LDA   HARGS+6
-   STA   z5+1
-   LDA   HARGS+7
-   STA   z5+2
-   LDA   HARGS+8
-   STA   z5+3
+   LDX   #$03
+.f17@reroll@1:
+   LDA   HARGS+5,X
+   STA   z5,X
+   DEX
+   BPL   .f17@reroll@1
    LDA   __local_f17__i21
    AND   #$03
    ASL

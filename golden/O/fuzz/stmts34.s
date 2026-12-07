@@ -293,10 +293,12 @@ main:
    LDX   #>__local_main__l14
    LDA   #<__local_main__l14
    JSR   f8
-   LDA   gs6+3
-   STA   ga5+4
-   LDA   gs6+4
-   STA   ga5+5
+   LDX   #$01
+.main@reroll@0:
+   LDA   gs6+3,X
+   STA   ga5+4,X
+   DEX
+   BPL   .main@reroll@0
    LDX   #$05
 .shift_loop@4:
    ASL   ga5+4

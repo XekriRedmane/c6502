@@ -95,7 +95,7 @@ __local_mix__3	EQU	$9F
 ; zp g3 size=1 at=auto def=true init=$01 weight=35
 ; zp g1 size=2 at=auto def=true init=$FF,$00 weight=34
 ; zp g2 size=1 at=auto def=true init=$80 weight=17
-; runtime hargs_size=32 hargs_need=17
+; runtime hargs_size=32 hargs_need=12
 ; @zp-link-meta-end
 
 mix:
@@ -306,58 +306,38 @@ f10:
    LDA   #$FF
    STA   __local_f10__l11
    STA   __local_f10__0
-   LDA   z6
-   STA   HARGS
-   LDA   z6+1
-   STA   HARGS+1
-   LDA   z6+2
-   STA   HARGS+2
-   LDA   z6+3
-   STA   HARGS+3
+   LDX   #$03
+.f10@reroll@0:
+   LDA   z6,X
+   STA   HARGS,X
+   DEX
+   BPL   .f10@reroll@0
    LDA   #$05
    STA   HARGS+4
    JSR   lsr32
-   LDA   HARGS+5
-   STA   z6
-   LDA   HARGS+6
-   STA   z6+1
-   LDA   HARGS+7
-   STA   z6+2
-   LDA   HARGS+8
-   STA   z6+3
-   LDA   g4
-   STA   HARGS
-   LDA   g4+1
-   STA   HARGS+1
-   LDA   g4+2
-   STA   HARGS+2
-   LDA   g4+3
-   STA   HARGS+3
-   LDA   g4+4
-   STA   HARGS+4
-   LDA   g4+5
-   STA   HARGS+5
-   LDA   g4+6
-   STA   HARGS+6
-   LDA   g4+7
-   STA   HARGS+7
+   LDX   #$03
+.f10@reroll@1:
+   LDA   HARGS+5,X
+   STA   z6,X
+   DEX
+   BPL   .f10@reroll@1
+   LDX   #$07
+.f10@reroll@2:
+   LDA   g4,X
+   STA   HARGS,X
+   DEX
+   BPL   .f10@reroll@2
    LDA   #$05
    STA   HARGS+8
    JSR   asl64
    LDA   HARGS+9
    STA   g4
-   LDA   HARGS+11
-   STA   g4+2
-   LDA   HARGS+12
-   STA   g4+3
-   LDA   HARGS+13
-   STA   g4+4
-   LDA   HARGS+14
-   STA   g4+5
-   LDA   HARGS+15
-   STA   g4+6
-   LDA   HARGS+16
-   STA   g4+7
+   LDX   #$05
+.f10@reroll@3:
+   LDA   HARGS+11,X
+   STA   g4+2,X
+   DEX
+   BPL   .f10@reroll@3
    LDA   ga8+2
    STA   __local_f10__2
    LDA   ga8+3

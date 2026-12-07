@@ -549,7 +549,7 @@ hrcg_fill_line:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -645,7 +645,7 @@ hrcg_fill_line:
    ASL
    LDA   #$00
    ROL
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -658,7 +658,7 @@ hrcg_fill_line:
    JMP   .loop@1_start
 .lb_skip@0:
    LDA   HRCG_SCAN_LINE
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   HRCG_SCAN_LINE+1
    INY
@@ -792,7 +792,7 @@ hrcg_clear_from:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -883,7 +883,7 @@ hrcg_scroll_up:
    ASL
    LDA   #$00
    ROL
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -896,7 +896,7 @@ hrcg_scroll_up:
    JMP   .loop@3_break
 .lb_skip@4:
    LDA   #$00
-   LDY   #$0A
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1003,7 +1003,7 @@ hrcg_scroll_up:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1016,7 +1016,7 @@ hrcg_scroll_up:
    JMP   .loop@4_break
 .lb_skip@3:
    LDA   #$00
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1046,7 +1046,7 @@ hrcg_scroll_up:
    ASL
    LDA   #$00
    ROL
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1321,7 +1321,7 @@ hrcg_line_feed:
    ASL
    LDA   #$00
    ROL
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1336,7 +1336,7 @@ hrcg_line_feed:
    JMP   .if_end@0
 .if_else@1:
    LDA   #<hrcg
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   #>hrcg
    INY
@@ -1370,7 +1370,7 @@ hrcg_line_feed:
    JMP   .if_end@2
 .if_else@3:
    LDA   TEXT_ROW
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   TEXT_ROW
    SEC
@@ -1455,7 +1455,7 @@ hrcg_advance_cursor:
    ASL
    LDA   #$00
    ROL
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1485,7 +1485,7 @@ hrcg_advance_cursor:
    RTS
 .if_end@4:
    LDA   #$00
-   LDY   #$08
+   INY
    STA   (FP),Y
    STA   TEXT_COL
    JSR   hrcg_line_feed
@@ -1603,7 +1603,7 @@ hrcg_draw_char:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1627,7 +1627,7 @@ hrcg_draw_char:
    INY
    STA   (FP),Y
 .and_end@8:
-   LDY   #$10
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1652,7 +1652,7 @@ hrcg_draw_char:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$14
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1676,7 +1676,7 @@ hrcg_draw_char:
    INY
    STA   (FP),Y
 .and_end@6:
-   LDY   #$16
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1842,7 +1842,7 @@ hrcg_draw_char:
    ASL
    LDA   #$00
    ROL
-   LDY   #$32
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2037,7 +2037,7 @@ hrcg_select_font:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2067,7 +2067,7 @@ hrcg_select_font:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2091,7 +2091,7 @@ hrcg_select_font:
    INY
    STA   (FP),Y
 .and_end@11:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2099,7 +2099,7 @@ hrcg_select_font:
    JMP   .if_else@13
 .lb_skip@6:
    LDA   #<FONT_DATA
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #>FONT_DATA
    INY
@@ -2286,7 +2286,7 @@ hrcg_save:
    LDA   #$01
    STA   hrcg_saved_valid
    LDA   #$05
-   LDY   #$03
+   INY
    STA   (FP),Y
 .copy@15:
    SEC
@@ -2529,7 +2529,7 @@ hrcg_restore:
    RTS
 .if_end@17:
    LDA   #$05
-   LDY   #$03
+   INY
    STA   (FP),Y
 .copy@18:
    SEC
@@ -2701,7 +2701,7 @@ hrcg_set_top_left:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2775,7 +2775,7 @@ hrcg_set_top_left:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3790,7 +3790,7 @@ hrcg_cout:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3864,7 +3864,7 @@ hrcg_cout:
    ASL
    LDA   #$00
    ROL
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

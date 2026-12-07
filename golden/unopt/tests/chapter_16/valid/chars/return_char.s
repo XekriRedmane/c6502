@@ -532,7 +532,7 @@ main:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$45
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@2
@@ -560,7 +560,7 @@ main:
    CLC
    LDA   FP
    ADC   #$02
-   LDY   #$48
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -596,7 +596,7 @@ main:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDY   #$4E
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -646,7 +646,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$53
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -656,7 +656,7 @@ main:
    CLC
    LDA   FP
    ADC   #$02
-   LDY   #$55
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -692,7 +692,7 @@ main:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   LDY   #$5B
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -742,7 +742,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$60
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -785,7 +785,7 @@ main:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   LDY   #$63
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -851,7 +851,7 @@ main:
    CLC
    LDA   FP
    ADC   #$16
-   LDY   #$68
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -886,7 +886,7 @@ main:
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
-   LDY   #$6E
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -927,7 +927,7 @@ main:
    CLC
    LDA   FP
    ADC   #$16
-   LDY   #$73
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -963,7 +963,7 @@ main:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   LDY   #$79
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@27
@@ -1000,7 +1000,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@9:
-   LDY   #$7C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1010,7 +1010,7 @@ main:
    CLC
    LDA   FP
    ADC   #$16
-   LDY   #$7E
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1046,7 +1046,7 @@ main:
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:
-   LDY   #$84
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1096,7 +1096,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$89
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1139,7 +1139,7 @@ main:
 .sx_neg@35:
    LDA   #$FF
 .sx_done@36:
-   LDY   #$8C
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1205,7 +1205,7 @@ main:
    CLC
    LDA   FP
    ADC   #$26
-   LDY   #$91
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1323,7 +1323,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@15:
-   LDY   #$A3
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1396,7 +1396,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@13:
-   LDY   #$AE
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1484,7 +1484,7 @@ main:
    CLC
    LDA   FP
    ADC   #$36
-   LDY   #$B4
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1519,7 +1519,7 @@ main:
 .sx_neg@48:
    LDA   #$FF
 .sx_done@49:
-   LDY   #$BA
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1560,7 +1560,7 @@ main:
    CLC
    LDA   FP
    ADC   #$36
-   LDY   #$BF
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1596,7 +1596,7 @@ main:
 .sx_neg@53:
    LDA   #$FF
 .sx_done@54:
-   LDY   #$C5
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1646,7 +1646,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@19:
-   LDY   #$CA
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1692,7 +1692,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$CC
+   INY
    LDA   (FP),Y
    TAX
    INY

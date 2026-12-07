@@ -581,7 +581,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$01
-   LDY   #$57
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -599,7 +599,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$59
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -326,14 +326,12 @@ check:
    LDA   __local_check__4
    ORA   __local_check__0
    STA   HARGS+11
-   LDA   HARGS+16
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
+   LDX   #$03
+.check@reroll@0:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    LDA   __local_check__8
    JSR   check@run0
    LDY   #$00

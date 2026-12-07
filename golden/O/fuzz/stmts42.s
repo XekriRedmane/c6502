@@ -402,7 +402,7 @@ main:
    LDA   #>__local_main__l21
    STA   __zpabi_f11__pp15_1
    LDA   __local_main__4
-   LDY   #$FF
+   DEY
    JSR   f11
    INC   ga8
    BNE   .inc_done@0

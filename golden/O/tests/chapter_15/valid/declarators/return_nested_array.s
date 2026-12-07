@@ -57,7 +57,7 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDY   #$02
+   INY
    LDA   (__local_main__2),Y
    STA   __local_main__1
    INY
@@ -71,7 +71,7 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   LDY   #$04
+   INY
    LDA   (__local_main__2),Y
    STA   __local_main__1
    INY

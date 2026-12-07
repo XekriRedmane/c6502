@@ -43,22 +43,12 @@ main:
    SUBROUTINE
 
    JSR   main@run5
-   LDA   @1.zero
-   STA   HARGS+8
-   LDA   @1.zero+1
-   STA   HARGS+9
-   LDA   @1.zero+2
-   STA   HARGS+10
-   LDA   @1.zero+3
-   STA   HARGS+11
-   LDA   @1.zero+4
-   STA   HARGS+12
-   LDA   @1.zero+5
-   STA   HARGS+13
-   LDA   @1.zero+6
-   STA   HARGS+14
-   LDA   @1.zero+7
-   STA   HARGS+15
+   LDX   #$07
+.main@reroll@0:
+   LDA   @1.zero,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@0
    JSR   ddiv
    LDA   HARGS+16
    STA   __local_main__7

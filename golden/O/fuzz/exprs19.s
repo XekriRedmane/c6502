@@ -218,22 +218,18 @@ check:
    STA   __local_check__1
    LDA   HARGS+11
    STA   __local_check__0
-   LDA   v4
-   STA   HARGS
-   LDA   v4+1
-   STA   HARGS+1
-   LDA   v4+2
-   STA   HARGS+2
-   LDA   v4+3
-   STA   HARGS+3
-   LDA   v2
-   STA   HARGS+4
-   LDA   v2+1
-   STA   HARGS+5
-   LDA   v2+2
-   STA   HARGS+6
-   LDA   v2+3
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@0:
+   LDA   v4,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
+   LDX   #$03
+.check@reroll@1:
+   LDA   v2,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@1
    JSR   mul32
    LDA   HARGS+8
    CLC

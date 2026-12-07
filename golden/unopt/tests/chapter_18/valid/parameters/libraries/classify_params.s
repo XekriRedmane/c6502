@@ -74,7 +74,7 @@ test_twelve_bytes:
    CLC
    LDA   FP
    ADC   #$13
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -145,7 +145,7 @@ test_twelve_bytes:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -191,7 +191,7 @@ test_twelve_bytes:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -274,7 +274,7 @@ test_nested_ints:
    CLC
    LDA   FP
    ADC   #$27
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -320,7 +320,7 @@ test_nested_ints:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDY   #$10
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -365,7 +365,7 @@ test_nested_ints:
    INY
    STA   (FP),Y
 .or_end@6:
-   LDY   #$14
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -375,7 +375,7 @@ test_nested_ints:
    CLC
    LDA   FP
    ADC   #$27
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -465,7 +465,7 @@ test_nested_ints:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -511,7 +511,7 @@ test_nested_ints:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$25
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -594,7 +594,7 @@ test_flattened_ints:
    CLC
    LDA   FP
    ADC   #$25
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -640,7 +640,7 @@ test_flattened_ints:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   LDY   #$10
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -685,7 +685,7 @@ test_flattened_ints:
    INY
    STA   (FP),Y
 .or_end@11:
-   LDY   #$14
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -695,7 +695,7 @@ test_flattened_ints:
    CLC
    LDA   FP
    ADC   #$25
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -774,7 +774,7 @@ test_flattened_ints:
    INY
    STA   (FP),Y
 .or_end@9:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -820,7 +820,7 @@ test_flattened_ints:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$23
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -893,7 +893,7 @@ test_large:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -929,7 +929,7 @@ test_large:
    CLC
    LDA   FP
    ADC   #$27
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1043,7 +1043,7 @@ test_large:
    INY
    STA   (FP),Y
 .or_end@16:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1053,7 +1053,7 @@ test_large:
    CLC
    LDA   FP
    ADC   #$27
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1124,7 +1124,7 @@ test_large:
    INY
    STA   (FP),Y
 .or_end@14:
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1170,7 +1170,7 @@ test_large:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$25
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1318,7 +1318,7 @@ test_two_ints:
    INY
    STA   (FP),Y
 .or_end@19:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1364,7 +1364,7 @@ test_two_ints:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1559,7 +1559,7 @@ test_nested_double:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1754,7 +1754,7 @@ test_two_eightbytes:
    INY
    STA   (FP),Y
 .or_end@23:
-   LDY   #$16
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1800,7 +1800,7 @@ test_two_eightbytes:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$18
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1932,7 +1932,7 @@ test_pass_in_memory:
    CLC
    LDA   FP
    ADC   #$55
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2081,7 +2081,7 @@ test_pass_in_memory:
    INY
    STA   (FP),Y
 .or_end@30:
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2091,7 +2091,7 @@ test_pass_in_memory:
    CLC
    LDA   FP
    ADC   #$55
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2137,7 +2137,7 @@ test_pass_in_memory:
 .sx_neg@53:
    LDA   #$FF
 .sx_done@54:
-   LDY   #$2D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2205,7 +2205,7 @@ test_pass_in_memory:
    INY
    STA   (FP),Y
 .or_end@28:
-   LDY   #$35
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2215,7 +2215,7 @@ test_pass_in_memory:
    CLC
    LDA   FP
    ADC   #$55
-   LDY   #$37
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2277,7 +2277,7 @@ test_pass_in_memory:
 .sx_neg@58:
    LDA   #$FF
 .sx_done@59:
-   LDY   #$43
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2381,7 +2381,7 @@ test_pass_in_memory:
    INY
    STA   (FP),Y
 .or_end@26:
-   LDY   #$51
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2427,7 +2427,7 @@ test_pass_in_memory:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$53
+   INY
    LDA   (FP),Y
    TAX
    INY

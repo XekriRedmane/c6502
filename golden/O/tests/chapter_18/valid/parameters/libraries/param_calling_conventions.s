@@ -873,7 +873,7 @@ struct_in_mem:
 .lb_skip@6:
    JMP   .struct_in_mem@jthread@1
 .lb_skip@5:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    CMP   #$24
    BNE   .lb_skip@6
@@ -1207,7 +1207,7 @@ struct_in_mem:
    STA   DPTR
    LDA   __local_struct_in_mem__9
    STA   DPTR+1
-   LDY   #$08
+   INY
    LDA   (__local_struct_in_mem__8),Y
    STA   __local_struct_in_mem__7
    INY

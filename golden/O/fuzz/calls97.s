@@ -210,7 +210,6 @@ f0:
    LDA   __local_f0__3
    ADC   __local_f0__0
    STA   __local_f0__3
-   LDY   #$00
    LDA   (__zpabi_f0__pp_0),Y
    STA   __local_f0__2
    INY

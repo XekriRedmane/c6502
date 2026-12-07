@@ -432,7 +432,7 @@ main:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   LDY   #$3D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -636,7 +636,7 @@ main:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   LDY   #$59
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -876,7 +876,7 @@ main:
    RTS
 .if_end@5:
    LDA   #$01
-   LDY   #$73
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1314,7 +1314,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$B3
+   INY
    LDA   (FP),Y
    TAX
    INY

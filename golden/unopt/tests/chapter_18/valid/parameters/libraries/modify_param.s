@@ -230,7 +230,7 @@ modify_simple_struct:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -265,7 +265,7 @@ modify_simple_struct:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -423,7 +423,7 @@ modify_simple_struct:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$35
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -469,7 +469,7 @@ modify_simple_struct:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$37
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -578,7 +578,7 @@ modify_nested_struct:
    BPL   .sx_done@10
    LDA   #$FF
 .sx_done@10:
-   LDY   #$13
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -832,7 +832,7 @@ modify_nested_struct:
    CLC
    LDA   FP
    ADC   #$B9
-   LDY   #$33
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -935,7 +935,7 @@ modify_nested_struct:
    INY
    STA   (FP),Y
 .or_end@13:
-   LDY   #$3F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -945,7 +945,7 @@ modify_nested_struct:
    CLC
    LDA   FP
    ADC   #$B9
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -994,7 +994,7 @@ modify_nested_struct:
    BPL   .sx_done@18
    LDA   #$FF
 .sx_done@18:
-   LDY   #$4B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1047,7 +1047,7 @@ modify_nested_struct:
    INY
    STA   (FP),Y
 .or_end@11:
-   LDY   #$4F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1057,7 +1057,7 @@ modify_nested_struct:
    CLC
    LDA   FP
    ADC   #$B9
-   LDY   #$51
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1185,7 +1185,7 @@ modify_nested_struct:
    INY
    STA   (FP),Y
 .or_end@9:
-   LDY   #$61
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1195,7 +1195,7 @@ modify_nested_struct:
    CLC
    LDA   FP
    ADC   #$B9
-   LDY   #$63
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1286,7 +1286,7 @@ modify_nested_struct:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$6F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1321,7 +1321,7 @@ modify_nested_struct:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$71
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1378,7 +1378,7 @@ modify_nested_struct:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$79
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1481,7 +1481,7 @@ modify_nested_struct:
    INY
    STA   (FP),Y
 .or_end@22:
-   LDY   #$85
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1491,7 +1491,7 @@ modify_nested_struct:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$87
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1543,7 +1543,7 @@ modify_nested_struct:
 .sx_neg@34:
    LDA   #$FF
 .sx_done@35:
-   LDY   #$91
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1596,7 +1596,7 @@ modify_nested_struct:
    INY
    STA   (FP),Y
 .or_end@20:
-   LDY   #$95
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1606,7 +1606,7 @@ modify_nested_struct:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$97
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1734,7 +1734,7 @@ modify_nested_struct:
    INY
    STA   (FP),Y
 .or_end@18:
-   LDY   #$A7
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1744,7 +1744,7 @@ modify_nested_struct:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$A9
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1835,7 +1835,7 @@ modify_nested_struct:
    INY
    STA   (FP),Y
 .or_end@16:
-   LDY   #$B5
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1881,7 +1881,7 @@ modify_nested_struct:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$B7
+   INY
    LDA   (FP),Y
    TAX
    INY

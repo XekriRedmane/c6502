@@ -198,7 +198,7 @@ push:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$10
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -449,7 +449,7 @@ get_nonstack_var:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -800,7 +800,7 @@ set_nonstack_var:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2209,7 +2209,7 @@ branch_to_offset:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2272,7 +2272,7 @@ branch_to_offset:
    JMP   .if_end@12
 .lb_skip@4:
    LDA   #<Z_PC
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #>Z_PC
    INY
@@ -2938,7 +2938,7 @@ branch:
 .if_end@15:
    CMP   #$00
    BNE   .thread@1
-   LDY   #$22
+   DEY
    LDA   (FP),Y
    CMP   #$00
    BEQ   .cmp_true@27
@@ -3176,7 +3176,7 @@ instr_call:
    RTS
 .if_end@20:
    LDA   #<Z_PC
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #>Z_PC
    INY
@@ -3478,7 +3478,7 @@ instr_call:
    JMP   .if_end@21
 .lb_skip@7:
    LDA   #$00
-   LDY   #$3B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5779,7 +5779,7 @@ do_2op:
 .lnot_true@152:
    LDA   #$01
 .lnot_end@153:
-   LDY   #$49
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5835,7 +5835,7 @@ do_2op:
    INY
    STA   (FP),Y
 .and_end@24:
-   LDY   #$50
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5843,7 +5843,7 @@ do_2op:
    JMP   .if_end@25
 .lb_skip@35:
    LDA   OPERANDS+4
-   LDY   #$52
+   INY
    STA   (FP),Y
    LDA   OPERANDS+5
    INY
@@ -5938,7 +5938,7 @@ do_2op:
    INY
    STA   (FP),Y
 .and_end@27:
-   LDY   #$5E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -6023,7 +6023,7 @@ do_2op:
    ASL
    LDA   #$00
    ROL
-   LDY   #$69
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6127,7 +6127,7 @@ do_2op:
    ASL
    LDA   #$00
    ROL
-   LDY   #$79
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7169,7 +7169,7 @@ do_instruction:
    ASL
    LDA   #$00
    ROL
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7244,7 +7244,7 @@ do_instruction:
    LDY   #$0F
    STA   (FP),Y
 .cond_end@31:
-   LDY   #$0E
+   DEY
    LDA   (FP),Y
    STA   OPERANDS
    INY
@@ -7313,7 +7313,7 @@ do_instruction:
    LDY   #$1C
    STA   (FP),Y
 .cond_end@33:
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
    STA   OPERANDS+2
    INY
@@ -7393,7 +7393,7 @@ do_instruction:
    ASL
    LDA   #$00
    ROL
-   LDY   #$2A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7607,7 +7607,7 @@ do_instruction:
    ASL
    LDA   #$00
    ROL
-   LDY   #$4B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7926,7 +7926,7 @@ do_instruction:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$81
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -32,6 +32,7 @@
 #include "passes/promote_loop_carried_to_a.h"
 #include "passes/reach_layout.h"
 #include "passes/redundant_compare.h"
+#include "passes/reroll_copies.h"
 #include "passes/ret_slot_coalescing.h"
 #include "passes/rotate_loop_test.h"
 #include "passes/short_jumps.h"
@@ -91,6 +92,11 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = run_to_fixed_point(std::move(prog), sweep);
   pass_order::ran("carry_known");
   prog = apply_carry_known(std::move(prog));
+  // The rerolling runs after the last sweep, since the sweep's passes
+  // track the byte each copy moves, and a loop's indexed accesses don't
+  // name the bytes.
+  pass_order::ran("reroll_copies");
+  prog = apply_reroll_copies(std::move(prog), ctx);
   const NameSet nz = ctx.nz_returns != nullptr ? *ctx.nz_returns : NameSet{};
   pass_order::ran("jump_tables");
   prog = apply_jump_tables(std::move(prog), nz);

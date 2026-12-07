@@ -312,7 +312,6 @@ test_copy_array_members:
    LDA   __local_test_copy_array_members__1
    STA   DPTR+1
    LDA   #$62
-   LDY   #$00
    STA   (__local_test_copy_array_members__0),Y
    LDA   __local_test_copy_array_members__yet_another_union+1
    INY

@@ -215,18 +215,12 @@ f7:
    LSR
    LSR
    STA   ga5+3
-   LDA   z4
-   STA   HARGS
-   LDA   z4+1
-   STA   HARGS+1
-   LDA   z4+2
-   STA   HARGS+2
-   LDA   z4+3
-   STA   HARGS+3
-   LDA   z4+4
-   STA   HARGS+4
-   LDA   z4+5
-   STA   HARGS+5
+   LDX   #$05
+.f7@reroll@0:
+   LDA   z4,X
+   STA   HARGS,X
+   DEX
+   BPL   .f7@reroll@0
    LDA   #$00
    STA   HARGS+6
    STA   HARGS+7
@@ -244,16 +238,14 @@ f7:
    LDA   HARGS+21
    AND   #$0F
    EOR   #$08
-   LDX   HARGS+16
-   STX   z4
-   LDX   HARGS+17
-   STX   z4+1
-   LDX   HARGS+18
-   STX   z4+2
-   LDX   HARGS+19
-   STX   z4+3
-   LDX   HARGS+20
-   STX   z4+4
+   STA   __local_f7__0
+   LDX   #$04
+.f7@reroll@1:
+   LDA   HARGS+16,X
+   STA   z4,X
+   DEX
+   BPL   .f7@reroll@1
+   LDA   __local_f7__0
    SEC
    SBC   #$08
    STA   z4+5

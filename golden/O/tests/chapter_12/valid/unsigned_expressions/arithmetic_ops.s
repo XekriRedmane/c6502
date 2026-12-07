@@ -38,18 +38,16 @@ __local_subtraction__7	EQU	$89
 ; item addition section=.text local=false zero=false
 ; item subtraction section=.text local=false zero=false
 ; item multiplication section=.text local=false zero=false
-; item multiplication@run0 section=.text local=true zero=false
 ; item division section=.text local=false zero=false
-; item division@run5 section=.text local=true zero=false
 ; item division_large_dividend section=.text local=false zero=false
 ; item division_by_literal section=.text local=false zero=false
 ; item remaind section=.text local=false zero=false
 ; item complement section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run4 section=.text local=true zero=false
 ; item main@run3 section=.text local=true zero=false
 ; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
+; item main@run0 section=.text local=true zero=false
 ; item ui_a section=.bss local=false zero=true
 ; item ui_b section=.bss local=false zero=true
 ; item ul_a section=.bss local=false zero=true
@@ -148,7 +146,18 @@ subtraction:
 multiplication:
    SUBROUTINE
 
-   JSR   multiplication@run0
+   LDX   #$03
+.multiplication@reroll@0:
+   LDA   ui_a,X
+   STA   HARGS,X
+   DEX
+   BPL   .multiplication@reroll@0
+   LDX   #$03
+.multiplication@reroll@1:
+   LDA   ui_b,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .multiplication@reroll@1
    JSR   mul32
    LDA   HARGS+11
    BNE   .thread@2
@@ -168,31 +177,23 @@ multiplication:
    LDX   #$00
    RTS
 
-multiplication@run0:
-   SUBROUTINE
-
-   LDA   ui_a
-   STA   HARGS
-   LDA   ui_a+1
-   STA   HARGS+1
-   LDA   ui_a+2
-   STA   HARGS+2
-   LDA   ui_a+3
-   STA   HARGS+3
-   LDA   ui_b
-   STA   HARGS+4
-   LDA   ui_b+1
-   STA   HARGS+5
-   LDA   ui_b+2
-   STA   HARGS+6
-   LDA   ui_b+3
-   STA   HARGS+7
-   RTS
-
 division:
    SUBROUTINE
 
-   JSR   division@run5
+   LDX   #$03
+.division@reroll@0:
+   LDA   ui_a,X
+   STA   HARGS,X
+   DEX
+   BPL   .division@reroll@0
+   LDX   #$03
+.division@reroll@1:
+   LDA   ui_b,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .division@reroll@1
+   JSR   udivmod32
+   LDA   HARGS+11
    BNE   .thread@3
    LDA   HARGS+10
    BNE   .thread@3
@@ -209,18 +210,23 @@ division:
    LDX   #$00
    RTS
 
-division@run5:
-   SUBROUTINE
-
-   JSR   multiplication@run0
-   JSR   udivmod32
-   LDA   HARGS+11
-   RTS
-
 division_large_dividend:
    SUBROUTINE
 
-   JSR   division@run5
+   LDX   #$03
+.division_large_dividend@reroll@0:
+   LDA   ui_a,X
+   STA   HARGS,X
+   DEX
+   BPL   .division_large_dividend@reroll@0
+   LDX   #$03
+.division_large_dividend@reroll@1:
+   LDA   ui_b,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .division_large_dividend@reroll@1
+   JSR   udivmod32
+   LDA   HARGS+11
    BNE   .thread@4
    LDA   HARGS+10
    BNE   .thread@4
@@ -241,22 +247,12 @@ division_large_dividend:
 division_by_literal:
    SUBROUTINE
 
-   LDA   ul_a
-   STA   HARGS
-   LDA   ul_a+1
-   STA   HARGS+1
-   LDA   ul_a+2
-   STA   HARGS+2
-   LDA   ul_a+3
-   STA   HARGS+3
-   LDA   ul_a+4
-   STA   HARGS+4
-   LDA   ul_a+5
-   STA   HARGS+5
-   LDA   ul_a+6
-   STA   HARGS+6
-   LDA   ul_a+7
-   STA   HARGS+7
+   LDX   #$07
+.division_by_literal@reroll@0:
+   LDA   ul_a,X
+   STA   HARGS,X
+   DEX
+   BPL   .division_by_literal@reroll@0
    LDA   #$05
    STA   HARGS+8
    LDA   #$00
@@ -300,38 +296,18 @@ division_by_literal:
 remaind:
    SUBROUTINE
 
-   LDA   ul_b
-   STA   HARGS
-   LDA   ul_b+1
-   STA   HARGS+1
-   LDA   ul_b+2
-   STA   HARGS+2
-   LDA   ul_b+3
-   STA   HARGS+3
-   LDA   ul_b+4
-   STA   HARGS+4
-   LDA   ul_b+5
-   STA   HARGS+5
-   LDA   ul_b+6
-   STA   HARGS+6
-   LDA   ul_b+7
-   STA   HARGS+7
-   LDA   ul_a
-   STA   HARGS+8
-   LDA   ul_a+1
-   STA   HARGS+9
-   LDA   ul_a+2
-   STA   HARGS+10
-   LDA   ul_a+3
-   STA   HARGS+11
-   LDA   ul_a+4
-   STA   HARGS+12
-   LDA   ul_a+5
-   STA   HARGS+13
-   LDA   ul_a+6
-   STA   HARGS+14
-   LDA   ul_a+7
-   STA   HARGS+15
+   LDX   #$07
+.remaind@reroll@0:
+   LDA   ul_b,X
+   STA   HARGS,X
+   DEX
+   BPL   .remaind@reroll@0
+   LDX   #$07
+.remaind@reroll@1:
+   LDA   ul_a,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .remaind@reroll@1
    JSR   udivmod64
    LDA   HARGS+31
    BNE   .thread@6
@@ -396,7 +372,7 @@ main:
    STA   ui_a
    LDA   #$00
    STA   ui_a+1
-   JSR   main@run2
+   JSR   main@run1
    JSR   addition
    STX   __local_main__0
    ORA   __local_main__0
@@ -416,10 +392,10 @@ main:
    STA   ul_b+1
    LDA   #$00
    STA   ul_a
-   JSR   main@run1
+   JSR   main@run0
    STA   ul_b+2
    STA   ul_b+3
-   JSR   main@run3
+   JSR   main@run2
    JSR   subtraction
    STX   __local_main__0
    ORA   __local_main__0
@@ -434,9 +410,9 @@ main:
    STA   ui_b
    LDA   #$00
    STA   ui_a
-   JSR   main@run2
+   JSR   main@run1
    STA   ui_b+1
-   JSR   main@run4
+   JSR   main@run3
    JSR   multiplication
    STX   __local_main__0
    ORA   __local_main__0
@@ -453,8 +429,8 @@ main:
    STA   ui_b+1
    LDA   #$00
    STA   ui_a+1
-   JSR   main@run2
-   JSR   main@run4
+   JSR   main@run1
+   JSR   main@run3
    JSR   division
    STX   __local_main__0
    ORA   __local_main__0
@@ -471,8 +447,8 @@ main:
    LDA   #$7F
    STA   ui_b+1
    LDA   #$00
-   JSR   main@run2
-   JSR   main@run4
+   JSR   main@run1
+   JSR   main@run3
    JSR   division_large_dividend
    STX   __local_main__0
    ORA   __local_main__0
@@ -487,7 +463,7 @@ main:
    STA   ul_a+2
    LDA   #$00
    STA   ul_a+3
-   JSR   main@run1
+   JSR   main@run0
    JSR   division_by_literal
    STX   __local_main__0
    ORA   __local_main__0
@@ -508,8 +484,8 @@ main:
    STA   ul_a+1
    STA   ul_a+2
    STA   ul_a+3
-   JSR   main@run1
-   JSR   main@run3
+   JSR   main@run0
+   JSR   main@run2
    JSR   remaind
    STX   __local_main__0
    ORA   __local_main__0
@@ -536,14 +512,14 @@ main:
    TXA
    RTS
 
-main@run4:
+main@run3:
    SUBROUTINE
 
    STA   ui_b+2
    STA   ui_b+3
    RTS
 
-main@run3:
+main@run2:
    SUBROUTINE
 
    STA   ul_b+4
@@ -552,14 +528,14 @@ main@run3:
    STA   ul_b+7
    RTS
 
-main@run2:
+main@run1:
    SUBROUTINE
 
    STA   ui_a+2
    STA   ui_a+3
    RTS
 
-main@run1:
+main@run0:
    SUBROUTINE
 
    STA   ul_a+4

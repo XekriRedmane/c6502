@@ -103,7 +103,7 @@ check:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$12
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -130,7 +130,7 @@ check:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$19
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -194,7 +194,7 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -279,7 +279,7 @@ check:
 .lnot_true@9:
    LDA   #$01
 .lnot_end@10:
-   LDY   #$2D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -46,13 +46,13 @@ main:
    JMP   .if_end@0
 .if_else@1:
    LDA   #$03
-   LDY   #$01
+   DEY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .if_end@0:
-   LDY   #$03
+   INY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -66,7 +66,7 @@ main:
    JMP   .if_end@2
 .if_else@3:
    LDA   #$05
-   LDY   #$03
+   DEY
    STA   (FP),Y
    LDA   #$00
    INY

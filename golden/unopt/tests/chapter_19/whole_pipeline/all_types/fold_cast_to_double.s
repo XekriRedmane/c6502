@@ -1956,7 +1956,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@8:
-   LDY   #$7D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2002,7 +2002,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$7F
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -71,7 +71,7 @@ __local_mix__3	EQU	$A6
 ; zp z3 size=8 at=auto def=true init=$FF,$7F,$00,$00,$00,$00,$00,$00
 ; zp g1 size=1 at=auto def=true init=$07 weight=65
 ; zp g2 size=8 at=auto def=true init=$7F,$00,$00,$00,$00,$00,$00,$00 weight=131
-; runtime hargs_size=32 hargs_need=24
+; runtime hargs_size=32 hargs_need=21
 ; @zp-link-meta-end
 
 mix:
@@ -264,41 +264,21 @@ f6:
    LDA   #$00
    AND   z3+3
    JSR   fin0@run0
-   LDA   g2
-   STA   HARGS
-   LDA   g2+1
-   STA   HARGS+1
-   LDA   g2+2
-   STA   HARGS+2
-   LDA   g2+3
-   STA   HARGS+3
-   LDA   g2+4
-   STA   HARGS+4
-   LDA   g2+5
-   STA   HARGS+5
-   LDA   g2+6
-   STA   HARGS+6
-   LDA   g2+7
-   STA   HARGS+7
+   LDX   #$07
+.f6@reroll@0:
+   LDA   g2,X
+   STA   HARGS,X
+   DEX
+   BPL   .f6@reroll@0
    LDA   #$06
    STA   HARGS+8
    JSR   lsr64
-   LDA   HARGS+9
-   STA   g2
-   LDA   HARGS+10
-   STA   g2+1
-   LDA   HARGS+11
-   STA   g2+2
-   LDA   HARGS+12
-   STA   g2+3
-   LDA   HARGS+13
-   STA   g2+4
-   LDA   HARGS+14
-   STA   g2+5
-   LDA   HARGS+15
-   STA   g2+6
-   LDA   HARGS+16
-   STA   g2+7
+   LDX   #$07
+.f6@reroll@1:
+   LDA   HARGS+9,X
+   STA   g2,X
+   DEX
+   BPL   .f6@reroll@1
    LDA   HARGS+9
    RTS
 
@@ -388,18 +368,12 @@ f11:
    BEQ   .cond_end@6
 .cond_else@5:
    LDX   z3
-   LDA   z3+1
-   STA   ga4+9
-   LDA   z3+2
-   STA   ga4+10
-   LDA   z3+3
-   STA   ga4+11
-   LDA   z3+4
-   STA   ga4+12
-   LDA   z3+5
-   STA   ga4+13
-   LDA   z3+6
-   STA   ga4+14
+   LDY   #$05
+.f11@reroll@0:
+   LDA   z3+1,Y
+   STA   ga4+9,Y
+   DEY
+   BPL   .f11@reroll@0
    LDA   z3+7
 .cond_end@6:
    AND   #$03
@@ -506,22 +480,12 @@ main:
    STY   HARGS+14
    STA   HARGS+15
    JSR   mul64
-   LDA   HARGS+16
-   STA   z3
-   LDA   HARGS+17
-   STA   z3+1
-   LDA   HARGS+18
-   STA   z3+2
-   LDA   HARGS+19
-   STA   z3+3
-   LDA   HARGS+20
-   STA   z3+4
-   LDA   HARGS+21
-   STA   z3+5
-   LDA   HARGS+22
-   STA   z3+6
-   LDA   HARGS+23
-   STA   z3+7
+   LDX   #$07
+.main@reroll@0:
+   LDA   HARGS+16,X
+   STA   z3,X
+   DEX
+   BPL   .main@reroll@0
    JSR   fin0
    JSR   fin1
    JSR   fin2

@@ -346,7 +346,7 @@ fin1:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$02
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -898,7 +898,7 @@ f10:
    BPL   .sx_done@11
    LDA   #$FF
 .sx_done@11:
-   LDY   #$17
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1093,7 +1093,7 @@ f10:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   LDY   #$33
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1165,7 +1165,7 @@ f10:
    JMP   .if_else@2
 .lb_skip@2:
    LDA   #<gs7
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDA   #>gs7
    INY
@@ -1294,7 +1294,7 @@ f10:
    INY
    STA   (FP),Y
 .and_end@4:
-   LDY   #$57
+   DEY
    LDA   (FP),Y
    LDY   #$59
    STA   (FP),Y
@@ -1309,7 +1309,7 @@ f10:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   LDY   #$5B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1524,7 +1524,7 @@ f10:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   LDY   #$77
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1630,7 +1630,7 @@ f10:
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
-   LDY   #$88
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2310,7 +2310,7 @@ f23:
 .sx_neg@26:
    LDA   #$FF
 .sx_done@27:
-   LDY   #$14
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2336,7 +2336,7 @@ f23:
 .sx_neg@28:
    LDA   #$FF
 .sx_done@29:
-   LDY   #$19
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2404,7 +2404,7 @@ f23:
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:
-   LDY   #$26
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2421,7 +2421,7 @@ f23:
 .sx_neg@32:
    LDA   #$FF
 .sx_done@33:
-   LDY   #$29
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2603,7 +2603,7 @@ f23:
    JMP   .if_else@9
 .lb_skip@6:
    LDA   #<ga6
-   LDY   #$42
+   INY
    STA   (FP),Y
    LDA   #>ga6
    INY
@@ -3004,7 +3004,7 @@ main:
 .sx_neg@36:
    LDA   #$FF
 .sx_done@37:
-   LDY   #$23
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3069,7 +3069,7 @@ main:
    JMP   .if_end@10
 .lb_skip@10:
    LDA   #<gs7
-   LDY   #$2A
+   INY
    STA   (FP),Y
    LDA   #>gs7
    INY
@@ -3240,7 +3240,7 @@ main:
    JMP   .if_end@11
 .lb_skip@9:
    LDA   #<gs7
-   LDY   #$42
+   INY
    STA   (FP),Y
    LDA   #>gs7
    INY
@@ -3329,7 +3329,7 @@ main:
    JMP   .switch@9_break
 .lb_skip@8:
    LDA   z5
-   LDY   #$52
+   INY
    STA   (FP),Y
    LDA   z5
    BMI   .sx_neg@42
@@ -3338,7 +3338,7 @@ main:
 .sx_neg@42:
    LDA   #$FF
 .sx_done@43:
-   LDY   #$53
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

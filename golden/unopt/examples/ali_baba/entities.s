@@ -932,7 +932,7 @@ get_entity_fontchar:
    LDY   #$0B
    STA   (FP),Y
 .cond_end@5:
-   LDY   #$0A
+   DEY
    LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
@@ -1296,7 +1296,7 @@ get_entity_fontchar:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$4A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1333,7 +1333,7 @@ get_entity_fontchar:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$4F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1498,7 +1498,7 @@ appearance_to_fontchar:
    ASL
    LDA   #$00
    ROL
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1547,7 +1547,7 @@ appearance_to_fontchar:
    INY
    STA   (FP),Y
 .and_end@22:
-   LDY   #$17
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1842,7 +1842,7 @@ adjust_pc_count:
    ASL
    LDA   #$00
    ROL
-   LDY   #$10
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1866,7 +1866,7 @@ adjust_pc_count:
    INY
    STA   (FP),Y
 .and_end@25:
-   LDY   #$12
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1905,7 +1905,7 @@ adjust_pc_count:
 .sx_neg@39:
    LDA   #$FF
 .sx_done@40:
-   LDY   #$18
+   INY
    STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
@@ -2504,7 +2504,7 @@ reorder_char:
    ASL
    LDA   #$00
    ROL
-   LDY   #$46
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2528,7 +2528,7 @@ reorder_char:
    INY
    STA   (FP),Y
 .or_end@32:
-   LDY   #$48
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2602,7 +2602,7 @@ reorder_char:
    ASL
    LDA   #$00
    ROL
-   LDY   #$55
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2721,7 +2721,7 @@ reorder_char:
    ASL
    LDA   #$00
    ROL
-   LDY   #$63
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2734,7 +2734,7 @@ reorder_char:
    JMP   .if_end@35
 .lb_skip@5:
    LDA   ACTIVE_CHAR
-   LDY   #$65
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3115,7 +3115,7 @@ classify_entity_type:
    STA   (FP),Y
 .cond_end@40:
    TAX
-   LDY   #$09
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -3190,7 +3190,7 @@ classify_entity_type:
    ASL
    LDA   #$00
    ROL
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3253,7 +3253,7 @@ classify_entity_type:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3316,7 +3316,7 @@ classify_entity_type:
    ASL
    LDA   #$00
    ROL
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3379,7 +3379,7 @@ classify_entity_type:
    ASL
    LDA   #$00
    ROL
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3696,7 +3696,7 @@ classify_entity_type:
    ASL
    LDA   #$00
    ROL
-   LDY   #$51
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3759,7 +3759,7 @@ classify_entity_type:
    ASL
    LDA   #$00
    ROL
-   LDY   #$57
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3978,7 +3978,7 @@ follow_link:
    LDY   #$06
    STA   (FP),Y
 .cond_end@52:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    STA   MOB_PTR
    INY
@@ -4631,7 +4631,7 @@ print_fontchar_at_text_pos:
    LDY   #$0A
    STA   (FP),Y
 .cond_end@57:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
@@ -4744,7 +4744,7 @@ render_font_char_direct:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5176,7 +5176,7 @@ draw_blink_char:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5212,7 +5212,7 @@ draw_blink_char:
    LDA   BLINK_CHAR
    STA   FONT_CHARNUM
    LDA   #$01
-   LDY   #$07
+   INY
    STA   (FP),Y
    STA   FONT_CHARSET
    JSR   render_font_char

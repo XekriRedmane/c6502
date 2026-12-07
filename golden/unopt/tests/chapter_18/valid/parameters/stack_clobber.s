@@ -717,7 +717,7 @@ take_quadword:
    BPL   .sx_done@4
    LDA   #$FF
 .sx_done@4:
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

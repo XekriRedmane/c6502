@@ -205,15 +205,12 @@ test_load:
    STA   DPTR
    LDA   ptr+1
    STA   DPTR+1
-   LDY   #$00
+   LDY   #$02
+.test_load@reroll@0:
    LDA   (DPTR),Y
-   STA   @10.b
-   INY
-   LDA   (DPTR),Y
-   STA   @10.b+1
-   INY
-   LDA   (DPTR),Y
-   STA   @10.b+2
+   STA   @10.b,Y
+   DEY
+   BPL   .test_load@reroll@0
    LDA   #$67
    STA   to_validate
    LDA   #$68
@@ -225,12 +222,12 @@ test_load:
    JSR   test_load@run2
    LDA   #$67
    JSR   validate_static
-   LDA   @10.b
-   STA   to_validate
-   LDA   @10.b+1
-   STA   to_validate+1
-   LDA   @10.b+2
-   STA   to_validate+2
+   LDX   #$02
+.test_load@reroll@1:
+   LDA   @10.b,X
+   STA   to_validate,X
+   DEX
+   BPL   .test_load@reroll@1
    LDA   #$05
    STA   __zpabi_validate_static__code_0
    JSR   test_load@run2
@@ -344,12 +341,12 @@ test_store@run1:
 test_copy_from_offset:
    SUBROUTINE
 
-   LDA   @16.container+1
-   STA   @15.b
-   LDA   @16.container+2
-   STA   @15.b+1
-   LDA   @16.container+3
-   STA   @15.b+2
+   LDX   #$02
+.test_copy_from_offset@reroll@0:
+   LDA   @16.container+1,X
+   STA   @15.b,X
+   DEX
+   BPL   .test_copy_from_offset@reroll@0
    LDA   #$70
    STA   to_validate
    LDA   #$71
@@ -361,12 +358,12 @@ test_copy_from_offset:
    JSR   test_load@run2
    LDA   #$70
    JSR   validate_static
-   LDA   @15.b
-   STA   to_validate
-   LDA   @15.b+1
-   STA   to_validate+1
-   LDA   @15.b+2
-   STA   to_validate+2
+   LDX   #$02
+.test_copy_from_offset@reroll@1:
+   LDA   @15.b,X
+   STA   to_validate,X
+   DEX
+   BPL   .test_copy_from_offset@reroll@1
    LDA   #$0A
    STA   __zpabi_validate_static__code_0
    JSR   test_load@run2
@@ -402,7 +399,6 @@ test_copy_to_offset:
    LDA   __local_test_copy_to_offset__1
    STA   DPTR+1
    LDA   y
-   LDY   #$00
    STA   (__local_test_copy_to_offset__0),Y
    JSR   test_store@run1
    LDA   __local_test_copy_to_offset__container

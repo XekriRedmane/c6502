@@ -284,7 +284,7 @@ f5:
    STA   __local_f5__3
    STA   __local_f5__2
    STA   __local_f5__1
-   LDY   #$04
+   INY
    LDA   (FP),Y
    BMI   .sx_neg@3
    LDA   #$00
@@ -566,7 +566,6 @@ f3:
    LDA   #$FF
 .sx_done@9:
    STA   $C1
-   LDY   #$11
    LDA   (FP),Y
    ORA   #$01
    STA   HARGS+2
@@ -991,14 +990,12 @@ f2:
    LDA   $81
    AND   #$07
    STA   HARGS+4
-   LDA   g1
-   STA   HARGS
-   LDA   g1+1
-   STA   HARGS+1
-   LDA   g1+2
-   STA   HARGS+2
-   LDA   g1+3
-   STA   HARGS+3
+   LDX   #$03
+.f2@reroll@0:
+   LDA   g1,X
+   STA   HARGS,X
+   DEX
+   BPL   .f2@reroll@0
    JSR   asl32
    LDA   HARGS+5
    STA   $C0
@@ -1193,14 +1190,12 @@ f2:
    LDA   $C0
    STA   HARGS+3
    JSR   sdivmod32
-   LDA   HARGS+12
-   STA   HARGS+8
-   LDA   HARGS+13
-   STA   HARGS+9
-   LDA   HARGS+14
-   STA   HARGS+10
-   LDA   HARGS+15
-   STA   HARGS+11
+   LDX   #$03
+.f2@reroll@1:
+   LDA   HARGS+12,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .f2@reroll@1
 
    ; epilogue
    LDY   #$01
@@ -1248,7 +1243,6 @@ f1:
    BCC   .carry_inc@4
    INC   __local_f1__1
 .carry_inc@4:
-   LDY   #$00
    STA   (__zpabi_f1__pp_0),Y
    LDA   __local_f1__1
    INY

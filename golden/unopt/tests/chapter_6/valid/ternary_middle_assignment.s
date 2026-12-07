@@ -67,7 +67,7 @@ main:
    JMP   .cond_end@1
 .cond_else@0:
    LDA   #$00
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

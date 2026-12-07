@@ -236,7 +236,7 @@ target_long_subtraction:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -409,7 +409,7 @@ target_long_division:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1314,7 +1314,7 @@ main:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDY   #$13
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1559,7 +1559,7 @@ main:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   LDY   #$33
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2033,7 +2033,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$6F
+   INY
    LDA   (FP),Y
    TAX
    INY

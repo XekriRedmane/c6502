@@ -58,7 +58,7 @@ main:
    INY
    STA   (FP),Y
 .cond_end@1:
-   LDY   #$03
+   DEY
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y

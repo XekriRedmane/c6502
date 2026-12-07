@@ -1,5 +1,8 @@
 // Calls of `apply_y_peephole`, each with what the function is given and
 // what it returns or throws.
+#include <string>
+#include <vector>
+
 #include "doctest.h"
 #include "call_case.h"
 
@@ -92,6 +95,8 @@ TEST_CASE("y_peephole: TestYPeephole.test_label_resets_state (call 1)") {
         ".loop:",
         "   LDY   #$00",
         "   LDA   (DPTR),Y",
+        "   INY",
+        "   BNE   .loop",
       },
       {
         "   LDY   #$00",
@@ -99,6 +104,151 @@ TEST_CASE("y_peephole: TestYPeephole.test_label_resets_state (call 1)") {
         ".loop:",
         "   LDY   #$00",
         "   LDA   (DPTR),Y",
+        "   INY",
+        "   BNE   .loop",
+      });
+}
+
+// A pointer's step, `INC p; BNE .done; INC p+1`, reaches `.done` by the
+// branch and by falling through, and both carry the Y of the load.
+TEST_CASE("y_peephole keeps Y across a label whose ways in all carry it") {
+  c6502::testing::check_y_peephole(
+      {
+        "   LDY   #$00",
+        "   LDA   (p),Y",
+        "   INC   p",
+        "   BNE   .done",
+        "   INC   p+1",
+        ".done:",
+        "   LDY   #$00",
+        "   LDA   (p),Y",
+        "   LDY   #$01",
+      },
+      {
+        "   LDY   #$00",
+        "   LDA   (p),Y",
+        "   INC   p",
+        "   BNE   .done",
+        "   INC   p+1",
+        ".done:",
+        "   LDA   (p),Y",
+        "   INY",
+      });
+}
+
+TEST_CASE("y_peephole forgets Y at a label whose ways in differ") {
+  const std::vector<std::string> lines = {
+      "   LDY   #$00",
+      "   BEQ   .join",
+      "   LDY   #$05",
+      ".join:",
+      "   LDY   #$05",
+  };
+  c6502::testing::check_y_peephole(lines, lines);
+  SUBCASE("a way in that follows a JSR") {
+    const std::vector<std::string> call = {
+        "   LDY   #$00",
+        "   BEQ   .join",
+        "   JSR   f",
+        ".join:",
+        "   LDY   #$00",
+    };
+    c6502::testing::check_y_peephole(call, call);
+  }
+}
+
+// Only the `BCS` reaches `.join`. The code between the `JMP` and the
+// label is never run, so its `BNE` adds no way in.
+TEST_CASE("y_peephole takes no way in from code that nothing reaches") {
+  c6502::testing::check_y_peephole(
+      {
+        "   LDY   #$02",
+        "   BCS   .join",
+        "   JMP   .out",
+        "   LDY   #$05",
+        "   BNE   .join",
+        ".join:",
+        "   LDY   #$02",
+        ".out:",
+        "   RTS",
+      },
+      {
+        "   LDY   #$02",
+        "   BCS   .join",
+        "   JMP   .out",
+        "   LDY   #$05",
+        "   BNE   .join",
+        ".join:",
+        ".out:",
+        "   RTS",
+      });
+}
+
+TEST_CASE("y_peephole forgets Y at a label that something other than a branch names") {
+  SUBCASE("a jump table's entry") {
+    const std::vector<std::string> lines = {
+        "   LDY   #$00",
+        "   BEQ   .case",
+        ".case:",
+        "   LDY   #$00",
+        "   RTS",
+        ".table:",
+        "   DC.W  .case-1",
+    };
+    c6502::testing::check_y_peephole(lines, lines);
+  }
+  SUBCASE("a label's address loaded as an operand") {
+    const std::vector<std::string> lines = {
+        "   LDY   #$00",
+        "   LDA   #<.ret",
+        ".ret:",
+        "   LDY   #$00",
+    };
+    c6502::testing::check_y_peephole(lines, lines);
+  }
+  SUBCASE("a function's entry") {
+    const std::vector<std::string> lines = {
+        "f:",
+        "   SUBROUTINE",
+        "   LDY   #$00",
+        "g:",
+        "   SUBROUTINE",
+        "   LDY   #$00",
+    };
+    c6502::testing::check_y_peephole(lines, lines);
+  }
+}
+
+// dasm scopes a `.` label to its `SUBROUTINE`, so `f` and `g` each
+// define `.x` once, and `f`'s branch is no way into `g`'s `.x`.
+TEST_CASE("y_peephole follows a label's ways in within its function only") {
+  c6502::testing::check_y_peephole(
+      {
+        "f:",
+        "   SUBROUTINE",
+        "   LDY   #$05",
+        "   BCC   .x",
+        ".x:",
+        "   RTS",
+        "g:",
+        "   SUBROUTINE",
+        "   LDY   #$00",
+        ".x:",
+        "   LDY   #$00",
+        "   RTS",
+      },
+      {
+        "f:",
+        "   SUBROUTINE",
+        "   LDY   #$05",
+        "   BCC   .x",
+        ".x:",
+        "   RTS",
+        "g:",
+        "   SUBROUTINE",
+        "   LDY   #$00",
+        ".x:",
+        "   RTS",
       });
 }
 

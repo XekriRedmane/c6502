@@ -41,7 +41,7 @@ target:
    INY
    STA   (FP),Y
 .if_end@0:
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y

@@ -501,7 +501,7 @@ test_non_constant:
    LDA   __local_test_non_constant__arr_31
    ADC   __local_test_non_constant__arr_39
    STA   __local_test_non_constant__arr_31
-   LDY   #$00
+   DEY
    LDA   __zpabi_test_non_constant__negative_7billion_7
    CMP   #$FF
    BNE   .and_false@15
@@ -627,7 +627,7 @@ test_type_conversion:
 .sx_done@11:
    STA   __local_test_type_conversion__arr_15
    LDA   #$00
-   LDY   #$00
+   DEY
    SEC
    SBC   global_one
    STA   __local_test_type_conversion__arr_24

@@ -35,7 +35,7 @@ main:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -104,7 +104,7 @@ main:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

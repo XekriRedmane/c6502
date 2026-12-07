@@ -146,7 +146,7 @@ main:
    JMP   .or_true@2
 .lb_skip@3:
    LDA   #<globvar
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #>globvar
    INY
@@ -227,7 +227,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -235,7 +235,7 @@ main:
    JMP   .or_true@0
 .lb_skip@2:
    LDA   #<globvar
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #>globvar
    INY
@@ -316,7 +316,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$2D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -582,7 +582,7 @@ main:
    CLC
    LDA   FP
    ADC   #$2F
-   LDY   #$59
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -664,7 +664,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@8:
-   LDY   #$63
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -674,7 +674,7 @@ main:
    CLC
    LDA   FP
    ADC   #$2F
-   LDY   #$65
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -754,7 +754,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@6:
-   LDY   #$6F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -800,7 +800,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$71
+   INY
    LDA   (FP),Y
    TAX
    INY

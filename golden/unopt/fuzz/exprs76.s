@@ -406,7 +406,7 @@ check:
    INY
    STA   (FP),Y
 .and_end@6:
-   LDY   #$39
+   DEY
    LDA   (FP),Y
    LDY   #$3B
    STA   (FP),Y

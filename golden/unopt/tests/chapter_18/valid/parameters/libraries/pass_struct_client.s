@@ -103,7 +103,7 @@ main:
 .lnot_true@0:
    LDA   #$01
 .lnot_end@1:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -154,7 +154,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY

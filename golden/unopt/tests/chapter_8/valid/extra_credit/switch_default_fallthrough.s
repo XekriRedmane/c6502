@@ -35,7 +35,7 @@ main:
    BNE   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

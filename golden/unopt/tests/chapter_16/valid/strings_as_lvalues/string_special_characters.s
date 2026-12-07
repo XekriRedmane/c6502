@@ -233,7 +233,7 @@ main:
    RTS
 .if_end@2:
    LDA   #<str@1
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   #>str@1
    INY
@@ -635,7 +635,7 @@ main:
    RTS
 .if_end@6:
    LDA   #<str@6
-   LDY   #$45
+   INY
    STA   (FP),Y
    LDA   #>str@6
    INY

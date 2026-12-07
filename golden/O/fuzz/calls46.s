@@ -204,14 +204,12 @@ f1:
    STA   $80
    AND   #$07
    STA   HARGS+4
-   LDA   g1
-   STA   HARGS
-   LDA   g1+1
-   STA   HARGS+1
-   LDA   g1+2
-   STA   HARGS+2
-   LDA   g1+3
-   STA   HARGS+3
+   LDX   #$03
+.f1@reroll@0:
+   LDA   g1,X
+   STA   HARGS,X
+   DEX
+   BPL   .f1@reroll@0
    JSR   asr32
    LDA   HARGS+5
    STA   $83
@@ -581,7 +579,7 @@ f0:
    STA   $C3
    LDA   #$00
    STA   $C1
-   LDY   #$00
+   DEY
    STY   $C0
 .loop@1_start:
    LDA   $C1
@@ -648,7 +646,6 @@ f0:
    SBC   #$00
    STA   SSP+1
    LDA   $85
-   LDY   #$01
    STA   (SSP),Y
    LDA   $84
    INY
@@ -731,7 +728,6 @@ f0:
    STA   HARGS+9
 
    ; epilogue
-   LDY   #$01
    LDA   (FP),Y
    STA   $C0
    INY

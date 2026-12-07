@@ -51,7 +51,7 @@ main:
    STA   __local_main__x
    LDA   #$00
    STA   __local_main__x+1
-   LDY   #$00
+   DEY
    LDA   (__local_main__2),Y
    STA   __local_main__1
    INY

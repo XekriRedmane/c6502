@@ -43,7 +43,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y

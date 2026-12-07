@@ -602,7 +602,7 @@ main:
    BPL   .sx_done@10
    LDA   #$FF
 .sx_done@10:
-   LDY   #$35
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -965,7 +965,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$4F
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -37,7 +37,7 @@ target_not_char:
 .lnot_true@0:
    LDA   #$01
 .lnot_end@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -104,7 +104,7 @@ target_not_uchar:
 .lnot_true@2:
    LDA   #$01
 .lnot_end@3:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -181,7 +181,7 @@ target_not_true_char:
 .lnot_true@4:
    LDA   #$01
 .lnot_end@5:
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -282,7 +282,7 @@ target_and_schar:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$05
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -345,7 +345,7 @@ target_and_true_char:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$04
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -385,7 +385,7 @@ target_and_true_char:
    STA   (FP),Y
 .and_end@3:
    TAX
-   LDY   #$09
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -480,7 +480,7 @@ target_or_uchar:
    STA   (FP),Y
 .or_end@5:
    TAX
-   LDY   #$05
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -575,7 +575,7 @@ target_or_char:
    STA   (FP),Y
 .or_end@7:
    TAX
-   LDY   #$05
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -1182,7 +1182,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$22
+   INY
    LDA   (FP),Y
    TAX
    INY

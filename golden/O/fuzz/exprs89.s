@@ -20,7 +20,6 @@ __local_check__9	EQU	$8C
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
-; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item v0 section=.bss local=false zero=true
 ; item v1 section=.data local=false zero=false
@@ -126,7 +125,12 @@ check:
    ORA   #$08
    STA   __local_check__fail_0
 .if_end@3:
-   JSR   check@run0
+   LDX   #$03
+.check@reroll@0:
+   LDA   v4,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    LDA   #$00
    STA   HARGS+4
    STA   HARGS+5
@@ -153,7 +157,12 @@ check:
    STA   __local_check__5
    LDA   HARGS+28
    STA   __local_check__4
-   JSR   check@run0
+   LDX   #$03
+.check@reroll@1:
+   LDA   v4,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@1
    LDA   #$07
    STA   HARGS+4
    LDA   #$00
@@ -316,19 +325,6 @@ check:
 .if_end@9:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
-   RTS
-
-check@run0:
-   SUBROUTINE
-
-   LDA   v4
-   STA   HARGS
-   LDA   v4+1
-   STA   HARGS+1
-   LDA   v4+2
-   STA   HARGS+2
-   LDA   v4+3
-   STA   HARGS+3
    RTS
 
 main:

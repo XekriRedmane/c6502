@@ -290,14 +290,12 @@ f9:
    LDA   __local_f9__1
    STA   __zpabi_mix__v_1
    JSR   mix
-   LDA   g3
-   STA   HARGS
-   LDA   g3+1
-   STA   HARGS+1
-   LDA   g3+2
-   STA   HARGS+2
-   LDA   g3+3
-   STA   HARGS+3
+   LDX   #$03
+.f9@reroll@0:
+   LDA   g3,X
+   STA   HARGS,X
+   DEX
+   BPL   .f9@reroll@0
    LDA   #$03
    STA   HARGS+4
    JSR   asr32

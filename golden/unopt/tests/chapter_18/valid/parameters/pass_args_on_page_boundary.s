@@ -43,7 +43,7 @@ f:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -232,7 +232,7 @@ f:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -357,7 +357,7 @@ f:
    INY
    STA   (FP),Y
 .or_end@8:
-   LDY   #$2D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -482,7 +482,7 @@ f:
    INY
    STA   (FP),Y
 .or_end@13:
-   LDY   #$39
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -534,7 +534,7 @@ f:
    INY
    STA   (FP),Y
 .or_end@16:
-   LDY   #$3B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -648,7 +648,7 @@ f:
    INY
    STA   (FP),Y
 .or_end@25:
-   LDY   #$43
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -689,7 +689,7 @@ f:
    INY
    STA   (FP),Y
 .or_end@23:
-   LDY   #$47
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -730,7 +730,7 @@ f:
    INY
    STA   (FP),Y
 .or_end@21:
-   LDY   #$4B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -771,7 +771,7 @@ f:
    INY
    STA   (FP),Y
 .or_end@19:
-   LDY   #$4F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -817,7 +817,7 @@ f:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$51
+   INY
    LDA   (FP),Y
    TAX
    INY

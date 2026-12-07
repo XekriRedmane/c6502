@@ -946,7 +946,7 @@ f1:
    BNE   .carry_inc@2
    INC   $85
 .carry_inc@2:
-   LDY   #$0B
+   INY
    LDA   (FP),Y
    STA   $83
    INY
@@ -994,7 +994,6 @@ f1:
    LDA   #$FF
 .sx_done@42:
    STA   $88
-   LDY   #$13
    LDA   (FP),Y
    BMI   .sx_neg@43
    LDA   #$00
@@ -1007,7 +1006,6 @@ f1:
    STA   $80
    LDA   $86
    SEC
-   LDY   #$13
    SBC   (FP),Y
    STA   $87
    LDA   $85
@@ -1058,7 +1056,6 @@ f1:
    STA   $C1
    LDA   #$64
    STA   $C0
-   LDY   #$13
    LDA   (FP),Y
    STA   HARGS
    LDA   $88
@@ -1540,7 +1537,7 @@ f0:
    BNE   .carry_inc@3
    INC   $92
 .carry_inc@3:
-   LDY   #$19
+   INY
    LDA   (FP),Y
    STA   $8F
    INY

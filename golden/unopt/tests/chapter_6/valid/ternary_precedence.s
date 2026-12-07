@@ -45,13 +45,13 @@ main:
    JMP   .or_end@1
 .or_true@0:
    LDA   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$03
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -65,13 +65,13 @@ main:
    JMP   .cond_end@3
 .cond_else@2:
    LDA   #$00
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .cond_end@3:
    TAX
-   LDY   #$05
+   DEY
    LDA   (FP),Y
 
    ; epilogue

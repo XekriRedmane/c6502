@@ -525,7 +525,7 @@ read_line:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$24
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -584,7 +584,7 @@ read_line:
    JMP   .if_end@2
 .lb_skip@1:
    LDA   #$00
-   LDY   #$2D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -647,7 +647,7 @@ read_line:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$3C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -677,7 +677,7 @@ read_line:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$40
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -701,7 +701,7 @@ read_line:
    INY
    STA   (FP),Y
 .and_end@4:
-   LDY   #$42
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1110,7 +1110,7 @@ is_dict_separator:
    RTS
 .if_end@7:
    LDA   #$00
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1253,7 +1253,7 @@ is_dict_separator:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$21
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1566,7 +1566,7 @@ skip_separators:
    JMP   .loop@4_break
 .lb_skip@4:
    LDA   input_ptr
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1627,7 +1627,7 @@ skip_separators:
    RTS
 .if_end@12:
    LDA   input_ptr
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   input_ptr
    CLC
@@ -1716,7 +1716,7 @@ get_alphabet_for_char:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1746,7 +1746,7 @@ get_alphabet_for_char:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1770,7 +1770,7 @@ get_alphabet_for_char:
    INY
    STA   (FP),Y
 .and_end@14:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1819,7 +1819,7 @@ get_alphabet_for_char:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1849,7 +1849,7 @@ get_alphabet_for_char:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$12
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1873,7 +1873,7 @@ get_alphabet_for_char:
    INY
    STA   (FP),Y
 .and_end@17:
-   LDY   #$14
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1963,7 +1963,7 @@ get_alphabet_for_char:
    INY
    STA   (FP),Y
 .or_end@20:
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1992,7 +1992,7 @@ get_alphabet_for_char:
    RTS
 .if_end@21:
    LDA   #$02
-   LDY   #$21
+   INY
    STA   (FP),Y
 
    ; epilogue
@@ -2171,7 +2171,7 @@ search_nonalpha_table:
    JMP   .loop@5_start
 .lb_skip@5:
    LDA   #$00
-   LDY   #$18
+   INY
    STA   (FP),Y
 
    ; epilogue
@@ -3271,7 +3271,7 @@ ascii_to_zchar:
    JMP   .if_end@33
 .lb_skip@9:
    LDA   #$06
-   LDY   #$71
+   INY
    STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y
@@ -3939,7 +3939,7 @@ match_dictionary_word:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$4D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3963,7 +3963,7 @@ match_dictionary_word:
    INY
    STA   (FP),Y
 .or_end@38:
-   LDY   #$4F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4567,7 +4567,7 @@ match_dictionary_word:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$A9
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -4790,7 +4790,7 @@ instr_sread:
    RTS
 .if_end@45:
    LDA   input_count
-   LDY   #$20
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4851,7 +4851,7 @@ instr_sread:
    INY
    STA   (FP),Y
 .and_end@47:
-   LDY   #$28
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4876,7 +4876,7 @@ instr_sread:
    RTS
 .if_end@48:
    LDA   char_count
-   LDY   #$2A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4929,7 +4929,7 @@ instr_sread:
    JMP   .if_end@50
 .lb_skip@18:
    LDA   #$00
-   LDY   #$32
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5199,7 +5199,7 @@ instr_sread:
    JMP   .and_false@53
 .lb_skip@17:
    LDA   input_ptr
-   LDY   #$62
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5245,7 +5245,7 @@ instr_sread:
 .lnot_true@79:
    LDA   #$01
 .lnot_end@80:
-   LDY   #$68
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5269,7 +5269,7 @@ instr_sread:
    INY
    STA   (FP),Y
 .and_end@54:
-   LDY   #$6A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5277,7 +5277,7 @@ instr_sread:
    JMP   .if_end@55
 .lb_skip@16:
    LDA   input_ptr
-   LDY   #$6C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -143,7 +143,7 @@ pass_string_args:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -213,7 +213,7 @@ pass_string_args:
    BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -383,7 +383,7 @@ pass_string_args:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -447,7 +447,7 @@ pass_string_args:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$28
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -542,7 +542,7 @@ pass_string_args:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -746,7 +746,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@14:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -788,7 +788,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@12:
-   LDY   #$1A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -821,7 +821,7 @@ main:
    RTS
 .if_end@15:
    LDA   #<str@1
-   LDY   #$1C
+   INY
    STA   (FP),Y
    LDA   #>str@1
    INY
@@ -871,7 +871,7 @@ main:
 .lnot_true@23:
    LDA   #$01
 .lnot_end@24:
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

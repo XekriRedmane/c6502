@@ -234,7 +234,6 @@ f4:
 .sx_done@3:
    STA   $83
    STA   $82
-   LDY   #$07
    LDA   (FP),Y
    BMI   .sx_neg@4
    LDA   #$00
@@ -377,7 +376,7 @@ f4:
    LDA   $83
    ADC   $80
    STA   $80
-   LDY   #$09
+   INY
    LDA   (FP),Y
    CLC
    ADC   $81
@@ -481,7 +480,6 @@ f3:
    EOR   #$80
 .jcmp_novf@16:
    BPL   .or_true@1
-   LDY   #$07
    LDA   (FP),Y
    SEC
    SBC   #$01
@@ -504,7 +502,7 @@ f3:
 .or_end@4:
    STA   $80
    STA   HARGS
-   LDY   #$08
+   INY
    LDA   (FP),Y
    STA   HARGS+1
    JSR   mul8
@@ -806,7 +804,7 @@ f2:
    STA   $C4
    LDA   #$00
    STA   $C1
-   LDY   #$00
+   DEY
    STY   $C0
 .loop@0_start:
    LDA   $C1
@@ -862,7 +860,6 @@ f2:
    SBC   #$00
    STA   SSP+1
    LDA   $83
-   LDY   #$01
    STA   (SSP),Y
    LDA   $82
    INY

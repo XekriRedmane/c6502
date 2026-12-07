@@ -294,7 +294,7 @@ main:
    BPL   .sx_done@14
    LDA   #$FF
 .sx_done@14:
-   LDY   #$23
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -361,7 +361,7 @@ main:
    RTS
 .if_end@1:
    LDA   #<nested_arr
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #>nested_arr
    INY
@@ -572,7 +572,7 @@ main:
    BPL   .sx_done@29
    LDA   #$FF
 .sx_done@29:
-   LDY   #$45
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -639,7 +639,7 @@ main:
    RTS
 .if_end@2:
    LDA   nested_arr
-   LDY   #$49
+   INY
    STA   (FP),Y
    LDA   nested_arr+1
    INY
@@ -660,7 +660,7 @@ main:
    BPL   .sx_done@34
    LDA   #$FF
 .sx_done@34:
-   LDY   #$4F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -891,7 +891,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$02
-   LDY   #$6F
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -991,7 +991,7 @@ main:
    BPL   .sx_done@45
    LDA   #$FF
 .sx_done@45:
-   LDY   #$7F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1071,7 +1071,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$83
+   INY
    LDA   (FP),Y
    TAX
    INY

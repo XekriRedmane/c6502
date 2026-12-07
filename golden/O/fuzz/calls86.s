@@ -177,7 +177,6 @@ f1:
    BCC   .carry_inc@0
    INC   __local_f1__1
 .carry_inc@0:
-   LDY   #$00
    STA   (__local_f1__it_1),Y
    LDA   __local_f1__1
    INY

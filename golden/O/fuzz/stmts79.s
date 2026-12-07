@@ -186,14 +186,12 @@ f7:
    SBC   gs4+5
    LDY   #$00
    STA   (gp5),Y
-   LDA   gs4+5
-   STA   HARGS
-   LDA   gs4+6
-   STA   HARGS+1
-   LDA   gs4+7
-   STA   HARGS+2
-   LDA   gs4+8
-   STA   HARGS+3
+   LDX   #$03
+.f7@reroll@0:
+   LDA   gs4+5,X
+   STA   HARGS,X
+   DEX
+   BPL   .f7@reroll@0
    LDA   #$04
    STA   HARGS+4
    JSR   asl32
@@ -248,7 +246,7 @@ f7:
    BEQ   .if_end@0
    LDA   #$03
    STA   g1
-   LDY   #$00
+   DEY
    LDA   (gp5),Y
    STA   __local_f7__1
    ASL
@@ -289,7 +287,7 @@ f7:
 .if_end@0:
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
+   DEY
    STY   HARGS+9
    STY   HARGS+10
    STA   HARGS+11
@@ -418,7 +416,6 @@ main:
    LDA   #$FF
 .sx_done@17:
    STA   __local_main__2
-   LDY   #$00
    LDA   (gp6),Y
    STA   __zpabi_mix__v_0
    INY

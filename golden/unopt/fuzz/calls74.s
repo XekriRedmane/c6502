@@ -286,7 +286,7 @@ f2:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -327,7 +327,7 @@ f2:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -453,7 +453,7 @@ f2:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   LDY   #$27
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -508,7 +508,7 @@ f2:
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
-   LDY   #$2F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -615,7 +615,7 @@ f1:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   LDY   #$04
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -676,7 +676,7 @@ f1:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -712,7 +712,7 @@ f1:
    ASL
    LDA   #$00
    ROL
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -725,7 +725,7 @@ f1:
    JMP   .loop@0_break
 .lb_skip@0:
    LDA   #$00
-   LDY   #$17
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -749,7 +749,7 @@ f1:
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   LDY   #$1A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -779,7 +779,7 @@ f1:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -863,7 +863,7 @@ f1:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   LDY   #$2A
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -920,7 +920,7 @@ f1:
 .sx_neg@27:
    LDA   #$FF
 .sx_done@28:
-   LDY   #$36
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -962,7 +962,7 @@ f1:
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:
-   LDY   #$3B
+   INY
    STA   (FP),Y
    LDY   #$38
    LDA   (FP),Y
@@ -1073,7 +1073,7 @@ f0:
 .sx_neg@33:
    LDA   #$FF
 .sx_done@34:
-   LDY   #$0C
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1152,7 +1152,7 @@ f0:
 .sx_neg@35:
    LDA   #$FF
 .sx_done@36:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1361,7 +1361,7 @@ main:
 .sx_neg@39:
    LDA   #$FF
 .sx_done@40:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

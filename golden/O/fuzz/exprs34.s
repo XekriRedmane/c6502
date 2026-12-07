@@ -187,14 +187,12 @@ check:
    STA   HARGS+3
    JSR   check@run0
    JSR   udivmod32
-   LDA   HARGS+12
-   STA   HARGS
-   LDA   HARGS+13
-   STA   HARGS+1
-   LDA   HARGS+14
-   STA   HARGS+2
-   LDA   HARGS+15
-   STA   HARGS+3
+   LDX   #$03
+.check@reroll@0:
+   LDA   HARGS+12,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    LDA   __local_check__v1
    STA   HARGS+4
    LDA   __local_check__10

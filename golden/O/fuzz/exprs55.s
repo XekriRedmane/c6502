@@ -17,8 +17,6 @@ __local_check__3	EQU	$87
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
-; item check@run1 section=.text local=true zero=false
-; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item v0 section=.data local=false zero=false
 ; item v1 section=.data local=false zero=false
@@ -170,7 +168,9 @@ check:
    LDX   #$00
    STX   HARGS+1
    AND   #$03
-   JSR   check@run0
+   STA   HARGS+2
+   LDA   #$00
+   STA   HARGS+3
    STA   HARGS+4
    LDY   #$80
    STY   HARGS+5
@@ -178,9 +178,14 @@ check:
    STY   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
-   JSR   check@run1
-   LDA   HARGS+10
-   JSR   check@run0
+   LDX   #$02
+.check@reroll@0:
+   LDA   HARGS+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
+   LDA   #$00
+   STA   HARGS+3
    LDY   #$07
    STY   HARGS+4
    LDY   #$00
@@ -202,9 +207,14 @@ check:
    LDA   #$01
 .cmp_end@13:
    STA   HARGS+4
-   JSR   check@run1
+   LDA   HARGS+8
+   STA   HARGS
+   LDA   HARGS+9
+   STA   HARGS+1
    LDA   __local_check__0
-   JSR   check@run0
+   STA   HARGS+2
+   LDA   #$00
+   STA   HARGS+3
    JSR   lsr32
    LDA   HARGS+5
    ORA   HARGS+6
@@ -223,23 +233,6 @@ check:
 .if_end@13:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
-   RTS
-
-check@run1:
-   SUBROUTINE
-
-   LDA   HARGS+8
-   STA   HARGS
-   LDA   HARGS+9
-   STA   HARGS+1
-   RTS
-
-check@run0:
-   SUBROUTINE
-
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
    RTS
 
 main:

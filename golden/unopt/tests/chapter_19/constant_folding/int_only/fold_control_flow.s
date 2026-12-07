@@ -81,7 +81,7 @@ target_conditional_true:
    STA   (FP),Y
 .cond_end@6:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -148,7 +148,7 @@ target_conditional_false:
    STA   (FP),Y
 .cond_end@8:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -345,7 +345,6 @@ target_while_loop_true:
    INY
    STA   (FP),Y
 .loop@2_break:
-   LDY   #$02
    LDA   (FP),Y
    TAX
    DEY
@@ -1096,7 +1095,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$29
+   INY
    LDA   (FP),Y
    TAX
    INY

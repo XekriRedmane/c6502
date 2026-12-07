@@ -35,7 +35,7 @@ get_100_zeroed_bytes:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -49,7 +49,7 @@ get_100_zeroed_bytes:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -150,7 +150,7 @@ fill_100_bytes:
    BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

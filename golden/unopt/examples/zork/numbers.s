@@ -305,7 +305,7 @@ divu16:
    JMP   .loop@1_break
 .lb_skip@1:
    LDA   #$00
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -577,7 +577,7 @@ check_sign:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDY   #$07
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -674,7 +674,7 @@ store_with_sign:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDY   #$02
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -964,7 +964,7 @@ instr_mul:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -1208,7 +1208,7 @@ instr_div:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -1857,7 +1857,7 @@ print_number:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$34
+   INY
    LDA   (FP),Y
    TAX
    INY

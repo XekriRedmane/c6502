@@ -718,12 +718,12 @@ f2:
    LDA   g1
    ORA   #$01
    STA   HARGS+4
-   LDA   g1+1
-   STA   HARGS+5
-   LDA   g1+2
-   STA   HARGS+6
-   LDA   g1+3
-   STA   HARGS+7
+   LDX   #$02
+.f2@reroll@0:
+   LDA   g1+1,X
+   STA   HARGS+5,X
+   DEX
+   BPL   .f2@reroll@0
    LDA   __zpabi_f2__p2_0
    STA   HARGS
    LDA   __zpabi_f2__p2_1

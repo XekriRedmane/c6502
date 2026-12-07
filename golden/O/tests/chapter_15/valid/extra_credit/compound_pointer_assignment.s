@@ -177,7 +177,7 @@ int_array:
    LDA   #$07
    RTS
 .if_end@6:
-   LDY   #$00
+   DEY
    LDA   (__local_int_array__5),Y
    STA   __local_int_array__1
    INY
@@ -227,7 +227,7 @@ int_array:
    LDA   #$09
    RTS
 .if_end@8:
-   LDY   #$00
+   DEY
    LDA   (__local_int_array__3),Y
    STA   __local_int_array__1
    INY
@@ -268,7 +268,7 @@ int_array:
    LDA   #$0B
    RTS
 .if_end@10:
-   LDY   #$00
+   DEY
    LDA   (__local_int_array__3),Y
    STA   __local_int_array__1
    INY

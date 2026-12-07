@@ -162,7 +162,6 @@ f4:
    LDA   g0
    AND   #$07
    TAX
-   LDY   #$03
    LDA   (FP),Y
    STA   __local_f4__0
    LDA   __local_f4__5
@@ -202,7 +201,6 @@ f4:
    BNE   .and_end@1
 .and_false@0:
 .and_end@1:
-   LDY   #$03
    LDA   (FP),Y
    BNE   .or_true@2
    LDA   g0
@@ -210,7 +208,6 @@ f4:
    BEQ   .or_end@3
 .or_true@2:
 .or_end@3:
-   LDY   #$03
    LDA   (FP),Y
    BMI   .sx_neg@6
    LDA   #$00
@@ -219,7 +216,6 @@ f4:
    LDA   #$FF
 .sx_done@7:
    STA   __local_f4__4
-   LDY   #$03
    LDA   (FP),Y
    EOR   (FP),Y
    STA   __local_f4__0

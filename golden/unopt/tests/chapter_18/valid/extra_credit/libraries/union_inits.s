@@ -311,7 +311,7 @@ validate_nested:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -379,7 +379,7 @@ validate_nested:
    RTS
 .if_end@0:
    LDA   #$00
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -396,7 +396,7 @@ validate_nested:
    ASL
    LDA   #$00
    ROL
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -641,7 +641,7 @@ validate_nested_partial:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -807,7 +807,7 @@ validate_nested_partial:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$15
+   INY
    LDA   (FP),Y
    TAX
    INY

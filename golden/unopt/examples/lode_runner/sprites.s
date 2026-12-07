@@ -449,7 +449,7 @@ compute_shifted_sprite:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1015,7 +1015,7 @@ draw_sprite:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1195,7 +1195,7 @@ draw_sprite:
    ASL
    LDA   #$00
    ROL
-   LDY   #$3E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1714,7 +1714,7 @@ erase_sprite_at_pixel_coords:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1733,13 +1733,13 @@ erase_sprite_at_pixel_coords:
    JMP   .cond_end@3
 .cond_else@2:
    LDA   #$03
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@3:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
@@ -1768,7 +1768,7 @@ erase_sprite_at_pixel_coords:
    ASL
    LDA   #$00
    ROL
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1781,7 +1781,7 @@ erase_sprite_at_pixel_coords:
    JMP   .loop@2_break
 .lb_skip@4:
    LDA   #$20
-   LDY   #$19
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1862,7 +1862,7 @@ erase_sprite_at_pixel_coords:
    ASL
    LDA   #$00
    ROL
-   LDY   #$28
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2245,7 +2245,7 @@ draw_sprite_at_pixel_coords:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2264,13 +2264,13 @@ draw_sprite_at_pixel_coords:
    JMP   .cond_end@5
 .cond_else@4:
    LDA   #$03
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@5:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
@@ -2299,7 +2299,7 @@ draw_sprite_at_pixel_coords:
    ASL
    LDA   #$00
    ROL
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2312,7 +2312,7 @@ draw_sprite_at_pixel_coords:
    JMP   .loop@4_break
 .lb_skip@6:
    LDA   #$20
-   LDY   #$1B
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -2393,7 +2393,7 @@ draw_sprite_at_pixel_coords:
    ASL
    LDA   #$00
    ROL
-   LDY   #$2A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2835,7 +2835,7 @@ screen_row_for:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   LDY   #$0C
+   INY
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
@@ -2941,7 +2941,7 @@ half_screen_col_for:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   LDY   #$0C
+   INY
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y

@@ -364,7 +364,6 @@ f2:
    CMP   #$00
    BNE   .cmp_true@14
    LDA   $C0
-   LDY   #$04
    CMP   (FP),Y
    BNE   .cmp_true@14
    LDA   #$00

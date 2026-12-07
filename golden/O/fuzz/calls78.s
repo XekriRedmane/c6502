@@ -95,7 +95,7 @@ f3:
    LDA   __local_f3__0
    ORA   #$01
    STA   HARGS+4
-   LDY   #$03
+   DEY
    LDA   (FP),Y
    STA   HARGS
    INY

@@ -78,7 +78,7 @@ draw_sprite_opaque:
    LDY   #$08
    STA   (FP),Y
 .cond_end@1:
-   LDY   #$07
+   DEY
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
@@ -278,7 +278,7 @@ draw_sprite_opaque:
    ASL
    LDA   #$00
    ROL
-   LDY   #$33
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

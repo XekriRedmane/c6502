@@ -394,7 +394,7 @@ test_simple:
    INY
    STA   (FP),Y
 .and_end@3:
-   LDY   #$3F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -535,7 +535,7 @@ test_simple:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$51
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -979,7 +979,7 @@ test_partial:
    INY
    STA   (FP),Y
 .and_end@12:
-   LDY   #$56
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1087,7 +1087,7 @@ test_partial:
 .lnot_true@27:
    LDA   #$01
 .lnot_end@28:
-   LDY   #$66
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1111,7 +1111,7 @@ test_partial:
    INY
    STA   (FP),Y
 .and_end@10:
-   LDY   #$68
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1219,7 +1219,7 @@ test_partial:
 .lnot_true@31:
    LDA   #$01
 .lnot_end@32:
-   LDY   #$78
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1243,7 +1243,7 @@ test_partial:
    INY
    STA   (FP),Y
 .and_end@8:
-   LDY   #$7A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1351,7 +1351,7 @@ test_partial:
 .lnot_true@35:
    LDA   #$01
 .lnot_end@36:
-   LDY   #$8A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1376,7 +1376,7 @@ test_partial:
    STA   (FP),Y
 .and_end@6:
    TAX
-   LDY   #$8C
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -1458,7 +1458,7 @@ test_non_constant:
 .sx_neg@37:
    LDA   #$FF
 .sx_done@38:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1643,7 +1643,7 @@ test_non_constant:
 .sx_neg@39:
    LDA   #$FF
 .sx_done@40:
-   LDY   #$49
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1702,7 +1702,7 @@ test_non_constant:
 .sx_neg@41:
    LDA   #$FF
 .sx_done@42:
-   LDY   #$53
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1788,7 +1788,7 @@ test_non_constant:
 .sx_neg@43:
    LDA   #$FF
 .sx_done@44:
-   LDY   #$5D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1922,7 +1922,7 @@ test_non_constant:
    INY
    STA   (FP),Y
 .cond_end@14:
-   LDY   #$6D
+   DEY
    LDA   (FP),Y
    LDY   #$6F
    STA   (FP),Y
@@ -1937,7 +1937,7 @@ test_non_constant:
 .sx_neg@45:
    LDA   #$FF
 .sx_done@46:
-   LDY   #$71
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2389,7 +2389,7 @@ test_non_constant:
    INY
    STA   (FP),Y
 .and_end@22:
-   LDY   #$AB
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2578,7 +2578,7 @@ test_non_constant:
    INY
    STA   (FP),Y
 .and_end@20:
-   LDY   #$C5
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2767,7 +2767,7 @@ test_non_constant:
    INY
    STA   (FP),Y
 .and_end@18:
-   LDY   #$DF
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2907,7 +2907,7 @@ test_non_constant:
    STA   (FP),Y
 .and_end@16:
    TAX
-   LDY   #$F1
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -3051,7 +3051,7 @@ test_type_conversion:
 .sx_neg@72:
    LDA   #$FF
 .sx_done@73:
-   LDY   #$29
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3566,7 +3566,7 @@ test_type_conversion:
    INY
    STA   (FP),Y
 .and_end@28:
-   LDY   #$71
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3740,7 +3740,7 @@ test_type_conversion:
    INY
    STA   (FP),Y
 .and_end@26:
-   LDY   #$8B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3884,7 +3884,7 @@ test_type_conversion:
    STA   (FP),Y
 .and_end@24:
    TAX
-   LDY   #$9D
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -4054,7 +4054,7 @@ test_preserve_stack:
 .sx_neg@94:
    LDA   #$FF
 .sx_done@95:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4452,7 +4452,7 @@ test_preserve_stack:
    INY
    STA   (FP),Y
 .and_end@34:
-   LDY   #$4D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4524,7 +4524,7 @@ test_preserve_stack:
 .lnot_true@114:
    LDA   #$01
 .lnot_end@115:
-   LDY   #$57
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4549,7 +4549,7 @@ test_preserve_stack:
    STA   (FP),Y
 .and_end@32:
    TAX
-   LDY   #$59
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -4614,7 +4614,7 @@ main:
 .lnot_true@116:
    LDA   #$01
 .lnot_end@117:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4667,7 +4667,7 @@ main:
 .lnot_true@118:
    LDA   #$01
 .lnot_end@119:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4707,7 +4707,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$27
@@ -4846,7 +4846,7 @@ main:
 .lnot_true@120:
    LDA   #$01
 .lnot_end@121:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4886,7 +4886,7 @@ main:
    CLC
    LDA   FP
    ADC   #$19
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4923,7 +4923,7 @@ main:
 .lnot_true@122:
    LDA   #$01
 .lnot_end@123:
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4976,7 +4976,7 @@ main:
 .lnot_true@124:
    LDA   #$01
 .lnot_end@125:
-   LDY   #$29
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5027,7 +5027,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2B
+   INY
    LDA   (FP),Y
    TAX
    INY

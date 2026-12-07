@@ -51,7 +51,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -101,7 +101,7 @@ main:
 .cmp_true@1:
    LDA   #$01
 .cmp_end@2:
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -234,7 +234,7 @@ main:
    LDY   #$02
    STA   (FP),Y
 .switch@1_break:
-   LDY   #$03
+   INY
    LDA   (FP),Y
    CLC
    ADC   #$01
@@ -335,7 +335,7 @@ main:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$22
+   DEY
    LDA   (FP),Y
 
    ; epilogue

@@ -117,14 +117,12 @@ check:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDA   v3
-   STA   HARGS+4
-   LDA   v3+1
-   STA   HARGS+5
-   LDA   v3+2
-   STA   HARGS+6
-   LDA   v3+3
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@0:
+   LDA   v3,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@0
    JSR   mul32
    LDA   v4
    EOR   v4

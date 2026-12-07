@@ -270,12 +270,12 @@ f1:
    LDA   g2
    ORA   #$01
    STA   HARGS+4
-   LDA   g2+1
-   STA   HARGS+5
-   LDA   g2+2
-   STA   HARGS+6
-   LDA   g2+3
-   STA   HARGS+7
+   LDX   #$02
+.f1@reroll@0:
+   LDA   g2+1,X
+   STA   HARGS+5,X
+   DEX
+   BPL   .f1@reroll@0
    LDY   #$06
    LDA   (FP),Y
    STA   HARGS
@@ -599,12 +599,12 @@ f0:
    LDA   g2
    ORA   #$01
    STA   HARGS+4
-   LDA   g2+1
-   STA   HARGS+5
-   LDA   g2+2
-   STA   HARGS+6
-   LDA   g2+3
-   STA   HARGS+7
+   LDX   #$02
+.f0@reroll@0:
+   LDA   g2+1,X
+   STA   HARGS+5,X
+   DEX
+   BPL   .f0@reroll@0
    LDA   $80
    STA   HARGS
    LDA   #$00

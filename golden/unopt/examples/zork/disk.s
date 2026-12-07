@@ -234,7 +234,7 @@ do_rwts_on_sector:
    JMP   .loop@0_break
 .lb_skip@0:
    LDA   SECTORS_PER_TRACK
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -222,7 +222,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$00
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -268,7 +268,7 @@ main:
    BEQ   .cmp_end@4
    LDA   #$01
 .cmp_end@4:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -333,7 +333,7 @@ main:
 .lnot_true@5:
    LDA   #$01
 .lnot_end@6:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -435,7 +435,7 @@ main:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -458,7 +458,7 @@ main:
    STA   (FP),Y
    JMP   .cond_end@8
 .cond_else@7:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    LDY   #$19
    STA   (FP),Y
@@ -467,7 +467,7 @@ main:
    LDY   #$1A
    STA   (FP),Y
 .cond_end@8:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
@@ -521,7 +521,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1D
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -86,7 +86,7 @@ check:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -161,7 +161,7 @@ check:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDY   #$1C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -212,7 +212,7 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -326,7 +326,7 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$33
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

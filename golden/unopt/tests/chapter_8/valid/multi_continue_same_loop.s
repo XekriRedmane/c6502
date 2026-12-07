@@ -226,7 +226,7 @@ main:
    INY
    STA   (FP),Y
 .and_end@5:
-   LDY   #$17
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -269,7 +269,7 @@ main:
    STA   (FP),Y
 .and_end@3:
    TAX
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
 
    ; epilogue

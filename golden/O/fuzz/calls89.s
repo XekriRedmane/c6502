@@ -330,7 +330,6 @@ f1:
    LDA   #$FF
 .sx_done@2:
    STA   $80
-   LDY   #$0C
    LDA   (FP),Y
    ORA   #$01
    STA   HARGS+2
@@ -663,12 +662,12 @@ f0:
    LDA   g1
    ORA   #$01
    STA   HARGS+4
-   LDA   g1+1
-   STA   HARGS+5
-   LDA   g1+2
-   STA   HARGS+6
-   LDA   g1+3
-   STA   HARGS+7
+   LDX   #$02
+.f0@reroll@0:
+   LDA   g1+1,X
+   STA   HARGS+5,X
+   DEX
+   BPL   .f0@reroll@0
    LDA   #$03
    STA   HARGS
    LDA   #$00

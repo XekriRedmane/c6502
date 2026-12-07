@@ -46,7 +46,7 @@ main:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -164,7 +164,7 @@ main:
    RTS
 .if_end@0:
    LDA   ui
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   ui+1
    INY
@@ -184,7 +184,7 @@ main:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDY   #$19
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -264,7 +264,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$21
+   INY
    LDA   (FP),Y
    TAX
    INY

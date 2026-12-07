@@ -387,7 +387,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$00
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$94
@@ -586,7 +586,7 @@ main:
    RTS
 .if_end@1:
    LDA   #$00
-   LDY   #$2F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -687,7 +687,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$39
+   INY
    LDA   (FP),Y
    TAX
    INY

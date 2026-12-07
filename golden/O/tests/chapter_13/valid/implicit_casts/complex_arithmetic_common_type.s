@@ -35,14 +35,12 @@ main:
    STA   HARGS+2
    LDA   HARGS+7
    STA   HARGS+3
-   LDA   HARGS+8
-   STA   HARGS+4
-   LDA   HARGS+9
-   STA   HARGS+5
-   LDA   HARGS+10
-   STA   HARGS+6
-   LDA   HARGS+11
-   STA   HARGS+7
+   LDX   #$03
+.main@reroll@0:
+   LDA   HARGS+8,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .main@reroll@0
    LDA   #$00
    STA   HARGS+8
    LDY   #$00

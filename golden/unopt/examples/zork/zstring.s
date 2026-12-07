@@ -183,7 +183,7 @@ print_zstring:
    CLC
    LDA   FP
    ADC   #$06
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -504,7 +504,7 @@ print_zstring:
    ASL
    LDA   #$00
    ROL
-   LDY   #$49
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -592,7 +592,7 @@ print_zstring:
    ASL
    LDA   #$00
    ROL
-   LDY   #$58
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -978,7 +978,6 @@ print_zstring:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$16
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -1028,7 +1027,7 @@ A_mod_3:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1155,7 +1154,7 @@ get_alphabet:
    RTS
 .if_end@17:
    LDA   #$FF
-   LDY   #$06
+   INY
    STA   (FP),Y
    STA   SHIFT_ALPHABET
    LDY   #$01
@@ -1460,12 +1459,12 @@ get_next_zchar:
    JMP   .cond_end@24
 .cond_else@23:
    LDA   #$00
-   LDY   #$2B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .cond_end@24:
-   LDY   #$2B
+   DEY
    LDA   (FP),Y
    LDY   #$2D
    STA   (FP),Y

@@ -626,7 +626,7 @@ main:
    RTS
 .if_end@0:
    LDA   #<@0.array_of_pointers
-   LDY   #$57
+   INY
    STA   (FP),Y
    LDA   #>@0.array_of_pointers
    INY
@@ -953,7 +953,7 @@ main:
    RTS
 .if_end@1:
    LDA   @0.array_of_pointers+4
-   LDY   #$7D
+   INY
    STA   (FP),Y
    LDA   @0.array_of_pointers+5
    INY
@@ -1097,7 +1097,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$8B
+   INY
    LDA   (FP),Y
    TAX
    INY

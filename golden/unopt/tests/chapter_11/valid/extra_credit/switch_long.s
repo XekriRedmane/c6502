@@ -235,7 +235,7 @@ switch_on_long:
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -308,7 +308,7 @@ main:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -402,7 +402,7 @@ main:
    RTS
 .if_end@0:
    LDA   #$64
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -411,7 +411,7 @@ main:
    BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -530,7 +530,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$19
+   INY
    LDA   (FP),Y
    TAX
    INY

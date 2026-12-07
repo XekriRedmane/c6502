@@ -377,7 +377,7 @@ division:
    BPL   .sx_done@10
    LDA   #$FF
 .sx_done@10:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -501,7 +501,7 @@ division_large_dividend:
    BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -892,7 +892,7 @@ complement:
    BPL   .sx_done@26
    LDA   #$FF
 .sx_done@26:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -999,7 +999,7 @@ main:
 .lnot_true@30:
    LDA   #$01
 .lnot_end@31:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1073,7 +1073,7 @@ main:
 .lnot_true@32:
    LDA   #$01
 .lnot_end@33:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1137,7 +1137,7 @@ main:
 .lnot_true@34:
    LDA   #$01
 .lnot_end@35:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1202,7 +1202,7 @@ main:
 .lnot_true@36:
    LDA   #$01
 .lnot_end@37:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1267,7 +1267,7 @@ main:
 .lnot_true@38:
    LDA   #$01
 .lnot_end@39:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1330,7 +1330,7 @@ main:
 .lnot_true@40:
    LDA   #$01
 .lnot_end@41:
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1403,7 +1403,7 @@ main:
 .lnot_true@42:
    LDA   #$01
 .lnot_end@43:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1462,7 +1462,7 @@ main:
 .lnot_true@44:
    LDA   #$01
 .lnot_end@45:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1513,7 +1513,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$21
+   INY
    LDA   (FP),Y
    TAX
    INY

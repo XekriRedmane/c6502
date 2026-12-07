@@ -458,7 +458,7 @@ play_note:
    INY
    STA   (FP),Y
 .and_end@3:
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y

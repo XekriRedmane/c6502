@@ -258,7 +258,7 @@ main:
 .lnot_true@0:
    LDA   #$01
 .lnot_end@1:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -296,7 +296,7 @@ main:
    RTS
 .if_end@0:
    LDA   #$7F
-   LDY   #$21
+   INY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -420,7 +420,7 @@ main:
 .lnot_true@2:
    LDA   #$01
 .lnot_end@3:
-   LDY   #$33
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -458,7 +458,7 @@ main:
    RTS
 .if_end@1:
    LDA   #$7F
-   LDY   #$35
+   INY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -582,7 +582,7 @@ main:
 .lnot_true@4:
    LDA   #$01
 .lnot_end@5:
-   LDY   #$47
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -620,7 +620,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$40
-   LDY   #$49
+   INY
    STA   (FP),Y
    LDA   #$0D
    INY
@@ -988,7 +988,7 @@ main:
 .lnot_true@6:
    LDA   #$01
 .lnot_end@7:
-   LDY   #$79
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1108,7 +1108,7 @@ main:
 .lnot_true@8:
    LDA   #$01
 .lnot_end@9:
-   LDY   #$85
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1236,7 +1236,7 @@ main:
 .lnot_true@10:
    LDA   #$01
 .lnot_end@11:
-   LDY   #$93
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1391,7 +1391,7 @@ main:
 .lnot_true@12:
    LDA   #$01
 .lnot_end@13:
-   LDY   #$A5
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1784,7 +1784,7 @@ main:
 .lnot_true@14:
    LDA   #$01
 .lnot_end@15:
-   LDY   #$E1
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1835,7 +1835,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$E3
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -350,7 +350,6 @@ f10:
    ADC   @4.s17
    RTS
 .default@6:
-   LDY   #$00
    LDA   (gp8),Y
    STA   HARGS
    INY
@@ -383,7 +382,6 @@ f10:
    STA   ga6+1,X
    STA   ga6+2,X
    STA   ga6+3,X
-   LDY   #$00
    LDA   (gp8),Y
    AND   #$01
    STA   __local_f10__9
@@ -606,11 +604,11 @@ f20:
 .carry_inc@4:
    DEC   __zpabi_f10__p12_0
    LDA   __zpabi_f10__p12_0
-   LDY   #$00
+   DEY
    STA   (gp8),Y
    LDA   __zpabi_f10__p12_1
 .switch@7_break:
-   LDY   #$01
+   INY
    STA   (gp8),Y
 .sink@0:
    LDY   #$00
@@ -677,7 +675,7 @@ f20:
    INC   __zpabi_f10__p13_1
 .inc_done@0:
    LDA   __local_f20__p22
-   LDY   #$00
+   DEY
    STA   (gp8),Y
    LDA   __zpabi_f10__p13_1
    INY
@@ -808,7 +806,6 @@ f26:
    BCS   .carry_inc@6
    DEC   __local_f26__1
 .carry_inc@6:
-   LDY   #$00
    STA   (gp9),Y
    LDA   __local_f26__1
    INY
@@ -845,7 +842,7 @@ f26:
    BNE   .inc_done@1
    INC   z4+7
 .inc_done@1:
-   LDY   #$00
+   DEY
    LDA   (gp8),Y
    AND   g1
    STA   __zpabi_mix__v_0

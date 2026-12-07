@@ -856,7 +856,6 @@ test_copy_array_element_with_padding:
    LDA   __local_test_copy_array_element_with_padding__1
    STA   DPTR+1
    LDA   #$09
-   LDY   #$00
    STA   (__local_test_copy_array_element_with_padding__0),Y
    LDA   __local_test_copy_array_element_with_padding__elem_1
    INY

@@ -131,7 +131,7 @@ f2:
    STA   $82
    STA   $81
    STA   $80
-   LDY   #$0A
+   INY
    LDA   (FP),Y
    DEY
    CMP   (FP),Y

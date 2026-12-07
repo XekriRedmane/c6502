@@ -135,7 +135,7 @@ main:
    STA   __local_main__2
    LDA   @0.array_of_pointers+5
    STA   __local_main__3
-   LDY   #$06
+   DEY
    LDA   (__local_main__2),Y
    STA   __local_main__1
    INY

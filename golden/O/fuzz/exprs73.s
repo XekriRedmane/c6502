@@ -140,14 +140,12 @@ check:
    LDY   #$00
    STY   HARGS+2
    STA   HARGS+3
-   LDA   v4
-   STA   HARGS+4
-   LDA   v4+1
-   STA   HARGS+5
-   LDA   v4+2
-   STA   HARGS+6
-   LDA   v4+3
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@0:
+   LDA   v4,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@0
    JSR   sdivmod32
    LDA   HARGS+11
    BMI   .sx_neg@9
@@ -189,14 +187,12 @@ check:
 .if_end@4:
    LDA   v5
    STA   HARGS+4
-   LDA   v4
-   STA   HARGS
-   LDA   v4+1
-   STA   HARGS+1
-   LDA   v4+2
-   STA   HARGS+2
-   LDA   v4+3
-   STA   HARGS+3
+   LDX   #$03
+.check@reroll@1:
+   LDA   v4,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@1
    LDA   #$00
    STA   HARGS+5
    LDY   #$00

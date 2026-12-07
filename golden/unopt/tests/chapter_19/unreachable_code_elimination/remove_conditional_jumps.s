@@ -46,7 +46,7 @@ target:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
@@ -75,7 +75,7 @@ target:
    INY
    STA   (FP),Y
 .and_end@3:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y

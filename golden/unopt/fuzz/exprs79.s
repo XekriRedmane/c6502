@@ -137,7 +137,7 @@ check:
    ASL
    LDA   #$00
    ROL
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -291,7 +291,7 @@ check:
    INY
    STA   (FP),Y
 .or_end@2:
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    LDY   #$29
    STA   (FP),Y
@@ -360,7 +360,7 @@ check:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   LDY   #$34
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -386,7 +386,7 @@ check:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   LDY   #$3A
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -505,7 +505,7 @@ check:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   LDY   #$4E
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -627,7 +627,7 @@ check:
    INY
    STA   (FP),Y
 .and_end@8:
-   LDY   #$5C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -672,7 +672,7 @@ check:
    INY
    STA   (FP),Y
 .and_end@6:
-   LDY   #$62
+   DEY
    LDA   (FP),Y
    LDY   #$64
    STA   (FP),Y
@@ -687,7 +687,7 @@ check:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   LDY   #$67
+   INY
    STA   (FP),Y
    LDA   #$01
    INY
@@ -701,7 +701,7 @@ check:
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   LDY   #$6A
+   INY
    STA   (FP),Y
    LDY   #$67
    LDA   (FP),Y
@@ -929,7 +929,7 @@ check:
 .sx_neg@33:
    LDA   #$FF
 .sx_done@34:
-   LDY   #$87
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -986,7 +986,7 @@ check:
 .sx_neg@35:
    LDA   #$FF
 .sx_done@36:
-   LDY   #$93
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1040,7 +1040,7 @@ check:
 .sx_neg@37:
    LDA   #$FF
 .sx_done@38:
-   LDY   #$9B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1239,13 +1239,13 @@ check:
    JMP   .or_end@16
 .or_true@15:
    LDA   #$01
-   LDY   #$B9
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .or_end@16:
-   LDY   #$B9
+   DEY
    LDA   (FP),Y
    LDY   #$BB
    STA   (FP),Y
@@ -1260,7 +1260,7 @@ check:
 .sx_neg@46:
    LDA   #$FF
 .sx_done@47:
-   LDY   #$BD
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1297,7 +1297,7 @@ check:
    ASL
    LDA   #$00
    ROL
-   LDY   #$C3
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

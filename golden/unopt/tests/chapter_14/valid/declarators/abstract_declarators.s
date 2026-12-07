@@ -34,7 +34,7 @@ main:
    BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -117,7 +117,7 @@ main:
    RTS
 .if_end@1:
    LDA   #$00
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -125,7 +125,7 @@ main:
    BEQ   .cmp_end@5
    LDA   #$01
 .cmp_end@5:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -264,7 +264,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0F
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -410,7 +410,7 @@ f20:
    INC   __local_f20__i27
 .inc_done@2:
    LDA   __local_f20__0
-   LDY   #$00
+   DEY
    STA   (DPTR),Y
    JSR   f20@run1
    LDA   __local_f20__i27
@@ -450,7 +450,7 @@ f20:
    BNE   .lb_skip@0
    JMP   .if_end@0
 .lb_skip@0:
-   LDY   #$00
+   DEY
    LDA   (__zpabi_f20__pp23_0),Y
    STA   HARGS
    INY
@@ -531,14 +531,12 @@ f20:
    LDA   ga6+2
    ORA   ga6+3
    BEQ   .if_else@2
-   LDA   @13.s26
-   STA   HARGS
-   LDA   @13.s26+1
-   STA   HARGS+1
-   LDA   @13.s26+2
-   STA   HARGS+2
-   LDA   @13.s26+3
-   STA   HARGS+3
+   LDX   #$03
+.f20@reroll@0:
+   LDA   @13.s26,X
+   STA   HARGS,X
+   DEX
+   BPL   .f20@reroll@0
    LDA   #$06
    STA   HARGS+4
    JSR   asl32

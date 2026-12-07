@@ -1103,7 +1103,7 @@ fun:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$4D
+   INY
    LDA   (FP),Y
    TAX
    INY

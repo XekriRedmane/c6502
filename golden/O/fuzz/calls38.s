@@ -191,7 +191,6 @@ f5:
    LDA   #$FF
 .sx_done@3:
    STA   __local_f5__compound_literal_2
-   LDY   #$05
    LDA   (FP),Y
    EOR   __local_f5__compound_literal_1
    STA   __local_f5__4
@@ -540,7 +539,6 @@ f4:
    STA   HARGS+6
    LDA   $C2
    STA   HARGS+7
-   LDY   #$1A
    LDA   (FP),Y
    STA   HARGS
    JSR   sdivmod32
@@ -1037,14 +1035,12 @@ f2:
    LDA   $88
    ADC   $80
    STA   HARGS+7
-   LDA   g0
-   STA   HARGS
-   LDA   g0+1
-   STA   HARGS+1
-   LDA   g0+2
-   STA   HARGS+2
-   LDA   g0+3
-   STA   HARGS+3
+   LDX   #$03
+.f2@reroll@0:
+   LDA   g0,X
+   STA   HARGS,X
+   DEX
+   BPL   .f2@reroll@0
    JSR   mul32
    LDA   HARGS+8
    STA   $83
@@ -1292,12 +1288,12 @@ f0:
    LDA   g0
    ORA   #$01
    STA   HARGS+4
-   LDA   g0+1
-   STA   HARGS+5
-   LDA   g0+2
-   STA   HARGS+6
-   LDA   g0+3
-   STA   HARGS+7
+   LDX   #$02
+.f0@reroll@0:
+   LDA   g0+1,X
+   STA   HARGS+5,X
+   DEX
+   BPL   .f0@reroll@0
    LDA   __zpabi_f0__p0_0
    STA   HARGS
    LDA   __zpabi_f0__p0_1

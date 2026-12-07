@@ -59,7 +59,6 @@ f3:
    LDA   #$FF
 .sx_done@1:
    STA   __local_f3__0
-   LDY   #$09
    LDA   (FP),Y
    LDY   #$07
    AND   (FP),Y
@@ -538,7 +537,7 @@ f1:
    BCC   .carry_inc@0
    INC   $81
 .carry_inc@0:
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -839,14 +838,12 @@ f0:
    BMI   .lb_skip@1
    JMP   .loop@0_break
 .lb_skip@1:
-   LDA   g0
-   STA   HARGS
-   LDA   g0+1
-   STA   HARGS+1
-   LDA   g0+2
-   STA   HARGS+2
-   LDA   g0+3
-   STA   HARGS+3
+   LDX   #$03
+.f0@reroll@0:
+   LDA   g0,X
+   STA   HARGS,X
+   DEX
+   BPL   .f0@reroll@0
    LDA   #$E9
    STA   HARGS+4
    LDA   #$03

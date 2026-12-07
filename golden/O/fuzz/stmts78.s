@@ -393,14 +393,12 @@ main:
    STA   gs6+4
    JMP   .switch@10_break
 .case@12:
-   LDY   #$00
    LDA   (gp7),Y
    SEC
    SBC   #$01
    STA   (gp7),Y
    JMP   .switch@10_break
 .case@13:
-   LDY   #$00
    LDA   (gp8),Y
    SEC
    SBC   #$FF
@@ -420,7 +418,6 @@ main:
    STA   __local_main__1
    LDA   __local_main__2
    STA   __local_main__l14
-   LDY   #$00
    LDA   (gp8),Y
    CLC
    ADC   #$01

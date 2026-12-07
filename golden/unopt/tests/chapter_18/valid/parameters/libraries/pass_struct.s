@@ -138,7 +138,7 @@ validate_struct_param:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -184,7 +184,7 @@ validate_struct_param:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   INY
    LDA   (FP),Y
    TAX
    INY

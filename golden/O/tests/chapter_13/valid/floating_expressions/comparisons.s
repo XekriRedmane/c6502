@@ -6,8 +6,6 @@ DPTR	EQU	$24
 ; @zp-link-meta-begin
 ; def main params= locals= indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
-; item main@run4 section=.text local=true zero=false
-; item main@run3 section=.text local=true zero=false
 ; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
@@ -22,7 +20,18 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   JSR   main@run3
+   LDX   #$07
+.main@reroll@0:
+   LDA   fifty_fourE4,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
+   LDX   #$07
+.main@reroll@1:
+   LDA   fifty_fiveE5,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@1
    JSR   dle
    LDA   HARGS+16
    BNE   .if_end@0
@@ -30,22 +39,12 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   four
-   STA   HARGS
-   LDA   four+1
-   STA   HARGS+1
-   LDA   four+2
-   STA   HARGS+2
-   LDA   four+3
-   STA   HARGS+3
-   LDA   four+4
-   STA   HARGS+4
-   LDA   four+5
-   STA   HARGS+5
-   LDA   four+6
-   STA   HARGS+6
-   LDA   four+7
-   STA   HARGS+7
+   LDX   #$07
+.main@reroll@2:
+   LDA   four,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@2
    LDA   #$00
    STA   HARGS+8
    LDY   #$00
@@ -57,7 +56,7 @@ main:
    LDA   #$10
    STA   HARGS+14
    LDA   #$40
-   JSR   main@run4
+   JSR   main@run1
    BNE   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -72,15 +71,32 @@ main:
    STY   HARGS+4
    STY   HARGS+5
    STY   HARGS+6
-   JSR   main@run1
+   STA   HARGS+7
+   LDX   #$07
+.main@reroll@3:
+   LDA   tiny,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@3
+   JSR   main@run2
    BNE   .if_end@2
    LDX   #$00
    LDA   #$03
    RTS
 .if_end@2:
-   JSR   main@run3
-   JSR   dlt
-   LDA   HARGS+16
+   LDX   #$07
+.main@reroll@4:
+   LDA   fifty_fourE4,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@4
+   LDX   #$07
+.main@reroll@5:
+   LDA   fifty_fiveE5,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@5
+   JSR   main@run2
    BNE   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -128,39 +144,35 @@ main:
    LDA   #$06
    RTS
 .if_end@5:
-   JSR   main@run2
+   JSR   main@run0
    LDA   #$D4
    STA   HARGS+6
    LDA   #$3E
-   JSR   main@run1
+   STA   HARGS+7
+   LDX   #$07
+.main@reroll@6:
+   LDA   tiny,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@6
+   JSR   main@run2
    BNE   .if_end@6
    LDX   #$00
    LDA   #$07
    RTS
 .if_end@6:
-   JSR   main@run2
+   JSR   main@run0
    LDA   #$04
    STA   HARGS+6
    LDA   #$BF
    STA   HARGS+7
-   LDA   four
-   STA   HARGS+8
-   LDA   four+1
-   STA   HARGS+9
-   LDA   four+2
-   STA   HARGS+10
-   LDA   four+3
-   STA   HARGS+11
-   LDA   four+4
-   STA   HARGS+12
-   LDA   four+5
-   STA   HARGS+13
-   LDA   four+6
-   STA   HARGS+14
-   LDA   four+7
-   STA   HARGS+15
-   JSR   dlt
-   LDA   HARGS+16
+   LDX   #$07
+.main@reroll@7:
+   LDA   four,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@7
+   JSR   main@run2
    BNE   .if_end@7
    LDX   #$00
    LDA   #$08
@@ -189,7 +201,7 @@ main:
    STA   HARGS+14
    LDA   tiny+7
    STA   HARGS+7
-   JSR   main@run4
+   JSR   main@run1
    BNE   .if_end@8
    LDX   #$00
    LDA   #$09
@@ -218,7 +230,7 @@ main:
    STA   HARGS+14
    LDA   fifty_fiveE5+7
    STA   HARGS+7
-   JSR   main@run4
+   JSR   main@run1
    BNE   .if_end@9
    LDX   #$00
    LDA   #$0A
@@ -281,7 +293,14 @@ main:
    TXA
    RTS
 
-main@run4:
+main@run2:
+   SUBROUTINE
+
+   JSR   dlt
+   LDA   HARGS+16
+   RTS
+
+main@run1:
    SUBROUTINE
 
    STA   HARGS+15
@@ -289,21 +308,7 @@ main@run4:
    LDA   HARGS+16
    RTS
 
-main@run3:
-   SUBROUTINE
-
-   JSR   main@run0
-   LDA   fifty_fiveE5+4
-   STA   HARGS+12
-   LDA   fifty_fiveE5+5
-   STA   HARGS+13
-   LDA   fifty_fiveE5+6
-   STA   HARGS+14
-   LDA   fifty_fiveE5+7
-   STA   HARGS+15
-   RTS
-
-main@run2:
+main@run0:
    SUBROUTINE
 
    LDA   #$F1
@@ -318,59 +323,6 @@ main@run2:
    STA   HARGS+4
    LDA   #$F8
    STA   HARGS+5
-   RTS
-
-main@run1:
-   SUBROUTINE
-
-   STA   HARGS+7
-   LDA   tiny
-   STA   HARGS+8
-   LDA   tiny+1
-   STA   HARGS+9
-   LDA   tiny+2
-   STA   HARGS+10
-   LDA   tiny+3
-   STA   HARGS+11
-   LDA   tiny+4
-   STA   HARGS+12
-   LDA   tiny+5
-   STA   HARGS+13
-   LDA   tiny+6
-   STA   HARGS+14
-   LDA   tiny+7
-   STA   HARGS+15
-   JSR   dlt
-   LDA   HARGS+16
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   LDA   fifty_fourE4
-   STA   HARGS
-   LDA   fifty_fourE4+1
-   STA   HARGS+1
-   LDA   fifty_fourE4+2
-   STA   HARGS+2
-   LDA   fifty_fourE4+3
-   STA   HARGS+3
-   LDA   fifty_fourE4+4
-   STA   HARGS+4
-   LDA   fifty_fourE4+5
-   STA   HARGS+5
-   LDA   fifty_fourE4+6
-   STA   HARGS+6
-   LDA   fifty_fourE4+7
-   STA   HARGS+7
-   LDA   fifty_fiveE5
-   STA   HARGS+8
-   LDA   fifty_fiveE5+1
-   STA   HARGS+9
-   LDA   fifty_fiveE5+2
-   STA   HARGS+10
-   LDA   fifty_fiveE5+3
-   STA   HARGS+11
    RTS
 
 fifty_fiveE5:

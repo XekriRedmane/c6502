@@ -421,7 +421,6 @@ f3:
    LDA   #$00
 .cmp_true@7:
    STA   $80
-   LDY   #$06
    LDA   (FP),Y
    AND   $80
    STA   $88
@@ -444,7 +443,7 @@ f3:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #<f5
    STA   $86
@@ -670,14 +669,12 @@ f2:
    LDA   __zpabi_f2__p3_3
    STA   HARGS+3
    JSR   udivmod32
-   LDA   HARGS+8
-   STA   HARGS
-   LDA   HARGS+9
-   STA   HARGS+1
-   LDA   HARGS+10
-   STA   HARGS+2
-   LDA   HARGS+11
-   STA   HARGS+3
+   LDX   #$03
+.f2@reroll@0:
+   LDA   HARGS+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .f2@reroll@0
    LDA   __zpabi_f2__p1_0
    ORA   #$01
    STA   HARGS+4

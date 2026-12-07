@@ -396,7 +396,7 @@ f3:
    AND   #$7F
    STA   $C0
    LDA   #$01
-   LDY   #$02
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -602,7 +602,6 @@ f0:
    BCC   .carry_inc@0
    INC   __local_f0__0
 .carry_inc@0:
-   LDY   #$00
    STA   (__local_f0__pp),Y
    LDA   __local_f0__0
    INY

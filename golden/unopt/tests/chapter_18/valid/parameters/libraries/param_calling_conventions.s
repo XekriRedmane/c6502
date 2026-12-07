@@ -288,7 +288,7 @@ pass_small_structs:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -323,7 +323,7 @@ pass_small_structs:
    CLC
    LDA   FP
    ADC   #$84
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -379,7 +379,7 @@ pass_small_structs:
    CLC
    LDA   FP
    ADC   #$84
-   LDY   #$2C
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -414,7 +414,7 @@ pass_small_structs:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   LDY   #$32
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -457,7 +457,7 @@ pass_small_structs:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$36
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -492,7 +492,7 @@ pass_small_structs:
    CLC
    LDA   FP
    ADC   #$87
-   LDY   #$38
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -611,7 +611,7 @@ pass_small_structs:
    CLC
    LDA   FP
    ADC   #$8F
-   LDY   #$44
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -673,7 +673,7 @@ pass_small_structs:
    CLC
    LDA   FP
    ADC   #$8F
-   LDY   #$4C
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -776,7 +776,7 @@ pass_small_structs:
    INY
    STA   (FP),Y
 .or_end@8:
-   LDY   #$58
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -811,7 +811,7 @@ pass_small_structs:
    CLC
    LDA   FP
    ADC   #$9A
-   LDY   #$5A
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -926,7 +926,7 @@ pass_small_structs:
    INY
    STA   (FP),Y
 .or_end@11:
-   LDY   #$68
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -961,7 +961,7 @@ pass_small_structs:
    CLC
    LDA   FP
    ADC   #$A4
-   LDY   #$6A
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1059,7 +1059,7 @@ pass_small_structs:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$72
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1154,7 +1154,7 @@ a_bunch_of_arguments:
    INY
    STA   (FP),Y
 .or_end@23:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1196,7 +1196,7 @@ a_bunch_of_arguments:
    INY
    STA   (FP),Y
 .or_end@21:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1238,7 +1238,7 @@ a_bunch_of_arguments:
    INY
    STA   (FP),Y
 .or_end@19:
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1280,7 +1280,7 @@ a_bunch_of_arguments:
    INY
    STA   (FP),Y
 .or_end@17:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1322,7 +1322,7 @@ a_bunch_of_arguments:
    INY
    STA   (FP),Y
 .or_end@15:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1357,7 +1357,7 @@ a_bunch_of_arguments:
    CLC
    LDA   FP
    ADC   #$37
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1419,7 +1419,7 @@ a_bunch_of_arguments:
    CLC
    LDA   FP
    ADC   #$37
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1501,7 +1501,7 @@ a_bunch_of_arguments:
    INY
    STA   (FP),Y
 .or_end@26:
-   LDY   #$29
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1547,7 +1547,7 @@ a_bunch_of_arguments:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1592,7 +1592,7 @@ structs_and_scalars:
    BPL   .sx_done@54
    LDA   #$FF
 .sx_done@54:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1811,7 +1811,7 @@ structs_and_scalars:
    CLC
    LDA   FP
    ADC   #$5E
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1873,7 +1873,7 @@ structs_and_scalars:
    CLC
    LDA   FP
    ADC   #$5E
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1976,7 +1976,7 @@ structs_and_scalars:
    INY
    STA   (FP),Y
 .or_end@36:
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2050,7 +2050,7 @@ structs_and_scalars:
    INY
    STA   (FP),Y
 .or_end@34:
-   LDY   #$2D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2060,7 +2060,7 @@ structs_and_scalars:
    CLC
    LDA   FP
    ADC   #$5E
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2112,7 +2112,7 @@ structs_and_scalars:
 .sx_neg@67:
    LDA   #$FF
 .sx_done@68:
-   LDY   #$39
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2165,7 +2165,7 @@ structs_and_scalars:
    INY
    STA   (FP),Y
 .or_end@32:
-   LDY   #$3D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2200,7 +2200,7 @@ structs_and_scalars:
    CLC
    LDA   FP
    ADC   #$6F
-   LDY   #$3F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2325,7 +2325,7 @@ structs_and_scalars:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$4B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2468,7 +2468,7 @@ struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@42:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2534,7 +2534,7 @@ struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@40:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2569,7 +2569,7 @@ struct_in_mem:
    CLC
    LDA   FP
    ADC   #$82
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2631,7 +2631,7 @@ struct_in_mem:
    CLC
    LDA   FP
    ADC   #$82
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2734,7 +2734,7 @@ struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@45:
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3103,7 +3103,7 @@ struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@49:
-   LDY   #$43
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3219,7 +3219,7 @@ struct_in_mem:
    CLC
    LDA   FP
    ADC   #$A9
-   LDY   #$4C
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3333,7 +3333,7 @@ struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@53:
-   LDY   #$5A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3368,7 +3368,7 @@ struct_in_mem:
    CLC
    LDA   FP
    ADC   #$B2
-   LDY   #$5C
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3493,7 +3493,7 @@ struct_in_mem:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$68
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -3576,7 +3576,7 @@ pass_borderline_struct_in_memory:
    CLC
    LDA   FP
    ADC   #$7D
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3673,7 +3673,7 @@ pass_borderline_struct_in_memory:
    INY
    STA   (FP),Y
 .or_end@61:
-   LDY   #$14
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3683,7 +3683,7 @@ pass_borderline_struct_in_memory:
    CLC
    LDA   FP
    ADC   #$7D
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3781,7 +3781,7 @@ pass_borderline_struct_in_memory:
    INY
    STA   (FP),Y
 .or_end@59:
-   LDY   #$22
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3791,7 +3791,7 @@ pass_borderline_struct_in_memory:
    CLC
    LDA   FP
    ADC   #$7D
-   LDY   #$24
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3889,7 +3889,7 @@ pass_borderline_struct_in_memory:
    INY
    STA   (FP),Y
 .or_end@57:
-   LDY   #$30
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3974,7 +3974,7 @@ pass_borderline_struct_in_memory:
    CLC
    LDA   FP
    ADC   #$86
-   LDY   #$34
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4019,7 +4019,7 @@ pass_borderline_struct_in_memory:
    CLC
    LDA   FP
    ADC   #$86
-   LDY   #$3B
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4133,7 +4133,7 @@ pass_borderline_struct_in_memory:
    INY
    STA   (FP),Y
 .or_end@65:
-   LDY   #$49
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4256,7 +4256,7 @@ pass_borderline_struct_in_memory:
    CLC
    LDA   FP
    ADC   #$91
-   LDY   #$54
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4291,7 +4291,7 @@ pass_borderline_struct_in_memory:
 .sx_neg@135:
    LDA   #$FF
 .sx_done@136:
-   LDY   #$5A
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4334,7 +4334,7 @@ pass_borderline_struct_in_memory:
    INY
    STA   (FP),Y
 .or_end@69:
-   LDY   #$5E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4369,7 +4369,7 @@ pass_borderline_struct_in_memory:
    CLC
    LDA   FP
    ADC   #$91
-   LDY   #$60
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4436,7 +4436,7 @@ pass_borderline_struct_in_memory:
    CLC
    LDA   FP
    ADC   #$91
-   LDY   #$6B
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4482,7 +4482,7 @@ pass_borderline_struct_in_memory:
 .sx_neg@142:
    LDA   #$FF
 .sx_done@143:
-   LDY   #$73
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4525,7 +4525,7 @@ pass_borderline_struct_in_memory:
    INY
    STA   (FP),Y
 .or_end@72:
-   LDY   #$77
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4645,7 +4645,7 @@ pass_borderline_struct_in_memory:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$7B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -4767,7 +4767,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$D8
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4833,7 +4833,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$D8
-   LDY   #$14
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4909,7 +4909,7 @@ pass_uneven_struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@79:
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4919,7 +4919,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$D8
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4995,7 +4995,7 @@ pass_uneven_struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@77:
-   LDY   #$2C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5050,7 +5050,7 @@ pass_uneven_struct_in_mem:
 .sx_neg@159:
    LDA   #$FF
 .sx_done@160:
-   LDY   #$32
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5118,7 +5118,7 @@ pass_uneven_struct_in_mem:
 .sx_neg@164:
    LDA   #$FF
 .sx_done@165:
-   LDY   #$3C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5175,7 +5175,7 @@ pass_uneven_struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@82:
-   LDY   #$42
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5210,7 +5210,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$EA
-   LDY   #$44
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -5294,7 +5294,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$EA
-   LDY   #$4C
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -5360,7 +5360,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$EA
-   LDY   #$57
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -5436,7 +5436,7 @@ pass_uneven_struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@88:
-   LDY   #$62
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5446,7 +5446,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$EA
-   LDY   #$64
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -5522,7 +5522,7 @@ pass_uneven_struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@86:
-   LDY   #$6F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5555,7 +5555,7 @@ pass_uneven_struct_in_mem:
    RTS
 .if_end@89:
    LDA   #$00
-   LDY   #$71
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5572,7 +5572,7 @@ pass_uneven_struct_in_mem:
    ASL
    LDA   #$00
    ROL
-   LDY   #$73
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5836,7 +5836,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$F9
-   LDY   #$91
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -5916,7 +5916,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$F9
-   LDY   #$9E
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -6006,7 +6006,7 @@ pass_uneven_struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@95:
-   LDY   #$AB
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -6016,7 +6016,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$F9
-   LDY   #$AD
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -6106,7 +6106,7 @@ pass_uneven_struct_in_mem:
    INY
    STA   (FP),Y
 .or_end@93:
-   LDY   #$BA
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -6141,7 +6141,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$F9
-   LDY   #$BC
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -6203,7 +6203,7 @@ pass_uneven_struct_in_mem:
 .sx_neg@194:
    LDA   #$FF
 .sx_done@195:
-   LDY   #$C8
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6276,7 +6276,7 @@ pass_uneven_struct_in_mem:
    CLC
    LDA   FP
    ADC   #$F9
-   LDY   #$CE
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -6369,7 +6369,7 @@ pass_uneven_struct_in_mem:
    LDA   FP+1
    ADC   #$01
    STA   SSP+1
-   LDY   #$D6
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -6526,7 +6526,7 @@ pass_later_structs_in_regs:
    CLC
    LDA   FP
    ADC   #$8D
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -6606,7 +6606,7 @@ pass_later_structs_in_regs:
    CLC
    LDA   FP
    ADC   #$8D
-   LDY   #$1A
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -6696,7 +6696,7 @@ pass_later_structs_in_regs:
    INY
    STA   (FP),Y
 .or_end@103:
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -6706,7 +6706,7 @@ pass_later_structs_in_regs:
    CLC
    LDA   FP
    ADC   #$8D
-   LDY   #$29
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -6796,7 +6796,7 @@ pass_later_structs_in_regs:
    INY
    STA   (FP),Y
 .or_end@101:
-   LDY   #$36
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -6831,7 +6831,7 @@ pass_later_structs_in_regs:
    CLC
    LDA   FP
    ADC   #$8D
-   LDY   #$38
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -6893,7 +6893,7 @@ pass_later_structs_in_regs:
 .sx_neg@214:
    LDA   #$FF
 .sx_done@215:
-   LDY   #$44
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6966,7 +6966,7 @@ pass_later_structs_in_regs:
    CLC
    LDA   FP
    ADC   #$8D
-   LDY   #$4A
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -7048,7 +7048,7 @@ pass_later_structs_in_regs:
    CLC
    LDA   FP
    ADC   #$9E
-   LDY   #$52
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -7132,7 +7132,7 @@ pass_later_structs_in_regs:
    CLC
    LDA   FP
    ADC   #$9E
-   LDY   #$5A
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -7198,7 +7198,7 @@ pass_later_structs_in_regs:
    CLC
    LDA   FP
    ADC   #$9E
-   LDY   #$65
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -7274,7 +7274,7 @@ pass_later_structs_in_regs:
    INY
    STA   (FP),Y
 .or_end@111:
-   LDY   #$70
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -7284,7 +7284,7 @@ pass_later_structs_in_regs:
    CLC
    LDA   FP
    ADC   #$9E
-   LDY   #$72
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -7360,7 +7360,7 @@ pass_later_structs_in_regs:
    INY
    STA   (FP),Y
 .or_end@109:
-   LDY   #$7D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -7395,7 +7395,7 @@ pass_later_structs_in_regs:
    CLC
    LDA   FP
    ADC   #$A8
-   LDY   #$7F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -7520,7 +7520,7 @@ pass_later_structs_in_regs:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$8B
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -35,7 +35,7 @@ target:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -359,7 +359,7 @@ target:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$53
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -402,7 +402,7 @@ target:
    CLC
    LDA   FP
    ADC   #$0A
-   LDY   #$59
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -786,7 +786,7 @@ target:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   LDY   #$94
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

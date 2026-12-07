@@ -243,7 +243,7 @@ f5:
    INY
    STA   (FP),Y
 .and_end@2:
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    CMP   g0
    INY
@@ -256,7 +256,7 @@ f5:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -353,7 +353,7 @@ f4:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -430,7 +430,7 @@ f4:
    ASL
    LDA   #$00
    ROL
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -450,7 +450,7 @@ f4:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDY   #$17
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -495,7 +495,7 @@ f4:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   LDY   #$1D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -576,7 +576,7 @@ f3:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -618,7 +618,7 @@ f3:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$07
+   DEY
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
@@ -633,7 +633,7 @@ f3:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -902,7 +902,7 @@ f3:
    ASL
    LDA   #$00
    ROL
-   LDY   #$3D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1212,7 +1212,7 @@ f2:
    INY
    STA   (FP),Y
 .or_end@6:
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    EOR   #$FF
    LDY   #$03
@@ -1237,7 +1237,7 @@ f2:
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1348,7 +1348,7 @@ f2:
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
-   LDY   #$18
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1388,7 +1388,7 @@ f2:
 .sx_neg@26:
    LDA   #$FF
 .sx_done@27:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1478,7 +1478,7 @@ f2:
 .sx_neg@28:
    LDA   #$FF
 .sx_done@29:
-   LDY   #$2A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1903,7 +1903,7 @@ f1:
 .sx_neg@32:
    LDA   #$FF
 .sx_done@33:
-   LDY   #$38
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2190,7 +2190,7 @@ f0:
 .sx_neg@35:
    LDA   #$FF
 .sx_done@36:
-   LDY   #$1A
+   INY
    STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
@@ -2215,7 +2215,7 @@ f0:
 .sx_neg@37:
    LDA   #$FF
 .sx_done@38:
-   LDY   #$1E
+   INY
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
@@ -2345,7 +2345,7 @@ main:
 .sx_neg@42:
    LDA   #$FF
 .sx_done@43:
-   LDY   #$0C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

@@ -74,7 +74,7 @@ test_struct_param:
    CLC
    LDA   FP
    ADC   #$19
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -181,7 +181,7 @@ test_struct_param:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -408,7 +408,7 @@ main:
 .lnot_true@6:
    LDA   #$01
 .lnot_end@7:
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -459,7 +459,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$19
+   INY
    LDA   (FP),Y
    TAX
    INY

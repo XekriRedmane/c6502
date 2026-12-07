@@ -42,7 +42,7 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$0F
    INY
@@ -56,7 +56,7 @@ check:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
@@ -117,7 +117,7 @@ check:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -258,7 +258,7 @@ check:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDA   v3
    INY
@@ -270,7 +270,7 @@ check:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   LDY   #$2D
+   INY
    STA   (FP),Y
    LDY   #$2A
    LDA   (FP),Y
@@ -354,7 +354,7 @@ check:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   LDY   #$3A
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -470,7 +470,7 @@ check:
    JMP   .and_false@3
 .lb_skip@0:
    LDA   #$FF
-   LDY   #$56
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -492,7 +492,7 @@ check:
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   LDY   #$5B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -623,7 +623,7 @@ check:
    INY
    STA   (FP),Y
 .and_end@4:
-   LDY   #$71
+   DEY
    LDA   (FP),Y
    LDY   #$73
    STA   (FP),Y
@@ -638,7 +638,7 @@ check:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   LDY   #$75
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -777,7 +777,7 @@ check:
 .sx_neg@28:
    LDA   #$FF
 .sx_done@29:
-   LDY   #$8E
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -794,7 +794,7 @@ check:
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:
-   LDY   #$91
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -853,7 +853,7 @@ check:
 .sx_neg@35:
    LDA   #$FF
 .sx_done@36:
-   LDY   #$9B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1030,7 +1030,7 @@ check:
 .sx_neg@40:
    LDA   #$FF
 .sx_done@41:
-   LDY   #$BA
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1047,7 +1047,7 @@ check:
 .sx_neg@42:
    LDA   #$FF
 .sx_done@43:
-   LDY   #$BD
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1223,7 +1223,7 @@ check:
    DEX
    BNE   .shift_loop@47
 .shift_done@48:
-   LDY   #$D7
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1253,7 +1253,7 @@ check:
    INY
    STA   (FP),Y
 .and_end@9:
-   LDY   #$DB
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1263,7 +1263,7 @@ check:
 .lnot_true@49:
    LDA   #$01
 .lnot_end@50:
-   LDY   #$DD
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1325,7 +1325,7 @@ check:
 .sx_neg@54:
    LDA   #$FF
 .sx_done@55:
-   LDY   #$E6
+   INY
    STA   (FP),Y
    LDA   v2
    CMP   v2

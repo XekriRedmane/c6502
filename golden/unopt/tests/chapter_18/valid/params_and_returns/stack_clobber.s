@@ -284,7 +284,7 @@ validate_one_int_struct:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -297,7 +297,7 @@ validate_one_int_struct:
    JMP   .loop@0_break
 .lb_skip@0:
    LDA   #<one_int_struct
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #>one_int_struct
    INY
@@ -1387,7 +1387,7 @@ validate_two_int_struct:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1400,7 +1400,7 @@ validate_two_int_struct:
    JMP   .loop@1_break
 .lb_skip@1:
    LDA   #<two_int_struct
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #>two_int_struct
    INY
@@ -3098,7 +3098,7 @@ validate_two_doubles_struct:
    JMP   .or_true@4
 .lb_skip@2:
    LDA   #<two_doubles_struct
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #>two_doubles_struct
    INY
@@ -3211,7 +3211,7 @@ validate_two_doubles_struct:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3975,7 +3975,7 @@ validate_mixed_struct:
    JMP   .or_true@7
 .lb_skip@3:
    LDA   #<mixed_struct
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   #>mixed_struct
    INY
@@ -4088,7 +4088,7 @@ validate_mixed_struct:
    INY
    STA   (FP),Y
 .or_end@8:
-   LDY   #$16
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5493,7 +5493,7 @@ validate_stack_struct:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5506,7 +5506,7 @@ validate_stack_struct:
    JMP   .loop@2_break
 .lb_skip@4:
    LDA   #<stack_struct
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #>stack_struct
    INY
@@ -6810,7 +6810,7 @@ validate_irregular_stack_struct:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6823,7 +6823,7 @@ validate_irregular_stack_struct:
    JMP   .loop@3_break
 .lb_skip@5:
    LDA   #<irregular_stack_struct
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #>irregular_stack_struct
    INY

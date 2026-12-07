@@ -45,7 +45,7 @@ paint_hud_strip_p1:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$06
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -64,7 +64,7 @@ paint_hud_strip_p1:
    JMP   .loop@0_break
 .lb_skip@2:
    LDA   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -86,7 +86,7 @@ paint_hud_strip_p1:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -183,7 +183,7 @@ paint_hud_strip_p1:
    ASL
    LDA   #$00
    ROL
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -196,7 +196,7 @@ paint_hud_strip_p1:
    JMP   .loop@2_break
 .lb_skip@0:
    LDA   #<HUD_ROW_GROUPS
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #>HUD_ROW_GROUPS
    INY
@@ -321,7 +321,7 @@ paint_hud_strip_p1:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$3E
+   INY
    STA   (FP),Y
    LDY   #$3B
    LDA   (FP),Y

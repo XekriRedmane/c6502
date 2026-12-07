@@ -52,14 +52,14 @@ main:
    JMP   .or_end@1
 .or_true@0:
    LDA   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .or_end@1:
    TAX
-   LDY   #$03
+   DEY
    LDA   (FP),Y
 
    ; epilogue

@@ -751,7 +751,6 @@ main:
    BNE   .carry_inc@3
    INC   __local_main__1
 .carry_inc@3:
-   LDY   #$00
    STA   (gp8),Y
    LDA   __local_main__2
    INY

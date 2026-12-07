@@ -295,16 +295,12 @@ f1:
    LDA   g0
    ORA   #$01
    STA   HARGS+8
-   LDA   g0+1
-   STA   HARGS+9
-   LDA   g0+2
-   STA   HARGS+10
-   LDA   g0+3
-   STA   HARGS+11
-   LDA   g0+4
-   STA   HARGS+12
-   LDA   g0+5
-   STA   HARGS+13
+   LDX   #$04
+.f1@reroll@0:
+   LDA   g0+1,X
+   STA   HARGS+9,X
+   DEX
+   BPL   .f1@reroll@0
    LDA   #$00
    STA   HARGS+6
    STA   HARGS+7
@@ -628,7 +624,7 @@ f0:
    LDA   #$00
 .or_end@10:
    STA   $C0
-   LDY   #$19
+   INY
    LDA   (FP),Y
    STA   HARGS
    INY

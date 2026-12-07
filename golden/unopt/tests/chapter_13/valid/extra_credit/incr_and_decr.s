@@ -217,7 +217,7 @@ main:
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -255,7 +255,7 @@ main:
    RTS
 .if_end@1:
    LDA   #$CD
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$CC
    INY
@@ -481,7 +481,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$CD
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   #$CC
    INY
@@ -575,7 +575,7 @@ main:
    RTS
 .if_end@3:
    LDA   @0.d
-   LDY   #$39
+   INY
    STA   (FP),Y
    LDA   @0.d+1
    INY
@@ -779,7 +779,7 @@ main:
    RTS
 .if_end@4:
    LDA   #$CD
-   LDY   #$53
+   INY
    STA   (FP),Y
    LDA   #$CC
    INY
@@ -1055,7 +1055,7 @@ main:
    RTS
 .if_end@6:
    LDA   #$CD
-   LDY   #$6F
+   INY
    STA   (FP),Y
    LDA   #$CC
    INY
@@ -1166,7 +1166,7 @@ main:
    LDA   #$3B
    STA   @0.d+7
    LDA   #$4F
-   LDY   #$79
+   INY
    STA   (FP),Y
    LDA   @0.d+1
    INY
@@ -1288,7 +1288,7 @@ main:
 .cmp_true@24:
    LDA   #$01
 .cmp_end@25:
-   LDY   #$89
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1342,7 +1342,7 @@ main:
    LDA   #$44
    STA   @0.d+7
    LDA   #$50
-   LDY   #$8B
+   INY
    STA   (FP),Y
    LDA   @0.d+1
    INY
@@ -1470,7 +1470,7 @@ main:
 .cmp_true@27:
    LDA   #$01
 .cmp_end@28:
-   LDY   #$9B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1521,7 +1521,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$9D
+   INY
    LDA   (FP),Y
    TAX
    INY

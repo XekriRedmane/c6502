@@ -129,7 +129,7 @@ check:
    DEX
    BNE   .shift_loop@0
 .shift_done@1:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    CLC
    SBC   v0
@@ -158,7 +158,7 @@ check:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$17
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -271,7 +271,7 @@ check:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   v3
    ORA   v3+1
@@ -281,7 +281,7 @@ check:
 .lnot_true@9:
    LDA   #$01
 .lnot_end@10:
-   LDY   #$28
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -313,7 +313,7 @@ check:
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
-   LDY   #$2E
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -502,7 +502,7 @@ check:
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   LDY   #$4F
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -535,7 +535,7 @@ check:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   LDY   #$55
+   INY
    STA   (FP),Y
    LDY   #$52
    LDA   (FP),Y
@@ -617,7 +617,7 @@ check:
    BEQ   .cmp_end@31
    LDA   #$01
 .cmp_end@31:
-   LDY   #$60
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -673,7 +673,7 @@ check:
    BNE   .cmp_end@35
    LDA   #$01
 .cmp_end@35:
-   LDY   #$6B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -706,12 +706,12 @@ check:
    JMP   .and_end@7
 .and_false@6:
    LDA   #$00
-   LDY   #$6F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .and_end@7:
-   LDY   #$6F
+   DEY
    LDA   (FP),Y
    LDY   #$71
    STA   (FP),Y
@@ -766,7 +766,7 @@ check:
 .sx_neg@39:
    LDA   #$FF
 .sx_done@40:
-   LDY   #$78
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -783,7 +783,7 @@ check:
 .sx_neg@41:
    LDA   #$FF
 .sx_done@42:
-   LDY   #$7B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -818,7 +818,7 @@ check:
 .sx_neg@43:
    LDA   #$FF
 .sx_done@44:
-   LDY   #$82
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

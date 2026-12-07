@@ -267,14 +267,12 @@ f12:
    INY
    LDA   (gp10),Y
    STA   __local_f12__3
-   LDA   ga8+4
-   STA   HARGS
-   LDA   ga8+5
-   STA   HARGS+1
-   LDA   ga8+6
-   STA   HARGS+2
-   LDA   ga8+7
-   STA   HARGS+3
+   LDX   #$03
+.f12@reroll@0:
+   LDA   ga8+4,X
+   STA   HARGS,X
+   DEX
+   BPL   .f12@reroll@0
    LDA   #$5A
    STA   HARGS+4
    LDA   #$00
@@ -283,14 +281,12 @@ f12:
    STY   HARGS+6
    STA   HARGS+7
    JSR   mul32
-   LDA   HARGS+8
-   STA   ga8+4
-   LDA   HARGS+9
-   STA   ga8+5
-   LDA   HARGS+10
-   STA   ga8+6
-   LDA   HARGS+11
-   STA   ga8+7
+   LDX   #$03
+.f12@reroll@1:
+   LDA   HARGS+8,X
+   STA   ga8+4,X
+   DEX
+   BPL   .f12@reroll@1
    LDA   __local_f12__6
    ORA   HARGS+8
    STA   __zpabi_mix__v_0

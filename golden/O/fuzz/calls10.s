@@ -428,7 +428,7 @@ f1:
    BCC   .carry_inc@1
    INC   __local_f1__1
 .carry_inc@1:
-   LDY   #$00
+   DEY
    STA   (__local_f1__pp),Y
    LDA   __local_f1__1
    INY
@@ -436,7 +436,7 @@ f1:
    LDA   #$00
    STA   __local_f1__l0_1
    DEY
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .f1@rot@1:
    LDA   __local_f1__l0_0
    CLC

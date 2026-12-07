@@ -144,7 +144,7 @@ main:
    STA   (FP),Y
 .switch@0_break:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue

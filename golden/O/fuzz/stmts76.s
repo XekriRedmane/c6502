@@ -641,7 +641,7 @@ main:
 .carry_inc@4:
    DEC   __local_main__0
    LDA   __local_main__0
-   LDY   #$00
+   DEY
    STA   (gp7),Y
    LDA   __local_main__1
    INY

@@ -13,20 +13,12 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDA   x
-   STA   HARGS+8
-   LDA   x+1
-   STA   HARGS+9
-   LDA   x+2
-   STA   HARGS+10
-   LDA   x+3
-   STA   HARGS+11
-   LDA   x+4
-   STA   HARGS+12
-   LDA   x+5
-   STA   HARGS+13
-   LDA   x+6
-   STA   HARGS+14
+   LDX   #$06
+.main@reroll@0:
+   LDA   x,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@0
    LDA   x+7
    EOR   #$80
    STA   HARGS+15

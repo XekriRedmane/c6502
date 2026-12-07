@@ -118,7 +118,6 @@ main:
    LDY   #$02
    STA   (FP),Y
 .if_end@0:
-   LDY   #$02
    LDA   (FP),Y
    TAX
    DEY

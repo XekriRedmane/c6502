@@ -517,12 +517,12 @@ draw_player:
    JMP   .and_end@1
 .and_false@0:
    LDA   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .and_end@1:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -648,7 +648,7 @@ check_for_gold_picked_up_by_player:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -673,7 +673,7 @@ check_for_gold_picked_up_by_player:
    RTS
 .if_end@5:
    LDA   #<LEVEL_BG
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -807,7 +807,7 @@ check_for_gold_picked_up_by_player:
    RTS
 .if_end@6:
    LDA   DIDNT_PICK_UP_GOLD
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1086,7 +1086,7 @@ inc_anim_state:
    INY
    STA   (FP),Y
 .or_end@8:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1181,7 +1181,7 @@ nudge_player_towards_exact_column:
    RTS
 .if_end@10:
    LDA   PLAYER_X_ADJ
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1198,7 +1198,7 @@ nudge_player_towards_exact_column:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1316,7 +1316,7 @@ nudge_player_towards_exact_row:
    RTS
 .if_end@13:
    LDA   PLAYER_Y_ADJ
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1333,7 +1333,7 @@ nudge_player_towards_exact_row:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1500,7 +1500,7 @@ leave_cell:
    LDY   #$0E
    STA   (FP),Y
 .cond_end@17:
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
@@ -1744,7 +1744,7 @@ blocks_player:
    INY
    STA   (FP),Y
 .or_end@21:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1789,7 +1789,7 @@ blocks_player:
    INY
    STA   (FP),Y
 .or_end@19:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
@@ -1860,7 +1860,7 @@ step_down:
    ASL
    LDA   #$00
    ROL
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1891,7 +1891,7 @@ step_down:
    RTS
 .if_end@22:
    LDA   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    STA   PLAYER_Y_ADJ
    JSR   leave_cell
@@ -2176,7 +2176,7 @@ try_moving_left:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2189,7 +2189,7 @@ try_moving_left:
    JMP   .if_end@25
 .lb_skip@0:
    LDA   PLAYER_COL
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2232,7 +2232,7 @@ try_moving_left:
    RTS
 .if_end@26:
    LDA   #<LEVEL_MAP
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -2384,7 +2384,7 @@ try_moving_left:
 .sx_neg@36:
    LDA   #$FF
 .sx_done@37:
-   LDY   #$20
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -2493,7 +2493,7 @@ try_moving_right:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2506,7 +2506,7 @@ try_moving_right:
    JMP   .if_end@30
 .lb_skip@1:
    LDA   PLAYER_COL
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2550,7 +2550,7 @@ try_moving_right:
    RTS
 .if_end@31:
    LDA   #<LEVEL_MAP
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -2708,7 +2708,7 @@ try_moving_right:
    ASL
    LDA   #$00
    ROL
-   LDY   #$20
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2929,7 +2929,7 @@ try_moving_up:
    JMP   .if_else@36
 .lb_skip@4:
    LDA   PLAYER_Y_ADJ
-   LDY   #$0C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2946,7 +2946,7 @@ try_moving_up:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2959,7 +2959,7 @@ try_moving_up:
    JMP   .if_end@35
 .lb_skip@3:
    LDA   PLAYER_ROW
-   LDY   #$10
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3005,7 +3005,7 @@ try_moving_up:
    RTS
 .if_end@38:
    LDA   PLAYER_ROW
-   LDY   #$14
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3127,7 +3127,7 @@ try_moving_up:
    ASL
    LDA   #$00
    ROL
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3160,7 +3160,7 @@ try_moving_up:
    RTS
 .if_end@40:
    LDA   PLAYER_ROW
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3292,7 +3292,7 @@ try_moving_up:
 .sx_neg@52:
    LDA   #$FF
 .sx_done@53:
-   LDY   #$38
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -3392,7 +3392,7 @@ try_moving_down:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3405,7 +3405,7 @@ try_moving_down:
    JMP   .if_end@44
 .lb_skip@5:
    LDA   PLAYER_ROW
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3423,7 +3423,7 @@ try_moving_down:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3456,7 +3456,7 @@ try_moving_down:
    RTS
 .if_end@45:
    LDA   PLAYER_ROW
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3587,7 +3587,7 @@ try_moving_down:
    INY
    STA   (FP),Y
 .or_end@47:
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -4061,7 +4061,7 @@ keep_digging:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4083,12 +4083,12 @@ keep_digging:
    JMP   .cond_end@51
 .cond_else@50:
    LDA   #$00
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .cond_end@51:
-   LDY   #$07
+   DEY
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
@@ -4137,7 +4137,7 @@ keep_digging:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$14
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4195,7 +4195,7 @@ keep_digging:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4803,7 +4803,7 @@ keep_digging:
    ASL
    LDA   #$00
    ROL
-   LDY   #$7A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4822,13 +4822,13 @@ keep_digging:
    JMP   .cond_end@63
 .cond_else@62:
    LDA   #$08
-   LDY   #$7C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@63:
-   LDY   #$7C
+   DEY
    LDA   (FP),Y
    LDY   #$7E
    STA   (FP),Y
@@ -4854,7 +4854,7 @@ keep_digging:
    ASL
    LDA   #$00
    ROL
-   LDY   #$81
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4873,12 +4873,12 @@ keep_digging:
    JMP   .cond_end@65
 .cond_else@64:
    LDA   #$00
-   LDY   #$83
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .cond_end@65:
-   LDY   #$83
+   DEY
    LDA   (FP),Y
    LDY   #$85
    STA   (FP),Y
@@ -5214,12 +5214,12 @@ start_digging:
    JMP   .cond_end@69
 .cond_else@68:
    LDA   #$00
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .cond_end@69:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
@@ -5305,13 +5305,13 @@ fall:
    JMP   .cond_end@71
 .cond_else@70:
    LDA   #$0F
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@71:
-   LDY   #$06
+   DEY
    LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
@@ -5408,7 +5408,7 @@ stands_on_something:
    RTS
 .if_end@72:
    LDA   PLAYER_ROW
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5569,7 +5569,7 @@ stands_on_something:
    RTS
 .if_end@74:
    LDA   PLAYER_ROW
-   LDY   #$1A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5700,7 +5700,7 @@ stands_on_something:
    INY
    STA   (FP),Y
 .or_end@78:
-   LDY   #$2E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -5745,7 +5745,7 @@ stands_on_something:
    INY
    STA   (FP),Y
 .or_end@76:
-   LDY   #$34
+   DEY
    LDA   (FP),Y
    LDY   #$36
    STA   (FP),Y
@@ -5984,7 +5984,7 @@ move_player:
    INY
    STA   (FP),Y
 .or_end@83:
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -6003,7 +6003,7 @@ move_player:
    INY
    STA   (FP),Y
 .and_end@81:
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -6011,7 +6011,7 @@ move_player:
    JMP   .if_end@84
 .lb_skip@13:
    LDA   PLAYER_Y_ADJ
-   LDY   #$20
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6028,7 +6028,7 @@ move_player:
    ASL
    LDA   #$00
    ROL
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6048,7 +6048,7 @@ move_player:
 .lnot_true@104:
    LDA   #$01
 .lnot_end@105:
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6072,7 +6072,7 @@ move_player:
    INY
    STA   (FP),Y
 .or_end@86:
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -6098,7 +6098,7 @@ move_player:
    RTS
 .if_end@87:
    LDA   PLAYER_ROW
-   LDY   #$29
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6290,7 +6290,7 @@ move_player:
 .lnot_true@118:
    LDA   #$01
 .lnot_end@119:
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6329,7 +6329,7 @@ move_player:
 .lnot_true@120:
    LDA   #$01
 .lnot_end@121:
-   LDY   #$44
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6381,7 +6381,7 @@ move_player:
 .lnot_true@122:
    LDA   #$01
 .lnot_end@123:
-   LDY   #$48
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6433,7 +6433,7 @@ move_player:
 .lnot_true@124:
    LDA   #$01
 .lnot_end@125:
-   LDY   #$4C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6492,7 +6492,7 @@ move_player:
    JMP   .if_end@94
 .if_else@95:
    LDA   KEY_COMMAND_LR
-   LDY   #$52
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -30,6 +30,7 @@ __local_complex_expression__7	EQU	$89
 ; item subtraction section=.text local=false zero=false
 ; item multiplication section=.text local=false zero=false
 ; item division section=.text local=false zero=false
+; item division@run1 section=.text local=true zero=false
 ; item division@run0 section=.text local=true zero=false
 ; item negation section=.text local=false zero=false
 ; item complex_expression section=.text local=false zero=false
@@ -47,38 +48,18 @@ __local_complex_expression__7	EQU	$89
 addition:
    SUBROUTINE
 
-   LDA   point_one
-   STA   HARGS
-   LDA   point_one+1
-   STA   HARGS+1
-   LDA   point_one+2
-   STA   HARGS+2
-   LDA   point_one+3
-   STA   HARGS+3
-   LDA   point_one+4
-   STA   HARGS+4
-   LDA   point_one+5
-   STA   HARGS+5
-   LDA   point_one+6
-   STA   HARGS+6
-   LDA   point_one+7
-   STA   HARGS+7
-   LDA   point_two
-   STA   HARGS+8
-   LDA   point_two+1
-   STA   HARGS+9
-   LDA   point_two+2
-   STA   HARGS+10
-   LDA   point_two+3
-   STA   HARGS+11
-   LDA   point_two+4
-   STA   HARGS+12
-   LDA   point_two+5
-   STA   HARGS+13
-   LDA   point_two+6
-   STA   HARGS+14
-   LDA   point_two+7
-   STA   HARGS+15
+   LDX   #$07
+.addition@reroll@0:
+   LDA   point_one,X
+   STA   HARGS,X
+   DEX
+   BPL   .addition@reroll@0
+   LDX   #$07
+.addition@reroll@1:
+   LDA   point_two,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .addition@reroll@1
    JSR   dadd
    LDA   HARGS+23
    CMP   #$3F
@@ -116,22 +97,12 @@ addition:
 subtraction:
    SUBROUTINE
 
-   LDA   four
-   STA   HARGS
-   LDA   four+1
-   STA   HARGS+1
-   LDA   four+2
-   STA   HARGS+2
-   LDA   four+3
-   STA   HARGS+3
-   LDA   four+4
-   STA   HARGS+4
-   LDA   four+5
-   STA   HARGS+5
-   LDA   four+6
-   STA   HARGS+6
-   LDA   four+7
-   STA   HARGS+7
+   LDX   #$07
+.subtraction@reroll@0:
+   LDA   four,X
+   STA   HARGS,X
+   DEX
+   BPL   .subtraction@reroll@0
    LDA   #$00
    STA   HARGS+8
    LDY   #$00
@@ -191,22 +162,12 @@ multiplication:
    STA   HARGS+6
    LDA   #$3F
    STA   HARGS+7
-   LDA   point_three
-   STA   HARGS+8
-   LDA   point_three+1
-   STA   HARGS+9
-   LDA   point_three+2
-   STA   HARGS+10
-   LDA   point_three+3
-   STA   HARGS+11
-   LDA   point_three+4
-   STA   HARGS+12
-   LDA   point_three+5
-   STA   HARGS+13
-   LDA   point_three+6
-   STA   HARGS+14
-   LDA   point_three+7
-   STA   HARGS+15
+   LDX   #$07
+.multiplication@reroll@0:
+   LDA   point_three,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .multiplication@reroll@0
    JSR   dmul
    LDA   HARGS+23
    CMP   #$3F
@@ -248,25 +209,12 @@ division:
    STY   HARGS+4
    STA   HARGS+5
    LDA   #$1C
-   STA   HARGS+6
-   LDA   #$40
-   STA   HARGS+7
-   LDA   two
-   STA   HARGS+8
-   LDA   two+1
-   STA   HARGS+9
-   LDA   two+2
-   STA   HARGS+10
-   LDA   two+3
-   STA   HARGS+11
-   LDA   two+4
-   STA   HARGS+12
-   LDA   two+5
-   STA   HARGS+13
-   LDA   two+6
-   STA   HARGS+14
-   LDA   two+7
-   STA   HARGS+15
+   JSR   division@run1
+.division@reroll@0:
+   LDA   two,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .division@reroll@0
    JSR   ddiv
    LDA   HARGS+23
    CMP   #$40
@@ -295,6 +243,15 @@ division:
    LDX   #$00
    RTS
 
+division@run1:
+   SUBROUTINE
+
+   STA   HARGS+6
+   LDA   #$40
+   STA   HARGS+7
+   LDX   #$07
+   RTS
+
 division@run0:
    SUBROUTINE
 
@@ -309,20 +266,12 @@ division@run0:
 negation:
    SUBROUTINE
 
-   LDA   twelveE30
-   STA   HARGS+8
-   LDA   twelveE30+1
-   STA   HARGS+9
-   LDA   twelveE30+2
-   STA   HARGS+10
-   LDA   twelveE30+3
-   STA   HARGS+11
-   LDA   twelveE30+4
-   STA   HARGS+12
-   LDA   twelveE30+5
-   STA   HARGS+13
-   LDA   twelveE30+6
-   STA   HARGS+14
+   LDX   #$06
+.negation@reroll@0:
+   LDA   twelveE30,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .negation@reroll@0
    LDA   twelveE30+7
    EOR   #$80
    STA   HARGS+15
@@ -363,38 +312,18 @@ negation:
 complex_expression:
    SUBROUTINE
 
-   LDA   two
-   STA   HARGS
-   LDA   two+1
-   STA   HARGS+1
-   LDA   two+2
-   STA   HARGS+2
-   LDA   two+3
-   STA   HARGS+3
-   LDA   two+4
-   STA   HARGS+4
-   LDA   two+5
-   STA   HARGS+5
-   LDA   two+6
-   STA   HARGS+6
-   LDA   two+7
-   STA   HARGS+7
-   LDA   three
-   STA   HARGS+8
-   LDA   three+1
-   STA   HARGS+9
-   LDA   three+2
-   STA   HARGS+10
-   LDA   three+3
-   STA   HARGS+11
-   LDA   three+4
-   STA   HARGS+12
-   LDA   three+5
-   STA   HARGS+13
-   LDA   three+6
-   STA   HARGS+14
-   LDA   three+7
-   STA   HARGS+15
+   LDX   #$07
+.complex_expression@reroll@0:
+   LDA   two,X
+   STA   HARGS,X
+   DEX
+   BPL   .complex_expression@reroll@0
+   LDX   #$07
+.complex_expression@reroll@1:
+   LDA   three,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .complex_expression@reroll@1
    JSR   dadd
    LDA   HARGS+16
    STA   __local_complex_expression__7
@@ -417,42 +346,19 @@ complex_expression:
    LDA   #$E0
    STA   HARGS+5
    LDA   #$5F
-   STA   HARGS+6
-   LDA   #$40
-   STA   HARGS+7
-   LDA   four
-   STA   HARGS+8
-   LDA   four+1
-   STA   HARGS+9
-   LDA   four+2
-   STA   HARGS+10
-   LDA   four+3
-   STA   HARGS+11
-   LDA   four+4
-   STA   HARGS+12
-   LDA   four+5
-   STA   HARGS+13
-   LDA   four+6
-   STA   HARGS+14
-   LDA   four+7
-   STA   HARGS+15
+   JSR   division@run1
+.complex_expression@reroll@2:
+   LDA   four,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .complex_expression@reroll@2
    JSR   dmul
-   LDA   HARGS+16
-   STA   HARGS+8
-   LDA   HARGS+17
-   STA   HARGS+9
-   LDA   HARGS+18
-   STA   HARGS+10
-   LDA   HARGS+19
-   STA   HARGS+11
-   LDA   HARGS+20
-   STA   HARGS+12
-   LDA   HARGS+21
-   STA   HARGS+13
-   LDA   HARGS+22
-   STA   HARGS+14
-   LDA   HARGS+23
-   STA   HARGS+15
+   LDX   #$07
+.complex_expression@reroll@3:
+   LDA   HARGS+16,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .complex_expression@reroll@3
    LDA   __local_complex_expression__7
    STA   HARGS
    LDA   __local_complex_expression__6

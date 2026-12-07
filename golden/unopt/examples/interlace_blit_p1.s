@@ -55,7 +55,7 @@ interlace_blit_p1:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -124,7 +124,7 @@ interlace_blit_p1:
    ASL
    LDA   #$00
    ROL
-   LDY   #$14
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -597,7 +597,7 @@ interlace_blit_p1:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$64
+   INY
    LDA   (FP),Y
    TAX
    INY

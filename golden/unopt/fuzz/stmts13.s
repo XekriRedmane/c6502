@@ -167,7 +167,7 @@ fin0:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$02
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -724,7 +724,7 @@ f6:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$0A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -799,7 +799,7 @@ f6:
    JMP   .if_end@2
 .lb_skip@1:
    LDA   #<gs5
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #>gs5
    INY
@@ -882,7 +882,7 @@ f6:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$26
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1271,7 +1271,7 @@ f6:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   LDY   #$56
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1350,7 +1350,7 @@ f6:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   LDY   #$64
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1390,7 +1390,7 @@ f6:
    BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
-   LDY   #$69
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1455,7 +1455,7 @@ f6:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   LDY   #$73
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1506,7 +1506,7 @@ f6:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   LDY   #$7D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1877,7 +1877,7 @@ main:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$29
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1956,7 +1956,7 @@ main:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   LDY   #$37
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2060,7 +2060,7 @@ main:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   LDY   #$47
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2130,7 +2130,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$53
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2148,7 +2148,7 @@ main:
 .sx_neg@28:
    LDA   #$FF
 .sx_done@29:
-   LDY   #$57
+   INY
    STA   (FP),Y
    LDA   #<gs5
    INY
@@ -2204,7 +2204,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$60
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2217,7 +2217,7 @@ main:
    JMP   .loop@4_break
 .lb_skip@2:
    LDA   #<ga4
-   LDY   #$62
+   INY
    STA   (FP),Y
    LDA   #>ga4
    INY

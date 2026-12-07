@@ -237,25 +237,21 @@ f9:
    LDA   #$00
    JSR   fin1@run2
 .if_end@0:
-   LDA   ga6+12
-   STA   HARGS
-   LDA   ga6+13
-   STA   HARGS+1
-   LDA   ga6+14
-   STA   HARGS+2
-   LDA   ga6+15
-   STA   HARGS+3
+   LDX   #$03
+.f9@reroll@0:
+   LDA   ga6+12,X
+   STA   HARGS,X
+   DEX
+   BPL   .f9@reroll@0
    LDA   #$04
    STA   HARGS+4
    JSR   asl32
-   LDA   HARGS+5
-   STA   ga6+12
-   LDA   HARGS+6
-   STA   ga6+13
-   LDA   HARGS+7
-   STA   ga6+14
-   LDA   HARGS+8
-   STA   ga6+15
+   LDX   #$03
+.f9@reroll@1:
+   LDA   HARGS+5,X
+   STA   ga6+12,X
+   DEX
+   BPL   .f9@reroll@1
    LDA   g4
    STA   HARGS
    LDA   __local_f9__p10

@@ -189,14 +189,12 @@ check:
    LDY   #$00
    STY   HARGS+2
    STA   HARGS+3
-   LDA   v1
-   STA   HARGS+4
-   LDA   v1+1
-   STA   HARGS+5
-   LDA   v1+2
-   STA   HARGS+6
-   LDA   v1+3
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@0:
+   LDA   v1,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@0
    JSR   udivmod32
    LDA   #$01
    CMP   HARGS+12

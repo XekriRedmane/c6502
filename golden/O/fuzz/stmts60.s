@@ -339,10 +339,12 @@ main:
    STA   __local_main__0
    CPX   #$01
    BCC   .main@rot@0
-   LDA   ga6+4
-   STA   ga6+2
-   LDA   ga6+5
-   STA   ga6+3
+   LDX   #$01
+.main@reroll@0:
+   LDA   ga6+4,X
+   STA   ga6+2,X
+   DEX
+   BPL   .main@reroll@0
 .if_end@6:
    LDA   g1
    SEC

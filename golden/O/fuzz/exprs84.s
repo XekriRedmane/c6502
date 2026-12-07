@@ -318,14 +318,12 @@ check:
    LDA   #$00
    ROL
    STA   HARGS+4
-   LDA   v4
-   STA   HARGS
-   LDA   v4+1
-   STA   HARGS+1
-   LDA   v4+2
-   STA   HARGS+2
-   LDA   v4+3
-   STA   HARGS+3
+   LDX   #$03
+.check@reroll@0:
+   LDA   v4,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    JSR   lsr32
    LDA   HARGS+5
    CMP   __local_check__5

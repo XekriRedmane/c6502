@@ -460,7 +460,7 @@ main:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -514,7 +514,7 @@ main:
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -582,7 +582,7 @@ main:
    RTS
 .if_end@5:
    LDA   #$E8
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$03
    INY
@@ -719,7 +719,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -740,7 +740,7 @@ main:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   LDY   #$27
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -892,7 +892,7 @@ main:
    RTS
 .if_end@7:
    LDA   #$00
-   LDY   #$37
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1047,7 +1047,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$4D
+   INY
    LDA   (FP),Y
    TAX
    INY

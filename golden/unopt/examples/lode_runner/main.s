@@ -269,7 +269,7 @@ poll_inputs:
    JMP   .and_false@0
 .lb_skip@0:
    LDA   BUTN1
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -328,7 +328,7 @@ poll_inputs:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -347,7 +347,7 @@ poll_inputs:
    INY
    STA   (FP),Y
 .and_end@1:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -468,7 +468,7 @@ poll_inputs:
    INY
    STA   (FP),Y
 .and_end@9:
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -517,7 +517,7 @@ poll_inputs:
    INY
    STA   (FP),Y
 .and_end@7:
-   LDY   #$2A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -528,7 +528,7 @@ poll_inputs:
    JMP   .loop@0_start
 .loop@0_break:
    LDA   GAME_MODE
-   LDY   #$2C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -963,7 +963,7 @@ reset_game:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -976,7 +976,7 @@ reset_game:
    JMP   .loop@1_break
 .lb_skip@2:
    LDA   #$20
-   LDY   #$0E
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1425,7 +1425,7 @@ start_level:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1743,7 +1743,7 @@ play_level:
    INY
    STA   (FP),Y
 .and_end@24:
-   LDY   #$10
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1751,7 +1751,7 @@ play_level:
    JMP   .and_false@21
 .lb_skip@4:
    LDA   GOLD_COUNT
-   LDY   #$12
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1813,7 +1813,7 @@ play_level:
    INY
    STA   (FP),Y
 .or_end@26:
-   LDY   #$1A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1832,7 +1832,7 @@ play_level:
    INY
    STA   (FP),Y
 .and_end@22:
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1933,7 +1933,7 @@ play_level:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$23
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2161,7 +2161,7 @@ init_game_data:
    BPL   .sx_done@41
    LDA   #$FF
 .sx_done@41:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2225,7 +2225,7 @@ init_game_data:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2288,7 +2288,7 @@ init_game_data:
    INY
    STA   (FP),Y
 .and_end@32:
-   LDY   #$16
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2312,7 +2312,7 @@ init_game_data:
    JMP   .loop@5_start
 .if_end@34:
    LDA   LIVES
-   LDY   #$1A
+   INY
    STA   (FP),Y
    LDA   LIVES
    SEC
@@ -2367,7 +2367,7 @@ init_game_data:
    ASL
    LDA   #$00
    ROL
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2391,7 +2391,7 @@ init_game_data:
 .lnot_true@46:
    LDA   #$01
 .lnot_end@47:
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

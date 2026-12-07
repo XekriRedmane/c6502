@@ -545,7 +545,7 @@ instr_save:
    JMP   .instr_save@fail
 .lb_skip@5:
    LDA   #$00
-   LDY   #$18
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -581,7 +581,7 @@ instr_save:
    JMP   .instr_save@fail
 .lb_skip@4:
    LDA   #$80
-   LDY   #$1C
+   INY
    STA   (FP),Y
    LDA   #$02
    CLC
@@ -634,7 +634,7 @@ instr_save:
    LDA   Z_HEADER_ADDR
    CLC
    ADC   #$0E
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
    ADC   #$00
@@ -681,7 +681,7 @@ instr_save:
    JMP   .instr_save@fail
 .lb_skip@2:
    LDA   disk_buffer
-   LDY   #$2C
+   INY
    STA   (FP),Y
    LDA   disk_buffer+1
    CLC
@@ -834,7 +834,7 @@ instr_restore:
    JMP   .instr_restore@fail
 .lb_skip@10:
    LDA   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -906,7 +906,7 @@ instr_restore:
    LDA   #$10
    CLC
    ADC   #$01
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    ADC   #$00
@@ -1058,7 +1058,7 @@ instr_restore:
    JMP   .instr_restore@fail
 .lb_skip@8:
    LDA   #$00
-   LDY   #$27
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1094,7 +1094,7 @@ instr_restore:
    JMP   .instr_restore@fail
 .lb_skip@7:
    LDA   #$80
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDA   #$02
    CLC
@@ -1187,7 +1187,7 @@ instr_restore:
    JMP   .instr_restore@fail
 .lb_skip@6:
    LDA   disk_buffer
-   LDY   #$3A
+   INY
    STA   (FP),Y
    LDA   disk_buffer+1
    CLC

@@ -558,7 +558,7 @@ find_entity_at_pos:
    LDA   __local_find_entity_at_pos__ev
    RTS
 .if_end@0:
-   LDY   #$02
+   DEY
    LDA   (__local_find_entity_at_pos__ev),Y
 .loop@0_start:
    TAX
@@ -642,7 +642,7 @@ get_entity_fontchar:
    LDA   __local_get_entity_fontchar__1
    CMP   #$FE
    BNE   .if_else@15
-   LDY   #$02
+   INY
    LDA   (__local_get_entity_fontchar__e),Y
    AND   #$1F
    TAX
@@ -921,7 +921,7 @@ classify_entity_type:
    LDA   #<S_A_TRADING_OUTPOST
    RTS
 .if_end@45:
-   LDY   #$02
+   INY
    LDA   (__local_classify_entity_type__e),Y
    STA   __local_classify_entity_type__0
    AND   #$1F

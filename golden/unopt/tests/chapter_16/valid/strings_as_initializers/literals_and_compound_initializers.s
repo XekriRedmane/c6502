@@ -168,7 +168,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -181,7 +181,7 @@ main:
    JMP   .loop@0_break
 .lb_skip@3:
    LDA   #$00
-   LDY   #$19
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -198,7 +198,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -211,7 +211,7 @@ main:
    JMP   .loop@1_break
 .lb_skip@2:
    LDA   #<static_array
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   #>static_array
    INY
@@ -286,7 +286,7 @@ main:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$2C
+   INY
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
@@ -443,7 +443,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$3D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -456,7 +456,7 @@ main:
    JMP   .loop@2_break
 .lb_skip@1:
    LDA   #$00
-   LDY   #$3F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -473,7 +473,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

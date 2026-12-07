@@ -213,7 +213,7 @@ f4:
    STA   $82
    STA   $81
    STA   $80
-   LDY   #$05
+   INY
    LDA   (FP),Y
    CLC
    DEY
@@ -255,7 +255,7 @@ f4:
    LDA   #$01
 .cmp_end@4:
    STA   $C0
-   LDY   #$09
+   INY
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -505,14 +505,12 @@ f2:
    LDA   g1
    AND   #$07
    STA   HARGS+4
-   LDA   g0
-   STA   HARGS
-   LDA   g0+1
-   STA   HARGS+1
-   LDA   g0+2
-   STA   HARGS+2
-   LDA   g0+3
-   STA   HARGS+3
+   LDX   #$03
+.f2@reroll@0:
+   LDA   g0,X
+   STA   HARGS,X
+   DEX
+   BPL   .f2@reroll@0
    JSR   asr32
    LDA   HARGS+5
    STA   $C0
@@ -568,7 +566,7 @@ f2:
    STA   $81
    STA   $80
    LDA   g0
-   LDY   #$0B
+   DEY
    CMP   (FP),Y
    LDA   g0+1
    INY
@@ -749,7 +747,7 @@ main:
    SBC   #$00
    STA   SSP+1
    LDA   $80
-   LDY   #$01
+   DEY
    STA   (SSP),Y
    LDA   #$00
    INY

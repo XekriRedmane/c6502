@@ -42,16 +42,15 @@ __local_subtraction__7	EQU	$89
 ; item addition section=.text local=false zero=false
 ; item subtraction section=.text local=false zero=false
 ; item multiplication section=.text local=false zero=false
-; item multiplication@run0 section=.text local=true zero=false
 ; item division section=.text local=false zero=false
-; item division@run4 section=.text local=true zero=false
+; item division@run3 section=.text local=true zero=false
 ; item remaind section=.text local=false zero=false
 ; item complement section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run5 section=.text local=true zero=false
-; item main@run3 section=.text local=true zero=false
+; item main@run4 section=.text local=true zero=false
 ; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
+; item main@run0 section=.text local=true zero=false
 ; item a section=.bss local=false zero=true
 ; item b section=.bss local=false zero=true
 ; runtime hargs_size=32 hargs_need=32
@@ -174,7 +173,12 @@ subtraction:
 multiplication:
    SUBROUTINE
 
-   JSR   multiplication@run0
+   LDX   #$07
+.multiplication@reroll@0:
+   LDA   a,X
+   STA   HARGS,X
+   DEX
+   BPL   .multiplication@reroll@0
    LDA   #$02
    STA   HARGS+8
    JSR   asl64
@@ -206,31 +210,15 @@ multiplication:
    LDX   #$00
    RTS
 
-multiplication@run0:
-   SUBROUTINE
-
-   LDA   a
-   STA   HARGS
-   LDA   a+1
-   STA   HARGS+1
-   LDA   a+2
-   STA   HARGS+2
-   LDA   a+3
-   STA   HARGS+3
-   LDA   a+4
-   STA   HARGS+4
-   LDA   a+5
-   STA   HARGS+5
-   LDA   a+6
-   STA   HARGS+6
-   LDA   a+7
-   STA   HARGS+7
-   RTS
-
 division:
    SUBROUTINE
 
-   JSR   multiplication@run0
+   LDX   #$07
+.division@reroll@0:
+   LDA   a,X
+   STA   HARGS,X
+   DEX
+   BPL   .division@reroll@0
    LDA   #$80
    STA   HARGS+8
    LDA   #$00
@@ -239,7 +227,7 @@ division:
    STY   HARGS+10
    STY   HARGS+11
    STY   HARGS+12
-   JSR   division@run4
+   JSR   division@run3
    LDA   HARGS+16
    STA   b
    LDA   HARGS+17
@@ -283,7 +271,7 @@ division:
    LDX   #$00
    RTS
 
-division@run4:
+division@run3:
    SUBROUTINE
 
    STY   HARGS+13
@@ -329,7 +317,7 @@ remaind:
    STA   HARGS+8
    STA   HARGS+12
    LDY   #$00
-   JSR   division@run4
+   JSR   division@run3
    LDA   HARGS+24
    STA   b
    LDA   HARGS+25
@@ -448,8 +436,8 @@ main:
    STA   b
    LDA   #$00
    STA   a+4
+   JSR   main@run0
    JSR   main@run1
-   JSR   main@run2
    JSR   addition
    STX   __local_main__0
    ORA   __local_main__0
@@ -466,12 +454,12 @@ main:
    STA   a+3
    LDA   #$FF
    STA   a+4
-   JSR   main@run1
+   JSR   main@run0
    LDA   #$5A
    STA   b
    LDA   #$00
    STA   a
-   JSR   main@run2
+   JSR   main@run1
    JSR   subtraction
    STX   __local_main__0
    ORA   __local_main__0
@@ -485,7 +473,7 @@ main:
    LDA   #$CD
    STA   a+2
    LDA   #$1D
-   JSR   main@run3
+   JSR   main@run2
    JSR   multiplication
    STX   __local_main__0
    ORA   __local_main__0
@@ -499,7 +487,7 @@ main:
    LDA   #$F5
    STA   a+2
    LDA   #$05
-   JSR   main@run3
+   JSR   main@run2
    JSR   division
    STX   __local_main__0
    ORA   __local_main__0
@@ -516,7 +504,7 @@ main:
    STA   a+2
    LDA   #$3B
    STA   a+3
-   JSR   main@run5
+   JSR   main@run4
    JSR   remaind
    STX   __local_main__0
    ORA   __local_main__0
@@ -532,7 +520,7 @@ main:
    STA   a+2
    LDA   #$7F
    STA   a+3
-   JSR   main@run5
+   JSR   main@run4
    JSR   complement
    STX   __local_main__0
    ORA   __local_main__0
@@ -545,23 +533,23 @@ main:
    TXA
    RTS
 
-main@run5:
+main@run4:
    SUBROUTINE
 
    LDA   #$00
    STA   a+4
-   JMP   main@run1
+   JMP   main@run0
 
-main@run3:
+main@run2:
    SUBROUTINE
 
    STA   a+3
    LDA   #$00
    STA   a
    STA   a+4
-   JMP   main@run1
+   JMP   main@run0
 
-main@run2:
+main@run1:
    SUBROUTINE
 
    STA   b+1
@@ -573,7 +561,7 @@ main@run2:
    STA   b+7
    RTS
 
-main@run1:
+main@run0:
    SUBROUTINE
 
    STA   a+5

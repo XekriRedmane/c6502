@@ -325,7 +325,7 @@ get_prompted_number_from_user:
    JMP   .if_end@0
 .lb_skip@0:
    LDA   #<prompts
-   LDY   #$26
+   INY
    STA   (FP),Y
    LDA   #>prompts
    INY
@@ -520,7 +520,7 @@ please_insert_save_diskette:
    ASL
    LDA   #$00
    ROL
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -550,7 +550,7 @@ please_insert_save_diskette:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -574,7 +574,7 @@ please_insert_save_diskette:
    INY
    STA   (FP),Y
 .or_end@2:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -582,7 +582,7 @@ please_insert_save_diskette:
    JMP   .loop@0_start
 .lb_skip@3:
    LDA   #<prompts
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #>prompts
    INY
@@ -688,7 +688,7 @@ please_insert_save_diskette:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -718,7 +718,7 @@ please_insert_save_diskette:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -742,7 +742,7 @@ please_insert_save_diskette:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -917,7 +917,7 @@ please_insert_save_diskette:
    ASL
    LDA   #$00
    ROL
-   LDY   #$3C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -947,7 +947,7 @@ please_insert_save_diskette:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$40
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -971,7 +971,7 @@ please_insert_save_diskette:
    INY
    STA   (FP),Y
 .or_end@6:
-   LDY   #$42
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1444,7 +1444,7 @@ please_reinsert_game_diskette:
    INY
    STA   (FP),Y
 .and_end@8:
-   LDY   #$13
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y

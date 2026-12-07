@@ -42,7 +42,7 @@ main:
    INY
    STA   (FP),Y
 .and_end@1:
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    EOR   #$FF
    LDY   #$03
@@ -64,14 +64,14 @@ main:
    JMP   .or_end@3
 .or_true@2:
    LDA   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .or_end@3:
    SEC
-   LDY   #$05
+   DEY
    SBC   (FP),Y
    LDY   #$07
    STA   (FP),Y

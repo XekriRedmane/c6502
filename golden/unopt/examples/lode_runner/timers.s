@@ -181,7 +181,7 @@ guard_resurrections:
    RTS
 .if_end@0:
    LDA   GUARD_NUM
-   LDY   #$06
+   INY
    STA   (FP),Y
 .loop@0_start:
    LDY   #$01
@@ -367,7 +367,7 @@ guard_resurrections:
    JMP   .if_else@3
 .lb_skip@2:
    LDA   #$01
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -493,7 +493,7 @@ guard_resurrections:
    JMP   .if_end@2
 .lb_skip@1:
    LDA   #$08
-   LDY   #$43
+   INY
    STA   (FP),Y
    LDA   #<LEVEL_MAP
    INY
@@ -967,7 +967,7 @@ kill_guard_in_hole:
    INY
    STA   (FP),Y
 .and_end@9:
-   LDY   #$16
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1000,7 +1000,7 @@ kill_guard_in_hole:
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
-   LDY   #$1E
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -1184,7 +1184,7 @@ kill_guard_in_hole:
    ASL
    LDA   #$00
    ROL
-   LDY   #$3F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1390,7 +1390,7 @@ kill_guard_in_hole:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$5F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1777,7 +1777,7 @@ fill_hole:
    JMP   .if_else@16
 .lb_skip@7:
    LDA   #$01
-   LDY   #$29
+   INY
    STA   (FP),Y
    LDA   #<LEVEL_BG
    INY
@@ -2024,7 +2024,7 @@ handle_timers:
    ASL
    LDA   #$00
    ROL
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2056,7 +2056,7 @@ handle_timers:
 .sx_neg@44:
    LDA   #$FF
 .sx_done@45:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -2115,7 +2115,7 @@ handle_timers:
    JMP   .loop@3_continue
 .lb_skip@9:
    LDA   #<BRICK_FILL_TIMERS
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   #>BRICK_FILL_TIMERS
    INY
@@ -2313,7 +2313,7 @@ handle_timers:
    INY
    STA   (FP),Y
 .or_end@23:
-   LDY   #$36
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2355,13 +2355,13 @@ handle_timers:
    JMP   .cond_end@26
 .cond_else@25:
    LDA   #$38
-   LDY   #$3C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@26:
-   LDY   #$3C
+   DEY
    LDA   (FP),Y
    LDY   #$3E
    STA   (FP),Y

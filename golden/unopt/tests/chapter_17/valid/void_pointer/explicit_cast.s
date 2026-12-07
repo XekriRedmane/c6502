@@ -414,7 +414,7 @@ main:
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
-   LDY   #$33
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -516,7 +516,7 @@ main:
    BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
-   LDY   #$3B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -571,7 +571,7 @@ main:
    PLA
    RTS
 .if_end@3:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    LDY   #$43
    STA   (FP),Y

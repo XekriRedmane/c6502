@@ -314,7 +314,7 @@ f9:
    INC   __local_f9__1
 .inc_done@0:
    LDA   __local_f9__0
-   LDY   #$00
+   DEY
    STA   (gp8),Y
    LDA   __local_f9__1
    INY
@@ -337,7 +337,7 @@ f9:
    LDA   __local_f9__0
    RTS
 .if_end@1:
-   LDY   #$00
+   DEY
    LDA   (gp8),Y
    EOR   z5
    STA   __local_f9__0

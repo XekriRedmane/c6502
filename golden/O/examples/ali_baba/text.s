@@ -704,7 +704,6 @@ display_message_loop:
    LDA   MSG_LINE_COUNT
    CMP   #$02
    BCS   .display_message_loop@jthread@1
-   LDY   #$00
    LDA   (__local_display_message_loop__msg_0),Y
    BNE   .loop@5_continue
 .display_message_loop@jthread@1:
@@ -840,9 +839,9 @@ print_string:
    BCC   .if_end@26
    RTS
 .if_end@26:
-   LDY   #$01
+   INY
    STY   __local_print_string__i
-   BNE   .loop@6_start
+   BCC   .loop@6_start
 .print_string@rot@5:
    LDY   __local_print_string__i
    LDA   (__local_print_string__s),Y

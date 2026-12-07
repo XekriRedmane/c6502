@@ -621,7 +621,7 @@ f3:
    BCC   .carry_inc@2
    INC   __local_f3__2
 .carry_inc@2:
-   LDY   #$00
+   DEY
    STA   (__local_f3__pp),Y
    LDA   __local_f3__2
    INY
@@ -653,7 +653,7 @@ f3:
    LDA   #$00
    STA   __local_f3__l3_1
    STA   __local_f3__it_0
-   LDY   #$00
+   DEY
    STY   __local_f3__it_1
 .loop@2_start:
    LDA   __local_f3__it_0

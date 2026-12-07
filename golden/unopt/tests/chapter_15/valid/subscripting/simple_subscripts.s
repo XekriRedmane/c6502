@@ -477,7 +477,7 @@ integer_types:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -870,7 +870,7 @@ reverse_subscript:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1002,7 +1002,7 @@ subscript_static:
    RTS
 .if_end@7:
    LDA   static_array+8
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   static_array+9
    INY
@@ -1098,7 +1098,7 @@ subscript_static:
    RTS
 .if_end@8:
    LDA   static_array+16
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   static_array+17
    INY
@@ -1207,7 +1207,7 @@ subscript_static:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1461,7 +1461,7 @@ update_element:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$15
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1779,7 +1779,7 @@ check_increment_static_element:
    INY
    STA   (FP),Y
 .or_end@15:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1849,7 +1849,7 @@ check_increment_static_element:
    INY
    STA   (FP),Y
 .or_end@13:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2055,7 +2055,7 @@ check_increment_static_element:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$31
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2248,7 +2248,7 @@ main:
    RTS
 .if_end@20:
    LDA   #$64
-   LDY   #$1E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2257,7 +2257,7 @@ main:
    BPL   .sx_done@75
    LDA   #$FF
 .sx_done@75:
-   LDY   #$20
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2302,7 +2302,7 @@ main:
    BPL   .sx_done@77
    LDA   #$FF
 .sx_done@77:
-   LDY   #$36
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2349,7 +2349,7 @@ main:
    BPL   .sx_done@79
    LDA   #$FF
 .sx_done@79:
-   LDY   #$3C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2396,7 +2396,7 @@ main:
    BPL   .sx_done@81
    LDA   #$FF
 .sx_done@81:
-   LDY   #$42
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2452,7 +2452,7 @@ main:
    BPL   .sx_done@83
    LDA   #$FF
 .sx_done@83:
-   LDY   #$48
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

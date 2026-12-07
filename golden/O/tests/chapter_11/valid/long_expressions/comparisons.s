@@ -191,22 +191,12 @@ main:
    LDA   #$06
    RTS
 .if_end@5:
-   LDA   l
-   STA   l2
-   LDA   l+1
-   STA   l2+1
-   LDA   l+2
-   STA   l2+2
-   LDA   l+3
-   STA   l2+3
-   LDA   l+4
-   STA   l2+4
-   LDA   l+5
-   STA   l2+5
-   LDA   l+6
-   STA   l2+6
-   LDA   l+7
-   STA   l2+7
+   LDX   #$07
+.main@reroll@0:
+   LDA   l,X
+   STA   l2,X
+   DEX
+   BPL   .main@reroll@0
    JSR   l_eq_l2
    STX   __local_main__0
    ORA   __local_main__0

@@ -157,7 +157,7 @@ main:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$14
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@4
@@ -221,7 +221,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$17
+   INY
    LDA   (FP),Y
    TAX
    INY

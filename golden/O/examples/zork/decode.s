@@ -407,7 +407,6 @@ push:
 .carry_inc@1:
    DEC   Z_SP
    TXA
-   LDY   #$00
    STA   (Z_SP),Y
    INC   STACK_COUNT
    LDA   STACK_COUNT

@@ -513,7 +513,6 @@ f1:
    STA   $80
    LDA   $83
    CLC
-   LDY   #$17
    SBC   (FP),Y
    LDA   $82
    SBC   $86
@@ -711,7 +710,6 @@ f1:
    LDA   #$FF
 .sx_done@31:
    STA   $80
-   LDY   #$17
    LDA   (FP),Y
    ORA   #$01
    STA   HARGS+2
@@ -929,7 +927,7 @@ f0:
    BCC   .carry_inc@3
    INC   __local_f0__r_1
 .carry_inc@3:
-   LDY   #$00
+   DEY
    STA   (__zpabi_f0__pp_0),Y
    LDA   __local_f0__r_1
    INY
@@ -965,7 +963,7 @@ f0:
 .cmp_end@58:
    STA   __local_f0__r_0
    LDA   __local_f0__3
-   LDY   #$00
+   DEY
    STA   HARGS
    TYA
    EOR   #$01

@@ -310,14 +310,12 @@ f10:
    LDA   __zpabi_mix__v_2
    INY
    STA   (gp9),Y
-   LDA   z5
-   STA   gs7+1
-   LDA   z5+1
-   STA   gs7+2
-   LDA   z5+2
-   STA   gs7+3
-   LDA   z5+3
-   STA   gs7+4
+   LDX   #$03
+.f10@reroll@0:
+   LDA   z5,X
+   STA   gs7+1,X
+   DEX
+   BPL   .f10@reroll@0
    LDY   #$00
    LDA   (gp9),Y
    ORA   #$05

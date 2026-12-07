@@ -214,7 +214,7 @@ f4:
 .sx_done@2:
    STA   $81
    STA   $80
-   LDY   #$0B
+   INY
    LDA   (FP),Y
    LDY   #$09
    CMP   (FP),Y
@@ -238,7 +238,7 @@ f4:
 .sx_done@4:
    STA   $82
    STA   $81
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    ORA   g0
    STA   $C3

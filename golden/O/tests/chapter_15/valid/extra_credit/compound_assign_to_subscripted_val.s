@@ -19,7 +19,7 @@ __local_main__7	EQU	$87
 ; item unsigned_arr section=.data local=false zero=false
 ; item idx section=.data local=false zero=false
 ; item long_idx section=.data local=false zero=false
-; runtime hargs_size=32 hargs_need=24
+; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
 
 main:
@@ -78,14 +78,12 @@ main:
    STA   HARGS+2
    LDA   HARGS+7
    STA   HARGS+3
-   LDA   HARGS+8
-   STA   HARGS+4
-   LDA   HARGS+9
-   STA   HARGS+5
-   LDA   HARGS+10
-   STA   HARGS+6
-   LDA   HARGS+11
-   STA   HARGS+7
+   LDX   #$03
+.main@reroll@0:
+   LDA   HARGS+8,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .main@reroll@0
    LDA   #$00
    STA   HARGS+8
    LDY   #$00
@@ -99,22 +97,12 @@ main:
    LDA   #$40
    STA   HARGS+15
    JSR   dsub
-   LDA   HARGS+16
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
-   LDA   HARGS+20
-   STA   HARGS+4
-   LDA   HARGS+21
-   STA   HARGS+5
-   LDA   HARGS+22
-   STA   HARGS+6
-   LDA   HARGS+23
-   STA   HARGS+7
+   LDX   #$07
+.main@reroll@1:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@1
    JSR   d2ul
    LDX   __local_main__4
    LDA   HARGS+8
@@ -262,14 +250,12 @@ main:
    INY
    LDA   (__local_main__4),Y
    STA   HARGS+3
-   LDA   unsigned_arr
-   STA   HARGS+4
-   LDA   unsigned_arr+1
-   STA   HARGS+5
-   LDA   unsigned_arr+2
-   STA   HARGS+6
-   LDA   unsigned_arr+3
-   STA   HARGS+7
+   LDX   #$03
+.main@reroll@2:
+   LDA   unsigned_arr,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .main@reroll@2
    JSR   mul32
    LDA   HARGS+9
    STA   __local_main__2

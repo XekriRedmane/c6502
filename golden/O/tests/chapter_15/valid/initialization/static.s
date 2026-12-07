@@ -126,7 +126,7 @@ check_double_arr:
    LDA   #$01
    RTS
 .if_end@0:
-   LDY   #$08
+   INY
    LDA   (__local_check_double_arr__arr),Y
    STA   __local_check_double_arr__7
    INY
@@ -170,7 +170,7 @@ check_double_arr:
    LDA   #$02
    RTS
 .if_end@1:
-   LDY   #$10
+   INY
    LDA   (__local_check_double_arr__arr),Y
    STA   __local_check_double_arr__7
    INY
@@ -433,7 +433,7 @@ check_ulong_arr:
    LDA   #$09
    RTS
 .if_end@10:
-   LDY   #$08
+   INY
    LDA   (__local_check_ulong_arr__arr),Y
    STA   __local_check_ulong_arr__7
    INY
@@ -477,7 +477,7 @@ check_ulong_arr:
    LDA   #$0A
    RTS
 .if_end@11:
-   LDY   #$10
+   INY
    LDA   (__local_check_ulong_arr__arr),Y
    STA   __local_check_ulong_arr__7
    INY
@@ -522,7 +522,7 @@ check_ulong_arr:
    LDA   #$0B
    RTS
 .if_end@12:
-   LDY   #$18
+   INY
    LDA   (__local_check_ulong_arr__arr),Y
    STA   __local_check_ulong_arr__7
    INY

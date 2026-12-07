@@ -43,7 +43,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -385,7 +385,7 @@ main:
    JMP   .if_end@0
 .lb_skip@0:
    LDA   #<@2.stat
-   LDY   #$37
+   INY
    STA   (FP),Y
    LDA   #>@2.stat
    INY
@@ -491,7 +491,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@2:
-   LDY   #$45
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -526,7 +526,7 @@ main:
    CLC
    LDA   FP
    ADC   #$05
-   LDY   #$47
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -636,7 +636,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$55
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y

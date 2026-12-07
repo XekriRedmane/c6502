@@ -1,5 +1,8 @@
 #include "passes/y_peephole.h"
 
+#include <cstddef>
+#include <map>
+#include <optional>
 #include <string_view>
 #include <utility>
 
@@ -7,7 +10,20 @@ namespace c6502::passes {
 
 namespace {
 
-enum class LineKind { kBlank, kComment, kLabel, kDirective, kLdyImm, kIny, kDey, kYClobber, kOther };
+enum class LineKind {
+  kBlank,
+  kComment,
+  kLabel,
+  kDirective,
+  kLdyImm,
+  kIny,
+  kDey,
+  kYClobber,
+  kBranch,
+  kJump,
+  kReturn,
+  kOther
+};
 
 bool is_space(char c) {
   return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\v' || c == '\f' ||
@@ -57,6 +73,15 @@ bool is_directive(std::string_view op) {
   return false;
 }
 
+bool is_branch(std::string_view op) {
+  for (std::string_view b : {"BCC", "BCS", "BEQ", "BNE", "BMI", "BPL", "BVC", "BVS"}) {
+    if (op == b) {
+      return true;
+    }
+  }
+  return false;
+}
+
 LineKind classify(std::string_view line) {
   if (line.empty()) {
     return LineKind::kBlank;
@@ -92,6 +117,15 @@ LineKind classify(std::string_view line) {
   if (opcode == "JSR" || opcode == "TAY") {
     return LineKind::kYClobber;
   }
+  if (is_branch(opcode)) {
+    return LineKind::kBranch;
+  }
+  if (opcode == "JMP") {
+    return LineKind::kJump;
+  }
+  if (opcode == "RTS" || opcode == "RTI") {
+    return LineKind::kReturn;
+  }
   return LineKind::kOther;
 }
 
@@ -106,17 +140,142 @@ int ldy_imm_value(std::string_view line) {
   return std::stoi(std::string(body), nullptr, base);
 }
 
+// Returns the operand of an instruction or directive line, without a
+// trailing comment.
+std::string_view operand_of(std::string_view line) {
+  std::string_view operand = split_first(strip(line)).second;
+  if (const std::size_t semi = operand.find(';'); semi != std::string_view::npos) {
+    operand = operand.substr(0, semi);
+  }
+  return strip(operand);
+}
+
+std::string_view label_name(std::string_view line) {
+  const std::string_view stripped = strip(line);
+  return stripped.substr(0, stripped.size() - 1);
+}
+
+bool is_name_char(char c) {
+  return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') ||
+         c == '_' || c == '@' || c == '.';
+}
+
+// Returns each `.` label of the function in `lines[begin..end)`, mapped
+// to whether the walk follows Y into it, which it does when the label is
+// defined once and only branches and `JMP`s above it name. A label that
+// a jump table, a `#<` operand, or a backward branch names maps to
+// false.
+std::map<std::string, bool, std::less<>> followed_labels(const std::vector<std::string>& lines,
+                                                         std::size_t begin, std::size_t end) {
+  std::map<std::string, std::size_t, std::less<>> defined_at;
+  std::map<std::string, bool, std::less<>> followed;
+  for (std::size_t i = begin; i < end; ++i) {
+    if (classify(lines[i]) == LineKind::kLabel) {
+      const std::string name(label_name(lines[i]));
+      if (name.starts_with('.')) {
+        followed[name] = !defined_at.contains(name);
+        defined_at[name] = i;
+      }
+    }
+  }
+  for (std::size_t i = begin; i < end; ++i) {
+    const LineKind kind = classify(lines[i]);
+    if (kind == LineKind::kBlank || kind == LineKind::kComment || kind == LineKind::kLabel) {
+      continue;
+    }
+    const std::string_view operand = operand_of(lines[i]);
+    const bool edge = kind == LineKind::kBranch || kind == LineKind::kJump;
+    for (std::size_t k = 0; k < operand.size();) {
+      if (!is_name_char(operand[k])) {
+        ++k;
+        continue;
+      }
+      std::size_t e = k;
+      while (e < operand.size() && is_name_char(operand[e])) {
+        ++e;
+      }
+      const std::string_view name = operand.substr(k, e - k);
+      if (auto it = followed.find(name); it != followed.end()) {
+        if (!(edge && name == operand && i < defined_at.at(it->first))) {
+          it->second = false;
+        }
+      }
+      k = e;
+    }
+  }
+  return followed;
+}
+
+// The value of Y, from 0 to 255, or none when it's unknown.
+using YState = std::optional<int>;
+
+// What the ways into a followed label carry, so far.
+struct Ways {
+  bool any = false;
+  YState y;
+};
+
+void add_way(Ways& ways, const YState& y) {
+  ways.y = !ways.any || ways.y == y ? y : std::nullopt;
+  ways.any = true;
+}
+
 }  // namespace
 
 std::vector<std::string> apply_y_peephole(const std::vector<std::string>& lines) {
   std::vector<std::string> out;
   out.reserve(lines.size());
-  bool known = false;
-  int y = 0;
-  for (const std::string& line : lines) {
+  std::size_t scope_end = 0;
+  std::map<std::string, bool, std::less<>> followed;
+  std::map<std::string, Ways, std::less<>> ways;
+  YState y;
+  // Whether the line before falls through into this one. It's false
+  // from a `JMP`, `RTS`, or `RTI` to the next label, and a branch in
+  // that stretch adds no way into a label.
+  bool reached = true;
+  for (std::size_t i = 0; i < lines.size(); ++i) {
+    const std::string& line = lines[i];
+    if (i == scope_end) {
+      scope_end = i + 1;
+      while (scope_end < lines.size() &&
+             !(classify(lines[scope_end]) == LineKind::kDirective &&
+               upper(split_first(strip(lines[scope_end])).first) == "SUBROUTINE")) {
+        ++scope_end;
+      }
+      followed = followed_labels(lines, i, scope_end);
+      ways.clear();
+    }
     switch (classify(line)) {
-      case LineKind::kLabel:
-        known = false;
+      case LineKind::kLabel: {
+        const std::string_view name = label_name(line);
+        const auto it = followed.find(name);
+        if (it != followed.end() && it->second) {
+          Ways in = ways[std::string(name)];
+          if (reached) {
+            add_way(in, y);
+          }
+          y = in.y;
+        } else {
+          y.reset();
+        }
+        reached = true;
+        out.push_back(line);
+        break;
+      }
+      case LineKind::kBranch:
+      case LineKind::kJump: {
+        const std::string_view target = operand_of(line);
+        if (reached && followed.contains(target)) {
+          add_way(ways[std::string(target)], y);
+        }
+        if (classify(line) == LineKind::kJump) {
+          reached = false;
+        }
+        out.push_back(line);
+        break;
+      }
+      case LineKind::kReturn:
+        reached = false;
         out.push_back(line);
         break;
       case LineKind::kBlank:
@@ -127,39 +286,38 @@ std::vector<std::string> apply_y_peephole(const std::vector<std::string>& lines)
         break;
       case LineKind::kLdyImm: {
         const int imm = ldy_imm_value(line);
-        if (known && imm == y) {
+        if (y && imm == *y) {
           break;
         }
-        if (known && imm == ((y + 1) & 0xFF)) {
+        if (y && imm == ((*y + 1) & 0xFF)) {
           out.emplace_back("   INY");
           y = imm;
           break;
         }
-        if (known && imm == ((y - 1) & 0xFF)) {
+        if (y && imm == ((*y - 1) & 0xFF)) {
           out.emplace_back("   DEY");
           y = imm;
           break;
         }
         out.push_back(line);
         y = imm;
-        known = true;
         break;
       }
       case LineKind::kIny:
         out.push_back(line);
-        if (known) {
-          y = (y + 1) & 0xFF;
+        if (y) {
+          y = (*y + 1) & 0xFF;
         }
         break;
       case LineKind::kDey:
         out.push_back(line);
-        if (known) {
-          y = (y - 1) & 0xFF;
+        if (y) {
+          y = (*y - 1) & 0xFF;
         }
         break;
       case LineKind::kYClobber:
         out.push_back(line);
-        known = false;
+        y.reset();
         break;
     }
   }

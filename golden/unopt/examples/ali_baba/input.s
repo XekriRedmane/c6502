@@ -351,7 +351,7 @@ set_cursor_pos:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -913,7 +913,7 @@ copy_record_data:
    ASL
    LDA   #$00
    ROL
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1523,7 +1523,7 @@ validate_input:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$18
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1881,7 +1881,7 @@ input_loop:
    INY
    STA   (FP),Y
 .or_end@9:
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2224,7 +2224,7 @@ joy_to_zone:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2300,7 +2300,7 @@ joy_to_zone:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2477,7 +2477,7 @@ check_joystick:
    JMP   .if_else@16
 .lb_skip@4:
    LDA   joy_zone_x
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2552,7 +2552,7 @@ check_joystick:
    JMP   .if_end@15
 .lb_skip@3:
    LDA   #$03
-   LDY   #$14
+   INY
    STA   (FP),Y
 
    ; epilogue
@@ -2634,13 +2634,13 @@ check_joystick:
    JMP   .cond_end@21
 .cond_else@20:
    LDA   #$02
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@21:
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
    LDY   #$1F
    STA   (FP),Y
@@ -2839,7 +2839,7 @@ check_input:
    JMP   .if_end@24
 .lb_skip@8:
    LDA   #$00
-   LDY   #$0C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2861,7 +2861,7 @@ check_input:
    ASL
    LDA   #$00
    ROL
-   LDY   #$10
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3106,7 +3106,7 @@ check_input:
    INY
    STA   (FP),Y
 .or_end@28:
-   LDY   #$3A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3236,7 +3236,7 @@ check_input:
    INY
    STA   (FP),Y
 .or_end@26:
-   LDY   #$50
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3551,7 +3551,7 @@ check_combat_eligibility:
 .sx_neg@47:
    LDA   #$FF
 .sx_done@48:
-   LDY   #$14
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -3588,7 +3588,7 @@ check_combat_eligibility:
    RTS
 .if_end@32:
    LDA   STEPS_TAKEN
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3633,7 +3633,7 @@ check_combat_eligibility:
    LDA   ENTITY_PTR
    CLC
    ADC   #$06
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -3729,7 +3729,7 @@ check_combat_eligibility:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$2D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3761,7 +3761,7 @@ check_combat_eligibility:
    LDA   ENTITY_PTR
    CLC
    ADC   #$03
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -3836,7 +3836,7 @@ check_combat_eligibility:
    LDA   ENTITY_PTR
    CLC
    ADC   #$03
-   LDY   #$37
+   INY
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -3919,7 +3919,7 @@ check_combat_eligibility:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$3F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -4191,7 +4191,7 @@ configure_input:
    INY
    STA   (FP),Y
 .cond_end@38:
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
    CLC
    ADC   #$01
@@ -4279,7 +4279,7 @@ configure_input:
    INY
    STA   (FP),Y
 .cond_end@40:
-   LDY   #$2E
+   DEY
    LDA   (FP),Y
    LDY   #$30
    STA   (FP),Y
@@ -4576,7 +4576,7 @@ menu_check_attack:
    RTS
 .if_end@41:
    LDA   #<ATTACK_DIR_TABLE
-   LDY   #$02
+   INY
    STA   (FP),Y
    LDA   #>ATTACK_DIR_TABLE
    INY
@@ -5022,7 +5022,7 @@ settings_speed_up:
    ASL
    LDA   #$00
    ROL
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5363,7 +5363,7 @@ format_slot_number:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5682,7 +5682,7 @@ slot_inc:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5762,7 +5762,7 @@ slot_dec:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7044,7 +7044,7 @@ verify_game_disk:
    INY
    STA   (FP),Y
 .or_end@53:
-   LDY   #$17
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -7090,7 +7090,7 @@ verify_game_disk:
    INY
    STA   (FP),Y
 .or_end@51:
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
@@ -7183,7 +7183,7 @@ wait_keypress:
 .lnot_true@105:
    LDA   #$01
 .lnot_end@106:
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7308,7 +7308,7 @@ ensure_game_disk:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$02
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -7518,7 +7518,7 @@ write_disk_signature:
 .lnot_true@109:
    LDA   #$01
 .lnot_end@110:
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7876,7 +7876,7 @@ setup_slot_iob:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7939,7 +7939,7 @@ setup_slot_iob:
    LDY   #$10
    STA   (FP),Y
 .cond_end@58:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
@@ -8250,7 +8250,7 @@ advance_sector:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8483,7 +8483,7 @@ transfer_game_data:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -8673,7 +8673,7 @@ continue_game:
    ASL
    LDA   #$00
    ROL
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8839,7 +8839,7 @@ save_game:
    ASL
    LDA   #$00
    ROL
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8874,7 +8874,7 @@ save_game:
    RTS
 .if_end@67:
    LDA   scenario_init_flag
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -9108,7 +9108,7 @@ format_scenario_disk:
 .lnot_true@127:
    LDA   #$01
 .lnot_end@128:
-   LDY   #$02
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -9186,7 +9186,7 @@ format_scenario_disk:
    INY
    STA   (FP),Y
 .or_end@72:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y

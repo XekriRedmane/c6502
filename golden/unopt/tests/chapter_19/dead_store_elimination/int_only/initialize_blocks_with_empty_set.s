@@ -133,7 +133,7 @@ main:
 .cmp_true@1:
    LDA   #$01
 .cmp_end@2:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

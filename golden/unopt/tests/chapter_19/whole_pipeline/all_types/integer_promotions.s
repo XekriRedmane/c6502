@@ -76,7 +76,7 @@ target:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -159,7 +159,7 @@ target:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$23
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -301,7 +301,7 @@ target:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$43
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -384,7 +384,7 @@ target:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$55
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -595,7 +595,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$6D
+   INY
    LDA   (FP),Y
    TAX
    INY

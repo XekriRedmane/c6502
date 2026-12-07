@@ -37,11 +37,11 @@ callee:
 
    CLC
    ADC   __zpabi_callee__b_0
-   PHA
+   TAY
    TXA
    ADC   __zpabi_callee__b_1
    TAX
-   PLA
+   TYA
    RTS
 
 target:

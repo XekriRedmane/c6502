@@ -17,7 +17,6 @@ __local_main__1	EQU	$89
 __local_main__2	EQU	$8A
 __local_main__m_1	EQU	$8B
 __local_main__m_0	EQU	$8C
-__local_main__3	EQU	$8D
 __local_f0__compound_literal_1	EQU	$90
 __local_f0__q	EQU	$91
 __local_f0__ps_1	EQU	$92
@@ -67,11 +66,11 @@ f2:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   PHA
+   TAY
    LDA   __local_f2__p0
    ORA   #$01
    STA   HARGS+2
-   PLA
+   TYA
    STA   HARGS+3
    LDA   g0
    STA   HARGS
@@ -270,7 +269,7 @@ f0:
    LDA   __local_f0__l0_0
    SEC
    SBC   #$07
-   PHA
+   TAY
    LDA   __local_f0__l0_1
    SBC   #$00
    TAX
@@ -278,7 +277,7 @@ f0:
    STA   __zpabi_f1__pp_0
    LDA   #>__local_f0__box1
    STA   __zpabi_f1__pp_1
-   PLA
+   TYA
    JSR   f1
    LDA   __local_f0__it_1
    BMI   .sx_neg@14
@@ -407,23 +406,23 @@ main:
    LDA   __local_main__m_0
    CLC
    ADC   __local_main__m_1
-   PHA
+   TAY
    LDA   #$00
    ADC   __local_main__2
-   STA   __local_main__2
+   TAX
    LDA   #$00
    ADC   __local_main__1
-   STA   __local_main__3
+   PHA
    LDA   #$00
    ADC   __local_main__0
    STA   __local_main__m_0
-   PLA
+   TYA
    EOR   g0
    STA   __local_main__m_1
-   LDA   __local_main__2
+   TXA
    EOR   g0+1
    STA   __local_main__2
-   LDA   __local_main__3
+   PLA
    STA   HARGS+2
    LDA   __local_main__m_0
    STA   HARGS+3
@@ -436,11 +435,11 @@ main:
    JSR   asr32
    LDA   __local_main__m_1
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

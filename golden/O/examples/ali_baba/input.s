@@ -1142,12 +1142,12 @@ check_combat_eligibility:
    LDY   #$06
    LDA   (ENTITY_PTR),Y
    AND   #$3F
-   PHA
+   TAX
    DEY
    LDA   (ENTITY_PTR),Y
    AND   #$1F
    STA   __local_check_combat_eligibility__0
-   PLA
+   TXA
    CMP   __local_check_combat_eligibility__0
    BCC   .if_end@34
    RTS

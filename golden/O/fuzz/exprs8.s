@@ -80,7 +80,7 @@ check:
    STA   __local_check__v2
    LDA   __zpabi_check__v4_0
    AND   __local_check__2
-   PHA
+   TAY
    LDA   __zpabi_check__v4_1
    AND   __local_check__1
    STA   __local_check__1
@@ -90,7 +90,7 @@ check:
    TXA
    AND   __local_check__v2
    STA   __local_check__v2
-   PLA
+   TYA
    ORA   __local_check__1
    ORA   __local_check__0
    ORA   __local_check__v2

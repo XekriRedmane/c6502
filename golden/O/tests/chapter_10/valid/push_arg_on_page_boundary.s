@@ -30,11 +30,11 @@ foo:
    LDA   __zpabi_foo__g_0
    CLC
    ADC   #$01
-   PHA
+   TAY
    LDA   __zpabi_foo__g_1
    ADC   #$00
    TAX
-   PLA
+   TYA
    RTS
 
 main:

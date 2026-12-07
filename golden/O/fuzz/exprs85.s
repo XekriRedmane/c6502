@@ -185,7 +185,7 @@ check:
    LDA   __local_check__v2
 .vthread@0:
    ORA   __zpabi_check__v1_0
-   PHA
+   TAY
    LDA   __zpabi_check__v1_0
    SEC
    SBC   #$01
@@ -200,7 +200,7 @@ check:
    LDA   #$00
    SBC   __local_check__0
    STA   __local_check__0
-   PLA
+   TYA
    AND   __local_check__1
    STA   __local_check__1
    LDA   __zpabi_check__v1_1

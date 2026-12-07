@@ -58,7 +58,6 @@ __local_f3__1	EQU	$AA
 __local_ssum__t_0	EQU	$AA
 __local_f3__2	EQU	$AB
 __local_f3__p0_1	EQU	$AC
-__local_ssum__1	EQU	$AC
 __local_f3__3	EQU	$AD
 __local_ssum__2	EQU	$AD
 __local_f3__p0_0	EQU	$AE
@@ -111,15 +110,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   PHA
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   PLA
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -144,11 +143,11 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   PHA
+   TAY
    CLC
    ADC   g0
    STA   g0
-   PLA
+   TYA
    JMP   ssum
 
 f4:
@@ -192,11 +191,11 @@ f3:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   PHA
+   TAY
    LDA   g0
    AND   __local_f3__p0_0
    STA   __local_f3__2
-   PLA
+   TYA
    AND   __local_f3__p0_1
    STA   __local_f3__1
    LDA   g0
@@ -239,13 +238,13 @@ f3:
    LDA   __local_f3__3
    CLC
    ADC   __zpabi_f3__py
-   PHA
+   TAY
    LDA   #$00
    ADC   #$00
-   STA   __local_f3__0
-   PLA
+   TAX
+   TYA
    CMP   __local_f3__3
-   LDA   __local_f3__0
+   TXA
    SBC   #$00
    BVC   .cmp_novf@7
    EOR   #$80
@@ -287,12 +286,12 @@ f2:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   PHA
+   TAY
    LDA   g0
    CLC
    ADC   __zpabi_f2__p0_0
    STA   __local_f2__3
-   PLA
+   TYA
    ADC   __zpabi_f2__p0_1
    STA   __local_f2__2
    LDA   g0
@@ -362,7 +361,7 @@ f2:
    STA   __local_f2__box3+1
    LDA   __local_f2__2
    ORA   __local_f2__p1_0
-   PHA
+   TAY
    LDA   __zpabi_f2__p0_0
    CMP   #$01
    LDA   __zpabi_f2__p0_1
@@ -375,7 +374,7 @@ f2:
    LDA   #>__local_f2__box3
    STA   __zpabi_f3__pp_1
    LDX   __local_f2__p1_1
-   PLA
+   TYA
    JSR   f3
    LDA   __local_f2__p1_0
    RTS
@@ -441,11 +440,11 @@ f1:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   PHA
+   TAY
    LDA   __zpabi_f1__p1_0
    ORA   #$01
    STA   HARGS+2
-   PLA
+   TYA
    STA   HARGS+3
    LDA   __zpabi_f1__p2_0
    STA   HARGS
@@ -572,7 +571,7 @@ f0:
 .sx_neg@39:
    LDA   #$FF
 .sx_done@40:
-   PHA
+   TAY
    LDA   __local_f0__l1_0
    SEC
    SBC   __local_f0__5
@@ -583,7 +582,7 @@ f0:
    LDA   g0
    EOR   __local_f0__1
    STA   __local_f0__4
-   PLA
+   TYA
    EOR   __local_f0__0
    STA   __local_f0__3
    LDA   #$00
@@ -689,11 +688,11 @@ f0:
    STA   __local_f0__it_1
    LDA   __local_f0__5
    ASL
-   PHA
+   TAY
    LDA   #$00
    STA   __local_f0__2
    ROL   __local_f0__2
-   PLA
+   TYA
    CLC
    ADC   __local_f0__5
    BCC   .carry_inc@1
@@ -767,11 +766,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

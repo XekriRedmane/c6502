@@ -243,14 +243,14 @@ f0:
    LDA   #$FF
 .sx_done@22:
    STA   __zpabi_f1__p0_2
-   PHA
+   TAY
    LDA   __zpabi_f1__p0_0
    CMP   #$02
    LDA   #$00
    SBC   #$00
    LDA   __zpabi_f1__p0_2
    SBC   #$00
-   PLA
+   TYA
    SBC   #$00
    LDA   __zpabi_f0__py
    ADC   #$00

@@ -277,16 +277,16 @@ check:
    BPL   .sx_done@22
    LDA   #$FF
 .sx_done@22:
-   PHA
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   __local_check__2
    CLC
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   PLA
+   TYA
    SBC   #$00
-   LDA   __local_check__0
+   TXA
    SBC   #$00
    LDA   #$00
    ROL

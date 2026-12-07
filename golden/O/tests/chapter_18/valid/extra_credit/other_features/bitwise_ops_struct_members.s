@@ -14,7 +14,6 @@ __local_main__8	EQU	$88
 __local_main__9	EQU	$89
 __local_main__10	EQU	$8A
 __local_main__11	EQU	$8B
-__local_main__12	EQU	$8C
 __local_main__i	EQU	$9B
 
 ; @zp-link-meta-begin
@@ -57,8 +56,8 @@ main:
    BPL   .sx_done@2
    LDA   #$FF
 .sx_done@2:
+   TAX
    PHA
-   STA   __local_main__12
    STA   __local_main__11
    STA   __local_main__10
    STA   __local_main__9
@@ -72,10 +71,10 @@ main:
    TYA
    EOR   #$86
    STA   __local_main__6
-   PLA
+   TXA
    EOR   #$01
    STA   __local_main__5
-   LDA   __local_main__12
+   PLA
    EOR   __local_main__4
    STA   __local_main__4
    LDA   __local_main__11

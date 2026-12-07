@@ -47,7 +47,7 @@ check:
    STY   __local_check__v1
    LDA   __zpabi_check__v5_0
    ORA   __zpabi_check__v0_0
-   PHA
+   TAY
    LDA   __zpabi_check__v5_1
    ORA   __zpabi_check__v0_1
    STA   __local_check__0
@@ -57,7 +57,7 @@ check:
    LDA   __zpabi_check__v5_3
    ORA   __zpabi_check__v0_3
    STA   __local_check__fail_1
-   PLA
+   TYA
    ORA   __local_check__0
    ORA   __local_check__fail_0
    ORA   __local_check__fail_1

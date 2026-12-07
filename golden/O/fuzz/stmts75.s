@@ -36,7 +36,6 @@ __local_f12__4	EQU	$94
 __local_f12__5	EQU	$95
 __local_f12__l15	EQU	$96
 __local_f12__6	EQU	$97
-__local_mix__1	EQU	$9A
 __local_mix__2	EQU	$9B
 
 ; @zp-link-meta-begin
@@ -98,19 +97,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -386,8 +385,8 @@ f12:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
+   TAX
    PHA
-   STA   __local_f12__3
    STA   __local_f12__w18
    LDY   #$00
    LDA   (gp11),Y
@@ -405,10 +404,10 @@ f12:
    CLC
    ADC   __local_f12__2
    STA   __local_f12__5
-   PLA
+   TXA
    ADC   __zpabi_mix__v_1
    STA   __local_f12__4
-   LDA   __local_f12__3
+   PLA
    ADC   __local_f12__0
    STA   __local_f12__3
    LDA   __local_f12__w18
@@ -510,8 +509,8 @@ f12:
    LDA   #$FF
 .sx_done@23:
    STA   __zpabi_mix__v_1
-   PHA
-   STA   __local_f12__l13
+   TAY
+   TAX
    LDA   __local_f12__2
    SEC
    SBC   g1
@@ -519,10 +518,10 @@ f12:
    LDA   __zpabi_mix__v_1
    SBC   g1+1
    STA   __zpabi_mix__v_1
-   PLA
+   TYA
    SBC   g1+2
    STA   __zpabi_mix__v_2
-   LDA   __local_f12__l13
+   TXA
    SBC   g1+3
    JSR   fin0@run2
    INC   __local_f12__w18
@@ -545,19 +544,19 @@ f12:
 .sx_neg@26:
    LDA   #$FF
 .sx_done@27:
+   TAY
+   TAX
    PHA
-   STA   __local_f12__w18
-   STA   __local_f12__2
    STA   __zpabi_mix__v_1
    STA   __local_f12__0
    STA   __local_f12__l13
    LDA   __local_f12__4
    SBC   #$01
+   TYA
+   SBC   #$00
+   TXA
+   SBC   #$00
    PLA
-   SBC   #$00
-   LDA   __local_f12__w18
-   SBC   #$00
-   LDA   __local_f12__2
    SBC   #$00
    LDA   __zpabi_mix__v_1
    SBC   #$00
@@ -770,7 +769,7 @@ main:
    LDA   #$FF
    CLC
    ADC   HARGS+9
-   PHA
+   TAY
    LDA   #$FF
    ADC   HARGS+10
    STA   __local_main__6
@@ -792,7 +791,7 @@ main:
    LDA   #$00
    ADC   HARGS+16
    STA   __local_main__0
-   PLA
+   TYA
    ORA   __local_main__6
    ORA   __local_main__5
    ORA   __local_main__4

@@ -42,7 +42,6 @@ __local_f2__box3	EQU	$9D
 __local_ssum__t_1	EQU	$A0
 __local_f3__1	EQU	$A1
 __local_ssum__t_0	EQU	$A1
-__local_ssum__1	EQU	$A3
 __local_ssum__2	EQU	$A4
 __local_ssum__s_0	EQU	$A5
 __local_ssum__s_1	EQU	$A6
@@ -92,15 +91,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   PHA
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   PLA
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -125,11 +124,11 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   PHA
+   TAY
    CLC
    ADC   g0
    STA   g0
-   PLA
+   TYA
    JMP   ssum
 
 f3:
@@ -239,14 +238,14 @@ f2:
    EOR   __local_f2__0
    CLC
    ADC   __local_f2__box3
-   PHA
+   TAY
    LDA   __local_f2__3
    ADC   __local_f2__box3+1
-   STA   __local_f2__0
-   PLA
+   TAX
+   TYA
    ORA   #$01
    STA   HARGS+2
-   LDA   __local_f2__0
+   TXA
    STA   HARGS+3
    LDA   __local_f2__p0
    STA   HARGS
@@ -439,11 +438,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

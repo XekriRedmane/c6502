@@ -251,11 +251,11 @@ make_struct_outermost:
    LDA   __local_make_struct_outermost__seed_0
    CLC
    ADC   #$01
-   PHA
+   TAY
    LDA   __local_make_struct_outermost__seed_1
    ADC   #$00
    TAX
-   PLA
+   TYA
    JSR   make_struct_outer
    LDY   __local_make_struct_outermost__10
    STY   DPTR
@@ -269,7 +269,7 @@ make_struct_outermost:
    LDA   __local_make_struct_outermost__seed_0
    CLC
    ADC   #$05
-   PHA
+   TAY
    LDA   __local_make_struct_outermost__10
    CLC
    ADC   #$04
@@ -277,7 +277,7 @@ make_struct_outermost:
    LDA   __local_make_struct_outermost__11
    ADC   #$00
    STA   __local_make_struct_outermost__9
-   PLA
+   TYA
    LDY   #$00
    STA   (__local_make_struct_outermost__8),Y
    LDA   __local_make_struct_outermost__seed_0

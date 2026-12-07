@@ -506,7 +506,7 @@ test_array_of_union_pointers:
    STA   __zpabi_calloc__nmemb_0
    LDA   #$08
    JSR   test_array_of_union_pointers@run1
-   PHA
+   TAY
    LDA   __local_test_array_of_union_pointers__i
    ASL
    STA   __local_test_array_of_union_pointers__6
@@ -516,7 +516,7 @@ test_array_of_union_pointers:
    LDA   #>__local_test_array_of_union_pointers__ptr_arr
    ADC   #$00
    STA   __local_test_array_of_union_pointers__1
-   PLA
+   TYA
    LDY   #$00
    STA   (__local_test_array_of_union_pointers__0),Y
    TXA

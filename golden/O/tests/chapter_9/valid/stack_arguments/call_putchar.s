@@ -40,11 +40,11 @@ foo:
    PLA
    CLC
    ADC   __zpabi_foo__g_0
-   PHA
+   TAY
    LDA   __local_foo__a_1
    ADC   __zpabi_foo__g_1
    TAX
-   PLA
+   TYA
    RTS
 
 main:

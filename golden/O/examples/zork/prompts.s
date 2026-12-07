@@ -297,11 +297,11 @@ get_prompted_number_from_user:
    LDA   #$FF
    STA   INVFLG
    JSR   RDKEY
-   PHA
+   TAX
    LDA   #$19
    STA   CH
    JSR   CLREOL
-   PLA
+   TXA
    CMP   #$8D
    BNE   .if_end@0
    LDX   __local_get_prompted_number_from_user__1
@@ -376,11 +376,11 @@ please_insert_save_diskette:
    BNE   .loop@3_start
    LDA   prompts+47
    AND   #$07
-   PHA
+   TAY
    LSR
    LSR
    STA   __local_please_insert_save_diskette__1
-   PLA
+   TYA
    ROR
    ROR
    ROR

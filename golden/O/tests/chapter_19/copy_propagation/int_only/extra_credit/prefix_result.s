@@ -32,11 +32,11 @@ callee:
 
    CLC
    ADC   __zpabi_callee__b_0
-   PHA
+   TAY
    TXA
    ADC   __zpabi_callee__b_1
    TAX
-   PLA
+   TYA
    RTS
 
 f:
@@ -83,11 +83,11 @@ target:
    PLA
    CLC
    ADC   HARGS+4
-   PHA
+   TAY
    LDA   __local_target__2
    ADC   HARGS+5
    TAX
-   PLA
+   TYA
    RTS
 
 main:

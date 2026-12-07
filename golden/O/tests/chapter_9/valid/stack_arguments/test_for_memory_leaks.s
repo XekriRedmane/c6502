@@ -48,11 +48,11 @@ lots_of_args:
    LDA   __zpabi_lots_of_args__l_0
    CLC
    ADC   __zpabi_lots_of_args__o_0
-   PHA
+   TAY
    LDA   __zpabi_lots_of_args__l_1
    ADC   __zpabi_lots_of_args__o_1
    TAX
-   PLA
+   TYA
    RTS
 
 main:

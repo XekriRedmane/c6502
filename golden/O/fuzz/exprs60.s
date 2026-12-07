@@ -99,21 +99,21 @@ check:
    STA   __local_check__4
    LDA   __local_check__v3
    EOR   #$FF
-   PHA
+   TAY
    LDA   __local_check__4
    EOR   #$FF
-   STA   __local_check__0
-   PLA
+   TAX
+   TYA
    EOR   #$FF
-   PHA
-   LDA   __local_check__0
+   TAY
+   TXA
    EOR   #$FF
-   STA   __local_check__0
-   PLA
+   TAX
+   TYA
    SEC
    SBC   __local_check__v0_0
    STA   __local_check__1
-   LDA   __local_check__0
+   TXA
    SBC   __local_check__v0_1
    BNE   .jcmp_skip@4
    LDA   __local_check__1
@@ -166,7 +166,7 @@ check:
    STA   __local_check__0
    LDA   __zpabi_check__v5_0
    ORA   __local_check__2
-   PHA
+   TAY
    LDA   __zpabi_check__v5_1
    STA   __local_check__2
    LDA   __zpabi_check__v5_2
@@ -175,7 +175,7 @@ check:
    LDA   __zpabi_check__v5_3
    ORA   __local_check__0
    STA   __local_check__0
-   PLA
+   TYA
    ORA   __local_check__2
    ORA   __local_check__1
    ORA   __local_check__0

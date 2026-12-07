@@ -201,10 +201,10 @@ check:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   PHA
+   TAY
    CMP   #$01
    SBC   #$00
-   PLA
+   TYA
    SBC   #$00
    BVC   .cmp_novf@20
    EOR   #$80
@@ -225,10 +225,10 @@ check:
    LDA   __zpabi_check__v4_0
    CLC
    ADC   __zpabi_check__v2
-   PHA
+   TAY
    LDA   __zpabi_check__v4_1
    ADC   __local_check__6
-   STA   __local_check__1
+   TAX
    LDA   #$01
    CMP   __local_check__v0_0
    LDA   #$00
@@ -238,9 +238,9 @@ check:
    LDA   #$00
    ROL
    STA   __local_check__0
-   PLA
+   TYA
    CMP   __local_check__0
-   LDA   __local_check__1
+   TXA
    SBC   #$00
    BCS   .if_end@5
    LDA   __local_check__fail_0

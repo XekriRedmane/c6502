@@ -323,7 +323,7 @@ shifted_pixels:
 compute_shifted_sprite:
    SUBROUTINE
 
-   PHA
+   TAY
    STX   __local_compute_shifted_sprite__shift
    LDA   #<PIXEL_SHIFT_TABLE
    CLC
@@ -331,7 +331,7 @@ compute_shifted_sprite:
    LDA   #>PIXEL_SHIFT_TABLE
    ADC   __local_compute_shifted_sprite__shift
    STA   __local_compute_shifted_sprite__3
-   PLA
+   TYA
    CLC
    STA   __local_compute_shifted_sprite__data
    LDA   #$00
@@ -388,7 +388,7 @@ compute_shifted_sprite:
 draw_sprite:
    SUBROUTINE
 
-   PHA
+   TAY
    STX   __local_draw_sprite__page
    LDX   GAME_ROWNUM
    LDA   SCREEN_ROW_TABLE,X
@@ -403,7 +403,7 @@ draw_sprite:
    STA   __local_draw_sprite__4
    LDA   PIXEL_MASK1,X
    STA   __local_draw_sprite__3
-   PLA
+   TYA
    JSR   compute_shifted_sprite
    LDA   #$00
    STA   __local_draw_sprite__i

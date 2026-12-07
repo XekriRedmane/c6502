@@ -52,14 +52,14 @@ check:
    STA   __local_check__1
    LDA   v5
    ORA   v0
-   PHA
+   TAY
    LDA   v5+1
    ORA   v0+1
-   STA   __local_check__r
-   PLA
+   TAX
+   TYA
    CLC
    SBC   __local_check__4
-   LDA   __local_check__r
+   TXA
    SBC   #$00
    LDA   v0+2
    SBC   __local_check__2
@@ -147,10 +147,10 @@ check:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   PHA
+   TAY
    LDA   v3
    CMP   v2
-   PLA
+   TYA
    SBC   #$00
    BVC   .cmp_novf@11
    EOR   #$80

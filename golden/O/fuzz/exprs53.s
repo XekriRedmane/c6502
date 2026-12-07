@@ -96,15 +96,15 @@ check:
    BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
+   TAX
    PHA
-   STA   __local_check__0
    LDA   __local_check__3
    CMP   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
-   PLA
+   TXA
    SBC   __zpabi_check__v5_2
-   LDA   __local_check__0
+   PLA
    SBC   __zpabi_check__v5_3
    BCS   .if_end@3
    LDA   __local_check__fail_0
@@ -304,15 +304,15 @@ check:
    BPL   .sx_done@19
    LDA   #$FF
 .sx_done@19:
-   PHA
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   __local_check__2
    CMP   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
-   PLA
+   TYA
    SBC   __zpabi_check__v5_2
-   LDA   __local_check__0
+   TXA
    SBC   __zpabi_check__v5_3
    LDA   #$00
    ROL

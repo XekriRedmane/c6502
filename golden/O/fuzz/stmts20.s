@@ -31,7 +31,6 @@ __local_f17__6	EQU	$91
 __local_f17__7	EQU	$92
 __local_f10__l13	EQU	$93
 __local_f10__0	EQU	$94
-__local_mix__1	EQU	$94
 __local_mix__2	EQU	$95
 
 ; @zp-link-meta-begin
@@ -93,19 +92,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -248,14 +247,14 @@ f17:
    SUBROUTINE
 
    LDA   g1
-   PHA
+   TAY
    LDA   g1+1
    LDA   g3
    AND   #$01
    STA   g3
    LDA   #$00
    STA   g3+1
-   PLA
+   TYA
    AND   g3
    JSR   f17@run2
    LDA   #$80
@@ -353,12 +352,12 @@ f22:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   PHA
+   TAY
    LDA   __zpabi_mix__v_0
    CLC
    ADC   g3
    STA   __zpabi_mix__v_0
-   PLA
+   TYA
    ADC   g3+1
    ORA   __zpabi_mix__v_0
    BEQ   .and_false@2

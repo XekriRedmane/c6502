@@ -96,7 +96,7 @@ check:
 .if_end@5:
    LDA   v1
    EOR   v1
-   PHA
+   TAY
    LDA   v1+1
    EOR   v1+1
    STA   __local_check__r_0
@@ -109,7 +109,7 @@ check:
    LDA   v1+4
    EOR   v1+4
    STA   __local_check__r_3
-   PLA
+   TYA
    ORA   __local_check__r_0
    ORA   __local_check__r_1
    ORA   __local_check__r_2
@@ -176,7 +176,7 @@ check:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   PHA
+   TAY
    LDA   v5
    CLC
    SBC   #$01
@@ -199,7 +199,7 @@ check:
    LDA   v2
    EOR   __local_check__r_2
    STA   __local_check__r_2
-   PLA
+   TYA
    EOR   __local_check__r_3
    CMP   #$80
    BNE   .jcmp_skip@12

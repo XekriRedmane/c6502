@@ -55,11 +55,11 @@ add_chars:
    STX   __local_add_chars__c2
    CLC
    ADC   __local_add_chars__c2
-   PHA
+   TAY
    LDA   #$00
    ADC   #$00
    TAX
-   PLA
+   TYA
    RTS
 
 divide_chars:
@@ -124,11 +124,11 @@ sub_char_from_pointer:
    LDA   __local_sub_char_from_pointer__ptr_0
    SEC
    SBC   __local_sub_char_from_pointer__idx
-   PHA
+   TAY
    TXA
    SBC   __local_sub_char_from_pointer__0
    TAX
-   PLA
+   TYA
    RTS
 
 and_char:

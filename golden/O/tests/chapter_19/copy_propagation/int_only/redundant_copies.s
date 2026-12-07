@@ -22,11 +22,11 @@ target:
    LDA   __zpabi_target__y_0
    CLC
    ADC   __zpabi_target__y_0
-   PHA
+   TAY
    LDA   __zpabi_target__y_1
    ADC   __zpabi_target__y_1
    TAX
-   PLA
+   TYA
    RTS
 
 main:

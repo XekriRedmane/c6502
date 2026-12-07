@@ -48,12 +48,12 @@ validate_struct_array:
    ROL
    ASL   __local_validate_struct_array__2
    ROL
-   PHA
+   TAY
    LDA   __local_validate_struct_array__2
    SEC
    SBC   __local_validate_struct_array__i_0
    STA   __local_validate_struct_array__1
-   PLA
+   TYA
    SBC   __local_validate_struct_array__i_1
    STA   __local_validate_struct_array__0
    LDA   __local_validate_struct_array__struct_array_0

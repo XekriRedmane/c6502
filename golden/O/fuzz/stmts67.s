@@ -41,20 +41,17 @@ __local_f20__p21	EQU	$98
 __local_f26__w33	EQU	$98
 __local_f20__3	EQU	$99
 __local_f26__4	EQU	$99
-__local_f20__4	EQU	$9A
 __local_f26__6	EQU	$9B
 __local_f10__0	EQU	$A0
 __local_f10__1	EQU	$A1
 __local_f10__2	EQU	$A2
 __local_f10__3	EQU	$A3
-__local_f10__4	EQU	$A4
 __local_f10__9	EQU	$A9
 __local_f10__w19	EQU	$AA
 __local_f10__10	EQU	$AB
 __local_f10__w18	EQU	$AC
 __local_f10__l14	EQU	$AD
 __local_f10__11	EQU	$AE
-__local_mix__1	EQU	$B0
 __local_mix__2	EQU	$B1
 
 ; @zp-link-meta-begin
@@ -115,19 +112,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -387,9 +384,9 @@ f10:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
+   TAY
+   TAX
    PHA
-   STA   __local_f10__4
-   STA   __local_f10__3
    STA   __local_f10__2
    STA   __local_f10__1
    STA   __local_f10__0
@@ -398,11 +395,11 @@ f10:
    SBC   z4
    LDA   g3+1
    SBC   z4+1
-   PLA
+   TYA
    SBC   z4+2
-   LDA   __local_f10__4
+   TXA
    SBC   z4+3
-   LDA   __local_f10__3
+   PLA
    SBC   z4+4
    LDA   __local_f10__2
    SBC   z4+5
@@ -541,8 +538,8 @@ f20:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   PHA
-   STA   __local_f20__4
+   TAY
+   TAX
    LDA   g3
    CLC
    ADC   ga6+8
@@ -550,10 +547,10 @@ f20:
    LDA   g3+1
    ADC   ga6+9
    STA   __zpabi_f10__p11_1
-   PLA
+   TYA
    ADC   ga6+10
    STA   __zpabi_f10__p11_2
-   LDA   __local_f20__4
+   TXA
    ADC   ga6+11
    STA   __zpabi_f10__p11_3
    LDA   gs7+5
@@ -705,7 +702,7 @@ f26:
    STA   __local_f26__6
    LDA   g2+1
    SBC   #$00
-   PHA
+   TAY
    LDA   g2+2
    SBC   #$00
    STA   __local_f26__4
@@ -737,7 +734,7 @@ f26:
    LDX   __local_f26__1
    STX   g2+6
    STA   g2+7
-   PLA
+   TYA
    STA   g2+1
    STA   g3+1
 .case@16:

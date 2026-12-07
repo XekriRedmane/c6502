@@ -26,7 +26,6 @@ __local_main__1	EQU	$88
 __local_main__2	EQU	$89
 __local_main__l32	EQU	$8A
 __local_f11__l14	EQU	$8C
-__local_f16__0	EQU	$8C
 __local_f11__0	EQU	$8D
 __local_f16__p18	EQU	$8D
 __local_f11__1	EQU	$8E
@@ -41,7 +40,6 @@ __local_f11__5	EQU	$92
 __local_f16__l20_1	EQU	$92
 __local_f11__6	EQU	$93
 __local_f16__l20_0	EQU	$93
-__local_mix__1	EQU	$96
 __local_mix__2	EQU	$97
 
 ; @zp-link-meta-begin
@@ -100,19 +98,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -340,16 +338,16 @@ f16:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   PHA
-   STA   __local_f16__0
+   TAY
+   TAX
    LDA   __zpabi_f16__p19_0
    CLC
    SBC   __local_f16__l20_0
    LDA   __zpabi_f16__p19_1
    SBC   __local_f16__l20_1
-   PLA
+   TYA
    SBC   __local_f16__l20_2
-   LDA   __local_f16__0
+   TXA
    SBC   __local_f16__l20_3
    LDA   #$00
    ROL
@@ -363,11 +361,11 @@ f23:
    LDA   #$FF
    STA   __local_f23__l26
    LDA   g3
-   PHA
+   TAY
    CLC
    ADC   #$01
    STA   g3
-   PLA
+   TYA
    AND   #$07
    CMP   #$05
    BNE   .default@14
@@ -523,13 +521,13 @@ main:
    STA   __local_main__1
    STA   g1
    LDA   g3
-   PHA
+   TAY
    LSR
    LSR
    LSR
    LSR
    STA   __zpabi_mix__v_1
-   PLA
+   TYA
    ASL
    ASL
    ASL

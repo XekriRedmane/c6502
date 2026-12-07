@@ -38,8 +38,6 @@ __local_main__2	EQU	$95
 __local_main__3	EQU	$96
 __local_main__4	EQU	$97
 __local_main__5	EQU	$98
-__local_main__6	EQU	$99
-__local_main__7	EQU	$9A
 __local_main__m	EQU	$9C
 __local_f0__compound_literal_2	EQU	$A1
 __local_f0__compound_literal_0	EQU	$A3
@@ -230,19 +228,19 @@ f0:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   PHA
+   TAY
    STA   __zpabi_f2__p1_0
    AND   #$03
-   STA   __local_f0__compound_literal_2
+   TAX
    LDA   g1
    CMP   HARGS+9
    LDA   #$00
    SBC   HARGS+10
-   PLA
+   TYA
    SBC   HARGS+11
    LDA   __zpabi_f2__p1_0
    SBC   HARGS+12
-   LDA   __local_f0__compound_literal_2
+   TXA
    SBC   HARGS+13
    LDA   #$00
    ROL
@@ -557,26 +555,26 @@ main:
    LDA   __local_main__4
    CLC
    ADC   __local_main__3
-   PHA
+   TAY
    LDA   #$00
    ADC   __local_main__2
-   STA   __local_main__7
+   TAX
    LDA   #$00
    ADC   __local_main__1
-   STA   __local_main__6
+   PHA
    LDA   #$00
    ADC   __local_main__0
    STA   __local_main__5
    LDA   g0
    EOR   g1
    STA   __local_main__3
-   PLA
+   TYA
    EOR   __local_main__3
    STA   __local_main__3
-   LDA   __local_main__7
+   TXA
    EOR   g0+1
    STA   __local_main__2
-   LDA   __local_main__6
+   PLA
    EOR   g0+2
    STA   HARGS+2
    LDA   __local_main__5
@@ -591,11 +589,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g0:

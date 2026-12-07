@@ -224,24 +224,24 @@ f2:
    STA   __local_f2__0
    LDA   g1
    AND   __local_f2__p3_0
-   PHA
+   TAY
    LDA   g1+1
    AND   __local_f2__p3_1
-   STA   __local_f2__p3_1
+   TAX
    LDA   g1+2
    AND   __local_f2__1
-   STA   __local_f2__1
+   PHA
    LDA   g1+3
    AND   __local_f2__0
    STA   __local_f2__0
-   PLA
+   TYA
    CLC
    ADC   g0
    STA   __local_f2__3
-   LDA   __local_f2__p3_1
+   TXA
    ADC   g0+1
    STA   __local_f2__2
-   LDA   __local_f2__1
+   PLA
    ADC   g0+2
    STA   __local_f2__p3_0
    LDA   __local_f2__0
@@ -281,11 +281,11 @@ f1:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   PHA
+   TAY
    LDA   __local_f1__p0_0
    STA   HARGS
    STX   HARGS+1
-   PLA
+   TYA
    STA   HARGS+2
    STA   HARGS+3
    STA   HARGS+4

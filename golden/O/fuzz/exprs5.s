@@ -80,7 +80,7 @@ check:
    LSR
    TXA
    ROR
-   PHA
+   TAY
    LDA   __zpabi_check__v2_0
    AND   __zpabi_check__v3_0
    STA   __local_check__1
@@ -91,7 +91,7 @@ check:
    SEC
    SBC   __local_check__1
    STA   __local_check__1
-   PLA
+   TYA
    SBC   __local_check__0
    ORA   __local_check__1
    BEQ   .if_end@6

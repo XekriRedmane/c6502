@@ -143,10 +143,10 @@ check:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   PHA
+   TAY
    LDA   v4
    CMP   #$01
-   PLA
+   TYA
    SBC   #$00
    LDA   #$00
    ROL
@@ -212,8 +212,8 @@ check:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   PHA
-   STA   __local_check__r
+   TAY
+   TAX
    LDA   v4
    CLC
    ADC   #$A0
@@ -221,10 +221,10 @@ check:
    LDA   __local_check__1
    ADC   #$09
    STA   __local_check__3
-   PLA
+   TYA
    ADC   #$FB
    STA   __local_check__2
-   LDA   __local_check__r
+   TXA
    ADC   #$08
    STA   __local_check__1
    LDA   v5

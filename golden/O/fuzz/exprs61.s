@@ -70,9 +70,9 @@ check:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
+   TAY
+   TAX
    PHA
-   STA   __local_check__r_4
-   STA   __local_check__r_5
    STA   __local_check__r_6
    AND   #$7F
    STA   __local_check__fail
@@ -80,11 +80,11 @@ check:
    CMP   HARGS+9
    LDA   #$00
    SBC   HARGS+10
-   PLA
+   TYA
    SBC   HARGS+11
-   LDA   __local_check__r_4
+   TXA
    SBC   HARGS+12
-   LDA   __local_check__r_5
+   PLA
    SBC   HARGS+13
    LDA   __local_check__r_6
    SBC   HARGS+14
@@ -102,10 +102,10 @@ check:
    LSR
    LDA   __local_check__r_1
    ROR
-   PHA
+   TAY
    LDA   #$00
    ROR
-   PHA
+   TAX
    LDA   __local_check__r_5
    ROR
    PHA
@@ -117,10 +117,10 @@ check:
    PLA
    SBC   #$00
    STA   __local_check__r_4
-   PLA
+   TXA
    SBC   __local_check__r_1
    STA   __local_check__r_6
-   PLA
+   TYA
    SBC   __local_check__r_2
    STA   __local_check__fail
    LDA   __local_check__r_5
@@ -148,15 +148,15 @@ check:
    BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
+   TAY
    PHA
-   STA   __local_check__r_6
    LDA   v3
    CMP   v4
    TXA
    SBC   v4+1
-   PLA
+   TYA
    SBC   __local_check__r_2
-   LDA   __local_check__r_6
+   PLA
    SBC   __local_check__r_3
    BCC   .if_end@3
    LDA   __local_check__fail
@@ -198,8 +198,8 @@ check:
    LDA   #$FF
 .sx_done@10:
    STA   __local_check__r_6
+   TAY
    PHA
-   STA   __local_check__4
    STA   __local_check__3
    STA   __local_check__2
    AND   #$7F
@@ -235,10 +235,10 @@ check:
    PLA
    EOR   __local_check__r_0
    STA   __local_check__r_0
-   PLA
+   TYA
    EOR   __local_check__r_1
    STA   __local_check__r_1
-   LDA   __local_check__4
+   PLA
    EOR   __local_check__r_2
    STA   __local_check__r_2
    LDA   __local_check__3
@@ -249,11 +249,11 @@ check:
    STA   __local_check__r_4
    LDA   __local_check__1
    EOR   __local_check__r_5
-   PHA
+   TAY
    LDA   #$80
    ORA   __local_check__r_6
    STA   __local_check__r_6
-   PLA
+   TYA
    CMP   #$7F
    BNE   .jcmp_skip@11
    LDA   __local_check__r_4
@@ -312,10 +312,10 @@ check:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   PHA
+   TAY
    LDA   v2
    CMP   v4
-   PLA
+   TYA
    SBC   v4+1
    BVC   .cmp_novf@18
    EOR   #$80
@@ -331,10 +331,10 @@ check:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   PHA
+   TAY
    LDA   v2
    CMP   __local_check__r_4
-   PLA
+   TYA
    SBC   #$00
    BVC   .cmp_novf@21
    EOR   #$80

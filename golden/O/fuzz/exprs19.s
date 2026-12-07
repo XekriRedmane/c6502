@@ -117,8 +117,8 @@ check:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   PHA
-   STA   __local_check__r_3
+   TAY
+   TAX
    LDA   v3
    SEC
    SBC   v2
@@ -126,10 +126,10 @@ check:
    LDA   v3+1
    SBC   v2+1
    STA   __local_check__r_1
-   PLA
+   TYA
    SBC   v2+2
    STA   __local_check__r_2
-   LDA   __local_check__r_3
+   TXA
    SBC   v2+3
    LDX   __local_check__r_0
    STX   __local_check__3
@@ -304,9 +304,9 @@ check:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   PHA
+   TAY
    AND   #$7F
-   STA   __local_check__r_3
+   TAX
    LDA   v3
    SEC
    SBC   v2
@@ -314,10 +314,10 @@ check:
    LDA   v3+1
    SBC   v2+1
    STA   __local_check__r_1
-   PLA
+   TYA
    SBC   v2+2
    STA   __local_check__r_2
-   LDA   __local_check__r_3
+   TXA
    SBC   v2+3
    CMP   #$FF
    BNE   .jcmp_skip@18

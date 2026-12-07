@@ -40,11 +40,11 @@ main:
    LDA   #$FD
    LDY   #$FF
    ASL
-   PHA
+   TAX
    TYA
    ROL
    STA   __local_main__3
-   PLA
+   TXA
    CLC
    ADC   #$FD
    STA   __local_main__1

@@ -340,13 +340,13 @@ check:
    LDA   v3
    SEC
    SBC   v4
-   PHA
+   TAY
    LDA   v3+1
    SBC   v4+1
-   STA   __local_check__1
+   TAX
    LDA   v3+2
    SBC   v4+2
-   STA   __local_check__0
+   PHA
    LDA   v3+3
    SBC   v4+3
    STA   __local_check__r_0
@@ -360,11 +360,11 @@ check:
    SBC   __local_check__r_3
    AND   #$0F
    STA   __local_check__r_3
-   PLA
+   TYA
    CMP   #$FF
-   LDA   __local_check__1
+   TXA
    SBC   #$FF
-   LDA   __local_check__0
+   PLA
    SBC   #$00
    LDA   __local_check__r_0
    SBC   #$00
@@ -443,7 +443,7 @@ check:
    JSR   mul64
    LDA   v3
    AND   HARGS+16
-   PHA
+   TAY
    LDA   v3+1
    AND   HARGS+17
    STA   __local_check__1
@@ -462,7 +462,7 @@ check:
    LDA   v3+6
    AND   HARGS+22
    STA   __local_check__r_3
-   PLA
+   TYA
    ORA   __local_check__1
    ORA   __local_check__0
    ORA   __local_check__r_0

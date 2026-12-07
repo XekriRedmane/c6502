@@ -28,11 +28,11 @@ foo:
    TYA
    CLC
    ADC   #$01
-   PHA
+   TAY
    LDA   #$00
    ADC   #$00
    TAX
-   PLA
+   TYA
    RTS
 
 main:

@@ -45,7 +45,6 @@ __local_f9__1	EQU	$A1
 __local_f9__2	EQU	$A2
 __local_f9__3	EQU	$A3
 __local_f9__p11	EQU	$A5
-__local_mix__1	EQU	$A8
 __local_mix__2	EQU	$A9
 
 ; @zp-link-meta-begin
@@ -105,19 +104,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -302,10 +301,10 @@ f9:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   PHA
+   TAY
    LDA   ga5,X
    STA   g1
-   PLA
+   TYA
    STA   g1+1
    INC   __local_f9__i14
    LDA   __local_f9__i14
@@ -347,9 +346,9 @@ f9:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
+   TAY
+   TAX
    PHA
-   STA   __local_f9__3
-   STA   __local_f9__2
    LDA   gs6+1
    STA   __local_f9__1
    LDA   gs6+2
@@ -361,13 +360,13 @@ f9:
    LDA   __local_f9__p11
    AND   __local_f9__1
    STA   HARGS+8
-   PLA
+   TYA
    AND   __local_f9__i14
    STA   HARGS+9
-   LDA   __local_f9__3
+   TXA
    AND   __local_f9__0
    STA   HARGS+10
-   LDA   __local_f9__2
+   PLA
    AND   __local_f9__l13
    STA   HARGS+11
    RTS
@@ -377,7 +376,7 @@ f9:
    JMP   .loop@2_continue
 .loop@2_break:
    LDX   __local_f9__3
-   JMP   .loop@1_continue
+   BCS   .loop@1_continue
 .loop@1_break:
    LDA   g3
    ASL
@@ -446,11 +445,11 @@ f17:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   PHA
+   TAY
    LDA   __zpabi_f9__p10_0
    EOR   #$FF
    STA   __zpabi_f9__p10_0
-   PLA
+   TYA
    EOR   #$FF
    STA   __local_f17__0
    LDA   g3

@@ -84,18 +84,18 @@ target:
    PLA
    CLC
    ADC   __local_target__a_0
-   PHA
+   TAY
    LDA   __local_target__1
    ADC   __local_target__a_1
-   STA   __local_target__1
-   PLA
+   TAX
+   TYA
    SEC
    SBC   __local_target__3
-   PHA
-   LDA   __local_target__1
+   TAY
+   TXA
    SBC   __local_target__2
    TAX
-   PLA
+   TYA
    RTS
 
 main:

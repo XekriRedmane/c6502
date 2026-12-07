@@ -220,12 +220,12 @@ rec:
    AND   #$0F
    CLC
    ADC   __local_rec__2
-   PHA
+   TAY
    LDA   __local_rec__3
    ADC   #$00
    AND   #$03
    TAX
-   PLA
+   TYA
 
    ; epilogue
    PHA
@@ -527,14 +527,14 @@ main:
    JSR   f0
    LDA   g0
    EOR   g1
-   PHA
+   TAY
    LDA   #$00
    EOR   g1+1
-   STA   __local_main__2
-   PLA
+   TAX
+   TYA
    EOR   g2
    STA   __local_main__3
-   LDA   __local_main__2
+   TXA
    EOR   g2+1
    STA   __local_main__2
    LDA   #$00
@@ -564,11 +564,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g2:

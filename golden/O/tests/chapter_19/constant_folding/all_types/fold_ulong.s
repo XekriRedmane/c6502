@@ -310,7 +310,7 @@ main:
    LDA   HARGS+8
    CLC
    ADC   #$5C
-   PHA
+   TAY
    LDA   HARGS+9
    ADC   #$00
    STA   __local_main__7
@@ -332,7 +332,7 @@ main:
    LDA   #$00
    ADC   #$80
    STA   __local_main__0
-   PLA
+   TYA
    ORA   __local_main__7
    ORA   __local_main__6
    ORA   __local_main__5

@@ -39,10 +39,10 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   PHA
+   TAY
    LDA   v3
    CMP   v1
-   PLA
+   TYA
    SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80

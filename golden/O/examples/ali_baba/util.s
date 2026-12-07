@@ -616,24 +616,24 @@ get_mob_data:
 
    SEC
    SBC   #$01
-   PHA
+   TAY
    LSR
    LSR
    LSR
    LSR
    STA   __local_get_mob_data__0
-   PLA
+   TYA
    ASL
    ASL
    ASL
    ASL
    CLC
    ADC   LOCATIONS
-   PHA
+   TAY
    LDA   LOCATIONS+1
    ADC   __local_get_mob_data__0
    TAX
-   PLA
+   TYA
    RTS
 
 get_char_record:
@@ -665,11 +665,11 @@ get_char_record:
    LDA   #<LOCATIONS
    CLC
    ADC   __local_get_char_record__0
-   PHA
+   TAY
    LDA   #>LOCATIONS
    ADC   __local_get_char_record__1
    TAX
-   PLA
+   TYA
    RTS
 
 clamp_char_field:

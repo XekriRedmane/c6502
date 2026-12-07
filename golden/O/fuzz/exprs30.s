@@ -148,11 +148,11 @@ check:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   PHA
+   TAY
    LDA   v1
    CLC
    SBC   #$00
-   PLA
+   TYA
    SBC   #$00
    LDA   #$00
    ROL
@@ -161,16 +161,16 @@ check:
    BPL   .sx_done@12
    LDA   #$FF
 .sx_done@12:
-   PHA
-   STA   __local_check__r_3
+   TAY
+   TAX
    LDA   v5
    CLC
    SBC   v3
    LDA   #$00
    SBC   v3+1
-   PLA
+   TYA
    SBC   v3+2
-   LDA   __local_check__r_3
+   TXA
    SBC   v3+3
    LDA   __local_check__r_0
    ADC   #$00
@@ -184,8 +184,8 @@ check:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   PHA
-   STA   __local_check__r_3
+   TAY
+   TAX
    LDA   __local_check__r_0
    CLC
    ADC   v3
@@ -193,10 +193,10 @@ check:
    LDA   __local_check__r_1
    ADC   v3+1
    STA   __local_check__r_1
-   PLA
+   TYA
    ADC   v3+2
    STA   __local_check__r_2
-   LDA   __local_check__r_3
+   TXA
    ADC   v3+3
    CMP   #$22
    BNE   .jcmp_skip@15
@@ -265,15 +265,15 @@ check:
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
-   PHA
+   TAY
    LDA   v1
    CLC
    SBC   HARGS+6
-   PLA
+   TYA
    SBC   HARGS+7
    LDA   #$00
    ROL
-   PHA
+   TAY
    SEC
    LDA   #$00
    SBC   v2
@@ -281,7 +281,7 @@ check:
    LDA   #$00
    SBC   v2+1
    STA   __local_check__r_3
-   PLA
+   TYA
    CMP   __local_check__r_2
    LDA   #$00
    SBC   __local_check__r_3

@@ -287,15 +287,15 @@ main:
    STA   __zpabi_check_12_ints__h_1
    LDA   HARGS+8
    ASL
-   PHA
+   TAY
    LDA   HARGS+9
    ROL
-   STA   __local_main__1
-   PLA
+   TAX
+   TYA
    SEC
    SBC   #$05
    STA   __zpabi_check_12_ints__i_0
-   LDA   __local_main__1
+   TXA
    SBC   #$00
    STA   __zpabi_check_12_ints__i_1
    LDA   __local_main__9

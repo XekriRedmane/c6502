@@ -37,7 +37,9 @@ TEST_CASE("copied_y_index: a zero-page local array indexed with the counter in X
   CHECK(suite::contains(text, "STA   __local_fill__codes,X"));
   CHECK(suite::contains(text, "STA   __local_fill__codes+1,X"));
   CHECK(suite::contains(text, "LDA   __local_fill__codes,X"));
-  CHECK_FALSE(suite::contains(text, "TAY"));
+  for (const std::string& line : suite::function_body(text, "fill")) {
+    CHECK(line != "TAY");
+  }
 }
 
 TEST_CASE("copied_y_index: the array written through X reads back in both pipelines") {

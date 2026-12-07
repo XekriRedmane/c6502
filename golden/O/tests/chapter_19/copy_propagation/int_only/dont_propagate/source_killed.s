@@ -17,12 +17,12 @@ main:
    LDA   x
    STA   __local_main__y_0
    LDA   x+1
-   PHA
+   TAY
    LDA   #$04
    STA   x
    LDA   #$00
    STA   x+1
-   PLA
+   TYA
    BNE   .jcmp_skip@0
    LDA   __local_main__y_0
    CMP   #$0A

@@ -139,12 +139,12 @@ check:
    LDA   #$FF
 .sx_done@8:
    AND   #$03
-   PHA
+   TAY
    LDA   __local_check__2
    CMP   v5
    LDA   __local_check__3
    SBC   v5+1
-   PLA
+   TYA
    SBC   v5+2
    LDA   #$00
    ROL

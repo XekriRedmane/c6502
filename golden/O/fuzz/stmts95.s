@@ -19,7 +19,6 @@ __local_main__l17	EQU	$88
 __local_f12__0	EQU	$89
 __local_f12__1	EQU	$8A
 __local_f12__2	EQU	$8B
-__local_mix__1	EQU	$8C
 __local_f12__pp13	EQU	$8D
 __local_mix__2	EQU	$8D
 __local_f12__4	EQU	$8E
@@ -77,19 +76,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -293,7 +292,7 @@ f8:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   PHA
+   TAX
    LDY   #$00
    LDA   (gp7),Y
    STA   __zpabi_mix__v_0
@@ -303,7 +302,7 @@ f8:
    LDA   __local_f8__p9
    AND   __zpabi_mix__v_0
    STA   __zpabi_mix__v_0
-   PLA
+   TXA
    AND   __zpabi_mix__v_1
    STA   __zpabi_mix__v_1
    BMI   .sx_neg@18
@@ -555,13 +554,13 @@ main:
    LSR
    ROR   __local_main__0
    LSR
-   PHA
+   TAY
    ROR   __local_main__0
    STA   gs6+4
    LDA   __local_main__0
    STA   gs6+3
    STA   g2
-   PLA
+   TYA
    STA   g2+1
    LDA   g2
    LDA   g2+1

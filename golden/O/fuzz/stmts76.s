@@ -38,7 +38,6 @@ __local_f9__0	EQU	$94
 __local_f9__1	EQU	$95
 __local_f9__3	EQU	$97
 __local_f9__4	EQU	$98
-__local_mix__1	EQU	$9B
 __local_mix__2	EQU	$9C
 
 ; @zp-link-meta-begin
@@ -97,19 +96,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -409,11 +408,11 @@ f18:
    SBC   __local_f18__0
    JSR   fin0@run0
    LDA   g1
-   PHA
+   TAY
    LDX   g1+1
    LDA   g1+2
    LDA   g1+3
-   PLA
+   TYA
    RTS
 
 f27:
@@ -435,12 +434,12 @@ f27:
    STA   (__local_f27__pp28),Y
    LDA   gs6+8
    AND   #$81
-   PHA
+   TAX
    LDA   #$00
    JSR   f27@run4
    STY   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
-   PLA
+   TXA
    STA   gs6+8
    STY   __zpabi_mix__v_3
    STA   __zpabi_mix__v_0
@@ -460,7 +459,7 @@ f27:
    LDA   g1+1
    STA   __local_f27__3
    LDA   g1+2
-   PHA
+   TAY
    LDA   g1+3
    STA   __local_f27__pp28
    LDA   __local_f27__4
@@ -470,7 +469,7 @@ f27:
    LDA   __local_f27__3
    SBC   #$00
    STA   __local_f27__0
-   PLA
+   TYA
    SBC   #$00
    STA   __local_f27__2
    BCS   .carry_inc@2
@@ -495,11 +494,11 @@ f27:
    LDA   __local_f27__4
    CLC
    ADC   __local_f27__l32
-   PHA
+   TAY
    LDA   __local_f27__3
    ADC   __local_f27__1
    TAX
-   PLA
+   TYA
    RTS
 
 f27@run4:
@@ -558,12 +557,12 @@ main:
    BPL   .sx_done@12
    LDA   #$FF
 .sx_done@12:
-   PHA
+   TAX
    LDA   __zpabi_mix__v_3
    STA   g1
    TYA
    STA   g1+1
-   PLA
+   TXA
    STA   g1+2
    STA   g1+3
    LDA   g3
@@ -653,13 +652,13 @@ main:
    STA   __zpabi_mix__v_1
    LDA   __zpabi_mix__v_2
    ROR
-   PHA
+   TAX
    TYA
    ROR
    CLC
    ADC   __zpabi_mix__v_2
    STA   __zpabi_mix__v_2
-   PLA
+   TXA
    ADC   __zpabi_mix__v_3
    STA   __zpabi_mix__v_3
    LDA   __zpabi_mix__v_1

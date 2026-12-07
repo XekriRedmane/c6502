@@ -185,18 +185,18 @@ check:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   PHA
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   __local_check__v0_0
    EOR   __zpabi_check__v4_0
    STA   __local_check__3
    LDA   __local_check__v0_1
    EOR   __zpabi_check__v4_1
    STA   __local_check__2
-   PLA
+   TYA
    EOR   __zpabi_check__v4_2
    STA   __local_check__1
-   LDA   __local_check__0
+   TXA
    EOR   __zpabi_check__v4_3
    STA   __local_check__0
    LDA   __zpabi_check__v4_0

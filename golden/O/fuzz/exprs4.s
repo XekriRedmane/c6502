@@ -159,14 +159,14 @@ check:
    JSR   udivmod16
    LDA   __zpabi_check__v4
    ORA   __zpabi_check__v3_0
-   PHA
+   TAY
    LDA   __local_check__v0
    EOR   __zpabi_check__v3_0
    STA   __local_check__1
    LDA   #$00
    EOR   __zpabi_check__v3_1
    STA   __local_check__0
-   PLA
+   TYA
    CMP   __local_check__1
    LDA   __zpabi_check__v3_1
    SBC   __local_check__0

@@ -232,15 +232,15 @@ f3:
    STA   __local_f3__r_2
    LDA   __local_f3__2
    ASL
-   PHA
+   TAY
    LDA   __local_f3__r_2
    ROL
-   STA   __local_f3__1
-   PLA
+   TAX
+   TYA
    CLC
    ADC   __local_f3__2
    STA   __local_f3__r_1
-   LDA   __local_f3__1
+   TXA
    ADC   __local_f3__r_2
    ORA   __local_f3__r_1
    BEQ   .and_false@1

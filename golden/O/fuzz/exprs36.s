@@ -187,15 +187,15 @@ check:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   PHA
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   __zpabi_check__v4_0
    CMP   HARGS+8
    LDA   __zpabi_check__v4_1
    SBC   HARGS+9
-   PLA
+   TYA
    SBC   HARGS+10
-   LDA   __local_check__0
+   TXA
    SBC   HARGS+11
    BVC   .jcmp_novf@18
    EOR   #$80

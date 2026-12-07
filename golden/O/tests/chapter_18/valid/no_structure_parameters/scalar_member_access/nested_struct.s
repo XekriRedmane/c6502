@@ -605,11 +605,11 @@ test_static_arrow:
    LDA   @13.s_ptr
    CLC
    ADC   #$32
-   PHA
+   TAY
    LDA   @13.s_ptr+1
    ADC   #$00
    STA   __local_test_static_arrow__0
-   PLA
+   TYA
    LDY   #$0F
    STA   (@13.s_ptr),Y
    LDA   __local_test_static_arrow__0

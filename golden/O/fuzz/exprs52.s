@@ -188,7 +188,7 @@ check:
    LDA   #$FF
    SEC
    SBC   __zpabi_check__v1_0
-   PHA
+   TAY
    LDA   #$FF
    SBC   __zpabi_check__v1_1
    STA   __local_check__3
@@ -204,7 +204,7 @@ check:
    EOR   #$01
    STA   __local_check__0
    DEC   __local_check__0
-   PLA
+   TYA
    ORA   __local_check__3
    ORA   __local_check__2
    ORA   __local_check__1

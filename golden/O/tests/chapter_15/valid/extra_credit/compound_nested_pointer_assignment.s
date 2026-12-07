@@ -99,12 +99,12 @@ main:
    ROL
    ASL   __local_main__2
    ROL
-   PHA
+   TAY
    LDA   __local_main__2
    CLC
    ADC   __local_main__4
    STA   __local_main__1
-   PLA
+   TYA
    ADC   __local_main__5
    STA   __local_main__0
    LDA   __local_main__6

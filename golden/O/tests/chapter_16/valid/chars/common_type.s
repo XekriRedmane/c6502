@@ -119,10 +119,10 @@ char_lt_uchar:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   PHA
+   TAY
    LDA   __local_char_lt_uchar__c
    CMP   __local_char_lt_uchar__u
-   PLA
+   TYA
    SBC   #$00
    JMP   char_lt_int@tail0
 

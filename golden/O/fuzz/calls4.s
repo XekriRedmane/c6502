@@ -281,10 +281,10 @@ f3:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   PHA
+   TAY
    LDA   __local_f3__0
    CMP   g1
-   PLA
+   TYA
    SBC   g1+1
    BCC   .or_true@5
    LDA   #$00
@@ -544,11 +544,11 @@ f0:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   PHA
+   TAY
    LDA   g0
    ORA   #$01
    STA   HARGS+2
-   PLA
+   TYA
    STA   HARGS+3
    LDA   __zpabi_f0__p0_0
    STA   HARGS
@@ -654,15 +654,15 @@ main:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   PHA
-   STA   __local_main__5
+   TAY
+   TAX
    LDA   g0
    EOR   g1
    STA   __local_main__3
-   PLA
+   TYA
    EOR   g1+1
    STA   __local_main__2
-   LDA   __local_main__5
+   TXA
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__9
@@ -686,11 +686,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g1:

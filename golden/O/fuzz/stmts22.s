@@ -49,7 +49,6 @@ __local_f8__10	EQU	$A4
 __local_f8__11	EQU	$A5
 __local_f8__12	EQU	$A6
 __local_f8__13	EQU	$A7
-__local_mix__1	EQU	$A9
 __local_mix__2	EQU	$AA
 
 ; @zp-link-meta-begin
@@ -103,19 +102,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -283,13 +282,13 @@ f8:
    STA   __local_f8__i13
    LDA   __local_f8__13
    ASL
-   PHA
+   TAY
    LDA   __local_f8__12
    ROL
-   STA   __local_f8__1
+   TAX
    LDA   __local_f8__11
    ROL
-   STA   __local_f8__2
+   PHA
    LDA   __local_f8__10
    ROL
    STA   __local_f8__3
@@ -305,14 +304,14 @@ f8:
    LDA   __local_f8__i13
    ROL
    STA   __local_f8__7
-   PLA
+   TYA
    CLC
    ADC   __local_f8__13
    STA   gs6+2
-   LDA   __local_f8__1
+   TXA
    ADC   __local_f8__12
    STA   gs6+3
-   LDA   __local_f8__2
+   PLA
    ADC   __local_f8__11
    STA   gs6+4
    LDA   __local_f8__3
@@ -343,7 +342,7 @@ f8:
    LDA   __local_f8__l12
    CLC
    ADC   g1
-   PHA
+   TAY
    LDA   #$00
    ADC   g1+1
    STA   __zpabi_mix__v_1
@@ -365,7 +364,7 @@ f8:
    LDA   #$00
    ADC   g1+7
    STA   __local_f8__0
-   PLA
+   TYA
    ORA   __zpabi_mix__v_1
    ORA   __local_f8__5
    ORA   __local_f8__4
@@ -395,10 +394,10 @@ f8:
    JMP   .loop@4_start
 .loop@4_break:
    LDA   gs6+1
-   PHA
+   TAY
    SBC   #$01
    STA   gs6+1
-   PLA
+   TYA
    STA   g1
    LDA   #$00
    STA   g1+1
@@ -444,15 +443,15 @@ f8:
    BPL   .sx_done@11
    LDA   #$FF
 .sx_done@11:
-   PHA
-   STA   __local_f8__0
+   TAY
+   TAX
    LDA   g3
    ORA   __local_f8__7
    STA   __zpabi_mix__v_0
-   PLA
+   TYA
    ORA   __local_f8__5
    STA   __zpabi_mix__v_2
-   LDA   __local_f8__0
+   TXA
    ORA   __local_f8__4
    JSR   fin0@run3
 .switch@0_break:
@@ -591,7 +590,7 @@ main:
    ROR
    SEC
    SBC   __local_main__3
-   PHA
+   TAY
    LDA   __zpabi_mix__v_1
    SBC   __local_main__2
    TAX
@@ -601,7 +600,7 @@ main:
    STA   __zpabi_f8__p10_1
    STA   __zpabi_f8__p10_2
    STA   __zpabi_f8__p10_3
-   PLA
+   TYA
    JSR   f8
    LDA   g2
    AND   #$03

@@ -71,7 +71,7 @@ check:
    STA   __local_check__2
    LDA   #$00
    ADC   __zpabi_check__v2_1
-   PHA
+   TAY
    LDA   __zpabi_check__v3_0
    SEC
    SBC   __local_check__v4
@@ -79,7 +79,7 @@ check:
    LDA   __zpabi_check__v3_1
    SBC   __local_check__0
    STA   __local_check__0
-   PLA
+   TYA
    CMP   __local_check__0
    BNE   .thread@0
    LDA   __local_check__2

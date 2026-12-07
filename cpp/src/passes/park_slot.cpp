@@ -1,13 +1,17 @@
-// Keeps a byte that a function parks in one of its slots on the
-// hardware stack.
+// Keeps a byte that a function parks in one of its slots in Y, in X, or
+// on the hardware stack.
 //
-// The register allocator gives a byte that lives across a call a slot
-// of the function's pool, so the byte goes out with `STA slot` and comes
-// back with `LDA slot`, 4 bytes and 6 cycles. When A holds the byte at
-// both ends, `PHA` and `PLA` do the same in 2 bytes and 7 cycles. Each
-// flag the `PLA` sets is one the `LDA` set, and neither `STA` nor `PHA`
-// sets any. Once no instruction names the slot, the linker leaves it
-// out of the function's pool, which frees a byte of zero page as well.
+// The register allocator gives a byte that lives across a call, or
+// across code that needs A, a slot of the function's pool, so the byte
+// goes out with `STA slot` and comes back with `LDA slot`, 4 bytes and 6
+// cycles. When A holds the byte at both ends, `TAY` and `TYA` do the
+// same in 2 bytes and 4 cycles where nothing between them uses Y, and
+// `TAX` and `TXA` where nothing uses X. The `TAY` sets N and Z, which
+// the `STA` didn't, so they have to be dead after it. Otherwise `PHA`
+// and `PLA` take 2 bytes and 7 cycles. Each flag the `TYA` or `PLA` sets
+// is one the `LDA` set, and neither `STA` nor `PHA` sets any. Once no
+// instruction names the slot, the linker leaves it out of the function's
+// pool, which frees a byte of zero page as well.
 //
 // The pair has to leave the stack as it found it on every path, so the
 // pass takes only a pair in straight-line code: no label, branch, jump,
@@ -117,6 +121,30 @@ std::size_t paired_load(Instrs instrs, std::size_t s, const ir::Data& slot,
   return s;
 }
 
+// Returns whether `reg` can hold the byte from the `STA` at `s` to the
+// `LDA` at `l`: nothing between them reads or writes `reg`, its value at
+// `s` is dead, and so are N and Z after the `STA`, since the `TAX` or
+// `TAY` in its place sets them.
+bool register_free(Instrs instrs, const LabelMap& labels, std::size_t s, std::size_t l,
+                   ir::Kind_reg reg) {
+  const bool y = reg == ir::Kind_reg::Y;
+  for (std::size_t j = s + 1; j < l; ++j) {
+    const ir::Type_instruction& ins = instrs[j];
+    if (isa<ir::DecimalArith, ir::LoadAddress>(ins)) {
+      return false;
+    }
+    if (y ? reads_y(ins) || sets_up_y(ins) : reads_x(ins)) {
+      return false;
+    }
+    if (isa<ir::Call>(ins) ? !call_preserves(ins, y ? "Y" : "X")
+                           : (y ? kills_y(ins) : kills_x(ins))) {
+      return false;
+    }
+  }
+  return (y ? y_dead_at(instrs, labels, s) : x_dead_at(instrs, labels, s)) &&
+         flags_dead_at(instrs, labels, s + 1);
+}
+
 void park_in_function(ir::Function& fn, const AsmContext& ctx,
                       const SymbolAddrs& slot_symbols) {
   std::vector<ir::Type_instruction>& instrs = fn.instructions;
@@ -134,8 +162,19 @@ void park_in_function(ir::Function& fn, const AsmContext& ctx,
                                                taken, slot)) {
       continue;
     }
-    instrs[s] = ir::Push{.src = ir::Reg{.reg = ir::A{}}};
-    instrs[l] = ir::Pop{.dst = ir::Reg{.reg = ir::A{}}};
+    const ir::Reg a{.reg = ir::A{}};
+    if (register_free(instrs, labels, s, l, ir::Kind_reg::Y)) {
+      const ir::Reg y{.reg = ir::Y{}};
+      instrs[s] = ir::Mov{.src = a, .dst = y, .is_volatile = false};
+      instrs[l] = ir::Mov{.src = y, .dst = a, .is_volatile = false};
+    } else if (register_free(instrs, labels, s, l, ir::Kind_reg::X)) {
+      const ir::Reg x{.reg = ir::X{}};
+      instrs[s] = ir::Mov{.src = a, .dst = x, .is_volatile = false};
+      instrs[l] = ir::Mov{.src = x, .dst = a, .is_volatile = false};
+    } else {
+      instrs[s] = ir::Push{.src = a};
+      instrs[l] = ir::Pop{.dst = a};
+    }
   }
 }
 

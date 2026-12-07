@@ -39,7 +39,6 @@ __local_f20__0	EQU	$93
 __local_f20__1	EQU	$94
 __local_f20__i27	EQU	$95
 __local_f20__2	EQU	$96
-__local_mix__1	EQU	$99
 __local_mix__2	EQU	$9A
 
 ; @zp-link-meta-begin
@@ -92,19 +91,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -317,15 +316,15 @@ f10:
    STA   __local_f10__1
    LDA   __local_f10__2
    ASL
-   PHA
+   TAY
    LDA   __local_f10__1
    ROL
-   STA   __local_f10__0
-   PLA
+   TAX
+   TYA
    CLC
    ADC   __local_f10__2
    STA   ga6+2
-   LDA   __local_f10__0
+   TXA
    ADC   __local_f10__1
    STA   ga6+3
    JMP   .switch@0_break
@@ -376,11 +375,11 @@ f20:
    LDA   gs7+2
    CLC
    ADC   #$80
-   PHA
+   TAY
    LDA   gs7+1
    CLC
    SBC   #$18
-   PLA
+   TYA
    SBC   #$00
    LDA   #$00
    ROL
@@ -555,7 +554,7 @@ f20:
    INY
    LDA   (gp9),Y
    LSR
-   PHA
+   TAY
    ROR   __local_f20__0
    LSR   __local_f20__p21_1
    ROR   __local_f20__p21_0
@@ -568,7 +567,7 @@ f20:
    LDA   __local_f20__0
    AND   __local_f20__p21_0
    STA   gs7+3
-   PLA
+   TYA
    AND   __local_f20__p21_1
    STA   gs7+4
    LDA   #$00
@@ -576,6 +575,7 @@ f20:
    LDA   z5
    ORA   z5+1
    BEQ   .and_false@3
+   LDY   #$01
    LDA   (gp9),Y
    DEY
    ORA   (gp9),Y
@@ -632,7 +632,7 @@ main:
    LDA   g1
    SEC
    SBC   #$FF
-   PHA
+   TAY
    LDA   g1+1
    SBC   #$00
    TAX
@@ -645,7 +645,7 @@ main:
    STA   __zpabi_f20__pp23_0
    LDA   #>__local_main__l32
    STA   __zpabi_f20__pp23_1
-   PLA
+   TYA
    JSR   f20
    LDA   HARGS+8
    STA   __local_main__l30

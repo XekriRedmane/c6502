@@ -127,13 +127,13 @@ check:
    STA   __local_check__0
    LDA   __local_check__2
    EOR   __local_check__1
-   PHA
+   TAY
    LDA   __local_check__3
    EOR   __local_check__0
-   STA   __local_check__0
-   PLA
+   TAX
+   TYA
    CMP   #$FF
-   LDA   __local_check__0
+   TXA
    SBC   #$00
    LDA   #$00
    ROL
@@ -198,18 +198,18 @@ check:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   PHA
-   STA   __local_check__1
+   TAY
+   TAX
    AND   #$03
    STA   __local_check__4
    LDA   __zpabi_check__v4
    SEC
    SBC   #$01
    STA   __local_check__0
-   PLA
+   TYA
    SBC   #$00
    STA   __local_check__2
-   LDA   __local_check__1
+   TXA
    SBC   #$00
    STA   __local_check__1
    BCS   .carry_inc@0
@@ -300,14 +300,14 @@ check:
    STA   __local_check__4
    LDA   __local_check__11
    AND   #$03
-   PHA
+   TAY
    LDA   __local_check__v0_0
    CMP   __local_check__6
    LDA   __local_check__v0_1
    SBC   __local_check__5
    LDA   __local_check__12
    SBC   __local_check__v1
-   PLA
+   TYA
    SBC   __local_check__4
    BVC   .cmp_novf@21
    EOR   #$80

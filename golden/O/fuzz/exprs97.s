@@ -101,15 +101,15 @@ check:
    SEC
    TXA
    SBC   __zpabi_check__v5
-   PHA
+   TAY
    TXA
    SBC   __local_check__2
-   STA   __local_check__0
-   PLA
+   PHA
+   TYA
    CLC
    ADC   __zpabi_check__v3_0
    STA   __local_check__1
-   LDA   __local_check__0
+   PLA
    ADC   __zpabi_check__v3_1
    CMP   #$5E
    BNE   .jcmp_skip@7

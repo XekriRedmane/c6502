@@ -64,7 +64,6 @@ __local_main__0	EQU	$95
 __local_ssum__t_0	EQU	$95
 __local_main__1	EQU	$96
 __local_main__2	EQU	$97
-__local_ssum__1	EQU	$97
 __local_main__3	EQU	$98
 __local_ssum__2	EQU	$98
 __local_main__4	EQU	$99
@@ -125,15 +124,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   PHA
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   PLA
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -158,11 +157,11 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   PHA
+   TAY
    CLC
    ADC   g0
    STA   g0
-   PLA
+   TYA
    JMP   ssum
 
 f4:
@@ -655,23 +654,23 @@ main:
    STA   __local_main__0
    LDA   g0
    EOR   g1
-   PHA
+   TAY
    LDA   __local_main__6
    EOR   __local_main__2
-   STA   __local_main__6
+   TAX
    LDA   __local_main__5
    EOR   __local_main__1
-   STA   __local_main__5
+   PHA
    LDA   __local_main__4
    EOR   __local_main__0
    STA   __local_main__4
-   PLA
+   TYA
    EOR   g2
    STA   __local_main__3
-   LDA   __local_main__6
+   TXA
    EOR   g2+1
    STA   __local_main__2
-   LDA   __local_main__5
+   PLA
    EOR   g2+2
    STA   __local_main__1
    LDA   __local_main__4
@@ -698,11 +697,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g2:

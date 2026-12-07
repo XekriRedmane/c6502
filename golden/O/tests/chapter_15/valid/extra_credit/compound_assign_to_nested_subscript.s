@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
@@ -131,15 +130,15 @@ main:
 .lb_skip@2:
    LDA   __local_main__i_0
    ASL
-   PHA
+   TAX
    LDA   __local_main__i_1
    ROL
-   STA   __local_main__1
-   PLA
+   PHA
+   TXA
    CLC
    ADC   __local_main__i_0
    STA   __local_main__10
-   LDA   __local_main__1
+   PLA
    ADC   __local_main__i_1
    STA   __local_main__9
    LDA   __local_main__i_0
@@ -182,11 +181,11 @@ main:
    LDA   __local_main__10
    CLC
    ADC   __local_main__j_0
-   PHA
+   TAX
    LDA   __local_main__9
    ADC   __local_main__j_1
    STA   __local_main__7
-   PLA
+   TXA
    CLC
    ADC   #$01
    STA   __local_main__6
@@ -361,15 +360,15 @@ main:
    LDA   __local_main__13
    CLC
    ADC   __local_main__15
-   PHA
+   TAY
    LDA   __local_main__12
    ADC   __local_main__16
-   STA   __local_main__0
-   PLA
+   TAX
+   TYA
    CLC
    ADC   #$64
    STA   HARGS
-   LDA   __local_main__0
+   TXA
    ADC   #$00
    STA   HARGS+1
    LDA   __local_main__13

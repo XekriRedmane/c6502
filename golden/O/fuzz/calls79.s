@@ -692,7 +692,7 @@ f0:
    LDA   #$00
    ROL
    EOR   #$01
-   PHA
+   TAY
    LDA   g1
    CLC
    SBC   g1
@@ -705,7 +705,7 @@ f0:
    LDA   #$00
    ROL
    STA   __local_f0__0
-   PLA
+   TYA
    CMP   __local_f0__0
    LDA   #$00
    SBC   #$00
@@ -778,11 +778,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

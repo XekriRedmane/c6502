@@ -225,15 +225,15 @@ f2:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   PHA
-   STA   __local_f2__r_2
+   TAY
+   TAX
    LDA   __local_f2__0
    CMP   g1
    LDA   #$00
    SBC   g1+1
-   PLA
+   TYA
    SBC   g1+2
-   LDA   __local_f2__r_2
+   TXA
    SBC   g1+3
    BVC   .cmp_novf@10
    EOR   #$80
@@ -466,7 +466,7 @@ f1:
    SBC   __local_f1__p1
    LDA   #$00
    ROL
-   PHA
+   TAX
    LDA   __local_f1__p1
    ASL
    ASL
@@ -478,7 +478,7 @@ f1:
    STA   __zpabi_f3__p1_0
    LDA   #$00
    STA   __zpabi_f3__p1_1
-   PLA
+   TXA
    LDX   #$00
    JSR   f3
    DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
@@ -505,12 +505,12 @@ f1:
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
-   PHA
+   TAY
    LDA   g2
    SEC
    SBC   #$E8
    STA   __local_f1__l0_1
-   PLA
+   TYA
    SBC   #$03
    STA   __local_f1__l0_3
    LDA   __local_f1__l0_0
@@ -557,12 +557,12 @@ f1:
    ROL
    ASL   __local_f1__l0_3
    ROL
-   PHA
+   TAY
    LDA   __local_f1__l0_3
    SEC
    SBC   g1
    STA   __local_f1__r_5
-   PLA
+   TYA
    SBC   g1+1
    STA   __local_f1__l0_3
    LDA   g0
@@ -664,12 +664,12 @@ f0:
    STA   __local_f0__1
    PLA
    EOR   __local_f0__0
-   PHA
+   TAY
    LDA   __local_f0__1
    CLC
    ADC   __local_f0__box2
    STA   __local_f0__3
-   PLA
+   TYA
    ADC   __local_f0__box2+1
    STA   __local_f0__2
    BMI   .sx_neg@32
@@ -821,11 +821,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g1:

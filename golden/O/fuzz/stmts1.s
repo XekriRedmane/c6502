@@ -44,7 +44,6 @@ __local_f10__0	EQU	$A3
 __local_f10__1	EQU	$A4
 __local_f10__pp11	EQU	$A5
 __local_f10__2	EQU	$A6
-__local_mix__1	EQU	$A8
 __local_mix__2	EQU	$A9
 
 ; @zp-link-meta-begin
@@ -107,19 +106,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS

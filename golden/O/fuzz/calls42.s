@@ -196,9 +196,9 @@ f2:
 .sx_neg@1:
    LDA   #$FF
 .sx_done@2:
-   PHA
+   TAY
    AND   #$07
-   STA   __local_f2__r_1
+   TAX
    LDA   g0
    SEC
    SBC   __zpabi_f2__p0_0
@@ -212,10 +212,10 @@ f2:
    LDA   g0+3
    SBC   __zpabi_f2__p0_3
    STA   __local_f2__0
-   PLA
+   TYA
    SBC   __zpabi_f2__p0_4
    STA   __local_f2__l0
-   LDA   __local_f2__r_1
+   TXA
    SBC   __zpabi_f2__p0_5
    AND   #$07
    BNE   .thread@0

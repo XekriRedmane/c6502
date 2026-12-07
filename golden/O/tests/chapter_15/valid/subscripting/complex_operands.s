@@ -388,7 +388,7 @@ subscript_function_result:
 negate_subscript:
    SUBROUTINE
 
-   PHA
+   TAY
    SEC
    LDA   #$00
    SBC   __zpabi_negate_subscript__idx_0
@@ -398,7 +398,7 @@ negate_subscript:
    ASL   __local_negate_subscript__0
    ROL
    STA   __local_negate_subscript__1
-   PLA
+   TYA
    CLC
    ADC   __local_negate_subscript__0
    STA   __local_negate_subscript__arr_0

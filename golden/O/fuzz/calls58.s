@@ -28,7 +28,6 @@ __local_f0__p2_1	EQU	$9A
 __local_f0__p2_0	EQU	$9B
 __local_f1__0	EQU	$9E
 __local_f2__0	EQU	$9E
-__local_f2__1	EQU	$9F
 __local_f2__2	EQU	$A0
 __local_f2__3	EQU	$A1
 __local_f2__4	EQU	$A2
@@ -125,25 +124,25 @@ f2:
    BPL   .sx_done@4
    LDA   #$FF
 .sx_done@4:
-   PHA
-   STA   __local_f2__0
+   TAY
+   TAX
    LDA   __local_f2__5
    SEC
    SBC   __local_f2__4
-   STA   __local_f2__1
+   PHA
    LDA   __local_f2__3
    CLC
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   PLA
+   TYA
    SBC   #$00
-   LDA   __local_f2__0
+   TXA
    SBC   #$00
    LDA   #$00
    ROL
    STA   __local_f2__0
-   LDA   __local_f2__1
+   PLA
    CMP   __local_f2__0
    LDA   #$00
    SBC   #$00
@@ -268,12 +267,12 @@ f0:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   PHA
+   TAY
    LDA   __local_f0__1
    CLC
    ADC   __local_f0__it_0
    STA   __local_f0__1
-   PLA
+   TYA
    ADC   __local_f0__it_1
    STA   __local_f0__0
    LDA   __local_f0__l1_0
@@ -370,11 +369,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

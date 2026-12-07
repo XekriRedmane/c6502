@@ -30,7 +30,6 @@ __zpabi_lots_of_args__n_0	EQU	$98
 __zpabi_lots_of_args__n_1	EQU	$99
 __zpabi_lots_of_args__o_0	EQU	$9A
 __zpabi_lots_of_args__o_1	EQU	$9B
-__local_main__0	EQU	$9C
 __local_main__i_1	EQU	$9E
 __local_main__i_0	EQU	$9F
 
@@ -60,15 +59,15 @@ main:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   PHA
-   STA   __local_main__0
+   TAY
+   TAX
    LDA   __local_main__i_0
    CMP   #$80
    LDA   __local_main__i_1
    SBC   #$96
-   PLA
+   TYA
    SBC   #$98
-   LDA   __local_main__0
+   TXA
    SBC   #$00
    BVC   .jcmp_novf@2
    EOR   #$80

@@ -60,7 +60,6 @@ __local_f3__1	EQU	$A3
 __local_ssum__t_0	EQU	$A3
 __local_f3__2	EQU	$A4
 __local_f3__it_1	EQU	$A5
-__local_ssum__1	EQU	$A5
 __local_f3__it_0	EQU	$A6
 __local_ssum__2	EQU	$A6
 __local_f3__l2_3	EQU	$A7
@@ -121,15 +120,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   PHA
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   PLA
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -188,7 +187,7 @@ f4:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   PHA
+   TAY
    LDA   __local_f4__p0_0
    CLC
    SBC   g0
@@ -197,7 +196,7 @@ f4:
    LDA   #$00
    ROL
    STA   __local_f4__0
-   PLA
+   TYA
    CMP   __local_f4__0
    LDA   #$00
    SBC   #$00
@@ -360,11 +359,11 @@ f3:
    SEC
    LDA   #$00
    ROL
-   PHA
+   TAY
    LDA   #$01
    STA   __zpabi_f4__py
    LDX   #$00
-   PLA
+   TYA
    JSR   f4
    STA   __local_f3__0
    ORA   #$00
@@ -374,12 +373,12 @@ f3:
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
-   PHA
+   TAY
    LDA   __local_f3__0
    CLC
    ADC   __local_f3__it_0
    STA   __local_f3__2
-   PLA
+   TYA
    ADC   __local_f3__it_1
    STA   __local_f3__1
    BMI   .sx_neg@13
@@ -554,13 +553,13 @@ f1:
    STY   __local_f1__py
    LDA   g0
    ORA   g0
-   PHA
+   TAY
    LDA   g0+1
    ORA   g0+1
-   STA   __local_f1__5
+   TAX
    LDA   g0+2
    ORA   g0+2
-   STA   __local_f1__4
+   PHA
    LDA   g0+3
    ORA   g0+3
    STA   __local_f1__3
@@ -577,13 +576,13 @@ f1:
    LDA   #$00
    SBC   __zpabi_f1__p0_3
    STA   __local_f1__r
-   PLA
+   TYA
    AND   __local_f1__2
    STA   __local_f1__8
-   LDA   __local_f1__5
+   TXA
    AND   __local_f1__1
    STA   __local_f1__7
-   LDA   __local_f1__4
+   PLA
    AND   __local_f1__0
    STA   __local_f1__6
    LDA   __local_f1__3
@@ -740,8 +739,8 @@ f0:
    BPL   .sx_done@31
    LDA   #$FF
 .sx_done@31:
+   TAX
    PHA
-   STA   __local_f0__3
    TYA
    CLC
    ADC   __zpabi_f0__p0_0
@@ -762,10 +761,10 @@ f0:
    LDA   #$00
    ADC   __local_f0__1
    STA   __local_f0__5
-   PLA
+   TXA
    ADC   __local_f0__0
    STA   __local_f0__4
-   LDA   __local_f0__3
+   PLA
    ADC   __local_f0__r
    STA   __local_f0__3
    LDA   #$E8
@@ -938,11 +937,11 @@ main:
    JSR   asr32
    LDA   __local_main__1
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__m_1
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

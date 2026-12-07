@@ -541,11 +541,11 @@ move_border_icons:
 move_border_icon_list:
    SUBROUTINE
 
-   PHA
+   TAY
    CLC
    ADC   #$08
    TAX
-   PLA
+   TYA
    JMP   move_border_icons
 
 start_border_passes:

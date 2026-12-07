@@ -449,10 +449,10 @@ get_nonstack_var:
    ASL
    TAX
    LDA   LOCAL_ZVARS+1,X
-   PHA
+   TAY
    LDA   LOCAL_ZVARS,X
    TAX
-   PLA
+   TYA
    RTS
 .if_end@2:
    SBC   #$10
@@ -900,11 +900,11 @@ do_1op:
 .case@32:
    LDA   OPERANDS
    EOR   #$FF
-   PHA
+   TAY
    TXA
    EOR   #$FF
    TAX
-   PLA
+   TYA
    JMP   store_result
 
 do_2op:
@@ -1098,11 +1098,11 @@ do_2op:
    LDA   OPERANDS
    CLC
    ADC   __local_do_2op__1
-   PHA
+   TAY
    LDA   OPERANDS+1
    ADC   __local_do_2op__2
    TAX
-   PLA
+   TYA
    JSR   load_address
    JSR   get_next_code_word
    JMP   store_result
@@ -1110,11 +1110,11 @@ do_2op:
    LDA   OPERANDS
    CLC
    ADC   __local_do_2op__1
-   PHA
+   TAY
    LDA   OPERANDS+1
    ADC   __local_do_2op__2
    TAX
-   PLA
+   TYA
    JSR   load_address
    JSR   get_next_code_byte2
    LDX   #$00
@@ -1198,10 +1198,10 @@ do_var:
 .i0_loop@1_start:
    LDX   __local_do_var__x
    LDA   LOCAL_ZVARS+1,X
-   PHA
+   TAY
    LDA   LOCAL_ZVARS,X
    TAX
-   PLA
+   TYA
    JSR   push
    JSR   get_next_code_byte
    PHA
@@ -1248,21 +1248,21 @@ do_var:
    LDA   Z_HEADER_ADDR
    CLC
    ADC   OPERANDS
-   PHA
+   TAY
    LDA   Z_HEADER_ADDR+1
    ADC   OPERANDS+1
-   STA   __local_do_var__n
+   TAX
    LDA   OPERANDS+2
    STA   __local_do_var__x
    LDA   OPERANDS+3
    ASL   __local_do_var__x
    ROL
    STA   __local_do_var__1
-   PLA
+   TYA
    CLC
    ADC   __local_do_var__x
    STA   __local_do_var__0
-   LDA   __local_do_var__n
+   TXA
    ADC   __local_do_var__1
    STA   __local_do_var__i
    LDA   OPERANDS+5

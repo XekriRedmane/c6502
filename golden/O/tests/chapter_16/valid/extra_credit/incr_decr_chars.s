@@ -15,11 +15,11 @@ main:
    SUBROUTINE
 
    LDA   @0.chars
-   PHA
+   TAY
    CLC
    ADC   #$01
    STA   @0.chars
-   PLA
+   TYA
    CMP   #$7B
    BEQ   .if_end@0
    LDX   #$00
@@ -27,11 +27,11 @@ main:
    RTS
 .if_end@0:
    LDA   @0.chars+1
-   PHA
+   TAY
    SEC
    SBC   #$01
    STA   @0.chars+1
-   PLA
+   TYA
    CMP   #$7C
    BEQ   .if_end@1
    LDX   #$00

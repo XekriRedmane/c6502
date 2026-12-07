@@ -225,15 +225,15 @@ f2:
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
-   PHA
-   STA   __local_f2__r_2
+   TAY
+   TAX
    LDA   g0
    CMP   __local_f2__3
    LDA   #$00
    SBC   #$00
-   PLA
+   TYA
    SBC   __local_f2__2
-   LDA   __local_f2__r_2
+   TXA
    SBC   __local_f2__1
    BVC   .cmp_novf@14
    EOR   #$80
@@ -481,12 +481,12 @@ main:
    LDY   #$43
    JSR   f0
    DC.B  $41, $00
-   PHA
+   TAY
    LDA   g0
    EOR   g1
    EOR   g2
    STA   __local_main__0
-   PLA
+   TYA
    EOR   __local_main__0
    LDX   #$00
    RTS

@@ -54,7 +54,6 @@ __local_f0__0	EQU	$99
 __zpabi_f5__p1_1	EQU	$99
 __local_f0__1	EQU	$9A
 __zpabi_f5__p1_2	EQU	$9A
-__local_f0__2	EQU	$9B
 __zpabi_f5__p1_3	EQU	$9B
 __local_f0__3	EQU	$9C
 __local_f1__0	EQU	$9C
@@ -414,13 +413,13 @@ f2:
    BPL   .sx_done@24
    LDA   #$FF
 .sx_done@24:
-   PHA
+   TAY
    STA   __zpabi_f4__p2_0
    LDA   __local_f2__3
    CMP   g0
    LDA   #$00
    SBC   g0+1
-   PLA
+   TYA
    SBC   __local_f2__13
    LDA   __zpabi_f4__p2_0
    SBC   __local_f2__12
@@ -683,21 +682,21 @@ f0:
    LDA   __zpabi_f0__p3_0
    SEC
    SBC   #$E8
-   PHA
+   TAY
    LDA   __zpabi_f0__p3_1
    SBC   #$03
-   STA   __local_f0__2
+   TAX
    LDA   __zpabi_f0__p3_2
    SBC   #$00
-   STA   __local_f0__1
+   PHA
    LDA   __zpabi_f0__p3_3
    SBC   #$00
    STA   __local_f0__0
-   PLA
+   TYA
    CMP   HARGS+8
-   LDA   __local_f0__2
+   TXA
    SBC   HARGS+9
-   LDA   __local_f0__1
+   PLA
    SBC   HARGS+10
    LDA   __local_f0__0
    SBC   HARGS+11
@@ -850,11 +849,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

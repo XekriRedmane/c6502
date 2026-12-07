@@ -170,20 +170,20 @@ check:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   PHA
-   STA   __local_check__r_0
+   TAY
+   TAX
    AND   #$7F
-   STA   __local_check__r_1
+   PHA
    LDA   v0
    CLC
    SBC   #$FF
    LDA   #$00
    SBC   #$FF
-   PLA
+   TYA
    SBC   #$FF
-   LDA   __local_check__r_0
+   TXA
    SBC   #$7F
-   LDA   __local_check__r_1
+   PLA
    SBC   #$00
    LDA   #$00
    ROL

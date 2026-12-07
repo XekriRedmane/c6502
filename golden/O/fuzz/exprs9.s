@@ -212,7 +212,7 @@ check:
 .if_end@6:
    LDA   v4
    EOR   #$FF
-   PHA
+   TAY
    LDA   v4+1
    EOR   #$FF
    STA   __local_check__1
@@ -222,7 +222,7 @@ check:
    LDA   v4+3
    EOR   #$FF
    STA   __local_check__r
-   PLA
+   TYA
    ORA   __local_check__1
    ORA   __local_check__0
    ORA   __local_check__r

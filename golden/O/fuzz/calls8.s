@@ -191,12 +191,12 @@ rec:
    AND   #$0F
    CLC
    ADC   __local_rec__2
-   PHA
+   TAY
    LDA   __local_rec__3
    ADC   #$00
    AND   #$03
    TAX
-   PLA
+   TYA
 
    ; epilogue
    PHA
@@ -343,7 +343,7 @@ f1:
    STA   __local_f1__3
    LDA   g0+1
    EOR   #$FF
-   PHA
+   TAY
    LDA   __zpabi_f1__p1_1
    LSR
    LDA   __zpabi_f1__p1_0
@@ -352,7 +352,7 @@ f1:
    LDA   #$00
    ROR
    STA   __local_f1__0
-   PLA
+   TYA
    CMP   __local_f1__1
    BNE   .cmp_true@4
    LDA   __local_f1__3

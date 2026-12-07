@@ -178,7 +178,7 @@ f4:
 f3:
    SUBROUTINE
 
-   PHA
+   TAY
    LDA   g0
    AND   g0
    STA   HARGS
@@ -191,7 +191,7 @@ f3:
    LDA   g0+3
    AND   g0+3
    STA   HARGS+3
-   PLA
+   TYA
    ORA   #$01
    STA   HARGS+4
    LDA   #$00
@@ -727,20 +727,20 @@ f0:
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
+   TAY
+   TAX
    PHA
-   STA   __local_f0__l0_3
-   STA   __local_f0__0
    LDA   __local_f0__p0
    SEC
    SBC   __zpabi_f0__p1_0
    STA   __local_f0__l0_0
-   PLA
+   TYA
    SBC   __zpabi_f0__p1_1
    STA   __local_f0__l0_2
-   LDA   __local_f0__l0_3
+   TXA
    SBC   __local_f0__4
    STA   __local_f0__l0_3
-   LDA   __local_f0__0
+   PLA
    SBC   __local_f0__3
    STA   __local_f0__0
    LDA   HARGS+12
@@ -780,14 +780,14 @@ main:
    DC.B  $48, $45, $4C, $4C, $4F, $00
    LDA   #$00
    ROL
-   PHA
+   TAY
    LDA   g0
    EOR   g1
    STA   __local_main__3
    LDA   g0+1
    EOR   g1+1
    STA   __local_main__2
-   PLA
+   TYA
    EOR   __local_main__3
    STA   __local_main__3
    LDA   #$00
@@ -808,11 +808,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

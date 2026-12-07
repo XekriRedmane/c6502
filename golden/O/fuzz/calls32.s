@@ -14,8 +14,6 @@ __zpabi_f1__p1_3	EQU	$83
 __local_f2__4	EQU	$84
 __zpabi_f1__py	EQU	$84
 __local_f1__0	EQU	$85
-__local_f1__1	EQU	$86
-__local_f1__2	EQU	$87
 __local_f1__4	EQU	$89
 __local_f1__5	EQU	$8A
 
@@ -136,21 +134,21 @@ f1:
    STA   __local_f1__4
    LDA   #$03
    EOR   __zpabi_f1__p1_0
-   PHA
+   TAY
    LDA   #$00
    EOR   __zpabi_f1__p1_1
-   STA   __local_f1__2
+   TAX
    LDA   #$00
    EOR   __zpabi_f1__p1_2
-   STA   __local_f1__1
+   PHA
    LDA   #$00
    EOR   __zpabi_f1__p1_3
    STA   __local_f1__0
-   PLA
+   TYA
    CMP   g0
-   LDA   __local_f1__2
+   TXA
    SBC   #$00
-   LDA   __local_f1__1
+   PLA
    SBC   __local_f1__5
    LDA   __local_f1__0
    SBC   __local_f1__4

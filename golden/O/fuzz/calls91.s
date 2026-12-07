@@ -16,7 +16,6 @@ __local_main__3	EQU	$84
 __zpabi_f1__p2_2	EQU	$84
 __local_main__4	EQU	$85
 __zpabi_f2__p0_0	EQU	$85
-__local_main__5	EQU	$86
 __zpabi_f2__p0_1	EQU	$86
 __zpabi_f2__p0_2	EQU	$87
 __local_main__7	EQU	$88
@@ -45,7 +44,6 @@ __local_ssum__t_1	EQU	$96
 __local_f1__6	EQU	$97
 __local_ssum__t_0	EQU	$97
 __local_f1__addr_%68	EQU	$98
-__local_ssum__1	EQU	$99
 __local_ssum__2	EQU	$9A
 __local_ssum__s_0	EQU	$9B
 __local_ssum__s_1	EQU	$9C
@@ -98,15 +96,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   PHA
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   PLA
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -563,23 +561,23 @@ main:
    STA   __local_main__m_0
    LDA   g0
    EOR   g1
-   PHA
+   TAY
    LDA   g0+1
    EOR   g1+1
-   STA   __local_main__5
+   TAX
    LDA   __local_main__4
    EOR   __local_main__0
-   STA   __local_main__4
+   PHA
    LDA   __local_main__3
    EOR   __local_main__m_0
    STA   __local_main__3
-   PLA
+   TYA
    EOR   g2
    STA   __local_main__2
-   LDA   __local_main__5
+   TXA
    EOR   g2+1
    STA   __local_main__1
-   LDA   __local_main__4
+   PLA
    EOR   g2+2
    STA   __local_main__0
    LDA   __local_main__3
@@ -605,11 +603,11 @@ main:
    JSR   asr32
    LDA   __local_main__2
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__1
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g2:

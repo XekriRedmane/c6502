@@ -520,15 +520,15 @@ test_add_multi_dimensional:
    STA   __local_test_add_multi_dimensional__5
    LDA   __local_test_add_multi_dimensional__4
    ASL
-   PHA
+   TAY
    LDA   __local_test_add_multi_dimensional__5
    ROL
-   STA   __local_test_add_multi_dimensional__3
-   PLA
+   TAX
+   TYA
    CLC
    ADC   __local_test_add_multi_dimensional__4
    STA   __local_test_add_multi_dimensional__1
-   LDA   __local_test_add_multi_dimensional__3
+   TXA
    ADC   __local_test_add_multi_dimensional__5
    STA   __local_test_add_multi_dimensional__0
    LDA   #<__local_test_add_multi_dimensional__nested_arr
@@ -589,15 +589,15 @@ test_add_to_subarray_pointer:
    STA   __local_test_add_to_subarray_pointer__nested_arr+17
    LDA   @25.index
    ASL
-   PHA
+   TAY
    LDA   @25.index+1
    ROL
-   STA   __local_test_add_to_subarray_pointer__1
-   PLA
+   TAX
+   TYA
    CLC
    ADC   #<__local_test_add_to_subarray_pointer__nested_arr
    STA   __local_test_add_to_subarray_pointer__2
-   LDA   __local_test_add_to_subarray_pointer__1
+   TXA
    ADC   #>__local_test_add_to_subarray_pointer__nested_arr
    STA   __local_test_add_to_subarray_pointer__3
    LDY   #$06
@@ -967,15 +967,15 @@ test_subtract_multi_dimensional:
    STA   __local_test_subtract_multi_dimensional__5
    LDA   __local_test_subtract_multi_dimensional__4
    ASL
-   PHA
+   TAY
    LDA   __local_test_subtract_multi_dimensional__5
    ROL
-   STA   __local_test_subtract_multi_dimensional__3
-   PLA
+   TAX
+   TYA
    CLC
    ADC   __local_test_subtract_multi_dimensional__4
    STA   __local_test_subtract_multi_dimensional__1
-   LDA   __local_test_subtract_multi_dimensional__3
+   TXA
    ADC   __local_test_subtract_multi_dimensional__5
    STA   __local_test_subtract_multi_dimensional__0
    LDA   __local_test_subtract_multi_dimensional__6

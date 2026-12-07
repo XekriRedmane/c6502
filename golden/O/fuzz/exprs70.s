@@ -107,11 +107,11 @@ check:
    STA   __local_check__2
    LDA   HARGS+11
    SBC   __local_check__1
-   PHA
+   TAY
    LDA   #$01
    ORA   __local_check__0
    STA   __local_check__0
-   PLA
+   TYA
    BNE   .jcmp_skip@4
    LDA   __local_check__2
    CMP   #$03
@@ -133,7 +133,7 @@ check:
    LDA   __zpabi_check__v5_0
    SEC
    SBC   #$80
-   PHA
+   TAY
    LDA   __zpabi_check__v5_1
    SBC   #$00
    STA   __local_check__2
@@ -143,7 +143,7 @@ check:
    LDA   #$00
    SBC   #$00
    STA   __local_check__0
-   PLA
+   TYA
    ORA   __local_check__2
    ORA   __local_check__1
    ORA   __local_check__0

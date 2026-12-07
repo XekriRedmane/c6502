@@ -519,12 +519,12 @@ f0:
    LSR
    LDA   #$00
    ROR
-   PHA
+   TAY
    LDA   #$00
    SEC
    SBC   __local_f0__l0
    STA   __local_f0__l0
-   PLA
+   TYA
    SBC   __local_f0__q
    STA   __local_f0__0
    LDX   #$03
@@ -585,17 +585,17 @@ main:
    JSR   asr32
    LDA   __local_main__5
    EOR   g0
-   PHA
+   TAY
    LDA   __local_main__4
    EOR   g0+1
-   STA   __local_main__1
-   PLA
+   TAX
+   TYA
    EOR   HARGS+5
-   PHA
-   LDA   __local_main__1
+   TAY
+   TXA
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

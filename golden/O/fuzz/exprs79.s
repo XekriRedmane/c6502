@@ -65,14 +65,14 @@ check:
    SBC   __zpabi_check__v4_3
    LDA   #$00
    ROL
-   PHA
+   TAX
    TYA
    EOR   #$FF
    STA   __local_check__fail_0
    LDA   #$00
    EOR   #$FF
    STA   __local_check__fail_1
-   PLA
+   TXA
    CMP   __local_check__fail_0
    LDA   #$00
    SBC   __local_check__fail_1
@@ -178,12 +178,12 @@ check:
    LSR
    LDA   #$00
    ROR
-   PHA
+   TAY
    LDA   #$00
    SEC
    SBC   __zpabi_check__v3_0
    STA   __local_check__0
-   PLA
+   TYA
    SBC   __zpabi_check__v3_1
    STA   __local_check__1
    LDA   __zpabi_check__v3_0
@@ -244,15 +244,15 @@ check:
    BPL   .sx_done@12
    LDA   #$FF
 .sx_done@12:
-   PHA
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   __local_check__3
    CMP   __local_check__7
    LDA   #$00
    SBC   __zpabi_check__v2_1
-   PLA
+   TYA
    SBC   __zpabi_check__v2_2
-   LDA   __local_check__0
+   TXA
    SBC   __zpabi_check__v2_3
    BCC   .if_end@13
    LDA   __local_check__fail_0
@@ -286,13 +286,13 @@ check:
    LDA   #$00
    ROL
    AND   __local_check__1
-   PHA
+   TAY
    LDA   #$00
    STA   __local_check__1
    LDA   __local_check__v1
    CLC
    SBC   #$01
-   PLA
+   TYA
    ADC   #$00
    BCC   .carry_inc@1
    INC   __local_check__1

@@ -62,11 +62,11 @@ main:
    JSR   bar
    CLC
    ADC   __local_main__3
-   PHA
+   TAY
    TXA
    ADC   __local_main__2
    TAX
-   PLA
+   TYA
    RTS
 
 @0.a:

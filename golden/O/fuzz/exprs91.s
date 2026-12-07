@@ -7,6 +7,7 @@ __local_check__fail_1	EQU	$81
 __local_check__fail_0	EQU	$82
 __local_check__0	EQU	$83
 __local_check__1	EQU	$84
+__local_check__2	EQU	$85
 __local_check__3	EQU	$86
 
 ; @zp-link-meta-begin
@@ -95,27 +96,27 @@ check:
    STA   __local_check__fail_1
    LDA   v2
    EOR   v5
-   PHA
+   TAY
    LDA   v2+1
    EOR   v5+1
-   STA   __local_check__1
+   TAX
    LDA   v2+2
    EOR   v5+2
-   STA   __local_check__0
-   PLA
-   ORA   v4
    PHA
-   LDA   __local_check__1
+   TYA
+   ORA   v4
+   STA   __local_check__2
+   TXA
    ORA   v4+1
    STA   __local_check__1
-   LDA   __local_check__0
-   ORA   v4+2
-   STA   __local_check__0
    PLA
+   ORA   v4+2
+   TAY
+   LDA   __local_check__2
    CMP   #$11
    LDA   __local_check__1
    SBC   #$04
-   LDA   __local_check__0
+   TYA
    SBC   #$C2
    LDA   #$00
    SBC   #$28
@@ -168,14 +169,14 @@ check:
    BPL   .if_end@6
    LDA   v2
    ORA   #$BB
-   PHA
+   TAY
    LDA   v2+1
    ORA   #$DC
    STA   __local_check__1
    LDA   v2+2
    ORA   #$1E
    STA   __local_check__0
-   PLA
+   TYA
    ORA   __local_check__1
    ORA   __local_check__0
    BEQ   .if_end@6

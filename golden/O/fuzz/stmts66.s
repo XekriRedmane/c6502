@@ -34,7 +34,6 @@ __local_f10__10	EQU	$9A
 __local_f10__11	EQU	$9B
 __local_f10__12	EQU	$9C
 __local_f10__13	EQU	$9D
-__local_mix__1	EQU	$9F
 __local_mix__2	EQU	$A0
 
 ; @zp-link-meta-begin
@@ -84,19 +83,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -377,8 +376,8 @@ f10:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
+   TAY
    PHA
-   STA   __local_f10__3
    LDA   gs7+5
    STA   __local_f10__2
    LDA   gs7+6
@@ -393,10 +392,10 @@ f10:
    TXA
    AND   __local_f10__1
    STA   __zpabi_mix__v_1
-   PLA
+   TYA
    AND   __local_f10__0
    STA   __zpabi_mix__v_2
-   LDA   __local_f10__3
+   PLA
    AND   __local_f10__l14
    JSR   fin0@run0
    LDA   #$EE
@@ -404,7 +403,7 @@ f10:
    RTS
 .case@2:
    LDA   z4
-   PHA
+   TAY
    LDA   z4+1
    LDA   z4+2
    LDA   z4+3
@@ -427,7 +426,7 @@ f10:
    STA   gs7+1
    LDA   __local_f10__l14
    STA   gs7+2
-   PLA
+   TYA
    CLC
    ADC   __local_f10__0
    AND   #$07
@@ -440,24 +439,24 @@ f10:
 .case@5:
    LDA   g1
    ASL
-   PHA
+   TAY
    LDA   g1+1
    ROL
-   STA   __local_f10__0
+   TAX
    LDA   g1+2
    ROL
-   STA   __local_f10__1
+   PHA
    LDA   g1+3
    ROL
    STA   __local_f10__2
-   PLA
+   TYA
    CLC
    ADC   g1
    STA   g1
-   LDA   __local_f10__0
+   TXA
    ADC   g1+1
    STA   g1+1
-   LDA   __local_f10__1
+   PLA
    ADC   g1+2
    STA   g1+2
    LDA   __local_f10__2
@@ -515,11 +514,11 @@ f10:
    STA   __local_f10__13
    LDA   __local_f10__8
    AND   __local_f10__l14
-   PHA
+   TAY
    TXA
    AND   __local_f10__4
    TAX
-   PLA
+   TYA
    RTS
 
 main:

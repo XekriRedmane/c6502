@@ -48,7 +48,7 @@ check:
    SBC   __local_check__fail_1
    LDA   #$00
    ROL
-   PHA
+   TAX
    LDA   __zpabi_check__v3_1
    LSR
    STA   __local_check__1
@@ -69,11 +69,11 @@ check:
    STA   __local_check__fail_1
    LDA   __local_check__1
    EOR   __local_check__fail_0
-   STA   __local_check__fail_0
-   PLA
+   PHA
+   TXA
    ORA   __local_check__fail_1
    STA   __local_check__fail_1
-   LDA   __local_check__fail_0
+   PLA
    CMP   #$FF
    BNE   .jcmp_skip@0
    LDA   __local_check__fail_1
@@ -99,11 +99,11 @@ check:
    BPL   .sx_done@2
    LDA   #$FF
 .sx_done@2:
-   PHA
+   TAX
    LDA   __local_check__2
    EOR   #$07
    STA   __local_check__7
-   PLA
+   TXA
    STA   __local_check__5
    STA   __local_check__4
    TYA

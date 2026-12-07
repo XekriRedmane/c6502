@@ -1658,11 +1658,11 @@ player_attack:
    LDA   (__local_player_attack__target),Y
    STA   __local_player_attack__2
    AND   #$C0
-   PHA
+   TAX
    LDA   __local_player_attack__2
    AND   #$1F
    STA   __local_player_attack__1
-   PLA
+   TXA
    CMP   #$C0
    BNE   .if_else@90
    LDA   __local_player_attack__1
@@ -2266,10 +2266,10 @@ modify_char_stats:
    STA   STAT_SCALE
    LDY   #$0C
    LDA   (__local_modify_char_stats__rec),Y
-   PHA
+   TAX
    AND   #$0F
    STA   __local_modify_char_stats__0
-   PLA
+   TXA
    LSR
    LSR
    LSR

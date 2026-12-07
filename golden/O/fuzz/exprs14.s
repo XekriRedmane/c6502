@@ -121,14 +121,14 @@ check:
    JSR   asl32
    LDA   HARGS+7
    AND   #$3F
-   PHA
+   TAY
    LDA   HARGS+5
    EOR   #$FF
    STA   __local_check__2
    LDA   HARGS+6
    EOR   #$FF
    STA   __local_check__1
-   PLA
+   TYA
    EOR   #$FF
    LDX   __local_check__2
    STX   HARGS+4
@@ -213,10 +213,10 @@ check:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   PHA
+   TAY
    LDA   __local_check__1
    CMP   __local_check__2
-   PLA
+   TYA
    SBC   #$00
    BVC   .cmp_novf@7
    EOR   #$80
@@ -255,7 +255,7 @@ check:
    BMI   .sx_neg@11
    LDA   #$00
 .sx_neg@11:
-   PHA
+   TAY
    STA   __local_check__0
    LDA   #$FF
    EOR   #$FF
@@ -263,7 +263,7 @@ check:
    LDA   #$FF
    EOR   #$7F
    STA   __local_check__2
-   PLA
+   TYA
    EOR   #$3F
    STA   __local_check__1
    LDA   __zpabi_check__v5_0

@@ -31,7 +31,6 @@ __local_f16__p17	EQU	$94
 __local_main__l24_0	EQU	$94
 __local_f16__l21	EQU	$95
 __local_main__l25	EQU	$A0
-__local_mix__1	EQU	$AC
 __local_mix__2	EQU	$AD
 
 ; @zp-link-meta-begin
@@ -87,19 +86,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -280,7 +279,7 @@ f16:
    LDA   #$80
    CLC
    ADC   z5
-   PHA
+   TAY
    LDA   #$00
    ADC   #$00
    TAX
@@ -288,21 +287,20 @@ f16:
    STA   __zpabi_f9__p11_0
    STA   __zpabi_f9__p11_1
    JSR   f16@run4
-   PLA
    JSR   f9
    LDA   #$00
    BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
-   PHA
+   TAY
    LDA   #$00
    CLC
    ADC   #$FF
-   STA   __local_f16__1
-   PLA
+   TAX
+   TYA
    ADC   #$7F
    STA   z6+1
-   LDA   __local_f16__1
+   TXA
    STA   z6
    LDA   #$00
    STA   z6+2
@@ -363,7 +361,7 @@ f16:
    LDA   #$7F
    CLC
    ADC   g2
-   PHA
+   TAY
    LDA   #$00
    ADC   __local_f16__0
    TAX
@@ -372,7 +370,6 @@ f16:
    LDA   #$00
    STA   __zpabi_f9__p11_1
    JSR   f16@run4
-   PLA
    JSR   f9
    INC   g3
    BNE   .inc_done@0
@@ -385,7 +382,7 @@ f16:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   PHA
+   TAX
    LDY   #$00
    LDA   (__zpabi_f16__pp19_0),Y
    STA   __local_f16__1
@@ -395,7 +392,7 @@ f16:
    LDA   g1
    ORA   __local_f16__1
    STA   __local_f16__1
-   PLA
+   TXA
    ORA   __local_f16__0
    ORA   __local_f16__1
    BEQ   .if_end@1
@@ -412,6 +409,7 @@ f16@run4:
    STA   __zpabi_f9__pp12_0
    LDA   #>__local_f16__l21
    STA   __zpabi_f9__pp12_1
+   TYA
    RTS
 
 f16@run0:

@@ -123,19 +123,19 @@ check:
    SEC
    LDA   #$00
    SBC   v1
-   PHA
+   TAY
    LDA   #$00
    SBC   v1+1
-   STA   __local_check__r_1
+   TAX
    LDA   v1
    AND   v3
    STA   __local_check__r_2
    LDA   v1+1
    AND   v3+1
    STA   __local_check__r_3
-   PLA
+   TYA
    CMP   __local_check__r_2
-   LDA   __local_check__r_1
+   TXA
    SBC   __local_check__r_3
    LDA   #$00
    ROL

@@ -119,7 +119,7 @@ __local_write_nested_complex__i_1	EQU	$9D
 read_nested:
    SUBROUTINE
 
-   PHA
+   TAY
    LDA   __zpabi_read_nested__i_0
    ASL
    STA   __local_read_nested__4
@@ -139,7 +139,7 @@ read_nested:
    LDA   __local_read_nested__3
    ADC   __local_read_nested__5
    STA   __local_read_nested__0
-   PLA
+   TYA
    CLC
    ADC   __local_read_nested__1
    STA   __local_read_nested__1
@@ -176,7 +176,7 @@ read_nested:
 write_nested:
    SUBROUTINE
 
-   PHA
+   TAY
    LDA   __zpabi_write_nested__i_0
    ASL
    STA   __local_write_nested__4
@@ -196,7 +196,7 @@ write_nested:
    LDA   __local_write_nested__3
    ADC   __local_write_nested__5
    STA   __local_write_nested__0
-   PLA
+   TYA
    CLC
    ADC   __local_write_nested__1
    STA   __local_write_nested__3
@@ -224,7 +224,7 @@ write_nested:
 read_nested_negated:
    SUBROUTINE
 
-   PHA
+   TAY
    SEC
    LDA   #$00
    SBC   __zpabi_read_nested_negated__i_0
@@ -247,7 +247,7 @@ read_nested_negated:
    LDA   __local_read_nested_negated__3
    ADC   __local_read_nested_negated__5
    STA   __local_read_nested_negated__0
-   PLA
+   TYA
    CLC
    ADC   __local_read_nested_negated__1
    STA   __local_read_nested_negated__1
@@ -284,7 +284,7 @@ read_nested_negated:
 get_nested_addr:
    SUBROUTINE
 
-   PHA
+   TAY
    LDA   __zpabi_get_nested_addr__i_0
    ASL
    STA   __local_get_nested_addr__4
@@ -304,7 +304,7 @@ get_nested_addr:
    LDA   __local_get_nested_addr__3
    ADC   __local_get_nested_addr__5
    STA   __local_get_nested_addr__0
-   PLA
+   TYA
    CLC
    ADC   __local_get_nested_addr__1
    STA   __local_get_nested_addr__2
@@ -389,7 +389,7 @@ write_nested_complex:
    STA   __local_write_nested_complex__i_0
    STX   __local_write_nested_complex__i_1
    JSR   get_array
-   PHA
+   TAY
    ASL   __local_write_nested_complex__i_0
    ROL   __local_write_nested_complex__i_1
    LDA   __local_write_nested_complex__i_0
@@ -411,7 +411,7 @@ write_nested_complex:
    PLA
    SBC   __local_write_nested_complex__i_1
    STA   __local_write_nested_complex__0
-   PLA
+   TYA
    CLC
    ADC   __local_write_nested_complex__1
    STA   __local_write_nested_complex__i_0
@@ -452,7 +452,7 @@ write_nested_complex:
 get_subarray:
    SUBROUTINE
 
-   PHA
+   TAY
    LDA   __zpabi_get_subarray__i_0
    ASL
    STA   __local_get_subarray__3
@@ -472,14 +472,14 @@ get_subarray:
    LDA   __local_get_subarray__2
    ADC   __local_get_subarray__4
    STA   __local_get_subarray__1
-   PLA
+   TYA
    CLC
    ADC   __local_get_subarray__0
-   PHA
+   TAY
    TXA
    ADC   __local_get_subarray__1
    TAX
-   PLA
+   TYA
    RTS
 
 main:

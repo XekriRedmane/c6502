@@ -30,7 +30,6 @@ __local_main__0	EQU	$95
 __local_main__1	EQU	$96
 __local_main__2	EQU	$97
 __local_main__3	EQU	$98
-__local_main__4	EQU	$99
 __local_main__5	EQU	$9A
 __local_f1__r	EQU	$9E
 __local_f1__it_1	EQU	$9F
@@ -122,7 +121,7 @@ f3:
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
-   PHA
+   TAY
    SEC
    LDA   #$00
    SBC   g2
@@ -130,7 +129,7 @@ f3:
    LDA   #$00
    SBC   #$00
    STA   __local_f3__r
-   PLA
+   TYA
    AND   __local_f3__0
    STA   __local_f3__6
    LDA   #$00
@@ -547,7 +546,7 @@ main:
    STA   __local_main__0
    LDA   g0
    EOR   g1
-   PHA
+   TAY
    LDA   g0+1
    EOR   g1+1
    STA   __local_main__2
@@ -556,11 +555,11 @@ main:
    STA   __local_main__1
    LDA   g0+3
    EOR   __local_main__0
-   STA   __local_main__4
-   PLA
+   TAX
+   TYA
    EOR   g2
    STA   __local_main__3
-   LDA   __local_main__4
+   TXA
    STA   __local_main__0
    LDA   __local_main__5
    EOR   __local_main__3
@@ -583,11 +582,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

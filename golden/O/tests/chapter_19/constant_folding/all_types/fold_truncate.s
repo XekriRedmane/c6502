@@ -224,7 +224,7 @@ main:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   PHA
+   TAY
    SEC
    LDA   #$00
    SBC   one_twenty_eight
@@ -232,7 +232,7 @@ main:
    LDA   #$00
    SBC   one_twenty_eight+1
    STA   __local_main__0
-   PLA
+   TYA
    CMP   __local_main__0
    BNE   .jcmp_skip@5
    LDA   __local_main__3
@@ -306,7 +306,7 @@ main:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   PHA
+   TAY
    SEC
    LDA   #$00
    SBC   one_twenty_eight
@@ -314,7 +314,7 @@ main:
    LDA   #$00
    SBC   one_twenty_eight+1
    STA   __local_main__0
-   PLA
+   TYA
    CMP   __local_main__0
    BNE   .jcmp_skip@11
    LDA   __local_main__3
@@ -360,12 +360,12 @@ main:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   PHA
+   TAY
    JSR   main@run0
    STA   __local_main__1
    JSR   main@run1
    STA   __local_main__0
-   PLA
+   TYA
    CMP   __local_main__0
    BNE   .jcmp_skip@15
    LDA   __local_main__3

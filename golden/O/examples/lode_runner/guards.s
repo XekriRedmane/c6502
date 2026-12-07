@@ -778,13 +778,13 @@ guard_drop_gold:
 inc_guard_anim_state:
    SUBROUTINE
 
-   PHA
+   TAY
    LDA   GUARD_ANIM_STATE
    CLC
    ADC   #$01
    STA   __local_inc_guard_anim_state__0
    STA   GUARD_ANIM_STATE
-   PLA
+   TYA
    CMP   __local_inc_guard_anim_state__0
    BCS   .vthread@0
    CPX   __local_inc_guard_anim_state__0

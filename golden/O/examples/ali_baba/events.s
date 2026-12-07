@@ -709,20 +709,20 @@ pickup_treasure:
    LDA   ENTITY_PTR
    CLC
    ADC   #$05
-   PHA
+   TAY
    LDA   ENTITY_PTR+1
    ADC   #$00
    TAX
-   PLA
+   TYA
    JSR   inc_stat
    LDA   ENTITY_PTR
    CLC
    ADC   #$0B
-   PHA
+   TAY
    LDA   ENTITY_PTR+1
    ADC   #$00
    TAX
-   PLA
+   TYA
    JSR   inc_stat
    LDA   #$03
    JSR   random_in_range
@@ -1413,10 +1413,10 @@ drop_gold_exec:
    STA   DROP_STEP+1
    JSR   set_cursor_row21
    JSR   adj_drop_inc@run0
-   PHA
+   TAY
    LDA   DROP_AMOUNT
    STA   __local_drop_gold_exec__1
-   PLA
+   TYA
    BMI   .jcmp_neg@0
    ORA   __local_drop_gold_exec__1
    BNE   .if_else@61

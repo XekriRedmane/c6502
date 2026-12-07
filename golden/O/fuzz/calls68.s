@@ -189,10 +189,10 @@ f4:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   PHA
+   TAY
    LDA   __local_f4__1
    CMP   __local_f4__2
-   PLA
+   TYA
    SBC   #$00
    BVC   .cmp_novf@8
    EOR   #$80
@@ -912,23 +912,23 @@ main:
    STA   __local_main__0
    LDA   g0
    EOR   g1
-   PHA
+   TAY
    LDA   g0+1
    EOR   __local_main__2
-   STA   __local_main__2
+   TAX
    LDA   g0+2
    EOR   __local_main__1
-   STA   __local_main__1
+   PHA
    LDA   g0+3
    EOR   __local_main__0
    STA   __local_main__0
-   PLA
+   TYA
    EOR   g2
    STA   __local_main__3
-   LDA   __local_main__2
+   TXA
    EOR   g2+1
    STA   __local_main__2
-   LDA   __local_main__1
+   PLA
    EOR   g2+2
    STA   __local_main__1
    LDA   __local_main__0
@@ -955,11 +955,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g2:

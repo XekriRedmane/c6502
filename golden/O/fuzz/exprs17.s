@@ -305,10 +305,10 @@ check:
    STA   __local_check__8
    LDA   __zpabi_check__v4_0
    EOR   __zpabi_check__v4_0
-   PHA
+   TAX
    LDA   __zpabi_check__v4_1
    EOR   __zpabi_check__v4_1
-   STA   __local_check__6
+   PHA
    LDA   __zpabi_check__v4_2
    EOR   __zpabi_check__v4_2
    STA   __local_check__5
@@ -327,10 +327,10 @@ check:
    LDA   __zpabi_check__v4_7
    EOR   __zpabi_check__v4_7
    STA   __local_check__0
-   PLA
+   TXA
    CLC
    SBC   __local_check__15
-   LDA   __local_check__6
+   PLA
    SBC   #$00
    LDA   __local_check__5
    SBC   __local_check__13
@@ -403,7 +403,7 @@ check:
    SEC
    LDA   #$00
    SBC   __zpabi_check__v4_0
-   PHA
+   TAX
    LDA   #$00
    SBC   __zpabi_check__v4_1
    STA   __local_check__6
@@ -426,7 +426,7 @@ check:
    SBC   __zpabi_check__v4_7
    AND   #$07
    STA   __local_check__0
-   PLA
+   TXA
    ORA   __local_check__6
    ORA   __local_check__5
    ORA   __local_check__4

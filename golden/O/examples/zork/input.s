@@ -529,11 +529,11 @@ match_dictionary_word:
    BNE   .match_dictionary_word@asm_ssa_split@3
    LDA   __local_match_dictionary_word__entry_0
    SBC   Z_HEADER_ADDR
-   PHA
+   TAY
    LDA   __local_match_dictionary_word__entry_1
    SBC   Z_HEADER_ADDR+1
    TAX
-   PLA
+   TYA
    RTS
 .match_dictionary_word@asm_ssa_split@3:
 .if_end@43:
@@ -861,7 +861,7 @@ instr_sread:
    LDA   ZCHAR_SCRATCH2
    ASL
    ASL
-   PHA
+   TAY
    LDA   ZCHAR_SCRATCH2+1
    LSR
    LSR
@@ -873,19 +873,19 @@ instr_sread:
    ASL
    ASL
    ASL
-   STA   __local_instr_sread__left
-   PLA
+   TAX
+   TYA
    ORA   __local_instr_sread__z
-   PHA
-   LDA   __local_instr_sread__left
+   TAY
+   TXA
    ORA   ZCHAR_SCRATCH2+2
    STA   ZCHAR_SCRATCH2
-   PLA
+   TYA
    STA   ZCHAR_SCRATCH2+1
    LDA   ZCHAR_SCRATCH2+3
    ASL
    ASL
-   PHA
+   TAY
    LDA   ZCHAR_SCRATCH2+4
    LSR
    LSR
@@ -897,14 +897,14 @@ instr_sread:
    ASL
    ASL
    ASL
-   STA   __local_instr_sread__dest
-   PLA
+   TAX
+   TYA
    ORA   __local_instr_sread__z
-   PHA
-   LDA   __local_instr_sread__dest
+   TAY
+   TXA
    ORA   ZCHAR_SCRATCH2+5
    STA   ZCHAR_SCRATCH2+2
-   PLA
+   TYA
    ORA   #$80
    STA   ZCHAR_SCRATCH2+3
    JSR   match_dictionary_word

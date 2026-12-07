@@ -54,11 +54,11 @@ target:
    LDA   __zpabi_target__c_0
    CLC
    ADC   __zpabi_target__d_0
-   PHA
+   TAY
    LDA   __zpabi_target__c_1
    ADC   __zpabi_target__d_1
    TAX
-   PLA
+   TYA
    JSR   putchar
    LDA   __zpabi_target__c_0
    SEC

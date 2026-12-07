@@ -16,11 +16,11 @@ main:
    LDA   #$03
    CLC
    ADC   bar
-   PHA
+   TAY
    LDA   #$00
    ADC   bar+1
    TAX
-   PLA
+   TYA
    RTS
 
 bar:

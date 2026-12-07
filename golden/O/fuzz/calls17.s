@@ -30,7 +30,6 @@ __local_f0__2	EQU	$90
 __zpabi_f5__p3_0	EQU	$90
 __local_f0__3	EQU	$91
 __zpabi_f5__p3_1	EQU	$91
-__local_f0__4	EQU	$92
 __zpabi_f5__p3_2	EQU	$92
 __zpabi_f5__p3_3	EQU	$93
 __local_f2__q	EQU	$95
@@ -229,7 +228,7 @@ f4:
    LDA   #$02
    SEC
    SBC   g0
-   PHA
+   TAY
    LDA   #$00
    SBC   g0+1
    STA   __local_f4__2
@@ -239,7 +238,7 @@ f4:
    LDA   #$00
    SBC   g0+3
    STA   __local_f4__0
-   PLA
+   TYA
    ORA   __local_f4__2
    ORA   __local_f4__1
    ORA   __local_f4__0
@@ -317,14 +316,14 @@ f4:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
+   TAY
    PHA
-   STA   __local_f4__q
    STA   __local_f4__0
    LDA   __local_f4__16
    CMP   __local_f4__l0_0
-   PLA
+   TYA
    SBC   __local_f4__l0_1
-   LDA   __local_f4__q
+   PLA
    SBC   __local_f4__l0_2
    LDA   __local_f4__0
    SBC   __local_f4__l0_3
@@ -667,23 +666,23 @@ f0:
    STA   __local_f0__py
    LDA   g0
    ORA   g0
-   PHA
+   TAY
    LDA   g0+1
    ORA   g0+1
-   STA   __local_f0__2
+   TAX
    LDA   g0+2
    ORA   g0+2
-   STA   __local_f0__1
+   PHA
    LDA   g0+3
    ORA   g0+3
    STA   __local_f0__0
-   PLA
+   TYA
    EOR   g0
    STA   __local_f0__3
-   LDA   __local_f0__2
+   TXA
    EOR   g0+1
    STA   __local_f0__2
-   LDA   __local_f0__1
+   PLA
    EOR   g0+2
    STA   __local_f0__1
    LDA   __local_f0__0
@@ -703,9 +702,9 @@ f0:
 .sx_neg@32:
    LDA   #$FF
 .sx_done@33:
+   TAY
+   TAX
    PHA
-   STA   __local_f0__4
-   STA   __local_f0__3
    STA   __local_f0__2
    STA   __local_f0__1
    AND   #$07
@@ -714,11 +713,11 @@ f0:
    CMP   __local_f0__11
    LDA   g1+1
    SBC   __local_f0__10
-   PLA
+   TYA
    SBC   __local_f0__9
-   LDA   __local_f0__4
+   TXA
    SBC   __local_f0__8
-   LDA   __local_f0__3
+   PLA
    SBC   #$00
    LDA   __local_f0__2
    SBC   #$00
@@ -837,11 +836,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

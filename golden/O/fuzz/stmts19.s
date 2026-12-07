@@ -50,7 +50,6 @@ __local_f9__3	EQU	$B0
 __local_f9__4	EQU	$B1
 __local_f9__5	EQU	$B2
 __local_f9__p11	EQU	$BA
-__local_mix__1	EQU	$BC
 __local_mix__2	EQU	$BD
 
 ; @zp-link-meta-begin
@@ -113,19 +112,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -331,8 +330,8 @@ f9:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   PHA
-   STA   __local_f9__3
+   TAY
+   TAX
    LDA   gs7+8
    STA   __local_f9__2
    LDA   gs7+9
@@ -347,10 +346,10 @@ f9:
    LDA   ga6+3
    AND   __local_f9__1
    STA   HARGS+9
-   PLA
+   TYA
    AND   __local_f9__0
    STA   HARGS+10
-   LDA   __local_f9__3
+   TXA
    AND   __local_f9__l14
    STA   HARGS+11
    RTS
@@ -391,11 +390,11 @@ f9:
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
-   PHA
+   TAY
    LDA   __local_f9__p11
    AND   #$03
    STA   __local_f9__l14
-   PLA
+   TYA
    SEC
    SBC   __local_f9__l14
    STA   __local_f9__0
@@ -416,15 +415,15 @@ f9:
    LDA   @4.s15
    CLC
    ADC   #$FF
-   PHA
+   TAY
    LDA   @4.s15+1
    ADC   #$00
-   STA   __local_f9__l14
+   TAX
    STA   @4.s15+1
-   PLA
+   TYA
    STA   @4.s15
    STA   gs7+8
-   LDA   __local_f9__l14
+   TXA
    STA   gs7+9
    BMI   .sx_neg@23
    LDA   #$00
@@ -501,12 +500,12 @@ f17:
    ROR   __local_f17__i21
    ROR   __local_f17__3
    ROR
-   PHA
+   TAX
    LDA   g2
    EOR   #$FF
    TAY
    JSR   f17@run7
-   PLA
+   TXA
    LDX   __local_f17__3
    JSR   f9
    LDA   gs7+8

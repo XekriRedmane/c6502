@@ -162,13 +162,13 @@ check:
    LDA   __zpabi_check__v5_0
 .vthread@0:
    AND   __local_check__v0_0
-   PHA
+   TAY
    LDA   __zpabi_check__v5_1
    AND   __local_check__v0_1
-   STA   __local_check__0
-   PLA
+   TAX
+   TYA
    CMP   #$FF
-   LDA   __local_check__0
+   TXA
    SBC   #$FF
    LDA   #$00
    ROL

@@ -142,15 +142,15 @@ test_simple:
 .carry_inc@0:
    LDA   __local_test_simple__i_0
    ASL
-   PHA
+   TAY
    LDA   __local_test_simple__i_1
    ROL
-   STA   __local_test_simple__1
-   PLA
+   TAX
+   TYA
    CLC
    ADC   __local_test_simple__i_0
    STA   __local_test_simple__5
-   LDA   __local_test_simple__1
+   TXA
    ADC   __local_test_simple__i_1
    STA   __local_test_simple__4
    LDA   #$00

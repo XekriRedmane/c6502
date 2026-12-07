@@ -85,7 +85,6 @@ __local_f8__11	EQU	$AF
 __local_f8__12	EQU	$B0
 __local_f8__13	EQU	$B1
 __local_f8__14	EQU	$B2
-__local_mix__1	EQU	$B5
 __local_mix__2	EQU	$B6
 
 ; @zp-link-meta-begin
@@ -143,19 +142,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -357,11 +356,11 @@ f8:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   PHA
+   TAY
    LDA   @3.s12
    EOR   #$FF
    STA   gs6+9
-   PLA
+   TYA
    EOR   #$FF
    STA   gs6+10
    LDA   #$FF
@@ -468,13 +467,13 @@ f8:
 .if_end@1:
    LDY   #$00
    LDA   (__zpabi_f8__pp10_0),Y
-   PHA
+   TAY
    LSR
    LSR
    LSR
    LSR
    TAX
-   PLA
+   TYA
    ASL
    ASL
    ASL
@@ -652,11 +651,11 @@ f23:
 .case@14:
    LDA   #$FF
    EOR   __local_f23__p24_0
-   PHA
+   TAY
    LDA   #$00
    EOR   __local_f23__p24_1
    TAX
-   PLA
+   TYA
    RTS
 .case@15:
    LDA   __local_f23__p24_0
@@ -930,18 +929,18 @@ main:
    BPL   .sx_done@31
    LDA   #$FF
 .sx_done@31:
-   PHA
-   STA   __local_main__0
+   TAY
+   TAX
    LDA   g2
    EOR   __local_main__2
    STA   __zpabi_mix__v_0
    LDA   #$00
    EOR   __local_main__l32_0
    STA   __zpabi_mix__v_1
-   PLA
+   TYA
    EOR   __local_main__l32_3
    STA   __zpabi_mix__v_2
-   LDA   __local_main__0
+   TXA
    EOR   __local_main__w35
    JSR   fin0@run0
 .default@24:

@@ -46,9 +46,9 @@ foo:
 
    SEC
    SBC   __zpabi_foo__y_0
-   PHA
+   TAY
    TXA
    SBC   __zpabi_foo__y_1
    TAX
-   PLA
+   TYA
    RTS

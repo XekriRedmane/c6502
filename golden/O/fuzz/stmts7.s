@@ -25,7 +25,6 @@ __local_f6__2	EQU	$88
 __local_f6__3	EQU	$89
 __local_f6__l12	EQU	$8A
 __local_f6__l11	EQU	$8B
-__local_mix__1	EQU	$8B
 __local_f6__4	EQU	$8C
 __local_mix__2	EQU	$8C
 
@@ -74,19 +73,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS

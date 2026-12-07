@@ -209,7 +209,7 @@ check:
    LDA   __local_check__6
    CLC
    ADC   __local_check__3
-   PHA
+   TAY
    LDA   #$00
    ADC   #$00
    STA   __local_check__2
@@ -219,7 +219,7 @@ check:
    LDA   __local_check__4
    ADC   __local_check__0
    STA   __local_check__0
-   PLA
+   TYA
    ORA   __local_check__2
    ORA   __local_check__1
    ORA   __local_check__0

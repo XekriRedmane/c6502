@@ -240,7 +240,7 @@ f1:
    LDA   g0
    SEC
    SBC   g1
-   PHA
+   TAY
    LDA   g0+1
    SBC   g1+1
    STA   __local_f1__1
@@ -250,7 +250,7 @@ f1:
    LDA   g0+3
    SBC   #$00
    STA   __local_f1__0
-   PLA
+   TYA
    ORA   __local_f1__1
    ORA   __local_f1__l0
    ORA   __local_f1__0
@@ -452,8 +452,8 @@ f0:
 .sx_neg@27:
    LDA   #$FF
 .sx_done@28:
-   PHA
-   STA   __local_f0__l1_0
+   TAY
+   TAX
    LDA   __local_f0__q
    SEC
    SBC   g0
@@ -461,10 +461,10 @@ f0:
    LDA   __local_f0__l0_0
    SBC   g0+1
    STA   __local_f0__l0_0
-   PLA
+   TYA
    SBC   g0+2
    STA   __local_f0__l0_1
-   LDA   __local_f0__l1_0
+   TXA
    SBC   g0+3
    STA   __local_f0__l1_0
    LDA   #$00
@@ -530,11 +530,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g0:

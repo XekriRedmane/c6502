@@ -43,8 +43,6 @@ __local_test_sum__1	EQU	$A6
 __local_test_sum__2	EQU	$A7
 __local_test_sum__3	EQU	$A8
 __local_test_sum__4	EQU	$A9
-__local_test_sum__5	EQU	$AA
-__local_test_sum__6	EQU	$AB
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
@@ -61,13 +59,13 @@ test_sum:
    LDA   __zpabi_test_sum__a_0
    CLC
    ADC   __zpabi_test_sum__b_0
-   PHA
+   TAY
    LDA   __zpabi_test_sum__a_1
    ADC   __zpabi_test_sum__b_1
-   STA   __local_test_sum__6
+   TAX
    LDA   __zpabi_test_sum__a_2
    ADC   __zpabi_test_sum__b_2
-   STA   __local_test_sum__5
+   PHA
    LDA   __zpabi_test_sum__a_3
    ADC   __zpabi_test_sum__b_3
    STA   __local_test_sum__4
@@ -83,11 +81,11 @@ test_sum:
    LDA   __zpabi_test_sum__a_7
    ADC   __zpabi_test_sum__b_7
    STA   __local_test_sum__0
-   PLA
+   TYA
    CMP   #$64
-   LDA   __local_test_sum__6
+   TXA
    SBC   #$00
-   LDA   __local_test_sum__5
+   PLA
    SBC   #$00
    LDA   __local_test_sum__4
    SBC   #$00

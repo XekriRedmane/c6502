@@ -833,12 +833,12 @@ ai_choose_target:
    LDY   #$06
    LDA   (ENTITY_PTR),Y
    AND   #$3F
-   PHA
+   TAX
    DEY
    LDA   (ENTITY_PTR),Y
    AND   #$1F
    STA   __local_ai_choose_target__mode
-   PLA
+   TXA
    CMP   __local_ai_choose_target__mode
    BCC   .if_else@39
    JSR   find_nearest_event

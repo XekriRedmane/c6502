@@ -38,11 +38,11 @@ main:
    LDA   hud_buf+3
    CLC
    ADC   hud_buf+7
-   PHA
+   TAY
    LDA   #$00
    ADC   #$00
    TAX
-   PLA
+   TYA
    RTS
 
 hud_buf:

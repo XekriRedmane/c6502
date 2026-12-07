@@ -186,16 +186,16 @@ check:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
+   TAY
+   TAX
    PHA
-   STA   __local_check__1
-   STA   __local_check__0
    LDA   __zpabi_check__v4
    CMP   __zpabi_check__v1_0
-   PLA
+   TYA
    SBC   __zpabi_check__v1_1
-   LDA   __local_check__1
+   TXA
    SBC   __zpabi_check__v1_2
-   LDA   __local_check__0
+   PLA
    SBC   __zpabi_check__v1_3
    LDA   #$00
    ROL

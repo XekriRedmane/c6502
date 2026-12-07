@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 g1	EQU	$26
 g0	EQU	$28
-__local_f1__0	EQU	$80
 __local_main__0	EQU	$80
 __zpabi_f2__p0_0	EQU	$80
 __local_main__1	EQU	$81
@@ -99,16 +98,16 @@ f1:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   PHA
-   STA   __local_f1__0
+   TAY
+   TAX
    LDA   g1
    CLC
    SBC   g1
    LDA   g1+1
    SBC   g1+1
-   PLA
+   TYA
    SBC   __local_f1__5
-   LDA   __local_f1__0
+   TXA
    SBC   __local_f1__4
    LDA   #$00
    ROL
@@ -188,11 +187,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

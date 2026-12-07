@@ -170,14 +170,14 @@ check:
 .if_end@1:
    LDA   __local_check__v0_0
    AND   __local_check__v0_0
-   PHA
+   TAY
    LDA   __local_check__v0_1
    AND   __local_check__v0_1
-   STA   __local_check__0
-   PLA
+   TAX
+   TYA
    CLC
    SBC   #$FF
-   LDA   __local_check__0
+   TXA
    SBC   #$FF
    LDA   #$00
    ROL
@@ -208,16 +208,16 @@ check:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   PHA
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   __zpabi_check__v5_0
    CLC
    SBC   __zpabi_check__v4_0
    LDA   __zpabi_check__v5_1
    SBC   __zpabi_check__v4_1
-   PLA
+   TYA
    SBC   __zpabi_check__v4_2
-   LDA   __local_check__0
+   TXA
    SBC   __zpabi_check__v4_3
    LDA   #$00
    ROL
@@ -257,12 +257,12 @@ check:
 .if_end@3:
    LDA   #$07
    EOR   __zpabi_check__v1_0
-   PHA
+   TAY
    LDA   __zpabi_check__v2_0
    CMP   #$07
    LDA   __zpabi_check__v2_1
    SBC   #$00
-   PLA
+   TYA
    ADC   #$00
    TAX
    LDA   __zpabi_check__v5_0

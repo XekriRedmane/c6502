@@ -37,7 +37,6 @@ __local_f11__3	EQU	$9C
 __local_f11__4	EQU	$9D
 __local_f11__5	EQU	$9E
 __local_f11__6	EQU	$9F
-__local_mix__1	EQU	$A1
 __local_mix__2	EQU	$A2
 
 ; @zp-link-meta-begin
@@ -92,19 +91,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -275,13 +274,13 @@ f11:
    STA   __local_f11__l16
    LDA   z6
    ASL
-   PHA
+   TAY
    LDA   z6+1
    ROL
-   STA   __local_f11__0
+   TAX
    LDA   z6+2
    ROL
-   STA   __local_f11__1
+   PHA
    LDA   z6+3
    ROL
    STA   __local_f11__2
@@ -297,14 +296,14 @@ f11:
    LDA   z6+7
    ROL
    STA   __local_f11__6
-   PLA
+   TYA
    CLC
    ADC   z6
    STA   z6
-   LDA   __local_f11__0
+   TXA
    ADC   z6+1
    STA   z6+1
-   LDA   __local_f11__1
+   PLA
    ADC   z6+2
    STA   z6+2
    LDA   __local_f11__2
@@ -455,11 +454,11 @@ f11:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   PHA
+   TAY
    LDA   ga7+2
    EOR   #$FF
    STA   __local_f11__0
-   PLA
+   TYA
    EOR   #$FF
    STA   __local_f11__l16
    LDA   __local_f11__1
@@ -524,18 +523,18 @@ main:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
+   TAX
    PHA
-   STA   __local_main__w24
    TYA
    AND   z5
    STA   __zpabi_mix__v_0
    LDA   __local_main__1
    AND   z5+1
    STA   __zpabi_mix__v_1
-   PLA
+   TXA
    AND   z5+2
    STA   __zpabi_mix__v_2
-   LDA   __local_main__w24
+   PLA
    AND   z5+3
    JSR   fin0@run0
    LDA   g4
@@ -573,7 +572,7 @@ main:
    LDY   #$04
    LDA   (gp10),Y
    AND   #$1F
-   PHA
+   TAX
    LDY   #$00
    LDA   (gp10),Y
    STA   __zpabi_f11__p12_0
@@ -586,7 +585,7 @@ main:
    INY
    LDA   (gp10),Y
    STA   __zpabi_f11__p12_3
-   PLA
+   TXA
    EOR   #$10
    SEC
    SBC   #$10
@@ -690,7 +689,7 @@ main:
    LDA   #$FF
 .sx_done@28:
    STA   __zpabi_f11__p12_1
-   PHA
+   TAY
    LDA   z5
    ASL
    STA   __local_main__w24
@@ -716,7 +715,7 @@ main:
    LDA   __zpabi_f11__p12_1
    ORA   __local_main__1
    STA   z5+2
-   PLA
+   TYA
    ORA   __local_main__2
    STA   z5+3
    LDA   __local_main__l22
@@ -749,7 +748,7 @@ main:
    LDA   #$FF
 .sx_done@30:
    STA   __zpabi_f11__p12_1
-   PHA
+   TAY
    LDA   #$00
    AND   gs8+5
    STA   __local_main__2
@@ -771,7 +770,7 @@ main:
    LDA   __zpabi_f11__p12_1
    AND   __local_main__0
    STA   __local_main__0
-   PLA
+   TYA
    AND   __local_main__w24
    LDY   __local_main__2
    STY   g1

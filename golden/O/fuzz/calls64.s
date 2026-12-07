@@ -97,8 +97,8 @@ f5:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   PHA
-   STA   __local_f5__0
+   TAY
+   TAX
    LDA   __local_f5__3
    SEC
    SBC   __zpabi_f5__p0_0
@@ -106,10 +106,10 @@ f5:
    LDA   __local_f5__2
    SBC   __zpabi_f5__p0_1
    STA   __local_f5__5
-   PLA
+   TYA
    SBC   __zpabi_f5__p0_2
    STA   __local_f5__4
-   LDA   __local_f5__0
+   TXA
    SBC   __zpabi_f5__p0_3
    STA   __local_f5__pp
    LDA   __zpabi_f5__p2_0

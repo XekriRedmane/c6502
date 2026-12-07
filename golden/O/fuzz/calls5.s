@@ -11,7 +11,6 @@ __local_main__2	EQU	$82
 __zpabi_f2__p2_1	EQU	$82
 __local_main__3	EQU	$83
 __zpabi_f2__p2_2	EQU	$83
-__local_main__4	EQU	$84
 __zpabi_f2__p2_3	EQU	$84
 __zpabi_f2__p3	EQU	$85
 __zpabi_f3__p1	EQU	$86
@@ -154,19 +153,19 @@ f3:
    STX   __zpabi_f3__p1
    LDA   __local_f3__p2
    EOR   __local_f3__0
-   PHA
+   TAY
    LDA   #$00
    EOR   __zpabi_f3__p1
-   STA   __local_f3__1
+   TAX
    LDA   __local_f3__box4
    STA   __local_f3__0
    LDA   __local_f3__box4+1
    STA   __zpabi_f3__p1
-   PLA
+   TYA
    CLC
    ADC   __local_f3__0
    STA   __local_f3__0
-   LDA   __local_f3__1
+   TXA
    ADC   __zpabi_f3__p1
    BNE   .cmp_true@6
    LDA   __local_f3__0
@@ -216,7 +215,7 @@ f2:
 .cmp_true@13:
    LDA   #$01
 .cmp_end@14:
-   PHA
+   TAY
    LDA   __zpabi_f2__p2_0
    STA   __local_f2__l1_0
    LDA   __zpabi_f2__p2_1
@@ -227,7 +226,7 @@ f2:
    STA   __local_f2__l1_3
    STA   __local_f2__box4+1
    STA   __local_f2__it_0
-   PLA
+   TYA
    STA   __local_f2__box4
    LDY   #$00
    STY   __local_f2__it_1
@@ -429,16 +428,16 @@ f0:
 .sx_neg@33:
    LDA   #$FF
 .sx_done@34:
-   PHA
-   STA   __local_f0__r_1
+   TAY
+   TAX
    LDA   g0
    CLC
    SBC   __local_f0__2
    LDA   g0+1
    SBC   __local_f0__3
-   PLA
+   TYA
    SBC   __local_f0__1
-   LDA   __local_f0__r_1
+   TXA
    SBC   __local_f0__0
    LDA   __local_f0__l0_0
    ADC   #$00
@@ -560,30 +559,30 @@ main:
 .sx_neg@43:
    LDA   #$FF
 .sx_done@44:
+   TAY
    PHA
-   STA   __local_main__4
    LDA   g0
    EOR   g1
    STA   __local_main__3
    LDA   g0+1
    EOR   g1+1
    STA   __local_main__2
-   PLA
+   TYA
    EOR   g1+2
-   PHA
-   LDA   __local_main__4
+   STA   __local_main__1
+   PLA
    EOR   g1+3
-   STA   __local_main__0
+   TAY
    LDA   __local_main__3
    EOR   g2
    STA   __local_main__3
    LDA   __local_main__2
    EOR   g2+1
    STA   __local_main__2
-   PLA
+   LDA   __local_main__1
    EOR   g2+2
    STA   __local_main__1
-   LDA   __local_main__0
+   TYA
    EOR   g2+3
    STA   __local_main__0
    LDA   __local_main__m_0
@@ -607,11 +606,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g1:

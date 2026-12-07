@@ -53,7 +53,6 @@ __local_sfwd__6	EQU	$B6
 __local_f2__6	EQU	$B7
 __local_ssum__t_1	EQU	$B8
 __local_ssum__t_0	EQU	$B9
-__local_ssum__1	EQU	$BB
 __local_ssum__2	EQU	$BC
 __local_ssum__s_0	EQU	$BD
 __local_f2__13	EQU	$BE
@@ -101,15 +100,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   PHA
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   PLA
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -134,7 +133,7 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   PHA
+   TAY
    CLC
    ADC   g0
    STA   __local_sfwd__6
@@ -169,7 +168,7 @@ sfwd:
    STX   g0+4
    LDX   __local_sfwd__1
    JSR   sfwd@run1
-   PLA
+   TYA
    JMP   ssum
 
 sfwd@run1:
@@ -225,13 +224,13 @@ f2:
    BPL   .sx_done@8
    LDA   #$FF
 .sx_done@8:
-   PHA
+   TAY
    LDA   g0+6
    AND   #$1F
    STA   __local_f2__13
    LDA   g0+6
    AND   #$1F
-   PHA
+   TAX
    LDA   g0
    CLC
    SBC   g0
@@ -245,23 +244,23 @@ f2:
    SBC   g0+4
    LDA   g0+5
    SBC   g0+5
-   PLA
+   TXA
    SBC   __local_f2__13
    LDA   #$00
    ROL
-   PHA
+   TAX
    LDA   #$00
    SEC
    SBC   g0
    STA   __local_f2__5
-   PLA
+   TXA
    SEC
    SBC   __local_f2__5
    STA   __local_f2__6
    LDA   __local_f2__22
    ORA   #$01
    STA   HARGS+4
-   PLA
+   TYA
    STA   HARGS+6
    STA   HARGS+7
    LDA   #$02
@@ -456,16 +455,16 @@ f1:
    BPL   .sx_done@31
    LDA   #$FF
 .sx_done@31:
-   PHA
-   STA   __local_f1__0
+   TAY
+   TAX
    LDA   __local_f1__8
    CLC
    SBC   __local_f1__l0_0
    LDA   #$00
    SBC   __local_f1__l0_1
-   PLA
+   TYA
    SBC   __local_f1__l0_2
-   LDA   __local_f1__0
+   TXA
    SBC   __local_f1__l0_3
    LDA   #$00
    ROL
@@ -516,7 +515,7 @@ f1:
    LDA   __local_f1__8
    SEC
    SBC   g1
-   PHA
+   TAY
    LDA   #$00
    SBC   __local_f1__l0_0
    STA   __local_f1__l0_0
@@ -538,7 +537,7 @@ f1:
    EOR   #$01
    STA   __local_f1__0
    DEC   __local_f1__0
-   PLA
+   TYA
    ORA   __local_f1__l0_0
    ORA   __local_f1__l0_1
    ORA   __local_f1__l0_2
@@ -836,11 +835,11 @@ main:
    JSR   asr32
    LDA   __local_main__2
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__1
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g0:

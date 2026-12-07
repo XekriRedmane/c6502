@@ -606,12 +606,12 @@ run_or_swing:
    LDA   __local_run_or_swing__first
    CLC
    ADC   #$03
-   PHA
+   TAY
    LDA   __local_run_or_swing__first
    CLC
    ADC   #$05
    TAX
-   PLA
+   TYA
    JSR   inc_anim_state
    JMP   draw_player
 .if_else@24:

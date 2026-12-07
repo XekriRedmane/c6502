@@ -9,7 +9,6 @@ __local_check__r_3	EQU	$83
 __local_check__r_2	EQU	$84
 __local_check__r_1	EQU	$85
 __local_check__r_0	EQU	$86
-__local_check__0	EQU	$87
 __local_check__2	EQU	$89
 __local_check__3	EQU	$8A
 __local_check__4	EQU	$8B
@@ -48,15 +47,15 @@ check:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   PHA
-   STA   __local_check__fail_1
+   TAY
+   TAX
    LDA   v4
    CMP   v2
    LDA   __local_check__r_3
    SBC   v2+1
-   PLA
+   TYA
    SBC   v2+2
-   LDA   __local_check__fail_1
+   TXA
    SBC   v2+3
    BVC   .jcmp_novf@4
    EOR   #$80
@@ -109,15 +108,15 @@ check:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   PHA
-   STA   __local_check__r_3
+   TAY
+   TAX
    LDA   __local_check__r_1
    ORA   v1
    STA   __local_check__r_0
-   PLA
+   TYA
    ORA   v1+2
    STA   __local_check__r_2
-   LDA   __local_check__r_3
+   TXA
    ORA   v1+3
    BNE   .jcmp_skip@10
    LDA   __local_check__r_2
@@ -175,8 +174,8 @@ check:
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
-   PHA
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   v2
    ORA   v2
    STA   __local_check__r_0
@@ -193,9 +192,9 @@ check:
    CMP   __local_check__r_0
    LDA   __local_check__2
    SBC   __local_check__r_1
-   PLA
+   TYA
    SBC   __local_check__r_2
-   LDA   __local_check__0
+   TXA
    SBC   __local_check__r_3
    BVC   .cmp_novf@19
    EOR   #$80
@@ -296,35 +295,35 @@ check:
    LDA   v0
    SEC
    SBC   v3
-   PHA
+   TAY
    LDA   v0+1
    SBC   __local_check__r_1
-   STA   __local_check__r_1
+   TAX
    LDA   v0+2
    SBC   __local_check__r_2
-   STA   __local_check__r_2
+   PHA
    LDA   v0+3
    SBC   __local_check__r_3
    STA   __local_check__r_3
-   PLA
+   TYA
    EOR   #$FF
-   PHA
-   LDA   __local_check__r_1
+   STA   __local_check__r_0
+   TXA
    EOR   #$FF
    STA   __local_check__r_1
-   LDA   __local_check__r_2
+   PLA
    EOR   #$FF
-   STA   __local_check__r_2
+   TAY
    LDA   __local_check__r_3
    EOR   #$FF
-   STA   __local_check__r_3
-   PLA
+   TAX
+   LDA   __local_check__r_0
    CMP   v1
    LDA   __local_check__r_1
    SBC   v1+1
-   LDA   __local_check__r_2
+   TYA
    SBC   v1+2
-   LDA   __local_check__r_3
+   TXA
    SBC   v1+3
    LDA   #$00
    ROL

@@ -11,7 +11,6 @@ __zpabi_f0__p0_1	EQU	$81
 __local_ssum__t_0	EQU	$82
 __zpabi_f0__p0_2	EQU	$82
 __zpabi_f0__p0_3	EQU	$83
-__local_ssum__1	EQU	$84
 __zpabi_f0__p1_0	EQU	$84
 __local_ssum__2	EQU	$85
 __zpabi_f0__p1_1	EQU	$85
@@ -76,15 +75,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   PHA
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   PLA
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -766,9 +765,9 @@ f0:
    BPL   .sx_done@25
    LDA   #$FF
 .sx_done@25:
+   TAY
+   TAX
    PHA
-   STA   __local_f0__ps_1
-   STA   __local_f0__q
    STA   __local_f0__0
    LDA   __local_f0__l0
    SEC
@@ -777,13 +776,13 @@ f0:
    LDA   #$00
    SBC   g1+1
    STA   __local_f0__4
-   PLA
+   TYA
    SBC   g1+2
    STA   __local_f0__3
-   LDA   __local_f0__ps_1
+   TXA
    SBC   g1+3
    STA   __local_f0__2
-   LDA   __local_f0__q
+   PLA
    SBC   g1+4
    STA   __local_f0__l0
    LDA   __local_f0__0
@@ -808,7 +807,7 @@ f0:
    STA   HARGS+10
    STA   HARGS+11
    STA   HARGS+12
-   PHA
+   TAY
    LDA   __local_f0__5
    STA   HARGS
    LDA   __local_f0__4
@@ -825,7 +824,7 @@ f0:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   PLA
+   TYA
    STA   HARGS+13
    ASL
    LDA   #$00
@@ -872,7 +871,7 @@ main:
    LDA   #<__local_main__mbox
    JSR   f0
    DC.B  $C1, $FF, $00
-   PHA
+   TAY
    LDA   g0
    EOR   g1
    STA   __local_main__3
@@ -885,7 +884,7 @@ main:
    LDA   g0+3
    EOR   g1+3
    STA   __local_main__0
-   PLA
+   TYA
    EOR   __local_main__3
    STA   __local_main__3
    LDA   #$00
@@ -906,11 +905,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g0:

@@ -29,7 +29,6 @@ __local_f9__pp10	EQU	$8C
 __local_f9__1	EQU	$8D
 __local_f14__l19	EQU	$8F
 __local_f14__0	EQU	$90
-__local_mix__1	EQU	$90
 __local_mix__2	EQU	$91
 
 ; @zp-link-meta-begin
@@ -92,19 +91,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   PHA
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   PLA
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   PHA
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   PLA
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -310,11 +309,11 @@ f9:
    LDA   __local_f9__pp10
    CLC
    ADC   z5
-   PHA
+   TAY
    LDA   #$00
    ADC   __local_f9__0
    TAX
-   PLA
+   TYA
    RTS
 
 f14:
@@ -362,7 +361,7 @@ f23:
    AND   #$C0
    STA   z5
    LDA   z3
-   PHA
+   TAY
    LDA   z3+1
    LDA   #$FF
    EOR   #$FF
@@ -378,7 +377,7 @@ f23:
    STA   __zpabi_f14__pp18_0
    LDA   #>__local_f23__l29
    STA   __zpabi_f14__pp18_1
-   PLA
+   TYA
    JSR   f14
    LDA   #$7F
    STA   __zpabi_mix__v_1

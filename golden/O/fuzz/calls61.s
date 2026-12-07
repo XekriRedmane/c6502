@@ -282,12 +282,12 @@ rec:
    AND   #$0F
    CLC
    ADC   __local_rec__2
-   PHA
+   TAY
    LDA   __local_rec__3
    ADC   #$00
    AND   #$03
    TAX
-   PLA
+   TYA
 
    ; epilogue
    PHA
@@ -320,18 +320,18 @@ f5:
    LSR
    LDA   #$00
    ROR
-   PHA
+   TAY
    LDA   #$00
    SEC
    SBC   __zpabi_f5__p3_0
-   STA   __local_f5__1
-   PLA
+   TAX
+   TYA
    SBC   __zpabi_f5__p3_1
-   PHA
-   LDA   __local_f5__1
+   TAY
+   TXA
    ORA   #$01
    STA   HARGS+2
-   PLA
+   TYA
    STA   HARGS+3
    LDA   #$64
    STA   HARGS
@@ -657,7 +657,7 @@ f3:
    LDA   #$00
    ROL
    AND   g0
-   PHA
+   TAY
    LDA   #$FF
    CLC
    ADC   __local_f3__1
@@ -665,7 +665,7 @@ f3:
    LDA   #$00
    ADC   __local_f3__0
    STA   __local_f3__r_2
-   PLA
+   TYA
    LDY   #$00
    STA   (__local_f3__2),Y
    LDA   __local_f3__it_1
@@ -758,10 +758,10 @@ f1:
    LDA   __zpabi_f1__p0_0
    CLC
    ADC   __zpabi_f1__p0_0
-   PHA
+   TAX
    LDA   __zpabi_f1__p0_1
    ADC   __local_f1__0
-   STA   __local_f1__1
+   PHA
    LDA   g0
    CLC
    SBC   g0
@@ -773,11 +773,11 @@ f1:
    LDA   #$00
    ADC   #$00
    STA   __local_f1__0
-   PLA
+   TXA
    CLC
    ADC   __local_f1__py
    STA   __local_f1__2
-   LDA   __local_f1__1
+   PLA
    ADC   __local_f1__0
    STA   __local_f1__1
    STA   HARGS+1
@@ -1084,11 +1084,11 @@ main:
    LDA   #$00
    ROL
    EOR   g0
-   PHA
+   TAY
    LDA   #$00
    EOR   g0+1
    STA   __local_main__2
-   PLA
+   TYA
    LDX   __local_main__2
    RTS
 

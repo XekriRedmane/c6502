@@ -30,11 +30,11 @@ target:
    LDA   __local_target__4
    CLC
    ADC   __local_target__2
-   PHA
+   TAY
    LDA   #$00
    ADC   __local_target__3
    STA   DPTR+1
-   PLA
+   TYA
    STA   DPTR
    LDA   #$00
    LDY   #$04
@@ -56,11 +56,11 @@ target:
    LDA   __local_target__4
    CLC
    ADC   __local_target__2
-   PHA
+   TAY
    LDA   #$00
    ADC   __local_target__3
    STA   DPTR+1
-   PLA
+   TYA
    STA   DPTR
    LDA   #$00
    LDY   #$30

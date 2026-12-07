@@ -187,7 +187,7 @@ check:
    ASL
    LDA   #$00
    ROL
-   PHA
+   TAY
    LDA   #$FF
    SEC
    SBC   __local_check__v2
@@ -195,7 +195,7 @@ check:
    LDA   #$FF
    SBC   __local_check__5
    STA   __local_check__0
-   PLA
+   TYA
    EOR   __local_check__1
    STA   __local_check__1
    LDA   #$00
@@ -249,16 +249,16 @@ check:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
+   TAY
+   TAX
    PHA
-   STA   __local_check__1
-   STA   __local_check__0
    LDA   __local_check__v2
    CMP   __local_check__5
-   PLA
+   TYA
    SBC   #$00
-   LDA   __local_check__1
+   TXA
    SBC   __local_check__4
-   LDA   __local_check__0
+   PLA
    SBC   __local_check__3
    BVC   .cmp_novf@21
    EOR   #$80

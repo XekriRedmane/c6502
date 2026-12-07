@@ -70,7 +70,7 @@ f:
    STA   __local_f__a_0
    STX   __local_f__a_1
    ASL
-   PHA
+   TAY
    TXA
    ROL
    STA   __local_f__7
@@ -93,7 +93,7 @@ f:
    ROL
    STA   __zpabi_g__z_1
    LDX   __local_f__7
-   PLA
+   TYA
    JSR   g
    STA   __zpabi_g__z_1
    TXA

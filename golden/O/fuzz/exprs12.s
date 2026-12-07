@@ -116,11 +116,11 @@ check:
    LDA   __zpabi_check__v3_0
 .vthread@0:
    EOR   __zpabi_check__v3_0
-   PHA
+   TAY
    LDA   #$00
    AND   __local_check__v2
    STA   __local_check__0
-   PLA
+   TYA
    EOR   __local_check__0
    BEQ   .if_end@6
    LDA   __local_check__fail_0

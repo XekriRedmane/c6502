@@ -461,11 +461,11 @@ main:
    LDA   (__local_main__long_ptr_array_0),Y
    CLC
    ADC   __local_main__3
-   PHA
+   TAX
    INY
    LDA   (__local_main__long_ptr_array_0),Y
    ADC   __local_main__2
-   STA   __local_main__6
+   PHA
    INY
    LDA   (__local_main__long_ptr_array_0),Y
    ADC   __local_main__1
@@ -486,11 +486,11 @@ main:
    INY
    LDA   (__local_main__long_ptr_array_4),Y
    STA   __local_main__0
-   PLA
+   TXA
    CLC
    ADC   __local_main__3
    STA   __local_main__3
-   LDA   __local_main__6
+   PLA
    ADC   __local_main__2
    STA   __local_main__2
    LDA   __local_main__5

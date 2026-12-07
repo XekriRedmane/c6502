@@ -515,22 +515,22 @@ main:
    LDA   __local_main__4
    CLC
    ADC   __local_main__3
-   PHA
+   TAY
    LDA   #$00
    ADC   __local_main__2
    STA   __local_main__2
    LDA   #$00
    ADC   __local_main__1
-   STA   __local_main__4
+   TAX
    LDA   #$00
    ADC   __local_main__0
-   STA   __local_main__1
-   PLA
+   PHA
+   TYA
    EOR   g0
    STA   __local_main__3
-   LDA   __local_main__4
+   TXA
    STA   HARGS+2
-   LDA   __local_main__1
+   PLA
    STA   HARGS+3
    LDA   __local_main__3
    STA   HARGS
@@ -541,11 +541,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

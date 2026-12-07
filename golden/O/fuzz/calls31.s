@@ -13,7 +13,6 @@ __zpabi_f0__p1_2	EQU	$82
 __zpabi_f2__p0_2	EQU	$82
 __zpabi_f0__p1_3	EQU	$83
 __zpabi_f2__p0_3	EQU	$83
-__local_ssum__1	EQU	$84
 __zpabi_f0__p3	EQU	$84
 __zpabi_f2__p1_0	EQU	$84
 __local_main__0	EQU	$85
@@ -24,7 +23,6 @@ __local_ssum__s_0	EQU	$86
 __local_main__2	EQU	$87
 __local_ssum__s_1	EQU	$87
 __local_main__3	EQU	$88
-__local_main__5	EQU	$8A
 __local_main__6	EQU	$8B
 __local_f0__p2	EQU	$8E
 __local_f0__0	EQU	$8F
@@ -61,15 +59,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   PHA
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   PLA
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -94,11 +92,11 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   PHA
+   TAY
    CLC
    ADC   g0
    STA   g0
-   PLA
+   TYA
    JMP   ssum
 
 f2:
@@ -120,14 +118,14 @@ f0:
    SEC
    LDA   #$00
    SBC   __local_f0__p2
-   PHA
+   TAY
    LDA   #$00
    SBC   #$00
-   STA   __local_f0__p2
-   PLA
+   TAX
+   TYA
    EOR   #$FF
    STA   __local_f0__0
-   LDA   __local_f0__p2
+   TXA
    EOR   #$FF
    ORA   __local_f0__0
    BEQ   .cmp_end@0
@@ -160,15 +158,15 @@ main:
 .sx_neg@1:
    LDA   #$FF
 .sx_done@2:
-   PHA
-   STA   __local_main__5
+   TAY
+   TAX
    LDA   g0
    EOR   g1
    STA   __local_main__3
-   PLA
+   TYA
    EOR   g1+1
    STA   __local_main__2
-   LDA   __local_main__5
+   TXA
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__6
@@ -192,11 +190,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 g1:

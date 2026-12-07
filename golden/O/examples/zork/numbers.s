@@ -481,22 +481,22 @@ instr_random:
    ASL
    STA   RND+1
    LDA   RND
-   PHA
+   TAY
    LDX   RND+1
    LDA   OPERANDS
    STA   __zpabi_divu16__divisor_0
    LDA   OPERANDS+1
    STA   __zpabi_divu16__divisor_1
-   PLA
+   TYA
    JSR   divu16
    LDA   remainder
    CLC
    ADC   #$01
-   PHA
+   TAY
    LDA   remainder+1
    ADC   #$00
    TAX
-   PLA
+   TYA
    JMP   store_result
 
 print_number:

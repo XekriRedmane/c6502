@@ -27,12 +27,10 @@ __local_f0__p0_0	EQU	$93
 __local_f0__3	EQU	$97
 __local_f0__4	EQU	$98
 __local_f0__5	EQU	$99
-__local_f2__p0_1	EQU	$9A
 __local_f2__0	EQU	$9C
 __local_sfwd__k	EQU	$9F
 __local_ssum__t_1	EQU	$A0
 __local_ssum__t_0	EQU	$A1
-__local_ssum__1	EQU	$A3
 __local_ssum__2	EQU	$A4
 __local_ssum__s_0	EQU	$A5
 __local_ssum__s_1	EQU	$A6
@@ -82,15 +80,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   PHA
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   PLA
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -242,11 +240,11 @@ f4:
    LDA   (FP),Y
    CLC
    ADC   __local_f4__0
-   PHA
+   TAY
    LDA   __local_f4__4
    ADC   __local_f4__1
    TAX
-   PLA
+   TYA
 
    ; epilogue
    PHA
@@ -502,14 +500,14 @@ f2:
    BPL   .sx_done@16
    LDA   #$FF
 .sx_done@16:
-   PHA
-   STA   __local_f2__p0_1
+   TAY
+   TAX
    SEC
    LDA   #$00
    SBC   #$80
-   PLA
+   TYA
    SBC   #$00
-   LDA   __local_f2__p0_1
+   TXA
    SBC   #$00
    BVC   .cmp_novf@17
    EOR   #$80
@@ -709,11 +707,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   PHA
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   PLA
+   TYA
    RTS
 
 __zp_init:

@@ -51,10 +51,10 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   PHA
+   TAX
    LDA   __zpabi_check__v4
    CMP   __zpabi_check__v2_0
-   PLA
+   TXA
    SBC   __zpabi_check__v2_1
    BVC   .cmp_novf@2
    EOR   #$80
@@ -144,7 +144,7 @@ check:
    JSR   udivmod64
    LDA   __zpabi_check__v5_0
    AND   HARGS+16
-   PHA
+   TAY
    LDA   __zpabi_check__v5_1
    AND   HARGS+17
    STA   __local_check__5
@@ -163,7 +163,7 @@ check:
    LDA   #$00
    AND   HARGS+22
    STA   __local_check__0
-   PLA
+   TYA
    ORA   __local_check__5
    ORA   __local_check__4
    ORA   __local_check__3
@@ -214,7 +214,7 @@ check:
 .if_end@7:
    LDA   __zpabi_check__v0_0
    ORA   __zpabi_check__v0_0
-   PHA
+   TAY
    LDA   __zpabi_check__v0_1
    ORA   __zpabi_check__v0_1
    STA   __local_check__5
@@ -233,7 +233,7 @@ check:
    LDA   __zpabi_check__v0_6
    ORA   __zpabi_check__v0_6
    STA   __local_check__0
-   PLA
+   TYA
    ORA   __local_check__5
    ORA   __local_check__4
    ORA   __local_check__3

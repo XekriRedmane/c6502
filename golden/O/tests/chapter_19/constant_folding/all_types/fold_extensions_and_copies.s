@@ -211,7 +211,7 @@ main:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   PHA
+   TAY
    SEC
    LDA   #$00
    SBC   ninety_six
@@ -225,7 +225,7 @@ main:
    LDA   #$00
    SBC   ninety_six+3
    STA   __local_main__0
-   PLA
+   TYA
    CMP   __local_main__0
    BNE   .jcmp_skip@8
    CMP   __local_main__1

@@ -562,7 +562,7 @@ iris_wipe_step:
    LDA   #$8C
    CLC
    ADC   __local_iris_wipe_step__x
-   PHA
+   TAY
    LDA   #$00
    ADC   #$00
    TAX
@@ -570,7 +570,7 @@ iris_wipe_step:
    STA   __zpabi_div_by_7__c_0
    LDA   #>col_plus_x
    STA   __zpabi_div_by_7__c_1
-   PLA
+   TYA
    JSR   div_by_7
    LDA   #$00
    STA   __local_iris_wipe_step__y
@@ -614,11 +614,11 @@ iris_wipe_step:
    LDA   __local_iris_wipe_step__d_0
    CLC
    ADC   __local_iris_wipe_step__1
-   PHA
+   TAY
    LDA   __local_iris_wipe_step__d_1
    ADC   __local_iris_wipe_step__2
    STA   __local_iris_wipe_step__d_1
-   PLA
+   TYA
    CLC
    ADC   #$06
    STA   __local_iris_wipe_step__d_0

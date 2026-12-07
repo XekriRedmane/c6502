@@ -124,11 +124,11 @@ compute_screen_x:
    LDA   companion_pos_lo,X
    SEC
    SBC   __local_compute_screen_x__sprite_xref
-   PHA
+   TAY
    LDA   companion_pos_hi,X
    SBC   __local_compute_screen_x__2
    TAX
-   PLA
+   TYA
    RTS
 
 find_active_entity:
@@ -313,11 +313,11 @@ player_catch:
    TYA
    SEC
    SBC   #$08
-   PHA
+   TAY
    LDX   __local_player_catch__slot
    LDA   companion_row,X
    STA   __local_player_catch__screen_x
-   PLA
+   TYA
    CMP   __local_player_catch__screen_x
    BCC   .if_end@23
    RTS

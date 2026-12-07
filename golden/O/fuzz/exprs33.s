@@ -78,7 +78,7 @@ check:
    BPL   .if_end@3
    LDA   __zpabi_check__v0_0
    EOR   #$80
-   PHA
+   TAY
    LDA   __zpabi_check__v0_1
    EOR   #$FF
    STA   __local_check__2
@@ -88,7 +88,7 @@ check:
    LDA   __zpabi_check__v0_3
    EOR   #$FF
    STA   __local_check__0
-   PLA
+   TYA
    ORA   __local_check__2
    ORA   __local_check__1
    ORA   __local_check__0
@@ -197,15 +197,15 @@ check:
    BPL   .sx_done@12
    LDA   #$FF
 .sx_done@12:
-   PHA
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   __local_check__2
    CMP   HARGS+5
    LDA   #$00
    SBC   HARGS+6
-   PLA
+   TYA
    SBC   HARGS+7
-   LDA   __local_check__0
+   TXA
    SBC   HARGS+8
    LDA   __local_check__7
    ADC   #$00

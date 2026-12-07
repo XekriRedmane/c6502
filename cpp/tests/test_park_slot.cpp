@@ -63,6 +63,38 @@ TEST_CASE("park_slot pushes a byte kept across calls") {
   }
 }
 
+TEST_CASE("park_slot keeps a byte in a free index register") {
+  constexpr const char* kTay = "Mov(Reg(A) Reg(Y) false) ";
+  constexpr const char* kTya = "Mov(Reg(Y) Reg(A) false) ";
+  constexpr const char* kTax = "Mov(Reg(A) Reg(X) false) ";
+  constexpr const char* kTxa = "Mov(Reg(X) Reg(A) false) ";
+  constexpr const char* kIndexX = "Mov(Imm(3) Reg(X) false) ";
+  constexpr const char* kUseX = R"(Mov(IndexedData("t" 0 X) Reg(A) false) )";
+  constexpr const char* kUseY = R"(Mov(IndexedData("t" 0 Y) Reg(A) false) )";
+  SUBCASE("in Y, when nothing between uses Y") {
+    CHECK(run(cat({kCall, kStore0, kIndexX, kUseX, kLoad0, kRet})) ==
+          expect(cat({kCall, kTay, kIndexX, kUseX, kTya, kRet})));
+  }
+  SUBCASE("in X, when Y is in use between") {
+    CHECK(run(cat({kCall, kStore0, kUseY, kLoad0, kRet})) ==
+          expect(cat({kCall, kTax, kUseY, kTxa, kRet})));
+  }
+  SUBCASE("in X, when Y's value at the store is read after the load") {
+    CHECK(run(cat({kStore0, kLoad0, kUseY, kRet})) == expect(cat({kTax, kTxa, kUseY, kRet})));
+  }
+  SUBCASE("in Y across a call that preserves Y") {
+    CHECK(run(cat({kStore0, R"(Call("cout" [] ["Y"] None) )", kLoad0, kRet})) ==
+          expect(cat({kTay, R"(Call("cout" [] ["Y"] None) )", kTya, kRet})));
+  }
+  SUBCASE("on the stack, when both are in use between") {
+    CHECK(run(cat({kStore0, kIndexX, kUseX, kUseY, kLoad0, kRet})) ==
+          expect(cat({kPush, kIndexX, kUseX, kUseY, kPop, kRet})));
+  }
+  SUBCASE("on the stack, when a call between clobbers both") {
+    CHECK(run(cat({kStore0, kCall, kLoad0, kRet})) == expect(cat({kPush, kCall, kPop, kRet})));
+  }
+}
+
 TEST_CASE("park_slot keeps a slot it can't move to the stack") {
   SUBCASE("the slot is read again after the load") {
     check_kept(cat({kStore0, kCall, kLoad0, kCall, kLoad0, kRet}));
@@ -116,5 +148,26 @@ int main(void) {
   for (bool optimize : {false, true}) {
     INFO("optimize=" << optimize);
     CHECK(c6502::suite::build_sim(src, optimize).run().return_int() == 15 * 256 + 5);
+  }
+}
+
+TEST_CASE("park_slot: a call's result kept in Y across an index runs") {
+  const std::string src = R"c(#include <stdint.h>
+uint8_t map[11][11];
+uint8_t k;
+uint8_t pick(void) { return k += 7; }
+void put2(uint8_t y, uint8_t x) { map[y][x] = pick(); }
+int main(void) {
+    put2(3, 4);
+    put2(10, 9);
+    return map[3][4] * 256 + map[10][9];
+}
+)c";
+  const std::string text = c6502::suite::codegen(src, true);
+  CHECK(text.find("TAY") != std::string::npos);
+  CHECK(text.find("TYA") != std::string::npos);
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(c6502::suite::build_sim(src, optimize).run().return_int() == 7 * 256 + 14);
   }
 }

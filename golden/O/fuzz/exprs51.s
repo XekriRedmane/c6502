@@ -211,15 +211,15 @@ check:
    BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
-   PHA
-   STA   __local_check__r_3
+   TAY
+   TAX
    LDA   __local_check__r_1
    CMP   __local_check__2
    LDA   #$00
    SBC   __local_check__1
-   PLA
+   TYA
    SBC   __local_check__0
-   LDA   __local_check__r_3
+   TXA
    SBC   __local_check__r_0
    BVC   .cmp_novf@16
    EOR   #$80
@@ -248,7 +248,7 @@ check:
 .vthread@0:
    SEC
    SBC   v3
-   PHA
+   TAY
    LDA   v3
    SBC   v3+1
    STA   __local_check__r_1
@@ -258,7 +258,7 @@ check:
    LDA   v3+2
    SBC   v3+3
    STA   __local_check__r_3
-   PLA
+   TYA
    ORA   __local_check__r_1
    ORA   __local_check__r_2
    ORA   __local_check__r_3

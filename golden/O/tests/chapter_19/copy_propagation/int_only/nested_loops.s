@@ -7,7 +7,6 @@ outer_flag	EQU	$28
 __zpabi_inner_loop1__f_0	EQU	$80
 __local_inner_loop2__a_0	EQU	$81
 __local_inner_loop3__a_0	EQU	$81
-__local_inner_loop4__a_1	EQU	$81
 __local_validate__a_0	EQU	$81
 __zpabi_inner_loop1__f_1	EQU	$81
 __zpabi_inner_loop1__b_0	EQU	$82
@@ -352,39 +351,39 @@ inner_loop4:
 
    CLC
    ADC   __zpabi_inner_loop4__b_0
-   PHA
+   TAY
    TXA
    ADC   __zpabi_inner_loop4__b_1
-   STA   __local_inner_loop4__a_1
-   PLA
+   TAX
+   TYA
    CLC
    ADC   __zpabi_inner_loop4__c_0
-   PHA
-   LDA   __local_inner_loop4__a_1
+   TAY
+   TXA
    ADC   __zpabi_inner_loop4__c_1
-   STA   __local_inner_loop4__a_1
-   PLA
+   TAX
+   TYA
    CLC
    ADC   __zpabi_inner_loop4__d_0
-   PHA
-   LDA   __local_inner_loop4__a_1
+   TAY
+   TXA
    ADC   __zpabi_inner_loop4__d_1
-   STA   __local_inner_loop4__a_1
-   PLA
+   TAX
+   TYA
    CLC
    ADC   __zpabi_inner_loop4__e_0
-   PHA
-   LDA   __local_inner_loop4__a_1
+   TAY
+   TXA
    ADC   __zpabi_inner_loop4__e_1
-   STA   __local_inner_loop4__a_1
-   PLA
+   TAX
+   TYA
    CLC
    ADC   __zpabi_inner_loop4__f_0
-   PHA
-   LDA   __local_inner_loop4__a_1
+   TAY
+   TXA
    ADC   __zpabi_inner_loop4__f_1
    TAX
-   PLA
+   TYA
    RTS
 
 validate:

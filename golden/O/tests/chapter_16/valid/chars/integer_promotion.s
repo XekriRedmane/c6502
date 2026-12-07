@@ -60,22 +60,22 @@ negate:
    SEC
    LDA   #$00
    SBC   __local_negate__uc
-   PHA
+   TAY
    LDA   #$00
    SBC   #$00
    TAX
-   PLA
+   TYA
    RTS
 
 complement:
    SUBROUTINE
 
    EOR   #$FF
-   PHA
+   TAY
    LDA   #$00
    EOR   #$FF
    TAX
-   PLA
+   TYA
    RTS
 
 add_then_div:

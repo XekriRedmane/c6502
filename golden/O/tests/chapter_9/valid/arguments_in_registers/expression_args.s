@@ -20,11 +20,11 @@ sub:
 
    SEC
    SBC   __zpabi_sub__b_0
-   PHA
+   TAY
    TXA
    SBC   __zpabi_sub__b_1
    TAX
-   PLA
+   TYA
    RTS
 
 main:

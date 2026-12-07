@@ -411,11 +411,11 @@ row_to_addr:
    STX   __local_row_to_addr__page
    TAX
    LDA   ROW_TO_OFFSET_LO,X
-   PHA
+   TAY
    LDA   ROW_TO_OFFSET_HI,X
    ORA   __local_row_to_addr__page
    TAX
-   PLA
+   TYA
    RTS
 
 put_status_byte:
@@ -491,13 +491,13 @@ add_and_update_score:
 bcd_to_decimal2:
    SUBROUTINE
 
-   PHA
+   TAY
    LSR
    LSR
    LSR
    LSR
    STA   DIGITS+1
-   PLA
+   TYA
    AND   #$0F
    STA   DIGITS+2
    RTS

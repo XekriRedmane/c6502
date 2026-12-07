@@ -356,7 +356,7 @@ get_object_addr:
    STA   __local_get_object_addr__3
    LDA   Z_HEADER_ADDR+1
    ADC   __local_get_object_addr__0
-   PHA
+   TAY
    LDA   __local_get_object_addr__obj
    LSR
    LSR
@@ -370,11 +370,11 @@ get_object_addr:
    ASL
    CLC
    ADC   __local_get_object_addr__3
-   STA   __local_get_object_addr__0
-   PLA
+   TAX
+   TYA
    ADC   __local_get_object_addr__1
    STA   __local_get_object_addr__1
-   LDA   __local_get_object_addr__0
+   TXA
    CLC
    ADC   __local_get_object_addr__obj
    BCC   .carry_inc@0
@@ -621,31 +621,31 @@ instr_set_attr:
 
    JSR   attr_ptr_and_mask
    ORA   attr_mask
-   PHA
+   TAY
    TXA
    ORA   attr_mask+1
    TAX
-   PLA
+   TYA
    JMP   set_attr_word
 
 instr_clear_attr:
    SUBROUTINE
 
    JSR   attr_ptr_and_mask
-   PHA
+   TAY
    LDA   attr_mask
    EOR   #$FF
    STA   __local_instr_clear_attr__0
    LDA   attr_mask+1
    EOR   #$FF
    STA   __local_instr_clear_attr__1
-   PLA
+   TYA
    AND   __local_instr_clear_attr__0
-   PHA
+   TAY
    TXA
    AND   __local_instr_clear_attr__1
    TAX
-   PLA
+   TYA
    JMP   set_attr_word
 
 get_property_ptr:
@@ -782,11 +782,11 @@ instr_get_prop_addr:
    LDA   __local_instr_get_prop_addr__0
    SEC
    SBC   Z_HEADER_ADDR
-   PHA
+   TAY
    LDA   __local_instr_get_prop_addr__y
    SBC   Z_HEADER_ADDR+1
    TAX
-   PLA
+   TYA
    JMP   store_result
 .if_end@11:
    BCS   .if_end@12
@@ -836,11 +836,11 @@ instr_get_prop_len:
    LDA   Z_HEADER_ADDR
    CLC
    ADC   OPERANDS
-   PHA
+   TAY
    LDA   Z_HEADER_ADDR+1
    ADC   OPERANDS+1
    STA   __local_instr_get_prop_len__1
-   PLA
+   TYA
    SEC
    SBC   #$01
    STA   __local_instr_get_prop_len__0
@@ -878,12 +878,12 @@ instr_put_prop:
    BNE   .instr_put_prop@rot@2
    LDA   __local_instr_put_prop__y
    JSR   get_property_len
-   PHA
+   TAX
    LDY   __local_instr_put_prop__y
    INY
    LDA   OPERANDS+4
    STA   __local_instr_put_prop__y
-   PLA
+   TXA
    BEQ   .tail@0
    CMP   #$01
    BNE   .if_else@21

@@ -1809,10 +1809,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 12f6b606bec63c4c59093d8b7e7f560f3be819f522fcdf7a0641ccbf0fec8ea7 1896
-file prog_t sha256 9389130603dd18f66c670057e0838d8afd79e40fe661dc209b4bd6a123bc2c4d 3668
+file prog sha256 9dd3b6cb584ee32b4c8f287dc3a68779fd9175f06ed9343d257cdd0fee1f1236 1892
+file prog_t sha256 d8d428208864470fa730984ef5b5d627618d8e71cfea36017b797586aac34f27 3664
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ca7bb5c182c53daa5015bf97cec6f0dd313127d0c68873f8bf1fbdca5622d745 4796
+file unit.o sha256 ee964b0ae3c3f2ec70d1e009fc3930aa5c29716f7c6a4ebe65704a081c5fa1f9 4772
 end
 job tests/chapter_11/valid/long_expressions/type_specifiers.c
 run ["c6502", "tests/chapter_11/valid/long_expressions/type_specifiers.c", "-c", "-o", "unit.o"]
@@ -3140,10 +3140,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 1b0e1f020a5b02ed20ffc7b036c2f14ddd532f149d071c560e3378727c167138 1656
-file prog_t sha256 05b53cf7c224d55872fc74d742d2585fc7166df207d2a9b7ec855d24493b2120 3428
+file prog sha256 8bde1b2ff22410f9529dbe6da1dfd16af141aebf29a2a81759218f55f361456c 1624
+file prog_t sha256 4426f8c12c59905ff7b225ef5c29f83a60fac3f27c27b3c5d00c9b3bbeaf9585 3400
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d6d416089c4f9e8a3fcc30f7f49cd341cae07fb6c6b8139b4238e221bcf67100 3828
+file unit.o sha256 9eab00877640e9c82c29dfc68cf4ebdfbc43678ba18cc717d9456d3c0c0912a5 3764
 end
 job tests/chapter_14/valid/dereference/dereference_expression_result.c
 run ["c6502", "tests/chapter_14/valid/dereference/dereference_expression_result.c", "-c", "-o", "unit.o"]
@@ -7777,9 +7777,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `dadd` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=dadd=0x9000", "--defsym=ddiv=0x9002", "--defsym=dle=0x9004", "--defsym=dlt=0x9006", "--defsym=dmul=0x9008", "--defsym=dsub=0x900A", "-o", "prog_t"]
 status 0
-file prog_t sha256 dd6f13a0eb04363cf99959960eef2ee83fc6e214b8323638717a0ed7ffd4f8b9 9552
+file prog_t sha256 2ef3de52cb4d60907219dac8ffc06b918574df7d9b5117a2b45516f25db287df 9548
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 42b68621298fedcfa58a086287722b6977a512245368db188e92804d0979dd23 63124
+file unit.o sha256 4ca2a94553c8d5fc9c14961cc4f37d198b81ea029bcf8d2f09af97a7935091d4 63104
 end
 job tests/chapter_19/constant_folding/all_types/fold_double_cast_exception.c
 run ["c6502", "tests/chapter_19/constant_folding/all_types/fold_double_cast_exception.c", "-c", "-o", "unit.o"]
@@ -7855,9 +7855,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=mul64=0x9000", "--defsym=udivmod64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 b26987cedbc9010e3cadb50c18f4267c05532d1936eb8cba6136ce09eef00497 9076
+file prog_t sha256 c602262fa0a66109188195573dbf37bfad588a2be74fc0124841a4f0fffd5b3e 9048
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 c25279cc3e06834e96119a850b3824e5693b325f7591c18b33d9f818a1e82e7e 57132
+file unit.o sha256 3fbf37b08d009e419549b73cc2ceb7bc02517b54766d0a9cad09bd0e642bf25f 57072
 end
 job tests/chapter_19/constant_folding/all_types/negative_zero.c
 run ["c6502", "tests/chapter_19/constant_folding/all_types/negative_zero.c", "-c", "-o", "unit.o"]

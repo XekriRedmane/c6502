@@ -116,7 +116,6 @@ main:
    CMP   #$40
    BNE   .thread@1
    LDA   foo+2
-   BNE   .thread@1
    BEQ   .cmp_true@3
 .thread@1:
    LDA   #$00

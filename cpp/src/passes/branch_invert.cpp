@@ -38,6 +38,15 @@ void rewrite_function(ir::Function& fn) {
       i += 3;
       continue;
     }
+    const auto* other = as<ir::Branch>(instrs[i + 1]);
+    if (a != nullptr && other != nullptr && c != nullptr && a->target == c->name &&
+        other->cond == long_branches::invert(a->cond)) {
+      // `BPL L; BMI T; L:` goes to `T` exactly when `BMI T` alone does.
+      out.push_back(std::move(instrs[i + 1]));
+      out.push_back(std::move(instrs[i + 2]));
+      i += 3;
+      continue;
+    }
     out.push_back(std::move(instrs[i]));
     i += 1;
   }

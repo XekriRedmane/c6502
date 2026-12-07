@@ -1433,7 +1433,6 @@ target_compare_infininty:
    CMP   #$F0
    BNE   .thread@1
    LDA   #$00
-   BNE   .thread@1
    BEQ   .cmp_true@8
 .thread@1:
    LDA   #$00

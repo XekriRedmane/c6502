@@ -156,6 +156,88 @@ TEST_CASE("redundant_compare takes the carry of an add for a compare with its op
   }
 }
 
+TEST_CASE("redundant_compare takes the borrow of a subtraction for a compare of its operands") {
+  // `left = hp - damage; hp_lo = left; hp_hi = left >> 8; if (damage <=
+  // hp)`, with hp parked in ZP 130 and 131 and damage in ZP 132.
+  auto instrs = [](const std::string& between, const std::string& tail, bool folded) {
+    std::string text =
+        "Mov(ZP(140 0) Reg(A) false) Mov(Reg(A) ZP(131 0) false) Mov(ZP(141 0) Reg(A) false) "
+        "Mov(Reg(A) ZP(130 0) false) SetCarry Sub(ZP(132 0) Reg(A)) Mov(Reg(A) ZP(133 0) false) "
+        "Mov(ZP(131 0) Reg(A) false) Sub(Imm(0) Reg(A)) Mov(Reg(A) ZP(134 0) false) "
+        "Mov(ZP(133 0) Reg(A) false) Mov(Reg(A) ZP(141 0) false) Mov(ZP(134 0) Reg(A) false) "
+        "Mov(Reg(A) ZP(140 0) false) " +
+        between;
+    if (!folded) {
+      text += "Mov(ZP(130 0) Reg(A) false) Compare(Reg(A) ZP(132 0)) Mov(ZP(131 0) Reg(A) false) "
+              "Sub(Imm(0) Reg(A)) ";
+    }
+    return text + branch("CC", ".l") + "Inc(ZP(146 0)) " + label(".l") + tail + kRet;
+  };
+  SUBCASE("the compare goes") {
+    CHECK(run(instrs("", "", false)) == expect(instrs("", "", true)));
+  }
+  SUBCASE("kept when a store between writes y") {
+    const std::string text = instrs("Mov(Reg(A) ZP(132 0) false) ", "", false);
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept when a store between writes the slot that names x") {
+    const std::string text = instrs("Mov(Reg(A) ZP(130 0) false) ", "", false);
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept when something between isn't a move") {
+    const std::string text = instrs("Inc(ZP(150 0)) ", "", false);
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept when A is read after the branch") {
+    const std::string text = instrs("", "Mov(Reg(A) ZP(150 0) false) ", false);
+    CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("redundant_compare sends a branch on a known sign past the test of it") {
+  // `clamp_vel`: `if (v > 8) return 8; if (v < -8) return -8; return v;`
+  // with v in A. v is negative where the `BMI` is taken and nonnegative
+  // where the `BCC` is taken, so the outcome of the `ORA; BPL` at `.e0` is
+  // known on each path.
+  const std::string head = "Or(Imm(0) Reg(A)) " + branch("MI", ".e0") + "Compare(Reg(A) Imm(9)) ";
+  const std::string ret8 = "Mov(Imm(8) Reg(A) false) " + kRet;
+  const std::string test = "Or(Imm(0) Reg(A)) " + branch("PL", ".e1");
+  const std::string rest = "Compare(Reg(A) Imm(248)) " + branch("CS", ".e1") +
+                           "Mov(Imm(248) Reg(A) false) " + kRet + label(".e1") +
+                           "Mov(Reg(A) Reg(X) false) " + kRet;
+  SUBCASE("each branch goes on") {
+    const std::string text = head + branch("CC", ".e0") + ret8 + label(".e0") + test + rest;
+    // One branch moves per call. The `BMI` goes first, to a label made
+    // after the test, and then the `BCC` to `.e1`.
+    const std::string moved = "Or(Imm(0) Reg(A)) " + branch("MI", ".e0_sign") +
+                              "Compare(Reg(A) Imm(9)) ";
+    const std::string first =
+        moved + branch("CC", ".e0") + ret8 + label(".e0") + test + label(".e0_sign") + rest;
+    CHECK(run(text) == expect(first));
+    CHECK(run(first) == expect(moved + branch("CC", ".e1") + ret8 + label(".e0") + test +
+                               label(".e0_sign") + rest));
+  }
+  SUBCASE("kept when Z is read where the BCC would land") {
+    // After `CMP #9` Z isn't set from A, and the `BEQ` at `.e1` reads it.
+    const std::string tail = "Compare(Reg(A) Imm(248)) " + branch("CS", ".e1") +
+                             "Mov(Imm(248) Reg(A) false) " + kRet + label(".e1") +
+                             branch("EQ", ".e2") + label(".e2") + kRet;
+    const std::string text = "Or(Imm(0) Reg(A)) " + branch("MI", ".e0_sign") +
+                             "Compare(Reg(A) Imm(9)) " + branch("CC", ".e0") + ret8 + label(".e0") +
+                             test + label(".e0_sign") + tail;
+    CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("redundant_compare keeps a compare of a subtraction's operands in the other order") {
+  // The compare of `y` with `x` after `x - y` sets C from `y - x`.
+  const std::string text =
+      "Mov(ZP(141 0) Reg(A) false) SetCarry Sub(ZP(132 0) Reg(A)) Mov(Reg(A) ZP(133 0) false) "
+      "Mov(ZP(132 0) Reg(A) false) Compare(Reg(A) ZP(141 0)) " +
+      branch("CC", ".l") + "Inc(ZP(146 0)) " + label(".l") + kRet;
+  CHECK(run(text) == expect(text));
+}
+
 TEST_CASE("redundant_compare's label_refs counts the branches, jumps, and label operands") {
   namespace ir = c6502::asm_ast;
   const std::vector<ir::Type_instruction> instrs = {

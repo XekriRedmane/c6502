@@ -39,7 +39,6 @@ main:
    TYA
    BNE   .jcmp_skip@2
    CMP   #$FF
-   BNE   .jcmp_skip@2
    BEQ   .if_end@2
 .jcmp_skip@2:
    LDX   #$00

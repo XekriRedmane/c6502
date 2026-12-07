@@ -26,7 +26,6 @@ __local_test_subtract_complex_expressions__1	EQU	$83
 __local_test_subtract_different_index_types__1	EQU	$83
 __local_test_subtract_from_pointer__1	EQU	$83
 __local_test_subtract_multi_dimensional__3	EQU	$83
-__local_test_subtract_negative_index__1	EQU	$83
 __local_test_add_complex_expressions__2	EQU	$84
 __local_test_add_different_index_types__2	EQU	$84
 __local_test_add_multi_dimensional__2	EQU	$84
@@ -36,7 +35,6 @@ __local_test_subtract_complex_expressions__2	EQU	$84
 __local_test_subtract_different_index_types__2	EQU	$84
 __local_test_subtract_from_pointer__2	EQU	$84
 __local_test_subtract_multi_dimensional__4	EQU	$84
-__local_test_subtract_negative_index__2	EQU	$84
 __local_test_add_complex_expressions__3	EQU	$85
 __local_test_add_constant_to_pointer__3	EQU	$85
 __local_test_add_different_index_types__3	EQU	$85
@@ -47,7 +45,6 @@ __local_test_subtract_complex_expressions__3	EQU	$85
 __local_test_subtract_different_index_types__3	EQU	$85
 __local_test_subtract_from_pointer__3	EQU	$85
 __local_test_subtract_multi_dimensional__5	EQU	$85
-__local_test_subtract_negative_index__3	EQU	$85
 __local_test_add_constant_to_pointer__4	EQU	$86
 __local_test_add_different_index_types__4	EQU	$86
 __local_test_add_multi_dimensional__4	EQU	$86
@@ -56,7 +53,6 @@ __local_test_subtract_complex_expressions__4	EQU	$86
 __local_test_subtract_different_index_types__4	EQU	$86
 __local_test_subtract_from_pointer__4	EQU	$86
 __local_test_subtract_multi_dimensional__6	EQU	$86
-__local_test_subtract_negative_index__arr	EQU	$86
 __local_test_add_constant_to_pointer__long_arr	EQU	$87
 __local_test_add_different_index_types__5	EQU	$87
 __local_test_add_multi_dimensional__5	EQU	$87
@@ -707,42 +703,11 @@ test_subtract_from_pointer:
 test_subtract_negative_index:
    SUBROUTINE
 
-   LDA   #$64
-   STA   __local_test_subtract_negative_index__arr
+   LDY   #$67
    LDA   #$00
-   STA   __local_test_subtract_negative_index__arr+1
-   LDY   #$65
-   STY   __local_test_subtract_negative_index__arr+2
-   STA   __local_test_subtract_negative_index__arr+3
-   INY
-   STY   __local_test_subtract_negative_index__arr+4
-   STA   __local_test_subtract_negative_index__arr+5
-   INY
-   STY   __local_test_subtract_negative_index__arr+6
-   STA   __local_test_subtract_negative_index__arr+7
-   INY
-   STY   __local_test_subtract_negative_index__arr+8
-   STA   __local_test_subtract_negative_index__arr+9
-   LDA   #<__local_test_subtract_negative_index__arr
-   SEC
-   SBC   #$FA
-   STA   __local_test_subtract_negative_index__2
-   LDA   #>__local_test_subtract_negative_index__arr
-   SBC   #$FF
-   STA   __local_test_subtract_negative_index__3
-   LDY   #$00
-   LDA   (__local_test_subtract_negative_index__2),Y
-   STA   __local_test_subtract_negative_index__1
-   INY
-   LDA   (__local_test_subtract_negative_index__2),Y
-   BNE   .thread@5
-   LDA   __local_test_subtract_negative_index__1
-   CMP   #$67
-   BEQ   .cmp_true@15
-.thread@5:
-   LDA   #$00
-   BEQ   .cmp_end@16
-.cmp_true@15:
+   BNE   .cmp_end@16
+   CPY   #$67
+   BNE   .cmp_end@16
    LDA   #$01
 .cmp_end@16:
    LDX   #$00

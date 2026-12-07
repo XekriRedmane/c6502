@@ -48,6 +48,51 @@ TEST_CASE("label_offset_fold adds a constant to a label at link time") {
   }
 }
 
+TEST_CASE("label_offset_fold subtracts a constant from a label at link time") {
+  SUBCASE("both bytes") {
+    // `A2 = load_end - 1;`
+    CHECK(run(R"(Mov(ImmLabelLow("END" 0) Reg(A) false) SetCarry Sub(Imm(1) Reg(A))
+                 Mov(Reg(A) ZP(62 0) false) Mov(ImmLabelHigh("END" 0) Reg(A) false)
+                 Sub(Imm(0) Reg(A)) Mov(Reg(A) ZP(62 1) false))" +
+              kRet) ==
+          expect(R"(Mov(ImmLabelLow("END" -1) Reg(A) false) Mov(Reg(A) ZP(62 0) false)
+                    Mov(ImmLabelHigh("END" -1) Reg(A) false) Mov(Reg(A) ZP(62 1) false))" +
+                 kRet));
+  }
+  SUBCASE("a difference that wraps is a small offset") {
+    // `arr - (-3)` on 2-byte elements subtracts $FFFA, which is adding 6.
+    CHECK(run(R"(Mov(ImmLabelLow("END" 0) Reg(A) false) SetCarry Sub(Imm(250) Reg(A))
+                 Mov(Reg(A) ZP(62 0) false) Mov(ImmLabelHigh("END" 0) Reg(A) false)
+                 Sub(Imm(255) Reg(A)) Mov(Reg(A) ZP(62 1) false))" +
+              kRet) ==
+          expect(R"(Mov(ImmLabelLow("END" 6) Reg(A) false) Mov(Reg(A) ZP(62 0) false)
+                    Mov(ImmLabelHigh("END" 6) Reg(A) false) Mov(Reg(A) ZP(62 1) false))" +
+                 kRet));
+  }
+  SUBCASE("the low byte alone, from an offset label") {
+    CHECK(run(R"(SetCarry Mov(ImmLabelLow("END" 300) Reg(A) false) Sub(Imm(2) Reg(A))
+                 Mov(Reg(A) Data("t" 0) false))" +
+              kRet) ==
+          expect(R"(Mov(ImmLabelLow("END" 298) Reg(A) false) Mov(Reg(A) Data("t" 0) false))" +
+                 kRet));
+  }
+  SUBCASE("a label subtracted from a constant stays") {
+    const std::string text =
+        R"(Mov(Imm(1) Reg(A) false) SetCarry Sub(ImmLabelLow("END" 0) Reg(A))
+           Mov(Reg(A) Data("t" 0) false))" +
+        kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("a subtract after CLC stays") {
+    // The borrow in makes the difference one less than `r - k`.
+    const std::string text =
+        R"(Mov(ImmLabelLow("END" 0) Reg(A) false) ClearCarry Sub(Imm(1) Reg(A))
+           Mov(Reg(A) Data("t" 0) false))" +
+        kRet;
+    CHECK(run(text) == expect(text));
+  }
+}
+
 TEST_CASE("label_offset_fold keeps the low byte when its carry is read") {
   // The carry out goes into the high byte of another value.
   const std::string text =

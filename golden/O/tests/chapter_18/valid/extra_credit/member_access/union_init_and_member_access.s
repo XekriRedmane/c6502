@@ -20,7 +20,6 @@ main:
    CMP   #$34
    BNE   .jcmp_skip@0
    TYA
-   BNE   .jcmp_skip@0
    BEQ   .jcmp_skip@2
 .jcmp_skip@0:
    LDX   #$00

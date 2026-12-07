@@ -35,9 +35,7 @@ main:
    RTS
 .vthread@0:
    TYA
-   BNE   .jcmp_skip@2
    BEQ   .if_end@4
-.jcmp_skip@2:
    LDX   #$00
    LDA   #$03
    RTS

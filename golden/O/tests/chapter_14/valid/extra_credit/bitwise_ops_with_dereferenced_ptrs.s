@@ -39,7 +39,6 @@ main:
    ORA   #$00
    BNE   .jcmp_skip@0
    CMP   #$FF
-   BNE   .jcmp_skip@0
    BEQ   .if_end@1
 .jcmp_skip@0:
    LDX   #$00
@@ -61,7 +60,6 @@ main:
    CMP   #$80
    BNE   .jcmp_skip@3
    TYA
-   BNE   .jcmp_skip@3
    BEQ   .if_end@2
 .jcmp_skip@3:
    LDX   #$00

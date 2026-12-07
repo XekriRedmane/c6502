@@ -29,7 +29,6 @@ main:
    CMP   #$C0
    BNE   .jcmp_skip@1
    TYA
-   BNE   .jcmp_skip@1
    BEQ   .if_end@7
 .jcmp_skip@1:
    LDX   #$00
@@ -47,7 +46,6 @@ main:
    CMP   #$A6
    BNE   .jcmp_skip@8
    CPY   #$66
-   BNE   .jcmp_skip@8
    BEQ   .if_end@8
 .jcmp_skip@8:
    LDX   #$00

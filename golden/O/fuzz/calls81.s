@@ -204,12 +204,10 @@ f3:
    JSR   sdivmod32
    LDA   HARGS+12
    STA   __local_f3__compound_literal_1
-   SEC
-   SBC   #$08
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .or_true@2
+   BMI   .jcmp_sign@0
+   CMP   #$08
+   BCS   .or_true@2
+.jcmp_sign@0:
    LDA   g0
    BEQ   .or_end@3
 .or_true@2:

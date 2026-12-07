@@ -56,7 +56,7 @@ __local_f3__5	EQU	$B2
 ; item g0 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g1 size=2 at=auto def=true init=$3A,$00 weight=7
-; runtime hargs_size=32 hargs_need=12
+; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
 
 f4:

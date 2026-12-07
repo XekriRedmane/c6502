@@ -16,7 +16,7 @@ __local_main__x	EQU	$88
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__x,__local_main__9 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; item main@run0 section=.text local=true zero=false
-; runtime hargs_size=32 hargs_need=8
+; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
 
 main:

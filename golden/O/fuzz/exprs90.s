@@ -32,7 +32,7 @@ __local_check__v0_0	EQU	$98
 ; item check section=.text local=false zero=false
 ; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
-; runtime hargs_size=32 hargs_need=16
+; runtime hargs_size=32 hargs_need=22
 ; @zp-link-meta-end
 
 check:

@@ -87,7 +87,7 @@ __local_mix__3	EQU	$A5
 ; zp z6 size=2 at=auto def=true init=$00,$80
 ; zp g2 size=1 at=auto def=true init=$01 weight=130
 ; zp g1 size=1 at=auto def=true init=$01 weight=67
-; runtime hargs_size=32 hargs_need=9
+; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
 
 mix:

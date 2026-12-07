@@ -83,6 +83,20 @@ std::vector<ir::Type_operand> init_operands(const std::vector<ir::Type_static_in
   return out;
 }
 
+// Returns the function that `instr` calls: a `JSR`'s, or a tail call's
+// `JMP` to a function, which runs the callee as a `JSR` would. A `JMP`
+// to a label returns none.
+const std::string* callee(const ir::Type_instruction& instr) {
+  if (const auto* call = asdl::as<ir::Call>(instr)) {
+    return &call->name;
+  }
+  const auto* jump = asdl::as<ir::Jump>(instr);
+  if (jump != nullptr && !jump->target.starts_with('.')) {
+    return &jump->target;
+  }
+  return nullptr;
+}
+
 asdl::Int hargs_extent(const std::vector<ir::Type_instruction>& instrs) {
   asdl::Int extent = 0;
   auto note = [&](const ir::Type_operand& op) {
@@ -112,9 +126,8 @@ const HelperFootprints& helper_footprints() {
     for (const ir::Function& fn : fns) {
       std::set<std::string>& callees = calls[fn.name];
       for (const auto& instr : fn.instructions) {
-        if (const auto* call = asdl::as<ir::Call>(instr);
-            call != nullptr && own.contains(call->name)) {
-          callees.insert(call->name);
+        if (const std::string* name = callee(instr); name != nullptr && own.contains(*name)) {
+          callees.insert(*name);
         }
       }
     }
@@ -150,8 +163,8 @@ asdl::Int hargs_need(const asm_ast::Program& prog, const HelperFootprints& footp
     }
     need = std::max(need, hargs_extent(fn->instructions));
     for (const auto& instr : fn->instructions) {
-      if (const auto* call = asdl::as<ir::Call>(instr)) {
-        if (const auto it = footprints.find(call->name); it != footprints.end()) {
+      if (const std::string* name = callee(instr)) {
+        if (const auto it = footprints.find(*name); it != footprints.end()) {
           need = std::max(need, it->second);
         }
       }

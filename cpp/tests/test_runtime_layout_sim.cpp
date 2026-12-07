@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <string>
 #include <tuple>
+#include <utility>
 #include <vector>
 
 #include "compile_case.h"
@@ -96,6 +97,39 @@ TEST_CASE("runtime_layout: a wide return comes back in the moved block") {
     sim::Simulation t = build_sim(head + "long long main(void) { z = 2; return g(1000000000000LL); }\n", pipeline);
     CHECK(t.run().return_longlong() == 5000000000002ULL);
   }
+}
+
+TEST_CASE("runtime_layout: a linked block holds the helper a unit only tail-calls") {
+  // `lmul` ends with `JMP mul32`, the unit's only use of it, and the
+  // helpers come from `--defsym`, so the link sizes the moved block from
+  // the unit's need alone. Counting only `JSR`s, the need was 9 bytes,
+  // and mul32's 20 bytes of HARGS ran over SSP, FP, DPTR, and `pinned`.
+  const std::string src =
+      "#include <stdint.h>\n"
+      "uint8_t pinned [[c6502::zeropage(0x10)]];\n"
+      "uint8_t keep;\n"
+      "long lmul(long a, long b) { return a * b; }\n"
+      "int main(void) {\n"
+      "  pinned = 7;\n"
+      "  keep = 9;\n"
+      "  long r = lmul(100000, 3);\n"
+      "  return (int)(r >> 8) + pinned + keep;\n"
+      "}\n";
+  TempDir tmp;
+  const std::string obj = tmp.file("a.o");
+  const std::string exe = tmp.file("a.out");
+  REQUIRE(compile_object(src, obj) == 0);
+  const compile_command::Outcome linked = link({obj}, exe);
+  REQUIRE(linked.status.has_value());
+  REQUIRE(*linked.status == 0);
+  const auto at = symbols(exe);
+  const std::int64_t hargs = at.at("HARGS");
+  for (const auto& [name, size] : std::vector<std::pair<std::string, int>>{
+           {"SSP", 2}, {"FP", 2}, {"DPTR", 2}, {"pinned", 1}}) {
+    INFO(name);
+    CHECK((at.at(name) + size <= hargs || at.at(name) >= hargs + 20));
+  }
+  CHECK(build_linked_sim(exe).run().return_int() == (300000 >> 8) + 7 + 9);
 }
 
 // `<apple2/monitor_io.h>` reserves the zero page of the Monitor routines

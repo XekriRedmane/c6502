@@ -44,7 +44,6 @@ __local_random_in_range__limit	EQU	$84
 __local_compute_checksum__hi	EQU	$85
 __local_compute_checksum__0	EQU	$86
 __local_find_first_pc__1	EQU	$86
-__local_step_prng__1	EQU	$86
 __local_compute_checksum__p_0	EQU	$87
 __local_find_first_pc__2	EQU	$87
 __local_compute_checksum__p_1	EQU	$88
@@ -246,7 +245,7 @@ WAIT	EQU	$FCA8
 ; def init_char_select params= locals=__local_init_char_select__0 indirect=false in_cycle=false nz=true
 ; def pos_to_colrow params=__zpabi_pos_to_colrow__pos locals=__local_pos_to_colrow__pos indirect=false in_cycle=false param_regs=A
 ; def random_in_range params=__zpabi_random_in_range__limit locals=__local_random_in_range__0,__local_random_in_range__1,__local_random_in_range__2,__local_random_in_range__shift,__local_random_in_range__limit indirect=false in_cycle=false param_regs=A nz=true
-; def step_prng params= locals=__local_step_prng__0,__local_step_prng__1 indirect=false in_cycle=false nz=true
+; def step_prng params= locals=__local_step_prng__0 indirect=false in_cycle=false nz=true
 ; def tick_anim_counter params= locals= indirect=false in_cycle=false
 ; def timed_wait params= locals= indirect=false in_cycle=false
 ; def verify_disk_io params= locals= indirect=false in_cycle=false
@@ -819,13 +818,12 @@ step_prng:
    LDA   PRNG_STATE
    ASL
    ASL
-   STA   __local_step_prng__1
-   ASL
-   ASL
    ASL
    ASL
    CLC
-   ADC   __local_step_prng__1
+   ADC   PRNG_STATE
+   ASL
+   ASL
    CLC
    ADC   PRNG_STATE
    CLC

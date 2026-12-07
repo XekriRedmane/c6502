@@ -184,6 +184,8 @@ TEST_CASE("static_indexed_access: small 2-D and 3-D arrays") {
 
 // The load and the store of `g[y][x] |= b` share one byte sum of the
 // row offset and the column, and so do the four accesses of `both`.
+// The row offset, `(((y << 2) + y) << 1) + y`, takes the other two
+// CLCs.
 TEST_CASE("static_indexed_access: read-modify-write shares the index") {
   auto src = R"c(
         unsigned char g[11][11], h[11][11];
@@ -207,7 +209,7 @@ TEST_CASE("static_indexed_access: read-modify-write shares the index") {
   for (const char* name : {"set", "both"}) {
     INFO(name);
     auto body = between(asm_of, std::string("\n") + name + ":\n", "RTS");
-    CHECK(count(body, "CLC") == 1);
+    CHECK(count(body, "CLC") == 3);
   }
 }
 

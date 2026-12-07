@@ -113,6 +113,33 @@ std::vector<std::pair<int, int>> non_adjacent_form(asdl::Int value) {
   return out;
 }
 
+// Returns the set bits of `value` as (position, +1) digits, lowest first.
+std::vector<std::pair<int, int>> binary_digits(asdl::Int value) {
+  std::vector<std::pair<int, int>> out;
+  for (int k = 0; value != 0; ++k, value >>= 1) {
+    if ((value & 1) != 0) {
+      out.emplace_back(k, 1);
+    }
+  }
+  return out;
+}
+
+// Returns the bytes of Horner's form over `digits` on a byte in A, which
+// is an ASL for each bit of shift and a CLC; ADC or SEC; SBC of the byte
+// for each digit below the top one.
+int horner_bytes(const std::vector<std::pair<int, int>>& digits) {
+  return digits.back().first + 3 * (static_cast<int>(digits.size()) - 1);
+}
+
+// Returns a byte times a constant whose non-adjacent form has three
+// digits below bit 8, the top one positive, in Horner's form. From the
+// top digit down, the running value is shifted up to the next digit and
+// `x` added or subtracted there, so 11, binary 1011, is
+// `(((x << 2) + x) << 1) + x`. Every intermediate value can stay in A,
+// where `(x << 4) - (x << 2) - x` keeps `x << 2` in a slot. The digits
+// are the non-adjacent form's or the binary ones, whichever is shorter
+// by `horner_bytes`, so 11 takes the binary 8 + 2 + 1 (9 bytes) over
+// 16 - 4 - 1 (10 bytes).
 std::optional<framework::Instrs> three_term_byte_multiply(const ir::Var& x,
                                                           const ir::Type_val& const_side,
                                                           const ir::Type_val& dst,
@@ -138,26 +165,24 @@ std::optional<framework::Instrs> three_term_byte_multiply(const ir::Var& x,
   if (digits.size() != 3 || digits.back().second != 1) {
     return std::nullopt;
   }
-  const int s0 = digits[0].second;
-  const int s1 = digits[1].second;
-  framework::Instrs out;
-  std::vector<ir::Var> terms;
-  ir::Var prev = x;
-  int prev_k = 0;
-  for (const auto& [k, sign] : digits) {
-    if (k == prev_k) {
-      terms.push_back(prev);
-      continue;
-    }
-    ir::Var t = temp(ctx, dst_var->name);
-    out.push_back(binary(ir::LeftShift{}, prev, shift_count(k - prev_k), t));
-    terms.push_back(t);
-    prev = std::move(t);
-    prev_k = k;
+  const auto bits = binary_digits(raw(*c) & 0xFF);
+  if (horner_bytes(bits) < horner_bytes(digits)) {
+    digits = bits;
   }
-  const ir::Var w = temp(ctx, dst_var->name);
-  out.push_back(binary(add_or_subtract(s1 < 0), terms[2], terms[1], w));
-  out.push_back(binary(add_or_subtract(s0 < 0), w, terms[0], dst));
+  framework::Instrs out;
+  ir::Var r = x;
+  for (std::size_t i = digits.size() - 1; i-- > 0;) {
+    const ir::Var shifted = temp(ctx, dst_var->name);
+    out.push_back(
+        binary(ir::LeftShift{}, r, shift_count(digits[i + 1].first - digits[i].first), shifted));
+    const bool last = i == 0 && digits[0].first == 0;
+    const ir::Var sum = last ? *dst_var : temp(ctx, dst_var->name);
+    out.push_back(binary(add_or_subtract(digits[i].second < 0), shifted, x, sum));
+    r = sum;
+  }
+  if (digits[0].first != 0) {
+    out.push_back(binary(ir::LeftShift{}, r, shift_count(digits[0].first), dst));
+  }
   return out;
 }
 

@@ -98,7 +98,8 @@ int main(void) { return f(6.0); }
 
 TEST_CASE("cse sim: a row offset kept across a store to another array") {
   // GL and GH are different objects, so the store to GL keeps PY in the
-  // table, and PY * 11 is computed once.
+  // table, and PY * 11 is computed once, with the three ASLs of
+  // `(((PY << 2) + PY) << 1) + PY`.
   const std::string src = R"c(unsigned char GL[11][11], GH[11][11];
 unsigned char PX, PY;
 void put(unsigned char b) { GL[PY][PX] = b; GH[PY][PX] = b + 1; }
@@ -106,7 +107,7 @@ int main(void) { PY = 7; PX = 3; put(40); return GL[7][3] * 100 + GH[7][3]; }
 )c";
   check_both(src, 4041);
   const std::string body = between(codegen(src, Pipeline::kOptimized), "\nput:\n", "RTS");
-  CHECK(count(body, "ASL") == 4);
+  CHECK(count(body, "ASL") == 3);
 }
 
 TEST_CASE("cse sim: writes that reach a static read") {

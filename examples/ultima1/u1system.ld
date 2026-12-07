@@ -10,7 +10,7 @@
     launcher's code and data follow the header.
 
     The page-one helpers, in system_launcher.o's sections .text.page1
-    and .rodata.page1, run at $0100, and the file library,
+    and .text.page1.over, run at $0100, and the file library,
     system_mlib.o and prodos_mli.o, runs at $B700. Each is loaded in
     the file after what comes before it, and the launcher copies each
     from its load address (__page1_load, __mlib_load) to its run
@@ -22,10 +22,10 @@
     and its library fills $B700-$BAFF, below its file buffer at $BB00.
     What doesn't fit goes in the region over, at $D000-$FFEF, where
     ProDOS sits, so that the program can't run until over is empty.
-    over holds 144 bytes. The helpers' error message, startup_error
-    (25 bytes, in .rodata.page1), is there because the helpers are 6
-    bytes too long for page1 with it. What
-    the script doesn't name, which is the linker's __zp_init (119
+    over holds 180 bytes. launch_intro (61 bytes, with the error
+    message after its JSR to print_inline, in .text.page1.over) is
+    there because the helpers are 13 bytes too long for page1 with it.
+    What the script doesn't name, which is the linker's __zp_init (119
     bytes), is there because the file would be 39 bytes too long with
     it. The linker writes __zp_init because .page1 and .mlib have load
     addresses, and nothing calls it, since the launcher copies them
@@ -55,7 +55,7 @@ SECTIONS
         prodos_mli.o(.text)
     } > mlib AT> file
     .over 0xD000 : {
-        system_launcher.o(.rodata.page1)
+        system_launcher.o(.text.page1.over)
         *(.text .rodata .data .bss)
     } > over
 }

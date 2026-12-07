@@ -20,18 +20,19 @@
     Departures from the original:
 
     - The page-one helpers are in the sections .text.page1 and
-      .rodata.page1, and the file library is system_mlib.c.
+      .text.page1.over, and the file library is system_mlib.c.
       u1system.ld runs both where the original's copies run and loads
       them in the file after the launcher, as the original's file
       holds them, and sys_init and sys_install copy them with MON_MOVE
       from the addresses the linker gives (__page1_load and
       __mlib_load) as the original copies them from PAGE1_SRC and
       MLIB_SRC.
+    - launch_intro, in .text.page1.over, doesn't fit in page one with
+      the other helpers, so u1system.ld places it in the region over,
+      where the program can't run.
     - SYS_INIT masks interrupts and sets the stack pointer to $FF,
       which C can't do. ProDOS starts a system program with interrupts
       as it left them, and the stack pointer wherever it was.
-    - PRINT_INLINE prints the text that follows its JSR, and
-      print_inline takes the text as its argument.
     - SYS_INIT, SYS_BANNER, SYS_INSTALL, and SYS_STARTUP fall into each
       other. sys_init calls the other three in turn.
     - The startup pathname's buffer and the byte after it are
@@ -74,10 +75,14 @@ extern uint8_t __mlib_load[], __mlib_load_end[], __mlib_start[];
 
 /* ---- The page-one helpers ------------------------------------------------ */
 
-/* Prints text, setting bit 7 of each character. A II+ can't show
- * lowercase, so on a machine older than the IIe lowercase letters are
- * printed as uppercase. */
-[[c6502::section(".text.page1")]] void print_inline(const char *text)
+/* Prints the text that follows the JSR, setting bit 7 of each
+ * character. A II+ can't show lowercase, so on a machine older than the
+ * IIe lowercase letters are printed as uppercase. The helpers that read
+ * a string after the JSR aren't in memory when launch_intro runs, so
+ * print_inline pulls its return address and returns past the NUL
+ * itself, as PRINT_INLINE does. */
+[[c6502::section(".text.page1")]] void print_inline(
+    const char *text [[c6502::inline_string(self_contained)]])
 {
     for (; *text != 0; ++text) {
         uint8_t c = *text | 0x80;
@@ -94,17 +99,16 @@ extern uint8_t __mlib_load[], __mlib_load_end[], __mlib_start[];
     mlib_jump_to(RESET_VEC);
 }
 
-static const char startup_error [[c6502::section(".rodata.page1")]][] =
-    "<< Startup Error #$   >>";
-
 /* Runs the startup file. If it can't be loaded, or it returns, shows
- * the library's error code and stops the machine. */
-[[c6502::section(".text.page1")]] void launch_intro(void)
+ * the library's error code and stops the machine. It's in a section of
+ * its own because the page-one helpers don't fit in page one with it
+ * (u1system.ld). */
+[[c6502::section(".text.page1.over")]] void launch_intro(void)
 {
     uint8_t err = mlib_brun(sys_header.startup_path);
     MON_TABV(15);
     MON_CH = 7;
-    print_inline(startup_error);
+    print_inline("<< Startup Error #$   >>");
     MON_CH = 26;
     MON_PRBYTE(err);
     MON_CROUT();

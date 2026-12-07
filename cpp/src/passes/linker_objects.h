@@ -84,7 +84,8 @@ void reassemble(ld::Objects& objects, const std::vector<Renames>& renames, const
                 const NameSet& outside);
 
 // Returns the executable's symbol table: every unit's file symbol, and
-// each symbol it defines in a placed section, at its address; the
+// each symbol it defines in a placed section, at its address, apart from
+// a label at or past the end of its function's placed bytes; the
 // absolute symbols, once each; and the names the linker placed or
 // defined, as absolute symbols. `addr_of` gives each placed section's
 // part, and `zp_objects` the program's zero-page objects, of which only

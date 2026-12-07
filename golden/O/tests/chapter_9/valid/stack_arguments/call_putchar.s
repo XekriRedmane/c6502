@@ -24,28 +24,10 @@ __local_foo__a_1	EQU	$90
 ; ext putchar params=__zpabi_putchar__c_0,__zpabi_putchar__c_1 param_regs=A,X
 ; call foo -> putchar
 ; call main -> foo
+; item main section=.text local=false zero=false into=foo
 ; item foo section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-foo:
-   SUBROUTINE
-
-   PHA
-   STX   __local_foo__a_1
-   LDX   __zpabi_foo__h_1
-   LDA   __zpabi_foo__h_0
-   JSR   putchar
-   PLA
-   CLC
-   ADC   __zpabi_foo__g_0
-   TAY
-   LDA   __local_foo__a_1
-   ADC   __zpabi_foo__g_1
-   TAX
-   TYA
-   RTS
 
 main:
    SUBROUTINE
@@ -74,4 +56,21 @@ main:
    STA   __zpabi_foo__h_1
    LDX   #$00
    LDA   #$01
-   JMP   foo
+
+foo:
+   SUBROUTINE
+
+   PHA
+   STX   __local_foo__a_1
+   LDX   __zpabi_foo__h_1
+   LDA   __zpabi_foo__h_0
+   JSR   putchar
+   PLA
+   CLC
+   ADC   __zpabi_foo__g_0
+   TAY
+   LDA   __local_foo__a_1
+   ADC   __zpabi_foo__g_1
+   TAX
+   TYA
+   RTS

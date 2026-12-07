@@ -73,8 +73,8 @@ __local_f2__22	EQU	$C7
 ; call f1 -> ssum
 ; call main -> f0
 ; call sfwd -> ssum
+; item sfwd section=.text local=false zero=false into=ssum
 ; item ssum section=.text local=false zero=false
-; item sfwd section=.text local=false zero=false
 ; item sfwd@run1 section=.text local=true zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
@@ -86,6 +86,46 @@ __local_f2__22	EQU	$C7
 ; zp g1 size=1 at=auto def=true init=$34 weight=5
 ; runtime hargs_size=32 hargs_need=22
 ; @zp-link-meta-end
+
+sfwd:
+   SUBROUTINE
+
+   TAY
+   CLC
+   ADC   g0
+   STA   __local_sfwd__6
+   LDA   g0+1
+   ADC   #$00
+   STA   __local_sfwd__5
+   LDA   g0+2
+   ADC   #$00
+   STA   __local_sfwd__4
+   LDA   g0+3
+   ADC   #$00
+   STA   __local_sfwd__3
+   LDA   g0+4
+   ADC   #$00
+   STA   __local_sfwd__2
+   LDA   g0+5
+   ADC   #$00
+   STA   __local_sfwd__1
+   LDA   g0+6
+   ADC   #$00
+   AND   #$01
+   EOR   #$01
+   LDX   __local_sfwd__6
+   STX   g0
+   LDX   __local_sfwd__5
+   STX   g0+1
+   LDX   __local_sfwd__4
+   STX   g0+2
+   LDX   __local_sfwd__3
+   STX   g0+3
+   LDX   __local_sfwd__2
+   STX   g0+4
+   LDX   __local_sfwd__1
+   JSR   sfwd@run1
+   TYA
 
 ssum:
    SUBROUTINE
@@ -129,47 +169,6 @@ ssum:
    LDX   __local_ssum__t_1
    LDA   __local_ssum__t_0
    RTS
-
-sfwd:
-   SUBROUTINE
-
-   TAY
-   CLC
-   ADC   g0
-   STA   __local_sfwd__6
-   LDA   g0+1
-   ADC   #$00
-   STA   __local_sfwd__5
-   LDA   g0+2
-   ADC   #$00
-   STA   __local_sfwd__4
-   LDA   g0+3
-   ADC   #$00
-   STA   __local_sfwd__3
-   LDA   g0+4
-   ADC   #$00
-   STA   __local_sfwd__2
-   LDA   g0+5
-   ADC   #$00
-   STA   __local_sfwd__1
-   LDA   g0+6
-   ADC   #$00
-   AND   #$01
-   EOR   #$01
-   LDX   __local_sfwd__6
-   STX   g0
-   LDX   __local_sfwd__5
-   STX   g0+1
-   LDX   __local_sfwd__4
-   STX   g0+2
-   LDX   __local_sfwd__3
-   STX   g0+3
-   LDX   __local_sfwd__2
-   STX   g0+4
-   LDX   __local_sfwd__1
-   JSR   sfwd@run1
-   TYA
-   JMP   ssum
 
 sfwd@run1:
    SUBROUTINE

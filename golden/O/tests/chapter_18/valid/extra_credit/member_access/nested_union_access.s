@@ -53,9 +53,9 @@ __local_test_array_of_union_pointers__ptr_arr	EQU	$92
 ; call test_array_of_union_pointers -> calloc
 ; item test_auto_dot section=.text local=false zero=false
 ; item test_static_dot section=.text local=false zero=false
-; item test_auto_arrow section=.text local=false zero=false
-; item test_auto_arrow@run0 section=.text local=true zero=false
+; item test_auto_arrow section=.text local=false zero=false into=test_auto_arrow@tail0
 ; item test_auto_arrow@tail0 section=.text local=true zero=false
+; item test_auto_arrow@run0 section=.text local=true zero=false
 ; item test_static_arrow section=.text local=false zero=false
 ; item test_array_of_unions section=.text local=false zero=false
 ; item test_array_of_union_pointers section=.text local=false zero=false
@@ -118,7 +118,13 @@ test_auto_arrow:
    LDA   #$FF
    JSR   test_auto_arrow@run0
 .tail@0:
-   JMP   test_auto_arrow@tail0
+
+test_auto_arrow@tail0:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 test_auto_arrow@run0:
    SUBROUTINE
@@ -129,13 +135,6 @@ test_auto_arrow@run0:
    STA   (DPTR),Y
    INY
    STA   (DPTR),Y
-   RTS
-
-test_auto_arrow@tail0:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
    RTS
 
 test_static_arrow:

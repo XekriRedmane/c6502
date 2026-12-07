@@ -11,18 +11,14 @@ __zpabi_f__arg_1	EQU	$81
 ; def target params= locals=__local_target__0 indirect=false in_cycle=false
 ; call main -> target
 ; call target -> f
+; item main section=.text local=false zero=false into=target
+; item target section=.text local=false zero=false into=f
 ; item f section=.text local=false zero=false
-; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
-f:
+main:
    SUBROUTINE
-
-   LDX   __zpabi_f__arg_0+1
-   LDA   __zpabi_f__arg_0
-   RTS
 
 target:
    SUBROUTINE
@@ -31,9 +27,10 @@ target:
    STA   __zpabi_f__arg_0
    LDA   #$00
    STA   __zpabi_f__arg_1
-   JMP   f
 
-main:
+f:
    SUBROUTINE
 
-   JMP   target
+   LDX   __zpabi_f__arg_0+1
+   LDA   __zpabi_f__arg_0
+   RTS

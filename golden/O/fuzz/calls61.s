@@ -116,7 +116,7 @@ __local_rec__4	EQU	$C4
 ; call main -> f0
 ; call rec -> rec saved
 ; item rec section=.text local=false zero=false
-; item f5 section=.text local=false zero=false
+; item f5 section=.text local=false zero=false into=f5@tail0
 ; item f5@tail0 section=.text local=true zero=false
 ; item f4 section=.text local=false zero=false
 ; item f3 section=.text local=false zero=false
@@ -397,7 +397,6 @@ f5:
    JSR   rec
    LDA   __zpabi_f5__p3_1
    ORA   __zpabi_f5__p3_0
-   JMP   f5@tail0
 
 f5@tail0:
    SUBROUTINE

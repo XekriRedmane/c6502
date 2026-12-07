@@ -29,10 +29,31 @@ __local_check__v0_0	EQU	$96
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v2_4,__zpabi_check__v2_5,__zpabi_check__v3,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5_0,__zpabi_check__v5_1 locals=__local_check__fail,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__v3,__local_check__v0_1,__local_check__v0_0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,Y,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
+; item main section=.text local=false zero=false into=check
 ; item check section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$01
+   STA   __zpabi_check__v1_0
+   STA   __zpabi_check__v4_0
+   STA   __zpabi_check__v5_0
+   LDA   #$80
+   STA   __zpabi_check__v2_5
+   LDA   #$00
+   STA   __zpabi_check__v1_1
+   STA   __zpabi_check__v2_0
+   STA   __zpabi_check__v2_1
+   STA   __zpabi_check__v2_2
+   STA   __zpabi_check__v2_3
+   STA   __zpabi_check__v2_4
+   STA   __zpabi_check__v4_1
+   STA   __zpabi_check__v5_1
+   LDX   #$00
+   LDY   #$80
 
 check:
    SUBROUTINE
@@ -300,25 +321,3 @@ check:
    TAX
    LDA   __local_check__fail
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$01
-   STA   __zpabi_check__v1_0
-   STA   __zpabi_check__v4_0
-   STA   __zpabi_check__v5_0
-   LDA   #$80
-   STA   __zpabi_check__v2_5
-   LDA   #$00
-   STA   __zpabi_check__v1_1
-   STA   __zpabi_check__v2_0
-   STA   __zpabi_check__v2_1
-   STA   __zpabi_check__v2_2
-   STA   __zpabi_check__v2_3
-   STA   __zpabi_check__v2_4
-   STA   __zpabi_check__v4_1
-   STA   __zpabi_check__v5_1
-   LDX   #$00
-   LDY   #$80
-   JMP   check

@@ -114,10 +114,10 @@ __zpabi_test_pass_in_memory__s_21	EQU	$95
 ; def test_two_ints params=__zpabi_test_two_ints__s_0,__zpabi_test_two_ints__s_1,__zpabi_test_two_ints__s_2,__zpabi_test_two_ints__s_3 locals=__local_test_two_ints__0,__local_test_two_ints__1,__local_test_two_ints__2,__local_test_two_ints__3 indirect=false in_cycle=false changes=__zpabi_test_two_ints__s_0,__zpabi_test_two_ints__s_1,__zpabi_test_two_ints__s_2,__zpabi_test_two_ints__s_3
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
 ; call test_twelve_bytes -> strcmp
-; item test_twelve_bytes section=.text local=false zero=false
+; item test_twelve_bytes section=.text local=false zero=false into=test_twelve_bytes@tail1
 ; item test_twelve_bytes@tail1 section=.text local=true zero=false
+; item test_nested_ints section=.text local=false zero=false into=test_twelve_bytes@tail0
 ; item test_twelve_bytes@tail0 section=.text local=true zero=false
-; item test_nested_ints section=.text local=false zero=false
 ; item test_flattened_ints section=.text local=false zero=false
 ; item test_large section=.text local=false zero=false
 ; item test_two_ints section=.text local=false zero=false
@@ -156,7 +156,6 @@ test_twelve_bytes:
 .test_twelve_bytes@jthread@0:
    JMP   test_twelve_bytes@tail0
 .if_end@2:
-   JMP   test_twelve_bytes@tail1
 
 test_twelve_bytes@tail1:
    SUBROUTINE
@@ -165,17 +164,15 @@ test_twelve_bytes@tail1:
    LDA   #$01
    RTS
 
+test_nested_ints:
+   SUBROUTINE
+
 test_twelve_bytes@tail0:
    SUBROUTINE
 
    LDX   #$00
    TXA
    RTS
-
-test_nested_ints:
-   SUBROUTINE
-
-   JMP   test_twelve_bytes@tail0
 
 test_flattened_ints:
    SUBROUTINE

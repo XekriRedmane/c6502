@@ -469,6 +469,9 @@ std::vector<Renames> rename_locals(Objects& objects, std::vector<LinkMetadata>& 
 void rename_meta(LinkMetadata& meta, const Renames& renames) {
   for (ItemMeta& it : meta.items) {
     it.name = renamed(renames, it.name);
+    if (it.into) {
+      it.into = renamed(renames, *it.into);
+    }
   }
   for (ZpObjectMeta& z : meta.zp_objects) {
     z.name = renamed(renames, z.name);

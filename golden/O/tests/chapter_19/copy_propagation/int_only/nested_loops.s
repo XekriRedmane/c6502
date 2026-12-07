@@ -79,16 +79,16 @@ __local_target__a_0	EQU	$98
 ; share member=inner_loop1:__zpabi_inner_loop1__c_0,__zpabi_inner_loop1__c_1 holder=target live=target:inner_loop1,inner_loop2,inner_loop4 forward=target>inner_loop1 writer=target
 ; share member=inner_loop1:__zpabi_inner_loop1__d_0,__zpabi_inner_loop1__d_1 holder=target live=target:inner_loop1,inner_loop2,inner_loop3 forward=target>inner_loop1 writer=target
 ; share member=inner_loop1:__zpabi_inner_loop1__e_0,__zpabi_inner_loop1__e_1 holder=target live=target:inner_loop1,inner_loop2,inner_loop3,inner_loop4 forward=target>inner_loop1 writer=target
-; item inner_loop1 section=.text local=false zero=false
-; item inner_loop1@tail1 section=.text local=true zero=false
+; item inner_loop1 section=.text local=false zero=false into=inner_loop1@tail0
 ; item inner_loop1@tail0 section=.text local=true zero=false
+; item inner_loop1@tail1 section=.text local=true zero=false
 ; item inner_loop2 section=.text local=false zero=false
 ; item inner_loop3 section=.text local=false zero=false
 ; item inner_loop4 section=.text local=false zero=false
 ; item validate section=.text local=false zero=false
-; item target section=.text local=false zero=false
 ; item target@run0 section=.text local=true zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=target
+; item target section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp inner_flag size=2 at=auto def=true init=$01,$00 weight=521 local=true
 ; zp outer_flag size=2 at=auto def=true init=$00,$00 weight=26 local=true
@@ -132,20 +132,19 @@ inner_loop1:
 .inner_loop1@jthread@4:
    JMP   inner_loop1@tail1
 .if_end@10:
-   JMP   inner_loop1@tail0
-
-inner_loop1@tail1:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
 
 inner_loop1@tail0:
    SUBROUTINE
 
    LDX   #$00
    LDA   #$01
+   RTS
+
+inner_loop1@tail1:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
    RTS
 
 inner_loop2:
@@ -425,6 +424,18 @@ validate:
 .if_end@82:
    JMP   inner_loop1@tail0
 
+target@run0:
+   SUBROUTINE
+
+   LDA   inner_flag
+   CMP   #$04
+   LDA   inner_flag+1
+   SBC   #$00
+   RTS
+
+main:
+   SUBROUTINE
+
 target:
    SUBROUTINE
 
@@ -648,20 +659,6 @@ target:
    STA   inner_flag+1
    STA   __zpabi_inner_loop1__e_1
    JMP   .loop@0_continue
-
-target@run0:
-   SUBROUTINE
-
-   LDA   inner_flag
-   CMP   #$04
-   LDA   inner_flag+1
-   SBC   #$00
-   RTS
-
-main:
-   SUBROUTINE
-
-   JMP   target
 
 __zp_init:
    SUBROUTINE

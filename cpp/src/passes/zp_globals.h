@@ -105,7 +105,8 @@ asm_ast::Program place_zp_globals(asm_ast::Program prog, const ZpGlobals& zp,
 std::vector<ZpObjectMeta> link_records(const asm_ast::Program& prog, const ZpGlobals& zp);
 
 // Returns the number of HARGS bytes `prog` needs: its own highest
-// offset into HARGS, and the footprint of each helper it calls.
+// offset into HARGS, and the footprint of each helper it calls or
+// tail-calls with a `JMP`.
 asdl::Int hargs_need(const asm_ast::Program& prog, const HelperFootprints& footprints);
 
 // Returns, for each 6502 helper, the number of HARGS bytes it touches,

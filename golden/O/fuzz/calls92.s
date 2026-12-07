@@ -102,10 +102,10 @@ __local_f4__p0_0	EQU	$B7
 ; call main -> f0
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
-; item f4@run6 section=.text local=true zero=false
+; item f4@run6 section=.text local=true zero=false into=f4@run1
+; item f4@run1 section=.text local=true zero=false
 ; item f4@run5 section=.text local=true zero=false
 ; item f4@run2 section=.text local=true zero=false
-; item f4@run1 section=.text local=true zero=false
 ; item f4@run0 section=.text local=true zero=false
 ; item f3 section=.text local=true zero=false
 ; item f2 section=.text local=true zero=false
@@ -345,7 +345,16 @@ f4@run6:
    STA   HARGS+12
    ASL
    LDA   #$00
-   JMP   f4@run1
+
+f4@run1:
+   SUBROUTINE
+
+   ADC   #$FF
+   EOR   #$FF
+   STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
+   JMP   sdivmod64
 
 f4@run5:
    SUBROUTINE
@@ -363,16 +372,6 @@ f4@run2:
    ROL
    EOR   #$01
    RTS
-
-f4@run1:
-   SUBROUTINE
-
-   ADC   #$FF
-   EOR   #$FF
-   STA   HARGS+13
-   STA   HARGS+14
-   STA   HARGS+15
-   JMP   sdivmod64
 
 f4@run0:
    SUBROUTINE

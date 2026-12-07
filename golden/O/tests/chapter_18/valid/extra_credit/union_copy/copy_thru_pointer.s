@@ -43,7 +43,7 @@ __local_test_copy_array_members__yet_another_union	EQU	$B1
 ; call main -> test_copy_to_pointer
 ; call test_copy_array_members -> strcmp
 ; call test_copy_to_pointer -> malloc
-; item test_copy_to_pointer section=.text local=false zero=false
+; item test_copy_to_pointer section=.text local=false zero=false into=test_copy_to_pointer@tail0
 ; item test_copy_to_pointer@tail0 section=.text local=true zero=false
 ; item test_copy_from_pointer section=.text local=false zero=false
 ; item test_copy_array_members section=.text local=false zero=false
@@ -139,7 +139,6 @@ test_copy_to_pointer:
    TXA
    RTS
 .if_end@8:
-   JMP   test_copy_to_pointer@tail0
 
 test_copy_to_pointer@tail0:
    SUBROUTINE

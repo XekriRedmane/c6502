@@ -7,7 +7,7 @@ DPTR	EQU	$24
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; def target params= locals= indirect=false in_cycle=false
 ; call main -> target
-; item target section=.text local=false zero=false
+; item target section=.text local=false zero=false into=target@tail0
 ; item target@tail0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
@@ -23,7 +23,6 @@ target:
    LDA   #$FF
    STA   HARGS+18
    LDY   #$FF
-   JMP   target@tail0
 
 target@tail0:
    SUBROUTINE

@@ -120,23 +120,23 @@ __local_test_auto_arrow__in	EQU	$D3
 ; call test_array_of_struct_pointers -> calloc
 ; call test_array_of_structs -> malloc
 ; call test_mixed -> malloc
-; item test_auto_dot section=.text local=false zero=false
-; item test_auto_dot@tail1 section=.text local=true zero=false
-; item test_auto_dot@tail1@tail2 section=.text local=true zero=false
-; item test_auto_dot@tail1@tail2@tail3 section=.text local=true zero=false
+; item test_auto_dot section=.text local=false zero=false into=test_auto_dot@tail0
 ; item test_auto_dot@tail0 section=.text local=true zero=false
 ; item test_static_dot section=.text local=false zero=false
 ; item test_auto_arrow section=.text local=false zero=false
 ; item test_static_arrow section=.text local=false zero=false
 ; item test_mixed section=.text local=false zero=false
-; item test_mixed@run4 section=.text local=true zero=false
+; item test_mixed@run4 section=.text local=true zero=false into=test_mixed@run1
 ; item test_mixed@run1 section=.text local=true zero=false
 ; item test_array_of_structs section=.text local=false zero=false
 ; item test_array_of_struct_pointers section=.text local=false zero=false
-; item test_array_of_struct_pointers@run3 section=.text local=true zero=false
-; item test_array_of_struct_pointers@run2 section=.text local=true zero=false
+; item test_array_of_struct_pointers@run3 section=.text local=true zero=false into=test_array_of_struct_pointers@run0
 ; item test_array_of_struct_pointers@run0 section=.text local=true zero=false
-; item main section=.text local=false zero=false
+; item test_array_of_struct_pointers@run2 section=.text local=true zero=false
+; item main section=.text local=false zero=false into=test_auto_dot@tail1
+; item test_auto_dot@tail1 section=.text local=true zero=false into=test_auto_dot@tail1@tail2
+; item test_auto_dot@tail1@tail2 section=.text local=true zero=false into=test_auto_dot@tail1@tail2@tail3
+; item test_auto_dot@tail1@tail2@tail3 section=.text local=true zero=false
 ; item ptr_target section=.bss local=false zero=true
 ; item @5.s section=.bss local=true zero=true
 ; item @11.in section=.bss local=true zero=true
@@ -200,24 +200,6 @@ test_auto_dot:
 .jcmp_skip@1:
    JMP   test_auto_dot@tail1
 .if_end@7:
-   JMP   test_auto_dot@tail0
-
-test_auto_dot@tail1:
-   SUBROUTINE
-
-   JMP   test_auto_dot@tail1@tail2
-
-test_auto_dot@tail1@tail2:
-   SUBROUTINE
-
-   JMP   test_auto_dot@tail1@tail2@tail3
-
-test_auto_dot@tail1@tail2@tail3:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
 
 test_auto_dot@tail0:
    SUBROUTINE
@@ -1130,7 +1112,6 @@ test_mixed@run4:
 
    LDA   #$0B
    STA   __zpabi_malloc__size_0
-   JMP   test_mixed@run1
 
 test_mixed@run1:
    SUBROUTINE
@@ -2010,15 +1991,6 @@ test_array_of_struct_pointers@run3:
    LDA   #$01
    STA   __zpabi_calloc__nmemb_0
    LDA   #$0B
-   JMP   test_array_of_struct_pointers@run0
-
-test_array_of_struct_pointers@run2:
-   SUBROUTINE
-
-   LDA   #$01
-   STA   __zpabi_calloc__nmemb_0
-   LDA   #$3F
-   JMP   test_array_of_struct_pointers@run0
 
 test_array_of_struct_pointers@run0:
    SUBROUTINE
@@ -2032,6 +2004,14 @@ test_array_of_struct_pointers@run0:
    STA   __zpabi_calloc__size_2
    STA   __zpabi_calloc__size_3
    JMP   calloc
+
+test_array_of_struct_pointers@run2:
+   SUBROUTINE
+
+   LDA   #$01
+   STA   __zpabi_calloc__nmemb_0
+   LDA   #$3F
+   JMP   test_array_of_struct_pointers@run0
 
 main:
    SUBROUTINE
@@ -2090,7 +2070,19 @@ main:
    LDA   #$07
    RTS
 .if_end@121:
-   JMP   test_auto_dot@tail1
+
+test_auto_dot@tail1:
+   SUBROUTINE
+
+test_auto_dot@tail1@tail2:
+   SUBROUTINE
+
+test_auto_dot@tail1@tail2@tail3:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 ptr_target:
    DS.B  2

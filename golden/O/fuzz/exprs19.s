@@ -20,10 +20,10 @@ __local_check__3	EQU	$8A
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
-; item check section=.text local=false zero=false
 ; item check@run1 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=check
+; item check section=.text local=false zero=false
 ; item v1 section=.data local=false zero=false
 ; item v2 section=.data local=false zero=false
 ; item v4 section=.data local=false zero=false
@@ -33,6 +33,28 @@ __local_check__3	EQU	$8A
 ; zp v3 size=2 at=auto def=true init=$51,$98 weight=7
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
+
+check@run1:
+   SUBROUTINE
+
+   LDA   v3
+   STA   HARGS
+   LDA   v3+1
+   STA   HARGS+1
+   RTS
+
+check@run0:
+   SUBROUTINE
+
+   STA   HARGS+1
+   LDA   v3
+   STA   HARGS+2
+   LDA   v3+1
+   STA   HARGS+3
+   JMP   sdivmod16
+
+main:
+   SUBROUTINE
 
 check:
    SUBROUTINE
@@ -338,30 +360,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-
-check@run1:
-   SUBROUTINE
-
-   LDA   v3
-   STA   HARGS
-   LDA   v3+1
-   STA   HARGS+1
-   RTS
-
-check@run0:
-   SUBROUTINE
-
-   STA   HARGS+1
-   LDA   v3
-   STA   HARGS+2
-   LDA   v3+1
-   STA   HARGS+3
-   JMP   sdivmod16
-
-main:
-   SUBROUTINE
-
-   JMP   check
 
 v1:
    DC.B  $FF

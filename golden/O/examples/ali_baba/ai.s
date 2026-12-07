@@ -455,8 +455,8 @@ WAIT	EQU	$FCA8
 ; item ai_choose_target section=.text local=false zero=false
 ; item next_slot section=.text local=true zero=false
 ; item next_slot@run0 section=.text local=true zero=false
+; item display_shop section=.text local=false zero=false into=show_item
 ; item show_item section=.text local=true zero=false
-; item display_shop section=.text local=false zero=false
 ; item browse_handler section=.text local=false zero=false
 ; item shop_buy_handler section=.text local=false zero=false
 ; item REVERSE_DIR section=.rodata local=true zero=false
@@ -949,6 +949,47 @@ next_slot@run0:
    STA   SHOP_ITEM_OFFSET
    RTS
 
+display_shop:
+   SUBROUTINE
+
+   STA   __local_display_shop__ev
+   STX   __local_display_shop__2
+   LDA   CHAR_AI_MODE
+   BEQ   .if_end@53
+   LDA   #$00
+   RTS
+.if_end@53:
+   LDY   #$01
+   LDA   (__local_display_shop__ev),Y
+   SEC
+   SBC   #$D5
+   STA   __local_display_shop__1
+   ASL
+   ASL
+   CLC
+   ADC   __local_display_shop__1
+   ASL
+   ASL
+   ASL
+   CLC
+   ADC   __local_display_shop__1
+   CLC
+   ADC   #<SHOP_TABLE
+   STA   shop
+   LDA   #>SHOP_TABLE
+   ADC   #$00
+   STA   shop+1
+   INY
+   LDA   (__local_display_shop__ev),Y
+   STA   SHOP_VALID_MASK
+   JSR   set_cursor_row21
+   LDY   #$28
+   LDA   (shop),Y
+   JSR   scene_loop
+   JSR   load_char_name_ptr
+   JSR   setup_char_sprite
+   JSR   next_slot@run0
+
 show_item:
    SUBROUTINE
 
@@ -1023,48 +1064,6 @@ show_item:
    BPL   .loop@8_start
    LDA   #$2D
    RTS
-
-display_shop:
-   SUBROUTINE
-
-   STA   __local_display_shop__ev
-   STX   __local_display_shop__2
-   LDA   CHAR_AI_MODE
-   BEQ   .if_end@53
-   LDA   #$00
-   RTS
-.if_end@53:
-   LDY   #$01
-   LDA   (__local_display_shop__ev),Y
-   SEC
-   SBC   #$D5
-   STA   __local_display_shop__1
-   ASL
-   ASL
-   CLC
-   ADC   __local_display_shop__1
-   ASL
-   ASL
-   ASL
-   CLC
-   ADC   __local_display_shop__1
-   CLC
-   ADC   #<SHOP_TABLE
-   STA   shop
-   LDA   #>SHOP_TABLE
-   ADC   #$00
-   STA   shop+1
-   INY
-   LDA   (__local_display_shop__ev),Y
-   STA   SHOP_VALID_MASK
-   JSR   set_cursor_row21
-   LDY   #$28
-   LDA   (shop),Y
-   JSR   scene_loop
-   JSR   load_char_name_ptr
-   JSR   setup_char_sprite
-   JSR   next_slot@run0
-   JMP   show_item
 
 browse_handler:
    SUBROUTINE

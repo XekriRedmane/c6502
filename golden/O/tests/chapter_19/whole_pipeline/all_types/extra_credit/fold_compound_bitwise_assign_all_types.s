@@ -18,7 +18,7 @@ __local_target_chars__0	EQU	$82
 ; call main -> target_unsigned_bitshift
 ; call main -> target_unsigned_bitwise
 ; item target_chars section=.text local=false zero=false
-; item target_long_bitwise section=.text local=false zero=false
+; item target_long_bitwise section=.text local=false zero=false into=target_long_bitwise@tail0
 ; item target_long_bitwise@tail0 section=.text local=true zero=false
 ; item target_long_bitshift section=.text local=false zero=false
 ; item target_unsigned_bitwise section=.text local=false zero=false
@@ -49,8 +49,6 @@ target_chars:
 
 target_long_bitwise:
    SUBROUTINE
-
-   JMP   target_long_bitwise@tail0
 
 target_long_bitwise@tail0:
    SUBROUTINE

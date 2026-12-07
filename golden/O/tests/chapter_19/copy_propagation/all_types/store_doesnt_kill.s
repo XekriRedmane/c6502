@@ -32,9 +32,9 @@ __local_check_pointers__a_0	EQU	$92
 ; call target -> check_pointers
 ; share member=check_pointers:__zpabi_check_pointers__ptr2_0,__zpabi_check_pointers__ptr2_1 member=target:__zpabi_target__ptr2_0,__zpabi_target__ptr2_1 forward=target>check_pointers
 ; item check_pointers section=.text local=false zero=false
+; item main section=.text local=false zero=false into=target
+; item target section=.text local=false zero=false into=callee
 ; item callee section=.text local=false zero=false
-; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -82,6 +82,52 @@ check_pointers:
 .if_end@5:
    RTS
 
+main:
+   SUBROUTINE
+
+   LDA   #$3C
+   STA   __local_main__x
+   LDA   #$00
+   STA   __local_main__x+1
+   LDA   #$3D
+   STA   __local_main__y
+   LDA   #$00
+   STA   __local_main__y+1
+   LDA   #<__local_main__y
+   STA   __zpabi_target__ptr2_0
+   LDA   #>__local_main__y
+   STA   __zpabi_target__ptr2_1
+   LDX   #>__local_main__x
+   LDA   #<__local_main__x
+
+target:
+   SUBROUTINE
+
+   STA   __local_target__ptr
+   STX   __local_target__0
+   LDA   #$65
+   STA   __zpabi_check_pointers__b_0
+   LDA   #$00
+   STA   __zpabi_check_pointers__b_1
+   LDA   __local_target__ptr
+   STA   __zpabi_check_pointers__ptr1_0
+   STX   __zpabi_check_pointers__ptr1_1
+   LDX   #$00
+   LDA   #$64
+   JSR   check_pointers
+   LDA   #$0A
+   LDY   #$00
+   STA   (__local_target__ptr),Y
+   LDA   #$00
+   INY
+   STA   (__local_target__ptr),Y
+   LDA   __local_target__ptr
+   STA   __zpabi_callee__p2_0
+   LDA   __local_target__0
+   STA   __zpabi_callee__p2_1
+   TAX
+   LDA   __local_target__ptr
+
 callee:
    SUBROUTINE
 
@@ -111,51 +157,3 @@ callee:
    LDX   #$00
    TXA
    RTS
-
-target:
-   SUBROUTINE
-
-   STA   __local_target__ptr
-   STX   __local_target__0
-   LDA   #$65
-   STA   __zpabi_check_pointers__b_0
-   LDA   #$00
-   STA   __zpabi_check_pointers__b_1
-   LDA   __local_target__ptr
-   STA   __zpabi_check_pointers__ptr1_0
-   STX   __zpabi_check_pointers__ptr1_1
-   LDX   #$00
-   LDA   #$64
-   JSR   check_pointers
-   LDA   #$0A
-   LDY   #$00
-   STA   (__local_target__ptr),Y
-   LDA   #$00
-   INY
-   STA   (__local_target__ptr),Y
-   LDA   __local_target__ptr
-   STA   __zpabi_callee__p2_0
-   LDA   __local_target__0
-   STA   __zpabi_callee__p2_1
-   TAX
-   LDA   __local_target__ptr
-   JMP   callee
-
-main:
-   SUBROUTINE
-
-   LDA   #$3C
-   STA   __local_main__x
-   LDA   #$00
-   STA   __local_main__x+1
-   LDA   #$3D
-   STA   __local_main__y
-   LDA   #$00
-   STA   __local_main__y+1
-   LDA   #<__local_main__y
-   STA   __zpabi_target__ptr2_0
-   LDA   #>__local_main__y
-   STA   __zpabi_target__ptr2_1
-   LDX   #>__local_main__x
-   LDA   #<__local_main__x
-   JMP   target

@@ -37,10 +37,44 @@ __local_check__v2	EQU	$A6
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v0_3,__zpabi_check__v0_4,__zpabi_check__v0_5,__zpabi_check__v0_6,__zpabi_check__v0_7,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v1_2,__zpabi_check__v1_3,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v4_2,__zpabi_check__v4_3,__zpabi_check__v5_0,__zpabi_check__v5_1 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__10,__local_check__11,__local_check__12,__local_check__13,__local_check__14,__local_check__v2 indirect=false in_cycle=false param_regs=,,,,,,,,,,,,Y,,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
+; item main section=.text local=false zero=false into=check
 ; item check section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=32
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$01
+   STA   __zpabi_check__v0_0
+   LDA   #$9C
+   STA   __zpabi_check__v3_0
+   LDA   #$D6
+   STA   __zpabi_check__v3_1
+   LDA   #$EF
+   STA   __zpabi_check__v4_0
+   LDA   #$38
+   STA   __zpabi_check__v4_1
+   LDA   #$E9
+   STA   __zpabi_check__v4_2
+   LDA   #$0F
+   STA   __zpabi_check__v4_3
+   LDA   #$09
+   STA   __zpabi_check__v5_0
+   LDA   #$00
+   STA   __zpabi_check__v0_1
+   STA   __zpabi_check__v0_2
+   STA   __zpabi_check__v0_3
+   STA   __zpabi_check__v0_4
+   STA   __zpabi_check__v0_5
+   STA   __zpabi_check__v0_6
+   STA   __zpabi_check__v0_7
+   STA   __zpabi_check__v1_0
+   STA   __zpabi_check__v1_1
+   STA   __zpabi_check__v1_2
+   STA   __zpabi_check__v1_3
+   STA   __zpabi_check__v5_1
+   LDY   #$FF
 
 check:
    SUBROUTINE
@@ -387,38 +421,3 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$01
-   STA   __zpabi_check__v0_0
-   LDA   #$9C
-   STA   __zpabi_check__v3_0
-   LDA   #$D6
-   STA   __zpabi_check__v3_1
-   LDA   #$EF
-   STA   __zpabi_check__v4_0
-   LDA   #$38
-   STA   __zpabi_check__v4_1
-   LDA   #$E9
-   STA   __zpabi_check__v4_2
-   LDA   #$0F
-   STA   __zpabi_check__v4_3
-   LDA   #$09
-   STA   __zpabi_check__v5_0
-   LDA   #$00
-   STA   __zpabi_check__v0_1
-   STA   __zpabi_check__v0_2
-   STA   __zpabi_check__v0_3
-   STA   __zpabi_check__v0_4
-   STA   __zpabi_check__v0_5
-   STA   __zpabi_check__v0_6
-   STA   __zpabi_check__v0_7
-   STA   __zpabi_check__v1_0
-   STA   __zpabi_check__v1_1
-   STA   __zpabi_check__v1_2
-   STA   __zpabi_check__v1_3
-   STA   __zpabi_check__v5_1
-   LDY   #$FF
-   JMP   check

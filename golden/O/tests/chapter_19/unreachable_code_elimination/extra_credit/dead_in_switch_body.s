@@ -10,8 +10,8 @@ __local_target__x_0	EQU	$82
 ; def target params=__zpabi_target__x_0,__zpabi_target__x_1 locals=__local_target__retval,__local_target__x_0 indirect=false in_cycle=false param_regs=A,X
 ; call main -> target
 ; item callee section=.text local=false zero=false
+; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -21,6 +21,12 @@ callee:
    LDX   #$FF
    TXA
    RTS
+
+main:
+   SUBROUTINE
+
+   LDX   #$00
+   LDA   #$03
 
 target:
    SUBROUTINE
@@ -52,10 +58,3 @@ target:
    LDX   #$FF
    TXA
    RTS
-
-main:
-   SUBROUTINE
-
-   LDX   #$00
-   LDA   #$03
-   JMP   target

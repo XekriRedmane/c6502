@@ -34,7 +34,7 @@ __local_get_ptr_diff__ptr1_0	EQU	$B2
 ; call main -> get_multidim_ptr_diff
 ; call main -> get_multidim_ptr_diff_2
 ; call main -> get_ptr_diff
-; item get_ptr_diff section=.text local=false zero=false
+; item get_ptr_diff section=.text local=false zero=false into=get_ptr_diff@tail0
 ; item get_ptr_diff@tail0 section=.text local=true zero=false
 ; item get_long_ptr_diff section=.text local=false zero=false
 ; item get_multidim_ptr_diff section=.text local=false zero=false
@@ -57,7 +57,6 @@ get_ptr_diff:
    SBC   __local_get_ptr_diff__ptr1_1
    STA   HARGS+1
    LDA   #$02
-   JMP   get_ptr_diff@tail0
 
 get_ptr_diff@tail0:
    SUBROUTINE

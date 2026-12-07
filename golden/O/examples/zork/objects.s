@@ -242,21 +242,21 @@ COUT1	EQU	$FDF0
 ; call store_and_branch_on -> branch
 ; call store_and_branch_on -> store_result
 ; item get_object_addr section=.text local=true zero=false
+; item instr_remove_obj section=.text local=false zero=false into=remove_obj
 ; item remove_obj section=.text local=true zero=false
-; item instr_remove_obj section=.text local=false zero=false
 ; item instr_insert_obj section=.text local=false zero=false
 ; item print_obj section=.text local=false zero=false
-; item store_and_branch_on section=.text local=true zero=false
+; item instr_get_sibling section=.text local=false zero=false into=store_and_branch_on
+; item store_and_branch_on section=.text local=true zero=false into=store_and_branch_on@tail0
 ; item store_and_branch_on@tail0 section=.text local=true zero=false
-; item instr_get_sibling section=.text local=false zero=false
 ; item instr_get_child section=.text local=false zero=false
-; item instr_get_parent section=.text local=false zero=false
+; item instr_get_parent section=.text local=false zero=false into=instr_get_parent@tail1
 ; item instr_get_parent@tail1 section=.text local=true zero=false
 ; item instr_jin section=.text local=false zero=false
 ; item attr_ptr_and_mask section=.text local=true zero=false
-; item set_attr_word section=.text local=true zero=false
 ; item instr_test_attr section=.text local=false zero=false
-; item instr_set_attr section=.text local=false zero=false
+; item instr_set_attr section=.text local=false zero=false into=set_attr_word
+; item set_attr_word section=.text local=true zero=false
 ; item instr_clear_attr section=.text local=false zero=false
 ; item get_property_ptr section=.text local=true zero=false
 ; item get_property_num section=.text local=true zero=false
@@ -388,6 +388,9 @@ get_object_addr:
    STA   get_object_addr@ret+1
    RTS
 
+instr_remove_obj:
+   SUBROUTINE
+
 remove_obj:
    SUBROUTINE
 
@@ -430,11 +433,6 @@ remove_obj:
    INY
    STA   (__local_remove_obj__3),Y
    RTS
-
-instr_remove_obj:
-   SUBROUTINE
-
-   JMP   remove_obj
 
 instr_insert_obj:
    SUBROUTINE
@@ -482,6 +480,14 @@ print_obj:
    JSR   load_address
    JMP   print_zstring
 
+instr_get_sibling:
+   SUBROUTINE
+
+   LDA   OPERANDS
+   JSR   get_object_addr
+   LDY   #$05
+   LDA   (get_object_addr@ret),Y
+
 store_and_branch_on:
    SUBROUTINE
 
@@ -489,7 +495,6 @@ store_and_branch_on:
    LDX   #$00
    JSR   store_result
    PLA
-   JMP   store_and_branch_on@tail0
 
 store_and_branch_on@tail0:
    SUBROUTINE
@@ -498,15 +503,6 @@ store_and_branch_on@tail0:
    LDA   #$01
 .cmp_end@0:
    JMP   branch
-
-instr_get_sibling:
-   SUBROUTINE
-
-   LDA   OPERANDS
-   JSR   get_object_addr
-   LDY   #$05
-   LDA   (get_object_addr@ret),Y
-   JMP   store_and_branch_on
 
 instr_get_child:
    SUBROUTINE
@@ -524,7 +520,6 @@ instr_get_parent:
    JSR   get_object_addr
    LDY   #$04
    LDA   (get_object_addr@ret),Y
-   JMP   instr_get_parent@tail1
 
 instr_get_parent@tail1:
    SUBROUTINE
@@ -595,16 +590,6 @@ attr_ptr_and_mask:
    LDX   __local_attr_ptr_and_mask__0
    RTS
 
-set_attr_word:
-   SUBROUTINE
-
-   LDY   #$01
-   STA   (attr_ptr),Y
-   TXA
-   DEY
-   STA   (attr_ptr),Y
-   RTS
-
 instr_test_attr:
    SUBROUTINE
 
@@ -626,7 +611,16 @@ instr_set_attr:
    ORA   attr_mask+1
    TAX
    TYA
-   JMP   set_attr_word
+
+set_attr_word:
+   SUBROUTINE
+
+   LDY   #$01
+   STA   (attr_ptr),Y
+   TXA
+   DEY
+   STA   (attr_ptr),Y
+   RTS
 
 instr_clear_attr:
    SUBROUTINE

@@ -789,12 +789,12 @@ __local_pass_mixed_reg_in_memory__7	EQU	$C3
 ; call pass_borderline_union -> strcmp
 ; call pass_in_mem_first -> strcmp
 ; call pass_uneven_union_in_memory -> strcmp
-; item pass_unions_and_structs section=.text local=false zero=false
-; item pass_unions_and_structs@tail0 section=.text local=true zero=false
+; item pass_unions_and_structs section=.text local=false zero=false into=pass_unions_and_structs@tail0
+; item pass_unions_and_structs@tail0 section=.text local=true zero=false into=pass_unions_and_structs@tail0@tail1
 ; item pass_unions_and_structs@tail0@tail1 section=.text local=true zero=false
 ; item pass_gp_union_in_memory section=.text local=false zero=false
 ; item pass_xmm_union_in_memory section=.text local=false zero=false
-; item pass_borderline_union section=.text local=false zero=false
+; item pass_borderline_union section=.text local=false zero=false into=pass_borderline_union@tail2
 ; item pass_borderline_union@tail2 section=.text local=true zero=false
 ; item pass_borderline_xmm_union section=.text local=false zero=false
 ; item pass_mixed_reg_in_memory section=.text local=false zero=false
@@ -854,12 +854,9 @@ pass_unions_and_structs:
    LDA   __zpabi_pass_unions_and_structs__i5_0
    CMP   #$82
 .if_end@10:
-   JMP   pass_unions_and_structs@tail0
 
 pass_unions_and_structs@tail0:
    SUBROUTINE
-
-   JMP   pass_unions_and_structs@tail0@tail1
 
 pass_unions_and_structs@tail0@tail1:
    SUBROUTINE
@@ -1594,7 +1591,6 @@ pass_borderline_union:
 .tail@0:
    JMP   pass_unions_and_structs@tail0
 .if_end@61:
-   JMP   pass_borderline_union@tail2
 
 pass_borderline_union@tail2:
    SUBROUTINE

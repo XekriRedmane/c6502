@@ -110,14 +110,11 @@ __local_main__1	EQU	$99
 ; call main -> target_subtract_neg_zero_from_self
 ; call main -> target_subtract_pos_nonzero_from_neg_zero
 ; call main -> target_subtract_pos_zero_from_neg_zero
-; item is_positive_zero section=.text local=false zero=false
 ; item is_positive_zero@run4 section=.text local=true zero=false
-; item is_positive_zero@tail5 section=.text local=true zero=false
-; item is_positive_zero@tail2 section=.text local=true zero=false
-; item is_negative_zero section=.text local=false zero=false
-; item target_negative_zero_eq section=.text local=false zero=false
+; item target_negative_zero_eq section=.text local=false zero=false into=target_negative_zero_eq@tail4
 ; item target_negative_zero_eq@tail4 section=.text local=true zero=false
-; item target_negative_zero_neq section=.text local=false zero=false
+; item target_negative_zero_neq section=.text local=false zero=false into=is_positive_zero@tail5
+; item is_positive_zero@tail5 section=.text local=true zero=false
 ; item target_negative_zero_lt section=.text local=false zero=false
 ; item target_negative_zero_gt section=.text local=false zero=false
 ; item target_negative_zero_ge section=.text local=false zero=false
@@ -125,15 +122,15 @@ __local_main__1	EQU	$99
 ; item target_neg_zero_branch section=.text local=false zero=false
 ; item target_not_neg_zero section=.text local=false zero=false
 ; item target_neg_zero_and section=.text local=false zero=false
-; item target_add_negative_zero_to_self section=.text local=false zero=false
+; item target_add_negative_zero_to_self section=.text local=false zero=false into=target_add_negative_zero_to_self@tail0
 ; item target_add_negative_zero_to_self@tail0 section=.text local=true zero=false
 ; item target_add_negative_zero_to_self@tail0@run2 section=.text local=true zero=false
-; item target_add_positive_to_negative_zero section=.text local=false zero=false
+; item target_add_positive_to_negative_zero section=.text local=false zero=false into=target_add_positive_to_negative_zero@tail1
 ; item target_add_positive_to_negative_zero@tail1 section=.text local=true zero=false
 ; item target_add_negative_to_positive_zero section=.text local=false zero=false
-; item target_add_negative_nonzero_to_negative_zero section=.text local=false zero=false
-; item target_add_negative_nonzero_to_negative_zero@run5 section=.text local=true zero=false
+; item target_add_negative_nonzero_to_negative_zero section=.text local=false zero=false into=target_add_negative_nonzero_to_negative_zero@tail6
 ; item target_add_negative_nonzero_to_negative_zero@tail6 section=.text local=true zero=false
+; item target_add_negative_nonzero_to_negative_zero@run5 section=.text local=true zero=false
 ; item target_add_positive_nonzero_to_negative_zero section=.text local=false zero=false
 ; item target_subtract_neg_zero_from_self section=.text local=false zero=false
 ; item target_subtract_pos_zero_from_neg_zero section=.text local=false zero=false
@@ -148,7 +145,7 @@ __local_main__1	EQU	$99
 ; item target_div_pos_zero_by_neg_nonzero section=.text local=false zero=false
 ; item target_div_neg_zero_by_neg_nonzero section=.text local=false zero=false
 ; item target_div_negative_underflow section=.text local=false zero=false
-; item target_div_pos_non_zero_by_neg_zero section=.text local=false zero=false
+; item target_div_pos_non_zero_by_neg_zero section=.text local=false zero=false into=target_div_pos_non_zero_by_neg_zero@tail3
 ; item target_div_pos_non_zero_by_neg_zero@tail3 section=.text local=true zero=false
 ; item target_div_neg_nonzero_by_zero section=.text local=false zero=false
 ; item target_div_neg_nonzero_by_neg_zero section=.text local=false zero=false
@@ -156,46 +153,13 @@ __local_main__1	EQU	$99
 ; item target_negate_calculated_zero section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item main@run3 section=.text local=true zero=false
-; item main@run1 section=.text local=true zero=false
-; item main@run0 section=.text local=true zero=false
+; item main@run1 section=.text local=true zero=false into=is_positive_zero
+; item is_positive_zero section=.text local=false zero=false into=is_positive_zero@tail2
+; item is_positive_zero@tail2 section=.text local=true zero=false
+; item main@run0 section=.text local=true zero=false into=is_negative_zero
+; item is_negative_zero section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
-
-is_positive_zero:
-   SUBROUTINE
-
-   LDA   __zpabi_is_positive_zero__d_0
-   ORA   __zpabi_is_positive_zero__d_1
-   ORA   __zpabi_is_positive_zero__d_2
-   ORA   __zpabi_is_positive_zero__d_3
-   ORA   __zpabi_is_positive_zero__d_4
-   ORA   __zpabi_is_positive_zero__d_5
-   ORA   __zpabi_is_positive_zero__d_6
-   ORA   __zpabi_is_positive_zero__d_7
-   BEQ   .if_end@0
-   JMP   is_positive_zero@tail5
-.if_end@0:
-   JSR   is_positive_zero@run4
-   LDA   __zpabi_is_positive_zero__d_0
-   STA   __zpabi_copysign__y_0
-   LDA   __zpabi_is_positive_zero__d_1
-   STA   __zpabi_copysign__y_1
-   LDA   __zpabi_is_positive_zero__d_2
-   STA   __zpabi_copysign__y_2
-   LDA   __zpabi_is_positive_zero__d_3
-   STA   __zpabi_copysign__y_3
-   LDA   __zpabi_is_positive_zero__d_4
-   STA   __zpabi_copysign__y_4
-   LDA   __zpabi_is_positive_zero__d_5
-   STA   __zpabi_copysign__y_5
-   LDA   __zpabi_is_positive_zero__d_6
-   STA   __zpabi_copysign__y_6
-   LDA   __zpabi_is_positive_zero__d_7
-   STA   __zpabi_copysign__y_7
-   JSR   copysign
-   LDA   HARGS+23
-   CMP   #$40
-   JMP   is_positive_zero@tail2
 
 is_positive_zero@run4:
    SUBROUTINE
@@ -213,81 +177,8 @@ is_positive_zero@run4:
    STA   __zpabi_copysign__x_7
    RTS
 
-is_positive_zero@tail5:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
-
-is_positive_zero@tail2:
-   SUBROUTINE
-
-   BNE   .thread@0
-   LDA   HARGS+22
-   CMP   #$14
-   BNE   .thread@0
-   LDA   HARGS+21
-   BNE   .thread@0
-   LDA   HARGS+20
-   BNE   .thread@0
-   LDA   HARGS+19
-   BNE   .thread@0
-   LDA   HARGS+18
-   BNE   .thread@0
-   LDA   HARGS+17
-   BNE   .thread@0
-   LDA   HARGS+16
-   BEQ   .cmp_true@0
-.thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@1
-.cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
-   LDX   #$00
-   RTS
-
-is_negative_zero:
-   SUBROUTINE
-
-   LDA   __zpabi_is_negative_zero__d_0
-   ORA   __zpabi_is_negative_zero__d_1
-   ORA   __zpabi_is_negative_zero__d_2
-   ORA   __zpabi_is_negative_zero__d_3
-   ORA   __zpabi_is_negative_zero__d_4
-   ORA   __zpabi_is_negative_zero__d_5
-   ORA   __zpabi_is_negative_zero__d_6
-   ORA   __zpabi_is_negative_zero__d_7
-   BEQ   .if_end@1
-   JMP   is_positive_zero@tail5
-.if_end@1:
-   JSR   is_positive_zero@run4
-   LDA   __zpabi_is_negative_zero__d_0
-   STA   __zpabi_copysign__y_0
-   LDA   __zpabi_is_negative_zero__d_1
-   STA   __zpabi_copysign__y_1
-   LDA   __zpabi_is_negative_zero__d_2
-   STA   __zpabi_copysign__y_2
-   LDA   __zpabi_is_negative_zero__d_3
-   STA   __zpabi_copysign__y_3
-   LDA   __zpabi_is_negative_zero__d_4
-   STA   __zpabi_copysign__y_4
-   LDA   __zpabi_is_negative_zero__d_5
-   STA   __zpabi_copysign__y_5
-   LDA   __zpabi_is_negative_zero__d_6
-   STA   __zpabi_copysign__y_6
-   LDA   __zpabi_is_negative_zero__d_7
-   STA   __zpabi_copysign__y_7
-   JSR   copysign
-   LDA   HARGS+23
-   CMP   #$C0
-   JMP   is_positive_zero@tail2
-
 target_negative_zero_eq:
    SUBROUTINE
-
-   JMP   target_negative_zero_eq@tail4
 
 target_negative_zero_eq@tail4:
    SUBROUTINE
@@ -299,7 +190,12 @@ target_negative_zero_eq@tail4:
 target_negative_zero_neq:
    SUBROUTINE
 
-   JMP   is_positive_zero@tail5
+is_positive_zero@tail5:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 target_negative_zero_lt:
    SUBROUTINE
@@ -339,8 +235,6 @@ target_neg_zero_and:
 target_add_negative_zero_to_self:
    SUBROUTINE
 
-   JMP   target_add_negative_zero_to_self@tail0
-
 target_add_negative_zero_to_self@tail0:
    SUBROUTINE
 
@@ -366,8 +260,6 @@ target_add_negative_zero_to_self@tail0@run2:
 target_add_positive_to_negative_zero:
    SUBROUTINE
 
-   JMP   target_add_positive_to_negative_zero@tail1
-
 target_add_positive_to_negative_zero@tail1:
    SUBROUTINE
 
@@ -387,14 +279,6 @@ target_add_negative_nonzero_to_negative_zero:
 
    JSR   target_add_negative_nonzero_to_negative_zero@run5
    LDA   #$14
-   JMP   target_add_negative_nonzero_to_negative_zero@tail6
-
-target_add_negative_nonzero_to_negative_zero@run5:
-   SUBROUTINE
-
-   JSR   target_add_negative_zero_to_self@tail0@run2
-   STA   HARGS+21
-   RTS
 
 target_add_negative_nonzero_to_negative_zero@tail6:
    SUBROUTINE
@@ -402,6 +286,13 @@ target_add_negative_nonzero_to_negative_zero@tail6:
    STA   HARGS+22
    LDA   #$C0
    STA   HARGS+23
+   RTS
+
+target_add_negative_nonzero_to_negative_zero@run5:
+   SUBROUTINE
+
+   JSR   target_add_negative_zero_to_self@tail0@run2
+   STA   HARGS+21
    RTS
 
 target_add_positive_nonzero_to_negative_zero:
@@ -483,8 +374,6 @@ target_div_negative_underflow:
 
 target_div_pos_non_zero_by_neg_zero:
    SUBROUTINE
-
-   JMP   target_div_pos_non_zero_by_neg_zero@tail3
 
 target_div_pos_non_zero_by_neg_zero@tail3:
    SUBROUTINE
@@ -935,7 +824,69 @@ main@run1:
    STA   __zpabi_is_positive_zero__d_6
    LDA   HARGS+23
    STA   __zpabi_is_positive_zero__d_7
-   JMP   is_positive_zero
+
+is_positive_zero:
+   SUBROUTINE
+
+   LDA   __zpabi_is_positive_zero__d_0
+   ORA   __zpabi_is_positive_zero__d_1
+   ORA   __zpabi_is_positive_zero__d_2
+   ORA   __zpabi_is_positive_zero__d_3
+   ORA   __zpabi_is_positive_zero__d_4
+   ORA   __zpabi_is_positive_zero__d_5
+   ORA   __zpabi_is_positive_zero__d_6
+   ORA   __zpabi_is_positive_zero__d_7
+   BEQ   .if_end@0
+   JMP   is_positive_zero@tail5
+.if_end@0:
+   JSR   is_positive_zero@run4
+   LDA   __zpabi_is_positive_zero__d_0
+   STA   __zpabi_copysign__y_0
+   LDA   __zpabi_is_positive_zero__d_1
+   STA   __zpabi_copysign__y_1
+   LDA   __zpabi_is_positive_zero__d_2
+   STA   __zpabi_copysign__y_2
+   LDA   __zpabi_is_positive_zero__d_3
+   STA   __zpabi_copysign__y_3
+   LDA   __zpabi_is_positive_zero__d_4
+   STA   __zpabi_copysign__y_4
+   LDA   __zpabi_is_positive_zero__d_5
+   STA   __zpabi_copysign__y_5
+   LDA   __zpabi_is_positive_zero__d_6
+   STA   __zpabi_copysign__y_6
+   LDA   __zpabi_is_positive_zero__d_7
+   STA   __zpabi_copysign__y_7
+   JSR   copysign
+   LDA   HARGS+23
+   CMP   #$40
+
+is_positive_zero@tail2:
+   SUBROUTINE
+
+   BNE   .thread@0
+   LDA   HARGS+22
+   CMP   #$14
+   BNE   .thread@0
+   LDA   HARGS+21
+   BNE   .thread@0
+   LDA   HARGS+20
+   BNE   .thread@0
+   LDA   HARGS+19
+   BNE   .thread@0
+   LDA   HARGS+18
+   BNE   .thread@0
+   LDA   HARGS+17
+   BNE   .thread@0
+   LDA   HARGS+16
+   BEQ   .cmp_true@0
+.thread@0:
+   LDA   #$00
+   BEQ   .cmp_end@1
+.cmp_true@0:
+   LDA   #$01
+.cmp_end@1:
+   LDX   #$00
+   RTS
 
 main@run0:
    SUBROUTINE
@@ -956,4 +907,39 @@ main@run0:
    STA   __zpabi_is_negative_zero__d_6
    LDA   HARGS+23
    STA   __zpabi_is_negative_zero__d_7
-   JMP   is_negative_zero
+
+is_negative_zero:
+   SUBROUTINE
+
+   LDA   __zpabi_is_negative_zero__d_0
+   ORA   __zpabi_is_negative_zero__d_1
+   ORA   __zpabi_is_negative_zero__d_2
+   ORA   __zpabi_is_negative_zero__d_3
+   ORA   __zpabi_is_negative_zero__d_4
+   ORA   __zpabi_is_negative_zero__d_5
+   ORA   __zpabi_is_negative_zero__d_6
+   ORA   __zpabi_is_negative_zero__d_7
+   BEQ   .if_end@1
+   JMP   is_positive_zero@tail5
+.if_end@1:
+   JSR   is_positive_zero@run4
+   LDA   __zpabi_is_negative_zero__d_0
+   STA   __zpabi_copysign__y_0
+   LDA   __zpabi_is_negative_zero__d_1
+   STA   __zpabi_copysign__y_1
+   LDA   __zpabi_is_negative_zero__d_2
+   STA   __zpabi_copysign__y_2
+   LDA   __zpabi_is_negative_zero__d_3
+   STA   __zpabi_copysign__y_3
+   LDA   __zpabi_is_negative_zero__d_4
+   STA   __zpabi_copysign__y_4
+   LDA   __zpabi_is_negative_zero__d_5
+   STA   __zpabi_copysign__y_5
+   LDA   __zpabi_is_negative_zero__d_6
+   STA   __zpabi_copysign__y_6
+   LDA   __zpabi_is_negative_zero__d_7
+   STA   __zpabi_copysign__y_7
+   JSR   copysign
+   LDA   HARGS+23
+   CMP   #$C0
+   JMP   is_positive_zero@tail2

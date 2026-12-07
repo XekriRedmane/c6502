@@ -19,23 +19,10 @@ __zpabi_foo__g_1	EQU	$8B
 ; def foo params=__zpabi_foo__a_0,__zpabi_foo__a_1,__zpabi_foo__b_0,__zpabi_foo__b_1,__zpabi_foo__c_0,__zpabi_foo__c_1,__zpabi_foo__d_0,__zpabi_foo__d_1,__zpabi_foo__e_0,__zpabi_foo__e_1,__zpabi_foo__f_0,__zpabi_foo__f_1,__zpabi_foo__g_0,__zpabi_foo__g_1 locals=__local_foo__0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> foo
+; item main section=.text local=false zero=false into=foo
 ; item foo section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-foo:
-   SUBROUTINE
-
-   LDA   __zpabi_foo__g_0
-   CLC
-   ADC   #$01
-   TAY
-   LDA   __zpabi_foo__g_1
-   ADC   #$00
-   TAX
-   TYA
-   RTS
 
 main:
    SUBROUTINE
@@ -57,4 +44,16 @@ main:
    STA   __zpabi_foo__g_1
    LDX   #$00
    TXA
-   JMP   foo
+
+foo:
+   SUBROUTINE
+
+   LDA   __zpabi_foo__g_0
+   CLC
+   ADC   #$01
+   TAY
+   LDA   __zpabi_foo__g_1
+   ADC   #$00
+   TAX
+   TYA
+   RTS

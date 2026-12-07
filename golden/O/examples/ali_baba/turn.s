@@ -484,11 +484,11 @@ WAIT	EQU	$FCA8
 ; call set_state_fight -> set_char_state
 ; item run_chain section=.text local=false zero=false
 ; item move_loop section=.text local=true zero=false
-; item commit_move section=.text local=false zero=false
+; item commit_move section=.text local=false zero=false into=reset_turn_pos
 ; item reset_turn_pos section=.text local=false zero=false
-; item set_state_fight section=.text local=true zero=false
-; item check_and_restrict section=.text local=true zero=false
+; item set_state_fight section=.text local=true zero=false into=set_char_state
 ; item set_char_state section=.text local=false zero=false
+; item check_and_restrict section=.text local=true zero=false
 ; item clear_restricted section=.text local=false zero=false
 ; item set_restricted section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
@@ -913,7 +913,6 @@ commit_move:
    JSR   render_font_char
    LDA   #$16
    STA   TURN_TUNE_GUARD
-   JMP   reset_turn_pos
 
 reset_turn_pos:
    SUBROUTINE
@@ -940,7 +939,17 @@ set_state_fight:
    SUBROUTINE
 
    LDA   #$01
-   JMP   set_char_state
+
+set_char_state:
+   SUBROUTINE
+
+   STA   __local_set_char_state__state
+   LDY   #$0F
+   LDA   (ENTITY_PTR),Y
+   AND   #$FC
+   ORA   __local_set_char_state__state
+   STA   (ENTITY_PTR),Y
+   RTS
 
 check_and_restrict:
    SUBROUTINE
@@ -955,17 +964,6 @@ check_and_restrict:
    BNE   .if_end@55
    JSR   set_restricted
 .if_end@55:
-   RTS
-
-set_char_state:
-   SUBROUTINE
-
-   STA   __local_set_char_state__state
-   LDY   #$0F
-   LDA   (ENTITY_PTR),Y
-   AND   #$FC
-   ORA   __local_set_char_state__state
-   STA   (ENTITY_PTR),Y
    RTS
 
 clear_restricted:

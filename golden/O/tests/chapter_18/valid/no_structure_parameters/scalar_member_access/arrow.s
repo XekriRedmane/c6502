@@ -108,17 +108,17 @@ __local_test_exp_result_member__s2	EQU	$B5
 ; call test_static -> accept_params
 ; call test_static -> get_double
 ; item get_double section=.text local=false zero=false
-; item accept_params section=.text local=false zero=false
+; item accept_params section=.text local=false zero=false into=accept_params@tail1
 ; item accept_params@tail1 section=.text local=true zero=false
-; item test_auto section=.text local=false zero=false
+; item test_auto section=.text local=false zero=false into=test_auto@tail0
+; item test_auto@tail0 section=.text local=true zero=false into=test_auto@tail0@tail2
+; item test_auto@tail0@tail2 section=.text local=true zero=false
 ; item test_auto@run5 section=.text local=true zero=false
 ; item test_auto@run4 section=.text local=true zero=false
 ; item test_auto@run3 section=.text local=true zero=false
 ; item test_auto@run2 section=.text local=true zero=false
 ; item test_auto@run1 section=.text local=true zero=false
 ; item test_auto@run0 section=.text local=true zero=false
-; item test_auto@tail0 section=.text local=true zero=false
-; item test_auto@tail0@tail2 section=.text local=true zero=false
 ; item test_static section=.text local=false zero=false
 ; item test_exp_result_member section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -153,8 +153,6 @@ get_double:
 
 accept_params:
    SUBROUTINE
-
-   JMP   accept_params@tail1
 
 accept_params@tail1:
    SUBROUTINE
@@ -487,7 +485,20 @@ test_auto:
    JSR   accept_params
    STX   __local_test_auto__0
    ORA   __local_test_auto__0
-   JMP   test_auto@tail0
+
+test_auto@tail0:
+   SUBROUTINE
+
+   BNE   .if_end@26
+   JMP   accept_params@tail1
+.if_end@26:
+
+test_auto@tail0@tail2:
+   SUBROUTINE
+
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 test_auto@run5:
    SUBROUTINE
@@ -568,21 +579,6 @@ test_auto@run0:
    STA   __zpabi_accept_params__l_cast_6
    LDA   HARGS+11
    STA   __zpabi_accept_params__l_cast_7
-   RTS
-
-test_auto@tail0:
-   SUBROUTINE
-
-   BNE   .if_end@26
-   JMP   accept_params@tail1
-.if_end@26:
-   JMP   test_auto@tail0@tail2
-
-test_auto@tail0@tail2:
-   SUBROUTINE
-
-   LDX   #$00
-   LDA   #$01
    RTS
 
 test_static:

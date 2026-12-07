@@ -42,8 +42,8 @@ __local_test_binary__arg2_0	EQU	$87
 ; item test_jnz section=.text local=false zero=false
 ; item test_binary section=.text local=false zero=false
 ; item test_unary section=.text local=false zero=false
+; item test_funcall section=.text local=false zero=false into=f
 ; item f section=.text local=false zero=false
-; item test_funcall section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item main@run3 section=.text local=true zero=false
 ; item main@run2 section=.text local=true zero=false
@@ -159,17 +159,6 @@ test_unary:
    TYA
    RTS
 
-f:
-   SUBROUTINE
-
-   STA   __local_f__arg
-   INC   __local_f__arg
-   BNE   .inc_done@0
-   INX
-.inc_done@0:
-   LDA   __local_f__arg
-   RTS
-
 test_funcall:
    SUBROUTINE
 
@@ -183,7 +172,17 @@ test_funcall:
    LDA   #$07
    LDX   #$00
 .if_end@10:
-   JMP   f
+
+f:
+   SUBROUTINE
+
+   STA   __local_f__arg
+   INC   __local_f__arg
+   BNE   .inc_done@0
+   INX
+.inc_done@0:
+   LDA   __local_f__arg
+   RTS
 
 main:
    SUBROUTINE

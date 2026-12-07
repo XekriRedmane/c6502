@@ -28,11 +28,42 @@ __local_check__v1	EQU	$95
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__v1 indirect=false in_cycle=false param_regs=,,,Y,,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
-; item check section=.text local=false zero=false
 ; item check@run0 section=.text local=true zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=check
+; item check section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=22
 ; @zp-link-meta-end
+
+check@run0:
+   SUBROUTINE
+
+   LDA   #$00
+   SBC   #$00
+   LDA   #$00
+   SBC   #$00
+   RTS
+
+main:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   __zpabi_check__v0_1
+   STA   __zpabi_check__v0_2
+   STA   __zpabi_check__v3_0
+   STA   __zpabi_check__v3_1
+   LDA   #$80
+   STA   __zpabi_check__v2
+   LDA   #$FF
+   STA   __zpabi_check__v4_0
+   STA   __zpabi_check__v4_1
+   LDA   #$09
+   STA   __zpabi_check__v5_0
+   LDA   #$96
+   STA   __zpabi_check__v5_1
+   LDA   #$01
+   STA   __zpabi_check__v0_0
+   STA   __zpabi_check__v5_2
+   LDY   #$00
 
 check:
    SUBROUTINE
@@ -284,35 +315,3 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-
-check@run0:
-   SUBROUTINE
-
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   SBC   #$00
-   RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   __zpabi_check__v0_1
-   STA   __zpabi_check__v0_2
-   STA   __zpabi_check__v3_0
-   STA   __zpabi_check__v3_1
-   LDA   #$80
-   STA   __zpabi_check__v2
-   LDA   #$FF
-   STA   __zpabi_check__v4_0
-   STA   __zpabi_check__v4_1
-   LDA   #$09
-   STA   __zpabi_check__v5_0
-   LDA   #$96
-   STA   __zpabi_check__v5_1
-   LDA   #$01
-   STA   __zpabi_check__v0_0
-   STA   __zpabi_check__v5_2
-   LDY   #$00
-   JMP   check

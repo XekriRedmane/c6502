@@ -66,7 +66,7 @@ __local_rec__4	EQU	$B9
 ; call rec -> rec saved
 ; item rec section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
-; item f1 section=.text local=false zero=false
+; item f1 section=.text local=false zero=false into=f1@tail0
 ; item f1@tail0 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -446,7 +446,6 @@ f1:
    ORA   g0+2
    ORA   g0+1
    ORA   g0
-   JMP   f1@tail0
 
 f1@tail0:
    SUBROUTINE

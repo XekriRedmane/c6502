@@ -143,8 +143,8 @@ TEST_CASE("inline_string: a call under a case or default label followed by retur
                                     "}\n"
                                     "int main(void) { pick(1, \"A\"); return out[0]; }\n");
   const auto pick = suite::function_body(text, "pick");
-  CHECK(has_line(pick, "JMP say"));
-  CHECK(has_line(pick, "JMP shout"));
+  CHECK(suite::tail_calls(text, "pick", "say"));
+  CHECK(suite::tail_calls(text, "pick", "shout"));
   CHECK_FALSE(has_line(pick, "JSR inline_str_ret"));
   // A call that ends the last case of a switch that ends the function is
   // its last action too, though the switch's break label, where the
@@ -187,11 +187,11 @@ TEST_CASE("inline_string: a call that ends a branch of an if at the end passes t
                                     "}\n"
                                     "int main(void) { only(1, \"A\"); both(0, \"B\"); return out[0]; }\n");
   const auto only = suite::function_body(text, "only");
-  CHECK(has_line(only, "JMP say"));
+  CHECK(suite::tail_calls(text, "only", "say"));
   CHECK(has_line(only, "JSR inline_str_ret"));
   const auto both = suite::function_body(text, "both");
-  CHECK(has_line(both, "JMP say"));
-  CHECK(has_line(both, "JMP shout"));
+  CHECK(suite::tail_calls(text, "both", "say"));
+  CHECK(suite::tail_calls(text, "both", "shout"));
   CHECK_FALSE(has_line(both, "JSR inline_str_ret"));
 }
 
@@ -252,10 +252,11 @@ TEST_CASE("inline_string: the other parameters take A, X, and Y as if the string
   CHECK(has_line(main_body, "JSR at"));
   CHECK(has_line(main_body, "DC.B $5A, $00"));
   // `at` reads `s` only to pass it on, so it doesn't call
-  // `inline_str_arg`, and passes the string on with a JMP.
+  // `inline_str_arg`, and passes the string on by running on into `say`,
+  // which leaves the return address where `say` reads it.
   const auto at = suite::function_body(text, "at");
   CHECK_FALSE(has_line(at, "JSR inline_str_arg"));
-  CHECK(at.back() == "JMP say");
+  CHECK(suite::tail_calls(text, "at", "say"));
 }
 
 TEST_CASE("inline_string: a call before the return moves the return address first and becomes a JMP") {
@@ -275,7 +276,7 @@ TEST_CASE("inline_string: a call before the return moves the return address firs
   CHECK(has_line(tail, "JSR say"));
   const auto tail2 = suite::function_body(text, "tail2");
   CHECK(has_line(tail2, "JSR inline_str_ret"));
-  CHECK(tail2.back() == "JMP last");
+  CHECK(suite::tail_calls(text, "tail2", "last"));
 }
 
 TEST_CASE("inline_string: a call of a noreturn function stays a JSR with its string") {

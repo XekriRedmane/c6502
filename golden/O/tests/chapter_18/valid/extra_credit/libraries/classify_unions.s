@@ -908,14 +908,14 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; call test_has_two_unions -> strcmp
 ; call test_lotsa_chars -> strcmp
 ; call test_uneven_union_array -> strcmp
-; item test_one_double section=.text local=false zero=false
+; item test_one_double section=.text local=false zero=false into=test_one_double@tail1
 ; item test_one_double@tail1 section=.text local=true zero=false
-; item test_one_double@tail0 section=.text local=true zero=false
 ; item test_has_union_with_double section=.text local=false zero=false
-; item test_has_struct_with_double section=.text local=false zero=false
+; item test_has_struct_with_double section=.text local=false zero=false into=test_one_double@tail0
+; item test_one_double@tail0 section=.text local=true zero=false
 ; item test_one_int section=.text local=false zero=false
 ; item test_one_int_nested section=.text local=false zero=false
-; item test_char_int_mixed section=.text local=false zero=false
+; item test_char_int_mixed section=.text local=false zero=false into=test_char_int_mixed@tail2
 ; item test_char_int_mixed@tail2 section=.text local=true zero=false
 ; item test_has_union section=.text local=false zero=false
 ; item test_has_struct_with_ints section=.text local=false zero=false
@@ -1015,19 +1015,11 @@ test_one_double:
    BNE   .and_false@0
    JMP   test_one_double@tail0
 .and_false@0:
-   JMP   test_one_double@tail1
 
 test_one_double@tail1:
    SUBROUTINE
 
    LDA   #$00
-   LDX   #$00
-   RTS
-
-test_one_double@tail0:
-   SUBROUTINE
-
-   LDA   #$01
    LDX   #$00
    RTS
 
@@ -1194,7 +1186,13 @@ test_has_struct_with_double:
    BEQ   .lb_skip@0
    JMP   .and_false@4
 .lb_skip@0:
-   JMP   test_one_double@tail0
+
+test_one_double@tail0:
+   SUBROUTINE
+
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 test_one_int:
    SUBROUTINE
@@ -1341,7 +1339,6 @@ test_char_int_mixed:
    LDX   #>__zpabi_test_char_int_mixed__u_0
    LDA   #<__zpabi_test_char_int_mixed__u_0
    JSR   strcmp
-   JMP   test_char_int_mixed@tail2
 
 test_char_int_mixed@tail2:
    SUBROUTINE

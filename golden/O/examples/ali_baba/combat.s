@@ -592,32 +592,33 @@ WAIT	EQU	$FCA8
 ; item check_encounter@run3 section=.text local=true zero=false
 ; item find_mob_at_same_pos section=.text local=true zero=false
 ; item check_hostile section=.text local=false zero=false
-; item check_adjacent_threats section=.text local=false zero=false
 ; item sum_hostile_at_pos section=.text local=true zero=false
-; item check_threats_here section=.text local=false zero=false
+; item check_threats_here section=.text local=false zero=false into=check_adjacent_threats
+; item check_adjacent_threats section=.text local=false zero=false
 ; item check_threats_here@run4 section=.text local=true zero=false
 ; item next_colocated_mob section=.text local=true zero=false
 ; item pick_random_member section=.text local=false zero=false
 ; item check_attack_eligible section=.text local=false zero=false
-; item apply_damage section=.text local=true zero=false
-; item apply_damage_to_current section=.text local=false zero=false
 ; item auto_heal section=.text local=false zero=false
 ; item auto_heal@run0 section=.text local=true zero=false
 ; item enter_combat_state section=.text local=false zero=false
-; item start_combat section=.text local=false zero=false
-; item attack_right section=.text local=false zero=false
-; item attack_left section=.text local=false zero=false
-; item attack_up section=.text local=false zero=false
-; item attack_down section=.text local=false zero=false
+; item start_combat section=.text local=false zero=false into=resolve_attack
+; item resolve_attack section=.text local=false zero=false
+; item attack_right section=.text local=false zero=false into=attack_left
+; item attack_left section=.text local=false zero=false into=attack_up
+; item attack_up section=.text local=false zero=false into=attack_down
+; item attack_down section=.text local=false zero=false into=find_attack_target
 ; item find_attack_target section=.text local=false zero=false
 ; item init_attack_display section=.text local=false zero=false
 ; item select_someone_else section=.text local=false zero=false
-; item resolve_attack section=.text local=false zero=false
 ; item resolve_attack@run6 section=.text local=true zero=false
 ; item resolve_attack@run5 section=.text local=true zero=false
 ; item calc_combat_strength section=.text local=true zero=false
 ; item map_value_to_string section=.text local=true zero=false
-; item player_attack section=.text local=true zero=false
+; item player_attack section=.text local=true zero=false into=event_prng_check
+; item event_prng_check section=.text local=true zero=false into=apply_damage_to_current
+; item apply_damage_to_current section=.text local=false zero=false into=apply_damage
+; item apply_damage section=.text local=true zero=false
 ; item player_attack@tail0 section=.text local=true zero=false
 ; item process_entity_script section=.text local=true zero=false
 ; item get_entity_threat section=.text local=true zero=false
@@ -627,10 +628,9 @@ WAIT	EQU	$FCA8
 ; item handle_encounter@run1 section=.text local=true zero=false
 ; item show_locked_msg section=.text local=false zero=false
 ; item handle_event_slot section=.text local=false zero=false
-; item event_prng_check section=.text local=true zero=false
 ; item handle_mob_encounter section=.text local=false zero=false
+; item modify_current_stats section=.text local=false zero=false into=modify_char_stats
 ; item modify_char_stats section=.text local=true zero=false
-; item modify_current_stats section=.text local=false zero=false
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=
@@ -800,48 +800,6 @@ check_hostile:
    CLC
    RTS
 
-check_adjacent_threats:
-   SUBROUTINE
-
-   STA   __local_check_adjacent_threats__pos
-   STA   ADJACENT_POS
-   LDY   #$00
-   STY   ADJACENT_THREAT
-   ORA   #$00
-   BEQ   .check_adjacent_threats@cthread@0
-   SEC
-   SBC   #$01
-   JSR   sum_hostile_at_pos
-   LDA   __local_check_adjacent_threats__pos
-   CMP   #$C7
-   BEQ   .vthread@0
-.check_adjacent_threats@cthread@0:
-   CLC
-   ADC   #$01
-   JSR   sum_hostile_at_pos
-   LDA   __local_check_adjacent_threats__pos
-   CMP   #$14
-   BCC   .vthread@1
-.vthread@0:
-   SEC
-   SBC   #$14
-   JSR   sum_hostile_at_pos
-   LDA   __local_check_adjacent_threats__pos
-.vthread@1:
-   CMP   #$B4
-   BCS   .if_end@17
-   ADC   #$14
-   JSR   sum_hostile_at_pos
-.if_end@17:
-   LDY   #$05
-   LDA   (ENTITY_PTR),Y
-   LSR
-   AND   #$0F
-   CMP   ADJACENT_THREAT
-   LDA   #$00
-   ROL
-   RTS
-
 sum_hostile_at_pos:
    SUBROUTINE
 
@@ -883,7 +841,48 @@ check_threats_here:
 
    JSR   check_threats_here@run4
    JSR   colrow_to_pos
-   JMP   check_adjacent_threats
+
+check_adjacent_threats:
+   SUBROUTINE
+
+   STA   __local_check_adjacent_threats__pos
+   STA   ADJACENT_POS
+   LDY   #$00
+   STY   ADJACENT_THREAT
+   ORA   #$00
+   BEQ   .check_adjacent_threats@cthread@0
+   SEC
+   SBC   #$01
+   JSR   sum_hostile_at_pos
+   LDA   __local_check_adjacent_threats__pos
+   CMP   #$C7
+   BEQ   .vthread@0
+.check_adjacent_threats@cthread@0:
+   CLC
+   ADC   #$01
+   JSR   sum_hostile_at_pos
+   LDA   __local_check_adjacent_threats__pos
+   CMP   #$14
+   BCC   .vthread@1
+.vthread@0:
+   SEC
+   SBC   #$14
+   JSR   sum_hostile_at_pos
+   LDA   __local_check_adjacent_threats__pos
+.vthread@1:
+   CMP   #$B4
+   BCS   .if_end@17
+   ADC   #$14
+   JSR   sum_hostile_at_pos
+.if_end@17:
+   LDY   #$05
+   LDA   (ENTITY_PTR),Y
+   LSR
+   AND   #$0F
+   CMP   ADJACENT_THREAT
+   LDA   #$00
+   ROL
+   RTS
 
 check_threats_here@run4:
    SUBROUTINE
@@ -966,151 +965,6 @@ check_attack_eligible:
    BCC   .loop@6_start
    RTS
 
-apply_damage:
-   SUBROUTINE
-
-   STA   __local_apply_damage__rec
-   STX   __local_apply_damage__1
-   TYA
-   AND   #$1F
-   PHA
-   STA   DAMAGE_AMOUNT
-   JSR   set_cursor_row21
-   PLA
-   ORA   #$01
-   TAX
-   LDA   #$00
-   STA   __local_apply_damage__damage
-   BEQ   .stdbit_test@32
-.stdbit_body@31:
-   TXA
-   LSR
-   TAX
-   INC   __local_apply_damage__damage
-.stdbit_test@32:
-   TXA
-   BNE   .stdbit_body@31
-   LDA   #$03
-   CLC
-   ADC   __local_apply_damage__damage
-   JSR   display_message
-   LDX   DAMAGE_AMOUNT
-   LDA   #$02
-   JSR   tune_player
-   LDY   #$06
-   LDA   (__local_apply_damage__rec),Y
-   STA   __local_apply_damage__0
-   AND   #$3F
-   STA   __local_apply_damage__damage
-   LDA   DAMAGE_AMOUNT
-   CMP   __local_apply_damage__damage
-   BCS   .if_end@33
-   LDA   __local_apply_damage__damage
-   SEC
-   SBC   DAMAGE_AMOUNT
-   STA   __local_apply_damage__tune
-   STA   DAMAGE_AMOUNT
-   LDA   __local_apply_damage__0
-   AND   #$C0
-   ORA   __local_apply_damage__tune
-   STA   (__local_apply_damage__rec),Y
-   JSR   set_cursor_row21
-   LDA   __local_apply_damage__tune
-   CMP   #$03
-   BCS   .if_end@34
-   LDY   #$0F
-   LDA   (__local_apply_damage__rec),Y
-   AND   #$F8
-   ORA   #$04
-   STA   (__local_apply_damage__rec),Y
-.if_end@34:
-   LDX   __local_apply_damage__1
-   LDA   __local_apply_damage__rec
-   JSR   print_entity_name
-   LDA   __local_apply_damage__tune
-   CMP   #$03
-   BCS   .cond_else@35
-   LDA   #$09
-   BNE   .cond_end@36
-.cond_else@35:
-   CMP   #$08
-   BCS   .cond_else@37
-   LDA   #$0A
-   BNE   .cond_end@38
-.cond_else@37:
-   LDA   #$0B
-.cond_end@38:
-.cond_end@36:
-   JMP   display_message
-.if_end@33:
-   LDY   #$04
-   LDA   (__local_apply_damage__rec),Y
-   CMP   #$15
-   BCS   .apply_damage@ssa_block@6
-   LDA   #$04
-   BNE   .if_end@39
-.apply_damage@ssa_block@6:
-   LDY   #$0F
-   LDA   (__local_apply_damage__rec),Y
-   ORA   #$10
-   STA   (__local_apply_damage__rec),Y
-   LDA   #$05
-.if_end@39:
-   STA   __local_apply_damage__tune
-   LDX   __local_apply_damage__1
-   LDA   __local_apply_damage__rec
-   JSR   print_entity_name
-   LDA   #$03
-   JSR   random_in_range
-   BEQ   .cond_else@40
-   LDA   #$0E
-   BNE   .cond_end@41
-.cond_else@40:
-   LDA   #$02
-   JSR   random_in_range
-   CLC
-   ADC   #$27
-.cond_end@41:
-   JSR   display_message
-   LDX   #$00
-   LDA   __local_apply_damage__tune
-   JSR   tune_player
-   LDA   #$00
-   STA   ACTIVE_CHAR
-   LDA   CURRENT_PLAYER
-   STA   SOURCE_CHAR
-   LDX   __local_apply_damage__1
-   LDA   __local_apply_damage__rec
-   JSR   reorder_char
-   LDY   #$0D
-   LDA   (__local_apply_damage__rec),Y
-   STA   __zpabi_modify_char_stats__amount_0
-   INY
-   LDA   (__local_apply_damage__rec),Y
-   STA   __zpabi_modify_char_stats__amount_1
-   LDA   __local_apply_damage__rec
-   LDX   __local_apply_damage__1
-   LDY   #$00
-   JSR   modify_char_stats
-   LDY   #$03
-   LDA   (__local_apply_damage__rec),Y
-   LDX   __zpabi_modify_char_stats__amount_0
-   STX   __zpabi_update_event_list__value_0
-   LDX   __zpabi_modify_char_stats__amount_1
-   STX   __zpabi_update_event_list__value_1
-   JSR   update_event_list
-   LDY   #$03
-   LDA   (__local_apply_damage__rec),Y
-   JMP   draw_char_at_pos
-
-apply_damage_to_current:
-   SUBROUTINE
-
-   TAY
-   LDA   ENTITY_PTR
-   LDX   ENTITY_PTR+1
-   JMP   apply_damage
-
 auto_heal:
    SUBROUTINE
 
@@ -1191,113 +1045,6 @@ start_combat:
    STA   MOB_PTR+1
    LDA   #$00
    STA   IS_PLAYER_TURN
-   JMP   resolve_attack
-
-attack_right:
-   SUBROUTINE
-
-   INC   CURRENT_COL
-   BMI   .if_end@49
-   JMP   find_attack_target
-.if_end@49:
-   JMP   attack_left
-
-attack_left:
-   SUBROUTINE
-
-   DEC   CURRENT_COL
-   BMI   .if_end@50
-   JMP   find_attack_target
-.if_end@50:
-   JMP   attack_up
-
-attack_up:
-   SUBROUTINE
-
-   DEC   CURRENT_ROW
-   BMI   .if_end@51
-   JMP   find_attack_target
-.if_end@51:
-   JMP   attack_down
-
-attack_down:
-   SUBROUTINE
-
-   INC   CURRENT_ROW
-   JMP   find_attack_target
-
-find_attack_target:
-   SUBROUTINE
-
-   JSR   check_threats_here@run4
-   JSR   colrow_to_pos
-   JSR   find_entity_at_pos
-   STA   __local_find_attack_target__1
-   TXA
-   BMI   .if_else@53
-   LDA   #$01
-   STA   IS_PLAYER_TURN
-   LDA   __local_find_attack_target__1
-   STA   MOB_PTR
-   STX   MOB_PTR+1
-   JMP   .if_end@52
-.if_else@53:
-   LDA   #$00
-   STA   IS_PLAYER_TURN
-   LDA   __local_find_attack_target__1
-   JSR   check_encounter@run3
-   JSR   find_mob_at_same_pos
-   BEQ   .if_end@54
-   JSR   next_colocated_mob
-   JSR   next_colocated_mob
-   BEQ   .if_end@55
-   LDA   #$1C
-   RTS
-.if_end@55:
-.if_end@54:
-.if_end@52:
-   JSR   resolve_attack
-   LDA   #$00
-   RTS
-
-init_attack_display:
-   SUBROUTINE
-
-   LDY   #$00
-   LDA   (MOB_PTR),Y
-   STA   __local_init_attack_display__2
-   INY
-   LDA   (MOB_PTR),Y
-   STA   __local_init_attack_display__3
-   DEY
-   LDA   (__local_init_attack_display__2),Y
-   CLC
-   ADC   #$FF
-   STA   __local_init_attack_display__1
-   LDX   #$01
-.init_attack_display@rot@1:
-   LDA   __local_init_attack_display__1
-   BMI   .cond_else@56
-   TXA
-   TAY
-   LDA   (__local_init_attack_display__2),Y
-   JMP   .cond_end@57
-.cond_else@56:
-   LDA   #$20
-.cond_end@57:
-   STA   S_ATTACK_TARGET+7,X
-   INX
-   DEC   __local_init_attack_display__1
-   CPX   #$15
-   BCC   .init_attack_display@rot@1
-   RTS
-
-select_someone_else:
-   SUBROUTINE
-
-   JSR   next_colocated_mob
-   LDA   #$1C
-   RTS
 
 resolve_attack:
    SUBROUTINE
@@ -1493,6 +1240,108 @@ resolve_attack:
    CLC
    ADC   #$02
    JMP   display_message
+
+attack_right:
+   SUBROUTINE
+
+   INC   CURRENT_COL
+   BMI   .if_end@49
+   JMP   find_attack_target
+.if_end@49:
+
+attack_left:
+   SUBROUTINE
+
+   DEC   CURRENT_COL
+   BMI   .if_end@50
+   JMP   find_attack_target
+.if_end@50:
+
+attack_up:
+   SUBROUTINE
+
+   DEC   CURRENT_ROW
+   BMI   .if_end@51
+   JMP   find_attack_target
+.if_end@51:
+
+attack_down:
+   SUBROUTINE
+
+   INC   CURRENT_ROW
+
+find_attack_target:
+   SUBROUTINE
+
+   JSR   check_threats_here@run4
+   JSR   colrow_to_pos
+   JSR   find_entity_at_pos
+   STA   __local_find_attack_target__1
+   TXA
+   BMI   .if_else@53
+   LDA   #$01
+   STA   IS_PLAYER_TURN
+   LDA   __local_find_attack_target__1
+   STA   MOB_PTR
+   STX   MOB_PTR+1
+   JMP   .if_end@52
+.if_else@53:
+   LDA   #$00
+   STA   IS_PLAYER_TURN
+   LDA   __local_find_attack_target__1
+   JSR   check_encounter@run3
+   JSR   find_mob_at_same_pos
+   BEQ   .if_end@54
+   JSR   next_colocated_mob
+   JSR   next_colocated_mob
+   BEQ   .if_end@55
+   LDA   #$1C
+   RTS
+.if_end@55:
+.if_end@54:
+.if_end@52:
+   JSR   resolve_attack
+   LDA   #$00
+   RTS
+
+init_attack_display:
+   SUBROUTINE
+
+   LDY   #$00
+   LDA   (MOB_PTR),Y
+   STA   __local_init_attack_display__2
+   INY
+   LDA   (MOB_PTR),Y
+   STA   __local_init_attack_display__3
+   DEY
+   LDA   (__local_init_attack_display__2),Y
+   CLC
+   ADC   #$FF
+   STA   __local_init_attack_display__1
+   LDX   #$01
+.init_attack_display@rot@1:
+   LDA   __local_init_attack_display__1
+   BMI   .cond_else@56
+   TXA
+   TAY
+   LDA   (__local_init_attack_display__2),Y
+   JMP   .cond_end@57
+.cond_else@56:
+   LDA   #$20
+.cond_end@57:
+   STA   S_ATTACK_TARGET+7,X
+   INX
+   DEC   __local_init_attack_display__1
+   CPX   #$15
+   BCC   .init_attack_display@rot@1
+   RTS
+
+select_someone_else:
+   SUBROUTINE
+
+   JSR   next_colocated_mob
+   LDA   #$1C
+   RTS
 
 resolve_attack@run6:
    SUBROUTINE
@@ -1742,7 +1591,173 @@ player_attack:
 .if_end@98:
    LDA   #$12
    JSR   display_message
-   JMP   event_prng_check
+
+event_prng_check:
+   SUBROUTINE
+
+   JSR   step_prng
+   CMP   #$14
+   BCC   .if_end@147
+   RTS
+.if_end@147:
+   JSR   set_cursor_row21
+   LDA   #$11
+   JSR   display_message
+   JSR   set_restricted
+   JSR   print_mob_name
+   JSR   delay_with_animation
+   JSR   step_prng
+   AND   #$40
+   BEQ   .cond_else@148
+   LDA   #$02
+   BNE   .cond_end@149
+.cond_else@148:
+   LDA   #$01
+.cond_end@149:
+
+apply_damage_to_current:
+   SUBROUTINE
+
+   TAY
+   LDA   ENTITY_PTR
+   LDX   ENTITY_PTR+1
+
+apply_damage:
+   SUBROUTINE
+
+   STA   __local_apply_damage__rec
+   STX   __local_apply_damage__1
+   TYA
+   AND   #$1F
+   PHA
+   STA   DAMAGE_AMOUNT
+   JSR   set_cursor_row21
+   PLA
+   ORA   #$01
+   TAX
+   LDA   #$00
+   STA   __local_apply_damage__damage
+   BEQ   .stdbit_test@32
+.stdbit_body@31:
+   TXA
+   LSR
+   TAX
+   INC   __local_apply_damage__damage
+.stdbit_test@32:
+   TXA
+   BNE   .stdbit_body@31
+   LDA   #$03
+   CLC
+   ADC   __local_apply_damage__damage
+   JSR   display_message
+   LDX   DAMAGE_AMOUNT
+   LDA   #$02
+   JSR   tune_player
+   LDY   #$06
+   LDA   (__local_apply_damage__rec),Y
+   STA   __local_apply_damage__0
+   AND   #$3F
+   STA   __local_apply_damage__damage
+   LDA   DAMAGE_AMOUNT
+   CMP   __local_apply_damage__damage
+   BCS   .if_end@33
+   LDA   __local_apply_damage__damage
+   SEC
+   SBC   DAMAGE_AMOUNT
+   STA   __local_apply_damage__tune
+   STA   DAMAGE_AMOUNT
+   LDA   __local_apply_damage__0
+   AND   #$C0
+   ORA   __local_apply_damage__tune
+   STA   (__local_apply_damage__rec),Y
+   JSR   set_cursor_row21
+   LDA   __local_apply_damage__tune
+   CMP   #$03
+   BCS   .if_end@34
+   LDY   #$0F
+   LDA   (__local_apply_damage__rec),Y
+   AND   #$F8
+   ORA   #$04
+   STA   (__local_apply_damage__rec),Y
+.if_end@34:
+   LDX   __local_apply_damage__1
+   LDA   __local_apply_damage__rec
+   JSR   print_entity_name
+   LDA   __local_apply_damage__tune
+   CMP   #$03
+   BCS   .cond_else@35
+   LDA   #$09
+   BNE   .cond_end@36
+.cond_else@35:
+   CMP   #$08
+   BCS   .cond_else@37
+   LDA   #$0A
+   BNE   .cond_end@38
+.cond_else@37:
+   LDA   #$0B
+.cond_end@38:
+.cond_end@36:
+   JMP   display_message
+.if_end@33:
+   LDY   #$04
+   LDA   (__local_apply_damage__rec),Y
+   CMP   #$15
+   BCS   .apply_damage@ssa_block@6
+   LDA   #$04
+   BNE   .if_end@39
+.apply_damage@ssa_block@6:
+   LDY   #$0F
+   LDA   (__local_apply_damage__rec),Y
+   ORA   #$10
+   STA   (__local_apply_damage__rec),Y
+   LDA   #$05
+.if_end@39:
+   STA   __local_apply_damage__tune
+   LDX   __local_apply_damage__1
+   LDA   __local_apply_damage__rec
+   JSR   print_entity_name
+   LDA   #$03
+   JSR   random_in_range
+   BEQ   .cond_else@40
+   LDA   #$0E
+   BNE   .cond_end@41
+.cond_else@40:
+   LDA   #$02
+   JSR   random_in_range
+   CLC
+   ADC   #$27
+.cond_end@41:
+   JSR   display_message
+   LDX   #$00
+   LDA   __local_apply_damage__tune
+   JSR   tune_player
+   LDA   #$00
+   STA   ACTIVE_CHAR
+   LDA   CURRENT_PLAYER
+   STA   SOURCE_CHAR
+   LDX   __local_apply_damage__1
+   LDA   __local_apply_damage__rec
+   JSR   reorder_char
+   LDY   #$0D
+   LDA   (__local_apply_damage__rec),Y
+   STA   __zpabi_modify_char_stats__amount_0
+   INY
+   LDA   (__local_apply_damage__rec),Y
+   STA   __zpabi_modify_char_stats__amount_1
+   LDA   __local_apply_damage__rec
+   LDX   __local_apply_damage__1
+   LDY   #$00
+   JSR   modify_char_stats
+   LDY   #$03
+   LDA   (__local_apply_damage__rec),Y
+   LDX   __zpabi_modify_char_stats__amount_0
+   STX   __zpabi_update_event_list__value_0
+   LDX   __zpabi_modify_char_stats__amount_1
+   STX   __zpabi_update_event_list__value_1
+   JSR   update_event_list
+   LDY   #$03
+   LDA   (__local_apply_damage__rec),Y
+   JMP   draw_char_at_pos
 
 player_attack@tail0:
    SUBROUTINE
@@ -2111,30 +2126,6 @@ handle_event_slot:
    LDA   #$00
    RTS
 
-event_prng_check:
-   SUBROUTINE
-
-   JSR   step_prng
-   CMP   #$14
-   BCC   .if_end@147
-   RTS
-.if_end@147:
-   JSR   set_cursor_row21
-   LDA   #$11
-   JSR   display_message
-   JSR   set_restricted
-   JSR   print_mob_name
-   JSR   delay_with_animation
-   JSR   step_prng
-   AND   #$40
-   BEQ   .cond_else@148
-   LDA   #$02
-   BNE   .cond_end@149
-.cond_else@148:
-   LDA   #$01
-.cond_end@149:
-   JMP   apply_damage_to_current
-
 handle_mob_encounter:
    SUBROUTINE
 
@@ -2221,6 +2212,14 @@ handle_mob_encounter:
    LDA   #$03
    RTS
 
+modify_current_stats:
+   SUBROUTINE
+
+   STA   __zpabi_modify_char_stats__amount_0
+   STX   __zpabi_modify_char_stats__amount_1
+   LDA   ENTITY_PTR
+   LDX   ENTITY_PTR+1
+
 modify_char_stats:
    SUBROUTINE
 
@@ -2305,12 +2304,3 @@ modify_char_stats:
    ORA   STAT_LEVEL_BITS
    STA   (__local_modify_char_stats__rec),Y
    RTS
-
-modify_current_stats:
-   SUBROUTINE
-
-   STA   __zpabi_modify_char_stats__amount_0
-   STX   __zpabi_modify_char_stats__amount_1
-   LDA   ENTITY_PTR
-   LDX   ENTITY_PTR+1
-   JMP   modify_char_stats

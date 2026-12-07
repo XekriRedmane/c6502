@@ -43,8 +43,8 @@ __local_ssum__s_1	EQU	$92
 ; call main -> sfwd
 ; call main -> ssum
 ; call sfwd -> ssum
+; item sfwd section=.text local=false zero=false into=ssum
 ; item ssum section=.text local=false zero=false
-; item sfwd section=.text local=false zero=false
 ; item f2 section=.text local=true zero=false
 ; item ssum@str0 section=.text local=true zero=false merge=true
 ; item sfwd@str0 section=.text local=true zero=false merge=true
@@ -58,6 +58,18 @@ __local_ssum__s_1	EQU	$92
 ; runtime hargs_size=32 hargs_need=20
 ; soft_stack
 ; @zp-link-meta-end
+
+sfwd:
+   SUBROUTINE
+
+   STA   __local_sfwd__k
+   CLC
+   ADC   g0
+   STA   g0
+   BCC   .carry_inc@1
+   INC   g0+1
+.carry_inc@1:
+   LDA   __local_sfwd__k
 
 ssum:
    SUBROUTINE
@@ -101,19 +113,6 @@ ssum:
    LDX   __local_ssum__t_1
    LDA   __local_ssum__t_0
    RTS
-
-sfwd:
-   SUBROUTINE
-
-   STA   __local_sfwd__k
-   CLC
-   ADC   g0
-   STA   g0
-   BCC   .carry_inc@1
-   INC   g0+1
-.carry_inc@1:
-   LDA   __local_sfwd__k
-   JMP   ssum
 
 f2:
    SUBROUTINE

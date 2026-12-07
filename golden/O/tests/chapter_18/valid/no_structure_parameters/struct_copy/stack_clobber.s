@@ -53,15 +53,15 @@ __local_validate_array__3	EQU	$95
 ; call validate_array -> exit
 ; call validate_static -> validate_array
 ; share member=validate_array:__zpabi_validate_array__code_0,__zpabi_validate_array__code_1 member=validate_static:__zpabi_validate_static__code_0,__zpabi_validate_static__code_1 forward=validate_static>validate_array
-; item validate_array section=.text local=false zero=false
 ; item increment_y section=.text local=false zero=false
-; item test_copy section=.text local=false zero=false
-; item test_copy@run0 section=.text local=true zero=false
+; item test_copy section=.text local=false zero=false into=test_copy@tail0
 ; item test_copy@tail0 section=.text local=true zero=false
-; item validate_static section=.text local=false zero=false
-; item test_load section=.text local=false zero=false
-; item test_load@run2 section=.text local=true zero=false
+; item test_copy@run0 section=.text local=true zero=false
+; item validate_static section=.text local=false zero=false into=validate_array
+; item validate_array section=.text local=false zero=false
+; item test_load section=.text local=false zero=false into=test_load@tail1
 ; item test_load@tail1 section=.text local=true zero=false
+; item test_load@run2 section=.text local=true zero=false
 ; item test_store section=.text local=false zero=false
 ; item test_store@run1 section=.text local=true zero=false
 ; item test_copy_from_offset section=.text local=false zero=false
@@ -76,41 +76,6 @@ __local_validate_array__3	EQU	$95
 ; zp ptr size=2 at=auto def=true init=$00,$00 weight=10 local=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-validate_array:
-   SUBROUTINE
-
-   STA   __local_validate_array__char_array
-   STX   __local_validate_array__3
-   LDY   #$00
-   STY   __local_validate_array__i
-.loop@0_start:
-   LDY   __local_validate_array__i
-   LDA   (__local_validate_array__char_array),Y
-   STA   __local_validate_array__2
-   TYA
-   CLC
-   ADC   __zpabi_validate_array__start_0
-   STA   __local_validate_array__1
-   LDA   __zpabi_validate_array__start_1
-   ADC   #$00
-   STA   __local_validate_array__0
-   LDA   #$00
-   CMP   __local_validate_array__0
-   BNE   .jcmp_skip@0
-   LDA   __local_validate_array__2
-   CMP   __local_validate_array__1
-   BEQ   .if_end@0
-.jcmp_skip@0:
-   LDX   __zpabi_validate_array__code_1
-   LDA   __zpabi_validate_array__code_0
-   JSR   exit
-.if_end@0:
-   INC   __local_validate_array__i
-   LDA   __local_validate_array__i
-   CMP   #$03
-   BNE   .loop@0_start
-   RTS
 
 increment_y:
    SUBROUTINE
@@ -172,7 +137,14 @@ test_copy:
    JSR   test_copy@run0
    LDX   #>__local_test_copy__c
    LDA   #<__local_test_copy__c
-   JMP   test_copy@tail0
+
+test_copy@tail0:
+   SUBROUTINE
+
+   JSR   validate_array
+   LDX   #$00
+   TXA
+   RTS
 
 test_copy@run0:
    SUBROUTINE
@@ -183,14 +155,6 @@ test_copy@run0:
    STA   __zpabi_validate_array__code_1
    RTS
 
-test_copy@tail0:
-   SUBROUTINE
-
-   JSR   validate_array
-   LDX   #$00
-   TXA
-   RTS
-
 validate_static:
    SUBROUTINE
 
@@ -198,7 +162,41 @@ validate_static:
    STX   __zpabi_validate_array__start_1
    LDX   #>to_validate
    LDA   #<to_validate
-   JMP   validate_array
+
+validate_array:
+   SUBROUTINE
+
+   STA   __local_validate_array__char_array
+   STX   __local_validate_array__3
+   LDY   #$00
+   STY   __local_validate_array__i
+.loop@0_start:
+   LDY   __local_validate_array__i
+   LDA   (__local_validate_array__char_array),Y
+   STA   __local_validate_array__2
+   TYA
+   CLC
+   ADC   __zpabi_validate_array__start_0
+   STA   __local_validate_array__1
+   LDA   __zpabi_validate_array__start_1
+   ADC   #$00
+   STA   __local_validate_array__0
+   LDA   #$00
+   CMP   __local_validate_array__0
+   BNE   .jcmp_skip@0
+   LDA   __local_validate_array__2
+   CMP   __local_validate_array__1
+   BEQ   .if_end@0
+.jcmp_skip@0:
+   LDX   __zpabi_validate_array__code_1
+   LDA   __zpabi_validate_array__code_0
+   JSR   exit
+.if_end@0:
+   INC   __local_validate_array__i
+   LDA   __local_validate_array__i
+   CMP   #$03
+   BNE   .loop@0_start
+   RTS
 
 test_load:
    SUBROUTINE
@@ -230,15 +228,6 @@ test_load:
    STA   __zpabi_validate_static__code_0
    JSR   test_load@run2
    LDA   #$03
-   JMP   test_load@tail1
-
-test_load@run2:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   __zpabi_validate_static__code_1
-   LDX   #$00
-   RTS
 
 test_load@tail1:
    SUBROUTINE
@@ -246,6 +235,14 @@ test_load@tail1:
    JSR   validate_static
    LDX   #$00
    TXA
+   RTS
+
+test_load@run2:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   __zpabi_validate_static__code_1
+   LDX   #$00
    RTS
 
 test_store:

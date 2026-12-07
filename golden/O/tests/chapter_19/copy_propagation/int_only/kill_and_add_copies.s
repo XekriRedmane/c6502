@@ -16,8 +16,8 @@ __local_target__param_1	EQU	$84
 ; call target -> callee
 ; call target -> set_globvar
 ; item set_globvar section=.text local=false zero=false
+; item target section=.text local=false zero=false into=callee
 ; item callee section=.text local=false zero=false
-; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item globvar section=.bss local=true zero=true
 ; runtime hargs_size=32 hargs_need=0
@@ -32,18 +32,6 @@ set_globvar:
    TXA
    RTS
 
-callee:
-   SUBROUTINE
-
-   CLC
-   ADC   __zpabi_callee__b_0
-   TAY
-   TXA
-   ADC   __zpabi_callee__b_1
-   TAX
-   TYA
-   RTS
-
 target:
    SUBROUTINE
 
@@ -56,7 +44,18 @@ target:
    STA   __zpabi_callee__b_1
    LDX   #$00
    LDA   #$0A
-   JMP   callee
+
+callee:
+   SUBROUTINE
+
+   CLC
+   ADC   __zpabi_callee__b_0
+   TAY
+   TXA
+   ADC   __zpabi_callee__b_1
+   TAX
+   TYA
+   RTS
 
 main:
    SUBROUTINE

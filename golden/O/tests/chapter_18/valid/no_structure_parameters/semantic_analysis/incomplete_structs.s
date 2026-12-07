@@ -70,18 +70,18 @@ __local_validate_struct__4	EQU	$8F
 ; call test_use_incomplete_struct_pointers -> use_struct_pointers
 ; call use_struct_pointers -> puts
 ; call validate_incomplete_var -> strcmp
-; item test_block_scope_forward_decl section=.text local=false zero=false
+; item test_block_scope_forward_decl section=.text local=false zero=false into=test_block_scope_forward_decl@tail1
 ; item test_block_scope_forward_decl@tail1 section=.text local=true zero=false
-; item test_block_scope_forward_decl@tail0 section=.text local=true zero=false
-; item test_file_scope_forward_decl section=.text local=false zero=false
+; item test_file_scope_forward_decl section=.text local=false zero=false into=validate_struct
+; item validate_struct section=.text local=false zero=false
 ; item make_struct section=.text local=false zero=false
 ; item make_struct@run1 section=.text local=true zero=false
-; item validate_struct section=.text local=false zero=false
-; item test_incomplete_var section=.text local=false zero=false
+; item test_incomplete_var section=.text local=false zero=false into=validate_incomplete_var
 ; item validate_incomplete_var section=.text local=false zero=false
 ; item print_msg section=.text local=false zero=false
 ; item test_deref_incomplete_var section=.text local=false zero=false
-; item use_struct_pointers section=.text local=false zero=false
+; item use_struct_pointers section=.text local=false zero=false into=test_block_scope_forward_decl@tail0
+; item test_block_scope_forward_decl@tail0 section=.text local=true zero=false
 ; item test_use_incomplete_struct_pointers section=.text local=false zero=false
 ; item test_use_incomplete_struct_pointers@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
@@ -111,7 +111,6 @@ test_block_scope_forward_decl:
 .test_block_scope_forward_decl@jthread@0:
    JMP   test_block_scope_forward_decl@tail0
 .if_end@2:
-   JMP   test_block_scope_forward_decl@tail1
 
 test_block_scope_forward_decl@tail1:
    SUBROUTINE
@@ -120,63 +119,10 @@ test_block_scope_forward_decl@tail1:
    LDA   #$01
    RTS
 
-test_block_scope_forward_decl@tail0:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
-
 test_file_scope_forward_decl:
    SUBROUTINE
 
    JSR   make_struct
-   JMP   validate_struct
-
-make_struct:
-   SUBROUTINE
-
-   LDA   #$08
-   STA   __zpabi_malloc__size_0
-   JSR   make_struct@run1
-   STA   __local_make_struct__0
-   STX   __local_make_struct__1
-   STA   DPTR
-   STX   DPTR+1
-   LDA   #$64
-   LDY   #$00
-   STA   (__local_make_struct__0),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   LDA   __local_make_struct__0
-   STA   DPTR
-   STX   DPTR+1
-   LDA   #$C8
-   INY
-   STA   (__local_make_struct__0),Y
-   LDA   #$00
-   INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   LDA   __local_make_struct__0
-   RTS
-
-make_struct@run1:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   __zpabi_malloc__size_1
-   STA   __zpabi_malloc__size_2
-   STA   __zpabi_malloc__size_3
-   JMP   malloc
 
 validate_struct:
    SUBROUTINE
@@ -229,13 +175,57 @@ validate_struct:
    LDX   #$00
    RTS
 
+make_struct:
+   SUBROUTINE
+
+   LDA   #$08
+   STA   __zpabi_malloc__size_0
+   JSR   make_struct@run1
+   STA   __local_make_struct__0
+   STX   __local_make_struct__1
+   STA   DPTR
+   STX   DPTR+1
+   LDA   #$64
+   LDY   #$00
+   STA   (__local_make_struct__0),Y
+   LDA   #$00
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   LDA   __local_make_struct__0
+   STA   DPTR
+   STX   DPTR+1
+   LDA   #$C8
+   INY
+   STA   (__local_make_struct__0),Y
+   LDA   #$00
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   LDA   __local_make_struct__0
+   RTS
+
+make_struct@run1:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   __zpabi_malloc__size_1
+   STA   __zpabi_malloc__size_2
+   STA   __zpabi_malloc__size_3
+   JMP   malloc
+
 test_incomplete_var:
    SUBROUTINE
 
    LDX   #>incomplete_var
    LDA   #<incomplete_var
    JSR   print_msg
-   JMP   validate_incomplete_var
 
 validate_incomplete_var:
    SUBROUTINE
@@ -297,7 +287,13 @@ use_struct_pointers:
    LDA   #<str@2
    JSR   puts
 .if_end@6:
-   JMP   test_block_scope_forward_decl@tail0
+
+test_block_scope_forward_decl@tail0:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 test_use_incomplete_struct_pointers:
    SUBROUTINE

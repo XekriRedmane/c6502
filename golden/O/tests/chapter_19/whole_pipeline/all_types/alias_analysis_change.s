@@ -15,8 +15,8 @@ __local_foo__1	EQU	$87
 ; call main -> target
 ; call target -> foo
 ; item foo section=.text local=false zero=false
+; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -35,6 +35,9 @@ foo:
    TXA
    RTS
 
+main:
+   SUBROUTINE
+
 target:
    SUBROUTINE
 
@@ -48,8 +51,3 @@ target:
    LDX   #$00
    TXA
    RTS
-
-main:
-   SUBROUTINE
-
-   JMP   target

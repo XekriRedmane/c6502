@@ -61,6 +61,7 @@ OptimizedProgram optimized_program(asm_ast::Program prog, const AsmContext& ctx,
   OptimizedProgram out;
   out.coalesced_params = std::move(r.coalesced_params);
   out.new_functions = std::move(r.new_functions);
+  out.falls = std::move(r.falls);
   out.zp_records = link_records(r.prog, zp);
   out.prog = place_zp_globals(std::move(r.prog), zp, footprints);
   out.soft_stack = moves_ssp(out.prog);
@@ -115,6 +116,13 @@ EmitResult optimized_text(asm_ast::Program prog, const AsmContext& ctx, const Re
   if (!r.soft_stack) {
     meta.hardware_resets.assign(region.stack_resets.begin(), region.stack_resets.end());
     std::sort(meta.hardware_resets.begin(), meta.hardware_resets.end());
+  }
+  for (const auto& [fn, next] : r.falls) {
+    for (ItemMeta& it : meta.items) {
+      if (it.name == fn) {
+        it.into = next;
+      }
+    }
   }
   asm_emit::EmitOptions options;
   options.zp_slot_symbols = merged_symbol_addrs(emit_slot_symbols, args.equs);

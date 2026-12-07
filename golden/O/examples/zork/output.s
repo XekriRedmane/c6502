@@ -178,18 +178,18 @@ COUT1	EQU	$FDF0
 ; call new_line -> buffer_char
 ; call print_ascii_string -> buffer_char
 ; call reset_window -> home
-; item buffer_char section=.text local=false zero=false
-; item dump_buffer_line section=.text local=false zero=false
+; item dump_buffer_line section=.text local=false zero=false into=dump_buffer_to_screen
+; item dump_buffer_to_screen section=.text local=false zero=false
 ; item dump_buffer_to_printer section=.text local=false zero=false
 ; item dump_buffer_to_printer@run1 section=.text local=true zero=false
 ; item dump_buffer_to_printer@run0 section=.text local=true zero=false
-; item dump_buffer_to_screen section=.text local=false zero=false
 ; item dump_buffer_with_more section=.text local=false zero=false
-; item new_line section=.text local=false zero=false
+; item new_line section=.text local=false zero=false into=buffer_char
+; item buffer_char section=.text local=false zero=false
 ; item cout_string section=.text local=false zero=false
 ; item print_ascii_string section=.text local=false zero=false
+; item reset_window section=.text local=false zero=false into=home
 ; item home section=.text local=false zero=false
-; item reset_window section=.text local=false zero=false
 ; item printer_card_initialized_flag section=.bss local=true zero=true
 ; item string_more section=.rodata local=true zero=false
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
@@ -262,62 +262,6 @@ COUT1	EQU	$FDF0
 ; runtime hargs_size=1 hargs_need=0
 ; @zp-link-meta-end
 
-buffer_char:
-   SUBROUTINE
-
-   LDX   BUFF_END
-   CMP   #$0D
-   BNE   .if_end@0
-   JMP   dump_buffer_with_more
-.if_end@0:
-   CMP   #$20
-   BCS   .if_end@1
-   RTS
-.if_end@1:
-   CMP   #$60
-   BCC   .if_end@4
-   CMP   #$80
-   BCS   .if_end@4
-   SEC
-   SBC   #$20
-.if_end@4:
-   ORA   #$80
-   STA   BUFF_AREA,X
-   CPX   WNDWDTH
-   BCS   .if_end@5
-   INX
-   STX   BUFF_END
-   RTS
-.if_end@5:
-.loop@0_start:
-   LDA   BUFF_AREA,X
-   CMP   #$A0
-   BEQ   .loop@0_break
-   DEX
-   BNE   .loop@0_start
-   LDX   WNDWDTH
-.loop@0_break:
-   STX   BUFF_LINE_LEN
-   STX   BUFF_END
-   JSR   dump_buffer_with_more
-.loop@1_start:
-   LDA   BUFF_LINE_LEN
-   CLC
-   ADC   #$01
-   STA   __local_buffer_char__0
-   STA   BUFF_LINE_LEN
-   LDA   WNDWDTH
-   CMP   __local_buffer_char__0
-   BCS   .if_end@8
-   RTS
-.if_end@8:
-   LDX   __local_buffer_char__0
-   LDA   BUFF_AREA,X
-   LDX   BUFF_END
-   INC   BUFF_END
-   STA   BUFF_AREA,X
-   BCS   .loop@1_start
-
 dump_buffer_line:
    SUBROUTINE
 
@@ -327,7 +271,22 @@ dump_buffer_line:
    BCC   .if_end@9
    JSR   dump_buffer_to_printer
 .if_end@9:
-   JMP   dump_buffer_to_screen
+
+dump_buffer_to_screen:
+   SUBROUTINE
+
+   LDX   #$00
+   BEQ   .loop@3_start
+.dump_buffer_to_screen@rot@2:
+   LDA   BUFF_AREA,X
+   JSR   COUT1
+   INX
+.loop@3_start:
+   CPX   BUFF_END
+   BNE   .dump_buffer_to_screen@rot@2
+   LDA   #$00
+   STA   BUFF_END
+   RTS
 
 dump_buffer_to_printer:
    SUBROUTINE
@@ -386,22 +345,6 @@ dump_buffer_to_printer@run0:
    STA   CSW
    LDA   PRINTER_CSW+1
    STA   CSW+1
-   RTS
-
-dump_buffer_to_screen:
-   SUBROUTINE
-
-   LDX   #$00
-   BEQ   .loop@3_start
-.dump_buffer_to_screen@rot@2:
-   LDA   BUFF_AREA,X
-   JSR   COUT1
-   INX
-.loop@3_start:
-   CPX   BUFF_END
-   BNE   .dump_buffer_to_screen@rot@2
-   LDA   #$00
-   STA   BUFF_END
    RTS
 
 dump_buffer_with_more:
@@ -468,7 +411,62 @@ new_line:
    LDA   #$0D
    JSR   buffer_char
    LDA   #$0A
-   JMP   buffer_char
+
+buffer_char:
+   SUBROUTINE
+
+   LDX   BUFF_END
+   CMP   #$0D
+   BNE   .if_end@0
+   JMP   dump_buffer_with_more
+.if_end@0:
+   CMP   #$20
+   BCS   .if_end@1
+   RTS
+.if_end@1:
+   CMP   #$60
+   BCC   .if_end@4
+   CMP   #$80
+   BCS   .if_end@4
+   SEC
+   SBC   #$20
+.if_end@4:
+   ORA   #$80
+   STA   BUFF_AREA,X
+   CPX   WNDWDTH
+   BCS   .if_end@5
+   INX
+   STX   BUFF_END
+   RTS
+.if_end@5:
+.loop@0_start:
+   LDA   BUFF_AREA,X
+   CMP   #$A0
+   BEQ   .loop@0_break
+   DEX
+   BNE   .loop@0_start
+   LDX   WNDWDTH
+.loop@0_break:
+   STX   BUFF_LINE_LEN
+   STX   BUFF_END
+   JSR   dump_buffer_with_more
+.loop@1_start:
+   LDA   BUFF_LINE_LEN
+   CLC
+   ADC   #$01
+   STA   __local_buffer_char__0
+   STA   BUFF_LINE_LEN
+   LDA   WNDWDTH
+   CMP   __local_buffer_char__0
+   BCS   .if_end@8
+   RTS
+.if_end@8:
+   LDX   __local_buffer_char__0
+   LDA   BUFF_AREA,X
+   LDX   BUFF_END
+   INC   BUFF_END
+   STA   BUFF_AREA,X
+   BCS   .loop@1_start
 
 cout_string:
    SUBROUTINE
@@ -498,14 +496,6 @@ print_ascii_string:
    BNE   .loop@5_start
    RTS
 
-home:
-   SUBROUTINE
-
-   JSR   HOME
-   LDA   WNDTOP
-   STA   CURR_LINE
-   RTS
-
 reset_window:
    SUBROUTINE
 
@@ -521,7 +511,14 @@ reset_window:
    STA   PROMPT
    LDA   #$FF
    STA   INVFLG
-   JMP   home
+
+home:
+   SUBROUTINE
+
+   JSR   HOME
+   LDA   WNDTOP
+   STA   CURR_LINE
+   RTS
 
 printer_card_initialized_flag:
    DS.B  1

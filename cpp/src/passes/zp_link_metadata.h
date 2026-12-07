@@ -44,13 +44,17 @@ struct ExternMeta {
   bool nz = false;
 };
 
-// A function or object the unit defines, with its section.
+// A function or object the unit defines, with its section. `into` names
+// the function that comes right after this one in the unit, which this
+// one runs on into in place of a final `JMP` (passes/fall_through_order.h),
+// so the linker has to keep the two together.
 struct ItemMeta {
   std::string name;
   std::string section;
   bool local = false;
   bool zero = false;
   bool merge = false;
+  std::optional<std::string> into;
 
   bool operator==(const ItemMeta&) const = default;
 };

@@ -24,7 +24,7 @@ __local_target__result_0	EQU	$97
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; def target params= locals=__local_target__i_7,__local_target__i_6,__local_target__i_5,__local_target__i_4,__local_target__i_3,__local_target__i_2,__local_target__i_1,__local_target__i_0,__local_target__result_7,__local_target__result_6,__local_target__result_5,__local_target__result_4,__local_target__result_3,__local_target__result_2,__local_target__result_1,__local_target__result_0 indirect=false in_cycle=false
 ; call main -> target
-; item callee section=.text local=false zero=false
+; item callee section=.text local=false zero=false into=callee@tail0
 ; item callee@tail0 section=.text local=true zero=false
 ; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -49,7 +49,6 @@ callee:
    LDA   #$00
    STA   HARGS+18
    LDY   #$00
-   JMP   callee@tail0
 
 callee@tail0:
    SUBROUTINE

@@ -13,8 +13,8 @@ __local_main__1	EQU	$81
 ; call main -> check_round_trip
 ; item check_null_ptr_cast section=.text local=false zero=false
 ; item check_null_ptr_cast@run0 section=.text local=true zero=false
+; item main section=.text local=false zero=false into=check_round_trip
 ; item check_round_trip section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; item @0.long_ptr section=.bss local=true zero=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -57,6 +57,18 @@ check_null_ptr_cast@run0:
    ORA   @0.long_ptr+1
    RTS
 
+main:
+   SUBROUTINE
+
+   JSR   check_null_ptr_cast
+   STA   __local_main__1
+   STX   __local_main__0
+   ORA   __local_main__0
+   BEQ   .if_end@5
+   LDA   __local_main__1
+   RTS
+.if_end@5:
+
 check_round_trip:
    SUBROUTINE
 
@@ -70,19 +82,6 @@ check_round_trip:
    LDX   #$00
    TXA
    RTS
-
-main:
-   SUBROUTINE
-
-   JSR   check_null_ptr_cast
-   STA   __local_main__1
-   STX   __local_main__0
-   ORA   __local_main__0
-   BEQ   .if_end@5
-   LDA   __local_main__1
-   RTS
-.if_end@5:
-   JMP   check_round_trip
 
 @0.long_ptr:
    DS.B  2

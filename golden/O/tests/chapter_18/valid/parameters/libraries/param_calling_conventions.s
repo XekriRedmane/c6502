@@ -298,14 +298,14 @@ __local_pass_small_structs__7	EQU	$BB
 ; ext strncmp params=__zpabi_strncmp__s1_0,__zpabi_strncmp__s1_1,__zpabi_strncmp__s2_0,__zpabi_strncmp__s2_1,__zpabi_strncmp__n_0,__zpabi_strncmp__n_1,__zpabi_strncmp__n_2,__zpabi_strncmp__n_3 param_regs=A,X,,,,,,
 ; call struct_in_mem -> strcmp
 ; call structs_and_scalars -> strcmp
-; item pass_small_structs section=.text local=false zero=false
+; item pass_small_structs section=.text local=false zero=false into=pass_small_structs@tail1
 ; item pass_small_structs@tail1 section=.text local=true zero=false
-; item pass_small_structs@tail0 section=.text local=true zero=false
 ; item a_bunch_of_arguments section=.text local=false zero=false
 ; item structs_and_scalars section=.text local=false zero=false
 ; item struct_in_mem section=.text local=false zero=false
 ; item pass_borderline_struct_in_memory section=.text local=false zero=false
-; item pass_uneven_struct_in_mem section=.text local=false zero=false
+; item pass_uneven_struct_in_mem section=.text local=false zero=false into=pass_small_structs@tail0
+; item pass_small_structs@tail0 section=.text local=true zero=false
 ; item pass_later_structs_in_regs section=.text local=false zero=false
 ; item str@2 section=.rodata local=true zero=false
 ; item str@3 section=.rodata local=true zero=false
@@ -394,7 +394,6 @@ pass_small_structs:
 .pass_small_structs@jthread@0:
    JMP   pass_small_structs@tail0
 .if_end@2:
-   JMP   pass_small_structs@tail1
 
 pass_small_structs@tail1:
    SUBROUTINE
@@ -402,11 +401,6 @@ pass_small_structs@tail1:
    LDX   #$00
    TXA
    RTS
-
-pass_small_structs@tail0:
-   SUBROUTINE
-
-   JMP   pass_small_structs@tail1
 
 a_bunch_of_arguments:
    SUBROUTINE
@@ -1429,7 +1423,11 @@ pass_uneven_struct_in_mem:
    LDA   __zpabi_pass_uneven_struct_in_mem__struct1_0,Y
    CMP   #$7D
 .if_end@80:
-   JMP   pass_small_structs@tail0
+
+pass_small_structs@tail0:
+   SUBROUTINE
+
+   JMP   pass_small_structs@tail1
 
 pass_later_structs_in_regs:
    SUBROUTINE

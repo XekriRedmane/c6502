@@ -28,12 +28,12 @@ __local_main__1	EQU	$81
 ; call main -> target_while_loop_false
 ; call main -> target_while_loop_true
 ; item target_if section=.text local=false zero=false
-; item target_if_else_true section=.text local=false zero=false
+; item target_if_else_true section=.text local=false zero=false into=target_if_else_true@tail0
 ; item target_if_else_true@tail0 section=.text local=true zero=false
 ; item target_if_else_false section=.text local=false zero=false
 ; item target_conditional_true section=.text local=false zero=false
 ; item target_conditional_false section=.text local=false zero=false
-; item target_do_loop section=.text local=false zero=false
+; item target_do_loop section=.text local=false zero=false into=target_do_loop@tail1
 ; item target_do_loop@tail1 section=.text local=true zero=false
 ; item target_while_loop_false section=.text local=false zero=false
 ; item target_while_loop_true section=.text local=false zero=false
@@ -52,8 +52,6 @@ target_if:
 
 target_if_else_true:
    SUBROUTINE
-
-   JMP   target_if_else_true@tail0
 
 target_if_else_true@tail0:
    SUBROUTINE
@@ -83,8 +81,6 @@ target_conditional_false:
 
 target_do_loop:
    SUBROUTINE
-
-   JMP   target_do_loop@tail1
 
 target_do_loop@tail1:
    SUBROUTINE

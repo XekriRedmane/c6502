@@ -24,12 +24,47 @@ __local_check__v0_0	EQU	$93
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4,__zpabi_check__v5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__v1,__local_check__v0_1,__local_check__v0_0 indirect=false in_cycle=false param_regs=A,X,Y,,,,,,, changes=__zpabi_check__v4
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
-; item check section=.text local=false zero=false
 ; item check@run1 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=check
+; item check section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
+
+check@run1:
+   SUBROUTINE
+
+   LDA   __zpabi_check__v3_0
+   ORA   __zpabi_check__v3_1
+   ORA   __zpabi_check__v3_2
+   ORA   __zpabi_check__v3_3
+   RTS
+
+check@run0:
+   SUBROUTINE
+
+   SBC   __zpabi_check__v3_1
+   LDA   #$00
+   SBC   __zpabi_check__v3_2
+   LDA   #$00
+   SBC   __zpabi_check__v3_3
+   RTS
+
+main:
+   SUBROUTINE
+
+   LDA   #$FF
+   STA   __zpabi_check__v2
+   STA   __zpabi_check__v4
+   LDA   #$00
+   STA   __zpabi_check__v3_1
+   STA   __zpabi_check__v3_2
+   STA   __zpabi_check__v3_3
+   LDA   #$01
+   STA   __zpabi_check__v3_0
+   STA   __zpabi_check__v5
+   LDX   #$00
+   LDY   #$03
 
 check:
    SUBROUTINE
@@ -292,39 +327,3 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-
-check@run1:
-   SUBROUTINE
-
-   LDA   __zpabi_check__v3_0
-   ORA   __zpabi_check__v3_1
-   ORA   __zpabi_check__v3_2
-   ORA   __zpabi_check__v3_3
-   RTS
-
-check@run0:
-   SUBROUTINE
-
-   SBC   __zpabi_check__v3_1
-   LDA   #$00
-   SBC   __zpabi_check__v3_2
-   LDA   #$00
-   SBC   __zpabi_check__v3_3
-   RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$FF
-   STA   __zpabi_check__v2
-   STA   __zpabi_check__v4
-   LDA   #$00
-   STA   __zpabi_check__v3_1
-   STA   __zpabi_check__v3_2
-   STA   __zpabi_check__v3_3
-   LDA   #$01
-   STA   __zpabi_check__v3_0
-   STA   __zpabi_check__v5
-   LDX   #$00
-   LDY   #$03
-   JMP   check

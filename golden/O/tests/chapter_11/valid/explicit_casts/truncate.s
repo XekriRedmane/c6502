@@ -18,31 +18,13 @@ __local_main__0	EQU	$8A
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def truncate params=__zpabi_truncate__l_0,__zpabi_truncate__l_1,__zpabi_truncate__l_2,__zpabi_truncate__l_3,__zpabi_truncate__l_4,__zpabi_truncate__l_5,__zpabi_truncate__l_6,__zpabi_truncate__l_7,__zpabi_truncate__expected_0,__zpabi_truncate__expected_1 locals=__local_truncate__0 indirect=false in_cycle=false
 ; call main -> truncate
-; item truncate section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
-; item main@run0 section=.text local=true zero=false
+; item main@run0 section=.text local=true zero=false into=truncate
+; item truncate section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-truncate:
-   SUBROUTINE
-
-   LDA   __zpabi_truncate__l_1
-   CMP   __zpabi_truncate__expected_1
-   BNE   .thread@0
-   LDA   __zpabi_truncate__l_0
-   CMP   __zpabi_truncate__expected_0
-   BEQ   .cmp_true@0
-.thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@1
-.cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
-   LDX   #$00
-   RTS
 
 main:
    SUBROUTINE
@@ -126,4 +108,21 @@ main@run0:
 
    JSR   main@run1
    STA   __zpabi_truncate__expected_1
-   JMP   truncate
+
+truncate:
+   SUBROUTINE
+
+   LDA   __zpabi_truncate__l_1
+   CMP   __zpabi_truncate__expected_1
+   BNE   .thread@0
+   LDA   __zpabi_truncate__l_0
+   CMP   __zpabi_truncate__expected_0
+   BEQ   .cmp_true@0
+.thread@0:
+   LDA   #$00
+   BEQ   .cmp_end@1
+.cmp_true@0:
+   LDA   #$01
+.cmp_end@1:
+   LDX   #$00
+   RTS

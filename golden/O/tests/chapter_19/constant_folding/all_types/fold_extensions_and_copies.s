@@ -15,7 +15,7 @@ DPTR	EQU	$24
 ; def uint_to_ulong params= locals= indirect=false in_cycle=false
 ; def ulong_to_long params= locals= indirect=false in_cycle=false
 ; call main -> uint_to_long
-; item uint_to_long section=.text local=false zero=false
+; item uint_to_long section=.text local=false zero=false into=uint_to_long@tail0
 ; item uint_to_long@tail0 section=.text local=true zero=false
 ; item uint_to_long@tail0@run0 section=.text local=true zero=false
 ; item uint_to_ulong section=.text local=false zero=false
@@ -34,8 +34,6 @@ DPTR	EQU	$24
 
 uint_to_long:
    SUBROUTINE
-
-   JMP   uint_to_long@tail0
 
 uint_to_long@tail0:
    SUBROUTINE

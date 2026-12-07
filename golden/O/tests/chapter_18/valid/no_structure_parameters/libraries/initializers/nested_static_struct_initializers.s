@@ -16,11 +16,11 @@ __local_test_partially_initialized__0	EQU	$82
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
 ; call test_array_of_structs -> strcmp
 ; call test_partially_initialized -> strcmp
-; item test_uninitialized section=.text local=false zero=false
+; item test_uninitialized section=.text local=false zero=false into=test_uninitialized@tail1
 ; item test_uninitialized@tail1 section=.text local=true zero=false
-; item test_uninitialized@tail0 section=.text local=true zero=false
 ; item test_partially_initialized section=.text local=false zero=false
-; item test_fully_intialized section=.text local=false zero=false
+; item test_fully_intialized section=.text local=false zero=false into=test_uninitialized@tail0
+; item test_uninitialized@tail0 section=.text local=true zero=false
 ; item test_implicit_conversions section=.text local=false zero=false
 ; item test_array_of_structs section=.text local=false zero=false
 ; item str@0 section=.rodata local=true zero=false
@@ -65,20 +65,12 @@ test_uninitialized:
 .test_uninitialized@jthread@5:
    JMP   test_uninitialized@tail0
 .if_end@13:
-   JMP   test_uninitialized@tail1
 
 test_uninitialized@tail1:
    SUBROUTINE
 
    LDX   #$00
    LDA   #$01
-   RTS
-
-test_uninitialized@tail0:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
    RTS
 
 test_partially_initialized:
@@ -135,7 +127,12 @@ test_partially_initialized:
 test_fully_intialized:
    SUBROUTINE
 
-   JMP   test_uninitialized@tail0
+test_uninitialized@tail0:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 test_implicit_conversions:
    SUBROUTINE

@@ -12,8 +12,8 @@ __local_main__x	EQU	$82
 ; call main -> get_ptr_val
 ; call main -> set_ptr
 ; item set_ptr section=.text local=false zero=false
+; item main section=.text local=false zero=false into=get_ptr_val
 ; item get_ptr_val section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp i size=2 at=auto def=true init=$00,$00 weight=10 local=true
 ; runtime hargs_size=32 hargs_need=0
@@ -24,16 +24,6 @@ set_ptr:
 
    STA   i
    STX   i+1
-   RTS
-
-get_ptr_val:
-   SUBROUTINE
-
-   LDY   #$01
-   LDA   (i),Y
-   TAX
-   DEY
-   LDA   (i),Y
    RTS
 
 main:
@@ -50,7 +40,16 @@ main:
    STA   __local_main__x
    LDA   #$00
    STA   __local_main__x+1
-   JMP   get_ptr_val
+
+get_ptr_val:
+   SUBROUTINE
+
+   LDY   #$01
+   LDA   (i),Y
+   TAX
+   DEY
+   LDA   (i),Y
+   RTS
 
 __zp_init:
    SUBROUTINE

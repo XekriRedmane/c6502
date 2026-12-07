@@ -21,9 +21,9 @@ __local_callee__c	EQU	$86
 ; call target -> callee
 ; call target -> print_some_chars
 ; item print_some_chars section=.text local=false zero=false
+; item main section=.text local=false zero=false into=target
+; item target section=.text local=false zero=false into=callee
 ; item callee section=.text local=false zero=false
-; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -43,6 +43,24 @@ print_some_chars:
    LDX   #$00
    LDA   __zpabi_print_some_chars__d
    JMP   putchar
+
+main:
+   SUBROUTINE
+
+   LDX   #$40
+   LDA   #$41
+
+target:
+   SUBROUTINE
+
+   STA   __local_target__c
+   STX   __zpabi_print_some_chars__d
+   LDX   #$42
+   LDY   __local_target__c
+   LDA   #$43
+   JSR   print_some_chars
+   LDX   __local_target__c
+   TXA
 
 callee:
    SUBROUTINE
@@ -70,23 +88,3 @@ callee:
 .cmp_end@3:
    LDX   #$00
    RTS
-
-target:
-   SUBROUTINE
-
-   STA   __local_target__c
-   STX   __zpabi_print_some_chars__d
-   LDX   #$42
-   LDY   __local_target__c
-   LDA   #$43
-   JSR   print_some_chars
-   LDX   __local_target__c
-   TXA
-   JMP   callee
-
-main:
-   SUBROUTINE
-
-   LDX   #$40
-   LDA   #$41
-   JMP   target

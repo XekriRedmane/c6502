@@ -1,5 +1,5 @@
 // The tail of the asm back end: under `-O` the passes from `apply_licm`
-// through `apply_outline_runs`, and without it the peephole fixed point
+// through `apply_fall_through_order`, and without it the peephole fixed point
 // and the expansion of long branches.
 #pragma once
 
@@ -8,6 +8,7 @@
 
 #include "asm_ast.h"
 #include "passes/asm_context.h"
+#include "passes/fall_through_order.h"
 #include "passes/sections.h"
 #include "passes/shared_tails.h"
 #include "passes/slot_coalescing.h"
@@ -51,9 +52,12 @@ struct RegionResult {
   // `apply_outline_runs` made, in the order they made them, each with
   // the function whose symbol codegen.cpp copies for it.
   std::vector<NewFunction> new_functions;
+  // The functions `apply_fall_through_order` placed to run on into the
+  // next, which codegen.cpp writes into the link metadata as `into`.
+  FallThroughs falls;
 };
 
-// Runs the passes from `apply_licm` through `apply_outline_runs` on
+// Runs the passes from `apply_licm` through `apply_fall_through_order` on
 // `prog`, the program after `synthesize_prologue`.
 RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
                               const RegionArgs& args);

@@ -16,11 +16,62 @@ __local_main__1	EQU	$89
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def switch_on_long params=__zpabi_switch_on_long__l_0,__zpabi_switch_on_long__l_1,__zpabi_switch_on_long__l_2,__zpabi_switch_on_long__l_3,__zpabi_switch_on_long__l_4,__zpabi_switch_on_long__l_5,__zpabi_switch_on_long__l_6,__zpabi_switch_on_long__l_7 locals= indirect=false in_cycle=false
 ; call main -> switch_on_long
-; item switch_on_long section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run0 section=.text local=true zero=false
+; item main@run0 section=.text local=true zero=false into=switch_on_long
+; item switch_on_long section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$40
+   STA   __zpabi_switch_on_long__l_3
+   LDA   #$00
+   STA   __zpabi_switch_on_long__l_0
+   STA   __zpabi_switch_on_long__l_1
+   STA   __zpabi_switch_on_long__l_2
+   JSR   main@run0
+   STA   __local_main__1
+   TXA
+   BNE   .jcmp_skip@2
+   LDA   __local_main__1
+   CMP   #$02
+   BEQ   .if_end@0
+.jcmp_skip@2:
+   LDX   #$00
+   LDA   #$01
+   RTS
+.if_end@0:
+   LDA   #$64
+   STA   __zpabi_switch_on_long__l_0
+   LDA   #$00
+   STA   __zpabi_switch_on_long__l_1
+   STA   __zpabi_switch_on_long__l_2
+   STA   __zpabi_switch_on_long__l_3
+   JSR   main@run0
+   STA   __local_main__1
+   TXA
+   BNE   .jcmp_skip@3
+   LDA   __local_main__1
+   CMP   #$01
+   BEQ   .if_end@1
+.jcmp_skip@3:
+   LDX   #$00
+   LDA   #$02
+   RTS
+.if_end@1:
+   LDX   #$00
+   TXA
+   RTS
+
+main@run0:
+   SUBROUTINE
+
+   STA   __zpabi_switch_on_long__l_4
+   STA   __zpabi_switch_on_long__l_5
+   STA   __zpabi_switch_on_long__l_6
+   STA   __zpabi_switch_on_long__l_7
 
 switch_on_long:
    SUBROUTINE
@@ -86,55 +137,3 @@ switch_on_long:
    LDX   #$FF
    TXA
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$40
-   STA   __zpabi_switch_on_long__l_3
-   LDA   #$00
-   STA   __zpabi_switch_on_long__l_0
-   STA   __zpabi_switch_on_long__l_1
-   STA   __zpabi_switch_on_long__l_2
-   JSR   main@run0
-   STA   __local_main__1
-   TXA
-   BNE   .jcmp_skip@2
-   LDA   __local_main__1
-   CMP   #$02
-   BEQ   .if_end@0
-.jcmp_skip@2:
-   LDX   #$00
-   LDA   #$01
-   RTS
-.if_end@0:
-   LDA   #$64
-   STA   __zpabi_switch_on_long__l_0
-   LDA   #$00
-   STA   __zpabi_switch_on_long__l_1
-   STA   __zpabi_switch_on_long__l_2
-   STA   __zpabi_switch_on_long__l_3
-   JSR   main@run0
-   STA   __local_main__1
-   TXA
-   BNE   .jcmp_skip@3
-   LDA   __local_main__1
-   CMP   #$01
-   BEQ   .if_end@1
-.jcmp_skip@3:
-   LDX   #$00
-   LDA   #$02
-   RTS
-.if_end@1:
-   LDX   #$00
-   TXA
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   STA   __zpabi_switch_on_long__l_4
-   STA   __zpabi_switch_on_long__l_5
-   STA   __zpabi_switch_on_long__l_6
-   STA   __zpabi_switch_on_long__l_7
-   JMP   switch_on_long

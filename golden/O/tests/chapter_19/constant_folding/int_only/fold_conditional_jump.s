@@ -16,7 +16,7 @@ __local_main__1	EQU	$81
 ; call main -> target_remove_jnz
 ; call main -> target_remove_jz
 ; item target_jz_to_jmp section=.text local=false zero=false
-; item target_remove_jz section=.text local=false zero=false
+; item target_remove_jz section=.text local=false zero=false into=target_remove_jz@tail0
 ; item target_remove_jz@tail0 section=.text local=true zero=false
 ; item target_jnz_to_jmp section=.text local=false zero=false
 ; item target_remove_jnz section=.text local=false zero=false
@@ -33,8 +33,6 @@ target_jz_to_jmp:
 
 target_remove_jz:
    SUBROUTINE
-
-   JMP   target_remove_jz@tail0
 
 target_remove_jz@tail0:
    SUBROUTINE

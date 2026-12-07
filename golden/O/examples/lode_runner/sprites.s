@@ -232,8 +232,8 @@ DISK_IO	EQU	$C088
 ; call erase_sprite_at_pixel_coords -> row_to_addr
 ; item shifted_pixels section=.text local=true zero=false
 ; item compute_shifted_sprite section=.text local=true zero=false
+; item draw_sprite_page1 section=.text local=false zero=false into=draw_sprite
 ; item draw_sprite section=.text local=true zero=false
-; item draw_sprite_page1 section=.text local=false zero=false
 ; item draw_sprite_page2 section=.text local=false zero=false
 ; item erase_sprite_at_pixel_coords section=.text local=false zero=false
 ; item draw_sprite_at_pixel_coords section=.text local=false zero=false
@@ -385,6 +385,11 @@ compute_shifted_sprite:
 .loop@0_break:
    RTS
 
+draw_sprite_page1:
+   SUBROUTINE
+
+   LDX   #$20
+
 draw_sprite:
    SUBROUTINE
 
@@ -450,12 +455,6 @@ draw_sprite:
    CMP   #$21
    BCC   .draw_sprite@rot@0
    RTS
-
-draw_sprite_page1:
-   SUBROUTINE
-
-   LDX   #$20
-   JMP   draw_sprite
 
 draw_sprite_page2:
    SUBROUTINE

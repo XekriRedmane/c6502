@@ -83,7 +83,7 @@ TEST_CASE("pass_order: the listing holds each driver's passes in its order") {
   CHECK(std::count(region.begin(), region.end(), "counter_to_index_reg") == 2);
   CHECK(std::count(region.begin(), region.end(), "carry_known") == 2);
   CHECK(region.front() == "licm");
-  CHECK(region.back() == "outline_runs");
+  CHECK(region.back() == "fall_through_order");
 }
 
 TEST_CASE("pass_order: reports outside a recording are dropped") {

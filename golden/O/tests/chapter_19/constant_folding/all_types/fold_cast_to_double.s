@@ -15,7 +15,7 @@ DPTR	EQU	$24
 ; call main -> target_from_uint
 ; call main -> target_from_ulong
 ; call main -> target_implicit
-; item target_from_int section=.text local=false zero=false
+; item target_from_int section=.text local=false zero=false into=target_from_int@tail0
 ; item target_from_int@tail0 section=.text local=true zero=false
 ; item target_from_int@tail0@run0 section=.text local=true zero=false
 ; item target_from_uint section=.text local=false zero=false
@@ -28,8 +28,6 @@ DPTR	EQU	$24
 
 target_from_int:
    SUBROUTINE
-
-   JMP   target_from_int@tail0
 
 target_from_int@tail0:
    SUBROUTINE

@@ -10,13 +10,51 @@ DPTR	EQU	$24
 ; call f -> indirect_update
 ; call indirect_update -> f
 ; call main -> f
-; item f section=.text local=false zero=false
 ; item indirect_update section=.text local=false zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=f
+; item f section=.text local=false zero=false
 ; item @1.total section=.bss local=true zero=true
 ; runtime hargs_size=32 hargs_need=0
 ; soft_stack
 ; @zp-link-meta-end
+
+indirect_update:
+   SUBROUTINE
+
+   SEC
+   LDA   SSP
+   SBC   #$02
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   #$65
+   LDY   #$01
+   STA   (SSP),Y
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   JSR   f
+   LDX   #$00
+   TXA
+   RTS
+
+main:
+   SUBROUTINE
+
+   SEC
+   LDA   SSP
+   SBC   #$02
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   #$01
+   LDY   #$01
+   STA   (SSP),Y
+   LDA   #$00
+   INY
+   STA   (SSP),Y
 
 f:
    SUBROUTINE
@@ -112,45 +150,6 @@ f:
    TAX
    PLA
    RTS
-
-indirect_update:
-   SUBROUTINE
-
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   #$65
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   JSR   f
-   LDX   #$00
-   TXA
-   RTS
-
-main:
-   SUBROUTINE
-
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   #$01
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   JMP   f
 
 @1.total:
    DS.B  2

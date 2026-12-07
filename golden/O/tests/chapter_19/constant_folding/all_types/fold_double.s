@@ -39,7 +39,7 @@ __local_main__0	EQU	$80
 ; call main -> target_not
 ; call main -> target_sub
 ; item target_add section=.text local=false zero=false
-; item target_sub section=.text local=false zero=false
+; item target_sub section=.text local=false zero=false into=target_sub@tail0
 ; item target_sub@tail0 section=.text local=true zero=false
 ; item target_sub@tail0@run2 section=.text local=true zero=false
 ; item target_mult section=.text local=false zero=false
@@ -48,7 +48,7 @@ __local_main__0	EQU	$80
 ; item target_div_underflow@run3 section=.text local=true zero=false
 ; item target_neg section=.text local=false zero=false
 ; item target_not section=.text local=false zero=false
-; item target_eq section=.text local=false zero=false
+; item target_eq section=.text local=false zero=false into=target_eq@tail1
 ; item target_eq@tail1 section=.text local=true zero=false
 ; item target_neq section=.text local=false zero=false
 ; item target_gt section=.text local=false zero=false
@@ -93,7 +93,6 @@ target_sub:
    LDA   #$00
    STA   HARGS+17
    LDY   #$00
-   JMP   target_sub@tail0
 
 target_sub@tail0:
    SUBROUTINE
@@ -194,8 +193,6 @@ target_not:
 
 target_eq:
    SUBROUTINE
-
-   JMP   target_eq@tail1
 
 target_eq@tail1:
    SUBROUTINE

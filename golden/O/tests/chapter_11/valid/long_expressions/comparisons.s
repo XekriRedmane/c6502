@@ -16,15 +16,15 @@ __local_main__0	EQU	$80
 ; call main -> l_eq_l2
 ; call main -> l_geq_2_30
 ; call main -> ulong_max_leq_l
-; item compare_constants section=.text local=false zero=false
+; item compare_constants section=.text local=false zero=false into=compare_constants@tail1
 ; item compare_constants@tail1 section=.text local=true zero=false
 ; item compare_constants_2 section=.text local=false zero=false
-; item l_geq_2_30 section=.text local=false zero=false
-; item l_geq_2_30@tail0 section=.text local=true zero=false
 ; item ulong_max_leq_l section=.text local=false zero=false
 ; item l_eq_l2 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run0 section=.text local=true zero=false
+; item main@run0 section=.text local=true zero=false into=l_geq_2_30
+; item l_geq_2_30 section=.text local=false zero=false into=l_geq_2_30@tail0
+; item l_geq_2_30@tail0 section=.text local=true zero=false
 ; item l section=.bss local=false zero=true
 ; item l2 section=.bss local=false zero=true
 ; runtime hargs_size=32 hargs_need=0
@@ -32,8 +32,6 @@ __local_main__0	EQU	$80
 
 compare_constants:
    SUBROUTINE
-
-   JMP   compare_constants@tail1
 
 compare_constants@tail1:
    SUBROUTINE
@@ -46,36 +44,6 @@ compare_constants_2:
    SUBROUTINE
 
    JMP   compare_constants@tail1
-
-l_geq_2_30:
-   SUBROUTINE
-
-   SEC
-   LDA   l+2
-   LDA   l+3
-   SBC   #$40
-   JMP   l_geq_2_30@tail0
-
-l_geq_2_30@tail0:
-   SUBROUTINE
-
-   LDA   l+4
-   SBC   #$00
-   LDA   l+5
-   SBC   #$00
-   LDA   l+6
-   SBC   #$00
-   LDA   l+7
-   SBC   #$00
-   BVC   .cmp_novf@0
-   EOR   #$80
-.cmp_novf@0:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   LDX   #$00
-   RTS
 
 ulong_max_leq_l:
    SUBROUTINE
@@ -215,7 +183,35 @@ main@run0:
    STA   l+5
    STA   l+6
    STA   l+7
-   JMP   l_geq_2_30
+
+l_geq_2_30:
+   SUBROUTINE
+
+   SEC
+   LDA   l+2
+   LDA   l+3
+   SBC   #$40
+
+l_geq_2_30@tail0:
+   SUBROUTINE
+
+   LDA   l+4
+   SBC   #$00
+   LDA   l+5
+   SBC   #$00
+   LDA   l+6
+   SBC   #$00
+   LDA   l+7
+   SBC   #$00
+   BVC   .cmp_novf@0
+   EOR   #$80
+.cmp_novf@0:
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
+   LDX   #$00
+   RTS
 
 l:
    DS.B  8

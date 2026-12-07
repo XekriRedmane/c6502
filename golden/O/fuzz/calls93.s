@@ -576,14 +576,12 @@ f3:
    LDA   #$00
 .or_end@6:
    STA   $C1
-   LDA   g0
-   STA   HARGS
-   LDA   g0+1
-   STA   HARGS+1
-   LDA   g0+2
-   STA   HARGS+2
-   LDA   g0+3
-   STA   HARGS+3
+   LDX   #$03
+.f3@reroll@0:
+   LDA   g0,X
+   STA   HARGS,X
+   DEX
+   BPL   .f3@reroll@0
    LDA   #$03
    STA   HARGS+4
    LDA   #$00

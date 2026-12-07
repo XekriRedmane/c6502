@@ -186,14 +186,12 @@ f7:
    SBC   gs4+5
    LDY   #$00
    STA   (gp5),Y
-   LDA   gs4+5
-   STA   HARGS
-   LDA   gs4+6
-   STA   HARGS+1
-   LDA   gs4+7
-   STA   HARGS+2
-   LDA   gs4+8
-   STA   HARGS+3
+   LDX   #$03
+.f7@reroll@0:
+   LDA   gs4+5,X
+   STA   HARGS,X
+   DEX
+   BPL   .f7@reroll@0
    LDA   #$04
    STA   HARGS+4
    JSR   asl32

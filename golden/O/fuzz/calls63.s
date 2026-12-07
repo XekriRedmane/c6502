@@ -1160,18 +1160,12 @@ f1:
    LDA   g1
    ORA   #$01
    STA   HARGS+8
-   LDA   g1+1
-   STA   HARGS+9
-   LDA   g1+2
-   STA   HARGS+10
-   LDA   g1+3
-   STA   HARGS+11
-   LDA   g1+4
-   STA   HARGS+12
-   LDA   g1+5
-   STA   HARGS+13
-   LDA   g1+6
-   STA   HARGS+14
+   LDX   #$05
+.f1@reroll@0:
+   LDA   g1+1,X
+   STA   HARGS+9,X
+   DEX
+   BPL   .f1@reroll@0
    LDA   $86
    STA   HARGS
    LDA   $85

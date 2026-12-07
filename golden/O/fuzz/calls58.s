@@ -84,14 +84,12 @@ f2:
    LDA   g0
    AND   #$07
    STA   HARGS+4
-   LDA   g0
-   STA   HARGS
-   LDA   g0+1
-   STA   HARGS+1
-   LDA   g0+2
-   STA   HARGS+2
-   LDA   g0+3
-   STA   HARGS+3
+   LDX   #$03
+.f2@reroll@0:
+   LDA   g0,X
+   STA   HARGS,X
+   DEX
+   BPL   .f2@reroll@0
    JSR   lsr32
    LDA   HARGS+5
    STA   __local_f2__4

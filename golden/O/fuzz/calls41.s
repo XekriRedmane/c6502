@@ -124,14 +124,12 @@ f5:
    LDA   HARGS+16
    ORA   #$01
    STA   HARGS+8
-   LDA   HARGS+17
-   STA   HARGS+9
-   LDA   HARGS+18
-   STA   HARGS+10
-   LDA   HARGS+19
-   STA   HARGS+11
-   LDA   HARGS+20
-   STA   HARGS+12
+   LDX   #$03
+.f5@reroll@0:
+   LDA   HARGS+17,X
+   STA   HARGS+9,X
+   DEX
+   BPL   .f5@reroll@0
    LDA   __local_f5__2
    STA   HARGS+13
    LDA   g0

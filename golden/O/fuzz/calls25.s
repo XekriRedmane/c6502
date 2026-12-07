@@ -669,14 +669,12 @@ f2:
    LDA   __zpabi_f2__p3_3
    STA   HARGS+3
    JSR   udivmod32
-   LDA   HARGS+8
-   STA   HARGS
-   LDA   HARGS+9
-   STA   HARGS+1
-   LDA   HARGS+10
-   STA   HARGS+2
-   LDA   HARGS+11
-   STA   HARGS+3
+   LDX   #$03
+.f2@reroll@0:
+   LDA   HARGS+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .f2@reroll@0
    LDA   __zpabi_f2__p1_0
    ORA   #$01
    STA   HARGS+4

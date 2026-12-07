@@ -23,7 +23,7 @@ __local_return_in_mem__9	EQU	$AD
 ; item main section=.text local=false zero=false
 ; item globl section=.bss local=false zero=true
 ; item globl2 section=.data local=false zero=false
-; runtime hargs_size=32 hargs_need=24
+; runtime hargs_size=32 hargs_need=17
 ; @zp-link-meta-end
 
 return_in_reg:
@@ -42,22 +42,12 @@ return_in_mem:
 
    STA   __local_return_in_mem__8
    STX   __local_return_in_mem__9
-   LDA   globl2
-   STA   HARGS
-   LDA   globl2+1
-   STA   HARGS+1
-   LDA   globl2+2
-   STA   HARGS+2
-   LDA   globl2+3
-   STA   HARGS+3
-   LDA   globl2+4
-   STA   HARGS+4
-   LDA   globl2+5
-   STA   HARGS+5
-   LDA   globl2+6
-   STA   HARGS+6
-   LDA   globl2+7
-   STA   HARGS+7
+   LDX   #$07
+.return_in_mem@reroll@0:
+   LDA   globl2,X
+   STA   HARGS,X
+   DEX
+   BPL   .return_in_mem@reroll@0
    LDA   #$00
    STA   HARGS+8
    LDY   #$00
@@ -70,22 +60,12 @@ return_in_mem:
    LDA   #$40
    STA   HARGS+15
    JSR   dmul
-   LDA   HARGS+16
-   STA   globl2
-   LDA   HARGS+17
-   STA   globl2+1
-   LDA   HARGS+18
-   STA   globl2+2
-   LDA   HARGS+19
-   STA   globl2+3
-   LDA   HARGS+20
-   STA   globl2+4
-   LDA   HARGS+21
-   STA   globl2+5
-   LDA   HARGS+22
-   STA   globl2+6
-   LDA   HARGS+23
-   STA   globl2+7
+   LDX   #$07
+.return_in_mem@reroll@1:
+   LDA   HARGS+16,X
+   STA   globl2,X
+   DEX
+   BPL   .return_in_mem@reroll@1
    LDA   globl2+8
    STA   __local_return_in_mem__3
    LDA   globl2+9

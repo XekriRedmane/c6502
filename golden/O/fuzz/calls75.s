@@ -294,14 +294,12 @@ f4:
    STY   HARGS+2
    STA   HARGS+3
    JSR   udivmod32
-   LDA   HARGS+12
-   STA   HARGS+8
-   LDA   HARGS+13
-   STA   HARGS+9
-   LDA   HARGS+14
-   STA   HARGS+10
-   LDA   HARGS+15
-   STA   HARGS+11
+   LDX   #$03
+.f4@reroll@0:
+   LDA   HARGS+12,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .f4@reroll@0
    RTS
 
 f3:
@@ -574,12 +572,12 @@ f0:
    LDA   g2
    ORA   #$01
    STA   HARGS+4
-   LDA   g2+1
-   STA   HARGS+5
-   LDA   g2+2
-   STA   HARGS+6
-   LDA   g2+3
-   STA   HARGS+7
+   LDX   #$02
+.f0@reroll@0:
+   LDA   g2+1,X
+   STA   HARGS+5,X
+   DEX
+   BPL   .f0@reroll@0
    LDA   __local_f0__l2
    STA   HARGS
    LDA   #$00

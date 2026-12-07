@@ -15,6 +15,7 @@ __zpabi_target__y_7	EQU	$89
 __zpabi_target__y_8	EQU	$8A
 __zpabi_target__y_9	EQU	$8B
 __local_target__flag_1	EQU	$94
+__local_target__flag_0	EQU	$95
 __local_target__x_7	EQU	$96
 __local_target__x_6	EQU	$97
 __local_target__x_5	EQU	$98
@@ -29,8 +30,6 @@ __local_target__x_0	EQU	$9D
 ; def target params=__zpabi_target__flag_0,__zpabi_target__flag_1,__zpabi_target__flag2_0,__zpabi_target__flag2_1,__zpabi_target__y_0,__zpabi_target__y_1,__zpabi_target__y_2,__zpabi_target__y_3,__zpabi_target__y_4,__zpabi_target__y_5,__zpabi_target__y_6,__zpabi_target__y_7,__zpabi_target__y_8,__zpabi_target__y_9 locals=__local_target__flag_1,__local_target__flag_0,__local_target__x_7,__local_target__x_6,__local_target__x_5,__local_target__x_4,__local_target__x_3,__local_target__x_2,__local_target__x_1,__local_target__x_0,__local_target__x_9,__local_target__x_8,__local_target__0,__local_target__1,__local_target__2,__local_target__3,__local_target__4,__local_target__5,__local_target__6,__local_target__7 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,, changes=__zpabi_target__y_0,__zpabi_target__y_1,__zpabi_target__y_2,__zpabi_target__y_3,__zpabi_target__y_4,__zpabi_target__y_5,__zpabi_target__y_6,__zpabi_target__y_7,__zpabi_target__y_8,__zpabi_target__y_9
 ; call main -> target
 ; item target section=.text local=false zero=false
-; item target@run1 section=.text local=true zero=false
-; item target@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
@@ -89,25 +88,35 @@ target:
    LDA   __zpabi_target__y_8
    STA   HARGS
    LDA   __zpabi_target__y_9
-   JSR   target@run1
-   STX   __local_target__flag_1
-   JSR   target@run0
-   LDX   __local_target__x_0
-   STX   HARGS
-   LDX   __local_target__x_1
-   STX   HARGS+1
-   LDX   __local_target__x_2
-   STX   HARGS+2
-   LDX   __local_target__x_3
-   STX   HARGS+3
-   LDX   __local_target__x_4
-   STX   HARGS+4
-   LDX   __local_target__x_5
-   STX   HARGS+5
-   LDX   __local_target__x_6
-   STX   HARGS+6
-   LDX   __local_target__x_7
-   STX   HARGS+7
+   STA   HARGS+1
+   JSR   i2d
+   LDA   HARGS+2
+   STA   __local_target__flag_0
+   LDA   HARGS+3
+   STA   __local_target__flag_1
+   LDX   #$05
+.target@reroll@0:
+   LDA   HARGS+4,X
+   STA   HARGS+10,X
+   DEX
+   BPL   .target@reroll@0
+   LDA   __local_target__x_0
+   STA   HARGS
+   LDA   __local_target__x_1
+   STA   HARGS+1
+   LDA   __local_target__x_2
+   STA   HARGS+2
+   LDA   __local_target__x_3
+   STA   HARGS+3
+   LDA   __local_target__x_4
+   STA   HARGS+4
+   LDA   __local_target__x_5
+   STA   HARGS+5
+   LDA   __local_target__x_6
+   STA   HARGS+6
+   LDA   __local_target__x_7
+   STA   HARGS+7
+   LDA   __local_target__flag_0
    STA   HARGS+8
    LDA   __local_target__flag_1
    STA   HARGS+9
@@ -131,55 +140,39 @@ target:
    LDA   __zpabi_target__y_0+8
    STA   HARGS
    LDA   __zpabi_target__y_0+9
-   JSR   target@run1
-   STX   __local_target__flag_1
-   JSR   target@run0
-   LDX   __local_target__x_0
-   STX   HARGS
-   LDX   __local_target__x_1
-   STX   HARGS+1
-   LDX   __local_target__x_2
-   STX   HARGS+2
-   LDX   __local_target__x_3
-   STX   HARGS+3
-   LDX   __local_target__x_4
-   STX   HARGS+4
-   LDX   __local_target__x_5
-   STX   HARGS+5
-   LDX   __local_target__x_6
-   STX   HARGS+6
-   LDX   __local_target__x_7
-   STX   HARGS+7
+   STA   HARGS+1
+   JSR   i2d
+   LDA   HARGS+2
+   STA   __local_target__flag_0
+   LDA   HARGS+3
+   STA   __local_target__flag_1
+   LDX   #$05
+.target@reroll@1:
+   LDA   HARGS+4,X
+   STA   HARGS+10,X
+   DEX
+   BPL   .target@reroll@1
+   LDA   __local_target__x_0
+   STA   HARGS
+   LDA   __local_target__x_1
+   STA   HARGS+1
+   LDA   __local_target__x_2
+   STA   HARGS+2
+   LDA   __local_target__x_3
+   STA   HARGS+3
+   LDA   __local_target__x_4
+   STA   HARGS+4
+   LDA   __local_target__x_5
+   STA   HARGS+5
+   LDA   __local_target__x_6
+   STA   HARGS+6
+   LDA   __local_target__x_7
+   STA   HARGS+7
+   LDA   __local_target__flag_0
    STA   HARGS+8
    LDA   __local_target__flag_1
    STA   HARGS+9
    JMP   dadd
-
-target@run1:
-   SUBROUTINE
-
-   STA   HARGS+1
-   JSR   i2d
-   LDA   HARGS+2
-   LDX   HARGS+3
-   RTS
-
-target@run0:
-   SUBROUTINE
-
-   LDX   HARGS+4
-   STX   HARGS+10
-   LDX   HARGS+5
-   STX   HARGS+11
-   LDX   HARGS+6
-   STX   HARGS+12
-   LDX   HARGS+7
-   STX   HARGS+13
-   LDX   HARGS+8
-   STX   HARGS+14
-   LDX   HARGS+9
-   STX   HARGS+15
-   RTS
 
 main:
    SUBROUTINE

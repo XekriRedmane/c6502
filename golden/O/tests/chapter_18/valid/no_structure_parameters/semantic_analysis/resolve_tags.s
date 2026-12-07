@@ -90,7 +90,7 @@ __local_copy_struct__4	EQU	$95
 ; item test_contentless_tag_noop section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item @17.loop_body_struct section=.bss local=true zero=true
-; runtime hargs_size=32 hargs_need=24
+; runtime hargs_size=32 hargs_need=17
 ; @zp-link-meta-end
 
 test_var_declaration:
@@ -235,22 +235,12 @@ test_for_loop:
 .test_for_loop@reach@0:
    ORA   __local_test_for_loop__loop_struct_0
    BEQ   .loop@0_break
-   LDA   @17.loop_body_struct
-   STA   HARGS
-   LDA   @17.loop_body_struct+1
-   STA   HARGS+1
-   LDA   @17.loop_body_struct+2
-   STA   HARGS+2
-   LDA   @17.loop_body_struct+3
-   STA   HARGS+3
-   LDA   @17.loop_body_struct+4
-   STA   HARGS+4
-   LDA   @17.loop_body_struct+5
-   STA   HARGS+5
-   LDA   @17.loop_body_struct+6
-   STA   HARGS+6
-   LDA   @17.loop_body_struct+7
-   STA   HARGS+7
+   LDX   #$07
+.test_for_loop@reroll@0:
+   LDA   @17.loop_body_struct,X
+   STA   HARGS,X
+   DEX
+   BPL   .test_for_loop@reroll@0
    LDA   #$00
    STA   HARGS+8
    LDY   #$00
@@ -264,22 +254,12 @@ test_for_loop:
    LDA   #$3F
    STA   HARGS+15
    JSR   dadd
-   LDA   HARGS+16
-   STA   @17.loop_body_struct
-   LDA   HARGS+17
-   STA   @17.loop_body_struct+1
-   LDA   HARGS+18
-   STA   @17.loop_body_struct+2
-   LDA   HARGS+19
-   STA   @17.loop_body_struct+3
-   LDA   HARGS+20
-   STA   @17.loop_body_struct+4
-   LDA   HARGS+21
-   STA   @17.loop_body_struct+5
-   LDA   HARGS+22
-   STA   @17.loop_body_struct+6
-   LDA   HARGS+23
-   STA   @17.loop_body_struct+7
+   LDX   #$07
+.test_for_loop@reroll@1:
+   LDA   HARGS+16,X
+   STA   @17.loop_body_struct,X
+   DEX
+   BPL   .test_for_loop@reroll@1
    LDA   __local_test_for_loop__loop_struct_1
    BNE   .if_end@4
    LDA   __local_test_for_loop__loop_struct_0

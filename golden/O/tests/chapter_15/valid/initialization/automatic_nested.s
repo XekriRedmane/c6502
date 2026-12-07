@@ -483,14 +483,12 @@ test_non_constant_and_type_conversion:
    LDA   HARGS+9
    STA   __local_test_non_constant_and_type_conversion__arr+15
    JSR   three
-   LDA   HARGS+8
-   STA   HARGS
-   LDA   HARGS+9
-   STA   HARGS+1
-   LDA   HARGS+10
-   STA   HARGS+2
-   LDA   HARGS+11
-   STA   HARGS+3
+   LDX   #$03
+.test_non_constant_and_type_conversion@reroll@0:
+   LDA   HARGS+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .test_non_constant_and_type_conversion@reroll@0
    JSR   ul2d
    LDA   HARGS+8
    STA   __local_test_non_constant_and_type_conversion__arr+20

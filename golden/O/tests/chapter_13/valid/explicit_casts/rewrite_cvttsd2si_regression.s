@@ -54,20 +54,24 @@ __local_check_12_ints__a_0	EQU	$B9
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31 indirect=false in_cycle=false
 ; call main -> check_12_ints
 ; item main section=.text local=false zero=false
-; item main@run4 section=.text local=true zero=false
-; item main@run2 section=.text local=true zero=false
+; item main@run3 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item check_12_ints section=.text local=false zero=false
-; item check_12_ints@run3 section=.text local=true zero=false
+; item check_12_ints@run2 section=.text local=true zero=false
 ; item glob section=.data local=false zero=false
-; runtime hargs_size=32 hargs_need=24
+; runtime hargs_size=32 hargs_need=17
 ; @zp-link-meta-end
 
 main:
    SUBROUTINE
 
-   JSR   main@run0
+   LDX   #$07
+.main@reroll@0:
+   LDA   glob,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    JSR   d2l
    LDA   HARGS+8
    STA   __local_main__19
@@ -77,9 +81,21 @@ main:
    STA   __local_main__17
    LDA   HARGS+11
    STA   __local_main__16
-   JSR   main@run2
-   LDA   #$87
+   LDX   #$07
+.main@reroll@1:
+   LDA   glob,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@1
    JSR   main@run1
+   LDA   #$87
+   JSR   main@run0
+.main@reroll@2:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@2
+   JSR   d2i
    LDA   HARGS+8
    STA   __local_main__15
    LDA   HARGS+9
@@ -103,7 +119,7 @@ main:
    STA   HARGS+2
    LDA   __local_main__12
    STA   HARGS+1
-   JSR   main@run4
+   JSR   main@run3
    STA   __local_main__9
    LDA   HARGS+5
    STA   __local_main__8
@@ -121,7 +137,7 @@ main:
    LDA   __local_main__11
    STA   HARGS+2
    LDA   __local_main__10
-   JSR   main@run4
+   JSR   main@run3
    STA   __local_main__5
    LDA   HARGS+5
    STA   __local_main__4
@@ -145,7 +161,7 @@ main:
    STA   HARGS+2
    LDA   __local_main__10
    STA   HARGS+1
-   JSR   main@run4
+   JSR   main@run3
    STA   __zpabi_check_12_ints__i_0
    LDA   HARGS+5
    STA   __zpabi_check_12_ints__i_1
@@ -205,9 +221,21 @@ main:
    LDX   __local_main__14
    LDA   __local_main__15
    JSR   check_12_ints
-   JSR   main@run2
-   LDA   #$7B
+   LDX   #$07
+.main@reroll@3:
+   LDA   glob,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@3
    JSR   main@run1
+   LDA   #$7B
+   JSR   main@run0
+.main@reroll@4:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@4
+   JSR   d2i
    LDA   #$1C
    SEC
    SBC   HARGS+8
@@ -333,7 +361,7 @@ main:
    TXA
    RTS
 
-main@run4:
+main@run3:
    SUBROUTINE
 
    STA   HARGS+3
@@ -341,10 +369,9 @@ main@run4:
    LDA   HARGS+4
    RTS
 
-main@run2:
+main@run1:
    SUBROUTINE
 
-   JSR   main@run0
    LDA   #$00
    STA   HARGS+8
    LDY   #$00
@@ -354,7 +381,7 @@ main@run2:
    STA   HARGS+12
    RTS
 
-main@run1:
+main@run0:
    SUBROUTINE
 
    STA   HARGS+13
@@ -363,43 +390,7 @@ main@run1:
    LDA   #$40
    STA   HARGS+15
    JSR   dsub
-   LDA   HARGS+16
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
-   LDA   HARGS+20
-   STA   HARGS+4
-   LDA   HARGS+21
-   STA   HARGS+5
-   LDA   HARGS+22
-   STA   HARGS+6
-   LDA   HARGS+23
-   STA   HARGS+7
-   JMP   d2i
-
-main@run0:
-   SUBROUTINE
-
-   LDA   glob
-   STA   HARGS
-   LDA   glob+1
-   STA   HARGS+1
-   LDA   glob+2
-   STA   HARGS+2
-   LDA   glob+3
-   STA   HARGS+3
-   LDA   glob+4
-   STA   HARGS+4
-   LDA   glob+5
-   STA   HARGS+5
-   LDA   glob+6
-   STA   HARGS+6
-   LDA   glob+7
-   STA   HARGS+7
+   LDX   #$07
    RTS
 
 check_12_ints:
@@ -418,7 +409,7 @@ check_12_ints:
    CLC
    ADC   #$01
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run3
+   JSR   check_12_ints@run2
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__b_1
    CMP   __local_check_12_ints__a_1
@@ -435,7 +426,7 @@ check_12_ints:
    CLC
    ADC   #$02
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run3
+   JSR   check_12_ints@run2
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__c_1
    CMP   __local_check_12_ints__a_1
@@ -452,7 +443,7 @@ check_12_ints:
    CLC
    ADC   #$03
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run3
+   JSR   check_12_ints@run2
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__d_1
    CMP   __local_check_12_ints__a_1
@@ -469,7 +460,7 @@ check_12_ints:
    CLC
    ADC   #$04
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run3
+   JSR   check_12_ints@run2
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__e_1
    CMP   __local_check_12_ints__a_1
@@ -486,7 +477,7 @@ check_12_ints:
    CLC
    ADC   #$05
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run3
+   JSR   check_12_ints@run2
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__f_1
    CMP   __local_check_12_ints__a_1
@@ -503,7 +494,7 @@ check_12_ints:
    CLC
    ADC   #$06
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run3
+   JSR   check_12_ints@run2
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__g_1
    CMP   __local_check_12_ints__a_1
@@ -520,7 +511,7 @@ check_12_ints:
    CLC
    ADC   #$07
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run3
+   JSR   check_12_ints@run2
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__h_1
    CMP   __local_check_12_ints__a_1
@@ -537,7 +528,7 @@ check_12_ints:
    CLC
    ADC   #$08
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run3
+   JSR   check_12_ints@run2
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__i_1
    CMP   __local_check_12_ints__a_1
@@ -549,7 +540,7 @@ check_12_ints:
    CLC
    ADC   #$09
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run3
+   JSR   check_12_ints@run2
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__j_1
    CMP   __local_check_12_ints__a_1
@@ -561,7 +552,7 @@ check_12_ints:
    CLC
    ADC   #$0A
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run3
+   JSR   check_12_ints@run2
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__k_1
    CMP   __local_check_12_ints__a_1
@@ -573,7 +564,7 @@ check_12_ints:
    CLC
    ADC   #$0B
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run3
+   JSR   check_12_ints@run2
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__l_1
    CMP   __local_check_12_ints__a_1
@@ -590,7 +581,7 @@ check_12_ints:
    TXA
    RTS
 
-check_12_ints@run3:
+check_12_ints@run2:
    SUBROUTINE
 
    LDA   __zpabi_check_12_ints__start_1

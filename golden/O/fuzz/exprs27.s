@@ -22,7 +22,6 @@ __local_check__7	EQU	$8C
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
-; item check@run2 section=.text local=true zero=false
 ; item check@run1 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
@@ -118,20 +117,13 @@ check:
    STA   HARGS+3
    AND   #$01
    STA   HARGS+4
-   LDA   v3
-   STA   HARGS+8
-   LDA   v3+1
-   STA   HARGS+9
-   LDA   v3+2
-   STA   HARGS+10
-   LDA   v3+3
-   STA   HARGS+11
-   LDA   v3+4
-   STA   HARGS+12
-   JSR   check@run2
-   STA   HARGS+13
-   STA   HARGS+14
-   STA   HARGS+15
+   LDX   #$04
+.check@reroll@0:
+   LDA   v3,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .check@reroll@0
+   JSR   check@run0
    JSR   mul64
    LDA   HARGS+20
    AND   #$01
@@ -242,17 +234,24 @@ check:
    STX   __local_check__4
    AND   #$01
    STA   __local_check__3
-   LDA   v0
-   STA   HARGS+8
-   LDA   v0+1
-   STA   HARGS+9
-   LDA   v0+2
-   STA   HARGS+10
-   LDA   v0+3
-   STA   HARGS+11
-   JSR   check@run0
-   STA   HARGS+12
+   LDX   #$03
+.check@reroll@1:
+   LDA   v0,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .check@reroll@1
+   LDX   #$04
+.check@reroll@2:
+   LDA   v3,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@2
    JSR   check@run1
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
+   JSR   udivmod64
    SEC
    LDA   #$00
    SBC   HARGS+24
@@ -386,8 +385,14 @@ check:
    STA   HARGS+11
    AND   #$01
    STA   HARGS+12
+   LDX   #$04
+.check@reroll@3:
+   LDA   v3,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@3
    JSR   check@run0
-   JSR   check@run1
+   JSR   udivmod64
    LDA   HARGS+24
    EOR   #$FF
    STA   __local_check__2
@@ -439,7 +444,7 @@ check:
    LDA   __local_check__fail_0
    RTS
 
-check@run2:
+check@run1:
    SUBROUTINE
 
    LDA   #$00
@@ -448,28 +453,13 @@ check@run2:
    STA   HARGS+7
    RTS
 
-check@run1:
-   SUBROUTINE
-
-   STA   HARGS+13
-   STA   HARGS+14
-   STA   HARGS+15
-   JMP   udivmod64
-
 check@run0:
    SUBROUTINE
 
-   LDA   v3
-   STA   HARGS
-   LDA   v3+1
-   STA   HARGS+1
-   LDA   v3+2
-   STA   HARGS+2
-   LDA   v3+3
-   STA   HARGS+3
-   LDA   v3+4
-   STA   HARGS+4
-   JSR   check@run2
+   JSR   check@run1
+   STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
    RTS
 
 main:

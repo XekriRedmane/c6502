@@ -51,6 +51,12 @@ main:
    LDA   @0.d+7
    STA   __local_main__0
    JSR   main@run2
+   LDX   #$07
+.main@reroll@0:
+   LDA   HARGS+16,X
+   STA   @0.d,X
+   DEX
+   BPL   .main@reroll@0
    LDA   __local_main__0
    CMP   #$3F
    BNE   .jcmp_skip@0
@@ -122,6 +128,7 @@ main:
    STA   HARGS+6
    LDA   #$C0
    JSR   main@run2
+   JSR   main@run1
    CMP   #$C0
    BNE   .jcmp_skip@2
    LDA   @0.d+6
@@ -204,6 +211,12 @@ main:
    LDA   @0.d
    STA   HARGS
    JSR   main@run3
+   LDX   #$07
+.main@reroll@1:
+   LDA   HARGS+16,X
+   STA   @0.d,X
+   DEX
+   BPL   .main@reroll@1
    LDA   __local_main__0
    CMP   #$C0
    BNE   .jcmp_skip@4
@@ -263,21 +276,14 @@ main:
    RTS
 .if_end@5:
    STA   HARGS
-   LDA   @0.d+1
-   STA   HARGS+1
-   LDA   @0.d+2
-   STA   HARGS+2
-   LDA   @0.d+3
-   STA   HARGS+3
-   LDA   @0.d+4
-   STA   HARGS+4
-   LDA   @0.d+5
-   STA   HARGS+5
-   LDA   @0.d+6
-   STA   HARGS+6
-   LDA   @0.d+7
-   STA   HARGS+7
+   LDX   #$06
+.main@reroll@2:
+   LDA   @0.d+1,X
+   STA   HARGS+1,X
+   DEX
+   BPL   .main@reroll@2
    JSR   main@run3
+   JSR   main@run1
    CMP   #$C0
    BNE   .jcmp_skip@6
    LDA   @0.d+6
@@ -359,6 +365,7 @@ main:
    LDA   #$3B
    STA   @0.d+7
    JSR   main@run2
+   JSR   main@run1
    CMP   #$3F
    BNE   .jcmp_skip@8
    LDA   @0.d+6
@@ -406,6 +413,7 @@ main:
    STA   @0.d+7
    STA   HARGS+7
    JSR   main@run3
+   JSR   main@run1
    CMP   #$44
    BNE   .jcmp_skip@9
    LDA   @0.d+6
@@ -441,36 +449,17 @@ main:
 main@run3:
    SUBROUTINE
 
-   JSR   main@run1
-   JSR   dsub
-   JMP   main@run0
+   JSR   main@run0
+   JMP   dsub
 
 main@run2:
    SUBROUTINE
 
    STA   HARGS+7
-   JSR   main@run1
-   JSR   dadd
-   JMP   main@run0
+   JSR   main@run0
+   JMP   dadd
 
 main@run1:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STA   HARGS+13
-   LDA   #$F0
-   STA   HARGS+14
-   LDA   #$3F
-   STA   HARGS+15
-   RTS
-
-main@run0:
    SUBROUTINE
 
    LDA   HARGS+16
@@ -489,6 +478,23 @@ main@run0:
    STA   @0.d+6
    LDA   HARGS+23
    STA   @0.d+7
+   RTS
+
+main@run0:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   HARGS+8
+   LDY   #$00
+   STY   HARGS+9
+   STY   HARGS+10
+   STY   HARGS+11
+   STY   HARGS+12
+   STA   HARGS+13
+   LDA   #$F0
+   STA   HARGS+14
+   LDA   #$3F
+   STA   HARGS+15
    RTS
 
 __zp_init:

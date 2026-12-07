@@ -697,14 +697,12 @@ f1:
    LDA   $C4
    STA   HARGS+3
    JSR   asl32
-   LDA   HARGS+5
-   STA   HARGS
-   LDA   HARGS+6
-   STA   HARGS+1
-   LDA   HARGS+7
-   STA   HARGS+2
-   LDA   HARGS+8
-   STA   HARGS+3
+   LDX   #$03
+.f1@reroll@0:
+   LDA   HARGS+5,X
+   STA   HARGS,X
+   DEX
+   BPL   .f1@reroll@0
    LDA   $C3
    AND   #$07
    STA   HARGS+4

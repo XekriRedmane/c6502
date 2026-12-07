@@ -134,7 +134,7 @@ __local_mix__3	EQU	$B7
 ; zp @16.s29 size=1 at=auto def=true init= weight=17
 ; zp g2 size=1 at=auto def=true init=$FF weight=11
 ; zp gp7 size=2 at=auto def=true init=<g2,>g2 weight=17
-; runtime hargs_size=32 hargs_need=24
+; runtime hargs_size=32 hargs_need=17
 ; @zp-link-meta-end
 
 mix:
@@ -613,22 +613,12 @@ f15:
    INX
    CPX   #$03
    BCC   .loop@12_start
-   LDA   gs6+1
-   STA   HARGS+16
-   LDA   gs6+2
-   STA   HARGS+17
-   LDA   gs6+3
-   STA   HARGS+18
-   LDA   gs6+4
-   STA   HARGS+19
-   LDA   gs6+5
-   STA   HARGS+20
-   LDA   gs6+6
-   STA   HARGS+21
-   LDA   gs6+7
-   STA   HARGS+22
-   LDA   gs6+8
-   STA   HARGS+23
+   LDX   #$07
+.f15@reroll@0:
+   LDA   gs6+1,X
+   STA   HARGS+16,X
+   DEX
+   BPL   .f15@reroll@0
    RTS
 
 f23:

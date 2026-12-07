@@ -362,20 +362,12 @@ f14:
    STA   HARGS+13
    AND   #$7F
    STA   HARGS+14
-   LDA   ga4
-   STA   HARGS
-   LDA   ga4+1
-   STA   HARGS+1
-   LDA   ga4+2
-   STA   HARGS+2
-   LDA   ga4+3
-   STA   HARGS+3
-   LDA   ga4+4
-   STA   HARGS+4
-   LDA   ga4+5
-   STA   HARGS+5
-   LDA   ga4+6
-   STA   HARGS+6
+   LDX   #$06
+.f14@reroll@0:
+   LDA   ga4,X
+   STA   HARGS,X
+   DEX
+   BPL   .f14@reroll@0
    LDA   #$00
    STA   HARGS+7
    STA   HARGS+15

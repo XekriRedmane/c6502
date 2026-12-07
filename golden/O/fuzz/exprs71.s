@@ -72,20 +72,18 @@ check:
    LDA   #$00
 .if_end@0:
    STA   __local_check__fail_1
-   LDA   v1
-   STA   HARGS+4
-   LDA   v1+1
-   STA   HARGS+5
-   LDA   v1+2
-   STA   HARGS+6
-   LDA   v5
-   STA   HARGS
-   LDA   v5+1
-   STA   HARGS+1
-   LDA   v5+2
-   STA   HARGS+2
-   LDA   v5+3
-   STA   HARGS+3
+   LDX   #$02
+.check@reroll@0:
+   LDA   v1,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@0
+   LDX   #$03
+.check@reroll@1:
+   LDA   v5,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@1
    LDA   v1+3
    STA   HARGS+7
    JSR   udivmod32
@@ -244,14 +242,12 @@ check:
    LDA   #$01
    AND   HARGS+8
    STA   HARGS+4
-   LDA   v1
-   STA   HARGS
-   LDA   v1+1
-   STA   HARGS+1
-   LDA   v1+2
-   STA   HARGS+2
-   LDA   v1+3
-   STA   HARGS+3
+   LDX   #$03
+.check@reroll@2:
+   LDA   v1,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@2
    JSR   asl32
    LDA   HARGS+8
    BNE   .jcmp_skip@24
@@ -366,14 +362,12 @@ check:
    STA   HARGS+2
    LDA   #$FF
    STA   HARGS+3
-   LDA   v2
-   STA   HARGS+4
-   LDA   v2+1
-   STA   HARGS+5
-   LDA   v2+2
-   STA   HARGS+6
-   LDA   v2+3
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@3:
+   LDA   v2,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@3
    JSR   mul32
    LDA   v5
    SEC

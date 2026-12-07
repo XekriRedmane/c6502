@@ -531,14 +531,12 @@ f20:
    LDA   ga6+2
    ORA   ga6+3
    BEQ   .if_else@2
-   LDA   @13.s26
-   STA   HARGS
-   LDA   @13.s26+1
-   STA   HARGS+1
-   LDA   @13.s26+2
-   STA   HARGS+2
-   LDA   @13.s26+3
-   STA   HARGS+3
+   LDX   #$03
+.f20@reroll@0:
+   LDA   @13.s26,X
+   STA   HARGS,X
+   DEX
+   BPL   .f20@reroll@0
    LDA   #$06
    STA   HARGS+4
    JSR   asl32

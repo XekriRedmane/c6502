@@ -44,14 +44,12 @@ check:
    LDA   #$00
 .if_end@0:
    STA   __local_check__fail_1
-   LDA   v4
-   STA   HARGS
-   LDA   v4+1
-   STA   HARGS+1
-   LDA   v4+2
-   STA   HARGS+2
-   LDA   v4+3
-   STA   HARGS+3
+   LDX   #$03
+.check@reroll@0:
+   LDA   v4,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    LDA   v0
    STA   HARGS+4
    JSR   asr32
@@ -100,14 +98,12 @@ check:
    ROL
    EOR   #$01
    STA   HARGS+4
-   LDA   HARGS+8
-   STA   HARGS
-   LDA   HARGS+9
-   STA   HARGS+1
-   LDA   HARGS+10
-   STA   HARGS+2
-   LDA   HARGS+11
-   STA   HARGS+3
+   LDX   #$03
+.check@reroll@1:
+   LDA   HARGS+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@1
    JSR   asl32
    LDA   HARGS+5
    ORA   HARGS+6

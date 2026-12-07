@@ -93,11 +93,10 @@ __local_f5__6	EQU	$AD
 ; call f4 -> f5
 ; call main -> f0
 ; item f5 section=.text local=true zero=false
-; item f5@run0 section=.text local=true zero=false
 ; item f4 section=.text local=false zero=false
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=true zero=false
-; item f2@run1 section=.text local=true zero=false
+; item f2@run0 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -116,7 +115,13 @@ f5:
    LDA   g2
    ORA   #$01
    STA   HARGS+4
-   JSR   f5@run0
+   LDX   #$03
+.f5@reroll@0:
+   LDA   g1,X
+   STA   HARGS,X
+   DEX
+   BPL   .f5@reroll@0
+   LDA   #$00
    STA   HARGS+5
    LDY   #$00
    STY   HARGS+6
@@ -180,20 +185,6 @@ f5:
    LDA   __local_f5__4
    RTS
 
-f5@run0:
-   SUBROUTINE
-
-   LDA   g1
-   STA   HARGS
-   LDA   g1+1
-   STA   HARGS+1
-   LDA   g1+2
-   STA   HARGS+2
-   LDA   g1+3
-   STA   HARGS+3
-   LDA   #$00
-   RTS
-
 f4:
    SUBROUTINE
 
@@ -255,7 +246,13 @@ f3:
    STA   __local_f3__2
 .and_end@3:
    STA   __local_f3__3
-   JSR   f5@run0
+   LDX   #$03
+.f3@reroll@0:
+   LDA   g1,X
+   STA   HARGS,X
+   DEX
+   BPL   .f3@reroll@0
+   LDA   #$00
    STA   HARGS+4
    LDY   #$00
    STY   HARGS+5
@@ -290,14 +287,12 @@ f3:
    STA   HARGS+6
    LDA   __local_f3__0
    STA   HARGS+7
-   LDA   HARGS+8
-   STA   HARGS
-   LDA   HARGS+9
-   STA   HARGS+1
-   LDA   HARGS+10
-   STA   HARGS+2
-   LDA   HARGS+11
-   STA   HARGS+3
+   LDX   #$03
+.f3@reroll@1:
+   LDA   HARGS+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .f3@reroll@1
    JSR   udivmod32
    LDA   HARGS+12
    STA   __local_f3__7
@@ -463,7 +458,7 @@ f2:
    LDA   #$00
    STA   HARGS+1
    LDA   __local_f2__2
-   JSR   f2@run1
+   JSR   f2@run0
    CLC
    ADC   HARGS+12
    STA   __local_f2__4
@@ -510,7 +505,7 @@ f2:
    LDA   __local_f2__3
    STA   HARGS+1
    LDA   __local_f2__2
-   JSR   f2@run1
+   JSR   f2@run0
    CMP   #$EC
    LDA   #$00
    SBC   #$03
@@ -527,7 +522,7 @@ f2:
    JSR   inline_str_ret
    RTS
 
-f2@run1:
+f2@run0:
    SUBROUTINE
 
    STA   HARGS+2

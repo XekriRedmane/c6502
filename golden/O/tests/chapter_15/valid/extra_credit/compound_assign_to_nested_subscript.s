@@ -237,22 +237,12 @@ main:
 .lb_skip@0:
    JMP   .loop@1_start
 .loop@0_break:
-   LDA   dbl_nested_arr+24
-   STA   HARGS
-   LDA   dbl_nested_arr+25
-   STA   HARGS+1
-   LDA   dbl_nested_arr+26
-   STA   HARGS+2
-   LDA   dbl_nested_arr+27
-   STA   HARGS+3
-   LDA   dbl_nested_arr+28
-   STA   HARGS+4
-   LDA   dbl_nested_arr+29
-   STA   HARGS+5
-   LDA   dbl_nested_arr+30
-   STA   HARGS+6
-   LDA   dbl_nested_arr+31
-   STA   HARGS+7
+   LDX   #$07
+.main@reroll@0:
+   LDA   dbl_nested_arr+24,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    TYA
    STA   HARGS+8
    STY   HARGS+9

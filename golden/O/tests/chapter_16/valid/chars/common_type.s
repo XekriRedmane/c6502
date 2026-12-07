@@ -164,18 +164,12 @@ multiply:
    STA   __local_multiply__1
    LDA   HARGS+3
    STA   __local_multiply__0
-   LDA   HARGS+4
-   STA   HARGS+10
-   LDA   HARGS+5
-   STA   HARGS+11
-   LDA   HARGS+6
-   STA   HARGS+12
-   LDA   HARGS+7
-   STA   HARGS+13
-   LDA   HARGS+8
-   STA   HARGS+14
-   LDA   HARGS+9
-   STA   HARGS+15
+   LDX   #$05
+.multiply@reroll@0:
+   LDA   HARGS+4,X
+   STA   HARGS+10,X
+   DEX
+   BPL   .multiply@reroll@0
    LDA   #$00
    STA   HARGS
    LDY   #$00
@@ -194,22 +188,12 @@ multiply:
    LDA   __local_multiply__0
    STA   HARGS+9
    JSR   dmul
-   LDA   HARGS+16
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
-   LDA   HARGS+20
-   STA   HARGS+4
-   LDA   HARGS+21
-   STA   HARGS+5
-   LDA   HARGS+22
-   STA   HARGS+6
-   LDA   HARGS+23
-   STA   HARGS+7
+   LDX   #$07
+.multiply@reroll@1:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .multiply@reroll@1
    JSR   d2u
    LDA   HARGS+8
    CMP   #$6B

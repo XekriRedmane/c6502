@@ -13,7 +13,7 @@ DPTR	EQU	$24
 ; zp @3.sc size=1 at=auto def=true init=$46 weight=7 local=true
 ; zp @2.uc size=1 at=auto def=true init=$C8 weight=6 local=true
 ; zp @0.c size=1 at=auto def=true init=$64 weight=5 local=true
-; runtime hargs_size=32 hargs_need=24
+; runtime hargs_size=32 hargs_need=17
 ; @zp-link-meta-end
 
 main:
@@ -82,22 +82,12 @@ main:
    STY   HARGS+14
    STA   HARGS+15
    JSR   dsub
-   LDA   HARGS+16
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
-   LDA   HARGS+20
-   STA   HARGS+4
-   LDA   HARGS+21
-   STA   HARGS+5
-   LDA   HARGS+22
-   STA   HARGS+6
-   LDA   HARGS+23
-   STA   HARGS+7
+   LDX   #$07
+.main@reroll@0:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    JSR   d2u
    LDA   HARGS+8
    STA   @2.uc

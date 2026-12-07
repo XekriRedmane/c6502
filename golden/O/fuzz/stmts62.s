@@ -290,25 +290,21 @@ f12:
 .lb_skip@0:
    JMP   .switch@3_break
 .case@4:
-   LDA   g1
-   STA   HARGS
-   LDA   g1+1
-   STA   HARGS+1
-   LDA   g1+2
-   STA   HARGS+2
-   LDA   g1+3
-   STA   HARGS+3
+   LDX   #$03
+.f12@reroll@0:
+   LDA   g1,X
+   STA   HARGS,X
+   DEX
+   BPL   .f12@reroll@0
    LDA   #$06
    STA   HARGS+4
    JSR   asl32
-   LDA   HARGS+5
-   STA   g1
-   LDA   HARGS+6
-   STA   g1+1
-   LDA   HARGS+7
-   STA   g1+2
-   LDA   HARGS+8
-   STA   g1+3
+   LDX   #$03
+.f12@reroll@1:
+   LDA   HARGS+5,X
+   STA   g1,X
+   DEX
+   BPL   .f12@reroll@1
    LDA   HARGS+5
    RTS
 .case@5:
@@ -487,14 +483,12 @@ f18:
    JSR   fin1@run5
    LDA   ga8+1
    STA   HARGS+4
-   LDA   g2
-   STA   HARGS
-   LDA   g2+1
-   STA   HARGS+1
-   LDA   g2+2
-   STA   HARGS+2
-   LDA   g2+3
-   STA   HARGS+3
+   LDX   #$03
+.f18@reroll@0:
+   LDA   g2,X
+   STA   HARGS,X
+   DEX
+   BPL   .f18@reroll@0
    LDA   #$00
    STA   HARGS+5
    LDY   #$00

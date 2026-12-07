@@ -359,14 +359,12 @@ f5:
    ADC   g1
    AND   #$07
    STA   HARGS+4
-   LDA   g0
-   STA   HARGS
-   LDA   g0+1
-   STA   HARGS+1
-   LDA   g0+2
-   STA   HARGS+2
-   LDA   g0+3
-   STA   HARGS+3
+   LDX   #$03
+.f5@reroll@0:
+   LDA   g0,X
+   STA   HARGS,X
+   DEX
+   BPL   .f5@reroll@0
    JSR   asr32
    LDX   HARGS+6
    LDA   HARGS+5

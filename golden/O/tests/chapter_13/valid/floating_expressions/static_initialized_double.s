@@ -77,22 +77,12 @@ return_static_variable:
    LDA   #$3F
    STA   HARGS+15
    JSR   dadd
-   LDA   HARGS+16
-   STA   @0.d
-   LDA   HARGS+17
-   STA   @0.d+1
-   LDA   HARGS+18
-   STA   @0.d+2
-   LDA   HARGS+19
-   STA   @0.d+3
-   LDA   HARGS+20
-   STA   @0.d+4
-   LDA   HARGS+21
-   STA   @0.d+5
-   LDA   HARGS+22
-   STA   @0.d+6
-   LDA   HARGS+23
-   STA   @0.d+7
+   LDX   #$07
+.return_static_variable@reroll@0:
+   LDA   HARGS+16,X
+   STA   @0.d,X
+   DEX
+   BPL   .return_static_variable@reroll@0
    LDA   __local_return_static_variable__ret_0
    STA   HARGS+16
    LDA   __local_return_static_variable__ret_1

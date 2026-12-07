@@ -68,22 +68,12 @@ __local_check_12_ints__a_0	EQU	$BD
 main:
    SUBROUTINE
 
-   LDA   glob
-   STA   HARGS
-   LDA   glob+1
-   STA   HARGS+1
-   LDA   glob+2
-   STA   HARGS+2
-   LDA   glob+3
-   STA   HARGS+3
-   LDA   glob+4
-   STA   HARGS+4
-   LDA   glob+5
-   STA   HARGS+5
-   LDA   glob+6
-   STA   HARGS+6
-   LDA   glob+7
-   STA   HARGS+7
+   LDX   #$07
+.main@reroll@0:
+   LDA   glob,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    LDA   #$C2
    STA   HARGS+9
    LDA   #$EB

@@ -255,6 +255,7 @@ check:
    LDA   __local_check__6
    STA   HARGS+4
    LDA   __local_check__5
+   STA   HARGS+5
    JSR   check@run1
    JSR   mul64
    LDA   HARGS+16
@@ -282,17 +283,12 @@ check:
    STX   HARGS+8
    LDX   __local_check__4
    JSR   check@run0
-   LDA   v1
-   STA   HARGS
-   LDA   v1+1
-   STA   HARGS+1
-   LDA   v1+2
-   STA   HARGS+2
-   LDA   v1+3
-   STA   HARGS+3
-   LDA   v1+4
-   STA   HARGS+4
-   LDA   v1+5
+   LDX   #$05
+.check@reroll@0:
+   LDA   v1,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    JSR   check@run1
    JSR   udivmod64
    LDA   HARGS+29
@@ -381,7 +377,6 @@ check:
 check@run1:
    SUBROUTINE
 
-   STA   HARGS+5
    LDA   #$00
    STA   HARGS+6
    STA   HARGS+7

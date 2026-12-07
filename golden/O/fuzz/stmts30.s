@@ -89,7 +89,7 @@ __local_mix__3	EQU	$9F
 ; zp g1 size=1 at=auto def=true init=$00 weight=11
 ; zp @8.s19 size=2 at=auto def=true init=$00,$80 weight=8 local=true
 ; zp g2 size=1 at=auto def=true init=$FF weight=3
-; runtime hargs_size=32 hargs_need=24
+; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
 
 mix:
@@ -304,14 +304,12 @@ f8:
    LDA   #$00
    STA   __local_f8__w14
 .loop@1_start:
-   LDA   z4
-   STA   HARGS
-   LDA   z4+1
-   STA   HARGS+1
-   LDA   z4+2
-   STA   HARGS+2
-   LDA   z4+3
-   STA   HARGS+3
+   LDX   #$03
+.f8@reroll@0:
+   LDA   z4,X
+   STA   HARGS,X
+   DEX
+   BPL   .f8@reroll@0
    LDA   #$03
    STA   HARGS+4
    LDA   #$00
@@ -539,22 +537,12 @@ f15:
 main:
    SUBROUTINE
 
-   LDA   gs7+1
-   STA   HARGS
-   LDA   gs7+2
-   STA   HARGS+1
-   LDA   gs7+3
-   STA   HARGS+2
-   LDA   gs7+4
-   STA   HARGS+3
-   LDA   gs7+5
-   STA   HARGS+4
-   LDA   gs7+6
-   STA   HARGS+5
-   LDA   gs7+7
-   STA   HARGS+6
-   LDA   gs7+8
-   STA   HARGS+7
+   LDX   #$07
+.main@reroll@0:
+   LDA   gs7+1,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    LDA   #$05
    STA   HARGS+8
    LDA   #$00
@@ -567,22 +555,12 @@ main:
    STY   HARGS+14
    STA   HARGS+15
    JSR   mul64
-   LDA   HARGS+16
-   STA   gs7+1
-   LDA   HARGS+17
-   STA   gs7+2
-   LDA   HARGS+18
-   STA   gs7+3
-   LDA   HARGS+19
-   STA   gs7+4
-   LDA   HARGS+20
-   STA   gs7+5
-   LDA   HARGS+21
-   STA   gs7+6
-   LDA   HARGS+22
-   STA   gs7+7
-   LDA   HARGS+23
-   STA   gs7+8
+   LDX   #$07
+.main@reroll@1:
+   LDA   HARGS+16,X
+   STA   gs7+1,X
+   DEX
+   BPL   .main@reroll@1
    LDA   #$00
    STA   __local_main__l22
    LDX   #$00

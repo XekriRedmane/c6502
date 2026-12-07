@@ -39,14 +39,12 @@ check:
 .sx_done@1:
    STA   HARGS+6
    STA   HARGS+7
-   LDA   v0
-   STA   HARGS
-   LDA   v0+1
-   STA   HARGS+1
-   LDA   v0+2
-   STA   HARGS+2
-   LDA   v0+3
-   STA   HARGS+3
+   LDX   #$03
+.check@reroll@0:
+   LDA   v0,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    LDA   v2
    STA   HARGS+4
    LDA   v2+1

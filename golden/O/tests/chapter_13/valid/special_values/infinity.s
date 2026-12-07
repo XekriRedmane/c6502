@@ -22,8 +22,6 @@ __local_main__15	EQU	$8F
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
-; item main@run2 section=.text local=true zero=false
-; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item inf section=.data local=false zero=false
 ; item very_large section=.data local=false zero=false
@@ -57,23 +55,18 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   JSR   main@run1
-   LDA   inf
-   STA   HARGS+8
-   LDA   inf+1
-   STA   HARGS+9
-   LDA   inf+2
-   STA   HARGS+10
-   LDA   inf+3
-   STA   HARGS+11
-   LDA   inf+4
-   STA   HARGS+12
-   LDA   inf+5
-   STA   HARGS+13
-   LDA   inf+6
-   STA   HARGS+14
-   LDA   inf+7
-   STA   HARGS+15
+   LDX   #$07
+.main@reroll@0:
+   LDA   very_large,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
+   LDX   #$07
+.main@reroll@1:
+   LDA   inf,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@1
    JSR   dlt
    LDA   HARGS+16
    BNE   .if_end@1
@@ -81,7 +74,12 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   JSR   main@run1
+   LDX   #$07
+.main@reroll@2:
+   LDA   very_large,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@2
    LDA   #$00
    STA   HARGS+8
    LDY   #$00
@@ -124,9 +122,16 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   JSR   main@run2
-   LDA   #$3F
    JSR   main@run0
+   LDA   #$3F
+   STA   HARGS+7
+   LDX   #$07
+.main@reroll@3:
+   LDA   zero,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@3
+   JSR   ddiv
    LDA   HARGS+23
    CMP   inf+7
    BNE   .jcmp_skip@2
@@ -173,9 +178,16 @@ main:
    LDA   inf+7
    EOR   #$80
    STA   __local_main__8
-   JSR   main@run2
-   LDA   #$BF
    JSR   main@run0
+   LDA   #$BF
+   STA   HARGS+7
+   LDX   #$07
+.main@reroll@4:
+   LDA   zero,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@4
+   JSR   ddiv
    LDA   HARGS+16
    STA   __local_main__7
    LDA   HARGS+17
@@ -192,20 +204,12 @@ main:
    STA   __local_main__1
    LDA   HARGS+23
    STA   __local_main__0
-   LDA   very_large
-   STA   HARGS+8
-   LDA   very_large+1
-   STA   HARGS+9
-   LDA   very_large+2
-   STA   HARGS+10
-   LDA   very_large+3
-   STA   HARGS+11
-   LDA   very_large+4
-   STA   HARGS+12
-   LDA   very_large+5
-   STA   HARGS+13
-   LDA   very_large+6
-   STA   HARGS+14
+   LDX   #$06
+.main@reroll@5:
+   LDA   very_large,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@5
    LDA   very_large+7
    EOR   #$80
    STA   HARGS+15
@@ -265,7 +269,7 @@ main:
    TXA
    RTS
 
-main@run2:
+main@run0:
    SUBROUTINE
 
    LDA   #$00
@@ -279,49 +283,6 @@ main@run2:
    LDA   #$F0
    STA   HARGS+6
    RTS
-
-main@run1:
-   SUBROUTINE
-
-   LDA   very_large
-   STA   HARGS
-   LDA   very_large+1
-   STA   HARGS+1
-   LDA   very_large+2
-   STA   HARGS+2
-   LDA   very_large+3
-   STA   HARGS+3
-   LDA   very_large+4
-   STA   HARGS+4
-   LDA   very_large+5
-   STA   HARGS+5
-   LDA   very_large+6
-   STA   HARGS+6
-   LDA   very_large+7
-   STA   HARGS+7
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   STA   HARGS+7
-   LDA   zero
-   STA   HARGS+8
-   LDA   zero+1
-   STA   HARGS+9
-   LDA   zero+2
-   STA   HARGS+10
-   LDA   zero+3
-   STA   HARGS+11
-   LDA   zero+4
-   STA   HARGS+12
-   LDA   zero+5
-   STA   HARGS+13
-   LDA   zero+6
-   STA   HARGS+14
-   LDA   zero+7
-   STA   HARGS+15
-   JMP   ddiv
 
 inf:
    DC.L  $00000000

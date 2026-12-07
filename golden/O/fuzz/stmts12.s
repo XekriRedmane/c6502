@@ -474,10 +474,12 @@ f23@run0:
 main:
    SUBROUTINE
 
-   LDA   gs5+3
-   STA   gs5+1
-   LDA   gs5+4
-   STA   gs5+2
+   LDX   #$01
+.main@reroll@0:
+   LDA   gs5+3,X
+   STA   gs5+1,X
+   DEX
+   BPL   .main@reroll@0
    LDA   ga4
    SEC
    SBC   #$FF

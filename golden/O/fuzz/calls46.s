@@ -204,14 +204,12 @@ f1:
    STA   $80
    AND   #$07
    STA   HARGS+4
-   LDA   g1
-   STA   HARGS
-   LDA   g1+1
-   STA   HARGS+1
-   LDA   g1+2
-   STA   HARGS+2
-   LDA   g1+3
-   STA   HARGS+3
+   LDX   #$03
+.f1@reroll@0:
+   LDA   g1,X
+   STA   HARGS,X
+   DEX
+   BPL   .f1@reroll@0
    JSR   asr32
    LDA   HARGS+5
    STA   $87

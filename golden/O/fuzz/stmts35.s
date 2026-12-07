@@ -596,14 +596,12 @@ f24:
 .sx_done@15:
    STA   __local_f24__5
    STA   __local_f24__4
-   LDA   gs4+2
-   STA   HARGS
-   LDA   gs4+3
-   STA   HARGS+1
-   LDA   gs4+4
-   STA   HARGS+2
-   LDA   gs4+5
-   STA   HARGS+3
+   LDX   #$03
+.f24@reroll@0:
+   LDA   gs4+2,X
+   STA   HARGS,X
+   DEX
+   BPL   .f24@reroll@0
    LDA   #$05
    STA   HARGS+4
    LDA   #$00

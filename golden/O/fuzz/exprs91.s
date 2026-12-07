@@ -62,18 +62,18 @@ check:
    LDA   __local_check__fail_1
    STA   HARGS+4
    JSR   lsr32
-   LDA   HARGS+5
-   STA   HARGS
-   LDA   HARGS+6
-   STA   HARGS+1
-   LDA   HARGS+7
-   STA   HARGS+2
-   LDA   v4
-   STA   HARGS+4
-   LDA   v4+1
-   STA   HARGS+5
-   LDA   v4+2
-   STA   HARGS+6
+   LDX   #$02
+.check@reroll@0:
+   LDA   HARGS+5,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
+   LDX   #$02
+.check@reroll@1:
+   LDA   v4,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@1
    LDA   #$00
    STA   HARGS+3
    STA   HARGS+7
@@ -184,12 +184,12 @@ check:
    ORA   #$04
    STA   __local_check__fail_0
 .if_end@6:
-   LDA   v4
-   STA   HARGS
-   LDA   v4+1
-   STA   HARGS+1
-   LDA   v4+2
-   STA   HARGS+2
+   LDX   #$02
+.check@reroll@2:
+   LDA   v4,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@2
    LDA   #$00
    STA   HARGS+3
    LDA   v0

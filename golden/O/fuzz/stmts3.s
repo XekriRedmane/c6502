@@ -711,14 +711,12 @@ f19:
    STA   __zpabi_mix__v_0
    LDA   __zpabi_f19__p22_1
    JSR   fin1@run7
-   LDA   g4
-   STA   HARGS
-   LDA   g4+1
-   STA   HARGS+1
-   LDA   g4+2
-   STA   HARGS+2
-   LDA   g4+3
-   STA   HARGS+3
+   LDX   #$03
+.f19@reroll@0:
+   LDA   g4,X
+   STA   HARGS,X
+   DEX
+   BPL   .f19@reroll@0
    LDA   #$03
    STA   HARGS+4
    JSR   asr32

@@ -1500,14 +1500,12 @@ f0:
    LDA   g0
    ORA   #$01
    STA   HARGS+8
-   LDA   g0+1
-   STA   HARGS+9
-   LDA   g0+2
-   STA   HARGS+10
-   LDA   g0+3
-   STA   HARGS+11
-   LDA   g0+4
-   STA   HARGS+12
+   LDX   #$03
+.f0@reroll@0:
+   LDA   g0+1,X
+   STA   HARGS+9,X
+   DEX
+   BPL   .f0@reroll@0
    LDA   $CB
    STA   HARGS
    LDA   $CA

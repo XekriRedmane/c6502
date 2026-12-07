@@ -590,20 +590,12 @@ f0:
    LDA   __local_f0__8
    AND   #$07
    STA   HARGS+8
-   LDA   g2
-   STA   HARGS
-   LDA   g2+1
-   STA   HARGS+1
-   LDA   g2+2
-   STA   HARGS+2
-   LDA   g2+3
-   STA   HARGS+3
-   LDA   g2+4
-   STA   HARGS+4
-   LDA   g2+5
-   STA   HARGS+5
-   LDA   g2+6
-   STA   HARGS+6
+   LDX   #$06
+.f0@reroll@0:
+   LDA   g2,X
+   STA   HARGS,X
+   DEX
+   BPL   .f0@reroll@0
    LDA   #$00
    STA   HARGS+7
    JSR   lsr64

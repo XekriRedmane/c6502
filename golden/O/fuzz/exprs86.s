@@ -358,16 +358,12 @@ check:
    STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
-   LDA   HARGS+16
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
-   LDA   HARGS+20
-   STA   HARGS+4
+   LDX   #$04
+.check@reroll@0:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    LDA   HARGS+21
    AND   #$03
    STA   HARGS+5

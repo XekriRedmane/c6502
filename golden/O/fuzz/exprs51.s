@@ -132,14 +132,12 @@ check:
    LDA   #$00
    STA   __local_check__fail_1
 .if_end@3:
-   LDA   v2
-   STA   HARGS
-   LDA   v2+1
-   STA   HARGS+1
-   LDA   v2+2
-   STA   HARGS+2
-   LDA   v2+3
-   STA   HARGS+3
+   LDX   #$03
+.check@reroll@0:
+   LDA   v2,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    LDA   #$00
    STA   HARGS+4
    LDY   #$01

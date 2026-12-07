@@ -41,22 +41,12 @@ uint_to_double:
    LDA   __zpabi_uint_to_double__ui_3
    STA   HARGS+3
    JSR   ul2d
-   LDA   HARGS+4
-   STA   HARGS+16
-   LDA   HARGS+5
-   STA   HARGS+17
-   LDA   HARGS+6
-   STA   HARGS+18
-   LDA   HARGS+7
-   STA   HARGS+19
-   LDA   HARGS+8
-   STA   HARGS+20
-   LDA   HARGS+9
-   STA   HARGS+21
-   LDA   HARGS+10
-   STA   HARGS+22
-   LDA   HARGS+11
-   STA   HARGS+23
+   LDX   #$07
+.uint_to_double@reroll@0:
+   LDA   HARGS+4,X
+   STA   HARGS+16,X
+   DEX
+   BPL   .uint_to_double@reroll@0
    RTS
 
 ulong_to_double:
@@ -79,22 +69,12 @@ ulong_to_double:
    LDA   __zpabi_ulong_to_double__ul_7
    STA   HARGS+7
    JSR   ull2d
-   LDA   HARGS+8
-   STA   HARGS+16
-   LDA   HARGS+9
-   STA   HARGS+17
-   LDA   HARGS+10
-   STA   HARGS+18
-   LDA   HARGS+11
-   STA   HARGS+19
-   LDA   HARGS+12
-   STA   HARGS+20
-   LDA   HARGS+13
-   STA   HARGS+21
-   LDA   HARGS+14
-   STA   HARGS+22
-   LDA   HARGS+15
-   STA   HARGS+23
+   LDX   #$07
+.ulong_to_double@reroll@0:
+   LDA   HARGS+8,X
+   STA   HARGS+16,X
+   DEX
+   BPL   .ulong_to_double@reroll@0
    RTS
 
 main:

@@ -286,9 +286,9 @@ __main_end	EQU	$0962
 __main_load_end	EQU	$0962
 __text_load	EQU	$0962
 __text_start	EQU	$0962
-__text_size	EQU	$0F98
-__text_end	EQU	$18FA
-__text_load_end	EQU	$18FA
+__text_size	EQU	$0F92
+__text_end	EQU	$18F4
+__text_load_end	EQU	$18F4
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -745,7 +745,7 @@ do_0op:
 .jtab@0:
    DC.B  $E3, $0A, $E6, $0A, $09, $11, $EC, $0A
    DC.B  $FE, $0A, $F6, $31, $8F, $32, $FF, $2B
-   DC.B  $F5, $0A, $88, $09, $05, $2C, $1C, $12
+   DC.B  $F5, $0A, $88, $09, $05, $2C, $16, $12
 .case@4:
    JMP   branch@tail1
 .case@5:
@@ -778,9 +778,9 @@ do_1op:
    PHA
    RTS
 .jtab@1:
-   DC.B  $33, $0B, $5E, $14, $1F, $15, $2B, $15
-   DC.B  $EF, $16, $8A, $0A, $A5, $0A, $41, $0B
-   DC.B  $1B, $2C, $00, $13, $49, $0B, $4E, $0B
+   DC.B  $33, $0B, $58, $14, $19, $15, $25, $15
+   DC.B  $E9, $16, $8A, $0A, $A5, $0A, $41, $0B
+   DC.B  $1B, $2C, $FA, $12, $49, $0B, $4E, $0B
    DC.B  $53, $0B, $5E, $0B, $66, $0B, $6E, $0B
 .case@18:
    TXA
@@ -841,8 +841,8 @@ do_var:
    PHA
    RTS
 .jtab@3:
-   DC.B  $A3, $0B, $3B, $0C, $6C, $0C, $1B, $17
-   DC.B  $B0, $2D, $8D, $0C, $92, $0C, $80, $18
+   DC.B  $A3, $0B, $3B, $0C, $6C, $0C, $15, $17
+   DC.B  $B0, $2D, $8D, $0C, $92, $0C, $7A, $18
    DC.B  $99, $0C, $A0, $0C
 .case@61:
    LDA   OPERANDS
@@ -1163,12 +1163,12 @@ do_2op:
    RTS
 .jtab@2:
    DC.B  $1B, $2C, $FD, $0D, $5E, $0E, $71, $0E
-   DC.B  $7D, $0E, $89, $0E, $39, $15, $9C, $0E
-   DC.B  $B9, $0E, $C9, $0E, $98, $15, $A7, $15
-   DC.B  $BD, $15, $D6, $0E, $41, $13, $E3, $0E
-   DC.B  $FE, $0E, $18, $16, $79, $16, $B9, $16
-   DC.B  $17, $0F, $25, $0F, $B1, $17, $2A, $18
-   DC.B  $68, $18
+   DC.B  $7D, $0E, $89, $0E, $33, $15, $9C, $0E
+   DC.B  $B9, $0E, $C9, $0E, $92, $15, $A1, $15
+   DC.B  $B7, $15, $D6, $0E, $3B, $13, $E3, $0E
+   DC.B  $FE, $0E, $12, $16, $73, $16, $B3, $16
+   DC.B  $17, $0F, $25, $0F, $AB, $17, $24, $18
+   DC.B  $62, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1663,21 +1663,21 @@ get_next_zchar:
    RTS
 print_string_literal:
    SUBROUTINE
-   LDA   Z_PC
-   STA   Z_PC2
-   LDA   Z_PC+1
-   STA   Z_PC2+1
-   LDA   Z_PC+2
-   STA   Z_PC2+2
+   LDX   #$02
+.print_string_literal@reroll@0:
+   LDA   Z_PC,X
+   STA   Z_PC2,X
+   DEX
+   BPL   .print_string_literal@reroll@0
    LDA   #$00
    STA   ZCODE_PAGE_VALID2
    JSR   print_zstring
-   LDA   Z_PC2
-   STA   Z_PC
-   LDA   Z_PC2+1
-   STA   Z_PC+1
-   LDA   Z_PC2+2
-   STA   Z_PC+2
+   LDX   #$02
+.print_string_literal@reroll@1:
+   LDA   Z_PC2,X
+   STA   Z_PC,X
+   DEX
+   BPL   .print_string_literal@reroll@1
    LDA   ZCODE_PAGE_VALID2
    STA   ZCODE_PAGE_VALID
    LDA   ZCODE_PAGE_ADDR2

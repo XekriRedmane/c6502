@@ -79,31 +79,25 @@ check:
 .sx_done@2:
    STA   __local_check__4
    STA   __local_check__3
-   LDA   v0
-   STA   HARGS
-   LDA   v0+1
-   STA   HARGS+1
-   LDA   v0+2
-   STA   HARGS+2
-   LDA   v0+3
-   STA   HARGS+3
-   LDA   v4
-   STA   HARGS+4
-   LDA   v4+1
-   STA   HARGS+5
-   LDA   v4+2
-   STA   HARGS+6
-   LDA   v4+3
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@0:
+   LDA   v0,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
+   LDX   #$03
+.check@reroll@1:
+   LDA   v4,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@1
    JSR   mul32
-   LDA   HARGS+8
-   STA   HARGS+4
-   LDA   HARGS+9
-   STA   HARGS+5
-   LDA   HARGS+10
-   STA   HARGS+6
-   LDA   HARGS+11
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@2:
+   LDA   HARGS+8,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@2
    LDA   __local_check__5
    STA   HARGS
    LDA   #$00

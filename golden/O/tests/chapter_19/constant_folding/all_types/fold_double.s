@@ -41,11 +41,11 @@ __local_main__0	EQU	$80
 ; item target_add section=.text local=false zero=false
 ; item target_sub section=.text local=false zero=false
 ; item target_sub@tail0 section=.text local=true zero=false
-; item target_sub@tail0@run3 section=.text local=true zero=false
+; item target_sub@tail0@run2 section=.text local=true zero=false
 ; item target_mult section=.text local=false zero=false
 ; item target_div section=.text local=false zero=false
 ; item target_div_underflow section=.text local=false zero=false
-; item target_div_underflow@run4 section=.text local=true zero=false
+; item target_div_underflow@run3 section=.text local=true zero=false
 ; item target_neg section=.text local=false zero=false
 ; item target_not section=.text local=false zero=false
 ; item target_eq section=.text local=false zero=false
@@ -56,11 +56,10 @@ __local_main__0	EQU	$80
 ; item target_lt section=.text local=false zero=false
 ; item target_le section=.text local=false zero=false
 ; item target_negate_zero section=.text local=false zero=false
-; item target_negate_zero@run2 section=.text local=true zero=false
+; item target_negate_zero@run1 section=.text local=true zero=false
 ; item target_infinity section=.text local=false zero=false
 ; item target_compare_infininty section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
@@ -99,13 +98,13 @@ target_sub:
 target_sub@tail0:
    SUBROUTINE
 
-   JSR   target_sub@tail0@run3
+   JSR   target_sub@tail0@run2
    STY   HARGS+21
    STY   HARGS+22
    STA   HARGS+23
    RTS
 
-target_sub@tail0@run3:
+target_sub@tail0@run2:
    SUBROUTINE
 
    STY   HARGS+18
@@ -121,7 +120,7 @@ target_mult:
    LDA   #$33
    STA   HARGS+17
    LDY   #$33
-   JSR   target_sub@tail0@run3
+   JSR   target_sub@tail0@run2
    STA   HARGS+21
    LDA   #$19
    STA   HARGS+22
@@ -153,10 +152,10 @@ target_div:
 target_div_underflow:
    SUBROUTINE
 
-   JSR   target_div_underflow@run4
+   JSR   target_div_underflow@run3
    JMP   target_sub@tail0
 
-target_div_underflow@run4:
+target_div_underflow@run3:
    SUBROUTINE
 
    LDA   #$00
@@ -237,24 +236,24 @@ target_le:
 target_negate_zero:
    SUBROUTINE
 
-   JSR   target_negate_zero@run2
+   JSR   target_negate_zero@run1
    STY   HARGS+21
    STA   HARGS+22
    LDA   #$80
    STA   HARGS+23
    RTS
 
-target_negate_zero@run2:
+target_negate_zero@run1:
    SUBROUTINE
 
-   JSR   target_div_underflow@run4
-   JSR   target_sub@tail0@run3
+   JSR   target_div_underflow@run3
+   JSR   target_sub@tail0@run2
    RTS
 
 target_infinity:
    SUBROUTINE
 
-   JSR   target_negate_zero@run2
+   JSR   target_negate_zero@run1
    STA   HARGS+21
    LDA   #$F0
    STA   HARGS+22
@@ -382,14 +381,19 @@ main:
    RTS
 .if_end@3:
    JSR   target_div_underflow
-   JSR   main@run1
+   JSR   main@run0
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
    RTS
 .if_end@4:
    JSR   target_neg
-   JSR   main@run0
+   LDX   #$07
+.main@reroll@0:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    LDA   #$82
    STA   HARGS+8
    LDA   #$B8
@@ -407,7 +411,7 @@ main:
    LDA   #$3E
    STA   HARGS+15
    JSR   dadd
-   JSR   main@run1
+   JSR   main@run0
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -502,22 +506,12 @@ main:
    RTS
 .if_end@14:
    JSR   target_negate_zero
-   LDA   HARGS+16
-   STA   HARGS+8
-   LDA   HARGS+17
-   STA   HARGS+9
-   LDA   HARGS+18
-   STA   HARGS+10
-   LDA   HARGS+19
-   STA   HARGS+11
-   LDA   HARGS+20
-   STA   HARGS+12
-   LDA   HARGS+21
-   STA   HARGS+13
-   LDA   HARGS+22
-   STA   HARGS+14
-   LDA   HARGS+23
-   STA   HARGS+15
+   LDX   #$07
+.main@reroll@1:
+   LDA   HARGS+16,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@1
    LDA   #$00
    STA   HARGS
    LDY   #$00
@@ -531,7 +525,12 @@ main:
    LDA   #$3F
    STA   HARGS+7
    JSR   ddiv
-   JSR   main@run0
+   LDX   #$07
+.main@reroll@2:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@2
    LDA   #$00
    STA   HARGS+8
    LDY   #$00
@@ -553,7 +552,7 @@ main:
    TXA
    RTS
 
-main@run1:
+main@run0:
    SUBROUTINE
 
    LDA   HARGS+16
@@ -564,25 +563,4 @@ main@run1:
    ORA   HARGS+21
    ORA   HARGS+22
    ORA   HARGS+23
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   LDA   HARGS+16
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
-   LDA   HARGS+20
-   STA   HARGS+4
-   LDA   HARGS+21
-   STA   HARGS+5
-   LDA   HARGS+22
-   STA   HARGS+6
-   LDA   HARGS+23
-   STA   HARGS+7
    RTS

@@ -71,14 +71,12 @@ check:
 .sx_done@1:
    STA   HARGS+6
    STA   HARGS+7
-   LDA   HARGS+12
-   STA   HARGS
-   LDA   HARGS+13
-   STA   HARGS+1
-   LDA   HARGS+14
-   STA   HARGS+2
-   LDA   HARGS+15
-   STA   HARGS+3
+   LDX   #$03
+.check@reroll@0:
+   LDA   HARGS+12,X
+   STA   HARGS,X
+   DEX
+   BPL   .check@reroll@0
    LDA   __local_check__0
    STA   HARGS+4
    LDA   #$00

@@ -234,14 +234,12 @@ check:
    LDA   __zpabi_check__v1_3
    STA   HARGS+7
    JSR   mul32
-   LDA   HARGS+8
-   STA   HARGS+4
-   LDA   HARGS+9
-   STA   HARGS+5
-   LDA   HARGS+10
-   STA   HARGS+6
-   LDA   HARGS+11
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@0:
+   LDA   HARGS+8,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@0
    LDA   __local_check__3
    STA   HARGS
    LDA   #$00

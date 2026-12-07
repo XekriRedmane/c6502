@@ -35,7 +35,6 @@ __zpabi_copysign__y_7	EQU	$8F
 ; call main -> target
 ; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
@@ -72,7 +71,14 @@ main:
    LDX   #$00
    TXA
    JSR   target
-   JSR   main@run1
+   LDX   #$07
+.main@reroll@0:
+   LDA   HARGS+16,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@0
+   JSR   main@run0
+   LDA   HARGS+16
    STA   __local_main__7
    LDA   HARGS+17
    STA   __local_main__6
@@ -91,22 +97,19 @@ main:
    LDX   #$00
    LDA   #$01
    JSR   target
-   JSR   main@run1
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
-   LDA   HARGS+20
-   STA   HARGS+4
-   LDA   HARGS+21
-   STA   HARGS+5
-   LDA   HARGS+22
-   STA   HARGS+6
-   LDA   HARGS+23
-   STA   HARGS+7
+   LDX   #$07
+.main@reroll@1:
+   LDA   HARGS+16,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@1
+   JSR   main@run0
+   LDX   #$07
+.main@reroll@2:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@2
    LDA   __local_main__7
    STA   HARGS+8
    LDA   __local_main__6
@@ -128,32 +131,9 @@ main:
    LDX   #$00
    RTS
 
-main@run1:
-   SUBROUTINE
-
-   LDA   HARGS+16
-   STA   HARGS+8
-   LDA   HARGS+17
-   STA   HARGS+9
-   LDA   HARGS+18
-   JSR   main@run0
-   LDA   HARGS+16
-   RTS
-
 main@run0:
    SUBROUTINE
 
-   STA   HARGS+10
-   LDA   HARGS+19
-   STA   HARGS+11
-   LDA   HARGS+20
-   STA   HARGS+12
-   LDA   HARGS+21
-   STA   HARGS+13
-   LDA   HARGS+22
-   STA   HARGS+14
-   LDA   HARGS+23
-   STA   HARGS+15
    LDA   #$00
    STA   HARGS
    LDY   #$00

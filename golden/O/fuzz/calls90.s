@@ -342,20 +342,18 @@ f1:
    LDA   g2
    ORA   #$01
    STA   HARGS+4
-   LDA   g2+1
-   STA   HARGS+5
-   LDA   g2+2
-   STA   HARGS+6
-   LDA   g2+3
-   STA   HARGS+7
-   LDA   g1
-   STA   HARGS
-   LDA   g1+1
-   STA   HARGS+1
-   LDA   g1+2
-   STA   HARGS+2
-   LDA   g1+3
-   STA   HARGS+3
+   LDX   #$02
+.f1@reroll@0:
+   LDA   g2+1,X
+   STA   HARGS+5,X
+   DEX
+   BPL   .f1@reroll@0
+   LDX   #$03
+.f1@reroll@1:
+   LDA   g1,X
+   STA   HARGS,X
+   DEX
+   BPL   .f1@reroll@1
    JSR   udivmod32
    LDA   HARGS+15
    BNE   .cmp_true@14

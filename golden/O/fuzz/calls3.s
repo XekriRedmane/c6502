@@ -397,14 +397,12 @@ f2:
    STA   HARGS
    LDA   $80
    STA   HARGS+1
-   LDA   g1
-   STA   HARGS+4
-   LDA   g1+1
-   STA   HARGS+5
-   LDA   g1+2
-   STA   HARGS+6
-   LDA   g1+3
-   STA   HARGS+7
+   LDX   #$03
+.f2@reroll@0:
+   LDA   g1,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .f2@reroll@0
    JSR   mul32
    LDA   HARGS+8
    STA   $83

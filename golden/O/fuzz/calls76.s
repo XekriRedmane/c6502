@@ -379,14 +379,12 @@ f3:
    LDA   (FP),Y
    STA   HARGS+7
    JSR   mul32
-   LDA   HARGS+8
-   STA   HARGS+16
-   LDA   HARGS+9
-   STA   HARGS+17
-   LDA   HARGS+10
-   STA   HARGS+18
-   LDA   HARGS+11
-   STA   HARGS+19
+   LDX   #$03
+.f3@reroll@0:
+   LDA   HARGS+8,X
+   STA   HARGS+16,X
+   DEX
+   BPL   .f3@reroll@0
    LDA   #$00
    STA   HARGS+20
    LDY   #$00

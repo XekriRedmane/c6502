@@ -221,10 +221,12 @@ f5:
    SBC   g1+1
    STA   __zpabi_mix__v_1
    JSR   fin0@run1
-   LDA   g1
-   STA   gs4+2
-   LDA   g1+1
-   STA   gs4+3
+   LDX   #$01
+.f5@reroll@0:
+   LDA   g1,X
+   STA   gs4+2,X
+   DEX
+   BPL   .f5@reroll@0
    LDY   #$00
    LDA   (__local_f5__pp6),Y
    AND   #$02

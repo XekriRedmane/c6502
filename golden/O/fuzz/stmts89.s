@@ -296,14 +296,12 @@ f8:
    LDA   #$00
    EOR   __local_f8__0
    JSR   fin0@run3
-   LDA   gs6+1
-   STA   HARGS
-   LDA   gs6+2
-   STA   HARGS+1
-   LDA   gs6+3
-   STA   HARGS+2
-   LDA   gs6+4
-   STA   HARGS+3
+   LDX   #$03
+.f8@reroll@0:
+   LDA   gs6+1,X
+   STA   HARGS,X
+   DEX
+   BPL   .f8@reroll@0
    LDA   #$05
    STA   HARGS+4
    JSR   asl32

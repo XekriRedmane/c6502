@@ -897,14 +897,12 @@ main:
 .sx_done@43:
    STA   HARGS+6
    STA   HARGS+7
-   LDA   g1
-   STA   HARGS
-   LDA   g1+1
-   STA   HARGS+1
-   LDA   g1+2
-   STA   HARGS+2
-   LDA   g1+3
-   STA   HARGS+3
+   LDX   #$03
+.main@reroll@0:
+   LDA   g1,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    LDA   g0
    STA   HARGS+4
    LDA   g0+1
@@ -926,14 +924,12 @@ main:
    LDA   __local_main__1
    STA   HARGS+6
    STA   HARGS+7
-   LDA   HARGS+8
-   STA   HARGS
-   LDA   HARGS+9
-   STA   HARGS+1
-   LDA   HARGS+10
-   STA   HARGS+2
-   LDA   HARGS+11
-   STA   HARGS+3
+   LDX   #$03
+.main@reroll@1:
+   LDA   HARGS+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@1
    JSR   mul32
    LDA   HARGS+8
    AND   #$07

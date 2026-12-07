@@ -111,7 +111,7 @@ __local_main__1	EQU	$99
 ; call main -> target_subtract_pos_nonzero_from_neg_zero
 ; call main -> target_subtract_pos_zero_from_neg_zero
 ; item is_positive_zero section=.text local=false zero=false
-; item is_positive_zero@run5 section=.text local=true zero=false
+; item is_positive_zero@run4 section=.text local=true zero=false
 ; item is_positive_zero@tail5 section=.text local=true zero=false
 ; item is_positive_zero@tail2 section=.text local=true zero=false
 ; item is_negative_zero section=.text local=false zero=false
@@ -132,7 +132,7 @@ __local_main__1	EQU	$99
 ; item target_add_positive_to_negative_zero@tail1 section=.text local=true zero=false
 ; item target_add_negative_to_positive_zero section=.text local=false zero=false
 ; item target_add_negative_nonzero_to_negative_zero section=.text local=false zero=false
-; item target_add_negative_nonzero_to_negative_zero@run6 section=.text local=true zero=false
+; item target_add_negative_nonzero_to_negative_zero@run5 section=.text local=true zero=false
 ; item target_add_negative_nonzero_to_negative_zero@tail6 section=.text local=true zero=false
 ; item target_add_positive_nonzero_to_negative_zero section=.text local=false zero=false
 ; item target_subtract_neg_zero_from_self section=.text local=false zero=false
@@ -155,7 +155,6 @@ __local_main__1	EQU	$99
 ; item target_negate_neg_zero section=.text local=false zero=false
 ; item target_negate_calculated_zero section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run4 section=.text local=true zero=false
 ; item main@run3 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
@@ -176,7 +175,7 @@ is_positive_zero:
    BEQ   .if_end@0
    JMP   is_positive_zero@tail5
 .if_end@0:
-   JSR   is_positive_zero@run5
+   JSR   is_positive_zero@run4
    LDA   __zpabi_is_positive_zero__d_0
    STA   __zpabi_copysign__y_0
    LDA   __zpabi_is_positive_zero__d_1
@@ -198,7 +197,7 @@ is_positive_zero:
    CMP   #$40
    JMP   is_positive_zero@tail2
 
-is_positive_zero@run5:
+is_positive_zero@run4:
    SUBROUTINE
 
    LDA   #$00
@@ -263,7 +262,7 @@ is_negative_zero:
    BEQ   .if_end@1
    JMP   is_positive_zero@tail5
 .if_end@1:
-   JSR   is_positive_zero@run5
+   JSR   is_positive_zero@run4
    LDA   __zpabi_is_negative_zero__d_0
    STA   __zpabi_copysign__y_0
    LDA   __zpabi_is_negative_zero__d_1
@@ -386,11 +385,11 @@ target_add_negative_to_positive_zero:
 target_add_negative_nonzero_to_negative_zero:
    SUBROUTINE
 
-   JSR   target_add_negative_nonzero_to_negative_zero@run6
+   JSR   target_add_negative_nonzero_to_negative_zero@run5
    LDA   #$14
    JMP   target_add_negative_nonzero_to_negative_zero@tail6
 
-target_add_negative_nonzero_to_negative_zero@run6:
+target_add_negative_nonzero_to_negative_zero@run5:
    SUBROUTINE
 
    JSR   target_add_negative_zero_to_self@tail0@run2
@@ -408,7 +407,7 @@ target_add_negative_nonzero_to_negative_zero@tail6:
 target_add_positive_nonzero_to_negative_zero:
    SUBROUTINE
 
-   JSR   target_add_negative_nonzero_to_negative_zero@run6
+   JSR   target_add_negative_nonzero_to_negative_zero@run5
    LDA   #$24
    STA   HARGS+22
    LDA   #$40
@@ -433,7 +432,7 @@ target_subtract_neg_zero_from_pos_zero:
 target_subtract_pos_nonzero_from_neg_zero:
    SUBROUTINE
 
-   JSR   target_add_negative_nonzero_to_negative_zero@run6
+   JSR   target_add_negative_nonzero_to_negative_zero@run5
    LDA   #$24
    JMP   target_add_negative_nonzero_to_negative_zero@tail6
 
@@ -490,7 +489,7 @@ target_div_pos_non_zero_by_neg_zero:
 target_div_pos_non_zero_by_neg_zero@tail3:
    SUBROUTINE
 
-   JSR   target_add_negative_nonzero_to_negative_zero@run6
+   JSR   target_add_negative_nonzero_to_negative_zero@run5
    LDA   #$F0
    STA   HARGS+22
    LDA   #$FF
@@ -505,7 +504,7 @@ target_div_neg_nonzero_by_zero:
 target_div_neg_nonzero_by_neg_zero:
    SUBROUTINE
 
-   JSR   target_add_negative_nonzero_to_negative_zero@run6
+   JSR   target_add_negative_nonzero_to_negative_zero@run5
    LDA   #$F0
    STA   HARGS+22
    LDA   #$7F
@@ -810,36 +809,38 @@ main:
    RTS
 .if_end@30:
    JSR   target_div_pos_non_zero_by_neg_zero
-   JSR   main@run4
+   LDX   #$07
+.main@reroll@0:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
+   JSR   main@run3
    BNE   .if_end@31
    LDX   #$00
    LDA   #$1B
    RTS
 .if_end@31:
    JSR   target_div_neg_nonzero_by_zero
-   JSR   main@run4
+   LDX   #$07
+.main@reroll@1:
+   LDA   HARGS+16,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@1
+   JSR   main@run3
    BNE   .if_end@32
    LDX   #$00
    LDA   #$1C
    RTS
 .if_end@32:
    JSR   target_div_neg_nonzero_by_neg_zero
-   LDA   HARGS+16
-   STA   HARGS+8
-   LDA   HARGS+17
-   STA   HARGS+9
-   LDA   HARGS+18
-   STA   HARGS+10
-   LDA   HARGS+19
-   STA   HARGS+11
-   LDA   HARGS+20
-   STA   HARGS+12
-   LDA   HARGS+21
-   STA   HARGS+13
-   LDA   HARGS+22
-   STA   HARGS+14
-   LDA   HARGS+23
-   STA   HARGS+15
+   LDX   #$07
+.main@reroll@2:
+   LDA   HARGS+16,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .main@reroll@2
    LDA   #$99
    STA   HARGS
    LDA   #$BB
@@ -892,32 +893,9 @@ main:
 .if_end@36:
    JMP   is_positive_zero@tail5
 
-main@run4:
-   SUBROUTINE
-
-   LDA   HARGS+16
-   STA   HARGS
-   LDA   HARGS+17
-   STA   HARGS+1
-   LDA   HARGS+18
-   STA   HARGS+2
-   LDA   HARGS+19
-   STA   HARGS+3
-   LDA   HARGS+20
-   JSR   main@run3
-   LDA   HARGS+16
-   RTS
-
 main@run3:
    SUBROUTINE
 
-   STA   HARGS+4
-   LDA   HARGS+21
-   STA   HARGS+5
-   LDA   HARGS+22
-   STA   HARGS+6
-   LDA   HARGS+23
-   STA   HARGS+7
    LDA   #$99
    STA   HARGS+8
    LDA   #$BB
@@ -934,7 +912,9 @@ main@run3:
    STA   HARGS+14
    LDA   #$FF
    STA   HARGS+15
-   JMP   dlt
+   JSR   dlt
+   LDA   HARGS+16
+   RTS
 
 main@run1:
    SUBROUTINE

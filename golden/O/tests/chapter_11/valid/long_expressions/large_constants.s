@@ -131,22 +131,12 @@ subtract_large:
 multiply_by_large:
    SUBROUTINE
 
-   LDA   x
-   STA   HARGS
-   LDA   x+1
-   STA   HARGS+1
-   LDA   x+2
-   STA   HARGS+2
-   LDA   x+3
-   STA   HARGS+3
-   LDA   x+4
-   STA   HARGS+4
-   LDA   x+5
-   STA   HARGS+5
-   LDA   x+6
-   STA   HARGS+6
-   LDA   x+7
-   STA   HARGS+7
+   LDX   #$07
+.multiply_by_large@reroll@0:
+   LDA   x,X
+   STA   HARGS,X
+   DEX
+   BPL   .multiply_by_large@reroll@0
    LDA   #$C2
    STA   HARGS+9
    LDA   #$EB

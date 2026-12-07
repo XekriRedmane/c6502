@@ -990,14 +990,12 @@ f2:
    LDA   $81
    AND   #$07
    STA   HARGS+4
-   LDA   g1
-   STA   HARGS
-   LDA   g1+1
-   STA   HARGS+1
-   LDA   g1+2
-   STA   HARGS+2
-   LDA   g1+3
-   STA   HARGS+3
+   LDX   #$03
+.f2@reroll@0:
+   LDA   g1,X
+   STA   HARGS,X
+   DEX
+   BPL   .f2@reroll@0
    JSR   asl32
    LDA   HARGS+5
    STA   $C0
@@ -1192,14 +1190,12 @@ f2:
    LDA   $C0
    STA   HARGS+3
    JSR   sdivmod32
-   LDA   HARGS+12
-   STA   HARGS+8
-   LDA   HARGS+13
-   STA   HARGS+9
-   LDA   HARGS+14
-   STA   HARGS+10
-   LDA   HARGS+15
-   STA   HARGS+11
+   LDX   #$03
+.f2@reroll@1:
+   LDA   HARGS+12,X
+   STA   HARGS+8,X
+   DEX
+   BPL   .f2@reroll@1
 
    ; epilogue
    LDY   #$01

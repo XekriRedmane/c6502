@@ -37,22 +37,12 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   LDA   @2.ul
-   STA   HARGS
-   LDA   @2.ul+1
-   STA   HARGS+1
-   LDA   @2.ul+2
-   STA   HARGS+2
-   LDA   @2.ul+3
-   STA   HARGS+3
-   LDA   @2.ul+4
-   STA   HARGS+4
-   LDA   @2.ul+5
-   STA   HARGS+5
-   LDA   @2.ul+6
-   STA   HARGS+6
-   LDA   @2.ul+7
-   STA   HARGS+7
+   LDX   #$07
+.main@reroll@0:
+   LDA   @2.ul,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    LDA   #$04
    STA   HARGS+8
    JSR   asl64

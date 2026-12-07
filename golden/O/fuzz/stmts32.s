@@ -271,14 +271,12 @@ main:
    LDA   __zpabi_mix__v_3
    STA   gs8+12
    JSR   mix
-   LDA   g2
-   STA   z6
-   LDA   g2+1
-   STA   z6+1
-   LDA   g2+2
-   STA   z6+2
-   LDA   g2+3
-   STA   z6+3
+   LDX   #$03
+.main@reroll@0:
+   LDA   g2,X
+   STA   z6,X
+   DEX
+   BPL   .main@reroll@0
    JSR   fin0
    JSR   fin1
    JSR   fin2

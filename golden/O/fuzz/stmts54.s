@@ -514,22 +514,12 @@ main:
    BCS   .carry_inc@2
    DEC   ga7+23
 .carry_inc@2:
-   LDA   ga7+8
-   STA   HARGS
-   LDA   ga7+9
-   STA   HARGS+1
-   LDA   ga7+10
-   STA   HARGS+2
-   LDA   ga7+11
-   STA   HARGS+3
-   LDA   ga7+12
-   STA   HARGS+4
-   LDA   ga7+13
-   STA   HARGS+5
-   LDA   ga7+14
-   STA   HARGS+6
-   LDA   ga7+15
-   STA   HARGS+7
+   LDX   #$07
+.main@reroll@0:
+   LDA   ga7+8,X
+   STA   HARGS,X
+   DEX
+   BPL   .main@reroll@0
    LDA   #$03
    STA   HARGS+8
    JSR   asl64

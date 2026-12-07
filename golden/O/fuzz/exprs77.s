@@ -125,14 +125,12 @@ check:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDA   v3
-   STA   HARGS+4
-   LDA   v3+1
-   STA   HARGS+5
-   LDA   v3+2
-   STA   HARGS+6
-   LDA   v3+3
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@0:
+   LDA   v3,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@0
    JSR   sdivmod32
    LDA   HARGS+12
    STA   __local_check__4
@@ -182,14 +180,12 @@ check:
    LDA   #$00
    STA   HARGS+5
    JSR   udivmod32
-   LDA   HARGS+8
-   STA   HARGS+4
-   LDA   HARGS+9
-   STA   HARGS+5
-   LDA   HARGS+10
-   STA   HARGS+6
-   LDA   HARGS+11
-   STA   HARGS+7
+   LDX   #$03
+.check@reroll@1:
+   LDA   HARGS+8,X
+   STA   HARGS+4,X
+   DEX
+   BPL   .check@reroll@1
    LDA   __local_check__4
    STA   HARGS
    LDA   __local_check__3

@@ -73,7 +73,6 @@ __local_f4__2	EQU	$9E
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
-; item f0@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g1 size=2 at=auto def=true init=$7A,$00 weight=8
@@ -657,7 +656,13 @@ f0:
    STA   HARGS+3
    LDA   #$01
    ORA   g0
-   JSR   f0@run0
+   STA   HARGS+4
+   LDX   #$02
+.f0@reroll@0:
+   LDA   g0+1,X
+   STA   HARGS+5,X
+   DEX
+   BPL   .f0@reroll@0
    LDA   __zpabi_f0__p1_0
    STA   HARGS
    LDA   __zpabi_f0__p1_1
@@ -702,7 +707,13 @@ f0:
    BNE   .f0@rot@1
    LDA   g0
    ORA   #$01
-   JSR   f0@run0
+   STA   HARGS+4
+   LDY   #$02
+.f0@reroll@1:
+   LDA   g0+1,Y
+   STA   HARGS+5,Y
+   DEY
+   BPL   .f0@reroll@1
    LDA   __local_f0__l0_0
    STA   HARGS
    STX   HARGS+1
@@ -748,18 +759,6 @@ f0:
    JSR   inline_str_ret
    LDA   __local_f0__0
    CMP   #$01
-   RTS
-
-f0@run0:
-   SUBROUTINE
-
-   STA   HARGS+4
-   LDA   g0+1
-   STA   HARGS+5
-   LDA   g0+2
-   STA   HARGS+6
-   LDA   g0+3
-   STA   HARGS+7
    RTS
 
 main:

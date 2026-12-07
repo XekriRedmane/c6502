@@ -23,7 +23,6 @@ __local_test_preserve_stack__arr_0	EQU	$86
 __local_test_simple__j_1	EQU	$86
 __local_test_non_constant_and_type_conversion__5	EQU	$87
 __local_test_partial__k_0	EQU	$87
-__local_test_preserve_stack__arr_1	EQU	$87
 __local_test_simple__j_0	EQU	$87
 __local_test_non_constant_and_type_conversion__6	EQU	$88
 __local_test_partial__4	EQU	$88
@@ -143,15 +142,15 @@ test_simple:
 .carry_inc@0:
    LDA   __local_test_simple__i_0
    ASL
-   STA   __local_test_simple__0
+   TAY
    LDA   __local_test_simple__i_1
    ROL
-   STA   __local_test_simple__1
-   LDA   __local_test_simple__0
+   TAX
+   TYA
    CLC
    ADC   __local_test_simple__i_0
    STA   __local_test_simple__5
-   LDA   __local_test_simple__1
+   TXA
    ADC   __local_test_simple__i_1
    STA   __local_test_simple__4
    LDA   #$00
@@ -727,7 +726,7 @@ test_preserve_stack:
    LDA   one+1
    ASL   __local_test_preserve_stack__arr_0
    ROL
-   STA   __local_test_preserve_stack__arr_1
+   PHA
    JSR   three
    LDA   one
    CLC
@@ -736,7 +735,7 @@ test_preserve_stack:
    LDA   one+1
    ADC   HARGS+9
    STA   __local_test_preserve_stack__arr_3
-   LDA   __local_test_preserve_stack__arr_1
+   PLA
    BNE   .test_preserve_stack@jthread@1
    LDA   __local_test_preserve_stack__arr_0
    CMP   #$02

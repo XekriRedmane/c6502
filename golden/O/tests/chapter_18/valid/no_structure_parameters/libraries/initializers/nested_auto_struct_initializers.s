@@ -136,7 +136,7 @@ validate_full_initialization:
    BNE   .lb_skip@3
    INY
    LDA   (__local_validate_full_initialization__ptr),Y
-   STA   __local_validate_full_initialization__0
+   PHA
    INY
    LDA   (__local_validate_full_initialization__ptr),Y
    TAX
@@ -144,7 +144,7 @@ validate_full_initialization:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@0
    STA   __zpabi_strcmp__s2_1
-   LDA   __local_validate_full_initialization__0
+   PLA
    JSR   strcmp
    STX   __local_validate_full_initialization__0
    ORA   __local_validate_full_initialization__0
@@ -264,7 +264,7 @@ validate_partial_initialization:
    BNE   .validate_partial_initialization@jthread@1
    LDY   #$0B
    LDA   (__local_validate_partial_initialization__ptr),Y
-   STA   __local_validate_partial_initialization__0
+   PHA
    INY
    LDA   (__local_validate_partial_initialization__ptr),Y
    TAX
@@ -272,7 +272,7 @@ validate_partial_initialization:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@1
    STA   __zpabi_strcmp__s2_1
-   LDA   __local_validate_partial_initialization__0
+   PLA
    JSR   strcmp
    STX   __local_validate_partial_initialization__0
    ORA   __local_validate_partial_initialization__0
@@ -405,7 +405,7 @@ validate_mixed_initialization:
    BNE   .lb_skip@7
    INY
    LDA   (__local_validate_mixed_initialization__ptr),Y
-   STA   __local_validate_mixed_initialization__0
+   PHA
    INY
    LDA   (__local_validate_mixed_initialization__ptr),Y
    TAX
@@ -413,7 +413,7 @@ validate_mixed_initialization:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@2
    STA   __zpabi_strcmp__s2_1
-   LDA   __local_validate_mixed_initialization__0
+   PLA
    JSR   strcmp
    STX   __local_validate_mixed_initialization__0
    ORA   __local_validate_mixed_initialization__0
@@ -556,7 +556,7 @@ validate_array_of_structs:
    BNE   .lb_skip@16
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   STA   __local_validate_array_of_structs__0
+   PHA
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    TAX
@@ -564,7 +564,7 @@ validate_array_of_structs:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@3
    STA   __zpabi_strcmp__s2_1
-   LDA   __local_validate_array_of_structs__0
+   PLA
    JSR   strcmp
    STX   __local_validate_array_of_structs__0
    ORA   __local_validate_array_of_structs__0
@@ -689,7 +689,7 @@ validate_array_of_structs:
    BNE   .lb_skip@18
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   STA   __local_validate_array_of_structs__0
+   PHA
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    TAX
@@ -697,7 +697,7 @@ validate_array_of_structs:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@4
    STA   __zpabi_strcmp__s2_1
-   LDA   __local_validate_array_of_structs__0
+   PLA
    JSR   strcmp
    STX   __local_validate_array_of_structs__0
    ORA   __local_validate_array_of_structs__0
@@ -816,7 +816,7 @@ validate_array_of_structs:
 .lb_skip@9:
    LDY   #$3D
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   STA   __local_validate_array_of_structs__0
+   PHA
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    TAX
@@ -824,7 +824,7 @@ validate_array_of_structs:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@5
    STA   __zpabi_strcmp__s2_1
-   LDA   __local_validate_array_of_structs__0
+   PLA
    JSR   strcmp
    STX   __local_validate_array_of_structs__0
    ORA   __local_validate_array_of_structs__0

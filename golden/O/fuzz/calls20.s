@@ -19,7 +19,6 @@ __zpabi_f1__p2_3	EQU	$85
 __local_main__2	EQU	$86
 __zpabi_f2__p1	EQU	$86
 __local_main__3	EQU	$87
-__local_sfwd__k	EQU	$87
 __zpabi_f3__pp_0	EQU	$87
 __zpabi_f3__pp_1	EQU	$88
 __local_main__5	EQU	$89
@@ -43,8 +42,6 @@ __local_f2__box3	EQU	$9D
 __local_ssum__t_1	EQU	$A0
 __local_f3__1	EQU	$A1
 __local_ssum__t_0	EQU	$A1
-__local_ssum__0	EQU	$A2
-__local_ssum__1	EQU	$A3
 __local_ssum__2	EQU	$A4
 __local_ssum__s_0	EQU	$A5
 __local_ssum__s_1	EQU	$A6
@@ -94,15 +91,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -127,11 +124,11 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   STA   __local_sfwd__k
+   TAY
    CLC
    ADC   g0
    STA   g0
-   LDA   __local_sfwd__k
+   TYA
    JMP   ssum
 
 f3:
@@ -167,7 +164,7 @@ f2:
    STA   HARGS+2
    JSR   f2@run0
    LDA   HARGS+4
-   STA   __local_f2__4
+   PHA
    LDA   HARGS+5
    STA   __local_f2__5
    LDA   __zpabi_f2__p1
@@ -180,7 +177,7 @@ f2:
    JSR   f2@run0
    LDA   HARGS+6
    JSR   ssum@str0
-   STA   __local_f2__3
+   PHA
    STX   __local_f2__2
    LDA   g1
    CLC
@@ -189,13 +186,13 @@ f2:
    DC.B  $7F, $05, $78, $00
    STA   __local_f2__1
    STX   __local_f2__0
-   LDA   __local_f2__3
+   PLA
    EOR   __local_f2__1
    STA   __local_f2__1
    LDA   __local_f2__2
    EOR   __local_f2__0
    STA   __local_f2__0
-   LDA   __local_f2__4
+   PLA
    CLC
    ADC   __local_f2__1
    STA   __local_f2__4
@@ -241,14 +238,14 @@ f2:
    EOR   __local_f2__0
    CLC
    ADC   __local_f2__box3
-   STA   __local_f2__1
+   TAY
    LDA   __local_f2__3
    ADC   __local_f2__box3+1
-   STA   __local_f2__0
-   LDA   __local_f2__1
+   TAX
+   TYA
    ORA   #$01
    STA   HARGS+2
-   LDA   __local_f2__0
+   TXA
    STA   HARGS+3
    LDA   __local_f2__p0
    STA   HARGS
@@ -308,12 +305,12 @@ f1:
    LDA   #$01
 .lnot_end@5:
    JSR   ssum@str0
-   STA   __local_f1__1
+   PHA
    LDA   #$07
    JSR   sfwd
    DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
    STA   __local_f1__0
-   LDA   __local_f1__1
+   PLA
    EOR   __local_f1__0
    CLC
    ADC   __local_f1__2
@@ -441,11 +438,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 __zp_init:

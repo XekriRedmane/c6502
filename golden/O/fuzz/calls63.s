@@ -19,7 +19,6 @@ __local_main__2	EQU	$86
 __zpabi_f4__p0_1	EQU	$86
 __local_main__3	EQU	$87
 __zpabi_f5__p0_0	EQU	$87
-__local_main__4	EQU	$88
 __zpabi_f5__p0_1	EQU	$88
 __local_main__mbox	EQU	$89
 __zpabi_f5__p0_2	EQU	$89
@@ -33,12 +32,9 @@ __zpabi_f5__py	EQU	$8E
 __local_f0__2	EQU	$8F
 __local_f2__0	EQU	$8F
 __local_f0__3	EQU	$90
-__local_f2__1	EQU	$90
 __local_f0__4	EQU	$91
 __local_f0__5	EQU	$92
-__local_f2__3	EQU	$92
 __local_f0__6	EQU	$93
-__local_f2__4	EQU	$93
 __local_f0__7	EQU	$94
 __local_f2__it_1	EQU	$94
 __local_f0__8	EQU	$95
@@ -63,7 +59,6 @@ __local_f4__compound_literal_0	EQU	$A9
 __local_f4__l1	EQU	$AA
 __local_f4__0	EQU	$AB
 __local_f4__1	EQU	$AC
-__local_f4__2	EQU	$AD
 __local_f4__3	EQU	$AE
 __local_f4__4	EQU	$AF
 __local_f4__5	EQU	$B0
@@ -82,8 +77,6 @@ __local_f5__l0_0	EQU	$0205
 __local_f5__2	EQU	$0206
 __local_ssum__t_1	EQU	$020B
 __local_ssum__t_0	EQU	$020C
-__local_ssum__0	EQU	$020D
-__local_ssum__1	EQU	$020E
 __local_ssum__2	EQU	$020F
 __local_ssum__s_0	EQU	$0210
 __local_ssum__s_1	EQU	$0211
@@ -144,15 +137,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INC   __local_ssum__s_0
@@ -429,9 +422,9 @@ f5:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   STA   __local_f5__l0_1
-   STA   __local_f5__1
-   STA   __local_f5__ps_1
+   TAY
+   TAX
+   PHA
    STA   __local_f5__q
    AND   #$7F
    STA   __local_f5__0
@@ -440,11 +433,11 @@ f5:
    SBC   __zpabi_f5__p3_0
    LDA   __local_f5__l0_0
    SBC   #$00
-   LDA   __local_f5__l0_1
+   TYA
    SBC   #$00
-   LDA   __local_f5__1
+   TXA
    SBC   #$00
-   LDA   __local_f5__ps_1
+   PLA
    SBC   #$00
    LDA   __local_f5__q
    SBC   #$00
@@ -476,13 +469,13 @@ f4:
    LDA   g1
    SEC
    SBC   g0
-   STA   __local_f4__2
+   TAY
    LDA   g1+1
    SBC   g0+1
-   STA   __local_f4__1
+   TAX
    LDA   g1+2
    SBC   g0+2
-   STA   __local_f4__0
+   PHA
    LDA   g1+3
    SBC   g0+3
    STA   __local_f4__l1
@@ -495,11 +488,11 @@ f4:
    LDA   g1+6
    SBC   __zpabi_f5__p0_0
    STA   __zpabi_f5__p0_0
-   LDA   __local_f4__2
+   TYA
    STA   __local_f4__9
-   LDA   __local_f4__1
+   TXA
    STA   __local_f4__8
-   LDA   __local_f4__0
+   PLA
    STA   __local_f4__7
    LDA   __local_f4__l1
    STA   __local_f4__6
@@ -531,9 +524,9 @@ f4:
    BPL   .sx_done@11
    LDA   #$FF
 .sx_done@11:
-   STA   __local_f4__0
-   STA   __local_f4__l1
-   STA   __local_f4__compound_literal_0
+   TAY
+   TAX
+   PHA
    STA   __local_f4__compound_literal_1
    AND   #$7F
    STA   __zpabi_f5__p0_0
@@ -541,11 +534,11 @@ f4:
    CMP   __local_f4__9
    LDA   #$00
    SBC   __local_f4__8
-   LDA   __local_f4__0
+   TYA
    SBC   __local_f4__7
-   LDA   __local_f4__l1
+   TXA
    SBC   __local_f4__6
-   LDA   __local_f4__compound_literal_0
+   PLA
    SBC   __local_f4__5
    LDA   __local_f4__compound_literal_1
    SBC   __local_f4__4
@@ -577,13 +570,13 @@ f4:
 .and_end@2:
    JSR   ssum
    DC.B  $00
-   STA   __local_f4__l1
+   PHA
    LDA   g0
    EOR   #$FF
    JSR   sfwd
    DC.B  $7F, $05, $78, $00
    STA   __local_f4__compound_literal_1
-   LDA   __local_f4__l1
+   PLA
    EOR   __local_f4__compound_literal_1
    CLC
    ADC   #$FF
@@ -707,21 +700,21 @@ f2:
    BPL   .sx_done@20
    LDA   #$FF
 .sx_done@20:
-   STA   __local_f2__4
-   STA   __local_f2__3
+   TAY
+   TAX
    STA   __zpabi_f4__p2
-   STA   __local_f2__1
+   PHA
    AND   #$7F
    STA   __local_f2__0
    LDA   __local_f2__it_0
    CMP   g1
    LDA   #$00
    SBC   g1+1
-   LDA   __local_f2__4
+   TYA
    SBC   g1+2
-   LDA   __local_f2__3
+   TXA
    JSR   f2@run3
-   LDA   __local_f2__1
+   PLA
    SBC   g1+5
    LDA   __local_f2__0
    JSR   f2@run2
@@ -783,9 +776,9 @@ f2:
    LDA   #$FF
 .sx_done@26:
    STA   __zpabi_f4__p2
-   STA   __local_f2__1
+   TAY
    AND   #$7F
-   STA   __local_f2__0
+   TAX
    LDA   g0
    CMP   g1
    LDA   g0+1
@@ -794,11 +787,11 @@ f2:
    SBC   g1+2
    LDA   g0+3
    JSR   f2@run3
-   LDA   __local_f2__1
+   TYA
    SBC   g1+5
-   LDA   __local_f2__0
+   TXA
    JSR   f2@run2
-   STA   __local_f2__1
+   TAY
    LDA   #$00
    CMP   __local_f2__15
    ROL
@@ -817,7 +810,7 @@ f2:
    STA   __zpabi_f5__p3_1
    LDA   g0
    STA   __zpabi_f5__py
-   LDA   __local_f2__1
+   TYA
    JSR   f5
    DC.B  $00
    LDA   #$00
@@ -1272,10 +1265,10 @@ f0:
 .sx_neg@44:
    LDA   #$FF
 .sx_done@45:
-   STA   __local_f0__2
-   STA   __local_f0__1
+   TAY
+   TAX
    AND   #$7F
-   STA   __local_f0__0
+   PHA
    LDA   __zpabi_f0__p0_0
    SEC
    SBC   g1
@@ -1289,13 +1282,13 @@ f0:
    LDA   __zpabi_f0__p0_3
    SBC   g1+3
    STA   __local_f0__3
-   LDA   __local_f0__2
+   TYA
    SBC   g1+4
    STA   __local_f0__2
-   LDA   __local_f0__1
+   TXA
    SBC   g1+5
    STA   __local_f0__1
-   LDA   __local_f0__0
+   PLA
    SBC   g1+6
    AND   #$7F
    STA   __local_f0__0
@@ -1314,19 +1307,19 @@ f0:
 .sx_neg@46:
    LDA   #$FF
 .sx_done@47:
-   STA   __local_f0__2
-   STA   __local_f0__1
-   STA   __local_f0__0
+   TAY
+   TAX
+   PHA
    LDA   g1
    EOR   __zpabi_f0__p0_0
    STA   __local_f0__3
-   LDA   __local_f0__2
+   TYA
    EOR   __zpabi_f0__p0_1
    STA   __local_f0__2
-   LDA   __local_f0__1
+   TXA
    EOR   __zpabi_f0__p0_2
    STA   __local_f0__1
-   LDA   __local_f0__0
+   PLA
    EOR   __zpabi_f0__p0_3
    STA   __local_f0__0
    LDA   __local_f0__3
@@ -1445,7 +1438,7 @@ main:
    LDA   #<__local_main__mbox
    JSR   f0
    DC.B  $00
-   STA   __local_main__4
+   TAY
    LDA   g0
    EOR   g1
    STA   __local_main__3
@@ -1458,7 +1451,7 @@ main:
    LDA   g0+3
    EOR   g1+3
    STA   __local_main__0
-   LDA   __local_main__4
+   TYA
    EOR   __local_main__3
    STA   __local_main__3
    LDA   #$00
@@ -1479,11 +1472,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 g1:

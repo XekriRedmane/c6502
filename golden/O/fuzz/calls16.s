@@ -20,7 +20,6 @@ __zpabi_f3__p1_2	EQU	$8B
 __zpabi_f3__p1_3	EQU	$8C
 __zpabi_f3__p3_0	EQU	$8D
 __zpabi_f3__p3_1	EQU	$8E
-__local_main__0	EQU	$8F
 __local_main__2	EQU	$91
 __local_main__3	EQU	$92
 __local_main__mbox	EQU	$97
@@ -36,9 +35,6 @@ __local_f0__9	EQU	$A5
 __local_f0__10	EQU	$A6
 __local_f0__p0	EQU	$A7
 __local_f3__0	EQU	$AD
-__local_f3__1	EQU	$AE
-__local_f3__2	EQU	$AF
-__local_f3__3	EQU	$B0
 __local_f3__4	EQU	$B1
 __local_f3__5	EQU	$B2
 
@@ -76,35 +72,35 @@ f3:
 
    LDA   g1
    ASL
-   STA   __local_f3__0
+   TAY
    LDA   g1+1
    ROL
-   STA   __local_f3__1
-   LDA   __local_f3__0
+   TAX
+   TYA
    CLC
    ADC   g1
    STA   __local_f3__5
-   LDA   __local_f3__1
+   TXA
    ADC   g1+1
    STA   __local_f3__4
    LDA   __zpabi_f3__p0_0
    SEC
    SBC   #$01
-   STA   __local_f3__3
+   TAY
    LDA   __zpabi_f3__p0_1
    SBC   #$00
-   STA   __local_f3__2
+   TAX
    LDA   __zpabi_f3__p0_2
    SBC   #$00
-   STA   __local_f3__1
+   PHA
    LDA   __zpabi_f3__p0_3
    SBC   #$00
    STA   __local_f3__0
-   LDA   __local_f3__3
+   TYA
    CMP   __local_f3__5
-   LDA   __local_f3__2
+   TXA
    SBC   __local_f3__4
-   LDA   __local_f3__1
+   PLA
    SBC   #$00
    LDA   __local_f3__0
    SBC   #$00
@@ -360,11 +356,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 g0:

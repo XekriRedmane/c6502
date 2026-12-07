@@ -136,7 +136,7 @@ main:
    STA   __local_main__3
    INY
    LDA   (__local_main__0),Y
-   STA   __local_main__2
+   TAY
    LDA   #$08
    SEC
    SBC   __local_main__i_0
@@ -144,7 +144,7 @@ main:
    LDA   #$00
    SBC   __local_main__j
    STA   __local_main__0
-   LDA   __local_main__2
+   TYA
    CMP   __local_main__0
    BNE   .jcmp_skip@2
    LDA   __local_main__3

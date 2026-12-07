@@ -464,12 +464,12 @@ test_auto:
    BPL   .test_auto@reroll@9
    JSR   d2i
    LDA   HARGS+8
-   STA   __local_test_auto__3
+   PHA
    LDA   HARGS+9
    STA   __local_test_auto__2
    LDA   __local_test_auto__autom_8
    ASL
-   STA   __local_test_auto__1
+   PHA
    LDA   #$00
    ROL
    STA   __local_test_auto__0
@@ -485,7 +485,7 @@ test_auto:
    LDY   #$00
    LDA   (__local_test_auto__autom_13),Y
    STA   __zpabi_accept_params__dereferenced_ptr_0
-   LDA   __local_test_auto__1
+   PLA
    STA   __zpabi_accept_params__c_doubled_0
    LDA   __local_test_auto__0
    STA   __zpabi_accept_params__c_doubled_1
@@ -524,7 +524,7 @@ test_auto:
    LDA   __local_test_auto__autom_14
    STA   __zpabi_accept_params__ptr_1
    LDX   __local_test_auto__2
-   LDA   __local_test_auto__3
+   PLA
    JSR   accept_params
    STX   __local_test_auto__0
    ORA   __local_test_auto__0

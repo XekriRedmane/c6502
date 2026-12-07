@@ -96,15 +96,15 @@ check:
    BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
-   STA   __local_check__1
-   STA   __local_check__0
+   TAX
+   PHA
    LDA   __local_check__3
    CMP   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
-   LDA   __local_check__1
+   TXA
    SBC   __zpabi_check__v5_2
-   LDA   __local_check__0
+   PLA
    SBC   __zpabi_check__v5_3
    BCS   .if_end@3
    LDA   __local_check__fail_0
@@ -186,14 +186,14 @@ check:
    STA   __local_check__0
    LDA   __local_check__7
    AND   __local_check__3
-   STA   __local_check__3
+   PHA
    TXA
    AND   __local_check__1
    STA   __local_check__1
    TXA
    AND   __local_check__0
    STA   __local_check__0
-   LDA   __local_check__3
+   PLA
    ORA   __local_check__1
    ORA   __local_check__0
    BEQ   .if_end@8
@@ -221,7 +221,7 @@ check:
    LDA   __zpabi_check__v0_0
    CLC
    ADC   __zpabi_check__v2_0
-   STA   __local_check__0
+   PHA
    LDA   __zpabi_check__v0_1
    ADC   __zpabi_check__v2_1
    STA   __local_check__2
@@ -231,7 +231,7 @@ check:
    LDA   __zpabi_check__v0_3
    ADC   __zpabi_check__v2_3
    STA   __local_check__4
-   LDA   __local_check__0
+   PLA
    SEC
    SBC   __local_check__v4
    STA   __local_check__0
@@ -304,15 +304,15 @@ check:
    BPL   .sx_done@19
    LDA   #$FF
 .sx_done@19:
-   STA   __local_check__1
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   __local_check__2
    CMP   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
-   LDA   __local_check__1
+   TYA
    SBC   __zpabi_check__v5_2
-   LDA   __local_check__0
+   TXA
    SBC   __zpabi_check__v5_3
    LDA   #$00
    ROL

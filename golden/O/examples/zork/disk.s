@@ -70,7 +70,6 @@ __zpabi_cout_string__s_1	EQU	$E1
 __zpabi_print_ascii_string__s_1	EQU	$E1
 Z_ABBREV_TABLE	EQU	$E2
 __local_write_to_sector__1	EQU	$E5
-__local_write_to_sector__2	EQU	$E6
 BUFF_END	EQU	$EB
 BUFF_LINE_LEN	EQU	$EC
 CURR_LINE	EQU	$ED
@@ -314,7 +313,7 @@ write_to_sector:
    SUBROUTINE
 
    LDA   dct+2
-   STA   __local_write_to_sector__2
+   PHA
    LDA   dct+3
    STA   __local_write_to_sector__1
    LDA   #$EF
@@ -323,7 +322,7 @@ write_to_sector:
    STA   dct+3
    LDA   #$02
    JSR   do_rwts_on_sector
-   LDA   __local_write_to_sector__2
+   PLA
    STA   dct+2
    LDA   __local_write_to_sector__1
    STA   dct+3

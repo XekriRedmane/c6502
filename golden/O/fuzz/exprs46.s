@@ -161,12 +161,12 @@ check:
    ROL
    ASL   __local_check__0
    ROL
-   STA   __local_check__1
+   TAY
    LDA   __local_check__0
    SEC
    SBC   __local_check__v0
    STA   __local_check__2
-   LDA   __local_check__1
+   TYA
    SBC   __local_check__3
    STA   __local_check__1
    LDA   __zpabi_check__v3_3

@@ -71,16 +71,11 @@ __local_f16__6	EQU	$C8
 __local_f16__7	EQU	$C9
 __local_f16__l22	EQU	$CC
 __local_f7__w13	EQU	$D2
-__local_f7__p8_4	EQU	$D4
 __local_f7__p8_3	EQU	$D5
 __local_f7__p8_2	EQU	$D6
-__local_f7__p8_1	EQU	$D7
 __local_f7__i15	EQU	$D9
 __local_f7__i14	EQU	$DA
-__local_mix__0	EQU	$E0
-__local_mix__1	EQU	$E1
 __local_mix__2	EQU	$E2
-__local_mix__3	EQU	$E3
 
 ; @zp-link-meta-begin
 ; def f16 params=__zpabi_f16__p17_0,__zpabi_f16__p17_1,__zpabi_f16__p17_2,__zpabi_f16__p17_3,__zpabi_f16__p17_4,__zpabi_f16__p17_5,__zpabi_f16__p18_0,__zpabi_f16__p18_1,__zpabi_f16__p18_2,__zpabi_f16__p18_3,__zpabi_f16__p19,__zpabi_f16__pp20_0,__zpabi_f16__pp20_1 locals=__local_f16__0,__local_f16__1,__local_f16__2,__local_f16__3,__local_f16__4,__local_f16__5,__local_f16__6,__local_f16__7,__local_f16__8,__local_f16__9,__local_f16__l22,__local_f16__11,__local_f16__12,__local_f16__13 indirect=false in_cycle=false param_regs=,,,,,,,,,,Y,,
@@ -138,19 +133,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -358,9 +353,9 @@ f7:
    BNE   .carry_inc@0
    INC   __zpabi_mix__v_2
 .carry_inc@0:
-   STA   __local_f7__p8_4
+   TAX
    LDA   __zpabi_mix__v_0
-   STA   __local_f7__p8_1
+   PHA
    LDA   __local_f7__w13
    STA   __local_f7__p8_2
    LDA   __zpabi_mix__v_2
@@ -377,10 +372,10 @@ f7:
    INY
    LDA   (__zpabi_f7__pp10_0),Y
    STA   __zpabi_mix__v_3
-   LDA   __local_f7__p8_4
+   TXA
    AND   __zpabi_mix__v_0
    STA   __zpabi_mix__v_0
-   LDA   __local_f7__p8_1
+   PLA
    AND   __local_f7__w13
    STA   __zpabi_mix__v_1
    LDA   __local_f7__p8_2

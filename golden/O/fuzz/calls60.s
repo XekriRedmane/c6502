@@ -32,8 +32,6 @@ __local_ssum__t_1	EQU	$90
 __local_f0__r_2	EQU	$91
 __local_ssum__t_0	EQU	$91
 __local_f0__l0	EQU	$92
-__local_ssum__0	EQU	$92
-__local_ssum__1	EQU	$93
 __local_ssum__2	EQU	$94
 __local_f0__1	EQU	$95
 __local_ssum__s_0	EQU	$95
@@ -100,15 +98,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -173,13 +171,13 @@ f2:
    LDA   g1
    SEC
    SBC   g1
-   STA   __local_f2__1
+   TAY
    LDA   g1+1
    SBC   g1+1
-   STA   __local_f2__0
-   LDA   __local_f2__1
+   TAX
+   TYA
    CMP   g1
-   LDA   __local_f2__0
+   TXA
    SBC   g1+1
    LDA   #$00
    ROL
@@ -327,24 +325,24 @@ f1:
    LDA   g0
    CLC
    ADC   __local_f1__p0
-   STA   __local_f1__it_1
+   TAY
    LDA   g0+1
    ADC   #$00
-   STA   __local_f1__t0_1
+   TAX
    LDA   g0+2
    ADC   #$00
    STA   __zpabi_f4__p0_2
    LDA   g0+3
    ADC   #$00
-   STA   __local_f1__t0_0
-   LDA   __local_f1__it_1
+   PHA
+   TYA
    ORA   #$01
    STA   HARGS+4
-   LDA   __local_f1__t0_1
+   TXA
    STA   HARGS+5
    LDA   __zpabi_f4__p0_2
    STA   HARGS+6
-   LDA   __local_f1__t0_0
+   PLA
    STA   HARGS+7
    LDA   __local_f1__it_0
    STA   HARGS
@@ -583,18 +581,18 @@ f0:
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
-   STA   __local_f0__l0
-   STA   __local_f0__r_2
+   TAY
+   TAX
    LDA   g1
    EOR   __local_f0__4
    STA   __local_f0__4
    LDA   g1+1
    EOR   __local_f0__3
    STA   __local_f0__3
-   LDA   __local_f0__l0
+   TYA
    EOR   __local_f0__2
    STA   __local_f0__2
-   LDA   __local_f0__r_2
+   TXA
    EOR   __local_f0__1
    STA   __local_f0__1
    LDA   g1+1
@@ -703,11 +701,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 __zp_init:

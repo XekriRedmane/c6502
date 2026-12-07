@@ -55,11 +55,11 @@ add_chars:
    STX   __local_add_chars__c2
    CLC
    ADC   __local_add_chars__c2
-   STA   __local_add_chars__c2
+   TAY
    LDA   #$00
    ADC   #$00
    TAX
-   LDA   __local_add_chars__c2
+   TYA
    RTS
 
 divide_chars:
@@ -85,14 +85,14 @@ le:
 subscript_char:
    SUBROUTINE
 
-   STA   __local_subscript_char__ptr_0
+   PHA
    TYA
    ASL
    STA   __local_subscript_char__0
    LDA   #$00
    ROL
    STA   __local_subscript_char__idx
-   LDA   __local_subscript_char__ptr_0
+   PLA
    CLC
    ADC   __local_subscript_char__0
    STA   __local_subscript_char__0
@@ -124,11 +124,11 @@ sub_char_from_pointer:
    LDA   __local_sub_char_from_pointer__ptr_0
    SEC
    SBC   __local_sub_char_from_pointer__idx
-   STA   __local_sub_char_from_pointer__ptr_0
+   TAY
    TXA
    SBC   __local_sub_char_from_pointer__0
    TAX
-   LDA   __local_sub_char_from_pointer__ptr_0
+   TYA
    RTS
 
 and_char:

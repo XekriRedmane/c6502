@@ -29,9 +29,7 @@ __local_ssum__t_1	EQU	$8A
 __local_main__3	EQU	$8B
 __local_ssum__t_0	EQU	$8B
 __local_main__4	EQU	$8C
-__local_ssum__0	EQU	$8C
 __local_main__5	EQU	$8D
-__local_ssum__1	EQU	$8D
 __local_main__6	EQU	$8E
 __local_ssum__2	EQU	$8E
 __local_main__7	EQU	$8F
@@ -104,15 +102,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -1354,7 +1352,7 @@ f0:
    BEQ   .and_false@10
    LDA   #$FF
    EOR   g0
-   STA   __local_f0__0
+   TAY
    LDA   #$00
    EOR   g0+1
    STA   __local_f0__l0_0
@@ -1364,7 +1362,7 @@ f0:
    LDA   #$00
    EOR   g0+3
    STA   __local_f0__r_6
-   LDA   __local_f0__0
+   TYA
    ORA   __local_f0__l0_0
    ORA   __local_f0__r_5
    ORA   __local_f0__r_6
@@ -1497,11 +1495,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 __zp_init:

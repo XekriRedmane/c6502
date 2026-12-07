@@ -186,7 +186,7 @@ test_arrow:
    STA   __zpabi_calloc__nmemb_0
    LDA   #$04
    JSR   test_arrow@run0
-   STA   __local_test_arrow__5
+   PHA
    LDY   #$00
    LDA   (__local_test_arrow__6),Y
    STA   __local_test_arrow__3
@@ -195,7 +195,7 @@ test_arrow:
    LDA   (__local_test_arrow__6),Y
    STA   __local_test_arrow__4
    STA   DPTR+1
-   LDA   __local_test_arrow__5
+   PLA
    DEY
    STA   (__local_test_arrow__3),Y
    TXA

@@ -2118,15 +2118,10 @@ test_has_nine_byte_struct:
    LDX   #$00
    TXA
    RTS
-.loop@0_start:
-   LDA   __local_test_has_nine_byte_struct__i_0
-   CMP   #$05
-   LDA   __local_test_has_nine_byte_struct__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@11
+.test_has_nine_byte_struct@rot@0:
    EOR   #$80
-.jcmp_novf@11:
-   BPL   .loop@0_break
+   JMP   .jcmp_novf@11
+.test_has_nine_byte_struct@rot@1:
    LDA   __local_test_has_nine_byte_struct__i_0
    STA   HARGS
    LDA   __local_test_has_nine_byte_struct__i_1
@@ -2162,8 +2157,14 @@ test_has_nine_byte_struct:
    INC   __local_test_has_nine_byte_struct__i_0
    BNE   .loop@0_start
    INC   __local_test_has_nine_byte_struct__i_1
-   JMP   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   LDA   __local_test_has_nine_byte_struct__i_0
+   CMP   #$05
+   LDA   __local_test_has_nine_byte_struct__i_1
+   SBC   #$00
+   BVS   .test_has_nine_byte_struct@rot@0
+.jcmp_novf@11:
+   BMI   .test_has_nine_byte_struct@rot@1
    JMP   test_has_nine_byte_struct@tail2
 
 test_has_nine_byte_struct@run0:
@@ -2207,15 +2208,10 @@ test_has_other_unions:
    LDX   #$00
    TXA
    RTS
-.loop@1_start:
-   LDA   __local_test_has_other_unions__i_0
-   CMP   #$05
-   LDA   __local_test_has_other_unions__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@18
+.test_has_other_unions@rot@2:
    EOR   #$80
-.jcmp_novf@18:
-   BPL   .loop@1_break
+   JMP   .jcmp_novf@18
+.test_has_other_unions@rot@3:
    LDA   __local_test_has_other_unions__i_0
    STA   HARGS
    LDA   __local_test_has_other_unions__i_1
@@ -2251,8 +2247,14 @@ test_has_other_unions:
    INC   __local_test_has_other_unions__i_0
    BNE   .loop@1_start
    INC   __local_test_has_other_unions__i_1
-   JMP   .loop@1_start
-.loop@1_break:
+.loop@1_start:
+   LDA   __local_test_has_other_unions__i_0
+   CMP   #$05
+   LDA   __local_test_has_other_unions__i_1
+   SBC   #$00
+   BVS   .test_has_other_unions@rot@2
+.jcmp_novf@18:
+   BMI   .test_has_other_unions@rot@3
    JMP   test_has_nine_byte_struct@tail2
 
 test_union_array:

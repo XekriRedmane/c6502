@@ -40,10 +40,7 @@ __local_f10__2	EQU	$A6
 __local_f10__3	EQU	$A7
 __local_f10__p11	EQU	$A8
 __local_f10__4	EQU	$A9
-__local_mix__0	EQU	$AB
-__local_mix__1	EQU	$AC
 __local_mix__2	EQU	$AD
-__local_mix__3	EQU	$AE
 
 ; @zp-link-meta-begin
 ; def f10 params=__zpabi_f10__p11,__zpabi_f10__pp12_0,__zpabi_f10__pp12_1 locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__p11,__local_f10__4,__local_f10__5 indirect=false in_cycle=false param_regs=A,, nz=true
@@ -100,19 +97,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -271,21 +268,21 @@ f10:
    STA   __local_f10__0
    LDA   g3
    AND   g2
-   STA   __local_f10__3
+   TAY
    LDA   g3+1
    AND   g2+1
-   STA   __local_f10__2
+   TAX
    LDA   g3+2
    AND   __local_f10__1
-   STA   __local_f10__1
+   PHA
    LDA   g3+3
    AND   __local_f10__0
    STA   __local_f10__0
-   LDA   __local_f10__3
+   TYA
    STA   z5
-   LDA   __local_f10__2
+   TXA
    STA   z5+1
-   LDA   __local_f10__1
+   PLA
    STA   z5+2
    LDA   __local_f10__0
    STA   z5+3
@@ -610,7 +607,7 @@ main:
    STA   gs7+2
    LDA   __local_main__4
    ORA   __local_main__0
-   STA   __local_main__4
+   TAY
    LDA   __local_main__3
    ORA   __local_main__1
    STA   __local_main__3
@@ -618,7 +615,7 @@ main:
    STA   __local_main__1
    LDA   __local_main__5
    STA   __local_main__0
-   LDA   __local_main__4
+   TYA
    ORA   __local_main__3
    ORA   __local_main__2
    ORA   __local_main__w27
@@ -772,11 +769,11 @@ main:
    BNE   .shift_loop@12
    LDA   g2
    EOR   __local_main__l24
-   STA   __local_main__1
+   TAY
    LDA   g2+1
    EOR   __local_main__l24+1
    STA   z5+1
-   LDA   __local_main__1
+   TYA
    STA   z5
    LDA   #$00
    STA   z5+2

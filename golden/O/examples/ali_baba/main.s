@@ -496,7 +496,7 @@ main:
    STA   BLINK_COL
 .i5_loop@2_continue:
    LDA   CURRENT_ROOM
-   BNE   .main@rot@0
+   BNE   .main@rot@1
 .if_end@1:
    INC   CURRENT_PLAYER
    LDA   CHAR_PTR
@@ -512,7 +512,7 @@ main:
    BNE   .loop@1_start
    JSR   random_events
    JMP   .loop@0_start
-.main@rot@0:
+.main@rot@1:
    JSR   get_mob_data
    STA   ENTITY_PTR
    STX   ENTITY_PTR+1

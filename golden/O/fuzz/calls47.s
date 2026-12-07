@@ -20,7 +20,6 @@ __zpabi_f2__p1_1	EQU	$86
 __zpabi_f2__p1_2	EQU	$87
 __zpabi_f2__p1_3	EQU	$88
 __zpabi_f2__py	EQU	$89
-__local_main__0	EQU	$8A
 __local_main__2	EQU	$8C
 __local_main__3	EQU	$8D
 __local_f0__p0_1	EQU	$92
@@ -28,14 +27,10 @@ __local_f0__p0_0	EQU	$93
 __local_f0__3	EQU	$97
 __local_f0__4	EQU	$98
 __local_f0__5	EQU	$99
-__local_f2__p0_1	EQU	$9A
-__local_f2__p0_0	EQU	$9B
 __local_f2__0	EQU	$9C
 __local_sfwd__k	EQU	$9F
 __local_ssum__t_1	EQU	$A0
 __local_ssum__t_0	EQU	$A1
-__local_ssum__0	EQU	$A2
-__local_ssum__1	EQU	$A3
 __local_ssum__2	EQU	$A4
 __local_ssum__s_0	EQU	$A5
 __local_ssum__s_1	EQU	$A6
@@ -85,15 +80,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -245,11 +240,11 @@ f4:
    LDA   (FP),Y
    CLC
    ADC   __local_f4__0
-   STA   __local_f4__0
+   TAY
    LDA   __local_f4__4
    ADC   __local_f4__1
    TAX
-   LDA   __local_f4__0
+   TYA
 
    ; epilogue
    PHA
@@ -505,14 +500,14 @@ f2:
    BPL   .sx_done@16
    LDA   #$FF
 .sx_done@16:
-   STA   __local_f2__p0_0
-   STA   __local_f2__p0_1
+   TAY
+   TAX
    SEC
    LDA   #$00
    SBC   #$80
-   LDA   __local_f2__p0_0
+   TYA
    SBC   #$00
-   LDA   __local_f2__p0_1
+   TXA
    SBC   #$00
    BVC   .cmp_novf@17
    EOR   #$80
@@ -526,7 +521,7 @@ f2:
    LDA   #$00
    ROL
    EOR   #$FF
-   STA   __local_f2__p0_0
+   PHA
    LDA   #$02
    JSR   ssum
    DC.B  $C1, $FF, $00
@@ -536,7 +531,7 @@ f2:
    ADC   #$01
    JSR   sfwd
    DC.B  $41, $00
-   LDA   __local_f2__p0_0
+   PLA
    BNE   .or_true@6
    LDA   g0
    ORA   g0+1
@@ -600,11 +595,11 @@ f0:
 .cmp_true@25:
    LDA   #$01
 .cmp_end@26:
-   STA   __local_f0__p0_1
+   PHA
    LDA   #$01
    JSR   ssum
    DC.B  $48, $45, $4C, $4C, $4F, $00
-   LDA   __local_f0__p0_1
+   PLA
    AND   #$07
    TAX
    LDA   __zpabi_f0__p2
@@ -712,11 +707,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 __zp_init:

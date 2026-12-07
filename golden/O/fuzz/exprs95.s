@@ -29,7 +29,6 @@ __local_check__2	EQU	$98
 __local_check__3	EQU	$99
 __local_check__4	EQU	$9A
 __local_check__5	EQU	$9B
-__local_check__6	EQU	$9C
 __local_check__v3	EQU	$9D
 
 ; @zp-link-meta-begin
@@ -52,10 +51,10 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__fail_1
+   TAX
    LDA   __zpabi_check__v4
    CMP   __zpabi_check__v2_0
-   LDA   __local_check__fail_1
+   TXA
    SBC   __zpabi_check__v2_1
    BVC   .cmp_novf@2
    EOR   #$80
@@ -145,7 +144,7 @@ check:
    JSR   udivmod64
    LDA   __zpabi_check__v5_0
    AND   HARGS+16
-   STA   __local_check__6
+   TAY
    LDA   __zpabi_check__v5_1
    AND   HARGS+17
    STA   __local_check__5
@@ -164,7 +163,7 @@ check:
    LDA   #$00
    AND   HARGS+22
    STA   __local_check__0
-   LDA   __local_check__6
+   TYA
    ORA   __local_check__5
    ORA   __local_check__4
    ORA   __local_check__3
@@ -215,7 +214,7 @@ check:
 .if_end@7:
    LDA   __zpabi_check__v0_0
    ORA   __zpabi_check__v0_0
-   STA   __local_check__6
+   TAY
    LDA   __zpabi_check__v0_1
    ORA   __zpabi_check__v0_1
    STA   __local_check__5
@@ -234,7 +233,7 @@ check:
    LDA   __zpabi_check__v0_6
    ORA   __zpabi_check__v0_6
    STA   __local_check__0
-   LDA   __local_check__6
+   TYA
    ORA   __local_check__5
    ORA   __local_check__4
    ORA   __local_check__3

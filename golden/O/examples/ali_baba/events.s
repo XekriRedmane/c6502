@@ -28,10 +28,8 @@ __local_scan_for_hostile__1	EQU	$81
 __local_trigger_scene_event__ev	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
-__local_drop_gold_exec__0	EQU	$82
 __local_flush_pending_xp__2	EQU	$82
 __local_pick_random_mob__index	EQU	$82
-__local_pickup_treasure__gold_hi	EQU	$82
 __local_scan_for_hostile__2	EQU	$82
 __local_trigger_scene_event__1	EQU	$82
 __local_drop_gold_exec__1	EQU	$83
@@ -55,7 +53,6 @@ __local_pick_random_mob__remaining	EQU	$86
 __local_pickup_treasure__2	EQU	$86
 __local_update_event_list__e	EQU	$86
 __local_init_drop_gold__4	EQU	$87
-__local_pick_random_char__0	EQU	$87
 __local_update_event_list__1	EQU	$87
 __local_find_mob_by_faction__faction	EQU	$88
 __local_inc_stat__1	EQU	$88
@@ -712,20 +709,20 @@ pickup_treasure:
    LDA   ENTITY_PTR
    CLC
    ADC   #$05
-   STA   __local_pickup_treasure__gold_hi
+   TAY
    LDA   ENTITY_PTR+1
    ADC   #$00
    TAX
-   LDA   __local_pickup_treasure__gold_hi
+   TYA
    JSR   inc_stat
    LDA   ENTITY_PTR
    CLC
    ADC   #$0B
-   STA   __local_pickup_treasure__gold_hi
+   TAY
    LDA   ENTITY_PTR+1
    ADC   #$00
    TAX
-   LDA   __local_pickup_treasure__gold_hi
+   TYA
    JSR   inc_stat
    LDA   #$03
    JSR   random_in_range
@@ -825,13 +822,13 @@ pickup_treasure:
    CMP   #$15
    BCS   .if_end@20
    LDX   #$00
-.pickup_treasure@rot@0:
+.pickup_treasure@rot@1:
    LDA   #$20
    STA   S_CHEST_MESSAGE+39,X
    STA   S_CHEST_MESSAGE+72,X
    INX
    CPX   #$05
-   BCC   .pickup_treasure@rot@0
+   BCC   .pickup_treasure@rot@1
    LDA   #<(S_CHEST_MESSAGE+39)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(S_CHEST_MESSAGE+39)
@@ -841,7 +838,7 @@ pickup_treasure:
    JSR   num_to_decimal
    LDY   #$0D
    LDA   (ENTITY_PTR),Y
-   STA   __local_pickup_treasure__gold_hi
+   PHA
    INY
    LDA   (ENTITY_PTR),Y
    TAX
@@ -849,7 +846,7 @@ pickup_treasure:
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(S_CHEST_MESSAGE+72)
    STA   __zpabi_num_to_decimal__out_1
-   LDA   __local_pickup_treasure__gold_hi
+   PLA
    JSR   num_to_decimal
    JSR   set_cursor_row21
    LDA   #$00
@@ -884,11 +881,11 @@ pick_random_char:
    JSR   random_in_range
    CLC
    ADC   #$02
-   STA   __local_pick_random_char__0
+   PHA
    JSR   get_char_record
    STA   CHAR_PTR
    STX   CHAR_PTR+1
-   LDA   __local_pick_random_char__0
+   PLA
    RTS
 
 pick_random_mob:
@@ -938,7 +935,7 @@ process_char_events:
    LDA   (CHAR_PTR),Y
    STA   __local_process_char_events__1
    JMP   .loop@9_start
-.process_char_events@rot@1:
+.process_char_events@rot@2:
    LDY   #$01
    LDA   (__local_process_char_events__e),Y
    CMP   #$40
@@ -962,7 +959,7 @@ process_char_events:
    LDY   #$00
    LDA   (__local_process_char_events__e),Y
    CMP   #$FF
-   BNE   .process_char_events@rot@1
+   BNE   .process_char_events@rot@2
    RTS
 
 find_mob_by_faction:
@@ -972,7 +969,7 @@ find_mob_by_faction:
    LDY   #$02
    LDA   (CHAR_PTR),Y
    JMP   .loop@10_start
-.find_mob_by_faction@rot@2:
+.find_mob_by_faction@rot@3:
    JSR   get_mob_data
    STA   MOB_PTR
    STX   MOB_PTR+1
@@ -991,7 +988,7 @@ find_mob_by_faction:
 .loop@10_start:
    TAX
    TXA
-   BNE   .find_mob_by_faction@rot@2
+   BNE   .find_mob_by_faction@rot@3
    CLC
    RTS
 
@@ -1087,10 +1084,10 @@ random_events:
    BCS   .if_end@41
    LDA   #$04
    STA   __local_random_events__i
-.random_events@rot@3:
+.random_events@rot@4:
    JSR   event_spawn_mob
    DEC   __local_random_events__i
-   BNE   .random_events@rot@3
+   BNE   .random_events@rot@4
    JSR   pick_random_char
    JSR   event_faction_scene_cont
 .if_end@41:
@@ -1116,7 +1113,7 @@ scan_for_hostile:
    LDY   #$02
    LDA   (CHAR_PTR),Y
    JMP   .loop@12_start
-.scan_for_hostile@rot@4:
+.scan_for_hostile@rot@5:
    CPX   SCENE_GROUP_IDX
    BNE   .if_end@42
    LDA   #$01
@@ -1136,7 +1133,7 @@ scan_for_hostile:
 .loop@12_start:
    TAX
    TXA
-   BNE   .scan_for_hostile@rot@4
+   BNE   .scan_for_hostile@rot@5
    RTS
 
 scan_and_reorder:
@@ -1273,7 +1270,7 @@ init_drop_gold:
    STA   __local_init_drop_gold__mask
    LDY   #$80
    STY   __local_init_drop_gold__2
-.init_drop_gold@rot@5:
+.init_drop_gold@rot@6:
    LDA   __local_init_drop_gold__4
    AND   __local_init_drop_gold__mask
    STA   __local_init_drop_gold__1
@@ -1285,7 +1282,7 @@ init_drop_gold:
    ROR   __local_init_drop_gold__mask
    LDA   __local_init_drop_gold__mask
    ORA   __local_init_drop_gold__2
-   BNE   .init_drop_gold@rot@5
+   BNE   .init_drop_gold@rot@6
 .i4_loop@13_break:
    LDA   __local_init_drop_gold__mask
    STA   DROP_AMOUNT
@@ -1312,12 +1309,12 @@ init_drop_display:
    SUBROUTINE
 
    LDX   #$00
-.init_drop_display@rot@6:
+.init_drop_display@rot@7:
    LDA   #$20
    STA   S_DUCATS_TO_DROP+18,X
    INX
    CPX   #$05
-   BCC   .init_drop_display@rot@6
+   BCC   .init_drop_display@rot@7
    LDA   #<(S_DUCATS_TO_DROP+18)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(S_DUCATS_TO_DROP+18)
@@ -1416,10 +1413,10 @@ drop_gold_exec:
    STA   DROP_STEP+1
    JSR   set_cursor_row21
    JSR   adj_drop_inc@run0
-   STA   __local_drop_gold_exec__0
+   TAY
    LDA   DROP_AMOUNT
    STA   __local_drop_gold_exec__1
-   LDA   __local_drop_gold_exec__0
+   TYA
    BMI   .jcmp_neg@0
    ORA   __local_drop_gold_exec__1
    BNE   .if_else@61

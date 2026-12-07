@@ -34,10 +34,7 @@ __local_f18__l22	EQU	$97
 __local_f18__p19	EQU	$98
 __local_f12__1	EQU	$9B
 __local_f12__2	EQU	$9C
-__local_mix__0	EQU	$9E
-__local_mix__1	EQU	$9F
 __local_mix__2	EQU	$A0
-__local_mix__3	EQU	$A1
 
 ; @zp-link-meta-begin
 ; def f12 params=__zpabi_f12__p13_0,__zpabi_f12__p13_1,__zpabi_f12__p13_2,__zpabi_f12__p13_3,__zpabi_f12__p14_0,__zpabi_f12__p14_1,__zpabi_f12__p14_2,__zpabi_f12__p14_3 locals=__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3 indirect=false in_cycle=false nz=true
@@ -102,19 +99,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -281,9 +278,7 @@ f12:
    CMP   #$04
    BEQ   .case@5
    CMP   #$07
-   BNE   .lb_skip@0
-   JMP   .case@6
-.lb_skip@0:
+   BEQ   .case@6
    JMP   .switch@3_break
 .case@4:
    LDX   #$03
@@ -307,13 +302,14 @@ f12:
    LDA   g3
    SEC
    SBC   #$01
-   STA   __local_f12__1
+   TAY
    LDA   g3+1
    SBC   #$00
    STA   __zpabi_mix__v_1
    STA   g3+1
-   LDA   __local_f12__1
+   TYA
    STA   g3
+   LDY   #$00
    STA   (gp11),Y
    LDA   __zpabi_mix__v_1
    INY
@@ -337,19 +333,6 @@ f12:
    BMI   .sx_neg@6
    LDA   #$00
    BEQ   .sx_done@7
-.sx_neg@6:
-   LDA   #$FF
-.sx_done@7:
-   STA   __zpabi_mix__v_1
-   LDA   z7
-   ORA   __local_f12__1
-   STA   __local_f12__1
-   LDA   __local_f12__2
-   ORA   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_1
-   BMI   .sx_neg@8
-   LDA   #$00
-   BEQ   .sx_done@9
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
@@ -391,6 +374,19 @@ f12:
    CLC
    ADC   ga8+1
    RTS
+.sx_neg@6:
+   LDA   #$FF
+.sx_done@7:
+   STA   __zpabi_mix__v_1
+   LDA   z7
+   ORA   __local_f12__1
+   STA   __local_f12__1
+   LDA   __local_f12__2
+   ORA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_1
+   BMI   .sx_neg@8
+   LDA   #$00
+   BEQ   .sx_done@9
 
 f18:
    SUBROUTINE

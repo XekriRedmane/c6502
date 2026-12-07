@@ -109,13 +109,6 @@ __local_test_one_double_struct__bytes_1	EQU	$92
 __local_test_stack_struct__bytes_1	EQU	$92
 __local_test_two_doubles_struct__bytes_1	EQU	$92
 __local_test_two_int_struct__bytes_1	EQU	$92
-__local_test_int_struct__bytes_0	EQU	$93
-__local_test_irregular_stack_struct__bytes_0	EQU	$93
-__local_test_mixed_struct__bytes_0	EQU	$93
-__local_test_one_double_struct__bytes_0	EQU	$93
-__local_test_stack_struct__bytes_0	EQU	$93
-__local_test_two_doubles_struct__bytes_0	EQU	$93
-__local_test_two_int_struct__bytes_0	EQU	$93
 __local_test_int_struct__addr_%29	EQU	$94
 __local_test_irregular_stack_struct__addr_%317	EQU	$94
 __local_test_mixed_struct__addr_%167	EQU	$94
@@ -331,7 +324,7 @@ test_int_struct:
    SUBROUTINE
 
    LDA   #$65
-   STA   __local_test_int_struct__bytes_0
+   PHA
    LDA   #$66
    STA   __local_test_int_struct__bytes_1
    LDA   #$67
@@ -379,7 +372,7 @@ test_int_struct:
    STA   one_int_struct+5
    LDA   __local_test_int_struct__addr_%29+6
    STA   one_int_struct+6
-   LDA   __local_test_int_struct__bytes_0
+   PLA
    STA   to_validate
    LDA   __local_test_int_struct__bytes_1
    STA   to_validate+1
@@ -520,7 +513,7 @@ test_two_int_struct:
    SUBROUTINE
 
    LDA   #$65
-   STA   __local_test_two_int_struct__bytes_0
+   PHA
    LDA   #$66
    STA   __local_test_two_int_struct__bytes_1
    LDA   #$67
@@ -584,7 +577,7 @@ test_two_int_struct:
    STA   two_int_struct+13
    LDA   __local_test_two_int_struct__addr_%87+14
    STA   two_int_struct+14
-   LDA   __local_test_two_int_struct__bytes_0
+   PLA
    STA   to_validate
    LDA   __local_test_two_int_struct__bytes_1
    STA   to_validate+1
@@ -683,7 +676,7 @@ test_one_double_struct:
    SUBROUTINE
 
    LDA   #$65
-   STA   __local_test_one_double_struct__bytes_0
+   PHA
    LDA   #$66
    STA   __local_test_one_double_struct__bytes_1
    LDA   #$67
@@ -733,7 +726,7 @@ test_one_double_struct:
    STA   one_double_struct+6
    LDA   __local_test_one_double_struct__addr_%109+7
    STA   one_double_struct+7
-   LDA   __local_test_one_double_struct__bytes_0
+   PLA
    STA   to_validate
    LDA   __local_test_one_double_struct__bytes_1
    STA   to_validate+1
@@ -873,7 +866,7 @@ test_two_doubles_struct:
    SUBROUTINE
 
    LDA   #$65
-   STA   __local_test_two_doubles_struct__bytes_0
+   PHA
    LDA   #$66
    STA   __local_test_two_doubles_struct__bytes_1
    LDA   #$67
@@ -939,7 +932,7 @@ test_two_doubles_struct:
    STA   two_doubles_struct+14
    LDA   __local_test_two_doubles_struct__addr_%137+15
    STA   two_doubles_struct+15
-   LDA   __local_test_two_doubles_struct__bytes_0
+   PLA
    STA   to_validate
    LDA   __local_test_two_doubles_struct__bytes_1
    STA   to_validate+1
@@ -1044,7 +1037,7 @@ test_mixed_struct:
    SUBROUTINE
 
    LDA   #$65
-   STA   __local_test_mixed_struct__bytes_0
+   PHA
    LDA   #$66
    STA   __local_test_mixed_struct__bytes_1
    LDA   #$67
@@ -1096,7 +1089,7 @@ test_mixed_struct:
    STA   mixed_struct+7
    LDA   __local_test_mixed_struct__addr_%167+8
    STA   mixed_struct+8
-   LDA   __local_test_mixed_struct__bytes_0
+   PLA
    STA   to_validate
    LDA   __local_test_mixed_struct__bytes_1
    STA   to_validate+1
@@ -1262,7 +1255,7 @@ test_stack_struct:
    SUBROUTINE
 
    LDA   #$65
-   STA   __local_test_stack_struct__bytes_0
+   PHA
    LDA   #$66
    STA   __local_test_stack_struct__bytes_1
    LDA   #$67
@@ -1352,7 +1345,7 @@ test_stack_struct:
    STA   stack_struct+26
    LDA   __local_test_stack_struct__addr_%251+27
    STA   stack_struct+27
-   LDA   __local_test_stack_struct__bytes_0
+   PLA
    STA   to_validate
    LDA   __local_test_stack_struct__bytes_1
    STA   to_validate+1
@@ -1491,7 +1484,7 @@ test_irregular_stack_struct:
    SUBROUTINE
 
    LDA   #$65
-   STA   __local_test_irregular_stack_struct__bytes_0
+   PHA
    LDA   #$66
    STA   __local_test_irregular_stack_struct__bytes_1
    LDA   #$67
@@ -1563,7 +1556,7 @@ test_irregular_stack_struct:
    STA   irregular_stack_struct+17
    LDA   __local_test_irregular_stack_struct__addr_%317+18
    STA   irregular_stack_struct+18
-   LDA   __local_test_irregular_stack_struct__bytes_0
+   PLA
    STA   to_validate
    LDA   __local_test_irregular_stack_struct__bytes_1
    STA   to_validate+1

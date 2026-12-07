@@ -69,7 +69,6 @@ __zpabi_print_ascii_string__s_1	EQU	$E1
 Z_ABBREV_TABLE	EQU	$E2
 __local_please_insert_save_diskette__0	EQU	$E4
 __local_please_insert_save_diskette__1	EQU	$E5
-__local_get_prompted_number_from_user__key	EQU	$E6
 __local_get_prompted_number_from_user__1	EQU	$E8
 BUFF_END	EQU	$EB
 BUFF_LINE_LEN	EQU	$EC
@@ -259,9 +258,9 @@ COUT1	EQU	$FDF0
 get_prompted_number_from_user:
    SUBROUTINE
 
-   STA   __local_get_prompted_number_from_user__key
+   PHA
    JSR   dump_buffer_with_more
-   LDA   __local_get_prompted_number_from_user__key
+   PLA
    ASL
    ASL
    ASL
@@ -298,11 +297,11 @@ get_prompted_number_from_user:
    LDA   #$FF
    STA   INVFLG
    JSR   RDKEY
-   STA   __local_get_prompted_number_from_user__key
+   TAX
    LDA   #$19
    STA   CH
    JSR   CLREOL
-   LDA   __local_get_prompted_number_from_user__key
+   TXA
    CMP   #$8D
    BNE   .if_end@0
    LDX   __local_get_prompted_number_from_user__1
@@ -377,11 +376,11 @@ please_insert_save_diskette:
    BNE   .loop@3_start
    LDA   prompts+47
    AND   #$07
-   STA   __local_please_insert_save_diskette__0
+   TAY
    LSR
    LSR
    STA   __local_please_insert_save_diskette__1
-   LDA   __local_please_insert_save_diskette__0
+   TYA
    ROR
    ROR
    ROR

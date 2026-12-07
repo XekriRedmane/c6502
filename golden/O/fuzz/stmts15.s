@@ -14,18 +14,13 @@ __zpabi_mix__v_3	EQU	$83
 __local_main__l18	EQU	$84
 __local_main__0	EQU	$85
 __local_f9__2	EQU	$86
-__local_main__1	EQU	$86
 __local_f9__3	EQU	$87
 __local_f9__4	EQU	$88
-__local_f13__1	EQU	$89
 __local_f13__2	EQU	$8A
 __local_f13__i17	EQU	$8B
 __local_f13__l16	EQU	$8C
 __local_f13__p14	EQU	$8D
-__local_mix__0	EQU	$8E
-__local_mix__1	EQU	$8F
 __local_mix__2	EQU	$90
-__local_mix__3	EQU	$91
 
 ; @zp-link-meta-begin
 ; def f13 params=__zpabi_f13__p14 locals=__local_f13__0,__local_f13__1,__local_f13__2,__local_f13__i17,__local_f13__l16,__local_f13__p14 indirect=false in_cycle=false param_regs=A
@@ -83,19 +78,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -298,9 +293,9 @@ f9:
    EOR   #$01
    STA   z5
    LDA   g3
-   STA   __local_f9__3
+   TAY
    LDA   g3+1
-   STA   __local_f9__2
+   TAX
    LDA   g1
    ASL
    STA   __zpabi_mix__v_1
@@ -314,10 +309,10 @@ f9:
    LDA   __zpabi_mix__v_0
    ADC   g1+1
    STA   g1+1
-   LDA   __local_f9__3
+   TYA
    AND   g1
    STA   __zpabi_mix__v_0
-   LDA   __local_f9__2
+   TXA
    AND   g1+1
    STA   __zpabi_mix__v_1
    BMI   .sx_neg@12
@@ -372,11 +367,11 @@ f13:
 .carry_inc@1:
    DEC   __zpabi_mix__v_0
    LDA   __zpabi_mix__v_0
-   STA   __local_f13__1
+   TAY
    LDA   __local_f13__2
    AND   #$01
    STA   __zpabi_mix__v_0
-   LDA   __local_f13__1
+   TYA
    STA   gs7+1
    LDA   __zpabi_mix__v_0
    EOR   #$01
@@ -454,7 +449,7 @@ main:
    EOR   #$01
    SEC
    SBC   #$01
-   STA   __local_main__1
+   TAX
    STA   gs7+2
    STY   gs7+1
    INY
@@ -467,7 +462,7 @@ main:
    SEC
    SBC   __local_main__0
    STA   __local_main__0
-   LDA   __local_main__1
+   TXA
    SBC   __local_main__l18
    STA   __local_main__l18
    BMI   .sx_neg@16

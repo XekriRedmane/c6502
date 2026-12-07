@@ -13,7 +13,6 @@ __local_check__fail_1	EQU	$88
 __local_check__fail_0	EQU	$89
 __local_check__0	EQU	$8A
 __local_check__1	EQU	$8B
-__local_check__3	EQU	$8D
 __local_check__6	EQU	$90
 __local_check__v2	EQU	$91
 __local_check__v0	EQU	$92
@@ -160,14 +159,14 @@ check:
    JSR   udivmod16
    LDA   __zpabi_check__v4
    ORA   __zpabi_check__v3_0
-   STA   __local_check__3
+   TAY
    LDA   __local_check__v0
    EOR   __zpabi_check__v3_0
    STA   __local_check__1
    LDA   #$00
    EOR   __zpabi_check__v3_1
    STA   __local_check__0
-   LDA   __local_check__3
+   TYA
    CMP   __local_check__1
    LDA   __zpabi_check__v3_1
    SBC   __local_check__0

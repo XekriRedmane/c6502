@@ -69,11 +69,8 @@ __zpabi_uint_gt_long__l_7	EQU	$8B
 __zpabi_uint_lt_ulong__ul_7	EQU	$8B
 __local_int_gt_ulong__0	EQU	$8C
 __zpabi_long_gt_ulong__ul_4	EQU	$8C
-__local_int_gt_ulong__1	EQU	$8D
 __zpabi_long_gt_ulong__ul_5	EQU	$8D
-__local_int_gt_ulong__2	EQU	$8E
 __zpabi_long_gt_ulong__ul_6	EQU	$8E
-__local_int_gt_ulong__3	EQU	$8F
 __zpabi_long_gt_ulong__ul_7	EQU	$8F
 __local_main__0	EQU	$90
 
@@ -134,9 +131,9 @@ int_gt_ulong:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_int_gt_ulong__3
-   STA   __local_int_gt_ulong__2
-   STA   __local_int_gt_ulong__1
+   TAY
+   TAX
+   PHA
    STA   __local_int_gt_ulong__0
    LDA   __zpabi_int_gt_ulong__i_0
    CLC
@@ -147,11 +144,11 @@ int_gt_ulong:
    SBC   __zpabi_int_gt_ulong__ul_2
    LDA   __zpabi_int_gt_ulong__i_3
    SBC   __zpabi_int_gt_ulong__ul_3
-   LDA   __local_int_gt_ulong__3
+   TYA
    SBC   __zpabi_int_gt_ulong__ul_4
-   LDA   __local_int_gt_ulong__2
+   TXA
    SBC   __zpabi_int_gt_ulong__ul_5
-   LDA   __local_int_gt_ulong__1
+   PLA
    SBC   __zpabi_int_gt_ulong__ul_6
    LDA   __local_int_gt_ulong__0
    SBC   __zpabi_int_gt_ulong__ul_7

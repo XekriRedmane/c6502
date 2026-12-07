@@ -35,8 +35,6 @@ __local_main__i_1	EQU	$9D
 __local_main__i_0	EQU	$9E
 __local_main__sum_1	EQU	$9F
 __local_main__sum_0	EQU	$A0
-__local_my_function__0	EQU	$A1
-__local_my_function__1	EQU	$A2
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__i_6,__local_main__i_5,__local_main__i_4,__local_main__i_3,__local_main__i_2,__local_main__i_1,__local_main__i_0,__local_main__sum_1,__local_main__sum_0 indirect=false in_cycle=false
@@ -54,18 +52,18 @@ my_function:
    LDA   __zpabi_my_function__x_0
    CLC
    ADC   __zpabi_my_function__y_0
-   STA   __local_my_function__0
+   TAY
    LDA   __zpabi_my_function__x_1
    ADC   __zpabi_my_function__y_1
-   STA   __local_my_function__1
-   LDA   __local_my_function__0
+   TAX
+   TYA
    CLC
    ADC   __zpabi_my_function__z_0
-   STA   __local_my_function__0
-   LDA   __local_my_function__1
+   TAY
+   TXA
    ADC   __zpabi_my_function__z_1
    TAX
-   LDA   __local_my_function__0
+   TYA
    RTS
 
 main:

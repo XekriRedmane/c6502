@@ -81,7 +81,7 @@ check:
    LDA   __zpabi_check__v4_0
    CLC
    ADC   __local_check__5
-   STA   __local_check__5
+   TAX
    LDA   __zpabi_check__v4_1
    ADC   __local_check__4
    STA   __local_check__4
@@ -97,7 +97,7 @@ check:
    TYA
    ADC   __local_check__0
    STA   __local_check__0
-   LDA   __local_check__5
+   TXA
    ORA   __local_check__4
    ORA   __local_check__3
    ORA   __local_check__2
@@ -151,7 +151,7 @@ check:
    SBC   __zpabi_check__v5_1
    TYA
    ROL
-   STA   __local_check__1
+   TAX
    LDA   #$0E
    CMP   __zpabi_check__v1_0
    LDA   #$0C
@@ -159,7 +159,7 @@ check:
    TYA
    ROL
    STA   __local_check__0
-   LDA   __local_check__1
+   TXA
    EOR   __local_check__0
    STA   __local_check__1
    LDA   #$07
@@ -210,8 +210,8 @@ check:
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
-   STA   __local_check__3
-   STA   __local_check__2
+   TAX
+   PHA
    STA   __local_check__1
    STA   __local_check__0
    LDA   __local_check__4
@@ -220,10 +220,10 @@ check:
    TYA
    EOR   __zpabi_check__v2_1
    STA   __local_check__4
-   LDA   __local_check__3
+   TXA
    EOR   __zpabi_check__v2_2
    STA   __local_check__3
-   LDA   __local_check__2
+   PLA
    EOR   __zpabi_check__v2_3
    STA   __local_check__2
    LDA   __local_check__1
@@ -273,7 +273,7 @@ check:
    STA   __local_check__0
    LDA   __zpabi_check__v2_0
    AND   __local_check__4
-   STA   __local_check__5
+   TAX
    LDA   __zpabi_check__v2_2
    AND   __local_check__3
    STA   __local_check__3
@@ -286,7 +286,7 @@ check:
    LDA   __zpabi_check__v2_5
    AND   __local_check__0
    STA   __local_check__0
-   LDA   __local_check__5
+   TXA
    ORA   __local_check__3
    ORA   __local_check__2
    ORA   __local_check__1

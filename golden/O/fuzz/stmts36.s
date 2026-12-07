@@ -43,10 +43,7 @@ __local_main__8	EQU	$91
 __local_main__w28	EQU	$92
 __local_main__l26	EQU	$93
 __local_main__9	EQU	$94
-__local_mix__0	EQU	$95
-__local_mix__1	EQU	$96
 __local_mix__2	EQU	$97
-__local_mix__3	EQU	$98
 
 ; @zp-link-meta-begin
 ; def f17 params=__zpabi_f17__p18,__zpabi_f17__p19,__zpabi_f17__pp20_0,__zpabi_f17__pp20_1 locals=__local_f17__0,__local_f17__1,__local_f17__p19,__local_f17__2,__local_f17__3 indirect=false in_cycle=false param_regs=A,X,,
@@ -99,19 +96,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -365,11 +362,11 @@ f17:
    STA   __local_f17__1
    LDA   __local_f17__2
    EOR   __local_f17__0
-   STA   __local_f17__0
+   TAY
    LDA   __local_f17__p19
    EOR   __local_f17__1
    TAX
-   LDA   __local_f17__0
+   TYA
    RTS
 .if_end@3:
    LDX   __local_f17__1
@@ -384,11 +381,11 @@ f17:
    LDA   __local_f17__p19
    SEC
    SBC   ga6+6
-   STA   __local_f17__0
+   TAY
    LDA   #$00
    SBC   ga6+7
    TAX
-   LDA   __local_f17__0
+   TYA
    RTS
 
 main:

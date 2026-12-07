@@ -443,11 +443,11 @@ f3:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   STA   __local_f3__0
+   TAY
    LDA   g2
    ORA   #$01
    STA   HARGS+2
-   LDA   __local_f3__0
+   TYA
    STA   HARGS+3
    LDA   __local_f3__2
    STA   HARGS
@@ -498,7 +498,7 @@ f2:
    LDA   #$00
 .vthread@0:
 .cmp_true@17:
-   STA   __local_f2__it_1
+   TAY
    LDA   g1
    CLC
    ADC   g1
@@ -513,7 +513,7 @@ f2:
    LDA   #$00
    ADC   __zpabi_f3__p1_0
    STA   __zpabi_f3__p1_0
-   LDA   __local_f2__it_1
+   TYA
    CLC
    ADC   __local_f2__1
    STA   __local_f2__l0_0

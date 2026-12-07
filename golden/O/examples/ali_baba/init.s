@@ -26,7 +26,6 @@ __zpabi_print_at__row	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_anim_border_icons__to	EQU	$81
 __local_game_init__0	EQU	$81
-__local_move_border_icon_list__first	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_game_init__1	EQU	$82
@@ -37,7 +36,6 @@ __local_plot_title_glyphs__i	EQU	$83
 __local_draw_border_strings__first	EQU	$84
 __local_move_border_icons__first	EQU	$84
 __local_plot_title_glyphs__charset	EQU	$84
-__local_print_at__s	EQU	$84
 __local_draw_border_strings__s_1	EQU	$85
 __local_plot_title_glyphs__end	EQU	$85
 __local_draw_border_strings__s_0	EQU	$86
@@ -543,11 +541,11 @@ move_border_icons:
 move_border_icon_list:
    SUBROUTINE
 
-   STA   __local_move_border_icon_list__first
+   TAY
    CLC
    ADC   #$08
    TAX
-   LDA   __local_move_border_icon_list__first
+   TYA
    JMP   move_border_icons
 
 start_border_passes:
@@ -667,7 +665,7 @@ plot_title_glyphs:
    STX   __local_plot_title_glyphs__end
    STY   __local_plot_title_glyphs__charset
    JMP   .loop@6_start
-.plot_title_glyphs@rot@0:
+.plot_title_glyphs@rot@1:
    LDX   __local_plot_title_glyphs__i
    LDA   TITLE_GLYPH,X
    STA   FONT_CHARNUM
@@ -682,7 +680,7 @@ plot_title_glyphs:
 .loop@6_start:
    LDA   __local_plot_title_glyphs__i
    CMP   __local_plot_title_glyphs__end
-   BCC   .plot_title_glyphs@rot@0
+   BCC   .plot_title_glyphs@rot@1
    RTS
 
 draw_border_strings:
@@ -711,11 +709,11 @@ draw_border_strings:
 print_at:
    SUBROUTINE
 
-   STA   __local_print_at__s
+   PHA
    LDA   __zpabi_print_at__row
    STA   TEXT_ROW
    STY   TEXT_COL
-   LDA   __local_print_at__s
+   PLA
    JMP   print_string
 
 game_init:
@@ -882,7 +880,7 @@ game_init:
    LDA   #>(LOCATIONS+9)
    STA   CHAR_PTR+1
    JMP   .i2_loop@10_continue
-.game_init@rot@1:
+.game_init@rot@3:
    LDY   #$08
    LDA   (CHAR_PTR),Y
    STA   __local_game_init__0
@@ -906,7 +904,7 @@ game_init:
    LDY   #$01
    LDA   (CHAR_PTR),Y
    CMP   #$FF
-   BNE   .game_init@rot@1
+   BNE   .game_init@rot@3
    LDA   #$01
    STA   CURRENT_PLAYER
    RTS

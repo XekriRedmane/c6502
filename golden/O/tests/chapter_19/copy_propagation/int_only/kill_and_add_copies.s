@@ -6,8 +6,6 @@ __zpabi_callee__b_0	EQU	$80
 __zpabi_callee__b_1	EQU	$81
 __local_main__1	EQU	$83
 __local_target__param_1	EQU	$84
-__local_target__param_0	EQU	$85
-__local_callee__a_0	EQU	$87
 
 ; @zp-link-meta-begin
 ; def callee params=__zpabi_callee__a_0,__zpabi_callee__a_1,__zpabi_callee__b_0,__zpabi_callee__b_1 locals=__local_callee__a_0,__local_callee__a_1 indirect=false in_cycle=false param_regs=A,X,,
@@ -39,20 +37,20 @@ callee:
 
    CLC
    ADC   __zpabi_callee__b_0
-   STA   __local_callee__a_0
+   TAY
    TXA
    ADC   __zpabi_callee__b_1
    TAX
-   LDA   __local_callee__a_0
+   TYA
    RTS
 
 target:
    SUBROUTINE
 
-   STA   __local_target__param_0
+   PHA
    STX   __local_target__param_1
    JSR   set_globvar
-   LDA   __local_target__param_0
+   PLA
    STA   __zpabi_callee__b_0
    LDA   __local_target__param_1
    STA   __zpabi_callee__b_1

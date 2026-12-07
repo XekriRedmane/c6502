@@ -113,13 +113,13 @@ f4:
    STA   __local_f4__0
    LDA   __zpabi_f4__p2_0
    EOR   g0
-   STA   __local_f4__p0
+   TAY
    LDA   __zpabi_f4__p2_1
    EOR   __local_f4__0
-   STA   __local_f4__0
-   LDA   __local_f4__p0
+   TAX
+   TYA
    CMP   __local_f4__1
-   LDA   __local_f4__0
+   TXA
    SBC   __local_f4__2
    LDA   #$00
    ROL
@@ -488,11 +488,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 __zp_init:

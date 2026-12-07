@@ -24,7 +24,6 @@ __zpabi_f0__p3_3	EQU	$8B
 __zpabi_f0__pp_0	EQU	$8C
 __zpabi_f0__pp_1	EQU	$8D
 __zpabi_f0__py	EQU	$8E
-__local_main__0	EQU	$8F
 __local_main__2	EQU	$91
 __local_main__3	EQU	$92
 __local_main__mbox	EQU	$94
@@ -229,12 +228,12 @@ rec:
    AND   #$0F
    CLC
    ADC   __local_rec__2
-   STA   __local_rec__0
+   TAY
    LDA   __local_rec__3
    ADC   #$00
    AND   #$03
    TAX
-   LDA   __local_rec__0
+   TYA
 
    ; epilogue
    PHA
@@ -699,11 +698,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 __zp_init:

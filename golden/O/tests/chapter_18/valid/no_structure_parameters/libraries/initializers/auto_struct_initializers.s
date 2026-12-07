@@ -95,7 +95,7 @@ validate_full_initialization:
    STX   __local_validate_full_initialization__10
    LDY   #$00
    LDA   (__local_validate_full_initialization__ptr),Y
-   STA   __local_validate_full_initialization__0
+   PHA
    INY
    LDA   (__local_validate_full_initialization__ptr),Y
    TAX
@@ -103,7 +103,7 @@ validate_full_initialization:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@0
    STA   __zpabi_strcmp__s2_1
-   LDA   __local_validate_full_initialization__0
+   PLA
    JSR   strcmp
    STX   __local_validate_full_initialization__0
    ORA   __local_validate_full_initialization__0
@@ -451,7 +451,7 @@ validate_two_structs:
    STX   __local_validate_two_structs__12
    LDY   #$00
    LDA   (__zpabi_validate_two_structs__ptr2_0),Y
-   STA   __local_validate_two_structs__0
+   PHA
    INY
    LDA   (__zpabi_validate_two_structs__ptr2_0),Y
    TAX
@@ -459,7 +459,7 @@ validate_two_structs:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@1
    STA   __zpabi_strcmp__s2_1
-   LDA   __local_validate_two_structs__0
+   PLA
    JSR   strcmp
    STX   __local_validate_two_structs__0
    ORA   __local_validate_two_structs__0

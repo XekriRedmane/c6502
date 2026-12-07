@@ -18,10 +18,7 @@ __local_f8__1	EQU	$89
 __local_f8__2	EQU	$8A
 __local_f8__p9_1	EQU	$8B
 __local_f8__p9_0	EQU	$8C
-__local_mix__0	EQU	$8E
-__local_mix__1	EQU	$8F
 __local_mix__2	EQU	$90
-__local_mix__3	EQU	$91
 
 ; @zp-link-meta-begin
 ; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p10 locals=__local_f8__0,__local_f8__1,__local_f8__2,__local_f8__p9_1,__local_f8__p9_0,__local_f8__3 indirect=false in_cycle=false param_regs=A,X,Y
@@ -68,19 +65,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -184,7 +181,7 @@ f8:
    STA   __local_f8__p9_0
    STX   __local_f8__p9_1
    LDA   z3
-   STA   __local_f8__2
+   TAY
    INC   z3
    LDA   ga5+2
    CLC
@@ -193,7 +190,7 @@ f8:
    LDA   #$00
    ADC   #$00
    STA   __zpabi_mix__v_1
-   LDA   __local_f8__2
+   TYA
    ORA   __local_f8__1
    STA   z4
    LDA   __zpabi_mix__v_1
@@ -218,13 +215,13 @@ f8:
    LSR
    LDA   g2
    ROR
-   STA   __local_f8__1
+   TAY
    LDA   #$00
    ROR
    SEC
    SBC   g2
    STA   __zpabi_mix__v_0
-   LDA   __local_f8__1
+   TYA
    SBC   g2+1
    JSR   fin0@run1
    LDX   #$00
@@ -305,12 +302,12 @@ main:
    STA   __local_main__3
    SEC
    SBC   #$01
-   STA   __local_main__1
+   TAX
    INY
    LDA   (gp7),Y
    SBC   #$00
    STA   __local_main__0
-   LDA   __local_main__1
+   TXA
    DEY
    STA   (gp7),Y
    LDA   __local_main__0
@@ -322,7 +319,7 @@ main:
    CMP   #$03
    DEY
    LDA   (gp7),Y
-   STA   __local_main__2
+   TAX
    INY
    LDA   (gp7),Y
    STA   __local_main__1
@@ -331,7 +328,7 @@ main:
    SBC   #$01
    STA   __local_main__0
    STA   z3
-   LDA   __local_main__2
+   TXA
    SEC
    SBC   __local_main__0
    BCS   .carry_inc@1
@@ -348,12 +345,12 @@ main:
    LDA   __local_main__3
    CLC
    ADC   #$01
-   STA   __local_main__1
+   TAY
    LDA   __local_main__2
    ADC   #$00
    STA   __local_main__0
-   LDA   __local_main__1
-   DEY
+   TYA
+   LDY   #$00
    STA   (gp7),Y
    LDA   __local_main__0
    INY

@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__y_1	EQU	$80
 __local_main__y_0	EQU	$81
 
 ; @zp-link-meta-begin
@@ -18,12 +17,12 @@ main:
    LDA   x
    STA   __local_main__y_0
    LDA   x+1
-   STA   __local_main__y_1
+   TAY
    LDA   #$04
    STA   x
    LDA   #$00
    STA   x+1
-   LDA   __local_main__y_1
+   TYA
    BNE   .jcmp_skip@0
    LDA   __local_main__y_0
    CMP   #$0A

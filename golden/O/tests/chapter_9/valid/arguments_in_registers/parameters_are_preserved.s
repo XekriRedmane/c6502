@@ -15,7 +15,6 @@ __zpabi_g__y_1	EQU	$89
 __zpabi_g__z_0	EQU	$8A
 __zpabi_g__z_1	EQU	$8B
 __local_main__1	EQU	$8D
-__local_f__6	EQU	$94
 __local_f__7	EQU	$95
 __local_f__a_1	EQU	$96
 __local_f__a_0	EQU	$97
@@ -71,7 +70,7 @@ f:
    STA   __local_f__a_0
    STX   __local_f__a_1
    ASL
-   STA   __local_f__6
+   TAY
    TXA
    ROL
    STA   __local_f__7
@@ -94,7 +93,7 @@ f:
    ROL
    STA   __zpabi_g__z_1
    LDX   __local_f__7
-   LDA   __local_f__6
+   TYA
    JSR   g
    STA   __zpabi_g__z_1
    TXA

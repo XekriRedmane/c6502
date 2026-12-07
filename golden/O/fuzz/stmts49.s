@@ -41,10 +41,7 @@ __local_f14__3	EQU	$97
 __local_f14__4	EQU	$98
 __local_f14__5	EQU	$99
 __local_f14__6	EQU	$9A
-__local_mix__0	EQU	$9D
-__local_mix__1	EQU	$9E
 __local_mix__2	EQU	$9F
-__local_mix__3	EQU	$A0
 
 ; @zp-link-meta-begin
 ; def f14 params=__zpabi_f14__p15_0,__zpabi_f14__p15_1,__zpabi_f14__p16_0,__zpabi_f14__p16_1,__zpabi_f14__p17_0,__zpabi_f14__p17_1 locals=__local_f14__0,__local_f14__1,__local_f14__p16_1,__local_f14__p16_0,__local_f14__2,__local_f14__p15_1,__local_f14__p15_0,__local_f14__3,__local_f14__4,__local_f14__5,__local_f14__6,__local_f14__7,__local_f14__8 indirect=false in_cycle=false param_regs=A,X,,,, nz=true
@@ -103,19 +100,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -262,11 +259,11 @@ f8:
    STA   gs6+10
    LDA   #$7F
    AND   __local_f8__0
-   STA   __local_f8__0
+   TAY
    LDA   #$00
    AND   __local_f8__l11
    STA   __local_f8__l11
-   LDA   __local_f8__0
+   TYA
    LDY   #$00
    STA   (gp7),Y
    LDA   __local_f8__l11
@@ -322,15 +319,15 @@ f14:
    JSR   mix
    LDA   __local_f14__p16_0
    ASL
-   STA   __local_f14__0
+   TAY
    LDA   __local_f14__p16_1
    ROL
-   STA   __local_f14__1
-   LDA   __local_f14__0
+   TAX
+   TYA
    CLC
    ADC   __local_f14__p16_0
    STA   __local_f14__p15_0
-   LDA   __local_f14__1
+   TXA
    ADC   __local_f14__p16_1
    STA   __local_f14__p15_1
    ORA   __local_f14__p15_0
@@ -415,10 +412,10 @@ f14:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   STA   __local_f14__0
+   TAY
    LDA   __local_f14__1
    CMP   __local_f14__p16_0
-   LDA   __local_f14__0
+   TYA
    SBC   __local_f14__p16_1
    BVC   .cmp_novf@20
    EOR   #$80

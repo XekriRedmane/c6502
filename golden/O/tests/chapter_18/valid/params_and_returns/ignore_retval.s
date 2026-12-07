@@ -4,8 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__addr_%33	EQU	$88
 __local_main__addr_%35	EQU	$96
-__local_return_in_mem__0	EQU	$A4
-__local_return_in_mem__1	EQU	$A5
 __local_return_in_mem__2	EQU	$A6
 __local_return_in_mem__3	EQU	$A7
 __local_return_in_mem__8	EQU	$AC
@@ -72,15 +70,15 @@ return_in_mem:
    STA   __local_return_in_mem__2
    LDA   __local_return_in_mem__3
    ASL
-   STA   __local_return_in_mem__0
+   TAY
    LDA   __local_return_in_mem__2
    ROL
-   STA   __local_return_in_mem__1
-   LDA   __local_return_in_mem__0
+   TAX
+   TYA
    CLC
    ADC   __local_return_in_mem__3
    STA   globl2+8
-   LDA   __local_return_in_mem__1
+   TXA
    ADC   __local_return_in_mem__2
    STA   globl2+9
    JSR   return_in_mem@run0

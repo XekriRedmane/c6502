@@ -2,8 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
-__local_main__1	EQU	$81
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
@@ -21,14 +19,14 @@ main:
    STA   y+1
    LDA   x
    ASL
-   STA   __local_main__0
+   TAY
    LDA   x+1
    ROL
-   STA   __local_main__1
-   LDA   __local_main__0
+   TAX
+   TYA
    ORA   #$01
    STA   x
-   LDA   __local_main__1
+   TXA
    STA   x+1
    BNE   .jcmp_skip@0
    LDA   x
@@ -42,11 +40,11 @@ main:
    LDA   y
    AND   #$FB
    EOR   #$0C
-   STA   __local_main__1
+   TAY
    LDA   y+1
    ASL
    ROR   y+1
-   LDA   __local_main__1
+   TYA
    ROR
    STA   y
    LDA   y+1

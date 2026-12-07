@@ -44,7 +44,6 @@ __local_subscript_inception__1	EQU	$A6
 __local_subscript_inception__2	EQU	$A7
 __local_subscript_inception__3	EQU	$A8
 __local_subscript_inception__4	EQU	$A9
-__local_subscript_inception__arr_0	EQU	$AB
 
 ; @zp-link-meta-begin
 ; def assign_in_index params=__zpabi_assign_in_index__idx_0,__zpabi_assign_in_index__idx_1 locals=__local_assign_in_index__idx_0,__local_assign_in_index__0,__local_assign_in_index__1,__local_assign_in_index__2,__local_assign_in_index__3,__local_assign_in_index__idx_1,__local_assign_in_index__arr,__local_assign_in_index__5,__local_assign_in_index__6,__local_assign_in_index__7,__local_assign_in_index__8,__local_assign_in_index__9 indirect=false in_cycle=false param_regs=A,X
@@ -83,7 +82,7 @@ __local_subscript_inception__arr_0	EQU	$AB
 assign_in_index:
    SUBROUTINE
 
-   STA   __local_assign_in_index__idx_0
+   PHA
    STX   __local_assign_in_index__idx_1
    LDA   #$01
    STA   __local_assign_in_index__arr
@@ -97,7 +96,7 @@ assign_in_index:
    STA   __local_assign_in_index__arr+5
    LDA   #>__local_assign_in_index__arr
    STA   __local_assign_in_index__3
-   LDA   __local_assign_in_index__idx_0
+   PLA
    CLC
    ADC   #$02
    STA   __local_assign_in_index__1
@@ -227,7 +226,7 @@ funcall_in_index:
 subscript_inception:
    SUBROUTINE
 
-   STA   __local_subscript_inception__arr_0
+   PHA
    LDA   __zpabi_subscript_inception__b_0
    ASL
    STA   __local_subscript_inception__2
@@ -251,7 +250,7 @@ subscript_inception:
    ASL   __local_subscript_inception__3
    ROL
    STA   __local_subscript_inception__4
-   LDA   __local_subscript_inception__arr_0
+   PLA
    CLC
    ADC   __local_subscript_inception__3
    STA   __local_subscript_inception__1
@@ -389,7 +388,7 @@ subscript_function_result:
 negate_subscript:
    SUBROUTINE
 
-   STA   __local_negate_subscript__arr_0
+   TAY
    SEC
    LDA   #$00
    SBC   __zpabi_negate_subscript__idx_0
@@ -399,7 +398,7 @@ negate_subscript:
    ASL   __local_negate_subscript__0
    ROL
    STA   __local_negate_subscript__1
-   LDA   __local_negate_subscript__arr_0
+   TYA
    CLC
    ADC   __local_negate_subscript__0
    STA   __local_negate_subscript__arr_0

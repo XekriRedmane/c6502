@@ -9,7 +9,6 @@ __local_check__r_3	EQU	$83
 __local_check__r_2	EQU	$84
 __local_check__r_1	EQU	$85
 __local_check__r_0	EQU	$86
-__local_check__0	EQU	$87
 
 ; @zp-link-meta-begin
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1 indirect=false in_cycle=false
@@ -97,7 +96,7 @@ check:
 .if_end@5:
    LDA   v1
    EOR   v1
-   STA   __local_check__0
+   TAY
    LDA   v1+1
    EOR   v1+1
    STA   __local_check__r_0
@@ -110,7 +109,7 @@ check:
    LDA   v1+4
    EOR   v1+4
    STA   __local_check__r_3
-   LDA   __local_check__0
+   TYA
    ORA   __local_check__r_0
    ORA   __local_check__r_1
    ORA   __local_check__r_2
@@ -177,7 +176,7 @@ check:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   STA   __local_check__r_1
+   TAY
    LDA   v5
    CLC
    SBC   #$01
@@ -200,7 +199,7 @@ check:
    LDA   v2
    EOR   __local_check__r_2
    STA   __local_check__r_2
-   LDA   __local_check__r_1
+   TYA
    EOR   __local_check__r_3
    CMP   #$80
    BNE   .jcmp_skip@12

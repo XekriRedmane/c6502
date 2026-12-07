@@ -254,7 +254,7 @@ check:
    STA   __local_check__0
    LDA   __zpabi_check__v2_0
    AND   __local_check__3
-   STA   __local_check__3
+   TAY
    LDA   __zpabi_check__v2_1
    AND   __local_check__2
    STA   __local_check__2
@@ -264,7 +264,7 @@ check:
    LDA   #$00
    AND   __local_check__0
    STA   __local_check__0
-   LDA   __local_check__3
+   TYA
    ORA   __local_check__2
    ORA   __local_check__1
    ORA   __local_check__0

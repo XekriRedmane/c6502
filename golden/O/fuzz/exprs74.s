@@ -62,7 +62,7 @@ check:
    BNE   .or_true@0
    LDA   v0
    EOR   #$FF
-   STA   __local_check__r_2
+   TAY
    LDA   v0+1
    EOR   #$FF
    STA   __local_check__r_0
@@ -72,7 +72,7 @@ check:
    LDA   v0+3
    EOR   #$FF
    STA   __local_check__fail_1
-   LDA   __local_check__r_2
+   TYA
    ORA   __local_check__r_0
    ORA   __local_check__fail_0
    ORA   __local_check__fail_1

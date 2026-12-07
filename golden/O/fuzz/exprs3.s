@@ -10,8 +10,6 @@ __local_check__r_1	EQU	$84
 __local_check__r_0	EQU	$85
 __local_check__0	EQU	$86
 __local_check__1	EQU	$87
-__local_check__2	EQU	$88
-__local_check__3	EQU	$89
 __local_check__4	EQU	$8A
 __local_check__5	EQU	$8B
 
@@ -71,7 +69,7 @@ check:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   STA   __local_check__r_1
+   TAX
    LDA   v3
    CMP   v0
    LDA   v3+1
@@ -80,7 +78,7 @@ check:
    SBC   #$00
    LDA   v3+3
    SBC   #$00
-   LDA   __local_check__r_1
+   TXA
    SBC   #$00
    BVC   .cmp_novf@4
    EOR   #$80
@@ -209,10 +207,10 @@ check:
    LDA   v2
    SEC
    SBC   __local_check__r_0
-   STA   __local_check__3
+   TAX
    TYA
    SBC   __local_check__r_1
-   STA   __local_check__2
+   PHA
    LDA   __local_check__5
    SBC   __local_check__r_2
    STA   __local_check__1
@@ -228,10 +226,10 @@ check:
    LDA   v4+3
    AND   __local_check__4
    STA   __local_check__r_3
-   LDA   __local_check__3
+   TXA
    CLC
    SBC   __local_check__r_0
-   LDA   __local_check__2
+   PLA
    SBC   #$00
    LDA   __local_check__1
    SBC   __local_check__r_2

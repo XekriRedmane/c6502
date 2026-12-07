@@ -61,8 +61,8 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__1
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   #$EA
    ORA   v0
    STA   __local_check__r_0
@@ -82,10 +82,10 @@ check:
    LDA   v4+1
    ADC   __local_check__r_1
    STA   __local_check__r_1
-   LDA   __local_check__1
+   TYA
    ADC   __local_check__r_2
    STA   __local_check__r_2
-   LDA   __local_check__0
+   TXA
    ADC   __local_check__r_3
    BNE   .cmp_true@2
    LDA   __local_check__r_2
@@ -167,7 +167,7 @@ check:
    SEC
    LDA   #$00
    SBC   __local_check__r_0
-   STA   __local_check__r_0
+   TAY
    LDA   #$00
    SBC   __local_check__r_1
    STA   __local_check__r_1
@@ -177,7 +177,7 @@ check:
    LDA   #$00
    SBC   __local_check__r_3
    STA   __local_check__r_3
-   LDA   __local_check__r_0
+   TYA
    ORA   __local_check__r_1
    ORA   __local_check__r_2
    ORA   __local_check__r_3
@@ -207,22 +207,22 @@ check:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   STA   __local_check__r_2
-   STA   __local_check__r_3
+   TAY
+   TAX
    LDA   v4
    CLC
    ADC   v2
-   STA   __local_check__r_0
+   PHA
    LDA   v4+1
    ADC   v2+1
    STA   __local_check__r_1
-   LDA   __local_check__r_2
+   TYA
    ADC   v2+2
    STA   __local_check__r_2
-   LDA   __local_check__r_3
+   TXA
    ADC   v2+3
    STA   __local_check__r_3
-   LDA   __local_check__r_0
+   PLA
    ORA   __local_check__r_1
    ORA   __local_check__r_2
    ORA   __local_check__r_3
@@ -260,21 +260,21 @@ check:
    SEC
    LDA   #$00
    SBC   HARGS+12
-   STA   __local_check__r_0
+   TAY
    LDA   #$00
    SBC   HARGS+13
-   STA   __local_check__r_1
+   TAX
    LDA   #$00
    SBC   HARGS+14
-   STA   __local_check__r_2
+   PHA
    LDA   #$00
    SBC   HARGS+15
    STA   __local_check__r_3
-   LDA   __local_check__r_0
+   TYA
    CMP   __local_check__3
-   LDA   __local_check__r_1
+   TXA
    SBC   __local_check__2
-   LDA   __local_check__r_2
+   PLA
    SBC   __local_check__1
    LDA   __local_check__r_3
    SBC   __local_check__0

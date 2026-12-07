@@ -91,7 +91,7 @@ main:
    STA   __local_main__i
    LDX   #$00
    BEQ   .loop@0_continue
-.main@rot@0:
+.main@rot@1:
    LDA   __local_main__i
    CMP   #$0A
    TXA
@@ -111,7 +111,7 @@ main:
 .loop@0_continue:
    LDA   __local_main__ptr_0
    ORA   __local_main__ptr_1
-   BNE   .main@rot@0
+   BNE   .main@rot@1
    CPX   #$00
    BNE   .jcmp_skip@1
    LDA   __local_main__i

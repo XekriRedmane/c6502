@@ -28,10 +28,8 @@ __local_clear_page__page_0	EQU	$80
 __local_add_and_update_score__i	EQU	$81
 __local_clear_page__page_1	EQU	$81
 __local_put_string__s_0	EQU	$81
-__local_row_to_addr__0	EQU	$81
 __local_put_string__s_1	EQU	$82
 __local_row_to_addr__page	EQU	$82
-__local_bcd_to_decimal2__bcd	EQU	$83
 __local_draw_at_cursor__sprite	EQU	$84
 GAME_COLNUM	EQU	$85
 GAME_ROWNUM	EQU	$86
@@ -413,11 +411,11 @@ row_to_addr:
    STX   __local_row_to_addr__page
    TAX
    LDA   ROW_TO_OFFSET_LO,X
-   STA   __local_row_to_addr__0
+   TAY
    LDA   ROW_TO_OFFSET_HI,X
    ORA   __local_row_to_addr__page
    TAX
-   LDA   __local_row_to_addr__0
+   TYA
    RTS
 
 put_status_byte:
@@ -493,13 +491,13 @@ add_and_update_score:
 bcd_to_decimal2:
    SUBROUTINE
 
-   STA   __local_bcd_to_decimal2__bcd
+   TAY
    LSR
    LSR
    LSR
    LSR
    STA   DIGITS+1
-   LDA   __local_bcd_to_decimal2__bcd
+   TYA
    AND   #$0F
    STA   DIGITS+2
    RTS

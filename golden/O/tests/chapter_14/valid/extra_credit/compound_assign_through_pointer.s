@@ -4,8 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
 __local_main__1	EQU	$81
-__local_main__2	EQU	$82
-__local_main__3	EQU	$83
 __local_main__4	EQU	$84
 __local_main__5	EQU	$85
 __local_main__6	EQU	$86
@@ -80,18 +78,18 @@ main:
    STA   __local_main__5
    LDA   __local_main__4
    ASL
-   STA   __local_main__2
+   TAY
    LDA   __local_main__5
    ROL
-   STA   __local_main__3
-   LDA   __local_main__2
+   TAX
+   TYA
    CLC
    ADC   __local_main__4
-   STA   __local_main__1
-   LDA   __local_main__3
+   TAY
+   TXA
    ADC   __local_main__5
    STA   __local_main__x+1
-   LDA   __local_main__1
+   TYA
    STA   __local_main__x
    LDA   __local_main__x+1
    BNE   .jcmp_skip@3

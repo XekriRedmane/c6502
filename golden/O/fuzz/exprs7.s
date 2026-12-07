@@ -72,13 +72,13 @@ check:
 .sx_neg@1:
    LDA   #$FF
 .sx_done@2:
-   STA   __local_check__1
+   TAY
    LDA   __zpabi_check__v1_0
    STA   __local_check__7
    LDA   __zpabi_check__v1_1
    ORA   #$80
    STA   __local_check__6
-   LDA   __local_check__1
+   TYA
    STA   __local_check__5
    STA   __local_check__4
    TXA
@@ -276,24 +276,24 @@ check:
    STA   HARGS+3
    LDA   #$01
    EOR   __zpabi_check__v1_0
-   STA   __local_check__3
+   TAY
    LDA   #$00
    EOR   __zpabi_check__v1_1
-   STA   __local_check__2
+   TAX
    LDA   #$00
    EOR   __zpabi_check__v1_2
-   STA   __local_check__1
+   PHA
    LDA   #$00
    EOR   __zpabi_check__v1_3
    STA   __local_check__0
-   LDA   __local_check__3
+   TYA
    CLC
    ADC   #$7F
    STA   HARGS+4
-   LDA   __local_check__2
+   TXA
    ADC   #$00
    STA   HARGS+5
-   LDA   __local_check__1
+   PLA
    ADC   #$00
    STA   HARGS+6
    LDA   __local_check__0

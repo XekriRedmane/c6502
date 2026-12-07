@@ -55,7 +55,6 @@ __local_format_slot_number__ones	EQU	$92
 __local_option__0	EQU	$92
 __local_check_combat_eligibility__0	EQU	$93
 __local_option__1	EQU	$93
-__local_check_combat_eligibility__1	EQU	$94
 __local_option__2	EQU	$94
 __local_option__3	EQU	$95
 __local_option__n	EQU	$96
@@ -1143,12 +1142,12 @@ check_combat_eligibility:
    LDY   #$06
    LDA   (ENTITY_PTR),Y
    AND   #$3F
-   STA   __local_check_combat_eligibility__1
+   TAX
    DEY
    LDA   (ENTITY_PTR),Y
    AND   #$1F
    STA   __local_check_combat_eligibility__0
-   LDA   __local_check_combat_eligibility__1
+   TXA
    CMP   __local_check_combat_eligibility__0
    BCC   .if_end@34
    RTS

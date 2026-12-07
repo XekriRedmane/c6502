@@ -16,7 +16,6 @@ __local_check__fail_0	EQU	$8B
 __local_check__0	EQU	$8C
 __local_check__1	EQU	$8D
 __local_check__2	EQU	$8E
-__local_check__3	EQU	$8F
 __local_check__4	EQU	$90
 __local_check__v3	EQU	$91
 
@@ -101,7 +100,7 @@ check:
    SEC
    LDA   #$00
    SBC   __local_check__v3
-   STA   __local_check__3
+   PHA
    LDA   #$00
    SBC   __local_check__4
    STA   __local_check__2
@@ -113,7 +112,7 @@ check:
    LDA   __zpabi_check__v2_1
    STA   HARGS+3
    JSR   sdivmod16
-   LDA   __local_check__3
+   PLA
    SEC
    SBC   HARGS+4
    STA   HARGS+2

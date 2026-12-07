@@ -48,7 +48,6 @@ __local_compute_checksum__p_0	EQU	$87
 __local_find_first_pc__2	EQU	$87
 __local_compute_checksum__p_1	EQU	$88
 __local_copy_pc_name_to_buf__m	EQU	$88
-__local_get_mob_data__index	EQU	$88
 __local_copy_pc_name_to_buf__i	EQU	$89
 __local_get_mob_data__0	EQU	$89
 __local_copy_pc_name_to_buf__0	EQU	$8A
@@ -616,24 +615,24 @@ get_mob_data:
 
    SEC
    SBC   #$01
-   STA   __local_get_mob_data__index
+   TAY
    LSR
    LSR
    LSR
    LSR
    STA   __local_get_mob_data__0
-   LDA   __local_get_mob_data__index
+   TYA
    ASL
    ASL
    ASL
    ASL
    CLC
    ADC   LOCATIONS
-   STA   __local_get_mob_data__index
+   TAY
    LDA   LOCATIONS+1
    ADC   __local_get_mob_data__0
    TAX
-   LDA   __local_get_mob_data__index
+   TYA
    RTS
 
 get_char_record:
@@ -665,11 +664,11 @@ get_char_record:
    LDA   #<LOCATIONS
    CLC
    ADC   __local_get_char_record__0
-   STA   __local_get_char_record__0
+   TAY
    LDA   #>LOCATIONS
    ADC   __local_get_char_record__1
    TAX
-   LDA   __local_get_char_record__0
+   TYA
    RTS
 
 clamp_char_field:
@@ -1020,7 +1019,7 @@ cold_restart:
    STY   __local_cold_restart__0
    LDY   #$00
    BEQ   .loop@11_start
-.cold_restart@rot@5:
+.cold_restart@rot@6:
    LDA   #$A5
    STA   (__local_cold_restart__p),Y
    INC   __local_cold_restart__p
@@ -1031,7 +1030,7 @@ cold_restart:
    CMP   #$70
    LDA   __local_cold_restart__0
    SBC   #$A5
-   BCC   .cold_restart@rot@5
+   BCC   .cold_restart@rot@6
    JMP   DISK_BOOT_ROM
 
 ANIM_INDEX:

@@ -59,15 +59,15 @@ check:
    BPL   .sx_done@4
    LDA   #$FF
 .sx_done@4:
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
+   TAY
+   TAX
    LDA   __local_check__0
    CMP   #$6B
    LDA   #$00
    SBC   #$D6
-   LDA   __local_check__fail_0
+   TYA
    SBC   #$46
-   LDA   __local_check__fail_1
+   TXA
    SBC   #$BB
    LDA   #$00
    ROL
@@ -76,15 +76,15 @@ check:
    BPL   .sx_done@6
    LDA   #$FF
 .sx_done@6:
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
+   TAY
+   TAX
    LDA   __local_check__0
    CMP   #$02
    LDA   #$00
    SBC   #$00
-   LDA   __local_check__fail_0
+   TYA
    SBC   #$00
-   LDA   __local_check__fail_1
+   TXA
    SBC   #$00
    BVC   .cmp_novf@7
    EOR   #$80
@@ -125,14 +125,14 @@ check:
    JSR   udivmod32
    LDA   HARGS+8
    ORA   #$45
-   STA   __local_check__3
+   TAY
    LDA   HARGS+9
    ORA   #$23
    STA   __local_check__2
    LDA   HARGS+10
    ORA   #$01
    STA   __local_check__1
-   LDA   __local_check__3
+   TYA
    ORA   __local_check__2
    ORA   __local_check__1
    ORA   HARGS+11
@@ -155,7 +155,7 @@ check:
    STA   __local_check__2
    LDA   __zpabi_check__v4
    ORA   #$80
-   STA   __local_check__5
+   PHA
    LDA   __local_check__2
    STA   __local_check__4
    STA   __local_check__3
@@ -168,7 +168,7 @@ check:
    LDA   __local_check__6
    STA   HARGS+3
    JSR   udivmod16
-   LDA   __local_check__5
+   PLA
    SEC
    SBC   HARGS+6
    STA   __local_check__1

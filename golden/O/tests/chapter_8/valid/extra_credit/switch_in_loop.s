@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_main__1	EQU	$81
 __local_main__acc_0	EQU	$82
 __local_main__acc_1	EQU	$83
@@ -52,11 +51,11 @@ main:
 .case@3:
    LDA   __local_main__acc_0
    ASL
-   STA   __local_main__0
+   PHA
    LDA   __local_main__acc_1
    ROL
    STA   __local_main__1
-   LDA   __local_main__0
+   PLA
    CLC
    ADC   __local_main__acc_0
    STA   __local_main__acc_0

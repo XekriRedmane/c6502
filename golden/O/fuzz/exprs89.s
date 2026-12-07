@@ -56,13 +56,13 @@ check:
 .lnot_end@1:
    CLC
    ADC   v2
-   STA   __local_check__1
+   TAY
    LDA   #$00
    ADC   v2+1
-   STA   __local_check__0
-   LDA   __local_check__1
+   TAX
+   TYA
    CMP   v0
-   LDA   __local_check__0
+   TXA
    SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80
@@ -92,17 +92,17 @@ check:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   __local_check__4
-   STA   __local_check__3
+   TAY
+   TAX
    STA   __local_check__2
    LDA   __local_check__5
    SEC
    SBC   v3
    STA   __local_check__1
-   LDA   __local_check__4
+   TYA
    SBC   v3+1
    STA   __local_check__0
-   LDA   __local_check__3
+   TXA
    SBC   #$00
    STA   __local_check__3
    BCS   .carry_inc@0
@@ -205,19 +205,19 @@ check:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   STA   __local_check__2
-   STA   __local_check__1
+   TAY
+   TAX
    AND   #$01
-   STA   __local_check__0
+   PHA
    LDA   v2
    CMP   __local_check__9
    LDA   v2+1
    SBC   __local_check__8
-   LDA   __local_check__2
+   TYA
    SBC   __local_check__7
-   LDA   __local_check__1
+   TXA
    SBC   __local_check__6
-   LDA   __local_check__0
+   PLA
    SBC   __local_check__5
    BCC   .if_end@4
    LDA   __local_check__fail_0
@@ -227,13 +227,13 @@ check:
    LDA   #$00
    SEC
    SBC   v3
-   STA   __local_check__4
+   TAY
    LDA   #$00
    SBC   v3+1
-   STA   __local_check__3
+   TAX
    LDA   #$00
    SBC   #$00
-   STA   __local_check__2
+   PHA
    LDA   #$80
    SBC   #$00
    STA   __local_check__1
@@ -241,11 +241,11 @@ check:
    SBC   #$00
    AND   #$01
    STA   __local_check__0
-   LDA   __local_check__4
+   TYA
    CMP   v4
-   LDA   __local_check__3
+   TXA
    SBC   v4+1
-   LDA   __local_check__2
+   PLA
    SBC   v4+2
    LDA   __local_check__1
    SBC   v4+3

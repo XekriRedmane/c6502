@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_f3__0	EQU	$80
 __local_f4__0	EQU	$80
 __zpabi_f0__p1_0	EQU	$80
 __local_f3__1	EQU	$81
@@ -30,7 +29,6 @@ __zpabi_f0__p2_4	EQU	$88
 __local_f3__8	EQU	$89
 __zpabi_f0__p2_5	EQU	$89
 __local_f3__9	EQU	$8A
-__local_main__0	EQU	$8A
 __local_f3__10	EQU	$8B
 __local_f3__11	EQU	$8C
 __local_f4__6	EQU	$8C
@@ -38,9 +36,7 @@ __local_main__2	EQU	$8C
 __local_f4__7	EQU	$8D
 __local_main__3	EQU	$8D
 __local_f4__8	EQU	$8E
-__local_main__4	EQU	$8E
 __local_f4__9	EQU	$8F
-__local_main__5	EQU	$8F
 __local_f4__10	EQU	$90
 __local_f4__py	EQU	$91
 __local_main__7	EQU	$91
@@ -276,8 +272,8 @@ f3:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   STA   __local_f3__2
-   STA   __local_f3__1
+   TAY
+   TAX
    LDA   __local_f3__py
    CLC
    ADC   g0
@@ -285,10 +281,10 @@ f3:
    LDA   #$00
    ADC   g0+1
    STA   __local_f3__py
-   LDA   __local_f3__2
+   TYA
    ADC   g0+2
    STA   __local_f3__2
-   LDA   __local_f3__1
+   TXA
    ADC   g0+3
    STA   __local_f3__1
    LDA   __local_f3__11
@@ -323,8 +319,8 @@ f3:
    BPL   .sx_done@14
    LDA   #$FF
 .sx_done@14:
-   STA   __local_f3__1
-   STA   __local_f3__0
+   TAY
+   TAX
    LDA   __local_f3__2
    SEC
    SBC   __local_f3__7
@@ -332,10 +328,10 @@ f3:
    LDA   #$00
    SBC   #$00
    STA   HARGS+17
-   LDA   __local_f3__1
+   TYA
    SBC   __local_f3__6
    STA   HARGS+18
-   LDA   __local_f3__0
+   TXA
    SBC   __local_f3__5
    STA   HARGS+19
    LDA   #$00
@@ -353,8 +349,8 @@ f0:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   STA   __local_f0__3
-   STA   __local_f0__2
+   TAY
+   PHA
    STA   __local_f0__1
    STA   __local_f0__0
    LDA   __local_f0__p0_0
@@ -363,10 +359,10 @@ f0:
    TXA
    ORA   g0+1
    STA   __local_f0__p0_1
-   LDA   __local_f0__3
+   TYA
    ORA   g0+2
    STA   __local_f0__3
-   LDA   __local_f0__2
+   PLA
    ORA   g0+3
    STA   __local_f0__2
    LDA   __local_f0__1
@@ -421,18 +417,18 @@ main:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   STA   __local_main__5
-   STA   __local_main__4
+   TAY
+   PHA
    LDA   __local_main__7
    EOR   g0
    STA   __local_main__3
    TXA
    EOR   g0+1
    STA   __local_main__2
-   LDA   __local_main__5
+   TYA
    EOR   g0+2
    STA   HARGS+2
-   LDA   __local_main__4
+   PLA
    EOR   g0+3
    STA   HARGS+3
    LDA   __local_main__3
@@ -444,11 +440,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 g0:

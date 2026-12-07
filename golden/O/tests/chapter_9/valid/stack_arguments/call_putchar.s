@@ -16,7 +16,6 @@ __zpabi_foo__g_0	EQU	$8A
 __zpabi_foo__g_1	EQU	$8B
 __zpabi_foo__h_0	EQU	$8C
 __zpabi_foo__h_1	EQU	$8D
-__local_foo__a_0	EQU	$8F
 __local_foo__a_1	EQU	$90
 
 ; @zp-link-meta-begin
@@ -33,19 +32,19 @@ __local_foo__a_1	EQU	$90
 foo:
    SUBROUTINE
 
-   STA   __local_foo__a_0
+   PHA
    STX   __local_foo__a_1
    LDX   __zpabi_foo__h_1
    LDA   __zpabi_foo__h_0
    JSR   putchar
-   LDA   __local_foo__a_0
+   PLA
    CLC
    ADC   __zpabi_foo__g_0
-   STA   __local_foo__a_0
+   TAY
    LDA   __local_foo__a_1
    ADC   __zpabi_foo__g_1
    TAX
-   LDA   __local_foo__a_0
+   TYA
    RTS
 
 main:

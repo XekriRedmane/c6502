@@ -675,19 +675,18 @@ check_joystick_or_delay:
    CMP   #$CB
    BNE   .if_end@49
    LDX   #$02
-.loop@23_start:
-   TXA
-   BEQ   .if_end@54
+.check_joystick_or_delay@rot@4:
    LDY   #$00
 .loop@24_keep_start:
    DEY
    BNE   .loop@24_keep_start
    DEX
-   JMP   .loop@23_start
+   BNE   .check_joystick_or_delay@rot@4
+   BEQ   .if_end@54
 .if_end@49:
    JSR   read_paddles
    LDX   #$00
-.check_joystick_or_delay@rot@3:
+.check_joystick_or_delay@rot@5:
    LDA   PADDLE_VALUES,X
    CMP   #$12
    BCC   .check_joystick_or_delay@jthread@0
@@ -700,7 +699,7 @@ check_joystick_or_delay:
 .if_end@52:
    INX
    CPX   #$02
-   BCC   .check_joystick_or_delay@rot@3
+   BCC   .check_joystick_or_delay@rot@5
    LDX   BUTN1
    BMI   .if_end@53
    LDX   BUTN0
@@ -719,7 +718,7 @@ poll_for_key:
    STA   __local_poll_for_key__joystick_ends
    LDA   #$68
    STA   __local_poll_for_key__n
-.poll_for_key@rot@4:
+.poll_for_key@rot@6:
    LDA   KBD
    BPL   .if_end@55
    STA   wait_result
@@ -733,7 +732,7 @@ poll_for_key:
    RTS
 .if_end@58:
    DEC   __local_poll_for_key__n
-   BNE   .poll_for_key@rot@4
+   BNE   .poll_for_key@rot@6
    CLC
    RTS
 
@@ -810,7 +809,7 @@ detect_lack_of_joystick:
    STA   __local_detect_lack_of_joystick__n_0
    LDY   #$10
    STY   __local_detect_lack_of_joystick__n_1
-.detect_lack_of_joystick@rot@5:
+.detect_lack_of_joystick@rot@7:
    LDA   PADDL
    ORA   PADDL+1
    BMI   .if_end@65
@@ -824,7 +823,7 @@ detect_lack_of_joystick:
    DEC   __local_detect_lack_of_joystick__n_1
 .loop@30_start:
    ORA   __local_detect_lack_of_joystick__n_1
-   BNE   .detect_lack_of_joystick@rot@5
+   BNE   .detect_lack_of_joystick@rot@7
    LDA   #$CB
    STA   INPUT_MODE
    RTS

@@ -18,7 +18,6 @@ BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
 __local_classify_entity_type__0	EQU	$80
-__local_draw_blink_alt__sprite	EQU	$80
 __zpabi_adjust_pc_count__m_0	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
@@ -28,7 +27,6 @@ __zpabi_adjust_pc_count__m_1	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_classify_entity_type__1	EQU	$82
-__local_draw_char_at_pos__pos	EQU	$82
 __local_print_entity_name__1	EQU	$82
 __local_reorder_char__0	EQU	$82
 __local_get_entity_fontchar__0	EQU	$83
@@ -799,7 +797,7 @@ reorder_char:
    BCC   .loop@3_continue
    INC   __local_reorder_char__3
    BCS   .loop@3_continue
-.reorder_char@rot@2:
+.reorder_char@rot@3:
    JSR   get_mob_data
    STA   __local_reorder_char__1
    STX   __local_reorder_char__link
@@ -827,7 +825,7 @@ reorder_char:
 .loop@3_continue:
    LDY   #$00
    LDA   (__local_reorder_char__2),Y
-   BNE   .reorder_char@rot@2
+   BNE   .reorder_char@rot@3
 .loop@3_break:
    LDY   #$00
    LDA   (__local_reorder_char__2),Y
@@ -868,11 +866,11 @@ print_entity_name:
 draw_char_at_pos:
    SUBROUTINE
 
-   STA   __local_draw_char_at_pos__pos
+   PHA
    JSR   pos_to_colrow
    STA   FONT_COL
    STX   FONT_ROW
-   LDA   __local_draw_char_at_pos__pos
+   PLA
    JSR   find_entity_at_pos
    JSR   get_entity_fontchar
    JMP   render_font_char
@@ -1128,11 +1126,11 @@ draw_blink_alt:
    SUBROUTINE
 
    LDA   BLINK_CHAR
-   STA   __local_draw_blink_alt__sprite
+   PHA
    LDA   BLINK_ALT_CHAR
    STA   BLINK_CHAR
    JSR   draw_blink_char
-   LDA   __local_draw_blink_alt__sprite
+   PLA
    STA   BLINK_CHAR
    RTS
 

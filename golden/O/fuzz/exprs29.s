@@ -19,7 +19,6 @@ __zpabi_check__v4_3	EQU	$8D
 __zpabi_check__v5	EQU	$8E
 __local_check__fail_1	EQU	$90
 __local_check__fail_0	EQU	$91
-__local_check__0	EQU	$92
 __local_check__1	EQU	$93
 __local_check__2	EQU	$94
 __local_check__3	EQU	$95
@@ -170,18 +169,18 @@ check:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   STA   __local_check__1
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   __zpabi_check__v2_0
    AND   __zpabi_check__v4_0
    STA   __local_check__v3
    LDA   __zpabi_check__v2_1
    AND   __zpabi_check__v4_1
    STA   __local_check__4
-   LDA   __local_check__1
+   TYA
    AND   __zpabi_check__v4_2
    STA   __local_check__3
-   LDA   __local_check__0
+   TXA
    AND   __zpabi_check__v4_3
    STA   __local_check__2
    LDA   __zpabi_check__v2_1
@@ -191,15 +190,15 @@ check:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   STA   __local_check__1
-   STA   __local_check__0
+   TAY
+   TAX
    LDA   __zpabi_check__v2_0
    CMP   __zpabi_check__v1_0
    LDA   __zpabi_check__v2_1
    SBC   __zpabi_check__v1_1
-   LDA   __local_check__1
+   TYA
    SBC   __zpabi_check__v1_2
-   LDA   __local_check__0
+   TXA
    SBC   __zpabi_check__v1_3
    BVC   .cmp_novf@14
    EOR   #$80

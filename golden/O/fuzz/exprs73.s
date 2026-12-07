@@ -117,7 +117,7 @@ check:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   STA   __local_check__r_3
+   TAY
    LDA   v0
    EOR   #$FF
    STA   __local_check__5
@@ -130,7 +130,7 @@ check:
    LDA   v0+3
    EOR   #$FF
    STA   __local_check__2
-   LDA   __local_check__r_3
+   TYA
    EOR   #$FF
    STA   __local_check__1
    LDA   v0
@@ -158,7 +158,7 @@ check:
    LDA   __local_check__5
    SEC
    SBC   HARGS+8
-   STA   __local_check__0
+   TAY
    LDA   __local_check__4
    SBC   HARGS+9
    STA   __local_check__r_0
@@ -175,7 +175,7 @@ check:
    SEC
    SBC   #$02
    STA   __local_check__r_3
-   LDA   __local_check__0
+   TYA
    ORA   __local_check__r_0
    ORA   __local_check__r_1
    ORA   __local_check__r_2

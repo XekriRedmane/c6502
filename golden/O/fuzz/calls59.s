@@ -19,11 +19,8 @@ __local_sfwd__1	EQU	$8E
 __local_sfwd__2	EQU	$8F
 __local_sfwd__3	EQU	$90
 __local_sfwd__4	EQU	$91
-__local_sfwd__k	EQU	$92
 __local_ssum__t_1	EQU	$93
 __local_ssum__t_0	EQU	$94
-__local_ssum__0	EQU	$95
-__local_ssum__1	EQU	$96
 __local_ssum__2	EQU	$97
 __local_ssum__s_0	EQU	$98
 __local_ssum__s_1	EQU	$99
@@ -70,15 +67,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -103,7 +100,7 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   STA   __local_sfwd__k
+   TAY
    CLC
    ADC   g0
    STA   __local_sfwd__4
@@ -128,7 +125,7 @@ sfwd:
    STX   g0+3
    AND   #$3F
    STA   g0+4
-   LDA   __local_sfwd__k
+   TYA
    JMP   ssum
 
 rec:
@@ -376,7 +373,7 @@ f3:
    STA   __local_f3__4
    LDA   __local_f3__3
    AND   #$3F
-   STA   __local_f3__0
+   TAY
    LDA   __local_f3__7
    CLC
    SBC   g0
@@ -386,7 +383,7 @@ f3:
    SBC   g0+2
    LDA   __local_f3__1
    SBC   g0+3
-   LDA   __local_f3__0
+   TYA
    SBC   g0+4
    LDA   __local_f3__6
    ADC   #$00
@@ -461,7 +458,7 @@ f3:
    LDA   #$FF
 .sx_done@8:
    AND   #$3F
-   STA   __local_f3__0
+   TAY
    LDA   __local_f3__11
    CLC
    SBC   __local_f3__9
@@ -471,7 +468,7 @@ f3:
    SBC   __local_f3__7
    LDA   __local_f3__1
    SBC   __local_f3__6
-   LDA   __local_f3__0
+   TYA
    SBC   __local_f3__5
    LDA   #$00
    ROL

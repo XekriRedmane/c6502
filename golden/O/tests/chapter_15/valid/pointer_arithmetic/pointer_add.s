@@ -11,7 +11,6 @@ __local_test_add_different_index_types__0	EQU	$82
 __local_test_add_multi_dimensional__0	EQU	$82
 __local_test_add_negative_index__0	EQU	$82
 __local_test_add_pointer_to_int__0	EQU	$82
-__local_test_add_to_subarray_pointer__0	EQU	$82
 __local_test_subtract_complex_expressions__0	EQU	$82
 __local_test_subtract_different_index_types__0	EQU	$82
 __local_test_subtract_from_pointer__0	EQU	$82
@@ -517,15 +516,15 @@ test_add_multi_dimensional:
    STA   __local_test_add_multi_dimensional__5
    LDA   __local_test_add_multi_dimensional__4
    ASL
-   STA   __local_test_add_multi_dimensional__2
+   TAY
    LDA   __local_test_add_multi_dimensional__5
    ROL
-   STA   __local_test_add_multi_dimensional__3
-   LDA   __local_test_add_multi_dimensional__2
+   TAX
+   TYA
    CLC
    ADC   __local_test_add_multi_dimensional__4
    STA   __local_test_add_multi_dimensional__1
-   LDA   __local_test_add_multi_dimensional__3
+   TXA
    ADC   __local_test_add_multi_dimensional__5
    STA   __local_test_add_multi_dimensional__0
    LDA   #<__local_test_add_multi_dimensional__nested_arr
@@ -586,15 +585,15 @@ test_add_to_subarray_pointer:
    STA   __local_test_add_to_subarray_pointer__nested_arr+17
    LDA   @25.index
    ASL
-   STA   __local_test_add_to_subarray_pointer__0
+   TAY
    LDA   @25.index+1
    ROL
-   STA   __local_test_add_to_subarray_pointer__1
-   LDA   __local_test_add_to_subarray_pointer__0
+   TAX
+   TYA
    CLC
    ADC   #<__local_test_add_to_subarray_pointer__nested_arr
    STA   __local_test_add_to_subarray_pointer__2
-   LDA   __local_test_add_to_subarray_pointer__1
+   TXA
    ADC   #>__local_test_add_to_subarray_pointer__nested_arr
    STA   __local_test_add_to_subarray_pointer__3
    LDY   #$06
@@ -933,15 +932,15 @@ test_subtract_multi_dimensional:
    STA   __local_test_subtract_multi_dimensional__5
    LDA   __local_test_subtract_multi_dimensional__4
    ASL
-   STA   __local_test_subtract_multi_dimensional__2
+   TAY
    LDA   __local_test_subtract_multi_dimensional__5
    ROL
-   STA   __local_test_subtract_multi_dimensional__3
-   LDA   __local_test_subtract_multi_dimensional__2
+   TAX
+   TYA
    CLC
    ADC   __local_test_subtract_multi_dimensional__4
    STA   __local_test_subtract_multi_dimensional__1
-   LDA   __local_test_subtract_multi_dimensional__3
+   TXA
    ADC   __local_test_subtract_multi_dimensional__5
    STA   __local_test_subtract_multi_dimensional__0
    LDA   __local_test_subtract_multi_dimensional__6

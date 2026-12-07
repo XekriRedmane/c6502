@@ -179,18 +179,18 @@ check:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   STA   __local_check__0
-   STA   __local_check__r
+   TAY
+   TAX
    LDA   v0
    EOR   v2
    STA   HARGS+4
    LDA   __local_check__1
    EOR   v2+1
    STA   HARGS+5
-   LDA   __local_check__0
+   TYA
    EOR   v2+2
    STA   HARGS+6
-   LDA   __local_check__r
+   TXA
    EOR   v2+3
    STA   HARGS+7
    LDX   #$03
@@ -291,12 +291,12 @@ check:
    LDA   #$FF
 .sx_done@34:
    STA   __local_check__3
-   STA   __local_check__r
+   TAY
    STA   __local_check__2
    STA   __local_check__1
    AND   #$1F
    STA   __local_check__0
-   LDA   __local_check__r
+   TYA
    CLC
    ADC   #$80
    STA   __local_check__r
@@ -427,13 +427,13 @@ check:
    STA   __local_check__r
    LDA   v1
    ORA   v3
-   STA   __local_check__0
+   TAY
    LDA   __local_check__1
    ORA   __local_check__r
-   STA   __local_check__r
-   LDA   __local_check__0
+   TAX
+   TYA
    CMP   v4
-   LDA   __local_check__r
+   TXA
    SBC   #$00
    BVC   .cmp_novf@49
    EOR   #$80

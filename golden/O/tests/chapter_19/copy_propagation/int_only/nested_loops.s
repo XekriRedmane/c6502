@@ -4,11 +4,9 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 inner_flag	EQU	$26
 outer_flag	EQU	$28
-__local_inner_loop4__a_0	EQU	$80
 __zpabi_inner_loop1__f_0	EQU	$80
 __local_inner_loop2__a_0	EQU	$81
 __local_inner_loop3__a_0	EQU	$81
-__local_inner_loop4__a_1	EQU	$81
 __local_validate__a_0	EQU	$81
 __zpabi_inner_loop1__f_1	EQU	$81
 __zpabi_inner_loop1__b_0	EQU	$82
@@ -353,39 +351,39 @@ inner_loop4:
 
    CLC
    ADC   __zpabi_inner_loop4__b_0
-   STA   __local_inner_loop4__a_0
+   TAY
    TXA
    ADC   __zpabi_inner_loop4__b_1
-   STA   __local_inner_loop4__a_1
-   LDA   __local_inner_loop4__a_0
+   TAX
+   TYA
    CLC
    ADC   __zpabi_inner_loop4__c_0
-   STA   __local_inner_loop4__a_0
-   LDA   __local_inner_loop4__a_1
+   TAY
+   TXA
    ADC   __zpabi_inner_loop4__c_1
-   STA   __local_inner_loop4__a_1
-   LDA   __local_inner_loop4__a_0
+   TAX
+   TYA
    CLC
    ADC   __zpabi_inner_loop4__d_0
-   STA   __local_inner_loop4__a_0
-   LDA   __local_inner_loop4__a_1
+   TAY
+   TXA
    ADC   __zpabi_inner_loop4__d_1
-   STA   __local_inner_loop4__a_1
-   LDA   __local_inner_loop4__a_0
+   TAX
+   TYA
    CLC
    ADC   __zpabi_inner_loop4__e_0
-   STA   __local_inner_loop4__a_0
-   LDA   __local_inner_loop4__a_1
+   TAY
+   TXA
    ADC   __zpabi_inner_loop4__e_1
-   STA   __local_inner_loop4__a_1
-   LDA   __local_inner_loop4__a_0
+   TAX
+   TYA
    CLC
    ADC   __zpabi_inner_loop4__f_0
-   STA   __local_inner_loop4__a_0
-   LDA   __local_inner_loop4__a_1
+   TAY
+   TXA
    ADC   __zpabi_inner_loop4__f_1
    TAX
-   LDA   __local_inner_loop4__a_0
+   TYA
    RTS
 
 validate:

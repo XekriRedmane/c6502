@@ -24,7 +24,6 @@ __zpabi_f2__pp_1	EQU	$8C
 __zpabi_f2__py	EQU	$8D
 __zpabi_f3__p1_0	EQU	$8E
 __zpabi_f3__p1_1	EQU	$8F
-__local_main__0	EQU	$90
 __local_main__2	EQU	$92
 __local_main__3	EQU	$93
 __local_main__mbox	EQU	$98
@@ -224,12 +223,12 @@ rec:
    AND   #$0F
    CLC
    ADC   __local_rec__2
-   STA   __local_rec__0
+   TAY
    LDA   __local_rec__3
    ADC   #$00
    AND   #$03
    TAX
-   LDA   __local_rec__0
+   TYA
 
    ; epilogue
    PHA
@@ -421,15 +420,15 @@ f2:
    LDA   __local_f2__3
    CLC
    ADC   __local_f2__0
-   STA   __local_f2__0
+   TAY
    LDA   __local_f2__2
    ADC   __local_f2__p2
-   STA   __local_f2__p2
-   LDA   __local_f2__0
+   PHA
+   TYA
    SEC
    SBC   #$03
    STA   __zpabi_f3__p1_0
-   LDA   __local_f2__p2
+   PLA
    SBC   #$00
    STA   __zpabi_f3__p1_1
    LDA   g1
@@ -520,11 +519,11 @@ f0:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   STA   __local_f0__0
+   TAY
    LDA   __zpabi_f0__p1_0
    ORA   #$01
    STA   HARGS+2
-   LDA   __local_f0__0
+   TYA
    STA   HARGS+3
    LDA   __local_f0__5
    STA   HARGS
@@ -682,11 +681,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 g0:

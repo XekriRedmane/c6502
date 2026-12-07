@@ -42,7 +42,6 @@ __local_check__5	EQU	$A6
 __local_check__6	EQU	$A7
 __local_check__7	EQU	$A8
 __local_check__8	EQU	$A9
-__local_check__9	EQU	$AA
 
 ; @zp-link-meta-begin
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v0_3,__zpabi_check__v0_4,__zpabi_check__v0_5,__zpabi_check__v0_6,__zpabi_check__v0_7,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v1_2,__zpabi_check__v1_3,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v2_4,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v3_4,__zpabi_check__v3_5,__zpabi_check__v3_6,__zpabi_check__v3_7,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v4_2,__zpabi_check__v4_3,__zpabi_check__v5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__v5,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__10,__local_check__11,__local_check__12,__local_check__13,__local_check__14,__local_check__15 indirect=false in_cycle=false param_regs=,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Y changes=__zpabi_check__v3_0
@@ -118,7 +117,7 @@ check:
 .if_end@2:
    LDA   __zpabi_check__v3_1
    AND   #$7F
-   STA   __local_check__9
+   PHA
    LDA   #$00
    STA   __local_check__8
    LDY   #$00
@@ -145,7 +144,7 @@ check:
    LDA   __zpabi_check__v3_0
    CLC
    SBC   HARGS+8
-   LDA   __local_check__9
+   PLA
    SBC   HARGS+9
    LDA   __local_check__8
    SBC   HARGS+10

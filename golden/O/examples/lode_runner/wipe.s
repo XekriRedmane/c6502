@@ -29,7 +29,6 @@ GUARD_GOLD_TIMER_START_VALUE	EQU	$5F
 GUARD_PATTERNS	EQU	$60
 GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
-__local_spinning_game_over__0	EQU	$80
 __local_step_left__0	EQU	$80
 __zpabi_div_by_7__c_0	EQU	$80
 __zpabi_draw_wipe_row__west_0	EQU	$80
@@ -339,10 +338,10 @@ DISK_IO	EQU	$C088
 div_by_7:
    SUBROUTINE
 
-   STA   __local_div_by_7__x
+   PHA
    TXA
    TAY
-   LDA   __local_div_by_7__x
+   PLA
    CLC
    ADC   #$23
    STA   __local_div_by_7__n
@@ -451,11 +450,11 @@ draw_wipe_block:
    BNE   .if_else@6
    LDY   __local_draw_wipe_block__3
    LDA   (__local_draw_wipe_block__line),Y
-   STA   __local_draw_wipe_block__1
+   PHA
    LDY   #$01
    LDA   (__zpabi_draw_wipe_block__c_0),Y
    TAX
-   LDA   __local_draw_wipe_block__1
+   PLA
    AND   WIPE_BLOCK_CLOSE_MASK,X
    LDY   __local_draw_wipe_block__3
    STA   (__local_draw_wipe_block__line),Y
@@ -470,11 +469,11 @@ draw_wipe_block:
    ADC   #$20
    STA   __local_draw_wipe_block__1
    LDA   (__local_draw_wipe_block__0),Y
-   STA   __local_draw_wipe_block__1
+   PHA
    LDY   #$01
    LDA   (__zpabi_draw_wipe_block__c_0),Y
    TAX
-   LDA   __local_draw_wipe_block__1
+   PLA
    AND   WIPE_BLOCK_OPEN_MASK,X
    ORA   __local_draw_wipe_block__2
    LDY   __local_draw_wipe_block__3
@@ -494,7 +493,7 @@ draw_wipe_row:
    LDX   #$20
    LDA   __local_draw_wipe_row__row_0
    JSR   row_to_addr
-   STA   __local_draw_wipe_row__row_0
+   PHA
    STX   __local_draw_wipe_row__row_1
    JSR   draw_wipe_block
    LDA   __zpabi_draw_wipe_row__west_0
@@ -502,7 +501,7 @@ draw_wipe_row:
    LDA   __zpabi_draw_wipe_row__west_1
    STA   __zpabi_draw_wipe_block__c_1
    LDX   __local_draw_wipe_row__row_1
-   LDA   __local_draw_wipe_row__row_0
+   PLA
    JMP   draw_wipe_block
 
 iris_wipe_step:
@@ -544,7 +543,7 @@ iris_wipe_step:
    LDA   #$8C
    SEC
    SBC   __local_iris_wipe_step__x
-   STA   __local_iris_wipe_step__0
+   PHA
    TYA
    SBC   #$00
    TAX
@@ -552,7 +551,7 @@ iris_wipe_step:
    STA   __zpabi_div_by_7__c_0
    LDA   #>col_minus_x
    STA   __zpabi_div_by_7__c_1
-   LDA   __local_iris_wipe_step__0
+   PLA
    JSR   div_by_7
    LDA   #$14
    STA   col_plus_y
@@ -563,7 +562,7 @@ iris_wipe_step:
    LDA   #$8C
    CLC
    ADC   __local_iris_wipe_step__x
-   STA   __local_iris_wipe_step__0
+   TAY
    LDA   #$00
    ADC   #$00
    TAX
@@ -571,7 +570,7 @@ iris_wipe_step:
    STA   __zpabi_div_by_7__c_0
    LDA   #>col_plus_x
    STA   __zpabi_div_by_7__c_1
-   LDA   __local_iris_wipe_step__0
+   TYA
    JSR   div_by_7
    LDA   #$00
    STA   __local_iris_wipe_step__y
@@ -615,11 +614,11 @@ iris_wipe_step:
    LDA   __local_iris_wipe_step__d_0
    CLC
    ADC   __local_iris_wipe_step__1
-   STA   __local_iris_wipe_step__0
+   TAY
    LDA   __local_iris_wipe_step__d_1
    ADC   __local_iris_wipe_step__2
    STA   __local_iris_wipe_step__d_1
-   LDA   __local_iris_wipe_step__0
+   TYA
    CLC
    ADC   #$06
    STA   __local_iris_wipe_step__d_0
@@ -829,11 +828,11 @@ spinning_game_over:
 .spinning_game_over@rot@3:
    LDX   __local_spinning_game_over__i
    LDA   SPIN_ORDER,X
-   STA   __local_spinning_game_over__0
+   PHA
    LDY   SPIN_ORDER+20,X
    TYA
    TAX
-   LDA   __local_spinning_game_over__0
+   PLA
    JSR   show_anim_line
    BCS   .tail@0
    INC   __local_spinning_game_over__i
@@ -848,11 +847,11 @@ spinning_game_over:
 .spinning_game_over@rot@4:
    LDX   __local_spinning_game_over__i
    LDA   SPIN_ORDER,X
-   STA   __local_spinning_game_over__0
+   PHA
    LDY   SPIN_ORDER+20,X
    TYA
    TAX
-   LDA   __local_spinning_game_over__0
+   PLA
    JSR   show_anim_line
    BCC   .if_end@21
 .tail@0:

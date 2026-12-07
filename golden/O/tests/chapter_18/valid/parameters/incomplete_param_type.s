@@ -40,9 +40,9 @@ foo:
    LDA   __zpabi_foo__blah_0
    CLC
    ADC   __local_foo__0
-   STA   __local_foo__0
+   TAY
    LDA   __zpabi_foo__blah_0+1
    ADC   __local_foo__1
    TAX
-   LDA   __local_foo__0
+   TYA
    RTS

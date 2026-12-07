@@ -29,10 +29,7 @@ __local_f16__4	EQU	$8F
 __local_f16__l18	EQU	$90
 __local_f16__l19	EQU	$91
 __local_f9__0	EQU	$94
-__local_mix__0	EQU	$94
-__local_mix__1	EQU	$95
 __local_mix__2	EQU	$96
-__local_mix__3	EQU	$97
 
 ; @zp-link-meta-begin
 ; def f16 params=__zpabi_f16__p17_0,__zpabi_f16__p17_1 locals=__local_f16__0,__local_f16__1,__local_f16__2,__local_f16__3,__local_f16__4,__local_f16__l18,__local_f16__l19,__local_f16__6,__local_f16__7 indirect=false in_cycle=false param_regs=A,X
@@ -87,19 +84,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -316,16 +313,16 @@ f16:
    CLC
    ADC   #$01
    AND   #$3F
-   STA   __local_f16__0
+   PHA
    LDA   __local_f16__l18
    JSR   fin0@run0
-   LDA   __local_f16__0
+   PLA
    STA   __local_f16__l18
    JMP   .if_end@5
 .if_else@6:
    LDA   __local_f16__1
    ADC   gs6+1
-   STA   __local_f16__3
+   PHA
    LDA   __local_f16__4
    CLC
    ADC   __local_f16__4
@@ -338,7 +335,7 @@ f16:
    JSR   mul8
    LDY   HARGS+2
    JSR   f16@run3
-   LDA   __local_f16__3
+   PLA
    LDX   __local_f16__2
    JSR   f9
    JSR   f16@run1
@@ -511,9 +508,7 @@ main:
    STA   (gp8),Y
    LDA   __local_main__0
    AND   #$02
-   BNE   .lb_skip@1
-   JMP   .if_end@13
-.lb_skip@1:
+   BEQ   .if_end@13
    LDA   __local_main__l23
    CLC
    ADC   #$05
@@ -533,22 +528,22 @@ main:
    DEY
    LDA   (gp8),Y
    AND   __local_main__0
-   STA   __local_main__0
+   PHA
    INY
    LDA   (gp8),Y
    AND   __local_main__1
    TAX
-   LDA   __local_main__0
+   PLA
    JSR   f16
    JSR   f16@run1
    LDA   z4
    AND   #$3F
-   STA   __local_main__2
+   PHA
    LDX   __local_main__l21
    LDA   __local_main__4
    LDY   ga5+1
    JSR   main@run4
-   LDA   __local_main__2
+   PLA
    JSR   f9
    STA   __local_main__l21
    TXA

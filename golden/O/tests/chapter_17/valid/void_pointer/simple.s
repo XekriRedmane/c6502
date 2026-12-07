@@ -7,7 +7,6 @@ __zpabi_malloc__size_1	EQU	$81
 __zpabi_malloc__size_2	EQU	$82
 __zpabi_malloc__size_3	EQU	$83
 __local_main__0	EQU	$84
-__local_main__1	EQU	$85
 __local_main__2	EQU	$86
 __local_main__3	EQU	$87
 
@@ -43,12 +42,12 @@ main:
    STA   (DPTR),Y
    DEY
    LDA   (__local_main__2),Y
-   STA   __local_main__1
+   PHA
    INY
    LDA   (__local_main__2),Y
    STA   __local_main__0
    LDA   __local_main__2
    JSR   free
    LDX   __local_main__0
-   LDA   __local_main__1
+   PLA
    RTS

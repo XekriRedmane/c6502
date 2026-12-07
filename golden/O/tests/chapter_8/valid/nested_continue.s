@@ -24,7 +24,7 @@ main:
    STA   __local_main__x_1
    STA   __local_main__acc_0
    LDX   #$00
-.main@rot@0:
+.main@rot@1:
    STA   __local_main__i_1
    LDA   __local_main__x_0
    STA   __local_main__i_0
@@ -68,6 +68,6 @@ main:
    DEC   __local_main__x_1
 .loop@0_continue:
    LDA   __local_main__x_1
-   BPL   .main@rot@0
+   BPL   .main@rot@1
    LDA   __local_main__acc_0
    RTS

@@ -34,7 +34,6 @@ __local_f1__p0_0	EQU	$8E
 __local_main__10	EQU	$8E
 __local_f1__box2	EQU	$8F
 __local_main__11	EQU	$8F
-__local_f0__0	EQU	$92
 __local_f2__0	EQU	$92
 __local_f0__it_1	EQU	$93
 __local_f2__1	EQU	$93
@@ -128,21 +127,21 @@ f2:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f2__2
+   TAY
    LDA   g2
    CLC
    ADC   g2
    STA   __local_f2__1
-   LDA   __local_f2__2
+   TYA
    EOR   __local_f2__1
-   STA   __local_f2__3
+   TAX
    LDY   #$00
    LDA   (__local_f2__pp),Y
    STA   __local_f2__1
    INY
    LDA   (__local_f2__pp),Y
    STA   __local_f2__0
-   LDA   __local_f2__3
+   TXA
    AND   #$07
    TAX
    LDA   g2
@@ -204,14 +203,14 @@ f1:
    STA   __local_f1__1
    LDA   __zpabi_f1__p1_1
    EOR   HARGS+9
-   STA   __local_f1__0
+   TAY
    LDA   g0
    CLC
    ADC   __local_f1__1
    STA   g0
    LDA   __local_f1__1
    STA   __local_f1__box2
-   LDA   __local_f1__0
+   TYA
    STA   __local_f1__box2+1
    LDA   __local_f1__p0_0
    AND   #$07
@@ -302,10 +301,10 @@ f0:
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
-   STA   __local_f0__0
+   TAY
    LDA   __local_f0__p0
    CMP   #$E8
-   LDA   __local_f0__0
+   TYA
    SBC   #$03
    BVC   .cmp_novf@13
    EOR   #$80
@@ -361,23 +360,23 @@ main:
    STA   __local_main__0
    LDA   g0
    EOR   g1
-   STA   __local_main__3
+   TAY
    LDA   __local_main__6
    EOR   __local_main__2
-   STA   __local_main__2
+   TAX
    LDA   __local_main__5
    EOR   __local_main__1
-   STA   __local_main__5
+   PHA
    LDA   __local_main__4
    EOR   __local_main__0
    STA   __local_main__4
-   LDA   __local_main__3
+   TYA
    EOR   g2
    STA   __local_main__3
-   LDA   __local_main__2
+   TXA
    EOR   g2+1
    STA   __local_main__2
-   LDA   __local_main__5
+   PLA
    STA   __local_main__1
    LDA   __local_main__4
    STA   __local_main__0
@@ -402,11 +401,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 __zp_init:

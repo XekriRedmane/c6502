@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_paint_strip_reg__x_pixel	EQU	$82
 
 ; @zp-link-meta-begin
@@ -39,11 +38,11 @@ main:
    LDA   hud_buf+3
    CLC
    ADC   hud_buf+7
-   STA   __local_main__0
+   TAY
    LDA   #$00
    ADC   #$00
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 hud_buf:

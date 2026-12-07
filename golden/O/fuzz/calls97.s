@@ -287,18 +287,18 @@ main:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   STA   __local_main__1
-   STA   __local_main__0
+   TAY
+   TAX
    LDA   g0
    EOR   g1
    STA   __local_main__3
    LDA   g0+1
    EOR   g1+1
    STA   __local_main__2
-   LDA   __local_main__1
+   TYA
    EOR   g1+2
    STA   __local_main__1
-   LDA   __local_main__0
+   TXA
    EOR   g1+3
    STA   __local_main__0
    LDA   __local_main__4
@@ -322,11 +322,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 g0:

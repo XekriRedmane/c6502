@@ -25,7 +25,6 @@ __local_main__2	EQU	$8F
 __local_f1__it_1	EQU	$90
 __local_main__3	EQU	$90
 __local_f1__it_0	EQU	$91
-__local_main__4	EQU	$91
 __local_f1__l0	EQU	$92
 __local_f1__p1	EQU	$93
 __local_f1__t0	EQU	$94
@@ -109,14 +108,14 @@ f2:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   STA   __local_f2__0
+   TAY
    LDA   g2
    LSR
    STA   __local_f2__compound_literal_5
    LDA   #$00
    ROR
    STA   __local_f2__compound_literal_6
-   LDA   __local_f2__0
+   TYA
    BNE   .thread@0
    LDA   __local_f2__2
    CMP   __local_f2__compound_literal_5
@@ -346,7 +345,7 @@ main:
    STA   __local_main__0
    LDA   g0
    EOR   g1
-   STA   __local_main__3
+   TAY
    LDA   g0+1
    EOR   __local_main__2
    STA   __local_main__2
@@ -355,11 +354,11 @@ main:
    STA   __local_main__1
    LDA   g0+3
    EOR   __local_main__0
-   STA   __local_main__4
-   LDA   __local_main__3
+   TAX
+   TYA
    EOR   g2
    STA   __local_main__3
-   LDA   __local_main__4
+   TXA
    STA   __local_main__0
    LDA   __local_main__8
    EOR   __local_main__3
@@ -382,11 +381,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 g0:

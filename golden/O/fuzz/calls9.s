@@ -251,15 +251,15 @@ f3:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   STA   __local_f3__1
-   STA   __local_f3__0
+   TAY
+   TAX
    LDA   g0
    CMP   g2
    LDA   g0+1
    SBC   g2+1
-   LDA   __local_f3__1
+   TYA
    SBC   g2+2
-   LDA   __local_f3__0
+   TXA
    SBC   g2+3
    BCS   .or_true@3
    LDA   #$00
@@ -791,11 +791,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 g2:

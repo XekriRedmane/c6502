@@ -11,11 +11,8 @@ __zpabi_f4__p0_3	EQU	$83
 __zpabi_f4__p1	EQU	$84
 __zpabi_f4__p3_0	EQU	$85
 __zpabi_f4__p3_1	EQU	$86
-__local_sfwd__k	EQU	$87
 __local_ssum__t_1	EQU	$88
 __local_ssum__t_0	EQU	$89
-__local_ssum__0	EQU	$8A
-__local_ssum__1	EQU	$8B
 __local_ssum__2	EQU	$8C
 __local_ssum__s_0	EQU	$8D
 __local_ssum__s_1	EQU	$8E
@@ -75,15 +72,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -108,11 +105,11 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   STA   __local_sfwd__k
+   TAY
    CLC
    ADC   g0
    STA   g0
-   LDA   __local_sfwd__k
+   TYA
    JMP   ssum
 
 rec:

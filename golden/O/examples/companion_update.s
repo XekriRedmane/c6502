@@ -8,8 +8,6 @@ __zpabi_companion_update__hit_max	EQU	$82
 __zpabi_companion_update__page_flag	EQU	$83
 __local_active_neg_step__0	EQU	$84
 __local_active_pos_step__0	EQU	$84
-__local_compute_screen_x__0	EQU	$84
-__local_player_catch__player_col	EQU	$84
 __zpabi_drift_step__out_sprite_y_0	EQU	$84
 __zpabi_entity_proximity__hit_max	EQU	$84
 __zpabi_smc_body_draw__frame_idx	EQU	$84
@@ -126,11 +124,11 @@ compute_screen_x:
    LDA   companion_pos_lo,X
    SEC
    SBC   __local_compute_screen_x__sprite_xref
-   STA   __local_compute_screen_x__0
+   TAY
    LDA   companion_pos_hi,X
    SBC   __local_compute_screen_x__2
    TAX
-   LDA   __local_compute_screen_x__0
+   TYA
    RTS
 
 find_active_entity:
@@ -315,11 +313,11 @@ player_catch:
    TYA
    SEC
    SBC   #$08
-   STA   __local_player_catch__player_col
+   TAY
    LDX   __local_player_catch__slot
    LDA   companion_row,X
    STA   __local_player_catch__screen_x
-   LDA   __local_player_catch__player_col
+   TYA
    CMP   __local_player_catch__screen_x
    BCC   .if_end@23
    RTS

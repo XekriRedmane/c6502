@@ -7,7 +7,6 @@ __zpabi_target__ptr2_1	EQU	$81
 __local_main__1	EQU	$83
 __local_main__callee_check1	EQU	$86
 __local_main__callee_check2	EQU	$88
-__local_target__0	EQU	$8A
 __local_target__ptr1	EQU	$8C
 __local_target__2	EQU	$8D
 __local_target__i	EQU	$8E
@@ -82,11 +81,11 @@ target:
    DEY
    CLC
    ADC   #$14
-   STA   __local_target__0
+   PHA
    TYA
    ADC   #$00
    TAX
-   LDA   __local_target__0
+   PLA
    RTS
 
 main:

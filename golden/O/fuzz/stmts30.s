@@ -36,9 +36,6 @@ __local_main__8	EQU	$8D
 __local_main__9	EQU	$8E
 __local_main__10	EQU	$8F
 __local_main__11	EQU	$90
-__local_main__12	EQU	$91
-__local_main__13	EQU	$92
-__local_main__14	EQU	$93
 __local_main__15	EQU	$94
 __local_main__16	EQU	$95
 __local_main__17	EQU	$96
@@ -47,10 +44,7 @@ __local_f8__1	EQU	$98
 __local_f8__2	EQU	$99
 __local_f8__3	EQU	$9A
 __local_f8__w14	EQU	$9B
-__local_mix__0	EQU	$9C
-__local_mix__1	EQU	$9D
 __local_mix__2	EQU	$9E
-__local_mix__3	EQU	$9F
 
 ; @zp-link-meta-begin
 ; def f15 params=__zpabi_f15__pp16_0,__zpabi_f15__pp16_1 locals=__local_f15__l17,__local_f15__0,__local_f15__1,__local_f15__2,__local_f15__3,__local_f15__4,__local_f15__5,__local_f15__6,__local_f15__i20,__local_f15__pp16,__local_f15__7 indirect=false in_cycle=false param_regs=A,X nz=true
@@ -100,19 +94,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -587,9 +581,9 @@ main:
 .sx_neg@31:
    LDA   #$FF
 .sx_done@32:
-   STA   __local_main__14
-   STA   __local_main__13
-   STA   __local_main__12
+   TAY
+   TAX
+   PHA
    STA   __local_main__11
    STA   __local_main__10
    STA   __local_main__9
@@ -617,13 +611,13 @@ main:
    SEC
    SBC   __local_main__7
    STA   __local_main__7
-   LDA   __local_main__14
+   TYA
    SBC   __local_main__6
    STA   __local_main__6
-   LDA   __local_main__13
+   TXA
    SBC   __local_main__5
    STA   __local_main__5
-   LDA   __local_main__12
+   PLA
    SBC   __local_main__4
    STA   __local_main__4
    LDA   __local_main__11

@@ -179,8 +179,39 @@ TEST_CASE("rotate_loop_test keeps the label a continue jumps to") {
   CHECK(*(top + 1) == ir::Type_instruction{ir::Compare{.left = kX, .right = imm(6)}});
 }
 
-TEST_CASE("rotate_loop_test leaves a test that exits elsewhere") {
-  // The test branches to `.out`, which isn't after the JMP back.
+TEST_CASE("rotate_loop_test moves a test that exits elsewhere when the test passes") {
+  // The test branches to `.out`, which isn't after the JMP back, so a
+  // `JMP .out` follows the bottom test. X is 0 on entry, so the first
+  // test falls into the body and the loop is entered there.
+  const Instrs instrs = {
+      mov(imm(0), kX),
+      label(".top"),
+      kCpx6[0],
+      ir::Branch{.cond = ir::EQ{}, .target = ".out"},
+      ir::Inc{.dst = kX},
+      ir::Jump{.target = ".top"},
+      label(".exit"),
+      ir::Return{},
+      label(".out"),
+      ir::Return{},
+  };
+  CHECK(run(instrs) == Instrs{
+                           mov(imm(0), kX),
+                           label(".f@rot@0"),
+                           ir::Inc{.dst = kX},
+                           kCpx6[0],
+                           ir::Branch{.cond = ir::NE{}, .target = ".f@rot@0"},
+                           ir::Jump{.target = ".out"},
+                           label(".exit"),
+                           ir::Return{},
+                           label(".out"),
+                           ir::Return{},
+                       });
+}
+
+TEST_CASE("rotate_loop_test leaves a test that exits elsewhere when the entry is unknown") {
+  // The test branches to `.out`, which isn't after the JMP back, and the
+  // loop would need a `JMP` to the test in front of it as well.
   const Instrs instrs = {
       label(".top"),
       kCpx6[0],

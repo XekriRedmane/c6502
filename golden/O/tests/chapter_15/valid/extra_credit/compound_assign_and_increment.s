@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
 __local_main__1	EQU	$81
-__local_main__2	EQU	$82
 __local_main__3	EQU	$83
 __local_main__4	EQU	$84
 __local_main__5	EQU	$85
@@ -41,11 +40,11 @@ main:
    LDA   #$FD
    LDY   #$FF
    ASL
-   STA   __local_main__2
+   TAX
    TYA
    ROL
    STA   __local_main__3
-   LDA   __local_main__2
+   TXA
    CLC
    ADC   #$FD
    STA   __local_main__1

@@ -7,7 +7,6 @@ __zpabi_target__b_1	EQU	$81
 __zpabi_callee__b_0	EQU	$82
 __zpabi_callee__b_1	EQU	$83
 __local_main__1	EQU	$85
-__local_target__0	EQU	$86
 __local_target__1	EQU	$87
 __local_target__2	EQU	$88
 __local_target__3	EQU	$89
@@ -77,26 +76,26 @@ target:
    LDX   __local_target__a_1
    LDA   __local_target__a_0
    JSR   callee
-   STA   __local_target__0
+   PHA
    STX   __local_target__1
    JSR   f
    STA   __local_target__3
    STX   __local_target__2
-   LDA   __local_target__0
+   PLA
    CLC
    ADC   __local_target__a_0
-   STA   __local_target__0
+   TAY
    LDA   __local_target__1
    ADC   __local_target__a_1
-   STA   __local_target__1
-   LDA   __local_target__0
+   TAX
+   TYA
    SEC
    SBC   __local_target__3
-   STA   __local_target__0
-   LDA   __local_target__1
+   TAY
+   TXA
    SBC   __local_target__2
    TAX
-   LDA   __local_target__0
+   TYA
    RTS
 
 main:

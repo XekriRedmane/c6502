@@ -10,8 +10,6 @@ __zpabi_f4__p0	EQU	$80
 __local_ssum__t_1	EQU	$81
 __zpabi_f4__py	EQU	$81
 __local_ssum__t_0	EQU	$82
-__local_ssum__0	EQU	$83
-__local_ssum__1	EQU	$84
 __local_ssum__2	EQU	$85
 __local_ssum__s_0	EQU	$86
 __local_ssum__s_1	EQU	$87
@@ -66,15 +64,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY

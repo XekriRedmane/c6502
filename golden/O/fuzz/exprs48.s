@@ -92,18 +92,18 @@ check:
    BPL   .sx_done@4
    LDA   #$FF
 .sx_done@4:
-   STA   __local_check__r_2
-   STA   __local_check__r_3
+   TAY
+   TAX
    LDA   v3
    EOR   v0
    STA   HARGS+4
    LDA   #$00
    EOR   v0+1
    STA   HARGS+5
-   LDA   __local_check__r_2
+   TYA
    EOR   v0+2
    STA   HARGS+6
-   LDA   __local_check__r_3
+   TXA
    EOR   v0+3
    STA   HARGS+7
    LDA   #$00

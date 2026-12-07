@@ -10,7 +10,6 @@ __local_test_preserve_stack__arr_2	EQU	$83
 __zpabi_test_non_constant__negative_7billion_3	EQU	$83
 __local_test_preserve_stack__arr_0	EQU	$84
 __zpabi_test_non_constant__negative_7billion_4	EQU	$84
-__local_test_preserve_stack__arr_1	EQU	$85
 __zpabi_test_non_constant__negative_7billion_5	EQU	$85
 __zpabi_test_non_constant__negative_7billion_6	EQU	$86
 __zpabi_test_non_constant__negative_7billion_7	EQU	$87
@@ -715,7 +714,7 @@ test_preserve_stack:
    LDA   global_one+1
    ASL   __local_test_preserve_stack__arr_0
    ROL
-   STA   __local_test_preserve_stack__arr_1
+   PHA
    JSR   three
    CLC
    ADC   global_one
@@ -723,7 +722,7 @@ test_preserve_stack:
    TXA
    ADC   global_one+1
    STA   __local_test_preserve_stack__arr_3
-   LDA   __local_test_preserve_stack__arr_1
+   PLA
    BNE   .and_false@31
    LDA   __local_test_preserve_stack__arr_0
    CMP   #$02

@@ -57,9 +57,9 @@ check:
 .sx_done@2:
    LDX   __local_check__r_0
    STX   __local_check__7
-   STA   __local_check__5
-   STA   __local_check__4
-   STA   __local_check__3
+   TAY
+   TAX
+   PHA
    STA   __local_check__2
    AND   #$7F
    STA   __local_check__1
@@ -92,13 +92,13 @@ check:
    LDA   #$00
    AND   __local_check__r_0
    STA   __local_check__7
-   LDA   __local_check__5
+   TYA
    AND   __local_check__r_1
    STA   __local_check__6
-   LDA   __local_check__4
+   TXA
    AND   __local_check__r_2
    STA   __local_check__5
-   LDA   __local_check__3
+   PLA
    AND   __local_check__r_3
    STA   __local_check__4
    LDA   __local_check__2
@@ -284,10 +284,10 @@ check:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   STA   __local_check__r_1
-   STA   __local_check__r_2
+   TAY
+   TAX
    AND   #$7F
-   STA   __local_check__r_3
+   PHA
    LDA   __local_check__2
    CMP   __local_check__9
    LDA   __local_check__1
@@ -296,11 +296,11 @@ check:
    SBC   __local_check__7
    LDA   __local_check__r_0
    SBC   __local_check__6
-   LDA   __local_check__r_1
+   TYA
    SBC   __local_check__5
-   LDA   __local_check__r_2
+   TXA
    SBC   __local_check__4
-   LDA   __local_check__r_3
+   PLA
    SBC   __local_check__3
    BCS   .if_end@3
    LDA   __local_check__fail_0
@@ -329,15 +329,15 @@ check:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   STA   __local_check__r_2
-   STA   __local_check__r_3
+   TAY
+   TAX
    LDA   __local_check__r_1
    CMP   v3
    LDA   __local_check__r_0
    SBC   v3+1
-   LDA   __local_check__r_2
+   TYA
    SBC   v3+2
-   LDA   __local_check__r_3
+   TXA
    SBC   v3+3
    BVC   .jcmp_novf@14
    EOR   #$80

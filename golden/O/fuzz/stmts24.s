@@ -17,14 +17,8 @@ __local_f6__0	EQU	$8A
 __local_f6__1	EQU	$8B
 __local_f6__2	EQU	$8C
 __local_f6__3	EQU	$8D
-__local_f6__4	EQU	$8E
-__local_f6__5	EQU	$8F
-__local_f6__6	EQU	$90
 __local_f6__7	EQU	$91
-__local_mix__0	EQU	$92
-__local_mix__1	EQU	$93
 __local_mix__2	EQU	$94
-__local_mix__3	EQU	$95
 
 ; @zp-link-meta-begin
 ; def f6 params=__zpabi_f6__p7,__zpabi_f6__p8_0,__zpabi_f6__p8_1 locals=__local_f6__0,__local_f6__1,__local_f6__2,__local_f6__3,__local_f6__4,__local_f6__5,__local_f6__6,__local_f6__7 indirect=false in_cycle=false param_regs=A,,
@@ -71,19 +65,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -207,7 +201,7 @@ f6:
 
    LDA   gs5+1
    AND   #$5A
-   STA   __local_f6__5
+   TAX
    LDY   #$00
    STY   gs5+2
    STA   gs5+1
@@ -219,7 +213,7 @@ f6:
    STA   __local_f6__1
    LDA   g1+3
    STA   __local_f6__0
-   LDA   __local_f6__5
+   TXA
    CLC
    ADC   __local_f6__3
    STA   __zpabi_mix__v_0
@@ -239,19 +233,19 @@ f6:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   STA   __local_f6__2
-   STA   __local_f6__1
-   STA   __local_f6__0
+   TAY
+   TAX
+   PHA
    LDA   ga4
    ORA   #$05
    STA   HARGS
-   LDA   __local_f6__2
+   TYA
    ORA   #$66
    STA   HARGS+1
-   LDA   __local_f6__1
+   TXA
    ORA   #$81
    STA   HARGS+2
-   LDA   __local_f6__0
+   PLA
    ORA   #$BC
    STA   HARGS+3
    LDA   #$06
@@ -288,9 +282,9 @@ f6:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   STA   __local_f6__6
-   STA   __local_f6__5
-   STA   __local_f6__4
+   TAY
+   TAX
+   PHA
    LDA   g1
    STA   __local_f6__3
    LDA   g1+1
@@ -302,13 +296,13 @@ f6:
    LDA   __local_f6__7
    EOR   __local_f6__3
    STA   __zpabi_mix__v_0
-   LDA   __local_f6__6
+   TYA
    EOR   __local_f6__2
    STA   __zpabi_mix__v_1
-   LDA   __local_f6__5
+   TXA
    EOR   __local_f6__1
    STA   __zpabi_mix__v_2
-   LDA   __local_f6__4
+   PLA
    EOR   __local_f6__0
    JSR   fin0@run1
    LDA   @3.s12

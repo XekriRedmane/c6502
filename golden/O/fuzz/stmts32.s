@@ -12,10 +12,7 @@ __zpabi_mix__v_3	EQU	$83
 __local_f9__l11	EQU	$84
 __local_f9__1	EQU	$86
 __local_f9__2	EQU	$87
-__local_mix__0	EQU	$8C
-__local_mix__1	EQU	$8D
 __local_mix__2	EQU	$8E
-__local_mix__3	EQU	$8F
 
 ; @zp-link-meta-begin
 ; def f9 params= locals=__local_f9__l11,__local_f9__0,__local_f9__1,__local_f9__2,__local_f9__3,__local_f9__4,__local_f9__5,__local_f9__6 indirect=false in_cycle=false
@@ -64,19 +61,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS

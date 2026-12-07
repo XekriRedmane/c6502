@@ -232,7 +232,7 @@ main:
    LDA   HARGS+22
    STA   __local_main__9
    LDA   HARGS+23
-   STA   __local_main__8
+   PHA
    LDA   #$14
    STA   __zpabi_copysign__x_6
    LDA   #$C0
@@ -240,7 +240,7 @@ main:
    JSR   main@run0
    STA   __zpabi_copysign__y_7
    JSR   copysign
-   LDA   __local_main__8
+   PLA
    CMP   #$C0
    BNE   .jcmp_skip@3
    LDA   __local_main__9

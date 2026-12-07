@@ -94,16 +94,13 @@ __local_inc_guard_anim_state__0	EQU	$BA
 __local_leave_cell__0	EQU	$BA
 __local_check_for_gold_picked_up_by_guard__1	EQU	$BB
 __local_consider_column__1	EQU	$BB
-__local_draw_guard_sprite__sprite	EQU	$BB
 __local_enter_cell__1	EQU	$BB
-__local_erase_guard__1	EQU	$BB
 __local_guard_drop_gold__1	EQU	$BB
 __local_leave_cell__1	EQU	$BB
 __local_check_for_gold_picked_up_by_guard__col	EQU	$BC
 __local_consider_column__down	EQU	$BC
 __local_enter_cell__row	EQU	$BC
 __local_guard_drop_gold__2	EQU	$BC
-__local_inc_guard_anim_state__first	EQU	$BC
 __local_leave_cell__2	EQU	$BC
 __local_check_for_gold_picked_up_by_guard__row	EQU	$BD
 __local_consider_column__col	EQU	$BD
@@ -650,7 +647,7 @@ erase_guard:
 
    LDX   GUARD_ANIM_STATE
    LDA   GUARD_ANIM_SPRITES,X
-   STA   __local_erase_guard__1
+   PHA
    LDX   GUARD_X_ADJ
    LDA   GUARD_LOC_COL
    JSR   half_screen_col_for
@@ -659,14 +656,14 @@ erase_guard:
    LDA   GUARD_LOC_ROW
    JSR   screen_row_for
    TAY
-   LDA   __local_erase_guard__1
+   PLA
    LDX   __local_erase_guard__0
    JMP   erase_sprite_at_pixel_coords
 
 draw_guard_sprite:
    SUBROUTINE
 
-   STA   __local_draw_guard_sprite__sprite
+   PHA
    LDX   GUARD_X_ADJ
    LDA   GUARD_LOC_COL
    JSR   half_screen_col_for
@@ -675,7 +672,7 @@ draw_guard_sprite:
    LDA   GUARD_LOC_ROW
    JSR   screen_row_for
    TAY
-   LDA   __local_draw_guard_sprite__sprite
+   PLA
    LDX   __local_draw_guard_sprite__0
    JMP   draw_sprite_at_pixel_coords
 
@@ -781,13 +778,13 @@ guard_drop_gold:
 inc_guard_anim_state:
    SUBROUTINE
 
-   STA   __local_inc_guard_anim_state__first
+   TAY
    LDA   GUARD_ANIM_STATE
    CLC
    ADC   #$01
    STA   __local_inc_guard_anim_state__0
    STA   GUARD_ANIM_STATE
-   LDA   __local_inc_guard_anim_state__first
+   TYA
    CMP   __local_inc_guard_anim_state__0
    BCS   .vthread@0
    CPX   __local_inc_guard_anim_state__0

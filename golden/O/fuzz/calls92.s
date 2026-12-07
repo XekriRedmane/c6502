@@ -24,7 +24,6 @@ __zpabi_f3__p1_6	EQU	$86
 __zpabi_f4__pp_0	EQU	$86
 __zpabi_f3__p1_7	EQU	$87
 __zpabi_f4__pp_1	EQU	$87
-__local_main__8	EQU	$88
 __zpabi_f3__p2_0	EQU	$88
 __local_main__mbox	EQU	$89
 __zpabi_f3__p2_1	EQU	$89
@@ -34,7 +33,6 @@ __local_f1__0	EQU	$8C
 __local_f0__0	EQU	$8D
 __local_f0__1	EQU	$8E
 __local_f0__2	EQU	$8F
-__local_f1__3	EQU	$8F
 __local_f0__3	EQU	$90
 __local_f0__4	EQU	$91
 __local_f1__5	EQU	$91
@@ -107,13 +105,14 @@ __local_f4__p0_0	EQU	$B8
 ; call main -> f0
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
-; item f4@run4 section=.text local=true zero=false
+; item f4@run5 section=.text local=true zero=false
 ; item f4@run2 section=.text local=true zero=false
 ; item f4@run1 section=.text local=true zero=false
 ; item f4@run0 section=.text local=true zero=false
 ; item f3 section=.text local=true zero=false
 ; item f2 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
+; item f1@run4 section=.text local=true zero=false
 ; item f1@run3 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -277,7 +276,7 @@ f4:
    JSR   mul8
    LDA   HARGS+2
    EOR   __local_f4__1
-   JSR   f4@run4
+   JSR   f4@run5
    LDA   __local_f4__7
    CMP   #$03
    LDA   #$00
@@ -309,7 +308,7 @@ f4:
 .sx_done@16:
    STA   HARGS+2
    STA   HARGS+3
-   STA   __local_f4__1
+   TAY
    LDA   __local_f4__12
    ORA   #$01
    STA   HARGS+8
@@ -323,7 +322,7 @@ f4:
    STA   HARGS
    LDA   __local_f4__2
    STA   HARGS+1
-   LDA   __local_f4__1
+   TYA
    JSR   f4@run1
    LDA   __local_f4__8
    JSR   f4@run0
@@ -342,7 +341,7 @@ f4:
    STA   HARGS+11
    RTS
 
-f4@run4:
+f4@run5:
    SUBROUTINE
 
    CLC
@@ -493,13 +492,13 @@ f2:
    SBC   __local_f2__3
    LDA   #$00
    ROL
-   STA   __local_f2__0
+   TAY
    LDA   #<__local_f2__box4
    STA   __zpabi_f4__pp_0
    LDA   #>__local_f2__box4
    STA   __zpabi_f4__pp_1
    LDX   #$00
-   LDA   __local_f2__0
+   TYA
    JSR   f4
    LDA   HARGS+8
    CLC
@@ -523,7 +522,7 @@ f2:
    LDA   __local_f2__l3_0
    CLC
    ADC   __local_f2__box4
-   JSR   f4@run4
+   JSR   f4@run5
    LDA   __local_f2__5
    CLC
    SBC   __zpabi_f2__p2
@@ -584,7 +583,7 @@ f1:
 .sx_done@36:
    STA   HARGS+10
    STA   HARGS+11
-   STA   __local_f1__0
+   TAY
    LDA   g2
    STA   HARGS
    LDA   g2+1
@@ -596,11 +595,7 @@ f1:
    LDA   g2+4
    JSR   f4@run1
    LDA   __zpabi_f3__p2_0
-   STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   LDA   __local_f1__0
-   JSR   f4@run0
+   JSR   f1@run3
    LDA   __local_f1__8
    CMP   HARGS+16
    LDA   #$00
@@ -686,7 +681,7 @@ f1:
    ASL
    LDA   #$00
    ROL
-   STA   __local_f1__3
+   TAY
    LDA   __local_f1__l1
    EOR   g2
    STA   __zpabi_f2__p2
@@ -699,12 +694,12 @@ f1:
    STA   __zpabi_f2__p0_3
    STA   __zpabi_f2__p0_4
    LDX   #$00
-   LDA   __local_f1__3
+   TYA
    JSR   f2
    STA   __local_f1__0
    LDA   __local_f1__11
    EOR   __local_f1__0
-   JSR   f4@run4
+   JSR   f4@run5
    SEC
    LDA   #$00
    SBC   __local_f1__10
@@ -715,7 +710,7 @@ f1:
    STA   __local_f1__7
    LDA   __local_f1__11
    BEQ   .and_false@12
-   JSR   f1@run3
+   JSR   f1@run4
    BEQ   .and_false@12
    LDA   #$01
    STA   __zpabi_f3__p2_0
@@ -758,7 +753,7 @@ f1:
 .lb_skip@0:
    JMP   .loop@2_start
 
-f1@run3:
+f1@run4:
    SUBROUTINE
 
    LDA   g2
@@ -767,6 +762,15 @@ f1@run3:
    ORA   g2+3
    ORA   g2+4
    RTS
+
+f1@run3:
+   SUBROUTINE
+
+   STA   HARGS+8
+   LDA   #$00
+   STA   HARGS+9
+   TYA
+   JMP   f4@run0
 
 f0:
    SUBROUTINE
@@ -801,7 +805,7 @@ f0:
    STA   __local_f0__14
    LDA   g1
    STA   __local_f0__13
-   JSR   f1@run3
+   JSR   f1@run4
    BNE   .or_true@14
    LDA   __local_f0__13
    CMP   #$08
@@ -873,7 +877,7 @@ f0:
 .sx_done@66:
    STA   HARGS+10
    STA   HARGS+11
-   STA   __local_f0__0
+   TAY
    LDA   __local_f0__7
    STA   HARGS
    LDA   __local_f0__6
@@ -885,11 +889,7 @@ f0:
    LDA   __local_f0__3
    JSR   f4@run1
    LDA   __local_f0__2
-   STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   LDA   __local_f0__0
-   JSR   f4@run0
+   JSR   f1@run3
    LDY   #$00
    LDA   (__local_f0__pp),Y
    CLC
@@ -915,7 +915,7 @@ f0:
 .sx_neg@67:
    LDA   #$FF
 .sx_done@68:
-   STA   __local_f0__0
+   TAY
    LDA   g0
    CMP   __local_f0__12
    LDA   g0+1
@@ -924,7 +924,7 @@ f0:
    SBC   __local_f0__10
    LDA   g0+3
    SBC   __local_f0__9
-   LDA   __local_f0__0
+   TYA
    SBC   __local_f0__8
    BVC   .cmp_novf@69
    EOR   #$80
@@ -937,7 +937,7 @@ f0:
    STA   __local_f0__0
    LDA   __local_f0__16
    EOR   __local_f0__0
-   JSR   f4@run4
+   JSR   f4@run5
    LDA   __local_f0__13
    BEQ   .cmp_end@70
    SEC
@@ -958,7 +958,7 @@ main:
    JSR   f0
    LDA   #$00
    ROL
-   STA   __local_main__8
+   TAY
    LDA   g0
    EOR   g1
    EOR   g2
@@ -972,7 +972,7 @@ main:
    LDA   g0+3
    EOR   g2+3
    STA   __local_main__0
-   LDA   __local_main__8
+   TYA
    EOR   __local_main__3
    STA   __local_main__3
    LDA   #$00
@@ -993,11 +993,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 g0:

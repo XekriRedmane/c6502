@@ -95,7 +95,7 @@ check:
    JSR   mul32
    LDA   #$00
    AND   HARGS+8
-   STA   __local_check__1
+   TAY
    LDA   #$00
    AND   HARGS+9
    STA   __local_check__0
@@ -105,7 +105,7 @@ check:
    LDA   #$00
    AND   HARGS+11
    STA   __local_check__r_1
-   LDA   __local_check__1
+   TYA
    ORA   __local_check__0
    ORA   __local_check__r_0
    ORA   __local_check__r_1
@@ -146,8 +146,8 @@ check:
    BPL   .sx_done@8
    LDA   #$FF
 .sx_done@8:
-   STA   __local_check__3
-   STA   __local_check__2
+   TAY
+   TAX
    SEC
    LDA   #$00
    SBC   v5
@@ -165,9 +165,9 @@ check:
    CMP   __local_check__1
    LDA   #$00
    SBC   __local_check__0
-   LDA   __local_check__3
+   TYA
    SBC   __local_check__r_0
-   LDA   __local_check__2
+   TXA
    SBC   __local_check__r_1
    BVC   .cmp_novf@9
    EOR   #$80
@@ -275,15 +275,15 @@ check:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   STA   __local_check__r_0
-   STA   __local_check__r_1
+   TAY
+   TAX
    LDA   v1
    CMP   v5
    LDA   __local_check__0
    SBC   v5+1
-   LDA   __local_check__r_0
+   TYA
    SBC   v5+2
-   LDA   __local_check__r_1
+   TXA
    SBC   v5+3
    BVC   .jcmp_novf@21
    EOR   #$80

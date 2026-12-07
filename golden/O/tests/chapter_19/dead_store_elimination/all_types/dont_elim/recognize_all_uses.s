@@ -398,11 +398,11 @@ test_add_ptr:
    LDA   __local_test_add_ptr__ptr_0
    CLC
    ADC   __local_test_add_ptr__flag_0
-   STA   __local_test_add_ptr__ptr_0
+   TAY
    LDA   __zpabi_test_add_ptr__ptr_1
    ADC   __zpabi_test_add_ptr__index_1
    TAX
-   LDA   __local_test_add_ptr__ptr_0
+   TYA
    RTS
 
 test_copyfromoffset:

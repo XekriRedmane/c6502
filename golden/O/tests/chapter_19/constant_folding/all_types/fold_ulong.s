@@ -6,7 +6,6 @@ __local_main__0	EQU	$80
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
-__local_main__4	EQU	$84
 __local_main__5	EQU	$85
 __local_main__6	EQU	$86
 __local_main__7	EQU	$87
@@ -311,7 +310,7 @@ main:
    LDA   HARGS+8
    CLC
    ADC   #$5C
-   STA   __local_main__4
+   TAY
    LDA   HARGS+9
    ADC   #$00
    STA   __local_main__7
@@ -333,7 +332,7 @@ main:
    LDA   #$00
    ADC   #$80
    STA   __local_main__0
-   LDA   __local_main__4
+   TYA
    ORA   __local_main__7
    ORA   __local_main__6
    ORA   __local_main__5

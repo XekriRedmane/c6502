@@ -26,7 +26,6 @@ __zpabi_f3__p0_3	EQU	$91
 __zpabi_f3__p1	EQU	$92
 __zpabi_f3__py	EQU	$93
 __local_main__0	EQU	$94
-__local_main__1	EQU	$95
 __local_f0__0	EQU	$96
 __local_f0__q	EQU	$97
 __local_f0__ps_1	EQU	$98
@@ -226,15 +225,15 @@ f2:
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
-   STA   __local_f2__r_1
-   STA   __local_f2__r_2
+   TAY
+   TAX
    LDA   g0
    CMP   __local_f2__3
    LDA   #$00
    SBC   #$00
-   LDA   __local_f2__r_1
+   TYA
    SBC   __local_f2__2
-   LDA   __local_f2__r_2
+   TXA
    SBC   __local_f2__1
    BVC   .cmp_novf@14
    EOR   #$80
@@ -482,12 +481,12 @@ main:
    LDY   #$43
    JSR   f0
    DC.B  $41, $00
-   STA   __local_main__1
+   TAY
    LDA   g0
    EOR   g1
    EOR   g2
    STA   __local_main__0
-   LDA   __local_main__1
+   TYA
    EOR   __local_main__0
    LDX   #$00
    RTS

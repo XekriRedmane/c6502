@@ -96,27 +96,27 @@ check:
    STA   __local_check__fail_1
    LDA   v2
    EOR   v5
-   STA   __local_check__2
+   TAY
    LDA   v2+1
    EOR   v5+1
-   STA   __local_check__1
+   TAX
    LDA   v2+2
    EOR   v5+2
-   STA   __local_check__0
-   LDA   __local_check__2
+   PHA
+   TYA
    ORA   v4
    STA   __local_check__2
-   LDA   __local_check__1
+   TXA
    ORA   v4+1
    STA   __local_check__1
-   LDA   __local_check__0
+   PLA
    ORA   v4+2
-   STA   __local_check__0
+   TAY
    LDA   __local_check__2
    CMP   #$11
    LDA   __local_check__1
    SBC   #$04
-   LDA   __local_check__0
+   TYA
    SBC   #$C2
    LDA   #$00
    SBC   #$28
@@ -169,14 +169,14 @@ check:
    BPL   .if_end@6
    LDA   v2
    ORA   #$BB
-   STA   __local_check__2
+   TAY
    LDA   v2+1
    ORA   #$DC
    STA   __local_check__1
    LDA   v2+2
    ORA   #$1E
    STA   __local_check__0
-   LDA   __local_check__2
+   TYA
    ORA   __local_check__1
    ORA   __local_check__0
    BEQ   .if_end@6
@@ -193,7 +193,7 @@ check:
    LDA   #$00
    STA   HARGS+3
    LDA   v0
-   STA   __local_check__3
+   PHA
    STA   HARGS+4
    JSR   asl32
    LDA   HARGS+7
@@ -209,7 +209,7 @@ check:
    LDA   #$00
    ROL
    STA   __local_check__0
-   LDA   __local_check__3
+   PLA
    SEC
    SBC   __local_check__0
    STA   __local_check__1

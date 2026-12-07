@@ -193,21 +193,21 @@ check:
    STA   __local_check__0
    LDA   __local_check__v0_0
    EOR   __local_check__v0_1
-   STA   __local_check__v0_0
+   TAY
    LDA   __zpabi_check__v3_2
    EOR   __local_check__1
-   STA   __local_check__1
+   TAX
    LDA   __zpabi_check__v3_3
    EOR   __local_check__0
-   STA   __local_check__0
-   LDA   __local_check__v0_0
+   PHA
+   TYA
    CLC
    SBC   #$00
    LDA   __local_check__4
    SBC   #$00
-   LDA   __local_check__1
+   TXA
    SBC   #$00
-   LDA   __local_check__0
+   PLA
    SBC   #$00
    JSR   check@run0
    LDA   #$00

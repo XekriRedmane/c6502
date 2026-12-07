@@ -22,7 +22,6 @@ __local_text_renderer__stream_1	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_display_message__msg_0	EQU	$81
-__local_text_renderer__stream_0	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_display_message__msg_1	EQU	$82
@@ -609,11 +608,11 @@ text_renderer:
    LDA   #$03
    JSR   tune_player
    LDA   TEXT_STREAM_PTR
-   STA   __local_text_renderer__stream_0
+   PHA
    LDA   TEXT_STREAM_PTR+1
    STA   __local_text_renderer__stream_1
    JSR   display_status_bar
-   LDA   __local_text_renderer__stream_0
+   PLA
    STA   TEXT_STREAM_PTR
    LDA   __local_text_renderer__stream_1
    STA   TEXT_STREAM_PTR+1
@@ -642,7 +641,7 @@ display_message:
    LDA   #$00
    STA   MSG_LINE_COUNT
    BEQ   .loop@3_start
-.display_message@rot@2:
+.display_message@rot@3:
    LDA   __local_display_message__msg_0
    SEC
    ADC   __local_display_message__0
@@ -653,7 +652,7 @@ display_message:
    LDY   #$00
    LDA   (__local_display_message__msg_0),Y
    STA   __local_display_message__0
-   BNE   .display_message@rot@2
+   BNE   .display_message@rot@3
    INC   __local_display_message__msg_0
    BNE   .inc_done@1
    INC   __local_display_message__msg_1
@@ -672,7 +671,7 @@ display_message_loop:
    STA   __local_display_message_loop__msg_0
    STX   __local_display_message_loop__msg_1
    JMP   .loop@5_continue
-.display_message_loop@rot@4:
+.display_message_loop@rot@5:
    LDA   MSG_LINE_COUNT
    BEQ   .display_message_loop@jthread@0
    CMP   #$81
@@ -712,7 +711,7 @@ display_message_loop:
 .loop@5_continue:
    LDY   #$00
    LDA   (__local_display_message_loop__msg_0),Y
-   BNE   .display_message_loop@rot@4
+   BNE   .display_message_loop@rot@5
    LDA   MSG_LINE_COUNT
    CMP   #$02
    BNE   .if_end@25
@@ -842,7 +841,7 @@ print_string:
    INY
    STY   __local_print_string__i
    BCC   .loop@6_start
-.print_string@rot@5:
+.print_string@rot@6:
    LDY   __local_print_string__i
    LDA   (__local_print_string__s),Y
    JSR   hrcg_cout
@@ -850,5 +849,5 @@ print_string:
 .loop@6_start:
    LDA   __local_print_string__1
    CMP   __local_print_string__i
-   BCS   .print_string@rot@5
+   BCS   .print_string@rot@6
    RTS

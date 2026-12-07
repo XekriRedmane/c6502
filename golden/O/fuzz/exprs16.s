@@ -8,7 +8,6 @@ __local_check__fail_0	EQU	$82
 __local_check__r_3	EQU	$83
 __local_check__r_2	EQU	$84
 __local_check__r_1	EQU	$85
-__local_check__r_0	EQU	$86
 
 ; @zp-link-meta-begin
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0 indirect=false in_cycle=false
@@ -124,19 +123,19 @@ check:
    SEC
    LDA   #$00
    SBC   v1
-   STA   __local_check__r_0
+   TAY
    LDA   #$00
    SBC   v1+1
-   STA   __local_check__r_1
+   TAX
    LDA   v1
    AND   v3
    STA   __local_check__r_2
    LDA   v1+1
    AND   v3+1
    STA   __local_check__r_3
-   LDA   __local_check__r_0
+   TYA
    CMP   __local_check__r_2
-   LDA   __local_check__r_1
+   TXA
    SBC   __local_check__r_3
    LDA   #$00
    ROL

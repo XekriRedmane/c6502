@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__1	EQU	$81
 __local_target__y_1	EQU	$82
-__local_target__y_0	EQU	$83
 
 ; @zp-link-meta-begin
 ; def f params= locals= indirect=false in_cycle=false
@@ -33,12 +32,12 @@ target:
    SUBROUTINE
 
    LDA   x
-   STA   __local_target__y_0
+   PHA
    LDA   x+1
    STA   __local_target__y_1
    JSR   f
    LDX   __local_target__y_1
-   LDA   __local_target__y_0
+   PLA
    RTS
 
 main:

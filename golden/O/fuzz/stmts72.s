@@ -85,10 +85,7 @@ __local_f8__11	EQU	$AF
 __local_f8__12	EQU	$B0
 __local_f8__13	EQU	$B1
 __local_f8__14	EQU	$B2
-__local_mix__0	EQU	$B4
-__local_mix__1	EQU	$B5
 __local_mix__2	EQU	$B6
-__local_mix__3	EQU	$B7
 
 ; @zp-link-meta-begin
 ; def f15 params=__zpabi_f15__p16_0,__zpabi_f15__p16_1,__zpabi_f15__pp17_0,__zpabi_f15__pp17_1 locals=__local_f15__0,__local_f15__1,__local_f15__2,__local_f15__3,__local_f15__4,__local_f15__5,__local_f15__6,__local_f15__7,__local_f15__8,__local_f15__9,__local_f15__10,__local_f15__11,__local_f15__12,__local_f15__13,__local_f15__14,__local_f15__15,__local_f15__l18,__local_f15__16,__local_f15__17,__local_f15__18,__local_f15__l20 indirect=false in_cycle=false param_regs=A,X,,
@@ -145,19 +142,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -359,11 +356,11 @@ f8:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   STA   __local_f8__0
+   TAY
    LDA   @3.s12
    EOR   #$FF
    STA   gs6+9
-   LDA   __local_f8__0
+   TYA
    EOR   #$FF
    STA   gs6+10
    LDA   #$FF
@@ -470,13 +467,13 @@ f8:
 .if_end@1:
    LDY   #$00
    LDA   (__zpabi_f8__pp10_0),Y
-   STA   __local_f8__0
+   TAY
    LSR
    LSR
    LSR
    LSR
    TAX
-   LDA   __local_f8__0
+   TYA
    ASL
    ASL
    ASL
@@ -654,11 +651,11 @@ f23:
 .case@14:
    LDA   #$FF
    EOR   __local_f23__p24_0
-   STA   __local_f23__0
+   TAY
    LDA   #$00
    EOR   __local_f23__p24_1
    TAX
-   LDA   __local_f23__0
+   TYA
    RTS
 .case@15:
    LDA   __local_f23__p24_0
@@ -932,18 +929,18 @@ main:
    BPL   .sx_done@31
    LDA   #$FF
 .sx_done@31:
-   STA   __local_main__1
-   STA   __local_main__0
+   TAY
+   TAX
    LDA   g2
    EOR   __local_main__2
    STA   __zpabi_mix__v_0
    LDA   #$00
    EOR   __local_main__l32_0
    STA   __zpabi_mix__v_1
-   LDA   __local_main__1
+   TYA
    EOR   __local_main__l32_3
    STA   __zpabi_mix__v_2
-   LDA   __local_main__0
+   TXA
    EOR   __local_main__w35
    JSR   fin0@run0
 .default@24:

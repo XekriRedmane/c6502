@@ -18,7 +18,6 @@ __local_check__fail_0	EQU	$8D
 __local_check__0	EQU	$8E
 __local_check__1	EQU	$8F
 __local_check__2	EQU	$90
-__local_check__3	EQU	$91
 __local_check__4	EQU	$92
 __local_check__5	EQU	$93
 __local_check__v2	EQU	$94
@@ -54,7 +53,7 @@ check:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   STA   __local_check__3
+   PHA
    STA   __local_check__2
    LDA   __zpabi_check__v3_0
    STA   HARGS
@@ -76,7 +75,7 @@ check:
    CMP   HARGS+8
    LDA   #$00
    SBC   HARGS+9
-   LDA   __local_check__3
+   PLA
    SBC   HARGS+10
    LDA   __local_check__2
    SBC   HARGS+11
@@ -186,7 +185,7 @@ check:
    LDA   __local_check__v2
 .vthread@0:
    ORA   __zpabi_check__v1_0
-   STA   __local_check__3
+   TAY
    LDA   __zpabi_check__v1_0
    SEC
    SBC   #$01
@@ -201,7 +200,7 @@ check:
    LDA   #$00
    SBC   __local_check__0
    STA   __local_check__0
-   LDA   __local_check__3
+   TYA
    AND   __local_check__1
    STA   __local_check__1
    LDA   __zpabi_check__v1_1

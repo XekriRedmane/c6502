@@ -41,7 +41,6 @@ __local_f1__7	EQU	$AC
 __local_f1__8	EQU	$AD
 __local_f1__pp	EQU	$AE
 __local_f1__9	EQU	$AF
-__local_f2__r	EQU	$B0
 __local_f2__0	EQU	$B1
 __local_sfwd__1	EQU	$B1
 __local_sfwd__2	EQU	$B2
@@ -52,16 +51,12 @@ __local_sfwd__5	EQU	$B5
 __local_f2__5	EQU	$B6
 __local_sfwd__6	EQU	$B6
 __local_f2__6	EQU	$B7
-__local_sfwd__k	EQU	$B7
 __local_ssum__t_1	EQU	$B8
 __local_ssum__t_0	EQU	$B9
-__local_ssum__0	EQU	$BA
-__local_ssum__1	EQU	$BB
 __local_ssum__2	EQU	$BC
 __local_ssum__s_0	EQU	$BD
 __local_f2__13	EQU	$BE
 __local_ssum__s_1	EQU	$BE
-__local_f2__21	EQU	$C6
 __local_f2__22	EQU	$C7
 
 ; @zp-link-meta-begin
@@ -105,15 +100,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -138,7 +133,7 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   STA   __local_sfwd__k
+   TAY
    CLC
    ADC   g0
    STA   __local_sfwd__6
@@ -173,7 +168,7 @@ sfwd:
    STX   g0+4
    LDX   __local_sfwd__1
    JSR   sfwd@run1
-   LDA   __local_sfwd__k
+   TYA
    JMP   ssum
 
 sfwd@run1:
@@ -229,13 +224,13 @@ f2:
    BPL   .sx_done@8
    LDA   #$FF
 .sx_done@8:
-   STA   __local_f2__21
+   TAY
    LDA   g0+6
    AND   #$1F
    STA   __local_f2__13
    LDA   g0+6
    AND   #$1F
-   STA   __local_f2__r
+   TAX
    LDA   g0
    CLC
    SBC   g0
@@ -249,23 +244,23 @@ f2:
    SBC   g0+4
    LDA   g0+5
    SBC   g0+5
-   LDA   __local_f2__r
+   TXA
    SBC   __local_f2__13
    LDA   #$00
    ROL
-   STA   __local_f2__4
+   TAX
    LDA   #$00
    SEC
    SBC   g0
    STA   __local_f2__5
-   LDA   __local_f2__4
+   TXA
    SEC
    SBC   __local_f2__5
    STA   __local_f2__6
    LDA   __local_f2__22
    ORA   #$01
    STA   HARGS+4
-   LDA   __local_f2__21
+   TYA
    STA   HARGS+6
    STA   HARGS+7
    LDA   #$02
@@ -460,16 +455,16 @@ f1:
    BPL   .sx_done@31
    LDA   #$FF
 .sx_done@31:
-   STA   __local_f1__1
-   STA   __local_f1__0
+   TAY
+   TAX
    LDA   __local_f1__8
    CLC
    SBC   __local_f1__l0_0
    LDA   #$00
    SBC   __local_f1__l0_1
-   LDA   __local_f1__1
+   TYA
    SBC   __local_f1__l0_2
-   LDA   __local_f1__0
+   TXA
    SBC   __local_f1__l0_3
    LDA   #$00
    ROL
@@ -520,7 +515,7 @@ f1:
    LDA   __local_f1__8
    SEC
    SBC   g1
-   STA   __local_f1__q
+   TAY
    LDA   #$00
    SBC   __local_f1__l0_0
    STA   __local_f1__l0_0
@@ -542,7 +537,7 @@ f1:
    EOR   #$01
    STA   __local_f1__0
    DEC   __local_f1__0
-   LDA   __local_f1__q
+   TYA
    ORA   __local_f1__l0_0
    ORA   __local_f1__l0_1
    ORA   __local_f1__l0_2
@@ -573,7 +568,7 @@ f0:
 
    STA   __local_f0__p0
    LDA   g0
-   STA   __local_f0__it_1
+   PHA
    LDA   g0+1
    STA   __local_f0__1
    LDA   g0+2
@@ -582,7 +577,7 @@ f0:
    STA   __local_f0__r_0
    JSR   f2
    STA   __local_f0__r_1
-   LDA   __local_f0__it_1
+   PLA
    EOR   __local_f0__r_1
    STA   __local_f0__l0_0
    LDA   __local_f0__1
@@ -840,11 +835,11 @@ main:
    JSR   asr32
    LDA   __local_main__2
    EOR   HARGS+5
-   STA   __local_main__m_0
+   TAY
    LDA   __local_main__1
    EOR   HARGS+6
    TAX
-   LDA   __local_main__m_0
+   TYA
    RTS
 
 g0:

@@ -6,11 +6,8 @@ g0	EQU	$26
 g2	EQU	$27
 g1	EQU	$29
 __local_f5__1	EQU	$81
-__local_sfwd__k	EQU	$82
 __local_ssum__t_1	EQU	$83
 __local_ssum__t_0	EQU	$84
-__local_ssum__0	EQU	$85
-__local_ssum__1	EQU	$86
 __local_ssum__2	EQU	$87
 __local_ssum__s_0	EQU	$88
 __local_ssum__s_1	EQU	$89
@@ -63,15 +60,15 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   TAX
    LDA   __local_ssum__t_1
    ROL
-   STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PHA
+   TXA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
-   LDA   __local_ssum__1
+   PLA
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
    INY
@@ -96,11 +93,11 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   STA   __local_sfwd__k
+   TAY
    CLC
    ADC   g0
    STA   g0
-   LDA   __local_sfwd__k
+   TYA
    JMP   ssum
 
 f5:

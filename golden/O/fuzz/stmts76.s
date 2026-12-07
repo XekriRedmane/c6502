@@ -38,10 +38,7 @@ __local_f9__0	EQU	$94
 __local_f9__1	EQU	$95
 __local_f9__3	EQU	$97
 __local_f9__4	EQU	$98
-__local_mix__0	EQU	$9A
-__local_mix__1	EQU	$9B
 __local_mix__2	EQU	$9C
-__local_mix__3	EQU	$9D
 
 ; @zp-link-meta-begin
 ; def f18 params=__zpabi_f18__p19,__zpabi_f18__p20,__zpabi_f18__pp21_0,__zpabi_f18__pp21_1 locals=__local_f18__0,__local_f18__1,__local_f18__2,__local_f18__p20,__local_f18__3,__local_f18__4,__local_f18__5,__local_f18__6,__local_f18__l25 indirect=false in_cycle=false param_regs=A,X,,
@@ -99,19 +96,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -411,11 +408,11 @@ f18:
    SBC   __local_f18__0
    JSR   fin0@run0
    LDA   g1
-   STA   __local_f18__0
+   TAY
    LDX   g1+1
    LDA   g1+2
    LDA   g1+3
-   LDA   __local_f18__0
+   TYA
    RTS
 
 f27:
@@ -437,12 +434,12 @@ f27:
    STA   (__local_f27__pp28),Y
    LDA   gs6+8
    AND   #$81
-   STA   __local_f27__2
+   TAX
    LDA   #$00
    JSR   f27@run4
    STY   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
-   LDA   __local_f27__2
+   TXA
    STA   gs6+8
    STY   __zpabi_mix__v_3
    STA   __zpabi_mix__v_0
@@ -462,7 +459,7 @@ f27:
    LDA   g1+1
    STA   __local_f27__3
    LDA   g1+2
-   STA   __local_f27__2
+   TAY
    LDA   g1+3
    STA   __local_f27__pp28
    LDA   __local_f27__4
@@ -472,7 +469,7 @@ f27:
    LDA   __local_f27__3
    SBC   #$00
    STA   __local_f27__0
-   LDA   __local_f27__2
+   TYA
    SBC   #$00
    STA   __local_f27__2
    BCS   .carry_inc@2
@@ -497,11 +494,11 @@ f27:
    LDA   __local_f27__4
    CLC
    ADC   __local_f27__l32
-   STA   __local_f27__0
+   TAY
    LDA   __local_f27__3
    ADC   __local_f27__1
    TAX
-   LDA   __local_f27__0
+   TYA
    RTS
 
 f27@run4:
@@ -560,12 +557,12 @@ main:
    BPL   .sx_done@12
    LDA   #$FF
 .sx_done@12:
-   STA   __local_main__1
+   TAX
    LDA   __zpabi_mix__v_3
    STA   g1
    TYA
    STA   g1+1
-   LDA   __local_main__1
+   TXA
    STA   g1+2
    STA   g1+3
    LDA   g3
@@ -655,13 +652,13 @@ main:
    STA   __zpabi_mix__v_1
    LDA   __zpabi_mix__v_2
    ROR
-   STA   __local_main__1
+   TAX
    TYA
    ROR
    CLC
    ADC   __zpabi_mix__v_2
    STA   __zpabi_mix__v_2
-   LDA   __local_main__1
+   TXA
    ADC   __zpabi_mix__v_3
    STA   __zpabi_mix__v_3
    LDA   __zpabi_mix__v_1

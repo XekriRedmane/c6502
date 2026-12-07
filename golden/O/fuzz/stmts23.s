@@ -27,15 +27,11 @@ __local_f16__0	EQU	$90
 __local_f16__1	EQU	$91
 __local_f16__2	EQU	$92
 __local_main__2	EQU	$92
-__local_f16__3	EQU	$93
 __local_f16__p17	EQU	$94
 __local_main__l24_0	EQU	$94
 __local_f16__l21	EQU	$95
 __local_main__l25	EQU	$A0
-__local_mix__0	EQU	$AB
-__local_mix__1	EQU	$AC
 __local_mix__2	EQU	$AD
-__local_mix__3	EQU	$AE
 
 ; @zp-link-meta-begin
 ; def f16 params=__zpabi_f16__p17,__zpabi_f16__p18,__zpabi_f16__pp19_0,__zpabi_f16__pp19_1 locals=__local_f16__0,__local_f16__1,__local_f16__2,__local_f16__3,__local_f16__p17,__local_f16__l21 indirect=false in_cycle=false param_regs=A,X,, nz=true
@@ -90,19 +86,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   TAY
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
-   STA   __local_mix__1
-   LDA   __local_mix__3
+   TAX
+   TYA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
-   LDA   __local_mix__1
+   TAY
+   TXA
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -283,7 +279,7 @@ f16:
    LDA   #$80
    CLC
    ADC   z5
-   STA   __local_f16__2
+   TAY
    LDA   #$00
    ADC   #$00
    TAX
@@ -291,21 +287,20 @@ f16:
    STA   __zpabi_f9__p11_0
    STA   __zpabi_f9__p11_1
    JSR   f16@run4
-   LDA   __local_f16__2
    JSR   f9
    LDA   #$00
    BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
-   STA   __local_f16__0
+   TAY
    LDA   #$00
    CLC
    ADC   #$FF
-   STA   __local_f16__1
-   LDA   __local_f16__0
+   TAX
+   TYA
    ADC   #$7F
    STA   z6+1
-   LDA   __local_f16__1
+   TXA
    STA   z6
    LDA   #$00
    STA   z6+2
@@ -366,7 +361,7 @@ f16:
    LDA   #$7F
    CLC
    ADC   g2
-   STA   __local_f16__3
+   TAY
    LDA   #$00
    ADC   __local_f16__0
    TAX
@@ -375,7 +370,6 @@ f16:
    LDA   #$00
    STA   __zpabi_f9__p11_1
    JSR   f16@run4
-   LDA   __local_f16__3
    JSR   f9
    INC   g3
    BNE   .inc_done@0
@@ -388,7 +382,7 @@ f16:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   STA   __local_f16__2
+   TAX
    LDY   #$00
    LDA   (__zpabi_f16__pp19_0),Y
    STA   __local_f16__1
@@ -398,7 +392,7 @@ f16:
    LDA   g1
    ORA   __local_f16__1
    STA   __local_f16__1
-   LDA   __local_f16__2
+   TXA
    ORA   __local_f16__0
    ORA   __local_f16__1
    BEQ   .if_end@1
@@ -415,6 +409,7 @@ f16@run4:
    STA   __zpabi_f9__pp12_0
    LDA   #>__local_f16__l21
    STA   __zpabi_f9__pp12_1
+   TYA
    RTS
 
 f16@run0:

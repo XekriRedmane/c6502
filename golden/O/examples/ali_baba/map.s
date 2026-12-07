@@ -608,11 +608,11 @@ enter_location:
    LDA   VIEW_MIN_ROW
    STA   FONT_ROW
    JMP   .loop@4_start
-.enter_location@rot@3:
+.enter_location@rot@4:
    LDA   VIEW_MIN_COL
    STA   FONT_COL
    BCS   .i3_loop@2_start
-.enter_location@rot@2:
+.enter_location@rot@3:
    LDX   FONT_ROW
    LDA   FONT_COL
    JSR   colrow_to_pos
@@ -647,12 +647,12 @@ enter_location:
 .i3_loop@2_start:
    LDA   VIEW_MAX_COL
    CMP   FONT_COL
-   BCS   .enter_location@rot@2
+   BCS   .enter_location@rot@3
    INC   FONT_ROW
 .i3_loop@1_start:
    LDA   VIEW_MAX_ROW
    CMP   FONT_ROW
-   BCS   .enter_location@rot@3
+   BCS   .enter_location@rot@4
    LDA   __local_enter_location__4
    LDY   #$02
    STA   (CHAR_PTR),Y
@@ -694,7 +694,7 @@ enter_location:
 .i3@end:
 .if_end@20:
    RTS
-.enter_location@rot@0:
+.enter_location@rot@1:
    LDX   FONT_ROW
    LDA   FONT_COL
    JSR   colrow_to_pos
@@ -705,12 +705,12 @@ enter_location:
 .loop@5_start:
    LDA   VIEW_MAX_COL
    CMP   FONT_COL
-   BCS   .enter_location@rot@0
+   BCS   .enter_location@rot@1
    INC   FONT_ROW
 .loop@4_start:
    LDA   VIEW_MAX_ROW
    CMP   FONT_ROW
-   BCS   .enter_location@rot@1
+   BCS   .enter_location@rot@2
    LDY   #$05
    LDA   (CHAR_PTR),Y
    BMI   .if_end@20
@@ -737,7 +737,7 @@ enter_location:
    LDA   VIEW_MIN_ROW
    STA   FONT_ROW
    JMP   .i3_loop@1_start
-.enter_location@rot@1:
+.enter_location@rot@2:
    LDA   VIEW_MIN_COL
    STA   FONT_COL
    BCS   .loop@5_start
@@ -809,7 +809,7 @@ scene_setup:
    JSR   random_in_range
    CLC
    ADC   __local_scene_setup__1
-   STA   __local_scene_setup__1
+   PHA
    LDA   __local_scene_setup__3
    SEC
    SBC   __local_scene_setup__2
@@ -819,7 +819,7 @@ scene_setup:
    CLC
    ADC   __local_scene_setup__2
    TAX
-   LDA   __local_scene_setup__1
+   PLA
    JSR   colrow_to_pos
    LDY   #$03
    STA   (MOB_PTR),Y

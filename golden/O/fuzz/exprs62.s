@@ -161,11 +161,11 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_check__0
+   TAY
    LDA   v3
    CLC
    SBC   #$45
-   LDA   __local_check__0
+   TYA
    ADC   #$00
    STA   __local_check__r_0
    LDA   #$00

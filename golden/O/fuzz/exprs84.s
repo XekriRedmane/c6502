@@ -86,16 +86,16 @@ check:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   STA   __local_check__3
-   STA   __local_check__2
-   STA   __local_check__1
+   TAY
+   TAX
+   PHA
    LDA   v1
    CMP   v0
-   LDA   __local_check__3
+   TYA
    SBC   v0+1
-   LDA   __local_check__2
+   TXA
    SBC   v0+2
-   LDA   __local_check__1
+   PLA
    SBC   v0+3
    BVC   .cmp_novf@5
    EOR   #$80
@@ -229,18 +229,18 @@ check:
    BPL   .sx_done@20
    LDA   #$FF
 .sx_done@20:
-   STA   __local_check__4
-   STA   __local_check__3
+   TAY
+   TAX
    LDA   __local_check__6
    EOR   v2
    STA   __local_check__2
    LDA   #$00
    EOR   v2+1
    STA   __local_check__1
-   LDA   __local_check__4
+   TYA
    EOR   v2+2
    STA   __local_check__0
-   LDA   __local_check__3
+   TXA
    EOR   v2+3
    STA   __local_check__r
    LDA   __local_check__7

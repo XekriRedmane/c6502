@@ -178,7 +178,7 @@ f4:
    STA   __local_f4__2
    LDA   __local_f4__4
    ADC   g0+1
-   STA   __local_f4__1
+   PHA
    LDA   __local_f4__2
    JSR   f5
    LDA   #$00
@@ -187,7 +187,7 @@ f4:
    LDA   __local_f4__2
    EOR   __local_f4__0
    STA   __local_f4__5
-   LDA   __local_f4__1
+   PLA
    STA   __local_f4__4
    LDA   g0
    CLC
@@ -379,11 +379,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   TAY
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   TYA
    RTS
 
 __zp_init:

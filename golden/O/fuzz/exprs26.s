@@ -39,10 +39,10 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__fail_1
+   TAY
    LDA   v3
    CMP   v1
-   LDA   __local_check__fail_1
+   TYA
    SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80
@@ -149,7 +149,7 @@ check:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   STA   __local_check__r_1
+   PHA
    LDA   v3
    STA   HARGS+1
    LDA   v1
@@ -164,7 +164,7 @@ check:
    STA   HARGS+3
    LDA   __local_check__r_0
    STA   HARGS
-   LDA   __local_check__r_1
+   PLA
    STA   HARGS+1
    JSR   udivmod16
    LDA   HARGS+7

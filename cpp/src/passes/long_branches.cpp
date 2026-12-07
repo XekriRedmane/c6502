@@ -29,7 +29,9 @@
 // until no branch needs expanding. A branch that has a `JMP` to its
 // target in reach goes to that `JMP` instead, which costs nothing. That
 // ends, because the function only grows, a branch once expanded stays
-// expanded, and a branch sent to a `JMP` stays in its reach.
+// expanded, and a round that sends branches to `JMP`s adds no byte and
+// no `JMP`, so the round after it expands a branch or finds none out of
+// reach.
 //
 // Per function
 //
@@ -204,17 +206,16 @@ bool branch_to_jumps(std::vector<ir::Type_instruction>& instrs,
   return true;
 }
 
-// How far behind a branch that's expanded another branch to the same
-// target waits for the next round, where the `JMP` the first one gets
+// The bytes after an expanded branch within which a branch to the same
+// target is left for the next round, where the `JMP` of the expansion
 // is likely to be in its reach.
 constexpr long kWaitBehind = 64;
 
-// Each round points the branches that can't reach their targets at a
-// `JMP` to the target in reach, when there is one. Otherwise it expands
-// them, except a branch that follows one to the same target closely,
-// which waits for the next round and the `JMP` the first one gets. The
-// bounds checks of a jump table's dispatch, which go to one default,
-// share one `JMP` that way.
+// When any branch out of reach has a `JMP` to its target in reach, a
+// round only sends branches to `JMP`s. Otherwise it expands each branch
+// out of reach, except one less than `kWaitBehind` bytes after a branch
+// to the same target that it expands. The bounds checks of a jump
+// table's dispatch, which go to one default, share one `JMP` that way.
 std::vector<ir::Type_instruction> expand_function(
     std::vector<ir::Type_instruction> instrs, long& counter) {
   while (true) {

@@ -127,9 +127,9 @@ std::optional<Instructions> table_for(const Instructions& instrs, std::size_t i,
     rest = end;
   }
   const asdl::Int hi = *distinct.rbegin();
-  // The table is indexed by the value shifted right by `shift`, when
-  // every case value is a multiple of 2 to that power, and each halving
-  // takes an `LSR A; BCS default` in front of the dispatch.
+  // Picks the shortest code among the shifts `s` for which every case
+  // value is a multiple of 2^s. The table is then indexed by the value
+  // shifted right by `shift`.
   std::optional<long> table_bytes;
   int shift = 0;
   long base = 0;
@@ -371,8 +371,9 @@ constexpr long kCallToJump = 3;
 constexpr long kStubJump = 3;
 constexpr long kFallInReturn = -1;
 // In a function whose returns set N and Z from A (nz_return.h),
-// `apply_nz_returns` puts a `TAX` before each `RTS`, and may make a
-// `JMP f` into `JSR f; TAX; RTS` again, which is counted.
+// `apply_nz_returns` may put a `TAX` before a new `RTS`, and may make a
+// new `JMP f` into `JSR f; TAX; RTS` again. The saving counts each of
+// them as if it does.
 constexpr long kPromisedTax = 1;
 constexpr long kPromisedCall = 2;
 
@@ -398,17 +399,17 @@ const ir::Call* tail_call_at(const Instructions& instrs, std::size_t k) {
 // table's `return_to`.
 struct KeptCase {
   std::set<std::size_t> runs;
-  // The `JMP`s to `return_to`, each of which becomes `RTS`.
+  // The `JMP`s to `return_to`.
   std::set<std::size_t> exits;
-  // The first label of `return_to` when the case falls into it, which
-  // gets an `RTS` in front.
+  // The first label of `return_to` when the case falls into it.
   std::set<std::size_t> fall_ins;
 };
 
-// Walks the code from `start`, and returns it when every path through
-// it goes on at `resume`, through a `JMP` that names it or by falling
-// into its labels, and no path touches the stack, returns from the
-// function, branches to `resume`, or jumps to another function. A call
+// Walks the code from `start`, and returns that code when every path
+// through it goes on at `resume`, through a `JMP` that names `resume`
+// or by falling into its labels, and no path touches the stack, returns
+// from the function, branches to `resume`, or jumps to another
+// function. A call
 // on the way pulls what its `JSR` pushed, so it leaves the pushed
 // address where `RTS` finds it, apart from a call of a helper that reads
 // its caller's return address, which would find `resume`'s.
@@ -479,11 +480,11 @@ struct KeptTable {
 // address instead, when `kept_case` accepts its code and only cases that
 // keep the address enter that code. Such a case loses its `PLA`s and
 // goes on at `return_to` through `RTS`, or through `JMP f` in place of a
-// last `JSR f`, since `f` then returns there. Two cases that share code
-// both keep the address or neither does. In a `promised` function, the
-// `TAX` that `apply_nz_returns` puts before each `RTS` needs X and the
-// flags dead at `return_to`. Returns the rewritten instructions and the
-// bytes they save, or none when no case keeps the address.
+// last `JSR f`, since `f` then returns there. In a `promised` function,
+// `apply_nz_returns` may put a `TAX` before each new `RTS`, so a case
+// keeps the address only when X and the flags are dead at `return_to`.
+// Returns the rewritten instructions and the bytes they save, or none
+// when no case keeps the address or the rewrite saves no byte.
 std::optional<KeptTable> keep_pushed_address(const Instructions& instrs, std::size_t t,
                                              bool promised) {
   const auto& table = std::get<ir::JumpTable>(instrs[t]);
@@ -575,7 +576,8 @@ std::optional<KeptTable> keep_pushed_address(const Instructions& instrs, std::si
     exits.insert(cases[c].exits.begin(), cases[c].exits.end());
     fall_ins.insert(cases[c].fall_ins.begin(), cases[c].fall_ins.end());
     // A stub that only jumps to a case, such as the `.jtpop@N` of a case
-    // that other code enters too, goes, and the table names the case.
+    // that another case enters too, is dropped, and the table names the
+    // case in the stub's place.
     const auto* jump = as<ir::Jump>(instrs[p.code + 2]);
     if (jump != nullptr && !cases[c].exits.contains(p.code + 2)) {
       for (std::size_t k = p.first_label; k < p.code; ++k) {
@@ -670,7 +672,6 @@ std::optional<std::string> straight_exit(const Instructions& instrs, const Label
 // The table at `t` rewritten to push one resume point.
 struct Resumed {
   Instructions instrs;
-  // The table's index in `instrs`.
   std::size_t table_at = 0;
   // The bytes saved, counting those that `keep_pushed_address` will save.
   long saving = 0;
@@ -684,11 +685,12 @@ struct Resumed {
 // enters it, or through a stub of `PLA; PLA; JMP case` after the
 // dispatch. `apply_jump_table_returns` later takes the pops out of the
 // cases that can keep the address. Tries each resume point that a
-// call-only case or the straight run of a case goes on at, and returns
-// the rewritten instructions, and sets `saving_out` to the bytes they
-// save, for the one that saves the most, when it saves any, counting
-// the bytes that keeping the address will save. `promised` says whether
-// the function's returns set N and Z from A, which changes those. The
+// call-only case, or the straight run of any case, goes on at. Returns
+// the rewritten instructions for the resume point that saves the most
+// bytes, counting the bytes that keeping the address will save, and
+// sets `saving_out` to that saving. Returns none when no resume point
+// saves a byte. `promised` says whether the function's returns set N
+// and Z from A, which changes what keeping the address saves. The
 // callee starts with the X, Y, memory, and stack depth that the stub's
 // `JSR` gave it (A and the flags are dead at every case), and returns
 // to the same place in the same state.

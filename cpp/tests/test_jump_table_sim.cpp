@@ -178,8 +178,9 @@ int main(void) {
     return acc;
 }
 )c";
-  // One halving for `step`, whose values are even, and two for
-  // `step_high`, whose values are multiples of 4.
+  // `step` halves its value once, since its case values are even, and
+  // `step_high` halves its value twice, since its case values are
+  // multiples of 4.
   CHECK(count(codegen(src, true), "   LSR\n   BCS") == 3);
   const auto plain = build_sim(src, false).run().return_int();
   CHECK(build_sim(src, true).run().return_int() == plain);

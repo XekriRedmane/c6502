@@ -41,7 +41,6 @@ std::string run(const std::vector<std::string>& bodies) {
   return instructions(c6502::passes::apply_jump_tables(program(switch_of(bodies))));
 }
 
-// Runs `apply_jump_table_returns` after the tables.
 std::string run_kept(const std::string& text) {
   return instructions(c6502::passes::apply_jump_table_returns(
       c6502::passes::apply_jump_tables(program(text))));
@@ -229,8 +228,6 @@ TEST_CASE("jump_table_returns ends a case with RTS, or with a JMP to its last ca
   )"));
 }
 
-// Seven cases that only store pay for the push by ending with `RTS`,
-// with no case that only calls a function.
 TEST_CASE("jump_tables pushes the switch's end for cases that can keep it, with no call-only case") {
   std::vector<std::string> bodies;
   for (int k = 0; k < 9; ++k) {
@@ -243,7 +240,7 @@ TEST_CASE("jump_tables pushes the switch's end for cases that can keep it, with 
 }
 
 // Case 5 enters case 4's code at `.x`, so the two keep the address
-// together. When case 6, which pushes, also enters it, neither may.
+// together. When case 6, which pushes, also enters it, neither keeps it.
 TEST_CASE("jump_table_returns keeps the address in cases that share code only if all of them can") {
   std::vector<std::string> bodies;
   for (int k = 0; k < 4; ++k) {
@@ -305,9 +302,9 @@ TEST_CASE("jump_table_returns leaves the pops of a case that calls inline_str_re
   CHECK(out.find("Label(\".c7\")\nMov(Imm(7) Data(\"m\" 0) false)\nReturn") != std::string::npos);
 }
 
-// In a function whose returns set N and Z from A, the nz pass puts a
-// `TAX` before each new `RTS`, which X live at the switch's end rules
-// out.
+// In a function whose returns set N and Z from A, `apply_nz_returns`
+// may put a `TAX` before each new `RTS`, so a case keeps its pops when X
+// is live at the switch's end.
 TEST_CASE("jump_table_returns keeps the address in a promised function only with X dead after the switch") {
   std::vector<std::string> bodies;
   for (int k = 0; k < 9; ++k) {
@@ -373,9 +370,8 @@ int main(void) {
 }
 
 // `step` returns a byte that `main` tests, so its returns set N and Z
-// from A, and each case that keeps the pushed address gets a `TAX`
-// before its `RTS`. Cases 7 and 8 share `h7`'s call, which takes an
-// argument and ends both.
+// from A (nz_return.h). The cases that keep the pushed address, which
+// end with `RTS` or with `JMP h7`, must set them so too.
 TEST_CASE("jump_tables: a promised function whose cases keep the pushed address runs as without -O") {
   const std::string src = R"c(
 unsigned char acc;

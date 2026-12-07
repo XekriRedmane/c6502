@@ -1,6 +1,5 @@
-// The bounds of `apply_jump_tables`: where a table starts, the largest
-// case value it takes, and the halving of case values that are all
-// even.
+// Tests where `apply_jump_tables` starts a table, the largest case
+// value it takes, and how it halves case values that are all even.
 #include <string>
 
 #include "asm_text.h"

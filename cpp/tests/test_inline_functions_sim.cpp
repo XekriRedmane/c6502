@@ -95,7 +95,7 @@ const std::vector<ReturnCase> kCases = {
         }
     )c",
      25 + 50 + 2},
-    // Constant arguments, which fold the copy's indexes.
+    // Each call's constant arguments fold into its inlined copy's indexes.
     {"constant_arguments", R"c(
         unsigned char tiles[0x200];
         static void swap(unsigned int a, unsigned int b) {
@@ -125,9 +125,10 @@ TEST_CASE("inline_functions: programs") {
   }
 }
 
-// A call is costed by the copy its constant arguments leave. With
-// constants, each swap is four absolute loads and stores. With
-// variables, the copies index through pointers, and the calls stay.
+// Each call's copy is costed with the call's constant arguments folded
+// in. With constant arguments, every copy of swap is four absolute loads
+// and stores, and all four calls are inlined. With variable arguments,
+// every copy computes its addresses at run time, and the calls stay.
 TEST_CASE("inline_functions: constant arguments fold in a call's cost") {
   const std::string swap = R"c(
     unsigned char tiles[0x200];

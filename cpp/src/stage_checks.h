@@ -26,8 +26,9 @@ struct Result {
   // `check-captures --got <dir>` writes out for comparing with the
   // record.
   std::string got;
-  // The `mutated` JSON of a call whose result matched and whose changed
-  // arguments didn't, which `--got` writes out beside it.
+  // The `mutated` JSON of a call whose result matched the record and
+  // whose changed arguments didn't. `check-captures --got <dir>` writes
+  // it to `<dir>/<record's file name>.mutated`.
   std::string got_mutated;
 };
 

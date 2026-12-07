@@ -599,11 +599,11 @@ class Inliner {
     }
     long long added = static_cast<long long>(kEarlyReturnBytes) * early * (sites - tails);
     if (sites > 1) {
-      // Each call gets a copy of the body, and the callee's own body
-      // goes. A copy is costed with its call's constant arguments, which
-      // the caller's optimization folds into it, so `swap(0x69, 0xC9)`
-      // of two bytes of an array costs the four absolute loads and
-      // stores it becomes.
+      // Inlining puts a copy of the body at every call and drops the
+      // callee's own body. A copy is costed with its call's constant
+      // arguments, since the caller's optimization folds them into the
+      // copy. `swap(0x69, 0xC9)` on two bytes of an array is then costed
+      // as the four absolute loads and stores it becomes.
       const int body = optimized_cost(callee, {});
       std::vector<std::pair<std::vector<std::optional<ir::Type_const>>, int>> costs;
       long long copies = 0;
@@ -630,8 +630,8 @@ class Inliner {
     return added <= sites * call + 1;
   }
 
-  // Returns the cost of the callee's body once optimized, with the
-  // parameters that `consts` gives a value copied from it at the entry.
+  // Returns the cost of the callee's body once optimized, with each
+  // parameter that has a value in `consts` set to that value at the entry.
   int optimized_cost(const ir::Function& callee,
                      const std::vector<std::optional<ir::Type_const>>& consts) const {
     SymbolTable table = symbols_;
@@ -769,9 +769,9 @@ const std::string* var_name(const ir::Type_val& v) {
 
 // Returns the names in `fn` that hold the address of a static object
 // plus constants, each defined once and read only as the pointer of a
-// `Load` or `Store` or by an add that makes another such name. The asm
-// stage writes an access through one as an absolute operand
-// (`LDA tiles+300`), so neither the address nor its adds cost a byte.
+// `Load` or `Store` or by an add that makes another such name. An access
+// through one is written with an absolute operand (`LDA tiles+300`), so
+// neither the address nor its adds cost a byte.
 NameSet absolute_addresses(const ir::Function& fn, const SymbolTable& symbols) {
   OrderedMap<std::string, int> defs;
   for (const auto& ins : fn.instructions) {
@@ -830,7 +830,6 @@ NameSet absolute_addresses(const ir::Function& fn, const SymbolTable& symbols) {
         }
       }
       if (const auto name = defs_in(ins); !name.empty() && std::holds_alternative<ir::Binary>(ins)) {
-        // An add whose operand stopped being an address is no longer one.
         const auto& b = std::get<ir::Binary>(ins);
         const std::string* s1 = var_name(b.src1);
         const std::string* s2 = var_name(b.src2);

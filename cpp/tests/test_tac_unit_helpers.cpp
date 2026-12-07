@@ -48,7 +48,7 @@ TEST_CASE("inline_cost: test_inline_functions.py::TestRewrite::test_cost_counts_
   CHECK(c6502::passes::inline_cost(function("addc"), front.symbols) == 8);
 }
 
-// An address that the access writes into its absolute operand
+// An address that becomes part of a load's or store's absolute operand
 // (`LDA tiles+300`) isn't counted, so a byte read or written there
 // counts 1.
 TEST_CASE("inline_cost: an absolute address isn't counted") {

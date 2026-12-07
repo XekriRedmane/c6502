@@ -105,10 +105,8 @@ assign_in_index:
    INC   __local_assign_in_index__idx_1
 .carry_inc@0:
    ASL
-   STA   __local_assign_in_index__idx_0
-   LDA   #<__local_assign_in_index__arr
    CLC
-   ADC   __local_assign_in_index__idx_0
+   ADC   #<__local_assign_in_index__arr
    STA   __local_assign_in_index__2
    BCC   .carry_inc@1
    INC   __local_assign_in_index__3
@@ -176,10 +174,8 @@ funcall_in_index:
    STA   __local_funcall_in_index__2
    JSR   static_index
    ASL
-   STA   __local_funcall_in_index__0
-   LDA   #<__local_funcall_in_index__arr
    CLC
-   ADC   __local_funcall_in_index__0
+   ADC   #<__local_funcall_in_index__arr
    STA   __local_funcall_in_index__1
    BCC   .carry_inc@2
    INC   __local_funcall_in_index__2
@@ -194,10 +190,8 @@ funcall_in_index:
    STA   __local_funcall_in_index__3
    JSR   static_index
    ASL
-   STA   __local_funcall_in_index__0
-   LDA   #<__local_funcall_in_index__arr
    CLC
-   ADC   __local_funcall_in_index__0
+   ADC   #<__local_funcall_in_index__arr
    STA   __local_funcall_in_index__2
    BCC   .carry_inc@3
    INC   __local_funcall_in_index__3

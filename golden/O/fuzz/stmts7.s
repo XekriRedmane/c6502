@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 g2	EQU	$26
 g1	EQU	$28
-__local_main__0	EQU	$80
 __zpabi_f15__pp17_0	EQU	$80
 __zpabi_f6__p8_0	EQU	$80
 __local_main__l23	EQU	$81
@@ -319,10 +318,8 @@ main:
    LDA   __local_main__l23
    CLC
    ADC   #$FF
-   STA   __local_main__0
    STA   __local_main__l23
-   LDA   #$81
-   AND   __local_main__0
+   AND   #$81
    JSR   fin1@tail0@run1
    JSR   mix
    LDA   g3
@@ -332,10 +329,8 @@ main:
    LDA   gs5+1
    SEC
    SBC   #$05
-   STA   __local_main__0
    STA   gs5+1
-   LDA   #$01
-   ORA   __local_main__0
+   ORA   #$01
    STA   g2
    LDA   #$00
    STA   g2+1

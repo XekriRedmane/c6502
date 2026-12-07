@@ -1903,7 +1903,7 @@ end
 job tests/chapter_15/valid/subscripting/addition_subscript_equivalence.c
 run ["c6502", "tests/chapter_15/valid/subscripting/addition_subscript_equivalence.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 9492eb4cfbfcad4cc05d7519e2900494d0181db439b2b321a606c83eedf79b1c 15187
+file out.txt sha256 fb479a331f3a1b507cab4647d3ba3fad41e0717acf914686a311d60ddc578354 13671
 end
 job tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c
 run ["c6502", "tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c", "--tac", "-O", "-o", "out.txt"]

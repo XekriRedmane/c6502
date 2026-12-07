@@ -345,12 +345,10 @@ main:
    LDA   #$FF
    STA   __local_main__l18
    LDA   gs5+3
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
+   LSR
+   ROR
+   ROR
+   AND   #$C0
    STA   gs5+3
    LDA   gs5+1
    ORA   #$81

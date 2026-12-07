@@ -125,10 +125,8 @@ main:
 .jcmp_skip@1:
    LDA   __local_main__i_0
    ASL
-   STA   __local_main__0
-   LDA   #<__local_main__arr
    CLC
-   ADC   __local_main__0
+   ADC   #<__local_main__arr
    STA   __local_main__0
    LDA   #>__local_main__arr
    ADC   #$00
@@ -245,10 +243,8 @@ main:
    ASL
    CLC
    ADC   __local_main__1
-   STA   __local_main__0
-   LDA   #<__local_main__nested_arr
    CLC
-   ADC   __local_main__0
+   ADC   #<__local_main__nested_arr
    STA   __local_main__i_0
    BCC   .carry_inc@0
    INC   __local_main__5

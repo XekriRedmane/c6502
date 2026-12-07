@@ -358,7 +358,6 @@ f7:
    BNE   .carry_inc@0
    INC   __zpabi_mix__v_2
 .carry_inc@0:
-   AND   #$FF
    STA   __local_f7__p8_4
    LDA   __zpabi_mix__v_0
    STA   __local_f7__p8_1
@@ -857,12 +856,10 @@ main:
    JSR   fin1@run2
 .if_end@5:
    LDA   gs4+1
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
+   ASL
+   ROL
+   ROL
+   AND   #$03
    STA   gs4+1
    JSR   main@run0
    BEQ   .lnot_true@29

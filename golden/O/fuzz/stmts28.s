@@ -544,12 +544,10 @@ f22:
    CPX   #$02
    BCS   .loop@6_break
    LDA   __local_f22__l24
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
+   LSR
+   ROR
+   ROR
+   AND   #$C0
    STA   __local_f22__l24
    LDY   #$01
    LDA   (gp7),Y
@@ -737,10 +735,8 @@ main:
    JSR   fin0@run0
    LDY   #$00
    LDA   (gp7),Y
-   STA   __local_main__0
-   LDA   #$01
    CLC
-   ADC   __local_main__0
+   ADC   #$01
    STA   __local_main__2
    LDA   g2
    BEQ   .lnot_true@16

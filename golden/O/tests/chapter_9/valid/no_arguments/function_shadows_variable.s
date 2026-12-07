@@ -17,10 +17,8 @@ main:
    SUBROUTINE
 
    JSR   foo
-   STA   __local_main__1
-   LDA   #$03
    CLC
-   ADC   __local_main__1
+   ADC   #$03
    STA   __local_main__1
    TXA
    ADC   #$00

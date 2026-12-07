@@ -245,8 +245,7 @@ f16:
    LDA   HARGS+2
    AND   #$3F
    STA   z4
-   LDA   #$0C
-   ORA   z4
+   ORA   #$0C
    JSR   fin0@run0
    LDA   #$03
    STA   __local_f16__l18

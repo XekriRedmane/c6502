@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
@@ -39,10 +38,8 @@ main:
    LDA   #$00
    STA   a+1
    JSR   return_a
-   STA   __local_main__0
-   LDA   #$03
    CLC
-   ADC   __local_main__0
+   ADC   #$03
    BCC   .carry_inc@0
    INX
 .carry_inc@0:

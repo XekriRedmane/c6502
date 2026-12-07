@@ -335,7 +335,6 @@ target_while_loop_true:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
    ORA   #$10
    BEQ   .loop@2_break
    LDA   #$0A

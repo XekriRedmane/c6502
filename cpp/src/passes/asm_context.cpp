@@ -53,6 +53,14 @@ bool AsmContext::returns_nz(std::string_view name) const {
   return nz_returns != nullptr && nz_returns->find(name) != nz_returns->end();
 }
 
+const asdl::Int* AsmContext::fixed_address(std::string_view name) const {
+  if (fixed == nullptr) {
+    return nullptr;
+  }
+  const auto it = fixed->find(name);
+  return it == fixed->end() ? nullptr : &it->second;
+}
+
 AsmContext AsmContext::with_nz_returns(NameSet names) const {
   AsmContext out = *this;
   out.nz_returns = std::make_shared<const NameSet>(std::move(names));

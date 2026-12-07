@@ -406,9 +406,7 @@ f19:
    EOR   __local_f19__p20
    STA   g3
    LDA   #$00
-   AND   g3
    STA   g1
-   LDA   #$00
    STA   g1+1
    LDA   @13.s24
    EOR   #$FF
@@ -423,7 +421,6 @@ f19:
    LDA   __local_f19__l23
    AND   #$5A
    STA   __local_f19__l23
-   ADC   g1
    STA   gs6+5
    LDX   __local_f19__1
 .loop@11_continue:

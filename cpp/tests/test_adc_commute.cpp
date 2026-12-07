@@ -94,6 +94,19 @@ TEST_CASE("adc_commute reads mem in the operation and drops the load") {
     CHECK(run(sta(zp(0x80)) + lda(data("z")) + kClc + adc(zp(0x80)) + kRtsA) ==
           expect(sta(zp(0x80)) + kClc + adc(data("z")) + kRtsA));
   }
+  SUBCASE("a constant on the left, as in `16 + 2 * k`") {
+    CHECK(run(sta(zp(0x80)) + lda("Imm(16)") + kClc + adc(zp(0x80)) + sta(data("r"))) ==
+          expect(sta(zp(0x80)) + kClc + adc("Imm(16)") + sta(data("r"))));
+  }
+  SUBCASE("a constant on the left of ORA") {
+    CHECK(run(sta(zp(0x80)) + lda("Imm(128)") + or_(zp(0x80)) + sta(data("r"))) ==
+          expect(sta(zp(0x80)) + or_("Imm(128)") + sta(data("r"))));
+  }
+  SUBCASE("a label's high byte, with the CLC before its load") {
+    CHECK(run(sta(zp(0x80)) + kClc + lda("ImmLabelHigh(\"HGR\" 0)") + adc(zp(0x80)) +
+              sta(data("r"))) ==
+          expect(sta(zp(0x80)) + kClc + adc("ImmLabelHigh(\"HGR\" 0)") + sta(data("r"))));
+  }
 }
 
 TEST_CASE("adc_commute leaves other shapes alone") {
@@ -147,7 +160,9 @@ TEST_CASE("adc_commute reads X when X holds the byte added") {
     CHECK(run(text) == expect(text));
   }
   SUBCASE("but not when the byte is written") {
-    const string text = register_copy(sta(data("__local_f__t")));
+    // The byte is written with INC, because an STA there would make the
+    // window `STA t; LDA #17; CLC; ADC t`, which the first rewrite takes.
+    const string text = register_copy("Inc(" + data("__local_f__t") + ") ");
     CHECK(run(text) == expect(text));
   }
   SUBCASE("but not across a label") {

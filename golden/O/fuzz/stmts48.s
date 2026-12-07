@@ -606,8 +606,6 @@ f21:
    LDA   __local_f21__w27
    AND   #$03
    TAX
-   LDA   ga3,X
-   STA   ga3,X
 .default@13:
 .switch@8_break:
    INC   __local_f21__w27

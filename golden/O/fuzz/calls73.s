@@ -461,9 +461,7 @@ f2:
 .cmp_true@7:
    LDA   #$01
 .cmp_end@8:
-   STA   $80
-   LDA   #$03
-   AND   $80
+   AND   #$03
 
    ; epilogue
    PHA

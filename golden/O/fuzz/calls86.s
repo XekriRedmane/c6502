@@ -259,9 +259,7 @@ f0:
    SBC   __local_f0__0
    LDA   #$00
    ROL
-   STA   __local_f0__0
-   LDA   #$03
-   AND   __local_f0__0
+   AND   #$03
    STA   __local_f0__l0
    LDA   #$00
    STA   __local_f0__it_0

@@ -237,10 +237,8 @@ f7:
    STA   ga5+1
    LDA   #$01
    EOR   z3
-   STA   __local_f7__0
-   LDA   #$FF
    CLC
-   ADC   __local_f7__0
+   ADC   #$FF
    AND   #$07
    CMP   #$07
 .default@6:

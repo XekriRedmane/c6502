@@ -274,10 +274,8 @@ f7:
 .cmp_true@10:
    LDA   #$01
 .cmp_end@11:
-   STA   __local_f7__l12_1
-   LDA   #$7F
    CLC
-   ADC   __local_f7__l12_1
+   ADC   #$7F
    STA   @3.s13
    LDA   #$00
    ADC   #$00

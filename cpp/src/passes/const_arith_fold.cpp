@@ -24,6 +24,20 @@ std::optional<asdl::Int> imm_byte(const ir::Type_operand& op) {
   return std::nullopt;
 }
 
+// Returns the byte `op` holds when it is an immediate, or a half of the
+// address of an object in `ctx.fixed`.
+std::optional<asdl::Int> known_byte(const ir::Type_operand& op, const AsmContext& ctx) {
+  if (const auto* lo = as<ir::ImmLabelLow>(op)) {
+    const asdl::Int* addr = ctx.fixed_address(lo->name);
+    return addr != nullptr ? std::optional((*addr + lo->offset) & 0xFF) : std::nullopt;
+  }
+  if (const auto* hi = as<ir::ImmLabelHigh>(op)) {
+    const asdl::Int* addr = ctx.fixed_address(hi->name);
+    return addr != nullptr ? std::optional(((*addr + hi->offset) >> 8) & 0xFF) : std::nullopt;
+  }
+  return imm_byte(op);
+}
+
 ir::Mov load_a(ir::Type_operand src, const ir::Type_operand& dst) {
   return ir::Mov{.src = std::move(src), .dst = dst, .is_volatile = false};
 }
@@ -182,7 +196,8 @@ std::optional<std::vector<ir::Type_instruction>> shift_in_one(const InstrList& i
   return std::vector<ir::Type_instruction>{ir::SetCarry{}, ir::RotateLeft{.dst = shift->dst}};
 }
 
-bool is_carry_free_zero_add(const InstrList& instrs, const LabelMap& labels, std::size_t i) {
+bool is_carry_free_zero_add(const InstrList& instrs, const LabelMap& labels, std::size_t i,
+                            const AsmContext& ctx) {
   if (i + 1 >= instrs.size()) {
     return false;
   }
@@ -197,8 +212,19 @@ bool is_carry_free_zero_add(const InstrList& instrs, const LabelMap& labels, std
     src = &y->src;
     dst = &y->dst;
   }
-  if (src == nullptr || imm_byte(*src) != asdl::Int(0) || !is_reg_a(*dst)) {
+  if (src == nullptr || known_byte(*src, ctx) != asdl::Int(0) || !is_reg_a(*dst)) {
     return false;
+  }
+  // An add of a label's half to a constant just loaded into A stays,
+  // because `label_offset_fold` makes the sum the one operand
+  // `#<(label+k)`, through which later passes address the object
+  // directly.
+  if (!isa<ir::Imm>(*src) && i > 0) {
+    if (const auto* load = as<ir::Mov>(instrs[i - 1]);
+        load != nullptr && is_reg_a(load->dst) &&
+        isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(load->src)) {
+      return false;
+    }
   }
   if (isa<ir::Add>(op) != isa<ir::ClearCarry>(flag)) {
     return false;
@@ -240,16 +266,20 @@ std::optional<ir::Type_instruction> try_fold(const ir::Type_instruction& a,
   return std::nullopt;
 }
 
+// Returns whether `instr` is `ORA #$00` or `AND #$FF`, which leave A as
+// it is and set only N and Z.
+bool is_identity(const ir::Type_instruction& instr) {
+  if (const auto* x = as<ir::Or>(instr)) {
+    return isa<ir::Imm>(x->src) && is_reg_a(x->dst) && *imm_byte(x->src) == 0;
+  }
+  if (const auto* y = as<ir::And>(instr)) {
+    return isa<ir::Imm>(y->src) && is_reg_a(y->dst) && *imm_byte(y->src) == 0xFF;
+  }
+  return false;
+}
+
 bool is_identity_after_a_write(const ir::Type_instruction& a, const ir::Type_instruction& b) {
-  if (const auto* x = as<ir::Or>(b)) {
-    if (!(isa<ir::Imm>(x->src) && is_reg_a(x->dst) && *imm_byte(x->src) == 0)) {
-      return false;
-    }
-  } else if (const auto* y = as<ir::And>(b)) {
-    if (!(isa<ir::Imm>(y->src) && is_reg_a(y->dst) && *imm_byte(y->src) == 0xFF)) {
-      return false;
-    }
-  } else {
+  if (!is_identity(b)) {
     return false;
   }
   if (const auto* x = as<ir::Mov>(a)) return is_reg_a(x->dst);
@@ -262,22 +292,23 @@ bool is_identity_after_a_write(const ir::Type_instruction& a, const ir::Type_ins
 }
 
 std::optional<ir::Type_instruction> try_absorb_zero_load(const ir::Type_instruction& a,
-                                                         const ir::Type_instruction& b) {
+                                                         const ir::Type_instruction& b,
+                                                         const AsmContext& ctx) {
   const auto* load = as<ir::Mov>(a);
-  if (load == nullptr || !isa<ir::Imm>(load->src) || !is_reg_a(load->dst)) {
+  if (load == nullptr || !is_reg_a(load->dst)) {
     return std::nullopt;
   }
-  const asdl::Int c1 = *imm_byte(load->src);
-  if (const auto* x = as<ir::Or>(b); x && is_reg_a(x->dst) && c1 == 0) {
+  const std::optional<asdl::Int> c1 = known_byte(load->src, ctx);
+  if (const auto* x = as<ir::Or>(b); x && is_reg_a(x->dst) && c1 == asdl::Int(0)) {
     return load_a(x->src, load->dst);
   }
-  if (const auto* x = as<ir::And>(b); x && is_reg_a(x->dst) && c1 == 0xFF) {
+  if (const auto* x = as<ir::And>(b); x && is_reg_a(x->dst) && c1 == asdl::Int(0xFF)) {
     return load_a(x->src, load->dst);
   }
   return std::nullopt;
 }
 
-void rewrite_function(ir::Function& fn) {
+void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
   const InstrList& instrs = fn.instructions;
   const LabelMap labels(instrs);
   InstrList out;
@@ -298,7 +329,7 @@ void rewrite_function(ir::Function& fn) {
       i += 3;
       continue;
     }
-    if (is_carry_free_zero_add(instrs, labels, i)) {
+    if (is_carry_free_zero_add(instrs, labels, i, ctx)) {
       out.push_back(a);
       i += 2;
       continue;
@@ -322,9 +353,16 @@ void rewrite_function(ir::Function& fn) {
       i += 2;
       continue;
     }
-    if (auto absorbed = try_absorb_zero_load(a, b)) {
+    if (auto absorbed = try_absorb_zero_load(a, b, ctx)) {
       out.push_back(std::move(*absorbed));
       i += 2;
+      continue;
+    }
+    // An identity with N and Z dead after it goes even when it doesn't
+    // follow the write of A, as in `LDA lo,X; LDY hi,X; ORA #$00` from
+    // `lo | hi << 8`.
+    if (is_identity(a) && flags_dead_at(instrs, labels, i + 1)) {
+      i += 1;
       continue;
     }
     out.push_back(a);
@@ -339,10 +377,10 @@ void rewrite_function(ir::Function& fn) {
 
 }  // namespace
 
-asm_ast::Program apply_const_arith_fold(asm_ast::Program prog) {
+asm_ast::Program apply_const_arith_fold(asm_ast::Program prog, const AsmContext& ctx) {
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn);
+      rewrite_function(*fn, ctx);
     }
   }
   return prog;

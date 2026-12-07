@@ -103,9 +103,7 @@ check:
    STA   __local_check__fail_1
    SEC
    SBC   v5
-   STA   __local_check__r_3
-   LDA   #$BB
-   ORA   __local_check__r_3
+   ORA   #$BB
    CMP   #$BB
    BEQ   .if_end@1
    LDA   __local_check__fail_0

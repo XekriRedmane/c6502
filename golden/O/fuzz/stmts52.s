@@ -208,12 +208,10 @@ f7:
    ORA   #$05
    STA   __local_f7__6
    LDA   ga5+3
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
+   ASL
+   ROL
+   ROL
+   AND   #$03
    STA   ga5+3
    LDX   #$05
 .f7@reroll@0:
@@ -388,8 +386,6 @@ main:
 .main@rot@1:
    AND   #$03
    TAX
-   LDA   ga5,X
-   STA   ga5,X
    TYA
    EOR   #$01
    TAY

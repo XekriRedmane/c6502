@@ -314,12 +314,8 @@ hi_score_screen:
    ASL
    ASL
    STA   __local_hi_score_screen__1
-   LDA   #<HI_SCORES
-   CLC
-   ADC   __local_hi_score_screen__1
    STA   __local_hi_score_screen__3
    LDA   #>HI_SCORES
-   ADC   #$00
    STA   __local_hi_score_screen__2
    LDX   __local_hi_score_screen__1
    LDA   HI_SCORES+3,X
@@ -400,12 +396,8 @@ record_hi_score_data_to_disk:
    ASL
    ASL
    STA   __local_record_hi_score_data_to_disk__5
-   LDA   #<HI_SCORES
-   CLC
-   ADC   __local_record_hi_score_data_to_disk__5
    STA   __local_record_hi_score_data_to_disk__3
    LDA   #>HI_SCORES
-   ADC   #$00
    STA   __local_record_hi_score_data_to_disk__4
    LDX   __local_record_hi_score_data_to_disk__5
    LDA   HI_SCORES+3,X
@@ -435,7 +427,7 @@ record_hi_score_data_to_disk:
    ADC   __local_record_hi_score_data_to_disk__3
    STA   __local_record_hi_score_data_to_disk__0
    LDA   #$00
-   ADC   __local_record_hi_score_data_to_disk__4
+   ADC   #>HI_SCORES
    STA   __local_record_hi_score_data_to_disk__1
    LDY   #$04
    LDA   (__local_record_hi_score_data_to_disk__0),Y

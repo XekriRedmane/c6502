@@ -605,9 +605,8 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_kept_
       "  Function(\"f\" false [] [\n"
       "    Mov(Reg(X) Data(\"__local_f__t\" 0) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__t\" 0) false)\n"
-      "    Mov(Imm(17) Reg(A) false)\n"
       "    ClearCarry\n"
-      "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
+      "    Add(Imm(17) Reg(A))\n"
       "    Return(true false false)\n"
       "  ])\n"
       "])\n");

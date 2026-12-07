@@ -231,9 +231,7 @@ f9:
 
    TYA
    AND   #$5A
-   STA   __local_f9__p12
-   LDA   #$03
-   AND   __local_f9__p12
+   AND   #$03
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1

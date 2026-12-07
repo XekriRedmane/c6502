@@ -27,7 +27,6 @@ __local_npc_move_ai__best_score	EQU	$81
 __local_shop_buy_handler__1	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
-__local_display_shop__0	EQU	$82
 __local_npc_move_ai__dir	EQU	$82
 __local_shop_buy_handler__2	EQU	$82
 __local_display_shop__1	EQU	$83
@@ -1062,10 +1061,8 @@ display_shop:
    ADC   __local_display_shop__1
    CLC
    ADC   __local_display_shop__2
-   STA   __local_display_shop__0
-   LDA   #<SHOP_TABLE
    CLC
-   ADC   __local_display_shop__0
+   ADC   #<SHOP_TABLE
    STA   shop
    LDA   #>SHOP_TABLE
    ADC   #$00

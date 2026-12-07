@@ -134,9 +134,8 @@ f4:
 
    STA   __local_f4__p0_0
    STX   __local_f4__p0_1
-   LDA   #$FF
    CLC
-   ADC   __local_f4__p0_0
+   ADC   #$FF
    STA   __local_f4__2
    TXA
    ADC   #$7F

@@ -510,9 +510,8 @@ test_array_of_union_pointers:
    LDA   __local_test_array_of_union_pointers__i
    ASL
    STA   __local_test_array_of_union_pointers__6
-   LDA   #<__local_test_array_of_union_pointers__ptr_arr
    CLC
-   ADC   __local_test_array_of_union_pointers__6
+   ADC   #<__local_test_array_of_union_pointers__ptr_arr
    STA   __local_test_array_of_union_pointers__0
    LDA   #>__local_test_array_of_union_pointers__ptr_arr
    ADC   #$00

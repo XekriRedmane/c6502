@@ -264,9 +264,9 @@ std::string run_carry_recompute_drop(asm_ast::Program input, const AsmContext&,
   return asdl::dump(apply_carry_recompute_drop(std::move(input)));
 }
 
-std::string run_const_arith_fold(asm_ast::Program input, const AsmContext&,
+std::string run_const_arith_fold(asm_ast::Program input, const AsmContext& ctx,
                                  const json::Value&, const json::Value&) {
-  return asdl::dump(apply_const_arith_fold(std::move(input)));
+  return asdl::dump(apply_const_arith_fold(std::move(input), ctx));
 }
 
 std::string run_carry_return_tails(asm_ast::Program input, const AsmContext&,

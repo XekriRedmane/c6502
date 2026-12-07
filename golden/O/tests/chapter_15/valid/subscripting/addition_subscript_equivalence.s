@@ -117,24 +117,22 @@ main:
    JMP   .loop@0_start
 .lb_skip@0:
    LDA   x+412
-   STA   __local_main__8
    STA   __local_main__3
    LDA   x+413
-   STA   __local_main__7
    STA   __local_main__2
    LDA   x+414
-   STA   __local_main__6
    STA   __local_main__1
    LDA   x+415
-   CMP   x+415
+   STA   __local_main__0
+   CMP   __local_main__0
    BNE   .jcmp_skip@2
-   LDA   __local_main__6
+   LDA   __local_main__1
    CMP   __local_main__1
    BNE   .jcmp_skip@2
-   LDA   __local_main__7
+   LDA   __local_main__2
    CMP   __local_main__2
    BNE   .jcmp_skip@2
-   LDA   __local_main__8
+   LDA   __local_main__3
    CMP   __local_main__3
    BEQ   .if_end@0
 .jcmp_skip@2:

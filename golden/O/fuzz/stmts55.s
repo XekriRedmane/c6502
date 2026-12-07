@@ -314,10 +314,8 @@ f14:
 .loop@7_start:
    LDY   #$00
    LDA   (gp7),Y
-   STA   __zpabi_mix__v_0
-   LDA   #$06
    CLC
-   ADC   __zpabi_mix__v_0
+   ADC   #$06
    AND   #$07
    CMP   #$02
    BEQ   .case@9

@@ -608,11 +608,8 @@ main:
    JSR   f8
    LDA   g2
    AND   #$03
-   STA   __local_main__0
    STA   g2
    LDA   #$FF
-   ORA   __local_main__0
-   ORA   #$7F
    BEQ   .if_else@2
    LDA   ga5
    AND   #$81
@@ -622,7 +619,6 @@ main:
    LDA   #$00
    BEQ   .sx_done@17
 .if_else@2:
-   LDA   #$FF
    STA   ga5
    STA   z4
    BMI   .sx_neg@24

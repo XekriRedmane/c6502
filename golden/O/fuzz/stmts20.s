@@ -238,12 +238,10 @@ f10:
    STA   g1+1
    LDA   z6
    LDX   z6+1
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
+   LSR
+   ROR
+   ROR
+   AND   #$C0
    STA   gs8+3
    LDA   #$FF
    RTS

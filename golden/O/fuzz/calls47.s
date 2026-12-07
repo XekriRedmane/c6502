@@ -533,11 +533,7 @@ f2:
    LDA   #$03
    CMP   __local_f2__0
    LDA   __zpabi_f2__py
-   ADC   #$00
-   STA   __local_f2__p0_1
-   LDA   #$01
-   CLC
-   ADC   __local_f2__p0_1
+   ADC   #$01
    JSR   sfwd
    DC.B  $41, $00
    LDA   __local_f2__p0_0

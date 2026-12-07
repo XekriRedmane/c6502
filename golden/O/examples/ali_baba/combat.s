@@ -1073,10 +1073,8 @@ apply_damage:
 .cond_else@40:
    LDA   #$02
    JSR   random_in_range
-   STA   __local_apply_damage__damage
-   LDA   #$27
    CLC
-   ADC   __local_apply_damage__damage
+   ADC   #$27
 .cond_end@41:
    JSR   display_message
    LDX   #$00

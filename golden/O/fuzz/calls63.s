@@ -585,10 +585,8 @@ f4:
    STA   __local_f4__compound_literal_1
    LDA   __local_f4__l1
    EOR   __local_f4__compound_literal_1
-   STA   __local_f4__l1
-   LDA   #$FF
    CLC
-   ADC   __local_f4__l1
+   ADC   #$FF
    STA   __local_f4__0
    LDA   __local_f4__p1
    CMP   __zpabi_f4__p0_0

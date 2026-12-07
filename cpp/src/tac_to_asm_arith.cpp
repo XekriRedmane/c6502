@@ -281,11 +281,23 @@ Instrs inline_left_shift_7_mod_8(const ir::Type_operand& src_op, const ir::Type_
 //
 // A 1-byte shift runs in A instead, `LDA src; ASL A` x count; `STA dst`,
 // which is as many instructions and 3 cycles a step faster than `ASL` on
-// a zero-page byte.
+// a zero-page byte. A shift by 6 instead runs
+// `LSR A; ROR A; ROR A; AND #$C0`.
 Instrs inline_left_shift_const(const ir::Type_operand& src_op, const ir::Type_operand& dst_op,
                                int size, int count) {
   if (count % 8 == 7) {
     return inline_left_shift_7_mod_8(src_op, dst_op, size, count / 8);
+  }
+  if (size == 1 && count == 6) {
+    // `LSR A; ROR A; ROR A; AND #$C0` takes 5 bytes and 8 cycles, against
+    // 6 and 12 for six `ASL A`s. The LSR moves bit 0 into C, the RORs
+    // bring bits 0 and 1 to bits 6 and 7, and the AND clears the rest.
+    // The first step is a shift rather than a rotate, because a rotate
+    // makes the carry before it live, and a 16-bit increment just ahead
+    // of the shift then stays an `ADC` chain instead of becoming `INC`s.
+    Instrs steps{ir::LogicalShiftRight{.dst = reg_a()}, ir::RotateRight{.dst = reg_a()},
+                 ir::RotateRight{.dst = reg_a()}, ir::And{.src = imm(0xC0), .dst = reg_a()}};
+    return shift_byte_in_a(src_op, dst_op, steps);
   }
   if (size == 1) {
     return shift_byte_in_a(src_op, dst_op, repeat(ir::ArithmeticShiftLeft{.dst = reg_a()}, count));
@@ -448,11 +460,22 @@ Instrs inline_right_shift_to_byte(const ir::Type_operand& src_op, const ir::Type
 //
 // A 1-byte shift runs in A, as `LSR A` steps, or for a signed shift `CMP
 // #$80; ROR A` steps (the compare copies bit 7 into C, which the rotate
-// shifts back in).
+// shifts back in). An unsigned shift by 6 instead runs
+// `ASL A; ROL A; ROL A; AND #$03`.
 Instrs inline_right_shift_const(const ir::Type_operand& src_op, const ir::Type_operand& dst_op,
                                 int size, int count, bool is_signed) {
   if (count % 8 == 7) {
     return inline_right_shift_7_mod_8(src_op, dst_op, size, count / 8, is_signed);
+  }
+  if (size == 1 && count == 6 && !is_signed) {
+    // `ASL A; ROL A; ROL A; AND #$03` takes 5 bytes and 8 cycles, against
+    // 6 and 12 for six `LSR A`s. The ASL moves bit 7 into C, the ROLs
+    // bring bits 7 and 6 to bits 1 and 0, and the AND clears the rest.
+    // The first step is a shift for the reason given in
+    // `inline_left_shift_const`.
+    Instrs steps{ir::ArithmeticShiftLeft{.dst = reg_a()}, ir::RotateLeft{.dst = reg_a()},
+                 ir::RotateLeft{.dst = reg_a()}, ir::And{.src = imm(0x03), .dst = reg_a()}};
+    return shift_byte_in_a(src_op, dst_op, steps);
   }
   if (size == 1) {
     Instrs steps;

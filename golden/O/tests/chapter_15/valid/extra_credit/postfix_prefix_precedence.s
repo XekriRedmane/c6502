@@ -158,10 +158,8 @@ main:
    BPL   .loop@0_break
    LDA   __local_main__i_0
    ASL
-   STA   __local_main__0
-   LDA   #<__local_main__arr
    CLC
-   ADC   __local_main__0
+   ADC   #<__local_main__arr
    STA   __local_main__2
    LDA   #>__local_main__arr
    ADC   #$00

@@ -122,9 +122,8 @@ main:
    CLC
    ADC   __local_main__4
    STA   __local_main__i_0
-   LDA   #<__local_main__auto_array
    CLC
-   ADC   __local_main__i_0
+   ADC   #<__local_main__auto_array
    STA   __local_main__2
    LDA   #>__local_main__auto_array
    ADC   #$00

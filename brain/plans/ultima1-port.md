@@ -356,6 +356,30 @@ after kPoolRetries throws an InternalError (never hit). RP, returning
 a pointer in zero page from an extern function, needs an opt-in
 attribute.
 
+Open from the round 5 merges (7 Dec 2026): build_interference
+(interference.cpp) takes any `Call` to clobber the caller-saved zero
+page, though a runtime helper touches only HARGS and the registers, so
+a value live across `JSR umul8x8` moves to callee-saved bytes
+(golden/O/fuzz/calls22.s, +30). The `CLC`s of a Horner multiply (two
+per ×11 index) stay until a known upper bound of the shifted byte
+reaches carry_known. msg_print in engine_text.c reads its string with
+`(c = *text++)`, which breaks the self-contained inline_string rule;
+written as `for (; (c = *text) != 0; ++text)` with `*++text` for the
+escape, the main game drops the 55 helper bytes for about 9. walking_y
+could keep `INY` in a self-contained loop by adding Y to the pointer
+before the exit pushes. print_inline keeps `c` in a slot across the
+`ROM_MACHID` compare (8 bytes), and launch_intro sits in
+`.text.page1.over` because page one is 13 bytes short; u1system.ld's
+`.over` also still catches `__zp_init`, which now fits in the file.
+ROTATE's first form (replacing the entry `JMP` with `BEQ exit`) needs
+a "flags reflect A" check across the `STA n` (~3 per loop). SUBCMP
+leaves `hit`'s difference in two slots because the low byte is stored
+after the high. pick_key's return range would narrow two of rank 13's
+four leftover byte differences. Lode Runner's `sound_delay1` inner
+loop now crosses the $7D00 page (+19M cycles in `demo`), so delay
+loops may want an alignment rule. Under -O, `(NOREORDER)` keeps the
+compiler's order of a file's functions (docs/linker_scripts.md).
+
 Robert's decisions of 7 Dec 2026: build the self-contained inline_string
 callee (PLA/PLA at entry, PHA/PHA/RTS at exit, when the compiler proves
 the parameter sits on its NUL at every return), chosen by -O where it
@@ -364,7 +388,11 @@ argument on the attribute; system_launcher's page-one print_inline is
 the first user. Also build fall-through layout (round 4 feature 1),
 preserves_x/preserves_y on C functions (feature 3), and the restart
 builtin (feature 4). Features 2, 5, 6, 7 and round 5's tail call
-through a function pointer are not decided.
+through a function pointer are not decided. Built and merged:
+self-contained inline_string (`inline_string(self_contained)`), the
+fall-through layout, and the restart as `__c6502_reset_stack()` at the
+target's entry. Robert also decided that every byte product calls
+umul8x8. preserves_x/preserves_y is being built.
 
 C side (round 4): out_combat's aim struct at file scope (~20),
 coin_digit's text as inline_string (~5), mi_decode taking the line and

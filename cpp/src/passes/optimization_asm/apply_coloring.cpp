@@ -360,13 +360,14 @@ bool instr_breaks_transfer_chain(const ir::Type_instruction& instr, char dst_reg
 }
 
 // Returns whether index register `r` ('X' or 'Y') is dead at
-// `instrs[start]`: every path forward writes it before anything reads
-// it. The instructions are still in SSA form, and a Phi's copies happen
-// on the edges into its block, so the walk keeps the label of the block
-// it comes from and takes only that edge's argument. A copy of R into R
-// keeps the value that came in, a read, and any other argument written
-// to R is a write. `asm_liveness.x_dead_at` reads every argument, which
-// takes the `LDX #10` on one edge for a read of X on the other.
+// `instrs[start]`, that is, whether every path forward writes it before
+// anything reads it. The instructions are still in SSA form, and a Phi's
+// copies happen on the edges into its block, so the walk keeps the label
+// of the block it comes from and takes only that edge's argument. An
+// argument `Reg(R)` reads R, and when the Phi's destination is R, any
+// other argument writes it. `asm_liveness.x_dead_at` counts a `Reg(X)`
+// argument as a read on every edge, so an X that an `LDX #5` on one edge
+// writes for the Phi counts as a read of the X live on another edge.
 bool index_reg_dead_from(const InstrVec& instrs, const LabelMap& labels, std::size_t start,
                          char r) {
   const auto is_r = [&](const ir::Type_operand& op) {
@@ -406,7 +407,8 @@ bool index_reg_dead_from(const InstrVec& instrs, const LabelMap& labels, std::si
           }
         }
         if (source == nullptr) {
-          // An edge the walk can't name: any argument may be the copy.
+          // The walk can't tell which edge it came in on, so a `Reg(R)`
+          // argument on any edge counts as a read.
           for (const auto& a : phi->args) {
             if (is_r(std::get<ir::AsmPhiArg>(a).source)) {
               return false;
@@ -477,7 +479,7 @@ bool index_reg_dead_from(const InstrVec& instrs, const LabelMap& labels, std::si
 //
 // A chain with R != R' moves R' to R, and the value wanted in R is
 // already in R'. When `IndexedData` accesses indexed by R follow it
-// with no write of R, R', or A and no change of control flow between,
+// with no write of R or R' and no change of control flow between,
 // they are indexed by R' instead and the chain is dropped. When no
 // access is rewritten, the chain sets R up for some other use and
 // stays, since dropping it would leave R undefined there. So does a
@@ -513,9 +515,9 @@ InstrVec rewrite_redundant_transfers(const InstrVec& instrs) {
     InstrVec rewritten_run;
     bool any_rewritten = false;
     bool aborted = false;
-    // Whether the run ends at a write of R, after which R's old value is
-    // dead, or else the index in the original instructions where R has
-    // to be dead for the chain to go.
+    // `redefines_dst` is set when the run ends at a write of R, after
+    // which the R the chain set is dead. Otherwise `check_dead_at` is the
+    // index in `instrs` from which R has to be dead for the chain to go.
     bool redefines_dst = false;
     std::size_t check_dead_at = n;
     while (j < n) {
@@ -547,10 +549,10 @@ InstrVec rewrite_redundant_transfers(const InstrVec& instrs) {
       if (should_stop) {
         const ir::Type_operand* d = instr_destination(now);
         redefines_dst = d != nullptr && isa<ir::Reg>(*d) && reg_letter(*d) == chain->dst;
-        // A write of R' ends the run with the instructions after it still
-        // reading R, and a label, branch, or call leads to code that may.
-        // The stop itself is checked unless it was rewritten, since then
-        // it read R' and not R.
+        // The code after a write of R' may still read R, and so may the
+        // code that a label, branch, or call leads to. A stop that was
+        // rewritten reads R' and not R, so the walk starts after it, and
+        // otherwise at it.
         check_dead_at = rewritten ? j : j - 1;
         break;
       }

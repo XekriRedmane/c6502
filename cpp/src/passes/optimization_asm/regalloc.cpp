@@ -30,7 +30,9 @@
 // of the LDX / LDY / STX / STY / INX / DEX / CPX / CPY kind. The pass
 // before the coloring then tries X or Y for the eligible nodes with a
 // hint (typically a pseudo that feeds the index setup `Mov(P, A);
-// Mov(A, X|Y)` before an `IndexedData` access).
+// Mov(A, X|Y)` before an `IndexedData` access). Last, it offers X and
+// then Y to the eligible Phi destinations that `color_graph` collects in
+// `loop_values`.
 //
 // The hard constraints on a node colored to a register:
 //
@@ -306,8 +308,9 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
     }
     for (const auto& [bid, idx] : it->second) {
       const std::size_t at = liveness.cfg.blocks[static_cast<std::size_t>(bid)].begin + idx;
-      // A Phi's copies go at the ends of the predecessors, where the
-      // register has to be dead at the block's entry.
+      // A Phi's copies go at the ends of its predecessors, so for a Phi
+      // the register has to be dead from the block's entry, the Phi
+      // itself, and not only after it.
       const std::size_t from = asdl::isa<ir::Phi>(all[at]) ? at : at + 1;
       if (from >= all.size()) {
         continue;
@@ -477,16 +480,19 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
     }
   }
 
-  // Last, the values a loop carries round with no hint, such as an outer
-  // loop's counter that indexes nothing, go in X or else Y. Every use the
-  // eligibility allows is as short or shorter in a register: `LDX #k`
-  // for `LDA #k; STA M`, `TXA` for `LDA M`, `CPX` for `LDA M; CMP`, and
-  // `INX` for `INC M`.
+  // Last, the Phi destinations that `color_graph` collects in
+  // `loop_values` and that no earlier round pinned, such as an outer
+  // loop's counter that indexes nothing, go in X or else Y. Each use the
+  // eligibility allows is as short or shorter in a register. `LDX #k`
+  // replaces `LDA #k; STA M`, `TXA` replaces `LDA M`, `CPX` replaces
+  // `LDA M; CMP`, and `INX` replaces `INC M`. A peephole that fused a
+  // use with its neighbors no longer applies, though, and `LDA M; LSR;
+  // STA M` becomes `TXA; LSR; TAX` in place of `LSR M`.
   //
   // In a function with an address-taken local they go in X only. Such a
   // local takes a frame slot when its pool has no room for it, which
   // isn't known until after the coloring, and each access to the slot
-  // loads Y, so `compute_address_taken_assignments` refuses a coloring
+  // loads Y, so `compute_address_taken_assignments` throws on a coloring
   // that keeps a value in Y there (`stmts` seed 94138).
   for (const auto& name : by_priority(loop_values)) {
     if (hwreg_assignments.contains(name)) {
@@ -640,14 +646,16 @@ Coloring color_graph(const ir::Function& fn, const InterferenceGraph& graph,
     in_frame = *frame_names;
   }
   // The nodes of the Phis' destinations that `try_hwreg_assign` offers X
-  // and Y last: each Phi at a loop header (a block with a predecessor it
-  // dominates), which is a value a loop carries round, and each other
-  // Phi that joins computed values. Three kinds are better in A and are
-  // left out. A join of constants is a bool made from a compare, and in a
-  // register it keeps the jump threading after the coloring from
-  // branching on the compare itself. The others are the values only
-  // loaded into A and stored from A (`stays_in_a`) and the value a switch
-  // dispatches on (`dispatched`).
+  // and Y last. A Phi at a loop header (a block with a predecessor it
+  // dominates) holds a value the loop carries round, and any other Phi
+  // joins values after a branch. Some are left out because they do
+  // better in A. Away from a loop header, a join of constants is a bool
+  // made from a compare, and in a register it keeps the jump threading
+  // after the coloring from branching on the compare itself. The values
+  // only loaded into A and stored from A are left out away from a loop
+  // header (`stays_in_a`), and at one when A carries them into arithmetic
+  // (`stays_in_loop_a`). The value a switch dispatches on (`dispatched`)
+  // is left out everywhere.
   const auto resolve = [&](const std::string& name) {
     std::string cur = name;
     while (rep_map != nullptr) {
@@ -729,10 +737,10 @@ Coloring color_graph(const ir::Function& fn, const InterferenceGraph& graph,
     std::erase_if(stays_in_loop_a, [&](const std::string& n) { return !into_alu.contains(n); });
   }
   // The nodes compared with three or more constants, the value a switch
-  // dispatches on. In X its compares are `CPX`, which `apply_jump_tables`
-  // doesn't take, and a switch that would have had a table keeps its
-  // chain of compares (`turn` in examples/ali_baba/turn.c grew by 362
-  // bytes).
+  // dispatches on. In X its compares are `CPX`, and `apply_jump_tables`
+  // matches only compares of A, so a switch that would have had a table
+  // keeps its chain of compares. With the switch of `run_chain` in X,
+  // examples/ali_baba/turn.c grew by 362 bytes.
   NameSet dispatched;
   {
     std::map<std::string, int, std::less<>> compares;

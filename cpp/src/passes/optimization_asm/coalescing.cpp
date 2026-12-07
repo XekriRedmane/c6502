@@ -697,7 +697,8 @@ std::vector<std::vector<std::string>> sibling_copies(const ir::Function& fn,
 
 CoalesceResult coalesce_moves(const ir::Function& fn, InterferenceGraph& graph) {
   const auto pairs = move_related_pairs(fn);
-  // Before any merge takes a source's name out of the graph.
+  // Taken before any merge, since a source merged away leaves the graph
+  // and would then pass for a location outside it.
   const auto siblings = sibling_copies(fn, graph);
   // Every graph name's width, taken before any merge removes names from
   // the graph. The check at the level of bytes has to see every member
@@ -736,7 +737,6 @@ CoalesceResult coalesce_moves(const ir::Function& fn, InterferenceGraph& graph) 
   for (const auto& [src, dst] : carry_byte_pairs(fn)) {
     merger.coalesce(*src, *dst);
   }
-  // After every copy has taken its pair (see "Sibling copies" above).
   for (const auto& group : siblings) {
     for (std::size_t k = 1; k < group.size(); ++k) {
       const std::string a_rep = uf.find(group[0]);

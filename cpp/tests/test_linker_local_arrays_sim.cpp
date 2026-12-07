@@ -11,8 +11,8 @@ namespace c6502::suite {
 namespace {
 
 // `d[5]` is five of `fill`'s slots, and `d,Y` names only the first. The
-// linker dropped the other four as unused, and placed `helper`'s locals,
-// which `fill` calls while `d` is live, on `d[1]` and `d[2]`.
+// linker dropped the other four as unused, and placed the locals of
+// `helper`, which `fill` calls while `d` is live, on `d[1]` and `d[2]`.
 const std::string kSrc = R"c(
 #include <stdint.h>
 uint8_t out[8];

@@ -105,7 +105,7 @@ int main(void) {
   }
   // In `timers` the counter lives in X, and `--a[i]` reuses the `a[i]`
   // its test loaded into A, so the element is read once and written
-  // once in each pass.
+  // once on each trip round the loop.
   const std::string body = between(text, "timers:", "main:");
   CHECK(suite::contains(body, "DEX"));
   CHECK_FALSE(suite::contains(body, "__local_timers"));

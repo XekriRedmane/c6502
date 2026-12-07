@@ -815,13 +815,14 @@ void bind_extern_params(const LinkMetadata& merged, const std::vector<ExternMeta
 
 void drop_unused_locals(LinkMetadata& merged, const Objects& objects) {
   NameSet named;
-  // The locals reached beyond the byte their name gives: through their
-  // address, with an addend (`p+1`), or by an indexed or indirect
-  // instruction, which reads the opcode before the operand. A function's
-  // locals map to its bytes in order, so dropping an unnamed local behind
-  // one of these would move a byte that `digits,Y` or `(p),Y` reaches:
-  // `print_number` in examples/zork/numbers.c indexes `digits[5]`, whose
-  // last four bytes no relocation names.
+  // The locals reached beyond the byte their name gives, through their
+  // address, with an addend (`p+1`), or as the operand of an indexed or
+  // indirect instruction, which `reaches_beyond` tells from the opcode
+  // byte before the relocated operand. A function's locals map to its
+  // bytes in order, so dropping an unnamed local behind one of these
+  // would move a byte that `digits,Y` or `(p),Y` reaches. `print_number`
+  // in examples/zork/numbers.c indexes `digits[5]`, whose last four bytes
+  // no relocation names.
   NameSet addressed;
   const auto reaches_beyond = [](const elf::Section& s, const elf::Reloc& r) {
     if (r.type == elf::R_MOS_ADDR16_LO || r.type == elf::R_MOS_ADDR16_HI || r.addend != 0) {

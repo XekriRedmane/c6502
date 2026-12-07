@@ -76,9 +76,10 @@ TEST_CASE("slot_coalescing: multiply and divide") {
 
 // `main` keeps `l13` in its soft-stack frame, and its address goes to
 // `f8` through `LoadAddress(Frame(1), __local_main__0)`, which writes
-// the high byte into the next slot, `__local_main__1`. The pass took
-// `__local_main__1` for a copy of nothing into `f8`'s `pp10` slot and
-// renamed it, so `f8` got the address's low byte with a stale high byte
+// the high byte into the next slot, `__local_main__1`. The pass saw no
+// write of `__local_main__1`, took it for a byte copied into `f8`'s
+// `pp10` slot, and renamed it to that slot, so `f8` got the address's
+// low byte with a stale high byte
 // (`stmts` seed 84098).
 const std::string kLoadAddress = R"c(
 unsigned long long g1 = 256;

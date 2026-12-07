@@ -104,7 +104,7 @@ TEST_CASE("hwreg_pinning: a Phi's edge decides whether X is read after the run")
   // The run ends at the branch. On the path through L1 the Phi gets
   // `Imm(10)`, a write of X, and on the path through L2 the `LDX #5`
   // comes first, so X is dead and the chain goes, although the Phi's
-  // other argument is `Reg(X)`.
+  // argument from L2 is `Reg(X)`.
   const ir::Type_operand lo = ir::IndexedData{.name = "arr", .offset = 0, .index = ir::X{}};
   const ir::Type_operand t = ir::IndexedData{.name = "t", .offset = 0, .index = ir::X{}};
   const List in = {

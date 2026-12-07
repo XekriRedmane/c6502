@@ -1,6 +1,6 @@
 // The last round of `try_hwreg_assign`, which offers X and then Y to the
-// values loops carry round that no hint names
-// (`color_graph` in cpp/src/passes/optimization_asm/regalloc.cpp).
+// Phi destinations that `color_graph` collects in `loop_values`
+// (cpp/src/passes/optimization_asm/regalloc.cpp).
 #include <string>
 
 #include "compile_case.h"
@@ -19,8 +19,9 @@ std::string body_of(const std::string& text, const char* name) {
   return body;
 }
 
-// Ultima I's font_swap: the outer loop's counter `s` counts the eight
-// scanlines and indexes nothing, and stepped a zero-page byte.
+// Ultima I's font_swap. The outer loop's counter `s` counts the eight
+// scanlines and indexes nothing, and without the round it stepped a
+// zero-page byte.
 constexpr const char* kSwap = R"(#include <stdint.h>
 uint8_t MAPCHARS_BANK[8][128];
 uint8_t FONT_BANK[8][128];
@@ -84,8 +85,8 @@ TEST_CASE("regalloc: an outer loop's counter that indexes nothing goes in X") {
 }
 
 TEST_CASE("regalloc: a switch's value carried round a loop keeps its jump table") {
-  // In X, the switch's compares would be `CPX`, which the jump table
-  // doesn't take.
+  // In X, the switch's compares would be `CPX`, and `apply_jump_tables`
+  // matches only compares of A.
   const std::string body = body_of(suite::codegen(kDispatch, true), "run");
   CHECK(suite::contains(body, "PHA"));
   CHECK_FALSE(suite::contains(body, "CPX"));

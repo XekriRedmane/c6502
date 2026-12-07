@@ -15,8 +15,8 @@ using c6502::passes::InterferenceGraph;
 using c6502::passes::InterferenceNode;
 
 // Two pointers that two calls of `row` return in `row@ret`, each read
-// through and then dead before the next call, as in the loop of Lode
-// Runner's `compute_shifted_sprite`.
+// and then dead before the next call, as in the loop of Lode Runner's
+// `compute_shifted_sprite`.
 constexpr const char* kFunction =
     "Function(\"f\" true [] [\n"
     "  Call(\"row\" [] [] None)\n"

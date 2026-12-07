@@ -33,6 +33,21 @@ constexpr std::int64_t kExpected = ((3 * 3 + 7) * 3 + 16) * 3 + 1;
 
 }  // namespace
 
+TEST_CASE("shared_tails: functions in different sections don't share a tail") {
+  const std::string tail = "{ put(b); put(c); put(d); put(a); }\n";
+  const std::string head = "unsigned char a, b, c, d;\nvoid put(unsigned char x);\n";
+  // In one section the two functions share their tail.
+  CHECK(contains(codegen(head + "void boot(void) " + tail + "void run(void) " + tail,
+                         Pipeline::kOptimized),
+                 "@tail0:"));
+  // `boot` in a section of its own keeps its tail, which a linker script
+  // could otherwise leave `run` jumping into from another section.
+  CHECK_FALSE(contains(codegen(head + "[[c6502::section(\".boot\")]] void boot(void) " + tail +
+                                   "void run(void) " + tail,
+                               Pipeline::kOptimized),
+                       "@tail"));
+}
+
 TEST_CASE("shared_tails sim: a tail is shared and the program runs") {
   CHECK(contains(codegen(kSource, Pipeline::kOptimized), "@tail0:"));
   for (const bool optimize : {false, true}) {

@@ -17,9 +17,12 @@ namespace c6502::passes {
 // null. `slot_addrs` holds the addresses of the unit's `__zpabi_*` and
 // `__local_*` slots, whose bytes no `(zp),Y` pointer in a run may have.
 // Each function made is appended to `new_functions` when it isn't null.
+// `sections` gives each function's section (`function_section`), and
+// only functions of one section share a run.
 asm_ast::Program apply_outline_runs(asm_ast::Program prog,
                                     const NameSet* zp_names = nullptr,
                                     const std::set<asdl::Int>& slot_addrs = {},
-                                    std::vector<NewFunction>* new_functions = nullptr);
+                                    std::vector<NewFunction>* new_functions = nullptr,
+                                    const SectionInfos* sections = nullptr);
 
 }  // namespace c6502::passes

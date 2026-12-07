@@ -112,12 +112,25 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = expand_long_branches(std::move(prog));
   pass_order::ran("short_jumps");
   prog = apply_short_jumps(std::move(prog), promised, noreturn);
+  // The functions made so far go in their owners' sections.
+  SectionInfos sections = args.sections;
+  const auto place_new_functions = [&] {
+    for (const NewFunction& made : out.new_functions) {
+      if (const auto it = sections.find(made.owner);
+          it != sections.end() && !sections.contains(made.name)) {
+        SectionInfo info = it->second;
+        sections[made.name] = std::move(info);
+      }
+    }
+  };
+  place_new_functions();
   pass_order::ran("shared_tails");
   prog = apply_shared_tails(std::move(prog), &args.zp_names, args.slot_addrs,
-                            &out.new_functions);
+                            &out.new_functions, &sections);
+  place_new_functions();
   pass_order::ran("outline_runs");
   prog = apply_outline_runs(std::move(prog), &args.zp_names, args.slot_addrs,
-                            &out.new_functions);
+                            &out.new_functions, &sections);
   check_nz_returns(prog, promised, noreturn);
   check_inline_string_jumps(prog, args.abi);
   out.prog = std::move(prog);

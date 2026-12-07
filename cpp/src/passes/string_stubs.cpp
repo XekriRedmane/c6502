@@ -83,11 +83,6 @@ struct Group {
   std::vector<Site> sites;
 };
 
-std::string section_of(const SectionInfos& sections, const std::string& fn) {
-  const auto it = sections.find(fn);
-  return it != sections.end() && it->second.section ? *it->second.section : ".text";
-}
-
 std::string key_of(const std::string& section, const ir::Call& call) {
   std::string out = section;
   out += '\0';
@@ -107,7 +102,7 @@ asm_ast::Program apply_string_stubs(asm_ast::Program prog, const SectionInfos& s
     if (fn == nullptr) {
       continue;
     }
-    const std::string section = section_of(sections, fn->name);
+    const std::string section = function_section(&sections, fn->name);
     const auto& instrs = fn->instructions;
     for (std::size_t k = 0; k < instrs.size(); ++k) {
       const auto* call = as<ir::Call>(instrs[k]);

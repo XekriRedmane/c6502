@@ -33,7 +33,8 @@ struct RegionArgs {
   // `apply_outline_runs`.
   NameSet zp_names;
   std::set<asdl::Int> slot_addrs;
-  // The section of each function, for `apply_string_stubs`.
+  // The section of each function, for `apply_string_stubs`,
+  // `apply_shared_tails`, and `apply_outline_runs`.
   SectionInfos sections;
 };
 

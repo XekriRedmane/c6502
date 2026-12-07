@@ -27,6 +27,10 @@ struct SectionInfo {
 // with no entry has no symbol, as `__zp_init` has none.
 using SectionInfos = std::map<std::string, SectionInfo, std::less<>>;
 
+// Returns the section function `fn` goes in: the one `sections` names,
+// or `.text` when it names none or `sections` is null.
+std::string function_section(const SectionInfos* sections, const std::string& fn);
+
 // Returns an `ItemMeta` for each function and object of `prog`, in
 // order. A function goes in its named section or `.text`. An object goes
 // in its named section, or in `.rodata` when it is `const` or a string

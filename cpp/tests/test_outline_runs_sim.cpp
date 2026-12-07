@@ -59,6 +59,22 @@ TEST_CASE("outline_runs: outlined and runs") {
   }
 }
 
+TEST_CASE("outline_runs: functions in different sections don't share a run") {
+  // The three functions of kSrc share a run, but each in a section of
+  // its own keeps it, since a linker script could place or load the
+  // sections apart.
+  std::string src = kSrc;
+  for (const char* f : {"f1", "f2", "f3"}) {
+    const std::string decl = std::string("void ") + f + "(void)";
+    src.replace(src.find(decl), decl.size(),
+                std::string("[[c6502::section(\".") + f + "\")]] " + decl);
+  }
+  Options text_options;
+  text_options.optimize = true;
+  text_options.inline_calls = false;
+  CHECK_FALSE(contains(codegen(src, text_options), "@run"));
+}
+
 TEST_CASE("outline_runs: linked program runs") {
   TempDir tmp;
   const std::string obj = tmp.file("a.o");

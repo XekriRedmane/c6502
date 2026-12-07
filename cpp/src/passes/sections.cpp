@@ -4,6 +4,14 @@ namespace c6502::passes {
 
 namespace ir = ::c6502::asm_ast;
 
+std::string function_section(const SectionInfos* sections, const std::string& fn) {
+  if (sections == nullptr) {
+    return ".text";
+  }
+  const auto it = sections->find(fn);
+  return it != sections->end() && it->second.section ? *it->second.section : ".text";
+}
+
 std::vector<ItemMeta> section_items(const asm_ast::Program& prog, const SectionInfos& symbols) {
   std::vector<ItemMeta> out;
   for (const auto& tl : prog.top_level) {

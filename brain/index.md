@@ -30,6 +30,7 @@
 - [[codebase/tac-loop-shapes]]
 - [[codebase/type-checker-rechecks]]
 - [[codebase/user-docs]]
+- [[codebase/walking-pointer-loops]]
 - [[codebase/worktree-guard]]
 
 ## Plans

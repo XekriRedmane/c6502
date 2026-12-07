@@ -19,6 +19,7 @@
 - [[codebase/msvc-int128-alignment]]
 - [[codebase/parallel-agents]]
 - [[codebase/partial-commits]]
+- [[codebase/peephole-convergence]]
 - [[codebase/pointer-loads]]
 - [[codebase/reducing-ir-check-failures]]
 - [[codebase/runtime-helpers]]

@@ -20,6 +20,10 @@ doesn't show.
   `round_trip_load_drop` and `asm_dead_store` have reduced the routing
   through temporaries to a plain `STA M`. Run earlier, it rewrites to
   `STX __local; LDA __local; STA M`, which no later pass simplifies.
+- `carry_compare` runs after `dead_a_arith` in each sweep. Run before
+  it, it turns the subtract that starts a dead multi-byte compare into
+  a `CMP`, which `dead_a_arith` keeps, and the chain after it then
+  stays too.
 - `carry_known` runs after the third peephole fixed point, because
   `transfer_pm1_store` and `cmp_sbc_fusion` match a `SEC` / `CLC` that
   it would drop.

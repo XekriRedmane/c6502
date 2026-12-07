@@ -1,6 +1,6 @@
 // Moves code out from between a branch and its target, so that the
-// branch reaches and `expand_long_branches` doesn't turn it into a
-// branch over a `JMP`, 5 bytes in place of 2.
+// branch reaches its target and `expand_long_branches` doesn't turn it
+// into a branch over a `JMP`, 5 bytes in place of 2.
 //
 // A run is a stretch of a function that starts at a label after an
 // instruction that doesn't fall through (`JMP`, `RTS`, a `Ret`, or a
@@ -10,34 +10,35 @@
 // into the code after it isn't a run, since moving it would need a
 // `JMP` added at its end.
 //
-// The pass makes one of two moves wherever that makes the function
-// smaller once its long branches are expanded, and repeats while a move
-// does. It moves a run to the end of its function, out of the way of
-// the branches across it. Or it moves the run that starts at a long
-// branch's target to just after the branch, and the branch, now on the
-// opposite condition, goes to the code that followed it.
+// Each round, the pass makes whichever single move leaves the function
+// smallest once its long branches are expanded, and it stops when no
+// move makes the function smaller. One kind of move takes a run to the
+// end of its function, out of the way of the branches across it. The
+// other takes the run that starts at a long branch's target to just
+// after the branch, and the branch, now on the opposite condition, goes
+// to the code that followed it.
 //
+//     before              after
 //     BNE .far            BEQ .next
 //     <code>              .far: <run>   ; ends in JMP or RTS
 //     JMP ...             .next: <code>
 //     .far: <run>         JMP ...
 //
-// The run is then entered by falling out of the branch, with the flags
-// that taking the old branch gave it.
+// Each candidate is measured on the whole function. The measure counts
+// the branches that the move brings within reach, the branches into and
+// out of the run that it puts out of reach, and a `JMP` that is dropped
+// because the move puts its label right after it. The sizes and the
+// reach are those that `expand_long_branches` uses, so a function never
+// grows.
 //
-// Each candidate is measured on the whole function, which counts the
-// branch it brings within reach, the branches into and out of the run
-// that it puts out of reach, and a `JMP` to the label that the move
-// puts right after it, which goes. The sizes are those that
-// `expand_long_branches` measures, and so is the reach, so a function
-// never grows.
-//
-// Apart from that `JMP`, a move changes no instruction that runs. The
-// branches it brings within reach run as one instruction where they
-// ran as two, a pulled-in run is reached by a branch not taken, and
-// the code that moves may cross pages where it didn't. Every way into a
-// run is a way that was there before, so each of its instructions sees
-// the flags it saw before.
+// Apart from that dropped `JMP`, the instructions that run are those
+// that ran after `expand_long_branches`, less the `JMP` of each branch
+// brought within reach. A pulled-in run is entered by falling out of
+// the inverted branch, with the flags that taking the old branch gave
+// it. Every other way into a run was there before the move, so each of
+// the run's instructions sees the flags it saw before. Code that moves
+// may cross a page boundary where it didn't, which changes its cycle
+// count.
 #include "passes/reach_layout.h"
 
 #include <cstddef>
@@ -63,9 +64,11 @@ using ::c6502::asdl::isa;
 
 using Instructions = std::vector<ir::Type_instruction>;
 
-// The most runs that start at one label and are tried, counted by the
-// instructions that don't fall through. A longer run is moved as
-// several shorter ones when each move helps by itself.
+// The most candidate runs tried from one starting label. The candidates
+// end at successive instructions that don't fall through, so no run
+// tried holds more than this many of them. A longer run moves in
+// pieces, and only when each piece's move makes the function smaller by
+// itself.
 constexpr std::size_t kMaxRunEnds = 8;
 
 // What the measure needs of one instruction. `label` is the label's
@@ -172,8 +175,8 @@ struct Measure {
 };
 
 // Returns the size of the function with its instructions in `order`,
-// once each jump to the next label is dropped and each branch out of
-// reach is expanded. The expansion repeats as `expand_long_branches`
+// and the branches still out of reach, once each jump to the next label
+// is dropped and each branch out of reach is expanded. The expansion repeats as `expand_long_branches`
 // does, because each one moves the code after it 3 bytes further.
 //
 // The size leaves out each tail-call stub that `apply_short_jumps`
@@ -312,12 +315,8 @@ std::string fresh_label(const Instructions& instrs, const std::string& fn_name) 
   }
 }
 
-// Returns the instructions that the smallest single move makes, or none
-// when no move makes the function smaller. A move takes a run to the
-// end of the function, or pulls the run that starts at a branch's target
-// in after the branch, which then tests the opposite condition and goes
-// to the code that followed it. The pulled run is reached by falling
-// out of the branch with the flags that the taken branch gave it.
+// Returns the instructions after the single move that leaves the
+// function smallest, or none when no move makes it smaller.
 std::optional<Instructions> best_move(const Instructions& instrs, const Layout& fn,
                                       const std::string& fn_name) {
   const std::size_t m = fn.items.size();
@@ -332,7 +331,8 @@ std::optional<Instructions> best_move(const Instructions& instrs, const Layout& 
   if (now.long_branches.empty()) {
     return std::nullopt;
   }
-  // A run can only help a branch whose span it overlaps.
+  // Moving a run shortens a branch's span only when the run overlaps
+  // that span.
   const auto overlaps = [&](std::size_t i, std::size_t j) {
     for (const auto& [b, t] : now.long_branches) {
       const std::size_t lo = b < t ? b : t;

@@ -285,8 +285,8 @@ TEST_CASE("reach_layout moves code that only jumps reach out of a branch's way")
     return out;
   };
   SUBCASE("a run between a branch and its target goes to the end") {
-    // `BEQ .far` is 152 bytes short of `.far` with the 151 bytes of
-    // `.body` in the way.
+    // `BEQ .far` has a displacement of 154 with the 151 bytes of `.body`
+    // in the way, and 3 without them.
     const auto in = function(R"(Branch(EQ ".far") Branch(NE ".body") Return(false false false)
       Label(".body") )" + stores(30) + R"(Return(false false false)
       Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false))");
@@ -317,8 +317,9 @@ TEST_CASE("reach_layout moves code that only jumps reach out of a branch's way")
     CHECK(dump(apply_reach_layout(in)) == dump(want));
   }
   SUBCASE("a tail-call stub at the target stays") {
-    // `apply_short_jumps` sends the expanded branch's `JMP` to `f` and
-    // drops the stub, which costs as much as pulling the stub in.
+    // `apply_short_jumps` sends the expanded branch's `JMP` to
+    // `internal_error` and drops the stub, so leaving the stub in place
+    // costs as much as pulling it in.
     const auto in = function(R"(Branch(CS ".default") )" + stores(30) + R"(Return(false false false)
       Label(".default") Jump("internal_error" []))");
     CHECK(dump(apply_reach_layout(in)) == dump(in));

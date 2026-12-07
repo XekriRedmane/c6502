@@ -376,12 +376,10 @@ f23:
    LDA   #$7F
    STA   __local_f23__l29+1
    LDA   z5
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
+   LSR
+   ROR
+   ROR
+   AND   #$C0
    STA   z5
    LDA   z3
    STA   __local_f23__2

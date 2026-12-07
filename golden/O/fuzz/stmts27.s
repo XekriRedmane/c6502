@@ -254,12 +254,10 @@ f14:
    BEQ   .if_end@2
    LDY   #$00
    LDA   (gp6),Y
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
+   LSR
+   ROR
+   ROR
+   AND   #$C0
    STA   (gp6),Y
    LDA   __local_f14__l16
    LDX   __local_f14__4

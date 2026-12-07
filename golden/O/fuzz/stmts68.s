@@ -384,12 +384,10 @@ f9:
    JMP   .loop@1_continue
 .loop@1_break:
    LDA   g3
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
+   ASL
+   ROL
+   ROL
+   AND   #$03
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9

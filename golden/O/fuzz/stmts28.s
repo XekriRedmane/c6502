@@ -544,12 +544,10 @@ f22:
    CPX   #$02
    BCS   .loop@6_break
    LDA   __local_f22__l24
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
+   LSR
+   ROR
+   ROR
+   AND   #$C0
    STA   __local_f22__l24
    LDY   #$01
    LDA   (gp7),Y

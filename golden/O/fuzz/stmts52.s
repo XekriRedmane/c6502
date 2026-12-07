@@ -208,12 +208,10 @@ f7:
    ORA   #$05
    STA   __local_f7__6
    LDA   ga5+3
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
+   ASL
+   ROL
+   ROL
+   AND   #$03
    STA   ga5+3
    LDA   z4
    STA   HARGS

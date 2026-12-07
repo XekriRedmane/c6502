@@ -803,12 +803,10 @@ f29:
    JSR   f12@run0
    JSR   fin0@run1
    LDA   g1
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
+   LSR
+   ROR
+   ROR
+   AND   #$C0
    STA   __local_f29__0
    STA   g1
    BMI   .sx_neg@24

@@ -25,6 +25,28 @@ unsigned int main(void) { return f(0x1234u); }
   CHECK(run(src, Pipeline::kOptimized).return_int() == 0x2468);
 }
 
+TEST_CASE("inline_shift_direct: a byte shifted by 6 rotates three times") {
+  // `x << 6` is `LSR A; ROR A; ROR A; AND #$C0`, and `x >> 6` is `ASL
+  // A; ROL A; ROL A; AND #$03`.
+  std::string src = R"c(unsigned char hi(unsigned char x) { return x << 6; }
+unsigned char lo(unsigned char x) { return x >> 6; }
+unsigned int main(void) {
+    unsigned int sum = 0;
+    for (unsigned char i = 0; i < 250; i += 7) sum = sum * 3 + hi(i) + lo(i + 1);
+    return sum;
+}
+)c";
+  unsigned int sum = 0;
+  for (unsigned i = 0; i < 250; i += 7) {
+    sum = (sum * 3 + ((i << 6) & 0xFF) + (((i + 1) & 0xFF) >> 6)) & 0xFFFF;
+  }
+  CHECK(run(src, Pipeline::kUnoptimized).return_int() == sum);
+  CHECK(run(src, Pipeline::kOptimized).return_int() == sum);
+  const std::string text = codegen(src, true);
+  CHECK(contains(text, "AND   #$C0"));
+  CHECK(contains(text, "AND   #$03"));
+}
+
 TEST_CASE("inline_shift_direct: int16 lsr signed") {
   std::string src = R"c(int f(int x) { x >>= 1; return x; }
 int main(void) { return f(-5); }

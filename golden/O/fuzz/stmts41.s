@@ -319,12 +319,10 @@ f14:
    SUBROUTINE
 
    LDA   ga4+2
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
+   LSR
+   ROR
+   ROR
+   AND   #$C0
    STA   ga4+2
    LSR   gs5+6
    ROR   gs5+5

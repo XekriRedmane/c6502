@@ -860,12 +860,10 @@ main:
    JSR   fin1@run2
 .if_end@5:
    LDA   gs4+1
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
+   ASL
+   ROL
+   ROL
+   AND   #$03
    STA   gs4+1
    JSR   main@run0
    BEQ   .lnot_true@29

@@ -732,12 +732,10 @@ main:
    JMP   .sink@0
 .case@9:
    LDA   g3
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
+   LSR
+   ROR
+   ROR
+   AND   #$C0
    STA   g3
    LDA   z4
    LSR

@@ -498,12 +498,10 @@ main:
    JSR   f13@run1
    LDY   #$00
    LDA   (DPTR),Y
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
+   LSR
+   ROR
+   ROR
+   AND   #$C0
    STA   (DPTR),Y
    LDA   #$00
    STA   __zpabi_mix__v_0

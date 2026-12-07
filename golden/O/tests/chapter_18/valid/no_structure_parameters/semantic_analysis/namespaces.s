@@ -43,7 +43,6 @@ test_shared_member_names:
    CMP   #$08
    BNE   .test_shared_member_names@jthread@0
    TYA
-   BNE   .test_shared_member_names@jthread@0
    BEQ   .if_end@2
 .test_shared_member_names@jthread@0:
    JMP   test_shared_member_names@tail1

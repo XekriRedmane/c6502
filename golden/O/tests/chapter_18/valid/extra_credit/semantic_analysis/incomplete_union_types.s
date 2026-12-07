@@ -59,7 +59,6 @@ test_block_scope_forward_decl:
    CMP   #$1F
    BNE   .test_block_scope_forward_decl@jthread@0
    LDA   #$00
-   BNE   .test_block_scope_forward_decl@jthread@0
    BEQ   .if_end@2
 .test_block_scope_forward_decl@jthread@0:
    LDX   #$00

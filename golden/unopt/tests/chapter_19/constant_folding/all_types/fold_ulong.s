@@ -895,9 +895,7 @@ target_eq:
 
    LDA   #$FF
    CMP   #$FF
-   BNE   .thread@0
    BEQ   .cmp_true@2
-.thread@0:
    LDA   #$00
    JMP   .cmp_end@3
 .cmp_true@2:

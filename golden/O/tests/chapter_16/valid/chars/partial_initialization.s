@@ -73,7 +73,6 @@ main:
    CMP   #$04
    BNE   .main@jthread@11
    LDA   #$00
-   BNE   .main@jthread@11
    BEQ   .if_end@27
 .main@jthread@11:
    LDX   #$00

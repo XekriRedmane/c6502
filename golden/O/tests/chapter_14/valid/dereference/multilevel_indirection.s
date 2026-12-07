@@ -33,7 +33,6 @@ main:
    CMP   #$24
    BNE   .jcmp_skip@0
    LDA   #$00
-   BNE   .jcmp_skip@0
    BEQ   .vthread@0
 .jcmp_skip@0:
    LDX   #$00
@@ -48,7 +47,6 @@ main:
    CMP   #$24
    BNE   .jcmp_skip@1
    TYA
-   BNE   .jcmp_skip@1
    BEQ   .if_end@1
 .jcmp_skip@1:
    LDX   #$00
@@ -144,7 +142,6 @@ main:
    CMP   #$14
    BNE   .jcmp_skip@7
    LDA   __local_main__d+5
-   BNE   .jcmp_skip@7
    BEQ   .if_end@7
 .jcmp_skip@7:
    LDX   #$00
@@ -159,7 +156,6 @@ main:
    CMP   #$14
    BNE   .jcmp_skip@8
    LDA   __local_main__2
-   BNE   .jcmp_skip@8
    BEQ   .if_end@9
 .jcmp_skip@8:
    LDX   #$00

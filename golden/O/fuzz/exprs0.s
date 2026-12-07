@@ -141,9 +141,7 @@ check:
    STA   __local_check__fail_1
    LDY   #$FF
    CPY   #$FF
-   BNE   .jcmp_skip@7
    BEQ   .if_end@6
-.jcmp_skip@7:
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0

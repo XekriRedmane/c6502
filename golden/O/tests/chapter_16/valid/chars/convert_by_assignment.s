@@ -534,9 +534,7 @@ main:
    RTS
 .if_end@29:
    LDY   #$00
-   BNE   .main@jthread@7
    BEQ   .if_end@34
-.main@jthread@7:
    LDX   #$00
    LDA   #$13
    RTS

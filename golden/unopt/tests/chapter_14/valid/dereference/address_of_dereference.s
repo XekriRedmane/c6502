@@ -31,9 +31,7 @@ main:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@0
    BEQ   .cmp_end@1
-.cmp_true@0:
    LDA   #$01
 .cmp_end@1:
    INY

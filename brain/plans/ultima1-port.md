@@ -362,10 +362,7 @@ page, though a runtime helper touches only HARGS and the registers, so
 a value live across `JSR umul8x8` moves to callee-saved bytes
 (golden/O/fuzz/calls22.s, +30). The `CLC`s of a Horner multiply (two
 per ×11 index) stay until a known upper bound of the shifted byte
-reaches carry_known. msg_print in engine_text.c reads its string with
-`(c = *text++)`, which breaks the self-contained inline_string rule;
-written as `for (; (c = *text) != 0; ++text)` with `*++text` for the
-escape, the main game drops the 55 helper bytes for about 9. walking_y
+reaches carry_known. walking_y
 could keep `INY` in a self-contained loop by adding Y to the pointer
 before the exit pushes. print_inline keeps `c` in a slot across the
 `ROM_MACHID` compare (8 bytes), and launch_intro sits in

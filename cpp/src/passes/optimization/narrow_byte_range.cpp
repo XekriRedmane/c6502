@@ -34,7 +34,10 @@ bool is_volatile(const c99::Type_data_type& t) {
 
 std::optional<asdl::Int> constant_value(const ir::Type_val& v) {
   const auto* c = std::get_if<ir::Constant>(&v);
-  return c != nullptr ? bit_precise::raw_value(c->const_) : std::nullopt;
+  if (c == nullptr || !bit_precise::raw_value(c->const_)) {
+    return std::nullopt;
+  }
+  return bit_precise::const_value(c->const_);
 }
 
 struct Site {

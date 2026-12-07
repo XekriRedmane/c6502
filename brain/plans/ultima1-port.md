@@ -373,8 +373,9 @@ a "flags reflect A" check across the `STA n` (~3 per loop). SUBCMP
 leaves `hit`'s difference in two slots because the low byte is stored
 after the high. pick_key's return range would narrow two of rank 13's
 four leftover byte differences. Lode Runner's `sound_delay1` inner
-loop now crosses the $7D00 page (+19M cycles in `demo`), so delay
-loops may want an alignment rule. Under -O, `(NOREORDER)` keeps the
+loop now crosses the $7D00 page (+19M cycles in `demo`); Robert
+decided on 7 Dec 2026 that a `[[c6502::keep]]` loop must not cross a
+page, and an agent is building that. Under -O, `(NOREORDER)` keeps the
 compiler's order of a file's functions (docs/linker_scripts.md).
 
 Robert's decisions of 7 Dec 2026: build the self-contained inline_string

@@ -1823,7 +1823,6 @@ main:
    ROR
    DEY
    STA   (FP),Y
-   AND   #$FF
    LDY   #$47
    STA   (FP),Y
    LDY   #$45

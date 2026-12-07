@@ -596,7 +596,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=buffer_char
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3561a9f9ff01010b26b1a8e47d4e1e86095d33cef547e0b8b264ce802dcd1020 67228
+file unit.o sha256 691d6d56f7b1c0f3661b29409143460f097ac244d623733e1a49c289aad3f298 67212
 end
 job examples/zork/disk.c
 run ["c6502", "examples/zork/disk.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -14720,9 +14720,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `asl64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=asl64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 d83f7e1d07d7c738d0ec7e33dc81f34ad3c9dfa5a523a59343f42baf2b53fca1 11732
+file prog_t sha256 a6462d10a8f2b7dff3e7c73637763dabad05560e4f6d3e8c27c280965cb440e2 11732
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 fc807b1eae10bd8e820d8dfe69e625826968522286ce257043e94aaa9ac43d37 39016
+file unit.o sha256 e129f66e4a2a2a518f8713cfb6c760467d30f4594dcec230dd7cdb2f5b6d7113 39000
 end
 job golden/fuzz/stmts36.c
 run ["c6502", "golden/fuzz/stmts36.c", "-c", "-O", "-o", "unit.o"]
@@ -15499,10 +15499,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 a1cd5a791ba4f28057b958f0b90b589f28171551551811d2b5bd17325d4116e6 5976
-file prog_t sha256 11bf13ac3398606d9e8c5ed315623c74cfc1a12df9d5f511c5c886e10d2c4578 7692
+file prog sha256 ef134aae6f7950a29f9a1142dc0b16280d022f46b77131268eee6e7a62fd7d3e 5976
+file prog_t sha256 28a4e16f7d0328d242e55ee8b6678618c2b5ee6c020aa3e8264a52e8ac27ddd5 7692
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 af994e4281916b58db4535f3f4482558c4ac23ddbcadfad4d8e839b24bc41872 23564
+file unit.o sha256 8d1e2ca155feb82fee1c94a2d4518e2b3c5997a9670b6032fb6bdca463db91e7 23548
 end
 job golden/fuzz/stmts96.c
 run ["c6502", "golden/fuzz/stmts96.c", "-c", "-O", "-o", "unit.o"]
@@ -15512,10 +15512,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 352c0af2667635760caebd35c1035ed5f04caf76bc01ffce0fef35358029ad79 6356
-file prog_t sha256 96300a26f981d37211172f8d9277a3af3fd95387a4e2198943c88fbc2832c4eb 8072
+file prog sha256 a1d5927808dc7567472f3e131bfd5f15265da356019e618a811260e2470f4a45 6352
+file prog_t sha256 e122d4339f5a7eb3cbc80d0de9efeebe3d5df3231ba120b74bb884013a002fcf 8072
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 56ecf1d22737256a36f88104c3851706faa3724c83a75a2af9495f629549cbc2 23192
+file unit.o sha256 2824ed7e6dc2363ccdabd2473d1719a3ab441e8657a0560eb95b009607b6523d 23176
 end
 job golden/fuzz/stmts97.c
 run ["c6502", "golden/fuzz/stmts97.c", "-c", "-O", "-o", "unit.o"]
@@ -16241,9 +16241,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `asr64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=asr64=0x9000", "--defsym=mul64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 cc6e98bba5ebf94962eda29c2a02a171738babfaa41554265fc9753a5fddff31 7652
+file prog_t sha256 d8d2e66139d9d2226c7706f3467a54998ef1d870df4487e370617340b5ec1c64 7648
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 40d821def03691915a1f40a4af0b98a074283fd3b14599962bd80695fc4b5065 18164
+file unit.o sha256 43c3029dcc1dad11b9daae0f29f664c0abb7b5c1d29ddc483e2366c63879e613 18148
 end
 job golden/fuzz/calls53.c
 run ["c6502", "golden/fuzz/calls53.c", "-c", "-O", "-o", "unit.o"]

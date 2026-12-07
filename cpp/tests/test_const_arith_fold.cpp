@@ -41,6 +41,17 @@ TEST_CASE("const_arith_fold drops an identity operation after a write of A") {
   check_kept("Compare(Reg(A) " + imm(5) + ") Or(" + imm(0) + " Reg(A))");
 }
 
+TEST_CASE("const_arith_fold drops an identity operation whose N and Z are dead") {
+  // `lo[s] | hi[s] << 8`, with the high byte loaded into Y between.
+  const std::string head = kLdaM + R"(Mov(Data("h" 0) Reg(Y) false) )";
+  const std::string add = R"(ClearCarry Add(Data("n" 0) Reg(A)) )";
+  CHECK(run(head + "Or(" + imm(0) + " Reg(A)) " + add + kRetA) == expect(head + add + kRetA));
+  CHECK(run(head + "And(" + imm(0xFF) + " Reg(A)) " + add + kRetA) ==
+        expect(head + add + kRetA));
+  // A branch on Z reads them.
+  check_kept(head + "Or(" + imm(0) + R"( Reg(A)) Branch(EQ ".t") Label(".t") )" + kRetA);
+}
+
 TEST_CASE("const_arith_fold absorbs a load of the operation's identity") {
   CHECK(run(lda(0) + "Or(" + kM + " Reg(A))") == expect(kLdaM));
   CHECK(run(lda(0xFF) + "And(" + kM + " Reg(A))") == expect(kLdaM));

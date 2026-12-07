@@ -1180,7 +1180,6 @@ do_var:
    JSR   push
    LDA   Z_PC+1
    LDX   Z_PC+2
-   ORA   #$00
    JSR   push
    LDA   #$00
    STA   ZCODE_PAGE_VALID

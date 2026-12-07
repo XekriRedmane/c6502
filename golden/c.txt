@@ -7911,10 +7911,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 02c41ca5bbb7cec5b33d5ce9ee6620c6e17d42df4dc84b6e50e4dcc7ae680bf2 4532
-file prog_t sha256 5e737a5f9ec7b5b4df27c8fd366bd9c6f4bdfd2d763bc8e318ed35588e6db1c6 6304
+file prog sha256 a802ea8f861afaed7489ead82553d5f7c3987b6d0b5ab06a3399844faac637c3 4528
+file prog_t sha256 bda1dcc0ff8a5b74c4e5ff2f929c2d824cd50247f0b79ce6a894df6dcba3c9ae 6300
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 01147491798b9a6895f7ec7cbafaa891d68ca6b14076a67c5e40b1378490bb28 24332
+file unit.o sha256 efda3003bc0f2a189fd7309b9217e245adaae366747324c8dfdf7297bedc7e11 24316
 end
 job tests/chapter_19/constant_folding/int_only/fold_exception.c
 run ["c6502", "tests/chapter_19/constant_folding/int_only/fold_exception.c", "-c", "-o", "unit.o"]
@@ -14920,10 +14920,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 f82527af37eebf772ea7158da25b68ce18204a9b26aabc5da45c5dfa61c2fb6c 8132
-file prog_t sha256 dbf937a06f6fa013a2da78779668c2b8d1a3e356e752844e1760bd2e4ad1d8fe 9584
+file prog sha256 41be386a9ab2ddecba8c3de22735b077b2f4343a00a74579e463b812edc95ad8 8132
+file prog_t sha256 ed8296a2ab25d98172895e7303883e483baaaba276b407f442f05eeccb03ac22 9584
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 dc4b4d74fe6321644734540bd06ffb4139d7398d6c7f41736a35bafa036c6623 55240
+file unit.o sha256 055db54fa27a88a9584ceb46d54ee4ae7ea6a3bc6e86b3a146a62dcb16cc2526 55224
 end
 job golden/fuzz/stmts65.c
 run ["c6502", "golden/fuzz/stmts65.c", "-c", "-o", "unit.o"]

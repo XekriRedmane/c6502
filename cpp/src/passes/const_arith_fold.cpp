@@ -240,16 +240,20 @@ std::optional<ir::Type_instruction> try_fold(const ir::Type_instruction& a,
   return std::nullopt;
 }
 
+// Returns whether `instr` is `ORA #$00` or `AND #$FF`, which leave A as
+// it is and set only N and Z.
+bool is_identity(const ir::Type_instruction& instr) {
+  if (const auto* x = as<ir::Or>(instr)) {
+    return isa<ir::Imm>(x->src) && is_reg_a(x->dst) && *imm_byte(x->src) == 0;
+  }
+  if (const auto* y = as<ir::And>(instr)) {
+    return isa<ir::Imm>(y->src) && is_reg_a(y->dst) && *imm_byte(y->src) == 0xFF;
+  }
+  return false;
+}
+
 bool is_identity_after_a_write(const ir::Type_instruction& a, const ir::Type_instruction& b) {
-  if (const auto* x = as<ir::Or>(b)) {
-    if (!(isa<ir::Imm>(x->src) && is_reg_a(x->dst) && *imm_byte(x->src) == 0)) {
-      return false;
-    }
-  } else if (const auto* y = as<ir::And>(b)) {
-    if (!(isa<ir::Imm>(y->src) && is_reg_a(y->dst) && *imm_byte(y->src) == 0xFF)) {
-      return false;
-    }
-  } else {
+  if (!is_identity(b)) {
     return false;
   }
   if (const auto* x = as<ir::Mov>(a)) return is_reg_a(x->dst);
@@ -325,6 +329,12 @@ void rewrite_function(ir::Function& fn) {
     if (auto absorbed = try_absorb_zero_load(a, b)) {
       out.push_back(std::move(*absorbed));
       i += 2;
+      continue;
+    }
+    // An identity whose N and Z nothing reads changes nothing, as in
+    // `LDA lo,X; LDY hi,X; ORA #$00` from `lo | hi << 8`.
+    if (is_identity(a) && flags_dead_at(instrs, labels, i + 1)) {
+      i += 1;
       continue;
     }
     out.push_back(a);

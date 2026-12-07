@@ -358,7 +358,6 @@ f7:
    BNE   .carry_inc@0
    INC   __zpabi_mix__v_2
 .carry_inc@0:
-   AND   #$FF
    STA   __local_f7__p8_4
    LDA   __zpabi_mix__v_0
    STA   __local_f7__p8_1

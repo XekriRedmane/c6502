@@ -201,7 +201,6 @@ f4:
    BNE   .carry_inc@0
    INC   __local_f4__l0_4
 .carry_inc@0:
-   AND   #$FF
    STA   __local_f4__l0_0
    LDA   __local_f4__l0_4
    AND   #$01

@@ -351,7 +351,6 @@ f18:
    BCS   .carry_inc@0
    DEC   __local_f18__p20_1
 .carry_inc@0:
-   AND   #$FF
    STA   __local_f18__0
    LDA   __local_f18__p20_1
    AND   #$01

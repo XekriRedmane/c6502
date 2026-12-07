@@ -279,7 +279,6 @@ f8:
    BCS   .carry_inc@0
    DEC   __local_f8__2
 .carry_inc@0:
-   AND   #$FF
    STA   __zpabi_mix__v_0
    LDA   __local_f8__2
    AND   #$01

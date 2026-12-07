@@ -19,6 +19,7 @@ sfx_tone:
    STA   DPTR
    LDA   sfx_click_ptr+1
    STA   DPTR+1
+   LDY   #$00
 .loop@0_start:
    LDA   __local_sfx_tone__pitch
    STA   __local_sfx_tone__y
@@ -28,7 +29,6 @@ sfx_tone:
    SBC   #$01
    STA   __local_sfx_tone__y
    BNE   .loop@1_continue
-   LDY   #$00
    CMP   (DPTR),Y
    DEX
    BNE   .loop@0_start

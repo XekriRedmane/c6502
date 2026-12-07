@@ -1627,9 +1627,9 @@ map_value_to_string:
    STA   __local_map_value_to_string__verb
    LDA   #>ATTACK_VERB_STRINGS
    STA   __local_map_value_to_string__1
-   JMP   .loop@13_continue
-.map_value_to_string@rot@1:
    LDY   #$00
+   BEQ   .loop@13_continue
+.map_value_to_string@rot@1:
    LDA   (__local_map_value_to_string__verb),Y
    SEC
    ADC   __local_map_value_to_string__verb

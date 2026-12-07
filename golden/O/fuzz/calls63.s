@@ -170,7 +170,6 @@ ssum:
    STA   DPTR
    LDA   __local_ssum__s_1
    STA   DPTR+1
-   LDY   #$00
    LDA   (DPTR),Y
    STA   __local_ssum__2
    BNE   .ssum@rot@0
@@ -373,7 +372,8 @@ f5:
    LDA   __zpabi_f5__p3_1
    ADC   __local_f5__0
    STA   __local_f5__l0_1
-   JMP   .loop@1_start
+   LDY   #$00
+   BEQ   .loop@1_start
 .f5@rot@1:
    LDA   __local_f5__l0_0
    CLC
@@ -390,7 +390,6 @@ f5:
    STA   DPTR
    LDA   __local_f5__ps_1
    STA   DPTR+1
-   LDY   #$00
    LDA   (DPTR),Y
    STA   __local_f5__0
    BNE   .f5@rot@1

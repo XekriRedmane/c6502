@@ -68,6 +68,7 @@ main:
    LDA   #$00
    STA   __local_main__array_18
    LDX   #$00
+   LDY   #$00
 .loop@0_start:
    LDA   __local_main__array_18
    CMP   #$07
@@ -77,7 +78,6 @@ main:
    EOR   #$80
 .jcmp_novf@0:
    BPL   .if_end@12
-   LDY   #$00
    LDA   (__local_main__array_17),Y
    BEQ   .if_end@7
    LDX   #$00

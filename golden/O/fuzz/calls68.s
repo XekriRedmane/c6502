@@ -764,7 +764,8 @@ f0:
    STA   __local_f0__l0_0
    LDA   __local_f0__p0_1
    STA   __local_f0__l0_1
-   JMP   .loop@1_start
+   LDY   #$00
+   BEQ   .loop@1_start
 .f0@rot@0:
    LDA   __local_f0__l0_0
    CLC
@@ -773,11 +774,10 @@ f0:
    BCC   .carry_inc@0
    INC   __local_f0__l0_1
 .carry_inc@0:
-   INC   __local_f0__q
+   INY
    BNE   .loop@1_start
    INC   __local_f0__ps_1
 .loop@1_start:
-   LDY   #$00
    LDA   (__local_f0__q),Y
    STA   __local_f0__0
    BNE   .f0@rot@0

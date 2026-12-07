@@ -223,6 +223,7 @@ f6:
    STA   __local_f6__4
    STA   __local_f6__l12
    LDX   #$00
+   LDY   #$00
    BEQ   .loop@0_continue
 .f6@rot@1:
    LDA   gs5+2
@@ -237,7 +238,6 @@ f6:
    BEQ   .loop@1_continue
 .f6@rot@0:
    LDA   __local_f6__l12
-   LDY   #$00
    AND   (__zpabi_f6__pp9_0),Y
    AND   #$07
    CMP   #$03
@@ -270,7 +270,7 @@ f6:
    LDA   ga4+1
    STA   __local_f6__1
    LSR
-   LDA   #$00
+   TYA
    ROR
    CLC
    ADC   __local_f6__1

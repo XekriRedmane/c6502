@@ -571,6 +571,7 @@ find_entity_at_pos:
    INY
    LDA   (CHAR_PTR),Y
    STA   __local_find_entity_at_pos__1
+   LDY   #$00
    JMP   .loop@1_start
 .find_entity_at_pos@rot@1:
    CMP   __local_find_entity_at_pos__pos
@@ -586,7 +587,6 @@ find_entity_at_pos:
    BCC   .loop@1_start
    INC   __local_find_entity_at_pos__1
 .loop@1_start:
-   LDY   #$00
    LDA   (__local_find_entity_at_pos__ev),Y
    CMP   #$FF
    BNE   .find_entity_at_pos@rot@1

@@ -474,6 +474,7 @@ match_dictionary_word:
    BCC   .carry_inc@0
    INC   __local_match_dictionary_word__entry_1
 .carry_inc@0:
+   LDY   #$00
 .loop@8_start:
    LDA   __local_match_dictionary_word__entry_0
    CLC
@@ -491,7 +492,6 @@ match_dictionary_word:
 .carry_inc@2:
    LDA   __local_match_dictionary_word__count_1
    BMI   .loop@8_break
-   LDY   #$00
    LDA   (__local_match_dictionary_word__entry_0),Y
    CMP   ZCHAR_SCRATCH2+1
    BCC   .loop@8_start

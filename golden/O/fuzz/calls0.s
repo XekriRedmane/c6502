@@ -164,7 +164,7 @@ ssum:
    LDA   __local_ssum__1
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
-   INC   __local_ssum__s_0
+   INY
    BNE   .inc_done@0
    INC   __local_ssum__s_1
 .inc_done@0:
@@ -175,7 +175,6 @@ ssum:
    BCC   .loop@0_continue
    INC   __local_ssum__t_1
 .loop@0_continue:
-   LDY   #$00
    LDA   (__local_ssum__s_0),Y
    STA   __local_ssum__2
    BNE   .ssum@rot@0
@@ -580,6 +579,7 @@ f3:
    CLC
    ADC   __zpabi_f3__p2_0
    STA   __local_f3__l0
+   LDY   #$00
    JMP   .loop@2_start
 .cmp_true@37:
    LDA   #$01
@@ -685,16 +685,16 @@ f3:
    CLC
    ADC   __local_f3__0
    STA   __local_f3__l0
-   INC   __local_f3__q
+   INY
    BNE   .loop@2_start
    INC   __local_f3__ps_1
 .loop@2_start:
-   LDY   #$00
    LDA   (__local_f3__q),Y
    STA   __local_f3__0
    BNE   .f3@rot@1
    LDA   #$00
    STA   __local_f3__it_0
+   LDY   #$00
    STY   __local_f3__it_1
 .loop@3_start:
    LDA   __local_f3__it_0

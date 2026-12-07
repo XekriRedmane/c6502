@@ -149,7 +149,8 @@ f3:
    LDA   #$00
    SBC   #$00
    STA   __local_f3__l0_1
-   JMP   .loop@0_start
+   LDY   #$00
+   BEQ   .loop@0_start
 .f3@rot@0:
    LDA   __local_f3__l0_0
    CLC
@@ -162,14 +163,13 @@ f3:
    BNE   .loop@0_start
    INC   __local_f3__ps_1
 .loop@0_start:
-   LDY   #$00
    LDA   (__local_f3__q),Y
    STA   __local_f3__p0_1
    BNE   .f3@rot@0
    LDA   __local_f3__l0_1
    BMI   .sx_neg@1
-   LDA   #$00
-   BEQ   .sx_done@2
+   TYA
+   JMP   .sx_done@2
 .sx_neg@1:
    LDA   #$FF
 .sx_done@2:
@@ -260,6 +260,7 @@ f2:
    STA   (__zpabi_f2__pp_0),Y
    LDA   __local_f2__p0
    STA   __local_f2__l0
+   DEY
    JMP   .loop@1_start
 .f2@rot@1:
    LDA   __local_f2__l0
@@ -270,7 +271,6 @@ f2:
    BNE   .loop@1_start
    INC   __local_f2__r_0
 .loop@1_start:
-   LDY   #$00
    LDA   (__local_f2__q),Y
    STA   __local_f2__r_2
    BNE   .f2@rot@1
@@ -425,7 +425,8 @@ f1:
    LDA   __local_f1__r_3
    ADC   __local_f1__r_5
    STA   __local_f1__l0_3
-   JMP   .loop@2_start
+   LDY   #$00
+   BEQ   .loop@2_start
 .f1@rot@2:
    LDA   __local_f1__l0_0
    CLC
@@ -442,7 +443,6 @@ f1:
    BNE   .loop@2_start
    INC   __local_f1__r_1
 .loop@2_start:
-   LDY   #$00
    LDA   (__local_f1__q),Y
    STA   __local_f1__r_5
    BNE   .f1@rot@2
@@ -452,7 +452,7 @@ f1:
    STA   __local_f1__box2+1
    LDA   g2
    ASL
-   LDA   #$00
+   TYA
    ADC   #$FF
    EOR   #$FF
    LDX   #<__local_f1__addr_%105

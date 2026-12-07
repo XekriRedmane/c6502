@@ -455,17 +455,17 @@ f0:
    LDA   #$00
    EOR   __zpabi_f0__p1_1
    STA   __local_f0__2
-   JMP   .loop@0_start
+   LDY   #$00
+   BEQ   .loop@0_start
 .f0@rot@0:
    LDA   __local_f0__l0
    CLC
    ADC   __local_f0__0
    STA   __local_f0__l0
-   INC   __local_f0__q
+   INY
    BNE   .loop@0_start
    INC   __local_f0__ps_1
 .loop@0_start:
-   LDY   #$00
    LDA   (__local_f0__q),Y
    STA   __local_f0__0
    BNE   .f0@rot@0

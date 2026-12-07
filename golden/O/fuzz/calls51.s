@@ -72,7 +72,7 @@ ssum:
    LDA   __local_ssum__1
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
-   INC   __local_ssum__s_0
+   INY
    BNE   .inc_done@0
    INC   __local_ssum__s_1
 .inc_done@0:
@@ -83,7 +83,6 @@ ssum:
    BCC   .loop@0_continue
    INC   __local_ssum__t_1
 .loop@0_continue:
-   LDY   #$00
    LDA   (__local_ssum__s_0),Y
    STA   __local_ssum__2
    BNE   .ssum@rot@0

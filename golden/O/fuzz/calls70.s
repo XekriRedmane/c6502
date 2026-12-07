@@ -439,7 +439,8 @@ f0:
    SEC
    SBC   __local_f0__it_1
    STA   __local_f0__2
-   JMP   .loop@0_start
+   LDY   #$00
+   BEQ   .loop@0_start
 .f0@rot@0:
    LDA   __local_f0__l0_0
    CLC
@@ -456,14 +457,13 @@ f0:
    STA   DPTR
    LDA   __local_f0__t0_1
    STA   DPTR+1
-   LDY   #$00
    LDA   (__local_f0__q),Y
    STA   __local_f0__t0_0
    BNE   .f0@rot@0
    LDA   __local_f0__l0_1
    BMI   .sx_neg@14
-   LDA   #$00
-   BEQ   .sx_done@15
+   TYA
+   JMP   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -472,7 +472,6 @@ f0:
    LDA   #$00
    STA   __local_f0__l1_1
    STA   __local_f0__it_0
-   LDY   #$00
    STY   __local_f0__it_1
 .loop@1_start:
    LDA   __local_f0__it_0

@@ -345,6 +345,7 @@ f1:
    STA   __local_f1__l0_3
    LDA   #$00
    STA   __local_f1__l0_1
+   LDY   #$00
    BEQ   .loop@0_start
 .f1@rot@0:
    LDA   __local_f1__l0_0
@@ -358,11 +359,10 @@ f1:
    BNE   .carry_inc@1
    INC   __local_f1__l0_3
 .carry_inc@1:
-   INC   __local_f1__q
+   INY
    BNE   .loop@0_start
    INC   __local_f1__ps_1
 .loop@0_start:
-   LDY   #$00
    LDA   (__local_f1__q),Y
    STA   __local_f1__0
    BNE   .f1@rot@0

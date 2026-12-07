@@ -958,7 +958,6 @@ f0:
    BNE   .loop@4_start
    INC   __local_f0__ps_1
 .loop@4_start:
-   LDY   #$00
    LDA   (__local_f0__q),Y
    STA   __local_f0__0
    BNE   .f0@rot@0

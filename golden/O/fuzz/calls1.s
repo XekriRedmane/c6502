@@ -202,7 +202,8 @@ f1:
    STA   __local_f1__l0_0
    LDA   __zpabi_f1__p1_1
    STA   __local_f1__l0_1
-   JMP   .loop@1_start
+   LDY   #$00
+   BEQ   .loop@1_start
 .f1@rot@0:
    LDA   __local_f1__l0_0
    CLC
@@ -215,7 +216,6 @@ f1:
    BNE   .loop@1_start
    INC   __local_f1__ps_1
 .loop@1_start:
-   LDY   #$00
    LDA   (__local_f1__q),Y
    STA   __local_f1__0
    BNE   .f1@rot@0

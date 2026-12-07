@@ -482,7 +482,7 @@ f2:
    STA   __local_f2__l0_1
    STA   __local_f2__l0_2
    STA   __local_f2__l0_3
-   BEQ   .loop@2_start
+   JMP   .loop@2_start
 .f2@rot@1:
    LDA   __local_f2__l0_0
    CLC
@@ -495,11 +495,10 @@ f2:
    BNE   .carry_inc@1
    INC   __local_f2__l0_3
 .carry_inc@1:
-   INC   __local_f2__q
+   INY
    BNE   .loop@2_start
    INC   __local_f2__ps_1
 .loop@2_start:
-   LDY   #$00
    LDA   (__local_f2__q),Y
    STA   __zpabi_f5__p2_7
    BNE   .f2@rot@1

@@ -491,6 +491,7 @@ main:
    LDA   #$7F
    STA   __local_main__l27_1
    LDX   #$00
+   LDY   #$00
 .loop@10_continue:
    TXA
    CLC
@@ -506,7 +507,6 @@ main:
    STA   __local_main__2
    CPX   #$04
    BCS   .loop@11_break
-   LDY   #$00
    LDA   (gp6),Y
    AND   #$5A
    STA   (gp6),Y
@@ -538,9 +538,8 @@ main:
    STA   __local_main__l27_1
    JMP   .switch@12_break
 .case@15:
-   LDA   #$00
+   TYA
    AND   __local_main__3
-   LDY   #$00
    STA   (gp7),Y
    JMP   .switch@12_break
 .case@16:
@@ -548,7 +547,7 @@ main:
    LDA   #$FF
    EOR   z3
    STA   __local_main__l27_0
-   LDA   #$00
+   TYA
    EOR   z3+1
    STA   __local_main__l27_1
 .switch@12_break:
@@ -556,7 +555,7 @@ main:
    JMP   .loop@11_continue
 .loop@11_break:
    LDX   __local_main__3
-   JMP   .loop@10_continue
+   BCS   .loop@10_continue
 .loop@10_break:
    JSR   fin0
    JSR   fin1

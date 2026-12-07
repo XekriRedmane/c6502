@@ -118,7 +118,7 @@ end
 job examples/ali_baba/events.c
 run ["c6502", "examples/ali_baba/events.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 9b6d4d51996062a5900dad1bf8cfa35fd69bcffce4a851dc9cbe582c67bf715f 95983
+file out.txt sha256 c6db7aacd07a0d31bdb8058f1cbffc0f34ceccfae8180799360ffab188434c5b 95350
 end
 job examples/ali_baba/hrcg.c
 run ["c6502", "examples/ali_baba/hrcg.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]

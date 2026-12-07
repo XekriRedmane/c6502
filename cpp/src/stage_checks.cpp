@@ -237,6 +237,7 @@ Result check(const capture::Call& call, const passes::StageSignature& sig) {
     r.mismatch = "the result differs, first on line " +
                  std::to_string(first_line(got.output, call.output));
   } else if (got.mutated != call.mutated_json) {
+    r.got_mutated = got.mutated;
     r.mismatch = "the arguments it changed differ";
   } else if (got.warnings != call.warnings_json) {
     r.mismatch = "the warnings differ";

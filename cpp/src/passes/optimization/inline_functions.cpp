@@ -510,7 +510,7 @@ class Inliner {
 
   bool inline_all(const std::string& name) {
     const ir::Function callee = functions_.at(name);
-    int sites = 0;
+    std::vector<ir::FunctionCall> sites;
     int tails = 0;
     bool ok = true;
     for (const auto& [cname, caller] : functions_) {
@@ -523,7 +523,7 @@ class Inliner {
         if (call == nullptr || call->name != name) {
           continue;
         }
-        ++sites;
+        sites.push_back(*call);
         const ir::Type_instruction* nxt = idx + 1 < body.size() ? &body[idx + 1] : nullptr;
         if (returns_result(*call, nxt)) {
           ++tails;
@@ -533,7 +533,7 @@ class Inliner {
         }
       }
     }
-    if (sites == 0 || !ok) {
+    if (sites.empty() || !ok) {
       return false;
     }
     if (!pays(callee, sites, tails)) {
@@ -580,7 +580,8 @@ class Inliner {
     return true;
   }
 
-  bool pays(const ir::Function& callee, int sites, int tails) {
+  bool pays(const ir::Function& callee, const std::vector<ir::FunctionCall>& calls, int tails) {
+    const long long sites = static_cast<long long>(calls.size());
     const auto& ftype = std::get<c99::FunType>(symbols_.at(callee.name).type);
     long long arg_bytes = 0;
     for (const auto& t : ftype.params) {
@@ -598,14 +599,52 @@ class Inliner {
     }
     long long added = static_cast<long long>(kEarlyReturnBytes) * early * (sites - tails);
     if (sites > 1) {
-      added += static_cast<long long>(sites - 1) * kBytesPerCost * optimized_cost(callee);
+      // Inlining puts a copy of the body at every call and drops the
+      // callee's own body. A copy is costed with its call's constant
+      // arguments, since the caller's optimization folds them into the
+      // copy. `swap(0x69, 0xC9)` on two bytes of an array is then costed
+      // as the four absolute loads and stores it becomes.
+      const int body = optimized_cost(callee, {});
+      std::vector<std::pair<std::vector<std::optional<ir::Type_const>>, int>> costs;
+      long long copies = 0;
+      for (const auto& c : calls) {
+        std::vector<std::optional<ir::Type_const>> consts;
+        for (const auto& a : c.args) {
+          const auto* k = std::get_if<ir::Constant>(&a);
+          consts.push_back(k == nullptr ? std::nullopt : std::optional(k->const_));
+        }
+        const auto seen = std::find_if(costs.begin(), costs.end(),
+                                       [&](const auto& e) { return e.first == consts; });
+        if (seen != costs.end()) {
+          copies += seen->second;
+        } else if (std::all_of(consts.begin(), consts.end(), [](const auto& k) { return !k; })) {
+          copies += body;
+        } else {
+          const int cost = optimized_cost(callee, consts);
+          costs.emplace_back(std::move(consts), cost);
+          copies += cost;
+        }
+      }
+      added += kBytesPerCost * (copies - body);
     }
     return added <= sites * call + 1;
   }
 
-  int optimized_cost(const ir::Function& callee) const {
+  // Returns the cost of the callee's body once optimized, with each
+  // parameter that has a value in `consts` set to that value at the entry.
+  int optimized_cost(const ir::Function& callee,
+                     const std::vector<std::optional<ir::Type_const>>& consts) const {
     SymbolTable table = symbols_;
-    const ir::Function opt = optimize_function(callee, &table);
+    ir::Function fn = callee;
+    Instrs entry;
+    for (std::size_t i = 0; i < consts.size() && i < fn.params.size(); ++i) {
+      if (consts[i]) {
+        entry.push_back(ir::Copy{.src = ir::Constant{.const_ = *consts[i]},
+                                 .dst = ir::Var{.name = fn.params[i]}});
+      }
+    }
+    fn.instructions.insert(fn.instructions.begin(), entry.begin(), entry.end());
+    const ir::Function opt = optimize_function(std::move(fn), &table);
     return inline_cost(opt, table);
   }
 
@@ -723,9 +762,92 @@ class Inliner {
   bool changed_ = false;
 };
 
+const std::string* var_name(const ir::Type_val& v) {
+  const auto* var = std::get_if<ir::Var>(&v);
+  return var == nullptr ? nullptr : &var->name;
+}
+
+// Returns the names in `fn` that hold the address of a static object
+// plus constants, each defined once and read only as the pointer of a
+// `Load` or `Store` or by an add that makes another such name. An access
+// through one is written with an absolute operand (`LDA tiles+300`), so
+// neither the address nor its adds cost a byte.
+NameSet absolute_addresses(const ir::Function& fn, const SymbolTable& symbols) {
+  OrderedMap<std::string, int> defs;
+  for (const auto& ins : fn.instructions) {
+    for (const auto name : defs_in(ins)) {
+      ++defs[std::string(name)];
+    }
+  }
+  const auto once = [&](const ir::Type_val& v) {
+    const ir::Var* var = std::get_if<ir::Var>(&v);
+    const int* n = var == nullptr ? nullptr : defs.find(var->name);
+    return n != nullptr && *n == 1;
+  };
+  NameSet out;
+  for (const auto& ins : fn.instructions) {
+    if (const auto* g = std::get_if<ir::GetAddress>(&ins); g != nullptr && once(g->dst)) {
+      const std::string* obj = var_name(g->operand);
+      const Symbol* sym = obj == nullptr ? nullptr : symbols.find(*obj);
+      if (sym != nullptr && std::holds_alternative<StaticAttr>(sym->attrs)) {
+        out.insert(std::get<ir::Var>(g->dst).name);
+      }
+    } else if (const auto* b = std::get_if<ir::Binary>(&ins);
+               b != nullptr && std::holds_alternative<ir::Add>(b->op) && once(b->dst)) {
+      const std::string* s1 = var_name(b->src1);
+      const std::string* s2 = var_name(b->src2);
+      if ((s1 != nullptr && out.contains(*s1) && std::holds_alternative<ir::Constant>(b->src2)) ||
+          (s2 != nullptr && out.contains(*s2) && std::holds_alternative<ir::Constant>(b->src1))) {
+        out.insert(std::get<ir::Var>(b->dst).name);
+      }
+    }
+  }
+  bool changed = true;
+  while (changed) {
+    changed = false;
+    for (const auto& ins : fn.instructions) {
+      std::vector<std::string_view> uses = uses_in(ins);
+      std::vector<const std::string*> pointers;
+      if (const auto* l = std::get_if<ir::Load>(&ins)) {
+        pointers.push_back(var_name(l->src_ptr));
+      } else if (const auto* s = std::get_if<ir::Store>(&ins)) {
+        pointers.push_back(var_name(s->dst_ptr));
+      } else if (const auto* b = std::get_if<ir::Binary>(&ins);
+                 b != nullptr && var_name(b->dst) != nullptr && out.contains(*var_name(b->dst))) {
+        pointers.push_back(var_name(b->src1));
+        pointers.push_back(var_name(b->src2));
+      }
+      for (const std::string* p : pointers) {
+        const auto it = p == nullptr ? uses.end() : std::find(uses.begin(), uses.end(), *p);
+        if (it != uses.end()) {
+          uses.erase(it);
+        }
+      }
+      for (const auto name : uses) {
+        if (const auto it = out.find(name); it != out.end()) {
+          out.erase(it);
+          changed = true;
+        }
+      }
+      if (const auto name = defs_in(ins); !name.empty() && std::holds_alternative<ir::Binary>(ins)) {
+        const auto& b = std::get<ir::Binary>(ins);
+        const std::string* s1 = var_name(b.src1);
+        const std::string* s2 = var_name(b.src2);
+        const bool from_address = (s1 != nullptr && out.contains(*s1)) || (s2 != nullptr && out.contains(*s2));
+        if (const auto it = out.find(name.front()); it != out.end() && !from_address) {
+          out.erase(it);
+          changed = true;
+        }
+      }
+    }
+  }
+  return out;
+}
+
 }  // namespace
 
 int inline_cost(const ir::Function& fn, const SymbolTable& symbols) {
+  const NameSet absolute = absolute_addresses(fn, symbols);
   int total = 0;
   const Instrs& body = fn.instructions;
   for (std::size_t idx = 0; idx < body.size(); ++idx) {
@@ -740,8 +862,32 @@ int inline_cost(const ir::Function& fn, const SymbolTable& symbols) {
       total += 3;
       continue;
     }
+    if (const auto d = defs_in(ins); !d.empty() && absolute.contains(d.front())) {
+      continue;
+    }
+    // A constant index of a named array, and a pointer that holds an
+    // absolute address, go into the access's operand (`LDA tiles+105`),
+    // so only the bytes moved count.
+    const auto constant = [](const ir::Type_val& v) { return std::holds_alternative<ir::Constant>(v); };
+    const auto fixed = [&](const ir::Type_val& v) {
+      const std::string* p = var_name(v);
+      return constant(v) || (p != nullptr && absolute.contains(*p));
+    };
+    const ir::Type_val* folded = nullptr;
+    if (const auto* l = std::get_if<ir::IndexedLoad>(&ins); l != nullptr && constant(l->index)) {
+      folded = &l->index;
+    } else if (const auto* s = std::get_if<ir::IndexedSymbolStore>(&ins); s != nullptr && constant(s->index)) {
+      folded = &s->index;
+    } else if (const auto* load = std::get_if<ir::Load>(&ins); load != nullptr && fixed(load->src_ptr)) {
+      folded = &load->src_ptr;
+    } else if (const auto* store = std::get_if<ir::Store>(&ins); store != nullptr && fixed(store->dst_ptr)) {
+      folded = &store->dst_ptr;
+    }
     int widest = 0;
     for (const ir::Type_val* v : vals_in(ins)) {
+      if (v == folded) {
+        continue;
+      }
       if (const auto s = val_shape(*v, symbols); s && s->width > widest) {
         widest = s->width;
       }

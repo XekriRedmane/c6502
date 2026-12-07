@@ -93,7 +93,10 @@ const char kUsage[] =
     "check-captures reads the capture files under each <path> (a file or a\n"
     "directory), checks that each one's input and output dumps read and\n"
     "write back as the same bytes, and runs each pass on its recorded input,\n"
-    "checking the result against the recorded output.\n"
+    "checking the result against the recorded output. With --got, it writes\n"
+    "a call's result that differs to <dir>/<record's file name>, and the\n"
+    "JSON of the arguments it changed, when they differ, to\n"
+    "<dir>/<record's file name>.mutated.\n"
     "\n"
     "check-binutils checks the records of the assembler and the linker under\n"
     "each capture directory (src/binutils/checks.h).\n"
@@ -252,6 +255,11 @@ int cmd_check_captures(const std::vector<std::string>& args) {
         if (!got_dir.empty() && !r.got.empty()) {
           fs::create_directories(got_dir);
           std::ofstream(got_dir / path.filename(), std::ios::binary) << r.got;
+        }
+        if (!got_dir.empty() && !r.got_mutated.empty()) {
+          fs::create_directories(got_dir);
+          std::ofstream(got_dir / (path.filename().string() + ".mutated"), std::ios::binary)
+              << r.got_mutated;
         }
       }
       continue;

@@ -294,6 +294,38 @@ function. The copies already differ: is_unsigned_integer counts Bool as
 unsigned and the other two don't (harmless if bool is erased before
 the TAC passes, which CLAUDE.md says it is).
 
+### Round 4 analysis (6 Dec 2026)
+
+C:/w/u1loop/analysis4/round4.md, measured at a5b7ec49 (+5.2%, 28 units
+over 5%, all of them over in code). Compiler fixes alone bring only
+stuph_input, cas_combat, cas_items, twn_pub, dng_monsters, and
+gen_format to 5%; dng_gen and intro_actors come within 12 bytes. The
+other 20 need a language feature, an idiomatic change to the C, or
+can't get there: intro_show's 256-byte SCORE_TRACK exists because the
+original reads its own page $09 as the rhythm track. out_world (140),
+out_main, out_combat, stuph_draw, and others keep 20 to 140 bytes no
+cause was found for, likely values in slots that the original keeps in
+registers or in shared zero-page bytes.
+
+Ranks 1 to 3 went to agents on 6 Dec 2026: jump-table case bodies
+ending in RTS plus tables for even keys (189), carries kept in the
+flag (158), and a block layout for out-of-reach branches (158). Still
+open: loop counters in slots (125), walking pointers (125), phi stores
+in each arm (78), the read-modify-write index (72), `*p++` through a
+static (64), inlining with constant arguments (60), rerolled copies
+(57), and ranks 12 to 18.
+
+C side (round 4): out_combat's aim struct at file scope (~20),
+coin_digit's text as inline_string (~5), mi_decode taking the line and
+column (~15), plot_row declared at $26 (~10).
+
+Candidate features for Robert to decide on, from round4.md's last
+section: fall-through layout of a tail-called function (~144, no
+language change), `[[c6502::inline_args]]` (~100), `preserves_x` /
+`preserves_y` (~150), a restart builtin (~60), carry in and out of
+the BCD builtins (~30), SEI/CLI/PHP/PLP intrinsics (~25), opt-in
+self-modifying operands (~150).
+
 ### Round 2 analysis (5 Dec 2026, night)
 
 C:/w/u1loop/analysis2/round2.md. Struct returns cost ~4,200 bytes in

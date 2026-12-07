@@ -219,10 +219,9 @@ Runtime build_runtime(const passes::RuntimeLayout& layout) {
   Runtime rt;
   rt.ssp = static_cast<std::uint16_t>(layout.ssp);
   rt.hargs = static_cast<std::uint16_t>(layout.hargs);
-  // The helpers of the inline-string convention and `umul8x8` were added
-  // to the library after the traps were placed, and go after them, so
-  // that the other helpers, `icall`, and the hooks keep the addresses
-  // that recorded links were made with.
+  // The helpers of the inline-string convention and `umul8x8` go after
+  // the traps, so that the other helpers, `icall`, and the hooks keep the
+  // addresses that recorded links were made with.
   asm_ast::Program helpers;
   asm_ast::Program after_traps;
   for (const asm_ast::Function& fn : rtlib::all_helper_functions()) {

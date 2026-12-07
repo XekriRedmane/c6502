@@ -28,9 +28,9 @@ std::size_t count(const std::string& text, const std::string& needle) {
 
 }  // namespace
 
-// 11 is 8 + 2 + 1 in Horner's form, `(((y << 2) + y) << 1) + y`, with
-// every step in A. 16 - 4 - 1 would keep `y << 2` in a slot and take a
-// fourth ASL.
+// 11 is 8 + 2 + 1, which Horner's form computes as
+// `(((y << 2) + y) << 1) + y` with three ASLs and two ADCs. Over the
+// non-adjacent form 16 - 4 - 1 it would take four ASLs and two SBCs.
 TEST_CASE("strength_reduction: a byte times 11 is Horner's form") {
   const std::string text = suite::codegen(
       "#include <stdint.h>\n"

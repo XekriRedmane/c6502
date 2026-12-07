@@ -133,7 +133,7 @@ ir::Function mul8() {
 // It's the loop of `inline_byte_product` in tac_to_asm_arith.cpp, which
 // a unit with one byte product keeps inline. B arrives in A, which saves
 // the caller a store, and is shifted in HARGS+1, the output's byte, so
-// the input at HARGS+0 survives the call.
+// the input at HARGS+0 is unchanged after the call.
 ir::Function umul8x8() {
   const std::string loop = ".umul8x8_loop";
   const std::string skip = ".umul8x8_skip";

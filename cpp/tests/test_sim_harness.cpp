@@ -12,8 +12,8 @@ namespace c6502::suite {
 TEST_CASE("sim harness: the helpers are where links have given them") {
   // The addresses `--defsym` gives the runtime helpers' copies in the
   // simulator, which the linked programs of the tests were made with,
-  // and the two helpers of the inline-string convention and `umul8x8`
-  // after the traps.
+  // and the addresses after the traps of `umul8x8` and the two helpers of
+  // the inline-string convention.
   const std::map<std::string, std::int64_t> want = {
       {"inline_str_arg", 0xE6D0}, {"inline_str_ret", 0xE6E0}, {"umul8x8", 0xE707},
       {"asl16", 0xE338},     {"asl32", 0xE377},     {"asl64", 0xE440},     {"asl8", 0xE30F},

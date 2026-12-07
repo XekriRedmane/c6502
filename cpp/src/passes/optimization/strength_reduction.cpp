@@ -124,9 +124,9 @@ std::vector<std::pair<int, int>> binary_digits(asdl::Int value) {
   return out;
 }
 
-// Returns the bytes of Horner's form over `digits` on a byte in A, which
-// is an ASL for each bit of shift and a CLC; ADC or SEC; SBC of the byte
-// for each digit below the top one.
+// Returns the size in bytes of Horner's form over `digits` on a byte in
+// A, which is an ASL for each bit of shift and a CLC; ADC or SEC; SBC of
+// the byte for each digit below the top one.
 int horner_bytes(const std::vector<std::pair<int, int>>& digits) {
   return digits.back().first + 3 * (static_cast<int>(digits.size()) - 1);
 }
@@ -135,11 +135,12 @@ int horner_bytes(const std::vector<std::pair<int, int>>& digits) {
 // digits below bit 8, the top one positive, in Horner's form. From the
 // top digit down, the running value is shifted up to the next digit and
 // `x` added or subtracted there, so 11, binary 1011, is
-// `(((x << 2) + x) << 1) + x`. Every intermediate value can stay in A,
-// where `(x << 4) - (x << 2) - x` keeps `x << 2` in a slot. The digits
-// are the non-adjacent form's or the binary ones, whichever is shorter
-// by `horner_bytes`, so 11 takes the binary 8 + 2 + 1 (9 bytes) over
-// 16 - 4 - 1 (10 bytes).
+// `(((x << 2) + x) << 1) + x`. Each intermediate value is read only by
+// the next step, so every one of them stays in A. A sum of shifted
+// copies such as `(x << 4) - (x << 2) - x` keeps `x << 2` in a slot. The
+// digits are the non-adjacent form's or the binary ones, whichever is
+// shorter by `horner_bytes`, so 11 takes the binary 8 + 2 + 1 (9 bytes)
+// over 16 - 4 - 1 (10 bytes).
 std::optional<framework::Instrs> three_term_byte_multiply(const ir::Var& x,
                                                           const ir::Type_val& const_side,
                                                           const ir::Type_val& dst,

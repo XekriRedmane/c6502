@@ -364,9 +364,10 @@ TEST_CASE("runtime_library sim: inline_str_arg and inline_str_ret") {
   CHECK(run_without_sim_helpers(exe).result == 3 + 4 * 300);
 }
 
-// The 16-bit products of bytes in `exprs` (in `x` and `y`), on the
-// edge cases and random pairs of bytes, stored to `out0`, `out1`, and so
-// on, against C++ arithmetic, with `want` the helpers linked.
+// Checks each expression of `exprs`, a 16-bit product of the bytes `x`
+// and `y`, against its C++ function on edge cases and random pairs of
+// bytes, and checks that the program links the helpers in `want` and no
+// others.
 static void check_byte_products(const std::vector<std::pair<std::string, Fn>>& exprs,
                          const std::set<std::string>& want) {
   c6502::py_random::Random rng("umul8x8");

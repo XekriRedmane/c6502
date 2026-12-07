@@ -298,7 +298,7 @@ struct Translator {
                                const DivmodPair& pair);
   // Returns the number of the function's multiplies that are 16-bit
   // products of two values from 0 to 255. It sets `significant` to the
-  // function's.
+  // function's significant bytes.
   int count_byte_products(const tac::Function& fn);
   Instrs translate_binary(const tac::Type_binary_operator& op, const tac::Type_val& src1,
                           const tac::Type_val& src2, const tac::Type_val& dst);

@@ -58,18 +58,18 @@ DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
 __local_record_hi_score_data_to_disk__0	EQU	$AE
 __local_record_hi_score_data_to_disk__1	EQU	$AF
-__local_record_hi_score_data_to_disk__2	EQU	$B0
-__local_record_hi_score_data_to_disk__i	EQU	$B1
+__local_record_hi_score_data_to_disk__i	EQU	$B0
+__local_record_hi_score_data_to_disk__2	EQU	$B1
 __local_record_hi_score_data_to_disk__3	EQU	$B2
 __local_record_hi_score_data_to_disk__4	EQU	$B3
 __local_record_hi_score_data_to_disk__5	EQU	$B4
-__local_record_hi_score_data_to_disk__n	EQU	$B5
-__local_hi_score_screen__0	EQU	$B6
-__local_hi_score_screen__1	EQU	$B7
-__local_hi_score_screen__i	EQU	$B8
-__local_hi_score_screen__2	EQU	$B9
-__local_hi_score_screen__3	EQU	$BA
-__local_hi_score_screen__n	EQU	$BB
+__local_record_hi_score_data_to_disk__6	EQU	$B5
+__local_record_hi_score_data_to_disk__n	EQU	$B6
+__local_hi_score_screen__0	EQU	$B7
+__local_hi_score_screen__1	EQU	$B8
+__local_hi_score_screen__i	EQU	$BA
+__local_hi_score_screen__3	EQU	$BB
+__local_hi_score_screen__n	EQU	$BC
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -129,8 +129,8 @@ ROMIN_RDROM_WRRAM2	EQU	$C081
 DISK_IO	EQU	$C088
 
 ; @zp-link-meta-begin
-; def hi_score_screen params= locals=__local_hi_score_screen__0,__local_hi_score_screen__1,__local_hi_score_screen__i,__local_hi_score_screen__2,__local_hi_score_screen__3,__local_hi_score_screen__n indirect=false in_cycle=false
-; def record_hi_score_data_to_disk params= locals=__local_record_hi_score_data_to_disk__0,__local_record_hi_score_data_to_disk__1,__local_record_hi_score_data_to_disk__2,__local_record_hi_score_data_to_disk__i,__local_record_hi_score_data_to_disk__3,__local_record_hi_score_data_to_disk__4,__local_record_hi_score_data_to_disk__5,__local_record_hi_score_data_to_disk__n indirect=false in_cycle=false
+; def hi_score_screen params= locals=__local_hi_score_screen__0,__local_hi_score_screen__1,__local_hi_score_screen__2,__local_hi_score_screen__i,__local_hi_score_screen__3,__local_hi_score_screen__n indirect=false in_cycle=false
+; def record_hi_score_data_to_disk params= locals=__local_record_hi_score_data_to_disk__0,__local_record_hi_score_data_to_disk__1,__local_record_hi_score_data_to_disk__i,__local_record_hi_score_data_to_disk__2,__local_record_hi_score_data_to_disk__3,__local_record_hi_score_data_to_disk__4,__local_record_hi_score_data_to_disk__5,__local_record_hi_score_data_to_disk__6,__local_record_hi_score_data_to_disk__n indirect=false in_cycle=false
 ; ext DSKFORM params=
 ; ext RWTS params=__zpabi_RWTS__iob_0,__zpabi_RWTS__iob_1 param_regs=Y,A carry=true
 ; ext SEEKABS params=__zpabi_SEEKABS__track param_regs=A
@@ -313,29 +313,22 @@ hi_score_screen:
    ASL
    ASL
    ASL
-   STA   __local_hi_score_screen__1
-   LDA   #<HI_SCORES
-   CLC
-   ADC   __local_hi_score_screen__1
    STA   __local_hi_score_screen__3
-   LDA   #>HI_SCORES
-   ADC   #$00
-   STA   __local_hi_score_screen__2
-   LDX   __local_hi_score_screen__1
+   LDX   __local_hi_score_screen__3
    LDA   HI_SCORES+3,X
    BEQ   .if_end@2
    LDA   HI_SCORES,X
    JSR   put_char
-   LDX   __local_hi_score_screen__1
+   LDX   __local_hi_score_screen__3
    LDA   HI_SCORES+1,X
    JSR   put_char
-   LDX   __local_hi_score_screen__1
+   LDX   __local_hi_score_screen__3
    LDA   HI_SCORES+2,X
    JSR   put_char
    LDX   #>str@2
    LDA   #<str@2
    JSR   put_string
-   LDX   __local_hi_score_screen__1
+   LDX   __local_hi_score_screen__3
    LDA   HI_SCORES+3,X
    JSR   to_decimal3
    LDA   DIGITS
@@ -351,12 +344,15 @@ hi_score_screen:
    STA   __local_hi_score_screen__i
    CLC
 .hi_score_screen@rot@0:
+   LDA   #>(HI_SCORES+4)
+   STA   __local_hi_score_screen__1
+   LDA   #<(HI_SCORES+4)
    ADC   __local_hi_score_screen__3
    STA   __local_hi_score_screen__0
-   LDA   #$00
-   ADC   __local_hi_score_screen__2
-   STA   __local_hi_score_screen__1
-   LDY   #$04
+   BCC   .carry_inc@0
+   INC   __local_hi_score_screen__1
+.carry_inc@0:
+   LDY   __local_hi_score_screen__i
    LDA   (__local_hi_score_screen__0),Y
    JSR   bcd_to_decimal2
    LDA   DIGITS+1
@@ -399,15 +395,15 @@ record_hi_score_data_to_disk:
    ASL
    ASL
    ASL
-   STA   __local_record_hi_score_data_to_disk__5
+   STA   __local_record_hi_score_data_to_disk__6
    LDA   #<HI_SCORES
    CLC
-   ADC   __local_record_hi_score_data_to_disk__5
-   STA   __local_record_hi_score_data_to_disk__3
+   ADC   __local_record_hi_score_data_to_disk__6
+   STA   __local_record_hi_score_data_to_disk__4
    LDA   #>HI_SCORES
    ADC   #$00
-   STA   __local_record_hi_score_data_to_disk__4
-   LDX   __local_record_hi_score_data_to_disk__5
+   STA   __local_record_hi_score_data_to_disk__5
+   LDX   __local_record_hi_score_data_to_disk__6
    LDA   HI_SCORES+3,X
    STA   __local_record_hi_score_data_to_disk__0
    LDA   LEVELNUM
@@ -420,6 +416,15 @@ record_hi_score_data_to_disk:
    ROL
    JMP   .i0@end
 .i0_if_end@3:
+   LDA   #>(HI_SCORES+4)
+   STA   __local_record_hi_score_data_to_disk__3
+   LDA   #<(HI_SCORES+4)
+   CLC
+   ADC   __local_record_hi_score_data_to_disk__6
+   STA   __local_record_hi_score_data_to_disk__2
+   BCC   .carry_inc@1
+   INC   __local_record_hi_score_data_to_disk__3
+.carry_inc@1:
    LDA   #$00
    STA   __local_record_hi_score_data_to_disk__i
 .i0_loop@2_start:
@@ -430,15 +435,8 @@ record_hi_score_data_to_disk:
    SEC
    SBC   __local_record_hi_score_data_to_disk__i
    TAX
-   LDA   __local_record_hi_score_data_to_disk__i
-   CLC
-   ADC   __local_record_hi_score_data_to_disk__3
-   STA   __local_record_hi_score_data_to_disk__0
-   LDA   #$00
-   ADC   __local_record_hi_score_data_to_disk__4
-   STA   __local_record_hi_score_data_to_disk__1
-   LDY   #$04
-   LDA   (__local_record_hi_score_data_to_disk__0),Y
+   LDY   __local_record_hi_score_data_to_disk__i
+   LDA   (__local_record_hi_score_data_to_disk__2),Y
    STA   __local_record_hi_score_data_to_disk__0
    LDA   SCORE,X
    CMP   __local_record_hi_score_data_to_disk__0
@@ -461,9 +459,9 @@ record_hi_score_data_to_disk:
    LDA   HI_SCORES,X
    STA   HI_SCORES+8,X
 .loop@4_start:
-   CPX   __local_record_hi_score_data_to_disk__5
+   CPX   __local_record_hi_score_data_to_disk__6
    BNE   .record_hi_score_data_to_disk@rot@1
-   LDX   __local_record_hi_score_data_to_disk__5
+   LDX   __local_record_hi_score_data_to_disk__6
    LDA   #$A0
    STA   HI_SCORES,X
    STA   HI_SCORES+1,X
@@ -471,14 +469,14 @@ record_hi_score_data_to_disk:
    LDA   LEVELNUM
    STA   HI_SCORES+3,X
    LDA   #>(HI_SCORES+4)
-   STA   __local_record_hi_score_data_to_disk__2
+   STA   __local_record_hi_score_data_to_disk__i
    TXA
    CLC
    ADC   #<(HI_SCORES+4)
    STA   __local_record_hi_score_data_to_disk__1
-   BCC   .carry_inc@0
-   INC   __local_record_hi_score_data_to_disk__2
-.carry_inc@0:
+   BCC   .carry_inc@2
+   INC   __local_record_hi_score_data_to_disk__i
+.carry_inc@2:
    LDA   SCORE+3
    STA   HI_SCORES+4,X
    LDA   SCORE+2
@@ -503,7 +501,7 @@ record_hi_score_data_to_disk:
    STA   kbd_entry_index
 .loop@5_start:
    LDY   kbd_entry_index
-   LDA   (__local_record_hi_score_data_to_disk__3),Y
+   LDA   (__local_record_hi_score_data_to_disk__4),Y
    JSR   char_to_sprite_num
    JSR   wait_for_key
    STA   KBDSTRB
@@ -545,7 +543,7 @@ record_hi_score_data_to_disk:
    JMP   .loop@5_start
 .if_end@20:
    LDY   kbd_entry_index
-   STA   (__local_record_hi_score_data_to_disk__3),Y
+   STA   (__local_record_hi_score_data_to_disk__4),Y
    JSR   put_char
    INC   kbd_entry_index
    LDA   kbd_entry_index

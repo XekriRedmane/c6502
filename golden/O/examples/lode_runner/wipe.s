@@ -78,20 +78,18 @@ DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
 __local_iris_wipe_step__0	EQU	$AE
-__local_show_anim_line__0	EQU	$AE
 __local_iris_wipe_step__1	EQU	$AF
 __local_show_anim_line__1	EQU	$AF
 __local_iris_wipe_step__2	EQU	$B0
+__local_show_anim_line__2	EQU	$B0
 __local_iris_wipe_step__3	EQU	$B1
-__local_show_anim_line__i	EQU	$B1
+__local_show_anim_line__3	EQU	$B1
 __local_iris_wipe_step__d_1	EQU	$B2
-__local_show_anim_line__3	EQU	$B2
+__local_show_anim_line__rows_0	EQU	$B2
 __local_iris_wipe_step__d_0	EQU	$B3
-__local_show_anim_line__4	EQU	$B3
+__local_show_anim_line__rows_1	EQU	$B3
 __local_iris_wipe_step__y	EQU	$B4
-__local_show_anim_line__rows_0	EQU	$B4
 __local_iris_wipe_step__x	EQU	$B5
-__local_show_anim_line__rows_1	EQU	$B5
 __local_div_by_7__x	EQU	$B6
 __local_draw_wipe_row__row_1	EQU	$B6
 __local_div_by_7__d_1	EQU	$B7
@@ -169,7 +167,7 @@ DISK_IO	EQU	$C088
 ; def draw_wipe_row params=__zpabi_draw_wipe_row__row_0,__zpabi_draw_wipe_row__row_1,__zpabi_draw_wipe_row__east_0,__zpabi_draw_wipe_row__east_1,__zpabi_draw_wipe_row__west_0,__zpabi_draw_wipe_row__west_1 locals=__local_draw_wipe_row__row_1,__local_draw_wipe_row__row_0,__local_draw_wipe_row__0,__local_draw_wipe_row__1 indirect=false in_cycle=false param_regs=A,X,,,,
 ; def iris_wipe params= locals=__local_iris_wipe__r indirect=false in_cycle=false
 ; def iris_wipe_step params=__zpabi_iris_wipe_step__r locals=__local_iris_wipe_step__0,__local_iris_wipe_step__1,__local_iris_wipe_step__2,__local_iris_wipe_step__3,__local_iris_wipe_step__d_1,__local_iris_wipe_step__d_0,__local_iris_wipe_step__y,__local_iris_wipe_step__x indirect=false in_cycle=false param_regs=A
-; def show_anim_line params=__zpabi_show_anim_line__rows_0,__zpabi_show_anim_line__rows_1 locals=__local_show_anim_line__0,__local_show_anim_line__1,__local_show_anim_line__2,__local_show_anim_line__i,__local_show_anim_line__3,__local_show_anim_line__4,__local_show_anim_line__rows_0,__local_show_anim_line__rows_1 indirect=false in_cycle=false param_regs=A,X carry=true
+; def show_anim_line params=__zpabi_show_anim_line__rows_0,__zpabi_show_anim_line__rows_1 locals=__local_show_anim_line__0,__local_show_anim_line__1,__local_show_anim_line__2,__local_show_anim_line__3,__local_show_anim_line__rows_0,__local_show_anim_line__rows_1 indirect=false in_cycle=false param_regs=A,X carry=true
 ; def spinning_game_over params= locals=__local_spinning_game_over__0,__local_spinning_game_over__i indirect=false in_cycle=false carry=true
 ; def step_left params=__zpabi_step_left__c_0,__zpabi_step_left__c_1 locals=__local_step_left__0,__local_step_left__c,__local_step_left__1 indirect=false in_cycle=false param_regs=A,X
 ; def step_right params=__zpabi_step_right__c_0,__zpabi_step_right__c_1 locals=__local_step_right__0,__local_step_right__c,__local_step_right__1 indirect=false in_cycle=false param_regs=A,X
@@ -757,8 +755,13 @@ show_anim_line:
 .show_anim_line@rot@2:
    LDX   #$20
    JSR   row_to_addr
-   STA   __local_show_anim_line__4
    STX   __local_show_anim_line__3
+   CLC
+   ADC   #$0D
+   STA   __local_show_anim_line__2
+   BCC   .carry_inc@4
+   INC   __local_show_anim_line__3
+.carry_inc@4:
    LDY   #$00
    LDA   (__local_show_anim_line__rows_0),Y
    INC   __local_show_anim_line__rows_0
@@ -773,22 +776,13 @@ show_anim_line:
    SEC
    SBC   __local_show_anim_line__1
    TAX
-   LDA   #$00
-   STA   __local_show_anim_line__i
-   CLC
+   LDY   #$00
 .show_anim_line@rot@1:
-   ADC   __local_show_anim_line__4
-   STA   __local_show_anim_line__0
-   LDA   #$00
-   ADC   __local_show_anim_line__3
-   STA   __local_show_anim_line__1
    LDA   ANIM_PIXELS,X
-   LDY   #$0D
-   STA   (__local_show_anim_line__0),Y
-   INC   __local_show_anim_line__i
+   STA   (__local_show_anim_line__2),Y
+   INY
    INX
-   LDA   __local_show_anim_line__i
-   CMP   #$0E
+   CPY   #$0E
    BCC   .show_anim_line@rot@1
    INC   GAME_ROWNUM
    LDA   GAME_ROWNUM

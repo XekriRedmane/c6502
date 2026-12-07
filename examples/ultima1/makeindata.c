@@ -77,11 +77,11 @@ static bool in_run;
 static bool in_back;
 
 /*
-    Stores the next byte of the castle picture at cell. The paths
+    Stores the next byte of the castle picture at row[col]. The paths
     through the original's state machine jump into each other's middles,
     and the gotos follow them.
 */
-[[c6502::section(".text.high")]] static void mi_decode(uint8_t *cell) {
+[[c6502::section(".text.high")]] static void mi_decode(uint8_t *row, uint8_t col) {
     if (in_run)
         goto run;
     if (in_back)
@@ -90,7 +90,7 @@ static bool in_back;
     if (val == sent_a)
         goto start_run;
     if (val != sent_b) {
-        *cell = val;
+        row[col] = val;
         src++;
         return;
     }
@@ -102,7 +102,7 @@ static bool in_back;
 
 block:
     if (*src != sent_a) {
-        *cell = *src++;
+        row[col] = *src++;
         goto tail;
     }
     /* With no lines left in this pass, the run starts over at the start
@@ -117,7 +117,7 @@ start_run:
     in_run = true;
 
 run:
-    *cell = val;
+    row[col] = val;
     if (--run_len != 0)
         return;
     in_run = false;
@@ -156,7 +156,7 @@ tail:
     do {
         uint8_t line = 191;
         do {
-            mi_decode(hgr1_line(line) + col);
+            mi_decode(hgr1_line(line), col);
         } while (line-- != 0);
     } while (col-- != 0);
 }

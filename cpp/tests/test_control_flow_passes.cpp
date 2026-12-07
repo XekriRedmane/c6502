@@ -433,6 +433,29 @@ TEST_CASE("short_jumps keeps the JMP after an LDY #k that the text may drop") {
   CHECK(dump(apply_short_jumps(in)) == dump(in));
 }
 
+TEST_CASE("short_jumps keeps the JMP after an LDY #k that outline_runs makes the text keep") {
+  // Alone, `f`'s text drops the second `LDY #$85`, since Y holds $85,
+  // and N and Z hold the 0 and 1 of `LDA #$00` at the `JMP`.
+  // `outline_runs` then calls the copies that `f` and `g` share,
+  // `apply_y_peephole` has no value of Y after the `JSR`, and the text
+  // keeps the `LDY`, which sets N to 1 and Z to 0. A `BEQ` or `BPL` in
+  // place of the `JMP` would fall through to `LDA #$02`.
+  const std::string copies = R"(
+    Mov(Data("a" 0) Reg(A) false) Mov(Reg(A) Data("b" 0) false)
+    Mov(Data("c" 0) Reg(A) false) Mov(Reg(A) Data("d" 0) false))";
+  const auto in = top_level(R"(Function("f" true [] [Mov(Imm(133) Reg(Y) false))" + copies + R"(
+      Mov(Imm(0) Reg(A) false) Mov(Imm(133) Reg(Y) false) Jump(".end" [])
+      Mov(Imm(2) Reg(A) false) Label(".end") Return(false false false)])
+    Function("g" true [] [)" + copies + R"( Return(false false false)]))");
+  const auto want = top_level(R"(
+    Function("f" true [] [Mov(Imm(133) Reg(Y) false) Call("f@run0" [] [] None)
+      Mov(Imm(0) Reg(A) false) Mov(Imm(133) Reg(Y) false) Jump(".end" [])
+      Mov(Imm(2) Reg(A) false) Label(".end") Return(false false false)])
+    Function("f@run0" false [] [)" + copies + R"( Return(false false false)])
+    Function("g" true [] [Call("f@run0" [] [] None) Return(false false false)]))");
+  CHECK(dump(apply_outline_runs(apply_short_jumps(in), nullptr, {}, nullptr)) == dump(want));
+}
+
 TEST_CASE("short_jumps keeps the JMP after a label that the text follows Y into") {
   // Both ways into `.m` carry Y = $81, so `apply_y_peephole` drops the
   // `LDY #$81` after it, and N and Z still hold the 0 and 1 of

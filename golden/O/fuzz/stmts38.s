@@ -604,17 +604,14 @@ main:
    SBC   #$02
    EOR   #$FF
    AND   #$07
-   BNE   .lb_skip@2
-   JMP   .switch@2_break
-.lb_skip@2:
+   BEQ   .lb_skip@0
    CMP   #$04
    BEQ   .case@4
    CMP   #$06
-   BNE   .lb_skip@1
-   JMP   .switch@2_break
-.lb_skip@1:
+   BEQ   .lb_skip@0
    CMP   #$07
    BEQ   .case@6
+.lb_skip@0:
    JMP   .switch@2_break
 .case@4:
    LDA   gs9+9
@@ -659,9 +656,9 @@ main:
    ADC   #$01
    STA   __local_main__3
    CPX   #$03
-   BCC   .lb_skip@0
+   BCC   .lb_skip@1
    JMP   .loop@7_break
-.lb_skip@0:
+.lb_skip@1:
    LDA   g1
    EOR   #$81
    STA   g1

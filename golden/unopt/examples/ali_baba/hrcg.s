@@ -3842,9 +3842,7 @@ hrcg_cout:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@22
-   JMP   .if_end@27
-.lb_skip@22:
+   BEQ   .lb_skip@22
    SEC
    LDA   SSP
    SBC   #$02
@@ -3861,6 +3859,7 @@ hrcg_cout:
    LDY   #$02
    STA   (SSP),Y
    JSR   hrcg_draw_char
+.lb_skip@22:
    JMP   .if_end@27
 .if_else@28:
    LDY   #$06

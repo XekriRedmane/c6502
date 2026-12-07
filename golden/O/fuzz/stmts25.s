@@ -264,9 +264,7 @@ f9:
    DEC   g2
    LDA   g2
    AND   #$07
-   BNE   .lb_skip@0
-   JMP   .switch@0_break
-.lb_skip@0:
+   BEQ   .lb_skip@0
    CMP   #$03
    BNE   .default@3
    LDA   gs7+2
@@ -274,6 +272,7 @@ f9:
    STA   __zpabi_mix__v_0
    LDA   gs7+3
    JSR   fin0@run3
+.lb_skip@0:
    JMP   .switch@0_break
 .default@3:
    LDA   gs7+2

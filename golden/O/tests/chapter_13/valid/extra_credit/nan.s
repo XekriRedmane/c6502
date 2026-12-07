@@ -87,9 +87,10 @@ main:
    STY   HARGS+13
    STY   HARGS+14
    JSR   main@run3
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@3
+.lb_skip@4:
    JMP   .main@jthread@3
-.lb_skip@5:
+.lb_skip@3:
    LDA   __local_main__7
    ORA   __local_main__6
    ORA   __local_main__5
@@ -98,9 +99,7 @@ main:
    ORA   __local_main__2
    ORA   __local_main__1
    ORA   __local_main__0
-   BNE   .lb_skip@4
-   JMP   .main@jthread@3
-.lb_skip@4:
+   BEQ   .lb_skip@4
    JSR   main@run5
    LDA   __local_main__7
    STA   HARGS+8
@@ -118,9 +117,9 @@ main:
    STA   HARGS+14
    LDA   __local_main__0
    JSR   main@run3
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@2
    JMP   .main@jthread@3
-.lb_skip@3:
+.lb_skip@2:
    LDA   __local_main__7
    STA   HARGS
    LDA   __local_main__6
@@ -181,9 +180,10 @@ main:
    STA   HARGS+14
    LDA   __local_main__0
    JSR   main@run3
-   BEQ   .lb_skip@2
+   BEQ   .lb_skip@1
+.lb_skip@5:
    JMP   .main@jthread@7
-.lb_skip@2:
+.lb_skip@1:
    LDA   #$3F
    CMP   __local_main__0
    BNE   .jcmp_skip@0
@@ -202,9 +202,7 @@ main:
    CMP   __local_main__6
    BNE   .jcmp_skip@0
    CMP   __local_main__7
-   BNE   .lb_skip@1
-   JMP   .main@jthread@7
-.lb_skip@1:
+   BEQ   .lb_skip@5
 .jcmp_skip@0:
    LDA   __local_main__7
    STA   HARGS

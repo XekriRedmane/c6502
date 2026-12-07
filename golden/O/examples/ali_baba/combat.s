@@ -1666,9 +1666,9 @@ player_attack:
    LDY   #$01
    LDA   (__local_player_attack__target),Y
    CMP   #$FE
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@2
    JMP   .if_else@88
-.lb_skip@3:
+.lb_skip@2:
    LDY   #$02
    LDA   (__local_player_attack__target),Y
    STA   __local_player_attack__2
@@ -1682,18 +1682,17 @@ player_attack:
    BNE   .if_else@90
    LDA   __local_player_attack__1
    CMP   #$1D
-   BCC   .lb_skip@2
+   BCC   .lb_skip@1
+.lb_skip@3:
    JMP   .if_end@87
-.lb_skip@2:
+.lb_skip@1:
    JSR   process_entity_script
    JSR   set_cursor_row21
    LDA   #$02
    JMP   scene_loop
 .if_else@90:
    ORA   #$00
-   BNE   .lb_skip@1
-   JMP   .if_end@87
-.lb_skip@1:
+   BEQ   .lb_skip@3
    LDA   COMBAT_STRENGTH
    CMP   #$0A
    BCS   .player_attack@jthread@0

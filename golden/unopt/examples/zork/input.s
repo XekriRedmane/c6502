@@ -5352,6 +5352,7 @@ instr_sread:
    INY
    STA   (FP),Y
    STA   input_ptr
+.lb_skip@15:
    JMP   .loop@10_start
 .if_end@55:
 .instr_sread@search:
@@ -5378,11 +5379,9 @@ instr_sread:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@15
-   JMP   .loop@10_start
-.lb_skip@15:
+   BNE   .lb_skip@15
    LDA   token_idx
-   LDY   #$7E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

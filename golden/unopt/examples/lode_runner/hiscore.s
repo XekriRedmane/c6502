@@ -2561,11 +2561,9 @@ record_hi_score_data_to_disk:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@6
-   JMP   .loop@5_start
-.lb_skip@6:
+   BEQ   .lb_skip@6
    LDA   kbd_entry_index
-   LDY   #$BD
+   INY
    STA   (FP),Y
    LDA   kbd_entry_index
    SEC
@@ -2582,6 +2580,7 @@ record_hi_score_data_to_disk:
    INY
    STA   (FP),Y
    STA   GAME_COLNUM
+.lb_skip@6:
    JMP   .loop@5_start
 .loop@5_break:
    LDA   #$20

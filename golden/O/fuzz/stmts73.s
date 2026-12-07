@@ -686,10 +686,9 @@ main:
    LDA   z5+2
    SBC   #$00
    STA   z5+2
-   BCC   .lb_skip@2
-   JMP   .switch@5_break
-.lb_skip@2:
+   BCS   .lb_skip@0
    DEC   z5+3
+.lb_skip@0:
    JMP   .switch@5_break
 .default@10:
    LDX   #$00
@@ -744,9 +743,9 @@ main:
    ADC   #$01
    STA   __local_main__6
    LDA   __local_main__w24
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@2
    JMP   .loop@12_break
-.lb_skip@1:
+.lb_skip@2:
    LDA   g3
    LDY   g3+1
    STY   __local_main__l20
@@ -826,9 +825,9 @@ main:
 .loop@12_break:
    INX
    CPX   #$04
-   BCS   .lb_skip@0
+   BCS   .lb_skip@1
    JMP   .loop@11_start
-.lb_skip@0:
+.lb_skip@1:
 .switch@5_break:
    JSR   fin0
    JSR   fin1

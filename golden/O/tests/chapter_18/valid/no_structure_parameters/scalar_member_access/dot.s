@@ -130,64 +130,44 @@ accept_params:
    STA   __local_accept_params__d_divided_0
    LDA   __zpabi_accept_params__d_7
    CMP   #$42
-   BEQ   .lb_skip@12
-   JMP   .accept_params@jthread@6
-.lb_skip@12:
-   LDA   __zpabi_accept_params__d_6
-   CMP   #$8D
-   BEQ   .lb_skip@11
-   JMP   .accept_params@jthread@6
-.lb_skip@11:
-   LDA   __zpabi_accept_params__d_5
-   CMP   #$1A
-   BEQ   .lb_skip@10
-   JMP   .accept_params@jthread@6
-.lb_skip@10:
-   LDA   __zpabi_accept_params__d_4
-   CMP   #$94
-   BEQ   .lb_skip@9
-   JMP   .accept_params@jthread@6
-.lb_skip@9:
-   LDA   __zpabi_accept_params__d_3
-   CMP   #$A2
-   BEQ   .lb_skip@8
-   JMP   .accept_params@jthread@6
-.lb_skip@8:
-   LDA   __zpabi_accept_params__d_2
-   BEQ   .lb_skip@7
-   JMP   .accept_params@jthread@6
-.lb_skip@7:
-   LDA   __zpabi_accept_params__d_1
-   BEQ   .lb_skip@6
-   JMP   .accept_params@jthread@6
-.lb_skip@6:
-   LDA   __zpabi_accept_params__d_0
-   BEQ   .lb_skip@5
-   JMP   .accept_params@jthread@6
-.lb_skip@5:
-   LDA   __zpabi_accept_params__c_1
-   BEQ   .lb_skip@4
-   JMP   .accept_params@jthread@6
-.lb_skip@4:
-   LDA   __zpabi_accept_params__c_0
-   CMP   #$7F
-   BEQ   .lb_skip@3
-   JMP   .accept_params@jthread@6
-.lb_skip@3:
-   LDA   __zpabi_accept_params__l_3
-   BEQ   .lb_skip@2
-   JMP   .accept_params@jthread@6
-.lb_skip@2:
-   LDA   __zpabi_accept_params__l_2
-   CMP   #$01
    BEQ   .lb_skip@1
+.lb_skip@2:
    JMP   .accept_params@jthread@6
 .lb_skip@1:
-   LDA   __zpabi_accept_params__l_1
-   CMP   #$E2
+   LDA   __zpabi_accept_params__d_6
+   CMP   #$8D
+   BNE   .lb_skip@2
+   LDA   __zpabi_accept_params__d_5
+   CMP   #$1A
+   BNE   .lb_skip@2
+   LDA   __zpabi_accept_params__d_4
+   CMP   #$94
+   BNE   .lb_skip@2
+   LDA   __zpabi_accept_params__d_3
+   CMP   #$A2
+   BNE   .lb_skip@2
+   LDA   __zpabi_accept_params__d_2
+   BNE   .lb_skip@3
+   LDA   __zpabi_accept_params__d_1
+   BNE   .lb_skip@3
+   LDA   __zpabi_accept_params__d_0
+   BNE   .lb_skip@3
+   LDA   __zpabi_accept_params__c_1
+   BNE   .lb_skip@3
+   LDA   __zpabi_accept_params__c_0
+   CMP   #$7F
+   BNE   .lb_skip@3
+   LDA   __zpabi_accept_params__l_3
+   BNE   .lb_skip@3
+   LDA   __zpabi_accept_params__l_2
+   CMP   #$01
    BEQ   .lb_skip@0
+.lb_skip@3:
    JMP   .accept_params@jthread@6
 .lb_skip@0:
+   LDA   __zpabi_accept_params__l_1
+   CMP   #$E2
+   BNE   .lb_skip@3
    LDA   __zpabi_accept_params__l_0
    CMP   #$40
    BNE   .accept_params@jthread@6

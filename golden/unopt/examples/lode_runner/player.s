@@ -5933,9 +5933,9 @@ move_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@15
+   BNE   .lb_skip@14
    JMP   .and_false@80
-.lb_skip@15:
+.lb_skip@14:
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$14
@@ -6024,9 +6024,9 @@ move_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@14
+   BNE   .lb_skip@13
    JMP   .if_end@84
-.lb_skip@14:
+.lb_skip@13:
    LDA   PLAYER_Y_ADJ
    LDY   #$20
    STA   (FP),Y
@@ -6250,9 +6250,9 @@ move_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@13
+   BEQ   .lb_skip@12
    JMP   .case@3
-.lb_skip@13:
+.lb_skip@12:
    LDY   #$36
    LDA   (FP),Y
    CMP   #$D5
@@ -6271,9 +6271,9 @@ move_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@12
+   BEQ   .lb_skip@11
    JMP   .case@4
-.lb_skip@12:
+.lb_skip@11:
    LDY   #$36
    LDA   (FP),Y
    CMP   #$CF
@@ -6292,9 +6292,10 @@ move_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@11
+   BEQ   .lb_skip@10
    JMP   .case@5
-.lb_skip@11:
+.lb_skip@10:
+.lb_skip@9:
    JMP   .switch@1_break
 .case@2:
    JSR   try_moving_up
@@ -6316,9 +6317,7 @@ move_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@10
-   JMP   .switch@1_break
-.lb_skip@10:
+   BEQ   .lb_skip@9
 
    ; epilogue
    CLC
@@ -6357,9 +6356,7 @@ move_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@9
-   JMP   .switch@1_break
-.lb_skip@9:
+   BEQ   .lb_skip@9
 
    ; epilogue
    CLC

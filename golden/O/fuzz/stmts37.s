@@ -695,9 +695,7 @@ main:
    CMP   #$01
    BEQ   .case@17
    CMP   #$02
-   BNE   .lb_skip@0
-   JMP   .switch@16_break
-.lb_skip@0:
+   BEQ   .lb_skip@0
    CMP   #$03
    BEQ   .case@19
    CMP   #$05
@@ -720,6 +718,7 @@ main:
    LDA   gs8+4
    ADC   #$00
    JSR   fin2@run7
+.lb_skip@0:
    JMP   .switch@16_break
 .case@19:
    JSR   main@run2

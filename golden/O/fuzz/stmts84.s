@@ -424,19 +424,20 @@ main:
    ASL
    ASL
    AND   #$07
-   BNE   .lb_skip@5
+   BNE   .lb_skip@3
+.lb_skip@4:
    JMP   .switch@12_break
-.lb_skip@5:
+.lb_skip@3:
    CMP   #$02
    BEQ   .case@14
    CMP   #$04
-   BNE   .lb_skip@4
+   BNE   .lb_skip@2
    JMP   .case@22
-.lb_skip@4:
+.lb_skip@2:
    CMP   #$05
-   BNE   .lb_skip@3
+   BNE   .lb_skip@1
    JMP   .case@23
-.lb_skip@3:
+.lb_skip@1:
    JMP   .default@24
 .case@14:
    LDA   ga4+15
@@ -454,13 +455,9 @@ main:
    LDA   #$01
 .cmp_end@5:
    AND   #$07
-   BNE   .lb_skip@2
-   JMP   .switch@12_break
-.lb_skip@2:
+   BEQ   .lb_skip@4
    CMP   #$02
-   BNE   .lb_skip@1
-   JMP   .switch@12_break
-.lb_skip@1:
+   BEQ   .lb_skip@4
    CMP   #$04
    BEQ   .case@18
    CMP   #$06
@@ -501,9 +498,7 @@ main:
    LDA   HARGS+5
    ORA   HARGS+6
    ORA   HARGS+7
-   BEQ   .lb_skip@0
-   JMP   .switch@12_break
-.lb_skip@0:
+   BNE   .lb_skip@0
    LDA   #$00
    SEC
    SBC   HARGS+5
@@ -555,6 +550,7 @@ main:
 .sx_done@12:
    STA   __local_main__l26+1
    STA   __local_main__l26+2
+.lb_skip@0:
    JMP   .switch@12_break
 .case@22:
    LDA   g2

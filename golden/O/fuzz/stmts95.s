@@ -416,9 +416,7 @@ f12:
    CMP   #$03
    BEQ   .case@4
    CMP   #$04
-   BNE   .lb_skip@0
-   JMP   .switch@1_break
-.lb_skip@0:
+   BEQ   .lb_skip@0
    JMP   .default@6
 .case@2:
    LDA   g2
@@ -427,6 +425,7 @@ f12:
    STA   g2
    LDA   #$00
    STA   g2+1
+.lb_skip@0:
    JMP   .switch@1_break
 .case@3:
    LDA   gs6+3

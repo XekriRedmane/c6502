@@ -381,15 +381,14 @@ instr_restore:
 
    JSR   instr_save@run1
    JSR   read_next_sector
-   BCC   .lb_skip@1
-   JMP   .instr_restore@fail
+   BCC   .lb_skip@0
 .lb_skip@1:
+   JMP   .instr_restore@fail
+.lb_skip@0:
    LDY   #$00
    LDA   (Z_HEADER_ADDR),Y
    CMP   BUFF_AREA
-   BEQ   .lb_skip@0
-   JMP   .instr_restore@fail
-.lb_skip@0:
+   BNE   .lb_skip@1
    LDY   #$11
    LDA   (Z_HEADER_ADDR),Y
    STA   __local_instr_restore__1

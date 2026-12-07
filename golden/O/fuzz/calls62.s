@@ -740,10 +740,9 @@ f1:
    INC   $CA
 .carry_inc@0:
    INC   $C9
-   BEQ   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   $C8
+.lb_skip@0:
    JMP   .loop@1_start
 .loop@1_break:
    LDY   #$16

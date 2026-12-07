@@ -473,10 +473,9 @@ f4:
    ADC   __zpabi_f5__p3_0
    STA   __local_f4__l0_1
    INC   __local_f4__it_0
-   BEQ   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   __local_f4__it_1
+.lb_skip@0:
    JMP   .loop@1_start
 .loop@1_break:
    LDA   g0
@@ -778,10 +777,9 @@ f3:
    SBC   #$10
    STA   __local_f3__l3_5
    INC   __local_f3__it_0
-   BEQ   .lb_skip@2
-   JMP   .loop@2_start
-.lb_skip@2:
+   BNE   .lb_skip@2
    INC   __local_f3__it_1
+.lb_skip@2:
    JMP   .loop@2_start
 .loop@2_break:
    LDA   g0

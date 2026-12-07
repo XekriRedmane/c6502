@@ -103,9 +103,7 @@ target:
    BVC   .jcmp_novf@2
    EOR   #$80
 .jcmp_novf@2:
-   BMI   .lb_skip@6
-   JMP   .loop@0_break
-.lb_skip@6:
+   BPL   .loop@0_break
    LDA   __local_target__result_0
    SEC
    SBC   __local_target__i_0
@@ -134,30 +132,19 @@ target:
    INC   __local_target__i_0
    BNE   .loop@0_start
    INC   __local_target__i_1
-   BEQ   .lb_skip@5
-   JMP   .loop@0_start
-.lb_skip@5:
+   BNE   .lb_skip@0
    INC   __local_target__i_2
-   BEQ   .lb_skip@4
-   JMP   .loop@0_start
-.lb_skip@4:
+   BNE   .lb_skip@0
    INC   __local_target__i_3
-   BEQ   .lb_skip@3
-   JMP   .loop@0_start
-.lb_skip@3:
+   BNE   .lb_skip@0
    INC   __local_target__i_4
-   BEQ   .lb_skip@2
-   JMP   .loop@0_start
-.lb_skip@2:
+   BNE   .lb_skip@0
    INC   __local_target__i_5
-   BEQ   .lb_skip@1
-   JMP   .loop@0_start
-.lb_skip@1:
+   BNE   .lb_skip@0
    INC   __local_target__i_6
-   BEQ   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   __local_target__i_7
+.lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
    LDA   __local_target__result_0

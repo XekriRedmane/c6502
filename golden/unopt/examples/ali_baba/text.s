@@ -2068,11 +2068,10 @@ display_message_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@5
-   JMP   .loop@5_continue
-.lb_skip@5:
+   BEQ   .lb_skip@5
    JSR   delay_with_animation
    JSR   print_ctrl_ab
+.lb_skip@5:
    JMP   .loop@5_continue
 .loop@5_break:
    LDA   MSG_LINE_COUNT

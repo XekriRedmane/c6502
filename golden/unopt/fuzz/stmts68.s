@@ -1313,8 +1313,7 @@ f9:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@0
-   JMP   .loop@2_continue
+   BNE   .lb_skip@0
 .lb_skip@0:
    JMP   .loop@2_continue
 .case@4:

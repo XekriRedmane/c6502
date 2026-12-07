@@ -26,8 +26,10 @@
 //
 // Each expansion grows the function by 3 bytes, which can push other
 // branches out of their windows, so the pass repeats on each function
-// until no branch needs expanding. That ends, because the function
-// only grows, and a branch once expanded stays expanded.
+// until no branch needs expanding. A branch that has a `JMP` to its
+// target in reach goes to that `JMP` instead, which costs nothing. That
+// ends, because the function only grows, a branch once expanded stays
+// expanded, and a branch sent to a `JMP` stays in its reach.
 //
 // Per function
 //
@@ -51,6 +53,8 @@
 #include "passes/long_branches.h"
 
 #include <cstddef>
+#include <cstdlib>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -135,6 +139,82 @@ std::vector<ir::Type_instruction> expand_indices(
   return out;
 }
 
+// Returns the address of each instruction from the function's start,
+// and the function's size last.
+std::vector<long> addresses(const std::vector<ir::Type_instruction>& instrs) {
+  std::vector<long> addr(instrs.size() + 1, 0);
+  for (std::size_t i = 0; i < instrs.size(); ++i) {
+    addr[i + 1] = addr[i] + (isa<ir::Label>(instrs[i]) ? 0 : sim::instruction_size(instrs[i]));
+  }
+  return addr;
+}
+
+// Points each branch in `too_far` that has a `JMP` to its target in
+// reach at that `JMP`, through the label in front of it or a new one,
+// which costs no bytes. Returns whether it pointed any.
+bool branch_to_jumps(std::vector<ir::Type_instruction>& instrs,
+                     const std::vector<std::size_t>& too_far, long& counter) {
+  const std::vector<long> addr = addresses(instrs);
+  // The `JMP` that each branch goes to.
+  std::vector<std::pair<std::size_t, std::size_t>> moves;
+  for (const std::size_t i : too_far) {
+    const auto& br = std::get<ir::Branch>(instrs[i]);
+    std::optional<std::size_t> best;
+    for (std::size_t j = 0; j < instrs.size(); ++j) {
+      const auto* jump = as<ir::Jump>(instrs[j]);
+      const long disp = addr[j] - (addr[i] + 2);
+      if (jump != nullptr && jump->target == br.target && jump->reg_args.empty() &&
+          -128 <= disp && disp <= 127 &&
+          (!best || std::labs(disp) < std::labs(addr[*best] - (addr[i] + 2)))) {
+        best = j;
+      }
+    }
+    if (best) {
+      moves.emplace_back(i, *best);
+    }
+  }
+  if (moves.empty()) {
+    return false;
+  }
+  std::vector<std::string> label_at(instrs.size());
+  std::vector<bool> new_label(instrs.size(), false);
+  for (const auto& [i, j] : moves) {
+    if (!label_at[j].empty()) {
+      continue;
+    }
+    if (const auto* label = j > 0 ? as<ir::Label>(instrs[j - 1]) : nullptr) {
+      label_at[j] = label->name;
+    } else {
+      label_at[j] = ".lb_skip@" + std::to_string(counter++);
+      new_label[j] = true;
+    }
+  }
+  for (const auto& [i, j] : moves) {
+    std::get<ir::Branch>(instrs[i]).target = label_at[j];
+  }
+  std::vector<ir::Type_instruction> out;
+  out.reserve(instrs.size() + moves.size());
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    if (new_label[k]) {
+      out.push_back(ir::Label{.name = label_at[k]});
+    }
+    out.push_back(std::move(instrs[k]));
+  }
+  instrs = std::move(out);
+  return true;
+}
+
+// How far behind a branch that's expanded another branch to the same
+// target waits for the next round, where the `JMP` the first one gets
+// is likely to be in its reach.
+constexpr long kWaitBehind = 64;
+
+// Each round points the branches that can't reach their targets at a
+// `JMP` to the target in reach, when there is one. Otherwise it expands
+// them, except a branch that follows one to the same target closely,
+// which waits for the next round and the `JMP` the first one gets. The
+// bounds checks of a jump table's dispatch, which go to one default,
+// share one `JMP` that way.
 std::vector<ir::Type_instruction> expand_function(
     std::vector<ir::Type_instruction> instrs, long& counter) {
   while (true) {
@@ -143,7 +223,22 @@ std::vector<ir::Type_instruction> expand_function(
     if (too_far.empty()) {
       return instrs;
     }
-    instrs = expand_indices(instrs, too_far, counter);
+    if (branch_to_jumps(instrs, too_far, counter)) {
+      continue;
+    }
+    const std::vector<long> addr = addresses(instrs);
+    std::vector<std::size_t> now;
+    std::unordered_map<std::string, long> expanded_at;
+    for (const std::size_t i : too_far) {
+      const std::string& target = std::get<ir::Branch>(instrs[i]).target;
+      if (const auto it = expanded_at.find(target);
+          it != expanded_at.end() && addr[i] - it->second < kWaitBehind) {
+        continue;
+      }
+      expanded_at[target] = addr[i];
+      now.push_back(i);
+    }
+    instrs = expand_indices(instrs, now, counter);
   }
 }
 

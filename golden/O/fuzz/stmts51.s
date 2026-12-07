@@ -223,14 +223,13 @@ f10:
    CMP   #$01
    BEQ   .case@1
    CMP   #$04
-   BNE   .lb_skip@1
-   JMP   .switch@0_break
-.lb_skip@1:
+   BEQ   .lb_skip@0
    CMP   #$05
    BEQ   .if_else@2
    CMP   #$07
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .case@8
+.lb_skip@1:
 .lb_skip@0:
    JMP   .switch@0_break
 .case@1:

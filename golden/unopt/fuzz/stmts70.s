@@ -929,9 +929,10 @@ f8:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@4
-   JMP   .switch@0_break
+   BEQ   .lb_skip@3
 .lb_skip@4:
+   JMP   .switch@0_break
+.lb_skip@3:
    LDY   #$31
    LDA   (FP),Y
    CMP   #$05
@@ -950,9 +951,7 @@ f8:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@3
-   JMP   .switch@0_break
-.lb_skip@3:
+   BEQ   .lb_skip@4
    LDY   #$03
    LDA   (FP),Y
    AND   #$01
@@ -1384,9 +1383,7 @@ f8:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@1
-   JMP   .switch@3_break
-.lb_skip@1:
+   BNE   .lb_skip@0
    LDY   #$76
    LDA   (FP),Y
    CMP   #$05
@@ -1405,8 +1402,9 @@ f8:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@0
+   BEQ   .lb_skip@1
    JMP   .case@9
+.lb_skip@1:
 .lb_skip@0:
    JMP   .switch@3_break
 .case@4:

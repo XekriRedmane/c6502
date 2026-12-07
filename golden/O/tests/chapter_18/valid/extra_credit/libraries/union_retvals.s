@@ -1297,44 +1297,31 @@ pass_params_and_return_in_mem:
    INY
    LDA   (__local_pass_params_and_return_in_mem__result_9),Y
    CMP   #$BF
-   BEQ   .lb_skip@21
+   BEQ   .lb_skip@2
+.lb_skip@3:
    JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@21:
+.lb_skip@2:
    LDA   __local_pass_params_and_return_in_mem__result_16
    CMP   #$C9
-   BEQ   .lb_skip@20
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@20:
+   BNE   .lb_skip@3
    LDA   __local_pass_params_and_return_in_mem__result_15
    CMP   #$99
-   BEQ   .lb_skip@19
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@19:
+   BNE   .lb_skip@3
    LDA   __local_pass_params_and_return_in_mem__result_14
    CMP   #$99
-   BEQ   .lb_skip@18
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@18:
+   BNE   .lb_skip@3
    LDA   __local_pass_params_and_return_in_mem__result_13
    CMP   #$99
-   BEQ   .lb_skip@17
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@17:
+   BNE   .lb_skip@3
    LDA   __local_pass_params_and_return_in_mem__result_12
    CMP   #$99
-   BEQ   .lb_skip@16
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@16:
+   BNE   .lb_skip@3
    LDA   __local_pass_params_and_return_in_mem__result_11
    CMP   #$99
-   BEQ   .lb_skip@15
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@15:
+   BNE   .lb_skip@3
    LDA   __local_pass_params_and_return_in_mem__result_10
    CMP   #$9A
-   BEQ   .lb_skip@14
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@14:
+   BNE   .lb_skip@3
    CLC
    LDA   FP
    ADC   #$22
@@ -1366,44 +1353,31 @@ pass_params_and_return_in_mem:
    INY
    LDA   (__local_pass_params_and_return_in_mem__result_9),Y
    CMP   #$BF
-   BEQ   .lb_skip@13
+   BEQ   .lb_skip@1
+.lb_skip@4:
    JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@13:
+.lb_skip@1:
    LDA   __local_pass_params_and_return_in_mem__result_16
    CMP   #$D3
-   BEQ   .lb_skip@12
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@12:
+   BNE   .lb_skip@4
    LDA   __local_pass_params_and_return_in_mem__result_15
    CMP   #$33
-   BEQ   .lb_skip@11
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@11:
+   BNE   .lb_skip@4
    LDA   __local_pass_params_and_return_in_mem__result_14
    CMP   #$33
-   BEQ   .lb_skip@10
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@10:
+   BNE   .lb_skip@4
    LDA   __local_pass_params_and_return_in_mem__result_13
    CMP   #$33
-   BEQ   .lb_skip@9
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@9:
+   BNE   .lb_skip@4
    LDA   __local_pass_params_and_return_in_mem__result_12
    CMP   #$33
-   BEQ   .lb_skip@8
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@8:
+   BNE   .lb_skip@4
    LDA   __local_pass_params_and_return_in_mem__result_11
    CMP   #$33
-   BEQ   .lb_skip@7
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@7:
+   BNE   .lb_skip@4
    LDA   __local_pass_params_and_return_in_mem__result_10
    CMP   #$33
-   BEQ   .lb_skip@6
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@6:
+   BNE   .lb_skip@4
    CLC
    LDA   FP
    ADC   #$22
@@ -1435,34 +1409,25 @@ pass_params_and_return_in_mem:
    INY
    LDA   (__local_pass_params_and_return_in_mem__result_9),Y
    CMP   #$42
-   BEQ   .lb_skip@5
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@5:
-   LDA   __local_pass_params_and_return_in_mem__result_16
-   CMP   #$E6
-   BEQ   .lb_skip@4
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@4:
-   LDA   __local_pass_params_and_return_in_mem__result_15
-   CMP   #$BC
-   BEQ   .lb_skip@3
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@3:
-   LDA   __local_pass_params_and_return_in_mem__result_14
-   CMP   #$C4
-   BEQ   .lb_skip@2
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@2:
-   LDA   __local_pass_params_and_return_in_mem__result_13
-   CMP   #$1E
-   BEQ   .lb_skip@1
-   JMP   .pass_params_and_return_in_mem@jthread@5
-.lb_skip@1:
-   LDA   __local_pass_params_and_return_in_mem__result_12
-   CMP   #$90
    BEQ   .lb_skip@0
+.lb_skip@5:
    JMP   .pass_params_and_return_in_mem@jthread@5
 .lb_skip@0:
+   LDA   __local_pass_params_and_return_in_mem__result_16
+   CMP   #$E6
+   BNE   .lb_skip@5
+   LDA   __local_pass_params_and_return_in_mem__result_15
+   CMP   #$BC
+   BNE   .lb_skip@5
+   LDA   __local_pass_params_and_return_in_mem__result_14
+   CMP   #$C4
+   BNE   .lb_skip@5
+   LDA   __local_pass_params_and_return_in_mem__result_13
+   CMP   #$1E
+   BNE   .lb_skip@5
+   LDA   __local_pass_params_and_return_in_mem__result_12
+   CMP   #$90
+   BNE   .lb_skip@5
    LDA   __local_pass_params_and_return_in_mem__result_11
    BNE   .pass_params_and_return_in_mem@jthread@5
    LDA   __local_pass_params_and_return_in_mem__result_10

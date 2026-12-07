@@ -242,9 +242,7 @@ f8:
    CMP   #$04
    BEQ   .case@2
    CMP   #$05
-   BNE   .lb_skip@0
-   JMP   .switch@0_break
-.lb_skip@0:
+   BEQ   .lb_skip@0
    CMP   #$07
    BEQ   .case@4
    JMP   .default@5
@@ -307,6 +305,7 @@ f8:
    SBC   #$01
    AND   #$7F
    STA   (DPTR),Y
+.lb_skip@0:
    JMP   .switch@0_break
 .case@4:
    LDA   g3

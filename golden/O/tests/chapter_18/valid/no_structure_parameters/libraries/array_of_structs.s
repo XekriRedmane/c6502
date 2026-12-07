@@ -164,10 +164,9 @@ validate_struct_array:
    RTS
 .if_end@3:
    INC   __local_validate_struct_array__i_0
-   BEQ   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   __local_validate_struct_array__i_1
+.lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
    LDX   #$00

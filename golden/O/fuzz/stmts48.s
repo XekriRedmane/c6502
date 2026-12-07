@@ -537,9 +537,7 @@ f21:
    AND   #$07
    BEQ   .case@9
    CMP   #$02
-   BNE   .lb_skip@3
-   JMP   .switch@8_break
-.lb_skip@3:
+   BEQ   .lb_skip@2
    CMP   #$06
    BEQ   .case@11
    CMP   #$07
@@ -558,6 +556,7 @@ f21:
    LDA   (gp5),Y
    EOR   #$81
    STA   (gp5),Y
+.lb_skip@2:
    JMP   .switch@8_break
 .case@11:
 .case@12:
@@ -615,9 +614,9 @@ f21:
 .default@13:
 .switch@8_break:
    INC   __local_f21__w27
-   BNE   .lb_skip@2
+   BNE   .lb_skip@3
    JMP   .loop@7_start
-.lb_skip@2:
+.lb_skip@3:
    LDX   __zpabi_f21__p22_1
    LDA   __zpabi_f21__p22_0
    RTS

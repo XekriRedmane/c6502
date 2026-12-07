@@ -683,38 +683,25 @@ test_static_arrow:
    INY
    LDA   (__local_test_static_arrow__8),Y
    CMP   #$40
-   BEQ   .lb_skip@9
+   BEQ   .lb_skip@1
+.lb_skip@2:
    JMP   .test_static_arrow@jthread@3
-.lb_skip@9:
+.lb_skip@1:
    LDA   __local_test_static_arrow__1
    CMP   #$24
-   BEQ   .lb_skip@8
-   JMP   .test_static_arrow@jthread@3
-.lb_skip@8:
+   BNE   .lb_skip@2
    LDA   __local_test_static_arrow__2
-   BEQ   .lb_skip@7
-   JMP   .test_static_arrow@jthread@3
-.lb_skip@7:
+   BNE   .lb_skip@2
    LDA   __local_test_static_arrow__3
-   BEQ   .lb_skip@6
-   JMP   .test_static_arrow@jthread@3
-.lb_skip@6:
+   BNE   .lb_skip@2
    LDA   __local_test_static_arrow__4
-   BEQ   .lb_skip@5
-   JMP   .test_static_arrow@jthread@3
-.lb_skip@5:
+   BNE   .lb_skip@2
    LDA   __local_test_static_arrow__5
-   BEQ   .lb_skip@4
-   JMP   .test_static_arrow@jthread@3
-.lb_skip@4:
+   BNE   .lb_skip@2
    LDA   __local_test_static_arrow__6
-   BEQ   .lb_skip@3
-   JMP   .test_static_arrow@jthread@3
-.lb_skip@3:
+   BNE   .lb_skip@2
    LDA   __local_test_static_arrow__7
-   BEQ   .lb_skip@2
-   JMP   .test_static_arrow@jthread@3
-.lb_skip@2:
+   BNE   .lb_skip@2
    LDY   #$04
    LDA   (@13.s_ptr),Y
    STA   __local_test_static_arrow__0
@@ -724,9 +711,7 @@ test_static_arrow:
    LDY   #$08
    LDA   (__local_test_static_arrow__0),Y
    CMP   #$78
-   BEQ   .lb_skip@1
-   JMP   .test_static_arrow@jthread@3
-.lb_skip@1:
+   BNE   .lb_skip@3
    LDY   #$06
    LDA   (@13.s_ptr),Y
    STA   __local_test_static_arrow__7
@@ -752,6 +737,7 @@ test_static_arrow:
    LDA   (@13.s_ptr),Y
    CMP   #$40
    BEQ   .lb_skip@0
+.lb_skip@3:
    JMP   .test_static_arrow@jthread@3
 .lb_skip@0:
    LDA   __local_test_static_arrow__1
@@ -1051,13 +1037,12 @@ test_mixed:
 .if_end@49:
    LDA   __local_test_mixed__out_13
    CMP   #$C0
-   BEQ   .lb_skip@11
+   BEQ   .lb_skip@4
+.lb_skip@5:
    JMP   .test_mixed@jthread@9
-.lb_skip@11:
+.lb_skip@4:
    LDA   __local_test_mixed__out_12
-   BEQ   .lb_skip@10
-   JMP   .test_mixed@jthread@9
-.lb_skip@10:
+   BNE   .lb_skip@5
    LDA   __local_test_mixed__out_11
    BNE   .test_mixed@jthread@9
    LDA   __local_test_mixed__out_10
@@ -1771,9 +1756,9 @@ test_array_of_struct_pointers:
    BVC   .jcmp_novf@10
    EOR   #$80
 .jcmp_novf@10:
-   BMI   .lb_skip@15
+   BMI   .lb_skip@9
    JMP   .loop@0_break
-.lb_skip@15:
+.lb_skip@9:
    LDA   __local_test_array_of_struct_pointers__i
    ASL
    ASL
@@ -1852,10 +1837,9 @@ test_array_of_struct_pointers:
    RTS
 .if_end@99:
    INC   __local_test_array_of_struct_pointers__i
-   BEQ   .lb_skip@14
-   JMP   .loop@0_start
-.lb_skip@14:
+   BNE   .lb_skip@6
    INX
+.lb_skip@6:
    JMP   .loop@0_start
 .loop@0_break:
    LDY   #$35
@@ -1934,9 +1918,9 @@ test_array_of_struct_pointers:
    BVC   .jcmp_novf@12
    EOR   #$80
 .jcmp_novf@12:
-   BMI   .lb_skip@13
+   BMI   .lb_skip@8
    JMP   .loop@1_break
-.lb_skip@13:
+.lb_skip@8:
    LDA   __local_test_array_of_struct_pointers__i
    ASL
    ASL
@@ -2011,10 +1995,9 @@ test_array_of_struct_pointers:
    BNE   .test_array_of_struct_pointers@jthread@10
 .if_end@111:
    INC   __local_test_array_of_struct_pointers__i
-   BEQ   .lb_skip@12
-   JMP   .loop@1_start
-.lb_skip@12:
+   BNE   .lb_skip@7
    INX
+.lb_skip@7:
    JMP   .loop@1_start
 .loop@1_break:
    LDY   #$3C

@@ -175,9 +175,7 @@ main:
    BNE   .if_end@4
    LDA   __local_main__j_0
    CMP   #$02
-   BNE   .lb_skip@9
-   JMP   .loop@1_break
-.lb_skip@9:
+   BEQ   .loop@1_break
 .if_end@4:
    LDA   __local_main__10
    CLC
@@ -232,17 +230,15 @@ main:
    RTS
 .if_end@5:
    INC   __local_main__j_0
-   BEQ   .lb_skip@6
-   JMP   .loop@1_start
-.lb_skip@6:
+   BNE   .lb_skip@0
    INC   __local_main__j_1
+.lb_skip@0:
    JMP   .loop@1_start
 .loop@1_break:
    INC   __local_main__i_0
-   BEQ   .lb_skip@5
-   JMP   .loop@0_start
-.lb_skip@5:
+   BNE   .lb_skip@1
    INC   __local_main__i_1
+.lb_skip@1:
    JMP   .loop@0_start
 .loop@0_break:
    LDA   dbl_nested_arr+24
@@ -325,9 +321,9 @@ main:
    BVC   .jcmp_novf@8
    EOR   #$80
 .jcmp_novf@8:
-   BMI   .lb_skip@4
+   BMI   .lb_skip@6
    JMP   .loop@2_break
-.lb_skip@4:
+.lb_skip@6:
    LDA   __local_main__18
    ASL
    STA   __local_main__15
@@ -353,9 +349,9 @@ main:
    BVC   .jcmp_novf@9
    EOR   #$80
 .jcmp_novf@9:
-   BMI   .lb_skip@3
+   BMI   .lb_skip@5
    JMP   .loop@3_break
-.lb_skip@3:
+.lb_skip@5:
    LDA   __local_main__17
    BNE   .if_end@9
    LDA   __local_main__18
@@ -365,9 +361,9 @@ main:
    BNE   .if_end@9
    LDA   __local_main__13
    CMP   #$01
-   BNE   .lb_skip@2
+   BNE   .lb_skip@4
    JMP   .loop@3_continue
-.lb_skip@2:
+.lb_skip@4:
 .if_end@9:
    LDA   __local_main__13
    CLC
@@ -438,17 +434,15 @@ main:
 .if_end@10:
 .loop@3_continue:
    INC   __local_main__13
-   BEQ   .lb_skip@1
-   JMP   .loop@3_start
-.lb_skip@1:
+   BNE   .lb_skip@2
    INC   __local_main__12
+.lb_skip@2:
    JMP   .loop@3_start
 .loop@3_break:
    INC   __local_main__18
-   BEQ   .lb_skip@0
-   JMP   .loop@2_start
-.lb_skip@0:
+   BNE   .lb_skip@3
    INC   __local_main__17
+.lb_skip@3:
    JMP   .loop@2_start
 .loop@2_break:
    LDX   #$00

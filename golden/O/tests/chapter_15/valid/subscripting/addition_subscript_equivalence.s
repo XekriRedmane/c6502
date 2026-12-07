@@ -271,17 +271,15 @@ main:
    CLC
    ADC   #$04
    STA   __local_main__10
-   BCS   .lb_skip@1
-   JMP   .loop@3_start
-.lb_skip@1:
+   BCC   .lb_skip@0
    INC   __local_main__11
+.lb_skip@0:
    JMP   .loop@3_start
 .loop@3_break:
    INC   __local_main__i
-   BEQ   .lb_skip@0
-   JMP   .loop@2_start
-.lb_skip@0:
+   BNE   .lb_skip@1
    INX
+.lb_skip@1:
    JMP   .loop@2_start
 .loop@2_break:
    LDA   #$F0

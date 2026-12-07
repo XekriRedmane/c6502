@@ -841,12 +841,11 @@ move_loop:
    BNE   .if_end@41
    JSR   commit_move
    JSR   check_threats_here
-   BEQ   .lb_skip@1
-   JMP   .loop@61_start
-.lb_skip@1:
+   BNE   .lb_skip@1
    LDA   #$00
    STA   MOVE_POINTS
    STA   TURN_ACTIVE
+.lb_skip@1:
    JMP   .loop@61_start
 .if_end@41:
    TXA

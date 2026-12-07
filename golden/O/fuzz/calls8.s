@@ -560,10 +560,9 @@ f0:
    ADC   $84
    STA   $C2
    INC   $C1
-   BEQ   .lb_skip@2
-   JMP   .loop@0_start
-.lb_skip@2:
+   BNE   .lb_skip@0
    INC   $C0
+.lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
    LDA   g1
@@ -583,9 +582,9 @@ f0:
    BVC   .jcmp_novf@20
    EOR   #$80
 .jcmp_novf@20:
-   BMI   .lb_skip@1
+   BMI   .lb_skip@2
    JMP   .loop@1_break
-.lb_skip@1:
+.lb_skip@2:
    LDA   $C5
    STA   __zpabi_f1__p0_0
    LDA   $C4
@@ -658,10 +657,9 @@ f0:
    ADC   $84
    STA   $C2
    INC   $C1
-   BEQ   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
+   BNE   .lb_skip@1
    INC   $C0
+.lb_skip@1:
    JMP   .loop@1_start
 .loop@1_break:
    LDA   g1

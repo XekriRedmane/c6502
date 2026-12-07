@@ -283,9 +283,7 @@ f0:
    BVC   .jcmp_novf@23
    EOR   #$80
 .jcmp_novf@23:
-   BMI   .lb_skip@1
-   JMP   .loop@2_break
-.lb_skip@1:
+   BPL   .loop@2_break
    LDA   __local_f0__l0_0
    SEC
    SBC   __zpabi_f0__p1
@@ -339,10 +337,9 @@ f0:
    ADC   __local_f0__0
    STA   __local_f0__l0_1
    INC   __local_f0__it_0
-   BEQ   .lb_skip@0
-   JMP   .loop@2_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   __local_f0__it_1
+.lb_skip@0:
    JMP   .loop@2_start
 .loop@2_break:
    LDA   __local_f0__l0_0

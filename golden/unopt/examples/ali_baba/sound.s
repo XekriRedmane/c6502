@@ -810,10 +810,9 @@ tune_player:
    STA   (FP),Y
 .if_end@5:
    LDA   BORDER_ANIM_ON
-   BNE   .lb_skip@11
-   JMP   .if_end@3
-.lb_skip@11:
+   BEQ   .lb_skip@1
    JSR   border_anim_step
+.lb_skip@1:
    JMP   .if_end@3
 .if_else@4:
    LDY   #$26
@@ -841,9 +840,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@10
+   BEQ   .lb_skip@11
    JMP   .case@8
-.lb_skip@10:
+.lb_skip@11:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$20
@@ -862,9 +861,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@9
+   BEQ   .lb_skip@10
    JMP   .case@9
-.lb_skip@9:
+.lb_skip@10:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$21
@@ -883,9 +882,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@8
+   BEQ   .lb_skip@9
    JMP   .case@10
-.lb_skip@8:
+.lb_skip@9:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$22
@@ -904,9 +903,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@7
+   BEQ   .lb_skip@8
    JMP   .case@11
-.lb_skip@7:
+.lb_skip@8:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$23
@@ -925,9 +924,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@6
+   BEQ   .lb_skip@7
    JMP   .case@12
-.lb_skip@6:
+.lb_skip@7:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$24
@@ -946,9 +945,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@6
    JMP   .case@13
-.lb_skip@5:
+.lb_skip@6:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$25
@@ -967,9 +966,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@5
    JMP   .case@14
-.lb_skip@4:
+.lb_skip@5:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$26
@@ -988,9 +987,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@4
    JMP   .case@15
-.lb_skip@3:
+.lb_skip@4:
    JMP   .default@16
 .case@8:
    LDA   TUNE_PC
@@ -1175,9 +1174,9 @@ tune_player:
    LDA   (FP),Y
    STA   TUNE_PC+1
    LDA   ATTRACT_FLAG
-   BNE   .lb_skip@2
+   BNE   .lb_skip@3
    JMP   .if_end@10
-.lb_skip@2:
+.lb_skip@3:
    LDA   KBD
    LDY   #$67
    STA   (FP),Y
@@ -1221,9 +1220,9 @@ tune_player:
    RTS
 .if_end@11:
    LDA   INPUT_MODE
-   BNE   .lb_skip@1
+   BNE   .lb_skip@2
    JMP   .if_end@12
-.lb_skip@1:
+.lb_skip@2:
    LDA   BUTN
    LDY   #$6C
    STA   (FP),Y

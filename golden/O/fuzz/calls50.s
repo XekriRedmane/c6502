@@ -566,10 +566,9 @@ f2:
    ADC   __zpabi_f4__p2_0
    STA   __zpabi_f4__p3_1
    INC   __local_f2__it_0
-   BEQ   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   __local_f2__it_1
+.lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
    LDA   __zpabi_f4__p3_0

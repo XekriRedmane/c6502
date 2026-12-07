@@ -1834,9 +1834,9 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@4
+   BNE   .lb_skip@3
    JMP   .loop@0_break
-.lb_skip@4:
+.lb_skip@3:
    LDA   #<ga4
    LDY   #$34
    STA   (FP),Y
@@ -2264,9 +2264,9 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@2
    JMP   .case@3
-.lb_skip@3:
+.lb_skip@2:
    LDY   #$75
    LDA   (FP),Y
    CMP   #$05
@@ -2285,9 +2285,9 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@2
+   BEQ   .lb_skip@1
    JMP   .case@9
-.lb_skip@2:
+.lb_skip@1:
    JMP   .switch@1_break
 .case@2:
    LDA   #<gs5
@@ -2444,9 +2444,10 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@0
+.lb_skip@4:
    JMP   .switch@4_break
-.lb_skip@1:
+.lb_skip@0:
    LDY   #$95
    LDA   (FP),Y
    CMP   #$05
@@ -2465,11 +2466,9 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
-   JMP   .switch@4_break
-.lb_skip@0:
+   BEQ   .lb_skip@4
    LDA   #$00
-   LDY   #$9B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

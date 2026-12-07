@@ -169,9 +169,7 @@ set_doubles:
    SBC   __zpabi_set_doubles__n_2
    LDA   __local_set_doubles__i_3
    SBC   __zpabi_set_doubles__n_3
-   BCC   .lb_skip@3
-   JMP   .loop@0_break
-.lb_skip@3:
+   BCS   .loop@0_break
    LDA   __local_set_doubles__i_0
    ASL
    STA   __local_set_doubles__2
@@ -213,18 +211,13 @@ set_doubles:
    INY
    STA   (__local_set_doubles__0),Y
    INC   __local_set_doubles__i_0
-   BEQ   .lb_skip@2
-   JMP   .loop@0_start
-.lb_skip@2:
+   BNE   .lb_skip@0
    INX
-   BEQ   .lb_skip@1
-   JMP   .loop@0_start
-.lb_skip@1:
+   BNE   .lb_skip@0
    INC   __local_set_doubles__i_2
-   BEQ   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   __local_set_doubles__i_3
+.lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
    RTS

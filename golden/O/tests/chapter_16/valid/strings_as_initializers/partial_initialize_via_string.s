@@ -80,9 +80,7 @@ test_static_nested:
    BVC   .jcmp_novf@0
    EOR   #$80
 .jcmp_novf@0:
-   BMI   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BPL   .loop@0_break
    LDA   __local_test_static_nested__i
    ASL
    ASL
@@ -144,10 +142,9 @@ test_static_nested:
    JMP   .loop@1_start
 .loop@1_break:
    INC   __local_test_static_nested__i
-   BEQ   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INY
+.lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
    JMP   test_static_nested@tail0
@@ -217,9 +214,9 @@ test_automatic_nested:
    BVC   .jcmp_novf@2
    EOR   #$80
 .jcmp_novf@2:
-   BMI   .lb_skip@7
+   BMI   .lb_skip@6
    JMP   .loop@2_break
-.lb_skip@7:
+.lb_skip@6:
    LDA   #>__local_test_automatic_nested__nested_auto
    STA   __local_test_automatic_nested__5
    LDA   __local_test_automatic_nested__i_0
@@ -247,9 +244,9 @@ test_automatic_nested:
    BVC   .jcmp_novf@3
    EOR   #$80
 .jcmp_novf@3:
-   BMI   .lb_skip@6
+   BMI   .lb_skip@5
    JMP   .loop@3_break
-.lb_skip@6:
+.lb_skip@5:
    LDA   __local_test_automatic_nested__j_0
    ASL
    ASL
@@ -271,9 +268,9 @@ test_automatic_nested:
    BVC   .jcmp_novf@4
    EOR   #$80
 .jcmp_novf@4:
-   BMI   .lb_skip@5
+   BMI   .lb_skip@4
    JMP   .loop@4_break
-.lb_skip@5:
+.lb_skip@4:
    LDA   (__local_test_automatic_nested__1),Y
    STA   __local_test_automatic_nested__0
    LDA   __local_test_automatic_nested__i_0
@@ -356,24 +353,21 @@ test_automatic_nested:
    RTS
 .if_end@48:
    INY
-   BEQ   .lb_skip@4
-   JMP   .loop@4_start
-.lb_skip@4:
+   BNE   .lb_skip@1
    INC   __local_test_automatic_nested__k_1
+.lb_skip@1:
    JMP   .loop@4_start
 .loop@4_break:
    INC   __local_test_automatic_nested__j_0
-   BEQ   .lb_skip@3
-   JMP   .loop@3_start
-.lb_skip@3:
+   BNE   .lb_skip@2
    INC   __local_test_automatic_nested__j_1
+.lb_skip@2:
    JMP   .loop@3_start
 .loop@3_break:
    INC   __local_test_automatic_nested__i_0
-   BEQ   .lb_skip@2
-   JMP   .loop@2_start
-.lb_skip@2:
+   BNE   .lb_skip@3
    INC   __local_test_automatic_nested__i_1
+.lb_skip@3:
    JMP   .loop@2_start
 .loop@2_break:
    JMP   test_static_nested@tail0

@@ -134,10 +134,9 @@ main:
    LDA   #$01
    JSR   lots_of_args
    INC   __local_main__i_0
-   BEQ   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   __local_main__i_1
+.lb_skip@0:
    JMP   .loop@0_start
 .vthread@0:
    LDX   #$00

@@ -558,11 +558,9 @@ floor_enemy_advance:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
-   JMP   .if_end@6
-.lb_skip@0:
+   BEQ   .lb_skip@0
    LDA   #$00
-   LDY   #$69
+   INY
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
@@ -579,6 +577,7 @@ floor_enemy_advance:
    LDY   #$69
    LDA   (FP),Y
    STA   enemy_flag,X
+.lb_skip@0:
    JMP   .if_end@6
 .if_else@7:
    LDY   #$95

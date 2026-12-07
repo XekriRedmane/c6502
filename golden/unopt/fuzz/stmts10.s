@@ -1331,9 +1331,8 @@ f12:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@4
-   JMP   .loop@0_break
-.lb_skip@4:
+   BEQ   .lb_skip@0
+.lb_skip@0:
    JMP   .loop@0_break
 .loop@1_start:
    LDY   #$49
@@ -1365,11 +1364,9 @@ f12:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@5
-   JMP   .loop@0_continue
-.lb_skip@5:
+   BEQ   .loop@0_continue
    LDA   g4
-   LDY   #$4E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1496,9 +1493,9 @@ f12:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@4
    JMP   .case@4
-.lb_skip@3:
+.lb_skip@4:
    LDY   #$5C
    LDA   (FP),Y
    CMP   #$06
@@ -1517,9 +1514,9 @@ f12:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@2
+   BEQ   .lb_skip@3
    JMP   .case@5
-.lb_skip@2:
+.lb_skip@3:
    LDY   #$5C
    LDA   (FP),Y
    CMP   #$07
@@ -1538,9 +1535,9 @@ f12:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@2
    JMP   .case@6
-.lb_skip@1:
+.lb_skip@2:
    JMP   .switch@2_break
 .case@3:
    LDA   gp10
@@ -1826,9 +1823,9 @@ f12:
    STA   (FP),Y
    STA   g4
    LDA   (FP),Y
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .if_end@0
-.lb_skip@0:
+.lb_skip@1:
    LDA   g4
    LDY   #$95
    STA   (FP),Y
@@ -2500,9 +2497,9 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@6
+   BNE   .lb_skip@5
    JMP   .if_else@2
-.lb_skip@6:
+.lb_skip@5:
    LDA   #$00
    LDY   #$31
    STA   (FP),Y

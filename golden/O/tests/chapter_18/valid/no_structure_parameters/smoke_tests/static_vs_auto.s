@@ -97,10 +97,9 @@ main:
 .if_end@6:
 .if_end@0:
    INY
-   BEQ   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INX
+.lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
    LDX   #$00

@@ -322,9 +322,9 @@ f7:
    CMP   #$04
    BEQ   .case@5
    CMP   #$05
-   BNE   .lb_skip@3
+   BNE   .lb_skip@2
    JMP   .case@6
-.lb_skip@3:
+.lb_skip@2:
    JMP   .default@7
 .case@3:
    JSR   fin2@run3
@@ -339,9 +339,7 @@ f7:
    STA   gs6+3
    LDA   __zpabi_mix__v_0
    ORA   __local_f7__1
-   BEQ   .lb_skip@2
-   JMP   .switch@2_break
-.lb_skip@2:
+   BNE   .lb_skip@0
    LDA   ga5+4
    SEC
    SBC   #$05
@@ -352,10 +350,9 @@ f7:
    LDA   ga5+6
    SBC   #$00
    STA   ga5+6
-   BCC   .lb_skip@1
-   JMP   .switch@2_break
-.lb_skip@1:
+   BCS   .lb_skip@0
    DEC   ga5+7
+.lb_skip@0:
    JMP   .switch@2_break
 .case@4:
 .case@5:
@@ -423,9 +420,9 @@ f7:
 .default@7:
 .switch@2_break:
    INC   __local_f7__w12
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .loop@1_start
-.lb_skip@0:
+.lb_skip@1:
    LDA   gs6+1
    STA   __zpabi_mix__v_0
    BMI   .sx_neg@22
@@ -534,9 +531,9 @@ main:
    ADC   #$01
    STA   __local_main__5
    CPX   #$04
-   BCC   .lb_skip@5
+   BCC   .lb_skip@4
    JMP   .loop@14_break
-.lb_skip@5:
+.lb_skip@4:
    LDX   #$00
 .loop@15_continue:
    TXA
@@ -544,9 +541,9 @@ main:
    ADC   #$01
    STA   __local_main__4
    CPX   #$02
-   BCC   .lb_skip@4
+   BCC   .lb_skip@3
    JMP   .loop@15_break
-.lb_skip@4:
+.lb_skip@3:
    LDA   __local_main__l18
    LDX   __local_main__6
    STX   __local_main__2

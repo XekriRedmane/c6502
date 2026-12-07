@@ -1520,9 +1520,9 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@10
+   BEQ   .lb_skip@8
    JMP   .switch@5_break
-.lb_skip@10:
+.lb_skip@8:
    LDY   #$03
    LDA   (FP),Y
    CLC
@@ -1590,9 +1590,9 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@9
+   BNE   .lb_skip@7
    JMP   .loop@8_break
-.lb_skip@9:
+.lb_skip@7:
    LDA   g1
    CLC
    ADC   #$01
@@ -1644,9 +1644,9 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@8
+   BEQ   .lb_skip@6
    JMP   .loop@8_continue
-.lb_skip@8:
+.lb_skip@6:
    LDY   #$27
    LDA   (FP),Y
    CMP   #$03
@@ -1665,9 +1665,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@7
-   JMP   .loop@8_continue
-.lb_skip@7:
+   BNE   .lb_skip@9
    LDY   #$27
    LDA   (FP),Y
    CMP   #$04
@@ -1686,9 +1684,10 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@6
+   BEQ   .lb_skip@5
+.lb_skip@9:
    JMP   .loop@8_continue
-.lb_skip@6:
+.lb_skip@5:
    LDY   #$27
    LDA   (FP),Y
    CMP   #$07
@@ -1707,9 +1706,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@5
-   JMP   .loop@8_continue
-.lb_skip@5:
+   BEQ   .lb_skip@9
    LDA   gp5
    STA   DPTR
    LDA   gp5+1

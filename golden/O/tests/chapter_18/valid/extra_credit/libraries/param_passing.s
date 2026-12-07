@@ -1032,67 +1032,49 @@ pass_xmm_union_in_memory:
    LDY   #$0A
    LDA   (FP),Y
    CMP   #$3F
-   BEQ   .lb_skip@26
+   BEQ   .lb_skip@4
+.lb_skip@5:
    JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@26:
+.lb_skip@4:
    LDY   #$09
    LDA   (FP),Y
    CMP   #$F0
-   BEQ   .lb_skip@25
-   JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@25:
-   LDY   #$08
+   BNE   .lb_skip@5
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@24
-   JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@24:
-   LDY   #$07
+   BNE   .lb_skip@5
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@23
-   JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@23:
-   LDY   #$06
+   BNE   .lb_skip@5
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@22
-   JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@22:
-   LDY   #$05
+   BNE   .lb_skip@5
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@21
-   JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@21:
-   LDY   #$04
+   BNE   .lb_skip@6
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@20
-   JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@20:
-   LDY   #$03
+   BNE   .lb_skip@6
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@19
-   JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@19:
+   BNE   .lb_skip@6
    LDY   #$12
    LDA   (FP),Y
    CMP   #$40
-   BEQ   .lb_skip@18
-   JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@18:
-   LDY   #$11
+   BNE   .lb_skip@6
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@17
-   JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@17:
-   LDY   #$10
+   BNE   .lb_skip@6
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@16
+   BEQ   .lb_skip@3
+.lb_skip@6:
    JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@16:
+.lb_skip@3:
    LDY   #$0F
    LDA   (FP),Y
-   BEQ   .lb_skip@15
-   JMP   .pass_xmm_union_in_memory@jthread@2
-.lb_skip@15:
-   LDY   #$0E
+   BNE   .lb_skip@6
+   DEY
    LDA   (FP),Y
    BNE   .pass_xmm_union_in_memory@jthread@2
    DEY
@@ -1216,26 +1198,19 @@ pass_xmm_union_in_memory:
    INY
    LDA   (__local_pass_xmm_union_in_memory__8),Y
    CMP   #$C0
-   BEQ   .lb_skip@14
+   BEQ   .lb_skip@2
+.lb_skip@7:
    JMP   .pass_xmm_union_in_memory@jthread@3
-.lb_skip@14:
+.lb_skip@2:
    LDA   __local_pass_xmm_union_in_memory__1
    CMP   #$24
-   BEQ   .lb_skip@13
-   JMP   .pass_xmm_union_in_memory@jthread@3
-.lb_skip@13:
+   BNE   .lb_skip@7
    LDA   __local_pass_xmm_union_in_memory__2
-   BEQ   .lb_skip@12
-   JMP   .pass_xmm_union_in_memory@jthread@3
-.lb_skip@12:
+   BNE   .lb_skip@7
    LDA   __local_pass_xmm_union_in_memory__3
-   BEQ   .lb_skip@11
-   JMP   .pass_xmm_union_in_memory@jthread@3
-.lb_skip@11:
+   BNE   .lb_skip@7
    LDA   __local_pass_xmm_union_in_memory__4
-   BEQ   .lb_skip@10
-   JMP   .pass_xmm_union_in_memory@jthread@3
-.lb_skip@10:
+   BNE   .lb_skip@7
    LDA   __local_pass_xmm_union_in_memory__5
    BNE   .pass_xmm_union_in_memory@jthread@3
    LDA   __local_pass_xmm_union_in_memory__6
@@ -1350,26 +1325,19 @@ pass_xmm_union_in_memory:
    INY
    LDA   (__local_pass_xmm_union_in_memory__8),Y
    CMP   #$C0
-   BEQ   .lb_skip@9
+   BEQ   .lb_skip@1
+.lb_skip@8:
    JMP   .pass_xmm_union_in_memory@jthread@4
-.lb_skip@9:
+.lb_skip@1:
    LDA   __local_pass_xmm_union_in_memory__1
    CMP   #$24
-   BEQ   .lb_skip@8
-   JMP   .pass_xmm_union_in_memory@jthread@4
-.lb_skip@8:
+   BNE   .lb_skip@8
    LDA   __local_pass_xmm_union_in_memory__2
-   BEQ   .lb_skip@7
-   JMP   .pass_xmm_union_in_memory@jthread@4
-.lb_skip@7:
+   BNE   .lb_skip@8
    LDA   __local_pass_xmm_union_in_memory__3
-   BEQ   .lb_skip@6
-   JMP   .pass_xmm_union_in_memory@jthread@4
-.lb_skip@6:
+   BNE   .lb_skip@8
    LDA   __local_pass_xmm_union_in_memory__4
-   BEQ   .lb_skip@5
-   JMP   .pass_xmm_union_in_memory@jthread@4
-.lb_skip@5:
+   BNE   .lb_skip@8
    LDA   __local_pass_xmm_union_in_memory__5
    BNE   .pass_xmm_union_in_memory@jthread@4
    LDA   __local_pass_xmm_union_in_memory__6
@@ -1484,28 +1452,21 @@ pass_xmm_union_in_memory:
    INY
    LDA   (__local_pass_xmm_union_in_memory__8),Y
    CMP   #$41
-   BEQ   .lb_skip@4
-   JMP   .pass_xmm_union_in_memory@jthread@5
-.lb_skip@4:
-   LDA   __local_pass_xmm_union_in_memory__1
-   CMP   #$14
-   BEQ   .lb_skip@3
-   JMP   .pass_xmm_union_in_memory@jthread@5
-.lb_skip@3:
-   LDA   __local_pass_xmm_union_in_memory__2
-   CMP   #$24
-   BEQ   .lb_skip@2
-   JMP   .pass_xmm_union_in_memory@jthread@5
-.lb_skip@2:
-   LDA   __local_pass_xmm_union_in_memory__3
-   CMP   #$40
-   BEQ   .lb_skip@1
-   JMP   .pass_xmm_union_in_memory@jthread@5
-.lb_skip@1:
-   LDA   __local_pass_xmm_union_in_memory__4
    BEQ   .lb_skip@0
+.lb_skip@9:
    JMP   .pass_xmm_union_in_memory@jthread@5
 .lb_skip@0:
+   LDA   __local_pass_xmm_union_in_memory__1
+   CMP   #$14
+   BNE   .lb_skip@9
+   LDA   __local_pass_xmm_union_in_memory__2
+   CMP   #$24
+   BNE   .lb_skip@9
+   LDA   __local_pass_xmm_union_in_memory__3
+   CMP   #$40
+   BNE   .lb_skip@9
+   LDA   __local_pass_xmm_union_in_memory__4
+   BNE   .lb_skip@9
    LDA   __local_pass_xmm_union_in_memory__5
    BNE   .pass_xmm_union_in_memory@jthread@5
    LDA   __local_pass_xmm_union_in_memory__6
@@ -1693,110 +1654,76 @@ pass_borderline_xmm_union:
    LDY   #$1A
    LDA   (FP),Y
    CMP   #$40
-   BEQ   .lb_skip@56
+   BEQ   .lb_skip@13
+.lb_skip@14:
    JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@56:
+.lb_skip@13:
    LDY   #$19
    LDA   (FP),Y
    CMP   #$22
-   BEQ   .lb_skip@55
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@55:
-   LDY   #$18
+   BNE   .lb_skip@14
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@54
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@54:
-   LDY   #$17
+   BNE   .lb_skip@14
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@53
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@53:
-   LDY   #$16
+   BNE   .lb_skip@14
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@52
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@52:
-   LDY   #$15
+   BNE   .lb_skip@14
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@51
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@51:
-   LDY   #$14
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@50
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@50:
-   LDY   #$13
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@49
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@49:
+   BNE   .lb_skip@15
    LDY   #$22
    LDA   (FP),Y
    CMP   #$40
-   BEQ   .lb_skip@48
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@48:
-   LDY   #$21
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
    CMP   #$20
-   BEQ   .lb_skip@47
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@47:
-   LDY   #$20
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@46
+   BEQ   .lb_skip@12
+.lb_skip@15:
    JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@46:
+.lb_skip@12:
    LDY   #$1F
    LDA   (FP),Y
-   BEQ   .lb_skip@45
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@45:
-   LDY   #$1E
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@44
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@44:
-   LDY   #$1D
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@43
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@43:
-   LDY   #$1C
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@42
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@42:
-   LDY   #$1B
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@41
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@41:
+   BNE   .lb_skip@15
    LDY   #$2A
    LDA   (FP),Y
    CMP   #$40
-   BEQ   .lb_skip@40
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@40:
-   LDY   #$29
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
    CMP   #$1C
-   BEQ   .lb_skip@39
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@39:
-   LDY   #$28
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@38
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@38:
-   LDY   #$27
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@37
-   JMP   .pass_borderline_xmm_union@jthread@3
-.lb_skip@37:
-   LDY   #$26
+   BNE   .lb_skip@15
+   DEY
    LDA   (FP),Y
    BNE   .pass_borderline_xmm_union@jthread@3
    DEY
@@ -1920,26 +1847,19 @@ pass_borderline_xmm_union:
    INY
    LDA   (__local_pass_borderline_xmm_union__8),Y
    CMP   #$C0
-   BEQ   .lb_skip@36
+   BEQ   .lb_skip@11
+.lb_skip@16:
    JMP   .pass_borderline_xmm_union@jthread@4
-.lb_skip@36:
+.lb_skip@11:
    LDA   __local_pass_borderline_xmm_union__1
    CMP   #$24
-   BEQ   .lb_skip@35
-   JMP   .pass_borderline_xmm_union@jthread@4
-.lb_skip@35:
+   BNE   .lb_skip@16
    LDA   __local_pass_borderline_xmm_union__2
-   BEQ   .lb_skip@34
-   JMP   .pass_borderline_xmm_union@jthread@4
-.lb_skip@34:
+   BNE   .lb_skip@16
    LDA   __local_pass_borderline_xmm_union__3
-   BEQ   .lb_skip@33
-   JMP   .pass_borderline_xmm_union@jthread@4
-.lb_skip@33:
+   BNE   .lb_skip@16
    LDA   __local_pass_borderline_xmm_union__4
-   BEQ   .lb_skip@32
-   JMP   .pass_borderline_xmm_union@jthread@4
-.lb_skip@32:
+   BNE   .lb_skip@16
    LDA   __local_pass_borderline_xmm_union__5
    BNE   .pass_borderline_xmm_union@jthread@4
    LDA   __local_pass_borderline_xmm_union__6
@@ -2054,28 +1974,21 @@ pass_borderline_xmm_union:
    INY
    LDA   (__local_pass_borderline_xmm_union__8),Y
    CMP   #$41
-   BEQ   .lb_skip@31
+   BEQ   .lb_skip@10
+.lb_skip@17:
    JMP   .pass_borderline_xmm_union@jthread@5
-.lb_skip@31:
+.lb_skip@10:
    LDA   __local_pass_borderline_xmm_union__1
    CMP   #$24
-   BEQ   .lb_skip@30
-   JMP   .pass_borderline_xmm_union@jthread@5
-.lb_skip@30:
+   BNE   .lb_skip@17
    LDA   __local_pass_borderline_xmm_union__2
    CMP   #$24
-   BEQ   .lb_skip@29
-   JMP   .pass_borderline_xmm_union@jthread@5
-.lb_skip@29:
+   BNE   .lb_skip@17
    LDA   __local_pass_borderline_xmm_union__3
    CMP   #$40
-   BEQ   .lb_skip@28
-   JMP   .pass_borderline_xmm_union@jthread@5
-.lb_skip@28:
+   BNE   .lb_skip@17
    LDA   __local_pass_borderline_xmm_union__4
-   BEQ   .lb_skip@27
-   JMP   .pass_borderline_xmm_union@jthread@5
-.lb_skip@27:
+   BNE   .lb_skip@17
    LDA   __local_pass_borderline_xmm_union__5
    BNE   .pass_borderline_xmm_union@jthread@5
    LDA   __local_pass_borderline_xmm_union__6
@@ -2192,114 +2105,79 @@ pass_mixed_reg_in_memory:
 
    LDA   __zpabi_pass_mixed_reg_in_memory__d1_7
    CMP   #$40
-   BEQ   .lb_skip@78
+   BEQ   .lb_skip@20
+.lb_skip@21:
    JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@78:
+.lb_skip@20:
    LDA   __zpabi_pass_mixed_reg_in_memory__d1_6
    CMP   #$59
-   BEQ   .lb_skip@77
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@77:
+   BNE   .lb_skip@21
    LDA   __zpabi_pass_mixed_reg_in_memory__d1_5
    CMP   #$4C
-   BEQ   .lb_skip@76
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@76:
+   BNE   .lb_skip@21
    LDA   __zpabi_pass_mixed_reg_in_memory__d1_4
    CMP   #$CC
-   BEQ   .lb_skip@75
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@75:
+   BNE   .lb_skip@21
    LDA   __zpabi_pass_mixed_reg_in_memory__d1_3
    CMP   #$CC
-   BEQ   .lb_skip@74
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@74:
+   BNE   .lb_skip@21
    LDA   __zpabi_pass_mixed_reg_in_memory__d1_2
    CMP   #$CC
-   BEQ   .lb_skip@73
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@73:
+   BNE   .lb_skip@22
    LDA   __zpabi_pass_mixed_reg_in_memory__d1_1
    CMP   #$CC
-   BEQ   .lb_skip@72
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@72:
+   BNE   .lb_skip@22
    LDA   __zpabi_pass_mixed_reg_in_memory__d1_0
    CMP   #$CD
-   BEQ   .lb_skip@71
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@71:
+   BNE   .lb_skip@22
    LDA   __zpabi_pass_mixed_reg_in_memory__d2_7
    CMP   #$40
-   BEQ   .lb_skip@70
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@70:
+   BNE   .lb_skip@22
    LDA   __zpabi_pass_mixed_reg_in_memory__d2_6
    CMP   #$59
-   BEQ   .lb_skip@69
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@69:
+   BNE   .lb_skip@22
    LDA   __zpabi_pass_mixed_reg_in_memory__d2_5
    CMP   #$93
-   BEQ   .lb_skip@68
+   BEQ   .lb_skip@19
+.lb_skip@22:
    JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@68:
+.lb_skip@19:
    LDA   __zpabi_pass_mixed_reg_in_memory__d2_4
    CMP   #$33
-   BEQ   .lb_skip@67
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@67:
+   BNE   .lb_skip@22
    LDA   __zpabi_pass_mixed_reg_in_memory__d2_3
    CMP   #$33
-   BEQ   .lb_skip@66
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@66:
+   BNE   .lb_skip@22
    LDA   __zpabi_pass_mixed_reg_in_memory__d2_2
    CMP   #$33
-   BEQ   .lb_skip@65
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@65:
+   BNE   .lb_skip@22
    LDA   __zpabi_pass_mixed_reg_in_memory__d2_1
    CMP   #$33
-   BEQ   .lb_skip@64
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@64:
+   BNE   .lb_skip@22
    LDA   __zpabi_pass_mixed_reg_in_memory__d2_0
    CMP   #$33
-   BEQ   .lb_skip@63
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@63:
+   BNE   .lb_skip@23
    LDA   __zpabi_pass_mixed_reg_in_memory__d3_7
    CMP   #$40
-   BEQ   .lb_skip@62
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@62:
+   BNE   .lb_skip@23
    LDA   __zpabi_pass_mixed_reg_in_memory__d3_6
    CMP   #$59
-   BEQ   .lb_skip@61
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@61:
+   BNE   .lb_skip@23
    LDA   __zpabi_pass_mixed_reg_in_memory__d3_5
    CMP   #$D9
-   BEQ   .lb_skip@60
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@60:
+   BNE   .lb_skip@23
    LDA   __zpabi_pass_mixed_reg_in_memory__d3_4
    CMP   #$99
-   BEQ   .lb_skip@59
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@59:
+   BNE   .lb_skip@23
    LDA   __zpabi_pass_mixed_reg_in_memory__d3_3
    CMP   #$99
-   BEQ   .lb_skip@58
+   BEQ   .lb_skip@18
+.lb_skip@23:
    JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@58:
+.lb_skip@18:
    LDA   __zpabi_pass_mixed_reg_in_memory__d3_2
    CMP   #$99
-   BEQ   .lb_skip@57
-   JMP   .pass_mixed_reg_in_memory@jthread@8
-.lb_skip@57:
+   BNE   .lb_skip@23
    LDA   __zpabi_pass_mixed_reg_in_memory__d3_1
    CMP   #$99
    BNE   .pass_mixed_reg_in_memory@jthread@8
@@ -2580,39 +2458,26 @@ pass_in_mem_first:
    STA   __local_pass_in_mem_first__1
    LDA   __zpabi_pass_in_mem_first__mem_0+7
    CMP   #$40
-   BEQ   .lb_skip@86
+   BEQ   .lb_skip@24
+.lb_skip@25:
    JMP   .pass_in_mem_first@jthread@1
-.lb_skip@86:
+.lb_skip@24:
    LDA   __local_pass_in_mem_first__1
    CMP   #$50
-   BEQ   .lb_skip@85
-   JMP   .pass_in_mem_first@jthread@1
-.lb_skip@85:
+   BNE   .lb_skip@25
    LDA   __local_pass_in_mem_first__2
    CMP   #$80
-   BEQ   .lb_skip@84
-   JMP   .pass_in_mem_first@jthread@1
-.lb_skip@84:
+   BNE   .lb_skip@25
    LDA   __local_pass_in_mem_first__3
-   BEQ   .lb_skip@83
-   JMP   .pass_in_mem_first@jthread@1
-.lb_skip@83:
+   BNE   .lb_skip@25
    LDA   __local_pass_in_mem_first__4
-   BEQ   .lb_skip@82
-   JMP   .pass_in_mem_first@jthread@1
-.lb_skip@82:
+   BNE   .lb_skip@25
    LDA   __local_pass_in_mem_first__5
-   BEQ   .lb_skip@81
-   JMP   .pass_in_mem_first@jthread@1
-.lb_skip@81:
+   BNE   .lb_skip@25
    LDA   __local_pass_in_mem_first__6
-   BEQ   .lb_skip@80
-   JMP   .pass_in_mem_first@jthread@1
-.lb_skip@80:
+   BNE   .lb_skip@25
    LDA   __local_pass_in_mem_first__7
-   BEQ   .lb_skip@79
-   JMP   .pass_in_mem_first@jthread@1
-.lb_skip@79:
+   BNE   .lb_skip@25
    LDA   __zpabi_pass_in_mem_first__mem_0+8
    STA   __local_pass_in_mem_first__7
    LDA   __zpabi_pass_in_mem_first__mem_0+9

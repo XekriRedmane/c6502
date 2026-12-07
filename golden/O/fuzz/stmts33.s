@@ -488,9 +488,7 @@ main:
    ADC   #$01
    STA   __local_main__1
    CPX   #$03
-   BCC   .lb_skip@0
-   JMP   .if_end@2
-.lb_skip@0:
+   BCS   .lb_skip@0
    LDA   z3
    ORA   z3+1
    BNE   .or_true@6
@@ -540,6 +538,7 @@ main:
    TAX
    LDA   __local_main__0
    JSR   f9
+.lb_skip@0:
    JMP   .if_end@2
 .if_else@3:
    LDA   __local_main__0

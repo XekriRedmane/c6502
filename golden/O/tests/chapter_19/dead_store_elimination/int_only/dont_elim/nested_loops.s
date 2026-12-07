@@ -49,9 +49,7 @@ target:
    JMP   .loop@0_break
 .lb_skip@1:
    ORA   __local_target__a_0
-   BNE   .lb_skip@2
-   JMP   .loop@0_break
-.lb_skip@2:
+   BEQ   .loop@0_break
    BNE   .loop@1_continue
 .target@rot@0:
    ORA   __zpabi_target__c_0
@@ -107,10 +105,9 @@ target:
    SEC
    SBC   #$01
    STA   __local_target__a_0
-   BCC   .lb_skip@0
-   JMP   .loop@0_continue
-.lb_skip@0:
+   BCS   .lb_skip@0
    DEC   __local_target__a_1
+.lb_skip@0:
    JMP   .loop@0_continue
 .loop@0_break:
    LDX   #$00

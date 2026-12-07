@@ -2259,9 +2259,10 @@ f23:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@7
-   JMP   .switch@4_break
+   BEQ   .lb_skip@6
 .lb_skip@7:
+   JMP   .switch@4_break
+.lb_skip@6:
    LDY   #$24
    LDA   (FP),Y
    CMP   #$04
@@ -2280,9 +2281,7 @@ f23:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@6
-   JMP   .switch@4_break
-.lb_skip@6:
+   BNE   .lb_skip@7
    LDY   #$24
    LDA   (FP),Y
    CMP   #$05

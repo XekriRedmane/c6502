@@ -274,6 +274,22 @@ TEST_CASE("expand_long_branches expands a branch out of reach") {
   }
 }
 
+TEST_CASE("expand_long_branches sends a branch out of reach to a JMP to its target in reach") {
+  std::string body = R"(Branch(CS ".far") Mov(Imm(1) Data("x" 0) false) Branch(EQ ".far") )";
+  for (int k = 0; k < 50; ++k) {
+    body += R"(Mov(Imm(1) Data("x" 0) false) )";
+  }
+  body += R"(Label(".far") Return(false false false))";
+  const auto out = expand_long_branches(function(body));
+  const auto& instrs = std::get<ir::Function>(out.top_level[0]).instructions;
+  CHECK(instrs[0] == ir::Type_instruction{ir::Branch{.cond = ir::CC{}, .target = ".lb_skip@0"}});
+  CHECK(instrs[1] == ir::Type_instruction{ir::Label{.name = ".lb_skip@1"}});
+  CHECK(instrs[2] == ir::Type_instruction{ir::Jump{.target = ".far"}});
+  CHECK(instrs[3] == ir::Type_instruction{ir::Label{.name = ".lb_skip@0"}});
+  CHECK(instrs[5] == ir::Type_instruction{ir::Branch{.cond = ir::EQ{}, .target = ".lb_skip@1"}});
+  CHECK(instrs.size() == 4 + 2 + 50 + 2);
+}
+
 TEST_CASE("short_jumps goes straight to a tail call and shortens jumps") {
   const auto in = function(R"(
     Compare(Reg(A) Imm(16)) Branch(CC ".s") Jump(".default" []) Label(".s")

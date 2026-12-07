@@ -1317,10 +1317,9 @@ f0:
    AND   #$03
    STA   $C2
    INC   $C1
-   BEQ   .lb_skip@0
-   JMP   .loop@3_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   $C0
+.lb_skip@0:
    JMP   .loop@3_start
 .loop@3_break:
    LDA   g2

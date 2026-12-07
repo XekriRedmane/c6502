@@ -1426,44 +1426,31 @@ main:
    INY
    LDA   (FP),Y
    CMP   #$BF
-   BEQ   .lb_skip@16
+   BEQ   .lb_skip@2
+.lb_skip@3:
    JMP   .main@jthread@8
-.lb_skip@16:
+.lb_skip@2:
    LDA   $83
    CMP   #$C9
-   BEQ   .lb_skip@15
-   JMP   .main@jthread@8
-.lb_skip@15:
+   BNE   .lb_skip@3
    LDA   $84
    CMP   #$99
-   BEQ   .lb_skip@14
-   JMP   .main@jthread@8
-.lb_skip@14:
+   BNE   .lb_skip@3
    LDA   $85
    CMP   #$99
-   BEQ   .lb_skip@13
-   JMP   .main@jthread@8
-.lb_skip@13:
+   BNE   .lb_skip@3
    LDA   $86
    CMP   #$99
-   BEQ   .lb_skip@12
-   JMP   .main@jthread@8
-.lb_skip@12:
+   BNE   .lb_skip@3
    LDA   $87
    CMP   #$99
-   BEQ   .lb_skip@11
-   JMP   .main@jthread@8
-.lb_skip@11:
+   BNE   .lb_skip@3
    LDA   $88
    CMP   #$99
-   BEQ   .lb_skip@10
-   JMP   .main@jthread@8
-.lb_skip@10:
+   BNE   .lb_skip@3
    LDA   $89
    CMP   #$9A
-   BEQ   .lb_skip@9
-   JMP   .main@jthread@8
-.lb_skip@9:
+   BNE   .lb_skip@3
    LDY   #$4C
    LDA   (FP),Y
    STA   $89
@@ -1488,44 +1475,31 @@ main:
    INY
    LDA   (FP),Y
    CMP   #$BF
-   BEQ   .lb_skip@8
-   JMP   .main@jthread@8
-.lb_skip@8:
-   LDA   $83
-   CMP   #$D3
-   BEQ   .lb_skip@7
-   JMP   .main@jthread@8
-.lb_skip@7:
-   LDA   $84
-   CMP   #$33
-   BEQ   .lb_skip@6
-   JMP   .main@jthread@8
-.lb_skip@6:
-   LDA   $85
-   CMP   #$33
-   BEQ   .lb_skip@5
-   JMP   .main@jthread@8
-.lb_skip@5:
-   LDA   $86
-   CMP   #$33
-   BEQ   .lb_skip@4
-   JMP   .main@jthread@8
-.lb_skip@4:
-   LDA   $87
-   CMP   #$33
-   BEQ   .lb_skip@3
-   JMP   .main@jthread@8
-.lb_skip@3:
-   LDA   $88
-   CMP   #$33
-   BEQ   .lb_skip@2
-   JMP   .main@jthread@8
-.lb_skip@2:
-   LDA   $89
-   CMP   #$33
    BEQ   .lb_skip@1
+.lb_skip@4:
    JMP   .main@jthread@8
 .lb_skip@1:
+   LDA   $83
+   CMP   #$D3
+   BNE   .lb_skip@4
+   LDA   $84
+   CMP   #$33
+   BNE   .lb_skip@4
+   LDA   $85
+   CMP   #$33
+   BNE   .lb_skip@4
+   LDA   $86
+   CMP   #$33
+   BNE   .lb_skip@4
+   LDA   $87
+   CMP   #$33
+   BNE   .lb_skip@4
+   LDA   $88
+   CMP   #$33
+   BNE   .lb_skip@4
+   LDA   $89
+   CMP   #$33
+   BNE   .lb_skip@4
    LDY   #$54
    LDA   (FP),Y
    STA   $89

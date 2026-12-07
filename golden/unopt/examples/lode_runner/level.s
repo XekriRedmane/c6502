@@ -235,9 +235,9 @@ draw_level_page2:
    INY
    STA   (FP),Y
    LDA   VERBATIM
-   BNE   .lb_skip@14
+   BNE   .lb_skip@13
    JMP   .if_end@0
-.lb_skip@14:
+.lb_skip@13:
    LDY   #$14
    LDA   (FP),Y
    INY
@@ -263,9 +263,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@13
+   BEQ   .lb_skip@12
    JMP   .case@3
-.lb_skip@13:
+.lb_skip@12:
    LDY   #$15
    LDA   (FP),Y
    CMP   #$07
@@ -284,9 +284,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@12
+   BEQ   .lb_skip@11
    JMP   .case@4
-.lb_skip@12:
+.lb_skip@11:
    LDY   #$15
    LDA   (FP),Y
    CMP   #$08
@@ -305,9 +305,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@11
+   BEQ   .lb_skip@10
    JMP   .case@5
-.lb_skip@11:
+.lb_skip@10:
    LDY   #$15
    LDA   (FP),Y
    CMP   #$09
@@ -326,9 +326,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@10
+   BEQ   .lb_skip@9
    JMP   .case@6
-.lb_skip@10:
+.lb_skip@9:
    LDY   #$15
    LDA   (FP),Y
    CMP   #$05
@@ -347,9 +347,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@9
+   BEQ   .lb_skip@8
    JMP   .case@7
-.lb_skip@9:
+.lb_skip@8:
    JMP   .switch@2_break
 .case@3:
    LDA   LADDER_COUNT
@@ -380,13 +380,11 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@8
-   JMP   .draw_level_page2@remove
-.lb_skip@8:
+   BEQ   .lb_skip@0
    LDA   LADDER_COUNT
    CLC
    ADC   #$01
-   LDY   #$25
+   INY
    STA   (FP),Y
    STA   LADDER_COUNT
    LDA   (FP),Y
@@ -419,6 +417,7 @@ draw_level_page2:
    LDY   #$03
    LDA   (FP),Y
    STA   LADDER_LOCS_COL,X
+.lb_skip@0:
    JMP   .draw_level_page2@remove
 .case@4:
    LDA   GOLD_COUNT
@@ -461,13 +460,11 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@7
-   JMP   .draw_level_page2@remove
-.lb_skip@7:
+   BNE   .lb_skip@0
    LDA   GUARD_COUNT
    CLC
    ADC   #$01
-   LDY   #$33
+   INY
    STA   (FP),Y
    STA   GUARD_COUNT
    LDA   (FP),Y
@@ -696,9 +693,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@6
+   BEQ   .lb_skip@7
    JMP   .draw_level_page2@remove
-.lb_skip@6:
+.lb_skip@7:
    LDY   #$03
    LDA   (FP),Y
    STA   PLAYER_COL
@@ -1036,9 +1033,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@6
    JMP   .loop@1_start
-.lb_skip@5:
+.lb_skip@6:
    LDA   GAME_ROWNUM
    SEC
    SBC   #$01
@@ -1072,9 +1069,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@5
    JMP   .loop@0_start
-.lb_skip@4:
+.lb_skip@5:
    LDA   VERBATIM
    BEQ   .lnot_true@28
    LDA   #$00
@@ -1091,9 +1088,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@3
+   BNE   .lb_skip@4
    JMP   .if_end@4
-.lb_skip@3:
+.lb_skip@4:
    LDA   #<HGR2
    LDY   #$A3
    STA   (FP),Y
@@ -1163,9 +1160,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@2
+   BNE   .lb_skip@3
    JMP   .loop@8_break
-.lb_skip@2:
+.lb_skip@3:
    LDY   #$A5
    LDA   (FP),Y
    LDY   #$B1
@@ -1520,9 +1517,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@2
    JMP   .loop@10_start
-.lb_skip@1:
+.lb_skip@2:
    LDA   GAME_ROWNUM
    SEC
    SBC   #$01
@@ -1556,9 +1553,9 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@0
+   BEQ   .lb_skip@1
    JMP   .loop@9_start
-.lb_skip@0:
+.lb_skip@1:
    LDA   #$00
 
    ; epilogue
@@ -1808,9 +1805,9 @@ load_level:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@16
+   BNE   .lb_skip@15
    JMP   .loop@14_break
-.lb_skip@16:
+.lb_skip@15:
    LDA   #$00
    LDY   #$29
    STA   (FP),Y
@@ -1844,9 +1841,9 @@ load_level:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@15
+   BNE   .lb_skip@14
    JMP   .loop@15_break
-.lb_skip@15:
+.lb_skip@14:
    LDY   #$22
    LDA   (FP),Y
    LDY   #$2F
@@ -2327,9 +2324,9 @@ compress_and_save_level_data:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@19
+   BNE   .lb_skip@18
    JMP   .loop@16_break
-.lb_skip@19:
+.lb_skip@18:
    LDA   #$00
    LDY   #$0B
    STA   (FP),Y
@@ -2363,9 +2360,9 @@ compress_and_save_level_data:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@18
+   BNE   .lb_skip@17
    JMP   .loop@17_break
-.lb_skip@18:
+.lb_skip@17:
    LDA   #<LEVEL_MAP
    LDY   #$11
    STA   (FP),Y
@@ -2474,9 +2471,9 @@ compress_and_save_level_data:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@17
+   BNE   .lb_skip@16
    JMP   .if_else@15
-.lb_skip@17:
+.lb_skip@16:
    LDY   #$21
    LDA   (FP),Y
    LDY   #$26
@@ -2696,9 +2693,9 @@ access_compressed_level_data:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@21
+   BNE   .lb_skip@20
    JMP   .if_end@16
-.lb_skip@21:
+.lb_skip@20:
    LDA   #<DEMO_LEVELS
    LDY   #$09
    STA   (FP),Y
@@ -2830,9 +2827,9 @@ access_compressed_level_data:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@20
+   BEQ   .lb_skip@19
    JMP   .loop@18_start
-.lb_skip@20:
+.lb_skip@19:
 
    ; epilogue
    CLC
@@ -3360,9 +3357,9 @@ access_hi_score_data_from_disk:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@22
+   BNE   .lb_skip@21
    JMP   .loop@19_break
-.lb_skip@22:
+.lb_skip@21:
    LDY   #$20
    LDA   (FP),Y
    LDY   #$25
@@ -3573,9 +3570,9 @@ enable_next_level_ladders:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@24
+   BNE   .lb_skip@23
    JMP   .loop@20_break
-.lb_skip@24:
+.lb_skip@23:
    LDY   #$02
    LDA   (FP),Y
    LDY   #$07
@@ -3612,9 +3609,9 @@ enable_next_level_ladders:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@23
+   BEQ   .lb_skip@22
    JMP   .loop@20_continue
-.lb_skip@23:
+.lb_skip@22:
    LDY   #$02
    LDA   (FP),Y
    LDY   #$10

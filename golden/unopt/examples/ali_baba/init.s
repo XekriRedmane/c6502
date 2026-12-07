@@ -2830,13 +2830,11 @@ init_mob_count:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@8
-   JMP   .loop@10_continue
-.lb_skip@8:
+   BEQ   .lb_skip@8
    LDA   CHAR_PTR
    CLC
    ADC   #$01
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   CHAR_PTR+1
    ADC   #$00
@@ -2848,6 +2846,7 @@ init_mob_count:
    INY
    LDA   (FP),Y
    STA   CHAR_PTR+1
+.lb_skip@8:
    JMP   .loop@10_continue
 .loop@10_break:
 

@@ -7589,10 +7589,9 @@ move_guard:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@11
-   JMP   .if_end@102
-.lb_skip@11:
+   BEQ   .lb_skip@11
    JSR   draw_guard
+.lb_skip@11:
    JMP   .if_end@102
 .if_else@105:
    LDA   GUARD_GOLD_TIMER

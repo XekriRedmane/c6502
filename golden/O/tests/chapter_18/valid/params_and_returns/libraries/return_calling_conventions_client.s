@@ -291,19 +291,16 @@ main:
    STA   __local_main__1
    LDA   __local_main__s4+7
    CMP   #$40
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@1
+.lb_skip@2:
    JMP   .main@jthread@2
-.lb_skip@5:
+.lb_skip@1:
    LDA   __local_main__1
    CMP   #$21
-   BEQ   .lb_skip@4
-   JMP   .main@jthread@2
-.lb_skip@4:
+   BNE   .lb_skip@2
    LDA   __local_main__2
    CMP   #$99
-   BEQ   .lb_skip@3
-   JMP   .main@jthread@2
-.lb_skip@3:
+   BNE   .lb_skip@2
    LDA   __local_main__3
    CMP   #$99
    BNE   .main@jthread@2
@@ -528,18 +525,15 @@ main:
    LDA   __local_main__addr_%71+7
    STA   __local_main__s7+7
    CMP   #$3F
-   BEQ   .lb_skip@2
-   JMP   .main@jthread@7
-.lb_skip@2:
-   LDA   __local_main__1
-   CMP   #$F4
-   BEQ   .lb_skip@1
-   JMP   .main@jthread@7
-.lb_skip@1:
-   LDA   __local_main__2
    BEQ   .lb_skip@0
+.lb_skip@3:
    JMP   .main@jthread@7
 .lb_skip@0:
+   LDA   __local_main__1
+   CMP   #$F4
+   BNE   .lb_skip@3
+   LDA   __local_main__2
+   BNE   .lb_skip@3
    LDA   __local_main__3
    BNE   .main@jthread@7
    LDA   __local_main__4

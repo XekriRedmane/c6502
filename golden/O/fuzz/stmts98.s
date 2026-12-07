@@ -446,10 +446,9 @@ f16:
    SEC
    SBC   #$81
    STA   z4
-   BCC   .lb_skip@0
-   JMP   .switch@5_break
-.lb_skip@0:
+   BCS   .lb_skip@0
    DEC   z4+1
+.lb_skip@0:
    JMP   .switch@5_break
 .case@7:
    LDA   g1

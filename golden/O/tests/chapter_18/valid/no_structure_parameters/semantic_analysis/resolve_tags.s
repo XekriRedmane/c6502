@@ -229,13 +229,12 @@ test_for_loop:
    LDA   #$00
    STA   __local_test_for_loop__loop_struct_1
 .loop@0_start:
-   BPL   .lb_skip@1
-   JMP   .loop@0_break
+   BPL   .lb_skip@0
 .lb_skip@1:
-   ORA   __local_test_for_loop__loop_struct_0
-   BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
+   ORA   __local_test_for_loop__loop_struct_0
+   BEQ   .lb_skip@1
    LDA   @17.loop_body_struct
    STA   HARGS
    LDA   @17.loop_body_struct+1

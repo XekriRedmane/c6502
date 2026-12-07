@@ -2443,9 +2443,7 @@ init_game_data:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@5
-   JMP   .loop@5_start
-.lb_skip@5:
+   BEQ   .lb_skip@5
    JSR   record_hi_score_data_to_disk
    JSR   spinning_game_over
    LDY   #$2B
@@ -2465,6 +2463,7 @@ init_game_data:
    JSR   key_pressed
 .if_end@38:
    JSR   long_delay
+.lb_skip@5:
    JMP   .loop@5_start
 
 TIMES_3_TABLE:

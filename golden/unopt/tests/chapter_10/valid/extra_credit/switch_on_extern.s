@@ -55,11 +55,9 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@0
-   JMP   .default@4
-.lb_skip@0:
+   BNE   .lb_skip@0
    LDA   x
-   LDY   #$07
+   INY
    STA   (FP),Y
    CMP   #$00
    BEQ   .cmp_true@0
@@ -116,6 +114,7 @@ main:
    INY
    ORA   (FP),Y
    BNE   .case@3
+.lb_skip@0:
    JMP   .default@4
 .case@1:
    LDX   #$00

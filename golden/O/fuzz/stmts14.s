@@ -238,13 +238,12 @@ f8:
    LDA   __local_f8__4
    AND   __local_f8__4
    AND   #$07
-   BNE   .lb_skip@0
-   JMP   .switch@5_break
-.lb_skip@0:
+   BEQ   .lb_skip@0
    CMP   #$01
    BEQ   .case@7
    CMP   #$04
    BEQ   .case@8
+.lb_skip@0:
    JMP   .switch@5_break
 .case@7:
    LDA   z3+1

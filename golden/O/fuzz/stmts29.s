@@ -435,13 +435,12 @@ main:
    SBC   gs8+1
    AND   #$07
    CMP   #$01
-   BNE   .lb_skip@1
-   JMP   .switch@6_break
+   BNE   .lb_skip@0
 .lb_skip@1:
-   CMP   #$03
-   BEQ   .lb_skip@0
    JMP   .switch@6_break
 .lb_skip@0:
+   CMP   #$03
+   BNE   .lb_skip@1
    LDA   ga7
    STA   __local_main__3
    LDA   ga7+1

@@ -574,16 +574,15 @@ main:
    LDA   __local_main__0
    AND   #$07
    CMP   #$01
-   BNE   .lb_skip@1
-   JMP   .switch@12_break
-.lb_skip@1:
+   BEQ   .lb_skip@0
    CMP   #$03
    BEQ   .case@14
    CMP   #$04
    BEQ   .case@15
    CMP   #$07
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .case@16
+.lb_skip@1:
 .lb_skip@0:
    JMP   .switch@12_break
 .case@14:

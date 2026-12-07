@@ -477,9 +477,7 @@ check_for_input:
    CMP   #$88
    BEQ   .case@13
    CMP   #$95
-   BNE   .lb_skip@6
-   JMP   .case@14
-.lb_skip@6:
+   BEQ   .case@14
    CMP   #$98
    BNE   .lb_skip@5
    JMP   .case@15
@@ -542,17 +540,15 @@ check_for_input:
 .case@13:
    LDA   FRAME_PERIOD
    CMP   #$0F
-   BNE   .lb_skip@2
-   JMP   .loop@2_start
-.lb_skip@2:
+   BEQ   .lb_skip@0
    INC   FRAME_PERIOD
+.lb_skip@0:
    JMP   .loop@2_start
 .case@14:
    LDA   FRAME_PERIOD
-   BNE   .lb_skip@1
-   JMP   .loop@2_start
-.lb_skip@1:
+   BEQ   .lb_skip@1
    DEC   FRAME_PERIOD
+.lb_skip@1:
    JMP   .loop@2_start
 .case@15:
    LDA   paddle_thresholds
@@ -645,9 +641,9 @@ check_for_input:
    STA   __local_check_for_input__g
 .i4_loop@22_start:
    LDA   __local_check_for_input__g
-   BNE   .lb_skip@0
+   BNE   .lb_skip@2
    JMP   .loop@2_start
-.lb_skip@0:
+.lb_skip@2:
    LDX   __local_check_for_input__g
    LDA   GUARD_RESURRECTION_TIMERS,X
    BEQ   .i4_loop@22_continue

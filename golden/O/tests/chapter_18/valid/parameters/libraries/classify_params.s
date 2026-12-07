@@ -330,19 +330,16 @@ test_pass_in_memory:
    STA   __local_test_pass_in_memory__1
    LDA   __zpabi_test_pass_in_memory__s_0+7
    CMP   #$7F
-   BEQ   .lb_skip@2
-   JMP   .test_pass_in_memory@jthread@2
-.lb_skip@2:
-   LDA   __local_test_pass_in_memory__1
-   CMP   #$EE
-   BEQ   .lb_skip@1
-   JMP   .test_pass_in_memory@jthread@2
-.lb_skip@1:
-   LDA   __local_test_pass_in_memory__2
-   CMP   #$42
    BEQ   .lb_skip@0
+.lb_skip@1:
    JMP   .test_pass_in_memory@jthread@2
 .lb_skip@0:
+   LDA   __local_test_pass_in_memory__1
+   CMP   #$EE
+   BNE   .lb_skip@1
+   LDA   __local_test_pass_in_memory__2
+   CMP   #$42
+   BNE   .lb_skip@1
    LDA   __local_test_pass_in_memory__3
    CMP   #$D1
    BNE   .test_pass_in_memory@jthread@2

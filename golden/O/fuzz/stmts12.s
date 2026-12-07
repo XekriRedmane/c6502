@@ -353,13 +353,9 @@ f23:
    INC   g2
    LDA   g2
    AND   #$07
-   BNE   .lb_skip@1
-   JMP   .switch@4_break
-.lb_skip@1:
+   BEQ   .lb_skip@0
    CMP   #$04
-   BNE   .lb_skip@0
-   JMP   .switch@4_break
-.lb_skip@0:
+   BEQ   .lb_skip@0
    CMP   #$05
    BEQ   .case@7
    CMP   #$06
@@ -389,6 +385,7 @@ f23:
    LDA   #$03
    LDY   #$00
    STA   (gp7),Y
+.lb_skip@0:
    JMP   .switch@4_break
 .default@9:
    LDA   #$FF

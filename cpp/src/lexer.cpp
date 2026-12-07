@@ -38,7 +38,7 @@ constexpr std::array<std::string_view, 47> kKeywords = {
     "typeof", "typeof_unqual",
 };
 
-// The punctuators' terminals in c99.lark.
+// The punctuators' terminals in the C grammar.
 constexpr std::array<std::string_view, 49> kSymbolTerminals = {
     "ELLIPSIS", "COLONCOLON", "LSHIFT_ASSIGN", "RSHIFT_ASSIGN", "ARROW", "PLUSPLUS",
     "MINUSMINUS", "LSHIFT", "RSHIFT", "LE", "GE", "EQ", "NE", "ANDAND", "OROR",
@@ -60,10 +60,11 @@ bool contains(const std::array<std::string_view, N>& a, std::string_view s) {
   return std::find(a.begin(), a.end(), s) != a.end();
 }
 
-// Each keyword has its own terminal in c99.lark, named for the keyword
-// uppercased with leading and trailing underscores stripped (`_Complex`
-// is `COMPLEX`). `_Bool` would then collide with `bool`, so its terminal
-// is `ALT_BOOL`, and `_Thread_local`'s is `ALT_THREAD_LOCAL`.
+// Each keyword has its own terminal in the C grammar, named for the
+// keyword uppercased with leading and trailing underscores stripped
+// (`_Complex` is `COMPLEX`). `_Bool` would then collide with `bool`, so
+// its terminal is `ALT_BOOL`, and `_Thread_local`'s is
+// `ALT_THREAD_LOCAL`.
 std::string keyword_terminal(std::string_view kw) {
   if (kw == "_Bool") {
     return "ALT_BOOL";

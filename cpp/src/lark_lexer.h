@@ -1,5 +1,5 @@
-// Lark 1.3.1's basic lexer (`lark.lexer.BasicLexer`) over c99.lark's
-// terminals, with Lark's tokens and the message of its
+// Lark 1.3.1's basic lexer (`lark.lexer.BasicLexer`) over the C
+// grammar's terminals, with Lark's tokens and the message of its
 // `UnexpectedCharacters`.
 //
 // Lark tries the terminals in one order (lark_table.h's `lex_terminals`)

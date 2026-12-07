@@ -1,5 +1,5 @@
 // The C lexer, a thin wrapper over Lark's basic lexer (lark_lexer.h)
-// with c99.lark's terminals. `tokenize` gives the tokens that `--lex`
+// with the C grammar's terminals. `tokenize` gives the tokens that `--lex`
 // prints, and `check_number` is the check of a number's C23 spelling
 // that `tokenize` and the parser's lexer (parser_context.h) both make.
 #pragma once
@@ -14,7 +14,7 @@
 namespace c6502::lexer {
 
 // The keywords (C99 §6.4.1, with C23's additions), each of which has a
-// terminal of its own in c99.lark.
+// terminal of its own in the C grammar.
 bool is_keyword(std::string_view word);
 
 enum class TokenKind { kKeyword, kIdentifier, kSymbol, kConstant, kStringLiteral };

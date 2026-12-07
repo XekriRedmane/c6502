@@ -1,5 +1,5 @@
-// The recursive descent of the grammar c99.lark, with the action of
-// each rule.
+// The recursive descent of the C grammar, whose LALR table is in
+// cpp/generated/c99_lalr.cpp, with the action of each rule.
 //
 // The parser is a recursive descent written by hand over `TokenStream`
 // (parser_context.h), with one function per construct, which runs the
@@ -67,7 +67,7 @@ class NotImplemented : public CompileError {
       : CompileError("NotImplementedError", message) {}
 };
 
-// The terminals of c99.lark, which the descent compares token types
+// The terminals of the C grammar, which the descent compares token types
 // with, as `t.LPAREN`. `END` is Lark's `$END`, the end of the input.
 #define C6502_PARSER_TERMINALS(X)                                                              \
   X(ALT_BOOL) X(ALT_STATIC_ASSERT) X(ALT_THREAD_LOCAL) X(AMP) X(AMP_ASSIGN) X(ANDAND) X(ARROW)    \
@@ -393,7 +393,7 @@ class Descent {
 };
 
 // Calls `f` on `exp` and on each expression within it, in the order of
-// the `.asdl`'s fields, each before the expressions within it. `E` is
+// c99.asdl's fields, each before the expressions within it. `E` is
 // `Exp` or `const Exp`.
 template <class E, class F>
 void walk_exp(E& exp, F&& f);

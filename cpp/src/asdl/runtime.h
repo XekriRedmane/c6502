@@ -39,7 +39,8 @@ using Int = std::_Signed128;
 // negative.
 std::string int_to_string(Int v);
 
-// Returns `a / b` and `a % b` rounded toward negative infinity, where
+// Return the quotient `a / b` rounded toward negative infinity and the
+// remainder that goes with it, which is zero or has the sign of `b`.
 // C++'s `/` and `%` round toward zero.
 Int floor_div(Int a, Int b);
 Int floor_mod(Int a, Int b);

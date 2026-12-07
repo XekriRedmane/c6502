@@ -324,7 +324,7 @@ void TokenStream::end_for_scope() {
 namespace {
 
 // The keywords C23 added (§6.4.1) that a C99 program could have used as
-// names, by their terminals in c99.lark.
+// names, by their terminals in the C grammar.
 constexpr std::string_view kC23KeywordTerminals[] = {
     "BOOL", "TRUE", "FALSE", "NULLPTR", "CONSTEXPR", "THREAD_LOCAL", "TYPEOF", "TYPEOF_UNQUAL",
     "STATIC_ASSERT",

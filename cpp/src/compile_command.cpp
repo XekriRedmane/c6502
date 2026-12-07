@@ -392,8 +392,7 @@ bool is_input_error(std::string_view type) {
          type == "ElfError";
 }
 
-// The classes a link reports as `compile.py: link error: <message>`,
-// the prefix the golden files record.
+// The classes a link reports as `<program>: link error: <message>`.
 bool is_link_error(std::string_view type) {
   return type == "LinkError" || type == "ZpSlotAllocationError" ||
          type == "ZpLocalAllocationError";

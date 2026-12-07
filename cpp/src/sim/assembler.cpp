@@ -40,7 +40,8 @@ std::string hex_alt(Int v) {
 
 std::int64_t to_i64(Int v) { return static_cast<std::int64_t>(static_cast<long long>(v)); }
 
-// Returns `v` as a byte, and throws ValueError outside 0..255.
+// Returns `v` as a byte, and throws an `InternalError` that names
+// ValueError for a value outside 0..255.
 std::uint8_t byte(Int v) {
   if (v < 0 || v > 0xFF) {
     throw InternalError("ValueError: bytes must be in range(0, 256)");
@@ -48,8 +49,9 @@ std::uint8_t byte(Int v) {
   return static_cast<std::uint8_t>(static_cast<int>(v));
 }
 
-// Returns the opcode of `mnemonic` in `mode`, and throws KeyError for a
-// form the assembler doesn't emit.
+// Returns the opcode of `mnemonic` in `mode`, and throws an
+// `InternalError` that names KeyError for a form the assembler doesn't
+// emit.
 std::uint8_t op_code(std::string_view mnemonic, Mode mode) {
   const std::optional<std::uint8_t> op = binutils::opcodes::opcode(mnemonic, mode);
   if (!op) {

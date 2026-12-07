@@ -1,6 +1,5 @@
 // The translation of a type-checked c99_ast program into three-address
 // code (tac_ast).
-// into three-address code (tac_ast).
 //
 // Every C99 expression becomes a TAC `val`, either a Constant or a Var
 // holding the result of an earlier instruction. Compound expressions

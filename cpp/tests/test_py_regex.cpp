@@ -1,4 +1,4 @@
-// `py_regex`'s match of the patterns of c99.lark's terminals, as Lark
+// `py_regex`'s match of the patterns of the C grammar's terminals, as Lark
 // compiles them, over spellings chosen to reach their alternatives and
 // repeats and over random ones. Each case gives the end of each
 // terminal's match at position 0, or -1 for none, in the order of

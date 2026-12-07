@@ -351,7 +351,7 @@ std::string storage_name(Storage storage) {
     case Storage::kNone:
       break;
   }
-  // The name the messages give a missing argument.
+  // No caller passes `Storage::kNone`, since each tests for it first.
   return "nonetype";
 }
 

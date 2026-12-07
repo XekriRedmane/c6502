@@ -47,8 +47,8 @@ constexpr asdl::Int kClearLoopBytes = 9;
 // (`emit_copy_bytes`, `copy_by_loop`). A smaller one is a `Copy`,
 // `Load`, or `Store` of the whole value, which the lowering unrolls a
 // byte at a time. These are the bytes of code of a function whose body
-// is the copy, unrolled and as the loop, measured on 5 Dec 2026 with
-// each form forced.
+// is the copy, unrolled and as the loop, measured with each form
+// forced.
 //
 //   n                     2        3        4        8       16       64
 //   -O

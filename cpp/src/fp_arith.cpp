@@ -203,7 +203,7 @@ namespace {
 // NaN, or none when neither is: the first operand's when it is a NaN,
 // and otherwise the second's, made quiet by setting the top bit of its
 // fraction. That is the SSE unit's rule for `a op b` with `a` in the
-// destination register. The port picks the NaN itself because a
+// destination register. fp_arith picks the NaN itself because a
 // compiler may swap the operands of `+` and `*`, which commute for
 // every other value, and GCC 12 did, which gave the second operand's
 // NaN for a sum of two NaNs.

@@ -76,7 +76,7 @@ struct Table {
   }
 };
 
-// Returns the tables of c99.lark.
+// Returns the tables of the C grammar.
 const Table& c99_table();
 
 }  // namespace c6502::lark_table

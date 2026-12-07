@@ -1,6 +1,6 @@
 // Calls of the functions that `check-captures` runs, each with what
-// the function returns, changes, or raises. A call that another C++
-// case already checks isn't repeated here.
+// the function returns, changes, or raises. A call that another case
+// already checks isn't repeated here.
 #include "doctest.h"
 #include "record_case.h"
 #include "lexer_case.h"

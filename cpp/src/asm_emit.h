@@ -32,9 +32,9 @@ struct EmitOptions {
 // Returns the text of `prog`: the EQU block, the link metadata block,
 // and each function and static in order, one blank line apart, after
 // `passes/y_peephole.h`'s rewrite of the `LDY` lines. `layout` is the
-// runtime's zero-page layout of the compile. Throws `CompileError`
-// (`ValueError`, `TypeError`) with a message for an instruction the
-// 6502 can't encode.
+// runtime's zero-page layout of the compile. Throws a `CompileError`
+// of type `ValueError` or `TypeError` for an instruction the 6502
+// can't encode.
 std::string emit_program(const asm2_ast::Program& prog, const passes::RuntimeLayout& layout,
                          const EmitOptions& options);
 

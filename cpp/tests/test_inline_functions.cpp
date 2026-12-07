@@ -1,7 +1,9 @@
 // Recorded calls of `inline_functions`, each with the program the
-// function returns and the symbols it adds, and the one call of the
-// corpus under 30 KB that changes the program. Each runs the TAC
-// optimizer on copies of the callees for the estimate of cost.
+// function returns and the symbols it adds. The cases are every call
+// on a program under 30 KB, every call that changes the program or the
+// symbol table, and the one call of the corpus under 30 KB that changes
+// the program. Each runs the TAC optimizer on copies of the callees for
+// the estimate of cost.
 #include "doctest.h"
 #include "stage_case.h"
 

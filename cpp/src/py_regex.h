@@ -1,5 +1,5 @@
 // A matcher for regular expressions with the syntax and semantics of
-// Python 3.11's `re` module, for the patterns of c99.lark's terminals,
+// Python 3.11's `re` module, for the patterns of the C grammar's terminals,
 // which Lark's lexer runs with `re`, and for the pattern of the
 // preprocessor's `--passthru-includes`, which pcpp compiles with
 // `re.compile(pattern)` and matches against the text of an `#include`

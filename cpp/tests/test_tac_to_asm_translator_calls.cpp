@@ -1,6 +1,6 @@
 // Calls of the asm passes, code generation's stage calls, and
 // emission, each with what the function returns or raises. A call
-// that another C++ case already checks isn't repeated here.
+// that another case already checks isn't repeated here.
 #include "doctest.h"
 #include "record_case.h"
 #include "translator_case.h"

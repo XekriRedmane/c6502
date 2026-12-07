@@ -256,8 +256,9 @@ Args parse_args(const std::vector<std::string>& argv, std::string& err) {
 
 namespace {
 
-// The `#pragma c6502` directives c6502 used to take, with the
-// whitespace removed, and what to write instead of each.
+// The `#pragma c6502` directives that c6502 rejects, with the
+// whitespace removed, and what the message says to write instead of
+// each.
 const std::pair<const char*, const char*> kReplacedPragmas[] = {
     {"loopunroll(enable)",
      "write the statement attribute `[[c6502::unroll]]` before the loop instead, as in "

@@ -2,9 +2,9 @@
 // declarations, declarators, specifiers, typedef names, struct, union,
 // and enum, attributes, `auto`, `typeof`, and `constexpr`.
 //
-// Each `parse_*` function takes the tokens of one construct of c99.lark
-// and runs the construct's action when it has taken the construct's
-// last token, which is when an LALR parser reduces it.
+// Each `parse_*` function takes the tokens of one construct of the C
+// grammar and runs the construct's action when it has taken the
+// construct's last token, which is when an LALR parser reduces it.
 // parser_specifiers.cpp holds the checks of specifiers and attributes
 // that the actions share, and parser_declarators.cpp the walks over
 // declarator trees.

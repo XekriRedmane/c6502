@@ -756,7 +756,7 @@ f1:
    STA   __zpabi_f3__p2_1
    LDA   __local_f1__l1
    JSR   f3
-   DC.B  $41, $00
+   DC.B  $C1, $FF, $00
    CLC
    ADC   __local_f1__it_0
    CLC

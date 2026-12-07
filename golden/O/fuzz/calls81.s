@@ -786,7 +786,7 @@ main:
    STA   __zpabi_f0__p3_3
    LDA   #$25
    JSR   f0
-   DC.B  $41, $00
+   DC.B  $48, $45, $4C, $4C, $4F, $00
    LDA   #$00
    ROL
    STA   __local_main__4

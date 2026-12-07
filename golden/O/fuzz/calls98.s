@@ -630,7 +630,7 @@ f0:
    STA   __zpabi_f2__p1_3
    LDY   __local_f0__r
    JSR   f2
-   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   DC.B  $C1, $FF, $00
    JSR   f1
    LDA   __local_f0__4
    EOR   HARGS+8

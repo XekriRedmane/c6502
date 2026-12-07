@@ -57,6 +57,7 @@ __local_f4__py	EQU	$8A
 ; item f4 section=.text local=false zero=false
 ; item f4@run0 section=.text local=true zero=false
 ; item f3 section=.text local=false zero=false
+; item f4@str0 section=.text local=true zero=false merge=true
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
@@ -791,8 +792,7 @@ f3:
    BPL   .loop@2_break
    LDA   g1
    STA   $80
-   JSR   f4
-   DC.B  $7F, $05, $78, $00
+   JSR   f4@str0
    CLC
    ADC   $C1
    STA   $83
@@ -922,6 +922,13 @@ f3:
    TXA
    STA   FP
    PLA
+   RTS
+
+f4@str0:
+   SUBROUTINE
+
+   JSR   f4
+   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
    RTS
 
 f2:
@@ -1072,8 +1079,7 @@ f2:
    LDA   #$00
    ROL
    STA   $80
-   JSR   f4
-   DC.B  $41, $00
+   JSR   f4@str0
    LDA   $C4
    SEC
    SBC   $C0

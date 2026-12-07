@@ -32,7 +32,7 @@ bool f3(signed char p0, unsigned char py) {
     int (*fp)(signed char, signed char, signed char) = f5;
     for (int it = 0; it < 3; it++) l1 += (fp((!l2), ((g1) % ((g1) | 1)), ((g0) >= (l2)))) + it;
     g1 += l1;
-    for (int it = 0; it < 3; it++) l1 += (f4(g1, "\x7F\x05x")) + it;
+    for (int it = 0; it < 3; it++) l1 += (f4(g1, "ab cd ef gh")) + it;
     l1 += rec(3, (int)(((g0) > (g1))));
     return l0;
 }
@@ -42,7 +42,7 @@ long f2(unsigned int p0) {
     long l2 = ((((unsigned long)(g1))) << (((-l1)) & 7));
     if (f3(((l0) <= (7)), ((unsigned long)(100)))) l2 += 3; else l2 ^= 5;
     g0 += l2;
-    l1 ^= f4(((p0) > (g0)), "A");
+    l1 ^= f4(((p0) > (g0)), "ab cd ef gh");
     l2 += rec(3, (int)(((l2) <= (l0))));
     return ((((g1) && (g1))) % ((((l2) >> ((100) & 7))) | 1));
 }

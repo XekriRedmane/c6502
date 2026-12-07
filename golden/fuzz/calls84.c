@@ -51,7 +51,7 @@ struct s5 f0(const char *ps [[c6502::inline_string]], register _BitInt(2) p0, un
     return r;
 }
 int main(void) {
-    struct s5 m = f0("ab cd ef gh", 107, 171, 99);
+    struct s5 m = f0("\x7F\x05x", 107, 171, 99);
     long r = ((long)m.a + (long)m.b + (long)m.c);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));

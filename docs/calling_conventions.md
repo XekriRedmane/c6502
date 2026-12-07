@@ -786,6 +786,14 @@ msg_at:
    JMP   msg_print
 ```
 
+Under `-O`, calls that pass the same literal to the same function can
+share it through a stub, a subroutine that holds `JSR f`, the string,
+and an `RTS` ([attributes.md](attributes.md#a-literal-passed-at-several-calls)).
+A caller's `JSR` to the stub pushes its own return address, and the
+stub's `JSR f` pushes R below it, so the steps above run unchanged
+with the stub as the caller. `f` returns to the stub's `RTS`, which
+pulls the caller's return address.
+
 ### Locals
 
 A zp_abi function's locals get zero-page bytes by the same call-graph

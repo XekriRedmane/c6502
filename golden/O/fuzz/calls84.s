@@ -416,7 +416,7 @@ main:
    STA   __zpabi_f0__p2_1
    LDA   #$FF
    JSR   f0
-   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   DC.B  $7F, $05, $78, $00
    LDA   __local_main__m+1
    STA   __local_main__6
    LDA   __local_main__m+2

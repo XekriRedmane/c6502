@@ -245,6 +245,143 @@ TEST_CASE("inline_string sim: a static function -O chooses runs as it did") {
              expected);
 }
 
+TEST_CASE("inline_string sim: calls through a shared stub keep their arguments and results") {
+  const std::string src = R"c(#include <stdint.h>
+#include <stdbool.h>
+uint8_t out[16];
+uint8_t n;
+void put(uint8_t c) { out[n++] = c; }
+[[c6502::return_bool_in_carry]] bool has_q(const char *s [[c6502::inline_string]]) {
+    while (*s) if (*s++ == 'Q') return true;
+    return false;
+}
+uint8_t first(const char *s [[c6502::inline_string]]) { return (uint8_t)s[0] - 'A'; }
+uint8_t mix(uint8_t a, uint8_t b, const char *s [[c6502::inline_string]], uint8_t y) {
+    put(a);
+    put(b);
+    put(y);
+    return (uint8_t)(s[1] + a);
+}
+uint32_t total(const char *s [[c6502::inline_string]]) {
+    uint32_t t = 0;
+    while (*s) t = t * 7 + (uint8_t)*s++;
+    return t;
+}
+bool tail_q(void) { put(1); return has_q("QUERY"); }
+uint8_t tail_first(void) { put(2); return first("ABCDE"); }
+int main(void) {
+    int r = 0;
+    if (has_q("QUERY")) r += 1;
+    if (has_q("QUERY")) r += 2;
+    if (tail_q()) r += 4;
+    if (first("ABCDE") == 0) r += 8;
+    if (first("ABCDE")) r += 100;
+    if (tail_first() == 0) r += 16;
+    uint8_t m = mix(3, 4, "HELLO", 5);
+    m += mix(6, 7, "HELLO", 8);
+    uint32_t t = total("LONGER");
+    t += total("LONGER");
+    int sum = 0;
+    for (uint8_t i = 0; i < n; i++) sum = sum * 3 + out[i];
+    return (sum & 0x0FFF) + r + m + (int)(t & 0xFF);
+}
+)c";
+  // Each literal has at least 4 characters and is passed at two or three
+  // calls, so each gets a stub.
+  const std::string text = codegen(src, true);
+  for (const char* stub : {"has_q@str0", "first@str0", "mix@str0", "total@str0"}) {
+    CHECK_MESSAGE(contains(text, std::string(stub) + ":"), stub);
+  }
+  const int expected = [] {
+    int sum = 0;
+    for (const int b : {1, 2, 3, 4, 5, 6, 7, 8}) sum = sum * 3 + b;
+    std::uint32_t t = 0;
+    for (const char c : std::string("LONGER")) t = t * 7 + static_cast<std::uint8_t>(c);
+    t += t;
+    const int m = ('E' + 3 + 'E' + 6) & 0xFF;
+    return (sum & 0x0FFF) + 31 + m + static_cast<int>(t & 0xFF);
+  }();
+  check_runs(src, expected);
+}
+
+TEST_CASE("inline_string sim: the link keeps one copy of the units' identical stubs") {
+  const TempDir tmp;
+  // a.c and b.c each make a stub of say("MISSED!"). c.c makes one of the
+  // same name with other bytes, and d.c one that calls a `static say`
+  // of its own with the same bytes.
+  REQUIRE(compile_object("#include <stdint.h>\n"
+                         "uint8_t out[64];\n"
+                         "uint8_t n;\n"
+                         "void say(const char *s [[c6502::inline_string]]) {\n"
+                         "    while (*s) out[n++] = (uint8_t)*s++;\n"
+                         "}\n"
+                         "void fb(void);\n"
+                         "void fc(void);\n"
+                         "void fd(void);\n"
+                         "int main(void) {\n"
+                         "    say(\"MISSED!\");\n"
+                         "    fb();\n"
+                         "    say(\"MISSED!\");\n"
+                         "    fc();\n"
+                         "    fd();\n"
+                         "    int sum = 0;\n"
+                         "    for (uint8_t i = 0; i < n; i++) sum = (sum * 3 + out[i]) & 0x3FFF;\n"
+                         "    return sum;\n"
+                         "}\n",
+                         tmp.file("a.o")) == 0);
+  REQUIRE(compile_object("#include <stdint.h>\n"
+                         "void say(const char *s [[c6502::inline_string]]);\n"
+                         "extern uint8_t n;\n"
+                         "void fb(void) { say(\"MISSED!\"); n++; say(\"MISSED!\"); }\n",
+                         tmp.file("b.o")) == 0);
+  REQUIRE(compile_object("#include <stdint.h>\n"
+                         "void say(const char *s [[c6502::inline_string]]);\n"
+                         "extern uint8_t n;\n"
+                         "void fc(void) { say(\"HELLO!!\"); n++; say(\"HELLO!!\"); }\n",
+                         tmp.file("c.o")) == 0);
+  REQUIRE(compile_object("#include <stdint.h>\n"
+                         "extern uint8_t out[64];\n"
+                         "extern uint8_t n;\n"
+                         "static void say(const char *s [[c6502::inline_string]]) {\n"
+                         "    while (*s) out[n++] = (uint8_t)(*s++ + 1);\n"
+                         "}\n"
+                         "void fd(void) { say(\"MISSED!\"); n++; say(\"MISSED!\"); }\n",
+                         tmp.file("d.o")) == 0);
+  const std::string exe = tmp.file("prog");
+  const auto linked = link({tmp.file("a.o"), tmp.file("b.o"), tmp.file("c.o"), tmp.file("d.o")}, exe);
+  REQUIRE_MESSAGE(linked.status == 0, linked.err());
+  int stubs = 0;
+  for (const auto& [name, addr] : symbols(exe)) {
+    if (contains(name, "@str")) stubs += 1;
+  }
+  // The link drops b.c's stub for a.c's identical one, and keeps c.c's
+  // and d.c's.
+  CHECK(stubs == 3);
+  const int expected = [] {
+    std::vector<int> out;
+    const std::string missed = "MISSED!";
+    const std::string hello = "HELLO!!";
+    const auto say = [&](const std::string& s, int add) {
+      for (const char c : s) out.push_back(c + add);
+    };
+    say(missed, 0);
+    say(missed, 0);
+    out.push_back(0);  // the n++ in fb skips a byte, which stays 0
+    say(missed, 0);
+    say(missed, 0);
+    say(hello, 0);
+    out.push_back(0);
+    say(hello, 0);
+    say(missed, 1);
+    out.push_back(0);
+    say(missed, 1);
+    int sum = 0;
+    for (const int b : out) sum = (sum * 3 + b) & 0x3FFF;
+    return sum;
+  }();
+  CHECK(build_linked_sim(exe).run().return_int() == expected);
+}
+
 TEST_CASE("inline_string sim: units that disagree on the attribute don't link") {
   const TempDir tmp;
   REQUIRE(compile_object("void say(const char *s [[c6502::inline_string]]) { (void)*s; }\n",

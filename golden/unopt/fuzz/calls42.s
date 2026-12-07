@@ -2671,7 +2671,7 @@ main:
    RTS
 
 str@0:
-   DS.B  1
+   DC.B  $C1, $FF, $00
 
 g0:
    DC.L  $0000003E

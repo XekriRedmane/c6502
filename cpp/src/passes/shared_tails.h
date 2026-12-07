@@ -7,15 +7,19 @@
 
 #include "asm_ast.h"
 #include "passes/asm_context.h"
+#include "passes/sections.h"
 
 namespace c6502::passes {
 
-// A function that `apply_shared_tails` or `apply_outline_runs` made,
-// and the function whose symbol it copies, for the caller to add the
-// copy to its symbol table with internal linkage.
+// A function that `apply_shared_tails`, `apply_outline_runs`, or
+// `apply_string_stubs` made, and the function whose symbol it copies,
+// for the caller to add the copy to its symbol table with internal
+// linkage. `merge` marks a function the linker may keep one copy of
+// among the units' identical ones (`linker::merge_identical`).
 struct NewFunction {
   std::string name;
   std::string owner;
+  bool merge = false;
   bool operator==(const NewFunction&) const = default;
 };
 
@@ -27,10 +31,12 @@ struct NewFunction {
 // `slot_addrs` holds the addresses of the unit's `__zpabi_*` and
 // `__local_*` slots, whose bytes no `(zp),Y` pointer in a segment may
 // have. Each function made is appended to `new_functions` when it isn't
-// null.
+// null. `sections` gives each function's section (`function_section`),
+// and only functions of one section share a segment.
 asm_ast::Program apply_shared_tails(asm_ast::Program prog,
                                     const NameSet* zp_names = nullptr,
                                     const std::set<asdl::Int>& slot_addrs = {},
-                                    std::vector<NewFunction>* new_functions = nullptr);
+                                    std::vector<NewFunction>* new_functions = nullptr,
+                                    const SectionInfos* sections = nullptr);
 
 }  // namespace c6502::passes

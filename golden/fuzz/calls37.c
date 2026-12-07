@@ -22,7 +22,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((signed char)(g2)));
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
-    l0 += ssum("HELLO", (unsigned char)(((g1) >= (l1)))) ^ sfwd((unsigned char)(((g0) > (p0))), "\xC1\xFF");
+    l0 += ssum("A", (unsigned char)(((g1) >= (l1)))) ^ sfwd((unsigned char)(((g0) > (p0))), "\xC1\xFF");
     return ((g1) + (((p0) || (p1))));
 }
 static unsigned int f1(register unsigned char p0, register signed char p1, signed char p2, unsigned char py) {
@@ -31,7 +31,7 @@ static unsigned int f1(register unsigned char p0, register signed char p1, signe
     unsigned long l2 = l1;
     signed char l3 = ((p2) ^ (((0) - (p1))));
     l0 += py + (((l2) << ((g1) & 7)));
-    l0 += ssum("\x7F\x05x", (unsigned char)((!p1))) ^ sfwd((unsigned char)(((0) != (p1))), "");
+    l0 += ssum("A", (unsigned char)((!p1))) ^ sfwd((unsigned char)(((0) != (p1))), "A");
     if (f2(((g1) == (g0)), ((l2) - (l3)), (-g1), "HELLO")) l1 += 3; else l1 ^= 5;
     return ((((7) ^ (l1))) > (((g0) / ((100) | 1))));
 }

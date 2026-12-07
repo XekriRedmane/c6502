@@ -152,6 +152,7 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
   region.ret_eligible = front.ret_eligible;
   region.zp_names = front.zp_names;
   region.slot_addrs = front.slot_addrs;
+  region.sections = section_info(front.prog, tables.symbols);
   StageResult out;
   if (emit) {
     const OrderedMap<std::string, std::vector<std::string>> changes =
@@ -176,7 +177,7 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
     args.meta->hargs_size = zp.layout.hargs_size;
     args.zp = zp;
     args.footprints = tables.footprints;
-    args.sections = section_info(front.prog, tables.symbols);
+    args.sections = region.sections;
     args.slot_symbols = pairs_of(front.slot_symbols);
     args.equs = zp_equs(zp);
     for (const auto& [fn, names] : preferred_symbols(front.bindings)) {

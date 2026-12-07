@@ -478,7 +478,7 @@ f1:
    LDA   #$00
    ROL
    JSR   ssum
-   DC.B  $00
+   DC.B  $48, $45, $4C, $4C, $4F, $00
    LDA   __local_f1__8
    BEQ   .and_false@0
    LDA   __local_f1__2
@@ -489,7 +489,7 @@ f1:
    LDA   #$00
 .and_end@1:
    JSR   sfwd
-   DC.B  $41, $00
+   DC.B  $48, $45, $4C, $4C, $4F, $00
    JSR   f2
    LDY   #$00
    LDA   (__local_f1__pp),Y
@@ -661,7 +661,7 @@ f0:
    LDX   #>__local_f0__box1
    LDA   #<__local_f0__box1
    JSR   f1
-   DC.B  $7F, $05, $78, $00
+   DC.B  $48, $45, $4C, $4C, $4F, $00
    LDA   #$00
    ROL
    CLC

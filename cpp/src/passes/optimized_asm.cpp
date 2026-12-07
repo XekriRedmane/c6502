@@ -112,7 +112,6 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = expand_long_branches(std::move(prog));
   pass_order::ran("short_jumps");
   prog = apply_short_jumps(std::move(prog), promised, noreturn);
-  // The functions made so far go in their owners' sections.
   SectionInfos sections = args.sections;
   const auto place_new_functions = [&] {
     for (const NewFunction& made : out.new_functions) {

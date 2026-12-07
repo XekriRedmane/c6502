@@ -14,7 +14,7 @@
 //
 // and each call becomes `JSR say@str0`. `say` reads the string through
 // the return address that the stub's `JSR` pushes, returns past it to the
-// stub's `RTS`, and that returns to the caller. A call followed by its
+// stub's `RTS`, and the stub's `RTS` returns to the caller. A call followed by its
 // function's `RTS` becomes `JMP say@str0`, which returns to that
 // function's caller. `JSR`, `JMP`, and `RTS` change no register and no
 // flag, so the registers and zero-page bytes the caller set up before

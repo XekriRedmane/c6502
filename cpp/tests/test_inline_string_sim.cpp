@@ -286,8 +286,8 @@ int main(void) {
     return (sum & 0x0FFF) + r + m + (int)(t & 0xFF);
 }
 )c";
-  // Each literal goes to its function from three calls, or two of a
-  // longer literal, which pays for a stub.
+  // Each literal has at least 4 characters and is passed at two or three
+  // calls, so each gets a stub.
   const std::string text = codegen(src, true);
   for (const char* stub : {"has_q@str0", "first@str0", "mix@str0", "total@str0"}) {
     CHECK_MESSAGE(contains(text, std::string(stub) + ":"), stub);
@@ -354,7 +354,8 @@ TEST_CASE("inline_string sim: the link keeps one copy of the units' identical st
   for (const auto& [name, addr] : symbols(exe)) {
     if (contains(name, "@str")) stubs += 1;
   }
-  // b.c's stub is a's, and c.c's and d.c's stay.
+  // The link drops b.c's stub for a.c's identical one, and keeps c.c's
+  // and d.c's.
   CHECK(stubs == 3);
   const int expected = [] {
     std::vector<int> out;

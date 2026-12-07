@@ -411,19 +411,17 @@ TEST_CASE("inline_string: -O shares a literal passed at several calls through a 
                                     "    say(\"AB\"); n++; say(\"AB\");\n"
                                     "    return n;\n"
                                     "}\n");
-  // The stub holds the call and the string once, and returns to the
-  // caller of the stub.
   CHECK(suite::function_body(text, "say@str0") ==
         std::vector<std::string>{"JSR say", "DC.B $4D, $49, $53, $53, $00", "RTS"});
   const auto two = suite::function_body(text, "two");
   CHECK(std::count(two.begin(), two.end(), "JSR say@str0") == 1);
   CHECK(two.back() == "JMP say@str0");
   CHECK_FALSE(has_line(two, "DC.B $4D, $49, $53, $53, $00"));
-  // A call that ends its function becomes a JMP, which returns to that
-  // function's caller.
+  // A call that ends its function becomes a JMP, and the stub's RTS then
+  // returns to that function's caller.
   CHECK(suite::function_body(text, "last").back() == "JMP say@str0");
-  // `at` takes A and X, which the stub passes on untouched, and a stub
-  // of its own, since its callee differs.
+  // `at` gets a stub of its own, since its callee differs, and its
+  // arguments in A and X pass through the stub untouched.
   CHECK(suite::function_body(text, "at@str0") ==
         std::vector<std::string>{"JSR at", "DC.B $4D, $49, $53, $53, $00", "RTS"});
   const auto main_body = suite::function_body(text, "main");

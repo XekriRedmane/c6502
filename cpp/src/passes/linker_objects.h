@@ -152,9 +152,10 @@ struct Contents {
 
 // Returns what the section of item `sym` of unit `k` holds, or none
 // when another symbol is defined inside it that a reference could
-// name. A mapping symbol, which marks where the disassembler reads code
-// or data, such as the string after a `JSR` to an inline-string
-// function, is none of those.
+// name. A `$c` or `$d` mapping symbol, which marks where the
+// disassembler reads code or data, such as the string after a `JSR` to
+// an inline-string function, doesn't count, since no reference names
+// one.
 std::optional<Contents> contents(int k, const elf::ElfFile& obj, const elf::SymbolPtr& sym);
 
 }  // namespace c6502::passes::linker

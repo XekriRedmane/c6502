@@ -40,8 +40,9 @@ TEST_CASE("shared_tails: functions in different sections don't share a tail") {
   CHECK(contains(codegen(head + "void boot(void) " + tail + "void run(void) " + tail,
                          Pipeline::kOptimized),
                  "@tail0:"));
-  // `boot` in a section of its own keeps its tail, which a linker script
-  // could otherwise leave `run` jumping into from another section.
+  // `boot` in a section of its own keeps its tail, since a shared tail
+  // would have `run` jump into another section, which a linker script
+  // may place apart or load at another time.
   CHECK_FALSE(contains(codegen(head + "[[c6502::section(\".boot\")]] void boot(void) " + tail +
                                    "void run(void) " + tail,
                                Pipeline::kOptimized),

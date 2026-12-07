@@ -556,19 +556,19 @@ main:
    LDA   __local_main__1
    EOR   z5
    AND   #$07
-   BNE   .lb_skip@5
+   BNE   .lb_skip@3
    JMP   .switch@5_break
-.lb_skip@5:
+.lb_skip@3:
    CMP   #$02
    BEQ   .case@7
    CMP   #$04
-   BNE   .lb_skip@4
+   BNE   .lb_skip@2
    JMP   .case@8
-.lb_skip@4:
+.lb_skip@2:
    CMP   #$06
-   BNE   .lb_skip@3
+   BNE   .lb_skip@1
    JMP   .case@9
-.lb_skip@3:
+.lb_skip@1:
    JMP   .default@10
 .case@7:
    LDA   gp10
@@ -658,6 +658,19 @@ main:
    BMI   .sx_neg@23
    LDA   #$00
    BEQ   .sx_done@24
+.loop@12_break:
+   INX
+   CPX   #$04
+   BCC   .loop@11_start
+.switch@5_break:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
@@ -686,11 +699,9 @@ main:
    LDA   z5+2
    SBC   #$00
    STA   z5+2
-   BCC   .lb_skip@2
-   JMP   .switch@5_break
-.lb_skip@2:
+   BCS   .switch@5_break
    DEC   z5+3
-   JMP   .switch@5_break
+   BCC   .switch@5_break
 .default@10:
    LDX   #$00
 .loop@11_start:
@@ -744,9 +755,9 @@ main:
    ADC   #$01
    STA   __local_main__6
    LDA   __local_main__w24
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@0
    JMP   .loop@12_break
-.lb_skip@1:
+.lb_skip@0:
    LDA   g3
    LDY   g3+1
    STY   __local_main__l20
@@ -823,21 +834,6 @@ main:
    LDA   __local_main__6
    STA   __local_main__w24
    JMP   .loop@12_continue
-.loop@12_break:
-   INX
-   CPX   #$04
-   BCS   .lb_skip@0
-   JMP   .loop@11_start
-.lb_skip@0:
-.switch@5_break:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 main@run6:
    SUBROUTINE

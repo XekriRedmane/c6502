@@ -273,9 +273,7 @@ f12:
    STA   __local_f12__i16
 .loop@0_start:
    LDA   __local_f12__i16
-   BNE   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BEQ   .loop@0_break
    LDX   #$00
 .loop@1_continue:
    TXA
@@ -283,9 +281,7 @@ f12:
    ADC   #$01
    STA   __local_f12__7
    CPX   #$03
-   BCC   .lb_skip@0
-   JMP   .loop@1_break
-.lb_skip@0:
+   BCS   .loop@1_break
    LDA   #$FF
    ORA   __local_f12__l15
    AND   #$07
@@ -295,6 +291,37 @@ f12:
    BNE   .switch@2_break
    INC   g1+1
    JMP   .switch@2_break
+.sx_neg@9:
+   LDA   #$FF
+.sx_done@10:
+   STA   __local_f12__2
+   STA   __local_f12__1
+   STA   __zpabi_mix__v_0
+   STA   __local_f12__w18
+   LDA   __local_f12__3
+   ORA   __local_f12__6
+   ORA   __local_f12__5
+   ORA   __local_f12__4
+   ORA   __local_f12__2
+   ORA   __local_f12__1
+   ORA   __zpabi_mix__v_0
+   ORA   __local_f12__w18
+   BNE   .loop@1_break
+   LDX   __local_f12__7
+   JMP   .loop@1_continue
+.loop@1_break:
+   DEC   __local_f12__i16
+   JMP   .loop@0_start
+.loop@0_break:
+   LDA   #$00
+   STA   __local_f12__w18
+.loop@5_start:
+   JSR   f7
+   INC   __local_f12__w18
+   BEQ   .loop@5_start
+   LDA   g1
+   ORA   ga5
+   RTS
 .default@4:
    SEC
    LDA   #$00
@@ -343,40 +370,11 @@ f12:
    STA   gs6+3
    LDA   __local_f12__4
    STA   gs6+4
-   BMI   .sx_neg@9
+   BPL   .lb_skip@0
+   JMP   .sx_neg@9
+.lb_skip@0:
    LDA   #$00
-   BEQ   .sx_done@10
-.sx_neg@9:
-   LDA   #$FF
-.sx_done@10:
-   STA   __local_f12__2
-   STA   __local_f12__1
-   STA   __zpabi_mix__v_0
-   STA   __local_f12__w18
-   LDA   __local_f12__3
-   ORA   __local_f12__6
-   ORA   __local_f12__5
-   ORA   __local_f12__4
-   ORA   __local_f12__2
-   ORA   __local_f12__1
-   ORA   __zpabi_mix__v_0
-   ORA   __local_f12__w18
-   BNE   .loop@1_break
-   LDX   __local_f12__7
-   JMP   .loop@1_continue
-.loop@1_break:
-   DEC   __local_f12__i16
-   JMP   .loop@0_start
-.loop@0_break:
-   LDA   #$00
-   STA   __local_f12__w18
-.loop@5_start:
-   JSR   f7
-   INC   __local_f12__w18
-   BEQ   .loop@5_start
-   LDA   g1
-   ORA   ga5
-   RTS
+   JMP   .sx_done@10
 
 f19:
    SUBROUTINE

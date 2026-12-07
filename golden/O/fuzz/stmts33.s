@@ -418,9 +418,7 @@ main:
    ORA   __local_main__3
    ORA   __local_main__2
    ORA   __local_main__1
-   BNE   .lb_skip@1
-   JMP   .if_else@3
-.lb_skip@1:
+   BEQ   .if_else@3
    LDA   gs7+3
    STA   __local_main__7
    LDA   #$00
@@ -447,100 +445,11 @@ main:
    LDA   __local_main__2
    SBC   __local_main__0
    STA   __local_main__2
-   BMI   .sx_neg@25
+   BPL   .lb_skip@0
+   JMP   .sx_neg@25
+.lb_skip@0:
    TYA
    JMP   .sx_done@26
-.sx_neg@25:
-   LDA   #$FF
-.sx_done@26:
-   STA   __local_main__1
-   STA   __local_main__0
-   LDA   __local_main__7
-   CLC
-   ADC   __local_main__3
-   STA   __local_main__3
-   TYA
-   ADC   __local_main__2
-   STA   __local_main__2
-   TYA
-   ADC   __local_main__1
-   STA   __local_main__1
-   TYA
-   ADC   __local_main__0
-   STA   __local_main__0
-   LDA   __local_main__3
-   ORA   __local_main__2
-   ORA   __local_main__1
-   ORA   __local_main__0
-   BEQ   .if_else@5
-   LDA   g1
-   LDY   #$FF
-   STY   HARGS
-   STA   HARGS+1
-   JSR   mul8
-   LDA   HARGS+2
-   LDX   #$FF
-   JSR   f9
-   LDX   #$00
-.loop@12_continue:
-   TXA
-   CLC
-   ADC   #$01
-   STA   __local_main__1
-   CPX   #$03
-   BCC   .lb_skip@0
-   JMP   .if_end@2
-.lb_skip@0:
-   LDA   z3
-   ORA   z3+1
-   BNE   .or_true@6
-   LDA   z5
-   BNE   .or_true@6
-   LDA   #$00
-   BEQ   .or_end@7
-.or_true@6:
-   LDA   #$01
-.or_end@7:
-   LDX   #$FF
-   JSR   f9
-   LDA   HARGS+16
-   STA   __zpabi_mix__v_0
-   LDA   HARGS+17
-   STA   __zpabi_mix__v_1
-   LDA   HARGS+18
-   STA   __zpabi_mix__v_2
-   LDA   HARGS+19
-   STA   __zpabi_mix__v_3
-   JSR   mix
-   LDX   __local_main__1
-   JMP   .loop@12_continue
-.if_else@5:
-   LDY   #$00
-   LDA   (gp8),Y
-   SEC
-   SBC   #$80
-   LDA   #$00
-   ROL
-   TAX
-   LDA   #$00
-   JSR   f9
-   LDA   z4
-   BEQ   .and_false@8
-   LDA   g2
-   BEQ   .and_false@8
-   LDA   #$01
-   STA   __local_main__0
-   BNE   .and_end@9
-.and_false@8:
-   LDA   #$00
-   STA   __local_main__0
-.and_end@9:
-   LDY   #$00
-   LDA   (gp8),Y
-   TAX
-   LDA   __local_main__0
-   JSR   f9
-   JMP   .if_end@2
 .if_else@3:
    LDA   __local_main__0
    SEC
@@ -607,6 +516,95 @@ main:
    TAX
    LDA   acc
    RTS
+.sx_neg@25:
+   LDA   #$FF
+.sx_done@26:
+   STA   __local_main__1
+   STA   __local_main__0
+   LDA   __local_main__7
+   CLC
+   ADC   __local_main__3
+   STA   __local_main__3
+   TYA
+   ADC   __local_main__2
+   STA   __local_main__2
+   TYA
+   ADC   __local_main__1
+   STA   __local_main__1
+   TYA
+   ADC   __local_main__0
+   STA   __local_main__0
+   LDA   __local_main__3
+   ORA   __local_main__2
+   ORA   __local_main__1
+   ORA   __local_main__0
+   BEQ   .if_else@5
+   LDA   g1
+   LDY   #$FF
+   STY   HARGS
+   STA   HARGS+1
+   JSR   mul8
+   LDA   HARGS+2
+   LDX   #$FF
+   JSR   f9
+   LDX   #$00
+.loop@12_continue:
+   TXA
+   CLC
+   ADC   #$01
+   STA   __local_main__1
+   CPX   #$03
+   BCS   .if_end@2
+   LDA   z3
+   ORA   z3+1
+   BNE   .or_true@6
+   LDA   z5
+   BNE   .or_true@6
+   LDA   #$00
+   BEQ   .or_end@7
+.or_true@6:
+   LDA   #$01
+.or_end@7:
+   LDX   #$FF
+   JSR   f9
+   LDA   HARGS+16
+   STA   __zpabi_mix__v_0
+   LDA   HARGS+17
+   STA   __zpabi_mix__v_1
+   LDA   HARGS+18
+   STA   __zpabi_mix__v_2
+   LDA   HARGS+19
+   STA   __zpabi_mix__v_3
+   JSR   mix
+   LDX   __local_main__1
+   JMP   .loop@12_continue
+.if_else@5:
+   LDY   #$00
+   LDA   (gp8),Y
+   SEC
+   SBC   #$80
+   LDA   #$00
+   ROL
+   TAX
+   LDA   #$00
+   JSR   f9
+   LDA   z4
+   BEQ   .and_false@8
+   LDA   g2
+   BEQ   .and_false@8
+   LDA   #$01
+   STA   __local_main__0
+   BNE   .and_end@9
+.and_false@8:
+   LDA   #$00
+   STA   __local_main__0
+.and_end@9:
+   LDY   #$00
+   LDA   (gp8),Y
+   TAX
+   LDA   __local_main__0
+   JSR   f9
+   JMP   .if_end@2
 
 acc:
    DS.B  2

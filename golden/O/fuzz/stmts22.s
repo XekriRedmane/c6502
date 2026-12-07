@@ -613,9 +613,7 @@ main:
    LDA   #$FF
    ORA   __local_main__0
    ORA   #$7F
-   BNE   .lb_skip@3
-   JMP   .if_else@2
-.lb_skip@3:
+   BEQ   .if_else@2
    LDA   ga5
    AND   #$81
    STA   ga5
@@ -623,6 +621,43 @@ main:
    BMI   .sx_neg@16
    LDA   #$00
    BEQ   .sx_done@17
+.if_else@2:
+   LDA   #$FF
+   STA   ga5
+   STA   z4
+   BMI   .sx_neg@24
+   LDA   #$00
+.sx_neg@24:
+   STA   z4+1
+.if_end@1:
+   JSR   main@run3
+   STA   __zpabi_mix__v_1
+   LDY   #$01
+   LDA   (DPTR),Y
+   STA   __local_main__0
+   LDA   __zpabi_mix__v_1
+   CLC
+   ADC   #$FC
+   STA   __zpabi_mix__v_0
+   LDA   __local_main__0
+   ADC   #$FF
+   STA   __zpabi_mix__v_1
+   LDA   #$00
+   STA   __zpabi_mix__v_2
+   JSR   fin0@run4
+   LDA   g3
+   CLC
+   ADC   #$5A
+   STA   g3
+   STA   g2
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
@@ -672,43 +707,6 @@ main:
    LDA   __local_main__0
    JSR   fin1@run2
    JMP   .if_end@1
-.if_else@2:
-   LDA   #$FF
-   STA   ga5
-   STA   z4
-   BMI   .sx_neg@24
-   LDA   #$00
-.sx_neg@24:
-   STA   z4+1
-.if_end@1:
-   JSR   main@run3
-   STA   __zpabi_mix__v_1
-   LDY   #$01
-   LDA   (DPTR),Y
-   STA   __local_main__0
-   LDA   __zpabi_mix__v_1
-   CLC
-   ADC   #$FC
-   STA   __zpabi_mix__v_0
-   LDA   __local_main__0
-   ADC   #$FF
-   STA   __zpabi_mix__v_1
-   LDA   #$00
-   STA   __zpabi_mix__v_2
-   JSR   fin0@run4
-   LDA   g3
-   CLC
-   ADC   #$5A
-   STA   g3
-   STA   g2
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 main@run3:
    SUBROUTINE

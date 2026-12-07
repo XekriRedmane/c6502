@@ -441,6 +441,15 @@ main:
    STA   g2
    LDA   #$00
    BEQ   .and_end@3
+.loop@17_break:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .and_false@2:
    LDA   #$00
    STA   g2
@@ -457,9 +466,7 @@ main:
    ADC   #$01
    STA   __local_main__2
    CPX   #$03
-   BCC   .lb_skip@0
-   JMP   .loop@17_break
-.lb_skip@0:
+   BCS   .loop@17_break
    LSR   g2+1
    ROR   g2
    LDA   g2
@@ -568,15 +575,6 @@ main:
    STA   g2
    LDX   __local_main__2
    JMP   .loop@17_continue
-.loop@17_break:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 acc:
    DS.B  2

@@ -16,15 +16,22 @@ main:
    SUBROUTINE
 
    LDA   #$00
-   BEQ   .lb_skip@0
-   JMP   .default@3
-.lb_skip@0:
+   BNE   .default@3
    LDA   #$01
    CMP   #$01
    BEQ   .case@1
    CMP   #$02
    BEQ   .case@2
-   JMP   .default@3
+.default@3:
+   JSR   main@run0
+   STY   HARGS+5
+   STY   HARGS+6
+   STY   HARGS+7
+   STY   HARGS+8
+   JSR   main@run2
+   STY   HARGS+13
+   STY   HARGS+14
+   BEQ   .xjump@1
 .case@1:
    JSR   main@run0
    STA   HARGS+5
@@ -64,16 +71,6 @@ main:
    JSR   main@run1
    LDA   #$28
    BNE   .xjump@0
-.default@3:
-   JSR   main@run0
-   STY   HARGS+5
-   STY   HARGS+6
-   STY   HARGS+7
-   STY   HARGS+8
-   JSR   main@run2
-   STY   HARGS+13
-   STY   HARGS+14
-   BEQ   .xjump@1
 
 main@run2:
    SUBROUTINE

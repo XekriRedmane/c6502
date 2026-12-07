@@ -541,9 +541,7 @@ f18:
    ORA   __local_f18__1
    ORA   __local_f18__2
    ORA   __zpabi_f12__p13_0
-   BNE   .lb_skip@2
-   JMP   .if_end@2
-.lb_skip@2:
+   BEQ   .if_end@2
    LDX   #$00
 .loop@8_continue:
    TXA
@@ -551,9 +549,7 @@ f18:
    ADC   #$01
    STA   __local_f18__2
    CPX   #$04
-   BCC   .lb_skip@1
-   JMP   .loop@8_break
-.lb_skip@1:
+   BCS   .loop@8_break
    LDY   #$00
    LDA   (gp10),Y
    ADC   #$FF
@@ -568,6 +564,30 @@ f18:
    ORA   __local_f18__p19
    STA   z7
    JMP   .switch@9_break
+.if_end@3:
+   LDA   __local_f18__l22
+   LDX   #$FF
+   SEC
+.div_loop@20:
+   INX
+   SBC   #$05
+   BCS   .div_loop@20
+   ADC   #$05
+   STA   __zpabi_f12__p14_0
+   LDA   #$00
+   STA   __zpabi_f12__p13_0
+   STA   __zpabi_f12__p13_1
+   STA   __zpabi_f12__p13_2
+   STA   __zpabi_f12__p13_3
+   STA   __zpabi_f12__p14_1
+   JSR   f18@run8
+   LDX   __local_f18__2
+   JMP   .loop@8_continue
+.loop@8_break:
+.if_end@2:
+   LDY   #$00
+   LDA   (gp10),Y
+   RTS
 .default@11:
    LDA   __local_f18__2
    STA   gs9+5
@@ -627,30 +647,6 @@ f18:
    STA   gs9+3
    STA   gs9+4
    JMP   .loop@8_break
-.if_end@3:
-   LDA   __local_f18__l22
-   LDX   #$FF
-   SEC
-.div_loop@20:
-   INX
-   SBC   #$05
-   BCS   .div_loop@20
-   ADC   #$05
-   STA   __zpabi_f12__p14_0
-   LDA   #$00
-   STA   __zpabi_f12__p13_0
-   STA   __zpabi_f12__p13_1
-   STA   __zpabi_f12__p13_2
-   STA   __zpabi_f12__p13_3
-   STA   __zpabi_f12__p14_1
-   JSR   f18@run8
-   LDX   __local_f18__2
-   JMP   .loop@8_continue
-.loop@8_break:
-.if_end@2:
-   LDY   #$00
-   LDA   (gp10),Y
-   RTS
 
 f18@run8:
    SUBROUTINE

@@ -29,6 +29,7 @@
 #include "passes/outline_runs.h"
 #include "passes/peephole_fixedpoint.h"
 #include "passes/promote_loop_carried_to_a.h"
+#include "passes/reach_layout.h"
 #include "passes/redundant_compare.h"
 #include "passes/ret_slot_coalescing.h"
 #include "passes/rotate_loop_test.h"
@@ -108,6 +109,8 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
     }
     out.new_functions.push_back(NewFunction{.name = s.name, .owner = s.owner, .merge = true});
   }
+  pass_order::ran("reach_layout");
+  prog = apply_reach_layout(std::move(prog));
   pass_order::ran("long_branches");
   prog = expand_long_branches(std::move(prog));
   pass_order::ran("short_jumps");

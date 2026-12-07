@@ -459,7 +459,24 @@ check_for_input:
    RTS
 .if_end@25:
    CMP   #$9E
-   BEQ   .case@4
+   BNE   .check_for_input@reach@0
+.case@4:
+   INC   LIVES
+   INC   LEVELNUM
+   INC   DISK_LEVEL_LOC
+   LSR   ALIVE
+   LSR   HI_SCORE_ELIGIBLE
+   RTS
+.case@5:
+   LDA   LIVES
+   CMP   #$FF
+   BEQ   .if_end@27
+   INC   LIVES
+.if_end@27:
+   JSR   put_status_lives
+   LSR   HI_SCORE_ELIGIBLE
+   JMP   .loop@2_start
+.check_for_input@reach@0:
    CMP   #$80
    BEQ   .case@5
    CMP   #$9B
@@ -477,38 +494,14 @@ check_for_input:
    CMP   #$88
    BEQ   .case@13
    CMP   #$95
-   BNE   .lb_skip@6
-   JMP   .case@14
-.lb_skip@6:
+   BEQ   .case@14
    CMP   #$98
-   BNE   .lb_skip@5
-   JMP   .case@15
-.lb_skip@5:
+   BEQ   .case@15
    CMP   #$99
-   BNE   .lb_skip@4
-   JMP   .case@16
-.lb_skip@4:
+   BEQ   .case@16
    CMP   #$8D
-   BNE   .lb_skip@3
-   JMP   .case@17
-.lb_skip@3:
+   BEQ   .case@17
    JMP   .switch@3_break
-.case@4:
-   INC   LIVES
-   INC   LEVELNUM
-   INC   DISK_LEVEL_LOC
-   LSR   ALIVE
-   LSR   HI_SCORE_ELIGIBLE
-   RTS
-.case@5:
-   LDA   LIVES
-   CMP   #$FF
-   BEQ   .if_end@27
-   INC   LIVES
-.if_end@27:
-   JSR   put_status_lives
-   LSR   HI_SCORE_ELIGIBLE
-   JMP   .loop@2_start
 .case@6:
 .loop@7_continue:
 .i2_loop@1_start:

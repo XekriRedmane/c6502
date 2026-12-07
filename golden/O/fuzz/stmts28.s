@@ -502,6 +502,29 @@ f22:
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
+.loop@6_break:
+   INC   __local_f22__i27
+   BCS   .loop@5_start
+.loop@5_break:
+   JSR   f22@run2
+   STA   __local_f22__2
+   LDA   gs6+6
+   STA   __local_f22__1
+   LDA   gs6+7
+   STA   __local_f22__0
+   LDA   __local_f22__l26
+   AND   __zpabi_f8__p9_0
+   STA   HARGS+8
+   LDA   __local_f22__l26+1
+   AND   __local_f22__2
+   STA   HARGS+9
+   LDA   __local_f22__l26+2
+   AND   __local_f22__1
+   STA   HARGS+10
+   LDA   __local_f22__l26+3
+   AND   __local_f22__0
+   STA   HARGS+11
+   RTS
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -511,9 +534,7 @@ f22:
 .loop@5_start:
    LDA   __local_f22__i27
    CMP   #$03
-   BCC   .lb_skip@1
-   JMP   .loop@5_break
-.lb_skip@1:
+   BCS   .loop@5_break
    LDX   #$00
 .loop@6_continue:
    TXA
@@ -521,9 +542,7 @@ f22:
    ADC   #$01
    STA   __local_f22__12
    CPX   #$02
-   BCC   .lb_skip@0
-   JMP   .loop@6_break
-.lb_skip@0:
+   BCS   .loop@6_break
    LDA   __local_f22__l24
    ASL
    ASL
@@ -669,29 +688,6 @@ f22:
 .if_end@3:
    LDX   __local_f22__12
    JMP   .loop@6_continue
-.loop@6_break:
-   INC   __local_f22__i27
-   JMP   .loop@5_start
-.loop@5_break:
-   JSR   f22@run2
-   STA   __local_f22__2
-   LDA   gs6+6
-   STA   __local_f22__1
-   LDA   gs6+7
-   STA   __local_f22__0
-   LDA   __local_f22__l26
-   AND   __zpabi_f8__p9_0
-   STA   HARGS+8
-   LDA   __local_f22__l26+1
-   AND   __local_f22__2
-   STA   HARGS+9
-   LDA   __local_f22__l26+2
-   AND   __local_f22__1
-   STA   HARGS+10
-   LDA   __local_f22__l26+3
-   AND   __local_f22__0
-   STA   HARGS+11
-   RTS
 
 f22@run2:
    SUBROUTINE

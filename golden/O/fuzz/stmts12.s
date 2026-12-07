@@ -353,18 +353,14 @@ f23:
    INC   g2
    LDA   g2
    AND   #$07
-   BNE   .lb_skip@1
-   JMP   .switch@4_break
-.lb_skip@1:
+   BEQ   .switch@4_break
    CMP   #$04
-   BNE   .lb_skip@0
-   JMP   .switch@4_break
-.lb_skip@0:
+   BEQ   .switch@4_break
    CMP   #$05
    BEQ   .case@7
    CMP   #$06
    BEQ   .case@8
-   BNE   .default@9
+   JMP   .default@9
 .case@7:
    LDY   #$00
    LDA   (gp7),Y
@@ -389,31 +385,6 @@ f23:
    LDA   #$03
    LDY   #$00
    STA   (gp7),Y
-   JMP   .switch@4_break
-.default@9:
-   LDA   #$FF
-   STA   z3
-   STA   __local_f23__2
-   STA   HARGS
-   LDA   z3+1
-   STA   HARGS+1
-   LDA   #$03
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   sdivmod16
-   LDA   __local_f23__2
-   SEC
-   SBC   HARGS+6
-   LDA   #$00
-   SBC   HARGS+7
-   BVC   .cmp_novf@4
-   EOR   #$80
-.cmp_novf@4:
-   ASL
-   LDA   #$00
-   ROL
-   RTS
 .switch@4_break:
    LDY   #$00
    LDA   (gp6),Y
@@ -452,6 +423,30 @@ f23:
    LDX   #$00
    JSR   f15
    LDA   gs5+1
+   RTS
+.default@9:
+   LDA   #$FF
+   STA   z3
+   STA   __local_f23__2
+   STA   HARGS
+   LDA   z3+1
+   STA   HARGS+1
+   LDA   #$03
+   STA   HARGS+2
+   LDA   #$00
+   STA   HARGS+3
+   JSR   sdivmod16
+   LDA   __local_f23__2
+   SEC
+   SBC   HARGS+6
+   LDA   #$00
+   SBC   HARGS+7
+   BVC   .cmp_novf@4
+   EOR   #$80
+.cmp_novf@4:
+   ASL
+   LDA   #$00
+   ROL
    RTS
 
 f23@run0:

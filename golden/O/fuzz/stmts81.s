@@ -320,9 +320,26 @@ main:
 .loop@7_start:
    LDA   __local_main__i18
    CMP   #$02
-   BCC   .lb_skip@0
-   JMP   .loop@7_break
-.lb_skip@0:
+   BCC   .main@reach@0
+.loop@7_break:
+   LDA   #$04
+   STA   __local_main__l16
+   LDA   #$00
+   STA   __local_main__0
+   STA   __local_main__1
+   STA   __local_main__2
+   JSR   f8@run0
+   LDY   #$00
+   STA   (DPTR),Y
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
+.main@reach@0:
    LDA   g3
    STA   __local_main__2
    LDA   g3+1
@@ -399,24 +416,6 @@ main:
 .loop@7_continue:
    INC   __local_main__i18
    JMP   .loop@7_start
-.loop@7_break:
-   LDA   #$04
-   STA   __local_main__l16
-   LDA   #$00
-   STA   __local_main__0
-   STA   __local_main__1
-   STA   __local_main__2
-   JSR   f8@run0
-   LDY   #$00
-   STA   (DPTR),Y
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 main@run3:
    SUBROUTINE

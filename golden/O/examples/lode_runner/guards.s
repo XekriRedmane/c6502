@@ -434,132 +434,6 @@ move_guards:
    LDA   GUARD_COUNT
    BNE   .if_end@0
    RTS
-.if_end@0:
-   INC   GUARD_PHASE
-   LDA   GUARD_PHASE
-   CMP   #$03
-   BCC   .if_end@1
-   LDA   #$00
-   STA   GUARD_PHASE
-.if_end@1:
-   TAX
-   LDA   GUARD_PATTERNS,X
-   STA   __local_move_guards__pattern
-.loop@0_start:
-   LSR
-   BCS   .lb_skip@3
-   JMP   .if_end@2
-.lb_skip@3:
-   INC   GUARD_NUM
-   LDA   GUARD_COUNT
-   CMP   GUARD_NUM
-   BCS   .i19_if_end@101
-   LDA   #$01
-   STA   GUARD_NUM
-.i19_if_end@101:
-   JSR   load_guard_data
-   LDA   GUARD_GOLD_TIMER
-   BMI   .i19_if_else@103
-   BEQ   .i19_if_else@103
-   DEC   GUARD_GOLD_TIMER
-   LDA   GUARD_GOLD_TIMER
-   CMP   #$0D
-   BCC   .i19_if_else@105
-   LDX   GUARD_NUM
-   LDA   GUARD_RESURRECTION_TIMERS,X
-   BEQ   .lb_skip@2
-   JMP   .i19_if_end@102
-.lb_skip@2:
-   JSR   draw_guard
-   JMP   .i19_if_end@102
-.i19_if_else@105:
-   CMP   #$07
-   BCC   .i19_if_else@108
-   JSR   erase_guard
-   LDA   GUARD_GOLD_TIMER
-   SEC
-   SBC   #$07
-   TAX
-   LDA   GUARD_X_ADJ_TABLE,X
-   STA   GUARD_X_ADJ
-   JSR   draw_guard
-   JMP   .i19_if_end@102
-.i19_if_else@108:
-   JSR   guard_take_move
-   JMP   .i19_if_end@102
-.i19_if_else@103:
-   JSR   guard_is_supported
-   BCC   .i19_if_else@110
-   JSR   guard_take_move
-   JMP   .i19_if_end@109
-.i19_if_else@110:
-   JSR   move_guards@run1
-   LDA   GUARD_FACING_DIRECTION
-   BPL   .i19_i16_cond_else@46
-   LDA   #$06
-   BNE   .i19_i16_cond_end@47
-.i19_i16_cond_else@46:
-   LDA   #$0D
-.i19_i16_cond_end@47:
-   STA   GUARD_ANIM_STATE
-   INC   GUARD_Y_ADJ
-   LDA   GUARD_Y_ADJ
-   CMP   #$05
-   BCS   .lb_skip@1
-   JMP   .i19_i16_if_else@49
-.lb_skip@1:
-   LDA   GUARD_LOC_COL
-   STA   __local_move_guards__col
-   LDA   #$00
-   STA   GUARD_Y_ADJ
-   LDX   GUARD_LOC_COL
-   LDA   GUARD_LOC_ROW
-   JSR   leave_cell
-   LDA   GUARD_LOC_ROW
-   CLC
-   ADC   #$01
-   STA   __local_move_guards__2
-   STA   GUARD_LOC_ROW
-   LDX   __local_move_guards__2
-   LDA   LEVEL_BG@lo,X
-   STA   __local_move_guards__0
-   LDA   LEVEL_BG@hi,X
-   STA   __local_move_guards__1
-   LDY   __local_move_guards__col
-   LDA   (__local_move_guards__0),Y
-   CMP   #$01
-   BNE   .i19_i16_i12_if_end@43
-   LDA   GUARD_GOLD_TIMER
-   BPL   .i19_i16_i12_if_end@43
-   DEX
-   STX   GAME_ROWNUM
-   STY   GAME_COLNUM
-   LDA   LEVEL_BG@lo,X
-   STA   __local_move_guards__0
-   LDA   LEVEL_BG@hi,X
-   STA   __local_move_guards__1
-   LDA   (__local_move_guards__0),Y
-   BNE   .i19_i16_i12_if_else@45
-   LDA   LEVEL_MAP@hi,X
-   STA   __local_move_guards__1
-   LDA   #$07
-   STA   (__local_move_guards__0),Y
-   LDA   LEVEL_BG@hi,X
-   STA   __local_move_guards__1
-   LDA   #$07
-   STA   (__local_move_guards__0),Y
-   JSR   draw_gold_at_game_cell
-   JMP   .i19_i16_i12_if_end@44
-.i19_i16_i12_if_else@45:
-   DEC   GOLD_COUNT
-.i19_i16_i12_if_end@44:
-   LDA   #$00
-   STA   GUARD_GOLD_TIMER
-.i19_i16_i12_if_end@43:
-   LDX   __local_move_guards__col
-   LDA   __local_move_guards__2
-   JSR   enter_cell
-   JMP   .i19_i16_if_end@48
 .i19_i16_if_else@49:
    CMP   #$02
    BNE   .i19_i16_if_end@50
@@ -612,10 +486,132 @@ move_guards:
 .if_end@2:
    LSR   __local_move_guards__pattern
    LDA   __local_move_guards__pattern
-   BEQ   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BNE   .loop@0_start
    RTS
+.if_end@0:
+   INC   GUARD_PHASE
+   LDA   GUARD_PHASE
+   CMP   #$03
+   BCC   .if_end@1
+   LDA   #$00
+   STA   GUARD_PHASE
+.if_end@1:
+   TAX
+   LDA   GUARD_PATTERNS,X
+   STA   __local_move_guards__pattern
+.loop@0_start:
+   LSR
+   BCC   .if_end@2
+   INC   GUARD_NUM
+   LDA   GUARD_COUNT
+   CMP   GUARD_NUM
+   BCS   .i19_if_end@101
+   LDA   #$01
+   STA   GUARD_NUM
+.i19_if_end@101:
+   JSR   load_guard_data
+   LDA   GUARD_GOLD_TIMER
+   BMI   .i19_if_else@103
+   BEQ   .i19_if_else@103
+   DEC   GUARD_GOLD_TIMER
+   LDA   GUARD_GOLD_TIMER
+   CMP   #$0D
+   BCC   .i19_if_else@105
+   LDX   GUARD_NUM
+   LDA   GUARD_RESURRECTION_TIMERS,X
+   BEQ   .lb_skip@1
+   JMP   .i19_if_end@102
+.lb_skip@1:
+   JSR   draw_guard
+   JMP   .i19_if_end@102
+.i19_if_else@105:
+   CMP   #$07
+   BCC   .i19_if_else@108
+   JSR   erase_guard
+   LDA   GUARD_GOLD_TIMER
+   SEC
+   SBC   #$07
+   TAX
+   LDA   GUARD_X_ADJ_TABLE,X
+   STA   GUARD_X_ADJ
+   JSR   draw_guard
+   JMP   .i19_if_end@102
+.i19_if_else@108:
+   JSR   guard_take_move
+   JMP   .i19_if_end@102
+.i19_if_else@103:
+   JSR   guard_is_supported
+   BCC   .i19_if_else@110
+   JSR   guard_take_move
+   JMP   .i19_if_end@109
+.i19_if_else@110:
+   JSR   move_guards@run1
+   LDA   GUARD_FACING_DIRECTION
+   BPL   .i19_i16_cond_else@46
+   LDA   #$06
+   BNE   .i19_i16_cond_end@47
+.i19_i16_cond_else@46:
+   LDA   #$0D
+.i19_i16_cond_end@47:
+   STA   GUARD_ANIM_STATE
+   INC   GUARD_Y_ADJ
+   LDA   GUARD_Y_ADJ
+   CMP   #$05
+   BCS   .lb_skip@0
+   JMP   .i19_i16_if_else@49
+.lb_skip@0:
+   LDA   GUARD_LOC_COL
+   STA   __local_move_guards__col
+   LDA   #$00
+   STA   GUARD_Y_ADJ
+   LDX   GUARD_LOC_COL
+   LDA   GUARD_LOC_ROW
+   JSR   leave_cell
+   LDA   GUARD_LOC_ROW
+   CLC
+   ADC   #$01
+   STA   __local_move_guards__2
+   STA   GUARD_LOC_ROW
+   LDX   __local_move_guards__2
+   LDA   LEVEL_BG@lo,X
+   STA   __local_move_guards__0
+   LDA   LEVEL_BG@hi,X
+   STA   __local_move_guards__1
+   LDY   __local_move_guards__col
+   LDA   (__local_move_guards__0),Y
+   CMP   #$01
+   BNE   .i19_i16_i12_if_end@43
+   LDA   GUARD_GOLD_TIMER
+   BPL   .i19_i16_i12_if_end@43
+   DEX
+   STX   GAME_ROWNUM
+   STY   GAME_COLNUM
+   LDA   LEVEL_BG@lo,X
+   STA   __local_move_guards__0
+   LDA   LEVEL_BG@hi,X
+   STA   __local_move_guards__1
+   LDA   (__local_move_guards__0),Y
+   BNE   .i19_i16_i12_if_else@45
+   LDA   LEVEL_MAP@hi,X
+   STA   __local_move_guards__1
+   LDA   #$07
+   STA   (__local_move_guards__0),Y
+   LDA   LEVEL_BG@hi,X
+   STA   __local_move_guards__1
+   LDA   #$07
+   STA   (__local_move_guards__0),Y
+   JSR   draw_gold_at_game_cell
+   JMP   .i19_i16_i12_if_end@44
+.i19_i16_i12_if_else@45:
+   DEC   GOLD_COUNT
+.i19_i16_i12_if_end@44:
+   LDA   #$00
+   STA   GUARD_GOLD_TIMER
+.i19_i16_i12_if_end@43:
+   LDX   __local_move_guards__col
+   LDA   __local_move_guards__2
+   JSR   enter_cell
+   JMP   .i19_i16_if_end@48
 
 move_guards@run1:
    SUBROUTINE
@@ -1168,9 +1164,9 @@ guard_take_move:
    BNE   .i18_if_end@182
    LDA   GUARD_GOLD_TIMER
    BMI   .i18_if_end@182
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@3
    JMP   .case@4
-.lb_skip@5:
+.lb_skip@3:
 .i18_if_end@182:
    CPX   PLAYER_ROW
    BNE   .i18_if_end@183
@@ -1200,9 +1196,9 @@ guard_take_move:
    CMP   PLAYER_COL
    BNE   .i18_i15_loop@11_start
    LDA   #$01
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@2
    JMP   try_guard_move_left
-.lb_skip@4:
+.lb_skip@2:
 .i18_if_end@183:
    LDA   #$00
    STA   guard_action
@@ -1513,9 +1509,7 @@ guard_find_candidate_row_below:
 .loop@7_start:
    LDA   __local_guard_find_candidate_row_below__row
    CMP   #$0F
-   BNE   .lb_skip@6
-   JMP   .loop@7_break
-.lb_skip@6:
+   BEQ   .loop@7_break
    LDX   __local_guard_find_candidate_row_below__row
    LDA   LEVEL_BG@lo+1,X
    STA   __local_guard_find_candidate_row_below__2
@@ -1540,29 +1534,6 @@ guard_find_candidate_row_below:
    TYA
    BNE   .guard_find_candidate_row_below@asm_ssa_block@5
    STX   __local_guard_find_candidate_row_below__right_row
-   BEQ   .if_end@132
-.guard_find_candidate_row_below@asm_ssa_block@5:
-   DEY
-   LDA   (__local_guard_find_candidate_row_below__0),Y
-   CMP   #$04
-   BNE   .if_else@134
-   TXA
-   CMP   PLAYER_ROW
-   BCC   .if_end@135
-   RTS
-.if_end@135:
-   STA   __local_guard_find_candidate_row_below__right_row
-   BCC   .if_end@133
-.if_else@134:
-   INX
-   STX   __local_guard_find_candidate_row_below__right_row
-   LDA   (__local_guard_find_candidate_row_below__2),Y
-   JSR   is_floor
-   BCC   .if_end@136
-   LDA   __local_guard_find_candidate_row_below__row
-   CMP   PLAYER_ROW
-   BCC   .if_end@137
-   RTS
 .if_end@137:
 .if_end@136:
 .if_end@133:
@@ -1600,6 +1571,28 @@ guard_find_candidate_row_below:
    JMP   .loop@7_start
 .loop@7_break:
    LDA   #$0F
+   RTS
+.guard_find_candidate_row_below@asm_ssa_block@5:
+   DEY
+   LDA   (__local_guard_find_candidate_row_below__0),Y
+   CMP   #$04
+   BNE   .if_else@134
+   TXA
+   CMP   PLAYER_ROW
+   BCC   .if_end@135
+   RTS
+.if_end@135:
+   STA   __local_guard_find_candidate_row_below__right_row
+   BCC   .if_end@133
+.if_else@134:
+   INX
+   STX   __local_guard_find_candidate_row_below__right_row
+   LDA   (__local_guard_find_candidate_row_below__2),Y
+   JSR   is_floor
+   BCC   .if_end@136
+   LDA   __local_guard_find_candidate_row_below__row
+   CMP   PLAYER_ROW
+   BCC   .if_end@137
    RTS
 
 consider_column:

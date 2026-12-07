@@ -919,9 +919,9 @@ main:
    ORA   g4+1
    ORA   g4+2
    ORA   g4+3
-   BNE   .lb_skip@7
+   BNE   .lb_skip@3
    JMP   .if_else@3
-.lb_skip@7:
+.lb_skip@3:
    LDA   #$80
    BEQ   .lnot_true@35
    LDA   #$00
@@ -1014,17 +1014,13 @@ main:
    LDA   #$00
    SBC   __local_main__0
    ORA   __local_main__1
-   BNE   .lb_skip@6
-   JMP   .if_end@4
-.lb_skip@6:
+   BEQ   .if_end@4
    LDA   #$00
    STA   __local_main__i41
 .loop@8_start:
    LDA   __local_main__i41
    CMP   #$03
-   BCC   .lb_skip@5
-   JMP   .loop@8_break
-.lb_skip@5:
+   BCS   .loop@8_break
    LDA   z6
    STA   __local_main__5
    SEC
@@ -1054,14 +1050,38 @@ main:
    CMP   #$02
    BEQ   .case@10
    CMP   #$06
-   BNE   .lb_skip@4
-   JMP   .case@11
-.lb_skip@4:
+   BEQ   .case@11
    CMP   #$07
-   BNE   .lb_skip@3
-   JMP   .case@12
-.lb_skip@3:
-   JMP   .default@13
+   BEQ   .case@12
+   BNE   .default@13
+.case@11:
+.case@12:
+   LDA   __local_main__i41
+   BNE   .or_true@9
+   LDA   gs9+1
+   ORA   gs9+2
+   BNE   .or_true@9
+   LDA   #$00
+   BEQ   .or_end@10
+.or_true@9:
+   LDA   #$01
+.or_end@10:
+   STA   g1
+.default@13:
+.switch@9_break:
+   INC   __local_main__i41
+   JMP   .loop@8_start
+.loop@8_break:
+.if_end@4:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   JSR   fin3
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .case@10:
    LDA   __local_main__i41
    BNE   .or_true@5
@@ -1108,34 +1128,6 @@ main:
    LDA   __local_main__5
    JSR   main@run2
    JMP   .switch@9_break
-.case@11:
-.case@12:
-   LDA   __local_main__i41
-   BNE   .or_true@9
-   LDA   gs9+1
-   ORA   gs9+2
-   BNE   .or_true@9
-   LDA   #$00
-   BEQ   .or_end@10
-.or_true@9:
-   LDA   #$01
-.or_end@10:
-   STA   g1
-.default@13:
-.switch@9_break:
-   INC   __local_main__i41
-   JMP   .loop@8_start
-.loop@8_break:
-.if_end@4:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   JSR   fin3
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 main@run2:
    SUBROUTINE

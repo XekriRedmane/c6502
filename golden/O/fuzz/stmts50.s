@@ -942,9 +942,53 @@ main:
    STA   __local_main__i28
 .loop@19_start:
    LDA   __local_main__i28
-   BNE   .lb_skip@5
-   JMP   .loop@19_break
-.lb_skip@5:
+   BNE   .main@reach@0
+.loop@19_break:
+   LDY   #$00
+   LDA   (gp8),Y
+   STA   __local_main__3
+   INY
+   LDA   (gp8),Y
+   STA   __local_main__2
+   LDA   __local_main__3
+   SEC
+   SBC   #$01
+   STA   __local_main__1
+   LDA   __local_main__2
+   SBC   #$00
+   STA   __local_main__0
+   LDA   __local_main__1
+   DEY
+   STA   (gp8),Y
+   LDA   __local_main__0
+   INY
+   STA   (gp8),Y
+   LDA   __local_main__3
+   ORA   __local_main__2
+   BEQ   .if_end@12
+   LDA   #$00
+   STA   __zpabi_f10__p11_0
+   STA   __zpabi_f10__p11_2
+   STA   __zpabi_f10__p11_3
+   LDA   #$80
+   STA   __zpabi_f10__p11_1
+   LDA   #<__local_main__l26
+   STA   __zpabi_f10__pp12_0
+   LDA   #>__local_main__l26
+   STA   __zpabi_f10__pp12_1
+   JSR   f10
+   STA   __local_main__l26
+   STX   __local_main__l26+1
+.if_end@12:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
+.main@reach@0:
    LDA   g2
    STA   __local_main__0
    LDA   g2+1
@@ -1086,51 +1130,6 @@ main:
    DEC   gs7+1
    DEC   __local_main__i28
    JMP   .loop@19_start
-.loop@19_break:
-   LDY   #$00
-   LDA   (gp8),Y
-   STA   __local_main__3
-   INY
-   LDA   (gp8),Y
-   STA   __local_main__2
-   LDA   __local_main__3
-   SEC
-   SBC   #$01
-   STA   __local_main__1
-   LDA   __local_main__2
-   SBC   #$00
-   STA   __local_main__0
-   LDA   __local_main__1
-   DEY
-   STA   (gp8),Y
-   LDA   __local_main__0
-   INY
-   STA   (gp8),Y
-   LDA   __local_main__3
-   ORA   __local_main__2
-   BEQ   .if_end@12
-   LDA   #$00
-   STA   __zpabi_f10__p11_0
-   STA   __zpabi_f10__p11_2
-   STA   __zpabi_f10__p11_3
-   LDA   #$80
-   STA   __zpabi_f10__p11_1
-   LDA   #<__local_main__l26
-   STA   __zpabi_f10__pp12_0
-   LDA   #>__local_main__l26
-   STA   __zpabi_f10__pp12_1
-   JSR   f10
-   STA   __local_main__l26
-   STX   __local_main__l26+1
-.if_end@12:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 acc:
    DS.B  2

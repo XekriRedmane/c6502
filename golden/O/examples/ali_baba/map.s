@@ -608,57 +608,6 @@ enter_location:
    LDA   VIEW_MIN_ROW
    STA   FONT_ROW
    JMP   .loop@4_start
-.enter_location@rot@1:
-   LDA   VIEW_MIN_COL
-   STA   FONT_COL
-   BCS   .loop@5_start
-.enter_location@rot@0:
-   LDX   FONT_ROW
-   LDA   FONT_COL
-   JSR   colrow_to_pos
-   JSR   find_entity_at_pos
-   JSR   get_entity_fontchar
-   JSR   render_font_char
-   INC   FONT_COL
-.loop@5_start:
-   LDA   VIEW_MAX_COL
-   CMP   FONT_COL
-   BCS   .enter_location@rot@0
-   INC   FONT_ROW
-.loop@4_start:
-   LDA   VIEW_MAX_ROW
-   CMP   FONT_ROW
-   BCS   .enter_location@rot@1
-   LDY   #$05
-   LDA   (CHAR_PTR),Y
-   BPL   .lb_skip@1
-   JMP   .if_end@20
-.lb_skip@1:
-   LDA   (CHAR_PTR),Y
-   ORA   #$80
-   STA   (CHAR_PTR),Y
-   LDA   MAP_REDRAW_FLAG
-   BEQ   .lb_skip@0
-   JMP   .i3_if_end@2
-.lb_skip@0:
-   LDA   LOCATION_STYLE
-   AND   #$60
-   BEQ   .i3_if_else@4
-   JSR   set_cursor_row21
-   LDA   #$0F
-   JSR   display_message
-   LDA   #$FF
-   STA   MAP_REDRAW_FLAG
-   JMP   .i3_if_end@3
-.i3_if_else@4:
-   LDY   #$02
-   LDA   (CHAR_PTR),Y
-   STA   __local_enter_location__4
-   LDA   #$00
-   STA   (CHAR_PTR),Y
-   LDA   VIEW_MIN_ROW
-   STA   FONT_ROW
-   BCC   .i3_loop@1_start
 .enter_location@rot@3:
    LDA   VIEW_MIN_COL
    STA   FONT_COL
@@ -745,6 +694,53 @@ enter_location:
 .i3@end:
 .if_end@20:
    RTS
+.enter_location@rot@0:
+   LDX   FONT_ROW
+   LDA   FONT_COL
+   JSR   colrow_to_pos
+   JSR   find_entity_at_pos
+   JSR   get_entity_fontchar
+   JSR   render_font_char
+   INC   FONT_COL
+.loop@5_start:
+   LDA   VIEW_MAX_COL
+   CMP   FONT_COL
+   BCS   .enter_location@rot@0
+   INC   FONT_ROW
+.loop@4_start:
+   LDA   VIEW_MAX_ROW
+   CMP   FONT_ROW
+   BCS   .enter_location@rot@1
+   LDY   #$05
+   LDA   (CHAR_PTR),Y
+   BMI   .if_end@20
+   LDA   (CHAR_PTR),Y
+   ORA   #$80
+   STA   (CHAR_PTR),Y
+   LDA   MAP_REDRAW_FLAG
+   BNE   .i3_if_end@2
+   LDA   LOCATION_STYLE
+   AND   #$60
+   BEQ   .i3_if_else@4
+   JSR   set_cursor_row21
+   LDA   #$0F
+   JSR   display_message
+   LDA   #$FF
+   STA   MAP_REDRAW_FLAG
+   JMP   .i3_if_end@3
+.i3_if_else@4:
+   LDY   #$02
+   LDA   (CHAR_PTR),Y
+   STA   __local_enter_location__4
+   LDA   #$00
+   STA   (CHAR_PTR),Y
+   LDA   VIEW_MIN_ROW
+   STA   FONT_ROW
+   JMP   .i3_loop@1_start
+.enter_location@rot@1:
+   LDA   VIEW_MIN_COL
+   STA   FONT_COL
+   BCS   .loop@5_start
 
 check_at_boundary:
    SUBROUTINE

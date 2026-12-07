@@ -44,9 +44,39 @@ main:
    ORA   zero+5
    ORA   zero+6
    ORA   zero+7
-   BNE   .lb_skip@0
-   JMP   .main@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .main@reach@0
+.main@asm_ssa_split@0:
+   LDA   #$03
+   STA   __local_main__w_0
+   LDA   #$00
+   STA   __local_main__w_1
+   STA   __local_main__w_2
+   STA   __local_main__w_3
+   STA   __local_main__w_4
+   STA   __local_main__w_5
+   STA   __local_main__w_6
+   STA   __local_main__w_7
+   STA   __local_main__x_1
+   STA   __local_main__x_2
+   STA   __local_main__x_3
+   STA   __local_main__x_4
+   STA   __local_main__x_5
+   STA   __local_main__x_6
+   STA   __local_main__x_7
+   STA   __local_main__z_2
+   LDA   #$0A
+   STA   __local_main__x_0
+   LDA   #$7F
+   STA   __local_main__y_3
+   LDA   #$01
+   STA   __local_main__z_0
+   LDA   #$80
+   STA   __local_main__z_3
+   LDA   #$FF
+   STA   __local_main__y_0
+   STA   __local_main__y_2
+   JMP   .if_end@0
+.main@reach@0:
    LDA   #$03
    JSR   main@run0
    LDA   HARGS+24
@@ -180,37 +210,6 @@ main:
    LDY   #$00
    STY   HARGS+17
    BEQ   .xjump@1
-.main@asm_ssa_split@0:
-   LDA   #$03
-   STA   __local_main__w_0
-   LDA   #$00
-   STA   __local_main__w_1
-   STA   __local_main__w_2
-   STA   __local_main__w_3
-   STA   __local_main__w_4
-   STA   __local_main__w_5
-   STA   __local_main__w_6
-   STA   __local_main__w_7
-   STA   __local_main__x_1
-   STA   __local_main__x_2
-   STA   __local_main__x_3
-   STA   __local_main__x_4
-   STA   __local_main__x_5
-   STA   __local_main__x_6
-   STA   __local_main__x_7
-   STA   __local_main__z_2
-   LDA   #$0A
-   STA   __local_main__x_0
-   LDA   #$7F
-   STA   __local_main__y_3
-   LDA   #$01
-   STA   __local_main__z_0
-   LDA   #$80
-   STA   __local_main__z_3
-   LDA   #$FF
-   STA   __local_main__y_0
-   STA   __local_main__y_2
-   JMP   .if_end@0
 
 main@run0:
    SUBROUTINE

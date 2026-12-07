@@ -316,16 +316,12 @@ f7:
    STA   __local_f7__i14
 .loop@5_start:
    LDA   __local_f7__i14
-   BNE   .lb_skip@1
-   JMP   .loop@5_break
-.lb_skip@1:
+   BEQ   .loop@5_break
    LDA   #$04
    STA   __local_f7__i15
 .loop@6_start:
    LDA   __local_f7__i15
-   BNE   .lb_skip@0
-   JMP   .loop@6_break
-.lb_skip@0:
+   BEQ   .loop@6_break
    LDA   g2
    STA   __zpabi_mix__v_3
    DEC   g2
@@ -333,6 +329,19 @@ f7:
    BMI   .sx_neg@2
    LDA   #$00
    BEQ   .sx_done@3
+.loop@6_break:
+   DEC   gs4+1
+   DEC   __local_f7__i14
+   JMP   .loop@5_start
+.loop@5_break:
+   LDA   #$FF
+   STA   HARGS+8
+   LDA   #$00
+   STA   HARGS+9
+   LDY   #$00
+   STY   HARGS+10
+   STA   HARGS+11
+   RTS
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
@@ -383,19 +392,6 @@ f7:
    JSR   fin0@run1
    DEC   __local_f7__i15
    JMP   .loop@6_start
-.loop@6_break:
-   DEC   gs4+1
-   DEC   __local_f7__i14
-   JMP   .loop@5_start
-.loop@5_break:
-   LDA   #$FF
-   STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STA   HARGS+11
-   RTS
 
 f16:
    SUBROUTINE
@@ -448,9 +444,39 @@ f16:
    ADC   #$03
    AND   #$07
    CMP   #$07
-   BEQ   .lb_skip@2
-   JMP   .default@9
-.lb_skip@2:
+   BEQ   .f16@reach@0
+.default@9:
+   LDA   __local_f16__2
+   SEC
+   SBC   #$01
+   LDY   #$00
+   STA   (__zpabi_f16__pp20_0),Y
+   LDA   ga3+8
+   SEC
+   SBC   __local_f16__4
+   LDA   ga3+9
+   SBC   #$00
+   LDA   ga3+10
+   SBC   #$00
+   LDA   ga3+11
+   SBC   #$00
+   LDA   #$00
+   ROL
+   STA   __local_f16__0
+   LDA   #$00
+   BPL   .sx_done@7
+   LDA   #$FF
+.sx_done@7:
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   LDA   __local_f16__0
+   STA   HARGS+16
+   LDA   #$00
+   STA   HARGS+17
+   RTS
+.f16@reach@0:
    LDA   __zpabi_f16__p17_0
    STA   HARGS
    LDA   __zpabi_f16__p17_1
@@ -515,37 +541,6 @@ f16:
    SEC
    SBC   #$08
    STA   HARGS+21
-   RTS
-.default@9:
-   LDA   __local_f16__2
-   SEC
-   SBC   #$01
-   LDY   #$00
-   STA   (__zpabi_f16__pp20_0),Y
-   LDA   ga3+8
-   SEC
-   SBC   __local_f16__4
-   LDA   ga3+9
-   SBC   #$00
-   LDA   ga3+10
-   SBC   #$00
-   LDA   ga3+11
-   SBC   #$00
-   LDA   #$00
-   ROL
-   STA   __local_f16__0
-   LDA   #$00
-   BPL   .sx_done@7
-   LDA   #$FF
-.sx_done@7:
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   LDA   __local_f16__0
-   STA   HARGS+16
-   LDA   #$00
-   STA   HARGS+17
    RTS
 
 f16@run6:
@@ -792,9 +787,9 @@ main:
    LDA   HARGS+17
    STA   __local_main__8
    JSR   main@run0
-   BNE   .lb_skip@3
+   BNE   .lb_skip@0
    JMP   .if_end@5
-.lb_skip@3:
+.lb_skip@0:
    LDA   __local_main__l32
    STA   __local_main__5
    LDA   __local_main__l32+1

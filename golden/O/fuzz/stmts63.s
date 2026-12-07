@@ -475,27 +475,67 @@ f22:
    LDA   @17.s28+1
    SBC   __zpabi_mix__v_0
    ORA   __local_f22__1
-   BNE   .lb_skip@2
-   JMP   .if_end@6
-.lb_skip@2:
+   BEQ   .if_end@6
    LDA   g2
    BMI   .sx_neg@18
    LDA   #$00
    BEQ   .sx_done@19
+.if_else@8:
+   LDY   #$00
+   LDA   (gp6),Y
+   AND   #$07
+   BEQ   .if_end@6
+   CMP   #$04
+   BEQ   .case@7
+   CMP   #$06
+   BEQ   .case@8
+.case@7:
+.case@8:
+.if_end@7:
+.if_end@6:
+   LDA   #$00
+   CMP   ga4+6
+   BNE   .vthread@0
+   CMP   ga4+5
+   BNE   .vthread@0
+   CMP   ga4+4
+   BNE   .vthread@0
+   CMP   ga4+3
+   BNE   .vthread@0
+   CMP   ga4+2
+   BNE   .vthread@0
+   CMP   ga4+1
+   BNE   .vthread@0
+   LDA   #$01
+   CMP   ga4
+   BEQ   .cmp_true@20
+   LDA   #$00
+.vthread@0:
+.cmp_true@20:
+   STA   __local_f22__4
+   LDA   #$00
+   BPL   .sx_done@24
+   LDA   #$FF
+.sx_done@24:
+   STA   __local_f22__3
+   STA   __local_f22__2
+   STA   __local_f22__p23
+   STA   __local_f22__1
+   STA   __zpabi_mix__v_0
+   LDA   __local_f22__4
+   STA   HARGS+16
+   LDA   #$00
+   JMP   .xjump@0
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
    JSR   f22@run5
    LDA   @17.s28+1
    SBC   __zpabi_mix__v_0
-   BCC   .lb_skip@1
-   JMP   .if_else@8
-.lb_skip@1:
+   BCS   .if_else@8
    LDA   @17.s28
    ORA   @17.s28+1
-   BNE   .lb_skip@0
-   JMP   .if_end@7
-.lb_skip@0:
+   BEQ   .if_end@7
    LDA   __local_f22__l26
    STA   __zpabi_mix__v_0
    LDA   __local_f22__6
@@ -568,52 +608,6 @@ f22:
    AND   #$07
    STA   HARGS+22
    RTS
-.if_else@8:
-   LDY   #$00
-   LDA   (gp6),Y
-   AND   #$07
-   BEQ   .if_end@6
-   CMP   #$04
-   BEQ   .case@7
-   CMP   #$06
-   BEQ   .case@8
-.case@7:
-.case@8:
-.if_end@7:
-.if_end@6:
-   LDA   #$00
-   CMP   ga4+6
-   BNE   .vthread@0
-   CMP   ga4+5
-   BNE   .vthread@0
-   CMP   ga4+4
-   BNE   .vthread@0
-   CMP   ga4+3
-   BNE   .vthread@0
-   CMP   ga4+2
-   BNE   .vthread@0
-   CMP   ga4+1
-   BNE   .vthread@0
-   LDA   #$01
-   CMP   ga4
-   BEQ   .cmp_true@20
-   LDA   #$00
-.vthread@0:
-.cmp_true@20:
-   STA   __local_f22__4
-   LDA   #$00
-   BPL   .sx_done@24
-   LDA   #$FF
-.sx_done@24:
-   STA   __local_f22__3
-   STA   __local_f22__2
-   STA   __local_f22__p23
-   STA   __local_f22__1
-   STA   __zpabi_mix__v_0
-   LDA   __local_f22__4
-   STA   HARGS+16
-   LDA   #$00
-   BEQ   .xjump@0
 
 f22@run5:
    SUBROUTINE
@@ -730,9 +724,9 @@ main:
 .loop@10_start:
    LDA   __local_main__i32
    CMP   #$04
-   BCC   .lb_skip@4
+   BCC   .lb_skip@0
    JMP   .loop@10_break
-.lb_skip@4:
+.lb_skip@0:
    LDA   gs5+5
    BNE   .carry_inc@2
    DEC   gs5+6
@@ -823,9 +817,12 @@ main:
    ORA   __local_main__2
    ORA   __local_main__1
    ORA   __local_main__0
-   BNE   .lb_skip@3
-   JMP   .if_end@10
-.lb_skip@3:
+   BNE   .main@reach@0
+.if_end@11:
+.if_end@10:
+   INC   __local_main__i32
+   JMP   .loop@10_start
+.main@reach@0:
    LDA   g1
    LDX   g1+1
    STX   __local_main__0
@@ -887,11 +884,6 @@ main:
    LDY   __local_main__4
    LDA   #$01
    JSR   f14
-   JMP   .loop@10_break
-.if_end@11:
-.if_end@10:
-   INC   __local_main__i32
-   JMP   .loop@10_start
 .loop@10_break:
    JSR   fin0
    JSR   fin1

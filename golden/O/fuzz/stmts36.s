@@ -431,6 +431,19 @@ main:
    CMP   #$02
    BEQ   .case@14
    BNE   .switch@12_break
+.loop@16_break:
+   INC   __local_main__w28
+   LDA   __local_main__w28
+   CMP   #$03
+   BCC   .loop@15_start
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .case@13:
    LDA   z5
    STA   HARGS
@@ -577,9 +590,9 @@ main:
    STA   __local_main__i29
 .loop@16_start:
    LDA   __local_main__i29
-   BNE   .lb_skip@1
+   BNE   .lb_skip@0
    JMP   .loop@16_break
-.lb_skip@1:
+.lb_skip@0:
    LDY   #$00
    LDA   (gp8),Y
    CMP   #$FF
@@ -674,21 +687,6 @@ main:
 .default@21:
    DEC   __local_main__i29
    JMP   .loop@16_start
-.loop@16_break:
-   INC   __local_main__w28
-   LDA   __local_main__w28
-   CMP   #$03
-   BCS   .lb_skip@0
-   JMP   .loop@15_start
-.lb_skip@0:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 acc:
    DS.B  2

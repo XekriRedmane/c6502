@@ -334,9 +334,7 @@ f14:
    ADC   __local_f14__p16_1
    STA   __local_f14__p15_1
    ORA   __local_f14__p15_0
-   BNE   .lb_skip@1
-   JMP   .if_else@1
-.lb_skip@1:
+   BEQ   .if_else@1
    LDA   z3
    CLC
    ADC   #$05
@@ -386,6 +384,51 @@ f14:
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
+.if_else@1:
+   LDA   __zpabi_f14__p16_1
+   BMI   .sx_neg@16
+   LDA   #$00
+   BEQ   .sx_done@17
+.sx_neg@16:
+   LDA   #$FF
+.sx_done@17:
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
+   LDA   __zpabi_f14__p16_0
+   CLC
+   ADC   #$01
+   STA   __local_f14__p16_0
+   LDA   __zpabi_f14__p16_1
+   ADC   #$00
+   STA   __local_f14__p16_1
+   LDA   __zpabi_f14__p16_0
+   STA   __zpabi_mix__v_0
+   LDA   __zpabi_f14__p16_1
+   STA   __zpabi_mix__v_1
+   JSR   mix
+.if_end@0:
+   LDA   g2
+   STA   __local_f14__1
+   BMI   .sx_neg@18
+   LDA   #$00
+   BEQ   .sx_done@19
+.sx_neg@18:
+   LDA   #$FF
+.sx_done@19:
+   STA   __local_f14__0
+   LDA   __local_f14__1
+   SEC
+   SBC   __local_f14__p16_0
+   LDA   __local_f14__0
+   SBC   __local_f14__p16_1
+   BVC   .cmp_novf@20
+   EOR   #$80
+.cmp_novf@20:
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
+   RTS
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -454,51 +497,6 @@ f14:
    INY
    STA   (gp7),Y
    JMP   .if_end@0
-.if_else@1:
-   LDA   __zpabi_f14__p16_1
-   BMI   .sx_neg@16
-   LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
-   LDA   #$FF
-.sx_done@17:
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   LDA   __zpabi_f14__p16_0
-   CLC
-   ADC   #$01
-   STA   __local_f14__p16_0
-   LDA   __zpabi_f14__p16_1
-   ADC   #$00
-   STA   __local_f14__p16_1
-   LDA   __zpabi_f14__p16_0
-   STA   __zpabi_mix__v_0
-   LDA   __zpabi_f14__p16_1
-   STA   __zpabi_mix__v_1
-   JSR   mix
-.if_end@0:
-   LDA   g2
-   STA   __local_f14__1
-   BMI   .sx_neg@18
-   LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
-   LDA   #$FF
-.sx_done@19:
-   STA   __local_f14__0
-   LDA   __local_f14__1
-   SEC
-   SBC   __local_f14__p16_0
-   LDA   __local_f14__0
-   SBC   __local_f14__p16_1
-   BVC   .cmp_novf@20
-   EOR   #$80
-.cmp_novf@20:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   RTS
 
 f21:
    SUBROUTINE

@@ -367,13 +367,15 @@ f10:
    CMP   #$02
    BEQ   .case@2
    CMP   #$03
-   BNE   .lb_skip@1
-   JMP   .case@7
-.lb_skip@1:
-   CMP   #$04
    BNE   .lb_skip@0
-   JMP   .case@8
+   JMP   .case@7
 .lb_skip@0:
+   CMP   #$04
+   BEQ   .case@8
+   LDA   #$ED
+   LDX   #$2C
+   RTS
+.case@8:
    LDA   #$ED
    LDX   #$2C
    RTS
@@ -529,10 +531,6 @@ f10:
    TAX
    LDA   __local_f10__l14
    RTS
-.case@8:
-   LDA   #$ED
-   LDX   #$2C
-   RTS
 
 f10@run3:
    SUBROUTINE
@@ -645,9 +643,9 @@ main:
    STA   z4+7
    INY
    CPY   #$04
-   BCS   .lb_skip@2
+   BCS   .lb_skip@1
    JMP   .loop@9_start
-.lb_skip@2:
+.lb_skip@1:
    LDA   g2+1
    STA   __zpabi_mix__v_1
    LDA   g2

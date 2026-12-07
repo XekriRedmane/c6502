@@ -681,9 +681,9 @@ hrcg_cout:
    CPX   #$20
    BCC   .if_else@28
    ORA   #$00
-   BEQ   .lb_skip@11
+   BEQ   .lb_skip@0
    JMP   .if_end@27
-.lb_skip@11:
+.lb_skip@0:
    TXA
    SBC   #$20
    STA   __local_hrcg_cout__0
@@ -737,17 +737,13 @@ hrcg_cout:
    INC   TEXT_COL
    LDA   TEXT_COL
    CMP   WNDWDTH
-   BCS   .lb_skip@10
-   JMP   .if_end@27
-.lb_skip@10:
+   BCC   .if_end@27
    LDA   #$00
    STA   TEXT_COL
    JMP   hrcg_line_feed
 .if_else@28:
    CPX   #$1B
-   BCC   .lb_skip@9
-   JMP   .if_end@30
-.lb_skip@9:
+   BCS   .if_end@30
    CMP   #$40
    BNE   .if_else@32
    CPX   #$13
@@ -756,118 +752,13 @@ hrcg_cout:
    RTS
 .i4_if_else@23:
    CPX   #$17
-   BEQ   .lb_skip@8
-   JMP   .if_end@31
-.lb_skip@8:
+   BNE   .if_end@31
    LDA   #$01
    STA   hrcg+1
    RTS
-.if_else@32:
-   CPX   #$01
-   BEQ   .i8_case@8
-   CPX   #$02
-   BEQ   .i8_case@9
-   CPX   #$03
-   BEQ   .i8_case@10
-   CPX   #$04
-   BEQ   .i8_case@11
-   CPX   #$06
-   BNE   .lb_skip@12
-   JMP   .i8_case@12
-.lb_skip@12:
-   CPX   #$09
-   BNE   .lb_skip@7
-   JMP   .i8_case@13
-.lb_skip@7:
-   CPX   #$0B
-   BNE   .lb_skip@6
-   JMP   .i8_case@14
-.lb_skip@6:
-   CPX   #$0C
-   BNE   .lb_skip@5
-   JMP   .i8_case@15
-.lb_skip@5:
-   CPX   #$0E
-   BNE   .lb_skip@4
-   JMP   .i8_case@16
-.lb_skip@4:
-   CPX   #$0F
-   BNE   .lb_skip@3
-   JMP   .i8_case@17
-.lb_skip@3:
-   CPX   #$10
-   BNE   .lb_skip@2
-   JMP   .i8_case@18
-.lb_skip@2:
-   CPX   #$16
-   BNE   .lb_skip@1
-   JMP   .i8_case@19
-.lb_skip@1:
-   RTS
-.i8_case@8:
-   LDA   #$80
-   STA   hrcg_next
-   RTS
-.i8_case@9:
-   LDA   hrcg_saved_valid
-   BNE   .i8_i1_if_end@14
-   LDA   #$01
-   STA   hrcg_saved_valid
-   LDX   #$05
-.i8_i1_copy@15:
-   DEX
-   LDA   hrcg,X
-   STA   hrcg_saved,X
-   TXA
-   BNE   .i8_i1_copy@15
-.i8_i1_if_end@14:
-   LDA   TEXT_COL
-   STA   hrcg_saved_ch
-   LDA   TEXT_ROW
-   STA   hrcg_saved_cv
-   RTS
-.i8_case@10:
-   LDA   TEXT_COL
-   LDX   hrcg_saved_ch
-   STX   TEXT_COL
-   CMP   hrcg_saved_ch
-   BCS   .lb_skip@0
-   JMP   .i8_switch@7_break
-.lb_skip@0:
-   JMP   hrcg_line_feed
-.i8_case@11:
-   LDA   hrcg_saved_valid
-   BNE   .i8_i0_if_end@17
-   RTS
-.i8_i0_if_end@17:
-   LDX   #$05
-.i8_i0_copy@18:
-   DEX
-   LDA   hrcg_saved,X
-   STA   hrcg,X
-   TXA
-   BNE   .i8_i0_copy@18
-   LDA   #$00
-   STA   hrcg_saved_valid
-   STA   hrcg_saved_ch
-   LDA   WNDTOP
-   STA   hrcg_saved_cv
-   RTS
-.i8_case@12:
-   LDX   TEXT_COL
-   LDA   TEXT_ROW
-   JSR   hrcg_clear_from
-   JMP   CLREOP
 .i8_case@13:
    LDA   #$7F
    STA   hrcg
-   RTS
-.i8_case@14:
-   STY   hrcg+2
-   RTS
-.i8_case@15:
-   LDA   #$01
-   STA   hrcg+2
    RTS
 .i8_case@16:
    STY   hrcg
@@ -916,6 +807,91 @@ hrcg_cout:
 .if_end@31:
 .if_end@30:
 .if_end@27:
+   RTS
+.if_else@32:
+   CPX   #$01
+   BEQ   .i8_case@8
+   CPX   #$02
+   BEQ   .i8_case@9
+   CPX   #$03
+   BEQ   .i8_case@10
+   CPX   #$04
+   BEQ   .i8_case@11
+   CPX   #$06
+   BEQ   .i8_case@12
+   CPX   #$09
+   BEQ   .i8_case@13
+   CPX   #$0B
+   BEQ   .i8_case@14
+   CPX   #$0C
+   BEQ   .i8_case@15
+   CPX   #$0E
+   BEQ   .i8_case@16
+   CPX   #$0F
+   BEQ   .i8_case@17
+   CPX   #$10
+   BEQ   .i8_case@18
+   CPX   #$16
+   BEQ   .i8_case@19
+   RTS
+.i8_case@8:
+   LDA   #$80
+   STA   hrcg_next
+   RTS
+.i8_case@9:
+   LDA   hrcg_saved_valid
+   BNE   .i8_i1_if_end@14
+   LDA   #$01
+   STA   hrcg_saved_valid
+   LDX   #$05
+.i8_i1_copy@15:
+   DEX
+   LDA   hrcg,X
+   STA   hrcg_saved,X
+   TXA
+   BNE   .i8_i1_copy@15
+.i8_i1_if_end@14:
+   LDA   TEXT_COL
+   STA   hrcg_saved_ch
+   LDA   TEXT_ROW
+   STA   hrcg_saved_cv
+   RTS
+.i8_case@10:
+   LDA   TEXT_COL
+   LDX   hrcg_saved_ch
+   STX   TEXT_COL
+   CMP   hrcg_saved_ch
+   BCC   .i8_switch@7_break
+   JMP   hrcg_line_feed
+.i8_case@11:
+   LDA   hrcg_saved_valid
+   BNE   .i8_i0_if_end@17
+   RTS
+.i8_i0_if_end@17:
+   LDX   #$05
+.i8_i0_copy@18:
+   DEX
+   LDA   hrcg_saved,X
+   STA   hrcg,X
+   TXA
+   BNE   .i8_i0_copy@18
+   LDA   #$00
+   STA   hrcg_saved_valid
+   STA   hrcg_saved_ch
+   LDA   WNDTOP
+   STA   hrcg_saved_cv
+   RTS
+.i8_case@12:
+   LDX   TEXT_COL
+   LDA   TEXT_ROW
+   JSR   hrcg_clear_from
+   JMP   CLREOP
+.i8_case@14:
+   STY   hrcg+2
+   RTS
+.i8_case@15:
+   LDA   #$01
+   STA   hrcg+2
    RTS
 
 hrcg:

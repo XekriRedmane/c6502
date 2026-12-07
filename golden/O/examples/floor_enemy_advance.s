@@ -31,23 +31,17 @@ floor_enemy_advance:
    STA   __local_floor_enemy_advance__slot
 .loop@0_start:
    LDA   __local_floor_enemy_advance__slot
-   BPL   .lb_skip@2
-   JMP   .loop@0_break
-.lb_skip@2:
+   BMI   .loop@0_break
    LDX   __local_floor_enemy_advance__slot
    LDA   enemy_flag,X
    BNE   .if_else@1
    LDA   jump_flag
-   BMI   .lb_skip@1
-   JMP   .if_end@0
-.lb_skip@1:
+   BPL   .if_end@0
    LDA   #$00
    STA   jump_flag
    LDX   __local_floor_enemy_advance__player_col
    LDA   floor_enemy_spawn_sched,X
-   BPL   .lb_skip@0
-   JMP   .if_end@0
-.lb_skip@0:
+   BMI   .if_end@0
    LDX   #$0A
    LDA   #$20
    JSR   snd_delay_down
@@ -77,6 +71,28 @@ floor_enemy_advance:
    ADC   #$09
    STA   enemy_y,X
    JMP   .if_end@0
+.if_else@16:
+   LDA   #$05
+   STA   __local_floor_enemy_advance__step
+.if_end@15:
+.if_end@13:
+   LDA   enemy_col,X
+   CLC
+   ADC   __local_floor_enemy_advance__step
+   STA   enemy_col,X
+   CMP   #$8F
+   BCC   .if_end@17
+   LDA   #$00
+   STA   enemy_flag,X
+.if_end@17:
+.if_end@6:
+.if_end@0:
+   DEC   __local_floor_enemy_advance__slot
+   JMP   .loop@0_start
+.loop@0_break:
+   LDA   #$00
+   STA   jump_flag
+   RTS
 .if_else@1:
    BPL   .if_else@7
    LDA   __local_floor_enemy_advance__move_dir
@@ -116,28 +132,6 @@ floor_enemy_advance:
    LDA   #$09
    STA   __local_floor_enemy_advance__step
    BNE   .if_end@15
-.if_else@16:
-   LDA   #$05
-   STA   __local_floor_enemy_advance__step
-.if_end@15:
-.if_end@13:
-   LDA   enemy_col,X
-   CLC
-   ADC   __local_floor_enemy_advance__step
-   STA   enemy_col,X
-   CMP   #$8F
-   BCC   .if_end@17
-   LDA   #$00
-   STA   enemy_flag,X
-.if_end@17:
-.if_end@6:
-.if_end@0:
-   DEC   __local_floor_enemy_advance__slot
-   JMP   .loop@0_start
-.loop@0_break:
-   LDA   #$00
-   STA   jump_flag
-   RTS
 
 enemy_flag:
    DS.B  4

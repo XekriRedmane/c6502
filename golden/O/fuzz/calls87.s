@@ -202,9 +202,51 @@ f2:
    BVC   .jcmp_novf@3
    EOR   #$80
 .jcmp_novf@3:
-   BMI   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BMI   .f2@reach@0
+.loop@0_break:
+   LDA   g1
+   CLC
+   ADC   $C3
+   STA   g1
+
+   ; epilogue
+   PHA
+   LDY   #$01
+   LDA   (FP),Y
+   STA   $C0
+   INY
+   LDA   (FP),Y
+   STA   $C1
+   INY
+   LDA   (FP),Y
+   STA   $C2
+   INY
+   LDA   (FP),Y
+   STA   $C3
+   INY
+   LDA   (FP),Y
+   STA   $C4
+   INY
+   LDA   (FP),Y
+   STA   $C5
+   CLC
+   LDA   FP
+   ADC   #$0D
+   STA   SSP
+   LDA   FP+1
+   ADC   #$00
+   STA   SSP+1
+   INY
+   LDA   (FP),Y
+   TAX
+   INY
+   LDA   (FP),Y
+   STA   FP+1
+   TXA
+   STA   FP
+   PLA
+   RTS
+.f2@reach@0:
    LDA   g0
    AND   g1
    STA   $83
@@ -279,49 +321,6 @@ f2:
 .lb_skip@0:
    INC   $C0
    JMP   .loop@0_start
-.loop@0_break:
-   LDA   g1
-   CLC
-   ADC   $C3
-   STA   g1
-
-   ; epilogue
-   PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   INY
-   LDA   (FP),Y
-   STA   $C2
-   INY
-   LDA   (FP),Y
-   STA   $C3
-   INY
-   LDA   (FP),Y
-   STA   $C4
-   INY
-   LDA   (FP),Y
-   STA   $C5
-   CLC
-   LDA   FP
-   ADC   #$0D
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   RTS
 
 f1:
    SUBROUTINE
@@ -661,13 +660,54 @@ f0:
    BVC   .jcmp_novf@21
    EOR   #$80
 .jcmp_novf@21:
-   BMI   .lb_skip@3
-   JMP   .loop@1_break
-.lb_skip@3:
+   BPL   .loop@1_break
    LDA   $C2
    BMI   .sx_neg@22
    LDA   #$00
    BEQ   .sx_done@23
+.loop@1_break:
+   LDA   #$E8
+
+   ; epilogue
+   PHA
+   LDY   #$01
+   LDA   (FP),Y
+   STA   $C0
+   INY
+   LDA   (FP),Y
+   STA   $C1
+   INY
+   LDA   (FP),Y
+   STA   $C2
+   INY
+   LDA   (FP),Y
+   STA   $C3
+   INY
+   LDA   (FP),Y
+   STA   $C4
+   INY
+   LDA   (FP),Y
+   STA   $C5
+   INY
+   LDA   (FP),Y
+   STA   $C6
+   CLC
+   LDA   FP
+   ADC   #$0F
+   STA   SSP
+   LDA   FP+1
+   ADC   #$00
+   STA   SSP+1
+   INY
+   LDA   (FP),Y
+   TAX
+   INY
+   LDA   (FP),Y
+   STA   FP+1
+   TXA
+   STA   FP
+   PLA
+   RTS
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
@@ -738,54 +778,11 @@ f0:
    SBC   #$04
    STA   $C2
    INC   $C1
-   BEQ   .lb_skip@2
+   BEQ   .lb_skip@1
    JMP   .loop@1_start
-.lb_skip@2:
+.lb_skip@1:
    INC   $C0
    JMP   .loop@1_start
-.loop@1_break:
-   LDA   #$E8
-
-   ; epilogue
-   PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   INY
-   LDA   (FP),Y
-   STA   $C2
-   INY
-   LDA   (FP),Y
-   STA   $C3
-   INY
-   LDA   (FP),Y
-   STA   $C4
-   INY
-   LDA   (FP),Y
-   STA   $C5
-   INY
-   LDA   (FP),Y
-   STA   $C6
-   CLC
-   LDA   FP
-   ADC   #$0F
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   RTS
 
 main:
    SUBROUTINE

@@ -627,39 +627,10 @@ main:
    CMP   #$03
    BEQ   .case@28
    CMP   #$04
-   BNE   .lb_skip@3
-   JMP   .case@38
-.lb_skip@3:
+   BEQ   .case@38
    CMP   #$06
-   BNE   .lb_skip@2
-   JMP   .case@39
-.lb_skip@2:
-   JMP   .default@40
-.case@28:
-   LDA   gs9+2
-   STA   __local_main__l39
-   LDA   gs9+3
-   STA   __local_main__2
-   LSR
-   LDA   __local_main__l39
-   ROR
-   STA   __zpabi_mix__v_1
-   TYA
-   ROR
-   CLC
-   ADC   __local_main__l39
-   STA   __zpabi_mix__v_0
-   LDA   __zpabi_mix__v_1
-   ADC   __local_main__2
-   STA   gs9+3
-   LDA   __zpabi_mix__v_0
-   STA   gs9+2
-   LDY   #$00
-   STA   (gp10),Y
-   LDA   #$B5
-   STA   __local_main__l39
-   LDX   #$00
-   BEQ   .loop@35_continue
+   BEQ   .case@39
+   BNE   .default@40
 .main@rot@0:
    LDA   z7
    AND   #$01
@@ -711,6 +682,31 @@ main:
    TAX
    LDA   acc
    RTS
+.case@28:
+   LDA   gs9+2
+   STA   __local_main__l39
+   LDA   gs9+3
+   STA   __local_main__2
+   LSR
+   LDA   __local_main__l39
+   ROR
+   STA   __zpabi_mix__v_1
+   TYA
+   ROR
+   CLC
+   ADC   __local_main__l39
+   STA   __zpabi_mix__v_0
+   LDA   __zpabi_mix__v_1
+   ADC   __local_main__2
+   STA   gs9+3
+   LDA   __zpabi_mix__v_0
+   STA   gs9+2
+   LDY   #$00
+   STA   (gp10),Y
+   LDA   #$B5
+   STA   __local_main__l39
+   LDX   #$00
+   BEQ   .loop@35_continue
 
 acc:
    DS.B  2

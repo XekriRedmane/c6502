@@ -424,20 +424,71 @@ main:
    ASL
    ASL
    AND   #$07
-   BNE   .lb_skip@5
-   JMP   .switch@12_break
-.lb_skip@5:
+   BEQ   .switch@12_break
    CMP   #$02
-   BEQ   .case@14
+   BNE   .lb_skip@1
+   JMP   .case@14
+.lb_skip@1:
    CMP   #$04
-   BNE   .lb_skip@4
-   JMP   .case@22
-.lb_skip@4:
+   BEQ   .case@22
    CMP   #$05
-   BNE   .lb_skip@3
-   JMP   .case@23
-.lb_skip@3:
-   JMP   .default@24
+   BEQ   .case@23
+   BNE   .default@24
+.case@22:
+   LDA   g2
+   ASL
+   STA   __local_main__2
+   LDA   g2+1
+   ROL
+   ASL   __local_main__2
+   ROL
+   ASL   __local_main__2
+   ROL
+   ASL   __local_main__2
+   ROL
+   STA   g2+1
+   STA   __zpabi_mix__v_1
+   LDA   __local_main__2
+   STA   g2
+   STA   __zpabi_mix__v_0
+   JSR   fin0@run1
+   LDA   g1
+   ORA   g1+1
+   BEQ   .cond_else@6
+   LDA   #$00
+   STA   __local_main__2
+   BEQ   .cond_end@7
+.cond_else@6:
+   LDA   #$02
+   STA   __local_main__2
+   LDA   #$00
+.cond_end@7:
+   ORA   #$00
+   BMI   .sx_neg@13
+   LDA   #$00
+   BEQ   .sx_done@14
+.sx_neg@13:
+   LDA   #$FF
+.sx_done@14:
+   STA   __zpabi_f13__p15_3
+   LDA   __local_main__2
+   STA   __zpabi_f13__p15_0
+   LDA   #$00
+   STA   __zpabi_f13__p15_1
+   STA   __zpabi_f13__p15_2
+   LDA   #$FF
+   JSR   f13
+.case@23:
+.default@24:
+.switch@12_break:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .case@14:
    LDA   ga4+15
    BNE   .thread@0
@@ -454,13 +505,9 @@ main:
    LDA   #$01
 .cmp_end@5:
    AND   #$07
-   BNE   .lb_skip@2
-   JMP   .switch@12_break
-.lb_skip@2:
+   BEQ   .switch@12_break
    CMP   #$02
-   BNE   .lb_skip@1
-   JMP   .switch@12_break
-.lb_skip@1:
+   BEQ   .switch@12_break
    CMP   #$04
    BEQ   .case@18
    CMP   #$06
@@ -556,61 +603,6 @@ main:
    STA   __local_main__l26+1
    STA   __local_main__l26+2
    JMP   .switch@12_break
-.case@22:
-   LDA   g2
-   ASL
-   STA   __local_main__2
-   LDA   g2+1
-   ROL
-   ASL   __local_main__2
-   ROL
-   ASL   __local_main__2
-   ROL
-   ASL   __local_main__2
-   ROL
-   STA   g2+1
-   STA   __zpabi_mix__v_1
-   LDA   __local_main__2
-   STA   g2
-   STA   __zpabi_mix__v_0
-   JSR   fin0@run1
-   LDA   g1
-   ORA   g1+1
-   BEQ   .cond_else@6
-   LDA   #$00
-   STA   __local_main__2
-   BEQ   .cond_end@7
-.cond_else@6:
-   LDA   #$02
-   STA   __local_main__2
-   LDA   #$00
-.cond_end@7:
-   ORA   #$00
-   BMI   .sx_neg@13
-   LDA   #$00
-   BEQ   .sx_done@14
-.sx_neg@13:
-   LDA   #$FF
-.sx_done@14:
-   STA   __zpabi_f13__p15_3
-   LDA   __local_main__2
-   STA   __zpabi_f13__p15_0
-   LDA   #$00
-   STA   __zpabi_f13__p15_1
-   STA   __zpabi_f13__p15_2
-   LDA   #$FF
-   JSR   f13
-.case@23:
-.default@24:
-.switch@12_break:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 acc:
    DS.B  2

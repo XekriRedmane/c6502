@@ -308,9 +308,7 @@ f18:
    STA   __local_f18__i25
 .loop@1_start:
    LDA   __local_f18__i25
-   BEQ   .lb_skip@1
-   JMP   .loop@1_break
-.lb_skip@1:
+   BNE   .loop@1_break
    LDY   #$00
    LDA   (gp8),Y
    ASL
@@ -339,6 +337,41 @@ f18:
    BEQ   .cond_else@1
    LDX   gs7+2
    JMP   .cond_end@2
+.loop@1_break:
+   LDA   z4
+   STA   __zpabi_mix__v_0
+   CLC
+   ADC   #$01
+   STA   z4
+   JSR   fin0@run0
+   LDA   __local_f18__l22
+   LDX   __local_f18__3
+   LSR
+   LDA   #$00
+   ROR
+   STA   __local_f18__w26
+   LDY   #$00
+   LDA   (gp8),Y
+   STA   __zpabi_f10__p12_0
+   LDA   #$00
+   STA   __zpabi_f10__p12_1
+   STA   __zpabi_f10__p12_2
+   JSR   f18@run3
+   LDA   #<__local_f18__l23
+   STA   __zpabi_f10__pp13_0
+   LDA   #>__local_f18__l23
+   STA   __zpabi_f10__pp13_1
+   LDA   __local_f18__w26
+   JSR   f10
+   LDA   ga6+1
+   LDX   #$FF
+   SEC
+.div_loop@13:
+   INX
+   SBC   #$05
+   BCS   .div_loop@13
+   TXA
+   RTS
 .cond_else@1:
    LDX   __local_f18__i25
 .cond_end@2:
@@ -390,41 +423,6 @@ f18:
    JSR   fin0@run1
    INC   __local_f18__i25
    JMP   .loop@1_start
-.loop@1_break:
-   LDA   z4
-   STA   __zpabi_mix__v_0
-   CLC
-   ADC   #$01
-   STA   z4
-   JSR   fin0@run0
-   LDA   __local_f18__l22
-   LDX   __local_f18__3
-   LSR
-   LDA   #$00
-   ROR
-   STA   __local_f18__w26
-   LDY   #$00
-   LDA   (gp8),Y
-   STA   __zpabi_f10__p12_0
-   LDA   #$00
-   STA   __zpabi_f10__p12_1
-   STA   __zpabi_f10__p12_2
-   JSR   f18@run3
-   LDA   #<__local_f18__l23
-   STA   __zpabi_f10__pp13_0
-   LDA   #>__local_f18__l23
-   STA   __zpabi_f10__pp13_1
-   LDA   __local_f18__w26
-   JSR   f10
-   LDA   ga6+1
-   LDX   #$FF
-   SEC
-.div_loop@13:
-   INX
-   SBC   #$05
-   BCS   .div_loop@13
-   TXA
-   RTS
 
 f18@run3:
    SUBROUTINE
@@ -502,9 +500,7 @@ f27:
    BVC   .jcmp_novf@18
    EOR   #$80
 .jcmp_novf@18:
-   BMI   .lb_skip@2
-   JMP   .vthread@1
-.lb_skip@2:
+   BPL   .vthread@1
    LDA   g1
    ASL
    ASL
@@ -513,6 +509,10 @@ f27:
    BMI   .sx_neg@19
    LDA   #$00
    BEQ   .sx_done@20
+.vthread@1:
+   LDA   #$00
+   LDX   #$00
+   RTS
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
@@ -601,10 +601,6 @@ f27:
    STA   g3+3
    LDX   __local_f27__2
    JMP   .loop@6_continue
-.vthread@1:
-   LDA   #$00
-   LDX   #$00
-   RTS
 
 main:
    SUBROUTINE

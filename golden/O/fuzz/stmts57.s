@@ -420,6 +420,19 @@ main:
    BMI   .sx_neg@18
    LDA   #$00
    BEQ   .sx_done@19
+.default@7:
+.switch@1_break:
+   LDX   __local_main__9
+   JMP   .loop@0_continue
+.loop@0_break:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
@@ -452,9 +465,7 @@ main:
    ADC   #$01
    STA   __local_main__9
    CPX   #$03
-   BCC   .lb_skip@0
-   JMP   .loop@0_break
-.lb_skip@0:
+   BCS   .loop@0_break
    LDA   g1
    BMI   .sx_neg@20
    LDA   #$00
@@ -499,7 +510,7 @@ main:
    BEQ   .case@5
    CMP   #$06
    BEQ   .case@6
-   BNE   .default@7
+   JMP   .default@7
 .case@2:
    LDA   z5
    EOR   __local_main__9
@@ -549,19 +560,6 @@ main:
 .case@6:
    LDX   __local_main__9
    JMP   .loop@0_continue
-.default@7:
-.switch@1_break:
-   LDX   __local_main__9
-   JMP   .loop@0_continue
-.loop@0_break:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 main@run3:
    SUBROUTINE

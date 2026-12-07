@@ -223,16 +223,28 @@ f10:
    CMP   #$01
    BEQ   .case@1
    CMP   #$04
-   BNE   .lb_skip@1
-   JMP   .switch@0_break
-.lb_skip@1:
+   BEQ   .switch@0_break
    CMP   #$05
    BEQ   .if_else@2
    CMP   #$07
-   BNE   .lb_skip@0
-   JMP   .case@8
-.lb_skip@0:
-   JMP   .switch@0_break
+   BEQ   .case@8
+   BNE   .switch@0_break
+.case@6:
+.default@7:
+   DEC   z4
+   LDA   gs7+1
+   ORA   #$5A
+   STA   gs7+1
+.case@8:
+.switch@0_break:
+   LDA   #$FF
+   STA   HARGS+8
+   LDA   #$00
+   STA   HARGS+9
+   LDY   #$00
+   STY   HARGS+10
+   STA   HARGS+11
+   RTS
 .case@1:
    LDA   gs7+3
    STA   __local_f10__0
@@ -313,8 +325,10 @@ f10:
    CMP   #$05
    BEQ   .vthread@0
    CMP   #$06
-   BEQ   .case@6
-   BNE   .default@7
+   BNE   .lb_skip@0
+   JMP   .case@6
+.lb_skip@0:
+   JMP   .default@7
 .vthread@0:
    LDA   gs7+1
    AND   #$03
@@ -326,22 +340,6 @@ f10:
    TYA
    STA   HARGS+9
    STA   HARGS+10
-   STA   HARGS+11
-   RTS
-.case@6:
-.default@7:
-   DEC   z4
-   LDA   gs7+1
-   ORA   #$5A
-   STA   gs7+1
-.case@8:
-.switch@0_break:
-   LDA   #$FF
-   STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -518,9 +516,9 @@ main:
    BNE   .shift_loop@12
    LDA   __local_main__l32
    ORA   __local_main__l32+1
-   BNE   .lb_skip@4
+   BNE   .lb_skip@3
    JMP   .if_end@10
-.lb_skip@4:
+.lb_skip@3:
    LDA   gs7+2
    STA   __local_main__1
    LDA   gs7+1
@@ -545,9 +543,9 @@ main:
    STY   gs7+4
    ORA   #$00
    STA   gs7+3
-   BNE   .lb_skip@3
+   BNE   .lb_skip@2
    JMP   .if_end@11
-.lb_skip@3:
+.lb_skip@2:
    LDA   gs7+1
    CLC
    ADC   g1
@@ -571,9 +569,9 @@ main:
    LDA   (DPTR),Y
    LDA   __local_main__1
    ORA   __local_main__0
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .if_end@12
-.lb_skip@2:
+.lb_skip@1:
    JSR   f10
    LDA   HARGS+8
    STA   __zpabi_mix__v_0

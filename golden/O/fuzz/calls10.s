@@ -493,9 +493,7 @@ f1:
    JSR   f2
    LDY   #$00
    LDA   (__local_f1__pp),Y
-   BEQ   .lb_skip@0
-   JMP   .or_true@2
-.lb_skip@0:
+   BNE   .or_true@2
    LDA   g1
    BMI   .sx_neg@32
    LDA   #$00
@@ -507,6 +505,14 @@ f1:
    BMI   .sx_neg@34
    LDA   #$00
    BEQ   .sx_done@35
+.or_true@2:
+   LDA   #$01
+   STA   __local_f1__0
+.or_end@3:
+   JSR   inline_str_ret
+   LDA   __local_f1__0
+   CMP   #$01
+   RTS
 .sx_neg@34:
    LDA   #$FF
 .sx_done@35:
@@ -551,14 +557,6 @@ f1:
    LDA   #$00
    STA   __local_f1__0
    BEQ   .or_end@3
-.or_true@2:
-   LDA   #$01
-   STA   __local_f1__0
-.or_end@3:
-   JSR   inline_str_ret
-   LDA   __local_f1__0
-   CMP   #$01
-   RTS
 
 f1@run0:
    SUBROUTINE

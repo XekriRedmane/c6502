@@ -153,11 +153,12 @@ class Reducer {
       const auto& instrs = cfg_.blocks.at(bid).instructions;
       for (std::size_t i = 0; i < instrs.size(); ++i) {
         for (const std::string_view d : defs_in(instrs[i])) {
-          // A name that isn't SSA, such as a global, can have several
-          // definitions, and none of them tells its value at a read.
-          // The walks along copies stop at it. A global copied back into
-          // itself, which `g <<= 0` folds to, otherwise sent them round
-          // forever (`stmts` seed 80097).
+          // A name that isn't SSA, such as a global, can be defined more
+          // than once, so no one definition gives its value at a read,
+          // and the walks back through definitions stop at the name. A
+          // global copied into itself, which `g <<= 0` folds to,
+          // otherwise sent the walks along copies round forever (`stmts`
+          // seed 80097).
           if (ctx_.is_ssa(d)) {
             def_at_.emplace(std::string(d), std::pair{bid, i});
           }

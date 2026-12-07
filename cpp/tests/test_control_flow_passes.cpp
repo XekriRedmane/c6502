@@ -436,10 +436,11 @@ TEST_CASE("short_jumps keeps the JMP after an LDY #k that the text may drop") {
 TEST_CASE("short_jumps keeps the JMP after an LDY #k that outline_runs makes the text keep") {
   // Alone, `f`'s text drops the second `LDY #$85`, since Y holds $85,
   // and N and Z hold the 0 and 1 of `LDA #$00` at the `JMP`.
-  // `outline_runs` then calls the copies that `f` and `g` share,
-  // `apply_y_peephole` has no value of Y after the `JSR`, and the text
-  // keeps the `LDY`, which sets N to 1 and Z to 0. A `BEQ` or `BPL` in
-  // place of the `JMP` would fall through to `LDA #$02`.
+  // `outline_runs` then moves the copies that `f` and `g` share into
+  // `f@run0` and calls it. `apply_y_peephole` has no value of Y after the
+  // `JSR`, so the text keeps the `LDY`, which sets N to 1 and Z to 0. A
+  // `BEQ` or `BPL` in place of the `JMP` would fall through to
+  // `LDA #$02`.
   const std::string copies = R"(
     Mov(Data("a" 0) Reg(A) false) Mov(Reg(A) Data("b" 0) false)
     Mov(Data("c" 0) Reg(A) false) Mov(Reg(A) Data("d" 0) false))";

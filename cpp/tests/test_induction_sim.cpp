@@ -215,7 +215,8 @@ TEST_CASE("induction sim: a byte index that subtracts the counter") {
 }
 
 // `stmts` seed 80097, reduced. `g3 <<= 0` folds to a copy of `g3` into
-// itself, and the pass followed `g3`'s copies round it without end.
+// itself, and induction followed that copy from `g3` back to `g3`
+// without end.
 TEST_CASE("induction sim: a global copied into itself in a loop") {
   const auto [a, b] = both_paths(R"c(
         unsigned char g2 = 255;

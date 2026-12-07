@@ -74,8 +74,9 @@ TEST_CASE("address_taken_zp: an address-taken unsigned char lands in zero page")
 TEST_CASE("address_taken_zp: a pool grows when its coloring leaves no room for the local") {
   // `calls` seed 70224, reduced. The first run of the optimizer colors
   // `sum`'s values in 5 bytes, so its pool gets 7 with `box`'s 2, and
-  // the coloring in the pool left no room for `box`. Since `b` is in Y,
-  // compute_address_taken_assignments then stopped the compile.
+  // the coloring in the pool leaves no room for `box`. `b` is in Y, so
+  // `compute_address_taken_assignments` threw an `InternalError` before
+  // the pool could grow.
   const char* const source = R"(
     unsigned char g = 1;
     unsigned char bump(int *p, unsigned char k) {

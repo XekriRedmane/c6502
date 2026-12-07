@@ -13,13 +13,13 @@
 // bytes, which the bytes left free in a pool of that size may not have.
 // A function that then spills a value the first run kept in zero page
 // gets a byte more for each such value. A function whose address-taken
-// locals don't fit in the bytes its coloring leaves free gets the bytes
-// of the ones that don't fit (`address_taken_shortfalls`). The pools
-// are then allocated again, at most `kPoolRetries` times. The
-// address-taken locals of the functions with pools go in the pool bytes
-// the coloring left free, the pseudos are replaced, the slots are named,
-// each `LoadAddress` of a `Data` source is split, and the prologues are
-// synthesized.
+// locals don't fit in the bytes its coloring leaves free gets a byte
+// more for each byte that doesn't fit (`address_taken_shortfalls`).
+// The pools are then allocated again, at most `kPoolRetries` times.
+// The address-taken locals of the functions with pools go in the pool
+// bytes the coloring left free, the pseudos are replaced, the slots are
+// named, each `LoadAddress` of a `Data` source is split, and the
+// prologues are synthesized.
 //
 // The order of the calls matters, since several of them change the
 // symbol table that later ones read.
@@ -190,8 +190,8 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
       }
     }
   }
-  // The address-taken locals of a function on a cycle stay in its
-  // frame, so only the other functions' pools hold them.
+  // A function on a recursion cycle keeps its address-taken locals in
+  // its frame, never in its pool.
   const auto acyclic = [&](const LocalPools& pools) {
     LocalPools kept;
     for (const auto& [fn, pool] : pools) {

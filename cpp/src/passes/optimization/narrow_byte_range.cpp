@@ -44,7 +44,19 @@ struct Site {
   const PassContext& ctx;
   const DefUseEnv& env;
   std::ptrdiff_t use_idx;
+  // The run's guards, built at the first query.
+  std::optional<value_range::Guards>* guards;
 };
+
+value_range::Site range_site(const Site& s) {
+  if (!*s.guards) {
+    const auto& ins = s.env.instructions;
+    s.guards->emplace(
+        ins.size(), [&](std::size_t i) { return ins[i] ? &*ins[i] : nullptr; }, s.ctx.symbols,
+        s.ctx.ssa_dsts);
+  }
+  return value_range::Site{.guards = &**s.guards, .at = static_cast<std::size_t>(s.use_idx)};
+}
 
 bool operand_ok(const ir::Type_val& v, int width, const PassContext& ctx) {
   if (std::holds_alternative<ir::Constant>(v)) {
@@ -60,7 +72,8 @@ bool operand_ok(const ir::Type_val& v, int width, const PassContext& ctx) {
 
 std::optional<asdl::Int> bound(const ir::Type_val& v, const Site& s) {
   const value_range::DefOf def_of = [&](const ir::Var& var) { return s.env.def_of(var); };
-  return value_range::max_value(v, def_of, s.ctx.symbols, s.ctx.ssa_dsts);
+  const value_range::Site site = range_site(s);
+  return value_range::max_value(v, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
 }
 
 std::optional<ir::Var> extend_source(const ir::Type_val& v, const Site& s) {
@@ -201,7 +214,9 @@ std::optional<DefUseRewrite> multiply(const ir::Binary& binary, const ir::Var& d
 }
 
 std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const DefUseEnv& env,
-                                     const PassContext& ctx, std::size_t at) {
+                                     const PassContext& ctx, std::size_t at,
+                                     std::optional<value_range::Guards>& guards) {
+  const Site s{ctx, env, static_cast<std::ptrdiff_t>(at), &guards};
   const auto* binary = std::get_if<ir::Binary>(&instr);
   if (binary == nullptr) {
     return std::nullopt;
@@ -227,7 +242,6 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
   if (!width || *width == 1) {
     return std::nullopt;
   }
-  const Site s{ctx, env, static_cast<std::ptrdiff_t>(at)};
   const ir::Type_val& a = binary->src1;
   const ir::Type_val& b = binary->src2;
   if (!operand_ok(a, *width, ctx)) {
@@ -294,9 +308,10 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
 
 ir::Function narrow_byte_range(ir::Function fn, const PassContext& ctx) {
   std::size_t next = 0;
+  std::optional<value_range::Guards> guards;
   return framework::run_def_use(std::move(fn), ctx,
                                 [&](const ir::Type_instruction& instr, const DefUseEnv& env) {
-                                  return rewrite(instr, env, ctx, next++);
+                                  return rewrite(instr, env, ctx, next++, guards);
                                 });
 }
 

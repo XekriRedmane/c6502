@@ -1819,13 +1819,13 @@ run ["c6502", "tests/chapter_11/valid/long_expressions/type_specifiers.c", "-c",
 status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 1
-stderr "c6502: link error: unit.o: undefined symbol `sdivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
+status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=sdivmod64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 d7049ad6ac3031c1e35cf4d4fda8691b93448d3d830449d55799d84c40fb0ae6 6108
+file prog sha256 126f9643903b5cd91f324577af6a8b1d773eecacd33db3417632f46c0361e28e 4260
+file prog_t sha256 f8a2a900376611d4889dd6f93a42034594b2e6cb8d2371464a3a3c8681506805 6028
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7b31447e379dc3fcd568575f0dc749156fb131cafa6d4431f82f46904b66eb08 11416
+file unit.o sha256 a6e1edaecdd9da19f8ca212c2dd5b7e18c41e39010eff5b4ab9a4b87c7727103 10004
 end
 job tests/chapter_12/invalid_labels/extra_credit/switch_duplicate_cases.c
 run ["c6502", "tests/chapter_12/invalid_labels/extra_credit/switch_duplicate_cases.c", "-c", "-O", "-o", "unit.o"]
@@ -14914,10 +14914,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 e700c9d20852d39ea01b2200b8a5d00ca526951d2345ff3b0ab1874826d46d48 11020
-file prog_t sha256 146c383fc6555f5bc4cc3883ce94d5747febb3f01b77c8ba932f24e47b285686 11264
+file prog sha256 3a74d12857e55e631d12e74bba7d5ca6480b6cf8cf32a3535d9712f359207872 10952
+file prog_t sha256 ecd46cdcd872b44481b577f15465fc324ac615770433c4108cad6bcca5986ee3 11192
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 5445114eeaa4baadd779b1eae0cb11aa365a8fd98c68000b6765ec5794793db4 40440
+file unit.o sha256 5d1c8e8fbd06d756731fb81fd164c8cd7352958e1e730c5322da2c9a2e8da97e 40168
 end
 job golden/fuzz/stmts51.c
 run ["c6502", "golden/fuzz/stmts51.c", "-c", "-O", "-o", "unit.o"]
@@ -17436,10 +17436,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 96c279b5ad911f2cd470473ebdd9c284820e8c7e8babf3ddefa1c7d1e4d23134 3984
-file prog_t sha256 02b8a37ac6e410085fcbc005b5d1582ba40572d78c3ea15545c5c0fabd541f7e 5600
+file prog sha256 46ffdcead06d1939c869de20280f585cd0e989a7c58110a403eb446ef91e5d02 3944
+file prog_t sha256 07f6b717884f384d4cf72e73aade11ddd08a69e61bfde648d4034ea182fd6b2c 5560
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 dd5096bbce187b525fbaa3d2ec1f90d1822edf1632dbd6c056f2ba2ac228989a 9992
+file unit.o sha256 891428ef7cda756d9e44144925bfd530ca1c4bc07c60486250fe64e1105c7ead 9844
 end
 job golden/fuzz/exprs45.c
 run ["c6502", "golden/fuzz/exprs45.c", "-c", "-O", "-o", "unit.o"]

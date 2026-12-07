@@ -1,57 +1,65 @@
-/* The largest value a TAC operand can hold, when it can't be negative.
+/* The range of values a TAC operand can hold.
 
-`max_value` bounds an integer operand from its type and, for an
-SSA-renamed Var, from the instruction that defines it. A bound means
-the value lies between 0 and the bound. It returns none when the value
-may be negative or nothing bounds it.
+`range` bounds an integer operand from its type and, for an SSA-renamed
+Var, from the instruction that defines it and from the conditional
+jumps that guard the place where it is read. A range is a pair of
+values `[lo, hi]` read at the operand's own type, so a signed type's
+range may hold negative values. A result that may wrap is bounded by
+its type alone.
 
-The rules for a definition are these, where `max(x)` is the bound of
-the operand `x`.
+The rules for a definition are these, where `r(x)` is the range of the
+operand `x` and `T` the destination's type.
 
-- `ZeroExtend(x)`: `max(x)`, or the largest value of x's width.
-- `SignExtend(x)`, `Copy(x)`, `Truncate(x)`: `max(x)`, when it fits
-  the destination's type. A Truncate to an unsigned type is bounded by
-  its type even when x isn't.
-- `a & b`: the smaller bound, since the result has no bit the bounded
-  operand lacks. One bound is enough.
-- `a | b`, `a ^ b`: all ones up to the higher bit of the two bounds.
-- `a + b`, `a * b`, `a << k`: the sum, the product, or the shifted
-  bound, when that fits the destination's type, so that the result
-  doesn't wrap.
-- `a >> n`: `max(a)` shifted right by a constant `n`, or `max(a)` for a
-  variable count. A nonnegative value shifts the same way whatever its
-  type's signedness.
-- `a / b`: `max(a)` divided by a positive constant `b`, or `max(a)` for
-  any divisor whose bound is known, since a quotient of nonnegative
-  values is no larger than its dividend.
-- `a % b`: the smaller of `max(a)` and `b - 1` for a positive constant
-  `b`, or `max(a)`.
-- `Phi`: the largest bound of its arguments.
-
-A Var's type bounds it too: an unsigned type by its largest value. A
-signed type gives no bound, since its values may be negative.
+- `ZeroExtend(x)`: `r(x)` when it holds no negative value, or else
+  every value of x's width.
+- `SignExtend(x)`: `r(x)` when x's bits read as signed give the same
+  values, or else every signed value of x's width, when `T` holds them.
+- `Copy(x)`, `Truncate(x)`: `r(x)`, when it fits `T`, since then the
+  conversion keeps every value.
+- `a + b`, `a - b`, `a * b`, `-a`: the sum, the difference, the
+  product, or the negation of the ranges, when that fits `T`.
+- `a & b`: from 0 to the smaller upper bound of a nonnegative operand,
+  since the result has no bit that operand lacks. One is enough.
+- `a | b`, `a ^ b`, for nonnegative operands: up to all ones below the
+  higher bit of the two bounds, and for `|` from the larger lower
+  bound.
+- `a << k`: the shifted range of a nonnegative `a` and a constant `k`,
+  when it fits `T`.
+- `a >> k`: the shifted range for a constant `k`, or `[0, hi]` of a
+  nonnegative `a` for a variable count. A signed value shifts
+  arithmetically, which keeps the order of the values.
+- `a / b`: the quotients of a nonnegative `a` by a positive constant
+  `b`, or `[0, hi]` of `a` for a divisor known to be nonnegative.
+- `a % b`: `r(a)` for a nonnegative `a` below a positive constant `b`,
+  or from 0 to the smaller of `hi` and `b - 1`, or `[0, hi]` of `a` for
+  a divisor known to be nonnegative.
+- `Phi`: the smallest range that holds every argument's.
 
 The walk back through definitions stops at a depth of 12, and at a Var
-it is already walking (a loop's Phi), where the type bound is all
-that's left.
+it is already walking (a loop's Phi), where the type and the jumps are
+all that's left.
 
-`narrow_byte_range` narrows a divide, a remainder, a right shift, and a
-multiply whose operands are bounded by 255, and strength reduction
-treats a signed divide or remainder by a power of two as an unsigned
-one when the dividend is bounded.
+With a `Site`, the jumps that guard the read narrow the range of every
+SSA name the walk reaches above the first Phi. A definition dominates
+every instruction that reads its result, so each such name still holds
+at the site the value the walk's definitions were computed from. A
+Phi's argument may not, since a loop can define it again after the Phi
+took it. `Guards` gives the ranges, per SSA name per block.
 
-A bound of an 8-byte type is below 2^64, so every sum and quotient
-fits an `asdl::Int`. A product of two such bounds, or a bound shifted
-left by up to 63 bits, may not, so those two compare the operands with
-the destination's largest value first. */
+A bound of an 8-byte type is below 2^64, so every sum and difference
+fits an `asdl::Int`. A product does when both factors are below 2^63,
+and a shift is tested against `T`'s largest value before it is made. */
 #include "passes/optimization/value_range.h"
 
 #include <algorithm>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "bit_precise.h"
+#include "passes/optimization/cfg.h"
+#include "passes/optimization/framework.h"
 
 namespace c6502::passes::value_range {
 
@@ -60,9 +68,13 @@ namespace {
 namespace ir = ::c6502::tac_ast;
 namespace c99 = ::c6502::c99_ast;
 using asdl::Int;
-using Bound = std::optional<Int>;
+using Range = std::optional<Interval>;
+using BK = ir::Kind_binary_operator;
 
 constexpr int kMaxDepth = 12;
+// How many extends and copies a guarded name's bound is carried back
+// through to their sources.
+constexpr int kMaxFactDepth = 4;
 
 const c99::Type_data_type& strip(const c99::Type_data_type& t) {
   const c99::Type_data_type* p = &t;
@@ -77,32 +89,71 @@ const c99::Type_data_type& strip(const c99::Type_data_type& t) {
   }
 }
 
-// Returns the value of an integer constant of the eight classes of the
-// C types, or none for any other constant. The odd widths of the
-// bit-precise types aren't among them. A signed constant holds its bit
-// pattern (`ConstChar` 255 is -1), so the value is read at its class's
-// width and signedness.
-std::optional<Int> int_const(const ir::Type_const& c) {
+// Returns the byte width and signedness of an integer constant of the
+// eight classes of the C types, or none for any other constant. The
+// odd widths of the bit-precise types aren't among them.
+std::optional<std::pair<int, bool>> const_class(const ir::Type_const& c) {
   switch (ir::kind(c)) {
     case ir::Kind_const::ConstChar:
+      return std::pair{1, true};
     case ir::Kind_const::ConstUChar:
+      return std::pair{1, false};
     case ir::Kind_const::ConstInt:
+      return std::pair{2, true};
     case ir::Kind_const::ConstUInt:
+      return std::pair{2, false};
     case ir::Kind_const::ConstLong:
+      return std::pair{4, true};
     case ir::Kind_const::ConstULong:
+      return std::pair{4, false};
     case ir::Kind_const::ConstLongLong:
+      return std::pair{8, true};
     case ir::Kind_const::ConstULongLong:
-      return bit_precise::const_value(c);
+      return std::pair{8, false};
     default:
       return std::nullopt;
   }
 }
 
-Bound const_value(const ir::Type_val& v) {
-  if (const auto* c = std::get_if<ir::Constant>(&v)) {
-    return int_const(c->const_);
+// Returns the value of an integer constant of the eight classes, read
+// at its class's width and signedness. A signed constant holds its bit
+// pattern (`ConstChar` 255 is -1).
+std::optional<Int> int_const(const ir::Type_const& c) {
+  if (!const_class(c)) {
+    return std::nullopt;
   }
-  return std::nullopt;
+  return bit_precise::const_value(c);
+}
+
+Range exact(std::optional<Int> v) {
+  if (!v) {
+    return std::nullopt;
+  }
+  return Interval{*v, *v};
+}
+
+Interval width_range(int bytes, bool is_signed) {
+  const auto [lo, hi] = bit_precise::value_range(8 * bytes, is_signed);
+  return Interval{lo, hi};
+}
+
+Range type_range(const c99::Type_data_type& t) {
+  const auto w = int_width(t);
+  if (!w) {
+    return std::nullopt;
+  }
+  return width_range(*w, !is_unsigned_type(t));
+}
+
+bool within(const Interval& r, const Interval& outer) {
+  return r.lo >= outer.lo && r.hi <= outer.hi;
+}
+
+// Returns the values both ranges hold, or `a` when they share none,
+// which happens only in code no run reaches.
+Interval meet(const Interval& a, const Interval& b) {
+  const Interval m{std::max(a.lo, b.lo), std::min(a.hi, b.hi)};
+  return m.lo <= m.hi ? m : a;
 }
 
 // Returns the number of bits of a nonnegative `x`.
@@ -123,13 +174,27 @@ const c99::Type_data_type* var_type(const ir::Var& v, const SymbolTable* symbols
   return sym == nullptr ? nullptr : &sym->type;
 }
 
-// Returns `value` when the type `t` holds it, else none.
-Bound fits(Bound value, const c99::Type_data_type& t) {
-  if (!value) {
+// Returns the byte width and signedness of the integer operand `v`.
+std::optional<std::pair<int, bool>> operand_class(const ir::Type_val& v,
+                                                  const SymbolTable* symbols) {
+  if (const auto* c = std::get_if<ir::Constant>(&v)) {
+    return const_class(c->const_);
+  }
+  const c99::Type_data_type* t = var_type(std::get<ir::Var>(v), symbols);
+  if (t == nullptr) {
     return std::nullopt;
   }
-  const Bound top = type_max(t);
-  if (!top || *value > *top) {
+  const auto w = int_width(*t);
+  if (!w) {
+    return std::nullopt;
+  }
+  return std::pair{*w, !is_unsigned_type(*t)};
+}
+
+// Returns `value` when the type `t` holds it, else none.
+Range fits(Range value, const c99::Type_data_type& t) {
+  const Range top = type_range(t);
+  if (!value || !top || !within(*value, *top)) {
     return std::nullopt;
   }
   return value;
@@ -139,66 +204,96 @@ struct Walk {
   const DefOf& def_of;
   const SymbolTable* symbols;
   const NameSet& ssa;
+  const Guards* guards;
 
-  Bound max(const ir::Type_val& val, int depth, const std::set<std::string>& visiting) const {
+  Range range(const ir::Type_val& val, int block, int depth,
+              const std::set<std::string>& visiting) const {
     if (const auto* c = std::get_if<ir::Constant>(&val)) {
-      const auto v = int_const(c->const_);
-      if (v && *v >= 0) {
-        return v;
-      }
-      return std::nullopt;
+      return exact(int_const(c->const_));
     }
     const auto& var = std::get<ir::Var>(val);
     const c99::Type_data_type* t = var_type(var, symbols);
-    if (t == nullptr || !int_width(*t)) {
+    if (t == nullptr) {
       return std::nullopt;
     }
-    const Bound by_type = is_unsigned_type(*t) ? type_max(*t) : std::nullopt;
-    if (!ssa.contains(var.name) || depth >= kMaxDepth || visiting.contains(var.name)) {
+    const Range by_type = type_range(*t);
+    if (!by_type || !ssa.contains(var.name)) {
       return by_type;
+    }
+    Interval r = *by_type;
+    if (guards != nullptr && block >= 0) {
+      if (const auto f = guards->fact(var.name, block)) {
+        r = meet(r, *f);
+      }
+    }
+    if (depth >= kMaxDepth || visiting.contains(var.name)) {
+      return r;
     }
     const ir::Type_instruction* ins = def_of(var);
     if (ins == nullptr) {
-      return by_type;
+      return r;
     }
     std::set<std::string> inner = visiting;
     inner.insert(var.name);
-    const Bound by_def = of_def(*ins, *t, depth + 1, inner);
-    if (!by_def) {
-      return by_type;
+    // A definition's range is read at the Var's type, so one the type
+    // can't hold comes from a rule that missed a wrap, and is left out
+    // rather than cut to the type.
+    const Range by_def = of_def(*ins, *t, block, depth + 1, inner);
+    if (by_def && within(*by_def, *by_type)) {
+      r = meet(r, *by_def);
     }
-    if (!by_type) {
-      return by_def;
-    }
-    return std::min(*by_def, *by_type);
+    return r;
   }
 
-  Bound of_def(const ir::Type_instruction& ins, const c99::Type_data_type& t, int depth,
+  Range of_def(const ir::Type_instruction& ins, const c99::Type_data_type& t, int block, int depth,
                const std::set<std::string>& visiting) const {
-    const auto m = [&](const ir::Type_val& v) { return max(v, depth, visiting); };
+    const auto m = [&](const ir::Type_val& v) { return range(v, block, depth, visiting); };
     switch (ir::kind(ins)) {
       case ir::Kind_instruction::ZeroExtend: {
         const auto& z = std::get<ir::ZeroExtend>(ins);
-        Bound top;
-        if (const auto* sv = std::get_if<ir::Var>(&z.src)) {
-          if (const c99::Type_data_type* st = var_type(*sv, symbols)) {
-            if (const auto w = int_width(*st)) {
-              top = (Int(1) << (8 * *w)) - 1;
-            }
-          }
+        const auto cls = operand_class(z.src, symbols);
+        const Range inner = m(z.src);
+        if (inner && inner->lo >= 0) {
+          return inner;
         }
-        const Bound inner = m(z.src);
-        if (!inner) {
-          return top;
+        if (!cls) {
+          return std::nullopt;
         }
-        return top ? std::min(*inner, *top) : inner;
+        if (inner && inner->lo == inner->hi) {
+          return exact(bit_precise::wrap(inner->lo, 8 * cls->first, false));
+        }
+        return width_range(cls->first, false);
       }
-      case ir::Kind_instruction::SignExtend:
-        return fits(m(std::get<ir::SignExtend>(ins).src), t);
+      case ir::Kind_instruction::SignExtend: {
+        const auto& s = std::get<ir::SignExtend>(ins);
+        const auto cls = operand_class(s.src, symbols);
+        if (!cls) {
+          return std::nullopt;
+        }
+        const Interval signed_src = width_range(cls->first, true);
+        const Range inner = m(s.src);
+        // A negative value extended into an unsigned type is a large
+        // one, which `fits` leaves to the type.
+        if (inner && within(*inner, signed_src)) {
+          return fits(inner, t);
+        }
+        return fits(signed_src, t);
+      }
       case ir::Kind_instruction::Copy:
         return fits(m(std::get<ir::Copy>(ins).src), t);
       case ir::Kind_instruction::Truncate:
         return fits(m(std::get<ir::Truncate>(ins).src), t);
+      case ir::Kind_instruction::Unary: {
+        const auto& u = std::get<ir::Unary>(ins);
+        if (!std::holds_alternative<ir::Negate>(u.op)) {
+          return std::nullopt;
+        }
+        const Range a = m(u.src);
+        if (!a) {
+          return std::nullopt;
+        }
+        return fits(Interval{-a->hi, -a->lo}, t);
+      }
       case ir::Kind_instruction::Binary: {
         const auto& b = std::get<ir::Binary>(ins);
         return of_binary(b.op, b.src1, b.src2, t, m);
@@ -208,15 +303,18 @@ struct Walk {
         if (phi.args.empty()) {
           return std::nullopt;
         }
-        Int best = 0;
+        std::optional<Interval> hull;
         for (const auto& a : phi.args) {
-          const Bound x = m(std::get<ir::PhiArg>(a).source);
+          // An argument holds the value it had on its edge, which a
+          // later pass of a loop may have replaced by the time the
+          // block is reached, so no jump bounds it.
+          const Range x = range(std::get<ir::PhiArg>(a).source, -1, depth, visiting);
           if (!x) {
             return std::nullopt;
           }
-          best = std::max(best, *x);
+          hull = hull ? Interval{std::min(hull->lo, x->lo), std::max(hull->hi, x->hi)} : *x;
         }
-        return fits(best, t);
+        return fits(hull, t);
       }
       default:
         return std::nullopt;
@@ -224,100 +322,109 @@ struct Walk {
   }
 
   template <class M>
-  static Bound of_binary(const ir::Type_binary_operator& op, const ir::Type_val& a,
+  static Range of_binary(const ir::Type_binary_operator& op, const ir::Type_val& a,
                          const ir::Type_val& b, const c99::Type_data_type& t, const M& m) {
-    using Op = ir::Kind_binary_operator;
     switch (ir::kind(op)) {
-      case Op::BitwiseAnd: {
-        const Bound ma = m(a);
-        const Bound mb = m(b);
-        if (ma && mb) {
-          return std::min(*ma, *mb);
+      case BK::BitwiseAnd: {
+        const Range ra = m(a);
+        const Range rb = m(b);
+        const bool na = ra && ra->lo >= 0;
+        const bool nb = rb && rb->lo >= 0;
+        if (na && nb) {
+          return Interval{0, std::min(ra->hi, rb->hi)};
         }
-        return ma ? ma : mb;
-      }
-      case Op::BitwiseOr:
-      case Op::BitwiseXor: {
-        const Bound ma = m(a);
-        const Bound mb = m(b);
-        if (!ma || !mb) {
-          return std::nullopt;
-        }
-        return fits((Int(1) << bit_length(std::max(*ma, *mb))) - 1, t);
-      }
-      case Op::Add: {
-        const Bound ma = m(a);
-        const Bound mb = m(b);
-        if (!ma || !mb) {
-          return std::nullopt;
-        }
-        return fits(*ma + *mb, t);
-      }
-      case Op::Multiply: {
-        const Bound ma = m(a);
-        const Bound mb = m(b);
-        if (!ma || !mb) {
-          return std::nullopt;
-        }
-        // The product fits `t` exactly when it is at most the type's
-        // largest value, which is tested without forming a product
-        // past 128 bits.
-        const Bound top = type_max(t);
-        if (!top || (*mb != 0 && *ma > *top / *mb)) {
-          return std::nullopt;
-        }
-        return fits(*ma * *mb, t);
-      }
-      case Op::LeftShift: {
-        const Bound ma = m(a);
-        const Bound k = const_value(b);
-        if (!ma || !k || *k < 0 || *k >= 64) {
-          return std::nullopt;
-        }
-        const Bound top = type_max(t);
-        if (!top || *ma > (*top >> static_cast<int>(*k))) {
-          return std::nullopt;
-        }
-        return fits(*ma << static_cast<int>(*k), t);
-      }
-      case Op::RightShift: {
-        const Bound ma = m(a);
-        const Bound k = const_value(b);
-        if (!ma) {
-          return std::nullopt;
-        }
-        if (k && *k >= 0) {
-          // Every bound is below 2^127, and C++ leaves a shift by the
-          // width of `Int` or more undefined.
-          return *k >= 127 ? Int(0) : *ma >> static_cast<int>(*k);
-        }
-        return ma;
-      }
-      case Op::Divide: {
-        const Bound ma = m(a);
-        const Bound k = const_value(b);
-        if (!ma) {
-          return std::nullopt;
-        }
-        if (k && *k > 0) {
-          return *ma / *k;
-        }
-        if (m(b)) {
-          return ma;
+        if (na || nb) {
+          return Interval{0, na ? ra->hi : rb->hi};
         }
         return std::nullopt;
       }
-      case Op::Modulo: {
-        const Bound ma = m(a);
-        const Bound k = const_value(b);
-        if (!ma) {
+      case BK::BitwiseOr:
+      case BK::BitwiseXor: {
+        const Range ra = m(a);
+        const Range rb = m(b);
+        if (!ra || !rb || ra->lo < 0 || rb->lo < 0) {
           return std::nullopt;
         }
-        if (k && *k > 0) {
-          return std::min(*ma, *k - 1);
+        const Int ones = (Int(1) << bit_length(std::max(ra->hi, rb->hi))) - 1;
+        const Int lo = ir::kind(op) == BK::BitwiseOr ? std::max(ra->lo, rb->lo) : Int(0);
+        return fits(Interval{lo, ones}, t);
+      }
+      case BK::Add:
+      case BK::Subtract: {
+        const Range ra = m(a);
+        const Range rb = m(b);
+        if (!ra || !rb) {
+          return std::nullopt;
         }
-        if (m(b)) {
-          return ma;
+        if (ir::kind(op) == BK::Add) {
+          return fits(Interval{ra->lo + rb->lo, ra->hi + rb->hi}, t);
+        }
+        return fits(Interval{ra->lo - rb->hi, ra->hi - rb->lo}, t);
+      }
+      case BK::Multiply: {
+        const Range ra = m(a);
+        const Range rb = m(b);
+        if (!ra || !rb) {
+          return std::nullopt;
+        }
+        const Int limit = Int(1) << 63;
+        for (const Int x : {ra->lo, ra->hi, rb->lo, rb->hi}) {
+          if (x >= limit || x <= -limit) {
+            return std::nullopt;
+          }
+        }
+        const Int p[] = {ra->lo * rb->lo, ra->lo * rb->hi, ra->hi * rb->lo, ra->hi * rb->hi};
+        return fits(Interval{*std::min_element(p, p + 4), *std::max_element(p, p + 4)}, t);
+      }
+      case BK::LeftShift: {
+        const Range ra = m(a);
+        const Range k = m(b);
+        if (!ra || ra->lo < 0 || !k || k->lo != k->hi || k->lo < 0 || k->lo >= 64) {
+          return std::nullopt;
+        }
+        const int n = static_cast<int>(k->lo);
+        const Range top = type_range(t);
+        if (!top || ra->hi > (top->hi >> n)) {
+          return std::nullopt;
+        }
+        return fits(Interval{ra->lo << n, ra->hi << n}, t);
+      }
+      case BK::RightShift: {
+        const Range ra = m(a);
+        if (!ra) {
+          return std::nullopt;
+        }
+        const Range k = std::holds_alternative<ir::Constant>(b) ? m(b) : std::nullopt;
+        if (k && k->lo >= 0) {
+          // Every bound is below 2^127 in size, and C++ leaves a shift
+          // by the width of `Int` or more undefined.
+          const int n = static_cast<int>(std::min<Int>(k->lo, 126));
+          return Interval{ra->lo >> n, ra->hi >> n};
+        }
+        if (ra->lo >= 0) {
+          return Interval{0, ra->hi};
+        }
+        return std::nullopt;
+      }
+      case BK::Divide:
+      case BK::Modulo: {
+        const Range ra = m(a);
+        if (!ra || ra->lo < 0) {
+          return std::nullopt;
+        }
+        const Range k = std::holds_alternative<ir::Constant>(b) ? m(b) : std::nullopt;
+        if (k && k->lo > 0) {
+          if (ir::kind(op) == BK::Divide) {
+            return Interval{ra->lo / k->lo, ra->hi / k->lo};
+          }
+          if (ra->hi < k->lo) {
+            return ra;
+          }
+          return Interval{0, std::min(ra->hi, k->lo - 1)};
+        }
+        const Range rb = m(b);
+        if (rb && rb->lo >= 0) {
+          return Interval{0, ra->hi};
         }
         return std::nullopt;
       }
@@ -327,7 +434,384 @@ struct Walk {
   }
 };
 
+Walk make_walk(const DefOf& def_of, const SymbolTable* symbols, const NameSet* ssa_dsts,
+               const Site* site) {
+  static const NameSet kNone;
+  return Walk{def_of, symbols, ssa_dsts != nullptr ? *ssa_dsts : kNone,
+              site != nullptr ? site->guards : nullptr};
+}
+
+int site_block(const Site* site) {
+  return site != nullptr && site->guards != nullptr ? site->guards->block_at(site->at) : -1;
+}
+
+bool is_compare(BK op) {
+  switch (op) {
+    case BK::Equal:
+    case BK::NotEqual:
+    case BK::LessThan:
+    case BK::LessOrEqual:
+    case BK::GreaterThan:
+    case BK::GreaterOrEqual:
+      return true;
+    default:
+      return false;
+  }
+}
+
+BK negated(BK op) {
+  switch (op) {
+    case BK::Equal:
+      return BK::NotEqual;
+    case BK::NotEqual:
+      return BK::Equal;
+    case BK::LessThan:
+      return BK::GreaterOrEqual;
+    case BK::GreaterOrEqual:
+      return BK::LessThan;
+    case BK::GreaterThan:
+      return BK::LessOrEqual;
+    default:
+      return BK::GreaterThan;
+  }
+}
+
+// Returns the operator that gives the same test with its operands
+// swapped.
+BK mirrored(BK op) {
+  switch (op) {
+    case BK::LessThan:
+      return BK::GreaterThan;
+    case BK::GreaterThan:
+      return BK::LessThan;
+    case BK::LessOrEqual:
+      return BK::GreaterOrEqual;
+    case BK::GreaterOrEqual:
+      return BK::LessOrEqual;
+    default:
+      return op;
+  }
+}
+
+// Returns the values of a type ranging over `all` for which `x op k`
+// holds, or none when they aren't one interval.
+Range satisfying(BK op, Int k, const Interval& all) {
+  switch (op) {
+    case BK::LessThan:
+      return k > all.lo ? Range(Interval{all.lo, k - 1}) : std::nullopt;
+    case BK::LessOrEqual:
+      return Interval{all.lo, k};
+    case BK::GreaterThan:
+      return k < all.hi ? Range(Interval{k + 1, all.hi}) : std::nullopt;
+    case BK::GreaterOrEqual:
+      return Interval{k, all.hi};
+    case BK::Equal:
+      return Interval{k, k};
+    case BK::NotEqual:
+      if (k == all.lo) {
+        return Interval{all.lo + 1, all.hi};
+      }
+      if (k == all.hi) {
+        return Interval{all.lo, all.hi - 1};
+      }
+      return std::nullopt;
+    default:
+      return std::nullopt;
+  }
+}
+
 }  // namespace
+
+Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
+               const NameSet* ssa_dsts) {
+  block_of_.assign(count, -1);
+  std::map<std::string, std::size_t, std::less<>> def_idx;
+  // The blocks: where each starts, the instruction that ends it, and
+  // the blocks it jumps to and falls into (-1 for none).
+  struct Block {
+    std::size_t last = 0;
+    int taken = -1;
+    int fall = -1;
+    std::vector<int> preds;
+    int idom = -1;
+  };
+  std::vector<Block> blocks;
+  std::map<std::string, int, std::less<>> label_block;
+  bool open = false;
+  for (std::size_t i = 0; i < count; ++i) {
+    const ir::Type_instruction* ins = at(i);
+    if (ins != nullptr && std::holds_alternative<ir::Label>(*ins)) {
+      open = false;
+    }
+    if (!open) {
+      blocks.push_back(Block{});
+      open = true;
+      if (ins != nullptr) {
+        if (const auto* label = std::get_if<ir::Label>(ins)) {
+          label_block.emplace(label->name, static_cast<int>(blocks.size()) - 1);
+        }
+      }
+    }
+    block_of_[i] = static_cast<int>(blocks.size()) - 1;
+    blocks.back().last = i;
+    if (ins == nullptr) {
+      continue;
+    }
+    if (const auto dst = framework::dst_name(*ins)) {
+      def_idx.insert_or_assign(std::string(*dst), i);
+    }
+    if (tac_cfg::is_terminator(*ins)) {
+      open = false;
+    }
+  }
+  const int n = static_cast<int>(blocks.size());
+  for (int b = 0; b < n; ++b) {
+    Block& blk = blocks[b];
+    const ir::Type_instruction* last = at(blk.last);
+    const int next = b + 1 < n ? b + 1 : -1;
+    if (last == nullptr || !tac_cfg::is_terminator(*last)) {
+      blk.fall = next;
+    } else if (const std::string* target = tac_cfg::jump_target(*last)) {
+      const auto it = label_block.find(*target);
+      blk.taken = it == label_block.end() ? -1 : it->second;
+      if (!std::holds_alternative<ir::Jump>(*last)) {
+        blk.fall = next;
+      }
+    }
+    for (const int s : {blk.taken, blk.fall}) {
+      if (s >= 0) {
+        blocks[s].preds.push_back(b);
+      }
+    }
+  }
+
+  // The immediate dominators, by Cooper, Harvey, and Kennedy's
+  // iteration over a reverse postorder from block 0.
+  std::vector<int> order;
+  std::vector<int> rpo_index(n, -1);
+  if (n > 0) {
+    std::vector<char> seen(n, 0);
+    std::vector<std::pair<int, int>> stack{{0, 0}};
+    seen[0] = 1;
+    while (!stack.empty()) {
+      auto& [b, k] = stack.back();
+      const int succ[] = {blocks[b].taken, blocks[b].fall};
+      if (k < 2) {
+        const int s = succ[k++];
+        if (s >= 0 && !seen[s]) {
+          seen[s] = 1;
+          stack.emplace_back(s, 0);
+        }
+        continue;
+      }
+      order.push_back(b);
+      stack.pop_back();
+    }
+    std::reverse(order.begin(), order.end());
+    for (std::size_t i = 0; i < order.size(); ++i) {
+      rpo_index[order[i]] = static_cast<int>(i);
+    }
+    blocks[0].idom = 0;
+    const auto intersect = [&](int x, int y) {
+      while (x != y) {
+        while (rpo_index[x] > rpo_index[y]) {
+          x = blocks[x].idom;
+        }
+        while (rpo_index[y] > rpo_index[x]) {
+          y = blocks[y].idom;
+        }
+      }
+      return x;
+    };
+    for (bool changed = true; changed;) {
+      changed = false;
+      for (std::size_t i = 1; i < order.size(); ++i) {
+        Block& blk = blocks[order[i]];
+        int d = -1;
+        for (const int p : blk.preds) {
+          if (rpo_index[p] < 0 || blocks[p].idom < 0) {
+            continue;
+          }
+          d = d < 0 ? p : intersect(p, d);
+        }
+        if (d != blk.idom) {
+          blk.idom = d;
+          changed = true;
+        }
+      }
+    }
+  }
+
+  static const NameSet kNone;
+  const NameSet& ssa = ssa_dsts != nullptr ? *ssa_dsts : kNone;
+  const auto def_of = [&](std::string_view name) -> const ir::Type_instruction* {
+    const auto it = def_idx.find(name);
+    return it == def_idx.end() ? nullptr : at(it->second);
+  };
+  // Adds `r` as the range of `name` to the list headed by `head`, and
+  // to the source of the extend or copy that defines it.
+  const auto add = [&](auto& self, const std::string& name, Interval r, int& head,
+                       int depth) -> void {
+    if (!ssa.contains(name)) {
+      return;
+    }
+    const Symbol* sym = symbols != nullptr ? symbols->find(name) : nullptr;
+    const Range own = sym != nullptr ? type_range(sym->type) : std::nullopt;
+    if (!own || !within(r, *own)) {
+      return;
+    }
+    facts_.push_back(Fact{name, r, head});
+    head = static_cast<int>(facts_.size()) - 1;
+    const ir::Type_instruction* def = depth < kMaxFactDepth ? def_of(name) : nullptr;
+    if (def == nullptr) {
+      return;
+    }
+    const ir::Type_val* src = nullptr;
+    // Whether the source's signedness is the one the conversion reads.
+    bool reads_sign = false;
+    if (const auto* z = std::get_if<ir::ZeroExtend>(def)) {
+      src = &z->src;
+    } else if (const auto* s = std::get_if<ir::SignExtend>(def)) {
+      src = &s->src;
+      reads_sign = true;
+    } else if (const auto* c = std::get_if<ir::Copy>(def)) {
+      src = &c->src;
+      reads_sign = own->lo < 0;
+    }
+    const auto* sv = src != nullptr ? std::get_if<ir::Var>(src) : nullptr;
+    if (sv == nullptr) {
+      return;
+    }
+    const Symbol* src_sym = symbols->find(sv->name);
+    const Range src_range = src_sym != nullptr ? type_range(src_sym->type) : std::nullopt;
+    if (!src_range) {
+      return;
+    }
+    // A conversion that reads the source at its own signedness keeps
+    // every value, so the source's range is the part of `r` its type
+    // holds. Any other conversion keeps each value both types hold and
+    // maps every other value of the source outside that set, so only a
+    // range inside the set bounds the source.
+    if ((src_range->lo < 0) == reads_sign) {
+      const Interval s{std::max(r.lo, src_range->lo), std::min(r.hi, src_range->hi)};
+      if (s.lo <= s.hi) {
+        self(self, sv->name, s, head, depth + 1);
+      }
+    } else if (within(r, *src_range)) {
+      self(self, sv->name, r, head, depth + 1);
+    }
+  };
+  // Adds the range that `a op b` holding gives its Var operand.
+  const auto add_test = [&](BK op, const ir::Type_val* a, const ir::Type_val* b, int& head) {
+    if (std::holds_alternative<ir::Constant>(*a)) {
+      std::swap(a, b);
+      op = mirrored(op);
+    }
+    const auto* var = std::get_if<ir::Var>(a);
+    const auto* k = std::get_if<ir::Constant>(b);
+    if (var == nullptr || k == nullptr) {
+      return;
+    }
+    const auto vc = operand_class(*a, symbols);
+    const auto kc = const_class(k->const_);
+    const auto raw = bit_precise::raw_value(k->const_);
+    if (!vc || !kc || !raw || vc->first != kc->first) {
+      return;
+    }
+    // The test is signed only when both operands are.
+    const bool is_signed = vc->second && kc->second;
+    const Interval all = width_range(vc->first, is_signed);
+    const Range r = satisfying(op, bit_precise::wrap(*raw, 8 * vc->first, is_signed), all);
+    if (!r) {
+      return;
+    }
+    // An unsigned test of a signed Var bounds it only where the two
+    // readings of its bits agree.
+    if (vc->second && !is_signed && r->hi > width_range(vc->first, true).hi) {
+      return;
+    }
+    add(add, var->name, *r, head, 0);
+  };
+  // Adds what the jump that ends `pred` proves on its edge to a block
+  // whose only predecessor it is.
+  const auto add_edge = [&](const Block& pred, bool taken, int& head) {
+    const ir::Type_instruction* last = at(pred.last);
+    if (last == nullptr) {
+      return;
+    }
+    if (const auto* j = std::get_if<ir::JumpIfCmp>(last)) {
+      const BK op = ir::kind(j->op);
+      if (is_compare(op)) {
+        add_test(taken ? op : negated(op), &j->src1, &j->src2, head);
+      }
+      return;
+    }
+    const ir::Type_val* cond = nullptr;
+    bool holds = taken;
+    if (const auto* jt = std::get_if<ir::JumpIfTrue>(last)) {
+      cond = &jt->condition;
+    } else if (const auto* jf = std::get_if<ir::JumpIfFalse>(last)) {
+      cond = &jf->condition;
+      holds = !taken;
+    }
+    const auto* cv = cond != nullptr ? std::get_if<ir::Var>(cond) : nullptr;
+    if (cv == nullptr || !ssa.contains(cv->name)) {
+      return;
+    }
+    const auto cc = operand_class(*cond, symbols);
+    if (cc && !cc->second) {
+      const Interval r = holds ? Interval{1, width_range(cc->first, false).hi} : Interval{0, 0};
+      add(add, cv->name, r, head, 0);
+    }
+    const ir::Type_instruction* def = def_of(cv->name);
+    const auto* bin = def != nullptr ? std::get_if<ir::Binary>(def) : nullptr;
+    if (bin != nullptr && is_compare(ir::kind(bin->op))) {
+      const BK op = ir::kind(bin->op);
+      add_test(holds ? op : negated(op), &bin->src1, &bin->src2, head);
+    }
+  };
+
+  head_.assign(n, -1);
+  for (const int b : order) {
+    const Block& blk = blocks[b];
+    // Block 0 is entered from the caller too, whatever jumps reach it.
+    int head = b == 0 || blk.idom < 0 ? -1 : head_[blk.idom];
+    if (b != 0 && blk.preds.size() == 1) {
+      const Block& pred = blocks[blk.preds[0]];
+      if (pred.taken >= 0 && pred.fall >= 0 && pred.taken != pred.fall) {
+        add_edge(pred, pred.taken == b, head);
+      }
+    }
+    head_[b] = head;
+  }
+}
+
+const Guards& guards_of(framework::RuleEnv& env, const framework::PassContext& ctx) {
+  if (!env.guards) {
+    const framework::Instrs* ins = env.instructions;
+    env.guards = std::make_shared<Guards>(
+        ins == nullptr ? 0 : ins->size(), [&](std::size_t i) { return &(*ins)[i]; }, ctx.symbols,
+        ctx.ssa_dsts);
+  }
+  return *env.guards;
+}
+
+int Guards::block_at(std::size_t index) const {
+  return index < block_of_.size() ? block_of_[index] : -1;
+}
+
+std::optional<Interval> Guards::fact(std::string_view name, int block) const {
+  if (block < 0 || block >= static_cast<int>(head_.size())) {
+    return std::nullopt;
+  }
+  std::optional<Interval> r;
+  for (int f = head_[block]; f >= 0; f = facts_[f].next) {
+    if (facts_[f].name == name) {
+      r = r ? meet(*r, facts_[f].range) : facts_[f].range;
+    }
+  }
+  return r;
+}
 
 std::optional<int> int_width(const c99::Type_data_type& t) {
   switch (c99::kind(strip(t))) {
@@ -373,11 +857,32 @@ bool is_unsigned_type(const c99::Type_data_type& t) {
   }
 }
 
+std::optional<Interval> range(const ir::Type_val& val, const DefOf& def_of,
+                              const SymbolTable* symbols, const NameSet* ssa_dsts,
+                              const Site* site) {
+  return make_walk(def_of, symbols, ssa_dsts, site).range(val, site_block(site), 0, {});
+}
+
+std::optional<Interval> def_range(const ir::Type_instruction& ins, const c99::Type_data_type& t,
+                                  const DefOf& def_of, const SymbolTable* symbols,
+                                  const NameSet* ssa_dsts, const Site* site) {
+  const Range by_def =
+      make_walk(def_of, symbols, ssa_dsts, site).of_def(ins, t, site_block(site), 1, {});
+  const Range by_type = type_range(t);
+  if (!by_def || !by_type || !within(*by_def, *by_type)) {
+    return by_type;
+  }
+  return by_def;
+}
+
 std::optional<Int> max_value(const ir::Type_val& val, const DefOf& def_of,
-                             const SymbolTable* symbols, const NameSet* ssa_dsts) {
-  static const NameSet kNone;
-  const Walk walk{def_of, symbols, ssa_dsts != nullptr ? *ssa_dsts : kNone};
-  return walk.max(val, 0, {});
+                             const SymbolTable* symbols, const NameSet* ssa_dsts,
+                             const Site* site) {
+  const Range r = range(val, def_of, symbols, ssa_dsts, site);
+  if (!r || r->lo < 0) {
+    return std::nullopt;
+  }
+  return r->hi;
 }
 
 }  // namespace c6502::passes::value_range

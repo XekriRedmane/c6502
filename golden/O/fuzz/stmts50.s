@@ -733,26 +733,16 @@ f20:
    BCC   .lb_skip@2
    JMP   .loop@16_break
 .lb_skip@2:
-   LSR
-   LSR
-   LSR
-   STA   __zpabi_mix__v_1
-   LDA   __local_f20__i24
    ASL
    ASL
    ASL
    ASL
    ASL
    STA   gs7+3
-   LDA   __zpabi_mix__v_1
-   STA   gs7+4
-   BMI   .sx_neg@31
    LDA   #$00
-   BEQ   .sx_done@32
-.sx_neg@31:
-   LDA   #$FF
-.sx_done@32:
-   STA   gs7+5
+   STA   gs7+4
+   LDY   #$00
+   STY   gs7+5
    STA   gs7+6
    LDA   __local_f20__l22_0
    SEC
@@ -762,12 +752,12 @@ f20:
    DEC   __local_f20__l22_1
 .carry_inc@2:
    LDA   __local_f20__l22_1
-   BMI   .sx_neg@33
-   LDA   #$00
-   BEQ   .sx_done@34
-.sx_neg@33:
+   BMI   .sx_neg@31
+   TYA
+   JMP   .sx_done@32
+.sx_neg@31:
    LDA   #$FF
-.sx_done@34:
+.sx_done@32:
    LDX   __local_f20__l22_0
    STX   z4
    LDX   __local_f20__l22_1
@@ -776,7 +766,7 @@ f20:
    STA   z4+3
    LDA   __local_f20__i24
    STA   z4
-   LDA   #$00
+   TYA
    STA   z4+1
    STA   z4+2
    STA   z4+3
@@ -828,18 +818,18 @@ f20:
    SBC   #$00
    LDA   gs7+6
    SBC   #$00
-   BVC   .cmp_novf@35
+   BVC   .cmp_novf@33
    EOR   #$80
-.cmp_novf@35:
+.cmp_novf@33:
    ASL
    LDA   #$00
    ROL
    EOR   #$01
    STA   __zpabi_mix__v_2
    LDA   #$00
-   BPL   .sx_done@37
+   BPL   .sx_done@35
    LDA   #$FF
-.sx_done@37:
+.sx_done@35:
    LDX   __zpabi_mix__v_2
    STX   z4
    LDX   #$00
@@ -857,12 +847,12 @@ f20:
    ROR
    STA   __local_f20__1
    STA   ga6+2
-   BMI   .sx_neg@38
+   BMI   .sx_neg@36
    LDA   #$00
-   BEQ   .sx_done@39
-.sx_neg@38:
+   BEQ   .sx_done@37
+.sx_neg@36:
    LDA   #$FF
-.sx_done@39:
+.sx_done@37:
    STA   __zpabi_mix__v_1
    LDA   __local_f20__l22_0
    CLC
@@ -871,12 +861,12 @@ f20:
    LDA   __local_f20__l22_1
    ADC   __zpabi_mix__v_1
    STA   __zpabi_mix__v_1
-   BMI   .sx_neg@40
+   BMI   .sx_neg@38
    LDA   #$00
-   BEQ   .sx_done@41
-.sx_neg@40:
+   BEQ   .sx_done@39
+.sx_neg@38:
    LDA   #$FF
-.sx_done@41:
+.sx_done@39:
    JSR   fin0@run5
    LDA   __local_f20__1
    JSR   fin0@run2
@@ -892,12 +882,12 @@ f20:
    STA   gs7+1
    LDA   __local_f20__4
    STA   gs7+2
-   BMI   .sx_neg@42
+   BMI   .sx_neg@40
    LDA   #$00
-   BEQ   .sx_done@43
-.sx_neg@42:
+   BEQ   .sx_done@41
+.sx_neg@40:
    LDA   #$FF
-.sx_done@43:
+.sx_done@41:
    LDX   __local_f20__i24
    STX   g2
    LDX   __local_f20__4
@@ -1036,12 +1026,12 @@ main:
    ADC   g1
    STA   __local_main__1
    STA   g1
-   BMI   .sx_neg@44
+   BMI   .sx_neg@42
    LDA   #$00
-   BEQ   .sx_done@45
-.sx_neg@44:
+   BEQ   .sx_done@43
+.sx_neg@42:
    LDA   #$FF
-.sx_done@45:
+.sx_done@43:
    STA   __local_main__0
    LDA   __local_main__1
    ORA   #$01

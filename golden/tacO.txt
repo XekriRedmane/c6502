@@ -173,7 +173,7 @@ end
 job examples/lode_runner/guards.c
 run ["c6502", "examples/lode_runner/guards.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 0f9746c5a54b9e578f9bb593a98f17574c2aaa92bc8baaf80dabfd440ae1510e 163956
+file out.txt sha256 2b5bcd2943bc3a44ecbdd4d18d8efd71317dbd9242601b49cb88f1f3e46313cd 163982
 end
 job examples/lode_runner/hiscore.c
 run ["c6502", "examples/lode_runner/hiscore.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -188,7 +188,7 @@ end
 job examples/lode_runner/level.c
 run ["c6502", "examples/lode_runner/level.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 7c1710af6bd68dffda87a77f81116e3f524f3ff9af7dc707b358b1649e6e6b09 67910
+file out.txt sha256 f042e0576b89eac00afba3396df3cc8cb26cab8abc6ce788af5195033f067f5c 67946
 end
 job examples/lode_runner/main.c
 run ["c6502", "examples/lode_runner/main.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -913,7 +913,7 @@ end
 job tests/chapter_11/valid/long_expressions/type_specifiers.c
 run ["c6502", "tests/chapter_11/valid/long_expressions/type_specifiers.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 da15380223d2bee6693d94da14a3def307bb00270b80f128bfbaaf43ad866a9e 5386
+file out.txt sha256 0846413419242e81b708845ba8ae6fe5d7245eca45ca7ac8b01a15b634c4741c 5385
 end
 job tests/chapter_12/invalid_labels/extra_credit/switch_duplicate_cases.c
 run ["c6502", "tests/chapter_12/invalid_labels/extra_credit/switch_duplicate_cases.c", "--tac", "-O", "-o", "out.txt"]
@@ -7693,7 +7693,7 @@ end
 job golden/fuzz/stmts50.c
 run ["c6502", "golden/fuzz/stmts50.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 3ec894994c45b6f59bb1fcd135676bda86fbb42b66a50f8d4fa2e45866af2b40 54195
+file out.txt sha256 37a5ebdda227a9495bdcaba88f75177f74423da46a46a5aa59d891f959c82eb4 54056
 end
 job golden/fuzz/stmts51.c
 run ["c6502", "golden/fuzz/stmts51.c", "--tac", "-O", "-o", "out.txt"]
@@ -8663,7 +8663,7 @@ end
 job golden/fuzz/exprs44.c
 run ["c6502", "golden/fuzz/exprs44.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 8d65b9bc78b46912857fb7ca7c0b68807b601c1c1bf80851e73bb7199cda33e2 9574
+file out.txt sha256 f3e3726a8a51a6318a2cdea27d0b9396aa3d00a58180668713b9dbed7d43a70d 9575
 end
 job golden/fuzz/exprs45.c
 run ["c6502", "golden/fuzz/exprs45.c", "--tac", "-O", "-o", "out.txt"]

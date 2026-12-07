@@ -22,6 +22,18 @@ void check(const auto& src, const auto& expected) {
   }
 }
 
+TEST_CASE("direct_member_access: a pointer past a global's first 256 bytes") {
+  check(std::string(R"c(unsigned int big[400];
+void f(void) {
+    unsigned int *p = big + 300;
+    p[2] += 1000;
+    *p = p[2] + 7;
+}
+int main(void) { big[302] = 5; f(); return big[300] - big[302]; }
+)c"),
+        7);
+}
+
 TEST_CASE("direct_member_access: global and local members") {
   check(kS + R"c(struct s g;
 unsigned char h(unsigned char x) {

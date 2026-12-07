@@ -3764,10 +3764,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 bf686bddf8de73f7cbe56f52dec3abd1c09b531707192e1124e1b7e2b0ab48ca 5312
-file prog_t sha256 901385b8db1868afd9f9f00a4c747ba175eabe684539853d543bcc354be03c2c 5084
+file prog sha256 f5f08e9225558563ad7aed187b895fbd6e5ccb85f49d9e45d60616ff342ad295 5304
+file prog_t sha256 ed4b829a50ed6153f5143c92e3f7f0ca9ca7cfb818f62b06dee11d119921dadc 5080
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 fb83b09c857df9c514431f788652cf7a9777490ae73395e775ccf42319025d4c 10532
+file unit.o sha256 afbcd5956cdad07ab794a0873c9d56b625e6c2543154433808974ee8535eb21b 10460
 end
 job tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c
 run ["c6502", "tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c", "-c", "-O", "-o", "unit.o"]

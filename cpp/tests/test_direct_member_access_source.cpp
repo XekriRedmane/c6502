@@ -41,6 +41,17 @@ TEST_CASE("direct_member_access: a member store to a global is absolute") {
   CHECK_FALSE(suite::contains(f, "("));
 }
 
+TEST_CASE("direct_member_access: a pointer past a global's first 256 bytes is absolute") {
+  // `p` is `screen + 0x800`, so `p[5]` is the byte at `screen+2053`.
+  const std::string f = f_of(
+      "unsigned char screen[0x1000];\n"
+      "void f(void) { unsigned char *p = screen + 0x800; p[5] &= 0x0D; p[6] = 9; }\n"
+      "int main(void) { f(); return screen[0x805] + screen[0x806]; }\n");
+  CHECK(suite::contains(f, "LDA   screen+2053"));
+  CHECK(suite::contains(f, "STA   screen+2054"));
+  CHECK_FALSE(suite::contains(f, "("));
+}
+
 TEST_CASE("direct_member_access: both stores to a volatile element stay, in order") {
   const std::string f = f_of(
       "volatile unsigned char port[2];\n"

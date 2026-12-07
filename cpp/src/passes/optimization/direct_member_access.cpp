@@ -48,6 +48,13 @@ struct Base {
   Int offset = 0;
 };
 
+// Where an access reads or writes: byte `offset + index` of `obj`.
+struct Target {
+  std::string obj;
+  ir::Type_val index;
+  Int offset = 0;
+};
+
 }  // namespace
 
 ir::Function direct_member_access(ir::Function fn, const PassContext& ctx) {
@@ -113,8 +120,10 @@ ir::Function direct_member_access(ir::Function fn, const PassContext& ctx) {
     }
   }
 
-  const auto target = [&](const ir::Type_val& ptr,
-                          Int extra) -> std::optional<std::pair<std::string, ir::Type_val>> {
+  // A byte past the first 256 of a static object goes in the access's
+  // `offset`, since its address is a constant whatever the offset. An
+  // object in the frame is reached through Y, so its index stays a byte.
+  const auto target = [&](const ir::Type_val& ptr, Int extra) -> std::optional<Target> {
     const auto* p = std::get_if<ir::Var>(&ptr);
     if (p == nullptr) {
       return std::nullopt;
@@ -124,10 +133,16 @@ ir::Function direct_member_access(ir::Function fn, const PassContext& ctx) {
       return std::nullopt;
     }
     const Int k = it->second.offset + extra;
-    if (!(0 <= k && k <= 255)) {
-      return std::nullopt;
+    const ir::Type_val zero = ir::Constant{.const_ = ir::ConstUChar{.value = 0}};
+    if (0 <= k && k <= 255) {
+      return Target{it->second.obj, ir::Constant{.const_ = ir::ConstUChar{.value = k}}};
     }
-    return std::pair{it->second.obj, ir::Type_val{ir::Constant{.const_ = ir::ConstUChar{.value = k}}}};
+    const Symbol* sym = symbols.find(it->second.obj);
+    if (0 <= k && k <= 0xFFFF && sym != nullptr &&
+        std::holds_alternative<StaticAttr>(sym->attrs)) {
+      return Target{it->second.obj, zero, k};
+    }
+    return std::nullopt;
   };
 
   bool changed = false;
@@ -140,8 +155,11 @@ ir::Function direct_member_access(ir::Function fn, const PassContext& ctx) {
         const auto& i = std::get<ir::Load>(instr);
         const auto t = target(i.src_ptr, 0);
         if (t && is_scalar(i.dst)) {
-          repl = ir::IndexedLoad{
-              .name = t->first, .index = t->second, .dst = i.dst, .is_volatile = i.is_volatile};
+          repl = ir::IndexedLoad{.name = t->obj,
+                                 .index = t->index,
+                                 .dst = i.dst,
+                                 .is_volatile = i.is_volatile,
+                                 .offset = t->offset};
         }
         break;
       }
@@ -149,8 +167,11 @@ ir::Function direct_member_access(ir::Function fn, const PassContext& ctx) {
         const auto& i = std::get<ir::Store>(instr);
         const auto t = target(i.dst_ptr, 0);
         if (t && is_scalar(i.src)) {
-          repl = ir::IndexedSymbolStore{
-              .name = t->first, .index = t->second, .src = i.src, .is_volatile = i.is_volatile};
+          repl = ir::IndexedSymbolStore{.name = t->obj,
+                                        .index = t->index,
+                                        .src = i.src,
+                                        .is_volatile = i.is_volatile,
+                                        .offset = t->offset};
         }
         break;
       }
@@ -159,8 +180,11 @@ ir::Function direct_member_access(ir::Function fn, const PassContext& ctx) {
         const auto j = const_value(i.index);
         const auto t = j ? target(i.ptr, *j) : std::nullopt;
         if (t && is_scalar(i.dst)) {
-          repl = ir::IndexedLoad{
-              .name = t->first, .index = t->second, .dst = i.dst, .is_volatile = i.is_volatile};
+          repl = ir::IndexedLoad{.name = t->obj,
+                                 .index = t->index,
+                                 .dst = i.dst,
+                                 .is_volatile = i.is_volatile,
+                                 .offset = t->offset};
         }
         break;
       }
@@ -169,8 +193,11 @@ ir::Function direct_member_access(ir::Function fn, const PassContext& ctx) {
         const auto j = const_value(i.index);
         const auto t = j ? target(i.ptr, *j) : std::nullopt;
         if (t && is_scalar(i.src)) {
-          repl = ir::IndexedSymbolStore{
-              .name = t->first, .index = t->second, .src = i.src, .is_volatile = i.is_volatile};
+          repl = ir::IndexedSymbolStore{.name = t->obj,
+                                        .index = t->index,
+                                        .src = i.src,
+                                        .is_volatile = i.is_volatile,
+                                        .offset = t->offset};
         }
         break;
       }

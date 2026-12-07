@@ -127,7 +127,8 @@ struct Target {
 };
 
 // What the section of an item holds, for `merge_identical`: its name, type, flags, alignment, size, bytes, and its
-// relocations as offset, type, target, and addend, sorted.
+// relocations as offset, type, target, and addend, sorted, and the
+// offset and name of each `$c` / `$d` mapping symbol in it, sorted.
 struct Contents {
   std::string name;
   std::uint32_t type = 0;
@@ -144,13 +145,16 @@ struct Contents {
     bool operator==(const Reloc&) const = default;
   };
   std::vector<Reloc> relocs;
+  std::vector<std::pair<std::int64_t, std::string>> mapping;
 
   bool operator==(const Contents&) const = default;
 };
 
 // Returns what the section of item `sym` of unit `k` holds, or none
-// when another symbol is defined inside it, which a reference could
-// name.
+// when another symbol is defined inside it that a reference could
+// name. A mapping symbol, which marks where the disassembler reads code
+// or data, such as the string after a `JSR` to an inline-string
+// function, is none of those.
 std::optional<Contents> contents(int k, const elf::ElfFile& obj, const elf::SymbolPtr& sym);
 
 }  // namespace c6502::passes::linker

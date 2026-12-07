@@ -10,12 +10,15 @@
 
 namespace c6502::passes {
 
-// A function that `apply_shared_tails` or `apply_outline_runs` made,
-// and the function whose symbol it copies, for the caller to add the
-// copy to its symbol table with internal linkage.
+// A function that `apply_shared_tails`, `apply_outline_runs`, or
+// `apply_string_stubs` made, and the function whose symbol it copies,
+// for the caller to add the copy to its symbol table with internal
+// linkage. `merge` marks a function the linker may keep one copy of
+// among the units' identical ones (`linker::merge_identical`).
 struct NewFunction {
   std::string name;
   std::string owner;
+  bool merge = false;
   bool operator==(const NewFunction&) const = default;
 };
 

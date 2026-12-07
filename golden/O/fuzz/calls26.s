@@ -96,7 +96,7 @@ __local_f3__ps_1	EQU	$BA
 ; item f3@run0 section=.text local=true zero=false
 ; item f2 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
-; item f2@str0 section=.text local=true zero=false
+; item f2@str0 section=.text local=true zero=false merge=true
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item g1 section=.data local=false zero=false

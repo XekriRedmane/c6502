@@ -57,7 +57,7 @@ __local_f4__py	EQU	$8A
 ; item f4 section=.text local=false zero=false
 ; item f4@run0 section=.text local=true zero=false
 ; item f3 section=.text local=false zero=false
-; item f4@str0 section=.text local=true zero=false
+; item f4@str0 section=.text local=true zero=false merge=true
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false

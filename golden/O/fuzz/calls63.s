@@ -117,7 +117,7 @@ __local_ssum__s_1	EQU	$0211
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
 ; item f4@run0 section=.text local=true zero=false
-; item f5@str0 section=.text local=true zero=false
+; item f5@str0 section=.text local=true zero=false merge=true
 ; item f2 section=.text local=false zero=false
 ; item f2@run4 section=.text local=true zero=false
 ; item f2@run3 section=.text local=true zero=false

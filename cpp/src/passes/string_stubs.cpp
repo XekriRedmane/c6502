@@ -35,6 +35,14 @@
 // and `outline_runs` move code whole, which keeps a stub's `JSR` and its
 // string together.
 //
+// A stub's item is marked `merge` in the link metadata, so the linker
+// keeps one copy of the stubs that several units make with the same
+// contents and points the other units' calls at it
+// (`linker::merge_identical`). The contents compared are the section's
+// name and bytes and each relocation's target, so a stub that calls one
+// unit's `static` function never stands in for a stub that calls
+// another's of the same name.
+//
 // Cost
 //
 // A literal of S bytes, its NUL included, costs 3 + S bytes at each call.

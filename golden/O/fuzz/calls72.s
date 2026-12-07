@@ -48,8 +48,8 @@ __local_ssum__s_1	EQU	$92
 ; item ssum section=.text local=false zero=false
 ; item sfwd section=.text local=false zero=false
 ; item f2 section=.text local=true zero=false
-; item ssum@str0 section=.text local=true zero=false
-; item sfwd@str0 section=.text local=true zero=false
+; item ssum@str0 section=.text local=true zero=false merge=true
+; item sfwd@str0 section=.text local=true zero=false merge=true
 ; item f1 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item main@run0 section=.text local=true zero=false

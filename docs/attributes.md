@@ -567,6 +567,13 @@ result comes back in A, X, `HARGS`, the carry, or N and Z as it would.
   section of its own, which a linker script may place apart or load at
   another time, keeps the copies of its calls, or gets stubs of its own
   in its section.
+- **Across source files.** Each source file makes its own stubs. When
+  several files make a stub with the same bytes that calls the same
+  function, the linker keeps one copy and points every file's calls at
+  it. A stub that calls a `static` function is kept apart from one
+  that calls another file's function of the same name. A literal that
+  each file passes at only one call stays after that call, since no
+  file makes a stub for it.
 - **When.** A literal of S bytes, its NUL included, takes 3 + S bytes
   at each call. A stub takes 4 + S bytes, or 3 + S with no `RTS`, and
   each call that uses it 3, one fewer where a `JMP` takes the place of

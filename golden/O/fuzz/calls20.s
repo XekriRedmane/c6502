@@ -71,7 +71,7 @@ __local_ssum__s_1	EQU	$A6
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=true zero=false
 ; item f2@run0 section=.text local=true zero=false
-; item ssum@str0 section=.text local=true zero=false
+; item ssum@str0 section=.text local=true zero=false merge=true
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false

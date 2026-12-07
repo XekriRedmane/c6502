@@ -62,7 +62,7 @@ __local_f2__4	EQU	$A7
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
-; item f2@str0 section=.text local=true zero=false
+; item f2@str0 section=.text local=true zero=false merge=true
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false

@@ -14,7 +14,8 @@ std::vector<ItemMeta> section_items(const asm_ast::Program& prog, const SectionI
       out.push_back(ItemMeta{.name = fn->name,
                              .section = named ? *sym->section : ".text",
                              .local = !fn->is_global,
-                             .zero = false});
+                             .zero = false,
+                             .merge = sym != nullptr && sym->merge});
       continue;
     }
     const auto& sv = std::get<ir::StaticVariable>(tl);

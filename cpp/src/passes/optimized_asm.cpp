@@ -106,7 +106,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
     if (args.noreturn.contains(s.callee)) {
       noreturn.insert(s.name);
     }
-    out.new_functions.push_back(NewFunction{.name = s.name, .owner = s.owner});
+    out.new_functions.push_back(NewFunction{.name = s.name, .owner = s.owner, .merge = true});
   }
   pass_order::ran("long_branches");
   prog = expand_long_branches(std::move(prog));

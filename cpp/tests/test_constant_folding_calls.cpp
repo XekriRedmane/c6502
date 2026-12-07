@@ -1429,6 +1429,24 @@ TEST_CASE("tac_constant_fold: test_constant_folding.TestFoldJumpIfCmp.test_true_
       "");
 }
 
+// A switch on `(x != 0) & 7`, once the compare is known, leaves a masked
+// test of a constant (golden/fuzz/stmts26.c).
+TEST_CASE("tac_constant_fold: a masked test of a constant is decided") {
+  check_stage_case(
+      "tac_constant_fold",
+      "{\"args\": [], \"kwargs\": {\"symbols\": null, \"ssa_dsts\": null}}",
+      "Function(\"main\" true [] [\n"
+      "  JumpIfMasked(Constant(ConstInt(1)) 1 false \"L\")\n"
+      "  JumpIfMasked(Constant(ConstInt(6)) 2 true \"M\")\n"
+      "  Ret(Constant(ConstInt(0)))\n"
+      "])\n",
+      "Function(\"main\" true [] [\n"
+      "  Jump(\"M\")\n"
+      "  Ret(Constant(ConstInt(0)))\n"
+      "])\n",
+      "");
+}
+
 TEST_CASE("tac_constant_fold: test_constant_folding.TestFoldJumpIfCmp.test_variable_operand_left_alone (1)") {
   check_stage_case(
       "tac_constant_fold",

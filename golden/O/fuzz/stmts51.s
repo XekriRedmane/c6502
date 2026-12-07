@@ -225,7 +225,7 @@ f10:
    CMP   #$04
    BEQ   .switch@0_break
    CMP   #$05
-   BEQ   .if_else@2
+   BEQ   .case@3
    CMP   #$07
    BEQ   .case@8
    BNE   .switch@0_break
@@ -260,7 +260,7 @@ f10:
    STA   gs7+3
    STA   z5
    JMP   .switch@0_break
-.if_else@2:
+.case@3:
    LDA   #$FF
    STA   __zpabi_mix__v_0
    STA   __zpabi_mix__v_1
@@ -273,11 +273,11 @@ f10:
    LDA   z3+1
    STA   g1+1
    LDX   #$06
-.shift_loop@4:
+.shift_loop@2:
    LSR   g1+1
    ROR   g1
    DEX
-   BNE   .shift_loop@4
+   BNE   .shift_loop@2
    LDY   #$00
    LDA   (gp8),Y
    STA   __local_f10__4
@@ -411,11 +411,11 @@ f23:
    INY
    STA   (__zpabi_f23__pp27_0),Y
    LDX   #$06
-.shift_loop@8:
+.shift_loop@6:
    ASL   z3
    ROL   z3+1
    DEX
-   BNE   .shift_loop@8
+   BNE   .shift_loop@6
    LDA   z3
    ORA   z3+1
    BEQ   .if_else@9
@@ -466,12 +466,12 @@ main:
    LDA   __local_main__2
    STA   gs7+3
    LDA   z5
-   BMI   .sx_neg@10
+   BMI   .sx_neg@8
    LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
+   BEQ   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
-.sx_done@11:
+.sx_done@9:
    STA   __local_main__0
    LDA   __local_main__2
    SEC
@@ -481,11 +481,11 @@ main:
    SBC   __local_main__0
    STA   g1+1
    LDX   #$05
-.shift_loop@12:
+.shift_loop@10:
    ASL   __local_main__l32
    ROL   __local_main__l32+1
    DEX
-   BNE   .shift_loop@12
+   BNE   .shift_loop@10
    LDA   __local_main__l32
    ORA   __local_main__l32+1
    BNE   .lb_skip@3

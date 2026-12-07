@@ -519,10 +519,9 @@ move_guards:
    BCC   .i19_if_else@105
    LDX   GUARD_NUM
    LDA   GUARD_RESURRECTION_TIMERS,X
-   BEQ   .lb_skip@1
-   JMP   .i19_if_end@102
-.lb_skip@1:
+   BNE   .lb_skip@0
    JSR   draw_guard
+.lb_skip@0:
    JMP   .i19_if_end@102
 .i19_if_else@105:
    CMP   #$07
@@ -557,9 +556,9 @@ move_guards:
    INC   GUARD_Y_ADJ
    LDA   GUARD_Y_ADJ
    CMP   #$05
-   BCS   .lb_skip@0
+   BCS   .lb_skip@1
    JMP   .i19_i16_if_else@49
-.lb_skip@0:
+.lb_skip@1:
    LDA   GUARD_LOC_COL
    STA   __local_move_guards__col
    LDA   #$00

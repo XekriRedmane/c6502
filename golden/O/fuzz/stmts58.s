@@ -388,16 +388,15 @@ main:
    LDA   gs6+1
    AND   #$07
    CMP   #$01
-   BNE   .lb_skip@1
-   JMP   .switch@0_break
-.lb_skip@1:
+   BEQ   .lb_skip@0
    CMP   #$03
    BEQ   .case@2
    CMP   #$05
    BEQ   .case@5
    CMP   #$07
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .case@12
+.lb_skip@1:
 .lb_skip@0:
    JMP   .switch@0_break
 .case@2:

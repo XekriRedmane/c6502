@@ -754,10 +754,9 @@ f1:
    ADC   __local_f1__l1
    STA   __local_f1__l1
    INC   __local_f1__it_0
-   BEQ   .lb_skip@0
-   JMP   .loop@2_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   __local_f1__it_1
+.lb_skip@0:
    JMP   .loop@2_start
 
 f1@run3:

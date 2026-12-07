@@ -348,14 +348,13 @@ pass_small_structs:
    STA   __local_pass_small_structs__1
    LDA   __zpabi_pass_small_structs__two_xmm_struct_0+7
    CMP   #$40
-   BEQ   .lb_skip@1
-   JMP   .pass_small_structs@jthread@0
-.lb_skip@1:
-   LDA   __local_pass_small_structs__1
-   CMP   #$4B
    BEQ   .lb_skip@0
+.lb_skip@1:
    JMP   .pass_small_structs@jthread@0
 .lb_skip@0:
+   LDA   __local_pass_small_structs__1
+   CMP   #$4B
+   BNE   .lb_skip@1
    LDA   __local_pass_small_structs__2
    CMP   #$C0
    BNE   .pass_small_structs@jthread@0
@@ -870,26 +869,21 @@ struct_in_mem:
    LDY   #$0A
    LDA   (FP),Y
    CMP   #$40
-   BEQ   .lb_skip@15
+   BEQ   .lb_skip@5
+.lb_skip@6:
    JMP   .struct_in_mem@jthread@1
-.lb_skip@15:
+.lb_skip@5:
    LDY   #$09
    LDA   (FP),Y
    CMP   #$24
-   BEQ   .lb_skip@14
-   JMP   .struct_in_mem@jthread@1
-.lb_skip@14:
-   LDY   #$08
+   BNE   .lb_skip@6
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@13
-   JMP   .struct_in_mem@jthread@1
-.lb_skip@13:
-   LDY   #$07
+   BNE   .lb_skip@6
+   DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@12
-   JMP   .struct_in_mem@jthread@1
-.lb_skip@12:
-   LDY   #$06
+   BNE   .lb_skip@6
+   DEY
    LDA   (FP),Y
    BNE   .struct_in_mem@jthread@1
    DEY
@@ -1006,9 +1000,9 @@ struct_in_mem:
    JSR   strcmp
    STX   __local_struct_in_mem__0
    ORA   __local_struct_in_mem__0
-   BEQ   .lb_skip@11
+   BEQ   .lb_skip@4
    JMP   .struct_in_mem@jthread@2
-.lb_skip@11:
+.lb_skip@4:
    CLC
    LDA   FP
    ADC   #$1B
@@ -1181,40 +1175,27 @@ struct_in_mem:
    INY
    LDA   (__local_struct_in_mem__8),Y
    CMP   #$40
-   BEQ   .lb_skip@10
-   JMP   .struct_in_mem@jthread@3
-.lb_skip@10:
-   LDA   __local_struct_in_mem__1
-   CMP   #$4B
-   BEQ   .lb_skip@9
-   JMP   .struct_in_mem@jthread@3
-.lb_skip@9:
-   LDA   __local_struct_in_mem__2
-   CMP   #$C0
-   BEQ   .lb_skip@8
-   JMP   .struct_in_mem@jthread@3
-.lb_skip@8:
-   LDA   __local_struct_in_mem__3
-   BEQ   .lb_skip@7
-   JMP   .struct_in_mem@jthread@3
-.lb_skip@7:
-   LDA   __local_struct_in_mem__4
-   BEQ   .lb_skip@6
-   JMP   .struct_in_mem@jthread@3
-.lb_skip@6:
-   LDA   __local_struct_in_mem__5
-   BEQ   .lb_skip@5
-   JMP   .struct_in_mem@jthread@3
-.lb_skip@5:
-   LDA   __local_struct_in_mem__6
-   BEQ   .lb_skip@4
-   JMP   .struct_in_mem@jthread@3
-.lb_skip@4:
-   LDA   __local_struct_in_mem__7
-   CMP   #$00
    BEQ   .lb_skip@3
+.lb_skip@7:
    JMP   .struct_in_mem@jthread@3
 .lb_skip@3:
+   LDA   __local_struct_in_mem__1
+   CMP   #$4B
+   BNE   .lb_skip@7
+   LDA   __local_struct_in_mem__2
+   CMP   #$C0
+   BNE   .lb_skip@7
+   LDA   __local_struct_in_mem__3
+   BNE   .lb_skip@7
+   LDA   __local_struct_in_mem__4
+   BNE   .lb_skip@7
+   LDA   __local_struct_in_mem__5
+   BNE   .lb_skip@7
+   LDA   __local_struct_in_mem__6
+   BNE   .lb_skip@7
+   LDA   __local_struct_in_mem__7
+   CMP   #$00
+   BNE   .lb_skip@7
    CLC
    LDA   FP
    ADC   #$2E

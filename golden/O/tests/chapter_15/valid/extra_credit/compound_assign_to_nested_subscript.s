@@ -232,10 +232,9 @@ main:
    RTS
 .if_end@5:
    INC   __local_main__j_0
-   BEQ   .lb_skip@1
-   JMP   .loop@1_start
-.lb_skip@1:
+   BNE   .lb_skip@0
    INC   __local_main__j_1
+.lb_skip@0:
    JMP   .loop@1_start
 .loop@0_break:
    LDA   dbl_nested_arr+24
@@ -430,9 +429,9 @@ main:
    BNE   .jcmp_skip@10
    LDA   __local_main__11
    CMP   HARGS+2
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .if_end@10
-.lb_skip@0:
+.lb_skip@1:
 .jcmp_skip@10:
    LDX   #$00
    LDA   #$05

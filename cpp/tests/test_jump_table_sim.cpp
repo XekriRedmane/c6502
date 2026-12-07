@@ -1,5 +1,6 @@
 #include <vector>
 
+#include "compile_case.h"
 #include "doctest.h"
 #include "sim_case.h"
 
@@ -127,6 +128,62 @@ int main(void) {
     for (int k = 0; k < 24; ++k) got.push_back(r.memory[base + k]);
     CHECK(got == want);
   }
+}
+
+// Every byte goes through each switch, so an odd value, a value past
+// the last case, and a value below the first all reach the default.
+TEST_CASE("jump_table sim: a switch on even values dispatches on the value halved") {
+  const char* src = R"c(
+#include <stdint.h>
+uint8_t acc;
+void f(uint8_t x) { acc = (uint8_t)(acc * 3 + x); }
+void g(uint8_t x, uint8_t y) { acc = (uint8_t)(acc ^ x) + y; }
+void step(uint8_t n) {
+    switch (n) {
+    case 0: f(1); break;
+    case 2: g(2, 9); break;
+    case 4: f(3); break;
+    case 6: g(4, 1); break;
+    case 8: f(5); break;
+    case 10: g(6, 7); break;
+    case 12: f(7); break;
+    case 14: g(8, 3); break;
+    case 16: f(9); break;
+    default: acc += 1; break;
+    }
+}
+void step_high(uint8_t n) {
+    switch (n) {
+    case 136: f(11); break;
+    case 140: g(12, 5); break;
+    case 144: f(13); break;
+    case 148: g(14, 2); break;
+    case 152: f(15); break;
+    case 156: g(16, 4); break;
+    case 160: f(17); break;
+    case 164: g(18, 6); break;
+    case 168: f(19); break;
+    case 172: g(20, 8); break;
+    case 176: f(21); break;
+    case 180: g(22, 1); break;
+    default: acc ^= 0x40; break;
+    }
+}
+int main(void) {
+    uint8_t i = 0;
+    do {
+        step(i);
+        step_high(i);
+    } while (++i != 0);
+    return acc;
+}
+)c";
+  // `step` halves its value once, since its case values are even, and
+  // `step_high` halves its value twice, since its case values are
+  // multiples of 4.
+  CHECK(count(codegen(src, true), "   LSR\n   BCS") == 3);
+  const auto plain = build_sim(src, false).run().return_int();
+  CHECK(build_sim(src, true).run().return_int() == plain);
 }
 
 }  // namespace c6502::suite

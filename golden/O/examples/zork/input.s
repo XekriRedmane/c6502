@@ -729,13 +729,12 @@ instr_sread:
    DEC   input_count
    INC   char_count
    INC   input_ptr
+.lb_skip@0:
    JMP   .loop@10_start
 .if_end@55:
 .instr_sread@search:
    LDA   char_count
-   BNE   .lb_skip@1
-   JMP   .loop@10_start
-.lb_skip@1:
+   BEQ   .lb_skip@0
    LDY   token_idx
    INY
    INY
@@ -859,9 +858,9 @@ instr_sread:
    STA   ZCHAR_SCRATCH2,X
    INC   __local_instr_sread__dest
    DEC   __local_instr_sread__left
-   BEQ   .lb_skip@0
+   BEQ   .lb_skip@1
    JMP   .i3_loop@7_start
-.lb_skip@0:
+.lb_skip@1:
 .i3_loop@7_break:
    LDA   ZCHAR_SCRATCH2
    ASL

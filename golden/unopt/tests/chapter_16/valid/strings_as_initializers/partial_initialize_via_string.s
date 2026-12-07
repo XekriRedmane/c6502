@@ -1609,14 +1609,13 @@ test_automatic_nested:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@4
-   JMP   .if_end@24
-.lb_skip@4:
+   BEQ   .lb_skip@4
    LDA   #$6F
-   LDY   #$59
+   INY
    STA   (FP),Y
    LDY   #$49
    STA   (FP),Y
+.lb_skip@4:
    JMP   .if_end@24
 .if_else@25:
    LDY   #$28

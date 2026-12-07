@@ -1821,9 +1821,9 @@ f13:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@10
+   BNE   .lb_skip@9
    JMP   .if_end@2
-.lb_skip@10:
+.lb_skip@9:
    LDA   #$03
    LDY   #$1D
    STA   (FP),Y
@@ -1955,9 +1955,9 @@ f13:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@9
+   BNE   .lb_skip@8
    JMP   .if_else@6
-.lb_skip@9:
+.lb_skip@8:
    LDA   #$FF
    LDY   #$36
    STA   (FP),Y
@@ -1995,9 +1995,9 @@ f13:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@8
+   BNE   .lb_skip@7
    JMP   .if_end@7
-.lb_skip@8:
+.lb_skip@7:
    LDA   #$00
    LDY   #$3D
    STA   (FP),Y
@@ -2181,9 +2181,10 @@ f13:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@7
+   BEQ   .lb_skip@6
+.lb_skip@10:
    JMP   .if_end@5
-.lb_skip@7:
+.lb_skip@6:
    LDY   #$59
    LDA   (FP),Y
    CMP   #$05
@@ -2202,11 +2203,9 @@ f13:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@6
-   JMP   .if_end@5
-.lb_skip@6:
+   BEQ   .lb_skip@10
    LDA   ga5+4
-   LDY   #$5F
+   INY
    STA   (FP),Y
    LDA   ga5+5
    INY

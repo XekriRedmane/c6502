@@ -540,38 +540,25 @@ test_non_constant_and_type_conversion:
    STA   __local_test_non_constant_and_type_conversion__1
    LDA   __local_test_non_constant_and_type_conversion__arr+7
    CMP   #$40
-   BEQ   .lb_skip@8
-   JMP   .test_non_constant_and_type_conversion@jthread@1
-.lb_skip@8:
-   LDA   __local_test_non_constant_and_type_conversion__1
-   CMP   #$59
-   BEQ   .lb_skip@7
-   JMP   .test_non_constant_and_type_conversion@jthread@1
-.lb_skip@7:
-   LDA   __local_test_non_constant_and_type_conversion__2
-   BEQ   .lb_skip@6
-   JMP   .test_non_constant_and_type_conversion@jthread@1
-.lb_skip@6:
-   LDA   __local_test_non_constant_and_type_conversion__3
-   BEQ   .lb_skip@5
-   JMP   .test_non_constant_and_type_conversion@jthread@1
-.lb_skip@5:
-   LDA   __local_test_non_constant_and_type_conversion__4
-   BEQ   .lb_skip@4
-   JMP   .test_non_constant_and_type_conversion@jthread@1
-.lb_skip@4:
-   LDA   __local_test_non_constant_and_type_conversion__5
-   BEQ   .lb_skip@3
-   JMP   .test_non_constant_and_type_conversion@jthread@1
-.lb_skip@3:
-   LDA   __local_test_non_constant_and_type_conversion__6
-   BEQ   .lb_skip@2
-   JMP   .test_non_constant_and_type_conversion@jthread@1
-.lb_skip@2:
-   LDA   __local_test_non_constant_and_type_conversion__7
    BEQ   .lb_skip@1
+.lb_skip@2:
    JMP   .test_non_constant_and_type_conversion@jthread@1
 .lb_skip@1:
+   LDA   __local_test_non_constant_and_type_conversion__1
+   CMP   #$59
+   BNE   .lb_skip@2
+   LDA   __local_test_non_constant_and_type_conversion__2
+   BNE   .lb_skip@2
+   LDA   __local_test_non_constant_and_type_conversion__3
+   BNE   .lb_skip@2
+   LDA   __local_test_non_constant_and_type_conversion__4
+   BNE   .lb_skip@2
+   LDA   __local_test_non_constant_and_type_conversion__5
+   BNE   .lb_skip@2
+   LDA   __local_test_non_constant_and_type_conversion__6
+   BNE   .lb_skip@2
+   LDA   __local_test_non_constant_and_type_conversion__7
+   BNE   .lb_skip@2
    LDA   __local_test_non_constant_and_type_conversion__arr+8
    STA   __local_test_non_constant_and_type_conversion__7
    LDA   __local_test_non_constant_and_type_conversion__arr+9

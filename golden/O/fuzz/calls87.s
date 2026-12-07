@@ -314,10 +314,9 @@ f2:
    SBC   #$04
    STA   $C2
    INC   $C1
-   BEQ   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   $C0
+.lb_skip@0:
    JMP   .loop@0_start
 
 f1:
@@ -771,10 +770,9 @@ f0:
    SBC   #$04
    STA   $C2
    INC   $C1
-   BEQ   .lb_skip@1
-   JMP   .loop@1_start
-.lb_skip@1:
+   BNE   .lb_skip@1
    INC   $C0
+.lb_skip@1:
    JMP   .loop@1_start
 
 main:

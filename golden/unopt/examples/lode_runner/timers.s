@@ -1193,11 +1193,9 @@ kill_guard_in_hole:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@5
-   JMP   .loop@2_continue
-.lb_skip@5:
+   BEQ   .lb_skip@4
    LDA   GAME_ROWNUM
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDA   GAME_ROWNUM
    CLC
@@ -1209,6 +1207,7 @@ kill_guard_in_hole:
    INY
    STA   (FP),Y
    STA   GUARD_RESURRECT_COL
+.lb_skip@4:
    JMP   .loop@2_continue
 .loop@2_break:
    LDY   #$01
@@ -1377,9 +1376,9 @@ kill_guard_in_hole:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@5
    JMP   .loop@1_start
-.lb_skip@4:
+.lb_skip@5:
    LDA   #$00
 
    ; epilogue

@@ -451,10 +451,9 @@ f1:
    ADC   $C2
    STA   $C2
    INC   $C1
-   BEQ   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   $C0
+.lb_skip@0:
    JMP   .loop@1_start
 .loop@1_break:
    LDA   g0

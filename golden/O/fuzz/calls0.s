@@ -562,10 +562,9 @@ f4:
    ADC   __local_f4__compound_literal_2
    STA   __local_f4__l0_3
    INC   __local_f4__it_0
-   BEQ   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   __local_f4__it_1
+.lb_skip@0:
    JMP   .loop@1_start
 
 f3:

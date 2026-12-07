@@ -1349,9 +1349,8 @@ f10:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@1
-   JMP   .switch@0_break
-.lb_skip@1:
+   BNE   .lb_skip@0
+.lb_skip@0:
    JMP   .switch@0_break
 .case@4:
    LDA   gp8
@@ -1451,9 +1450,9 @@ f10:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .if_end@3
-.lb_skip@0:
+.lb_skip@1:
    LDA   g1
    LDY   #$62
    STA   (FP),Y

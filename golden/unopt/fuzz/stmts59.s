@@ -932,9 +932,10 @@ f7:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@2
-   JMP   .loop@0_break
+   BNE   .lb_skip@1
 .lb_skip@2:
+   JMP   .loop@0_break
+.lb_skip@1:
    LDA   gp5
    STA   DPTR
    LDA   gp5+1
@@ -951,9 +952,7 @@ f7:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BEQ   .lb_skip@2
    LDY   #$57
    LDA   (FP),Y
    LDY   #$2F

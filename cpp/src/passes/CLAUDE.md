@@ -32,6 +32,11 @@ doesn't show.
 - `apply_jump_tables` runs after the last `carry_known` and before
   `expand_long_branches`, so that no pass that follows control flow
   meets a `JumpTable`.
+- `apply_jump_table_returns` runs after `copy_through_index`, the last
+  pass that follows liveness. A case it rewrites goes on at the table's
+  `return_to` through an `RTS` or a `JMP f`, which the liveness walks
+  take for a return from the function, so a walk after it would find
+  the slots that the code after the switch reads dead in the case.
 - `return_pointers_in_zero_page` runs before `plan_zero_page`, which
   places its `F@ret` objects.
 

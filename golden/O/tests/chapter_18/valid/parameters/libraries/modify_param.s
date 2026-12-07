@@ -148,14 +148,13 @@ modify_nested_struct:
    LDA   __zpabi_modify_nested_struct__s_0+8
    STA   __local_modify_nested_struct__1
    LDA   __zpabi_modify_nested_struct__s_0+9
-   BEQ   .lb_skip@25
+   BEQ   .lb_skip@3
+.lb_skip@4:
    JMP   .modify_nested_struct@jthread@3
-.lb_skip@25:
+.lb_skip@3:
    LDA   __local_modify_nested_struct__1
    CMP   #$C8
-   BEQ   .lb_skip@24
-   JMP   .modify_nested_struct@jthread@3
-.lb_skip@24:
+   BNE   .lb_skip@4
    LDA   __zpabi_modify_nested_struct__s_0
    STA   __local_modify_nested_struct__7
    LDA   __zpabi_modify_nested_struct__s_0+1
@@ -172,38 +171,25 @@ modify_nested_struct:
    STA   __local_modify_nested_struct__1
    LDA   __zpabi_modify_nested_struct__s_0+7
    CMP   #$40
-   BEQ   .lb_skip@23
-   JMP   .modify_nested_struct@jthread@3
-.lb_skip@23:
+   BNE   .lb_skip@5
    LDA   __local_modify_nested_struct__1
    CMP   #$10
-   BEQ   .lb_skip@22
-   JMP   .modify_nested_struct@jthread@3
-.lb_skip@22:
+   BNE   .lb_skip@5
    LDA   __local_modify_nested_struct__2
-   BEQ   .lb_skip@21
+   BEQ   .lb_skip@2
+.lb_skip@5:
    JMP   .modify_nested_struct@jthread@3
-.lb_skip@21:
+.lb_skip@2:
    LDA   __local_modify_nested_struct__3
-   BEQ   .lb_skip@20
-   JMP   .modify_nested_struct@jthread@3
-.lb_skip@20:
+   BNE   .lb_skip@5
    LDA   __local_modify_nested_struct__4
-   BEQ   .lb_skip@19
-   JMP   .modify_nested_struct@jthread@3
-.lb_skip@19:
+   BNE   .lb_skip@5
    LDA   __local_modify_nested_struct__5
-   BEQ   .lb_skip@18
-   JMP   .modify_nested_struct@jthread@3
-.lb_skip@18:
+   BNE   .lb_skip@5
    LDA   __local_modify_nested_struct__6
-   BEQ   .lb_skip@17
-   JMP   .modify_nested_struct@jthread@3
-.lb_skip@17:
+   BNE   .lb_skip@5
    LDA   __local_modify_nested_struct__7
-   BEQ   .lb_skip@16
-   JMP   .modify_nested_struct@jthread@3
-.lb_skip@16:
+   BNE   .lb_skip@5
    LDA   __zpabi_modify_nested_struct__s_0+12
    STA   __local_modify_nested_struct__3
    LDA   __zpabi_modify_nested_struct__s_0+13
@@ -211,22 +197,17 @@ modify_nested_struct:
    LDA   __zpabi_modify_nested_struct__s_0+14
    STA   __local_modify_nested_struct__1
    LDA   __zpabi_modify_nested_struct__s_0+15
-   BEQ   .lb_skip@15
-   JMP   .modify_nested_struct@jthread@3
-.lb_skip@15:
+   BNE   .lb_skip@6
    LDA   __local_modify_nested_struct__1
-   BEQ   .lb_skip@14
-   JMP   .modify_nested_struct@jthread@3
-.lb_skip@14:
+   BNE   .lb_skip@6
    LDA   __local_modify_nested_struct__2
-   BEQ   .lb_skip@13
-   JMP   .modify_nested_struct@jthread@3
-.lb_skip@13:
+   BNE   .lb_skip@6
    LDA   __local_modify_nested_struct__3
    CMP   #$0A
-   BEQ   .lb_skip@12
+   BEQ   .lb_skip@1
+.lb_skip@6:
    JMP   .modify_nested_struct@jthread@3
-.lb_skip@12:
+.lb_skip@1:
    LDA   __zpabi_modify_nested_struct__s_0+10
    STA   __local_modify_nested_struct__8
    LDA   __zpabi_modify_nested_struct__s_0+11
@@ -290,56 +271,35 @@ modify_nested_struct:
    RTS
 .if_end@14:
    LDA   __zpabi_modify_nested_struct__s_9
-   BEQ   .lb_skip@11
-   JMP   .modify_nested_struct@jthread@7
-.lb_skip@11:
-   LDA   __zpabi_modify_nested_struct__s_8
-   CMP   #$05
-   BEQ   .lb_skip@10
-   JMP   .modify_nested_struct@jthread@7
-.lb_skip@10:
-   LDA   __zpabi_modify_nested_struct__s_7
-   CMP   #$40
-   BEQ   .lb_skip@9
-   JMP   .modify_nested_struct@jthread@7
-.lb_skip@9:
-   LDA   __zpabi_modify_nested_struct__s_6
-   CMP   #$10
-   BEQ   .lb_skip@8
-   JMP   .modify_nested_struct@jthread@7
-.lb_skip@8:
-   LDA   __zpabi_modify_nested_struct__s_5
-   BEQ   .lb_skip@7
-   JMP   .modify_nested_struct@jthread@7
-.lb_skip@7:
-   LDA   __zpabi_modify_nested_struct__s_4
-   BEQ   .lb_skip@6
-   JMP   .modify_nested_struct@jthread@7
-.lb_skip@6:
-   LDA   __zpabi_modify_nested_struct__s_3
-   BEQ   .lb_skip@5
-   JMP   .modify_nested_struct@jthread@7
-.lb_skip@5:
-   LDA   __zpabi_modify_nested_struct__s_2
-   BEQ   .lb_skip@4
-   JMP   .modify_nested_struct@jthread@7
-.lb_skip@4:
-   LDA   __zpabi_modify_nested_struct__s_1
-   BEQ   .lb_skip@3
-   JMP   .modify_nested_struct@jthread@7
-.lb_skip@3:
-   LDA   __local_modify_nested_struct__copy_0
-   BEQ   .lb_skip@2
-   JMP   .modify_nested_struct@jthread@7
-.lb_skip@2:
-   LDA   __zpabi_modify_nested_struct__s_15
-   BEQ   .lb_skip@1
-   JMP   .modify_nested_struct@jthread@7
-.lb_skip@1:
-   LDA   __zpabi_modify_nested_struct__s_14
    BEQ   .lb_skip@0
+.lb_skip@7:
    JMP   .modify_nested_struct@jthread@7
 .lb_skip@0:
+   LDA   __zpabi_modify_nested_struct__s_8
+   CMP   #$05
+   BNE   .lb_skip@7
+   LDA   __zpabi_modify_nested_struct__s_7
+   CMP   #$40
+   BNE   .lb_skip@7
+   LDA   __zpabi_modify_nested_struct__s_6
+   CMP   #$10
+   BNE   .lb_skip@7
+   LDA   __zpabi_modify_nested_struct__s_5
+   BNE   .lb_skip@7
+   LDA   __zpabi_modify_nested_struct__s_4
+   BNE   .lb_skip@7
+   LDA   __zpabi_modify_nested_struct__s_3
+   BNE   .lb_skip@7
+   LDA   __zpabi_modify_nested_struct__s_2
+   BNE   .lb_skip@7
+   LDA   __zpabi_modify_nested_struct__s_1
+   BNE   .lb_skip@7
+   LDA   __local_modify_nested_struct__copy_0
+   BNE   .lb_skip@7
+   LDA   __zpabi_modify_nested_struct__s_15
+   BNE   .lb_skip@7
+   LDA   __zpabi_modify_nested_struct__s_14
+   BNE   .lb_skip@7
    LDA   __zpabi_modify_nested_struct__s_13
    CMP   #$03
    BNE   .modify_nested_struct@jthread@7

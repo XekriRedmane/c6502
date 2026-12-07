@@ -399,10 +399,9 @@ f7:
    LDA   ga5+6
    SBC   #$00
    STA   ga5+6
-   BCC   .lb_skip@1
-   JMP   .switch@2_break
-.lb_skip@1:
+   BCS   .lb_skip@0
    DEC   ga5+7
+.lb_skip@0:
    JMP   .switch@2_break
 .case@4:
 .case@5:
@@ -423,9 +422,9 @@ f7:
    ORA   __local_f7__3
    ORA   __local_f7__2
    ORA   __zpabi_mix__v_0
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .lnot_true@14
-.lb_skip@0:
+.lb_skip@1:
    LDA   #$00
    JMP   .lnot_end@15
 

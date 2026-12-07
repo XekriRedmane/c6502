@@ -93,9 +93,9 @@ check:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .and_false@1
-.lb_skip@2:
+.lb_skip@1:
    LDY   #$E9
    LDA   (FP),Y
    LDY   #$0B
@@ -365,9 +365,10 @@ check:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@1
+   BNE   .lb_skip@0
+.lb_skip@2:
    JMP   .or_true@5
-.lb_skip@1:
+.lb_skip@0:
    LDY   #$01
    LDA   (FP),Y
    ORA   #$04
@@ -386,9 +387,7 @@ check:
    LDY   #$02
    STA   (FP),Y
    LDA   #$FF
-   BEQ   .lb_skip@0
-   JMP   .or_true@5
-.lb_skip@0:
+   BNE   .lb_skip@2
    LDY   #$E8
    LDA   (FP),Y
    BEQ   .and_false@7

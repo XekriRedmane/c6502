@@ -2506,11 +2506,9 @@ game_turn_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@60
-   JMP   .if_end@8
-.lb_skip@60:
+   BEQ   .lb_skip@59
    LDA   #$01
-   LDY   #$37
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -2546,6 +2544,7 @@ game_turn_loop:
    LDY   #$3D
    STA   (FP),Y
    STA   MOVE_POINTS
+.lb_skip@59:
    JMP   .if_end@8
 .if_else@9:
    JSR   check_threats_here
@@ -2622,9 +2621,9 @@ game_turn_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@59
+   BNE   .lb_skip@60
    JMP   .if_end@13
-.lb_skip@59:
+.lb_skip@60:
    SEC
    LDA   SSP
    SBC   #$01
@@ -3589,16 +3588,15 @@ move_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@62
-   JMP   .loop@61_start
-.lb_skip@62:
+   BEQ   .lb_skip@62
    LDA   #$00
-   LDY   #$67
+   INY
    STA   (FP),Y
    STA   MOVE_POINTS
    INY
    STA   (FP),Y
    STA   TURN_ACTIVE
+.lb_skip@62:
    JMP   .loop@61_start
 .if_end@41:
    LDY   #$5E

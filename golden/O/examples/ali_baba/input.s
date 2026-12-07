@@ -829,18 +829,14 @@ setup_input:
    DC.W  format_slot_number-1
    DC.W  format_slot_number-1
 .jtpop@1:
-   PLA
-   PLA
-   JMP   .i11_switch@9_break
+   RTS
 .i11_case@11:
-   PLA
-   PLA
    JSR   settings_display_init
    LDA   #$B0
    CLC
    ADC   ANIM_INDEX
    STA   S_GAME_SPEED+14
-   JMP   .i11_switch@9_break
+   RTS
 .i11_switch@9_break:
    LDX   #$00
 .setup_input@rot@0:

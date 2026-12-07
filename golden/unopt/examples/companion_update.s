@@ -914,11 +914,9 @@ entity_proximity:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@1
-   JMP   .if_end@6
-.lb_skip@1:
+   BEQ   .lb_skip@1
    LDA   #$00
-   LDY   #$3F
+   INY
    STA   (FP),Y
    LDY   #$53
    LDA   (FP),Y
@@ -935,6 +933,7 @@ entity_proximity:
    LDY   #$3F
    LDA   (FP),Y
    STA   companion_state,X
+.lb_skip@1:
    JMP   .if_end@6
 .if_else@7:
    LDY   #$54

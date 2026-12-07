@@ -557,10 +557,9 @@ tune_player:
    STA   __local_tune_player__x
 .if_end@5:
    LDA   BORDER_ANIM_ON
-   BNE   .lb_skip@0
-   JMP   .if_end@3
-.lb_skip@0:
+   BEQ   .lb_skip@0
    JSR   border_anim_step
+.lb_skip@0:
    JMP   .if_end@3
 .if_else@4:
    CMP   #$1F

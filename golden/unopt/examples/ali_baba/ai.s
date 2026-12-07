@@ -2883,9 +2883,7 @@ npc_move_ai:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@5
-   JMP   .loop@2_start
-.lb_skip@5:
+   BEQ   .lb_skip@5
    LDY   #$7A
    LDA   (FP),Y
    LDY   #$8B
@@ -2907,6 +2905,7 @@ npc_move_ai:
    LDA   (FP),Y
    LDY   #$76
    STA   (FP),Y
+.lb_skip@5:
    JMP   .loop@2_start
 .loop@2_break:
    LDY   #$76
@@ -3741,11 +3740,10 @@ ai_choose_target:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@11
-   JMP   .if_end@40
-.lb_skip@11:
+   BEQ   .lb_skip@9
    LDA   EVENT_POS
    STA   AI_TARGET_POS
+.lb_skip@9:
    JMP   .if_end@40
 .if_else@41:
    LDY   #$01
@@ -3804,9 +3802,9 @@ ai_choose_target:
    LDY   #$4C
    STA   (FP),Y
    ORA   #$00
-   BNE   .lb_skip@10
+   BNE   .lb_skip@11
    JMP   .if_end@47
-.lb_skip@10:
+.lb_skip@11:
    LDA   MOB_PTR
    CLC
    ADC   #$05
@@ -3951,9 +3949,9 @@ ai_choose_target:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@9
+   BEQ   .lb_skip@10
    JMP   .loop@4_start
-.lb_skip@9:
+.lb_skip@10:
    LDY   #$4B
    LDA   (FP),Y
    LDY   #$66

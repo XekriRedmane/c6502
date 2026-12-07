@@ -2175,9 +2175,7 @@ f15:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@3
-   JMP   .switch@2_break
-.lb_skip@3:
+   BNE   .lb_skip@2
    LDY   #$94
    LDA   (FP),Y
    CMP   #$07
@@ -2196,8 +2194,9 @@ f15:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@2
+   BEQ   .lb_skip@3
    JMP   .case@11
+.lb_skip@3:
 .lb_skip@2:
    JMP   .switch@2_break
 .case@9:

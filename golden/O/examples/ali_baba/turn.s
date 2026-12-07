@@ -605,8 +605,6 @@ run_chain:
    PLA
    JMP   .case@5
 .case@2:
-   PLA
-   PLA
    LDA   #$01
    STA   TURN_ACTIVE
    LDY   #$03
@@ -653,7 +651,7 @@ run_chain:
    CLC
    ADC   #$01
    STA   MOVE_POINTS
-   JMP   .i0_if_end@8
+   JMP   move_loop
 .i0_if_else@9:
    JSR   check_threats_here
    CMP   #$01
@@ -664,7 +662,7 @@ run_chain:
    JSR   random_in_range
    BEQ   .i0_if_else@15
    STA   MOVE_POINTS
-   BNE   .i0_if_end@14
+   JMP   move_loop
 .i0_if_else@15:
    LDA   #$01
    JSR   random_in_range
@@ -675,8 +673,7 @@ run_chain:
 .i0_if_end@13:
 .i0_if_end@8:
 .case@3:
-   JSR   move_loop
-   JMP   .loop@0_continue
+   JMP   move_loop
 .case@4:
    PLA
    PLA
@@ -840,12 +837,11 @@ move_loop:
    BNE   .if_end@41
    JSR   commit_move
    JSR   check_threats_here
-   BEQ   .lb_skip@0
-   JMP   .loop@61_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    LDA   #$00
    STA   MOVE_POINTS
    STA   TURN_ACTIVE
+.lb_skip@0:
    JMP   .loop@61_start
 .if_end@41:
    TXA

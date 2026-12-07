@@ -2177,11 +2177,9 @@ check_for_input:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@3
-   JMP   .loop@2_start
-.lb_skip@3:
+   BEQ   .lb_skip@2
    LDA   FRAME_PERIOD
-   LDY   #$63
+   INY
    STA   (FP),Y
    LDA   FRAME_PERIOD
    CLC
@@ -2189,6 +2187,7 @@ check_for_input:
    INY
    STA   (FP),Y
    STA   FRAME_PERIOD
+.lb_skip@2:
    JMP   .loop@2_start
 .case@14:
    LDA   FRAME_PERIOD
@@ -2214,11 +2213,9 @@ check_for_input:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@2
-   JMP   .loop@2_start
-.lb_skip@2:
+   BEQ   .lb_skip@3
    LDA   FRAME_PERIOD
-   LDY   #$69
+   INY
    STA   (FP),Y
    LDA   FRAME_PERIOD
    SEC
@@ -2226,6 +2223,7 @@ check_for_input:
    INY
    STA   (FP),Y
    STA   FRAME_PERIOD
+.lb_skip@3:
    JMP   .loop@2_start
 .case@15:
    LDA   paddle_thresholds

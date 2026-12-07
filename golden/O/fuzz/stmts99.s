@@ -296,9 +296,7 @@ f12:
    CMP   #$04
    BEQ   .case@2
    CMP   #$06
-   BNE   .lb_skip@1
-   JMP   .switch@0_break
-.lb_skip@1:
+   BEQ   .lb_skip@0
    BNE   .default@4
 .case@1:
    LDA   g1+1
@@ -315,6 +313,7 @@ f12:
    LDA   __local_f12__0
    ADC   #$00
    JSR   fin0@run3
+.lb_skip@0:
    JMP   .switch@0_break
 .case@2:
    LDA   #$80
@@ -349,9 +348,9 @@ f12:
    CLC
    ADC   #$5A
    STA   z6
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .if_end@0
-.lb_skip@0:
+.lb_skip@1:
    LDY   #$00
    LDA   (gp11),Y
    STA   __local_f12__0

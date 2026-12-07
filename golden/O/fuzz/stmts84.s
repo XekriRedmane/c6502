@@ -548,9 +548,7 @@ main:
    LDA   HARGS+5
    ORA   HARGS+6
    ORA   HARGS+7
-   BEQ   .lb_skip@0
-   JMP   .switch@12_break
-.lb_skip@0:
+   BNE   .lb_skip@0
    LDA   #$00
    CMP   HARGS+5
    SBC   HARGS+6
@@ -599,6 +597,7 @@ main:
 .sx_done@12:
    STA   __local_main__l26+1
    STA   __local_main__l26+2
+.lb_skip@0:
    JMP   .switch@12_break
 
 acc:

@@ -87,70 +87,54 @@ validate_full_initialization:
    INY
    LDA   (__local_validate_full_initialization__ptr),Y
    CMP   #$FF
-   BEQ   .lb_skip@11
+   BEQ   .lb_skip@1
+.lb_skip@2:
    JMP   .validate_full_initialization@jthread@8
-.lb_skip@11:
+.lb_skip@1:
    LDA   __local_validate_full_initialization__1
    CMP   #$FF
-   BEQ   .lb_skip@10
-   JMP   .validate_full_initialization@jthread@8
-.lb_skip@10:
+   BNE   .lb_skip@2
    LDA   __local_validate_full_initialization__2
    CMP   #$FF
-   BEQ   .lb_skip@9
-   JMP   .validate_full_initialization@jthread@8
-.lb_skip@9:
+   BNE   .lb_skip@2
    LDA   __local_validate_full_initialization__3
    CMP   #$38
-   BEQ   .lb_skip@8
-   JMP   .validate_full_initialization@jthread@8
-.lb_skip@8:
+   BNE   .lb_skip@2
    LDY   #$04
    LDA   (__local_validate_full_initialization__ptr),Y
    STA   __local_validate_full_initialization__1
    INY
    LDA   (__local_validate_full_initialization__ptr),Y
    CMP   #$FF
-   BEQ   .lb_skip@7
-   JMP   .validate_full_initialization@jthread@8
-.lb_skip@7:
+   BNE   .lb_skip@3
    LDA   __local_validate_full_initialization__1
    CMP   #$55
-   BEQ   .lb_skip@6
-   JMP   .validate_full_initialization@jthread@8
-.lb_skip@6:
-   LDY   #$06
+   BNE   .lb_skip@3
+   INY
    LDA   (__local_validate_full_initialization__ptr),Y
    CMP   #$C8
-   BEQ   .lb_skip@5
-   JMP   .validate_full_initialization@jthread@8
-.lb_skip@5:
-   LDY   #$07
+   BNE   .lb_skip@3
+   INY
    LDA   (__local_validate_full_initialization__ptr),Y
    CMP   #$CA
-   BEQ   .lb_skip@4
-   JMP   .validate_full_initialization@jthread@8
-.lb_skip@4:
-   LDY   #$08
+   BNE   .lb_skip@3
+   INY
    LDA   (__local_validate_full_initialization__ptr),Y
    CMP   #$CB
-   BEQ   .lb_skip@3
-   JMP   .validate_full_initialization@jthread@8
+   BEQ   .lb_skip@0
 .lb_skip@3:
+   JMP   .validate_full_initialization@jthread@8
+.lb_skip@0:
    LDY   #$09
    LDA   (__local_validate_full_initialization__ptr),Y
    STA   __local_validate_full_initialization__1
    INY
    LDA   (__local_validate_full_initialization__ptr),Y
-   BEQ   .lb_skip@2
-   JMP   .validate_full_initialization@jthread@8
-.lb_skip@2:
+   BNE   .lb_skip@3
    LDA   __local_validate_full_initialization__1
    CMP   #$28
-   BEQ   .lb_skip@1
-   JMP   .validate_full_initialization@jthread@8
-.lb_skip@1:
-   LDY   #$0B
+   BNE   .lb_skip@3
+   INY
    LDA   (__local_validate_full_initialization__ptr),Y
    STA   __local_validate_full_initialization__0
    INY
@@ -164,9 +148,7 @@ validate_full_initialization:
    JSR   strcmp
    STX   __local_validate_full_initialization__0
    ORA   __local_validate_full_initialization__0
-   BEQ   .lb_skip@0
-   JMP   .validate_full_initialization@jthread@8
-.lb_skip@0:
+   BNE   .lb_skip@3
    LDY   #$0D
    LDA   (__local_validate_full_initialization__ptr),Y
    STA   __local_validate_full_initialization__7
@@ -378,22 +360,17 @@ validate_mixed_initialization:
    STA   __local_validate_mixed_initialization__1
    INY
    LDA   (__local_validate_mixed_initialization__ptr),Y
-   BEQ   .lb_skip@21
+   BEQ   .lb_skip@5
+.lb_skip@6:
    JMP   .validate_mixed_initialization@jthread@6
-.lb_skip@21:
+.lb_skip@5:
    LDA   __local_validate_mixed_initialization__1
-   BEQ   .lb_skip@20
-   JMP   .validate_mixed_initialization@jthread@6
-.lb_skip@20:
+   BNE   .lb_skip@6
    LDA   __local_validate_mixed_initialization__2
-   BEQ   .lb_skip@19
-   JMP   .validate_mixed_initialization@jthread@6
-.lb_skip@19:
+   BNE   .lb_skip@6
    LDA   __local_validate_mixed_initialization__3
    CMP   #$C8
-   BEQ   .lb_skip@18
-   JMP   .validate_mixed_initialization@jthread@6
-.lb_skip@18:
+   BNE   .lb_skip@6
    LDA   __local_validate_mixed_initialization__ptr
    CLC
    ADC   #$04
@@ -406,33 +383,26 @@ validate_mixed_initialization:
    STA   __local_validate_mixed_initialization__1
    INY
    LDA   (__local_validate_mixed_initialization__8),Y
-   BEQ   .lb_skip@17
-   JMP   .validate_mixed_initialization@jthread@6
-.lb_skip@17:
+   BNE   .lb_skip@7
    LDA   __local_validate_mixed_initialization__1
    CMP   #$14
-   BEQ   .lb_skip@16
-   JMP   .validate_mixed_initialization@jthread@6
-.lb_skip@16:
+   BNE   .lb_skip@7
    LDY   #$06
    LDA   (__local_validate_mixed_initialization__ptr),Y
    CMP   #$15
-   BEQ   .lb_skip@15
-   JMP   .validate_mixed_initialization@jthread@6
-.lb_skip@15:
+   BNE   .lb_skip@7
    LDY   #$09
    LDA   (__local_validate_mixed_initialization__ptr),Y
    STA   __local_validate_mixed_initialization__1
    INY
    LDA   (__local_validate_mixed_initialization__ptr),Y
-   BEQ   .lb_skip@14
+   BEQ   .lb_skip@4
+.lb_skip@7:
    JMP   .validate_mixed_initialization@jthread@6
-.lb_skip@14:
+.lb_skip@4:
    LDA   __local_validate_mixed_initialization__1
    CMP   #$16
-   BEQ   .lb_skip@13
-   JMP   .validate_mixed_initialization@jthread@6
-.lb_skip@13:
+   BNE   .lb_skip@7
    LDY   #$0B
    LDA   (__local_validate_mixed_initialization__ptr),Y
    STA   __local_validate_mixed_initialization__0
@@ -447,9 +417,7 @@ validate_mixed_initialization:
    JSR   strcmp
    STX   __local_validate_mixed_initialization__0
    ORA   __local_validate_mixed_initialization__0
-   BEQ   .lb_skip@12
-   JMP   .validate_mixed_initialization@jthread@6
-.lb_skip@12:
+   BNE   .lb_skip@7
    LDY   #$0D
    LDA   (__local_validate_mixed_initialization__ptr),Y
    STA   __local_validate_mixed_initialization__7
@@ -542,66 +510,50 @@ validate_array_of_structs:
    STA   __local_validate_array_of_structs__1
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@61
+   BEQ   .lb_skip@14
+.lb_skip@15:
    JMP   .validate_array_of_structs@jthread@8
-.lb_skip@61:
+.lb_skip@14:
    LDA   __local_validate_array_of_structs__1
-   BEQ   .lb_skip@60
-   JMP   .validate_array_of_structs@jthread@8
-.lb_skip@60:
+   BNE   .lb_skip@15
    LDA   __local_validate_array_of_structs__2
-   BEQ   .lb_skip@59
-   JMP   .validate_array_of_structs@jthread@8
-.lb_skip@59:
+   BNE   .lb_skip@15
    LDA   __local_validate_array_of_structs__3
    CMP   #$01
-   BEQ   .lb_skip@58
-   JMP   .validate_array_of_structs@jthread@8
-.lb_skip@58:
+   BNE   .lb_skip@15
    LDY   #$04
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__1
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@57
-   JMP   .validate_array_of_structs@jthread@8
-.lb_skip@57:
+   BNE   .lb_skip@15
    LDA   __local_validate_array_of_structs__1
    CMP   #$02
-   BEQ   .lb_skip@56
-   JMP   .validate_array_of_structs@jthread@8
-.lb_skip@56:
-   LDY   #$06
+   BNE   .lb_skip@16
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    CMP   #$03
-   BEQ   .lb_skip@55
-   JMP   .validate_array_of_structs@jthread@8
-.lb_skip@55:
-   LDY   #$07
+   BNE   .lb_skip@16
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    CMP   #$04
-   BEQ   .lb_skip@54
-   JMP   .validate_array_of_structs@jthread@8
-.lb_skip@54:
-   LDY   #$08
+   BNE   .lb_skip@16
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    CMP   #$05
-   BEQ   .lb_skip@53
-   JMP   .validate_array_of_structs@jthread@8
-.lb_skip@53:
-   LDY   #$09
+   BNE   .lb_skip@16
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__1
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@52
+   BEQ   .lb_skip@13
+.lb_skip@16:
    JMP   .validate_array_of_structs@jthread@8
-.lb_skip@52:
+.lb_skip@13:
    LDA   __local_validate_array_of_structs__1
    CMP   #$06
-   BEQ   .lb_skip@51
-   JMP   .validate_array_of_structs@jthread@8
-.lb_skip@51:
+   BNE   .lb_skip@16
    LDY   #$0B
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__0
@@ -616,9 +568,7 @@ validate_array_of_structs:
    JSR   strcmp
    STX   __local_validate_array_of_structs__0
    ORA   __local_validate_array_of_structs__0
-   BEQ   .lb_skip@50
-   JMP   .validate_array_of_structs@jthread@8
-.lb_skip@50:
+   BNE   .lb_skip@16
    LDY   #$0D
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__7
@@ -693,66 +643,50 @@ validate_array_of_structs:
    STA   __local_validate_array_of_structs__1
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@49
+   BEQ   .lb_skip@12
+.lb_skip@17:
    JMP   .validate_array_of_structs@jthread@17
-.lb_skip@49:
+.lb_skip@12:
    LDA   __local_validate_array_of_structs__1
-   BEQ   .lb_skip@48
-   JMP   .validate_array_of_structs@jthread@17
-.lb_skip@48:
+   BNE   .lb_skip@17
    LDA   __local_validate_array_of_structs__2
-   BEQ   .lb_skip@47
-   JMP   .validate_array_of_structs@jthread@17
-.lb_skip@47:
+   BNE   .lb_skip@17
    LDA   __local_validate_array_of_structs__3
    CMP   #$65
-   BEQ   .lb_skip@46
-   JMP   .validate_array_of_structs@jthread@17
-.lb_skip@46:
+   BNE   .lb_skip@17
    LDY   #$1D
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__1
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@45
-   JMP   .validate_array_of_structs@jthread@17
-.lb_skip@45:
+   BNE   .lb_skip@17
    LDA   __local_validate_array_of_structs__1
    CMP   #$66
-   BEQ   .lb_skip@44
-   JMP   .validate_array_of_structs@jthread@17
-.lb_skip@44:
-   LDY   #$1F
+   BNE   .lb_skip@18
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    CMP   #$67
-   BEQ   .lb_skip@43
-   JMP   .validate_array_of_structs@jthread@17
-.lb_skip@43:
-   LDY   #$20
+   BNE   .lb_skip@18
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    CMP   #$68
-   BEQ   .lb_skip@42
-   JMP   .validate_array_of_structs@jthread@17
-.lb_skip@42:
-   LDY   #$21
+   BNE   .lb_skip@18
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    CMP   #$69
-   BEQ   .lb_skip@41
-   JMP   .validate_array_of_structs@jthread@17
-.lb_skip@41:
-   LDY   #$22
+   BNE   .lb_skip@18
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__1
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@40
+   BEQ   .lb_skip@11
+.lb_skip@18:
    JMP   .validate_array_of_structs@jthread@17
-.lb_skip@40:
+.lb_skip@11:
    LDA   __local_validate_array_of_structs__1
    CMP   #$6A
-   BEQ   .lb_skip@39
-   JMP   .validate_array_of_structs@jthread@17
-.lb_skip@39:
+   BNE   .lb_skip@18
    LDY   #$24
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__0
@@ -767,9 +701,7 @@ validate_array_of_structs:
    JSR   strcmp
    STX   __local_validate_array_of_structs__0
    ORA   __local_validate_array_of_structs__0
-   BEQ   .lb_skip@38
-   JMP   .validate_array_of_structs@jthread@17
-.lb_skip@38:
+   BNE   .lb_skip@18
    LDY   #$26
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__7
@@ -844,58 +776,44 @@ validate_array_of_structs:
    STA   __local_validate_array_of_structs__1
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@37
+   BEQ   .lb_skip@10
+.lb_skip@19:
    JMP   .validate_array_of_structs@jthread@26
-.lb_skip@37:
+.lb_skip@10:
    LDA   __local_validate_array_of_structs__1
-   BEQ   .lb_skip@36
-   JMP   .validate_array_of_structs@jthread@26
-.lb_skip@36:
+   BNE   .lb_skip@19
    LDA   __local_validate_array_of_structs__2
-   BEQ   .lb_skip@35
-   JMP   .validate_array_of_structs@jthread@26
-.lb_skip@35:
+   BNE   .lb_skip@19
    LDA   __local_validate_array_of_structs__3
    CMP   #$C9
-   BEQ   .lb_skip@34
-   JMP   .validate_array_of_structs@jthread@26
-.lb_skip@34:
+   BNE   .lb_skip@19
    LDY   #$36
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__1
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@33
-   JMP   .validate_array_of_structs@jthread@26
-.lb_skip@33:
+   BNE   .lb_skip@19
    LDA   __local_validate_array_of_structs__1
    CMP   #$CA
-   BEQ   .lb_skip@32
-   JMP   .validate_array_of_structs@jthread@26
-.lb_skip@32:
-   LDY   #$38
+   BNE   .lb_skip@20
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    CMP   #$CB
-   BEQ   .lb_skip@31
-   JMP   .validate_array_of_structs@jthread@26
-.lb_skip@31:
-   LDY   #$39
+   BNE   .lb_skip@20
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@30
-   JMP   .validate_array_of_structs@jthread@26
-.lb_skip@30:
-   LDY   #$3A
+   BNE   .lb_skip@20
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@29
-   JMP   .validate_array_of_structs@jthread@26
-.lb_skip@29:
+   BNE   .lb_skip@20
    LDY   #$3C
    LDA   (__local_validate_array_of_structs__struct_array),Y
    DEY
    ORA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@28
+   BEQ   .lb_skip@9
+.lb_skip@20:
    JMP   .validate_array_of_structs@jthread@26
-.lb_skip@28:
+.lb_skip@9:
    LDY   #$3D
    LDA   (__local_validate_array_of_structs__struct_array),Y
    STA   __local_validate_array_of_structs__0
@@ -981,36 +899,27 @@ validate_array_of_structs:
    STA   __local_validate_array_of_structs__1
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@27
+   BEQ   .lb_skip@8
+.lb_skip@21:
    JMP   .validate_array_of_structs@jthread@35
-.lb_skip@27:
+.lb_skip@8:
    LDA   __local_validate_array_of_structs__1
-   BEQ   .lb_skip@26
-   JMP   .validate_array_of_structs@jthread@35
-.lb_skip@26:
+   BNE   .lb_skip@21
    LDA   __local_validate_array_of_structs__2
    CMP   #$01
-   BEQ   .lb_skip@25
-   JMP   .validate_array_of_structs@jthread@35
-.lb_skip@25:
+   BNE   .lb_skip@21
    LDA   __local_validate_array_of_structs__3
    CMP   #$2D
-   BEQ   .lb_skip@24
-   JMP   .validate_array_of_structs@jthread@35
-.lb_skip@24:
+   BNE   .lb_skip@21
    LDY   #$50
    LDA   (__local_validate_array_of_structs__struct_array),Y
    DEY
    ORA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@23
-   JMP   .validate_array_of_structs@jthread@35
-.lb_skip@23:
+   BNE   .lb_skip@21
    LDY   #$51
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   BEQ   .lb_skip@22
-   JMP   .validate_array_of_structs@jthread@35
-.lb_skip@22:
-   LDY   #$52
+   BNE   .lb_skip@21
+   INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    BNE   .validate_array_of_structs@jthread@35
    INY

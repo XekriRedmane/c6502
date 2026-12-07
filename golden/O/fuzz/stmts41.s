@@ -382,9 +382,7 @@ f20:
    CMP   #$06
    BEQ   .case@3
    CMP   #$07
-   BNE   .lb_skip@0
-   JMP   .switch@2_break
-.lb_skip@0:
+   BEQ   .lb_skip@0
    BNE   .default@5
 .case@3:
    LDA   __local_f20__p21_0
@@ -410,6 +408,7 @@ f20:
    STA   g2+1
    STA   g2+2
    STA   g2+3
+.lb_skip@0:
    JMP   .switch@2_break
 .default@5:
    TXA

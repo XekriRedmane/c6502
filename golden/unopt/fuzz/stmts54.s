@@ -2022,9 +2022,7 @@ f14:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@1
-   JMP   .loop@0_continue
-.lb_skip@1:
+   BEQ   .lb_skip@0
    LDY   #$B1
    LDA   (FP),Y
    INY
@@ -2073,6 +2071,7 @@ f14:
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
+.lb_skip@0:
    JMP   .loop@0_continue
 .loop@0_break:
    LDA   g1
@@ -2104,9 +2103,9 @@ f14:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .if_end@4
-.lb_skip@0:
+.lb_skip@1:
    LDY   #$B7
    LDA   (FP),Y
    STA   DPTR

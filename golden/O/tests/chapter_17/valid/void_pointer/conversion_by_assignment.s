@@ -213,18 +213,13 @@ set_doubles:
    INY
    STA   (__local_set_doubles__0),Y
    INC   __local_set_doubles__i_0
-   BEQ   .lb_skip@2
-   JMP   .loop@0_start
-.lb_skip@2:
+   BNE   .lb_skip@0
    INX
-   BEQ   .lb_skip@1
-   JMP   .loop@0_start
-.lb_skip@1:
+   BNE   .lb_skip@0
    INC   __local_set_doubles__i_2
-   BEQ   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   __local_set_doubles__i_3
+.lb_skip@0:
    JMP   .loop@0_start
 
 return_dbl_ptr_as_void_ptr:

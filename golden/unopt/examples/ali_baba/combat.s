@@ -413,9 +413,7 @@ check_encounter:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BNE   .lb_skip@0
    LDY   #$10
    LDA   (FP),Y
    LDY   #$15
@@ -447,6 +445,7 @@ check_encounter:
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
+.lb_skip@0:
    JMP   .loop@0_break
 .if_end@2:
    LDA   MOB_PTR
@@ -552,9 +551,9 @@ check_encounter:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
+   BNE   .lb_skip@1
    JMP   .loop@0_start
-.lb_skip@0:
+.lb_skip@1:
    LDA   #$02
    LDY   #$28
    STA   (FP),Y

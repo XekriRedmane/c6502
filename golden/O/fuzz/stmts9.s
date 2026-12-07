@@ -586,6 +586,7 @@ main:
    BEQ   .case@27
    CMP   #$06
    BEQ   .case@28
+.lb_skip@0:
    JMP   .switch@20_break
 .case@21:
    LDA   gs5+5
@@ -630,9 +631,7 @@ main:
    ORA   __local_main__2
    ORA   __zpabi_mix__v_0
    ORA   __local_main__0
-   BNE   .lb_skip@1
-   JMP   .switch@20_break
-.lb_skip@1:
+   BEQ   .lb_skip@0
    LDY   #$00
    LDA   (gp6),Y
    STA   __local_main__0
@@ -692,9 +691,9 @@ main:
    JSR   f13
    STA   __zpabi_mix__v_0
    TXA
-   BPL   .lb_skip@0
+   BPL   .lb_skip@1
    JMP   .sx_neg@17
-.lb_skip@0:
+.lb_skip@1:
    LDA   #$00
    JMP   .sx_done@18
 

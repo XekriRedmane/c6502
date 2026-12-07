@@ -147,9 +147,7 @@ target:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
-   JMP   .loop@1_continue
-.lb_skip@0:
+   BEQ   .lb_skip@0
    LDY   #$1B
    LDA   (FP),Y
    SEC
@@ -169,6 +167,7 @@ target:
    LDA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
+.lb_skip@0:
    JMP   .loop@1_continue
 .loop@1_break:
 .loop@2_continue:

@@ -620,9 +620,7 @@ f1:
    BVC   .jcmp_novf@23
    EOR   #$80
 .jcmp_novf@23:
-   BMI   .lb_skip@1
-   JMP   .loop@1_break
-.lb_skip@1:
+   BPL   .loop@1_break
    LDY   #$17
    LDA   (FP),Y
    SEC
@@ -691,10 +689,9 @@ f1:
    INC   $C2
 .carry_inc@1:
    INC   $C1
-   BEQ   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   $C0
+.lb_skip@0:
    JMP   .loop@1_start
 .loop@1_break:
    LDA   g0

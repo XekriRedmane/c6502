@@ -443,10 +443,9 @@ f0:
    ADC   __local_f0__0
    STA   __local_f0__l1_3
    INC   __local_f0__it_0
-   BEQ   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    INC   __local_f0__it_1
+.lb_skip@0:
    JMP   .loop@1_start
 
 main:

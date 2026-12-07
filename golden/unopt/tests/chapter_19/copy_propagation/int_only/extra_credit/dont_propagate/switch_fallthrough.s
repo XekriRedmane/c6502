@@ -57,9 +57,7 @@ target:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@0
-   JMP   .default@3
-.lb_skip@0:
+   BNE   .lb_skip@0
    LDY   #$10
    LDA   (FP),Y
    LDY   #$07
@@ -100,6 +98,7 @@ target:
    INY
    ORA   (FP),Y
    BNE   .case@2
+.lb_skip@0:
    JMP   .default@3
 .case@1:
    LDA   #$00

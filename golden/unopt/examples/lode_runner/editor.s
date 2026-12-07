@@ -1084,11 +1084,9 @@ get_level_from_keyboard:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
+   BEQ   .lb_skip@0
    LDA   kbd_entry_index
-   LDY   #$4E
+   INY
    STA   (FP),Y
    LDA   kbd_entry_index
    SEC
@@ -1105,6 +1103,7 @@ get_level_from_keyboard:
    INY
    STA   (FP),Y
    STA   GAME_COLNUM
+.lb_skip@0:
    JMP   .loop@1_start
 .switch@2_break:
    JSR   beep
@@ -4146,9 +4145,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@23
+   BEQ   .lb_skip@22
    JMP   .case@26
-.lb_skip@23:
+.lb_skip@22:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$C9
@@ -4167,9 +4166,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@22
+   BEQ   .lb_skip@21
    JMP   .case@27
-.lb_skip@22:
+.lb_skip@21:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$CB
@@ -4188,9 +4187,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@21
+   BEQ   .lb_skip@20
    JMP   .case@28
-.lb_skip@21:
+.lb_skip@20:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$CD
@@ -4209,9 +4208,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@20
+   BEQ   .lb_skip@19
    JMP   .case@29
-.lb_skip@20:
+.lb_skip@19:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$93
@@ -4230,9 +4229,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@19
+   BEQ   .lb_skip@18
    JMP   .case@30
-.lb_skip@19:
+.lb_skip@18:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$95
@@ -4251,9 +4250,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@18
+   BEQ   .lb_skip@17
    JMP   .case@31
-.lb_skip@18:
+.lb_skip@17:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$88
@@ -4272,9 +4271,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@17
+   BEQ   .lb_skip@16
    JMP   .case@32
-.lb_skip@17:
+.lb_skip@16:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$91
@@ -4293,9 +4292,10 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@16
+   BEQ   .lb_skip@15
    JMP   .case@33
-.lb_skip@16:
+.lb_skip@15:
+.lb_skip@11:
    JMP   .switch@25_break
 .case@26:
    LDA   GAME_COLNUM
@@ -4321,11 +4321,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@15
-   JMP   .switch@25_break
-.lb_skip@15:
+   BNE   .lb_skip@11
    LDA   GAME_COLNUM
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   GAME_COLNUM
    SEC
@@ -4358,11 +4356,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@14
-   JMP   .switch@25_break
-.lb_skip@14:
+   BNE   .lb_skip@11
    LDA   GAME_ROWNUM
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDA   GAME_ROWNUM
    SEC
@@ -4400,9 +4396,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@13
+   BEQ   .lb_skip@14
    JMP   .switch@25_break
-.lb_skip@13:
+.lb_skip@14:
    LDA   GAME_COLNUM
    LDY   #$31
    STA   (FP),Y
@@ -4442,9 +4438,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@12
+   BEQ   .lb_skip@13
    JMP   .switch@25_break
-.lb_skip@12:
+.lb_skip@13:
    LDA   GAME_ROWNUM
    LDY   #$37
    STA   (FP),Y
@@ -4483,9 +4479,9 @@ edit_level_key_loop:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@11
+   BEQ   .lb_skip@12
    JMP   .switch@25_break
-.lb_skip@11:
+.lb_skip@12:
    JSR   level_edit_change_level
    LDA   DISK_LEVEL_LOC
    LDY   #$3D
@@ -4716,9 +4712,9 @@ format_patch:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@26
+   BEQ   .lb_skip@25
    JMP   .format_patch@await_mark
-.lb_skip@26:
+.lb_skip@25:
 .loop@35_start:
    LDY   #$3A
    LDA   (FP),Y
@@ -4798,9 +4794,9 @@ format_patch:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@25
+   BEQ   .lb_skip@24
    JMP   .format_patch@check_d4
-.lb_skip@25:
+.lb_skip@24:
 .loop@36_start:
    LDY   #$3A
    LDA   (FP),Y
@@ -4879,9 +4875,9 @@ format_patch:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@24
+   BEQ   .lb_skip@23
    JMP   .format_patch@check_d5
-.lb_skip@24:
+.lb_skip@23:
    LDY   #$3A
    LDA   (FP),Y
    LDY   #$34

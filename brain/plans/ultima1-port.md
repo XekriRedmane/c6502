@@ -137,6 +137,27 @@ checks the code (538ce42c). Table: C code 46,925, +8.4% (code +21.1%).
 Running: loop counters to X/Y, page loops and nest merging, jump
 layout and known-flag branches, the inline-argument convention.
 
+### Round 6 analysis (7 Dec 2026)
+
+C:/w/u1loop/analysis6/round6.md, on main at 9d942220: +1.8%, 16 units
+over 5% (intro_show 30.2, out_main 26.5, out_world 24.7, makeindata
+18.3, stuph_draw 17.9, stuph_machine 16.2, out_combat 14.7, engine_boot
+14.2, tm_attack 13.3, twn_main 11.7, engine_text 8.5, gen_main 8.4,
+engine_popups 7.8, stuph_input 7.6, out_places 7.3, intro_actors 6.2).
+The ranked (a) items add up to about 335 bytes in those units and 540
+in all. Only stuph_input and intro_actors reach 5% on (a) alone;
+engine_boot also needs the open `(zp),Y` bases item; out_places needs
+features 1 and 2; engine_text, tm_attack, and twn_main stay over even
+with features; intro_show needs a new form for SCORE_TRACK's data;
+out_world, out_main, out_combat, stuph_machine, stuph_draw, and
+makeindata stay 25 to 140 bytes over with every item named; gen_main
+and engine_popups need their routines read. Agents build PAGE0,
+KNOWN_ZERO, SHIFT_OUT, INC16_TEST in one branch and RET_BR, BOOLMUL,
+JMP_BACK, COMM_MEM, IDX_DEC in another. TAIL_ORDER, TAIL1, HOIST,
+REMAT, SELCONST, IDXREG, BCD_SLOT, and the smaller items wait. The
+(c) change sharing SCORE_TRACK's three duplicated tables saves about
+48 (14 in intro_show, 34 in intro_actors).
+
 ### Round 3 analysis (6 Dec 2026)
 
 C:/w/u1loop/analysis3/round3.md. At a4d2a3a0: +9.6% total, code

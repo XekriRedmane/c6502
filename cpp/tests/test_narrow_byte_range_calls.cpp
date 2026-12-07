@@ -1,22 +1,13 @@
-// The calls of `tac_narrow_byte_range` that the Python unit tests make,
-// each with the function the test gives the pass, the symbols the call
-// read and the SSA names, and what the Python pass returned and
-// changed, which the C++ pass must return and change too. They were
-// recorded by wrapping the Python passes while
-// tests/test_cmp_zero_jump_fold.py, test_and_zero_jump_fold.py,
-// test_lnot_jump_fold.py, test_narrow_byte_bitwise.py,
-// test_narrow_byte_range.py, test_narrow_widened_arith.py,
-// test_flag_compares.py, test_truncate_extend_fold.py, and test_bool.py
-// ran, leaving out each call whose record takes more than 15 KB. They
-// are the calls through the driver that changed their function or the
-// symbols, and every call the tests make of the pass on its own. A test
-// that calls the pass several times gives a case for each distinct
-// call. A static that a synthetic test gives no initial value, which
-// the codec can't read, has a NoInitializer in its place.
+// Calls of `tac_narrow_byte_range`, each with the function given to the
+// pass, the symbols the call read and the SSA names, and what the pass
+// returns and changes. A test that calls the pass several times gives a
+// case for each distinct call. A static with no initial value has a
+// NoInitializer in its place, since the codec can't read a missing one.
 //
-// Cases (3) to (14) of test_bool.TestPrograms.test_asm_sim leave a
-// multiply of an extended constant as it is. The Python pass rewrote it
-// around a new extend on every call, which constant folding undid on
+// The cases named test_bool.TestPrograms.test_asm_sim (3) to (14) leave
+// a multiply of an extended constant as it is. Rewriting it around a
+// new extend on every call would let constant folding undo it on the
+// next round, so the fixed point would never settle.
 // the next round, so the fixed point never settled.
 #include "doctest.h"
 #include "stage_case.h"

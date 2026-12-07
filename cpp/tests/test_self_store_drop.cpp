@@ -1,4 +1,3 @@
-// The tests of tests/test_self_store_drop.py, ported.
 #include "asm_text.h"
 #include "doctest.h"
 #include "passes/self_store_drop.h"

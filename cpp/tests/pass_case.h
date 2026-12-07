@@ -1,5 +1,4 @@
-// A check of one recorded call of a ported pass, for the tests that
-// port a Python pass's unit tests as the calls they make of it.
+// A check of one recorded call of a pass.
 #pragma once
 
 #include <string>

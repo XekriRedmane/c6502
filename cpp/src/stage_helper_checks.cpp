@@ -1,7 +1,6 @@
-// The C++ side of the `tables` and `pseudos` records of
-// tools/capture_helpers.py, the helpers that the code generation passes
-// share. The encoding of each value is `stage_values`'s and
-// `pseudo_values`'s.
+// The checks of the `tables` and `pseudos` records, the helpers that
+// the code generation passes share. The encoding of each value is
+// `stage_values`'s and `pseudo_values`'s.
 #include <exception>
 #include <functional>
 #include <string>

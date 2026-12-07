@@ -1,8 +1,7 @@
-// The tests of tests/test_slot_sharing.py that read a program's `-O`
-// text or a link's errors. They check the values kept in a callee's
-// parameter bytes across calls (the `share` records of the link
-// metadata), parameters at a fixed zero-page address, and register
-// parameters, which get no slot.
+// Tests that read a program's `-O` text or a link's errors. They check
+// the values kept in a callee's parameter bytes across calls (the
+// `share` records of the link metadata), parameters at a fixed
+// zero-page address, and register parameters, which get no slot.
 //
 // Under `-O`, a function whose declaration names no register takes its
 // leading parameters in A and X, and a parameter in a register has no

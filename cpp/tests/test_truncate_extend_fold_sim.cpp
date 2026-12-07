@@ -1,6 +1,6 @@
 // Byte loops compared against `sizeof`, whose extends
 // src/passes/optimization/truncate_extend_fold.h folds, run in both
-// pipelines, from tests/test_truncate_extend_fold.py.
+// pipelines.
 #include "doctest.h"
 #include "sim_case.h"
 

@@ -1,4 +1,3 @@
-// The tests of tests/test_dec_peephole.py, ported.
 #include <string>
 #include <string_view>
 

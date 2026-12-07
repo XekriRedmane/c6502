@@ -1,4 +1,4 @@
-// The disassembler of `objdump.py -d`, which turns an ELF object or
+// The disassembler of `objdump -d`, which turns an ELF object or
 // executable into dasm text.
 //
 // The listing assembles with dasm. Each instruction and data line

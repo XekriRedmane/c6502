@@ -32,8 +32,8 @@ bool is_wrap_space(char c) {
 // The classes of textwrap's `wordsep_re` on a byte: `\w`, `letter`
 // (`[^\d\W]`, a word character that isn't a digit), and `word_punct`
 // (`[\w!"'&.,?]`). A byte of a multibyte UTF-8 character counts as a
-// letter, which Python's Unicode classes give the letters of other
-// alphabets.
+// letter, as the letters of other alphabets are under Unicode's
+// classes.
 bool is_word(char c) {
   const auto u = static_cast<unsigned char>(c);
   return u >= 0x80 || (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') ||
@@ -823,9 +823,9 @@ int terminal_columns() {
 #pragma warning(pop)
 #endif
   if (env != nullptr) {
-    // `int(os.environ['COLUMNS'])`, with spaces around the digits. Python
-    // also takes an underscore between digits, which this reads as no
-    // number. A value it can't read counts as none.
+    // The value is read as an integer with spaces around the digits. An
+    // underscore between digits makes it no number, and a value that
+    // can't be read counts as none.
     std::string s(env);
     const std::size_t first = s.find_first_not_of(" \t\n\r\f\v");
     const std::size_t last = s.find_last_not_of(" \t\n\r\f\v");

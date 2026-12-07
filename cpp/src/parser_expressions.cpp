@@ -1,13 +1,12 @@
-// Part R3 of the parser's descent (parser_descent.h): the expressions
-// and the constants (parser.py:1679-1990, the member accesses of
-// 3352-3363, and the expression actions of 4396-4673).
+// The expressions and the constants of the parser's descent
+// (parser_descent.h).
 //
 // Expressions are parsed by recursive descent on the grammar's levels,
 // from `exp` (the comma operator) down to `atom`. Each binary level is
 // left-associative, so its loop builds the node for `a op b` before it
-// takes the next operator, which is when Lark reduces the rule, since
-// Lark reduces `add_exp PLUS mul_exp` on seeing the token after the
-// `mul_exp`.
+// takes the next operator, which is when an LALR parser reduces the
+// rule, since it reduces `add_exp PLUS mul_exp` on seeing the token
+// after the `mul_exp`.
 #include <algorithm>
 #include <string>
 #include <utility>
@@ -41,12 +40,12 @@ struct Candidate {
   IntType type;
 };
 
-// parser.py's `_CANDIDATES`: for each kind of integer token and base,
-// the types C99 §6.4.4.1p5 tries in order, of which a constant takes
-// the first whose range holds its value. "hex_oct" is hexadecimal,
-// binary, and octal. The lexer doesn't split `LL` out from `L`, so a
-// LONG_INTEGER or ULONG_INTEGER with `ll` in its suffix takes the list
-// of the long long kind (`long_long` here).
+// For each kind of integer token and base, the types C99 §6.4.4.1p5
+// tries in order, of which a constant takes the first whose range holds
+// its value. "hex_oct" is hexadecimal, binary, and octal. The lexer
+// doesn't split `LL` out from `L`, so a LONG_INTEGER or ULONG_INTEGER
+// with `ll` in its suffix takes the list of the long long kind
+// (`long_long` here).
 std::vector<Candidate> candidates(std::string_view kind, bool hex_oct, bool long_long) {
   using T = IntType;
   if (kind == "INTEGER_CONSTANT") {
@@ -145,13 +144,13 @@ int hex_digit(char32_t c) {
   return -1;
 }
 
-// parser.py's `_decode_escapes`: the bytes that the body of a character
-// constant or a string literal stands for, the text between its quotes.
-// A plain character gives the low byte of its code point (the lexer
-// takes only printable ASCII there), and the escapes are C99's: the
-// simple ones, `\x` with one or more hex digits, and `\` with one to
-// three octal digits, each reduced to its low 8 bits, since c6502 has
-// no wide characters. `\u` and `\U` lex, and are rejected here.
+// Returns the bytes that the body of a character constant or a string
+// literal stands for, the text between its quotes. A plain character
+// gives the low byte of its code point (the lexer takes only printable
+// ASCII there), and the escapes are C99's: the simple ones, `\x` with
+// one or more hex digits, and `\` with one to three octal digits, each
+// reduced to its low 8 bits, since c6502 has no wide characters. `\u`
+// and `\U` lex, and are rejected here.
 std::vector<unsigned char> decode_escapes(std::string_view body_utf8) {
   const std::u32string body = lark::decode_utf8(body_utf8);
   std::vector<unsigned char> out;
@@ -219,11 +218,10 @@ std::string_view literal_body(std::string_view text) {
   return text.substr(1, text.size() - 2);
 }
 
-// parser.py's `_decode_char_constant`: the value of a character
-// constant, which is an `int` (C99 §6.4.4.4p10) and rides as a
-// `ConstInt`. A constant of more than one character has an
-// implementation-defined value, and c6502 rejects it rather than pick
-// an encoding.
+// Returns the value of a character constant, which is an `int` (C99
+// §6.4.4.4p10) and rides as a `ConstInt`. A constant of more than one
+// character has an implementation-defined value, and c6502 rejects it
+// rather than pick an encoding.
 asdl::Int decode_char_constant(const lark::Token& token) {
   const std::vector<unsigned char> decoded = decode_escapes(literal_body(token.value));
   if (decoded.size() != 1) {
@@ -236,7 +234,7 @@ asdl::Int decode_char_constant(const lark::Token& token) {
 }  // namespace
 
 IntegerToken Descent::parse_integer_token(std::string_view text) {
-  // The lexer has already checked the spelling (pp_numbers.py). Digit
+  // The lexer has already checked the spelling (pp_numbers.h). Digit
   // separators (C23 §6.4.4.2p2) are ignored, and binary constants take
   // the type list of octal and hexadecimal ones.
   IntegerToken out;
@@ -251,12 +249,11 @@ IntegerToken Descent::parse_integer_token(std::string_view text) {
 }
 
 Exp Descent::constant_exp_of(const lark::Token& token) {
-  // parser.py's `_const_for_token`, the action of `const`. An integer
-  // literal takes the first type of its list whose range holds its
-  // value (C99 §6.4.4.1p5), and a floating literal the type its suffix
-  // names (§6.4.4.2). `true` and `false` are constants of type `bool`,
-  // and `nullptr` a null pointer constant of type `nullptr_t` (C23
-  // §6.4.4.6).
+  // The action of `const`. An integer literal takes the first type of
+  // its list whose range holds its value (C99 §6.4.4.1p5), and a
+  // floating literal the type its suffix names (§6.4.4.2). `true` and
+  // `false` are constants of type `bool`, and `nullptr` a null pointer
+  // constant of type `nullptr_t` (C23 §6.4.4.6).
   ir::Type_const c = action("const", [&]() -> ir::Type_const {
     const std::string& text = token.value;
     const int k = token.type;
@@ -694,9 +691,9 @@ Exp Descent::parse_atom() {
   }
   if (k == t.STRING_LITERAL) {
     // Adjacent string literals are joined (C99 §6.4.5p5) into one
-    // String, each byte a code point, as Python decodes the bytes as
-    // Latin-1. The null terminator is added in the layout of static
-    // storage, which keeps it out of the join.
+    // String, each byte a code point, as a Latin-1 decoding of the
+    // bytes gives them. The null terminator is added in the layout of
+    // static storage, which keeps it out of the join.
     std::vector<lark::Token> tokens;
     while (at(t.STRING_LITERAL)) {
       tokens.push_back(take());

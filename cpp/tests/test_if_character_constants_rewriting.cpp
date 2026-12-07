@@ -1,9 +1,6 @@
-// tests/test_if_character_constants.py's TestRewriting, ported by hand to
-// `preprocessor::without_named_escapes`, the C++ form of
-// preprocessor.py's `_without_named_escapes`. The preprocessor's stderr
-// for the constant whose `\x` fails to decode, which the second Python
-// test also checked, is a recorded call in
-// test_if_character_constants_calls.cpp.
+// Tests of `preprocessor::without_named_escapes`. The preprocessor's
+// stderr for the constant whose `\x` fails to decode is a recorded call
+// in test_if_character_constants_calls.cpp.
 #include <string>
 #include <utility>
 #include <vector>

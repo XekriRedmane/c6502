@@ -1,8 +1,6 @@
-// Part R3 of the parser's descent (parser_descent.h): the statements,
-// blocks, initializers, designators, and compound literals
-// (parser.py:3452-3505, 3607-3716, and the statement actions of
-// 4170-4395). The expressions and constants are in
-// parser_expressions.cpp.
+// The statements, blocks, initializers, designators, and compound
+// literals of the parser's descent (parser_descent.h). The expressions
+// and constants are in parser_expressions.cpp.
 //
 // Loop and switch labels are made by loop_labeling, which runs after
 // identifier resolution, so the parser leaves them empty, and a
@@ -322,9 +320,9 @@ std::vector<Exp> Descent::parse_braced_items() {
 }
 
 Exp Descent::parse_init_item() {
-  // `designator+ ASSIGN initializer -> designation`, an item of a braced
-  // list with designators (C23 §6.7.11p1). The designators stay in
-  // source order, and passes/designators.py works out which subobject
+  // `designator+ ASSIGN initializer -> designation`, an item of a
+  // braced list with designators (C23 §6.7.11p1). The designators stay
+  // in source order, and passes/designators.h works out which subobject
   // they name.
   if (!at(t.LBRACKET) && !at(t.DOT)) {
     return parse_initializer();
@@ -333,7 +331,7 @@ Exp Descent::parse_init_item() {
   while (at(t.LBRACKET) || at(t.DOT)) {
     if (at(t.DOT)) {
       // `.identifier`. The struct or union it names a member of is
-      // known only once the list's type is, so passes/designators.py
+      // known only once the list's type is, so passes/designators.h
       // checks the name.
       take();
       const lark::Token name = expect(t.IDENTIFIER);
@@ -346,7 +344,7 @@ Exp Descent::parse_init_item() {
     // `[constant-expression]`. The index is an integer constant
     // expression (C23 §6.7.11p6), folded as an array size is, so an
     // enumeration constant or a `constexpr` object works. Whether it's
-    // in range depends on the array's type, which passes/designators.py
+    // in range depends on the array's type, which passes/designators.h
     // checks.
     designators.push_back(action("index_designator", [&]() -> ir::Type_designator {
       asdl::Int index = 0;

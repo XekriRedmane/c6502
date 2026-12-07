@@ -1,11 +1,8 @@
-// The syntax errors of the parse, recorded from Python: for each
-// distinct message that the Python tests and the corpus get from Lark
-// (with parser.py's rewording) or from the lexer's check of a number,
-// the shortest source that gives it, with the tokens Python's parser
-// was fed and the positions of the identifiers its scopes named as
-// typedefs (tools/capture_parser_tokens.py). Then the distinct
-// LexErrors of lexer.py's `tokenize`. Recorded by a script from the
-// records of `parse_tokens` and `tokenize`.
+// The syntax errors of the parse: for each distinct message of the LALR
+// parser or of the lexer's check of a number, the shortest source that
+// gives it, with the tokens the parser is fed and the positions of the
+// identifiers its scopes name as typedefs. Then the distinct LexErrors
+// of `tokenize`.
 #include <string>
 #include <vector>
 

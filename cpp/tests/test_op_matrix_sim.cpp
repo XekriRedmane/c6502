@@ -1,5 +1,5 @@
 // The assignment operators over every integer type, storage class, and
-// way of using the result, from test_op_matrix_sim.py.
+// way of using the result.
 //
 // Each case is one small function that applies one operator to one
 // object and uses the result one way:
@@ -81,8 +81,8 @@ constexpr int kZpBudget = 80;
 // is at most 253 bytes.
 constexpr int kResultBudget = 160;
 constexpr int kShards = 8;
-// The number of programs and a CRC-32 of their sources concatenated, as
-// test_op_matrix_sim.py's generator gave them on 27 Nov 2026.
+// The number of programs and a CRC-32 of their sources concatenated,
+// which pin the generator's output.
 constexpr std::size_t kOpMatrixPrograms = 88;
 constexpr std::uint32_t kOpMatrixCrc = 0x9854DDA3;
 

@@ -1,5 +1,5 @@
 // Builds the asm programs of the pass tests from the dump format
-// (ir_dump.py), which is shorter to write and to read than the IR's
+// (src/asdl/runtime.h), which is shorter to write and to read than the IR's
 // designated initializers, and gives a test's failure as the dumps of
 // the instructions.
 #pragma once

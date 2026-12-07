@@ -1,5 +1,4 @@
-// The tests of tests/test_type_checking.py that compiled a program
-// through `--tac`.
+// Tests of the type checker that compile a program through `--tac`.
 #include <string>
 
 #include "compile_case.h"

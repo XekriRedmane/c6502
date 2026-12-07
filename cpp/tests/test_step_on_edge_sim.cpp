@@ -1,6 +1,5 @@
-// The simulator tests of tests/test_step_on_edge.py: loops whose step
-// src/passes/optimization/step_on_edge.h moves onto an edge store the
-// bytes computed here in both pipelines.
+// Loops whose step src/passes/optimization/step_on_edge.h moves onto an
+// edge store the bytes computed here in both pipelines.
 #include <cstdint>
 #include <string>
 #include <tuple>
@@ -78,8 +77,7 @@ TEST_CASE("step_on_edge: runs") {
       CHECK(got == want);
     }
   }
-  // zlib's CRC-32 of the 5 programs tests/test_step_on_edge.py ran, on
-  // 27 Nov 2026.
+  // zlib's CRC-32 of the 5 programs, which pins their sources.
   CHECK(sim::cpu_run::crc32(all) == 0xD4B90902u);
 }
 

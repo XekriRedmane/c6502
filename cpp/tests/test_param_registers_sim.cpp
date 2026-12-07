@@ -1,8 +1,7 @@
 // Parameters that arrive in named registers (`[[c6502::in_y]]`, the
-// pairs such as `in_xy`) and positional `register` parameters, run in the
-// simulator in both pipelines, from tests/test_param_registers.py. The
-// fixed-address routines are stand-ins written into memory before the
-// run.
+// pairs such as `in_xy`) and positional `register` parameters, run in
+// the simulator in both pipelines. The fixed-address routines are
+// stand-ins written into memory before the run.
 #include <cstdint>
 #include <optional>
 #include <string>

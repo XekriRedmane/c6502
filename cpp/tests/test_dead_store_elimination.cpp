@@ -1,11 +1,7 @@
-// The recorded calls of `tac_eliminate_dead_stores`, the C++ port of
-// passes/optimization/dead_store_elimination.py, with what the Python
-// pass returned. They were recorded with the capture harness's wrappers
-// while tests/test_dead_store_elimination.py ran, through the TAC
-// optimizer's driver and through the Python entry points that the tests
-// call directly. They are every call of an entry point on the tests'
-// synthetic TAC and every call through the driver that changed the
-// function.
+// The recorded calls of `tac_eliminate_dead_stores`, with what the pass
+// returns and the changes it makes to the symbols. They are calls
+// through the TAC optimizer's driver and calls of the pass's entry
+// points on synthetic TAC.
 #include "doctest.h"
 #include "stage_case.h"
 

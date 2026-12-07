@@ -47,7 +47,7 @@ std::int64_t asr(std::int64_t v, std::int64_t n, int bits) {
   return wrap(to_signed(v, bits) >> std::min<std::int64_t>(n, bits - 1), bits);
 }
 
-// Python's `//` and `%`, for a divisor that is positive.
+// Floor division and its remainder, for a divisor that is positive.
 std::int64_t floordiv(std::int64_t a, std::int64_t b) { return a / b - ((a % b != 0) && ((a < 0) != (b < 0))); }
 std::int64_t pymod(std::int64_t a, std::int64_t b) { return a - b * floordiv(a, b); }
 
@@ -238,9 +238,8 @@ void check_cases(Pipeline pipeline) {
 }  // namespace
 
 TEST_CASE("byte_arith_sim: the generator writes the programs the Python one wrote") {
-  // The count and the CRC-32 of the programs concatenated, from
-  // tests/test_byte_arith_sim.py's `_program` over `_CASES` on 27 Nov
-  // 2026.
+  // The count and the CRC-32 of the programs concatenated, which pin
+  // their sources.
   std::string all;
   std::size_t n = 0;
   for (const Case& c : cases()) {

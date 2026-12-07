@@ -1,8 +1,7 @@
-// The tests of tests/test_linker_script.py that compile a whole
-// program. They check each item's section in the `-S` text, the
-// errors of `[[c6502::section("name")]]`, links laid out by a script
-// and the errors of a script or an origin that doesn't fit, a
-// function that falls into another unit's, and the renaming of
+// Tests that compile a whole program. They check each item's section in
+// the `-S` text, the errors of `[[c6502::section("name")]]`, links laid
+// out by a script and the errors of a script or an origin that doesn't
+// fit, a function that falls into another unit's, and the renaming of
 // internal names that two units share.
 #include <map>
 #include <optional>
@@ -20,8 +19,8 @@ namespace {
 
 namespace suite = c6502::suite;
 
-// Returns whether Python's `re.search(pattern, text)` finds a match,
-// for an ASCII `text`.
+// Returns whether the regular expression `pattern` matches somewhere in
+// the ASCII `text`.
 bool py_search(std::string_view pattern, std::string_view text) {
   const c6502::py_regex::Regex re(pattern);
   const std::u32string t(text.begin(), text.end());

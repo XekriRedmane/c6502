@@ -1,5 +1,5 @@
 // A matcher for regular expressions with the syntax and semantics of
-// Python 3.11's `re` module, for the patterns of c99.lark's terminals,
+// Python 3.11's `re` module, for the patterns of the C grammar's terminals,
 // which Lark's lexer runs with `re`, and for the pattern of the
 // preprocessor's `--passthru-includes`, which pcpp compiles with
 // `re.compile(pattern)` and matches against the text of an `#include`
@@ -16,7 +16,7 @@
 // parses a pattern as `re._parser` does, with its errors and their
 // positions, and matches it as `_sre` does.
 //
-// The parser is a port of `re._parser` (sre_parse), and an invalid
+// The parser follows `re._parser` (sre_parse), and an invalid
 // pattern throws `Error` with the class and message Python raises, such
 // as `re.error` with "missing ), unterminated subpattern at position 0".
 // The matcher takes everything Python's parser accepts except what
@@ -62,7 +62,7 @@ struct Error : std::exception {
 // whose failed iteration Python 3.11's matcher goes on from wherever
 // that iteration's last step left its position. They are also a group
 // name with a non-ASCII character, for which `str.isidentifier` reads
-// tables the port doesn't carry, and a class that makes Python print a
+// tables py_regex doesn't carry, and a class that makes Python print a
 // FutureWarning on stderr (`[[`, `--`, `&&`, `~~`, or `||` in a class).
 // `message` names the construct, as "py_regex doesn't take a
 // backreference".

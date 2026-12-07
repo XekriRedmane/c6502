@@ -1,5 +1,4 @@
-// The tests of `element_in_place` in tests/test_element_rmw.py
-// (TestElementInPlace), ported.
+// Tests of `element_in_place`.
 #include <memory>
 #include <vector>
 

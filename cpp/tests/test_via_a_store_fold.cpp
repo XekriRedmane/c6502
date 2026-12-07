@@ -1,5 +1,4 @@
-// The tests of tests/test_via_a_store_fold.py of `apply_via_a_store_fold`,
-// ported. Those of `apply_copy_through_index` go with its port.
+// Tests of `apply_via_a_store_fold`.
 #include <string>
 
 #include "asm_text.h"

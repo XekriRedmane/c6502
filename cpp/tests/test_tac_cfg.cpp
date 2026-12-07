@@ -1,6 +1,7 @@
-// Tests of the parts of the TAC CFG (src/passes/optimization/cfg.*) that
-// the recorded cases of tests/test_cfg.py don't reach: flattening a
-// graph back into a function, and a jump to a label no block has.
+// Tests of the parts of the TAC CFG (src/passes/optimization/cfg.*)
+// that the recorded cases of test_tac_cfg_cases.cpp don't reach:
+// flattening a graph back into a function, and a jump to a label no
+// block has.
 #include <cstddef>
 #include <string>
 
@@ -81,9 +82,9 @@ TEST_CASE("build_cfg rejects a jump to a label no block starts with") {
   CHECK_THROWS_AS(cfg::build_cfg(fn), c6502::InternalError);
 }
 
-// tests/test_cfg.py's two tests of `cfg_to_function`, ported by hand in
-// step 8 (group G7), since the recorded cases of tac_cfg_case.h check
-// only the graph that `build_cfg` gives for their functions.
+// Tests of `cfg_to_function`, since the recorded cases of
+// tac_cfg_case.h check only the graph that `build_cfg` gives for their
+// functions.
 TEST_CASE("cfg_to_function: TestCFGToFunction::test_round_trip") {
   // Building a CFG and flattening it at once gives the same function,
   // with its name, parameters, and linkage.

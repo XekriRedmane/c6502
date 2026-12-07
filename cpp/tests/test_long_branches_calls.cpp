@@ -1,9 +1,6 @@
-// The calls that the tests of tests/test_long_branches.py made of the asm passes,
-// code generation's stage calls, and emission, each with what the
-// Python function returned or raised, which the C++ port must
-// return or raise too. tools/record_test_calls.py recorded them
-// while the Python tests ran, before they were removed. A call
-// that another C++ case already checks isn't repeated here.
+// Calls of the asm passes, code generation's stage calls, and
+// emission, each with what the function returns or raises. A call
+// that another case already checks isn't repeated here.
 #include "doctest.h"
 #include "record_case.h"
 
@@ -384,10 +381,9 @@ TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_static_
       "])\n");
 }
 
-// Python raises ValueError for a branch out of its function, which no
-// program of C can make, and the C++ port throws InternalError, which
-// the record holds as AssertionError, since both stand for a bug in the
-// compiler that compile.py reports with its traceback.
+// A branch out of its function, which no program of C can make, throws
+// InternalError, which the record holds as AssertionError, since it
+// stands for a bug in the compiler.
 TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_unknown_target_raises (call 1)") {
   c6502::testing::check_record(
       "c6502-capture 2\n"

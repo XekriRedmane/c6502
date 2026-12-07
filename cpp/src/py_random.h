@@ -1,10 +1,9 @@
-// CPython 3.11's `random.Random`, so that a C++ port of code that draws
-// from it (the fuzzers, and the tests that pick their operands at
-// random) draws the same values from the same seed. The generator is
-// MT19937 seeded with `init_by_array`, as CPython's _randommodule.c
-// seeds it, and the methods follow Lib/random.py. cpp/tests/frozen/
-// py_random.txt holds CPython's own results, which
-// cpp/tests/test_py_random.cpp compares with these.
+// CPython 3.11's `random.Random`, so that the fuzzers and the tests
+// that pick their operands at random draw the values CPython draws from
+// the same seed. The generator is MT19937 seeded with `init_by_array`,
+// as CPython's _randommodule.c seeds it, and the methods follow
+// Lib/random.py. cpp/tests/frozen/py_random.txt holds CPython's own
+// results, which cpp/tests/test_py_random.cpp compares with these.
 #pragma once
 
 #include <array>

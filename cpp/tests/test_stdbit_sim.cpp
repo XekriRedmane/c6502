@@ -1,8 +1,8 @@
-// <stdbit.h> run in the simulator, from tests/test_stdbit.py: the
-// functions a program reaches through their addresses, one unit's and
-// two linked units', and every function in its type-generic form and its
-// form with a suffix on all 256 values of an `unsigned char` and a sweep
-// of edge and random values of the wider types, in both pipelines.
+// <stdbit.h> run in the simulator: the functions a program reaches
+// through their addresses, one unit's and two linked units', and every
+// function in its type-generic form and its form with a suffix on all
+// 256 values of an `unsigned char` and a sweep of edge and random
+// values of the wider types, in both pipelines.
 #include <cstdint>
 #include <set>
 #include <string>
@@ -130,12 +130,11 @@ std::string program(const char* suffix, const std::string& tname, const std::vec
   return out + "\n";
 }
 
-// What tests/test_stdbit.py's generator gave on 27 Nov 2026 for each
-// type: the number of values, the number of programs, and the CRC-32s
-// of the programs' sources concatenated, of the values joined by
-// commas, and of the results of `builtin_functions.stdbit` for each
-// operation in order, each result followed by a comma and each
-// operation's by a newline.
+// What the generator gives for each type: the number of values, the
+// number of programs, and the CRC-32s of the programs' sources
+// concatenated, of the values joined by commas, and of the results of
+// `builtin_functions::stdbit` for each operation in order, each result
+// followed by a comma and each operation's by a newline.
 struct Frozen {
   std::size_t values;
   std::size_t programs;

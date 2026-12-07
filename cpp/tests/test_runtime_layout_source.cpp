@@ -1,8 +1,7 @@
-// The tests of tests/test_runtime_layout.py that read a program's `-S`
-// text or a link's symbols. They check where SSP, FP, HARGS, and DPTR
-// go when the program reserves bytes of the classic layout, how HARGS
-// is sized, the EQU lines that bind them, and the layout a link
-// chooses for the whole program.
+// Tests that read a program's `-S` text or a link's symbols. They check
+// where SSP, FP, HARGS, and DPTR go when the program reserves bytes of
+// the classic layout, how HARGS is sized, the EQU lines that bind them,
+// and the layout a link chooses for the whole program.
 #include <cstdint>
 #include <map>
 #include <set>
@@ -43,8 +42,7 @@ Equs equ(const std::string& asm_text) {
   return out;
 }
 
-// The layout the EQU lines give, with HARGS 32 bytes long, as Python's
-// `RuntimeLayout(ssp=..., fp=..., hargs=..., dptr=...)` makes it.
+// The layout the EQU lines give, with HARGS 32 bytes long.
 RuntimeLayout layout_of(const std::string& asm_text) {
   const Equs e = equ(asm_text);
   RuntimeLayout l;

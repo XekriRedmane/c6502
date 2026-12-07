@@ -1,7 +1,6 @@
-// The tests of tests/test_leaf_zp_abi.py that read compile.py's `-S -O`
-// output: a `[[c6502::zp_abi]]` leaf has no soft-stack frame, its
-// callers write its arguments to its slots, and a zp_abi function on a
-// call-graph cycle is rejected.
+// Under `-S -O`, a `[[c6502::zp_abi]]` leaf has no soft-stack frame,
+// its callers write its arguments to its slots, and a zp_abi function
+// on a call-graph cycle is rejected.
 #include <string>
 
 #include "compile_case.h"

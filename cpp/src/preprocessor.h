@@ -1,6 +1,6 @@
-// preprocessor.py: c6502's C preprocessor, pcpp 1.30 configured as pcpp's
-// own command line (pcpp/pcmd.py) configures it, with the hooks that
-// make it follow C23.
+// c6502's C preprocessor, pcpp 1.30 configured as pcpp's own command
+// line (pcpp/pcmd.py) configures it, with the hooks that make it follow
+// C23.
 //
 // `preprocess(source, argv, filename)` takes the flags of pcpp's command
 // line, except `-o` and the inputs, and `--line-directive` suppresses
@@ -29,11 +29,11 @@
 //
 // pcpp's `--debug` log goes to the host's `write_debug_log`, which the
 // native host writes to `pcpp_debug.log` in the current directory, at
-// the end of the call, whether or not it throws, as
-// `CompilePreprocessor.run` closes it. `--time` and `--filetimes` give
-// the report with the times the C++ measures. `--passthru-includes` compiles and matches its pattern
-// with py_regex, which follows Python's `re`, and a pattern py_regex
-// doesn't take throws CompileError("NotImplementedError", ...).
+// the end of the call, whether or not it throws. `--time` and
+// `--filetimes` give the report with the times measured here.
+// `--passthru-includes` compiles and matches its pattern with py_regex,
+// which follows Python's `re`, and a pattern py_regex doesn't take
+// throws CompileError("NotImplementedError", ...).
 #pragma once
 
 #include <optional>
@@ -86,15 +86,13 @@ struct Output {
   std::string stderr_text;
 };
 
-// Preprocesses `source`, as `preprocessor.preprocess(source, argv,
-// filename)` does. `filename` is the file `source` came from, if any:
-// a quoted `#include "x.h"` looks in its directory first (C99
+// Preprocesses `source`. `filename` is the file `source` came from, if
+// any: a quoted `#include "x.h"` looks in its directory first (C99
 // §6.10.2.3), and messages name it. `include_dir` is the directory of
-// c6502's own headers (preprocessor.py's `_BUNDLED_INCLUDE_DIR`), which
-// is searched after the `-I` paths when it exists. Throws
-// CompileError("PreprocessorError", ...) for a `#pragma c6502` line or an
-// invalid number in an `#if`, and CompileError of the Python type for
-// any other exception Python raises. The `_Bool` warnings go to
+// c6502's own headers, which is searched after the `-I` paths when it
+// exists. Throws CompileError("PreprocessorError", ...) for a `#pragma
+// c6502` line or an invalid number in an `#if`, and CompileError of
+// pcpp's error class for any other error. The `_Bool` warnings go to
 // `diagnostics::warn`, and `out_stderr` gets the text of `stderr_text`
 // even when this throws.
 Output preprocess(const std::string& source, const std::vector<std::string>& argv,
@@ -103,9 +101,8 @@ Output preprocess(const std::string& source, const std::vector<std::string>& arg
 
 // Returns the spelling of the character constant `spelling` that
 // `preprocess` gives pcpp's evaluator in an `#if`, so that it reads
-// `\N` as no escape (preprocessor.py's `_without_named_escapes`). The
-// .cpp's comment gives the rule. tests/test_if_character_constants.cpp
-// calls it.
+// `\N` as no escape. The .cpp's comment gives the rule.
+// tests/test_if_character_constants_rewriting.cpp calls it.
 std::string without_named_escapes(const std::string& spelling);
 
 }  // namespace c6502::preprocessor

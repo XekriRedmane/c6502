@@ -1,5 +1,4 @@
-// A function returning a pointer returns it in A and X, from
-// tests/test_pointer_return.py.
+// A function returning a pointer returns it in A and X.
 #include <stdexcept>
 #include <string>
 

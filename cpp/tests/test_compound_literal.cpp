@@ -1,4 +1,4 @@
-// tests/test_compound_literal.py's programs on the TAC interpreter.
+// Programs of compound literals on the TAC interpreter.
 #include <string>
 #include <vector>
 

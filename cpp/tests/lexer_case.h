@@ -14,11 +14,11 @@
 
 namespace c6502::testing {
 
-// Checks that the C++ lexer gives `source` the tokens Python gave, as
+// Checks that the lexer gives `source` the tokens `expected` holds, as
 // the lines `format_tokens` writes (`<line>:<col>`, tab, kind, tab,
 // value), or, when `is_error` is set, that it raises the error whose
 // `{"type": ..., "message": ...}` JSON `expected` holds, with the same
-// Python class and message.
+// class and message.
 inline void check_tokens(const std::string& source, const std::string& expected,
                          bool is_error) {
   INFO("source: ", source);

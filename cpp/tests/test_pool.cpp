@@ -1,7 +1,6 @@
-// tests/test_pool.py's tests of the zero-page pool
-// (src/passes/optimization/pool.h), ported by hand in step 8 (group G7),
-// one case per Python test. Python's `range` has a length, which here
-// is `stop - start`, since every range of a pool has a step of 1.
+// Tests of the zero-page pool (src/passes/optimization/pool.h). A
+// range's length is `stop - start`, since every range of a pool has a
+// step of 1.
 #include <stdexcept>
 
 #include "doctest.h"

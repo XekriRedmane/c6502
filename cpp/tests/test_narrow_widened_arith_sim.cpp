@@ -1,6 +1,6 @@
 // Programs whose widened byte arithmetic
 // src/passes/optimization/narrow_widened_arith.h narrows, run in both
-// pipelines, from tests/test_narrow_widened_arith.py.
+// pipelines.
 #include <cstdint>
 #include <string>
 #include <vector>

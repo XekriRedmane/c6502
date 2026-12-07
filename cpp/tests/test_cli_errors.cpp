@@ -1,7 +1,6 @@
-// The tests of tests/test_cli_errors.py: compile.py reports a problem
-// with the program as one line, `<file>: error: <message>`, with exit
-// status 1 and no internal error, and an input that can't be read the
-// same way.
+// The compiler reports a problem with the program as one line, `<file>:
+// error: <message>`, with exit status 1 and no internal error, and an
+// input that can't be read the same way.
 #include <string>
 #include <utility>
 #include <vector>
@@ -13,8 +12,8 @@ namespace {
 
 namespace suite = c6502::suite;
 
-// Runs `compile.py - -S <flags>` on `src` and returns the status and
-// stderr.
+// Runs `c6502cpp compile - -S <flags>` on `src` and returns the status
+// and stderr.
 std::pair<long long, std::string> compile_s(const std::string& src,
                                             const std::vector<std::string>& flags = {}) {
   std::vector<std::string> argv{"c6502", "-", "-S"};

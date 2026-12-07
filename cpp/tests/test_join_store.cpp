@@ -1,4 +1,3 @@
-// The tests of tests/test_join_store.py, ported.
 #include <string>
 
 #include "asm_text.h"

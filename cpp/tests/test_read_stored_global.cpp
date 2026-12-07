@@ -1,16 +1,10 @@
-// The recorded calls of `tac_read_stored_globals`, the C++ port of
-// passes/optimization/read_stored_global.py, with what the Python pass
-// returned. They were recorded with the capture harness's wrappers
-// while tests/test_read_stored_global.py ran, through the TAC
-// optimizer's driver and through the Python entry points that the tests
-// call directly. They are every call of an entry point on the tests'
-// synthetic TAC and every call through the driver that changed the
-// function. The cases after them are eight calls of the whole corpus
-// (tools/capture_passes.py) that changed the function and are the
-// smallest, since few corpus calls do. Some tests give a symbol a
-// `StaticAttr` with no initial value, which the harness's codec can't
-// carry, so those records have a `NoInitializer` in its place, which
-// the pass doesn't read.
+// The recorded calls of `tac_read_stored_globals`, with what the pass
+// returns and the changes it makes to the symbols. They are calls
+// through the TAC optimizer's driver and calls of the pass's entry
+// points on synthetic TAC. The cases after them are the eight smallest
+// calls of the corpus that change the function, since few corpus calls
+// do. Some cases give a symbol a `StaticAttr` whose initial value is
+// the `NoInitializer` that the pass doesn't read.
 #include "doctest.h"
 #include "stage_case.h"
 

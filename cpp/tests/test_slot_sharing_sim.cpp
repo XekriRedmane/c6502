@@ -1,9 +1,8 @@
 // Values kept in a callee's parameter bytes across calls
 // (src/passes/slot_sharing.h), parameters at a fixed zero-page address
 // (`zeropage(addr)` on a parameter), and register parameters, each
-// checked in the `-O` text and run in both pipelines, from
-// tests/test_slot_sharing.py. Two of the programs are linked from two
-// units.
+// checked in the `-O` text and run in both pipelines. Two of the
+// programs are linked from two units.
 //
 // Under -O, a function whose declaration names no register takes its
 // leading parameters in A and X, and a parameter in a register has no
@@ -217,8 +216,7 @@ unsigned char data[4] = {1, 2, 3, 4};
 int main(void) { return sum(data, 4) + sum(data + 1, 2); }
 )c";
 
-// The programs of the Python module's `TestShares` and `TestAcrossUnits`
-// ran with inlining off.
+// Runs `src` with inlining off.
 void check_runs_no_inlining(const std::string& src, std::int64_t want) {
   for (const Pipeline pipeline : kBothPipelines) {
     INFO("pipeline=" << pipeline);

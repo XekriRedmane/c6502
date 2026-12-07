@@ -1,4 +1,4 @@
-// tests/test_designated_init.py's program on the TAC interpreter. It
+// A program of designated initializers on the TAC interpreter. It
 // returns 0 when every byte of every designated object is right.
 #include <string>
 

@@ -1,8 +1,8 @@
 // Struct members reached through pointers, run in the simulator in both
-// pipelines, from tests/test_pointer_member_access.py: wide stores and
-// loads through a pointer, a node that holds its own address, a compound
-// assignment with a call, the choice of a member's offset, a member
-// compare, and `&p[n - 1]` with its other products.
+// pipelines: wide stores and loads through a pointer, a node that holds
+// its own address, a compound assignment with a call, the choice of a
+// member's offset, a member compare, and `&p[n - 1]` with its other
+// products.
 #include <string>
 #include <vector>
 
@@ -144,8 +144,7 @@ TEST_CASE("pointer_member_access sim: an index minus one") {
     all += src;
     check_runs(src, expected & 0xFFFF);
   }
-  // The CRC-32 of the four programs tests/test_pointer_member_access.py
-  // generated on 27 Nov 2026.
+  // The CRC-32 of the four programs, which pins their sources.
   CHECK(sim::cpu_run::crc32(all) == 0x202f58aau);
 }
 

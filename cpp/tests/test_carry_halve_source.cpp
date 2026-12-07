@@ -1,4 +1,4 @@
-// The `-S -O` text of tests/test_carry_halve.py's program.
+// The `-S -O` text of a program that the carry-halve pass changes.
 #include <string>
 
 #include "compile_case.h"

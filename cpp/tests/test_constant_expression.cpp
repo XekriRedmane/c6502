@@ -1,7 +1,6 @@
-// The calls of the constant-expression evaluator that the
-// Python unit tests make (tests/test_constant_expression.py), each
-// recorded with Python's result: the expression's dump, and the value
-// with the type's repr, or the message of the ConstantExpressionError.
+// Recorded calls of the constant-expression evaluator, each with the
+// expression's dump, and the value with the type's repr, or the message
+// of the ConstantExpressionError.
 #include <optional>
 #include <string>
 #include <utility>
@@ -76,10 +75,10 @@ TEST_CASE("constant_expression gives Python's results on the unit tests' calls")
 }
 
 TEST_CASE("sizeof of a string literal counts its code points and the null") {
-  // Python's type checker gives a string literal it checks a
-  // `data_type` of `char[N+1]`, an attribute the C++ `String` can't
-  // hold, so the evaluator computes the size. The string's text holds
-  // the code point U+00E9 in two bytes of UTF-8, which count as one.
+  // The type checker gives a string literal a `data_type` of
+  // `char[N+1]`, an attribute the `String` node can't hold, so the
+  // evaluator computes the size. The string's text holds the code point
+  // U+00E9 in two bytes of UTF-8, which count as one.
   using namespace c6502;
   const auto exp = asdl::load<c99_ast::Type_exp>(R"(SizeOfExp(String("ab\xe9") UInt))");
   const auto [value, type] = ce::evaluate_integer_constant_expression(exp);

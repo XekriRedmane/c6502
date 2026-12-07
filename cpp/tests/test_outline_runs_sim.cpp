@@ -1,7 +1,6 @@
-// The simulator tests of tests/test_outline_runs.py: a program whose
-// repeated run of instructions src/passes/outline_runs.h moves into a
-// function of its own runs in both pipelines, compiled on its own and
-// linked.
+// A program whose repeated run of instructions
+// src/passes/outline_runs.h moves into a function of its own runs in
+// both pipelines, compiled on its own and linked.
 #include <cstdint>
 #include <string>
 #include <tuple>

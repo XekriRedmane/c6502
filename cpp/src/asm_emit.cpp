@@ -152,8 +152,8 @@ std::string repr_reg(const ir::Type_reg& r) {
   return "?";
 }
 
-// Returns Python's `repr` of an asm2 operand, for the messages that
-// quote one.
+// Returns the `repr` of an asm2 operand, for the messages that quote
+// one.
 std::string repr(const ir::Type_operand& op) {
   using pyrepr::integer;
   using pyrepr::string;
@@ -1466,8 +1466,8 @@ std::string emit_program(const asm2_ast::Program& prog, const passes::RuntimeLay
     joined.insert(joined.end(), std::make_move_iterator(chunk.begin()),
                   std::make_move_iterator(chunk.end()));
   }
-  // The `LDY #imm` lines that repeat or step what Y holds are dropped or
-  // shortened (passes/y_peephole.py).
+  // The `LDY #imm` lines that repeat or step what Y holds are dropped
+  // or shortened (passes/y_peephole.h).
   joined = passes::apply_y_peephole(joined);
   std::string text;
   for (std::size_t i = 0; i < joined.size(); ++i) {

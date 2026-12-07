@@ -1,5 +1,4 @@
-// The tests of tests/test_bool.py that read the `-S` text or run the
-// TAC interpreter.
+// Tests of `bool` that read the `-S` text or run the TAC interpreter.
 #include <sstream>
 #include <stdexcept>
 #include <string>

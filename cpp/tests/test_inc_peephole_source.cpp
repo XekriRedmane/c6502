@@ -1,4 +1,4 @@
-// The `-S -O` text of tests/test_inc_peephole.py's 16-bit loop counter.
+// The `-S -O` text of a 16-bit loop counter.
 #include <string>
 
 #include "compile_case.h"

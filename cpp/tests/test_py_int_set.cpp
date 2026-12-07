@@ -1,5 +1,5 @@
-// Tests of PyIntSet's order. Each expected order is what CPython 3.11.3
-// printed for a set built by adding the keys in the order given.
+// Tests of PyIntSet's order. Each expected order is CPython 3.11.3's
+// for a set built by adding the keys in the order given.
 #include <cstdint>
 #include <vector>
 

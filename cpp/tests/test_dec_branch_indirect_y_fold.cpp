@@ -1,5 +1,4 @@
-// Tests of dec_branch_indirect_y_fold, which has no Python unit tests of
-// its own.
+// Tests of dec_branch_indirect_y_fold.
 #include <string>
 
 #include "asm_text.h"

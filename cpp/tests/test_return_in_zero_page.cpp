@@ -1,10 +1,7 @@
-// The calls of `return_pointers_in_zero_page` that the Python unit tests
-// in tests/test_return_in_zero_page.py make, with the program the Python
-// function returned and the `F@ret` symbols it added. They were recorded
-// with the capture harness's wrapper on the function while those tests
-// ran. The cases are every call under 30 KB and every call that changed
-// the program. The corpus calls that change the program are those of
-// the games, each over 300 KB, so none is here.
+// Recorded calls of `return_pointers_in_zero_page`, each with the
+// program the function returns and the `F@ret` symbols it adds. The
+// corpus calls that change the program are those of the games, each
+// over 300 KB, so none is here.
 #include "doctest.h"
 #include "stage_case.h"
 

@@ -1,9 +1,6 @@
-// The calls that the tests of tests/test_tail_call.py made of the asm passes,
-// code generation's stage calls, and emission, each with what the
-// Python function returned or raised, which the C++ port must
-// return or raise too. tools/record_test_calls.py recorded them
-// while the Python tests ran, before they were removed. A call
-// that another C++ case already checks isn't repeated here.
+// Calls of the asm passes, code generation's stage calls, and
+// emission, each with what the function returns or raises. A call
+// that another case already checks isn't repeated here.
 #include "doctest.h"
 #include "record_case.h"
 

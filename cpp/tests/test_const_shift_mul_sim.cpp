@@ -115,9 +115,8 @@ void check(Pipeline pipeline) {
 }
 
 TEST_CASE("const_shift_mul_sim: the generator writes the programs the Python one wrote") {
-  // tests/test_const_shift_mul_sim.py's `_programs` wrote 36 programs on
-  // 27 Nov 2026, and this is zlib's CRC-32 of their sources concatenated
-  // in the order `check` runs them.
+  // zlib's CRC-32 of the 36 programs' sources concatenated in the order
+  // `check` runs them, which pins the sources.
   std::string all;
   std::size_t count = 0;
   for (const auto& [ctype, size] : kTypes) {
@@ -147,8 +146,7 @@ TEST_CASE("const_shift_mul_sim: a narrowed left shift") {
   src += "int main(void) {\n    for (unsigned char i = 0; i < 6; i++) {\n";
   for (int k = 1; k < 8; ++k) src += cat("        r[i * 7 + ", k - 1, "] = s", k, "(xs[i]);\n");
   src += "    }\n    return 0;\n}\n";
-  // zlib's CRC-32 of the program tests/test_const_shift_mul_sim.py ran,
-  // on 27 Nov 2026.
+  // zlib's CRC-32 of the program, which pins its source.
   CHECK(sim::cpu_run::crc32(src) == 0x6A69984Bu);
   for (bool optimize : {false, true}) {
     INFO("optimize=" << optimize);

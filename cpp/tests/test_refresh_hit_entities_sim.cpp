@@ -1,8 +1,7 @@
-// The simulator tests of tests/test_refresh_hit_entities_sim.py:
-// `refresh_hit_entities` calls `draw_sprite_opaque` once for each of its
-// 12 visible slots in both pipelines, where the optimized one keeps the
-// loop counter in X across the call, and the optimized run is at least
-// 6 times faster.
+// `refresh_hit_entities` calls `draw_sprite_opaque` once for each of
+// its 12 visible slots in both pipelines, where the optimized one keeps
+// the loop counter in X across the call, and the optimized run is at
+// least 6 times faster.
 #include <cstdint>
 #include <string>
 #include <tuple>

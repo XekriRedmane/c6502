@@ -1,7 +1,6 @@
-// The tests of tests/test_recursion_saves.py that compile a source:
-// `[[c6502::save_hardware_stack]]` on a call that can't recurse or goes
-// through a pointer, and the code of a marked call, which saves the
-// caller's live values with PHA and PLA.
+// Tests that compile a source: `[[c6502::save_hardware_stack]]` on a
+// call that can't recurse or goes through a pointer, and the code of a
+// marked call, which saves the caller's live values with PHA and PLA.
 #include <cctype>
 #include <string>
 #include <vector>

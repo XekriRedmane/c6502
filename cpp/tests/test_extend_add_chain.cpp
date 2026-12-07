@@ -1,7 +1,6 @@
 // Cases of the walk of src/passes/optimization/extend_add_chain.h, run
 // through the absolute,X recognizers, which only two calls of the
-// corpus make fire. Each expected function is what the Python passes
-// returned for the same input and symbols.
+// corpus make fire.
 #include <string>
 
 #include "asdl/runtime.h"

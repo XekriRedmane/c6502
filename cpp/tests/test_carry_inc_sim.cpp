@@ -73,7 +73,7 @@ TEST_CASE("carry_inc sim: unsigned int add and subtract") {
       check(src, 2, op, kWords, optimize);
     }
   }
-  // The CRC-32s of the Python test's programs, computed on 27 Nov 2026.
+  // The CRC-32s of the programs, which pin their sources.
   REQUIRE(srcs.size() == 2);
   CHECK(sim::cpu_run::crc32(srcs[0]) == 3159309657u);
   CHECK(sim::cpu_run::crc32(srcs[1]) == 1842831742u);
@@ -93,7 +93,7 @@ TEST_CASE("carry_inc sim: unsigned long add and subtract") {
       check(src, 4, op, longs, optimize);
     }
   }
-  // The CRC-32s of the Python test's programs, computed on 27 Nov 2026.
+  // The CRC-32s of the programs, which pin their sources.
   REQUIRE(srcs.size() == 2);
   CHECK(sim::cpu_run::crc32(srcs[0]) == 3044944600u);
   CHECK(sim::cpu_run::crc32(srcs[1]) == 3758117062u);

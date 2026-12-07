@@ -210,10 +210,10 @@ TEST_CASE("c99 data types compare by constructor and fields") {
 }
 
 TEST_CASE("pretty writes what pretty.py writes") {
-  // Python's pretty.py gives these texts for the same values. A string
-  // holds the code points 0 to 255 of a C string's bytes as UTF-8, and
-  // Python's `repr` escapes those that `str.isprintable()` rejects, here
-  // U+00AD, U+00A0, and U+0085, and copies U+00E9 and U+00FF.
+  // The pretty-printer's texts for these values. A string holds the
+  // code points 0 to 255 of a C string's bytes as UTF-8, and the repr
+  // escapes those that aren't printable, here U+00AD, U+00A0, and
+  // U+0085, and copies U+00E9 and U+00FF.
   namespace tac = c6502::tac_ast;
   const tac::Type_instruction ret = tac::Ret{.val = tac::Var{.name = "it's \"q\" \\"}};
   CHECK(asdl::py_pretty(ret) ==

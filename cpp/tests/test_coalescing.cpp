@@ -1,4 +1,4 @@
-// The `-S -O` text of tests/test_coalescing.py's byte loop.
+// The `-S -O` text of a byte loop.
 #include <string>
 
 #include "compile_case.h"

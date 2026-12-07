@@ -1,6 +1,6 @@
 // Programs whose `static const` scalars and array elements fold to
-// constants, and whose nested constant adds reassociate, run under `-O`,
-// from tests/test_static_const_fold.py.
+// constants, and whose nested constant adds reassociate, run under
+// `-O`.
 #include "doctest.h"
 #include "sim_case.h"
 

@@ -48,12 +48,11 @@ ir::Type_operand reg_a();
 ir::Type_operand reg_x();
 ir::Type_operand reg_y();
 
-// Returns the k-th byte (0 = low) of a multi-byte operand. For `Imm`
-// it is that byte of the constant, so a negative value folds to its
-// two's-complement bytes (-1 gives $FF, $FF), as Python's arithmetic
-// `>>` gives them. For `Pseudo`, `Stack`, `Frame`, and `Data` it is the
-// operand with its offset bumped by k. Any other operand throws
-// `InternalError`, as Python raises `TypeError`.
+// Returns the k-th byte (0 = low) of a multi-byte operand. For `Imm` it
+// is that byte of the constant, so a negative value folds to its
+// two's-complement bytes (-1 gives $FF, $FF). For `Pseudo`, `Stack`,
+// `Frame`, and `Data` it is the operand with its offset bumped by k.
+// Any other operand throws `InternalError`.
 ir::Type_operand byte_at(const ir::Type_operand& op, asdl::Int k);
 
 // Returns `HARGS+k`, the k-th byte of the runtime helpers' exchange
@@ -108,7 +107,7 @@ inline constexpr char kDptr[] = "DPTR";
 inline constexpr char kIcall[] = "icall";
 
 // Returns the HARGS offset of the return slot of a value of `size`
-// bytes, 2 to 8 (Python's `_RET_HARGS_OFFSET`).
+// bytes, 2 to 8.
 int ret_hargs_offset(int size);
 
 // --- The plans of a function's lowering ---
@@ -129,10 +128,9 @@ struct DivmodPair {
 };
 
 // The state of one program's lowering. There is one Translator per
-// program, so the label counters run over the whole program. Python
-// keeps it in a class with private methods, and here every member is
-// public, so that the helpers each part keeps in its own file can read
-// it.
+// program, so the label counters run over the whole program. Every
+// member is public, so that the helpers each part keeps in its own file
+// can read it.
 struct Translator {
   Translator(passes::SymbolTable* symbols, const passes::TypeTable* types,
              const passes::AsmContext& ctx, const Options& options);
@@ -333,9 +331,8 @@ struct Translator {
 };
 
 // Returns the 8-bit sequence of Complement or Negate on A, which leaves
-// the result in A (Python's `Translator._unop_atoms`). LogicalNot has
-// labels and another shape, so it is lowered apart. The unit tests call
-// it, as tests/test_tac_to_asm.py called the Python one.
+// the result in A. LogicalNot has labels and another shape, so it is
+// lowered apart. The unit tests call it.
 Instrs unop_atoms(const tac::Type_unary_operator& op);
 
 // Returns the loop of one-bit shifts `kind` of `dst_op`, `size` bytes,
@@ -344,15 +341,14 @@ Instrs unop_atoms(const tac::Type_unary_operator& op);
 // `dst_op`. `loop` and `done` are its labels. When the count is the
 // destination (`count_in_dst`), it's read before the copy. The comment
 // at its definition in tac_to_asm_arith.cpp draws the loop. The unit
-// tests call it, as tests/test_narrow_byte_range.py called Python's
-// `_shift_loop`.
+// tests call it.
 enum class ShiftKind { kAsl, kLsr, kAsr };
 Instrs shift_loop(const ir::Type_operand& src_op, const std::optional<ir::Type_operand>& count_op,
                   std::optional<asdl::Int> count, const ir::Type_operand& dst_op, int size,
                   ShiftKind kind, const std::string& loop, const std::string& done,
                   bool count_in_dst);
 
-// Throws the error a part that isn't ported yet gives for `what`.
+// Throws InternalError for `what`, a form the lowering doesn't handle.
 [[noreturn]] void not_ported(std::string_view what);
 
 }  // namespace c6502::tac_to_asm

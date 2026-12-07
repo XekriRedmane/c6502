@@ -39,9 +39,9 @@ RunFn run_short_jumps;
 RunFn run_shared_tails;
 RunFn run_outline_runs;
 
-// Returns the text of `s` as Python's `json.dumps` writes a `str`, in
-// double quotes, with `"`, `\`, and every character outside printable
-// ASCII escaped.
+// Returns the text of `s` in double quotes, with `"`, `\`, and every
+// character outside printable ASCII escaped, as json.h's `quote` gives
+// it.
 std::string json_quote(std::string_view s);
 
 }  // namespace c6502::passes::registry

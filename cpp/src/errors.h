@@ -1,5 +1,4 @@
-// The exceptions of the C++ compiler, which stand for the Python
-// compiler's.
+// The exceptions of the compiler.
 #pragma once
 
 #include <stdexcept>
@@ -8,12 +7,11 @@
 
 namespace c6502 {
 
-// A problem with the program being compiled, which the Python compiler
-// raises as one of the types `compile._source_errors` lists. The CLI
-// prints the message as a one-line error, as compile.py does.
-// `python_type` names the Python exception (`ParserError`,
-// `TypeCheckError`, `ValueError`, ...), so a test can check that both
-// compilers reject a program for the same reason.
+// A problem with the program being compiled. The CLI prints the message
+// as a one-line error. `python_type` names the error's class
+// (`ParserError`, `TypeCheckError`, `ValueError`, ...), which the
+// golden files and the recorded cases hold, so that a test can check
+// that a program is rejected for the right reason.
 class CompileError : public std::runtime_error {
  public:
   CompileError(std::string python_type, const std::string& message)

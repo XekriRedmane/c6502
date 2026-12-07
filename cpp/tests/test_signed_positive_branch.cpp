@@ -1,6 +1,5 @@
 // The `-S -O` text of a branch on a signed `x <= 0`, which tests the
-// sign bit and ORs the bytes, from
-// tests/test_signed_positive_branch.py.
+// sign bit and ORs the bytes.
 #include <string>
 
 #include "compile_case.h"

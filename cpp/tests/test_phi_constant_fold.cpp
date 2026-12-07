@@ -1,6 +1,4 @@
-// Tests of `fold_into_constant_phis`, which has no Python unit tests of
-// its own. The expected functions are what the Python pass returns for
-// the same inputs.
+// Tests of `fold_into_constant_phis`.
 #include <string>
 
 #include "asdl/runtime.h"

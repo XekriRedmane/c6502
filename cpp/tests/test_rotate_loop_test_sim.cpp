@@ -1,5 +1,5 @@
 // Loops whose test src/passes/rotate_loop_test.h moves from the top to
-// the bottom, run in both pipelines, from tests/test_rotate_loop_test.py.
+// the bottom, run in both pipelines.
 #include "doctest.h"
 #include "sim_case.h"
 

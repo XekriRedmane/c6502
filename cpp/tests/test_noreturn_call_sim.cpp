@@ -1,8 +1,7 @@
-// The simulator tests of tests/test_noreturn_call.py: under `-O` nothing
-// runs after a call of a `[[noreturn]]` function (C23 §6.7.13.7,
-// src/passes/optimization/noreturn_call.h), and a game that starts over
-// from such a function, two calls deep, runs on the zp_abi convention in
-// one unit and linked from two.
+// Under `-O` nothing runs after a call of a `[[noreturn]]` function
+// (C23 §6.7.13.7, src/passes/optimization/noreturn_call.h), and a game
+// that starts over from such a function, two calls deep, runs on the
+// zp_abi convention in one unit and linked from two.
 #include <algorithm>
 #include <cctype>
 #include <cstdint>

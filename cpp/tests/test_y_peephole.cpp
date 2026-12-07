@@ -1,8 +1,5 @@
-// The calls that the unit tests of tests/test_y_peephole.py make of
-// passes/y_peephole.py's `apply_y_peephole`, each with what the test gives the function
-// and what the Python function returned or raised, which the C++
-// port must return or throw too. They were recorded by wrapping the
-// Python functions while their unit tests ran.
+// Calls of `apply_y_peephole`, each with what the function is given and
+// what it returns or throws.
 #include "doctest.h"
 #include "call_case.h"
 

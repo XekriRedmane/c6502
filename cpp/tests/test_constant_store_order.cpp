@@ -1,4 +1,3 @@
-// The unit tests of tests/test_constant_store_order.py, ported.
 #include <string>
 #include <vector>
 

@@ -1,8 +1,8 @@
-// The tests of tests/test_runtime_library.py that link a program with
-// no `--defsym` and read the executable. They check which helpers a
-// link takes from the runtime library, a definition that takes a
-// helper's place, the error for a helper with no 6502 code, and a
-// script that places no output section for the helpers.
+// Tests that link a program with no `--defsym` and read the executable.
+// They check which helpers a link takes from the runtime library, a
+// definition that takes a helper's place, the error for a helper with
+// no 6502 code, and a script that places no output section for the
+// helpers.
 #include <cstdint>
 #include <map>
 #include <optional>

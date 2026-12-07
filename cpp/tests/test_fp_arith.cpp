@@ -1,11 +1,10 @@
 // fp_arith's results on a set of bit patterns, integers, and strings,
-// each computed by the Python module (fp_arith.py, on numpy 2.4.4) and
-// written out here, and the results of builtin_functions' BCD and
-// <stdbit.h> arithmetic on a set of values. The patterns cover both
-// zeros, the extremes, subnormals, infinities, quiet and signaling
-// NaNs, and values whose conversions round, among them the integer
-// `(1 << 60) + (1 << 36) + 1`, which numpy rounds twice on its way to
-// a single.
+// as numpy 2.4.4 computes them, and the results of builtin_functions'
+// BCD and <stdbit.h> arithmetic on a set of values. The patterns cover
+// both zeros, the extremes, subnormals, infinities, quiet and signaling
+// NaNs, and values whose conversions round, among them the integer `(1
+// << 60) + (1 << 36) + 1`, which numpy rounds twice on its way to a
+// single.
 #include <cstdint>
 #include <optional>
 #include <ostream>

@@ -1,9 +1,7 @@
-// tests/test_bin_to_bcd.py's TestFrontEnd, ported by hand to the C++
-// front end, one case per Python test. The sources declare the
-// <stdint.h> types they use with the header's typedefs, since the
-// cases don't preprocess. Where the Python test checked the types of
-// the builtin's call and of its argument, the case checks the dump of
-// the whole call, which Python's front end gives for the same source.
+// The front end's handling of `__c6502_bin_to_bcd`. The sources declare
+// the <stdint.h> types they use with the header's typedefs, since the
+// cases don't preprocess. To check the types of the builtin's call and
+// of its argument, a case checks the dump of the whole call.
 #include <cstddef>
 #include <string>
 #include <variant>
@@ -57,7 +55,7 @@ std::string first_call(const std::string& text) {
   return "";
 }
 
-// Returns "<Python class>: <message>" of the error the front end
+// Returns "<error class>: <message>" of the error the front end
 // gives for `src`, or "no error".
 std::string error_of(const std::string& src) {
   try {

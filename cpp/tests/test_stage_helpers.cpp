@@ -1,8 +1,8 @@
 // Tests of the helpers the code generation passes share: `sizeof` and
 // `size_of_name`, the slot-name spellings of zp_slot_naming, the TAC
 // operand walks of var_visit, and the call-graph reach of slot_sharing.
-// `check-helpers` compares each on the corpus's `tables` and `pseudos`
-// records (tools/capture_helpers.py --stage-only).
+// `check-helpers` checks each on the corpus's recorded `tables` and
+// `pseudos`.
 #include <string>
 #include <vector>
 
@@ -83,7 +83,7 @@ TEST_CASE("the var_visit walks read and write what Python's do") {
   CHECK(uses_in(load) == std::vector<std::string_view>{"arr", "i"});
   CHECK(defs_in(load) == std::vector<std::string_view>{"t"});
   // An `IndirectIndexedLoad`'s destination isn't among the definitions
-  // Python's `defs_in` gives.
+  // `defs_in` gives.
   const tac::Type_instruction indirect = tac::IndirectIndexedLoad{
       .ptr = tac::Var{.name = "p"}, .index = tac::Var{.name = "i"}, .dst = tac::Var{.name = "t"}};
   CHECK(defs_in(indirect).empty());

@@ -48,12 +48,11 @@ using Val = tac::Type_val;
 // `Designation` don't have, as none.
 const std::optional<Type>& data_type_of(const Exp& exp);
 
-// Returns `t` without the `const` and `volatile` around it (Python's
-// `_unqualified`), as a reference into `t`.
+// Returns `t` without the `const` and `volatile` around it, as a
+// reference into `t`.
 const Type& unqualified(const Type& t);
 
-// Returns `t` with every `Const` and `Volatile` anywhere in it removed
-// (Python's `_strip_quals_c99`).
+// Returns `t` with every `Const` and `Volatile` anywhere in it removed.
 Type strip_quals(const Type& t);
 
 // Returns whether `t` has a top-level `Volatile`, possibly under a
@@ -144,12 +143,10 @@ tac::Type_const to_tac_const(const c99::Type_const& c);
 // floating source or target, as a constant of `target`'s type.
 tac::Type_const fold_fp_cast_constant(const Type& target, const tac::Type_const& c);
 
-// Returns the value `v` holds, and throws `InternalError` for none,
-// where Python would put None in an instruction's field.
+// Returns the value `v` holds, and throws `InternalError` for none.
 const Val& need(const std::optional<Val>& v);
 
-// Returns `type`, and throws `InternalError` for none, where Python
-// would read a missing `data_type`.
+// Returns `type`, and throws `InternalError` for none.
 const Type& need_type(const std::optional<Type>& type);
 
 std::string start_label(std::string_view loop_label);
@@ -169,10 +166,10 @@ struct InitLeaf {
   std::optional<Type> type;
 };
 
-// The Translator of c99_to_tac.py. It owns the two counters that
-// number the temporaries (`%0`, `%1`, ...) and the labels
-// (`.and_false@0`, ...) over the program, so the order of the lowering
-// is part of its output.
+// The translator of c99_to_tac. It owns the two counters that number
+// the temporaries (`%0`, `%1`, ...) and the labels (`.and_false@0`,
+// ...) over the program, so the order of the lowering is part of its
+// output.
 struct Translator {
   SymbolTable& symbols;
   // The struct and union layouts, which the erasures of the types change

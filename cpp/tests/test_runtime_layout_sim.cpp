@@ -1,6 +1,6 @@
-// The simulator tests of tests/test_runtime_layout.py: programs that
-// reserve bytes the classic layout of the runtime's zero page uses leave
-// those bytes alone, and a wide return comes back in the moved HARGS.
+// Programs that reserve bytes the classic layout of the runtime's zero
+// page uses leave those bytes alone, and a wide return comes back in
+// the moved HARGS.
 #include <cstdint>
 #include <string>
 #include <tuple>

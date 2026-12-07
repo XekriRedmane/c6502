@@ -28,9 +28,8 @@ TEST_CASE("the helpers come in the library's order") {
   CHECK(names == expected);
 }
 
-// cpp/tests/frozen/rtlib_helpers.txt is the dump of rtlib/helpers.py's
-// helpers, which cpp/generated/rtlib_helpers.cpp held, written by
-// ir_dump.dump before step 9 of the port removed both.
+// cpp/tests/frozen/rtlib_helpers.txt holds the dump of the runtime
+// helpers, frozen, so that a change to a builder shows here.
 TEST_CASE("the builders give the dump of rtlib/helpers.py's helpers") {
   CHECK(rtlib::helper_dump() == suite::read_repo_file("cpp/tests/frozen/rtlib_helpers.txt"));
 }
@@ -47,9 +46,7 @@ TEST_CASE("bin16_to_bcd is the one decimal-mode helper") {
   CHECK(rtlib::decimal_mode_helpers() == std::vector<std::string>{"bin16_to_bcd"});
 }
 
-// The footprints Python's `helper_footprints` (passes/runtime_layout.py)
-// gave on rtlib/helpers.py before step 9 of the port, in the library's
-// order.
+// The footprint of each helper, in the library's order.
 TEST_CASE("every helper's footprint counts the helpers it calls") {
   const std::vector<std::pair<std::string, int>> expected{
       {"mul8", 5},       {"mul16", 10},    {"mul32", 20},     {"udivmod8", 4},

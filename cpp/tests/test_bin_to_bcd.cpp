@@ -1,7 +1,6 @@
-// The tests of tests/test_bin_to_bcd.py that read the TAC and the `-S`
-// text or run the TAC interpreter: `__c6502_bin_to_bcd` is a TAC
-// `Unary(BinToBcd)` and a call of `bin16_to_bcd`, and a constant
-// argument folds.
+// Tests that read the TAC and the `-S` text or run the TAC interpreter:
+// `__c6502_bin_to_bcd` is a TAC `Unary(BinToBcd)` and a call of
+// `bin16_to_bcd`, and a constant argument folds.
 #include <string>
 #include <variant>
 #include <vector>
@@ -89,7 +88,6 @@ int main(void) {
 )";
   const auto value = suite::run_program(src);
   REQUIRE(value.has_value());
-  // The XOR of each value's BCD plus its index, folded to 16 bits, as
-  // builtin_functions.py's `bin_to_bcd` gives it.
+  // The XOR of each value's BCD plus its index, folded to 16 bits.
   CHECK(static_cast<long long>(*value & 0xFFFF) == 0x4120);
 }

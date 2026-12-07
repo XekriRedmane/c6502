@@ -1,7 +1,6 @@
-// The simulator tests of tests/test_typed_enum.py: a program that checks
-// C23's enumerations with a fixed underlying type (§6.7.3.3) returns 0,
-// and narrowing casts in static initializers give the values C does, in
-// both pipelines.
+// A program that checks C23's enumerations with a fixed underlying type
+// (§6.7.3.3) returns 0, and narrowing casts in static initializers give
+// the values C does, in both pipelines.
 #include <cstdint>
 #include <string>
 #include <tuple>

@@ -1,6 +1,6 @@
-// The C++ side of the `tacopt` records of tools/capture_helpers.py, the
-// helpers that the TAC optimizer's passes share (step 5 of the port).
-// The encoding of each value is `tac_opt_values`'s.
+// The checks of the `tacopt` records, the helpers that the TAC
+// optimizer's passes share. The encoding of each value is
+// `tac_opt_values`'s.
 #include <string>
 #include <vector>
 

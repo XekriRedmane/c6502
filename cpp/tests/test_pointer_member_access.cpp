@@ -1,5 +1,4 @@
-// The `compile.py -S -O` text of tests/test_pointer_member_access.py's
-// accesses of struct members through pointers.
+// The `-S -O` text of accesses of struct members through pointers.
 #include <cctype>
 #include <sstream>
 #include <stdexcept>
@@ -21,7 +20,7 @@ extern struct s *P [[c6502::zeropage(0xF4)]];
 extern struct node *N [[c6502::zeropage(0xF6)]];
 )";
 
-// Returns `compile.py - -S -O -o -` of `source`.
+// Returns the `-S -O` text of `source`.
 std::string asm_of(const std::string& source) {
   const auto o = suite::compile_main({"c6502", "-", "-S", "-O", "-o", "-"}, source);
   REQUIRE(o.status.has_value());

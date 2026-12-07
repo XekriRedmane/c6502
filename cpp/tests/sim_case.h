@@ -21,10 +21,10 @@ struct SimOptions {
   std::int64_t origin = sim::kDefaultOrigin;
 };
 
-// Compiles `source` as sim/harness.py's `compile_to_asm` does, with no
-// preprocessor arguments and no file name, and loads it with the
-// runtime, ready to run from the boot stub. Throws `std::runtime_error`
-// with the error's class and message when the program is rejected.
+// Compiles `source` as `sim::harness` does, with no preprocessor
+// arguments and no file name, and loads it with the runtime, ready to
+// run from the boot stub. Throws `std::runtime_error` with the error's
+// class and message when the program is rejected.
 sim::Simulation build_sim(const std::string& source, const SimOptions& options = {});
 sim::Simulation build_sim(const std::string& source, bool optimize);
 sim::Simulation build_sim(const std::string& source, Pipeline pipeline);

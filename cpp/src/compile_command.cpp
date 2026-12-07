@@ -71,8 +71,7 @@ namespace {
 
 // --- Files ---
 
-// Returns the C library's message for `error`, which Python's OSError
-// takes as its strerror.
+// Returns the C library's message for `error`.
 std::string error_message(int error) {
 #ifdef _WIN32
   char buf[256];
@@ -83,8 +82,8 @@ std::string error_message(int error) {
 #endif
 }
 
-// Returns the class of the OSError that Python raises for `error`, as
-// `OSError(error, ...)` picks the subclass by errno.
+// Returns the class of the error for `error`, a subclass of OSError
+// picked by errno.
 std::string os_error_type(int error) {
   switch (error) {
     case ENOENT:
@@ -109,8 +108,8 @@ std::string os_error_type(int error) {
   }
 }
 
-// Returns the OSError Python raises for `error` on the file `filename`,
-// whose `str()` is `[Errno <n>] <strerror>: '<filename>'`.
+// Returns the error for `error` on the file `filename`, whose message
+// is `[Errno <n>] <strerror>: '<filename>'`.
 Raised os_error(int error, const std::string& filename) {
   const std::string reason = error_message(error);
   return Raised{os_error_type(error),
@@ -118,8 +117,8 @@ Raised os_error(int error, const std::string& filename) {
                 reason};
 }
 
-// Reads the file at `path`, relative to the current directory, as
-// Python's `open(path, "rb").read()` does, or throws its OSError.
+// Reads the bytes of the file at `path`, relative to the current
+// directory, or throws its OSError.
 std::string read_bytes(const std::string& path) {
   const fs::path p = utf8_path(path);
   std::error_code ec;
@@ -150,8 +149,7 @@ std::string read_bytes(const std::string& path) {
 
 // --- Numbers ---
 
-// Python's whitespace among the ASCII characters, which `str.strip` and
-// `int` take off the ends.
+// The ASCII whitespace that is taken off the ends of a number.
 bool py_space(char c) {
   return c == ' ' || (c >= '\t' && c <= '\r') || (c >= '\x1c' && c <= '\x1f');
 }
@@ -162,14 +160,13 @@ std::string_view py_strip(std::string_view t) {
   return t;
 }
 
-// Returns Python's `int(text, base)` for `base` 0 or 16, or nullopt
-// where it raises ValueError, as `PyLong_FromString` reads the text: a
-// sign, then a prefix (`0x`, `0o`, or `0b` for base 0, which picks the
-// base, or an optional `0x` for base 16) that one underscore may
-// follow, then digits with single underscores between them, and spaces
-// around it all. In base 0 a decimal number can't start with 0 unless
-// all its digits are 0. Throws `TooWide` for a number whose magnitude
-// is past 2**127 - 1.
+// Returns the integer `text` spells in `base` 0 or 16, or nullopt for
+// none: a sign, then a prefix (`0x`, `0o`, or `0b` for base 0, which
+// picks the base, or an optional `0x` for base 16) that one underscore
+// may follow, then digits with single underscores between them, and
+// spaces around it all. In base 0 a decimal number can't start with 0
+// unless all its digits are 0. Throws `TooWide` for a number whose
+// magnitude is past 2**127 - 1.
 struct TooWide {};
 
 std::optional<asdl::Int> py_int(std::string_view t, int base) {
@@ -204,7 +201,7 @@ std::optional<asdl::Int> py_int(std::string_view t, int base) {
     if (!t.empty() && t[0] == '_') t.remove_prefix(1);
   }
   if (t.empty() || t[0] == '_') return std::nullopt;
-  // The largest magnitude the port holds, 2**127 - 1.
+  // The largest magnitude an `asdl::Int` holds, 2**127 - 1.
   const asdl::Int max = ((asdl::Int(1) << 126) - 1) * 2 + 1;
   asdl::Int v = 0;
   bool nonzero = false;
@@ -232,11 +229,11 @@ std::optional<asdl::Int> py_int(std::string_view t, int base) {
   return negative ? -v : v;
 }
 
-// --- compile.py's command line ---
+// --- The command line ---
 
-// What compile.py's `_parse_args` gives for a command line: the
-// arguments it reads and, in their order, the ones it leaves for the
-// preprocessor (argparse's `parse_known_args`).
+// The arguments a command line gives the compiler and, in their order,
+// the ones it leaves for the preprocessor (argparse's
+// `parse_known_args`).
 struct Args {
   std::vector<std::string> inputs;
   std::optional<std::string> output;
@@ -251,8 +248,8 @@ struct Args {
 };
 
 // Returns `argv` with `-Ttext=ADDR` and `-Ttext ADDR` spelled `--origin
-// ADDR`, as compile.py's `_rewrite_ttext` does, since argparse would read
-// them as `-T` with the value `text=ADDR`.
+// ADDR`, since argparse would read them as `-T` with the value
+// `text=ADDR`.
 std::vector<std::string> rewrite_ttext(const std::vector<std::string>& argv) {
   std::vector<std::string> out;
   for (std::size_t i = 0; i < argv.size(); ++i) {
@@ -270,7 +267,7 @@ std::vector<std::string> rewrite_ttext(const std::vector<std::string>& argv) {
   return out;
 }
 
-// The help of `-O`, as compile.py's string literals join it.
+// The help of `-O`.
 constexpr const char* kOptimizeHelp =
     "run the optimizer pipeline: TAC-level fixed-point opts (constant folding, strength "
     "reduction, comparison-against-zero / jump fold, UCE, copy propagation, dead-store "
@@ -280,8 +277,8 @@ constexpr const char* kOptimizeHelp =
     "calling-convention optimization. Applies to --resolve, --tac, -S, and -c, and to C "
     "sources given to a link.";
 
-// Returns compile.py's argparse parser (`_parse_args`), action for
-// action in its order.
+// Returns the command's argparse parser, action for action in its
+// order.
 argparse::Parser compile_parser(const std::string& prog) {
   argparse::Parser ap(prog, "Compile C for the 6502, assemble, and link.");
   ap.add_positional("inputs", "C sources (- for stdin), .asm files, and .o objects");
@@ -312,8 +309,8 @@ std::string prog_name(const std::vector<std::string>& argv) {
   return argv.empty() ? "" : argparse::path_name(argv[0]);
 }
 
-// Reads compile.py's command line `argv` (the program's name first) as
-// `_parse_args` does, or throws argparse's `Exit`.
+// Reads the command line `argv` (the program's name first), or throws
+// argparse's `Exit`.
 Args parse_args(const std::vector<std::string>& argv, int columns) {
   const std::vector<std::string> rewritten = rewrite_ttext(argv);
   const std::vector<std::string> rest(rewritten.begin() + (rewritten.empty() ? 0 : 1),
@@ -331,7 +328,7 @@ Args parse_args(const std::vector<std::string>& argv, int columns) {
   return args;
 }
 
-// compile.py's `_kind`: "object" for `.o`, "asm" for `.asm` or `.s`,
+// The kind of an input: "object" for `.o`, "asm" for `.asm` or `.s`,
 // and "c" for anything else.
 std::string kind_of(const std::string& path) {
   std::string lower = path;
@@ -345,7 +342,7 @@ std::string kind_of(const std::string& path) {
   return "c";
 }
 
-// Python's `Path(path).name`, the last component.
+// The last component of `path`.
 std::string name_of(const std::string& path) {
 #ifdef _WIN32
   const std::size_t slash = path.find_last_of("/\\");
@@ -355,8 +352,7 @@ std::string name_of(const std::string& path) {
   return slash == std::string::npos ? path : path.substr(slash + 1);
 }
 
-// compile.py's `_stem`: the file name without its suffix, as
-// `Path(path).stem` gives it, or "stdin" for `-`.
+// The file name of `path` without its suffix, or "stdin" for `-`.
 std::string stem_of(const std::string& path) {
   if (path == "-") return "stdin";
   const std::string name = name_of(path);
@@ -365,9 +361,8 @@ std::string stem_of(const std::string& path) {
   return name;
 }
 
-// The Python classes compile.py's `_source_errors` catches, which
-// report a problem with the program, with their subclasses that the
-// C++ side reports by name.
+// The error classes that report a problem with the program, with their
+// subclasses that are reported by name.
 bool is_source_error(std::string_view type) {
   static const std::set<std::string, std::less<>> kTypes = {
       "LexError", "ParserError", "PreprocessorError", "LarkError", "UnexpectedInput",
@@ -397,7 +392,7 @@ bool is_input_error(std::string_view type) {
          type == "ElfError";
 }
 
-// The classes a link reports as `compile.py: link error: <message>`.
+// The classes a link reports as `<program>: link error: <message>`.
 bool is_link_error(std::string_view type) {
   return type == "LinkError" || type == "ZpSlotAllocationError" ||
          type == "ZpLocalAllocationError";
@@ -426,8 +421,7 @@ passes::StageResult generate(const std::string& source, const passes::FrontEndOp
   return passes::codegen(tables, options);
 }
 
-// Runs compile.py's `main` on one command line, keeping what it writes
-// in order.
+// Runs one command line, keeping what it writes in order.
 class Compile {
  public:
   explicit Compile(const Options& options) : options_(options) {}
@@ -475,13 +469,13 @@ class Compile {
 
   void eprint(const std::string& line) { write(Stream::kErr, line + "\n"); }
 
-  // compile.py's `_report`.
+  // Reports the error `e` of the input `path`.
   void report(const std::string& path, const Raised& e) {
     const std::string where = path == "-" ? "<stdin>" : path;
     eprint(where + ": error: " + (e.strerror.empty() ? e.message : e.strerror));
   }
 
-  // compile.py's `_print_warnings`.
+  // Prints the warnings of the input `path`.
   void print_warnings(const std::string& path,
                       const std::vector<diagnostics::CompileWarning>& warnings) {
     const std::string where = path == "-" ? "<stdin>" : path;
@@ -490,7 +484,7 @@ class Compile {
     }
   }
 
-  // compile.py's `_read_source`: stdin's text for `-`, or the file's.
+  // Returns stdin's text for `-`, or the file's.
   std::string read_source(const std::string& path) {
     if (path != "-") return read_text(path);
     if (!options_.read_stdin) return "";
@@ -596,10 +590,9 @@ class Compile {
     return build(args, &defsyms);
   }
 
-  // compile.py's `_compile_c`: the text of `--lex`, `--parse`,
-  // `--resolve`, `--tac`, or `-S` for the C input `path`, with what the
-  // preprocessor wrote to stderr and the warnings written before an
-  // error.
+  // Returns the text of `--lex`, `--parse`, `--resolve`, `--tac`, or
+  // `-S` for the C input `path`, with what the preprocessor wrote to
+  // stderr and the warnings written before an error.
   std::string compile_c(const std::string& path, const Args& args) {
     const std::string source = read_source(path);
     passes::FrontEndOptions front = front_options(args);
@@ -634,7 +627,7 @@ class Compile {
     return text;
   }
 
-  // One input of `_cpp_build`, as compile.py reads it.
+  // One input of `build`.
   struct Input {
     std::string path;
     std::string kind;
@@ -668,10 +661,9 @@ class Compile {
     return binutils::assembler::assemble(*text, in.name);
   }
 
-  // compile.py's `_cpp_build`: `-c` (`defsyms` null) or a link. Every
-  // input is read before any is compiled, and the first that can't be
-  // read ends the list, which compile.py reports after the inputs
-  // before it.
+  // Runs `-c` (`defsyms` null) or a link. Every input is read before
+  // any is compiled, and the first that can't be read ends the list,
+  // which is reported after the inputs before it.
   long long build(const Args& args,
                   const std::vector<std::pair<std::string, std::int64_t>>* defsyms) {
     const bool link = defsyms != nullptr;
@@ -868,8 +860,8 @@ int command(const std::vector<std::string>& args, const std::string& self) {
   options.columns = argparse::terminal_columns();
   options.check_ir = env_is_one("C6502_CHECK_IR");
   options.read_stdin = []() -> std::string {
-    // Python reads stdin as text: on Windows with universal newlines,
-    // and elsewhere with its line ends as they are.
+    // stdin is read as text: on Windows with universal newlines, and
+    // elsewhere with its line ends as they are.
     set_binary(stdin);
     const std::string data((std::istreambuf_iterator<char>(std::cin)),
                            std::istreambuf_iterator<char>());
@@ -887,7 +879,7 @@ int command(const std::vector<std::string>& args, const std::string& self) {
   };
   const Outcome o = run(argv, options);
   // stdout and stderr stay in text mode, which on Windows ends each
-  // line with CR LF, as Python's streams do.
+  // line with CR LF.
   for (const Write& w : o.writes) {
     std::FILE* f = w.stream == Stream::kOut ? stdout : stderr;
     put(w.text, f);
@@ -898,7 +890,8 @@ int command(const std::vector<std::string>& args, const std::string& self) {
     return 3;
   }
   if (o.raised) {
-    // Python ends its traceback with the exception's line.
+    // An error that isn't reported as a problem with the program ends
+    // with its class and message.
     std::fprintf(stderr, "%s: %s\n", o.raised->type.c_str(), o.raised->message.c_str());
     return 1;
   }

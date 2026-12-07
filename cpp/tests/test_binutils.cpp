@@ -1,9 +1,7 @@
 // Tests of the ELF reader and writer, the opcode table, argparse, nm,
 // the disassembler, and objdump (src/binutils/, src/argparse.h).
-// `c6502cpp check-binutils` checks them on every file and command line
-// tools/capture_binutils.py records, and tests/test_cpp_binutils.py
-// compares nm.py and objdump.py with and without the C++ port at
-// several terminal widths.
+// `c6502cpp check-binutils` checks them on every recorded file and
+// command line.
 #include <ostream>
 #include <string>
 #include <vector>
@@ -107,8 +105,7 @@ TEST_CASE("elf: a damaged file is an ElfError") {
 }
 
 TEST_CASE("elf: a relocation past the end of its section's bytes is an ElfError") {
-  // Python's message, from tests/test_binutils.py's
-  // `test_relocation_past_its_section`.
+  // The message for a relocation past the end of its section.
   for (const auto& [type, offset] : std::vector<std::pair<std::uint8_t, std::int64_t>>{
            {elf::R_MOS_ADDR8, 9}, {elf::R_MOS_ADDR16, 3}, {elf::R_MOS_ADDR8, 4}}) {
     elf::ElfFile f = sample();
@@ -300,7 +297,6 @@ elf::ElfFile sample_exe() {
 
 }  // namespace
 
-// The expected listings below are Python's for the same files.
 
 TEST_CASE("disasm: Python's formatting of numbers and padding") {
   CHECK(disasm::format_hex(0x80, 4) == "0080");
@@ -320,8 +316,8 @@ TEST_CASE("disasm: an object, with a relocation's symbol in its operand") {
             "; @zp-link-meta-end", "", "; Disassembly of section .text", "f:", "   SUBROUTINE",
             "   JSR   g-2                            ; 0000  20 00 00", ".l@1:",
             "   RTS                                  ; 0003  60"});
-  // A branch to before the section's start is written as Python formats
-  // a negative number.
+  // A branch to before the section's start is written as a negative
+  // number.
   elf::ElfFile back;
   auto text = std::make_shared<elf::Section>();
   text->name = ".text";
@@ -348,7 +344,7 @@ TEST_CASE("disasm: an executable, with its EQUs, SEG, ORG, and RORG") {
                         "   DC.B  $A9, $07                       ; 080C  A9 07", "   REND", "",
                         "; Disassembly of section .bss at $0300", "   SEG.U bss", "   ORG   $0300",
                         "buf:",
-                        // Python joins the address and the empty bytes
+                        // The address and the empty bytes are joined
                         // with two spaces.
                         "   DS.B  4                              ; 0300  "}) {
     all.push_back(l);

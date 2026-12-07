@@ -154,8 +154,7 @@ TEST_CASE("cmp_zero_jump_fold sim: a compare kept as a value narrows through its
       {"x < 256", [](int) { return true; }},
       {"x > -1", [](int) { return true; }},
   };
-  // The count and CRC-32 of the programs the Python test wrote, on
-  // 27 Nov 2026.
+  // The count and CRC-32 of the programs, which pin their sources.
   std::string all;
   for (const auto& [expr, pred] : cases) all += source(expr);
   CHECK(cases.size() == 8);

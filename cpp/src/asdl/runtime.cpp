@@ -51,8 +51,8 @@ namespace {
 const char kHex[] = "0123456789abcdef";
 
 // Decodes the UTF-8 code point at `s[i]`, advancing `i`. A surrogate
-// code point, which Python's `str` can hold, is taken in the three-byte
-// form any other code point of its size has.
+// code point is taken in the three-byte form any other code point of
+// its size has.
 std::uint32_t decode_utf8(std::string_view s, std::size_t& i) {
   const auto byte = [&](std::size_t k) {
     return static_cast<std::uint32_t>(static_cast<unsigned char>(s[k]));

@@ -1,7 +1,6 @@
-// The rules of diagnostics.py's module docstring: a warning goes to the
-// innermost open block, a nested block keeps its warnings from the
-// outer one, and a warning outside every block is dropped. The Python
-// tests check them through the `_Bool` warning (tests/test_c23_bool.py).
+// A warning goes to the innermost open block, a nested block keeps its
+// warnings from the outer one, and a warning outside every block is
+// dropped.
 #include <vector>
 
 #include "diagnostics.h"

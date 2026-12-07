@@ -57,16 +57,14 @@ bool is_ident_char(char c) {
   return is_digit(c) || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '_';
 }
 
-// Returns whether `needle` is a substring of `hay`, as Python's
-// `needle in hay` does for two strings, so the empty string is in every
-// string.
+// Returns whether `needle` is a substring of `hay`, so the empty string
+// is in every string.
 bool py_in(std::string_view needle, std::string_view hay) {
   return hay.find(needle) != std::string_view::npos;
 }
 
 // Returns the one-character string at `s[i]`, or "" when `i` is out of
-// range, as Python's `s[i] if ... else ""` gives the neighbours of a
-// separator.
+// range, for the neighbours of a separator.
 std::string_view char_at(std::string_view s, std::size_t i) {
   return i < s.size() ? s.substr(i, 1) : std::string_view{};
 }
@@ -186,8 +184,8 @@ std::size_t scan_digits(std::string_view spelling, std::size_t i, int base) {
 }
 
 // The value of a digit string in `base`, which may have any number of
-// digits, as Python's `int(digits, base)` reads it: the exact bit
-// length, and the value itself when it fits in 127 bits.
+// digits: the exact bit length, and the value itself when it fits in
+// 127 bits.
 void read_value(std::string_view digits, int base, IntegerConstant& out) {
   // Little-endian limbs of 32 bits.
   std::vector<std::uint32_t> limbs;
@@ -231,11 +229,11 @@ void read_value(std::string_view digits, int base, IntegerConstant& out) {
   }
 }
 
-// Matches the integer suffix (C23 §6.4.4.2p1) as Python's fullmatch of
-// `_INTEGER_SUFFIX_RE` does: `u` or `U` with or without a length, and a
-// length with or without `u` or `U` after it. The lengths are `l`, `L`,
-// `ll`, `LL`, `wb`, and `WB`, so `lL` and `wB` aren't suffixes. Sets
-// the lowercased length and whether the suffix is unsigned.
+// Matches the whole integer suffix (C23 §6.4.4.2p1): `u` or `U` with or
+// without a length, and a length with or without `u` or `U` after it.
+// The lengths are `l`, `L`, `ll`, `LL`, `wb`, and `WB`, so `lL` and
+// `wB` aren't suffixes. Sets the lowercased length and whether the
+// suffix is unsigned.
 bool match_integer_suffix(std::string_view suffix, std::string& length, bool& is_unsigned) {
   static constexpr std::string_view kLengths[] = {"ll", "LL", "l", "L", "wb", "WB"};
   auto lower = [](std::string_view s) {
@@ -373,8 +371,7 @@ IntegerConstant parse_integer(std::string_view spelling) {
                       pyrepr::string(spelling));
   }
   if (digits.empty()) {
-    // Python's `int("", base)` raises ValueError here, which no
-    // pp-number without a period or an exponent reaches.
+    // No pp-number without a period or an exponent reaches this.
     throw InternalError("parse_integer: no digits in " + pyrepr::string(spelling));
   }
   out.base = base;

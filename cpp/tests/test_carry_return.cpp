@@ -1,5 +1,4 @@
-// The tests of tests/test_carry_return.py that run carry_return's
-// peepholes on asm, ported.
+// Tests that run carry_return's peepholes on asm.
 #include <string>
 
 #include "asm_text.h"

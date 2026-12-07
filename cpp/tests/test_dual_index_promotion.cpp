@@ -1,5 +1,4 @@
-// The tests of tests/test_dual_index_promotion.py that check the pass's
-// instructions, ported.
+// Tests of the instructions the dual index promotion gives.
 #include <string>
 #include <vector>
 

@@ -1,11 +1,7 @@
-// The calls of identifier resolution that the Python unit tests make,
-// each recorded with Python's result: the input program's dump, and the
-// output's dump or the message of the IdentifierResolutionError. They
-// are the distinct calls of tests/test_identifier_resolution.py, a call
-// of `resolve_function` on the legacy `Function` recorded as the call of
-// `resolve_program` on the program it builds, and from the rest of the
-// suite one call for each other message the pass raised. The corpus
-// rejects few programs, so most of the messages are checked here.
+// Recorded calls of identifier resolution, each with the input
+// program's dump, and the output's dump or the message of the
+// IdentifierResolutionError. The corpus rejects few programs, so most
+// of the messages are checked here.
 #include <string>
 
 #include "c99_ast.h"

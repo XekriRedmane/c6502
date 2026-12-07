@@ -1,5 +1,4 @@
-// The port of Lark's LALR `ParserState` and `UnexpectedToken`
-// (lark_parser.h).
+// Lark's LALR `ParserState` and `UnexpectedToken` (lark_parser.h).
 #include "lark_parser.h"
 
 #include <algorithm>

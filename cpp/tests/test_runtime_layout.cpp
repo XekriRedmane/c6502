@@ -1,11 +1,8 @@
-// The Python unit tests of the runtime's layout and of the runtime
-// library's helpers that called the Python functions directly, ported
-// by hand, one case per test with each of its assertions:
-// tests/test_runtime_layout.py's `choose_layout` and `helper_footprints`,
-// test_runtime_library.py's `closure` and `helper_sizes`, and
-// test_bin_to_bcd.py's size and footprint of `bin16_to_bcd`. Python's
-// `helper_sizes` is the size of each helper's section in the library's
-// object for that helper alone, which `helper_size` assembles here.
+// Tests of the runtime's layout and of the runtime library's helpers:
+// `choose_layout`, `helper_footprints`, `closure`, the helpers' sizes,
+// and the size and footprint of `bin16_to_bcd`. A helper's size is the
+// size of its section in the library's object for that helper alone,
+// which `helper_size` assembles.
 #include <algorithm>
 #include <set>
 #include <string>
@@ -35,7 +32,7 @@ Bytes range(Int lo, Int hi) {
 }
 
 // Returns the bytes `name` takes in a program, alone, without the
-// helpers it calls (Python's `runtime_library.helper_sizes()[name]`).
+// helpers it calls.
 std::int64_t helper_size(const std::string& name) {
   const auto obj = c6502::binutils::assembler::assemble(
       c6502::passes::library_text({name}), c6502::passes::kLibraryName);
@@ -114,8 +111,7 @@ TEST_CASE("runtime_library: test_runtime_library.py::TestSelection::test_sizes")
 }
 
 TEST_CASE("runtime_library: test_bin_to_bcd.py::TestHelper::test_size_and_cycles") {
-  // docs/builtins.md gives the size. The cycles are measured on the
-  // simulator by the Python test, which stays.
+  // docs/builtins.md gives the size.
   CHECK(helper_size("bin16_to_bcd") == 46);
 }
 

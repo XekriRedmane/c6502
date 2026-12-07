@@ -1,6 +1,6 @@
 // A recorded call of pcpp's `#if` evaluator, for
 // tests/test_pcpp_evaluator.cpp, with its tokens, its hooks, and what
-// Python returned or raised.
+// the evaluator returns or raises.
 #pragma once
 
 #include <cstddef>
@@ -21,7 +21,7 @@ struct EvaluatorCase {
   // With "zero" an unknown name is 0 and an unknown function returns 0,
   // as in CompilePreprocessor. With "none" both hooks give back the
   // name, as with --passthru-unknown-exprs. With "dict" both raise
-  // SyntaxError, as evaluator.py's empty dicts do.
+  // SyntaxError.
   const char* mode;
   // Each token is its type, \001, and its value, and the tokens are
   // separated by \002.

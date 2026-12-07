@@ -256,8 +256,9 @@ Args parse_args(const std::vector<std::string>& argv, std::string& err) {
 
 namespace {
 
-// The `#pragma c6502` directives c6502 used to take, with the
-// whitespace removed, and what to write instead of each.
+// The `#pragma c6502` directives that c6502 rejects, with the
+// whitespace removed, and what the message says to write instead of
+// each.
 const std::pair<const char*, const char*> kReplacedPragmas[] = {
     {"loopunroll(enable)",
      "write the statement attribute `[[c6502::unroll]]` before the loop instead, as in "
@@ -431,8 +432,8 @@ class CompilePreprocessor : public pcpp::Preprocessor {
       if (lower == "nothing" || lower == "none" || lower.empty()) line_directive.reset();
     }
     if (args.passthru_includes) {
-      // `re.compile` raises its error here, which reaches compile.py as
-      // the exception of its class (`re.error` is named "error").
+      // The pattern's error reaches the command as the exception of its
+      // class (`re.error` is named "error").
       try {
         passthru_includes = std::make_shared<py_regex::Regex>(*args.passthru_includes);
       } catch (const py_regex::Error& e) {
@@ -581,12 +582,12 @@ class CompilePreprocessor : public pcpp::Preprocessor {
     return result;
   }
 
-  // `_NumberEvaluator`: rewrites each number token into the spelling
-  // `if_integer` gives before pcpp's evaluator reads it. pcpp catches
-  // whatever its evaluator raises, so the message for an invalid number
-  // goes in `number_error`, which `evalexpr` raises after pcpp returns.
-  // A character constant is rewritten by `without_named_escapes`, so
-  // that pcpp doesn't expand Python's `\N{name}` escape in it.
+  // Rewrites each number token into the spelling `if_integer` gives
+  // before pcpp's evaluator reads it. pcpp catches whatever its
+  // evaluator raises, so the message for an invalid number goes in
+  // `number_error`, which `evalexpr` raises after pcpp returns. A
+  // character constant is rewritten by `without_named_escapes`, so that
+  // pcpp doesn't expand a `\N{name}` escape in it.
   pcpp::EvalResult call_evaluator(const Tokens& tokens, const pcpp::FunctionHook& functions,
                                   const pcpp::IdentifierHook& identifiers) override {
     Tokens rewritten;
@@ -638,8 +639,8 @@ class CompilePreprocessor : public pcpp::Preprocessor {
   }
 
   // Names the line `tok` is on, as "line 3" in the file being
-  // preprocessed, or "line 3 of <path>" in a file it includes.
-  // compile.py's message names the file being compiled.
+  // preprocessed, or "line 3 of <path>" in a file it includes. The
+  // command's message names the file being compiled.
   std::string where(const TokenPtr& tok) const {
     const auto& src = tok->source;
     if (!src || (input_file && host.paths.normcase(host.paths.abspath(*src)) ==

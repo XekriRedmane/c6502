@@ -1,10 +1,7 @@
-// The calls of `apply_split_tables` that the Python unit tests in
-// tests/test_split_tables.py make, with the program the Python function
-// returned and the symbols it replaced, recorded with the capture
-// harness's wrapper on the function while those tests ran. The cases are
-// every call under 30 KB and every call that changed the program. The
-// corpus calls that change the program are those of the games, each over
-// 460 KB, so none is here.
+// Recorded calls of `apply_split_tables`, each with the program the
+// function returns and the symbols it replaces. The corpus calls that
+// change the program are those of the games, each over 460 KB, so none
+// is here.
 #include "doctest.h"
 #include "stage_case.h"
 

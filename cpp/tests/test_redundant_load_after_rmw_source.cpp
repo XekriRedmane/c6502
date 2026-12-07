@@ -1,5 +1,4 @@
-// The `-S -O` text of tests/test_redundant_load_after_rmw.py's signed
-// countdown loop.
+// The `-S -O` text of a signed countdown loop.
 #include <string>
 #include <vector>
 

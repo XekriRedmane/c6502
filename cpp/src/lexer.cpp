@@ -1,4 +1,4 @@
-// lexer.py's C lexer (lexer.h).
+// The C lexer (lexer.h).
 #include "lexer.h"
 
 #include <algorithm>
@@ -38,7 +38,7 @@ constexpr std::array<std::string_view, 47> kKeywords = {
     "typeof", "typeof_unqual",
 };
 
-// The punctuators' terminals in c99.lark.
+// The punctuators' terminals in the C grammar.
 constexpr std::array<std::string_view, 49> kSymbolTerminals = {
     "ELLIPSIS", "COLONCOLON", "LSHIFT_ASSIGN", "RSHIFT_ASSIGN", "ARROW", "PLUSPLUS",
     "MINUSMINUS", "LSHIFT", "RSHIFT", "LE", "GE", "EQ", "NE", "ANDAND", "OROR",
@@ -60,10 +60,11 @@ bool contains(const std::array<std::string_view, N>& a, std::string_view s) {
   return std::find(a.begin(), a.end(), s) != a.end();
 }
 
-// Each keyword has its own terminal in c99.lark, named for the keyword
-// uppercased with leading and trailing underscores stripped (`_Complex`
-// is `COMPLEX`). `_Bool` would then collide with `bool`, so its terminal
-// is `ALT_BOOL`, and `_Thread_local`'s is `ALT_THREAD_LOCAL`.
+// Each keyword has its own terminal in the C grammar, named for the
+// keyword uppercased with leading and trailing underscores stripped
+// (`_Complex` is `COMPLEX`). `_Bool` would then collide with `bool`, so
+// its terminal is `ALT_BOOL`, and `_Thread_local`'s is
+// `ALT_THREAD_LOCAL`.
 std::string keyword_terminal(std::string_view kw) {
   if (kw == "_Bool") {
     return "ALT_BOOL";
@@ -84,7 +85,8 @@ std::string keyword_terminal(std::string_view kw) {
   return out;
 }
 
-// Python's `_TERMINAL_TO_KIND`, or nothing for a terminal it lacks.
+// The token kind of a terminal, or nothing for a terminal that has
+// none.
 std::optional<TokenKind> terminal_kind(std::string_view name) {
   for (std::string_view kw : kKeywords) {
     if (keyword_terminal(kw) == name) {

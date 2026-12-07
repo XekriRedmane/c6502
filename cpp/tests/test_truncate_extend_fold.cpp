@@ -1,6 +1,5 @@
-// The unit tests of tests/test_truncate_extend_fold.py, ported: the
-// folds of a Truncate of an extend and of an extend of an extend, and
-// the gates that leave a name alone when SSA didn't rename it.
+// The folds of a Truncate of an extend and of an extend of an extend,
+// and the gates that leave a name alone when SSA didn't rename it.
 #include <string>
 #include <vector>
 

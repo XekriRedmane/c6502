@@ -1,9 +1,8 @@
-// Tests of src/passes/linker_objects.*: Python's message for both raise
-// sites of the linker's functions on the objects, which
-// tools/capture_binutils.py's records don't reach, and the results of
-// the Python functions for small objects. `c6502cpp check-binutils`
-// checks the functions on every call the corpus and the suite make of
-// them.
+// Tests of src/passes/linker_objects.*: the message of both errors of
+// the linker's functions on the objects, which the records of the
+// corpus don't reach, and the results for small objects. `c6502cpp
+// check-binutils` checks the functions on every call the corpus and the
+// suite make of them.
 #include <memory>
 #include <optional>
 #include <string>
@@ -144,8 +143,7 @@ TEST_CASE("output_symbols names each file by Path(path).name and sorts each tabl
     rows.emplace_back(s.name, s.value, s.size, s.bind, s.type, o.output >= 0 ? -1 : s.shndx,
                       s.other);
   }
-  // Python gives these, with the output section where the sixth item
-  // is -1 here.
+  // The sixth item is -1 for a symbol in an output section.
   CHECK(rows == std::vector<Row>{{"u.o", 0, 0, 0, 4, 65521, 0},
                                  {"f", 2048, 3, 1, 2, -1, 0},
                                  {"X", 4660, 0, 1, 0, 65521, 0},
@@ -207,7 +205,8 @@ TEST_CASE("merge_identical redefines the later copies' symbols in place") {
   ob.sections[0]->relocs.push_back(elf::Reloc{1, elf::R_MOS_ADDR16, mb, 1});
   const std::optional<linker::Contents> c = linker::contents(1, ob, mb);
   REQUIRE(c.has_value());
-  // Python gives ('.rodata', 1, 2, 1, 2, b'\x01\x02', ((0, 4, 'ext', 1),)).
+  // The contents are ('.rodata', 1, 2, 1, 2, b'\x01\x02', ((0, 4,
+  // 'ext', 1),)).
   CHECK(c->name == ".rodata");
   CHECK(c->type == 1);
   CHECK(c->flags == 2);
@@ -221,7 +220,7 @@ TEST_CASE("merge_identical redefines the later copies' symbols in place") {
     metas[i].items = {{.name = names[i], .section = ".rodata", .merge = true}};
   ld::Objects objects{{"a.o", oa}, {"b.o", ob}, {"c.o", oc}};
   linker::merge_identical(objects, metas);
-  // Python leaves 2, 1, and 2 sections and the items [['A@lo'], [],
+  // The merge leaves 2, 1, and 2 sections and the items [['A@lo'], [],
   // ['C@lo']], and B@lo's symbol becomes a global undefined A@lo.
   CHECK(objects[0].second.sections.size() == 2);
   CHECK(objects[1].second.sections.size() == 1);

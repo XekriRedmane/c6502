@@ -120,9 +120,9 @@ const char kUsage[] =
     "other forms write the programs, check given files, reduce a failing\n"
     "program, and find the TAC pass that changes a result (src/fuzz/command.h).\n";
 
-// Returns the command line as UTF-8, as Python reads it. On Windows the
-// `argv` of `main` is in the ANSI code page, so the arguments are read
-// again from the wide command line.
+// Returns the command line as UTF-8. On Windows the `argv` of `main` is
+// in the ANSI code page, so the arguments are read again from the wide
+// command line.
 std::vector<std::string> utf8_args(int argc, char** argv) {
 #ifdef _WIN32
   int n = 0;
@@ -180,8 +180,8 @@ bool dump_roundtrips(const std::string& text, std::string_view module) {
 }
 
 // The count of one stage call's records that `check-captures` checked:
-// those whose values all made the trip to C++ and back, and for a
-// ported call those whose results matched.
+// those whose values all read and wrote back, and of a call that runs,
+// those whose results matched.
 struct StageCount {
   std::size_t calls = 0;
   std::size_t round_tripped = 0;
@@ -543,7 +543,8 @@ int cmd_check_preprocess(const std::vector<std::string>& args) {
 }
 
 // `check-regex`: checks each record of Python's `re` in the files under
-// `args` (src/py_regex_cases.h), one JSON object per line.
+// `args` against py_regex (src/py_regex_cases.h), one JSON object per
+// line.
 int cmd_check_regex(const std::vector<std::string>& args) {
   bool verbose = false;
   std::vector<fs::path> files;

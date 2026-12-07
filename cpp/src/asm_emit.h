@@ -1,5 +1,4 @@
-// The port of asm_emit.py, which writes an asm2 program as dasm's 6502
-// assembly text.
+// Writes an asm2 program as dasm's 6502 assembly text.
 #pragma once
 
 #include <map>
@@ -13,15 +12,14 @@
 
 namespace c6502::asm_emit {
 
-// Symbol names with their addresses, in the order of a Python dict.
+// Symbol names with their addresses, in the order they were added.
 using OrderedAddrs = std::vector<std::pair<std::string, asdl::Int>>;
 
-// The keyword arguments of Python's `emit_program`.
+// The options of `emit_program`.
 struct EmitOptions {
   // `zp_slot_symbols`: each symbol the output binds with an `EQU`, in
-  // the dict's order, which decides the name `_pick_symbol` gives a
-  // `(zp),Y` pointer among several at one address. Empty stands for
-  // `None` too, since the Python code tests the dict's truth.
+  // order, which decides the name `pick_symbol` gives a `(zp),Y`
+  // pointer among several at one address. Empty means none.
   OrderedAddrs zp_slot_symbols;
   // `link_metadata_lines`: the link metadata block
   // (`zp_link_metadata.format_metadata`), written after the EQU block.
@@ -33,11 +31,10 @@ struct EmitOptions {
 
 // Returns the text of `prog`: the EQU block, the link metadata block,
 // and each function and static in order, one blank line apart, after
-// `passes/y_peephole.py`'s rewrite of the `LDY` lines. `layout` is the
-// runtime's zero-page layout of the compile (`runtime_layout.current()`).
-// Throws `CompileError` with Python's type (`ValueError`, `TypeError`)
-// and message for an instruction the 6502 can't encode, as Python
-// raises.
+// `passes/y_peephole.h`'s rewrite of the `LDY` lines. `layout` is the
+// runtime's zero-page layout of the compile. Throws a `CompileError`
+// of type `ValueError` or `TypeError` for an instruction the 6502
+// can't encode.
 std::string emit_program(const asm2_ast::Program& prog, const passes::RuntimeLayout& layout,
                          const EmitOptions& options);
 
@@ -49,10 +46,8 @@ std::string emit_program(const asm2_ast::Program& prog, const passes::RuntimeLay
 std::string instr_line(std::string_view opcode, std::string_view operand = {});
 
 // Return the lines of one instruction, one function, and one static
-// object, as Python's `emit_instruction`, `emit_function`, and
-// `emit_static_variable` give them outside `emit_program`, where no
-// symbol names a `(zp),Y` pointer and the pointer is written as its
-// address.
+// object outside `emit_program`, where no symbol names a `(zp),Y`
+// pointer and the pointer is written as its address.
 std::vector<std::string> emit_instruction(const asm2_ast::Type_instruction& instr);
 std::vector<std::string> emit_function(const asm2_ast::Function& fn);
 std::vector<std::string> emit_static_variable(const asm2_ast::StaticVariable& sv);

@@ -1,5 +1,4 @@
-// The `-S -O` text of tests/test_branch_through_jump.py's backward
-// `goto`.
+// The `-S -O` text of a backward `goto`.
 #include <string>
 
 #include "compile_case.h"

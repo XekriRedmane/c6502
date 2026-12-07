@@ -1,6 +1,5 @@
-// The tests of tests/test_direct_member_access.py that read the `-S -O`
-// text: a member store to a global is a plain `STA g+k`, and a local
-// struct whose address doesn't escape has no pointer.
+// Under `-O`, a member store to a global is a plain `STA g+k`, and a
+// local struct whose address doesn't escape has no pointer.
 #include <stdexcept>
 #include <string>
 

@@ -19,11 +19,10 @@
 // -1 are left out, since C leaves them undefined, and shift counts are
 // less than N.
 //
-// The programs are written here with the Python test's draws from
-// CPython's `random`, and the expected bytes of each result are the
-// Python model's (bit_precise.py), frozen in
-// cpp/tests/frozen/sim/bitint_sim.txt, since the compiler folds
-// constants with the C++ form of that model.
+// The operands are drawn with `py_random`, and the expected bytes of
+// each result are frozen in cpp/tests/frozen/sim/bitint_sim.txt, from a
+// model of the bit-precise types written apart from the compiler's,
+// since the compiler folds constants with its own model.
 #include <cstdio>
 #include <map>
 #include <sstream>
@@ -93,10 +92,10 @@ std::vector<Int> values(int width, bool is_signed, py_random::Random& rng) {
   return vals;
 }
 
-// Python's `repr` of the double `a + 0.5` (or `a - 0.5` for a negative
-// `a`), or of `float(a)` for a whole `a` with `whole`. Every such value
-// is below 2^53 in magnitude, so its shortest digits are its exact
-// decimal, in fixed notation.
+// The shortest decimal text of the double `a + 0.5` (or `a - 0.5` for a
+// negative `a`), or of `float(a)` for a whole `a` with `whole`. Every
+// such value is below 2^53 in magnitude, so its shortest digits are its
+// exact decimal, in fixed notation.
 std::string float_repr(Int a, bool whole) { return asdl::int_to_string(a) + (whole ? ".0" : ".5"); }
 
 std::vector<Case> operator_cases() {

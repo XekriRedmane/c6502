@@ -1,5 +1,5 @@
-// The simulator tests of tests/test_typeof.py: a program that checks C23's
-// `typeof` and `typeof_unqual` (§6.7.3.6) returns 0 in both pipelines.
+// A program that checks C23's `typeof` and `typeof_unqual` (§6.7.3.6)
+// returns 0 in both pipelines.
 #include <cstdint>
 #include <string>
 #include <tuple>

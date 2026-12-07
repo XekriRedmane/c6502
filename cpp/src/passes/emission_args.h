@@ -33,8 +33,8 @@ LinkMetadata link_metadata(const json::Value& v);
 std::map<std::string, NameSet, std::less<>> preferred_symbols(const json::Value& v);
 
 // Returns the tagged JSON of `ItemMeta` and `ZpObjectMeta` lists and of
-// an ordered dict of addresses, and the JSON of a list of strings,
-// spaced as Python's `json.dumps` spaces it.
+// an ordered map of addresses, and the JSON of a list of strings,
+// spaced as json.h's `dump` spaces it.
 std::string items_json(const std::vector<ItemMeta>& items);
 std::string zp_objects_json(const std::vector<ZpObjectMeta>& objects);
 std::string ordered_addrs_json(const OrderedSymbolAddrs& addrs);

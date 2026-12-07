@@ -1,8 +1,8 @@
 // Tests of the tagged JSON codecs of the compile's tables
 // (src/tagged_json.h) and of OrderedMap. The corpus check is
 // `check-captures` on a capture of the stage calls, which reads and
-// writes back every value Python records; these cover the forms the
-// corpus has few of.
+// writes back every recorded value; these cover the forms the corpus
+// has few of.
 #include <string>
 
 #include "doctest.h"
@@ -40,7 +40,7 @@ TEST_CASE("OrderedMap keeps the order of insertion, as a dict does") {
 }
 
 TEST_CASE("a set is written sorted by the JSON of its elements") {
-  // Python sorts the encodings as text, so 10 comes before 9.
+  // A set's encodings are sorted as text, so 10 comes before 9.
   CHECK(again<tagged::SetOf<tagged::IntC>>(R"({"set": [10, 9, 128]})") ==
         R"({"set": [10, 128, 9]})");
   CHECK(again<tagged::NameSetC>(R"({"set": ["b", "a"]})") == R"({"set": ["a", "b"]})");

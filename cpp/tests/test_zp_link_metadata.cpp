@@ -1,10 +1,9 @@
-// The Python unit tests of `parse_metadata` (passes/zp_link_metadata.py),
-// ported by hand, one case per test. Each round trip formats the
-// test's metadata, built from its tagged JSON, parses the text back,
-// and checks that the result's JSON is Python's, which is the JSON of
-// the metadata the test started from. The formatted lines are
-// checked by the recorded calls of `format_metadata` in
-// test_zp_link_metadata_calls.cpp and test_slot_sharing_calls.cpp.
+// Tests of `parse_metadata` (src/passes/zp_link_metadata.h). Each round
+// trip formats a metadata built from its tagged JSON, parses the text
+// back, and checks that the result's JSON is that of the metadata it
+// started from. The formatted lines are checked by the recorded calls
+// of `format_metadata` in test_zp_link_metadata_calls.cpp and
+// test_slot_sharing_calls.cpp.
 #include <string>
 #include <vector>
 

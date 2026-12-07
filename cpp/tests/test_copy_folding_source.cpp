@@ -1,7 +1,6 @@
-// The tests of tests/test_copy_folding.py that compiled a program with
-// `-O`. `fold_copies` makes a producer write the name a single-use
-// temporary was copied to, which leaves an in-place add that the INC
-// peephole turns into `INC; BNE; INC`.
+// Under `-O`, `fold_copies` makes a producer write the name a
+// single-use temporary was copied to, which leaves an in-place add that
+// the INC peephole turns into `INC; BNE; INC`.
 #include <string>
 
 #include "compile_case.h"

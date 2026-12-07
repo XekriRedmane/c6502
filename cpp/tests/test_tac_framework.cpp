@@ -1,7 +1,6 @@
 // Tests of the shared helpers of the TAC optimizer's passes: the
-// framework's run loops, `rewrite_uses_in`, and `value_range`, on the
-// cases the corpus check (tools/capture_helpers.py --tac-only) doesn't
-// reach or that the C++ port handles differently from Python.
+// framework's run loops, `rewrite_uses_in`, and `value_range`, on cases
+// the corpus check (`check-helpers`) doesn't reach.
 #include <string>
 #include <vector>
 
@@ -35,8 +34,7 @@ Symbol local(c99::Type_data_type t) { return Symbol{.type = std::move(t), .attrs
 
 TEST_CASE("run_def_use: a Rewrite that drops a definition dropped before is skipped") {
   // Both copies of `a` would drop its definition. The second Rewrite
-  // finds it dropped already and is skipped, as Python's DefUsePass
-  // skips it.
+  // finds it dropped already and is skipped.
   NameSet ssa{"a", "b", "c"};
   const PassContext ctx{.ssa_dsts = &ssa};
   const auto out = framework::run_def_use(
@@ -60,8 +58,8 @@ TEST_CASE("run_def_use: a Rewrite that drops a definition dropped before is skip
 }
 
 TEST_CASE("run_def_use: a bare list hides its definition from later rewrites") {
-  // Python keeps a bare list in the view, which no isinstance test
-  // matches, so the rewrite of the second instruction sees no Copy.
+  // A bare list in the view is no instruction, so the rewrite of the
+  // second instruction sees no Copy.
   NameSet ssa{"a", "b"};
   const PassContext ctx{.ssa_dsts = &ssa};
   bool saw_definition = true;
@@ -110,9 +108,9 @@ TEST_CASE("rewrite_uses_in: the fields that aren't operands read stay") {
 }
 
 TEST_CASE("max_value: a product or a shift past 128 bits gives no bound") {
-  // Python multiplies two bounds of 2^64 - 1 and finds the product too
-  // big for the destination. The C++ port tests that without forming
-  // the product, which an asdl::Int can't hold.
+  // The product of two bounds of 2^64 - 1 is too big for the
+  // destination. The check finds that without forming the product,
+  // which an asdl::Int can't hold.
   SymbolTable symbols{{"a", local(c99::ULongLong{})},
                       {"b", local(c99::ULongLong{})},
                       {"p", local(c99::ULongLong{})},

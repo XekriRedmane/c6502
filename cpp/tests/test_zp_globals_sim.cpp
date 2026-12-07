@@ -1,8 +1,8 @@
-// The simulator tests of tests/test_zp_globals.py: zero-page globals
-// (`[[c6502::zeropage]]`, src/passes/zp_globals.h) are initialized and
-// aliased right in both pipelines, busy globals promoted under `-O` keep
-// their values, and linked units share zero-page objects, including a
-// promoted object that doesn't fit and goes back.
+// Zero-page globals (`[[c6502::zeropage]]`, src/passes/zp_globals.h)
+// are initialized and aliased right in both pipelines, busy globals
+// promoted under `-O` keep their values, and linked units share
+// zero-page objects, including a promoted object that doesn't fit and
+// goes back.
 #include <cstdint>
 #include <string>
 #include <tuple>

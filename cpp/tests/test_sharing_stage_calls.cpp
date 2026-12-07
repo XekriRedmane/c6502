@@ -1,22 +1,10 @@
-// The calls that the unit tests of group B's Python modules make of
-// `find_shares`, `pinned_param_copies`, `slot_aliases`,
+// Calls of `find_shares`, `pinned_param_copies`, `slot_aliases`,
 // `changed_param_slots`, `preferred_symbols`, `allocate_zp_slots`,
 // `allocate_function_locals`, `build_local_slot_symbols`,
 // `plan_zero_page`, `access_weights`, `build_metadata`,
-// `allocate_zp_globals`, and `choose_layout`, each with what the Python
-// function returned or the exception it raised, which the C++ port must
-// return or throw too. They were recorded by wrapping the Python
-// functions while the unit tests of tests/test_slot_sharing.py,
-// test_zp_slot_allocation.py, test_zp_local_allocation.py,
-// test_zp_globals.py, test_runtime_layout.py, test_zp_link_metadata.py,
-// test_leaf_zp_abi.py, test_address_attr.py, test_param_registers.py,
-// test_recursion_saves.py, and test_linker.py ran. Every call that
-// raised is kept, and of the others the first call of each function in
-// each test that gave a non-empty result. The calls that every compile
-// makes (`plan_zero_page`, `access_weights`, `changed_param_slots`,
-// `preferred_symbols`, `slot_aliases`, `build_metadata`) are kept only
-// from the modules that test them. The captures of the corpus hold the
-// other calls.
+// `allocate_zp_globals`, and `choose_layout`, each with what the
+// function returns or the exception it throws. The captures of the
+// corpus hold the other calls.
 #include "doctest.h"
 #include "sharing_case.h"
 

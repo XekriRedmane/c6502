@@ -46,7 +46,7 @@ passes::FrontEndOptions front_options(const Options& options) {
   return front;
 }
 
-// errors.py's classes that derive from another than `Exception`.
+// The error classes that derive from another than `Exception`.
 const std::map<std::string_view, std::string_view>& parents() {
   static const std::map<std::string_view, std::string_view> table = {
       {"UnexpectedInput", "LarkError"},       {"UnexpectedToken", "UnexpectedInput"},

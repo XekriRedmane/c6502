@@ -1,6 +1,6 @@
-// The port of Lark's basic lexer (lark_lexer.h). The terminals and
-// their order come from lark_table.h, and each pattern of type "re" is
-// matched by py_regex with Python's semantics.
+// Lark's basic lexer (lark_lexer.h). The terminals and their order come
+// from lark_table.h, and each pattern of type "re" is matched by
+// py_regex with Python's semantics.
 #include "lark_lexer.h"
 
 #include <memory>
@@ -64,8 +64,8 @@ void append_utf8(std::string& out, char32_t c) {
   }
 }
 
-// Returns the length of `s` after Python's `s.expandtabs()`, with tab
-// stops every 8 columns.
+// Returns the length of `s` with each tab expanded to the next tab
+// stop, every 8 columns.
 std::size_t expanded_length(std::u32string_view s) {
   std::size_t total = 0;
   std::size_t column = 0;

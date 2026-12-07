@@ -1,5 +1,5 @@
-// The tests of tests/test_volatile_named.py that read the `-S` text of
-// reads and writes of a named `volatile` object, each of which stays.
+// The `-S` text of reads and writes of a named `volatile` object, each
+// of which stays.
 #include <regex>
 #include <string>
 

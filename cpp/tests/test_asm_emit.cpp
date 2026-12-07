@@ -1,8 +1,6 @@
-// The calls that the unit tests of tests/test_asm_emit.py make of
-// asm_emit.py's `emit_program`, `emit_instruction`, `emit_function`, and `emit_static_variable`, each with what the test gives the function
-// and what the Python function returned or raised, which the C++
-// port must return or throw too. They were recorded by wrapping the
-// Python functions while their unit tests ran.
+// Calls of `emit_program`, `emit_instruction`, `emit_function`, and
+// `emit_static_variable`, each with what the function is given and what
+// it returns or throws.
 #include "doctest.h"
 #include "call_case.h"
 

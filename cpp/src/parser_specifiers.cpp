@@ -1,8 +1,8 @@
-// The specifiers, qualifiers, and attributes of part R2 of the parser's
-// descent (parser_declarations.h): parser.py's `_resolve_data_type`,
-// `_split_specifiers`, `_apply_qualifiers`, the checks of the C23
-// attributes (parser.py:1091-1678), and the helpers of the shared
-// interface that build types and constants from them.
+// The specifiers, qualifiers, and attributes of the declarations part
+// of the parser's descent (parser_declarations.h): the resolution of
+// the type specifiers, the split of a declaration's specifiers, the
+// qualifiers, the checks of the C23 attributes, and the helpers of the
+// shared interface that build types and constants from them.
 #include <algorithm>
 #include <cstdint>
 #include <set>
@@ -28,7 +28,7 @@ using AttrList = std::vector<std::pair<std::string, AttributeArg>>;
 std::string repr(std::string_view s) { return pyrepr::string(s); }
 
 // The c6502 attributes that go before a statement, with the statements
-// each applies to, in messages (parser.py's `_STATEMENT_ATTRIBUTES`).
+// each applies to, in messages.
 const std::vector<std::pair<std::string_view, std::string_view>>& statement_attributes() {
   static const std::vector<std::pair<std::string_view, std::string_view>> kAttrs = {
       {"unroll", "a `for` statement"},
@@ -49,7 +49,7 @@ const std::string_view* statement_attribute(std::string_view name) {
 }
 
 // What a standard attribute may apply to, and whether it takes a string
-// literal (parser.py's `_STANDARD_ATTRIBUTES`).
+// literal.
 struct StandardAttribute {
   std::string_view name;
   std::set<std::string_view> kinds;
@@ -101,10 +101,10 @@ int count_type(const std::vector<Spec>& specs, int type) {
       std::count_if(specs.begin(), specs.end(), [type](const Spec& s) { return s.type == type; }));
 }
 
-// Returns parser.py's `_bit_precise_type` of a specifier list with
-// `_BitInt(N)` in it, which may have one `signed` or one `unsigned`
-// besides (C23 §6.7.3.1p2). N must be at least 2 for `_BitInt` and at
-// least 1 for `unsigned _BitInt` (§6.7.3.1p4).
+// Returns the type of a specifier list with `_BitInt(N)` in it, which
+// may have one `signed` or one `unsigned` besides (C23 §6.7.3.1p2). N
+// must be at least 2 for `_BitInt` and at least 1 for `unsigned
+// _BitInt` (§6.7.3.1p4).
 Type bit_precise_type(const std::vector<Spec>& type_specs) {
   const Terminals& t = terminals();
   std::vector<const Spec*> bitints;
@@ -228,7 +228,7 @@ std::vector<std::uint32_t> wide_value(std::string_view spelling) {
 }
 
 // Returns the digits of `limbs` in `base`, 10 or 16, with uppercase
-// hexadecimal digits, as Python's `str` and `format(x, "X")` write them.
+// hexadecimal digits.
 std::string wide_digits(std::vector<std::uint32_t> limbs, unsigned base) {
   std::string out;
   while (!limbs.empty()) {
@@ -271,14 +271,14 @@ bool int_in_range(const AttributeArg& arg, asdl::Int high) {
 
 std::string arg_hex(const AttributeArg& arg) {
   if (!arg.integer.fits()) {
-    // Python prints every digit of a value wider than 127 bits.
+    // Every digit of a value wider than 127 bits is printed.
     return wide_digits(wide_value(arg.spelling), 16);
   }
   return pyrepr::hex(arg.integer.value, 0);
 }
 
-// Returns parser.py's `_fixed_address`: the address `address(...)` gives
-// on `where`, checked to be an integer in the 6502's 16-bit space.
+// Returns the address `address(...)` gives on `where`, checked to be an
+// integer in the 6502's 16-bit space.
 asdl::Int fixed_address(const AttributeArg& arg, std::string_view where) {
   if (arg.kind != AttributeArg::Kind::kInt) {
     throw ParserError("`[[c6502::address(...)]]` takes an integer address; saw " +
@@ -351,7 +351,7 @@ std::string storage_name(Storage storage) {
     case Storage::kNone:
       break;
   }
-  // Python's `type(None).__name__.lower()`.
+  // No caller passes `Storage::kNone`, since each tests for it first.
   return "nonetype";
 }
 

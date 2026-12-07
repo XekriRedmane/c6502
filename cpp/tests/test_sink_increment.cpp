@@ -1,11 +1,8 @@
-// The recorded calls of `tac_sink_increments`, the C++ port of
-// passes/optimization/sink_increment.py, with what the Python pass
-// returned. They were recorded with the capture harness's wrappers
-// while tests/test_sink_increment.py ran, through the TAC optimizer's
-// driver and through the Python entry points that the tests call
-// directly. They are the calls that changed the function or the
-// symbols, and the calls of small synthetic functions through those
-// entry points.
+// The recorded calls of `tac_sink_increments`, with what the pass
+// returns and the changes it makes to the symbols. They are calls
+// through the TAC optimizer's driver and calls of the pass's entry
+// points on small synthetic functions that change the function or the
+// symbols.
 #include "doctest.h"
 #include "stage_case.h"
 

@@ -1,10 +1,7 @@
-// The calls of designators.normalize_initializer that the Python unit
-// tests make (tests/test_designated_init.py, test_compound_literal.py,
-// test_empty_initializer.py, test_string_lifting.py, and
-// test_constexpr.py), each recorded as a line of JSON with Python's
-// result: the initializer's and the type's dumps, the name the messages
-// use, the members of each tag the call asked for, and the result's dump
-// or the error's class and message.
+// Recorded calls of `normalize_initializer`, each a line of JSON with
+// the initializer's and the type's dumps, the name the messages use,
+// the members of each tag the call asks for, and the result's dump or
+// the error's class and message.
 #include <map>
 #include <optional>
 #include <string>

@@ -1,5 +1,5 @@
 // The `-S -O` text of a read through a `static` function's pointer
-// result right after the call, from tests/test_return_in_zero_page.py.
+// result right after the call.
 #include <string>
 
 #include "compile_case.h"

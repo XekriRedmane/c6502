@@ -1,5 +1,5 @@
-// objdump.py, which shows what's in c6502 objects and executables as
-// GNU objdump does, with the disassembly in dasm's syntax.
+// objdump, which shows what's in c6502 objects and executables as GNU
+// objdump does, with the disassembly in dasm's syntax.
 //
 //     -d, --disassemble      disassemble the code sections
 //     -D, --disassemble-all  disassemble every loaded section, data as DC.B
@@ -40,12 +40,11 @@ std::vector<std::string> symbol_table(const elf::ElfFile& elf);
 std::vector<std::string> relocations(const elf::ElfFile& elf, const std::set<std::string>* only);
 std::vector<std::string> full_contents(const elf::ElfFile& elf, const std::set<std::string>* only);
 
-// Runs objdump.py's `main` on the command line `argv` (the program's
-// name first), with the files `read_file` gives and argparse's usage and
-// help wrapped for `columns` columns, as nm's `main` does (nm.h), and
+// Runs objdump on the command line `argv` (the program's name first),
+// with the files `read_file` gives and argparse's usage and help
+// wrapped for `columns` columns, as nm's `main` does (nm.h), and
 // returns the exit status. A command line that asks for nothing to be
-// shown returns 2 with objdump.py's own message, which Python returns
-// where argparse raises SystemExit.
+// shown returns 2 with objdump's own message.
 int main(const std::vector<std::string>& argv, const nm::ReadFile& read_file, int columns,
          std::string& out, std::string& err);
 

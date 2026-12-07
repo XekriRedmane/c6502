@@ -1,12 +1,9 @@
-// The calls of string lifting that the Python unit tests make, each
-// recorded with Python's result: the input program's dump, and the
-// output's dump or the message of the TypeCheckError that
-// `normalize_initializer` raised. They are the distinct calls of
-// tests/test_string_lifting.py, the smallest call of the suite that
-// reaches each line of passes/string_lifting.py no call of the corpus
-// reaches (`char s[] = {"abc"};`, which is `char s[] = "abc";`, and a
-// call through an expression), and from the rest of the suite one call
-// for each message the pass raised, since no call of the corpus raises.
+// Recorded calls of string lifting, each with the input program's dump,
+// and the output's dump or the message of the TypeCheckError that
+// `normalize_initializer` raises. They include `char s[] = {"abc"};`,
+// which is `char s[] = "abc";`, a call through an expression, and a
+// call for each message the pass gives, since no call of the corpus
+// raises.
 #include <string>
 
 #include "c99_ast.h"

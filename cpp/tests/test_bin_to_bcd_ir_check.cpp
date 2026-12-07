@@ -1,9 +1,6 @@
 // The IR checks of the runtime helper bin16_to_bcd and of the decimal
-// flag, ported by hand from tests/test_bin_to_bcd.py's `TestIrCheck`,
-// with the messages the Python checks gave. In Python, asm_to_asm2's
-// `translate_program` runs `check_asm2` itself when the checks are on.
-// In C++ the stage driver runs it after `lower_to_asm2`, so these cases
-// make both calls.
+// flag. The stage driver runs `check_asm2` after `lower_to_asm2`, so
+// these cases make both calls.
 #include <string>
 #include <variant>
 #include <vector>

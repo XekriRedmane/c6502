@@ -1,8 +1,7 @@
-// The simulator tests of tests/test_step_pos_sim.py: `step_pos`
-// decrements a slot's animation counter, adds 3 to its 16-bit world X
-// with the carry between the bytes, and calls `apply_bobble`. Each
-// scenario logs the slot's bytes and the last call's arguments, and both
-// pipelines log the bytes computed by hand.
+// `step_pos` decrements a slot's animation counter, adds 3 to its
+// 16-bit world X with the carry between the bytes, and calls
+// `apply_bobble`. Each scenario logs the slot's bytes and the last
+// call's arguments, and both pipelines log the bytes computed by hand.
 #include <cstdint>
 #include <string>
 #include <tuple>

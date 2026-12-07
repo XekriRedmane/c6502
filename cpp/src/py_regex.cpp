@@ -1,5 +1,5 @@
-// The matcher of py_regex.h, in three parts. `Parser` is a port of
-// Python 3.11's `re/_parser.py`, which turns a pattern into a tree of
+// The matcher of py_regex.h, in three parts. `Parser` follows Python
+// 3.11's `re/_parser.py`, which turns a pattern into a tree of
 // (opcode, argument) items with the errors Python raises. `Compiler`
 // walks that tree as `re/_compiler.py`'s `_compile` does, with its
 // errors and its treatment of case folding, and builds a tree of
@@ -453,7 +453,7 @@ unsigned flag_of(char32_t c) {
 
 // Returns `str.isalpha()` of a one-character string, for the choice
 // between "unknown flag" and "missing ..." after a group's flags. A
-// non-ASCII character there is reported as unsupported, since the port
+// non-ASCII character there is reported as unsupported, since py_regex
 // has no table of Unicode letters.
 bool flag_char_isalpha(char32_t c) {
   if (c >= 0x80) {

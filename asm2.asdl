@@ -17,9 +17,8 @@ module ASM2 {
     --
     -- Every operand / static_init / reg / condition / top_level
     -- type is a structural copy of the matching asm_ast type.
-    -- They're distinct Python classes (dataclasses don't unify
-    -- across modules), so asm_to_asm2 walks each operand and
-    -- produces a fresh asm2_ast value.
+    -- They're distinct types, one in each module, so asm_to_asm2
+    -- walks each operand and produces a fresh asm2_ast value.
     program = Program(top_level*)
     top_level =
         Function(identifier name, bool is_global, identifier* params, instruction* instructions)

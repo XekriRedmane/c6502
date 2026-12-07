@@ -1,7 +1,7 @@
-// Checks of the parts of bit_precise.py that c99_to_tac reads, and of
-// c99_to_tac's fold of a cast of a floating constant, against the values
-// the Python functions give. tests/test_fp_arith.cpp checks fp_arith and
-// builtin_functions, which c99_to_tac reads too.
+// Checks of the parts of bit_precise that c99_to_tac reads, and of
+// c99_to_tac's fold of a cast of a floating constant.
+// tests/test_fp_arith.cpp checks fp_arith and builtin_functions, which
+// c99_to_tac reads too.
 #include <utility>
 
 #include "bit_precise.h"
@@ -34,8 +34,8 @@ TEST_CASE("c99_to_tac: casts of floating constants fold as Python's do") {
   CHECK(std::get<tac::ConstFloat>(fold_fp_cast_constant(c99::Float{}, dbl(0x4202A05F20000000ll))).bits ==
         1343554297);
   CHECK(value(fold_fp_cast_constant(int_t, tac::ConstFloat{.bits = 0x4079999A})) == 3);
-  // An unsigned source is masked to the low byte of its class, as
-  // Python's fold does, and a bit-precise source is read at its width.
+  // An unsigned source is masked to the low byte of its class, and a
+  // bit-precise source is read at its width.
   CHECK(std::get<tac::ConstFloat>(fold_fp_cast_constant(c99::Float{}, tac::ConstUInt{.value = -1})).bits ==
         1132396544);
   CHECK(std::get<tac::ConstFloat>(fold_fp_cast_constant(c99::Float{}, tac::ConstInt24{.value = 0x800000}))

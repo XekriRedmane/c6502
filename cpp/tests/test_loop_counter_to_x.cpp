@@ -1,4 +1,4 @@
-// The asm tests of tests/test_loop_counter_to_x.py, ported.
+// Tests that run `loop_counter_to_x` on asm.
 #include <algorithm>
 #include <string>
 #include <vector>

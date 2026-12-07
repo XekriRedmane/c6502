@@ -1,4 +1,4 @@
-// The `-S -O` text of tests/test_carry_in_add.py's program.
+// The `-S -O` text of a program that the carry-in-add pass changes.
 #include <string>
 
 #include "compile_case.h"

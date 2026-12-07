@@ -1,9 +1,9 @@
-// Tests of the linker scripts (src/passes/link_script.*): Python's
-// message for every raise site of `parse_script`, Python's text
-// handling (Unicode spaces and digits, positions in code points), and
-// `read_script`'s file reading in the locale's encoding. `c6502cpp
-// check-binutils` checks `parse_script` on every script the corpus and
-// the suite give it.
+// Tests of the linker scripts (src/passes/link_script.*): the message
+// of every error `parse_script` raises, its handling of text (Unicode
+// spaces and digits, positions in code points), and `read_script`'s
+// file reading in the locale's encoding. `c6502cpp check-binutils`
+// checks `parse_script` on every script the corpus and the suite give
+// it.
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -35,8 +35,8 @@ std::string error_of(const std::string& text) {
   return "no error";
 }
 
-// Each script with the message Python 3.11 gives for it, one for each
-// of the 18 raise sites of link_script.py in the order of the file.
+// Each script with the message `parse_script` gives for it, one for
+// each of its 18 errors.
 const std::vector<std::pair<std::string, std::string>> kErrors = {
     {"MEMORY { r : ORIGIN = 0, LENGTH = 1 }\n  @oops", "line 2: can't read '@oops'"},
     {"MEMORY {", "unexpected end of script"},
@@ -109,7 +109,7 @@ TEST_CASE("parse_script computes a region's values as Python does") {
   CHECK(s.regions.at("q").origin == 16384);
   CHECK(s.regions.at("q").length == 2097152);
   CHECK(s.regions.at("p").origin == 0x7FF);
-  // Python's `//` rounds toward negative infinity.
+  // `/` rounds toward negative infinity.
   CHECK(s.regions.at("p").length == -4);
 }
 
@@ -146,7 +146,7 @@ TEST_CASE("parse_script's Script makes Python's tagged JSON") {
 }
 
 TEST_CASE("parse_script reports a value past the port's 125 bits") {
-  // Python takes the number, 2**127, which the 128-bit values can't.
+  // The number, 2**127, doesn't fit the 128-bit values.
   CHECK_THROWS_AS(
       ls::parse_script("MEMORY { r : ORIGIN = 0x80000000000000000000000000000000, LENGTH = 1 }"),
       InternalError);
@@ -182,8 +182,8 @@ std::string read_error(const std::string& path) {
 TEST_CASE("read_script reads the file in the locale's encoding with universal newlines") {
   const std::string enc = ls::locale_encoding();
 #ifdef _WIN32
-  // compile.py run normally on this machine reads cp1252, Windows' ANSI
-  // code page for English.
+  // Without PYTHONUTF8 set, the locale's encoding on this machine is
+  // cp1252, Windows' ANSI code page for English.
   if (std::getenv("PYTHONUTF8") == nullptr) CHECK(enc == "cp1252");
 #endif
   // The bytes C3 A9 are "é" in UTF-8 and "Ã©" in cp1252, so the

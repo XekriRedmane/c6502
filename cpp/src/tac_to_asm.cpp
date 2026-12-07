@@ -58,7 +58,7 @@
 //                              (SEC); LDA/ADC (SBC)/STA` per byte and
 //                              `CLD`, and keeping it one instruction until
 //                              then keeps every asm pass out of the
-//                              decimal-mode region (passes/decimal_arith.py).
+//                              decimal-mode region (passes/decimal_arith.h).
 //   Binary(Equal/NotEqual)  -> a compare, a branch, and a 0 or 1. Wider
 //                              operands are compared from the high byte
 //                              down, with a BNE out after each byte but
@@ -116,7 +116,7 @@
 // The runtime helpers' layouts
 //
 // HARGS is 32 bytes at $04-$23 in the classic layout
-// (passes/runtime_layout.py places it, and sizes it to what the
+// (passes/runtime_layout.h places it, and sizes it to what the
 // program's helpers need when a fixed zero-page object takes those
 // bytes). The inputs sit at the low offsets and survive the call, and
 // the outputs follow them. The signed and unsigned divides follow C99
@@ -357,8 +357,7 @@ std::vector<ir::Type_static_init> to_asm_static_inits(const std::vector<tac::Typ
 using Rename = std::variant<std::string, std::vector<ir::Type_operand>>;
 using Renames = std::map<std::string, Rename, std::less<>>;
 
-// Returns `op` with its offset set to `offset`, as Python's
-// `dataclasses.replace(op, offset=offset)` gives it.
+// Returns `op` with its offset set to `offset`.
 ir::Type_operand with_offset(ir::Type_operand op, asdl::Int offset) {
   switch (ir::kind(op)) {
     case ir::Kind_operand::Pseudo:
@@ -420,7 +419,7 @@ Instrs rename_pseudos(Instrs instrs, const Renames& renames) {
 }
 
 // Returns the elements `[start, start + n)` of `v`, clipped to its
-// size, as a Python slice gives them.
+// size.
 template <class T>
 std::vector<T> slice(const std::vector<T>& v, std::size_t start, std::size_t n) {
   if (start >= v.size()) {
@@ -918,7 +917,7 @@ ir::Program Translator::translate_program(const tac::Program& prog) {
       continue;
     }
     // The objects that hold the byte planes of a table of row addresses
-    // (passes/optimization/row_address_tables.py), which several tables
+    // (passes/optimization/row_address_tables.h), which several tables
     // may share.
     const std::vector<std::string>* planes = nullptr;
     if (const passes::Symbol* sym = symbol_of(symbols, sv->name)) {

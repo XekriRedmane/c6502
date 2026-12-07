@@ -1,4 +1,3 @@
-// The tests of tests/test_loop_invariant_a.py, ported.
 #include <string>
 #include <vector>
 

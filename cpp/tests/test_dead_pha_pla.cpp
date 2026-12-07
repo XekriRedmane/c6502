@@ -1,4 +1,3 @@
-// The tests of tests/test_dead_pha_pla.py, ported.
 #include <string>
 
 #include "asm_text.h"

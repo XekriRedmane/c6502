@@ -1,7 +1,6 @@
-// The tables of the C parser (lark_table.h). Lark 1.3.1 computed them
-// from the grammar c99.lark of the Python parser, which step 8 of the
-// port removed, and this file is the grammar's source now: a change to
-// the grammar is made here by hand.
+// The tables of the C parser (lark_table.h), in the form Lark 1.3.1
+// computes for an LALR grammar. This file is the grammar's source: a
+// change to the grammar is made here by hand.
 #include "lark_table.h"
 
 namespace c6502::lark_table {

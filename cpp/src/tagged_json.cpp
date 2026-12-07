@@ -128,7 +128,7 @@ std::string tc(std::string_view name) { return std::string(kTypeChecking) + std:
 
 }  // namespace
 
-// --- Python's own values ---
+// --- JSON's own values and the plain containers ---
 
 IntC::type IntC::decode(const Value& v) {
   if (v.kind != Kind::kInt) {
@@ -647,8 +647,7 @@ namespace {
 
 constexpr std::string_view kIntegerConstant = "pp_numbers.IntegerConstant";
 
-// Returns the number of bits of the nonnegative `v`, as Python's
-// `int.bit_length()` gives it.
+// Returns the number of bits of the nonnegative `v`.
 int bit_length(asdl::Int v) {
   int bits = 0;
   while (v > 0) {

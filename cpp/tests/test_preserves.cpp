@@ -1,8 +1,7 @@
-// The tests of tests/test_preserves.py that compile a source:
-// `[[c6502::preserves_x]]` and `preserves_y` on a routine at a fixed
-// address, what the type checker rejects, and the code that keeps a
-// loop counter, a `register` local, or an immediate in X or Y across a
-// call of the routine.
+// Tests that compile a source: `[[c6502::preserves_x]]` and
+// `preserves_y` on a routine at a fixed address, what the type checker
+// rejects, and the code that keeps a loop counter, a `register` local,
+// or an immediate in X or Y across a call of the routine.
 #include <regex>
 #include <string>
 #include <utility>

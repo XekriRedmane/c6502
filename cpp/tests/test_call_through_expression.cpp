@@ -1,5 +1,4 @@
-// The tests of tests/test_call_through_expression.py that compile a
-// source: what the type checker rejects in a call through an expression,
+// What the type checker rejects in a call through an expression,
 // and `[[c6502::save_hardware_stack]]` on a call through a table.
 #include <string>
 #include <utility>

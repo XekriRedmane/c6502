@@ -1,7 +1,6 @@
-// The tests of tests/test_address_taken_zp.py that compiled a whole
-// program: under -O, a zp_abi function's address-taken local gets a
-// byte of its private pool in zero page, named by a slot symbol, and
-// its address is an immediate pair.
+// Under -O, a zp_abi function's address-taken local gets a byte of its
+// private pool in zero page, named by a slot symbol, and its address is
+// an immediate pair.
 #include <algorithm>
 #include <optional>
 #include <string>

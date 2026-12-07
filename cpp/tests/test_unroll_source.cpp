@@ -1,6 +1,5 @@
-// The tests of tests/test_unroll.py that ran compile.py: under -O a
-// loop marked `[[c6502::unroll]]` is unrolled, without -O it isn't, and
-// the unroller's rejection is a one-line error.
+// Under -O a loop marked `[[c6502::unroll]]` is unrolled, without -O it
+// isn't, and the unroller's rejection is a one-line error.
 #include <string>
 
 #include "compile_case.h"

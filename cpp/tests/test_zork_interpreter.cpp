@@ -1,9 +1,8 @@
-// The checks of tests/test_zork_interpreter.py that run no machine, on
-// the multi-unit example in examples/zork: the checked-in listing of the
-// linked program, interpreter.asm, is objdump's listing of the program
-// the units link to, and it calls no runtime helper. golden/O.txt and
-// golden/links.txt hold the units' `-S -O` text and the executable's
-// digest.
+// Checks that run no machine, on the multi-unit example in
+// examples/zork: the checked-in listing of the linked program,
+// interpreter.asm, is objdump's listing of the program the units link
+// to, and it calls no runtime helper. golden/O.txt and golden/links.txt
+// hold the units' `-S -O` text and the executable's digest.
 #include <string>
 #include <vector>
 

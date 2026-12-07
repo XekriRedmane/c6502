@@ -1,6 +1,6 @@
 /* stdbit.h — C23's bit and byte utilities for c6502 (C23 §7.18).
  *
- * Each function is a compiler builtin (builtin_functions.py,
+ * Each function is a compiler builtin (cpp/src/builtin_functions.h,
  * docs/stdbit.md). `stdc_leading_zeros_uc(x)` and the other names
  * with a suffix are macros for the builtins `__c6502_stdc_..._uc`,
  * which take an argument of the parameter's type, converted as for

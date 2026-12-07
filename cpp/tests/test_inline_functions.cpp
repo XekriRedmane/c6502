@@ -1,11 +1,9 @@
-// The calls of `inline_functions` that the Python unit tests in
-// tests/test_inline_functions.py make, with the program the Python
-// function returned and the symbols it added. They were recorded with
-// the capture harness's wrapper on the function while those tests ran.
-// The cases are every call under 30 KB and every call that changed the
-// program or the symbol table, and the one call of the corpus under 30
-// KB that changes the program. Each runs the TAC optimizer on copies of
-// the callees for the estimate of cost.
+// Recorded calls of `inline_functions`, each with the program the
+// function returns and the symbols it adds. The cases are every call
+// on a program under 30 KB, every call that changes the program or the
+// symbol table, and the one call of the corpus under 30 KB that changes
+// the program. Each runs the TAC optimizer on copies of the callees for
+// the estimate of cost.
 #include "doctest.h"
 #include "stage_case.h"
 

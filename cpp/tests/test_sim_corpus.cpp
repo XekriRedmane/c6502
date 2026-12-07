@@ -1,10 +1,9 @@
-// The simulator's runs of the chapter corpus, from test_sim_asm.py,
-// test_sim_asm_optimized.py, and test_sim_differential.py: each program
-// of `expected_returns` runs in one pipeline or both, and its `int`
-// return must equal the traced value, or the two pipelines' returns
-// must equal each other with the optimized run no slower. The runs are
-// split into shards, each a case that ctest runs by itself
-// (cpp/CMakeLists.txt), so that `ctest -j` spreads them.
+// The simulator's runs of the chapter corpus: each program of
+// `expected_returns` runs in one pipeline or both, and its `int` return
+// must equal the traced value, or the two pipelines' returns must equal
+// each other with the optimized run no slower. The runs are split into
+// shards, each a case that ctest runs by itself (cpp/CMakeLists.txt),
+// so that `ctest -j` spreads them.
 #include <algorithm>
 #include <cstdio>
 #include <exception>

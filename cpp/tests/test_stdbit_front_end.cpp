@@ -1,9 +1,9 @@
-// tests/test_stdbit.py's TestTypes::test_result_types, ported by hand to
-// the C++ front end. Its recorded calls would have held the type checker's
-// tables for 140 programs that include <stdbit.h>, about 18 MB, so the case
-// runs the same 140 calls without the preprocessor, by the builtins' own
-// names, which the header's macros give the `stdc_` names (the Python
-// tests of the header, recorded in test_stdbit_recorded.cpp, check those).
+// The result types of the <stdbit.h> builtins. Recorded calls would
+// hold the type checker's tables for 140 programs that include
+// <stdbit.h>, about 18 MB, so the case runs the same 140 calls without
+// the preprocessor, by the builtins' own names, which the header's
+// macros give the `stdc_` names (test_stdbit_recorded.cpp checks
+// those).
 #include <cstddef>
 #include <string>
 #include <string_view>
@@ -52,7 +52,7 @@ constexpr ValueType kTypes[] = {
     {"ull", "unsigned long long", "ULongLong"},
 };
 
-// builtin_functions.py's STDBIT_OPERATIONS.
+// The operations of <stdbit.h>, as builtin_functions.h lists them.
 constexpr const char* kOperations[] = {
     "leading_zeros", "leading_ones", "trailing_zeros", "trailing_ones",
     "first_leading_zero", "first_leading_one", "first_trailing_zero",

@@ -1,9 +1,8 @@
-// The tests of tests/test_address_attr.py that read a program's `-S`
-// text or a link's errors. They check the type checker's rules for
-// `[[c6502::address(addr)]]` (no definition, every declaration
-// agreeing), the EQU lines and absolute stores it gives, the calling
-// conventions such a function may have, and links of units that use
-// the same fixed names.
+// Tests that read a program's `-S` text or a link's errors. They check
+// the type checker's rules for `[[c6502::address(addr)]]` (no
+// definition, every declaration agreeing), the EQU lines and absolute
+// stores it gives, the calling conventions such a function may have,
+// and links of units that use the same fixed names.
 #include <string>
 #include <string_view>
 #include <utility>
@@ -23,8 +22,8 @@ suite::Options with_optimize(bool optimize) {
   return o;
 }
 
-// Returns whether Python's `re.search(pattern, text)` finds a match,
-// for an ASCII `text`.
+// Returns whether the regular expression `pattern` matches somewhere in
+// the ASCII `text`.
 bool py_search(std::string_view pattern, std::string_view text) {
   const c6502::py_regex::Regex re(pattern);
   const std::u32string t(text.begin(), text.end());

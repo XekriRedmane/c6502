@@ -1,6 +1,6 @@
-// The tests of `dec_register_peephole` in
-// tests/test_register_arguments.py (TestDecTransferBack), ported, and a
-// test of the six-instruction pattern from the module's comment.
+// Tests of `dec_register_peephole`, which collapses a subtract of one
+// from X or Y into `DEX` or `DEY`, and of the six-instruction pattern
+// of the pass's comment.
 #include <algorithm>
 #include <vector>
 

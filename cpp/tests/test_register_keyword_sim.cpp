@@ -1,8 +1,7 @@
-// The tests of tests/test_register_keyword_sim.py: functions with
-// `register` parameters, a `register` local, and returns in A and X,
-// run under `-O`; the caller of a function with `register` parameters
-// loads the second byte into X; and the uses of `register` that the
-// convention can't give are one-line errors.
+// Functions with `register` parameters, a `register` local, and returns
+// in A and X, run under `-O`; the caller of a function with `register`
+// parameters loads the second byte into X; and the uses of `register`
+// that the convention can't give are one-line errors.
 #include <string>
 
 #include "compile_case.h"
@@ -19,8 +18,8 @@ std::int64_t sim_return_int(const std::string& src) {
   return r.return_int_signed();
 }
 
-// Checks that `compile.py - -S -O` reports a problem with `src` in one
-// line that names `needle`, with exit status 1.
+// Checks that `c6502cpp compile - -S -O` reports a problem with `src`
+// in one line that names `needle`, with exit status 1.
 void check_compile_error(const std::string& src, const std::string& needle) {
   const auto o = suite::compile_main({"c6502", "-", "-S", "-O"}, src);
   REQUIRE(o.status.has_value());

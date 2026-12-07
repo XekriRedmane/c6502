@@ -1,6 +1,5 @@
 // `sfx_tone` from examples/sfx_tone.c, run in both pipelines from a
-// `main` that records a sentinel after each call, from
-// tests/test_sfx_tone_sim.py.
+// `main` that records a sentinel after each call.
 //
 // The function's only effects are volatile reads, of the speaker
 // pointer once per outer iteration and of the busy-wait counter, and a

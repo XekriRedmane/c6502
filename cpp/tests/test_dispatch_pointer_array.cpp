@@ -1,9 +1,6 @@
-// The calls of `dispatch_const_pointer_arrays` that the Python unit
-// tests in tests/test_dispatch_pointer_array.py make, with the program
-// the Python function returned, recorded with the capture harness's
-// wrapper on the function while those tests ran. The cases are every
-// call under 30 KB, every call that changed the program, and the one
-// call of the corpus that changes the program.
+// Recorded calls of `dispatch_const_pointer_arrays`, each with the
+// program the function returns, and the one call of the corpus that
+// changes the program.
 #include "doctest.h"
 #include "stage_case.h"
 

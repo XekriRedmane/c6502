@@ -1,14 +1,7 @@
-// The calls of `apply_row_address_tables` that the Python unit tests in
-// tests/test_row_address_tables.py make, with the program the Python
-// function returned and the tables it added to the symbol table. They
-// were recorded with the capture harness's wrapper on the function while
-// those tests ran. The cases are every call under 30 KB and every call
-// that changed the program. Most of the tests replace `_saving` with a
-// function that makes every table pay, and two of the calls made that
-// way give a result that the real estimate doesn't, so they are left
-// out. Every other call gave the same result with the estimate as with
-// the replacement. The corpus calls that change the program are those
-// of the games, each over 390 KB, so none is here.
+// Recorded calls of `apply_row_address_tables`, each with the program
+// the function returns and the tables it adds to the symbol table. The
+// corpus calls that change the program are those of the games, each
+// over 390 KB, so none is here.
 #include "doctest.h"
 #include "stage_case.h"
 

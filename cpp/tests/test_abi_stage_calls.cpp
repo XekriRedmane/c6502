@@ -1,18 +1,6 @@
-// The calls that the unit tests of group A's Python modules make of
-// `select_abi`, `fixed_address_layouts`, the carry-return choices, the
-// pool eligibility, and the recursion saves, each with what the Python
-// function returned or the exception it raised, which the C++ port must
-// return or throw too. They were recorded by wrapping the Python
-// functions while the unit tests of tests/test_abi_selection.py,
-// test_carry_return_choice.py, test_recursion_saves.py,
-// test_zp_local_allocation.py, test_leaf_zp_abi.py,
-// test_param_registers.py, test_address_attr.py, test_noreturn_call.py,
-// test_statement_attributes.py, test_preserves.py,
-// test_attribute_zp_abi.py, and test_zp_globals.py ran. Every call that
-// raised is kept, and of the others the first call of each function in
-// each test that gave a non-empty result. `pool_eligible` is kept only
-// from tests/test_abi_selection.py and test_zp_local_allocation.py, and
-// `live_out` only from test_recursion_saves.py. The captures of the
+// Calls of `select_abi`, `fixed_address_layouts`, the carry-return
+// choices, the pool eligibility, and the recursion saves, each with what
+// the function returns or the exception it throws. The captures of the
 // corpus hold the other calls.
 #include "doctest.h"
 #include "stage_case.h"

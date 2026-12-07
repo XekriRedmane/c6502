@@ -1,5 +1,4 @@
-// `[[c6502::keep]]` keeps a delay loop in the `--tac -O` text, from
-// tests/test_statement_attributes.py.
+// `[[c6502::keep]]` keeps a delay loop in the `--tac -O` text.
 #include <string>
 #include <utility>
 

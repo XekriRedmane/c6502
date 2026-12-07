@@ -1,4 +1,3 @@
-// The tests of tests/test_cpx_cpy_peephole.py, ported.
 #include "asm_text.h"
 #include "doctest.h"
 #include "passes/asm_context.h"

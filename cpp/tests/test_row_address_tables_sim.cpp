@@ -1,8 +1,7 @@
-// The simulator tests of tests/test_row_address_tables.py: programs whose
-// 2-D arrays src/passes/optimization/row_address_tables.h reads through
-// a table of row addresses give the values computed here in both
-// pipelines, and units that share the low bytes of their tables keep one
-// copy.
+// Programs whose 2-D arrays
+// src/passes/optimization/row_address_tables.h reads through a table of
+// row addresses give the values computed here in both pipelines, and
+// units that share the low bytes of their tables keep one copy.
 #include <cstdint>
 #include <string>
 #include <tuple>

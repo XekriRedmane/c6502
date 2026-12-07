@@ -1,9 +1,6 @@
-// The errors of `parser::parse`, recorded from Python: for each distinct
-// message that `parse` raised on the corpus and in the Python tests, the
-// shortest source that gives it, with the exception's class and message.
-// Written by a script from the records of `parse` that
-// tools/capture_passes.py made of the corpus and a pytest plugin made of
-// the Python tests (506 messages from 914 records that raise).
+// The errors of `parser::parse`: for each distinct message `parse`
+// gives, the shortest source that gives it, with the exception's class
+// and message.
 #include <string>
 
 #include "doctest.h"

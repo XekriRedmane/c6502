@@ -1,8 +1,8 @@
-// The simulator tests of tests/test_three_way_compare.py: each shape of a
-// 2-byte unsigned ordering compare and an equality compare of the same
-// values, which src/passes/optimization/three_way_compare.h splits into
-// a compare of the high bytes and then the low ones, classifies every
-// pair of the values here in both pipelines.
+// Each shape of a 2-byte unsigned ordering compare and an equality
+// compare of the same values, which
+// src/passes/optimization/three_way_compare.h splits into a compare of
+// the high bytes and then the low ones, classifies every pair of the
+// values here in both pipelines.
 #include <cstdint>
 #include <cstdio>
 #include <string>
@@ -107,8 +107,7 @@ std::int64_t expected(const std::string& name) {
 TEST_CASE("three_way_compare: each shape runs") {
   std::string all;
   for (const auto& [name, body] : kShapes) all += program(body);
-  // zlib's CRC-32 of the 7 programs tests/test_three_way_compare.py ran,
-  // on 27 Nov 2026.
+  // zlib's CRC-32 of the 7 programs, which pins their sources.
   CHECK(sim::cpu_run::crc32(all) == 0x3343559Cu);
   for (const auto& [name, body] : kShapes) {
     for (bool optimize : {false, true}) {

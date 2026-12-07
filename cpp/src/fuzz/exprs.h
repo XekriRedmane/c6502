@@ -1,4 +1,4 @@
-// The fuzzer of integer expressions, ported from fuzz/exprs.py.
+// The fuzzer of integer expressions.
 //
 // Each program declares six variables of random integer types, as
 // initialized globals or as parameters of `check`, chosen per seed, and

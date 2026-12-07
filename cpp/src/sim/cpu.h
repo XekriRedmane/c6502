@@ -117,12 +117,12 @@ class Cpu {
   void clear_trap(std::uint16_t addr);
   bool has_trap(std::uint16_t addr) const { return trap_set_[addr]; }
 
-  // Steps until a limit, a trap or callback that gives `kStop`, or (with
-  // `stop_at_brk`) an opcode of $00 at PC. Before each instruction it
-  // checks the cycles against `max_cycles` and the instructions this run
-  // has executed against `max_instructions`, then calls the trap at PC,
-  // then stops at BRK, then calls `before_instruction`, and steps. This
-  // is the order of sim/harness.py's `run`.
+  // Steps until a limit, a trap or callback that gives `kStop`, or
+  // (with `stop_at_brk`) an opcode of $00 at PC. Before each
+  // instruction it checks the cycles against `max_cycles` and the
+  // instructions this run has executed against `max_instructions`, then
+  // calls the trap at PC, then stops at BRK, then calls
+  // `before_instruction`, and steps.
   RunResult run(const Limits& limits);
 
   // Returns as RTS would, without the cycles: pops the return address and

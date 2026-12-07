@@ -1,4 +1,4 @@
-/* IEEE 754 bit-pattern adapter, the port of fp_arith.py.
+/* IEEE 754 bit-pattern adapter.
 
 c6502 carries floating-point values as their IEEE 754 bit patterns,
 never as host floats, at every layer from the c99 AST through asm
@@ -42,7 +42,7 @@ std::uint32_t single_pattern(asdl::Int bits) {
   return static_cast<std::uint32_t>(static_cast<std::uint64_t>(bits & asdl::Int(kSingleMask)));
 }
 
-// The low 64 bits of `bits`, as Python's `bits & _DOUBLE_MASK` keeps.
+// The low 64 bits of `bits`.
 std::uint64_t double_pattern(asdl::Int bits) {
   return static_cast<std::uint64_t>(bits);
 }
@@ -55,8 +55,7 @@ asdl::Int single_bits(float f) {
 }
 asdl::Int double_bits(double d) { return asdl::Int(std::bit_cast<std::uint64_t>(d)); }
 
-// Returns the double nearest to `value`, ties to even, as Python's
-// `float(str(value))` gives it.
+// Returns the double nearest to `value`, ties to even.
 double int_to_double(asdl::Int value) {
   const bool negative = value < 0;
   const asdl::Int magnitude = negative ? -value : value;
@@ -81,10 +80,9 @@ double int_to_double(asdl::Int value) {
   return negative ? -d : d;
 }
 
-// Returns the double that `s` spells, as Python's float() of the string
-// gives it: optional whitespace around a decimal number. strtod rounds
-// correctly, and gives an infinity on an overflow and a subnormal or a
-// zero on an underflow, as numpy does.
+// Returns the double that `s` spells: optional whitespace around a
+// decimal number. strtod rounds correctly, and gives an infinity on an
+// overflow and a subnormal or a zero on an underflow, as numpy does.
 double parse_double(std::string_view s) {
   const auto is_space = [](char c) {
     return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\f' || c == '\v';
@@ -205,7 +203,7 @@ namespace {
 // NaN, or none when neither is: the first operand's when it is a NaN,
 // and otherwise the second's, made quiet by setting the top bit of its
 // fraction. That is the SSE unit's rule for `a op b` with `a` in the
-// destination register. The port picks the NaN itself because a
+// destination register. fp_arith picks the NaN itself because a
 // compiler may swap the operands of `+` and `*`, which commute for
 // every other value, and GCC 12 did, which gave the second operand's
 // NaN for a sum of two NaNs.

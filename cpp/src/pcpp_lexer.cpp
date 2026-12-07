@@ -176,7 +176,7 @@ TokenPtr Lexer::token() {
       return tok;
     }
   }
-  // CPP_INTEGER, preprocessor.py's pp-number.
+  // CPP_INTEGER, the pp-number of pp_numbers.h.
   {
     const std::string number = pp_numbers::pp_number_at(s, pos);
     if (!number.empty()) return take(Type::CPP_INTEGER, number.size());

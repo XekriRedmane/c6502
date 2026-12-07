@@ -1,6 +1,6 @@
 // The integer types of the fuzzers that model C's integer rules
 // (exprs.h and stmts.h), with C23's bit-precise types, `_BitInt(N)` and
-// `unsigned _BitInt(N)` (§6.2.5), ported from fuzz/bit_precise_types.py.
+// `unsigned _BitInt(N)` (§6.2.5).
 //
 // Each fuzzer keeps a table of its types by key, and a rank for each
 // standard type left after the integer promotions. A seed that uses

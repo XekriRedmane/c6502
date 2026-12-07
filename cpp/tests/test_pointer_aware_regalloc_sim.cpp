@@ -1,6 +1,5 @@
 // Programs whose `LoadAddress` destinations the asm regalloc gives two
-// zero-page bytes, run in the simulator, from
-// tests/test_pointer_aware_regalloc.py. Under -O they give what the
+// zero-page bytes, run in the simulator. Under -O they give what the
 // unoptimized pipeline gives, and a zp_abi leaf whose only frame need
 // was such a destination has no prologue.
 #include <sstream>

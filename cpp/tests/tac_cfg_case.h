@@ -1,5 +1,4 @@
-// A check of the TAC CFG's values on one function, for the tests that
-// port tests/test_cfg.py as the functions it builds a CFG of.
+// A check of the TAC CFG's values on one function.
 #pragma once
 
 #include <string>

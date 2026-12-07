@@ -1,5 +1,5 @@
-// The `-S -O` text of tests/test_known_compare_thread.py's shape of
-// `handle_timers` (examples/lode_runner/timers.c).
+// The `-S -O` text of the shape of `handle_timers`
+// (examples/lode_runner/timers.c).
 #include <string>
 
 #include "compile_case.h"

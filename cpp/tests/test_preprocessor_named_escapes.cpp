@@ -1,9 +1,9 @@
-// Calls of `preprocessor.preprocess` with a character constant in `#if`
-// that holds a `\N` (src/preprocessor_cases.h describes a record), each
-// recorded with Python's result and stderr. pcpp expands a character
-// constant's escapes with Python's `unicode-escape` codec, which reads
-// Python's `\N{name}`, and preprocessor.py rewrites each constant so that
-// `\N` is no escape, as C23 has it (`_without_named_escapes`). The
+// Calls of the preprocessor with a character constant in `#if` that
+// holds a `\N` (src/preprocessor_cases.h describes a record), each
+// recorded with its result and stderr. pcpp expands a character
+// constant's escapes as Python's `unicode-escape` codec does, which
+// reads `\N{name}`, and the preprocessor rewrites each constant so that
+// `\N` is no escape, as C23 has it (`without_named_escapes`). The
 // records hold names, unterminated names, escapes inside a name's
 // braces, a `\u` too short to take the `\N`, and a `\x` that fails to
 // decode, in `#if` and `#elif`, with and without

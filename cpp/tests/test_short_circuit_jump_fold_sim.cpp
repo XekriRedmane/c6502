@@ -1,7 +1,6 @@
-// Short-circuit shapes that src/passes/optimization/
-// short_circuit_jump_fold.h folds, run in the simulator, from
-// tests/test_short_circuit_jump_fold.py. Under -O they give what the
-// unoptimized pipeline gives.
+// Short-circuit shapes that
+// src/passes/optimization/short_circuit_jump_fold.h folds, run in the
+// simulator. Under -O they give what the unoptimized pipeline gives.
 #include <string>
 
 #include "doctest.h"

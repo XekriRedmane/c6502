@@ -1,4 +1,3 @@
-// The tests of tests/test_redundant_compare.py, ported.
 #include <string>
 #include <vector>
 

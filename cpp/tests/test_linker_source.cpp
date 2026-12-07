@@ -1,9 +1,8 @@
-// The tests of tests/test_linker.py that link units compiled with
-// `-c -O` and read the executable's text. They check the slot symbols
-// the linker allocates for the whole program, its errors for
-// definitions and cycles across units, the binding of a declaration's
-// parameter names to the definition's, and a cycle whose every call
-// saves the hardware stack.
+// Tests that link units compiled with `-c -O` and read the executable's
+// text. They check the slot symbols the linker allocates for the whole
+// program, its errors for definitions and cycles across units, the
+// binding of a declaration's parameter names to the definition's, and a
+// cycle whose every call saves the hardware stack.
 #include <cstdint>
 #include <map>
 #include <string>
@@ -21,8 +20,8 @@ namespace {
 namespace suite = c6502::suite;
 using Equs = std::map<std::string, std::int64_t>;
 
-// Returns whether Python's `re.search(pattern, text)` finds a match,
-// for an ASCII `text`.
+// Returns whether the regular expression `pattern` matches somewhere in
+// the ASCII `text`.
 bool py_search(std::string_view pattern, std::string_view text) {
   const c6502::py_regex::Regex re(pattern);
   const std::u32string t(text.begin(), text.end());

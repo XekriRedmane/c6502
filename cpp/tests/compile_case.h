@@ -3,7 +3,7 @@
 // objdump, and the TAC interpreter in process, and holds the helpers
 // those tests share: the repository's files, temporary directories, the
 // links with the simulator's helper addresses, a function's lines in the
-// `-S` text, and the hierarchy of the error classes, which a C++ error
+// `-S` text, and the hierarchy of the error classes, which an error
 // carries only by the name `CompileError::python_type()` gives.
 #pragma once
 
@@ -33,11 +33,11 @@ std::string read_repo_file(std::string_view rel);
 
 // --- Compiling a source ---
 
-// The stages of compile.py's `_run_source`: `--lex`, `--parse`,
+// The stages a compile can stop after: `--lex`, `--parse`,
 // `--resolve`, `--tac`, and `-S`.
 enum class Stage { kLex, kParse, kResolve, kTac, kCodegen };
 
-// compile.py's pipeline without `-O` and with it.
+// The pipeline without `-O` and with it.
 enum class Pipeline { kUnoptimized, kOptimized };
 inline constexpr Pipeline kBothPipelines[] = {Pipeline::kUnoptimized, Pipeline::kOptimized};
 inline bool optimized(Pipeline pipeline) { return pipeline == Pipeline::kOptimized; }
@@ -46,23 +46,22 @@ std::ostream& operator<<(std::ostream& out, Pipeline pipeline);
 
 struct Options {
   bool optimize = false;
-  // false for a test that tests/no_inlining.py decorated.
+  // false for a test that compiles with inlining off.
   bool inline_calls = true;
-  // The IR checks (src/passes/ir_check.h), which the Python suite runs
-  // with C6502_CHECK_IR=1, are on unless a test turns them off.
+  // The IR checks (src/passes/ir_check.h), as C6502_CHECK_IR=1 turns
+  // them on, are on unless a test turns them off.
   bool check_ir = true;
   // The link metadata `-c` assembles, in the unoptimized `-S` text.
   bool link_metadata = false;
-  // false when the source is the preprocessor's output already, as
-  // compile.py's `_run_stage` takes it.
+  // false when the source is the preprocessor's output already.
   bool preprocess = true;
   std::vector<std::string> pcpp_args;
   // The file the source came from, or none for stdin.
   std::optional<std::string> filename;
 };
 
-// An error of the program, by the name of its Python class in errors.py
-// and its message, as `CompileError::python_type()` gives them.
+// An error of the program, by the name of its class and its message,
+// as `CompileError::python_type()` and `what()` give them.
 struct Error {
   std::string type;
   std::string message;
@@ -78,7 +77,7 @@ struct Compiled {
   std::vector<diagnostics::CompileWarning> warnings;
 };
 
-// Compiles `source` to `stage` as compile.py's `_run_source` does.
+// Compiles `source` and stops after `stage`.
 Compiled compile(Stage stage, const std::string& source, const Options& options = {});
 
 // Returns the text of `stage` for `source`, and throws
@@ -94,14 +93,13 @@ std::string codegen(const std::string& source, const Options& options);
 // `std::runtime_error` when the program compiles.
 Error compile_error(Stage stage, const std::string& source, const Options& options = {});
 
-// Returns whether the class `type` of errors.py is `base` or a subclass
-// of it, as `assertRaises(base)` would catch it. The hierarchy is that
-// of errors.py (Lark's syntax errors under `LarkError`, `ZpGlobalError`
-// under `TypeCheckError`, `NumberError` and `FrameSizeError` under
-// `ValueError`), and every class is an `Exception`.
+// Returns whether the error class `type` is `base` or a subclass of
+// it. Lark's syntax errors are under `LarkError`, `ZpGlobalError` is
+// under `TypeCheckError`, `NumberError` and `FrameSizeError` are under
+// `ValueError`, and every class is an `Exception`.
 bool is_a(std::string_view type, std::string_view base);
-// Returns whether `type` is one of compile.py's `_source_errors()`, the
-// classes that report a problem with the program.
+// Returns whether `type` is one of the error classes that report a
+// problem with the program.
 bool is_source_error(std::string_view type);
 
 // --- The TAC ---
@@ -125,9 +123,8 @@ struct TacOutcome {
   std::optional<Error> error;
 };
 TacOutcome tac_main(const std::string& source);
-// Returns `tests.test_sim_chapters._run_program(source)`, the value or
-// none, and throws `std::runtime_error` with the error, as Python
-// raises it.
+// Runs `source` on the TAC interpreter and returns the value `main`
+// returns, or none, and throws `std::runtime_error` with the error.
 std::optional<asdl::Int> run_program(const std::string& source);
 
 // --- Command lines ---
@@ -138,13 +135,13 @@ struct MainOptions {
   int columns = 80;
 };
 
-// Runs compile.py's `main` on `argv` (the program's name first) with
-// `stdin` as `sys.stdin`, in the current directory.
+// Runs `c6502cpp compile`'s command line on `argv` (the program's name
+// first) with `stdin` as its standard input, in the current directory.
 compile_command::Outcome compile_main(const std::vector<std::string>& argv,
                                       const std::string& stdin_text = "",
                                       const MainOptions& options = {});
 
-// What nm.py's or objdump.py's `main` returned and wrote.
+// What nm's or objdump's command line returned and wrote.
 struct ToolOutcome {
   int status = 0;
   std::string out;
@@ -187,11 +184,10 @@ void write_file(const std::string& path, std::string_view data);
 // Returns the bytes of the file at `path`.
 std::string read_file(const std::string& path);
 
-// --- Links (tests/link_helpers.py) ---
+// --- Links ---
 
 // The `--defsym` arguments that give the runtime helpers the addresses
-// of the simulator's copies, as sim/linked.py's `defsym_args()` gives
-// them.
+// of the simulator's copies.
 std::vector<std::string> sim_defsym_args();
 
 // Compiles `source` from stdin to the object `out_path` with `-c`, and
@@ -224,14 +220,13 @@ std::map<std::string, std::int64_t> symbols(const std::string& exe_path);
 // `name:`.
 std::vector<std::string> function_body(const std::string& asm_text, std::string_view name);
 
-// Returns the lines of `text` as Python's `str.splitlines` gives them
-// for text with LF or CR LF line ends.
+// Returns the lines of `text`, which ends its lines with LF or CR LF.
 std::vector<std::string> lines(std::string_view text);
 bool contains(std::string_view text, std::string_view needle);
-// Returns Python's `text.count(needle)`, the non-overlapping matches.
+// Returns the number of non-overlapping matches of `needle` in `text`.
 std::size_t count(std::string_view text, std::string_view needle);
 // Returns whether the ECMAScript pattern `pattern` matches somewhere in
-// `text`, as Python's `re.search` does for the patterns the tests use.
+// `text`.
 bool search(std::string_view pattern, std::string_view text);
 
 }  // namespace c6502::suite

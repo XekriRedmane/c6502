@@ -32,8 +32,7 @@ struct Recorded {
 
 // The parser's action at the end of a `for` statement, for a stream
 // that no parser drives: the end of the loop's scope and the retyping
-// of the lookahead, at the reduction by a `for_stmt` rule, where
-// parser.py's `for_stmt` makes them.
+// of the lookahead, at the reduction by a `for_stmt` rule.
 struct ForHook : lark::Recognizer::ReduceHook {
   parser::TokenStream* stream = nullptr;
   parser::ParseContext* ctx = nullptr;
@@ -203,9 +202,9 @@ std::string json_string(std::string_view s) {
 
 std::vector<StageSignature> signatures() {
   return {
-      // The tokens of a parse, with the positions of the identifiers the
-      // parser's scopes named as typedefs when they were lexed and when
-      // a `for` ended (tools/capture_parser_tokens.py).
+      // The tokens of a parse, with the positions of the identifiers
+      // the parser's scopes named as typedefs when they were lexed and
+      // when a `for` ended.
       {.name = "parse_tokens",
        .input_json = rt<tagged::Str>,
        .args = {rt<tagged::ListOf<tagged::IntC>>, rt<tagged::ListOf<tagged::IntC>>},

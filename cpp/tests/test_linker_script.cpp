@@ -1,8 +1,6 @@
-// tests/test_linker_script.py's tests of the script parser,
-// `fall_through`, `tail_jump`, and `lay_out`, ported by hand, one case
-// per Python test with each of its assertions. Where the Python test
-// matched a ScriptError's or a LayoutError's message with a regular
-// expression, the case checks the whole message Python 3.11 gives.
+// Tests of the script parser, `fall_through`, `tail_jump`, and
+// `lay_out`. A case of a ScriptError or a LayoutError checks its whole
+// message.
 #include <optional>
 #include <string>
 #include <utility>
@@ -57,7 +55,7 @@ const ls::Input& input(const ls::OutputSection& s, std::size_t i) {
   return *in;
 }
 
-// Returns the message of the error `f` throws, with its Python class.
+// Returns the message of the error `f` throws, with its class.
 template <class F>
 std::string error_of(F&& f) {
   try {
@@ -109,9 +107,8 @@ TEST_CASE("linker_script: TestScriptParser::test_noreorder") {
 }
 
 TEST_CASE("linker_script: TestScriptParser::test_constant_computes_its_operator_alone") {
-  // Python computed each operator of a region's value for every
-  // `Binary`, so a negative right operand made a `+` raise the `<<`'s
-  // ValueError, and a large one took all of memory.
+  // Each `Binary` computes only its own operator, so a negative or a
+  // large right operand of a `+` is no error.
   const ls::Script script =
       ls::parse_script("MEMORY { r : ORIGIN = 0x800 + -1, LENGTH = 1 + 0x10000000000 }");
   CHECK(script.regions.at("r").origin == 0x7FF);
@@ -137,12 +134,12 @@ TEST_CASE("linker_script: TestScriptParser::test_errors") {
        "output section '.t' has type 'KEEP'; the types are NOLOAD, NOREORDER"},
       {"MEMORY { r : ORIGIN = 1 << -1, LENGTH = 1 }", "ORIGIN of 'r' shifts by a negative count"},
       {"MEMORY { r : ORIGIN = 0, LENGTH = 8 / (2 - 2) }", "LENGTH of 'r' divides by zero"},
-      // These raised ValueError out of compile.py.
+      // A decimal number with a leading zero.
       {"MEMORY { r : ORIGIN = 0800, LENGTH = 1 }",
        "can't read the number '0800': a decimal number other than 0 can't begin with 0"},
       {"SECTIONS { .t 007 : { *(.a) } }",
        "can't read the number '007': a decimal number other than 0 can't begin with 0"},
-      // This raised KeyError for the missing LENGTH.
+      // A region that gives ORIGIN twice and no LENGTH.
       {"MEMORY { r : ORIGIN = 1, o = 2 }", "region 'r' gives ORIGIN twice"},
   };
   for (const auto& [src, message] : cases) {
@@ -254,8 +251,7 @@ TEST_CASE("linker_script: TestTailJump::test_jump_table_at_end") {
 }
 
 TEST_CASE("linker_script: TestLayoutErrors::test_negative_shift") {
-  // Python's `<<` and `>>` raise ValueError for a negative count, which
-  // ended compile.py with a traceback.
+  // A shift by a negative count is a LayoutError.
   for (const std::string op : {"<<", ">>"}) {
     CAPTURE(op);
     const ls::Script script = ls::parse_script("SECTIONS { .t 1 " + op + " -1 : { } }");
@@ -265,8 +261,8 @@ TEST_CASE("linker_script: TestLayoutErrors::test_negative_shift") {
 }
 
 TEST_CASE("linker_script: TestLayoutErrors::test_section_alignment_not_a_power_of_two") {
-  // Python's `_align` masked with `~(n - 1)`, which for 3 left 0x1001 at
-  // 0x1001, which isn't a multiple of 3.
+  // An alignment of 3 is rejected, since masking with `~(n - 1)` would
+  // leave 0x1001 at 0x1001, which isn't a multiple of 3.
   const ls::Script three = ls::parse_script("SECTIONS { .t 0x1001 : ALIGN(3) { } }");
   CHECK(error_of([&] { ll::lay_out(three, {}); }) ==
         "LayoutError: ALIGN on .t takes a power of two");

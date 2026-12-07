@@ -1,9 +1,8 @@
 // Tests of the layout (src/passes/link_layout.*) and of fnmatch
-// (src/fnmatch.*): Python's message for every raise site of
-// link_layout.py, `fnmatch.fnmatchcase` and `translate` on each of their
-// special characters, and the startup code. `c6502cpp check-binutils`
-// checks the layout's functions on every call the corpus and the suite
-// make of them.
+// (src/fnmatch.*): the message of every error the layout raises,
+// `fnmatchcase` and `translate` on each of their special characters,
+// and the startup code. `c6502cpp check-binutils` checks the layout's
+// functions on every call the corpus and the suite make of them.
 #include <memory>
 #include <string>
 #include <tuple>
@@ -67,9 +66,8 @@ ls::Expr num(long long v) {
 }  // namespace
 
 TEST_CASE("lay_out gives Python's message at every raise site") {
-  // Each script with the message Python 3.11 gives for it, with the
-  // sample unit, one for each raise site of link_layout.py in the order
-  // of the file but the two below.
+  // Each script with the message the layout gives for it, with the
+  // sample unit, in the order of the layout's checks but the two below.
   const std::vector<std::pair<std::string, std::string>> cases = {
       {"SECTIONS { .t 0x100 : { x = y; } }", "the script uses `y` before it has a value"},
       {"SECTIONS { x = .; }", "`.` isn't defined here"},
@@ -91,7 +89,7 @@ TEST_CASE("lay_out gives Python's message at every raise site") {
       {"SECTIONS { .t 1 : ALIGN(6) { } }", "ALIGN on .t takes a power of two"},
       {"SECTIONS { .t 0x100 : { . = 0x80; } }",
        "`. = ...` in .t moves the location back from $0100 to $0080"},
-      // Python's `X` format puts the sign in the width.
+      // The `X` format puts the sign in the width.
       {"SECTIONS { .t 0x100 : { . = -0x80; } }",
        "`. = ...` in .t moves the location back from $0100 to $-080"},
       {"SECTIONS { .t 0x100 (NOLOAD) : { *(.data) } }",
@@ -172,8 +170,7 @@ TEST_CASE("lay_out places sections, falls through, and defines Python's symbols"
 }
 
 TEST_CASE("lay_out reports an address past 64 bits") {
-  // Python gives the symbol 2**70, which the layout's 64-bit values
-  // can't hold.
+  // The symbol's value, 2**70, doesn't fit the layout's 64-bit values.
   CHECK_THROWS_AS(ll::lay_out(ls::parse_script("SECTIONS { x = 1 << 70; }"), {}), InternalError);
 }
 
@@ -263,10 +260,11 @@ TEST_CASE("section_symbol makes one underscore of each code point") {
 }
 
 TEST_CASE("fnmatchcase matches as Python's fnmatch does") {
-  // Each name and pattern with Python 3.11's `fnmatchcase` and
-  // `translate`, which cover `*`, `?`, sets with `!`, ranges, a leading
-  // `]`, an unclosed `[`, `re.escape`'s characters, and the set
-  // operations `&&`, `~~`, and `||` that `translate` escapes.
+  // Each name and pattern with the results of `fnmatchcase` and
+  // `translate`, which follow Python 3.11's fnmatch module. They cover
+  // `*`, `?`, sets with `!`, ranges, a leading `]`, an unclosed `[`,
+  // `re.escape`'s characters, and the set operations `&&`, `~~`, and
+  // `||` that `translate` escapes.
   const std::vector<std::tuple<std::string, std::string, bool, std::string>> cases = {
       {"main.o", "*", true, R"((?s:.*)\Z)"},
       {"main.o", "*.o", true, R"((?s:.*\.o)\Z)"},

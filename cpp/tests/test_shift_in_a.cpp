@@ -1,4 +1,3 @@
-// The tests of tests/test_shift_in_a.py, ported.
 #include <string>
 
 #include "asm_text.h"

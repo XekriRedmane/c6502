@@ -1,8 +1,5 @@
-// The calls that the unit tests of tests/test_asm_to_asm2.py make of
-// passes/asm_to_asm2.py's `translate_program`, each with what the test gives the function
-// and what the Python function returned or raised, which the C++
-// port must return or throw too. They were recorded by wrapping the
-// Python functions while their unit tests ran.
+// Calls of asm_to_asm2's `translate_program`, each with what the
+// function is given and what it returns or throws.
 #include "doctest.h"
 #include "call_case.h"
 

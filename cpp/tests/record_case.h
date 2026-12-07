@@ -22,8 +22,8 @@
 
 namespace c6502::testing {
 
-// Returns the text of a recorded `output-error` section's JSON for an
-// exception of the C++ port, `{"type": <Python class>, "message": ...}`.
+// Returns the text of a recorded `output-error` section's JSON for the
+// exception `e`, `{"type": <error class>, "message": ...}`.
 inline std::string error_record(const std::exception& e) {
   std::string type = "Exception";
   if (const auto* c = dynamic_cast<const CompileError*>(&e)) {

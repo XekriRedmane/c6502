@@ -1,7 +1,5 @@
-// The declarations parsed by part R2 of the parser (src/parser_declarations.cpp),
-// each recorded with what Python's `parse` gives: the program's dump, or
-// the class and message of its error. Written by a script from records
-// of tools/capture_passes.py's wrapper of `parse`.
+// Declarations parsed by src/parser_declarations.cpp, each with the
+// program's dump, or the class and message of its error.
 #include <string>
 
 #include "asdl/runtime.h"

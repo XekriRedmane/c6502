@@ -1,5 +1,5 @@
-// The `-S -O` text of tests/test_short_circuit_jump_fold.py's `&&` and
-// `||` consumed by an `if`, which leave no 0-or-1 value.
+// The `-S -O` text of `&&` and `||` consumed by an `if`, which leave no
+// 0-or-1 value.
 #include <string>
 
 #include "compile_case.h"

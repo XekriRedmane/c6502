@@ -1,6 +1,6 @@
-// Programs whose address offsets src/passes/optimization/reassoc_offset.h
-// reassociates and whose loop-invariant extends licm.h hoists, run in
-// both pipelines, from tests/test_reassoc_offset_licm.py.
+// Programs whose address offsets
+// src/passes/optimization/reassoc_offset.h reassociates and whose
+// loop-invariant extends licm.h hoists, run in both pipelines.
 #include <string>
 
 #include "doctest.h"

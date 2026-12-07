@@ -1,7 +1,6 @@
-// Tests of src/binutils/ld.*: Python's message for every raise site of
-// binutils/ld.py, with the results of the Python functions for the same
-// small objects, most of which tools/capture_binutils.py's records of
-// the corpus don't reach. `c6502cpp check-binutils` checks the
+// Tests of src/binutils/ld.*: the message of every error the linker
+// raises, and its results on small objects, most of which the records
+// of the corpus don't reach. `c6502cpp check-binutils` checks the
 // functions on every call the corpus and the suite make of them.
 #include <memory>
 #include <optional>
@@ -77,8 +76,7 @@ std::string hex(const std::string& bytes) {
 
 // Returns the bytes of a 4-byte `.text` section placed at `addr` with
 // one relocation of `type` at `offset` to a symbol `name` the linker
-// gives the value `target`, or the error, as the Python `relocate`
-// gives them.
+// gives the value `target`, or the error that `relocate` gives.
 std::string relocated(std::uint8_t type, std::int64_t target, std::int64_t addend = 0,
                       std::int64_t offset = 1, std::int64_t addr = 0x800, std::string name = "t",
                       std::int64_t size = 4) {

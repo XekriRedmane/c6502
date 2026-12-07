@@ -1,8 +1,7 @@
-// The calls of the type checker's `check_program` that the Python unit
-// tests make and the corpus doesn't cover, each recorded with Python's
-// result: the 151 calls that reach the 615 lines of
-// type_checking.py, constant_expression.py, designators.py, and
-// stdbit_functions.py that only the unit tests reach, and for each error
+// Calls of the type checker's `check_program` that the corpus doesn't
+// cover: calls that reach code of the type checker, the
+// constant-expression evaluator, the designators, and the <stdbit.h>
+// functions that no call of the corpus reaches, and for each error
 // message the corpus never gives, the smallest call that gives it. Each
 // case is the program's dump, and either the JSON of the program
 // stamped in place with the symbol and type tables and the `mutated`

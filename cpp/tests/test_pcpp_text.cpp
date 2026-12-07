@@ -1,6 +1,6 @@
-// The functions of pcpp_text.h against Python's: ntpath and posixpath
-// (each with a current directory for `abspath` and `relpath`),
-// `str.splitlines`, `rstrip`, `strip`, `split`, and `repr`.
+// The functions of pcpp_text.h, which follow Python's ntpath and
+// posixpath (each with a current directory for `abspath` and
+// `relpath`), `str.splitlines`, `rstrip`, `strip`, `split`, and `repr`.
 #include <string>
 #include <vector>
 

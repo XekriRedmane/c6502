@@ -1,4 +1,4 @@
-// tests/test_enum.py's programs on the TAC interpreter.
+// Programs of enums on the TAC interpreter.
 #include <string>
 #include <vector>
 

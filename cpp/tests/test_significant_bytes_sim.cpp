@@ -1,7 +1,6 @@
 // Programs that run the shift of a value with one significant byte, the
 // closed form of the loop in Zork's `please_insert_save_diskette`, and
-// `==` / `!=` comparing only the significant bytes, in both pipelines,
-// from tests/test_significant_bytes.py.
+// `==` / `!=` comparing only the significant bytes, in both pipelines.
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -105,8 +104,7 @@ void check_returns_zero(const std::string& src) {
 
 }  // namespace
 
-// The CRC-32s are of the programs the Python generators wrote on
-// 27 Nov 2026.
+// The CRC-32s pin the generated programs' sources.
 TEST_CASE("significant_bytes sim: a widened byte shifted by every 16-bit count") {
   const std::string src = shift_program("unsigned int", counts_off_bytes(1, 16));
   CHECK(sim::cpu_run::crc32(src) == 0x053F0F67u);

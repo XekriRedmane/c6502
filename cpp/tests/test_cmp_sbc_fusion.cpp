@@ -1,4 +1,3 @@
-// The tests of tests/test_cmp_sbc_fusion.py, ported.
 #include <string>
 
 #include "asm_text.h"

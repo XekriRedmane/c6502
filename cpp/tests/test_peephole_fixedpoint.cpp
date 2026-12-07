@@ -1,6 +1,5 @@
-// The tests of tests/test_peephole_fixedpoint.py, ported, and a check
-// that the sweep holds the passes of compile.py's
-// `_peephole_fixedpoint` in its order.
+// Tests of the peephole fixed point, and a check that the sweep holds
+// its passes in their order.
 #include <string>
 #include <string_view>
 #include <vector>

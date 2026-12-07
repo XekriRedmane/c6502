@@ -1,5 +1,3 @@
-// The tests of tests/test_index_inc_cmp_y.py, ported, except the one
-// that runs a program in the simulator.
 #include <vector>
 
 #include "asm_ast.h"

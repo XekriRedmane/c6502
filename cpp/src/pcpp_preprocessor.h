@@ -1,6 +1,7 @@
-// pcpp 1.30's `Preprocessor` and `PreprocessorHooks` (pcpp/preprocessor.py
-// and pcpp/parser.py), which preprocessor.py's `CompilePreprocessor`
-// extends, ported so that its output comes out byte for byte.
+// pcpp 1.30's `Preprocessor` and `PreprocessorHooks`
+// (pcpp/preprocessor.py and pcpp/parser.py), which the compiler's
+// preprocessor (preprocessor.h) extends, with its output reproduced
+// byte for byte.
 //
 // pcpp reads its input a line at a time. A line that holds a directive
 // runs it, and the other lines collect in a `chunk`, whose macros are
@@ -172,7 +173,7 @@ class Preprocessor {
   // text.
   std::string parse_and_write(const std::string& input, const std::optional<std::string>& source);
 
-  // The state of pcpp that preprocessor.py sets and reads.
+  // The state of pcpp that the compiler's preprocessor sets and reads.
   Host host;
   Lexer lexer;
   std::map<std::string, MacroPtr> macros;

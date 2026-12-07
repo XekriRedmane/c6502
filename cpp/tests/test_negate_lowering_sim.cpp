@@ -1,6 +1,5 @@
 // The lowering of an integer negate, `0 - x` a byte at a time, run in
-// both pipelines on values at the edges of each byte, from
-// tests/test_negate_lowering.py.
+// both pipelines on values at the edges of each byte.
 #include <cstdint>
 #include <cstdio>
 #include <string>
@@ -55,9 +54,8 @@ std::string program(const NegateCase& c) {
 }  // namespace
 
 TEST_CASE("negate_lowering sim: each negate gives the 2's complement") {
-  // The CRC-32 of tests/test_negate_lowering.py's `_program` for each of
-  // its cases, concatenated, computed on 27 Nov 2026, shows that the
-  // generator writes the programs the Python module wrote.
+  // The CRC-32 of the program of each case, concatenated, which pins
+  // the generator's output.
   std::string all;
   for (const NegateCase& c : kCases) all += program(c);
   CHECK(sim::cpu_run::crc32(all) == 3468977128);

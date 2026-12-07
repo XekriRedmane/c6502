@@ -29,7 +29,7 @@ namespace c6502::testing {
 // `before` and `after` are the dumps of the list's instructions, for a
 // method that takes the list (`takes_list`). `result` is the dump of
 // what the call returned, the name for `make_temporary_variable_name`,
-// empty for a call that returns nothing, or `exception: <Python type>:
+// empty for a call that returns nothing, or `exception: <error class>:
 // <message>` for one that raised.
 struct C99Step {
   std::string_view method;
@@ -93,9 +93,9 @@ inline void check_c99_session(std::string_view symbols, const std::vector<C99Ste
       REQUIRE_MESSAGE(want.substr(0, kException.size()) == kException, e.what());
       const std::string_view rest = want.substr(kException.size());
       std::string message(rest.substr(rest.find(": ") + 2));
-      // Python's message for a node that an earlier pass should have
+      // A recorded message for a node that an earlier pass should have
       // rejected ends with the node's repr, `; got Constant(...)`, which
-      // the C++ port's `InternalError` leaves out.
+      // the `InternalError` leaves out.
       if (dynamic_cast<const InternalError*>(&e) != nullptr) {
         if (const auto got = message.find("; got "); got != std::string::npos) {
           message = message.substr(0, got) + "\n";

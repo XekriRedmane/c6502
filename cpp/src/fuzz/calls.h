@@ -1,5 +1,4 @@
-// The fuzzer of call graphs, aimed at the calling conventions, ported
-// from fuzz/calls.py.
+// The fuzzer of call graphs, aimed at the calling conventions.
 //
 // Each program has three to six functions f0..fN arranged as a DAG (fi
 // calls fj only for j > i), with extras chosen per seed:

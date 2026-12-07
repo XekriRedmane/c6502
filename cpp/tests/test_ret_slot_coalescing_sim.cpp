@@ -1,6 +1,5 @@
 // A program whose local pair holding a copy of `F@ret` becomes `F@ret`
-// (src/passes/ret_slot_coalescing.h), run in both pipelines, from
-// tests/test_ret_slot_coalescing.py.
+// (src/passes/ret_slot_coalescing.h), run in both pipelines.
 #include <vector>
 
 #include "doctest.h"

@@ -1,16 +1,11 @@
-// The calls of `c99_to_tac` that the Python unit tests make and that
-// reach lines of c99_to_tac.py, builtin_functions.py, and fp_arith.py
-// that no call of the corpus reaches, each with the TAC program the
-// Python function returned and the changes it made to the c99 program
-// and the tables. They were recorded by wrapping
-// `Translator.translate_program` while the whole suite ran, which made
-// 2829 distinct calls, and a line trace of the three modules
-// over the corpus and over those calls found 253 lines that only
-// the unit tests reach. These 50 calls reach all of them: the
-// <stdbit.h> loops and their folding, the packed BCD builtins, the
-// bit-precise conversions to and from the floating types, the casts of
-// floating constants, the unions initialized by a designator, `++` and
-// `--` of a `bool`, and the misplaced `[[c6502::save_hardware_stack]]`.
+// Calls of `c99_to_tac` that reach code of c99_to_tac, the builtin
+// functions, and fp_arith that no call of the corpus reaches, each with
+// the TAC program the function returns and the changes it makes to the
+// c99 program and the tables. They cover the <stdbit.h> loops and their
+// folding, the packed BCD builtins, the bit-precise conversions to and
+// from the floating types, the casts of floating constants, the unions
+// initialized by a designator, `++` and `--` of a `bool`, and the
+// misplaced `[[c6502::save_hardware_stack]]`.
 #include <exception>
 #include <string>
 #include <string_view>
@@ -26,7 +21,7 @@ namespace {
 
 // Runs `c99_to_tac` on the c99 program `input` with the call's
 // arguments, and checks that it throws the exception `output` records,
-// `exception: <Python type>: <message>`.
+// `exception: <error class>: <message>`.
 void check_c99_to_tac_error(std::string_view args_json, std::string_view input,
                             std::string_view output) {
   c6502::capture::Call call;

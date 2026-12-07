@@ -1,4 +1,3 @@
-// The tests of tests/test_asm_licm.py, ported.
 #include <algorithm>
 #include <cstddef>
 #include <string>

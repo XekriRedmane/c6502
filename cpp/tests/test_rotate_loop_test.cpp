@@ -1,4 +1,4 @@
-// The asm tests of tests/test_rotate_loop_test.py, ported.
+// Tests that run `rotate_loop_test` on asm.
 #include <algorithm>
 #include <vector>
 

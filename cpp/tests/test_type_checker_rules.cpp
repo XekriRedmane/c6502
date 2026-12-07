@@ -16,7 +16,7 @@ namespace {
 namespace ir = c6502::c99_ast;
 namespace tc = c6502::passes::type_checking;
 
-// Returns "<Python class>: <message>" of the error the front end gives
+// Returns "<error class>: <message>" of the error the front end gives
 // for `src`, or "no error".
 std::string error_of(const std::string& src) {
   c6502::passes::FrontEndOptions options;

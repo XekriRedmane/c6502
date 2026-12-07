@@ -1,10 +1,10 @@
-// Tests of part R3 of the parser's descent (src/parser_statements.cpp
-// and src/parser_expressions.cpp): statement fragments with the dumps
-// of Python's parse of the same fragment inside `void f(void) { ... }`,
-// or Python's error, recorded by a script. The fragments are parsed
-// from the start rule `lex_only`, whose recognizer takes any token, so
-// they need no declaration, which part R2 parses, and hold no `for`
-// statement, whose scope ends at a reduction of the start rule `start`.
+// Tests of the parser's descent of statements and expressions
+// (src/parser_statements.cpp and src/parser_expressions.cpp): statement
+// fragments with the dumps of their parse inside `void f(void) { ...
+// }`, or the error. The fragments are parsed from the start rule
+// `lex_only`, whose recognizer takes any token, so they need no
+// declaration, and hold no `for` statement, whose scope ends at a
+// reduction of the start rule `start`.
 #include <string>
 
 #include "asdl/runtime.h"
@@ -115,7 +115,7 @@ Expression(Assignment(Var("p" None) Constant(ConstNullptr None) None))
     {R"~~(s = "\u0041";)~~", false, R"~~(ParserError: Unicode escapes (\u / \U) are not supported (c6502 has no wide-char model))~~"},
 };
 
-// Initializers, with the dumps of Python's parse of `int v = ...;`.
+// Initializers, with the dumps of the parse of `int v = ...;`.
 const InitCase kInitCases[] = {
     {R"~~({})~~", R"~~(InitList([] None None)
 )~~"},

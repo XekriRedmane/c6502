@@ -1,4 +1,3 @@
-// The unit tests of tests/test_direct_index_load.py, ported.
 #include "asm_text.h"
 #include "doctest.h"
 #include "passes/direct_index_load.h"

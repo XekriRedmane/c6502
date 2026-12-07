@@ -1,20 +1,21 @@
 // A set of non-negative integers that iterates in the order a CPython
 // 3.11 `set` of the same integers, added in the same order, iterates.
 //
-// Some Python passes walk a set of block ids (`natural_loops` walks the
+// Some passes walk a set of block ids (`natural_loops` walks the
 // reachable blocks, and the dominance frontiers and loop bodies are
 // sets that their callers walk), so the order of the walk reaches their
-// output. A set of ints doesn't depend on hash randomization, since an
-// int's hash is its value, so the order is fixed for a given sequence of
-// additions, but it isn't ascending: it is the order of the slots of
-// CPython's hash table, which depends on the table's size, its probing,
-// and when it was resized. This class keeps the same table and does the
-// same probing and resizing as `set_add_entry`, `set_table_resize`, and
-// `set_insert_clean` of Objects/setobject.c, so its iteration gives the
-// same sequence. Only additions are kept, since nothing ported removes
-// from such a set. On 20 Nov 2026 the emulation gave CPython 3.11.3's
-// order for 200,000 random sequences of additions and for sets built
-// from a dict's keys, a list, and a comprehension.
+// output, which the golden files record. A set of ints doesn't depend
+// on hash randomization, since an int's hash is its value, so the order
+// is fixed for a given sequence of additions, but it isn't ascending:
+// it is the order of the slots of CPython's hash table, which depends
+// on the table's size, its probing, and when it was resized. This class
+// keeps the same table and does the same probing and resizing as
+// `set_add_entry`, `set_table_resize`, and `set_insert_clean` of
+// Objects/setobject.c, so its iteration gives the same sequence. Only
+// additions are kept, since no pass removes from such a set. The
+// emulation gave CPython 3.11.3's order for 200,000 random sequences of
+// additions and for sets built from a dict's keys, a list, and a
+// comprehension.
 #pragma once
 
 #include <cstddef>

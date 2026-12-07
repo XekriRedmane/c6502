@@ -1,5 +1,5 @@
 // The fuzzers' generators (src/fuzz/exprs.h, calls.h, and stmts.h)
-// against golden/fuzz/, which the Python generators wrote.
+// against the programs in golden/fuzz/.
 #include <optional>
 #include <string>
 

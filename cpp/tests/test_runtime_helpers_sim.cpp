@@ -1,7 +1,6 @@
-// The simulator tests of tests/test_runtime_helpers.py: each runtime
-// helper (src/rtlib/helpers.h) run from a small C program that calls it
-// with `JSR`, as a compiled program does, or from the inline lowerings
-// of a byte, returns the value C gives.
+// Each runtime helper (src/rtlib/helpers.h) run from a small C program
+// that calls it with `JSR`, as a compiled program does, or from the
+// inline lowerings of a byte, returns the value C gives.
 #include <cstdint>
 #include <string>
 #include <tuple>

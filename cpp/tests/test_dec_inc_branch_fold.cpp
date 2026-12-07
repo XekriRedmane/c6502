@@ -1,7 +1,6 @@
-// The tests of tests/test_dec_inc_branch_fold.py, ported. Each branch
-// target that a test's instructions don't define is followed by a label
-// and a return, since the pass checks A at the target and counts a
-// target outside the function as reading it.
+// Each branch target that a test's instructions don't define is
+// followed by a label and a return, since the pass checks A at the
+// target and counts a target outside the function as reading it.
 #include <string>
 #include <string_view>
 

@@ -1,6 +1,5 @@
 // Arrays sized by their initializer (C99 §6.7.8.22), at file scope and
-// block scope, static or automatic, in programs run in both pipelines,
-// from tests/test_unsized_arrays.py.
+// block scope, static or automatic, in programs run in both pipelines.
 #include <string>
 
 #include "doctest.h"

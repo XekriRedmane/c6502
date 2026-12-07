@@ -629,7 +629,9 @@ OptimizedAsmFunction optimize_function(ir::Function fn, const StaticNames& stati
   pass_order::ran("apply_coloring");
   fn = apply_coloring(std::move(fn), coloring, local_pool);
   pass_order::ran("from_ssa");
-  fn = from_ssa(fn);
+  NameSet frame = in_frame;
+  frame.insert(coloring.spilled.begin(), coloring.spilled.end());
+  fn = from_ssa(fn, &frame);
   return {std::move(fn), std::move(coloring)};
 }
 

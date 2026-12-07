@@ -73,4 +73,31 @@ TEST_CASE("asm_regalloc sim: an index survives the reads of spilled values") {
   CHECK(build_sim(src, Pipeline::kOptimized).run().return_int_signed() == 13);
 }
 
+TEST_CASE("asm_regalloc sim: a value moved into Y on an edge survives a spilled Phi's copy") {
+  // `l12`'s high byte is 0 on every pass and stays in Y, and `w14` is
+  // spilled to `main`'s frame. The copies on the loop's back edge put 0
+  // in Y and then stored `w14` to its frame slot, whose `LDY #1`
+  // replaced it, so `z3` came out 257 (`fuzz.stmts` seed 90087).
+  const char* src = R"c(unsigned int acc;
+void mix(unsigned long v) {
+    acc = (unsigned int)v ^ (unsigned int)(v >> 16);
+}
+long z3 [[c6502::zeropage]] = 127;
+int main(void) {
+    unsigned int l12 = 255;
+    unsigned char w14 = 0;
+    do {
+        z3 = 1L | l12;
+        l12 = w14;
+    } while (++w14 < 2);
+    mix(z3);
+    return (int)(acc & 0x7FFF);
+}
+)c";
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(src, optimize).run().return_int_signed() == 1);
+  }
+}
+
 }  // namespace c6502::suite

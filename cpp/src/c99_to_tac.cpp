@@ -2229,9 +2229,9 @@ bool can_return(const Instrs& instrs) {
       labels[l->name] = i;
     }
   }
-  // Returns whether the jump to `target` on `cond`, taken when `cond`
-  // is nonzero for `when_true` and zero otherwise, is known to be taken
-  // (true), known not to be (false), or depends on the run (none).
+  // Returns whether a jump on `cond`, taken when `cond` is nonzero for
+  // `when_true` and zero otherwise, is known to be taken (true), known
+  // not to be (false), or depends on the run (none).
   const auto known = [](const Val& cond, bool when_true) -> std::optional<bool> {
     const auto* c = std::get_if<tac::Constant>(&cond);
     if (c == nullptr) {

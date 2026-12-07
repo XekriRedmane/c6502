@@ -11,8 +11,9 @@
 
     - OUT_MAIN resets the 6502 stack (LDX #$FF; TXS) on every lap, so
       that a command can leave with JMP OUT_MAIN from any depth. Here
-      out_main() resets the stack at its entry, and its laps are a
-      loop, so only cmd_cast()'s jump back skips the world's turn.
+      out_main() resets the stack only at its entry, and its laps are a
+      loop. cmd_cast() calls out_main() where CMD_CAST jumps back to
+      OUT_MAIN, which skips the world's turn.
     - OUT_MAIN dispatches a command through a JSR whose operand it
       copies from CMD_TBL. Here the dispatch is a switch, and CMD_TBL
       is its cases.
@@ -75,7 +76,6 @@ static void cmd_quit(void)
     clr_eol();
 }
 
-/* Runs command cmd. */
 static void dispatch(uint8_t cmd)
 {
     switch (cmd) {

@@ -1,6 +1,4 @@
-// `__c6502_reset_stack()`, which starts a function that every call
-// enters as a restart: run in the simulator and the TAC interpreter, its
-// `-S` text in each pipeline, and each rule the compiler holds it to.
+// `__c6502_reset_stack()` (docs/builtins.md, "Restarting at a function").
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -49,7 +47,6 @@ int main(void) {
 
 Error error_of(Stage stage, const std::string& body) { return compile_error(stage, body); }
 
-// Returns the lines of `function_body`, each followed by a newline.
 std::string function_text(const std::string& asm_text, std::string_view name) {
   std::string out;
   for (const std::string& line : function_body(asm_text, name)) {
@@ -61,9 +58,10 @@ std::string function_text(const std::string& asm_text, std::string_view name) {
 }  // namespace
 
 TEST_CASE("reset_stack: a restart from nested calls leaves both stacks where they started") {
-  // `again` entered once from `main`, with nothing below it on either
-  // stack. Without -O, `again` keeps its own frame on the soft stack, so
-  // SSP is below `kSspInit` in its loop.
+  // `once` enters `again` once from `main`, with nothing below it on
+  // either stack, and gives the stacks that the restarts of `kNested`
+  // have to match. Without -O, `again` keeps its own frame on the soft
+  // stack, so SSP is below `kSspInit` in its loop.
   std::string once = kNested;
   once.replace(once.find("unsigned char laps;"), 19, "unsigned char laps = 2;");
   once.replace(once.find("    dig(5);\n    return 0;"), 11, "    again();");
@@ -73,7 +71,6 @@ TEST_CASE("reset_stack: a restart from nested calls leaves both stacks where the
       sim::Simulation s = build_sim(source, pipeline);
       const std::int64_t ssp = s.symbol("SSP");
       const sim::SimResult r = s.run(200000, sim::AtLimit::kReturn);
-      // `again`'s loop never ends.
       REQUIRE(r.timed_out);
       CHECK(r.memory[s.symbol("laps")] == 3);
       return std::pair<int, int>(r.sp, r.memory[ssp] | r.memory[ssp + 1] << 8);

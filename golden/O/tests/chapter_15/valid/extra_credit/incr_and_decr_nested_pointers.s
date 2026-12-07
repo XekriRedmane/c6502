@@ -18,13 +18,6 @@ __local_main__5	EQU	$85
 main:
    SUBROUTINE
 
-   LDA   #<(arr+48)
-   SEC
-   SBC   #$30
-   STA   __local_main__4
-   LDA   #>(arr+48)
-   SBC   #$00
-   STA   __local_main__5
    LDA   #>(arr+48)
    CMP   #>(arr+48)
    BNE   .jcmp_skip@0
@@ -38,10 +31,10 @@ main:
 .if_end@0:
    LDA   #$10
    CLC
-   ADC   __local_main__4
+   ADC   #<arr
    STA   __local_main__3
    LDA   #$00
-   ADC   __local_main__5
+   ADC   #>arr
    CMP   #>(arr+16)
    BNE   .jcmp_skip@1
    LDA   __local_main__3
@@ -52,23 +45,13 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   LDY   #$5C
-   LDA   (__local_main__4),Y
-   STA   __local_main__3
-   INY
-   LDA   (__local_main__4),Y
-   STA   __local_main__2
-   INY
-   LDA   (__local_main__4),Y
-   STA   __local_main__1
-   INY
-   LDA   (__local_main__4),Y
+   LDA   arr+95
    BNE   .jcmp_skip@2
-   LDA   __local_main__1
+   LDA   arr+94
    BNE   .jcmp_skip@2
-   LDA   __local_main__2
+   LDA   arr+93
    BNE   .jcmp_skip@2
-   LDA   __local_main__3
+   LDA   arr+92
    CMP   #$18
    BEQ   .if_end@3
 .jcmp_skip@2:

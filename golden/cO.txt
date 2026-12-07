@@ -3595,10 +3595,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 a3b33249574c8b0cfdb0b10c2f1f398757a2aace78639c0eae3cf527cbf9d524 2640
-file prog_t sha256 f2e2806aefd289a420ca1b994fbcf5c7ac0459f34d1bf91b6eab40df56aac2b7 4412
+file prog sha256 4a813270b3e07a13c78d5866eb02e506c5b6888591b57009c7e7b92737d0e4a3 2616
+file prog_t sha256 9a3cec72fde5c2d65513a9b5ef6a5f8a0caeab9cedd1803c52037319491b8e4e 4388
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 20aeab0c2b4ccd8be8de38bc256272b9bda4e09dec1146f816d0d5c9ecb30816 6768
+file unit.o sha256 f7f4e2653c6d502d1108244643f8adc5666e3bacfc9d60ffc5f2c955e04c0e4d 6240
 end
 job tests/chapter_15/valid/extra_credit/incr_and_decr_pointers.c
 run ["c6502", "tests/chapter_15/valid/extra_credit/incr_and_decr_pointers.c", "-c", "-O", "-o", "unit.o"]
@@ -3738,10 +3738,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 41f849e7ace8ce86fd37fac9bce3cb489077d4158e130b880e3c7103e4c04e86 51704
-file prog_t sha256 434258f2940c64c916d95f08dd15bf8bbf8d7ad589edd7c1c09046d7b1425ad4 52944
+file prog sha256 aaa95a9be9f60148cc3b4489837babfff215d72a21df54245178eb0d121e8925 50244
+file prog_t sha256 e2653ea7d0a53b4549cebb4cf5bdb7b170870f61d41078933209ad9d3fe21bf9 51480
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3a9a4e966ca07122630967433b18b2c0529779597187d8acc89445fe1064c1c2 94656
+file unit.o sha256 932e3f04e609fa343cd9cee80f42338ccef7f52307e77b668b9348c1277680c1 92788
 end
 job tests/chapter_15/valid/pointer_arithmetic/pointer_diff.c
 run ["c6502", "tests/chapter_15/valid/pointer_arithmetic/pointer_diff.c", "-c", "-O", "-o", "unit.o"]

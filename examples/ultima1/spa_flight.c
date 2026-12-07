@@ -349,7 +349,7 @@ void starfield_pan(void)
         uint8_t ty = 0;
         bool gone;
         if (px >= ret_x) {
-            uint16_t sum = ((px - ret_x) >> 3) + px + 1;
+            uint16_t sum = ((uint8_t)(px - ret_x) >> 3) + px + 1;
             gone = sum > 0xFF;
             tx = (uint8_t)sum;
         } else {

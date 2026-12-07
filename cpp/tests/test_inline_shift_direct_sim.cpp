@@ -25,7 +25,7 @@ unsigned int main(void) { return f(0x1234u); }
   CHECK(run(src, Pipeline::kOptimized).return_int() == 0x2468);
 }
 
-TEST_CASE("inline_shift_direct: a byte shifted by 6 rotates three times") {
+TEST_CASE("inline_shift_direct: a byte shifted by 6 shifts once and rotates twice") {
   // `x << 6` is `LSR A; ROR A; ROR A; AND #$C0`, and `x >> 6` is `ASL
   // A; ROL A; ROL A; AND #$03`.
   std::string src = R"c(unsigned char hi(unsigned char x) { return x << 6; }

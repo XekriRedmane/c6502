@@ -281,7 +281,8 @@ Instrs inline_left_shift_7_mod_8(const ir::Type_operand& src_op, const ir::Type_
 //
 // A 1-byte shift runs in A instead, `LDA src; ASL A` x count; `STA dst`,
 // which is as many instructions and 3 cycles a step faster than `ASL` on
-// a zero-page byte.
+// a zero-page byte. A shift by 6 instead runs
+// `LSR A; ROR A; ROR A; AND #$C0`.
 Instrs inline_left_shift_const(const ir::Type_operand& src_op, const ir::Type_operand& dst_op,
                                int size, int count) {
   if (count % 8 == 7) {
@@ -459,7 +460,8 @@ Instrs inline_right_shift_to_byte(const ir::Type_operand& src_op, const ir::Type
 //
 // A 1-byte shift runs in A, as `LSR A` steps, or for a signed shift `CMP
 // #$80; ROR A` steps (the compare copies bit 7 into C, which the rotate
-// shifts back in).
+// shifts back in). An unsigned shift by 6 instead runs
+// `ASL A; ROL A; ROL A; AND #$03`.
 Instrs inline_right_shift_const(const ir::Type_operand& src_op, const ir::Type_operand& dst_op,
                                 int size, int count, bool is_signed) {
   if (count % 8 == 7) {

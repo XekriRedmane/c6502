@@ -34,9 +34,12 @@ check:
    STY   __local_check__v2
    LDA   __zpabi_check__v4
    CMP   #$03
-   BNE   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .check@ssa_block@1
+   LDA   #$00
+   STA   __local_check__fail_0
+   STA   __local_check__fail_1
+   BEQ   .if_end@0
+.check@ssa_block@1:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
@@ -137,7 +140,7 @@ check:
    BEQ   .and_false@5
    LDA   #$02
    STA   __local_check__3
-   JMP   .and_end@6
+   BNE   .and_end@6
 .and_false@5:
    LDA   #$01
    STA   __local_check__3
@@ -159,7 +162,7 @@ check:
    BEQ   .and_false@7
    LDA   #$01
    STA   __local_check__1
-   JMP   .and_end@8
+   BNE   .and_end@8
 .and_false@7:
    LDA   #$00
    STA   __local_check__1
@@ -209,11 +212,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
-   JMP   .if_end@0
 
 check@run0:
    SUBROUTINE

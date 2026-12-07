@@ -1069,7 +1069,7 @@ main:
    BNE   .or_true@5
    LDA   #$00
    STA   __zpabi_f12__p13_0
-   JMP   .or_end@6
+   BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
    STA   __zpabi_f12__p13_0

@@ -518,7 +518,7 @@ manhattan_distance:
    SBC   __local_manhattan_distance__0
    BCC   .cond_else@2
    STA   __local_manhattan_distance__from
-   JMP   .cond_end@3
+   BCS   .cond_end@3
 .cond_else@2:
    LDA   __local_manhattan_distance__0
    SEC
@@ -541,7 +541,7 @@ find_nearest_event:
    STA   __local_find_nearest_event__2
    LDA   #$7F
    STA   __local_find_nearest_event__nearest_dist
-   JMP   .loop@0_start
+   BNE   .loop@0_start
 .find_nearest_event@rot@0:
    CMP   #$FE
    BEQ   .loop@0_continue
@@ -740,14 +740,14 @@ npc_move_ai:
    BNE   .cond_else@31
    LDA   #$0F
    STA   __local_npc_move_ai__1
-   JMP   .cond_end@32
+   BNE   .cond_end@32
 .cond_else@31:
    LDA   #$06
    STA   __local_npc_move_ai__1
 .cond_end@32:
    LDA   #$05
    STA   __local_npc_move_ai__dir
-   JMP   .loop@1_start
+   BNE   .loop@1_start
 .npc_move_ai@rot@1:
    LDX   __local_npc_move_ai__dir
    LDA   DIR_SCORES,X
@@ -890,7 +890,7 @@ ai_choose_target:
    BNE   .if_else@46
    LDA   #$00
    STA   AI_TARGET_POS
-   JMP   .if_end@45
+   BEQ   .if_end@45
 .if_else@46:
    JSR   first_group_member
    LDA   #$00
@@ -1153,7 +1153,7 @@ shop_buy_handler:
    BCS   .i0_cond_else@54
    LDA   #$07
    STA   __local_shop_buy_handler__3
-   JMP   .i0_cond_end@55
+   BNE   .i0_cond_end@55
 .i0_cond_else@54:
    LDA   #$09
    STA   __local_shop_buy_handler__3

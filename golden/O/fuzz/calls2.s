@@ -64,7 +64,7 @@ f2:
    STA   __local_f2__0
    LDA   #$00
    STA   __local_f2__l0_1
-   JMP   .loop@0_start
+   BEQ   .loop@0_start
 .f2@rot@0:
    LDA   __local_f2__l0_0
    CLC
@@ -355,7 +355,7 @@ f0:
    BEQ   .and_false@0
    LDA   #$01
    STA   __zpabi_f1__p0_2
-   JMP   .and_end@1
+   BNE   .and_end@1
 .and_false@0:
    LDA   #$00
    STA   __zpabi_f1__p0_2

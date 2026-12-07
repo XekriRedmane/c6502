@@ -353,14 +353,14 @@ f14:
    ORA   __local_f14__p15_1
    BEQ   .cond_else@2
    LDA   __local_f14__8
-   JMP   .cond_end@3
+   BCC   .cond_end@3
 .cond_else@2:
    TXA
 .cond_end@3:
    LDY   #$00
    STA   (__zpabi_f14__pp17_0),Y
    LDY   __local_f14__8
-   JMP   .loop@0_continue
+   BCC   .loop@0_continue
 .if_else@1:
    LDY   __local_f14__8
 .loop@0_continue:

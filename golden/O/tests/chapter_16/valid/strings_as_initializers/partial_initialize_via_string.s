@@ -115,7 +115,7 @@ test_static_nested:
    BNE   .test_static_nested@cthread@0
    LDA   #$62
    STA   __local_test_static_nested__expected
-   JMP   .if_end@10
+   BNE   .if_end@10
 .test_static_nested@cthread@0:
    LDA   __local_test_static_nested__j_1
    BNE   .and_false@12
@@ -125,7 +125,7 @@ test_static_nested:
 .and_false@12:
    LDA   #$00
    STA   __local_test_static_nested__expected
-   JMP   .if_end@14
+   BEQ   .if_end@14
 .test_static_nested@ssa_block@8:
    LDA   #$63
    STA   __local_test_static_nested__expected
@@ -287,7 +287,7 @@ test_automatic_nested:
    BNE   .if_else@27
    LDA   #$66
    STA   __local_test_automatic_nested__expected
-   JMP   .if_end@24
+   BNE   .if_end@24
 .if_else@27:
    LDA   __local_test_automatic_nested__k_1
    BNE   .jcmp_skip@6
@@ -300,11 +300,11 @@ test_automatic_nested:
 .jcmp_skip@6:
    LDA   #$00
    STA   __local_test_automatic_nested__expected
-   JMP   .if_end@24
+   BEQ   .if_end@24
 .test_automatic_nested@ssa_block@10:
    LDA   #$6F
    STA   __local_test_automatic_nested__expected
-   JMP   .if_end@24
+   BNE   .if_end@24
 .if_else@25:
    LDA   __local_test_automatic_nested__i_1
    BNE   .and_false@43
@@ -319,7 +319,7 @@ test_automatic_nested:
    BNE   .and_false@43
    LDA   #$78
    STA   __local_test_automatic_nested__expected
-   JMP   .if_end@35
+   BNE   .if_end@35
 .test_automatic_nested@cthread@0:
    LDA   __local_test_automatic_nested__j_1
    BNE   .and_false@43
@@ -331,7 +331,7 @@ test_automatic_nested:
    BNE   .test_automatic_nested@cthread@1
    LDA   #$79
    STA   __local_test_automatic_nested__expected
-   JMP   .if_end@41
+   BNE   .if_end@41
 .test_automatic_nested@cthread@1:
    LDA   __local_test_automatic_nested__k_1
    BNE   .and_false@43
@@ -340,7 +340,7 @@ test_automatic_nested:
 .and_false@43:
    LDA   #$00
    STA   __local_test_automatic_nested__expected
-   JMP   .if_end@47
+   BEQ   .if_end@47
 .test_automatic_nested@ssa_block@25:
    LDA   #$7A
    STA   __local_test_automatic_nested__expected

@@ -64,7 +64,7 @@ floor_enemy_advance:
    STA   enemy_flag,X
    LDA   #$3E
    STA   enemy_col,X
-   JMP   .if_end@4
+   BNE   .if_end@4
 .if_else@5:
    LDX   __local_floor_enemy_advance__slot
    LDA   #$01
@@ -83,12 +83,12 @@ floor_enemy_advance:
    BNE   .if_else@9
    LDA   #$07
    STA   __local_floor_enemy_advance__step
-   JMP   .if_end@8
+   BNE   .if_end@8
 .if_else@9:
    BPL   .if_else@11
    LDA   #$05
    STA   __local_floor_enemy_advance__step
-   JMP   .if_end@10
+   BNE   .if_end@10
 .if_else@11:
    LDA   #$09
    STA   __local_floor_enemy_advance__step
@@ -104,18 +104,18 @@ floor_enemy_advance:
    BCC   .if_end@6
    LDA   #$00
    STA   enemy_flag,X
-   JMP   .if_end@6
+   BEQ   .if_end@6
 .if_else@7:
    LDA   __local_floor_enemy_advance__move_dir
    BNE   .if_else@14
    LDA   #$07
    STA   __local_floor_enemy_advance__step
-   JMP   .if_end@13
+   BNE   .if_end@13
 .if_else@14:
    BPL   .if_else@16
    LDA   #$09
    STA   __local_floor_enemy_advance__step
-   JMP   .if_end@15
+   BNE   .if_end@15
 .if_else@16:
    LDA   #$05
    STA   __local_floor_enemy_advance__step

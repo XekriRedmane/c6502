@@ -70,19 +70,19 @@ target:
 
    LDY   #$03
    LDX   #$00
+   BEQ   .loop@0_start
+.target@rot@0:
+   LDY   #$04
+   LDX   #$00
 .loop@0_start:
    TYA
    JSR   callee
    STX   __local_target__0
    ORA   __local_target__0
-   BNE   .target@asm_ssa_split@0
+   BNE   .target@rot@0
    LDX   #$00
    LDA   #$04
    RTS
-.target@asm_ssa_split@0:
-   LDY   #$04
-   LDX   #$00
-   BEQ   .loop@0_start
 
 main:
    SUBROUTINE

@@ -317,7 +317,7 @@ buffer_char:
    LDX   BUFF_END
    INC   BUFF_END
    STA   BUFF_AREA,X
-   JMP   .loop@1_start
+   BCS   .loop@1_start
 
 dump_buffer_line:
    SUBROUTINE

@@ -172,9 +172,10 @@ std::string run_long_branches(asm_ast::Program input, const AsmContext&,
   return asdl::dump(expand_long_branches(std::move(input)));
 }
 
-std::string run_short_jumps(asm_ast::Program input, const AsmContext&,
+std::string run_short_jumps(asm_ast::Program input, const AsmContext& ctx,
                             const json::Value&, const json::Value&) {
-  return asdl::dump(apply_short_jumps(std::move(input)));
+  const NameSet nz = ctx.nz_returns != nullptr ? *ctx.nz_returns : NameSet{};
+  return asdl::dump(apply_short_jumps(std::move(input), nz));
 }
 
 namespace {

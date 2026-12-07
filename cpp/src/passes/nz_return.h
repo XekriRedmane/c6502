@@ -16,6 +16,12 @@
 // `check_nz_returns` verifies the promise on the finished program.
 #pragma once
 
+#include <array>
+#include <map>
+#include <optional>
+#include <string>
+#include <vector>
+
 #include "asm_ast.h"
 #include "passes/abi_selection.h"
 #include "passes/type_checking.h"
@@ -43,6 +49,26 @@ NameSet choose_nz_returns(const tac_ast::Program& prog, const c99_ast::Program& 
 // ends its path.
 asm_ast::Program apply_nz_returns(asm_ast::Program prog, const NameSet& promised,
                                   const NameSet& noreturn = {});
+
+// For each instruction of a function, whether N and Z were set from A
+// before it, by the walks of `check_nz_returns`: entered with them set
+// from something else (`[0]`) and from A (`[1]`), and none where that
+// walk doesn't reach. At a label the state is the one after the label
+// meets the ways into it.
+using NzStates = std::vector<std::array<std::optional<bool>, 2>>;
+
+// Returns the `NzStates` of each function `prog` defines, with the
+// calls counted as `check_nz_returns` counts them, or nothing when
+// `promised` is empty, since then there is no promise to check.
+std::map<std::string, NzStates, std::less<>> nz_states(const asm_ast::Program& prog,
+                                                       const NameSet& promised,
+                                                       const NameSet& noreturn = {});
+
+// Returns the first function of `promised` that `prog` defines and that
+// returns with N and Z from something other than A, or none.
+std::optional<std::string> broken_nz_return(const asm_ast::Program& prog,
+                                            const NameSet& promised,
+                                            const NameSet& noreturn = {});
 
 // Throws an `InternalError` that names the first function of `promised`
 // that `prog` defines and that returns with N and Z from something

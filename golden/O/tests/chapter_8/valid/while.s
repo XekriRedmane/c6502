@@ -30,7 +30,7 @@ main:
    TAY
    BCC   .loop@0_continue
    INX
-   JMP   .loop@0_continue
+   BCS   .loop@0_continue
 .loop@0_break:
    TYA
    RTS

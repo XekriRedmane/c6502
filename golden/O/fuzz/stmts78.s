@@ -319,7 +319,7 @@ f9:
    STA   g2
    LDA   #$00
    STA   g2+1
-   JMP   .loop@4_break
+   BEQ   .loop@4_break
 .if_end@4:
    INC   __local_f9__i12
    JMP   .loop@4_start

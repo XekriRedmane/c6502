@@ -232,7 +232,7 @@ f9:
    BNE   .or_true@0
    LDA   #$00
    STA   __local_f9__2
-   JMP   .or_end@1
+   BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
    STA   __local_f9__2

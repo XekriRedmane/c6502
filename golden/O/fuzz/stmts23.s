@@ -467,9 +467,11 @@ main:
    STA   g1
    ORA   g4
    ORA   g4+1
-   BNE   .lb_skip@3
-   JMP   .main@asm_ssa_split@0
-.lb_skip@3:
+   BNE   .main@ssa_block@1
+   LDA   #$FF
+   STA   __local_main__l24_0
+   JMP   .if_end@2
+.main@ssa_block@1:
    LDA   ga7+8
    STA   HARGS
    LDA   ga7+9
@@ -511,9 +513,11 @@ main:
    ORA   HARGS+21
    ORA   HARGS+22
    ORA   HARGS+23
-   BNE   .lb_skip@2
-   JMP   .main@asm_ssa_split@1
-.lb_skip@2:
+   BNE   .main@ssa_block@2
+   LDA   #$FF
+   STA   __local_main__l24_0
+   BNE   .if_end@3
+.main@ssa_block@2:
    LDA   z5
    LSR
    LDA   #$00
@@ -664,14 +668,6 @@ main:
    TAX
    LDA   acc
    RTS
-.main@asm_ssa_split@0:
-   LDA   #$FF
-   STA   __local_main__l24_0
-   JMP   .if_end@2
-.main@asm_ssa_split@1:
-   LDA   #$FF
-   STA   __local_main__l24_0
-   JMP   .if_end@3
 
 main@run5:
    SUBROUTINE

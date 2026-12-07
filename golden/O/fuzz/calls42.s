@@ -238,7 +238,7 @@ f2:
    LDA   #$01
 .cmp_end@4:
    STA   __local_f2__l0
-   JMP   .loop@0_start
+   BPL   .loop@0_start
 .f2@rot@0:
    LDA   __local_f2__l0
    CLC

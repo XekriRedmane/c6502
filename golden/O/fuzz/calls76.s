@@ -717,7 +717,7 @@ f1:
    STA   $82
    LDA   #$00
    STA   $81
-   JMP   .and_end@5
+   BEQ   .and_end@5
 .and_false@4:
    LDA   #$00
    STA   $82
@@ -1083,7 +1083,7 @@ f1:
    BMI   .or_true@10
    LDA   #$00
    STA   $81
-   JMP   .or_end@11
+   BEQ   .or_end@11
 .or_true@10:
    LDA   #$01
    STA   $81

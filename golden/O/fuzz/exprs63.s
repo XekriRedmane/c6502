@@ -170,38 +170,30 @@ check:
    STA   __local_check__fail_1
    LDA   __local_check__2
    CMP   __local_check__fail_1
-   BEQ   .lb_skip@6
-   JMP   .check@asm_ssa_split@0
-.lb_skip@6:
+   BEQ   .check@asm_ssa_block@5
+.xjump@0:
+   LDA   #$00
+   STA   __local_check__fail_0
+   STA   __local_check__fail_1
+   BEQ   .if_end@0
+.check@asm_ssa_block@5:
    LDA   __local_check__3
    CMP   __local_check__fail_0
-   BEQ   .lb_skip@5
-   JMP   .check@asm_ssa_split@0
-.lb_skip@5:
+   BNE   .xjump@0
    LDA   __local_check__4
    CMP   __local_check__r_3
-   BEQ   .lb_skip@4
-   JMP   .check@asm_ssa_split@0
-.lb_skip@4:
+   BNE   .xjump@0
    LDA   __local_check__5
    CMP   __local_check__r_2
-   BEQ   .lb_skip@3
-   JMP   .check@asm_ssa_split@0
-.lb_skip@3:
+   BNE   .xjump@0
    LDA   __local_check__6
    CMP   __local_check__r_1
-   BEQ   .lb_skip@2
-   JMP   .check@asm_ssa_split@0
-.lb_skip@2:
+   BNE   .xjump@0
    LDA   __local_check__7
-   BEQ   .lb_skip@1
-   JMP   .check@asm_ssa_split@0
-.lb_skip@1:
+   BNE   .xjump@0
    LDA   __local_check__8
    CMP   __local_check__0
-   BEQ   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .xjump@0
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
@@ -492,11 +484,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
-   JMP   .if_end@0
 
 main:
    SUBROUTINE

@@ -490,7 +490,7 @@ target:
    STA   __local_target__a_0
    LDA   #$00
    STA   inner_flag+1
-   JMP   .loop@1_continue
+   BEQ   .loop@1_continue
 .loop@1_break:
 .loop@2_continue:
    LDA   inner_flag
@@ -537,7 +537,7 @@ target:
    LDA   #$00
    STA   inner_flag+1
    STA   __zpabi_inner_loop1__b_1
-   JMP   .loop@2_continue
+   BEQ   .loop@2_continue
 .loop@2_break:
 .loop@3_continue:
    JSR   target@run0
@@ -581,7 +581,7 @@ target:
    STA   __zpabi_inner_loop1__c_0
    LDA   #$00
    STA   __zpabi_inner_loop1__c_1
-   JMP   .loop@3_continue
+   BEQ   .loop@3_continue
 .loop@3_break:
 .loop@4_continue:
    JSR   target@run0
@@ -614,7 +614,7 @@ target:
    STA   __zpabi_inner_loop1__d_0
    LDA   #$00
    STA   __zpabi_inner_loop1__d_1
-   JMP   .loop@4_continue
+   BEQ   .loop@4_continue
 .loop@4_break:
    INC   outer_flag
    BNE   .inc_done@1

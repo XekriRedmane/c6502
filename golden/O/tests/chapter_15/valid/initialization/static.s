@@ -381,7 +381,7 @@ check_long_arr:
    STA   __local_check_long_arr__arr_0
    BCC   .loop@0_start
    INC   __local_check_long_arr__arr_1
-   JMP   .loop@0_start
+   BCS   .loop@0_start
 .loop@0_break:
    JMP   check_double_arr@tail0
 

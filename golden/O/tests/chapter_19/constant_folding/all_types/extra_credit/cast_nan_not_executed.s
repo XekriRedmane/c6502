@@ -15,7 +15,11 @@ main:
 
    LDA   flse
    ORA   flse+1
-   BEQ   .main@asm_ssa_split@0
+   BNE   .main@ssa_block@1
+   LDA   #$00
+   LDX   #$00
+   RTS
+.main@ssa_block@1:
    LDA   #$00
    STA   HARGS
    LDY   #$00
@@ -31,10 +35,6 @@ main:
    JSR   d2i
    LDA   HARGS+8
    LDX   HARGS+9
-   RTS
-.main@asm_ssa_split@0:
-   LDA   #$00
-   LDX   #$00
    RTS
 
 flse:

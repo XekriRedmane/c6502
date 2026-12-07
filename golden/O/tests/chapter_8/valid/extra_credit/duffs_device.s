@@ -22,7 +22,7 @@ main:
    LDA   #$00
    STA   __local_main__count_1
    STA   __local_main__iterations_1
-   JMP   .case@5
+   BEQ   .case@5
 .loop@2_start:
    LDA   __local_main__0
    BNE   .carry_inc@0

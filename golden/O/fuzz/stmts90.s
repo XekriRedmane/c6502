@@ -709,7 +709,7 @@ main:
    LDA   #$00
    STA   __local_main__1
    STA   __local_main__0
-   JMP   .cond_end@12
+   BEQ   .cond_end@12
 .cond_else@11:
    LDA   __local_main__l32
    STA   __local_main__l30

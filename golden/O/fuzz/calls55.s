@@ -481,7 +481,7 @@ f1:
    STA   $81
    LDA   #$00
    STA   $80
-   JMP   .and_end@2
+   BEQ   .and_end@2
 .and_false@1:
    LDA   #$00
    STA   $81
@@ -702,7 +702,7 @@ f0:
    LDA   #$00
    STA   $CB
    STA   $CA
-   JMP   .or_end@4
+   BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
    STA   $CB
@@ -939,7 +939,7 @@ f0:
    STA   $8B
    LDA   #$00
    STA   $8A
-   JMP   .and_end@8
+   BEQ   .and_end@8
 .and_false@7:
    LDA   #$00
    STA   $8B

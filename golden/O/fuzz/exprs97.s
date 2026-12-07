@@ -78,9 +78,12 @@ check:
    JSR   sdivmod16
    LDA   HARGS+6
    ORA   HARGS+7
-   BNE   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .check@ssa_block@8
+   LDA   #$00
+   STA   __local_check__fail
+   LDX   #$00
+   BEQ   .if_end@7
+.check@ssa_block@8:
    LDA   #$08
    STA   __local_check__fail
    LDX   #$00
@@ -160,11 +163,6 @@ check:
 .if_end@11:
    LDA   __local_check__fail
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail
-   LDX   #$00
-   JMP   .if_end@7
 
 main:
    SUBROUTINE

@@ -92,7 +92,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("long_branches");
   prog = expand_long_branches(std::move(prog));
   pass_order::ran("short_jumps");
-  prog = apply_short_jumps(std::move(prog));
+  prog = apply_short_jumps(std::move(prog), nz, args.noreturn);
   pass_order::ran("shared_tails");
   prog = apply_shared_tails(std::move(prog), &args.zp_names, args.slot_addrs,
                             &out.new_functions);

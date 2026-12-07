@@ -511,7 +511,7 @@ to_decimal3:
    LDA   #$00
    STA   DIGITS+1
    STA   DIGITS
-   JMP   .loop@4_continue
+   BEQ   .loop@4_continue
 .to_decimal3@rot@1:
    INC   DIGITS
    TXA

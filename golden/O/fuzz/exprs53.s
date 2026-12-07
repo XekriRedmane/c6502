@@ -48,28 +48,38 @@ check:
    BNE   .jcmp_skip@0
    LDA   __zpabi_check__v1_0
    CMP   #$FF
-   BNE   .lb_skip@2
-   JMP   .check@asm_ssa_split@0
-.lb_skip@2:
+   BEQ   .check@asm_ssa_split@0
 .jcmp_skip@0:
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1
-   BEQ   .lb_skip@1
-   JMP   .check@asm_ssa_split@1
-.lb_skip@1:
+   BNE   .check@asm_ssa_split@1
    LDA   __zpabi_check__v5_0
    ORA   __zpabi_check__v5_1
    ORA   __zpabi_check__v5_2
    ORA   __zpabi_check__v5_3
-   BEQ   .lb_skip@0
-   JMP   .check@asm_ssa_split@1
-.lb_skip@0:
+   BNE   .check@asm_ssa_split@2
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
    STA   __local_check__fail_1
    STA   __local_check__2
-   JMP   .or_end@2
+   BEQ   .or_end@2
+.check@asm_ssa_split@0:
+   LDA   #$00
+   STA   __local_check__fail_0
+   STA   __local_check__fail_1
+   BEQ   .or_true@1
+.check@asm_ssa_split@1:
+   LDA   #$01
+   STA   __local_check__fail_0
+   LDA   #$00
+   STA   __local_check__fail_1
+   BEQ   .or_true@1
+.check@asm_ssa_split@2:
+   LDA   #$01
+   STA   __local_check__fail_0
+   LDA   #$00
+   STA   __local_check__fail_1
 .or_true@1:
    LDA   #$01
    STA   __local_check__2
@@ -282,7 +292,7 @@ check:
    STA   __local_check__4
    LDA   #$00
    STA   __local_check__3
-   JMP   .and_end@11
+   BEQ   .and_end@11
 .and_false@10:
    LDA   #$00
    STA   __local_check__4
@@ -361,17 +371,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
-   JMP   .or_true@1
-.check@asm_ssa_split@1:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
-   JMP   .or_true@1
 
 main:
    SUBROUTINE

@@ -437,16 +437,16 @@ play_high_tone:
    DEY
    BNE   .loop@2_keep_start
    DEC   __local_play_high_tone__clicks
-   BNE   .play_high_tone@asm_ssa_split@0
-   DEX
-   BNE   .play_high_tone@asm_ssa_split@1
-   RTS
-.play_high_tone@asm_ssa_split@0:
+   BEQ   .loop@0_continue
    LDY   __local_play_high_tone__freq
    JMP   .loop@1_start
-.play_high_tone@asm_ssa_split@1:
+.loop@0_continue:
+   DEX
+   BEQ   .play_high_tone@asm_ssa_block@1
    LDY   __local_play_high_tone__freq
    JMP   .loop@0_start
+.play_high_tone@asm_ssa_block@1:
+   RTS
 
 play_low_tone:
    SUBROUTINE
@@ -465,16 +465,16 @@ play_low_tone:
    INC   tone_padding
    INC   tone_padding
    DEC   __local_play_low_tone__clicks
-   BNE   .play_low_tone@asm_ssa_split@0
-   DEX
-   BNE   .play_low_tone@asm_ssa_split@1
-   RTS
-.play_low_tone@asm_ssa_split@0:
+   BEQ   .loop@3_continue
    LDY   __local_play_low_tone__freq
    JMP   .loop@4_start
-.play_low_tone@asm_ssa_split@1:
+.loop@3_continue:
+   DEX
+   BEQ   .play_low_tone@asm_ssa_block@1
    LDY   __local_play_low_tone__freq
    JMP   .loop@3_start
+.play_low_tone@asm_ssa_block@1:
+   RTS
 
 tune_player:
    SUBROUTINE
@@ -611,23 +611,23 @@ tune_player:
    STA   TUNE_ACTION_VEC
    LDA   #$7A
    STA   TUNE_ACTION_VEC+1
-   JMP   .switch@7_break
+   BNE   .switch@7_break
 .case@12:
    LDA   #$7F
    STA   TUNE_ACTION_VEC
    LDA   #$7A
    STA   TUNE_ACTION_VEC+1
-   JMP   .switch@7_break
+   BNE   .switch@7_break
 .case@13:
    RTS
 .case@14:
    LDA   #$0F
    STA   TUNE_PRNG_MASK
-   JMP   .switch@7_break
+   BNE   .switch@7_break
 .case@15:
    LDA   #$00
    STA   TUNE_PRNG_MASK
-   JMP   .switch@7_break
+   BEQ   .switch@7_break
 .default@16:
    LDA   TUNE_LOOP_CTR
    CMP   __local_tune_player__tune

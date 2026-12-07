@@ -100,7 +100,7 @@ ssum:
    STX   __local_ssum__s_1
    LDY   #$00
    STY   __local_ssum__t_1
-   JMP   .loop@0_continue
+   BEQ   .loop@0_continue
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
@@ -177,7 +177,7 @@ f3:
    BNE   .or_true@0
    LDA   #$00
    STA   __local_f3__4
-   JMP   .or_end@1
+   BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
    STA   __local_f3__4
@@ -406,7 +406,7 @@ f1:
    STA   __local_f1__1
    LDA   #$00
    STA   __local_f1__l0_1
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .f1@rot@1:
    LDA   __local_f1__l0_0
    CLC

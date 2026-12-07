@@ -214,7 +214,7 @@ f2:
    BEQ   .and_false@6
    LDA   #$01
    STA   __zpabi_f4__p3_0
-   JMP   .and_end@7
+   BNE   .and_end@7
 .and_false@6:
    LDY   #$00
    STY   __zpabi_f4__p3_0
@@ -368,7 +368,7 @@ f0:
    LDA   #$00
    STA   __local_f0__q
    STA   __local_f0__r_6
-   JMP   .or_end@19
+   BEQ   .or_end@19
 .or_true@18:
    LDA   #$01
    STA   __local_f0__q

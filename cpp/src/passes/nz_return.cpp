@@ -147,10 +147,12 @@ struct Walk {
 // Returns what a walk of `fn` finds when it is entered in the state
 // `entry`. A function of the unit can be entered with N and Z set from
 // A, as a shared tail that starts with a branch is. A call or a jump to
-// a function of `noreturn` ends the path.
+// a function of `noreturn` ends the path. With `states`, the walk also
+// writes the state before each instruction there, and at a label the
+// state after the label meets the ways into it.
 template <typename CalleeOk>
 Walk walk(const ir::Function& fn, bool entry, const CalleeOk& callee_ok,
-          const NameSet& noreturn) {
+          const NameSet& noreturn, std::vector<State>* states = nullptr) {
   const auto& instrs = fn.instructions;
   std::map<std::string, std::size_t, std::less<>> labels;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
@@ -183,6 +185,9 @@ Walk walk(const ir::Function& fn, bool entry, const CalleeOk& callee_ok,
   for (;;) {
     std::map<std::string, State, std::less<>> next;
     out = Walk{};
+    if (states != nullptr) {
+      states->assign(instrs.size(), std::nullopt);
+    }
     State cur = entry;
     for (std::size_t i = 0; i < instrs.size(); ++i) {
       const auto& ins = instrs[i];
@@ -192,7 +197,13 @@ Walk walk(const ir::Function& fn, bool entry, const CalleeOk& callee_ok,
         } else if (const auto it = at_label.find(l->name); it != at_label.end()) {
           cur = meet(cur, it->second);
         }
+        if (states != nullptr) {
+          (*states)[i] = cur;
+        }
         continue;
+      }
+      if (states != nullptr) {
+        (*states)[i] = cur;
       }
       if (!cur) {
         continue;
@@ -417,16 +428,51 @@ asm_ast::Program apply_nz_returns(asm_ast::Program prog, const NameSet& promised
   return prog;
 }
 
-void check_nz_returns(const asm_ast::Program& prog, const NameSet& promised,
-                      const NameSet& noreturn) {
+std::map<std::string, NzStates, std::less<>> nz_states(const asm_ast::Program& prog,
+                                                       const NameSet& promised,
+                                                       const NameSet& noreturn) {
+  std::map<std::string, NzStates, std::less<>> out;
+  if (promised.empty()) {
+    return out;
+  }
+  const Statuses ok = statuses(prog, promised, noreturn, /*trust=*/false);
+  const auto callee_ok = oracle(ok, promised, false);
+  for (const auto& tl : prog.top_level) {
+    const auto* fn = as<ir::Function>(tl);
+    if (fn == nullptr) {
+      continue;
+    }
+    NzStates& fn_states = out[fn->name];
+    fn_states.assign(fn->instructions.size(), {});
+    for (const int entry : {0, 1}) {
+      std::vector<State> states;
+      walk(*fn, entry == 1, callee_ok, noreturn, &states);
+      for (std::size_t i = 0; i < states.size(); ++i) {
+        fn_states[i][static_cast<std::size_t>(entry)] = states[i];
+      }
+    }
+  }
+  return out;
+}
+
+std::optional<std::string> broken_nz_return(const asm_ast::Program& prog,
+                                            const NameSet& promised, const NameSet& noreturn) {
   const Statuses ok = statuses(prog, promised, noreturn, /*trust=*/false);
   for (const auto& tl : prog.top_level) {
     const auto* fn = as<ir::Function>(tl);
     if (fn != nullptr && promised.contains(fn->name) && !ok.at(fn->name)[0]) {
-      throw InternalError("function '" + fn->name +
-                          "' promises to return its byte with N and Z set from it, and one of "
-                          "its returns doesn't");
+      return fn->name;
     }
+  }
+  return std::nullopt;
+}
+
+void check_nz_returns(const asm_ast::Program& prog, const NameSet& promised,
+                      const NameSet& noreturn) {
+  if (const auto name = broken_nz_return(prog, promised, noreturn)) {
+    throw InternalError("function '" + *name +
+                        "' promises to return its byte with N and Z set from it, and one of "
+                        "its returns doesn't");
   }
 }
 

@@ -282,7 +282,7 @@ f7:
    ASL
    ASL
    STA   __zpabi_mix__v_0
-   BEQ   .loop@2_continue
+   JMP   .loop@2_continue
 .f7@rot@0:
    TXA
    AND   #$81

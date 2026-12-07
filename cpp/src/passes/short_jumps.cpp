@@ -1,7 +1,7 @@
 // Makes jumps shorter once branches have their final reach: a jump to a
 // stub that only jumps to another function goes there itself, the stub
-// goes, and a `JMP` right after a load of a constant becomes a branch
-// when its label is in reach.
+// goes, and a `JMP` where a flag's value is known becomes a branch on
+// that flag when its label is in reach.
 //
 // - A `JMP .L`, with no register arguments, where the first instruction
 //   at `.L` and the labels with it is a `JMP f` to a name outside the
@@ -10,27 +10,42 @@
 // - A label that no branch, jump, jump table, or operand names any
 //   more, after an instruction that doesn't fall through, goes, and so
 //   does the code after it up to the next label.
-// - `LDA #k`, `LDX #k`, or `LDY #k` and then `JMP .L` to a label in the
-//   function: the `JMP` becomes `BEQ .L` for `k` of 0 and `BNE .L`
-//   otherwise, when the branch reaches `.L` with a margin of a byte
-//   each way. So does a `JMP .L` right after a conditional branch,
-//   which becomes the branch on the opposite condition. The
-//   displacements come from the code as it stands, and every rewrite
-//   here only removes bytes, so a branch that reaches its label still
-//   does after the others.
+// - A `JMP .L` to a label in the function, where every path to it
+//   leaves one of N, Z, C, or V with a known value, becomes the branch
+//   that the value makes go, when the branch reaches `.L` with a margin
+//   of a byte each way. A load of a constant sets N and Z, `CLC` and
+//   `SEC` set C, a conditional branch gives its flag on each of its
+//   two ways, and stores keep them (`known_states`). The displacements
+//   come from the code as it stands, and every rewrite here only
+//   removes bytes, so a branch that reaches its label still does after
+//   the others.
+//
+// The rewrite reads flags that instructions before the `JMP` set, which
+// the code generator doesn't otherwise do (cpp/src/passes/CLAUDE.md).
+// The passes after this one move code into other functions whole, and
+// a `JSR` and an `RTS` leave the flags, so those passes keep the flags
+// the branch reads. A call counts as forgetting every flag, so no
+// branch reads the N and Z of a call whose callee promises them
+// (nz_return.h). The promise's check takes a branch to fall through as
+// well as to go. When the branches that the flags allow make the check
+// fail, a `JMP` becomes a branch only where that extra way leaves the
+// check's states as they were (`keeps_nz_walks`).
 #include "passes/short_jumps.h"
 
 #include <cstddef>
 #include <optional>
 #include <string>
+#include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
+#include <variant>
 #include <vector>
 
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/long_branches.h"
+#include "passes/nz_return.h"
 #include "sim/assembler.h"
 
 namespace c6502::passes {
@@ -155,7 +170,363 @@ Instructions drop_dead_stubs(Instructions instrs) {
   return out;
 }
 
-Instructions constant_jumps_to_branches(Instructions instrs) {
+// `apply_y_peephole` holds no value of Y, as after a label, a `JSR`, or
+// a `TAY`.
+struct YFree {
+  bool operator==(const YFree&) const = default;
+};
+
+// `apply_y_peephole` may hold a value of Y that `known_states` doesn't
+// follow, as after the `LDY #off` of an operand's setup.
+struct YOpaque {
+  bool operator==(const YOpaque&) const = default;
+};
+
+// What `apply_y_peephole` has recorded of Y in the emitted text, as a
+// value from 0 to 255, `YFree`, or `YOpaque`. `apply_y_peephole` drops
+// an `LDY #k` only when the record holds k.
+using YRecord = std::variant<int, YFree, YOpaque>;
+
+// What the flags N, Z, C, and V hold before an instruction, each empty
+// when it isn't known, and what `apply_y_peephole` has recorded of Y
+// there.
+struct Known {
+  std::optional<bool> n;
+  std::optional<bool> z;
+  std::optional<bool> c;
+  std::optional<bool> v;
+  YRecord y = YFree{};
+  bool operator==(const Known&) const = default;
+};
+
+Known meet(const Known& a, const Known& b) {
+  const auto same = [](const std::optional<bool>& p, const std::optional<bool>& q) {
+    return p == q ? p : std::nullopt;
+  };
+  return Known{.n = same(a.n, b.n),
+               .z = same(a.z, b.z),
+               .c = same(a.c, b.c),
+               .v = same(a.v, b.v),
+               .y = a.y == b.y ? a.y : YRecord{YOpaque{}}};
+}
+
+// Returns the flag that `cond` tests, and the value that makes the
+// branch go.
+std::pair<std::optional<bool> Known::*, bool> tested(const ir::Type_condition& cond) {
+  switch (ir::kind(cond)) {
+    case ir::Kind_condition::EQ:
+      return {&Known::z, true};
+    case ir::Kind_condition::NE:
+      return {&Known::z, false};
+    case ir::Kind_condition::CS:
+      return {&Known::c, true};
+    case ir::Kind_condition::CC:
+      return {&Known::c, false};
+    case ir::Kind_condition::MI:
+      return {&Known::n, true};
+    case ir::Kind_condition::PL:
+      return {&Known::n, false};
+    case ir::Kind_condition::VS:
+      return {&Known::v, true};
+    case ir::Kind_condition::VC:
+      return {&Known::v, false};
+  }
+  return {&Known::z, true};
+}
+
+bool plain_operand(const ir::Type_operand& op) {
+  return isa<ir::Reg, ir::Data, ir::ZP, ir::IndexedData>(op);
+}
+
+// Returns the byte that `ins` loads when it is a `Mov` of an immediate,
+// and the `Mov`'s destination, or none for any other instruction.
+std::optional<std::pair<int, const ir::Type_operand*>> immediate_load(
+    const ir::Type_instruction& ins) {
+  const auto* mov = as<ir::Mov>(ins);
+  const ir::Imm* imm = mov != nullptr ? as<ir::Imm>(mov->src) : nullptr;
+  if (imm == nullptr) {
+    return std::nullopt;
+  }
+  return std::make_pair(static_cast<int>(asdl::floor_mod(imm->value, 256)), &mov->dst);
+}
+
+// Returns the operand that `ins` increments or decrements, or none.
+const ir::Type_operand* step_operand(const ir::Type_instruction& ins) {
+  if (const auto* inc = as<ir::Inc>(ins)) {
+    return &inc->dst;
+  }
+  if (const auto* dec = as<ir::Dec>(ins)) {
+    return &dec->dst;
+  }
+  return nullptr;
+}
+
+// Returns whether `ins` increments or decrements a plain operand. Such a
+// step is written with `INC`, `DEC`, or a register's step, which leave C
+// and V. A step of any other operand may be written with an `ADC` or a
+// `SBC`.
+bool plain_step(const ir::Type_instruction& ins) {
+  const ir::Type_operand* dst = step_operand(ins);
+  return dst != nullptr && plain_operand(*dst);
+}
+
+// Returns whether `ins` shifts or rotates a plain operand.
+bool plain_shift(const ir::Type_instruction& ins) {
+  bool out = false;
+  std::visit(
+      [&](const auto& i) {
+        using T = std::remove_cvref_t<decltype(i)>;
+        if constexpr (std::is_same_v<T, ir::ArithmeticShiftLeft> ||
+                      std::is_same_v<T, ir::LogicalShiftRight> ||
+                      std::is_same_v<T, ir::RotateLeft> || std::is_same_v<T, ir::RotateRight>) {
+          out = plain_operand(i.dst);
+        }
+      },
+      ins);
+  return out;
+}
+
+// Returns N and Z after `ins`, given `k` before it.
+std::pair<std::optional<bool>, std::optional<bool>> nz_after(const Known& k,
+                                                             const ir::Type_instruction& ins) {
+  std::optional<int> loaded;
+  bool keep = false;
+  if (const auto load = immediate_load(ins)) {
+    const auto [value, dst] = *load;
+    if (is_reg_y(*dst)) {
+      // `apply_y_peephole` drops the `LDY` when its record of Y holds
+      // `value`, and otherwise writes an `LDY`, `INY`, or `DEY` that
+      // sets N and Z from `value`.
+      const int* recorded = std::get_if<int>(&k.y);
+      if (recorded != nullptr && *recorded == value) {
+        keep = true;
+      } else if (!std::holds_alternative<YOpaque>(k.y)) {
+        loaded = value;
+      }
+    } else if (isa<ir::Reg, ir::Data, ir::ZP>(*dst)) {
+      // A constant goes into A or X as `LDA #k` or `LDX #k`, and into
+      // memory as `LDA #k; STA m`.
+      loaded = value;
+    } else {
+      keep = !sets_flags(ins);
+    }
+  } else if (isa<ir::Mov>(ins)) {
+    keep = !sets_flags(ins);
+  } else {
+    keep = isa<ir::SetCarry, ir::ClearCarry>(ins);
+  }
+  if (loaded) {
+    return {(*loaded & 0x80) != 0, *loaded == 0};
+  }
+  if (keep) {
+    return {k.n, k.z};
+  }
+  return {std::nullopt, std::nullopt};
+}
+
+// Returns C after `ins`, given `c` before it.
+std::optional<bool> c_after(std::optional<bool> c, const ir::Type_instruction& ins) {
+  if (isa<ir::SetCarry>(ins)) {
+    return true;
+  }
+  if (isa<ir::ClearCarry>(ins)) {
+    return false;
+  }
+  if (plain_step(ins) || isa<ir::Mov, ir::And, ir::Or, ir::Xor, ir::BitTest, ir::Push,
+                             ir::Pop>(ins)) {
+    return c;
+  }
+  return std::nullopt;
+}
+
+// Returns V after `ins`, given `v` before it. Only `ADC`, `SBC`, `BIT`,
+// `CLV`, and code that calls out change V.
+std::optional<bool> v_after(std::optional<bool> v, const ir::Type_instruction& ins) {
+  if (plain_step(ins) || plain_shift(ins) ||
+      isa<ir::Mov, ir::And, ir::Or, ir::Xor, ir::Compare, ir::SetCarry, ir::ClearCarry,
+          ir::Push, ir::Pop>(ins)) {
+    return v;
+  }
+  return std::nullopt;
+}
+
+// Returns what `apply_y_peephole` has recorded of Y after `ins`, given
+// `y` before it. An instruction that the walk doesn't list as leaving Y
+// alone may emit an `LDY #k` of its own.
+YRecord y_after(const YRecord& y, const ir::Type_instruction& ins) {
+  if (const auto load = immediate_load(ins); load && is_reg_y(*load->second)) {
+    return load->first;
+  }
+  if (const ir::Type_operand* dst = step_operand(ins); dst != nullptr && is_reg_y(*dst)) {
+    if (const int* recorded = std::get_if<int>(&y)) {
+      return (*recorded + (isa<ir::Inc>(ins) ? 1 : 255)) & 0xFF;
+    }
+    return y;
+  }
+  if (sets_up_y(ins)) {
+    return YOpaque{};
+  }
+  if (isa<ir::Call>(ins)) {
+    return YFree{};
+  }
+  if (const auto* mov = as<ir::Mov>(ins)) {
+    // `TAY`, `TXA; TAY`, `LDY m`, and `LDY #<name` leave
+    // `apply_y_peephole` with no value of Y.
+    return is_reg_y(mov->dst) ? YRecord{YFree{}} : y;
+  }
+  if (kills_y(ins)) {
+    return YOpaque{};
+  }
+  if (isa<ir::And, ir::Or, ir::Xor, ir::Compare, ir::BitTest, ir::Add, ir::Sub, ir::Inc,
+          ir::Dec, ir::ArithmeticShiftLeft, ir::LogicalShiftRight, ir::RotateLeft,
+          ir::RotateRight, ir::SetCarry, ir::ClearCarry, ir::Push, ir::Pop, ir::Branch>(ins)) {
+    return y;
+  }
+  return YOpaque{};
+}
+
+// Returns what the flags and Y hold after `ins`, given `k` before it.
+// Only the instructions whose effect on a flag is certain keep it or
+// give it a value, and every other one forgets it.
+Known after(const Known& k, const ir::Type_instruction& ins) {
+  const auto [n, z] = nz_after(k, ins);
+  return Known{.n = n,
+               .z = z,
+               .c = c_after(k.c, ins),
+               .v = v_after(k.v, ins),
+               .y = y_after(k.y, ins)};
+}
+
+// Returns, for each instruction, what the flags and Y hold before it,
+// or none where no path reaches it. A label's state is the meet of the
+// paths into it, which are the fall-through and the branches and jumps
+// that name it. A label that a jump table or an operand names is
+// reached from elsewhere, so nothing is known there. The states only
+// go down, so the walk ends.
+std::vector<std::optional<Known>> known_states(const Instructions& instrs) {
+  std::unordered_map<std::string, std::optional<Known>> at;
+  for (const auto& ins : instrs) {
+    if (const auto* label = as<ir::Label>(ins)) {
+      at.emplace(label->name, std::nullopt);
+    }
+  }
+  const auto pin = [&](const std::string& name) {
+    if (auto it = at.find(name); it != at.end()) {
+      it->second = Known{};
+    }
+  };
+  for (const auto& ins : instrs) {
+    if (const auto* table = as<ir::JumpTable>(ins)) {
+      for (const auto& name : table_labels(*table)) {
+        pin(name);
+      }
+    }
+    const auto name_of = [&](const ir::Type_operand& op) {
+      std::visit(
+          [&](const auto& o) {
+            if constexpr (requires { o.name; }) {
+              pin(o.name);
+            }
+          },
+          op);
+    };
+    for_each_operand<true>(ins, name_of);
+  }
+  const auto flow = [&](const std::string& name, const Known& k) {
+    auto it = at.find(name);
+    if (it == at.end()) {
+      return false;
+    }
+    Known in = k;
+    in.y = YFree{};
+    const std::optional<Known> next = it->second ? meet(*it->second, in) : in;
+    if (next == it->second) {
+      return false;
+    }
+    it->second = next;
+    return true;
+  };
+  std::vector<std::optional<Known>> before(instrs.size());
+  bool changed = true;
+  while (changed) {
+    changed = false;
+    std::optional<Known> cur = Known{};
+    for (std::size_t k = 0; k < instrs.size(); ++k) {
+      const auto& ins = instrs[k];
+      if (const auto* label = as<ir::Label>(ins)) {
+        if (cur) {
+          changed = flow(label->name, *cur) || changed;
+        }
+        cur = at.at(label->name);
+        before[k] = cur;
+        continue;
+      }
+      before[k] = cur;
+      if (!cur) {
+        continue;
+      }
+      if (const auto* branch = as<ir::Branch>(ins)) {
+        const auto [flag, value] = tested(branch->cond);
+        Known taken = *cur;
+        taken.*flag = value;
+        changed = flow(branch->target, taken) || changed;
+        (*cur).*flag = !value;
+      } else if (const auto* jump = as<ir::Jump>(ins)) {
+        changed = flow(jump->target, *cur) || changed;
+        cur.reset();
+      } else if (isa<ir::Return, ir::Ret, ir::JumpTable>(ins)) {
+        cur.reset();
+      } else {
+        cur = after(*cur, ins);
+      }
+    }
+  }
+  return before;
+}
+
+// Returns the branch that always goes where a `JMP` does when `k` holds
+// before it, or none.
+std::optional<ir::Type_condition> always_taken(const Known& k) {
+  if (k.z) {
+    return *k.z ? ir::Type_condition{ir::EQ{}} : ir::Type_condition{ir::NE{}};
+  }
+  if (k.n) {
+    return *k.n ? ir::Type_condition{ir::MI{}} : ir::Type_condition{ir::PL{}};
+  }
+  if (k.c) {
+    return *k.c ? ir::Type_condition{ir::CS{}} : ir::Type_condition{ir::CC{}};
+  }
+  if (k.v) {
+    return *k.v ? ir::Type_condition{ir::VS{}} : ir::Type_condition{ir::VC{}};
+  }
+  return std::nullopt;
+}
+
+// Returns whether a branch in place of the `JMP` at `k` leaves both
+// walks of `check_nz_returns` as they were. Those walks take a branch
+// to fall through as well, so the branch adds a way into the
+// instruction after it that no run takes. A way that brings N and Z
+// from A leaves the state of an instruction the walk reaches as it was,
+// and so does any way into an instruction that already has them from
+// something else. An instruction the walk doesn't reach must stay
+// unreached, because its code was never checked, and a `Ret` whose
+// frame teardown doesn't end with `PLA` or a tail call of a function
+// without the promise there would make `check_nz_returns` throw.
+bool keeps_nz_walks(const NzStates& nz, std::size_t k) {
+  if (k + 1 >= nz.size()) {
+    return true;
+  }
+  for (std::size_t entry = 0; entry < 2; ++entry) {
+    const std::optional<bool>& here = nz[k][entry];
+    const std::optional<bool>& next = nz[k + 1][entry];
+    if (here.has_value() && !(next.has_value() && (*here || !*next))) {
+      return false;
+    }
+  }
+  return true;
+}
+
+Instructions known_flag_jumps_to_branches(Instructions instrs, const NzStates* nz) {
   std::unordered_map<std::string, long> labels;
   std::vector<long> addrs;
   addrs.reserve(instrs.size());
@@ -168,47 +539,50 @@ Instructions constant_jumps_to_branches(Instructions instrs) {
       addr += sim::instruction_size(ins);
     }
   }
-  std::vector<std::optional<ir::Branch>> rewrite(instrs.size());
-  for (std::size_t k = 1; k < instrs.size(); ++k) {
-    const auto& load = instrs[k - 1];
+  const std::vector<std::optional<Known>> before = known_states(instrs);
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
     const auto* jump = as<ir::Jump>(instrs[k]);
-    if (!(jump != nullptr && jump->reg_args.empty() &&
-          labels.contains(jump->target))) {
+    if (!(jump != nullptr && jump->reg_args.empty() && labels.contains(jump->target) &&
+          before[k])) {
       continue;
     }
-    ir::Type_condition cond;
-    const auto* mov = as<ir::Mov>(load);
-    const ir::Imm* imm = mov != nullptr ? as<ir::Imm>(mov->src) : nullptr;
-    if (imm != nullptr && isa<ir::Reg>(mov->dst)) {
-      cond = (imm->value & 0xFF) == 0 ? ir::Type_condition{ir::EQ{}}
-                                      : ir::Type_condition{ir::NE{}};
-    } else if (const auto* branch = as<ir::Branch>(load)) {
-      cond = long_branches::invert(branch->cond);
-    } else {
+    const std::optional<ir::Type_condition> cond = always_taken(*before[k]);
+    if (!cond || (nz != nullptr && !keeps_nz_walks(*nz, k))) {
       continue;
     }
     const long disp = labels.at(jump->target) - (addrs[k] + 2);
     if (disp < -127 || disp > 126) {
       continue;
     }
-    rewrite[k] = ir::Branch{.cond = cond, .target = jump->target};
-  }
-  for (std::size_t k = 0; k < instrs.size(); ++k) {
-    if (rewrite[k]) {
-      instrs[k] = std::move(*rewrite[k]);
-    }
+    instrs[k] = ir::Branch{.cond = *cond, .target = jump->target};
   }
   return instrs;
 }
 
 }  // namespace
 
-asm_ast::Program apply_short_jumps(asm_ast::Program prog) {
+asm_ast::Program apply_short_jumps(asm_ast::Program prog, const NameSet& promised,
+                                   const NameSet& noreturn) {
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      Instructions instrs = thread_to_tail_calls(fn->instructions);
-      instrs = drop_dead_stubs(std::move(instrs));
-      fn->instructions = constant_jumps_to_branches(std::move(instrs));
+      fn->instructions = drop_dead_stubs(thread_to_tail_calls(fn->instructions));
+    }
+  }
+  asm_ast::Program all = prog;
+  for (auto& tl : all.top_level) {
+    if (auto* fn = as<ir::Function>(tl)) {
+      fn->instructions = known_flag_jumps_to_branches(std::move(fn->instructions), nullptr);
+    }
+  }
+  if (promised.empty() || !broken_nz_return(all, promised, noreturn)) {
+    return all;
+  }
+  const auto nz = nz_states(prog, promised, noreturn);
+  for (auto& tl : prog.top_level) {
+    if (auto* fn = as<ir::Function>(tl)) {
+      const auto it = nz.find(fn->name);
+      fn->instructions = known_flag_jumps_to_branches(std::move(fn->instructions),
+                                                      it == nz.end() ? nullptr : &it->second);
     }
   }
   return prog;

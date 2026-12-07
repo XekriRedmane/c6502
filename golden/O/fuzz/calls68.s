@@ -814,7 +814,7 @@ f0:
    LDA   #$00
    STA   __local_f0__2
    STA   __local_f0__1
-   JMP   .or_end@3
+   BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
    STA   __local_f0__2

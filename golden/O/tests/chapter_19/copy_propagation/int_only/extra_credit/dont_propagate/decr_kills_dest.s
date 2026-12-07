@@ -24,25 +24,31 @@ target:
    STA   __local_target__z_0
    STX   __local_target__z_1
    ORA   __local_target__z_1
-   BNE   .lb_skip@2
-   JMP   .target@asm_ssa_split@0
-.lb_skip@2:
+   BNE   .target@ssa_block@1
+   LDA   #$03
+   STA   __local_target__w
+   BNE   .if_end@0
+.target@ssa_block@1:
    LDA   #$04
    STA   __local_target__w
 .if_end@0:
    LDA   __local_target__z_0
    ORA   __local_target__z_1
-   BNE   .lb_skip@1
-   JMP   .target@asm_ssa_split@1
-.lb_skip@1:
+   BNE   .target@ssa_block@2
+   LDA   #$0A
+   STA   __local_target__x
+   BNE   .if_end@1
+.target@ssa_block@2:
    LDA   #$09
    STA   __local_target__x
 .if_end@1:
    LDA   __local_target__z_0
    ORA   __local_target__z_1
-   BNE   .lb_skip@0
-   JMP   .target@asm_ssa_split@2
-.lb_skip@0:
+   BNE   .target@ssa_block@3
+   LDA   #$F4
+   STA   __local_target__y_0
+   BNE   .if_end@2
+.target@ssa_block@3:
    LDA   #$F5
    STA   __local_target__y_0
 .if_end@2:
@@ -73,6 +79,13 @@ target:
    LDX   #$00
    TXA
    RTS
+.target@asm_ssa_split@3:
+   LDA   #$9C
+   STA   __local_target__z_0
+   BNE   .if_else@5
+.target@asm_ssa_split@4:
+   LDA   #$9B
+   STA   __local_target__z_0
 .if_else@5:
    LDA   __local_target__w
    CMP   #$03
@@ -99,26 +112,6 @@ target:
    LDX   #$00
    LDA   #$01
    RTS
-.target@asm_ssa_split@0:
-   LDA   #$03
-   STA   __local_target__w
-   JMP   .if_end@0
-.target@asm_ssa_split@1:
-   LDA   #$0A
-   STA   __local_target__x
-   JMP   .if_end@1
-.target@asm_ssa_split@2:
-   LDA   #$F4
-   STA   __local_target__y_0
-   JMP   .if_end@2
-.target@asm_ssa_split@3:
-   LDA   #$9C
-   STA   __local_target__z_0
-   JMP   .if_else@5
-.target@asm_ssa_split@4:
-   LDA   #$9B
-   STA   __local_target__z_0
-   JMP   .if_else@5
 
 main:
    SUBROUTINE

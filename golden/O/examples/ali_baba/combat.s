@@ -667,7 +667,10 @@ check_encounter:
    JSR   find_entity_at_pos
    STA   __local_check_encounter__ref_1
    TXA
-   BPL   .check_encounter@asm_ssa_split@0
+   BMI   .check_encounter@asm_ssa_block@1
+   LDX   #$00
+   BEQ   .if_end@0
+.check_encounter@asm_ssa_block@1:
    LDA   __local_check_encounter__ref_1
    JSR   check_encounter@run3
 .loop@0_start:
@@ -700,9 +703,6 @@ check_encounter:
    STX   ENCOUNTER_RESULT
    TXA
    RTS
-.check_encounter@asm_ssa_split@0:
-   LDX   #$00
-   BEQ   .if_end@0
 
 check_encounter@run3:
    SUBROUTINE
@@ -988,7 +988,7 @@ apply_damage:
    TAX
    LDA   #$00
    STA   __local_apply_damage__damage
-   JMP   .stdbit_test@32
+   BEQ   .stdbit_test@32
 .stdbit_body@31:
    TXA
    LSR
@@ -1053,9 +1053,11 @@ apply_damage:
    LDY   #$04
    LDA   (__local_apply_damage__rec),Y
    CMP   #$15
-   BCS   .lb_skip@0
-   JMP   .apply_damage@asm_ssa_split@0
-.lb_skip@0:
+   BCS   .apply_damage@ssa_block@6
+   LDA   #$04
+   STA   __local_apply_damage__tune
+   BNE   .if_end@39
+.apply_damage@ssa_block@6:
    LDY   #$0F
    LDA   (__local_apply_damage__rec),Y
    ORA   #$10
@@ -1110,10 +1112,6 @@ apply_damage:
    LDY   #$03
    LDA   (__local_apply_damage__rec),Y
    JMP   draw_char_at_pos
-.apply_damage@asm_ssa_split@0:
-   LDA   #$04
-   STA   __local_apply_damage__tune
-   JMP   .if_end@39
 
 apply_damage_to_current:
    SUBROUTINE
@@ -1434,9 +1432,9 @@ resolve_attack:
    STA   __local_resolve_attack__m
    LDA   COMBAT_WILLINGNESS
    CMP   __local_resolve_attack__m
-   BCS   .lb_skip@1
+   BCS   .lb_skip@0
    JMP   .if_end@69
-.lb_skip@1:
+.lb_skip@0:
    LDA   IS_PLAYER_TURN
    BEQ   .if_else@71
    JMP   player_attack
@@ -1472,7 +1470,7 @@ resolve_attack:
    BPL   .i10_cond_else@106
    LDA   #$17
    STA   __local_resolve_attack__0
-   JMP   .i10_cond_end@107
+   BNE   .i10_cond_end@107
 .i10_cond_else@106:
    LDY   #$18
    STY   __local_resolve_attack__0
@@ -1668,9 +1666,9 @@ player_attack:
    LDY   #$01
    LDA   (__local_player_attack__target),Y
    CMP   #$FE
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@3
    JMP   .if_else@88
-.lb_skip@4:
+.lb_skip@3:
    LDY   #$02
    LDA   (__local_player_attack__target),Y
    STA   __local_player_attack__2
@@ -1684,18 +1682,18 @@ player_attack:
    BNE   .if_else@90
    LDA   __local_player_attack__1
    CMP   #$1D
-   BCC   .lb_skip@3
+   BCC   .lb_skip@2
    JMP   .if_end@87
-.lb_skip@3:
+.lb_skip@2:
    JSR   process_entity_script
    JSR   set_cursor_row21
    LDA   #$02
    JMP   scene_loop
 .if_else@90:
    ORA   #$00
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .if_end@87
-.lb_skip@2:
+.lb_skip@1:
    LDA   COMBAT_STRENGTH
    CMP   #$0A
    BCS   .player_attack@jthread@0
@@ -2123,7 +2121,7 @@ handle_event_slot:
    ORA   EVENT_SUB_VALUE
    LDY   #$02
    STA   (__local_handle_event_slot__ev),Y
-   JMP   .if_end@145
+   BNE   .if_end@145
 .if_else@146:
    LDA   #$FE
    LDY   #$00
@@ -2180,7 +2178,7 @@ handle_mob_encounter:
    BPL   .if_else@152
    LDA   #$04
    STA   __local_handle_mob_encounter__courage
-   JMP   .if_end@151
+   BNE   .if_end@151
 .if_else@152:
    CMP   #$1D
    BCC   .if_end@153

@@ -659,7 +659,19 @@ const std::vector<ReturnCase> kCases = {
             return n * 10 + c;
         }
     )c",
-     54}};
+     54},
+    // value_range read the signed byte constant -1, held as ConstChar
+    // 255, as 255, and so bounded `-1 >> v3` by 255. narrow_byte_range
+    // then did the remainder on unsigned bytes, as 1 % 255. Found by
+    // fuzz.exprs, seed 89077.
+    {"remainder_by_a_shifted_negative_constant", R"c(
+        unsigned long v3 = 1UL;
+        int main(void) {
+            long r = (1u % ((long)(((_BitInt(6))0x3FULL) >> v3)));
+            return r != 0;
+        }
+    )c",
+     0}};
 TEST_CASE("sim_miscompile_regressions: asm sim") {
   for (const auto& [name, src, expected] : kCases) {
     for (bool optimize : {false, true}) {

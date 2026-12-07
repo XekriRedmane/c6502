@@ -22,6 +22,7 @@
 #include "passes/dead_label_drop.h"
 #include "passes/jump_table.h"
 #include "passes/long_branches.h"
+#include "passes/nz_return.h"
 #include "passes/outline_runs.h"
 #include "passes/registry_control_flow.h"
 #include "passes/ret_slot_coalescing.h"
@@ -287,6 +288,108 @@ TEST_CASE("short_jumps goes straight to a tail call and shortens jumps") {
     Mov(Imm(0) Reg(A) false) Branch(EQ ".end") Mov(Imm(1) Reg(A) false) Label(".end")
     Return(false false false))");
   CHECK(dump(apply_short_jumps(in)) == dump(want));
+}
+
+TEST_CASE("short_jumps keeps the JMP after an LDY #k that the text may drop") {
+  // `apply_y_peephole` drops the second `LDY #$00`, since Y holds 0
+  // already, so a `BEQ` in place of the `JMP` would read the Z that
+  // `LDA x` leaves.
+  const auto in = function(R"(
+    Branch(EQ ".t")
+    Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false) Mov(Imm(0) Reg(Y) false)
+    Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
+    Return(false false false))");
+  CHECK(dump(apply_short_jumps(in)) == dump(in));
+}
+
+TEST_CASE("short_jumps branches on a flag that every path to the JMP knows") {
+  SUBCASE("a store keeps the Z of the constant loaded before it") {
+    const auto in = function(R"(
+      Branch(EQ ".t") Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("x" 0) false)
+      Jump(".end" []) Label(".t") Mov(Imm(0) Data("x" 0) false) Jump(".end" [])
+      Label(".end") Return(false false false))");
+    const auto want = function(R"(
+      Branch(EQ ".t") Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("x" 0) false)
+      Branch(NE ".end") Label(".t") Mov(Imm(0) Data("x" 0) false) Branch(EQ ".end")
+      Label(".end") Return(false false false))");
+    CHECK(dump(apply_short_jumps(in)) == dump(want));
+  }
+  SUBCASE("C from a CLC reaches the JMP past loads and a label only it falls into") {
+    const auto in = function(R"(
+      Branch(EQ ".t") ClearCarry Label(".m") Mov(Data("x" 0) Reg(A) false)
+      Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
+      Return(false false false))");
+    const auto want = function(R"(
+      Branch(EQ ".t") ClearCarry Label(".m") Mov(Data("x" 0) Reg(A) false)
+      Branch(CC ".end") Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
+      Return(false false false))");
+    CHECK(dump(apply_short_jumps(in)) == dump(want));
+  }
+  SUBCASE("the paths into a label meet, and a call forgets the flags") {
+    const auto meet = function(R"(
+      Branch(EQ ".m") Mov(Imm(1) Reg(A) false) Label(".m") Jump(".end" [])
+      Label(".end") Return(false false false))");
+    CHECK(dump(apply_short_jumps(meet)) == dump(meet));
+    const auto call = function(R"(
+      Mov(Imm(1) Reg(A) false) Call("g" [] [] None) Jump(".end" [])
+      Label(".end") Return(false false false))");
+    CHECK(dump(apply_short_jumps(call)) == dump(call));
+  }
+  SUBCASE("an LDY #k counts when Y is known to hold another value") {
+    const auto in = function(R"(
+      Branch(EQ ".t") Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false)
+      Mov(Imm(1) Reg(Y) false) Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false)
+      Label(".end") Return(false false false))");
+    const auto want = function(R"(
+      Branch(EQ ".t") Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false)
+      Mov(Imm(1) Reg(Y) false) Branch(NE ".end") Label(".t") Mov(Imm(1) Reg(A) false)
+      Label(".end") Return(false false false))");
+    CHECK(dump(apply_short_jumps(in)) == dump(want));
+  }
+}
+
+TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
+  // `f` promises to return its byte with N and Z set from it. The walk
+  // of `check_nz_returns` takes a `BNE` in place of the `JMP` after
+  // `LDX #1` to fall through into `.a` with N and Z from X, and the
+  // `RTS` there would then fail the check.
+  const NameSet promised = {"f"};
+  const auto in = function(R"(
+    Mov(Data("x" 0) Reg(A) false) Branch(EQ ".a") Mov(Imm(1) Reg(X) false)
+    Mov(Reg(X) Data("y" 0) false) Jump(".end" []) Label(".a") Return(true false false)
+    Label(".end") Mov(Data("w" 0) Reg(A) false) Return(true false false))");
+  const auto out = apply_short_jumps(in, promised);
+  CHECK(dump(out) == dump(in));
+  CHECK_NOTHROW(check_nz_returns(out, promised));
+  CHECK_THROWS_AS(check_nz_returns(apply_short_jumps(in), promised), c6502::InternalError);
+  SUBCASE("a JMP with N and Z from A still becomes a branch") {
+    const auto from_a = function(R"(
+      Mov(Data("x" 0) Reg(A) false) Branch(EQ ".a") Mov(Imm(1) Reg(A) false)
+      Mov(Reg(A) Data("y" 0) false) Jump(".end" []) Label(".a") Return(true false false)
+      Label(".end") Return(true false false))");
+    const auto branched = apply_short_jumps(from_a, promised);
+    CHECK(dump(branched) != dump(from_a));
+    CHECK_NOTHROW(check_nz_returns(branched, promised));
+  }
+  SUBCASE("the N and Z a promised callee leaves aren't taken as known") {
+    const auto call = function(R"(
+      Mov(Imm(1) Reg(A) false) Call("g" [] [] None) Jump(".end" []) Label(".end")
+      Return(true false false))");
+    CHECK(dump(apply_short_jumps(call, NameSet{"f", "g"})) == dump(call));
+  }
+  SUBCASE("code that the check doesn't reach stays unreached") {
+    // Only the dead loop's own branch names `.dead`, so the check never
+    // walks it. A `BNE` in place of the `JMP` would fall into it with N
+    // and Z from A, and its tail call of `g`, which makes no promise,
+    // would fail the check.
+    const auto dead = function(R"(
+      Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("y" 0) false) Jump(".end" [])
+      Label(".dead") Branch(NE ".dead") Jump("g" []) Label(".end")
+      Return(true false false))");
+    const auto out = apply_short_jumps(dead, promised);
+    CHECK(dump(out) == dump(dead));
+    CHECK_NOTHROW(check_nz_returns(out, promised));
+  }
 }
 
 TEST_CASE("shared_tails moves a common tail into a function of its own") {

@@ -799,7 +799,7 @@ reorder_char:
    STA   __local_reorder_char__2
    BCC   .loop@3_continue
    INC   __local_reorder_char__3
-   JMP   .loop@3_continue
+   BCS   .loop@3_continue
 .reorder_char@rot@2:
    JSR   get_mob_data
    STA   __local_reorder_char__1

@@ -530,7 +530,7 @@ main:
    BEQ   .and_false@8
    LDA   #$01
    STA   __local_main__0
-   JMP   .and_end@9
+   BNE   .and_end@9
 .and_false@8:
    LDA   #$00
    STA   __local_main__0

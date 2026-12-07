@@ -204,7 +204,7 @@ f2:
    LDA   #$00
    STA   __local_f2__l0_2
    STA   __local_f2__l0_3
-   JMP   .loop@0_start
+   BEQ   .loop@0_start
 .f2@rot@0:
    LDA   __local_f2__l0_0
    CLC
@@ -275,7 +275,7 @@ f0:
    BNE   .or_true@6
    LDA   #$00
    STA   __local_f0__1
-   JMP   .vthread@0
+   BEQ   .vthread@0
 .or_true@6:
    LDA   #$01
    STA   __local_f0__1

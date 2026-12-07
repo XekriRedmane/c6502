@@ -487,13 +487,11 @@ get_level_from_keyboard:
    STA   saved_game_colnum
    LDA   #$00
    STA   kbd_entry_index
-   JMP   .loop@0_start
 .get_level_from_keyboard@rot@0:
    TAX
    LDA   DIGITS,X
    JSR   put_digit
    INC   kbd_entry_index
-.loop@0_start:
    LDA   kbd_entry_index
    CMP   #$03
    BCC   .get_level_from_keyboard@rot@0
@@ -501,7 +499,7 @@ get_level_from_keyboard:
    STA   GAME_COLNUM
    LDA   #$00
    STA   kbd_entry_index
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .get_level_from_keyboard@rot@1:
    CMP   #$88
    BEQ   .case@3
@@ -1037,13 +1035,13 @@ edit_level_key_loop:
    CMP   #$1B
    BCS   .switch@25_break
    INC   GAME_COLNUM
-   JMP   .loop@24_start
+   BCC   .loop@24_start
 .case@29:
    LDA   GAME_ROWNUM
    CMP   #$0F
    BCS   .switch@25_break
    INC   GAME_ROWNUM
-   JMP   .loop@24_start
+   BCC   .loop@24_start
 .case@30:
    JSR   level_edit_save1
    JMP   .loop@24_start

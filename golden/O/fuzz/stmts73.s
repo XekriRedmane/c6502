@@ -813,7 +813,7 @@ main:
    BEQ   .cond_else@2
    LDA   #$FF
    STA   g2
-   JMP   .cond_end@3
+   BNE   .cond_end@3
 .cond_else@2:
    LDA   z6
    STA   g2

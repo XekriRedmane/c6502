@@ -87,3 +87,14 @@ TEST_CASE("value_range: TestValueRange::test_unsigned_type_bounds_any_value") {
   CHECK(bound(fn_of(""), "uw") == c6502::asdl::Int(0xFFFF));
   CHECK_FALSE(bound(fn_of(""), "w").has_value());
 }
+
+// A signed constant holds its bit pattern, so ConstInt(65535) is -1.
+// When int_const returned the pattern, max_value bounded `-1 >> b` by
+// 65535 and `ze / -1` by 0.
+TEST_CASE("value_range: a negative constant is unbounded") {
+  const auto fn = fn_of(
+      "  Binary(RightShift Constant(ConstInt(65535)) Var(\"b\") Var(\"t\"))\n"
+      "  Binary(Divide Var(\"ze\") Constant(ConstInt(65535)) Var(\"u\"))\n");
+  CHECK_FALSE(bound(fn, "t").has_value());
+  CHECK_FALSE(bound(fn, "u").has_value());
+}

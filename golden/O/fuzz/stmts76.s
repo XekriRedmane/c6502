@@ -460,7 +460,6 @@ f27:
    STA   __local_f27__2
    LDA   #$00
    JSR   f27@run5
-   STY   gs6+11
    STY   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
    LDA   __local_f27__2
@@ -528,9 +527,9 @@ f27:
 f27@run5:
    SUBROUTINE
 
-   LDY   #$00
    STY   gs6+9
    STY   gs6+10
+   STY   gs6+11
    RTS
 
 main:
@@ -551,40 +550,41 @@ main:
 .lb_skip@1:
    LDA   #$00
    STA   __zpabi_mix__v_2
+   LDY   #$00
+   STY   gs6+8
+   JSR   f27@run5
    CLC
 .loop@2_start:
    ADC   g3
    STA   __local_main__1
-   LDA   #$00
+   TYA
    ADC   g3+1
    BNE   .thread@0
    LDA   __local_main__1
    CMP   #$01
    BEQ   .cmp_true@8
 .thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@9
+   TYA
+   JMP   .cmp_end@9
 .cmp_true@8:
    LDA   #$01
 .cmp_end@9:
    STA   __zpabi_mix__v_3
-   LDA   #$00
+   TYA
    BPL   .sx_done@12
    LDA   #$FF
 .sx_done@12:
-   LDX   __zpabi_mix__v_3
-   STX   g1
-   LDX   #$00
-   STX   g1+1
+   STA   __local_main__1
+   LDA   __zpabi_mix__v_3
+   STA   g1
+   TYA
+   STA   g1+1
+   LDA   __local_main__1
    STA   g1+2
    STA   g1+3
    LDA   g3
    EOR   #$03
    STA   g3
-   LDA   #$00
-   STA   gs6+8
-   JSR   f27@run5
-   STA   gs6+11
    INC   __zpabi_mix__v_2
    LDA   __zpabi_mix__v_2
    CMP   #$04

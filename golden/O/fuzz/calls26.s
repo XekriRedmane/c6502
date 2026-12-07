@@ -137,7 +137,7 @@ f3:
    BNE   .or_true@0
    LDA   #$00
    STA   __local_f3__p0_0
-   JMP   .or_end@1
+   BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
    STA   __local_f3__p0_0

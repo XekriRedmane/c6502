@@ -378,7 +378,7 @@ main:
    LDA   #$00
    STA   __local_main__9
    STA   __local_main__8
-   JMP   .sx_done@9
+   BEQ   .sx_done@9
 .cond_else@1:
    LDX   g2
    LDY   g2+1

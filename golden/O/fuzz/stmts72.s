@@ -329,7 +329,7 @@ f8:
    LDA   #$00
    STA   __local_f8__l11_0
    STA   __local_f8__l11_1
-   JMP   .switch@0_break
+   BEQ   .switch@0_break
 .case@1:
    LDA   #$00
    STA   __local_f8__w13
@@ -709,7 +709,7 @@ f23:
    STA   __local_f23__1
    LDA   #$7F
    STA   __local_f23__0
-   JMP   .cond_end@6
+   BNE   .cond_end@6
 .cond_else@5:
    LDA   z4
    STA   __local_f23__1
@@ -969,7 +969,7 @@ main:
    STA   ga5+6
    BCS   .switch@19_break
    DEC   ga5+7
-   JMP   .switch@19_break
+   BCC   .switch@19_break
 .default@26:
    LDY   #$00
    LDA   (gp7),Y
@@ -1031,7 +1031,7 @@ main:
 .main@asm_ssa_split@0:
    LDA   __local_main__0
    STA   __local_main__l32_0
-   JMP   .loop@27_start
+   BCC   .loop@27_start
 
 main@run1:
    SUBROUTINE

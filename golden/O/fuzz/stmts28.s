@@ -480,7 +480,7 @@ f22:
    BNE   .or_true@1
    LDA   #$00
    STA   __zpabi_f8__p9_0
-   JMP   .or_end@2
+   BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
    STA   __zpabi_f8__p9_0

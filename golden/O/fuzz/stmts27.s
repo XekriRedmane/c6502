@@ -377,10 +377,10 @@ main:
    ADC   #$03
    STA   (gp6),Y
    LDX   #$00
-.loop@0_start:
-   STX   g2
    LDA   #$00
    STA   g2+1
+.loop@0_start:
+   STX   g2
    INX
    BEQ   .loop@0_start
    LDA   g1

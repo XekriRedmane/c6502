@@ -228,7 +228,7 @@ f6:
    LDA   gs5+2
    BEQ   .if_end@0
    LDX   __local_f6__3
-   JMP   .loop@0_continue
+   BCC   .loop@0_continue
 .if_end@0:
    LDA   __local_f6__l11
    STA   gs5+1

@@ -502,7 +502,7 @@ main:
    STA   z4
    LDA   #$00
    STA   z4+1
-   JMP   .switch@6_break
+   BEQ   .switch@6_break
 .case@9:
    JSR   fin0@run3
 .case@10:

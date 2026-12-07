@@ -75,7 +75,17 @@ doesn't show.
   a return while those earlier passes run. `inc_peephole`,
   `carry_inc`, and others leave Z, C, and V different from the code
   they replace and depend on this. A lowering that reads a flag across
-  operations breaks them.
+  operations breaks them. `short_jumps` runs after all of these and
+  turns a `JMP` into a branch on a flag that earlier instructions set,
+  so no pass after it may change what an instruction does to the
+  flags. It takes a call to leave every flag unknown, so it never
+  reads the N and Z of a promised call, and it adds and removes no
+  instruction that sets a flag. `check_nz_returns` takes a branch to
+  fall through too. When the branches that the flags allow make that
+  check fail, `short_jumps` makes a branch only where the path into
+  the next instruction, which no run takes, leaves the check's states
+  as they were. `shared_tails` and `outline_runs` move code whole, and
+  `JSR` and `RTS` keep the flags.
 - A `(zp),Y` base is never named by another function's slot, since
   the linker may place that slot elsewhere (`Emitter::pick_symbol`
   in cpp/src/asm_emit.cpp). `asm_aliasing.through_slot_pointer` keeps

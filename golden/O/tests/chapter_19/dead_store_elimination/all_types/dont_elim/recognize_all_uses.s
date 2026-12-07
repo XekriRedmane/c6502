@@ -161,7 +161,11 @@ test_sign_extend:
 
    STX   __local_test_sign_extend__arg_1
    ORA   __local_test_sign_extend__arg_1
-   BEQ   .test_sign_extend@asm_ssa_split@0
+   BNE   .test_sign_extend@ssa_block@1
+   LDA   __zpabi_test_sign_extend__arg_1
+   STA   __local_test_sign_extend__arg_1
+   JMP   .if_end@0
+.test_sign_extend@ssa_block@1:
    LDA   #$FF
    STA   __zpabi_test_sign_extend__arg_0
    STA   __local_test_sign_extend__arg_1
@@ -180,17 +184,19 @@ test_sign_extend:
    LDA   __local_test_sign_extend__arg_1
    STA   HARGS+9
    RTS
-.test_sign_extend@asm_ssa_split@0:
-   LDA   __zpabi_test_sign_extend__arg_1
-   STA   __local_test_sign_extend__arg_1
-   JMP   .if_end@0
 
 test_zero_extend:
    SUBROUTINE
 
    STX   __local_test_zero_extend__arg_1
    ORA   __local_test_zero_extend__arg_1
-   BEQ   .test_zero_extend@asm_ssa_split@0
+   BNE   .test_zero_extend@ssa_block@1
+   LDA   __zpabi_test_zero_extend__arg_0
+   STA   HARGS+8
+   LDA   __zpabi_test_zero_extend__arg_1
+   STA   HARGS+9
+   JMP   .if_end@1
+.test_zero_extend@ssa_block@1:
    LDA   #$FF
    STA   HARGS+8
    LDY   #$FF
@@ -200,12 +206,6 @@ test_zero_extend:
    STA   HARGS+10
    STA   HARGS+11
    RTS
-.test_zero_extend@asm_ssa_split@0:
-   LDA   __zpabi_test_zero_extend__arg_0
-   STA   HARGS+8
-   LDA   __zpabi_test_zero_extend__arg_1
-   STA   HARGS+9
-   JMP   .if_end@1
 
 test_double_to_int:
    SUBROUTINE
@@ -337,7 +337,13 @@ test_uint_to_double:
 
    STX   __local_test_uint_to_double__arg_1
    ORA   __local_test_uint_to_double__arg_1
-   BEQ   .test_uint_to_double@asm_ssa_split@0
+   BNE   .test_uint_to_double@ssa_block@1
+   LDA   __zpabi_test_uint_to_double__arg_0
+   STA   HARGS
+   LDA   __zpabi_test_uint_to_double__arg_1
+   STA   HARGS+1
+   JMP   .if_end@5
+.test_uint_to_double@ssa_block@1:
    LDA   #$02
    STA   HARGS
    LDY   #$00
@@ -361,23 +367,17 @@ test_uint_to_double:
    LDA   HARGS+9
    STA   HARGS+23
    RTS
-.test_uint_to_double@asm_ssa_split@0:
-   LDA   __zpabi_test_uint_to_double__arg_0
-   STA   HARGS
-   LDA   __zpabi_test_uint_to_double__arg_1
-   STA   HARGS+1
-   JMP   .if_end@5
 
 test_truncate:
    SUBROUTINE
 
    STX   __local_test_truncate__arg
    ORA   __local_test_truncate__arg
-   BEQ   .test_truncate@asm_ssa_split@0
-   LDA   #$2C
-   RTS
-.test_truncate@asm_ssa_split@0:
+   BNE   .test_truncate@ssa_block@1
    LDA   __zpabi_test_truncate__arg_0
+   RTS
+.test_truncate@ssa_block@1:
+   LDA   #$2C
    RTS
 
 test_add_ptr:
@@ -396,10 +396,15 @@ test_add_ptr:
    JMP   .if_end@7
 .if_else@8:
    TXA
-   BNE   .test_add_ptr@asm_ssa_split@0
+   BEQ   .test_add_ptr@asm_ssa_block@1
+.xjump@0:
+   LDA   __zpabi_test_add_ptr__index_0
+   STA   __local_test_add_ptr__flag_0
+   JMP   .if_end@9
+.test_add_ptr@asm_ssa_block@1:
    LDA   __local_test_add_ptr__flag_0
    CMP   #$01
-   BNE   .test_add_ptr@asm_ssa_split@0
+   BNE   .xjump@0
    LDA   #$02
    STA   __local_test_add_ptr__flag_0
    LDA   #$00
@@ -423,10 +428,6 @@ test_add_ptr:
    TAX
    LDA   __local_test_add_ptr__ptr_0
    RTS
-.test_add_ptr@asm_ssa_split@0:
-   LDA   __zpabi_test_add_ptr__index_0
-   STA   __local_test_add_ptr__flag_0
-   JMP   .if_end@9
 
 test_copyfromoffset:
    SUBROUTINE

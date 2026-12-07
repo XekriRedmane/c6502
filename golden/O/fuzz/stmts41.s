@@ -385,7 +385,7 @@ f20:
    BNE   .lb_skip@0
    JMP   .switch@2_break
 .lb_skip@0:
-   JMP   .default@5
+   BNE   .default@5
 .case@3:
    LDA   __local_f20__p21_0
    CLC

@@ -218,7 +218,7 @@ f4:
    LDA   #$00
    STA   $C3
    STA   $C2
-   JMP   .or_end@3
+   BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
    STA   $C3

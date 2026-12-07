@@ -211,7 +211,7 @@ main:
    STA   __local_main__8
    BCC   .loop@2_start
    INC   __local_main__9
-   JMP   .loop@2_start
+   BCS   .loop@2_start
 .loop@2_break:
    LDA   __local_main__10
    JSR   free

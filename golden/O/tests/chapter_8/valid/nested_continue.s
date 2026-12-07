@@ -24,7 +24,6 @@ main:
    STA   __local_main__x_1
    STA   __local_main__acc_0
    LDX   #$00
-   BEQ   .loop@0_continue
 .main@rot@0:
    STA   __local_main__i_1
    LDA   __local_main__x_0

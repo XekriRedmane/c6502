@@ -123,7 +123,7 @@ f5:
 .f5@ssa_block@8:
    LDA   #$00
    STA   __local_f5__1
-   JMP   .or_end@3
+   BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
    STA   __local_f5__1
@@ -359,7 +359,7 @@ f3:
    BNE   .or_true@14
    LDA   #$00
    STA   __zpabi_f5__p1_0
-   JMP   .or_end@15
+   BEQ   .or_end@15
 .or_true@14:
    LDA   #$01
    STA   __zpabi_f5__p1_0
@@ -486,7 +486,7 @@ f2:
    STA   __local_f2__l0_3
    LDA   #$00
    STA   __local_f2__l0_1
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .f2@rot@0:
    LDA   __local_f2__l0_0
    CLC
@@ -518,7 +518,7 @@ f2:
    BEQ   .and_false@16
    LDA   #$01
    STA   __zpabi_f4__p1_0
-   JMP   .and_end@17
+   BNE   .and_end@17
 .and_false@16:
    LDA   #$00
    STA   __zpabi_f4__p1_0

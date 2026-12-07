@@ -43,7 +43,7 @@ check:
    BNE   .or_true@0
    LDA   #$00
    STA   __local_check__fail_0
-   JMP   .or_end@1
+   BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
    STA   __local_check__fail_0
@@ -70,9 +70,11 @@ check:
    BNE   .jcmp_skip@2
    LDA   HARGS+4
    CMP   #$FF
-   BNE   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .jcmp_skip@2
+   LDA   #$00
+   STA   __local_check__fail_0
+   STA   __local_check__fail_1
+   BEQ   .if_end@4
 .jcmp_skip@2:
    LDA   #$01
    STA   __local_check__fail_0
@@ -214,7 +216,7 @@ check:
    BEQ   .and_false@11
    LDA   #$01
    STA   __local_check__5
-   JMP   .and_end@12
+   BNE   .and_end@12
 .and_false@11:
    LDA   #$00
    STA   __local_check__5
@@ -289,7 +291,7 @@ check:
    BEQ   .and_false@15
    LDA   #$01
    STA   __local_check__1
-   JMP   .and_end@16
+   BNE   .and_end@16
 .and_false@15:
    LDA   #$00
    STA   __local_check__1
@@ -317,11 +319,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
-   JMP   .if_end@4
 
 check@run0:
    SUBROUTINE

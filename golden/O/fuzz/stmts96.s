@@ -530,7 +530,7 @@ main:
    BEQ   .cond_else@8
    LDA   #$00
    STA   __zpabi_mix__v_0
-   JMP   .cond_end@9
+   BEQ   .cond_end@9
 .cond_else@8:
    LDA   #$2E
    STA   __zpabi_mix__v_0

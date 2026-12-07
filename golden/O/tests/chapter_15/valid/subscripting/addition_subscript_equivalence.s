@@ -113,9 +113,9 @@ main:
    INC   __local_main__9
    LDA   __local_main__9
    CMP   #$64
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@2
    JMP   .loop@0_start
-.lb_skip@4:
+.lb_skip@2:
    LDA   x+412
    STA   __local_main__8
    STA   __local_main__3
@@ -141,6 +141,34 @@ main:
    LDX   #$00
    LDA   #$01
    RTS
+.loop@3_break:
+   INC   __local_main__i
+   BNE   .loop@2_start
+   INX
+   JMP   .loop@2_start
+.loop@2_break:
+   LDA   #$F0
+   STA   x+1516
+   LDA   #$55
+   STA   x+1517
+   LDA   #$00
+   STA   x+1518
+   STA   x+1519
+   BNE   .jcmp_skip@7
+   LDA   #$55
+   CMP   #$55
+   BNE   .jcmp_skip@7
+   LDA   #$F0
+   CMP   #$F0
+   BEQ   .if_end@3
+.jcmp_skip@7:
+   LDX   #$00
+   LDA   #$04
+   RTS
+.if_end@3:
+   LDX   #$00
+   TXA
+   RTS
 .if_end@0:
    LDA   #>(x+1812)
    CMP   #>(x+1812)
@@ -165,9 +193,7 @@ main:
    BVC   .jcmp_novf@4
    EOR   #$80
 .jcmp_novf@4:
-   BMI   .lb_skip@3
-   JMP   .loop@2_break
-.lb_skip@3:
+   BPL   .loop@2_break
    LDA   __local_main__i
    ASL
    STA   __local_main__4
@@ -213,9 +239,9 @@ main:
    BVC   .jcmp_novf@5
    EOR   #$80
 .jcmp_novf@5:
-   BMI   .lb_skip@2
+   BMI   .lb_skip@1
    JMP   .loop@3_break
-.lb_skip@2:
+.lb_skip@1:
    LDY   #$00
    LDA   (__local_main__10),Y
    STA   __local_main__8
@@ -275,35 +301,6 @@ main:
    INC   __local_main__11
 .lb_skip@0:
    JMP   .loop@3_start
-.loop@3_break:
-   INC   __local_main__i
-   BNE   .lb_skip@1
-   INX
-.lb_skip@1:
-   JMP   .loop@2_start
-.loop@2_break:
-   LDA   #$F0
-   STA   x+1516
-   LDA   #$55
-   STA   x+1517
-   LDA   #$00
-   STA   x+1518
-   STA   x+1519
-   BNE   .jcmp_skip@7
-   LDA   #$55
-   CMP   #$55
-   BNE   .jcmp_skip@7
-   LDA   #$F0
-   CMP   #$F0
-   BEQ   .if_end@3
-.jcmp_skip@7:
-   LDX   #$00
-   LDA   #$04
-   RTS
-.if_end@3:
-   LDX   #$00
-   TXA
-   RTS
 
 x:
    DS.B  2000

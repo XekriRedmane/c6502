@@ -90,9 +90,12 @@ array_to_list:
    BVC   .jcmp_novf@0
    EOR   #$80
 .jcmp_novf@0:
-   BMI   .lb_skip@0
-   JMP   .loop@0_break
-.lb_skip@0:
+   BMI   .array_to_list@reach@0
+.loop@0_break:
+   LDX   __local_array_to_list__6
+   LDA   __local_array_to_list__5
+   RTS
+.array_to_list@reach@0:
    JSR   array_to_list@run0
    LDY   __local_array_to_list__current
    STY   DPTR
@@ -151,10 +154,6 @@ array_to_list:
    LDA   __local_array_to_list__0
    STA   __local_array_to_list__current
    JMP   .loop@0_start
-.loop@0_break:
-   LDX   __local_array_to_list__6
-   LDA   __local_array_to_list__5
-   RTS
 
 array_to_list@run0:
    SUBROUTINE

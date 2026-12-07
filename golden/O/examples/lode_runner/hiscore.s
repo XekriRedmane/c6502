@@ -284,9 +284,7 @@ hi_score_screen:
 .loop@0_start:
    LDA   __local_hi_score_screen__n
    CMP   #$0B
-   BCC   .lb_skip@0
-   JMP   .loop@0_break
-.lb_skip@0:
+   BCS   .loop@0_break
    CMP   #$0A
    BNE   .if_else@1
    LDA   #$01
@@ -294,6 +292,12 @@ hi_score_screen:
    LDA   #$00
    JSR   put_digit
    JMP   .if_end@0
+.loop@0_break:
+   LDA   #$00
+   STA   TXTPAGE2
+   LDA   #$20
+   STA   DRAW_PAGE
+   RTS
 .if_else@1:
    LDA   #$A0
    JSR   put_char
@@ -367,12 +371,6 @@ hi_score_screen:
    JSR   newline
    INC   __local_hi_score_screen__n
    JMP   .loop@0_start
-.loop@0_break:
-   LDA   #$00
-   STA   TXTPAGE2
-   LDA   #$20
-   STA   DRAW_PAGE
-   RTS
 
 record_hi_score_data_to_disk:
    SUBROUTINE

@@ -48,6 +48,8 @@ __local_ssum__s_1	EQU	$92
 ; item ssum section=.text local=false zero=false
 ; item sfwd section=.text local=false zero=false
 ; item f2 section=.text local=true zero=false
+; item ssum@str0 section=.text local=true zero=false merge=true
+; item sfwd@str0 section=.text local=true zero=false merge=true
 ; item f1 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item main@run0 section=.text local=true zero=false
@@ -178,12 +180,10 @@ f2:
    LDA   #$00
    ROL
    STA   __local_f2__0
-   JSR   ssum
-   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   JSR   ssum@str0
    STA   __local_f2__4
    LDA   #$64
-   JSR   sfwd
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   JSR   sfwd@str0
    STA   __local_f2__3
    LDY   #$07
    LDA   (FP),Y
@@ -247,6 +247,20 @@ f2:
    TXA
    STA   FP
    PLA
+   RTS
+
+ssum@str0:
+   SUBROUTINE
+
+   JSR   ssum
+   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   RTS
+
+sfwd@str0:
+   SUBROUTINE
+
+   JSR   sfwd
+   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
    RTS
 
 f1:
@@ -480,8 +494,7 @@ f1:
    STA   $C3
    STA   $C2
    LDA   $C8
-   JSR   ssum
-   DC.B  $00
+   JSR   ssum@str0
    STA   $C1
    STX   $C0
    LDY   #$1F
@@ -492,8 +505,7 @@ f1:
    JSR   mul8
    LDA   HARGS+2
    STA   $80
-   JSR   sfwd
-   DC.B  $7F, $05, $78, $00
+   JSR   sfwd@str0
    STA   $81
    STX   $80
    LDA   $C1
@@ -949,8 +961,7 @@ main:
    BNE   .shift_loop@46
 .shift_done@47:
    LDA   __local_main__0
-   JSR   ssum
-   DC.B  $41, $00
+   JSR   ssum@str0
    LDA   g0
    SEC
    SBC   __local_main__8

@@ -54,6 +54,10 @@ main:
    BMI   .sx_neg@0
    LDA   #$00
    BEQ   .sx_done@1
+.vthread@0:
+   LDX   #$00
+   LDA   #$0F
+   RTS
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
@@ -71,9 +75,7 @@ main:
    BVC   .jcmp_novf@2
    EOR   #$80
 .jcmp_novf@2:
-   BMI   .lb_skip@1
-   JMP   .vthread@0
-.lb_skip@1:
+   BPL   .vthread@0
    LDA   #$02
    STA   __zpabi_lots_of_args__b_0
    LDA   #$00
@@ -138,7 +140,3 @@ main:
    INC   __local_main__i_1
 .lb_skip@0:
    JMP   .loop@0_start
-.vthread@0:
-   LDX   #$00
-   LDA   #$0F
-   RTS

@@ -302,9 +302,69 @@ f2:
    BVC   .jcmp_novf@1
    EOR   #$80
 .jcmp_novf@1:
-   BMI   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BMI   .f2@reach@0
+.loop@0_break:
+   LDA   g1
+   CLC
+   ADC   $C3
+   STA   g1
+   LDA   g1+1
+   ADC   $C2
+   STA   g1+1
+   LDA   g0
+   BEQ   .and_false@3
+   LDA   $C3
+   ORA   $C2
+   BEQ   .and_false@3
+   LDA   #$01
+   BNE   .and_end@4
+.and_false@3:
+   LDA   #$00
+.and_end@4:
+   CMP   $C3
+   BNE   .cmp_true@2
+   LDA   #$00
+   BEQ   .cmp_end@3
+.cmp_true@2:
+   LDA   #$01
+.cmp_end@3:
+   AND   #$3F
+
+   ; epilogue
+   PHA
+   LDY   #$01
+   LDA   (FP),Y
+   STA   $C0
+   INY
+   LDA   (FP),Y
+   STA   $C1
+   INY
+   LDA   (FP),Y
+   STA   $C2
+   INY
+   LDA   (FP),Y
+   STA   $C3
+   INY
+   LDA   (FP),Y
+   STA   $C4
+   CLC
+   LDA   FP
+   ADC   #$07
+   STA   SSP
+   LDA   FP+1
+   ADC   #$00
+   STA   SSP+1
+   INY
+   LDA   (FP),Y
+   TAX
+   INY
+   LDA   (FP),Y
+   STA   FP+1
+   TXA
+   STA   FP
+   PLA
+   RTS
+.f2@reach@0:
    LDA   $C4
    SEC
    SBC   #$64
@@ -379,67 +439,6 @@ f2:
    INC   $C0
 .lb_skip@0:
    JMP   .loop@0_start
-.loop@0_break:
-   LDA   g1
-   CLC
-   ADC   $C3
-   STA   g1
-   LDA   g1+1
-   ADC   $C2
-   STA   g1+1
-   LDA   g0
-   BEQ   .and_false@3
-   LDA   $C3
-   ORA   $C2
-   BEQ   .and_false@3
-   LDA   #$01
-   BNE   .and_end@4
-.and_false@3:
-   LDA   #$00
-.and_end@4:
-   CMP   $C3
-   BNE   .cmp_true@2
-   LDA   #$00
-   BEQ   .cmp_end@3
-.cmp_true@2:
-   LDA   #$01
-.cmp_end@3:
-   AND   #$3F
-
-   ; epilogue
-   PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   INY
-   LDA   (FP),Y
-   STA   $C2
-   INY
-   LDA   (FP),Y
-   STA   $C3
-   INY
-   LDA   (FP),Y
-   STA   $C4
-   CLC
-   LDA   FP
-   ADC   #$07
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   RTS
 
 f1:
    SUBROUTINE

@@ -114,16 +114,6 @@ test_static_nested:
    LDA   #$62
    STA   __local_test_static_nested__expected
    BNE   .if_end@10
-.test_static_nested@cthread@0:
-   LDA   __local_test_static_nested__j_1
-   BNE   .and_false@12
-   LDA   __local_test_static_nested__j_0
-   CMP   #$01
-   BEQ   .test_static_nested@ssa_block@8
-.and_false@12:
-   LDA   #$00
-   STA   __local_test_static_nested__expected
-   BEQ   .if_end@14
 .test_static_nested@ssa_block@8:
    LDA   #$63
    STA   __local_test_static_nested__expected
@@ -142,12 +132,21 @@ test_static_nested:
    JMP   .loop@1_start
 .loop@1_break:
    INC   __local_test_static_nested__i
-   BNE   .lb_skip@0
+   BNE   .loop@0_start
    INY
-.lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
    JMP   test_static_nested@tail0
+.test_static_nested@cthread@0:
+   LDA   __local_test_static_nested__j_1
+   BNE   .and_false@12
+   LDA   __local_test_static_nested__j_0
+   CMP   #$01
+   BEQ   .test_static_nested@ssa_block@8
+.and_false@12:
+   LDA   #$00
+   STA   __local_test_static_nested__expected
+   BEQ   .if_end@14
 
 test_static_nested@tail0:
    SUBROUTINE
@@ -214,9 +213,7 @@ test_automatic_nested:
    BVC   .jcmp_novf@2
    EOR   #$80
 .jcmp_novf@2:
-   BMI   .lb_skip@6
-   JMP   .loop@2_break
-.lb_skip@6:
+   BPL   .loop@2_break
    LDA   #>__local_test_automatic_nested__nested_auto
    STA   __local_test_automatic_nested__5
    LDA   __local_test_automatic_nested__i_0
@@ -244,9 +241,7 @@ test_automatic_nested:
    BVC   .jcmp_novf@3
    EOR   #$80
 .jcmp_novf@3:
-   BMI   .lb_skip@5
-   JMP   .loop@3_break
-.lb_skip@5:
+   BPL   .loop@3_break
    LDA   __local_test_automatic_nested__j_0
    ASL
    ASL
@@ -268,9 +263,21 @@ test_automatic_nested:
    BVC   .jcmp_novf@4
    EOR   #$80
 .jcmp_novf@4:
-   BMI   .lb_skip@4
-   JMP   .loop@4_break
-.lb_skip@4:
+   BMI   .test_automatic_nested@reach@0
+.loop@4_break:
+   INC   __local_test_automatic_nested__j_0
+   BNE   .loop@3_start
+   INC   __local_test_automatic_nested__j_1
+   JMP   .loop@3_start
+.loop@3_break:
+   INC   __local_test_automatic_nested__i_0
+   BNE   .lb_skip@0
+   INC   __local_test_automatic_nested__i_1
+.lb_skip@0:
+   JMP   .loop@2_start
+.loop@2_break:
+   JMP   test_static_nested@tail0
+.test_automatic_nested@reach@0:
    LDA   (__local_test_automatic_nested__1),Y
    STA   __local_test_automatic_nested__0
    LDA   __local_test_automatic_nested__i_0
@@ -285,6 +292,33 @@ test_automatic_nested:
    LDA   #$66
    STA   __local_test_automatic_nested__expected
    BNE   .if_end@24
+.test_automatic_nested@cthread@1:
+   LDA   __local_test_automatic_nested__k_1
+   BNE   .and_false@43
+   CPY   #$01
+   BEQ   .test_automatic_nested@ssa_block@25
+.and_false@43:
+   LDA   #$00
+   STA   __local_test_automatic_nested__expected
+   BEQ   .if_end@47
+.test_automatic_nested@ssa_block@25:
+   LDA   #$7A
+   STA   __local_test_automatic_nested__expected
+.if_end@47:
+.if_end@41:
+.if_end@35:
+.if_end@24:
+   LDA   __local_test_automatic_nested__0
+   CMP   __local_test_automatic_nested__expected
+   BEQ   .if_end@48
+   LDX   #$00
+   TXA
+   RTS
+.if_end@48:
+   INY
+   BNE   .loop@4_start
+   INC   __local_test_automatic_nested__k_1
+   JMP   .loop@4_start
 .if_else@27:
    LDA   __local_test_automatic_nested__k_1
    BNE   .jcmp_skip@6
@@ -329,48 +363,6 @@ test_automatic_nested:
    LDA   #$79
    STA   __local_test_automatic_nested__expected
    BNE   .if_end@41
-.test_automatic_nested@cthread@1:
-   LDA   __local_test_automatic_nested__k_1
-   BNE   .and_false@43
-   CPY   #$01
-   BEQ   .test_automatic_nested@ssa_block@25
-.and_false@43:
-   LDA   #$00
-   STA   __local_test_automatic_nested__expected
-   BEQ   .if_end@47
-.test_automatic_nested@ssa_block@25:
-   LDA   #$7A
-   STA   __local_test_automatic_nested__expected
-.if_end@47:
-.if_end@41:
-.if_end@35:
-.if_end@24:
-   LDA   __local_test_automatic_nested__0
-   CMP   __local_test_automatic_nested__expected
-   BEQ   .if_end@48
-   LDX   #$00
-   TXA
-   RTS
-.if_end@48:
-   INY
-   BNE   .lb_skip@1
-   INC   __local_test_automatic_nested__k_1
-.lb_skip@1:
-   JMP   .loop@4_start
-.loop@4_break:
-   INC   __local_test_automatic_nested__j_0
-   BNE   .lb_skip@2
-   INC   __local_test_automatic_nested__j_1
-.lb_skip@2:
-   JMP   .loop@3_start
-.loop@3_break:
-   INC   __local_test_automatic_nested__i_0
-   BNE   .lb_skip@3
-   INC   __local_test_automatic_nested__i_1
-.lb_skip@3:
-   JMP   .loop@2_start
-.loop@2_break:
-   JMP   test_static_nested@tail0
 
 main:
    SUBROUTINE

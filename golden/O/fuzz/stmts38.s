@@ -604,15 +604,14 @@ main:
    SBC   #$02
    EOR   #$FF
    AND   #$07
-   BEQ   .lb_skip@0
+   BEQ   .switch@2_break
    CMP   #$04
    BEQ   .case@4
    CMP   #$06
-   BEQ   .lb_skip@0
+   BEQ   .switch@2_break
    CMP   #$07
    BEQ   .case@6
-.lb_skip@0:
-   JMP   .switch@2_break
+   BNE   .switch@2_break
 .case@4:
    LDA   gs9+9
    STA   __local_main__2
@@ -631,7 +630,17 @@ main:
    LDA   __local_main__1
    SBC   z5+1
    JSR   fin0@run2
-   JMP   .switch@2_break
+.loop@7_break:
+.switch@2_break:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   JSR   fin3
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .case@6:
    LDA   ga8+1
    STA   __zpabi_mix__v_0
@@ -656,9 +665,7 @@ main:
    ADC   #$01
    STA   __local_main__3
    CPX   #$03
-   BCC   .lb_skip@1
-   JMP   .loop@7_break
-.lb_skip@1:
+   BCS   .loop@7_break
    LDA   g1
    EOR   #$81
    STA   g1
@@ -708,17 +715,6 @@ main:
    DEC   z5
    LDX   __local_main__3
    JMP   .loop@7_continue
-.loop@7_break:
-.switch@2_break:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   JSR   fin3
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 acc:
    DS.B  2

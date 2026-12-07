@@ -460,9 +460,7 @@ main:
 .loop@1_start:
    LDY   #$08
    LDA   (CHAR_PTR),Y
-   BNE   .lb_skip@1
-   JMP   .if_end@1
-.lb_skip@1:
+   BEQ   .if_end@1
    JSR   enter_location
    LDA   CURRENT_PLAYER
    AND   #$FD
@@ -478,25 +476,6 @@ main:
    AND   #$17
    BNE   .i5_loop@2_continue
    JSR   verify_disk_io
-   JMP   .i5_loop@2_continue
-.main@rot@0:
-   JSR   get_mob_data
-   STA   ENTITY_PTR
-   STX   ENTITY_PTR+1
-   LDY   #$02
-   LDA   (ENTITY_PTR),Y
-   STA   CURRENT_ROOM
-   LDY   #$06
-   LDA   (ENTITY_PTR),Y
-   AND   #$3F
-   CMP   #$03
-   BCS   .i5_if_else@12
-   JSR   scroll_status_line
-   JSR   print_mob_name
-   JSR   scroll_status_line
-   LDA   #$20
-   JSR   display_message
-   JSR   auto_heal
    JMP   .i5_loop@2_continue
 .i5_if_else@12:
    LDY   #$04
@@ -530,11 +509,28 @@ main:
    LDY   #$01
    LDA   (CHAR_PTR),Y
    CMP   #$FF
-   BEQ   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
+   BNE   .loop@1_start
    JSR   random_events
    JMP   .loop@0_start
+.main@rot@0:
+   JSR   get_mob_data
+   STA   ENTITY_PTR
+   STX   ENTITY_PTR+1
+   LDY   #$02
+   LDA   (ENTITY_PTR),Y
+   STA   CURRENT_ROOM
+   LDY   #$06
+   LDA   (ENTITY_PTR),Y
+   AND   #$3F
+   CMP   #$03
+   BCS   .i5_if_else@12
+   JSR   scroll_status_line
+   JSR   print_mob_name
+   JSR   scroll_status_line
+   LDA   #$20
+   JSR   display_message
+   JSR   auto_heal
+   JMP   .i5_loop@2_continue
 
 check_mob_needs_turn:
    SUBROUTINE

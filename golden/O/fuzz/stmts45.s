@@ -312,6 +312,51 @@ main:
    BMI   .sx_neg@9
    LDA   #$00
    BEQ   .sx_done@10
+.if_else@4:
+   JSR   f7@run2
+   SEC
+   SBC   #$05
+   STA   __zpabi_mix__v_0
+   LDY   #$00
+   STA   (DPTR),Y
+   LDA   gs5+3
+   ASL
+   ASL
+   ASL
+   ORA   __zpabi_mix__v_0
+   AND   #$07
+   CMP   #$01
+   BEQ   .case@4
+   CMP   #$07
+   BNE   .switch@3_break
+   JSR   fin0@run3
+   LDA   g1+2
+   LDA   g1+3
+   LDA   __zpabi_mix__v_0
+   STA   g3
+.case@4:
+.switch@3_break:
+.if_end@3:
+   LDX   #>__local_main__l12
+   LDA   #<__local_main__l12
+   JSR   f7
+   STA   __zpabi_mix__v_0
+   BMI   .sx_neg@15
+   LDA   #$00
+   BEQ   .sx_done@16
+.sx_neg@15:
+   LDA   #$FF
+.sx_done@16:
+   JSR   f7@run1
+.if_end@2:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
@@ -331,9 +376,7 @@ main:
    LDA   #$01
 .cmp_end@11:
    AND   gs5+1
-   BNE   .lb_skip@1
-   JMP   .if_end@2
-.lb_skip@1:
+   BEQ   .if_end@2
    LDX   #>__local_main__l12
    LDA   #<__local_main__l12
    JSR   f7
@@ -459,51 +502,6 @@ main:
    LDA   __local_main__4
    STA   g1+3
    JMP   .if_end@3
-.if_else@4:
-   JSR   f7@run2
-   SEC
-   SBC   #$05
-   STA   __zpabi_mix__v_0
-   LDY   #$00
-   STA   (DPTR),Y
-   LDA   gs5+3
-   ASL
-   ASL
-   ASL
-   ORA   __zpabi_mix__v_0
-   AND   #$07
-   CMP   #$01
-   BEQ   .case@4
-   CMP   #$07
-   BNE   .switch@3_break
-   JSR   fin0@run3
-   LDA   g1+2
-   LDA   g1+3
-   LDA   __zpabi_mix__v_0
-   STA   g3
-.case@4:
-.switch@3_break:
-.if_end@3:
-   LDX   #>__local_main__l12
-   LDA   #<__local_main__l12
-   JSR   f7
-   STA   __zpabi_mix__v_0
-   BMI   .sx_neg@15
-   LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
-   LDA   #$FF
-.sx_done@16:
-   JSR   f7@run1
-.if_end@2:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 acc:
    DS.B  2

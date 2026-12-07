@@ -257,9 +257,24 @@ f16:
    ADC   #$01
    STA   __local_f16__4
    CPX   #$02
-   BCC   .lb_skip@1
-   JMP   .loop@6_break
-.lb_skip@1:
+   BCC   .f16@reach@0
+.loop@6_break:
+   LDA   z3
+   INC   z3
+   BNE   .inc_done@0
+   INC   z3+1
+   BNE   .inc_done@0
+   INC   z3+2
+   BNE   .inc_done@0
+   INC   z3+3
+.inc_done@0:
+   AND   #$02
+   AND   #$07
+   CMP   #$05
+   LDX   #$00
+   LDA   #$02
+   RTS
+.f16@reach@0:
    LDA   gs6+3
    STA   __local_f16__1
    ORA   gs6+4
@@ -379,22 +394,6 @@ f16:
    STA   gs6+2
    LDX   __local_f16__4
    JMP   .loop@6_continue
-.loop@6_break:
-   LDA   z3
-   INC   z3
-   BNE   .inc_done@0
-   INC   z3+1
-   BNE   .inc_done@0
-   INC   z3+2
-   BNE   .inc_done@0
-   INC   z3+3
-.inc_done@0:
-   AND   #$02
-   AND   #$07
-   CMP   #$05
-   LDX   #$00
-   LDA   #$02
-   RTS
 
 f16@run3:
    SUBROUTINE
@@ -434,6 +433,30 @@ main:
    BNE   .or_true@7
    LDX   #$00
    BEQ   .or_end@8
+.if_else@12:
+   LDA   gs6+1
+   STA   __local_main__0
+   LDA   gs6+2
+   STA   __local_main__1
+   INC   __local_main__0
+   BNE   .inc_done@2
+   INC   __local_main__1
+.inc_done@2:
+   LDA   __local_main__0
+   STA   gs6+1
+   STA   gs6+3
+   LDA   __local_main__1
+   STA   gs6+2
+   STA   gs6+4
+.if_end@11:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .or_true@7:
    LDX   #$01
 .or_end@8:
@@ -454,9 +477,7 @@ main:
    ADC   #$05
    AND   #$3F
    STA   z4
-   BNE   .lb_skip@3
-   JMP   .if_else@12
-.lb_skip@3:
+   BEQ   .if_else@12
    LDY   #$00
    LDA   (gp8),Y
    STA   __local_main__0
@@ -491,9 +512,9 @@ main:
    STA   (gp8),Y
    LDA   __local_main__0
    AND   #$02
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .if_end@13
-.lb_skip@2:
+.lb_skip@1:
    LDA   __local_main__l23
    CLC
    ADC   #$05
@@ -553,30 +574,6 @@ main:
    INY
    STA   (gp8),Y
    JMP   .if_end@11
-.if_else@12:
-   LDA   gs6+1
-   STA   __local_main__0
-   LDA   gs6+2
-   STA   __local_main__1
-   INC   __local_main__0
-   BNE   .inc_done@2
-   INC   __local_main__1
-.inc_done@2:
-   LDA   __local_main__0
-   STA   gs6+1
-   STA   gs6+3
-   LDA   __local_main__1
-   STA   gs6+2
-   STA   gs6+4
-.if_end@11:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 main@run4:
    SUBROUTINE

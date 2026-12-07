@@ -242,7 +242,26 @@ f8:
    STA   __local_f8__p9_1
    LDA   __zpabi_f8__p9_2
    STA   __local_f8__p9_2
-   JMP   .if_end@0
+.loop@0_break:
+.if_end@0:
+   LDA   __zpabi_f8__p9_0
+   STA   HARGS
+   LDA   __local_f8__p9_1
+   STA   HARGS+1
+   LDA   __local_f8__p9_2
+   STA   HARGS+2
+   LDA   #$00
+   STA   HARGS+3
+   LDY   #$03
+   STY   HARGS+4
+   LDY   #$00
+   STY   HARGS+5
+   STY   HARGS+6
+   STA   HARGS+7
+   JSR   udivmod32
+   LDA   #$00
+   STA   HARGS+11
+   RTS
 .if_else@1:
    LDA   __zpabi_f8__p9_0
    CLC
@@ -259,9 +278,7 @@ f8:
    STA   __local_f8__i11
 .loop@0_start:
    LDA   __local_f8__i11
-   BEQ   .lb_skip@0
-   JMP   .loop@0_break
-.lb_skip@0:
+   BNE   .loop@0_break
    INC   g1
    BNE   .vthread@0
    INC   g1+1
@@ -322,26 +339,6 @@ f8:
    STA   (gp6),Y
    INC   __local_f8__i11
    JMP   .loop@0_start
-.loop@0_break:
-.if_end@0:
-   LDA   __zpabi_f8__p9_0
-   STA   HARGS
-   LDA   __local_f8__p9_1
-   STA   HARGS+1
-   LDA   __local_f8__p9_2
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   LDY   #$03
-   STY   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDA   #$00
-   STA   HARGS+11
-   RTS
 
 f12:
    SUBROUTINE
@@ -531,9 +528,7 @@ f18:
    ORA   __local_f18__2
    ORA   __local_f18__1
    ORA   __local_f18__0
-   BNE   .lb_skip@1
-   JMP   .if_end@5
-.lb_skip@1:
+   BEQ   .if_end@5
    LDY   #$01
    LDA   (gp6),Y
    STA   __local_f18__3
@@ -568,20 +563,6 @@ f18:
    BMI   .sx_neg@13
    LDA   #$00
    BEQ   .sx_done@14
-.sx_neg@13:
-   LDA   #$FF
-.sx_done@14:
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
-   STA   HARGS+23
-   LDA   __local_f18__1
-   STA   HARGS+16
-   LDA   __local_f18__0
-   STA   HARGS+17
-   RTS
 .if_end@6:
    LDX   #$00
    BEQ   .loop@2_continue
@@ -618,6 +599,20 @@ f18:
    STY   HARGS+21
    STY   HARGS+22
    STA   HARGS+23
+   RTS
+.sx_neg@13:
+   LDA   #$FF
+.sx_done@14:
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
+   STA   HARGS+23
+   LDA   __local_f18__1
+   STA   HARGS+16
+   LDA   __local_f18__0
+   STA   HARGS+17
    RTS
 
 main:

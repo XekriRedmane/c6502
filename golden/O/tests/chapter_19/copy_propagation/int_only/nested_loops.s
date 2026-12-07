@@ -234,9 +234,9 @@ inner_loop3:
    STA   __local_inner_loop3__a_0
    LDA   outer_flag
    ORA   outer_flag+1
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@0
    JMP   .if_else@36
-.lb_skip@1:
+.lb_skip@0:
    LDA   inner_flag+1
    BNE   .if_else@38
    LDA   inner_flag
@@ -271,9 +271,7 @@ inner_loop3:
    BNE   .inner_loop3@jthread@4
    LDA   __zpabi_inner_loop3__f_0
    CMP   #$64
-   BNE   .lb_skip@0
-   JMP   .if_end@35
-.lb_skip@0:
+   BEQ   .if_end@35
 .inner_loop3@jthread@4:
    JMP   inner_loop1@tail1
 .if_else@38:
@@ -311,6 +309,9 @@ inner_loop3:
    LDX   #$00
    TXA
    RTS
+.if_end@71:
+.if_end@35:
+   JMP   inner_loop1@tail0
 .if_else@36:
    TXA
    BNE   .inner_loop3@jthread@14
@@ -346,9 +347,6 @@ inner_loop3:
    LDX   #$00
    TXA
    RTS
-.if_end@71:
-.if_end@35:
-   JMP   inner_loop1@tail0
 
 inner_loop4:
    SUBROUTINE
@@ -459,9 +457,7 @@ target:
    BVC   .jcmp_novf@0
    EOR   #$80
 .jcmp_novf@0:
-   BMI   .lb_skip@2
-   JMP   .loop@0_break
-.lb_skip@2:
+   BPL   .loop@0_break
 .loop@1_continue:
    LDA   inner_flag
    SEC
@@ -483,6 +479,36 @@ target:
    ORA   __local_target__0
    BNE   .if_end@83
    JMP   inner_loop1@tail0
+.loop@0_break:
+   LDA   __zpabi_inner_loop1__b_0
+   STA   __zpabi_validate__b_0
+   LDA   #$00
+   STA   __zpabi_validate__b_1
+   STA   __zpabi_validate__c_1
+   LDA   __zpabi_inner_loop1__c_0
+   STA   __zpabi_validate__c_0
+   LDA   __zpabi_inner_loop1__d_0
+   STA   __zpabi_validate__d_0
+   LDA   #$00
+   STA   __zpabi_validate__d_1
+   STA   __zpabi_validate__e_1
+   LDA   __zpabi_inner_loop1__e_0
+   STA   __zpabi_validate__e_0
+   LDA   #$64
+   STA   __zpabi_validate__f_0
+   LDA   #$00
+   STA   __zpabi_validate__f_1
+   LDX   #$00
+   LDA   __local_target__a_0
+   JSR   validate
+   STX   __local_target__0
+   ORA   __local_target__0
+   BNE   .if_end@86
+   LDX   #$00
+   LDA   #$04
+   RTS
+.if_end@86:
+   JMP   inner_loop1@tail1
 .if_end@83:
    LDA   #$01
    STA   inner_flag
@@ -490,7 +516,7 @@ target:
    STA   __local_target__a_0
    LDA   #$00
    STA   inner_flag+1
-   BEQ   .loop@1_continue
+   JMP   .loop@1_continue
 .loop@1_break:
 .loop@2_continue:
    LDA   inner_flag
@@ -627,36 +653,6 @@ target:
    STA   inner_flag+1
    STA   __zpabi_inner_loop1__e_1
    JMP   .loop@0_continue
-.loop@0_break:
-   LDA   __zpabi_inner_loop1__b_0
-   STA   __zpabi_validate__b_0
-   LDA   #$00
-   STA   __zpabi_validate__b_1
-   STA   __zpabi_validate__c_1
-   LDA   __zpabi_inner_loop1__c_0
-   STA   __zpabi_validate__c_0
-   LDA   __zpabi_inner_loop1__d_0
-   STA   __zpabi_validate__d_0
-   LDA   #$00
-   STA   __zpabi_validate__d_1
-   STA   __zpabi_validate__e_1
-   LDA   __zpabi_inner_loop1__e_0
-   STA   __zpabi_validate__e_0
-   LDA   #$64
-   STA   __zpabi_validate__f_0
-   LDA   #$00
-   STA   __zpabi_validate__f_1
-   LDX   #$00
-   LDA   __local_target__a_0
-   JSR   validate
-   STX   __local_target__0
-   ORA   __local_target__0
-   BNE   .if_end@86
-   LDX   #$00
-   LDA   #$04
-   RTS
-.if_end@86:
-   JMP   inner_loop1@tail1
 
 target@run0:
    SUBROUTINE

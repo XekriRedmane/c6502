@@ -260,18 +260,12 @@ f10:
    AND   #$07
    BEQ   .case@1
    CMP   #$02
-   BNE   .lb_skip@2
-   JMP   .case@13
-.lb_skip@2:
+   BEQ   .case@13
    CMP   #$04
-   BNE   .lb_skip@1
-   JMP   .case@14
-.lb_skip@1:
+   BEQ   .case@14
    CMP   #$05
-   BNE   .lb_skip@0
-   JMP   .case@15
-.lb_skip@0:
-   JMP   .switch@0_break
+   BEQ   .case@15
+   BNE   .switch@0_break
 .case@1:
    LDA   z5
    STA   __local_f10__l16
@@ -283,7 +277,41 @@ f10:
    BEQ   .case@3
    CMP   #$06
    BEQ   .case@4
-   BNE   .default@10
+.default@10:
+   LDX   #$00
+   BEQ   .loop@12_continue
+.f10@rot@0:
+   LDA   g3
+   STA   __local_f10__l16
+   BNE   .carry_inc@0
+   DEC   g3+1
+.carry_inc@0:
+   DEC   g3
+   LDA   __local_f10__0
+   AND   __local_f10__l16
+   STA   __local_f10__l15
+   LDA   #$00
+   STA   __local_f10__5
+   LDX   __local_f10__0
+.loop@12_continue:
+   TXA
+   CLC
+   ADC   #$01
+   STA   __local_f10__0
+   CPX   #$02
+   BCC   .f10@rot@0
+.case@13:
+.case@14:
+.case@15:
+.switch@0_break:
+   SEC
+   LDA   #$00
+   SBC   #$01
+   LDA   #$00
+   SBC   #$00
+   LDA   #$00
+   ROL
+   RTS
 .case@3:
    LDA   ga6+2
    STA   __local_f10__2
@@ -329,41 +357,6 @@ f10:
    LDA   __local_f10__l15
    LDA   __local_f10__5
    JMP   .switch@0_break
-.default@10:
-   LDX   #$00
-   BEQ   .loop@12_continue
-.f10@rot@0:
-   LDA   g3
-   STA   __local_f10__l16
-   BNE   .carry_inc@0
-   DEC   g3+1
-.carry_inc@0:
-   DEC   g3
-   LDA   __local_f10__0
-   AND   __local_f10__l16
-   STA   __local_f10__l15
-   LDA   #$00
-   STA   __local_f10__5
-   LDX   __local_f10__0
-.loop@12_continue:
-   TXA
-   CLC
-   ADC   #$01
-   STA   __local_f10__0
-   CPX   #$02
-   BCC   .f10@rot@0
-.case@13:
-.case@14:
-.case@15:
-.switch@0_break:
-   SEC
-   LDA   #$00
-   SBC   #$01
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   ROL
-   RTS
 
 f20:
    SUBROUTINE
@@ -454,9 +447,9 @@ f20:
    STA   gs7+2
    LDA   __local_f20__0
    ORA   __local_f20__1
-   BNE   .lb_skip@3
+   BNE   .lb_skip@0
    JMP   .if_end@0
-.lb_skip@3:
+.lb_skip@0:
    LDY   #$00
    LDA   (__zpabi_f20__pp23_0),Y
    STA   HARGS

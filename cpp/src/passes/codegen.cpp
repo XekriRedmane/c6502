@@ -76,6 +76,7 @@ EmitResult optimized_text(asm_ast::Program prog, const AsmContext& ctx, const Re
   for (const auto& made : r.new_functions) {
     if (const auto it = sections.find(made.owner); it != sections.end()) {
       SectionInfo info = it->second;
+      info.merge = made.merge;
       sections[made.name] = std::move(info);
     }
   }

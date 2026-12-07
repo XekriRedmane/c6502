@@ -73,9 +73,22 @@ main:
    BVC   .jcmp_novf@0
    EOR   #$80
 .jcmp_novf@0:
-   BMI   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BMI   .main@reach@0
+.loop@0_break:
+   CPX   #$00
+   BNE   .thread@0
+   CPY   #$78
+   BEQ   .cmp_true@1
+.thread@0:
+   LDA   #$00
+   BEQ   .cmp_end@2
+.cmp_true@1:
+   LDA   #$01
+.cmp_end@2:
+   EOR   #$01
+   LDX   #$00
+   RTS
+.main@reach@0:
    LDA   #$02
    STA   __zpabi_lots_of_args__b_0
    LDA   #$03
@@ -128,17 +141,3 @@ main:
    INC   __local_main__i_1
 .lb_skip@0:
    JMP   .loop@0_start
-.loop@0_break:
-   CPX   #$00
-   BNE   .thread@0
-   CPY   #$78
-   BEQ   .cmp_true@1
-.thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@2
-.cmp_true@1:
-   LDA   #$01
-.cmp_end@2:
-   EOR   #$01
-   LDX   #$00
-   RTS

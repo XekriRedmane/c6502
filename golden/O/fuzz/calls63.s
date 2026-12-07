@@ -117,6 +117,7 @@ __local_ssum__s_1	EQU	$0211
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
 ; item f4@run0 section=.text local=true zero=false
+; item f5@str0 section=.text local=true zero=false merge=true
 ; item f2 section=.text local=false zero=false
 ; item f2@run4 section=.text local=true zero=false
 ; item f2@run3 section=.text local=true zero=false
@@ -619,8 +620,7 @@ f4:
    LDA   __zpabi_f4__p0_0
    STA   __zpabi_f5__py
    LDA   #$00
-   JSR   f5
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   JSR   f5@str0
    BCC   .if_else@4
    LDA   __local_f4__1
    CLC
@@ -689,6 +689,13 @@ f4@run0:
    ORA   g1+4
    ORA   g1+5
    ORA   g1+6
+   RTS
+
+f5@str0:
+   SUBROUTINE
+
+   JSR   f5
+   DC.B  $48, $45, $4C, $4C, $4F, $00
    RTS
 
 f2:
@@ -1132,8 +1139,7 @@ f1:
    LDA   $80
    STA   __zpabi_f5__p3_1
    LDA   $82
-   JSR   f5
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   JSR   f5@str0
    BCC   .if_else@16
    LDY   #$04
    LDA   (FP),Y

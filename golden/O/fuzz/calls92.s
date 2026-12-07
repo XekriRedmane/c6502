@@ -662,9 +662,7 @@ f1:
    BVC   .jcmp_novf@41
    EOR   #$80
 .jcmp_novf@41:
-   BMI   .lb_skip@1
-   JMP   .loop@2_break
-.lb_skip@1:
+   BPL   .loop@2_break
    SEC
    LDA   #$00
    SBC   g1
@@ -675,54 +673,6 @@ f1:
    BMI   .sx_neg@42
    LDA   #$00
    BEQ   .sx_done@43
-.sx_neg@42:
-   LDA   #$FF
-.sx_done@43:
-   STA   __local_f1__7
-   LDA   __local_f1__11
-   BEQ   .and_false@12
-   JSR   f1@run3
-   BEQ   .and_false@12
-   LDA   #$01
-   STA   __zpabi_f3__p2_0
-   LDA   #$00
-   BEQ   .and_end@13
-.and_false@12:
-   LDA   #$00
-   STA   __zpabi_f3__p2_0
-.and_end@13:
-   ORA   #$00
-   BPL   .sx_done@45
-   LDA   #$FF
-.sx_done@45:
-   STA   __zpabi_f3__p2_2
-   STA   __zpabi_f3__p2_3
-   LDA   __local_f1__py
-   STA   __zpabi_f3__p1_0
-   LDA   __local_f1__8
-   STA   __zpabi_f3__p1_1
-   LDA   __local_f1__7
-   STA   __zpabi_f3__p1_2
-   STA   __zpabi_f3__p1_3
-   STA   __zpabi_f3__p1_4
-   STA   __zpabi_f3__p1_5
-   STA   __zpabi_f3__p1_6
-   STA   __zpabi_f3__p1_7
-   LDA   #$00
-   STA   __zpabi_f3__p2_1
-   LDA   __local_f1__l1
-   JSR   f3
-   DC.B  $41, $00
-   CLC
-   ADC   __local_f1__it_0
-   CLC
-   ADC   __local_f1__l1
-   STA   __local_f1__l1
-   INC   __local_f1__it_0
-   BNE   .lb_skip@0
-   INC   __local_f1__it_1
-.lb_skip@0:
-   JMP   .loop@2_start
 .loop@2_break:
    LDA   g1
    EOR   #$FF
@@ -769,6 +719,54 @@ f1:
    LDA   #$00
    SBC   __local_f1__10
    RTS
+.sx_neg@42:
+   LDA   #$FF
+.sx_done@43:
+   STA   __local_f1__7
+   LDA   __local_f1__11
+   BEQ   .and_false@12
+   JSR   f1@run3
+   BEQ   .and_false@12
+   LDA   #$01
+   STA   __zpabi_f3__p2_0
+   LDA   #$00
+   BEQ   .and_end@13
+.and_false@12:
+   LDA   #$00
+   STA   __zpabi_f3__p2_0
+.and_end@13:
+   ORA   #$00
+   BPL   .sx_done@45
+   LDA   #$FF
+.sx_done@45:
+   STA   __zpabi_f3__p2_2
+   STA   __zpabi_f3__p2_3
+   LDA   __local_f1__py
+   STA   __zpabi_f3__p1_0
+   LDA   __local_f1__8
+   STA   __zpabi_f3__p1_1
+   LDA   __local_f1__7
+   STA   __zpabi_f3__p1_2
+   STA   __zpabi_f3__p1_3
+   STA   __zpabi_f3__p1_4
+   STA   __zpabi_f3__p1_5
+   STA   __zpabi_f3__p1_6
+   STA   __zpabi_f3__p1_7
+   LDA   #$00
+   STA   __zpabi_f3__p2_1
+   LDA   __local_f1__l1
+   JSR   f3
+   DC.B  $C1, $FF, $00
+   CLC
+   ADC   __local_f1__it_0
+   CLC
+   ADC   __local_f1__l1
+   STA   __local_f1__l1
+   INC   __local_f1__it_0
+   BNE   .lb_skip@0
+   INC   __local_f1__it_1
+.lb_skip@0:
+   JMP   .loop@2_start
 
 f1@run3:
    SUBROUTINE

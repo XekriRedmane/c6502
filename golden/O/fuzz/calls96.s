@@ -121,7 +121,7 @@ f3:
    STA   __zpabi_f4__p1_1
    LDA   #$01
    JSR   f4
-   DC.B  $7F, $05, $78, $00
+   DC.B  $C1, $FF, $00
    SEC
    RTS
 
@@ -383,7 +383,7 @@ f0:
    LDX   #$00
    LDA   #$01
    JSR   f2
-   DC.B  $00
+   DC.B  $C1, $FF, $00
    LDA   #$00
    ROL
    STA   __local_f0__compound_literal_2
@@ -436,9 +436,7 @@ f0:
    JSR   f0@run1
    LDA   __zpabi_f2__p1_1
    CMP   g0+4
-   BEQ   .lb_skip@0
-   JMP   .or_true@8
-.lb_skip@0:
+   BNE   .or_true@8
    LDA   __zpabi_f2__p1_0
    CMP   g0+3
    BNE   .or_true@8
@@ -457,31 +455,6 @@ f0:
    BMI   .sx_neg@12
    LDA   #$00
    BEQ   .sx_done@13
-.sx_neg@12:
-   LDA   #$FF
-.sx_done@13:
-   LDX   __local_f0__1
-   STX   HARGS+8
-   LDX   __local_f0__0
-   STX   HARGS+9
-   STA   HARGS+10
-   STA   HARGS+11
-   AND   #$03
-   STA   HARGS+12
-   JSR   f0@run0
-   STA   HARGS+13
-   STA   HARGS+14
-   STA   HARGS+15
-   JSR   udivmod64
-   LDA   HARGS+16
-   ORA   HARGS+17
-   ORA   HARGS+18
-   ORA   HARGS+19
-   ORA   HARGS+20
-   BNE   .or_true@8
-   LDA   #$00
-   STA   __local_f0__compound_literal_0
-   BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
    STA   __local_f0__compound_literal_0
@@ -510,6 +483,31 @@ f0:
    STA   (__local_f0__10),Y
    JSR   inline_str_ret
    RTS
+.sx_neg@12:
+   LDA   #$FF
+.sx_done@13:
+   LDX   __local_f0__1
+   STX   HARGS+8
+   LDX   __local_f0__0
+   STX   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   AND   #$03
+   STA   HARGS+12
+   JSR   f0@run0
+   STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
+   JSR   udivmod64
+   LDA   HARGS+16
+   ORA   HARGS+17
+   ORA   HARGS+18
+   ORA   HARGS+19
+   ORA   HARGS+20
+   BNE   .or_true@8
+   LDA   #$00
+   STA   __local_f0__compound_literal_0
+   JMP   .or_end@9
 
 f0@run1:
    SUBROUTINE

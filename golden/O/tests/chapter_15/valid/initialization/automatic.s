@@ -187,25 +187,22 @@ test_partial:
    STA   __local_test_partial__1
    LDA   __local_test_partial__arr+7
    CMP   #$3F
-   BEQ   .lb_skip@2
-.lb_skip@3:
-   JMP   .and_false@5
-.lb_skip@2:
+   BNE   .and_false@5
    LDA   __local_test_partial__1
    CMP   #$F0
-   BNE   .lb_skip@3
+   BNE   .and_false@5
    LDA   __local_test_partial__2
-   BNE   .lb_skip@3
+   BNE   .and_false@5
    LDA   __local_test_partial__3
-   BNE   .lb_skip@3
+   BNE   .and_false@5
    LDA   __local_test_partial__4
-   BNE   .lb_skip@3
+   BNE   .and_false@5
    LDA   __local_test_partial__5
-   BNE   .lb_skip@3
+   BNE   .and_false@5
    LDA   __local_test_partial__6
-   BNE   .lb_skip@3
+   BNE   .and_false@5
    LDA   __local_test_partial__7
-   BNE   .lb_skip@3
+   BNE   .and_false@5
    LDA   __local_test_partial__arr+8
    STA   __local_test_partial__7
    LDA   __local_test_partial__arr+9
@@ -222,27 +219,29 @@ test_partial:
    STA   __local_test_partial__1
    LDA   __local_test_partial__arr+15
    CMP   #$41
-   BEQ   .lb_skip@1
-.lb_skip@4:
-   JMP   .and_false@5
-.lb_skip@1:
+   BEQ   .test_partial@reach@0
+.and_false@5:
+   LDA   #$00
+   LDX   #$00
+   RTS
+.test_partial@reach@0:
    LDA   __local_test_partial__1
    CMP   #$32
-   BNE   .lb_skip@4
+   BNE   .and_false@5
    LDA   __local_test_partial__2
    CMP   #$C4
-   BNE   .lb_skip@4
+   BNE   .and_false@5
    LDA   __local_test_partial__3
    CMP   #$B0
-   BNE   .lb_skip@4
+   BNE   .and_false@5
    LDA   __local_test_partial__4
-   BNE   .lb_skip@4
+   BNE   .and_false@5
    LDA   __local_test_partial__5
-   BNE   .lb_skip@4
+   BNE   .and_false@5
    LDA   __local_test_partial__6
-   BNE   .lb_skip@4
+   BNE   .and_false@5
    LDA   __local_test_partial__7
-   BNE   .lb_skip@4
+   BNE   .and_false@5
    LDA   __local_test_partial__arr+17
    STA   __local_test_partial__6
    LDA   __local_test_partial__arr+18
@@ -265,9 +264,7 @@ test_partial:
    ORA   __local_test_partial__2
    ORA   __local_test_partial__1
    ORA   __local_test_partial__0
-   BEQ   .lb_skip@0
-   JMP   .and_false@5
-.lb_skip@0:
+   BNE   .and_false@5
    LDA   __local_test_partial__arr+25
    STA   __local_test_partial__6
    LDA   __local_test_partial__arr+26
@@ -290,7 +287,9 @@ test_partial:
    ORA   __local_test_partial__2
    ORA   __local_test_partial__1
    ORA   __local_test_partial__0
-   BNE   .and_false@5
+   BEQ   .lb_skip@1
+   JMP   .and_false@5
+.lb_skip@1:
    LDA   __local_test_partial__arr+33
    STA   __local_test_partial__6
    LDA   __local_test_partial__arr+34
@@ -313,12 +312,10 @@ test_partial:
    ORA   __local_test_partial__2
    ORA   __local_test_partial__1
    ORA   __local_test_partial__0
-   BNE   .and_false@5
+   BEQ   .lb_skip@0
+   JMP   .and_false@5
+.lb_skip@0:
    JMP   test_simple@tail0
-.and_false@5:
-   LDA   #$00
-   LDX   #$00
-   RTS
 
 test_non_constant:
    SUBROUTINE
@@ -507,36 +504,38 @@ test_non_constant:
    LDY   #$00
    LDA   __zpabi_test_non_constant__negative_7billion_7
    CMP   #$FF
-   BEQ   .lb_skip@5
-.lb_skip@6:
-   JMP   .and_false@15
-.lb_skip@5:
+   BNE   .and_false@15
    LDA   __zpabi_test_non_constant__negative_7billion_6
    CMP   #$FF
-   BNE   .lb_skip@6
+   BNE   .and_false@15
    LDA   __zpabi_test_non_constant__negative_7billion_5
    CMP   #$FF
-   BNE   .lb_skip@6
+   BNE   .and_false@15
    LDA   __zpabi_test_non_constant__negative_7billion_4
    CMP   #$FF
-   BNE   .lb_skip@6
+   BNE   .and_false@15
    LDA   __zpabi_test_non_constant__negative_7billion_3
    CMP   #$D6
-   BNE   .lb_skip@6
+   BNE   .and_false@15
    LDA   __zpabi_test_non_constant__negative_7billion_2
    CMP   #$46
-   BNE   .lb_skip@6
+   BNE   .and_false@15
    LDA   __zpabi_test_non_constant__negative_7billion_1
    CMP   #$D9
-   BNE   .lb_skip@6
+   BNE   .and_false@15
    LDA   __zpabi_test_non_constant__negative_7billion_0
-   BNE   .lb_skip@6
+   BNE   .and_false@15
    LDA   __local_test_non_constant__arr_15
-   BNE   .lb_skip@6
+   BNE   .and_false@15
    LDA   HARGS+11
-   BNE   .lb_skip@6
+   BNE   .and_false@15
    LDA   HARGS+10
-   BNE   .lb_skip@6
+   BEQ   .test_non_constant@reach@0
+.and_false@15:
+   TYA
+   LDX   #$00
+   RTS
+.test_non_constant@reach@0:
    LDA   HARGS+9
    BNE   .and_false@15
    LDA   HARGS+8
@@ -591,12 +590,10 @@ test_non_constant:
    CMP   #$02
    BNE   .and_false@15
    TYA
-   BNE   .and_false@15
+   BEQ   .lb_skip@2
+   JMP   .and_false@15
+.lb_skip@2:
    JMP   test_simple@tail0
-.and_false@15:
-   TYA
-   LDX   #$00
-   RTS
 
 three:
    SUBROUTINE

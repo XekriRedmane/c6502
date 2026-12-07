@@ -64,7 +64,7 @@ unsigned char f0(const char *ps [[c6502::inline_string]], unsigned long p0, sign
     return ((l3) || (((32767) % ((l0) | 1))));
 }
 int main(void) {
-    long r = (long)f0("HELLO", 121, 67);
+    long r = (long)f0("A", 121, 67);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));
 }

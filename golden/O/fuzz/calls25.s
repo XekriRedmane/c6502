@@ -53,6 +53,7 @@ __local_f2__0	EQU	$8C
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
+; item ssum@str0 section=.text local=true zero=false merge=true
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g0 size=1 at=auto def=true init=$4E weight=53
@@ -798,8 +799,7 @@ f1:
    ROL
    STA   $C2
    LDA   g0
-   JSR   ssum
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   JSR   ssum@str0
    STA   $C1
    STX   $C0
    LDA   #$FF
@@ -913,9 +913,7 @@ f1:
    BVC   .jcmp_novf@28
    EOR   #$80
 .jcmp_novf@28:
-   BMI   .lb_skip@1
-   JMP   .loop@2_break
-.lb_skip@1:
+   BPL   .loop@2_break
    LDA   $C3
    SEC
    SBC   $C7
@@ -942,6 +940,65 @@ f1:
    BMI   .sx_neg@30
    LDA   #$00
    BEQ   .sx_done@31
+.loop@2_break:
+   LDA   #$64
+   SEC
+   SBC   $C7
+   LDX   #$00
+
+   ; epilogue
+   PHA
+   TXA
+   PHA
+   LDY   #$01
+   LDA   (FP),Y
+   STA   $C0
+   INY
+   LDA   (FP),Y
+   STA   $C1
+   INY
+   LDA   (FP),Y
+   STA   $C2
+   INY
+   LDA   (FP),Y
+   STA   $C3
+   INY
+   LDA   (FP),Y
+   STA   $C4
+   INY
+   LDA   (FP),Y
+   STA   $C5
+   INY
+   LDA   (FP),Y
+   STA   $C6
+   INY
+   LDA   (FP),Y
+   STA   $C7
+   INY
+   LDA   (FP),Y
+   STA   $C8
+   INY
+   LDA   (FP),Y
+   STA   $C9
+   CLC
+   LDA   FP
+   ADC   #$0E
+   STA   SSP
+   LDA   FP+1
+   ADC   #$00
+   STA   SSP+1
+   LDY   #$0D
+   LDA   (FP),Y
+   TAX
+   INY
+   LDA   (FP),Y
+   STA   FP+1
+   TXA
+   STA   FP
+   PLA
+   TAX
+   PLA
+   RTS
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:
@@ -1014,64 +1071,12 @@ f1:
    INC   $C0
 .lb_skip@0:
    JMP   .loop@2_start
-.loop@2_break:
-   LDA   #$64
-   SEC
-   SBC   $C7
-   LDX   #$00
 
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   INY
-   LDA   (FP),Y
-   STA   $C2
-   INY
-   LDA   (FP),Y
-   STA   $C3
-   INY
-   LDA   (FP),Y
-   STA   $C4
-   INY
-   LDA   (FP),Y
-   STA   $C5
-   INY
-   LDA   (FP),Y
-   STA   $C6
-   INY
-   LDA   (FP),Y
-   STA   $C7
-   INY
-   LDA   (FP),Y
-   STA   $C8
-   INY
-   LDA   (FP),Y
-   STA   $C9
-   CLC
-   LDA   FP
-   ADC   #$0E
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$0D
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
+ssum@str0:
+   SUBROUTINE
+
+   JSR   ssum
+   DC.B  $48, $45, $4C, $4C, $4F, $00
    RTS
 
 main:
@@ -1152,8 +1157,7 @@ main:
    INC   $C4
 .carry_inc@2:
    LDA   #$03
-   JSR   ssum
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   JSR   ssum@str0
    STA   $C1
    STX   $C0
    LDA   $C2

@@ -492,7 +492,7 @@ main:
    STA   __zpabi_f0__p0_3
    LDY   #$43
    JSR   f0
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   DC.B  $41, $00
    STA   __local_main__1
    LDA   g0
    EOR   g1

@@ -119,9 +119,15 @@ test_simple:
    BVC   .jcmp_novf@0
    EOR   #$80
 .jcmp_novf@0:
-   BMI   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BMI   .test_simple@reach@0
+.loop@0_break:
+   JMP   test_simple@tail0
+.loop@1_break:
+   INC   __local_test_simple__i_0
+   BNE   .loop@0_start
+   INC   __local_test_simple__i_1
+   JMP   .loop@0_start
+.test_simple@reach@0:
    LDA   #>__local_test_simple__arr
    STA   __local_test_simple__8
    LDA   __local_test_simple__i_0
@@ -203,14 +209,6 @@ test_simple:
    BNE   .loop@1_start
    INC   __local_test_simple__j_1
    JMP   .loop@1_start
-.loop@1_break:
-   INC   __local_test_simple__i_0
-   BNE   .lb_skip@0
-   INC   __local_test_simple__i_1
-.lb_skip@0:
-   JMP   .loop@0_start
-.loop@0_break:
-   JMP   test_simple@tail0
 
 test_simple@tail1:
    SUBROUTINE
@@ -297,9 +295,7 @@ test_partial:
    BVC   .jcmp_novf@3
    EOR   #$80
 .jcmp_novf@3:
-   BMI   .lb_skip@6
-   JMP   .loop@2_break
-.lb_skip@6:
+   BPL   .loop@2_break
    LDA   #>__local_test_partial__first_half_only
    STA   __local_test_partial__8
    LDA   __local_test_partial__i_0
@@ -330,9 +326,20 @@ test_partial:
    BVC   .jcmp_novf@4
    EOR   #$80
 .jcmp_novf@4:
-   BMI   .lb_skip@5
-   JMP   .loop@3_break
-.lb_skip@5:
+   BMI   .test_partial@reach@0
+.loop@3_break:
+   INC   __local_test_partial__i_0
+   BNE   .loop@2_start
+   INC   __local_test_partial__i_1
+   JMP   .loop@2_start
+.loop@4_break:
+   INC   __local_test_partial__j
+   BNE   .loop@3_start
+   INX
+   JMP   .loop@3_start
+.loop@2_break:
+   JMP   test_simple@tail0
+.test_partial@reach@0:
    LDA   __local_test_partial__j
    ASL
    ASL
@@ -402,6 +409,16 @@ test_partial:
    ORA   __local_test_partial__0
    BEQ   .if_end@7
    JMP   test_simple@tail1
+.if_end@10:
+   INC   __local_test_partial__expected_0
+   BNE   .inc_done@3
+   INC   __local_test_partial__expected_1
+.inc_done@3:
+.if_end@7:
+   INC   __local_test_partial__k_0
+   BNE   .loop@4_start
+   INC   __local_test_partial__k_1
+   JMP   .loop@4_start
 .if_else@8:
    LDA   __local_test_partial__0
    CMP   __local_test_partial__expected_1
@@ -413,31 +430,6 @@ test_partial:
    LDX   #$00
    TXA
    RTS
-.if_end@10:
-   INC   __local_test_partial__expected_0
-   BNE   .inc_done@3
-   INC   __local_test_partial__expected_1
-.inc_done@3:
-.if_end@7:
-   INC   __local_test_partial__k_0
-   BNE   .lb_skip@2
-   INC   __local_test_partial__k_1
-.lb_skip@2:
-   JMP   .loop@4_start
-.loop@4_break:
-   INC   __local_test_partial__j
-   BNE   .lb_skip@3
-   INX
-.lb_skip@3:
-   JMP   .loop@3_start
-.loop@3_break:
-   INC   __local_test_partial__i_0
-   BNE   .lb_skip@4
-   INC   __local_test_partial__i_1
-.lb_skip@4:
-   JMP   .loop@2_start
-.loop@2_break:
-   JMP   test_simple@tail0
 
 test_non_constant_and_type_conversion:
    SUBROUTINE
@@ -555,25 +547,25 @@ test_non_constant_and_type_conversion:
    STA   __local_test_non_constant_and_type_conversion__1
    LDA   __local_test_non_constant_and_type_conversion__arr+7
    CMP   #$40
-   BEQ   .lb_skip@8
-.lb_skip@9:
+   BEQ   .lb_skip@1
+.lb_skip@2:
    JMP   .test_non_constant_and_type_conversion@jthread@1
-.lb_skip@8:
+.lb_skip@1:
    LDA   __local_test_non_constant_and_type_conversion__1
    CMP   #$59
-   BNE   .lb_skip@9
+   BNE   .lb_skip@2
    LDA   __local_test_non_constant_and_type_conversion__2
-   BNE   .lb_skip@9
+   BNE   .lb_skip@2
    LDA   __local_test_non_constant_and_type_conversion__3
-   BNE   .lb_skip@9
+   BNE   .lb_skip@2
    LDA   __local_test_non_constant_and_type_conversion__4
-   BNE   .lb_skip@9
+   BNE   .lb_skip@2
    LDA   __local_test_non_constant_and_type_conversion__5
-   BNE   .lb_skip@9
+   BNE   .lb_skip@2
    LDA   __local_test_non_constant_and_type_conversion__6
-   BNE   .lb_skip@9
+   BNE   .lb_skip@2
    LDA   __local_test_non_constant_and_type_conversion__7
-   BNE   .lb_skip@9
+   BNE   .lb_skip@2
    LDA   __local_test_non_constant_and_type_conversion__arr+8
    STA   __local_test_non_constant_and_type_conversion__7
    LDA   __local_test_non_constant_and_type_conversion__arr+9
@@ -663,9 +655,9 @@ test_non_constant_and_type_conversion:
    ORA   __local_test_non_constant_and_type_conversion__2
    ORA   __local_test_non_constant_and_type_conversion__1
    ORA   __local_test_non_constant_and_type_conversion__0
-   BEQ   .lb_skip@7
+   BEQ   .lb_skip@0
    JMP   .test_non_constant_and_type_conversion@jthread@3
-.lb_skip@7:
+.lb_skip@0:
    LDA   __local_test_non_constant_and_type_conversion__arr+33
    STA   __local_test_non_constant_and_type_conversion__6
    LDA   __local_test_non_constant_and_type_conversion__arr+34

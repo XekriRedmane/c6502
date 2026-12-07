@@ -374,9 +374,51 @@ f4:
    BVC   .jcmp_novf@19
    EOR   #$80
 .jcmp_novf@19:
-   BMI   .lb_skip@1
-   JMP   .loop@1_break
-.lb_skip@1:
+   BMI   .f4@reach@0
+.loop@1_break:
+   LDA   g0
+   CLC
+   ADC   __local_f4__l0_0
+   STA   g0
+   LDA   g0+1
+   ADC   __local_f4__l0_1
+   STA   g0+1
+   BCC   .carry_inc@0
+   INC   g0+2
+   BNE   .carry_inc@0
+   INC   g0+3
+.carry_inc@0:
+   LDA   #$01
+   ORA   __zpabi_f4__p1_0
+   STA   __local_f4__2
+   LDA   __zpabi_f4__p2_1
+   BMI   .sx_neg@25
+   LDA   #$00
+   BEQ   .sx_done@26
+.sx_neg@25:
+   LDA   #$FF
+.sx_done@26:
+   STA   __local_f4__1
+   STA   __zpabi_f5__p3_0
+   LDA   __zpabi_f4__p2_0
+   SEC
+   SBC   g0
+   LDA   __zpabi_f4__p2_1
+   SBC   g0+1
+   LDA   __local_f4__1
+   SBC   g0+2
+   LDA   __zpabi_f5__p3_0
+   SBC   g0+3
+   LDA   #$00
+   ROL
+   CLC
+   ADC   __local_f4__2
+   BCC   .carry_inc@1
+   INC   __local_f4__9
+.carry_inc@1:
+   LDX   __local_f4__9
+   RTS
+.f4@reach@0:
    LDA   #$03
    SEC
    SBC   __local_f4__l0_0
@@ -477,49 +519,6 @@ f4:
    INC   __local_f4__it_1
 .lb_skip@0:
    JMP   .loop@1_start
-.loop@1_break:
-   LDA   g0
-   CLC
-   ADC   __local_f4__l0_0
-   STA   g0
-   LDA   g0+1
-   ADC   __local_f4__l0_1
-   STA   g0+1
-   BCC   .carry_inc@0
-   INC   g0+2
-   BNE   .carry_inc@0
-   INC   g0+3
-.carry_inc@0:
-   LDA   #$01
-   ORA   __zpabi_f4__p1_0
-   STA   __local_f4__2
-   LDA   __zpabi_f4__p2_1
-   BMI   .sx_neg@25
-   LDA   #$00
-   BEQ   .sx_done@26
-.sx_neg@25:
-   LDA   #$FF
-.sx_done@26:
-   STA   __local_f4__1
-   STA   __zpabi_f5__p3_0
-   LDA   __zpabi_f4__p2_0
-   SEC
-   SBC   g0
-   LDA   __zpabi_f4__p2_1
-   SBC   g0+1
-   LDA   __local_f4__1
-   SBC   g0+2
-   LDA   __zpabi_f5__p3_0
-   SBC   g0+3
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f4__2
-   BCC   .carry_inc@1
-   INC   __local_f4__9
-.carry_inc@1:
-   LDX   __local_f4__9
-   RTS
 
 f4@run0:
    SUBROUTINE
@@ -679,9 +678,9 @@ f3:
    BVC   .jcmp_novf@45
    EOR   #$80
 .jcmp_novf@45:
-   BMI   .lb_skip@3
+   BMI   .lb_skip@2
    JMP   .loop@2_break
-.lb_skip@3:
+.lb_skip@2:
    LDA   __local_f3__l3_0
    EOR   __local_f3__19
    STA   __zpabi_f5__p2_0
@@ -777,9 +776,9 @@ f3:
    SBC   #$10
    STA   __local_f3__l3_5
    INC   __local_f3__it_0
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    INC   __local_f3__it_1
-.lb_skip@2:
+.lb_skip@1:
    JMP   .loop@2_start
 .loop@2_break:
    LDA   g0

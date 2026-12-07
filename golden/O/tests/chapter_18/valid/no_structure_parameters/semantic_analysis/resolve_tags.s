@@ -229,12 +229,12 @@ test_for_loop:
    LDA   #$00
    STA   __local_test_for_loop__loop_struct_1
 .loop@0_start:
-   BPL   .lb_skip@0
-.lb_skip@1:
-   JMP   .loop@0_break
-.lb_skip@0:
+   BPL   .test_for_loop@reach@0
+.loop@0_break:
+   JMP   test_var_declaration@tail0
+.test_for_loop@reach@0:
    ORA   __local_test_for_loop__loop_struct_0
-   BEQ   .lb_skip@1
+   BEQ   .loop@0_break
    LDA   @17.loop_body_struct
    STA   HARGS
    LDA   @17.loop_body_struct+1
@@ -331,8 +331,6 @@ test_for_loop:
 .carry_inc@0:
    LDA   __local_test_for_loop__loop_struct_1
    JMP   .loop@0_start
-.loop@0_break:
-   JMP   test_var_declaration@tail0
 
 test_cast:
    SUBROUTINE

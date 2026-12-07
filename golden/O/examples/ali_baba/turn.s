@@ -525,9 +525,10 @@ run_chain:
 
 .loop@0_continue:
    CMP   #$3B
-   BCC   .lb_skip@0
-   JMP   .jtdef@0
-.lb_skip@0:
+   BCC   .run_chain@reach@0
+.jtdef@0:
+   RTS
+.run_chain@reach@0:
    ASL
    TAY
    LDA   #>(.loop@0_continue-1)
@@ -603,8 +604,6 @@ run_chain:
    PLA
    PLA
    JMP   .case@5
-.jtdef@0:
-   RTS
 .case@2:
    LDA   #$01
    STA   TURN_ACTIVE
@@ -838,11 +837,11 @@ move_loop:
    BNE   .if_end@41
    JSR   commit_move
    JSR   check_threats_here
-   BNE   .lb_skip@1
+   BNE   .lb_skip@0
    LDA   #$00
    STA   MOVE_POINTS
    STA   TURN_ACTIVE
-.lb_skip@1:
+.lb_skip@0:
    JMP   .loop@61_start
 .if_end@41:
    TXA

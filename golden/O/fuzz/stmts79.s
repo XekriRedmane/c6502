@@ -396,9 +396,7 @@ main:
 .loop@1_start:
    LDA   __local_main__i22
    CMP   #$02
-   BCC   .lb_skip@0
-   JMP   .loop@1_break
-.lb_skip@0:
+   BCS   .loop@1_break
    LDY   #$00
    LDA   (gp5),Y
    STA   __local_main__3
@@ -408,6 +406,14 @@ main:
    BMI   .sx_neg@16
    LDA   #$00
    BEQ   .sx_done@17
+.loop@1_break:
+   JSR   fin0
+   JSR   fin1
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
@@ -504,14 +510,6 @@ main:
 .loop@1_continue:
    INC   __local_main__i22
    JMP   .loop@1_start
-.loop@1_break:
-   JSR   fin0
-   JSR   fin1
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 acc:
    DS.B  2

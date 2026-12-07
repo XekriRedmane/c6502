@@ -305,6 +305,33 @@ f0:
    BMI   .sx_neg@27
    LDA   #$00
    BEQ   .sx_done@28
+.loop@2_break:
+   LDA   __local_f0__l0_0
+   EOR   __local_f0__p0_0
+   STA   __local_f0__it_1
+   LDA   __local_f0__l0_1
+   EOR   __local_f0__p0_1
+   STA   __zpabi_f1__p0_0
+   LDA   g0
+   BEQ   .and_false@0
+   LDA   #$01
+   STA   __zpabi_f1__p0_2
+   BNE   .and_end@1
+.and_false@0:
+   LDA   #$00
+   STA   __zpabi_f1__p0_2
+.and_end@1:
+   LDA   __local_f0__it_1
+   CLC
+   ADC   __zpabi_f1__p0_2
+   STA   HARGS+8
+   LDA   __zpabi_f1__p0_0
+   ADC   #$00
+   STA   HARGS+9
+   LDA   #$00
+   STA   HARGS+10
+   STA   HARGS+11
+   RTS
 .sx_neg@27:
    LDA   #$FF
 .sx_done@28:
@@ -341,33 +368,6 @@ f0:
    INC   __local_f0__it_1
 .lb_skip@0:
    JMP   .loop@2_start
-.loop@2_break:
-   LDA   __local_f0__l0_0
-   EOR   __local_f0__p0_0
-   STA   __local_f0__it_1
-   LDA   __local_f0__l0_1
-   EOR   __local_f0__p0_1
-   STA   __zpabi_f1__p0_0
-   LDA   g0
-   BEQ   .and_false@0
-   LDA   #$01
-   STA   __zpabi_f1__p0_2
-   BNE   .and_end@1
-.and_false@0:
-   LDA   #$00
-   STA   __zpabi_f1__p0_2
-.and_end@1:
-   LDA   __local_f0__it_1
-   CLC
-   ADC   __zpabi_f1__p0_2
-   STA   HARGS+8
-   LDA   __zpabi_f1__p0_0
-   ADC   #$00
-   STA   HARGS+9
-   LDA   #$00
-   STA   HARGS+10
-   STA   HARGS+11
-   RTS
 
 main:
    SUBROUTINE

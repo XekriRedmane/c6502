@@ -29,9 +29,7 @@ main:
    BVC   .jcmp_novf@0
    EOR   #$80
 .jcmp_novf@0:
-   BMI   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BPL   .loop@0_break
    LDA   #$00
    STA   __local_main__autom_1
    STA   __local_main__autom_3
@@ -79,6 +77,16 @@ main:
    LDX   #$00
    LDA   #$01
    RTS
+.if_end@6:
+.if_end@0:
+   INY
+   BNE   .loop@0_start
+   INX
+   JMP   .loop@0_start
+.loop@0_break:
+   LDX   #$00
+   TXA
+   RTS
 .if_end@3:
    LDA   __local_main__autom_1
    BNE   .main@jthread@1
@@ -93,17 +101,6 @@ main:
 .main@jthread@1:
    LDX   #$00
    LDA   #$02
-   RTS
-.if_end@6:
-.if_end@0:
-   INY
-   BNE   .lb_skip@0
-   INX
-.lb_skip@0:
-   JMP   .loop@0_start
-.loop@0_break:
-   LDX   #$00
-   TXA
    RTS
 
 @2.stat:

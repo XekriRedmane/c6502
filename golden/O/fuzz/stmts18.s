@@ -765,23 +765,28 @@ main:
    CMP   #$04
    BEQ   .case@12
    CMP   #$06
-   BNE   .lb_skip@3
-   JMP   .case@14
-.lb_skip@3:
+   BEQ   .case@14
    CMP   #$07
-   BNE   .lb_skip@2
-   JMP   .case@15
-.lb_skip@2:
-   JMP   .default@16
+   BEQ   .case@15
+.case@14:
+.case@15:
+.default@16:
+.switch@11_break:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .case@12:
    LDA   #$00
    STA   __local_main__i38
 .loop@13_start:
    LDA   __local_main__i38
    CMP   #$02
-   BCC   .lb_skip@1
-   JMP   .switch@11_break
-.lb_skip@1:
+   BCS   .switch@11_break
    LDA   g3
    EOR   z4
    STA   __local_main__3
@@ -861,18 +866,6 @@ main:
    STA   (gp10),Y
    INC   __local_main__i38
    JMP   .loop@13_start
-.case@14:
-.case@15:
-.default@16:
-.switch@11_break:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 main@run6:
    SUBROUTINE

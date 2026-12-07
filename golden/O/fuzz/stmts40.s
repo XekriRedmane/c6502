@@ -574,17 +574,54 @@ main:
    LDA   __local_main__0
    AND   #$07
    CMP   #$01
-   BEQ   .lb_skip@0
+   BEQ   .switch@12_break
    CMP   #$03
    BEQ   .case@14
    CMP   #$04
    BEQ   .case@15
    CMP   #$07
-   BNE   .lb_skip@1
-   JMP   .case@16
-.lb_skip@1:
-.lb_skip@0:
-   JMP   .switch@12_break
+   BEQ   .case@16
+   BNE   .switch@12_break
+.if_else@8:
+   LDA   __local_main__l22
+   STA   gs7+1
+   BMI   .sx_neg@12
+   LDA   #$00
+   BEQ   .sx_done@13
+.sx_neg@12:
+   LDA   #$FF
+.sx_done@13:
+   STA   gs7+2
+   STA   gs7+3
+   STA   gs7+4
+.if_end@7:
+   LDA   g1
+   BNE   .carry_inc@2
+   DEC   g1+1
+.carry_inc@2:
+   DEC   g1
+   LDA   g1
+   CLC
+   ADC   #$7F
+   STA   __zpabi_mix__v_0
+   LDA   g1+1
+   ADC   #$00
+   ORA   __zpabi_mix__v_0
+   BEQ   .if_end@9
+   JSR   f10
+   STA   __local_main__l22
+.if_end@9:
+.if_else@6:
+.case@16:
+.switch@12_break:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .case@14:
 .case@15:
    LDA   gs7+1
@@ -631,49 +668,11 @@ main:
    ORA   g3+1
    ORA   g3+2
    ORA   g3+3
-   BEQ   .if_else@8
+   BNE   .lb_skip@0
+   JMP   .if_else@8
+.lb_skip@0:
    JSR   f10
    JMP   .if_end@7
-.if_else@8:
-   LDA   __local_main__l22
-   STA   gs7+1
-   BMI   .sx_neg@12
-   LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
-   LDA   #$FF
-.sx_done@13:
-   STA   gs7+2
-   STA   gs7+3
-   STA   gs7+4
-.if_end@7:
-   LDA   g1
-   BNE   .carry_inc@2
-   DEC   g1+1
-.carry_inc@2:
-   DEC   g1
-   LDA   g1
-   CLC
-   ADC   #$7F
-   STA   __zpabi_mix__v_0
-   LDA   g1+1
-   ADC   #$00
-   ORA   __zpabi_mix__v_0
-   BEQ   .if_end@9
-   JSR   f10
-   STA   __local_main__l22
-.if_end@9:
-.if_else@6:
-.case@16:
-.switch@12_break:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 acc:
    DS.B  2

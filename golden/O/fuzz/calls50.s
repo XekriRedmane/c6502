@@ -466,9 +466,7 @@ f2:
    BVC   .jcmp_novf@26
    EOR   #$80
 .jcmp_novf@26:
-   BMI   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BPL   .loop@0_break
    LDA   __zpabi_f4__p3_1
    BNE   .thread@0
    LDA   __zpabi_f4__p3_0
@@ -477,6 +475,39 @@ f2:
 .thread@0:
    LDA   #$00
    BEQ   .cmp_end@28
+.sx_neg@40:
+   LDA   #$FF
+.sx_done@41:
+   STA   __zpabi_f4__p2_0
+   LDA   __local_f2__1
+   CLC
+   ADC   __local_f2__it_0
+   STA   __local_f2__1
+   LDA   __zpabi_f4__p2_0
+   ADC   __local_f2__it_1
+   STA   __zpabi_f4__p2_0
+   LDA   __zpabi_f4__p3_0
+   CLC
+   ADC   __local_f2__1
+   STA   __zpabi_f4__p3_0
+   LDA   __zpabi_f4__p3_1
+   ADC   __zpabi_f4__p2_0
+   STA   __zpabi_f4__p3_1
+   INC   __local_f2__it_0
+   BNE   .loop@0_start
+   INC   __local_f2__it_1
+   JMP   .loop@0_start
+.loop@0_break:
+   LDA   __zpabi_f4__p3_0
+   CLC
+   ADC   __local_f2__box4
+   CLC
+   ADC   g1
+   STA   g1
+   LDA   g0
+   SEC
+   SBC   __local_f2__10
+   RTS
 .cmp_true@27:
    LDA   #$01
 .cmp_end@28:
@@ -544,43 +575,11 @@ f2:
    JSR   f4
    STA   __local_f2__1
    ORA   #$00
-   BMI   .sx_neg@40
-   LDA   #$00
-   BEQ   .sx_done@41
-.sx_neg@40:
-   LDA   #$FF
-.sx_done@41:
-   STA   __zpabi_f4__p2_0
-   LDA   __local_f2__1
-   CLC
-   ADC   __local_f2__it_0
-   STA   __local_f2__1
-   LDA   __zpabi_f4__p2_0
-   ADC   __local_f2__it_1
-   STA   __zpabi_f4__p2_0
-   LDA   __zpabi_f4__p3_0
-   CLC
-   ADC   __local_f2__1
-   STA   __zpabi_f4__p3_0
-   LDA   __zpabi_f4__p3_1
-   ADC   __zpabi_f4__p2_0
-   STA   __zpabi_f4__p3_1
-   INC   __local_f2__it_0
-   BNE   .lb_skip@0
-   INC   __local_f2__it_1
+   BPL   .lb_skip@0
+   JMP   .sx_neg@40
 .lb_skip@0:
-   JMP   .loop@0_start
-.loop@0_break:
-   LDA   __zpabi_f4__p3_0
-   CLC
-   ADC   __local_f2__box4
-   CLC
-   ADC   g1
-   STA   g1
-   LDA   g0
-   SEC
-   SBC   __local_f2__10
-   RTS
+   LDA   #$00
+   JMP   .sx_done@41
 
 f2@run0:
    SUBROUTINE

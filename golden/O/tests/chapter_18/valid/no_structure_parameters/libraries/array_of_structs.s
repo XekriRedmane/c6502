@@ -39,9 +39,7 @@ validate_struct_array:
    BVC   .jcmp_novf@0
    EOR   #$80
 .jcmp_novf@0:
-   BMI   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BPL   .loop@0_break
    LDA   __local_validate_struct_array__i_0
    ASL
    STA   __local_validate_struct_array__2
@@ -84,6 +82,15 @@ validate_struct_array:
 .jcmp_skip@1:
    LDX   #$00
    TXA
+   RTS
+.if_end@3:
+   INC   __local_validate_struct_array__i_0
+   BNE   .loop@0_start
+   INC   __local_validate_struct_array__i_1
+   JMP   .loop@0_start
+.loop@0_break:
+   LDX   #$00
+   LDA   #$01
    RTS
 .if_end@0:
    LDY   #$01
@@ -157,18 +164,10 @@ validate_struct_array:
    BNE   .jcmp_skip@6
    LDA   __local_validate_struct_array__2
    CMP   __local_validate_struct_array__1
-   BEQ   .if_end@3
+   BNE   .lb_skip@0
+   JMP   .if_end@3
+.lb_skip@0:
 .jcmp_skip@6:
    LDX   #$00
    TXA
-   RTS
-.if_end@3:
-   INC   __local_validate_struct_array__i_0
-   BNE   .lb_skip@0
-   INC   __local_validate_struct_array__i_1
-.lb_skip@0:
-   JMP   .loop@0_start
-.loop@0_break:
-   LDX   #$00
-   LDA   #$01
    RTS

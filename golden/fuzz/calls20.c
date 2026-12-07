@@ -16,7 +16,7 @@ bool f3(int * pp, unsigned char p0, register unsigned int p1, unsigned int p2) {
 }
 static unsigned long f2(register unsigned _BitInt(6) p0, unsigned char p1) {
     int l0 = (((~p1)) / ((p0) | 1));
-    l0 += ssum("", (unsigned char)(((32767) % ((p1) | 1)))) ^ sfwd((unsigned char)(((g1) + (p0))), "\x7F\x05x");
+    l0 += ssum("ab cd ef gh", (unsigned char)(((32767) % ((p1) | 1)))) ^ sfwd((unsigned char)(((g1) + (p0))), "\x7F\x05x");
     int box3 = (int)(l0);
     l0 ^= f3(&box3, 100, ((p0) / ((2) | 1)), ((l0) < (p0)));
     l0 += box3;
@@ -25,7 +25,7 @@ static unsigned long f2(register unsigned _BitInt(6) p0, unsigned char p1) {
 [[c6502::return_bool_in_carry]] bool f1(unsigned int p0, register unsigned int p1, unsigned long p2) {
     unsigned _BitInt(6) l0 = ((((unsigned _BitInt(6))(p2))) >> ((((unsigned long)(3))) & 7));
     int l1 = ((long)(100));
-    l0 += ssum("\xC1\xFF", (unsigned char)((!g1))) ^ sfwd((unsigned char)(7), "");
+    l0 += ssum("ab cd ef gh", (unsigned char)((!g1))) ^ sfwd((unsigned char)(7), "ab cd ef gh");
     l1 ^= f2(((g1) && (p0)), g1);
     g1 += l1;
     int box3 = (int)(l0);

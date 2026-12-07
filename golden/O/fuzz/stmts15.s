@@ -429,9 +429,22 @@ main:
    JSR   f13@run4
    STA   __local_main__l18
    STA   gs7+3
-   BNE   .lb_skip@0
-   JMP   .if_else@5
-.lb_skip@0:
+   BNE   .main@reach@0
+.if_else@5:
+   JSR   f13
+   JSR   main@run2
+.if_end@4:
+   JSR   fin0@run1
+   INC   z5
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
+.main@reach@0:
    CLC
    ADC   __local_main__l18
    JSR   f13@run4
@@ -494,20 +507,6 @@ main:
    STA   __zpabi_mix__v_0
    JSR   mix
    JMP   .if_end@4
-.if_else@5:
-   JSR   f13
-   JSR   main@run2
-.if_end@4:
-   JSR   fin0@run1
-   INC   z5
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 main@run2:
    SUBROUTINE

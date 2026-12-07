@@ -264,7 +264,7 @@ f9:
    DEC   g2
    LDA   g2
    AND   #$07
-   BEQ   .lb_skip@0
+   BEQ   .switch@0_break
    CMP   #$03
    BNE   .default@3
    LDA   gs7+2
@@ -272,31 +272,7 @@ f9:
    STA   __zpabi_mix__v_0
    LDA   gs7+3
    JSR   fin0@run3
-.lb_skip@0:
    JMP   .switch@0_break
-.default@3:
-   LDA   gs7+2
-   STA   __local_f9__0
-   LDA   gs7+3
-   LSR
-   ROR   __local_f9__0
-   LDA   #$00
-   ROR
-   STA   gs7+2
-   LDX   __local_f9__0
-   STX   gs7+3
-   AND   #$07
-   CMP   #$02
-   BNE   .default@9
-   JSR   f9@run2
-   LDA   #$0F
-   LDY   #$00
-   STA   (DPTR),Y
-   JSR   f9@run2
-   LDA   #$00
-   LDY   #$00
-   STA   (DPTR),Y
-   JMP   .switch@7_break
 .default@9:
    DEC   z4
    LDA   z4
@@ -328,6 +304,29 @@ f9:
    TAX
    LDA   __local_f9__l13
    RTS
+.default@3:
+   LDA   gs7+2
+   STA   __local_f9__0
+   LDA   gs7+3
+   LSR
+   ROR   __local_f9__0
+   LDA   #$00
+   ROR
+   STA   gs7+2
+   LDX   __local_f9__0
+   STX   gs7+3
+   AND   #$07
+   CMP   #$02
+   BNE   .default@9
+   JSR   f9@run2
+   LDA   #$0F
+   LDY   #$00
+   STA   (DPTR),Y
+   JSR   f9@run2
+   LDA   #$00
+   LDY   #$00
+   STA   (DPTR),Y
+   JMP   .switch@7_break
 
 f9@run2:
    SUBROUTINE

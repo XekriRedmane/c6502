@@ -460,9 +460,9 @@ f0:
    BVC   .jcmp_novf@11
    EOR   #$80
 .jcmp_novf@11:
-   BMI   .lb_skip@3
+   BMI   .lb_skip@1
    JMP   .loop@0_break
-.lb_skip@3:
+.lb_skip@1:
    LDA   g1
    STA   $88
    LDA   #$00
@@ -564,44 +564,6 @@ f0:
    INC   $C0
 .lb_skip@0:
    JMP   .loop@0_start
-.loop@0_break:
-   LDA   g1
-   CLC
-   ADC   $C5
-   STA   g1
-   LDA   #$00
-   STA   $C1
-   LDY   #$00
-   STY   $C0
-.loop@1_start:
-   LDA   $C1
-   SEC
-   SBC   #$03
-   LDA   $C0
-   SBC   #$00
-   BVC   .jcmp_novf@20
-   EOR   #$80
-.jcmp_novf@20:
-   BMI   .lb_skip@2
-   JMP   .loop@1_break
-.lb_skip@2:
-   LDA   $C5
-   STA   __zpabi_f1__p0_0
-   LDA   $C4
-   STA   __zpabi_f1__p0_1
-   LDA   #$01
-   STA   __zpabi_f1__p1_0
-   LDA   #$00
-   STA   __zpabi_f1__p1_1
-   LDX   #$7F
-   LDA   #$FF
-   JSR   f1
-   STA   $88
-   STX   $87
-   TXA
-   BMI   .sx_neg@21
-   LDA   #$00
-   BEQ   .sx_done@22
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
@@ -625,6 +587,42 @@ f0:
    BMI   .sx_neg@23
    LDA   #$00
    BEQ   .sx_done@24
+.loop@0_break:
+   LDA   g1
+   CLC
+   ADC   $C5
+   STA   g1
+   LDA   #$00
+   STA   $C1
+   LDY   #$00
+   STY   $C0
+.loop@1_start:
+   LDA   $C1
+   SEC
+   SBC   #$03
+   LDA   $C0
+   SBC   #$00
+   BVC   .jcmp_novf@20
+   EOR   #$80
+.jcmp_novf@20:
+   BPL   .loop@1_break
+   LDA   $C5
+   STA   __zpabi_f1__p0_0
+   LDA   $C4
+   STA   __zpabi_f1__p0_1
+   LDA   #$01
+   STA   __zpabi_f1__p1_0
+   LDA   #$00
+   STA   __zpabi_f1__p1_1
+   LDX   #$7F
+   LDA   #$FF
+   JSR   f1
+   STA   $88
+   STX   $87
+   TXA
+   BMI   .sx_neg@21
+   LDA   #$00
+   BEQ   .sx_done@22
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
@@ -657,9 +655,8 @@ f0:
    ADC   $84
    STA   $C2
    INC   $C1
-   BNE   .lb_skip@1
+   BNE   .loop@1_start
    INC   $C0
-.lb_skip@1:
    JMP   .loop@1_start
 .loop@1_break:
    LDA   g1

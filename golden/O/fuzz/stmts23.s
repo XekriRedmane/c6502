@@ -348,9 +348,7 @@ f16:
    STA   __local_f16__l21
    AND   #$07
    CMP   #$03
-   BNE   .lb_skip@0
-   JMP   .switch@0_break
-.lb_skip@0:
+   BEQ   .switch@0_break
    CMP   #$05
    BEQ   .case@2
    CMP   #$06
@@ -361,27 +359,6 @@ f16:
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
-.sx_neg@14:
-   LDA   #$FF
-.sx_done@15:
-   STA   __local_f16__2
-   LDY   #$00
-   LDA   (__zpabi_f16__pp19_0),Y
-   STA   __local_f16__1
-   INY
-   LDA   (__zpabi_f16__pp19_0),Y
-   STA   __local_f16__0
-   LDA   g1
-   ORA   __local_f16__1
-   STA   __local_f16__1
-   LDA   __local_f16__2
-   ORA   __local_f16__0
-   ORA   __local_f16__1
-   BEQ   .if_end@1
-   LDA   g2
-   BMI   .sx_neg@16
-   LDA   #$00
-   BEQ   .sx_done@17
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
@@ -408,6 +385,27 @@ f16:
 .switch@0_break:
    LDA   __local_f16__p17
    RTS
+.sx_neg@14:
+   LDA   #$FF
+.sx_done@15:
+   STA   __local_f16__2
+   LDY   #$00
+   LDA   (__zpabi_f16__pp19_0),Y
+   STA   __local_f16__1
+   INY
+   LDA   (__zpabi_f16__pp19_0),Y
+   STA   __local_f16__0
+   LDA   g1
+   ORA   __local_f16__1
+   STA   __local_f16__1
+   LDA   __local_f16__2
+   ORA   __local_f16__0
+   ORA   __local_f16__1
+   BEQ   .if_end@1
+   LDA   g2
+   BMI   .sx_neg@16
+   LDA   #$00
+   BEQ   .sx_done@17
 
 f16@run4:
    SUBROUTINE
@@ -560,9 +558,9 @@ main:
    CLC
    ADC   #$02
    ORA   g3
-   BNE   .lb_skip@1
+   BNE   .lb_skip@0
    JMP   .if_end@4
-.lb_skip@1:
+.lb_skip@0:
    LDA   gs8+2
    ORA   gs8+3
    BEQ   .cond_else@5

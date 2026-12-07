@@ -58,7 +58,9 @@
 // built from the TAC, already has it as theirs, so the zero-page
 // allocation of every function's bytes is unchanged. Its symbol is a
 // copy of the first user's, with internal linkage, so it goes in the
-// same section.
+// same section. The places of a run are all in functions of that
+// section, since a linker script may place a section apart from the
+// others or load it at another time.
 //
 // Where it runs
 //
@@ -193,17 +195,26 @@ struct Run {
 
 std::optional<Run> best_run(const std::vector<ir::Type_top_level>& top,
                             const NameSet* zp_names,
-                            const std::set<asdl::Int>& slot_addrs) {
+                            const std::set<asdl::Int>& slot_addrs,
+                            const SectionInfos* sections) {
   std::vector<Place> keys;
   std::vector<std::vector<long>> ids(top.size());
   std::vector<std::vector<long>> sizes(top.size());
   std::unordered_map<std::string, long> intern;
   std::vector<bool> id_is_call;
+  // Each function's section, numbered, which leads a run's key so that
+  // only places in one section form a group.
+  std::vector<long> section_of(top.size(), 0);
+  std::map<std::string, long> section_ids;
   for (std::size_t fi = 0; fi < top.size(); ++fi) {
     const auto* fn = as<ir::Function>(top[fi]);
     if (fn == nullptr) {
       continue;
     }
+    section_of[fi] = section_ids
+                         .try_emplace(function_section(sections, fn->name),
+                                      static_cast<long>(section_ids.size()))
+                         .first->second;
     const Instructions& instrs = fn->instructions;
     if (std::any_of(instrs.begin(), instrs.end(), [](const auto& i) {
           return isa<ir::FunctionPrologue>(i);
@@ -239,7 +250,8 @@ std::optional<Run> best_run(const std::vector<ir::Type_top_level>& top,
     std::vector<std::pair<std::vector<long>, std::vector<Place>>> groups;
     for (const auto& [fi, k] : keys) {
       std::vector<long> seq;
-      seq.reserve(length);
+      seq.reserve(length + 1);
+      seq.push_back(-1 - section_of[fi]);
       bool whole = true;
       for (std::size_t j = k; j < k + length; ++j) {
         if (j >= ids[fi].size() || ids[fi][j] < 0) {
@@ -289,11 +301,14 @@ std::optional<Run> best_run(const std::vector<ir::Type_top_level>& top,
 asm_ast::Program apply_outline_runs(asm_ast::Program prog,
                                     const NameSet* zp_names,
                                     const std::set<asdl::Int>& slot_addrs,
-                                    std::vector<NewFunction>* new_functions) {
+                                    std::vector<NewFunction>* new_functions,
+                                    const SectionInfos* sections) {
   std::vector<ir::Type_top_level>& top = prog.top_level;
+  // A function made here goes in its first user's section.
+  SectionInfos placed = sections != nullptr ? *sections : SectionInfos{};
   long count = 0;
   while (true) {
-    const auto best = best_run(top, zp_names, slot_addrs);
+    const auto best = best_run(top, zp_names, slot_addrs, &placed);
     if (!best) {
       return prog;
     }
@@ -321,6 +336,10 @@ asm_ast::Program apply_outline_runs(asm_ast::Program prog,
     }
     if (new_functions != nullptr) {
       new_functions->push_back(NewFunction{.name = name, .owner = first_name});
+    }
+    if (const auto it = placed.find(first_name); it != placed.end()) {
+      SectionInfo info = it->second;
+      placed[name] = std::move(info);
     }
     std::size_t at = 0;
     for (std::size_t i = 0; i < top.size(); ++i) {

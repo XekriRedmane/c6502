@@ -284,6 +284,16 @@ f8:
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
+.if_end@0:
+   INC   __local_f8__w14
+   LDA   __local_f8__w14
+   CMP   #$03
+   BCC   .loop@1_start
+.loop@1_break:
+   JSR   fin1@run1
+   LDA   z3
+   LDX   #$00
+   RTS
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -359,18 +369,6 @@ f8:
    JSR   fin0@run0
    JSR   mix
    JMP   .loop@1_break
-.if_end@0:
-   INC   __local_f8__w14
-   LDA   __local_f8__w14
-   CMP   #$03
-   BCS   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
-.loop@1_break:
-   JSR   fin1@run1
-   LDA   z3
-   LDX   #$00
-   RTS
 
 f15:
    SUBROUTINE
@@ -387,19 +385,34 @@ f15:
    CMP   #$01
    BEQ   .case@3
    CMP   #$03
-   BNE   .lb_skip@2
-   JMP   .case@14
-.lb_skip@2:
-   JMP   .switch@2_break
+   BEQ   .case@14
+   BNE   .switch@2_break
+.shift_loop@25:
+   LDA   ga6+3
+   ASL
+   ROR   ga6+3
+   DEX
+   BNE   .shift_loop@25
+.default@13:
+.case@14:
+.switch@2_break:
+   LDA   g1
+   BEQ   .cond_else@11
+   LDX   g2
+   BPL   .cond_end@12
+   BMI   .cond_end@12
+.cond_else@11:
+   TAX
+.cond_end@12:
+   TXA
+   RTS
 .case@3:
    LDA   #$00
    STA   __local_f15__i20
 .loop@4_start:
    LDA   __local_f15__i20
    CMP   #$04
-   BCC   .lb_skip@1
-   JMP   .default@13
-.lb_skip@1:
+   BCS   .default@13
    LDY   #$01
    LDA   (__local_f15__pp16),Y
    STA   __local_f15__6
@@ -471,7 +484,9 @@ f15:
    ORA   __local_f15__2
    ORA   __local_f15__1
    ORA   __local_f15__0
-   BNE   .default@13
+   BEQ   .lb_skip@0
+   JMP   .default@13
+.lb_skip@0:
    LDA   gs7+9
    STA   __local_f15__2
    SEC
@@ -521,25 +536,6 @@ f15:
 .switch@5_break:
    INC   __local_f15__i20
    JMP   .loop@4_start
-.shift_loop@25:
-   LDA   ga6+3
-   ASL
-   ROR   ga6+3
-   DEX
-   BNE   .shift_loop@25
-.default@13:
-.case@14:
-.switch@2_break:
-   LDA   g1
-   BEQ   .cond_else@11
-   LDX   g2
-   BPL   .cond_end@12
-   BMI   .cond_end@12
-.cond_else@11:
-   TAX
-.cond_end@12:
-   TXA
-   RTS
 
 main:
    SUBROUTINE
@@ -597,9 +593,9 @@ main:
    ADC   #$01
    STA   __local_main__17
    CPX   #$03
-   BCC   .lb_skip@3
+   BCC   .lb_skip@1
    JMP   .loop@15_break
-.lb_skip@3:
+.lb_skip@1:
    AND   #$03
    STA   __local_main__16
    LDX   __local_main__16

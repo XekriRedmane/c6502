@@ -343,9 +343,7 @@ f0:
    BVC   .jcmp_novf@19
    EOR   #$80
 .jcmp_novf@19:
-   BMI   .lb_skip@1
-   JMP   .loop@1_break
-.lb_skip@1:
+   BPL   .loop@1_break
    LDA   g0
    ORA   g0+1
    BEQ   .and_false@8
@@ -353,6 +351,52 @@ f0:
    STA   __local_f0__1
    LDA   #$00
    BEQ   .and_end@9
+.loop@1_break:
+   LDA   g0+1
+   BMI   .sx_neg@24
+   LDA   #$00
+   BEQ   .sx_done@25
+.sx_neg@24:
+   LDA   #$FF
+.sx_done@25:
+   STA   __local_f0__1
+   STA   __local_f0__0
+   LDA   __local_f0__l1_0
+   SEC
+   SBC   g0
+   STA   __local_f0__3
+   LDA   __local_f0__l1_1
+   SBC   g0+1
+   STA   __local_f0__2
+   LDA   __local_f0__l1_2
+   SBC   __local_f0__1
+   STA   __local_f0__1
+   LDA   __local_f0__l1_3
+   SBC   __local_f0__0
+   STA   __local_f0__0
+   LDA   __local_f0__4
+   SEC
+   SBC   __local_f0__3
+   STA   __local_f0__3
+   LDA   #$00
+   SBC   __local_f0__2
+   STA   __local_f0__2
+   LDA   #$00
+   SBC   __local_f0__1
+   STA   __local_f0__1
+   LDA   #$00
+   SBC   __local_f0__0
+   STA   __local_f0__0
+   JSR   inline_str_ret
+   LDA   __local_f0__3
+   STA   HARGS+8
+   LDA   __local_f0__2
+   STA   HARGS+9
+   LDA   __local_f0__1
+   STA   HARGS+10
+   LDA   __local_f0__0
+   STA   HARGS+11
+   RTS
 .and_false@8:
    LDA   #$00
    STA   __local_f0__1
@@ -409,52 +453,6 @@ f0:
    INC   __local_f0__it_1
 .lb_skip@0:
    JMP   .loop@1_start
-.loop@1_break:
-   LDA   g0+1
-   BMI   .sx_neg@24
-   LDA   #$00
-   BEQ   .sx_done@25
-.sx_neg@24:
-   LDA   #$FF
-.sx_done@25:
-   STA   __local_f0__1
-   STA   __local_f0__0
-   LDA   __local_f0__l1_0
-   SEC
-   SBC   g0
-   STA   __local_f0__3
-   LDA   __local_f0__l1_1
-   SBC   g0+1
-   STA   __local_f0__2
-   LDA   __local_f0__l1_2
-   SBC   __local_f0__1
-   STA   __local_f0__1
-   LDA   __local_f0__l1_3
-   SBC   __local_f0__0
-   STA   __local_f0__0
-   LDA   __local_f0__4
-   SEC
-   SBC   __local_f0__3
-   STA   __local_f0__3
-   LDA   #$00
-   SBC   __local_f0__2
-   STA   __local_f0__2
-   LDA   #$00
-   SBC   __local_f0__1
-   STA   __local_f0__1
-   LDA   #$00
-   SBC   __local_f0__0
-   STA   __local_f0__0
-   JSR   inline_str_ret
-   LDA   __local_f0__3
-   STA   HARGS+8
-   LDA   __local_f0__2
-   STA   HARGS+9
-   LDA   __local_f0__1
-   STA   HARGS+10
-   LDA   __local_f0__0
-   STA   HARGS+11
-   RTS
 
 main:
    SUBROUTINE

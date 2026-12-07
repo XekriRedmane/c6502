@@ -434,6 +434,60 @@ move_guards:
    LDA   GUARD_COUNT
    BNE   .if_end@0
    RTS
+.i19_i16_if_else@49:
+   CMP   #$02
+   BNE   .i19_i16_if_end@50
+   JSR   check_for_gold_picked_up_by_guard
+   JSR   move_guards@run0
+   STA   __local_move_guards__0
+   LDA   LEVEL_BG@hi,X
+   STA   __local_move_guards__1
+   LDY   GUARD_LOC_COL
+   LDA   (__local_move_guards__0),Y
+   CMP   #$01
+   BNE   .i19_i16_if_end@51
+   LDA   GUARD_GOLD_TIMER
+   BPL   .i19_i16_if_end@52
+   DEC   GOLD_COUNT
+.i19_i16_if_end@52:
+   LDA   GUARD_GOLD_TIMER_START_VALUE
+   STA   GUARD_GOLD_TIMER
+   LDX   #$00
+   LDA   #$75
+   JSR   add_and_update_score
+   LDX   #>guard_in_hole_tune
+   LDA   #<guard_in_hole_tune
+   JSR   load_sound_data
+.i19_i16_if_end@51:
+.i19_i16_if_end@50:
+.i19_i16_if_end@48:
+   JSR   draw_guard
+.i19_if_end@109:
+.i19_if_end@102:
+   LDX   GUARD_NUM
+   LDA   GUARD_LOC_COL
+   STA   GUARD_LOCS_COL,X
+   LDA   GUARD_LOC_ROW
+   STA   GUARD_LOCS_ROW,X
+   LDA   GUARD_X_ADJ
+   STA   GUARD_X_ADJS,X
+   LDA   GUARD_Y_ADJ
+   STA   GUARD_Y_ADJS,X
+   LDA   GUARD_GOLD_TIMER
+   STA   GUARD_GOLD_TIMERS,X
+   LDA   GUARD_FACING_DIRECTION
+   STA   GUARD_FACING_DIRECTIONS,X
+   LDA   GUARD_ANIM_STATE
+   STA   GUARD_ANIM_STATES,X
+   LDA   ALIVE
+   BNE   .if_end@3
+   RTS
+.if_end@3:
+.if_end@2:
+   LSR   __local_move_guards__pattern
+   LDA   __local_move_guards__pattern
+   BNE   .loop@0_start
+   RTS
 .if_end@0:
    INC   GUARD_PHASE
    LDA   GUARD_PHASE
@@ -447,9 +501,7 @@ move_guards:
    STA   __local_move_guards__pattern
 .loop@0_start:
    LSR
-   BCS   .lb_skip@3
-   JMP   .if_end@2
-.lb_skip@3:
+   BCC   .if_end@2
    INC   GUARD_NUM
    LDA   GUARD_COUNT
    CMP   GUARD_NUM
@@ -504,9 +556,9 @@ move_guards:
    INC   GUARD_Y_ADJ
    LDA   GUARD_Y_ADJ
    CMP   #$05
-   BCS   .lb_skip@2
+   BCS   .lb_skip@1
    JMP   .i19_i16_if_else@49
-.lb_skip@2:
+.lb_skip@1:
    LDA   GUARD_LOC_COL
    STA   __local_move_guards__col
    LDA   #$00
@@ -559,62 +611,6 @@ move_guards:
    LDA   __local_move_guards__2
    JSR   enter_cell
    JMP   .i19_i16_if_end@48
-.i19_i16_if_else@49:
-   CMP   #$02
-   BNE   .i19_i16_if_end@50
-   JSR   check_for_gold_picked_up_by_guard
-   JSR   move_guards@run0
-   STA   __local_move_guards__0
-   LDA   LEVEL_BG@hi,X
-   STA   __local_move_guards__1
-   LDY   GUARD_LOC_COL
-   LDA   (__local_move_guards__0),Y
-   CMP   #$01
-   BNE   .i19_i16_if_end@51
-   LDA   GUARD_GOLD_TIMER
-   BPL   .i19_i16_if_end@52
-   DEC   GOLD_COUNT
-.i19_i16_if_end@52:
-   LDA   GUARD_GOLD_TIMER_START_VALUE
-   STA   GUARD_GOLD_TIMER
-   LDX   #$00
-   LDA   #$75
-   JSR   add_and_update_score
-   LDX   #>guard_in_hole_tune
-   LDA   #<guard_in_hole_tune
-   JSR   load_sound_data
-.i19_i16_if_end@51:
-.i19_i16_if_end@50:
-.i19_i16_if_end@48:
-   JSR   draw_guard
-.i19_if_end@109:
-.i19_if_end@102:
-   LDX   GUARD_NUM
-   LDA   GUARD_LOC_COL
-   STA   GUARD_LOCS_COL,X
-   LDA   GUARD_LOC_ROW
-   STA   GUARD_LOCS_ROW,X
-   LDA   GUARD_X_ADJ
-   STA   GUARD_X_ADJS,X
-   LDA   GUARD_Y_ADJ
-   STA   GUARD_Y_ADJS,X
-   LDA   GUARD_GOLD_TIMER
-   STA   GUARD_GOLD_TIMERS,X
-   LDA   GUARD_FACING_DIRECTION
-   STA   GUARD_FACING_DIRECTIONS,X
-   LDA   GUARD_ANIM_STATE
-   STA   GUARD_ANIM_STATES,X
-   LDA   ALIVE
-   BNE   .if_end@3
-   RTS
-.if_end@3:
-.if_end@2:
-   LSR   __local_move_guards__pattern
-   LDA   __local_move_guards__pattern
-   BEQ   .lb_skip@1
-   JMP   .loop@0_start
-.lb_skip@1:
-   RTS
 
 move_guards@run1:
    SUBROUTINE
@@ -1167,9 +1163,9 @@ guard_take_move:
    BNE   .i18_if_end@182
    LDA   GUARD_GOLD_TIMER
    BMI   .i18_if_end@182
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@3
    JMP   .case@4
-.lb_skip@5:
+.lb_skip@3:
 .i18_if_end@182:
    CPX   PLAYER_ROW
    BNE   .i18_if_end@183
@@ -1199,9 +1195,9 @@ guard_take_move:
    CMP   PLAYER_COL
    BNE   .i18_i15_loop@11_start
    LDA   #$01
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@2
    JMP   try_guard_move_left
-.lb_skip@4:
+.lb_skip@2:
 .i18_if_end@183:
    LDA   #$00
    STA   guard_action
@@ -1512,9 +1508,7 @@ guard_find_candidate_row_below:
 .loop@7_start:
    LDA   __local_guard_find_candidate_row_below__row
    CMP   #$0F
-   BNE   .lb_skip@6
-   JMP   .loop@7_break
-.lb_skip@6:
+   BEQ   .loop@7_break
    LDX   __local_guard_find_candidate_row_below__row
    LDA   LEVEL_BG@lo+1,X
    STA   __local_guard_find_candidate_row_below__2
@@ -1539,29 +1533,6 @@ guard_find_candidate_row_below:
    TYA
    BNE   .guard_find_candidate_row_below@asm_ssa_block@5
    STX   __local_guard_find_candidate_row_below__right_row
-   BEQ   .if_end@132
-.guard_find_candidate_row_below@asm_ssa_block@5:
-   DEY
-   LDA   (__local_guard_find_candidate_row_below__0),Y
-   CMP   #$04
-   BNE   .if_else@134
-   TXA
-   CMP   PLAYER_ROW
-   BCC   .if_end@135
-   RTS
-.if_end@135:
-   STA   __local_guard_find_candidate_row_below__right_row
-   BCC   .if_end@133
-.if_else@134:
-   INX
-   STX   __local_guard_find_candidate_row_below__right_row
-   LDA   (__local_guard_find_candidate_row_below__2),Y
-   JSR   is_floor
-   BCC   .if_end@136
-   LDA   __local_guard_find_candidate_row_below__row
-   CMP   PLAYER_ROW
-   BCC   .if_end@137
-   RTS
 .if_end@137:
 .if_end@136:
 .if_end@133:
@@ -1599,6 +1570,28 @@ guard_find_candidate_row_below:
    JMP   .loop@7_start
 .loop@7_break:
    LDA   #$0F
+   RTS
+.guard_find_candidate_row_below@asm_ssa_block@5:
+   DEY
+   LDA   (__local_guard_find_candidate_row_below__0),Y
+   CMP   #$04
+   BNE   .if_else@134
+   TXA
+   CMP   PLAYER_ROW
+   BCC   .if_end@135
+   RTS
+.if_end@135:
+   STA   __local_guard_find_candidate_row_below__right_row
+   BCC   .if_end@133
+.if_else@134:
+   INX
+   STX   __local_guard_find_candidate_row_below__right_row
+   LDA   (__local_guard_find_candidate_row_below__2),Y
+   JSR   is_floor
+   BCC   .if_end@136
+   LDA   __local_guard_find_candidate_row_below__row
+   CMP   PLAYER_ROW
+   BCC   .if_end@137
    RTS
 
 consider_column:

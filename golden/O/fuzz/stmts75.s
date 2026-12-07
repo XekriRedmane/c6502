@@ -658,18 +658,33 @@ f19:
    AND   #$07
    BEQ   .case@3
    CMP   #$02
-   BNE   .lb_skip@4
-   JMP   .switch@2_break
-.lb_skip@4:
+   BEQ   .switch@2_break
    CMP   #$05
-   BNE   .lb_skip@3
-   JMP   .case@8
-.lb_skip@3:
+   BEQ   .case@8
    CMP   #$07
-   BNE   .lb_skip@2
-   JMP   .case@9
-.lb_skip@2:
-   JMP   .default@10
+   BEQ   .case@9
+.case@8:
+.case@9:
+.default@10:
+.switch@2_break:
+   LDA   gs9+1
+   SEC
+   SBC   g1
+   LDA   gs9+2
+   SBC   g1+1
+   LDA   gs9+3
+   SBC   g1+2
+   LDA   gs9+4
+   SBC   g1+3
+   BVC   .cmp_novf@33
+   EOR   #$80
+.cmp_novf@33:
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
+   LDX   #$00
+   RTS
 .case@3:
    LDA   #$00
    STA   __zpabi_mix__v_0
@@ -727,28 +742,6 @@ f19:
    JSR   fin0@run2
    LDX   __local_f19__1
    JMP   .loop@4_continue
-.case@8:
-.case@9:
-.default@10:
-.switch@2_break:
-   LDA   gs9+1
-   SEC
-   SBC   g1
-   LDA   gs9+2
-   SBC   g1+1
-   LDA   gs9+3
-   SBC   g1+2
-   LDA   gs9+4
-   SBC   g1+3
-   BVC   .cmp_novf@33
-   EOR   #$80
-.cmp_novf@33:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   LDX   #$00
-   RTS
 
 main:
    SUBROUTINE
@@ -846,9 +839,9 @@ main:
    INC   __local_main__w33
    LDA   __local_main__w33
    CMP   #$02
-   BCS   .lb_skip@5
+   BCS   .lb_skip@2
    JMP   .loop@11_start
-.lb_skip@5:
+.lb_skip@2:
    LDA   z7
    CLC
    ADC   #$05

@@ -71,6 +71,7 @@ __local_ssum__s_1	EQU	$A6
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=true zero=false
 ; item f2@run0 section=.text local=true zero=false
+; item ssum@str0 section=.text local=true zero=false merge=true
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
@@ -179,8 +180,7 @@ f2:
    STA   HARGS+1
    JSR   f2@run0
    LDA   HARGS+6
-   JSR   ssum
-   DC.B  $00
+   JSR   ssum@str0
    STA   __local_f2__3
    STX   __local_f2__2
    LDA   g1
@@ -283,6 +283,13 @@ f2@run0:
    STA   HARGS+3
    JMP   sdivmod16
 
+ssum@str0:
+   SUBROUTINE
+
+   JSR   ssum
+   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   RTS
+
 f1:
    SUBROUTINE
 
@@ -302,12 +309,11 @@ f1:
 .lnot_true@4:
    LDA   #$01
 .lnot_end@5:
-   JSR   ssum
-   DC.B  $C1, $FF, $00
+   JSR   ssum@str0
    STA   __local_f1__1
    LDA   #$07
    JSR   sfwd
-   DC.B  $00
+   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
    STA   __local_f1__0
    LDA   __local_f1__1
    EOR   __local_f1__0

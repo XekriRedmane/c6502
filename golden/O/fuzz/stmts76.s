@@ -545,12 +545,9 @@ main:
    LDA   (gp7),Y
    DEY
    ORA   (gp7),Y
-   BNE   .lb_skip@1
-   JMP   .main@asm_ssa_split@0
-.lb_skip@1:
+   BEQ   .main@asm_ssa_split@0
    LDA   #$00
    STA   __zpabi_mix__v_2
-   LDY   #$00
    STY   gs6+8
    JSR   f27@run5
    CLC
@@ -566,6 +563,16 @@ main:
 .thread@0:
    TYA
    JMP   .cmp_end@9
+.main@asm_ssa_split@0:
+   LDA   #$A7
+   STA   __zpabi_mix__v_0
+   LDA   #$86
+   STA   __zpabi_mix__v_1
+   LDA   #$63
+   STA   __zpabi_mix__v_2
+   LDA   #$0D
+   STA   __zpabi_mix__v_3
+   JMP   .if_end@10
 .cmp_true@8:
    LDA   #$01
 .cmp_end@9:
@@ -706,16 +713,6 @@ main:
    TAX
    LDA   acc
    RTS
-.main@asm_ssa_split@0:
-   LDA   #$A7
-   STA   __zpabi_mix__v_0
-   LDA   #$86
-   STA   __zpabi_mix__v_1
-   LDA   #$63
-   STA   __zpabi_mix__v_2
-   LDA   #$0D
-   STA   __zpabi_mix__v_3
-   JMP   .if_end@10
 
 acc:
    DS.B  2

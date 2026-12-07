@@ -459,6 +459,16 @@ f29:
    BNE   .cmp_true@14
    LDA   #$00
    BEQ   .cmp_end@15
+.if_end@9:
+   INC   __local_f29__w37
+   LDA   __local_f29__w37
+   BEQ   .loop@12_start
+   LDA   z5
+   ORA   #$05
+   STA   z5
+   LDX   __local_f29__l34+1
+   LDA   __local_f29__l34
+   RTS
 .cmp_true@14:
    LDA   #$01
 .cmp_end@15:
@@ -524,18 +534,6 @@ f29:
    JSR   f17
    LDX   #$00
    LDA   #$03
-   RTS
-.if_end@9:
-   INC   __local_f29__w37
-   LDA   __local_f29__w37
-   BNE   .lb_skip@0
-   JMP   .loop@12_start
-.lb_skip@0:
-   LDA   z5
-   ORA   #$05
-   STA   z5
-   LDX   __local_f29__l34+1
-   LDA   __local_f29__l34
    RTS
 
 main:

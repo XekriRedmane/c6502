@@ -391,6 +391,46 @@ f18:
    BMI   .sx_neg@10
    LDA   #$00
    BEQ   .sx_done@11
+.loop@3_break:
+   LDA   gs4+2
+   STA   __local_f18__p20_1
+   LDA   gs4+1
+   STA   __local_f18__l22
+   LDA   gs4+3
+   BNE   .cmp_true@17
+   LDA   __local_f18__p20_1
+   CMP   __local_f18__l22
+   BNE   .cmp_true@17
+   LDA   #$00
+   BEQ   .cmp_end@18
+.cmp_true@17:
+   LDA   #$01
+.cmp_end@18:
+   STA   __local_f18__l22
+   LDA   __local_f18__p19
+   BEQ   .lnot_true@20
+   LDA   #$00
+   BEQ   .lnot_end@21
+.lnot_true@20:
+   LDA   #$01
+.lnot_end@21:
+   STA   __zpabi_f10__p13
+   LDA   __local_f18__l22
+   LDX   #$00
+   LDY   #$00
+   JSR   f10
+   LDA   ga3+4
+   BEQ   .if_end@5
+   LDA   __local_f18__p19
+   LSR
+   LDA   #$00
+   ROR
+   CLC
+   ADC   __local_f18__p19
+   RTS
+.if_end@5:
+   LDA   #$01
+   RTS
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
@@ -407,9 +447,7 @@ f18:
 .loop@3_start:
    LDA   __local_f18__i25
    CMP   #$04
-   BCC   .lb_skip@0
-   JMP   .loop@3_break
-.lb_skip@0:
+   BCS   .loop@3_break
    EOR   #$FF
    STA   __local_f18__l22
    LDA   #$00
@@ -465,46 +503,6 @@ f18:
    STA   gs4+3
    INC   __local_f18__i25
    JMP   .loop@3_start
-.loop@3_break:
-   LDA   gs4+2
-   STA   __local_f18__p20_1
-   LDA   gs4+1
-   STA   __local_f18__l22
-   LDA   gs4+3
-   BNE   .cmp_true@17
-   LDA   __local_f18__p20_1
-   CMP   __local_f18__l22
-   BNE   .cmp_true@17
-   LDA   #$00
-   BEQ   .cmp_end@18
-.cmp_true@17:
-   LDA   #$01
-.cmp_end@18:
-   STA   __local_f18__l22
-   LDA   __local_f18__p19
-   BEQ   .lnot_true@20
-   LDA   #$00
-   BEQ   .lnot_end@21
-.lnot_true@20:
-   LDA   #$01
-.lnot_end@21:
-   STA   __zpabi_f10__p13
-   LDA   __local_f18__l22
-   LDX   #$00
-   LDY   #$00
-   JSR   f10
-   LDA   ga3+4
-   BEQ   .if_end@5
-   LDA   __local_f18__p19
-   LSR
-   LDA   #$00
-   ROR
-   CLC
-   ADC   __local_f18__p19
-   RTS
-.if_end@5:
-   LDA   #$01
-   RTS
 
 main:
    SUBROUTINE

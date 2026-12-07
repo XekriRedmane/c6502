@@ -62,6 +62,7 @@ __local_f2__4	EQU	$A7
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
+; item f2@str0 section=.text local=true zero=false merge=true
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
@@ -792,8 +793,7 @@ f1:
    STA   $81
    LDX   $81
    LDA   $80
-   JSR   f2
-   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   JSR   f2@str0
    LDA   $C0
    EOR   HARGS+8
    STA   $81
@@ -1054,6 +1054,13 @@ f1:
    PLA
    RTS
 
+f2@str0:
+   SUBROUTINE
+
+   JSR   f2
+   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   RTS
+
 f0:
    SUBROUTINE
 
@@ -1089,8 +1096,7 @@ f0:
    STA   __local_f0__box2+1
    LDX   #>__local_f0__box2
    LDA   #<__local_f0__box2
-   JSR   f2
-   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   JSR   f2@str0
    LDA   __local_f0__l0_0
    EOR   HARGS+8
    STA   __local_f0__r_5

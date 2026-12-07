@@ -96,6 +96,7 @@ __local_f3__ps_1	EQU	$BA
 ; item f3@run0 section=.text local=true zero=false
 ; item f2 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
+; item f2@str0 section=.text local=true zero=false merge=true
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item g1 section=.data local=false zero=false
@@ -465,8 +466,7 @@ f1:
    STX   __zpabi_f2__pp_0
    LDX   #>__local_f1__box2
    STX   __zpabi_f2__pp_1
-   JSR   f2
-   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   JSR   f2@str0
    LDA   #$01
    CLC
    SBC   __local_f1__p1
@@ -597,6 +597,13 @@ f1:
    JSR   inline_str_ret
    RTS
 
+f2@str0:
+   SUBROUTINE
+
+   JSR   f2
+   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   RTS
+
 f0:
    SUBROUTINE
 
@@ -646,8 +653,7 @@ f0:
    STX   __zpabi_f2__pp_0
    LDX   #>__local_f0__box2
    STX   __zpabi_f2__pp_1
-   JSR   f2
-   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   JSR   f2@str0
    LDA   __local_f0__t1+1
    STA   __local_f0__1
    LDA   __local_f0__t1+2

@@ -315,6 +315,13 @@ in each arm (78), the read-modify-write index (72), `*p++` through a
 static (64), inlining with constant arguments (60), rerolled copies
 (57), and ranks 12 to 18.
 
+Stub sharing merged at c647b558: 14 stubs, −27 bytes of Ultima I code
+(the scan's ~69 counted copies shared_tails already shared), nothing
+from the link-time merge since the identical stubs are in overlays
+never linked together. Open: inline_string_choice.cpp still prices a
+static function's inline strings as a copy of the literal at every
+call, so it can pass over a function that stubs would make worthwhile.
+
 C side (round 4): out_combat's aim struct at file scope (~20),
 coin_digit's text as inline_string (~5), mi_decode taking the line and
 column (~15), plot_row declared at $26 (~10).

@@ -28,13 +28,15 @@
 namespace c6502::passes::inline_string {
 
 // The bytes each form adds to a function, beyond the code that would
-// take the same pointer in A and X. The helper form adds the
-// `JSR inline_str_arg` as it starts and a `JSR inline_str_ret` before
-// each return. The self-contained form adds the two `PLA`s in place of
-// nothing, since the `STA`s that follow them replace the `STA` and `STX`
-// of the pointer, and the increment from the return address to the
-// string, and `LDA; PHA; LDA; PHA` before each return. The helpers
-// themselves take `kHelperBytes`, once in a program.
+// take the same pointer in A and X, for a pointer in zero page. The
+// helper form adds the `JSR inline_str_arg` as it starts and a
+// `JSR inline_str_ret` before each return. The self-contained form adds
+// the two `PLA`s and the `INC; BNE; INC` that steps from the return
+// address to the string as it starts, and `LDA; PHA; LDA; PHA` before
+// each return. The `STA`s after the `PLA`s take the place of the `STA`
+// and `STX` that store a pointer from A and X, so they aren't counted.
+// The helpers themselves, `inline_str_arg` and `inline_str_ret`
+// (rtlib/helpers.cpp), take `kHelperBytes`, once in a program.
 inline constexpr long kHelperEntryBytes = 3;
 inline constexpr long kHelperExitBytes = 3;
 inline constexpr long kSelfEntryBytes = 8;
@@ -90,8 +92,8 @@ FormBytes form_bytes(const c99_ast::Type_function_decl& fd, std::size_t index,
 // one of them meets the rule and that adds fewer bytes, since the unit
 // then calls neither helper. Otherwise they all take the helper form,
 // which is the smaller one whenever another function calls the helpers
-// anyway. The compiler sees one unit at a time, so it can't tell when
-// another unit links the helpers in.
+// anyway. The compiler compiles one unit at a time, so whether another
+// unit links the helpers in is unknown here.
 long unit_form_bytes(const std::vector<FormBytes>& fns, bool* self = nullptr);
 
 // The functions declared `[[noreturn]]` in `prog`, and those that some

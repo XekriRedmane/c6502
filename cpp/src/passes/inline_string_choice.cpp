@@ -115,8 +115,6 @@ void choose_inline_strings(ir::Program& prog) {
   for (auto& d : prog.declaration) {
     parser::walk_detail::walk_declaration_exps(d, visit);
   }
-  // The bytes each candidate's calls save, and what its body adds in
-  // each form.
   struct Choice {
     long saving = 0;
     bool has_form = false;
@@ -152,7 +150,7 @@ void choose_inline_strings(ir::Program& prog) {
   // Two choices are tried against choosing none: the candidates whose
   // calls save more than the helper form adds to them, and those that
   // meet the self-contained form's rule and save more than that form
-  // adds. The one that makes the unit smallest wins.
+  // adds. The set that makes the unit smallest is chosen.
   std::set<std::string, std::less<>> with_helpers;
   std::set<std::string, std::less<>> self_contained;
   for (const auto& [name, ch] : choices) {

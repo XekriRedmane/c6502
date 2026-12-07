@@ -311,10 +311,6 @@ GeneratedProgram make_program(Int seed) {
     if (repeat && rrng.random() < 0.7) s = repeated;
     return s;
   };
-  // Half the functions that take a string walk it in the shape the
-  // self-contained form takes (passes/inline_string_form.h), and half of
-  // those require that form with `self_contained`. Those choices come
-  // from `wrng`, so `irng`'s draws stay where they were.
   py_random::Random wrng(seed * 15485863 + 41);
   std::set<int> with_string;
   std::set<int> walks;
@@ -382,8 +378,7 @@ GeneratedProgram make_program(Int seed) {
       body.push_back("    l0 += py + (" + ygen.expr(vars, 1) + ");");
     }
     // A function that doesn't read its string still moves its return
-    // address past it. One that walks its string stops at the NUL and
-    // leaves `ps` there for the rest of the body.
+    // address past it.
     if (with_string.count(i) != 0) {
       const bool reads = irng.random() < 0.8;
       if (walks.count(i) != 0) {

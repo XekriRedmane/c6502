@@ -95,10 +95,11 @@ declare the library's and the engine's routines and the game's state.
     `PRINT_INLINE` in page one, takes its text with
     `[[c6502::inline_string(self_contained)]]` and walks it with
     `for (; *text != 0; ++text)`, so that it pulls its return address
-    and returns past the NUL itself, as the original does. The other arguments after a `JSR` (the
-    file library's paths, the menu picker, and the table address that
-    `STR_NTH_CAP` reads) become ordinary arguments, since they're
-    addresses or are built at run time.
+    and returns past the NUL itself, as the original does. The other
+    arguments after a `JSR` (the file library's paths, the menu
+    picker, and the table address that `STR_NTH_CAP` reads) become
+    ordinary arguments, since they're addresses or are built at run
+    time.
   - A value passed or returned in a register or a flag becomes a
     parameter or a return value. A routine that returns two things
     returns a struct, or takes a pointer.

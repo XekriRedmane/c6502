@@ -221,7 +221,7 @@ module TAC {
         -- that the `RTS` resumes at the byte after the NUL. It reads
         -- `src`, so every pass keeps the pointer's value up to the
         -- return, and the interpreter does nothing for it. A function
-        -- that can't take zp_abi passes the string as a pointer, and
+        -- that can't take zp_abi takes the string as a pointer, and
         -- tac_to_asm lowers the two as a copy of `src` and nothing.
         | PullReturnAddress(val src, val dst)
         | PushReturnAddress(val src)

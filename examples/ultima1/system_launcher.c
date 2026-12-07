@@ -19,17 +19,17 @@
 
     Departures from the original:
 
-    - The page-one helpers are in the sections .text.page1 and
-      .text.page1.over, and the file library is system_mlib.c.
-      u1system.ld runs both where the original's copies run and loads
+    - The page-one helpers are in the section .text.page1, and the
+      file library is system_mlib.c. u1system.ld runs both where the original's copies run and loads
       them in the file after the launcher, as the original's file
       holds them, and sys_init and sys_install copy them with MON_MOVE
       from the addresses the linker gives (__page1_load and
       __mlib_load) as the original copies them from PAGE1_SRC and
       MLIB_SRC.
-    - launch_intro, in .text.page1.over, doesn't fit in page one with
-      the other helpers, so u1system.ld places it in the region over,
-      where the program can't run.
+    - LAUNCH_INTRO runs in page one. launch_intro doesn't fit there
+      with the other helpers, so it's in the section .text.page1.over,
+      which u1system.ld places in the region over, where the program
+      can't run.
     - SYS_INIT masks interrupts and sets the stack pointer to $FF,
       which C can't do. ProDOS starts a system program with interrupts
       as it left them, and the stack pointer wherever it was.
@@ -100,9 +100,7 @@ extern uint8_t __mlib_load[], __mlib_load_end[], __mlib_start[];
 }
 
 /* Runs the startup file. If it can't be loaded, or it returns, shows
- * the library's error code and stops the machine. It's in a section of
- * its own because the page-one helpers don't fit in page one with it
- * (u1system.ld). */
+ * the library's error code and stops the machine. */
 [[c6502::section(".text.page1.over")]] void launch_intro(void)
 {
     uint8_t err = mlib_brun(sys_header.startup_path);

@@ -93,9 +93,8 @@ bool is_zero(const ir::Type_exp& exp) {
   }
 }
 
-// Returns the call that `exp`, without its casts, is when the call
-// passes `param` to the inline-string parameter of the function it
-// calls.
+// Returns whether `exp`, without its casts, is a call that passes
+// `param` to the inline-string parameter of the function it calls.
 bool passes_on(const ir::Type_exp& exp, const std::string& param,
                const OrderedMap<std::string, std::size_t>& inline_params) {
   const auto* call = as<ir::FunctionCall>(strip_casts(exp));
@@ -106,10 +105,11 @@ bool passes_on(const ir::Type_exp& exp, const std::string& param,
   return i != nullptr && *i < call->args.size() && names_var(call->args[*i], param);
 }
 
-// What the proof knows at a point of the body. `at_nul` is that the last
-// thing to happen to the parameter was a test that found the byte it
-// points at zero. `chars` holds the locals known to hold that byte, as
-// `c` does after `c = *text`, so that a later test of them counts.
+// The facts the proof has established at a point of the body. `at_nul`
+// is that the last thing to happen to the parameter was a test that
+// found the byte it points at zero. `chars` holds the locals proven to
+// hold that byte, as `c` does after `c = *text`, so that a later test of
+// them counts.
 struct State {
   bool reached = false;
   bool at_nul = false;
@@ -775,8 +775,8 @@ std::optional<std::string> self_contained_failure(
   }
   const std::string& param = fd.params[index];
   const std::string p = quoted(param);
-  // The parts of the rule that one expression breaks, in the order of
-  // the walk.
+  // The first part of the rule that an expression breaks, in the order
+  // of the walk.
   std::optional<std::string> broken;
   Names declared;
   Names address_taken;

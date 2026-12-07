@@ -44,7 +44,8 @@ bool has_line(const std::vector<std::string>& body, const std::string& line) {
   return false;
 }
 
-// A function in the helper form: its loop steps `s` past the NUL.
+// A function whose loop steps `s` past the NUL, so it takes the helper
+// form.
 const std::string kSay =
     "unsigned char out[16];\n"
     "unsigned char n;\n"
@@ -52,8 +53,9 @@ const std::string kSay =
     "    for (unsigned char c; (c = *s++) != 0;) out[n++] = c;\n"
     "}\n";
 
-// A function that meets the rule of the self-contained form: it changes
-// `s` only with `++`, and returns right after the test that finds the NUL.
+// A function that meets the rule of the self-contained form, since it
+// changes `s` only with `++` and returns right after the test that finds
+// the NUL.
 const std::string kPut =
     "unsigned char out[16];\n"
     "unsigned char n;\n"
@@ -186,7 +188,8 @@ TEST_CASE("inline_string: self_contained names the return the proof fails at") {
                   "has `[[c6502::inline_string(self_contained)]]`", optimize);
     }
   }
-  // Passing the string on needs the return address on the stack.
+  // A function that passes the string on has to leave the return address
+  // on the stack.
   check_error(kPut + "void g(const char *s [[c6502::inline_string(self_contained)]]) {\n"
                      "    if (*s == 'A') { put(s); return; }\n"
                      "    out[0] = *s;\n"

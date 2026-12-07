@@ -32,8 +32,8 @@
 //     string on to the first. In some seeds one literal goes to most of
 //     the calls, so that -O shares it among a function's calls through
 //     a stub. Half the functions walk their string to its NUL in the
-//     shape of the self-contained form, and half of those require that
-//     form with `self_contained`.
+//     shape of the self-contained form (passes/inline_string_form.h),
+//     and half of those require that form with `self_contained`.
 // The bodies compute random integer expressions over parameters, locals,
 // and call results, and keep earlier locals live across the calls.
 //

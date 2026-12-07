@@ -529,13 +529,13 @@ int main(void) {
 TEST_CASE("inline_string sim: the self-contained form saves the second read of each string") {
   // `say` takes the self-contained form with `self_contained`, and the
   // helper form without it, since `other` steps past its NUL and links
-  // the helpers in. Each of the ten calls of `say` then runs
-  // `inline_str_arg` (37 cycles) and `inline_str_ret` (60, and 12 for
-  // each of the 5 bytes before the NUL) in place of the pulls and the
-  // increment (16) and the pushes (12). The self-contained loop steps
-  // the pointer with `INC` and reloads Y, where the helper form's steps
-  // Y, about 5 cycles more for each byte, so each call saves about 104
-  // cycles. The run measured 107.
+  // the helpers in. In the helper form each of the ten calls of `say`
+  // runs `inline_str_arg` (37 cycles) and `inline_str_ret` (60, and 12
+  // for each of the 5 bytes before the NUL) in place of the pulls and
+  // the increment (16) and the pushes (12). The self-contained loop
+  // steps the pointer with `INC` and reloads Y, where the helper form's
+  // loop steps Y, which costs about 5 cycles more for each byte, so each
+  // call saves about 104 cycles.
   const auto source = [](const std::string& attr) {
     return "unsigned char out[64];\nunsigned char n;\n"
            "void say(const char *s [[" + attr + "]]) { for (; *s; ++s) out[n++] = *s; }\n"

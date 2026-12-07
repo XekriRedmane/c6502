@@ -1004,20 +1004,23 @@ Renames register_param_locals(Translator& t, const std::vector<std::string>& par
   return renames;
 }
 
+// Returns whether `fn` takes its inline string in the self-contained
+// form (passes/inline_string_form.h), whose first instruction is a
+// `PullReturnAddress`.
+bool pulls_return_address(const tac::Function& fn) {
+  return std::any_of(fn.instructions.begin(), fn.instructions.end(),
+                     [](const auto& ins) { return isa<tac::PullReturnAddress>(ins); });
+}
+
 // Appends to `out` the call of `inline_str_arg` that gives the address
 // of the string after the JSR in A and X, and its copy into a local
 // that the body reads in place of the inline-string parameter, adds the
 // local to the symbol table, and returns `{parameter: local}`. It comes
 // after the register parameters' copies, since it writes A and X, and
 // the helper leaves Y alone. A parameter read only to pass the string
-// on needs no copy, since the callee reads the return address itself,
-// and a function in the self-contained form, which starts with a
-// `PullReturnAddress`, pulls the address itself.
-bool pulls_return_address(const tac::Function& fn) {
-  return std::any_of(fn.instructions.begin(), fn.instructions.end(),
-                     [](const auto& ins) { return isa<tac::PullReturnAddress>(ins); });
-}
-
+// on is not copied, since the callee reads the return address itself.
+// A function in the self-contained form gets neither the call nor the
+// copy, since it pulls the return address itself.
 Renames inline_string_param_local(Translator& t, const tac::Function& fn,
                                   const passes::ZpLayout& layout, Instrs& out) {
   Renames renames;
@@ -1454,9 +1457,6 @@ Instrs Translator::translate_instruction(const tac::Type_instruction& instr) {
     case K::IndirectIndexedStore:
       return translate_indirect_indexed_store(std::get<tac::IndirectIndexedStore>(instr));
     case K::PullReturnAddress: {
-      // The return address the caller's JSR pushed, low byte first, and
-      // one more, the string's address. A function that takes the string
-      // as a pointer copies the pointer instead.
       const auto& i = std::get<tac::PullReturnAddress>(instr);
       if (!takes_inline_string(current_fn_name.value_or(""))) {
         return translate_instruction(tac::Copy{.src = i.src, .dst = i.dst});
@@ -1471,8 +1471,6 @@ Instrs Translator::translate_instruction(const tac::Type_instruction& instr) {
       return out;
     }
     case K::PushReturnAddress: {
-      // The address of the string's NUL, high byte first, so that the
-      // RTS resumes after the NUL.
       const auto& i = std::get<tac::PushReturnAddress>(instr);
       if (!takes_inline_string(current_fn_name.value_or(""))) {
         return {};

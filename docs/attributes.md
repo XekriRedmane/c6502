@@ -346,14 +346,15 @@ JSR", traces a call byte by byte.
 
 #### The self-contained form
 
-`inline_str_ret` reads the string a second time to find its NUL. A
-function whose own loop stops at the NUL doesn't need that second
-read, and hand-written print routines such as Ultima I's
-`PRINT_INLINE` skip it: they pull the return address off the hardware
-stack, step a pointer through the string, and push the pointer back
-when it reaches the NUL. c6502 calls this the *self-contained form*,
-and the helper calls above the *helper form*. Written so that its loop
-stops with `text` on the NUL, `msg_print` compiles to this with `-O`.
+`inline_str_ret` reads the string a second time to find its NUL. In
+a function whose own loop stops at the NUL, that second read can be
+left out, and hand-written print routines such as Ultima I's
+`PRINT_INLINE` leave it out. They pull the return address off the
+hardware stack, step a pointer through the string, and push the
+pointer back when it reaches the NUL. c6502 calls this the
+*self-contained form*, and the helper calls above the *helper form*.
+Written so that its loop stops with `text` on the NUL, `msg_print`
+compiles to this with `-O`.
 
 ```c
 void msg_print(const char *text [[c6502::inline_string]]) {
@@ -437,13 +438,13 @@ test. A path through a `goto` is followed like any other, and a call
 of a function declared `[[noreturn]]` ends its path.
 
 A `++` before the test is allowed, so `while (*text) putch(*text++);`
-meets the rule: the loop ends when the byte that `text` points at after
-its last step is zero. `while ((c = *text++) != 0)` breaks rule 3,
-since the `++` after the test leaves `text` one byte past the NUL. `for (; (c = *text) != 0;
-++text)` walks the same bytes and meets the rule. A function that
-copies `text` and walks the copy, as in `for (const char *q = text;
-*q; q++)`, breaks rule 3 too, since no test reads through `text`
-itself.
+meets the rule. Its loop ends when the byte that `text` points at
+after its last step is zero. `while ((c = *text++) != 0)` breaks rule
+3, since the `++` after the test leaves `text` one byte past the NUL.
+`for (; (c = *text) != 0; ++text)` walks the same bytes and meets the
+rule. A function that copies `text` and walks the copy, as in
+`for (const char *q = text; *q; q++)`, breaks rule 3 too, since no
+test reads through `text` itself.
 
 ##### When `-O` takes the form
 
@@ -459,7 +460,7 @@ in the program anyway. A function that only passes its string on takes
 neither form, since the function it passes the string to reads the
 original return address. "Cost" below gives the bytes of each form.
 
-The compiler sees one source file at a time, so it counts the
+The compiler compiles one source file at a time, so it counts the
 helpers' bytes in a file whose functions all meet the rule even when
 another file of the program calls the helpers. In such a program the
 self-contained form costs its functions a few bytes each, which buys
@@ -497,8 +498,9 @@ between files.
   A function has at most one such parameter, since one string can
   follow a `JSR`. The attribute goes on the parameter, after its name or
   in front of it, and takes no argument or the one argument
-  `self_contained` ("The self-contained form" above). It can't go on a `register`
-  parameter or share the parameter with `in_*` or `zeropage(addr)`.
+  `self_contained` ("The self-contained form" above). It can't go on a
+  `register` parameter or share the parameter with `in_*` or
+  `zeropage(addr)`.
 - **The argument** of every call is a string literal, such as `"HI"`,
   `"\x7F\x05"`, or `""`. A cast to the parameter's pointer type is
   allowed, as in `(const uint8_t *)"AB"` for an `unsigned char`
@@ -679,16 +681,16 @@ is where its cycles go. For `msg_print`, which spends hundreds of
 cycles drawing each character, that is a few percent. The
 self-contained form costs a function 5 more bytes at its start and 3
 more at each return, and saves about 69 cycles at each call and 12
-for each byte of the string. Its loop gives a few of them back: the
-pointer has to be up to date at the return, so the loop steps it with
-`INC` where the helper form's loop can step Y. That takes 1 byte more
-of code, and about 5 cycles more for each byte of the string. A
-function that
-copies its string into an array with `for (; *s; ++s) out[n++] = *s;`
-ran 107 cycles faster for each call with `"HELLO"` in the
-self-contained form. `-O` weighs only the bytes when it
-chooses between the forms ("When `-O` takes the form" above), so a
-program that needs the cycles asks for the form with `self_contained`.
+for each byte of the string. Its loop can give a few of them back.
+The pointer has to be up to date at the return, so the loop steps it
+with `INC` and reloads Y, where the helper form's loop can step Y,
+which takes about 5 cycles more for each byte of the string. A
+function that copies its string into an array with
+`for (; *s; ++s) out[n++] = *s;` ran 107 cycles faster for each call
+with `"HELLO"` in the self-contained form. `-O` weighs only the bytes
+when it chooses between the forms ("When `-O` takes the form" above),
+so for a function whose cycles matter, `self_contained` requires the
+form.
 
 #### A literal passed at several calls
 

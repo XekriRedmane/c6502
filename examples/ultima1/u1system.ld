@@ -9,8 +9,8 @@
     $2003, where ProDOS and program selectors read it. The
     launcher's code and data follow the header.
 
-    The page-one helpers, in system_launcher.o's sections .text.page1
-    and .text.page1.over, run at $0100, and the file library,
+    The page-one helpers, in system_launcher.o's section .text.page1,
+    run at $0100, and the file library,
     system_mlib.o and prodos_mli.o, runs at $B700. Each is loaded in
     the file after what comes before it, and the launcher copies each
     from its load address (__page1_load, __mlib_load) to its run
@@ -26,8 +26,8 @@
     message after its JSR to print_inline, in .text.page1.over) is
     there because the helpers are 13 bytes too long for page1 with it.
     What the script doesn't name, which is the linker's __zp_init (119
-    bytes), is there because the file would be 39 bytes too long with
-    it. The linker writes __zp_init because .page1 and .mlib have load
+    bytes), is there too, although the file has room for it. The
+    linker writes __zp_init because .page1 and .mlib have load
     addresses, and nothing calls it, since the launcher copies them
     itself.
 */

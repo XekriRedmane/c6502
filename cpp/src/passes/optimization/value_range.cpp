@@ -81,7 +81,7 @@ const c99::Type_data_type& strip(const c99::Type_data_type& t) {
 // C types, or none for any other constant. The odd widths of the
 // bit-precise types aren't among them. A signed constant holds its bit
 // pattern (`ConstChar` 255 is -1), so the value is read at its class's
-// signedness.
+// width and signedness.
 std::optional<Int> int_const(const ir::Type_const& c) {
   switch (ir::kind(c)) {
     case ir::Kind_const::ConstChar:

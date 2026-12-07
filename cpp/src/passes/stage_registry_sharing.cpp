@@ -137,6 +137,10 @@ struct LinkMetadataC {
       if (d.nz) {
         out += ", \"nz\": true";
       }
+      if (!d.preserves.empty()) {
+        out += ", \"preserves\": ";
+        ListOf<Str>::encode(out, d.preserves);
+      }
       out += "}}";
     }
     out += "], \"externs\": [";
@@ -159,6 +163,10 @@ struct LinkMetadataC {
       BoolC::encode(out, e.carry);
       if (e.nz) {
         out += ", \"nz\": true";
+      }
+      if (!e.preserves.empty()) {
+        out += ", \"preserves\": ";
+        ListOf<Str>::encode(out, e.preserves);
       }
       out += "}}";
     }

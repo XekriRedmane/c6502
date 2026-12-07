@@ -87,6 +87,9 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
     if (d.nz) {
       line += " nz=true";
     }
+    if (!d.preserves.empty()) {
+      line += " preserves=" + join(d.preserves);
+    }
     lines.push_back(std::move(line));
   }
   for (const auto& e : meta.externs) {
@@ -102,6 +105,9 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
     }
     if (e.nz) {
       line += " nz=true";
+    }
+    if (!e.preserves.empty()) {
+      line += " preserves=" + join(e.preserves);
     }
     lines.push_back(std::move(line));
   }
@@ -437,6 +443,7 @@ void parse_record(std::string_view text, LinkMetadata& out) {
     d.changes = split_csv(r.get("changes"));
     d.carry = r.is_true("carry");
     d.nz = r.is_true("nz");
+    d.preserves = split_csv(r.get("preserves"));
     out.defs.push_back(std::move(d));
   } else if (kind == "ext") {
     if (parts.size() < 3) r.malformed();
@@ -448,6 +455,7 @@ void parse_record(std::string_view text, LinkMetadata& out) {
     e.pinned = parse_pinned(r, r.get("pinned"));
     e.carry = r.is_true("carry");
     e.nz = r.is_true("nz");
+    e.preserves = split_csv(r.get("preserves"));
     out.externs.push_back(std::move(e));
   } else if (kind == "share") {
     SlotShare share;

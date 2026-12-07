@@ -71,7 +71,7 @@ arguments. Those arguments can't contain braces.
 | `zeropage` | an object with static storage | Places the object in zero page at an address the compiler picks. |
 | `zeropage(addr)` | an object with static storage | Places the object in zero page at `addr`. |
 | `address(addr)` | a function, or an `extern` object | Names code or memory that's already at `addr`. |
-| `preserves_x`, `preserves_y` | a function with `address` | Says the routine leaves X (Y) as it found it. |
+| `preserves_x`, `preserves_y` | a function | Says the function returns X (Y) as it found it. |
 | `in_a`, `in_x`, `in_y`, and pairs such as `in_ay` | a parameter | Names the register (or two, low byte first) the parameter arrives in. |
 | `zeropage(addr)` | a parameter that isn't `register` | Passes the argument in zero page at `addr`. |
 | `inline_string` | a parameter that is a pointer to a const character type | Places the string literal argument in the bytes after the caller's `JSR`. |
@@ -463,8 +463,11 @@ uint8_t rom_sum(const char *s [[c6502::inline_string]],
 - **`return_bool_in_carry`, and the N and Z flags** that `-O` promises
   at the return of a function returning a byte. Both are set by the
   instructions after `inline_str_ret`, so a function can have either.
-- **`preserves_x` and `preserves_y`** go only on a routine at a fixed
-  address, and mean what they mean for any such routine.
+- **`preserves_x` and `preserves_y`** mean what they mean for any
+  function. Under `-O`, though, a function you define that has an
+  inline string can't change the register it promises, because the
+  save would go on the hardware stack above the return address that
+  `inline_str_ret` reads.
 - **`[[noreturn]]`.** A call of a noreturn function with an inline
   string stays a `JSR` with its string, where a call of any other
   noreturn function can become a `JMP`.
@@ -801,14 +804,57 @@ test to the bottom, so each pass through the loop takes one branch.
    BNE   .dump_buffer_to_screen@rot@0
 ```
 
-Only a routine with `address` can carry these attributes, because the
-compiler can't check that a function it compiles keeps the promise.
-The compiler trusts the declaration. Calling a routine declared
-`preserves_x` that changes X anyway is undefined behavior, so declare
-only what the routine's code shows. `<apple2/monitor_io.h>` declares
-what the ROM listings show for each Monitor routine. A routine that
-returns an `int`, a pointer, or any other 2-byte value can't be
-`preserves_x`, because the high byte of its result comes back in X.
+On a routine with `address`, the compiler trusts the declaration.
+Calling a routine declared `preserves_x` that changes X anyway is
+undefined behavior, so declare only what the routine's code shows.
+`<apple2/monitor_io.h>` declares what the ROM listings show for each
+Monitor routine. A function that returns an `int`, a pointer, or any
+other 2-byte value can't be `preserves_x`, because the high byte of
+its result comes back in X.
+
+#### On a function you define
+
+On a function written in C, the attribute is a promise that the
+compiler keeps. A caller compiled with `-O` then keeps its values in
+the register across the call, as it does for a ROM routine. A caller
+compiled without `-O` relies on the attribute only for a routine with
+`address`, but the function keeps its promise in either case.
+
+The compiler keeps the promise in one of two ways, and takes the
+first that works.
+
+1. When no instruction in the function writes the register, the
+   function needs no extra code. A call counts as a write unless the
+   callee promises the register too, or the callee is defined in the
+   same source file and writes the register nowhere, by the same test.
+   The frame of a function on the soft stack is torn down through X
+   and Y, so a function compiled without `-O` usually fails this test.
+2. Otherwise the function saves the register on the hardware stack on
+   entry and restores it at each return. For X alone the save is
+   `TXA; PHA` (2 bytes, 5 cycles), and the restore is `PLA; TAX`
+   (2 bytes, 6 cycles). When A holds an argument at the entry or the
+   result at a return, the save or restore keeps A in Y meanwhile, as
+   in `TAY; PLA; TAX; TYA`, which adds 2 bytes and 4 cycles. When Y is
+   promised too, or holds the high byte of the result, A waits in
+   `DPTR` instead, which adds 4 bytes and 6 cycles. Y alone is the
+   mirror image, and both registers cost the sum of the two.
+
+A call at the end of the function stays a `JMP` when the callee makes
+the same promise and takes no argument in the register, since the
+callee then returns the register to the original caller unchanged.
+Any other call at the end becomes a `JSR`, followed by the restore and
+an `RTS`.
+
+Every unit that declares the function has to give it the same
+attributes. The link fails when the unit that defines the function
+and a unit that calls it disagree, because the caller relies on the
+promise that its own declaration makes.
+
+Under `-O`, a function that returns a byte sets N and Z from it at
+its return, with a `TAX` when the last instruction doesn't already do
+that. A function that promises X does it with `TAY` instead, and a
+function that promises both X and Y doesn't make that promise about
+the flags.
 
 ### One-byte enums
 
@@ -1328,8 +1374,9 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | A `zp_abi` routine with `address` that returns more than 2 bytes | Those come back in `HARGS`, where the routine doesn't put them. A pointer comes back in A and X, as a 2-byte integer does. |
 | A `zp_abi` routine with `address` that returns a struct or union of more than 2 bytes | It would come back through a hidden pointer to the caller's storage, which the routine doesn't read. |
 | Taking the address of a `zp_abi` routine with `address` | A call through a pointer passes its arguments on the soft stack. |
-| `preserves_x` or `preserves_y` on a function without `address`, or on a function definition | The compiler can't check that code it compiles keeps the promise. |
-| `preserves_x` on a routine that returns an `int`, an `unsigned int`, a pointer, or a 2-byte `_BitInt` | The high byte of the result comes back in X. |
+| `preserves_x` on a function that returns an `int`, an `unsigned int`, a pointer, or a 2-byte `_BitInt` | The high byte of the result comes back in X. |
+| `preserves_x` or `preserves_y` on a function you define that has an `inline_string` parameter and changes the register, under `-O` | The save would go on the hardware stack above the return address that the function finds its string through. |
+| `preserves_x` or `preserves_y` on the declarations of a function in some source files but not others | A caller relies on the promise its own declaration makes. The linker reports it. |
 | `return_bool_in_carry` on some declarations of a function but not all | A caller compiled without it would read A instead of the carry flag. |
 | `return_bool_in_carry` on a function returning a struct that isn't one value of 1 or 2 bytes followed by one `bool` | Only that shape fits in A, X, and the carry flag. |
 | `preserves_x` on a routine that returns a struct whose value is an `int` or `unsigned int` | The high byte of the value comes back in X. |

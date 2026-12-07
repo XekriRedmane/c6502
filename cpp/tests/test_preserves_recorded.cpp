@@ -32,7 +32,7 @@ TEST_CASE("parse: test_preserves.py::TestParse::test_rejected (call 1)") {
       "{\"type\": \"ParserError\", \"message\": \"`c6502::preserves_x` doesn't take an argument\"}\n");
 }
 
-TEST_CASE("parse: test_preserves.py::TestParse::test_rejected (call 2)") {
+TEST_CASE("parse: preserves_x on a function definition") {
   c6502::testing::check_record(
       "c6502-capture 2\n"
       "pass parse\n"
@@ -41,8 +41,10 @@ TEST_CASE("parse: test_preserves.py::TestParse::test_rejected (call 2)") {
       "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
       "input-json\n"
       "\"[[c6502::preserves_x]] void f(void) {}\"\n"
-      "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"function 'f' is defined here, so it can't have `preserves_x` or `preserves_y`. Those describe a routine at a fixed address (`[[c6502::address(...)]]`), whose code the compiler doesn't compile and so can't check\"}\n");
+      "output\n"
+      "Program([\n"
+      "  FunctionDecl(function_decl(\"f\" [] Block([]) FunType([] Void) None None [] false None [\"X\"] None false))\n"
+      "])\n");
 }
 
 TEST_CASE("parse: test_preserves.py::TestParse::test_rejected (call 3)") {

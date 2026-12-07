@@ -72,6 +72,10 @@ std::string carry_conflict(std::string_view name);
 // whether `name` returns its byte with N and Z set from it.
 std::string nz_conflict(std::string_view name);
 
+// Returns the message of the link error for units that disagree on the
+// registers `name` gives back (`preserves_x` and `preserves_y`).
+std::string preserves_conflict(std::string_view name);
+
 // Returns the message of the link error for units that disagree on
 // whether `name` takes an `[[c6502::inline_string]]` parameter.
 std::string inline_string_conflict(std::string_view name);

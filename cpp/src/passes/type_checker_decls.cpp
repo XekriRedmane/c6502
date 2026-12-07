@@ -549,7 +549,7 @@ void TypeChecker::add_or_merge_function(const std::string& name, const ir::FunTy
   const Type fun_type = ftype;
   const Symbol* existing = symbols.find(name);
   if (existing == nullptr) {
-    check_preserves(name, fun_type, address_in, preserves_in, &types);
+    check_preserves(name, fun_type, preserves_in, &types);
     check_section(name, section_in, address_in, std::nullopt);
     symbols.insert_or_assign(name, Symbol{.type = fun_type,
                                           .attrs = FunAttr{.defined = defined,
@@ -599,7 +599,7 @@ void TypeChecker::add_or_merge_function(const std::string& name, const ir::FunTy
   }
   NameSet preserves = prior->preserves;
   preserves.insert(preserves_in.begin(), preserves_in.end());
-  check_preserves(name, fun_type, address, preserves, &types);
+  check_preserves(name, fun_type, preserves, &types);
   const std::optional<std::string> section = merge_section(name, prior->section, section_in);
   check_section(name, section, address, std::nullopt);
   std::vector<std::optional<Int>> param_zeropage =

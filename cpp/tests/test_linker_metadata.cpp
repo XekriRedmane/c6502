@@ -649,6 +649,23 @@ TEST_CASE("merge: units that disagree on an N/Z return are a link error") {
   CHECK(error_of([&] { linker::merge({lib, with_externs({e})}); }) == "no error");
 }
 
+TEST_CASE("merge: units that disagree on preserves_x or preserves_y are a link error") {
+  FunctionMeta d = def("put", {});
+  d.preserves = {"X"};
+  const LinkMetadata lib = with_defs({d});
+  const std::string want = "LinkError: " + linker::preserves_conflict("put");
+  ExternMeta none = ext("put", {});
+  ExternMeta y = ext("put", {});
+  y.preserves = {"Y"};
+  for (const ExternMeta& e : {none, y}) {
+    CHECK(error_of([&] { linker::merge({lib, with_externs({e})}); }) == want);
+    CHECK(error_of([&] { linker::merge({with_externs({e}), lib}); }) == want);
+  }
+  ExternMeta x = ext("put", {});
+  x.preserves = {"X"};
+  CHECK(error_of([&] { linker::merge({lib, with_externs({x})}); }) == "no error");
+}
+
 TEST_CASE("slot_sharing: test_slot_sharing.py::TestAcrossUnits::test_checks") {
   SlotShare s = share({{"add_page", {"__zpabi_add_page__p_0", "__zpabi_add_page__p_1"}}},
                       {"main"});

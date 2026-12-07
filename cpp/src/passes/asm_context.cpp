@@ -61,6 +61,14 @@ const asdl::Int* AsmContext::fixed_address(std::string_view name) const {
   return it == fixed->end() ? nullptr : &it->second;
 }
 
+bool AsmContext::keeps_register(std::string_view name, std::string_view reg) const {
+  if (promises == nullptr) {
+    return false;
+  }
+  const auto it = promises->find(name);
+  return it != promises->end() && it->second.find(reg) != it->second.end();
+}
+
 AsmContext AsmContext::with_nz_returns(NameSet names) const {
   AsmContext out = *this;
   out.nz_returns = std::make_shared<const NameSet>(std::move(names));

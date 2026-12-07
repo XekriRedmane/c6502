@@ -11,6 +11,7 @@
 #include "passes/ir_check.h"
 #include "passes/optimization/split_tables.h"
 #include "passes/optimized_front.h"
+#include "passes/register_promises.h"
 #include "passes/replace_pseudoregisters.h"
 #include "passes/slot_sharing.h"
 #include "passes/translate_for_codegen.h"
@@ -40,8 +41,23 @@ OrderedSymbolAddrs zp_equs(const ZpGlobals& zp) {
   return merged_symbol_addrs(std::move(out), pairs_of(zp.fixed));
 }
 
-AsmContext context_of(const ZpGlobals& zp) {
+// Returns the registers that the C function `name` promises to give
+// back, which the link checks every unit agrees on. A routine at a fixed
+// address isn't checked, since its code, not a unit, keeps the promise.
+std::vector<std::string> linked_promise(const SymbolTable& symbols, const std::string& name) {
+  const Symbol* sym = symbols.find(name);
+  const auto* fun = sym != nullptr ? std::get_if<FunAttr>(&sym->attrs) : nullptr;
+  if (fun == nullptr || fun->address) {
+    return {};
+  }
+  return {fun->preserves.begin(), fun->preserves.end()};
+}
+
+AsmContext context_of(const ZpGlobals& zp, const SymbolTable& symbols) {
   AsmContext ctx;
+  if (RegisterPromises promises = register_promises(symbols); !promises.empty()) {
+    ctx.promises = std::make_shared<const RegisterPromises>(std::move(promises));
+  }
   ctx.layout = zp.layout;
   auto user = std::make_shared<UserZpGlobals>();
   user->addrs = map_of(zp.addrs);
@@ -142,7 +158,7 @@ AbiLayouts abi_layouts(const Abi& abi) {
 StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_ast::Program& tac,
                             StageTables& tables, bool emit) {
   const ZpGlobals zp = plan(unoptimized_tac, tac, tables, /*promote=*/true);
-  const AsmContext ctx = context_of(zp);
+  const AsmContext ctx = context_of(zp, tables.symbols);
   OptimizedFront front = optimized_front(tac, tables.c99, tables.symbols, tables.types, zp,
                                          tables.statics, ctx);
   const AsmContext region_ctx = ctx.with_nz_returns(front.nz_returns);
@@ -167,9 +183,11 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
     args.meta->shares = front.shares;
     for (auto& d : args.meta->defs) {
       d.nz = front.nz_returns.contains(d.name);
+      d.preserves = linked_promise(tables.symbols, d.name);
     }
     for (auto& e : args.meta->externs) {
       e.nz = front.nz_returns.contains(e.name);
+      e.preserves = linked_promise(tables.symbols, e.name);
     }
     for (const auto& [name, sym] : tables.symbols) {
       if (const auto s = split_tables::split_of(name, sym)) {
@@ -200,7 +218,7 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
 StageResult unoptimized_stage(const tac_ast::Program& tac, StageTables& tables,
                               bool link_metadata, bool emit) {
   const ZpGlobals zp = plan(tac, tac, tables, /*promote=*/false);
-  const AsmContext ctx = context_of(zp);
+  const AsmContext ctx = context_of(zp, tables.symbols);
   const OrderedMap<std::string, ZpLayout> fixed = fixed_address_layouts(tac, tables.c99, &tables.types);
   Abi fixed_abi;
   for (const auto& [name, layout] : fixed) {

@@ -150,7 +150,7 @@ bool is_source_error(std::string_view type) {
       "IdentifierResolutionError", "LabelResolutionError", "LoopLabelingError", "UnrollError",
       "ConstantExpressionError", "TypeCheckError", "AbiSelectionError", "RegallocError",
       "ZpSlotAllocationError", "ZpLocalAllocationError", "FrameSizeError",
-      "RecursionSaveError", "NotImplementedError",
+      "RecursionSaveError", "RegisterPromiseError", "NotImplementedError",
   };
   for (const char* name : kNames) {
     if (is_a(type, name)) return true;

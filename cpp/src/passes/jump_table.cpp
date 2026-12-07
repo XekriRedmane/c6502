@@ -24,14 +24,21 @@ using ::c6502::asdl::isa;
 using Instructions = std::vector<ir::Type_instruction>;
 
 constexpr std::size_t kMinCases = 4;
-// The largest case value, since the dispatch doubles the value with
-// `ASL` into a byte index of the table.
+// The largest index of a table, since the dispatch doubles it with
+// `ASL` into a byte offset in the table.
 constexpr long kMaxCaseValue = 127;
+// The largest case value of a chain, which a table takes when its
+// values share enough factors of 2 to bring the index down to
+// `kMaxCaseValue`.
+constexpr long kMaxChainValue = 255;
 // The bytes of `CMP #base; BCC default`, which a table whose first
 // entry isn't for 0 needs.
 constexpr long kLowerBoundCheck = 4;
 // `RTS` pulls the address the two `PHA`s pushed and adds one.
 constexpr long kDispatch = 11;
+// The bytes of `LSR A; BCS default`, which halve a value whose case
+// values are all even and send an odd one to the default.
+constexpr long kHalve = 3;
 
 bool is_a(const ir::Type_operand& op) {
   const auto* reg = as<ir::Reg>(op);
@@ -72,7 +79,7 @@ std::vector<Case> chain_at(const Instructions& instrs, std::size_t i,
     const auto* br = as<ir::Branch>(instrs[i + 1]);
     const ir::Imm* imm = cmp != nullptr ? as<ir::Imm>(cmp->right) : nullptr;
     if (!(cmp != nullptr && is_a(cmp->left) && imm != nullptr &&
-          0 <= imm->value && imm->value <= kMaxCaseValue && br != nullptr &&
+          0 <= imm->value && imm->value <= kMaxChainValue && br != nullptr &&
           isa<ir::EQ>(br->cond))) {
       break;
     }
@@ -118,14 +125,40 @@ std::optional<Instructions> table_for(const Instructions& instrs, std::size_t i,
     default_at = end;
     rest = end;
   }
-  const asdl::Int lo = *distinct.begin();
   const asdl::Int hi = *distinct.rbegin();
-  const asdl::Int base = 2 * lo <= kLowerBoundCheck ? asdl::Int(0) : lo;
+  // The table is indexed by the value shifted right by `shift`, when
+  // every case value is a multiple of 2 to that power, and each halving
+  // takes an `LSR A; BCS default` in front of the dispatch.
+  std::optional<long> table_bytes;
+  int shift = 0;
+  long base = 0;
+  const auto lo = static_cast<long>(*distinct.begin());
+  for (int s = 0;; ++s) {
+    if (!std::all_of(distinct.begin(), distinct.end(), [&](const asdl::Int& k) {
+          return (static_cast<long>(k) & ((1L << s) - 1)) == 0;
+        })) {
+      break;
+    }
+    const long hi_s = static_cast<long>(hi) >> s;
+    if (hi_s > kMaxCaseValue) {
+      continue;
+    }
+    const long lo_s = lo >> s;
+    const long base_s = 2 * lo_s <= kLowerBoundCheck ? 0 : lo_s;
+    const long bytes = (base_s != 0 ? kLowerBoundCheck : 0) + 4 + kDispatch +
+                       2 * (hi_s - base_s + 1) + kHalve * s;
+    if (!table_bytes || bytes < *table_bytes) {
+      table_bytes = bytes;
+      shift = s;
+      base = base_s;
+    }
+  }
+  if (!table_bytes) {
+    return std::nullopt;
+  }
   const asdl::Int chain_bytes =
       2 * static_cast<long>(end - i) + (jump_default ? 3 : 0);
-  const asdl::Int table_bytes =
-      asdl::Int(base != 0 ? kLowerBoundCheck : 0) + 4 + kDispatch + 2 * (hi - base + 1);
-  excess = table_bytes - chain_bytes;
+  excess = asdl::Int(*table_bytes) - chain_bytes;
   if (excess >= asdl::Int(kStubBytes * static_cast<long>(pairs.size()))) {
     return std::nullopt;
   }
@@ -165,10 +198,10 @@ std::optional<Instructions> table_for(const Instructions& instrs, std::size_t i,
   const std::string table = ".jtab@" + asdl::int_to_string(counter);
   counter += 1;
   std::vector<std::string> targets;
-  for (asdl::Int v = base; v <= hi; v += 1) {
+  for (long v = base; v <= (static_cast<long>(hi) >> shift); v += 1) {
     std::string target = *default_label;
     for (const auto& c : pairs) {
-      if (c.key == v) {
+      if (c.key == asdl::Int(v << shift)) {
         target = c.target;
         break;
       }
@@ -178,11 +211,15 @@ std::optional<Instructions> table_for(const Instructions& instrs, std::size_t i,
   Instructions code;
   const ir::Type_operand reg_a = ir::Reg{.reg = ir::A{}};
   if (base != 0) {
-    code.push_back(ir::Compare{.left = reg_a, .right = ir::Imm{.value = base}});
+    code.push_back(ir::Compare{.left = reg_a, .right = ir::Imm{.value = base << shift}});
     code.push_back(ir::Branch{.cond = ir::CC{}, .target = *default_label});
   }
   code.push_back(ir::Compare{.left = reg_a, .right = ir::Imm{.value = hi + 1}});
   code.push_back(ir::Branch{.cond = ir::CS{}, .target = *default_label});
+  for (int s = 0; s < shift; ++s) {
+    code.push_back(ir::LogicalShiftRight{.dst = reg_a});
+    code.push_back(ir::Branch{.cond = ir::CS{}, .target = *default_label});
+  }
   code.push_back(ir::JumpTable{
       .table = table, .index = index, .base = base, .targets = targets});
   if (new_label) {

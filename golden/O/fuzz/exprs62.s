@@ -172,10 +172,8 @@ check:
    LDA   v3
    CLC
    SBC   #$45
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_check__0
+   LDA   __local_check__0
+   ADC   #$00
    STA   __local_check__r_0
    LDA   #$00
    ADC   #$00

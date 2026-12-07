@@ -358,10 +358,8 @@ f2:
    INY
    STA   (SSP),Y
    JSR   f3
-   LDA   #$00
-   ROL
-   CLC
-   ADC   $C1
+   LDA   $C1
+   ADC   #$00
    STA   $81
    LDA   #$00
    ADC   $C0

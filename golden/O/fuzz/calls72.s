@@ -202,12 +202,9 @@ f2:
    INY
    LDA   (FP),Y
    SBC   __local_f2__5
-   LDA   #$00
-   ROL
-   STA   __local_f2__0
-   CLC
    LDY   #$14
-   ADC   (FP),Y
+   LDA   (FP),Y
+   ADC   #$00
    STA   __local_f2__1
    LDA   __local_f2__4
    EOR   __local_f2__3

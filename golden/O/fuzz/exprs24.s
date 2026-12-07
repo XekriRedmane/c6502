@@ -157,10 +157,8 @@ check:
    EOR   #$80
 .cmp_novf@11:
    ASL
-   LDA   #$00
-   ROL
-   CLC
-   ADC   v3
+   LDA   v3
+   ADC   #$00
    BCC   .carry_inc@0
    INC   __local_check__2
 .carry_inc@0:

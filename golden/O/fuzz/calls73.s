@@ -277,10 +277,8 @@ f4:
    INY
    LDA   (FP),Y
    SBC   #$00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   $82
+   LDA   $82
+   ADC   #$00
    STA   $80
    LDA   $81
    ADC   #$00

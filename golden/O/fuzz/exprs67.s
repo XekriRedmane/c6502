@@ -198,10 +198,8 @@ check:
    SBC   #$00
    LDA   #$4E
    SBC   #$00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   HARGS+4
+   LDA   HARGS+4
+   ADC   #$00
    STA   __local_check__1
    LDA   #$00
    ADC   #$00

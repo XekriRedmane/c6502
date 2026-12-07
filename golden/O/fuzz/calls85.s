@@ -351,12 +351,8 @@ f1:
    EOR   #$80
 .cmp_novf@28:
    ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   STA   __local_f1__r
    LDA   __local_f1__0
-   CMP   __local_f1__r
+   SBC   #$00
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@29

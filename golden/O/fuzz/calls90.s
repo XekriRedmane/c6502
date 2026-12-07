@@ -222,10 +222,8 @@ f3:
    SBC   __local_f3__1
    LDA   g2+3
    SBC   __local_f3__0
-   TXA
-   ROL
-   CLC
-   ADC   __local_f3__2
+   LDA   __local_f3__2
+   ADC   #$00
    BCC   .carry_inc@1
    INX
 .carry_inc@1:

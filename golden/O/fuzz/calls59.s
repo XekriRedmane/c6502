@@ -390,10 +390,8 @@ f3:
    SBC   g0+3
    LDA   __local_f3__0
    SBC   g0+4
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f3__6
+   LDA   __local_f3__6
+   ADC   #$00
    STA   __local_f3__0
    BCC   .carry_inc@1
    INC   __local_f3__5

@@ -253,10 +253,8 @@ f0:
    SBC   #$00
    LDA   __local_f0__0
    SBC   #$00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __zpabi_f0__py
+   LDA   __zpabi_f0__py
+   ADC   #$00
    STA   __zpabi_f1__p0_2
    LDA   #$00
    ADC   #$00
@@ -280,9 +278,7 @@ f0:
    BVC   .jcmp_novf@23
    EOR   #$80
 .jcmp_novf@23:
-   BMI   .lb_skip@1
-   JMP   .loop@2_break
-.lb_skip@1:
+   BPL   .loop@2_break
    LDA   __local_f0__l0_0
    CMP   __zpabi_f0__p1
    LDA   __local_f0__l0_1
@@ -319,10 +315,8 @@ f0:
    LDA   __local_f0__l0_1
    STA   __zpabi_f1__p1_1
    JSR   f1
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f0__it_0
+   LDA   __local_f0__it_0
+   ADC   #$00
    STA   __zpabi_f1__p0_2
    LDA   #$00
    ADC   __local_f0__it_1

@@ -17,7 +17,6 @@ __local_check__0	EQU	$87
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check section=.text local=false zero=false
-; item check@run1 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item v0 section=.bss local=false zero=true
@@ -82,7 +81,10 @@ check:
    BVC   .cmp_novf@7
    EOR   #$80
 .cmp_novf@7:
-   JSR   check@run1
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
    STA   __local_check__r_1
    LDA   v2
    BMI   .sx_neg@8
@@ -111,10 +113,9 @@ check:
    BVC   .cmp_novf@12
    EOR   #$80
 .cmp_novf@12:
-   JSR   check@run1
-   STA   __local_check__fail_1
+   ASL
    LDA   __local_check__r_1
-   CMP   __local_check__fail_1
+   SBC   #$00
    LDA   #$00
    SBC   #$00
    BVC   .jcmp_novf@13
@@ -183,7 +184,10 @@ check:
    BVC   .cmp_novf@19
    EOR   #$80
 .cmp_novf@19:
-   JSR   check@run1
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
    STA   __local_check__0
    LDA   v0+3
    CMP   v4+3
@@ -256,15 +260,6 @@ check:
 .if_end@13:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
-   RTS
-
-check@run1:
-   SUBROUTINE
-
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
    RTS
 
 check@run0:

@@ -198,10 +198,9 @@ check:
    BVC   .cmp_novf@15
    EOR   #$80
 .cmp_novf@15:
-   JSR   check@run0
-   STA   __local_check__0
+   ASL
    LDA   #$02
-   CMP   __local_check__0
+   SBC   #$00
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@16

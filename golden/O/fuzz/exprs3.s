@@ -160,10 +160,8 @@ check:
    EOR   #$80
 .cmp_novf@11:
    ASL
-   TYA
-   ROL
-   CLC
-   ADC   __local_check__r_1
+   LDA   __local_check__r_1
+   ADC   #$00
    STA   __local_check__r_3
    BCC   .carry_inc@0
    INC   __local_check__r_2

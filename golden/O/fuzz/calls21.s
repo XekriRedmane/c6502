@@ -532,10 +532,8 @@ f1:
    LDA   #$00
    INY
    SBC   (FP),Y
-   LDA   #$00
-   ROL
-   CLC
-   ADC   $82
+   LDA   $82
+   ADC   #$00
    STA   $80
    BCC   .carry_inc@0
    INC   $81

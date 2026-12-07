@@ -452,10 +452,8 @@ f4:
    LDA   __local_f4__1
    JSR   f5
    DC.B  $7F, $05, $78, $00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f4__it_0
+   LDA   __local_f4__it_0
+   ADC   #$00
    STA   __local_f4__1
    LDA   #$00
    ADC   __local_f4__it_1
@@ -506,10 +504,8 @@ f4:
    SBC   g0+2
    LDA   __zpabi_f5__p3_0
    SBC   g0+3
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f4__2
+   LDA   __local_f4__2
+   ADC   #$00
    BCC   .carry_inc@1
    INC   __local_f4__9
 .carry_inc@1:
@@ -623,10 +619,8 @@ f3:
    EOR   #$80
 .cmp_novf@40:
    ASL
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f3__3
+   LDA   __local_f3__3
+   ADC   #$00
    BCC   .carry_inc@2
    INC   __local_f3__2
 .carry_inc@2:
@@ -718,10 +712,8 @@ f3:
    LDA   __local_f3__l3_0
    JSR   f5
    DC.B  $41, $00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f3__it_0
+   LDA   __local_f3__it_0
+   ADC   #$00
    STA   __local_f3__5
    LDA   #$00
    ADC   __local_f3__it_1

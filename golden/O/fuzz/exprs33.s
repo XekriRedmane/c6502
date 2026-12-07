@@ -208,10 +208,8 @@ check:
    SBC   HARGS+7
    LDA   __local_check__0
    SBC   HARGS+8
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_check__7
+   LDA   __local_check__7
+   ADC   #$00
    STA   __local_check__1
    LDA   #$00
    ADC   #$00

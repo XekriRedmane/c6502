@@ -89,11 +89,9 @@ f4:
    SBC   g1+2
    LDA   #$00
    SBC   g1+3
-   LDA   #$00
-   ROL
-   CLC
    DEY
-   ADC   (__zpabi_f4__pp_0),Y
+   LDA   (__zpabi_f4__pp_0),Y
+   ADC   #$00
    BCC   .carry_inc@0
    INC   __local_f4__1
 .carry_inc@0:
@@ -449,10 +447,8 @@ f0:
    SBC   __local_f0__1
    LDA   __local_f0__r_1
    SBC   __local_f0__0
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f0__l0_0
+   LDA   __local_f0__l0_0
+   ADC   #$00
    STA   __local_f0__l0_1
    LDA   #$00
    ADC   #$00

@@ -80,10 +80,8 @@ check:
    EOR   #$80
 .cmp_novf@2:
    ASL
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_check__1
+   LDA   __local_check__1
+   ADC   #$00
    STA   __local_check__fail_1
    BCC   .carry_inc@0
    INC   __local_check__2
@@ -297,10 +295,8 @@ check:
    LDA   __local_check__v1
    CLC
    SBC   #$01
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_check__2
+   LDA   __local_check__2
+   ADC   #$00
    BCC   .carry_inc@1
    INC   __local_check__1
 .carry_inc@1:

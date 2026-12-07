@@ -608,7 +608,10 @@ f3:
 .jcmp_novf@16:
    BPL   .loop@1_break
    LDA   __zpabi_f3__p0_0
-   JSR   f3@run0
+   AND   #$03
+   EOR   #$02
+   SEC
+   SBC   #$02
    LDX   __local_f3__l2
    STX   __zpabi_f4__p1_0
    LDX   #$00
@@ -616,11 +619,7 @@ f3:
    STX   __zpabi_f4__p1_2
    STX   __zpabi_f4__p1_3
    JSR   f4
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f3__it_0
-   CLC
+   LDA   __local_f3__it_0
    ADC   __local_f3__l2
    STA   __local_f3__l2
    INC   __local_f3__it_0
@@ -769,12 +768,8 @@ f1:
    SBC   g0
    LDA   g0+1
    SBC   g0+1
-   LDA   #$00
-   ROL
-   STA   __local_f1__0
    TYA
-   CLC
-   ADC   __local_f1__0
+   ADC   #$00
    STA   __local_f1__py
    LDA   #$00
    ADC   #$00

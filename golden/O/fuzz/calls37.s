@@ -579,11 +579,7 @@ f0:
    LDY   __zpabi_f0__p1_0
    JSR   f2
    DC.B  $48, $45, $4C, $4C, $4F, $00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f0__it_0
-   CLC
+   LDA   __local_f0__it_0
    ADC   __local_f0__l1
    STA   __local_f0__l1
    INC   __local_f0__it_0

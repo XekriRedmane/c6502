@@ -56,6 +56,7 @@
 #include "passes/branch_to_next_drop.h"
 #include "passes/branch_value_thread.h"
 #include "passes/carry_compare.h"
+#include "passes/carry_feed.h"
 #include "passes/carry_halve.h"
 #include "passes/carry_in_add.h"
 #include "passes/carry_inc.h"
@@ -130,6 +131,8 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
        [ctx, slots](P p) { return apply_carry_halve(std::move(p), ctx, slots); }},
       {"carry_in_add",
        [ctx, slots](P p) { return apply_carry_in_add(std::move(p), ctx, slots); }},
+      {"carry_feed",
+       [ctx, slots](P p) { return apply_carry_feed(std::move(p), ctx, slots); }},
       {"inc_peephole", [](P p) { return apply_inc_peephole(std::move(p)); }},
       {"inc_low_byte_test", [](P p) { return apply_inc_low_byte_test(std::move(p)); }},
       {"carry_inc", [](P p) { return apply_carry_inc_peephole(std::move(p)); }},

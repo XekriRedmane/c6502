@@ -85,8 +85,8 @@ TEST_CASE("the sweep holds c6502's passes in its order") {
     names.emplace_back(p.name);
   }
   const std::vector<std::string> expected = {
-      "split_mem_to_mem", "carry_halve", "carry_in_add", "inc_peephole",
-      "inc_low_byte_test", "carry_inc", "dec_peephole", "sub1_test_zero",
+      "split_mem_to_mem", "carry_halve", "carry_in_add", "carry_feed",
+      "inc_peephole", "inc_low_byte_test", "carry_inc", "dec_peephole", "sub1_test_zero",
       "element_in_place", "direct_index_load", "dead_pha_pla", "cpx_cpy",
       "memory_value_propagation", "shift_in_a", "redundant_load_after_rmw",
       "redundant_load", "redundant_store", "constant_store_order", "join_store",

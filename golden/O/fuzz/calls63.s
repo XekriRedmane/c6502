@@ -962,10 +962,8 @@ f1:
    EOR   #$80
 .cmp_novf@28:
    ASL
-   LDA   #$00
-   ROL
-   CLC
-   ADC   $82
+   LDA   $82
+   ADC   #$00
    STA   $80
    BCC   .carry_inc@3
    INC   $81

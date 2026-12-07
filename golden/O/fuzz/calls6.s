@@ -371,10 +371,8 @@ f0:
    LDX   __local_f0__p0_1
    LDA   __local_f0__p0_0
    JSR   f2
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f0__it_0
+   LDA   __local_f0__it_0
+   ADC   #$00
    STA   __local_f0__3
    LDA   #$00
    ADC   __local_f0__it_1

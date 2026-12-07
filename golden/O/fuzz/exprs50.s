@@ -264,10 +264,8 @@ check:
    CMP   #$07
    LDA   __zpabi_check__v2_1
    SBC   #$00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_check__6
+   LDA   __local_check__6
+   ADC   #$00
    TAX
    LDA   __zpabi_check__v5_0
    STA   __local_check__0

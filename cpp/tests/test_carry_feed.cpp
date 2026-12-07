@@ -1,0 +1,207 @@
+// Tests that run the carry-feed pass on asm.
+#include <string>
+
+#include "asm_text.h"
+#include "doctest.h"
+#include "passes/carry_feed.h"
+
+namespace {
+
+using c6502::asm_text::expect;
+using c6502::asm_text::instructions;
+using c6502::asm_text::program;
+
+const std::string kM = R"(Data("m" 0))";
+const std::string kY = R"(Data("y" 0))";
+const std::string kR = R"(Data("r" 0))";
+const std::string kT = R"(Data("__local_f__t" 0))";
+const std::string kLo = R"(Data("__local_f__lo" 0))";
+const std::string kHi = R"(Data("__local_f__hi" 0))";
+const std::string kA = "Reg(A)";
+const std::string kRet = "Return(false false false)";
+const std::string kRol = "RotateLeft(Reg(A)) ";
+const std::string kEor1 = "Xor(Reg(A) Imm(1) Reg(A)) ";
+const std::string kClc = "ClearCarry ";
+const std::string kSec = "SetCarry ";
+
+std::string mov(const std::string& src, const std::string& dst) {
+  return "Mov(" + src + " " + dst + " false) ";
+}
+std::string adc(const std::string& src) { return "Add(" + src + " Reg(A)) "; }
+std::string sbc(const std::string& src) { return "Sub(" + src + " Reg(A)) "; }
+std::string cmp(const std::string& src) { return "Compare(Reg(A) " + src + ") "; }
+
+// `LDA #0; ROL`, the carry as a byte in A.
+const std::string kCarryByte = mov("Imm(0)", kA) + kRol;
+// `LDA #0; ADC #0`, the same for the carry out of an add.
+const std::string kCarryByteAdc = mov("Imm(0)", kA) + adc("Imm(0)");
+
+std::string run(const std::string& instrs) {
+  return instructions(
+      c6502::passes::apply_carry_feed(program(instrs), c6502::passes::AsmContext{}));
+}
+
+}  // namespace
+
+TEST_CASE("carry_feed adds the carry where the byte was added") {
+  SUBCASE("a compare added to a byte, with A holding the byte") {
+    CHECK(run(mov(kM, kA) + kSec + sbc("Imm(10)") + kCarryByte + kClc + adc(kM) + mov(kA, kR) +
+              kRet) == expect(mov(kM, kA) + kSec + sbc("Imm(10)") + mov(kM, kA) + adc("Imm(0)") +
+                              mov(kA, kR) + kRet));
+  }
+  SUBCASE("the byte through a slot") {
+    CHECK(run(kCarryByteAdc + mov(kA, kT) + mov(kY, kA) + kClc + adc(kT) + mov(kA, kR) + kRet) ==
+          expect(mov(kY, kA) + adc("Imm(0)") + mov(kA, kR) + kRet));
+  }
+  SUBCASE("the complement subtracted") {
+    CHECK(run(kCarryByte + kEor1 + mov(kA, kT) + mov(kY, kA) + kSec + sbc(kT) + mov(kA, kR) +
+              kRet) == expect(mov(kY, kA) + sbc("Imm(0)") + mov(kA, kR) + kRet));
+  }
+  SUBCASE("a load of the slot that nothing reads goes too") {
+    CHECK(run(kCarryByte + mov(kA, kT) + mov(kT, kA) + mov(kY, kA) + kClc + adc(kT) + mov(kA, kR) +
+              kRet) == expect(mov(kY, kA) + adc("Imm(0)") + mov(kA, kR) + kRet));
+  }
+  SUBCASE("an add just before the consumer, when the carry is dead after") {
+    CHECK(run(kCarryByte + mov(kA, kT) + mov(kY, kA) + kClc + adc(kM) + kClc + adc(kT) +
+              mov(kA, kR) + kRet) == expect(mov(kY, kA) + adc(kM) + mov(kA, kR) + kRet));
+  }
+  SUBCASE("a subtract just before the consumer of the complement") {
+    CHECK(run(kCarryByte + kEor1 + mov(kA, kT) + mov(kY, kA) + kSec + sbc("Imm(4)") + kSec +
+              sbc(kT) + mov(kA, kR) + kRet) ==
+          expect(mov(kY, kA) + sbc("Imm(4)") + mov(kA, kR) + kRet));
+  }
+  SUBCASE("the 16-bit > 255 test of the byte sets the carry again") {
+    CHECK(run(kCarryByte + mov(kA, kHi) + mov(kM, kA) + kClc + sbc("Imm(255)") + mov(kHi, kA) +
+              sbc("Imm(0)") + kCarryByte + kEor1 + mov(kA, kT) + mov(kY, kA) + kSec + sbc(kT) +
+              mov(kA, kR) + kRet) ==
+          expect(mov(kM, kA) + mov(kY, kA) + sbc("Imm(0)") + mov(kA, kR) + kRet));
+  }
+  SUBCASE("LDA t; LSR sets the carry again") {
+    const std::string inc = R"(Inc(Data("k" 0)) )";
+    CHECK(run(kCarryByte + mov(kA, kT) + inc + mov(kT, kA) + "LogicalShiftRight(Reg(A)) " +
+              mov(kY, kA) + adc(kM) + mov(kA, kR) + kRet) ==
+          expect(inc + mov(kY, kA) + adc(kM) + mov(kA, kR) + kRet));
+  }
+}
+
+TEST_CASE("carry_feed keeps the byte") {
+  SUBCASE("SBC of the carry itself, which needs the complement") {
+    const std::string text =
+        kCarryByte + mov(kA, kT) + mov(kY, kA) + kSec + sbc(kT) + mov(kA, kR) + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("ADC of the complement") {
+    const std::string text =
+        kCarryByte + kEor1 + mov(kA, kT) + mov(kY, kA) + kClc + adc(kT) + mov(kA, kR) + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("a shift between clobbers the carry") {
+    const std::string text = kCarryByte + mov(kA, kT) + mov(kY, kA) +
+                             "ArithmeticShiftLeft(Reg(A)) " + kClc + adc(kT) + mov(kA, kR) + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("a compare between clobbers the carry") {
+    const std::string text = kCarryByte + mov(kA, kT) + mov(kY, kA) + cmp("Imm(3)") + kClc +
+                             adc(kT) + mov(kA, kR) + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("a call between clobbers the carry") {
+    const std::string text = kCarryByte + mov(kA, kT) + R"(Call("g" [] [] None) )" + mov(kY, kA) +
+                             kClc + adc(kT) + mov(kA, kR) + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("an add of another byte between, with the carry read after") {
+    const std::string text = kCarryByte + mov(kA, kT) + mov(kY, kA) + kClc + adc(kM) + kClc +
+                             adc(kT) + mov(kA, kR) + R"(Branch(CS ".l") Label(".l") )" + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("the slot is read after the consumer") {
+    const std::string text = kCarryByte + mov(kA, kT) + mov(kY, kA) + kClc + adc(kT) + mov(kA, kR) +
+                             mov(kT, kA) + mov(kA, kM) + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("a label between, which other paths reach") {
+    const std::string text = kCarryByte + mov(kA, kT) + R"(Label(".l") )" + mov(kY, kA) + kClc +
+                             adc(kT) + mov(kA, kR) + kRet;
+    CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("carry_feed adds a byte to a byte plus the carry in one ADC") {
+  const std::string head =
+      adc("Imm(0)") + mov(kA, kLo) + kCarryByteAdc + mov(kA, kHi) + mov(kLo, kA) + kClc + adc(kM);
+  SUBCASE("the high byte's add") {
+    CHECK(
+        run(head + mov(kA, kR) + mov(kHi, kA) + adc("Imm(0)") + mov(kA, R"(Data("r" 1))") + kRet) ==
+        expect(adc(kM) + mov(kA, kR) + kCarryByte + mov(kA, R"(Data("r" 1))") + kRet));
+  }
+  SUBCASE("the high byte's add as BCC and INC") {
+    CHECK(run(head + R"(Branch(CC ".c") Inc()" + kHi + R"() Label(".c") )" + mov(kA, kR) +
+              mov(kHi, kA) + mov(kA, R"(Data("r" 1))") + kRet) ==
+          expect(adc(kM) + mov(kA, kLo) + kCarryByte + mov(kA, kHi) + mov(kLo, kA) + mov(kA, kR) +
+                 mov(kHi, kA) + mov(kA, R"(Data("r" 1))") + kRet));
+  }
+  SUBCASE("not when the low byte is read later") {
+    const std::string text = head + mov(kA, kR) + mov(kHi, kA) + adc("Imm(0)") +
+                             mov(kA, R"(Data("r" 1))") + mov(kLo, kA) + mov(kA, kM) + kRet;
+    CHECK(run(text) == expect(text));
+  }
+}
+
+namespace {
+
+const std::string kC = R"(Data("__local_f__c" 0))";
+const std::string kT0 = R"(Data("__local_f__t0" 0))";
+const std::string kT1 = R"(Data("__local_f__t1" 0))";
+
+// `y + m + c` as two 16-bit adds, its low byte to `lo` and its high
+// byte to `c`.
+std::string three_term(const std::string& lo) {
+  return mov(kY, kA) + kClc + adc(kM) + mov(kA, kT1) + kCarryByteAdc + mov(kA, kT0) + mov(kT1, kA) +
+         kClc + adc(kC) + mov(kA, lo) + mov(kT0, kA) + adc("Imm(0)") + mov(kA, kC);
+}
+
+// The same with the carry in from `c` and out to `c`.
+std::string three_term_rewritten(const std::string& lo) {
+  return mov(kY, kA) + "LogicalShiftRight(" + kC + ") " + adc(kM) + mov(kA, lo) + kCarryByte +
+         mov(kA, kC);
+}
+
+const std::string kTop = R"(Label(".top") )";
+const std::string kBack = R"(Dec(Reg(X)) Branch(PL ".top") )";
+const std::string kRetA = R"(Mov(Reg(Y) Reg(A) false) Return(true false false))";
+
+}  // namespace
+
+TEST_CASE("carry_feed adds a slot that holds 0 or 1 as the carry") {
+  SUBCASE("in straight-line code") {
+    CHECK(run(mov("Imm(0)", kC) + three_term(kR) + kRet) ==
+          expect(mov("Imm(0)", kC) + three_term_rewritten(kR) + kRet));
+  }
+  SUBCASE("not when the slot may hold another value") {
+    const std::string text = mov(kM, kC) + three_term(kR) + kRet;
+    CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("carry_feed keeps a loop's carry in the flag") {
+  const std::string start = mov("Imm(0)", kC) + mov("Imm(14)", "Reg(X)") + kTop;
+  SUBCASE("from one pass to the next") {
+    CHECK(run(start + three_term("Reg(Y)") + kBack + kRetA) ==
+          expect(kClc + mov("Imm(14)", "Reg(X)") + kTop + mov(kY, kA) + adc(kM) +
+                 mov(kA, "Reg(Y)") + kBack + kRetA));
+  }
+  SUBCASE("not when a compare before the branch clobbers it") {
+    const std::string cpx = "Compare(Reg(X) Imm(3)) ";
+    CHECK(run(start + three_term("Reg(Y)") + cpx + kBack + kRetA) ==
+          expect(start + three_term_rewritten("Reg(Y)") + cpx + kBack + kRetA));
+  }
+}
+
+TEST_CASE("carry_feed folds ADC #0 into the next add") {
+  CHECK(run(mov(kY, kA) + adc("Imm(0)") + kClc + adc("Imm(7)") + mov(kA, kR) + kRet) ==
+        expect(mov(kY, kA) + adc("Imm(7)") + mov(kA, kR) + kRet));
+  const std::string live = mov(kY, kA) + adc("Imm(0)") + kClc + adc("Imm(7)") + mov(kA, kR) +
+                           mov("Imm(0)", kA) + kRol + mov(kA, kM) + kRet;
+  CHECK(run(live) == expect(live));
+}

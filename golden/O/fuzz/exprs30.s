@@ -175,10 +175,8 @@ check:
    SBC   v3+2
    LDA   __local_check__r_3
    SBC   v3+3
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_check__r_0
+   LDA   __local_check__r_0
+   ADC   #$00
    STA   __local_check__r_0
    LDA   #$00
    ADC   #$00

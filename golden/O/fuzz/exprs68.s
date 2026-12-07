@@ -127,10 +127,8 @@ check:
    SBC   __zpabi_check__v4_2
    LDA   #$00
    SBC   __zpabi_check__v4_3
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_check__v2
+   LDA   __local_check__v2
+   ADC   #$00
    CMP   #$01
    BEQ   .if_end@4
    LDA   __local_check__fail_0

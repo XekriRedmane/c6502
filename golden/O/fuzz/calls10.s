@@ -660,10 +660,8 @@ f0:
    LDA   #<__local_f0__box1
    JSR   f1
    DC.B  $7F, $05, $78, $00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f0__it_0
+   LDA   __local_f0__it_0
+   ADC   #$00
    STA   __local_f0__1
    LDA   #$00
    ADC   __local_f0__it_1

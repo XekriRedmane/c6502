@@ -133,11 +133,7 @@ f3:
    STA   __local_f3__l0
    LDA   #$02
    CMP   __local_f3__l0
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __zpabi_f3__py
-   CLC
+   LDA   __zpabi_f3__py
    ADC   __local_f3__l0
    STA   __local_f3__l0
    JMP   .loop@1_start

@@ -107,8 +107,8 @@ __local_f5__2	EQU	$C2
 ; item f5 section=.text local=true zero=false
 ; item f4 section=.text local=true zero=false
 ; item f3 section=.text local=false zero=false
+; item f3@run0 section=.text local=true zero=false
 ; item f2 section=.text local=false zero=false
-; item f2@run0 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -233,9 +233,7 @@ f3:
    BVC   .cmp_novf@12
    EOR   #$80
 .cmp_novf@12:
-   ASL
-   LDA   #$00
-   ROL
+   JSR   f3@run0
    STA   __zpabi_f5__p1_0
    LDA   #$00
    BPL   .sx_done@14
@@ -326,9 +324,7 @@ f3:
 .sx_done@18:
    STA   __local_f3__p3
    LDA   __local_f3__0
-   ASL
-   LDA   #$00
-   ROL
+   JSR   f3@run0
    STA   __local_f3__compound_literal_4
    LDA   g1
    STA   __local_f3__compound_literal_5
@@ -352,6 +348,14 @@ f3:
    LDA   #$00
    INY
    STA   (__local_f3__1),Y
+   RTS
+
+f3@run0:
+   SUBROUTINE
+
+   ASL
+   LDA   #$00
+   ROL
    RTS
 
 f2:
@@ -378,16 +382,16 @@ f2:
    BVC   .cmp_novf@21
    EOR   #$80
 .cmp_novf@21:
-   JSR   f2@run0
-   STA   __zpabi_f4__p2_0
+   ASL
    LDA   g1
-   CMP   __zpabi_f4__p2_0
+   SBC   #$00
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@22
    EOR   #$80
 .cmp_novf@22:
-   JSR   f2@run0
+   JSR   f3@run0
+   EOR   #$01
    STA   __zpabi_f4__p3_0
    LDA   #$00
    STA   __zpabi_f4__p3_1
@@ -423,9 +427,7 @@ f2:
    BVC   .cmp_novf@25
    EOR   #$80
 .cmp_novf@25:
-   ASL
-   LDA   #$00
-   ROL
+   JSR   f3@run0
    STA   __local_f2__11
    CLC
    ADC   __zpabi_f4__p1_0
@@ -486,7 +488,8 @@ f2:
    BVC   .cmp_novf@30
    EOR   #$80
 .cmp_novf@30:
-   JSR   f2@run0
+   JSR   f3@run0
+   EOR   #$01
    STA   __zpabi_f4__p1_0
    LDA   #$00
    BPL   .sx_done@32
@@ -576,15 +579,6 @@ f2:
    SBC   __local_f2__10
    RTS
 
-f2@run0:
-   SUBROUTINE
-
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   RTS
-
 f1:
    SUBROUTINE
 
@@ -658,7 +652,8 @@ f1:
    BVC   .cmp_novf@51
    EOR   #$80
 .cmp_novf@51:
-   JSR   f2@run0
+   JSR   f3@run0
+   EOR   #$01
    RTS
 
 f0:
@@ -711,9 +706,7 @@ f0:
    BVC   .cmp_novf@54
    EOR   #$80
 .cmp_novf@54:
-   ASL
-   LDA   #$00
-   ROL
+   JSR   f3@run0
    STA   __local_f0__0
    LSR
    BCS   .or_true@10

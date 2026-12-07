@@ -1133,10 +1133,8 @@ main:
    LDA   g0
    CLC
    SBC   g0
-   LDA   #$00
-   ROL
-   CLC
-   ADC   $C3
+   LDA   $C3
+   ADC   #$00
    STA   $8C
    BCC   .carry_inc@1
    INC   $C4

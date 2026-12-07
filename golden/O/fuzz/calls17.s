@@ -730,10 +730,8 @@ f0:
    SBC   #$00
    LDA   __local_f0__0
    SBC   #$00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f0__py
+   LDA   __local_f0__py
+   ADC   #$00
    STA   __local_f0__3
    LDA   #$00
    ADC   #$00

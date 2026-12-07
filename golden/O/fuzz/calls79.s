@@ -227,10 +227,8 @@ f3:
    EOR   #$80
 .cmp_novf@3:
    ASL
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __zpabi_f3__py
+   LDA   __zpabi_f3__py
+   ADC   #$00
    STA   __local_f3__1
    LDA   #$00
    ADC   #$00

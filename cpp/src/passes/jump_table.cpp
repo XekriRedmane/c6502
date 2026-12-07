@@ -27,10 +27,10 @@ using Instructions = std::vector<ir::Type_instruction>;
 constexpr std::size_t kMinCases = 4;
 // The largest index of a table, since the dispatch doubles it with
 // `ASL` into a byte offset in the table.
-constexpr long kMaxCaseValue = 127;
+constexpr long kMaxIndex = 127;
 // The largest case value of a chain, which a table takes when its
 // values share enough factors of 2 to bring the index down to
-// `kMaxCaseValue`.
+// `kMaxIndex`.
 constexpr long kMaxChainValue = 255;
 // The bytes of `CMP #base; BCC default`, which a table whose first
 // entry isn't for 0 needs.
@@ -141,7 +141,7 @@ std::optional<Instructions> table_for(const Instructions& instrs, std::size_t i,
       break;
     }
     const long hi_s = static_cast<long>(hi) >> s;
-    if (hi_s > kMaxCaseValue) {
+    if (hi_s > kMaxIndex) {
       continue;
     }
     const long lo_s = lo >> s;

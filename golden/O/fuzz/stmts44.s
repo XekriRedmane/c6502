@@ -280,33 +280,24 @@ main:
    STA   gs7+5
    STA   z5
    LDA   g3
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@4:
-   BCC   .mul_skip@5
-   CLC
-.mul_skip@5:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@4
+   LDY   #$00
+   STY   HARGS
+   JSR   umul8x8
    TAX
    LDA   ga6+12
    STA   __zpabi_f9__p11_0
    LDA   ga6+13
    STA   __zpabi_f9__p11_1
-   LDA   HARGS
+   LDA   HARGS+1
    JSR   f9
    STA   __zpabi_mix__v_0
    TXA
-   BMI   .sx_neg@6
+   BMI   .sx_neg@4
    LDA   #$00
-   BEQ   .sx_done@7
-.sx_neg@6:
+   BEQ   .sx_done@5
+.sx_neg@4:
    LDA   #$FF
-.sx_done@7:
+.sx_done@5:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    STX   __zpabi_mix__v_1
@@ -334,19 +325,19 @@ main:
    LDA   ga6+11
    STA   __local_main__4
    LDA   g2
+   BMI   .sx_neg@6
+   LDA   #$00
+   BEQ   .sx_done@7
+.sx_neg@6:
+   LDA   #$FF
+.sx_done@7:
+   STA   __local_main__2
    BMI   .sx_neg@8
    LDA   #$00
    BEQ   .sx_done@9
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   STA   __local_main__2
-   BMI   .sx_neg@10
-   LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
-   LDA   #$FF
-.sx_done@11:
    STA   __zpabi_mix__v_0
    STA   __local_main__0
    LDA   __local_main__4
@@ -412,12 +403,12 @@ main:
    EOR   #$81
    STA   __zpabi_mix__v_0
    STA   g2
-   BMI   .sx_neg@12
+   BMI   .sx_neg@10
    LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
+   BEQ   .sx_done@11
+.sx_neg@10:
    LDA   #$FF
-.sx_done@13:
+.sx_done@11:
    TAY
    LDA   __zpabi_mix__v_0
    CLC

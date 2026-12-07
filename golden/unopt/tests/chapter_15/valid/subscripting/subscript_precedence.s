@@ -103,21 +103,10 @@ main:
    STA   (FP),Y
    LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@0:
-   BCC   .mul_skip@1
-   CLC
-   ADC   #$02
-.mul_skip@1:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@0
+   JSR   umul8x8
    LDY   #$0E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$0F
@@ -176,13 +165,13 @@ main:
    LDA   (FP),Y
    LDY   #$17
    CMP   (FP),Y
-   BEQ   .cmp_true@2
+   BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   JMP   .cmp_end@1
+.cmp_true@0:
    LDA   #$01
-.cmp_end@3:
+.cmp_end@1:
    LDY   #$19
    STA   (FP),Y
    LDA   #$00

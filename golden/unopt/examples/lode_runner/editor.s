@@ -5,9 +5,9 @@ PLAYER_Y_ADJ	EQU	$03
 PLAYER_ANIM_STATE	EQU	$04
 PLAYER_FACING_DIRECTION	EQU	$05
 HARGS	EQU	$06
-SSP	EQU	$07
-FP	EQU	$09
-DPTR	EQU	$0B
+SSP	EQU	$08
+FP	EQU	$0A
+DPTR	EQU	$0C
 GUARD_LOC_COL	EQU	$12
 GUARD_LOC_ROW	EQU	$13
 GUARD_ANIM_STATE	EQU	$14
@@ -3727,24 +3727,14 @@ cursor_cell:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@63:
-   BCC   .mul_skip@64
-   CLC
-   ADC   #$1C
-.mul_skip@64:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@63
+   JSR   umul8x8
    LDY   #$06
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$01
@@ -3958,12 +3948,12 @@ put_sprite_at_cursor:
    LDA   (FP),Y
    LDY   #$08
    CMP   (FP),Y
-   BNE   .cmp_true@65
+   BNE   .cmp_true@63
    LDA   #$00
-   JMP   .cmp_end@66
-.cmp_true@65:
+   JMP   .cmp_end@64
+.cmp_true@63:
    LDA   #$01
-.cmp_end@66:
+.cmp_end@64:
    LDY   #$0A
    STA   (FP),Y
    LDA   #$00
@@ -4089,9 +4079,9 @@ edit_level_key_loop:
    LDA   #$00
    INY
    SBC   (FP),Y
-   BVC   .cmp_novf@67
+   BVC   .cmp_novf@65
    EOR   #$80
-.cmp_novf@67:
+.cmp_novf@65:
    ASL
    LDA   #$00
    ROL
@@ -4130,12 +4120,12 @@ edit_level_key_loop:
    DEY
    LDA   (FP),Y
    CMP   #$CA
-   BEQ   .cmp_true@68
+   BEQ   .cmp_true@66
    LDA   #$00
-   JMP   .cmp_end@69
-.cmp_true@68:
+   JMP   .cmp_end@67
+.cmp_true@66:
    LDA   #$01
-.cmp_end@69:
+.cmp_end@67:
    LDY   #$11
    STA   (FP),Y
    LDA   #$00
@@ -4151,12 +4141,12 @@ edit_level_key_loop:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$C9
-   BEQ   .cmp_true@70
+   BEQ   .cmp_true@68
    LDA   #$00
-   JMP   .cmp_end@71
-.cmp_true@70:
+   JMP   .cmp_end@69
+.cmp_true@68:
    LDA   #$01
-.cmp_end@71:
+.cmp_end@69:
    LDY   #$13
    STA   (FP),Y
    LDA   #$00
@@ -4172,12 +4162,12 @@ edit_level_key_loop:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$CB
-   BEQ   .cmp_true@72
+   BEQ   .cmp_true@70
    LDA   #$00
-   JMP   .cmp_end@73
-.cmp_true@72:
+   JMP   .cmp_end@71
+.cmp_true@70:
    LDA   #$01
-.cmp_end@73:
+.cmp_end@71:
    LDY   #$15
    STA   (FP),Y
    LDA   #$00
@@ -4193,12 +4183,12 @@ edit_level_key_loop:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$CD
-   BEQ   .cmp_true@74
+   BEQ   .cmp_true@72
    LDA   #$00
-   JMP   .cmp_end@75
-.cmp_true@74:
+   JMP   .cmp_end@73
+.cmp_true@72:
    LDA   #$01
-.cmp_end@75:
+.cmp_end@73:
    LDY   #$17
    STA   (FP),Y
    LDA   #$00
@@ -4214,12 +4204,12 @@ edit_level_key_loop:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$93
-   BEQ   .cmp_true@76
+   BEQ   .cmp_true@74
    LDA   #$00
-   JMP   .cmp_end@77
-.cmp_true@76:
+   JMP   .cmp_end@75
+.cmp_true@74:
    LDA   #$01
-.cmp_end@77:
+.cmp_end@75:
    LDY   #$19
    STA   (FP),Y
    LDA   #$00
@@ -4235,12 +4225,12 @@ edit_level_key_loop:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$95
-   BEQ   .cmp_true@78
+   BEQ   .cmp_true@76
    LDA   #$00
-   JMP   .cmp_end@79
-.cmp_true@78:
+   JMP   .cmp_end@77
+.cmp_true@76:
    LDA   #$01
-.cmp_end@79:
+.cmp_end@77:
    LDY   #$1B
    STA   (FP),Y
    LDA   #$00
@@ -4256,12 +4246,12 @@ edit_level_key_loop:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$88
-   BEQ   .cmp_true@80
+   BEQ   .cmp_true@78
    LDA   #$00
-   JMP   .cmp_end@81
-.cmp_true@80:
+   JMP   .cmp_end@79
+.cmp_true@78:
    LDA   #$01
-.cmp_end@81:
+.cmp_end@79:
    LDY   #$1D
    STA   (FP),Y
    LDA   #$00
@@ -4277,12 +4267,12 @@ edit_level_key_loop:
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$91
-   BEQ   .cmp_true@82
+   BEQ   .cmp_true@80
    LDA   #$00
-   JMP   .cmp_end@83
-.cmp_true@82:
+   JMP   .cmp_end@81
+.cmp_true@80:
    LDA   #$01
-.cmp_end@83:
+.cmp_end@81:
    LDY   #$1F
    STA   (FP),Y
    LDA   #$00
@@ -4306,12 +4296,12 @@ edit_level_key_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@84
+   BEQ   .cmp_true@82
    LDA   #$00
-   JMP   .cmp_end@85
-.cmp_true@84:
+   JMP   .cmp_end@83
+.cmp_true@82:
    LDA   #$01
-.cmp_end@85:
+.cmp_end@83:
    LDY   #$23
    STA   (FP),Y
    LDA   #$00
@@ -4341,12 +4331,12 @@ edit_level_key_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@86
+   BEQ   .cmp_true@84
    LDA   #$00
-   JMP   .cmp_end@87
-.cmp_true@86:
+   JMP   .cmp_end@85
+.cmp_true@84:
    LDA   #$01
-.cmp_end@87:
+.cmp_end@85:
    LDY   #$29
    STA   (FP),Y
    LDA   #$00
@@ -4380,9 +4370,9 @@ edit_level_key_loop:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@88
+   BVC   .cmp_novf@86
    EOR   #$80
-.cmp_novf@88:
+.cmp_novf@86:
    ASL
    LDA   #$00
    ROL
@@ -4422,9 +4412,9 @@ edit_level_key_loop:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@89
+   BVC   .cmp_novf@87
    EOR   #$80
-.cmp_novf@89:
+.cmp_novf@87:
    ASL
    LDA   #$00
    ROL
@@ -4464,12 +4454,12 @@ edit_level_key_loop:
    DEY
    LDA   (FP),Y
    CMP   #$95
-   BEQ   .cmp_true@90
+   BEQ   .cmp_true@88
    LDA   #$00
-   JMP   .cmp_end@91
-.cmp_true@90:
+   JMP   .cmp_end@89
+.cmp_true@88:
    LDA   #$01
-.cmp_end@91:
+.cmp_end@89:
    LDY   #$3B
    STA   (FP),Y
    LDA   #$00
@@ -4511,12 +4501,12 @@ edit_level_key_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@92
+   BEQ   .cmp_true@90
    LDA   #$00
-   JMP   .cmp_end@93
-.cmp_true@92:
+   JMP   .cmp_end@91
+.cmp_true@90:
    LDA   #$01
-.cmp_end@93:
+.cmp_end@91:
    LDY   #$43
    STA   (FP),Y
    LDA   #$00
@@ -4614,13 +4604,13 @@ format_patch:
    BNE   .thread@0
    INY
    LDA   (FP),Y
-   BEQ   .cmp_true@94
+   BEQ   .cmp_true@92
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@95
-.cmp_true@94:
+   JMP   .cmp_end@93
+.cmp_true@92:
    LDA   #$01
-.cmp_end@95:
+.cmp_end@93:
    LDY   #$07
    STA   (FP),Y
    LDA   #$00
@@ -4670,12 +4660,12 @@ format_patch:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@97
+   BEQ   .lnot_true@95
    LDA   #$00
-   JMP   .lnot_end@98
-.lnot_true@97:
+   JMP   .lnot_end@96
+.lnot_true@95:
    LDA   #$01
-.lnot_end@98:
+.lnot_end@96:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -4697,12 +4687,12 @@ format_patch:
    DEY
    LDA   (FP),Y
    CMP   #$D4
-   BNE   .cmp_true@99
+   BNE   .cmp_true@97
    LDA   #$00
-   JMP   .cmp_end@100
-.cmp_true@99:
+   JMP   .cmp_end@98
+.cmp_true@97:
    LDA   #$01
-.cmp_end@100:
+.cmp_end@98:
    LDY   #$16
    STA   (FP),Y
    LDA   #$00
@@ -4752,12 +4742,12 @@ format_patch:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@101
+   BEQ   .lnot_true@99
    LDA   #$00
-   JMP   .lnot_end@102
-.lnot_true@101:
+   JMP   .lnot_end@100
+.lnot_true@99:
    LDA   #$01
-.lnot_end@102:
+.lnot_end@100:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -4779,12 +4769,12 @@ format_patch:
    DEY
    LDA   (FP),Y
    CMP   #$D5
-   BNE   .cmp_true@103
+   BNE   .cmp_true@101
    LDA   #$00
-   JMP   .cmp_end@104
-.cmp_true@103:
+   JMP   .cmp_end@102
+.cmp_true@101:
    LDA   #$01
-.cmp_end@104:
+.cmp_end@102:
    LDY   #$24
    STA   (FP),Y
    LDA   #$00
@@ -4834,12 +4824,12 @@ format_patch:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@105
+   BEQ   .lnot_true@103
    LDA   #$00
-   JMP   .lnot_end@106
-.lnot_true@105:
+   JMP   .lnot_end@104
+.lnot_true@103:
    LDA   #$01
-.lnot_end@106:
+.lnot_end@104:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -4860,12 +4850,12 @@ format_patch:
    DEY
    LDA   (FP),Y
    CMP   #$D6
-   BNE   .cmp_true@107
+   BNE   .cmp_true@105
    LDA   #$00
-   JMP   .cmp_end@108
-.cmp_true@107:
+   JMP   .cmp_end@106
+.cmp_true@105:
    LDA   #$01
-.cmp_end@108:
+.cmp_end@106:
    LDY   #$32
    STA   (FP),Y
    LDA   #$00

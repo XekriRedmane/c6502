@@ -308,37 +308,25 @@ f14:
    STA   __zpabi_mix__v_0
    JSR   fin0@run0
 .if_end@0:
-   LDA   __local_f14__l15
-   STA   __local_f14__1
    LDA   __local_f14__5
    AND   #$03
    STA   __local_f14__2
    LDX   __local_f14__2
-   LDA   ga3,X
+   LDA   __local_f14__l15
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@2:
-   BCC   .mul_skip@3
-   CLC
-   ADC   __local_f14__1
-.mul_skip@3:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@2
+   LDA   ga3,X
+   JSR   umul8x8
    STA   __local_f14__1
    ORA   #$00
-   BMI   .sx_neg@4
+   BMI   .sx_neg@2
    LDA   #$00
-   BEQ   .sx_done@5
-.sx_neg@4:
+   BEQ   .sx_done@3
+.sx_neg@2:
    LDA   #$FF
-.sx_done@5:
+.sx_done@3:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
-   LDA   HARGS
+   LDA   HARGS+1
    STA   __zpabi_mix__v_0
    LDA   __local_f14__1
    STA   __zpabi_mix__v_1
@@ -548,11 +536,11 @@ f21:
    LDA   (gp5),Y
    STA   __local_f21__1
    LDX   #$06
-.shift_loop@6:
+.shift_loop@4:
    ASL   __local_f21__0
    ROL   __local_f21__1
    DEX
-   BNE   .shift_loop@6
+   BNE   .shift_loop@4
    LDA   __local_f21__0
    LDY   #$00
    STA   (gp5),Y
@@ -598,9 +586,9 @@ main:
    SBC   #$00
    LDA   gs4+12
    SBC   #$00
-   BVC   .cmp_novf@10
+   BVC   .cmp_novf@8
    EOR   #$80
-.cmp_novf@10:
+.cmp_novf@8:
    ASL
    LDA   #$00
    ROL
@@ -610,12 +598,12 @@ main:
    LDA   #$00
    SBC   #$00
    STA   gs4+2
-   BMI   .sx_neg@11
+   BMI   .sx_neg@9
    LDA   #$00
-   BEQ   .sx_done@12
-.sx_neg@11:
+   BEQ   .sx_done@10
+.sx_neg@9:
    LDA   #$FF
-.sx_done@12:
+.sx_done@10:
    STA   gs4+3
    STA   gs4+4
    STA   gs4+5
@@ -699,12 +687,12 @@ main:
    LDA   #$00
    SBC   g2+1
    STA   __zpabi_mix__v_1
-   BMI   .sx_neg@8
+   BMI   .sx_neg@6
    LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
+   BEQ   .sx_done@7
+.sx_neg@6:
    LDA   #$FF
-.sx_done@9:
+.sx_done@7:
    STA   __zpabi_mix__v_2
    JSR   fin1@run2
    LDA   __local_main__l29

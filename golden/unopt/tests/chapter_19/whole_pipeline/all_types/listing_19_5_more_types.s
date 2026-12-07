@@ -481,23 +481,13 @@ target:
    ADC   #$00
    LDY   #$67
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@4:
-   BCC   .mul_skip@5
-   CLC
-   ADC   #$04
-.mul_skip@5:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@4
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$69
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$66
@@ -705,12 +695,12 @@ target:
    ORA   flag+5
    ORA   flag+6
    ORA   flag+7
-   BEQ   .lnot_true@6
+   BEQ   .lnot_true@4
    LDA   #$00
-   JMP   .lnot_end@7
-.lnot_true@6:
+   JMP   .lnot_end@5
+.lnot_true@4:
    LDA   #$01
-.lnot_end@7:
+.lnot_end@5:
    LDY   #$87
    STA   (FP),Y
    LDA   #$00
@@ -783,9 +773,9 @@ target:
    INY
    STA   (FP),Y
    ORA   #$00
-   BPL   .sx_done@9
+   BPL   .sx_done@7
    LDA   #$FF
-.sx_done@9:
+.sx_done@7:
    INY
    STA   (FP),Y
    INY

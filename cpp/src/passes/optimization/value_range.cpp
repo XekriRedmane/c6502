@@ -10,8 +10,9 @@ its type alone.
 The rules for a definition are these, where `r(x)` is the range of the
 operand `x` and `T` the destination's type.
 
-- `ZeroExtend(x)`: `r(x)` when it holds no negative value, or else
-  every value of x's width.
+- `ZeroExtend(x)`: `r(x)` when it holds no negative value, the one
+  value a single negative value extends to, or else every unsigned
+  value of x's width.
 - `SignExtend(x)`: `r(x)` when x's bits read as signed give the same
   values, or else every signed value of x's width, when `T` holds them.
 - `Copy(x)`, `Truncate(x)`: `r(x)`, when it fits `T`, since then the
@@ -305,9 +306,6 @@ struct Walk {
         }
         std::optional<Interval> hull;
         for (const auto& a : phi.args) {
-          // An argument holds the value it had on its edge, which a
-          // later pass of a loop may have replaced by the time the
-          // block is reached, so no jump bounds it.
           const Range x = range(std::get<ir::PhiArg>(a).source, -1, depth, visiting);
           if (!x) {
             return std::nullopt;
@@ -396,8 +394,9 @@ struct Walk {
         }
         const Range k = std::holds_alternative<ir::Constant>(b) ? m(b) : std::nullopt;
         if (k && k->lo >= 0) {
-          // Every bound is below 2^127 in size, and C++ leaves a shift
-          // by the width of `Int` or more undefined.
+          // Every bound is below 2^64 in size, so a shift by 126 gives
+          // what any longer one would, and C++ leaves a shift by the
+          // width of `Int` or more undefined.
           const int n = static_cast<int>(std::min<Int>(k->lo, 126));
           return Interval{ra->lo >> n, ra->hi >> n};
         }
@@ -526,8 +525,8 @@ Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
                const NameSet* ssa_dsts) {
   block_of_.assign(count, -1);
   std::map<std::string, std::size_t, std::less<>> def_idx;
-  // The blocks: where each starts, the instruction that ends it, and
-  // the blocks it jumps to and falls into (-1 for none).
+  // `taken` and `fall` are the blocks that the instruction at `last`
+  // jumps to and falls into, or -1 for none.
   struct Block {
     std::size_t last = 0;
     int taken = -1;
@@ -667,7 +666,7 @@ Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
       return;
     }
     const ir::Type_val* src = nullptr;
-    // Whether the source's signedness is the one the conversion reads.
+    // Whether the conversion reads the source's bits as signed.
     bool reads_sign = false;
     if (const auto* z = std::get_if<ir::ZeroExtend>(def)) {
       src = &z->src;
@@ -701,7 +700,7 @@ Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
       self(self, sv->name, r, head, depth + 1);
     }
   };
-  // Adds the range that `a op b` holding gives its Var operand.
+  // Adds the range that a true `a op b` gives its Var operand.
   const auto add_test = [&](BK op, const ir::Type_val* a, const ir::Type_val* b, int& head) {
     if (std::holds_alternative<ir::Constant>(*a)) {
       std::swap(a, b);
@@ -718,7 +717,6 @@ Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
     if (!vc || !kc || !raw || vc->first != kc->first) {
       return;
     }
-    // The test is signed only when both operands are.
     const bool is_signed = vc->second && kc->second;
     const Interval all = width_range(vc->first, is_signed);
     const Range r = satisfying(op, bit_precise::wrap(*raw, 8 * vc->first, is_signed), all);

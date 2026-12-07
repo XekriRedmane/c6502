@@ -29,10 +29,10 @@ Five steps, run in order on the function's CFG.
    successor doesn't need the terminator, since falling through gets
    there. That covers `Jump(L)` when L's block is next, and a
    conditional jump to L when L is next, where the taken edge and the
-   fall-through coincide. The same holds when the blocks between hold
-   only labels, as the arms of an `&&` whose value went unread leave
-   them, as long as no Phi where the jump lands names its edge. A
-   `Ret` stays, since its successor is EXIT.
+   fall-through coincide. A jump past blocks that hold only labels, as
+   the arms of an `&&` whose value went unread leave them, goes too,
+   unless the block after them holds a Phi. A `Ret` stays, since its
+   successor is EXIT.
 
 5. Drop the labels nothing names. A `Label(L)` at a block's start goes
    when no remaining jump targets L and no `PhiArg.pred_label` is L. The
@@ -221,9 +221,8 @@ void remove_useless_jumps(Cfg& cfg) {
     if (blk.instructions.empty() || jump_target(blk.instructions.back()) == nullptr) {
       continue;
     }
-    // The blocks falling through reaches from `blk` before it meets an
-    // instruction: the next block, the ones after it that only pass
-    // control on, and the first that doesn't.
+    // Falling through from `blk` enters the run of label-only blocks
+    // that starts at the next block, and then the first block after it.
     std::vector<int> reached{next_bid};
     for (std::size_t k = i + 1;
          k + 1 < cfg.block_order.size() && passes_through(cfg.blocks.at(cfg.block_order[k])); ++k) {

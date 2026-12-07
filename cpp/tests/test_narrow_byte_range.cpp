@@ -143,7 +143,7 @@ TEST_CASE("narrow_byte_range: a compare of two values below 256 is a byte compar
   CHECK_FALSE(suite::contains(b, "SBC"));
 }
 
-// The outer test puts `x` below 10, so the inner one never holds.
+// The outer test puts `x` below 10, so the inner one is never true.
 TEST_CASE("narrow_byte_range: a compare the jumps decide is folded") {
   const std::string b = body(suite::codegen("#include <stdint.h>\n"
                                             "uint8_t f(uint8_t x) {\n"

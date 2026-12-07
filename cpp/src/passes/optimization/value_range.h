@@ -36,8 +36,9 @@ struct Interval {
 // The ranges that a function's conditional jumps prove for its SSA
 // names in each basic block. A jump on `x < k` with a constant `k`
 // bounds `x` in the block it jumps to and in the block it falls into,
-// when that block has no other predecessor, and in every block that
-// block dominates, since an SSA name keeps the value the jump tested.
+// each when the jump's block is its only predecessor, and in every
+// block that block dominates, since an SSA name keeps the value the
+// jump tested.
 // The bound reaches the source of an extend or a copy of `x` too, when
 // the conversion keeps every value of the range.
 class Guards {

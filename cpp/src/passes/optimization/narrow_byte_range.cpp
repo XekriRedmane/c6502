@@ -215,7 +215,7 @@ std::optional<DefUseRewrite> multiply(const ir::Binary& binary, const ir::Var& d
 
 // A wide `+` or `-` whose result lies from 0 to 255 is the zero extend
 // of the sum or difference of the operands' low bytes, since the low
-// byte of a sum depends on the low bytes alone.
+// byte of a sum or a difference depends on the low bytes alone.
 std::optional<DefUseRewrite> byte_sum(const ir::Binary& binary, const ir::Var& dst,
                                       const c99::Type_data_type& dst_type, int width,
                                       const Site& s) {
@@ -266,9 +266,10 @@ std::optional<DefUseRewrite> unsigned_extend(const ir::SignExtend& ext, const Si
 }
 
 // A pointer plus the sign extend of a value that is never negative at
-// the add, though it may be where the extend is, as when the extend
-// feeds the test `i < 0` that guards the add. The add reads a zero
-// extend of its own, made just before it.
+// the add reads a new zero extend of the value, made just before the
+// add. The extend itself stays, since the value may be negative where
+// the extend is, as when the extend also feeds the test `i < 0` that
+// guards the add.
 std::optional<DefUseRewrite> unsigned_index(const ir::Binary& binary, const Site& s) {
   const Symbol* dst_sym = nullptr;
   if (const auto* dst = std::get_if<ir::Var>(&binary.dst)) {

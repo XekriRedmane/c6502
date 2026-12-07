@@ -118,8 +118,9 @@ TEST_CASE("value_range: a negative constant is unbounded") {
 }
 
 // `(unsigned long)v1` for a `signed char v1`, from golden/fuzz/exprs57.c.
-// When the sign extend kept the range of `s`, -128 to 127, the compare
-// of the result with 0xFFFFFF81 was folded as never equal.
+// A negative `v1` extends to a value near 0xFFFFFFFF, so the range of
+// `s`, -128 to 127, would fold the compare of the result with
+// 0xFFFFFF81 as never equal.
 TEST_CASE("value_range: a sign extend into an unsigned type is bounded by the type") {
   const auto fn = fn_of("  SignExtend(Var(\"s\") Var(\"ul\"))\n");
   CHECK(guarded(fn, "ul") == Iv{0, 0xFFFFFFFF});

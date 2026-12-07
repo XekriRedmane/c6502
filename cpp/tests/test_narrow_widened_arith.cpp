@@ -94,9 +94,9 @@ int main(void) { coins(); return out[0] + out[1]; }
 }
 
 // narrow_byte_range makes a compare of `v5 & 127` a byte compare through
-// truncates named `%4.1.lo0` and `%4.1.lo1`, and the narrowing of a
-// truncate of `%4.1` named its own truncate `%4.1.lo1` too, which the IR
-// checks reported as defined twice (exprs seed 70267).
+// truncates named `%4.1.lo0` and `%4.1.lo1`. The narrowing of a
+// truncate of `%4.1` would name its own truncate `%4.1.lo1` as well,
+// which the IR checks report as a name defined twice (exprs seed 70267).
 TEST_CASE("narrow_widened_arith: a truncate's name is one no other pass took") {
   const std::string text = suite::codegen(
       "long v1 = 1L;\n"

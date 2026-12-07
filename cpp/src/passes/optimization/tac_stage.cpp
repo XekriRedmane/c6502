@@ -287,6 +287,7 @@ std::vector<StageSignature> signatures() {
       tac_pass("tac_phi_offset", &run_tac_pass<&phi_offset>),
       tac_pass("tac_static_indexed_access", &run_tac_pass<&static_indexed_access>),
       tac_pass("tac_recognize_indirect_indexed", &run_tac_pass<&recognize_indirect_indexed>),
+      tac_pass("tac_reduce_byte_induction", &run_tac_pass<&reduce_byte_induction>),
       tac_pass("tac_hoist_subtract_to_compare", &run_tac_pass<&hoist_subtract_to_compare>),
       tac_pass("tac_hoist_divmod_pairs", &run_tac_pass<&hoist_divmod_pairs>),
       tac_pass("tac_count_loops_down", &run_tac_pass<&count_loops_down>),

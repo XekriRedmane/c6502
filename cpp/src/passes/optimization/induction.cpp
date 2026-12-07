@@ -162,8 +162,32 @@ class Reducer {
   // Reduces the values of the loop with `header` and `body`, and
   // returns whether it changed anything.
   bool reduce_loop(int header, const PyIntSet& body);
+  // Reduces the bytes of the loop with `header` and `body` that
+  // `reduce_byte_induction` describes, and returns whether it changed
+  // anything.
+  bool reduce_byte_loop(int header, const PyIntSet& body);
 
  private:
+  // The preheader, latch, and header of a loop with one of each, and
+  // the index of the header's first instruction after its Phis.
+  struct Shape {
+    BasicBlock* pre = nullptr;
+    BasicBlock* latch = nullptr;
+    BasicBlock* head = nullptr;
+    std::string pre_label;
+    std::string latch_label;
+    std::size_t phis_end = 0;
+  };
+  // Fills `ivs_` with the loop's induction variables and returns its
+  // shape, or none when the loop has another shape or no induction
+  // variable.
+  std::optional<Shape> loop_shape(int header, const PyIntSet& body);
+  std::optional<Affine> byte_affine(const std::string& name);
+  std::optional<Affine> byte_affine_val(const ir::Type_val& v) {
+    const auto* var = std::get_if<ir::Var>(&v);
+    return var != nullptr ? byte_affine(var->name) : std::nullopt;
+  }
+
   const ir::Type_instruction* def_of(std::string_view name) const {
     const auto it = def_at_.find(name);
     if (it == def_at_.end()) {
@@ -208,6 +232,7 @@ class Reducer {
   std::map<std::string, Induction, std::less<>> ivs_;
   std::map<std::string, bool, std::less<>> invariant_;
   std::map<std::string, std::optional<Affine>, std::less<>> affine_;
+  std::map<std::string, std::optional<Affine>, std::less<>> byte_affine_;
   std::map<std::string, ir::Type_val, std::less<>> cloned_;
 };
 
@@ -715,11 +740,12 @@ std::optional<ir::Type_val> Reducer::clone(const std::string& name,
   return dst;
 }
 
-bool Reducer::reduce_loop(int header, const PyIntSet& body) {
+std::optional<Reducer::Shape> Reducer::loop_shape(int header, const PyIntSet& body) {
   body_ = &body;
   ivs_.clear();
   invariant_.clear();
   affine_.clear();
+  byte_affine_.clear();
   cloned_.clear();
 
   int pre_id = -1;
@@ -727,34 +753,50 @@ bool Reducer::reduce_loop(int header, const PyIntSet& body) {
   for (const int p : cfg_.blocks.at(header).predecessors) {
     int& slot = body.contains(p) ? latch_id : pre_id;
     if (slot != -1) {
-      return false;
+      return std::nullopt;
     }
     slot = p;
   }
   if (pre_id == -1 || latch_id == -1 || latch_id == header) {
-    return false;
+    return std::nullopt;
   }
-  BasicBlock& pre = *cfg_.blocks.find(pre_id);
-  BasicBlock& latch = *cfg_.blocks.find(latch_id);
-  BasicBlock& head = *cfg_.blocks.find(header);
-  const std::optional<std::string> pre_label = label_of(pre);
-  const std::optional<std::string> latch_label = label_of(latch);
-  if (pre.successors != std::vector<int>{header} || !pre_label || !latch_label) {
-    return false;
+  Shape s{.pre = &*cfg_.blocks.find(pre_id),
+          .latch = &*cfg_.blocks.find(latch_id),
+          .head = &*cfg_.blocks.find(header)};
+  const std::optional<std::string> pre_label = label_of(*s.pre);
+  const std::optional<std::string> latch_label = label_of(*s.latch);
+  if (s.pre->successors != std::vector<int>{header} || !pre_label || !latch_label) {
+    return std::nullopt;
   }
-  std::size_t phis_end = 1;
-  for (; phis_end < head.instructions.size(); ++phis_end) {
-    const auto* phi = std::get_if<ir::Phi>(&head.instructions[phis_end]);
+  s.pre_label = *pre_label;
+  s.latch_label = *latch_label;
+  s.phis_end = 1;
+  for (; s.phis_end < s.head->instructions.size(); ++s.phis_end) {
+    const auto* phi = std::get_if<ir::Phi>(&s.head->instructions[s.phis_end]);
     if (phi == nullptr) {
       break;
     }
-    if (std::optional<Induction> iv = induction(*phi, *pre_label, *latch_label)) {
+    if (std::optional<Induction> iv = induction(*phi, s.pre_label, s.latch_label)) {
       ivs_.emplace(iv->name, std::move(*iv));
     }
   }
   if (ivs_.empty()) {
+    return std::nullopt;
+  }
+  return s;
+}
+
+bool Reducer::reduce_loop(int header, const PyIntSet& body) {
+  const std::optional<Shape> shape = loop_shape(header, body);
+  if (!shape) {
     return false;
   }
+  BasicBlock& pre = *shape->pre;
+  BasicBlock& latch = *shape->latch;
+  BasicBlock& head = *shape->head;
+  const std::string* pre_label = &shape->pre_label;
+  const std::string* latch_label = &shape->latch_label;
+  const std::size_t phis_end = shape->phis_end;
 
   // A value that the loop computes in affine form is reduced only when
   // an instruction reads it that is neither a `Truncate` nor the
@@ -921,6 +963,240 @@ bool Reducer::reduce_loop(int header, const PyIntSet& body) {
   return true;
 }
 
+// Returns the form that `affine` returns for the byte `name`, when the
+// byte is a byte induction variable or its negation, plus or minus
+// loop-invariant bytes. The form is computed modulo 256, so it gives the
+// byte's value even where the sum wraps.
+std::optional<Affine> Reducer::byte_affine(const std::string& name) {
+  if (const auto it = ivs_.find(name); it != ivs_.end()) {
+    return it->second.width == 1 ? std::optional(Affine{.iv = name}) : std::nullopt;
+  }
+  if (const auto it = byte_affine_.find(name); it != byte_affine_.end()) {
+    return it->second;
+  }
+  byte_affine_[name] = std::nullopt;
+  if (!ctx_.is_ssa(name) || !defined_in(name, *body_) ||
+      byte_width(ir::Var{.name = name}, &symbols_) != 1) {
+    return std::nullopt;
+  }
+  const ir::Type_instruction* def = def_of(name);
+  const auto add_term = [&](Affine a, const ir::Type_val& term, std::uint16_t sign) {
+    if (const std::optional<std::int64_t> k = const_value(term)) {
+      a.constant = static_cast<std::uint16_t>((a.constant + sign * *k) & 0xFF);
+      return a;
+    }
+    const std::string& key = std::get<ir::Var>(term).name;
+    a.values.insert_or_assign(key, term);
+    a.terms[key] = static_cast<std::uint16_t>((a.terms[key] + sign) & 0xFF);
+    return a;
+  };
+  std::optional<Affine> result;
+  if (const auto* c = std::get_if<ir::Copy>(def)) {
+    if (width(c->src) == 1) {
+      result = byte_affine_val(c->src);
+    }
+  } else if (const auto* b = std::get_if<ir::Binary>(def);
+             b != nullptr && width(b->src1).value_or(1) == 1 && width(b->src2).value_or(1) == 1) {
+    const std::optional<Affine> a1 = byte_affine_val(b->src1);
+    const std::optional<Affine> a2 = byte_affine_val(b->src2);
+    if (ir::kind(b->op) == BK::Add) {
+      if (a1 && !a2 && invariant(b->src2)) {
+        result = add_term(*a1, b->src2, 1);
+      } else if (a2 && !a1 && invariant(b->src1)) {
+        result = add_term(*a2, b->src1, 1);
+      }
+    } else if (ir::kind(b->op) == BK::Subtract) {
+      if (a1 && !a2 && invariant(b->src2)) {
+        result = add_term(*a1, b->src2, 0xFF);
+      } else if (a2 && !a1 && invariant(b->src1)) {
+        Affine negated_form = *a2;
+        negated_form.times(0xFF);
+        negated_form.scale &= 0xFF;
+        negated_form.constant &= 0xFF;
+        for (auto& [_, k] : negated_form.terms) {
+          k &= 0xFF;
+        }
+        result = add_term(std::move(negated_form), b->src1, 1);
+      }
+    }
+  }
+  byte_affine_[name] = result;
+  return result;
+}
+
+bool Reducer::reduce_byte_loop(int header, const PyIntSet& body) {
+  const std::optional<Shape> shape = loop_shape(header, body);
+  if (!shape) {
+    return false;
+  }
+  // The roots are the bytes in the loop whose form adds an invariant
+  // that isn't a constant, and that something other than the
+  // computation of another such byte reads. A form with constants only
+  // is `abs+k,X` or one `ADC #k`, which a variable of its own can't
+  // beat. Across a call the new byte sits in memory, where its start
+  // value and its `INC` cost more than the add they replace.
+  NameSet chain;
+  for (const auto bid : body.items()) {
+    for (const auto& instr : cfg_.blocks.at(static_cast<int>(bid)).instructions) {
+      if (asdl::isa<ir::FunctionCall, ir::IndirectCall>(instr)) {
+        return false;
+      }
+      const std::optional<std::string_view> d = framework::dst_name(instr);
+      if (d && !std::holds_alternative<ir::Phi>(instr) && byte_affine(std::string(*d))) {
+        chain.insert(std::string(*d));
+      }
+    }
+  }
+  NameSet read;
+  for (const int bid : cfg_.block_order) {
+    for (const auto& instr : cfg_.blocks.at(bid).instructions) {
+      const std::optional<std::string_view> d = framework::dst_name(instr);
+      if (d && chain.contains(*d)) {
+        continue;
+      }
+      for (const std::string_view u : uses_in(instr)) {
+        read.insert(std::string(u));
+      }
+    }
+  }
+  std::vector<ir::Type_instruction> init_code;
+  std::vector<ir::Type_instruction> phis;
+  std::vector<ir::Type_instruction> steps;
+  std::vector<std::pair<Affine, std::string>> made;
+  bool changed = false;
+  for (const int bid : cfg_.block_order) {
+    if (!body.contains(bid)) {
+      continue;
+    }
+    for (auto& instr : cfg_.blocks.find(bid)->instructions) {
+      const std::optional<std::string_view> d = framework::dst_name(instr);
+      if (!d || !chain.contains(*d) || !read.contains(*d) || ivs_.contains(*d)) {
+        continue;
+      }
+      const std::string root(*d);
+      Affine form = *byte_affine(root);
+      if (form.scale != 1 && form.scale != 0xFF) {
+        continue;
+      }
+      bool unit_terms = true;
+      for (const auto& [_, k] : form.terms) {
+        unit_terms = unit_terms && (k == 0 || k == 1 || k == 0xFF);
+      }
+      if (!unit_terms || !form.has_var_term()) {
+        continue;
+      }
+      const bool is_uns = is_unsigned(ir::Var{.name = root}, &symbols_).value_or(true);
+      const auto byte_constant = [&](std::uint16_t k) {
+        return ir::Type_val{*narrow_widened_arith::narrow_constant(
+            ir::Constant{.const_ = ir::ConstInt{k & 0xFF}}, 1, is_uns)};
+      };
+      // A root with the same form as one reduced already but another
+      // constant reads that one's variable plus the difference.
+      std::optional<std::string> shared;
+      std::uint16_t difference = 0;
+      for (const auto& [f, p] : made) {
+        Affine a = f;
+        a.constant = form.constant;
+        if (a.same_value(form)) {
+          shared = p;
+          difference = static_cast<std::uint16_t>((form.constant - f.constant) & 0xFF);
+          break;
+        }
+      }
+      if (shared) {
+        instr = difference == 0
+                    ? ir::Type_instruction{ir::Copy{.src = ir::Var{.name = *shared},
+                                                    .dst = ir::Var{.name = root}}}
+                    : binary(BK::Add, ir::Var{.name = *shared}, byte_constant(difference),
+                             ir::Var{.name = root});
+        changed = true;
+        continue;
+      }
+      // The start value is the form evaluated with the induction
+      // variable at its value on entry.
+      std::vector<ir::Type_instruction> code;
+      const std::map<std::string, ir::Type_val, std::less<>> saved = cloned_;
+      std::optional<ir::Type_val> acc;
+      std::uint16_t sum = form.constant;
+      const auto add = [&](ir::Type_val v, bool subtract) {
+        if (!acc && !subtract) {
+          acc = std::move(v);
+          return;
+        }
+        const ir::Var dst{.name = fresh(root + ".pre", root)};
+        code.push_back(binary(subtract ? BK::Subtract : BK::Add, acc ? *acc : byte_constant(0),
+                              std::move(v), dst));
+        acc = dst;
+      };
+      bool ok = true;
+      for (const auto& [key, k] : form.terms) {
+        if (k == 0) {
+          continue;
+        }
+        std::optional<ir::Type_val> v = clone(key, code);
+        if (!v) {
+          ok = false;
+          break;
+        }
+        add(*v, k == 0xFF);
+      }
+      const Induction& iv = ivs_.at(form.iv);
+      if (const std::optional<std::int64_t> k = const_value(iv.init)) {
+        sum = static_cast<std::uint16_t>((sum + form.scale * *k) & 0xFF);
+      } else if (ok) {
+        add(iv.init, form.scale == 0xFF);
+      }
+      if (!ok) {
+        cloned_ = saved;
+        continue;
+      }
+      if (!acc) {
+        const ir::Var dst{.name = fresh(root + ".pre", root)};
+        code.push_back(ir::Copy{.src = byte_constant(sum), .dst = dst});
+        acc = dst;
+      } else if (sum != 0) {
+        add(byte_constant(sum), false);
+      }
+      const auto stride = static_cast<std::uint16_t>((form.scale * iv.step) & 0xFF);
+      const std::string p = fresh(root + ".iv", root);
+      const std::string next = fresh(root + ".ivn", root);
+      init_code.insert(init_code.end(), code.begin(), code.end());
+      phis.push_back(ir::Phi{
+          .dst = ir::Var{.name = p},
+          .args = {ir::PhiArg{.pred_label = shape->pre_label, .source = *acc},
+                   ir::PhiArg{.pred_label = shape->latch_label, .source = ir::Var{.name = next}}}});
+      // A stride from 128 up is written as a subtract, so that a stride
+      // of -1 becomes a decrement such as `DEY`.
+      steps.push_back(stride < 0x80 ? binary(BK::Add, ir::Var{.name = p}, byte_constant(stride),
+                                             ir::Var{.name = next})
+                                    : binary(BK::Subtract, ir::Var{.name = p},
+                                             byte_constant(0x100 - stride), ir::Var{.name = next}));
+      instr = ir::Copy{.src = ir::Var{.name = p}, .dst = ir::Var{.name = root}};
+      made.emplace_back(form, p);
+      changed = true;
+    }
+  }
+  if (!changed) {
+    return false;
+  }
+  BasicBlock& pre = *shape->pre;
+  BasicBlock& latch = *shape->latch;
+  BasicBlock& head = *shape->head;
+  auto pre_at = pre.instructions.end();
+  if (tac_cfg::is_terminator(pre.instructions.back())) {
+    --pre_at;
+  }
+  pre.instructions.insert(pre_at, init_code.begin(), init_code.end());
+  auto latch_at = latch.instructions.end();
+  if (tac_cfg::is_terminator(latch.instructions.back())) {
+    --latch_at;
+  }
+  latch.instructions.insert(latch_at, steps.begin(), steps.end());
+  head.instructions.insert(head.instructions.begin() + static_cast<std::ptrdiff_t>(shape->phis_end),
+                           phis.begin(), phis.end());
+  return true;
+}
+
 }  // namespace
 
 tac_ast::Function reduce_induction_strength(tac_ast::Function fn, const PassContext& ctx) {
@@ -944,6 +1220,30 @@ tac_ast::Function reduce_induction_strength(tac_ast::Function fn, const PassCont
     return fn;
   }
   return tac_cfg::cfg_to_function(fn, cfg);
+}
+
+tac_ast::Function reduce_byte_induction(tac_ast::Function fn, const PassContext& ctx) {
+  if (ctx.ssa_dsts == nullptr || ctx.ssa_dsts->empty() || ctx.symbols == nullptr) {
+    return fn;
+  }
+  // A change shifts the positions that `Reducer` records, as in
+  // `reduce_induction_strength`, so the CFG is built again after each
+  // change, and the loops are tried until none changes. A root that a
+  // change replaces reads the new variable, which is an induction
+  // variable itself, so it isn't a root again and the search ends.
+  for (bool again = true; again;) {
+    again = false;
+    Cfg cfg = tac_cfg::build_cfg(fn);
+    for (const auto& [header, body] : tac_cfg::natural_loops(cfg)) {
+      Reducer reducer(cfg, ctx);
+      if (reducer.reduce_byte_loop(header, body)) {
+        fn = tac_cfg::cfg_to_function(fn, cfg);
+        again = true;
+        break;
+      }
+    }
+  }
+  return fn;
 }
 
 }  // namespace c6502::passes

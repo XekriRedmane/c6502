@@ -504,29 +504,25 @@ erase_sprite_at_pixel_coords:
    CLC
    ADC   #$20
    STA   __local_erase_sprite_at_pixel_coords__2
-   LDA   #$00
+   LDA   __local_erase_sprite_at_pixel_coords__5
    STA   __local_erase_sprite_at_pixel_coords__b
-   BEQ   .loop@3_start
+   LDY   __local_erase_sprite_at_pixel_coords__6
+   LDX   __local_erase_sprite_at_pixel_coords__i
+   JMP   .loop@3_start
 .erase_sprite_at_pixel_coords@rot@1:
-   LDA   __local_erase_sprite_at_pixel_coords__6
-   ADC   __local_erase_sprite_at_pixel_coords__b
-   TAY
    LDA   (__local_erase_sprite_at_pixel_coords__3),Y
    STA   __local_erase_sprite_at_pixel_coords__sprite
-   LDA   __local_erase_sprite_at_pixel_coords__i
-   CLC
-   ADC   __local_erase_sprite_at_pixel_coords__b
-   TAX
    LDA   BLOCK_DATA,X
    EOR   #$7F
    AND   __local_erase_sprite_at_pixel_coords__sprite
    ORA   (__local_erase_sprite_at_pixel_coords__1),Y
    STA   (__local_erase_sprite_at_pixel_coords__3),Y
-   INC   __local_erase_sprite_at_pixel_coords__b
+   DEC   __local_erase_sprite_at_pixel_coords__b
+   INY
+   INX
 .loop@3_start:
    LDA   __local_erase_sprite_at_pixel_coords__b
-   CMP   __local_erase_sprite_at_pixel_coords__5
-   BCC   .erase_sprite_at_pixel_coords@rot@1
+   BNE   .erase_sprite_at_pixel_coords@rot@1
    INC   __local_erase_sprite_at_pixel_coords__row
    LDA   __local_erase_sprite_at_pixel_coords__i
    CLC
@@ -572,21 +568,16 @@ draw_sprite_at_pixel_coords:
    CLC
    ADC   #$20
    STA   __local_draw_sprite_at_pixel_coords__3
-   LDA   #$00
+   LDA   __local_draw_sprite_at_pixel_coords__6
    STA   __local_draw_sprite_at_pixel_coords__b
-   BEQ   .loop@5_start
+   LDY   __local_draw_sprite_at_pixel_coords__7
+   LDX   __local_draw_sprite_at_pixel_coords__i
+   JMP   .loop@5_start
 .draw_sprite_at_pixel_coords@rot@3:
-   LDA   __local_draw_sprite_at_pixel_coords__7
-   ADC   __local_draw_sprite_at_pixel_coords__b
-   TAY
    LDA   (__local_draw_sprite_at_pixel_coords__4),Y
    STA   __local_draw_sprite_at_pixel_coords__1
    EOR   (__local_draw_sprite_at_pixel_coords__2),Y
    STA   __local_draw_sprite_at_pixel_coords__0
-   LDA   __local_draw_sprite_at_pixel_coords__i
-   CLC
-   ADC   __local_draw_sprite_at_pixel_coords__b
-   TAX
    LDA   BLOCK_DATA,X
    STA   __local_draw_sprite_at_pixel_coords__sprite
    AND   __local_draw_sprite_at_pixel_coords__0
@@ -595,11 +586,12 @@ draw_sprite_at_pixel_coords:
    LDA   __local_draw_sprite_at_pixel_coords__1
    ORA   __local_draw_sprite_at_pixel_coords__sprite
    STA   (__local_draw_sprite_at_pixel_coords__4),Y
-   INC   __local_draw_sprite_at_pixel_coords__b
+   DEC   __local_draw_sprite_at_pixel_coords__b
+   INY
+   INX
 .loop@5_start:
    LDA   __local_draw_sprite_at_pixel_coords__b
-   CMP   __local_draw_sprite_at_pixel_coords__6
-   BCC   .draw_sprite_at_pixel_coords@rot@3
+   BNE   .draw_sprite_at_pixel_coords@rot@3
    INC   __local_draw_sprite_at_pixel_coords__row
    LDA   __local_draw_sprite_at_pixel_coords__i
    CLC

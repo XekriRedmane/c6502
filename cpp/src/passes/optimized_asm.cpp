@@ -81,11 +81,13 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = run_to_fixed_point(std::move(prog), sweep);
   pass_order::ran("carry_known");
   prog = apply_carry_known(std::move(prog));
+  const NameSet nz = ctx.nz_returns != nullptr ? *ctx.nz_returns : NameSet{};
   pass_order::ran("jump_tables");
-  prog = apply_jump_tables(std::move(prog));
+  prog = apply_jump_tables(std::move(prog), nz);
   pass_order::ran("copy_through_index");
   prog = apply_copy_through_index(std::move(prog), ctx, &args.slot_symbols);
-  const NameSet nz = ctx.nz_returns != nullptr ? *ctx.nz_returns : NameSet{};
+  pass_order::ran("jump_table_returns");
+  prog = apply_jump_table_returns(std::move(prog), nz);
   pass_order::ran("nz_returns");
   prog = apply_nz_returns(std::move(prog), nz, args.noreturn);
   prog = apply_tests_after_nz_calls(std::move(prog), ctx);

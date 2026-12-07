@@ -97,8 +97,11 @@ Instructions thread_to_tail_calls(const Instructions& instrs) {
       }
     } else if (const auto* table = as<ir::JumpTable>(ins)) {
       ir::JumpTable copy = *table;
-      // A label target of a table with a `return_to` starts with the
-      // pops of the pushed address, so it is never a tail call.
+      // A label target of a table with a `return_to` either starts
+      // with the pops of the pushed address, so it is never a tail
+      // call, or keeps the address (`apply_jump_table_returns`), and
+      // then the function its `JMP` names returns to `return_to`, as
+      // it does when the table names the function.
       for (auto& t : copy.targets) {
         if (auto f = tail_call_at(instrs, labels, t)) {
           t = std::move(*f);

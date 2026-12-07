@@ -129,8 +129,8 @@ int main(void) {
 
 TEST_CASE("register_promises: a tail call keeps the promise only to a function that makes it") {
   // `outer` ends by calling `inner`, which gives X back too, so the call
-  // stays a JMP. `other` ends by calling `plain`, which writes X, so the
-  // call becomes a JSR followed by the restore.
+  // stays a tail call. `other` ends by calling `plain`, which writes X,
+  // so the call becomes a JSR followed by the restore.
   const std::string src = R"c(unsigned char t[4];
 unsigned char k = 2;
 unsigned char g;
@@ -140,7 +140,10 @@ void plain(void) { t[k] = 6; }
 [[c6502::preserves_x]] void other(void) { g++; plain(); }
 int main(void) { probe(); return g; }
 )c";
-  CHECK(has(body(src, true, "outer"), "JMP inner"));
+  // The JMP may fall through into `inner`, which follows `outer`.
+  const auto outer = body(src, true, "outer");
+  CHECK_FALSE(has(outer, "JSR inner"));
+  CHECK_FALSE(has(outer, "PHA"));
   const auto other = body(src, true, "other");
   CHECK(has(other, "JSR plain"));
   CHECK_FALSE(has(other, "JMP plain"));

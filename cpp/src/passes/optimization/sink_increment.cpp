@@ -1,5 +1,6 @@
 #include "passes/optimization/sink_increment.h"
 
+#include <cstddef>
 #include <set>
 #include <string>
 #include <string_view>
@@ -230,9 +231,125 @@ ir::Function test_the_step(ir::Function fn, const PassContext& ctx) {
   return framework::with_instructions(fn, std::move(instrs));
 }
 
+// Returns whether `name` is a static with internal linkage that no
+// pointer can reach, because the unit never takes its address and it
+// has no fixed address. A volatile static, or one split into planes, is
+// refused too.
+bool unreachable_static(std::string_view name, const PassContext& ctx) {
+  if (ctx.address_taken == nullptr || ctx.address_taken->contains(name) || ctx.is_ssa(name)) {
+    return false;
+  }
+  const Symbol* sym = ctx.symbols->find(name);
+  const auto* attr = sym != nullptr ? std::get_if<StaticAttr>(&sym->attrs) : nullptr;
+  if (attr == nullptr || attr->is_global || attr->address || attr->zp_address || attr->planes) {
+    return false;
+  }
+  const c99_ast::Type_data_type* t = &sym->type;
+  for (;;) {
+    if (std::holds_alternative<c99_ast::Volatile>(*t)) {
+      return false;
+    }
+    const auto* c = std::get_if<c99_ast::Const>(t);
+    if (c == nullptr) {
+      return true;
+    }
+    t = &*c->referenced_type;
+  }
+}
+
+bool touches(const ir::Type_instruction& instr, std::string_view name) {
+  for (const auto u : uses_in(instr)) {
+    if (u == name) {
+      return true;
+    }
+  }
+  for (const auto d : defs_in(instr)) {
+    if (d == name) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Rewrites `t = G; ...; G = G ± c; ...; *t` in one block segment, which
+// a call also ends, the TAC of `*G++` for a static pointer G, to access
+// memory through G before the step, so that the copy into `t` goes dead
+// when `*t` was its only use. Nothing between the copy and the access
+// but the step reads or writes G, and no pointer reaches G's own bytes
+// (`unreachable_static`), so moving the step past the access changes
+// nothing the segment reads.
+ir::Function access_before_static_step(ir::Function fn, const PassContext& ctx) {
+  if (ctx.ssa_dsts == nullptr || ctx.symbols == nullptr || ctx.address_taken == nullptr) {
+    return fn;
+  }
+  Instrs instrs = fn.instructions;
+  bool changed = false;
+  for (std::size_t i = 0; i < instrs.size(); ++i) {
+    const auto* copy = std::get_if<ir::Copy>(&instrs[i]);
+    const auto* g = copy != nullptr ? std::get_if<ir::Var>(&copy->src) : nullptr;
+    const auto* t = copy != nullptr ? std::get_if<ir::Var>(&copy->dst) : nullptr;
+    if (g == nullptr || t == nullptr || !ctx.is_ssa(t->name) || !unreachable_static(g->name, ctx)) {
+      continue;
+    }
+    const ir::Var gv = *g;
+    const ir::Var tv = *t;
+    std::size_t j = i + 1;
+    while (j < instrs.size() && !is_block_terminator(instrs[j]) && !touches(instrs[j], gv.name)) {
+      ++j;
+    }
+    if (j >= instrs.size() || is_block_terminator(instrs[j])) {
+      continue;
+    }
+    const auto step = as_step(instrs[j]);
+    if (!step || step->x->name != gv.name || step->y->name != gv.name) {
+      continue;
+    }
+    std::size_t k = j + 1;
+    for (; k < instrs.size() && !is_block_terminator(instrs[k]); ++k) {
+      const auto* load = std::get_if<ir::Load>(&instrs[k]);
+      const auto* store = std::get_if<ir::Store>(&instrs[k]);
+      const ir::Type_val* ptr = load != nullptr ? &load->src_ptr
+                                : store != nullptr ? &store->dst_ptr
+                                                   : nullptr;
+      const auto* pv = ptr != nullptr ? std::get_if<ir::Var>(ptr) : nullptr;
+      if (pv != nullptr && pv->name == tv.name) {
+        break;
+      }
+      if (touches(instrs[k], gv.name)) {
+        k = instrs.size();
+        break;
+      }
+    }
+    if (k >= instrs.size() || is_block_terminator(instrs[k]) || touches(instrs[k], gv.name)) {
+      continue;
+    }
+    if (auto* load = std::get_if<ir::Load>(&instrs[k])) {
+      if (load->is_volatile) {
+        continue;
+      }
+      load->src_ptr = gv;
+    } else {
+      auto& store = std::get<ir::Store>(instrs[k]);
+      if (store.is_volatile) {
+        continue;
+      }
+      store.dst_ptr = gv;
+    }
+    ir::Type_instruction moved = std::move(instrs[j]);
+    instrs.insert(instrs.begin() + static_cast<std::ptrdiff_t>(k) + 1, std::move(moved));
+    instrs.erase(instrs.begin() + static_cast<std::ptrdiff_t>(j));
+    changed = true;
+  }
+  if (!changed) {
+    return fn;
+  }
+  return framework::with_instructions(fn, std::move(instrs));
+}
+
 }  // namespace
 
 ir::Function sink_increments(ir::Function fn, const PassContext& ctx) {
+  fn = access_before_static_step(std::move(fn), ctx);
   ir::Function sunk = framework::run_sink(
       std::move(fn), [&](const Instrs& instrs, std::size_t i) -> std::optional<std::size_t> {
         const auto step = as_step(instrs[i]);

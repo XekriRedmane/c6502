@@ -1512,73 +1512,56 @@ f0:
 .sx_done@66:
    STA   $85
    STA   $84
-   LDA   g0
-   STA   $83
-   BMI   .sx_neg@67
-   LDA   #$00
-   BEQ   .sx_done@68
-.sx_neg@67:
-   LDA   #$FF
-.sx_done@68:
-   STA   $82
-   BMI   .sx_neg@69
-   LDA   #$00
-   BEQ   .sx_done@70
-.sx_neg@69:
-   LDA   #$FF
-.sx_done@70:
-   STA   $81
-   STA   $80
    LDY   #$0C
    LDA   (FP),Y
    CLC
-   ADC   $83
+   ADC   $87
    STA   $83
    INY
    LDA   (FP),Y
-   ADC   $82
+   ADC   $86
    STA   $82
    INY
    LDA   (FP),Y
-   ADC   $81
+   ADC   $85
    STA   $81
    INY
    LDA   (FP),Y
-   ADC   $80
+   ADC   $84
    STA   $80
    LDA   $84
    CMP   $80
-   BNE   .cmp_true@71
+   BNE   .cmp_true@67
    CMP   $81
-   BNE   .cmp_true@71
+   BNE   .cmp_true@67
    LDA   $86
    CMP   $82
-   BNE   .cmp_true@71
+   BNE   .cmp_true@67
    LDA   $87
    CMP   $83
-   BNE   .cmp_true@71
+   BNE   .cmp_true@67
    LDA   #$00
-   BEQ   .cmp_end@72
-.cmp_true@71:
+   BEQ   .cmp_end@68
+.cmp_true@67:
    LDA   #$01
-.cmp_end@72:
+.cmp_end@68:
    STA   $C1
    LDA   g0
    STA   $81
-   BMI   .sx_neg@74
+   BMI   .sx_neg@70
    LDA   #$00
-   BEQ   .sx_done@75
-.sx_neg@74:
+   BEQ   .sx_done@71
+.sx_neg@70:
    LDA   #$FF
-.sx_done@75:
+.sx_done@71:
    STA   $80
    LDA   $C1
-   BMI   .sx_neg@76
+   BMI   .sx_neg@72
    LDA   #$00
-   BEQ   .sx_done@77
-.sx_neg@76:
+   BEQ   .sx_done@73
+.sx_neg@72:
    LDA   #$FF
-.sx_done@77:
+.sx_done@73:
    STA   $C0
    LDA   $C1
    ORA   #$01
@@ -1671,12 +1654,12 @@ f0:
    CLC
    ADC   $81
    STA   $81
-   BMI   .sx_neg@78
+   BMI   .sx_neg@74
    LDA   #$00
-   BEQ   .sx_done@79
-.sx_neg@78:
+   BEQ   .sx_done@75
+.sx_neg@74:
    LDA   #$FF
-.sx_done@79:
+.sx_done@75:
    STA   $80
    LDA   g0
    CLC
@@ -1697,9 +1680,9 @@ f0:
    CMP   #$03
    LDA   $C0
    SBC   #$00
-   BVC   .jcmp_novf@80
+   BVC   .jcmp_novf@76
    EOR   #$80
-.jcmp_novf@80:
+.jcmp_novf@76:
    BPL   .loop@2_break
    CLC
    LDA   FP
@@ -1761,21 +1744,21 @@ f0:
    STA   $C0
    LDA   g0
    STA   $82
-   BMI   .sx_neg@81
+   BMI   .sx_neg@77
    LDA   #$00
-   BEQ   .sx_done@82
-.sx_neg@81:
+   BEQ   .sx_done@78
+.sx_neg@77:
    LDA   #$FF
-.sx_done@82:
+.sx_done@78:
    STA   $81
    LDA   g0
    STA   $80
-   BMI   .sx_neg@83
+   BMI   .sx_neg@79
    LDA   #$00
-   BEQ   .sx_done@84
-.sx_neg@83:
+   BEQ   .sx_done@80
+.sx_neg@79:
    LDA   #$FF
-.sx_done@84:
+.sx_done@80:
    STA   HARGS+3
    LDA   $82
    STA   HARGS
@@ -1788,12 +1771,12 @@ f0:
    LDA   HARGS+5
    STA   $80
    LDA   $C0
-   BMI   .sx_neg@85
+   BMI   .sx_neg@81
    LDA   #$00
-   BEQ   .sx_done@86
-.sx_neg@85:
+   BEQ   .sx_done@82
+.sx_neg@81:
    LDA   #$FF
-.sx_done@86:
+.sx_done@82:
    ASL   $C0
    ROL
    ASL   $C0
@@ -1803,9 +1786,9 @@ f0:
    CMP   $81
    LDA   $C1
    SBC   $80
-   BVC   .cmp_novf@87
+   BVC   .cmp_novf@83
    EOR   #$80
-.cmp_novf@87:
+.cmp_novf@83:
    ASL
    LDA   #$00
    ROL
@@ -1907,12 +1890,12 @@ main:
    STA   $84
    LDA   g0
    STA   $83
-   BMI   .sx_neg@88
+   BMI   .sx_neg@84
    LDA   #$00
-   BEQ   .sx_done@89
-.sx_neg@88:
+   BEQ   .sx_done@85
+.sx_neg@84:
    LDA   #$FF
-.sx_done@89:
+.sx_done@85:
    STA   $82
    STA   $81
    STA   $80

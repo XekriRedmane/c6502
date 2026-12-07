@@ -1188,8 +1188,6 @@ configure_input:
    STA   GAME_INPUT_OPTIONS+27
    EOR   #$01
    STA   GAME_INPUT_OPTIONS+9
-   LDA   under_level
-   EOR   #$01
    STA   GAME_INPUT_OPTIONS+18
    LDA   under_level
    BEQ   .cond_else@37

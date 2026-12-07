@@ -3,6 +3,7 @@
 // in the callee's slots.
 #pragma once
 
+#include <set>
 #include <string>
 #include <vector>
 
@@ -19,6 +20,21 @@ namespace c6502::passes {
 // name (`storage_key`), so two distinct names that the coloring put at
 // one byte count as one.
 std::vector<asm_ast::Mov> order_parallel_copies(std::vector<asm_ast::Mov> movs,
+                                                const std::string& fn_name, int& cycle_counter);
+
+// Returns `movs`, in an order `order_parallel_copies` gave, reordered so
+// that no move that loads Y with a slot's offset comes between the
+// edge's start and a move that reads Y, or between the move that writes
+// Y and the edge's end. A move loads Y when it has a `Frame`, `Stack`,
+// `Indirect`, or `IndirectZp` operand, or a `Pseudo` that will become a
+// `Frame` byte, which is one in `frame` or a temporary of
+// `order_parallel_copies`. The move that writes Y goes after the last
+// move that loads Y, and each move that reads Y goes before the first
+// move that loads Y. Where a move in between writes the source of the
+// first or reads the destination of the second, the value goes through
+// a new temporary, named as `order_parallel_copies` names one.
+std::vector<asm_ast::Mov> keep_y_through_copies(std::vector<asm_ast::Mov> movs,
+                                                const std::set<std::string, std::less<>>& frame,
                                                 const std::string& fn_name, int& cycle_counter);
 
 }  // namespace c6502::passes

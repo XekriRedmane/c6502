@@ -72,7 +72,97 @@ std::optional<StorageKey> storage_key(const ir::Type_operand& op) {
   }
 }
 
+bool is_y(const ir::Type_operand& op) {
+  const auto* r = as<ir::Reg>(op);
+  return r != nullptr && asdl::isa<ir::Y>(r->reg);
+}
+
+bool loads_y(const ir::Mov& m, const std::set<std::string, std::less<>>& frame) {
+  for (const ir::Type_operand* op : {&m.src, &m.dst}) {
+    if (asdl::isa<ir::Frame, ir::Stack, ir::Indirect, ir::IndirectZp>(*op)) {
+      return true;
+    }
+    const auto* p = as<ir::Pseudo>(*op);
+    if (p != nullptr &&
+        (frame.contains(p->name) || p->name.find("@asm_cycle_tmp@") != std::string::npos)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 }  // namespace
+
+std::vector<ir::Mov> keep_y_through_copies(std::vector<ir::Mov> movs,
+                                           const std::set<std::string, std::less<>>& frame,
+                                           const std::string& fn_name, int& cycle_counter) {
+  // `order_parallel_copies` puts every move that reads Y before the move
+  // into Y, so moving that one later changes no value another move reads.
+  for (std::size_t i = 0; i < movs.size(); ++i) {
+    if (!is_y(movs[i].dst)) {
+      continue;
+    }
+    std::optional<std::size_t> last_load;
+    for (std::size_t k = i + 1; k < movs.size(); ++k) {
+      if (loads_y(movs[k], frame)) {
+        last_load = k;
+      }
+    }
+    if (!last_load) {
+      break;
+    }
+    const auto s_key = storage_key(movs[i].src);
+    bool src_written = false;
+    for (std::size_t k = i + 1; k <= *last_load && !src_written; ++k) {
+      src_written = s_key && storage_key(movs[k].dst) == s_key;
+    }
+    ir::Mov m = std::move(movs[i]);
+    movs.erase(movs.begin() + static_cast<std::ptrdiff_t>(i));
+    if (src_written) {
+      ++cycle_counter;
+      const ir::Pseudo tmp{
+          .name = "." + fn_name + "@asm_cycle_tmp@" + std::to_string(cycle_counter), .offset = 0};
+      movs.insert(movs.begin() + static_cast<std::ptrdiff_t>(i), ir::Mov{.src = m.src, .dst = tmp});
+      movs.push_back(ir::Mov{.src = tmp, .dst = m.dst});
+    } else {
+      movs.insert(movs.begin() + static_cast<std::ptrdiff_t>(*last_load), std::move(m));
+    }
+    break;
+  }
+  for (std::size_t i = 0; i < movs.size(); ++i) {
+    if (!is_y(movs[i].src)) {
+      continue;
+    }
+    std::optional<std::size_t> first_load;
+    for (std::size_t k = 0; k < i && !first_load; ++k) {
+      if (loads_y(movs[k], frame)) {
+        first_load = k;
+      }
+    }
+    if (!first_load) {
+      continue;
+    }
+    // The move can go to `first_load` unless a move it passes reads its
+    // destination's old value.
+    const auto d_key = storage_key(movs[i].dst);
+    bool blocked = false;
+    for (std::size_t k = *first_load; k < i && !blocked; ++k) {
+      blocked = !d_key || storage_key(movs[k].src) == d_key;
+    }
+    if (!blocked) {
+      ir::Mov m = std::move(movs[i]);
+      movs.erase(movs.begin() + static_cast<std::ptrdiff_t>(i));
+      movs.insert(movs.begin() + static_cast<std::ptrdiff_t>(*first_load), std::move(m));
+      continue;
+    }
+    ++cycle_counter;
+    const ir::Pseudo tmp{.name = "." + fn_name + "@asm_cycle_tmp@" + std::to_string(cycle_counter),
+                         .offset = 0};
+    movs[i] = ir::Mov{.src = tmp, .dst = movs[i].dst};
+    movs.insert(movs.begin(), ir::Mov{.src = ir::Reg{.reg = ir::Y{}}, .dst = tmp});
+  }
+  return movs;
+}
 
 std::vector<ir::Mov> order_parallel_copies(std::vector<ir::Mov> movs, const std::string& fn_name,
                                            int& cycle_counter) {

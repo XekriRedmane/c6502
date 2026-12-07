@@ -22,7 +22,10 @@
 // The order of a parallel copy. Several `Phi`s in one block give
 // several moves on each edge, which `order_parallel_copies`
 // (parallel_copies.cpp) orders as the TAC `from_ssa` does, breaking a
-// cycle with a new temporary `.<funcname>@asm_cycle_tmp@<N>`.
+// cycle with a new temporary `.<funcname>@asm_cycle_tmp@<N>`. A move of
+// a frame byte loads Y with the slot's offset, so `keep_y_through_copies`
+// then puts the move into Y after it and the moves that read Y before
+// it.
 #include "passes/optimization_asm/ssa_destruction.h"
 
 #include <algorithm>
@@ -330,7 +333,7 @@ std::vector<ir::Mov> safe_dst_xy_split(std::vector<ir::Mov> movs) {
 
 }  // namespace
 
-ir::Function from_ssa(const ir::Function& input) {
+ir::Function from_ssa(const ir::Function& input, const NameSet* frame) {
   const ir::Function fn = split_critical_edges_for_phi_merges(input);
   OwnedCfg cfg = build_owned_cfg(fn);
   std::unordered_map<std::string, int> label_to_block;
@@ -371,8 +374,11 @@ ir::Function from_ssa(const ir::Function& input) {
         // The predecessor was dropped, so the argument is dead.
         continue;
       }
-      std::vector<ir::Mov> ordered =
-          safe_dst_xy_split(order_parallel_copies(std::move(movs), fn.name, cycle_counter));
+      std::vector<ir::Mov> ordered = order_parallel_copies(std::move(movs), fn.name, cycle_counter);
+      if (frame != nullptr) {
+        ordered = keep_y_through_copies(std::move(ordered), *frame, fn.name, cycle_counter);
+      }
+      ordered = safe_dst_xy_split(std::move(ordered));
       auto& pred_code = cfg.code[it->second];
       std::size_t insert_pos = pred_code.size();
       if (!pred_code.empty() && is_terminator(pred_code.back())) {

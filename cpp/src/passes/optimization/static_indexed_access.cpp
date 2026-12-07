@@ -254,11 +254,22 @@ class Walker {
 
   // Returns the index of `hit`, after appending to `out` the byte adds
   // of its other terms into temporaries named after `addr`, the Var
-  // that `address` matched.
-  ir::Type_val index_of(const Address& hit, const ir::Type_val& addr, Instrs& out) const {
+  // that `address` matched. An add that `sums` already holds is reused
+  // instead, so that the load and the store of `a[i][j] |= v` share one
+  // index. Every term is a constant or an SSA value, so a reused sum
+  // holds the same value, and the caller empties `sums` at each label,
+  // jump, and return, so that every add it holds was made earlier in the
+  // same block.
+  ir::Type_val index_of(const Address& hit, const ir::Type_val& addr, Instrs& out,
+                        std::map<std::string, ir::Var, std::less<>>& sums) const {
     const std::string& like = std::get<ir::Var>(addr).name;
     ir::Type_val index = hit.index;
     for (const auto& t : hit.more) {
+      std::string key = asdl::dump(index) + '\x1f' + asdl::dump(t);
+      if (const auto it = sums.find(key); it != sums.end()) {
+        index = it->second;
+        continue;
+      }
       std::string name = like + ".sum";
       for (int n = 1; ctx_.symbols->contains(name); ++n) {
         name = like + ".sum" + std::to_string(n);
@@ -267,6 +278,7 @@ class Walker {
       ctx_.ssa_dsts->insert(name);
       const ir::Var sum{.name = name};
       out.push_back(ir::Binary{.op = ir::Add{}, .src1 = index, .src2 = t, .dst = sum});
+      sums.insert_or_assign(std::move(key), sum);
       index = sum;
     }
     return index;
@@ -322,14 +334,24 @@ ir::Function static_indexed_access(ir::Function fn, const PassContext& ctx) {
   out.reserve(fn.instructions.size());
   bool changed = false;
   using IK = ir::Kind_instruction;
+  std::map<std::string, ir::Var, std::less<>> sums;
   for (const auto& ins : fn.instructions) {
     std::optional<ir::Type_instruction> repl;
     switch (ir::kind(ins)) {
+      case IK::Label:
+      case IK::Jump:
+      case IK::JumpIfTrue:
+      case IK::JumpIfFalse:
+      case IK::JumpIfCmp:
+      case IK::JumpIfMasked:
+      case IK::Ret:
+        sums.clear();
+        break;
       case IK::Load: {
         const auto& i = std::get<ir::Load>(ins);
         if (auto hit = w.address(i.src_ptr)) {
           repl = ir::IndexedLoad{.name = hit->obj,
-                                 .index = w.index_of(*hit, i.src_ptr, out),
+                                 .index = w.index_of(*hit, i.src_ptr, out, sums),
                                  .dst = i.dst,
                                  .is_volatile = i.is_volatile,
                                  .offset = hit->offset};
@@ -340,7 +362,7 @@ ir::Function static_indexed_access(ir::Function fn, const PassContext& ctx) {
         const auto& i = std::get<ir::Store>(ins);
         if (auto hit = w.address(i.dst_ptr)) {
           repl = ir::IndexedSymbolStore{.name = hit->obj,
-                                        .index = w.index_of(*hit, i.dst_ptr, out),
+                                        .index = w.index_of(*hit, i.dst_ptr, out, sums),
                                         .src = i.src,
                                         .is_volatile = i.is_volatile,
                                         .offset = hit->offset};
@@ -355,7 +377,7 @@ ir::Function static_indexed_access(ir::Function fn, const PassContext& ctx) {
         }
         if (auto hit = w.address(i.ptr); hit && !(hit->byte_sum && *j > 0xFF)) {
           repl = ir::IndexedLoad{.name = hit->obj,
-                                 .index = w.index_of(*hit, i.ptr, out),
+                                 .index = w.index_of(*hit, i.ptr, out, sums),
                                  .dst = i.dst,
                                  .is_volatile = i.is_volatile,
                                  .offset = hit->offset + *j};
@@ -370,7 +392,7 @@ ir::Function static_indexed_access(ir::Function fn, const PassContext& ctx) {
         }
         if (auto hit = w.address(i.ptr); hit && !(hit->byte_sum && *j > 0xFF)) {
           repl = ir::IndexedSymbolStore{.name = hit->obj,
-                                        .index = w.index_of(*hit, i.ptr, out),
+                                        .index = w.index_of(*hit, i.ptr, out, sums),
                                         .src = i.src,
                                         .is_volatile = i.is_volatile,
                                         .offset = hit->offset + *j};

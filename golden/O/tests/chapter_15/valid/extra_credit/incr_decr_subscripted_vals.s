@@ -11,13 +11,12 @@ __local_main__2	EQU	$82
 __local_main__3	EQU	$83
 __local_main__4	EQU	$84
 __local_main__5	EQU	$85
-__local_main__arr	EQU	$86
+__local_main__6	EQU	$86
+__local_main__arr	EQU	$87
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__arr,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__arr,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false
-; item main@run0 section=.text local=true zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp j size=2 at=auto def=true init=$01,$00 weight=7
 ; zp i size=2 at=auto def=true init=$02,$00 weight=6
@@ -67,7 +66,10 @@ main:
    STA   __local_main__arr+23
    LDA   #>__local_main__arr
    STA   __local_main__5
-   JSR   main@run0
+   LDA   i
+   ASL
+   ASL
+   ASL
    STA   __local_main__0
    LDA   #<__local_main__arr
    CLC
@@ -76,7 +78,10 @@ main:
    BCC   .carry_inc@0
    INC   __local_main__5
 .carry_inc@0:
-   JSR   main@run1
+   LDA   j
+   ASL
+   ASL
+   CLC
    ADC   __local_main__1
    STA   __local_main__1
    BCC   .carry_inc@1
@@ -118,7 +123,10 @@ main:
 .if_end@0:
    LDA   #>__local_main__arr
    STA   __local_main__3
-   JSR   main@run0
+   LDA   i
+   ASL
+   ASL
+   ASL
    STA   __local_main__0
    LDA   #<__local_main__arr
    CLC
@@ -127,7 +135,10 @@ main:
    BCC   .carry_inc@3
    INC   __local_main__3
 .carry_inc@3:
-   JSR   main@run1
+   LDA   j
+   ASL
+   ASL
+   CLC
    ADC   __local_main__1
    STA   __local_main__1
    BCC   .carry_inc@4
@@ -232,16 +243,23 @@ main:
 .if_end@2:
    LDA   #>__local_main__arr
    STA   __local_main__3
-   JSR   main@run0
-   STA   __local_main__0
+   LDA   i
+   ASL
+   ASL
+   ASL
+   STA   __local_main__6
    LDA   #<__local_main__arr
    CLC
-   ADC   __local_main__0
+   ADC   __local_main__6
    STA   __local_main__1
    BCC   .carry_inc@10
    INC   __local_main__3
 .carry_inc@10:
-   JSR   main@run1
+   LDA   j
+   ASL
+   ASL
+   STA   __local_main__5
+   CLC
    ADC   __local_main__1
    STA   __local_main__1
    BCC   .carry_inc@11
@@ -249,6 +267,7 @@ main:
 .carry_inc@11:
    LDA   k
    ASL
+   STA   __local_main__4
    CLC
    ADC   __local_main__1
    STA   __local_main__2
@@ -271,25 +290,19 @@ main:
 .if_end@3:
    LDA   #>__local_main__arr
    STA   __local_main__3
-   JSR   main@run0
-   STA   __local_main__0
    LDA   #<__local_main__arr
    CLC
-   ADC   __local_main__0
-   STA   __local_main__1
+   ADC   __local_main__6
    BCC   .carry_inc@13
    INC   __local_main__3
+   CLC
 .carry_inc@13:
-   JSR   main@run1
-   ADC   __local_main__1
-   STA   __local_main__1
+   ADC   __local_main__5
    BCC   .carry_inc@14
    INC   __local_main__3
-.carry_inc@14:
-   LDA   k
-   ASL
    CLC
-   ADC   __local_main__1
+.carry_inc@14:
+   ADC   __local_main__4
    STA   __local_main__2
    BCC   .carry_inc@15
    INC   __local_main__3
@@ -323,24 +336,6 @@ main:
 .if_end@4:
    LDX   #$00
    TXA
-   RTS
-
-main@run1:
-   SUBROUTINE
-
-   LDA   j
-   ASL
-   ASL
-   CLC
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   LDA   i
-   ASL
-   ASL
-   ASL
    RTS
 
 __zp_init:

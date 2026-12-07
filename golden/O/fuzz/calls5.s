@@ -63,7 +63,6 @@ __local_f4__1	EQU	$A4
 ; call main -> f0
 ; item f4 section=.text local=true zero=false
 ; item f3 section=.text local=true zero=false
-; item f3@run0 section=.text local=true zero=false
 ; item f2 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -117,7 +116,10 @@ f3:
    LDA   #$FF
 .sx_done@1:
    STA   __local_f3__0
-   JSR   f3@run0
+   LDA   g2
+   AND   #$07
+   TAY
+   TAX
    BEQ   .shift_done@3
 .shift_loop@2:
    LSR   __local_f3__0
@@ -132,10 +134,10 @@ f3:
    STA   __local_f3__box4
    LDA   #$00
    STA   __local_f3__box4+1
-   JSR   f3@run0
    LDA   __local_f3__2
    STA   __local_f3__1
-   CPX   #$00
+   TYA
+   TAX
    BEQ   .shift_done@5
 .shift_loop@4:
    LSR   __local_f3__1
@@ -188,14 +190,6 @@ f3:
    ASL
    LDA   #$00
    ROL
-   RTS
-
-f3@run0:
-   SUBROUTINE
-
-   LDA   g2
-   AND   #$07
-   TAX
    RTS
 
 f2:
@@ -404,7 +398,9 @@ f0:
    JSR   inline_str_arg
    STA   __local_f0__q
    STX   __local_f0__ps_1
-   JSR   f3@run0
+   LDA   g2
+   AND   #$07
+   TAX
    LDA   g0
    STA   __local_f0__2
    LDA   g0+1

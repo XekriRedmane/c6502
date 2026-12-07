@@ -129,16 +129,46 @@ const framework::PhaseDriver& tac_driver() {
   return driver;
 }
 
-ir::Function optimize_function(ir::Function fn, SymbolTable* symbols) {
-  framework::PassContext ctx{.symbols = symbols};
+ir::Function optimize_function(ir::Function fn, SymbolTable* symbols,
+                               const NameSet* address_taken) {
+  framework::PassContext ctx{.symbols = symbols, .address_taken = address_taken};
   NameSet ssa;
   return tac_driver().apply(std::move(fn), ctx, ssa);
 }
 
+NameSet statics_address_taken(const ir::Program& prog) {
+  NameSet taken;
+  for (const auto& t : prog.top_level) {
+    if (const auto* sv = std::get_if<ir::StaticVariable>(&t)) {
+      for (const auto& item : sv->init) {
+        if (const auto* a = std::get_if<ir::AddressInit>(&item)) {
+          taken.insert(a->name);
+        } else if (const auto* b = std::get_if<ir::AddressByteInit>(&item)) {
+          taken.insert(b->name);
+        }
+      }
+      continue;
+    }
+    const auto* fn = std::get_if<ir::Function>(&t);
+    if (fn == nullptr) {
+      continue;
+    }
+    for (const auto& instr : fn->instructions) {
+      if (const auto* g = std::get_if<ir::GetAddress>(&instr)) {
+        if (const auto* var = std::get_if<ir::Var>(&g->operand)) {
+          taken.insert(var->name);
+        }
+      }
+    }
+  }
+  return taken;
+}
+
 ir::Program optimize_program(ir::Program prog, SymbolTable* symbols) {
+  const NameSet taken = statics_address_taken(prog);
   for (auto& t : prog.top_level) {
     if (auto* fn = asdl::as<ir::Function>(t)) {
-      *fn = optimize_function(std::move(*fn), symbols);
+      *fn = optimize_function(std::move(*fn), symbols, &taken);
     }
   }
   return prog;

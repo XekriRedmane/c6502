@@ -69,5 +69,55 @@ int main(void) {
   both(src, 4 + 10 + 0 + 7 * 1000 + 600);
 }
 
+// `*p++` through a static pointer reads or writes through the pointer
+// and steps it after the access, so the pointer isn't copied first.
+TEST_CASE("sink_increment: *p++ through a static pointer") {
+  std::string src = R"c(static const unsigned char *src;
+static unsigned char *dst;
+static unsigned char a, b;
+static const unsigned char data[] = {1, 2, 3, 4};
+static unsigned char out[3];
+void get2(void) { src++; a = *src++; b = *src++; }
+void put2(unsigned char v) { *dst++ = v; *dst++ = v + 1; }
+int main(void) {
+    src = data;
+    dst = out;
+    get2();
+    put2(7);
+    return a * 16 + b + (src - data) * 256 + out[0] * 4096 + out[1] - (dst - out);
+}
+)c";
+  both(src, 2 * 16 + 3 + 3 * 256 + 7 * 4096 + 8 - 2);
+  const std::string asm_of = codegen(src, Pipeline::kOptimized);
+  for (const char* name : {"get2", "put2"}) {
+    INFO(name);
+    const std::string body = between(asm_of, std::string("\n") + name + ":\n", "RTS");
+    CHECK(contains(body, "(src),Y") != contains(body, "(dst),Y"));
+    CHECK(!contains(body, "LDA   src"));
+    CHECK(!contains(body, "LDA   dst"));
+  }
+}
+
+// `src`'s address is taken, so `*t` may read `src`'s own bytes, and the
+// read stays after the step. Here it reads the low byte that the step
+// wrote.
+TEST_CASE("sink_increment: a static pointer whose address is taken keeps its order") {
+  std::string src = R"c(static const unsigned char *src;
+static unsigned char a;
+void step(void) {
+    const unsigned char *t = src;
+    src++;
+    a = *t;
+}
+int main(void) {
+    src = (const unsigned char *)&src;
+    unsigned char lo = (unsigned char)(unsigned int)src;
+    step();
+    return a == (unsigned char)(lo + 1);
+}
+)c";
+  both(src, 1);
+}
+
 }  // namespace
 }  // namespace c6502::suite

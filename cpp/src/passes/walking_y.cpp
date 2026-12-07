@@ -44,8 +44,9 @@
 // bytes saved are positive, or zero with at least one load removed. A
 // load counts as removed only when `y_peephole` would have kept it,
 // which it does for the first load after a call, and after a label
-// unless every way into the label carries a 0 in Y. Without
-// step 2, the accesses after the loop's fall-through exit, up to the
+// unless `y_peephole` follows Y into the label and every way in
+// carries a 0. Without step 2,
+// the accesses after the loop's fall-through exit, up to the
 // next label, also lose their setups and read the 0 that the loop
 // leaves in Y. `y_peephole` would drop those setups by following Y from
 // the last load in the loop, and step 1 removes that load.
@@ -504,8 +505,8 @@ std::optional<std::vector<std::size_t>> walk(const InstrVec& instrs, const Label
 }
 
 // Returns whether `y_peephole` follows Y into the label at `instrs[k]`,
-// as passes/y_peephole.h describes: a `.` label defined once that only
-// branches and jumps before it name.
+// which it does for a `.` label defined once that only branches and
+// jumps before it name (passes/y_peephole.h).
 bool y_peephole_follows(const InstrVec& instrs, std::size_t k) {
   const std::string& name = std::get<ir::Label>(instrs[k]).name;
   if (!name.starts_with('.')) {
@@ -556,11 +557,11 @@ std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& lab
   std::vector<std::size_t> zero_loads;
   std::vector<std::size_t> zero_setups;
   int removed = 0;
-  // Whether `y_peephole` knows that Y holds 0, which it does after a
-  // load, and at a label it follows when every way in carries the 0.
-  // `ways` holds, for each label after a branch or jump to it, whether
-  // the ways in so far carry it, and `reached` whether the code falls
-  // into the instruction.
+  // `known` is whether `y_peephole`'s record of Y holds 0, as it does
+  // after a load or setup of Y = 0, and at a label it follows when every
+  // way in carries the 0. For each label that a branch or jump above
+  // names, `ways` holds whether every way in so far carries the 0.
+  // `reached` is whether the instruction before falls into this one.
   bool known = false;
   bool reached = true;
   std::map<std::string, bool> ways;

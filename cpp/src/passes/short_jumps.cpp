@@ -173,7 +173,8 @@ Instructions drop_dead_stubs(Instructions instrs) {
   return out;
 }
 
-// `apply_y_peephole` holds no value of Y, as after a `JSR` or a `TAY`.
+// `apply_y_peephole` holds no value of Y, as after a `JSR` or a `TAY`,
+// or at a label that two ways reach with different values.
 struct YFree {
   bool operator==(const YFree&) const = default;
 };
@@ -224,11 +225,11 @@ Known meet(const Known& a, const Known& b) {
 }
 
 // Returns what `apply_y_peephole` has recorded of Y at a label whose
-// ways carry `ways`. When the ways all carry one value,
-// `apply_y_peephole` keeps the value only if it follows every way into
-// the label, which depends on the text it reads. The passes after this
-// one can add a way, such as the fall through of a `JMP` that this pass
-// turns into a branch.
+// ways carry `ways`. When every way carries one value, the record holds
+// it only if `apply_y_peephole` follows Y into the label, which depends
+// on the final text. This pass and the ones after it can still add a
+// way, such as the fall through of a `JMP` that this pass turns into a
+// branch, so the record is `YOpaque`.
 YRecord y_at_label(const YRecord& ways) {
   return std::holds_alternative<int>(ways) ? YRecord{YOpaque{}} : ways;
 }
@@ -319,8 +320,9 @@ std::pair<std::optional<bool>, std::optional<bool>> nz_after(const Known& k,
     if (is_reg_y(*dst)) {
       // `apply_y_peephole` drops the `LDY` when its record of Y holds
       // `value`, and otherwise writes an `LDY`, `INY`, or `DEY` that
-      // sets N and Z from `value`. When the record isn't known, a flag
-      // that already holds what the `LDY` would set holds it either way.
+      // sets N and Z from `value`. When the record is `YOpaque`, the
+      // text may keep or drop the `LDY`, so N or Z is known after it
+      // only when it already holds what the `LDY` sets.
       const int* recorded = std::get_if<int>(&k.y);
       if (recorded != nullptr && *recorded == value) {
         keep = true;

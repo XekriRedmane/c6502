@@ -160,10 +160,11 @@ bool is_name_char(char c) {
          c == '_' || c == '@' || c == '.';
 }
 
-// The `.` labels of one function, between two `SUBROUTINE` lines, that
-// the walk follows Y into: each one that's defined once, and that only
-// branches and `JMP`s before it name. A label that a jump table, a
-// `#<` operand, or a backward branch names is left out.
+// Returns each `.` label of the function in `lines[begin..end)`, mapped
+// to whether the walk follows Y into it, which it does when the label is
+// defined once and only branches and `JMP`s above it name. A label that
+// a jump table, a `#<` operand, or a backward branch names maps to
+// false.
 std::map<std::string, bool, std::less<>> followed_labels(const std::vector<std::string>& lines,
                                                          std::size_t begin, std::size_t end) {
   std::map<std::string, std::size_t, std::less<>> defined_at;
@@ -205,7 +206,7 @@ std::map<std::string, bool, std::less<>> followed_labels(const std::vector<std::
   return followed;
 }
 
-// What the walk knows of Y: nothing, or a value from 0 to 255.
+// The value of Y, from 0 to 255, or none when it's unknown.
 using YState = std::optional<int>;
 
 // What the ways into a followed label carry, so far.
@@ -228,9 +229,9 @@ std::vector<std::string> apply_y_peephole(const std::vector<std::string>& lines)
   std::map<std::string, bool, std::less<>> followed;
   std::map<std::string, Ways, std::less<>> ways;
   YState y;
-  // Whether the line can be reached by falling through from the one
-  // before it. A `JMP`, `RTS`, or `RTI` ends that until the next label,
-  // and the code between them adds no way into a label.
+  // Whether the line before falls through into this one. It's false
+  // from a `JMP`, `RTS`, or `RTI` to the next label, and a branch in
+  // that stretch adds no way into a label.
   bool reached = true;
   for (std::size_t i = 0; i < lines.size(); ++i) {
     const std::string& line = lines[i];

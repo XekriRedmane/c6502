@@ -91,8 +91,9 @@ TEST_CASE("reroll_copies takes the copies in any order that grows the range") {
 }
 
 TEST_CASE("reroll_copies reads runtime bytes as consecutive addresses") {
-  // `bin2bcd`'s copy of HARGS+2..4 into HARGS+8..10: 3 * (2 + 2) = 12
-  // bytes in zero page, against 2 + 2 + 2 + 1 + 2 = 9.
+  // This is `bin2bcd`'s copy of HARGS+2..4 into HARGS+8..10. The copies
+  // take 3 * (2 + 2) = 12 bytes in zero page, and the loop 2 + 2 + 2 +
+  // 1 + 2 = 9.
   CHECK(run(with_return(copies("HARGS", 2, "HARGS", 8, 3))) ==
         with_return(loop(kX, 3, indexed("HARGS", 2, ir::X{}), indexed("HARGS", 8, ir::X{}))));
   SUBCASE("two copies in zero page take less than the loop") {

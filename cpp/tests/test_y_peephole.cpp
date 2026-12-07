@@ -157,9 +157,8 @@ TEST_CASE("y_peephole forgets Y at a label whose ways in differ") {
   }
 }
 
-// Only the branch reaches `.join`, since the `JMP` before it doesn't
-// fall through, and the code between the `JMP` and the label is never
-// run, so its branch adds no way in.
+// Only the `BCS` reaches `.join`. The code between the `JMP` and the
+// label is never run, so its `BNE` adds no way in.
 TEST_CASE("y_peephole takes no way in from code that nothing reaches") {
   c6502::testing::check_y_peephole(
       {

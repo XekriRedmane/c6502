@@ -3,7 +3,7 @@
 // Pattern
 //
 // `win_save` in examples/ultima1/engine_popups.c copies the six Monitor
-// bytes at $20-$25, which apple2.h declares as six objects, into a
+// bytes at $20-$25, which stuph.h declares as six objects, into a
 // buffer, and the copies come out as six pairs of a load and a store.
 //
 //     LDA   MON_WNDLFT                LDX   #$05
@@ -21,7 +21,8 @@
 // Shapes
 //
 // A copy is a load into A, X, or Y and a store of that register, or a
-// memory-to-memory `Mov`, neither volatile. Each of its two bytes is
+// memory-to-memory `Mov`, neither volatile. Its source and its
+// destination are each one of these.
 //
 //   * a `Data` byte, `name+off`, which the loop reads as `name+off,X` or
 //     `name+off,Y`. The bytes of one run are those of one name, or are
@@ -32,7 +33,7 @@
 //   * a byte through a pointer, `(p),Y` with `LDY #off` (`IndirectZp`,
 //     or `Indirect` through DPTR), which the loop reads as `(p),Y` with
 //     Y counting. The offsets have to start at 0, where the count ends,
-//     and when both sides go through pointers, they have to be equal.
+//     so when both sides go through pointers, their offsets are equal.
 //
 // The copies of a run are adjacent, and their sources are n
 // consecutive bytes in any order that grows the range by one each time.
@@ -46,9 +47,10 @@
 //     can't write a byte of the pointer the run reads through.
 //   * A, the counter, and the register that carried the bytes are dead
 //     after the run, since the loop leaves the counter at $FF and A
-//     with the first byte, and so are N and Z, which `DEX` sets. The
-//     loop leaves C and V alone, as the copies do. X counts unless a
-//     pointer takes Y or X is live after the run.
+//     with the byte at the lowest address, and so are N and Z, which
+//     `DEX` sets. The loop leaves C and V alone, as the copies do. X
+//     counts unless a side goes through a pointer, which needs Y, or X
+//     is live after the run.
 //   * The run has at most 128 copies, so that `BPL` ends the count, and
 //     the loop is smaller than the copies.
 //
@@ -56,20 +58,18 @@
 //
 // The loop is `LDX #n-1` (2), the load and the store, `DEX` (1), and
 // `BPL` (2). An indexed byte in zero page takes 2 bytes with X and 3
-// with Y, since the 6502 has no zero-page,Y form of `LDA` or `STA`. An
-// absolute byte takes 3, and `(p),Y` 2. The copies take what
-// they take, with the pointers' `LDY #off` counted as `y_peephole`
-// writes them: 2 for the first, 1 for an offset one away from the last,
-// and none for the same offset. A run of n copies costs n * (load +
-// store + 5) - 1 cycles in the loop, plus 2 for the count, where the
-// copies cost n * (load + store), so the loop is slower by about 5
-// cycles a byte.
+// with Y, since the 6502 has no zero-page,Y form of `LDA` or `STA`. Any
+// other indexed byte takes 3, and `(p),Y` takes 2. The size of the
+// copies counts each pointer's `LDY #off` as `y_peephole` writes it, 2
+// bytes for the first, 1 for an offset one away from the last, and none
+// for the same offset. The pass weighs size alone, so a loop it makes
+// is slower than the copies, as in `win_save`.
 //
 // The pass runs before `outline_runs`, which can't move a loop, since a
 // loop holds a label. Copies that several places repeat can then cost
 // more as loops than as one run that those places share. The pass
-// can't run after `outline_runs`, since it asks the liveness walks,
-// which `apply_jump_table_returns` makes wrong (passes/CLAUDE.md).
+// can't run after `outline_runs`, since it reads liveness, which is
+// wrong after `apply_jump_table_returns` (passes/CLAUDE.md).
 #include "passes/reroll_copies.h"
 
 #include <cstddef>
@@ -151,9 +151,9 @@ bool same_space(const Place& a, const Place& b) {
 struct Copy {
   Place src;
   Place dst;
-  // The instructions the copy takes, one or two.
+  // The number of instructions the copy takes, one or two.
   std::size_t length;
-  // The register that carries the byte.
+  // A for a memory-to-memory `Mov`, which `asm_emit` writes through A.
   ir::Type_reg carrier;
 };
 
@@ -396,8 +396,9 @@ class Reroller {
 
   std::string fresh_label() {
     while (true) {
-      // The simulator's assembler takes labels as names of the whole
-      // program, so each one carries its function's name.
+      // dasm scopes a `.` label to its SUBROUTINE, but the simulator's
+      // assembler rejects the same label in two functions, so each
+      // label carries its function's name.
       std::string name = "." + function_ + "@reroll@" + std::to_string(next_label_++);
       if (!labels_.contains(name)) {
         return name;

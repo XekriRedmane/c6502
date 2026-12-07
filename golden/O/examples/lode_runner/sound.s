@@ -328,7 +328,7 @@ load_sound_data:
    STA   __local_load_sound_data__notes_0
    STX   __local_load_sound_data__notes_1
    JMP   .loop@6_start
-.load_sound_data@rot@1:
+.load_sound_data@rot@2:
    LDY   #$01
    LDA   (__local_load_sound_data__notes_0),Y
    JSR   append_note
@@ -342,7 +342,7 @@ load_sound_data:
    LDY   #$00
    LDA   (__local_load_sound_data__notes_0),Y
    TAX
-   BNE   .load_sound_data@rot@1
+   BNE   .load_sound_data@rot@2
    RTS
 
 play_sound:

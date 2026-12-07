@@ -423,10 +423,7 @@ record_hi_score_data_to_disk:
 .carry_inc@1:
    LDA   #$00
    STA   __local_record_hi_score_data_to_disk__i
-.i0_loop@2_start:
-   LDA   __local_record_hi_score_data_to_disk__i
-   CMP   #$04
-   BCS   .record_hi_score_data_to_disk@jthread@0
+.record_hi_score_data_to_disk@rot@1:
    LDA   #$03
    SEC
    SBC   __local_record_hi_score_data_to_disk__i
@@ -438,7 +435,10 @@ record_hi_score_data_to_disk:
    CMP   __local_record_hi_score_data_to_disk__0
    BNE   .xjump@0
    INC   __local_record_hi_score_data_to_disk__i
-   JMP   .i0_loop@2_start
+   LDA   __local_record_hi_score_data_to_disk__i
+   CMP   #$04
+   BCC   .record_hi_score_data_to_disk@rot@1
+   BCS   .record_hi_score_data_to_disk@jthread@0
 .i0@end:
    BNE   .loop@3_break
 .record_hi_score_data_to_disk@jthread@0:
@@ -450,13 +450,13 @@ record_hi_score_data_to_disk:
 .loop@3_break:
    LDX   #$48
    BNE   .loop@4_start
-.record_hi_score_data_to_disk@rot@1:
+.record_hi_score_data_to_disk@rot@2:
    DEX
    LDA   HI_SCORES,X
    STA   HI_SCORES+8,X
 .loop@4_start:
    CPX   __local_record_hi_score_data_to_disk__6
-   BNE   .record_hi_score_data_to_disk@rot@1
+   BNE   .record_hi_score_data_to_disk@rot@2
    LDX   __local_record_hi_score_data_to_disk__6
    LDA   #$A0
    STA   HI_SCORES,X

@@ -665,7 +665,7 @@ plot_title_glyphs:
    STX   __local_plot_title_glyphs__end
    STY   __local_plot_title_glyphs__charset
    JMP   .loop@6_start
-.plot_title_glyphs@rot@0:
+.plot_title_glyphs@rot@1:
    LDX   __local_plot_title_glyphs__i
    LDA   TITLE_GLYPH,X
    STA   FONT_CHARNUM
@@ -680,7 +680,7 @@ plot_title_glyphs:
 .loop@6_start:
    LDA   __local_plot_title_glyphs__i
    CMP   __local_plot_title_glyphs__end
-   BCC   .plot_title_glyphs@rot@0
+   BCC   .plot_title_glyphs@rot@1
    RTS
 
 draw_border_strings:
@@ -880,7 +880,7 @@ game_init:
    LDA   #>(LOCATIONS+9)
    STA   CHAR_PTR+1
    JMP   .i2_loop@10_continue
-.game_init@rot@1:
+.game_init@rot@3:
    LDY   #$08
    LDA   (CHAR_PTR),Y
    STA   __local_game_init__0
@@ -904,7 +904,7 @@ game_init:
    LDY   #$01
    LDA   (CHAR_PTR),Y
    CMP   #$FF
-   BNE   .game_init@rot@1
+   BNE   .game_init@rot@3
    LDA   #$01
    STA   CURRENT_PLAYER
    RTS

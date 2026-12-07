@@ -172,14 +172,10 @@ validate_nested:
    LDA   (__local_validate_nested__ptr),Y
    BMI   .jcmp_skip@10
    BPL   .jcmp_skip@10
-.loop@0_start:
-   CPY   #$09
-   TXA
-   SBC   #$00
-   BVC   .jcmp_novf@9
+.validate_nested@rot@0:
    EOR   #$80
-.jcmp_novf@9:
-   BPL   .loop@0_break
+   JMP   .jcmp_novf@9
+.validate_nested@rot@1:
    LDA   (__local_validate_nested__ptr),Y
    STA   __local_validate_nested__0
    LDA   #$00
@@ -204,8 +200,12 @@ validate_nested:
    LDA   __local_validate_nested__1
    ADC   #$FF
    STA   __local_validate_nested__1
-   JMP   .loop@0_start
-.loop@0_break:
+   CPY   #$09
+   TXA
+   SBC   #$00
+   BVS   .validate_nested@rot@0
+.jcmp_novf@9:
+   BMI   .validate_nested@rot@1
    LDX   #$00
    LDA   #$01
    RTS

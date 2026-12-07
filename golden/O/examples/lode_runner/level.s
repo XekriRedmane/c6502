@@ -538,9 +538,9 @@ compress_and_save_level_data:
    STA   __local_compress_and_save_level_data__index
    STA   __local_compress_and_save_level_data__low
    STA   __local_compress_and_save_level_data__row
-.compress_and_save_level_data@rot@5:
+.compress_and_save_level_data@rot@6:
    LDY   #$00
-.compress_and_save_level_data@rot@4:
+.compress_and_save_level_data@rot@5:
    LDX   __local_compress_and_save_level_data__row
    LDA   LEVEL_BG@lo,X
    STA   __local_compress_and_save_level_data__0
@@ -567,11 +567,11 @@ compress_and_save_level_data:
 .if_end@14:
    INY
    CPY   #$1C
-   BCC   .compress_and_save_level_data@rot@4
+   BCC   .compress_and_save_level_data@rot@5
    INC   __local_compress_and_save_level_data__row
    LDA   __local_compress_and_save_level_data__row
    CMP   #$10
-   BCC   .compress_and_save_level_data@rot@5
+   BCC   .compress_and_save_level_data@rot@6
    LDA   #$02
    JMP   access_compressed_level_data
 
@@ -654,14 +654,14 @@ access_hi_score_data_from_disk:
    LDA   #$00
    STA   __local_access_hi_score_data_from_disk__differ
    LDX   #$00
-.access_hi_score_data_from_disk@rot@6:
+.access_hi_score_data_from_disk@rot@7:
    LDA   HI_SCORE_MARKER,X
    EOR   HI_SCORE_DATA_MARKER,X
    ORA   __local_access_hi_score_data_from_disk__differ
    STA   __local_access_hi_score_data_from_disk__differ
    INX
    CPX   #$0B
-   BCC   .access_hi_score_data_from_disk@rot@6
+   BCC   .access_hi_score_data_from_disk@rot@7
    ORA   #$00
    BEQ   .if_end@19
    LDA   #$00

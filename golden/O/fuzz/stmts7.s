@@ -221,7 +221,7 @@ f6:
    LDX   #$00
    LDY   #$00
    BEQ   .sink@0
-.f6@rot@1:
+.f6@rot@3:
    LDA   gs5+2
    BEQ   .if_end@0
    BNE   .loop@0_continue
@@ -231,7 +231,7 @@ f6:
    LDA   __local_f6__4
    LDX   #$00
    BEQ   .loop@1_continue
-.f6@rot@0:
+.f6@rot@1:
    LDA   __local_f6__l12
    AND   (__zpabi_f6__pp9_0),Y
    AND   #$07
@@ -246,7 +246,7 @@ f6:
    ADC   #$01
    STA   __local_f6__2
    CPX   #$04
-   BCC   .f6@rot@0
+   BCC   .f6@rot@1
 .loop@1_break:
    LDA   gs5+1
    BEQ   .and_false@2
@@ -262,7 +262,7 @@ f6:
    ADC   #$01
    STA   __local_f6__3
    CPX   #$01
-   BCC   .f6@rot@1
+   BCC   .f6@rot@3
    LDA   ga4+1
    STA   __local_f6__1
    LSR

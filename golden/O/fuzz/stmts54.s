@@ -323,7 +323,7 @@ f14:
    STA   gs8+9
    LDY   #$00
    BEQ   .sink@0
-.f14@rot@0:
+.f14@rot@1:
    LDA   #$00
    LDX   #$00
    AND   __zpabi_f14__p16_0
@@ -363,7 +363,7 @@ f14:
    ADC   #$01
    STA   __local_f14__8
    CPY   #$04
-   BCC   .f14@rot@0
+   BCC   .f14@rot@1
    LDA   g1
    CLC
    ADC   #$7F

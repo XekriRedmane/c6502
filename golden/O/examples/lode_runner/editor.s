@@ -500,7 +500,7 @@ get_level_from_keyboard:
    LDA   #$00
    STA   kbd_entry_index
    BEQ   .loop@1_start
-.get_level_from_keyboard@rot@1:
+.get_level_from_keyboard@rot@3:
    CMP   #$88
    BEQ   .case@3
    CMP   #$95
@@ -548,7 +548,7 @@ get_level_from_keyboard:
    LDY   #$00
    STY   KBDSTRB
    CMP   #$8D
-   BNE   .get_level_from_keyboard@rot@1
+   BNE   .get_level_from_keyboard@rot@3
    LDA   saved_game_colnum
    CLC
    ADC   #$03
@@ -558,7 +558,7 @@ get_level_from_keyboard:
    STA   __local_get_level_from_keyboard__level
    LDX   #$00
    BEQ   .loop@7_start
-.get_level_from_keyboard@rot@2:
+.get_level_from_keyboard@rot@4:
    LDA   __local_get_level_from_keyboard__level
    CLC
    ADC   #$64
@@ -569,10 +569,10 @@ get_level_from_keyboard:
    DEY
 .loop@7_start:
    TYA
-   BNE   .get_level_from_keyboard@rot@2
+   BNE   .get_level_from_keyboard@rot@4
    LDY   DIGITS+1
    JMP   .loop@8_start
-.get_level_from_keyboard@rot@3:
+.get_level_from_keyboard@rot@5:
    LDA   __local_get_level_from_keyboard__level
    CLC
    ADC   #$0A
@@ -583,7 +583,7 @@ get_level_from_keyboard:
    DEY
 .loop@8_start:
    TYA
-   BNE   .get_level_from_keyboard@rot@3
+   BNE   .get_level_from_keyboard@rot@5
    LDA   __local_get_level_from_keyboard__level
    CLC
    ADC   DIGITS+2
@@ -767,12 +767,12 @@ editor_initialize_disk:
    LDA   #$01
    JSR   access_compressed_level_data
    LDX   #$00
-.editor_initialize_disk@rot@4:
+.editor_initialize_disk@rot@6:
    LDA   saved_vtoc_data+1,X
    STA   DISK_BUFFER,X
    INX
    CPX   #$38
-   BCC   .editor_initialize_disk@rot@4
+   BCC   .editor_initialize_disk@rot@6
    LDA   #$02
    JSR   access_compressed_level_data
    LDA   #$EF
@@ -780,23 +780,23 @@ editor_initialize_disk:
    LDA   #$01
    JSR   access_compressed_level_data
    LDX   #$00
-.editor_initialize_disk@rot@5:
+.editor_initialize_disk@rot@7:
    LDA   SAVED_FILE_DESCRIPTIVE_ENTRY_DATA,X
    STA   DISK_BUFFER+11,X
    INX
    CPX   #$21
-   BCC   .editor_initialize_disk@rot@5
+   BCC   .editor_initialize_disk@rot@7
    LDA   #$02
    JSR   access_compressed_level_data
    LDA   #$01
    JSR   access_hi_score_data_from_disk
    LDX   #$00
-.editor_initialize_disk@rot@6:
+.editor_initialize_disk@rot@8:
    LDA   HI_SCORE_DATA_MARKER,X
    STA   HI_SCORE_MARKER,X
    INX
    CPX   #$0B
-   BCC   .editor_initialize_disk@rot@6
+   BCC   .editor_initialize_disk@rot@8
    LDA   #$02
    JSR   access_hi_score_data_from_disk
    LDA   __local_editor_initialize_disk__saved_level
@@ -821,12 +821,12 @@ editor_clear_high_scores:
    JMP   start_level_editor
 .if_end@17:
    LDX   #$00
-.editor_clear_high_scores@rot@7:
+.editor_clear_high_scores@rot@9:
    LDA   #$00
    STA   HI_SCORES,X
    INX
    CPX   #$50
-   BCC   .editor_clear_high_scores@rot@7
+   BCC   .editor_clear_high_scores@rot@9
    LDA   #$02
    JMP   access_hi_score_data_from_disk
 
@@ -975,7 +975,7 @@ edit_level_key_loop:
    SUBROUTINE
 
    JMP   .loop@24_start
-.edit_level_key_loop@rot@8:
+.edit_level_key_loop@rot@17:
    JSR   cursor_cell
    LDY   #$00
    LDA   (cursor_cell@ret),Y
@@ -999,7 +999,7 @@ edit_level_key_loop:
    SBC   #$B0
    STA   __local_edit_level_key_loop__3
    CMP   #$0A
-   BCC   .edit_level_key_loop@rot@8
+   BCC   .edit_level_key_loop@rot@17
    LDA   __local_edit_level_key_loop__0
    CMP   #$CA
    BEQ   .case@26

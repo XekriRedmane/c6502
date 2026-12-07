@@ -822,13 +822,13 @@ pickup_treasure:
    CMP   #$15
    BCS   .if_end@20
    LDX   #$00
-.pickup_treasure@rot@0:
+.pickup_treasure@rot@1:
    LDA   #$20
    STA   S_CHEST_MESSAGE+39,X
    STA   S_CHEST_MESSAGE+72,X
    INX
    CPX   #$05
-   BCC   .pickup_treasure@rot@0
+   BCC   .pickup_treasure@rot@1
    LDA   #<(S_CHEST_MESSAGE+39)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(S_CHEST_MESSAGE+39)
@@ -935,7 +935,7 @@ process_char_events:
    LDA   (CHAR_PTR),Y
    STA   __local_process_char_events__1
    JMP   .loop@9_start
-.process_char_events@rot@1:
+.process_char_events@rot@2:
    LDY   #$01
    LDA   (__local_process_char_events__e),Y
    CMP   #$40
@@ -959,7 +959,7 @@ process_char_events:
    LDY   #$00
    LDA   (__local_process_char_events__e),Y
    CMP   #$FF
-   BNE   .process_char_events@rot@1
+   BNE   .process_char_events@rot@2
    RTS
 
 find_mob_by_faction:
@@ -969,7 +969,7 @@ find_mob_by_faction:
    LDY   #$02
    LDA   (CHAR_PTR),Y
    JMP   .loop@10_start
-.find_mob_by_faction@rot@2:
+.find_mob_by_faction@rot@3:
    JSR   get_mob_data
    STA   MOB_PTR
    STX   MOB_PTR+1
@@ -988,7 +988,7 @@ find_mob_by_faction:
 .loop@10_start:
    TAX
    TXA
-   BNE   .find_mob_by_faction@rot@2
+   BNE   .find_mob_by_faction@rot@3
    CLC
    RTS
 
@@ -1084,10 +1084,10 @@ random_events:
    BCS   .if_end@41
    LDA   #$04
    STA   __local_random_events__i
-.random_events@rot@3:
+.random_events@rot@4:
    JSR   event_spawn_mob
    DEC   __local_random_events__i
-   BNE   .random_events@rot@3
+   BNE   .random_events@rot@4
    JSR   pick_random_char
    JSR   event_faction_scene_cont
 .if_end@41:
@@ -1113,7 +1113,7 @@ scan_for_hostile:
    LDY   #$02
    LDA   (CHAR_PTR),Y
    JMP   .loop@12_start
-.scan_for_hostile@rot@4:
+.scan_for_hostile@rot@5:
    CPX   SCENE_GROUP_IDX
    BNE   .if_end@42
    LDA   #$01
@@ -1133,7 +1133,7 @@ scan_for_hostile:
 .loop@12_start:
    TAX
    TXA
-   BNE   .scan_for_hostile@rot@4
+   BNE   .scan_for_hostile@rot@5
    RTS
 
 scan_and_reorder:
@@ -1270,7 +1270,7 @@ init_drop_gold:
    STA   __local_init_drop_gold__mask
    LDY   #$80
    STY   __local_init_drop_gold__2
-.init_drop_gold@rot@5:
+.init_drop_gold@rot@6:
    LDA   __local_init_drop_gold__4
    AND   __local_init_drop_gold__mask
    STA   __local_init_drop_gold__1
@@ -1282,7 +1282,7 @@ init_drop_gold:
    ROR   __local_init_drop_gold__mask
    LDA   __local_init_drop_gold__mask
    ORA   __local_init_drop_gold__2
-   BNE   .init_drop_gold@rot@5
+   BNE   .init_drop_gold@rot@6
 .i4_loop@13_break:
    LDA   __local_init_drop_gold__mask
    STA   DROP_AMOUNT
@@ -1309,12 +1309,12 @@ init_drop_display:
    SUBROUTINE
 
    LDX   #$00
-.init_drop_display@rot@6:
+.init_drop_display@rot@7:
    LDA   #$20
    STA   S_DUCATS_TO_DROP+18,X
    INX
    CPX   #$05
-   BCC   .init_drop_display@rot@6
+   BCC   .init_drop_display@rot@7
    LDA   #<(S_DUCATS_TO_DROP+18)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(S_DUCATS_TO_DROP+18)

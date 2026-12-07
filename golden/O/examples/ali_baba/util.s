@@ -1021,7 +1021,7 @@ cold_restart:
    STY   __local_cold_restart__0
    LDY   #$00
    BEQ   .loop@11_start
-.cold_restart@rot@5:
+.cold_restart@rot@6:
    LDA   #$A5
    STA   (__local_cold_restart__p),Y
    INC   __local_cold_restart__p
@@ -1032,7 +1032,7 @@ cold_restart:
    CMP   #$70
    LDA   __local_cold_restart__0
    SBC   #$A5
-   BCC   .cold_restart@rot@5
+   BCC   .cold_restart@rot@6
    JMP   DISK_BOOT_ROM
 
 ANIM_INDEX:

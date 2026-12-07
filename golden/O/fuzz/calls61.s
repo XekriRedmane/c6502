@@ -845,7 +845,7 @@ f0:
    STA   __local_f0__l0
    LDY   #$00
    BEQ   .loop@2_start
-.f0@rot@1:
+.f0@rot@2:
    LDA   __local_f0__l0
    CLC
    ADC   __local_f0__0
@@ -860,7 +860,7 @@ f0:
 .loop@2_start:
    LDA   (__local_f0__q),Y
    STA   __local_f0__0
-   BNE   .f0@rot@1
+   BNE   .f0@rot@2
    LDA   g0
    LSR
    LDA   #$00

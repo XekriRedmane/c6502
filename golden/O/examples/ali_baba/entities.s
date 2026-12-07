@@ -797,7 +797,7 @@ reorder_char:
    BCC   .loop@3_continue
    INC   __local_reorder_char__3
    BCS   .loop@3_continue
-.reorder_char@rot@2:
+.reorder_char@rot@3:
    JSR   get_mob_data
    STA   __local_reorder_char__1
    STX   __local_reorder_char__link
@@ -825,7 +825,7 @@ reorder_char:
 .loop@3_continue:
    LDY   #$00
    LDA   (__local_reorder_char__2),Y
-   BNE   .reorder_char@rot@2
+   BNE   .reorder_char@rot@3
 .loop@3_break:
    LDY   #$00
    LDA   (__local_reorder_char__2),Y

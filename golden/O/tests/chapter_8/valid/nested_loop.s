@@ -22,10 +22,7 @@ main:
    STA   __local_main__x_0
    LDA   #$00
    STA   __local_main__x_1
-.loop@0_continue:
-   LDA   __local_main__x_0
-   ORA   __local_main__x_1
-   BEQ   .loop@0_break
+.main@rot@1:
    LDA   __local_main__x_0
    SEC
    SBC   #$0A
@@ -37,10 +34,7 @@ main:
    STA   __local_main__y_0
    LDA   #$00
    STA   __local_main__y_1
-.loop@1_continue:
-   LDA   __local_main__y_0
-   ORA   __local_main__y_1
-   BEQ   .loop@0_continue
+.main@rot@0:
    INY
    BNE   .inc_done@0
    INX
@@ -51,8 +45,12 @@ main:
    STA   __local_main__y_0
    BCS   .loop@1_continue
    DEC   __local_main__y_1
-   BCC   .loop@1_continue
-.loop@0_break:
+.loop@1_continue:
+   ORA   __local_main__y_1
+   BNE   .main@rot@0
+   LDA   __local_main__x_0
+   ORA   __local_main__x_1
+   BNE   .main@rot@1
    CPX   #$00
    BNE   .and_false@0
    CPY   #$64

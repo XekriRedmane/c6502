@@ -1680,13 +1680,13 @@ dump_buffer_to_screen:
    SUBROUTINE
    LDX   #$00
    BEQ   .loop@3_start
-.dump_buffer_to_screen@rot@1:
+.dump_buffer_to_screen@rot@2:
    LDA   BUFF_AREA,X
    JSR   COUT1
    INX
 .loop@3_start:
    CPX   BUFF_END
-   BNE   .dump_buffer_to_screen@rot@1
+   BNE   .dump_buffer_to_screen@rot@2
    LDA   #$00
    STA   BUFF_END
    RTS
@@ -1714,7 +1714,7 @@ dump_buffer_to_printer:
 .if_end@10:
    LDX   #$00
    BEQ   .loop@2_start
-.dump_buffer_to_printer@rot@0:
+.dump_buffer_to_printer@rot@1:
    LDA   BUFF_AREA,X
    STX   __local_divu16__i
    JSR   COUT
@@ -1722,7 +1722,7 @@ dump_buffer_to_printer:
    INX
 .loop@2_start:
    CPX   BUFF_END
-   BNE   .dump_buffer_to_printer@rot@0
+   BNE   .dump_buffer_to_printer@rot@1
    JSR   dump_buffer_to_printer@run1
    LDA   __local_dump_buffer_to_printer__2
    STA   CSW
@@ -2604,7 +2604,7 @@ instr_put_prop:
    SUBROUTINE
    JSR   get_property_ptr
    JMP   .loop@5_start
-.instr_put_prop@rot@2:
+.instr_put_prop@rot@4:
    BCS   .if_end@17
    JMP   internal_error
 .if_end@17:
@@ -2614,7 +2614,7 @@ instr_put_prop:
    STA   __local_dec_var__0
    JSR   get_property_num
    CMP   OPERANDS+2
-   BNE   .instr_put_prop@rot@2
+   BNE   .instr_put_prop@rot@4
    LDA   __local_dec_var__0
    JSR   get_property_len
    TAX

@@ -354,7 +354,7 @@ dump_buffer_to_printer:
 .if_end@10:
    LDX   #$00
    BEQ   .loop@2_start
-.dump_buffer_to_printer@rot@0:
+.dump_buffer_to_printer@rot@1:
    LDA   BUFF_AREA,X
    STX   __local_dump_buffer_to_printer__x
    JSR   COUT
@@ -362,7 +362,7 @@ dump_buffer_to_printer:
    INX
 .loop@2_start:
    CPX   BUFF_END
-   BNE   .dump_buffer_to_printer@rot@0
+   BNE   .dump_buffer_to_printer@rot@1
    JSR   dump_buffer_to_printer@run1
    LDA   __local_dump_buffer_to_printer__2
    STA   CSW
@@ -393,13 +393,13 @@ dump_buffer_to_screen:
 
    LDX   #$00
    BEQ   .loop@3_start
-.dump_buffer_to_screen@rot@1:
+.dump_buffer_to_screen@rot@2:
    LDA   BUFF_AREA,X
    JSR   COUT1
    INX
 .loop@3_start:
    CPX   BUFF_END
-   BNE   .dump_buffer_to_screen@rot@1
+   BNE   .dump_buffer_to_screen@rot@2
    LDA   #$00
    STA   BUFF_END
    RTS

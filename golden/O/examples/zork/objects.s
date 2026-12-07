@@ -865,7 +865,7 @@ instr_put_prop:
 
    JSR   get_property_ptr
    JMP   .loop@5_start
-.instr_put_prop@rot@2:
+.instr_put_prop@rot@4:
    BCS   .if_end@17
    JMP   internal_error
 .if_end@17:
@@ -875,7 +875,7 @@ instr_put_prop:
    STA   __local_instr_put_prop__y
    JSR   get_property_num
    CMP   OPERANDS+2
-   BNE   .instr_put_prop@rot@2
+   BNE   .instr_put_prop@rot@4
    LDA   __local_instr_put_prop__y
    JSR   get_property_len
    TAX

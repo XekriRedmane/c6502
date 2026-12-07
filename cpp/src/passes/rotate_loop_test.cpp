@@ -31,10 +31,17 @@
 // the loop has just stored from A, and adds to it with the carry the
 // test's `BCC` left clear.
 //
+// A loop whose test exits to a label other than one right after the
+// `JMP L`, such as the top of an outer loop, moves too, with a `JMP
+// EXIT` after the bottom test. That `JMP` costs what `JMP L` did, so
+// the loop moves only when nothing has to go in front of the body, and
+// each pass through it then runs one `JMP` fewer.
+// Moving the test also frees the code after the body from the label,
+// so a load of the counter right after a `DEC` of it can go.
+//
 // Eligibility
 //
-// - `JMP L` is followed, after any labels, by the label EXIT, and `L`
-//   is a label earlier in the function.
+// - `L` is a label earlier in the function than `JMP L`.
 // - The instructions from `L` up to the first branch, the test, contain
 //   no label, jump, or return, and that branch is a conditional one to
 //   EXIT.
@@ -56,6 +63,7 @@
 #include <variant>
 #include <vector>
 
+#include "errors.h"
 #include "passes/asm_aliasing.h"
 #include "passes/asm_liveness.h"
 #include "passes/long_branches.h"
@@ -457,7 +465,8 @@ std::optional<InstrVec> rotate_one(const InstrVec& instrs, const std::string& fn
       continue;
     }
     const auto& branch = std::get<ir::Branch>(instrs[*end]);
-    if (!after.contains(branch.target)) {
+    const bool exits_after = after.contains(branch.target);
+    if (!exits_after && branch.target == jump->target) {
       continue;
     }
     const Span test(instrs.data() + l + 1, *end - l);
@@ -495,6 +504,13 @@ std::optional<InstrVec> rotate_one(const InstrVec& instrs, const std::string& fn
         entry.push_back(ir::Jump{.target = jump->target});
       }
     }
+    // A loop that exits elsewhere keeps a `JMP` to the exit after the
+    // bottom test, which costs what the `JMP` back to the top did, so the
+    // loop moves only when it's entered with nothing in front of the
+    // body.
+    if (!exits_after && !entry.empty()) {
+      continue;
+    }
     InstrVec out;
     out.reserve(instrs.size() + 2);
     out.insert(out.end(), instrs.begin(), instrs.begin() + static_cast<std::ptrdiff_t>(l));
@@ -504,6 +520,9 @@ std::optional<InstrVec> rotate_one(const InstrVec& instrs, const std::string& fn
     out.push_back(instrs[l]);
     out.insert(out.end(), test.begin(), test.end() - 1);
     out.push_back(ir::Branch{.cond = long_branches::invert(branch.cond), .target = body_label});
+    if (!exits_after) {
+      out.push_back(ir::Jump{.target = branch.target});
+    }
     out.insert(out.end(), instrs.begin() + static_cast<std::ptrdiff_t>(j + 1),
                instrs.end());
     const std::string target = jump->target;
@@ -544,8 +563,16 @@ asm_ast::Program apply_rotate_loop_test(asm_ast::Program prog, const AsmContext&
     if (fn == nullptr) {
       continue;
     }
+    // A loop that exits elsewhere leaves a `JMP` to its exit, which can
+    // be another loop's top, so a run of rotations that doesn't settle
+    // stops with an error at one per instruction.
+    const std::size_t cap = fn->instructions.size();
+    std::size_t rotations = 0;
     while (auto rotated = rotate_one(fn->instructions, fn->name, counter, ctx)) {
       fn->instructions = std::move(*rotated);
+      if (++rotations > cap) {
+        throw InternalError("rotate_loop_test doesn't settle in `" + fn->name + "`");
+      }
     }
   }
   return prog;

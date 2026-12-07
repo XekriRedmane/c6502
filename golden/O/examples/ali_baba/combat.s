@@ -1275,7 +1275,7 @@ init_attack_display:
    ADC   #$FF
    STA   __local_init_attack_display__1
    LDX   #$01
-.init_attack_display@rot@0:
+.init_attack_display@rot@1:
    LDA   __local_init_attack_display__1
    BMI   .cond_else@56
    TXA
@@ -1289,7 +1289,7 @@ init_attack_display:
    INX
    DEC   __local_init_attack_display__1
    CPX   #$15
-   BCC   .init_attack_display@rot@0
+   BCC   .init_attack_display@rot@1
    RTS
 
 select_someone_else:
@@ -1619,7 +1619,7 @@ map_value_to_string:
    STA   __local_map_value_to_string__1
    LDY   #$00
    BEQ   .loop@13_continue
-.map_value_to_string@rot@1:
+.map_value_to_string@rot@2:
    LDA   (__local_map_value_to_string__verb),Y
    SEC
    ADC   __local_map_value_to_string__verb
@@ -1628,7 +1628,7 @@ map_value_to_string:
    INC   __local_map_value_to_string__1
 .loop@13_continue:
    DEX
-   BNE   .map_value_to_string@rot@1
+   BNE   .map_value_to_string@rot@2
    LDX   __local_map_value_to_string__1
    LDA   __local_map_value_to_string__verb
    JMP   print_bottom_centered
@@ -2203,7 +2203,7 @@ handle_mob_encounter:
 .if_end@155:
    JSR   first_group_member
    JMP   .loop@16_continue
-.handle_mob_encounter@rot@2:
+.handle_mob_encounter@rot@3:
    LDY   #$03
    LDA   (ENTITY_PTR),Y
    CMP   (MOB_PTR),Y
@@ -2216,7 +2216,7 @@ handle_mob_encounter:
    JSR   next_group_member
 .loop@16_continue:
    LDA   MOB_PTR+1
-   BNE   .handle_mob_encounter@rot@2
+   BNE   .handle_mob_encounter@rot@3
    JSR   auto_heal@run0
    LDA   #$1F
    JSR   display_message

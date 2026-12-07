@@ -413,7 +413,7 @@ reset_game:
    STA   GAME_MODE
    STA   DISK_LEVEL_LOC
    STA   __local_reset_game__row
-.reset_game@rot@0:
+.reset_game@rot@3:
    LDX   #$20
    JSR   row_to_addr
    STA   __local_reset_game__1
@@ -444,7 +444,7 @@ reset_game:
    INC   __local_reset_game__row
    LDA   __local_reset_game__row
    CMP   #$C0
-   BCC   .reset_game@rot@0
+   BCC   .reset_game@rot@3
    LDA   #$00
    STA   TXTPAGE1
    STA   HIRES
@@ -585,9 +585,7 @@ init_game_data:
 .i1_if_end@30:
    LDA   #$0F
    STA   __local_init_game_data__n
-.i1_loop@4_start:
-   LDA   __local_init_game_data__n
-   BEQ   .loop@5_start
+.init_game_data@rot@6:
    LDX   #$01
    LDA   #$00
    JSR   add_and_update_score
@@ -598,7 +596,9 @@ init_game_data:
    LDA   __local_init_game_data__n
    JSR   append_level_cleared_note
    DEC   __local_init_game_data__n
-   JMP   .i1_loop@4_start
+   BNE   .init_game_data@rot@6
+.lb_skip@0:
+   JMP   .loop@5_start
 .if_end@34:
    DEC   LIVES
    JSR   put_status_lives
@@ -623,9 +623,7 @@ init_game_data:
    JMP   long_delay
 .if_end@35:
    LDA   LIVES
-   BEQ   .lb_skip@0
-   JMP   .loop@5_start
-.lb_skip@0:
+   BNE   .lb_skip@0
    JSR   record_hi_score_data_to_disk
    JSR   spinning_game_over
    BCC   .if_end@38

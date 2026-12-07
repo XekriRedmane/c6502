@@ -94,7 +94,26 @@ const std::vector<ReturnCase> kCases = {
             return (int)(sum_sq(3, 4) + sum_sq(100, 200) / 1000) + trunc(2.75);
         }
     )c",
-     25 + 50 + 2}};
+     25 + 50 + 2},
+    // Constant arguments, which fold the copy's indexes.
+    {"constant_arguments", R"c(
+        unsigned char tiles[0x200];
+        static void swap(unsigned int a, unsigned int b) {
+            unsigned char t = tiles[a];
+            tiles[a] = tiles[b];
+            tiles[b] = t;
+        }
+        int main(void) {
+            for (unsigned int i = 0; i < 0x200; i++) tiles[i] = i;
+            swap(0x69, 0xC9);
+            swap(0x12C, 0x18C);
+            swap(0xD9, 0x139);
+            swap(0xD8, 0x138);
+            return tiles[0x69] + tiles[0xC9] * 2 + tiles[0x12C] * 4 + tiles[0x18C] * 8
+                + tiles[0xD9] + tiles[0x139] + tiles[0xD8] + tiles[0x138];
+        }
+    )c",
+     0xC9 + 0x69 * 2 + 0x8C * 4 + 0x2C * 8 + 0x39 + 0xD9 + 0x38 + 0xD8}};
 TEST_CASE("inline_functions: programs") {
   for (const auto& [name, src, expected] : kCases) {
     for (bool optimize : {false, true}) {
@@ -104,6 +123,38 @@ TEST_CASE("inline_functions: programs") {
       CHECK(result.return_int_signed() == expected);
     }
   }
+}
+
+// A call is costed by the copy its constant arguments leave. With
+// constants, each swap is four absolute loads and stores. With
+// variables, the copies index through pointers, and the calls stay.
+TEST_CASE("inline_functions: constant arguments fold in a call's cost") {
+  const std::string swap = R"c(
+    unsigned char tiles[0x200];
+    static void swap(unsigned int a, unsigned int b) {
+        unsigned char t = tiles[a];
+        tiles[a] = tiles[b];
+        tiles[b] = t;
+    }
+  )c";
+  const std::string constants = codegen(swap + R"c(
+    void frame(void) {
+        swap(0x69, 0xC9);
+        swap(0x12C, 0x18C);
+        swap(0xD9, 0x139);
+        swap(0xD8, 0x138);
+    }
+  )c", true);
+  CHECK_FALSE(search(R"(JSR\s+swap\b)", constants));
+  const std::string variables = codegen(swap + R"c(
+    void frame(unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
+        swap(a, b);
+        swap(c, d);
+        swap(a, c);
+        swap(b, d);
+    }
+  )c", true);
+  CHECK(search(R"(JSR\s+swap\b)", variables));
 }
 
 }  // namespace

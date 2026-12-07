@@ -17,51 +17,50 @@ MONITOR_GBAS	EQU	$26
 BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
+__local_adj_drop_dec__0	EQU	$80
 __local_random_events__i	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
-__local_adj_drop__0	EQU	$81
+__local_adj_drop_dec__1	EQU	$81
 __local_check_can_leave__1	EQU	$81
 __local_flush_pending_xp__1	EQU	$81
 __local_scan_for_hostile__1	EQU	$81
 __local_trigger_scene_event__ev	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
-__local_adj_drop__1	EQU	$82
 __local_drop_gold_exec__0	EQU	$82
 __local_flush_pending_xp__2	EQU	$82
 __local_pick_random_mob__index	EQU	$82
 __local_pickup_treasure__gold_hi	EQU	$82
 __local_scan_for_hostile__2	EQU	$82
 __local_trigger_scene_event__1	EQU	$82
-__local_adj_drop__down	EQU	$83
 __local_drop_gold_exec__1	EQU	$83
+__local_init_drop_gold__1	EQU	$83
 __local_pickup_treasure__0	EQU	$83
 __local_process_char_events__e	EQU	$83
 __local_event_faction_scene_cont__index	EQU	$84
+__local_init_drop_gold__mask	EQU	$84
 __local_pick_random_mob__1	EQU	$84
 __local_pickup_treasure__1	EQU	$84
 __local_process_char_events__1	EQU	$84
 __local_update_event_list__0	EQU	$84
-__local_init_drop_gold__1	EQU	$85
+__local_init_drop_gold__2	EQU	$85
 __local_pick_random_mob__2	EQU	$85
 __local_pickup_treasure__ev	EQU	$85
 __local_process_char_events__index	EQU	$85
 __local_update_event_list__pos	EQU	$85
 __local_event_spawn_mob__index	EQU	$86
-__local_init_drop_gold__mask	EQU	$86
+__local_init_drop_gold__3	EQU	$86
 __local_pick_random_mob__remaining	EQU	$86
 __local_pickup_treasure__2	EQU	$86
 __local_update_event_list__e	EQU	$86
-__local_init_drop_gold__2	EQU	$87
+__local_init_drop_gold__4	EQU	$87
 __local_pick_random_char__0	EQU	$87
 __local_update_event_list__1	EQU	$87
 __local_find_mob_by_faction__faction	EQU	$88
 __local_inc_stat__1	EQU	$88
-__local_init_drop_gold__3	EQU	$88
 __local_update_event_list__2	EQU	$88
 __local_inc_stat__field	EQU	$89
-__local_init_drop_gold__4	EQU	$89
 __local_inc_stat__2	EQU	$8A
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
@@ -236,8 +235,7 @@ CLREOL	EQU	$FC9C
 WAIT	EQU	$FCA8
 
 ; @zp-link-meta-begin
-; def adj_drop params=__zpabi_adj_drop__down locals=__local_adj_drop__0,__local_adj_drop__1,__local_adj_drop__down indirect=false in_cycle=false param_regs=A nz=true
-; def adj_drop_dec params= locals=__local_adj_drop_dec__0 indirect=false in_cycle=false nz=true
+; def adj_drop_dec params= locals=__local_adj_drop_dec__0,__local_adj_drop_dec__1 indirect=false in_cycle=false nz=true
 ; def adj_drop_inc params= locals=__local_adj_drop_inc__0 indirect=false in_cycle=false nz=true
 ; def check_can_leave params= locals=__local_check_can_leave__0,__local_check_can_leave__1 indirect=false in_cycle=false carry=true
 ; def check_location_match params= locals=__local_check_location_match__0 indirect=false in_cycle=false
@@ -429,9 +427,8 @@ WAIT	EQU	$FCA8
 ; ext use_scenario_disk params= nz=true
 ; ext verify_disk_io params=
 ; ext verify_integrity params=
-; call adj_drop -> init_drop_gold
-; call adj_drop_dec -> adj_drop
-; call adj_drop_inc -> adj_drop
+; call adj_drop_dec -> init_drop_gold
+; call adj_drop_inc -> init_drop_gold
 ; call check_can_leave -> display_message
 ; call check_can_leave -> print_mob_name
 ; call check_can_leave -> scroll_status_line
@@ -516,10 +513,9 @@ WAIT	EQU	$FCA8
 ; item flush_pending_xp section=.text local=false zero=false
 ; item init_drop_gold section=.text local=false zero=false
 ; item init_drop_display section=.text local=false zero=false
-; item adj_drop section=.text local=true zero=false
-; item adj_drop@run2 section=.text local=true zero=false
-; item adj_drop@run0 section=.text local=true zero=false
 ; item adj_drop_inc section=.text local=false zero=false
+; item adj_drop_inc@run0 section=.text local=true zero=false
+; item adj_drop_inc@run0@run2 section=.text local=true zero=false
 ; item adj_drop_dec section=.text local=false zero=false
 ; item drop_gold_exec section=.text local=false zero=false
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
@@ -1285,13 +1281,13 @@ init_drop_gold:
    LDA   __local_init_drop_gold__3
    AND   __local_init_drop_gold__2
    ORA   __local_init_drop_gold__1
-   BNE   .i2_loop@13_break
+   BNE   .i4_loop@13_break
    LSR   __local_init_drop_gold__2
    ROR   __local_init_drop_gold__mask
    LDA   __local_init_drop_gold__mask
    ORA   __local_init_drop_gold__2
    BNE   .init_drop_gold@rot@5
-.i2_loop@13_break:
+.i4_loop@13_break:
    LDA   __local_init_drop_gold__mask
    STA   DROP_AMOUNT
    LDA   __local_init_drop_gold__2
@@ -1331,28 +1327,51 @@ init_drop_display:
    LDA   DROP_AMOUNT
    JMP   num_to_decimal
 
-adj_drop:
+adj_drop_inc:
    SUBROUTINE
 
-   STA   __local_adj_drop__down
-.loop@15_start:
    LDA   DROP_STEP
    ORA   DROP_STEP+1
-   BNE   .if_end@57
+   BNE   .i0_if_end@57
    JMP   init_drop_gold
-.if_end@57:
-   LDA   __local_adj_drop__down
-   BEQ   .if_end@58
-   JSR   adj_drop@run0
+.i0_if_end@57:
+   JSR   adj_drop_inc@run0
    LSR   DROP_STEP+1
    ROR   DROP_STEP
    LDA   #$1D
    RTS
-.if_end@58:
+
+adj_drop_inc@run0:
+   SUBROUTINE
+
+   LDA   DROP_AMOUNT
+   SEC
+   SBC   DROP_STEP
+   JSR   adj_drop_inc@run0@run2
+   SBC   DROP_STEP+1
+   STA   DROP_AMOUNT+1
+   RTS
+
+adj_drop_inc@run0@run2:
+   SUBROUTINE
+
+   STA   DROP_AMOUNT
+   LDA   DROP_AMOUNT+1
+   RTS
+
+adj_drop_dec:
+   SUBROUTINE
+
+.i1_loop@15_start:
+   LDA   DROP_STEP
+   ORA   DROP_STEP+1
+   BNE   .i1_if_end@57
+   JMP   init_drop_gold
+.i1_if_end@57:
    LDA   DROP_AMOUNT
    CLC
    ADC   DROP_STEP
-   JSR   adj_drop@run2
+   JSR   adj_drop_inc@run0@run2
    ADC   DROP_STEP+1
    STA   DROP_AMOUNT+1
    LSR   DROP_STEP+1
@@ -1363,53 +1382,23 @@ adj_drop:
    INY
    LDA   (ENTITY_PTR),Y
    SBC   DROP_AMOUNT+1
-   BCC   .if_end@59
+   BCC   .i1_if_end@59
    LDA   #$1D
    RTS
-.if_end@59:
+.i1_if_end@59:
    LDA   DROP_STEP
    ASL
-   STA   __local_adj_drop__0
+   STA   __local_adj_drop_dec__0
    LDA   DROP_STEP+1
    ROL
-   STA   __local_adj_drop__1
+   STA   __local_adj_drop_dec__1
    LDA   DROP_AMOUNT
    SEC
-   SBC   __local_adj_drop__0
-   JSR   adj_drop@run2
-   SBC   __local_adj_drop__1
+   SBC   __local_adj_drop_dec__0
+   JSR   adj_drop_inc@run0@run2
+   SBC   __local_adj_drop_dec__1
    STA   DROP_AMOUNT+1
-   JMP   .loop@15_start
-
-adj_drop@run2:
-   SUBROUTINE
-
-   STA   DROP_AMOUNT
-   LDA   DROP_AMOUNT+1
-   RTS
-
-adj_drop@run0:
-   SUBROUTINE
-
-   LDA   DROP_AMOUNT
-   SEC
-   SBC   DROP_STEP
-   JSR   adj_drop@run2
-   SBC   DROP_STEP+1
-   STA   DROP_AMOUNT+1
-   RTS
-
-adj_drop_inc:
-   SUBROUTINE
-
-   LDA   #$01
-   JMP   adj_drop
-
-adj_drop_dec:
-   SUBROUTINE
-
-   LDA   #$00
-   JMP   adj_drop
+   JMP   .i1_loop@15_start
 
 drop_gold_exec:
    SUBROUTINE
@@ -1427,7 +1416,7 @@ drop_gold_exec:
    ADC   #$00
    STA   DROP_STEP+1
    JSR   set_cursor_row21
-   JSR   adj_drop@run0
+   JSR   adj_drop_inc@run0
    STA   __local_drop_gold_exec__0
    LDA   DROP_AMOUNT
    STA   __local_drop_gold_exec__1

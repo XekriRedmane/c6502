@@ -510,7 +510,7 @@ class Inliner {
 
   bool inline_all(const std::string& name) {
     const ir::Function callee = functions_.at(name);
-    int sites = 0;
+    std::vector<ir::FunctionCall> sites;
     int tails = 0;
     bool ok = true;
     for (const auto& [cname, caller] : functions_) {
@@ -523,7 +523,7 @@ class Inliner {
         if (call == nullptr || call->name != name) {
           continue;
         }
-        ++sites;
+        sites.push_back(*call);
         const ir::Type_instruction* nxt = idx + 1 < body.size() ? &body[idx + 1] : nullptr;
         if (returns_result(*call, nxt)) {
           ++tails;
@@ -533,7 +533,7 @@ class Inliner {
         }
       }
     }
-    if (sites == 0 || !ok) {
+    if (sites.empty() || !ok) {
       return false;
     }
     if (!pays(callee, sites, tails)) {
@@ -580,7 +580,8 @@ class Inliner {
     return true;
   }
 
-  bool pays(const ir::Function& callee, int sites, int tails) {
+  bool pays(const ir::Function& callee, const std::vector<ir::FunctionCall>& calls, int tails) {
+    const long long sites = static_cast<long long>(calls.size());
     const auto& ftype = std::get<c99::FunType>(symbols_.at(callee.name).type);
     long long arg_bytes = 0;
     for (const auto& t : ftype.params) {
@@ -598,14 +599,52 @@ class Inliner {
     }
     long long added = static_cast<long long>(kEarlyReturnBytes) * early * (sites - tails);
     if (sites > 1) {
-      added += static_cast<long long>(sites - 1) * kBytesPerCost * optimized_cost(callee);
+      // Each call gets a copy of the body, and the callee's own body
+      // goes. A copy is costed with its call's constant arguments, which
+      // the caller's optimization folds into it, so `swap(0x69, 0xC9)`
+      // of two bytes of an array costs the four absolute loads and
+      // stores it becomes.
+      const int body = optimized_cost(callee, {});
+      std::vector<std::pair<std::vector<std::optional<ir::Type_const>>, int>> costs;
+      long long copies = 0;
+      for (const auto& c : calls) {
+        std::vector<std::optional<ir::Type_const>> consts;
+        for (const auto& a : c.args) {
+          const auto* k = std::get_if<ir::Constant>(&a);
+          consts.push_back(k == nullptr ? std::nullopt : std::optional(k->const_));
+        }
+        const auto seen = std::find_if(costs.begin(), costs.end(),
+                                       [&](const auto& e) { return e.first == consts; });
+        if (seen != costs.end()) {
+          copies += seen->second;
+        } else if (std::all_of(consts.begin(), consts.end(), [](const auto& k) { return !k; })) {
+          copies += body;
+        } else {
+          const int cost = optimized_cost(callee, consts);
+          costs.emplace_back(std::move(consts), cost);
+          copies += cost;
+        }
+      }
+      added += kBytesPerCost * (copies - body);
     }
     return added <= sites * call + 1;
   }
 
-  int optimized_cost(const ir::Function& callee) const {
+  // Returns the cost of the callee's body once optimized, with the
+  // parameters that `consts` gives a value copied from it at the entry.
+  int optimized_cost(const ir::Function& callee,
+                     const std::vector<std::optional<ir::Type_const>>& consts) const {
     SymbolTable table = symbols_;
-    const ir::Function opt = optimize_function(callee, &table);
+    ir::Function fn = callee;
+    Instrs entry;
+    for (std::size_t i = 0; i < consts.size() && i < fn.params.size(); ++i) {
+      if (consts[i]) {
+        entry.push_back(ir::Copy{.src = ir::Constant{.const_ = *consts[i]},
+                                 .dst = ir::Var{.name = fn.params[i]}});
+      }
+    }
+    fn.instructions.insert(fn.instructions.begin(), entry.begin(), entry.end());
+    const ir::Function opt = optimize_function(std::move(fn), &table);
     return inline_cost(opt, table);
   }
 

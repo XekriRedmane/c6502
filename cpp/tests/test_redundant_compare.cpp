@@ -156,6 +156,53 @@ TEST_CASE("redundant_compare takes the carry of an add for a compare with its op
   }
 }
 
+TEST_CASE("redundant_compare takes the borrow of a subtraction for a compare of its operands") {
+  // `left = hp - damage; hp_lo = left; hp_hi = left >> 8; if (damage <=
+  // hp)`, with hp parked in ZP 130 and 131 and damage in ZP 132.
+  auto instrs = [](const std::string& between, const std::string& tail, bool folded) {
+    std::string text =
+        "Mov(ZP(140 0) Reg(A) false) Mov(Reg(A) ZP(131 0) false) Mov(ZP(141 0) Reg(A) false) "
+        "Mov(Reg(A) ZP(130 0) false) SetCarry Sub(ZP(132 0) Reg(A)) Mov(Reg(A) ZP(133 0) false) "
+        "Mov(ZP(131 0) Reg(A) false) Sub(Imm(0) Reg(A)) Mov(Reg(A) ZP(134 0) false) "
+        "Mov(ZP(133 0) Reg(A) false) Mov(Reg(A) ZP(141 0) false) Mov(ZP(134 0) Reg(A) false) "
+        "Mov(Reg(A) ZP(140 0) false) " +
+        between;
+    if (!folded) {
+      text += "Mov(ZP(130 0) Reg(A) false) Compare(Reg(A) ZP(132 0)) Mov(ZP(131 0) Reg(A) false) "
+              "Sub(Imm(0) Reg(A)) ";
+    }
+    return text + branch("CC", ".l") + "Inc(ZP(146 0)) " + label(".l") + tail + kRet;
+  };
+  SUBCASE("the compare goes") {
+    CHECK(run(instrs("", "", false)) == expect(instrs("", "", true)));
+  }
+  SUBCASE("kept when a store between writes y") {
+    const std::string text = instrs("Mov(Reg(A) ZP(132 0) false) ", "", false);
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept when a store between writes the slot that names x") {
+    const std::string text = instrs("Mov(Reg(A) ZP(130 0) false) ", "", false);
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept when something between isn't a move") {
+    const std::string text = instrs("Inc(ZP(150 0)) ", "", false);
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept when A is read after the branch") {
+    const std::string text = instrs("", "Mov(Reg(A) ZP(150 0) false) ", false);
+    CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("redundant_compare keeps a compare of a subtraction's operands in the other order") {
+  // The compare of `y` with `x` after `x - y` sets C from `y - x`.
+  const std::string text =
+      "Mov(ZP(141 0) Reg(A) false) SetCarry Sub(ZP(132 0) Reg(A)) Mov(Reg(A) ZP(133 0) false) "
+      "Mov(ZP(132 0) Reg(A) false) Compare(Reg(A) ZP(141 0)) " +
+      branch("CC", ".l") + "Inc(ZP(146 0)) " + label(".l") + kRet;
+  CHECK(run(text) == expect(text));
+}
+
 TEST_CASE("redundant_compare's label_refs counts the branches, jumps, and label operands") {
   namespace ir = c6502::asm_ast;
   const std::vector<ir::Type_instruction> instrs = {

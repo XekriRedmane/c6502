@@ -135,14 +135,12 @@ check:
    ORA   __local_check__fail
    BNE   .check@ssa_block@3
    LDA   #$00
-   STA   __local_check__fail
-   LDX   #$00
    BEQ   .if_end@2
 .check@ssa_block@3:
    LDA   #$01
+.if_end@2:
    STA   __local_check__fail
    LDX   #$00
-.if_end@2:
    LDA   v4+1
    BMI   .sx_neg@4
    TXA

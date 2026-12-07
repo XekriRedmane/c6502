@@ -216,7 +216,6 @@ main:
    STA   __local_main__expected.1.iv0_0
    LDA   __local_main__expected.1.iv0_1
    ADC   #$FF
-   STA   __local_main__expected.1.iv0_1
    JMP   .loop@1_start
 .loop@1_break:
    LDX   #$00
@@ -228,8 +227,8 @@ main:
    STA   __local_main__i_1
    LDA   #$FF
    STA   __local_main__expected.1.iv0_0
-   STA   __local_main__expected.1.iv0_1
 .loop@1_start:
+   STA   __local_main__expected.1.iv0_1
    LDA   __local_main__6
    CMP   #$04
    LDA   __local_main__i_1

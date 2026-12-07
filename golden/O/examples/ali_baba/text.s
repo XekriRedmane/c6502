@@ -502,13 +502,12 @@ num_to_decimal:
    LSR
    LSR
    LSR
-   STA   __local_num_to_decimal__value_1
    JMP   .cond_end@1
 .cond_else@0:
    LDA   __local_num_to_decimal__value_1
    AND   #$0F
-   STA   __local_num_to_decimal__value_1
 .cond_end@1:
+   STA   __local_num_to_decimal__value_1
    BNE   .num_to_decimal@ssa_block@7
    LDA   __local_num_to_decimal__started
    BNE   .num_to_decimal@ssa_block@7
@@ -599,8 +598,8 @@ text_renderer:
 
    LDA   #$00
    JSR   render_stream
-   STA   __local_text_renderer__at
 .loop@2_continue:
+   STA   __local_text_renderer__at
    CPX   #$01
    BNE   .jcmp_skip@0
    CMP   #$00
@@ -622,7 +621,6 @@ text_renderer:
    CLC
    ADC   #$01
    JSR   render_stream
-   STA   __local_text_renderer__at
    JMP   .loop@2_continue
 .loop@2_break:
    RTS

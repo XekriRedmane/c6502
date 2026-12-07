@@ -490,21 +490,19 @@ f3:
 .jcmp_novf@17:
    BMI   .or_true@1
    LDA   #$00
-   STA   $C1
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
-   STA   $C1
 .or_end@2:
+   STA   $C1
    ORA   #$00
    BNE   .or_true@3
    LDA   #$00
-   STA   $80
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
-   STA   $80
 .or_end@4:
+   STA   $80
    STA   HARGS
    LDY   #$08
    LDA   (FP),Y
@@ -1181,12 +1179,11 @@ f1:
    LDA   g0
    BNE   .or_true@7
    LDA   #$00
-   STA   $81
    BEQ   .or_end@8
 .or_true@7:
    LDA   #$01
-   STA   $81
 .or_end@8:
+   STA   $81
    LDA   $83
    CLC
    ADC   $81

@@ -313,12 +313,11 @@ f5:
    ORA   __local_f5__compound_literal_2
    BEQ   .and_false@0
    LDA   #$01
-   STA   __local_f5__compound_literal_0
    BNE   .and_end@1
 .and_false@0:
    LDA   #$00
-   STA   __local_f5__compound_literal_0
 .and_end@1:
+   STA   __local_f5__compound_literal_0
    LDA   #$FF
    CMP   __local_f5__5
    BNE   .cmp_true@11
@@ -404,14 +403,13 @@ f4:
    BNE   .or_true@2
    LDA   #$00
    STA   __local_f4__l0_0
-   STA   __local_f4__l0_1
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
    STA   __local_f4__l0_0
    LDA   #$00
-   STA   __local_f4__l0_1
 .or_end@3:
+   STA   __local_f4__l0_1
    ORA   #$00
    BPL   .sx_done@23
    LDA   #$FF
@@ -454,12 +452,11 @@ f4:
    LDA   g0
    BNE   .or_true@4
    LDA   #$00
-   STA   __local_f4__compound_literal_1
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01
-   STA   __local_f4__compound_literal_1
 .or_end@5:
+   STA   __local_f4__compound_literal_1
    LDA   __local_f4__0
    CMP   __local_f4__compound_literal_1
    LDA   #$00

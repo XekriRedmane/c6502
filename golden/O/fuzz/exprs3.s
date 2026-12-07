@@ -42,14 +42,12 @@ check:
    CMP   #$01
    BNE   .jcmp_skip@0
    LDA   #$00
-   STA   __local_check__fail
-   LDY   #$00
    BEQ   .if_end@0
 .jcmp_skip@0:
    LDA   #$01
+.if_end@0:
    STA   __local_check__fail
    LDY   #$00
-.if_end@0:
    LDA   v5+3
    BNE   .jcmp_skip@1
    LDA   v5+2
@@ -141,13 +139,12 @@ check:
    LDA   #$01
    STA   __local_check__r_1
    LDA   #$00
-   STA   __local_check__r_2
    BEQ   .and_end@5
 .and_false@4:
    LDA   #$00
    STA   __local_check__r_1
-   STA   __local_check__r_2
 .and_end@5:
+   STA   __local_check__r_2
    LDA   #$7F
    CMP   v4
    TYA

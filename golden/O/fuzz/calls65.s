@@ -279,12 +279,11 @@ f0:
    JSR   f0@run0
    BEQ   .and_false@12
    LDA   #$00
-   STA   __local_f0__2
    BEQ   .and_end@13
 .and_false@12:
    LDA   #$01
-   STA   __local_f0__2
 .and_end@13:
+   STA   __local_f0__2
    SEC
    LDA   #$00
    SBC   __zpabi_f0__p2_0

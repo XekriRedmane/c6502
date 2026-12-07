@@ -291,14 +291,13 @@ f2:
    BMI   .or_true@6
    LDA   #$00
    STA   $CB
-   STA   $CA
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01
    STA   $CB
    LDA   #$00
-   STA   $CA
 .or_end@7:
+   STA   $CA
    ORA   #$00
    BPL   .sx_done@8
    LDA   #$FF
@@ -438,14 +437,13 @@ f2:
    BNE   .or_true@8
    LDA   #$00
    STA   $81
-   STA   $80
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
    STA   $81
    LDA   #$00
-   STA   $80
 .or_end@9:
+   STA   $80
    LDA   $82
    CMP   $81
    LDA   #$00

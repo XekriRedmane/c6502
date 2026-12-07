@@ -343,12 +343,11 @@ f0:
    LDA   g0
    BEQ   .and_false@0
    LDA   #$01
-   STA   __zpabi_f1__p0_2
    BNE   .and_end@1
 .and_false@0:
    LDA   #$00
-   STA   __zpabi_f1__p0_2
 .and_end@1:
+   STA   __zpabi_f1__p0_2
    LDA   __local_f0__it_1
    CLC
    ADC   __zpabi_f1__p0_2

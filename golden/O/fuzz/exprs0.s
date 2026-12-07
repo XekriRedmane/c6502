@@ -132,14 +132,13 @@ check:
    BNE   .jcmp_skip@4
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .vthread@0
 .jcmp_skip@4:
    LDA   #$02
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .vthread@0:
+   STA   __local_check__fail_1
    LDY   #$FF
    CPY   #$FF
    BNE   .jcmp_skip@7

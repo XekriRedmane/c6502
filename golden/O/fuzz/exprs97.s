@@ -77,14 +77,12 @@ check:
    ORA   HARGS+7
    BNE   .check@ssa_block@8
    LDA   #$00
-   STA   __local_check__fail
-   LDX   #$00
    BEQ   .if_end@7
 .check@ssa_block@8:
    LDA   #$08
+.if_end@7:
    STA   __local_check__fail
    LDX   #$00
-.if_end@7:
    LDA   __local_check__v0
    CMP   #$80
    BEQ   .if_end@8

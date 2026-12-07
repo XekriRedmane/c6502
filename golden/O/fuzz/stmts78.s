@@ -254,14 +254,12 @@ f9:
    ORA   ga5+1
    BEQ   .cond_else@0
    LDA   #$01
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   BEQ   .cond_end@1
+   BNE   .cond_end@1
 .cond_else@0:
    LDA   #$03
+.cond_end@1:
    STA   __zpabi_mix__v_0
    LDA   #$00
-.cond_end@1:
    LDY   #$00
    STY   __zpabi_mix__v_1
    STY   __zpabi_mix__v_2

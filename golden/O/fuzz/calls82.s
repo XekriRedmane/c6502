@@ -284,12 +284,11 @@ f3:
    ORA   g1+1
    BEQ   .and_false@3
    LDA   #$01
-   STA   __local_f3__r_1
    BNE   .and_end@4
 .and_false@3:
    LDA   #$00
-   STA   __local_f3__r_1
 .and_end@4:
+   STA   __local_f3__r_1
    LDA   __local_f3__1
    CLC
    ADC   __local_f3__r_1
@@ -784,18 +783,15 @@ f1:
    LDA   #$02
    STA   $C3
    LDA   #$00
-   STA   $C2
-   STA   $C1
-   STA   $C0
    BEQ   .if_end@7
 .if_else@8:
    LDA   #$FA
    STA   $C3
    LDA   #$FF
+.if_end@7:
    STA   $C2
    STA   $C1
    STA   $C0
-.if_end@7:
    LDA   g0
    STA   $85
    LDA   g0+1

@@ -70,14 +70,12 @@ check:
    CMP   #$01
    BNE   .jcmp_skip@4
    LDA   #$00
-   STA   __local_check__fail
-   LDX   #$00
    BEQ   .if_end@4
 .jcmp_skip@4:
    LDA   #$04
+.if_end@4:
    STA   __local_check__fail
    LDX   #$00
-.if_end@4:
    LDA   __zpabi_check__v2_0
    LSR
    TXA

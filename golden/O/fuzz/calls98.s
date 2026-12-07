@@ -250,13 +250,12 @@ f2:
    LDA   #$01
    STA   __local_f2__13
    LDA   #$00
-   STA   __local_f2__12
    BEQ   .and_end@3
 .and_false@2:
    LDA   #$00
    STA   __local_f2__13
-   STA   __local_f2__12
 .and_end@3:
+   STA   __local_f2__12
    LDA   __zpabi_f2__p0_3
    LSR
    LDA   __zpabi_f2__p0_2
@@ -704,12 +703,11 @@ f0:
    ORA   g1+5
    BEQ   .and_false@4
    LDA   #$01
-   STA   __local_f0__0
    BNE   .and_end@5
 .and_false@4:
    LDA   #$00
-   STA   __local_f0__0
 .and_end@5:
+   STA   __local_f0__0
    LDA   __local_f0__2
    BNE   .thread@1
    LDA   __local_f0__1

@@ -68,14 +68,13 @@ check:
    BNE   .jcmp_skip@6
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@0
 .jcmp_skip@6:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@0:
+   STA   __local_check__fail_1
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1
    BNE   .or_true@1
@@ -85,12 +84,11 @@ check:
    ORA   __zpabi_check__v2_3
    BNE   .or_true@1
    LDA   #$00
-   STA   __local_check__4
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
-   STA   __local_check__4
 .or_end@2:
+   STA   __local_check__4
    LDA   __zpabi_check__v4
    BMI   .sx_neg@7
    LDA   #$00
@@ -106,12 +104,11 @@ check:
    ORA   __zpabi_check__v5_1
    BEQ   .and_false@5
    LDA   #$01
-   STA   __local_check__1
    BNE   .and_end@6
 .and_false@5:
    LDA   #$00
-   STA   __local_check__1
 .and_end@6:
+   STA   __local_check__1
    LDA   __local_check__2
    BNE   .cmp_true@9
    LDA   __zpabi_check__v4

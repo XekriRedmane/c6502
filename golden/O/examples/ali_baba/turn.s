@@ -645,34 +645,32 @@ run_chain:
    BNE   .i0_if_else@9
    LDA   MOVE_POINTS
    CMP   #$02
-   BCC   .i0_if_end@8
+   BCC   .sink@0
    LDA   #$01
    JSR   random_in_range
-   CLC
-   ADC   #$01
-   STA   MOVE_POINTS
-   JMP   move_loop
+   JMP   .i0_if_end@8
 .i0_if_else@9:
    JSR   check_threats_here
    CMP   #$01
-   BEQ   .i0_if_end@13
+   BEQ   .sink@0
    LDA   MOVE_POINTS
    CMP   #$02
-   BCC   .i0_if_end@13
+   BCC   .sink@0
    JSR   random_in_range
    BEQ   .i0_if_else@15
-   STA   MOVE_POINTS
-   JMP   move_loop
+   BNE   .sink@1
 .i0_if_else@15:
    LDA   #$01
    JSR   random_in_range
-   CLC
-   ADC   #$01
-   STA   MOVE_POINTS
 .i0_if_end@14:
 .i0_if_end@13:
 .i0_if_end@8:
 .case@3:
+   CLC
+   ADC   #$01
+.sink@1:
+   STA   MOVE_POINTS
+.sink@0:
    JMP   move_loop
 .case@4:
    PLA

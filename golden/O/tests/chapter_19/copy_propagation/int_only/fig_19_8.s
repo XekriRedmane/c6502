@@ -69,12 +69,11 @@ target:
    SUBROUTINE
 
    LDY   #$03
-   LDX   #$00
-   BEQ   .loop@0_start
+   BNE   .loop@0_start
 .target@rot@0:
    LDY   #$04
-   LDX   #$00
 .loop@0_start:
+   LDX   #$00
    TYA
    JSR   callee
    STX   __local_target__0

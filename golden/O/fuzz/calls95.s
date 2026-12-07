@@ -236,13 +236,12 @@ f3:
    LDA   #$01
    STA   $C1
    LDA   #$00
-   STA   $C0
    BEQ   .and_end@2
 .and_false@1:
    LDA   #$00
    STA   $C1
-   STA   $C0
 .and_end@2:
+   STA   $C0
    LDA   g1
    STA   $83
    BMI   .sx_neg@1
@@ -254,11 +253,10 @@ f3:
    STA   $82
    LDA   g0
    BMI   .thread@0
-   LDA   #$00
-   BEQ   .vthread@0
+   BPL   .vthread@0
 .thread@0:
-   LDA   #$00
 .vthread@0:
+   LDA   #$00
    ORA   $83
    STA   $81
    LDA   $82
@@ -509,12 +507,11 @@ f2:
    ORA   __local_f2__0
    BNE   .or_true@3
    LDA   #$00
-   STA   __local_f2__1
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
-   STA   __local_f2__1
 .or_end@4:
+   STA   __local_f2__1
    LDA   __local_f2__3
    CLC
    ADC   __local_f2__1
@@ -599,12 +596,11 @@ f1:
    LDA   g0
    BNE   .or_true@5
    LDA   #$00
-   STA   __local_f1__9
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
-   STA   __local_f1__9
 .or_end@6:
+   STA   __local_f1__9
    LDA   g0
    AND   #$07
    TAX

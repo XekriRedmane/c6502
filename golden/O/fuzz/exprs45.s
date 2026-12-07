@@ -52,14 +52,13 @@ check:
    BNE   .jcmp_skip@2
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@1
 .jcmp_skip@2:
    LDA   #$02
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@1:
+   STA   __local_check__fail_1
    LDA   v3
    CMP   #$07
    LDA   v3+1
@@ -303,12 +302,11 @@ check:
    ORA   v0+1
    BNE   .or_true@10
    LDA   #$00
-   STA   __local_check__0
    BEQ   .or_end@11
 .or_true@10:
    LDA   #$01
-   STA   __local_check__0
 .or_end@11:
+   STA   __local_check__0
    LDA   __local_check__2
    SEC
    SBC   __local_check__0

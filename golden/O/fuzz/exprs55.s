@@ -57,14 +57,13 @@ check:
    BNE   .jcmp_skip@2
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@0
 .jcmp_skip@2:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@0:
+   STA   __local_check__fail_1
    LDA   v2
    CMP   #$80
    BEQ   .if_end@1

@@ -453,13 +453,12 @@ main:
    LDA   #$03
    STA   __zpabi_mix__v_0
    LDA   #$00
-   STA   __zpabi_mix__v_1
    BEQ   .cond_end@5
 .cond_else@4:
    LDA   #$FF
    STA   __zpabi_mix__v_0
-   STA   __zpabi_mix__v_1
 .cond_end@5:
+   STA   __zpabi_mix__v_1
    LDA   g1
    CLC
    ADC   __zpabi_mix__v_0

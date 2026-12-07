@@ -141,12 +141,11 @@ f1:
    ORA   __local_f1__p0_1
    BEQ   .and_false@0
    LDA   #$01
-   STA   __local_f1__1
    BNE   .and_end@1
 .and_false@0:
    LDA   #$00
-   STA   __local_f1__1
 .and_end@1:
+   STA   __local_f1__1
    LDA   __local_f1__3
    CLC
    ADC   __local_f1__1

@@ -382,7 +382,9 @@ f20:
    CMP   #$06
    BEQ   .case@3
    CMP   #$07
-   BEQ   .lb_skip@0
+   BNE   .lb_skip@0
+   JMP   .sink@0
+.lb_skip@0:
    BNE   .default@5
 .case@3:
    LDA   __local_f20__p21_0
@@ -407,8 +409,6 @@ f20:
    LDA   #$00
    STA   g2+1
    STA   g2+2
-   STA   g2+3
-.lb_skip@0:
    JMP   .switch@2_break
 .default@5:
    TXA
@@ -456,7 +456,7 @@ f20:
    ORA   g3+1
    ORA   g3+2
    ORA   g3+3
-   BEQ   .if_end@0
+   BEQ   .sink@0
    LDA   g3
    AND   g3
    STA   g2
@@ -468,9 +468,10 @@ f20:
    STA   g2+2
    LDA   g3+3
    AND   g3+3
-   STA   g2+3
 .if_end@0:
 .switch@2_break:
+   STA   g2+3
+.sink@0:
    JSR   fin1@run2
    JSR   fin0@run3
    JSR   f14

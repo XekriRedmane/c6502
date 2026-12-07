@@ -550,14 +550,13 @@ f3:
    BCS   .or_true@1
    LDA   #$00
    STA   $C8
-   STA   $C7
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
    STA   $C8
    LDA   #$00
-   STA   $C7
 .or_end@2:
+   STA   $C7
    LDA   g1
    STA   $C5
    LDA   #$03

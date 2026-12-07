@@ -461,12 +461,11 @@ f0:
    ORA   HARGS+7
    BNE   .or_true@8
    LDA   #$00
-   STA   __local_f0__0
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
-   STA   __local_f0__0
 .or_end@9:
+   STA   __local_f0__0
    JSR   inline_str_ret
    LDA   __local_f0__0
    RTS

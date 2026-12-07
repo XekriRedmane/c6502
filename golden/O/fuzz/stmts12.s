@@ -512,7 +512,7 @@ main:
    STA   (gp6),Y
    AND   #$07
    CMP   #$02
-   BEQ   .switch@12_break
+   BEQ   .sink@0
    CMP   #$03
    BEQ   .case@14
    CMP   #$05
@@ -535,14 +535,13 @@ main:
    STA   __local_main__l27_0
    LDA   __local_main__1
    ADC   __local_main__l27_1
-   STA   __local_main__l27_1
    JMP   .switch@12_break
 .case@15:
    LDA   #$00
    AND   __local_main__3
    LDY   #$00
    STA   (gp7),Y
-   JMP   .switch@12_break
+   JMP   .sink@0
 .case@16:
 .default@17:
    LDA   #$FF
@@ -550,8 +549,9 @@ main:
    STA   __local_main__l27_0
    LDA   #$00
    EOR   z3+1
-   STA   __local_main__l27_1
 .switch@12_break:
+   STA   __local_main__l27_1
+.sink@0:
    LDX   __local_main__2
    JMP   .loop@11_continue
 .loop@11_break:

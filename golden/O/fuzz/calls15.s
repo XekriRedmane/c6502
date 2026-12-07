@@ -529,13 +529,12 @@ f1:
    LDA   #$01
    STA   $CB
    LDA   #$00
-   STA   $CA
    BEQ   .and_end@1
 .and_false@0:
    LDA   #$00
    STA   $CB
-   STA   $CA
 .and_end@1:
+   STA   $CA
    LDY   #$0F
    LDA   (FP),Y
    CLC
@@ -942,12 +941,11 @@ f0:
    ORA   __local_f0__0
    BEQ   .and_false@2
    LDA   #$01
-   STA   __local_f0__0
    BNE   .and_end@3
 .and_false@2:
    LDA   #$00
-   STA   __local_f0__0
 .and_end@3:
+   STA   __local_f0__0
    LDA   __local_f0__5
    EOR   #$FF
    STA   __local_f0__r_1

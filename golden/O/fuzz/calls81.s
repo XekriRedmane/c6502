@@ -418,12 +418,11 @@ f1:
    LDA   $88
    BNE   .or_true@4
    LDA   #$00
-   STA   $81
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01
-   STA   $81
 .or_end@5:
+   STA   $81
    LDA   g0
    CLC
    ADC   $81

@@ -616,12 +616,11 @@ f2:
    ORA   g0+1
    BEQ   .and_false@1
    LDA   #$01
-   STA   __local_f2__9
    BNE   .and_end@2
 .and_false@1:
    LDA   #$00
-   STA   __local_f2__9
 .and_end@2:
+   STA   __local_f2__9
    LDA   #$00
    CLC
    SBC   __local_f2__9
@@ -924,7 +923,6 @@ f1:
    STA   __local_f1__l2_2
    LDA   #$00
    ADC   #$00
-   STA   __local_f1__l2_3
    JMP   .if_end@9
 .if_else@10:
    LDA   __local_f1__1
@@ -932,8 +930,8 @@ f1:
    STA   __local_f1__3
    LDA   #$00
    STA   __local_f1__l2_2
-   STA   __local_f1__l2_3
 .if_end@9:
+   STA   __local_f1__l2_3
    LDA   __local_f1__box4
    STA   __local_f1__1
    LDA   __local_f1__box4+1
@@ -1102,12 +1100,11 @@ f0:
    ORA   __zpabi_f0__p0_3
    BEQ   .and_false@13
    LDA   #$01
-   STA   __zpabi_f4__p0
    BNE   .and_end@14
 .and_false@13:
    LDA   #$00
-   STA   __zpabi_f4__p0
 .and_end@14:
+   STA   __zpabi_f4__p0
    LDA   __local_f0__p1
    AND   #$07
    TAY

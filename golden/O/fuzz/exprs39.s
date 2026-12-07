@@ -54,12 +54,11 @@ check:
    ORA   __zpabi_check__v1_1
    BEQ   .and_false@0
    LDA   #$01
-   STA   __local_check__fail_0
    BNE   .and_end@1
 .and_false@0:
    LDA   #$00
-   STA   __local_check__fail_0
 .and_end@1:
+   STA   __local_check__fail_0
    LDA   __local_check__0
    CMP   __local_check__fail_0
    LDA   #$00
@@ -105,14 +104,13 @@ check:
    BNE   .jcmp_skip@6
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@2
 .jcmp_skip@6:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@2:
+   STA   __local_check__fail_1
    LDA   #$FF
    CMP   __zpabi_check__v5_0
    LDA   #$7F

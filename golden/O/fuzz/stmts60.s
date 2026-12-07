@@ -231,12 +231,11 @@ f9:
    ORA   gs7+2
    BNE   .or_true@0
    LDA   #$00
-   STA   __local_f9__2
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
-   STA   __local_f9__2
 .or_end@1:
+   STA   __local_f9__2
    LDA   __local_f9__p10
    SEC
    SBC   z5

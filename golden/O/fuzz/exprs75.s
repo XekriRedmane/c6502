@@ -83,14 +83,12 @@ check:
    ORA   HARGS+11
    BNE   .check@ssa_block@1
    LDA   #$00
-   STA   __local_check__fail
-   LDX   #$00
    BEQ   .if_end@0
 .check@ssa_block@1:
    LDA   #$01
+.if_end@0:
    STA   __local_check__fail
    LDX   #$00
-.if_end@0:
    LDA   v1
    BMI   .sx_neg@2
    TXA
@@ -110,12 +108,11 @@ check:
    ORA   v4+1
    BNE   .or_true@1
    LDA   #$00
-   STA   __local_check__r_2
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
-   STA   __local_check__r_2
 .or_end@2:
+   STA   __local_check__r_2
    LDA   __local_check__r_1
    BNE   .thread@0
    LDA   __local_check__r_0

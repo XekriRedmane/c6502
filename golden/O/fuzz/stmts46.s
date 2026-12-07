@@ -214,14 +214,13 @@ f7:
    ORA   z4+1
    BEQ   .cond_else@0
    LDX   ga5+1
-   LDA   #$00
-   BEQ   .cond_end@1
+   JMP   .cond_end@1
 .cond_else@0:
    LDA   #$00
    AND   gs6+1
    TAX
-   LDA   #$00
 .cond_end@1:
+   LDA   #$00
    STX   __zpabi_mix__v_0
    LDY   #$00
    STY   __zpabi_mix__v_1

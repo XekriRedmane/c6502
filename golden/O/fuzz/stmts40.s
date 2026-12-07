@@ -374,8 +374,6 @@ f10:
    JSR   f10@run3
    BNE   .f10@ssa_block@2
    LDA   #$FF
-   STA   __local_f10__l11_0
-   STA   __local_f10__l11_1
    BNE   .if_end@2
 .f10@ssa_block@2:
    INC   g3
@@ -405,9 +403,9 @@ f10:
    STA   __zpabi_mix__v_2
    JSR   fin0@run2
    LDA   #$00
+.if_end@2:
    STA   __local_f10__l11_0
    STA   __local_f10__l11_1
-.if_end@2:
    JSR   f10@run0
    LDY   #$00
    LDA   (DPTR),Y

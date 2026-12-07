@@ -110,13 +110,12 @@ test_static_nested:
    ORA   __local_test_static_nested__j_1
    BNE   .test_static_nested@cthread@0
    LDA   #$62
-   STA   __local_test_static_nested__expected
    BNE   .if_end@10
 .test_static_nested@ssa_block@8:
    LDA   #$63
-   STA   __local_test_static_nested__expected
 .if_end@14:
 .if_end@10:
+   STA   __local_test_static_nested__expected
    LDA   nested_static_arr,X
    CMP   __local_test_static_nested__expected
    BEQ   .if_end@15
@@ -143,7 +142,6 @@ test_static_nested:
    BEQ   .test_static_nested@ssa_block@8
 .and_false@12:
    LDA   #$00
-   STA   __local_test_static_nested__expected
    BEQ   .if_end@14
 
 test_static_nested@tail0:
@@ -270,65 +268,6 @@ test_automatic_nested:
    JMP   .loop@2_start
 .loop@2_break:
    JMP   test_static_nested@tail0
-.test_automatic_nested@reach@0:
-   LDA   (__local_test_automatic_nested__1),Y
-   STA   __local_test_automatic_nested__0
-   LDA   __local_test_automatic_nested__i_0
-   ORA   __local_test_automatic_nested__i_1
-   BNE   .if_else@25
-   LDA   __local_test_automatic_nested__j_0
-   ORA   __local_test_automatic_nested__j_1
-   BNE   .and_false@43
-   TYA
-   ORA   __local_test_automatic_nested__k_1
-   BNE   .if_else@27
-   LDA   #$66
-   STA   __local_test_automatic_nested__expected
-   BNE   .if_end@24
-.test_automatic_nested@cthread@1:
-   LDA   __local_test_automatic_nested__k_1
-   BNE   .and_false@43
-   CPY   #$01
-   BEQ   .test_automatic_nested@ssa_block@25
-.and_false@43:
-   LDA   #$00
-   STA   __local_test_automatic_nested__expected
-   BEQ   .if_end@47
-.test_automatic_nested@ssa_block@25:
-   LDA   #$7A
-   STA   __local_test_automatic_nested__expected
-.if_end@47:
-.if_end@41:
-.if_end@35:
-.if_end@24:
-   LDA   __local_test_automatic_nested__0
-   CMP   __local_test_automatic_nested__expected
-   BEQ   .if_end@48
-   LDX   #$00
-   TXA
-   RTS
-.if_end@48:
-   INY
-   BNE   .loop@4_start
-   INC   __local_test_automatic_nested__k_1
-   JMP   .loop@4_start
-.if_else@27:
-   LDA   __local_test_automatic_nested__k_1
-   BNE   .jcmp_skip@6
-   CPY   #$01
-   BEQ   .test_automatic_nested@ssa_block@10
-   CMP   #$00
-   BNE   .jcmp_skip@6
-   CPY   #$02
-   BEQ   .test_automatic_nested@ssa_block@10
-.jcmp_skip@6:
-   LDA   #$00
-   STA   __local_test_automatic_nested__expected
-   BEQ   .if_end@24
-.test_automatic_nested@ssa_block@10:
-   LDA   #$6F
-   STA   __local_test_automatic_nested__expected
-   BNE   .if_end@24
 .if_else@25:
    LDA   __local_test_automatic_nested__i_1
    BNE   .and_false@43
@@ -342,7 +281,6 @@ test_automatic_nested:
    ORA   __local_test_automatic_nested__k_1
    BNE   .and_false@43
    LDA   #$78
-   STA   __local_test_automatic_nested__expected
    BNE   .if_end@35
 .test_automatic_nested@cthread@0:
    LDA   __local_test_automatic_nested__j_1
@@ -354,8 +292,62 @@ test_automatic_nested:
    ORA   __local_test_automatic_nested__k_1
    BNE   .test_automatic_nested@cthread@1
    LDA   #$79
-   STA   __local_test_automatic_nested__expected
    BNE   .if_end@41
+.test_automatic_nested@cthread@1:
+   LDA   __local_test_automatic_nested__k_1
+   BNE   .and_false@43
+   CPY   #$01
+   BEQ   .test_automatic_nested@ssa_block@25
+.and_false@43:
+   LDA   #$00
+   BEQ   .if_end@47
+.test_automatic_nested@ssa_block@25:
+   LDA   #$7A
+.if_end@47:
+.if_end@41:
+.if_end@35:
+.if_end@24:
+   STA   __local_test_automatic_nested__expected
+   LDA   __local_test_automatic_nested__0
+   CMP   __local_test_automatic_nested__expected
+   BEQ   .if_end@48
+   LDX   #$00
+   TXA
+   RTS
+.if_end@48:
+   INY
+   BNE   .loop@4_start
+   INC   __local_test_automatic_nested__k_1
+   JMP   .loop@4_start
+.test_automatic_nested@reach@0:
+   LDA   (__local_test_automatic_nested__1),Y
+   STA   __local_test_automatic_nested__0
+   LDA   __local_test_automatic_nested__i_0
+   ORA   __local_test_automatic_nested__i_1
+   BNE   .if_else@25
+   LDA   __local_test_automatic_nested__j_0
+   ORA   __local_test_automatic_nested__j_1
+   BNE   .and_false@43
+   TYA
+   ORA   __local_test_automatic_nested__k_1
+   BNE   .if_else@27
+   LDA   #$66
+   BNE   .if_end@24
+.if_else@27:
+   LDA   __local_test_automatic_nested__k_1
+   BNE   .jcmp_skip@6
+   CPY   #$01
+   BEQ   .test_automatic_nested@ssa_block@10
+   CMP   #$00
+   BNE   .jcmp_skip@6
+   CPY   #$02
+   BEQ   .test_automatic_nested@ssa_block@10
+.jcmp_skip@6:
+   LDA   #$00
+   BEQ   .if_end@24
+.test_automatic_nested@ssa_block@10:
+   LDA   #$6F
+   BNE   .if_end@24
 
 main:
    SUBROUTINE

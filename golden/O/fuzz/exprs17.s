@@ -183,14 +183,13 @@ check:
    BNE   .check@ssa_block@4
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@3
 .check@ssa_block@4:
    LDA   #$02
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@3:
+   STA   __local_check__fail_1
    LDA   __zpabi_check__v1_3
    BNE   .cmp_true@9
    LDA   __zpabi_check__v1_2
@@ -573,12 +572,11 @@ check:
    SBC   __zpabi_check__v4_7
    BCC   .or_true@13
    LDA   #$00
-   STA   __local_check__1
    BEQ   .or_end@14
 .or_true@13:
    LDA   #$01
-   STA   __local_check__1
 .or_end@14:
+   STA   __local_check__1
    LDA   #$FF
    CMP   __local_check__1
    SBC   #$00

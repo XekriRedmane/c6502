@@ -110,7 +110,6 @@ test_binary:
    LDA   __zpabi_test_binary__arg2_0
    STA   __local_test_binary__arg2_0
    LDA   __zpabi_test_binary__arg2_1
-   STA   __local_test_binary__arg2_1
    JMP   .if_end@8
 .test_binary@asm_ssa_block@1:
    LDA   __local_test_binary__arg2_0
@@ -119,8 +118,8 @@ test_binary:
    LDA   #$03
    STA   __local_test_binary__arg2_0
    LDA   #$00
-   STA   __local_test_binary__arg2_1
 .if_end@8:
+   STA   __local_test_binary__arg2_1
    LDA   __zpabi_test_binary__arg1_0
    STA   HARGS
    LDA   __zpabi_test_binary__arg1_1

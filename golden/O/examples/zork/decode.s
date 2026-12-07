@@ -640,12 +640,11 @@ branch_to_offset:
    TXA
    BMI   .branch_to_offset@ssa_block@1
    LDA   #$00
-   STA   __local_branch_to_offset__pages_1
    BEQ   .if_end@10
 .branch_to_offset@ssa_block@1:
    LDA   #$01
-   STA   __local_branch_to_offset__pages_1
 .if_end@10:
+   STA   __local_branch_to_offset__pages_1
    LDA   Z_PC
    CLC
    ADC   __local_branch_to_offset__offset_0
@@ -703,7 +702,6 @@ branch:
    AND   #$3F
    STA   __local_branch__condition
    LDA   #$00
-   STA   __local_branch__offset_1
    BEQ   .if_end@15
 .if_else@16:
    LDA   __local_branch__offset_1
@@ -719,8 +717,8 @@ branch:
    STA   __local_branch__hi
 .if_end@17:
    LDA   __local_branch__hi
-   STA   __local_branch__offset_1
 .if_end@15:
+   STA   __local_branch__offset_1
    LDA   __local_branch__condition
    ORA   __local_branch__offset_1
    BNE   .if_end@18
@@ -1023,9 +1021,10 @@ do_2op:
    CMP   __local_do_2op__1
    LDA   OPERANDS+1
    SBC   __local_do_2op__2
-   BVC   .cmp_novf@12
-   EOR   #$80
+   BVC   .sink@0
 .cmp_novf@12:
+   EOR   #$80
+.sink@0:
    ASL
    LDA   #$00
    ROL
@@ -1035,16 +1034,14 @@ do_2op:
    CMP   OPERANDS
    LDA   __local_do_2op__2
    SBC   OPERANDS+1
-   BVC   .cmp_novf@12
-   EOR   #$80
+   BVC   .sink@0
    BVS   .cmp_novf@12
 .case@38:
    JSR   dec_var
    CMP   __local_do_2op__1
    TXA
    SBC   __local_do_2op__2
-   BVC   .cmp_novf@12
-   EOR   #$80
+   BVC   .sink@0
    BVS   .cmp_novf@12
 .case@39:
    JSR   inc_var
@@ -1054,8 +1051,7 @@ do_2op:
    CMP   __local_do_2op__0
    LDA   __local_do_2op__2
    SBC   __local_do_2op__equal
-   BVC   .cmp_novf@12
-   EOR   #$80
+   BVC   .sink@0
    BVS   .cmp_novf@12
 .case@41:
    LDA   OPERANDS
@@ -1385,8 +1381,8 @@ do_instruction:
    JMP   do_0op
 .if_end@39:
    JSR   get_next_code_byte
-   STA   __local_do_instruction__forms
 .loop@72_start:
+   STA   __local_do_instruction__forms
    AND   #$C0
    BNE   .if_else@41
    JSR   get_const_word
@@ -1419,7 +1415,6 @@ do_instruction:
    ASL
    ASL
    ORA   #$03
-   STA   __local_do_instruction__forms
    JMP   .loop@72_start
 .loop@72_break:
    LDA   __local_do_instruction__1

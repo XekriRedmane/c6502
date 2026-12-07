@@ -207,12 +207,11 @@ f5:
    ORA   __local_f5__p1
    BEQ   .and_false@2
    LDA   #$01
-   STA   __local_f5__p1
    BNE   .and_end@3
 .and_false@2:
    LDA   #$00
-   STA   __local_f5__p1
 .and_end@3:
+   STA   __local_f5__p1
    JSR   inline_str_ret
    LDA   __local_f5__p1
    CMP   #$01
@@ -846,12 +845,11 @@ f3:
    JSR   f3@run1
    BEQ   .and_false@6
    LDA   #$01
-   STA   __local_f3__1
    BNE   .and_end@7
 .and_false@6:
    LDA   #$00
-   STA   __local_f3__1
 .and_end@7:
+   STA   __local_f3__1
    LDA   __local_f3__2
    CMP   __local_f3__1
    LDA   #$00
@@ -926,13 +924,12 @@ f0:
    LDA   #$01
    STA   __local_f0__l0_0
    LDA   #$00
-   STA   __local_f0__l0_1
    BEQ   .and_end@19
 .and_false@18:
    LDA   #$00
    STA   __local_f0__l0_0
-   STA   __local_f0__l0_1
 .and_end@19:
+   STA   __local_f0__l0_1
    LDY   #$00
    LDA   (__zpabi_f0__pp_0),Y
    CLC

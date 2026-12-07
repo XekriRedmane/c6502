@@ -504,8 +504,8 @@ f1:
    BEQ   .sx_done@35
 .or_true@2:
    LDA   #$01
-   STA   __local_f1__0
 .or_end@3:
+   STA   __local_f1__0
    JSR   inline_str_ret
    LDA   __local_f1__0
    CMP   #$01
@@ -552,7 +552,6 @@ f1:
    ORA   __local_f1__0
    BNE   .or_true@2
    LDA   #$00
-   STA   __local_f1__0
    BEQ   .or_end@3
 
 f1@run0:

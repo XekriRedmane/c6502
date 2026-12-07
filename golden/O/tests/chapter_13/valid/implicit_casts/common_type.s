@@ -147,7 +147,6 @@ tern_double_result:
    LDA   #$14
    STA   HARGS+22
    LDA   #$40
-   STA   HARGS+23
    BNE   .cond_end@3
 .cond_else@2:
    LDA   #$65
@@ -157,8 +156,8 @@ tern_double_result:
    LDA   #$ED
    STA   HARGS+22
    LDA   #$41
-   STA   HARGS+23
 .cond_end@3:
+   STA   HARGS+23
    LDA   #$00
    STA   HARGS+16
    LDY   #$00

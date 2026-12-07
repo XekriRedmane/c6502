@@ -59,22 +59,20 @@ main:
    ORA   #>__local_main__x
    BEQ   .cond_else@8
    LDA   #$01
-   STA   __local_main__0
    BNE   .cond_end@9
 .cond_else@8:
    LDA   #$02
-   STA   __local_main__0
 .cond_end@9:
+   STA   __local_main__0
    LDA   __local_main__1
    ORA   __local_main__i
    BEQ   .cond_else@10
    LDA   #$03
-   STA   __local_main__i
    BNE   .cond_end@11
 .cond_else@10:
    LDA   #$04
-   STA   __local_main__i
 .cond_end@11:
+   STA   __local_main__i
    LDA   __local_main__0
    CMP   #$01
    BEQ   .if_end@12

@@ -589,7 +589,6 @@ f0:
    STA   $C9
    LDA   $89
    AND   #$0F
-   STA   $C8
    JMP   .if_end@7
 .if_else@8:
    LDY   #$15
@@ -607,8 +606,8 @@ f0:
    STA   $CA
    LDA   #$00
    STA   $C9
-   STA   $C8
 .if_end@7:
+   STA   $C8
    LDY   #$15
    LDA   (FP),Y
    INY
@@ -622,14 +621,13 @@ f0:
    BNE   .or_true@9
    LDA   #$00
    STA   $C1
-   STA   $C0
    BEQ   .or_end@10
 .or_true@9:
    LDA   #$01
    STA   $C1
    LDA   #$00
-   STA   $C0
 .or_end@10:
+   STA   $C0
    LDY   #$19
    LDA   (FP),Y
    STA   HARGS
@@ -683,15 +681,14 @@ f0:
    STA   $C1
    LDA   #$00
    ADC   #$00
-   STA   $C0
    JMP   .if_end@11
 .if_else@12:
    LDA   $C2
    EOR   #$05
    STA   $C1
    LDA   #$00
-   STA   $C0
 .if_end@11:
+   STA   $C0
    SEC
    LDA   SSP
    SBC   #$04

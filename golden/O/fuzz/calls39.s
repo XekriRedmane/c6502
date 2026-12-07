@@ -572,13 +572,12 @@ f1:
    LDA   $C0
    CLC
    ADC   #$03
-   STA   $80
    JMP   .if_end@5
 .if_else@6:
    LDA   $C0
    EOR   #$05
-   STA   $80
 .if_end@5:
+   STA   $80
    LDA   g0
    CLC
    ADC   $80

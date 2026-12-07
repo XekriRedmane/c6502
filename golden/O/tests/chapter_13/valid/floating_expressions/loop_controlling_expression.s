@@ -36,8 +36,8 @@ main:
    LDA   #$59
    STA   __local_main__d_6
    LDA   #$40
-   STA   __local_main__d_7
 .loop@0_start:
+   STA   __local_main__d_7
    LDA   __local_main__d_0
    STA   HARGS
    LDA   __local_main__d_1
@@ -103,7 +103,6 @@ main:
    LDA   HARGS+22
    STA   __local_main__d_6
    LDA   HARGS+23
-   STA   __local_main__d_7
    JMP   .loop@0_start
 .loop@0_break:
    LDA   __local_main__a_0

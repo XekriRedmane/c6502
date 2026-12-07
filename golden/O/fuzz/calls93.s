@@ -308,12 +308,11 @@ f5:
    ORA   g0+3
    BEQ   .and_false@1
    LDA   #$01
-   STA   $80
    BNE   .and_end@2
 .and_false@1:
    LDA   #$00
-   STA   $80
 .and_end@2:
+   STA   $80
    LDA   $84
    STA   HARGS
    LDA   $83
@@ -359,12 +358,11 @@ f5:
    ORA   $82
    BEQ   .and_false@3
    LDA   #$01
-   STA   $84
    BNE   .and_end@4
 .and_false@3:
    LDA   #$00
-   STA   $84
 .and_end@4:
+   STA   $84
    LDY   #$04
    LDA   (FP),Y
    STA   DPTR
@@ -572,14 +570,13 @@ f3:
    BNE   .or_true@5
    LDA   #$00
    STA   $C6
-   STA   $C1
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
    STA   $C6
    LDA   #$00
-   STA   $C1
 .or_end@6:
+   STA   $C1
    LDA   g0
    STA   HARGS
    LDA   g0+1

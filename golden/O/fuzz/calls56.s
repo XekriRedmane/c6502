@@ -559,12 +559,11 @@ f1:
    ORA   $8B
    BEQ   .and_false@3
    LDA   #$01
-   STA   $80
    BNE   .and_end@4
 .and_false@3:
    LDA   #$00
-   STA   $80
 .and_end@4:
+   STA   $80
    SEC
    LDA   SSP
    SBC   #$0A

@@ -84,14 +84,12 @@ check:
    CMP   #$01
    BNE   .jcmp_skip@6
    LDA   #$00
-   STA   __local_check__fail
-   LDX   #$00
    BEQ   .if_end@1
 .jcmp_skip@6:
    LDA   #$02
+.if_end@1:
    STA   __local_check__fail
    LDX   #$00
-.if_end@1:
    LDA   #$07
    CMP   v4
    TXA

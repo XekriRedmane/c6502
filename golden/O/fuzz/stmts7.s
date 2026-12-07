@@ -223,12 +223,11 @@ f6:
    STA   __local_f6__4
    STA   __local_f6__l12
    LDX   #$00
-   BEQ   .loop@0_continue
+   BEQ   .sink@0
 .f6@rot@1:
    LDA   gs5+2
    BEQ   .if_end@0
-   LDX   __local_f6__3
-   BCC   .loop@0_continue
+   BNE   .loop@0_continue
 .if_end@0:
    LDA   __local_f6__l11
    STA   gs5+1
@@ -259,8 +258,9 @@ f6:
    BNE   .and_end@3
 .and_false@2:
 .and_end@3:
-   LDX   __local_f6__3
 .loop@0_continue:
+   LDX   __local_f6__3
+.sink@0:
    TXA
    CLC
    ADC   #$01

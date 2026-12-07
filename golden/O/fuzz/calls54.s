@@ -466,12 +466,11 @@ f0:
    LDA   __local_f0__p0
    BNE   .or_true@9
    LDA   #$00
-   STA   __local_f0__1
    BEQ   .or_end@10
 .or_true@9:
    LDA   #$01
-   STA   __local_f0__1
 .or_end@10:
+   STA   __local_f0__1
    LDA   HARGS+8
    AND   __local_f0__1
    STA   __local_f0__5
@@ -557,13 +556,12 @@ f0:
    LDA   __local_f0__l2
    CLC
    ADC   #$03
-   STA   __local_f0__l2
    JMP   .if_end@11
 .if_else@12:
    LDA   __local_f0__l2
    EOR   #$05
-   STA   __local_f0__l2
 .if_end@11:
+   STA   __local_f0__l2
    LDA   __local_f0__2
    STA   __local_f0__box2
    LDA   __local_f0__1
@@ -572,14 +570,12 @@ f0:
    ORA   g1+1
    BEQ   .and_false@13
    LDA   #$01
-   STA   __local_f0__2
-   LDX   #$00
-   BEQ   .and_end@14
+   BNE   .and_end@14
 .and_false@13:
    LDA   #$00
+.and_end@14:
    STA   __local_f0__2
    LDX   #$00
-.and_end@14:
    LDA   #$07
    EOR   __local_f0__l2
    STA   __zpabi_f2__py

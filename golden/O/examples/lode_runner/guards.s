@@ -1210,7 +1210,6 @@ guard_take_move:
    LDY   #$04
    JSR   consider_column
    LDA   GUARD_LOC_COL
-   STA   __local_guard_take_move__c
    JMP   .i18_i13_loop@8_continue
 .guard_take_move@rot@0:
    JSR   move_guards@run0
@@ -1246,8 +1245,8 @@ guard_take_move:
 .i18_i13_if_end@152:
 .i18_i13_if_end@151:
    LDA   __local_guard_take_move__0
-   STA   __local_guard_take_move__c
 .i18_i13_loop@8_continue:
+   STA   __local_guard_take_move__c
    BNE   .guard_take_move@rot@0
    BEQ   .i18_loop@12_start
 .guard_take_move@rot@1:
@@ -1263,7 +1262,6 @@ guard_take_move:
    CMP   GUARD_LOC_COL
    BNE   .guard_take_move@rot@1
    LDA   GUARD_LOC_COL
-   STA   __local_guard_take_move__c
    JMP   .i18_i14_loop@9_continue
 .guard_take_move@rot@2:
    JSR   move_guards@run0
@@ -1299,8 +1297,8 @@ guard_take_move:
 .i18_i14_if_end@161:
 .i18_i14_if_end@160:
    LDA   __local_guard_take_move__0
-   STA   __local_guard_take_move__c
 .i18_i14_loop@9_continue:
+   STA   __local_guard_take_move__c
    CMP   #$1B
    BNE   .guard_take_move@rot@2
    BEQ   .i18_loop@13_start

@@ -42,12 +42,11 @@ check:
    ORA   __local_check__v0_0
    BNE   .or_true@0
    LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
-   STA   __local_check__fail_0
 .or_end@1:
+   STA   __local_check__fail_0
    LDA   __zpabi_check__v4
    BMI   .sx_neg@0
    LDA   #$00
@@ -73,14 +72,13 @@ check:
    BNE   .jcmp_skip@2
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@4
 .jcmp_skip@2:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@4:
+   STA   __local_check__fail_1
    LDA   __local_check__v1
    BEQ   .and_false@5
    LDA   #$01
@@ -211,12 +209,11 @@ check:
    ORA   __local_check__v0_1
    BEQ   .and_false@11
    LDA   #$01
-   STA   __local_check__5
    BNE   .and_end@12
 .and_false@11:
    LDA   #$00
-   STA   __local_check__5
 .and_end@12:
+   STA   __local_check__5
    LDX   __zpabi_check__v5
    BEQ   .shift_done@14
 .shift_loop@13:
@@ -284,12 +281,11 @@ check:
    JSR   check@run0
    BEQ   .and_false@15
    LDA   #$01
-   STA   __local_check__1
    BNE   .and_end@16
 .and_false@15:
    LDA   #$00
-   STA   __local_check__1
 .and_end@16:
+   STA   __local_check__1
    LDA   __zpabi_check__v2
    STA   HARGS
    LDA   __local_check__6

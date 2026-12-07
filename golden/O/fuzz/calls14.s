@@ -85,13 +85,12 @@ f2:
    LDA   #$01
    STA   __local_f2__0
    LDA   #$00
-   STA   __local_f2__1
    BEQ   .and_end@1
 .and_false@0:
    LDA   #$00
    STA   __local_f2__0
-   STA   __local_f2__1
 .and_end@1:
+   STA   __local_f2__1
    LDA   __zpabi_f2__p0_0
    AND   #$07
    TAX

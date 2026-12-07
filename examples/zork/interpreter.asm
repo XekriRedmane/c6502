@@ -286,9 +286,9 @@ __main_end	EQU	$0962
 __main_load_end	EQU	$0962
 __text_load	EQU	$0962
 __text_start	EQU	$0962
-__text_size	EQU	$0FB7
-__text_end	EQU	$1919
-__text_load_end	EQU	$1919
+__text_size	EQU	$0F9A
+__text_end	EQU	$18FC
+__text_load_end	EQU	$18FC
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -744,9 +744,9 @@ do_0op:
    PHA
    RTS
 .jtab@0:
-   DC.B  $E5, $0A, $E8, $0A, $16, $11, $EE, $0A
+   DC.B  $E5, $0A, $E8, $0A, $0B, $11, $EE, $0A
    DC.B  $00, $0B, $F6, $31, $8F, $32, $FF, $2B
-   DC.B  $F7, $0A, $8A, $09, $05, $2C, $29, $12
+   DC.B  $F7, $0A, $8A, $09, $05, $2C, $1E, $12
 .case@4:
    JMP   branch@tail1
 .case@5:
@@ -779,9 +779,9 @@ do_1op:
    PHA
    RTS
 .jtab@1:
-   DC.B  $35, $0B, $73, $14, $38, $15, $44, $15
-   DC.B  $0C, $17, $8C, $0A, $A7, $0A, $43, $0B
-   DC.B  $1B, $2C, $0D, $13, $4B, $0B, $50, $0B
+   DC.B  $35, $0B, $60, $14, $21, $15, $2D, $15
+   DC.B  $F1, $16, $8C, $0A, $A7, $0A, $43, $0B
+   DC.B  $1B, $2C, $02, $13, $4B, $0B, $50, $0B
    DC.B  $55, $0B, $60, $0B, $68, $0B, $70, $0B
 .case@18:
    TXA
@@ -842,8 +842,8 @@ do_var:
    PHA
    RTS
 .jtab@3:
-   DC.B  $A5, $0B, $3D, $0C, $6E, $0C, $38, $17
-   DC.B  $B0, $2D, $8F, $0C, $94, $0C, $9F, $18
+   DC.B  $A5, $0B, $3D, $0C, $6E, $0C, $1D, $17
+   DC.B  $B0, $2D, $8F, $0C, $94, $0C, $82, $18
    DC.B  $9B, $0C, $A2, $0C
 .case@61:
    LDA   OPERANDS
@@ -1102,8 +1102,8 @@ do_instruction:
    JMP   do_0op
 .if_end@39:
    JSR   get_next_code_byte
-   STA   __local_do_instruction__forms
 .loop@72_start:
+   STA   __local_do_instruction__forms
    AND   #$C0
    BNE   .if_else@41
    JSR   get_const_word
@@ -1136,7 +1136,6 @@ do_instruction:
    ASL
    ASL
    ORA   #$03
-   STA   __local_do_instruction__forms
    JMP   .loop@72_start
 .loop@72_break:
    LDA   __local_do_instruction__1
@@ -1158,19 +1157,19 @@ do_2op:
 .lb_skip@1:
    ASL
    TAY
-   LDA   $0DD1,Y
+   LDA   $0DCF,Y
    PHA
    LDA   .jtab@2,Y
    PHA
    RTS
 .jtab@2:
-   DC.B  $1B, $2C, $01, $0E, $62, $0E, $75, $0E
-   DC.B  $83, $0E, $91, $0E, $52, $15, $A6, $0E
-   DC.B  $C3, $0E, $D3, $0E, $B1, $15, $C0, $15
-   DC.B  $D6, $15, $E0, $0E, $50, $13, $ED, $0E
-   DC.B  $08, $0F, $31, $16, $94, $16, $D6, $16
-   DC.B  $21, $0F, $2F, $0F, $D0, $17, $49, $18
-   DC.B  $87, $18
+   DC.B  $1B, $2C, $FF, $0D, $60, $0E, $73, $0E
+   DC.B  $7F, $0E, $8B, $0E, $3B, $15, $9E, $0E
+   DC.B  $BB, $0E, $CB, $0E, $9A, $15, $A9, $15
+   DC.B  $BF, $15, $D8, $0E, $43, $13, $E5, $0E
+   DC.B  $00, $0F, $1A, $16, $7B, $16, $BB, $16
+   DC.B  $19, $0F, $27, $0F, $B3, $17, $2C, $18
+   DC.B  $6A, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1238,9 +1237,10 @@ do_2op:
    CMP   __local_do_2op__1
    LDA   OPERANDS+1
    SBC   __local_do_2op__2
-   BVC   .cmp_novf@12
-   EOR   #$80
+   BVC   .sink@0
 .cmp_novf@12:
+   EOR   #$80
+.sink@0:
    ASL
    LDA   #$00
    ROL
@@ -1250,16 +1250,14 @@ do_2op:
    CMP   OPERANDS
    LDA   __local_do_2op__2
    SBC   OPERANDS+1
-   BVC   .cmp_novf@12
-   EOR   #$80
+   BVC   .sink@0
    BVS   .cmp_novf@12
 .case@38:
    JSR   dec_var
    CMP   __local_do_2op__1
    TXA
    SBC   __local_do_2op__2
-   BVC   .cmp_novf@12
-   EOR   #$80
+   BVC   .sink@0
    BVS   .cmp_novf@12
 .case@39:
    JSR   inc_var
@@ -1269,8 +1267,7 @@ do_2op:
    CMP   __local_do_2op__0
    LDA   __local_do_2op__2
    SBC   __local_do_2op__equal
-   BVC   .cmp_novf@12
-   EOR   #$80
+   BVC   .sink@0
    BVS   .cmp_novf@12
 .case@41:
    LDA   OPERANDS
@@ -1594,13 +1591,12 @@ get_next_code_byte2:
    JMP   .loop@2_start
 A_mod_3:
    SUBROUTINE
-   TAX
    JMP   .loop@1_continue
 .A_mod_3@rot@0:
    TXA
    SBC   #$03
-   TAX
 .loop@1_continue:
+   TAX
    CPX   #$03
    BCS   .A_mod_3@rot@0
    TXA
@@ -1633,7 +1629,6 @@ get_next_zchar:
    LSR
    LSR
 .xjump@1:
-   AND   #$1F
    JMP   .if_end@19
 .if_else@20:
    CMP   #$01
@@ -1663,8 +1658,8 @@ get_next_zchar:
 .cond_end@24:
    STA   ZDECOMPRESS_STATE
    LDA   ZCHARS
-   AND   #$1F
 .if_end@19:
+   AND   #$1F
    CLC
    RTS
 print_string_literal:
@@ -1992,7 +1987,6 @@ remove_obj:
    DEY
    LDA   (__local_branch_to_offset__1),Y
    INY
-   STA   (get_object_addr@ret),Y
    BNE   .if_end@1
 .if_else@2:
 .remove_obj@asm_ssa_split@0:
@@ -2004,8 +1998,8 @@ remove_obj:
    CPX   OPERANDS
    BNE   .if_else@2
    LDA   (__local_branch_to_offset__1),Y
-   STA   (get_object_addr@ret),Y
 .if_end@1:
+   STA   (get_object_addr@ret),Y
    LDA   #$00
    LDY   #$04
    STA   (__local_branch_to_offset__1),Y
@@ -2058,9 +2052,11 @@ print_zstring:
    LDA   #$00
    STA   LOCKED_ALPHABET
    STA   ZDECOMPRESS_STATE
-   LDA   #$FF
-   STA   SHIFT_ALPHABET
 .loop@0_start:
+   LDA   #$FF
+.sink@1:
+   STA   SHIFT_ALPHABET
+.sink@0:
    JSR   get_next_zchar
    STA   __local_branch__condition
    BCC   .if_end@0
@@ -2115,9 +2111,7 @@ print_zstring:
    STA   LOCKED_ALPHABET
    LDA   #$00
    STA   ZCODE_PAGE_VALID2
-   LDA   #$FF
-   STA   SHIFT_ALPHABET
-   BNE   .loop@0_start
+   BEQ   .loop@0_start
 .if_else@4:
    CMP   #$04
    BCS   .if_else@6
@@ -2127,8 +2121,7 @@ print_zstring:
    CLC
    ADC   #$02
    JSR   A_mod_3
-   STA   SHIFT_ALPHABET
-   JMP   .loop@0_start
+   JMP   .sink@1
 .if_else@6:
    CMP   #$06
    BCS   .if_else@8
@@ -2137,7 +2130,7 @@ print_zstring:
    ADC   __local_branch__condition
    JSR   A_mod_3
    STA   LOCKED_ALPHABET
-   JMP   .loop@0_start
+   JMP   .sink@0
 .if_else@8:
    JSR   get_alphabet
    BNE   .if_else@10
@@ -2185,7 +2178,7 @@ print_zstring:
 .if_end@9:
    TYA
    JSR   buffer_char
-   JMP   .loop@0_start
+   JMP   .sink@0
 instr_get_sibling:
    SUBROUTINE
    LDA   OPERANDS
@@ -2225,7 +2218,6 @@ branch:
    AND   #$3F
    STA   __local_branch__condition
    LDA   #$00
-   STA   __local_branch__offset_1
    BEQ   .if_end@15
 .if_else@16:
    LDA   __local_branch__offset_1
@@ -2241,8 +2233,8 @@ branch:
    STA   __local_branch__hi
 .if_end@17:
    LDA   __local_branch__hi
-   STA   __local_branch__offset_1
 .if_end@15:
+   STA   __local_branch__offset_1
    LDA   __local_branch__condition
    ORA   __local_branch__offset_1
    BNE   .if_end@18
@@ -2272,12 +2264,11 @@ branch_to_offset:
    TXA
    BMI   .branch_to_offset@ssa_block@1
    LDA   #$00
-   STA   __local_branch_to_offset__pages_1
    BEQ   .if_end@10
 .branch_to_offset@ssa_block@1:
    LDA   #$01
-   STA   __local_branch_to_offset__pages_1
 .if_end@10:
+   STA   __local_branch_to_offset__pages_1
    LDA   Z_PC
    CLC
    ADC   __local_branch_to_offset__offset_0
@@ -2478,7 +2469,6 @@ next_property:
 instr_get_prop:
    SUBROUTINE
    JSR   get_property_ptr
-   STA   __local_branch__offset_1
    JMP   .loop@2_start
 .instr_get_prop@rot@1:
    BCS   .if_end@6
@@ -2509,8 +2499,8 @@ instr_get_prop:
 .if_end@6:
    LDA   __local_branch__offset_1
    JSR   next_property
-   STA   __local_branch__offset_1
 .loop@2_start:
+   STA   __local_branch__offset_1
    JSR   get_property_num
    CMP   OPERANDS+2
    BNE   .instr_get_prop@rot@1
@@ -2535,8 +2525,8 @@ instr_get_prop:
 instr_get_prop_addr:
    SUBROUTINE
    JSR   get_property_ptr
-   STA   __local_dec_var__0
 .loop@3_start:
+   STA   __local_dec_var__0
    JSR   get_property_num
    CMP   OPERANDS+2
    BNE   .if_end@11
@@ -2568,7 +2558,6 @@ instr_get_prop_addr:
 .if_end@12:
    LDA   __local_dec_var__0
    JSR   next_property
-   STA   __local_dec_var__0
    JMP   .loop@3_start
 instr_get_next_prop:
    SUBROUTINE
@@ -2631,7 +2620,6 @@ instr_get_prop_len:
 instr_put_prop:
    SUBROUTINE
    JSR   get_property_ptr
-   STA   __local_do_1op__0
    JMP   .loop@5_start
 .instr_put_prop@rot@2:
    BCS   .if_end@17
@@ -2639,8 +2627,8 @@ instr_put_prop:
 .if_end@17:
    LDA   __local_do_1op__0
    JSR   next_property
-   STA   __local_do_1op__0
 .loop@5_start:
+   STA   __local_do_1op__0
    JSR   get_property_num
    CMP   OPERANDS+2
    BNE   .instr_put_prop@rot@2

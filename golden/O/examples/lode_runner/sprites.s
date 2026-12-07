@@ -342,8 +342,8 @@ compute_shifted_sprite:
    ADC   #>SPRITE_DATA
    STA   __local_compute_shifted_sprite__2
    LDA   #$00
-   STA   __local_compute_shifted_sprite__i
 .loop@0_start:
+   STA   __local_compute_shifted_sprite__i
    CMP   #$21
    BCS   .loop@0_break
    LDY   #$00
@@ -385,7 +385,6 @@ compute_shifted_sprite:
    TXA
    CLC
    ADC   #$03
-   STA   __local_compute_shifted_sprite__i
    JMP   .loop@0_start
 .loop@0_break:
    RTS
@@ -436,7 +435,6 @@ draw_sprite:
    LDA   (__local_draw_sprite__1),Y
    AND   __local_draw_sprite__3
    ORA   BLOCK_DATA+1,X
-   STA   (__local_draw_sprite__1),Y
    BCC   .if_end@0
 .if_else@1:
    LDA   BLOCK_DATA+1,X
@@ -446,8 +444,8 @@ draw_sprite:
    LDA   (__local_draw_sprite__1),Y
    AND   __local_draw_sprite__3
    ORA   BLOCK_DATA+2,X
-   STA   (__local_draw_sprite__1),Y
 .if_end@0:
+   STA   (__local_draw_sprite__1),Y
    INC   __local_draw_sprite__row
    TXA
    CLC
@@ -485,12 +483,11 @@ erase_sprite_at_pixel_coords:
    CMP   #$05
    BCS   .cond_else@2
    LDA   #$02
-   STA   __local_erase_sprite_at_pixel_coords__5
    BNE   .cond_end@3
 .cond_else@2:
    LDA   #$03
-   STA   __local_erase_sprite_at_pixel_coords__5
 .cond_end@3:
+   STA   __local_erase_sprite_at_pixel_coords__5
    LDA   #$00
    STA   __local_erase_sprite_at_pixel_coords__i
 .erase_sprite_at_pixel_coords@rot@2:
@@ -548,12 +545,11 @@ draw_sprite_at_pixel_coords:
    CMP   #$05
    BCS   .cond_else@4
    LDA   #$02
-   STA   __local_draw_sprite_at_pixel_coords__6
    BNE   .cond_end@5
 .cond_else@4:
    LDA   #$03
-   STA   __local_draw_sprite_at_pixel_coords__6
 .cond_end@5:
+   STA   __local_draw_sprite_at_pixel_coords__6
    LDA   #$00
    STA   __local_draw_sprite_at_pixel_coords__screens_differ
    STA   __local_draw_sprite_at_pixel_coords__i

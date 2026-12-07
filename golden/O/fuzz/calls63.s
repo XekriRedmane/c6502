@@ -622,13 +622,12 @@ f4:
    LDA   __local_f4__1
    CLC
    ADC   #$03
-   STA   __local_f4__l1
    JMP   .if_end@3
 .if_else@4:
    LDA   __local_f4__1
    EOR   #$05
-   STA   __local_f4__l1
 .if_end@3:
+   STA   __local_f4__l1
    LDY   #$00
    LDA   (__zpabi_f4__pp_0),Y
    STA   __local_f4__compound_literal_1
@@ -644,12 +643,11 @@ f4:
    ORA   __zpabi_f4__p0_1
    BEQ   .and_false@5
    LDA   #$01
-   STA   __local_f4__compound_literal_0
    BNE   .and_end@6
 .and_false@5:
    LDA   #$00
-   STA   __local_f4__compound_literal_0
 .and_end@6:
+   STA   __local_f4__compound_literal_0
    LDA   __local_f4__l1
    CMP   #$01
    LDA   #$00
@@ -862,12 +860,11 @@ f2:
    JSR   f2@run1
    BEQ   .and_false@11
    LDA   #$01
-   STA   __zpabi_f4__p2
    BNE   .and_end@12
 .and_false@11:
    LDA   #$00
-   STA   __zpabi_f4__p2
 .and_end@12:
+   STA   __zpabi_f4__p2
    LDA   #<__local_f2__t0
    STA   __zpabi_f4__0_0
    LDA   #>__local_f2__t0
@@ -1058,12 +1055,11 @@ f1:
    ORA   (FP),Y
    BNE   .or_true@13
    LDA   #$00
-   STA   $82
    BEQ   .or_end@14
 .or_true@13:
    LDA   #$01
-   STA   $82
 .or_end@14:
+   STA   $82
    LDY   #$0C
    LDA   (FP),Y
    STA   DPTR
@@ -1147,7 +1143,6 @@ f1:
    LDA   #$00
    ADC   #$00
    AND   #$07
-   STA   $80
    JMP   .if_end@15
 .if_else@16:
    LDY   #$04
@@ -1163,8 +1158,8 @@ f1:
    STY   $83
    STY   $82
    STY   $81
-   STA   $80
 .if_end@15:
+   STA   $80
    LDA   g1
    ORA   #$01
    STA   HARGS+8

@@ -356,7 +356,6 @@ read_joystick_for_command:
    JSR   past_threshold
    BCC   .if_else@13
    LDA   #$CC
-   STA   KEY_COMMAND_LR
    BNE   .if_end@12
 .if_else@13:
    LDX   paddle_thresholds
@@ -364,13 +363,12 @@ read_joystick_for_command:
    JSR   past_threshold
    BCC   .if_else@15
    LDA   #$CA
-   STA   KEY_COMMAND_LR
    BNE   .if_end@14
 .if_else@15:
    LDA   #$C0
-   STA   KEY_COMMAND_LR
 .if_end@14:
 .if_end@12:
+   STA   KEY_COMMAND_LR
    LDA   PADDLE_VALUES+1
    LDX   paddle_thresholds+2
    JSR   past_threshold

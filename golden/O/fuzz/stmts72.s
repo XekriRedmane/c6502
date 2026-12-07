@@ -327,8 +327,6 @@ f8:
    BEQ   .case@5
 .xjump@0:
    LDA   #$00
-   STA   __local_f8__l11_0
-   STA   __local_f8__l11_1
    BEQ   .switch@0_break
 .case@1:
    LDA   #$00
@@ -369,9 +367,9 @@ f8:
    EOR   #$FF
    STA   gs6+10
    LDA   #$FF
+.switch@0_break:
    STA   __local_f8__l11_0
    STA   __local_f8__l11_1
-.switch@0_break:
    LDA   z4
    SEC
    SBC   #$03
@@ -646,12 +644,11 @@ f23:
    LDA   __local_f23__l26
    BEQ   .and_false@3
    LDA   #$01
-   LDX   #$00
-   BEQ   .and_end@4
+   BNE   .and_end@4
 .and_false@3:
    LDA   #$00
-   LDX   #$00
 .and_end@4:
+   LDX   #$00
    CLC
    ADC   g2
    BCC   .carry_inc@0
@@ -706,14 +703,13 @@ f23:
    LDA   #$FF
    STA   __local_f23__1
    LDA   #$7F
-   STA   __local_f23__0
    BNE   .cond_end@6
 .cond_else@5:
    LDA   z4
    STA   __local_f23__1
    LDA   z4+1
-   STA   __local_f23__0
 .cond_end@6:
+   STA   __local_f23__0
    LDA   #$FF
    ORA   __local_f23__1
    STA   __zpabi_mix__v_0

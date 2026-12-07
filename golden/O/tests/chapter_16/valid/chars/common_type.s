@@ -53,15 +53,15 @@ ternary:
    BEQ   .cond_else@0
    TYA
    BMI   .sx_neg@0
-   LDA   #$00
-   BEQ   .cond_end@1
+   BPL   .cond_end@1
 .sx_neg@0:
    LDA   #$FF
-   BNE   .cond_end@1
+   BNE   .sink@0
 .cond_else@0:
    LDY   #$01
-   LDA   #$00
 .cond_end@1:
+   LDA   #$00
+.sink@0:
    STY   HARGS+16
    STA   HARGS+17
    STA   HARGS+18

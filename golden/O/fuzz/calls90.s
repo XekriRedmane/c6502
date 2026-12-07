@@ -176,12 +176,11 @@ f3:
    CMP   g2
    BNE   .or_true@0
    LDA   #$00
-   STA   __local_f3__4
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
-   STA   __local_f3__4
 .or_end@1:
+   STA   __local_f3__4
    LDA   g0
    BNE   .or_true@2
    LDA   __local_f3__4

@@ -134,23 +134,21 @@ f4:
    ORA   __local_f4__l0_4
    BEQ   .and_false@0
    LDA   #$01
-   STA   __local_f4__l0_3
    BNE   .and_end@1
 .and_false@0:
    LDA   #$00
-   STA   __local_f4__l0_3
 .and_end@1:
+   STA   __local_f4__l0_3
    LDA   g0
    ORA   __local_f4__l0_3
    ORA   g0+1
    BNE   .or_true@2
    LDA   #$00
-   STA   __local_f4__l0_3
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
-   STA   __local_f4__l0_3
 .or_end@3:
+   STA   __local_f4__l0_3
    LDA   __local_f4__py
    CLC
    ADC   __local_f4__l0_3

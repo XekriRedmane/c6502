@@ -325,14 +325,13 @@ check:
    BPL   .or_true@8
    LDA   #$00
    STA   __local_check__0
-   STA   __local_check__1
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
    STA   __local_check__0
    LDA   #$00
-   STA   __local_check__1
 .or_end@9:
+   STA   __local_check__1
    LDA   __zpabi_check__v5_7
    CMP   __zpabi_check__v5_7
    BNE   .cmp_true@10

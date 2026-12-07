@@ -692,12 +692,11 @@ f2:
    LDA   (FP),Y
    BNE   .or_true@3
    LDA   #$00
-   LDX   #$00
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
-   LDX   #$00
 .or_end@4:
+   LDX   #$00
 
    ; epilogue
    PHA
@@ -797,12 +796,11 @@ f0:
    LDA   g1
    BNE   .or_true@5
    LDA   #$00
-   STA   __local_f0__4
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
-   STA   __local_f0__4
 .or_end@6:
+   STA   __local_f0__4
    LDA   g2+1
    CMP   g2+1
    BNE   .thread@1

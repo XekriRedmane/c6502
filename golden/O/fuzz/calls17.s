@@ -195,12 +195,11 @@ f5:
    ORA   HARGS+15
    BEQ   .and_false@0
    LDA   #$01
-   STA   __local_f5__r_1
    BNE   .and_end@1
 .and_false@0:
    LDA   #$00
-   STA   __local_f5__r_1
 .and_end@1:
+   STA   __local_f5__r_1
    JSR   inline_str_ret
    LDX   __local_f5__r_1
    LDA   __local_f5__r_0

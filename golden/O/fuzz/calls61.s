@@ -905,7 +905,6 @@ f0:
    STA   __local_f0__l1_2
    LDA   __zpabi_f0__p1_3
    ADC   #$00
-   STA   __local_f0__l1_3
    JMP   .if_end@3
 .if_else@4:
    LDA   __zpabi_f0__p1_0
@@ -916,8 +915,8 @@ f0:
    LDA   __zpabi_f0__p1_2
    STA   __local_f0__l1_2
    LDA   __zpabi_f0__p1_3
-   STA   __local_f0__l1_3
 .if_end@3:
+   STA   __local_f0__l1_3
    LDA   g0
    CLC
    ADC   __local_f0__l1_0

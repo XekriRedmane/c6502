@@ -62,28 +62,23 @@ check:
    STA   __local_check__fail_0
    LDA   #$00
    STA   __local_check__fail_1
-   STA   __local_check__2
    BEQ   .or_end@2
 .check@asm_ssa_split@0:
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
-   BEQ   .or_true@1
+   BEQ   .sink@0
 .check@asm_ssa_split@1:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
-   BEQ   .or_true@1
+   BNE   .or_true@1
 .check@asm_ssa_split@2:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .or_true@1:
    LDA   #$01
-   STA   __local_check__2
+   STA   __local_check__fail_0
+   LDA   #$00
+.sink@0:
+   STA   __local_check__fail_1
+   LDA   #$01
 .or_end@2:
+   STA   __local_check__2
    LDA   __zpabi_check__v1_1
    BNE   .cmp_true@1
    LDA   __zpabi_check__v1_0

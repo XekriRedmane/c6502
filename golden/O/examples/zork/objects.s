@@ -417,7 +417,6 @@ remove_obj:
    DEY
    LDA   (__local_remove_obj__3),Y
    INY
-   STA   (get_object_addr@ret),Y
    BNE   .if_end@1
 .remove_obj@asm_ssa_split@0:
 .if_else@2:
@@ -429,8 +428,8 @@ remove_obj:
    CPX   OPERANDS
    BNE   .remove_obj@asm_ssa_split@0
    LDA   (__local_remove_obj__3),Y
-   STA   (get_object_addr@ret),Y
 .if_end@1:
+   STA   (get_object_addr@ret),Y
    LDA   #$00
    LDY   #$04
    STA   (__local_remove_obj__3),Y
@@ -712,7 +711,6 @@ instr_get_prop:
    SUBROUTINE
 
    JSR   get_property_ptr
-   STA   __local_instr_get_prop__y
    JMP   .loop@2_start
 .instr_get_prop@rot@1:
    BCS   .if_end@6
@@ -743,8 +741,8 @@ instr_get_prop:
 .if_end@6:
    LDA   __local_instr_get_prop__y
    JSR   next_property
-   STA   __local_instr_get_prop__y
 .loop@2_start:
+   STA   __local_instr_get_prop__y
    JSR   get_property_num
    CMP   OPERANDS+2
    BNE   .instr_get_prop@rot@1
@@ -771,8 +769,8 @@ instr_get_prop_addr:
    SUBROUTINE
 
    JSR   get_property_ptr
-   STA   __local_instr_get_prop_addr__y
 .loop@3_start:
+   STA   __local_instr_get_prop_addr__y
    JSR   get_property_num
    CMP   OPERANDS+2
    BNE   .if_end@11
@@ -804,7 +802,6 @@ instr_get_prop_addr:
 .if_end@12:
    LDA   __local_instr_get_prop_addr__y
    JSR   next_property
-   STA   __local_instr_get_prop_addr__y
    JMP   .loop@3_start
 
 instr_get_next_prop:
@@ -873,7 +870,6 @@ instr_put_prop:
    SUBROUTINE
 
    JSR   get_property_ptr
-   STA   __local_instr_put_prop__y
    JMP   .loop@5_start
 .instr_put_prop@rot@2:
    BCS   .if_end@17
@@ -881,8 +877,8 @@ instr_put_prop:
 .if_end@17:
    LDA   __local_instr_put_prop__y
    JSR   next_property
-   STA   __local_instr_put_prop__y
 .loop@5_start:
+   STA   __local_instr_put_prop__y
    JSR   get_property_num
    CMP   OPERANDS+2
    BNE   .instr_put_prop@rot@2

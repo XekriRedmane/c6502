@@ -803,14 +803,13 @@ f0:
    BNE   .or_true@2
    LDA   #$00
    STA   __local_f0__2
-   STA   __local_f0__1
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
    STA   __local_f0__2
    LDA   #$00
-   STA   __local_f0__1
 .or_end@3:
+   STA   __local_f0__1
    LDA   __local_f0__p0_0
    CMP   #$E8
    LDA   __local_f0__p0_1

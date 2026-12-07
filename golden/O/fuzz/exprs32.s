@@ -56,14 +56,13 @@ check:
    BNE   .jcmp_skip@2
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@1
 .jcmp_skip@2:
    LDA   #$02
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@1:
+   STA   __local_check__fail_1
    LDA   __zpabi_check__v4
    BNE   .vthread@0
    LDA   __local_check__fail_0

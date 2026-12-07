@@ -1914,13 +1914,10 @@ test_char_arr:
    BNE   .and_false@42
    LDA   __zpabi_test_char_arr__u_0+1
    BMI   .and_false@42
-   LDA   #$00
-   BEQ   .vthread@3
+   BPL   .vthread@3
 .and_false@42:
-   LDA   #$00
 .vthread@3:
-   LDX   #$00
-   RTS
+   JMP   test_one_double@tail1
 
 test_two_arrs:
    SUBROUTINE
@@ -1941,16 +1938,12 @@ test_two_arrs:
    STA   __local_test_two_arrs__1
    LDA   __zpabi_test_two_arrs__u_0+7
    CMP   #$40
-   BNE   .and_false@44
+   BEQ   .lb_skip@5
+   JMP   .and_false@44
+.lb_skip@5:
    LDA   __local_test_two_arrs__1
    CMP   #$FF
-   BEQ   .test_two_arrs@reach@0
-.and_false@44:
-   LDA   #$00
-.vthread@4:
-   LDX   #$00
-   RTS
-.test_two_arrs@reach@0:
+   BNE   .and_false@44
    LDA   __local_test_two_arrs__2
    CMP   #$BD
    BNE   .and_false@44
@@ -1998,8 +1991,10 @@ test_two_arrs:
    BNE   .and_false@44
    LDA   __zpabi_test_two_arrs__u_0+3
    BMI   .and_false@44
-   LDA   #$00
-   JMP   .vthread@4
+   BPL   .vthread@4
+.and_false@44:
+.vthread@4:
+   JMP   test_one_double@tail1
 
 test_two_eightbyte_has_struct:
    SUBROUTINE
@@ -2060,9 +2055,9 @@ test_two_eightbyte_has_struct:
    BNE   .and_false@50
    LDA   __local_test_two_eightbyte_has_struct__7
    CMP   #$64
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@6
    JMP   .and_false@50
-.lb_skip@5:
+.lb_skip@6:
    JMP   test_one_double@tail0
 
 test_two_structs:
@@ -2138,14 +2133,12 @@ test_has_nine_byte_struct:
    JSR   test_has_nine_byte_struct@run0
    BEQ   .cond_else@64
    LDA   #$FF
-   STA   __local_test_has_nine_byte_struct__5
-   STA   __local_test_has_nine_byte_struct__4
    JMP   .cond_end@65
 .cond_else@64:
    LDA   #$00
+.cond_end@65:
    STA   __local_test_has_nine_byte_struct__5
    STA   __local_test_has_nine_byte_struct__4
-.cond_end@65:
    LDA   __local_test_has_nine_byte_struct__i_0
    CLC
    ADC   #<__zpabi_test_has_nine_byte_struct__u_0
@@ -2198,13 +2191,10 @@ test_has_uneven_union:
 
    LDA   __zpabi_test_has_uneven_union__s_0+1
    BMI   .and_false@67
-   LDA   #$00
-   BEQ   .vthread@6
+   BPL   .vthread@6
 .and_false@67:
-   LDA   #$00
 .vthread@6:
-   LDX   #$00
-   RTS
+   JMP   test_one_double@tail1
 
 test_has_other_unions:
    SUBROUTINE
@@ -2232,14 +2222,12 @@ test_has_other_unions:
    JSR   test_has_nine_byte_struct@run0
    BEQ   .cond_else@72
    LDA   #$FF
-   STA   __local_test_has_other_unions__5
-   STA   __local_test_has_other_unions__4
    JMP   .cond_end@73
 .cond_else@72:
    LDA   #$00
+.cond_end@73:
    STA   __local_test_has_other_unions__5
    STA   __local_test_has_other_unions__4
-.cond_end@73:
    LDA   __local_test_has_other_unions__i_0
    CLC
    ADC   #<__zpabi_test_has_other_unions__u_0
@@ -2894,9 +2882,9 @@ test_lotsa_doubles:
    LDA   __local_test_lotsa_doubles__6
    BNE   .and_false@101
    LDA   __local_test_lotsa_doubles__7
-   BEQ   .lb_skip@6
+   BEQ   .lb_skip@7
    JMP   .and_false@101
-.lb_skip@6:
+.lb_skip@7:
    JMP   test_one_double@tail0
 
 test_lotsa_chars:
@@ -2983,9 +2971,9 @@ test_contains_large_struct:
    JSR   strcmp
    STX   __local_test_contains_large_struct__0
    ORA   __local_test_contains_large_struct__0
-   BEQ   .lb_skip@7
+   BEQ   .lb_skip@8
    JMP   .and_false@105
-.lb_skip@7:
+.lb_skip@8:
    JMP   test_one_double@tail0
 
 test_contains_union_array:

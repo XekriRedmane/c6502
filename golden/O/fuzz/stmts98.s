@@ -478,12 +478,11 @@ f16:
    ORA   g2+1
    BNE   .or_true@4
    LDA   #$00
-   STA   __local_f16__1
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01
-   STA   __local_f16__1
 .or_end@5:
+   STA   __local_f16__1
    LDA   #<__local_f16__l19
    STA   __zpabi_f10__pp12_0
    LDA   #>__local_f16__l19

@@ -976,7 +976,6 @@ find_mob_by_faction:
    STA   __local_find_mob_by_faction__faction
    LDY   #$02
    LDA   (CHAR_PTR),Y
-   TAX
    JMP   .loop@10_start
 .find_mob_by_faction@rot@2:
    JSR   get_mob_data
@@ -994,8 +993,8 @@ find_mob_by_faction:
 .if_end@30:
    LDY   #$02
    LDA   (MOB_PTR),Y
-   TAX
 .loop@10_start:
+   TAX
    TXA
    BNE   .find_mob_by_faction@rot@2
    CLC
@@ -1121,7 +1120,6 @@ scan_for_hostile:
    STX   MOB_PTR+1
    LDY   #$02
    LDA   (CHAR_PTR),Y
-   TAX
    JMP   .loop@12_start
 .scan_for_hostile@rot@4:
    CPX   SCENE_GROUP_IDX
@@ -1140,8 +1138,8 @@ scan_for_hostile:
 .if_end@43:
    LDY   #$02
    LDA   (__local_scan_for_hostile__1),Y
-   TAX
 .loop@12_start:
+   TAX
    TXA
    BNE   .scan_for_hostile@rot@4
    RTS

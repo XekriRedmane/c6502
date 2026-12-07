@@ -46,12 +46,11 @@ check:
    ORA   v5+2
    BEQ   .and_false@0
    LDA   #$01
-   STA   __local_check__fail_1
    BNE   .and_end@1
 .and_false@0:
    LDA   #$00
-   STA   __local_check__fail_1
 .and_end@1:
+   STA   __local_check__fail_1
    LDA   __local_check__1
    STA   HARGS
    LDA   __local_check__0
@@ -88,14 +87,13 @@ check:
    BNE   .jcmp_skip@0
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@2
 .jcmp_skip@0:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@2:
+   STA   __local_check__fail_1
    LDA   v2
    EOR   v5
    STA   __local_check__2

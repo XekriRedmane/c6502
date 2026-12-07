@@ -305,13 +305,12 @@ f1:
    LDA   #$01
    STA   $83
    LDA   #$00
-   STA   $82
    BEQ   .and_end@1
 .and_false@0:
    LDA   #$00
    STA   $83
-   STA   $82
 .and_end@1:
+   STA   $82
    LDA   #$01
    ORA   $C3
    STA   $81
@@ -554,12 +553,11 @@ f0:
    ORA   $C7
    BEQ   .and_false@2
    LDA   #$01
-   STA   $81
    BNE   .and_end@3
 .and_false@2:
    LDA   #$00
-   STA   $81
 .and_end@3:
+   STA   $81
    LDA   $83
    CLC
    ADC   $81

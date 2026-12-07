@@ -93,9 +93,8 @@ __local_mix__3	EQU	$B2
 ; item f10 section=.text local=false zero=false
 ; item f10@run1 section=.text local=true zero=false
 ; item f20 section=.text local=false zero=false
-; item f20@run3 section=.text local=true zero=false
 ; item f26 section=.text local=false zero=false
-; item f26@run4 section=.text local=true zero=false
+; item f26@run3 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
 ; item ga6 section=.data local=false zero=false
@@ -519,11 +518,15 @@ f20:
    ROR   __zpabi_f10__p12_1
    LDA   #$00
    ROR
-   JSR   f20@run3
+   DEY
+   STA   (gp8),Y
+   LDA   __zpabi_f10__p12_1
+   INY
+   STA   (gp8),Y
    LDA   #$FF
    STA   z4
    JSR   f10@run1
-   JMP   .switch@7_break
+   JMP   .sink@0
 .case@9:
 .case@10:
    LDA   __local_f20__p21
@@ -532,8 +535,6 @@ f20:
    LDY   #$00
    STA   (gp8),Y
    LDA   #$00
-   INY
-   STA   (gp8),Y
    JMP   .switch@7_break
 .case@11:
    LDA   #$FF
@@ -573,7 +574,7 @@ f20:
    LDA   z5+1
    STA   __zpabi_f10__p12_1
    JSR   f10
-   JMP   .switch@7_break
+   JMP   .sink@0
 .default@12:
    LDA   @13.s25
    CLC
@@ -605,8 +606,13 @@ f20:
 .carry_inc@4:
    DEC   __zpabi_f10__p12_0
    LDA   __zpabi_f10__p12_0
-   JSR   f20@run3
+   LDY   #$00
+   STA   (gp8),Y
+   LDA   __zpabi_f10__p12_1
 .switch@7_break:
+   LDY   #$01
+   STA   (gp8),Y
+.sink@0:
    LDY   #$00
    LDA   (gp8),Y
    ORA   #$05
@@ -677,16 +683,6 @@ f20:
    INY
    STA   (gp8),Y
    LDA   ga6+12
-   RTS
-
-f20@run3:
-   SUBROUTINE
-
-   LDY   #$00
-   STA   (gp8),Y
-   LDA   __zpabi_f10__p12_1
-   INY
-   STA   (gp8),Y
    RTS
 
 f26:
@@ -776,7 +772,7 @@ f26:
    STA   __zpabi_f10__p13_1
    LDA   #$01
    STA   __zpabi_f10__p12_0
-   JSR   f26@run4
+   JSR   f26@run3
 .case@18:
 .switch@13_break:
    LDA   #$00
@@ -891,7 +887,7 @@ f26:
    STA   HARGS+17
    RTS
 
-f26@run4:
+f26@run3:
    SUBROUTINE
 
    LDA   #$00
@@ -917,7 +913,7 @@ main:
    STA   __zpabi_f10__p11_3
    LDA   #$02
    STA   __zpabi_f10__p12_0
-   JSR   f26@run4
+   JSR   f26@run3
    STA   __zpabi_mix__v_0
    BMI   .sx_neg@24
    LDA   #$00

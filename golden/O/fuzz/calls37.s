@@ -321,13 +321,12 @@ f1:
    LDA   __local_f1__3
    CLC
    ADC   #$03
-   STA   __local_f1__l1
    JMP   .if_end@2
 .if_else@3:
    LDA   __local_f1__3
    EOR   #$05
-   STA   __local_f1__l1
 .if_end@2:
+   STA   __local_f1__l1
    LDA   #$07
    EOR   __local_f1__l1
    STA   __local_f1__2

@@ -811,14 +811,13 @@ f0:
    BCS   .or_true@14
    LDA   #$00
    STA   __local_f0__12
-   STA   __local_f0__11
    BEQ   .or_end@15
 .or_true@14:
    LDA   #$01
    STA   __local_f0__12
    LDA   #$00
-   STA   __local_f0__11
 .or_end@15:
+   STA   __local_f0__11
    ORA   #$00
    BPL   .sx_done@59
    LDA   #$FF

@@ -329,12 +329,11 @@ f2:
    LDA   $C1
    BEQ   .and_false@4
    LDA   #$01
-   LDX   #$00
-   BEQ   .and_end@5
+   BNE   .and_end@5
 .and_false@4:
    LDA   #$00
-   LDX   #$00
 .and_end@5:
+   LDX   #$00
 
    ; epilogue
    PHA

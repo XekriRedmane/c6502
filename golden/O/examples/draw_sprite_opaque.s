@@ -37,14 +37,13 @@ draw_sprite_opaque:
    LDA   #<screen_row_addr_hi2
    STA   __local_draw_sprite_opaque__3
    LDA   #>screen_row_addr_hi2
-   STA   __local_draw_sprite_opaque__4
    JMP   .cond_end@1
 .cond_else@0:
    LDA   #<screen_row_addr_hi
    STA   __local_draw_sprite_opaque__3
    LDA   #>screen_row_addr_hi
-   STA   __local_draw_sprite_opaque__4
 .cond_end@1:
+   STA   __local_draw_sprite_opaque__4
    LDA   #$00
    STA   __local_draw_sprite_opaque__y
    LDX   __zpabi_draw_sprite_opaque__sprite_y

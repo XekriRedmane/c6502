@@ -52,14 +52,13 @@ check:
    BNE   .check@ssa_block@1
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@0
 .check@ssa_block@1:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@0:
+   STA   __local_check__fail_1
    TYA
    BMI   .sx_neg@0
    LDA   #$00
@@ -333,13 +332,12 @@ check:
    LDA   #$01
    STA   __local_check__3
    LDA   #$00
-   STA   __local_check__2
    BEQ   .and_end@10
 .and_false@9:
    LDA   #$00
    STA   __local_check__3
-   STA   __local_check__2
 .and_end@10:
+   STA   __local_check__2
    LDA   __local_check__v1
    STA   HARGS
    LDA   __local_check__11

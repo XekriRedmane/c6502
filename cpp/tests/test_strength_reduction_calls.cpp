@@ -1679,9 +1679,9 @@ TEST_CASE("tac_reduce_strength: test_strength_reduction.TestThreeTermByteMultipl
       "  Ret(Var(\"%6.1\"))\n"
       "])\n",
       "Function(\"prng\" true [] [\n"
-      "  Binary(LeftShift Var(\"st\") Constant(ConstInt(2)) Var(\"%2.1.lo1.sr0\"))\n"
-      "  Binary(LeftShift Var(\"%2.1.lo1.sr0\") Constant(ConstInt(4)) Var(\"%2.1.lo1.sr1\"))\n"
-      "  Binary(Add Var(\"%2.1.lo1.sr1\") Var(\"%2.1.lo1.sr0\") Var(\"%2.1.lo1.sr2\"))\n"
+      "  Binary(LeftShift Var(\"st\") Constant(ConstInt(4)) Var(\"%2.1.lo1.sr0\"))\n"
+      "  Binary(Add Var(\"%2.1.lo1.sr0\") Var(\"st\") Var(\"%2.1.lo1.sr1\"))\n"
+      "  Binary(LeftShift Var(\"%2.1.lo1.sr1\") Constant(ConstInt(2)) Var(\"%2.1.lo1.sr2\"))\n"
       "  Binary(Add Var(\"%2.1.lo1.sr2\") Var(\"st\") Var(\"%2.1.lo1\"))\n"
       "  Binary(Add Var(\"%2.1.lo1\") Constant(ConstUChar(83)) Var(\"st\"))\n"
       "  Binary(RightShift Var(\"st\") Constant(ConstUChar(1)) Var(\"%6.1\"))\n"

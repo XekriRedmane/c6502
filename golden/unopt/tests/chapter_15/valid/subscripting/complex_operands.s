@@ -1435,21 +1435,10 @@ subscript_function_result:
    STA   (FP),Y
    LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@26:
-   BCC   .mul_skip@27
-   CLC
-   ADC   #$02
-.mul_skip@27:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@26
+   JSR   umul8x8
    LDY   #$04
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$01
@@ -1485,21 +1474,10 @@ subscript_function_result:
    STA   (FP),Y
    LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@28:
-   BCC   .mul_skip@29
-   CLC
-   ADC   #$02
-.mul_skip@29:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@28
+   JSR   umul8x8
    LDY   #$0A
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$07
@@ -1530,16 +1508,16 @@ subscript_function_result:
    LDY   #$0E
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@30
+   BNE   .cmp_true@26
    DEY
    LDA   (FP),Y
    CMP   #$01
-   BNE   .cmp_true@30
+   BNE   .cmp_true@26
    LDA   #$00
-   JMP   .cmp_end@31
-.cmp_true@30:
+   JMP   .cmp_end@27
+.cmp_true@26:
    LDA   #$01
-.cmp_end@31:
+.cmp_end@27:
    LDY   #$0F
    STA   (FP),Y
    LDA   #$00
@@ -1683,17 +1661,17 @@ negate_subscript:
    STA   (FP),Y
    LDY   #$12
    CMP   (FP),Y
-   BNE   .cmp_true@33
+   BNE   .cmp_true@29
    LDY   #$07
    LDA   (FP),Y
    LDY   #$11
    CMP   (FP),Y
-   BNE   .cmp_true@33
+   BNE   .cmp_true@29
    LDA   #$00
-   JMP   .cmp_end@34
-.cmp_true@33:
+   JMP   .cmp_end@30
+.cmp_true@29:
    LDA   #$01
-.cmp_end@34:
+.cmp_end@30:
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
@@ -2071,21 +2049,10 @@ main:
    STA   (FP),Y
    LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@36:
-   BCC   .mul_skip@37
-   CLC
-   ADC   #$02
-.mul_skip@37:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@36
+   JSR   umul8x8
    LDY   #$1A
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1B

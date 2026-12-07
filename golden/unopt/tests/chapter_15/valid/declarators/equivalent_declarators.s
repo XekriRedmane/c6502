@@ -283,22 +283,13 @@ test_ptr_to_arr:
    INY
    LDA   (FP),Y
    STA   ptr_to_arr+1
-   LDA   #$00
+   LDA   #$24
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@6:
-   BCC   .mul_skip@7
-   CLC
-   ADC   #$24
-.mul_skip@7:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@6
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$04
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDA   ptr_to_arr
@@ -311,23 +302,13 @@ test_ptr_to_arr:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDA   #$02
+   LDA   #$0C
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@8:
-   BCC   .mul_skip@9
-   CLC
-   ADC   #$0C
-.mul_skip@9:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@8
+   LDA   #$02
+   JSR   umul8x8
    LDY   #$08
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$05
@@ -343,23 +324,13 @@ test_ptr_to_arr:
    ADC   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDA   #$04
+   LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@10:
-   BCC   .mul_skip@11
-   CLC
-   ADC   #$02
-.mul_skip@11:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@10
+   LDA   #$04
+   JSR   umul8x8
    LDY   #$0C
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$09
@@ -394,16 +365,16 @@ test_ptr_to_arr:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@12
+   BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
    CMP   #$64
-   BNE   .cmp_true@12
+   BNE   .cmp_true@6
    LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   JMP   .cmp_end@7
+.cmp_true@6:
    LDA   #$01
-.cmp_end@13:
+.cmp_end@7:
    LDY   #$11
    STA   (FP),Y
    LDA   #$00
@@ -502,9 +473,9 @@ test_array_of_pointers:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@15
+   BVC   .cmp_novf@9
    EOR   #$80
-.cmp_novf@15:
+.cmp_novf@9:
    ASL
    LDA   #$00
    ROL
@@ -615,22 +586,13 @@ test_array_of_pointers:
    LDA   array_of_pointers+5
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$02
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@16:
-   BCC   .mul_skip@17
-   CLC
-   ADC   #$02
-.mul_skip@17:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@16
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$10
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$0D
@@ -673,16 +635,16 @@ test_array_of_pointers:
    LDY   #$14
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@18
+   BNE   .cmp_true@10
    DEY
    LDA   (FP),Y
    CMP   #$0B
-   BNE   .cmp_true@18
+   BNE   .cmp_true@10
    LDA   #$00
-   JMP   .cmp_end@19
-.cmp_true@18:
+   JMP   .cmp_end@11
+.cmp_true@10:
    LDA   #$01
-.cmp_end@19:
+.cmp_end@11:
    LDY   #$15
    STA   (FP),Y
    LDA   #$00
@@ -732,9 +694,9 @@ test_array_of_pointers:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@21
+   BVC   .cmp_novf@13
    EOR   #$80
-.cmp_novf@21:
+.cmp_novf@13:
    ASL
    LDA   #$00
    ROL
@@ -768,22 +730,13 @@ test_array_of_pointers:
    LDA   array_of_pointers+1,X
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$02
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@22:
-   BCC   .mul_skip@23
-   CLC
-   ADC   #$02
-.mul_skip@23:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@22
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$20
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1D
@@ -814,16 +767,16 @@ test_array_of_pointers:
    LDY   #$24
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@24
+   BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
    CMP   #$0B
-   BNE   .cmp_true@24
+   BNE   .cmp_true@14
    LDA   #$00
-   JMP   .cmp_end@25
-.cmp_true@24:
+   JMP   .cmp_end@15
+.cmp_true@14:
    LDA   #$01
-.cmp_end@25:
+.cmp_end@15:
    LDY   #$25
    STA   (FP),Y
    LDA   #$00

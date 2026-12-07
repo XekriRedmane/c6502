@@ -33,25 +33,24 @@ __local_shop_buy_handler__2	EQU	$82
 __local_display_shop__1	EQU	$83
 __local_npc_move_ai__1	EQU	$83
 __local_shop_buy_handler__3	EQU	$83
-__local_display_shop__2	EQU	$84
+__local_display_shop__ev	EQU	$84
 __local_find_nearest_event__nearest_dist	EQU	$84
 __local_shop_buy_handler__4	EQU	$84
-__local_display_shop__ev	EQU	$85
+__local_display_shop__2	EQU	$85
 __local_evaluate_direction__0	EQU	$85
 __local_shop_buy_handler__5	EQU	$85
-__local_display_shop__3	EQU	$86
 __local_evaluate_direction__test_pos	EQU	$86
 __local_find_nearest_event__1	EQU	$86
+__local_show_item__0	EQU	$86
 __local_find_nearest_event__ev	EQU	$87
-__local_show_item__0	EQU	$87
+__local_show_item__1	EQU	$87
 __local_evaluate_direction__2	EQU	$88
 __local_find_nearest_event__2	EQU	$88
-__local_show_item__1	EQU	$88
+__local_show_item__2	EQU	$88
 __local_evaluate_direction__dir	EQU	$89
-__local_show_item__2	EQU	$89
-__local_show_item__3	EQU	$8A
+__local_show_item__3	EQU	$89
+__local_show_item__4	EQU	$8A
 __local_manhattan_distance__from	EQU	$8B
-__local_show_item__4	EQU	$8B
 __local_event_penalty__ev	EQU	$8C
 __local_manhattan_distance__pos	EQU	$8C
 __local_event_penalty__1	EQU	$8D
@@ -232,7 +231,7 @@ WAIT	EQU	$FCA8
 ; @zp-link-meta-begin
 ; def ai_choose_target params= locals=__local_ai_choose_target__mode,__local_ai_choose_target__best_strength,__local_ai_choose_target__0,__local_ai_choose_target__1 indirect=false in_cycle=false
 ; def browse_handler params= locals=__local_browse_handler__0 indirect=false in_cycle=false nz=true
-; def display_shop params=__zpabi_display_shop__ev_0,__zpabi_display_shop__ev_1 locals=__local_display_shop__0,__local_display_shop__1,__local_display_shop__2,__local_display_shop__ev,__local_display_shop__3 indirect=false in_cycle=false param_regs=A,X nz=true
+; def display_shop params=__zpabi_display_shop__ev_0,__zpabi_display_shop__ev_1 locals=__local_display_shop__0,__local_display_shop__1,__local_display_shop__ev,__local_display_shop__2 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def evaluate_direction params=__zpabi_evaluate_direction__dir,__zpabi_evaluate_direction__test_pos locals=__local_evaluate_direction__0,__local_evaluate_direction__test_pos,__local_evaluate_direction__1,__local_evaluate_direction__2,__local_evaluate_direction__dir,__local_evaluate_direction__3 indirect=false in_cycle=false param_regs=A,X
 ; def event_penalty params=__zpabi_event_penalty__ev_0,__zpabi_event_penalty__ev_1 locals=__local_event_penalty__0,__local_event_penalty__ev,__local_event_penalty__1 indirect=false in_cycle=false param_regs=A,X
 ; def find_nearest_event params= locals=__local_find_nearest_event__nearest_dist,__local_find_nearest_event__0,__local_find_nearest_event__1,__local_find_nearest_event__ev,__local_find_nearest_event__2 indirect=false in_cycle=false nz=true
@@ -1042,7 +1041,7 @@ display_shop:
    SUBROUTINE
 
    STA   __local_display_shop__ev
-   STX   __local_display_shop__3
+   STX   __local_display_shop__2
    LDA   CHAR_AI_MODE
    BEQ   .if_end@53
    LDA   #$00
@@ -1052,17 +1051,16 @@ display_shop:
    LDA   (__local_display_shop__ev),Y
    SEC
    SBC   #$D5
-   STA   __local_display_shop__2
-   ASL
-   ASL
-   ASL
    STA   __local_display_shop__1
    ASL
    ASL
    CLC
    ADC   __local_display_shop__1
+   ASL
+   ASL
+   ASL
    CLC
-   ADC   __local_display_shop__2
+   ADC   __local_display_shop__1
    CLC
    ADC   #<SHOP_TABLE
    STA   shop

@@ -1757,22 +1757,20 @@ test_array_of_struct_pointers:
    LDA   __local_test_array_of_struct_pointers__ptr_array_0
    CLC
    ADC   #$06
-   STA   __local_test_array_of_struct_pointers__2
+   STA   __local_test_array_of_struct_pointers__1
    LDA   __local_test_array_of_struct_pointers__ptr_array_1
    ADC   #$00
    STA   __local_test_array_of_struct_pointers__9
    LDA   __local_test_array_of_struct_pointers__i
    ASL
    ASL
-   STA   __local_test_array_of_struct_pointers__1
-   ASL
-   ASL
-   SEC
-   SBC   __local_test_array_of_struct_pointers__1
-   SEC
-   SBC   __local_test_array_of_struct_pointers__i
    CLC
-   ADC   __local_test_array_of_struct_pointers__2
+   ADC   __local_test_array_of_struct_pointers__i
+   ASL
+   CLC
+   ADC   __local_test_array_of_struct_pointers__i
+   CLC
+   ADC   __local_test_array_of_struct_pointers__1
    STA   __local_test_array_of_struct_pointers__8
    BCC   .carry_inc@1
    INC   __local_test_array_of_struct_pointers__9
@@ -1973,22 +1971,20 @@ test_array_of_struct_pointers:
    LDA   __local_test_array_of_struct_pointers__ptr_array_2
    CLC
    ADC   #$06
-   STA   __local_test_array_of_struct_pointers__2
+   STA   __local_test_array_of_struct_pointers__1
    LDA   __local_test_array_of_struct_pointers__ptr_array_3
    ADC   #$00
    STA   __local_test_array_of_struct_pointers__9
    LDA   __local_test_array_of_struct_pointers__i
    ASL
    ASL
-   STA   __local_test_array_of_struct_pointers__1
-   ASL
-   ASL
-   SEC
-   SBC   __local_test_array_of_struct_pointers__1
-   SEC
-   SBC   __local_test_array_of_struct_pointers__i
    CLC
-   ADC   __local_test_array_of_struct_pointers__2
+   ADC   __local_test_array_of_struct_pointers__i
+   ASL
+   CLC
+   ADC   __local_test_array_of_struct_pointers__i
+   CLC
+   ADC   __local_test_array_of_struct_pointers__1
    STA   __local_test_array_of_struct_pointers__8
    BCC   .carry_inc@2
    INC   __local_test_array_of_struct_pointers__9

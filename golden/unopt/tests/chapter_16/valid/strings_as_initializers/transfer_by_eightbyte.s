@@ -370,22 +370,13 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$0D
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@0:
-   BCC   .mul_skip@1
-   CLC
-   ADC   #$0D
-.mul_skip@1:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@0
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$41
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$42
@@ -477,23 +468,13 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$0D
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@2:
-   BCC   .mul_skip@3
-   CLC
-   ADC   #$0D
-.mul_skip@3:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@2
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$4B
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$4C
@@ -537,12 +518,12 @@ main:
    DEY
    LDA   (FP),Y
    CMP   #$7A
-   BNE   .cmp_true@4
+   BNE   .cmp_true@0
    LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
+   JMP   .cmp_end@1
+.cmp_true@0:
    LDA   #$01
-.cmp_end@5:
+.cmp_end@1:
    LDY   #$55
    STA   (FP),Y
    LDA   #$00
@@ -593,9 +574,9 @@ main:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@6
+   BVC   .cmp_novf@2
    EOR   #$80
-.cmp_novf@6:
+.cmp_novf@2:
    ASL
    LDA   #$00
    ROL
@@ -620,23 +601,13 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$0D
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@7:
-   BCC   .mul_skip@8
-   CLC
-   ADC   #$0D
-.mul_skip@8:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@7
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$5C
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$5D

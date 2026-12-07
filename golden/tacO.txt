@@ -98,7 +98,7 @@ end
 job examples/ali_baba/ai.c
 run ["c6502", "examples/ali_baba/ai.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 5177841df98f828478251a5d293090c3364ec685bbdbc49cd463609ff1ddba2a 89516
+file out.txt sha256 61f680149c82a5b710d0afb03997be3c3b738294937444a8aaa6cb399321db81 89512
 end
 job examples/ali_baba/combat.c
 run ["c6502", "examples/ali_baba/combat.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -163,7 +163,7 @@ end
 job examples/ali_baba/util.c
 run ["c6502", "examples/ali_baba/util.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 ba048c5bd5090b6be9c31e39aa9a8ddefd119a862d9cf4d70a5b31717b9a980c 50847
+file out.txt sha256 5c69a895d7f471320ac6c66fde9b38e51caec144493c329ef51ad9a36d77e090 50843
 end
 job examples/lode_runner/editor.c
 run ["c6502", "examples/lode_runner/editor.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -4163,7 +4163,7 @@ end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/nested_struct.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/nested_struct.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 575d8fa7c295faca19262e8d8ae40ce84c77b9e97c5e13c2e107bdd142e4e1f5 103849
+file out.txt sha256 3f00516ada72370439390994fa87ee73cfb73347a28bf2fea7d08b8a724077e5 103821
 end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/static_structs.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/static_structs.c", "--tac", "-O", "-o", "out.txt"]

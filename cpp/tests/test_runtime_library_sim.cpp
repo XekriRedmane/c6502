@@ -364,11 +364,57 @@ TEST_CASE("runtime_library sim: inline_str_arg and inline_str_ret") {
   CHECK(run_without_sim_helpers(exe).result == 3 + 4 * 300);
 }
 
+// Checks each expression of `exprs`, a 16-bit product of the bytes `x`
+// and `y`, against its C++ function on edge cases and random pairs of
+// bytes, and checks that the program links the helpers in `want` and no
+// others.
+static void check_byte_products(const std::vector<std::pair<std::string, Fn>>& exprs,
+                         const std::set<std::string>& want) {
+  c6502::py_random::Random rng("umul8x8");
+  const std::vector<Int> xs = U8.values(rng, kN);
+  std::vector<Int> ys = U8.values(rng, kN);
+  std::reverse(ys.begin(), ys.end());
+  std::vector<std::string> xl, yl;
+  for (std::size_t k = 0; k < kN; ++k) {
+    xl.push_back(c6502::asdl::int_to_string(xs[k]));
+    yl.push_back(c6502::asdl::int_to_string(ys[k]));
+  }
+  std::string src = "#include <stdint.h>\nuint8_t xs[24] = {" + join(xl) + "};\nuint8_t ys[24] = {" +
+                    join(yl) + "};\n";
+  std::string body;
+  for (std::size_t k = 0; k < exprs.size(); ++k) {
+    src += "uint16_t out" + std::to_string(k) + "[24];\n";
+    body += " out" + std::to_string(k) + "[i] = " + exprs[k].first + ";";
+  }
+  src += "int main(void) {\n    for (uint8_t i = 0; i < 24; i++) {\n"
+         "        uint8_t x = xs[i]; uint8_t y = ys[i];" + body + "\n    }\n    return 0;\n}\n";
+  const Exe exe = build(src);
+  CHECK(keys(own_helpers(exe.elf)) == want);
+  const Ran ran = run_without_sim_helpers(exe);
+  for (std::size_t k = 0; k < exprs.size(); ++k) {
+    const std::vector<Int> got = read(ran, "out" + std::to_string(k), U16, kN);
+    for (std::size_t i = 0; i < kN; ++i) {
+      CHECK_MESSAGE(got[i] == U16.wrap(exprs[k].second(xs[i], ys[i])),
+                    exprs[k].first << " at x=" << c6502::asdl::int_to_string(xs[i])
+                                   << " y=" << c6502::asdl::int_to_string(ys[i]));
+    }
+  }
+}
+
+// A unit with two products of bytes calls `umul8x8` for both, one of
+// them by a constant that strength reduction leaves, and a unit with
+// one keeps the loop inline and links no helper.
+TEST_CASE("runtime_library sim: umul8x8") {
+  check_byte_products({{"x * y", kMul}, {"(uint8_t)(x ^ 0x5A) * 200", [](Int x, Int) { return (x ^ 0x5A) * 200; }}},
+                      {"umul8x8"});
+  check_byte_products({{"x * y", kMul}}, {});
+}
+
 TEST_CASE("runtime_library sim: every helper is tested") {
   const std::set<std::string> tested = {"mul8",      "udivmod8",  "sdivmod8", "asl8",  "lsr8",  "asr8",  "mul16",
                                         "udivmod16", "sdivmod16", "asl16",    "lsr16", "asr16", "mul32", "udivmod32",
                                         "sdivmod32", "asl32",     "lsr32",    "asr32", "bin16_to_bcd",
-                                        "inline_str_arg", "inline_str_ret"};
+                                        "inline_str_arg", "inline_str_ret", "umul8x8"};
   for (const std::string& name : helper_names()) CHECK_MESSAGE(tested.count(name) == 1, name);
 }
 

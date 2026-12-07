@@ -1001,22 +1001,13 @@ test_nested_auto_with_null_byte:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$04
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@28:
-   BCC   .mul_skip@29
-   CLC
-   ADC   #$04
-.mul_skip@29:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@28
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$1A
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1B
@@ -1032,22 +1023,13 @@ test_nested_auto_with_null_byte:
    ADC   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$02
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@30:
-   BCC   .mul_skip@31
-   CLC
-   ADC   #$02
-.mul_skip@31:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@30
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$20
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1D
@@ -1091,12 +1073,12 @@ test_nested_auto_with_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$61
-   BEQ   .cmp_true@32
+   BEQ   .cmp_true@28
    LDA   #$00
-   JMP   .cmp_end@33
-.cmp_true@32:
+   JMP   .cmp_end@29
+.cmp_true@28:
    LDA   #$01
-.cmp_end@33:
+.cmp_end@29:
    LDY   #$28
    STA   (FP),Y
    LDA   #$00
@@ -1118,22 +1100,13 @@ test_nested_auto_with_null_byte:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$04
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@34:
-   BCC   .mul_skip@35
-   CLC
-   ADC   #$04
-.mul_skip@35:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@34
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$2B
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$2C
@@ -1149,22 +1122,13 @@ test_nested_auto_with_null_byte:
    ADC   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$02
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@36:
-   BCC   .mul_skip@37
-   CLC
-   ADC   #$02
-.mul_skip@37:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@36
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$31
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$2E
@@ -1209,12 +1173,12 @@ test_nested_auto_with_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$00
-   BEQ   .cmp_true@38
+   BEQ   .cmp_true@30
    LDA   #$00
-   JMP   .cmp_end@39
-.cmp_true@38:
+   JMP   .cmp_end@31
+.cmp_true@30:
    LDA   #$01
-.cmp_end@39:
+.cmp_end@31:
    LDY   #$39
    STA   (FP),Y
    LDA   #$00
@@ -1255,22 +1219,13 @@ test_nested_auto_with_null_byte:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$04
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@40:
-   BCC   .mul_skip@41
-   CLC
-   ADC   #$04
-.mul_skip@41:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@40
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$3E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$3F
@@ -1286,23 +1241,13 @@ test_nested_auto_with_null_byte:
    ADC   (FP),Y
    LDY   #$42
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@42:
-   BCC   .mul_skip@43
-   CLC
-   ADC   #$02
-.mul_skip@43:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@42
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$44
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$41
@@ -1346,12 +1291,12 @@ test_nested_auto_with_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$62
-   BEQ   .cmp_true@44
+   BEQ   .cmp_true@32
    LDA   #$00
-   JMP   .cmp_end@45
-.cmp_true@44:
+   JMP   .cmp_end@33
+.cmp_true@32:
    LDA   #$01
-.cmp_end@45:
+.cmp_end@33:
    LDY   #$4C
    STA   (FP),Y
    LDA   #$00
@@ -1392,22 +1337,13 @@ test_nested_auto_with_null_byte:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$04
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@46:
-   BCC   .mul_skip@47
-   CLC
-   ADC   #$04
-.mul_skip@47:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@46
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$51
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$52
@@ -1423,23 +1359,13 @@ test_nested_auto_with_null_byte:
    ADC   (FP),Y
    LDY   #$55
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@48:
-   BCC   .mul_skip@49
-   CLC
-   ADC   #$02
-.mul_skip@49:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@48
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$57
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$54
@@ -1484,12 +1410,12 @@ test_nested_auto_with_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$00
-   BEQ   .cmp_true@50
+   BEQ   .cmp_true@34
    LDA   #$00
-   JMP   .cmp_end@51
-.cmp_true@50:
+   JMP   .cmp_end@35
+.cmp_true@34:
    LDA   #$01
-.cmp_end@51:
+.cmp_end@35:
    LDY   #$5F
    STA   (FP),Y
    LDA   #$00
@@ -1530,23 +1456,13 @@ test_nested_auto_with_null_byte:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@52:
-   BCC   .mul_skip@53
-   CLC
-   ADC   #$04
-.mul_skip@53:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@52
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$64
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$65
@@ -1562,22 +1478,13 @@ test_nested_auto_with_null_byte:
    ADC   (FP),Y
    LDY   #$68
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$02
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@54:
-   BCC   .mul_skip@55
-   CLC
-   ADC   #$02
-.mul_skip@55:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@54
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$6A
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$67
@@ -1621,12 +1528,12 @@ test_nested_auto_with_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$63
-   BEQ   .cmp_true@56
+   BEQ   .cmp_true@36
    LDA   #$00
-   JMP   .cmp_end@57
-.cmp_true@56:
+   JMP   .cmp_end@37
+.cmp_true@36:
    LDA   #$01
-.cmp_end@57:
+.cmp_end@37:
    LDY   #$72
    STA   (FP),Y
    LDA   #$00
@@ -1667,23 +1574,13 @@ test_nested_auto_with_null_byte:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@58:
-   BCC   .mul_skip@59
-   CLC
-   ADC   #$04
-.mul_skip@59:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@58
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$77
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$78
@@ -1699,22 +1596,13 @@ test_nested_auto_with_null_byte:
    ADC   (FP),Y
    LDY   #$7B
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$02
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@60:
-   BCC   .mul_skip@61
-   CLC
-   ADC   #$02
-.mul_skip@61:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@60
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$7D
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$7A
@@ -1759,12 +1647,12 @@ test_nested_auto_with_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$00
-   BEQ   .cmp_true@62
+   BEQ   .cmp_true@38
    LDA   #$00
-   JMP   .cmp_end@63
-.cmp_true@62:
+   JMP   .cmp_end@39
+.cmp_true@38:
    LDA   #$01
-.cmp_end@63:
+.cmp_end@39:
    LDY   #$85
    STA   (FP),Y
    LDA   #$00
@@ -1805,23 +1693,13 @@ test_nested_auto_with_null_byte:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@64:
-   BCC   .mul_skip@65
-   CLC
-   ADC   #$04
-.mul_skip@65:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@64
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$8A
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$8B
@@ -1837,23 +1715,13 @@ test_nested_auto_with_null_byte:
    ADC   (FP),Y
    LDY   #$8E
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@66:
-   BCC   .mul_skip@67
-   CLC
-   ADC   #$02
-.mul_skip@67:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@66
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$90
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$8D
@@ -1897,12 +1765,12 @@ test_nested_auto_with_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$64
-   BEQ   .cmp_true@68
+   BEQ   .cmp_true@40
    LDA   #$00
-   JMP   .cmp_end@69
-.cmp_true@68:
+   JMP   .cmp_end@41
+.cmp_true@40:
    LDA   #$01
-.cmp_end@69:
+.cmp_end@41:
    LDY   #$98
    STA   (FP),Y
    LDA   #$00
@@ -1943,23 +1811,13 @@ test_nested_auto_with_null_byte:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@70:
-   BCC   .mul_skip@71
-   CLC
-   ADC   #$04
-.mul_skip@71:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@70
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$9D
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$9E
@@ -1975,23 +1833,13 @@ test_nested_auto_with_null_byte:
    ADC   (FP),Y
    LDY   #$A1
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@72:
-   BCC   .mul_skip@73
-   CLC
-   ADC   #$02
-.mul_skip@73:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@72
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$A3
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$A0
@@ -2035,12 +1883,12 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@74
+   BEQ   .cmp_true@42
    LDA   #$00
-   JMP   .cmp_end@75
-.cmp_true@74:
+   JMP   .cmp_end@43
+.cmp_true@42:
    LDA   #$01
-.cmp_end@75:
+.cmp_end@43:
    LDY   #$AB
    STA   (FP),Y
    LDA   #$00
@@ -2126,12 +1974,12 @@ test_flat_static_without_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$61
-   BEQ   .cmp_true@76
+   BEQ   .cmp_true@44
    LDA   #$00
-   JMP   .cmp_end@77
-.cmp_true@76:
+   JMP   .cmp_end@45
+.cmp_true@44:
    LDA   #$01
-.cmp_end@77:
+.cmp_end@45:
    LDY   #$04
    STA   (FP),Y
    LDA   #$00
@@ -2153,12 +2001,12 @@ test_flat_static_without_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$62
-   BEQ   .cmp_true@78
+   BEQ   .cmp_true@46
    LDA   #$00
-   JMP   .cmp_end@79
-.cmp_true@78:
+   JMP   .cmp_end@47
+.cmp_true@46:
    LDA   #$01
-.cmp_end@79:
+.cmp_end@47:
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
@@ -2199,12 +2047,12 @@ test_flat_static_without_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$63
-   BEQ   .cmp_true@80
+   BEQ   .cmp_true@48
    LDA   #$00
-   JMP   .cmp_end@81
-.cmp_true@80:
+   JMP   .cmp_end@49
+.cmp_true@48:
    LDA   #$01
-.cmp_end@81:
+.cmp_end@49:
    LDY   #$10
    STA   (FP),Y
    LDA   #$00
@@ -2245,12 +2093,12 @@ test_flat_static_without_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$64
-   BEQ   .cmp_true@82
+   BEQ   .cmp_true@50
    LDA   #$00
-   JMP   .cmp_end@83
-.cmp_true@82:
+   JMP   .cmp_end@51
+.cmp_true@50:
    LDA   #$01
-.cmp_end@83:
+.cmp_end@51:
    LDY   #$17
    STA   (FP),Y
    LDA   #$00
@@ -2345,22 +2193,13 @@ test_nested_static_without_null_byte:
    LDA   #>nested
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$03
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@84:
-   BCC   .mul_skip@85
-   CLC
-   ADC   #$03
-.mul_skip@85:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@84
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$08
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$05
@@ -2390,23 +2229,13 @@ test_nested_static_without_null_byte:
    LDA   #>nested
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$03
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@86:
-   BCC   .mul_skip@87
-   CLC
-   ADC   #$03
-.mul_skip@87:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@86
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$10
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$0D
@@ -2436,23 +2265,13 @@ test_nested_static_without_null_byte:
    LDA   #>nested
    INY
    STA   (FP),Y
-   LDA   #$02
+   LDA   #$03
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@88:
-   BCC   .mul_skip@89
-   CLC
-   ADC   #$03
-.mul_skip@89:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@88
+   LDA   #$02
+   JSR   umul8x8
    LDY   #$18
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$15
@@ -2692,12 +2511,12 @@ test_nested_static_without_null_byte:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@90
+   BEQ   .lnot_true@52
    LDA   #$00
-   JMP   .lnot_end@91
-.lnot_true@90:
+   JMP   .lnot_end@53
+.lnot_true@52:
    LDA   #$01
-.lnot_end@91:
+.lnot_end@53:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -2883,13 +2702,13 @@ test_flat_auto_without_null_byte:
    LDA   (FP),Y
    LDY   #$15
    CMP   (FP),Y
-   BEQ   .cmp_true@92
+   BEQ   .cmp_true@54
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@93
-.cmp_true@92:
+   JMP   .cmp_end@55
+.cmp_true@54:
    LDA   #$01
-.cmp_end@93:
+.cmp_end@55:
    LDY   #$17
    STA   (FP),Y
    LDA   #$00
@@ -2918,13 +2737,13 @@ test_flat_auto_without_null_byte:
    LDA   (FP),Y
    LDY   #$19
    CMP   (FP),Y
-   BEQ   .cmp_true@95
+   BEQ   .cmp_true@57
 .thread@1:
    LDA   #$00
-   JMP   .cmp_end@96
-.cmp_true@95:
+   JMP   .cmp_end@58
+.cmp_true@57:
    LDA   #$01
-.cmp_end@96:
+.cmp_end@58:
    LDY   #$1B
    STA   (FP),Y
    LDA   #$00
@@ -2991,12 +2810,12 @@ test_flat_auto_without_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$61
-   BEQ   .cmp_true@98
+   BEQ   .cmp_true@60
    LDA   #$00
-   JMP   .cmp_end@99
-.cmp_true@98:
+   JMP   .cmp_end@61
+.cmp_true@60:
    LDA   #$01
-.cmp_end@99:
+.cmp_end@61:
    LDY   #$26
    STA   (FP),Y
    LDA   #$00
@@ -3064,12 +2883,12 @@ test_flat_auto_without_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$62
-   BEQ   .cmp_true@100
+   BEQ   .cmp_true@62
    LDA   #$00
-   JMP   .cmp_end@101
-.cmp_true@100:
+   JMP   .cmp_end@63
+.cmp_true@62:
    LDA   #$01
-.cmp_end@101:
+.cmp_end@63:
    LDY   #$31
    STA   (FP),Y
    LDA   #$00
@@ -3137,12 +2956,12 @@ test_flat_auto_without_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$63
-   BEQ   .cmp_true@102
+   BEQ   .cmp_true@64
    LDA   #$00
-   JMP   .cmp_end@103
-.cmp_true@102:
+   JMP   .cmp_end@65
+.cmp_true@64:
    LDA   #$01
-.cmp_end@103:
+.cmp_end@65:
    LDY   #$3C
    STA   (FP),Y
    LDA   #$00
@@ -3210,12 +3029,12 @@ test_flat_auto_without_null_byte:
    DEY
    LDA   (FP),Y
    CMP   #$64
-   BEQ   .cmp_true@104
+   BEQ   .cmp_true@66
    LDA   #$00
-   JMP   .cmp_end@105
-.cmp_true@104:
+   JMP   .cmp_end@67
+.cmp_true@66:
    LDA   #$01
-.cmp_end@105:
+.cmp_end@67:
    LDY   #$47
    STA   (FP),Y
    LDA   #$00
@@ -3494,22 +3313,13 @@ test_nested_auto_without_null_byte:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$03
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@106:
-   BCC   .mul_skip@107
-   CLC
-   ADC   #$03
-.mul_skip@107:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@106
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$21
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$22
@@ -3542,23 +3352,13 @@ test_nested_auto_without_null_byte:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$03
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@108:
-   BCC   .mul_skip@109
-   CLC
-   ADC   #$03
-.mul_skip@109:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@108
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$29
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$2A
@@ -3591,23 +3391,13 @@ test_nested_auto_without_null_byte:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$02
+   LDA   #$03
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@110:
-   BCC   .mul_skip@111
-   CLC
-   ADC   #$03
-.mul_skip@111:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@110
+   LDA   #$02
+   JSR   umul8x8
    LDY   #$31
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$32
@@ -3847,12 +3637,12 @@ test_nested_auto_without_null_byte:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@112
+   BEQ   .lnot_true@68
    LDA   #$00
-   JMP   .lnot_end@113
-.lnot_true@112:
+   JMP   .lnot_end@69
+.lnot_true@68:
    LDA   #$01
-.lnot_end@113:
+.lnot_end@69:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -3918,12 +3708,12 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@114
+   BEQ   .lnot_true@70
    LDA   #$00
-   JMP   .lnot_end@115
-.lnot_true@114:
+   JMP   .lnot_end@71
+.lnot_true@70:
    LDA   #$01
-.lnot_end@115:
+.lnot_end@71:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -3971,12 +3761,12 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@116
+   BEQ   .lnot_true@72
    LDA   #$00
-   JMP   .lnot_end@117
-.lnot_true@116:
+   JMP   .lnot_end@73
+.lnot_true@72:
    LDA   #$01
-.lnot_end@117:
+.lnot_end@73:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -4024,12 +3814,12 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@118
+   BEQ   .lnot_true@74
    LDA   #$00
-   JMP   .lnot_end@119
-.lnot_true@118:
+   JMP   .lnot_end@75
+.lnot_true@74:
    LDA   #$01
-.lnot_end@119:
+.lnot_end@75:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -4077,12 +3867,12 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@120
+   BEQ   .lnot_true@76
    LDA   #$00
-   JMP   .lnot_end@121
-.lnot_true@120:
+   JMP   .lnot_end@77
+.lnot_true@76:
    LDA   #$01
-.lnot_end@121:
+.lnot_end@77:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -4130,12 +3920,12 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@122
+   BEQ   .lnot_true@78
    LDA   #$00
-   JMP   .lnot_end@123
-.lnot_true@122:
+   JMP   .lnot_end@79
+.lnot_true@78:
    LDA   #$01
-.lnot_end@123:
+.lnot_end@79:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -4183,12 +3973,12 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@124
+   BEQ   .lnot_true@80
    LDA   #$00
-   JMP   .lnot_end@125
-.lnot_true@124:
+   JMP   .lnot_end@81
+.lnot_true@80:
    LDA   #$01
-.lnot_end@125:
+.lnot_end@81:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -4236,12 +4026,12 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@126
+   BEQ   .lnot_true@82
    LDA   #$00
-   JMP   .lnot_end@127
-.lnot_true@126:
+   JMP   .lnot_end@83
+.lnot_true@82:
    LDA   #$01
-.lnot_end@127:
+.lnot_end@83:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -4289,12 +4079,12 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@128
+   BEQ   .lnot_true@84
    LDA   #$00
-   JMP   .lnot_end@129
-.lnot_true@128:
+   JMP   .lnot_end@85
+.lnot_true@84:
    LDA   #$01
-.lnot_end@129:
+.lnot_end@85:
    INY
    STA   (FP),Y
    LDA   #$00

@@ -178,23 +178,13 @@ int_array:
    LDA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   LDA   #$05
+   LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@0:
-   BCC   .mul_skip@1
-   CLC
-   ADC   #$02
-.mul_skip@1:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@0
+   LDA   #$05
+   JSR   umul8x8
    LDY   #$1E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1B
@@ -233,16 +223,16 @@ int_array:
    LDY   #$22
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@2
+   BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
    CMP   #$06
-   BNE   .cmp_true@2
+   BNE   .cmp_true@0
    LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   JMP   .cmp_end@1
+.cmp_true@0:
    LDA   #$01
-.cmp_end@3:
+.cmp_end@1:
    LDY   #$23
    STA   (FP),Y
    LDA   #$00
@@ -280,22 +270,13 @@ int_array:
    PLA
    RTS
 .if_end@0:
-   LDA   #$00
+   LDA   #$02
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@5:
-   BCC   .mul_skip@6
-   CLC
-   ADC   #$02
-.mul_skip@6:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@5
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$26
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1B
@@ -326,16 +307,16 @@ int_array:
    LDY   #$2A
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@7
+   BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
    CMP   #$06
-   BNE   .cmp_true@7
+   BNE   .cmp_true@3
    LDA   #$00
-   JMP   .cmp_end@8
-.cmp_true@7:
+   JMP   .cmp_end@4
+.cmp_true@3:
    LDA   #$01
-.cmp_end@8:
+.cmp_end@4:
    LDY   #$2B
    STA   (FP),Y
    LDA   #$00
@@ -382,23 +363,13 @@ int_array:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$05
+   LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@10:
-   BCC   .mul_skip@11
-   CLC
-   ADC   #$02
-.mul_skip@11:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@10
+   LDA   #$05
+   JSR   umul8x8
    LDY   #$2E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$2F
@@ -418,17 +389,17 @@ int_array:
    LDA   (FP),Y
    LDY   #$32
    CMP   (FP),Y
-   BNE   .cmp_true@12
+   BNE   .cmp_true@6
    LDY   #$1B
    LDA   (FP),Y
    LDY   #$31
    CMP   (FP),Y
-   BNE   .cmp_true@12
+   BNE   .cmp_true@6
    LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   JMP   .cmp_end@7
+.cmp_true@6:
    LDA   #$01
-.cmp_end@13:
+.cmp_end@7:
    LDY   #$33
    STA   (FP),Y
    LDA   #$00
@@ -466,23 +437,13 @@ int_array:
    PLA
    RTS
 .if_end@2:
-   LDA   #$03
+   LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@15:
-   BCC   .mul_skip@16
-   CLC
-   ADC   #$02
-.mul_skip@16:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@15
+   LDA   #$03
+   JSR   umul8x8
    LDY   #$36
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1B
@@ -521,16 +482,16 @@ int_array:
    LDY   #$3A
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@17
+   BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
    CMP   #$03
-   BNE   .cmp_true@17
+   BNE   .cmp_true@9
    LDA   #$00
-   JMP   .cmp_end@18
-.cmp_true@17:
+   JMP   .cmp_end@10
+.cmp_true@9:
    LDA   #$01
-.cmp_end@18:
+.cmp_end@10:
    LDY   #$3B
    STA   (FP),Y
    LDA   #$00
@@ -568,22 +529,13 @@ int_array:
    PLA
    RTS
 .if_end@3:
-   LDA   #$00
+   LDA   #$02
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@20:
-   BCC   .mul_skip@21
-   CLC
-   ADC   #$02
-.mul_skip@21:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@20
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$3E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1B
@@ -614,16 +566,16 @@ int_array:
    LDY   #$42
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@22
+   BNE   .cmp_true@12
    DEY
    LDA   (FP),Y
    CMP   #$03
-   BNE   .cmp_true@22
+   BNE   .cmp_true@12
    LDA   #$00
-   JMP   .cmp_end@23
-.cmp_true@22:
+   JMP   .cmp_end@13
+.cmp_true@12:
    LDA   #$01
-.cmp_end@23:
+.cmp_end@13:
    LDY   #$43
    STA   (FP),Y
    LDA   #$00
@@ -672,21 +624,10 @@ int_array:
    STA   (FP),Y
    LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@25:
-   BCC   .mul_skip@26
-   CLC
-   ADC   #$02
-.mul_skip@26:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@25
+   JSR   umul8x8
    LDY   #$46
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$47
@@ -706,17 +647,17 @@ int_array:
    LDA   (FP),Y
    LDY   #$4A
    CMP   (FP),Y
-   BNE   .cmp_true@27
+   BNE   .cmp_true@15
    LDY   #$1B
    LDA   (FP),Y
    LDY   #$49
    CMP   (FP),Y
-   BNE   .cmp_true@27
+   BNE   .cmp_true@15
    LDA   #$00
-   JMP   .cmp_end@28
-.cmp_true@27:
+   JMP   .cmp_end@16
+.cmp_true@15:
    LDA   #$01
-.cmp_end@28:
+.cmp_end@16:
    LDY   #$4B
    STA   (FP),Y
    LDA   #$00
@@ -810,23 +751,13 @@ int_array:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$05
+   LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@30:
-   BCC   .mul_skip@31
-   CLC
-   ADC   #$02
-.mul_skip@31:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@30
+   LDA   #$05
+   JSR   umul8x8
    LDY   #$54
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$55
@@ -846,17 +777,17 @@ int_array:
    LDA   (FP),Y
    LDY   #$58
    CMP   (FP),Y
-   BNE   .cmp_true@32
+   BNE   .cmp_true@18
    LDY   #$51
    LDA   (FP),Y
    LDY   #$57
    CMP   (FP),Y
-   BNE   .cmp_true@32
+   BNE   .cmp_true@18
    LDA   #$00
-   JMP   .cmp_end@33
-.cmp_true@32:
+   JMP   .cmp_end@19
+.cmp_true@18:
    LDA   #$01
-.cmp_end@33:
+.cmp_end@19:
    LDY   #$59
    STA   (FP),Y
    LDA   #$00
@@ -909,16 +840,16 @@ int_array:
    LDY   #$5C
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@35
+   BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
    CMP   #$06
-   BNE   .cmp_true@35
+   BNE   .cmp_true@21
    LDA   #$00
-   JMP   .cmp_end@36
-.cmp_true@35:
+   JMP   .cmp_end@22
+.cmp_true@21:
    LDA   #$01
-.cmp_end@36:
+.cmp_end@22:
    LDY   #$5D
    STA   (FP),Y
    LDA   #$00
@@ -963,12 +894,12 @@ int_array:
    INY
    STA   (FP),Y
    LDA   i+1
-   BMI   .sx_neg@38
+   BMI   .sx_neg@24
    LDA   #$00
-   JMP   .sx_done@39
-.sx_neg@38:
+   JMP   .sx_done@25
+.sx_neg@24:
    LDA   #$FF
-.sx_done@39:
+.sx_done@25:
    INY
    STA   (FP),Y
    INY
@@ -1051,21 +982,10 @@ int_array:
    STA   (FP),Y
    LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@40:
-   BCC   .mul_skip@41
-   CLC
-   ADC   #$02
-.mul_skip@41:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@40
+   JSR   umul8x8
    LDY   #$6E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$6F
@@ -1085,17 +1005,17 @@ int_array:
    LDA   (FP),Y
    LDY   #$72
    CMP   (FP),Y
-   BNE   .cmp_true@42
+   BNE   .cmp_true@26
    LDY   #$6B
    LDA   (FP),Y
    LDY   #$71
    CMP   (FP),Y
-   BNE   .cmp_true@42
+   BNE   .cmp_true@26
    LDA   #$00
-   JMP   .cmp_end@43
-.cmp_true@42:
+   JMP   .cmp_end@27
+.cmp_true@26:
    LDA   #$01
-.cmp_end@43:
+.cmp_end@27:
    LDY   #$73
    STA   (FP),Y
    LDA   #$00
@@ -1148,16 +1068,16 @@ int_array:
    LDY   #$76
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@45
+   BNE   .cmp_true@29
    DEY
    LDA   (FP),Y
    CMP   #$03
-   BNE   .cmp_true@45
+   BNE   .cmp_true@29
    LDA   #$00
-   JMP   .cmp_end@46
-.cmp_true@45:
+   JMP   .cmp_end@30
+.cmp_true@29:
    LDA   #$01
-.cmp_end@46:
+.cmp_end@30:
    LDY   #$77
    STA   (FP),Y
    LDA   #$00
@@ -1310,23 +1230,13 @@ int_array:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$03
+   LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@48:
-   BCC   .mul_skip@49
-   CLC
-   ADC   #$02
-.mul_skip@49:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@48
+   LDA   #$03
+   JSR   umul8x8
    LDY   #$90
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$91
@@ -1346,17 +1256,17 @@ int_array:
    LDA   (FP),Y
    LDY   #$94
    CMP   (FP),Y
-   BNE   .cmp_true@50
+   BNE   .cmp_true@32
    LDY   #$8D
    LDA   (FP),Y
    LDY   #$93
    CMP   (FP),Y
-   BNE   .cmp_true@50
+   BNE   .cmp_true@32
    LDA   #$00
-   JMP   .cmp_end@51
-.cmp_true@50:
+   JMP   .cmp_end@33
+.cmp_true@32:
    LDA   #$01
-.cmp_end@51:
+.cmp_end@33:
    LDY   #$95
    STA   (FP),Y
    LDA   #$00
@@ -1409,16 +1319,16 @@ int_array:
    LDY   #$98
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@53
+   BNE   .cmp_true@35
    DEY
    LDA   (FP),Y
    CMP   #$04
-   BNE   .cmp_true@53
+   BNE   .cmp_true@35
    LDA   #$00
-   JMP   .cmp_end@54
-.cmp_true@53:
+   JMP   .cmp_end@36
+.cmp_true@35:
    LDA   #$01
-.cmp_end@54:
+.cmp_end@36:
    LDY   #$99
    STA   (FP),Y
    LDA   #$00
@@ -1519,23 +1429,13 @@ double_array:
    LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDA   #$05
+   LDA   #$08
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@56:
-   BCC   .mul_skip@57
-   CLC
-   ADC   #$08
-.mul_skip@57:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@56
+   LDA   #$05
+   JSR   umul8x8
    LDY   #$06
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$03
@@ -1598,34 +1498,34 @@ double_array:
    LDY   #$10
    STA   (FP),Y
    CMP   #$40
-   BNE   .cmp_true@58
+   BNE   .cmp_true@38
    DEY
    LDA   (FP),Y
    CMP   #$18
-   BNE   .cmp_true@58
+   BNE   .cmp_true@38
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@58
+   BNE   .cmp_true@38
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@58
+   BNE   .cmp_true@38
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@58
+   BNE   .cmp_true@38
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@58
+   BNE   .cmp_true@38
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@58
+   BNE   .cmp_true@38
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@58
+   BNE   .cmp_true@38
    LDA   #$00
-   JMP   .cmp_end@59
-.cmp_true@58:
+   JMP   .cmp_end@39
+.cmp_true@38:
    LDA   #$01
-.cmp_end@59:
+.cmp_end@39:
    LDY   #$11
    STA   (FP),Y
    LDA   #$00
@@ -1663,22 +1563,13 @@ double_array:
    PLA
    RTS
 .if_end@12:
-   LDA   #$00
+   LDA   #$08
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@61:
-   BCC   .mul_skip@62
-   CLC
-   ADC   #$08
-.mul_skip@62:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@61
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$14
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$03
@@ -1733,34 +1624,34 @@ double_array:
    LDY   #$1E
    STA   (FP),Y
    CMP   #$40
-   BNE   .cmp_true@63
+   BNE   .cmp_true@41
    DEY
    LDA   (FP),Y
    CMP   #$18
-   BNE   .cmp_true@63
+   BNE   .cmp_true@41
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@63
+   BNE   .cmp_true@41
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@63
+   BNE   .cmp_true@41
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@63
+   BNE   .cmp_true@41
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@63
+   BNE   .cmp_true@41
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@63
+   BNE   .cmp_true@41
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@63
+   BNE   .cmp_true@41
    LDA   #$00
-   JMP   .cmp_end@64
-.cmp_true@63:
+   JMP   .cmp_end@42
+.cmp_true@41:
    LDA   #$01
-.cmp_end@64:
+.cmp_end@42:
    LDY   #$1F
    STA   (FP),Y
    LDA   #$00
@@ -1804,23 +1695,13 @@ double_array:
    LDA   #>@3.arr
    INY
    STA   (FP),Y
-   LDA   #$05
+   LDA   #$08
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@66:
-   BCC   .mul_skip@67
-   CLC
-   ADC   #$08
-.mul_skip@67:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@66
+   LDA   #$05
+   JSR   umul8x8
    LDY   #$24
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$21
@@ -1840,17 +1721,17 @@ double_array:
    LDA   (FP),Y
    LDY   #$26
    CMP   (FP),Y
-   BNE   .cmp_true@68
+   BNE   .cmp_true@44
    LDY   #$03
    LDA   (FP),Y
    LDY   #$25
    CMP   (FP),Y
-   BNE   .cmp_true@68
+   BNE   .cmp_true@44
    LDA   #$00
-   JMP   .cmp_end@69
-.cmp_true@68:
+   JMP   .cmp_end@45
+.cmp_true@44:
    LDA   #$01
-.cmp_end@69:
+.cmp_end@45:
    LDY   #$27
    STA   (FP),Y
    LDA   #$00
@@ -1888,23 +1769,13 @@ double_array:
    PLA
    RTS
 .if_end@14:
-   LDA   #$03
+   LDA   #$08
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@71:
-   BCC   .mul_skip@72
-   CLC
-   ADC   #$08
-.mul_skip@72:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@71
+   LDA   #$03
+   JSR   umul8x8
    LDY   #$2A
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$03
@@ -1967,34 +1838,34 @@ double_array:
    LDY   #$34
    STA   (FP),Y
    CMP   #$40
-   BNE   .cmp_true@73
+   BNE   .cmp_true@47
    DEY
    LDA   (FP),Y
    CMP   #$08
-   BNE   .cmp_true@73
+   BNE   .cmp_true@47
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@73
+   BNE   .cmp_true@47
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@73
+   BNE   .cmp_true@47
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@73
+   BNE   .cmp_true@47
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@73
+   BNE   .cmp_true@47
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@73
+   BNE   .cmp_true@47
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@73
+   BNE   .cmp_true@47
    LDA   #$00
-   JMP   .cmp_end@74
-.cmp_true@73:
+   JMP   .cmp_end@48
+.cmp_true@47:
    LDA   #$01
-.cmp_end@74:
+.cmp_end@48:
    LDY   #$35
    STA   (FP),Y
    LDA   #$00
@@ -2032,22 +1903,13 @@ double_array:
    PLA
    RTS
 .if_end@15:
-   LDA   #$00
+   LDA   #$08
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@76:
-   BCC   .mul_skip@77
-   CLC
-   ADC   #$08
-.mul_skip@77:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@76
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$38
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$03
@@ -2102,34 +1964,34 @@ double_array:
    LDY   #$42
    STA   (FP),Y
    CMP   #$40
-   BNE   .cmp_true@78
+   BNE   .cmp_true@50
    DEY
    LDA   (FP),Y
    CMP   #$08
-   BNE   .cmp_true@78
+   BNE   .cmp_true@50
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@78
+   BNE   .cmp_true@50
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@78
+   BNE   .cmp_true@50
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@78
+   BNE   .cmp_true@50
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@78
+   BNE   .cmp_true@50
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@78
+   BNE   .cmp_true@50
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@78
+   BNE   .cmp_true@50
    LDA   #$00
-   JMP   .cmp_end@79
-.cmp_true@78:
+   JMP   .cmp_end@51
+.cmp_true@50:
    LDA   #$01
-.cmp_end@79:
+.cmp_end@51:
    LDY   #$43
    STA   (FP),Y
    LDA   #$00
@@ -2173,23 +2035,13 @@ double_array:
    LDA   #>@3.arr
    INY
    STA   (FP),Y
-   LDA   #$02
+   LDA   #$08
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@81:
-   BCC   .mul_skip@82
-   CLC
-   ADC   #$08
-.mul_skip@82:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@81
+   LDA   #$02
+   JSR   umul8x8
    LDY   #$48
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$45
@@ -2209,17 +2061,17 @@ double_array:
    LDA   (FP),Y
    LDY   #$4A
    CMP   (FP),Y
-   BNE   .cmp_true@83
+   BNE   .cmp_true@53
    LDY   #$03
    LDA   (FP),Y
    LDY   #$49
    CMP   (FP),Y
-   BNE   .cmp_true@83
+   BNE   .cmp_true@53
    LDA   #$00
-   JMP   .cmp_end@84
-.cmp_true@83:
+   JMP   .cmp_end@54
+.cmp_true@53:
    LDA   #$01
-.cmp_end@84:
+.cmp_end@54:
    LDY   #$4B
    STA   (FP),Y
    LDA   #$00
@@ -2310,23 +2162,13 @@ double_array:
    LDA   #>@3.arr
    INY
    STA   (FP),Y
-   LDA   #$05
+   LDA   #$08
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@86:
-   BCC   .mul_skip@87
-   CLC
-   ADC   #$08
-.mul_skip@87:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@86
+   LDA   #$05
+   JSR   umul8x8
    LDY   #$56
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$53
@@ -2346,17 +2188,17 @@ double_array:
    LDA   (FP),Y
    LDY   #$58
    CMP   (FP),Y
-   BNE   .cmp_true@88
+   BNE   .cmp_true@56
    LDY   #$51
    LDA   (FP),Y
    LDY   #$57
    CMP   (FP),Y
-   BNE   .cmp_true@88
+   BNE   .cmp_true@56
    LDA   #$00
-   JMP   .cmp_end@89
-.cmp_true@88:
+   JMP   .cmp_end@57
+.cmp_true@56:
    LDA   #$01
-.cmp_end@89:
+.cmp_end@57:
    LDY   #$59
    STA   (FP),Y
    LDA   #$00
@@ -2433,34 +2275,34 @@ double_array:
    LDY   #$62
    STA   (FP),Y
    CMP   #$40
-   BNE   .cmp_true@91
+   BNE   .cmp_true@59
    DEY
    LDA   (FP),Y
    CMP   #$18
-   BNE   .cmp_true@91
+   BNE   .cmp_true@59
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@91
+   BNE   .cmp_true@59
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@91
+   BNE   .cmp_true@59
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@91
+   BNE   .cmp_true@59
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@91
+   BNE   .cmp_true@59
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@91
+   BNE   .cmp_true@59
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@91
+   BNE   .cmp_true@59
    LDA   #$00
-   JMP   .cmp_end@92
-.cmp_true@91:
+   JMP   .cmp_end@60
+.cmp_true@59:
    LDA   #$01
-.cmp_end@92:
+.cmp_end@60:
    LDY   #$63
    STA   (FP),Y
    LDA   #$00
@@ -2505,12 +2347,12 @@ double_array:
    INY
    STA   (FP),Y
    LDA   i+1
-   BMI   .sx_neg@94
+   BMI   .sx_neg@62
    LDA   #$00
-   JMP   .sx_done@95
-.sx_neg@94:
+   JMP   .sx_done@63
+.sx_neg@62:
    LDA   #$FF
-.sx_done@95:
+.sx_done@63:
    INY
    STA   (FP),Y
    INY
@@ -2588,23 +2430,13 @@ double_array:
    LDA   #>@3.arr
    INY
    STA   (FP),Y
-   LDA   #$02
+   LDA   #$08
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@96:
-   BCC   .mul_skip@97
-   CLC
-   ADC   #$08
-.mul_skip@97:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@96
+   LDA   #$02
+   JSR   umul8x8
    LDY   #$76
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$73
@@ -2624,17 +2456,17 @@ double_array:
    LDA   (FP),Y
    LDY   #$78
    CMP   (FP),Y
-   BNE   .cmp_true@98
+   BNE   .cmp_true@64
    LDY   #$71
    LDA   (FP),Y
    LDY   #$77
    CMP   (FP),Y
-   BNE   .cmp_true@98
+   BNE   .cmp_true@64
    LDA   #$00
-   JMP   .cmp_end@99
-.cmp_true@98:
+   JMP   .cmp_end@65
+.cmp_true@64:
    LDA   #$01
-.cmp_end@99:
+.cmp_end@65:
    LDY   #$79
    STA   (FP),Y
    LDA   #$00
@@ -2711,34 +2543,34 @@ double_array:
    LDY   #$82
    STA   (FP),Y
    CMP   #$40
-   BNE   .cmp_true@101
+   BNE   .cmp_true@67
    DEY
    LDA   (FP),Y
    CMP   #$08
-   BNE   .cmp_true@101
+   BNE   .cmp_true@67
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@101
+   BNE   .cmp_true@67
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@101
+   BNE   .cmp_true@67
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@101
+   BNE   .cmp_true@67
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@101
+   BNE   .cmp_true@67
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@101
+   BNE   .cmp_true@67
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@101
+   BNE   .cmp_true@67
    LDA   #$00
-   JMP   .cmp_end@102
-.cmp_true@101:
+   JMP   .cmp_end@68
+.cmp_true@67:
    LDA   #$01
-.cmp_end@102:
+.cmp_end@68:
    LDY   #$83
    STA   (FP),Y
    LDA   #$00
@@ -2888,23 +2720,13 @@ double_array:
    LDA   #>@3.arr
    INY
    STA   (FP),Y
-   LDA   #$03
+   LDA   #$08
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@104:
-   BCC   .mul_skip@105
-   CLC
-   ADC   #$08
-.mul_skip@105:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@104
+   LDA   #$03
+   JSR   umul8x8
    LDY   #$9E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$9B
@@ -2924,17 +2746,17 @@ double_array:
    LDA   (FP),Y
    LDY   #$A0
    CMP   (FP),Y
-   BNE   .cmp_true@106
+   BNE   .cmp_true@70
    LDY   #$99
    LDA   (FP),Y
    LDY   #$9F
    CMP   (FP),Y
-   BNE   .cmp_true@106
+   BNE   .cmp_true@70
    LDA   #$00
-   JMP   .cmp_end@107
-.cmp_true@106:
+   JMP   .cmp_end@71
+.cmp_true@70:
    LDA   #$01
-.cmp_end@107:
+.cmp_end@71:
    LDY   #$A1
    STA   (FP),Y
    LDA   #$00
@@ -3011,34 +2833,34 @@ double_array:
    LDY   #$AA
    STA   (FP),Y
    CMP   #$40
-   BNE   .cmp_true@109
+   BNE   .cmp_true@73
    DEY
    LDA   (FP),Y
    CMP   #$10
-   BNE   .cmp_true@109
+   BNE   .cmp_true@73
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@109
+   BNE   .cmp_true@73
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@109
+   BNE   .cmp_true@73
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@109
+   BNE   .cmp_true@73
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@109
+   BNE   .cmp_true@73
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@109
+   BNE   .cmp_true@73
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@109
+   BNE   .cmp_true@73
    LDA   #$00
-   JMP   .cmp_end@110
-.cmp_true@109:
+   JMP   .cmp_end@74
+.cmp_true@73:
    LDA   #$01
-.cmp_end@110:
+.cmp_end@74:
    LDY   #$AB
    STA   (FP),Y
    LDA   #$00

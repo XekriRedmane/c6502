@@ -160,24 +160,14 @@ draw_level_page2:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@0:
-   BCC   .mul_skip@1
-   CLC
-   ADC   #$1C
-.mul_skip@1:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@0
+   JSR   umul8x8
    LDY   #$09
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$04
@@ -247,12 +237,12 @@ draw_level_page2:
    DEY
    LDA   (FP),Y
    CMP   #$06
-   BEQ   .cmp_true@2
+   BEQ   .cmp_true@0
    LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   JMP   .cmp_end@1
+.cmp_true@0:
    LDA   #$01
-.cmp_end@3:
+.cmp_end@1:
    LDY   #$17
    STA   (FP),Y
    LDA   #$00
@@ -268,12 +258,12 @@ draw_level_page2:
    LDY   #$15
    LDA   (FP),Y
    CMP   #$07
-   BEQ   .cmp_true@4
+   BEQ   .cmp_true@2
    LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
+   JMP   .cmp_end@3
+.cmp_true@2:
    LDA   #$01
-.cmp_end@5:
+.cmp_end@3:
    LDY   #$19
    STA   (FP),Y
    LDA   #$00
@@ -289,12 +279,12 @@ draw_level_page2:
    LDY   #$15
    LDA   (FP),Y
    CMP   #$08
-   BEQ   .cmp_true@6
+   BEQ   .cmp_true@4
    LDA   #$00
-   JMP   .cmp_end@7
-.cmp_true@6:
+   JMP   .cmp_end@5
+.cmp_true@4:
    LDA   #$01
-.cmp_end@7:
+.cmp_end@5:
    LDY   #$1B
    STA   (FP),Y
    LDA   #$00
@@ -310,12 +300,12 @@ draw_level_page2:
    LDY   #$15
    LDA   (FP),Y
    CMP   #$09
-   BEQ   .cmp_true@8
+   BEQ   .cmp_true@6
    LDA   #$00
-   JMP   .cmp_end@9
-.cmp_true@8:
+   JMP   .cmp_end@7
+.cmp_true@6:
    LDA   #$01
-.cmp_end@9:
+.cmp_end@7:
    LDY   #$1D
    STA   (FP),Y
    LDA   #$00
@@ -331,12 +321,12 @@ draw_level_page2:
    LDY   #$15
    LDA   (FP),Y
    CMP   #$05
-   BEQ   .cmp_true@10
+   BEQ   .cmp_true@8
    LDA   #$00
-   JMP   .cmp_end@11
-.cmp_true@10:
+   JMP   .cmp_end@9
+.cmp_true@8:
    LDA   #$01
-.cmp_end@11:
+.cmp_end@9:
    LDY   #$1F
    STA   (FP),Y
    LDA   #$00
@@ -363,9 +353,9 @@ draw_level_page2:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@12
+   BVC   .cmp_novf@10
    EOR   #$80
-.cmp_novf@12:
+.cmp_novf@10:
    ASL
    LDA   #$00
    ROL
@@ -441,9 +431,9 @@ draw_level_page2:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@13
+   BVC   .cmp_novf@11
    EOR   #$80
-.cmp_novf@13:
+.cmp_novf@11:
    ASL
    LDA   #$00
    ROL
@@ -581,24 +571,14 @@ draw_level_page2:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@14:
-   BCC   .mul_skip@15
-   CLC
-   ADC   #$1C
-.mul_skip@15:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@14
+   JSR   umul8x8
    LDY   #$50
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$4B
@@ -675,12 +655,12 @@ draw_level_page2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@16
+   BEQ   .lnot_true@12
    LDA   #$00
-   JMP   .lnot_end@17
-.lnot_true@16:
+   JMP   .lnot_end@13
+.lnot_true@12:
    LDA   #$01
-.lnot_end@17:
+.lnot_end@13:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -724,24 +704,14 @@ draw_level_page2:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@18:
-   BCC   .mul_skip@19
-   CLC
-   ADC   #$1C
-.mul_skip@19:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@18
+   JSR   umul8x8
    LDY   #$69
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$64
@@ -824,24 +794,14 @@ draw_level_page2:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@20:
-   BCC   .mul_skip@21
-   CLC
-   ADC   #$1C
-.mul_skip@21:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@20
+   JSR   umul8x8
    LDY   #$7B
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$76
@@ -911,24 +871,14 @@ draw_level_page2:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@22:
-   BCC   .mul_skip@23
-   CLC
-   ADC   #$1C
-.mul_skip@23:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@22
+   JSR   umul8x8
    LDY   #$8B
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$86
@@ -1009,12 +959,12 @@ draw_level_page2:
    INY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@24
+   BMI   .sx_neg@14
    LDA   #$00
-   JMP   .sx_done@25
-.sx_neg@24:
+   JMP   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@25:
+.sx_done@15:
    INY
    STA   (FP),Y
    ASL
@@ -1045,12 +995,12 @@ draw_level_page2:
    INY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@26
+   BMI   .sx_neg@16
    LDA   #$00
-   JMP   .sx_done@27
-.sx_neg@26:
+   JMP   .sx_done@17
+.sx_neg@16:
    LDA   #$FF
-.sx_done@27:
+.sx_done@17:
    INY
    STA   (FP),Y
    ASL
@@ -1070,12 +1020,12 @@ draw_level_page2:
    JMP   .loop@0_start
 .lb_skip@5:
    LDA   VERBATIM
-   BEQ   .lnot_true@28
+   BEQ   .lnot_true@18
    LDA   #$00
-   JMP   .lnot_end@29
-.lnot_true@28:
+   JMP   .lnot_end@19
+.lnot_true@18:
    LDA   #$01
-.lnot_end@29:
+.lnot_end@19:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1137,17 +1087,17 @@ draw_level_page2:
    LDA   (FP),Y
    LDY   #$AE
    CMP   (FP),Y
-   BNE   .cmp_true@30
+   BNE   .cmp_true@20
    LDY   #$A9
    LDA   (FP),Y
    LDY   #$AD
    CMP   (FP),Y
-   BNE   .cmp_true@30
+   BNE   .cmp_true@20
    LDA   #$00
-   JMP   .cmp_end@31
-.cmp_true@30:
+   JMP   .cmp_end@21
+.cmp_true@20:
    LDA   #$01
-.cmp_end@31:
+.cmp_end@21:
    LDY   #$AF
    STA   (FP),Y
    LDA   #$00
@@ -1324,24 +1274,14 @@ draw_level_page2:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@33:
-   BCC   .mul_skip@34
-   CLC
-   ADC   #$1C
-.mul_skip@34:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@33
+   JSR   umul8x8
    LDY   #$C5
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$C0
@@ -1405,12 +1345,12 @@ draw_level_page2:
    DEY
    LDA   (FP),Y
    CMP   #$09
-   BEQ   .cmp_true@35
+   BEQ   .cmp_true@23
    LDA   #$00
-   JMP   .cmp_end@36
-.cmp_true@35:
+   JMP   .cmp_end@24
+.cmp_true@23:
    LDA   #$01
-.cmp_end@36:
+.cmp_end@24:
    LDY   #$D3
    STA   (FP),Y
    LDA   #$00
@@ -1431,12 +1371,12 @@ draw_level_page2:
    DEY
    LDA   (FP),Y
    CMP   #$08
-   BEQ   .cmp_true@37
+   BEQ   .cmp_true@25
    LDA   #$00
-   JMP   .cmp_end@38
-.cmp_true@37:
+   JMP   .cmp_end@26
+.cmp_true@25:
    LDA   #$01
-.cmp_end@38:
+.cmp_end@26:
    LDY   #$D7
    STA   (FP),Y
    LDA   #$00
@@ -1493,12 +1433,12 @@ draw_level_page2:
    INY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@39
+   BMI   .sx_neg@27
    LDA   #$00
-   JMP   .sx_done@40
-.sx_neg@39:
+   JMP   .sx_done@28
+.sx_neg@27:
    LDA   #$FF
-.sx_done@40:
+.sx_done@28:
    INY
    STA   (FP),Y
    ASL
@@ -1529,12 +1469,12 @@ draw_level_page2:
    INY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@41
+   BMI   .sx_neg@29
    LDA   #$00
-   JMP   .sx_done@42
-.sx_neg@41:
+   JMP   .sx_done@30
+.sx_neg@29:
    LDA   #$FF
-.sx_done@42:
+.sx_done@30:
    INY
    STA   (FP),Y
    ASL
@@ -1637,9 +1577,9 @@ load_level:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@43
+   BVC   .cmp_novf@31
    EOR   #$80
-.cmp_novf@43:
+.cmp_novf@31:
    ASL
    LDA   #$00
    ROL
@@ -1700,9 +1640,9 @@ load_level:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@44
+   BVC   .cmp_novf@32
    EOR   #$80
-.cmp_novf@44:
+.cmp_novf@32:
    ASL
    LDA   #$00
    ROL
@@ -1784,9 +1724,9 @@ load_level:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@45
+   BVC   .cmp_novf@33
    EOR   #$80
-.cmp_novf@45:
+.cmp_novf@33:
    ASL
    LDA   #$00
    ROL
@@ -1819,9 +1759,9 @@ load_level:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@46
+   BVC   .cmp_novf@34
    EOR   #$80
-.cmp_novf@46:
+.cmp_novf@34:
    ASL
    LDA   #$00
    ROL
@@ -1953,9 +1893,9 @@ load_level:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@47
+   BVC   .cmp_novf@35
    EOR   #$80
-.cmp_novf@47:
+.cmp_novf@35:
    ASL
    LDA   #$00
    ROL
@@ -1989,24 +1929,14 @@ load_level:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@48:
-   BCC   .mul_skip@49
-   CLC
-   ADC   #$1C
-.mul_skip@49:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@48
+   JSR   umul8x8
    LDY   #$4E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$49
@@ -2074,24 +2004,14 @@ load_level:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@50:
-   BCC   .mul_skip@51
-   CLC
-   ADC   #$1C
-.mul_skip@51:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@50
+   JSR   umul8x8
    LDY   #$5D
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$58
@@ -2174,12 +2094,12 @@ load_level:
    LDY   #$6B
    STA   (FP),Y
    ORA   #$00
-   BEQ   .lnot_true@52
+   BEQ   .lnot_true@36
    LDA   #$00
-   JMP   .lnot_end@53
-.lnot_true@52:
+   JMP   .lnot_end@37
+.lnot_true@36:
    LDA   #$01
-.lnot_end@53:
+.lnot_end@37:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -2217,12 +2137,12 @@ load_level:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@54
+   BEQ   .cmp_true@38
    LDA   #$00
-   JMP   .cmp_end@55
-.cmp_true@54:
+   JMP   .cmp_end@39
+.cmp_true@38:
    LDA   #$01
-.cmp_end@55:
+.cmp_end@39:
    LDY   #$70
    STA   (FP),Y
    LDA   #$00
@@ -2300,9 +2220,9 @@ compress_and_save_level_data:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@56
+   BVC   .cmp_novf@40
    EOR   #$80
-.cmp_novf@56:
+.cmp_novf@40:
    ASL
    LDA   #$00
    ROL
@@ -2335,9 +2255,9 @@ compress_and_save_level_data:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@57
+   BVC   .cmp_novf@41
    EOR   #$80
-.cmp_novf@57:
+.cmp_novf@41:
    ASL
    LDA   #$00
    ROL
@@ -2366,24 +2286,14 @@ compress_and_save_level_data:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@58:
-   BCC   .mul_skip@59
-   CLC
-   ADC   #$1C
-.mul_skip@59:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@58
+   JSR   umul8x8
    LDY   #$16
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$11
@@ -2667,9 +2577,9 @@ access_compressed_level_data:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@60
+   BVC   .cmp_novf@42
    EOR   #$80
-.cmp_novf@60:
+.cmp_novf@42:
    ASL
    LDA   #$00
    ROL
@@ -2801,12 +2711,12 @@ access_compressed_level_data:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@61
+   BNE   .cmp_true@43
    LDA   #$00
-   JMP   .cmp_end@62
-.cmp_true@61:
+   JMP   .cmp_end@44
+.cmp_true@43:
    LDA   #$01
-.cmp_end@62:
+.cmp_end@44:
    LDY   #$20
    STA   (FP),Y
    LDA   #$00
@@ -3330,9 +3240,9 @@ access_hi_score_data_from_disk:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@63
+   BVC   .cmp_novf@45
    EOR   #$80
-.cmp_novf@63:
+.cmp_novf@45:
    ASL
    LDA   #$00
    ROL
@@ -3543,12 +3453,12 @@ enable_next_level_ladders:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@64
+   BNE   .cmp_true@46
    LDA   #$00
-   JMP   .cmp_end@65
-.cmp_true@64:
+   JMP   .cmp_end@47
+.cmp_true@46:
    LDA   #$01
-.cmp_end@65:
+.cmp_end@47:
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
@@ -3636,24 +3546,14 @@ enable_next_level_ladders:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@66:
-   BCC   .mul_skip@67
-   CLC
-   ADC   #$1C
-.mul_skip@67:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@66
+   JSR   umul8x8
    LDY   #$1A
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$15
@@ -3719,24 +3619,14 @@ enable_next_level_ladders:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@68:
-   BCC   .mul_skip@69
-   CLC
-   ADC   #$1C
-.mul_skip@69:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@68
+   JSR   umul8x8
    LDY   #$2B
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$26
@@ -3806,12 +3696,12 @@ enable_next_level_ladders:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@70
+   BNE   .cmp_true@48
    LDA   #$00
-   JMP   .cmp_end@71
-.cmp_true@70:
+   JMP   .cmp_end@49
+.cmp_true@48:
    LDA   #$01
-.cmp_end@71:
+.cmp_end@49:
    LDY   #$3A
    STA   (FP),Y
    LDA   #$00
@@ -3857,12 +3747,12 @@ enable_next_level_ladders:
    DEY
    LDA   (FP),Y
    CMP   #$00
-   BEQ   .cmp_true@72
+   BEQ   .cmp_true@50
    LDA   #$00
-   JMP   .cmp_end@73
-.cmp_true@72:
+   JMP   .cmp_end@51
+.cmp_true@50:
    LDA   #$01
-.cmp_end@73:
+.cmp_end@51:
    LDY   #$40
    STA   (FP),Y
    LDA   #$00
@@ -3997,12 +3887,12 @@ enable_next_level_ladders:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@74
+   BEQ   .cmp_true@52
    LDA   #$00
-   JMP   .cmp_end@75
-.cmp_true@74:
+   JMP   .cmp_end@53
+.cmp_true@52:
    LDA   #$01
-.cmp_end@75:
+.cmp_end@53:
    LDY   #$57
    STA   (FP),Y
    LDA   #$00

@@ -559,23 +559,13 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@12:
-   BCC   .mul_skip@13
-   CLC
-   ADC   #$04
-.mul_skip@13:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@12
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$16
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$17
@@ -610,21 +600,10 @@ main:
    STA   (FP),Y
    LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@14:
-   BCC   .mul_skip@15
-   CLC
-   ADC   #$04
-.mul_skip@15:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@14
+   JSR   umul8x8
    LDY   #$1E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1F
@@ -764,12 +743,12 @@ main:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@16
+   BEQ   .lnot_true@12
    LDA   #$00
-   JMP   .lnot_end@17
-.lnot_true@16:
+   JMP   .lnot_end@13
+.lnot_true@12:
    LDA   #$01
-.lnot_end@17:
+.lnot_end@13:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -851,12 +830,12 @@ main:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@18
+   BEQ   .lnot_true@14
    LDA   #$00
-   JMP   .lnot_end@19
-.lnot_true@18:
+   JMP   .lnot_end@15
+.lnot_true@14:
    LDA   #$01
-.lnot_end@19:
+.lnot_end@15:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -975,23 +954,13 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$05
+   LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@20:
-   BCC   .mul_skip@21
-   CLC
-   ADC   #$04
-.mul_skip@21:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@20
+   LDA   #$05
+   JSR   umul8x8
    LDY   #$3A
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$3B
@@ -1059,12 +1028,12 @@ main:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@22
+   BEQ   .lnot_true@16
    LDA   #$00
-   JMP   .lnot_end@23
-.lnot_true@22:
+   JMP   .lnot_end@17
+.lnot_true@16:
    LDA   #$01
-.lnot_end@23:
+.lnot_end@17:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1102,23 +1071,13 @@ main:
    PLA
    RTS
 .if_end@4:
-   LDA   #$01
+   LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@24:
-   BCC   .mul_skip@25
-   CLC
-   ADC   #$04
-.mul_skip@25:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@24
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$48
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$23
@@ -1138,17 +1097,17 @@ main:
    LDA   (FP),Y
    LDY   #$4A
    CMP   (FP),Y
-   BNE   .cmp_true@26
+   BNE   .cmp_true@18
    LDY   #$3F
    LDA   (FP),Y
    LDY   #$49
    CMP   (FP),Y
-   BNE   .cmp_true@26
+   BNE   .cmp_true@18
    LDA   #$00
-   JMP   .cmp_end@27
-.cmp_true@26:
+   JMP   .cmp_end@19
+.cmp_true@18:
    LDA   #$01
-.cmp_end@27:
+.cmp_end@19:
    LDY   #$4B
    STA   (FP),Y
    LDA   #$00
@@ -1195,23 +1154,13 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$03
+   LDA   #$14
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@29:
-   BCC   .mul_skip@30
-   CLC
-   ADC   #$14
-.mul_skip@30:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@29
+   LDA   #$03
+   JSR   umul8x8
    LDY   #$9E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$9F
@@ -1227,23 +1176,13 @@ main:
    ADC   (FP),Y
    LDY   #$A2
    STA   (FP),Y
-   LDA   #$02
+   LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@31:
-   BCC   .mul_skip@32
-   CLC
-   ADC   #$04
-.mul_skip@32:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@31
+   LDA   #$02
+   JSR   umul8x8
    LDY   #$A4
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$A1
@@ -1276,23 +1215,13 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$03
+   LDA   #$14
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@33:
-   BCC   .mul_skip@34
-   CLC
-   ADC   #$14
-.mul_skip@34:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@33
+   LDA   #$03
+   JSR   umul8x8
    LDY   #$AA
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$AB
@@ -1308,23 +1237,13 @@ main:
    ADC   (FP),Y
    LDY   #$AE
    STA   (FP),Y
-   LDA   #$03
+   LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@35:
-   BCC   .mul_skip@36
-   CLC
-   ADC   #$04
-.mul_skip@36:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@35
+   LDA   #$03
+   JSR   umul8x8
    LDY   #$B0
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$AD
@@ -1464,12 +1383,12 @@ main:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@37
+   BEQ   .lnot_true@21
    LDA   #$00
-   JMP   .lnot_end@38
-.lnot_true@37:
+   JMP   .lnot_end@22
+.lnot_true@21:
    LDA   #$01
-.lnot_end@38:
+.lnot_end@22:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1533,23 +1452,13 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$03
+   LDA   #$14
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@39:
-   BCC   .mul_skip@40
-   CLC
-   ADC   #$14
-.mul_skip@40:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@39
+   LDA   #$03
+   JSR   umul8x8
    LDY   #$C4
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$C5
@@ -1582,23 +1491,13 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$04
+   LDA   #$14
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@41:
-   BCC   .mul_skip@42
-   CLC
-   ADC   #$14
-.mul_skip@42:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@41
+   LDA   #$04
+   JSR   umul8x8
    LDY   #$CC
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$CD
@@ -1738,12 +1637,12 @@ main:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@43
+   BEQ   .lnot_true@23
    LDA   #$00
-   JMP   .lnot_end@44
-.lnot_true@43:
+   JMP   .lnot_end@24
+.lnot_true@23:
    LDA   #$01
-.lnot_end@44:
+.lnot_end@24:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1781,23 +1680,13 @@ main:
    PLA
    RTS
 .if_end@9:
-   LDA   #$01
+   LDA   #$14
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@45:
-   BCC   .mul_skip@46
-   CLC
-   ADC   #$14
-.mul_skip@46:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@45
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$DE
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$D1
@@ -1817,17 +1706,17 @@ main:
    LDA   (FP),Y
    LDY   #$E0
    CMP   (FP),Y
-   BNE   .cmp_true@47
+   BNE   .cmp_true@25
    LDY   #$C9
    LDA   (FP),Y
    LDY   #$DF
    CMP   (FP),Y
-   BNE   .cmp_true@47
+   BNE   .cmp_true@25
    LDA   #$00
-   JMP   .cmp_end@48
-.cmp_true@47:
+   JMP   .cmp_end@26
+.cmp_true@25:
    LDA   #$01
-.cmp_end@48:
+.cmp_end@26:
    LDY   #$E1
    STA   (FP),Y
    LDA   #$00

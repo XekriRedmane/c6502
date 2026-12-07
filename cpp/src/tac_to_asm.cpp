@@ -135,6 +135,8 @@
 //   asl16/...  val:+0..+1, count:+2     -> result:+3..+4 (a shift of 16
 //                                          or more is undefined, so the
 //                                          count's high byte is dropped)
+//   umul8x8    A:+0, B in the register A -> A*B, the low byte at +1
+//                                          and the high byte in A
 //   mul32      A:+0..+3, B:+4..+7       -> the low half:+8..+11
 //   udivmod32/ num:+0..+3, den:+4..+7   -> quot:+8..+11, rem:+12..+15
 //    sdivmod32
@@ -910,6 +912,13 @@ ir::Program Translator::translate_program(const tac::Program& prog) {
   // alone decides the cell size at emission.
   ir::Program out;
   passes::NameSet emitted;
+  int byte_products = 0;
+  for (const auto& tl : prog.top_level) {
+    if (const auto* fn = as<tac::Function>(tl)) {
+      byte_products += count_byte_products(*fn);
+    }
+  }
+  call_byte_products = byte_products >= 2;
   for (const auto& tl : prog.top_level) {
     const auto* sv = as<tac::StaticVariable>(tl);
     if (sv == nullptr) {

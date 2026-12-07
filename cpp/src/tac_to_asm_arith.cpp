@@ -14,6 +14,7 @@
 #include "passes/optimization/var_visit.h"
 #include "passes/recursion_saves.h"
 #include "passes/shift_cost.h"
+#include "passes/significant_bytes.h"
 #include "tac_to_asm_translator.h"
 
 namespace c6502::tac_to_asm {
@@ -939,6 +940,12 @@ bool byte_valued(const Translator& t, const tac::Type_val& val) {
   return (it == t.significant.end() ? 2 : it->second) <= 1;
 }
 
+// Returns whether a multiply of `src1` and `src2` is a 16-bit product of
+// two values from 0 to 255, as `narrow_byte_range` leaves one.
+bool byte_product(const Translator& t, const tac::Type_val& src1, const tac::Type_val& src2) {
+  return t.size_of(src1) == 2 && byte_valued(t, src1) && byte_valued(t, src2);
+}
+
 // Returns a 1- or 2-byte shift the inline lowerings don't take (a
 // variable count, or a constant one `inline_shift_ok` rejects) as a
 // loop (`shift_loop`). A constant count of 0 is a copy.
@@ -1348,6 +1355,20 @@ Instrs Translator::translate_divmod_pair(const tac::Type_val& src1, const tac::T
   return out;
 }
 
+int Translator::count_byte_products(const tac::Function& fn) {
+  const auto size_of_fn = [this](const tac::Type_val& v) { return size_of(v); };
+  const auto unsigned_fn = [this](const tac::Type_val& v) { return is_unsigned_val(v); };
+  significant = passes::significant_bytes(fn, symbols, size_of_fn, unsigned_fn);
+  int n = 0;
+  for (const auto& instr : fn.instructions) {
+    const auto* b = as<tac::Binary>(instr);
+    if (b != nullptr && isa<tac::Multiply>(b->op) && byte_product(*this, b->src1, b->src2)) {
+      ++n;
+    }
+  }
+  return n;
+}
+
 // Lowers a TAC Binary into asm. The operand size decides the shape of
 // the sequence: one byte, or a sequence per byte with the carry threaded
 // where needed.
@@ -1436,13 +1457,24 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
       // The high half of A*B is dropped, since C's multiplications wrap
       // under §6.5.5.4's modular semantics. mul8 writes HARGS+2, mul16
       // HARGS+4..5, mul32 HARGS+8..11, and mul64 HARGS+16..23.
-      if (size == 2 && byte_valued(*this, src1) && byte_valued(*this, src2)) {
-        // Two bytes, as `narrow_byte_range` leaves a product of two
-        // values from 0 to 255.
+      if (byte_product(*this, src1, src2)) {
         ir::Type_operand a = src1_op;
         ir::Type_operand b = src2_op;
         if (isa<tac::Constant>(src2)) {
           std::swap(a, b);
+        }
+        if (call_byte_products) {
+          // `inline_byte_product` takes 21 bytes before its stores at
+          // each site, where the call takes 9 and `umul8x8` 20 once
+          // per program, so two products in a unit pay for the helper
+          // even when no other unit calls it.
+          return {ir::Mov{.src = byte_at(a, 0), .dst = reg_a()},
+                  ir::Mov{.src = reg_a(), .dst = hargs(0)},
+                  ir::Mov{.src = byte_at(b, 0), .dst = reg_a()},
+                  ir::Call{.name = "umul8x8", .reg_args = {"A"}, .preserves = {"Y"}},
+                  ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 1)},
+                  ir::Mov{.src = hargs(1), .dst = reg_a()},
+                  ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 0)}};
         }
         const std::string loop = make_label("mul_loop");
         const std::string skip = make_label("mul_skip");

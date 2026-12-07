@@ -587,23 +587,13 @@ please_insert_save_diskette:
    LDA   #>prompts
    INY
    STA   (FP),Y
-   LDA   #$02
+   LDA   #$10
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@4:
-   BCC   .mul_skip@5
-   CLC
-   ADC   #$10
-.mul_skip@5:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@4
+   LDA   #$02
+   JSR   umul8x8
    LDY   #$14
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$11
@@ -682,9 +672,9 @@ please_insert_save_diskette:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@6
+   BVC   .cmp_novf@4
    EOR   #$80
-.cmp_novf@6:
+.cmp_novf@4:
    ASL
    LDA   #$00
    ROL
@@ -711,9 +701,9 @@ please_insert_save_diskette:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@7
+   BVC   .cmp_novf@5
    EOR   #$80
-.cmp_novf@7:
+.cmp_novf@5:
    ASL
    LDA   #$00
    ROL
@@ -817,22 +807,13 @@ please_insert_save_diskette:
    LDA   #>prompts
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$10
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@8:
-   BCC   .mul_skip@9
-   CLC
-   ADC   #$10
-.mul_skip@9:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@8
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$33
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$30
@@ -911,9 +892,9 @@ please_insert_save_diskette:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@10
+   BVC   .cmp_novf@6
    EOR   #$80
-.cmp_novf@10:
+.cmp_novf@6:
    ASL
    LDA   #$00
    ROL
@@ -940,9 +921,9 @@ please_insert_save_diskette:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@11
+   BVC   .cmp_novf@7
    EOR   #$80
-.cmp_novf@11:
+.cmp_novf@7:
    ASL
    LDA   #$00
    ROL
@@ -1032,23 +1013,13 @@ please_insert_save_diskette:
    LDA   #>prompts
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$10
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@12:
-   BCC   .mul_skip@13
-   CLC
-   ADC   #$10
-.mul_skip@13:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@12
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$50
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$4D
@@ -1140,12 +1111,12 @@ please_insert_save_diskette:
    DEY
    LDA   (FP),Y
    CMP   #$8D
-   BNE   .cmp_true@14
+   BNE   .cmp_true@8
    LDA   #$00
-   JMP   .cmp_end@15
-.cmp_true@14:
+   JMP   .cmp_end@9
+.cmp_true@8:
    LDA   #$01
-.cmp_end@15:
+.cmp_end@9:
    LDY   #$5B
    STA   (FP),Y
    LDA   #$00
@@ -1162,23 +1133,13 @@ please_insert_save_diskette:
    LDA   #>prompts
    INY
    STA   (FP),Y
-   LDA   #$02
+   LDA   #$10
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@16:
-   BCC   .mul_skip@17
-   CLC
-   ADC   #$10
-.mul_skip@17:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@16
+   LDA   #$02
+   JSR   umul8x8
    LDY   #$60
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$5D
@@ -1230,24 +1191,14 @@ please_insert_save_diskette:
    LDA   #$00
    LDY   #$69
    STA   (FP),Y
+   LDA   #$40
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@18:
-   BCC   .mul_skip@19
-   CLC
-   ADC   #$40
-.mul_skip@19:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@18
+   JSR   umul8x8
    LDY   #$6B
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    SEC
@@ -1363,12 +1314,12 @@ please_reinsert_game_diskette:
    DEY
    LDA   (FP),Y
    CMP   #$60
-   BEQ   .cmp_true@20
+   BEQ   .cmp_true@10
    LDA   #$00
-   JMP   .cmp_end@21
-.cmp_true@20:
+   JMP   .cmp_end@11
+.cmp_true@10:
    LDA   #$01
-.cmp_end@21:
+.cmp_end@11:
    LDY   #$08
    STA   (FP),Y
    LDA   #$00
@@ -1414,12 +1365,12 @@ please_reinsert_game_diskette:
    DEY
    LDA   (FP),Y
    CMP   #$01
-   BEQ   .cmp_true@22
+   BEQ   .cmp_true@12
    LDA   #$00
-   JMP   .cmp_end@23
-.cmp_true@22:
+   JMP   .cmp_end@13
+.cmp_true@12:
    LDA   #$01
-.cmp_end@23:
+.cmp_end@13:
    LDY   #$11
    STA   (FP),Y
    LDA   #$00
@@ -1524,12 +1475,12 @@ please_reinsert_game_diskette:
    DEY
    LDA   (FP),Y
    CMP   #$8D
-   BNE   .cmp_true@24
+   BNE   .cmp_true@14
    LDA   #$00
-   JMP   .cmp_end@25
-.cmp_true@24:
+   JMP   .cmp_end@15
+.cmp_true@14:
    LDA   #$01
-.cmp_end@25:
+.cmp_end@15:
    LDY   #$1E
    STA   (FP),Y
    LDA   #$00

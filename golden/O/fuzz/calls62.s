@@ -518,34 +518,26 @@ f1:
 .lb_skip@1:
    LDA   g0
    STA   $86
-   STA   $82
-   LDA   #$00
-   BPL   .sx_done@9
-   LDA   #$FF
-.sx_done@9:
-   STA   $81
    STA   $80
    LDA   $CA
-   CMP   $80
-   BNE   .cmp_true@10
+   BNE   .cmp_true@8
    LDA   $CB
-   CMP   $81
-   BNE   .cmp_true@10
+   BNE   .cmp_true@8
    LDA   $CC
-   BNE   .cmp_true@10
+   BNE   .cmp_true@8
    LDA   $CD
-   CMP   $82
-   BNE   .cmp_true@10
+   CMP   $80
+   BNE   .cmp_true@8
    LDA   #$00
-   BEQ   .cmp_end@11
-.cmp_true@10:
+   BEQ   .cmp_end@9
+.cmp_true@8:
    LDA   #$01
-.cmp_end@11:
+.cmp_end@9:
    STA   $85
    LDA   #$00
-   BPL   .sx_done@14
+   BPL   .sx_done@12
    LDA   #$FF
-.sx_done@14:
+.sx_done@12:
    STA   $84
    STA   $80
    LDA   $CD
@@ -626,9 +618,9 @@ f1:
    CMP   #$03
    LDA   $C0
    SBC   #$00
-   BVC   .jcmp_novf@15
+   BVC   .jcmp_novf@13
    EOR   #$80
-.jcmp_novf@15:
+.jcmp_novf@13:
    BPL   .i0_loop@0_break
    JSR   f3
    CLC
@@ -849,32 +841,32 @@ f0:
 
    LDY   #$09
    LDA   (FP),Y
-   BMI   .sx_neg@16
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@17:
+.sx_done@15:
    STA   $80
    LDY   #$0D
    LDA   (FP),Y
    CMP   $80
-   BNE   .cmp_true@18
+   BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
    LDY   #$09
    CMP   (FP),Y
-   BNE   .cmp_true@18
+   BNE   .cmp_true@16
    LDA   #$00
-   BEQ   .cmp_end@19
-.cmp_true@18:
+   BEQ   .cmp_end@17
+.cmp_true@16:
    LDA   #$01
-.cmp_end@19:
+.cmp_end@17:
    STA   $86
    LDA   #$00
-   BPL   .sx_done@22
+   BPL   .sx_done@20
    LDA   #$FF
-.sx_done@22:
+.sx_done@20:
    STA   $85
    STA   $84
    LDY   #$0E
@@ -887,12 +879,12 @@ f0:
    INY
    ADC   (FP),Y
    STA   $82
-   BMI   .sx_neg@23
+   BMI   .sx_neg@21
    LDA   #$00
-   BEQ   .sx_done@24
-.sx_neg@23:
+   BEQ   .sx_done@22
+.sx_neg@21:
    LDA   #$FF
-.sx_done@24:
+.sx_done@22:
    STA   $81
    STA   $80
    LDA   $86

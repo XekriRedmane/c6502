@@ -653,34 +653,24 @@ f0:
    ORA   (FP),Y
    BEQ   .and_false@13
    LDA   #$01
-   STA   $8E
+   STA   $8A
    LDA   #$00
-   STA   $8D
+   STA   $89
    BEQ   .and_end@14
 .and_false@13:
    LDA   #$00
-   STA   $8E
-   LDY   #$00
-   STY   $8D
-.and_end@14:
-   ORA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
-   STA   $8C
-   STA   $8B
    STA   $8A
-   STA   $89
-   LDA   $8E
-   STA   $C5
-   LDA   #$00
+   LDY   #$00
+   STY   $89
+.and_end@14:
    STA   $C4
-   LDA   $8C
    STA   $C3
-   STA   $C2
-   STA   $C1
-   AND   #$0F
-   STA   $C0
+   LDA   $8A
+   STA   $C5
+   LDY   #$00
+   STY   $C2
+   STY   $C1
+   STY   $C0
    LDA   $CD
    ORA   #$01
    STA   HARGS+8
@@ -694,9 +684,8 @@ f0:
    STA   HARGS+12
    LDA   $C8
    STA   HARGS+13
-   LDA   #$00
+   TYA
    STA   HARGS
-   LDY   #$00
    STY   HARGS+1
    STY   HARGS+2
    STY   HARGS+3
@@ -866,12 +855,12 @@ main:
    INY
    LDA   (FP),Y
    STA   $82
-   BMI   .sx_neg@16
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@17:
+.sx_done@15:
    STA   $81
    STA   $80
    LDA   $84

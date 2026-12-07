@@ -578,22 +578,15 @@ f20:
    ORA   (gp9),Y
    BEQ   .and_false@3
    LDA   #$01
-   STA   __local_f20__p21_1
+   STA   HARGS+8
    LDA   #$00
    BEQ   .and_end@4
 .and_false@3:
    LDA   #$00
-   STA   __local_f20__p21_1
-.and_end@4:
-   ORA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
-   STA   HARGS+10
-   LDA   __local_f20__p21_1
    STA   HARGS+8
-   LDA   #$00
+.and_end@4:
    STA   HARGS+9
+   STA   HARGS+10
    RTS
 
 main:

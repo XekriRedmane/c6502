@@ -346,18 +346,14 @@ main:
    STA   gs5+1
    ORA   __local_main__0
    BEQ   .if_end@0
-   LDA   __local_main__1
-   STA   ga4+4
    LDA   #$00
-   STA   ga4+5
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
+   LDY   #$00
+   STY   ga4+5
    STA   ga4+6
    STA   ga4+7
    LDA   __local_main__1
+   STA   ga4+4
    EOR   #$81
-   LDY   #$00
    STY   gs5+2
    STA   gs5+1
    AND   #$07

@@ -8,7 +8,6 @@ __zpabi_f20__p21_0	EQU	$80
 __zpabi_f6__pp8_0	EQU	$80
 __zpabi_f20__p21_1	EQU	$81
 __zpabi_f6__pp8_1	EQU	$81
-__local_main__0	EQU	$82
 __zpabi_f20__p21_2	EQU	$82
 __zpabi_f20__p21_3	EQU	$83
 __local_main__2	EQU	$84
@@ -451,12 +450,12 @@ main:
    LDA   #$00
 .cond_end@7:
    ORA   #$00
-   BMI   .sx_neg@13
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@14
-.sx_neg@13:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@14:
+.sx_done@12:
    STA   __zpabi_f13__p15_3
    LDA   __local_main__2
    STA   __zpabi_f13__p15_0
@@ -551,19 +550,15 @@ main:
    STA   g1
    LDA   #$00
    STA   g1+1
-   BPL   .sx_done@9
-   LDA   #$FF
-.sx_done@9:
-   STA   __local_main__0
    LDA   gs5+1
    CMP   HARGS+5
    LDA   #$00
    SBC   HARGS+6
-   LDA   __local_main__0
+   LDA   #$00
    SBC   HARGS+7
-   BVC   .cmp_novf@10
+   BVC   .cmp_novf@8
    EOR   #$80
-.cmp_novf@10:
+.cmp_novf@8:
    ASL
    LDA   #$00
    ROL
@@ -576,12 +571,12 @@ main:
    STX   __zpabi_f13__p15_3
    JSR   f13
    STA   __local_main__l26
-   BMI   .sx_neg@11
+   BMI   .sx_neg@9
    LDA   #$00
-   BEQ   .sx_done@12
-.sx_neg@11:
+   BEQ   .sx_done@10
+.sx_neg@9:
    LDA   #$FF
-.sx_done@12:
+.sx_done@10:
    STA   __local_main__l26+1
    STA   __local_main__l26+2
 .lb_skip@0:

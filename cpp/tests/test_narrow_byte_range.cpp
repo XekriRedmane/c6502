@@ -160,6 +160,28 @@ TEST_CASE("narrow_byte_range: a compare the jumps decide is folded") {
   CHECK_FALSE(suite::contains(b, "#$01"));
 }
 
+// `i - 1` lies from 0 to 126 once `i <= 0` is ruled out, and `s` from 0
+// to 99 once `u >= 100` is, so each indexes the pointer through Y.
+TEST_CASE("narrow_byte_range: a signed byte proven nonnegative indexes through Y") {
+  const std::string text = suite::codegen(
+      "#include <stdint.h>\n"
+      "uint8_t at(const uint8_t *p, int8_t i) { if (i < 0) return 0; return p[i]; }\n"
+      "uint8_t before(const uint8_t *p, int8_t i) { if (i <= 0) return 0; return p[i - 1]; }\n"
+      "uint8_t conv(const uint8_t *p, uint8_t u) {\n"
+      "    if (u >= 100) return 0;\n"
+      "    int8_t s = (int8_t)u;\n"
+      "    return p[s];\n"
+      "}\n",
+      true);
+  for (const char* fn : {"at", "before", "conv"}) {
+    CAPTURE(fn);
+    const std::string b = body(text, fn);
+    CHECK(suite::contains(b, "),Y"));
+    CHECK_FALSE(suite::contains(b, "#$FF"));
+    CHECK_FALSE(suite::contains(b, "ADC"));
+  }
+}
+
 TEST_CASE("narrow_byte_range: a product of a word and a byte calls mul16") {
   const std::string b = body(suite::codegen("#include <stdint.h>\n"
                                             "uint16_t f(uint16_t a, uint8_t b) { return a * b; }\n",

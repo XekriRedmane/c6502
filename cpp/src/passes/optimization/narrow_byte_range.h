@@ -14,9 +14,11 @@ namespace c6502::passes {
 //   is done on bytes.
 // - Each compare whose operands' ranges decide it is folded, and each
 //   wide compare whose operands lie from 0 to 255 compares bytes.
+// - Each sign extend of a value `value_range` proves nonnegative, at the
+//   extend or at a pointer add that reads it, is a zero extend.
 //
-// Each rewrite adds temporaries named `<name>.lo<k>`, `<name>.nb<k>`, and
-// `<name>.nw<k>` to the symbols and the SSA names.
+// Each rewrite adds temporaries named `<name>.lo<k>`, `<name>.nb<k>`,
+// `<name>.nw<k>`, and `<name>.ze<k>` to the symbols and the SSA names.
 tac_ast::Function narrow_byte_range(tac_ast::Function fn, const framework::PassContext& ctx);
 
 }  // namespace c6502::passes

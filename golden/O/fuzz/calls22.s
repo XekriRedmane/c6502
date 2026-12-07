@@ -889,21 +889,15 @@ f0:
    ORA   (FP),Y
    BNE   .or_true@6
    LDA   #$00
-   STA   $83
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01
+.or_end@7:
    STA   $83
    LDA   #$00
-.or_end@7:
-   ORA   #$00
-   BPL   .sx_done@17
-   LDA   #$FF
-.sx_done@17:
-   STA   $81
+   STA   $82
    LDY   #$00
-   STY   $82
-   AND   #$3F
+   STY   $81
    STA   $80
    SEC
    LDA   SSP
@@ -952,9 +946,9 @@ f0:
    ROL
    STA   $84
    LDA   #$00
-   BPL   .sx_done@19
+   BPL   .sx_done@17
    LDA   #$FF
-.sx_done@19:
+.sx_done@17:
    STA   $83
    STA   $82
    CLC
@@ -1041,12 +1035,12 @@ f0:
    STA   $83
    LDA   $80
    STA   $82
-   BMI   .sx_neg@20
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@21
-.sx_neg@20:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@21:
+.sx_done@19:
    STA   $81
    STA   $80
    LDA   $83
@@ -1145,12 +1139,12 @@ main:
    STA   $84
    LDA   g0
    STA   $83
-   BMI   .sx_neg@22
+   BMI   .sx_neg@20
    LDA   #$00
-   BEQ   .sx_done@23
-.sx_neg@22:
+   BEQ   .sx_done@21
+.sx_neg@20:
    LDA   #$FF
-.sx_done@23:
+.sx_done@21:
    STA   $82
    STA   $81
    STA   $80

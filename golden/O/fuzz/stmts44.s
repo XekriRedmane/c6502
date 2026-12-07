@@ -277,9 +277,9 @@ main:
    LDA   gs7+5
    SEC
    SBC   #$81
-   BCS   .carry_inc@2
+   BCS   .carry_inc@1
    DEC   gs7+6
-.carry_inc@2:
+.carry_inc@1:
    STA   gs7+5
    STA   z5
    LDA   g3
@@ -302,7 +302,7 @@ main:
    STA   __zpabi_f9__p11_1
    LDA   HARGS
    JSR   f9
-   STA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_0
    TXA
    BMI   .sx_neg@6
    LDA   #$00
@@ -312,8 +312,6 @@ main:
 .sx_done@7:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
-   LDA   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_0
    STX   __zpabi_mix__v_1
    JSR   mix
    LDA   #$81
@@ -352,13 +350,13 @@ main:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   STA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_0
    STA   __local_main__0
    LDA   __local_main__4
    CMP   __local_main__0
    BNE   .if_else@5
    LDA   __local_main__5
-   CMP   __zpabi_mix__v_1
+   CMP   __zpabi_mix__v_0
    BNE   .if_else@5
    LDA   __local_main__6
    CMP   __local_main__2
@@ -392,7 +390,7 @@ main:
    LDA   ga6+1
    STA   __local_main__2
    LDA   ga6+2
-   STA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_0
    LDA   ga6+3
    STA   __local_main__0
    LDA   __local_main__3
@@ -402,7 +400,7 @@ main:
    LDA   __local_main__2
    SBC   #$00
    STA   ga6+1
-   LDA   __zpabi_mix__v_1
+   LDA   __zpabi_mix__v_0
    SBC   #$00
    STA   ga6+2
    LDA   __local_main__0
@@ -410,12 +408,12 @@ main:
    STA   ga6+3
    LDA   __local_main__3
    ORA   __local_main__2
-   ORA   __zpabi_mix__v_1
+   ORA   __zpabi_mix__v_0
    ORA   __local_main__0
    BEQ   .if_end@8
    LDA   g2
    EOR   #$81
-   STA   __local_main__0
+   STA   __zpabi_mix__v_0
    STA   g2
    BMI   .sx_neg@12
    LDA   #$00
@@ -423,26 +421,17 @@ main:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   STA   __zpabi_mix__v_1
-   LDA   __local_main__0
+   STA   __local_main__0
+   LDA   __zpabi_mix__v_0
    CLC
    ADC   #$FF
-   STA   __local_main__0
-   BCC   .carry_inc@1
-   INC   __zpabi_mix__v_1
-.carry_inc@1:
-   LDA   __zpabi_mix__v_1
-   BMI   .sx_neg@14
-   LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
-   LDA   #$FF
-.sx_done@15:
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   LDA   __local_main__0
    STA   __zpabi_mix__v_0
-   JSR   mix
+   LDA   __local_main__0
+   ADC   #$00
+   STA   __zpabi_mix__v_1
+   LDA   #$00
+   STA   __zpabi_mix__v_2
+   JSR   fin0@run0
 .if_end@8:
    JSR   fin0
    JSR   fin1

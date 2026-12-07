@@ -297,17 +297,12 @@ f0:
    JSR   sfwd
    DC.B  $00
    LDA   #<f2
-   STA   $84
-   LDA   #>f2
-   STA   $85
-   LDA   g1
-   STA   $83
-   LDA   #$00
    STA   $82
-   BPL   .sx_done@4
-   LDA   #$FF
-.sx_done@4:
+   LDA   #>f2
+   STA   $83
+   LDA   g1
    STA   $81
+   LDA   #$00
    STA   $80
    SEC
    LDA   SSP
@@ -326,21 +321,20 @@ f0:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
-   LDA   $82
-   INY
-   STA   (SSP),Y
    LDA   $81
    INY
    STA   (SSP),Y
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $84
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   LDA   $82
    STA   DPTR
-   LDA   $85
+   LDA   $83
    STA   DPTR+1
    JSR   icall
    STA   $80
@@ -421,12 +415,12 @@ main:
    STA   $83
    LDA   g1+1
    STA   $82
-   BMI   .sx_neg@5
+   BMI   .sx_neg@3
    LDA   #$00
-   BEQ   .sx_done@6
-.sx_neg@5:
+   BEQ   .sx_done@4
+.sx_neg@3:
    LDA   #$FF
-.sx_done@6:
+.sx_done@4:
    STA   $81
    STA   $80
    LDA   g0

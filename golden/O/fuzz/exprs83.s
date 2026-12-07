@@ -104,17 +104,13 @@ check:
 .thread@0:
 .cmp_true@1:
    LDA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
-   LDX   #$00
-   STX   HARGS
-   STX   HARGS+1
-   STA   HARGS+2
-   STA   HARGS+3
-   STA   HARGS+4
-   STA   HARGS+5
-   AND   #$07
+   LDY   #$00
+   STA   HARGS
+   STA   HARGS+1
+   STY   HARGS+2
+   STY   HARGS+3
+   STY   HARGS+4
+   STY   HARGS+5
    STA   HARGS+6
    LDA   __zpabi_check__v5_0
    STA   HARGS+8
@@ -130,7 +126,7 @@ check:
    STA   HARGS+13
    LDA   __zpabi_check__v5_6
    STA   HARGS+14
-   LDA   #$00
+   TYA
    STA   HARGS+7
    STA   HARGS+15
    JSR   mul64
@@ -158,38 +154,38 @@ check:
    CMP   __local_check__0
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@6
+   BVC   .cmp_novf@4
    EOR   #$80
-.cmp_novf@6:
+.cmp_novf@4:
    ASL
    LDA   #$00
    ROL
    EOR   #$01
    STA   __local_check__2
    LDA   __zpabi_check__v1_1
-   BMI   .sx_neg@7
+   BMI   .sx_neg@5
    LDA   #$00
-   BEQ   .sx_done@8
-.sx_neg@7:
+   BEQ   .sx_done@6
+.sx_neg@5:
    LDA   #$FF
-.sx_done@8:
+.sx_done@6:
    STA   __local_check__1
    STA   __local_check__0
    LDA   #$00
    CMP   __local_check__0
-   BNE   .cmp_end@10
+   BNE   .cmp_end@8
    CMP   __local_check__1
-   BNE   .cmp_end@10
+   BNE   .cmp_end@8
    CMP   __zpabi_check__v1_1
-   BNE   .cmp_end@10
+   BNE   .cmp_end@8
    LDA   #$07
    CMP   __zpabi_check__v1_0
-   BEQ   .cmp_true@9
+   BEQ   .cmp_true@7
    LDA   #$00
-   BEQ   .cmp_end@10
-.cmp_true@9:
+   BEQ   .cmp_end@8
+.cmp_true@7:
    LDA   #$01
-.cmp_end@10:
+.cmp_end@8:
    CLC
    ADC   #$01
    STA   __local_check__1
@@ -201,22 +197,22 @@ check:
    STA   __local_check__1
    LDA   #$00
    AND   __local_check__0
-   BNE   .jcmp_skip@12
+   BNE   .jcmp_skip@10
    LDA   __local_check__1
    CMP   #$01
    BEQ   .if_end@7
-.jcmp_skip@12:
+.jcmp_skip@10:
    LDA   __local_check__fail_0
    ORA   #$20
    STA   __local_check__fail_0
 .if_end@7:
    LDA   __zpabi_check__v1_1
    CMP   #$60
-   BNE   .jcmp_skip@13
+   BNE   .jcmp_skip@11
    LDA   __zpabi_check__v1_0
    CMP   #$E0
    BEQ   .if_end@8
-.jcmp_skip@13:
+.jcmp_skip@11:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0

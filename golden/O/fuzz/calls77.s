@@ -10,7 +10,6 @@ __zpabi_f3__p0_2	EQU	$82
 __zpabi_f3__p0_3	EQU	$83
 __zpabi_f3__pp_0	EQU	$84
 __zpabi_f3__pp_1	EQU	$85
-__local_f3__0	EQU	$86
 __local_f3__1	EQU	$87
 __local_f3__2	EQU	$88
 __local_f3__box4	EQU	$89
@@ -261,22 +260,13 @@ f3:
    LDA   #$01
    CLC
    ADC   g1
-   STA   __local_f3__1
+   STA   HARGS+8
    LDA   #$00
    ADC   #$00
-   STA   __local_f3__0
-   BMI   .sx_neg@3
+   STA   HARGS+9
    LDA   #$00
-   BEQ   .sx_done@4
-.sx_neg@3:
-   LDA   #$FF
-.sx_done@4:
    STA   HARGS+10
    STA   HARGS+11
-   LDA   __local_f3__1
-   STA   HARGS+8
-   LDA   __local_f3__0
-   STA   HARGS+9
    RTS
 
 f1:
@@ -306,12 +296,12 @@ f1:
 
    LDY   #$08
    LDA   (FP),Y
-   BMI   .sx_neg@5
+   BMI   .sx_neg@3
    LDA   #$00
-   BEQ   .sx_done@6
-.sx_neg@5:
+   BEQ   .sx_done@4
+.sx_neg@3:
    LDA   #$FF
-.sx_done@6:
+.sx_done@4:
    STA   $83
    STA   $80
    LDY   #$0C
@@ -428,20 +418,20 @@ f1:
    LDA   #$00
    STA   $86
    LDX   $C0
-   BEQ   .shift_done@8
-.shift_loop@7:
+   BEQ   .shift_done@6
+.shift_loop@5:
    ASL   $85
    ROL   $86
    DEX
-   BNE   .shift_loop@7
-.shift_done@8:
+   BNE   .shift_loop@5
+.shift_done@6:
    LDA   $86
-   BMI   .sx_neg@9
+   BMI   .sx_neg@7
    LDA   #$00
-   BEQ   .sx_done@10
-.sx_neg@9:
+   BEQ   .sx_done@8
+.sx_neg@7:
    LDA   #$FF
-.sx_done@10:
+.sx_done@8:
    STA   $84
    LDY   #$07
    LDA   (FP),Y
@@ -452,12 +442,12 @@ f1:
    LDY   #$09
    LDA   (FP),Y
    CPX   #$00
-   BEQ   .shift_done@12
-.shift_loop@11:
+   BEQ   .shift_done@10
+.shift_loop@9:
    ASL
    DEX
-   BNE   .shift_loop@11
-.shift_done@12:
+   BNE   .shift_loop@9
+.shift_done@10:
    STA   $82
    LDY   #$0C
    LDA   (FP),Y

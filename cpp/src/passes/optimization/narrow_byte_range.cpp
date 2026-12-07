@@ -249,6 +249,71 @@ std::optional<DefUseRewrite> byte_sum(const ir::Binary& binary, const ir::Var& d
   return narrowed(binary.op, std::move(a), std::move(b), dst, std::move(pre), s.ctx);
 }
 
+// A sign extend of a value that is never negative is its zero extend,
+// which the indexed forms take as an index.
+std::optional<DefUseRewrite> unsigned_extend(const ir::SignExtend& ext, const Site& s) {
+  const auto* src = std::get_if<ir::Var>(&ext.src);
+  if (src == nullptr || s.ctx.symbols == nullptr || s.ctx.ssa_dsts == nullptr) {
+    return std::nullopt;
+  }
+  const value_range::DefOf def_of = [&](const ir::Var& var) { return s.env.def_of(var); };
+  const value_range::Site site = range_site(s);
+  const auto r = value_range::range(ext.src, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
+  if (!r || r->lo < 0) {
+    return std::nullopt;
+  }
+  return DefUseRewrite::one(ir::ZeroExtend{.src = ext.src, .dst = ext.dst});
+}
+
+// A pointer plus the sign extend of a value that is never negative at
+// the add, though it may be where the extend is, as when the extend
+// feeds the test `i < 0` that guards the add. The add reads a zero
+// extend of its own, made just before it.
+std::optional<DefUseRewrite> unsigned_index(const ir::Binary& binary, const Site& s) {
+  const Symbol* dst_sym = nullptr;
+  if (const auto* dst = std::get_if<ir::Var>(&binary.dst)) {
+    dst_sym = s.ctx.symbols->find(dst->name);
+  }
+  if (dst_sym == nullptr || !std::holds_alternative<c99::Pointer>(dst_sym->type)) {
+    return std::nullopt;
+  }
+  const value_range::DefOf def_of = [&](const ir::Var& var) { return s.env.def_of(var); };
+  ir::Type_val operands[] = {binary.src1, binary.src2};
+  Instrs pre;
+  for (ir::Type_val& v : operands) {
+    const auto* var = std::get_if<ir::Var>(&v);
+    if (var == nullptr || !s.ctx.ssa_dsts->contains(var->name)) {
+      continue;
+    }
+    const ir::Type_instruction* def = s.env.def_of(*var);
+    const auto* ext = def != nullptr ? std::get_if<ir::SignExtend>(def) : nullptr;
+    const auto* src = ext != nullptr ? std::get_if<ir::Var>(&ext->src) : nullptr;
+    if (src == nullptr || !s.ctx.ssa_dsts->contains(src->name)) {
+      continue;
+    }
+    const value_range::Site site = range_site(s);
+    const auto r = value_range::range(*src, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
+    if (!r || r->lo < 0) {
+      continue;
+    }
+    const ir::Var z = temp(s.ctx, var->name, "ze", &var->name);
+    pre.push_back(ir::ZeroExtend{.src = *src, .dst = z});
+    v = z;
+  }
+  if (pre.empty()) {
+    return std::nullopt;
+  }
+  DefUseRewrite r;
+  r.is_rewrite = true;
+  r.is_list = true;
+  r.replacement = std::move(pre);
+  r.replacement.push_back(ir::Binary{.op = binary.op,
+                                     .src1 = std::move(operands[0]),
+                                     .src2 = std::move(operands[1]),
+                                     .dst = binary.dst});
+  return r;
+}
+
 bool is_compare(BK op) {
   switch (op) {
     case BK::Equal:
@@ -393,6 +458,9 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
                                      const PassContext& ctx, std::size_t at,
                                      std::optional<value_range::Guards>& guards) {
   const Site s{ctx, env, static_cast<std::ptrdiff_t>(at), &guards};
+  if (const auto* ext = std::get_if<ir::SignExtend>(&instr)) {
+    return unsigned_extend(*ext, s);
+  }
   if (const auto* jump = std::get_if<ir::JumpIfCmp>(&instr)) {
     if (!is_compare(ir::kind(jump->op))) {
       return std::nullopt;
@@ -424,6 +492,11 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
     return std::nullopt;
   }
   const BK op = ir::kind(binary->op);
+  if (op == BK::Add && ctx.symbols != nullptr && ctx.ssa_dsts != nullptr) {
+    if (auto r = unsigned_index(*binary, s)) {
+      return r;
+    }
+  }
   if (is_compare(op)) {
     if (const auto result = decided_compare(op, binary->src1, binary->src2, s)) {
       const auto* dst = std::get_if<ir::Var>(&binary->dst);

@@ -41,37 +41,21 @@ check:
    ORA   __zpabi_check__v1_1
    ORA   __zpabi_check__v1_2
    ORA   __zpabi_check__v1_3
-   BNE   .or_true@2
+   BEQ   .lnot_true@0
    LDA   #$00
-   STA   __local_check__2
-   BEQ   .or_end@3
-.or_true@2:
+   BEQ   .lnot_end@1
+.lnot_true@0:
    LDA   #$01
-   STA   __local_check__2
-   LDA   #$00
-.or_end@3:
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
-   STA   __local_check__fail
-   ORA   __local_check__2
-   ORA   __local_check__fail
-   BEQ   .lnot_true@2
-   LDA   #$00
-   BEQ   .lnot_end@3
-.lnot_true@2:
-   LDA   #$01
-.lnot_end@3:
+.lnot_end@1:
    STA   __local_check__fail
    LDA   #$00
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@2
    LDA   __local_check__fail
    CMP   #$01
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@2
    LDA   #$00
    BEQ   .if_end@4
-.jcmp_skip@4:
+.jcmp_skip@2:
    LDA   #$04
 .if_end@4:
    STA   __local_check__fail
@@ -101,17 +85,17 @@ check:
 .if_end@6:
    LDA   __zpabi_check__v2_3
    CMP   #$EC
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@3
    LDA   __zpabi_check__v2_2
    CMP   #$1D
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@3
    LDA   __zpabi_check__v2_1
    CMP   #$7D
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@3
    LDA   __zpabi_check__v2_0
    CMP   #$A0
    BEQ   .if_end@9
-.jcmp_skip@5:
+.jcmp_skip@3:
    LDA   __local_check__fail
    ORA   #$80
    STA   __local_check__fail

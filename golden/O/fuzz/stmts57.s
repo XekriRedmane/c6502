@@ -43,6 +43,7 @@ __local_main__l22_1	EQU	$A0
 __local_main__l22_0	EQU	$A1
 __local_f14__l18	EQU	$A2
 __local_mix__0	EQU	$A2
+__local_f14__0	EQU	$A3
 __local_mix__1	EQU	$A3
 __local_mix__2	EQU	$A4
 __local_mix__3	EQU	$A5
@@ -379,16 +380,16 @@ f14:
    STA   gs8+3
    LDA   @8.s21
    AND   #$03
-   STA   @8.s21
-   STA   ga7+12
+   STA   __local_f14__0
    LDA   #$00
    STA   @8.s21+1
-   STA   ga7+13
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
+   LDY   #$00
+   STY   ga7+13
    STA   ga7+14
    STA   ga7+15
+   LDA   __local_f14__0
+   STA   @8.s21
+   STA   ga7+12
    LDA   #$68
    RTS
 
@@ -402,12 +403,12 @@ main:
    ADC   #$2C
    STA   __local_main__2
    LDA   z5
-   BMI   .sx_neg@16
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@17:
+.sx_done@15:
    STA   HARGS+1
    LDA   z5
    STA   HARGS
@@ -417,12 +418,12 @@ main:
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+7
-   BMI   .sx_neg@18
+   BMI   .sx_neg@16
    LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
+   BEQ   .sx_done@17
+.sx_neg@16:
    LDA   #$FF
-.sx_done@19:
+.sx_done@17:
    JSR   main@run1
    LDA   #$04
    STA   __zpabi_f14__p15_0
@@ -454,12 +455,12 @@ main:
    CPX   #$03
    BCS   .loop@0_break
    LDA   g1
-   BMI   .sx_neg@20
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@21
-.sx_neg@20:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@21:
+.sx_done@19:
    STA   __zpabi_f14__p15_1
    LDA   g1
    ADC   g2
@@ -468,20 +469,20 @@ main:
    INC   __zpabi_f14__p15_1
 .carry_inc@0:
    LDA   __zpabi_f14__p15_1
+   BMI   .sx_neg@20
+   LDA   #$00
+   BEQ   .sx_done@21
+.sx_neg@20:
+   LDA   #$FF
+.sx_done@21:
+   STA   __zpabi_f14__p15_2
+   LDA   gs8+3
    BMI   .sx_neg@22
    LDA   #$00
    BEQ   .sx_done@23
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
-   STA   __zpabi_f14__p15_2
-   LDA   gs8+3
-   BMI   .sx_neg@24
-   LDA   #$00
-   BEQ   .sx_done@25
-.sx_neg@24:
-   LDA   #$FF
-.sx_done@25:
    STA   __zpabi_f14__p17_1
    JSR   main@run1
    LDA   __zpabi_f14__p15_2
@@ -510,12 +511,12 @@ main:
    RTS
 .vthread@0:
    LDA   gs8+3
-   BMI   .sx_neg@28
+   BMI   .sx_neg@26
    LDA   #$00
-   BEQ   .sx_done@29
-.sx_neg@28:
+   BEQ   .sx_done@27
+.sx_neg@26:
    LDA   #$FF
-.sx_done@29:
+.sx_done@27:
    STA   HARGS+1
    LDA   gs8+3
    STA   HARGS

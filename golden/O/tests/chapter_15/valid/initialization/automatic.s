@@ -42,31 +42,31 @@ __local_test_type_conversion__arr_25	EQU	$94
 __local_test_non_constant__arr_32	EQU	$95
 __local_test_partial__7	EQU	$95
 __local_test_type_conversion__arr_24	EQU	$95
-__local_test_non_constant__arr_31	EQU	$96
+__local_test_non_constant__arr_25	EQU	$96
 __local_test_partial__arr	EQU	$96
-__local_test_non_constant__arr_30	EQU	$97
-__local_test_non_constant__arr_29	EQU	$98
-__local_test_non_constant__arr_28	EQU	$99
-__local_test_non_constant__arr_27	EQU	$9A
-__local_test_non_constant__arr_26	EQU	$9B
-__local_test_non_constant__arr_25	EQU	$9C
-__local_test_non_constant__arr_24	EQU	$9D
-__local_test_non_constant__arr_23	EQU	$9E
+__local_test_non_constant__arr_24	EQU	$97
+__local_test_non_constant__arr_23	EQU	$98
+__local_test_non_constant__arr_22	EQU	$99
+__local_test_non_constant__arr_21	EQU	$9A
+__local_test_non_constant__arr_20	EQU	$9B
+__local_test_non_constant__arr_19	EQU	$9C
+__local_test_non_constant__arr_18	EQU	$9D
+__local_test_non_constant__arr_17	EQU	$9E
 __local_test_type_conversion__arr_15	EQU	$9E
-__local_test_non_constant__arr_22	EQU	$9F
-__local_test_non_constant__arr_21	EQU	$A0
-__local_test_non_constant__arr_20	EQU	$A1
-__local_test_non_constant__arr_19	EQU	$A2
-__local_test_non_constant__arr_18	EQU	$A3
-__local_test_non_constant__arr_17	EQU	$A4
+__local_test_non_constant__arr_16	EQU	$9F
+__local_test_non_constant__arr_15	EQU	$A0
 __local_test_type_conversion__arr_9	EQU	$A4
-__local_test_non_constant__arr_16	EQU	$A5
 __local_test_type_conversion__arr_8	EQU	$A5
-__local_test_non_constant__arr_15	EQU	$A6
+__local_test_non_constant__arr_31	EQU	$B0
+__local_test_non_constant__arr_30	EQU	$B1
+__local_test_non_constant__arr_29	EQU	$B2
+__local_test_non_constant__arr_28	EQU	$B3
+__local_test_non_constant__arr_27	EQU	$B4
+__local_test_non_constant__arr_26	EQU	$B5
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__i,__local_main__3 indirect=false in_cycle=false
-; def test_non_constant params=__zpabi_test_non_constant__negative_7billion_0,__zpabi_test_non_constant__negative_7billion_1,__zpabi_test_non_constant__negative_7billion_2,__zpabi_test_non_constant__negative_7billion_3,__zpabi_test_non_constant__negative_7billion_4,__zpabi_test_non_constant__negative_7billion_5,__zpabi_test_non_constant__negative_7billion_6,__zpabi_test_non_constant__negative_7billion_7,__zpabi_test_non_constant__ptr_0,__zpabi_test_non_constant__ptr_1 locals=__local_test_non_constant__arr_39,__local_test_non_constant__arr_38,__local_test_non_constant__arr_37,__local_test_non_constant__arr_36,__local_test_non_constant__arr_35,__local_test_non_constant__arr_34,__local_test_non_constant__arr_33,__local_test_non_constant__arr_32,__local_test_non_constant__arr_31,__local_test_non_constant__arr_30,__local_test_non_constant__arr_29,__local_test_non_constant__arr_28,__local_test_non_constant__arr_27,__local_test_non_constant__arr_26,__local_test_non_constant__arr_25,__local_test_non_constant__arr_24,__local_test_non_constant__arr_23,__local_test_non_constant__arr_22,__local_test_non_constant__arr_21,__local_test_non_constant__arr_20,__local_test_non_constant__arr_19,__local_test_non_constant__arr_18,__local_test_non_constant__arr_17,__local_test_non_constant__arr_16,__local_test_non_constant__arr_15,__local_test_non_constant__arr_14,__local_test_non_constant__arr_13,__local_test_non_constant__arr_12,__local_test_non_constant__arr_11,__local_test_non_constant__arr_10,__local_test_non_constant__arr_9,__local_test_non_constant__arr_8,__local_test_non_constant__arr_7,__local_test_non_constant__arr_6,__local_test_non_constant__arr_5,__local_test_non_constant__arr_4,__local_test_non_constant__arr_3,__local_test_non_constant__arr_2,__local_test_non_constant__arr_1,__local_test_non_constant__arr_0,__local_test_non_constant__0,__local_test_non_constant__1,__local_test_non_constant__2,__local_test_non_constant__3,__local_test_non_constant__4,__local_test_non_constant__5,__local_test_non_constant__6,__local_test_non_constant__7 indirect=false in_cycle=false changes=__zpabi_test_non_constant__negative_7billion_0,__zpabi_test_non_constant__negative_7billion_1,__zpabi_test_non_constant__negative_7billion_2,__zpabi_test_non_constant__negative_7billion_3,__zpabi_test_non_constant__negative_7billion_4,__zpabi_test_non_constant__negative_7billion_5,__zpabi_test_non_constant__negative_7billion_6,__zpabi_test_non_constant__negative_7billion_7
+; def test_non_constant params=__zpabi_test_non_constant__negative_7billion_0,__zpabi_test_non_constant__negative_7billion_1,__zpabi_test_non_constant__negative_7billion_2,__zpabi_test_non_constant__negative_7billion_3,__zpabi_test_non_constant__negative_7billion_4,__zpabi_test_non_constant__negative_7billion_5,__zpabi_test_non_constant__negative_7billion_6,__zpabi_test_non_constant__negative_7billion_7,__zpabi_test_non_constant__ptr_0,__zpabi_test_non_constant__ptr_1 locals=__local_test_non_constant__arr_39,__local_test_non_constant__arr_38,__local_test_non_constant__arr_37,__local_test_non_constant__arr_36,__local_test_non_constant__arr_35,__local_test_non_constant__arr_34,__local_test_non_constant__arr_33,__local_test_non_constant__arr_32,__local_test_non_constant__arr_25,__local_test_non_constant__arr_24,__local_test_non_constant__arr_23,__local_test_non_constant__arr_22,__local_test_non_constant__arr_21,__local_test_non_constant__arr_20,__local_test_non_constant__arr_19,__local_test_non_constant__arr_18,__local_test_non_constant__arr_17,__local_test_non_constant__arr_16,__local_test_non_constant__arr_15,__local_test_non_constant__arr_14,__local_test_non_constant__arr_13,__local_test_non_constant__arr_12,__local_test_non_constant__arr_11,__local_test_non_constant__arr_10,__local_test_non_constant__arr_9,__local_test_non_constant__arr_8,__local_test_non_constant__arr_7,__local_test_non_constant__arr_6,__local_test_non_constant__arr_5,__local_test_non_constant__arr_4,__local_test_non_constant__arr_3,__local_test_non_constant__arr_2,__local_test_non_constant__arr_1,__local_test_non_constant__arr_0,__local_test_non_constant__arr_31,__local_test_non_constant__arr_30,__local_test_non_constant__arr_29,__local_test_non_constant__arr_28,__local_test_non_constant__arr_27,__local_test_non_constant__arr_26,__local_test_non_constant__0,__local_test_non_constant__1 indirect=false in_cycle=false changes=__zpabi_test_non_constant__negative_7billion_0,__zpabi_test_non_constant__negative_7billion_1,__zpabi_test_non_constant__negative_7billion_2,__zpabi_test_non_constant__negative_7billion_3,__zpabi_test_non_constant__negative_7billion_4,__zpabi_test_non_constant__negative_7billion_5,__zpabi_test_non_constant__negative_7billion_6,__zpabi_test_non_constant__negative_7billion_7
 ; def test_partial params= locals=__local_test_partial__0,__local_test_partial__1,__local_test_partial__2,__local_test_partial__3,__local_test_partial__4,__local_test_partial__5,__local_test_partial__6,__local_test_partial__7,__local_test_partial__arr,__local_test_partial__9,__local_test_partial__10,__local_test_partial__11,__local_test_partial__12,__local_test_partial__13,__local_test_partial__14,__local_test_partial__15,__local_test_partial__16,__local_test_partial__17,__local_test_partial__18,__local_test_partial__19,__local_test_partial__20,__local_test_partial__21,__local_test_partial__22,__local_test_partial__23,__local_test_partial__24,__local_test_partial__25,__local_test_partial__26,__local_test_partial__27,__local_test_partial__28,__local_test_partial__29,__local_test_partial__30,__local_test_partial__31,__local_test_partial__32,__local_test_partial__33,__local_test_partial__34,__local_test_partial__35,__local_test_partial__36,__local_test_partial__37,__local_test_partial__38,__local_test_partial__39,__local_test_partial__40,__local_test_partial__41,__local_test_partial__42,__local_test_partial__43,__local_test_partial__44,__local_test_partial__45,__local_test_partial__46,__local_test_partial__47 indirect=false in_cycle=false
 ; def test_preserve_stack params= locals=__local_test_preserve_stack__arr_5,__local_test_preserve_stack__arr_4,__local_test_preserve_stack__arr_3,__local_test_preserve_stack__arr_2,__local_test_preserve_stack__arr_0,__local_test_preserve_stack__arr_1 indirect=false in_cycle=false
 ; def test_simple params= locals=__local_test_simple__arr_23,__local_test_simple__arr_22,__local_test_simple__arr_21,__local_test_simple__arr_20,__local_test_simple__arr_19,__local_test_simple__arr_18,__local_test_simple__arr_17,__local_test_simple__arr_16,__local_test_simple__arr_15,__local_test_simple__arr_14,__local_test_simple__arr_13,__local_test_simple__arr_12,__local_test_simple__arr_11,__local_test_simple__arr_10,__local_test_simple__arr_9,__local_test_simple__arr_8,__local_test_simple__arr_7,__local_test_simple__arr_6,__local_test_simple__arr_5,__local_test_simple__arr_4,__local_test_simple__arr_3,__local_test_simple__arr_2,__local_test_simple__arr_1,__local_test_simple__arr_0 indirect=false in_cycle=false
@@ -460,47 +460,31 @@ test_non_constant:
    ORA   __zpabi_test_non_constant__negative_7billion_7
    BEQ   .cond_else@13
    LDA   #$02
-   STA   __local_test_non_constant__arr_32
-   LDA   #$00
-   BEQ   .sx_done@9
+   BNE   .cond_end@14
 .cond_else@13:
    LDA   #$03
-   STA   __local_test_non_constant__arr_32
-   LDA   #$00
-   BPL   .sx_done@9
-   LDA   #$FF
-.sx_done@9:
-   STA   __local_test_non_constant__arr_34
-   STA   __local_test_non_constant__arr_35
-   STA   __local_test_non_constant__arr_36
-   STA   __local_test_non_constant__arr_37
+.cond_end@14:
    STA   __local_test_non_constant__arr_38
-   STA   __local_test_non_constant__arr_39
    LDA   __local_test_non_constant__arr_24
    CLC
-   ADC   __local_test_non_constant__arr_32
+   ADC   __local_test_non_constant__arr_38
    STA   __local_test_non_constant__arr_24
    LDA   __local_test_non_constant__arr_25
    ADC   #$00
    STA   __local_test_non_constant__arr_25
-   LDA   __local_test_non_constant__arr_26
-   ADC   __local_test_non_constant__arr_34
-   STA   __local_test_non_constant__arr_26
-   LDA   __local_test_non_constant__arr_27
-   ADC   __local_test_non_constant__arr_35
-   STA   __local_test_non_constant__arr_27
-   LDA   __local_test_non_constant__arr_28
-   ADC   __local_test_non_constant__arr_36
-   STA   __local_test_non_constant__arr_28
-   LDA   __local_test_non_constant__arr_29
-   ADC   __local_test_non_constant__arr_37
-   STA   __local_test_non_constant__arr_29
-   LDA   __local_test_non_constant__arr_30
-   ADC   __local_test_non_constant__arr_38
-   STA   __local_test_non_constant__arr_30
-   LDA   __local_test_non_constant__arr_31
-   ADC   __local_test_non_constant__arr_39
-   STA   __local_test_non_constant__arr_31
+   BCC   .carry_inc@0
+   INC   __local_test_non_constant__arr_26
+   BNE   .carry_inc@0
+   INC   __local_test_non_constant__arr_27
+   BNE   .carry_inc@0
+   INC   __local_test_non_constant__arr_28
+   BNE   .carry_inc@0
+   INC   __local_test_non_constant__arr_29
+   BNE   .carry_inc@0
+   INC   __local_test_non_constant__arr_30
+   BNE   .carry_inc@0
+   INC   __local_test_non_constant__arr_31
+.carry_inc@0:
    DEY
    LDA   __zpabi_test_non_constant__negative_7billion_7
    CMP   #$FF
@@ -619,12 +603,12 @@ test_type_conversion:
    INY
    LDA   (__local_test_type_conversion__ptr),Y
    STA   __local_test_type_conversion__arr_9
-   BMI   .sx_neg@10
+   BMI   .sx_neg@8
    LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
+   BEQ   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
-.sx_done@11:
+.sx_done@9:
    STA   __local_test_type_conversion__arr_15
    LDA   #$00
    DEY

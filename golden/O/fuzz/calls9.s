@@ -271,23 +271,17 @@ f3:
    LDA   #$00
 .or_end@4:
    STA   __local_f3__l0_1
-   ORA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
-   STA   __local_f3__l0_2
-   STA   __local_f3__l0_3
    LDA   g2
    CMP   __local_f3__3
    LDA   g2+1
    SBC   #$00
    LDA   g2+2
-   SBC   __local_f3__l0_2
+   SBC   #$00
    LDA   g2+3
-   SBC   __local_f3__l0_3
-   BVC   .cmp_novf@6
+   SBC   #$00
+   BVC   .cmp_novf@4
    EOR   #$80
-.cmp_novf@6:
+.cmp_novf@4:
    ASL
    LDA   #$00
    ROL
@@ -307,6 +301,8 @@ f3:
    LDA   __local_f3__3
    STA   __local_f3__l0_0
    LDA   #$00
+   STA   __local_f3__l0_2
+   STA   __local_f3__l0_3
    STA   __local_f3__it_0
    STY   __local_f3__it_1
 .loop@0_start:
@@ -314,9 +310,9 @@ f3:
    CMP   #$03
    LDA   __local_f3__it_1
    SBC   #$00
-   BVC   .jcmp_novf@7
+   BVC   .jcmp_novf@5
    EOR   #$80
-.jcmp_novf@7:
+.jcmp_novf@5:
    BPL   .loop@0_break
    JSR   f5
    CLC
@@ -413,9 +409,9 @@ f2:
 .or_end@6:
    STA   $84
    ORA   #$00
-   BMI   .sx_neg@8
+   BMI   .sx_neg@6
    LDA   #$00
-.sx_neg@8:
+.sx_neg@6:
    STA   $81
    STA   $80
    LDY   #$05
@@ -701,12 +697,12 @@ f0:
    SUBROUTINE
 
    LDA   g0
-   BMI   .sx_neg@10
+   BMI   .sx_neg@8
    LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
+   BEQ   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
-.sx_done@11:
+.sx_done@9:
    STA   __local_f0__2
    LDA   g1
    ORA   g0
@@ -716,9 +712,9 @@ f0:
    LDA   __local_f0__2
    ADC   __local_f0__2
    ORA   __local_f0__1
-   BEQ   .cmp_end@12
+   BEQ   .cmp_end@10
    LDA   #$01
-.cmp_end@12:
+.cmp_end@10:
    STA   __local_f0__0
    JSR   inline_str_ret
    LDA   __local_f0__0
@@ -734,12 +730,12 @@ main:
    ROL
    STA   __local_main__8
    LDA   g0+1
-   BMI   .sx_neg@13
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@14
-.sx_neg@13:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@14:
+.sx_done@12:
    STA   __local_main__2
    LDA   g0
    EOR   g1

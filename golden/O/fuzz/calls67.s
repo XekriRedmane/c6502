@@ -193,23 +193,17 @@ f1:
    ORA   HARGS+11
    BEQ   .and_false@2
    LDA   #$01
-   STA   __local_f1__1
+   STA   HARGS+8
    LDA   #$00
    BEQ   .and_end@3
 .and_false@2:
    LDA   #$00
-   STA   __local_f1__1
-.and_end@3:
-   ORA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
-   STA   HARGS+10
-   STA   HARGS+11
-   LDA   __local_f1__1
    STA   HARGS+8
-   LDA   #$00
+.and_end@3:
    STA   HARGS+9
+   LDY   #$00
+   STY   HARGS+10
+   STA   HARGS+11
    RTS
 
 f0:
@@ -219,12 +213,12 @@ f0:
    STA   __local_f0__q
    STX   __local_f0__ps_1
    LDA   __zpabi_f0__p1_1
-   BMI   .sx_neg@11
+   BMI   .sx_neg@9
    LDA   #$00
-   BEQ   .sx_done@12
-.sx_neg@11:
+   BEQ   .sx_done@10
+.sx_neg@9:
    LDA   #$FF
-.sx_done@12:
+.sx_done@10:
    STA   __local_f0__l0_2
    STA   __local_f0__l0_3
    LDA   __zpabi_f0__p1_0
@@ -264,9 +258,9 @@ f0:
    CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
-   BVC   .jcmp_novf@13
+   BVC   .jcmp_novf@11
    EOR   #$80
-.jcmp_novf@13:
+.jcmp_novf@11:
    BMI   .lb_skip@1
    JMP   .loop@1_break
 .lb_skip@1:
@@ -284,12 +278,12 @@ f0:
    LDA   __local_f0__compound_literal_1
    JSR   f1
    LDA   __local_f0__it_1
-   BMI   .sx_neg@14
+   BMI   .sx_neg@12
    LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
+   BEQ   .sx_done@13
+.sx_neg@12:
    LDA   #$FF
-.sx_done@15:
+.sx_done@13:
    STA   __local_f0__q
    STA   __local_f0__compound_literal_1
    LDA   HARGS+8
@@ -343,12 +337,12 @@ f0:
    STA   __local_f0__q
    LDA   __zpabi_f0__p1_1
    STA   __local_f0__compound_literal_1
-   BMI   .sx_neg@16
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@17:
+.sx_done@15:
    STA   HARGS+6
    STA   HARGS+7
    LDA   __zpabi_f0__p0_0
@@ -398,12 +392,12 @@ main:
    STA   __local_main__m_0
    STX   __local_main__m_1
    TXA
-   BMI   .sx_neg@18
+   BMI   .sx_neg@16
    LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
+   BEQ   .sx_done@17
+.sx_neg@16:
    LDA   #$FF
-.sx_done@19:
+.sx_done@17:
    STA   __local_main__2
    STA   __local_main__1
    STA   __local_main__0

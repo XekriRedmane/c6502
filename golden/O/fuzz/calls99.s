@@ -1061,35 +1061,29 @@ f2:
    STA   (SSP),Y
    JSR   rec
    LDA   g0
-   STA   $8A
-   LDA   g1
-   STA   $89
-   LDA   #$00
-   BPL   .sx_done@21
-   LDA   #$FF
-.sx_done@21:
    STA   $88
+   LDA   g1
    STA   $87
    LDY   #$08
    LDA   (FP),Y
-   CMP   $89
+   CMP   $87
    INY
    LDA   (FP),Y
    SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   $88
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   $87
+   SBC   #$00
    LDA   #$00
    ROL
-   CMP   $8A
+   CMP   $88
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@22
+   BVC   .cmp_novf@20
    EOR   #$80
-.cmp_novf@22:
+.cmp_novf@20:
    ASL
    LDA   #$00
    ROL
@@ -1180,13 +1174,13 @@ f1:
    LDA   (FP),Y
    STA   $81
    CPX   #$00
-   BEQ   .shift_done@24
-.shift_loop@23:
+   BEQ   .shift_done@22
+.shift_loop@21:
    ASL   $80
    ROL   $81
    DEX
-   BNE   .shift_loop@23
-.shift_done@24:
+   BNE   .shift_loop@21
+.shift_done@22:
    LDA   $80
    CLC
    LDY   #$04
@@ -1345,9 +1339,9 @@ f0:
    ORA   (FP),Y
    DEY
    ORA   (FP),Y
-   BEQ   .cmp_end@25
+   BEQ   .cmp_end@23
    LDA   #$01
-.cmp_end@25:
+.cmp_end@23:
 
    ; epilogue
    PHA

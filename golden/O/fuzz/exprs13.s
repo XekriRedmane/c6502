@@ -28,7 +28,7 @@ __local_check__2	EQU	$97
 __local_check__3	EQU	$98
 __local_check__4	EQU	$99
 __local_check__5	EQU	$9A
-__local_check__8	EQU	$9D
+__local_check__6	EQU	$9B
 
 ; @zp-link-meta-begin
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v0_3,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2,__zpabi_check__v5_3,__zpabi_check__v5_4,__zpabi_check__v5_5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8 indirect=false in_cycle=false
@@ -151,7 +151,7 @@ check:
    SBC   __local_check__0
    LDA   #$00
    ROL
-   STA   __local_check__8
+   STA   __local_check__6
    LDA   __zpabi_check__v2_1
    BMI   .sx_neg@1
    LDA   #$00
@@ -181,48 +181,38 @@ check:
    ORA   __zpabi_check__v3_1
    BNE   .or_true@5
    LDA   #$00
-   STA   __local_check__3
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
-   STA   __local_check__3
-   LDA   #$00
 .or_end@6:
-   ORA   #$00
-   BPL   .sx_done@4
-   LDA   #$FF
-.sx_done@4:
-   STA   __local_check__1
-   STA   __local_check__0
-   LDA   __local_check__3
    CMP   HARGS+8
    LDA   #$00
    SBC   HARGS+9
-   LDA   __local_check__1
+   LDA   #$00
    SBC   HARGS+10
-   LDA   __local_check__0
+   LDA   #$00
    SBC   HARGS+11
-   BVC   .cmp_novf@5
+   BVC   .cmp_novf@3
    EOR   #$80
-.cmp_novf@5:
+.cmp_novf@3:
    ASL
-   LDA   __local_check__8
+   LDA   __local_check__6
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@6
+   BVC   .cmp_novf@4
    EOR   #$80
-.cmp_novf@6:
+.cmp_novf@4:
    ASL
    LDA   #$00
    ROL
    STA   __local_check__0
    LDA   #$00
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@5
    LDA   __local_check__0
    CMP   #$01
    BEQ   .if_end@7
-.jcmp_skip@7:
+.jcmp_skip@5:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0

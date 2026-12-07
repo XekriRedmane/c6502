@@ -1,8 +1,8 @@
-// Python's `re.match` on the patterns of c99.lark's terminals, as
-// Lark compiles them, over spellings chosen to reach their
-// alternatives and repeats and over random ones, recorded by a script
-// from Python's results. Each case gives the end of each terminal's
-// match at position 0, or -1 for none, in the order of `kPatterns`.
+// `py_regex`'s match of the patterns of c99.lark's terminals, as Lark
+// compiles them, over spellings chosen to reach their alternatives and
+// repeats and over random ones. Each case gives the end of each
+// terminal's match at position 0, or -1 for none, in the order of
+// `kPatterns`, as Python's `re.match` gives it.
 #include <string>
 #include <vector>
 

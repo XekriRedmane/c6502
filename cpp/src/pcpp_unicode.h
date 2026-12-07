@@ -1,7 +1,6 @@
 // Tables of the classes of code points that Python 3.11 (Unicode
-// 14.0.0) gives, which a script wrote in step 6 of the port and which
-// are edited by hand since. Each table lists the ranges [first, last]
-// of the code points of one class, as Python gives the class.
+// 14.0.0) gives, edited by hand. Each table lists the ranges [first,
+// last] of the code points of one class, as Python gives the class.
 #pragma once
 
 #include <cstdint>

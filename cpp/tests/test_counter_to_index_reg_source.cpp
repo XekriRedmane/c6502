@@ -1,4 +1,4 @@
-// The `-S -O` text of tests/test_counter_to_index_reg.py's delay loop.
+// The `-S -O` text of a delay loop.
 #include <string>
 
 #include "compile_case.h"

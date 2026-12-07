@@ -1,6 +1,6 @@
-// A port of `fnmatch.translate` and `fnmatchcase` from Python 3.11's
-// Lib/fnmatch.py, which work on code points, matched with py_regex,
-// which matches as Python's `re` does.
+// `fnmatch.translate` and `fnmatchcase` as Python 3.11's Lib/fnmatch.py
+// gives them, on code points, matched with py_regex, which matches as
+// Python's `re` does.
 #include "fnmatch.h"
 
 #include <map>
@@ -154,7 +154,7 @@ std::string translate(std::string_view pattern) {
 }
 
 bool fnmatchcase(std::string_view name, std::string_view pat) {
-  // Python keeps the compiled patterns in an `lru_cache`.
+  // The compiled patterns are cached.
   static std::map<std::string, py_regex::Regex, std::less<>> cache;
   auto it = cache.find(pat);
   if (it == cache.end()) {

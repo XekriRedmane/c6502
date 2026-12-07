@@ -1,5 +1,4 @@
-// The `-S -O` text of tests/test_sink_increment.py's post-decrement
-// test.
+// The `-S -O` text of a post-decrement test.
 #include <string>
 
 #include "compile_case.h"

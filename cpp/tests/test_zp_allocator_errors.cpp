@@ -1,8 +1,7 @@
-// Calls of the zero-page allocators that no Python unit test makes: the
-// errors for a cycle among zp_abi functions and for slots and a pool
-// that fit nowhere, a pool in the fallback range, and a caller's and its
-// callee's pools, each with what the Python function returned or the
-// exception it raised.
+// Calls of the zero-page allocators: the errors for a cycle among
+// zp_abi functions and for slots and a pool that fit nowhere, a pool in
+// the fallback range, and a caller's and its callee's pools, each with
+// what the function returns or the exception it throws.
 #include "doctest.h"
 #include "sharing_case.h"
 

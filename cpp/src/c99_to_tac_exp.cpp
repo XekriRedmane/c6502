@@ -412,9 +412,9 @@ std::optional<Val> Translator::translate_call(bool hw, const std::optional<Type>
       if (!ptr && std::holds_alternative<c99::Pointer>(strip_quals(sym->type))) {
         ptr = tac::Var{.name = *name};
       }
-      // A call to a `[[noreturn]]` function, by any of its declarations.
-      // The call graph leaves it out when it passes no arguments
-      // (passes/call_edges.py).
+      // A call to a `[[noreturn]]` function, by any of its
+      // declarations. The call graph leaves it out when it passes no
+      // arguments (passes/call_edges.h).
       if (!ptr) {
         if (const auto* f = std::get_if<passes::FunAttr>(&sym->attrs)) {
           noreturn = f->noreturn;

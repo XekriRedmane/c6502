@@ -12,13 +12,10 @@
 // helper may use more of HARGS as scratch, since HARGS is caller-saved.
 //
 // A shift by a count of the width or more gives 0 (`asl`, `lsr`) or the
-// sign in every bit (`asr`), as the simulator's Python hooks do. A
-// division by zero gives the dividend as the remainder, a quotient of
-// all ones from `udivmod`, and from `sdivmod` a quotient of -1 for a
-// dividend of 0 or more and 1 for a negative one. On 18 Nov 2026 each
-// helper gave the same bytes as its Python hook on edge cases and
-// random operands, and on 19 Nov 2026 `bin16_to_bcd` on all 65536
-// inputs.
+// sign in every bit (`asr`). A division by zero gives the dividend as
+// the remainder, a quotient of all ones from `udivmod`, and from
+// `sdivmod` a quotient of -1 for a dividend of 0 or more and 1 for a
+// negative one.
 #pragma once
 
 #include <string>
@@ -34,7 +31,7 @@ namespace c6502::rtlib {
 const std::vector<asm_ast::Function>& all_helper_functions();
 
 // Returns the dump of the program of every helper, in the dump format
-// (ir_dump.py), which `c6502cpp helper-dump` writes.
+// (src/asdl/runtime.h), which `c6502cpp helper-dump` writes.
 std::string helper_dump();
 
 // Returns the names of the helpers that set the decimal flag and must

@@ -1,6 +1,5 @@
-// The simulator tests of tests/test_register_arguments.py: a program with
-// the shapes around arguments that arrive in A and X returns 0 in both
-// pipelines.
+// A program with the shapes around arguments that arrive in A and X
+// returns 0 in both pipelines.
 #include <cstdint>
 #include <string>
 #include <tuple>

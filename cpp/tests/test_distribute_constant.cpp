@@ -1,6 +1,4 @@
-// A test of `distribute_constant`, which has no Python unit tests of its
-// own. The expected function is what the Python pass returns for the
-// same input.
+// A test of `distribute_constant`.
 #include <string>
 
 #include "asdl/runtime.h"

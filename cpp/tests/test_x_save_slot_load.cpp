@@ -1,4 +1,3 @@
-// The tests of tests/test_x_save_slot_load.py, ported.
 #include <vector>
 
 #include "asm_ast.h"

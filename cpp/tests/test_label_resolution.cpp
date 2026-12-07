@@ -1,11 +1,6 @@
-// The calls of label resolution that the Python unit tests make, each
-// recorded with Python's result: the input program's dump, and the
-// output's dump or the message of the LabelResolutionError. They are
-// the distinct calls of tests/test_label_resolution.py, a call of
-// `resolve_function` on the legacy `Function` recorded as the call of
-// `resolve_program` on the program of the function_decl it builds, and
-// from the rest of the suite one call for each other message the pass
-// raised.
+// Recorded calls of label resolution, each with the input program's
+// dump, and the output's dump or the message of the
+// LabelResolutionError, with a call for each message the pass gives.
 #include <string>
 
 #include "c99_ast.h"

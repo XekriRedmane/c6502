@@ -1,8 +1,7 @@
-// The walks over the c99 AST that parser.py makes with
-// `dataclasses.fields`, declared in parser_descent.h. A type holds no
-// expression, so the walks skip the types and visit the fields that
-// hold expressions, statements, and declarations, in the order of the
-// `.asdl`'s fields.
+// The walks over the c99 AST, declared in parser_descent.h. A type
+// holds no expression, so the walks skip the types and visit the fields
+// that hold expressions, statements, and declarations, in the order of
+// the `.asdl`'s fields.
 #pragma once
 
 #include <type_traits>

@@ -1,7 +1,6 @@
-// The C++ side of tools/capture_helpers.py: the values of the shared
-// asm helpers on a recorded function, program, or TAC function, written
-// in the encoding the Python side writes, so the two can be compared
-// line by line (`c6502cpp check-helpers`).
+// The values of the shared asm helpers on a recorded function, program,
+// or TAC function, written in the encoding of the recorded values, so
+// the two can be compared line by line (`c6502cpp check-helpers`).
 #pragma once
 
 #include <optional>
@@ -33,8 +32,8 @@ HelperContext parse_context(const json::Value& v);
 // One helper's value, by its name in the record.
 using Values = std::vector<std::pair<std::string, std::string>>;
 
-// Returns the values `function_values` in tools/capture_helpers.py
-// gives for `fn` in `ctx`, in the same order.
+// Returns the values of the asm helpers for `fn` in `ctx`, in the order
+// of the records.
 Values function_values(const asm_ast::Function& fn, const HelperContext& ctx);
 
 // Returns `unreachable_by_pointer` of `prog`.
@@ -43,16 +42,15 @@ Values program_values(const asm_ast::Program& prog);
 // Returns `call_edges`'s values on the TAC function `fn`.
 Values tac_values(const tac_ast::Function& fn);
 
-// Returns the values `stage_values` in tools/capture_helpers.py gives
-// for the code generation helpers on a `tables` record, whose JSON
-// object `v` holds the TAC program, the symbol and type tables, the
-// shares, and the runtime layout that `find_shares` was given and
-// returned (src/stage_helper_checks.cpp).
+// Returns the values of the code generation helpers on a `tables`
+// record, whose JSON object `v` holds the TAC program, the symbol and
+// type tables, the shares, and the runtime layout that `find_shares`
+// was given and returned (src/stage_helper_checks.cpp).
 Values stage_values(const json::Value& v);
 
 // Returns the values of the TAC CFG and its analyses on each function
 // of `fns`, and of `recursion_saves::defs_in` on each instruction of
-// `instrs`, as `_cfg_values` in tools/capture_helpers.py gives them.
+// `instrs`.
 Values cfg_values(const std::vector<const tac_ast::Function*>& fns,
                   const std::vector<const tac_ast::Type_instruction*>& instrs);
 
@@ -60,17 +58,16 @@ Values cfg_values(const std::vector<const tac_ast::Function*>& fns,
 // JSON object `v` holds the names.
 Values pseudo_values(const json::Value& v);
 
-// Returns the values `tac_opt_values` in tools/capture_helpers.py gives
-// for the TAC optimizer's helpers on a `tacopt` record, whose JSON
-// object `v` holds the function a pass was given, the symbols of its
-// operands, and the SSA names (src/tac_helper_checks.cpp).
+// Returns the values of the TAC optimizer's helpers on a `tacopt`
+// record, whose JSON object `v` holds the function a pass was given,
+// the symbols of its operands, and the SSA names
+// (src/tac_helper_checks.cpp).
 Values tac_opt_values(const json::Value& v);
 
-// Returns the values `front_values` in tools/capture_helpers.py gives
-// for the c99 type queries on a `c99types` record, whose JSON object
-// `v` holds the dumps of the types and the top-level declarations of a
-// type-checked program and the names of its symbol table
-// (src/front_helper_checks.cpp).
+// Returns the values of the c99 type queries on a `c99types` record,
+// whose JSON object `v` holds the dumps of the types and the top-level
+// declarations of a type-checked program and the names of its symbol
+// table (src/front_helper_checks.cpp).
 Values front_values(const json::Value& v);
 
 // Returns how many values the recorded value of helper `name` holds:

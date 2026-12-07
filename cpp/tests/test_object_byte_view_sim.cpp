@@ -1,8 +1,7 @@
-// The simulator tests of tests/test_object_byte_view.py: programs that
-// read and write a static object a byte at a time through a cast of its
-// address, `((uint8_t *)&S)[i]`, run in both pipelines, and a byte
-// written before the whole object is read in the same function reaches
-// the read.
+// Programs that read and write a static object a byte at a time through
+// a cast of its address, `((uint8_t *)&S)[i]`, run in both pipelines,
+// and a byte written before the whole object is read in the same
+// function reaches the read.
 #include <cstdint>
 #include <string>
 #include <tuple>

@@ -1,4 +1,4 @@
-// The `-S -O` text of tests/test_narrow_widened_arith.py's byte shifts.
+// The `-S -O` text of byte shifts.
 #include <string>
 
 #include "compile_case.h"

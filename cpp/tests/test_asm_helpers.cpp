@@ -1,11 +1,8 @@
-// The tests of the shared asm helpers: tests/test_asm_liveness.py
-// ported, with every assertion of its tests in a case below, the
-// liveness tests of test_carry_return.py and test_divide_shapes.py, a
-// first port of tests/test_asm_aliasing.py and tests/test_asm_cfg.py,
-// whose tests have a case each in test_asm_aliasing.cpp and
-// test_asm_cfg.cpp, and cases from the docstrings of decimal_arith,
-// asm_dead_store, inc_peephole, dead_a_arith, call_edges, and
-// sim/assembler.py.
+// Tests of the shared asm helpers: asm liveness, including the
+// liveness of carry returns and of the divide shapes, aliasing and the
+// asm CFG (test_asm_aliasing.cpp and test_asm_cfg.cpp test both
+// further), and cases of decimal_arith, asm_dead_store, inc_peephole,
+// dead_a_arith, call_edges, and the simulator's assembler.
 #include <set>
 #include <string>
 #include <vector>

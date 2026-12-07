@@ -1,5 +1,4 @@
-// tests/test_typeof.py's program of C23's typeof operators on the TAC
-// interpreter.
+// A program of C23's typeof operators on the TAC interpreter.
 #include <string>
 
 #include "compile_case.h"

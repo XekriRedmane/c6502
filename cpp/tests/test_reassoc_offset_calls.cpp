@@ -1,17 +1,7 @@
-// The calls of `tac_reassoc_offset_constant`
-// (passes/optimization/reassoc_offset.py) that the Python unit tests
-// make, each with the function the test gives the pass, the symbols the
-// call read and the SSA names, and what the Python pass returned and
-// changed, which the C++ pass must return and change too. They were
-// recorded by wrapping the Python passes while
-// tests/test_constant_folding.py, test_strength_reduction.py,
-// test_static_const_fold.py, test_reassoc_offset_licm.py,
-// test_split_tables.py, test_pointer_member_access.py, and
-// test_narrow_byte_range.py ran, leaving out each call whose record
-// takes more than 15 KB. Every call that TestReassocOffset in
-// tests/test_reassoc_offset_licm.py makes is here, and of the other
-// tests the calls that changed their function. A test that calls the
-// pass several times gives a case for each distinct call.
+// Calls of `tac_reassoc_offset_constant`, each with the function given
+// to the pass, the symbols the call read and the SSA names, and what
+// the pass returns and changes. A test that calls the pass several
+// times gives a case for each distinct call.
 #include "doctest.h"
 #include "stage_case.h"
 

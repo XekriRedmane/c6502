@@ -1,5 +1,5 @@
-// The tests of TestPointerSelfStore in tests/test_pointer_member_access.py
-// and of the element store in tests/test_element_rmw.py, ported.
+// Tests of `apply_pointer_self_store_drop`, which drops the store of a
+// byte read through a pointer back to the same byte.
 #include <string>
 
 #include "asm_text.h"
@@ -16,7 +16,7 @@ using c6502::asm_text::program;
 const c6502::passes::SymbolAddrs kZp = {
     {"__local_f__t", 0x80}, {"__local_f__u", 0x81}, {"P", 0xF4}};
 
-// Runs the pass with the slots of tests/test_pointer_member_access.py.
+// Runs the pass with two locals' slots and the pointer P in zero page.
 std::string run(const std::string& instrs) {
   return instructions(c6502::passes::apply_pointer_self_store_drop(
       program(instrs), c6502::passes::AsmContext{}, &kZp));

@@ -1,8 +1,6 @@
-// tests/test_ir_dump.py's `test_cpp_reads_and_writes_the_same_bytes`:
-// the dumps of tests/ir_dump/, the four IRs of
-// examples/paint_hud_strip_p1.c compiled with -O as the Python compiler
-// wrote them on 25 Nov 2026, read and written again byte for byte.
-// test_ir.cpp round-trips the sample program of that module.
+// The dumps of tests/ir_dump/, the four IRs of
+// examples/paint_hud_strip_p1.c compiled with -O, read and written
+// again byte for byte. test_ir.cpp round-trips a sample program.
 #include <string>
 
 #include "asdl/runtime.h"

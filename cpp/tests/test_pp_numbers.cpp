@@ -1,7 +1,6 @@
-// The Python pp_numbers functions' results on spellings that reach
-// every branch of the module, recorded by a script from Python's
-// results, since the corpus spells few constants with separators,
-// binary digits, floating forms, or `wb` suffixes.
+// The pp_numbers functions' results on spellings that reach every
+// branch of the module, since the corpus spells few constants with
+// separators, binary digits, floating forms, or `wb` suffixes.
 #include <string>
 
 #include "doctest.h"

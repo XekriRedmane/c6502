@@ -1,14 +1,9 @@
-// The recorded calls of `tac_fold_short_circuit_jump`, the C++ port of
-// passes/optimization/short_circuit_jump_fold.py, with what the Python
-// pass returned. They were recorded with the capture harness's wrappers
-// while tests/test_short_circuit_jump_fold.py,
-// tests/test_known_compare_thread.py, and tests/test_flag_compares.py
-// ran, through the TAC optimizer's driver and through the Python entry
-// points that the tests call directly. They are the calls that changed
-// the function or the symbols, and the calls of small synthetic
-// functions through those entry points. The cases after them are the
-// calls of the corpus (tools/capture_passes.py) that changed the
-// function and whose input dump is under 3,000 characters long.
+// The recorded calls of `tac_fold_short_circuit_jump`, with what the
+// pass returns and the changes it makes to the symbols. They are calls
+// through the TAC optimizer's driver and calls of the pass's entry
+// points on small synthetic functions that change the function or the
+// symbols. The cases after them are the calls of the corpus that change
+// the function and whose input dump is under 3,000 characters long.
 #include "doctest.h"
 #include "stage_case.h"
 

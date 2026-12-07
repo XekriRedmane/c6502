@@ -1,6 +1,5 @@
-// The `-S -O` text of tests/test_slot_coalescing.py's multiply, in
-// which a zero-page local holding a copy of a parameter takes the
-// parameter's own slot.
+// The `-S -O` text of a multiply in which a zero-page local holding a
+// copy of a parameter takes the parameter's own slot.
 #include <string>
 
 #include "compile_case.h"

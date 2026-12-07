@@ -1,14 +1,8 @@
-// The calls that the Python unit tests of the asm SSA round trip make
-// of its passes, each with the function the test gives the pass, the
-// call's arguments, and what the Python pass returned, which the C++
-// pass must return too. They were recorded by wrapping the Python
-// passes while tests/test_asm_ssa_construction.py,
-// test_asm_ssa_destruction.py, test_asm_copy_propagation.py,
-// test_asm_backward_copy_propagation.py, test_asm_byte_dce.py, and
-// test_or_zero_absorb.py ran, and, for the packed BCD chains, the calls
-// on a function with a `DecimalArith` that
-// test_bcd_builtins.TestCodegen's compiles make. A test that calls a
-// pass several times gives a case for each distinct call.
+// Calls of the passes of the asm SSA round trip (construction,
+// destruction, forward and backward copy propagation, byte DCE, and the
+// absorption of an OR with zero), and calls on functions with a
+// `DecimalArith` of packed BCD chains, each with the function given to
+// the pass, the call's arguments, and what the pass returns.
 #include "doctest.h"
 #include "stage_case.h"
 
@@ -3139,8 +3133,7 @@ TEST_CASE("from_ssa: both edges of a branch to the label after it get the move")
   // `.p` ends in a branch to `.m`, the label right after it, so the Phi
   // at `.m` has an argument from `.p` for each edge. The split block of
   // each edge copies v1 into the Phi's destination, where the
-  // fall-through's split block had no move. The Python test is
-  // TestBranchToNextLabel in tests/test_asm_ssa_destruction.py.
+  // fall-through's split block had no move.
   check_stage_case(
       "from_ssa",
       "{\"args\": [], \"kwargs\": {}}",

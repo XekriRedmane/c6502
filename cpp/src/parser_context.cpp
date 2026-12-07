@@ -1,5 +1,5 @@
 // The scopes, the typedef-aware lexer, and the rewording of syntax
-// errors of parser.py (parser_context.h).
+// errors of the parser (parser_context.h).
 #include "parser_context.h"
 
 #include <algorithm>
@@ -272,8 +272,9 @@ lark::Token TokenStream::take() {
 }
 
 void TokenStream::retype_lookahead(int rule_origin, const std::vector<std::uint16_t>& stack) {
-  // At the end of the text Python's latest token is the last one lexed,
-  // which the parser has already shifted, so retyping it changes nothing.
+  // At the end of the text the latest token is the last one lexed,
+  // which the parser has already shifted, so retyping it changes
+  // nothing.
   if (at_end_ || lookahead_.type != identifier_) {
     return;
   }
@@ -312,7 +313,7 @@ void TokenStream::end_for_scope() {
     throw InternalError("end_for_scope: the lookahead doesn't end a for statement");
   }
   // The full reduction left the goto on `unlabeled_stmt` on the stack,
-  // which is the stack parser.py's `retype_lookahead` computes.
+  // where the lookahead is retyped.
   std::vector<std::uint16_t> s = recognizer_.stack();
   s.pop_back();
   retype_lookahead(table_.rule_origin[static_cast<std::size_t>(for_rule)], s);

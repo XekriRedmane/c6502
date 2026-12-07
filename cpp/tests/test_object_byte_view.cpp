@@ -1,7 +1,7 @@
-// The tests of tests/test_object_byte_view.py that read the TAC and the
-// `-S` text: `((uint8_t *)&S)[i]` and `*((uint8_t *)&S + i)` on an
-// object with static storage are an indexed access of the object's
-// symbol, `LDA S,X` and `STA S,X`, or `S+k` for a constant index.
+// Tests that read the TAC and the `-S` text: `((uint8_t *)&S)[i]` and
+// `*((uint8_t *)&S + i)` on an object with static storage are an
+// indexed access of the object's symbol, `LDA S,X` and `STA S,X`, or
+// `S+k` for a constant index.
 #include <cctype>
 #include <sstream>
 #include <string>

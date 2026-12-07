@@ -1,7 +1,7 @@
-// A map that iterates in insertion order, as a Python dict does. The
-// compile's tables that Python keeps in dicts (the symbol table, the
-// calling conventions in `abi`, the colorings) feed passes whose output
-// follows the dict's order, so their C++ form keeps it.
+// A map that iterates in insertion order. The compile's tables (the
+// symbol table, the calling conventions in `abi`, the colorings) feed
+// passes whose output follows the order the entries were added in,
+// which the golden files record.
 #pragma once
 
 #include <cstddef>
@@ -104,8 +104,8 @@ class OrderedMap {
   const_iterator end() const { return items_.end(); }
 
   // Compares the entries in order, so two maps with the same entries in
-  // different orders differ, where Python's dicts would be equal. The
-  // checks compare encodings, which keep the order too.
+  // different orders differ. The checks compare encodings, which keep
+  // the order too.
   bool operator==(const OrderedMap& other) const { return items_ == other.items_; }
 
  private:

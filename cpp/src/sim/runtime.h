@@ -1,8 +1,7 @@
-// The simulator's runtime, ported from sim/runtime.py: the boot stub at
-// $0600, the runtime helpers with 6502 code assembled at $E000 with
-// `icall` after them, and the hooks of the helpers with no 6502 code at
-// trap addresses after that, which the harness runs in place of the
-// instructions there.
+// The simulator's runtime: the boot stub at $0600, the runtime helpers
+// with 6502 code assembled at $E000 with `icall` after them, and the
+// hooks of the helpers with no 6502 code at trap addresses after that,
+// which the harness runs in place of the instructions there.
 //
 //     $0000-$0025  SSP, FP, HARGS, and DPTR in the classic layout
 //     $0100-$01FF  the hardware stack
@@ -33,8 +32,8 @@ inline constexpr std::uint16_t kResetVector = 0xFFFC;
 inline constexpr std::uint16_t kHelperOrigin = 0xE000;
 inline constexpr std::uint16_t kTrapStride = 0x10;
 
-// The failure of a hook, which ends the run, by the name of the Python
-// exception the hook raised and its message.
+// The failure of a hook, which ends the run, by the name of the error
+// the hook raised and its message.
 class HookError : public std::runtime_error {
  public:
   HookError(std::string python_type, const std::string& message)
@@ -62,8 +61,8 @@ struct Runtime {
   std::uint16_t hargs = 0x04;
 };
 
-// The helpers with no 6502 code, in the order of sim/runtime.py's
-// `_HELPERS`, which gives each the next trap address.
+// The helpers with no 6502 code, in the order that gives each the next
+// trap address.
 const std::vector<std::string>& hooked_helpers();
 
 // Returns the hook of the helper `name` for a program whose HARGS is at

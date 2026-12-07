@@ -1,4 +1,5 @@
-// The asm tests of tests/test_counter_to_index_reg.py, ported.
+// Tests that run the pass that moves a loop counter to an index
+// register on asm.
 #include <algorithm>
 #include <vector>
 

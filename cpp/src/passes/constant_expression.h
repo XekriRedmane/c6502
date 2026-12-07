@@ -17,7 +17,7 @@ namespace c6502::passes::constant_expression {
 
 // Raised when an expression that has to be a constant expression (C99
 // §6.6) doesn't meet that section's constraints. Its `python_type()` is
-// "ConstantExpressionError", the class errors.py raises it as.
+// "ConstantExpressionError".
 class ConstantExpressionError : public CompileError {
  public:
   explicit ConstantExpressionError(const std::string& message)

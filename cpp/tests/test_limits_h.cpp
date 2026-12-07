@@ -1,5 +1,5 @@
 // A `limits.h` in a directory given with `-I` comes before the bundled
-// one, from tests/test_limits_h.py.
+// one.
 #include <string>
 #include <vector>
 
@@ -13,7 +13,7 @@ TEST_CASE("limits_h: a user include path shadows the bundled header") {
   suite::write_file(tmp.file("limits.h"), "#define INT_MAX 99\n");
   suite::Options options;
   options.pcpp_args = {"-I", tmp.path().generic_string()};
-  // The tokens `compile.py --lex` prints for the preprocessor's output.
+  // The tokens `--lex` prints for the preprocessor's output.
   const std::string out =
       suite::run_source(suite::Stage::kLex, "#include <limits.h>\nint x = INT_MAX;\n", options);
   std::vector<std::string> values;

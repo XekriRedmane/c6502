@@ -1,13 +1,9 @@
-// The calls of the unroller that the Python unit tests make, each
-// recorded with Python's result: the input program's dump, and the
-// output's dump or the message of the UnrollError. They are the
-// distinct calls of tests/test_unroll.py whose records are short enough
-// to keep here, and from the rest of the suite one call for each other
-// message the pass raised. No program of the corpus is rejected by the
-// unroller, so every message is checked here. Two of the calls are the
-// loops over a `short` and an `unsigned short` that come back to 0
-// after 256 passes, for which the Python pass raised a KeyError until
-// its table of type names for the message had both types.
+// Recorded calls of the unroller, each with the input program's dump,
+// and the output's dump or the message of the UnrollError, with a call
+// for each message the pass gives. No program of the corpus is rejected
+// by the unroller, so every message is checked here. Two of the calls
+// are the loops over a `short` and an `unsigned short` that come back
+// to 0 after 256 passes.
 #include <string>
 
 #include "c99_ast.h"

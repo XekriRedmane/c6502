@@ -1,7 +1,5 @@
-// Checks of recorded calls of ported stage calls (step 4), for the tests
-// that port a Python module's unit tests as the calls they make, each
-// with what the Python function returned or, for `check_stage_call`, the
-// exception it raised.
+// Checks of recorded stage calls, each with what the call returns or,
+// for `check_stage_call`, the exception it raises.
 #pragma once
 
 #include <exception>
@@ -55,7 +53,7 @@ inline void check_stage_case(std::string_view name, std::string_view args_json,
 // `check-captures` does, and checks that it returns `output`, a result
 // of tagged JSON with the newline the harness ends it with, and changes
 // its arguments as `mutated` records (empty for none), or throws the
-// exception `output` records, `exception: <Python type>: <message>`.
+// exception `output` records, `exception: <error class>: <message>`.
 inline void check_stage_call(std::string_view name, std::string_view args_json,
                              std::string_view context_json, bool input_is_json,
                              std::string_view input, std::string_view output,

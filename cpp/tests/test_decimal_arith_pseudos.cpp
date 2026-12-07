@@ -1,9 +1,7 @@
-// Tests of the parts of passes/decimal_arith.py that the asm SSA round
+// Tests of the parts of passes/decimal_arith.h that the asm SSA round
 // trip and the interference graphs read: the Pseudo reads and writes,
-// the maps over the reads and the writes, and the early-write pairs.
-// The Python module has no unit tests of these, so the cases follow its
-// docstrings, on a three-byte chain whose destination shares a name
-// with a source.
+// the maps over the reads and the writes, and the early-write pairs, on
+// a three-byte chain whose destination shares a name with a source.
 #include <string>
 #include <utility>
 #include <vector>

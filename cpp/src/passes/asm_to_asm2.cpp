@@ -1,7 +1,6 @@
-// `_prologue_size`, `_ret_size`, `_emit_prologue`, and `_emit_ret` in
-// sim/assembler.py expand the compound nodes the same way, so that its
-// `instruction_size` and `assemble` stay byte for byte with what
-// `asm_emit` writes.
+// The simulator's assembler (src/sim/assembler.h) expands the compound
+// nodes the same way, so that its `instruction_size` and `assemble`
+// stay byte for byte with what `asm_emit` writes.
 #include "passes/asm_to_asm2.h"
 
 #include <algorithm>

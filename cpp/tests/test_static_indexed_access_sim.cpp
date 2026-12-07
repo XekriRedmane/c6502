@@ -1,7 +1,6 @@
-// The simulator tests of tests/test_static_indexed_access.py: byte-indexed
-// accesses to static arrays of structs (`LDA o+m,X`) and link-time
-// address arithmetic (`#<(o+k)`) give the values computed here in both
-// pipelines.
+// Byte-indexed accesses to static arrays of structs (`LDA o+m,X`) and
+// link-time address arithmetic (`#<(o+k)`) give the values computed
+// here in both pipelines.
 #include <cstdint>
 #include <string>
 #include <tuple>

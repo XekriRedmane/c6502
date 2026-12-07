@@ -1,7 +1,7 @@
-// The simulator tests of tests/test_return_in_zero_page.py: programs that
-// use the pointer a `static` function returns in a zero-page object of
-// its own, `F@ret` (src/passes/return_in_zero_page.h), give the values C
-// does in both pipelines.
+// Programs that use the pointer a `static` function returns in a
+// zero-page object of its own, `F@ret`
+// (src/passes/return_in_zero_page.h), give the values C does in both
+// pipelines.
 #include <cstdint>
 #include <string>
 #include <vector>

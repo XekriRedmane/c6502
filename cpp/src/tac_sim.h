@@ -1,5 +1,5 @@
-// The port of tac_sim.py, the TAC interpreter, which runs a TAC program
-// with its symbol table and type table.
+// The TAC interpreter, which runs a TAC program with its symbol table
+// and type table.
 //
 // Each TAC instruction maps to an operation that mirrors the bit-level
 // semantics of the 6502 lowering. A scalar value lives in its frame's
@@ -30,11 +30,9 @@
 // label executed, since SSA gives every predecessor of a Phi's block a
 // label.
 //
-// Python's interpreter recurses once for each call of the program, and
-// a call deeper than about 330 levels raises Python's RecursionError.
-// The C++ interpreter keeps its frames in a list of its own, so a
-// recursion of up to `kMaxCallDepth` levels runs, and a deeper one
-// raises `SimError("RecursionError", ...)`.
+// The interpreter keeps its frames in a list of its own, so a recursion
+// of up to `kMaxCallDepth` levels runs, and a deeper one raises
+// `SimError("RecursionError", ...)`.
 #pragma once
 
 #include <cstdint>
@@ -56,13 +54,13 @@ namespace c6502::tac_sim {
 // The most frames a run holds at once.
 inline constexpr std::size_t kMaxCallDepth = 100000;
 
-// An exception that Python's interpreter raises while it runs a program,
-// with the name of its Python class (`TacSimError` for the interpreter's
-// own, and `KeyError`, `ValueError`, `OverflowError`, `AttributeError`,
-// `UnicodeEncodeError`, and `RecursionError` for the others) and its
-// `str()`. A `KeyError`'s message is the key's `repr`, as Python's
-// `str()` of one gives it. The C++ interpreter adds `TimeoutError` for a
-// run longer than the limit given to `Simulator::set_step_limit`.
+// An error the interpreter raises while it runs a program, with the
+// name of its class (`TacSimError` for the interpreter's own, and
+// `KeyError`, `ValueError`, `OverflowError`, `AttributeError`,
+// `UnicodeEncodeError`, `RecursionError`, and `TimeoutError` for the
+// others) and its message. A `KeyError`'s message is the key's `repr`.
+// A `TimeoutError` is a run longer than the limit given to
+// `Simulator::set_step_limit`.
 class SimError : public std::runtime_error {
  public:
   SimError(std::string python_type, const std::string& message)
@@ -87,8 +85,8 @@ class Memory {
   // Writes the `width` low bytes of `value`, low byte first. The bytes
   // past the eighth are 0.
   void store(std::int64_t addr, std::uint64_t value, std::int64_t width);
-  // Writes the `width` low bytes of the Python integer `value`, whose
-  // bytes past its own width are its sign's, as Python's `>>` gives them.
+  // Writes the `width` low bytes of the integer `value`, whose bytes
+  // past its own width are its sign's.
   void store_int(std::int64_t addr, asdl::Int value, std::int64_t width);
   // Returns the `width` bytes at `addr` as an integer, low byte first,
   // for `width` from 0 to 8.
@@ -134,11 +132,10 @@ class Simulator {
  public:
   // Lays out the program's memory. The `StaticVariable`s get their
   // addresses first, in the program's order, then each function gets 2
-  // bytes whose address stands for it, so that `&f` and a call through a
-  // pointer work without code, and then the static initializers are
+  // bytes whose address stands for it, so that `&f` and a call through
+  // a pointer work without code, and then the static initializers are
   // laid down, since an `AddressInit` may name a function. `types` may
-  // be null, as Python's may be None, for a program without structs or
-  // unions.
+  // be null for a program without structs or unions.
   Simulator(const tac_ast::Program& program, const passes::SymbolTable& symbols,
             const passes::TypeTable* types);
   ~Simulator();
@@ -227,8 +224,8 @@ class Simulator {
   std::uint64_t steps_ = 0;
 };
 
-// What a run of `main` gives: its result, or the Python class and
-// message of the exception it raised.
+// What a run of `main` gives: its result, or the class and message of
+// the error it raised.
 struct Outcome {
   std::optional<asdl::Int> value;
   std::optional<std::string> error_type;

@@ -1,6 +1,5 @@
-// Checks of the calls of group B's functions that the Python unit tests
-// make (tests/test_sharing_stage_calls.cpp), each with what the Python
-// function returned or the exception it raised.
+// Checks of the recorded calls of tests/test_sharing_stage_calls.cpp,
+// each with what the function returns or the exception it raises.
 #pragma once
 
 #include <exception>
@@ -20,7 +19,7 @@
 namespace c6502::testing {
 
 // Returns the text a check records for an exception: `exception:
-// <Python type>: <message>`.
+// <error class>: <message>`.
 inline std::string exception_text(const std::exception_ptr& e) {
   try {
     std::rethrow_exception(e);
@@ -67,7 +66,7 @@ inline void check_sharing_call(std::string_view name, std::string_view args_json
 }
 
 // Returns a `HargsNeed` that gives `need`, or, for -1, one that fails
-// the test, since the Python call didn't ask.
+// the test, since the recorded call didn't ask.
 inline passes::HargsNeed need_of(long long need) {
   return [need]() -> asdl::Int {
     if (need < 0) {
@@ -78,7 +77,7 @@ inline passes::HargsNeed need_of(long long need) {
 }
 
 // Runs `choose_layout` on `reserved` (a JSON list of bytes) with a need
-// of `need` HARGS bytes (-1 when Python's call didn't ask), and checks
+// of `need` HARGS bytes (-1 when the recorded call didn't ask), and checks
 // that it gives the layout `output` records as `[ssp, fp, hargs,
 // hargs_size, dptr]`, or throws the exception it records.
 inline void check_choose_layout(std::string_view reserved_json, long long need,
@@ -100,8 +99,8 @@ inline void check_choose_layout(std::string_view reserved_json, long long need,
 }
 
 // Runs `allocate_zp_globals` on the tagged JSON of its arguments, with a
-// `hargs_need` when `given` that gives `need` (-1 when Python's call
-// didn't ask), and checks that it returns the `ZpGlobals` `output`
+// `hargs_need` when `given` that gives `need` (-1 when the recorded
+// call didn't ask), and checks that it returns the `ZpGlobals` `output`
 // records, or throws the exception it records.
 inline void check_allocate_zp_globals(std::string_view symbols_json, std::string_view types_json,
                                       std::string_view weights_json, bool given, long long need,

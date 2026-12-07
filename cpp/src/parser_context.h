@@ -45,8 +45,8 @@
 
 namespace c6502::parser {
 
-// parser.py's `ParserError`: a construct the grammar accepts and C, or
-// c6502, rejects, and the syntax errors `parse` rewords.
+// A construct the grammar accepts and C, or c6502, rejects, and the
+// syntax errors `parse` rewords.
 class ParserError : public CompileError {
  public:
   explicit ParserError(const std::string& message) : CompileError("ParserError", message) {}
@@ -177,12 +177,11 @@ class TagHead {
 // expressed by putting its type in place of its name, which the parser
 // reports.
 //
-// The fields of parser.py's `_ParseContext` that only the actions read
-// and write (the stack of declaration specifiers, the counter of
-// anonymous tags, the stack of enums' fixed types, and the struct
-// bodies) are here for the parts of the parser that port them to fill
-// in. The latest token and the parser state it was lexed in are
-// `TokenStream`'s.
+// The fields of the parse that only the actions read and write (the
+// stack of declaration specifiers, the counter of anonymous tags, the
+// stack of enums' fixed types, and the struct bodies) are here for the
+// actions to fill in. The latest token and the parser state it was
+// lexed in are `TokenStream`'s.
 class ParseContext {
  public:
   explicit ParseContext(const lark_table::Table& table = lark_table::c99_table());
@@ -270,8 +269,7 @@ struct StreamHooks {
   lark::Recognizer::ReduceHook* reduce_hook = nullptr;
 };
 
-// The tokens of one parse, as parser.py's `_TypedefLexer` gives them to
-// Lark's parser, and the recognizer they are fed to.
+// The tokens of one parse, and the recognizer they are fed to.
 //
 // The lexer is Lark's basic lexer, plus the scope tracking
 // `ParseContext` describes. An IDENTIFIER that names a typedef in the
@@ -279,10 +277,9 @@ struct StreamHooks {
 // shift one. Elsewhere, as the declarator in `int T;`, after `.` or
 // `->`, or after `struct`, the name is an ordinary identifier.
 //
-// Lexing and feeding throw what Python's parse raises from them:
-// `lexer::LexError` for a number the lexer checks, and
-// `lark::UnexpectedCharacters` and `lark::UnexpectedToken`, which the
-// parse passes to `raise_syntax_error`.
+// Lexing and feeding throw `lexer::LexError` for a number the lexer
+// checks, and `lark::UnexpectedCharacters` and `lark::UnexpectedToken`,
+// which the parse passes to `raise_syntax_error`.
 class TokenStream {
  public:
   // Starts the parse of `source`, which is UTF-8, from the start rule
@@ -301,7 +298,7 @@ class TokenStream {
   // the parse.
   lark::Token take();
 
-  // The end of a `for` statement, which parser.py's `for_stmt` gives.
+  // The end of a `for` statement, which the action of `for_stmt` gives.
   // The loop is over, so the scope the lexer pushed at its `for` ends,
   // after the lexer has already lexed the token that follows. That
   // token was lexed while the loop's scope was still open, and the
@@ -356,7 +353,7 @@ class TokenStream {
   int identifier_, typedef_name_, lbrace_, rbrace_, for_;
 };
 
-// Returns parser.py's message for the syntax error `e` when it's `bool`,
+// Returns the message for the syntax error `e` when it's `bool`,
 // `true`, `false`, `nullptr`, `constexpr`, `thread_local`, `typeof`, or
 // `typeof_unqual` where the parser could take a name, as in `int true;`,
 // and nothing for any other error. C99 let a program use those as
@@ -367,7 +364,7 @@ class TokenStream {
 std::optional<std::string> c23_keyword_as_name(const lark::UnexpectedToken& e,
                                                const ParseContext& ctx);
 
-// Returns parser.py's message for the syntax error `e` when it's on the
+// Returns the message for the syntax error `e` when it's on the
 // token after `enum e : T`, as in `enum e : int x;`, `(enum e : int)x`,
 // or `enum e : int;` inside a struct, and nothing for any other error.
 // C23 §6.7.3.3 allows `enum e : T` without a list of constants only as
@@ -378,7 +375,7 @@ std::optional<std::string> c23_keyword_as_name(const lark::UnexpectedToken& e,
 std::optional<std::string> enum_type_without_list(const lark::UnexpectedToken& e,
                                                   const ParseContext& ctx);
 
-// Throws what parser.py's `parse` raises for the syntax error `e`, an
+// Throws what the parse raises for the syntax error `e`, an
 // UnexpectedToken or an UnexpectedCharacters: a ParserError with the
 // message for attributes before `static_assert`, `c23_keyword_as_name`,
 // or `enum_type_without_list` when one applies, else `e` itself, whose

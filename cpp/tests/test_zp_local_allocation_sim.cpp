@@ -1,6 +1,5 @@
-// The simulator tests of tests/test_zp_local_allocation.py: programs
-// whose zero-page pools src/passes/zp_local_allocation.h fills, falls
-// back from, or grows give the values C does.
+// Programs whose zero-page pools src/passes/zp_local_allocation.h
+// fills, falls back from, or grows give the values C does.
 #include <cstdint>
 #include <string>
 #include <tuple>

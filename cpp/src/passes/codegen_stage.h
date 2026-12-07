@@ -40,11 +40,10 @@ struct StageResult {
 };
 
 // What a compile asks of `codegen` besides its tables: whether `-O` is
-// on, whether `-O` inlines the calls of small `static` functions
-// (tests/no_inlining.py turns that off), whether the unoptimized text
-// carries the link metadata `-c` assembles, and whether the stage goes
-// on to the text or stops where the simulator harness takes the
-// program.
+// on, whether `-O` inlines the calls of small `static` functions,
+// whether the unoptimized text carries the link metadata `-c`
+// assembles, and whether the stage goes on to the text or stops where
+// the simulator harness takes the program.
 struct CodegenOptions {
   bool optimize = false;
   bool inline_calls = true;

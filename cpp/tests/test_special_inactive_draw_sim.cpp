@@ -1,6 +1,5 @@
 // `special_inactive_draw` from examples/special_inactive_draw.c, run in
-// both pipelines with a `draw_sprite` that records its arguments, from
-// tests/test_special_inactive_draw_sim.py.
+// both pipelines with a `draw_sprite` that records its arguments.
 //
 // Each scenario's frame is [width, height, sprite_x, sprite_y,
 // page_flag, tile_src_ok, recv_calls, 0]. `tile_src_ok` is whether

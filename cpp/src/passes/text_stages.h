@@ -24,18 +24,17 @@ enum class TextStage {
   kTac,
 };
 
-// `text` is what compile.py prints, `pretty` of the tree and a newline.
-// Under `--tac -O` with the IR checks on, the TAC optimizer's driver
-// checks the TAC after each pass (src/passes/ir_check.h).
+// `text` is what the command prints, the pretty text of the tree and a
+// newline. Under `--tac -O` with the IR checks on, the TAC optimizer's
+// driver checks the TAC after each pass (src/passes/ir_check.h).
 struct TextStageResult {
   std::string text;
 };
 
 // Runs `stage` on `text`, the preprocessor's output, with `-O` when
 // `optimize` is set. `inline_calls` is false when `--tac -O` doesn't
-// inline the calls of small `static` functions, as for a test that
-// sets `compile.inline_small_functions` to False (tests/no_inlining.py).
-// Throws the `CompileError` of the pass that rejects the program.
+// inline the calls of small `static` functions. Throws the
+// `CompileError` of the pass that rejects the program.
 TextStageResult run_text_stage(TextStage stage, const std::string& text, bool optimize,
                                bool inline_calls);
 

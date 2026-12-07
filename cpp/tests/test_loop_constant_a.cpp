@@ -1,4 +1,3 @@
-// The tests of tests/test_loop_constant_a.py, ported.
 #include <vector>
 
 #include "asm_ast.h"

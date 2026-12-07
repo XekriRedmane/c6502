@@ -25,8 +25,7 @@ void append(Instrs& out, Instrs more) {
   out.insert(out.end(), std::make_move_iterator(more.begin()), std::make_move_iterator(more.end()));
 }
 
-// Returns the number of bits of the non-negative `v`, Python's
-// `int.bit_length`.
+// Returns the number of bits of the non-negative `v`.
 int bit_length(asdl::Int v) {
   int n = 0;
   while (v != 0) {
@@ -36,9 +35,8 @@ int bit_length(asdl::Int v) {
   return n;
 }
 
-// Returns the `value` of a constant operand, as Python's
-// `getattr(src.const, "value", None)` gives it, or none for a variable
-// or a floating constant.
+// Returns the `value` of a constant operand, or none for a variable or
+// a floating constant.
 std::optional<asdl::Int> constant_value(const tac::Type_val& v) {
   if (const auto* c = as<tac::Constant>(v)) {
     return bit_precise::raw_value(c->const_);
@@ -46,9 +44,8 @@ std::optional<asdl::Int> constant_value(const tac::Type_val& v) {
   return std::nullopt;
 }
 
-// Returns the ordering with its operands swapped, `k < x` as `x > k`
-// (Python's `_MIRRORED`), or none for an operator that isn't an
-// ordering.
+// Returns the ordering with its operands swapped, `k < x` as `x > k`,
+// or none for an operator that isn't an ordering.
 std::optional<tac::Type_binary_operator> mirrored(const tac::Type_binary_operator& op) {
   switch (tac::kind(op)) {
     case tac::Kind_binary_operator::LessThan:
@@ -146,10 +143,9 @@ Compare variable_first(Compare c, int size) {
   return bumped(c, *value);
 }
 
-// The 8-bit conversion helpers by the integer type on the other side,
-// Python's `_INT_TO_FLOAT`, `_INT_TO_DOUBLE`, `_FLOAT_TO_INT`, and
-// `_DOUBLE_TO_INT`. A `char` operand never reaches them, since
-// c99_to_tac converts it to `int` or `unsigned int` first.
+// The 8-bit conversion helpers by the integer type on the other side. A
+// `char` operand never reaches them, since c99_to_tac converts it to
+// `int` or `unsigned int` first.
 std::string conversion_helper(const c99::Type_data_type& t, const char* prefix,
                               const char* suffix) {
   const char* name = nullptr;
@@ -361,7 +357,7 @@ std::optional<Instrs> jcmp_signed_positive(Translator& t, Compare c, int size,
 // sign of `t`'s top byte, corrected for overflow as
 // `jcmp_signed_ordering` does. `t` mustn't be one of the operands, since
 // the compare reads them after the subtract.
-// passes/optimization/compare_subtract.py puts the subtract there.
+// passes/optimization/compare_subtract.h puts the subtract there.
 std::optional<Instrs> fused_subtract(Translator& t, const Compare& c, const std::string& target,
                                      int size, bool is_unsigned) {
   if (!isa<tac::LessThan, tac::GreaterOrEqual, tac::GreaterThan, tac::LessOrEqual>(c.op)) {

@@ -1,7 +1,7 @@
-// The tests of tests/test_binutils.py that run `compile.py -c`, a link,
-// nm, and objdump on files and read what they write, the ELF reader's
-// checks on an object the assembler made, and the assembler and the
-// listings of linked programs checked against dasm, byte for byte.
+// Tests that run `c6502cpp compile -c`, a link, nm, and objdump on
+// files and read what they write, the ELF reader's checks on an object
+// the assembler made, and the assembler and the listings of linked
+// programs checked against dasm, byte for byte.
 //
 // The dasm cases run only where dasm is on the PATH, and pass with a
 // message saying they were skipped where it isn't.
@@ -30,8 +30,8 @@ namespace suite = c6502::suite;
 namespace elf = c6502::binutils::elf;
 namespace fs = std::filesystem;
 
-// Returns whether Python's `re.search(pattern, text)` finds a match,
-// for an ASCII `text`.
+// Returns whether the regular expression `pattern` matches somewhere in
+// the ASCII `text`.
 bool py_search(std::string_view pattern, std::string_view text) {
   const c6502::py_regex::Regex re(pattern);
   const std::u32string t(text.begin(), text.end());
@@ -45,8 +45,7 @@ elf::ElfFile read_elf(const std::string& path) {
   return elf::read(suite::read_file(path), path);
 }
 
-// Returns the text of the file at `path` as Python's `read_text` gives
-// it, with each CR LF made LF.
+// Returns the text of the file at `path`, with each CR LF made LF.
 std::string read_text(const std::string& path) {
   const std::string bytes = suite::read_file(path);
   std::string out;
@@ -57,8 +56,8 @@ std::string read_text(const std::string& path) {
   return out;
 }
 
-// The object `compile.py -c` assembles from `text`, written to a file
-// called `name`.
+// The object `c6502cpp compile -c` assembles from `text`, written to a
+// file called `name`.
 elf::ElfFile assemble(const std::string& text, const std::string& name = "t.asm") {
   const suite::TempDir tmp;
   const std::string src = tmp.file(name);
@@ -260,7 +259,7 @@ struct Tools {
   }
 };
 
-// Runs `compile.py` with `args`, and returns the exit status and
+// Runs `c6502cpp compile` with `args`, and returns the exit status and
 // stderr.
 std::pair<long long, std::string> run(const std::vector<std::string>& args,
                                       bool inline_calls = true) {
@@ -551,9 +550,8 @@ TEST_CASE("binutils: dasm assembles the Zork interpreter's listing into its exec
     MESSAGE("skipped: dasm isn't on the PATH");
     return;
   }
-  // The units and the link of tests/test_zork_interpreter.py's
-  // `_build`, which compiles each unit to its object as the example's
-  // README does.
+  // The units and the link of the Zork interpreter, each unit compiled
+  // to its object as the example's README does.
   const std::vector<std::string> units = {"main",  "decode",  "objects", "numbers",
                                           "input", "pages",   "zstring", "output",
                                           "disk",  "prompts", "save"};

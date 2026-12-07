@@ -1,12 +1,11 @@
-// The tests of tests/test_runtime_library.py that run the linked
-// program. Each helper is reached from C the way the compiler reaches
-// it (`*`, `/`, `%`, `<<`, and `>>` on the types that call it), linked
-// with no `--defsym`, and run on the simulator with its own helpers
-// removed, so that only the copies the link put in the program can run.
-// The results are checked against C++ arithmetic on edge cases and on
-// values drawn from CPython's `random` with the Python test's seeds.
-// The other tests run programs that get only the helpers they call, or
-// the simulator's copies that `--defsym` gives, or the helpers a linker
+// Tests that run the linked program. Each helper is reached from C the
+// way the compiler reaches it (`*`, `/`, `%`, `<<`, and `>>` on the
+// types that call it), linked with no `--defsym`, and run on the
+// simulator with its own helpers removed, so that only the copies the
+// link put in the program can run. The results are checked against C++
+// arithmetic on edge cases and on values drawn with `py_random`. The
+// other tests run programs that get only the helpers they call, or the
+// simulator's copies that `--defsym` gives, or the helpers a linker
 // script places, or a HARGS block the program moved.
 #include <algorithm>
 #include <cstdio>

@@ -1,12 +1,10 @@
-// The tagged JSON of tools/capture_passes.py's `encode`, read into the
-// C++ forms of the compile's tables and written back as Python's
-// `json.dumps(encode(v))` writes it, byte for byte. The forms are
-// JSON's own values for None, bools, ints, strings, and lists,
-// `{"tuple": [...]}`, `{"set": [...]}` sorted
-// by the elements' JSON, `{"dict": [[k, v], ...]}`, `{"range": [start,
-// stop, step]}`, `{"float": bits}`, `{"asdl": module, "dump": text}`,
-// and `{"object": "module.Class", "fields": {...}}`.
-//
+// The tagged JSON of the recorded tables, read into the compiler's
+// forms of the compile's tables and written back byte for byte. The
+// forms are JSON's own values for null, bools, ints, strings, and
+// lists, `{"tuple": [...]}`, `{"set": [...]}` sorted by the elements'
+// JSON, `{"dict": [[k, v], ...]}`, `{"range": [start, stop, step]}`,
+// `{"float": bits}`, `{"asdl": module, "dump": text}`, and `{"object":
+// "module.Class", "fields": {...}}`.
 // Each form has a codec, a struct with a `type`, a static `decode`
 // from a `json::Value`, and a static `encode` that appends the text.
 // The codecs of containers take their elements' codecs as template
@@ -53,8 +51,8 @@ class DecodeError : public std::runtime_error {
 
 // --- Writing ---
 
-// Appends `s` as Python's `json.dumps` writes a `str`, with every
-// character outside printable ASCII escaped.
+// Appends `s` as a JSON string, with every character outside printable
+// ASCII escaped.
 void write_string(std::string& out, std::string_view s);
 // Appends any JSON value as `json.dumps` writes it, with ", " and ": "
 // between items and the members of an object in their order.
@@ -76,7 +74,7 @@ const json::Value& object_fields(const json::Value& v, std::string_view cls,
 // other value.
 std::string_view object_class(const json::Value& v);
 
-// --- Codecs of Python's own values ---
+// --- Codecs of JSON's own values and the plain containers ---
 
 struct IntC {
   using type = asdl::Int;
@@ -96,7 +94,7 @@ struct BoolC {
   static void encode(std::string& out, const type& x);
 };
 
-// A Python float, as the bits of the IEEE 754 double.
+// A floating value, as the bits of the IEEE 754 double.
 struct FloatC {
   using type = std::uint64_t;
   static type decode(const json::Value& v);
@@ -176,10 +174,8 @@ struct TupleOf {
   }
 };
 
-// A set or a frozenset, held sorted by the C++ order of its elements
-// and written sorted by their JSON text, as the harness writes it.
-// Sorting by text agrees with Python's `json.dumps(e, sort_keys=True)`
-// for the strings, ints, and tuples of them that the tables hold.
+// A set, held sorted by the C++ order of its elements and written
+// sorted by their JSON text, as the records hold it.
 template <class C>
 struct SetOf {
   using type = std::set<typename C::type, std::less<>>;
@@ -285,8 +281,8 @@ struct Triple {
   }
 };
 
-// Python's None, the result of a function that returns nothing, such as
-// `pp_numbers.check`.
+// Null, the result of a function that returns nothing, such as
+// `pp_numbers::check`.
 struct NoneC {
   using type = std::monostate;
   static type decode(const json::Value& v) {
@@ -359,7 +355,7 @@ using NameSetC = SetOf<Str>;
 using BindingsC = DictOf<Str, DictOf<Str, TupleOf<Str>>>;
 
 // Returns the text `C` writes for the value `C` reads from `v`, which
-// is the text Python wrote when the value makes the trip unchanged.
+// is the record's text when the value makes the trip unchanged.
 template <class C>
 std::string round_trip(const json::Value& v) {
   std::string out;

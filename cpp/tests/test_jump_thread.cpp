@@ -1,11 +1,7 @@
-// The recorded calls of `tac_thread_constant_jumps`, the C++ port of
-// passes/optimization/jump_thread.py, with what the Python pass
-// returned. They were recorded with the capture harness's wrappers
-// while tests/test_jump_thread.py ran, through the TAC optimizer's
-// driver and through the Python entry points that the tests call
-// directly. They are every call of an entry point on the tests'
-// synthetic TAC and every call through the driver that changed the
-// function.
+// The recorded calls of `tac_thread_constant_jumps`, with what the pass
+// returns and the changes it makes to the symbols. They are calls
+// through the TAC optimizer's driver and calls of the pass's entry
+// points on synthetic TAC.
 #include "doctest.h"
 #include "stage_case.h"
 

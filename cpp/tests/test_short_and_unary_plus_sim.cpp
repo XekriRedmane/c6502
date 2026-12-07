@@ -1,6 +1,5 @@
-// The simulator tests of tests/test_short_and_unary_plus.py: programs with
-// `short`, `unsigned short`, and unary `+` give the values C does in
-// both pipelines.
+// Programs with `short`, `unsigned short`, and unary `+` give the
+// values C does in both pipelines.
 #include <cstdint>
 #include <string>
 #include <vector>

@@ -1,8 +1,8 @@
 // Reads and writes of a named `volatile` object, run in both pipelines,
-// and the simulator's assembler on a volatile Mov whose operands match,
-// from tests/test_volatile_named.py. The simulator can't change memory
-// behind the program's back, so a wait loop is checked by whether the
-// run reaches the limit on the cycles.
+// and the simulator's assembler on a volatile Mov whose operands match.
+// The simulator can't change memory behind the program's back, so a
+// wait loop is checked by whether the run reaches the limit on the
+// cycles.
 #include <cstdint>
 #include <map>
 #include <regex>
@@ -133,8 +133,7 @@ TEST_CASE("volatile_named sim: widening a qualified signed char keeps its sign")
                   "}\n";
   };
   const std::vector<std::string> quals = {"const", "volatile", "const volatile"};
-  // The count and CRC-32 of the programs the Python test wrote, on
-  // 27 Nov 2026.
+  // The count and CRC-32 of the programs, which pin their sources.
   std::string all;
   for (const std::string& qual : quals) all += source(qual);
   CHECK(quals.size() == 3);

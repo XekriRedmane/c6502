@@ -1,4 +1,3 @@
-// The tests of tests/test_volatile_void_read_cmp.py, ported.
 #include <string>
 
 #include "asm_text.h"

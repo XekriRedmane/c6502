@@ -1,4 +1,5 @@
-// The `-S -O` text of tests/test_compare_subtract.py's functions.
+// The `-S -O` text of functions whose compares the hoist of a subtract
+// changes.
 #include <stdexcept>
 #include <string>
 #include <vector>

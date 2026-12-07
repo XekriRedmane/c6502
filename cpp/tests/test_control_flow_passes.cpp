@@ -1,8 +1,6 @@
 // Tests of the control-flow and whole-program passes: the branch and
 // jump peepholes, tail and run sharing, jump tables, long branches,
 // short jumps, slot coalescing, and copies through an index register.
-// The cases come from the Python tests and docstrings of each pass, and
-// each expected program is what the Python pass returns for the input.
 // The passes are checked in full on the corpus by `check-captures`.
 #include <string>
 #include <vector>

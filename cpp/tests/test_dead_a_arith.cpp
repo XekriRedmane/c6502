@@ -1,4 +1,3 @@
-// The tests of tests/test_dead_a_arith.py, ported.
 #include "asm_text.h"
 #include "doctest.h"
 #include "passes/dead_a_arith.h"

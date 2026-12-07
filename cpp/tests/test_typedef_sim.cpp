@@ -1,5 +1,4 @@
-// Programs that use typedef names (C99 §6.7.7), run in both pipelines,
-// from tests/test_typedef.py.
+// Programs that use typedef names (C99 §6.7.7), run in both pipelines.
 #include "doctest.h"
 #include "sim_case.h"
 

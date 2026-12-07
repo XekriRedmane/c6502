@@ -8,7 +8,7 @@
 
 namespace c6502::tac_ast {
 
-// Starts a line of pretty.py's text at the indentation level
+// Starts a line of the pretty text at the indentation level
 // `depth`, two spaces to a level.
 [[maybe_unused]] static void newline(std::string& out, int depth) {
   out += '\n';

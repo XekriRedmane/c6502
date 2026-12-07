@@ -1,6 +1,4 @@
-// The tests of tests/test_inc_peephole.py that call the pass on asm,
-// ported. The ones that compile C or run the simulator test the Python
-// pipeline and stay there.
+// Tests that call the INC peephole on asm.
 #include <string>
 #include <string_view>
 

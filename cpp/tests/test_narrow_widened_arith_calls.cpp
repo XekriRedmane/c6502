@@ -1,18 +1,9 @@
-// The calls of `tac_narrow_widened_arith` that the Python unit tests
-// make, each with the function the test gives the pass, the symbols the
-// call read and the SSA names, and what the Python pass returned and
-// changed, which the C++ pass must return and change too. They were
-// recorded by wrapping the Python passes while
-// tests/test_cmp_zero_jump_fold.py, test_and_zero_jump_fold.py,
-// test_lnot_jump_fold.py, test_narrow_byte_bitwise.py,
-// test_narrow_byte_range.py, test_narrow_widened_arith.py,
-// test_flag_compares.py, test_truncate_extend_fold.py, and test_bool.py
-// ran, leaving out each call whose record takes more than 15 KB. They
-// are the calls through the driver that changed their function or the
-// symbols, and every call the tests make of the pass on its own. A test
-// that calls the pass several times gives a case for each distinct
-// call. A static that a synthetic test gives no initial value, which
-// the codec can't read, has a NoInitializer in its place.
+// Calls of `tac_narrow_widened_arith`, each with the function given to
+// the pass, the symbols the call read and the SSA names, and what the
+// pass returns and changes. A test that calls the pass several times
+// gives a case for each distinct call. A static with no initial value
+// has a NoInitializer in its place, since the codec can't read a
+// missing one.
 #include "doctest.h"
 #include "stage_case.h"
 

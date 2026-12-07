@@ -1,5 +1,5 @@
-// The check of a recorded call of `tac_to_asm` from the Python unit
-// tests, whose result is an asm program's dump.
+// The check of a recorded call of `tac_to_asm`, whose result is an asm
+// program's dump.
 #pragma once
 
 #include <exception>

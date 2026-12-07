@@ -56,7 +56,7 @@ struct Lvalue {
   ExprPtr index;
 };
 
-// The operators that modify an object, in fuzz/stmts.py's `_OPS` order.
+// The operators that modify an object, in the order a seed draws from.
 enum class OpKind { kPreInc, kPreDec, kPostInc, kPostDec, kAdd, kSub, kMul, kAnd, kOr, kXor, kShl, kShr };
 constexpr OpKind kOpKinds[] = {OpKind::kPreInc, OpKind::kPreDec, OpKind::kPostInc, OpKind::kPostDec,
                                OpKind::kAdd,    OpKind::kSub,    OpKind::kMul,     OpKind::kAnd,

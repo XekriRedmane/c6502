@@ -1,6 +1,5 @@
 // The TAC sinker that moves `ZeroExtend; BitwiseAnd; Truncate` past a
-// `JumpIfMasked`, run in both pipelines, from
-// tests/test_sink_and_past_branch.py.
+// `JumpIfMasked`, run in both pipelines.
 #include "doctest.h"
 #include "sim_case.h"
 

@@ -1,6 +1,5 @@
-// The simulator tests of tests/test_redundant_load.py: programs whose
-// loads the asm-level redundant-load elimination drops give the values
-// C does.
+// Programs whose loads the asm-level redundant-load elimination drops
+// give the values C does.
 #include <cstdint>
 #include <string>
 #include <tuple>

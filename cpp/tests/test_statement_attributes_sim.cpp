@@ -1,5 +1,5 @@
 // A loop marked `[[c6502::keep]]` with a `break` and a `continue`, run
-// in both pipelines, from tests/test_statement_attributes.py.
+// in both pipelines.
 #include "doctest.h"
 #include "sim_case.h"
 

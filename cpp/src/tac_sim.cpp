@@ -34,10 +34,10 @@ std::uint64_t mask(int width) {
   return width >= 8 ? ~std::uint64_t{0} : (std::uint64_t{1} << (8 * width)) - 1;
 }
 
-// Returns `u`, `width` bytes wide, as a signed value (Python's
-// `_to_signed`): `u - 2^(8 * width)` when its top bit is set. `u` may
-// be wider than `width`, as an operand of another width is, and then
-// the result is what Python's unbounded arithmetic gives.
+// Returns `u`, `width` bytes wide, as a signed value: `u - 2^(8 *
+// width)` when its top bit is set. `u` may be wider than `width`, as an
+// operand of another width is, and then the result is what unbounded
+// arithmetic gives.
 Int to_signed(std::uint64_t u, int width) {
   if (width >= 8) {
     return Int(static_cast<std::int64_t>(u));
@@ -46,11 +46,11 @@ Int to_signed(std::uint64_t u, int width) {
   return u >= half ? Int(u) - Int(2 * half) : Int(u);
 }
 
-// Returns `v` modulo 2^64, as the bytes of a Python int's two's
-// complement give it.
+// Returns `v` modulo 2^64, as the bytes of its two's complement give
+// it.
 std::uint64_t low64(Int v) { return static_cast<std::uint64_t>(v); }
 
-// Returns `v` as an address, which a Python int is without a bound.
+// Returns `v` as an address.
 std::int64_t address(Int v) {
   if (v < Int(INT64_MIN) || v > Int(INT64_MAX)) {
     throw InternalError("the C++ TAC interpreter holds an address in 64 bits, and " +
@@ -72,7 +72,7 @@ const c99::Type_data_type& strip_qualifiers(const c99::Type_data_type& t) {
   }
 }
 
-// Returns the Python class name of the c99 type `t`.
+// Returns the constructor name of the c99 type `t`.
 const char* c99_type_name(const c99::Type_data_type& t) {
   using K = c99::Kind_data_type;
   switch (c99::kind(t)) {
@@ -216,9 +216,9 @@ const char* val_name(const ir::Type_val& v) {
   return asdl::isa<ir::Var>(v) ? "Var" : "Constant";
 }
 
-// Returns the `TypeInfo` of the scalar type `t` (Python's `_type_info`).
-// `const` and `volatile` don't change a value's representation, and a
-// bit-precise type is its whole bytes (src/bit_precise.h).
+// Returns the `TypeInfo` of the scalar type `t`. `const` and `volatile`
+// don't change a value's representation, and a bit-precise type is its
+// whole bytes (src/bit_precise.h).
 TypeInfo type_info(const c99::Type_data_type& type) {
   const c99::Type_data_type& t = strip_qualifiers(type);
   using K = c99::Kind_data_type;
@@ -249,8 +249,8 @@ TypeInfo type_info(const c99::Type_data_type& type) {
   }
 }
 
-// Returns whether `t` is a struct or a union. Python's `_is_aggregate`
-// doesn't look through `const` or `volatile`, so neither does this.
+// Returns whether `t` is a struct or a union. It doesn't look through
+// `const` or `volatile`.
 bool is_aggregate(const c99::Type_data_type& t) {
   return asdl::isa<c99::Structure, c99::Union>(t);
 }
@@ -300,7 +300,7 @@ std::int64_t init_size(const ir::Type_static_init& init) {
   return 0;
 }
 
-// Returns Python's `repr` of a character in a `UnicodeEncodeError`.
+// Returns the `repr` of a character in a `UnicodeEncodeError`.
 std::string char_escape(std::uint32_t cp) {
   char buf[16];
   if (cp <= 0xFFFF) {
@@ -311,9 +311,9 @@ std::string char_escape(std::uint32_t cp) {
   return buf;
 }
 
-// Returns the bytes of `s.encode("latin-1")`, or raises Python's
-// `UnicodeEncodeError` for a code point above 255, which names the
-// run of such code points that starts there.
+// Returns the Latin-1 bytes of `s`, or raises `UnicodeEncodeError` for
+// a code point above 255, which names the run of such code points that
+// starts there.
 std::vector<std::uint8_t> latin1(const std::string& s) {
   const std::vector<std::uint32_t> cps = pyrepr::code_points(s);
   std::vector<std::uint8_t> out;
@@ -408,7 +408,7 @@ std::uint64_t eval_binary_fp(const ir::Type_binary_operator& op, std::uint64_t a
   }
 }
 
-// Returns Python's `a // b` of two magnitudes.
+// Returns the magnitude of `v`.
 Int abs_int(Int v) { return v < 0 ? -v : v; }
 
 // Evaluates a binary operation on `a` and `b` with the signedness,
@@ -569,8 +569,7 @@ Int Memory::load_int(std::int64_t addr, std::int64_t width) const {
 
 struct Simulator::FunctionInfo {
   const ir::Function* function = nullptr;
-  // The index of each label, the last one when a name repeats, as
-  // Python's dict comprehension keeps it.
+  // The index of each label, the last one when a name repeats.
   std::unordered_map<std::string, std::size_t> labels;
   // The parameters and locals that some `GetAddress` takes the address
   // of.
@@ -932,7 +931,7 @@ void Simulator::jump(Frame& frame, const std::string& target) {
 }
 
 void Simulator::memcpy(std::int64_t dst, std::int64_t src, std::int64_t size) {
-  // Byte by byte from the front, as Python's loop copies.
+  // Byte by byte from the front.
   for (std::int64_t i = 0; i < size; ++i) {
     memory_.set_byte(dst + i, memory_.byte(src + i));
   }
@@ -1241,7 +1240,7 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
       const std::optional<fp_arith::TruncatedInt> n =
           single ? fp_arith::single_bits_to_int(Int(v.value)) : fp_arith::double_bits_to_int(Int(v.value));
       if (!n) {
-        // Python's `int` of a NaN or an infinity.
+        // A NaN or an infinity has no integer value.
         const bool nan = single ? (v.value & 0x7FFFFF) != 0 : (v.value & 0xFFFFFFFFFFFFFull) != 0;
         if (nan) throw SimError("ValueError", "cannot convert float NaN to integer");
         throw SimError("OverflowError", "cannot convert float infinity to integer");

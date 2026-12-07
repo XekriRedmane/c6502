@@ -1,7 +1,7 @@
 // The support code of the IR classes that asdlgen (cpp/tools/asdlgen.h)
 // generates: the integer type of an ASDL `int`, the box that holds a
-// recursive field, the dump format's reader and writer, and the helpers
-// that stand in for Python's `isinstance`.
+// recursive field, the dump format's reader and writer, and the tests
+// of which constructor a sum-type value holds.
 #pragma once
 
 #include <cstddef>
@@ -20,14 +20,13 @@
 
 namespace c6502::asdl {
 
-// An ASDL `int`. A Python int has no bound, and the IR holds values
-// that need 64 bits unsigned (a `double`'s bit pattern, an `unsigned
-// long long` constant) next to negative ones, so the C++ type is a
-// signed 128-bit integer. GCC and Clang have `__int128`. MSVC has no
-// built-in one, and its standard library's `std::_Signed128` (the type
-// behind `iota_view`'s difference type) stands in. Its conversions to
-// the built-in integers are explicit, so ported code writes
-// `static_cast<int>(x)`, which compiles everywhere.
+// An ASDL `int`. The IR holds values that need 64 bits unsigned (a
+// `double`'s bit pattern, an `unsigned long long` constant) next to
+// negative ones, so the type is a signed 128-bit integer. GCC and Clang
+// have `__int128`. MSVC has no built-in one, and its standard library's
+// `std::_Signed128` (the type behind `iota_view`'s difference type)
+// stands in. Its conversions to the built-in integers are explicit, so
+// code writes `static_cast<int>(x)`, which compiles everywhere.
 #if defined(__SIZEOF_INT128__)
 __extension__ typedef __int128 Int;
 #elif defined(_MSC_VER)
@@ -37,11 +36,11 @@ using Int = std::_Signed128;
 #endif
 
 // Returns the decimal digits of `v`, with a leading `-` when it is
-// negative, as Python's `str` gives them.
+// negative.
 std::string int_to_string(Int v);
 
-// Returns Python's `a // b` and `a % b`, which round toward negative
-// infinity where C++'s `/` and `%` round toward zero.
+// Returns `a / b` and `a % b` rounded toward negative infinity, where
+// C++'s `/` and `%` round toward zero.
 Int floor_div(Int a, Int b);
 Int floor_mod(Int a, Int b);
 
@@ -60,8 +59,7 @@ inline constexpr bool is_alternative_v = is_alternative<U, V>::value;
 // Holds a field whose type is in a cycle with the struct that holds it
 // (`exp` in a `Binary`), which a struct can't hold by value. It has
 // value semantics: copying a box copies the value, and `==` compares
-// the values, so a struct with a box compares as the Python dataclass
-// does. A moved-from box is empty and may only be assigned to.
+// the values. A moved-from box is empty and may only be assigned to.
 template <class T>
 class Box {
  public:
@@ -100,7 +98,7 @@ class Box {
 };
 
 // Returns whether the sum-type value `v` holds one of the constructors
-// `Ts`, as Python's `isinstance(v, (T1, T2))` does.
+// `Ts`.
 template <class... Ts, class V>
 bool isa(const V& v) noexcept {
   return (std::holds_alternative<Ts>(v) || ...);
@@ -136,10 +134,9 @@ class Writer {
   void space() { out_ += ' '; }
   void write_int(Int v);
   void write_bool(bool v) { out_ += v ? "true" : "false"; }
-  // Writes a string in double quotes. The C++ IR holds strings in
-  // UTF-8, and each code point outside printable ASCII is escaped as
-  // `\xHH` below 0x100 and `\u{H...}` above it, as Python's writer
-  // escapes the characters of a `str`.
+  // Writes a string in double quotes. The IR holds strings in UTF-8,
+  // and each code point outside printable ASCII is escaped as `\xHH`
+  // below 0x100 and `\u{H...}` above it.
   void write_string(std::string_view s);
   void write_none() { out_ += "None"; }
 
@@ -205,8 +202,8 @@ std::string dump(const T& v) {
   return std::move(w.str());
 }
 
-// Returns Python's `repr` of the IR value `v`, as the generated
-// dataclass gives it, which the front end's messages show.
+// Returns the `repr` of the IR value `v`, in the form of a Python
+// dataclass's, which the front end's messages show.
 template <class T>
 std::string py_repr(const T& v) {
   std::string out;
@@ -214,8 +211,8 @@ std::string py_repr(const T& v) {
   return out;
 }
 
-// Returns the name of the constructor `v` holds, as Python's
-// `type(v).__name__` gives it, which is what its `repr` starts with.
+// Returns the name of the constructor `v` holds, which is what its
+// `repr` starts with.
 template <class T>
 std::string constructor_name(const T& v) {
   std::string out = py_repr(v);
@@ -223,10 +220,10 @@ std::string constructor_name(const T& v) {
   return out;
 }
 
-// Returns pretty.py's `pretty(v)` of the IR value `v`, which
-// `compile.py --parse`, `--resolve`, and `--tac` print: the class name,
-// a `name=value,` line for each field with two spaces of indentation
-// per level, lists one item to a line, and Python's `repr` of each leaf.
+// Returns the pretty text of the IR value `v`, which `--parse`,
+// `--resolve`, and `--tac` print: the class name, a `name=value,` line
+// for each field with two spaces of indentation per level, lists one
+// item to a line, and the `repr` of each leaf.
 template <class T>
 std::string py_pretty(const T& v) {
   std::string out;

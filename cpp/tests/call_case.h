@@ -1,7 +1,5 @@
-// Checks of recorded calls of the functions of step 3 (emission and the
-// work before it), for the tests that port a Python module's unit tests
-// as the calls they make, each with what the Python function returned or
-// the exception it raised.
+// Checks of recorded calls of emission and the work before it, each
+// with what the function returns or the exception it raises.
 #pragma once
 
 #include <string>
@@ -21,8 +19,8 @@
 
 namespace c6502::testing {
 
-// Returns the text of a recorded exception, `exception: <Python type>:
-// <message>` and a newline, for an exception of the C++ port.
+// Returns the text of a recorded exception, `exception: <error class>:
+// <message>` and a newline, for the exception `e`.
 inline std::string exception_text(const std::exception& e) {
   if (const auto* c = dynamic_cast<const CompileError*>(&e)) {
     return "exception: " + c->python_type() + ": " + c->what() + "\n";

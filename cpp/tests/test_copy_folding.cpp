@@ -1,12 +1,8 @@
 // The recorded calls of `tac_fold_copies_in_fixedpoint` and
-// `tac_fold_copies_post_destruction`, the C++ port of
-// passes/optimization/copy_folding.py, with what the Python pass
-// returned. They were recorded with the capture harness's wrappers
-// while tests/test_copy_folding.py ran, through the TAC optimizer's
-// driver and through the Python entry points that the tests call
-// directly. They are every call of an entry point on the tests'
-// synthetic TAC and every call through the driver that changed the
-// function.
+// `tac_fold_copies_post_destruction`, with what the pass returns and
+// the changes it makes to the symbols. They are calls through the TAC
+// optimizer's driver and calls of the pass's entry points on synthetic
+// TAC.
 #include "doctest.h"
 #include "stage_case.h"
 

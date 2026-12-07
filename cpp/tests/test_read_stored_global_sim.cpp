@@ -1,6 +1,6 @@
 // Runs of `*++P`, whose stored global
 // src/passes/optimization/read_stored_global.h reads in place of the
-// temporary, in both pipelines, from tests/test_read_stored_global.py.
+// temporary, in both pipelines.
 #include "doctest.h"
 #include "sim_case.h"
 

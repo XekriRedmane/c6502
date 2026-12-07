@@ -1,8 +1,6 @@
-// The calls that the unit tests of tests/test_mem_const_prop.py make of
-// `mem_const_prop`, each with the program the test gives the pass, the
-// call's arguments, the compile's context, and the program the
-// Python pass returned, which the C++ pass must return too. They were
-// recorded by wrapping the Python pass while its unit tests ran.
+// Calls of `mem_const_prop`, each with the program given to the pass,
+// the call's arguments, the compile's context, and the program the pass
+// returns.
 #include "doctest.h"
 #include "pass_case.h"
 

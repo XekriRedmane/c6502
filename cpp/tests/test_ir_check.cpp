@@ -1,8 +1,6 @@
-// Tests of the IR checks (src/passes/ir_check.h), the port of
-// passes/ir_check.py. Each of test_ir_check.py's 20 tests is a case of
-// ir_check_cases.h, and so is each raise site of the Python module,
-// with the message Python gives for the same input. The cases of the
-// asm2 regions are test_bcd_builtins.py's `TestIrCheck` and the rest of
+// Tests of the IR checks (src/passes/ir_check.h). Each case is in
+// ir_check_cases.h, with the message the check gives for its input. The
+// cases of the asm2 regions are those of the packed BCD builtins and of
 // `decimal_region_problems`.
 #include <optional>
 #include <ostream>

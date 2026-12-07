@@ -1,6 +1,5 @@
-// Tests of the port of passes/prologue_synthesis.py. The Python pass has
-// no unit tests of its own (tests/test_param_registers.py checks it end
-// to end), so these cover each rule of its docstring.
+// Tests of the prologue synthesis (src/passes/prologue_synthesis.h),
+// one or more for each of its rules.
 #include <string>
 
 #include "asm_text.h"

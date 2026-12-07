@@ -18,8 +18,7 @@ using EK = c99::Kind_exp;
 // The fewest zero bytes in a run that an automatic aggregate's
 // initializer clears with a loop (`emit_zero_bytes`). A shorter run gets
 // constant stores. These are the bytes of code that `= {}` adds to a
-// function holding a struct of n bytes, measured on 17 Nov 2026 with
-// each form forced.
+// function holding a struct of n bytes, measured with each form forced.
 //
 //   n                       2    4    6    7    8   10   16   32   loop
 //   -O, in the pool         6   12   16   18   20   24   36   68     10
@@ -29,14 +28,14 @@ using EK = c99::Kind_exp;
 // The loop is smaller from 4 bytes up in the pool and from 7 bytes up in
 // a frame. It's also slower. In the pool, it's `LDY #n; LDA #0; DEY; STA
 // v,Y; BNE`, 10 cycles a byte, where the stores are `STA v+k` with A or
-// Y zero, 3 cycles a byte. The loop was 11 bytes and 14 cycles a byte
-// when this table was measured, with `LDA #0` and `TYA` in it, before
-// passes/loop_constant_a.py. In a frame, the loop takes the object's
-// address in each pass. From 8 bytes up the loop is the smaller form in
-// both -O settings, but 8 bytes are one 8-byte store, which the
-// unoptimized pipeline lowers in 53 bytes against the loop's 81. The
-// loop's temporaries also take 7 more bytes of an unoptimized frame than
-// the store's, and that took `test_non_constant` in
+// Y zero, 3 cycles a byte. The table was measured with `LDA #0` and `TYA`
+// inside the loop, which made it 11 bytes and 14 cycles a byte, and
+// passes/loop_constant_a.h now takes both out. In a frame, the loop takes
+// the object's address in each pass. From 8 bytes up the loop is the
+// smaller form in both -O settings, but 8 bytes are one 8-byte store,
+// which the unoptimized pipeline lowers in 53 bytes against the loop's
+// 81. The loop's temporaries also take 7 more bytes of an unoptimized
+// frame than the store's, and that took `test_non_constant` in
 // tests/chapter_15/valid/initialization/automatic.c past the 255-byte
 // reach of `(FP),Y`. So the loop starts at 9 bytes. Below that, the
 // stores under -O cost at most 10 bytes more than the loop and run over
@@ -344,7 +343,7 @@ void Translator::init_leaves(const Type& t, const Exp* init, asdl::Int offset,
 // first.
 //
 // Under -O, with `v` in a function's pool, the loop is `LDY #n; LDA #0;
-// DEY; STA v,Y; BNE`, where passes/loop_constant_a.py has moved the `LDA
+// DEY; STA v,Y; BNE`, where passes/loop_constant_a.h has moved the `LDA
 // #0` out of the loop and dropped the `TYA` that tested the index. The
 // loop takes the object's address again in each pass, as `((unsigned
 // char *)&v)[i] = 0` in C would. `memory_value_propagation` then sees

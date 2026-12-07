@@ -1,6 +1,5 @@
-// The tests of tests/test_optimization.py that ran compile.py: `-O`
-// changes how a program is optimized, and `--tac` and `-S` still run
-// with it.
+// `-O` changes how a program is optimized, and `--tac` and `-S` still
+// run with it.
 #include <string>
 #include <vector>
 

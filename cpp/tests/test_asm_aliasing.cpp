@@ -1,7 +1,5 @@
-// tests/test_asm_aliasing.py's tests of `may_alias`, ported by hand,
-// one case per Python test with each of its assertions. The Python
-// tests' module-level state, `set_user_zp_globals` and the
-// `pointer_proof` block, is the `AsmContext` that each call takes here.
+// Tests of `may_alias`. The user's zero-page globals and the
+// `pointer_proof` block are the `AsmContext` that each call takes.
 #include <memory>
 
 #include "asm_ast.h"

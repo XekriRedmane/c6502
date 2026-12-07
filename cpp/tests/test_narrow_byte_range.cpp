@@ -1,5 +1,4 @@
-// The tests of tests/test_narrow_byte_range.py that compiled a program:
-// the lowerings that value_range, narrow_byte_range, and strength
+// The lowerings that value_range, narrow_byte_range, and strength
 // reduction's rule for a nonnegative signed dividend lead to in
 // tac_to_asm (`inline_byte_divide`, `shift_loop`,
 // `inline_byte_product`, and the pairing of a divide with a remainder).
@@ -15,8 +14,7 @@ namespace {
 namespace suite = c6502::suite;
 
 // Returns the `-S` text of `fn` from the newline before its label up to
-// the end of the line before the next function's label, as the Python
-// test's `_body` did.
+// the end of the line before the next function's label.
 std::string body(const std::string& text, std::string_view fn) {
   const std::string label = "\n" + std::string(fn) + ":";
   const std::size_t at = text.find(label);

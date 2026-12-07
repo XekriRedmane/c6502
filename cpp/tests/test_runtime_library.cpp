@@ -1,8 +1,7 @@
 // Tests of the runtime library's selection of helpers and its text
-// (src/passes/runtime_library.h), from tests/test_runtime_library.py.
-// `c6502cpp check-binutils` compares `needed` and `library_text` with
-// Python on every link of the corpus and the suite (the
-// `runtime_library` records of tools/capture_binutils.py).
+// (src/passes/runtime_library.h). `c6502cpp check-binutils` checks
+// `needed` and `library_text` on every recorded link of the corpus and
+// the suite.
 #include <memory>
 #include <string>
 #include <utility>

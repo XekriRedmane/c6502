@@ -1,11 +1,10 @@
 // Tests of the linker's functions on the link metadata
 // (src/passes/linker_metadata.*) and of `merge_shares` and
-// `check_linked_shares` (src/passes/slot_sharing.*): Python's message for
-// every raise site of those functions, with the allocators' errors that a
-// link's synthetic program reaches, and the orders and text of Python
-// that the results keep. Each expected value is what the Python function
-// gives for the same input. `c6502cpp check-binutils` checks the
-// functions on every call the corpus and the suite make of them.
+// `check_linked_shares` (src/passes/slot_sharing.*): the message of
+// every error those functions raise, with the allocators' errors that a
+// link's synthetic program reaches, and the orders and text that the
+// results keep. `c6502cpp check-binutils` checks the functions on every
+// call the corpus and the suite make of them.
 #include <optional>
 #include <set>
 #include <string>
@@ -84,7 +83,7 @@ LinkMetadata with_zp(std::vector<ZpObjectMeta> objects) {
 }
 
 // Returns the message of the CompileError `f` throws, prefixed with its
-// Python type, or "no error".
+// class, or "no error".
 template <class F>
 std::string error_of(F&& f) {
   try {
@@ -612,8 +611,7 @@ TEST_CASE("carry_conflict") {
   CHECK(linker::carry_conflict("g").rfind("the units disagree on whether `g` returns", 0) == 0);
 }
 
-// The cases below are Python unit tests of the linker's helpers, ported
-// by hand, one case per test with each of its assertions.
+// Tests of the linker's helpers.
 
 TEST_CASE("linker: test_linker.py::TestZeroPageObjectSizes::test_no_bytes_rejected") {
   for (const Int size : {Int{0}, Int{-1}}) {

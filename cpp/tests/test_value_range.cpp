@@ -1,9 +1,7 @@
-// tests/test_narrow_byte_range.py's `TestValueRange`, the tests of
-// `value_range::max_value` (src/passes/optimization/value_range.h),
-// ported by hand in step 8 (group G7), one case per Python test. Each
-// function starts with the module's prologue, which widens the bytes
-// `b` and `c` to `ze` and `zc` and the signed byte `s` to `se`, and
-// every name the tests use is an SSA name.
+// Tests of `value_range::max_value`
+// (src/passes/optimization/value_range.h). Each function starts with a
+// prologue that widens the bytes `b` and `c` to `ze` and `zc` and the
+// signed byte `s` to `se`, and every name the tests use is an SSA name.
 #include <optional>
 #include <string>
 
@@ -38,8 +36,7 @@ ir::Function fn_of(const std::string& body) {
       body + "  Ret(Var(\"r\"))\n])\n"));
 }
 
-// Returns `max_value` of the variable `name` in `fn`, as the Python
-// module's `_bound` gives it.
+// Returns `max_value` of the variable `name` in `fn`.
 std::optional<c6502::asdl::Int> bound(const ir::Function& fn, const char* name) {
   const SymbolTable symbols = types();
   NameSet ssa;

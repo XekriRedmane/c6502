@@ -1,7 +1,6 @@
 // Functions of a unit that end alike, whose shared tail
 // src/passes/shared_tails.h puts in a function of its own, run in both
-// pipelines and compiled on their own and linked, from
-// tests/test_shared_tails.py.
+// pipelines and compiled on their own and linked.
 #include <string>
 
 #include "compile_case.h"

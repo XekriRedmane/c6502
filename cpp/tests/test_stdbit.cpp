@@ -1,7 +1,7 @@
-// The tests of tests/test_stdbit.py that run no simulator: the model of
-// <stdbit.h> in builtin_functions.h against one written from C23
-// §7.18's bit-by-bit definitions, the folding of constant arguments,
-// the header's names, and the code a few calls compile to.
+// Tests of <stdbit.h> that run no simulator: the model of <stdbit.h> in
+// builtin_functions.h against one written from C23 §7.18's bit-by-bit
+// definitions, the folding of constant arguments, the header's names,
+// and the code a few calls compile to.
 #include <algorithm>
 #include <optional>
 #include <regex>

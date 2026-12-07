@@ -175,7 +175,7 @@ void rewrite_function(ir::Function& fn, long long& counter) {
 asm_ast::Program apply_carry_inc_peephole(asm_ast::Program prog) {
   // The labels are numbered across the whole program, past any from an
   // earlier run of the fixed point. dasm scopes a `.` label to its
-  // SUBROUTINE, but the simulator's assembler (`sim/assembler.py`)
+  // SUBROUTINE, but the simulator's assembler (src/sim/assembler.h)
   // rejects the same label in two functions.
   long long counter = 0;
   for (const auto& tl : prog.top_level) {

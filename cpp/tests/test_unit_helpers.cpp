@@ -1,14 +1,10 @@
-// The Python unit tests of helpers that the asm passes and code
-// generation keep to themselves, ported by hand, one case per Python
-// test with each of its assertions: apply_coloring's chains of
-// transfers (tests/test_hwreg_pinning.py), redundant_load's
-// `same_index_apart` (test_redundant_load.py), prologue synthesis's
-// entry stubs (test_param_registers.py), the registers an instruction
-// writes for the register allocation (test_asm_regalloc.py), the plan
-// of members computed in place (test_in_place_member_update.py), and
-// tac_to_asm's shift loop (test_narrow_byte_range.py), unary atoms, and
-// labels (test_tac_to_asm.py). Each C++ helper is declared in its
-// module's header for these cases.
+// Tests of helpers that the asm passes and code generation keep to
+// themselves: apply_coloring's chains of transfers, redundant_load's
+// `same_index_apart`, prologue synthesis's entry stubs, the registers
+// an instruction writes for the register allocation, the plan of
+// members computed in place, and tac_to_asm's shift loop, unary atoms,
+// and labels. Each helper is declared in its module's header for these
+// cases.
 #include <set>
 #include <string>
 #include <vector>
@@ -46,7 +42,7 @@ ir::Type_operand data(const char* name, int off = 0) {
 
 }  // namespace
 
-// --- test_hwreg_pinning.py's TestApplyColoringHwReg ---
+// --- apply_coloring's chains of transfers ---
 
 TEST_CASE("hwreg_pinning: TestApplyColoringHwReg::test_self_transfer_chain_dropped") {
   // `TXA; TAX` does nothing to X, so both moves go and the LDA stays.
@@ -67,8 +63,8 @@ TEST_CASE("hwreg_pinning: TestApplyColoringHwReg::test_cross_transfer_rewrites_i
 }
 
 TEST_CASE("hwreg_pinning: TestApplyColoringHwReg::test_match_transfer_chain_returns_letters") {
-  // Python returns ("Y", "X", 2), the chain's two letters and its
-  // length, which is always 2.
+  // The chain's two letters and its length, which is always 2, are
+  // ("Y", "X", 2).
   const auto chain = c6502::passes::match_transfer_chain({mov(kY, kA), mov(kA, kX)}, 0);
   REQUIRE(chain.has_value());
   CHECK(chain->src == 'Y');
@@ -79,13 +75,12 @@ TEST_CASE("hwreg_pinning: TestApplyColoringHwReg::test_match_returns_none_for_no
   CHECK_FALSE(c6502::passes::match_transfer_chain({mov(kY, kA), ir::ClearCarry{}}, 0));
 }
 
-// --- test_redundant_load.py ---
+// --- redundant_load ---
 
 namespace {
 
-// test_redundant_load.py's `TestSwapPairs._indexed_join`: the join
-// storing a slot and then `m` (or the slot) to two bytes of `z` indexed
-// by `index`.
+// The join storing a slot and then `m` (or the slot) to two bytes of
+// `z` indexed by `index`.
 List indexed_join(ir::Type_reg index, const ir::Type_operand* m) {
   const auto z = [&](int k) {
     return ir::Type_operand{ir::IndexedData{.name = "z", .offset = k, .index = index}};
@@ -118,7 +113,7 @@ TEST_CASE("redundant_load: TestSwapPairs::test_indexed_bytes_through_y_setup") {
                                               std::span(setup).subspan(2, 4)));
 }
 
-// --- test_param_registers.py ---
+// --- prologue synthesis ---
 
 TEST_CASE("param_registers: TestPrologue::test_y_stub_goes_before_the_prologue") {
   // The soft-stack prologue writes Y, so the store of a parameter that
@@ -132,7 +127,7 @@ TEST_CASE("param_registers: TestPrologue::test_y_stub_goes_before_the_prologue")
   CHECK(body == rest);
 }
 
-// --- test_asm_regalloc.py ---
+// --- register allocation ---
 
 TEST_CASE("asm_regalloc: TestFrameAccessWritesY::test_frame_name_counts_as_y_write") {
   // A pseudo that `replace_pseudoregisters` puts in the frame is read
@@ -143,7 +138,7 @@ TEST_CASE("asm_regalloc: TestFrameAccessWritesY::test_frame_name_counts_as_y_wri
   CHECK(c6502::passes::instr_writes_hwregs(read, &frame_names) == std::vector<char>{'Y'});
 }
 
-// --- test_narrow_byte_range.py ---
+// --- tac_to_asm's shift loop ---
 
 TEST_CASE("narrow_byte_range: TestShiftLoop::test_count_in_destination_is_read_first") {
   // The count that's also the destination is read before the copy into
@@ -157,7 +152,7 @@ TEST_CASE("narrow_byte_range: TestShiftLoop::test_count_in_destination_is_read_f
   CHECK(List(out.begin(), out.begin() + 3) == List{mov(n, kA), mov(kA, kX), mov(x, n)});
 }
 
-// --- test_in_place_member_update.py's TestPlan ---
+// --- the plan of members computed in place ---
 
 namespace {
 
@@ -192,7 +187,7 @@ TEST_CASE("in_place_member_update: TestPlan::test_value_that_reads_the_object_is
   CHECK(plan("P").empty());
 }
 
-// --- test_tac_to_asm.py ---
+// --- tac_to_asm ---
 
 TEST_CASE("tac_to_asm: TestTranslateUnopAtoms::test_complement_emits_xor_with_ff") {
   CHECK(c6502::tac_to_asm::unop_atoms(tac::Complement{}) ==

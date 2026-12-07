@@ -1,5 +1,5 @@
-// CPython's `random.Random` in C++ (src/py_random.h) against CPython
-// 3.11's own results, which tools/py_random_vectors.py froze in
+// `py_random::Random` (src/py_random.h), which gives CPython's
+// `random.Random` sequences, against CPython 3.11's results frozen in
 // cpp/tests/frozen/py_random.txt.
 #include <cstdint>
 #include <cstring>

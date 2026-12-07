@@ -1,6 +1,6 @@
-// The tests of tests/test_c23_bool.py that run no simulator: the warning
-// at each `_Bool`, which compile.py prints before any error and with
-// exit status 0 otherwise, C23's <stdbool.h>, and a program of `bool`,
+// Tests of C23's `bool` that run no simulator: the warning at each
+// `_Bool`, which the compiler prints before any error and with exit
+// status 0 otherwise, C23's <stdbool.h>, and a program of `bool`,
 // `true`, and `false` on the TAC interpreter.
 #include <optional>
 #include <string>
@@ -20,7 +20,7 @@ const std::string kAltBoolWarning =
     "`_Bool` is deprecated: C23 makes it an obsolescent spelling "
     "of the keyword `bool` (C23 §6.4.1). Use `bool` instead.";
 
-// compile.py's exit status and stderr for `src` on stdin.
+// The compiler's exit status and stderr for `src` on stdin.
 std::pair<long long, std::string> compile_s(const std::string& src,
                                             const std::vector<std::string>& flags = {}) {
   std::vector<std::string> argv{"c6502", "-", "-S"};
@@ -58,8 +58,7 @@ TEST_CASE("c23_bool: the warning comes before an error") {
 }
 
 TEST_CASE("c23_bool: <stdbool.h> includes without a warning") {
-  // The tokens `compile.py --lex` prints are those of the preprocessor's
-  // output.
+  // The tokens `--lex` prints are those of the preprocessor's output.
   const suite::Compiled c =
       suite::compile(suite::Stage::kLex,
                      "#include <stdbool.h>\n"

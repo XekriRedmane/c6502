@@ -64,16 +64,16 @@ using IdentifierHook = std::function<std::variant<std::int64_t, std::string>(con
 using FunctionHook = std::function<std::optional<std::string>(const std::string& key)>;
 
 // Evaluates the tokens of an expression after macro expansion, as
-// `Evaluator.__call__(tokens, functions, identifiers).value()` does, and
-// returns the int, or throws the PyException Python raises. A hook may
-// throw a PyException, which becomes the exception of the identifier's
-// or call's value, as a Python exception in pcpp's hook does.
+// pcpp's `Evaluator.__call__(tokens, functions, identifiers).value()`
+// does, and returns the int, or throws the PyException pcpp raises. A
+// hook may throw a PyException, which becomes the exception of the
+// identifier's or call's value, as an exception in pcpp's hook does.
 //
 // A `\N{name}` escape in a character constant throws InternalError,
-// since the Unicode database of character names isn't ported.
+// since the Unicode database of character names isn't included.
 // preprocessor.cpp rewrites each character constant with
-// `expand_escapes_without_names` before it calls the evaluator, as
-// preprocessor.py does, so no compile reaches that error.
+// `expand_escapes_without_names` before it calls the evaluator, so no
+// compile reaches that error.
 EvalResult evaluate(const Tokens& tokens, const FunctionHook& functions,
                     const IdentifierHook& identifiers);
 

@@ -1,11 +1,8 @@
-// The recorded calls of `tac_split_three_way_compares`, the C++ port of
-// passes/optimization/three_way_compare.py, with what the Python pass
-// returned. They were recorded with the capture harness's wrappers
-// while tests/test_three_way_compare.py ran, through the TAC
-// optimizer's driver and through the Python entry points that the tests
-// call directly, and they are every distinct call those tests make. The
-// case after them is the one call of the whole corpus
-// (tools/capture_passes.py) that changes the function.
+// The recorded calls of `tac_split_three_way_compares`, with what the
+// pass returns and the changes it makes to the symbols. They are calls
+// through the TAC optimizer's driver and calls of the pass's entry
+// points. The case after them is the one call of the corpus that
+// changes the function.
 #include "doctest.h"
 #include "stage_case.h"
 

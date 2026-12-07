@@ -1,18 +1,15 @@
-// The calls of `preprocessor.preprocess` that the Python unit tests
-// make, and calls on generated inputs that reach what the corpus and the
-// unit tests leave out, each recorded with Python's result, warnings,
-// and stderr (src/preprocessor_cases.h describes a record). The unit
-// tests make 4981 distinct calls, and the 352 here are each one that
-// has arguments, an error, warnings, or stderr, and the shortest source
-// of each other combination of directives, features of the text
-// (comments, line continuations, trigraphs, carriage returns, form
-// feeds, non-ASCII characters, `##`, `_Bool`), and files opened. The
-// generated inputs are macros with `#`, `##`, and `__VA_ARGS__`, the
-// operators of `#if` at their limits and 600 random `#if` expressions,
-// bad definitions and directives, comments, carriage returns, form
-// feeds, includes and their guards, encodings, and every flag. The
-// headers the records include are stored once, in `shared_files`, as
-// JSON strings of their bytes.
+// Calls of the preprocessor, each recorded with its result, warnings,
+// and stderr (src/preprocessor_cases.h describes a record). They have
+// arguments, an error, warnings, or stderr, or are the shortest source
+// of a combination of directives, features of the text (comments, line
+// continuations, trigraphs, carriage returns, form feeds, non-ASCII
+// characters, `##`, `_Bool`), and files opened. Generated inputs add
+// macros with `#`, `##`, and `__VA_ARGS__`, the operators of `#if` at
+// their limits and 600 random `#if` expressions, bad definitions and
+// directives, comments, carriage returns, form feeds, includes and
+// their guards, encodings, and every flag. The headers the records
+// include are stored once, in `shared_files`, as JSON strings of their
+// bytes.
 #include <map>
 #include <string>
 #include <utility>

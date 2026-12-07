@@ -1,6 +1,6 @@
-// The subset of GNU ld's script language that `compile.py -T script.ld`
-// reads, and `read_script`, which reads a script's file. The comment at
-// the top of link_script.cpp describes the subset.
+// The subset of GNU ld's script language that `c6502cpp compile -T
+// script.ld` reads, and `read_script`, which reads a script's file. The
+// comment at the top of link_script.cpp describes the subset.
 #pragma once
 
 #include <optional>

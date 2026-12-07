@@ -1,8 +1,8 @@
 // Checks of recorded calls of a rule set made of some of the jump-fold
-// rules, which the Python unit tests run on their own (`RuleSet(CMP_ZERO_RULE)`
-// in `fold_cmp_zero_jump`, for one). The record holds the function, the
-// symbols the call read and the SSA names, and what the Python rule set
-// returned and changed, as `run_tac_pass` in tac_stage.cpp reads and
+// rules, run on their own (`RuleSet(CMP_ZERO_RULE)` in
+// `fold_cmp_zero_jump`, for one). The record holds the function, the
+// symbols the call read and the SSA names, and what the rule set
+// returns and changes, as `run_tac_pass` in tac_stage.cpp reads and
 // writes them for a pass of the driver.
 #pragma once
 

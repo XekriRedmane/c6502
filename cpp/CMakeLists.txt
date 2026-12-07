@@ -28,8 +28,8 @@ if(MSVC)
                       /wd4324 /MP)
 else()
   # A designated initializer that leaves fields out, as in
-  # `Function{.name = "f"}`, gives them their defaults, as the Python
-  # dataclasses' keyword arguments do, so GCC's warning about it is off.
+  # `Function{.name = "f"}`, gives them their defaults on purpose, so
+  # GCC's warning about it is off.
   add_compile_options(-Wall -Wextra -Wno-missing-field-initializers)
 endif()
 
@@ -59,9 +59,9 @@ add_custom_command(
   COMMENT "Writing the IR classes from the .asdl files")
 add_custom_target(asdl_generated DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/asdlgen.stamp")
 
-# The compiler's code: the IR runtime, the generated IR classes, and
-# the ported passes. A new pass's .cpp under src/passes/ is picked up
-# when CMake runs again.
+# The compiler's code: the IR runtime, the generated IR classes, and the
+# passes. A new pass's .cpp under src/passes/ is picked up when CMake
+# runs again.
 file(GLOB C6502_SOURCES CONFIGURE_DEPENDS
      "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/asdl/*.cpp"
@@ -136,8 +136,8 @@ foreach(test_source ${C6502_TEST_SOURCES})
     endif()
   endforeach()
 endforeach()
-# The checks after Python: the golden files, whose last line
-# counts the jobs that differ, and the frozen captures.
+# The golden files, whose last line counts the jobs that differ, and the
+# frozen captures.
 add_test(NAME check_golden COMMAND c6502cpp check-golden --root "${C6502_ROOT}" -j 12
          WORKING_DIRECTORY "${C6502_ROOT}")
 set_tests_properties(check_golden PROPERTIES FAIL_REGULAR_EXPRESSION " [1-9][0-9]* differ")

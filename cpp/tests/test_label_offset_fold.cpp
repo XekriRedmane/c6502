@@ -1,4 +1,3 @@
-// The tests of tests/test_label_offset_fold.py, ported.
 #include <string>
 
 #include "asm_text.h"

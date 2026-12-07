@@ -1,6 +1,6 @@
-// `x < 0` and `x >= 0` kept as values for a signed `x`, and the unsigned
-// orderings kept as values, run in the simulator in both pipelines, from
-// tests/test_sign_test_lowering.py.
+// `x < 0` and `x >= 0` kept as values for a signed `x`, and the
+// unsigned orderings kept as values, run in the simulator in both
+// pipelines.
 #include <cstdint>
 #include <cstdio>
 #include <iterator>
@@ -92,8 +92,7 @@ TEST_CASE("sign_test_lowering sim: x < 0 and x >= 0 at the edges of the sign bit
       }
     }
   }
-  // The CRC-32 of the three programs tests/test_sign_test_lowering.py
-  // generated on 27 Nov 2026.
+  // The CRC-32 of the three programs, which pins their sources.
   CHECK(sim::cpu_run::crc32(all) == 0x917ba95cu);
 }
 
@@ -118,8 +117,7 @@ TEST_CASE("sign_test_lowering sim: the unsigned orderings kept as values") {
       }
     }
   }
-  // The CRC-32 of the three programs tests/test_sign_test_lowering.py
-  // generated on 27 Nov 2026.
+  // The CRC-32 of the three programs, which pins their sources.
   CHECK(sim::cpu_run::crc32(all) == 0x86881620u);
 }
 

@@ -1,7 +1,6 @@
-// The tests of tests/test_carry_return.py that compile a source:
-// `[[c6502::return_bool_in_carry]]` on a `bool` function and on a
-// struct of a value and a `bool`, what the type checker rejects, and the
-// code of the callee and the caller.
+// Tests that compile a source: `[[c6502::return_bool_in_carry]]` on a
+// `bool` function and on a struct of a value and a `bool`, what the
+// type checker rejects, and the code of the callee and the caller.
 #include <sstream>
 #include <string>
 #include <vector>
@@ -18,8 +17,7 @@ const std::string kBool = "#include <stdbool.h>\n";
 const std::string kZc = "struct zc { unsigned char v; bool end; };\n";
 const std::string kWv = "struct wv { int v; bool end; };\n";
 
-// Returns Python's `text.split(sep)[1]`, the text between the first
-// `sep` and the next.
+// Returns the text between the first `sep` in `text` and the next.
 std::string piece_after(const std::string& text, const std::string& sep) {
   const std::size_t at = text.find(sep);
   REQUIRE(at != std::string::npos);
@@ -28,7 +26,7 @@ std::string piece_after(const std::string& text, const std::string& sep) {
   return text.substr(start, end == std::string::npos ? std::string::npos : end - start);
 }
 
-// Returns Python's `text.split()`.
+// Returns the words of `text`, split at runs of whitespace.
 std::vector<std::string> words(const std::string& text) {
   std::istringstream in(text);
   std::vector<std::string> out;
@@ -42,8 +40,7 @@ std::string function_text(const std::string& asm_text, const std::string& name) 
   return piece_after(piece_after(piece_after(asm_text, "\n" + name + ":"), "SUBROUTINE"), "\n\n");
 }
 
-// The options of compile.py's `_run_stage`, which takes the source as
-// the preprocessor's output.
+// The options for a source that is the preprocessor's output already.
 suite::Options unpreprocessed() {
   suite::Options o;
   o.preprocess = false;

@@ -1,7 +1,6 @@
-// The simulator tests of tests/test_sim_miscompile_regressions.py:
-// programs that random-program testing found miscompiled in Nov 2026
-// return the value C99 gives under c6502's widths in both pipelines. The
-// comment on each case names the defect it pins down.
+// Programs that random-program testing found miscompiled return the
+// value C99 gives under c6502's widths in both pipelines. The comment
+// on each case names the defect it pins down.
 #include <cstdint>
 #include <string>
 #include <vector>

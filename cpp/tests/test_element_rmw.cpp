@@ -1,6 +1,5 @@
-// The `-S -O` text of tests/test_element_rmw.py's program, whose
-// read-modify-writes of an element indexed by X are `INC t,X` and the
-// rest.
+// The `-S -O` text of a program whose read-modify-writes of an element
+// indexed by X are `INC t,X` and the rest.
 #include <stdexcept>
 #include <string>
 #include <vector>

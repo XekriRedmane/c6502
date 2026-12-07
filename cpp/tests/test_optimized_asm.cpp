@@ -1,7 +1,5 @@
-// Tests of the back end's region (src/passes/optimized_asm.*). The end
-// to end comparison with the Python compiler, tools/compare_backends.py,
-// checks the order of the passes and their arguments on the corpus.
-// These check what the region reports besides the program.
+// Tests of what the back end's region (src/passes/optimized_asm.*)
+// reports besides the program.
 #include <string>
 #include <vector>
 

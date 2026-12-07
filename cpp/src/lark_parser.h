@@ -24,8 +24,8 @@ namespace c6502::lark {
 // Lark's `UnexpectedToken`: the parser has no action for a token in the
 // state it reached. `expected` is the terminals of that state's row,
 // and `accepts` those of them that the parser would shift after its
-// reductions (Lark's `accepts`), both sorted by name, as parser.py's
-// `_sort_expected` sorts them. The message is Lark's:
+// reductions (Lark's `accepts`), both sorted by name. The message is
+// Lark's:
 //
 //     Unexpected token Token('RETURN', 'return') at line 3, column 5.
 //     Expected one of:
@@ -108,7 +108,7 @@ class Recognizer {
 
   // Returns whether the parser would shift a token of the terminal
   // `terminal` next, after whatever reductions it calls for, without
-  // making them (parser.py's `_can_shift`).
+  // making them.
   bool can_shift(int terminal) const;
 
   // Returns whether a parser with the state stack `stack` would shift

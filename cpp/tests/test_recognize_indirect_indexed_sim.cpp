@@ -1,7 +1,6 @@
-// The simulator tests of tests/test_recognize_indirect_indexed.py: loads
-// and stores through a pointer and a byte index, which the TAC pass
-// `recognize_indirect_indexed` turns into `(zp),Y` accesses, read and
-// write the right bytes in both pipelines.
+// Loads and stores through a pointer and a byte index, which the TAC
+// pass `recognize_indirect_indexed` turns into `(zp),Y` accesses, read
+// and write the right bytes in both pipelines.
 #include <cstdint>
 #include <string>
 #include <tuple>

@@ -129,8 +129,8 @@ const std::vector<Program>& programs() {
        " t[1] = __c6502_bcd_sub(p.score, t[2]);"
        " return t[1]; }",
        0x1006},
-      // bcd_add(0x0F, 0x0F, 1) | bcd_sub(0x0F, 0x1A, 1) << 8, as
-      // builtin_functions.py computed it.
+      // bcd_add(0x0F, 0x0F, 1) | bcd_sub(0x0F, 0x1A, 1) << 8, as the
+      // NMOS 6502 computes it.
       {"invalid_digits",
        "#include <stdint.h>\nuint8_t a = 0x0F, b = 0x0F;"
        "int main(void) { return __c6502_bcd_add(a, b)"
@@ -361,7 +361,7 @@ std::string hex_literal(std::int64_t v) {
 
 // A program that applies `op` to each of 24 pairs of `width`-byte
 // operands through arrays, and returns a 16-bit hash of the results.
-// The pairs come from `rng` as test_bcd_builtins.py drew them.
+// The pairs come from `rng`.
 std::string sweep_program(const std::string& op, int width, c6502::py_random::Random& rng) {
   const char* ctype = width == 1 ? "uint8_t" : width == 2 ? "uint16_t" : "uint32_t";
   std::string xs, ys;
@@ -392,8 +392,8 @@ TEST_CASE("bcd_builtins: the programs return their values in the simulator in bo
 TEST_CASE("bcd_builtins: random operands give the CPU model's results") {
   // Most of these operands have a digit above 9, so this covers what
   // the NMOS 6502 does with invalid BCD. Each sweep's hash and its
-  // source's length are what builtin_functions.py's `bcd_add` and
-  // `bcd_sub` gave on 27 Nov 2026.
+  // source's length are fixed, so a change to the folding of `bcd_add`
+  // or `bcd_sub` or to the drawn pairs shows here.
   struct Sweep {
     const char* name;
     std::int64_t hash;

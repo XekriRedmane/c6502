@@ -15,9 +15,9 @@ namespace c6502::suite {
 
 namespace {
 
-// The example's source, read as Python's text mode reads it, followed
-// by a `main` that draws on both pages and returns the byte found on
-// page 1 in its low byte and the one on page 2 in its high byte.
+// The example's source, with each CR LF made LF, followed by a `main`
+// that draws on both pages and returns the byte found on page 1 in its
+// low byte and the one on page 2 in its high byte.
 std::string source() {
   std::string body = read_repo_file("examples/draw_sprite_opaque.c");
   std::string lf;

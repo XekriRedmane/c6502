@@ -21,7 +21,7 @@ module C99 {
         -- `loop_attribute` is the name of the c6502 statement
         -- attribute before the loop, or None without one: "unroll"
         -- for `[[c6502::unroll]]`, which unrolls the loop under `-O`
-        -- (passes/optimization_ast/unroll.py), and "keep" for
+        -- (passes/optimization_ast/unroll.h), and "keep" for
         -- `[[c6502::keep]]`, which keeps dead-loop elimination from
         -- deleting it (c99_to_tac.KEEP_LOOP_MARK).
         | ForStmt(for_init init, exp? condition, exp? post_clause, statement body, identifier label, string? loop_attribute)
@@ -53,7 +53,7 @@ module C99 {
     -- placement is set by `[[c6502::zeropage]]` (address None:
     -- the compiler picks a byte in $26-$7F) or
     -- `[[c6502::zeropage(0xBA)]]` (that address). Only valid on
-    -- an object with static storage; see passes/zp_globals.py.
+    -- an object with static storage; see passes/zp_globals.h.
     -- `[[c6502::address(0xC000)]]` gives `Absolute(0xC000)`: the
     -- object is memory that something outside the program owns (an
     -- I/O register, a ROM table, a Monitor variable), so only an
@@ -81,8 +81,8 @@ module C99 {
     function_decl = (identifier name, identifier* params, block? body, data_type, storage_class?, string? abi_annotation, string* param_registers, bool carry_return, int? address, string* preserves, string? section, bool noreturn)
     -- `section` (on both declarations) is the name from
     -- `[[c6502::section("name")]]`, or None. It only matters to
-    -- `compile.py -T`, which places each section where the
-    -- linker script says (passes/sections.py).
+    -- `c6502cpp compile -T`, which places each section where the
+    -- linker script says (passes/sections.h).
     -- Struct or union declaration. `is_union` distinguishes the two
     -- (layout differs: struct sums member sizes, union maxes them).
     -- An empty `members` list means a forward declaration (`struct
@@ -138,7 +138,7 @@ module C99 {
         -- takes ceil(N/8) bytes, and the padding bits above bit N-1 of
         -- the top byte hold the value's sign extension (signed) or
         -- zeros (unsigned), which every operation that can change them
-        -- restores (bit_precise.py). After c99_to_tac, a type of 1, 2,
+        -- restores (bit_precise.h). After c99_to_tac, a type of 1, 2,
         -- 4, or 8 bytes is the standard integer type of that size and
         -- signedness, and one of 3, 5, 6, or 7 bytes is
         -- `BitInt(8 * bytes, is_signed)`, so the back end sees only
@@ -250,7 +250,7 @@ module C99 {
         -- subaggregate or a braced scalar. The type checker replaces
         -- a scalar's InitList by its one expression, or by a zero
         -- for `{}`. An item may be a `Designation` until
-        -- passes/designators.py rewrites the list into one item per
+        -- passes/designators.h rewrites the list into one item per
         -- subobject in order. `union_member` is the name of the
         -- member a union's list initializes, which a designator
         -- chooses. None means the first member.
@@ -258,7 +258,7 @@ module C99 {
         -- An item of an InitList with designators (C99 §6.7.8, C23
         -- §6.7.11): `[2] = v`, `.x = v`, or a chain such as
         -- `.a[2].b = v`. `init` is an expression or another InitList.
-        -- Only valid as an item of an InitList. passes/designators.py
+        -- Only valid as an item of an InitList. passes/designators.h
         -- replaces every one before the type checker checks the list.
         | Designation(designator* designators, exp init)
         -- `sizeof e` (operator on an expression) and `sizeof (T)`
@@ -320,9 +320,9 @@ module C99 {
     -- (negation is a separate unary-minus operator). Float / Double
     -- variants carry the IEEE 754 bit pattern as an unsigned integer
     -- (32 bits for ConstFloat, 64 bits for ConstDouble), produced by
-    -- `fp_arith` from the source string at parse time. We never go
-    -- through Python's `float`, so single-precision narrowing happens
-    -- at the source-text boundary with correct round-to-nearest-even.
+    -- `fp_arith` from the source string at parse time, so
+    -- single-precision narrowing happens at the source-text boundary
+    -- with correct round-to-nearest-even.
     -- ConstBool is the keyword `true` (value 1) or `false` (value 0),
     -- a constant of type `bool` (C23 §6.4.4.6). c99_to_tac makes it a
     -- TAC ConstUChar, since it erases Bool to UChar.

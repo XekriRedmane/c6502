@@ -1,6 +1,5 @@
-// The `-S -O` text of tests/test_indexed_symbol_store.py's stores into
-// a static array of at most 256 bytes, which are absolute,X on its
-// label.
+// The `-S -O` text of stores into a static array of at most 256 bytes,
+// which are absolute,X on its label.
 #include <string>
 
 #include "compile_case.h"

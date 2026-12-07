@@ -1,7 +1,7 @@
 // The parser's folds of constant expressions and its typing of the
-// operands of `typeof` and `auto` (parser.py:2422-2663), through a type
-// checker of the parser's own for each, and the walks over the AST that
-// they and `[[c6502::save_hardware_stack]]` make (parser_descent.h).
+// operands of `typeof` and `auto`, through a type checker of the
+// parser's own for each, and the walks over the AST that they and
+// `[[c6502::save_hardware_stack]]` make (parser_descent.h).
 #include <algorithm>
 #include <string>
 #include <utility>
@@ -83,8 +83,8 @@ void name_literals(Exp& exp) {
 
 namespace {
 
-// Marks the calls `walk` visits, as parser.py's `_mark_hw_stack_save`
-// does, and throws ParserError when there is none.
+// Marks the calls `walk` visits, and throws ParserError when there is
+// none.
 template <class Walk>
 void mark_calls(Walk&& walk) {
   int count = 0;

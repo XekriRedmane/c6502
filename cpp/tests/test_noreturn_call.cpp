@@ -1,6 +1,5 @@
-// The tests of tests/test_noreturn_call.py that read a program's `-O`
-// text. A call of a `[[noreturn]]` function becomes a jump, and such a
-// call without arguments is no edge of the call graph
+// Under `-O`, a call of a `[[noreturn]]` function becomes a jump, and
+// such a call without arguments is no edge of the call graph
 // (src/passes/call_edges.h), so a game's main loop that a function two
 // calls down abandons is on no cycle.
 #include <string>
@@ -13,8 +12,7 @@ namespace {
 
 namespace suite = c6502::suite;
 
-// The `-O` text, with inlining off as tests/no_inlining.py turns it
-// off.
+// The `-O` text, with inlining off.
 std::string codegen_no_inlining(const std::string& src) {
   suite::Options o;
   o.optimize = true;

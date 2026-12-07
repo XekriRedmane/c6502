@@ -1,9 +1,8 @@
-// The check of a recorded call of one of tac_to_asm.py's module-level
+// The check of a recorded call of one of tac_to_asm's module-level
 // functions, `translate_instruction`, `translate_function`,
-// `translate_binary`, and `translate_val`, which the Python unit tests
-// make on a new `Translator` with no symbol table and which
-// tools/record_test_calls.py records as the dumps of the arguments and
-// of the result.
+// `translate_binary`, and `translate_val`, on a new `Translator` with
+// no symbol table, recorded as the dumps of the arguments and of the
+// result.
 #pragma once
 
 #include <exception>
@@ -26,10 +25,10 @@ namespace c6502::testing {
 
 // Runs `name` on the arguments whose dumps `inputs` holds, with a new
 // `Translator` that has no symbol table or type table and the options'
-// defaults, as Python's module-level function does, and checks that it
-// gives the dumps `expected`: one per instruction, or the one operand or
-// function. An `expected` of `exception: <Python type>: <message>`
-// checks that the call throws an exception whose message is `<message>`.
+// defaults, and checks that it gives the dumps `expected`: one per
+// instruction, or the one operand or function. An `expected` of
+// `exception: <error class>: <message>` checks that the call throws an
+// exception whose message is `<message>`.
 inline void check_translator(std::string_view name, const std::vector<std::string>& inputs,
                              const std::vector<std::string>& expected) {
   namespace tac = c6502::tac_ast;
@@ -75,21 +74,20 @@ inline void check_translator(std::string_view name, const std::vector<std::strin
   CHECK(got == expected);
 }
 
-// One call of a recorded session of tac_to_asm.py's `Translator`: the
-// method, the dumps of its arguments, and the dumps of the instructions
-// it returned, or one `exception: <Python type>: <message>`.
+// One call of a recorded session of a `Translator`: the method, the
+// dumps of its arguments, and the dumps of the instructions it returns,
+// or one `exception: <error class>: <message>`.
 struct TranslatorStep {
   std::string_view name;
   std::vector<std::string> inputs;
   std::vector<std::string> expected;
 };
 
-// Runs the steps of a session, the calls that a Python unit test made
-// of one `Translator` it built with the symbol table `symbols` (its
-// tagged JSON, or empty for none) and otherwise the defaults, on one C++
-// `Translator` made the same way (step 8, group G7). The steps share
-// the translator, so its labels are numbered on from one step to the
-// next, as in Python.
+// Runs the steps of a session, the calls made of one `Translator` built
+// with the symbol table `symbols` (its tagged JSON, or empty for none)
+// and otherwise the defaults, on one `Translator` made the same way.
+// The steps share the translator, so its labels are numbered on from
+// one step to the next.
 inline void check_translator_session(std::string_view symbols,
                                      const std::vector<TranslatorStep>& steps) {
   namespace tac = c6502::tac_ast;

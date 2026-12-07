@@ -1,5 +1,4 @@
-// The tests of tests/test_carry_halve.py that run the pass on asm,
-// ported.
+// Tests that run the carry-halve pass on asm.
 #include <string>
 
 #include "asm_text.h"

@@ -1,15 +1,14 @@
-// Python's integers as the assembler (binutils/assembler.py) and the
-// parser of the link metadata (passes/zp_link_metadata.py) compute with
+// Python's integers as the assembler (binutils/assembler.h) and the
+// parser of the link metadata (passes/zp_link_metadata.h) compute with
 // them: `int(text, base)` with its rules and its messages, and the
 // operators of an expression, with floor division and an arithmetic
 // `>>` of a negative value.
 //
-// Python's integers have no width, and the port's are the 128 bits of
-// `asdl::Int`. The values c6502 writes take at most 32 bits (a `DC.L`),
-// so a value that takes more than 128 bits comes only from a hand-written
-// text. Where a result doesn't fit, the functions throw
-// `CompileError("OverflowError", ...)` with a message that names the
-// limit, so that the port never gives a result Python wouldn't.
+// The integers are the 128 bits of `asdl::Int`. The values c6502 writes
+// take at most 32 bits (a `DC.L`), so a value that takes more than 128
+// bits comes only from a hand-written text. Where a result doesn't fit,
+// the functions throw `CompileError("OverflowError", ...)` with a
+// message that names the limit.
 #pragma once
 
 #include <cstdint>
@@ -34,17 +33,17 @@ Int min_value();
 // (`unicodedata.decimal`), or -1 for one it doesn't.
 int decimal_value(std::uint32_t cp);
 
-// Returns `int(text, base)` for the UTF-8 string `text` and a base of 2,
-// 10, or 16. Python first turns each code point with a decimal value
+// Returns `int(text, base)` for the UTF-8 string `text` and a base of
+// 2, 10, or 16. Each code point with a decimal value is first turned
 // into its ASCII digit and each space into an ASCII space, so a number
-// may be written in any script's digits, and then takes spaces around
-// the number, a sign, a `0x` (or `0b`) prefix for base 16 (or 2), and
-// single underscores between the digits. Throws
+// may be written in any script's digits, and then spaces around the
+// number, a sign, a `0x` (or `0b`) prefix for base 16 (or 2), and
+// single underscores between the digits are taken. Throws
 // `CompileError("ValueError", ...)` with Python's message, "invalid
-// literal for int() with base 10: 'x'" (the repr cut to 200 code points)
-// or, for more than 4,300 decimal digits, Python's limit on the digits
-// of a conversion, and the `too_wide` error, with `where`, for a value
-// Python reads but `Int` can't hold.
+// literal for int() with base 10: 'x'" (the repr cut to 200 code
+// points) or, for more than 4,300 decimal digits, Python's limit on the
+// digits of a conversion, and the `too_wide` error, with `where`, for a
+// value `Int` can't hold.
 Int parse(std::string_view text, int base, std::string_view where);
 
 // Return `a + b`, `a - b`, `a * b`, `-a`, `a // b` (for `b` other than

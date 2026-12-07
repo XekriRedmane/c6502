@@ -1,5 +1,5 @@
-// The `-S -O` text of tests/test_flag_compares.py's compares, which
-// branch on flags another instruction set or fold into fewer tests.
+// The `-S -O` text of compares that branch on flags another instruction
+// set or fold into fewer tests.
 #include <algorithm>
 #include <string>
 #include <vector>

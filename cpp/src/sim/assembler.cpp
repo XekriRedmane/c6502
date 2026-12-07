@@ -30,7 +30,7 @@ std::string repr(const ir::Type_operand& op) { return py_repr(op); }
 
 std::string str(Int v) { return pyrepr::integer(v); }
 
-// Python's `f"{v:#x}"`.
+// Returns `v` in hexadecimal with a `0x` prefix.
 std::string hex_alt(Int v) {
   std::string digits = pyrepr::hex(v < 0 ? -v : v, 1);
   std::transform(digits.begin(), digits.end(), digits.begin(),
@@ -40,8 +40,7 @@ std::string hex_alt(Int v) {
 
 std::int64_t to_i64(Int v) { return static_cast<std::int64_t>(static_cast<long long>(v)); }
 
-// A byte that Python's `bytes([...])` takes without a check of its own,
-// which raises ValueError outside 0..255.
+// Returns `v` as a byte, and throws ValueError outside 0..255.
 std::uint8_t byte(Int v) {
   if (v < 0 || v > 0xFF) {
     throw InternalError("ValueError: bytes must be in range(0, 256)");
@@ -49,8 +48,8 @@ std::uint8_t byte(Int v) {
   return static_cast<std::uint8_t>(static_cast<int>(v));
 }
 
-// sim/assembler.py looks each opcode up in a table of the forms it
-// emits, and a missing one is its KeyError.
+// Returns the opcode of `mnemonic` in `mode`, and throws KeyError for a
+// form the assembler doesn't emit.
 std::uint8_t op_code(std::string_view mnemonic, Mode mode) {
   const std::optional<std::uint8_t> op = binutils::opcodes::opcode(mnemonic, mode);
   if (!op) {
@@ -709,7 +708,7 @@ void Emitter::indy(std::string_view mn, const ir::Type_operand& op, Bytes& out) 
   out.push_back(byte(indirect_zp(op)));
 }
 
-// sim/assembler.py's `_emit_mov`.
+// Emits the bytes of a move from `src` to `dst`.
 void Emitter::mov(const ir::Type_operand& src, const ir::Type_operand& dst, Bytes& out) const {
   reject_pseudo(src);
   reject_pseudo(dst);
@@ -875,7 +874,7 @@ void Emitter::accum_arith(std::string_view mn, const ir::Type_operand& src, Byte
   }
 }
 
-// sim/assembler.py's `_emit_compare`.
+// Emits the bytes of a compare of `left` with `right`.
 void Emitter::compare(const ir::Type_operand& left, const ir::Type_operand& right,
                       Bytes& out) const {
   reject_pseudo(left);
@@ -1202,7 +1201,7 @@ void check_dst_a(const ir::Type_operand& op, const char* name) {
   }
 }
 
-// sim/assembler.py's `_emit_instr`.
+// Emits the bytes of `instr` at `addr`.
 void Emitter::instr(const ir::Type_instruction& instr, std::int64_t addr, Bytes& out) const {
   const ir::Type_operand a = ir::Reg{.reg = ir::A{}};
   switch (ir::kind(instr)) {
@@ -1433,7 +1432,7 @@ void Emitter::init(const ir::Type_static_init& item, Bytes& out) const {
   }
 }
 
-// sim/assembler.py's `_lay_down`.
+// Copies `bytes` into `image` at `addr`.
 void lay_down(std::vector<std::uint8_t>& image, std::int64_t addr, const Bytes& bytes,
               std::int64_t code_end) {
   if (bytes.empty()) {
@@ -1456,7 +1455,7 @@ int instruction_size(const ir::Type_instruction& instr,
   }
 }
 
-// sim/assembler.py's `assemble`.
+// Assembles `program` at `origin`.
 AssembledProgram assemble(const ir::Program& program, std::int64_t origin,
                           const std::map<std::string, std::int64_t>& extra_symbols) {
   Symbols symbols = {{"SSP", 0x00}, {"FP", 0x02}, {"HARGS", 0x04}, {"DPTR", 0x24}};

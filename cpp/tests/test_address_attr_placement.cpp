@@ -1,8 +1,6 @@
-// tests/test_address_attr.py's TestPlacement, ported by hand: the
-// placement that `allocate_zp_globals` gives the names declared with
-// `address(addr)`, and its errors, with Python's messages. The sources
-// go through the C++ front end under -O, as the Python tests' went
-// through `compile._resolved(src, optimize=True)` and the type checker.
+// The placement that `allocate_zp_globals` gives the names declared
+// with `address(addr)`, and its errors. The sources go through the front
+// end and the type checker under -O.
 #include <map>
 #include <set>
 #include <string>
@@ -23,8 +21,7 @@ c6502::passes::ZpGlobals placement(const std::string& src) {
   return c6502::passes::allocate_zp_globals(r.symbols, &r.types, {}, nullptr);
 }
 
-// The entries of `m`, compared without their order, as Python's dicts
-// are.
+// The entries of `m`, to compare without their order.
 std::map<std::string, c6502::asdl::Int> entries(
     const c6502::OrderedMap<std::string, c6502::asdl::Int>& m) {
   return {m.begin(), m.end()};

@@ -1,6 +1,6 @@
-// Python's `repr` and formatting of the values that the messages and
-// the text of the ported code show, so that what the C++ compiler
-// writes is what the Python one writes, character for character.
+// Python's `repr` and formatting of the values that the compiler's
+// messages and text show, character for character, since the golden
+// files and the recorded cases hold them in that form.
 #pragma once
 
 #include <cstdint>

@@ -1,7 +1,6 @@
-// The tests of tests/test_empty_initializer.py that read the TAC and the
-// `-S` text or run the TAC interpreter: C23's empty initializer `{}` puts
-// a static object in `.bss`, clears a large automatic one with a loop,
-// and zeroes every kind of object.
+// Tests that read the TAC and the `-S` text or run the TAC interpreter:
+// C23's empty initializer `{}` puts a static object in `.bss`, clears a
+// large automatic one with a loop, and zeroes every kind of object.
 #include <optional>
 #include <string>
 #include <utility>
@@ -16,7 +15,7 @@ namespace {
 namespace suite = c6502::suite;
 namespace ir = c6502::tac_ast;
 
-// compile.py's `-S` output for `src`.
+// The compiler's `-S` output for `src`.
 std::string compile_s(const std::string& src, const std::vector<std::string>& flags = {}) {
   std::vector<std::string> argv{"c6502", "-", "-S", "-o", "-"};
   argv.insert(argv.end(), flags.begin(), flags.end());
@@ -30,8 +29,7 @@ const std::string kStructs =
     "struct s { int a; char b[3]; long c; };\n"
     "union u { char c; long l; };\n";
 
-// Bytes of `struct s`: a (2), b (3), c (4). tests/test_empty_initializer.py
-// runs the same program in the simulator.
+// Bytes of `struct s`: a (2), b (3), c (4).
 const std::string kProgram = R"(struct s { int a; char b[3]; long c; };
 union u { char c; long l; double d; };
 struct n { struct s s; union u u; int k[2][3]; float f; };

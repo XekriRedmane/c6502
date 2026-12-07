@@ -10,7 +10,7 @@ namespace c6502::c99_to_tac {
 // recorded symbol and type tables, and returns the TAC program's dump
 // and, when the call changed the program or a table in place, the
 // `mutated` line with the program under `input` and each changed table
-// by its position, as tools/capture_passes.py writes it.
+// by its position.
 passes::StageOutput run_c99_to_tac(const capture::Call& call, const passes::AsmContext& ctx,
                                    const json::Value& args, const json::Value& kwargs);
 

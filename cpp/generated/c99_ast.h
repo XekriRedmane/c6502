@@ -1666,8 +1666,8 @@ ConstNullptr read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<ConstNullptr>);
 void write(::c6502::asdl::Writer& w, const ConstBitInt& v);
 ConstBitInt read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<ConstBitInt>);
 
-// Python's `repr` of each value, the dataclass's: the class name
-// and each field as `name=value`. `asdl::py_repr` returns it.
+// The `repr` of each value, in the form of a Python dataclass's: the
+// class name and each field as `name=value`. `asdl::py_repr` returns it.
 void repr(std::string& out, const Type_program& v);
 void repr(std::string& out, const Program& v);
 void repr(std::string& out, const Type_function_definition& v);
@@ -1807,9 +1807,9 @@ void repr(std::string& out, const ConstBool& v);
 void repr(std::string& out, const ConstNullptr& v);
 void repr(std::string& out, const ConstBitInt& v);
 
-// pretty.py's text of each value at the indentation level `depth`:
+// The pretty text of each value at the indentation level `depth`:
 // the class name, a `name=value,` line for each field one level
-// deeper, lists one item to a line, and Python's `repr` of each leaf.
+// deeper, lists one item to a line, and the `repr` of each leaf.
 // `asdl::py_pretty` returns it.
 void pretty(std::string& out, const Type_program& v, int depth);
 void pretty(std::string& out, const Program& v, int depth);

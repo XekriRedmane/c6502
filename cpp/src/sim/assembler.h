@@ -1,6 +1,6 @@
-// The simulator's in-process assembler (sim/assembler.py), which lays
-// an asm program down in a 64K memory image, and the byte size of each
-// asm instruction, which the compiler's passes read.
+// The simulator's in-process assembler, which lays an asm program down
+// in a 64K memory image, and the byte size of each asm instruction,
+// which the compiler's passes read.
 #pragma once
 
 #include <cstdint>
@@ -26,8 +26,7 @@ int instruction_size(const asm_ast::Type_instruction& instr,
 
 // Raised for an undefined symbol, a branch out of range, a duplicate
 // symbol, an operand that doesn't fit its field, an instruction with no
-// encoding, or a program whose bytes lie outside $0000-$FFFF, with
-// sim/assembler.py's message.
+// encoding, or a program whose bytes lie outside $0000-$FFFF.
 class AssemblerError : public std::runtime_error {
  public:
   using std::runtime_error::runtime_error;

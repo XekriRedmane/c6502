@@ -1,4 +1,3 @@
-// The tests of tests/test_adc_commute.py, ported.
 #include <string>
 
 #include "asm_text.h"

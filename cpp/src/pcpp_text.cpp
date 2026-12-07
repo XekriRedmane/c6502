@@ -101,7 +101,7 @@ constexpr std::uint32_t kCp1252High[32] = {
 
 // Returns Python's name of the codec `encoding`, as
 // `encodings.normalize_encoding` and the alias table give it, for the
-// codecs the port knows, or "" for any other.
+// codecs pcpp_text supports, or "" for any other.
 std::string codec_name(std::string_view encoding) {
   std::string norm;
   bool punct = false;

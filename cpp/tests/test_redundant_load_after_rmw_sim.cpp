@@ -1,6 +1,5 @@
 // A signed count-down loop whose `DEC m; LDA m; BPL` the peephole
-// `redundant_load_after_rmw` makes `DEC m; BPL`, run under -O, from
-// tests/test_redundant_load_after_rmw.py.
+// `redundant_load_after_rmw` makes `DEC m; BPL`, run under -O.
 #include "doctest.h"
 #include "sim_case.h"
 

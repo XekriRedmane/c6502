@@ -1,8 +1,4 @@
-// The functions that the unit tests of tests/test_cfg.py build a TAC
-// CFG of, each with the values of the CFG and its analyses that the
-// Python functions gave, as tools/capture_helpers.py's `_cfg_values`
-// writes them. They were recorded by wrapping `build_cfg` while the
-// tests ran.
+// Functions with the values of their TAC CFG and its analyses.
 #include "doctest.h"
 #include "tac_cfg_case.h"
 

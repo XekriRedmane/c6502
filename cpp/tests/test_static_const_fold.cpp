@@ -1,6 +1,5 @@
-// The `-S -O` text of tests/test_static_const_fold.py's reads of
-// `static const` scalars and arrays, which fold to immediates, with
-// their constant adds reassociated.
+// The `-S -O` text of reads of `static const` scalars and arrays, which
+// fold to immediates, with their constant adds reassociated.
 #include <string>
 
 #include "compile_case.h"

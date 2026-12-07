@@ -1392,9 +1392,9 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
   switch (k) {
     case K::BcdAdd:
     case K::BcdSubtract: {
-      // One instruction for the whole decimal-mode chain, so that no asm
-      // pass can put code between its SED and CLD
-      // (passes/decimal_arith.py).
+      // One instruction for the whole decimal-mode chain, so that no
+      // asm pass can put code between its SED and CLD
+      // (passes/decimal_arith.h).
       ir::DecimalArith d{.subtract = k == K::BcdSubtract};
       for (int b = 0; b < size; ++b) {
         d.left.push_back(byte_at(src1_op, b));

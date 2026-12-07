@@ -1,10 +1,8 @@
-// Tests of compile.py's command line in C++ (src/compile_command.h) and
-// the parts of argparse it uses (src/argparse.h): the mutually
-// exclusive group in the usage and its error, `type=`, `store_const`,
-// and `parse_known_args`. The expected texts are what Python 3.11's
-// argparse gives, and
-// tools/compare_backends.py's `cli` jobs compare many more command
-// lines with compile.py's.
+// Tests of the compiler's command line (src/compile_command.h) and the
+// parts of argparse it uses (src/argparse.h): the mutually exclusive
+// group in the usage and its error, `type=`, `store_const`, and
+// `parse_known_args`. The expected texts are those of Python 3.11's
+// argparse, whose messages and usage the command line reproduces.
 #include <optional>
 #include <string>
 #include <vector>
@@ -95,8 +93,8 @@ TEST_CASE("compile: a --defsym value wider than 64 bits is a usage error") {
 }
 
 TEST_CASE("compile: a C source on stdin") {
-  // The callback stands for Python's `sys.stdin.read()`, which a second
-  // `-` reads again and finds empty.
+  // The callback reads standard input, which a second `-` reads again
+  // and finds empty.
   int reads = 0;
   cc::Options options;
   options.read_stdin = [&] {
@@ -138,8 +136,8 @@ TEST_CASE("compile: _number reads numbers as Python's int does") {
     message = e.message;
   }
   CHECK(message == "the number ' 0x1000000000000000000000000000000000' is too wide");
-  // Python reads the digits after the limit too, so a bad one is still
-  // no number.
+  // The digits after the limit are read too, so a bad one is still no
+  // number.
   CHECK(!n("0x1000000000000000000000000000000000g").has_value());
 }
 

@@ -1,6 +1,5 @@
 // The branch on a signed `x > 0` or `x <= 0` that tests the sign bit
-// and ORs the bytes, run in both pipelines on values of three types,
-// from tests/test_signed_positive_branch.py.
+// and ORs the bytes, run in both pipelines on values of three types.
 #include <cstdint>
 #include <string>
 #include <utility>
@@ -55,9 +54,8 @@ std::string program(const std::string& type, const std::vector<std::int64_t>& va
 }  // namespace
 
 TEST_CASE("signed_positive_branch sim: each comparison with 0 gives the sign test's result") {
-  // The CRC-32 of tests/test_signed_positive_branch.py's `_program` for
-  // the three types, concatenated, computed on 27 Nov 2026, shows that
-  // the generator writes the programs the Python module wrote.
+  // The CRC-32 of the program for each of the three types,
+  // concatenated, which pins the generator's output.
   std::string all;
   for (const auto& [type, values] : kTypes) all += program(type, values);
   CHECK(sim::cpu_run::crc32(all) == 2380030858);

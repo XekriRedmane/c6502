@@ -1,4 +1,5 @@
-// c99_to_tac.py: the translation of a type-checked c99_ast program
+// The translation of a type-checked c99_ast program into three-address
+// code (tac_ast).
 // into three-address code (tac_ast).
 //
 // Every C99 expression becomes a TAC `val`, either a Constant or a Var
@@ -121,10 +122,9 @@
 //   the addresses by it.
 //
 // The translation changes the program and the tables it is given in
-// place, as Python's does. `short` and `nullptr_t` are erased before it
-// and `bool` and the bit-precise types after it, so that no pass after
-// this one sees them, and compile.py hands the changed program to
-// `select_abi`.
+// place. `short` and `nullptr_t` are erased before it and `bool` and
+// the bit-precise types after it, so that no pass after this one sees
+// them, and the compile hands the changed program to `select_abi`.
 
 #include "c99_to_tac.h"
 
@@ -234,8 +234,7 @@ Exp null_void_pointer() {
   };
 }
 
-// Walks every type of a c99 program in place, as Python's
-// `_short_to_int` and `_nullptr_to_void_pointer` walk every field of
+// Walks every type of a c99 program in place, through every field of
 // every node. With `nullptr_exps`, each `nullptr` constant is replaced
 // by `(void *)0`, and the walk doesn't go into the replacement.
 struct ProgramWalk {
@@ -600,7 +599,8 @@ void erase_nullptr(c99::Program& prog, SymbolTable& symbols, TypeTable* types) {
 // `bool`, so translating the program again still lowers its
 // conversions. A function returning `bool` is marked `returns_bool`,
 // and an object of type `bool` `was_bool`, since the byte holds 0 or 1,
-// which `!` can flip with an `^ 1` (passes/optimization/lnot_jump_fold.py).
+// which `!` can flip with an `^ 1`
+// (passes/optimization/lnot_jump_fold.h).
 void erase_bool(c99::Program& prog, SymbolTable& symbols, TypeTable* types) {
   for (auto& [name, sym] : symbols) {
     if (auto* f = std::get_if<passes::FunAttr>(&sym.attrs)) {
@@ -644,9 +644,9 @@ void erase_bit_precise(c99::Program& prog, SymbolTable& symbols, TypeTable* type
 
 // --- Static initializers ---
 
-// Returns Python's `int(v)` of a value tree's number: the integer, or a
-// float truncated toward zero. Throws `InternalError` for anything else,
-// and for an infinity or a NaN, where Python raises.
+// Returns the integer of a value tree's number: the integer, or a float
+// truncated toward zero. Throws `InternalError` for anything else, and
+// for an infinity or a NaN.
 asdl::Int py_int(const passes::ValueTree& v) {
   using VK = passes::ValueTree::Kind;
   if (v.kind == VK::kInt) {
@@ -672,7 +672,7 @@ passes::ValueTree tuple_tree(std::vector<passes::ValueTree> items) {
 }
 
 // Returns the width in bits of the declared integer type of a static's
-// initializer, by which the value is reduced (Python's `_TRUNC_BITS`).
+// initializer, by which the value is reduced.
 int trunc_bits(const Type& t) {
   switch (c99::kind(t)) {
     case TK::Char:
@@ -887,8 +887,8 @@ std::vector<tac::Type_static_init> coalesce_zero_inits(std::vector<tac::Type_sta
   return out;
 }
 
-// Returns the UTF-8 of the code point `cp`, which is below 256, as the
-// C++ string of a Python `str` holds it.
+// Appends the UTF-8 of the code point `cp`, which is below 256, to
+// `out`.
 void append_code_point(std::string& out, unsigned cp) {
   if (cp < 0x80) {
     out += static_cast<char>(cp);
@@ -1084,8 +1084,7 @@ tac::Type_const bcd_const(int width, asdl::Int value) {
   }
 }
 
-// Returns the raw `value` of the integer constant `v`, which Python
-// reads as `v.const.value`.
+// Returns the raw `value` of the integer constant `v`.
 asdl::Int const_raw_value(const Val& v) {
   const auto raw = bit_precise::raw_value(std::get<tac::Constant>(v).const_);
   if (!raw) {
@@ -1823,7 +1822,7 @@ tac::Type_const tac_const_for(const Type& t_in, asdl::Int value) {
   switch (c99::kind(t)) {
     case TK::BitInt: {
       // The value modulo 2^N, held as an integer of the storage width,
-      // which is how the padding bits are kept (bit_precise.py).
+      // which is how the padding bits are kept (bit_precise.h).
       const auto& b = std::get<c99::BitInt>(t);
       return bit_precise::make_const(static_cast<int>(bit_precise::storage_bytes(b.width)),
                                      b.is_signed,
@@ -1917,8 +1916,8 @@ namespace {
 asdl::Int fp_to_integer(const Type& target, bool single, asdl::Int bits) {
   const auto rng = int_range(target);
   if (!rng || std::holds_alternative<c99::Bool>(strip_quals(target))) {
-    // Python keeps the whole value here. No conversion that reaches
-    // this has a `bool` target, since `emit_cast` lowers those first.
+    // The whole value is kept here. No conversion that reaches this has
+    // a `bool` target, since `emit_cast` lowers those first.
     const auto t = single ? fp_arith::single_bits_to_int(bits) : fp_arith::double_bits_to_int(bits);
     if (!t) {
       return 0;
@@ -1946,8 +1945,8 @@ asdl::Int fp_to_integer(const Type& target, bool single, asdl::Int bits) {
 // The operand's signedness is in its TAC class, so an unsigned constant
 // is masked back to its nonnegative bit pattern before the conversion,
 // and a signed one passes through. A floating source converts from its
-// bit pattern through `fp_arith`, which keeps Python's floats out of
-// it, and truncates toward zero as C99 §6.3.1.4 requires.
+// bit pattern through `fp_arith` and truncates toward zero as C99
+// §6.3.1.4 requires.
 tac::Type_const fold_fp_cast_constant(const Type& target, const tac::Type_const& c) {
   using CK = tac::Kind_const;
   switch (tac::kind(c)) {
@@ -2388,7 +2387,7 @@ void Translator::translate_var_init(const c99::Type_var_decl& vd, Instrs& instrs
   init_scalar(vd, instrs);
 }
 
-// Lowers a call of a builtin (builtin_functions.py). The packed BCD
+// Lowers a call of a builtin (builtin_functions.h). The packed BCD
 // builtins become `Binary(BcdAdd)` or `Binary(BcdSubtract)`. The type
 // checker converted both operands to the result type, and when both are
 // constants the result is folded here, in both pipelines. A <stdbit.h>

@@ -1,6 +1,6 @@
-// The token of pcpp 1.30, the C preprocessor that preprocessor.py
-// wraps, as its PLY lexer makes it (`ply.lex.LexToken`) and as the rest
-// of pcpp changes it.
+// The token of pcpp 1.30, the C preprocessor that the compiler's
+// preprocessor wraps, as its PLY lexer makes it (`ply.lex.LexToken`)
+// and as the rest of pcpp changes it.
 //
 // pcpp's tokens are Python objects with reference semantics. It copies
 // one with `copy.copy`, which makes a new token that shares the old
@@ -191,7 +191,8 @@ inline const char* type_name(Type t) {
   return kNames[static_cast<std::size_t>(t)];
 }
 
-// Returns the Python value of `tok.type`, as a string.
+// Returns the type of `tok` as pcpp names it: the type's name, or the
+// character of a `Char` token.
 inline std::string type_name(const Token& tok) {
   return tok.type == Type::Char ? tok.chr : std::string(type_name(tok.type));
 }

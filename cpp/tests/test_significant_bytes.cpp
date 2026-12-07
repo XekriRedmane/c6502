@@ -1,6 +1,5 @@
-// The tests of tests/test_significant_bytes.py that read the `-S` text
-// of shifts and compares of values with one significant byte, and the
-// arithmetic identity behind the closed form of Zork's
+// The `-S` text of shifts and compares of values with one significant
+// byte, and the arithmetic identity behind the closed form of Zork's
 // `please_insert_save_diskette`.
 #include <sstream>
 #include <string>

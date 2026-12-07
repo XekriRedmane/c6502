@@ -1,5 +1,5 @@
-// Tests of the simulator's assembler (src/sim/assembler.h). The
-// messages are sim/assembler.py's for the same programs.
+// Tests of the simulator's assembler (src/sim/assembler.h), with its
+// messages.
 #include <cstdint>
 #include <map>
 #include <string>
@@ -72,8 +72,7 @@ TEST_CASE("sim assembler: test_element_rmw.py::TestEmit::test_sim_assembler_enco
 
 TEST_CASE("sim assembler: the instructions the corpus doesn't reach") {
   // BIT, PHA, PLA, a jump table, packed BCD arithmetic, and SED / CLD,
-  // with the runtime's FP and SSP moved, and a `float` static. The bytes
-  // are sim/assembler.py's.
+  // with the runtime's FP and SSP moved, and a `float` static.
   const ir::Type_operand a = ir::Reg{.reg = ir::A{}};
   const std::vector<ir::Type_instruction> instrs = {
       ir::BitTest{.src = ir::Data{.name = "HARGS", .offset = 2}},

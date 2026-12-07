@@ -1,14 +1,13 @@
-// Part R2 of the parser's descent (parser_descent.h): declarations,
-// declarators, specifiers, typedef names, struct, union, and enum,
-// attributes, `auto`, `typeof`, and `constexpr` (parser.py:525-1678,
-// 1991-2847, and the methods of 2849-3350, 3506-3606, and 3717-4169).
+// The declarations part of the parser's descent (parser_descent.h):
+// declarations, declarators, specifiers, typedef names, struct, union,
+// and enum, attributes, `auto`, `typeof`, and `constexpr`.
 //
-// Each `parse_*` function takes the tokens of one construct of
-// c99.lark and runs the construct's action, the method of parser.py's
-// `_ASTBuilder` of the same name, when it has taken the construct's last
-// token, which is when Lark calls it. parser_specifiers.cpp holds the
-// checks of specifiers and attributes that the actions share, and
-// parser_declarators.cpp the walks over declarator trees.
+// Each `parse_*` function takes the tokens of one construct of c99.lark
+// and runs the construct's action when it has taken the construct's
+// last token, which is when an LALR parser reduces it.
+// parser_specifiers.cpp holds the checks of specifiers and attributes
+// that the actions share, and parser_declarators.cpp the walks over
+// declarator trees.
 #include <algorithm>
 #include <memory>
 #include <set>
@@ -33,8 +32,7 @@ using AttrList = std::vector<std::pair<std::string, AttributeArg>>;
 
 std::string repr(std::string_view s) { return pyrepr::string(s); }
 
-// Returns Python's `type(t).__name__` of the type `t`, its constructor's
-// name.
+// Returns the name of the constructor of the type `t`.
 std::string class_name(const Type& t) {
   const std::string r = asdl::py_repr(t);
   return r.substr(0, r.find('('));
@@ -60,8 +58,8 @@ struct EnumValues {
   asdl::Int highest = 0;
 };
 
-// The c6502 attributes, which parser.py's `_C6502_ATTRIBUTES` holds, in
-// sorted order for the message that lists them.
+// The c6502 attributes, in sorted order for the message that lists
+// them.
 const std::vector<std::string_view>& c6502_attribute_names() {
   static const std::vector<std::string_view> kNames = {
       "address", "inline_string", "keep",    "preserves_x", "preserves_y", "return_bool_in_carry",
@@ -86,7 +84,7 @@ std::string normalized_attribute_name(const std::string& name) {
 
 // The binding of an object, function, or parameter of type `data_type`
 // (none when the parser couldn't work it out), with its value when it's
-// a named constant (parser.py's `_object_binding`).
+// a named constant.
 Binding object_binding(const ParseContext& ctx, const std::optional<Type>& data_type,
                        std::optional<std::pair<Type, passes::ValueTree>> constant = std::nullopt) {
   Binding b;
@@ -144,7 +142,7 @@ void note_function(ParseContext& ctx, const std::string& name, const SplitSpecs&
 
 // The inline struct and union bodies in `specs`, as StructDecls, each
 // added to the bodies the folds read, and its specifier emptied so the
-// list can still give the type (parser.py's `_drain_inline_struct_bodies`).
+// list can still give the type.
 std::vector<ir::Type_declaration> drain_inline_struct_bodies(ParseContext& ctx,
                                                              std::vector<Spec>& specs) {
   std::vector<ir::Type_declaration> out;
@@ -164,7 +162,7 @@ std::vector<ir::Type_declaration> drain_inline_struct_bodies(ParseContext& ctx,
 }
 
 // Pops the specifiers of the declaration whose action runs, which its
-// `decl_specs` pushed (parser.py's `_consume_specifiers`).
+// `decl_specs` pushed.
 std::vector<Spec> consume_specifiers(ParseContext& ctx) {
   if (ctx.decl_specs.empty()) {
     throw InternalError("parser: the stack of declaration specifiers is empty");

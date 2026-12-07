@@ -1,11 +1,11 @@
-// Tests of the assembler (binutils/assembler.py), with the result
-// Python gives for each text: its error, or the bytes of the object's
-// first section. `c6502cpp check-binutils` checks it on every assembly
-// of the corpus and the suite, which reach 9 of its 35 AssemblerError
-// messages, so each message has a case here, except the two no text can
-// reach: an operator the parser doesn't make, and a statement whose
-// bytes differ from the count its sizing gave. The rest are cases of
-// Python's text and integers that the port has to keep.
+// Tests of the assembler (binutils/assembler.h), with the result for
+// each text: its error, or the bytes of the object's first section.
+// `c6502cpp check-binutils` checks it on every assembly of the corpus
+// and the suite, which reach 9 of its 35 AssemblerError messages, so
+// each message has a case here, except the two no text can reach: an
+// operator the parser doesn't make, and a statement whose bytes differ
+// from the count its sizing gave. The rest are cases of the text and
+// integer arithmetic the assembler accepts.
 #include <optional>
 #include <string>
 #include <vector>
@@ -25,7 +25,7 @@ struct Case {
   const char* expected;
 };
 
-// From Python's `assemble(text, "t.s")`.
+// The result of assembling each text as the file "t.s".
 const Case kCases[] = {
     {"f:\n LDA #$\n", "error AssemblerError: t.s:2: can't read '$'"},
     {"f:\n LDA #(1\n", "error AssemblerError: t.s:2: expected ), found the end of the line"},
@@ -130,10 +130,10 @@ TEST_CASE("assembler: a decimal number of more than 4,300 digits is Python's Val
 }
 
 TEST_CASE("assembler: what the port takes less of than Python gives an error that says so") {
-  // Python computes 2**200 // 2**199; the port's integers have 128 bits.
+  // The assembler's integers have 128 bits, so 1<<200 overflows.
   CHECK(result_of("f:\n DC.B (1<<200)>>199\n").rfind("error OverflowError: t.s:2: ", 0) == 0);
-  // 60 parentheses are 488 of Python's calls, which Python takes and the
-  // port doesn't, and 40 are 328.
+  // The assembler refuses an expression nested 60 parentheses deep and
+  // takes one nested 40 deep.
   CHECK(result_of("f:\n DC.B " + std::string(60, '(') + "1" + std::string(60, ')') + "\n")
             .rfind("error RecursionError: t.s:2: ", 0) == 0);
   CHECK(result_of("f:\n DC.B " + std::string(40, '(') + "1" + std::string(40, ')') + "\n") ==

@@ -1,5 +1,4 @@
-// The test of tests/test_prune_unused_slots.py that compiled a program
-// with `-O`: `prune_unused_locals` (src/passes/prune_unused_slots.h)
+// Under `-O`, `prune_unused_locals` (src/passes/prune_unused_slots.h)
 // leaves an `EQU` for every `__local_*` slot the `-S` text names.
 #include <regex>
 #include <set>
@@ -46,7 +45,7 @@ TEST_CASE("prune_unused_slots: every local the text names has an EQU") {
     body += line;
     first = false;
   }
-  // `(?:^|\n)` stands for Python's `^` under re.M.
+  // `(?:^|\n)` matches at the start of a line.
   const std::set<std::string> defined = matches(R"((?:^|\n)(__local_\w+)\s+EQU)", body);
   const std::set<std::string> used = matches(R"(\b(__local_\w+?)(?:\+\d+)?\b)", body);
   CHECK_FALSE(used.empty());

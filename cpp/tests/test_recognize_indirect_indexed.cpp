@@ -1,14 +1,9 @@
-// The recorded calls of `tac_recognize_indirect_indexed`, the C++ port
-// of passes/optimization/recognize_indirect_indexed.py, with what the
-// Python pass returned. They were recorded with the capture harness's
-// wrappers while tests/test_recognize_indirect_indexed.py ran, through
-// the TAC optimizer's driver and through the Python entry points that
-// the tests call directly. They are the calls that changed the function
-// or the symbols, and the calls of small synthetic functions through
-// those entry points. Two tests give a symbol a `StaticAttr` with no
-// initial value, which the harness's codec can't carry, so those
-// records have the `NoInitializer` that the pass doesn't read in its
-// place.
+// The recorded calls of `tac_recognize_indirect_indexed`, with what the
+// pass returns and the changes it makes to the symbols. They are calls
+// through the TAC optimizer's driver and calls of the pass's entry
+// points on small synthetic functions that change the function or the
+// symbols. Some cases give a symbol a `StaticAttr` whose initial value
+// is the `NoInitializer` that the pass doesn't read.
 #include "doctest.h"
 #include "stage_case.h"
 

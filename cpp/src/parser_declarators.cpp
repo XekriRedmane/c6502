@@ -1,7 +1,5 @@
-// The walks over declarator trees of part R2 of the parser's descent
-// (parser_declarations.h), parser.py's `_apply_declarator`,
-// `_apply_abstract_declarator`, and their helpers (parser.py:1991-2297
-// and 2669-2847).
+// The walks over declarator trees of the declarations part of the
+// parser's descent (parser_declarations.h).
 //
 // C99 declarators (§6.7.5) wrap a base type with a chain of modifiers,
 // pointers, array bounds, and function signatures, and name an
@@ -22,11 +20,11 @@ namespace ir = c99_ast;
 
 namespace {
 
-// Returns `base` inside the pointers of `levels`, the qualifier tokens of
-// each `*` from the first one written. The first `*` applies to the base
-// type first, and each level's `const` and `volatile` qualify the
+// Returns `base` inside the pointers of `levels`, the qualifier tokens
+// of each `*` from the first one written. The first `*` applies to the
+// base type first, and each level's `const` and `volatile` qualify the
 // pointer it makes (C99 §6.7.5.1p1), so `int * const * p` is a pointer
-// to a const pointer to int (parser.py's `_wrap_pointers`).
+// to a const pointer to int.
 Type wrap_pointers(const std::vector<std::vector<lark::Token>>& levels, Type base) {
   for (const auto& quals : levels) {
     base = ir::Pointer{.referenced_type = std::move(base)};
@@ -50,7 +48,7 @@ void check_function_return_type(const Type& ret) {
 // `N * 2` after macro expansion or `sizeof(long) + 1`. C99 §6.7.5.2p1
 // requires an integer constant expression for an array that isn't
 // variable-length, and anything else, such as a variable, which would
-// make one, is rejected (parser.py's `_fold_array_size`).
+// make one, is rejected.
 asdl::Int fold_array_size(Descent& p, const Exp& size) {
   try {
     return p.fold_integer_constant(size);
@@ -62,8 +60,7 @@ asdl::Int fold_array_size(Descent& p, const Exp& size) {
 
 // Returns the size of an `array_suffix`, 0 for the unsized form `[]`,
 // the incomplete-array sentinel, which the type checker allows only on
-// the outermost type of an `extern` declaration (parser.py's
-// `_array_size_from_suffix`).
+// the outermost type of an `extern` declaration.
 asdl::Int array_size(Descent& p, const ArraySuffix& suffix) {
   if (suffix.alias != "array_size_plain") {
     throw NotImplemented("only plain array sizes are supported (got " +

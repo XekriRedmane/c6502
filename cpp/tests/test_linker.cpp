@@ -34,8 +34,7 @@ std::string error_of(const std::function<void()>& f) {
 
 elf::ElfFile main_object() { return c6502::binutils::assembler::assemble("main:\n  RTS\n", "m.c"); }
 
-// Returns an object that holds only the link metadata `lines`, as the
-// Python cases build it.
+// Returns an object that holds only the link metadata `lines`.
 elf::ElfFile meta_object(const std::vector<std::string>& lines) {
   auto sec = std::make_shared<elf::Section>();
   sec->name = std::string(elf::LINK_SECTION);

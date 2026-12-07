@@ -1,13 +1,9 @@
 // The register allocation of the asm optimizer: liveness, interference,
 // move coalescing, the eligibility for X and Y, and the coloring. The
-// tests of coalescing and of the eligibility are the direct calls of
-// tests/test_coalescing.py, tests/test_carry_inc.py, and
-// tests/test_hwreg_pinning.py. The tests of the coloring check the
-// results the Python functions gave on the same inputs, among them the
-// SSA forms that `to_ssa` gave the functions of tests/test_asm_regalloc.py
-// and tests/test_pointer_aware_regalloc.py, and the paths the corpus
-// reaches least: a `register` local that can't be pinned, a spill, a
-// packed BCD chain, a pair of carry bytes, and a call that preserves Y.
+// tests of the coloring cover the SSA forms of functions with two live
+// locals and with pointers, and the paths the corpus reaches least: a
+// `register` local that can't be pinned, a spill, a packed BCD chain, a
+// pair of carry bytes, and a call that preserves Y.
 #include <string>
 #include <string_view>
 
@@ -603,7 +599,7 @@ TEST_CASE("regalloc: a value stays in Y across a call that preserves Y") {
 TEST_CASE("regalloc: a read of a frame slot loads Y") {
   // `p` is a soft-stack parameter, read with `LDY #off; LDA (FP),Y`, so
   // `i` can't stay in Y across the read (`fuzz.calls` seed 335), and
-  // goes in X instead. Python's `color_graph` gives the same.
+  // goes in X instead.
   const auto fn = function(R"(Mov(Imm(0) Pseudo("i" 0) false) Mov(Pseudo("i" 0) Reg(A) false)
     Mov(Reg(A) Reg(Y) false) Mov(IndexedData("t" 0 Y) Reg(A) false)
     Mov(Pseudo("p" 0) Reg(A) false) Mov(Reg(A) Pseudo("u" 0) false)
@@ -627,8 +623,7 @@ TEST_CASE("regalloc: a read of a frame slot loads Y") {
 TEST_CASE("regalloc: a spilled value's access loads Y") {
   // With two free bytes, one of `a`, `b`, and `c` is spilled to a frame
   // slot, whose compare loads Y while `i` is live, so `i` goes in X.
-  // With room for all three, `i` stays in Y. Python's `color_graph`
-  // gives the same (tests/test_asm_regalloc.py).
+  // With room for all three, `i` stays in Y.
   const auto fn = function(R"(Mov(Imm(0) Pseudo("i" 0) false) Mov(Pseudo("i" 0) Reg(A) false)
     Mov(Reg(A) Reg(Y) false) Mov(IndexedData("t" 0 Y) Reg(A) false)
     Mov(Imm(1) Pseudo("a" 0) false) Mov(Imm(2) Pseudo("b" 0) false)

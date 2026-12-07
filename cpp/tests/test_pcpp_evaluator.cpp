@@ -1,18 +1,15 @@
-// Expressions run through pcpp's `#if` evaluator in Python
-// (pcpp.evaluator.Evaluator, with the parser of preprocessor.py's
-// CompilePreprocessor), each recorded as the tokens pcpp's lexer made
-// of its text, the hooks it ran with, and Python's result, the int
-// that `.value()` returned, or the exception's class, str, and repr.
-// The hooks are those of CompilePreprocessor ("zero", where an
-// unknown name is 0 and an unknown function returns 0), those of
-// --passthru-unknown-exprs ("none", where both give back the name),
-// and evaluator.py's doctests' empty dicts ("dict", where both raise
-// SyntaxError). The cases are the doctests, each operator on
-// boundary values, true divisions whose quotients round, shifts,
-// random expressions, random malformed token sequences, and the
-// empty character constant, whose SyntaxError starts PLY's error
-// recovery. A token is its type, \001, and its value, and the
-// tokens are separated by \002.
+// Expressions run through pcpp's `#if` evaluator, each recorded as the
+// tokens pcpp's lexer makes of its text, the hooks it runs with, and
+// the result, the int that `.value()` returns, or the exception's
+// class, str, and repr. The hooks are those of the compiler's
+// preprocessor ("zero", where an unknown name is 0 and an unknown
+// function returns 0), those of --passthru-unknown-exprs ("none", where
+// both give back the name), and empty tables ("dict", where both raise
+// SyntaxError). The cases are each operator on boundary values, true
+// divisions whose quotients round, shifts, random expressions, random
+// malformed token sequences, and the empty character constant, whose
+// SyntaxError starts PLY's error recovery. A token is its type, \001,
+// and its value, and the tokens are separated by \002.
 #include <string>
 
 #include "pcpp_evaluator_case.h"

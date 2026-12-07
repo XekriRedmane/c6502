@@ -63,7 +63,7 @@ TEST_CASE("asm_regalloc sim: an index survives the reads of spilled values") {
       "    gc[1] = 7;\n"
       "    return f();\n"
       "}\n";
-  // The CRC-32 of the Python test's program, computed on 27 Nov 2026.
+  // The CRC-32 of the program, which pins its source.
   CHECK(sim::cpu_run::crc32(src) == 3645101959u);
   // Without -O the frame is over the 253-byte limit, so the TAC
   // interpreter gives the reference.

@@ -1,5 +1,4 @@
-// The `-S` text of tests/test_and_zero_jump_fold.py's program of masks
-// on wide values.
+// The `-S` text of a program of masks on wide values.
 #include <stdexcept>
 #include <string>
 

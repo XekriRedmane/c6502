@@ -1,6 +1,5 @@
-// The simulator tests of tests/test_pointer_return.py: functions that
-// return a pointer in A and X, under both calling conventions and
-// through a function pointer, give the values C does.
+// Functions that return a pointer in A and X, under both calling
+// conventions and through a function pointer, give the values C does.
 #include <cstdint>
 #include <string>
 #include <tuple>

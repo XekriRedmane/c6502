@@ -9,9 +9,9 @@
 namespace c6502 {
 
 // Returns the bytes that the .xz stream `data` holds. The stream's
-// check must be CRC32 or none, the checks XZ Embedded reads, and
-// tools/freeze_captures.py writes CRC32. Raises `std::runtime_error`
-// for a stream that is damaged or that the decoder doesn't take.
+// check must be CRC32 or none, the checks XZ Embedded reads, and the
+// frozen captures use CRC32. Raises `std::runtime_error` for a stream
+// that is damaged or that the decoder doesn't take.
 std::string xz_decompress(std::string_view data);
 
 }  // namespace c6502

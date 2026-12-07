@@ -1,7 +1,7 @@
 // Programs that src/passes/optimization/strength_reduction.h and the
-// inline shifts of tac_to_asm rewrite, run in the simulator, from
-// tests/test_strength_reduction.py. The rewritten programs under -O give
-// what the unoptimized pipeline's helper calls give.
+// inline shifts of tac_to_asm rewrite, run in the simulator. The
+// rewritten programs under -O give what the unoptimized pipeline's
+// helper calls give.
 #include <string>
 
 #include "doctest.h"
@@ -127,8 +127,7 @@ TEST_CASE("strength_reduction sim: a byte times every byte constant") {
            ", k)) bad++;\n";
   }
   src += "    return bad;\n}\nuint16_t check(uint8_t c, uint8_t k) { return (uint8_t)(c * v[k]); }\n";
-  // The size and CRC-32 of the program tests/test_strength_reduction.py
-  // generated on 27 Nov 2026.
+  // The size and CRC-32 of the program, which pin its source.
   CHECK(src.size() == 24597);
   CHECK(sim::cpu_run::crc32(src) == 0xcd41f0f2u);
   const sim::SimResult r = build_sim(src, Pipeline::kOptimized).run(200'000'000);

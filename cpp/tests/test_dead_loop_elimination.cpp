@@ -1,13 +1,9 @@
-// The recorded calls of `tac_eliminate_dead_loops`, the C++ port of
-// passes/optimization/dead_loop_elimination.py, with what the Python
-// pass returned. They were recorded with the capture harness's wrappers
-// while tests/test_dead_loop_elimination.py ran, through the TAC
-// optimizer's driver and through the Python entry points that the tests
-// call directly. They are every call of an entry point on the tests'
-// synthetic TAC and every call through the driver that changed the
-// function. The cases after them are eight calls of the whole corpus
-// (tools/capture_passes.py) that changed the function and are the
-// smallest, since few corpus calls do.
+// The recorded calls of `tac_eliminate_dead_loops`, with what the pass
+// returns and the changes it makes to the symbols. They are calls
+// through the TAC optimizer's driver and calls of the pass's entry
+// points on synthetic TAC. The cases after them are the eight smallest
+// calls of the corpus that change the function, since few corpus calls
+// do.
 #include "doctest.h"
 #include "stage_case.h"
 

@@ -1,4 +1,4 @@
-// lexer.py's C lexer (lexer.h).
+// The C lexer (lexer.h).
 #include "lexer.h"
 
 #include <algorithm>
@@ -84,7 +84,8 @@ std::string keyword_terminal(std::string_view kw) {
   return out;
 }
 
-// Python's `_TERMINAL_TO_KIND`, or nothing for a terminal it lacks.
+// The token kind of a terminal, or nothing for a terminal that has
+// none.
 std::optional<TokenKind> terminal_kind(std::string_view name) {
   for (std::string_view kw : kKeywords) {
     if (keyword_terminal(kw) == name) {

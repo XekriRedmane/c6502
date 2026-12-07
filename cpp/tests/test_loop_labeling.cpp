@@ -1,7 +1,6 @@
-// The calls of the loop labeling pass that the Python unit tests make
-// (tests/test_loop_labeling.py), each recorded with Python's result:
-// the input program's dump, and the output's dump or the message of
-// the LoopLabelingError.
+// Recorded calls of the loop labeling pass, each with the input
+// program's dump, and the output's dump or the message of the
+// LoopLabelingError.
 #include <string>
 
 #include "c99_ast.h"

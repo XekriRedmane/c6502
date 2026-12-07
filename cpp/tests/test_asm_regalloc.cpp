@@ -1,5 +1,4 @@
-// The `-S -O` text of a program with two live locals, from
-// tests/test_asm_regalloc.py.
+// The `-S -O` text of a program with two live locals.
 #include <string>
 
 #include "compile_case.h"

@@ -1,7 +1,6 @@
-// The tests of tests/test_param_registers.py that compile a source:
-// the errors of a parameter that names its register, as
-// `[[c6502::in_y]]` or a pair such as `in_xy`, and the code of the
-// callee and the caller.
+// Tests that compile a source: the errors of a parameter that names its
+// register, as `[[c6502::in_y]]` or a pair such as `in_xy`, and the
+// code of the callee and the caller.
 #include <sstream>
 #include <string>
 #include <utility>
@@ -20,8 +19,7 @@ suite::Error rejected(const std::string& src) {
   return suite::compile_error(suite::Stage::kCodegen, src, o);
 }
 
-// Returns Python's `text.split(sep)[1]`, the text between the first
-// `sep` and the next.
+// Returns the text between the first `sep` in `text` and the next.
 std::string piece_after(const std::string& text, const std::string& sep) {
   const std::size_t at = text.find(sep);
   REQUIRE(at != std::string::npos);

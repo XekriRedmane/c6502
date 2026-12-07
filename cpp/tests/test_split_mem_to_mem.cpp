@@ -1,4 +1,3 @@
-// The tests of tests/test_split_mem_to_mem.py, ported.
 #include <vector>
 
 #include "asm_ast.h"

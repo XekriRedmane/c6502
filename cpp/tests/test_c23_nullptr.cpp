@@ -1,4 +1,4 @@
-// The tests of tests/test_c23_nullptr.py that run no simulator: `nullptr`
+// Tests of C23's `nullptr` that run no simulator: `nullptr`
 // isn't an integer constant, <stddef.h> includes without a diagnostic,
 // and a program of `nullptr` and `nullptr_t` on the TAC interpreter.
 #include <optional>
@@ -12,7 +12,7 @@ namespace {
 
 namespace suite = c6502::suite;
 
-// compile.py's exit status and stderr for `src` on stdin.
+// The compiler's exit status and stderr for `src` on stdin.
 std::pair<long long, std::string> compile_s(const std::string& src) {
   const auto o = suite::compile_main({"c6502", "-", "-S"}, src);
   REQUIRE(o.status.has_value());
@@ -35,7 +35,7 @@ TEST_CASE("c23_nullptr: nullptr isn't an integer constant") {
 }
 
 TEST_CASE("c23_nullptr: <stddef.h> includes cleanly") {
-  // compile.py prints each warning to stderr, so an empty stderr is the
+  // The compiler prints each warning to stderr, so an empty stderr is the
   // check that there is none.
   const auto result = compile_s(
       "#include <stddef.h>\n"

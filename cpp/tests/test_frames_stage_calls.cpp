@@ -1,25 +1,16 @@
-// The calls that the unit tests of the Python modules of part F2 make of
-// `replace_program`, `replace_program_bare_exit`, their per-function
-// forms, `compute_address_taken_assignments`,
+// Calls of `replace_program`, `replace_program_bare_exit`, their
+// per-function forms, `compute_address_taken_assignments`,
 // `address_taken_zp.slot_symbols`, `lower_data_load_address`,
 // `compute_local_slot_names`, `local_slot_names`, and
-// `build_local_slot_symbols`, each with what the Python function
-// returned. They were recorded by wrapping the Python functions while
-// tests/test_replace_pseudoregisters.py,
-// test_replace_pseudoregisters_zp_abi.py, test_address_taken_zp.py, and
-// test_lower_data_load_address.py ran. A call of `replace_function` or
-// `replace_function_bare_exit` is recorded as the program-level call on
-// a program of that one function, with the function's coloring, layout,
-// pool, and address-taken locals under its name, and its result is what
-// Python's program-level function returned on that program. A call of
-// `local_slot_names` is recorded as `compute_local_slot_names` of the
-// one pool. The calls whose arguments the harness can't encode (the fake
-// symbols and colorings of test_address_taken_zp.py, and the stub
-// program of a test of the TypeError) are left out, and so is each
-// distinct call after its first. The last four cases are written by
-// hand, for the two errors of `replace_pseudoregisters`, for the
-// fallbacks of `local_slot_names`, and for an address-taken local
-// without room while Y holds a value, whose results came from Python.
+// `build_local_slot_symbols`, each with what the function returns. A
+// call of `replace_function` or `replace_function_bare_exit` is
+// recorded as the program-level call on a program of that one function,
+// with the function's coloring, layout, pool, and address-taken locals
+// under its name. A call of `local_slot_names` is recorded as
+// `compute_local_slot_names` of the one pool. The last four cases cover
+// the two errors of `replace_pseudoregisters`, the fallbacks of
+// `local_slot_names`, and an address-taken local without room while Y
+// holds a value.
 #include <exception>
 #include <string>
 #include <string_view>
@@ -34,7 +25,7 @@ namespace {
 // Runs the stage call `name` on `input` with the call's arguments
 // (`args_json`) in the classic layout and checks that it returns
 // `expected`, a dump or tagged JSON. An `expected` of the form
-// `exception: <Python type>: <message>` checks that the call throws an
+// `exception: <error class>: <message>` checks that the call throws an
 // exception whose message holds `<message>`.
 void check_frames_case(std::string_view name, std::string_view args_json, std::string_view input,
                        std::string_view expected) {
@@ -1406,8 +1397,7 @@ TEST_CASE("local_slot_names: a source name taken twice, a wide value, and an add
   // second byte falls back to a number. `w` is two bytes wide, so its
   // bytes take `_0` and `_1`, and `%9` on the byte of `x` gives way to
   // the name from the source. The address-taken `buf` takes its own
-  // symbol. The result is what Python's `compute_local_slot_names`
-  // returned for these arguments.
+  // symbol.
   check_frames_case(
       "local_slot_names",
       "{\"args\": [{\"dict\": [[\"f\", {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": [[\"@1.x.0\", 128], [\"@1.x.1\", 129], [\"%3\", 130], [\"@2.w.b0.v1\", 131], [\"@2.w.b1.v0\", 132], [\"%9.b0.v0\", 128]]}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]]}], \"kwargs\": {\"address_taken_assignments\": {\"dict\": [[\"f\", {\"dict\": [[\"@4.buf\", 133]]}]]}, \"address_taken_symbols\": {\"dict\": [[\"f\", {\"dict\": [[\"@4.buf\", \"__local_f__buf\"]]}]]}}}",
@@ -1420,7 +1410,7 @@ namespace {
 // `f`'s one pool byte holds `%p`, so the address-taken `@1.x` doesn't
 // fit and gets a frame slot. The coloring counted `@1.x` as a zero-page
 // byte when it kept values in Y, so the case is an error when one is
-// there (tests/test_address_taken_zp.py's `TestNoFrameSlotUnderY`).
+// there.
 constexpr const char* kNoRoomForTaken =
     "Program([\n"
     "  Function(\"f\" true [] [\n"

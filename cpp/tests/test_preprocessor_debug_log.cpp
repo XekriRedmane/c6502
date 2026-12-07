@@ -1,10 +1,10 @@
-// Calls of `preprocessor.preprocess` with `--debug`, each recorded with
-// the bytes Python left in `pcpp_debug.log` (`debug_log`,
+// Calls of the preprocessor with `--debug`, each recorded with the
+// bytes it leaves in `pcpp_debug.log` (`debug_log`,
 // src/preprocessor_cases.h). The generated calls reach each line pcpp
 // writes to the log: every directive, a definition of each kind with
 // the `repr` of its macro, the end of each conditional, the decisions
 // about include guards, an include skipped as already seen, a rejected
-// definition, whose macro Python's log reads back with KeyError, and a
+// definition, whose macro the log reads back with KeyError, and a
 // character that cp1252 can't encode, which raises UnicodeEncodeError.
 // Each has a file name and runs with one of seven sets of flags. The
 // rest are a selection of the corpus's sources.

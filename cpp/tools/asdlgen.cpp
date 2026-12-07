@@ -215,8 +215,8 @@ class Parser {
   int col_ = 1;
 };
 
-// Reads CR LF and a lone CR as LF, as Python's text files do, so that a
-// parse error gives the line and column asdl.py gives.
+// Reads CR LF and a lone CR as LF, so that a parse error gives the line
+// and column of the text as an editor shows it.
 std::string universal_newlines(std::string_view text) {
   std::string out;
   out.reserve(text.size());
@@ -237,8 +237,7 @@ std::string universal_newlines(std::string_view text) {
 //
 // Each constructor is a struct with the constructor's name, each sum
 // type is `Type_<name>`, a `std::variant` of its constructors' structs,
-// and each product type is a struct `Type_<name>`, so the names match
-// the Python module's.
+// and each product type is a struct `Type_<name>`.
 
 using Lines = std::vector<std::string>;
 using Group = std::set<std::string>;
@@ -253,15 +252,13 @@ const std::map<std::string, std::string, std::less<>>& cpp_primitives() {
   return m;
 }
 
-// The ASDL primitives asdl.py gives a Python type and the C++ generator
-// gives none.
+// The ASDL primitives that the generator gives no C++ type.
 bool python_only_primitive(std::string_view type) {
   return type == "bytes" || type == "float" || type == "constant";
 }
 
 // The element types whose sequences the dump format writes one element
-// to a line, as `asdl.DUMP_LINE_TYPES` gives them for ir_dump.py. Every
-// other sequence goes on one line.
+// to a line. Every other sequence goes on one line.
 bool dump_line_type(std::string_view type) {
   return type == "top_level" || type == "instruction" || type == "declaration" ||
          type == "block_item";
@@ -463,9 +460,8 @@ std::vector<Field> ctor_fields(const Type& t, const Constructor& c) {
   return out;
 }
 
-// A constructor's fields in the order `dataclasses.fields` gives them
-// for its Python class: the sum type's attributes, which live on the
-// base class, and then the constructor's own fields.
+// A constructor's fields in the order of its `repr`: the sum type's
+// attributes, and then the constructor's own fields.
 std::vector<Field> py_fields(const Type& t, const Constructor& c) {
   std::vector<Field> out = t.fields;
   out.insert(out.end(), c.fields.begin(), c.fields.end());
@@ -552,8 +548,8 @@ std::string cpp_header(const Module& mod, std::string_view source, std::string_v
     }
   }
   out.push_back("");
-  out.push_back("// Python's `repr` of each value, the dataclass's: the class name");
-  out.push_back("// and each field as `name=value`. `asdl::py_repr` returns it.");
+  out.push_back("// The `repr` of each value, in the form of a Python dataclass's: the");
+  out.push_back("// class name and each field as `name=value`. `asdl::py_repr` returns it.");
   for (const Type& t : mod.types) {
     out.push_back("void repr(std::string& out, const Type_" + t.name + "& v);");
     if (!t.is_product) {
@@ -563,9 +559,9 @@ std::string cpp_header(const Module& mod, std::string_view source, std::string_v
     }
   }
   out.push_back("");
-  out.push_back("// pretty.py's text of each value at the indentation level `depth`:");
+  out.push_back("// The pretty text of each value at the indentation level `depth`:");
   out.push_back("// the class name, a `name=value,` line for each field one level");
-  out.push_back("// deeper, lists one item to a line, and Python's `repr` of each leaf.");
+  out.push_back("// deeper, lists one item to a line, and the `repr` of each leaf.");
   out.push_back("// `asdl::py_pretty` returns it.");
   for (const Type& t : mod.types) {
     out.push_back("void pretty(std::string& out, const Type_" + t.name + "& v, int depth);");
@@ -684,8 +680,8 @@ Lines cpp_body_functions(const std::string& name, const std::string& dump_name,
   return out;
 }
 
-// The statements that append Python's `repr` of one element `expr` of
-// field `f` to `out`.
+// The statements that append the `repr` of one element `expr` of field
+// `f` to `out`.
 Lines cpp_repr_value(const Field& f, const std::string& expr, const Group& group,
                      const std::string& indent) {
   if (f.type == "identifier" || f.type == "string") {
@@ -720,9 +716,10 @@ Lines cpp_repr_field(const Field& f, const std::string& expr, const Group& group
   return cpp_repr_value(f, expr, group, "  ");
 }
 
-// The function that appends the Python dataclass's `repr` of a
-// constructor's (or product's) struct to `out`: the class name and each
-// field as `name=value`, in the order of the fields.
+// The function that appends the `repr` of a constructor's (or
+// product's) struct to `out`, in the form of a Python dataclass's: the
+// class name and each field as `name=value`, in the order of the
+// fields.
 Lines cpp_repr_function(const std::string& name, const std::vector<Field>& fields,
                         const Group& group) {
   const std::string param = fields.empty() ? "" : " v";
@@ -739,10 +736,10 @@ Lines cpp_repr_function(const std::string& name, const std::vector<Field>& field
   return out;
 }
 
-// The statements that append pretty.py's text of one element `expr` of
-// field `f`, at the indentation level `depth`, to `out`. A leaf is
-// Python's `repr` of its value, and a string's is `pcpp::py_repr`,
-// which escapes every code point that `str.isprintable()` rejects.
+// The statements that append the pretty text of one element `expr` of
+// field `f`, at the indentation level `depth`, to `out`. A leaf is the
+// `repr` of its value, and a string's is `pcpp::py_repr`, which escapes
+// every code point that `str.isprintable()` rejects.
 Lines cpp_pretty_value(const Field& f, const std::string& expr, const Group& group,
                        const std::string& indent, const std::string& depth) {
   if (f.type == "identifier" || f.type == "string") {
@@ -754,7 +751,7 @@ Lines cpp_pretty_value(const Field& f, const std::string& expr, const Group& gro
   return {indent + "pretty(out, " + expr + ", " + depth + ");"};
 }
 
-// The statements that append pretty.py's text of field `f`, whose
+// The statements that append the pretty text of field `f`, whose
 // `name=` is at the level `depth + 1`. A list that isn't empty has one
 // item to a line, each followed by a comma, at the level `depth + 2`,
 // and its `]` on a line of its own at the field's level.
@@ -783,7 +780,7 @@ Lines cpp_pretty_field(const Field& f, const std::string& expr, const Group& gro
   return cpp_pretty_value(f, expr, group, "  ", "depth + 1");
 }
 
-// The function that appends pretty.py's text of a constructor's (or
+// The function that appends the pretty text of a constructor's (or
 // product's) struct at the indentation level `depth` to `out`: `Name()`
 // for one without fields, and otherwise `Name(`, a `name=value,` line
 // for each field one level deeper, and `)` on a line of its own at
@@ -845,7 +842,7 @@ std::string cpp_source(const Module& mod, std::string_view source, std::string_v
       "",
       "namespace c6502::" + ns + " {",
       "",
-      "// Starts a line of pretty.py's text at the indentation level",
+      "// Starts a line of the pretty text at the indentation level",
       "// `depth`, two spaces to a level.",
       "[[maybe_unused]] static void newline(std::string& out, int depth) {",
       "  out += '\\n';",

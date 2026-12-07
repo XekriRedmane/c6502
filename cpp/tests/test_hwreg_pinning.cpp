@@ -1,5 +1,3 @@
-// The test of tests/test_hwreg_pinning.py that compiled a program with
-// `-O`.
 #include <string>
 
 #include "compile_case.h"

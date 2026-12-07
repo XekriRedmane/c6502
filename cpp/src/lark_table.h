@@ -1,9 +1,8 @@
-// The tables that cpp/generated/c99_lalr.cpp holds, which Lark computed
-// from the grammar of the Python parser before the port removed it:
-// the LALR automaton that Lark's parser ran, with its states numbered
-// canonically, and the terminals of its basic lexer in the order Lark
-// tries them.
-// lark_parser.h runs the automaton and lark_lexer.h the lexer.
+// The tables that cpp/generated/c99_lalr.cpp holds, in the form Lark
+// computes them: the LALR automaton of the grammar, with its states
+// numbered canonically, and the terminals of its basic lexer in the
+// order Lark tries them. lark_parser.h runs the automaton and
+// lark_lexer.h the lexer.
 //
 // A symbol is a number. The terminals come first, numbered in the order
 // of their names by code point, which is how the parser sorts the

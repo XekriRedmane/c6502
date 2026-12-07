@@ -218,9 +218,8 @@ class Parser {
         case 't': out += '\t'; break;
         case 'u': {
           std::uint32_t cp = hex4();
-          // A surrogate pair is one code point. A lone surrogate, which
-          // Python's json writes for a lone surrogate in a str, is kept
-          // in the three-byte form.
+          // A surrogate pair is one code point. A lone surrogate is
+          // kept in the three-byte form.
           if (cp >= 0xD800 && cp < 0xDC00 && s_.compare(i_, 2, "\\u") == 0) {
             const std::size_t save = i_;
             i_ += 2;
@@ -310,7 +309,7 @@ std::string quote(std::string_view s) {
     if (cp >= 0x20 && cp < 0x7F) {
       out += static_cast<char>(cp);
     } else if (cp > 0xFFFF) {
-      // Python writes a character outside the BMP as a surrogate pair.
+      // A character outside the BMP is written as a surrogate pair.
       const unsigned v = cp - 0x10000;
       escape(0xD800 | (v >> 10));
       escape(0xDC00 | (v & 0x3FF));

@@ -1,6 +1,5 @@
-// tests/test_pointer_member_access.py's TestRestageRule, ported by hand,
-// one case per Python test: `scalar_at` and `restage_store` on the
-// Python tests' table of a struct and a union.
+// Tests of `scalar_at` and `restage_store` on a table of a struct and a
+// union.
 #include <string>
 
 #include "asdl/runtime.h"

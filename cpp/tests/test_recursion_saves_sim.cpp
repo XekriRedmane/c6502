@@ -1,7 +1,6 @@
-// The simulator tests of tests/test_recursion_saves.py: recursive
-// programs whose recursive calls are marked
-// `[[c6502::save_hardware_stack]]` (src/passes/recursion_saves.h) return
-// what the unoptimized TAC returns, in both pipelines.
+// Recursive programs whose recursive calls are marked
+// `[[c6502::save_hardware_stack]]` (src/passes/recursion_saves.h)
+// return what the unoptimized TAC returns, in both pipelines.
 #include <cstdint>
 #include <optional>
 #include <string>

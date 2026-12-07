@@ -1,7 +1,6 @@
-// The simulator tests of tests/test_split_tables.py: programs whose
-// tables of 2-byte or wider elements src/passes/optimization/split_tables.h
-// stores as low bytes and then high bytes give the values C does in both
-// pipelines.
+// Programs whose tables of 2-byte or wider elements
+// src/passes/optimization/split_tables.h stores as low bytes and then
+// high bytes give the values C does in both pipelines.
 #include <cstdint>
 #include <string>
 #include <tuple>

@@ -7,14 +7,13 @@
 
 namespace c6502::fnmatch {
 
-// Returns Python's `fnmatch.translate(pat)`: the regular expression,
-// as UTF-8, that matches what the shell pattern `pat` (UTF-8) matches.
-// `*` matches any run of characters, `?` any one character, and
-// `[...]` one character of a set, with `!` in front for its complement
-// and `a-z` for a range. A `[` with no `]` after it is itself. Throws
-// `InternalError` where Python's `translate` raises IndexError, which
-// is for a set whose ranges run backward twice in a row, such as
-// `[c-b-a]`.
+// Returns Python's `fnmatch.translate(pat)`: the regular expression, as
+// UTF-8, that matches what the shell pattern `pat` (UTF-8) matches. `*`
+// matches any run of characters, `?` any one character, and `[...]` one
+// character of a set, with `!` in front for its complement and `a-z`
+// for a range. A `[` with no `]` after it is itself. Throws
+// `InternalError` for a set whose ranges run backward twice in a row,
+// such as `[c-b-a]`.
 std::string translate(std::string_view pat);
 
 // Returns whether `name` matches the shell pattern `pat`, both UTF-8,

@@ -1,7 +1,7 @@
-// The C++ side of the `c99types` records of tools/capture_helpers.py,
-// the c99 type queries that the front end's passes share (step 6 of the
-// port). The encoding of each value is `front_values`'s: the JSON list
-// of one string per type, pair of types, declaration, or name.
+// The checks of the `c99types` records, the c99 type queries that the
+// front end's passes share. The encoding of each value is
+// `front_values`'s: the JSON list of one string per type, pair of
+// types, declaration, or name.
 #include <string>
 #include <vector>
 

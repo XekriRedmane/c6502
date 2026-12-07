@@ -1,8 +1,5 @@
-// The calls that the unit tests of tests/test_prune_unused_slots.py, tests/test_zp_link_metadata.py, and tests/test_runtime_layout.py make of
-// `prune_unused_locals`, `format_metadata`, and `hargs_need`, each with what the test gives the function
-// and what the Python function returned or raised, which the C++
-// port must return or throw too. They were recorded by wrapping the
-// Python functions while their unit tests ran.
+// Calls of `prune_unused_locals`, `format_metadata`, and `hargs_need`,
+// each with what the function is given and what it returns or throws.
 #include "doctest.h"
 #include "call_case.h"
 

@@ -1,6 +1,5 @@
-// The simulator tests of tests/test_narrow_byte_bitwise.py: bitwise
-// operations that src/passes/optimization/narrow_byte_bitwise.h narrows
-// to a byte give the values C does in both pipelines.
+// Bitwise operations that src/passes/optimization/narrow_byte_bitwise.h
+// narrows to a byte give the values C does in both pipelines.
 #include <cstdint>
 #include <string>
 #include <tuple>

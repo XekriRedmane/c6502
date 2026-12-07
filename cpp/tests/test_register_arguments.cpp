@@ -1,5 +1,4 @@
-// The `-S -O` text of tests/test_register_arguments.py's functions
-// whose arguments arrive in A and X.
+// The `-S -O` text of functions whose arguments arrive in A and X.
 #include <string>
 #include <vector>
 

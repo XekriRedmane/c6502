@@ -1,6 +1,5 @@
-// The port of Lark 1.3.1's basic lexer (`lark.lexer.BasicLexer`), as
-// parser.py's `_TypedefLexer` and lexer.py's `tokenize` run it over
-// c99.lark's terminals, with Lark's tokens and the message of its
+// Lark 1.3.1's basic lexer (`lark.lexer.BasicLexer`) over c99.lark's
+// terminals, with Lark's tokens and the message of its
 // `UnexpectedCharacters`.
 //
 // Lark tries the terminals in one order (lark_table.h's `lex_terminals`)
@@ -45,9 +44,9 @@ std::string token_repr(const Token& token, const lark_table::Table& table);
 // line 1, column 1 when the text held no token.
 Token end_token(const Token* last);
 
-// Returns `text`, which is UTF-8, as code points, which is what Python
-// indexes a `str` by. Throws InternalError on bytes that aren't UTF-8,
-// which compile.py's reading of a source rejects before this.
+// Returns `text`, which is UTF-8, as code points, which Lark's
+// positions count. Throws InternalError on bytes that aren't UTF-8,
+// which the reading of a source rejects before this.
 std::u32string decode_utf8(std::string_view text);
 
 // Returns the code points `text` as UTF-8.
@@ -55,8 +54,7 @@ std::string encode_utf8(std::u32string_view text);
 
 // Lark's `UnexpectedCharacters`: no terminal matches the text at a
 // position. The message is Lark's, with the terminals the lexer takes
-// sorted, as parser.py's `_sort_expected` sorts them before the
-// message is shown:
+// sorted:
 //
 //     No terminal matches '@' in the current parser context, at line 1 col 9
 //
@@ -103,9 +101,9 @@ class BasicLexer {
   // UnexpectedCharacters shows as the previous token.
   const std::optional<Token>& last_token() const { return last_token_; }
   // The type the next UnexpectedCharacters shows for the last token.
-  // parser.py's lexer retypes a token in place after Lark returned it
-  // only when it didn't retype it when it was lexed (see
-  // parser_context.h), so the caller sets the type here then.
+  // The parser's lexer retypes a token in place after it was taken only
+  // when it didn't retype it when it was lexed (see parser_context.h),
+  // so the caller sets the type here then.
   void set_last_token_type(int type) {
     if (last_token_) {
       last_token_->type = type;

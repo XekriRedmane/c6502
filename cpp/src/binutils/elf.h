@@ -1,7 +1,8 @@
 // ELF32 object and executable files for the 6502, as c6502 writes them.
-// `compile.py -c` writes a relocatable object (`ET_REL`), and linking
-// writes an executable (`ET_EXEC`). `read` and `write` convert between the bytes and an `ElfFile`, which nm, objdump,
-// the linker, and the simulator all work on.
+// `c6502cpp compile -c` writes a relocatable object (`ET_REL`), and
+// linking writes an executable (`ET_EXEC`). `read` and `write` convert
+// between the bytes and an `ElfFile`, which nm, objdump, the linker,
+// and the simulator all work on.
 //
 // The machine number and the relocation numbers are those llvm-mos
 // gives the 6502 (`EM_MOS` and `R_MOS_*` in its `ELF.h` and

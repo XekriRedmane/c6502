@@ -1,6 +1,5 @@
-// The `-S -O` text of tests/test_in_place_member_update.py's updates of
-// a member of a static object computed in its own bytes
-// (cpp/src/passes/in_place_member_update.h).
+// The `-S -O` text of updates of a member of a static object computed
+// in its own bytes (cpp/src/passes/in_place_member_update.h).
 #include <sstream>
 #include <stdexcept>
 #include <string>

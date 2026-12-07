@@ -1,6 +1,6 @@
-// The port of tac_to_asm.py, which lowers a TAC program to the asm IR
-// with one asm instruction per 6502 opcode. src/tac_to_asm.cpp opens
-// with the module's description of the lowerings.
+// Lowers a TAC program to the asm IR with one asm instruction per 6502
+// opcode. src/tac_to_asm.cpp opens with the description of the
+// lowerings.
 #pragma once
 
 #include <string>
@@ -24,9 +24,8 @@ using PinnedCopies = OrderedMap<std::string, passes::NameSet>;
 // (`slot_sharing.slot_aliases`).
 using SlotAliases = OrderedMap<std::string, std::string>;
 
-// The keyword arguments of Python's `translate_program` after the
-// tables. A null pointer stands for Python's None, which the lowering
-// treats as an empty table.
+// The options of `translate_program` after the tables. A null pointer
+// stands for an empty table.
 struct Options {
   // Ends each function's returns with a bare `Return`, for the
   // optimized pipeline, where prologue synthesis writes the frame
@@ -51,11 +50,11 @@ struct Options {
 // `c99_to_tac` produced, which gives each variable's size and
 // signedness, and to which the lowering adds the `<param>.reg` local of
 // each parameter that arrives in a register or is copied from its fixed
-// address, in the order Python adds them. It may be null, and then
-// every variable is one byte, as in the Python unit tests of synthetic
-// programs. `types` is the type table of struct and union layouts and
-// may be null. `ctx` gives the user zero-page globals, which decide
-// whether a pointer is in zero page (`pointer_restage`).
+// address. It may be null, and then every variable is one byte, as in
+// the recorded cases of synthetic programs. `types` is the type table
+// of struct and union layouts and may be null. `ctx` gives the user
+// zero-page globals, which decide whether a pointer is in zero page
+// (`pointer_restage`).
 asm_ast::Program translate_program(const tac_ast::Program& prog, passes::SymbolTable* symbols,
                                    const passes::TypeTable* types, const passes::AsmContext& ctx,
                                    const Options& options = {});

@@ -1,18 +1,9 @@
-// The calls of the asm optimizer's driver that reach the lines of
-// optimizer.py, apply_coloring.py, const_static_fold.py, dead_static.py,
-// and function_local_sizing.py that no call of the corpus reaches, each
+// Calls of the asm optimizer's driver, of the coloring, of the fold of
+// constant statics, of the removal of dead statics, and of the sizing of
+// function locals that reach code no call of the corpus reaches, each
 // with the program or function it is given, its arguments, and what the
-// Python function returned, which the C++ function must return too. A
-// line trace of the five modules over the corpus and over the unit tests
-// of the modules that compile through them chose them. The direct calls
-// of tests/test_dead_static.py, test_function_local_sizing.py, and
-// test_hwreg_pinning.py are here, with the calls that four tests of
-// tests/test_const_static_fold.py and test_byte_arith_sim.py make
-// through compiles. The calls named "f1
-// synthetic" were made on inputs written to reach the lines that neither
-// the corpus nor a unit test reaches, and recorded from the Python
-// functions the same way. Two of those raise, and their messages are
-// Python's.
+// function returns. The calls named "f1 synthetic" are on inputs written
+// to reach that code, and two of them raise.
 #include "doctest.h"
 #include "stage_case.h"
 

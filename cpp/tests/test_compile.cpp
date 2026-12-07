@@ -1,6 +1,6 @@
-// The tests of tests/test_compile.py: compile.py's command line with
-// its stages, its outputs, and the preprocessor's flags, and the `-S`
-// and `--tac` text of void, sizeof, and `-O`'s register allocation.
+// Tests of the compiler's command line with its stages, its outputs,
+// and the preprocessor's flags, and the `-S` and `--tac` text of void,
+// sizeof, and `-O`'s register allocation.
 #include <algorithm>
 #include <cctype>
 #include <filesystem>
@@ -31,9 +31,8 @@ struct Run {
   std::string err;
 };
 
-// Runs compile.py's `main` on `argv` with `stdin_text`, which must
-// return a status, as the Python tests' `_run` did, without raising
-// SystemExit.
+// Runs the compiler's command line on `argv` with `stdin_text`, which
+// must return a status without exiting.
 Run run(const std::vector<std::string>& argv, const std::string& stdin_text = "") {
   const auto o = suite::compile_main(argv, stdin_text);
   REQUIRE(o.status.has_value());

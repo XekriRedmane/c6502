@@ -1,41 +1,39 @@
-// The recursive descent of parser.py's grammar, c99.lark, with the
-// actions of its `_ASTBuilder`.
+// The recursive descent of the grammar c99.lark, with the action of
+// each rule.
 //
-// Python builds the AST inside Lark's LALR parse, calling the action of
-// each rule as the rule reduces. The C++ parser is a recursive descent
-// written by hand over R1's `TokenStream` (parser_context.h), with one
-// function per construct, which runs the construct's action when it has
-// taken the construct's last token and before it takes the next one.
-// The stream feeds each token it takes to a `lark::Recognizer` running
-// Lark's table, and lexes the token after it at once, so three things
-// come out as they do in Python.
+// The parser is a recursive descent written by hand over `TokenStream`
+// (parser_context.h), with one function per construct, which runs the
+// construct's action when it has taken the construct's last token and
+// before it takes the next one. The stream feeds each token it takes to
+// a `lark::Recognizer` running the LALR table, and lexes the token
+// after it at once, so three things come out as they do in an LALR
+// parse that runs each rule's action as the rule reduces.
 //
-// - A syntax error is found at the token where Lark finds it, with
-//   Lark's terminals, because the recognizer is fed every token before
-//   the descent reads it. The descent never reports a syntax error of
-//   its own. Where it meets a token it has no use for, it takes the
-//   token (`unexpected`), and the recognizer throws.
-// - An action runs after the token that follows its construct has been
-//   lexed and before that token is shifted, which is when Lark calls it,
-//   since Lark reduces a rule when it is fed the token after the rule.
-//   The scopes the lexer opens and closes, the names the actions
-//   declare, and the typedef names the lexer retypes therefore follow
-//   each other in Python's order.
+// - A syntax error is found at the token where the LALR parse finds
+//   it, with its terminals, because the recognizer is fed every token
+//   before the descent reads it. The descent never reports a syntax
+//   error of its own. Where it meets a token it has no use for, it
+//   takes the token (`unexpected`), and the recognizer throws.
+// - An action runs after the token that follows its construct has
+//   been lexed and before that token is shifted, which is when an
+//   LALR parser reduces the rule. The scopes the lexer opens and
+//   closes, the names the actions declare, and the typedef names the
+//   lexer retypes therefore follow each other in the LALR parse's
+//   order.
 // - An action that throws is checked against the recognizer
-//   (`action`). Lark reduces a rule when it is fed the next token, and
-//   when that token is a syntax error, Lark may report it before making
-//   the reduction, so the action never runs. The descent ran the action
-//   first, and `action` then reports the syntax error in its place.
+//   (`action`). An LALR parser reduces a rule when it is fed the next
+//   token, and when that token is a syntax error, the parser may
+//   report it before making the reduction, so the action never runs.
+//   The descent ran the action first, and `action` then reports the
+//   syntax error in its place.
 //
 // The work is in three files. This one's own functions, the start rule,
 // the tokens, the guard of the actions, and the parser's folds of
 // constant expressions through the type checker, are in
-// parser_descent.cpp and parser_folds.cpp. Part R2 of the port, the
-// declarations (parser.py:525-1678, 1991-2847, and the methods of
-// 2849-3350, 3506-3606, and 3717-4169), is in parser_declarations.cpp,
-// and part R3, the statements and expressions (1679-1990, 3352-3505,
-// 3607-3716, and 4170-4673), is in parser_statements.cpp. Each part
-// calls the other only through the functions declared here.
+// parser_descent.cpp and parser_folds.cpp. The declarations are in
+// parser_declarations.cpp, and the statements and expressions in
+// parser_statements.cpp. Each part calls the other only through the
+// functions declared here.
 #pragma once
 
 #include <cstddef>
@@ -61,9 +59,8 @@ namespace c6502::parser {
 using Exp = c99_ast::Type_exp;
 using Type = c99_ast::Type_data_type;
 
-// Python's `NotImplementedError`, which the parser raises for a
-// variable-length array, a K&R parameter list, and `[static N]`, and
-// which compile.py reports as a one-line error.
+// The error for a variable-length array, a K&R parameter list, and
+// `[static N]`, which `c6502cpp compile` reports as a one-line error.
 class NotImplemented : public CompileError {
  public:
   explicit NotImplemented(const std::string& message)
@@ -104,11 +101,11 @@ struct Terminals {
 // Returns the terminals of `lark_table::c99_table()`.
 const Terminals& terminals();
 
-// The argument of an attribute that means something to c6502
-// (parser.py's `_attribute_argument`): none, one integer constant, whose
-// value may be any size, or the text of one string literal between its
-// quotes. An integer's `spelling` is the constant as written, which
-// gives the digits of a value too wide for `integer.value`.
+// The argument of an attribute that means something to c6502: none, one
+// integer constant, whose value may be any size, or the text of one
+// string literal between its quotes. An integer's `spelling` is the
+// constant as written, which gives the digits of a value too wide for
+// `integer.value`.
 struct AttributeArg {
   enum class Kind { kNone, kInt, kString };
   Kind kind = Kind::kNone;
@@ -120,12 +117,11 @@ struct AttributeArg {
   bool operator==(const AttributeArg&) const = default;
 };
 
-// parser.py's `_Attributes`: the attributes of an attribute-specifier
-// sequence that mean something to c6502, as `(name, arg)` pairs, its
-// own (written `c6502::name`) and the standard ones. Attributes with any
-// other prefix, and unprefixed names C23 doesn't define, are dropped as
-// they are parsed, since C23 says an implementation ignores attributes
-// it doesn't know.
+// The attributes of an attribute-specifier sequence that mean something
+// to c6502, as `(name, arg)` pairs, its own (written `c6502::name`) and
+// the standard ones. Attributes with any other prefix, and unprefixed
+// names C23 doesn't define, are dropped as they are parsed, since C23
+// says an implementation ignores attributes it doesn't know.
 struct Attributes {
   std::vector<std::pair<std::string, AttributeArg>> c6502;
   std::vector<std::pair<std::string, AttributeArg>> standard;
@@ -133,19 +129,17 @@ struct Attributes {
 
 // The value of a `declaration` or a `var_decl`: the c99 declarations it
 // gives, an inline struct or union body's `StructDecl` first, and
-// whether `[[c6502::save_hardware_stack]]` came before it, which makes
-// it parser.py's `_HwStackSaveDecls`. A block marks the calls in such a
-// declaration, and the file scope and a `for` statement's first clause
-// reject it.
+// whether `[[c6502::save_hardware_stack]]` came before it. A block
+// marks the calls in such a declaration, and the file scope and a `for`
+// statement's first clause reject it.
 struct DeclList {
   std::vector<c99_ast::Type_declaration> decls;
   bool hw_stack_save = false;
 };
 
-// What parser.py's `_parse_integer_token` returns for an integer
-// constant's spelling: the constant, whether its base is hexadecimal,
-// binary, or octal (Python's "hex_oct", which shares the type list of
-// C99 §6.4.4.1p5), and whether its suffix holds `LL` or `ll`.
+// The parse of an integer constant's spelling: the constant, whether
+// its base is hexadecimal, binary, or octal (which share the type list
+// of C99 §6.4.4.1p5), and whether its suffix holds `LL` or `ll`.
 struct IntegerToken {
   pp_numbers::IntegerConstant constant;
   bool hex_oct = false;
@@ -242,12 +236,11 @@ class Descent {
 
   // --- The parser's folds (parser_folds.cpp) ---
 
-  // parser.py's `_fold_integer_constant`: the value of the integer
-  // constant expression `exp`. The type checker stamps types and
-  // implicit conversions on a copy of the expression, with the named
-  // constants in scope, and the constant evaluator folds it. Throws
-  // ParserError with the checker's or the evaluator's message when it
-  // isn't one.
+  // Returns the value of the integer constant expression `exp`. The
+  // type checker stamps types and implicit conversions on a copy of the
+  // expression, with the named constants in scope, and the constant
+  // evaluator folds it. Throws ParserError with the checker's or the
+  // evaluator's message when it isn't one.
   asdl::Int fold_integer_constant(const Exp& exp);
 
   // Returns a type checker holding the named constants in scope that
@@ -259,29 +252,28 @@ class Descent {
   // hides at this point.
   passes::type_checking::TypeChecker checker_with_named_constants(const Exp& exp);
 
-  // parser.py's `_expression_type`: the type of the expression `exp` for
-  // `keyword` (`typeof`, `typeof_unqual`, or `auto`), which the type
-  // checker works out on a copy that has the types of the names in
-  // scope. `what` names `exp` in an error, by default as the keyword's
-  // operand.
+  // Returns the type of the expression `exp` for `keyword` (`typeof`,
+  // `typeof_unqual`, or `auto`), which the type checker works out on a
+  // copy that has the types of the names in scope. `what` names `exp`
+  // in an error, by default as the keyword's operand.
   Type expression_type(const Exp& exp, std::string_view keyword,
                        const std::optional<std::string>& what = std::nullopt);
 
-  // parser.py's `_check_typeof_tags`: throws ParserError when a
-  // struct/union tag in the type of `name`, which `binding` gives, is
-  // hidden here by an inner declaration of the tag.
+  // Throws ParserError when a struct/union tag in the type of `name`,
+  // which `binding` gives, is hidden here by an inner declaration of
+  // the tag.
   void check_typeof_tags(const Binding& binding, std::string_view keyword,
                          std::string_view name) const;
 
-  // parser.py's `_fold_named_constant`: `(type, value)` of an object
-  // declared `constexpr` with the type `data_type` and the initializer
-  // `init`, or nothing when the parser can't fold it. The type checker
-  // checks the declaration again later and reports what's wrong with
-  // it, so a failure here isn't an error.
+  // Returns `(type, value)` of an object declared `constexpr` with the
+  // type `data_type` and the initializer `init`, or nothing when the
+  // parser can't fold it. The type checker checks the declaration again
+  // later and reports what's wrong with it, so a failure here isn't an
+  // error.
   std::optional<std::pair<Type, passes::ValueTree>> fold_named_constant(const Type& data_type,
                                                                         const Exp& init);
 
-  // --- Part R2, the declarations (parser_declarations.cpp) ---
+  // --- The declarations (parser_declarations.cpp) ---
 
   // `attribute_specifier_seq` at an `[[`, with the actions of its
   // specifiers, attributes, and arguments: one `Attributes` for them all.
@@ -303,31 +295,30 @@ class Descent {
   // or a compound literal names.
   Type parse_type_name();
 
-  // parser.py's `_literal_storage`: the storage class and whether the
-  // literal is `constexpr`, for a compound literal with the
-  // storage-class specifiers `tokens` (C23 §6.5.3.6).
+  // Returns the storage class and whether the literal is `constexpr`,
+  // for a compound literal with the storage-class specifiers `tokens`
+  // (C23 §6.5.3.6).
   std::pair<std::optional<c99_ast::Type_storage_class>, bool> literal_storage(
       const std::vector<lark::Token>& tokens);
 
-  // parser.py's `_constexpr_type`: the type of an object declared
-  // `constexpr`, which is `const` (C23 §6.7.2p16), with an array's
-  // elements taking the qualifier.
+  // Returns the type of an object declared `constexpr`, which is
+  // `const` (C23 §6.7.2p16), with an array's elements taking the
+  // qualifier.
   Type constexpr_type(const Type& data_type);
 
-  // parser.py's `_enum_constant`: the expression that replaces a use of
-  // an enumeration constant of value `value`, whose enum has the fixed
-  // underlying type `enum_type`, or none for an `int` constant.
+  // Returns the expression that replaces a use of an enumeration
+  // constant of value `value`, whose enum has the fixed underlying type
+  // `enum_type`, or none for an `int` constant.
   Exp enum_constant(const asdl::Int& value, const std::optional<Type>& enum_type);
 
-  // parser.py's `_apply_statement_attributes`: applies the attributes
-  // before the unlabeled statement `stmt` to it.
+  // Applies the attributes before the unlabeled statement `stmt` to it.
   void apply_statement_attributes(const Attributes& attrs, c99_ast::Type_statement& stmt);
 
-  // parser.py's `_check_label_attributes`: checks the attributes before
-  // a label, which C23 §6.8.2 gives to the label.
+  // Checks the attributes before a label, which C23 §6.8.2 gives to the
+  // label.
   void check_label_attributes(const Attributes& attrs);
 
-  // --- Part R3, the statements and expressions (parser_statements.cpp) ---
+  // --- The statements and expressions (parser_statements.cpp) ---
 
   // `exp`, the comma expression.
   Exp parse_exp();
@@ -342,18 +333,12 @@ class Descent {
   // `statement`, with the actions of its alternatives.
   c99_ast::Type_statement parse_statement();
 
-  // parser.py's `_parse_integer_token`: the constant an integer
-  // constant's spelling `text` gives. Throws ParserError with
-  // pp_numbers' message when the spelling isn't one.
+  // Returns the constant an integer constant's spelling `text` gives.
+  // Throws ParserError with pp_numbers' message when the spelling isn't
+  // one.
   IntegerToken parse_integer_token(std::string_view text);
 
-  // --- R2's helpers, which part R2 declares here as it needs them ---
-
-  // --- (keep R3's below, a few lines apart, so the parts merge) ---
-
-  // ---
-
-  // --- R3's helpers, which part R3 declares here as it needs them ---
+  // --- Helpers of the statements and expressions ---
 
   // `statement` after the attributes `attrs` that came before it, which
   // a block item takes first, since they can begin a declaration too.
@@ -408,9 +393,8 @@ class Descent {
 };
 
 // Calls `f` on `exp` and on each expression within it, in the order of
-// the fields of Python's dataclasses, each before the expressions
-// within it, as parser.py's walks over `dataclasses.fields` visit them.
-// `E` is `Exp` or `const Exp`.
+// the `.asdl`'s fields, each before the expressions within it. `E` is
+// `Exp` or `const Exp`.
 template <class E, class F>
 void walk_exp(E& exp, F&& f);
 
@@ -419,28 +403,25 @@ void walk_exp(E& exp, F&& f);
 template <class S, class F>
 void walk_statement_exps(S& stmt, F&& f);
 
-// parser.py's `_mark_hw_stack_save`: sets `hw_stack_save` on every call
-// of a function other than a builtin, and on every indirect call, in
-// `stmt` or `decls`, which `[[c6502::save_hardware_stack]]` comes
-// before. Throws ParserError when there is no call.
+// Sets `hw_stack_save` on every call of a function other than a
+// builtin, and on every indirect call, in `stmt` or `decls`, which
+// `[[c6502::save_hardware_stack]]` comes before. Throws ParserError
+// when there is no call.
 void mark_hw_stack_save(c99_ast::Type_statement& stmt);
 void mark_hw_stack_save(std::vector<c99_ast::Type_declaration>& decls);
 
-// parser.py's `_names_in`: the name of each `Var` in `exp`, and of each
-// function a `FunctionCall` calls by name, each once, in the order the
-// walk meets them. Python returns a set, whose order of iteration
-// follows the hash seed, and `expression_type` reads it in this order.
+// Returns the name of each `Var` in `exp`, and of each function a
+// `FunctionCall` calls by name, each once, in the order the walk meets
+// them, which is the order `expression_type` reads them in.
 std::vector<std::string> names_in(const Exp& exp);
 
-// parser.py's `_named_literals`: gives each compound literal in `exp`
-// that has no name the name `@foldN.compound_literal`, from N = 1 in the
-// order of the walk, so two literals in a copy the parser folds don't
-// share one value, which the type checker keeps by name for a
-// `constexpr` one.
+// Gives each compound literal in `exp` that has no name the name
+// `@foldN.compound_literal`, from N = 1 in the order of the walk, so
+// two literals in a copy the parser folds don't share one value, which
+// the type checker keeps by name for a `constexpr` one.
 void name_literals(Exp& exp);
 
-// parser.py's `_unqualified`: `t` without its outer `const` and
-// `volatile`.
+// Returns `t` without its outer `const` and `volatile`.
 const Type& unqualified(const Type& t);
 
 }  // namespace c6502::parser

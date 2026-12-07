@@ -1,12 +1,6 @@
-// The first cases are tests/test_tac_sim.py's: each compiles a C
-// program with the front end and `c99_to_tac`, without the
-// preprocessor, as that module's `_compile_to_tac` does, and runs it.
-// The cases after them build TAC by hand and reach each place where
-// tac_sim.py raises, with the message Python gave for the same TAC
-// (each was printed by running tac_sim.py on it). tac_sim.py also raises
-// for a constant, a static initializer, an instruction, an operand, or
-// an integer operator of a class it doesn't know, which the C++ IR's
-// closed variants can't hold, so those have no case.
+// The first cases each compile a C program with the front end and
+// `c99_to_tac`, without the preprocessor, and run it. The cases after
+// them build TAC by hand and reach each error of the interpreter.
 #include <optional>
 #include <string>
 #include <vector>
@@ -392,8 +386,8 @@ TEST_CASE("tac_sim: arithmetic at the edges of 64 bits") {
                           R(V("x"))})},
                 {{"main", fun(c99::LongLong{})}, {"x", local(c99::LongLong{})}}) ==
         "value -9223372036854775808");
-  // A shift by 200 places gives 0, and -5 >> 100 gives -1, as Python's
-  // unbounded integers do.
+  // A shift by 200 places gives 0, and -5 >> 100 gives -1, as they do
+  // on unbounded integers.
   CHECK(outcome({main_fn({ir::Binary{.op = ir::LeftShift{}, .src1 = I(1), .src2 = I(200),
                                      .dst = V("x")},
                           ir::Binary{.op = ir::RightShift{}, .src1 = I(-5), .src2 = I(100),

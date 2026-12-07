@@ -227,7 +227,7 @@ std::string text_path(const std::string& manifest, std::string label, const std:
   return manifest + "/" + label + suffix;
 }
 
-// The result of one job: its lines as the C++ compiler gives them, the
+// The result of one job: its lines as the compiler gives them, the
 // number of commands it ran, and the first difference from the
 // manifest, if any.
 struct JobResult {

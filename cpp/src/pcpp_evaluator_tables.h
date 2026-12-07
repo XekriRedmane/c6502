@@ -1,8 +1,6 @@
 // The tables of the LALR parser that PLY's yacc builds for pcpp 1.30's
 // `#if` evaluator (pcpp/evaluator.py), and of Python's
-// `str.isprintable`, which a script wrote from the live parser and
-// Python 3.11 in step 6 of the port. They are source now, edited by
-// hand, since pcpp left the dependencies in step 8.
+// `str.isprintable`, from Python 3.11. They are source, edited by hand.
 #pragma once
 
 #include <cstdint>
@@ -213,7 +211,7 @@ struct Production {
   const char* name;
   // The number of symbols on its right-hand side.
   int len;
-  // The name of the `p_` function of evaluator.py that is its
+  // The name of the `p_` function of pcpp's evaluator that is its
   // action, or "" for the start production.
   const char* func;
 };

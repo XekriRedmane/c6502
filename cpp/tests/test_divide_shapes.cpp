@@ -1,6 +1,6 @@
-// The tests of tests/test_divide_shapes.py that read the `-S -O` text
-// of a shift-and-subtract divide loop, as Zork's `divu16`
-// (examples/zork/numbers.c) has, and of a local array read by index.
+// The `-S -O` text of a shift-and-subtract divide loop, as Zork's
+// `divu16` (examples/zork/numbers.c) has, and of a local array read by
+// index.
 #include <stdexcept>
 #include <string>
 

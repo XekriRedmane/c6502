@@ -1,4 +1,4 @@
-// The `-S -O` text of tests/test_direct_index_load.py's indexed read.
+// The `-S -O` text of an indexed read.
 #include <string>
 
 #include "compile_case.h"

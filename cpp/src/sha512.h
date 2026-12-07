@@ -7,8 +7,7 @@
 
 namespace c6502 {
 
-// Returns the 64 bytes of the SHA-512 digest of `data`, as Python's
-// `hashlib.sha512(data).digest()` gives them.
+// Returns the 64 bytes of the SHA-512 digest of `data`.
 std::array<unsigned char, 64> sha512(std::string_view data);
 
 }  // namespace c6502

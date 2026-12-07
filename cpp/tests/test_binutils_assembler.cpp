@@ -1,9 +1,6 @@
-// tests/test_binutils.py's tests of the assembler and of relaxation,
-// ported by hand, one case per Python test with each of its assertions.
-// `image` is the Python module's `_image`: an object's loaded sections
-// one after another from $0800 with their relocations applied. Where the
-// Python test matched an AssemblerError's message with a regular
-// expression, the case checks the whole message Python gives.
+// Tests of the assembler and of relaxation. `image` gives an object's
+// loaded sections one after another from $0800 with their relocations
+// applied. A case of an AssemblerError checks its whole message.
 #include <cstdint>
 #include <map>
 #include <optional>
@@ -46,7 +43,7 @@ Bytes bytes_of(const std::string& s) {
 
 // `obj`'s loaded sections one after another from $0800, with their
 // relocations applied and the names the object leaves undefined given
-// by `symbols` (the Python test's `_image`).
+// by `symbols`.
 Bytes image(const elf::ElfFile& obj, const std::map<std::string, std::int64_t>& symbols = {}) {
   std::vector<ld::Placed> placed;
   std::int64_t addr = 0x0800;
@@ -260,7 +257,7 @@ TEST_CASE("binutils: TestAssembler::test_errors") {
        "<input>:3: the addend -2147483649 doesn't fit in a relocation's 32 bits"},
       {"x:\n   DS.B  $100000000\n",
        "<input>:1: x takes 4294967296 bytes, more than an ELF32 size holds"},
-      // This raised UnicodeEncodeError, a traceback from compile.py.
+      // A string with a character outside ASCII.
       {"x:\n   DC.B  \"\xE2\x82\xAC\"\n",
        "<input>:2: \"\xE2\x82\xAC\" holds a character outside Latin-1, which DC.B can't store in "
        "a byte"},

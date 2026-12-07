@@ -1,4 +1,4 @@
-// The `-S -O` text of tests/test_jump_table.py's switches.
+// The `-S -O` text of switches that become jump tables.
 #include <string>
 
 #include "compile_case.h"

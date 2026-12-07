@@ -1,5 +1,5 @@
 // Small programs that each exercise one feature of the compiler and the
-// simulator, its helper hooks among them, from tests/test_sim_smoke.py.
+// simulator, its helper hooks among them.
 #include "doctest.h"
 #include "sim_case.h"
 

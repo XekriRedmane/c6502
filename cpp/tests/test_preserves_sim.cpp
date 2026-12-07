@@ -1,8 +1,7 @@
-// The simulator tests of tests/test_preserves.py: loops that keep a
-// counter, a `register` local, or an immediate in X or Y across calls of
-// stand-in routines declared `[[c6502::preserves_x]]` or `preserves_y`
-// add up what the routines are given, and a routine that breaks the
-// declaration breaks the loop.
+// Loops that keep a counter, a `register` local, or an immediate in X
+// or Y across calls of stand-in routines declared
+// `[[c6502::preserves_x]]` or `preserves_y` add up what the routines
+// are given, and a routine that breaks the declaration breaks the loop.
 #include <cstdint>
 #include <string>
 #include <tuple>

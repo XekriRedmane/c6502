@@ -1,8 +1,8 @@
-// The simulator harness, ported from sim/harness.py and sim/linked.py:
-// a program assembled with the runtime (sim/runtime.h), or a linked
-// executable loaded at its segments' addresses, run on the CPU
-// (sim/cpu.h) from the boot stub until the boot stub's BRK or a limit
-// on the cycles, with the hooks run at their trap addresses.
+// The simulator harness: a program assembled with the runtime
+// (sim/runtime.h), or a linked executable loaded at its segments'
+// addresses, run on the CPU (sim/cpu.h) from the boot stub until the
+// boot stub's BRK or a limit on the cycles, with the hooks run at their
+// trap addresses.
 #pragma once
 
 #include <cstdint>
@@ -98,23 +98,21 @@ class Simulation {
 // Assembles `program` at `origin` with the runtime for the layout that
 // `symbols` give (their SSP, FP, HARGS, and DPTR, or the classic ones),
 // with the runtime's helpers and `symbols` as extra symbols, and loads
-// it, as sim/harness.py's `build_sim` did with the program and the
-// symbols the code generation stage returns. Throws
+// it. `symbols` are those the code generation stage returns. Throws
 // `std::invalid_argument` when the program has no `main`.
 Simulation build_sim(const asm_ast::Program& program, const passes::OrderedSymbolAddrs& symbols,
                      std::int64_t origin = kDefaultOrigin);
 
 // Loads the ELF executable `exe` at its segments' load addresses with
-// the runtime for its layout, as sim/linked.py's `build_linked_sim`
-// does. Its symbols are the executable's defined ones, a global one
-// where a name is both, and the runtime's helpers it doesn't define
-// itself. Throws `std::runtime_error` when it isn't an executable, has
-// no `main`, or gives a helper an address other than the runtime's.
+// the runtime for its layout. Its symbols are the executable's defined
+// ones, a global one where a name is both, and the runtime's helpers it
+// doesn't define itself. Throws `std::runtime_error` when it isn't an
+// executable, has no `main`, or gives a helper an address other than
+// the runtime's.
 Simulation build_linked_sim(std::string_view exe, std::int64_t origin = kDefaultOrigin);
 
 // The address of every runtime helper, the same for every layout, for
-// linking a program the simulator runs (`--defsym`), as sim/linked.py's
-// `runtime_defsyms` gives them.
+// linking a program the simulator runs (`--defsym`).
 std::map<std::string, std::int64_t> runtime_defsyms();
 // `runtime_defsyms` as `--defsym=NAME=0xADDR` arguments, in name order.
 std::vector<std::string> defsym_args();

@@ -1,7 +1,6 @@
-// pcpp's lexer (preprocessor.py's `_PP_LEXER`, PLY's lexer with pcpp's
-// rules and C23's pp-number) on texts that reach each of its rules and
-// the consequences of their order, each with the tokens Python gives:
-// their types, values, and line numbers.
+// pcpp's lexer (PLY's lexer with pcpp's rules and C23's pp-number) on
+// texts that reach each of its rules and the consequences of their
+// order, each with the tokens' types, values, and line numbers.
 #include <string>
 
 #include "doctest.h"

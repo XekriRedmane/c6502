@@ -1,9 +1,8 @@
-// The tests of tests/test_parser.py that compiled a program: pointers,
-// their operators and casts, static pointer initializers, and calls
-// through a function pointer, from the parser to the `-S` text. Each
-// source goes in as compile.py's `_run_stage` takes it, without the
-// preprocessor, and an ill-typed one is compiled through `--tac`, so that
-// the type checker's error comes back before any later pass runs.
+// Pointers, their operators and casts, static pointer initializers, and
+// calls through a function pointer, from the parser to the `-S` text.
+// Each source is compiled without the preprocessor, and an ill-typed
+// one is compiled through `--tac`, so that the type checker's error
+// comes back before any later pass runs.
 #include <string>
 
 #include "compile_case.h"

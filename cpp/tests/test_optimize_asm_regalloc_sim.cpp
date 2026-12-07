@@ -1,10 +1,8 @@
 // Programs whose `LoadAddress` writes both bytes of its destination
-// while a loop counter is live, run in both pipelines, from
-// tests/test_optimize_asm_regalloc.py. The asm SSA versions each byte of
-// a Pseudo on its own, so a destination written two bytes at a time is
-// kept out of it. Before that, regalloc gave the loop counter and the
-// address's high byte the same callee-saved byte, and the loops computed
-// wrong offsets.
+// while a loop counter is live, run in both pipelines. The asm SSA
+// versions each byte of a Pseudo on its own, so a destination written
+// two bytes at a time is kept out of it, and regalloc can't give the
+// loop counter and the address's high byte the same callee-saved byte.
 #include "doctest.h"
 #include "sim_case.h"
 

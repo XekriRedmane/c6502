@@ -1,5 +1,5 @@
 // Stores that the IndexedStore recognizer makes `STA $C,X`, run in the
-// simulator, from tests/test_recognize_indexed_store.py.
+// simulator.
 #include "doctest.h"
 #include "sim_case.h"
 

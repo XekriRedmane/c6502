@@ -1,10 +1,6 @@
-// The Python unit tests of helpers beside the TAC passes that no record
-// kind covers, ported by hand in step 8 (group G7), one case per Python
-// test with each of its assertions: the inliner's size measure
-// (tests/test_inline_functions.py) and the register effects of a call
-// to a routine declared `preserves_x` or `preserves_y`
-// (test_preserves.py), whose `Call` the recorded `tac_to_asm` calls of
-// the same tests give.
+// Tests of helpers beside the TAC passes that no record kind covers:
+// the inliner's size measure and the register effects of a call to a
+// routine declared `preserves_x` or `preserves_y`.
 #include <string>
 #include <variant>
 

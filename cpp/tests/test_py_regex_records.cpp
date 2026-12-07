@@ -1,16 +1,15 @@
-// Records of Python's `re` (src/py_regex_cases.h describes a record),
-// which a script wrote from Python 3.11 in step 6 of the port, and
-// recorded calls of the Python preprocessor with `--passthru-includes`.
-// The records of `re` are those of every pattern the script wrote by
-// hand, the kinds a
-// user would give `--passthru-includes` and the common errors, and every
-// 30th of the others: random patterns of the syntax py_regex takes,
-// random strings of the characters special in a pattern, and patterns
-// under IGNORECASE of the characters `re` folds in unusual ways. Each
-// keeps 24 of its subjects. The calls of the preprocessor include five
-// headers, with an include guard and `#pragma once`, through `-I`, so
-// that the pattern is matched both when an `#include` opens a file and
-// when it skips one already seen.
+// Records of Python 3.11's `re`, which `py_regex` must match
+// (src/py_regex_cases.h describes a record), and recorded calls of the
+// preprocessor with `--passthru-includes`. The records of `re` are of
+// hand-written patterns, the kinds a user would give
+// `--passthru-includes` and the common errors, and a selection of
+// random patterns of the syntax py_regex takes, random strings of the
+// characters special in a pattern, and patterns under IGNORECASE of the
+// characters `re` folds in unusual ways. Each keeps 24 of its subjects.
+// The calls of the preprocessor include five headers, with an include
+// guard and `#pragma once`, through `-I`, so that the pattern is
+// matched both when an `#include` opens a file and when it skips one
+// already seen.
 #include <map>
 #include <ostream>
 #include <string>
@@ -701,7 +700,8 @@ TEST_CASE("py_regex reports what it doesn't take") {
     CAPTURE(p);
     CHECK_THROWS_AS(Regex{p}, Unsupported);
   }
-  // Python's error comes first.
+  // The error of the unclosed group comes before the error of the back
+  // reference.
   CHECK_THROWS_AS(Regex{"(a)\\1("}, c6502::py_regex::Error);
 }
 

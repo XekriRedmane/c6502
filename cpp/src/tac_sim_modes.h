@@ -41,7 +41,7 @@ PlainAndOptimized run_plain_and_optimized(Translated t,
 
 // The first step of the TAC optimizer after which `main` returns
 // something other than on the unoptimized TAC, with the function the
-// step changed and both results. A step is named by the Python class of
+// step changed and both results. A step is named by the class name of
 // its pass (`NamedPass::class_name`), or `to_ssa` or `from_ssa`.
 struct ChangingPass {
   std::string function;
@@ -63,7 +63,7 @@ bool falls_off_end(const std::string& source, const passes::FrontEndOptions& opt
 
 // Returns an outcome as the JSON of check-golden's `result` and
 // `optimized` lines: `{"value": <int or null>}`, or `{"error": {"type":
-// ..., "message": ...}}` with the Python class and message of what the
+// ..., "message": ...}}` with the class and message of what the
 // interpreter raised.
 std::string outcome_json(const tac_sim::Outcome& o);
 

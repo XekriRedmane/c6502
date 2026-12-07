@@ -3,14 +3,12 @@
 // fixed points and their cap, and the table of the passes in
 // src/passes/optimization/optimizer.cpp.
 //
-// The whole driver can't run until every pass of its table is ported,
-// so the cases at the end run a driver with only the passes ported so
-// far: the two passes before SSA, SSA construction and destruction, and
-// the two folds of a truncate or an extend in the fixed point. Each
-// case was recorded by running Python's `PhaseDriver` with the same
-// lists on a function of a program, `c99_to_tac`'s TAC of the program
-// below or of an example, and the symbols the function names, without
-// the statics, which give the same result.
+// The cases at the end run a driver with a few of the passes: the two
+// passes before SSA, SSA construction and destruction, and the two
+// folds of a truncate or an extend in the fixed point. Each runs on a
+// function of a program, `c99_to_tac`'s TAC of the program below or of
+// an example, and the symbols the function names, without the statics,
+// which give the same result.
 #include <string>
 #include <string_view>
 #include <vector>
@@ -82,8 +80,8 @@ ir::Function always_grow(ir::Function fn, const PassContext&) {
   return fn;
 }
 
-// Runs a driver of the ported passes on the recorded function and
-// symbols, and checks the result and the table after it.
+// Runs a driver of a few passes on the recorded function and symbols,
+// and checks the result and the table after it.
 void check_partial_driver(std::string_view input, std::string_view symbols_json,
                           std::string_view output, std::string_view symbols_after) {
   PhaseDriver driver;
@@ -121,8 +119,8 @@ TEST_CASE("PhaseDriver runs the lists in order, with SSA between them") {
   NameSet ssa;
   const ir::Function out =
       d.apply(fn_of("  Copy(Constant(ConstInt(1)) Var(\"x\"))\n  Ret(Var(\"x\"))\n"), ctx, ssa);
-  // The SSA names stay set after destruction, as Python's do, so the
-  // passes after it see them.
+  // The SSA names stay set after destruction, so the passes after it
+  // see them.
   CHECK(g_log == std::vector<std::string>{"a", "b ssa", "c ssa", "d ssa", "e ssa", "f ssa"});
   CHECK(ssa == NameSet{"x.1"});
   CHECK(symbols.contains("x.1"));
@@ -189,8 +187,8 @@ TEST_CASE("PhaseDriver throws for a pass without a port") {
 }
 
 TEST_CASE("the driver's table lists Python's passes in its order") {
-  // tests/test_capture_passes.py checks the signatures of tac_stage.cpp
-  // against Python's `_DRIVER`, and this checks the table against them.
+  // The driver's table must list the passes in the order of
+  // tac_stage.cpp's signatures.
   std::vector<std::string> table;
   const PhaseDriver& d = c6502::passes::tac_driver();
   for (const auto* list : {&d.pre_ssa, &d.pre_fixedpoint, &d.fixedpoint, &d.post_fixedpoint,

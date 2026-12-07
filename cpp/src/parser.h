@@ -15,13 +15,12 @@
 namespace c6502::parser {
 
 // Returns the c99 program of `source`, which is UTF-8 text after the
-// preprocessor, as parser.py's `parse` builds it. Throws what Python's
-// `parse` raises: `ParserError` for a construct the grammar accepts and
-// c6502 rejects, and for the syntax errors it rewords,
+// preprocessor. Throws `ParserError` for a construct the grammar
+// accepts and c6502 rejects, and for the syntax errors it rewords,
 // `lark::UnexpectedToken` and `lark::UnexpectedCharacters` for the
-// others, `lexer::LexError` for a malformed number, and a `CompileError`
-// of type "NotImplementedError" for a variable-length array, a K&R
-// parameter list, and `[static N]`.
+// others, `lexer::LexError` for a malformed number, and a
+// `CompileError` of type "NotImplementedError" for a variable-length
+// array, a K&R parameter list, and `[static N]`.
 c99_ast::Program parse(std::string_view source);
 
 // The prefix of the name `parse` gives an inline definition (C23

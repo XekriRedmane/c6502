@@ -1,5 +1,5 @@
-// pp_numbers.py: the spelling of integer and floating constants, which
-// are preprocessing numbers, digit separators, binary constants, and
+// The spelling of integer and floating constants, which are
+// preprocessing numbers, digit separators, binary constants, and
 // suffixes. The lexer, the parser, and the preprocessor's `#if` all use
 // these, so the three accept the same spellings and give the same
 // messages.
@@ -14,9 +14,10 @@
 
 namespace c6502::pp_numbers {
 
-// A pp-number that isn't a valid constant, Python's `NumberError` (a
-// `ValueError`). The message names the spelling and what's wrong with
-// it. Its callers catch it and raise their own error with its message.
+// A pp-number that isn't a valid constant, of the class `NumberError`
+// (a `ValueError`). The message names the spelling and what's wrong
+// with it. Its callers catch it and raise their own error with its
+// message.
 class NumberError : public CompileError {
  public:
   explicit NumberError(const std::string& message) : CompileError("NumberError", message) {}
@@ -27,12 +28,11 @@ class NumberError : public CompileError {
 // "ll", or "wb", lowercased, and `is_unsigned` is true when the suffix
 // has a `u` or `U`.
 //
-// Python's int holds any value, and the spelling of a constant may
-// have any number of digits. `bits` is the value's exact
-// `int.bit_length()`, and `value` holds the value when `bits` is at
-// most 127, which every caller checks before it reads `value`, since
-// no constant of more than 64 bits has a type. A wider value leaves
-// `value` 0.
+// The spelling of a constant may have any number of digits. `bits` is
+// the value's exact bit length, and `value` holds the value when `bits`
+// is at most 127, which every caller checks before it reads `value`,
+// since no constant of more than 64 bits has a type. A wider value
+// leaves `value` 0.
 struct IntegerConstant {
   asdl::Int value = 0;
   int base = 10;

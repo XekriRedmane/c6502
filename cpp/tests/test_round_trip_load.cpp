@@ -1,4 +1,3 @@
-// The tests of tests/test_round_trip_load.py, ported.
 #include <string>
 
 #include "asm_text.h"

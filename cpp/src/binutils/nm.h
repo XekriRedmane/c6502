@@ -1,5 +1,5 @@
-// nm.py, which lists the symbols of c6502 objects and executables as
-// GNU nm does.
+// nm, which lists the symbols of c6502 objects and executables as GNU
+// nm does.
 //
 // Each line is the symbol's value, a letter for its kind, and its name:
 //
@@ -47,7 +47,7 @@ struct Options {
 std::vector<std::string> symbol_lines(const elf::ElfFile& elf, const Options& options);
 
 // Returns the bytes of the file at `path`, or throws `FileError` with
-// the message of the OSError Python's `Path.read_bytes` raises.
+// the message of the error that reading it gave.
 using ReadFile = std::function<std::string(const std::string& path)>;
 
 struct FileError {
@@ -57,13 +57,12 @@ struct FileError {
 // Returns the bytes of the file at `path` on disk, as `ReadFile` does.
 std::string read_path(const std::string& path);
 
-// Runs nm.py's `main` on the command line `argv` (the program's name
-// first), with the files `read_file` gives and argparse's usage and
-// help wrapped for `columns` columns. Appends what it writes to stdout
-// and stderr to `out` and `err`, and returns the exit status: argparse's
-// 2 for a bad command line and 0 for the help, which Python raises as
-// SystemExit, and otherwise 1 when a file couldn't be read and 0 when
-// every one was.
+// Runs nm on the command line `argv` (the program's name first), with
+// the files `read_file` gives and argparse's usage and help wrapped for
+// `columns` columns. Appends what it writes to stdout and stderr to
+// `out` and `err`, and returns the exit status: argparse's 2 for a bad
+// command line and 0 for the help, and otherwise 1 when a file couldn't
+// be read and 0 when every one was.
 int main(const std::vector<std::string>& argv, const ReadFile& read_file, int columns,
          std::string& out, std::string& err);
 

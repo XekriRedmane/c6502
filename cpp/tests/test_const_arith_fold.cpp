@@ -1,4 +1,3 @@
-// The tests of tests/test_const_arith_fold.py, ported.
 #include <string>
 
 #include "asm_text.h"

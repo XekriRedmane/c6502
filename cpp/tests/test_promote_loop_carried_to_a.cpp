@@ -1,6 +1,5 @@
 // Tests of `promote_loop_carried_to_a` on the shape of snd_delay_up's
-// outer loop, from the comment at the top of the pass. The Python pass
-// has no tests of its own, and the corpus check covers it.
+// outer loop, from the comment at the top of the pass.
 #include <vector>
 
 #include "asm_ast.h"

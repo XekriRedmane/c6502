@@ -79,7 +79,8 @@ TEST_CASE("parse_metadata: a number is digits, and an address `$` and hex digits
   CHECK(error_of(block("; def f params= locals= indirect=false in_cycle=false pinned=$zz")) ==
         "ValueError: bad number 'zz' in def record: "
         "'def f params= locals= indirect=false in_cycle=false pinned=$zz'");
-  // Python's int() took each of these.
+  // A sign, an underscore, an empty field, and digits outside ASCII are
+  // each no number.
   for (const char* field : {"size=+7", "size=1_2", "size=", "size=١٢"}) {
     CAPTURE(field);
     CHECK(error_of(block(std::string("; zp x ") + field + " at=auto def=true"))

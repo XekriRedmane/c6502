@@ -34,11 +34,11 @@
 //   any other exception escapes the parse.
 // - A left shift of a nonzero value by a count whose result Python
 //   can't allocate raises MemoryError. Python finds that out by trying,
-//   so the threshold depends on the machine. On 21 Nov 2026 a count of
-//   2**36 succeeded, one of 2**41 took about 290 GB of virtual memory
-//   before it was stopped, and counts of 2**62 and up raised at once.
-//   The C++ raises MemoryError for counts of 2**40 and up, and the
-//   tests check only counts that Python rejects at once.
+//   so the threshold depends on the machine. A count of 2**36
+//   succeeds, one of 2**41 takes hundreds of GB of virtual memory, and
+//   counts of 2**62 and up raise at once. This evaluator raises
+//   MemoryError for counts of 2**40 and up, and the tests check only
+//   counts that Python rejects at once.
 #include "pcpp_evaluator.h"
 
 #include <algorithm>
@@ -588,7 +588,7 @@ Value binary(Op op, const Value& a, const Value& b) {
   throw InternalError("pcpp's evaluator: unknown operator");
 }
 
-// The semantic actions of evaluator.py, by the name of the `p_`
+// The semantic actions of pcpp's evaluator, by the name of the `p_`
 // function the production names.
 enum class Action {
   Number,

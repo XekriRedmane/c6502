@@ -1,8 +1,6 @@
-// tests/test_asm_cfg.py's tests of the asm CFG and its dominators,
-// ported by hand, one case per Python test with each of its assertions.
-// The Python CFG's `blocks` is a dict by id and C++'s a vector indexed
-// by id, and `immediate_dominators` returns the `idom` dict as
-// `Dominators::idom`.
+// Tests of the asm CFG and its dominators. The CFG's `blocks` is a
+// vector indexed by id, and `immediate_dominators` returns the
+// immediate dominators as `Dominators::idom`.
 #include <algorithm>
 #include <set>
 #include <string>

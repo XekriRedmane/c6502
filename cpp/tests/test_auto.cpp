@@ -1,4 +1,4 @@
-// tests/test_auto.py's program of C23's `auto` on the TAC interpreter.
+// A program of C23's `auto` on the TAC interpreter.
 #include <string>
 
 #include "compile_case.h"

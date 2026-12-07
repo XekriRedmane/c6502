@@ -1,5 +1,4 @@
-// The tests of tests/test_carry_inc.py that call the pass on asm,
-// ported.
+// Tests that call the carry-inc pass on asm.
 #include <string>
 #include <string_view>
 

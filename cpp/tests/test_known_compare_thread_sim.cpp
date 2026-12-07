@@ -75,8 +75,8 @@ TEST_CASE("known_compare_thread sim: each shape computes its values") {
       }
     }
   }
-  // The count and CRC-32 of the programs that the Python test's generator
-  // wrote, computed on 27 Nov 2026.
+  // The count and CRC-32 of the generated programs, which pin their
+  // sources.
   CHECK(shapes.size() * 2 == 8);
   CHECK(sim::cpu_run::crc32(all) == 3690397941u);
 }
@@ -87,7 +87,7 @@ TEST_CASE("known_compare_thread sim: a value changed between the tests") {
   std::string src = program(R"c(if (t == 20 || t == 10) { t = (uint8_t)(t + sink); r = t == 20 ? 1 : 2; })c");
   const std::string from = "volatile uint8_t sink;";
   src.replace(src.find(from), from.size(), "uint8_t sink;");
-  // The CRC-32 of the Python test's program, computed on 27 Nov 2026.
+  // The CRC-32 of the program, which pins its source.
   CHECK(sim::cpu_run::crc32(src) == 1173364302u);
   const std::int64_t want =
       expected([](int t) { return t == 20 || t == 10 ? (t == 20 ? 1 : 2) : 0; }, "uint8_t");

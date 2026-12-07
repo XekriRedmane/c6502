@@ -1,8 +1,8 @@
 # The expected bytes of each result of the programs of
-# tests/test_bitint_sim.py, as its Python model of C23's bit-precise
-# types (bit_precise.py) computed them on 27 Nov 2026, high byte
-# first. cpp/tests/test_bitint_sim.cpp writes the same programs and
-# checks their sources against the CRC-32s here.
+# cpp/tests/test_bitint_sim.cpp, high byte first, from a model of C23's
+# bit-precise types written apart from the compiler's.
+# test_bitint_sim.cpp checks its programs' sources against the CRC-32s
+# here.
 programs operators 225 EE1767F9
 programs storage 31 EC27E2AE
 r_u1_add_0 01

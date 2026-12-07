@@ -1,5 +1,4 @@
-// Reads the files of recorded pass calls that tools/capture_passes.py
-// writes.
+// Reads the files of recorded pass calls.
 #pragma once
 
 #include <filesystem>
@@ -63,8 +62,7 @@ Call parse(const std::string& text);
 passes::AsmContext context(const Call& call);
 
 // Returns the context that the JSON object `v` holds, with its
-// `layout`, `user_zp_globals`, and `user_zp_bytes` members as
-// tools/capture_passes.py's `context_json` writes them.
+// `layout`, `user_zp_globals`, and `user_zp_bytes` members.
 passes::AsmContext context_from_json(const json::Value& v);
 
 // Returns the bytes of a file. Raises `std::runtime_error` when it

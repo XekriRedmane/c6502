@@ -1,8 +1,7 @@
-// The tests of tests/test_zp_globals.py that compile a whole program.
-// They check the placement of `[[c6502::zeropage]]` objects, the code
-// that reads them and `__zp_init`, the promotion of busy globals under
-// `-O`, and the links that place every unit's objects for the whole
-// program.
+// Tests that compile a whole program. They check the placement of
+// `[[c6502::zeropage]]` objects, the code that reads them and
+// `__zp_init`, the promotion of busy globals under `-O`, and the links
+// that place every unit's objects for the whole program.
 #include <cstdint>
 #include <map>
 #include <optional>
@@ -38,8 +37,8 @@ Equs equ(const std::string& asm_text) {
   return out;
 }
 
-// Returns whether Python's `re.search(pattern, text)` finds a match,
-// for an ASCII `text`.
+// Returns whether the regular expression `pattern` matches somewhere in
+// the ASCII `text`.
 bool py_search(std::string_view pattern, std::string_view text) {
   const c6502::py_regex::Regex re(pattern);
   const std::u32string t(text.begin(), text.end());

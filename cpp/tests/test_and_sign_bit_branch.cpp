@@ -1,4 +1,3 @@
-// The tests of tests/test_and_sign_bit_branch.py, ported.
 #include <set>
 #include <string>
 #include <vector>

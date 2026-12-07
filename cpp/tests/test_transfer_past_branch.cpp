@@ -1,4 +1,3 @@
-// The tests of tests/test_transfer_past_branch.py, ported.
 #include <string>
 
 #include "asm_text.h"

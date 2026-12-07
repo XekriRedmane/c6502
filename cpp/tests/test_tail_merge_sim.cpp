@@ -1,5 +1,5 @@
 // A function with early returns whose tails src/passes/tail_merge.h
-// merges, run in both pipelines, from tests/test_tail_merge.py.
+// merges, run in both pipelines.
 #include <algorithm>
 #include <string>
 #include <vector>

@@ -1,6 +1,5 @@
-// pcpp's lexer: the rules of pcpp/parser.py, with preprocessor.py's
-// pp-number in place of pcpp's integer rule, run the way PLY's `lex`
-// runs them.
+// pcpp's lexer: the rules of pcpp/parser.py, with a C23 pp-number in
+// place of pcpp's integer rule, run the way PLY's `lex` runs them.
 //
 // PLY joins the rules into one regular expression of alternatives, the
 // rules given as functions first in the order of their source lines and

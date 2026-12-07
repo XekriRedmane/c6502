@@ -1,10 +1,6 @@
-// The calls that the tests of tests/test_chapter_2.py made of the functions
-// that `check-captures` runs, each with what the Python function
-// returned, changed, or raised, which the C++ port must return,
-// change, or raise too. tools/record_test_calls.py recorded them
-// while the Python tests ran, before they were removed (step 8,
-// groups G6 to G8). A call that another C++ case already checks
-// isn't repeated here.
+// Calls of the functions that `check-captures` runs, each with what
+// the function returns, changes, or raises. A call that another C++
+// case already checks isn't repeated here.
 #include "doctest.h"
 #include "record_case.h"
 

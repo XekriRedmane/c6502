@@ -1,15 +1,10 @@
-// The calls of `tac_to_asm` that the Python unit tests make and that reach
-// lines of tac_to_asm.py and its helper modules that no call of the
-// corpus reaches, each with the asm program the Python function returned
-// and the locals it added to the symbol table. They were recorded by
-// wrapping `Translator.translate_program` while the 1,291 unit tests of
-// the 40 test modules that compile through tac_to_asm ran, which made
-// 590 distinct calls of a new Translator. The corpus reaches all but 27
-// of the lines those calls reach, and these four calls reach all 27:
-// the fallbacks for a missing symbol table, the argument bytes of a
-// zp_abi callee whose layout lists no registers, the one helper call
-// that gives both the quotient and the remainder of a word divide, and
-// a signed compare that branches on the flags of the subtract before it.
+// Calls of `tac_to_asm` that reach code of tac_to_asm and its helpers
+// that no call of the corpus reaches, each with the asm program the
+// function returns and the locals it adds to the symbol table: the
+// fallbacks for a missing symbol table, the argument bytes of a zp_abi
+// callee whose layout lists no registers, the one helper call that
+// gives both the quotient and the remainder of a word divide, and a
+// signed compare that branches on the flags of the subtract before it.
 #include "doctest.h"
 #include "stage_case.h"
 #include "tac_to_asm_case.h"

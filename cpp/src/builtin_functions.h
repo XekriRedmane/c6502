@@ -1,8 +1,7 @@
-// The port of builtin_functions.py: the names of the compiler's
-// builtins and the number of arguments each takes, the packed BCD
-// arithmetic of the 6502's decimal mode, and the operations of
-// <stdbit.h>, which constant folding, c99_to_tac, and the type checker
-// compute with.
+// The names of the compiler's builtins and the number of arguments each
+// takes, the packed BCD arithmetic of the 6502's decimal mode, and the
+// operations of <stdbit.h>, which constant folding, c99_to_tac, and the
+// type checker compute with.
 #pragma once
 
 #include <optional>
@@ -19,13 +18,11 @@ inline constexpr std::string_view kBcdAdd = "__c6502_bcd_add";
 inline constexpr std::string_view kBcdSub = "__c6502_bcd_sub";
 inline constexpr std::string_view kBinToBcd = "__c6502_bin_to_bcd";
 
-// C23's bit and byte utilities (§7.18), in the standard's order
-// (Python's `STDBIT_OPERATIONS`).
+// C23's bit and byte utilities (§7.18), in the standard's order.
 const std::vector<std::string_view>& stdbit_operations();
 
 // The suffix of each <stdbit.h> function with a parameter of one type,
-// and that type as `type_checking` names it, in Python's order
-// (`STDBIT_SUFFIXES`).
+// and that type as `type_checking` names it.
 const std::vector<std::pair<std::string_view, std::string_view>>& stdbit_suffixes();
 
 // One <stdbit.h> builtin: its operation, and its suffix, which is none
@@ -36,16 +33,15 @@ struct StdbitBuiltin {
   std::optional<std::string_view> suffix;
 };
 
-// Every <stdbit.h> builtin, `__c6502_stdc_<operation>` and then its five
-// forms of one type for each operation in turn, in the order of Python's
-// `STDBIT_BUILTINS`.
+// Every <stdbit.h> builtin, `__c6502_stdc_<operation>` and then its
+// five forms of one type for each operation in turn.
 const std::vector<StdbitBuiltin>& stdbit_builtins();
 
 // Returns the <stdbit.h> builtin named `name`, or null.
 const StdbitBuiltin* find_stdbit_builtin(std::string_view name);
 
 // Returns the number of arguments the builtin `name` takes, or none
-// when `name` isn't a builtin (Python's `BUILTINS`).
+// when `name` isn't a builtin.
 std::optional<int> builtin_arity(std::string_view name);
 
 // Returns whether `name` is a builtin.
@@ -87,7 +83,7 @@ asdl::Int bin_to_bcd(asdl::Int value);
 // `width` bits, from 1 to 64, as C23 §7.18 gives it. The rules for the
 // most and least significant indexes, `first_...`, and `bit_ceil` are
 // in the comment above the definition. Throws `InternalError` for an
-// unknown operation, where Python raises `ValueError`.
+// unknown operation.
 asdl::Int stdbit(std::string_view operation, asdl::Int value, int width);
 
 }  // namespace c6502::builtin_functions

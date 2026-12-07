@@ -1,5 +1,5 @@
 // The fuzzer of statements, for control flow, the assignment operators,
-// and every storage class, ported from fuzz/stmts.py.
+// and every storage class.
 //
 // Each program has a few helper functions and `main`, whose bodies are
 // random statements:

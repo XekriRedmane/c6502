@@ -1,7 +1,6 @@
-// The bundled <stdint.h> (include/stdint.h), from tests/test_stdint_h.py:
-// the size of each type, the value of each limit and of each integer
-// constant macro, and uses of the types, read from what `main` returns
-// in the simulator.
+// The bundled <stdint.h> (include/stdint.h): the size of each type, the
+// value of each limit and of each integer constant macro, and uses of
+// the types, read from what `main` returns in the simulator.
 #include <cstdint>
 #include <string>
 

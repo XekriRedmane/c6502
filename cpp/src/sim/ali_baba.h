@@ -59,12 +59,11 @@
 // number n. Bit 7 stays set until the program reads or writes KBDSTRB.
 // No paddle button is ever down, and no joystick is attached.
 //
-// The machine starts as EALDR leaves it when it jumps to $0800, with the
-// memory of main.bin with GAME_INIT's relocation undone, the registers
-// A=$08, X=$08, Y=$0C, SP=$FF, and P=$30, full-screen hi-res page 1,
-// and the drive's head over track 5 with phase 2 on and the motor
-// stopped. sim/ali_baba.py's module docstring gives how those were
-// found, and why the half tracks 11 and 12 read the protection track 5
+// The machine starts as EALDR leaves it when it jumps to $0800, with
+// the memory of main.bin with GAME_INIT's relocation undone, the
+// registers A=$08, X=$08, Y=$0C, SP=$FF, and P=$30, full-screen hi-res
+// page 1, and the drive's head over track 5 with phase 2 on and the
+// motor stopped. The half tracks 11 and 12 read the protection track 5
 // (`kWideTrack`).
 //
 // Most of the game's time goes to the delay loops of its sound

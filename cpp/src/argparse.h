@@ -1,19 +1,16 @@
-// Python 3.11's argparse, as far as the command lines of compile.py,
-// nm.py, and objdump.py use it: options that store true, store a
+// Python 3.11's argparse, as far as the command lines of `c6502cpp
+// compile`, nm, and objdump use it: options that store true, store a
 // constant, store a value, or append one, with `metavar` and `type=`;
 // one positional argument of one or more values; mutually exclusive
 // groups; the help action; `parse_args` and `parse_known_args`; the
 // usage and help text with HelpFormatter's wrapping; and the errors,
-// word for word. A C++ tool that takes over a Python one's command line
-// reads it with this, so that a bad command line gives the same message
-// and exit status.
+// word for word.
 //
-// Python wraps the usage and help to the terminal's width
-// (`shutil.get_terminal_size`), which `terminal_columns` reads the same
-// way, and wraps each help text with textwrap, whose splitting of words
-// at their hyphens `wrap_text` ports. The wrapping counts bytes where
-// Python counts characters, which is the same for the ASCII text of the
-// tools' help.
+// The usage and help are wrapped to the terminal's width, which
+// `terminal_columns` reads as `shutil.get_terminal_size` does, and each
+// help text is wrapped as textwrap wraps it, splitting words at their
+// hyphens (`wrap_text`). The wrapping counts bytes, which is the same
+// as counting characters for the ASCII text of the tools' help.
 #pragma once
 
 #include <functional>
@@ -37,11 +34,10 @@ enum class ActionKind {
   kOneOrMore,
 };
 
-// The check of a `type=` function: whether the function takes the text,
-// where Python's raises ValueError or TypeError for it. The value stays
-// a string in the Namespace, and the caller converts it. A check may
-// throw `ArgumentTypeError` instead, whose message the error gives in
-// place of "invalid <type> value: ...", as Python's argparse does.
+// The check of a `type=` function: whether the function takes the text.
+// The value stays a string in the Namespace, and the caller converts
+// it. A check may throw `ArgumentTypeError` instead, whose message the
+// error gives in place of "invalid <type> value: ...".
 using TypeCheck = std::function<bool(const std::string&)>;
 
 struct ArgumentTypeError {
@@ -69,7 +65,7 @@ struct Action {
 // The parsed arguments: each store-true option's value, each append
 // option's or positional argument's list, and each stored value, by
 // `dest`. An append option or a stored value that wasn't given is
-// missing from `lists` or `values`, where Python's default is None.
+// missing from `lists` or `values`.
 struct Namespace {
   std::map<std::string, bool> flags;
   std::map<std::string, std::vector<std::string>> lists;
@@ -80,9 +76,9 @@ struct Namespace {
   const std::string* value(const std::string& dest) const;
 };
 
-// What Python's `parser.exit` and `parser.error` leave: the exit
-// status and what they wrote to stdout (the help) and stderr (the usage
-// and the error).
+// What an exit or an error of the parser leaves: the exit status and
+// what was written to stdout (the help) and stderr (the usage and the
+// error).
 struct Exit {
   int status = 0;
   std::string out;
@@ -91,11 +87,11 @@ struct Exit {
 
 class Parser {
  public:
-  // `add_help` adds `-h, --help` first, as Python does.
+  // `add_help` adds `-h, --help` first.
   Parser(std::string prog, std::string description, bool add_help = true);
 
   // Without `dest`, the dest is the first long option's name, else the
-  // first short one's, with `-` as `_`, as Python derives it.
+  // first short one's, with `-` as `_`.
   void add_store_true(std::vector<std::string> option_strings, std::string help = "",
                       std::string dest = "");
   void add_store_const(std::vector<std::string> option_strings, std::string dest,
@@ -163,16 +159,15 @@ std::vector<std::string> wrap_text(const std::string& text, int width);
 // the terminal stdout writes to, else 80.
 int terminal_columns();
 
-// Returns `str(pathlib.Path(path))` on this platform: the path with
-// `.` parts and repeated separators dropped, and on Windows with `\`
-// for each separator, as Python's tools name a file in their messages.
+// Returns `path` as the tools name a file in their messages: with `.`
+// parts and repeated separators dropped, and on Windows with `\` for
+// each separator.
 std::string path_str(const std::string& path);
 
-// Returns `pathlib.Path(path).name` on this platform: the last part of
-// the path once `.` parts and empty ones are dropped, or the empty
-// string when none is left. On Windows a drive (`C:`) is dropped first,
-// and `\` separates parts as `/` does. A UNC path's server and share
-// count as parts here, where Python takes them as the drive.
+// Returns the last part of `path` once `.` parts and empty ones are
+// dropped, or the empty string when none is left. On Windows a drive
+// (`C:`) is dropped first, and `\` separates parts as `/` does. A UNC
+// path's server and share count as parts.
 std::string path_name(const std::string& path);
 
 }  // namespace c6502::argparse

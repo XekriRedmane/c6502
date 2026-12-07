@@ -1,16 +1,10 @@
-// The calls that the unit tests of tests/test_ssa.py,
-// test_loop_rotate.py, and test_noreturn_call.py make of `to_ssa`,
-// `from_ssa`, `rotate_signed_countdown_loops`, and `noreturn_calls`,
-// each with what the Python function returned and the symbols it added,
-// which the C++ port must return and add too. They were recorded by
-// wrapping the Python functions while those tests ran, with the symbol
-// tables of `test_loop_rotate.py`, which are dicts of symbols whose
-// attributes are a stand-in class, given as `SymbolTable`s of
-// `LocalAttr`s, since the pass reads only the types. A call that raised isn't kept, nor a second call of
-// the same function on the same input. The captures of the corpus hold
-// the other calls. The cycle that `from_ssa` breaks with a temporary
-// (test_2_cycle_broken_with_temp) comes up in none of the corpus's
-// calls.
+// Calls of `to_ssa`, `from_ssa`, `rotate_signed_countdown_loops`, and
+// `noreturn_calls`, each with what the function returns and the symbols
+// it adds. Some calls give their symbols as `SymbolTable`s of
+// `LocalAttr`s, since the pass reads only the types. The captures of
+// the corpus hold the other calls. The cycle that `from_ssa` breaks
+// with a temporary (test_2_cycle_broken_with_temp) comes up in none of
+// the corpus's calls.
 #include "doctest.h"
 #include "stage_case.h"
 

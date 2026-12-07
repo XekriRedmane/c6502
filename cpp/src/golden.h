@@ -9,15 +9,14 @@
 // `c`, `lex`, `parse`, `resolve`, `resolveO`, `tac`, `tacO`, and
 // `tacsim`), the `links` jobs, which compile and link the three games
 // and link the damaged files and the bad command lines, and the `cli`
-// jobs, which run compile.py's help, its usage errors, and its
+// jobs, which run the command's help, its usage errors, and its
 // spellings of `-Ttext` at six terminal widths. For each job of each
 // manifest, the check makes an empty directory, takes the job's steps
 // in it (its directories, its files, changes of the current directory,
 // the terminal's width, and its command lines), and runs each command
-// line through `c6502cpp compile`'s code (src/compile_command.h), which
-// reads it with compile.py's argparse and does what compile.py's
-// `main` does, with the C++ compiler, assembler, and linker in the same
-// process. It writes the manifest's lines for what each command gave
+// line through `c6502cpp compile`'s code (src/compile_command.h), with
+// the compiler, assembler, and linker in the same process. It writes
+// the manifest's lines for what each command gave
 // and for the files the job left, and compares them with the
 // manifest's own, and each text the manifest keeps with the file's
 // bytes.
@@ -33,7 +32,8 @@
 //   `examples/sfx_tone.c` gives `golden/O/examples/sfx_tone.s`. A fuzz
 //   program's text is `golden/<mode>/fuzz/<tool><seed>.s`.
 // - `golden/fuzz/<tool><seed>.c`, the source of each fuzz program,
-//   which the generators of fuzz/ gave and which the commands compile.
+//   which the generators of src/fuzz/ give and which the commands
+//   compile.
 // - `golden/blobs/<sha256>`, the bytes of each file over 120 bytes that
 //   a job writes before a command, such as the linker script of the
 //   modes `c` and `cO` and the damaged objects of the `links` jobs.
@@ -95,7 +95,7 @@
 // The jobs run in worker processes, each a `c6502cpp check-golden
 // --worker` of its share of the jobs, since a job changes the current
 // directory. With `--update`, the check writes the manifests and the
-// texts again from what the C++ compiler gave, for a change made on
+// texts again from what the compiler gave, for a change made on
 // purpose, and removes the texts no manifest names any longer.
 #pragma once
 

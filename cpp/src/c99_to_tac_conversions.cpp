@@ -48,8 +48,7 @@ bool changes_padding(const tac::Type_binary_operator* binop, const tac::Type_una
   return false;
 }
 
-// The raw `value` of an integer constant, as Python reads
-// `inner_val.const.value`.
+// The raw `value` of an integer constant.
 asdl::Int raw_const_value(const Val& v) {
   const auto raw = bit_precise::raw_value(std::get<tac::Constant>(v).const_);
   if (!raw) {
@@ -379,7 +378,7 @@ Val Translator::emit_cast(const Val& inner_val_in, const Type& source_in, const 
 // type `t`, with its padding bits brought back to the sign or zero
 // extension of its N bits when `t` is a bit-precise type whose top byte
 // has padding and the operation can change it (`changes_padding`,
-// bit_precise.py). Any other `val` is returned as it is.
+// bit_precise.h). Any other `val` is returned as it is.
 Val Translator::restore_padding(const Val& val, const std::optional<Type>& t_in,
                                 const tac::Type_binary_operator* binop,
                                 const tac::Type_unary_operator* unop, Instrs& instrs) {

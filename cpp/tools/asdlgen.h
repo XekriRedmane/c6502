@@ -11,8 +11,6 @@
 //     type = (field, ...)                                  -- product type
 //     field = type [? | *] [name]
 //     comments start with --
-//
-// asdl.py parses the same grammar for the Python IR modules.
 #pragma once
 
 #include <optional>
@@ -62,15 +60,15 @@ class Error : public std::runtime_error {
 // and tac.asdl's are.
 Module parse(std::string_view text);
 
-// Returns the C++ module and namespace name for an .asdl file, which is
-// the Python module's: `asm.asdl` gives `asm_ast`.
+// Returns the C++ module and namespace name for an .asdl file:
+// `asm.asdl` gives `asm_ast`.
 std::string cpp_module_name(std::string_view path);
 
-// Returns the C++ files for `mod` as (file name, text) pairs: `<name>.h`
-// with the types, their equality, and the declarations of the dump
-// format's functions, of Python's `repr`, and of pretty.py's text, and
-// then `<name>.cpp` with the dump format's readers and writers and the
-// `repr` and the pretty text of each value. `source` is the .asdl
+// Returns the C++ files for `mod` as (file name, text) pairs:
+// `<name>.h` with the types, their equality, and the declarations of
+// the dump format's functions, of the `repr`, and of the pretty text,
+// and then `<name>.cpp` with the dump format's readers and writers and
+// the `repr` and the pretty text of each value. `source` is the .asdl
 // file's name, for the first line's comment. The text's line ends are
 // LF. Throws `Error` for a field of `bytes`, `float`, or `constant`.
 std::vector<std::pair<std::string, std::string>> generate_cpp(const Module& mod,

@@ -1,16 +1,11 @@
-// The recorded calls of `tac_hoist_divmod_pairs`, the C++ port of
-// passes/optimization/divmod_hoist.py, with what the Python pass
-// returned. They were recorded with the capture harness's wrappers
-// while tests/test_divmod_hoist.py ran, through the TAC optimizer's
-// driver and through the Python entry points that the tests call
-// directly. They are the calls that changed the function or the
-// symbols, and the calls of small synthetic functions through those
-// entry points. The cases after them are the calls of the whole corpus
-// (tools/capture_passes.py) that changed the function, since few corpus
-// calls reach the rewrite. Three tests give a symbol a `StaticAttr`
-// with no initial value, which the harness's codec can't carry, so
-// those records have the `NoInitializer` that the pass doesn't read in
-// its place.
+// The recorded calls of `tac_hoist_divmod_pairs`, with what the pass
+// returns and the changes it makes to the symbols. They are calls
+// through the TAC optimizer's driver and calls of the pass's entry
+// points on small synthetic functions that change the function or the
+// symbols. The cases after them are the calls of the corpus that change
+// the function, since few corpus calls reach the rewrite. Three cases
+// give a symbol a `StaticAttr` whose initial value is the
+// `NoInitializer` that the pass doesn't read.
 #include "doctest.h"
 #include "stage_case.h"
 

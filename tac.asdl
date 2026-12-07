@@ -59,7 +59,7 @@ module TAC {
         -- `offset` is a constant added to the address, so the bytes
         -- read start at `name + offset + index`: `r[i].m` on a static
         -- array of structs reads `name+m,Y`
-        -- (`passes/optimization/static_indexed_access.py`). Every pass
+        -- (`passes/optimization/static_indexed_access.h`). Every pass
         -- that rebuilds the node keeps it.
         --
         -- `plane` is 0 for an ordinary array, whose element bytes are
@@ -69,7 +69,7 @@ module TAC {
         -- the element number rather than a byte offset. Byte k of
         -- `dst` is read from `name + offset + index + k * plane`, so
         -- the index needs no scaling (`passes/optimization/
-        -- split_tables.py`, `row_address_tables.py`). Every pass that
+        -- split_tables.h`, `row_address_tables.h`). Every pass that
         -- rebuilds the node keeps it.
         | IndexedLoad(identifier name, val index, val dst, bool is_volatile, int offset, int plane)
         -- Indexed store to a 16-bit absolute address. `address` is a
@@ -79,7 +79,7 @@ module TAC {
         -- lowers as `LDA src; LDX index; STA $<address>,X` — the 6502
         -- absolute,X addressing mode applied to a raw numeric address.
         --
-        -- Emitted by `passes/optimization/recognize_indexed_store.py`
+        -- Emitted by `passes/optimization/recognize_indexed_store.h`
         -- when it spots a `Store(val, %addr)` whose `%addr` is the
         -- result of `Binary(Add, Constant(C), %ext_idx, %addr)` and
         -- `%ext_idx` is a `ZeroExtend` of a 1-byte typed Var (so the
@@ -114,7 +114,7 @@ module TAC {
         -- receives the 1-byte value at `$<address>+X`. tac_to_asm
         -- lowers as `LDX index; LDA $<address>,X; STA dst`.
         --
-        -- Emitted by `passes/optimization/recognize_indexed_load.py`
+        -- Emitted by `passes/optimization/recognize_indexed_load.h`
         -- when it spots a `Load(%addr, dst)` whose `%addr` is the
         -- result of `Binary(Add, Constant(C), %ext_idx, %addr)`
         -- with `%ext_idx` a `ZeroExtend` of a 1-byte typed Var.
@@ -133,7 +133,7 @@ module TAC {
         -- `LDY index; LDA (DPTR),Y; STA dst` — the 6502 indirect-Y
         -- addressing mode does the `ptr + Y` arithmetic for free.
         --
-        -- Emitted by `passes/optimization/recognize_indirect_indexed.py`
+        -- Emitted by `passes/optimization/recognize_indirect_indexed.h`
         -- when it spots a `Load(%addr, dst)` whose `%addr` is the
         -- result of `Binary(Add, ptr_var, %ext_idx, %addr)` (or the
         -- commuted form) and `%ext_idx` is a `ZeroExtend` of a 1-byte
@@ -183,10 +183,10 @@ module TAC {
         -- statement or declaration that
         -- `[[c6502::save_hardware_stack]]` comes before.
         -- The caller saves the values live across it on the hardware
-        -- stack (passes/recursion_saves.py).
+        -- stack (passes/recursion_saves.h).
         -- `noreturn` marks a call to a function declared
         -- `[[noreturn]]`. When it also passes no arguments, the call
-        -- isn't an edge of the call graph (passes/call_edges.py).
+        -- isn't an edge of the call graph (passes/call_edges.h).
         | FunctionCall(identifier name, val* args, val? dst, bool hw_stack_save, bool noreturn)
         -- Indirect call via a function pointer. `ptr` is a Pointer-
         -- typed val whose 2-byte value is the target function's
@@ -221,7 +221,7 @@ module TAC {
         | Equal | NotEqual
         | LessThan | GreaterThan | LessOrEqual | GreaterOrEqual
         -- Packed BCD addition and subtraction, from the builtins
-        -- `__c6502_bcd_add` and `__c6502_bcd_sub` (builtin_functions.py,
+        -- `__c6502_bcd_add` and `__c6502_bcd_sub` (builtin_functions.h,
         -- docs/builtins.md). Both operands and `dst` have the same
         -- unsigned type, each byte holding two decimal digits, low
         -- byte first. The carry (or borrow) out of the top byte is
@@ -276,7 +276,7 @@ module TAC {
           -- (`_BitInt(17)` to `_BitInt(24)` are 3 bytes, and so on).
           -- c99_to_tac has already brought any padding bits to the
           -- value's sign or zero extension, so the back end treats
-          -- them as whole bytes (bit_precise.py).
+          -- them as whole bytes (bit_precise.h).
           | ConstInt24(int value) | ConstUInt24(int value)
           | ConstInt40(int value) | ConstUInt40(int value)
           | ConstInt48(int value) | ConstUInt48(int value)
@@ -311,8 +311,8 @@ module TAC {
     -- the destination has no room for it (`char a[3] = "abc"`);
     -- when `bytes > len(str) + 1`, the trailing slots are extra
     -- zero-pad (`char a[5] = "abc"` → str="abc", bytes=5). The
-    -- string itself stores its raw 8-bit bytes as a Python str
-    -- (each character in 0..255).
+    -- string itself stores its raw 8-bit bytes as the code points
+    -- 0..255, in UTF-8.
     -- Static-init variants are width-tagged on the integer side:
     -- CharInit / UCharInit are 1 byte (for Char / SChar / UChar),
     -- IntInit / UIntInit are 2 bytes, LongInit / ULongInit are

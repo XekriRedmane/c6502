@@ -1,4 +1,3 @@
-// The tests of tests/test_inc_low_byte_test.py, ported.
 #include <string>
 #include <string_view>
 

@@ -1,6 +1,6 @@
-// The simulator tests of tests/test_sink_increment.py: programs whose
-// `Y = X + c` src/passes/optimization/sink_increment.h moves past the
-// last read of `X` give the values C does in both pipelines.
+// Programs whose `Y = X + c` src/passes/optimization/sink_increment.h
+// moves past the last read of `X` give the values C does in both
+// pipelines.
 #include <cstdint>
 #include <string>
 #include <tuple>

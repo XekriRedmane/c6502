@@ -1,13 +1,9 @@
-// The recorded calls of `tac_count_loops_down`, the C++ port of
-// passes/optimization/count_down.py, with what the Python pass
-// returned. They were recorded with the capture harness's wrappers
-// while tests/test_count_down.py ran, through the TAC optimizer's
-// driver and through the Python entry points that the tests call
-// directly. They are the calls that changed the function or the
-// symbols, and the calls of small synthetic functions through those
-// entry points. The cases after them are the calls of the whole corpus
-// (tools/capture_passes.py) that changed the function, since few corpus
-// calls reach the rewrite.
+// The recorded calls of `tac_count_loops_down`, with what the pass
+// returns and the changes it makes to the symbols. They are calls
+// through the TAC optimizer's driver and calls of the pass's entry
+// points on small synthetic functions that change the function or the
+// symbols. The cases after them are the calls of the corpus that change
+// the function, since few corpus calls reach the rewrite.
 #include "doctest.h"
 #include "stage_case.h"
 

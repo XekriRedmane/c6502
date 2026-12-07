@@ -1,7 +1,7 @@
-// The types and helpers of part R2 of the parser's descent, the
-// declarations (parser_descent.h): the leaves of a specifier list, the
-// declarator trees that parser.py keeps as Lark trees and walks, and
-// the functions over them that the files of R2 share.
+// The types and helpers of the declarations part of the parser's
+// descent (parser_descent.h): the leaves of a specifier list, the
+// declarator trees, and the functions over them that the files of the
+// declarations share.
 #pragma once
 
 #include <memory>
@@ -18,15 +18,14 @@
 
 namespace c6502::parser {
 
-// One leaf of a specifier list: a keyword token, or one of parser.py's
-// wrappers, `_TagSpecifier` (a struct or union specifier, with its body
-// when it has one), `_TypedefSpecifier` (a typedef name, with a copy of
-// its type), `_TypeofSpecifier` and `_EnumSpecifier` (whole types of
-// their own, as a typedef name is), and `_BitIntSpecifier`. `type` is
-// the terminal that Python's `.type` gives each: the token's own, STRUCT
-// or UNION for a tag, TYPEDEF_NAME for a typedef name or a typeof, ENUM
-// for an enum, and BITINT for `_BitInt(N)`. A `_Bool` token is a BOOL
-// token that keeps its spelling, as `type_specifier` makes it.
+// One leaf of a specifier list: a keyword token, a tag specifier (a
+// struct or union specifier, with its body when it has one), a typedef
+// name (with a copy of its type), a typeof or an enum specifier (whole
+// types of their own, as a typedef name is), or a `_BitInt(N)`. `type`
+// is the terminal of each: the token's own, STRUCT or UNION for a tag,
+// TYPEDEF_NAME for a typedef name or a typeof, ENUM for an enum, and
+// BITINT for `_BitInt(N)`. A `_Bool` token is a BOOL token that keeps
+// its spelling, as `type_specifier` makes it.
 struct Spec {
   enum class Kind { kToken, kTag, kTypedef, kTypeof, kEnum, kBitInt };
   Kind kind = Kind::kToken;
@@ -49,29 +48,28 @@ struct Spec {
   // A `_BitInt(N)` specifier's N.
   asdl::Int width = 0;
 
-  // Whether Python's `isinstance(spec, _TypedefSpecifier)` holds, which
-  // it does for its subclasses `_TypeofSpecifier` and `_EnumSpecifier`.
+  // Whether the leaf is a typedef name, a typeof, or an enum specifier,
+  // each of which gives a whole type.
   bool is_typedef_like() const {
     return kind == Kind::kTypedef || kind == Kind::kTypeof || kind == Kind::kEnum;
   }
 };
 
-// parser.py's `_DeclSpecs`: the specifiers of one declaration, which the
-// parse context keeps on a stack from the end of `decl_specs` to the
-// action of the declaration that consumes them.
+// The specifiers of one declaration, which the parse context keeps on a
+// stack from the end of `decl_specs` to the action of the declaration
+// that consumes them.
 struct DeclSpecs {
   std::vector<Spec> specs;
   bool is_typedef() const;
 };
 
-// The storage-class specifier `_split_specifiers` finds: none, one of
-// the c99 storage classes, or `typedef`, which parser.py's
-// `_TypedefStorage` stands for and which never reaches the AST.
+// The storage-class specifier `split_specifiers` finds: none, one of
+// the c99 storage classes, or `typedef`, which never reaches the AST.
 enum class Storage { kNone, kStatic, kExtern, kRegister, kTypedef };
 
-// What `_split_specifiers` returns: the type, or for `auto` with no type
-// specifier (parser.py's `_Inferred`), no type and the qualifiers that
-// apply to the type the initializer gives, and the storage class.
+// What `split_specifiers` returns: the type, or for `auto` with no type
+// specifier, no type and the qualifiers that apply to the type the
+// initializer gives, and the storage class.
 struct SplitSpecs {
   std::optional<Type> type;
   bool inferred = false;
@@ -94,7 +92,7 @@ struct Param {
 // An `array_suffix` between brackets: the alias of its alternative
 // (`array_size_plain`, `array_size_static`, `array_size_quals_static`,
 // or `array_size_unspec`), and for the plain form, its qualifier tokens
-// and its size expression, which are its children in Python.
+// and its size expression.
 struct ArraySuffix {
   std::string alias;
   std::vector<lark::Token> qualifiers;
@@ -155,14 +153,13 @@ struct Applied {
 
 // --- Specifiers and qualifiers (parser_specifiers.cpp) ---
 
-// Returns parser.py's `_resolve_data_type` of the type specifiers
-// `type_specs`.
+// Returns the type that the type specifiers `type_specs` give.
 Type resolve_data_type(const std::vector<Spec>& type_specs);
-// Returns parser.py's `_split_specifiers` of a declaration's specifiers.
+// Splits a declaration's specifiers into the type, the qualifiers, and
+// the storage class.
 SplitSpecs split_specifiers(const std::vector<Spec>& specs);
-// Returns `data_type` with the `const` and `volatile` of `qualifiers`
-// (parser.py's `_apply_qualifiers`). Qualifying an array qualifies its
-// elements (C99 §6.7.3.8).
+// Returns `data_type` with the `const` and `volatile` of `qualifiers`.
+// Qualifying an array qualifies its elements (C99 §6.7.3.8).
 Type apply_qualifiers(const Type& data_type, const std::vector<int>& qualifiers);
 // Returns the qualifier terminals of `specs`' tokens.
 std::vector<int> qualifier_kinds(const std::vector<Spec>& specs);
@@ -178,11 +175,11 @@ std::optional<c99_ast::Type_storage_class> storage_class(Storage storage);
 // `_TYPE_SPECIFIER_TOKEN_TYPES` or of `_TYPE_QUALIFIER_TOKEN_TYPES`.
 bool is_type_specifier_type(int t);
 bool is_type_qualifier_type(int t);
-// Returns `(tag, is_union)` for each struct and union type in `t`, in
-// the order of parser.py's `_type_tags`.
+// Returns `(tag, is_union)` for each struct and union type in `t`,
+// outermost first.
 std::vector<std::pair<std::string, bool>> type_tags(const Type& t);
-// Returns parser.py's `_unqualified_type`: `t` without its qualifiers,
-// at the top and on an array's elements at any depth.
+// Returns `t` without its qualifiers, at the top and on an array's
+// elements at any depth.
 Type unqualified_type(const Type& t);
 
 // --- Attributes (parser_specifiers.cpp) ---
@@ -190,7 +187,7 @@ Type unqualified_type(const Type& t);
 std::optional<Attributes> merge_attributes(const std::optional<Attributes>& a,
                                            const std::optional<Attributes>& b);
 // Returns the c6502 attributes of `attrs` after checking each standard
-// one against `kind` (parser.py's `_c6502_attributes`), or none.
+// one against `kind`, or none.
 std::optional<std::vector<std::pair<std::string, AttributeArg>>> c6502_attributes(
     const std::optional<Attributes>& attrs, std::string_view kind, std::string_view where);
 void no_c6502_attributes(const std::optional<Attributes>& attrs, std::string_view kind,

@@ -1,6 +1,6 @@
-// The simulator tests of tests/test_slot_coalescing.py: a multiply and
-// divide program whose locals src/passes/slot_coalescing.h puts in their
-// parameters' slots gives the values computed here in both pipelines.
+// A multiply and divide program whose locals
+// src/passes/slot_coalescing.h puts in their parameters' slots gives
+// the values computed here in both pipelines.
 #include <cstdint>
 #include <string>
 #include <tuple>

@@ -15,9 +15,9 @@
 
     Departures from the original:
 
-    - The startup code masks interrupts and resets the 6502 stack (SEI;
-      LDX #$FF; TXS). C can do neither, and nothing has hooked an
-      interrupt yet.
+    - The startup code masks interrupts (SEI) before it resets the 6502
+      stack. C can't mask them, and nothing has hooked an interrupt
+      yet.
     - Its loop over page 2 patches the high bytes of two STAs, which
       here is the pointer page.
 */
@@ -30,6 +30,7 @@
 
 [[noreturn, c6502::section(".bootstrap")]] void bootstrap(void)
 {
+    __c6502_reset_stack();
     quit_vec = RESET_VEC;
     RESET_VEC = (uint16_t)(uintptr_t)quit;
     PWREDUP = (uint8_t)((uintptr_t)quit >> 8) ^ 0xA5;

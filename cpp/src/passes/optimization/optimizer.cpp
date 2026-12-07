@@ -96,6 +96,10 @@ PhaseDriver make_driver() {
       {"phi_offset", &phi_offset, "PhiOffset"},
       {"static_indexed_access", &static_indexed_access, "StaticIndexedAccess"},
       {"recognize_indirect_indexed", &recognize_indirect_indexed, "RecognizeIndirectIndexed"},
+      // After the two passes above, which make the byte indexes it
+      // steps, and before count_loops_down, which can then count down
+      // a counter that only the exit test still reads.
+      {"reduce_byte_induction", &reduce_byte_induction, "ReduceByteInduction"},
       {"hoist_subtract_to_compare", &hoist_subtract_to_compare, "HoistSubtractToCompare"},
       {"hoist_divmod_pairs", &hoist_divmod_pairs, "HoistDivmodPairs"},
       {"count_loops_down", &count_loops_down, "CountLoopsDown"},

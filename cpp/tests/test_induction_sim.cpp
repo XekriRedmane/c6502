@@ -137,4 +137,79 @@ TEST_CASE("induction sim: a counter that counts down") {
   CHECK(a == b);
 }
 
+// The byte index `col - 30 + line * 50` of a row of a 2-D table, read in
+// a loop that indexes the screen's row by `col`. The index becomes a
+// byte stepped beside `col`, so the inner loop is `LDA ART,X; STA
+// (row),Y; INX; INY`, where the add of the row's offset to `col - 30`
+// took 13 cycles more on each pass.
+const char* const kTableRow = R"c(
+    #include <stdint.h>
+    uint8_t ART[4][50];
+    uint8_t SCREEN[4][100];
+    uint8_t *const LINES[4] = {SCREEN[0], SCREEN[1], SCREEN[2], SCREEN[3]};
+    void draw(void) {
+        for (uint8_t line = 0; line < 4; line++) {
+            uint8_t *row = LINES[line];
+            for (uint8_t col = 30; col < 30 + N; col++)
+                row[col] = ART[line][col - 30];
+        }
+    }
+    int main(void) {
+        for (uint8_t i = 0; i < 4; i++)
+            for (uint8_t j = 0; j < 50; j++)
+                ART[i][j] = (uint8_t)(i * 50 + j + 1);
+        draw();
+        return SCREEN[0][30] + SCREEN[3][30 + N - 1] + SCREEN[2][29] + SCREEN[1][30 + N];
+    }
+    )c";
+
+TEST_CASE("induction sim: a table row's byte index steps beside the column") {
+  const auto [a, b] = both_paths(with_n(kTableRow, 20));
+  CHECK(a == b);
+  // Each increase of N adds a pass to each of the four rows.
+  CHECK(cycles_per_pass(kTableRow) < 4 * 25);
+}
+
+// A byte index that is a parameter plus the counter, which wraps past
+// 255 back to the start of the table. The stepped byte wraps with it.
+const char* const kOffsetCopy = R"c(
+    #include <stdint.h>
+    uint8_t buf[256];
+    void shift(uint8_t offset) {
+        for (uint8_t i = 0; i < N; i++)
+            buf[i] = buf[(uint8_t)(offset + i)];
+    }
+    int main(void) {
+        for (uint16_t k = 0; k < 256; k++) buf[k] = (uint8_t)(k * 7 + 3);
+        shift(240);
+        return buf[0] + buf[15] + buf[16] * 3 + buf[N - 1] * 5 + buf[N] * 7;
+    }
+    )c";
+
+TEST_CASE("induction sim: a byte index that wraps steps beside the counter") {
+  const auto [a, b] = both_paths(with_n(kOffsetCopy, 30));
+  CHECK(a == b);
+  CHECK(cycles_per_pass(kOffsetCopy) < 25);
+}
+
+// A byte index that counts down while its counter counts up, a
+// parameter minus the counter.
+TEST_CASE("induction sim: a byte index that subtracts the counter") {
+  const auto [a, b] = both_paths(R"c(
+        #include <stdint.h>
+        uint8_t T[256];
+        uint8_t U[40];
+        void reverse(uint8_t t) {
+            for (uint8_t i = 0; i < 40; i++)
+                U[i] = T[(uint8_t)(t - i)];
+        }
+        int main(void) {
+            for (uint16_t k = 0; k < 256; k++) T[k] = (uint8_t)(k * 5 + 1);
+            reverse(20);
+            return U[0] + U[20] * 3 + U[21] * 5 + U[39] * 7;
+        }
+        )c");
+  CHECK(a == b);
+}
+
 }  // namespace c6502::suite

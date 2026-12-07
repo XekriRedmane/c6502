@@ -25,19 +25,18 @@ __zpabi_modify_char_stats__amount_0	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __local_get_entity_threat__0	EQU	$81
 __local_handle_mob_encounter__0	EQU	$81
-__local_init_attack_display__i	EQU	$81
+__local_init_attack_display__1	EQU	$81
 __local_map_value_to_string__verb	EQU	$81
 __local_pick_random_member__n	EQU	$81
 __zpabi_modify_char_stats__amount_1	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
-__local_init_attack_display__1	EQU	$82
+__local_init_attack_display__2	EQU	$82
 __local_map_value_to_string__1	EQU	$82
 __zpabi_update_event_list__value_0	EQU	$82
-__local_init_attack_display__2	EQU	$83
+__local_init_attack_display__3	EQU	$83
 __zpabi_update_event_list__value_1	EQU	$83
 __local_check_encounter__ref_1	EQU	$84
 __local_handle_event_slot__0	EQU	$84
-__local_init_attack_display__3	EQU	$84
 __local_check_encounter__ref_0	EQU	$85
 __local_handle_encounter__ev	EQU	$85
 __local_handle_event_slot__1	EQU	$85
@@ -269,7 +268,7 @@ WAIT	EQU	$FCA8
 ; def handle_encounter params=__zpabi_handle_encounter__ev_0,__zpabi_handle_encounter__ev_1 locals=__local_handle_encounter__0,__local_handle_encounter__ev,__local_handle_encounter__1,__local_handle_encounter__2 indirect=false in_cycle=false param_regs=A,X
 ; def handle_event_slot params=__zpabi_handle_event_slot__ev_0,__zpabi_handle_event_slot__ev_1 locals=__local_handle_event_slot__0,__local_handle_event_slot__1,__local_handle_event_slot__ev,__local_handle_event_slot__2,__local_handle_event_slot__3 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def handle_mob_encounter params= locals=__local_handle_mob_encounter__courage,__local_handle_mob_encounter__0,__local_handle_mob_encounter__1 indirect=false in_cycle=false nz=true
-; def init_attack_display params= locals=__local_init_attack_display__0,__local_init_attack_display__i,__local_init_attack_display__1,__local_init_attack_display__2,__local_init_attack_display__3 indirect=false in_cycle=false
+; def init_attack_display params= locals=__local_init_attack_display__0,__local_init_attack_display__1,__local_init_attack_display__2,__local_init_attack_display__3 indirect=false in_cycle=false
 ; def map_value_to_string params=__zpabi_map_value_to_string__value locals=__local_map_value_to_string__0,__local_map_value_to_string__verb,__local_map_value_to_string__1 indirect=false in_cycle=false param_regs=A
 ; def modify_char_stats params=__zpabi_modify_char_stats__rec_0,__zpabi_modify_char_stats__rec_1,__zpabi_modify_char_stats__amount_0,__zpabi_modify_char_stats__amount_1,__zpabi_modify_char_stats__add locals=__local_modify_char_stats__levels,__local_modify_char_stats__0,__local_modify_char_stats__threshold_1,__local_modify_char_stats__threshold_0,__local_modify_char_stats__gold_1,__local_modify_char_stats__gold_0,__local_modify_char_stats__rec,__local_modify_char_stats__1 indirect=false in_cycle=false param_regs=A,X,,,Y
 ; def modify_current_stats params=__zpabi_modify_current_stats__amount_0,__zpabi_modify_current_stats__amount_1,__zpabi_modify_current_stats__add locals=__local_modify_current_stats__amount_1 indirect=false in_cycle=false param_regs=A,X,Y
@@ -1280,25 +1279,24 @@ init_attack_display:
    STA   __local_init_attack_display__3
    DEY
    LDA   (__local_init_attack_display__2),Y
+   CLC
+   ADC   #$FF
    STA   __local_init_attack_display__1
-   INY
-   STY   __local_init_attack_display__i
+   LDX   #$01
 .init_attack_display@rot@0:
    LDA   __local_init_attack_display__1
-   SEC
-   SBC   __local_init_attack_display__i
    BMI   .cond_else@56
-   LDY   __local_init_attack_display__i
+   TXA
+   TAY
    LDA   (__local_init_attack_display__2),Y
    JMP   .cond_end@57
 .cond_else@56:
    LDA   #$20
 .cond_end@57:
-   LDX   __local_init_attack_display__i
    STA   S_ATTACK_TARGET+7,X
-   INC   __local_init_attack_display__i
-   LDA   __local_init_attack_display__i
-   CMP   #$15
+   INX
+   DEC   __local_init_attack_display__1
+   CPX   #$15
    BCC   .init_attack_display@rot@0
    RTS
 

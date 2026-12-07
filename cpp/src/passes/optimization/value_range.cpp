@@ -51,6 +51,8 @@ the destination's largest value first. */
 #include <string>
 #include <vector>
 
+#include "bit_precise.h"
+
 namespace c6502::passes::value_range {
 
 namespace {
@@ -77,25 +79,20 @@ const c99::Type_data_type& strip(const c99::Type_data_type& t) {
 
 // Returns the value of an integer constant of the eight classes of the
 // C types, or none for any other constant. The odd widths of the
-// bit-precise types aren't among them.
+// bit-precise types aren't among them. A signed constant holds its bit
+// pattern (`ConstChar` 255 is -1), so the value is read at its class's
+// width and signedness.
 std::optional<Int> int_const(const ir::Type_const& c) {
   switch (ir::kind(c)) {
     case ir::Kind_const::ConstChar:
-      return std::get<ir::ConstChar>(c).value;
     case ir::Kind_const::ConstUChar:
-      return std::get<ir::ConstUChar>(c).value;
     case ir::Kind_const::ConstInt:
-      return std::get<ir::ConstInt>(c).value;
     case ir::Kind_const::ConstUInt:
-      return std::get<ir::ConstUInt>(c).value;
     case ir::Kind_const::ConstLong:
-      return std::get<ir::ConstLong>(c).value;
     case ir::Kind_const::ConstULong:
-      return std::get<ir::ConstULong>(c).value;
     case ir::Kind_const::ConstLongLong:
-      return std::get<ir::ConstLongLong>(c).value;
     case ir::Kind_const::ConstULongLong:
-      return std::get<ir::ConstULongLong>(c).value;
+      return bit_precise::const_value(c);
     default:
       return std::nullopt;
   }

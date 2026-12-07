@@ -23,6 +23,7 @@
 - [[codebase/runtime-helpers]]
 - [[codebase/size-table-and-link]]
 - [[codebase/t3-restarts]]
+- [[codebase/tac-constants]]
 - [[codebase/tac-interpreter]]
 - [[codebase/tac-loop-shapes]]
 - [[codebase/type-checker-rechecks]]

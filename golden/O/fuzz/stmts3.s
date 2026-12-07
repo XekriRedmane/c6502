@@ -919,9 +919,9 @@ main:
    ORA   g4+1
    ORA   g4+2
    ORA   g4+3
-   BNE   .lb_skip@6
+   BNE   .lb_skip@7
    JMP   .if_else@3
-.lb_skip@6:
+.lb_skip@7:
    LDA   #$80
    BEQ   .lnot_true@35
    LDA   #$00
@@ -1014,17 +1014,17 @@ main:
    LDA   #$00
    SBC   __local_main__0
    ORA   __local_main__1
-   BNE   .lb_skip@5
+   BNE   .lb_skip@6
    JMP   .if_end@4
-.lb_skip@5:
+.lb_skip@6:
    LDA   #$00
    STA   __local_main__i41
 .loop@8_start:
    LDA   __local_main__i41
    CMP   #$03
-   BCC   .lb_skip@4
+   BCC   .lb_skip@5
    JMP   .loop@8_break
-.lb_skip@4:
+.lb_skip@5:
    LDA   z6
    STA   __local_main__5
    SEC
@@ -1054,11 +1054,13 @@ main:
    CMP   #$02
    BEQ   .case@10
    CMP   #$06
-   BNE   .lb_skip@3
+   BNE   .lb_skip@4
    JMP   .case@11
-.lb_skip@3:
+.lb_skip@4:
    CMP   #$07
-   BEQ   .case@12
+   BNE   .lb_skip@3
+   JMP   .case@12
+.lb_skip@3:
    JMP   .default@13
 .case@10:
    LDA   __local_main__i41
@@ -1081,20 +1083,21 @@ main:
    LDA   __local_main__l39
    BEQ   .cond_else@7
    LDX   g4
-   LDY   g4+1
+   LDA   g4+1
+   STA   __local_main__2
    LDA   g4+2
    STA   __local_main__1
    LDA   g4+3
    JMP   .cond_end@8
 .cond_else@7:
    LDX   z6
-   LDY   z6+1
    LDA   z6+3
 .cond_end@8:
    AND   #$1F
    STA   __local_main__0
    STX   __zpabi_f12__p14_0
-   STY   __zpabi_f12__p14_1
+   LDA   __local_main__2
+   STA   __zpabi_f12__p14_1
    LDA   __local_main__1
    STA   __zpabi_f12__p14_2
    LDA   __local_main__0

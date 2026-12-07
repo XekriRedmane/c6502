@@ -179,7 +179,8 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
                       OrderedMap<std::string, std::string>& hwreg_assignments,
                       const Liveness& liveness,
                       const OrderedMap<std::string, std::string>* rep_map_arg,
-                      const NameSet* frame_names, const NameSet& loop_values) {
+                      const NameSet* frame_names, const NameSet& loop_values,
+                      bool loop_values_x_only) {
   // The positions of the writes of each register and of the definitions
   // of each pseudo. The interference graph has edges only between
   // pseudos and none with the registers, so a pseudo whose live range
@@ -481,8 +482,21 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
   // eligibility allows is as short or shorter in a register: `LDX #k`
   // for `LDA #k; STA M`, `TXA` for `LDA M`, `CPX` for `LDA M; CMP`, and
   // `INX` for `INC M`.
+  //
+  // In a function with an address-taken local they go in X only. Such a
+  // local takes a frame slot when its pool has no room for it, which
+  // isn't known until after the coloring, and each access to the slot
+  // loads Y, so `compute_address_taken_assignments` refuses a coloring
+  // that keeps a value in Y there (`stmts` seed 94138).
   for (const auto& name : by_priority(loop_values)) {
-    if (!hwreg_assignments.contains(name)) {
+    if (hwreg_assignments.contains(name)) {
+      continue;
+    }
+    if (loop_values_x_only) {
+      if (can_pin(name, 'X')) {
+        hwreg_assignments.insert_or_assign(name, "X");
+      }
+    } else {
       try_pin_with_fallback(name, 'X');
     }
   }
@@ -779,11 +793,16 @@ Coloring color_graph(const ir::Function& fn, const InterferenceGraph& graph,
       loop_values.insert(rep);
     }
   }
+  bool address_taken = false;
+  for (const auto& instr : fn.instructions) {
+    const auto* la = asdl::as<ir::LoadAddress>(instr);
+    address_taken = address_taken || (la != nullptr && asdl::isa<ir::Pseudo>(la->src));
+  }
   while (true) {
     Coloring out{.pool = pool};
     if (pinning != nullptr) {
       try_hwreg_assign(graph, pinning->eligibility, out.hwreg_assignments, pinning->liveness,
-                       rep_map, &in_frame, loop_values);
+                       rep_map, &in_frame, loop_values, address_taken);
     }
     color_bytes(graph, peo, pool, blocked_addrs, allowed_range, out);
     bool y_used = false;

@@ -478,14 +478,14 @@ main:
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
-   TAY
+   STA   gs6+3
    JMP   .cond_end@2
 .cond_else@1:
    LDX   g3
-   LDY   g3+1
+   LDA   g3+1
+   STA   gs6+3
 .cond_end@2:
    STX   gs6+2
-   STY   gs6+3
    JSR   fin0
    JSR   fin1
    JSR   fin2

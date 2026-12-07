@@ -562,7 +562,8 @@ main:
    LDA   gs8+2
    ORA   gs8+3
    BEQ   .cond_else@5
-   LDY   g2
+   LDA   g2
+   STA   __local_main__2
    BMI   .sx_neg@22
    LDA   #$00
    BEQ   .sx_done@23
@@ -572,7 +573,8 @@ main:
    TAX
    JMP   .cond_end@6
 .cond_else@5:
-   LDY   gs8+1
+   LDA   gs8+1
+   STA   __local_main__2
    BMI   .sx_neg@24
    LDA   #$00
    BEQ   .sx_done@25
@@ -587,7 +589,7 @@ main:
    STA   __zpabi_f9__p11_1
    JSR   f16@run0
    JSR   main@run5
-   TYA
+   LDA   __local_main__2
    JSR   f9
    LDA   ga7+16
    SEC

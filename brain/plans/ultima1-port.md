@@ -342,9 +342,8 @@ below or a new analysis.
 
 Open from these: the loop counters left by cause (inner loops using X
 and Y, 20; two `(zp),Y` bases a constant apart, 15; X refused behind a
-Y-pinned index setup, 10); the walking pointer's signed index needs a
-lower bound in value_range, which tracks only upper bounds, and that
-also blocks rank 13 (high bytes of byte differences, 12 sites);
+Y-pinned index setup, 10); four of rank 13's byte differences, which
+need a range no jump gives (brain/codebase/value-range-guards.md);
 reversing count-up clearing loops (5 sites); the rerolled pointer form
 never fires because a static isn't proven out of a pointer's reach
 (brain/codebase/pointer-loads.md); kDerefWeight is 8 with no

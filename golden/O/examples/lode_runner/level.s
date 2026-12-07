@@ -472,6 +472,7 @@ load_level:
    STA   __local_load_level__dst
    LDA   #>HGR1
    STA   __local_load_level__0
+   LDY   #$00
 .i0_loop@8_continue:
    LDA   __local_load_level__0
    CMP   #>(HGR1+8192)
@@ -480,13 +481,11 @@ load_level:
    CMP   #<HGR1
    BEQ   .load_level@jthread@1
 .jcmp_skip@0:
-   LDY   #$00
    LDA   (__local_load_level__src),Y
    INC   __local_load_level__src
    BNE   .inc_done@0
    INC   __local_load_level__index
 .inc_done@0:
-   LDY   #$00
    STA   (__local_load_level__dst),Y
    INC   __local_load_level__dst
    BNE   .i0_loop@8_continue

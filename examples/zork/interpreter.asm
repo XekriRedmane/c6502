@@ -484,13 +484,13 @@ main:
    STA   __local_main__3
    LDA   #$C0
    STA   __local_main__page
+   LDY   #$00
 .i0_loop@0_start:
    DEC   __local_main__page
    LDA   #$FF
    STA   __local_main__1
    LDA   __local_main__page
    STA   __local_main__2
-   LDY   #$00
    LDA   (__local_main__1),Y
    CMP   (__local_main__1),Y
    BNE   .i0_loop@0_start
@@ -3094,6 +3094,7 @@ match_dictionary_word:
    BCC   .carry_inc@0
    INC   __local_dump_buffer_to_printer__1
 .carry_inc@0:
+   LDY   #$00
 .loop@8_start:
    LDA   __local_dump_buffer_to_printer__x
    CLC
@@ -3111,10 +3112,9 @@ match_dictionary_word:
 .carry_inc@2:
    LDA   __local_match_dictionary_word__count_1
    BMI   .loop@8_break
-   LDY   #$00
    LDA   (__local_dump_buffer_to_printer__x),Y
    CMP   ZCHAR_SCRATCH2+1
-   BCC   .carry_inc@0
+   BCC   .loop@8_start
 .loop@8_break:
    LDA   __local_dump_buffer_to_printer__x
    SEC

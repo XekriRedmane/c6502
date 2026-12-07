@@ -471,14 +471,13 @@ f27:
    LDA   __local_f27__2
    BEQ   .if_else@7
    LDA   #$FF
-   LDY   #$00
    CMP   (gp8),Y
    SBC   #$00
    BVC   .cmp_novf@23
    EOR   #$80
 .cmp_novf@23:
    ASL
-   LDA   #$00
+   TYA
    ROL
    STA   __local_f27__2
    LDA   __local_f27__3
@@ -493,7 +492,7 @@ f27:
    SEC
    SBC   __local_f27__2
    STA   __zpabi_mix__v_0
-   LDA   #$00
+   TYA
    SBC   #$00
    STA   __local_f27__0
    STA   g3+1
@@ -501,8 +500,8 @@ f27:
    STA   g3
    LDA   __local_f27__0
    BMI   .sx_neg@24
-   LDA   #$00
-   BEQ   .sx_done@25
+   TYA
+   JMP   .sx_done@25
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
@@ -596,6 +595,7 @@ f27:
    STA   __zpabi_mix__v_1
    JSR   mix
    LDX   #$00
+   LDY   #$00
    JMP   .loop@6_continue
 
 main:

@@ -186,7 +186,8 @@ f4:
    SEC
    SBC   #$01
    STA   __local_f4__l0_4
-   JMP   .loop@0_start
+   LDY   #$00
+   BEQ   .loop@0_start
 .f4@rot@0:
    LDA   __local_f4__l0_0
    CLC
@@ -208,11 +209,10 @@ f4:
    SEC
    SBC   #$01
    STA   __local_f4__l0_4
-   INC   __local_f4__q
+   INY
    BNE   .loop@0_start
    INC   __local_f4__ps_1
 .loop@0_start:
-   LDY   #$00
    LDA   (__local_f4__q),Y
    STA   __local_f4__0
    BNE   .f4@rot@0

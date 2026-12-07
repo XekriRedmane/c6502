@@ -565,13 +565,10 @@ f18:
    BEQ   .sx_done@14
 .if_end@6:
    LDX   #$00
+   LDY   #$00
    BEQ   .loop@2_continue
 .f18@rot@0:
-   LDY   #$00
-   LDA   (gp7),Y
-   STA   __local_f18__7
-   LDA   __local_f18__p19
-   EOR   __local_f18__7
+   EOR   (gp7),Y
    AND   #$07
    CMP   #$01
    BEQ   .switch@3_break

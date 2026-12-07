@@ -33,6 +33,7 @@ main:
    LDA   #$00
    STA   __local_main__i
    LDX   #$00
+   LDY   #$00
 .loop@0_start:
    LDA   __local_main__i
    CMP   #$64
@@ -42,7 +43,6 @@ main:
    EOR   #$80
 .jcmp_novf@0:
    BPL   .loop@0_break
-   LDY   #$00
    LDA   (__local_main__1),Y
    BEQ   .if_end@0
    LDX   #$00
@@ -72,6 +72,7 @@ main:
    LDA   #$00
    STA   __local_main__i
    LDX   #$00
+   LDY   #$00
 .loop@1_start:
    LDA   __local_main__i
    CMP   #$64
@@ -81,7 +82,6 @@ main:
    EOR   #$80
 .jcmp_novf@1:
    BPL   .loop@1_break
-   LDY   #$00
    LDA   (__local_main__1),Y
    CMP   #$63
    BEQ   .if_end@1

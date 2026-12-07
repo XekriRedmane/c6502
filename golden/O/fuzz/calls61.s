@@ -574,7 +574,8 @@ f3:
    LDA   #$23
    ADC   __local_f3__r_2
    STA   __local_f3__l0_1
-   JMP   .loop@0_start
+   LDY   #$00
+   BEQ   .loop@0_start
 .f3@rot@0:
    LDA   __local_f3__l0_0
    CLC
@@ -591,7 +592,6 @@ f3:
    STA   DPTR
    LDA   __local_f3__it_0
    STA   DPTR+1
-   LDY   #$00
    LDA   (__local_f3__it_1),Y
    STA   __local_f3__r_2
    BNE   .f3@rot@0
@@ -844,7 +844,8 @@ f0:
    ROL
    JSR   f3@run0
    STA   __local_f0__l0
-   JMP   .loop@2_start
+   LDY   #$00
+   BEQ   .loop@2_start
 .f0@rot@1:
    LDA   __local_f0__l0
    CLC
@@ -854,11 +855,10 @@ f0:
    SEC
    SBC   #$02
    STA   __local_f0__l0
-   INC   __local_f0__q
+   INY
    BNE   .loop@2_start
    INC   __local_f0__ps_1
 .loop@2_start:
-   LDY   #$00
    LDA   (__local_f0__q),Y
    STA   __local_f0__0
    BNE   .f0@rot@1

@@ -254,14 +254,14 @@ f16:
    STA   __local_f16__l20_2
    STA   __local_f16__l21
    LDX   #$00
+   LDY   #$00
    BEQ   .loop@10_continue
 .f16@rot@0:
-   LDY   #$00
    LDA   (gp9),Y
    STA   __local_f16__l20_0
    BMI   .sx_neg@4
-   LDA   #$00
-   BEQ   .sx_done@5
+   TYA
+   BCC   .sx_done@5
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
@@ -286,7 +286,6 @@ f16:
    EOR   #$5A
    STA   z4
    BEQ   .if_end@0
-   LDY   #$00
    LDA   (gp10),Y
    EOR   #$FF
    RTS

@@ -203,7 +203,8 @@ f2:
    LDA   #$00
    STA   __local_f2__l0_2
    STA   __local_f2__l0_3
-   BEQ   .loop@0_start
+   DEY
+   JMP   .loop@0_start
 .f2@rot@0:
    LDA   __local_f2__l0_0
    CLC
@@ -216,11 +217,10 @@ f2:
    BNE   .carry_inc@1
    INC   __local_f2__l0_3
 .carry_inc@1:
-   INC   __local_f2__q
+   INY
    BNE   .loop@0_start
    INC   __local_f2__ps_1
 .loop@0_start:
-   LDY   #$00
    LDA   (__local_f2__q),Y
    STA   __local_f2__0
    BNE   .f2@rot@0

@@ -412,6 +412,7 @@ f12:
    ADC   #$FF
    JSR   fin0@run0
    LDX   #$00
+   LDY   #$00
 .loop@8_start:
    LDA   g4
    STA   __local_f12__1
@@ -420,7 +421,6 @@ f12:
    EOR   #$81
    STA   z5
    ORA   __local_f12__1
-   LDY   #$00
    STA   (gp10),Y
    INX
    CPX   #$03

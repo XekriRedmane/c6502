@@ -397,8 +397,8 @@ f9:
    STA   g2
    STA   g2+1
    LDX   #$00
-.loop@6_start:
    LDY   #$00
+.loop@6_start:
    LDA   (gp8),Y
    ORA   #$05
    STA   (gp8),Y

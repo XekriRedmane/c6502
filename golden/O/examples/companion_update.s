@@ -137,14 +137,14 @@ find_active_entity:
    SUBROUTINE
 
    TAX
-   JMP   .loop@0_start
+   LDY   #$00
+   BEQ   .loop@0_start
 .find_active_entity@rot@0:
    LDA   entity_hit_state,X
    BMI   .if_end@0
    LDA   entity_hit_row,X
    SEC
    SBC   #$08
-   LDY   #$00
    STA   (__zpabi_find_active_entity__out_row_0),Y
    SEC
    RTS

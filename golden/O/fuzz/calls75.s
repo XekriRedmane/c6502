@@ -476,6 +476,7 @@ f2:
    STA   __local_f2__l0_3
    LDA   #$00
    STA   __local_f2__l0_1
+   LDY   #$00
    BEQ   .loop@1_start
 .f2@rot@0:
    LDA   __local_f2__l0_0
@@ -493,7 +494,6 @@ f2:
    BNE   .loop@1_start
    INC   __local_f2__ps_1
 .loop@1_start:
-   LDY   #$00
    LDA   (__local_f2__q),Y
    STA   __local_f2__0
    BNE   .f2@rot@0

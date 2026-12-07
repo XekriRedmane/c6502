@@ -29,4 +29,5 @@
 - [[codebase/tac-interpreter]]
 - [[codebase/type-checker-rechecks]]
 - [[codebase/user-docs]]
+- [[codebase/walking-pointer-loops]]
 - [[codebase/worktree-guard]]

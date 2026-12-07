@@ -136,17 +136,17 @@ f3:
    LDA   __zpabi_f3__py
    ADC   __local_f3__l0
    STA   __local_f3__l0
-   JMP   .loop@1_start
+   LDY   #$00
+   BEQ   .loop@1_start
 .f3@rot@0:
    LDA   __local_f3__l0
    CLC
    ADC   __local_f3__0
    STA   __local_f3__l0
-   INC   __local_f3__q
+   INY
    BNE   .loop@1_start
    INC   __local_f3__ps_1
 .loop@1_start:
-   LDY   #$00
    LDA   (__local_f3__q),Y
    STA   __local_f3__0
    BNE   .f3@rot@0
@@ -405,7 +405,8 @@ f0:
    ROL
    EOR   #$01
    STA   __local_f0__p1
-   JMP   .loop@3_start
+   LDY   #$00
+   BEQ   .loop@3_start
 .f0@rot@1:
    LDA   __local_f0__l0
    CLC
@@ -415,7 +416,6 @@ f0:
    BNE   .loop@3_start
    INC   __local_f0__ps_1
 .loop@3_start:
-   LDY   #$00
    LDA   (__local_f0__q),Y
    STA   __local_f0__0
    BNE   .f0@rot@1

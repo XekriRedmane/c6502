@@ -115,7 +115,7 @@ ssum:
    LDA   __local_ssum__1
    ADC   __local_ssum__t_1
    STA   __local_ssum__t_1
-   INC   __local_ssum__s_0
+   INY
    BNE   .inc_done@0
    INC   __local_ssum__s_1
 .inc_done@0:
@@ -126,7 +126,6 @@ ssum:
    BCC   .loop@0_continue
    INC   __local_ssum__t_1
 .loop@0_continue:
-   LDY   #$00
    LDA   (__local_ssum__s_0),Y
    STA   __local_ssum__2
    BNE   .ssum@rot@0
@@ -399,6 +398,7 @@ f1:
    STA   __local_f1__1
    LDA   #$00
    STA   __local_f1__l0_1
+   LDY   #$00
    BEQ   .loop@1_start
 .f1@rot@1:
    LDA   __local_f1__l0_0
@@ -412,15 +412,14 @@ f1:
    BNE   .loop@1_start
    INC   __local_f1__ps_1
 .loop@1_start:
-   LDY   #$00
    LDA   (__local_f1__q),Y
    STA   __local_f1__0
    BNE   .f1@rot@1
    LDA   #$03
    CMP   __local_f1__1
    BNE   .cmp_true@20
-   LDA   #$00
-   BEQ   .cmp_end@21
+   TYA
+   JMP   .cmp_end@21
 .cmp_true@20:
    LDA   #$01
 .cmp_end@21:

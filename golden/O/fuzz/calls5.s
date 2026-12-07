@@ -473,7 +473,8 @@ f0:
    LDA   __local_f0__0
    ADC   __local_f0__r_1
    STA   __local_f0__l0_3
-   JMP   .loop@2_start
+   LDY   #$00
+   BEQ   .loop@2_start
 .f0@rot@0:
    LDA   __local_f0__l0_0
    CLC
@@ -490,7 +491,6 @@ f0:
    BNE   .loop@2_start
    INC   __local_f0__ps_1
 .loop@2_start:
-   LDY   #$00
    LDA   (__local_f0__q),Y
    STA   __local_f0__r_1
    BNE   .f0@rot@0
@@ -506,29 +506,29 @@ f0:
    LDA   g1
    CMP   __local_f0__l0_0
    BNE   .cmp_true@37
-   LDA   #$00
-   BEQ   .cmp_end@38
+   TYA
+   JMP   .cmp_end@38
 .cmp_true@37:
    LDA   #$01
 .cmp_end@38:
    STA   __local_f0__l0_3
-   LDA   #$00
+   TYA
    CMP   g2
    SBC   g2+1
-   LDA   #$00
+   TYA
    SBC   g2+2
-   LDA   #$00
+   TYA
    SBC   g2+3
    BVC   .cmp_novf@40
    EOR   #$80
 .cmp_novf@40:
    ASL
-   LDA   #$00
+   TYA
    ROL
    EOR   #$01
    ORA   #$01
    STA   HARGS+2
-   LDA   #$00
+   TYA
    STA   HARGS+3
    STA   HARGS+1
    LDA   __local_f0__l0_3

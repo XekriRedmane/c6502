@@ -337,13 +337,13 @@ f17:
    DEC   g2
    BPL   .if_end@2
    LDX   #$00
+   LDY   #$00
    BEQ   .loop@10_continue
 .f17@rot@0:
    LDA   z5
    LDA   z5+1
    LDA   z5+2
    LDA   z5+3
-   LDY   #$00
    LDA   (gp8),Y
    AND   #$5A
    STA   (gp8),Y
@@ -357,11 +357,10 @@ f17:
    BNE   .inc_done@0
    INC   z4+1
 .inc_done@0:
-   LDY   #$00
    LDA   (gp8),Y
    ADC   g1
    STA   __local_f17__0
-   LDA   #$00
+   TYA
    ADC   #$00
    STA   __local_f17__1
    LDA   __local_f17__2

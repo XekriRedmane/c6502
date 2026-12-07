@@ -37,6 +37,7 @@
 #include "passes/short_jumps.h"
 #include "passes/string_stubs.h"
 #include "passes/tail_call.h"
+#include "passes/walking_y.h"
 #include "passes/x_save_slot_load.h"
 
 namespace c6502::passes {
@@ -83,6 +84,10 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = run_to_fixed_point(std::move(prog), sweep);
   pass_order::ran("counter_to_index_reg");
   prog = apply_counter_to_index_reg(std::move(prog), &pointer_symbols);
+  // walking_y runs after the passes that give Y to a loop counter, since
+  // a counter in Y saves more than a walking pointer does.
+  pass_order::ran("walking_y");
+  prog = apply_walking_y(std::move(prog), &pointer_symbols);
   prog = run_to_fixed_point(std::move(prog), sweep);
   pass_order::ran("carry_known");
   prog = apply_carry_known(std::move(prog));

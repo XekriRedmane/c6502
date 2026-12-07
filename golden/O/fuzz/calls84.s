@@ -283,17 +283,17 @@ f0:
 .shift_done@26:
    LDA   __local_f0__r_1
    STA   __local_f0__r_3
-   JMP   .loop@0_start
+   LDY   #$00
+   BEQ   .loop@0_start
 .f0@rot@0:
    LDA   __local_f0__l0
    CLC
    ADC   __local_f0__r_6
    STA   __local_f0__l0
-   INC   __local_f0__q
+   INY
    BNE   .loop@0_start
    INC   __local_f0__r_4
 .loop@0_start:
-   LDY   #$00
    LDA   (__local_f0__q),Y
    STA   __local_f0__r_6
    BNE   .f0@rot@0

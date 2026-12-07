@@ -927,8 +927,8 @@ compute_checksum:
    LDA   #$00
    STA   __local_compute_checksum__lo
    STA   __local_compute_checksum__hi
-.loop@9_start:
    LDY   #$00
+.loop@9_start:
    LDA   (__local_compute_checksum__p_0),Y
    STA   __local_compute_checksum__0
    INC   __local_compute_checksum__p_0
@@ -946,7 +946,6 @@ compute_checksum:
    CMP   __zpabi_compute_checksum__end_0
    BEQ   .loop@9_break
 .if_end@19:
-   LDY   #$00
    LDA   (__local_compute_checksum__p_0),Y
    STA   __local_compute_checksum__0
    INC   __local_compute_checksum__p_0
@@ -1002,6 +1001,7 @@ cold_restart:
    STA   __local_cold_restart__p
    LDA   #$08
    STA   __local_cold_restart__0
+   LDY   #$00
 .loop@10_start:
    LDA   __local_cold_restart__0
    CMP   #$A5
@@ -1010,7 +1010,6 @@ cold_restart:
    BEQ   .loop@10_break
    LDA   __local_cold_restart__0
 .vthread@1:
-   LDY   #$00
    STA   (__local_cold_restart__p),Y
    INC   __local_cold_restart__p
    BNE   .loop@10_start
@@ -1021,10 +1020,10 @@ cold_restart:
    STA   __local_cold_restart__p
    LDY   #$A5
    STY   __local_cold_restart__0
-   BNE   .loop@11_start
+   LDY   #$00
+   BEQ   .loop@11_start
 .cold_restart@rot@5:
    LDA   #$A5
-   LDY   #$00
    STA   (__local_cold_restart__p),Y
    INC   __local_cold_restart__p
    BNE   .loop@11_start

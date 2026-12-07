@@ -54,13 +54,21 @@ bool is_self_move(const ir::Type_instruction& instr) {
          is_stable_mem(m->dst) && operands_equal(m->src, m->dst);
 }
 
+// Returns whether the adjacent `LDA op` and `STA op` reach the same byte.
+// An `abs,X`, `abs,Y`, or `(zp),Y` operand does too, since neither
+// instruction changes the index or the pointer.
+bool same_pair_operand(const ir::Type_operand& load, const ir::Type_operand& store) {
+  if (isa<ir::IndexedData, ir::IndirectZpY>(load)) {
+    return load == store;
+  }
+  return is_stable_mem(load) && operands_equal(load, store);
+}
+
 bool is_self_store_pair(const ir::Type_instruction& a, const ir::Type_instruction& b) {
   const auto* lda = as<ir::Mov>(a);
   const auto* sta = as<ir::Mov>(b);
-  return lda != nullptr && !lda->is_volatile && is_reg_a(lda->dst) &&
-         is_stable_mem(lda->src) && sta != nullptr && !sta->is_volatile &&
-         is_reg_a(sta->src) && is_stable_mem(sta->dst) &&
-         operands_equal(lda->src, sta->dst);
+  return lda != nullptr && !lda->is_volatile && is_reg_a(lda->dst) && sta != nullptr &&
+         !sta->is_volatile && is_reg_a(sta->src) && same_pair_operand(lda->src, sta->dst);
 }
 
 void rewrite_function(ir::Function& fn) {

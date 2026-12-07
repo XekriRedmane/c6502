@@ -14888,10 +14888,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 0818a00007973bb4208f32e12569a6579cef5d3b0a3c08dcc35635c3c668a356 8216
-file prog_t sha256 200d785e276e0810fbe86bc46bdb42923e79a3faf860f15df3b2eb1a20107409 9672
+file prog sha256 be3ee9937f12a22d3b595f2ba90a0b8e201676122e1e5e5eaf4b95013cf17403 8212
+file prog_t sha256 1a2a9f78958d82afab89d90326a99b4971516e638a212824a1f78609a6583d31 9668
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1bb87b8724e9d0750bbf95295f32f7f6567bfdb7b4e1f63cc72f0f9585a6d1c2 30016
+file unit.o sha256 67a67e7d6b767ca93f0251bda656a5a70c90f1ecee55ae424618675fe7be6d75 29956
 end
 job golden/fuzz/stmts49.c
 run ["c6502", "golden/fuzz/stmts49.c", "-c", "-O", "-o", "unit.o"]
@@ -14941,9 +14941,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=mul64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 cbcdb60c3eedf5eb49e522c296d2ee92a52052f08ad9c2f652fff1df3bbdd21d 6528
+file prog_t sha256 8bf8bbbbf517c28211235b9080eaff91a65599788b8687c00640452b3468240d 6520
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 fad3548d8a5f3334f70ff29ec379378cec9182f44b5c94082b9416638e21588c 17760
+file unit.o sha256 5ba69829b72dc090e7327113ced594dd24b7e415abd8fcb8eebddb9497af02c6 17700
 end
 job golden/fuzz/stmts53.c
 run ["c6502", "golden/fuzz/stmts53.c", "-c", "-O", "-o", "unit.o"]

@@ -396,8 +396,6 @@ main:
 .main@rot@1:
    AND   #$03
    TAX
-   LDA   ga5,X
-   STA   ga5,X
    TYA
    EOR   #$01
    TAY

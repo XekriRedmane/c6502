@@ -24,8 +24,6 @@
     - MON_HIT stores the damage in the low byte of DMG_AMT alone, and
       here dmg_amt gets the whole 16 bits, the high byte 0. Nothing
       reads the high byte after OUT writes it.
-    - COIN_DIGIT reads its text from the bytes after its JSR, and here
-      the text is a parameter.
     - CMD_CAST compares the class by its low byte alone, and
       cmd_cast() compares the whole class, which is 0-4.
     - TGT_REMOVE also sets ZP_REC to 0, which nothing reads before

@@ -16,10 +16,11 @@ signed char f3(long p0, unsigned int p1, unsigned int p2, unsigned char p3) {
     unsigned char l0 = g0;
     return (-((p1) / ((100) | 1)));
 }
-signed char f2(int * pp) {
+signed char f2(int * pp, const char *ps [[c6502::inline_string]]) {
     unsigned long l0 = g0;
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(g0);
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return l0;
 }
 static unsigned _BitInt(7) f1(unsigned int p0, signed char p1, unsigned char p2) {

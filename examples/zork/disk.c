@@ -107,8 +107,7 @@ uint8_t *disk_buffer [[c6502::zeropage]];
  * disk_buffer. Returns true if the operation failed. The annotation
  * keeps the result in the carry: write_to_sector stores it in
  * `failed` while it restores the motor's spin-up time, which the
- * compiler's choice for a static function takes for a value it keeps
- * (docs/optimizations/carry_return_choice.md). */
+ * compiler's choice for a static function takes for a value it keeps. */
 [[c6502::return_bool_in_carry]]
 static bool do_rwts_on_sector(register uint8_t command) {
     iob.command = command;

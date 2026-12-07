@@ -495,8 +495,6 @@ main:
    JSR   mix
    JMP   .if_end@4
 .if_else@5:
-   LDA   #$00
-   EOR   __local_main__l18
    JSR   f13
    JSR   main@run2
 .if_end@4:

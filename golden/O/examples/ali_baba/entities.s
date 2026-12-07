@@ -50,9 +50,9 @@ __local_reorder_char__4	EQU	$87
 __local_reorder_char__5	EQU	$88
 __local_reorder_char__m	EQU	$89
 __local_reorder_char__6	EQU	$8A
-__local_adjust_pc_count__delta	EQU	$8E
-__local_adjust_pc_count__loc	EQU	$8F
-__local_adjust_pc_count__2	EQU	$90
+__local_adjust_pc_count__delta	EQU	$8D
+__local_adjust_pc_count__loc	EQU	$8E
+__local_adjust_pc_count__1	EQU	$8F
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 TUNE_PC	EQU	$E4
@@ -226,7 +226,7 @@ CLREOL	EQU	$FC9C
 WAIT	EQU	$FCA8
 
 ; @zp-link-meta-begin
-; def adjust_pc_count params=__zpabi_adjust_pc_count__loc_0,__zpabi_adjust_pc_count__loc_1,__zpabi_adjust_pc_count__m_0,__zpabi_adjust_pc_count__m_1,__zpabi_adjust_pc_count__delta locals=__local_adjust_pc_count__0,__local_adjust_pc_count__1,__local_adjust_pc_count__delta,__local_adjust_pc_count__loc,__local_adjust_pc_count__2 indirect=false in_cycle=false param_regs=A,X,,,Y
+; def adjust_pc_count params=__zpabi_adjust_pc_count__loc_0,__zpabi_adjust_pc_count__loc_1,__zpabi_adjust_pc_count__m_0,__zpabi_adjust_pc_count__m_1,__zpabi_adjust_pc_count__delta locals=__local_adjust_pc_count__0,__local_adjust_pc_count__delta,__local_adjust_pc_count__loc,__local_adjust_pc_count__1 indirect=false in_cycle=false param_regs=A,X,,,Y
 ; def appearance_to_fontchar params=__zpabi_appearance_to_fontchar__appearance locals=__local_appearance_to_fontchar__sprite indirect=false in_cycle=false param_regs=A
 ; def classify_entity_type params=__zpabi_classify_entity_type__e_0,__zpabi_classify_entity_type__e_1 locals=__local_classify_entity_type__0,__local_classify_entity_type__e,__local_classify_entity_type__1 indirect=false in_cycle=false param_regs=A,X
 ; def draw_blink_alt params= locals=__local_draw_blink_alt__sprite indirect=false in_cycle=false
@@ -706,10 +706,12 @@ adjust_pc_count:
    SUBROUTINE
 
    STA   __local_adjust_pc_count__loc
-   STX   __local_adjust_pc_count__2
+   STX   __local_adjust_pc_count__1
    STY   __local_adjust_pc_count__delta
-   CPX   #>LOCATIONS
+   TXA
+   CMP   #>LOCATIONS
    BNE   .jcmp_skip@1
+   LDA   __local_adjust_pc_count__loc
    CMP   #<LOCATIONS
    BEQ   .if_end@26
 .jcmp_skip@1:

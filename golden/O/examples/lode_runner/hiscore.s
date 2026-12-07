@@ -483,10 +483,9 @@ record_hi_score_data_to_disk:
    INC   __local_record_hi_score_data_to_disk__2
 .carry_inc@0:
    LDA   SCORE+3
-   LDY   #$00
-   STA   (__local_record_hi_score_data_to_disk__1),Y
+   STA   HI_SCORES+4,X
    LDA   SCORE+2
-   INY
+   LDY   #$01
    STA   (__local_record_hi_score_data_to_disk__1),Y
    LDA   SCORE+1
    INY

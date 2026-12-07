@@ -179,11 +179,12 @@ struct JumpTable;
 struct DecimalArith;
 struct SetDecimal;
 struct ClearDecimal;
+struct StackPointerToX;
 struct Compare;
 struct BitTest;
 struct LoadAddress;
 struct Phi;
-using Type_instruction = std::variant<Mov, Ret, Return, FunctionPrologue, AllocateStack, Add, Sub, Call, ClearCarry, SetCarry, Inc, Dec, Push, Pop, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, Branch, JumpTable, DecimalArith, SetDecimal, ClearDecimal, Compare, BitTest, LoadAddress, Phi>;
+using Type_instruction = std::variant<Mov, Ret, Return, FunctionPrologue, AllocateStack, Add, Sub, Call, ClearCarry, SetCarry, Inc, Dec, Push, Pop, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, Branch, JumpTable, DecimalArith, SetDecimal, ClearDecimal, StackPointerToX, Compare, BitTest, LoadAddress, Phi>;
 struct Mov {
   Type_operand src;
   Type_operand dst;
@@ -229,6 +230,7 @@ struct Call {
   std::string name;
   std::vector<std::string> reg_args;
   std::vector<std::string> preserves;
+  std::optional<std::string> inline_string;
   bool operator==(const Call& other) const;
 };
 struct ClearCarry {
@@ -319,6 +321,9 @@ struct SetDecimal {
 };
 struct ClearDecimal {
   bool operator==(const ClearDecimal& other) const;
+};
+struct StackPointerToX {
+  bool operator==(const StackPointerToX& other) const;
 };
 struct Compare {
   Type_operand left;
@@ -482,6 +487,7 @@ enum class Kind_instruction : std::uint8_t {
   DecimalArith,
   SetDecimal,
   ClearDecimal,
+  StackPointerToX,
   Compare,
   BitTest,
   LoadAddress,
@@ -661,7 +667,8 @@ inline bool Sub::operator==(const Sub& other) const {
 inline bool Call::operator==(const Call& other) const {
   return name == other.name
       && reg_args == other.reg_args
-      && preserves == other.preserves;
+      && preserves == other.preserves
+      && inline_string == other.inline_string;
 }
 inline bool ClearCarry::operator==(const ClearCarry&) const {
   return true;
@@ -736,6 +743,9 @@ inline bool SetDecimal::operator==(const SetDecimal&) const {
 inline bool ClearDecimal::operator==(const ClearDecimal&) const {
   return true;
 }
+inline bool StackPointerToX::operator==(const StackPointerToX&) const {
+  return true;
+}
 inline bool Compare::operator==(const Compare& other) const {
   return left == other.left
       && right == other.right;
@@ -800,8 +810,8 @@ inline bool Program::operator==(const Program& other) const {
   return top_level == other.top_level;
 }
 
-// The dump format's writers and readers (cpp/README.md, "The dump
-// format"). `asdl::dump` and `asdl::load` call them.
+// The dump format's writers and readers (cpp/src/asdl/runtime.h).
+// `asdl::dump` and `asdl::load` call them.
 void write(::c6502::asdl::Writer& w, const Type_program& v);
 Type_program read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_program>);
 void write(::c6502::asdl::Writer& w, const Program& v);
@@ -892,6 +902,8 @@ void write(::c6502::asdl::Writer& w, const SetDecimal& v);
 SetDecimal read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<SetDecimal>);
 void write(::c6502::asdl::Writer& w, const ClearDecimal& v);
 ClearDecimal read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<ClearDecimal>);
+void write(::c6502::asdl::Writer& w, const StackPointerToX& v);
+StackPointerToX read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<StackPointerToX>);
 void write(::c6502::asdl::Writer& w, const Compare& v);
 Compare read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Compare>);
 void write(::c6502::asdl::Writer& w, const BitTest& v);
@@ -1008,6 +1020,7 @@ void repr(std::string& out, const JumpTable& v);
 void repr(std::string& out, const DecimalArith& v);
 void repr(std::string& out, const SetDecimal& v);
 void repr(std::string& out, const ClearDecimal& v);
+void repr(std::string& out, const StackPointerToX& v);
 void repr(std::string& out, const Compare& v);
 void repr(std::string& out, const BitTest& v);
 void repr(std::string& out, const LoadAddress& v);
@@ -1092,6 +1105,7 @@ void pretty(std::string& out, const JumpTable& v, int depth);
 void pretty(std::string& out, const DecimalArith& v, int depth);
 void pretty(std::string& out, const SetDecimal& v, int depth);
 void pretty(std::string& out, const ClearDecimal& v, int depth);
+void pretty(std::string& out, const StackPointerToX& v, int depth);
 void pretty(std::string& out, const Compare& v, int depth);
 void pretty(std::string& out, const BitTest& v, int depth);
 void pretty(std::string& out, const LoadAddress& v, int depth);

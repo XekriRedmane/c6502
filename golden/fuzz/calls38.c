@@ -6,17 +6,28 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 26;
 signed char g1 = 93;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 struct s4 f5(signed char p0, unsigned long p1, int * pp, unsigned char py) {
     unsigned long l0 = ((((p0) ^ (g1))) <= (((g0) ^ (0))));
     unsigned char l1 = ((p0) - (((p1) | (7))));
     *pp += (int)(((p0) | (l0)));
     l0 += py + (((g1) % ((0) | 1)));
+    l0 += ssum("\xC1\xFF", (unsigned char)(((l0) * ((*pp))))) ^ sfwd((unsigned char)(g1), "\x7F\x05x");
     return (struct s4){(unsigned char)(p1), (int)(255)};
 }
 [[c6502::return_bool_in_carry]] bool f4(unsigned long p0, long p1, long p2, signed char p3, int * pp, unsigned char py) {
     long l0 = ((p0) >= (((g1) << ((p3) & 7))));
     *pp += (int)(((p1) / ((g1) | 1)));
     l0 += py + (((p3) / ((l0) | 1)));
+    l0 += ssum("\x7F\x05x", (unsigned char)(p1)) ^ sfwd((unsigned char)(p1), "A");
     int box5 = (int)(l0);
     struct s4 (*fp)(signed char, unsigned long, int *, unsigned char) = f5;
     struct s4 t0 = fp(((p2) | (p3)), ((int)(p1)), &box5, p1);
@@ -34,6 +45,7 @@ static bool f3(long p0, register unsigned char p1, register signed char p2) {
 }
 [[c6502::return_bool_in_carry]] bool f2(unsigned char p0, long p1, signed char p2) {
     long l0 = ((((255) & (p1))) >> ((((255) & (p0))) & 7));
+    l0 += ssum("\xC1\xFF", (unsigned char)(((2) >> ((p0) & 7)))) ^ sfwd((unsigned char)(g0), "\x7F\x05x");
     if (f3(((32767) == (32767)), ((int)(l0)), g0)) l0 += 3; else l0 ^= 5;
     int box5 = (int)(l0);
     struct s4 (*fp)(signed char, unsigned long, int *, unsigned char) = f5;
@@ -44,6 +56,7 @@ static bool f3(long p0, register unsigned char p1, register signed char p2) {
 int f1(long p0, unsigned long p1, unsigned char py) {
     int l0 = (((~g0)) / ((((g0) ^ (g0))) | 1));
     l0 += py + (((7) * (g1)));
+    l0 += ssum("HELLO", (unsigned char)(p0)) ^ sfwd((unsigned char)(((p1) > (g0))), "A");
     l0 ^= f2(p1, g0, p1);
     return ((((p0) >= (g0))) & (((3) == (g0))));
 }

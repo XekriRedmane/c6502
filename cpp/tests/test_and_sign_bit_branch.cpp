@@ -185,7 +185,7 @@ TEST_CASE("and_sign_bit_branch uses the N that an earlier write of A set") {
   }
   SUBCASE("kept after a call") {
     // A call's flags aren't A's.
-    const std::string text = shape(R"(Call("g" [] []) )", "");
+    const std::string text = shape(R"(Call("g" [] [] None) )", "");
     CHECK(run(text) == expect(text));
   }
   SUBCASE("kept when Z is read after") {

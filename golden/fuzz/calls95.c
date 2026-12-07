@@ -9,20 +9,21 @@ unsigned long f3(int p0, unsigned _BitInt(17) p1, long p2, int p3, int * pp) {
     l0 += rec(3, (int)(((3) + (l1))));
     return ((((3) > (p0))) - (((g0) != (l0))));
 }
-unsigned _BitInt(17) f2(int * pp, int p0, int p1) {
+unsigned _BitInt(17) f2(const char *ps [[c6502::inline_string]], int * pp, int p0, int p1) {
     _BitInt(9) l0 = p1;
     long l1 = p1;
     unsigned long l2 = (-p0);
     unsigned _BitInt(17) l3 = ((((l2) * (p1))) % ((l2) | 1));
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((p1) || (l3)));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return (((((*pp)) != (l1))) + (p1));
 }
 unsigned int f1(void) {
     unsigned long l0 = ((((g1) % ((7) | 1))) || (g0));
     unsigned _BitInt(17) l1 = ((l0) | (((l0) >> ((g0) & 7))));
     int box2 = (int)(l0);
-    l1 ^= f2(&box2, ((l1) | (g0)), l1);
+    l1 ^= f2("A", &box2, ((l1) | (g0)), l1);
     l1 += box2;
     return ((((3) ^ (g1))) && (g1));
 }
@@ -36,7 +37,7 @@ unsigned int f0(void) {
     l0 ^= fp(((long)(g0)), ((l2) >= (g0)), 3, l0, &box3);
     l0 += box3;
     int box2 = (int)(l0);
-    l3 ^= f2(&box2, ((l1) >> ((g1) & 7)), l3);
+    l3 ^= f2("", &box2, ((l1) >> ((g1) & 7)), l3);
     l3 += box2;
     g0 += l3;
     l1 += rec(3, (int)(((7) || (l2))));

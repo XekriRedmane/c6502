@@ -3,7 +3,8 @@
 This file provides guidance to Claude Code (claude.ai/code) when
 working with code in this repository. It holds the rules for making
 changes and the pitfalls that reading the source won't reveal. The
-descriptions of the code are in the READMEs and docs/.
+code's comments describe the code, and docs/ describes what spans
+many files.
 
 ## Project overview
 
@@ -16,15 +17,6 @@ objdump, the TAC interpreter, a 6502 simulator, and the fuzzers.
 
 - [docs/architecture.md](docs/architecture.md) summarizes what the
   code does, and it's the first thing to read for orientation.
-- [cpp/src/README.md](cpp/src/README.md) describes the stages in
-  cpp/src/ (the preprocessor, the lexer, the parser, `c99_to_tac`,
-  `tac_to_asm`, and `asm_emit`), the runtime conventions, what
-  `c6502cpp compile` does with its command line and each `-O` step,
-  and the known gaps.
-- [cpp/README.md](cpp/README.md) describes the C++ code as a whole,
-  its build, the layout of its files, the IR classes, the dump format,
-  the object-file tools, the simulator, and the golden files, frozen
-  captures, and doctest cases.
 - [docs/calling_conventions.md](docs/calling_conventions.md) traces
   a call through the soft stack and through zp_abi, and
   [docs/language.md](docs/language.md) lists the C that c6502 takes.
@@ -33,39 +25,19 @@ objdump, the TAC interpreter, a 6502 simulator, and the fuzzers.
   cpp/tests/sim_chapters.cpp is the list of known optimizer bugs, and
   `sim_skips()` the programs the simulator can't run.
 
-## Subdirectories
+## Directories with rules of their own
 
-Each of these directories has a README.md that describes its files.
 A directory with a CLAUDE.md of its own keeps the rules for working
 there in it, so read that file before changing code in the directory.
-
-- [cpp/src/passes/](cpp/src/passes/README.md) has the middle-end
-  passes, the peephole fixed point, and the call-graph-disjoint zero-page
-  allocation.
-- [cpp/src/passes/optimization/](cpp/src/passes/optimization/README.md)
-  has the TAC optimizer.
-- [cpp/src/passes/optimization_asm/](cpp/src/passes/optimization_asm/README.md)
-  has the asm optimizer, with its SSA round trip and byte-granular
-  register allocation.
-- [cpp/src/passes/optimization_ast/](cpp/src/passes/optimization_ast/README.md)
-  has the unroller.
-- [cpp/src/binutils/](cpp/src/binutils/README.md) has the object-file
-  tools.
-- [cpp/src/rtlib/](cpp/src/rtlib/README.md) has the runtime helpers.
-- [cpp/src/sim/](cpp/src/sim/README.md) has the simulator.
-- [docs/](docs/README.md) has the design notes, user guides, and
-  reference grammars.
-- [examples/](examples/README.md) has the real-world C sources, whose
-  `-O` output is in golden/O/examples/.
-- [include/](include/README.md) has c6502's headers.
-- [fuzz/](fuzz/README.md) has YARPGen's build script and patch, and
-  the fuzzers themselves are `c6502cpp fuzz` (cpp/src/fuzz/).
-- [tests/](tests/README.md) has the chapter corpora.
+These directories are cpp/src/passes/, cpp/src/passes/optimization/,
+cpp/src/passes/optimization_asm/, cpp/src/passes/optimization_ast/,
+cpp/src/binutils/, cpp/src/rtlib/, cpp/src/sim/, examples/, fuzz/,
+include/, and tests/.
 
 ## Common commands
 
 ```sh
-# Build the compiler first (cpp/README.md, "Building"). On Linux, leave
+# Build the compiler first. On Linux, leave
 # out -G, -A, and --config, and add -DCMAKE_BUILD_TYPE=Release to the
 # first command.
 cmake -S cpp -B cpp/build -G "Visual Studio 17 2022" -A x64
@@ -79,8 +51,8 @@ cpp/build/bin/c6502cpp check-frozen            # the passes against cpp/tests/fr
 C6502_CHECK_IR=1 cpp/build/bin/c6502cpp compile <source.c> -S -O   # with IR checks after every pass
 ```
 
-"The compile command" in [cpp/src/README.md](cpp/src/README.md) has
-more command lines for `c6502cpp compile`, nm, and objdump.
+`c6502cpp` run with no command prints the usage of each of its
+commands.
 
 `-o` with a `.s` or `.asm` file writes LF line endings, and `-o -`
 writes CR LF on Windows, since stdout is in text mode there. A
@@ -125,10 +97,6 @@ has to allow for that.
   made in the table by hand, and in the descent in
   cpp/src/parser_*.cpp, which follows the table's rule names. The `docs/*_grammar.txt` files are reference
   documentation that no tool reads.
-- A pass that's added to `-O` or moved fails
-  cpp/tests/test_optimization_docs.cpp until docs/optimizations/ and
-  the test's `kModules` are updated, as
-  [docs/CLAUDE.md](docs/CLAUDE.md) describes.
 - A change to the compiler's output that's made on purpose is taken
   into golden/ with `check-golden --update`, and the changed golden
   files are committed with it.
@@ -164,6 +132,13 @@ has to allow for that.
   callee's last instruction.
 - `HARGS` is caller-saved, so a value a helper returns in `HARGS` must
   be read right after the `JSR`.
+- C++ leaves the order of a call's arguments unspecified, so a
+  lowering that makes two labels or temporaries makes each in a
+  statement of its own. The counters behind them run over the whole
+  program, so their order shows in the output that golden/ records.
+- The symbol table is an `OrderedMap`, whose entries move when it
+  grows, so `c99_to_tac` holds no reference to a symbol across the
+  creation of a temporary, which adds a symbol.
 - Compound assignment, `++`, and `--` are their own AST nodes
   (`CompoundAssignment`, `Prefix`, `Postfix`), so that `c99_to_tac`
   evaluates the lvalue's address once for an lvalue with side effects

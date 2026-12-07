@@ -205,33 +205,36 @@ static void choose_ship(void)
         uint8_t key;
         while ((key = key_get()) == 0) {
         }
-        uint8_t slot;
-        const char *msg;
+        /* Each berth prints its own message, whose text follows the JSR
+         * of its call of msg_print(). */
         switch (key_alias(key)) {
         case KEY_UP:
-            slot = ACTOR_BERTH + 2;
-            msg = "~Thou art in the top ship.";
-            break;
+            if (actor_shape[ACTOR_BERTH + 2] == 0)
+                break;
+            msg_print("~Thou art in the top ship.");
+            board_ship(ACTOR_BERTH + 2);
+            return;
         case KEY_DOWN:
-            slot = ACTOR_BERTH + 0;
-            msg = "~Thou art in the bottom ship.";
-            break;
+            if (actor_shape[ACTOR_BERTH + 0] == 0)
+                break;
+            msg_print("~Thou art in the bottom ship.");
+            board_ship(ACTOR_BERTH + 0);
+            return;
         case KEY_RIGHT:
-            slot = ACTOR_BERTH + 3;
-            msg = "~Thou art in the right ship.";
-            break;
+            if (actor_shape[ACTOR_BERTH + 3] == 0)
+                break;
+            msg_print("~Thou art in the right ship.");
+            board_ship(ACTOR_BERTH + 3);
+            return;
         case KEY_LEFT:
-            slot = ACTOR_BERTH + 1;
-            msg = "~Thou art in the left ship.";
-            break;
+            if (actor_shape[ACTOR_BERTH + 1] == 0)
+                break;
+            msg_print("~Thou art in the left ship.");
+            board_ship(ACTOR_BERTH + 1);
+            return;
         default:
             query_mark();
             continue;
-        }
-        if (actor_shape[slot] != 0) {
-            msg_print(msg);
-            board_ship(slot);
-            return;
         }
         msg_print("~That port is not available.");
     }

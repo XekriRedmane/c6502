@@ -1,5 +1,5 @@
 // The sibling copies of coalesce_moves: names of several bytes copied
-// out of one location outside the graph (docs/optimizations/coalescing.md).
+// out of one location outside the graph (cpp/src/passes/optimization_asm/coalescing.cpp).
 #include <string>
 
 #include "asdl/runtime.h"
@@ -19,14 +19,14 @@ using c6502::passes::InterferenceNode;
 // Runner's `compute_shifted_sprite`.
 constexpr const char* kFunction =
     "Function(\"f\" true [] [\n"
-    "  Call(\"row\" [] [])\n"
+    "  Call(\"row\" [] [] None)\n"
     "  Mov(Pseudo(\"row@ret\" 0) Pseudo(\"p\" 0) false)\n"
     "  Mov(Pseudo(\"row@ret\" 1) Pseudo(\"p\" 1) false)\n"
     "  Mov(Pseudo(\"p\" 0) Reg(A) false)\n"
     "  Mov(Reg(A) Data(\"OUT\" 0) false)\n"
     "  Mov(Pseudo(\"p\" 1) Reg(A) false)\n"
     "  Mov(Reg(A) Data(\"OUT\" 1) false)\n"
-    "  Call(\"row\" [] [])\n"
+    "  Call(\"row\" [] [] None)\n"
     "  Mov(Pseudo(\"row@ret\" 0) Reg(A) false)\n"
     "  Mov(Reg(A) Pseudo(\"q\" 0) false)\n"
     "  Mov(Pseudo(\"row@ret\" 1) Reg(A) false)\n"

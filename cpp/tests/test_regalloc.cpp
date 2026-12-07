@@ -586,7 +586,7 @@ TEST_CASE("regalloc: both carry bytes go in X, or neither") {
 
 TEST_CASE("regalloc: a value stays in Y across a call that preserves Y") {
   const char* body = R"(Mov(Imm(0) Pseudo("i" 0) false) Mov(Pseudo("i" 0) Reg(A) false)
-    Mov(Reg(A) Reg(Y) false) Mov(IndexedData("t" 0 Y) Reg(A) false) Call("rom" [] %s)
+    Mov(Reg(A) Reg(Y) false) Mov(IndexedData("t" 0 Y) Reg(A) false) Call("rom" [] %s None)
     Mov(Pseudo("i" 0) Reg(A) false) Mov(Reg(A) Reg(Y) false)
     Mov(IndexedData("t" 0 Y) Reg(A) false) Return(true false false))";
   const auto with = [&](const char* preserves) {

@@ -92,7 +92,7 @@ TEST_CASE("the dump format writes one instruction per line") {
       "    Label(\".f@start\")\n"
       "    Mov(Imm(-5) Reg(A) false)\n"
       "    Mov(IndirectY Data(\"x\" 1) true)\n"
-      "    Call(\"g\" [\"A\" \"X\"] [])\n"
+      "    Call(\"g\" [\"A\" \"X\"] [] None)\n"
       "    Ret(0 2 true false [192 193] false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [StringInit(\"a\\x0a\\xe9\\u{20ac}\" 6) "
@@ -237,6 +237,7 @@ TEST_CASE("pretty writes what pretty.py writes") {
         "    'X',\n"
         "  ],\n"
         "  preserves=[],\n"
+        "  inline_string=None,\n"
         ")");
   CHECK(asdl::py_pretty(ir::Type_operand(ir::IndirectY{})) == "IndirectY()");
 }

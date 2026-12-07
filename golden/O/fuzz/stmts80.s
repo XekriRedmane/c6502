@@ -328,7 +328,7 @@ f12:
    LDA   gs6+1
    CLC
    ADC   #$FF
-   STA   __local_f12__w18
+   STA   __local_f12__3
    BCC   .carry_inc@0
    INC   __local_f12__6
    BNE   .carry_inc@0
@@ -349,34 +349,18 @@ f12:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   STA   __local_f12__3
    STA   __local_f12__2
    STA   __local_f12__1
    STA   __zpabi_mix__v_0
-   LDA   __local_f12__w18
-   CLC
-   BCC   .carry_inc@1
-   INC   __local_f12__6
-   BNE   .carry_inc@1
-   INC   __local_f12__5
-   BNE   .carry_inc@1
-   INC   __local_f12__4
-   BNE   .carry_inc@1
-   INC   __local_f12__3
-   BNE   .carry_inc@1
-   INC   __local_f12__2
-   BNE   .carry_inc@1
-   INC   __local_f12__1
-   BNE   .carry_inc@1
-   INC   __zpabi_mix__v_0
-.carry_inc@1:
+   STA   __local_f12__w18
+   LDA   __local_f12__3
    ORA   __local_f12__6
    ORA   __local_f12__5
    ORA   __local_f12__4
-   ORA   __local_f12__3
    ORA   __local_f12__2
    ORA   __local_f12__1
    ORA   __zpabi_mix__v_0
+   ORA   __local_f12__w18
    BNE   .loop@1_break
    LDX   __local_f12__7
    JMP   .loop@1_continue

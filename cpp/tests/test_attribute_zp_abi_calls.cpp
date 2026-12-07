@@ -93,5 +93,5 @@ TEST_CASE("parse: test_attribute_zp_abi.py::TestAttributeZpAbiParsing::test_unkn
       "input-json\n"
       "\"[[c6502::wrong]] int f(int x);\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"unknown attribute `c6502::wrong`; c6502's attributes are address, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"unknown attribute `c6502::wrong`; c6502's attributes are address, inline_string, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on\"}\n");
 }

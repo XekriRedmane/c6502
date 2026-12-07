@@ -99,6 +99,10 @@ PhaseDriver make_driver() {
       {"hoist_subtract_to_compare", &hoist_subtract_to_compare, "HoistSubtractToCompare"},
       {"hoist_divmod_pairs", &hoist_divmod_pairs, "HoistDivmodPairs"},
       {"count_loops_down", &count_loops_down, "CountLoopsDown"},
+      // static_indexed_access and recognize_indirect_indexed leave the
+      // address arithmetic of each access they make indexed unread, and
+      // in the asm optimizer its adds read the index, which keeps a loop
+      // counter out of X and Y.
       {"eliminate_dead_stores", &eliminate_dead_stores, "EliminateDeadStores"},
   };
   d.post_destruction = {

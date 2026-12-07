@@ -22,8 +22,9 @@ C23's attribute syntax, `[[...]]`, is accepted, with the standard
 attributes and c6502's own, which carry the prefix `c6502::`. c6502's
 attributes put objects and parameters in zero page, bind names to the
 addresses of ROM routines and I/O registers, pass parameters in
-registers, return a `bool` in the carry flag, place code in sections,
-and unroll loops. [attributes.md](attributes.md) describes each one.
+registers, place a string literal argument in the bytes after the
+`JSR`, return a `bool` in the carry flag, place code in sections, and
+unroll loops. [attributes.md](attributes.md) describes each one.
 
 ## `bool`, `true`, and `false`
 

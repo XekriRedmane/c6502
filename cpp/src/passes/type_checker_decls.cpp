@@ -6,6 +6,7 @@
 #include <utility>
 
 #include "builtin_functions.h"
+#include "passes/inline_string.h"
 #include "passes/stdbit_functions.h"
 #include "pyrepr.h"
 
@@ -112,6 +113,16 @@ std::optional<Int> evaluate_or_none(const Exp& e) {
 
 void TypeChecker::check_program(ir::Program& prog) {
   const std::vector<std::string> library = stdbit_functions::add_definitions(prog.declaration);
+  for (const auto& d : prog.declaration) {
+    if (const auto* v = std::get_if<ir::VarDecl>(&d)) {
+      const ir::Type_var_decl& vd = v->var_decl;
+      if (inline_string::is_lifted_literal(vd.name) && vd.init) {
+        if (const auto* s = std::get_if<ir::String>(&*vd.init)) {
+          literal_text.insert_or_assign(vd.name, s->str);
+        }
+      }
+    }
+  }
   {
     const ce::NamedConstants resolver([this](const Exp& e) { return named_constant(e); },
                                       &types);
@@ -393,6 +404,7 @@ void TypeChecker::check_function_decl(ir::Type_function_decl& fd) {
   add_or_merge_function(fd.name, ftype, defined, is_global, fd.carry_return, fd.address,
                         NameSet(fd.preserves.begin(), fd.preserves.end()), fd.section,
                         param_zeropage(fd.param_registers), fd.noreturn);
+  check_inline_string_decl(fd, ftype);
   const std::string where_param = "parameter of function " + pyrepr::string(fd.name);
   for (const Type& p_type : ftype.params) {
     if (is_void(p_type)) {
@@ -414,11 +426,16 @@ void TypeChecker::check_function_decl(ir::Type_function_decl& fd) {
     param_regs.push_back("");
   }
   const std::size_t n = std::min({fd.params.size(), ftype.params.size(), param_regs.size()});
+  std::optional<std::string> inline_param;
   for (std::size_t i = 0; i < n; ++i) {
     const std::string& p_name = fd.params[i];
     const Type& p_type = ftype.params[i];
     std::string p_reg = param_regs[i];
     if (!p_reg.empty() && p_reg[0] == '@') {
+      p_reg.clear();
+    }
+    if (inline_string::is_marker(p_reg)) {
+      inline_param = p_name;
       p_reg.clear();
     }
     if (p_reg == "auto") {
@@ -435,9 +452,13 @@ void TypeChecker::check_function_decl(ir::Type_function_decl& fd) {
   const bool saved_carry = carry_return;
   return_type = *ftype.ret;
   carry_return = fd.carry_return;
+  const std::optional<std::string> saved_inline = inline_param_name;
+  inline_param_name = inline_param;
   push_tag_scope();
   check_block(**fd.body);
   pop_tag_scope();
+  check_inline_string_forwards(fd);
+  inline_param_name = saved_inline;
   return_type = std::move(saved);
   carry_return = saved_carry;
 }

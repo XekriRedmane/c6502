@@ -28,11 +28,11 @@ GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
 __local_edit_level_key_loop__0	EQU	$80
 __local_format_patch__0	EQU	$80
-__local_edit_level_key_loop__1	EQU	$81
 __local_format_patch__b	EQU	$81
 __local_editor_initialize_disk__saved_level	EQU	$82
 __local_format_patch__tries_1	EQU	$82
 __local_get_level_from_keyboard__0	EQU	$82
+__local_edit_level_key_loop__3	EQU	$83
 __local_format_patch__tries_0	EQU	$83
 __local_get_level_from_keyboard__level	EQU	$83
 __local_format_patch__slot16	EQU	$84
@@ -982,12 +982,12 @@ edit_level_key_loop:
    JSR   cursor_cell
    LDY   #$00
    LDA   (cursor_cell@ret),Y
-   CMP   __local_edit_level_key_loop__1
+   CMP   __local_edit_level_key_loop__3
    BEQ   .i1_if_end@26
    LDA   #$00
    STA   LEVEL_SAVED
 .i1_if_end@26:
-   LDA   __local_edit_level_key_loop__1
+   LDA   __local_edit_level_key_loop__3
    LDY   #$00
    STA   (cursor_cell@ret),Y
    JSR   draw_sprite_page1
@@ -1001,7 +1001,7 @@ edit_level_key_loop:
    STY   KBDSTRB
    SEC
    SBC   #$B0
-   STA   __local_edit_level_key_loop__1
+   STA   __local_edit_level_key_loop__3
    CMP   #$0A
    BCC   .edit_level_key_loop@rot@8
    LDA   __local_edit_level_key_loop__0

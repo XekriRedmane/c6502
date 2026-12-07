@@ -73,7 +73,7 @@ TEST_CASE("dec_peephole tests the low byte of a 2-byte decrement first") {
     // `v = f() - 1`. A holds the low byte from the call, whose flags
     // aren't A's, so the `BNE` form would need `ORA #$00`.
     const std::string text =
-        R"(Call("f" [] []) Mov(Reg(A) Data("sp" 0) false) )" + two_byte(kRet);
+        R"(Call("f" [] [] None) Mov(Reg(A) Data("sp" 0) false) )" + two_byte(kRet);
     CHECK(run(text) == expect(text));
   }
   SUBCASE("after a store of a value that set the flags") {

@@ -7,6 +7,15 @@ struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 90;
 signed char g1 = 23;
 int g2 = 37;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
 signed char f5(int * pp) {
     unsigned long l0 = ((((g0) + (g0))) >> ((((g0) && (g0))) & 7));

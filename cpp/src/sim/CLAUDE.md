@@ -1,7 +1,6 @@
 # cpp/src/sim/CLAUDE.md
 
-[README.md](README.md) describes the simulator's files. This file
-holds what a change here has to keep.
+This file holds what a change here has to keep.
 
 - The CPU copies py65 1.2.0, py65's departures from the NMOS 6502
   included, because every expected value and cycle count in the tests
@@ -24,8 +23,8 @@ holds what a change here has to keep.
   compare between the original and the C program.
 - The game tests run only where ZORK_DSK, LODE_RUNNER_DIR, and
   ALI_BABA_DIR are set, and doctest reports them as skipped otherwise.
-  Set them before checking a change to a machine (the tests'
-  documents in tests/ give the values on Robert's machine).
+  Set them before checking a change to a machine (tests/CLAUDE.md
+  gives the values on Robert's machine).
 - The runtime's addresses are the same for every layout, and the
   helpers follow one another from `$E000`. A change to the runtime or
   to a helper's size moves them, and the `define @sim_defsyms` line at

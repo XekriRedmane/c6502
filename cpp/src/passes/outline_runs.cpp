@@ -26,7 +26,7 @@
 // after the run. The cost is 12 cycles at each place and two bytes of
 // the hardware stack while the run executes.
 //
-// Shared function tails (docs/optimizations/shared_tails.md) share code
+// Shared function tails (shared_tails.cpp) share code
 // that ends in a `JMP` or `RTS`. This pass takes code in the middle of
 // a function, which can't end in one.
 //
@@ -80,6 +80,7 @@
 #include "passes/asm_aliasing.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
+#include "rtlib/helpers.h"
 #include "sim/assembler.h"
 
 namespace c6502::passes {
@@ -124,8 +125,13 @@ bool runnable(const ir::Type_instruction& ins,
   if (!ok) {
     return false;
   }
+  // A call with an inline string can't end a run, where it would become
+  // a `JMP`, and a call of a helper that reads its caller's return
+  // address can't move into a function of its own, where it would read
+  // that function's.
   if (const auto* call = as<ir::Call>(ins)) {
-    if (!call->reg_args.empty() || !call->preserves.empty()) {
+    if (!call->reg_args.empty() || !call->preserves.empty() || call->inline_string ||
+        rtlib::reads_return_address(call->name)) {
       return false;
     }
   }

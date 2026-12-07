@@ -1,6 +1,6 @@
 // The last round of `try_hwreg_assign`, which offers X and then Y to the
 // values loops carry round that no hint names
-// (docs/optimizations/regalloc.md).
+// (`color_graph` in cpp/src/passes/optimization_asm/regalloc.cpp).
 #include <string>
 
 #include "compile_case.h"

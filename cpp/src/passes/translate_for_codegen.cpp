@@ -9,6 +9,7 @@
 #include "c99_to_tac.h"
 #include "pass_order.h"
 #include "passes/abi_selection.h"
+#include "passes/inline_string_choice.h"
 #include "passes/optimization/dead_functions.h"
 #include "passes/optimization/dispatch_pointer_array.h"
 #include "passes/optimization/inline_functions.h"
@@ -22,6 +23,9 @@ namespace c6502::passes {
 
 tac_ast::Program translate_for_codegen(c99_ast::Program& prog, SymbolTable& symbols,
                                        TypeTable& types, bool optimize, bool inline_calls) {
+  if (optimize) {
+    choose_inline_strings(prog);
+  }
   tac_ast::Program tac = c99_to_tac::translate_program(prog, symbols, &types);
   if (optimize) {
     if (inline_calls) {

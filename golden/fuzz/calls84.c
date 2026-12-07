@@ -38,9 +38,10 @@ static signed char f3(signed char p0) {
     if (f4(((1000) <= (l0)), ((l2) <= (p3)), l1, ((p1) + (p0)))) l0 += 3; else l0 ^= 5;
     return ((((g0) && (p3))) % ((((l1) && (l1))) | 1));
 }
-struct s5 f0(register _BitInt(2) p0, unsigned long p1, int p2) {
+struct s5 f0(const char *ps [[c6502::inline_string]], register _BitInt(2) p0, unsigned long p1, int p2) {
     unsigned char l0 = g0;
     _BitInt(23) l1 = ((((g0) ^ (g0))) >> ((((p0) ^ (p0))) & 7));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     l1 ^= f3(((p0) >> ((p0) & 7)));
     g0 += l1;
     struct s5 r;
@@ -50,7 +51,7 @@ struct s5 f0(register _BitInt(2) p0, unsigned long p1, int p2) {
     return r;
 }
 int main(void) {
-    struct s5 m = f0(107, 171, 99);
+    struct s5 m = f0("ab cd ef gh", 107, 171, 99);
     long r = ((long)m.a + (long)m.b + (long)m.c);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));

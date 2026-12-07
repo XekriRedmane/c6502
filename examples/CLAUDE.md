@@ -12,7 +12,7 @@ golden/O/examples/<name>.s. The golden files hold a job for each
 example in each mode (cpp/src/golden.h), and an example that has none
 isn't checked by `check-golden`. A new example's jobs are added to
 each mode's manifest by hand, and `check-golden --update` then fills
-in what they give (cpp/README.md, "The golden files").
+in what they give.
 
 Before translating more of Zork's code, read README.md's "Translating
 Zork's code", and declare the program counters as `uint24_t` the way

@@ -1,6 +1,6 @@
 // A name isn't pinned to a register that an instruction writes while the
 // name is live, or that still holds a value to be read where the name is
-// defined (docs/optimizations/regalloc.md).
+// defined (`can_pin` in cpp/src/passes/optimization_asm/regalloc.cpp).
 #include <string>
 
 #include "compile_case.h"

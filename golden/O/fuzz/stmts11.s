@@ -55,6 +55,7 @@ __local_mix__3	EQU	$9A
 ; item fin1 section=.text local=false zero=false
 ; item fin1@run1 section=.text local=true zero=false
 ; item f7 section=.text local=false zero=false
+; item f7@run3 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
 ; item ga3 section=.data local=false zero=false
@@ -184,16 +185,7 @@ f7:
    STA   __local_f7__2
    STA   __local_f7__3
    STA   __local_f7__l11
-   LDY   #$01
-   LDA   (gp6),Y
-   STA   __local_f7__l12_0
-   DEY
-   LDA   (gp6),Y
-   SEC
-   BCS   .carry_inc@0
-   DEC   __local_f7__l12_0
-.carry_inc@0:
-   ORA   __local_f7__l12_0
+   JSR   f7@run3
    BEQ   .lnot_true@4
    LDA   #$00
    BEQ   .lnot_end@5
@@ -315,6 +307,15 @@ f7:
    LDA   __local_f7__l11
    RTS
 
+f7@run3:
+   SUBROUTINE
+
+   LDY   #$01
+   LDA   (gp6),Y
+   DEY
+   ORA   (gp6),Y
+   RTS
+
 main:
    SUBROUTINE
 
@@ -322,9 +323,9 @@ main:
    STA   __local_main__l17
    STA   __local_main__5
    LDA   gs4+1
-   BNE   .carry_inc@1
+   BNE   .carry_inc@0
    DEC   gs4+2
-.carry_inc@1:
+.carry_inc@0:
    DEC   gs4+1
    LDA   g2
    AND   #$07
@@ -378,10 +379,7 @@ main:
    LDA   #$FF
 .sx_done@14:
    STA   __local_main__2
-   LDY   #$01
-   LDA   (gp6),Y
-   DEY
-   ORA   (gp6),Y
+   JSR   f7@run3
    BEQ   .cond_else@1
    LDA   __local_main__l17
    STA   __local_main__1

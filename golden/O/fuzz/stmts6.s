@@ -220,7 +220,6 @@ f7:
    DEC   g2+1
 .carry_inc@0:
    DEC   g2
-   AND   #$FF
    AND   #$07
    CMP   #$01
    BEQ   .switch@0_break

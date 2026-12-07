@@ -1,12 +1,15 @@
 # tests/CLAUDE.md
 
-[README.md](README.md) describes what is here, where the tests are,
-and what each game's plays compare.
-
 A new test is a doctest case. A test of a compile's text, its errors, or its command line goes in
 cpp/tests/test_<topic>.cpp, and a test of a program's run goes in
 cpp/tests/test_<topic>_sim.cpp, through `suite::build_sim`
 (cpp/tests/sim_case.h).
+
+Where a case's expected values come from the BCD arithmetic or the
+bit-precise types, which the compiler folds constants with, the values
+are frozen, as constants in the case or in cpp/tests/frozen/sim/, so
+that a bug in the compiler's arithmetic can't also change the expected
+value.
 
 ## The game plays on Robert's machine
 

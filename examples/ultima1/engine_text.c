@@ -179,7 +179,7 @@ void str_first(const uint8_t *table)
     print_name_at(table, 0, false);
 }
 
-void msg_print(const char *text)
+void msg_print(const char *text [[c6502::inline_string]])
 {
     for (uint8_t c; (c = (uint8_t)*text++) != 0;) {
         if (c == 0x7F)
@@ -189,7 +189,7 @@ void msg_print(const char *text)
     }
 }
 
-void msg_at(uint8_t col, uint8_t row, const char *text)
+void msg_at(uint8_t col, uint8_t row, const char *text [[c6502::inline_string]])
 {
     MON_CH = col;
     MON_CV = row;

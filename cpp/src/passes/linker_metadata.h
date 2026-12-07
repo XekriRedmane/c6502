@@ -72,6 +72,10 @@ std::string carry_conflict(std::string_view name);
 // whether `name` returns its byte with N and Z set from it.
 std::string nz_conflict(std::string_view name);
 
+// Returns the message of the link error for units that disagree on
+// whether `name` takes an `[[c6502::inline_string]]` parameter.
+std::string inline_string_conflict(std::string_view name);
+
 Arrivals arrivals(const FunctionMeta& meta);
 Arrivals arrivals(const ExternMeta& meta);
 Arrivals arrivals(std::size_t param_bytes, const std::vector<std::string>& param_regs,

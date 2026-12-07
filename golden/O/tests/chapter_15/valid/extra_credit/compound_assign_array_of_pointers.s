@@ -61,7 +61,6 @@ main:
    LDA   #>__local_main__array1
    STA   @0.array_of_pointers+1
    LDA   #<__local_main__nested_array
-   CLC
    STA   @0.array_of_pointers+2
    LDA   #>__local_main__nested_array
    STA   @0.array_of_pointers+3
@@ -70,6 +69,7 @@ main:
    LDA   #>(__local_main__nested_array+8)
    STA   @0.array_of_pointers+5
    LDA   @0.array_of_pointers
+   CLC
    ADC   #$08
    STA   @0.array_of_pointers
    BCC   .carry_inc@0

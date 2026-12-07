@@ -150,8 +150,7 @@ to be, and combat.c works around none of them.
 2. calc_combat_strength computes its pointer to one of two members of
    ENTITY_PTR's record as a 16-bit address. With no call between the
    pointer's uses, as here, each arm loads the member's offset, and
-   the store is `LDY #7` or `LDY #9` and `STA (E),Y`
-   (docs/optimizations/phi_offset.md).
+   the store is `LDY #7` or `LDY #9` and `STA (E),Y`.
 
    ```c
    struct mob { uint8_t pad[7]; uint8_t sword, armor, dagger; };

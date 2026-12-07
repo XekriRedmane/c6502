@@ -506,12 +506,12 @@ main:
    AND   #$07
    CMP   #$06
    LDA   gs8+3
-   BMI   .sx_neg@28
+   BMI   .sx_neg@30
    LDA   #$00
-   BEQ   .sx_done@29
-.sx_neg@28:
+   BEQ   .sx_done@31
+.sx_neg@30:
    LDA   #$FF
-.sx_done@29:
+.sx_done@31:
    STA   HARGS+1
    LDA   gs8+3
    STA   HARGS

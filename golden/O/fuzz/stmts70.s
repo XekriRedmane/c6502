@@ -355,9 +355,9 @@ main:
    LDA   ga4+4
    SEC
    SBC   #$01
-   BCS   .carry_inc@1
+   BCS   .carry_inc@0
    DEC   ga4+5
-.carry_inc@1:
+.carry_inc@0:
    STA   ga4+4
    STA   z3
    JMP   .if_end@1

@@ -23,7 +23,8 @@ TEST_CASE("the helpers come in the library's order") {
   const std::vector<std::string> expected{
       "mul8",      "mul16",     "mul32",  "udivmod8", "sdivmod8", "udivmod16", "sdivmod16",
       "udivmod32", "sdivmod32", "asl8",   "asr8",     "lsr8",     "asl16",     "asr16",
-      "lsr16",     "asl32",     "asr32",  "lsr32",    "bin16_to_bcd"};
+      "lsr16",     "asl32",     "asr32",  "lsr32",    "bin16_to_bcd", "inline_str_arg",
+      "inline_str_ret"};
   CHECK(names == expected);
 }
 
@@ -55,7 +56,8 @@ TEST_CASE("every helper's footprint counts the helpers it calls") {
       {"sdivmod8", 6},   {"udivmod16", 9}, {"sdivmod16", 11}, {"udivmod32", 20},
       {"sdivmod32", 22}, {"asl8", 3},      {"asr8", 3},       {"lsr8", 3},
       {"asl16", 5},      {"asr16", 5},     {"lsr16", 5},      {"asl32", 9},
-      {"asr32", 9},      {"lsr32", 9},     {"bin16_to_bcd", 7}};
+      {"asr32", 9},      {"lsr32", 9},     {"bin16_to_bcd", 7}, {"inline_str_arg", 0},
+      {"inline_str_ret", 0}};
   const passes::HelperFootprints& fp = passes::helper_footprints();
   CHECK(fp.size() == expected.size());
   for (const auto& [name, bytes] : expected) {

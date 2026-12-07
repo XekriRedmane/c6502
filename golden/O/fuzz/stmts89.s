@@ -347,9 +347,8 @@ f8:
    STA   __local_f8__0
    LDA   #$00
    SBC   g3+1
-   STA   __local_f8__1
+   TAX
    LDA   __local_f8__0
-   LDX   __local_f8__1
    RTS
 
 f8@run4:

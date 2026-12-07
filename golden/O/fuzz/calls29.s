@@ -3,6 +3,7 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 g1	EQU	$26
+g0	EQU	$28
 __local_f2__0	EQU	$80
 __zpabi_f1__pp_0	EQU	$80
 __local_f2__1	EQU	$81
@@ -11,12 +12,20 @@ __local_f2__2	EQU	$82
 __zpabi_f1__p0_0	EQU	$82
 __local_f2__3	EQU	$83
 __zpabi_f1__p0_1	EQU	$83
+__local_sfwd__k	EQU	$84
 __zpabi_f1__p0_2	EQU	$84
+__local_ssum__t_1	EQU	$85
 __zpabi_f1__p0_3	EQU	$85
+__local_ssum__t_0	EQU	$86
 __zpabi_f1__p1	EQU	$86
 __local_f1__0	EQU	$87
+__local_ssum__0	EQU	$87
 __local_f1__1	EQU	$88
+__local_ssum__1	EQU	$88
 __local_f1__2	EQU	$89
+__local_ssum__2	EQU	$89
+__local_ssum__s_0	EQU	$8A
+__local_ssum__s_1	EQU	$8B
 __local_f1__p2_1	EQU	$8D
 __local_f1__p2_0	EQU	$8E
 
@@ -25,16 +34,86 @@ __local_f1__p2_0	EQU	$8E
 ; def f1 params=__zpabi_f1__pp_0,__zpabi_f1__pp_1,__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1,__zpabi_f1__p2_0,__zpabi_f1__p2_1 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__5,__local_f1__p2_1,__local_f1__p2_0 indirect=false in_cycle=false param_regs=,,,,,,,A,X
 ; def f2 params= locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
+; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
+; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s_0,__local_ssum__s_1,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
+; call f0 -> sfwd
+; call f0 -> ssum
+; call f2 -> sfwd
+; call f2 -> ssum
 ; call main -> f0
+; call sfwd -> ssum
+; item ssum section=.text local=false zero=false
+; item sfwd section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
-; item g0 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; zp g1 size=2 at=auto def=true init=$16,$00 weight=6
+; zp g1 size=2 at=auto def=true init=$16,$00 weight=7
+; zp g0 size=4 at=auto def=true init=$9B,$00,$00,$00 weight=12
 ; runtime hargs_size=32 hargs_need=9
 ; @zp-link-meta-end
+
+ssum:
+   SUBROUTINE
+
+   STA   __local_ssum__t_0
+   JSR   inline_str_arg
+   STA   __local_ssum__s_0
+   STX   __local_ssum__s_1
+   LDY   #$00
+   STY   __local_ssum__t_1
+   JMP   .loop@0_continue
+.ssum@rot@0:
+   LDA   __local_ssum__t_0
+   ASL
+   STA   __local_ssum__0
+   LDA   __local_ssum__t_1
+   ROL
+   STA   __local_ssum__1
+   LDA   __local_ssum__0
+   CLC
+   ADC   __local_ssum__t_0
+   STA   __local_ssum__t_0
+   LDA   __local_ssum__1
+   ADC   __local_ssum__t_1
+   STA   __local_ssum__t_1
+   INC   __local_ssum__s_0
+   BNE   .inc_done@0
+   INC   __local_ssum__s_1
+.inc_done@0:
+   LDA   __local_ssum__t_0
+   CLC
+   ADC   __local_ssum__2
+   STA   __local_ssum__t_0
+   BCC   .loop@0_continue
+   INC   __local_ssum__t_1
+.loop@0_continue:
+   LDY   #$00
+   LDA   (__local_ssum__s_0),Y
+   STA   __local_ssum__2
+   BNE   .ssum@rot@0
+   JSR   inline_str_ret
+   LDX   __local_ssum__t_1
+   LDA   __local_ssum__t_0
+   RTS
+
+sfwd:
+   SUBROUTINE
+
+   STA   __local_sfwd__k
+   CLC
+   ADC   g0
+   STA   g0
+   BCC   .carry_inc@1
+   INC   g0+1
+   BNE   .carry_inc@1
+   INC   g0+2
+   BNE   .carry_inc@1
+   INC   g0+3
+.carry_inc@1:
+   LDA   __local_sfwd__k
+   JMP   ssum
 
 f2:
    SUBROUTINE
@@ -58,6 +137,16 @@ f2:
    LDA   SSP+1
    STA   FP+1
 
+   INY
+   LDA   (FP),Y
+   JSR   ssum
+   DC.B  $7F, $05, $78, $00
+   SEC
+   LDA   #$00
+   SBC   g1
+   STA   __local_f2__0
+   JSR   sfwd
+   DC.B  $41, $00
    LDA   g0
    STA   __local_f2__3
    LDA   g0+1
@@ -198,6 +287,17 @@ f0:
    LDA   #$00
    ROL
    STA   $C0
+   LDA   #$07
+   CLC
+   SBC   $C0
+   LDA   #$00
+   ROL
+   STA   $80
+   JSR   ssum
+   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   LDA   $C0
+   JSR   sfwd
+   DC.B  $48, $45, $4C, $4C, $4F, $00
    LDA   #<f2
    STA   $84
    LDA   #>f2
@@ -252,13 +352,13 @@ f0:
    CLC
    ADC   g0
    STA   g0
-   BCC   .carry_inc@0
+   BCC   .carry_inc@2
    INC   g0+1
-   BNE   .carry_inc@0
+   BNE   .carry_inc@2
    INC   g0+2
-   BNE   .carry_inc@0
+   BNE   .carry_inc@2
    INC   g0+3
-.carry_inc@0:
+.carry_inc@2:
    LDA   #$FF
    CLC
    SBC   #$FF
@@ -424,14 +524,16 @@ main:
    PLA
    RTS
 
-g0:
-   DC.L  $0000009B
-
 __zp_init:
    SUBROUTINE
 
    LDA   #$00
+   STA   g0+1
+   STA   g0+2
+   STA   g0+3
    STA   g1+1
+   LDA   #$9B
+   STA   g0
    LDA   #$16
    STA   g1
    RTS

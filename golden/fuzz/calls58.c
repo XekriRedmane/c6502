@@ -13,25 +13,27 @@ signed char f2(unsigned char py) {
     l0 += py + (((g0) / ((l3) | 1)));
     return ((ry) >= (((l3) > (0))));
 }
-bool f1(long p0, register unsigned int p1, int p2, unsigned char py) {
+bool f1(const char *ps [[c6502::inline_string]], long p0, register unsigned int p1, int p2, unsigned char py) {
     signed char l0 = ((g0) % ((((p2) <= (p1))) | 1));
     long l1 = (-p0);
     unsigned long l2 = l1;
     unsigned char l3 = ((((l0) >> ((2) & 7))) + (g0));
     l0 += py + (p2);
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return g0;
 }
-[[c6502::return_bool_in_carry]] bool f0(unsigned int p0, int p1, register int p2, unsigned char py) {
+[[c6502::return_bool_in_carry]] bool f0(const char *ps [[c6502::inline_string]], unsigned int p0, int p1, register int p2, unsigned char py) {
     unsigned char l0 = p2;
     unsigned int l1 = (!((32767) <= (p0)));
     l0 += py + ((!l1));
-    if (f1(((p2) < (p0)), ((p1) ^ (100)), ((long)(32767)), ((g0) << ((p0) & 7)))) l1 += 3; else l1 ^= 5;
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    if (f1("\xC1\xFF", ((p2) < (p0)), ((p1) ^ (100)), ((long)(32767)), ((g0) << ((p0) & 7)))) l1 += 3; else l1 ^= 5;
     for (int it = 0; it < 3; it++) l1 += (f2(p1)) + it;
     g0 += l1;
     return ((((unsigned int)(p1))) >= (((p2) <= (g0))));
 }
 int main(void) {
-    long r = (long)f0(56, 143, 5, 274);
+    long r = (long)f0("HELLO", 56, 143, 5, 274);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));
 }

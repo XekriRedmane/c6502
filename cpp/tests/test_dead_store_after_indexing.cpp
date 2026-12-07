@@ -1,6 +1,6 @@
 // The dead-store elimination that runs after `static_indexed_access`,
 // which leaves the address arithmetic of each access it makes indexed
-// unread (docs/optimizations/dead_store_elimination.md).
+// unread (the post-fixed-point list in cpp/src/passes/optimization/optimizer.cpp).
 #include <string>
 
 #include "compile_case.h"

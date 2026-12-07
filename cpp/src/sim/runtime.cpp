@@ -219,14 +219,23 @@ Runtime build_runtime(const passes::RuntimeLayout& layout) {
   Runtime rt;
   rt.ssp = static_cast<std::uint16_t>(layout.ssp);
   rt.hargs = static_cast<std::uint16_t>(layout.hargs);
+  // The helpers of the inline-string convention go after the traps, so
+  // that the other helpers, `icall`, and the hooks keep the addresses
+  // that recorded links were made with.
   asm_ast::Program helpers;
-  for (const asm_ast::Function& fn : rtlib::all_helper_functions()) helpers.top_level.emplace_back(fn);
+  asm_ast::Program after_traps;
+  for (const asm_ast::Function& fn : rtlib::all_helper_functions()) {
+    (rtlib::reads_return_address(fn.name) ? after_traps : helpers).top_level.emplace_back(fn);
+  }
   const std::map<std::string, std::int64_t> zp{{"SSP", static_cast<std::int64_t>(layout.ssp)},
                                                 {"FP", static_cast<std::int64_t>(layout.fp)},
                                                 {"HARGS", static_cast<std::int64_t>(layout.hargs)},
                                                 {"DPTR", static_cast<std::int64_t>(layout.dptr)}};
   const AssembledProgram assembled = assemble(helpers, kHelperOrigin, zp);
-  for (const asm_ast::Function& fn : rtlib::all_helper_functions()) rt.symbols[fn.name] = assembled.symbols.at(fn.name);
+  for (const auto& tl : helpers.top_level) {
+    const auto& name = std::get<asm_ast::Function>(tl).name;
+    rt.symbols[name] = assembled.symbols.at(name);
+  }
   rt.helper_image.assign(assembled.image.begin() + kHelperOrigin, assembled.image.begin() + assembled.code_end);
   std::int64_t cursor = assembled.code_end;
   rt.symbols["icall"] = cursor;
@@ -238,6 +247,16 @@ Runtime build_runtime(const passes::RuntimeLayout& layout) {
     rt.symbols[name] = cursor;
     rt.hooks[static_cast<std::uint16_t>(cursor)] = make_hook(name, rt.hargs);
     cursor += kTrapStride;
+  }
+  if (!after_traps.top_level.empty()) {
+    const AssembledProgram late = assemble(after_traps, cursor, zp);
+    for (const auto& tl : after_traps.top_level) {
+      const auto& name = std::get<asm_ast::Function>(tl).name;
+      rt.symbols[name] = late.symbols.at(name);
+    }
+    rt.helper_image.resize(static_cast<std::size_t>(cursor - kHelperOrigin), 0);
+    rt.helper_image.insert(rt.helper_image.end(), late.image.begin() + cursor,
+                           late.image.begin() + late.code_end);
   }
   return rt;
 }

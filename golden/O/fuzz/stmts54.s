@@ -324,10 +324,7 @@ f14:
    STX   __local_f14__p15_1
    LDA   z5
    EOR   #$01
-   STA   __local_f14__0
    STA   z5
-   LDA   #$00
-   EOR   __local_f14__0
    STA   gs8+9
    LDY   #$00
    BEQ   .loop@0_continue

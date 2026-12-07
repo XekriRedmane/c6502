@@ -18,8 +18,10 @@ are empty. U1.INTRO and MAKE.INDATA are the exception to "nothing
 plays it": their translator ran both on a 6502 simulator against the
 originals and compared the screens and soft-switch accesses.
 
-The C is 8.1% larger than the original's code and data, and 20.4%
-larger counting code alone (see "Size").
+The C is 6.1% larger than the original's code and data (see "Size").
+The code columns alone don't compare, because the text that follows a
+`JSR` counts as code in the C's objects and as data in the original's
+listings.
 
 ## Files
 
@@ -113,70 +115,74 @@ and the units' objects.
 | `stuph_input.c` | 479 | 22 | 655 | 16 | +33.9% |
 | *stuph* | *2001* | *3569* | *2624* | *3537* | *+10.6%* |
 | `engine_boot.c` | 100 | 6 | 119 | 6 | +17.9% |
-| `engine_modes.c` | 247 | 997 | 310 | 997 | +5.1% |
+| `engine_modes.c` | 247 | 997 | 334 | 961 | +4.1% |
 | `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% |
 | `engine_state.c` | 0 | 534 | 0 | 534 | +0.0% |
-| `engine_popups.c` | 1059 | 292 | 1367 | 262 | +20.6% |
-| `engine_text.c` | 746 | 19 | 885 | 5 | +16.3% |
-| *miu1* | *2152* | *4437* | *2681* | *4393* | *+7.4%* |
-| `out_main.c` | 683 | 94 | 1122 | 36 | +49.0% |
-| `out_combat.c` | 858 | 295 | 1202 | 294 | +29.7% |
-| `out_places.c` | 793 | 1034 | 1057 | 1020 | +13.7% |
-| `out_world.c` | 1220 | 207 | 1749 | 198 | +36.4% |
-| *out* | *3554* | *1630* | *5130* | *1548* | *+28.8%* |
-| `twn_main.c` | 709 | 247 | 1023 | 154 | +23.1% |
-| `twn_combat.c` | 1140 | 175 | 1365 | 171 | +16.8% |
-| `twn_drop.c` | 929 | 225 | 1009 | 211 | +5.7% |
-| `twn_shops.c` | 426 | 1282 | 658 | 1241 | +11.2% |
-| `twn_buy.c` | 786 | 218 | 761 | 188 | -5.5% |
-| `twn_sell.c` | 499 | 206 | 434 | 186 | -12.1% |
-| `twn_pub.c` | 506 | 1059 | 702 | 1039 | +11.2% |
-| *twn* | *4995* | *3412* | *5952* | *3190* | *+8.7%* |
-| `cas_main.c` | 794 | 439 | 1004 | 323 | +7.6% |
-| `cas_combat.c` | 1283 | 243 | 1460 | 239 | +11.3% |
-| `cas_items.c` | 1004 | 328 | 1191 | 296 | +11.6% |
-| `cas_king.c` | 573 | 860 | 730 | 848 | +10.1% |
-| *cas* | *3654* | *1870* | *4385* | *1706* | *+10.3%* |
-| `dng_main.c` | 745 | 376 | 897 | 319 | +8.5% |
-| `dng_view.c` | 1915 | 287 | 1880 | 266 | -2.5% |
+| `engine_popups.c` | 1059 | 292 | 1487 | 70 | +15.2% |
+| `engine_text.c` | 746 | 19 | 888 | 0 | +16.1% |
+| *miu1* | *2152* | *4437* | *2828* | *4160* | *+6.1%* |
+| `out_main.c` | 683 | 94 | 1146 | 0 | +47.5% |
+| `out_combat.c` | 858 | 295 | 1323 | 54 | +19.4% |
+| `out_places.c` | 793 | 1034 | 1386 | 639 | +10.8% |
+| `out_world.c` | 1220 | 207 | 1793 | 130 | +34.8% |
+| *out* | *3554* | *1630* | *5648* | *823* | *+24.8%* |
+| `twn_main.c` | 709 | 247 | 1077 | 76 | +20.6% |
+| `twn_combat.c` | 1140 | 175 | 1467 | 16 | +12.8% |
+| `twn_drop.c` | 929 | 225 | 1133 | 29 | +0.7% |
+| `twn_shops.c` | 426 | 1282 | 761 | 1091 | +8.4% |
+| `twn_buy.c` | 786 | 218 | 841 | 96 | -6.7% |
+| `twn_sell.c` | 499 | 206 | 611 | 0 | -13.3% |
+| `twn_pub.c` | 506 | 1059 | 1667 | 7 | +7.0% |
+| *twn* | *4995* | *3412* | *7557* | *1315* | *+5.5%* |
+| `cas_main.c` | 794 | 439 | 1220 | 94 | +6.6% |
+| `cas_combat.c` | 1283 | 243 | 1590 | 52 | +7.6% |
+| `cas_items.c` | 1004 | 328 | 1385 | 34 | +6.5% |
+| `cas_king.c` | 573 | 860 | 1461 | 8 | +2.5% |
+| *cas* | *3654* | *1870* | *5656* | *188* | *+5.8%* |
+| `dng_main.c` | 745 | 376 | 1083 | 70 | +2.9% |
+| `dng_view.c` | 1915 | 287 | 1894 | 194 | -5.2% |
 | `dng_gen.c` | 360 | 187 | 442 | 185 | +14.6% |
-| `dng_combat.c` | 1570 | 514 | 1920 | 483 | +15.3% |
-| `dng_monsters.c` | 1072 | 130 | 1199 | 116 | +9.4% |
+| `dng_combat.c` | 1570 | 514 | 2160 | 113 | +9.1% |
+| `dng_monsters.c` | 1072 | 130 | 1278 | 1 | +6.4% |
 | `dng_shape.c` | 159 | 2568 | 176 | 2567 | +0.6% |
-| *dng* | *5821* | *4062* | *6514* | *3936* | *+5.7%* |
-| `spa_main.c` | 1082 | 729 | 1434 | 669 | +16.1% |
-| `spa_flight.c` | 1278 | 366 | 1605 | 276 | +14.4% |
-| `spa_combat.c` | 1248 | 235 | 1326 | 233 | +5.1% |
+| *dng* | *5821* | *4062* | *7033* | *3130* | *+2.8%* |
+| `spa_main.c` | 1082 | 729 | 1909 | 130 | +12.6% |
+| `spa_flight.c` | 1278 | 366 | 1697 | 136 | +11.5% |
+| `spa_combat.c` | 1248 | 235 | 1508 | 0 | +1.7% |
 | `spa_draw.c` | 1299 | 3693 | 1375 | 3669 | +1.0% |
-| *spa* | *4907* | *5023* | *5740* | *4847* | *+6.6%* |
-| `gen_main.c` | 1150 | 933 | 1582 | 911 | +19.7% |
-| `gen_format.c` | 1107 | 1298 | 1322 | 1281 | +8.2% |
+| *spa* | *4907* | *5023* | *6489* | *3935* | *+5.0%* |
+| `gen_main.c` | 1150 | 933 | 2201 | 146 | +12.7% |
+| `gen_format.c` | 1107 | 1298 | 1502 | 1049 | +6.1% |
 | `gen_image.c` | 0 | 3289 | 0 | 3328 | +1.2% |
 | `gen_rwts.c` | 1028 | 54 | 996 | 24 | -5.7% |
-| *gen* | *3285* | *5574* | *3900* | *5544* | *+6.6%* |
-| `tm_main.c` | 404 | 874 | 554 | 820 | +7.5% |
+| *gen* | *3285* | *5574* | *4699* | *4547* | *+4.4%* |
+| `tm_main.c` | 404 | 874 | 1326 | 0 | +3.8% |
 | `tm_math.c` | 370 | 12 | 375 | 0 | -1.8% |
-| `tm_attack.c` | 700 | 171 | 883 | 170 | +20.9% |
-| `tm_spells.c` | 706 | 386 | 780 | 371 | +5.4% |
-| `tm_mondain.c` | 953 | 310 | 996 | 294 | +2.1% |
+| `tm_attack.c` | 700 | 171 | 961 | 43 | +15.3% |
+| `tm_spells.c` | 706 | 386 | 1053 | 8 | -2.8% |
+| `tm_mondain.c` | 953 | 310 | 1227 | 0 | -2.9% |
 | `tm_cells.c` | 686 | 312 | 691 | 281 | -2.6% |
 | `tm_render.c` | 1046 | 1193 | 1151 | 1121 | +1.5% |
-| *tm* | *4865* | *3258* | *5430* | *3057* | *+4.5%* |
-| **Total** | **38733** | **47297** | **46635** | **46327** | **+8.1%** |
+| *tm* | *4865* | *3258* | *6784* | *1453* | *+1.4%* |
+| **Total** | **38733** | **47297** | **53597** | **37657** | **+6.1%** |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which
 exist so that separately assembled programs can call them, routines
 that nothing calls, and padding. They come to 413 bytes of code and
 569 of data, and `sizes.txt` gives the reason for each. The runtime
-library's helpers that a link adds, such as `mul16` and
-`bin16_to_bcd`, are outside the units and so outside the table.
+library's helpers that a link adds, such as `mul16`, `bin16_to_bcd`,
+and the 55 bytes of `inline_str_arg` and `inline_str_ret` that read
+the text after a `JSR`, are outside the units and so outside the
+table.
 
-The C's tables are the original's, so the data columns nearly agree,
-and the code is where the C is larger. The largest differences are in
+The C's tables are the original's, so the data columns differ mostly
+by the text after each `JSR`, which counts as code in the C's objects.
+The rest of the difference is in the code. The largest differences are in
 OUT and U1.INTRO. The original saves code with techniques the C doesn't copy: operands
 patched in place, routines with two entry points, dispatch through
-tables of addresses, and arguments placed in the bytes after a `JSR`.
+tables of addresses, and arguments other than text placed in the bytes
+after a `JSR`.
 The rest comes from code the compiler could write better, such as
 arithmetic redone on every pass of a loop, a signed byte widened to 16
 bits for a comparison with zero, and a `switch` case that does nothing

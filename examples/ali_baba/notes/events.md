@@ -121,7 +121,7 @@ None.
    ```
 
    gives `LDY #$0D; LDA (ENTITY_PTR),Y; SEC; SBC W; INY; LDA
-   (ENTITY_PTR),Y; SBC W+1` (docs/optimizations/pointer_self_store.md),
+   (ENTITY_PTR),Y; SBC W+1`,
    where `CMP W` in place of `SEC; SBC W` does, 1 byte fewer.
 
 2. `(int16_t)w <= 0` right after a store to `w` copies both bytes to

@@ -87,7 +87,7 @@ No bug was hit. These cost bytes against the original:
 
 2. **`(space + 1) / 2`, with `space` a `uint8_t`, adds 1 before it
    halves.** The add's carry is the sum's ninth bit, so `CLC; ADC #1;
-   ROR` computes the quotient (docs/optimizations/carry_halve.md),
+   ROR` computes the quotient,
    where the original's `LSR; ADC TEXT_COL` takes in the rounding as
    the carry, which is the same sum. print_centered_plus_col is 30
    bytes, against the original's 19.

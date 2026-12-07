@@ -1,7 +1,6 @@
 # cpp/src/rtlib/CLAUDE.md
 
-[README.md](README.md) describes the runtime library. This file holds
-what has to change together when a helper changes.
+This file holds what has to change together when a helper changes.
 
 - Check a change to a helper in the simulator first
   (cpp/tests/test_runtime_helpers_sim.cpp,

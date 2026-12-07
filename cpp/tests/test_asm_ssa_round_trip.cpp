@@ -761,14 +761,14 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "{\"args\": [], \"kwargs\": {}}",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
-      "  Call(\"some_helper\" [] [])\n"
+      "  Call(\"some_helper\" [] [] None)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "  Return(false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
-      "  Call(\"some_helper\" [] [])\n"
+      "  Call(\"some_helper\" [] [] None)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "  Return(false false false)\n"
@@ -846,12 +846,12 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Data(\"__zpabi_f__p_0\" 0) false)\n"
-      "  Call(\"f\" [] [])\n"
+      "  Call(\"f\" [] [] None)\n"
       "  Return(false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Data(\"__zpabi_f__p_0\" 0) false)\n"
-      "  Call(\"f\" [] [])\n"
+      "  Call(\"f\" [] [] None)\n"
       "  Return(false false false)\n"
       "])\n",
       "");
@@ -922,14 +922,14 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  AllocateStack(1)\n"
       "  Mov(Pseudo(\"%p\" 0) Stack(1) false)\n"
-      "  Call(\"f\" [] [])\n"
+      "  Call(\"f\" [] [] None)\n"
       "  Return(false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  AllocateStack(1)\n"
       "  Mov(Pseudo(\"%p\" 0) Stack(1) false)\n"
-      "  Call(\"f\" [] [])\n"
+      "  Call(\"f\" [] [] None)\n"
       "  Return(false false false)\n"
       "])\n",
       "");

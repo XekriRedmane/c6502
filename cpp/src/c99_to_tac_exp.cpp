@@ -7,6 +7,7 @@
 #include "builtin_functions.h"
 #include "c99_to_tac_translator.h"
 #include "errors.h"
+#include "passes/inline_string.h"
 
 namespace c6502::c99_to_tac {
 
@@ -424,9 +425,27 @@ std::optional<Val> Translator::translate_call(bool hw, const std::optional<Type>
   if (hw && ptr) {
     throw CompileError("RecursionSaveError", kSaveThroughPointer);
   }
+  // The string literal at an inline-string parameter is passed as its
+  // array itself, `Var(str@N)`, which no other argument can be, so that
+  // `tac_to_asm` finds its bytes and the TAC interpreter passes its
+  // address (passes/inline_string.h).
+  std::optional<std::size_t> inline_index;
+  if (name != nullptr && !ptr) {
+    if (const std::size_t* i = inline_params.find(*name)) {
+      inline_index = *i;
+    }
+  }
   std::vector<Val> arg_vals;
-  for (const Exp& a : args) {
-    arg_vals.push_back(translate_value(a, instrs));
+  for (std::size_t k = 0; k < args.size(); ++k) {
+    std::optional<std::string> lit;
+    if (inline_index && k == *inline_index) {
+      lit = passes::inline_string::literal_argument(args[k]);
+    }
+    if (lit) {
+      arg_vals.push_back(tac::Var{.name = *lit});
+    } else {
+      arg_vals.push_back(translate_value(args[k], instrs));
+    }
   }
   // A `void` callee gives no value, so the call has no destination and
   // its asm lowering skips the capture of the return value.

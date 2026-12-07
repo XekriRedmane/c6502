@@ -422,8 +422,8 @@ f14:
    STA   __zpabi_mix__v_0
    LDA   __local_f14__1
    JSR   fin0@run2
-   LDX   __local_f14__2
    LDA   g1
+   LDX   __local_f14__2
    STA   ga3,X
    LDA   __local_f14__l15
    ORA   #$81

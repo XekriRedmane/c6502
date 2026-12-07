@@ -68,6 +68,7 @@
 #include "asm_emit.h"
 #include "binutils/opcodes.h"
 #include "errors.h"
+#include "passes/inline_string.h"
 #include "passes/recursion_saves.h"
 #include "passes/runtime_layout.h"
 #include "passes/zp_globals.h"
@@ -171,6 +172,14 @@ LinkMetadata merge(const std::vector<LinkMetadata>& metas) {
       const auto check = [&](std::size_t param_bytes, const Arrivals& theirs, bool carry,
                              bool nz) {
         if (param_bytes == e.params.size() && theirs != arrivals(e)) {
+          const auto takes_string = [](const Arrivals& a) {
+            return std::any_of(a.begin(), a.end(), [](const auto& byte) {
+              return byte.first == inline_string::kInlineStringRegister;
+            });
+          };
+          if (takes_string(theirs) != takes_string(arrivals(e))) {
+            link_error(inline_string_conflict(e.name));
+          }
           link_error("the units declare `" + e.name +
                      "` with different parameters in registers or at zero-page addresses; "
                      "every declaration has to give the same calling convention");
@@ -232,6 +241,13 @@ std::string nz_conflict(std::string_view name) {
          "zero-page address for a parameter, so a unit that takes its address, one that can't "
          "give it zp_abi, or one whose declaration names a register sees it differently from "
          "the others";
+}
+
+std::string inline_string_conflict(std::string_view name) {
+  return "`" + std::string(name) +
+         "` takes an `[[c6502::inline_string]]` parameter in one unit and not in another; a "
+         "caller that sees the attribute places the string after its JSR, and one that doesn't "
+         "passes a pointer, so every declaration has to agree";
 }
 
 std::string carry_conflict(std::string_view name) {
@@ -764,6 +780,13 @@ void bind_extern_params(const LinkMetadata& merged, const std::vector<ExternMeta
       link_error("`" + e.name + "` is declared with " + std::to_string(e.params.size()) +
                  " zp_abi parameter byte(s) in one unit and has " +
                  std::to_string(params.size()) + " where it's defined");
+    }
+    const auto has_string = [](const std::vector<std::string>& rs) {
+      return std::find(rs.begin(), rs.end(), std::string(inline_string::kInlineStringRegister)) !=
+             rs.end();
+    };
+    if (has_string(e.param_regs) != has_string(canon_regs)) {
+      link_error(inline_string_conflict(e.name));
     }
     if (regs(e.param_regs, e.params.size()) != canon_regs) {
       link_error("`" + e.name +

@@ -7,6 +7,15 @@ struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 67;
 int g1 = 193;
 unsigned int g2 = 67;
+int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+    int t = k;
+    while (*s) t = t * 3 + (unsigned char)*s++;
+    return t;
+}
+int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+    g0 += k;
+    return ssum(s, k);
+}
 int rec(int d, int x) {
     unsigned char a = (unsigned char)(x * 7);
     long b = (long)x * 3;
@@ -14,25 +23,29 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-int f4(unsigned long p0) {
+int f4(const char *ps [[c6502::inline_string]], unsigned long p0) {
     unsigned int l0 = ((((p0) + (g1))) < (g2));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     l0 += rec(3, (int)(((p0) ^ (g2))));
     return g0;
 }
-struct s4 f3(unsigned char p0, signed char p1, unsigned int p2, unsigned char py) {
+struct s4 f3(const char *ps [[c6502::inline_string]], unsigned char p0, signed char p1, unsigned int p2, unsigned char py) {
     long l0 = ((((1000) | (g0))) >= (((g2) - (0))));
     unsigned _BitInt(35) l1 = g1;
     int l2 = ((((g1) >> ((g1) & 7))) >= (((p0) < (255))));
     long l3 = ((((g1) >= (l1))) * (((p2) - (p2))));
     l0 += py + (((g2) & (g2)));
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return (struct s4){(unsigned char)((((~0)) % ((p2) | 1))), (int)((((-p1)) && (((l1) / ((l3) | 1)))))};
 }
 bool f2(unsigned int p0, register int p1, unsigned long p2) {
     unsigned _BitInt(59) l0 = ((unsigned long)(((g2) || (7))));
+    l0 += ssum("\x7F\x05x", (unsigned char)(2)) ^ sfwd((unsigned char)(p2), "ab cd ef gh");
     return ((((32767) * (l0))) >> ((l0) & 7));
 }
 int f1(void) {
     long l0 = ((g0) | (((g1) == (32767))));
+    l0 += ssum("\x7F\x05x", (unsigned char)(l0)) ^ sfwd((unsigned char)(((l0) < (g1))), "HELLO");
     l0 += rec(3, (int)((!l0)));
     return ((((l0) << ((7) & 7))) | (((signed char)(g0))));
 }

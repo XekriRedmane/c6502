@@ -1,0 +1,6 @@
+# Byte loads through a pointer
+
+- A byte `Load(p)` and an `IndirectIndexedLoad(p, 0)` read the same byte but lower differently. `translate_load` emits an `Indirect{0}` operand, and `translate_indirect_indexed_load` emits `LDY #0` and `IndirectY`, so the asm passes schedule and pair the two forms differently. On 6 Dec 2026, rewriting every byte `Load(p)` as `IndirectIndexedLoad(p, 0)` in `recognize_indirect_indexed` made the golden programs 105 bytes longer in all, with 52 of them smaller and 9 larger, arrow.c 128 bytes longer, and classify_params.c 106 bytes longer. The rewrite was dropped. Only a load or store through a `Copy` of a pointer that SSA didn't rename becomes `(p),Y` with Y = 0 (`through_copy`).
+- Folding `p + 0` to a `Copy` turned `p[0]` into a plain `Load(p)`, which CSE then merged with an earlier `*p`. Merging two loads keeps the byte in a zero-page temporary, `STA t` and then `ADC t`, which is 2 bytes longer than reading it again with `ADC (p),Y`. Ali Baba's `display_message` in text.c grew that way. A pass that gives CSE more loads to merge can make the games a few bytes longer in this way.
+
+Related: [[codebase/golden-and-frozen-checks]], [[codebase/compile-command]], [[codebase/game-machines]]

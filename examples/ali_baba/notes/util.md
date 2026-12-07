@@ -125,8 +125,8 @@ These don't stop the unit from compiling. Each costs bytes.
    }
    ```
 
-   f shifts A in its loop, `CPX #0; BEQ; LSR A; DEX; BNE`
-   (docs/optimizations/shift_in_a.md), but random_in_range's loops
+   f shifts A in its loop, `CPX #0; BEQ; LSR A; DEX; BNE`,
+   but random_in_range's loops
    shift bytes that aren't loaded again right after the loop, and
    they shift memory. g copies `limit` and a 0 into a 16-bit temporary
    on each pass, shifts both bytes, and compares with `SEC; SBC #$40;

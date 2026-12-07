@@ -27,12 +27,13 @@ static union u2 f3(int * pp) {
     *pp += (int)(((1) && (g0)));
     return (union u2){(int)((*pp))};
 }
-static struct s4 f2(void) {
+static struct s4 f2(const char *ps [[c6502::inline_string]]) {
     unsigned int l0 = ((g0) > (((1) + (g0))));
     _BitInt(33) l1 = ((((0) == (g0))) - (((l0) - (l0))));
     _BitInt(33) l2 = ((g0) || (((l0) + (g0))));
     unsigned char l3 = g0;
     register unsigned char ry = (unsigned char)(l0);
+    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     int box4 = (int)(l0);
     l2 ^= f4(&box4, ((32767) >> ((g0) & 7)));
     l2 += box4;

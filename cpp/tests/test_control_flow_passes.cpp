@@ -224,9 +224,6 @@ TEST_CASE("cross_jump shares the instructions before two jumps") {
 }
 
 TEST_CASE("join_sink moves the store each arm of an if chain ends with to the join") {
-  // The shape of `pick` in round 4's analysis: two arms jump to labels
-  // that sit together, and the third falls into them. Each arm's
-  // `LDA #k; STA s` is one move until `asm_emit`, which keeps its load.
   const auto in = function(R"(
     Branch(MI ".a") Branch(CS ".b") Label(".a") Mov(Imm(255) Data("s" 0) false)
     Jump(".end2" []) Label(".b") Branch(EQ ".c") Mov(Imm(1) Data("s" 0) false)
@@ -241,8 +238,6 @@ TEST_CASE("join_sink moves the store each arm of an if chain ends with to the jo
 }
 
 TEST_CASE("join_sink sends the ways in without the store past it") {
-  // The branch and the jump that stores X keep their own instructions
-  // and go to a label after the moved store.
   const auto in = function(R"(
     Mov(Reg(A) Data("s" 0) false) Branch(EQ ".end") Branch(MI ".x")
     Mov(Reg(A) Data("s" 0) false) Jump(".end" []) Label(".x") Mov(Reg(X) Data("s" 0) false)
@@ -264,7 +259,7 @@ TEST_CASE("join_sink leaves a join it can't move a copy into") {
     CHECK(dump(apply_join_sink(in)) == dump(in));
   }
   SUBCASE("the join is the function's start") {
-    // The callers come in at `.loop` without storing A.
+    // Callers enter at `.loop` without the `STA s` that both jumps share.
     const auto in = function(R"(
       Label(".loop") Branch(EQ ".x") Mov(Imm(1) Data("s" 0) false) Jump(".loop" [])
       Label(".x") Mov(Imm(2) Data("s" 0) false) Jump(".loop" []))");

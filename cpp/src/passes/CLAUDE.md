@@ -42,7 +42,7 @@ doesn't show.
 - `join_sink` runs after the last peephole fixed point. Run in the
   sweep, it moved a loop's `STA i` into the block that tests `i`, so
   `branch_value_thread` no longer sent the loop's entry past the test,
-  and every entry paid a `CMP` and a branch (`draw_sprite` in
+  and every entry ran a `CMP` and a branch (`draw_sprite` in
   examples/lode_runner/sprites.c).
 
 ## Invariants that no check enforces

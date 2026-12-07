@@ -9,8 +9,6 @@
 namespace c6502::suite {
 
 TEST_CASE("join_sink sim: an if chain stores its local once, at the join") {
-  // `pick` from round 4's analysis of Ultima I. Each arm loads its
-  // constant and goes to the join, which stores it.
   const char* src = R"c(
 #include <stdint.h>
 uint8_t out[4];

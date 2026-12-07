@@ -42,8 +42,8 @@ std::optional<ir::Mov> load_half(const ir::Type_instruction& ins) {
   return ir::Mov{.src = mov->src, .dst = ir::Reg{.reg = ir::A{}}};
 }
 
-// Returns the instruction that ends the way in at `w`, when it can
-// move: the instruction before `w`, or the store half of it.
+// Returns the instruction before the way in at `w`, or its store half
+// when `load_half` splits it, or nothing when the instruction can't move.
 std::optional<ir::Type_instruction> copy_before(const Instructions& instrs, std::size_t w) {
   if (w == 0 || !movable(instrs[w - 1])) {
     return std::nullopt;
@@ -57,8 +57,8 @@ std::optional<ir::Type_instruction> copy_before(const Instructions& instrs, std:
 bool sink_one(ir::Function& fn, asdl::Int& counter) {
   Instructions& instrs = fn.instructions;
   const redundant_compare::LabelRefs refs = redundant_compare::refs_with_tables(instrs);
-  // A join at the function's start is reached by its callers too, and
-  // they can't skip a moved instruction, so the search starts after it.
+  // Callers also enter at the labels that start a function, and they
+  // would then run the moved instruction, so the search skips those labels.
   for (std::size_t i = 1; i < instrs.size(); ++i) {
     if (!isa<ir::Label>(instrs[i]) || isa<ir::Label>(instrs[i - 1])) {
       continue;
@@ -92,9 +92,10 @@ bool sink_one(ir::Function& fn, asdl::Int& counter) {
     if (skip) {
       continue;
     }
-    // The fall-through can't skip a moved instruction, so its copy is
-    // the one that moves. Without one, the copy most of the jumps share
-    // does.
+    // The fall-through has no target that could go past the moved
+    // instruction, so the instruction before the labels is the one that
+    // moves. Without a fall-through, the instruction that the most `JMP`s
+    // share moves.
     const bool falls = falls_through(instrs[i - 1]);
     std::optional<ir::Type_instruction> pick;
     if (falls) {

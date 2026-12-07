@@ -170,21 +170,21 @@ Instructions drop_dead_stubs(Instructions instrs) {
   return out;
 }
 
-// `apply_y_peephole` has no value of Y, after a label, a `JSR`, or a
-// `TAY`.
+// `apply_y_peephole` holds no value of Y, as after a label, a `JSR`, or
+// a `TAY`.
 struct YFree {
   bool operator==(const YFree&) const = default;
 };
 
-// `apply_y_peephole` has a value of Y that the walk here doesn't follow,
-// after the `LDY #off` of an operand's setup.
+// `apply_y_peephole` may hold a value of Y that `known_states` doesn't
+// follow, as after the `LDY #off` of an operand's setup.
 struct YOpaque {
   bool operator==(const YOpaque&) const = default;
 };
 
-// What `apply_y_peephole` has recorded of Y in the emitted text, which
-// decides whether it drops an `LDY #k`: a value from 0 to 255, or one of
-// the two cases above.
+// What `apply_y_peephole` has recorded of Y in the emitted text, as a
+// value from 0 to 255, `YFree`, or `YOpaque`. `apply_y_peephole` drops
+// an `LDY #k` only when the record holds k.
 using YRecord = std::variant<int, YFree, YOpaque>;
 
 // What the flags N, Z, C, and V hold before an instruction, each empty
@@ -239,7 +239,7 @@ bool plain_operand(const ir::Type_operand& op) {
 }
 
 // Returns the byte that `ins` loads when it is a `Mov` of an immediate,
-// and the `Mov`'s destination.
+// and the `Mov`'s destination, or none for any other instruction.
 std::optional<std::pair<int, const ir::Type_operand*>> immediate_load(
     const ir::Type_instruction& ins) {
   const auto* mov = as<ir::Mov>(ins);
@@ -261,9 +261,10 @@ const ir::Type_operand* step_operand(const ir::Type_instruction& ins) {
   return nullptr;
 }
 
-// Returns whether `ins` increments or decrements a plain operand, which
-// is written with `INC`, `DEC`, or a register's step, and not with an
-// `ADC` or a `SBC`.
+// Returns whether `ins` increments or decrements a plain operand. Such a
+// step is written with `INC`, `DEC`, or a register's step, which leave C
+// and V. A step of any other operand may be written with an `ADC` or a
+// `SBC`.
 bool plain_step(const ir::Type_instruction& ins) {
   const ir::Type_operand* dst = step_operand(ins);
   return dst != nullptr && plain_operand(*dst);
@@ -323,8 +324,7 @@ std::pair<std::optional<bool>, std::optional<bool>> nz_after(const Known& k,
   return {std::nullopt, std::nullopt};
 }
 
-// Returns C after `ins`, given `c` before it. `INC`, `DEC`, and the
-// transfers leave it.
+// Returns C after `ins`, given `c` before it.
 std::optional<bool> c_after(std::optional<bool> c, const ir::Type_instruction& ins) {
   if (isa<ir::SetCarry>(ins)) {
     return true;
@@ -340,7 +340,7 @@ std::optional<bool> c_after(std::optional<bool> c, const ir::Type_instruction& i
 }
 
 // Returns V after `ins`, given `v` before it. Only `ADC`, `SBC`, `BIT`,
-// `CLV`, and code that calls out change it.
+// `CLV`, and code that calls out change V.
 std::optional<bool> v_after(std::optional<bool> v, const ir::Type_instruction& ins) {
   if (plain_step(ins) || plain_shift(ins) ||
       isa<ir::Mov, ir::And, ir::Or, ir::Xor, ir::Compare, ir::SetCarry, ir::ClearCarry,
@@ -509,8 +509,9 @@ std::optional<ir::Type_condition> always_taken(const Known& k) {
 // from A leaves the state of an instruction the walk reaches as it was,
 // and so does any way into an instruction that already has them from
 // something else. An instruction the walk doesn't reach must stay
-// unreached, since the code there was never checked: a frame's `Ret`
-// or a tail call of a function without the promise would then fail.
+// unreached, because its code was never checked, and a `Ret` whose
+// frame teardown doesn't end with `PLA` or a tail call of a function
+// without the promise there would make `check_nz_returns` throw.
 bool keeps_nz_walks(const NzStates& nz, std::size_t k) {
   if (k + 1 >= nz.size()) {
     return true;

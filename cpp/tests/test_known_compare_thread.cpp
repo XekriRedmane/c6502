@@ -63,10 +63,10 @@ TEST_CASE("tac_thread_known_compares: a loop that only its own back edge reaches
 }
 
 TEST_CASE("tac_thread_known_compares: a block that kept dead code jumps to stays") {
-  // The `Jump(".b")` after `Jump(".end")` is dead, but it has no label,
-  // so the pass leaves it, and `.b`, which only it names, stays too.
-  // Dropping `.b` left a jump to a missing label (YARPGen seed 96027
-  // under C6502_CHECK_IR=1).
+  // The `Jump(".b")` after `Jump(".end")` is dead, but no label starts
+  // it, so the pass leaves it, and `.b`, which only it names, stays too.
+  // Dropping `.b` would leave a jump to a missing label, which
+  // C6502_CHECK_IR=1 reported for YARPGen seed 96027.
   const std::string fn =
       "Function(\"f\" true [] [\n"
       "  Jump(\".end\")\n"

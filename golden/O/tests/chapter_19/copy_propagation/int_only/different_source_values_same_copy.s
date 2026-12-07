@@ -33,8 +33,8 @@ __zpabi_callee__b_7	EQU	$97
 ; def target params=__zpabi_target__flag_0,__zpabi_target__flag_1,__zpabi_target__flag_2,__zpabi_target__flag_3,__zpabi_target__flag_4,__zpabi_target__flag_5,__zpabi_target__flag_6,__zpabi_target__flag_7 locals= indirect=false in_cycle=false
 ; call main -> target
 ; call target -> callee
+; item target section=.text local=false zero=false into=callee
 ; item callee section=.text local=false zero=false
-; item target section=.text local=false zero=false
 ; item target@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item main@run1 section=.text local=true zero=false
@@ -42,36 +42,6 @@ __zpabi_callee__b_7	EQU	$97
 ; item @4.y section=.bss local=true zero=true
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
-
-callee:
-   SUBROUTINE
-
-   LDA   __zpabi_callee__a_0
-   CLC
-   ADC   __zpabi_callee__b_0
-   STA   HARGS+16
-   LDA   __zpabi_callee__a_1
-   ADC   __zpabi_callee__b_1
-   STA   HARGS+17
-   LDA   __zpabi_callee__a_2
-   ADC   __zpabi_callee__b_2
-   STA   HARGS+18
-   LDA   __zpabi_callee__a_3
-   ADC   __zpabi_callee__b_3
-   STA   HARGS+19
-   LDA   __zpabi_callee__a_4
-   ADC   __zpabi_callee__b_4
-   STA   HARGS+20
-   LDA   __zpabi_callee__a_5
-   ADC   __zpabi_callee__b_5
-   STA   HARGS+21
-   LDA   __zpabi_callee__a_6
-   ADC   __zpabi_callee__b_6
-   STA   HARGS+22
-   LDA   __zpabi_callee__a_7
-   ADC   __zpabi_callee__b_7
-   STA   HARGS+23
-   RTS
 
 target:
    SUBROUTINE
@@ -111,7 +81,36 @@ target:
    STA   __zpabi_callee__b_5
    STA   __zpabi_callee__b_6
    STA   __zpabi_callee__b_7
-   JMP   callee
+
+callee:
+   SUBROUTINE
+
+   LDA   __zpabi_callee__a_0
+   CLC
+   ADC   __zpabi_callee__b_0
+   STA   HARGS+16
+   LDA   __zpabi_callee__a_1
+   ADC   __zpabi_callee__b_1
+   STA   HARGS+17
+   LDA   __zpabi_callee__a_2
+   ADC   __zpabi_callee__b_2
+   STA   HARGS+18
+   LDA   __zpabi_callee__a_3
+   ADC   __zpabi_callee__b_3
+   STA   HARGS+19
+   LDA   __zpabi_callee__a_4
+   ADC   __zpabi_callee__b_4
+   STA   HARGS+20
+   LDA   __zpabi_callee__a_5
+   ADC   __zpabi_callee__b_5
+   STA   HARGS+21
+   LDA   __zpabi_callee__a_6
+   ADC   __zpabi_callee__b_6
+   STA   HARGS+22
+   LDA   __zpabi_callee__a_7
+   ADC   __zpabi_callee__b_7
+   STA   HARGS+23
+   RTS
 
 target@run0:
    SUBROUTINE

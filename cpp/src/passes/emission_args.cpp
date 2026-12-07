@@ -151,12 +151,14 @@ LinkMetadata link_metadata(const Value& v) {
   meta.hargs_need = optional_int(field(f, "hargs_need"));
   for (const auto& it : items_of(field(f, "items"))) {
     const Value& itf = fields_of(it);
+    const Value* into = itf.get("into");
     meta.items.push_back(ItemMeta{
         .name = field(itf, "name").string,
         .section = field(itf, "section").string,
         .local = field(itf, "local").boolean,
         .zero = field(itf, "zero").boolean,
         .merge = field(itf, "merge").boolean,
+        .into = into != nullptr ? std::optional(into->string) : std::nullopt,
     });
   }
   for (const auto& s : items_of(field(f, "shares"))) {
@@ -183,7 +185,8 @@ std::string items_json(const std::vector<ItemMeta>& items) {
     out += R"({"object": "passes.zp_link_metadata.ItemMeta", "fields": {"name": )" +
            json_quote(it.name) + R"(, "section": )" + json_quote(it.section) +
            R"(, "local": )" + bool_json(it.local) + R"(, "zero": )" + bool_json(it.zero) +
-           R"(, "merge": )" + bool_json(it.merge) + "}}";
+           R"(, "merge": )" + bool_json(it.merge) +
+           (it.into ? R"(, "into": )" + json_quote(*it.into) : std::string()) + "}}";
   }
   return out + "]";
 }

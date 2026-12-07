@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <map>
+#include <memory>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -13,6 +14,10 @@
 #include "passes/optimization/var_visit.h"
 #include "passes/type_checking.h"
 #include "tac_ast.h"
+
+namespace c6502::passes::value_range {
+class Guards;
+}
 
 namespace c6502::passes::framework {
 
@@ -211,6 +216,8 @@ struct RuleEnv {
   std::map<std::string, std::size_t, std::less<>> def_idx;
   const Instrs* instructions = nullptr;
   std::optional<NameSet> observable;
+  // The ranges the jumps prove (`value_range::guards_of`).
+  std::shared_ptr<value_range::Guards> guards;
 
   // Returns the instruction that defines `v` when it is a Var, or null.
   const tac_ast::Type_instruction* def_of(const tac_ast::Type_val& v) const;

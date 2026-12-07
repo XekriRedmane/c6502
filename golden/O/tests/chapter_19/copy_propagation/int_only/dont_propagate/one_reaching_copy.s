@@ -11,18 +11,11 @@ __local_target__x	EQU	$82
 ; def three params= locals= indirect=false in_cycle=false
 ; call main -> target
 ; call target -> three
+; item target section=.text local=false zero=false into=three
 ; item three section=.text local=false zero=false
-; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-three:
-   SUBROUTINE
-
-   LDX   #$00
-   LDA   #$03
-   RTS
 
 target:
    SUBROUTINE
@@ -34,7 +27,13 @@ target:
    LDX   #$00
    RTS
 .if_else@1:
-   JMP   three
+
+three:
+   SUBROUTINE
+
+   LDX   #$00
+   LDA   #$03
+   RTS
 
 main:
    SUBROUTINE

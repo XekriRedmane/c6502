@@ -25,31 +25,11 @@ __zpabi_non_zero__d_7	EQU	$87
 ; def non_zero params=__zpabi_non_zero__d_0,__zpabi_non_zero__d_1,__zpabi_non_zero__d_2,__zpabi_non_zero__d_3,__zpabi_non_zero__d_4,__zpabi_non_zero__d_5,__zpabi_non_zero__d_6,__zpabi_non_zero__d_7 locals=__local_non_zero__0 indirect=false in_cycle=false
 ; call main -> multiply_by_large_num
 ; call main -> non_zero
-; item non_zero section=.text local=false zero=false
 ; item multiply_by_large_num section=.text local=false zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=non_zero
+; item non_zero section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
-
-non_zero:
-   SUBROUTINE
-
-   LDA   __zpabi_non_zero__d_0
-   ORA   __zpabi_non_zero__d_1
-   ORA   __zpabi_non_zero__d_2
-   ORA   __zpabi_non_zero__d_3
-   ORA   __zpabi_non_zero__d_4
-   ORA   __zpabi_non_zero__d_5
-   ORA   __zpabi_non_zero__d_6
-   ORA   __zpabi_non_zero__d_7
-   BEQ   .lnot_true@0
-   LDA   #$00
-   BEQ   .lnot_end@1
-.lnot_true@0:
-   LDA   #$01
-.lnot_end@1:
-   LDX   #$00
-   RTS
 
 multiply_by_large_num:
    SUBROUTINE
@@ -143,4 +123,23 @@ main:
    STA   __zpabi_non_zero__d_5
    STA   __zpabi_non_zero__d_6
    STA   __zpabi_non_zero__d_7
-   JMP   non_zero
+
+non_zero:
+   SUBROUTINE
+
+   LDA   __zpabi_non_zero__d_0
+   ORA   __zpabi_non_zero__d_1
+   ORA   __zpabi_non_zero__d_2
+   ORA   __zpabi_non_zero__d_3
+   ORA   __zpabi_non_zero__d_4
+   ORA   __zpabi_non_zero__d_5
+   ORA   __zpabi_non_zero__d_6
+   ORA   __zpabi_non_zero__d_7
+   BEQ   .lnot_true@0
+   LDA   #$00
+   BEQ   .lnot_end@1
+.lnot_true@0:
+   LDA   #$01
+.lnot_end@1:
+   LDX   #$00
+   RTS

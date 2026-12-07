@@ -63,6 +63,9 @@ extern uint8_t park_cnt;
 
 /* ---- out_main.c ------------------------------------------------------- */
 
+/* Starts a lap of the turn loop with the stack empty, which drops the
+ * command that calls it and the world's turn after the command. */
+[[noreturn]] void out_main(void);
 /* Polls the keyboard up to 128 times with key_get_anim(), and returns
  * the first key, or 0 when the turn passed with none. */
 uint8_t key_or_idle(void);
@@ -84,9 +87,9 @@ void census(void);
 /* ---- out_combat.c ----------------------------------------------------- */
 
 void cmd_attack(void);
-/* Returns false when the cast ends the command without the world's
- * turn (an aim at nothing, a failed cast, or a miss). */
-bool cmd_cast(void);
+/* Restarts the turn loop with out_main(), which skips the world's turn,
+ * after an aim at nothing, a failed cast, or a miss. */
+void cmd_cast(void);
 void cmd_fire(void);
 /* Removes the record player.tgt_rec when it's a live monster, and
  * returns whether it did. */

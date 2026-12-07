@@ -40,7 +40,7 @@ __local_test_nested_auto_without_null_byte__nested	EQU	$8E
 ; call main -> test_nested_static_without_null_byte
 ; call test_nested_auto_without_null_byte -> strcmp
 ; call test_nested_static_without_null_byte -> strcmp
-; item test_flat_static_with_null_byte section=.text local=false zero=false
+; item test_flat_static_with_null_byte section=.text local=false zero=false into=test_flat_static_with_null_byte@tail1
 ; item test_flat_static_with_null_byte@tail1 section=.text local=true zero=false
 ; item test_flat_static_with_null_byte@tail0 section=.text local=true zero=false
 ; item test_nested_static_with_null_byte section=.text local=false zero=false
@@ -82,7 +82,6 @@ test_flat_static_with_null_byte:
    BNE   .and_false@0
    JMP   test_flat_static_with_null_byte@tail0
 .and_false@0:
-   JMP   test_flat_static_with_null_byte@tail1
 
 test_flat_static_with_null_byte@tail1:
    SUBROUTINE

@@ -260,6 +260,8 @@ std::string arg_repr(const AttributeArg& arg) {
       return pyrepr::integer(arg.integer.value);
     case AttributeArg::Kind::kString:
       return repr(arg.string);
+    case AttributeArg::Kind::kIdentifier:
+      return arg.spelling;
   }
   return "None";
 }
@@ -777,10 +779,16 @@ std::string register_marker(const std::optional<AttrList>& specs, bool is_regist
           "a `register` parameter arrives in a register, so it can't also have "
           "`[[c6502::inline_string]]`, whose string follows the JSR");
     }
-    if (!arg.is_none()) {
-      throw ParserError("`c6502::inline_string` doesn't take an argument");
+    if (arg.is_none()) {
+      return std::string(passes::inline_string::kInlineStringMarker);
     }
-    return std::string(passes::inline_string::kInlineStringMarker);
+    if (arg.kind == AttributeArg::Kind::kIdentifier && arg.spelling == "self_contained") {
+      return std::string(passes::inline_string::kSelfContainedMarker);
+    }
+    throw ParserError("`c6502::inline_string` takes no argument, or `self_contained`, which "
+                      "requires the form that pulls the return address itself and uses no "
+                      "runtime helper; saw " +
+                      arg_repr(arg));
   }
   if (name == "zeropage") {
     if (is_register) {

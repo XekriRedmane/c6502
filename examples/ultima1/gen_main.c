@@ -22,9 +22,11 @@
     Departures from the original:
 
     - The original's routines fall into one another and jump back to
-      TITLE_REDRAW, CHARGEN, and SAVE_PROMPT. Here gen_entry() loops
-      over the title menu and character generation, and each step is a
-      function that returns what happens next.
+      TITLE_REDRAW, CHARGEN, and SAVE_PROMPT, with nothing on the stack.
+      Here each step is a function, and title_redraw(), chargen(), and
+      save_prompt() reset the stack at their entry, which the original
+      doesn't, so that a call of one from inside another step drops the
+      calls it's made from, as the original's jump does.
     - The entry is gen_entry(), in the section .entry, which gen.ld
       places at $8956, where engine.h declares overlay_entry().
     - LAUNCH_GAME's and CHARGEN's copy loops patch the operands of
@@ -187,13 +189,16 @@ static uint8_t *const GAME_VARS = &MAP_BASE[0][0];
     exit_to_out();
 }
 
-/* Draws the title and its menu, and waits for a choice. Returns when
- * the player picks "Generate new character". "Continue previous game"
- * loads the save into GAME_VARS and calls launch_game() when the save's
- * length is right, and otherwise asks for the player disk and waits for
- * another choice. */
-static void title_redraw(void)
+[[noreturn]] static void chargen(void);
+
+/* Draws the title and its menu, and waits for a choice. "Generate new
+ * character" starts chargen(). "Continue previous game" loads the save
+ * into GAME_VARS and calls launch_game() when the save's length is
+ * right, and otherwise asks for the player disk and waits for another
+ * choice. */
+[[noreturn]] static void title_redraw(void)
 {
+    __c6502_reset_stack();
     win_full();
     ZP_PAGE_TGL = 0;
     ZP_PAGE_XOR = 0;
@@ -212,7 +217,7 @@ static void title_redraw(void)
         uint8_t key = key_wait();
         clear_lines();
         if (key == 'A') {
-            return;
+            chargen();
         }
         if (key != 'B') {
             continue;
@@ -265,9 +270,9 @@ static void editor_draw(void)
  * cursor, down to 10, and returns its point to the pool, and right
  * arrow spends a point to raise it, up to 25. Down arrow and '/' move
  * the cursor down, and up arrow and Return move it up, each wrapping
- * around. Space ends the editor once the pool is empty. Returns true
- * then, and false when the player presses Escape. */
-static bool attr_input(void)
+ * around. Space ends the editor once the pool is empty, and Escape goes
+ * back to the title menu. */
+static void attr_input(void)
 {
     for (;;) {
         editor_draw();
@@ -278,7 +283,7 @@ static bool attr_input(void)
         uint16_t *stat = &player.stats[cursor_idx];
         switch (key) {
         case 0x1B:
-            return false;
+            title_redraw();
         case 0x08:
             if (*stat != 10) {
                 (*stat)--;
@@ -305,7 +310,7 @@ static bool attr_input(void)
             break;
         case ' ':
             if (point_pool == 0) {
-                return true;
+                return;
             }
             beep_huh();
             break;
@@ -479,31 +484,31 @@ static bool save_player(void)
 }
 
 /* Asks whether to save the character, and saves it with save_player()
- * on 'Y'. Returns true when the player answers 'N', to generate the
- * character again, and false once the character is saved. */
-static bool save_prompt(void)
+ * on 'Y'. 'N' generates the character again, and once the character is
+ * saved, the title menu comes back. */
+[[noreturn]] static void save_prompt(void)
 {
+    __c6502_reset_stack();
     for (;;) {
         prompt_line("~ Save this character? (Y-N) ");
         clear_lines();
         uint8_t key = key_wait();
         font_draw(key);
         if (key == 'N') {
-            return true;
+            chargen();
         }
         if (key == 'Y' && save_player()) {
-            return false;
+            title_redraw();
         }
     }
 }
 
 /* Generates a character: resets the player block from PLR_TEMPLATE,
  * runs the attribute editor, asks for the race, sex, class, and name,
- * and offers to save. Returns true to generate another, and false to
- * go back to the title menu, after Escape in the editor or once the
- * character is saved. */
-static bool chargen(void)
+ * and offers to save. */
+[[noreturn]] static void chargen(void)
 {
+    __c6502_reset_stack();
     win_full();
     border_draw();
     msg_at(8, 0, "\x0E Character Generation \x18~");
@@ -522,22 +527,16 @@ static bool chargen(void)
            " and right arrows.  Press space bar~"
            " when finished, or escape key to~"
            " return to main menu.");
-    if (!attr_input()) {
-        return false;
-    }
+    attr_input();
     pick_race();
     pick_sex();
     pick_class();
     pick_name();
-    return save_prompt();
+    save_prompt();
 }
 
 [[noreturn, c6502::section(".entry")]] void gen_entry(void)
 {
     mlib_quiet = 0xFF;
-    for (;;) {
-        title_redraw();
-        while (chargen()) {
-        }
-    }
+    title_redraw();
 }

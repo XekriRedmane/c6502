@@ -26,10 +26,31 @@ __local_check__v0	EQU	$96
 ; def check params=__zpabi_check__v0,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5_0,__zpabi_check__v5_1 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__v2,__local_check__v0 indirect=false in_cycle=false param_regs=A,,,Y,,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
+; item main section=.text local=false zero=false into=check
 ; item check section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$E8
+   STA   __zpabi_check__v1_0
+   LDA   #$22
+   STA   __zpabi_check__v1_1
+   LDA   #$06
+   STA   __zpabi_check__v4_0
+   LDA   #$01
+   STA   __zpabi_check__v5_0
+   LDA   #$00
+   STA   __zpabi_check__v3_0
+   STA   __zpabi_check__v3_1
+   STA   __zpabi_check__v3_2
+   STA   __zpabi_check__v3_3
+   STA   __zpabi_check__v4_1
+   STA   __zpabi_check__v5_1
+   LDY   #$00
+   LDA   #$FF
 
 check:
    SUBROUTINE
@@ -211,57 +232,6 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@14:
-   SEC
-   LDA   #$00
-   LDA   #$00
-   SBC   #$80
-   BCS   .and_false@15
-   LDA   __zpabi_check__v5_0
-   SEC
-   SBC   #$FF
-   STA   __local_check__1
-   LDA   __zpabi_check__v5_1
-   SBC   #$00
-   ORA   __local_check__1
-   BNE   .and_end@16
-.and_false@15:
-.and_end@16:
-   SEC
-   LDA   #$00
-   ROL
-   STA   __local_check__0
-   LDA   #$00
-   BNE   .jcmp_skip@14
-   LDA   __local_check__0
-   CMP   #$01
-   BEQ   .if_end@17
-.jcmp_skip@14:
-   LDA   __local_check__fail_0
-   ORA   #$80
-   STA   __local_check__fail_0
-.if_end@17:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$E8
-   STA   __zpabi_check__v1_0
-   LDA   #$22
-   STA   __zpabi_check__v1_1
-   LDA   #$06
-   STA   __zpabi_check__v4_0
-   LDA   #$01
-   STA   __zpabi_check__v5_0
-   LDA   #$00
-   STA   __zpabi_check__v3_0
-   STA   __zpabi_check__v3_1
-   STA   __zpabi_check__v3_2
-   STA   __zpabi_check__v3_3
-   STA   __zpabi_check__v4_1
-   STA   __zpabi_check__v5_1
-   LDY   #$00
-   LDA   #$FF
-   JMP   check

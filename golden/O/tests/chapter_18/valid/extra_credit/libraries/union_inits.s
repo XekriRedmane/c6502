@@ -2,13 +2,10 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_validate_nested__0	EQU	$80
 __zpabi_strcmp__s2_0	EQU	$80
-__local_validate_nested__1	EQU	$81
 __local_validate_simple__1	EQU	$81
 __local_validate_simple_converted__1	EQU	$81
 __zpabi_strcmp__s2_1	EQU	$81
-__local_validate_nested__2	EQU	$82
 __local_validate_simple__2	EQU	$82
 __local_validate_simple_converted__2	EQU	$82
 __local_validate_simple__3	EQU	$83
@@ -21,25 +18,21 @@ __local_validate_simple__6	EQU	$86
 __local_validate_simple_converted__6	EQU	$86
 __local_validate_simple__7	EQU	$87
 __local_validate_simple_converted__7	EQU	$87
-__local_validate_nested__ptr	EQU	$88
 __local_validate_simple__ptr	EQU	$88
 __local_validate_simple_converted__ptr	EQU	$88
-__local_validate_nested__8	EQU	$89
 __local_validate_simple__8	EQU	$89
 __local_validate_simple_converted__8	EQU	$89
 
 ; @zp-link-meta-begin
-; def validate_nested params=__zpabi_validate_nested__ptr_0,__zpabi_validate_nested__ptr_1 locals=__local_validate_nested__0,__local_validate_nested__1,__local_validate_nested__2,__local_validate_nested__3,__local_validate_nested__4,__local_validate_nested__5,__local_validate_nested__6,__local_validate_nested__7,__local_validate_nested__ptr,__local_validate_nested__8 indirect=false in_cycle=false param_regs=A,X
-; def validate_nested_partial params=__zpabi_validate_nested_partial__ptr_0,__zpabi_validate_nested_partial__ptr_1 locals=__local_validate_nested_partial__0,__local_validate_nested_partial__1,__local_validate_nested_partial__2,__local_validate_nested_partial__3,__local_validate_nested_partial__4,__local_validate_nested_partial__5,__local_validate_nested_partial__6,__local_validate_nested_partial__7,__local_validate_nested_partial__ptr,__local_validate_nested_partial__8 indirect=false in_cycle=false param_regs=A,X
+; def validate_nested params=__zpabi_validate_nested__ptr_0,__zpabi_validate_nested__ptr_1 locals= indirect=false in_cycle=false param_regs=A,X
+; def validate_nested_partial params=__zpabi_validate_nested_partial__ptr_0,__zpabi_validate_nested_partial__ptr_1 locals= indirect=false in_cycle=false param_regs=A,X
 ; def validate_simple params=__zpabi_validate_simple__ptr_0,__zpabi_validate_simple__ptr_1 locals=__local_validate_simple__0,__local_validate_simple__1,__local_validate_simple__2,__local_validate_simple__3,__local_validate_simple__4,__local_validate_simple__5,__local_validate_simple__6,__local_validate_simple__7,__local_validate_simple__ptr,__local_validate_simple__8 indirect=false in_cycle=false param_regs=A,X
 ; def validate_simple_converted params=__zpabi_validate_simple_converted__ptr_0,__zpabi_validate_simple_converted__ptr_1 locals=__local_validate_simple_converted__0,__local_validate_simple_converted__1,__local_validate_simple_converted__2,__local_validate_simple_converted__3,__local_validate_simple_converted__4,__local_validate_simple_converted__5,__local_validate_simple_converted__6,__local_validate_simple_converted__7,__local_validate_simple_converted__ptr,__local_validate_simple_converted__8 indirect=false in_cycle=false param_regs=A,X
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
-; call validate_nested_partial -> strcmp
 ; item validate_simple section=.text local=false zero=false
 ; item validate_simple_converted section=.text local=false zero=false
 ; item validate_nested section=.text local=false zero=false
 ; item validate_nested_partial section=.text local=false zero=false
-; item str@0 section=.rodata local=true zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -166,48 +159,8 @@ validate_simple_converted:
 validate_nested:
    SUBROUTINE
 
-   STA   __local_validate_nested__ptr
-   STX   __local_validate_nested__8
-   LDY   #$03
-   LDA   (__local_validate_nested__ptr),Y
-   BMI   .jcmp_skip@10
-   BPL   .jcmp_skip@10
-.validate_nested@rot@0:
-   EOR   #$80
-   JMP   .jcmp_novf@9
-.validate_nested@rot@1:
-   LDA   (__local_validate_nested__ptr),Y
-   STA   __local_validate_nested__0
-   LDA   #$00
-   CMP   __local_validate_nested__1
-   BNE   .jcmp_skip@10
-   LDA   __local_validate_nested__0
-   CMP   __local_validate_nested__2
-   BEQ   .if_end@1
-.jcmp_skip@10:
    LDX   #$00
    TXA
-   RTS
-.if_end@1:
-   INY
-   BNE   .inc_done@0
-   INX
-.inc_done@0:
-   LDA   __local_validate_nested__2
-   CLC
-   ADC   #$FF
-   STA   __local_validate_nested__2
-   LDA   __local_validate_nested__1
-   ADC   #$FF
-   STA   __local_validate_nested__1
-   CPY   #$09
-   TXA
-   SBC   #$00
-   BVS   .validate_nested@rot@0
-.jcmp_novf@9:
-   BMI   .validate_nested@rot@1
-   LDX   #$00
-   LDA   #$01
    RTS
 
 validate_nested_partial:
@@ -216,6 +169,3 @@ validate_nested_partial:
    LDX   #$00
    TXA
    RTS
-
-str@0:
-   DC.B  $73, $74, $72, $69, $6E, $67, $00

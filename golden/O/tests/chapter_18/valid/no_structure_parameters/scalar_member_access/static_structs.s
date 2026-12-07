@@ -49,12 +49,12 @@ __local_test_static_local_pointer__a_0	EQU	$88
 ; item test_static_local_pointer section=.text local=false zero=false
 ; item test_static_local_pointer@run0 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
-; item f2 section=.text local=false zero=false
+; item test_global_struct section=.text local=false zero=false into=f2
+; item f2 section=.text local=false zero=false into=f2@tail0
 ; item f2@tail0 section=.text local=true zero=false
-; item test_global_struct section=.text local=false zero=false
 ; item f3 section=.text local=false zero=false
+; item test_global_struct_pointer section=.text local=false zero=false into=f4
 ; item f4 section=.text local=false zero=false
-; item test_global_struct_pointer section=.text local=false zero=false
 ; item test_global_struct_pointer@run1 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item main@run3 section=.text local=true zero=false
@@ -166,27 +166,6 @@ f1:
    INC   g+2
    RTS
 
-f2:
-   SUBROUTINE
-
-   LDA   g
-   LDX   #$00
-   JSR   putchar
-   LDA   g+1
-   LDX   #$00
-   JSR   putchar
-   LDA   g+2
-   JMP   f2@tail0
-
-f2@tail0:
-   SUBROUTINE
-
-   LDX   #$00
-   JSR   putchar
-   LDX   #$00
-   LDA   #$0A
-   JMP   putchar
-
 test_global_struct:
    SUBROUTINE
 
@@ -199,7 +178,26 @@ test_global_struct:
    JSR   f1
    JSR   f2
    JSR   f1
-   JMP   f2
+
+f2:
+   SUBROUTINE
+
+   LDA   g
+   LDX   #$00
+   JSR   putchar
+   LDA   g+1
+   LDX   #$00
+   JSR   putchar
+   LDA   g+2
+
+f2@tail0:
+   SUBROUTINE
+
+   LDX   #$00
+   JSR   putchar
+   LDX   #$00
+   LDA   #$0A
+   JMP   putchar
 
 f3:
    SUBROUTINE
@@ -220,21 +218,6 @@ f3:
    ADC   #$01
    STA   (g_ptr),Y
    RTS
-
-f4:
-   SUBROUTINE
-
-   LDY   #$00
-   LDA   (g_ptr),Y
-   LDX   #$00
-   JSR   putchar
-   LDY   #$01
-   LDA   (g_ptr),Y
-   LDX   #$00
-   JSR   putchar
-   LDY   #$02
-   LDA   (g_ptr),Y
-   JMP   f2@tail0
 
 test_global_struct_pointer:
    SUBROUTINE
@@ -261,7 +244,21 @@ test_global_struct_pointer:
    STA   (g_ptr),Y
    JSR   test_global_struct_pointer@run1
    JSR   f3
-   JMP   f4
+
+f4:
+   SUBROUTINE
+
+   LDY   #$00
+   LDA   (g_ptr),Y
+   LDX   #$00
+   JSR   putchar
+   LDY   #$01
+   LDA   (g_ptr),Y
+   LDX   #$00
+   JSR   putchar
+   LDY   #$02
+   LDA   (g_ptr),Y
+   JMP   f2@tail0
 
 test_global_struct_pointer@run1:
    SUBROUTINE

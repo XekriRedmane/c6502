@@ -54,15 +54,14 @@ __local_mix__2	EQU	$A3
 ; call main -> fin0
 ; call main -> fin1
 ; call main -> fin2
+; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0 section=.text local=false zero=false
 ; item fin0@run4 section=.text local=true zero=false
 ; item fin0@run3 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin1@run2 section=.text local=true zero=false
 ; item fin1@run0 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
-; item fin2@run5 section=.text local=true zero=false
 ; item f7 section=.text local=false zero=false
 ; item f15 section=.text local=false zero=false
 ; item f15@run1 section=.text local=true zero=false
@@ -77,31 +76,6 @@ __local_mix__2	EQU	$A3
 ; zp g2 size=2 at=auto def=true init=$80,$00 weight=11
 ; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
-
-mix:
-   SUBROUTINE
-
-   LDA   acc
-   ASL
-   STA   __local_mix__2
-   LDA   acc+1
-   ROL
-   TAY
-   LDA   #$00
-   ROL
-   ORA   __local_mix__2
-   EOR   __zpabi_mix__v_0
-   TAX
-   TYA
-   EOR   __zpabi_mix__v_1
-   TAY
-   TXA
-   EOR   __zpabi_mix__v_2
-   STA   acc
-   TYA
-   EOR   __zpabi_mix__v_3
-   STA   acc+1
-   RTS
 
 fin0:
    SUBROUTINE
@@ -145,7 +119,31 @@ fin0:
    LDA   #$00
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
-   JMP   mix
+
+mix:
+   SUBROUTINE
+
+   LDA   acc
+   ASL
+   STA   __local_mix__2
+   LDA   acc+1
+   ROL
+   TAY
+   LDA   #$00
+   ROL
+   ORA   __local_mix__2
+   EOR   __zpabi_mix__v_0
+   TAX
+   TYA
+   EOR   __zpabi_mix__v_1
+   TAY
+   TXA
+   EOR   __zpabi_mix__v_2
+   STA   acc
+   TYA
+   EOR   __zpabi_mix__v_3
+   STA   acc+1
+   RTS
 
 fin0@run4:
    SUBROUTINE
@@ -215,17 +213,11 @@ fin2:
 .sx_done@7:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
-   JSR   fin2@run5
-   STA   __zpabi_mix__v_1
-   JMP   mix
-
-fin2@run5:
-   SUBROUTINE
-
    LDA   gs6+2
    STA   __zpabi_mix__v_0
    LDA   gs6+3
-   RTS
+   STA   __zpabi_mix__v_1
+   JMP   mix
 
 f7:
    SUBROUTINE
@@ -289,25 +281,11 @@ f7:
    LDA   g3+1
    EOR   #$5C
    STA   z4+1
-   JSR   fin2@run5
-   STA   __local_f7__0
-   LDA   __zpabi_mix__v_0
+   LDA   gs6+2
    BNE   .carry_inc@0
-   DEC   __local_f7__0
+   DEC   gs6+3
 .carry_inc@0:
-   DEC   __zpabi_mix__v_0
-   LDA   __zpabi_mix__v_0
-   STA   gs6+2
-   LDA   __local_f7__0
-   STA   gs6+3
-   LDA   __zpabi_mix__v_0
-   AND   #$07
-   CMP   #$02
-   BEQ   .case@6
-   CMP   #$05
-   BEQ   .case@7
-.case@6:
-.case@7:
+   DEC   gs6+2
 .switch@2_break:
    INX
    CPX   #$04

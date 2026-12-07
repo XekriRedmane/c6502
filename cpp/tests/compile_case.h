@@ -220,6 +220,13 @@ std::map<std::string, std::int64_t> symbols(const std::string& exe_path);
 // `name:`.
 std::vector<std::string> function_body(const std::string& asm_text, std::string_view name);
 
+// Returns whether the function `name` in the `-S` text passes control
+// to `callee`, either with a `JMP callee` anywhere in its body or, when
+// its last instruction is neither `RTS` nor `JMP`, by running on into
+// `callee` as the next function of the text
+// (passes/fall_through_order.h).
+bool tail_calls(const std::string& asm_text, std::string_view name, std::string_view callee);
+
 // Returns the lines of `text`, which ends its lines with LF or CR LF.
 std::vector<std::string> lines(std::string_view text);
 bool contains(std::string_view text, std::string_view needle);

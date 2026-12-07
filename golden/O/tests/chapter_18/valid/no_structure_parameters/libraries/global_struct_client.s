@@ -68,12 +68,12 @@ main:
    ORA   global_outer+10
    ORA   global_outer+11
    ORA   global_outer+12
-   BEQ   .main@jthread@1
+   BEQ   .if_end@5
 .main@jthread@0:
    LDX   #$00
    LDA   #$04
    RTS
-.main@jthread@1:
+.if_end@5:
    LDX   #$00
    LDA   #$05
    RTS

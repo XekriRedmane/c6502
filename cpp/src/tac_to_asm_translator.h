@@ -152,9 +152,6 @@ struct Translator {
 
   // The counter of `make_label`, over the whole program.
   int label_counter = 0;
-  // Whether the program's 16-bit products of two bytes call `umul8x8`,
-  // which they do when there are two or more (`count_byte_products`).
-  bool call_byte_products = false;
   // The counter of the call sites whose zp_abi argument writes are
   // ordered as a parallel copy, which numbers their cycle-break
   // temporaries.
@@ -186,8 +183,8 @@ struct Translator {
   // by the index of the instruction that lowers each.
   std::map<int, Rotation> rotations;
   std::map<int, DivmodPair> divmod_pairs;
-  // Whether the function being translated takes an inline string, and
-  // so calls `inline_str_ret` before each return.
+  // Whether the function being translated takes an inline string in
+  // the helper form, and so calls `inline_str_ret` before each return.
   bool fixes_return = false;
   // Set when the call just lowered took care of the return after it,
   // by calling `inline_str_ret` before its arguments or by passing the
@@ -296,10 +293,6 @@ struct Translator {
       const std::vector<tac::Type_instruction>& instrs, const std::set<int>& exclude);
   Instrs translate_divmod_pair(const tac::Type_val& src1, const tac::Type_val& src2,
                                const DivmodPair& pair);
-  // Returns the number of the function's multiplies that are 16-bit
-  // products of two values from 0 to 255. It sets `significant` to the
-  // function's significant bytes.
-  int count_byte_products(const tac::Function& fn);
   Instrs translate_binary(const tac::Type_binary_operator& op, const tac::Type_val& src1,
                           const tac::Type_val& src2, const tac::Type_val& dst);
 

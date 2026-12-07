@@ -221,17 +221,17 @@ DISK_IO	EQU	$C088
 ; call reset_game -> clear_hgr1
 ; call reset_game -> row_to_addr
 ; call show_hi_scores -> hi_score_screen
-; item start_at_level_1 section=.text local=true zero=false
-; item show_hi_scores section=.text local=true zero=false
-; item poll_inputs section=.text local=true zero=false
-; item key_pressed section=.text local=true zero=false
-; item main section=.text local=false zero=false
-; item cold_start section=.text local=false zero=false
-; item reset_game section=.text local=false zero=false
+; item show_hi_scores section=.text local=true zero=false into=long_delay
 ; item long_delay section=.text local=false zero=false
+; item key_pressed section=.text local=true zero=false into=start_at_level_1
+; item start_at_level_1 section=.text local=true zero=false into=init_game_data
+; item init_game_data section=.text local=false zero=false
+; item main section=.text local=false zero=false into=poll_inputs
+; item poll_inputs section=.text local=true zero=false
+; item cold_start section=.text local=false zero=false into=reset_game
+; item reset_game section=.text local=false zero=false
 ; item append_level_cleared_note section=.text local=true zero=false
 ; item play_level section=.text local=true zero=false
-; item init_game_data section=.text local=false zero=false
 ; item TIMES_3_TABLE section=.rodata local=true zero=false
 ; item GUARD_GOLD_TIMER_START_VALUES section=.rodata local=true zero=false
 ; item DIED_TUNE section=.rodata local=true zero=false
@@ -294,71 +294,23 @@ DISK_IO	EQU	$C088
 ; runtime hargs_size=1 hargs_need=0
 ; @zp-link-meta-end
 
-start_at_level_1:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   DISK_LEVEL_LOC
-   LDA   #$01
-   STA   LEVELNUM
-   STA   HI_SCORE_ELIGIBLE
-   LDA   #$02
-   STA   GAME_MODE
-   JMP   init_game_data
-
 show_hi_scores:
    SUBROUTINE
 
    JSR   hi_score_screen
    LDA   #$02
    STA   GAME_MODE
-   JMP   long_delay
 
-poll_inputs:
+long_delay:
    SUBROUTINE
 
-.loop@0_start:
-   CMP   #$CB
-   BEQ   .if_end@4
-   LDA   BUTN1
-   BMI   .poll_inputs@jthread@0
-   LDA   BUTN0
-   BPL   .if_end@4
-.poll_inputs@jthread@0:
-   JMP   start_at_level_1
-.if_end@4:
-   LDA   KBD
-   BPL   .if_end@5
-   JMP   key_pressed
-.if_end@5:
-   DEX
-   BNE   .if_end@10
-   DEY
-   BNE   .if_end@10
-   DEC   GAME_ROWNUM
-   BEQ   .loop@0_break
-.if_end@10:
+   JSR   wait_key
+   LDA   #$03
+   STA   GAME_ROWNUM
    LDA   INPUT_MODE
-   JMP   .loop@0_start
-.loop@0_break:
-   LDA   GAME_MODE
-   BNE   .if_end@11
-   LDA   #$01
-   STA   GAME_MODE
-   STA   LEVELNUM
-   STA   DEMO_RUNNING
-   STA   HI_SCORE_ELIGIBLE
-   LDA   ENABLE_SOUND
-   STA   saved_enable_sound
-   LDA   #$00
-   STA   ENABLE_SOUND
-   JMP   init_game_data
-.if_end@11:
-   CMP   #$01
-   BNE   .if_end@12
-   JMP   show_hi_scores
-.if_end@12:
-   JMP   reset_game
+   LDX   #$FF
+   LDY   #$FF
+   JMP   poll_inputs
 
 key_pressed:
    SUBROUTINE
@@ -374,141 +326,17 @@ key_pressed:
    JSR   access_hi_score_data_from_disk
    JMP   show_hi_scores
 .if_end@14:
-   JMP   start_at_level_1
 
-main:
+start_at_level_1:
    SUBROUTINE
 
-   LDA   ROMIN_RDROM_WRRAM2
-   LDA   ROMIN_RDROM_WRRAM2
-   LDA   TXTCLR
-   LDA   MIXCLR
-   LDA   TXTPAGE1
-   LDA   HIRES
-   LDA   KBDSTRB
-   LDX   #$22
-   LDY   #$02
-   LDA   #$CA
-   JMP   poll_inputs
-
-cold_start:
-   SUBROUTINE
-
-   JSR   detect_lack_of_joystick
-   LDA   #$01
-   JSR   access_hi_score_data_from_disk
-   JMP   reset_game
-
-reset_game:
-   SUBROUTINE
-
-   JSR   clear_hgr1
-   LDA   #$20
-   STA   DRAW_PAGE
-   LDA   #<SPLASH_SCREEN
-   STA   __local_reset_game__p_0
-   LDA   #>SPLASH_SCREEN
-   STA   __local_reset_game__p_1
    LDA   #$00
-   STA   GAME_MODE
    STA   DISK_LEVEL_LOC
-   STA   __local_reset_game__row
-.reset_game@rot@3:
-   LDX   #$20
-   JSR   row_to_addr
-   STA   __local_reset_game__1
-   STX   __local_reset_game__2
-   LDX   #$00
-.loop@2_start:
-   LDY   #$00
-   LDA   (__local_reset_game__p_0),Y
-   STA   __local_reset_game__0
-   INC   __local_reset_game__p_0
-   BNE   .inc_done@0
-   INC   __local_reset_game__p_1
-.inc_done@0:
-   ORA   #$00
-   BEQ   .loop@2_break
-   BPL   .if_else@16
-   TXA
-   TAY
-   LDA   __local_reset_game__0
-   STA   (__local_reset_game__1),Y
-   INX
-   BMI   .loop@2_break
-   BPL   .loop@2_start
-.if_else@16:
-   LDX   __local_reset_game__0
-   JMP   .loop@2_start
-.loop@2_break:
-   INC   __local_reset_game__row
-   LDA   __local_reset_game__row
-   CMP   #$C0
-   BCC   .reset_game@rot@3
-   LDA   #$00
-   STA   TXTPAGE1
-   STA   HIRES
-   STA   MIXCLR
-   STA   TXTCLR
-   JMP   long_delay
-
-long_delay:
-   SUBROUTINE
-
-   JSR   wait_key
-   LDA   #$03
-   STA   GAME_ROWNUM
-   LDA   INPUT_MODE
-   LDX   #$FF
-   LDY   #$FF
-   JMP   poll_inputs
-
-append_level_cleared_note:
-   SUBROUTINE
-
-   ASL
-   ASL
-   ASL
-   ASL
-   LDX   #$06
-   JSR   append_note
-   JMP   play_sound
-
-play_level:
-   SUBROUTINE
-
-.loop@3_start:
-   JSR   move_player
-   LDA   ALIVE
-   BEQ   .tail@0
-   JSR   play_sound
-   LDA   GOLD_COUNT
-   BNE   .if_end@20
-   JSR   enable_next_level_ladders
-.if_end@20:
-   LDA   PLAYER_ROW
-   BNE   .if_end@27
-   LDA   PLAYER_Y_ADJ
-   CMP   #$02
-   BNE   .if_end@27
-   LDA   GOLD_COUNT
-   BEQ   .play_level@jthread@1
-   CMP   #$FF
-   BNE   .if_end@27
-.play_level@jthread@1:
-   SEC
-   RTS
-.if_end@27:
-   JSR   handle_timers
-   LDA   ALIVE
-   BEQ   .tail@0
-   JSR   play_sound
-   JSR   move_guards
-   LDA   ALIVE
-   BNE   .loop@3_start
-.tail@0:
-   CLC
-   RTS
+   LDA   #$01
+   STA   LEVELNUM
+   STA   HI_SCORE_ELIGIBLE
+   LDA   #$02
+   STA   GAME_MODE
 
 init_game_data:
    SUBROUTINE
@@ -631,6 +459,173 @@ init_game_data:
    JMP   key_pressed
 .if_end@38:
    JMP   long_delay
+
+main:
+   SUBROUTINE
+
+   LDA   ROMIN_RDROM_WRRAM2
+   LDA   ROMIN_RDROM_WRRAM2
+   LDA   TXTCLR
+   LDA   MIXCLR
+   LDA   TXTPAGE1
+   LDA   HIRES
+   LDA   KBDSTRB
+   LDX   #$22
+   LDY   #$02
+   LDA   #$CA
+
+poll_inputs:
+   SUBROUTINE
+
+.loop@0_start:
+   CMP   #$CB
+   BEQ   .if_end@4
+   LDA   BUTN1
+   BMI   .poll_inputs@jthread@0
+   LDA   BUTN0
+   BPL   .if_end@4
+.poll_inputs@jthread@0:
+   JMP   start_at_level_1
+.if_end@4:
+   LDA   KBD
+   BPL   .if_end@5
+   JMP   key_pressed
+.if_end@5:
+   DEX
+   BNE   .if_end@10
+   DEY
+   BNE   .if_end@10
+   DEC   GAME_ROWNUM
+   BEQ   .loop@0_break
+.if_end@10:
+   LDA   INPUT_MODE
+   JMP   .loop@0_start
+.loop@0_break:
+   LDA   GAME_MODE
+   BNE   .if_end@11
+   LDA   #$01
+   STA   GAME_MODE
+   STA   LEVELNUM
+   STA   DEMO_RUNNING
+   STA   HI_SCORE_ELIGIBLE
+   LDA   ENABLE_SOUND
+   STA   saved_enable_sound
+   LDA   #$00
+   STA   ENABLE_SOUND
+   JMP   init_game_data
+.if_end@11:
+   CMP   #$01
+   BNE   .if_end@12
+   JMP   show_hi_scores
+.if_end@12:
+   JMP   reset_game
+
+cold_start:
+   SUBROUTINE
+
+   JSR   detect_lack_of_joystick
+   LDA   #$01
+   JSR   access_hi_score_data_from_disk
+
+reset_game:
+   SUBROUTINE
+
+   JSR   clear_hgr1
+   LDA   #$20
+   STA   DRAW_PAGE
+   LDA   #<SPLASH_SCREEN
+   STA   __local_reset_game__p_0
+   LDA   #>SPLASH_SCREEN
+   STA   __local_reset_game__p_1
+   LDA   #$00
+   STA   GAME_MODE
+   STA   DISK_LEVEL_LOC
+   STA   __local_reset_game__row
+.reset_game@rot@3:
+   LDX   #$20
+   JSR   row_to_addr
+   STA   __local_reset_game__1
+   STX   __local_reset_game__2
+   LDX   #$00
+.loop@2_start:
+   LDY   #$00
+   LDA   (__local_reset_game__p_0),Y
+   STA   __local_reset_game__0
+   INC   __local_reset_game__p_0
+   BNE   .inc_done@0
+   INC   __local_reset_game__p_1
+.inc_done@0:
+   ORA   #$00
+   BEQ   .loop@2_break
+   BPL   .if_else@16
+   TXA
+   TAY
+   LDA   __local_reset_game__0
+   STA   (__local_reset_game__1),Y
+   INX
+   BMI   .loop@2_break
+   BPL   .loop@2_start
+.if_else@16:
+   LDX   __local_reset_game__0
+   JMP   .loop@2_start
+.loop@2_break:
+   INC   __local_reset_game__row
+   LDA   __local_reset_game__row
+   CMP   #$C0
+   BCC   .reset_game@rot@3
+   LDA   #$00
+   STA   TXTPAGE1
+   STA   HIRES
+   STA   MIXCLR
+   STA   TXTCLR
+   JMP   long_delay
+
+append_level_cleared_note:
+   SUBROUTINE
+
+   ASL
+   ASL
+   ASL
+   ASL
+   LDX   #$06
+   JSR   append_note
+   JMP   play_sound
+
+play_level:
+   SUBROUTINE
+
+.loop@3_start:
+   JSR   move_player
+   LDA   ALIVE
+   BEQ   .tail@0
+   JSR   play_sound
+   LDA   GOLD_COUNT
+   BNE   .if_end@20
+   JSR   enable_next_level_ladders
+.if_end@20:
+   LDA   PLAYER_ROW
+   BNE   .if_end@27
+   LDA   PLAYER_Y_ADJ
+   CMP   #$02
+   BNE   .if_end@27
+   LDA   GOLD_COUNT
+   BEQ   .play_level@jthread@1
+   CMP   #$FF
+   BNE   .if_end@27
+.play_level@jthread@1:
+   SEC
+   RTS
+.if_end@27:
+   JSR   handle_timers
+   LDA   ALIVE
+   BEQ   .tail@0
+   JSR   play_sound
+   JSR   move_guards
+   LDA   ALIVE
+   BNE   .loop@3_start
+.tail@0:
+   CLC
+   RTS
 
 TIMES_3_TABLE:
    DC.B  $00, $03, $06, $09, $0C, $0F, $12, $15, $18

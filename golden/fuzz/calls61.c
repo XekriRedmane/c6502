@@ -57,7 +57,7 @@ bool f1(unsigned long p0, unsigned char py) {
     _BitInt(2) l0 = ((signed char)(((p2) > (100))));
     unsigned long l1 = p1;
     long l2 = ((((p1) == (g0))) << ((((p0) - (p0))) & 7));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     if (f4(((g0) << ((255) & 7)), ((p1) & (l0)))) l1 += 3; else l1 ^= 5;
     g0 += l1;
     int box5 = (int)(l0);

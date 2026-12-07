@@ -18,7 +18,7 @@ __local_main__0	EQU	$80
 ; call main -> target_double
 ; call main -> target_double_cast
 ; call main -> target_uint
-; item target_chars section=.text local=false zero=false
+; item target_chars section=.text local=false zero=false into=target_chars@tail0
 ; item target_chars@tail0 section=.text local=true zero=false
 ; item target_double section=.text local=false zero=false
 ; item target_double_cast section=.text local=false zero=false
@@ -31,8 +31,6 @@ __local_main__0	EQU	$80
 
 target_chars:
    SUBROUTINE
-
-   JMP   target_chars@tail0
 
 target_chars@tail0:
    SUBROUTINE

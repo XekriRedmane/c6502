@@ -426,23 +426,23 @@ WAIT	EQU	$FCA8
 ; call text_renderer -> tune_player
 ; call text_renderer_no_pause -> render_stream
 ; item num_to_decimal section=.text local=false zero=false
-; item render_stream section=.text local=true zero=false
 ; item text_renderer section=.text local=false zero=false
-; item text_renderer_no_pause section=.text local=false zero=false
-; item display_message section=.text local=false zero=false
+; item text_renderer_no_pause section=.text local=false zero=false into=render_stream
+; item render_stream section=.text local=true zero=false
+; item display_message section=.text local=false zero=false into=display_message_loop
 ; item display_message_loop section=.text local=false zero=false
 ; item set_text_window_upper_left section=.text local=true zero=false
-; item scroll_status_line section=.text local=false zero=false
+; item scroll_status_line section=.text local=false zero=false into=set_text_window_wrap
+; item set_text_window_wrap section=.text local=false zero=false
+; item set_cursor_row21 section=.text local=false zero=false into=set_cursor_row
 ; item set_cursor_row section=.text local=true zero=false
-; item set_cursor_row21 section=.text local=false zero=false
 ; item set_text_window_bottom section=.text local=false zero=false
-; item print_bottom_centered section=.text local=false zero=false
-; item print_centered_plus_col section=.text local=false zero=false
+; item print_bottom_centered section=.text local=false zero=false into=print_centered_plus_col
+; item print_centered_plus_col section=.text local=false zero=false into=print_string
+; item print_string section=.text local=false zero=false
 ; item set_inverse_video section=.text local=false zero=false
 ; item print_ctrl_n section=.text local=false zero=false
-; item set_text_window_wrap section=.text local=false zero=false
 ; item print_ctrl_ab section=.text local=false zero=false
-; item print_string section=.text local=false zero=false
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=
@@ -530,6 +530,43 @@ num_to_decimal:
    BNE   .num_to_decimal@rot@0
    RTS
 
+text_renderer:
+   SUBROUTINE
+
+   LDA   #$00
+   JSR   render_stream
+.loop@2_continue:
+   STA   __local_text_renderer__at
+   CPX   #$01
+   BNE   .jcmp_skip@0
+   CMP   #$00
+   BEQ   .loop@2_break
+.jcmp_skip@0:
+   LDX   #$00
+   LDA   #$03
+   JSR   tune_player
+   LDA   TEXT_STREAM_PTR
+   PHA
+   LDA   TEXT_STREAM_PTR+1
+   STA   __local_text_renderer__stream_1
+   JSR   display_status_bar
+   PLA
+   STA   TEXT_STREAM_PTR
+   LDA   __local_text_renderer__stream_1
+   STA   TEXT_STREAM_PTR+1
+   LDA   __local_text_renderer__at
+   CLC
+   ADC   #$01
+   JSR   render_stream
+   JMP   .loop@2_continue
+.loop@2_break:
+   RTS
+
+text_renderer_no_pause:
+   SUBROUTINE
+
+   LDA   #$00
+
 render_stream:
    SUBROUTINE
 
@@ -592,44 +629,6 @@ render_stream:
    LDA   #$00
    RTS
 
-text_renderer:
-   SUBROUTINE
-
-   LDA   #$00
-   JSR   render_stream
-.loop@2_continue:
-   STA   __local_text_renderer__at
-   CPX   #$01
-   BNE   .jcmp_skip@0
-   CMP   #$00
-   BEQ   .loop@2_break
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$03
-   JSR   tune_player
-   LDA   TEXT_STREAM_PTR
-   PHA
-   LDA   TEXT_STREAM_PTR+1
-   STA   __local_text_renderer__stream_1
-   JSR   display_status_bar
-   PLA
-   STA   TEXT_STREAM_PTR
-   LDA   __local_text_renderer__stream_1
-   STA   TEXT_STREAM_PTR+1
-   LDA   __local_text_renderer__at
-   CLC
-   ADC   #$01
-   JSR   render_stream
-   JMP   .loop@2_continue
-.loop@2_break:
-   RTS
-
-text_renderer_no_pause:
-   SUBROUTINE
-
-   LDA   #$00
-   JMP   render_stream
-
 display_message:
    SUBROUTINE
 
@@ -663,7 +662,6 @@ display_message:
    BNE   .loop@4_continue
    LDX   __local_display_message__msg_1
    LDA   __local_display_message__msg_0
-   JMP   display_message_loop
 
 display_message_loop:
    SUBROUTINE
@@ -743,7 +741,19 @@ scroll_status_line:
    JSR   hrcg_cout
    LDA   #$00
    JSR   set_text_window_upper_left
-   JMP   set_text_window_wrap
+
+set_text_window_wrap:
+   SUBROUTINE
+
+   LDA   #$8F
+   JSR   hrcg_cout
+   LDA   #$97
+   JMP   hrcg_cout
+
+set_cursor_row21:
+   SUBROUTINE
+
+   LDA   #$15
 
 set_cursor_row:
    SUBROUTINE
@@ -754,12 +764,6 @@ set_cursor_row:
    JSR   print_ctrl_ab
    LDA   #$86
    JMP   hrcg_cout
-
-set_cursor_row21:
-   SUBROUTINE
-
-   LDA   #$15
-   JMP   set_cursor_row
 
 set_text_window_bottom:
    SUBROUTINE
@@ -774,7 +778,6 @@ print_bottom_centered:
    STY   TEXT_ROW
    LDY   #$00
    STY   TEXT_COL
-   JMP   print_centered_plus_col
 
 print_centered_plus_col:
    SUBROUTINE
@@ -796,35 +799,6 @@ print_centered_plus_col:
    JSR   print_ctrl_ab
    LDX   __local_print_centered_plus_col__2
    LDA   __local_print_centered_plus_col__s
-   JMP   print_string
-
-set_inverse_video:
-   SUBROUTINE
-
-   LDA   #$89
-   JMP   hrcg_cout
-
-print_ctrl_n:
-   SUBROUTINE
-
-   LDA   #$8E
-   JMP   hrcg_cout
-
-set_text_window_wrap:
-   SUBROUTINE
-
-   LDA   #$8F
-   JSR   hrcg_cout
-   LDA   #$97
-   JMP   hrcg_cout
-
-print_ctrl_ab:
-   SUBROUTINE
-
-   LDA   #$81
-   JSR   hrcg_cout
-   LDA   #$B0
-   JMP   hrcg_cout
 
 print_string:
    SUBROUTINE
@@ -851,3 +825,23 @@ print_string:
    CMP   __local_print_string__i
    BCS   .print_string@rot@6
    RTS
+
+set_inverse_video:
+   SUBROUTINE
+
+   LDA   #$89
+   JMP   hrcg_cout
+
+print_ctrl_n:
+   SUBROUTINE
+
+   LDA   #$8E
+   JMP   hrcg_cout
+
+print_ctrl_ab:
+   SUBROUTINE
+
+   LDA   #$81
+   JSR   hrcg_cout
+   LDA   #$B0
+   JMP   hrcg_cout

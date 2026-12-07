@@ -44,7 +44,19 @@ struct Site {
   const PassContext& ctx;
   const DefUseEnv& env;
   std::ptrdiff_t use_idx;
+  // The run's guards, built at the first query.
+  std::optional<value_range::Guards>* guards;
 };
+
+value_range::Site range_site(const Site& s) {
+  if (!*s.guards) {
+    const auto& ins = s.env.instructions;
+    s.guards->emplace(
+        ins.size(), [&](std::size_t i) { return ins[i] ? &*ins[i] : nullptr; }, s.ctx.symbols,
+        s.ctx.ssa_dsts);
+  }
+  return value_range::Site{.guards = &**s.guards, .at = static_cast<std::size_t>(s.use_idx)};
+}
 
 bool operand_ok(const ir::Type_val& v, int width, const PassContext& ctx) {
   if (std::holds_alternative<ir::Constant>(v)) {
@@ -60,7 +72,8 @@ bool operand_ok(const ir::Type_val& v, int width, const PassContext& ctx) {
 
 std::optional<asdl::Int> bound(const ir::Type_val& v, const Site& s) {
   const value_range::DefOf def_of = [&](const ir::Var& var) { return s.env.def_of(var); };
-  return value_range::max_value(v, def_of, s.ctx.symbols, s.ctx.ssa_dsts);
+  const value_range::Site site = range_site(s);
+  return value_range::max_value(v, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
 }
 
 std::optional<ir::Var> extend_source(const ir::Type_val& v, const Site& s) {
@@ -200,15 +213,319 @@ std::optional<DefUseRewrite> multiply(const ir::Binary& binary, const ir::Var& d
   return r;
 }
 
+// A wide `+` or `-` whose result lies from 0 to 255 is the zero extend
+// of the sum or difference of the operands' low bytes, since the low
+// byte of a sum or a difference depends on the low bytes alone.
+std::optional<DefUseRewrite> byte_sum(const ir::Binary& binary, const ir::Var& dst,
+                                      const c99::Type_data_type& dst_type, int width,
+                                      const Site& s) {
+  if (std::holds_alternative<ir::Constant>(binary.src1) &&
+      std::holds_alternative<ir::Constant>(binary.src2)) {
+    return std::nullopt;
+  }
+  if (!operand_ok(binary.src1, width, s.ctx) || !operand_ok(binary.src2, width, s.ctx)) {
+    return std::nullopt;
+  }
+  const value_range::DefOf def_of = [&](const ir::Var& var) { return s.env.def_of(var); };
+  const value_range::Site site = range_site(s);
+  const auto r =
+      value_range::def_range(binary, dst_type, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
+  if (!r || r->lo < 0 || r->hi > 0xFF) {
+    return std::nullopt;
+  }
+  Instrs pre;
+  const auto low = [&](const ir::Type_val& v) -> ir::Type_val {
+    if (const auto* c = std::get_if<ir::Constant>(&v)) {
+      const std::optional<asdl::Int> value = bit_precise::raw_value(c->const_);
+      if (!value) {
+        throw InternalError("narrow_byte_range: a floating constant in a sum");
+      }
+      return ir::Constant{.const_ = ir::ConstUChar{.value = *value & 0xFF}};
+    }
+    return byte_of(v, s, dst.name, pre);
+  };
+  ir::Type_val a = low(binary.src1);
+  ir::Type_val b = low(binary.src2);
+  return narrowed(binary.op, std::move(a), std::move(b), dst, std::move(pre), s.ctx);
+}
+
+// A sign extend of a value that is never negative is its zero extend,
+// which the indexed forms take as an index.
+std::optional<DefUseRewrite> unsigned_extend(const ir::SignExtend& ext, const Site& s) {
+  const auto* src = std::get_if<ir::Var>(&ext.src);
+  if (src == nullptr || s.ctx.symbols == nullptr || s.ctx.ssa_dsts == nullptr) {
+    return std::nullopt;
+  }
+  const value_range::DefOf def_of = [&](const ir::Var& var) { return s.env.def_of(var); };
+  const value_range::Site site = range_site(s);
+  const auto r = value_range::range(ext.src, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
+  if (!r || r->lo < 0) {
+    return std::nullopt;
+  }
+  return DefUseRewrite::one(ir::ZeroExtend{.src = ext.src, .dst = ext.dst});
+}
+
+// A pointer plus the sign extend of a value that is never negative at
+// the add reads a new zero extend of the value, made just before the
+// add. The extend itself stays, since the value may be negative where
+// the extend is, as when the extend also feeds the test `i < 0` that
+// guards the add.
+std::optional<DefUseRewrite> unsigned_index(const ir::Binary& binary, const Site& s) {
+  const Symbol* dst_sym = nullptr;
+  if (const auto* dst = std::get_if<ir::Var>(&binary.dst)) {
+    dst_sym = s.ctx.symbols->find(dst->name);
+  }
+  if (dst_sym == nullptr || !std::holds_alternative<c99::Pointer>(dst_sym->type)) {
+    return std::nullopt;
+  }
+  const value_range::DefOf def_of = [&](const ir::Var& var) { return s.env.def_of(var); };
+  ir::Type_val operands[] = {binary.src1, binary.src2};
+  Instrs pre;
+  for (ir::Type_val& v : operands) {
+    const auto* var = std::get_if<ir::Var>(&v);
+    if (var == nullptr || !s.ctx.ssa_dsts->contains(var->name)) {
+      continue;
+    }
+    const ir::Type_instruction* def = s.env.def_of(*var);
+    const auto* ext = def != nullptr ? std::get_if<ir::SignExtend>(def) : nullptr;
+    const auto* src = ext != nullptr ? std::get_if<ir::Var>(&ext->src) : nullptr;
+    if (src == nullptr || !s.ctx.ssa_dsts->contains(src->name)) {
+      continue;
+    }
+    const value_range::Site site = range_site(s);
+    const auto r = value_range::range(*src, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
+    if (!r || r->lo < 0) {
+      continue;
+    }
+    const ir::Var z = temp(s.ctx, var->name, "ze", &var->name);
+    pre.push_back(ir::ZeroExtend{.src = *src, .dst = z});
+    v = z;
+  }
+  if (pre.empty()) {
+    return std::nullopt;
+  }
+  DefUseRewrite r;
+  r.is_rewrite = true;
+  r.is_list = true;
+  r.replacement = std::move(pre);
+  r.replacement.push_back(ir::Binary{.op = binary.op,
+                                     .src1 = std::move(operands[0]),
+                                     .src2 = std::move(operands[1]),
+                                     .dst = binary.dst});
+  return r;
+}
+
+bool is_compare(BK op) {
+  switch (op) {
+    case BK::Equal:
+    case BK::NotEqual:
+    case BK::LessThan:
+    case BK::LessOrEqual:
+    case BK::GreaterThan:
+    case BK::GreaterOrEqual:
+      return true;
+    default:
+      return false;
+  }
+}
+
+// Returns the result of `a op b` when the operands' ranges decide it,
+// or none. The test is signed only when both operands are, and an
+// unsigned test is decided only on nonnegative ranges, where the two
+// readings of the bits agree.
+std::optional<bool> decided_compare(BK op, const ir::Type_val& a, const ir::Type_val& b,
+                                    const Site& s) {
+  if (s.ctx.symbols == nullptr || s.ctx.ssa_dsts == nullptr) {
+    return std::nullopt;
+  }
+  const auto is_signed = [&](const ir::Type_val& v) -> std::optional<bool> {
+    if (const auto* c = std::get_if<ir::Constant>(&v)) {
+      if (!bit_precise::raw_value(c->const_)) {
+        return std::nullopt;
+      }
+      return !asdl::isa<ir::ConstUChar, ir::ConstUInt, ir::ConstULong, ir::ConstULongLong>(
+          c->const_);
+    }
+    const Symbol* sym = s.ctx.symbols->find(std::get<ir::Var>(v).name);
+    if (sym == nullptr || !value_range::int_width(sym->type)) {
+      return std::nullopt;
+    }
+    return !value_range::is_unsigned_type(sym->type);
+  };
+  const auto sa = is_signed(a);
+  const auto sb = is_signed(b);
+  if (!sa || !sb) {
+    return std::nullopt;
+  }
+  const value_range::DefOf def_of = [&](const ir::Var& var) { return s.env.def_of(var); };
+  const value_range::Site site = range_site(s);
+  const auto ra = value_range::range(a, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
+  const auto rb = value_range::range(b, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
+  if (!ra || !rb || (!(*sa && *sb) && (ra->lo < 0 || rb->lo < 0))) {
+    return std::nullopt;
+  }
+  switch (op) {
+    case BK::LessThan:
+      return ra->hi < rb->lo    ? std::optional(true)
+             : ra->lo >= rb->hi ? std::optional(false)
+                                : std::nullopt;
+    case BK::LessOrEqual:
+      return ra->hi <= rb->lo  ? std::optional(true)
+             : ra->lo > rb->hi ? std::optional(false)
+                               : std::nullopt;
+    case BK::GreaterThan:
+      return ra->lo > rb->hi    ? std::optional(true)
+             : ra->hi <= rb->lo ? std::optional(false)
+                                : std::nullopt;
+    case BK::GreaterOrEqual:
+      return ra->lo >= rb->hi  ? std::optional(true)
+             : ra->hi < rb->lo ? std::optional(false)
+                               : std::nullopt;
+    case BK::Equal:
+    case BK::NotEqual: {
+      std::optional<bool> equal;
+      if (ra->lo == ra->hi && rb->lo == rb->hi && ra->lo == rb->lo) {
+        equal = true;
+      } else if (ra->hi < rb->lo || rb->hi < ra->lo) {
+        equal = false;
+      }
+      if (!equal) {
+        return std::nullopt;
+      }
+      return op == BK::Equal ? *equal : !*equal;
+    }
+    default:
+      return std::nullopt;
+  }
+}
+
+// The low bytes of the operands of a wide compare whose operands both
+// lie from 0 to 255, which compare unsigned the way the wide values do
+// whatever their signedness, with the truncates they need in `pre`.
+struct ByteOperands {
+  Instrs pre;
+  ir::Type_val a;
+  ir::Type_val b;
+};
+
+std::optional<ByteOperands> byte_compare(const ir::Type_val& a, const ir::Type_val& b,
+                                         const Site& s) {
+  const ir::Var* var = std::get_if<ir::Var>(&a);
+  if (var == nullptr) {
+    var = std::get_if<ir::Var>(&b);
+  }
+  if (var == nullptr || s.ctx.symbols == nullptr || s.ctx.ssa_dsts == nullptr) {
+    return std::nullopt;
+  }
+  const Symbol* sym = s.ctx.symbols->find(var->name);
+  const std::optional<int> width =
+      sym != nullptr ? value_range::int_width(sym->type) : std::nullopt;
+  if (!width || *width == 1) {
+    return std::nullopt;
+  }
+  const value_range::DefOf def_of = [&](const ir::Var& v) { return s.env.def_of(v); };
+  const value_range::Site site = range_site(s);
+  ByteOperands out;
+  ir::Type_val* slots[] = {&out.a, &out.b};
+  const ir::Type_val* vals[] = {&a, &b};
+  for (int k = 0; k < 2; ++k) {
+    const ir::Type_val& v = *vals[k];
+    if (const auto* c = std::get_if<ir::Constant>(&v)) {
+      const auto value = bit_precise::raw_value(c->const_);
+      const auto r = value_range::range(v, def_of, s.ctx.symbols, s.ctx.ssa_dsts);
+      if (!value || !r || r->lo < 0 || r->hi > 0xFF) {
+        return std::nullopt;
+      }
+      *slots[k] = ir::Constant{.const_ = ir::ConstUChar{.value = *value}};
+      continue;
+    }
+    if (!operand_ok(v, *width, s.ctx)) {
+      return std::nullopt;
+    }
+    const auto r = value_range::range(v, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
+    if (!r || r->lo < 0 || r->hi > 0xFF) {
+      return std::nullopt;
+    }
+  }
+  for (int k = 0; k < 2; ++k) {
+    if (std::holds_alternative<ir::Var>(*vals[k])) {
+      *slots[k] = byte_of(*vals[k], s, var->name, out.pre);
+    }
+  }
+  return out;
+}
+
 std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const DefUseEnv& env,
-                                     const PassContext& ctx, std::size_t at) {
+                                     const PassContext& ctx, std::size_t at,
+                                     std::optional<value_range::Guards>& guards) {
+  const Site s{ctx, env, static_cast<std::ptrdiff_t>(at), &guards};
+  if (const auto* ext = std::get_if<ir::SignExtend>(&instr)) {
+    return unsigned_extend(*ext, s);
+  }
+  if (const auto* jump = std::get_if<ir::JumpIfCmp>(&instr)) {
+    if (!is_compare(ir::kind(jump->op))) {
+      return std::nullopt;
+    }
+    if (const auto taken = decided_compare(ir::kind(jump->op), jump->src1, jump->src2, s)) {
+      if (*taken) {
+        return DefUseRewrite::one(ir::Jump{.target = jump->target});
+      }
+      DefUseRewrite dropped;
+      dropped.is_list = true;
+      return dropped;
+    }
+    std::optional<ByteOperands> ops = byte_compare(jump->src1, jump->src2, s);
+    if (!ops) {
+      return std::nullopt;
+    }
+    DefUseRewrite r;
+    r.is_rewrite = true;
+    r.is_list = true;
+    r.replacement = std::move(ops->pre);
+    r.replacement.push_back(ir::JumpIfCmp{.op = jump->op,
+                                          .src1 = std::move(ops->a),
+                                          .src2 = std::move(ops->b),
+                                          .target = jump->target});
+    return r;
+  }
   const auto* binary = std::get_if<ir::Binary>(&instr);
   if (binary == nullptr) {
     return std::nullopt;
   }
   const BK op = ir::kind(binary->op);
+  if (op == BK::Add && ctx.symbols != nullptr && ctx.ssa_dsts != nullptr) {
+    if (auto r = unsigned_index(*binary, s)) {
+      return r;
+    }
+  }
+  if (is_compare(op)) {
+    if (const auto result = decided_compare(op, binary->src1, binary->src2, s)) {
+      const auto* dst = std::get_if<ir::Var>(&binary->dst);
+      const Symbol* sym = dst != nullptr ? ctx.symbols->find(dst->name) : nullptr;
+      const auto width = sym != nullptr ? value_range::int_width(sym->type) : std::nullopt;
+      if (width) {
+        const ir::Type_const value = bit_precise::make_const(
+            *width, !value_range::is_unsigned_type(sym->type), *result ? 1 : 0);
+        return DefUseRewrite::one(
+            ir::Copy{.src = ir::Constant{.const_ = value}, .dst = binary->dst});
+      }
+    }
+    std::optional<ByteOperands> ops = byte_compare(binary->src1, binary->src2, s);
+    if (!ops) {
+      return std::nullopt;
+    }
+    DefUseRewrite r;
+    r.is_rewrite = true;
+    r.is_list = true;
+    r.replacement = std::move(ops->pre);
+    r.replacement.push_back(ir::Binary{.op = binary->op,
+                                       .src1 = std::move(ops->a),
+                                       .src2 = std::move(ops->b),
+                                       .dst = binary->dst});
+    return r;
+  }
   if (op != BK::Divide && op != BK::Modulo && op != BK::RightShift && op != BK::Multiply &&
-      op != BK::LeftShift) {
+      op != BK::LeftShift && op != BK::Add && op != BK::Subtract) {
     return std::nullopt;
   }
   const auto* dst = std::get_if<ir::Var>(&binary->dst);
@@ -227,7 +544,9 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
   if (!width || *width == 1) {
     return std::nullopt;
   }
-  const Site s{ctx, env, static_cast<std::ptrdiff_t>(at)};
+  if (op == BK::Add || op == BK::Subtract) {
+    return byte_sum(*binary, *dst, dst_type, *width, s);
+  }
   const ir::Type_val& a = binary->src1;
   const ir::Type_val& b = binary->src2;
   if (!operand_ok(a, *width, ctx)) {
@@ -294,9 +613,10 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
 
 ir::Function narrow_byte_range(ir::Function fn, const PassContext& ctx) {
   std::size_t next = 0;
+  std::optional<value_range::Guards> guards;
   return framework::run_def_use(std::move(fn), ctx,
                                 [&](const ir::Type_instruction& instr, const DefUseEnv& env) {
-                                  return rewrite(instr, env, ctx, next++);
+                                  return rewrite(instr, env, ctx, next++, guards);
                                 });
 }
 

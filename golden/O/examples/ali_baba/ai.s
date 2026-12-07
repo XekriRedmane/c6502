@@ -3,10 +3,10 @@ TEXT_STREAM_PTR	EQU	$06
 RWTS_IOB_PTR	EQU	$08
 NULL_PAGE_HIGH	EQU	$0A
 HARGS	EQU	$10
-SSP	EQU	$11
-FP	EQU	$13
-DPTR	EQU	$15
-shop	EQU	$17
+SSP	EQU	$12
+FP	EQU	$14
+DPTR	EQU	$16
+shop	EQU	$18
 MONITOR_YSAV1_1F	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21
@@ -41,7 +41,6 @@ __local_evaluate_direction__0	EQU	$85
 __local_shop_buy_handler__5	EQU	$85
 __local_evaluate_direction__test_pos	EQU	$86
 __local_find_nearest_event__1	EQU	$86
-__local_show_item__0	EQU	$86
 __local_find_nearest_event__ev	EQU	$87
 __local_show_item__1	EQU	$87
 __local_evaluate_direction__2	EQU	$88
@@ -456,8 +455,8 @@ WAIT	EQU	$FCA8
 ; item ai_choose_target section=.text local=false zero=false
 ; item next_slot section=.text local=true zero=false
 ; item next_slot@run0 section=.text local=true zero=false
+; item display_shop section=.text local=false zero=false into=show_item
 ; item show_item section=.text local=true zero=false
-; item display_shop section=.text local=false zero=false
 ; item browse_handler section=.text local=false zero=false
 ; item shop_buy_handler section=.text local=false zero=false
 ; item REVERSE_DIR section=.rodata local=true zero=false
@@ -486,7 +485,7 @@ WAIT	EQU	$FCA8
 ; zp MOB_PTR size=2 at=$F4 def=false init=
 ; zp ENTITY_PTR size=2 at=$F8 def=false init=
 ; zp CHAR_PTR size=2 at=$FA def=false init=
-; runtime hargs_size=1 hargs_need=1
+; runtime hargs_size=2 hargs_need=2
 ; @zp-link-meta-end
 
 manhattan_distance:
@@ -950,93 +949,6 @@ next_slot@run0:
    STA   SHOP_ITEM_OFFSET
    RTS
 
-show_item:
-   SUBROUTINE
-
-   JMP   .loop@5_continue
-.show_item@rot@3:
-   JSR   next_slot
-.loop@5_continue:
-   LDA   SHOP_VALID_MASK
-   AND   SHOP_ITEM_MASK
-   BEQ   .show_item@rot@3
-   LDA   shop
-   CLC
-   ADC   SHOP_ITEM_OFFSET
-   STA   __local_show_item__3
-   LDA   shop+1
-   ADC   #$00
-   STA   __local_show_item__4
-   LDA   LOCATION_STYLE
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
-   AND   #$03
-   STA   LOCATION_STYLE_BITS
-   LDY   #$04
-   LDA   (__local_show_item__3),Y
-   STA   __local_show_item__0
-   LDA   LOCATION_STYLE_BITS
-   CLC
-   ADC   #$01
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@0:
-   BCC   .mul_skip@1
-   CLC
-   ADC   __local_show_item__0
-.mul_skip@1:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@0
-   STA   SHOP_PRICE+1
-   LDA   HARGS
-   STA   SHOP_PRICE
-   LDX   #$00
-.show_item@rot@4:
-   LDA   #$20
-   STA   S_PAY_FOR+5,X
-   INX
-   CPX   #$05
-   BCC   .show_item@rot@4
-   LDX   #$00
-.show_item@rot@5:
-   STA   S_PAY_FOR+16,X
-   INX
-   CPX   #$14
-   BCC   .show_item@rot@5
-   LDA   #<(S_PAY_FOR+5)
-   STA   __zpabi_num_to_decimal__out_0
-   LDA   #>(S_PAY_FOR+5)
-   STA   __zpabi_num_to_decimal__out_1
-   LDX   SHOP_PRICE+1
-   LDA   SHOP_PRICE
-   JSR   num_to_decimal
-   LDY   #$02
-   LDA   (__local_show_item__3),Y
-   STA   __local_show_item__1
-   INY
-   LDA   (__local_show_item__3),Y
-   STA   __local_show_item__2
-   LDY   #$00
-   LDA   (__local_show_item__1),Y
-   TAY
-   TAX
-   DEX
-.loop@8_start:
-   LDA   (__local_show_item__1),Y
-   STA   S_PAY_FOR+16,X
-   DEY
-   DEX
-   BPL   .loop@8_start
-   LDA   #$2D
-   RTS
-
 display_shop:
    SUBROUTINE
 
@@ -1077,7 +989,81 @@ display_shop:
    JSR   load_char_name_ptr
    JSR   setup_char_sprite
    JSR   next_slot@run0
-   JMP   show_item
+
+show_item:
+   SUBROUTINE
+
+   JMP   .loop@5_continue
+.show_item@rot@3:
+   JSR   next_slot
+.loop@5_continue:
+   LDA   SHOP_VALID_MASK
+   AND   SHOP_ITEM_MASK
+   BEQ   .show_item@rot@3
+   LDA   shop
+   CLC
+   ADC   SHOP_ITEM_OFFSET
+   STA   __local_show_item__3
+   LDA   shop+1
+   ADC   #$00
+   STA   __local_show_item__4
+   LDA   LOCATION_STYLE
+   LSR
+   LSR
+   LSR
+   LSR
+   LSR
+   AND   #$03
+   STA   LOCATION_STYLE_BITS
+   LDY   #$04
+   LDA   (__local_show_item__3),Y
+   STA   HARGS
+   LDA   LOCATION_STYLE_BITS
+   CLC
+   ADC   #$01
+   JSR   umul8x8
+   STA   SHOP_PRICE+1
+   LDA   HARGS+1
+   STA   SHOP_PRICE
+   LDX   #$00
+.show_item@rot@4:
+   LDA   #$20
+   STA   S_PAY_FOR+5,X
+   INX
+   CPX   #$05
+   BCC   .show_item@rot@4
+   LDX   #$00
+.show_item@rot@5:
+   STA   S_PAY_FOR+16,X
+   INX
+   CPX   #$14
+   BCC   .show_item@rot@5
+   LDA   #<(S_PAY_FOR+5)
+   STA   __zpabi_num_to_decimal__out_0
+   LDA   #>(S_PAY_FOR+5)
+   STA   __zpabi_num_to_decimal__out_1
+   LDX   SHOP_PRICE+1
+   LDA   SHOP_PRICE
+   JSR   num_to_decimal
+   LDY   #$02
+   LDA   (__local_show_item__3),Y
+   STA   __local_show_item__1
+   INY
+   LDA   (__local_show_item__3),Y
+   STA   __local_show_item__2
+   LDY   #$00
+   LDA   (__local_show_item__1),Y
+   TAY
+   TAX
+   DEX
+.loop@8_start:
+   LDA   (__local_show_item__1),Y
+   STA   S_PAY_FOR+16,X
+   DEY
+   DEX
+   BPL   .loop@8_start
+   LDA   #$2D
+   RTS
 
 browse_handler:
    SUBROUTINE

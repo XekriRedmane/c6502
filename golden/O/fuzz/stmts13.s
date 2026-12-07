@@ -44,12 +44,12 @@ __local_mix__2	EQU	$9E
 ; call main -> fin0
 ; call main -> fin1
 ; call main -> fin2
+; item fin0 section=.text local=false zero=false into=fin0@tail0
+; item fin0@tail0 section=.text local=true zero=false
+; item fin0@run1 section=.text local=true zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0 section=.text local=false zero=false
-; item fin0@run1 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin0@run0@run3 section=.text local=true zero=false
-; item fin0@tail0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f6 section=.text local=false zero=false
@@ -64,31 +64,6 @@ __local_mix__2	EQU	$9E
 ; zp g1 size=1 at=auto def=true init=$00 weight=5
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-mix:
-   SUBROUTINE
-
-   LDA   acc
-   ASL
-   STA   __local_mix__2
-   LDA   acc+1
-   ROL
-   TAY
-   LDA   #$00
-   ROL
-   ORA   __local_mix__2
-   EOR   __zpabi_mix__v_0
-   TAX
-   TYA
-   EOR   __zpabi_mix__v_1
-   TAY
-   TXA
-   EOR   __zpabi_mix__v_2
-   STA   acc
-   TYA
-   EOR   __zpabi_mix__v_3
-   STA   acc+1
-   RTS
 
 fin0:
    SUBROUTINE
@@ -117,7 +92,12 @@ fin0:
    LDA   ga4
    STA   __zpabi_mix__v_0
    LDA   ga4+1
-   JMP   fin0@tail0
+
+fin0@tail0:
+   SUBROUTINE
+
+   JSR   fin0@run0@run3
+   JMP   mix
 
 fin0@run1:
    SUBROUTINE
@@ -127,7 +107,31 @@ fin0@run1:
    STA   __zpabi_mix__v_3
    LDA   g1
    STA   __zpabi_mix__v_0
-   JMP   mix
+
+mix:
+   SUBROUTINE
+
+   LDA   acc
+   ASL
+   STA   __local_mix__2
+   LDA   acc+1
+   ROL
+   TAY
+   LDA   #$00
+   ROL
+   ORA   __local_mix__2
+   EOR   __zpabi_mix__v_0
+   TAX
+   TYA
+   EOR   __zpabi_mix__v_1
+   TAY
+   TXA
+   EOR   __zpabi_mix__v_2
+   STA   acc
+   TYA
+   EOR   __zpabi_mix__v_3
+   STA   acc+1
+   RTS
 
 fin0@run0:
    SUBROUTINE
@@ -143,12 +147,6 @@ fin0@run0@run3:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    RTS
-
-fin0@tail0:
-   SUBROUTINE
-
-   JSR   fin0@run0@run3
-   JMP   mix
 
 fin1:
    SUBROUTINE
@@ -244,31 +242,6 @@ f6@run2:
 main:
    SUBROUTINE
 
-   LDA   gs5+1
-   CMP   g2
-   LDA   gs5+2
-   SBC   g2+1
-   LDA   #$00
-   SBC   g2+2
-   LDA   #$00
-   SBC   g2+3
-   LDA   #$00
-   SBC   g2+4
-   LDA   #$00
-   SBC   g2+5
-   LDA   #$00
-   SBC   g2+6
-   LDA   #$00
-   SBC   g2+7
-   BVC   .cmp_novf@6
-   EOR   #$80
-.cmp_novf@6:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   AND   #$07
-   CMP   #$01
    LDA   gs5+3
    CLC
    SBC   #$01
@@ -279,9 +252,9 @@ main:
    STA   g2
    LDA   #$00
    STA   g2+1
-   BPL   .sx_done@8
+   BPL   .sx_done@7
    LDA   #$FF
-.sx_done@8:
+.sx_done@7:
    STA   g2+2
    STA   g2+3
    JSR   f6@run2
@@ -289,19 +262,19 @@ main:
    CMP   #$94
    LDA   ga4+1
    SBC   #$5B
-   BVC   .cmp_novf@9
+   BVC   .cmp_novf@8
    EOR   #$80
-.cmp_novf@9:
+.cmp_novf@8:
    ASL
    LDA   #$00
    ROL
    STA   gs5+1
-   BMI   .sx_neg@10
+   BMI   .sx_neg@9
    LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
+   BEQ   .sx_done@10
+.sx_neg@9:
    LDA   #$FF
-.sx_done@11:
+.sx_done@10:
    STA   gs5+2
    LDX   #$04
 .main@rot@0:

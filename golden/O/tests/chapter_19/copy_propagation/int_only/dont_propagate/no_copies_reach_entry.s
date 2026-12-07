@@ -10,10 +10,20 @@ __local_target__a	EQU	$83
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; def target params=__zpabi_target__a_0,__zpabi_target__a_1,__zpabi_target__flag_0,__zpabi_target__flag_1 locals=__local_target__a indirect=false in_cycle=false param_regs=A,X,,
 ; call main -> target
+; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$01
+   STA   __zpabi_target__flag_0
+   LDA   #$00
+   STA   __zpabi_target__flag_1
+   LDX   #$00
+   LDA   #$04
 
 target:
    SUBROUTINE
@@ -28,14 +38,3 @@ target:
    LDX   #$00
    LDA   #$0A
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$01
-   STA   __zpabi_target__flag_0
-   LDA   #$00
-   STA   __zpabi_target__flag_1
-   LDX   #$00
-   LDA   #$04
-   JMP   target

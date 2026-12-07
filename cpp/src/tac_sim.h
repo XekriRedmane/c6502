@@ -220,6 +220,10 @@ class Simulator {
   std::unordered_map<std::int64_t, std::string> addr_to_function_;
   mutable std::unordered_map<std::string, std::unique_ptr<SymInfo>> sym_cache_;
   std::vector<std::unique_ptr<Frame>> frames_;
+  // The function that resets the stacks (`FunAttr::reset_stack`) which
+  // the last instruction called, until `call` drops the call's frames and
+  // enters it.
+  std::optional<std::string> restart_;
   std::optional<std::uint64_t> step_limit_;
   std::uint64_t steps_ = 0;
 };

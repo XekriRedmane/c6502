@@ -184,7 +184,8 @@ struct Compare;
 struct BitTest;
 struct LoadAddress;
 struct Phi;
-using Type_instruction = std::variant<Mov, Ret, Return, FunctionPrologue, AllocateStack, Add, Sub, Call, ClearCarry, SetCarry, Inc, Dec, Push, Pop, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, Branch, JumpTable, DecimalArith, SetDecimal, ClearDecimal, StackPointerToX, Compare, BitTest, LoadAddress, Phi>;
+struct ResetStack;
+using Type_instruction = std::variant<Mov, Ret, Return, FunctionPrologue, AllocateStack, Add, Sub, Call, ClearCarry, SetCarry, Inc, Dec, Push, Pop, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, Branch, JumpTable, DecimalArith, SetDecimal, ClearDecimal, StackPointerToX, Compare, BitTest, LoadAddress, Phi, ResetStack>;
 struct Mov {
   Type_operand src;
   Type_operand dst;
@@ -344,6 +345,10 @@ struct Phi {
   std::vector<Type_asm_phi_arg> args;
   bool operator==(const Phi& other) const;
 };
+struct ResetStack {
+  bool soft_stack = false;
+  bool operator==(const ResetStack& other) const;
+};
 
 // static_init
 struct CharInit;
@@ -492,6 +497,7 @@ enum class Kind_instruction : std::uint8_t {
   BitTest,
   LoadAddress,
   Phi,
+  ResetStack,
 };
 inline Kind_instruction kind(const Type_instruction& v) noexcept {
   return static_cast<Kind_instruction>(v.index());
@@ -761,6 +767,9 @@ inline bool Phi::operator==(const Phi& other) const {
   return dst == other.dst
       && args == other.args;
 }
+inline bool ResetStack::operator==(const ResetStack& other) const {
+  return soft_stack == other.soft_stack;
+}
 inline bool CharInit::operator==(const CharInit& other) const {
   return value == other.value;
 }
@@ -912,6 +921,8 @@ void write(::c6502::asdl::Writer& w, const LoadAddress& v);
 LoadAddress read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<LoadAddress>);
 void write(::c6502::asdl::Writer& w, const Phi& v);
 Phi read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Phi>);
+void write(::c6502::asdl::Writer& w, const ResetStack& v);
+ResetStack read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<ResetStack>);
 void write(::c6502::asdl::Writer& w, const Type_asm_phi_arg& v);
 Type_asm_phi_arg read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_asm_phi_arg>);
 void write(::c6502::asdl::Writer& w, const AsmPhiArg& v);
@@ -1025,6 +1036,7 @@ void repr(std::string& out, const Compare& v);
 void repr(std::string& out, const BitTest& v);
 void repr(std::string& out, const LoadAddress& v);
 void repr(std::string& out, const Phi& v);
+void repr(std::string& out, const ResetStack& v);
 void repr(std::string& out, const Type_asm_phi_arg& v);
 void repr(std::string& out, const AsmPhiArg& v);
 void repr(std::string& out, const Type_operand& v);
@@ -1110,6 +1122,7 @@ void pretty(std::string& out, const Compare& v, int depth);
 void pretty(std::string& out, const BitTest& v, int depth);
 void pretty(std::string& out, const LoadAddress& v, int depth);
 void pretty(std::string& out, const Phi& v, int depth);
+void pretty(std::string& out, const ResetStack& v, int depth);
 void pretty(std::string& out, const Type_asm_phi_arg& v, int depth);
 void pretty(std::string& out, const AsmPhiArg& v, int depth);
 void pretty(std::string& out, const Type_operand& v, int depth);

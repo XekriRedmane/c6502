@@ -931,6 +931,17 @@ FoldResult fold(const ir::Type_instruction& instr, const SymbolTable* symbols) {
       }
       return *tv ? replaced(ir::Jump{.target = j.target}) : kDropped;
     }
+    case K::JumpIfMasked: {
+      const auto& j = std::get<ir::JumpIfMasked>(instr);
+      const ir::Type_const* c = constant_of(j.val);
+      const std::optional<asdl::Int> value =
+          c != nullptr ? bit_precise::raw_value(*c) : std::nullopt;
+      if (!value) {
+        break;
+      }
+      const bool nonzero = (*value & j.mask) != 0;
+      return nonzero == j.jump_when_nonzero ? replaced(ir::Jump{.target = j.target}) : kDropped;
+    }
     case K::IndexedLoad: {
       const auto& load = std::get<ir::IndexedLoad>(instr);
       const ir::Type_const* c = constant_of(load.index);

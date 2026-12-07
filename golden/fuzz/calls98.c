@@ -23,6 +23,7 @@ static unsigned _BitInt(56) f3(register int p0) {
     unsigned long l2 = ((((g0) < (p0))) & (((signed char)(p1))));
     unsigned long l3 = ((p0) == (g0));
     l0 += py + (((p0) << ((7) & 7)));
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l3 ^= f3(((p0) % ((p2) | 1)));
     return ((l0) < (((l1) % ((p0) | 1))));
 }

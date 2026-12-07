@@ -1633,23 +1633,13 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@30:
-   BCC   .mul_skip@31
-   CLC
-.mul_skip@31:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@30
+   JSR   umul8x8
    LDY   #$06
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$01
@@ -1897,12 +1887,12 @@ f1:
    LDY   #$37
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@32
+   BMI   .sx_neg@30
    LDA   #$00
-   JMP   .sx_done@33
-.sx_neg@32:
+   JMP   .sx_done@31
+.sx_neg@30:
    LDA   #$FF
-.sx_done@33:
+.sx_done@31:
    INY
    STA   (FP),Y
    INY
@@ -1935,9 +1925,9 @@ f1:
    CLC
    LDA   #$00
    SBC   #$03
-   BVC   .cmp_novf@34
+   BVC   .cmp_novf@32
    EOR   #$80
-.cmp_novf@34:
+.cmp_novf@32:
    ASL
    LDA   #$00
    ROL
@@ -2184,12 +2174,12 @@ f0:
    LDY   #$19
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@35
+   BMI   .sx_neg@33
    LDA   #$00
-   JMP   .sx_done@36
-.sx_neg@35:
+   JMP   .sx_done@34
+.sx_neg@33:
    LDA   #$FF
-.sx_done@36:
+.sx_done@34:
    INY
    STA   (FP),Y
    LDY   #$17
@@ -2209,12 +2199,12 @@ f0:
    LDY   #$1D
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@37
+   BMI   .sx_neg@35
    LDA   #$00
-   JMP   .sx_done@38
-.sx_neg@37:
+   JMP   .sx_done@36
+.sx_neg@35:
    LDA   #$FF
-.sx_done@38:
+.sx_done@36:
    INY
    STA   (FP),Y
    LDY   #$1B
@@ -2231,15 +2221,15 @@ f0:
    LDY   #$20
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@39
+   BNE   .cmp_true@37
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@39
+   BNE   .cmp_true@37
    LDA   #$00
-   JMP   .cmp_end@40
-.cmp_true@39:
+   JMP   .cmp_end@38
+.cmp_true@37:
    LDA   #$01
-.cmp_end@40:
+.cmp_end@38:
    LDY   #$21
    STA   (FP),Y
    LDA   #$00
@@ -2339,12 +2329,12 @@ main:
    INY
    STA   (FP),Y
    LDA   g0+1
-   BMI   .sx_neg@42
+   BMI   .sx_neg@40
    LDA   #$00
-   JMP   .sx_done@43
-.sx_neg@42:
+   JMP   .sx_done@41
+.sx_neg@40:
    LDA   #$FF
-.sx_done@43:
+.sx_done@41:
    INY
    STA   (FP),Y
    INY

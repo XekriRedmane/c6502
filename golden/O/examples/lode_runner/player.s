@@ -294,24 +294,24 @@ DISK_IO	EQU	$C088
 ; item map_row section=.text local=true zero=false
 ; item bg_row section=.text local=true zero=false
 ; item erase_player section=.text local=true zero=false
-; item draw_player section=.text local=true zero=false
-; item check_for_gold_picked_up_by_player section=.text local=true zero=false
 ; item inc_anim_state section=.text local=true zero=false
-; item nudge_player_towards_exact_column section=.text local=true zero=false
 ; item nudge_player_towards_exact_row section=.text local=true zero=false
 ; item leave_cell section=.text local=true zero=false
-; item enter_cell section=.text local=true zero=false
 ; item blocks_player section=.text local=true zero=false
-; item step_down section=.text local=true zero=false
-; item run_or_swing section=.text local=true zero=false
-; item try_moving_left section=.text local=true zero=false
+; item step_down section=.text local=true zero=false into=enter_cell
+; item enter_cell section=.text local=true zero=false
+; item try_moving_left section=.text local=true zero=false into=run_or_swing
+; item run_or_swing section=.text local=true zero=false into=draw_player
+; item draw_player section=.text local=true zero=false
 ; item try_moving_right section=.text local=true zero=false
+; item try_moving_up section=.text local=true zero=false into=climb
 ; item climb section=.text local=true zero=false
-; item try_moving_up section=.text local=true zero=false
 ; item try_moving_up@run1 section=.text local=true zero=false
-; item try_moving_up@run0 section=.text local=true zero=false
+; item try_moving_up@run0 section=.text local=true zero=false into=nudge_player_towards_exact_column
+; item nudge_player_towards_exact_column section=.text local=true zero=false into=check_for_gold_picked_up_by_player
+; item check_for_gold_picked_up_by_player section=.text local=true zero=false
+; item start_digging section=.text local=true zero=false into=keep_digging
 ; item keep_digging section=.text local=true zero=false
-; item start_digging section=.text local=true zero=false
 ; item stands_on_something section=.text local=true zero=false
 ; item move_player section=.text local=false zero=false
 ; item SPRITE_ANIM_SEQS section=.rodata local=true zero=false
@@ -417,77 +417,6 @@ erase_player:
    LDX   __local_erase_player__0
    JMP   erase_sprite_at_pixel_coords
 
-draw_player:
-   SUBROUTINE
-
-   LDX   PLAYER_ANIM_STATE
-   LDA   SPRITE_ANIM_SEQS,X
-   PHA
-   LDX   PLAYER_X_ADJ
-   LDA   PLAYER_COL
-   JSR   half_screen_col_for
-   STA   __local_draw_player__0
-   LDX   PLAYER_Y_ADJ
-   LDA   PLAYER_ROW
-   JSR   screen_row_for
-   TAY
-   PLA
-   LDX   __local_draw_player__0
-   JSR   draw_sprite_at_pixel_coords
-   BEQ   .if_end@2
-   LDA   DIDNT_PICK_UP_GOLD
-   BEQ   .if_end@2
-   LSR   ALIVE
-.if_end@2:
-   RTS
-
-check_for_gold_picked_up_by_player:
-   SUBROUTINE
-
-   LDA   PLAYER_X_ADJ
-   CMP   #$02
-   BNE   .check_for_gold_picked_up_by_player@jthread@0
-   LDA   PLAYER_Y_ADJ
-   CMP   #$02
-   BEQ   .if_end@5
-.check_for_gold_picked_up_by_player@jthread@0:
-   RTS
-.if_end@5:
-   LDX   PLAYER_ROW
-   LDA   LEVEL_BG@lo,X
-   STA   __local_check_for_gold_picked_up_by_player__1
-   LDA   LEVEL_BG@hi,X
-   STA   __local_check_for_gold_picked_up_by_player__2
-   LDY   PLAYER_COL
-   LDA   (__local_check_for_gold_picked_up_by_player__1),Y
-   CMP   #$07
-   BEQ   .if_end@6
-   RTS
-.if_end@6:
-   LSR   DIDNT_PICK_UP_GOLD
-   DEC   GOLD_COUNT
-   STX   GAME_ROWNUM
-   STY   GAME_COLNUM
-   LDA   #$00
-   STA   (__local_check_for_gold_picked_up_by_player__1),Y
-   JSR   draw_sprite_page2
-   LDX   GAME_COLNUM
-   LDY   HALF_SCREEN_COL_TABLE,X
-   LDX   GAME_ROWNUM
-   LDA   SCREEN_ROW_TABLE,X
-   STA   __local_check_for_gold_picked_up_by_player__0
-   TYA
-   TAX
-   LDY   __local_check_for_gold_picked_up_by_player__0
-   LDA   #$07
-   JSR   erase_sprite_at_pixel_coords
-   LDX   #$02
-   LDA   #$50
-   JSR   add_and_update_score
-   LDX   #>gold_tune
-   LDA   #<gold_tune
-   JMP   load_sound_data
-
 inc_anim_state:
    SUBROUTINE
 
@@ -500,22 +429,6 @@ inc_anim_state:
    STA   PLAYER_ANIM_STATE
 .if_end@9:
    RTS
-
-nudge_player_towards_exact_column:
-   SUBROUTINE
-
-   LDA   PLAYER_X_ADJ
-   CMP   #$02
-   BNE   .if_end@10
-   RTS
-.if_end@10:
-   BCS   .if_else@12
-   INC   PLAYER_X_ADJ
-   JMP   check_for_gold_picked_up_by_player
-.if_else@12:
-   DEC   PLAYER_X_ADJ
-.if_end@11:
-   JMP   check_for_gold_picked_up_by_player
 
 nudge_player_towards_exact_row:
    SUBROUTINE
@@ -553,16 +466,6 @@ leave_cell:
    STA   (map_row@ret),Y
    RTS
 
-enter_cell:
-   SUBROUTINE
-
-   LDA   PLAYER_ROW
-   JSR   map_row
-   LDA   #$09
-   LDY   PLAYER_COL
-   STA   (map_row@ret),Y
-   RTS
-
 blocks_player:
    SUBROUTINE
 
@@ -591,37 +494,16 @@ step_down:
    STA   PLAYER_Y_ADJ
    JSR   leave_cell
    INC   PLAYER_ROW
-   JMP   enter_cell
 
-run_or_swing:
+enter_cell:
    SUBROUTINE
 
-   STA   __local_run_or_swing__first
    LDA   PLAYER_ROW
-   JSR   bg_row
+   JSR   map_row
+   LDA   #$09
    LDY   PLAYER_COL
-   LDA   (bg_row@ret),Y
-   CMP   #$04
-   BNE   .if_else@24
-   LDA   __local_run_or_swing__first
-   CLC
-   ADC   #$03
-   TAY
-   LDA   __local_run_or_swing__first
-   CLC
-   ADC   #$05
-   TAX
-   TYA
-   JSR   inc_anim_state
-   JMP   draw_player
-.if_else@24:
-   LDX   __local_run_or_swing__first
-   INX
-   INX
-   LDA   __local_run_or_swing__first
-   JSR   inc_anim_state
-.if_end@23:
-   JMP   draw_player
+   STA   (map_row@ret),Y
+   RTS
 
 try_moving_left:
    SUBROUTINE
@@ -662,7 +544,59 @@ try_moving_left:
    STA   PLAYER_X_ADJ
 .if_end@28:
    LDA   #$00
-   JMP   run_or_swing
+
+run_or_swing:
+   SUBROUTINE
+
+   STA   __local_run_or_swing__first
+   LDA   PLAYER_ROW
+   JSR   bg_row
+   LDY   PLAYER_COL
+   LDA   (bg_row@ret),Y
+   CMP   #$04
+   BNE   .if_else@24
+   LDA   __local_run_or_swing__first
+   CLC
+   ADC   #$03
+   TAY
+   LDA   __local_run_or_swing__first
+   CLC
+   ADC   #$05
+   TAX
+   TYA
+   JSR   inc_anim_state
+   JMP   draw_player
+.if_else@24:
+   LDX   __local_run_or_swing__first
+   INX
+   INX
+   LDA   __local_run_or_swing__first
+   JSR   inc_anim_state
+.if_end@23:
+
+draw_player:
+   SUBROUTINE
+
+   LDX   PLAYER_ANIM_STATE
+   LDA   SPRITE_ANIM_SEQS,X
+   PHA
+   LDX   PLAYER_X_ADJ
+   LDA   PLAYER_COL
+   JSR   half_screen_col_for
+   STA   __local_draw_player__0
+   LDX   PLAYER_Y_ADJ
+   LDA   PLAYER_ROW
+   JSR   screen_row_for
+   TAY
+   PLA
+   LDX   __local_draw_player__0
+   JSR   draw_sprite_at_pixel_coords
+   BEQ   .if_end@2
+   LDA   DIDNT_PICK_UP_GOLD
+   BEQ   .if_end@2
+   LSR   ALIVE
+.if_end@2:
+   RTS
 
 try_moving_right:
    SUBROUTINE
@@ -707,16 +641,6 @@ try_moving_right:
 .if_end@33:
    LDA   #$08
    JMP   run_or_swing
-
-climb:
-   SUBROUTINE
-
-   LDX   #$11
-   LDA   #$10
-   JSR   inc_anim_state
-   JSR   draw_player
-   CLC
-   RTS
 
 try_moving_up:
    SUBROUTINE
@@ -765,7 +689,16 @@ try_moving_up:
    LDA   #$04
    STA   PLAYER_Y_ADJ
 .if_end@42:
-   JMP   climb
+
+climb:
+   SUBROUTINE
+
+   LDX   #$11
+   LDA   #$10
+   JSR   inc_anim_state
+   JSR   draw_player
+   CLC
+   RTS
 
 try_moving_up@run1:
    SUBROUTINE
@@ -779,7 +712,83 @@ try_moving_up@run0:
    SUBROUTINE
 
    JSR   erase_player
-   JMP   nudge_player_towards_exact_column
+
+nudge_player_towards_exact_column:
+   SUBROUTINE
+
+   LDA   PLAYER_X_ADJ
+   CMP   #$02
+   BNE   .if_end@10
+   RTS
+.if_end@10:
+   BCS   .if_else@12
+   INC   PLAYER_X_ADJ
+   JMP   check_for_gold_picked_up_by_player
+.if_else@12:
+   DEC   PLAYER_X_ADJ
+.if_end@11:
+
+check_for_gold_picked_up_by_player:
+   SUBROUTINE
+
+   LDA   PLAYER_X_ADJ
+   CMP   #$02
+   BNE   .check_for_gold_picked_up_by_player@jthread@0
+   LDA   PLAYER_Y_ADJ
+   CMP   #$02
+   BEQ   .if_end@5
+.check_for_gold_picked_up_by_player@jthread@0:
+   RTS
+.if_end@5:
+   LDX   PLAYER_ROW
+   LDA   LEVEL_BG@lo,X
+   STA   __local_check_for_gold_picked_up_by_player__1
+   LDA   LEVEL_BG@hi,X
+   STA   __local_check_for_gold_picked_up_by_player__2
+   LDY   PLAYER_COL
+   LDA   (__local_check_for_gold_picked_up_by_player__1),Y
+   CMP   #$07
+   BEQ   .if_end@6
+   RTS
+.if_end@6:
+   LSR   DIDNT_PICK_UP_GOLD
+   DEC   GOLD_COUNT
+   STX   GAME_ROWNUM
+   STY   GAME_COLNUM
+   LDA   #$00
+   STA   (__local_check_for_gold_picked_up_by_player__1),Y
+   JSR   draw_sprite_page2
+   LDX   GAME_COLNUM
+   LDY   HALF_SCREEN_COL_TABLE,X
+   LDX   GAME_ROWNUM
+   LDA   SCREEN_ROW_TABLE,X
+   STA   __local_check_for_gold_picked_up_by_player__0
+   TYA
+   TAX
+   LDY   __local_check_for_gold_picked_up_by_player__0
+   LDA   #$07
+   JSR   erase_sprite_at_pixel_coords
+   LDX   #$02
+   LDA   #$50
+   JSR   add_and_update_score
+   LDX   #>gold_tune
+   LDA   #<gold_tune
+   JMP   load_sound_data
+
+start_digging:
+   SUBROUTINE
+
+   STA   DIG_DIRECTION
+   STA   KEY_COMMAND
+   STA   KEY_COMMAND_LR
+   CMP   #$01
+   BNE   .cond_else@68
+   LDA   #$0C
+   BNE   .cond_end@69
+.cond_else@68:
+   LDA   #$00
+.cond_end@69:
+   STA   DIG_ANIM_STATE
 
 keep_digging:
    SUBROUTINE
@@ -967,22 +976,6 @@ keep_digging:
    INC   DIG_ANIM_STATE
    CLC
    RTS
-
-start_digging:
-   SUBROUTINE
-
-   STA   DIG_DIRECTION
-   STA   KEY_COMMAND
-   STA   KEY_COMMAND_LR
-   CMP   #$01
-   BNE   .cond_else@68
-   LDA   #$0C
-   BNE   .cond_end@69
-.cond_else@68:
-   LDA   #$00
-.cond_end@69:
-   STA   DIG_ANIM_STATE
-   JMP   keep_digging
 
 stands_on_something:
    SUBROUTINE

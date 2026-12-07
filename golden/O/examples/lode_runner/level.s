@@ -205,10 +205,10 @@ DISK_IO	EQU	$C088
 ; call load_level -> draw_sprite_page2
 ; call load_level -> iris_wipe
 ; item load_level section=.text local=false zero=false
-; item compress_and_save_level_data section=.text local=false zero=false
-; item access_compressed_level_data section=.text local=false zero=false
-; item access_compressed_level_data@run0 section=.text local=true zero=false
+; item compress_and_save_level_data section=.text local=false zero=false into=access_compressed_level_data
+; item access_compressed_level_data section=.text local=false zero=false into=access_disk_or_reset_game
 ; item access_disk_or_reset_game section=.text local=false zero=false
+; item access_compressed_level_data@run0 section=.text local=true zero=false
 ; item access_hi_score_data_from_disk section=.text local=false zero=false
 ; item enable_next_level_ladders section=.text local=false zero=false
 ; item HI_SCORE_DATA_MARKER section=.rodata local=false zero=false
@@ -573,7 +573,6 @@ compress_and_save_level_data:
    CMP   #$10
    BCC   .compress_and_save_level_data@rot@6
    LDA   #$02
-   JMP   access_compressed_level_data
 
 access_compressed_level_data:
    SUBROUTINE
@@ -612,15 +611,6 @@ access_compressed_level_data:
    STA   DOS_IOB+8
    LDA   #>DISK_BUFFER
    JSR   access_compressed_level_data@run0
-   JMP   access_disk_or_reset_game
-
-access_compressed_level_data@run0:
-   SUBROUTINE
-
-   STA   DOS_IOB+9
-   LDA   #$00
-   STA   DOS_IOB+3
-   RTS
 
 access_disk_or_reset_game:
    SUBROUTINE
@@ -631,6 +621,14 @@ access_disk_or_reset_game:
    BCC   .if_end@17
    JMP   reset_game
 .if_end@17:
+   RTS
+
+access_compressed_level_data@run0:
+   SUBROUTINE
+
+   STA   DOS_IOB+9
+   LDA   #$00
+   STA   DOS_IOB+3
    RTS
 
 access_hi_score_data_from_disk:

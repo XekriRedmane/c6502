@@ -1724,24 +1724,14 @@ hrcg_draw_char:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$08
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@10:
-   BCC   .mul_skip@11
-   CLC
-   ADC   #$08
-.mul_skip@11:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@10
+   JSR   umul8x8
    LDY   #$21
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1C
@@ -1836,9 +1826,9 @@ hrcg_draw_char:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@12
+   BVC   .cmp_novf@10
    EOR   #$80
-.cmp_novf@12:
+.cmp_novf@10:
    ASL
    LDA   #$00
    ROL
@@ -2030,9 +2020,9 @@ hrcg_select_font:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@13
+   BVC   .cmp_novf@11
    EOR   #$80
-.cmp_novf@13:
+.cmp_novf@11:
    ASL
    LDA   #$00
    ROL
@@ -2060,9 +2050,9 @@ hrcg_select_font:
    LDA   #$00
    INY
    SBC   (FP),Y
-   BVC   .cmp_novf@14
+   BVC   .cmp_novf@12
    EOR   #$80
-.cmp_novf@14:
+.cmp_novf@12:
    ASL
    LDA   #$00
    ROL
@@ -2265,12 +2255,12 @@ hrcg_save:
    STA   FP+1
 
    LDA   hrcg_saved_valid
-   BEQ   .lnot_true@15
+   BEQ   .lnot_true@13
    LDA   #$00
-   JMP   .lnot_end@16
-.lnot_true@15:
+   JMP   .lnot_end@14
+.lnot_true@13:
    LDA   #$01
-.lnot_end@16:
+.lnot_end@14:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -2432,9 +2422,9 @@ hrcg_restore_column:
    LDA   (FP),Y
    LDY   #$03
    SBC   (FP),Y
-   BVC   .cmp_novf@17
+   BVC   .cmp_novf@15
    EOR   #$80
-.cmp_novf@17:
+.cmp_novf@15:
    ASL
    LDA   #$00
    ROL
@@ -2493,12 +2483,12 @@ hrcg_restore:
    STA   FP+1
 
    LDA   hrcg_saved_valid
-   BEQ   .lnot_true@18
+   BEQ   .lnot_true@16
    LDA   #$00
-   JMP   .lnot_end@19
-.lnot_true@18:
+   JMP   .lnot_end@17
+.lnot_true@16:
    LDA   #$01
-.lnot_end@19:
+.lnot_end@17:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -2694,9 +2684,9 @@ hrcg_set_top_left:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@20
+   BVC   .cmp_novf@18
    EOR   #$80
-.cmp_novf@20:
+.cmp_novf@18:
    ASL
    LDA   #$00
    ROL
@@ -2768,9 +2758,9 @@ hrcg_set_top_left:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@21
+   BVC   .cmp_novf@19
    EOR   #$80
-.cmp_novf@21:
+.cmp_novf@19:
    ASL
    LDA   #$00
    ROL
@@ -2795,12 +2785,12 @@ hrcg_set_top_left:
    LDA   (FP),Y
    STA   WNDTOP
    LDA   hrcg_saved_valid
-   BEQ   .lnot_true@22
+   BEQ   .lnot_true@20
    LDA   #$00
-   JMP   .lnot_end@23
-.lnot_true@22:
+   JMP   .lnot_end@21
+.lnot_true@20:
    LDA   #$01
-.lnot_end@23:
+.lnot_end@21:
    LDY   #$1C
    STA   (FP),Y
    LDA   #$00
@@ -2874,12 +2864,12 @@ hrcg_shifted_control:
    LDA   (FP),Y
    LDY   #$03
    CMP   (FP),Y
-   BEQ   .cmp_true@24
+   BEQ   .cmp_true@22
    LDA   #$00
-   JMP   .cmp_end@25
-.cmp_true@24:
+   JMP   .cmp_end@23
+.cmp_true@22:
    LDA   #$01
-.cmp_end@25:
+.cmp_end@23:
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
@@ -2935,12 +2925,12 @@ hrcg_shifted_control:
    LDA   (FP),Y
    LDY   #$0D
    CMP   (FP),Y
-   BEQ   .cmp_true@26
+   BEQ   .cmp_true@24
    LDA   #$00
-   JMP   .cmp_end@27
-.cmp_true@26:
+   JMP   .cmp_end@25
+.cmp_true@24:
    LDA   #$01
-.cmp_end@27:
+.cmp_end@25:
    LDY   #$0F
    STA   (FP),Y
    LDA   #$00
@@ -3030,12 +3020,12 @@ hrcg_control:
    DEY
    LDA   (FP),Y
    CMP   #$01
-   BEQ   .cmp_true@28
+   BEQ   .cmp_true@26
    LDA   #$00
-   JMP   .cmp_end@29
-.cmp_true@28:
+   JMP   .cmp_end@27
+.cmp_true@26:
    LDA   #$01
-.cmp_end@29:
+.cmp_end@27:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -3051,12 +3041,12 @@ hrcg_control:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$02
-   BEQ   .cmp_true@30
+   BEQ   .cmp_true@28
    LDA   #$00
-   JMP   .cmp_end@31
-.cmp_true@30:
+   JMP   .cmp_end@29
+.cmp_true@28:
    LDA   #$01
-.cmp_end@31:
+.cmp_end@29:
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
@@ -3072,12 +3062,12 @@ hrcg_control:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$03
-   BEQ   .cmp_true@32
+   BEQ   .cmp_true@30
    LDA   #$00
-   JMP   .cmp_end@33
-.cmp_true@32:
+   JMP   .cmp_end@31
+.cmp_true@30:
    LDA   #$01
-.cmp_end@33:
+.cmp_end@31:
    LDY   #$07
    STA   (FP),Y
    LDA   #$00
@@ -3093,12 +3083,12 @@ hrcg_control:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$04
-   BEQ   .cmp_true@34
+   BEQ   .cmp_true@32
    LDA   #$00
-   JMP   .cmp_end@35
-.cmp_true@34:
+   JMP   .cmp_end@33
+.cmp_true@32:
    LDA   #$01
-.cmp_end@35:
+.cmp_end@33:
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
@@ -3114,12 +3104,12 @@ hrcg_control:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$06
-   BEQ   .cmp_true@36
+   BEQ   .cmp_true@34
    LDA   #$00
-   JMP   .cmp_end@37
-.cmp_true@36:
+   JMP   .cmp_end@35
+.cmp_true@34:
    LDA   #$01
-.cmp_end@37:
+.cmp_end@35:
    LDY   #$0B
    STA   (FP),Y
    LDA   #$00
@@ -3135,12 +3125,12 @@ hrcg_control:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$09
-   BEQ   .cmp_true@38
+   BEQ   .cmp_true@36
    LDA   #$00
-   JMP   .cmp_end@39
-.cmp_true@38:
+   JMP   .cmp_end@37
+.cmp_true@36:
    LDA   #$01
-.cmp_end@39:
+.cmp_end@37:
    LDY   #$0D
    STA   (FP),Y
    LDA   #$00
@@ -3156,12 +3146,12 @@ hrcg_control:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$0B
-   BEQ   .cmp_true@40
+   BEQ   .cmp_true@38
    LDA   #$00
-   JMP   .cmp_end@41
-.cmp_true@40:
+   JMP   .cmp_end@39
+.cmp_true@38:
    LDA   #$01
-.cmp_end@41:
+.cmp_end@39:
    LDY   #$0F
    STA   (FP),Y
    LDA   #$00
@@ -3177,12 +3167,12 @@ hrcg_control:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$0C
-   BEQ   .cmp_true@42
+   BEQ   .cmp_true@40
    LDA   #$00
-   JMP   .cmp_end@43
-.cmp_true@42:
+   JMP   .cmp_end@41
+.cmp_true@40:
    LDA   #$01
-.cmp_end@43:
+.cmp_end@41:
    LDY   #$11
    STA   (FP),Y
    LDA   #$00
@@ -3198,12 +3188,12 @@ hrcg_control:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$0E
-   BEQ   .cmp_true@44
+   BEQ   .cmp_true@42
    LDA   #$00
-   JMP   .cmp_end@45
-.cmp_true@44:
+   JMP   .cmp_end@43
+.cmp_true@42:
    LDA   #$01
-.cmp_end@45:
+.cmp_end@43:
    LDY   #$13
    STA   (FP),Y
    LDA   #$00
@@ -3219,12 +3209,12 @@ hrcg_control:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$0F
-   BEQ   .cmp_true@46
+   BEQ   .cmp_true@44
    LDA   #$00
-   JMP   .cmp_end@47
-.cmp_true@46:
+   JMP   .cmp_end@45
+.cmp_true@44:
    LDA   #$01
-.cmp_end@47:
+.cmp_end@45:
    LDY   #$15
    STA   (FP),Y
    LDA   #$00
@@ -3240,12 +3230,12 @@ hrcg_control:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$10
-   BEQ   .cmp_true@48
+   BEQ   .cmp_true@46
    LDA   #$00
-   JMP   .cmp_end@49
-.cmp_true@48:
+   JMP   .cmp_end@47
+.cmp_true@46:
    LDA   #$01
-.cmp_end@49:
+.cmp_end@47:
    LDY   #$17
    STA   (FP),Y
    LDA   #$00
@@ -3261,12 +3251,12 @@ hrcg_control:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$16
-   BEQ   .cmp_true@50
+   BEQ   .cmp_true@48
    LDA   #$00
-   JMP   .cmp_end@51
-.cmp_true@50:
+   JMP   .cmp_end@49
+.cmp_true@48:
    LDA   #$01
-.cmp_end@51:
+.cmp_end@49:
    LDY   #$19
    STA   (FP),Y
    LDA   #$00
@@ -3740,12 +3730,12 @@ hrcg_cout:
    DEY
    LDA   (FP),Y
    CMP   #$80
-   BEQ   .cmp_true@52
+   BEQ   .cmp_true@50
    LDA   #$00
-   JMP   .cmp_end@53
-.cmp_true@52:
+   JMP   .cmp_end@51
+.cmp_true@50:
    LDA   #$01
-.cmp_end@53:
+.cmp_end@51:
    LDY   #$0B
    STA   (FP),Y
    LDA   #$00
@@ -3783,9 +3773,9 @@ hrcg_cout:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@54
+   BVC   .cmp_novf@52
    EOR   #$80
-.cmp_novf@54:
+.cmp_novf@52:
    ASL
    LDA   #$00
    ROL
@@ -3810,12 +3800,12 @@ hrcg_cout:
    DEY
    LDA   (FP),Y
    CMP   #$00
-   BEQ   .cmp_true@55
+   BEQ   .cmp_true@53
    LDA   #$00
-   JMP   .cmp_end@56
-.cmp_true@55:
+   JMP   .cmp_end@54
+.cmp_true@53:
    LDA   #$01
-.cmp_end@56:
+.cmp_end@54:
    LDY   #$13
    STA   (FP),Y
    LDA   #$00
@@ -3858,9 +3848,9 @@ hrcg_cout:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@57
+   BVC   .cmp_novf@55
    EOR   #$80
-.cmp_novf@57:
+.cmp_novf@55:
    ASL
    LDA   #$00
    ROL
@@ -3884,12 +3874,12 @@ hrcg_cout:
    DEY
    LDA   (FP),Y
    CMP   #$40
-   BEQ   .cmp_true@58
+   BEQ   .cmp_true@56
    LDA   #$00
-   JMP   .cmp_end@59
-.cmp_true@58:
+   JMP   .cmp_end@57
+.cmp_true@56:
    LDA   #$01
-.cmp_end@59:
+.cmp_end@57:
    LDY   #$1B
    STA   (FP),Y
    LDA   #$00

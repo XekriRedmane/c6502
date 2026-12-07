@@ -26,6 +26,7 @@ g0	EQU	$27
 ; zp g2 size=1 at=auto def=true init=$9B weight=4
 ; zp g0 size=2 at=auto def=true init=$5E,$00 weight=7
 ; runtime hargs_size=32 hargs_need=20
+; soft_stack
 ; @zp-link-meta-end
 
 rec:
@@ -208,55 +209,43 @@ f3:
    EOR   $80
    BNE   .or_true@1
    LDA   #$00
-   STA   $88
+   STA   $85
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
-   STA   $88
+   STA   $85
    LDA   #$00
 .or_end@2:
-   STA   $87
-   ORA   #$00
-   BPL   .sx_done@2
-   LDA   #$FF
-.sx_done@2:
-   STA   $86
-   STA   $85
    STA   $84
    LDY   #$04
    LDA   (FP),Y
+   BMI   .sx_neg@1
+   LDA   #$00
+   BEQ   .sx_done@2
+.sx_neg@1:
+   LDA   #$FF
+.sx_done@2:
+   STA   $83
    BMI   .sx_neg@3
    LDA   #$00
    BEQ   .sx_done@4
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   STA   $83
-   BMI   .sx_neg@5
-   LDA   #$00
-   BEQ   .sx_done@6
-.sx_neg@5:
-   LDA   #$FF
-.sx_done@6:
    STA   $82
    STA   $81
    STA   $80
-   CMP   $84
-   BNE   .cmp_true@7
-   CMP   $85
-   BNE   .cmp_true@7
-   CMP   $86
-   BNE   .cmp_true@7
+   BNE   .cmp_true@5
    LDA   $83
-   BNE   .cmp_true@7
+   BNE   .cmp_true@5
    LDA   (FP),Y
-   CMP   $88
-   BNE   .cmp_true@7
+   CMP   $85
+   BNE   .cmp_true@5
    LDA   #$00
-   BEQ   .cmp_end@8
-.cmp_true@7:
+   BEQ   .cmp_end@6
+.cmp_true@5:
    LDA   #$01
-.cmp_end@8:
+.cmp_end@6:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
@@ -364,20 +353,20 @@ f2:
    LDA   g1
    AND   #$07
    TAX
-   BEQ   .shift_done@11
-.shift_loop@10:
+   BEQ   .shift_done@9
+.shift_loop@8:
    ASL   $C3
    ROL   $C4
    DEX
-   BNE   .shift_loop@10
-.shift_done@11:
+   BNE   .shift_loop@8
+.shift_done@9:
    LDA   $C4
-   BMI   .sx_neg@12
+   BMI   .sx_neg@10
    LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
+   BEQ   .sx_done@11
+.sx_neg@10:
    LDA   #$FF
-.sx_done@13:
+.sx_done@11:
    STA   $C2
    STA   $C1
    STA   $C0
@@ -385,12 +374,12 @@ f2:
    STA   $81
    LDA   g0+1
    STA   $80
-   BMI   .sx_neg@14
+   BMI   .sx_neg@12
    LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
+   BEQ   .sx_done@13
+.sx_neg@12:
    LDA   #$FF
-.sx_done@15:
+.sx_done@13:
    STA   HARGS+2
    STA   HARGS+3
    LDA   $81
@@ -442,12 +431,12 @@ f2:
    SEC
    SBC   #$10
    STA   $81
-   BMI   .sx_neg@16
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@17:
+.sx_done@15:
    STA   $80
    LDA   $C3
    CLC
@@ -609,12 +598,12 @@ f0:
    STA   $81
    LDA   g0+1
    STA   $80
-   BMI   .sx_neg@20
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@21
-.sx_neg@20:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@21:
+.sx_done@19:
    STA   HARGS+2
    STA   HARGS+3
    LDA   $81
@@ -648,9 +637,9 @@ f0:
    ORA   $81
    ORA   $82
    ORA   $83
-   BEQ   .cmp_end@22
+   BEQ   .cmp_end@20
    LDA   #$01
-.cmp_end@22:
+.cmp_end@20:
    CMP   #$01
 
    ; epilogue
@@ -751,12 +740,12 @@ main:
    STA   $83
    LDA   g0+1
    STA   $82
-   BMI   .sx_neg@23
+   BMI   .sx_neg@21
    LDA   #$00
-   BEQ   .sx_done@24
-.sx_neg@23:
+   BEQ   .sx_done@22
+.sx_neg@21:
    LDA   #$FF
-.sx_done@24:
+.sx_done@22:
    STA   $81
    STA   $80
    LDA   $83

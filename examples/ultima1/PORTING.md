@@ -90,10 +90,16 @@ declare the library's and the engine's routines and the game's state.
     A routine that falls into `MSG_PRINT` with its caller's text, such
     as `MSG_AT`, `PROMPT_LINE`, or `POPUP_TEXT`, takes its text the same
     way and passes it on with `msg_print(text)` as its last action,
-    which c6502 makes a `JMP`. The other arguments after a `JSR` (the
-    file library's paths, the menu picker, and the table address that
-    `STR_NTH_CAP` reads) become ordinary arguments, since they're
-    addresses or are built at run time.
+    which c6502 makes a `JMP`. A routine that runs where the runtime
+    helpers of that convention aren't in memory, such as U1.SYSTEM's
+    `PRINT_INLINE` in page one, takes its text with
+    `[[c6502::inline_string(self_contained)]]` and walks it with
+    `for (; *text != 0; ++text)`, so that it pulls its return address
+    and returns past the NUL itself, as the original does. The other
+    arguments after a `JSR` (the file library's paths, the menu
+    picker, and the table address that `STR_NTH_CAP` reads) become
+    ordinary arguments, since they're addresses or are built at run
+    time.
   - A value passed or returned in a register or a flag becomes a
     parameter or a return value. A routine that returns two things
     returns a struct, or takes a pointer.

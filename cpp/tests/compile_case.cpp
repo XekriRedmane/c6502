@@ -1,5 +1,6 @@
 #include "compile_case.h"
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <fstream>
@@ -337,6 +338,23 @@ std::vector<std::string> function_body(const std::string& asm_text, std::string_
     out.push_back(line);
   }
   return out;
+}
+
+bool tail_calls(const std::string& asm_text, std::string_view name, std::string_view callee) {
+  const std::vector<std::string> body = function_body(asm_text, name);
+  const std::string jump = "JMP " + std::string(callee);
+  if (std::find(body.begin(), body.end(), jump) != body.end()) return true;
+  if (!body.empty() && (body.back() == "RTS" || body.back().starts_with("JMP "))) return false;
+  const std::string label = "\n" + std::string(name) + ":\n";
+  bool past = false;
+  for (const std::string& raw : lines(std::string_view(asm_text).substr(asm_text.find(label)))) {
+    if (raw.empty() || raw[0] == ' ' || raw[0] == '\t' || raw[0] == ';' || raw[0] == '.') {
+      continue;
+    }
+    if (past) return raw == std::string(callee) + ":";
+    past = raw == std::string(name) + ":";
+  }
+  return false;
 }
 
 std::vector<std::string> lines(std::string_view text) {

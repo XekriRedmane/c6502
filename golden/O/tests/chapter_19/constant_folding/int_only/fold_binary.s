@@ -10,8 +10,6 @@ __local_main__4	EQU	$84
 __local_main__5	EQU	$85
 __local_main__6	EQU	$86
 __local_main__7	EQU	$87
-__local_target_ge_false__0	EQU	$90
-__local_target_lt_true__0	EQU	$90
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15 indirect=false in_cycle=false
@@ -19,14 +17,14 @@ __local_target_lt_true__0	EQU	$90
 ; def target_div params= locals= indirect=false in_cycle=false
 ; def target_eq_false params= locals= indirect=false in_cycle=false
 ; def target_eq_true params= locals= indirect=false in_cycle=false
-; def target_ge_false params= locals=__local_target_ge_false__0 indirect=false in_cycle=false
+; def target_ge_false params= locals= indirect=false in_cycle=false
 ; def target_ge_true params= locals= indirect=false in_cycle=false
 ; def target_gt_false params= locals= indirect=false in_cycle=false
 ; def target_gt_true params= locals= indirect=false in_cycle=false
 ; def target_le_false params= locals= indirect=false in_cycle=false
 ; def target_le_true params= locals= indirect=false in_cycle=false
 ; def target_lt_false params= locals= indirect=false in_cycle=false
-; def target_lt_true params= locals=__local_target_lt_true__0 indirect=false in_cycle=false
+; def target_lt_true params= locals= indirect=false in_cycle=false
 ; def target_mult params= locals= indirect=false in_cycle=false
 ; def target_neq_false params= locals= indirect=false in_cycle=false
 ; def target_neq_true params= locals= indirect=false in_cycle=false
@@ -49,29 +47,27 @@ __local_target_lt_true__0	EQU	$90
 ; call main -> target_neq_true
 ; call main -> target_rem
 ; call main -> target_sub
-; item target_add section=.text local=false zero=false
-; item target_add@tail3 section=.text local=true zero=false
-; item target_add@tail3@tail5 section=.text local=true zero=false
+; item target_add section=.text local=false zero=false into=target_add@tail3
+; item target_add@tail3 section=.text local=true zero=false into=target_add@tail3@tail5
+; item target_add@tail3@tail5 section=.text local=true zero=false into=target_add@tail3@tail4
 ; item target_add@tail3@tail4 section=.text local=true zero=false
 ; item target_sub section=.text local=false zero=false
 ; item target_sub@run1 section=.text local=true zero=false
 ; item target_mult section=.text local=false zero=false
 ; item target_div section=.text local=false zero=false
-; item target_rem section=.text local=false zero=false
-; item target_rem@tail1 section=.text local=true zero=false
+; item target_rem section=.text local=false zero=false into=target_rem@tail1
+; item target_rem@tail1 section=.text local=true zero=false into=target_rem@tail0
 ; item target_rem@tail0 section=.text local=true zero=false
 ; item target_eq_true section=.text local=false zero=false
-; item target_eq_false section=.text local=false zero=false
+; item target_eq_false section=.text local=false zero=false into=target_eq_false@tail2
 ; item target_eq_false@tail2 section=.text local=true zero=false
-; item target_eq_false@tail2@run3 section=.text local=true zero=false
+; item target_eq_false@tail2@run2 section=.text local=true zero=false
 ; item target_neq_true section=.text local=false zero=false
 ; item target_neq_false section=.text local=false zero=false
 ; item target_gt_true section=.text local=false zero=false
 ; item target_gt_false section=.text local=false zero=false
 ; item target_ge_true section=.text local=false zero=false
 ; item target_ge_false section=.text local=false zero=false
-; item target_ge_false@run2 section=.text local=true zero=false
-; item target_ge_false@tail6 section=.text local=true zero=false
 ; item target_lt_true section=.text local=false zero=false
 ; item target_lt_false section=.text local=false zero=false
 ; item target_le_true section=.text local=false zero=false
@@ -86,7 +82,6 @@ target_add:
    SUBROUTINE
 
    LDA   #$2C
-   JMP   target_add@tail3
 
 target_add@tail3:
    SUBROUTINE
@@ -98,13 +93,11 @@ target_add@tail3:
    STA   HARGS+18
    LDY   #$00
    STY   HARGS+19
-   JMP   target_add@tail3@tail5
 
 target_add@tail3@tail5:
    SUBROUTINE
 
    STY   HARGS+20
-   JMP   target_add@tail3@tail4
 
 target_add@tail3@tail4:
    SUBROUTINE
@@ -158,15 +151,12 @@ target_div:
 target_rem:
    SUBROUTINE
 
-   JMP   target_rem@tail1
-
 target_rem@tail1:
    SUBROUTINE
 
    LDA   #$01
    JSR   target_sub@run1
    LDY   #$00
-   JMP   target_rem@tail0
 
 target_rem@tail0:
    SUBROUTINE
@@ -183,15 +173,13 @@ target_eq_true:
 target_eq_false:
    SUBROUTINE
 
-   JMP   target_eq_false@tail2
-
 target_eq_false@tail2:
    SUBROUTINE
 
-   JSR   target_eq_false@tail2@run3
+   JSR   target_eq_false@tail2@run2
    JMP   target_rem@tail0
 
-target_eq_false@tail2@run3:
+target_eq_false@tail2@run2:
    SUBROUTINE
 
    LDA   #$00
@@ -228,63 +216,12 @@ target_ge_true:
 target_ge_false:
    SUBROUTINE
 
-   SEC
-   LDA   #$08
-   SBC   #$E2
-   LDA   #$00
-   SBC   #$01
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   ROL
-   STA   __local_target_ge_false__0
-   LDA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
-   JSR   target_ge_false@run2
-   LDA   __local_target_ge_false__0
-   JMP   target_ge_false@tail6
-
-target_ge_false@run2:
-   SUBROUTINE
-
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
-   STA   HARGS+23
-   RTS
-
-target_ge_false@tail6:
-   SUBROUTINE
-
-   JSR   target_sub@run1
-   RTS
+   JMP   target_eq_false@tail2
 
 target_lt_true:
    SUBROUTINE
 
-   LDA   #$00
-   CLC
-   SBC   #$00
-   LDA   #$01
-   SBC   #$01
-   LDA   #$00
-   SBC   #$00
-   LDA   #$40
-   SBC   #$00
-   LDA   #$00
-   ROL
-   STA   __local_target_lt_true__0
-   LDA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
-   JSR   target_ge_false@run2
-   LDA   __local_target_lt_true__0
-   JMP   target_ge_false@tail6
+   JMP   target_rem@tail1
 
 target_lt_false:
    SUBROUTINE
@@ -306,24 +243,24 @@ main:
 
    JSR   target_add
    LDA   HARGS+23
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@0
    LDA   HARGS+22
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@0
    LDA   HARGS+21
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@0
    LDA   HARGS+20
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@0
    LDA   HARGS+19
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@0
    LDA   HARGS+18
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@0
    LDA   HARGS+17
    CMP   #$01
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@0
    LDA   HARGS+16
    CMP   #$2C
    BEQ   .if_end@0
-.jcmp_skip@4:
+.jcmp_skip@0:
    LDA   #$01
 .xjump@0:
    JSR   target_sub@run1
@@ -359,98 +296,98 @@ main:
    STA   __local_main__0
    LDA   HARGS+23
    CMP   __local_main__0
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@1
    LDA   HARGS+22
    CMP   __local_main__1
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@1
    LDA   HARGS+21
    CMP   __local_main__2
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@1
    LDA   HARGS+20
    CMP   __local_main__3
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@1
    LDA   HARGS+19
    CMP   __local_main__4
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@1
    LDA   HARGS+18
    CMP   __local_main__5
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@1
    LDA   HARGS+17
    CMP   __local_main__6
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@1
    LDA   HARGS+16
    CMP   __local_main__7
    BEQ   .if_end@1
-.jcmp_skip@5:
+.jcmp_skip@1:
    LDA   #$02
    JMP   .xjump@0
 .if_end@1:
    JSR   target_mult
    LDA   HARGS+23
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@2
    LDA   HARGS+22
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@2
    LDA   HARGS+21
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@2
    LDA   HARGS+20
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@2
    LDA   HARGS+19
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@2
    LDA   HARGS+18
    CMP   #$0F
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@2
    LDA   HARGS+17
    CMP   #$42
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@2
    LDA   HARGS+16
    CMP   #$40
    BEQ   .if_end@2
-.jcmp_skip@6:
+.jcmp_skip@2:
    LDA   #$03
    JMP   .xjump@0
 .if_end@2:
    JSR   target_div
    LDA   HARGS+23
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@3
    LDA   HARGS+22
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@3
    LDA   HARGS+21
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@3
    LDA   HARGS+20
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@3
    LDA   HARGS+19
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@3
    LDA   HARGS+18
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@3
    LDA   HARGS+17
    CMP   #$01
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@3
    LDA   HARGS+16
    CMP   #$15
    BEQ   .if_end@3
-.jcmp_skip@7:
+.jcmp_skip@3:
    LDA   #$04
    JMP   .xjump@0
 .if_end@3:
    JSR   target_rem
    LDA   HARGS+23
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@4
    LDA   HARGS+22
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@4
    LDA   HARGS+21
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@4
    LDA   HARGS+20
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@4
    LDA   HARGS+19
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@4
    LDA   HARGS+18
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@4
    LDA   HARGS+17
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@4
    LDA   HARGS+16
    CMP   #$01
    BEQ   .if_end@4
-.jcmp_skip@8:
+.jcmp_skip@4:
    LDA   #$05
    JMP   .xjump@0
 .if_end@4:
@@ -526,7 +463,7 @@ main:
    LDA   #$11
    JMP   .xjump@0
 .if_end@16:
-   JSR   target_eq_false@tail2@run3
+   JSR   target_eq_false@tail2@run2
    JMP   .xjump@1
 
 main@run0:

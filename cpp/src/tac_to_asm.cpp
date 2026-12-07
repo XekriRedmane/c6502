@@ -182,10 +182,9 @@
 // the count in X, and a signed right shift of a value whose top byte is
 // zero is logical. An unsigned 1-byte `/` or `%` by a constant from 1 to
 // 255 is a loop of subtractions with the quotient in X and the remainder
-// in A, and a 16-bit `*` of two values with one significant byte is an
-// 8-by-8 shift-and-add loop. An `IndexedLoad` or `IndexedSymbolStore`
-// with a constant index needs no X, since it reads or writes `name+k`
-// with absolute addressing.
+// in A. An `IndexedLoad` or `IndexedSymbolStore` with a constant index
+// needs no X, since it reads or writes `name+k` with absolute
+// addressing.
 //
 // The comparisons are lowered inline too.
 //
@@ -912,13 +911,6 @@ ir::Program Translator::translate_program(const tac::Program& prog) {
   // alone decides the cell size at emission.
   ir::Program out;
   passes::NameSet emitted;
-  int byte_products = 0;
-  for (const auto& tl : prog.top_level) {
-    if (const auto* fn = as<tac::Function>(tl)) {
-      byte_products += count_byte_products(*fn);
-    }
-  }
-  call_byte_products = byte_products >= 2;
   for (const auto& tl : prog.top_level) {
     const auto* sv = as<tac::StaticVariable>(tl);
     if (sv == nullptr) {
@@ -1013,16 +1005,29 @@ Renames register_param_locals(Translator& t, const std::vector<std::string>& par
   return renames;
 }
 
+// Returns whether `fn` takes its inline string in the self-contained
+// form (passes/inline_string_form.h), whose first instruction is a
+// `PullReturnAddress`.
+bool pulls_return_address(const tac::Function& fn) {
+  return std::any_of(fn.instructions.begin(), fn.instructions.end(),
+                     [](const auto& ins) { return isa<tac::PullReturnAddress>(ins); });
+}
+
 // Appends to `out` the call of `inline_str_arg` that gives the address
 // of the string after the JSR in A and X, and its copy into a local
 // that the body reads in place of the inline-string parameter, adds the
 // local to the symbol table, and returns `{parameter: local}`. It comes
 // after the register parameters' copies, since it writes A and X, and
 // the helper leaves Y alone. A parameter read only to pass the string
-// on needs no copy, since the callee reads the return address itself.
+// on is not copied, since the callee reads the return address itself.
+// A function in the self-contained form gets neither the call nor the
+// copy, since it pulls the return address itself.
 Renames inline_string_param_local(Translator& t, const tac::Function& fn,
                                   const passes::ZpLayout& layout, Instrs& out) {
   Renames renames;
+  if (pulls_return_address(fn)) {
+    return renames;
+  }
   std::size_t flat = 0;
   for (const auto& p : fn.params) {
     const int n = t.size_of(tac::Var{p});
@@ -1249,7 +1254,7 @@ ir::Function Translator::translate_function(const tac::Function& fn) {
     }
   }
   const bool prior_fixes = fixes_return;
-  fixes_return = takes_inline_string(name);
+  fixes_return = takes_inline_string(name) && !pulls_return_address(fn);
   return_fixed = false;
   ret_lowered = false;
   current_bindings = bindings.find(name);
@@ -1452,6 +1457,29 @@ Instrs Translator::translate_instruction(const tac::Type_instruction& instr) {
       return translate_indirect_indexed_load(std::get<tac::IndirectIndexedLoad>(instr));
     case K::IndirectIndexedStore:
       return translate_indirect_indexed_store(std::get<tac::IndirectIndexedStore>(instr));
+    case K::PullReturnAddress: {
+      const auto& i = std::get<tac::PullReturnAddress>(instr);
+      if (!takes_inline_string(current_fn_name.value_or(""))) {
+        return translate_instruction(tac::Copy{.src = i.src, .dst = i.dst});
+      }
+      const ir::Type_operand dst = translate_val(i.dst);
+      Instrs out{ir::Pop{.dst = reg_a()}, ir::Mov{.src = reg_a(), .dst = byte_at(dst, 0)},
+                 ir::Pop{.dst = reg_a()}, ir::Mov{.src = reg_a(), .dst = byte_at(dst, 1)}};
+      // The increment works in place, so that the pointer keeps one slot.
+      const std::string carried = make_label("pull");
+      append(out, {ir::Inc{.dst = byte_at(dst, 0)}, ir::Branch{.cond = ir::NE{}, .target = carried},
+                   ir::Inc{.dst = byte_at(dst, 1)}, ir::Label{.name = carried}});
+      return out;
+    }
+    case K::PushReturnAddress: {
+      const auto& i = std::get<tac::PushReturnAddress>(instr);
+      if (!takes_inline_string(current_fn_name.value_or(""))) {
+        return {};
+      }
+      const ir::Type_operand src = translate_val(i.src);
+      return {ir::Mov{.src = byte_at(src, 1), .dst = reg_a()}, ir::Push{.src = reg_a()},
+              ir::Mov{.src = byte_at(src, 0), .dst = reg_a()}, ir::Push{.src = reg_a()}};
+    }
     case K::Phi:
       break;
   }

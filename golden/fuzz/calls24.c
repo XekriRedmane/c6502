@@ -52,12 +52,12 @@ static bool f1(const char *ps [[c6502::inline_string]], int * pp) {
     g0 += l2;
     return ((((100) + (g1))) < (((l1) & (l2))));
 }
-unsigned char f0(const char *ps [[c6502::inline_string]], unsigned long p0, signed char p1) {
+unsigned char f0(const char *ps [[c6502::inline_string(self_contained)]], unsigned long p0, signed char p1) {
     unsigned char l0 = (~((p1) << ((p1) & 7)));
     unsigned char l1 = ((((g0) % ((p0) | 1))) >= (((g2) & (l0))));
     long l2 = ((((p0) >> ((l1) & 7))) ^ (p0));
     unsigned int l3 = ((((p0) >= (g2))) <= (((l0) <= (l1))));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     struct s4 t0 = f2(((1) % ((0) | 1)), l2, ((long)(g0)), l2);
     l2 ^= ((long)t0.a + (long)t0.b);
     g0 += l2;

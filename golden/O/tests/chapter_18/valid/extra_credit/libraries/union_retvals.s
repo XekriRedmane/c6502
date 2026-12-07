@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_pass_params_and_return_in_mem__result_17	EQU	$80
 __zpabi_malloc__size_0	EQU	$80
 __zpabi_pass_borderline_union__i2_0	EQU	$80
 __zpabi_pass_gp_union_in_memory__two_xmm_0	EQU	$80
@@ -781,6 +780,7 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; item pass_params_and_return_in_mem section=.text local=false zero=false
 ; item return_struct_with_union section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
+; soft_stack
 ; @zp-link-meta-end
 
 return_one_double:
@@ -1135,134 +1135,9 @@ pass_params_and_return_in_mem:
    TXA
    JSR   exit
 .if_end@2:
-   CLC
-   LDA   FP
-   ADC   #$07
-   STA   __local_pass_params_and_return_in_mem__result_17
-   LDA   FP+1
-   ADC   #$00
-   STA   __local_pass_params_and_return_in_mem__result_17+1
-   LDY   #$00
-   LDA   (__local_pass_params_and_return_in_mem__result_17),Y
-   STA   __local_pass_params_and_return_in_mem__result_17
-   LDA   #$00
-   CMP   #$FF
-   BNE   .pass_params_and_return_in_mem@jthread@1
-   LDA   __local_pass_params_and_return_in_mem__result_17
-   CMP   #$8D
-   BNE   .pass_params_and_return_in_mem@jthread@1
-   CLC
-   LDA   FP
-   ADC   #$07
-   STA   __local_pass_params_and_return_in_mem__result_9
-   LDA   FP+1
-   ADC   #$00
-   STA   __local_pass_params_and_return_in_mem__result_9+1
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_10
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_11
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_12
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_13
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_14
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_15
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_16
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   CMP   #$41
-   BNE   .pass_params_and_return_in_mem@jthread@1
-   LDA   __local_pass_params_and_return_in_mem__result_16
-   CMP   #$0B
-   BNE   .pass_params_and_return_in_mem@jthread@1
-   LDA   __local_pass_params_and_return_in_mem__result_15
-   CMP   #$20
-   BNE   .pass_params_and_return_in_mem@jthread@1
-   LDA   __local_pass_params_and_return_in_mem__result_14
-   CMP   #$72
-   BNE   .pass_params_and_return_in_mem@jthread@1
-   LDA   __local_pass_params_and_return_in_mem__result_13
-   BNE   .pass_params_and_return_in_mem@jthread@1
-   LDA   __local_pass_params_and_return_in_mem__result_12
-   BNE   .pass_params_and_return_in_mem@jthread@1
-   LDA   __local_pass_params_and_return_in_mem__result_11
-   BNE   .pass_params_and_return_in_mem@jthread@1
-   LDA   __local_pass_params_and_return_in_mem__result_10
-   CMP   #$00
-   BEQ   .if_end@5
-.pass_params_and_return_in_mem@jthread@1:
    LDX   #$FF
    LDA   #$FE
    JSR   exit
-.if_end@5:
-   CLC
-   LDA   FP
-   ADC   #$10
-   STA   __local_pass_params_and_return_in_mem__result_9
-   LDA   FP+1
-   ADC   #$00
-   STA   __local_pass_params_and_return_in_mem__result_9+1
-   LDY   #$00
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_10
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_11
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_12
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_13
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_14
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_15
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   STA   __local_pass_params_and_return_in_mem__result_16
-   INY
-   LDA   (__local_pass_params_and_return_in_mem__result_9),Y
-   CMP   #$40
-   BNE   .pass_params_and_return_in_mem@jthread@2
-   LDA   __local_pass_params_and_return_in_mem__result_16
-   CMP   #$50
-   BNE   .pass_params_and_return_in_mem@jthread@2
-   LDA   __local_pass_params_and_return_in_mem__result_15
-   CMP   #$B0
-   BNE   .pass_params_and_return_in_mem@jthread@2
-   LDA   __local_pass_params_and_return_in_mem__result_14
-   BNE   .pass_params_and_return_in_mem@jthread@2
-   LDA   __local_pass_params_and_return_in_mem__result_13
-   BNE   .pass_params_and_return_in_mem@jthread@2
-   LDA   __local_pass_params_and_return_in_mem__result_12
-   BNE   .pass_params_and_return_in_mem@jthread@2
-   LDA   __local_pass_params_and_return_in_mem__result_11
-   BNE   .pass_params_and_return_in_mem@jthread@2
-   LDA   __local_pass_params_and_return_in_mem__result_10
-   CMP   #$00
-   BNE   .pass_params_and_return_in_mem@jthread@2
-   CLC
-   LDA   FP
-   ADC   #$10
-   STA   __local_pass_params_and_return_in_mem__result_17
-   LDA   FP+1
-   ADC   #$00
-   STA   __local_pass_params_and_return_in_mem__result_17+1
-.pass_params_and_return_in_mem@jthread@2:
    LDX   #$FF
    LDA   #$FD
    JSR   exit
@@ -1525,25 +1400,25 @@ pass_params_and_return_in_mem:
    INY
    LDA   (__local_pass_params_and_return_in_mem__result_9),Y
    CMP   #$C0
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@0
    LDA   __local_pass_params_and_return_in_mem__result_16
    CMP   #$C3
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@0
    LDA   __local_pass_params_and_return_in_mem__result_15
    CMP   #$4A
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@0
    LDA   __local_pass_params_and_return_in_mem__result_14
    CMP   #$40
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@0
    LDA   __local_pass_params_and_return_in_mem__result_13
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@0
    LDA   __local_pass_params_and_return_in_mem__result_12
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@0
    LDA   __local_pass_params_and_return_in_mem__result_11
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@0
    LDA   __local_pass_params_and_return_in_mem__result_10
    BEQ   .if_end@16
-.jcmp_skip@2:
+.jcmp_skip@0:
    LDX   #$FF
    LDA   #$FB
    JSR   exit
@@ -1566,8 +1441,6 @@ pass_params_and_return_in_mem:
    STA   __local_pass_params_and_return_in_mem__result_15
    LDA   #$51
    STA   __local_pass_params_and_return_in_mem__result_16
-   LDA   #$00
-   STA   __local_pass_params_and_return_in_mem__result_17
    LDY   #$03
    LDA   (FP),Y
    STA   DPTR

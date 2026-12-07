@@ -495,13 +495,13 @@ WAIT	EQU	$FCA8
 ; item trigger_scene_event section=.text local=false zero=false
 ; item inc_stat section=.text local=true zero=false
 ; item pickup_treasure section=.text local=false zero=false
-; item check_location_match section=.text local=true zero=false
 ; item pick_random_char section=.text local=true zero=false
 ; item pick_random_mob section=.text local=true zero=false
 ; item process_char_events section=.text local=true zero=false
 ; item find_mob_by_faction section=.text local=true zero=false
 ; item event_spawn_mob section=.text local=true zero=false
-; item event_faction_scene_cont section=.text local=true zero=false
+; item event_faction_scene_cont section=.text local=true zero=false into=check_location_match
+; item check_location_match section=.text local=true zero=false
 ; item random_events section=.text local=false zero=false
 ; item random_events@run1 section=.text local=true zero=false
 ; item scan_for_hostile section=.text local=true zero=false
@@ -860,18 +860,6 @@ pickup_treasure:
    STA   (__local_pickup_treasure__ev),Y
    RTS
 
-check_location_match:
-   SUBROUTINE
-
-   LDA   ACTIVE_CHAR
-   JSR   get_char_record
-   CMP   LOCATION_POS
-   BNE   .if_end@21
-   LDA   #$00
-   STA   LOCATION_POS
-.if_end@21:
-   RTS
-
 pick_random_char:
    SUBROUTINE
 
@@ -1052,7 +1040,18 @@ event_faction_scene_cont:
    LDA   __local_event_faction_scene_cont__index
    STA   ACTIVE_CHAR
    JSR   scene_setup
-   JMP   check_location_match
+
+check_location_match:
+   SUBROUTINE
+
+   LDA   ACTIVE_CHAR
+   JSR   get_char_record
+   CMP   LOCATION_POS
+   BNE   .if_end@21
+   LDA   #$00
+   STA   LOCATION_POS
+.if_end@21:
+   RTS
 
 random_events:
    SUBROUTINE

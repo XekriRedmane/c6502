@@ -46,13 +46,15 @@ struct Unit {
   OrderedMap<std::string, std::string> tails;
 };
 
-// An item for `fall_through`: its name, whether it's a function, and the
-// function its final `JMP` goes to, if it ends in one. `payload` is the
+// An item for `fall_through`: its name, whether it's a function, the
+// function its final `JMP` goes to, if it ends in one, and the function
+// it runs on into with no `JMP` (`ItemMeta::into`). `payload` is the
 // caller's, which `fall_through` hands back unread.
 struct Entry {
   std::string name;
   bool function = false;
   std::optional<std::string> tail;
+  std::optional<std::string> into;
   std::size_t payload = 0;
 };
 
@@ -80,8 +82,12 @@ std::optional<std::string> tail_jump(const elf::SectionPtr& sec,
 // ends by jumping to another function of `entries` moved right before
 // it, paired with true when its jump is dropped, so the first runs into
 // the second. With `reorder` false, only a function already right
-// before its target loses its jump, and nothing moves. The comment in
-// link_layout.cpp gives the rules.
+// before its target loses its jump, and nothing moves. A function with
+// an `into` goes right before that function whatever `reorder` is, and
+// is paired with false, since it has no jump to drop. The comment in
+// link_layout.cpp gives the rules. Throws
+// `CompileError("LayoutError", ...)` when an `into` names no function
+// of `entries`, or when two of them name one function or close a loop.
 std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entries,
                                                  bool reorder = true);
 

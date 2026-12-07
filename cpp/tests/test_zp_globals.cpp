@@ -47,6 +47,18 @@ TEST_CASE("zp_globals: a helper's footprint is its own extent or a callee's, whi
   }
 }
 
+TEST_CASE("zp_globals: hargs_need counts a helper that a JMP tail-calls") {
+  // `f` ends with `JMP mul32`, its only use of the helper, so its need
+  // is all of the bytes mul32 touches, though its own code touches none.
+  const c6502::passes::HelperFootprints& fp = c6502::passes::helper_footprints();
+  REQUIRE(fp.at("mul32") > 8);
+  const asm_ir::Function fn{.name = "f",
+                            .is_global = true,
+                            .params = {},
+                            .instructions = {asm_ir::Jump{.target = "mul32", .reg_args = {}}}};
+  CHECK(c6502::passes::hargs_need(asm_ir::Program{.top_level = {fn}}, fp) == fp.at("mul32"));
+}
+
 TEST_CASE("zp_globals: hargs_need counts the bytes of a DecimalArith") {
   const asm_ir::Function fn{
       .name = "f",

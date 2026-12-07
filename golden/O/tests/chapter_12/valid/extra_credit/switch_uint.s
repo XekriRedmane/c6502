@@ -13,63 +13,11 @@ __local_main__1	EQU	$85
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def switch_on_uint params=__zpabi_switch_on_uint__ui_0,__zpabi_switch_on_uint__ui_1,__zpabi_switch_on_uint__ui_2,__zpabi_switch_on_uint__ui_3 locals= indirect=false in_cycle=false
 ; call main -> switch_on_uint
-; item switch_on_uint section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run0 section=.text local=true zero=false
+; item main@run0 section=.text local=true zero=false into=switch_on_uint
+; item switch_on_uint section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-switch_on_uint:
-   SUBROUTINE
-
-   LDA   __zpabi_switch_on_uint__ui_3
-   BNE   .default@4
-   LDA   __zpabi_switch_on_uint__ui_2
-   BNE   .vthread@0
-   LDA   __zpabi_switch_on_uint__ui_1
-   BNE   .vthread@1
-   LDA   __zpabi_switch_on_uint__ui_0
-   CMP   #$05
-   BEQ   .case@1
-   LDA   __zpabi_switch_on_uint__ui_3
-   BNE   .default@4
-   LDA   __zpabi_switch_on_uint__ui_2
-   BNE   .vthread@0
-   LDA   __zpabi_switch_on_uint__ui_1
-.vthread@1:
-   CMP   #$FF
-   BNE   .default@4
-   LDA   __zpabi_switch_on_uint__ui_0
-   CMP   #$F6
-   BEQ   .case@2
-   LDA   __zpabi_switch_on_uint__ui_3
-   BNE   .default@4
-   LDA   __zpabi_switch_on_uint__ui_2
-.vthread@0:
-   CMP   #$02
-   BNE   .default@4
-   LDA   __zpabi_switch_on_uint__ui_1
-   BNE   .default@4
-   LDA   __zpabi_switch_on_uint__ui_0
-   CMP   #$0A
-   BEQ   .case@3
-   BNE   .default@4
-.case@1:
-   LDX   #$00
-   TXA
-   RTS
-.case@2:
-   LDX   #$00
-   LDA   #$01
-   RTS
-.case@3:
-   LDX   #$00
-   LDA   #$02
-   RTS
-.default@4:
-   LDX   #$00
-   LDA   #$03
-   RTS
 
 main:
    SUBROUTINE
@@ -128,4 +76,55 @@ main@run0:
    STA   __zpabi_switch_on_uint__ui_1
    STA   __zpabi_switch_on_uint__ui_2
    STA   __zpabi_switch_on_uint__ui_3
-   JMP   switch_on_uint
+
+switch_on_uint:
+   SUBROUTINE
+
+   LDA   __zpabi_switch_on_uint__ui_3
+   BNE   .default@4
+   LDA   __zpabi_switch_on_uint__ui_2
+   BNE   .vthread@0
+   LDA   __zpabi_switch_on_uint__ui_1
+   BNE   .vthread@1
+   LDA   __zpabi_switch_on_uint__ui_0
+   CMP   #$05
+   BEQ   .case@1
+   LDA   __zpabi_switch_on_uint__ui_3
+   BNE   .default@4
+   LDA   __zpabi_switch_on_uint__ui_2
+   BNE   .vthread@0
+   LDA   __zpabi_switch_on_uint__ui_1
+.vthread@1:
+   CMP   #$FF
+   BNE   .default@4
+   LDA   __zpabi_switch_on_uint__ui_0
+   CMP   #$F6
+   BEQ   .case@2
+   LDA   __zpabi_switch_on_uint__ui_3
+   BNE   .default@4
+   LDA   __zpabi_switch_on_uint__ui_2
+.vthread@0:
+   CMP   #$02
+   BNE   .default@4
+   LDA   __zpabi_switch_on_uint__ui_1
+   BNE   .default@4
+   LDA   __zpabi_switch_on_uint__ui_0
+   CMP   #$0A
+   BEQ   .case@3
+   BNE   .default@4
+.case@1:
+   LDX   #$00
+   TXA
+   RTS
+.case@2:
+   LDX   #$00
+   LDA   #$01
+   RTS
+.case@3:
+   LDX   #$00
+   LDA   #$02
+   RTS
+.default@4:
+   LDX   #$00
+   LDA   #$03
+   RTS

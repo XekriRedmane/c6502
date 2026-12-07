@@ -72,14 +72,14 @@ __local_test_update_nested_struct_thru_retval__small_1	EQU	$8D
 ; call test_get_struct_ptr -> make_struct_outer
 ; call test_update_member_thru_retval -> get_static_struct_ptr
 ; call test_update_nested_struct_thru_retval -> get_static_struct_ptr
-; item test_get_struct_ptr section=.text local=false zero=false
-; item test_get_struct_ptr@tail1 section=.text local=true zero=false
+; item test_get_struct_ptr section=.text local=false zero=false into=test_get_struct_ptr@tail0
 ; item test_get_struct_ptr@tail0 section=.text local=true zero=false
 ; item test_get_struct_pointer_member section=.text local=false zero=false
 ; item get_static_struct_ptr section=.text local=false zero=false
 ; item test_update_member_thru_retval section=.text local=false zero=false
 ; item test_update_nested_struct_thru_retval section=.text local=false zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=test_get_struct_ptr@tail1
+; item test_get_struct_ptr@tail1 section=.text local=true zero=false
 ; item @6.s section=.bss local=true zero=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -217,14 +217,6 @@ test_get_struct_ptr:
    TXA
    RTS
 .if_end@10:
-   JMP   test_get_struct_ptr@tail0
-
-test_get_struct_ptr@tail1:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
 
 test_get_struct_ptr@tail0:
    SUBROUTINE
@@ -591,7 +583,13 @@ main:
    LDA   #$04
    RTS
 .if_end@22:
-   JMP   test_get_struct_ptr@tail1
+
+test_get_struct_ptr@tail1:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 @6.s:
    DS.B  12

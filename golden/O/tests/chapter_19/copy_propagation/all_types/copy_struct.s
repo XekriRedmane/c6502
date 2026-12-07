@@ -18,11 +18,31 @@ __local_callee__1	EQU	$8E
 ; def target params= locals=__local_target__s2_3,__local_target__s2_2,__local_target__s2_1,__local_target__s2_0 indirect=false in_cycle=false
 ; call main -> target
 ; call target -> callee
+; item main section=.text local=false zero=false into=target
+; item target section=.text local=false zero=false into=callee
 ; item callee section=.text local=false zero=false
-; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+target:
+   SUBROUTINE
+
+   LDA   #$00
+   LDY   #$03
+   STY   __zpabi_callee__a_0
+   STA   __zpabi_callee__a_1
+   INY
+   STY   __zpabi_callee__a_2
+   STA   __zpabi_callee__a_3
+   DEY
+   STY   __zpabi_callee__b_0
+   STA   __zpabi_callee__b_1
+   INY
+   STY   __zpabi_callee__b_2
+   STA   __zpabi_callee__b_3
 
 callee:
    SUBROUTINE
@@ -78,26 +98,3 @@ callee:
    LDX   #$00
    TXA
    RTS
-
-target:
-   SUBROUTINE
-
-   LDA   #$00
-   LDY   #$03
-   STY   __zpabi_callee__a_0
-   STA   __zpabi_callee__a_1
-   INY
-   STY   __zpabi_callee__a_2
-   STA   __zpabi_callee__a_3
-   DEY
-   STY   __zpabi_callee__b_0
-   STA   __zpabi_callee__b_1
-   INY
-   STY   __zpabi_callee__b_2
-   STA   __zpabi_callee__b_3
-   JMP   callee
-
-main:
-   SUBROUTINE
-
-   JMP   target

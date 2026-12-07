@@ -20,11 +20,12 @@ __local_target__result_1	EQU	$96
 __local_target__result_0	EQU	$97
 
 ; @zp-link-meta-begin
-; def callee params= locals=__local_callee__0,__local_callee__1 indirect=false in_cycle=false
+; def callee params= locals= indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; def target params= locals=__local_target__i_7,__local_target__i_6,__local_target__i_5,__local_target__i_4,__local_target__i_3,__local_target__i_2,__local_target__i_1,__local_target__i_0,__local_target__result_7,__local_target__result_6,__local_target__result_5,__local_target__result_4,__local_target__result_3,__local_target__result_2,__local_target__result_1,__local_target__result_0 indirect=false in_cycle=false
 ; call main -> target
-; item callee section=.text local=false zero=false
+; item callee section=.text local=false zero=false into=callee@tail0
+; item callee@tail0 section=.text local=true zero=false
 ; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
@@ -41,23 +42,22 @@ callee:
    STY   HARGS+2
    STA   HARGS+3
    JSR   sdivmod16
-   LDA   HARGS+5
-   BMI   .sx_neg@0
-   LDA   #$00
-   BEQ   .sx_done@1
-.sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
-   STA   HARGS+23
    LDA   HARGS+4
    STA   HARGS+16
    LDA   HARGS+5
    STA   HARGS+17
+   LDA   #$00
+   STA   HARGS+18
+   LDY   #$00
+
+callee@tail0:
+   SUBROUTINE
+
+   STY   HARGS+19
+   STY   HARGS+20
+   STY   HARGS+21
+   STY   HARGS+22
+   STA   HARGS+23
    RTS
 
 target:
@@ -99,9 +99,9 @@ target:
    SBC   #$00
    LDA   __local_target__i_7
    SBC   #$00
-   BVC   .jcmp_novf@2
+   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@2:
+.jcmp_novf@0:
    BPL   .loop@0_break
    LDA   __local_target__result_0
    SEC
@@ -170,29 +170,29 @@ main:
    JSR   target
    LDA   HARGS+23
    CMP   #$FF
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   HARGS+22
    CMP   #$FF
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   HARGS+21
    CMP   #$FF
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   HARGS+20
    CMP   #$FF
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   HARGS+19
    CMP   #$FF
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   HARGS+18
    CMP   #$FF
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   HARGS+17
    CMP   #$ED
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@1
    LDA   HARGS+16
    CMP   #$13
    BEQ   .if_end@1
-.jcmp_skip@3:
+.jcmp_skip@1:
    LDA   #$01
    STA   HARGS+16
    LDA   #$00
@@ -200,12 +200,7 @@ main:
    LDY   #$00
 .xjump@0:
    STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
-   STA   HARGS+23
-   RTS
+   JMP   callee@tail0
 .if_end@1:
    LDA   #$00
    STA   HARGS+16

@@ -28,6 +28,7 @@ __local_f2__0	EQU	$80
 ; zp g2 size=4 at=auto def=true init=$87,$00,$00,$00 weight=18
 ; zp g1 size=2 at=auto def=true init=$64,$00 weight=8
 ; runtime hargs_size=32 hargs_need=20
+; soft_stack
 ; @zp-link-meta-end
 
 rec:
@@ -590,12 +591,6 @@ f0:
    STA   $C1
    LDA   g0
    STA   $80
-   LDA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
-.sx_done@11:
-   STA   HARGS+2
-   STA   HARGS+3
    LDA   g2
    ORA   #$01
    STA   HARGS+4
@@ -609,24 +604,21 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
+   LDY   #$00
+   STY   HARGS+2
+   STA   HARGS+3
    JSR   udivmod32
    LDA   HARGS+12
-   STA   $83
-   LDA   HARGS+13
    STA   $82
-   LDA   $C2
-   BEQ   .cmp_true@13
-   LDA   #$00
-   BEQ   .cmp_end@12
-.cmp_true@13:
-   LDA   #$01
-.cmp_end@12:
+   LDA   HARGS+13
    STA   $81
-   LDA   #$FF
-   SEC
-   SBC   $C3
+   LDA   $C2
+   BEQ   .cmp_true@11
    LDA   #$00
-   ROL
+   BEQ   .cmp_end@10
+.cmp_true@11:
+   LDA   #$01
+.cmp_end@10:
    STA   $80
    SEC
    LDA   SSP
@@ -644,9 +636,6 @@ f0:
    LDA   #$64
    INY
    STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
    LDA   $82
    INY
    STA   (SSP),Y
@@ -654,6 +643,9 @@ f0:
    INY
    STA   (SSP),Y
    LDA   $80
+   INY
+   STA   (SSP),Y
+   LDA   #$01
    INY
    STA   (SSP),Y
    LDA   $C0
@@ -665,12 +657,12 @@ f0:
    LDA   $C2
    EOR   $80
    STA   $81
-   BMI   .sx_neg@14
+   BMI   .sx_neg@12
    LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
+   BEQ   .sx_done@13
+.sx_neg@12:
    LDA   #$FF
-.sx_done@15:
+.sx_done@13:
    STA   $80
    SEC
    LDA   SSP
@@ -708,16 +700,9 @@ f0:
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
-   STA   $83
-   LDA   HARGS+9
-   STA   $82
-   LDA   HARGS+11
-   ORA   HARGS+10
-   ORA   $82
-   ORA   $83
-   BEQ   .cmp_end@16
+   BEQ   .cmp_end@14
    LDA   #$01
-.cmp_end@16:
+.cmp_end@14:
 
    ; epilogue
    PHA

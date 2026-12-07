@@ -29,7 +29,10 @@ Five steps, run in order on the function's CFG.
    successor doesn't need the terminator, since falling through gets
    there. That covers `Jump(L)` when L's block is next, and a
    conditional jump to L when L is next, where the taken edge and the
-   fall-through coincide. A `Ret` stays, since its successor is EXIT.
+   fall-through coincide. A jump past blocks that hold only labels, as
+   the arms of an `&&` whose value went unread leave them, goes too,
+   unless the block after them holds a Phi. A `Ret` stays, since its
+   successor is EXIT.
 
 5. Drop the labels nothing names. A `Label(L)` at a block's start goes
    when no remaining jump targets L and no `PhiArg.pred_label` is L. The
@@ -200,24 +203,51 @@ void fold_singleton_phis(Cfg& cfg) {
   }
 }
 
+// Returns whether `blk` holds nothing but a label, or nothing at all,
+// so that control falls through it.
+bool passes_through(const BasicBlock& blk) {
+  return blk.instructions.empty() ||
+         (blk.instructions.size() == 1 && std::holds_alternative<ir::Label>(blk.instructions[0]));
+}
+
+// The blocks go last to first, so that a jump dropped from a block lets
+// the jumps before it pass through the emptied block.
 void remove_useless_jumps(Cfg& cfg) {
-  for (std::size_t i = 0; i + 1 < cfg.block_order.size(); ++i) {
+  for (std::size_t n = cfg.block_order.size(); n >= 2; --n) {
+    const std::size_t i = n - 2;
     const int bid = cfg.block_order[i];
     const int next_bid = cfg.block_order[i + 1];
     BasicBlock& blk = *cfg.blocks.find(bid);
     if (blk.instructions.empty() || jump_target(blk.instructions.back()) == nullptr) {
       continue;
     }
-    if (std::any_of(blk.successors.begin(), blk.successors.end(), [&](int s) { return s != next_bid; })) {
+    // Falling through from `blk` enters the run of label-only blocks
+    // that starts at the next block, and then the first block after it.
+    std::vector<int> reached{next_bid};
+    for (std::size_t k = i + 1;
+         k + 1 < cfg.block_order.size() && passes_through(cfg.blocks.at(cfg.block_order[k])); ++k) {
+      reached.push_back(cfg.block_order[k + 1]);
+    }
+    if (std::any_of(blk.successors.begin(), blk.successors.end(), [&](int s) {
+          return std::find(reached.begin(), reached.end(), s) == reached.end();
+        })) {
+      continue;
+    }
+    // A jump past the next block changes which block enters the one it
+    // lands on, which a Phi there names.
+    const bool past_next = std::any_of(blk.successors.begin(), blk.successors.end(),
+                                       [&](int s) { return s != next_bid; });
+    if (past_next &&
+        std::ranges::any_of(cfg.blocks.at(reached.back()).instructions,
+                            [](const auto& ins) { return std::holds_alternative<ir::Phi>(ins); })) {
       continue;
     }
     blk.instructions.pop_back();
-    blk.successors = {next_bid};
-    std::vector<int>& next_preds = cfg.blocks.find(next_bid)->predecessors;
-    if (std::count(next_preds.begin(), next_preds.end(), bid) > 1) {
-      std::erase(next_preds, bid);
-      next_preds.push_back(bid);
+    for (const int s : blk.successors) {
+      std::erase(cfg.blocks.find(s)->predecessors, bid);
     }
+    blk.successors = {next_bid};
+    cfg.blocks.find(next_bid)->predecessors.push_back(bid);
   }
 }
 

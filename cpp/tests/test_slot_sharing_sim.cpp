@@ -233,8 +233,10 @@ TEST_CASE("slot_sharing sim: a forwarded parameter and a local held in its bytes
   CHECK(contains(records[0], "member=add_page:"));
   CHECK(contains(records[0], "member=forward:"));
   CHECK(contains(records[0], "holder=main"));
-  // `forward` passes its parameter on where it already is.
-  CHECK(collapsed_body(text, "forward") == std::vector<std::string>{"JMP add_page"});
+  // `forward` passes its parameter on where it already is, so it's no
+  // more than a second entry to `add_page`.
+  CHECK(collapsed_body(text, "forward").empty());
+  CHECK(tail_calls(text, "forward", "add_page"));
   // The two slots are one pair of bytes.
   const auto e = equs(text);
   CHECK(e.at("__zpabi_forward__p_0") == e.at("__zpabi_add_page__p_0"));
@@ -282,7 +284,8 @@ int main(void) {
   CHECK(contains(records[0], "member=take:"));
   CHECK(contains(records[0], "member=take_next:"));
   CHECK(contains(records[0], "holder=main"));
-  CHECK(collapsed_body(text, "take_next") == std::vector<std::string>{"JMP take"});
+  CHECK(collapsed_body(text, "take_next").empty());
+  CHECK(tail_calls(text, "take_next", "take"));
   const std::vector<std::string> main = collapsed_body(text, "main");
   REQUIRE(main.size() >= 3);
   CHECK(std::vector<std::string>(main.begin(), main.begin() + 3) ==

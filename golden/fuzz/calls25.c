@@ -55,7 +55,7 @@ signed char f2(unsigned long p0, unsigned long p1, unsigned char p2, long p3, co
     unsigned long l1 = p0;
     signed char l2 = (((~p0)) == (((0) != (p3))));
     register unsigned char ry = (unsigned char)(l0);
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((p3) / ((p0) | 1))) / ((p1) | 1));
 }
 unsigned int f1(void) {

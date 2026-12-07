@@ -223,7 +223,9 @@ std::vector<ll::Unit> units_from(const Value& v,
                     .section = it.items.at(1).string,
                     .local = it.items.at(2).boolean,
                     .zero = it.items.at(3).boolean,
-                    .merge = it.items.at(4).boolean};
+                    .merge = it.items.at(4).boolean,
+                    .into = it.items.size() > 5 ? std::optional(it.items[5].string)
+                                                : std::nullopt};
       unit.sections.insert_or_assign(meta.name,
                                      sections.at(static_cast<std::size_t>(refs.at(i).integer)));
       unit.items.push_back(std::move(meta));
@@ -338,6 +340,7 @@ std::string check(std::string_view kind, const json::Value& args, const json::Va
         entry.name = e.items.at(0).string;
         entry.function = e.items.at(1).boolean;
         if (e.items.at(2).kind != Value::Kind::kNull) entry.tail = e.items.at(2).string;
+        if (e.items.size() > 3) entry.into = e.items[3].string;
         entry.payload = entries.size();
         entries.push_back(std::move(entry));
       }

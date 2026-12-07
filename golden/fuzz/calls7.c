@@ -19,11 +19,12 @@ bool f4(int * pp, signed char p0, long p1, long p2, register unsigned int p3, co
     l0 += rec(3, (int)(((1000) / ((p0) | 1))));
     return (~((l0) < (g0)));
 }
-static struct s1 f3(const char *ps [[c6502::inline_string]], signed char p0, long p1, signed char p2) {
+static struct s1 f3(const char *ps [[c6502::inline_string(self_contained)]], signed char p0, long p1, signed char p2) {
     signed char l0 = ((((p2) >> ((g0) & 7))) - (((g0) != (p0))));
     unsigned char l1 = (-g0);
     unsigned char l2 = ((((7) <= (p2))) ^ ((!p1)));
     signed char l3 = ((g0) == (((p1) - (l0))));
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     int box4 = (int)(l0);
     l2 ^= f4(&box4, ((l2) / ((l2) | 1)), ((g0) < (p1)), (~p1), ((unsigned char)(l2)), "HELLO");
     l2 += box4;

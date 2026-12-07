@@ -9,8 +9,8 @@ DPTR	EQU	$24
 ; def target params= locals= indirect=false in_cycle=false
 ; call main -> target
 ; item callee section=.text local=false zero=false
+; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -21,14 +21,12 @@ callee:
    TXA
    RTS
 
+main:
+   SUBROUTINE
+
 target:
    SUBROUTINE
 
    LDX   #$00
    LDA   #$2D
    RTS
-
-main:
-   SUBROUTINE
-
-   JMP   target

@@ -47,10 +47,11 @@ int f1(const char *ps [[c6502::inline_string]], unsigned char p0, signed char p1
     l0 += ssum("\x7F\x05x", (unsigned char)(((l2) ^ (3)))) ^ sfwd((unsigned char)(((long)(p3))), "\xC1\xFF");
     return l0;
 }
-struct s4 f0(int p0, register unsigned char p1, long p2, unsigned long p3, unsigned char py, const char *ps [[c6502::inline_string]]) {
+struct s4 f0(int p0, register unsigned char p1, long p2, unsigned long p3, unsigned char py, const char *ps [[c6502::inline_string(self_contained)]]) {
     unsigned _BitInt(18) l0 = 2;
     unsigned char l1 = (~((p2) / ((255) | 1)));
     l0 += py + (((1) <= (p2)));
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     for (int it = 0; it < 3; it++) { struct s3 t0 = f2(((p1) / ((p3) | 1)), ((1) + (g0)), p0); l1 += ((long)t0.a) + it; }
     return (struct s4){(unsigned char)(p2), (int)(((((p1) || (p3))) & (((l1) / ((g1) | 1)))))};
 }

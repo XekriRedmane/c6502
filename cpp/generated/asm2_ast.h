@@ -169,7 +169,8 @@ struct BitTest;
 struct LoadAddress;
 struct Comment;
 struct Blank;
-using Type_instruction = std::variant<Mov, Return, Add, Sub, Call, InlineBytes, StackPointerToX, ClearCarry, SetCarry, Inc, Dec, Push, Pop, SetDecimal, ClearDecimal, PushStatus, PullStatus, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, Branch, JumpTable, Compare, BitTest, LoadAddress, Comment, Blank>;
+struct XToStackPointer;
+using Type_instruction = std::variant<Mov, Return, Add, Sub, Call, InlineBytes, StackPointerToX, ClearCarry, SetCarry, Inc, Dec, Push, Pop, SetDecimal, ClearDecimal, PushStatus, PullStatus, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, Branch, JumpTable, Compare, BitTest, LoadAddress, Comment, Blank, XToStackPointer>;
 struct Mov {
   Type_operand src;
   Type_operand dst;
@@ -306,6 +307,9 @@ struct Comment {
 };
 struct Blank {
   bool operator==(const Blank& other) const;
+};
+struct XToStackPointer {
+  bool operator==(const XToStackPointer& other) const;
 };
 
 // static_init
@@ -455,6 +459,7 @@ enum class Kind_instruction : std::uint8_t {
   LoadAddress,
   Comment,
   Blank,
+  XToStackPointer,
 };
 inline Kind_instruction kind(const Type_instruction& v) noexcept {
   return static_cast<Kind_instruction>(v.index());
@@ -691,6 +696,9 @@ inline bool Comment::operator==(const Comment& other) const {
 inline bool Blank::operator==(const Blank&) const {
   return true;
 }
+inline bool XToStackPointer::operator==(const XToStackPointer&) const {
+  return true;
+}
 inline bool CharInit::operator==(const CharInit& other) const {
   return value == other.value;
 }
@@ -842,6 +850,8 @@ void write(::c6502::asdl::Writer& w, const Comment& v);
 Comment read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Comment>);
 void write(::c6502::asdl::Writer& w, const Blank& v);
 Blank read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Blank>);
+void write(::c6502::asdl::Writer& w, const XToStackPointer& v);
+XToStackPointer read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<XToStackPointer>);
 void write(::c6502::asdl::Writer& w, const Type_operand& v);
 Type_operand read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_operand>);
 void write(::c6502::asdl::Writer& w, const Imm& v);
@@ -949,6 +959,7 @@ void repr(std::string& out, const BitTest& v);
 void repr(std::string& out, const LoadAddress& v);
 void repr(std::string& out, const Comment& v);
 void repr(std::string& out, const Blank& v);
+void repr(std::string& out, const XToStackPointer& v);
 void repr(std::string& out, const Type_operand& v);
 void repr(std::string& out, const Imm& v);
 void repr(std::string& out, const Reg& v);
@@ -1031,6 +1042,7 @@ void pretty(std::string& out, const BitTest& v, int depth);
 void pretty(std::string& out, const LoadAddress& v, int depth);
 void pretty(std::string& out, const Comment& v, int depth);
 void pretty(std::string& out, const Blank& v, int depth);
+void pretty(std::string& out, const XToStackPointer& v, int depth);
 void pretty(std::string& out, const Type_operand& v, int depth);
 void pretty(std::string& out, const Imm& v, int depth);
 void pretty(std::string& out, const Reg& v, int depth);

@@ -48,7 +48,7 @@ __local_reverse_subscript__arr_1	EQU	$BD
 ; call main -> reverse_subscript
 ; call main -> subscript_static
 ; call main -> update_element
-; item integer_types section=.text local=false zero=false
+; item integer_types section=.text local=false zero=false into=integer_types@tail0
 ; item integer_types@tail0 section=.text local=true zero=false
 ; item reverse_subscript section=.text local=false zero=false
 ; item subscript_static section=.text local=false zero=false
@@ -115,7 +115,6 @@ integer_types:
    LDA   #$04
    RTS
 .if_end@3:
-   JMP   integer_types@tail0
 
 integer_types@tail0:
    SUBROUTINE

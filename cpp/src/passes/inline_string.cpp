@@ -7,7 +7,8 @@ using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
 bool is_marker(std::string_view marker) {
-  return marker == kInlineStringMarker || marker == kInferredMarker;
+  return marker == kInlineStringMarker || marker == kSelfContainedMarker ||
+         marker == kInferredMarker;
 }
 
 bool names_arrival(std::string_view marker) { return !marker.empty() && !is_marker(marker); }

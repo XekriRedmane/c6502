@@ -2,6 +2,7 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+__local_main__0	EQU	$80
 __zpabi_malloc__size_0	EQU	$80
 __zpabi_pass_borderline_union__i2_0	EQU	$80
 __zpabi_pass_gp_union_in_memory__two_xmm_0	EQU	$80
@@ -42,6 +43,7 @@ __zpabi_test_uneven_union_array__u_0	EQU	$80
 __zpabi_test_union_array__u_0	EQU	$80
 __zpabi_test_xmm_and_gp__u_0	EQU	$80
 __zpabi_test_xmm_and_gp_nested__u_0	EQU	$80
+__local_main__1	EQU	$81
 __zpabi_malloc__size_1	EQU	$81
 __zpabi_pass_borderline_union__i2_1	EQU	$81
 __zpabi_pass_gp_union_in_memory__two_xmm_1	EQU	$81
@@ -82,6 +84,7 @@ __zpabi_test_uneven_union_array__u_1	EQU	$81
 __zpabi_test_union_array__u_1	EQU	$81
 __zpabi_test_xmm_and_gp__u_1	EQU	$81
 __zpabi_test_xmm_and_gp_nested__u_1	EQU	$81
+__local_main__2	EQU	$82
 __zpabi_malloc__size_2	EQU	$82
 __zpabi_pass_borderline_union__i3_0	EQU	$82
 __zpabi_pass_gp_union_in_memory__two_xmm_2	EQU	$82
@@ -121,6 +124,7 @@ __zpabi_test_uneven_union_array__u_2	EQU	$82
 __zpabi_test_union_array__u_2	EQU	$82
 __zpabi_test_xmm_and_gp__u_2	EQU	$82
 __zpabi_test_xmm_and_gp_nested__u_2	EQU	$82
+__local_main__3	EQU	$83
 __zpabi_malloc__size_3	EQU	$83
 __zpabi_pass_borderline_union__i3_1	EQU	$83
 __zpabi_pass_gp_union_in_memory__two_xmm_3	EQU	$83
@@ -160,6 +164,7 @@ __zpabi_test_uneven_union_array__u_3	EQU	$83
 __zpabi_test_union_array__u_3	EQU	$83
 __zpabi_test_xmm_and_gp__u_3	EQU	$83
 __zpabi_test_xmm_and_gp_nested__u_3	EQU	$83
+__local_main__4	EQU	$84
 __zpabi_pass_borderline_union__i4_0	EQU	$84
 __zpabi_pass_gp_union_in_memory__two_xmm_4	EQU	$84
 __zpabi_pass_in_mem_first__mem_4	EQU	$84
@@ -197,6 +202,7 @@ __zpabi_test_uneven_union_array__u_4	EQU	$84
 __zpabi_test_union_array__u_4	EQU	$84
 __zpabi_test_xmm_and_gp__u_4	EQU	$84
 __zpabi_test_xmm_and_gp_nested__u_4	EQU	$84
+__local_main__5	EQU	$85
 __zpabi_pass_borderline_union__i4_1	EQU	$85
 __zpabi_pass_gp_union_in_memory__two_xmm_5	EQU	$85
 __zpabi_pass_in_mem_first__mem_5	EQU	$85
@@ -234,6 +240,7 @@ __zpabi_test_uneven_union_array__u_5	EQU	$85
 __zpabi_test_union_array__u_5	EQU	$85
 __zpabi_test_xmm_and_gp__u_5	EQU	$85
 __zpabi_test_xmm_and_gp_nested__u_5	EQU	$85
+__local_main__6	EQU	$86
 __zpabi_pass_borderline_union__i5_0	EQU	$86
 __zpabi_pass_gp_union_in_memory__two_xmm_6	EQU	$86
 __zpabi_pass_in_mem_first__mem_6	EQU	$86
@@ -271,6 +278,7 @@ __zpabi_test_uneven_union_array__u_6	EQU	$86
 __zpabi_test_union_array__u_6	EQU	$86
 __zpabi_test_xmm_and_gp__u_6	EQU	$86
 __zpabi_test_xmm_and_gp_nested__u_6	EQU	$86
+__local_main__7	EQU	$87
 __zpabi_pass_borderline_union__i5_1	EQU	$87
 __zpabi_pass_gp_union_in_memory__two_xmm_7	EQU	$87
 __zpabi_pass_in_mem_first__mem_7	EQU	$87
@@ -305,6 +313,7 @@ __zpabi_test_uneven_union_array__u_7	EQU	$87
 __zpabi_test_union_array__u_7	EQU	$87
 __zpabi_test_xmm_and_gp__u_7	EQU	$87
 __zpabi_test_xmm_and_gp_nested__u_7	EQU	$87
+__local_main__od	EQU	$88
 __zpabi_pass_borderline_union__two_gp_0	EQU	$88
 __zpabi_pass_gp_union_in_memory__two_xmm_8	EQU	$88
 __zpabi_pass_in_mem_first__mem_8	EQU	$88
@@ -494,6 +503,7 @@ __zpabi_test_two_doubles__u_15	EQU	$8F
 __zpabi_test_two_eightbyte_has_struct__u_15	EQU	$8F
 __zpabi_test_union_array__u_15	EQU	$8F
 __zpabi_test_xmm_and_gp_nested__u_15	EQU	$8F
+__local_main__oin	EQU	$90
 __zpabi_pass_borderline_union__two_gp_8	EQU	$90
 __zpabi_pass_gp_union_in_memory__one_gp_struct_0	EQU	$90
 __zpabi_pass_in_mem_first__mem_16	EQU	$90
@@ -559,6 +569,7 @@ __zpabi_pass_uneven_union_in_memory__mixed_regs_15	EQU	$97
 __zpabi_pass_unions_and_structs__two_xmm_9	EQU	$97
 __zpabi_test_contains_union_array__u_23	EQU	$97
 __zpabi_test_lotsa_doubles__u_23	EQU	$97
+__local_main__two_xmm	EQU	$98
 __zpabi_pass_gp_union_in_memory__i3_0	EQU	$98
 __zpabi_pass_in_mem_first__mixed_regs_0	EQU	$98
 __zpabi_pass_mixed_reg_in_memory__d4_0	EQU	$98
@@ -644,6 +655,7 @@ __zpabi_pass_gp_union_in_memory__one_gp_7	EQU	$A7
 __zpabi_pass_in_mem_first__mixed_regs_15	EQU	$A7
 __zpabi_pass_mixed_reg_in_memory__i4_1	EQU	$A7
 __zpabi_pass_unions_and_structs__i3_1	EQU	$A7
+__local_main__two_arrs	EQU	$A8
 __zpabi_pass_in_mem_first__two_gp_0	EQU	$A8
 __zpabi_pass_mixed_reg_in_memory__i5_0	EQU	$A8
 __zpabi_pass_unions_and_structs__i4_0	EQU	$A8
@@ -685,7 +697,7 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_14	EQU	$BA
 __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 
 ; @zp-link-meta-begin
-; def main params= locals= indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__od,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__oin,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__two_xmm,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__34,__local_main__35,__local_main__36,__local_main__37,__local_main__38,__local_main__39,__local_main__two_arrs,__local_main__41,__local_main__42,__local_main__43,__local_main__44,__local_main__45,__local_main__46,__local_main__47,__local_main__48,__local_main__49,__local_main__50,__local_main__51,__local_main__52,__local_main__53,__local_main__54,__local_main__55 indirect=false in_cycle=false
 ; ext exit params=__zpabi_exit__status_0,__zpabi_exit__status_1 param_regs=A,X
 ; ext malloc params=__zpabi_malloc__size_0,__zpabi_malloc__size_1,__zpabi_malloc__size_2,__zpabi_malloc__size_3
 ; ext pass_borderline_union params=__zpabi_pass_borderline_union__i1_0,__zpabi_pass_borderline_union__i1_1,__zpabi_pass_borderline_union__i2_0,__zpabi_pass_borderline_union__i2_1,__zpabi_pass_borderline_union__i3_0,__zpabi_pass_borderline_union__i3_1,__zpabi_pass_borderline_union__i4_0,__zpabi_pass_borderline_union__i4_1,__zpabi_pass_borderline_union__i5_0,__zpabi_pass_borderline_union__i5_1,__zpabi_pass_borderline_union__two_gp_0,__zpabi_pass_borderline_union__two_gp_1,__zpabi_pass_borderline_union__two_gp_2,__zpabi_pass_borderline_union__two_gp_3,__zpabi_pass_borderline_union__two_gp_4,__zpabi_pass_borderline_union__two_gp_5,__zpabi_pass_borderline_union__two_gp_6,__zpabi_pass_borderline_union__two_gp_7,__zpabi_pass_borderline_union__two_gp_8,__zpabi_pass_borderline_union__two_gp_9,__zpabi_pass_borderline_union__two_gp_10 param_regs=A,X,,,,,,,,,,,,,,,,,,,
@@ -735,1430 +747,197 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; ext test_union_array params=__zpabi_test_union_array__u_0,__zpabi_test_union_array__u_1,__zpabi_test_union_array__u_2,__zpabi_test_union_array__u_3,__zpabi_test_union_array__u_4,__zpabi_test_union_array__u_5,__zpabi_test_union_array__u_6,__zpabi_test_union_array__u_7,__zpabi_test_union_array__u_8,__zpabi_test_union_array__u_9,__zpabi_test_union_array__u_10,__zpabi_test_union_array__u_11,__zpabi_test_union_array__u_12,__zpabi_test_union_array__u_13,__zpabi_test_union_array__u_14,__zpabi_test_union_array__u_15
 ; ext test_xmm_and_gp params=__zpabi_test_xmm_and_gp__u_0,__zpabi_test_xmm_and_gp__u_1,__zpabi_test_xmm_and_gp__u_2,__zpabi_test_xmm_and_gp__u_3,__zpabi_test_xmm_and_gp__u_4,__zpabi_test_xmm_and_gp__u_5,__zpabi_test_xmm_and_gp__u_6,__zpabi_test_xmm_and_gp__u_7,__zpabi_test_xmm_and_gp__u_8,__zpabi_test_xmm_and_gp__u_9
 ; ext test_xmm_and_gp_nested params=__zpabi_test_xmm_and_gp_nested__u_0,__zpabi_test_xmm_and_gp_nested__u_1,__zpabi_test_xmm_and_gp_nested__u_2,__zpabi_test_xmm_and_gp_nested__u_3,__zpabi_test_xmm_and_gp_nested__u_4,__zpabi_test_xmm_and_gp_nested__u_5,__zpabi_test_xmm_and_gp_nested__u_6,__zpabi_test_xmm_and_gp_nested__u_7,__zpabi_test_xmm_and_gp_nested__u_8,__zpabi_test_xmm_and_gp_nested__u_9,__zpabi_test_xmm_and_gp_nested__u_10,__zpabi_test_xmm_and_gp_nested__u_11,__zpabi_test_xmm_and_gp_nested__u_12,__zpabi_test_xmm_and_gp_nested__u_13,__zpabi_test_xmm_and_gp_nested__u_14,__zpabi_test_xmm_and_gp_nested__u_15
-; call main -> pass_params_and_return_in_mem
-; call main -> return_contains_union_array
 ; call main -> return_has_dbl_struct
 ; call main -> return_one_double
 ; call main -> return_one_int_nested
-; call main -> return_scalar_and_struct
-; call main -> return_struct_with_union
 ; call main -> return_two_arrs
-; call main -> return_xmm_and_gp
-; call main -> strcmp
 ; item main section=.text local=false zero=false
-; item str@0 section=.rodata local=true zero=false
-; item str@1 section=.rodata local=true zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 149 local bytes
-   SEC
-   LDA   SSP
-   SBC   #$97
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$96
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-
-   CLC
-   LDA   FP
-   ADC   #$01
-   STA   $82
-   LDA   FP+1
-   ADC   #$00
-   STA   $83
-   LDX   $83
-   LDA   $82
+   LDX   #>__local_main__od
+   LDA   #<__local_main__od
    JSR   return_one_double
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   INY
-   LDA   (FP),Y
-   STA   $85
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   STA   $82
+   LDA   __local_main__od
+   STA   __local_main__7
+   LDA   __local_main__od+1
+   STA   __local_main__6
+   LDA   __local_main__od+2
+   STA   __local_main__5
+   LDA   __local_main__od+3
+   STA   __local_main__4
+   LDA   __local_main__od+4
+   STA   __local_main__3
+   LDA   __local_main__od+5
+   STA   __local_main__2
+   LDA   __local_main__od+6
+   STA   __local_main__1
+   LDA   __local_main__od+7
+   STA   __local_main__0
    CMP   #$40
    BNE   .main@jthread@0
-   LDA   $83
+   LDA   __local_main__1
    CMP   #$6E
    BNE   .main@jthread@0
-   LDA   $84
+   LDA   __local_main__2
    CMP   #$B0
    BNE   .main@jthread@0
-   LDA   $85
+   LDA   __local_main__3
    BNE   .main@jthread@0
-   LDA   $86
+   LDA   __local_main__4
    BNE   .main@jthread@0
-   LDA   $87
+   LDA   __local_main__5
    BNE   .main@jthread@0
-   LDA   $88
+   LDA   __local_main__6
    BNE   .main@jthread@0
-   LDA   $89
+   LDA   __local_main__7
    BNE   .main@jthread@0
-   LDA   $82
+   LDA   __local_main__0
    CMP   #$40
    BNE   .main@jthread@0
-   LDA   $83
+   LDA   __local_main__1
    CMP   #$6E
    BNE   .main@jthread@0
-   LDA   $84
+   LDA   __local_main__2
    CMP   #$B0
    BNE   .main@jthread@0
-   LDA   $85
+   LDA   __local_main__3
    BNE   .main@jthread@0
-   LDA   $86
+   LDA   __local_main__4
    BNE   .main@jthread@0
-   LDA   $87
+   LDA   __local_main__5
    BNE   .main@jthread@0
-   LDA   $88
+   LDA   __local_main__6
    BNE   .main@jthread@0
-   LDA   $89
-   CMP   #$00
+   LDA   __local_main__7
    BEQ   .if_end@2
 .main@jthread@0:
    LDX   #$00
    LDA   #$01
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$97
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$96
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS
 .if_end@2:
-   CLC
-   LDA   FP
-   ADC   #$09
-   STA   $82
-   LDA   FP+1
-   ADC   #$00
-   STA   $83
-   LDX   $83
-   LDA   $82
+   LDX   #>__local_main__oin
+   LDA   #<__local_main__oin
    JSR   return_one_int_nested
-   LDY   #$09
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   INY
-   LDA   (FP),Y
-   STA   $85
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__oin
+   STA   __local_main__7
+   LDA   __local_main__oin+1
+   STA   __local_main__6
+   LDA   __local_main__oin+2
+   STA   __local_main__5
+   LDA   __local_main__oin+3
+   STA   __local_main__4
+   LDA   __local_main__oin+4
+   STA   __local_main__3
+   LDA   __local_main__oin+5
+   STA   __local_main__2
+   LDA   __local_main__oin+6
+   STA   __local_main__1
+   LDA   __local_main__oin+7
    CMP   #$C0
    BNE   .jcmp_skip@0
-   LDA   $83
+   LDA   __local_main__1
    CMP   #$C3
    BNE   .jcmp_skip@0
-   LDA   $84
+   LDA   __local_main__2
    CMP   #$4A
    BNE   .jcmp_skip@0
-   LDA   $85
+   LDA   __local_main__3
    CMP   #$40
    BNE   .jcmp_skip@0
-   LDA   $86
+   LDA   __local_main__4
    BNE   .jcmp_skip@0
-   LDA   $87
+   LDA   __local_main__5
    BNE   .jcmp_skip@0
-   LDA   $88
+   LDA   __local_main__6
    BNE   .jcmp_skip@0
-   LDA   $89
-   CMP   #$00
+   LDA   __local_main__7
    BEQ   .if_end@3
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$02
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$97
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$96
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS
 .if_end@3:
-   CLC
-   LDA   FP
-   ADC   #$11
-   STA   $82
-   LDA   FP+1
-   ADC   #$00
-   STA   $83
-   LDX   $83
-   LDA   $82
+   LDX   #>__local_main__two_xmm
+   LDA   #<__local_main__two_xmm
    JSR   return_has_dbl_struct
-   LDY   #$11
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   INY
-   LDA   (FP),Y
-   STA   $85
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__two_xmm
+   STA   __local_main__7
+   LDA   __local_main__two_xmm+1
+   STA   __local_main__6
+   LDA   __local_main__two_xmm+2
+   STA   __local_main__5
+   LDA   __local_main__two_xmm+3
+   STA   __local_main__4
+   LDA   __local_main__two_xmm+4
+   STA   __local_main__3
+   LDA   __local_main__two_xmm+5
+   STA   __local_main__2
+   LDA   __local_main__two_xmm+6
+   STA   __local_main__1
+   LDA   __local_main__two_xmm+7
    CMP   #$40
    BNE   .main@jthread@1
-   LDA   $83
+   LDA   __local_main__1
    CMP   #$93
    BNE   .main@jthread@1
-   LDA   $84
+   LDA   __local_main__2
    CMP   #$4A
    BNE   .main@jthread@1
-   LDA   $85
+   LDA   __local_main__3
    BNE   .main@jthread@1
-   LDA   $86
+   LDA   __local_main__4
    BNE   .main@jthread@1
-   LDA   $87
+   LDA   __local_main__5
    BNE   .main@jthread@1
-   LDA   $88
+   LDA   __local_main__6
    BNE   .main@jthread@1
-   LDA   $89
+   LDA   __local_main__7
    BNE   .main@jthread@1
-   INY
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   INY
-   LDA   (FP),Y
-   STA   $85
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
+   LDA   __local_main__two_xmm+8
+   STA   __local_main__7
+   LDA   __local_main__two_xmm+9
+   STA   __local_main__6
+   LDA   __local_main__two_xmm+10
+   STA   __local_main__5
+   LDA   __local_main__two_xmm+11
+   STA   __local_main__4
+   LDA   __local_main__two_xmm+12
+   STA   __local_main__3
+   LDA   __local_main__two_xmm+13
+   STA   __local_main__2
+   LDA   __local_main__two_xmm+14
+   STA   __local_main__1
+   LDA   __local_main__two_xmm+15
    CMP   #$40
    BNE   .main@jthread@1
-   LDA   $83
+   LDA   __local_main__1
    CMP   #$BA
    BNE   .main@jthread@1
-   LDA   $84
+   LDA   __local_main__2
    CMP   #$85
    BNE   .main@jthread@1
-   LDA   $85
+   LDA   __local_main__3
    BNE   .main@jthread@1
-   LDA   $86
+   LDA   __local_main__4
    BNE   .main@jthread@1
-   LDA   $87
+   LDA   __local_main__5
    BNE   .main@jthread@1
-   LDA   $88
+   LDA   __local_main__6
    BNE   .main@jthread@1
-   LDA   $89
-   CMP   #$00
+   LDA   __local_main__7
    BEQ   .if_end@6
 .main@jthread@1:
    LDX   #$00
    LDA   #$03
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$97
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$96
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS
 .if_end@6:
-   CLC
-   LDA   FP
-   ADC   #$21
-   STA   $82
-   LDA   FP+1
-   ADC   #$00
-   STA   $83
-   LDX   $83
-   LDA   $82
+   LDX   #>__local_main__two_arrs
+   LDA   #<__local_main__two_arrs
    JSR   return_two_arrs
-   LDY   #$21
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   INY
-   LDA   (FP),Y
-   STA   $85
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   CMP   #$40
-   BNE   .main@jthread@2
-   LDA   $83
-   CMP   #$50
-   BNE   .main@jthread@2
-   LDA   $84
-   CMP   #$B0
-   BNE   .main@jthread@2
-   LDA   $85
-   BNE   .main@jthread@2
-   LDA   $86
-   BNE   .main@jthread@2
-   LDA   $87
-   BNE   .main@jthread@2
-   LDA   $88
-   BNE   .main@jthread@2
-   LDA   $89
-   BNE   .main@jthread@2
-   LDY   #$25
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   BMI   .sx_neg@1
-   LDA   #$00
-   BEQ   .sx_done@2
-.sx_neg@1:
-   LDA   #$FF
-.sx_done@2:
-   STA   $85
-   STA   $84
-   STA   $83
-   CMP   #$FF
-   BNE   .main@jthread@2
-   CMP   #$FE
-   BNE   .main@jthread@2
-   LDA   $86
-   CMP   #$FF
-   BNE   .main@jthread@2
-   LDA   $87
-   CMP   #$FF
-   BNE   .main@jthread@2
-   LDA   $88
-   CMP   #$FF
-   BNE   .main@jthread@2
-   LDA   $89
-   CMP   #$FC
-   BEQ   .if_end@9
-.main@jthread@2:
    LDX   #$00
    LDA   #$04
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$97
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$96
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS
-.if_end@9:
-   CLC
-   LDA   FP
-   ADC   #$31
-   STA   $82
-   LDA   FP+1
-   ADC   #$00
-   STA   $83
-   LDX   $83
-   LDA   $82
-   JSR   return_scalar_and_struct
-   LDY   #$31
-   LDA   (FP),Y
-   STA   $82
-   LDA   #$00
-   CMP   #$FF
-   BNE   .main@jthread@3
-   LDA   $82
-   CMP   #$8D
-   BNE   .main@jthread@3
-   INY
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   INY
-   LDA   (FP),Y
-   STA   $85
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   CMP   #$41
-   BNE   .main@jthread@3
-   LDA   $83
-   CMP   #$0B
-   BNE   .main@jthread@3
-   LDA   $84
-   CMP   #$20
-   BNE   .main@jthread@3
-   LDA   $85
-   CMP   #$72
-   BNE   .main@jthread@3
-   LDA   $86
-   BNE   .main@jthread@3
-   LDA   $87
-   BNE   .main@jthread@3
-   LDA   $88
-   BNE   .main@jthread@3
-   LDA   $89
-   CMP   #$00
-   BEQ   .if_end@12
-.main@jthread@3:
-   LDX   #$00
-   LDA   #$05
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$97
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$96
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@12:
-   CLC
-   LDA   FP
-   ADC   #$3A
-   STA   $82
-   LDA   FP+1
-   ADC   #$00
-   STA   $83
-   LDX   $83
-   LDA   $82
-   JSR   return_xmm_and_gp
-   LDY   #$3A
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   INY
-   LDA   (FP),Y
-   STA   $85
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   STA   $82
-   CMP   #$C0
-   BNE   .main@jthread@5
-   LDA   $83
-   CMP   #$E8
-   BNE   .main@jthread@5
-   LDA   $84
-   CMP   #$6A
-   BNE   .main@jthread@5
-   LDA   $85
-   CMP   #$04
-   BNE   .main@jthread@5
-   LDA   $86
-   BNE   .main@jthread@5
-   LDA   $87
-   BNE   .main@jthread@5
-   LDA   $88
-   BNE   .main@jthread@5
-   LDA   $89
-   BNE   .main@jthread@5
-   LDA   $82
-   CMP   #$C0
-   BNE   .main@jthread@5
-   LDA   $83
-   CMP   #$E8
-   BNE   .main@jthread@5
-   LDA   $84
-   CMP   #$6A
-   BNE   .main@jthread@5
-   LDA   $85
-   CMP   #$04
-   BNE   .main@jthread@5
-   LDA   $86
-   BNE   .main@jthread@5
-   LDA   $87
-   BNE   .main@jthread@5
-   LDA   $88
-   BNE   .main@jthread@5
-   LDA   $89
-   BNE   .main@jthread@5
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   CMP   #$F4
-   BNE   .main@jthread@5
-   LDA   $83
-   CMP   #$48
-   BEQ   .if_end@17
-.main@jthread@5:
-   LDX   #$00
-   LDA   #$06
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$97
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$96
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@17:
-   CLC
-   LDA   FP
-   ADC   #$44
-   STA   $82
-   LDA   FP+1
-   ADC   #$00
-   STA   $83
-   LDX   $83
-   LDA   $82
-   JSR   return_contains_union_array
-   LDY   #$44
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   INY
-   LDA   (FP),Y
-   STA   $85
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   CMP   #$BF
-   BEQ   .lb_skip@2
-.lb_skip@3:
-   JMP   .main@jthread@8
-.lb_skip@2:
-   LDA   $83
-   CMP   #$C9
-   BNE   .lb_skip@3
-   LDA   $84
-   CMP   #$99
-   BNE   .lb_skip@3
-   LDA   $85
-   CMP   #$99
-   BNE   .lb_skip@3
-   LDA   $86
-   CMP   #$99
-   BNE   .lb_skip@3
-   LDA   $87
-   CMP   #$99
-   BNE   .lb_skip@3
-   LDA   $88
-   CMP   #$99
-   BNE   .lb_skip@3
-   LDA   $89
-   CMP   #$9A
-   BNE   .lb_skip@3
-   INY
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   INY
-   LDA   (FP),Y
-   STA   $85
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   CMP   #$BF
-   BEQ   .lb_skip@1
-.lb_skip@4:
-   JMP   .main@jthread@8
-.lb_skip@1:
-   LDA   $83
-   CMP   #$D3
-   BNE   .lb_skip@4
-   LDA   $84
-   CMP   #$33
-   BNE   .lb_skip@4
-   LDA   $85
-   CMP   #$33
-   BNE   .lb_skip@4
-   LDA   $86
-   CMP   #$33
-   BNE   .lb_skip@4
-   LDA   $87
-   CMP   #$33
-   BNE   .lb_skip@4
-   LDA   $88
-   CMP   #$33
-   BNE   .lb_skip@4
-   LDA   $89
-   CMP   #$33
-   BNE   .lb_skip@4
-   INY
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   INY
-   LDA   (FP),Y
-   STA   $85
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   CMP   #$42
-   BEQ   .lb_skip@0
-   JMP   .main@jthread@8
-.lb_skip@0:
-   LDA   $83
-   CMP   #$E6
-   BNE   .main@jthread@8
-   LDA   $84
-   CMP   #$BC
-   BNE   .main@jthread@8
-   LDA   $85
-   CMP   #$C4
-   BNE   .main@jthread@8
-   LDA   $86
-   CMP   #$1E
-   BNE   .main@jthread@8
-   LDA   $87
-   CMP   #$90
-   BNE   .main@jthread@8
-   LDA   $88
-   BNE   .main@jthread@8
-   LDA   $89
-   BNE   .main@jthread@8
-   INY
-   LDA   (FP),Y
-   STA   $89
-   INY
-   LDA   (FP),Y
-   STA   $88
-   INY
-   LDA   (FP),Y
-   STA   $87
-   INY
-   LDA   (FP),Y
-   STA   $86
-   INY
-   LDA   (FP),Y
-   STA   $85
-   INY
-   LDA   (FP),Y
-   STA   $84
-   INY
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   CMP   #$42
-   BNE   .main@jthread@8
-   LDA   $83
-   CMP   #$FC
-   BNE   .main@jthread@8
-   LDA   $84
-   CMP   #$6B
-   BNE   .main@jthread@8
-   LDA   $85
-   CMP   #$F5
-   BNE   .main@jthread@8
-   LDA   $86
-   CMP   #$26
-   BNE   .main@jthread@8
-   LDA   $87
-   CMP   #$34
-   BNE   .main@jthread@8
-   LDA   $88
-   BNE   .main@jthread@8
-   LDA   $89
-   CMP   #$00
-   BEQ   .if_end@24
-.main@jthread@8:
-   LDX   #$00
-   LDA   #$07
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$97
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$96
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@24:
-   CLC
-   LDA   FP
-   ADC   #$64
-   STA   $82
-   LDA   FP+1
-   ADC   #$00
-   STA   $83
-   SEC
-   LDA   SSP
-   SBC   #$47
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   $82
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
-   LDA   #$01
-   INY
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   LDY   #$31
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (SSP),Y
-   LDY   #$32
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (SSP),Y
-   LDY   #$33
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (SSP),Y
-   LDY   #$34
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (SSP),Y
-   LDY   #$35
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (SSP),Y
-   LDY   #$36
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (SSP),Y
-   LDY   #$37
-   LDA   (FP),Y
-   LDY   #$0B
-   STA   (SSP),Y
-   LDY   #$38
-   LDA   (FP),Y
-   LDY   #$0C
-   STA   (SSP),Y
-   LDY   #$39
-   LDA   (FP),Y
-   LDY   #$0D
-   STA   (SSP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$0E
-   STA   (SSP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$0F
-   STA   (SSP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$10
-   STA   (SSP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$11
-   STA   (SSP),Y
-   LDY   #$25
-   LDA   (FP),Y
-   LDY   #$12
-   STA   (SSP),Y
-   LDY   #$26
-   LDA   (FP),Y
-   LDY   #$13
-   STA   (SSP),Y
-   LDY   #$27
-   LDA   (FP),Y
-   LDY   #$14
-   STA   (SSP),Y
-   LDY   #$28
-   LDA   (FP),Y
-   LDY   #$15
-   STA   (SSP),Y
-   LDY   #$29
-   LDA   (FP),Y
-   LDY   #$16
-   STA   (SSP),Y
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$17
-   STA   (SSP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$18
-   STA   (SSP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$19
-   STA   (SSP),Y
-   LDY   #$2D
-   LDA   (FP),Y
-   LDY   #$1A
-   STA   (SSP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$1B
-   STA   (SSP),Y
-   LDY   #$2F
-   LDA   (FP),Y
-   LDY   #$1C
-   STA   (SSP),Y
-   LDY   #$30
-   LDA   (FP),Y
-   LDY   #$1D
-   STA   (SSP),Y
-   LDA   #$19
-   INY
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   LDY   #$44
-   LDA   (FP),Y
-   LDY   #$20
-   STA   (SSP),Y
-   LDY   #$45
-   LDA   (FP),Y
-   LDY   #$21
-   STA   (SSP),Y
-   LDY   #$46
-   LDA   (FP),Y
-   LDY   #$22
-   STA   (SSP),Y
-   LDY   #$47
-   LDA   (FP),Y
-   LDY   #$23
-   STA   (SSP),Y
-   LDY   #$48
-   LDA   (FP),Y
-   LDY   #$24
-   STA   (SSP),Y
-   LDY   #$49
-   LDA   (FP),Y
-   LDY   #$25
-   STA   (SSP),Y
-   LDY   #$4A
-   LDA   (FP),Y
-   LDY   #$26
-   STA   (SSP),Y
-   LDY   #$4B
-   LDA   (FP),Y
-   LDY   #$27
-   STA   (SSP),Y
-   LDY   #$4C
-   LDA   (FP),Y
-   LDY   #$28
-   STA   (SSP),Y
-   LDY   #$4D
-   LDA   (FP),Y
-   LDY   #$29
-   STA   (SSP),Y
-   LDY   #$4E
-   LDA   (FP),Y
-   LDY   #$2A
-   STA   (SSP),Y
-   LDY   #$4F
-   LDA   (FP),Y
-   LDY   #$2B
-   STA   (SSP),Y
-   LDY   #$50
-   LDA   (FP),Y
-   LDY   #$2C
-   STA   (SSP),Y
-   LDY   #$51
-   LDA   (FP),Y
-   LDY   #$2D
-   STA   (SSP),Y
-   LDY   #$52
-   LDA   (FP),Y
-   LDY   #$2E
-   STA   (SSP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$2F
-   STA   (SSP),Y
-   LDY   #$54
-   LDA   (FP),Y
-   LDY   #$30
-   STA   (SSP),Y
-   LDY   #$55
-   LDA   (FP),Y
-   LDY   #$31
-   STA   (SSP),Y
-   LDY   #$56
-   LDA   (FP),Y
-   LDY   #$32
-   STA   (SSP),Y
-   LDY   #$57
-   LDA   (FP),Y
-   LDY   #$33
-   STA   (SSP),Y
-   LDY   #$58
-   LDA   (FP),Y
-   LDY   #$34
-   STA   (SSP),Y
-   LDY   #$59
-   LDA   (FP),Y
-   LDY   #$35
-   STA   (SSP),Y
-   LDY   #$5A
-   LDA   (FP),Y
-   LDY   #$36
-   STA   (SSP),Y
-   LDY   #$5B
-   LDA   (FP),Y
-   LDY   #$37
-   STA   (SSP),Y
-   LDY   #$5C
-   LDA   (FP),Y
-   LDY   #$38
-   STA   (SSP),Y
-   LDY   #$5D
-   LDA   (FP),Y
-   LDY   #$39
-   STA   (SSP),Y
-   LDY   #$5E
-   LDA   (FP),Y
-   LDY   #$3A
-   STA   (SSP),Y
-   LDY   #$5F
-   LDA   (FP),Y
-   LDY   #$3B
-   STA   (SSP),Y
-   LDY   #$60
-   LDA   (FP),Y
-   LDY   #$3C
-   STA   (SSP),Y
-   LDY   #$61
-   LDA   (FP),Y
-   LDY   #$3D
-   STA   (SSP),Y
-   LDY   #$62
-   LDA   (FP),Y
-   LDY   #$3E
-   STA   (SSP),Y
-   LDY   #$63
-   LDA   (FP),Y
-   LDY   #$3F
-   STA   (SSP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$40
-   STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$41
-   STA   (SSP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$42
-   STA   (SSP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$43
-   STA   (SSP),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$44
-   STA   (SSP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$45
-   STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$46
-   STA   (SSP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$47
-   STA   (SSP),Y
-   JSR   pass_params_and_return_in_mem
-   LDY   #$64
-   LDA   (FP),Y
-   LDY   #$76
-   STA   (FP),Y
-   LDY   #$65
-   LDA   (FP),Y
-   LDY   #$77
-   STA   (FP),Y
-   LDY   #$66
-   LDA   (FP),Y
-   LDY   #$78
-   STA   (FP),Y
-   LDY   #$67
-   LDA   (FP),Y
-   LDY   #$79
-   STA   (FP),Y
-   LDY   #$68
-   LDA   (FP),Y
-   LDY   #$7A
-   STA   (FP),Y
-   LDY   #$69
-   LDA   (FP),Y
-   LDY   #$7B
-   STA   (FP),Y
-   LDY   #$6A
-   LDA   (FP),Y
-   LDY   #$7C
-   STA   (FP),Y
-   LDY   #$6B
-   LDA   (FP),Y
-   LDY   #$7D
-   STA   (FP),Y
-   LDY   #$6C
-   LDA   (FP),Y
-   LDY   #$7E
-   STA   (FP),Y
-   LDY   #$6D
-   LDA   (FP),Y
-   LDY   #$7F
-   STA   (FP),Y
-   LDY   #$6E
-   LDA   (FP),Y
-   LDY   #$80
-   STA   (FP),Y
-   LDY   #$6F
-   LDA   (FP),Y
-   LDY   #$81
-   STA   (FP),Y
-   LDY   #$70
-   LDA   (FP),Y
-   LDY   #$82
-   STA   (FP),Y
-   LDY   #$71
-   LDA   (FP),Y
-   LDY   #$83
-   STA   (FP),Y
-   LDY   #$72
-   LDA   (FP),Y
-   LDY   #$84
-   STA   (FP),Y
-   LDY   #$73
-   LDA   (FP),Y
-   LDY   #$85
-   STA   (FP),Y
-   LDY   #$74
-   LDA   (FP),Y
-   LDY   #$86
-   STA   (FP),Y
-   LDY   #$75
-   LDA   (FP),Y
-   LDY   #$87
-   STA   (FP),Y
-   CLC
-   LDA   FP
-   ADC   #$76
-   STA   $82
-   LDA   FP+1
-   ADC   #$00
-   STA   $83
-   LDA   #<str@0
-   STA   __zpabi_strcmp__s2_0
-   LDA   #>str@0
-   STA   __zpabi_strcmp__s2_1
-   LDX   $83
-   LDA   $82
-   JSR   strcmp
-   STA   $83
-   STX   $82
-   ORA   $82
-   BEQ   .if_end@25
-   LDX   #$00
-   LDA   #$08
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$97
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$96
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@25:
-   CLC
-   LDA   FP
-   ADC   #$88
-   STA   $82
-   LDA   FP+1
-   ADC   #$00
-   STA   $83
-   LDX   $83
-   LDA   $82
-   JSR   return_struct_with_union
-   LDY   #$88
-   LDA   (FP),Y
-   LDY   #$8F
-   STA   (FP),Y
-   LDY   #$89
-   LDA   (FP),Y
-   LDY   #$90
-   STA   (FP),Y
-   LDY   #$8A
-   LDA   (FP),Y
-   LDY   #$91
-   STA   (FP),Y
-   LDY   #$8B
-   LDA   (FP),Y
-   LDY   #$92
-   STA   (FP),Y
-   LDY   #$8C
-   LDA   (FP),Y
-   LDY   #$93
-   STA   (FP),Y
-   LDY   #$8D
-   LDA   (FP),Y
-   LDY   #$94
-   STA   (FP),Y
-   LDY   #$8E
-   LDA   (FP),Y
-   LDY   #$95
-   STA   (FP),Y
-   LDY   #$8F
-   LDA   (FP),Y
-   STA   $83
-   INY
-   LDA   (FP),Y
-   CMP   #$DD
-   BNE   .main@jthread@9
-   LDA   $83
-   CMP   #$C3
-   BNE   .main@jthread@9
-   CLC
-   LDA   FP
-   ADC   #$8F
-   STA   $83
-   LDA   FP+1
-   ADC   #$00
-   STA   $84
-   LDA   $83
-   CLC
-   ADC   #$02
-   STA   $82
-   BCC   .carry_inc@0
-   INC   $84
-.carry_inc@0:
-   LDA   #<str@1
-   STA   __zpabi_strcmp__s2_0
-   LDA   #>str@1
-   STA   __zpabi_strcmp__s2_1
-   LDX   $84
-   LDA   $82
-   JSR   strcmp
-   STX   $82
-   ORA   $82
-   BEQ   .if_end@28
-.main@jthread@9:
-   LDX   #$00
-   LDA   #$09
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$97
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$96
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@28:
-   LDX   #$00
-   TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$97
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$96
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-
-str@0:
-   DC.B  $41, $42, $43, $44, $45, $46, $47, $48, $49, $4A, $4B, $4C, $4D, $4E, $4F, $50
-   DC.B  $51, $00
-
-str@1:
-   DC.B  $64, $6F, $6E, $65, $00

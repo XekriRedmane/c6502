@@ -796,6 +796,12 @@ std::optional<Int> Simulator::call(const std::string& name, const std::vector<In
       const ir::Type_instruction& ins = fn.instructions[frame.pc];
       frame.pc += 1;
       std::optional<Return> ret = step(frame, ins);
+      if (restart_) {
+        frames_.resize(base);
+        push_frame(*restart_, {});
+        restart_.reset();
+        continue;
+      }
       if (!ret) continue;
       std::optional<Int> rv = finish_call(fn.name, *ret);
       frames_.pop_back();
@@ -1191,6 +1197,13 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
       }
       return std::nullopt;
     }
+    case K::PullReturnAddress: {
+      const auto& p = std::get<ir::PullReturnAddress>(ins);
+      write(frame, p.dst, read(frame, p.src).value);
+      return std::nullopt;
+    }
+    case K::PushReturnAddress:
+      return std::nullopt;
     case K::Unary: {
       const auto& u = std::get<ir::Unary>(ins);
       const Read v = read(frame, u.src);
@@ -1388,6 +1401,15 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
     }
     case K::FunctionCall: {
       const auto& c = std::get<ir::FunctionCall>(ins);
+      // A function that resets the stacks discards every caller, as
+      // its `LDX #$FF; TXS` does on the 6502.
+      if (const passes::Symbol* sym = symbols_.find(c.name)) {
+        const auto* f = std::get_if<passes::FunAttr>(&sym->attrs);
+        if (f != nullptr && f->reset_stack) {
+          restart_ = c.name;
+          return std::nullopt;
+        }
+      }
       std::vector<Int> args = call_args(frame, c.args);
       frame.call_dst = &c.dst;
       push_frame(c.name, args);

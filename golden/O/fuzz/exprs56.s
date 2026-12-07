@@ -29,10 +29,31 @@ __local_check__v0_0	EQU	$96
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v2_4,__zpabi_check__v2_5,__zpabi_check__v3,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5_0,__zpabi_check__v5_1 locals=__local_check__fail,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__v3,__local_check__v0_1,__local_check__v0_0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,Y,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
+; item main section=.text local=false zero=false into=check
 ; item check section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$01
+   STA   __zpabi_check__v1_0
+   STA   __zpabi_check__v4_0
+   STA   __zpabi_check__v5_0
+   LDA   #$80
+   STA   __zpabi_check__v2_5
+   LDA   #$00
+   STA   __zpabi_check__v1_1
+   STA   __zpabi_check__v2_0
+   STA   __zpabi_check__v2_1
+   STA   __zpabi_check__v2_2
+   STA   __zpabi_check__v2_3
+   STA   __zpabi_check__v2_4
+   STA   __zpabi_check__v4_1
+   STA   __zpabi_check__v5_1
+   LDX   #$00
+   LDY   #$80
 
 check:
    SUBROUTINE
@@ -296,115 +317,7 @@ check:
    ORA   #$40
    STA   __local_check__fail
 .if_end@12:
-   LDA   #$59
-   CLC
-   SBC   __local_check__v0_0
-   LDA   #$89
-   SBC   __local_check__v0_1
-   LDA   #$2E
-   SBC   #$00
-   LDA   #$7F
-   SBC   #$00
-   LDA   #$5D
-   SBC   #$00
-   LDA   #$13
-   SBC   #$00
-   LDA   #$29
-   SBC   #$00
-   LDA   #$0B
-   SBC   #$00
-   TYA
-   ROL
-   STA   __local_check__v3
-   TYA
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
-   STA   __local_check__5
-   STA   __local_check__4
-   STA   __local_check__3
-   STA   __local_check__2
-   STA   __local_check__1
-   LDA   __local_check__v3
-   STA   __local_check__v0_1
-   LDA   __local_check__5
-   AND   #$0F
-   STA   __local_check__0
-   LDA   #$C0
-   CLC
-   ADC   __local_check__v0_1
-   STA   __local_check__v0_1
-   LDA   #$27
-   ADC   #$00
-   STA   __local_check__v3
-   LDA   #$AD
-   ADC   __local_check__5
-   STA   __local_check__5
-   LDA   #$9B
-   ADC   __local_check__4
-   STA   __local_check__4
-   LDA   #$69
-   ADC   __local_check__3
-   STA   __local_check__3
-   LDA   #$90
-   ADC   __local_check__2
-   STA   __local_check__2
-   LDA   #$1B
-   ADC   __local_check__1
-   STA   __local_check__1
-   TYA
-   ADC   __local_check__0
-   AND   #$0F
-   BNE   .jcmp_skip@19
-   LDA   __local_check__1
-   CMP   #$1B
-   BNE   .jcmp_skip@19
-   LDA   __local_check__2
-   CMP   #$90
-   BNE   .jcmp_skip@19
-   LDA   __local_check__3
-   CMP   #$69
-   BNE   .jcmp_skip@19
-   LDA   __local_check__4
-   CMP   #$9B
-   BNE   .jcmp_skip@19
-   LDA   __local_check__5
-   CMP   #$AD
-   BNE   .jcmp_skip@19
-   LDA   __local_check__v3
-   CMP   #$27
-   BNE   .jcmp_skip@19
-   LDA   __local_check__v0_1
-   CMP   #$C1
-   BEQ   .if_end@13
-.jcmp_skip@19:
-   LDA   __local_check__fail
-   ORA   #$80
-   STA   __local_check__fail
-.if_end@13:
    TYA
    TAX
    LDA   __local_check__fail
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$01
-   STA   __zpabi_check__v1_0
-   STA   __zpabi_check__v4_0
-   STA   __zpabi_check__v5_0
-   LDA   #$80
-   STA   __zpabi_check__v2_5
-   LDA   #$00
-   STA   __zpabi_check__v1_1
-   STA   __zpabi_check__v2_0
-   STA   __zpabi_check__v2_1
-   STA   __zpabi_check__v2_2
-   STA   __zpabi_check__v2_3
-   STA   __zpabi_check__v2_4
-   STA   __zpabi_check__v4_1
-   STA   __zpabi_check__v5_1
-   LDX   #$00
-   LDY   #$80
-   JMP   check

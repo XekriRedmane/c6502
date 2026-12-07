@@ -15,7 +15,7 @@ __local_main__3	EQU	$83
 ; call main -> print_B
 ; call print_A -> putchar
 ; call print_B -> putchar
-; item print_A section=.text local=false zero=false
+; item print_A section=.text local=false zero=false into=print_A@tail0
 ; item print_A@tail0 section=.text local=true zero=false
 ; item print_B section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -28,7 +28,6 @@ print_A:
 
    LDX   #$00
    LDA   #$41
-   JMP   print_A@tail0
 
 print_A@tail0:
    SUBROUTINE

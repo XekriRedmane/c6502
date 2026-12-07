@@ -21,8 +21,8 @@ __local_check__9	EQU	$8D
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
+; item main section=.text local=false zero=false into=check
 ; item check section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; item v0 section=.data local=false zero=false
 ; item v1 section=.bss local=false zero=true
 ; item v2 section=.data local=false zero=false
@@ -32,6 +32,9 @@ __local_check__9	EQU	$8D
 ; zp v3 size=1 at=auto def=true init=$80 weight=4
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
 
 check:
    SUBROUTINE
@@ -171,17 +174,6 @@ check:
    LDA   #$00
    ADC   #$00
    STA   __local_check__0
-   SEC
-   LDA   #$00
-   SBC   #$80
-   BVC   .cmp_novf@8
-   EOR   #$80
-.cmp_novf@8:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   STA   __local_check__2
    LDA   #$00
    CMP   v0
    SBC   v0+1
@@ -189,29 +181,29 @@ check:
    SBC   v0+2
    LDA   #$80
    SBC   v0+3
-   BVC   .cmp_novf@9
+   BVC   .cmp_novf@8
    EOR   #$80
-.cmp_novf@9:
+.cmp_novf@8:
    ASL
    LDA   #$00
    ROL
    STA   __local_check__1
-   LDA   __local_check__2
+   LDA   #$01
    EOR   __local_check__1
    TAX
-   BEQ   .shift_done@11
-.shift_loop@10:
+   BEQ   .shift_done@10
+.shift_loop@9:
    ASL   __local_check__r_0
    ROL   __local_check__0
    DEX
-   BNE   .shift_loop@10
-.shift_done@11:
+   BNE   .shift_loop@9
+.shift_done@10:
    LDA   __local_check__0
-   BNE   .jcmp_skip@12
+   BNE   .jcmp_skip@11
    LDA   __local_check__r_0
    CMP   #$02
    BEQ   .if_end@4
-.jcmp_skip@12:
+.jcmp_skip@11:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
@@ -240,11 +232,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-
-main:
-   SUBROUTINE
-
-   JMP   check
 
 v0:
    DC.L  $00000001

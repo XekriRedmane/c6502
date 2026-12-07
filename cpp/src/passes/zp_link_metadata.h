@@ -48,13 +48,17 @@ struct ExternMeta {
   std::vector<std::string> preserves;
 };
 
-// A function or object the unit defines, with its section.
+// A function or object the unit defines, with its section. `into` names
+// the function that comes right after this one in the unit, which this
+// one runs on into in place of a final `JMP` (passes/fall_through_order.h),
+// so the linker has to keep the two together.
 struct ItemMeta {
   std::string name;
   std::string section;
   bool local = false;
   bool zero = false;
   bool merge = false;
+  std::optional<std::string> into;
 
   bool operator==(const ItemMeta&) const = default;
 };
@@ -102,6 +106,11 @@ struct LinkMetadata {
   std::vector<ItemMeta> items;
   std::vector<SlotShare> shares;
   std::vector<SplitMeta> splits;
+  // Whether the unit's code moves SSP, and the functions whose stack
+  // reset leaves SSP alone because the unit's code doesn't move it. The
+  // linker rejects a program that has both, in any of its units.
+  bool soft_stack = false;
+  std::vector<std::string> hardware_resets;
 };
 
 // Returns the metadata block as lines of the output, each a comment

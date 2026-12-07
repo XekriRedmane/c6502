@@ -114,10 +114,9 @@ __local_test_add_different_index_types__double_arr	EQU	$8E
 ; item test_add_constant_to_pointer section=.text local=false zero=false
 ; item test_add_negative_index section=.text local=false zero=false
 ; item test_add_pointer_to_int section=.text local=false zero=false
-; item test_add_pointer_to_int@tail0 section=.text local=true zero=false
-; item test_add_different_index_types section=.text local=false zero=false
-; item test_add_different_index_types@run0 section=.text local=true zero=false
+; item test_add_different_index_types section=.text local=false zero=false into=test_add_different_index_types@tail1
 ; item test_add_different_index_types@tail1 section=.text local=true zero=false
+; item test_add_different_index_types@run0 section=.text local=true zero=false
 ; item test_add_complex_expressions section=.text local=false zero=false
 ; item return_one section=.text local=false zero=false
 ; item get_elem1_ptr section=.text local=false zero=false
@@ -126,7 +125,8 @@ __local_test_add_different_index_types__double_arr	EQU	$8E
 ; item test_add_to_subarray_pointer section=.text local=false zero=false
 ; item test_subtract_from_pointer section=.text local=false zero=false
 ; item test_subtract_negative_index section=.text local=false zero=false
-; item test_subtract_different_index_types section=.text local=false zero=false
+; item test_subtract_different_index_types section=.text local=false zero=false into=test_add_pointer_to_int@tail0
+; item test_add_pointer_to_int@tail0 section=.text local=true zero=false
 ; item test_subtract_complex_expressions section=.text local=false zero=false
 ; item test_subtract_multi_dimensional section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -260,13 +260,6 @@ test_add_pointer_to_int:
    LDX   #$00
    RTS
 
-test_add_pointer_to_int@tail0:
-   SUBROUTINE
-
-   LDA   #$01
-   LDX   #$00
-   RTS
-
 test_add_different_index_types:
    SUBROUTINE
 
@@ -385,7 +378,13 @@ test_add_different_index_types:
    BNE   .and_false@6
    JMP   test_add_pointer_to_int@tail0
 .and_false@6:
-   JMP   test_add_different_index_types@tail1
+
+test_add_different_index_types@tail1:
+   SUBROUTINE
+
+   LDA   #$00
+   LDX   #$00
+   RTS
 
 test_add_different_index_types@run0:
    SUBROUTINE
@@ -393,13 +392,6 @@ test_add_different_index_types@run0:
    LDA   #<__local_test_add_different_index_types__double_arr
    CLC
    ADC   #$28
-   RTS
-
-test_add_different_index_types@tail1:
-   SUBROUTINE
-
-   LDA   #$00
-   LDX   #$00
    RTS
 
 test_add_complex_expressions:
@@ -825,7 +817,13 @@ test_subtract_different_index_types:
    BEQ   .lb_skip@1
    JMP   .and_false@18
 .lb_skip@1:
-   JMP   test_add_pointer_to_int@tail0
+
+test_add_pointer_to_int@tail0:
+   SUBROUTINE
+
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 test_subtract_complex_expressions:
    SUBROUTINE

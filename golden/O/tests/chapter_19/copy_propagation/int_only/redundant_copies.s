@@ -11,10 +11,22 @@ __zpabi_target__y_1	EQU	$83
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; def target params=__zpabi_target__flag_0,__zpabi_target__flag_1,__zpabi_target__flag2_0,__zpabi_target__flag2_1,__zpabi_target__y_0,__zpabi_target__y_1 locals=__local_target__0 indirect=false in_cycle=false param_regs=A,X,,,,
 ; call main -> target
+; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$01
+   STA   __zpabi_target__flag2_0
+   LDA   #$0A
+   STA   __zpabi_target__y_0
+   LDA   #$00
+   STA   __zpabi_target__flag2_1
+   STA   __zpabi_target__y_1
+   LDX   #$00
 
 target:
    SUBROUTINE
@@ -28,16 +40,3 @@ target:
    TAX
    TYA
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$01
-   STA   __zpabi_target__flag2_0
-   LDA   #$0A
-   STA   __zpabi_target__y_0
-   LDA   #$00
-   STA   __zpabi_target__flag2_1
-   STA   __zpabi_target__y_1
-   LDX   #$00
-   JMP   target

@@ -30,6 +30,7 @@ g1	EQU	$27
 ; zp g0 size=1 at=auto def=true init=$06 weight=9
 ; zp g1 size=2 at=auto def=true init=$38,$00 weight=10
 ; runtime hargs_size=32 hargs_need=11
+; soft_stack
 ; @zp-link-meta-end
 
 rec:
@@ -687,13 +688,6 @@ f0:
    INY
    STA   (FP),Y
 
-   LDA   g1
-   ORA   g1+1
-   BEQ   .and_false@7
-   LDA   g0
-   BNE   .and_end@8
-.and_false@7:
-.and_end@8:
    LDA   #$02
    CMP   g1
    LDA   #$00

@@ -33,8 +33,8 @@ __local_mix__2	EQU	$90
 ; call main -> fin1
 ; call main -> fin2
 ; call main -> mix
+; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0 section=.text local=false zero=false
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin2 section=.text local=false zero=false
@@ -52,31 +52,6 @@ __local_mix__2	EQU	$90
 ; zp g2 size=8 at=auto def=true init=$00,$00,$00,$00,$00,$00,$00,$00 weight=26
 ; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
-
-mix:
-   SUBROUTINE
-
-   LDA   acc
-   ASL
-   STA   __local_mix__2
-   LDA   acc+1
-   ROL
-   TAY
-   LDA   #$00
-   ROL
-   ORA   __local_mix__2
-   EOR   __zpabi_mix__v_0
-   TAX
-   TYA
-   EOR   __zpabi_mix__v_1
-   TAY
-   TXA
-   EOR   __zpabi_mix__v_2
-   STA   acc
-   TYA
-   EOR   __zpabi_mix__v_3
-   STA   acc+1
-   RTS
 
 fin0:
    SUBROUTINE
@@ -123,7 +98,31 @@ fin0:
    STA   __zpabi_mix__v_0
    LDA   z4+1
    STA   __zpabi_mix__v_1
-   JMP   mix
+
+mix:
+   SUBROUTINE
+
+   LDA   acc
+   ASL
+   STA   __local_mix__2
+   LDA   acc+1
+   ROL
+   TAY
+   LDA   #$00
+   ROL
+   ORA   __local_mix__2
+   EOR   __zpabi_mix__v_0
+   TAX
+   TYA
+   EOR   __zpabi_mix__v_1
+   TAY
+   TXA
+   EOR   __zpabi_mix__v_2
+   STA   acc
+   TYA
+   EOR   __zpabi_mix__v_3
+   STA   acc+1
+   RTS
 
 fin0@run0:
    SUBROUTINE
@@ -217,21 +216,18 @@ f7:
    BEQ   .if_end@0
    LDA   ga5
    AND   #$03
-   TAX
-   LDA   #$00
-   LDY   #$00
-   STY   ga5+1
-   STA   ga5+2
-   TXA
    STA   ga5
-   STY   ga5+3
    LDA   @2.s11
    STA   HARGS
    LDA   @2.s11+1
    STA   HARGS+1
    LDA   #$06
    STA   HARGS+2
-   STY   HARGS+3
+   LDA   #$00
+   STA   ga5+1
+   STA   ga5+2
+   STA   ga5+3
+   STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+6
    AND   #$07

@@ -60,16 +60,16 @@ __local_test_wonky_array__wonky_array	EQU	$9B
 ; call main -> test_three_bytes
 ; call main -> test_wonky_array
 ; call test_internal_padding -> malloc
-; item test_eightbytes section=.text local=false zero=false
-; item test_eightbytes@run0 section=.text local=true zero=false
-; item test_eightbytes@tail1 section=.text local=true zero=false
+; item test_eightbytes section=.text local=false zero=false into=test_eightbytes@tail0
 ; item test_eightbytes@tail0 section=.text local=true zero=false
+; item test_eightbytes@run0 section=.text local=true zero=false
 ; item test_internal_padding section=.text local=false zero=false
 ; item test_three_bytes section=.text local=false zero=false
 ; item test_sixteen_bytes section=.text local=false zero=false
 ; item test_wonky_array section=.text local=false zero=false
 ; item test_contains_struct_array_array section=.text local=false zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=test_eightbytes@tail1
+; item test_eightbytes@tail1 section=.text local=true zero=false
 ; item @11.s section=.bss local=true zero=true
 ; item @20.s section=.bss local=true zero=true
 ; runtime hargs_size=32 hargs_need=0
@@ -144,27 +144,19 @@ test_eightbytes:
 .jcmp_skip@2:
    JMP   test_eightbytes@tail1
 .if_end@3:
-   JMP   test_eightbytes@tail0
-
-test_eightbytes@run0:
-   SUBROUTINE
-
-   LDA   #$00
-   SBC   #$00
-   RTS
-
-test_eightbytes@tail1:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
 
 test_eightbytes@tail0:
    SUBROUTINE
 
    LDX   #$00
    LDA   #$01
+   RTS
+
+test_eightbytes@run0:
+   SUBROUTINE
+
+   LDA   #$00
+   SBC   #$00
    RTS
 
 test_internal_padding:
@@ -429,12 +421,12 @@ test_sixteen_bytes:
    BNE   .jcmp_skip@16
    LDA   __local_test_sixteen_bytes__3
    CMP   #$08
-   BEQ   .if_end@21
+   BEQ   .if_end@19
 .jcmp_skip@16:
    LDX   #$00
    TXA
    RTS
-.if_end@21:
+.if_end@19:
    LDA   #<(@20.s+4)
    SEC
    SBC   #<@20.s
@@ -900,7 +892,13 @@ main:
    LDA   #$06
    RTS
 .if_end@52:
-   JMP   test_eightbytes@tail1
+
+test_eightbytes@tail1:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 @11.s:
    DS.B  3

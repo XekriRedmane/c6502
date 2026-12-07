@@ -19,8 +19,6 @@
       found in ZP_REC and its cell in ZP_CELL_PTR, and here the record
       is a return value and a parameter, and the cell is a pointer from
       obj_cell().
-    - Where CMD_CAST jumps back to OUT_MAIN, which skips the world's
-      turn, cmd_cast() returns false.
     - MON_HIT stores the damage in the low byte of DMG_AMT alone, and
       here dmg_amt gets the whole 16 bits, the high byte 0. Nothing
       reads the high byte after OUT writes it.
@@ -275,46 +273,46 @@ static void prayer(void)
  * cast, and any other spell is used up for nothing. A cast aims like
  * an attack with a reach of 3, and fails when rnd() >= wisdom + 128,
  * except for a cleric (class 2). */
-bool cmd_cast(void)
+void cmd_cast(void)
 {
     print_spell();
     uint8_t spell = player.ready_spell;
     if (spell == 0) {
         prayer();
-        return true;
+        return;
     }
     if (player.owned_spells[spell] == 0) {
         msg_print("~You've used up that spell!");
         beep_cmd();
-        return true;
+        return;
     }
     if (spell != 3 && spell != 10) {
         player.owned_spells[spell]--;
         msg_print("~Failed, dungeon spell only!");
         beep_cmd();
-        return true;
+        return;
     }
     if (!dir_prompt())
-        return false;
+        out_main();
     sfx_queue(SFX_SIREN);
     player.owned_spells[spell]--;
     str_nth(INCANT, spell >= 10 ? 1 : 0);
     if (player.class != 2 && rnd() >= (uint8_t)(player.stats[STAT_WIS] + 0x80)) {
         msg_print("Failed!");
         beep_cmd();
-        return false;
+        out_main();
     }
     uint8_t rec = proj_walk(3);
     if (rec == NO_REC) {
         msg_print("Miss!");
         beep_cmd();
-        return false;
+        out_main();
     }
     hit_flash(rec, 0x5C);
     if (player.ready_spell != 3) {
         /* Kill deals 255, which is at least any monster's hits. */
         mon_hit(rec, 0xFF);
-        return true;
+        return;
     }
     /* Magic Missile deals rnd(intelligence) + 1, times 1.5 with the
      * amulet (weapon 8), 2 with the wand (9), and 3 with the staff or
@@ -333,7 +331,6 @@ bool cmd_cast(void)
         }
     }
     mon_hit(rec, dmg);
-    return true;
 }
 
 /* Fires the cannons of a frigate (transport 4) or the lasers of an

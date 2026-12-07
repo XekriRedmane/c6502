@@ -41,10 +41,66 @@ __local_f__2	EQU	$A3
 ; def f params=__zpabi_f__in_reg_0,__zpabi_f__in_reg_1,__zpabi_f__in_reg_2,__zpabi_f__in_reg_3,__zpabi_f__in_reg_4,__zpabi_f__in_reg_5,__zpabi_f__in_reg_6,__zpabi_f__in_reg_7,__zpabi_f__in_reg_8,__zpabi_f__in_reg_9,__zpabi_f__in_reg_10,__zpabi_f__a_0,__zpabi_f__a_1,__zpabi_f__b_0,__zpabi_f__b_1,__zpabi_f__c_0,__zpabi_f__c_1,__zpabi_f__d_0,__zpabi_f__d_1,__zpabi_f__e_0,__zpabi_f__e_1,__zpabi_f__on_stack_0,__zpabi_f__on_stack_1,__zpabi_f__on_stack_2,__zpabi_f__on_stack_3,__zpabi_f__on_stack_4,__zpabi_f__on_stack_5,__zpabi_f__on_stack_6,__zpabi_f__on_stack_7,__zpabi_f__on_stack_8,__zpabi_f__on_stack_9,__zpabi_f__on_stack_10 locals=__local_f__0,__local_f__1,__local_f__2 indirect=false in_cycle=false changes=__zpabi_f__in_reg_0,__zpabi_f__in_reg_1,__zpabi_f__in_reg_2,__zpabi_f__in_reg_3,__zpabi_f__in_reg_4,__zpabi_f__in_reg_5,__zpabi_f__in_reg_6,__zpabi_f__in_reg_7,__zpabi_f__in_reg_8,__zpabi_f__in_reg_9,__zpabi_f__in_reg_10,__zpabi_f__on_stack_0,__zpabi_f__on_stack_1,__zpabi_f__on_stack_2,__zpabi_f__on_stack_3,__zpabi_f__on_stack_4,__zpabi_f__on_stack_5,__zpabi_f__on_stack_6,__zpabi_f__on_stack_7,__zpabi_f__on_stack_8,__zpabi_f__on_stack_9,__zpabi_f__on_stack_10
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> f
+; item main section=.text local=false zero=false into=f
 ; item f section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$04
+   STA   on_page_boundary+2
+   STA   __zpabi_f__in_reg_2
+   STA   __zpabi_f__on_stack_2
+   LDA   #$05
+   STA   on_page_boundary+3
+   STA   __zpabi_f__in_reg_3
+   STA   __zpabi_f__on_stack_3
+   LDA   #$06
+   STA   on_page_boundary+8
+   STA   __zpabi_f__in_reg_8
+   STA   __zpabi_f__on_stack_8
+   LDA   on_page_boundary
+   STA   __zpabi_f__in_reg_0
+   STA   __zpabi_f__on_stack_0
+   LDA   on_page_boundary+1
+   STA   __zpabi_f__in_reg_1
+   STA   __zpabi_f__on_stack_1
+   LDA   on_page_boundary+4
+   STA   __zpabi_f__in_reg_4
+   STA   __zpabi_f__on_stack_4
+   LDA   on_page_boundary+5
+   STA   __zpabi_f__in_reg_5
+   STA   __zpabi_f__on_stack_5
+   LDA   on_page_boundary+6
+   STA   __zpabi_f__in_reg_6
+   STA   __zpabi_f__on_stack_6
+   LDA   on_page_boundary+7
+   STA   __zpabi_f__in_reg_7
+   STA   __zpabi_f__on_stack_7
+   LDA   on_page_boundary+9
+   STA   __zpabi_f__in_reg_9
+   STA   __zpabi_f__on_stack_9
+   LDA   #$65
+   STA   __zpabi_f__a_0
+   LDA   #$00
+   STA   __zpabi_f__a_1
+   STA   __zpabi_f__b_1
+   STA   __zpabi_f__c_1
+   STA   __zpabi_f__d_1
+   STA   __zpabi_f__e_1
+   LDA   #$66
+   STA   __zpabi_f__b_0
+   LDA   #$67
+   STA   __zpabi_f__c_0
+   LDA   #$68
+   STA   __zpabi_f__d_0
+   LDA   #$69
+   STA   __zpabi_f__e_0
+   LDA   on_page_boundary+10
+   STA   __zpabi_f__in_reg_10
+   STA   __zpabi_f__on_stack_10
 
 f:
    SUBROUTINE
@@ -158,60 +214,3 @@ f:
    LDX   #$00
    TXA
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$04
-   STA   on_page_boundary+2
-   STA   __zpabi_f__in_reg_2
-   STA   __zpabi_f__on_stack_2
-   LDA   #$05
-   STA   on_page_boundary+3
-   STA   __zpabi_f__in_reg_3
-   STA   __zpabi_f__on_stack_3
-   LDA   #$06
-   STA   on_page_boundary+8
-   STA   __zpabi_f__in_reg_8
-   STA   __zpabi_f__on_stack_8
-   LDA   on_page_boundary
-   STA   __zpabi_f__in_reg_0
-   STA   __zpabi_f__on_stack_0
-   LDA   on_page_boundary+1
-   STA   __zpabi_f__in_reg_1
-   STA   __zpabi_f__on_stack_1
-   LDA   on_page_boundary+4
-   STA   __zpabi_f__in_reg_4
-   STA   __zpabi_f__on_stack_4
-   LDA   on_page_boundary+5
-   STA   __zpabi_f__in_reg_5
-   STA   __zpabi_f__on_stack_5
-   LDA   on_page_boundary+6
-   STA   __zpabi_f__in_reg_6
-   STA   __zpabi_f__on_stack_6
-   LDA   on_page_boundary+7
-   STA   __zpabi_f__in_reg_7
-   STA   __zpabi_f__on_stack_7
-   LDA   on_page_boundary+9
-   STA   __zpabi_f__in_reg_9
-   STA   __zpabi_f__on_stack_9
-   LDA   #$65
-   STA   __zpabi_f__a_0
-   LDA   #$00
-   STA   __zpabi_f__a_1
-   STA   __zpabi_f__b_1
-   STA   __zpabi_f__c_1
-   STA   __zpabi_f__d_1
-   STA   __zpabi_f__e_1
-   LDA   #$66
-   STA   __zpabi_f__b_0
-   LDA   #$67
-   STA   __zpabi_f__c_0
-   LDA   #$68
-   STA   __zpabi_f__d_0
-   LDA   #$69
-   STA   __zpabi_f__e_0
-   LDA   on_page_boundary+10
-   STA   __zpabi_f__in_reg_10
-   STA   __zpabi_f__on_stack_10
-   JMP   f

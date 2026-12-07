@@ -22,11 +22,9 @@ __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
-__local_move_loop__0	EQU	$82
 __local_move_loop__dir	EQU	$83
 __local_move_loop__1	EQU	$84
-__local_move_loop__2	EQU	$85
-__local_set_char_state__state	EQU	$87
+__local_set_char_state__state	EQU	$86
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 TUNE_PC	EQU	$E4
@@ -203,7 +201,7 @@ WAIT	EQU	$FCA8
 ; def check_and_restrict params= locals=__local_check_and_restrict__0,__local_check_and_restrict__1 indirect=false in_cycle=false
 ; def clear_restricted params= locals=__local_clear_restricted__0 indirect=false in_cycle=false
 ; def commit_move params= locals=__local_commit_move__0 indirect=false in_cycle=false
-; def move_loop params= locals=__local_move_loop__0,__local_move_loop__dir,__local_move_loop__1,__local_move_loop__2 indirect=false in_cycle=false
+; def move_loop params= locals=__local_move_loop__0,__local_move_loop__dir,__local_move_loop__1 indirect=false in_cycle=false
 ; def reset_turn_pos params= locals=__local_reset_turn_pos__0 indirect=false in_cycle=false
 ; def run_chain params=__zpabi_run_chain__state locals=__local_run_chain__state,__local_run_chain__0 indirect=false in_cycle=false param_regs=A
 ; def set_char_state params=__zpabi_set_char_state__state locals=__local_set_char_state__0,__local_set_char_state__state indirect=false in_cycle=false param_regs=A
@@ -486,11 +484,11 @@ WAIT	EQU	$FCA8
 ; call set_state_fight -> set_char_state
 ; item run_chain section=.text local=false zero=false
 ; item move_loop section=.text local=true zero=false
-; item commit_move section=.text local=false zero=false
+; item commit_move section=.text local=false zero=false into=reset_turn_pos
 ; item reset_turn_pos section=.text local=false zero=false
-; item set_state_fight section=.text local=true zero=false
-; item check_and_restrict section=.text local=true zero=false
+; item set_state_fight section=.text local=true zero=false into=set_char_state
 ; item set_char_state section=.text local=false zero=false
+; item check_and_restrict section=.text local=true zero=false
 ; item clear_restricted section=.text local=false zero=false
 ; item set_restricted section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
@@ -828,9 +826,9 @@ move_loop:
    LDA   CURRENT_COL
    JSR   colrow_to_pos
    JSR   find_entity_at_pos
-   STA   __local_move_loop__1
-   STX   __local_move_loop__2
-   ORA   __local_move_loop__2
+   STA   __local_move_loop__dir
+   STX   __local_move_loop__1
+   ORA   __local_move_loop__1
    BNE   .if_end@41
    JSR   commit_move
    JSR   check_threats_here
@@ -842,17 +840,11 @@ move_loop:
    JMP   .loop@61_start
 .if_end@41:
    TXA
-   AND   #$80
-   STA   __local_move_loop__0
-   BEQ   .if_end@43
+   BPL   .if_end@43
    LDA   #$11
    RTS
 .if_end@43:
-   TXA
-   BEQ   .move_loop@jthread@2
-   LDA   __local_move_loop__0
-   BEQ   .if_end@46
-.move_loop@jthread@2:
+   BNE   .if_end@46
    LDX   #$00
    LDA   #$07
    JSR   tune_player
@@ -861,24 +853,24 @@ move_loop:
    RTS
 .if_end@46:
    LDY   #$01
-   LDA   (__local_move_loop__1),Y
+   LDA   (__local_move_loop__dir),Y
    CMP   #$C0
    BCS   .if_end@47
-   LDA   __local_move_loop__1
+   LDA   __local_move_loop__dir
    JSR   handle_encounter
    LDA   #$00
    RTS
 .if_end@47:
    CMP   #$D2
    BCS   .if_end@48
-   LDA   __local_move_loop__1
+   LDA   __local_move_loop__dir
    JSR   pickup_treasure
    LDA   #$00
    RTS
 .if_end@48:
    CMP   #$D5
    BCS   .if_end@49
-   LDA   __local_move_loop__1
+   LDA   __local_move_loop__dir
    JSR   trigger_scene_event
 .tail@0:
    LDA   #$00
@@ -887,13 +879,13 @@ move_loop:
    CMP   #$DB
    BCS   .if_end@50
    JSR   commit_move
-   LDX   __local_move_loop__2
-   LDA   __local_move_loop__1
+   LDX   __local_move_loop__1
+   LDA   __local_move_loop__dir
    JMP   display_shop
 .if_end@50:
    CMP   #$FE
    BNE   .if_end@51
-   LDA   __local_move_loop__1
+   LDA   __local_move_loop__dir
    JMP   handle_event_slot
 .if_end@51:
    LDA   #$12
@@ -921,7 +913,6 @@ commit_move:
    JSR   render_font_char
    LDA   #$16
    STA   TURN_TUNE_GUARD
-   JMP   reset_turn_pos
 
 reset_turn_pos:
    SUBROUTINE
@@ -948,7 +939,17 @@ set_state_fight:
    SUBROUTINE
 
    LDA   #$01
-   JMP   set_char_state
+
+set_char_state:
+   SUBROUTINE
+
+   STA   __local_set_char_state__state
+   LDY   #$0F
+   LDA   (ENTITY_PTR),Y
+   AND   #$FC
+   ORA   __local_set_char_state__state
+   STA   (ENTITY_PTR),Y
+   RTS
 
 check_and_restrict:
    SUBROUTINE
@@ -963,17 +964,6 @@ check_and_restrict:
    BNE   .if_end@55
    JSR   set_restricted
 .if_end@55:
-   RTS
-
-set_char_state:
-   SUBROUTINE
-
-   STA   __local_set_char_state__state
-   LDY   #$0F
-   LDA   (ENTITY_PTR),Y
-   AND   #$FC
-   ORA   __local_set_char_state__state
-   STA   (ENTITY_PTR),Y
    RTS
 
 clear_restricted:

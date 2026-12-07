@@ -134,6 +134,17 @@ NameSet carry_functions(const SymbolTable& symbols) {
   return out;
 }
 
+NameSet stack_reset_functions(const SymbolTable& symbols) {
+  NameSet out;
+  for (const auto& [name, sym] : symbols) {
+    const auto* fun = std::get_if<FunAttr>(&sym.attrs);
+    if (fun != nullptr && fun->reset_stack) {
+      out.insert(name);
+    }
+  }
+  return out;
+}
+
 NameSet static_names(const SymbolTable& symbols) {
   NameSet out;
   for (const auto& [name, sym] : symbols) {
@@ -172,6 +183,7 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
   region.zp_names = front.zp_names;
   region.slot_addrs = front.slot_addrs;
   region.sections = section_info(front.prog, tables.symbols);
+  region.stack_resets = stack_reset_functions(tables.symbols);
   StageResult out;
   if (emit) {
     const OrderedMap<std::string, std::vector<std::string>> changes =
@@ -262,10 +274,13 @@ StageResult unoptimized_stage(const tac_ast::Program& tac, StageTables& tables,
     args.footprints = tables.footprints;
     args.sections = section_info(asm1, tables.symbols);
     args.equs = equs;
+    args.stack_resets = stack_reset_functions(tables.symbols);
     out.emitted = unoptimized_text(std::move(asm1), ctx, map_of(zp.addrs), args);
   } else {
     asm_ast::Program tail = unoptimized_region(std::move(asm1), ctx, map_of(zp.addrs));
-    out.emitted.asm_prog = place_zp_globals(std::move(tail), zp, tables.footprints);
+    out.emitted.asm_prog =
+        apply_stack_resets(place_zp_globals(std::move(tail), zp, tables.footprints),
+                           stack_reset_functions(tables.symbols), /*soft_stack=*/true);
     out.harness_symbols = equs;
   }
   return out;

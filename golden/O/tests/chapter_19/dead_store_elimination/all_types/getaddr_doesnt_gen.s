@@ -8,10 +8,13 @@ __local_target__x	EQU	$83
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; def target params= locals=__local_target__0,__local_target__1,__local_target__x,__local_target__3 indirect=false in_cycle=false
 ; call main -> target
+; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
 
 target:
    SUBROUTINE
@@ -28,8 +31,3 @@ target:
 .cmp_end@1:
    LDX   #$00
    RTS
-
-main:
-   SUBROUTINE
-
-   JMP   target

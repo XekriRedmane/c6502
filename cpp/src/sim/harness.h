@@ -111,8 +111,9 @@ Simulation build_sim(const asm_ast::Program& program, const passes::OrderedSymbo
 // the runtime's.
 Simulation build_linked_sim(std::string_view exe, std::int64_t origin = kDefaultOrigin);
 
-// The address of every runtime helper, the same for every layout, for
-// linking a program the simulator runs (`--defsym`).
+// The address of every runtime helper, the same for every layout, and
+// `__ssp_init`, the value the boot stub gives SSP, for linking a program
+// the simulator runs (`--defsym`).
 std::map<std::string, std::int64_t> runtime_defsyms();
 // `runtime_defsyms` as `--defsym=NAME=0xADDR` arguments, in name order.
 std::vector<std::string> defsym_args();

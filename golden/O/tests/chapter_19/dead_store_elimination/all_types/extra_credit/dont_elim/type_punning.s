@@ -7,6 +7,7 @@ DPTR	EQU	$24
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
+; soft_stack
 ; @zp-link-meta-end
 
 main:

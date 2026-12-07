@@ -130,10 +130,13 @@ ir::Function mul8() {
 //         BNE loop
 //         RTS
 //
-// It's the loop of `inline_byte_product` in tac_to_asm_arith.cpp, which
-// a unit with one byte product keeps inline. B arrives in A, which saves
-// the caller a store, and is shifted in HARGS+1, the output's byte, so
-// the input at HARGS+0 is unchanged after the call.
+// Each pass adds A to the high byte when B's low bit is set, then shifts
+// the high byte and B right together, so the product's low bits fill B's
+// byte from the top. B arrives in A, which saves the caller a store, and
+// is shifted in HARGS+1, the output's byte, so the input at HARGS+0 is
+// unchanged after the call. A 16-bit `*` of two values from 0 to 255
+// calls it in place of `mul16`, whose sixteen 16-bit steps take about
+// three times the cycles.
 ir::Function umul8x8() {
   const std::string loop = ".umul8x8_loop";
   const std::string skip = ".umul8x8_skip";

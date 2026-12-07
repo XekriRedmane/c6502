@@ -14,6 +14,7 @@ __local_main__0	EQU	$84
 __local_main__1	EQU	$85
 __local_main__2	EQU	$86
 __local_main__3	EQU	$87
+__local_f8__0	EQU	$88
 __local_f8__1	EQU	$89
 __local_f8__2	EQU	$8A
 __local_f8__p9_1	EQU	$8B
@@ -36,8 +37,8 @@ __local_mix__2	EQU	$90
 ; call main -> fin1
 ; call main -> fin2
 ; call main -> mix
+; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0 section=.text local=false zero=false
 ; item fin0@run1 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin0@run0@run2 section=.text local=true zero=false
@@ -56,31 +57,6 @@ __local_mix__2	EQU	$90
 ; zp g1 size=1 at=auto def=true init=$01 weight=3
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-mix:
-   SUBROUTINE
-
-   LDA   acc
-   ASL
-   STA   __local_mix__2
-   LDA   acc+1
-   ROL
-   TAY
-   LDA   #$00
-   ROL
-   ORA   __local_mix__2
-   EOR   __zpabi_mix__v_0
-   TAX
-   TYA
-   EOR   __zpabi_mix__v_1
-   TAY
-   TXA
-   EOR   __zpabi_mix__v_2
-   STA   acc
-   TYA
-   EOR   __zpabi_mix__v_3
-   STA   acc+1
-   RTS
 
 fin0:
    SUBROUTINE
@@ -116,7 +92,31 @@ fin0:
    STA   __zpabi_mix__v_0
    LDA   z4+1
    STA   __zpabi_mix__v_1
-   JMP   mix
+
+mix:
+   SUBROUTINE
+
+   LDA   acc
+   ASL
+   STA   __local_mix__2
+   LDA   acc+1
+   ROL
+   TAY
+   LDA   #$00
+   ROL
+   ORA   __local_mix__2
+   EOR   __zpabi_mix__v_0
+   TAX
+   TYA
+   EOR   __zpabi_mix__v_1
+   TAY
+   TXA
+   EOR   __zpabi_mix__v_2
+   STA   acc
+   TYA
+   EOR   __zpabi_mix__v_3
+   STA   acc+1
+   RTS
 
 fin0@run1:
    SUBROUTINE
@@ -189,11 +189,11 @@ f8:
    STA   __local_f8__1
    LDA   #$00
    ADC   #$00
-   STA   __zpabi_mix__v_1
+   TAX
    TYA
    ORA   __local_f8__1
    STA   z4
-   LDA   __zpabi_mix__v_1
+   TXA
    STA   z4+1
    LSR
    LDA   z4
@@ -238,33 +238,19 @@ f8:
    LDA   __local_f8__2
    CLC
    ADC   __local_f8__2
-   STA   __local_f8__1
-   LDA   #$00
-   ADC   #$00
-   STA   __zpabi_mix__v_1
-   BMI   .sx_neg@6
-   LDA   #$00
-   BEQ   .sx_done@7
-.sx_neg@6:
-   LDA   #$FF
-.sx_done@7:
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   LDA   __local_f8__1
-   STA   __zpabi_mix__v_0
-   JSR   mix
+   JSR   fin0@run0
    LDY   #$00
    LDA   (gp7),Y
-   STA   __zpabi_mix__v_1
+   STA   __local_f8__0
    INY
    LDA   (gp7),Y
    STA   __local_f8__1
-   LDA   __zpabi_mix__v_1
+   LDA   __local_f8__0
    BNE   .carry_inc@0
    DEC   __local_f8__1
 .carry_inc@0:
-   DEC   __zpabi_mix__v_1
-   LDA   __zpabi_mix__v_1
+   DEC   __local_f8__0
+   LDA   __local_f8__0
    DEY
    STA   (gp7),Y
    LDA   __local_f8__1
@@ -280,11 +266,11 @@ f8:
    BCC   .f8@rot@1
    LDA   __local_f8__p9_0
    EOR   #$FF
-   STA   __zpabi_mix__v_1
+   TAY
    LDA   __local_f8__p9_1
    EOR   #$FF
    TAX
-   LDA   __zpabi_mix__v_1
+   TYA
    RTS
 
 main:
@@ -299,24 +285,21 @@ main:
 .if_end@3:
    LDY   #$00
    LDA   (gp7),Y
-   STA   __local_main__3
-   SEC
-   SBC   #$01
-   TAX
+   STA   __local_main__0
    INY
    LDA   (gp7),Y
-   SBC   #$00
-   STA   __local_main__0
-   TXA
+   STA   __local_main__1
+   LDA   __local_main__0
+   BNE   .carry_inc@1
+   DEC   __local_main__1
+.carry_inc@1:
+   DEC   __local_main__0
+   LDA   __local_main__0
    DEY
    STA   (gp7),Y
-   LDA   __local_main__0
+   LDA   __local_main__1
    INY
    STA   (gp7),Y
-   LDA   __local_main__3
-   ORA   gs6+2
-   AND   #$07
-   CMP   #$03
    DEY
    LDA   (gp7),Y
    TAX
@@ -331,9 +314,9 @@ main:
    TXA
    SEC
    SBC   __local_main__0
-   BCS   .carry_inc@1
+   BCS   .carry_inc@2
    DEC   __local_main__1
-.carry_inc@1:
+.carry_inc@2:
    ORA   __local_main__1
    BEQ   .if_else@5
    DEY
@@ -356,12 +339,12 @@ main:
    INY
    STA   (gp7),Y
    LDA   z3
-   BEQ   .lnot_true@10
+   BEQ   .lnot_true@6
    LDA   #$00
-   BEQ   .lnot_end@11
-.lnot_true@10:
+   BEQ   .lnot_end@7
+.lnot_true@6:
    LDA   #$01
-.lnot_end@11:
+.lnot_end@7:
    CLC
    ADC   __local_main__3
    STA   __zpabi_mix__v_0
@@ -386,12 +369,12 @@ main:
    ROL
    STA   __local_main__1
    LDA   gs6+1
-   BEQ   .lnot_true@12
+   BEQ   .lnot_true@8
    LDA   #$00
-   BEQ   .lnot_end@13
-.lnot_true@12:
+   BEQ   .lnot_end@9
+.lnot_true@8:
    LDA   #$01
-.lnot_end@13:
+.lnot_end@9:
    TAY
    LDA   __local_main__1
    LDX   #$00

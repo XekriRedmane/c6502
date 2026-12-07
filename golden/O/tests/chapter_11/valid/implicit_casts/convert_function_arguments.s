@@ -41,10 +41,58 @@ __zpabi_foo__h_1	EQU	$A1
 ; def foo params=__zpabi_foo__a_0,__zpabi_foo__a_1,__zpabi_foo__a_2,__zpabi_foo__a_3,__zpabi_foo__a_4,__zpabi_foo__a_5,__zpabi_foo__a_6,__zpabi_foo__a_7,__zpabi_foo__b_0,__zpabi_foo__b_1,__zpabi_foo__c_0,__zpabi_foo__c_1,__zpabi_foo__d_0,__zpabi_foo__d_1,__zpabi_foo__e_0,__zpabi_foo__e_1,__zpabi_foo__e_2,__zpabi_foo__e_3,__zpabi_foo__e_4,__zpabi_foo__e_5,__zpabi_foo__e_6,__zpabi_foo__e_7,__zpabi_foo__f_0,__zpabi_foo__f_1,__zpabi_foo__g_0,__zpabi_foo__g_1,__zpabi_foo__g_2,__zpabi_foo__g_3,__zpabi_foo__g_4,__zpabi_foo__g_5,__zpabi_foo__g_6,__zpabi_foo__g_7,__zpabi_foo__h_0,__zpabi_foo__h_1 locals= indirect=false in_cycle=false
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> foo
+; item main section=.text local=false zero=false into=foo
 ; item foo section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$FF
+   STA   __zpabi_foo__a_0
+   STA   __zpabi_foo__a_1
+   STA   __zpabi_foo__a_2
+   STA   __zpabi_foo__a_3
+   STA   __zpabi_foo__a_4
+   STA   __zpabi_foo__a_5
+   STA   __zpabi_foo__a_6
+   STA   __zpabi_foo__a_7
+   STA   __zpabi_foo__c_1
+   STA   __zpabi_foo__e_1
+   STA   __zpabi_foo__e_2
+   STA   __zpabi_foo__e_3
+   STA   __zpabi_foo__e_4
+   STA   __zpabi_foo__e_5
+   STA   __zpabi_foo__e_6
+   STA   __zpabi_foo__e_7
+   STA   __zpabi_foo__f_1
+   STA   __zpabi_foo__g_1
+   STA   __zpabi_foo__g_2
+   STA   __zpabi_foo__g_3
+   STA   __zpabi_foo__g_4
+   STA   __zpabi_foo__g_5
+   STA   __zpabi_foo__g_6
+   STA   __zpabi_foo__g_7
+   LDA   #$02
+   STA   __zpabi_foo__b_0
+   LDA   #$01
+   STA   __zpabi_foo__b_1
+   LDA   #$00
+   STA   __zpabi_foo__c_0
+   STA   __zpabi_foo__d_1
+   LDA   #$FB
+   STA   __zpabi_foo__d_0
+   LDA   #$9B
+   STA   __zpabi_foo__e_0
+   LDA   #$85
+   STA   __zpabi_foo__f_0
+   LDA   #$F6
+   STA   __zpabi_foo__g_0
+   LDA   #$D2
+   STA   __zpabi_foo__h_0
+   LDA   #$04
+   STA   __zpabi_foo__h_1
 
 foo:
    SUBROUTINE
@@ -189,52 +237,3 @@ foo:
    LDX   #$00
    TXA
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$FF
-   STA   __zpabi_foo__a_0
-   STA   __zpabi_foo__a_1
-   STA   __zpabi_foo__a_2
-   STA   __zpabi_foo__a_3
-   STA   __zpabi_foo__a_4
-   STA   __zpabi_foo__a_5
-   STA   __zpabi_foo__a_6
-   STA   __zpabi_foo__a_7
-   STA   __zpabi_foo__c_1
-   STA   __zpabi_foo__e_1
-   STA   __zpabi_foo__e_2
-   STA   __zpabi_foo__e_3
-   STA   __zpabi_foo__e_4
-   STA   __zpabi_foo__e_5
-   STA   __zpabi_foo__e_6
-   STA   __zpabi_foo__e_7
-   STA   __zpabi_foo__f_1
-   STA   __zpabi_foo__g_1
-   STA   __zpabi_foo__g_2
-   STA   __zpabi_foo__g_3
-   STA   __zpabi_foo__g_4
-   STA   __zpabi_foo__g_5
-   STA   __zpabi_foo__g_6
-   STA   __zpabi_foo__g_7
-   LDA   #$02
-   STA   __zpabi_foo__b_0
-   LDA   #$01
-   STA   __zpabi_foo__b_1
-   LDA   #$00
-   STA   __zpabi_foo__c_0
-   STA   __zpabi_foo__d_1
-   LDA   #$FB
-   STA   __zpabi_foo__d_0
-   LDA   #$9B
-   STA   __zpabi_foo__e_0
-   LDA   #$85
-   STA   __zpabi_foo__f_0
-   LDA   #$F6
-   STA   __zpabi_foo__g_0
-   LDA   #$D2
-   STA   __zpabi_foo__h_0
-   LDA   #$04
-   STA   __zpabi_foo__h_1
-   JMP   foo

@@ -199,6 +199,40 @@ TEST_CASE("fall_through follows Python's rules") {
                                false)) == "a b- c ");
 }
 
+TEST_CASE("fall_through keeps a unit's into pairs together and ahead of its own") {
+  const auto entry = [](std::string name, std::optional<std::string> tail,
+                        std::optional<std::string> into = std::nullopt) {
+    ll::Entry e;
+    e.name = std::move(name);
+    e.tail = std::move(tail);
+    e.into = std::move(into);
+    e.function = true;
+    return e;
+  };
+  const auto order = [](const std::vector<std::pair<ll::Entry, bool>>& out) {
+    std::string s;
+    for (const auto& [e, dropped] : out) s += e.name + (dropped ? "- " : " ");
+    return s;
+  };
+  // `b` runs on into `g`, so `a`'s jump to `g` stays, though `a` comes
+  // first, and `b` has no jump to drop.
+  CHECK(order(ll::fall_through({entry("a", "g"), entry("b", std::nullopt, "g"),
+                                entry("g", std::nullopt)})) == "a b g ");
+  // `x`'s jump makes it the head of the unit's chain b, g.
+  CHECK(order(ll::fall_through({entry("b", std::nullopt, "g"), entry("g", std::nullopt),
+                                entry("x", "b")})) == "x- b g ");
+  // Without reordering, `b` still goes right before `g`.
+  CHECK(order(ll::fall_through({entry("b", std::nullopt, "g"), entry("g", std::nullopt)},
+                               false)) == "b g ");
+  CHECK_THROWS_WITH_AS(
+      ll::fall_through({entry("b", std::nullopt, "h"), entry("g", std::nullopt)}),
+      "`b` runs on into `h`, which isn't a function in the same output section", CompileError);
+  CHECK_THROWS_WITH_AS(
+      ll::fall_through({entry("a", std::nullopt, "b"), entry("b", std::nullopt, "a")}),
+      "`b` runs on into `a`, which another function runs on into, or which leads back to it",
+      CompileError);
+}
+
 TEST_CASE("tail_jump finds a final JMP as Python does") {
   auto sec = std::make_shared<elf::Section>();
   sec->data = std::string("\xA9\x01\x4C\x00\x00", 5);

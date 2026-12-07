@@ -23,12 +23,12 @@ main:
    BNE   .main@jthread@0
    LDA   #$02
    CMP   #$02
-   BEQ   .main@cthread@0
+   BEQ   .if_end@2
 .main@jthread@0:
    LDX   #$00
    LDA   #$01
    RTS
-.main@cthread@0:
+.if_end@2:
    LDX   #$00
    TXA
    RTS

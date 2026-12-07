@@ -458,8 +458,8 @@ WAIT	EQU	$FCA8
 ; item check_at_boundary section=.text local=false zero=false
 ; item setup_scene_display section=.text local=false zero=false
 ; item scene_setup section=.text local=false zero=false
+; item disk_read section=.text local=false zero=false into=rwts_dispatch
 ; item rwts_dispatch section=.text local=false zero=false
-; item disk_read section=.text local=false zero=false
 ; item disk_write section=.text local=false zero=false
 ; item integrity_fail section=.text local=false zero=false
 ; item load_scene_from_disk section=.text.scene_disk local=true zero=false
@@ -843,6 +843,11 @@ scene_setup:
 .if_end@29:
    RTS
 
+disk_read:
+   SUBROUTINE
+
+   LDA   #$01
+
 rwts_dispatch:
    SUBROUTINE
 
@@ -864,12 +869,6 @@ rwts_dispatch:
    STY   DOS_ZP+30
    CMP   #$01
    RTS
-
-disk_read:
-   SUBROUTINE
-
-   LDA   #$01
-   JMP   rwts_dispatch
 
 disk_write:
    SUBROUTINE

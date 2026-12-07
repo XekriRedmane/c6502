@@ -30,6 +30,7 @@ __local_rec__4	EQU	$84
 ; zp g1 size=4 at=auto def=true init=$10,$00,$00,$00 weight=26
 ; zp g2 size=2 at=auto def=true init=$6A,$00 weight=9
 ; runtime hargs_size=32 hargs_need=20
+; soft_stack
 ; @zp-link-meta-end
 
 rec:
@@ -677,42 +678,32 @@ f0:
    STA   HARGS+3
    JSR   udivmod32
    LDA   HARGS+8
-   STA   $87
-   LDA   HARGS+9
-   STA   $86
-   LDA   HARGS+10
    STA   $85
-   LDA   HARGS+11
+   LDA   HARGS+9
    STA   $84
+   LDA   HARGS+10
+   STA   $83
+   LDA   HARGS+11
+   STA   $82
    LDA   g1
    ORA   g1+1
    ORA   g1+2
    ORA   g1+3
    BNE   .or_true@3
    LDA   #$00
-   STA   $83
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
-   STA   $83
-   LDA   #$00
 .or_end@4:
-   ORA   #$00
-   BPL   .sx_done@12
-   LDA   #$FF
-.sx_done@12:
    STA   $81
-   STA   $80
-   LDA   $87
-   ORA   $83
-   STA   $C3
-   LDA   $86
-   STA   $C2
    LDA   $85
    ORA   $81
-   STA   $C1
+   STA   $C3
    LDA   $84
-   ORA   $80
+   STA   $C2
+   LDA   $83
+   STA   $C1
+   LDA   $82
    STA   $C0
    LDA   g0
    STA   $83
@@ -726,13 +717,13 @@ f0:
    AND   #$07
    TAX
    CPX   #$00
-   BEQ   .shift_done@14
-.shift_loop@13:
+   BEQ   .shift_done@12
+.shift_loop@11:
    ASL   $83
    ROL   $84
    DEX
-   BNE   .shift_loop@13
-.shift_done@14:
+   BNE   .shift_loop@11
+.shift_done@12:
    LDA   g2
    ORA   $81
    STA   $82
@@ -771,12 +762,12 @@ f0:
    STA   $83
    LDA   g2+1
    STA   $82
-   BMI   .sx_neg@15
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@16:
+.sx_done@14:
    STA   $81
    STA   $80
    LDA   $C3
@@ -898,12 +889,12 @@ main:
    STA   $83
    LDA   g2+1
    STA   $82
-   BMI   .sx_neg@17
+   BMI   .sx_neg@15
    LDA   #$00
-   BEQ   .sx_done@18
-.sx_neg@17:
+   BEQ   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@18:
+.sx_done@16:
    STA   $81
    STA   $80
    LDA   $87

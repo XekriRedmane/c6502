@@ -207,6 +207,24 @@ module TAC {
         -- destruction; `tac_to_asm` has no lowering for them and
         -- raises if one reaches it.
         | Phi(val dst, phi_arg* args)
+        -- The entry and exits of a function whose inline-string
+        -- parameter takes the self-contained form
+        -- (passes/inline_string_form.h). `PullReturnAddress` is the
+        -- function's first instruction. It pulls the return address
+        -- that the caller's `JSR` pushed, which is the address of the
+        -- `JSR`'s last byte, and puts one more, the string's address,
+        -- in `dst`. `src` is the parameter, which in C's terms holds
+        -- the string's address, so the TAC interpreter copies it to
+        -- `dst`, and tac_to_asm reads only the hardware stack.
+        -- `PushReturnAddress` comes before each `Ret` and pushes `src`,
+        -- the address of the string's NUL, as the return address, so
+        -- that the `RTS` resumes at the byte after the NUL. It reads
+        -- `src`, so every pass keeps the pointer's value up to the
+        -- return, and the interpreter does nothing for it. A function
+        -- that can't take zp_abi takes the string as a pointer, and
+        -- tac_to_asm lowers the two as a copy of `src` and nothing.
+        | PullReturnAddress(val src, val dst)
+        | PushReturnAddress(val src)
     phi_arg = PhiArg(identifier pred_label, val source)
     val = Constant(const) | Var(identifier name)
     -- `BinToBcd` is `__c6502_bin_to_bcd`: `src` is an `unsigned int`,

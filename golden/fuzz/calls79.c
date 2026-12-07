@@ -42,6 +42,7 @@ static struct s3 f2(unsigned char p0, unsigned int p1) {
     signed char l2 = g1;
     int l3 = ((((g0) <= (7))) < (((l0) < (l0))));
     l0 += py + (((g1) || (l3)));
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return (!(!l2));
 }
 int main(void) {

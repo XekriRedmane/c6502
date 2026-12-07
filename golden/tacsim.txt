@@ -8147,8 +8147,8 @@ found null
 end
 job golden/fuzz/calls10.c
 tacsim ["golden/fuzz/calls10.c"]
-result {"value": 324}
-optimized {"value": 324}
+result {"value": 1216}
+optimized {"value": 1216}
 found null
 end
 job golden/fuzz/calls11.c

@@ -17,65 +17,64 @@ __zpabi_calloc__size_3	EQU	$87
 __local_main__0	EQU	$88
 __local_test_copy_from_member_pointer__0	EQU	$8A
 __local_test_copy_from_nested_member_pointer__small_9	EQU	$8A
-__local_test_copy_to_member_pointer__small_9	EQU	$8A
+__local_test_copy_to_member_pointer__0	EQU	$8A
 __local_test_copy_to_nested_member_pointer__0	EQU	$8A
 __local_test_mixed_nested_access__0	EQU	$8A
 __local_test_copy_from_member_pointer__1	EQU	$8B
 __local_test_copy_from_nested_member_pointer__small_8	EQU	$8B
-__local_test_copy_to_member_pointer__small_8	EQU	$8B
+__local_test_copy_to_member_pointer__1	EQU	$8B
 __local_test_copy_to_nested_member_pointer__1	EQU	$8B
 __local_test_member_from_cast__small_9	EQU	$8B
 __local_test_mixed_nested_access__1	EQU	$8B
-__local_test_copy_from_member_pointer__2	EQU	$8C
-__local_test_copy_to_member_pointer__small_7	EQU	$8C
-__local_test_copy_to_nested_member_pointer__2	EQU	$8C
+__local_test_copy_from_member_pointer__small	EQU	$8C
 __local_test_member_from_cast__small_8	EQU	$8C
 __local_test_mixed_nested_access__2	EQU	$8C
 __local_test_copy_from_nested_member_pointer__small_6	EQU	$8D
-__local_test_copy_to_member_pointer__small_6	EQU	$8D
+__local_test_copy_to_member_pointer__small_9	EQU	$8D
 __local_test_copy_to_nested_member_pointer__3	EQU	$8D
 __local_test_member_from_cast__small_7	EQU	$8D
 __local_test_mixed_nested_access__3	EQU	$8D
 __local_test_copy_from_nested_member_pointer__small_5	EQU	$8E
-__local_test_copy_to_member_pointer__small_5	EQU	$8E
+__local_test_copy_to_member_pointer__small_8	EQU	$8E
 __local_test_copy_to_nested_member_pointer__4	EQU	$8E
 __local_test_member_from_cast__small_6	EQU	$8E
 __local_test_mixed_nested_access__4	EQU	$8E
 __local_test_copy_from_nested_member_pointer__small_4	EQU	$8F
-__local_test_copy_to_member_pointer__small_4	EQU	$8F
+__local_test_copy_to_member_pointer__small_7	EQU	$8F
 __local_test_copy_to_nested_member_pointer__small_9	EQU	$8F
 __local_test_member_from_cast__small_5	EQU	$8F
 __local_test_mixed_nested_access__5	EQU	$8F
 __local_test_copy_from_nested_member_pointer__small_3	EQU	$90
-__local_test_copy_to_member_pointer__small_3	EQU	$90
+__local_test_copy_to_member_pointer__small_6	EQU	$90
 __local_test_copy_to_nested_member_pointer__small_8	EQU	$90
 __local_test_member_from_cast__small_4	EQU	$90
 __local_test_mixed_nested_access__6	EQU	$90
 __local_test_copy_from_nested_member_pointer__small_2	EQU	$91
-__local_test_copy_to_member_pointer__small_2	EQU	$91
+__local_test_copy_to_member_pointer__small_5	EQU	$91
 __local_test_copy_to_nested_member_pointer__small_7	EQU	$91
 __local_test_member_from_cast__small_3	EQU	$91
 __local_test_mixed_nested_access__7	EQU	$91
-__local_test_copy_from_member_pointer__small	EQU	$92
 __local_test_copy_from_nested_member_pointer__small_1	EQU	$92
-__local_test_copy_to_member_pointer__0	EQU	$92
+__local_test_copy_to_member_pointer__small_4	EQU	$92
 __local_test_copy_to_nested_member_pointer__small_6	EQU	$92
 __local_test_member_from_cast__1	EQU	$92
 __local_test_mixed_nested_access__8	EQU	$92
 __local_test_copy_from_nested_member_pointer__small_0	EQU	$93
-__local_test_copy_to_member_pointer__1	EQU	$93
+__local_test_copy_to_member_pointer__small_3	EQU	$93
 __local_test_copy_to_nested_member_pointer__small_5	EQU	$93
 __local_test_member_from_cast__2	EQU	$93
 __local_test_mixed_nested_access__9	EQU	$93
 __local_test_copy_from_nested_member_pointer__0	EQU	$94
+__local_test_copy_to_member_pointer__small_2	EQU	$94
 __local_test_copy_to_nested_member_pointer__small_4	EQU	$94
 __local_test_member_from_cast__small_2	EQU	$94
 __local_test_mixed_nested_access__s1	EQU	$94
 __local_test_copy_from_nested_member_pointer__1	EQU	$95
+__local_test_copy_to_member_pointer__small_1	EQU	$95
 __local_test_copy_to_nested_member_pointer__small_3	EQU	$95
 __local_test_member_from_cast__small_1	EQU	$95
 __local_test_copy_from_nested_member_pointer__2	EQU	$96
-__local_test_copy_to_member_pointer__small_1	EQU	$96
+__local_test_copy_to_member_pointer__small_0	EQU	$96
 __local_test_copy_to_nested_member_pointer__small_2	EQU	$96
 __local_test_member_from_cast__small_0	EQU	$96
 __local_test_copy_from_nested_member_pointer__3	EQU	$97
@@ -84,10 +83,10 @@ __local_test_copy_to_nested_member_pointer__small_0	EQU	$98
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
-; def test_copy_from_member_pointer params= locals=__local_test_copy_from_member_pointer__0,__local_test_copy_from_member_pointer__1,__local_test_copy_from_member_pointer__2,__local_test_copy_from_member_pointer__3,__local_test_copy_from_member_pointer__4,__local_test_copy_from_member_pointer__5,__local_test_copy_from_member_pointer__6,__local_test_copy_from_member_pointer__7,__local_test_copy_from_member_pointer__small,__local_test_copy_from_member_pointer__9,__local_test_copy_from_member_pointer__10,__local_test_copy_from_member_pointer__11,__local_test_copy_from_member_pointer__12,__local_test_copy_from_member_pointer__13,__local_test_copy_from_member_pointer__14,__local_test_copy_from_member_pointer__15,__local_test_copy_from_member_pointer__16,__local_test_copy_from_member_pointer__17 indirect=false in_cycle=false
+; def test_copy_from_member_pointer params= locals=__local_test_copy_from_member_pointer__0,__local_test_copy_from_member_pointer__1,__local_test_copy_from_member_pointer__small,__local_test_copy_from_member_pointer__3,__local_test_copy_from_member_pointer__4,__local_test_copy_from_member_pointer__5,__local_test_copy_from_member_pointer__6,__local_test_copy_from_member_pointer__7,__local_test_copy_from_member_pointer__8,__local_test_copy_from_member_pointer__9,__local_test_copy_from_member_pointer__10,__local_test_copy_from_member_pointer__11 indirect=false in_cycle=false
 ; def test_copy_from_nested_member_pointer params= locals=__local_test_copy_from_nested_member_pointer__small_9,__local_test_copy_from_nested_member_pointer__small_8,__local_test_copy_from_nested_member_pointer__small_7,__local_test_copy_from_nested_member_pointer__small_6,__local_test_copy_from_nested_member_pointer__small_5,__local_test_copy_from_nested_member_pointer__small_4,__local_test_copy_from_nested_member_pointer__small_3,__local_test_copy_from_nested_member_pointer__small_2,__local_test_copy_from_nested_member_pointer__small_1,__local_test_copy_from_nested_member_pointer__small_0,__local_test_copy_from_nested_member_pointer__0,__local_test_copy_from_nested_member_pointer__1,__local_test_copy_from_nested_member_pointer__2,__local_test_copy_from_nested_member_pointer__3 indirect=false in_cycle=false
-; def test_copy_to_member_pointer params= locals=__local_test_copy_to_member_pointer__small_9,__local_test_copy_to_member_pointer__small_8,__local_test_copy_to_member_pointer__small_7,__local_test_copy_to_member_pointer__small_6,__local_test_copy_to_member_pointer__small_5,__local_test_copy_to_member_pointer__small_4,__local_test_copy_to_member_pointer__small_3,__local_test_copy_to_member_pointer__small_2,__local_test_copy_to_member_pointer__0,__local_test_copy_to_member_pointer__1,__local_test_copy_to_member_pointer__2,__local_test_copy_to_member_pointer__3,__local_test_copy_to_member_pointer__small_1,__local_test_copy_to_member_pointer__small_0,__local_test_copy_to_member_pointer__4,__local_test_copy_to_member_pointer__5,__local_test_copy_to_member_pointer__6,__local_test_copy_to_member_pointer__7,__local_test_copy_to_member_pointer__8,__local_test_copy_to_member_pointer__9,__local_test_copy_to_member_pointer__10,__local_test_copy_to_member_pointer__11 indirect=false in_cycle=false
-; def test_copy_to_nested_member_pointer params= locals=__local_test_copy_to_nested_member_pointer__0,__local_test_copy_to_nested_member_pointer__1,__local_test_copy_to_nested_member_pointer__2,__local_test_copy_to_nested_member_pointer__3,__local_test_copy_to_nested_member_pointer__4,__local_test_copy_to_nested_member_pointer__small_9,__local_test_copy_to_nested_member_pointer__small_8,__local_test_copy_to_nested_member_pointer__small_7,__local_test_copy_to_nested_member_pointer__small_6,__local_test_copy_to_nested_member_pointer__small_5,__local_test_copy_to_nested_member_pointer__small_4,__local_test_copy_to_nested_member_pointer__small_3,__local_test_copy_to_nested_member_pointer__small_2,__local_test_copy_to_nested_member_pointer__small_1,__local_test_copy_to_nested_member_pointer__small_0,__local_test_copy_to_nested_member_pointer__5,__local_test_copy_to_nested_member_pointer__6,__local_test_copy_to_nested_member_pointer__7,__local_test_copy_to_nested_member_pointer__8,__local_test_copy_to_nested_member_pointer__9,__local_test_copy_to_nested_member_pointer__10,__local_test_copy_to_nested_member_pointer__11 indirect=false in_cycle=false
+; def test_copy_to_member_pointer params= locals=__local_test_copy_to_member_pointer__0,__local_test_copy_to_member_pointer__1,__local_test_copy_to_member_pointer__2,__local_test_copy_to_member_pointer__small_9,__local_test_copy_to_member_pointer__small_8,__local_test_copy_to_member_pointer__small_7,__local_test_copy_to_member_pointer__small_6,__local_test_copy_to_member_pointer__small_5,__local_test_copy_to_member_pointer__small_4,__local_test_copy_to_member_pointer__small_3,__local_test_copy_to_member_pointer__small_2,__local_test_copy_to_member_pointer__small_1,__local_test_copy_to_member_pointer__small_0 indirect=false in_cycle=false
+; def test_copy_to_nested_member_pointer params= locals=__local_test_copy_to_nested_member_pointer__0,__local_test_copy_to_nested_member_pointer__1,__local_test_copy_to_nested_member_pointer__2,__local_test_copy_to_nested_member_pointer__3,__local_test_copy_to_nested_member_pointer__4,__local_test_copy_to_nested_member_pointer__small_9,__local_test_copy_to_nested_member_pointer__small_8,__local_test_copy_to_nested_member_pointer__small_7,__local_test_copy_to_nested_member_pointer__small_6,__local_test_copy_to_nested_member_pointer__small_5,__local_test_copy_to_nested_member_pointer__small_4,__local_test_copy_to_nested_member_pointer__small_3,__local_test_copy_to_nested_member_pointer__small_2,__local_test_copy_to_nested_member_pointer__small_1,__local_test_copy_to_nested_member_pointer__small_0 indirect=false in_cycle=false
 ; def test_member_from_cast params= locals=__local_test_member_from_cast__0,__local_test_member_from_cast__small_9,__local_test_member_from_cast__small_8,__local_test_member_from_cast__small_7,__local_test_member_from_cast__small_6,__local_test_member_from_cast__small_5,__local_test_member_from_cast__small_4,__local_test_member_from_cast__small_3,__local_test_member_from_cast__1,__local_test_member_from_cast__2,__local_test_member_from_cast__small_2,__local_test_member_from_cast__small_1,__local_test_member_from_cast__small_0,__local_test_member_from_cast__3,__local_test_member_from_cast__4,__local_test_member_from_cast__5,__local_test_member_from_cast__6,__local_test_member_from_cast__7,__local_test_member_from_cast__8,__local_test_member_from_cast__9 indirect=false in_cycle=false
 ; def test_mixed_nested_access params= locals=__local_test_mixed_nested_access__0,__local_test_mixed_nested_access__1,__local_test_mixed_nested_access__2,__local_test_mixed_nested_access__3,__local_test_mixed_nested_access__4,__local_test_mixed_nested_access__5,__local_test_mixed_nested_access__6,__local_test_mixed_nested_access__7,__local_test_mixed_nested_access__8,__local_test_mixed_nested_access__9,__local_test_mixed_nested_access__s1,__local_test_mixed_nested_access__11,__local_test_mixed_nested_access__12,__local_test_mixed_nested_access__13,__local_test_mixed_nested_access__14,__local_test_mixed_nested_access__15,__local_test_mixed_nested_access__16,__local_test_mixed_nested_access__17,__local_test_mixed_nested_access__18,__local_test_mixed_nested_access__19,__local_test_mixed_nested_access__20,__local_test_mixed_nested_access__21,__local_test_mixed_nested_access__22,__local_test_mixed_nested_access__23,__local_test_mixed_nested_access__24,__local_test_mixed_nested_access__25,__local_test_mixed_nested_access__26,__local_test_mixed_nested_access__27 indirect=false in_cycle=false
 ; ext calloc params=__zpabi_calloc__nmemb_0,__zpabi_calloc__nmemb_1,__zpabi_calloc__nmemb_2,__zpabi_calloc__nmemb_3,__zpabi_calloc__size_0,__zpabi_calloc__size_1,__zpabi_calloc__size_2,__zpabi_calloc__size_3
@@ -104,17 +103,18 @@ __local_test_copy_to_nested_member_pointer__small_0	EQU	$98
 ; call test_copy_to_nested_member_pointer -> calloc
 ; call test_member_from_cast -> calloc
 ; call test_mixed_nested_access -> calloc
-; item test_copy_from_member_pointer section=.text local=false zero=false
+; item test_copy_from_member_pointer section=.text local=false zero=false into=test_copy_from_member_pointer@tail0
 ; item test_copy_from_member_pointer@tail0 section=.text local=true zero=false
-; item test_copy_to_member_pointer section=.text local=false zero=false
-; item test_copy_to_member_pointer@run4 section=.text local=true zero=false
-; item test_copy_to_member_pointer@run2 section=.text local=true zero=false
+; item test_copy_to_member_pointer section=.text local=false zero=false into=test_copy_to_member_pointer@tail1
+; item test_copy_to_member_pointer@tail1 section=.text local=true zero=false
+; item test_copy_to_member_pointer@run4 section=.text local=true zero=false into=test_copy_to_member_pointer@run0
 ; item test_copy_to_member_pointer@run0 section=.text local=true zero=false
-; item test_copy_from_nested_member_pointer section=.text local=false zero=false
+; item test_copy_to_member_pointer@run2 section=.text local=true zero=false
+; item test_copy_from_nested_member_pointer section=.text local=false zero=false into=test_copy_from_nested_member_pointer@tail2
+; item test_copy_from_nested_member_pointer@tail2 section=.text local=true zero=false
 ; item test_copy_from_nested_member_pointer@run3 section=.text local=true zero=false
 ; item test_copy_from_nested_member_pointer@run1 section=.text local=true zero=false
 ; item test_copy_from_nested_member_pointer@run1@run5 section=.text local=true zero=false
-; item test_copy_from_nested_member_pointer@tail1 section=.text local=true zero=false
 ; item test_copy_to_nested_member_pointer section=.text local=false zero=false
 ; item test_mixed_nested_access section=.text local=false zero=false
 ; item test_member_from_cast section=.text local=false zero=false
@@ -175,25 +175,6 @@ test_copy_from_member_pointer:
    LDA   #$86
    INY
    STA   (__local_test_copy_from_member_pointer__0),Y
-   LDY   #$07
-   LDA   (__local_test_copy_from_member_pointer__0),Y
-   STA   __local_test_copy_from_member_pointer__small+7
-   LDY   #$05
-   LDA   (__local_test_copy_from_member_pointer__0),Y
-   STA   __local_test_copy_from_member_pointer__2
-   INY
-   LDA   (__local_test_copy_from_member_pointer__0),Y
-   STA   __local_test_copy_from_member_pointer__1
-   LDA   __local_test_copy_from_member_pointer__small+7
-   CMP   #$40
-   BNE   .test_copy_from_member_pointer@jthread@0
-   LDA   __local_test_copy_from_member_pointer__1
-   CMP   #$35
-   BNE   .test_copy_from_member_pointer@jthread@0
-   LDA   __local_test_copy_from_member_pointer__2
-   CMP   #$80
-.test_copy_from_member_pointer@jthread@0:
-   JMP   test_copy_from_member_pointer@tail0
 
 test_copy_from_member_pointer@tail0:
    SUBROUTINE
@@ -206,7 +187,7 @@ test_copy_to_member_pointer:
    SUBROUTINE
 
    LDA   #$00
-   PHA
+   STA   __local_test_copy_to_member_pointer__small_0
    LDY   #$00
    STY   __local_test_copy_to_member_pointer__small_1
    STY   __local_test_copy_to_member_pointer__small_2
@@ -223,16 +204,17 @@ test_copy_to_member_pointer:
    LDA   #$12
    STA   __local_test_copy_to_member_pointer__small_9
    JSR   test_copy_to_member_pointer@run4
+   STX   __local_test_copy_to_member_pointer__1
    CLC
    ADC   #$02
    STA   __local_test_copy_to_member_pointer__0
-   TXA
-   ADC   #$00
-   STA   __local_test_copy_to_member_pointer__1
-   STA   DPTR+1
-   LDA   __local_test_copy_to_member_pointer__0
+   BCC   .carry_inc@1
+   INC   __local_test_copy_to_member_pointer__1
+.carry_inc@1:
    STA   DPTR
-   PLA
+   LDA   __local_test_copy_to_member_pointer__1
+   STA   DPTR+1
+   LDA   __local_test_copy_to_member_pointer__small_0
    LDY   #$00
    STA   (__local_test_copy_to_member_pointer__0),Y
    LDA   __local_test_copy_to_member_pointer__small_1
@@ -260,24 +242,12 @@ test_copy_to_member_pointer:
    INY
    STA   (DPTR),Y
    LDA   __local_test_copy_to_member_pointer__small_9
-   INY
+
+test_copy_to_member_pointer@tail1:
+   SUBROUTINE
+
+   LDY   #$09
    STA   (DPTR),Y
-   LDY   #$05
-   LDA   (__local_test_copy_to_member_pointer__0),Y
-   STA   __local_test_copy_to_member_pointer__small_7
-   INY
-   LDA   (__local_test_copy_to_member_pointer__0),Y
-   STA   __local_test_copy_to_member_pointer__small_8
-   INY
-   LDA   (__local_test_copy_to_member_pointer__0),Y
-   CMP   #$40
-   BNE   .test_copy_to_member_pointer@jthread@1
-   LDA   __local_test_copy_to_member_pointer__small_8
-   CMP   #$58
-   BNE   .test_copy_to_member_pointer@jthread@1
-   LDA   __local_test_copy_to_member_pointer__small_7
-   CMP   #$D0
-.test_copy_to_member_pointer@jthread@1:
    JMP   test_copy_from_member_pointer@tail0
 
 test_copy_to_member_pointer@run4:
@@ -285,16 +255,6 @@ test_copy_to_member_pointer@run4:
 
    JSR   test_copy_to_member_pointer@run2
    TYA
-   JMP   test_copy_to_member_pointer@run0
-
-test_copy_to_member_pointer@run2:
-   SUBROUTINE
-
-   LDA   #$01
-   STA   __zpabi_calloc__nmemb_0
-   LDA   #$0C
-   STA   __zpabi_calloc__size_0
-   RTS
 
 test_copy_to_member_pointer@run0:
    SUBROUTINE
@@ -306,6 +266,15 @@ test_copy_to_member_pointer@run0:
    STA   __zpabi_calloc__size_2
    STA   __zpabi_calloc__size_3
    JMP   calloc
+
+test_copy_to_member_pointer@run2:
+   SUBROUTINE
+
+   LDA   #$01
+   STA   __zpabi_calloc__nmemb_0
+   LDA   #$0C
+   STA   __zpabi_calloc__size_0
+   RTS
 
 test_copy_from_nested_member_pointer:
    SUBROUTINE
@@ -397,9 +366,9 @@ test_copy_from_nested_member_pointer:
    CLC
    ADC   #$02
    STA   __local_test_copy_from_nested_member_pointer__0
-   BCC   .carry_inc@1
+   BCC   .carry_inc@2
    INC   __local_test_copy_from_nested_member_pointer__1
-.carry_inc@1:
+.carry_inc@2:
    LDY   #$00
    LDA   (__local_test_copy_from_nested_member_pointer__0),Y
    STA   __local_test_copy_from_nested_member_pointer__small_0
@@ -468,7 +437,13 @@ test_copy_from_nested_member_pointer:
 .test_copy_from_nested_member_pointer@jthread@1:
    JMP   test_copy_from_member_pointer@tail0
 .if_end@15:
-   JMP   test_copy_from_nested_member_pointer@tail1
+
+test_copy_from_nested_member_pointer@tail2:
+   SUBROUTINE
+
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 test_copy_from_nested_member_pointer@run3:
    SUBROUTINE
@@ -491,13 +466,6 @@ test_copy_from_nested_member_pointer@run1@run5:
    STA   __zpabi_calloc__nmemb_0
    LDA   #$10
    STA   __zpabi_calloc__size_0
-   RTS
-
-test_copy_from_nested_member_pointer@tail1:
-   SUBROUTINE
-
-   LDX   #$00
-   LDA   #$01
    RTS
 
 test_copy_to_nested_member_pointer:
@@ -542,9 +510,9 @@ test_copy_to_nested_member_pointer:
    CLC
    ADC   #$02
    STA   __local_test_copy_to_nested_member_pointer__0
-   BCC   .carry_inc@2
+   BCC   .carry_inc@3
    INC   __local_test_copy_to_nested_member_pointer__1
-.carry_inc@2:
+.carry_inc@3:
    STA   DPTR
    LDA   __local_test_copy_to_nested_member_pointer__1
    STA   DPTR+1
@@ -576,31 +544,7 @@ test_copy_to_nested_member_pointer:
    INY
    STA   (DPTR),Y
    LDA   __local_test_copy_to_nested_member_pointer__small_9
-   INY
-   STA   (DPTR),Y
-   LDY   #$02
-   LDA   (__local_test_copy_to_nested_member_pointer__3),Y
-   STA   __local_test_copy_to_nested_member_pointer__small_6
-   INY
-   LDA   (__local_test_copy_to_nested_member_pointer__3),Y
-   STA   __local_test_copy_to_nested_member_pointer__small_5
-   LDY   #$07
-   LDA   (__local_test_copy_to_nested_member_pointer__small_6),Y
-   STA   __local_test_copy_to_nested_member_pointer__2
-   INY
-   LDA   (__local_test_copy_to_nested_member_pointer__small_6),Y
-   STA   __local_test_copy_to_nested_member_pointer__1
-   INY
-   LDA   (__local_test_copy_to_nested_member_pointer__small_6),Y
-   CMP   #$40
-   BNE   .test_copy_to_nested_member_pointer@jthread@1
-   LDA   __local_test_copy_to_nested_member_pointer__1
-   CMP   #$58
-   BNE   .test_copy_to_nested_member_pointer@jthread@1
-   LDA   __local_test_copy_to_nested_member_pointer__2
-   CMP   #$D0
-.test_copy_to_nested_member_pointer@jthread@1:
-   JMP   test_copy_from_member_pointer@tail0
+   JMP   test_copy_to_member_pointer@tail1
 
 test_mixed_nested_access:
    SUBROUTINE
@@ -726,10 +670,10 @@ test_mixed_nested_access:
    CLC
    ADC   #$04
    STA   __local_test_mixed_nested_access__5
-   BCC   .carry_inc@3
+   BCC   .carry_inc@4
    INC   __local_test_mixed_nested_access__6
    CLC
-.carry_inc@3:
+.carry_inc@4:
    ADC   #$02
    STA   __local_test_mixed_nested_access__3
    LDA   __local_test_mixed_nested_access__6
@@ -768,9 +712,9 @@ test_mixed_nested_access:
    CLC
    ADC   #$02
    STA   __local_test_mixed_nested_access__1
-   BCC   .carry_inc@4
+   BCC   .carry_inc@5
    INC   __local_test_mixed_nested_access__2
-.carry_inc@4:
+.carry_inc@5:
    DEY
 .copy@23:
    DEY
@@ -872,9 +816,9 @@ test_member_from_cast:
    CLC
    ADC   #$02
    STA   __local_test_member_from_cast__1
-   BCC   .carry_inc@5
+   BCC   .carry_inc@6
    INC   __local_test_member_from_cast__2
-.carry_inc@5:
+.carry_inc@6:
    STA   DPTR
    LDA   __local_test_member_from_cast__2
    STA   DPTR+1
@@ -960,7 +904,7 @@ test_member_from_cast:
 .test_member_from_cast@jthread@0:
    JMP   test_copy_from_member_pointer@tail0
 .if_end@32:
-   JMP   test_copy_from_nested_member_pointer@tail1
+   JMP   test_copy_from_nested_member_pointer@tail2
 
 main:
    SUBROUTINE
@@ -969,7 +913,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@33
-   JMP   test_copy_from_nested_member_pointer@tail1
+   JMP   test_copy_from_nested_member_pointer@tail2
 .if_end@33:
    JSR   test_copy_to_member_pointer
    STX   __local_main__0

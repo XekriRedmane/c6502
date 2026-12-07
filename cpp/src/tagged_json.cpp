@@ -318,9 +318,17 @@ passes::IdAttr decode_attr(const Value& v) {
         .was_bool = BoolC::decode(at(f, 8)),
     };
   }
-  const Value& f = object_fields(v, tc("FunAttr"),
-                                 {"defined", "is_global", "carry_return", "address", "preserves",
-                                  "section", "param_zeropage", "returns_bool", "noreturn"});
+  // `reset_stack` is written only when it's set (`encode_attr`).
+  const Value* fields = v.get("fields");
+  const bool resets = fields != nullptr && fields->kind == Kind::kObject && fields->keys.size() == 10;
+  const Value& f =
+      resets ? object_fields(v, tc("FunAttr"),
+                             {"defined", "is_global", "carry_return", "address", "preserves",
+                              "section", "param_zeropage", "returns_bool", "noreturn",
+                              "reset_stack"})
+             : object_fields(v, tc("FunAttr"),
+                             {"defined", "is_global", "carry_return", "address", "preserves",
+                              "section", "param_zeropage", "returns_bool", "noreturn"});
   return passes::FunAttr{
       .defined = BoolC::decode(at(f, 0)),
       .is_global = BoolC::decode(at(f, 1)),
@@ -331,6 +339,7 @@ passes::IdAttr decode_attr(const Value& v) {
       .param_zeropage = TupleOf<OptInt>::decode(at(f, 6)),
       .returns_bool = BoolC::decode(at(f, 7)),
       .noreturn = BoolC::decode(at(f, 8)),
+      .reset_stack = resets && BoolC::decode(at(f, 9)),
   };
 }
 
@@ -365,6 +374,11 @@ void encode_attr(std::string& out, const passes::IdAttr& attr) {
   TupleOf<OptInt>::encode(w.field("param_zeropage"), a.param_zeropage);
   BoolC::encode(w.field("returns_bool"), a.returns_bool);
   BoolC::encode(w.field("noreturn"), a.noreturn);
+  // Written only when set, so that the symbol tables of the frozen
+  // captures, which predate the field, read and compare as they are.
+  if (a.reset_stack) {
+    BoolC::encode(w.field("reset_stack"), a.reset_stack);
+  }
 }
 
 }  // namespace

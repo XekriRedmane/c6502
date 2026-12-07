@@ -8,8 +8,10 @@ an identifier beginning with two underscores), so they can't collide
 with a program's own names.
 
 Three builtins work with packed BCD in the 6502's decimal mode
-(docs/builtins.md), and the rest are C23's bit and byte utilities, which
-<stdbit.h> names (docs/stdbit.md).
+(docs/builtins.md), `__c6502_reset_stack()` marks a function that
+starts the program over (docs/builtins.md, "Restarting at a function"),
+and the rest are C23's bit and byte utilities, which <stdbit.h> names
+(docs/stdbit.md).
 
   `__c6502_bcd_add(a, b)` is `a + b` in packed BCD.
   `__c6502_bcd_sub(a, b)` is `a - b` in packed BCD.
@@ -95,6 +97,9 @@ std::optional<int> builtin_arity(std::string_view name) {
   }
   if (name == kBinToBcd || find_stdbit_builtin(name) != nullptr) {
     return 1;
+  }
+  if (name == kResetStack) {
+    return 0;
   }
   return std::nullopt;
 }

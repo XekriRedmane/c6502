@@ -14,9 +14,9 @@ __local_check__3	EQU	$86
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
-; item check section=.text local=false zero=false
 ; item check@run0 section=.text local=true zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=check
+; item check section=.text local=false zero=false
 ; item v1 section=.data local=false zero=false
 ; item v2 section=.data local=false zero=false
 ; item v3 section=.data local=false zero=false
@@ -26,6 +26,17 @@ __local_check__3	EQU	$86
 ; zp v0 size=1 at=auto def=true init=$00 weight=4
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
+
+check@run0:
+   SUBROUTINE
+
+   LDA   v4
+   ORA   v4+1
+   ORA   v4+2
+   RTS
+
+main:
+   SUBROUTINE
 
 check:
    SUBROUTINE
@@ -140,32 +151,26 @@ check:
 .lnot_end@2:
    STA   __local_check__3
    LDA   #$00
-   BPL   .sx_done@4
-   LDA   #$FF
-.sx_done@4:
-   AND   #$07
    CMP   v2+2
-   BNE   .thread@0
-   LDA   #$00
+   BNE   .cmp_end@4
    CMP   v2+1
-   BNE   .cmp_end@6
+   BNE   .cmp_end@4
    LDA   v0
    CMP   v2
-   BEQ   .cmp_true@5
-.thread@0:
+   BEQ   .cmp_true@3
    LDA   #$00
-   BEQ   .cmp_end@6
-.cmp_true@5:
+   BEQ   .cmp_end@4
+.cmp_true@3:
    LDA   #$01
-.cmp_end@6:
+.cmp_end@4:
    STA   __local_check__0
    LDA   __local_check__3
    CMP   __local_check__0
    LDA   #$00
    SBC   #$00
-   BVC   .jcmp_novf@8
+   BVC   .jcmp_novf@6
    EOR   #$80
-.jcmp_novf@8:
+.jcmp_novf@6:
    BPL   .if_end@6
    LDA   v2
    ORA   #$BB
@@ -226,22 +231,22 @@ check:
    STA   __local_check__1
    LDA   v1+1
    ORA   v1+1
-   BNE   .cmp_true@9
+   BNE   .cmp_true@7
    LDA   __local_check__1
    CMP   #$02
-   BNE   .cmp_true@9
+   BNE   .cmp_true@7
    LDA   #$00
-   BEQ   .cmp_end@10
-.cmp_true@9:
+   BEQ   .cmp_end@8
+.cmp_true@7:
    LDA   #$01
-.cmp_end@10:
+.cmp_end@8:
    STA   __local_check__0
    LDA   #$00
-   BNE   .jcmp_skip@12
+   BNE   .jcmp_skip@10
    LDA   __local_check__0
    CMP   #$01
    BEQ   .if_end@13
-.jcmp_skip@12:
+.jcmp_skip@10:
    LDA   __local_check__fail_0
    ORA   #$80
    STA   __local_check__fail_0
@@ -249,19 +254,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-
-check@run0:
-   SUBROUTINE
-
-   LDA   v4
-   ORA   v4+1
-   ORA   v4+2
-   RTS
-
-main:
-   SUBROUTINE
-
-   JMP   check
 
 v1:
    DC.W  $FFFF

@@ -1672,8 +1672,9 @@ Type Declarations::type_name() {
 std::optional<AttributeArg> attribute_argument(Descent& p, const std::string& spelled,
                                                const std::optional<std::vector<lark::Token>>& args) {
   // None without parentheses, an int for one integer constant, a str for
-  // one string literal, and an error for anything else, which none of
-  // the attributes take.
+  // one string literal, a name for one identifier after
+  // `c6502::inline_string`, and an error for anything else, which none
+  // of the attributes take.
   if (!args) {
     return AttributeArg{};
   }
@@ -1698,6 +1699,12 @@ std::optional<AttributeArg> attribute_argument(Descent& p, const std::string& sp
     AttributeArg arg;
     arg.kind = AttributeArg::Kind::kString;
     arg.string = lit.substr(1, lit.size() - 2);
+    return arg;
+  }
+  if (tokens.size() == 1 && tokens[0].type == t.IDENTIFIER && spelled == "c6502::inline_string") {
+    AttributeArg arg;
+    arg.kind = AttributeArg::Kind::kIdentifier;
+    arg.spelling = tokens[0].value;
     return arg;
   }
   if (!tokens.empty()) {

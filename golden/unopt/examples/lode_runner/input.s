@@ -5,9 +5,9 @@ PLAYER_Y_ADJ	EQU	$03
 PLAYER_ANIM_STATE	EQU	$04
 PLAYER_FACING_DIRECTION	EQU	$05
 HARGS	EQU	$06
-SSP	EQU	$07
-FP	EQU	$09
-DPTR	EQU	$0B
+SSP	EQU	$08
+FP	EQU	$0A
+DPTR	EQU	$0C
 GUARD_LOC_COL	EQU	$12
 GUARD_LOC_ROW	EQU	$13
 GUARD_ANIM_STATE	EQU	$14
@@ -2555,24 +2555,14 @@ return_handler:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$1C
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@61:
-   BCC   .mul_skip@62
-   CLC
-   ADC   #$1C
-.mul_skip@62:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@61
+   JSR   umul8x8
    LDY   #$29
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$24
@@ -2636,12 +2626,12 @@ return_handler:
    DEY
    LDA   (FP),Y
    CMP   #$05
-   BEQ   .cmp_true@63
+   BEQ   .cmp_true@61
    LDA   #$00
-   JMP   .cmp_end@64
-.cmp_true@63:
+   JMP   .cmp_end@62
+.cmp_true@61:
    LDA   #$01
-.cmp_end@64:
+.cmp_end@62:
    LDY   #$37
    STA   (FP),Y
    LDA   #$00
@@ -2703,12 +2693,12 @@ return_handler:
    INY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@65
+   BMI   .sx_neg@63
    LDA   #$00
-   JMP   .sx_done@66
-.sx_neg@65:
+   JMP   .sx_done@64
+.sx_neg@63:
    LDA   #$FF
-.sx_done@66:
+.sx_done@64:
    INY
    STA   (FP),Y
    ASL
@@ -2751,12 +2741,12 @@ return_handler:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@67
+   BEQ   .cmp_true@65
    LDA   #$00
-   JMP   .cmp_end@68
-.cmp_true@67:
+   JMP   .cmp_end@66
+.cmp_true@65:
    LDA   #$01
-.cmp_end@68:
+.cmp_end@66:
    LDY   #$4C
    STA   (FP),Y
    LDA   #$00
@@ -2814,9 +2804,9 @@ return_handler:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@69
+   BVC   .cmp_novf@67
    EOR   #$80
-.cmp_novf@69:
+.cmp_novf@67:
    ASL
    LDA   #$00
    ROL
@@ -2861,9 +2851,9 @@ return_handler:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@70
+   BVC   .cmp_novf@68
    EOR   #$80
-.cmp_novf@70:
+.cmp_novf@68:
    ASL
    LDA   #$00
    ROL
@@ -2930,12 +2920,12 @@ return_handler:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@71
+   BNE   .cmp_true@69
    LDA   #$00
-   JMP   .cmp_end@72
-.cmp_true@71:
+   JMP   .cmp_end@70
+.cmp_true@69:
    LDA   #$01
-.cmp_end@72:
+.cmp_end@70:
    LDY   #$66
    STA   (FP),Y
    LDA   #$00
@@ -2972,12 +2962,12 @@ return_handler:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@73
+   BEQ   .cmp_true@71
    LDA   #$00
-   JMP   .cmp_end@74
-.cmp_true@73:
+   JMP   .cmp_end@72
+.cmp_true@71:
    LDA   #$01
-.cmp_end@74:
+.cmp_end@72:
    LDY   #$6F
    STA   (FP),Y
    LDA   #$00
@@ -3035,9 +3025,9 @@ return_handler:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@75
+   BVC   .cmp_novf@73
    EOR   #$80
-.cmp_novf@75:
+.cmp_novf@73:
    ASL
    LDA   #$00
    ROL
@@ -3065,9 +3055,9 @@ return_handler:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@76
+   BVC   .cmp_novf@74
    EOR   #$80
-.cmp_novf@76:
+.cmp_novf@74:
    ASL
    LDA   #$00
    ROL
@@ -3175,12 +3165,12 @@ check_joystick_or_delay:
    DEY
    LDA   (FP),Y
    CMP   #$CB
-   BEQ   .cmp_true@77
+   BEQ   .cmp_true@75
    LDA   #$00
-   JMP   .cmp_end@78
-.cmp_true@77:
+   JMP   .cmp_end@76
+.cmp_true@75:
    LDA   #$01
-.cmp_end@78:
+.cmp_end@76:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -3206,12 +3196,12 @@ check_joystick_or_delay:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@79
+   BNE   .cmp_true@77
    LDA   #$00
-   JMP   .cmp_end@80
-.cmp_true@79:
+   JMP   .cmp_end@78
+.cmp_true@77:
    LDA   #$01
-.cmp_end@80:
+.cmp_end@78:
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
@@ -3288,9 +3278,9 @@ check_joystick_or_delay:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@81
+   BVC   .cmp_novf@79
    EOR   #$80
-.cmp_novf@81:
+.cmp_novf@79:
    ASL
    LDA   #$00
    ROL
@@ -3334,9 +3324,9 @@ check_joystick_or_delay:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@82
+   BVC   .cmp_novf@80
    EOR   #$80
-.cmp_novf@82:
+.cmp_novf@80:
    ASL
    LDA   #$00
    ROL
@@ -3363,9 +3353,9 @@ check_joystick_or_delay:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@83
+   BVC   .cmp_novf@81
    EOR   #$80
-.cmp_novf@83:
+.cmp_novf@81:
    ASL
    LDA   #$00
    ROL
@@ -3460,12 +3450,12 @@ check_joystick_or_delay:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lnot_true@84
+   BEQ   .lnot_true@82
    LDA   #$00
-   JMP   .lnot_end@85
-.lnot_true@84:
+   JMP   .lnot_end@83
+.lnot_true@82:
    LDA   #$01
-.lnot_end@85:
+.lnot_end@83:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -3586,12 +3576,12 @@ poll_for_key:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@86
+   BNE   .cmp_true@84
    LDA   #$00
-   JMP   .cmp_end@87
-.cmp_true@86:
+   JMP   .cmp_end@85
+.cmp_true@84:
    LDA   #$01
-.cmp_end@87:
+.cmp_end@85:
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
@@ -3845,12 +3835,12 @@ wait_for_key:
    LDY   #$08
    STA   (FP),Y
    ORA   #$00
-   BEQ   .lnot_true@88
+   BEQ   .lnot_true@86
    LDA   #$00
-   JMP   .lnot_end@89
-.lnot_true@88:
+   JMP   .lnot_end@87
+.lnot_true@86:
    LDA   #$01
-.lnot_end@89:
+.lnot_end@87:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -3994,12 +3984,12 @@ wait_for_key_with_cursor_page_1:
    LDY   #$05
    STA   (FP),Y
    ORA   #$00
-   BEQ   .lnot_true@90
+   BEQ   .lnot_true@88
    LDA   #$00
-   JMP   .lnot_end@91
-.lnot_true@90:
+   JMP   .lnot_end@89
+.lnot_true@88:
    LDA   #$01
-.lnot_end@91:
+.lnot_end@89:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -4148,15 +4138,15 @@ detect_lack_of_joystick:
    STA   (FP),Y
 .loop@30_start:
    CMP   #$00
-   BNE   .cmp_true@92
+   BNE   .cmp_true@90
    LDY   #$02
    LDA   (FP),Y
-   BNE   .cmp_true@92
+   BNE   .cmp_true@90
    LDA   #$00
-   JMP   .cmp_end@93
-.cmp_true@92:
+   JMP   .cmp_end@91
+.cmp_true@90:
    LDA   #$01
-.cmp_end@93:
+.cmp_end@91:
    LDY   #$04
    STA   (FP),Y
    LDA   #$00
@@ -4171,12 +4161,12 @@ detect_lack_of_joystick:
    LDY   #$06
    STA   (FP),Y
    ORA   #$00
-   BEQ   .lnot_true@95
+   BEQ   .lnot_true@93
    LDA   #$00
-   JMP   .lnot_end@96
-.lnot_true@95:
+   JMP   .lnot_end@94
+.lnot_true@93:
    LDA   #$01
-.lnot_end@96:
+.lnot_end@94:
    INY
    STA   (FP),Y
    LDA   #$00

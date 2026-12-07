@@ -9,23 +9,21 @@ __local_test_partially_initialized__0	EQU	$82
 
 ; @zp-link-meta-begin
 ; def test_array_of_structs params= locals=__local_test_array_of_structs__0,__local_test_array_of_structs__1,__local_test_array_of_structs__2,__local_test_array_of_structs__3,__local_test_array_of_structs__4,__local_test_array_of_structs__5,__local_test_array_of_structs__6,__local_test_array_of_structs__7 indirect=false in_cycle=false
-; def test_fully_intialized params= locals=__local_test_fully_intialized__0,__local_test_fully_intialized__1,__local_test_fully_intialized__2,__local_test_fully_intialized__3,__local_test_fully_intialized__4,__local_test_fully_intialized__5,__local_test_fully_intialized__6,__local_test_fully_intialized__7 indirect=false in_cycle=false
+; def test_fully_intialized params= locals= indirect=false in_cycle=false
 ; def test_implicit_conversions params= locals=__local_test_implicit_conversions__0,__local_test_implicit_conversions__1,__local_test_implicit_conversions__2,__local_test_implicit_conversions__3,__local_test_implicit_conversions__4,__local_test_implicit_conversions__5,__local_test_implicit_conversions__6,__local_test_implicit_conversions__7 indirect=false in_cycle=false
 ; def test_partially_initialized params= locals=__local_test_partially_initialized__0,__local_test_partially_initialized__1,__local_test_partially_initialized__2,__local_test_partially_initialized__3,__local_test_partially_initialized__4,__local_test_partially_initialized__5,__local_test_partially_initialized__6,__local_test_partially_initialized__7 indirect=false in_cycle=false
 ; def test_uninitialized params= locals=__local_test_uninitialized__0,__local_test_uninitialized__1,__local_test_uninitialized__2,__local_test_uninitialized__3,__local_test_uninitialized__4,__local_test_uninitialized__5,__local_test_uninitialized__6,__local_test_uninitialized__7 indirect=false in_cycle=false
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
 ; call test_array_of_structs -> strcmp
-; call test_fully_intialized -> strcmp
 ; call test_partially_initialized -> strcmp
-; item test_uninitialized section=.text local=false zero=false
+; item test_uninitialized section=.text local=false zero=false into=test_uninitialized@tail1
 ; item test_uninitialized@tail1 section=.text local=true zero=false
-; item test_uninitialized@tail0 section=.text local=true zero=false
 ; item test_partially_initialized section=.text local=false zero=false
-; item test_fully_intialized section=.text local=false zero=false
+; item test_fully_intialized section=.text local=false zero=false into=test_uninitialized@tail0
+; item test_uninitialized@tail0 section=.text local=true zero=false
 ; item test_implicit_conversions section=.text local=false zero=false
 ; item test_array_of_structs section=.text local=false zero=false
 ; item str@0 section=.rodata local=true zero=false
-; item str@1 section=.rodata local=true zero=false
 ; item str@2 section=.rodata local=true zero=false
 ; item str@3 section=.rodata local=true zero=false
 ; item str@4 section=.rodata local=true zero=false
@@ -67,20 +65,12 @@ test_uninitialized:
 .test_uninitialized@jthread@5:
    JMP   test_uninitialized@tail0
 .if_end@13:
-   JMP   test_uninitialized@tail1
 
 test_uninitialized@tail1:
    SUBROUTINE
 
    LDX   #$00
    LDA   #$01
-   RTS
-
-test_uninitialized@tail0:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
    RTS
 
 test_partially_initialized:
@@ -137,50 +127,47 @@ test_partially_initialized:
 test_fully_intialized:
    SUBROUTINE
 
-   LDA   full+3
-   BMI   .test_fully_intialized@jthread@1
-   LDA   #$00
-   BEQ   .test_fully_intialized@jthread@5
-.test_fully_intialized@jthread@1:
-   JMP   test_uninitialized@tail0
-.test_fully_intialized@jthread@5:
+test_uninitialized@tail0:
+   SUBROUTINE
+
    LDX   #$00
+   TXA
    RTS
 
 test_implicit_conversions:
    SUBROUTINE
 
    LDA   converted+3
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted+2
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted+1
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted
    CMP   #$0A
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted+11
    ORA   converted+12
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted+20
    CMP   #$43
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted+19
    CMP   #$E0
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted+18
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted+17
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted+16
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted+15
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted+14
-   BNE   .test_implicit_conversions@jthread@5
+   BNE   .if_end@44
    LDA   converted+13
    CMP   #$01
-.test_implicit_conversions@jthread@5:
+.if_end@44:
    JMP   test_uninitialized@tail0
 
 test_array_of_structs:
@@ -349,9 +336,6 @@ test_array_of_structs:
 
 str@0:
    DC.B  $48, $65, $6C, $6C, $6F, $21, $00
-
-str@1:
-   DC.B  $41, $6E, $6F, $74, $68, $65, $72, $20, $6D, $65, $73, $73, $61, $67, $65, $00
 
 str@2:
    DC.B  $61, $62, $00

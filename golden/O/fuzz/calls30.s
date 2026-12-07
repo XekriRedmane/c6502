@@ -63,6 +63,7 @@ __local_rec__4	EQU	$A0
 ; item g1 section=.data local=false zero=false
 ; item g2 section=.data local=false zero=false
 ; runtime hargs_size=32 hargs_need=9
+; soft_stack
 ; @zp-link-meta-end
 
 rec:

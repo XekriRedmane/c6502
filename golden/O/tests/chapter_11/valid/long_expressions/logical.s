@@ -49,55 +49,15 @@ __local_main__0	EQU	$8A
 ; call main -> if_cond
 ; call main -> not
 ; call main -> or
-; item not section=.text local=false zero=false
-; item if_cond section=.text local=false zero=false
 ; item and section=.text local=false zero=false
 ; item or section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false
-; item main@run0 section=.text local=true zero=false
+; item main@run1 section=.text local=true zero=false into=if_cond
+; item if_cond section=.text local=false zero=false
+; item main@run0 section=.text local=true zero=false into=not
+; item not section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-not:
-   SUBROUTINE
-
-   LDA   __zpabi_not__l_0
-   ORA   __zpabi_not__l_1
-   ORA   __zpabi_not__l_2
-   ORA   __zpabi_not__l_3
-   ORA   __zpabi_not__l_4
-   ORA   __zpabi_not__l_5
-   ORA   __zpabi_not__l_6
-   ORA   __zpabi_not__l_7
-   BEQ   .lnot_true@0
-   LDA   #$00
-   BEQ   .lnot_end@1
-.lnot_true@0:
-   LDA   #$01
-.lnot_end@1:
-   LDX   #$00
-   RTS
-
-if_cond:
-   SUBROUTINE
-
-   LDA   __zpabi_if_cond__l_0
-   ORA   __zpabi_if_cond__l_1
-   ORA   __zpabi_if_cond__l_2
-   ORA   __zpabi_if_cond__l_3
-   ORA   __zpabi_if_cond__l_4
-   ORA   __zpabi_if_cond__l_5
-   ORA   __zpabi_if_cond__l_6
-   ORA   __zpabi_if_cond__l_7
-   BEQ   .if_end@0
-   LDX   #$00
-   LDA   #$01
-   RTS
-.if_end@0:
-   LDX   #$00
-   TXA
-   RTS
 
 and:
    SUBROUTINE
@@ -253,7 +213,26 @@ main@run1:
    STA   __zpabi_if_cond__l_5
    STA   __zpabi_if_cond__l_6
    STA   __zpabi_if_cond__l_7
-   JMP   if_cond
+
+if_cond:
+   SUBROUTINE
+
+   LDA   __zpabi_if_cond__l_0
+   ORA   __zpabi_if_cond__l_1
+   ORA   __zpabi_if_cond__l_2
+   ORA   __zpabi_if_cond__l_3
+   ORA   __zpabi_if_cond__l_4
+   ORA   __zpabi_if_cond__l_5
+   ORA   __zpabi_if_cond__l_6
+   ORA   __zpabi_if_cond__l_7
+   BEQ   .if_end@0
+   LDX   #$00
+   LDA   #$01
+   RTS
+.if_end@0:
+   LDX   #$00
+   TXA
+   RTS
 
 main@run0:
    SUBROUTINE
@@ -262,4 +241,23 @@ main@run0:
    STA   __zpabi_not__l_5
    STA   __zpabi_not__l_6
    STA   __zpabi_not__l_7
-   JMP   not
+
+not:
+   SUBROUTINE
+
+   LDA   __zpabi_not__l_0
+   ORA   __zpabi_not__l_1
+   ORA   __zpabi_not__l_2
+   ORA   __zpabi_not__l_3
+   ORA   __zpabi_not__l_4
+   ORA   __zpabi_not__l_5
+   ORA   __zpabi_not__l_6
+   ORA   __zpabi_not__l_7
+   BEQ   .lnot_true@0
+   LDA   #$00
+   BEQ   .lnot_end@1
+.lnot_true@0:
+   LDA   #$01
+.lnot_end@1:
+   LDX   #$00
+   RTS

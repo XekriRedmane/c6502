@@ -26,7 +26,6 @@ __local_f1__q	EQU	$89
 __zpabi_f0__p2_3	EQU	$89
 __local_f1__ps_1	EQU	$8A
 __local_main__0	EQU	$8A
-__local_f1__1	EQU	$8B
 __local_main__1	EQU	$8B
 __local_f1__2	EQU	$8C
 __local_main__2	EQU	$8C
@@ -58,9 +57,8 @@ __local_rec__4	EQU	$9D
 ; call rec -> rec saved
 ; item rec section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
-; item f2@run1 section=.text local=true zero=false
+; item f2@run0 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
-; item f1@run0 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item g2 section=.data local=false zero=false
@@ -260,7 +258,7 @@ f2:
    STX   __local_f2__p0_1
    STY   __local_f2__p1
    LDA   #$FF
-   JSR   f2@run1
+   JSR   f2@run0
    STA   __local_f2__0
    SEC
    LDA   SSP
@@ -310,7 +308,7 @@ f2:
    CMP   #$01
    RTS
 
-f2@run1:
+f2@run0:
    SUBROUTINE
 
    CLC
@@ -327,13 +325,15 @@ f1:
    JSR   inline_str_arg
    STA   __local_f1__q
    STX   __local_f1__ps_1
-   JSR   f1@run0
-   LDA   HARGS+3
-   STA   __local_f1__1
-   JSR   f1@run0
+   LDA   g0
+   ORA   #$01
+   STA   HARGS+1
+   LDA   g0
+   STA   HARGS
+   JSR   udivmod8
    LDA   HARGS+2
    CLC
-   SBC   __local_f1__1
+   SBC   HARGS+3
    LDA   #$00
    ROL
    STA   __local_f1__l0_0
@@ -367,7 +367,7 @@ f1:
    STA   __local_f1__0
    BNE   .f1@rot@0
    LDA   g0
-   JSR   f2@run1
+   JSR   f2@run0
    TAY
    LDA   g0
    STA   __local_f1__ps_1
@@ -375,16 +375,16 @@ f1:
    AND   #$07
    TAX
    LDA   #$00
-   STA   __local_f1__1
+   STA   __zpabi_f2__p2_1
    CPX   #$00
    BEQ   .shift_done@7
 .shift_loop@6:
    ASL   __local_f1__ps_1
-   ROL   __local_f1__1
+   ROL   __zpabi_f2__p2_1
    DEX
    BNE   .shift_loop@6
 .shift_done@7:
-   LDA   __local_f1__1
+   LDA   __zpabi_f2__p2_1
    BMI   .sx_neg@8
    LDA   #$00
    BEQ   .sx_done@9
@@ -395,12 +395,9 @@ f1:
    STA   __zpabi_f2__p2_3
    LDA   g1
    STA   __local_f1__q
+   STA   __zpabi_f2__p3_0
    LDA   __local_f1__ps_1
    STA   __zpabi_f2__p2_0
-   LDA   __local_f1__1
-   STA   __zpabi_f2__p2_1
-   LDA   g1
-   STA   __zpabi_f2__p3_0
    LDA   g1+1
    STA   __zpabi_f2__p3_1
    LDA   #$00
@@ -440,7 +437,7 @@ f1:
    INY
    STA   (SSP),Y
    JSR   rec
-   STA   __local_f1__1
+   STA   __zpabi_f2__p2_1
    STX   __local_f1__ps_1
    TXA
    BMI   .sx_neg@10
@@ -453,7 +450,7 @@ f1:
    STA   __local_f1__0
    LDA   __local_f1__l0_0
    CLC
-   ADC   __local_f1__1
+   ADC   __zpabi_f2__p2_1
    STA   HARGS
    LDA   __local_f1__l0_1
    ADC   __local_f1__ps_1
@@ -495,16 +492,6 @@ f1:
    LDA   __local_f1__0
    STA   HARGS+11
    RTS
-
-f1@run0:
-   SUBROUTINE
-
-   LDA   g0
-   ORA   #$01
-   STA   HARGS+1
-   LDA   g0
-   STA   HARGS
-   JMP   udivmod8
 
 f0:
    SUBROUTINE

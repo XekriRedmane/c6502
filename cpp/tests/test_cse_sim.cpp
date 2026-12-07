@@ -96,4 +96,50 @@ int main(void) { return f(6.0); }
 )c", 0);
 }
 
+TEST_CASE("cse sim: a row offset kept across a store to another array") {
+  // GL and GH are different objects, so the store to GL leaves PY, and
+  // PY * 11 is computed once.
+  const std::string src = R"c(unsigned char GL[11][11], GH[11][11];
+unsigned char PX, PY;
+void put(unsigned char b) { GL[PY][PX] = b; GH[PY][PX] = b + 1; }
+int main(void) { PY = 7; PX = 3; put(40); return GL[7][3] * 100 + GH[7][3]; }
+)c";
+  check_both(src, 4041);
+  const std::string body = between(codegen(src, Pipeline::kOptimized), "\nput:\n", "RTS");
+  CHECK(count(body, "ASL") == 4);
+}
+
+TEST_CASE("cse sim: writes that reach a static read") {
+  // The store to A[i] changes A[3] when i is 3. The store to P and the
+  // store through q change P.
+  check_both(R"c(unsigned char A[4], P, T[4];
+unsigned char *q;
+int f(unsigned char i) {
+    unsigned char x = A[3] + i;
+    A[i] = 9;
+    return (A[3] + i) * 16 + x;
+}
+int g(unsigned char i) {
+    unsigned char x = P * 3;
+    T[i] = x;
+    P = 7;
+    return x * 100 + P * 3 + T[i];
+}
+int h(void) {
+    unsigned char x = P * 3;
+    *q = 5;
+    return x * 100 + P * 3;
+}
+int main(void) {
+    A[3] = 2;
+    int r = f(3) - 197;
+    P = 2;
+    r += g(1) - 627;
+    P = 2;
+    q = &P;
+    return r + h() - 615;
+}
+)c", 0);
+}
+
 }  // namespace c6502::suite

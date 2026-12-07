@@ -321,10 +321,10 @@ f1:
    BPL   .sx_done@24
    LDA   #$FF
 .sx_done@24:
-   STA   __local_f1__it_1
+   STA   __local_f1__it_0
    STA   __local_f1__r
    JSR   f1@run0
-   LDA   __local_f1__it_1
+   LDA   __local_f1__it_0
    SBC   g0+2
    LDA   __local_f1__r
    SBC   g0+3
@@ -335,29 +335,23 @@ f1:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f1__0
-   LDA   #$00
-   BPL   .sx_done@27
-   LDA   #$FF
-.sx_done@27:
    STA   __local_f1__it_1
-   STA   __local_f1__r
    JSR   f1@run0
-   LDA   __local_f1__it_1
+   LDA   __local_f1__it_0
    SBC   g0+2
    LDA   __local_f1__r
    SBC   g0+3
-   BVC   .cmp_novf@28
+   BVC   .cmp_novf@26
    EOR   #$80
-.cmp_novf@28:
+.cmp_novf@26:
    ASL
-   LDA   __local_f1__0
+   LDA   __local_f1__it_1
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@29
+   BVC   .cmp_novf@27
    EOR   #$80
-.cmp_novf@29:
+.cmp_novf@27:
    ASL
    LDA   #$00
    ROL
@@ -394,9 +388,9 @@ f1:
    CMP   #$03
    LDA   __local_f1__it_1
    SBC   #$00
-   BVC   .jcmp_novf@30
+   BVC   .jcmp_novf@28
    EOR   #$80
-.jcmp_novf@30:
+.jcmp_novf@28:
    BPL   .loop@0_break
    LDA   __local_f1__0
    SEC
@@ -413,12 +407,12 @@ f1:
    JMP   .loop@0_start
 .loop@0_break:
    LDA   __local_f1__l0
-   BMI   .sx_neg@31
+   BMI   .sx_neg@29
    LDA   #$00
-   BEQ   .sx_done@32
-.sx_neg@31:
+   BEQ   .sx_done@30
+.sx_neg@29:
    LDA   #$FF
-.sx_done@32:
+.sx_done@30:
    STA   __local_f1__r
    LDA   g1
    CLC
@@ -439,20 +433,20 @@ f1:
    LDA   #$00
    STA   __local_f1__it_0
    CPX   #$00
-   BEQ   .shift_done@34
-.shift_loop@33:
+   BEQ   .shift_done@32
+.shift_loop@31:
    ASL   __local_f1__it_1
    ROL   __local_f1__it_0
    DEX
-   BNE   .shift_loop@33
-.shift_done@34:
+   BNE   .shift_loop@31
+.shift_done@32:
    LDA   __local_f1__it_0
-   BMI   .sx_neg@35
+   BMI   .sx_neg@33
    LDA   #$00
-   BEQ   .sx_done@36
-.sx_neg@35:
+   BEQ   .sx_done@34
+.sx_neg@33:
    LDA   #$FF
-.sx_done@36:
+.sx_done@34:
    STA   __zpabi_f2__p0_2
    STA   __zpabi_f2__p0_3
    LDA   #<__local_f1__box2
@@ -473,12 +467,12 @@ f1:
    CLC
    ADC   __local_f1__box2
    STA   __local_f1__0
-   BMI   .sx_neg@37
+   BMI   .sx_neg@35
    LDA   #$00
-   BEQ   .sx_done@38
-.sx_neg@37:
+   BEQ   .sx_done@36
+.sx_neg@35:
    LDA   #$FF
-.sx_done@38:
+.sx_done@36:
    STA   __local_f1__it_0
    STA   __local_f1__it_1
    STA   __local_f1__r
@@ -547,12 +541,12 @@ main:
    ROL
    STA   __local_main__5
    LDA   g1+1
-   BMI   .sx_neg@39
+   BMI   .sx_neg@37
    LDA   #$00
-   BEQ   .sx_done@40
-.sx_neg@39:
+   BEQ   .sx_done@38
+.sx_neg@37:
    LDA   #$FF
-.sx_done@40:
+.sx_done@38:
    STA   __local_main__1
    STA   __local_main__0
    LDA   g0

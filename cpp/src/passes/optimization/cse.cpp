@@ -8,17 +8,31 @@
 
 #include "bit_precise.h"
 #include "passes/optimization/cfg.h"
+#include "passes/optimization/split_tables.h"
 
 namespace c6502::passes {
 
 namespace {
 
 namespace ir = ::c6502::tac_ast;
+namespace c99 = ::c6502::c99_ast;
 using framework::PassContext;
 using tac_cfg::Cfg;
 using K = ir::Kind_instruction;
 using BK = ir::Kind_binary_operator;
 using Table = std::map<std::string, std::string, std::less<>>;
+
+// A value read from memory. `objects` are the named objects it reads,
+// and `through_pointer` is set when it reads through a pointer or at a
+// constant address, which any write may change. `past_write` is set
+// once a write to another object has left it in the table.
+struct LoadEntry {
+  std::string name;
+  std::vector<std::string> objects;
+  bool through_pointer = false;
+  bool past_write = false;
+};
+using LoadTable = std::map<std::string, LoadEntry, std::less<>>;
 
 constexpr char kSep = '\x1f';
 
@@ -116,6 +130,11 @@ class Keys {
   Keys(const NameSet& ssa, const SymbolTable& symbols, const ir::Function& fn)
       : ssa_(ssa), symbols_(symbols) {
     for (const auto& instr : fn.instructions) {
+      if (const ir::Type_val* d = dst_field(instr)) {
+        if (const auto* v = std::get_if<ir::Var>(d); v != nullptr && ssa_.contains(v->name)) {
+          defs_.insert_or_assign(v->name, &instr);
+        }
+      }
       const auto* ga = std::get_if<ir::GetAddress>(&instr);
       const auto* obj = ga != nullptr ? std::get_if<ir::Var>(&ga->operand) : nullptr;
       const auto* dst = ga != nullptr ? std::get_if<ir::Var>(&ga->dst) : nullptr;
@@ -138,16 +157,163 @@ class Keys {
   // The `GetAddress`es themselves aren't merged, since a link-time
   // address costs nothing to name again and a merged one would be held
   // in a register or zero page.
-  std::optional<std::string> operand(const ir::Type_val& v) const {
+  // A static that isn't volatile is keyed by its name too, when `reads`
+  // is given, and the name is added to `reads`, since the value is then
+  // the same only until a write that may reach the static.
+  std::optional<std::string> operand(const ir::Type_val& v,
+                                     std::vector<std::string>* reads = nullptr) const {
     if (const auto* var = std::get_if<ir::Var>(&v)) {
       if (const auto it = address_of_.find(var->name); it != address_of_.end()) {
         return it->second;
       }
       if (!ssa_.contains(var->name)) {
-        return std::nullopt;
+        if (reads == nullptr || !plain_static(var->name)) {
+          return std::nullopt;
+        }
+        reads->push_back(var->name);
+        return "@" + var->name;
+      }
+      if (const auto it = same_.find(var->name); it != same_.end()) {
+        return asdl::dump(ir::Var{.name = it->second});
       }
     }
     return asdl::dump(v);
+  }
+
+  // Returns whether `instr` only reads memory: it converts a static, such
+  // as `ZeroExtend(PY)`, or it's a load that `past_write` says the table
+  // kept across a write. A repeat of one is left in place, since reading
+  // the memory again costs no more than keeping the first result in a
+  // slot, and is recorded with `same` so that the work computed from
+  // it, such as `PY * 11`, still matches the first. A load with no write
+  // since the first is replaced, as before writes to other objects kept
+  // loads.
+  bool rereads(const ir::Type_instruction& instr, bool past_write) const {
+    switch (ir::kind(instr)) {
+      case K::Load:
+      case K::IndexedLoad:
+      case K::IndexedConstLoad:
+      case K::IndirectIndexedLoad:
+        return past_write;
+      default:
+        break;
+    }
+    const ir::Type_val* src = nullptr;
+    if (const auto* z = std::get_if<ir::ZeroExtend>(&instr)) {
+      src = &z->src;
+    } else if (const auto* s = std::get_if<ir::SignExtend>(&instr)) {
+      src = &s->src;
+    } else if (const auto* t = std::get_if<ir::Truncate>(&instr)) {
+      src = &t->src;
+    } else {
+      return false;
+    }
+    const auto* var = std::get_if<ir::Var>(src);
+    return var != nullptr && !ssa_.contains(var->name);
+  }
+
+  // Records that the SSA value `name` equals the SSA value `first`.
+  void same(const std::string& name, const std::string& first) {
+    const auto it = same_.find(first);
+    same_.insert_or_assign(name, it != same_.end() ? it->second : first);
+  }
+
+  // Returns the static object that the pointer `v` points into: `v` is
+  // the address of the object plus or minus integers, with every value
+  // on the way a pointer, and C keeps such a pointer inside the object
+  // or one past it (C99 §6.5.6p8). Returns none otherwise.
+  std::optional<std::string> pointee_object(const ir::Type_val& v, int depth = 0) const {
+    const auto* var = std::get_if<ir::Var>(&v);
+    if (var == nullptr) {
+      return std::nullopt;
+    }
+    if (const auto it = address_of_.find(var->name); it != address_of_.end()) {
+      return it->second.substr(1);
+    }
+    const auto def = defs_.find(var->name);
+    if (depth > 8 || def == defs_.end() || !pointer_type(var->name)) {
+      return std::nullopt;
+    }
+    if (const auto* c = std::get_if<ir::Copy>(def->second)) {
+      return pointee_object(c->src, depth + 1);
+    }
+    const auto* b = std::get_if<ir::Binary>(def->second);
+    if (b == nullptr) {
+      return std::nullopt;
+    }
+    const BK op = ir::kind(b->op);
+    if (op != BK::Add && op != BK::Subtract) {
+      return std::nullopt;
+    }
+    const auto left = pointee_object(b->src1, depth + 1);
+    const auto right = pointee_object(b->src2, depth + 1);
+    if (left && !right && !pointer_val(b->src2)) {
+      return left;
+    }
+    if (op == BK::Add && right && !left && !pointer_val(b->src1)) {
+      return right;
+    }
+    return std::nullopt;
+  }
+
+  bool pointer_val(const ir::Type_val& v) const {
+    const auto* var = std::get_if<ir::Var>(&v);
+    return var != nullptr && pointer_type(var->name);
+  }
+
+  bool pointer_type(std::string_view name) const {
+    const Symbol* sym = symbols_.find(name);
+    if (sym == nullptr) {
+      return false;
+    }
+    const c99::Type_data_type* p = &sym->type;
+    while (const auto* c = std::get_if<c99::Const>(p)) {
+      p = &*c->referenced_type;
+    }
+    return std::holds_alternative<c99::Pointer>(*p);
+  }
+
+  // Returns whether `name` is a static whose type isn't volatile.
+  bool plain_static(std::string_view name) const {
+    const Symbol* sym = symbols_.find(name);
+    return sym != nullptr && std::holds_alternative<StaticAttr>(sym->attrs) && !volatile_type(sym->type);
+  }
+
+  static bool volatile_type(const c99::Type_data_type& t) {
+    const c99::Type_data_type* p = &t;
+    for (;;) {
+      if (std::holds_alternative<c99::Volatile>(*p)) {
+        return true;
+      }
+      const auto* c = std::get_if<c99::Const>(p);
+      if (c == nullptr) {
+        return false;
+      }
+      p = &*c->referenced_type;
+    }
+  }
+
+  // Returns whether a write to the object `a` may change a byte of the
+  // object `b`. Two different objects declared without a fixed address
+  // don't overlap (C99 §6.2.4). Objects at fixed addresses overlap when
+  // their bytes do, and one at a fixed address may sit on any object
+  // the linker places or on a local.
+  bool may_overlap(std::string_view a, std::string_view b) const {
+    if (a == b) {
+      return true;
+    }
+    const auto pa = placement(a);
+    const auto pb = placement(b);
+    if (!pa || !pb) {
+      return true;
+    }
+    if (!pa->start && !pb->start) {
+      return false;
+    }
+    if (pa->start && pb->start && pa->size && pb->size) {
+      return *pa->start < *pb->start + *pb->size && *pb->start < *pa->start + *pa->size;
+    }
+    return true;
   }
 
   // Returns whether `v` is a constant or the address of a static object
@@ -166,13 +332,26 @@ class Keys {
     return types_.emplace(name, sym != nullptr ? asdl::dump(sym->type) : std::string("-")).first->second;
   }
 
+  // A computation's key. A `kLoad` reads memory: the named objects in
+  // `objects`, and anything when `through_pointer` is set.
   enum Kind { kPure, kLoad };
-  std::optional<std::pair<Kind, std::string>> of(const ir::Type_instruction& instr) {
+  struct Key {
+    Kind kind;
+    std::string text;
+    std::vector<std::string> objects;
+    bool through_pointer = false;
+  };
+  std::optional<Key> of(const ir::Type_instruction& instr) {
     const ir::Type_val* dst = dst_field(instr);
     const auto* dst_var = dst != nullptr ? std::get_if<ir::Var>(dst) : nullptr;
     if (dst_var == nullptr || !ssa_.contains(dst_var->name)) {
       return std::nullopt;
     }
+    std::vector<std::string> reads;
+    const auto computed = [&](std::string text) {
+      const Kind kind = reads.empty() ? kPure : kLoad;
+      return Key{kind, std::move(text), std::move(reads)};
+    };
     std::string key = std::to_string(static_cast<int>(ir::kind(instr)));
     key += kSep;
     const auto add = [&](const std::string& part) {
@@ -182,8 +361,8 @@ class Keys {
     switch (ir::kind(instr)) {
       case K::Binary: {
         const auto& b = std::get<ir::Binary>(instr);
-        std::optional<std::string> a = operand(b.src1);
-        std::optional<std::string> c = operand(b.src2);
+        std::optional<std::string> a = operand(b.src1, &reads);
+        std::optional<std::string> c = operand(b.src2, &reads);
         if (!a || !c) {
           return std::nullopt;
         }
@@ -191,6 +370,11 @@ class Keys {
         // `player+22` at no cost, and a merged one would be held in zero
         // page and read through `(zp),Y`.
         if (link_time(b.src1) && link_time(b.src2)) {
+          return std::nullopt;
+        }
+        // Each use of a static pointer plus an offset, such as `p + 6`,
+        // reads `(p),Y`, and a merged sum would be held in a slot.
+        if (!reads.empty() && pointer_type(dst_var->name)) {
           return std::nullopt;
         }
         const BK op = ir::kind(b.op);
@@ -208,7 +392,7 @@ class Keys {
         add(*a);
         add(*c);
         add(type(dst_var->name));
-        return std::pair{kPure, std::move(key)};
+        return computed(std::move(key));
       }
       case K::Copy: {
         // A Copy from an SSA value to a different C type is matched, since
@@ -224,7 +408,7 @@ class Keys {
         }
         add(asdl::dump(*src));
         add(type(dst_var->name));
-        return std::pair{kPure, std::move(key)};
+        return computed(std::move(key));
       }
       case K::Unary:
       case K::ZeroExtend:
@@ -242,14 +426,14 @@ class Keys {
         } else {
           src = &std::get<ir::Truncate>(instr).src;
         }
-        const std::optional<std::string> s = operand(*src);
+        const std::optional<std::string> s = operand(*src, &reads);
         if (!s) {
           return std::nullopt;
         }
         add(op);
         add(*s);
         add(type(dst_var->name));
-        return std::pair{kPure, std::move(key)};
+        return computed(std::move(key));
       }
       case K::Load:
       case K::IndexedLoad:
@@ -259,16 +443,27 @@ class Keys {
           return std::nullopt;
         }
         std::vector<std::optional<std::string>> ops;
+        bool through_pointer = true;
+        const auto pointee = [&](const ir::Type_val& ptr) {
+          if (auto o = pointee_object(ptr)) {
+            reads.push_back(std::move(*o));
+            through_pointer = false;
+          }
+        };
         if (const auto* l = std::get_if<ir::Load>(&instr)) {
           ops = {operand(l->src_ptr)};
+          pointee(l->src_ptr);
         } else if (const auto* il = std::get_if<ir::IndexedLoad>(&instr)) {
           ops = {asdl::dump(ir::Var{.name = il->name}), operand(il->index), asdl::int_to_string(il->offset),
                  asdl::int_to_string(il->plane)};
+          reads.push_back(il->name);
+          through_pointer = false;
         } else if (const auto* cl = std::get_if<ir::IndexedConstLoad>(&instr)) {
           ops = {asdl::int_to_string(cl->address), operand(cl->index)};
         } else {
           const auto& l2 = std::get<ir::IndirectIndexedLoad>(instr);
           ops = {operand(l2.ptr), operand(l2.index)};
+          pointee(l2.ptr);
         }
         for (const auto& o : ops) {
           if (!o) {
@@ -277,14 +472,92 @@ class Keys {
           add(*o);
         }
         add(type(dst_var->name));
-        return std::pair{kLoad, std::move(key)};
+        return Key{kLoad, std::move(key), std::move(reads), through_pointer};
       }
       default:
         return std::nullopt;
     }
   }
 
+  // Drops from `loads` each value that `instr` may change: those that
+  // read an object that may overlap the one named object it writes, or
+  // every one when it writes through a pointer that `pointee_object`
+  // can't place, calls, or touches a volatile object.
+  void kill(const ir::Type_instruction& instr, LoadTable& loads) const {
+    const std::optional<std::string> object = written_object(instr);
+    if (!object) {
+      if (writes_memory(instr)) {
+        loads.clear();
+      }
+      return;
+    }
+    std::erase_if(loads, [&](auto& entry) {
+      LoadEntry& e = entry.second;
+      if (e.through_pointer) {
+        return true;
+      }
+      for (const auto& o : e.objects) {
+        if (may_overlap(*object, o)) {
+          return true;
+        }
+      }
+      e.past_write = true;
+      return false;
+    });
+  }
+
+  // Returns the one object that `instr` writes, when it writes a single
+  // named object that isn't volatile: the destination of a computation
+  // that isn't an SSA value, the array of an `IndexedSymbolStore`, or
+  // the `pointee_object` of a store's pointer.
+  std::optional<std::string> written_object(const ir::Type_instruction& instr) const {
+    std::string name;
+    if (const auto* s = std::get_if<ir::IndexedSymbolStore>(&instr)) {
+      if (s->is_volatile) {
+        return std::nullopt;
+      }
+      name = s->name;
+    } else if (const auto* st = std::get_if<ir::Store>(&instr)) {
+      auto o = st->is_volatile ? std::nullopt : pointee_object(st->dst_ptr);
+      if (!o) {
+        return std::nullopt;
+      }
+      name = std::move(*o);
+    } else if (const auto* ist = std::get_if<ir::IndirectIndexedStore>(&instr)) {
+      auto o = ist->is_volatile ? std::nullopt : pointee_object(ist->ptr);
+      if (!o) {
+        return std::nullopt;
+      }
+      name = std::move(*o);
+    } else {
+      if (!computes(instr) || is_volatile(instr)) {
+        return std::nullopt;
+      }
+      const ir::Type_val* dst = dst_field(instr);
+      const auto* var = dst != nullptr ? std::get_if<ir::Var>(dst) : nullptr;
+      if (var == nullptr || ssa_.contains(var->name)) {
+        return std::nullopt;
+      }
+      name = var->name;
+    }
+    const Symbol* sym = symbols_.find(name);
+    if (sym == nullptr || volatile_type(sym->type)) {
+      return std::nullopt;
+    }
+    return name;
+  }
+
   bool writes_memory(const ir::Type_instruction& instr) const {
+    if (!computes(instr) || is_volatile(instr)) {
+      return true;
+    }
+    const ir::Type_val* dst = dst_field(instr);
+    const auto* var = dst != nullptr ? std::get_if<ir::Var>(dst) : nullptr;
+    return var != nullptr && !ssa_.contains(var->name);
+  }
+
+  // Returns whether `instr` writes nothing in memory but its destination.
+  static bool computes(const ir::Type_instruction& instr) {
     switch (ir::kind(instr)) {
       case K::Binary:
       case K::Unary:
@@ -305,23 +578,67 @@ class Keys {
       case K::JumpIfCmp:
       case K::JumpIfMasked:
       case K::Ret:
-        break;
-      default:
         return true;
+      default:
+        return false;
     }
-    if (is_volatile(instr)) {
-      return true;
-    }
-    const ir::Type_val* dst = dst_field(instr);
-    const auto* var = dst != nullptr ? std::get_if<ir::Var>(dst) : nullptr;
-    return var != nullptr && !ssa_.contains(var->name);
   }
 
  private:
+  struct Placement {
+    std::optional<asdl::Int> start;
+    std::optional<asdl::Int> size;
+  };
+
+  // Returns where `name` lies: the fixed address and size of a static
+  // declared at one, or no start for a local or a static the linker
+  // places. Returns none for a name that isn't an object.
+  std::optional<Placement> placement(std::string_view name) const {
+    const Symbol* sym = symbols_.find(name);
+    if (sym == nullptr) {
+      return std::nullopt;
+    }
+    if (std::holds_alternative<LocalAttr>(sym->attrs)) {
+      return Placement{};
+    }
+    const auto* attr = std::get_if<StaticAttr>(&sym->attrs);
+    if (attr == nullptr) {
+      return std::nullopt;
+    }
+    Placement out;
+    out.start = attr->address ? attr->address : attr->zp_address;
+    if (out.start) {
+      out.size = object_bytes(sym->type);
+    }
+    return out;
+  }
+
+  // Returns the size of `t` when it's a scalar or an array of scalars.
+  static std::optional<asdl::Int> object_bytes(const c99::Type_data_type& t) {
+    const c99::Type_data_type* p = &t;
+    for (;;) {
+      if (const auto* c = std::get_if<c99::Const>(p)) {
+        p = &*c->referenced_type;
+      } else if (const auto* v = std::get_if<c99::Volatile>(p)) {
+        p = &*v->referenced_type;
+      } else {
+        break;
+      }
+    }
+    if (const auto* a = std::get_if<c99::Array>(p)) {
+      const auto elem = object_bytes(*a->element_type);
+      return elem && a->size >= 1 ? std::optional<asdl::Int>(*elem * a->size) : std::nullopt;
+    }
+    const auto w = split_tables::width(*p);
+    return w ? std::optional<asdl::Int>(*w) : std::nullopt;
+  }
+
   const NameSet& ssa_;
   const SymbolTable& symbols_;
   std::map<std::string, std::string, std::less<>> types_;
   std::map<std::string, std::string, std::less<>> address_of_;
+  std::map<std::string, const ir::Type_instruction*, std::less<>> defs_;
+  std::map<std::string, std::string, std::less<>> same_;
 };
 
 }  // namespace
@@ -339,7 +656,7 @@ tac_ast::Function eliminate_common_subexpressions(tac_ast::Function fn, const Pa
   struct Entry {
     int bid;
     Table pure;
-    Table loads;
+    LoadTable loads;
   };
   std::vector<Entry> stack;
   stack.push_back(Entry{tac_cfg::kEntryId, {}, {}});
@@ -349,24 +666,40 @@ tac_ast::Function eliminate_common_subexpressions(tac_ast::Function fn, const Pa
     auto& instrs = cfg.blocks.find(e.bid)->instructions;
     for (auto& instr : instrs) {
       if (auto k = keys.of(instr)) {
-        Table& table = k->first == Keys::kPure ? e.pure : e.loads;
-        const auto prev = table.find(k->second);
-        if (prev != table.end()) {
-          instr = ir::Copy{.src = ir::Var{.name = prev->second}, .dst = *dst_field(instr)};
+        const std::string* prev = nullptr;
+        bool past_write = false;
+        if (k->kind == Keys::kPure) {
+          const auto it = e.pure.find(k->text);
+          prev = it != e.pure.end() ? &it->second : nullptr;
+        } else {
+          const auto it = e.loads.find(k->text);
+          prev = it != e.loads.end() ? &it->second.name : nullptr;
+          past_write = it != e.loads.end() && it->second.past_write;
+        }
+        if (prev != nullptr && keys.rereads(instr, past_write)) {
+          keys.same(std::get<ir::Var>(*dst_field(instr)).name, *prev);
+          continue;
+        }
+        if (prev != nullptr) {
+          instr = ir::Copy{.src = ir::Var{.name = *prev}, .dst = *dst_field(instr)};
           changed = true;
           continue;
         }
-        table.emplace(std::move(k->second), std::get<ir::Var>(*dst_field(instr)).name);
+        std::string name = std::get<ir::Var>(*dst_field(instr)).name;
+        if (k->kind == Keys::kPure) {
+          e.pure.emplace(std::move(k->text), std::move(name));
+        } else {
+          e.loads.emplace(std::move(k->text),
+                          LoadEntry{std::move(name), std::move(k->objects), k->through_pointer});
+        }
       }
-      if (keys.writes_memory(instr)) {
-        e.loads.clear();
-      }
+      keys.kill(instr, e.loads);
     }
     if (const std::vector<int>* kids = children.find(e.bid)) {
       for (const int child : *kids) {
         const auto& preds = cfg.blocks.at(child).predecessors;
         const bool only_pred = preds.size() == 1 && preds.front() == e.bid;
-        stack.push_back(Entry{child, e.pure, only_pred ? e.loads : Table{}});
+        stack.push_back(Entry{child, e.pure, only_pred ? e.loads : LoadTable{}});
       }
     }
   }

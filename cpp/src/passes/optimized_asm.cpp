@@ -12,6 +12,7 @@
 // the symbol table.
 #include "passes/optimized_asm.h"
 
+#include <algorithm>
 #include <utility>
 #include <vector>
 
@@ -21,6 +22,7 @@
 #include "passes/copy_through_index.h"
 #include "passes/counter_to_index_reg.h"
 #include "passes/dual_index_promotion.h"
+#include "passes/inline_string.h"
 #include "passes/join_sink.h"
 #include "passes/jump_table.h"
 #include "passes/long_branches.h"
@@ -122,7 +124,15 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   // jump_table_returns, whose case `RTS` would look like an exit, and
   // before nz_returns, which sets N and Z after the register comes back.
   pass_order::ran("register_promises");
-  prog = apply_register_promises(std::move(prog), ctx, /*optimized=*/true, args.noreturn);
+  NameSet inline_string_fns;
+  for (const auto& [name, layout] : args.abi) {
+    if (layout && std::any_of(layout->param_registers.begin(), layout->param_registers.end(),
+                              [](const auto& r) { return inline_string::is_register(r); })) {
+      inline_string_fns.insert(name);
+    }
+  }
+  prog = apply_register_promises(std::move(prog), ctx, /*optimized=*/true, args.noreturn,
+                                 inline_string_fns);
   pass_order::ran("jump_table_returns");
   prog = apply_jump_table_returns(std::move(prog), nz, keeps);
   pass_order::ran("nz_returns");

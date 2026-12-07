@@ -205,12 +205,21 @@ unsigned char n;
     while (*s) out[n++] = *s++;
 }
 )c";
-  Options options;
-  options.optimize = true;
-  const Error e = compile_error(Stage::kCodegen, src, options);
-  CHECK(e.type == "RegisterPromiseError");
-  CHECK_MESSAGE(contains(e.message, "hide the return address"), e.message);
-  CHECK_NOTHROW(codegen(src, false));
+  // The second takes the self-contained form, which pulls the return
+  // address itself and calls no helper.
+  const std::string self_contained = R"c(void putch(unsigned char c);
+[[c6502::preserves_x]] void print(const char *s [[c6502::inline_string(self_contained)]]) {
+    for (; *s != 0; ++s) putch((unsigned char)*s);
+}
+)c";
+  for (const auto& text : {src, self_contained}) {
+    Options options;
+    options.optimize = true;
+    const Error e = compile_error(Stage::kCodegen, text, options);
+    CHECK(e.type == "RegisterPromiseError");
+    CHECK_MESSAGE(contains(e.message, "hide the return address"), e.message);
+    CHECK_NOTHROW(codegen(text, false));
+  }
 }
 
 }  // namespace

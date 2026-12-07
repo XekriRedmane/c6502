@@ -56,11 +56,13 @@ bool trusted_promise(const AsmContext& ctx, std::string_view name, std::string_v
 
 // Returns `prog` with each function that `ctx.promises` names keeping
 // its promise, by one of the two ways above. `noreturn` names the
-// functions a call of which never comes back. Throws
-// `CompileError("RegisterPromiseError", ...)` for a function with an
-// `inline_string` parameter that has to save a register, and an
-// `InternalError` for a tail call that can't keep the promise.
+// functions a call of which never comes back, and `inline_string` those
+// that find a string through their return address. Throws
+// `CompileError("RegisterPromiseError", ...)` for one of those that has
+// to save a register, and an `InternalError` for a tail call that can't
+// keep the promise.
 asm_ast::Program apply_register_promises(asm_ast::Program prog, const AsmContext& ctx,
-                                         bool optimized, const NameSet& noreturn = {});
+                                         bool optimized, const NameSet& noreturn = {},
+                                         const NameSet& inline_string = {});
 
 }  // namespace c6502::passes

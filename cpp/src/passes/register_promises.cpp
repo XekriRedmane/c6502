@@ -9,7 +9,6 @@
 
 #include "errors.h"
 #include "passes/asm_liveness.h"
-#include "rtlib/helpers.h"
 
 namespace c6502::passes {
 
@@ -302,7 +301,8 @@ std::string promise_names(const std::vector<std::string_view>& rs) {
   return out;
 }
 
-void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& analysis) {
+void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& analysis,
+                  bool takes_string) {
   std::vector<std::string_view> rs;
   for (const auto r : kRegs) {
     if (promised.contains(r) && analysis.writes(fn, r)) {
@@ -311,6 +311,14 @@ void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& ana
   }
   if (rs.empty()) {
     return;
+  }
+  if (takes_string) {
+    throw CompileError(
+        "RegisterPromiseError",
+        "function '" + fn.name + "' has " + promise_names(rs) +
+            " and an `inline_string` parameter, and it changes the register, so the "
+            "compiler would save the register on the hardware stack, where it would hide "
+            "the return address that the function finds its string through");
   }
   const Instructions& instrs = fn.instructions;
   const LabelMap labels(instrs);
@@ -325,15 +333,6 @@ void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& ana
   bool any_exit = false;
   for (const auto& ins : instrs) {
     any_exit = any_exit || is_exit(ins);
-    const auto* call = as<ir::Call>(ins);
-    if (call != nullptr && rtlib::reads_return_address(call->name)) {
-      throw CompileError(
-          "RegisterPromiseError",
-          "function '" + fn.name + "' has " + promise_names(rs) +
-              " and an `inline_string` parameter, and it changes the register, so the "
-              "compiler would save the register on the hardware stack, where it would hide "
-              "the return address that the function finds its string through");
-    }
     if (const auto* t = as<ir::JumpTable>(ins); t != nullptr && !t->return_to) {
       for (const auto& target : t->targets) {
         if (!labels.contains(target)) {
@@ -415,7 +414,8 @@ bool trusted_promise(const AsmContext& ctx, std::string_view name, std::string_v
 }
 
 asm_ast::Program apply_register_promises(asm_ast::Program prog, const AsmContext& ctx,
-                                         bool optimized, const NameSet& noreturn) {
+                                         bool optimized, const NameSet& noreturn,
+                                         const NameSet& inline_string) {
   if (ctx.promises == nullptr || ctx.promises->empty()) {
     return prog;
   }
@@ -426,7 +426,7 @@ asm_ast::Program apply_register_promises(asm_ast::Program prog, const AsmContext
       continue;
     }
     if (const auto it = ctx.promises->find(fn->name); it != ctx.promises->end()) {
-      keep_promise(*fn, it->second, analysis);
+      keep_promise(*fn, it->second, analysis, inline_string.contains(fn->name));
     }
   }
   return prog;

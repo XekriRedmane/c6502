@@ -109,6 +109,26 @@ returns, the YARPGen miscompiles (seeds 70038 and 5193), LICM, and
 the C-side fixes (struct assignment for map copies, workaround
 removal, BCD builtins in engine_text.c).
 
+### Table at c238303c (6 Dec 2026)
+
+After the value_range fix and loop values in X and Y: C code 52,842,
+data 37,657, total +5.2%, 28 units over 5%. Largest: out_main 37.8,
+makeindata.c 39.5, intro_show 34.1, stuph_input 31.7, out_world 31.5,
+stuph_draw 26.7, stuph_machine 20.8, out_combat 19.2, twn_main 18.2.
+Running: inline-string stub sharing, the Python-reference cleanup.
+Next: a round-4 analysis of what's left.
+
+### Table at 6e3c0501 (6 Dec 2026)
+
+After inline strings, identity folds, page loops, and the jump layout:
+C code 53,318 (strings after a JSR now count as code) and data 37,657
+against the original's 38,733 and 47,297: +5.7% total, 29 units over
+5%. Running: the loop-counter merge (X/Y for every loop value, about
+193 more bytes), exprs seed 89077 in narrow_byte_range, and stub
+sharing for repeated inline-string literals (Robert approved; within a
+unit plus COMDAT-like merging at the link; a whole-program pre-pass is
+his decision for later).
+
 ### Y parameter and N/Z merged (6 Dec 2026)
 
 The merge failed one doctest whose check searched slot names (a byte

@@ -14,7 +14,8 @@ namespace c6502::passes {
 // temporary `<dst>.base`. An address with two to four such byte terms,
 // on an `o` that is an array of scalars of at most 256 bytes, is
 // indexed by the terms' sum taken in a byte, in new `unsigned char`
-// temporaries `<address>.sum`. A no-op without a symbol table or SSA names, or with
+// temporaries `<address>.sum`, and a later access in the same block
+// reuses a sum of the same terms. A no-op without a symbol table or SSA names, or with
 // an empty set of SSA names.
 tac_ast::Function static_indexed_access(tac_ast::Function fn, const framework::PassContext& ctx);
 

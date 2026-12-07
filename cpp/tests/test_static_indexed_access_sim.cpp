@@ -182,5 +182,34 @@ TEST_CASE("static_indexed_access: small 2-D and 3-D arrays") {
   CHECK(contains(between(asm_of, "\nbig:\n", "RTS"), "),Y"));
 }
 
+// The load and the store of `g[y][x] |= b` share one byte sum of the
+// row offset and the column, and so do the four accesses of `both`.
+TEST_CASE("static_indexed_access: read-modify-write shares the index") {
+  auto src = R"c(
+        unsigned char g[11][11], h[11][11];
+        void set(unsigned char y, unsigned char x, unsigned char b) { g[y][x] |= b; }
+        void both(unsigned char y, unsigned char x, unsigned char b) {
+            g[y][x] ^= b;
+            h[y][x] |= b;
+        }
+        int main(void) {
+            set(3, 4, 5);
+            set(3, 4, 0x10);
+            set(10, 10, 7);
+            both(10, 10, 3);
+            both(2, 9, 40);
+            both(2, 9, 2);
+            return g[3][4] + g[10][10] + h[10][10] + g[2][9] + h[2][9];
+        }
+        )c";
+  check(src, 0x15 + 4 + 3 + 42 + 42);
+  auto asm_of = codegen_o(src);
+  for (const char* name : {"set", "both"}) {
+    INFO(name);
+    auto body = between(asm_of, std::string("\n") + name + ":\n", "RTS");
+    CHECK(count(body, "CLC") == 1);
+  }
+}
+
 }  // namespace
 }  // namespace c6502::suite

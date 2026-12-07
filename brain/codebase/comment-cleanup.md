@@ -10,5 +10,6 @@
 - Several Python-repr idioms already have a C++ helper, such as `asdl::constructor_name` (cpp/src/asdl/runtime.h). Search the runtime before writing a fix for such a flag.
 - A refactor that makes a misuse unrepresentable can't be shown failing by reverting it, since the tests no longer compile. Revert only the check the refactor adds, in the same turn of the build lock.
 - `check_record` can't test a stage's refusal of a malformed record. `stage_checks::check` turns any exception other than a `CompileError` or an `InternalError` into `exception: <message>`, which no record's output matches, so call the stage's `run_*` function and check what it throws.
+- To check that a large diff changes only comments, compare each file's old and new text with comments stripped and whitespace collapsed (`//` and `/* */` in C and C++, `--` in `.asdl`, `#` in CMake files). A 674-file cleanup on 6 Dec 2026 came out identical in 672 files that way. Keep string literals in the comparison: asdlgen holds the comments it writes into cpp/generated/ as strings in cpp/tools/asdlgen.cpp, so a change there shows up as code and gets read by hand.
 
 Related: [[codebase/golden-and-frozen-checks]], [[codebase/partial-commits]], [[principles/subtract-before-you-add]]

@@ -662,9 +662,7 @@ f1:
    BVC   .jcmp_novf@41
    EOR   #$80
 .jcmp_novf@41:
-   BMI   .lb_skip@1
-   JMP   .loop@2_break
-.lb_skip@1:
+   BPL   .loop@2_break
    SEC
    LDA   #$00
    SBC   g1
@@ -675,6 +673,52 @@ f1:
    BMI   .sx_neg@42
    LDA   #$00
    BEQ   .sx_done@43
+.loop@2_break:
+   LDA   g1
+   EOR   #$FF
+   STA   __local_f1__8
+   LDA   #$00
+   EOR   #$FF
+   STA   __local_f1__7
+   BMI   .sx_neg@46
+   LDA   #$00
+   BEQ   .sx_done@47
+.sx_neg@46:
+   LDA   #$FF
+.sx_done@47:
+   STA   __local_f1__6
+   LDA   #$02
+   SEC
+   SBC   __local_f1__11
+   BVC   .cmp_novf@48
+   EOR   #$80
+.cmp_novf@48:
+   ASL
+   LDA   #$00
+   ROL
+   STA   __local_f1__3
+   LDA   __local_f1__l1
+   EOR   g2
+   STA   __zpabi_f2__p2
+   LDA   __local_f1__8
+   STA   __zpabi_f2__p0_0
+   LDA   __local_f1__7
+   STA   __zpabi_f2__p0_1
+   LDA   __local_f1__6
+   STA   __zpabi_f2__p0_2
+   STA   __zpabi_f2__p0_3
+   STA   __zpabi_f2__p0_4
+   LDX   #$00
+   LDA   __local_f1__3
+   JSR   f2
+   STA   __local_f1__0
+   LDA   __local_f1__11
+   EOR   __local_f1__0
+   JSR   f4@run4
+   SEC
+   LDA   #$00
+   SBC   __local_f1__10
+   RTS
 .sx_neg@42:
    LDA   #$FF
 .sx_done@43:
@@ -724,52 +768,6 @@ f1:
 .lb_skip@0:
    INC   __local_f1__it_1
    JMP   .loop@2_start
-.loop@2_break:
-   LDA   g1
-   EOR   #$FF
-   STA   __local_f1__8
-   LDA   #$00
-   EOR   #$FF
-   STA   __local_f1__7
-   BMI   .sx_neg@46
-   LDA   #$00
-   BEQ   .sx_done@47
-.sx_neg@46:
-   LDA   #$FF
-.sx_done@47:
-   STA   __local_f1__6
-   LDA   #$02
-   SEC
-   SBC   __local_f1__11
-   BVC   .cmp_novf@48
-   EOR   #$80
-.cmp_novf@48:
-   ASL
-   LDA   #$00
-   ROL
-   STA   __local_f1__3
-   LDA   __local_f1__l1
-   EOR   g2
-   STA   __zpabi_f2__p2
-   LDA   __local_f1__8
-   STA   __zpabi_f2__p0_0
-   LDA   __local_f1__7
-   STA   __zpabi_f2__p0_1
-   LDA   __local_f1__6
-   STA   __zpabi_f2__p0_2
-   STA   __zpabi_f2__p0_3
-   STA   __zpabi_f2__p0_4
-   LDX   #$00
-   LDA   __local_f1__3
-   JSR   f2
-   STA   __local_f1__0
-   LDA   __local_f1__11
-   EOR   __local_f1__0
-   JSR   f4@run4
-   SEC
-   LDA   #$00
-   SBC   __local_f1__10
-   RTS
 
 f1@run3:
    SUBROUTINE

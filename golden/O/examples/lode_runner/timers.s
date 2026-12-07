@@ -279,9 +279,9 @@ handle_timers:
 
    LDA   GUARD_COUNT
    STA   __local_handle_timers__g
-   BNE   .lb_skip@6
+   BNE   .lb_skip@1
    JMP   .i0@end
-.lb_skip@6:
+.lb_skip@1:
    LDA   GUARD_NUM
    STA   __local_handle_timers__saved_guard_num
 .i0_loop@0_start:
@@ -344,9 +344,9 @@ handle_timers:
 .i0_if_end@2:
 .i0_loop@0_continue:
    DEC   __local_handle_timers__g
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@0
    JMP   .i0_loop@0_start
-.lb_skip@5:
+.lb_skip@0:
    LDA   __local_handle_timers__saved_guard_num
    STA   GUARD_NUM
 .i0@end:
@@ -361,18 +361,12 @@ handle_timers:
    STA   __local_handle_timers__i
 .loop@3_start:
    LDA   __local_handle_timers__i
-   BPL   .lb_skip@4
-   JMP   .loop@3_break
-.lb_skip@4:
+   BMI   .loop@3_break
    LDX   __local_handle_timers__i
    LDA   BRICK_FILL_TIMERS,X
-   BNE   .lb_skip@3
-   JMP   .loop@3_continue
-.lb_skip@3:
+   BEQ   .loop@3_continue
    DEC   BRICK_FILL_TIMERS,X
-   BEQ   .lb_skip@2
-   JMP   .if_end@21
-.lb_skip@2:
+   BNE   .if_end@21
    LDA   BRICK_DIG_ROWS,X
    STA   __local_handle_timers__2
    STA   GAME_ROWNUM
@@ -390,11 +384,56 @@ handle_timers:
    BNE   .i2_if_else@14
    LSR   ALIVE
    JMP   .i2_if_end@13
+.if_end@21:
+   LDA   BRICK_DIG_COLS,X
+   STA   GAME_COLNUM
+   LDA   BRICK_DIG_ROWS,X
+   STA   GAME_ROWNUM
+   LDA   BRICK_FILL_TIMERS,X
+   CMP   #$14
+   BEQ   .handle_timers@ssa_block@24
+   CMP   #$0A
+   BNE   .if_end@24
+   LDA   #$38
+   BNE   .cond_end@26
+.handle_timers@ssa_block@24:
+   LDA   #$37
+.cond_end@26:
+   JSR   draw_sprite_page2
+   LDX   GAME_COLNUM
+   LDY   HALF_SCREEN_COL_TABLE,X
+   LDX   GAME_ROWNUM
+   LDA   SCREEN_ROW_TABLE,X
+   STA   __local_handle_timers__0
+   TYA
+   TAX
+   LDY   __local_handle_timers__0
+   LDA   #$00
+   JSR   erase_sprite_at_pixel_coords
+.if_end@24:
+.loop@3_continue:
+   DEC   __local_handle_timers__i
+   JMP   .loop@3_start
+.loop@3_break:
+   RTS
+.i2_i1_if_end@10:
+   DEC   __local_handle_timers__g
+   BNE   .i2_i1_loop@1_start
+   BEQ   .i2_if_end@15
+.i2_if_else@16:
+   CMP   #$07
+   BNE   .i2_if_end@18
+   DEC   GOLD_COUNT
+.i2_if_end@18:
+.i2_if_end@15:
+.i2_if_end@13:
+   LDX   __local_handle_timers__saved_guard_num
+   LDA   __local_handle_timers__2
+   JSR   draw_brick
+   JMP   .loop@3_continue
 .i2_if_else@14:
    CMP   #$08
-   BEQ   .lb_skip@1
-   JMP   .i2_if_else@16
-.lb_skip@1:
+   BNE   .i2_if_else@16
    LDA   LEVEL_BG@hi,X
    STA   __local_handle_timers__1
    LDA   #$01
@@ -457,55 +496,6 @@ handle_timers:
    LDA   #$75
    JSR   add_and_update_score
    JMP   .loop@3_continue
-.i2_i1_if_end@10:
-   DEC   __local_handle_timers__g
-   BEQ   .lb_skip@0
-   JMP   .i2_i1_loop@1_start
-.lb_skip@0:
-   BEQ   .i2_if_end@15
-.i2_if_else@16:
-   CMP   #$07
-   BNE   .i2_if_end@18
-   DEC   GOLD_COUNT
-.i2_if_end@18:
-.i2_if_end@15:
-.i2_if_end@13:
-   LDX   __local_handle_timers__saved_guard_num
-   LDA   __local_handle_timers__2
-   JSR   draw_brick
-   JMP   .loop@3_continue
-.if_end@21:
-   LDA   BRICK_DIG_COLS,X
-   STA   GAME_COLNUM
-   LDA   BRICK_DIG_ROWS,X
-   STA   GAME_ROWNUM
-   LDA   BRICK_FILL_TIMERS,X
-   CMP   #$14
-   BEQ   .handle_timers@ssa_block@24
-   CMP   #$0A
-   BNE   .if_end@24
-   LDA   #$38
-   BNE   .cond_end@26
-.handle_timers@ssa_block@24:
-   LDA   #$37
-.cond_end@26:
-   JSR   draw_sprite_page2
-   LDX   GAME_COLNUM
-   LDY   HALF_SCREEN_COL_TABLE,X
-   LDX   GAME_ROWNUM
-   LDA   SCREEN_ROW_TABLE,X
-   STA   __local_handle_timers__0
-   TYA
-   TAX
-   LDY   __local_handle_timers__0
-   LDA   #$00
-   JSR   erase_sprite_at_pixel_coords
-.if_end@24:
-.loop@3_continue:
-   DEC   __local_handle_timers__i
-   JMP   .loop@3_start
-.loop@3_break:
-   RTS
 
 guard_hatched_tune:
    DC.B  $02, $7C, $03, $78, $04, $74, $05, $70, $00

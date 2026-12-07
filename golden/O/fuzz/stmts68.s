@@ -757,9 +757,7 @@ main:
    STA   __local_main__0
    LDA   #$FF
    ORA   __local_main__0
-   BNE   .lb_skip@0
-   JMP   .if_end@9
-.lb_skip@0:
+   BEQ   .if_end@9
    LDA   #$FF
    SEC
    SBC   g2
@@ -790,21 +788,6 @@ main:
    BMI   .sx_neg@43
    LDA   #$00
    BEQ   .sx_done@44
-.sx_neg@43:
-   LDA   #$FF
-.sx_done@44:
-   JSR   f27@run0
-   LDA   #<__local_main__l34
-   STA   __zpabi_f17__pp20_0
-   LDA   #>__local_main__l34
-   STA   __zpabi_f17__pp20_1
-   LDA   __local_main__4
-   JSR   f17
-   STA   __local_main__1
-   TXA
-   BMI   .sx_neg@45
-   LDA   #$00
-   BEQ   .sx_done@46
 .sx_neg@45:
    LDA   #$FF
 .sx_done@46:
@@ -823,6 +806,21 @@ main:
    TAX
    LDA   acc
    RTS
+.sx_neg@43:
+   LDA   #$FF
+.sx_done@44:
+   JSR   f27@run0
+   LDA   #<__local_main__l34
+   STA   __zpabi_f17__pp20_0
+   LDA   #>__local_main__l34
+   STA   __zpabi_f17__pp20_1
+   LDA   __local_main__4
+   JSR   f17
+   STA   __local_main__1
+   TXA
+   BMI   .sx_neg@45
+   LDA   #$00
+   BEQ   .sx_done@46
 
 acc:
    DS.B  2

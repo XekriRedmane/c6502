@@ -330,9 +330,51 @@ main:
    LDA   g2
    AND   #$07
    CMP   #$07
-   BNE   .lb_skip@1
-   JMP   .switch@5_break
-.lb_skip@1:
+   BNE   .main@reach@0
+.loop@8_break:
+.switch@5_break:
+   LDA   ga3+3
+   AND   gs4+3
+   AND   #$07
+   CMP   #$03
+   BEQ   .case@15
+   CMP   #$07
+   BEQ   .case@16
+   BNE   .switch@14_break
+.case@15:
+   LDA   #$FF
+   STA   __zpabi_f7__p8_0
+   LDA   #$00
+   STA   __zpabi_f7__p8_1
+   STA   __zpabi_f7__p8_2
+   STA   __zpabi_f7__p8_3
+   LDY   #$80
+   JSR   f7
+   STA   __local_main__l17
+   LDA   #$00
+   STA   __local_main__5
+   LDA   __local_main__l17
+   STA   __local_main__0
+   LDA   __local_main__5
+   STA   __local_main__1
+   INC   __local_main__0
+   BNE   .inc_done@1
+   INC   __local_main__1
+.inc_done@1:
+   LDA   __local_main__0
+   STA   __local_main__l17
+   LDA   __local_main__1
+   STA   __local_main__5
+.case@16:
+.switch@14_break:
+   JSR   fin0
+   JSR   fin1
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
+.main@reach@0:
    LDA   #$82
    STA   ga3+3
    LDX   #$00
@@ -342,9 +384,7 @@ main:
    ADC   #$01
    STA   __local_main__4
    CPX   #$01
-   BCC   .lb_skip@0
-   JMP   .loop@8_break
-.lb_skip@0:
+   BCS   .loop@8_break
    INC   g1
    BNE   .inc_done@0
    INC   g1+1
@@ -401,49 +441,6 @@ main:
 .switch@9_break:
    LDX   __local_main__4
    JMP   .loop@8_continue
-.loop@8_break:
-.switch@5_break:
-   LDA   ga3+3
-   AND   gs4+3
-   AND   #$07
-   CMP   #$03
-   BEQ   .case@15
-   CMP   #$07
-   BEQ   .case@16
-   BNE   .switch@14_break
-.case@15:
-   LDA   #$FF
-   STA   __zpabi_f7__p8_0
-   LDA   #$00
-   STA   __zpabi_f7__p8_1
-   STA   __zpabi_f7__p8_2
-   STA   __zpabi_f7__p8_3
-   LDY   #$80
-   JSR   f7
-   STA   __local_main__l17
-   LDA   #$00
-   STA   __local_main__5
-   LDA   __local_main__l17
-   STA   __local_main__0
-   LDA   __local_main__5
-   STA   __local_main__1
-   INC   __local_main__0
-   BNE   .inc_done@1
-   INC   __local_main__1
-.inc_done@1:
-   LDA   __local_main__0
-   STA   __local_main__l17
-   LDA   __local_main__1
-   STA   __local_main__5
-.case@16:
-.switch@14_break:
-   JSR   fin0
-   JSR   fin1
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 
 acc:
    DS.B  2

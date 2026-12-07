@@ -433,9 +433,7 @@ f4:
    BVC   .jcmp_novf@24
    EOR   #$80
 .jcmp_novf@24:
-   BMI   .lb_skip@1
-   JMP   .loop@1_break
-.lb_skip@1:
+   BPL   .loop@1_break
    LDA   __local_f4__l0_0
    CLC
    ADC   g0
@@ -452,65 +450,6 @@ f4:
    BMI   .sx_neg@27
    LDA   #$00
    BEQ   .sx_done@28
-.sx_neg@27:
-   LDA   #$FF
-.sx_done@28:
-   STA   __local_f4__compound_literal_1
-   STA   __local_f4__compound_literal_2
-   LDA   __local_f4__1
-   CLC
-   ADC   __local_f4__compound_literal_0
-   STA   __local_f4__compound_literal_0
-   LDA   #$00
-   ADC   __local_f4__0
-   STA   __local_f4__0
-   LDA   #$00
-   ADC   __local_f4__compound_literal_1
-   STA   __local_f4__2
-   LDA   #$00
-   ADC   __local_f4__compound_literal_2
-   STA   __local_f4__1
-   LDA   __local_f4__it_1
-   BMI   .sx_neg@29
-   LDA   #$00
-   BEQ   .sx_done@30
-.sx_neg@29:
-   LDA   #$FF
-.sx_done@30:
-   STA   __local_f4__compound_literal_1
-   STA   __local_f4__compound_literal_2
-   LDA   __local_f4__compound_literal_0
-   CLC
-   ADC   __local_f4__it_0
-   STA   __local_f4__compound_literal_0
-   LDA   __local_f4__0
-   ADC   __local_f4__it_1
-   STA   __local_f4__0
-   LDA   __local_f4__2
-   ADC   __local_f4__compound_literal_1
-   STA   __local_f4__compound_literal_1
-   LDA   __local_f4__1
-   ADC   __local_f4__compound_literal_2
-   STA   __local_f4__compound_literal_2
-   LDA   __local_f4__l0_0
-   CLC
-   ADC   __local_f4__compound_literal_0
-   STA   __local_f4__l0_0
-   LDA   __local_f4__l0_1
-   ADC   __local_f4__0
-   STA   __local_f4__l0_1
-   LDA   __local_f4__l0_2
-   ADC   __local_f4__compound_literal_1
-   STA   __local_f4__l0_2
-   LDA   __local_f4__l0_3
-   ADC   __local_f4__compound_literal_2
-   STA   __local_f4__l0_3
-   INC   __local_f4__it_0
-   BEQ   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
-   INC   __local_f4__it_1
-   JMP   .loop@1_start
 .loop@1_break:
    LDA   #$00
    AND   g0
@@ -574,6 +513,65 @@ f4:
    STA   (__local_f4__3),Y
    JSR   inline_str_ret
    RTS
+.sx_neg@27:
+   LDA   #$FF
+.sx_done@28:
+   STA   __local_f4__compound_literal_1
+   STA   __local_f4__compound_literal_2
+   LDA   __local_f4__1
+   CLC
+   ADC   __local_f4__compound_literal_0
+   STA   __local_f4__compound_literal_0
+   LDA   #$00
+   ADC   __local_f4__0
+   STA   __local_f4__0
+   LDA   #$00
+   ADC   __local_f4__compound_literal_1
+   STA   __local_f4__2
+   LDA   #$00
+   ADC   __local_f4__compound_literal_2
+   STA   __local_f4__1
+   LDA   __local_f4__it_1
+   BMI   .sx_neg@29
+   LDA   #$00
+   BEQ   .sx_done@30
+.sx_neg@29:
+   LDA   #$FF
+.sx_done@30:
+   STA   __local_f4__compound_literal_1
+   STA   __local_f4__compound_literal_2
+   LDA   __local_f4__compound_literal_0
+   CLC
+   ADC   __local_f4__it_0
+   STA   __local_f4__compound_literal_0
+   LDA   __local_f4__0
+   ADC   __local_f4__it_1
+   STA   __local_f4__0
+   LDA   __local_f4__2
+   ADC   __local_f4__compound_literal_1
+   STA   __local_f4__compound_literal_1
+   LDA   __local_f4__1
+   ADC   __local_f4__compound_literal_2
+   STA   __local_f4__compound_literal_2
+   LDA   __local_f4__l0_0
+   CLC
+   ADC   __local_f4__compound_literal_0
+   STA   __local_f4__l0_0
+   LDA   __local_f4__l0_1
+   ADC   __local_f4__0
+   STA   __local_f4__l0_1
+   LDA   __local_f4__l0_2
+   ADC   __local_f4__compound_literal_1
+   STA   __local_f4__l0_2
+   LDA   __local_f4__l0_3
+   ADC   __local_f4__compound_literal_2
+   STA   __local_f4__l0_3
+   INC   __local_f4__it_0
+   BEQ   .lb_skip@0
+   JMP   .loop@1_start
+.lb_skip@0:
+   INC   __local_f4__it_1
+   JMP   .loop@1_start
 
 f3:
    SUBROUTINE
@@ -589,39 +587,6 @@ f3:
    ADC   __zpabi_f3__p2_0
    STA   __local_f3__l0
    JMP   .loop@2_start
-.f3@rot@1:
-   LDA   __local_f3__l0
-   CLC
-   ADC   __local_f3__0
-   STA   __local_f3__l0
-   INC   __local_f3__q
-   BNE   .loop@2_start
-   INC   __local_f3__ps_1
-.loop@2_start:
-   LDY   #$00
-   LDA   (__local_f3__q),Y
-   STA   __local_f3__0
-   BNE   .f3@rot@1
-   LDA   #$00
-   STA   __local_f3__it_0
-   STY   __local_f3__it_1
-.loop@3_start:
-   LDA   __local_f3__it_0
-   SEC
-   SBC   #$03
-   LDA   __local_f3__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@36
-   EOR   #$80
-.jcmp_novf@36:
-   BMI   .lb_skip@3
-   JMP   .loop@3_break
-.lb_skip@3:
-   LDA   __local_f3__p3
-   CMP   g0
-   BNE   .cmp_true@37
-   LDA   #$00
-   BEQ   .cmp_end@38
 .cmp_true@37:
    LDA   #$01
 .cmp_end@38:
@@ -692,9 +657,7 @@ f3:
    ADC   __local_f3__0
    STA   __zpabi_f3__p0_3
    INC   __local_f3__it_0
-   BEQ   .lb_skip@2
-   JMP   .loop@3_start
-.lb_skip@2:
+   BNE   .loop@3_start
    INC   __local_f3__it_1
    JMP   .loop@3_start
 .loop@3_break:
@@ -723,6 +686,39 @@ f3:
    LDA   __local_f3__0
    CMP   #$01
    RTS
+.f3@rot@1:
+   LDA   __local_f3__l0
+   CLC
+   ADC   __local_f3__0
+   STA   __local_f3__l0
+   INC   __local_f3__q
+   BNE   .loop@2_start
+   INC   __local_f3__ps_1
+.loop@2_start:
+   LDY   #$00
+   LDA   (__local_f3__q),Y
+   STA   __local_f3__0
+   BNE   .f3@rot@1
+   LDA   #$00
+   STA   __local_f3__it_0
+   STY   __local_f3__it_1
+.loop@3_start:
+   LDA   __local_f3__it_0
+   SEC
+   SBC   #$03
+   LDA   __local_f3__it_1
+   SBC   #$00
+   BVC   .jcmp_novf@36
+   EOR   #$80
+.jcmp_novf@36:
+   BPL   .loop@3_break
+   LDA   __local_f3__p3
+   CMP   g0
+   BEQ   .lb_skip@1
+   JMP   .cmp_true@37
+.lb_skip@1:
+   LDA   #$00
+   JMP   .cmp_end@38
 
 f2:
    SUBROUTINE

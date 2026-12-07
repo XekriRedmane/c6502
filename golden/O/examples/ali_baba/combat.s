@@ -1378,6 +1378,18 @@ resolve_attack:
 .case@11:
    DEX
    JMP   .switch@9_break
+.if_end@69:
+   JSR   auto_heal@run0
+   LDX   #>S_MISSES
+   LDA   #<S_MISSES
+   JSR   print_bottom_centered
+   JSR   scroll_status_line
+   LDA   IS_PLAYER_TURN
+   CMP   #$01
+   BEQ   .if_end@72
+   JSR   print_member_name
+.if_end@72:
+   JMP   delay_with_animation
 .case@12:
    TXA
    SEC
@@ -1432,9 +1444,7 @@ resolve_attack:
    STA   __local_resolve_attack__m
    LDA   COMBAT_WILLINGNESS
    CMP   __local_resolve_attack__m
-   BCS   .lb_skip@0
-   JMP   .if_end@69
-.lb_skip@0:
+   BCC   .if_end@69
    LDA   IS_PLAYER_TURN
    BEQ   .if_else@71
    JMP   player_attack
@@ -1497,18 +1507,6 @@ resolve_attack:
    CLC
    ADC   #$02
    JMP   display_message
-.if_end@69:
-   JSR   auto_heal@run0
-   LDX   #>S_MISSES
-   LDA   #<S_MISSES
-   JSR   print_bottom_centered
-   JSR   scroll_status_line
-   LDA   IS_PLAYER_TURN
-   CMP   #$01
-   BEQ   .if_end@72
-   JSR   print_member_name
-.if_end@72:
-   JMP   delay_with_animation
 
 resolve_attack@run6:
    SUBROUTINE
@@ -1666,10 +1664,8 @@ player_attack:
    LDY   #$01
    LDA   (__local_player_attack__target),Y
    CMP   #$FE
-   BEQ   .lb_skip@3
-   JMP   .if_else@88
-.lb_skip@3:
-   LDY   #$02
+   BNE   .if_else@88
+   INY
    LDA   (__local_player_attack__target),Y
    STA   __local_player_attack__2
    AND   #$C0
@@ -1682,18 +1678,47 @@ player_attack:
    BNE   .if_else@90
    LDA   __local_player_attack__1
    CMP   #$1D
-   BCC   .lb_skip@2
-   JMP   .if_end@87
-.lb_skip@2:
+   BCS   .if_end@87
    JSR   process_entity_script
    JSR   set_cursor_row21
    LDA   #$02
    JMP   scene_loop
+.if_end@97:
+   JSR   dispatch_on_mode
+   JSR   set_cursor_row21
+   LDA   #$10
+   JMP   display_message
+.if_else@88:
+   CMP   #$40
+   BCS   .if_end@103
+   LDA   #$0D
+   JSR   random_in_range
+   CMP   COMBAT_STRENGTH
+   BCS   .if_end@103
+   JSR   dispatch_on_mode
+   LDY   #$01
+   LDA   (__local_player_attack__target),Y
+   ORA   #$40
+   STA   (__local_player_attack__target),Y
+   DEY
+   LDA   (__local_player_attack__target),Y
+   JSR   pos_to_colrow
+   STA   FONT_COL
+   STX   FONT_ROW
+   LDX   __local_player_attack__3
+   LDA   __local_player_attack__target
+   JSR   get_entity_fontchar
+   JSR   render_font_char
+   JMP   player_attack@tail0
+.if_end@103:
+.if_end@87:
+   JSR   dispatch_on_mode
+   JSR   scroll_status_line
+   LDA   #$14
+   JMP   display_message
 .if_else@90:
    ORA   #$00
-   BNE   .lb_skip@1
-   JMP   .if_end@87
-.lb_skip@1:
+   BEQ   .if_end@87
    LDA   COMBAT_STRENGTH
    CMP   #$0A
    BCS   .player_attack@jthread@0
@@ -1732,39 +1757,6 @@ player_attack:
    LDA   #$12
    JSR   display_message
    JMP   event_prng_check
-.if_end@97:
-   JSR   dispatch_on_mode
-   JSR   set_cursor_row21
-   LDA   #$10
-   JMP   display_message
-.if_else@88:
-   CMP   #$40
-   BCS   .if_end@103
-   LDA   #$0D
-   JSR   random_in_range
-   CMP   COMBAT_STRENGTH
-   BCS   .if_end@103
-   JSR   dispatch_on_mode
-   LDY   #$01
-   LDA   (__local_player_attack__target),Y
-   ORA   #$40
-   STA   (__local_player_attack__target),Y
-   DEY
-   LDA   (__local_player_attack__target),Y
-   JSR   pos_to_colrow
-   STA   FONT_COL
-   STX   FONT_ROW
-   LDX   __local_player_attack__3
-   LDA   __local_player_attack__target
-   JSR   get_entity_fontchar
-   JSR   render_font_char
-   JMP   player_attack@tail0
-.if_end@103:
-.if_end@87:
-   JSR   dispatch_on_mode
-   JSR   scroll_status_line
-   LDA   #$14
-   JMP   display_message
 
 player_attack@tail0:
    SUBROUTINE

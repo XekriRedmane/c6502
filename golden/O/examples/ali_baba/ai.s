@@ -1114,6 +1114,9 @@ shop_buy_handler:
    JSR   display_message
    LDA   #$3A
    RTS
+.loop@10_break:
+   LDA   #$3A
+   RTS
 .if_end@56:
    LDA   SHOP_PRICE
    LDX   SHOP_PRICE+1
@@ -1138,9 +1141,7 @@ shop_buy_handler:
    LDX   #$00
 .loop@10_start:
    CPX   #$05
-   BCC   .lb_skip@0
-   JMP   .loop@10_break
-.lb_skip@0:
+   BCS   .loop@10_break
    LDA   WEAPON_EFFECT_ADDRS,X
    STA   __local_shop_buy_handler__1
    LDA   __local_shop_buy_handler__4
@@ -1234,9 +1235,6 @@ shop_buy_handler:
 .if_end@57:
    INX
    JMP   .loop@10_start
-.loop@10_break:
-   LDA   #$3A
-   RTS
 
 REVERSE_DIR:
    DC.B  $03, $02, $01, $04, $03

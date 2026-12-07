@@ -398,9 +398,7 @@ f12:
    LDX   #$00
 .loop@0_start:
    CPX   #$02
-   BCC   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BCS   .loop@0_break
    LDA   #$FF
    STA   g1
    LDA   #$00
@@ -414,12 +412,47 @@ f12:
    CMP   #$02
    BEQ   .case@3
    CMP   #$03
-   BEQ   .case@4
-   CMP   #$04
    BNE   .lb_skip@0
-   JMP   .switch@1_break
+   JMP   .case@4
 .lb_skip@0:
-   JMP   .default@6
+   CMP   #$04
+   BEQ   .switch@1_break
+.default@6:
+   LDA   ga5+6
+   ORA   ga5+7
+   BEQ   .lnot_true@24
+   LDA   #$00
+   BEQ   .lnot_end@25
+.lnot_true@24:
+   LDA   #$01
+.lnot_end@25:
+   STA   z4
+   LDA   #$00
+   STA   z4+1
+.switch@1_break:
+   TXA
+   AND   #$07
+   CMP   #$03
+   BNE   .default@9
+   LDA   ga5+6
+   AND   ga5
+   STA   __local_f12__1
+   LDA   ga5+7
+   AND   ga5+1
+   ORA   __local_f12__1
+   BNE   .switch@7_break
+.default@9:
+.switch@7_break:
+.loop@0_continue:
+   INX
+   JMP   .loop@0_start
+.loop@0_break:
+   LDA   @5.s15
+   STA   __local_f12__0
+   LDY   #$00
+   LDA   (__local_f12__pp13),Y
+   SBC   __local_f12__0
+   RTS
 .case@2:
    LDA   g2
    LDY   g2+1
@@ -427,7 +460,7 @@ f12:
    STA   g2
    LDA   #$00
    STA   g2+1
-   JMP   .switch@1_break
+   BEQ   .switch@1_break
 .case@3:
    LDA   gs6+3
    STA   __local_f12__0
@@ -492,42 +525,6 @@ f12:
    STA   @5.s15+6
    STA   @5.s15+7
    JMP   .switch@1_break
-.default@6:
-   LDA   ga5+6
-   ORA   ga5+7
-   BEQ   .lnot_true@24
-   LDA   #$00
-   BEQ   .lnot_end@25
-.lnot_true@24:
-   LDA   #$01
-.lnot_end@25:
-   STA   z4
-   LDA   #$00
-   STA   z4+1
-.switch@1_break:
-   TXA
-   AND   #$07
-   CMP   #$03
-   BNE   .default@9
-   LDA   ga5+6
-   AND   ga5
-   STA   __local_f12__1
-   LDA   ga5+7
-   AND   ga5+1
-   ORA   __local_f12__1
-   BNE   .switch@7_break
-.default@9:
-.switch@7_break:
-.loop@0_continue:
-   INX
-   JMP   .loop@0_start
-.loop@0_break:
-   LDA   @5.s15
-   STA   __local_f12__0
-   LDY   #$00
-   LDA   (__local_f12__pp13),Y
-   SBC   __local_f12__0
-   RTS
 
 main:
    SUBROUTINE

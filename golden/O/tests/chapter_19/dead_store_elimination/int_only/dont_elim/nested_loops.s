@@ -45,14 +45,39 @@ target:
    STA   __local_target__1
 .loop@0_continue:
    LDA   __local_target__a_1
-   BPL   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
+   BMI   .loop@0_break
    ORA   __local_target__a_0
-   BNE   .lb_skip@2
-   JMP   .loop@0_break
-.lb_skip@2:
+   BEQ   .loop@0_break
    BNE   .loop@1_continue
+.target@rot@1:
+   ORA   __zpabi_target__b_0
+   BEQ   .loop@2_break
+   LDA   __zpabi_target__b_0
+   SEC
+   SBC   #$01
+   STA   __zpabi_target__b_0
+   BCS   .carry_inc@2
+   DEC   __zpabi_target__b_1
+.carry_inc@2:
+   LDA   #$0A
+   STA   __zpabi_target__c_0
+   LDA   #$00
+   STA   __zpabi_target__c_1
+.loop@2_continue:
+   LDA   __zpabi_target__b_1
+   BPL   .target@rot@1
+.loop@2_break:
+   LDA   __local_target__a_0
+   SEC
+   SBC   #$01
+   STA   __local_target__a_0
+   BCS   .loop@0_continue
+   DEC   __local_target__a_1
+   BCC   .loop@0_continue
+.loop@0_break:
+   LDX   #$00
+   TXA
+   RTS
 .target@rot@0:
    ORA   __zpabi_target__c_0
    BEQ   .loop@2_continue
@@ -85,37 +110,6 @@ target:
    LDA   __zpabi_target__c_1
    BPL   .target@rot@0
    BMI   .loop@2_continue
-.target@rot@1:
-   ORA   __zpabi_target__b_0
-   BEQ   .loop@2_break
-   LDA   __zpabi_target__b_0
-   SEC
-   SBC   #$01
-   STA   __zpabi_target__b_0
-   BCS   .carry_inc@2
-   DEC   __zpabi_target__b_1
-.carry_inc@2:
-   LDA   #$0A
-   STA   __zpabi_target__c_0
-   LDA   #$00
-   STA   __zpabi_target__c_1
-.loop@2_continue:
-   LDA   __zpabi_target__b_1
-   BPL   .target@rot@1
-.loop@2_break:
-   LDA   __local_target__a_0
-   SEC
-   SBC   #$01
-   STA   __local_target__a_0
-   BCC   .lb_skip@0
-   JMP   .loop@0_continue
-.lb_skip@0:
-   DEC   __local_target__a_1
-   JMP   .loop@0_continue
-.loop@0_break:
-   LDX   #$00
-   TXA
-   RTS
 
 main:
    SUBROUTINE

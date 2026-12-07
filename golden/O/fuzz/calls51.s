@@ -697,9 +697,74 @@ f0:
    BVC   .jcmp_novf@18
    EOR   #$80
 .jcmp_novf@18:
-   BMI   .lb_skip@1
-   JMP   .loop@1_break
-.lb_skip@1:
+   BMI   .f0@reach@0
+.loop@1_break:
+   LDA   g0
+   CLC
+   ADC   $C2
+   STA   g0
+   BCC   .carry_inc@4
+   INC   g0+1
+   BNE   .carry_inc@4
+   INC   g0+2
+   BNE   .carry_inc@4
+   INC   g0+3
+.carry_inc@4:
+   LDA   $C2
+   SEC
+   LDY   #$0C
+   SBC   (FP),Y
+   LDA   #$00
+   INY
+   SBC   (FP),Y
+   LDA   #$00
+   INY
+   SBC   (FP),Y
+   LDA   #$00
+   INY
+   SBC   (FP),Y
+   LDA   #$00
+   ROL
+   BEQ   .cmp_end@21
+   LDA   #$01
+.cmp_end@21:
+   CMP   #$01
+
+   ; epilogue
+   PHP
+   LDY   #$01
+   LDA   (FP),Y
+   STA   $C0
+   INY
+   LDA   (FP),Y
+   STA   $C1
+   INY
+   LDA   (FP),Y
+   STA   $C2
+   INY
+   LDA   (FP),Y
+   STA   $C3
+   INY
+   LDA   (FP),Y
+   STA   $C4
+   CLC
+   LDA   FP
+   ADC   #$16
+   STA   SSP
+   LDA   FP+1
+   ADC   #$00
+   STA   SSP+1
+   INY
+   LDA   (FP),Y
+   TAX
+   INY
+   LDA   (FP),Y
+   STA   FP+1
+   TXA
+   STA   FP
+   PLP
+   RTS
+.f0@reach@0:
    LDA   g1
    STA   $88
    STA   $86
@@ -772,72 +837,6 @@ f0:
 .lb_skip@0:
    INC   $C0
    JMP   .loop@1_start
-.loop@1_break:
-   LDA   g0
-   CLC
-   ADC   $C2
-   STA   g0
-   BCC   .carry_inc@4
-   INC   g0+1
-   BNE   .carry_inc@4
-   INC   g0+2
-   BNE   .carry_inc@4
-   INC   g0+3
-.carry_inc@4:
-   LDA   $C2
-   SEC
-   LDY   #$0C
-   SBC   (FP),Y
-   LDA   #$00
-   INY
-   SBC   (FP),Y
-   LDA   #$00
-   INY
-   SBC   (FP),Y
-   LDA   #$00
-   INY
-   SBC   (FP),Y
-   LDA   #$00
-   ROL
-   BEQ   .cmp_end@21
-   LDA   #$01
-.cmp_end@21:
-   CMP   #$01
-
-   ; epilogue
-   PHP
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   INY
-   LDA   (FP),Y
-   STA   $C2
-   INY
-   LDA   (FP),Y
-   STA   $C3
-   INY
-   LDA   (FP),Y
-   STA   $C4
-   CLC
-   LDA   FP
-   ADC   #$16
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLP
-   RTS
 
 main:
    SUBROUTINE

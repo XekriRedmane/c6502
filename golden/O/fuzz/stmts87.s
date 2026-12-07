@@ -268,6 +268,9 @@ f11:
    BEQ   .lnot_true@14
    LDA   #$00
    BEQ   .lnot_end@15
+.loop@0_break:
+   LDA   #$00
+   RTS
 .lnot_true@14:
    LDA   #$01
 .lnot_end@15:
@@ -325,9 +328,7 @@ f11:
    ADC   #$01
    STA   __local_f11__4
    CPX   #$01
-   BCC   .lb_skip@0
-   JMP   .loop@0_break
-.lb_skip@0:
+   BCS   .loop@0_break
    LDA   __zpabi_f11__p14_1
    LSR
    LDA   __zpabi_f11__p14_0
@@ -469,9 +470,6 @@ f11:
 .switch@2_break:
    LDX   __local_f11__4
    JMP   .loop@0_continue
-.loop@0_break:
-   LDA   #$00
-   RTS
 
 main:
    SUBROUTINE

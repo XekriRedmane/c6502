@@ -27,6 +27,7 @@
 #include "passes/outline_runs.h"
 #include "passes/peephole_fixedpoint.h"
 #include "passes/promote_loop_carried_to_a.h"
+#include "passes/reach_layout.h"
 #include "passes/redundant_compare.h"
 #include "passes/ret_slot_coalescing.h"
 #include "passes/rotate_loop_test.h"
@@ -89,6 +90,8 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("nz_returns");
   prog = apply_nz_returns(std::move(prog), nz, args.noreturn);
   prog = apply_tests_after_nz_calls(std::move(prog), ctx);
+  pass_order::ran("reach_layout");
+  prog = apply_reach_layout(std::move(prog));
   pass_order::ran("long_branches");
   prog = expand_long_branches(std::move(prog));
   pass_order::ran("short_jumps");

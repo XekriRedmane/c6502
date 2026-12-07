@@ -801,14 +801,13 @@ test_subtract_different_index_types:
 .carry_inc@10:
    LDA   __local_test_subtract_different_index_types__9
    CMP   __local_test_subtract_different_index_types__9
-   BEQ   .lb_skip@2
-   JMP   .and_false@18
-.lb_skip@2:
+   BNE   .and_false@18
    LDA   __local_test_subtract_different_index_types__8
    CMP   __local_test_subtract_different_index_types__8
-   BEQ   .lb_skip@1
-   JMP   .and_false@18
-.lb_skip@1:
+   BEQ   .test_subtract_different_index_types@reach@0
+.and_false@18:
+   JMP   test_add_different_index_types@tail1
+.test_subtract_different_index_types@reach@0:
    LDA   __local_test_subtract_different_index_types__9
    CMP   __local_test_subtract_different_index_types__9
    BNE   .and_false@18
@@ -860,10 +859,10 @@ test_subtract_different_index_types:
    LDA   __local_test_subtract_different_index_types__6
    BNE   .and_false@18
    LDA   __local_test_subtract_different_index_types__7
-   BNE   .and_false@18
+   BEQ   .lb_skip@1
+   JMP   .and_false@18
+.lb_skip@1:
    JMP   test_add_pointer_to_int@tail0
-.and_false@18:
-   JMP   test_add_different_index_types@tail1
 
 test_subtract_complex_expressions:
    SUBROUTINE

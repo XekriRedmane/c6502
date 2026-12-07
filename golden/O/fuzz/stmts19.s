@@ -304,13 +304,58 @@ f9:
    JSR   f9@run6
    LDA   HARGS+6
    ORA   HARGS+7
-   BNE   .lb_skip@0
-   JMP   .if_else@1
-.lb_skip@0:
+   BEQ   .if_else@1
    LDA   ga6+5
    BMI   .sx_neg@16
    LDA   #$00
    BEQ   .sx_done@17
+.if_else@1:
+   LDY   #$00
+   LDA   (__zpabi_f9__pp12_0),Y
+   STA   __zpabi_mix__v_0
+   INY
+   LDA   (__zpabi_f9__pp12_0),Y
+   SEC
+   SBC   #$80
+   STA   __zpabi_mix__v_1
+   INY
+   LDA   (__zpabi_f9__pp12_0),Y
+   SBC   #$00
+   STA   __zpabi_mix__v_2
+   INY
+   LDA   (__zpabi_f9__pp12_0),Y
+   SBC   #$00
+   JSR   fin0@run0
+   LDA   ga6+3
+   BMI   .sx_neg@25
+   LDA   #$00
+   BEQ   .sx_done@26
+.sx_neg@25:
+   LDA   #$FF
+.sx_done@26:
+   STA   __local_f9__4
+   STA   __local_f9__3
+   LDA   gs7+8
+   STA   __local_f9__2
+   LDA   gs7+9
+   STA   __local_f9__1
+   LDA   gs7+10
+   STA   __local_f9__0
+   LDA   gs7+11
+   STA   __local_f9__l14
+   LDA   ga6+2
+   AND   __local_f9__2
+   STA   HARGS+8
+   LDA   ga6+3
+   AND   __local_f9__1
+   STA   HARGS+9
+   LDA   __local_f9__4
+   AND   __local_f9__0
+   STA   HARGS+10
+   LDA   __local_f9__3
+   AND   __local_f9__l14
+   STA   HARGS+11
+   RTS
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
@@ -398,53 +443,6 @@ f9:
    STY   HARGS+10
    STA   HARGS+11
    RTS
-.if_else@1:
-   LDY   #$00
-   LDA   (__zpabi_f9__pp12_0),Y
-   STA   __zpabi_mix__v_0
-   INY
-   LDA   (__zpabi_f9__pp12_0),Y
-   SEC
-   SBC   #$80
-   STA   __zpabi_mix__v_1
-   INY
-   LDA   (__zpabi_f9__pp12_0),Y
-   SBC   #$00
-   STA   __zpabi_mix__v_2
-   INY
-   LDA   (__zpabi_f9__pp12_0),Y
-   SBC   #$00
-   JSR   fin0@run0
-   LDA   ga6+3
-   BMI   .sx_neg@25
-   LDA   #$00
-   BEQ   .sx_done@26
-.sx_neg@25:
-   LDA   #$FF
-.sx_done@26:
-   STA   __local_f9__4
-   STA   __local_f9__3
-   LDA   gs7+8
-   STA   __local_f9__2
-   LDA   gs7+9
-   STA   __local_f9__1
-   LDA   gs7+10
-   STA   __local_f9__0
-   LDA   gs7+11
-   STA   __local_f9__l14
-   LDA   ga6+2
-   AND   __local_f9__2
-   STA   HARGS+8
-   LDA   ga6+3
-   AND   __local_f9__1
-   STA   HARGS+9
-   LDA   __local_f9__4
-   AND   __local_f9__0
-   STA   HARGS+10
-   LDA   __local_f9__3
-   AND   __local_f9__l14
-   STA   HARGS+11
-   RTS
 
 f9@run6:
    SUBROUTINE
@@ -470,9 +468,58 @@ f17:
 .loop@5_start:
    LDA   __local_f17__i21
    CMP   #$02
-   BCC   .lb_skip@2
-   JMP   .loop@5_break
-.lb_skip@2:
+   BCC   .f17@reach@0
+.loop@5_break:
+   INC   __local_f17__w20
+   BEQ   .loop@4_start
+   LDA   z3+3
+   LSR
+   STA   __local_f17__w20
+   LDA   z3+2
+   ROR
+   STA   __local_f17__i21
+   LDA   z3+1
+   ROR
+   STA   __local_f17__3
+   LDA   z3
+   ROR
+   LSR   __local_f17__w20
+   ROR   __local_f17__i21
+   ROR   __local_f17__3
+   ROR
+   STA   __local_f17__2
+   LDA   g2
+   EOR   #$FF
+   TAY
+   JSR   f17@run7
+   LDA   __local_f17__2
+   LDX   __local_f17__3
+   JSR   f9
+   LDA   gs7+8
+   EOR   #$03
+   STA   gs7+8
+   AND   #$07
+   CMP   #$02
+   LDA   gs7+9
+   STA   __local_f17__2
+   LDA   gs7+10
+   STA   __local_f17__1
+   LDA   gs7+11
+   STA   __local_f17__0
+   LDA   gs7+8
+   ORA   __local_f17__2
+   ORA   __local_f17__1
+   ORA   __local_f17__0
+   BEQ   .cond_else@4
+   LDX   g1
+   BPL   .cond_end@5
+   BMI   .cond_end@5
+.cond_else@4:
+   LDX   ga6+6
+.cond_end@5:
+   TXA
+   RTS
+.f17@reach@0:
    LDA   z5
    ORA   z5+1
    ORA   z5+2
@@ -578,58 +625,6 @@ f17:
 .carry_inc@0:
    INC   __local_f17__i21
    JMP   .loop@5_start
-.loop@5_break:
-   INC   __local_f17__w20
-   BNE   .lb_skip@1
-   JMP   .loop@4_start
-.lb_skip@1:
-   LDA   z3+3
-   LSR
-   STA   __local_f17__w20
-   LDA   z3+2
-   ROR
-   STA   __local_f17__i21
-   LDA   z3+1
-   ROR
-   STA   __local_f17__3
-   LDA   z3
-   ROR
-   LSR   __local_f17__w20
-   ROR   __local_f17__i21
-   ROR   __local_f17__3
-   ROR
-   STA   __local_f17__2
-   LDA   g2
-   EOR   #$FF
-   TAY
-   JSR   f17@run7
-   LDA   __local_f17__2
-   LDX   __local_f17__3
-   JSR   f9
-   LDA   gs7+8
-   EOR   #$03
-   STA   gs7+8
-   AND   #$07
-   CMP   #$02
-   LDA   gs7+9
-   STA   __local_f17__2
-   LDA   gs7+10
-   STA   __local_f17__1
-   LDA   gs7+11
-   STA   __local_f17__0
-   LDA   gs7+8
-   ORA   __local_f17__2
-   ORA   __local_f17__1
-   ORA   __local_f17__0
-   BEQ   .cond_else@4
-   LDX   g1
-   BPL   .cond_end@5
-   BMI   .cond_end@5
-.cond_else@4:
-   LDX   ga6+6
-.cond_end@5:
-   TXA
-   RTS
 
 f17@run7:
    SUBROUTINE

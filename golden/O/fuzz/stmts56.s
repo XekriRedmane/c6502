@@ -481,9 +481,7 @@ f26:
    ADC   #$01
    STA   __local_f26__2
    CPX   #$04
-   BCC   .lb_skip@0
-   JMP   .loop@20_break
-.lb_skip@0:
+   BCS   .loop@20_break
    INC   __local_f26__p27
    LDA   __local_f26__p27
    CMP   #$01
@@ -495,6 +493,9 @@ f26:
    BNE   .cmp_true@22
    LDA   #$00
    BEQ   .cmp_end@23
+.loop@20_break:
+   LDA   gs7+3
+   RTS
 .cmp_true@22:
    LDA   #$01
 .cmp_end@23:
@@ -574,9 +575,6 @@ f26:
 .if_end@4:
    LDX   __local_f26__2
    JMP   .loop@20_continue
-.loop@20_break:
-   LDA   gs7+3
-   RTS
 
 main:
    SUBROUTINE

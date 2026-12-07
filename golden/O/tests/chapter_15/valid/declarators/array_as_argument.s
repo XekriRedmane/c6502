@@ -206,6 +206,23 @@ main:
    LDX   #$00
    LDA   #$03
    RTS
+.loop@2_break:
+   INC   __local_main__6
+   BNE   .inc_done@2
+   INC   __local_main__i_1
+.inc_done@2:
+   LDA   __local_main__expected.1.iv0_0
+   CLC
+   ADC   #$FF
+   STA   __local_main__expected.1.iv0_0
+   LDA   __local_main__expected.1.iv0_1
+   ADC   #$FF
+   STA   __local_main__expected.1.iv0_1
+   JMP   .loop@1_start
+.loop@1_break:
+   LDX   #$00
+   TXA
+   RTS
 .if_end@4:
    LDA   #$00
    STA   __local_main__6
@@ -222,9 +239,7 @@ main:
    BVC   .jcmp_novf@4
    EOR   #$80
 .jcmp_novf@4:
-   BMI   .lb_skip@0
-   JMP   .loop@1_break
-.lb_skip@0:
+   BPL   .loop@1_break
    LDA   #>__local_main__nested_arr
    STA   __local_main__5
    LDA   __local_main__6
@@ -292,20 +307,3 @@ main:
    BNE   .loop@2_start
    INX
    JMP   .loop@2_start
-.loop@2_break:
-   INC   __local_main__6
-   BNE   .inc_done@2
-   INC   __local_main__i_1
-.inc_done@2:
-   LDA   __local_main__expected.1.iv0_0
-   CLC
-   ADC   #$FF
-   STA   __local_main__expected.1.iv0_0
-   LDA   __local_main__expected.1.iv0_1
-   ADC   #$FF
-   STA   __local_main__expected.1.iv0_1
-   JMP   .loop@1_start
-.loop@1_break:
-   LDX   #$00
-   TXA
-   RTS

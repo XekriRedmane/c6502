@@ -264,9 +264,7 @@ f10:
 .loop@0_start:
    LDA   __local_f10__i14
    CMP   #$03
-   BCC   .lb_skip@0
-   JMP   .vthread@0
-.lb_skip@0:
+   BCS   .vthread@0
    LDY   #$00
    LDA   (gp9),Y
    STA   HARGS
@@ -292,6 +290,16 @@ f10:
    LDX   gs8+1
    LDY   gs8+2
    JMP   .cond_end@1
+.vthread@0:
+   LDA   #$7F
+   CLC
+   ADC   g2
+   STA   __local_f10__0
+   LDA   #$00
+   ADC   g2+1
+   TAX
+   LDA   __local_f10__0
+   RTS
 .cond_else@0:
    LDX   z5
    LDY   z5+1
@@ -397,16 +405,6 @@ f10:
 .loop@0_continue:
    INC   __local_f10__i14
    JMP   .loop@0_start
-.vthread@0:
-   LDA   #$7F
-   CLC
-   ADC   g2
-   STA   __local_f10__0
-   LDA   #$00
-   ADC   g2+1
-   TAX
-   LDA   __local_f10__0
-   RTS
 
 main:
    SUBROUTINE

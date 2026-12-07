@@ -169,9 +169,10 @@ set_doubles:
    SBC   __zpabi_set_doubles__n_2
    LDA   __local_set_doubles__i_3
    SBC   __zpabi_set_doubles__n_3
-   BCC   .lb_skip@3
-   JMP   .loop@0_break
-.lb_skip@3:
+   BCC   .set_doubles@reach@0
+.loop@0_break:
+   RTS
+.set_doubles@reach@0:
    LDA   __local_set_doubles__i_0
    ASL
    STA   __local_set_doubles__2
@@ -226,8 +227,6 @@ set_doubles:
 .lb_skip@0:
    INC   __local_set_doubles__i_3
    JMP   .loop@0_start
-.loop@0_break:
-   RTS
 
 return_dbl_ptr_as_void_ptr:
    SUBROUTINE

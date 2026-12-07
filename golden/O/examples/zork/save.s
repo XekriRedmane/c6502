@@ -381,15 +381,14 @@ instr_restore:
 
    JSR   instr_save@run1
    JSR   read_next_sector
-   BCC   .lb_skip@1
-   JMP   .instr_restore@fail
-.lb_skip@1:
+   BCC   .instr_restore@reach@0
+.instr_restore@fail:
+   JMP   instr_save@tail1
+.instr_restore@reach@0:
    LDY   #$00
    LDA   (Z_HEADER_ADDR),Y
    CMP   BUFF_AREA
-   BEQ   .lb_skip@0
-   JMP   .instr_restore@fail
-.lb_skip@0:
+   BNE   .instr_restore@fail
    LDY   #$11
    LDA   (Z_HEADER_ADDR),Y
    STA   __local_instr_restore__1
@@ -440,7 +439,9 @@ instr_restore:
    STA   __local_instr_restore__pages
 .loop@3_start:
    JSR   inc_sector_and_read
-   BCS   .instr_restore@fail
+   BCC   .lb_skip@0
+   JMP   .instr_restore@fail
+.lb_skip@0:
    INC   disk_buffer+1
    DEC   __local_instr_restore__pages
    BNE   .loop@3_start
@@ -448,5 +449,3 @@ instr_restore:
    LDY   #$11
    STA   (Z_HEADER_ADDR),Y
    JMP   instr_save@tail0
-.instr_restore@fail:
-   JMP   instr_save@tail1

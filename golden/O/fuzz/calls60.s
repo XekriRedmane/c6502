@@ -206,35 +206,11 @@ f2:
    BVC   .jcmp_novf@2
    EOR   #$80
 .jcmp_novf@2:
-   BMI   .lb_skip@1
-   JMP   .loop@1_break
-.lb_skip@1:
+   BPL   .loop@1_break
    LDA   g1+1
    BMI   .sx_neg@3
    LDA   #$00
    BEQ   .sx_done@4
-.sx_neg@3:
-   LDA   #$FF
-.sx_done@4:
-   STA   __local_f2__1
-   STA   __local_f2__0
-   LDA   g0
-   AND   g1
-   STA   __zpabi_f4__p0_0
-   LDA   g0+1
-   AND   g1+1
-   STA   __zpabi_f4__p0_1
-   LDA   g0+2
-   AND   __local_f2__1
-   STA   __zpabi_f4__p0_2
-   LDA   g0+3
-   AND   __local_f2__0
-   STA   __zpabi_f4__p0_3
-   JSR   f4
-   LDA   __local_f2__it_1
-   BMI   .sx_neg@5
-   LDA   #$00
-   BEQ   .sx_done@6
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
@@ -267,9 +243,7 @@ f2:
    ADC   __local_f2__0
    STA   __local_f2__l1_3
    INC   __local_f2__it_0
-   BEQ   .lb_skip@0
-   JMP   .loop@1_start
-.lb_skip@0:
+   BNE   .loop@1_start
    INC   __local_f2__it_1
    JMP   .loop@1_start
 .loop@1_break:
@@ -287,6 +261,30 @@ f2:
 .cmp_end@7:
    CMP   #$01
    RTS
+.sx_neg@3:
+   LDA   #$FF
+.sx_done@4:
+   STA   __local_f2__1
+   STA   __local_f2__0
+   LDA   g0
+   AND   g1
+   STA   __zpabi_f4__p0_0
+   LDA   g0+1
+   AND   g1+1
+   STA   __zpabi_f4__p0_1
+   LDA   g0+2
+   AND   __local_f2__1
+   STA   __zpabi_f4__p0_2
+   LDA   g0+3
+   AND   __local_f2__0
+   STA   __zpabi_f4__p0_3
+   JSR   f4
+   LDA   __local_f2__it_1
+   BPL   .lb_skip@0
+   JMP   .sx_neg@5
+.lb_skip@0:
+   LDA   #$00
+   JMP   .sx_done@6
 
 f1:
    SUBROUTINE

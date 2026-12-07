@@ -22,6 +22,7 @@
 #include "passes/long_branches.h"
 #include "passes/nz_return.h"
 #include "passes/outline_runs.h"
+#include "passes/reach_layout.h"
 #include "passes/registry_control_flow.h"
 #include "passes/ret_slot_coalescing.h"
 #include "passes/shared_tails.h"
@@ -271,6 +272,69 @@ TEST_CASE("expand_long_branches expands a branch out of reach") {
   SUBCASE("a branch out of the function is an internal error") {
     CHECK_THROWS_AS(expand_long_branches(function(R"(Branch(EQ "other"))")),
                     c6502::InternalError);
+  }
+}
+
+TEST_CASE("reach_layout moves code that only jumps reach out of a branch's way") {
+  // Each store of a constant is `LDA #1; STA x`, 5 bytes.
+  const auto stores = [](int n) {
+    std::string out;
+    for (int k = 0; k < n; ++k) {
+      out += R"(Mov(Imm(1) Data("x" 0) false) )";
+    }
+    return out;
+  };
+  SUBCASE("a run between a branch and its target goes to the end") {
+    // `BEQ .far` is 152 bytes short of `.far` with the 151 bytes of
+    // `.body` in the way.
+    const auto in = function(R"(Branch(EQ ".far") Branch(NE ".body") Return(false false false)
+      Label(".body") )" + stores(30) + R"(Return(false false false)
+      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false))");
+    const auto want = function(R"(Branch(EQ ".far") Branch(NE ".body") Return(false false false)
+      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false)
+      Label(".body") )" + stores(30) + R"(Return(false false false))");
+    CHECK(dump(apply_reach_layout(in)) == dump(want));
+    CHECK(dump(expand_long_branches(want)) == dump(want));
+  }
+  SUBCASE("the jump to the code after a moved run goes") {
+    const auto in = function(R"(Branch(EQ ".far") Branch(NE ".body") Jump(".next" [])
+      Label(".body") )" + stores(30) + R"(Return(false false false)
+      Label(".next") Mov(Imm(2) Data("x" 0) false) Label(".far") Return(false false false))");
+    const auto want = function(R"(Branch(EQ ".far") Branch(NE ".body")
+      Label(".next") Mov(Imm(2) Data("x" 0) false) Label(".far") Return(false false false)
+      Label(".body") )" + stores(30) + R"(Return(false false false))");
+    CHECK(dump(apply_reach_layout(in)) == dump(want));
+  }
+  SUBCASE("the run at a branch's target comes in after the branch") {
+    // The 151 bytes that `BNE` skips can't move, since the branch falls
+    // into them, so `.far` comes in after the branch, which becomes a
+    // `BEQ` to the code it fell into.
+    const auto in = function(R"(Branch(NE ".far") )" + stores(30) + R"(Return(false false false)
+      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false))");
+    const auto want = function(R"(Branch(EQ ".f@reach@0")
+      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false)
+      Label(".f@reach@0") )" + stores(30) + R"(Return(false false false))");
+    CHECK(dump(apply_reach_layout(in)) == dump(want));
+  }
+  SUBCASE("a tail-call stub at the target stays") {
+    // `apply_short_jumps` sends the expanded branch's `JMP` to `f` and
+    // drops the stub, which costs as much as pulling the stub in.
+    const auto in = function(R"(Branch(CS ".default") )" + stores(30) + R"(Return(false false false)
+      Label(".default") Jump("internal_error" []))");
+    CHECK(dump(apply_reach_layout(in)) == dump(in));
+  }
+  SUBCASE("code that falls into the target stays") {
+    const auto in = function(R"(Branch(EQ ".far") Branch(NE ".body") Return(false false false)
+      Label(".body") )" + stores(30) + R"(Label(".far") Return(false false false))");
+    CHECK(dump(apply_reach_layout(in)) == dump(in));
+  }
+  SUBCASE("a run whose own branch the move puts out of reach stays") {
+    // Moved to the end, `.body` would bring `BEQ .far` within reach and
+    // put its `BNE .top` out of reach.
+    const auto in = function(R"(Label(".top") Branch(EQ ".far") Return(false false false)
+      Label(".body") )" + stores(24) + R"(Branch(NE ".top") Return(false false false)
+      Label(".mid") )" + stores(2) + R"(Label(".far") Return(false false false))");
+    CHECK(dump(apply_reach_layout(in)) == dump(in));
   }
 }
 

@@ -38,13 +38,13 @@ bool f1(register int p0) {
     g1 += l2;
     return ((signed char)(((l0) || (l2))));
 }
-static unsigned long f0(const char *ps [[c6502::inline_string]]) {
+static unsigned long f0(const char *ps [[c6502::inline_string(self_contained)]]) {
     int l0 = g1;
     int l1 = g1;
     unsigned char l2 = ((((g1) == (l0))) & (((l1) != (g1))));
     long l3 = l1;
     register unsigned char ry = (unsigned char)(l0);
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     int box2 = (int)(l0);
     if (f2(&box2)) l1 += 3; else l1 ^= 5;
     l1 += box2;

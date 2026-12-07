@@ -267,7 +267,7 @@ f2:
    LDA   __zpabi_f4__p1_0
    STA   __local_f2__l0_0
    LDY   #$00
-   BEQ   .loop@1_start
+   BEQ   .loop@2_start
 .f2@rot@0:
    LDA   __local_f2__l0_0
    CLC
@@ -281,9 +281,9 @@ f2:
    INC   __local_f2__l0_3
 .carry_inc@0:
    INY
-   BNE   .loop@1_start
+   BNE   .loop@2_start
    INC   __local_f2__ps_1
-.loop@1_start:
+.loop@2_start:
    LDA   (__local_f2__q),Y
    STA   __local_f2__0
    BNE   .f2@rot@0
@@ -685,7 +685,7 @@ f0:
    STA   __local_f0__4
    STA   __local_f0__3
    LDY   #$00
-   BEQ   .loop@2_start
+   BEQ   .loop@3_start
 .f0@rot@1:
    LDA   __local_f0__l0_0
    CLC
@@ -699,9 +699,9 @@ f0:
    INC   __local_f0__l0_3
 .carry_inc@1:
    INC   __local_f0__q
-   BNE   .loop@2_start
+   BNE   .loop@3_start
    INC   __local_f0__ps_1
-.loop@2_start:
+.loop@3_start:
    LDA   (__local_f0__q),Y
    STA   __local_f0__0
    BNE   .f0@rot@1

@@ -52,7 +52,7 @@ static bool f1(int * pp, unsigned long p0, const char *ps [[c6502::inline_string
     int l2 = ((((unsigned long)(g0))) | (((1000) - (g0))));
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((unsigned char)(l2)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((g0) * ((*pp)))) << ((((1) * (0))) & 7));
 }
 bool f0(signed char p0, unsigned int p1, signed char p2) {

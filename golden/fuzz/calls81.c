@@ -22,6 +22,7 @@ struct s5 f5(int p0, int p1, int p2, unsigned char py) {
     signed char l2 = ((p1) ^ (((p2) | (l1))));
     unsigned char l3 = ((((g1) / ((l1) | 1))) << ((g0) & 7));
     *pp += (int)((!0));
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((p2) | (p0))) >= (1000));
 }
 struct s2 f3(const char *ps [[c6502::inline_string]], unsigned char p0, unsigned int p1) {

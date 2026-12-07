@@ -53,7 +53,7 @@ signed char f1(int * pp, unsigned long p0, unsigned long p1) {
 }
 struct s5 f0(const char *ps [[c6502::inline_string]]) {
     int l0 = g0;
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     int box2 = (int)(l0);
     l0 ^= f2("ab cd ef gh", &box2);
     l0 += box2;

@@ -30,7 +30,7 @@ int f0(const char *ps [[c6502::inline_string]], register int p0, unsigned long p
     _BitInt(33) l0 = ((p2) & (((_BitInt(44))(g0))));
     unsigned long l1 = 1000;
     long l2 = (-((p1) == (p1)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return (!((p0) | (g0)));
 }
 int main(void) {

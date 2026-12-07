@@ -20,7 +20,7 @@ struct s2 f0(const char *ps [[c6502::inline_string]], long p0, int p1, unsigned 
     long l0 = p1;
     long l1 = l0;
     register unsigned char ry = (unsigned char)(l0);
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     int box1 = (int)(l0);
     for (int it = 0; it < 3; it++) l0 += (f1(&box1, ((l0) - (7)))) + it;
     l0 += box1;

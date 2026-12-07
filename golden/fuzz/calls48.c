@@ -22,13 +22,13 @@ signed char f4(register unsigned int p0, unsigned char py) {
     l0 += py + (g0);
     return ((((l2) >= (255))) + (((l1) / ((p0) | 1))));
 }
-struct s1 f3(register unsigned char p0, unsigned int p1, register unsigned char p2, signed char p3, int * pp, unsigned char py, const char *ps [[c6502::inline_string]]) {
+struct s1 f3(register unsigned char p0, unsigned int p1, register unsigned char p2, signed char p3, int * pp, unsigned char py, const char *ps [[c6502::inline_string(self_contained)]]) {
     int l0 = ((((1000) * (p3))) - (((g0) > (p1))));
     unsigned int l1 = ((p2) / ((((l0) < (p3))) | 1));
     unsigned long l2 = p1;
     *pp += (int)((-l0));
     l0 += py + (l2);
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     for (int it = 0; it < 3; it++) l2 += (f4(((0) <= (p1)), ((100) >= (7)))) + it;
     g0 += l2;
     struct s1 r;

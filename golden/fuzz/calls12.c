@@ -21,7 +21,7 @@ unsigned char f4(unsigned char py, const char *ps [[c6502::inline_string]]) {
     long l2 = 7;
     unsigned long l3 = l2;
     l0 += py + (l3);
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((l0) << ((g0) & 7))) && (((l1) >> ((g1) & 7))));
 }
 bool f3(signed char p0, unsigned char py) {

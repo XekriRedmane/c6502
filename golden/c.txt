@@ -15364,10 +15364,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 0ff8d9290366f6e0021ffb5eb32bb00376c8e4bca064fb262d271d75686e829d 11572
-file prog_t sha256 be7356622dd5365aca00abf21ff0fbaf251bee83c6fb83982a47d42e2db49478 12676
+file prog sha256 6b883540db08a7136f1d2f63d44866688469a158c871da2c6e78cb03426daaea 11780
+file prog_t sha256 170553894b8856460ca6909a283cd6d3bd83efd29cc8681c1c80603317239da5 12880
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 8b431e8607a0d9cdd7facc6c5e051052d6a742133e171c782ea8bcd4c52d9bc2 78732
+file unit.o sha256 2bb59b50867b2b0fdbf4b2236c75bb55d70321dc5eb3d6edc5982748940070e1 80516
 end
 job golden/fuzz/calls1.c
 run ["c6502", "golden/fuzz/calls1.c", "-c", "-o", "unit.o"]
@@ -15377,10 +15377,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 2bc04f67c997ae0b138bd6a0e4caa86dbe9a443038064a40fec3d92a445f08ff 6748
-file prog_t sha256 79659de658a8c41dfee1034b088c56f6d9fcea0863f8415d9a6304c0a3d38340 8244
+file prog sha256 b60a472f7f90c145abf381d6c3e925ee322890256d537db1a634f49878807d08 6684
+file prog_t sha256 d68ddad0af77496bcb17a79acd2364658c23dee8591b4d0f3e7ca89dbc4c9435 8180
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 43cbc2006902eeee67952f95f8ade89649a533ba81f9397127d4fac556720488 43592
+file unit.o sha256 0661d320e261ddaaa535ff40c5449ded7785b493c167fb097fe9e43d7f8ceba2 42856
 end
 job golden/fuzz/calls2.c
 run ["c6502", "golden/fuzz/calls2.c", "-c", "-o", "unit.o"]
@@ -15390,10 +15390,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 2b0c566f54f4174575d02783eacd96592c3a0c1861e7bc1c94082596058a528d 5692
-file prog_t sha256 a2efe094d8de6d9e5833c01eebbc3b8532abc4ab1102686ca98513dc9045d893 7188
+file prog sha256 82d1be2326bbf8fd1514de3617ae5673319c638eb5de388fab37d57f89379920 5660
+file prog_t sha256 3da3b023158abce944af5b78a572749b06556cb38f374d3e5808aefd6c069b1a 7156
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f8c01db9375f5913ce0bc5edddce6c938be11d789c217d745f9adcf88f3309d8 34408
+file unit.o sha256 4c89718ee4ba0a0061d94d7549b5585cfe685fc13c2128f5f01ab2d78ce117b0 34040
 end
 job golden/fuzz/calls3.c
 run ["c6502", "golden/fuzz/calls3.c", "-c", "-o", "unit.o"]
@@ -15429,10 +15429,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 11ba8f2a73b5407fcd36e3de16d8c35b6e0f4472de6cc06a2736c75ca193fdec 9416
-file prog_t sha256 530a39dbdc667ef44cb831175c21869f5d179890e778546fecb332c5fa5faa3b 10432
+file prog sha256 54962c10a42d29305160db0aeaf05cdab2f04b4b511229c313bb65706dcb4e1d 9384
+file prog_t sha256 21fb65a01e03f64d04c0d350fec4a2d9c76144e352bfd267c9c096c016723123 10400
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d008244e022b7e53002ff7f5d2e0288788e8755717f15b8835c91b6a37abcfec 63388
+file unit.o sha256 ca8e999ab07184b02eaa812ed9386a3640636aed1d6a762f9d52bfd3bd466ee5 63020
 end
 job golden/fuzz/calls6.c
 run ["c6502", "golden/fuzz/calls6.c", "-c", "-o", "unit.o"]
@@ -15442,10 +15442,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 20eab2e3324efb5080df917f5dc397fa87cb0358d37522b895d74e35590d0787 9636
-file prog_t sha256 d4c9a880e3060283097f83d922991815c2e1a4b063401ea787222c3252073579 10344
+file prog sha256 8d3371238bc40212141928eb4a235820cc98bb13c37610809c6efdc98cb78b73 10172
+file prog_t sha256 e97d53863d1c2a7f958693603952ebfaeed0f15a1f1770d0a5fcead49c7f3792 10876
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 26bd6154ff30304a816ccd29e041deebc903e7feb8423cf0dca410942c970ae5 59412
+file unit.o sha256 fbceaa9ac7967b5ea1bd17c63b7b01dc622f73d2dbefdc11b98f3f05092a45d4 63848
 end
 job golden/fuzz/calls7.c
 run ["c6502", "golden/fuzz/calls7.c", "-c", "-o", "unit.o"]
@@ -15454,11 +15454,11 @@ write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b959879
 run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 0
-file prog sha256 bab37c06037c2bdba7968d0ca91a24600399ebfea2626a5bd1b5a65d7382f85a 14640
-file prog_t sha256 ac3cad2477118a4bf23ca6cb69d8af8c7eed35baf3f7bd54828a3b783eb4195f 14824
+status 1
+stderr "c6502: link error: section .text runs past the end of region rom by 122 bytes\n"
+file prog sha256 9109e25e1c229e53470c03f82f0ecfdafcc762732e72587767ae6e2fd8c5accb 14932
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 23e76dbaaa11348ea92178a7ea0924e2bed1ab7c7e55f55442dd0287f60dfc52 102092
+file unit.o sha256 c4da1511c338147cea3ab402f33abc6c8958cb3e505ae8e69f066d7533381ffd 104020
 end
 job golden/fuzz/calls8.c
 run ["c6502", "golden/fuzz/calls8.c", "-c", "-o", "unit.o"]
@@ -15494,10 +15494,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 10542ca838d0ebcc31a24374436ea6a523b6c5c83613c873c448751c5e3742ee 10796
-file prog_t sha256 3aee3a8daab0996ff35c65c7f88205395d76017e8e5bfa41ab2a34434ffd65ed 11544
+file prog sha256 cf36d1e5a1e6453af7cdf3ce88d4b760dc80c5ab2049410e2fb61e0bb61b695d 11028
+file prog_t sha256 f64f4ac1894bc4aefeda1e7701224f42af5c193b1c04da484153f053546dc1c2 11776
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 05b86fe7cd9c97bd4d5e5db93efdc45ec78f4757a77cace2d316de8b4410f87b 75880
+file unit.o sha256 1b76c18efc4095ee92697bdd261a5dea723b8e92d845d83e70e938cba0195aa8 77724
 end
 job golden/fuzz/calls11.c
 run ["c6502", "golden/fuzz/calls11.c", "-c", "-o", "unit.o"]
@@ -15507,10 +15507,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .text runs past the end of region rom by 186 bytes\n"
-file prog sha256 e5382665d6f225d990397b66e43e5d92136e3b5fccbd32f78df58291a5686f51 14864
+stderr "c6502: link error: section .text runs past the end of region rom by 122 bytes\n"
+file prog sha256 48957ebf784cecd9b0927cc983b8da01e339bb4d818416aabe6967c8017380f1 14800
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 58a56bb6413c84deae44f81447bda546c033cf00d10663e719e70265f3aa4ce8 105520
+file unit.o sha256 64ef25cd446dd59e2d5b732cd532a9acb1ac0f6a9493cdb659c6cbdf99cc031d 104784
 end
 job golden/fuzz/calls12.c
 run ["c6502", "golden/fuzz/calls12.c", "-c", "-o", "unit.o"]
@@ -15521,9 +15521,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 5fc8cba29622f88db5bbe3cfdc54d391e0ee3f7c2eac0c9962d436a83117301f 15020
+file prog_t sha256 8d6adfaafb561e540e2b0ebc510747f3d2204f916d1bc6e2da76573b70e22e29 14988
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e9a57b8f50dadc1d28a0360157b67a02c9ef29843c3f7c5b45e58834e4909d44 99724
+file unit.o sha256 422755a088df9ff16b279aebf15e3d0c704a22688141f215b4d803e984dc6124 99356
 end
 job golden/fuzz/calls13.c
 run ["c6502", "golden/fuzz/calls13.c", "-c", "-o", "unit.o"]
@@ -15586,9 +15586,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=udivmod64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 72da73b31b6c8ad92b1b8881ca5c094cab00a5a828810dbae6327e96f0c10263 13736
+file prog_t sha256 0d9c75c9249aac9817e04cafb720c54a6f2115762c0bb6398a149e5d41942310 13704
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 8628e4b1dada7944bfc6b5f623b5b2af250548abc4185d1577065953adcdb73f 94996
+file unit.o sha256 41421dfe0b7964cf0cfc0173ed7871d3eca1692c3a7e41b80e37f72afbe37f1e 94628
 end
 job golden/fuzz/calls18.c
 run ["c6502", "golden/fuzz/calls18.c", "-c", "-o", "unit.o"]
@@ -15676,10 +15676,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 8d53bf3f5b8f8d68612795deaa2d28b18bd1a0dded205289917649fee86baab1 12052
-file prog_t sha256 f4c142e2caab0ec23b00fdef97bf834a6d8fcbb2abbdf52c67651c4331486e88 12536
+file prog sha256 7bb98f370b38519bbd4b1cedce21693d6b1cc454e0034d85c9c31b84f0044234 11988
+file prog_t sha256 2a30e9a6b8d7398c6f165f9292aceee47bbecae42d466cc5b3ab71cfea7e5f67 12476
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 968b1503869ae05d50d49ec886bb94a12c9b44370ec4e7abe2bb9fbf4df7556f 85852
+file unit.o sha256 f759884872ff560c52f0e282ff915116b592033458a04b3d81ce00b309a1fcb9 85408
 end
 job golden/fuzz/calls25.c
 run ["c6502", "golden/fuzz/calls25.c", "-c", "-o", "unit.o"]
@@ -15690,9 +15690,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .text runs past the end of region rom by 15 bytes\n"
+stderr "c6502: link error: section .rodata runs past the end of region rom by 7 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4c60d503611b32399d6747dfac94f637ba73aa53c9569eff9cedd3d3f3fa0479 104316
+file unit.o sha256 df398d9ae55e7e673b1be30d75aa2317c102b2ea974a5c77c47263060503e955 103948
 end
 job golden/fuzz/calls26.c
 run ["c6502", "golden/fuzz/calls26.c", "-c", "-o", "unit.o"]
@@ -15702,10 +15702,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 caadd839bc17baa20bed72191e09f0f1af921121e305f88fe9caef5c9996eb9c 12032
-file prog_t sha256 c0aebe31c34257f805833beb27f7177873f5c5dba33c137f95144e47928f16bc 12884
+file prog sha256 2af822565cffe42f3b34278cc04a2581a43801f1b24561f797941ff5811bb5ac 11908
+file prog_t sha256 a6fe5d023c0e7eab7644e4a50b8f055f6b7a09e17b369e9addd13df6b0dbbec9 12756
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ba230cf1791e17f45d77add993bd4939a95e0f01a44d6c3c4d0787426eba205a 83688
+file unit.o sha256 72671fd2f3370458a3ba76b0b63669417d4a3e53768608b2cd0ae465771223d0 82508
 end
 job golden/fuzz/calls27.c
 run ["c6502", "golden/fuzz/calls27.c", "-c", "-o", "unit.o"]
@@ -15806,10 +15806,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 abfc966e96105f4a5eb3f3b64f9426ef829e109ee6fa65fb329c4fbb302dc2c3 12376
-file prog_t sha256 5d93cd63f88981acd0c2cfd357ec6bf4ef4dcb01db1c0bf12577876967040828 12560
+file prog sha256 dd897fbc57952dbcc074498aaa30dcff587212887e0454c2e55e1f91ba314d74 12648
+file prog_t sha256 bdf00b6b487b84807f5e4e336093b3b8378a5595eb2d663a4250c44afde7d537 12832
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 67b525502e1a9cfe5d2a871528c82c691cb47c4b1e4ce6a2e5e611c3cbfbbd3a 76744
+file unit.o sha256 6f20e188bc52877313bd275599d5757c6683f25920dffad4569f03b1f91b2aa2 78980
 end
 job golden/fuzz/calls35.c
 run ["c6502", "golden/fuzz/calls35.c", "-c", "-o", "unit.o"]
@@ -15845,10 +15845,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 58e8f624f695d39dc8bbdb15a5321cee19c4eff530d7eedfa94c28cfaf2940ae 11152
-file prog_t sha256 495ff59c7191d6dfc78e6da05fca74eca929fdb712fdfae6e014da8b05ef0ec9 12056
+file prog sha256 d0b05f26148a80af78bb3c30a7a26f1c859f983bbd5d7d82c071724cff429d0d 11120
+file prog_t sha256 d44abde544fb4a1654b30b5cecaae110d231f79b1ea816735d1d7bec870bc4da 12024
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a61da14ca1a058d047f553b36ebc13c04a02ab8f589d3635d93538b6dc186488 76328
+file unit.o sha256 53187d06e1e489cc623d6ad8242d7542f8e84ea9e809cba6613184785e355362 75960
 end
 job golden/fuzz/calls38.c
 run ["c6502", "golden/fuzz/calls38.c", "-c", "-o", "unit.o"]
@@ -15898,9 +15898,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "--defsym=mul64=0x9002", "--defsym=udivmod64=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 057bded7f728a170b1b9c024ac7087011c0116eaca802ba29e3721b2f6467319 13256
+file prog_t sha256 6495ca07a1c9f97d79e04b8206c2a60a3f5164be91afaefbd4cac654ca3a9e8a 13224
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 cc474138ae53cf99572ad644f339d9aa6c46aec4d634f18e6202a4dd469e3256 97008
+file unit.o sha256 6e9c48e1d6d7686c7e6e2e58b32aacf6fffc02f0376ba0ad7e16a469ac6aec5b 96640
 end
 job golden/fuzz/calls42.c
 run ["c6502", "golden/fuzz/calls42.c", "-c", "-o", "unit.o"]
@@ -15911,9 +15911,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=asl64=0x9000", "--defsym=mul64=0x9002", "--defsym=udivmod64=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 dcc0ec915a921b249e7df37dca2069b69bfa1b92c70901f78539f376023d349e 9716
+file prog_t sha256 efbe1a703bc479756b12f824078cb72f032b93ec1a696503a4f0297d17fc3b40 9684
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 53446fef10a81fbdf8ded23dca42467cff39814b89e44f1b6e033888247509ad 60656
+file unit.o sha256 f97f13515aae7d51f5d88c8f7d83b774506d74397e171c37ac1862e8313474e0 60288
 end
 job golden/fuzz/calls43.c
 run ["c6502", "golden/fuzz/calls43.c", "-c", "-o", "unit.o"]
@@ -15950,9 +15950,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 282bd5ba7b585b7b6aed7bfc53cae72c80c8eadb9ccbbf59d3a5432ebbbdf788 13020
+file prog_t sha256 fa0ff191c02aab989390750c9502f12b358c5df7cbb63b1b0dbdceb8aa9e2220 12992
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d525989214af07b76b9b2d7ef178e94622980a72828fa687840ac0b47419ea3b 86512
+file unit.o sha256 7d3f194d339e7b9ea5d3d82f0d919bd04c3603e1b956e94b324813e324de62b4 86152
 end
 job golden/fuzz/calls46.c
 run ["c6502", "golden/fuzz/calls46.c", "-c", "-o", "unit.o"]
@@ -15988,10 +15988,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 8e708ffa2efe4f626ef52c2d30ead3fa45463d4bd8b81235cbe0d6a3d7f2a6f3 12992
-file prog_t sha256 59056e94c2affd0a2a55c420ba7d278d7bb9838a0ca9f5ea3ad8ac9bb86eac65 13124
+file prog sha256 86e1972c166bea0d4fe8625e103509e60138b2f29045c7be7f764b94fa470994 12960
+file prog_t sha256 f8e306f3393d4b51ce7a3926b157ac3cd63b7c3fae1c2ca70550b6236a12aeb7 13092
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 501fa52dcbaed7ea3c33b96667d0569d60ec7e93844c9dd38e764981a5b0d5ac 94580
+file unit.o sha256 e729e0ab26202f2509f4ce851906d4ad4b65a01ac072f04d870821d1b6c771e8 94212
 end
 job golden/fuzz/calls49.c
 run ["c6502", "golden/fuzz/calls49.c", "-c", "-o", "unit.o"]
@@ -16041,9 +16041,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `asr64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=asr64=0x9000", "--defsym=mul64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 b1ab0b5d7e137646532810f0dab7eaa11c93f80599e52ea3020e261669eea1b1 11164
+file prog_t sha256 9ed0ae3af447e3212116742d96770e0fd816a1af79a0cc9644fdf5396ffa9d61 11132
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 bf79f1814e1359e00efd9c15e9ca0a36dc3ef1a003baeb169c807e58e5c7b1b7 75992
+file unit.o sha256 160efd8339891f429c6d21a5b15540e73d846eda7d6c23e4798853bd43281d14 75624
 end
 job golden/fuzz/calls53.c
 run ["c6502", "golden/fuzz/calls53.c", "-c", "-o", "unit.o"]
@@ -16053,10 +16053,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 898806ed26c0e5b3057a6e3c41629bf920ca2fcce9e51ae32872fc85513aa3d4 7688
-file prog_t sha256 de44e176961fc900ef590264a84858c5f67014fdda975bb768577947af726b05 9140
+file prog sha256 ab8e78883bb1ad47d84efe9013520988a70cd9772c82359150f2cca00c567683 7656
+file prog_t sha256 ee0d3fe95ecffb8653b3cde06864d9dd7e0432f7f58dd4b68a5998a0af30b181 9108
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 13575576a21a6dae0f17010e02f9c021c7275fb912c1870701405ca41cc33930 49532
+file unit.o sha256 e474d5fe6539b29be5b6dc2e6944b2907435a3f620848d094f033cc1939283f8 49164
 end
 job golden/fuzz/calls54.c
 run ["c6502", "golden/fuzz/calls54.c", "-c", "-o", "unit.o"]
@@ -16093,9 +16093,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `sdivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=asr64=0x9000", "--defsym=icall=0x9002", "--defsym=sdivmod64=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 16cc939dc390065576e6c949f66b6d40c9ff04cacee26f7c0413311ef443d256 9312
+file prog_t sha256 36da5203d00fd26f44e67136cca01f9f11fb9b1981d5c767b9cca4191ddee45c 9252
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 40d189a8e95960329d14f9b916125a7e1203ed0bc9131860b2665d0dfb83e647 55120
+file unit.o sha256 04e4ff0c70dbe92c97fa5a6a252b8d01d88b977a8f464391be4e911ee891eb2f 54676
 end
 job golden/fuzz/calls57.c
 run ["c6502", "golden/fuzz/calls57.c", "-c", "-o", "unit.o"]
@@ -16118,10 +16118,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 09b44b4e7adf6e7d549849a0dcaa1c923b853ff01cf3c289d783620a0aee7762 8068
-file prog_t sha256 7a05ea99dc6ad635a2902a57f46c214cb0d2ce055371c5a7d4b77224f60ed52c 8796
+file prog sha256 e0f0181606c899a1aa77e791d70204fb2900223355866da632586d99149db929 8036
+file prog_t sha256 945e0eedeb69d414844770e3ce2d1234222fc5b7f94729ef35a82310ef42c9b2 8764
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 901b3a701af80c9d32314e2aaf1d5270afab70000f0a2ae77d8bf545463b2ca7 50236
+file unit.o sha256 0ab27af344a60128b232a749d0290e3f86a5eafe5b2b4684aaa74216705ee94a 49868
 end
 job golden/fuzz/calls59.c
 run ["c6502", "golden/fuzz/calls59.c", "-c", "-o", "unit.o"]
@@ -16157,10 +16157,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 490f1020970c1373a11ec05842150dc8c0b40864042881b681c36d26837ca75f 12824
-file prog_t sha256 de0b949a68fcbef7285e31f4852006e2be00e71fecd128b2381e6f9673fad7f3 13584
+file prog sha256 445da936e23b0ddc6e600c9ee94a3a76761e685626a7edeaf4d2e9e8ea17e293 12792
+file prog_t sha256 959bb585008637960a581b21369e86ed37666ddb227215022e0d1a31655503bb 13552
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 96d24e5323543ebbde017afc05cd11c2b77fdcde87c67cf95e625906cfb9fdbc 95216
+file unit.o sha256 4430dc6707659326f263d292f690954aa88c35acf7a3c6969d7014c9f137e683 94848
 end
 job golden/fuzz/calls62.c
 run ["c6502", "golden/fuzz/calls62.c", "-c", "-o", "unit.o"]
@@ -16196,10 +16196,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 025e82ccfa2659d4205e95d56579b68e1410cc905026f646ef85e070a29b5d1e 7044
-file prog_t sha256 54180cef0b8d0b8b289333b2eec67599b95738a28cfbfab714010c8de09b501a 7876
+file prog sha256 f44188dafc5d427e93bf47aa2cfefaae1128747cca5152fd1548df487ea290c4 7012
+file prog_t sha256 8c52233c97d893644cc9885de5df8cf3d3dc21f1f0aaa0224952d9746fe7240c 7844
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d27feae6f873fc4086d05aecb5985aa4cba7c747f2db2b4b76d1cd00b0954309 42944
+file unit.o sha256 49e1554b7f963d79be009d28d0e73a5c2d5deda2117e7f0f72026ffdab038558 42576
 end
 job golden/fuzz/calls65.c
 run ["c6502", "golden/fuzz/calls65.c", "-c", "-o", "unit.o"]
@@ -16209,10 +16209,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 335b02bfc849f73382f6b9cde9132c47a0810c8ee1ebfc41290e631c8a85d6b2 12224
-file prog_t sha256 e3009fc91d386c8adcbbdbec818a2fc5f1a1116899a929dc9705f89210805d64 12408
+file prog sha256 626d8e04c2427ffcc3347d66dccc2cf9e9175ef9cc46cf968d0a04a03690663e 12160
+file prog_t sha256 e53cf633eb0f7ef9dc018d735e5660fad2c2214eb92d47eca5add9f5c5813d79 12344
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d8d5773fae7d74afc4791893e2d96e254341ac8520d31459f5eececc90aad08a 74320
+file unit.o sha256 c53e8842f145548656467e67ce71001f45a156143d977018c1633c4a5ad0d13a 73584
 end
 job golden/fuzz/calls66.c
 run ["c6502", "golden/fuzz/calls66.c", "-c", "-o", "unit.o"]
@@ -16235,10 +16235,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 b1827946a5f5138959429df56b058e7d46e2d09ee733833996c582f942178e63 6848
-file prog_t sha256 2fcdd10fccb2406c4959ae576c454ea311ed2df0e95f9135947ddbb3428ca7e5 7396
+file prog sha256 f8aaf61f44d18ccf3acc0556d2f7e8eb6a8db29fd559b02e0b4f71a553c7a0e4 6816
+file prog_t sha256 8a07725a04b3bec8b41999cfaaa6114016182a672333c03cbb05dbc09cacf1d6 7364
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 415087e208d933ab8282c5f8c48d6ac2261299583d242f9f86b3a6cff891e611 38840
+file unit.o sha256 78dd5c0e018dbdab69e6dbf208b422280d4ecbba7d93ac63902355eff1788df6 38472
 end
 job golden/fuzz/calls68.c
 run ["c6502", "golden/fuzz/calls68.c", "-c", "-o", "unit.o"]
@@ -16339,10 +16339,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 356af0717774d9ab06fdbbd194b9549fb4a35a177bc50de0d1978810d566a716 12280
-file prog_t sha256 55a01d8e7a61cb0430ace9deb9fe9192305a5ebfc2d8a9cbff0df48e1a16cfbb 12652
+file prog sha256 9b4b7036985b8ffa47cbea207749afab41f0383d53a288257e576475bb4fb8eb 12512
+file prog_t sha256 5ec8ef831a9d688b4adbf696f4477b2e31ef0fa807522cb7d44d9ced5787b52e 12884
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4957a690fce46a0041ef06f84b28a1e15a0859afd5415611ac76adc5333840c6 79016
+file unit.o sha256 e6ad9c464d60a18fb4557baa07a1d1a93eb36c8ad226131ae4097b60db2f6acb 80856
 end
 job golden/fuzz/calls76.c
 run ["c6502", "golden/fuzz/calls76.c", "-c", "-o", "unit.o"]
@@ -16353,9 +16353,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=asr64=0x9000", "--defsym=icall=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 42034ef84b3b8ca7829d635b6dd9d3924ff3079177329809ec8ad4fddca6b93e 13016
+file prog_t sha256 c87b57c953cff90c65db542918dac785ac6e5ce377b90dc08647afa3fda6a6fd 12984
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a19353c267976bfc95923b49002989c6b9eee76bf542ac461e67af752133cd70 90964
+file unit.o sha256 cb3ff19072a02050320c2dace706630fa0fd8db6381ecbcb0a80ec4f1d447c70 90596
 end
 job golden/fuzz/calls77.c
 run ["c6502", "golden/fuzz/calls77.c", "-c", "-o", "unit.o"]
@@ -16391,10 +16391,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 a0bb1187c2a80d7104686ac7a871b111edc7746ac5ba3f645c03ff1e6c93c31c 9160
-file prog_t sha256 c1b6d7f39fb984b91d4dec7b8d9af2664cb3b0bae266e2d1269ab4e084cbe120 9512
+file prog sha256 6ac069de9b463b8b3ef44e5856d2c30d1c960282ad2de62b70e93da4a7bbd2b0 9424
+file prog_t sha256 3d76c3289bc8579b28ddb7d5d364026cc90ce561f2b6e855c6bf0e27de916ae8 9776
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f9d529173f0ba45b03f53cbfef67fc034915d76cfe8b3a1fe2bd910ad661e099 52992
+file unit.o sha256 c5427c8a545b63bb42ed952882822b127c57c318586522a8963c10c08c9324ee 55204
 end
 job golden/fuzz/calls80.c
 run ["c6502", "golden/fuzz/calls80.c", "-c", "-o", "unit.o"]
@@ -16418,9 +16418,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 088957aaa43e280ee8f40e6ecacbcf12c211d86003461adad90bb6f85fcd2ecc 12420
+file prog_t sha256 1aec70c238b21d495f3260cdec172489af4d9ec2fb41c753382d56062addfe89 12684
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 cbf4953d2a0c7414ff038061aaca9a8d1e0fae79d482db2a49e87818cae8667d 79824
+file unit.o sha256 f558195015c9423b498ec5d39336ef0c340e1919b443199588ada4c58b2054ba 82036
 end
 job golden/fuzz/calls82.c
 run ["c6502", "golden/fuzz/calls82.c", "-c", "-o", "unit.o"]
@@ -16456,10 +16456,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 d12088a88d53f9446a5a7125f8049f0582ef837694cfd001dda70910494adc92 14136
-file prog_t sha256 b2bba0dc8e510681bc7271a3ba7d90efcb556ceb88e94796e3510b3446d7b544 14508
+file prog sha256 c65e8ad47bb94d385ef926f19045163d474da50b189af54292443750f7a5ac46 14072
+file prog_t sha256 7fe5d9820c088000ee06485837530c7c09b47cd463beedff68945e4451a32c67 14444
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 6602e7f282d9d5a449cc9fd6ab183fb6b08adfae52648f5cf5a2aac5d5a2a7d4 89804
+file unit.o sha256 f7687c25514a47d9c246b9274e824c1a0d0a700353a664db9eb7888e591e810f 89364
 end
 job golden/fuzz/calls85.c
 run ["c6502", "golden/fuzz/calls85.c", "-c", "-o", "unit.o"]
@@ -16534,10 +16534,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 4cc15f566869c13f17ccf1cb169c29fc932168c851c0b51d8fca5cd617bc0be4 12640
-file prog_t sha256 ef16535a4cb82df930c1dc1928bd872551b995d0f8eb010df97b530eae9c733b 12824
+file prog sha256 c38049ca1bea11d8dd386ae992276f0cdbda38a9d141213e0c1f1e09dc473843 12608
+file prog_t sha256 e03621e30ccde2f6923302850fedbbf524e6239cd1a96b16d8352e1e302b245d 12792
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0df98ae0f405040af3a329f15da76d1be6108f668e026295393c0fdf3825e62b 85144
+file unit.o sha256 2967485e1ae0d63b390a1038e6ac972bf6b668bfb54c5056be3b672a7f982518 84768
 end
 job golden/fuzz/calls91.c
 run ["c6502", "golden/fuzz/calls91.c", "-c", "-o", "unit.o"]
@@ -16547,10 +16547,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 a7ef8971274f0a91cbf0d4d4722dce37c1b2e8207201ba386646ef7cc6fe2f45 9908
-file prog_t sha256 0424891d0fd1806ae9869f656c54b87e57120a6a93a44d3aa5c978718ca4b11b 10444
+file prog sha256 c6755f756a92accac1a8e55e1f592cb4110b0c1b3001e57aee95e1e344846311 9876
+file prog_t sha256 18276f590ebe63c196973ca29019a50617095fab7cbe08c2c7e36aa6eee42ba6 10412
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 15e76a26902892f18f9974ac44286b99e8fff8e88e1d7539c5b705a919cbfca4 62028
+file unit.o sha256 9946ba11a633387cd2d4b7e622237833f34ea9250872e22496598d625fd6629a 61660
 end
 job golden/fuzz/calls92.c
 run ["c6502", "golden/fuzz/calls92.c", "-c", "-o", "unit.o"]
@@ -16561,9 +16561,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `sdivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=sdivmod64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 79b0b5575c795c8dd61bb316078b363c948f914799f0d9df95f6c89bdbb67a22 14296
+file prog_t sha256 140bcfc463ea80a3479ff19cd2c380e90e2e513d70cba5b2d5e7441f373a9dc7 14232
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f11bd9bf8d28f6a8a5a80fb02236f6b04554fead7c38c755a57716211dc8817b 91364
+file unit.o sha256 7342edfb6803a8e9be013cb87215f4a7a007e158c3c44f9068a1a3835b8f4209 90920
 end
 job golden/fuzz/calls93.c
 run ["c6502", "golden/fuzz/calls93.c", "-c", "-o", "unit.o"]
@@ -16587,9 +16587,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 211db76b458128fb332a9b8cff5a7a3ed77f8734f0371647844251378042fc12 8024
+file prog_t sha256 5bcebc7812df78497a2cf8146bf76c24f798816517c3e386c18ecc24924d086f 7992
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9f2003b4c973bff86cb6582ec2f79296fc94c83d48d63faf93ddf3dddec3a04c 41716
+file unit.o sha256 6a8f2891d58fa76c239dce105b84d911de4ed14b358745bb0b6b86e0c2afec42 41348
 end
 job golden/fuzz/calls95.c
 run ["c6502", "golden/fuzz/calls95.c", "-c", "-o", "unit.o"]
@@ -16600,9 +16600,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `icall` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 6a1378a26ce33619e1bd959337f65f086fb9401022aceb892df2d245b67cc5ae 11320
+file prog_t sha256 84af9394f5905cb531333d6123b16b8c2050bdd4a2c6ca29dced11a4384acffc 11288
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f7045195b202ffd53b0c5e57e07ee297f3a2355a47ac8443ae56b6c400f625ca 70172
+file unit.o sha256 cb1fae5e9f8c7eafb54f2563d3b03b6beca867cbe906c421de6115aa2b51235c 69804
 end
 job golden/fuzz/calls96.c
 run ["c6502", "golden/fuzz/calls96.c", "-c", "-o", "unit.o"]
@@ -16613,9 +16613,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `lsr64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=lsr64=0x9000", "--defsym=udivmod64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 4fa4b5fc8063230fdd895880ca0b826c4a8032afed7d5d8008eb1e083fe3e9a0 12304
+file prog_t sha256 f724a216e4bbcacded86ccfc4aeb13f97b9ec17d07fd5957727399b978301e73 12272
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a320ed7704e8105a2f3681cb2d05134cd3e95a622e4f1a96b3e10532faed8e2e 87368
+file unit.o sha256 190558ba7ea59d8d1e1e6fc2ed14157c3314b67fec06e3acec9364e153370f1a 87000
 end
 job golden/fuzz/calls97.c
 run ["c6502", "golden/fuzz/calls97.c", "-c", "-o", "unit.o"]
@@ -16625,10 +16625,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 09aa2d3229e71371cff69638c36d4e3e1631d0c058c4d1362f2c5f8db067a9cf 7300
-file prog_t sha256 e239d48854612e0b924f25b6c4195a99f233336eb51421b070c6542db524c764 8300
+file prog sha256 15a4835515e62e2a91d547e59767c8962941b8bbad89f3a49e11a847a119473f 7236
+file prog_t sha256 9ad173626ca0e0ee56e3c973f35317e2e957f2d0ef8c6b7e558208c1a34e018d 8236
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a16c4c68a56162ce7f5d81c098df8160d04cc6591c17dca06644d258206ca345 44664
+file unit.o sha256 f2e33895dd2e4c3f54a7f9732b6c9ec3474e170c01a110eda08cd8ca0095c3f7 43928
 end
 job golden/fuzz/calls98.c
 run ["c6502", "golden/fuzz/calls98.c", "-c", "-o", "unit.o"]
@@ -16639,9 +16639,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=mul64=0x9000", "--defsym=udivmod64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 a3055e4e1dd4e3088bff0e1c8cceacabf2f35187e307c9502b2d6c4a4e658017 12676
+file prog_t sha256 c779a76e21a925740588a5019a1941f08e2331ccc1d197c9631209b5e280e055 13140
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ca2507922fafef50c62a466dd32425e1c9b03b859ebbac78b6d6be8cbd81581f 81792
+file unit.o sha256 e9a8ba62ca72b4cb2c77cbbc6fa37ddd349faf7d985df84975ec26e279fa3e37 86252
 end
 job golden/fuzz/calls99.c
 run ["c6502", "golden/fuzz/calls99.c", "-c", "-o", "unit.o"]

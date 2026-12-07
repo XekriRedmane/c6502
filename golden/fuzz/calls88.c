@@ -9,7 +9,7 @@ unsigned long g0 = 47;
     unsigned int l0 = ((p2) < (((p1) && (p3))));
     _BitInt(46) l1 = ((((100) ^ (p2))) % ((((p2) >> ((p0) & 7))) | 1));
     signed char l2 = ((((p0) % ((p3) | 1))) != (((int)(32767))));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((1000) - (p0))) && ((~p2)));
 }
 unsigned int f4(unsigned int p0, unsigned int p1, int p2, unsigned char py) {

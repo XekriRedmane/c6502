@@ -25,7 +25,7 @@ __local_f0__r_6	EQU	$93
 __local_f0__r_5	EQU	$94
 __local_f0__l0_1	EQU	$95
 __local_f0__l0_0	EQU	$96
-__local_f0__q	EQU	$97
+__local_f0__ps_0	EQU	$97
 __local_f0__r_3	EQU	$98
 __local_f0__r_1	EQU	$9A
 __local_f0__0	EQU	$9C
@@ -44,7 +44,7 @@ __local_rec__4	EQU	$A6
 __local_f2__4	EQU	$A7
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__l0_1,__local_f0__l0_0,__local_f0__q,__local_f0__r_3,__local_f0__r_2,__local_f0__r_1,__local_f0__r_0,__local_f0__0,__local_f0__1,__local_f0__box2,__local_f0__3,__local_f0__4,__local_f0__5 indirect=false in_cycle=false param_regs=A,X,S,S
+; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__l0_1,__local_f0__l0_0,__local_f0__ps_0,__local_f0__r_3,__local_f0__r_2,__local_f0__r_1,__local_f0__r_0,__local_f0__0,__local_f0__1,__local_f0__box2,__local_f0__3,__local_f0__4,__local_f0__5 indirect=false in_cycle=false param_regs=A,X,S,S
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params=__zpabi_f2__ps_0,__zpabi_f2__ps_1,__zpabi_f2__pp_0,__zpabi_f2__pp_1 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__pp,__local_f2__4,__local_f2__5 indirect=false in_cycle=false param_regs=S,S,A,X
 ; def f3 params= locals= indirect=true in_cycle=false
@@ -1061,7 +1061,7 @@ f0:
    STA   __local_f0__0
    STX   __local_f0__1
    JSR   inline_str_arg
-   STA   __local_f0__q
+   STA   __local_f0__ps_0
    STX   __local_f0__r_3
    LDA   g0
    STA   __local_f0__l0_0
@@ -1077,11 +1077,11 @@ f0:
    BCC   .carry_inc@1
    INC   __local_f0__l0_1
 .carry_inc@1:
-   INC   __local_f0__q
+   INC   __local_f0__ps_0
    BNE   .loop@1_start
    INC   __local_f0__r_3
 .loop@1_start:
-   LDA   (__local_f0__q),Y
+   LDA   (__local_f0__ps_0),Y
    STA   __local_f0__r_6
    BNE   .f0@rot@0
    LDA   __local_f0__l0_0
@@ -1160,7 +1160,7 @@ f0:
    SBC   g0+1
    LDA   #$00
    ROL
-   STA   __local_f0__q
+   STA   __local_f0__ps_0
    LDA   g1
    BMI   .sx_neg@36
    LDA   #$00
@@ -1199,7 +1199,7 @@ f0:
    STA   (__local_f0__0),Y
    INY
    STA   (__local_f0__0),Y
-   LDA   __local_f0__q
+   LDA   __local_f0__ps_0
    INY
    STA   (__local_f0__0),Y
    LDA   __local_f0__r_5

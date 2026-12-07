@@ -311,9 +311,20 @@ GeneratedProgram make_program(Int seed) {
     if (repeat && rrng.random() < 0.7) s = repeated;
     return s;
   };
+  // Half the functions that take a string walk it in the shape the
+  // self-contained form takes (passes/inline_string_form.h), and half of
+  // those require that form with `self_contained`. Those choices come
+  // from `wrng`, so `irng`'s draws stay where they were.
+  py_random::Random wrng(seed * 15485863 + 41);
   std::set<int> with_string;
+  std::set<int> walks;
+  std::set<int> requires_self;
   for (int i = 0; i < n; ++i) {
     if (reg_ok(i) && !pointer_called(i) && irng.random() < 0.3) {
+      if (wrng.random() < 0.5) {
+        walks.insert(i);
+        if (wrng.random() < 0.5) requires_self.insert(i);
+      }
       std::vector<Param>& params = sigs[i].params;
       const Param ps{kString, "ps"};
       if (irng.random() < 0.5) {
@@ -334,7 +345,9 @@ GeneratedProgram make_program(Int seed) {
     int reg_bytes = 0;
     for (const Param& p : params) {
       if (p.type == kString) {
-        decl.push_back(p.type + p.name + " [[c6502::inline_string]]");
+        decl.push_back(p.type + p.name +
+                       (requires_self.count(i) != 0 ? " [[c6502::inline_string(self_contained)]]"
+                                                    : " [[c6502::inline_string]]"));
         continue;
       }
       std::string q;
@@ -369,9 +382,15 @@ GeneratedProgram make_program(Int seed) {
       body.push_back("    l0 += py + (" + ygen.expr(vars, 1) + ");");
     }
     // A function that doesn't read its string still moves its return
-    // address past it.
-    if (with_string.count(i) != 0 && irng.random() < 0.8) {
-      body.push_back("    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;");
+    // address past it. One that walks its string stops at the NUL and
+    // leaves `ps` there for the rest of the body.
+    if (with_string.count(i) != 0) {
+      const bool reads = irng.random() < 0.8;
+      if (walks.count(i) != 0) {
+        body.push_back("    for (; *ps; ++ps) l0 += (unsigned char)*ps;");
+      } else if (reads) {
+        body.push_back("    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;");
+      }
     }
     if (use_string_fns && irng.random() < 0.4) {
       body.push_back("    " + irng.choice(locals_of(vars)) + " += ssum(" + literal() +

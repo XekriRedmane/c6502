@@ -28,11 +28,11 @@ _BitInt(25) f2(int * pp, _BitInt(18) p0, register unsigned char p1, unsigned cha
     l0 += py + (((l0) >> ((g0) & 7)));
     return (((-p0)) >= (((100) - (l3))));
 }
-[[c6502::return_bool_in_carry]] bool f1(const char *ps [[c6502::inline_string]]) {
+[[c6502::return_bool_in_carry]] bool f1(const char *ps [[c6502::inline_string(self_contained)]]) {
     unsigned int l0 = ((((g1) % ((g2) | 1))) != (((_BitInt(25))(g0))));
     _BitInt(25) l1 = ((((g0) << ((g1) & 7))) > ((~l0)));
     unsigned int l2 = ((((3) << ((g0) & 7))) >= (1));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l1 += ssum("", (unsigned char)(((3) != (l2)))) ^ sfwd((unsigned char)(((3) / ((g0) | 1))), "ab cd ef gh");
     return ((7) > (l0));
 }

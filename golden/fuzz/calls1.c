@@ -13,13 +13,13 @@ signed char f2(int * pp, signed char p0, signed char p1, unsigned char py, const
     unsigned int l1 = ((((255) >= (g0))) ^ (((g2) + (g2))));
     *pp += (int)(((g2) << ((l1) & 7)));
     l0 += py + (((l1) <= (g0)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return 1;
 }
-[[c6502::return_bool_in_carry]] bool f1(const char *ps [[c6502::inline_string]], register int p0, unsigned long p1, unsigned char p2) {
+[[c6502::return_bool_in_carry]] bool f1(const char *ps [[c6502::inline_string(self_contained)]], register int p0, unsigned long p1, unsigned char p2) {
     unsigned int l0 = p1;
     register unsigned char ry = (unsigned char)(l0);
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l0 ^= f3();
     g0 += l0;
     int box2 = (int)(l0);

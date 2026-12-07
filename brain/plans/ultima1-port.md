@@ -261,7 +261,9 @@ before g. Round 3's rank 5 (~117 bytes) is this overcount, not code in
 the linked programs. The README should say so beside the table.
 
 Cleanups: 25 test files' headers cite `tests/*.py` files that no
-longer exist (the repository's Python was deleted); narrow_widened_arith.cpp's
+longer exist (the repository's Python was deleted), and others, such as
+test_known_compare_thread.cpp, call their cases recordings of the
+Python pass and cite tools/capture_passes.py, which is gone too; narrow_widened_arith.cpp's
 `rewrite()` names a Binary's index `trunc_idx`.
 
 Refactor to do: the rule "an ordering is unsigned when either operand

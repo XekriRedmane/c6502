@@ -18,7 +18,7 @@ are empty. U1.INTRO and MAKE.INDATA are the exception to "nothing
 plays it": their translator ran both on a 6502 simulator against the
 originals and compared the screens and soft-switch accesses.
 
-The C is 6.1% larger than the original's code and data (see "Size").
+The C is 5.7% larger than the original's code and data (see "Size").
 The code columns alone don't compare, because the text that follows a
 `JSR` counts as code in the C's objects and as data in the original's
 listings.
@@ -91,7 +91,10 @@ WORD, and ALIGN lines are data, and every other line that emits bytes
 is code. The C's code and data are the symbol sizes of each unit's
 `-c -O` object (`c6502cpp nm -S`), leaving out the `__zp_init` the
 linker writes. The difference is that of the C file's code and data
-together against the original's.
+together against the original's. An object is measured before the
+link, so a function that ends in `JMP g` counts those 3 bytes even
+when the linker places it right before `g` and drops the jump, as it
+does wherever it can.
 
 `bash ../../.claude/skills/port-size-loop/size_table.sh sizes.txt
 <listings> <objects>` prints this table from the original's listings
@@ -99,72 +102,72 @@ and the units' objects.
 
 | File | Original code | Original data | C code | C data | Difference |
 |---|---:|---:|---:|---:|---:|
-| `system_launcher.c` | 376 | 282 | 445 | 278 | +9.9% |
-| `system_mlib.c` | 734 | 230 | 659 | 221 | -8.7% |
-| *u1system* | *1110* | *512* | *1104* | *499* | *-1.2%* |
-| `intro_show.c` | 745 | 447 | 945 | 691 | +37.2% |
-| `intro_actors.c` | 1143 | 130 | 1378 | 113 | +17.1% |
-| *u1intro* | *1888* | *577* | *2323* | *804* | *+26.9%* |
+| `system_launcher.c` | 376 | 282 | 443 | 278 | +9.6% |
+| `system_mlib.c` | 734 | 230 | 651 | 221 | -9.5% |
+| *u1system* | *1110* | *512* | *1094* | *499* | *-1.8%* |
+| `intro_show.c` | 745 | 447 | 934 | 691 | +36.3% |
+| `intro_actors.c` | 1143 | 130 | 1340 | 113 | +14.1% |
+| *u1intro* | *1888* | *577* | *2274* | *804* | *+24.9%* |
 | `makeindata.c` | 501 | 8 | 717 | 10 | +42.8% |
 | `makeindata_logo.c` | 0 | 1981 | 135 | 1872 | +1.3% |
 | `makeindata_art.c` | 0 | 11384 | 0 | 11384 | +0.0% |
 | *makeindata* | *501* | *13373* | *852* | *13266* | *+1.8%* |
 | `stuph_banks.c` | 0 | 3459 | 0 | 3459 | +0.0% |
-| `stuph_machine.c` | 920 | 71 | 1191 | 42 | +24.4% |
-| `stuph_draw.c` | 602 | 17 | 778 | 20 | +28.9% |
-| `stuph_input.c` | 479 | 22 | 655 | 16 | +33.9% |
-| *stuph* | *2001* | *3569* | *2624* | *3537* | *+10.6%* |
+| `stuph_machine.c` | 920 | 71 | 1189 | 42 | +24.2% |
+| `stuph_draw.c` | 602 | 17 | 775 | 20 | +28.4% |
+| `stuph_input.c` | 479 | 22 | 650 | 16 | +32.9% |
+| *stuph* | *2001* | *3569* | *2614* | *3537* | *+10.4%* |
 | `engine_boot.c` | 100 | 6 | 119 | 6 | +17.9% |
 | `engine_modes.c` | 247 | 997 | 334 | 961 | +4.1% |
 | `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% |
 | `engine_state.c` | 0 | 534 | 0 | 534 | +0.0% |
-| `engine_popups.c` | 1059 | 292 | 1487 | 70 | +15.2% |
-| `engine_text.c` | 746 | 19 | 888 | 0 | +16.1% |
-| *miu1* | *2152* | *4437* | *2828* | *4160* | *+6.1%* |
-| `out_main.c` | 683 | 94 | 1146 | 0 | +47.5% |
-| `out_combat.c` | 858 | 295 | 1323 | 54 | +19.4% |
-| `out_places.c` | 793 | 1034 | 1386 | 639 | +10.8% |
-| `out_world.c` | 1220 | 207 | 1793 | 130 | +34.8% |
-| *out* | *3554* | *1630* | *5648* | *823* | *+24.8%* |
-| `twn_main.c` | 709 | 247 | 1077 | 76 | +20.6% |
-| `twn_combat.c` | 1140 | 175 | 1467 | 16 | +12.8% |
-| `twn_drop.c` | 929 | 225 | 1133 | 29 | +0.7% |
+| `engine_popups.c` | 1059 | 292 | 1480 | 70 | +14.7% |
+| `engine_text.c` | 746 | 19 | 886 | 0 | +15.8% |
+| *miu1* | *2152* | *4437* | *2819* | *4160* | *+5.9%* |
+| `out_main.c` | 683 | 94 | 1117 | 0 | +43.8% |
+| `out_combat.c` | 858 | 295 | 1320 | 54 | +19.2% |
+| `out_places.c` | 793 | 1034 | 1375 | 639 | +10.2% |
+| `out_world.c` | 1220 | 207 | 1782 | 130 | +34.0% |
+| *out* | *3554* | *1630* | *5594* | *823* | *+23.8%* |
+| `twn_main.c` | 709 | 247 | 1076 | 76 | +20.5% |
+| `twn_combat.c` | 1140 | 175 | 1449 | 16 | +11.4% |
+| `twn_drop.c` | 929 | 225 | 1128 | 29 | +0.3% |
 | `twn_shops.c` | 426 | 1282 | 761 | 1091 | +8.4% |
-| `twn_buy.c` | 786 | 218 | 841 | 96 | -6.7% |
+| `twn_buy.c` | 786 | 218 | 835 | 96 | -7.3% |
 | `twn_sell.c` | 499 | 206 | 611 | 0 | -13.3% |
 | `twn_pub.c` | 506 | 1059 | 1667 | 7 | +7.0% |
-| *twn* | *4995* | *3412* | *7557* | *1315* | *+5.5%* |
-| `cas_main.c` | 794 | 439 | 1220 | 94 | +6.6% |
-| `cas_combat.c` | 1283 | 243 | 1590 | 52 | +7.6% |
-| `cas_items.c` | 1004 | 328 | 1385 | 34 | +6.5% |
-| `cas_king.c` | 573 | 860 | 1461 | 8 | +2.5% |
-| *cas* | *3654* | *1870* | *5656* | *188* | *+5.8%* |
+| *twn* | *4995* | *3412* | *7527* | *1315* | *+5.2%* |
+| `cas_main.c` | 794 | 439 | 1219 | 94 | +6.5% |
+| `cas_combat.c` | 1283 | 243 | 1584 | 52 | +7.2% |
+| `cas_items.c` | 1004 | 328 | 1381 | 34 | +6.2% |
+| `cas_king.c` | 573 | 860 | 1460 | 8 | +2.4% |
+| *cas* | *3654* | *1870* | *5644* | *188* | *+5.6%* |
 | `dng_main.c` | 745 | 376 | 1083 | 70 | +2.9% |
 | `dng_view.c` | 1915 | 287 | 1894 | 194 | -5.2% |
-| `dng_gen.c` | 360 | 187 | 442 | 185 | +14.6% |
-| `dng_combat.c` | 1570 | 514 | 2160 | 113 | +9.1% |
-| `dng_monsters.c` | 1072 | 130 | 1278 | 1 | +6.4% |
+| `dng_gen.c` | 360 | 187 | 430 | 185 | +12.4% |
+| `dng_combat.c` | 1570 | 514 | 2155 | 113 | +8.8% |
+| `dng_monsters.c` | 1072 | 130 | 1276 | 1 | +6.2% |
 | `dng_shape.c` | 159 | 2568 | 176 | 2567 | +0.6% |
-| *dng* | *5821* | *4062* | *7033* | *3130* | *+2.8%* |
-| `spa_main.c` | 1082 | 729 | 1909 | 130 | +12.6% |
-| `spa_flight.c` | 1278 | 366 | 1697 | 136 | +11.5% |
-| `spa_combat.c` | 1248 | 235 | 1508 | 0 | +1.7% |
-| `spa_draw.c` | 1299 | 3693 | 1375 | 3669 | +1.0% |
-| *spa* | *4907* | *5023* | *6489* | *3935* | *+5.0%* |
-| `gen_main.c` | 1150 | 933 | 2201 | 146 | +12.7% |
-| `gen_format.c` | 1107 | 1298 | 1502 | 1049 | +6.1% |
+| *dng* | *5821* | *4062* | *7014* | *3130* | *+2.6%* |
+| `spa_main.c` | 1082 | 729 | 1907 | 130 | +12.5% |
+| `spa_flight.c` | 1278 | 366 | 1667 | 136 | +9.7% |
+| `spa_combat.c` | 1248 | 235 | 1498 | 0 | +1.0% |
+| `spa_draw.c` | 1299 | 3693 | 1370 | 3669 | +0.9% |
+| *spa* | *4907* | *5023* | *6442* | *3935* | *+4.5%* |
+| `gen_main.c` | 1150 | 933 | 2190 | 146 | +12.1% |
+| `gen_format.c` | 1107 | 1298 | 1497 | 1049 | +5.9% |
 | `gen_image.c` | 0 | 3289 | 0 | 3328 | +1.2% |
-| `gen_rwts.c` | 1028 | 54 | 996 | 24 | -5.7% |
-| *gen* | *3285* | *5574* | *4699* | *4547* | *+4.4%* |
-| `tm_main.c` | 404 | 874 | 1326 | 0 | +3.8% |
+| `gen_rwts.c` | 1028 | 54 | 987 | 24 | -6.6% |
+| *gen* | *3285* | *5574* | *4674* | *4547* | *+4.1%* |
+| `tm_main.c` | 404 | 874 | 1325 | 0 | +3.7% |
 | `tm_math.c` | 370 | 12 | 375 | 0 | -1.8% |
-| `tm_attack.c` | 700 | 171 | 961 | 43 | +15.3% |
+| `tm_attack.c` | 700 | 171 | 963 | 43 | +15.5% |
 | `tm_spells.c` | 706 | 386 | 1053 | 8 | -2.8% |
-| `tm_mondain.c` | 953 | 310 | 1227 | 0 | -2.9% |
-| `tm_cells.c` | 686 | 312 | 691 | 281 | -2.6% |
-| `tm_render.c` | 1046 | 1193 | 1151 | 1121 | +1.5% |
-| *tm* | *4865* | *3258* | *6784* | *1453* | *+1.4%* |
-| **Total** | **38733** | **47297** | **53597** | **37657** | **+6.1%** |
+| `tm_mondain.c` | 953 | 310 | 1221 | 0 | -3.3% |
+| `tm_cells.c` | 686 | 312 | 686 | 281 | -3.1% |
+| `tm_render.c` | 1046 | 1193 | 1147 | 1121 | +1.3% |
+| *tm* | *4865* | *3258* | *6770* | *1453* | *+1.2%* |
+| **Total** | **38733** | **47297** | **53318** | **37657** | **+5.7%** |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which

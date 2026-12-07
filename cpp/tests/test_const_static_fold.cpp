@@ -53,6 +53,18 @@ TEST_CASE("const_static_fold: a static whose address is taken keeps its storage"
   CHECK(suite::contains(text, "buf:"));
 }
 
+TEST_CASE("const_static_fold: a const table of pointers read at a constant index") {
+  // `LINE[2]` is `SCREEN + 0x800`, so the store addresses SCREEN's byte
+  // directly, with no pointer loaded from the table.
+  const std::string text = suite::codegen(
+      "extern unsigned char SCREEN [[c6502::address(0x2000)]][0x2000];\n"
+      "unsigned char *const LINE[3] = {SCREEN, SCREEN + 0x400, SCREEN + 0x800};\n"
+      "void f(void) { LINE[2][5] = 7; }\n",
+      true);
+  CHECK(suite::contains(text, "STA   SCREEN+2053"));
+  CHECK_FALSE(suite::contains(text, "LDA   LINE"));
+}
+
 TEST_CASE("const_static_fold: an array isn't folded") {
   const std::string text = suite::codegen(
       "static const unsigned char tbl[4] = {1, 2, 3, 4};\n"

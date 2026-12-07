@@ -159,6 +159,16 @@ int main(void) {
 )c", 21 + 13 + 12 + 31 + 33);
 }
 
+TEST_CASE("const_qualifier sim: a table of pointers read at constant indexes") {
+  check_returns(R"c(int W[4] = {5, 6, 7, 8};
+int *const P[3] = {W, W + 2, &W[3]};
+int main(void) {
+    P[1][0] += 100;
+    return P[1][1] * 1000 + P[0][2] + P[2][0] * 10;
+}
+)c", 8 * 1000 + 107 + 80);
+}
+
 TEST_CASE("const_qualifier sim: const struct objects") {
   check_returns(R"c(struct s { unsigned char a; int b; };
 const struct s ca[2] = {{1, 200}, {3, 400}};

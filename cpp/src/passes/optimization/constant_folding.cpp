@@ -152,18 +152,17 @@ const ValueTree* initial_value(std::string_view name, const SymbolTable& symbols
   return &initial->value;
 }
 
-std::optional<ir::Type_instruction> fold_indexed_load(std::string_view name, asdl::Int byte_idx,
-                                                      const ir::Type_val& dst,
-                                                      const SymbolTable* symbols) {
-  if (symbols == nullptr) {
-    return std::nullopt;
-  }
-  const auto* dst_var = std::get_if<ir::Var>(&dst);
-  if (dst_var == nullptr) {
-    return std::nullopt;
-  }
+// The element of a const array's initializer that a load at byte
+// `byte_idx` of the array reads, and the element's size in bytes.
+struct ConstElement {
+  const ValueTree* value;
+  int size;
+};
+
+std::optional<ConstElement> const_element(std::string_view name, asdl::Int byte_idx,
+                                          const SymbolTable& symbols) {
   const Symbol* sym = nullptr;
-  const ValueTree* init = initial_value(name, *symbols, &sym);
+  const ValueTree* init = initial_value(name, symbols, &sym);
   if (init == nullptr || init->kind != ValueTree::Kind::kTuple) {
     return std::nullopt;
   }
@@ -224,6 +223,24 @@ std::optional<ir::Type_instruction> fold_indexed_load(std::string_view name, asd
     }
     val = &val->items[static_cast<std::size_t>(cur)];
   }
+  return ConstElement{.value = val, .size = *elem_size};
+}
+
+std::optional<ir::Type_instruction> fold_indexed_load(std::string_view name, asdl::Int byte_idx,
+                                                      const ir::Type_val& dst,
+                                                      const SymbolTable* symbols) {
+  if (symbols == nullptr) {
+    return std::nullopt;
+  }
+  const auto* dst_var = std::get_if<ir::Var>(&dst);
+  if (dst_var == nullptr) {
+    return std::nullopt;
+  }
+  const auto elem = const_element(name, byte_idx, *symbols);
+  if (!elem) {
+    return std::nullopt;
+  }
+  const ValueTree* val = elem->value;
   if (val->kind != ValueTree::Kind::kInt && val->kind != ValueTree::Kind::kFloat) {
     return std::nullopt;
   }
@@ -232,7 +249,7 @@ std::optional<ir::Type_instruction> fold_indexed_load(std::string_view name, asd
     return std::nullopt;
   }
   const c99::Type_data_type& dst_t = strip_qualifiers(dst_sym->type);
-  if (scalar_size(dst_t) != elem_size) {
+  if (scalar_size(dst_t) != elem->size) {
     return std::nullopt;
   }
   ir::Type_const c;
@@ -962,10 +979,72 @@ FoldResult fold(const ir::Type_instruction& instr, const SymbolTable* symbols) {
 
 }  // namespace constant_folding
 
+namespace {
+
+// Returns the instructions that compute an element of a const array of
+// pointers read at a constant index, when the element is the address of
+// a static object: `GetAddress` of the object and an add of the
+// element's byte offset into a new temporary `<dst>.addr`, which the
+// SSA names take in. The add is left out for an offset of 0. A function's
+// address isn't folded.
+std::optional<framework::Instrs> fold_address_load(const ir::IndexedLoad& load,
+                                                   const PassContext& ctx) {
+  if (ctx.symbols == nullptr || load.is_volatile || load.plane != 0) {
+    return std::nullopt;
+  }
+  const ir::Type_const* c = constant_of(load.index);
+  const auto* dst = std::get_if<ir::Var>(&load.dst);
+  if (c == nullptr || !constant_folding::is_integer_const(*c) || dst == nullptr) {
+    return std::nullopt;
+  }
+  const auto elem = const_element(load.name, raw(*c) + load.offset, *ctx.symbols);
+  if (!elem || elem->value->kind != ValueTree::Kind::kAddress) {
+    return std::nullopt;
+  }
+  // Copies, since the symbol table's entries move when the temporary is
+  // added.
+  const AddressInit addr = elem->value->address;
+  const Symbol* target = ctx.symbols->find(addr.name);
+  const Symbol* dst_sym = ctx.symbols->find(dst->name);
+  if (target == nullptr || !std::holds_alternative<StaticAttr>(target->attrs) ||
+      dst_sym == nullptr || !asdl::isa<c99::Pointer>(strip_qualifiers(dst_sym->type))) {
+    return std::nullopt;
+  }
+  const c99::Type_data_type dst_type = dst_sym->type;
+  framework::Instrs out;
+  if (addr.offset == 0) {
+    out.push_back(ir::GetAddress{.operand = ir::Var{.name = addr.name}, .dst = load.dst});
+    return out;
+  }
+  std::string name = dst->name + ".addr";
+  for (int n = 1; ctx.symbols->contains(name); ++n) {
+    name = dst->name + ".addr" + std::to_string(n);
+  }
+  ctx.symbols->insert_or_assign(name, Symbol{.type = dst_type, .attrs = LocalAttr{}});
+  if (ctx.ssa_dsts != nullptr) {
+    ctx.ssa_dsts->insert(name);
+  }
+  const ir::Var t{.name = name};
+  out.push_back(ir::GetAddress{.operand = ir::Var{.name = addr.name}, .dst = t});
+  out.push_back(ir::Binary{
+      .op = ir::Add{},
+      .src1 = t,
+      .src2 = ir::Constant{.const_ = c99_to_tac::tac_const_for(c99::UInt{}, addr.offset & 0xFFFF)},
+      .dst = load.dst});
+  return out;
+}
+
+}  // namespace
+
 tac_ast::Function constant_fold(tac_ast::Function fn, const PassContext& ctx) {
   return framework::run_window(
       std::move(fn), 1,
       [&](const framework::Instrs& instrs, std::size_t i) -> std::optional<framework::Instrs> {
+        if (const auto* load = std::get_if<ir::IndexedLoad>(&instrs[i])) {
+          if (auto address = fold_address_load(*load, ctx)) {
+            return address;
+          }
+        }
         constant_folding::FoldResult r = constant_folding::fold(instrs[i], ctx.symbols);
         switch (r.outcome) {
           case constant_folding::FoldOutcome::kUnchanged:

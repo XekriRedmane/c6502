@@ -386,7 +386,7 @@ main:
    JSR   fin0@run1
    LDA   #$00
    STA   __local_main__i15
-   JMP   .loop@0_start
+   CLC
 .main@rot@0:
    LDA   ga4+1
    EOR   #$05
@@ -415,7 +415,6 @@ main:
    JSR   fin0@run0
    JSR   mix
    INC   __local_main__i15
-.loop@0_start:
    LDA   __local_main__i15
    CMP   #$04
    BCC   .main@rot@0

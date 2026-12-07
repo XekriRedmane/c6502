@@ -132,7 +132,7 @@ main:
    STA   HARGS+16
    LDY   #$00
    STY   HARGS+17
-   JMP   .xjump@1
+   BEQ   .xjump@1
 
 glob:
    DS.B  16

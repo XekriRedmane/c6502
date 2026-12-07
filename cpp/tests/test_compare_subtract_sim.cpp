@@ -137,7 +137,7 @@ TEST_CASE("compare_subtract sim: a 16-bit loop of compare and subtract stays in 
   }
   const std::vector<std::string> want = {
       "SBC k", "BCS .thread@0", "CPX #$01", "DEX", "BCC .loop@0_break", ".thread@0:", "INC n",
-      "JMP .loop@0_continue",
+      "BCS .loop@0_continue",
   };
   CHECK(got == want);
   CHECK(contains(body.substr(body.find(".loop@0_break:")), "ADC   k"));

@@ -80,9 +80,11 @@ check:
    BNE   .jcmp_skip@4
    LDA   HARGS+4
    CMP   #$01
-   BNE   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .jcmp_skip@4
+   LDA   #$00
+   STA   __local_check__fail_0
+   STA   __local_check__fail_1
+   BEQ   .if_end@1
 .jcmp_skip@4:
    LDA   #$02
    STA   __local_check__fail_0
@@ -262,11 +264,11 @@ check:
    LDA   __local_check__1
    STA   HARGS+2
    JSR   check@run0
-   BEQ   .vthread@0
+   BEQ   .check@ssa_block@10
    LDA   v0
    ORA   v0+1
    BNE   .if_end@9
-.vthread@0:
+.check@ssa_block@10:
    LDA   __local_check__fail_0
    ORA   #$20
    STA   __local_check__fail_0
@@ -288,11 +290,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
-   JMP   .if_end@1
 
 check@run1:
    SUBROUTINE

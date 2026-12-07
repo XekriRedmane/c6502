@@ -272,7 +272,7 @@ f9:
    BEQ   .and_false@0
    LDA   #$01
    STA   __zpabi_mix__v_0
-   JMP   .and_end@1
+   BNE   .and_end@1
 .and_false@0:
    LDA   #$00
    STA   __zpabi_mix__v_0

@@ -372,9 +372,12 @@ f10:
    STA   __zpabi_mix__v_2
    LDA   __local_f10__5
    JSR   f10@run3
-   BNE   .lb_skip@0
-   JMP   .f10@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .f10@ssa_block@2
+   LDA   #$FF
+   STA   __local_f10__l11_0
+   STA   __local_f10__l11_1
+   BNE   .if_end@2
+.f10@ssa_block@2:
    INC   g3
    BNE   .inc_done@0
    INC   g3+1
@@ -457,11 +460,6 @@ f10:
    LDX   __local_f10__l11_1
    LDA   __local_f10__l11_0
    RTS
-.f10@asm_ssa_split@0:
-   LDA   #$FF
-   STA   __local_f10__l11_0
-   STA   __local_f10__l11_1
-   JMP   .if_end@2
 
 f10@run3:
    SUBROUTINE
@@ -576,17 +574,17 @@ main:
    LDA   __local_main__0
    AND   #$07
    CMP   #$01
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .switch@12_break
-.lb_skip@2:
+.lb_skip@1:
    CMP   #$03
    BEQ   .case@14
    CMP   #$04
    BEQ   .case@15
    CMP   #$07
-   BNE   .lb_skip@1
+   BNE   .lb_skip@0
    JMP   .case@16
-.lb_skip@1:
+.lb_skip@0:
    JMP   .switch@12_break
 .case@14:
 .case@15:

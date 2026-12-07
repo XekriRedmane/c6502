@@ -105,4 +105,4 @@ main:
    STA   HARGS+16
    LDY   #$00
    STY   HARGS+17
-   JMP   .xjump@0
+   BEQ   .xjump@0

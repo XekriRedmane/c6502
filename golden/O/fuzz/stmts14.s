@@ -311,7 +311,7 @@ f8:
 .switch@5_break:
    LDA   #$00
    STA   __zpabi_mix__v_1
-   JMP   .loop@9_continue
+   BEQ   .loop@9_continue
 .f8@rot@0:
    LDA   __local_f8__l12
    STA   __zpabi_mix__v_1

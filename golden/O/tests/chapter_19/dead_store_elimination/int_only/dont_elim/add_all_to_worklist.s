@@ -29,7 +29,12 @@ f:
    BVC   .jcmp_novf@0
    EOR   #$80
 .jcmp_novf@0:
-   BPL   .f@asm_ssa_split@0
+   BMI   .f@ssa_block@1
+   LDA   #$4C
+   STA   __local_f__x
+   LDX   #$00
+   BEQ   .if_end@0
+.f@ssa_block@1:
    LDA   #$4D
    STA   __local_f__x
    LDX   #$00
@@ -43,11 +48,6 @@ f:
    LDX   #$00
    TXA
    RTS
-.f@asm_ssa_split@0:
-   LDA   #$4C
-   STA   __local_f__x
-   LDX   #$00
-   BEQ   .if_end@0
 
 main:
    SUBROUTINE

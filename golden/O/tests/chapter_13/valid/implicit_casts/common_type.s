@@ -148,7 +148,7 @@ tern_double_result:
    STA   HARGS+22
    LDA   #$40
    STA   HARGS+23
-   JMP   .cond_end@3
+   BNE   .cond_end@3
 .cond_else@2:
    LDA   #$65
    STA   HARGS+20

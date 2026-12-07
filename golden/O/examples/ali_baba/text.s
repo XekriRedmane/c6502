@@ -490,7 +490,7 @@ num_to_decimal:
    STA   __local_num_to_decimal__started
    LDA   #$05
    STA   __local_num_to_decimal__k
-   JMP   .loop@0_start
+   BNE   .loop@0_start
 .num_to_decimal@rot@0:
    LSR
    TAY
@@ -541,7 +541,7 @@ render_stream:
    STA   TEXT_RIGHT_MARGIN
    LDA   #$01
    STA   FONT_ROW
-   JMP   .loop@1_start
+   BNE   .loop@1_start
 .render_stream@rot@1:
    AND   #$7F
    STA   FONT_ROW
@@ -641,7 +641,7 @@ display_message:
    STA   __local_display_message__msg_1
    LDA   #$00
    STA   MSG_LINE_COUNT
-   JMP   .loop@3_start
+   BEQ   .loop@3_start
 .display_message@rot@2:
    LDA   __local_display_message__msg_0
    SEC
@@ -842,7 +842,7 @@ print_string:
 .if_end@26:
    LDY   #$01
    STY   __local_print_string__i
-   JMP   .loop@6_start
+   BNE   .loop@6_start
 .print_string@rot@5:
    LDY   __local_print_string__i
    LDA   (__local_print_string__s),Y

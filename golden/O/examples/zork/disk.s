@@ -269,7 +269,7 @@ do_rwts_on_sector:
    BCC   .loop@0_break
 .thread@0:
    INC   iob+4
-   JMP   .loop@0_continue
+   BCS   .loop@0_continue
 .loop@0_break:
    ADC   SECTORS_PER_TRACK
    STA   iob+5

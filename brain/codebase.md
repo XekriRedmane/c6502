@@ -20,6 +20,7 @@
 - [[codebase/pointer-loads]]
 - [[codebase/reducing-ir-check-failures]]
 - [[codebase/runtime-helpers]]
+- [[codebase/size-table-and-link]]
 - [[codebase/t3-restarts]]
 - [[codebase/tac-loop-shapes]]
 - [[codebase/tac-interpreter]]

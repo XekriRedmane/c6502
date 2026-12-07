@@ -854,7 +854,7 @@ setup_input:
    LDY   #$00
    LDA   (MENU_DESC_PTR),Y
    STA   __local_setup_input__n
-   JMP   .i13_loop@2_start
+   BCS   .i13_loop@2_start
 .setup_input@rot@2:
    JSR   option
    LDY   #$00
@@ -874,7 +874,7 @@ setup_input:
    STA   __local_setup_input__3
    LDA   #$00
    STA   __local_setup_input__0
-   JMP   .i13_i4_loop@1_start
+   BEQ   .i13_i4_loop@1_start
 .setup_input@rot@1:
    ADC   __local_setup_input__5
    STA   __local_setup_input__m
@@ -1361,7 +1361,10 @@ format_slot_number:
    LDA   slot_number
    STA   __local_format_slot_number__ones
    CMP   #$0A
-   BCC   .format_slot_number@asm_ssa_split@0
+   BCS   .format_slot_number@ssa_block@1
+   LDA   #$A0
+   BNE   .if_end@44
+.format_slot_number@ssa_block@1:
    SBC   #$0A
    STA   __local_format_slot_number__ones
    LDA   #$B1
@@ -1374,9 +1377,6 @@ format_slot_number:
    STA   S_CONTINUE_GAME_NUMBER+23
    STA   S_SAVE_IN_SLOT+27
    RTS
-.format_slot_number@asm_ssa_split@0:
-   LDA   #$A0
-   BNE   .if_end@44
 
 slot_update:
    SUBROUTINE

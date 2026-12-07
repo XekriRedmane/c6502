@@ -356,7 +356,7 @@ div_by_7:
    STA   __local_div_by_7__x_0
    LDY   #$01
    STY   __local_div_by_7__d_1
-   JMP   .loop@0_start
+   BNE   .loop@0_start
 .div_by_7@rot@0:
    ASL   __local_div_by_7__q
    LDA   __local_div_by_7__n_0
@@ -626,7 +626,7 @@ iris_wipe_step:
    STA   __local_iris_wipe_step__d_0
    BCC   .if_end@10
    INC   __local_iris_wipe_step__d_1
-   JMP   .if_end@10
+   BCS   .if_end@10
 .if_else@11:
    LDA   __local_iris_wipe_step__x
    SEC
@@ -753,7 +753,6 @@ show_anim_line:
    STX   __local_show_anim_line__rows_1
    LDA   #$51
    STA   GAME_ROWNUM
-   JMP   .loop@4_start
 .show_anim_line@rot@2:
    LDX   #$20
    JSR   row_to_addr
@@ -775,7 +774,7 @@ show_anim_line:
    STA   __local_show_anim_line__3
    LDA   #$00
    STA   __local_show_anim_line__i
-   JMP   .loop@5_start
+   CLC
 .show_anim_line@rot@1:
    ADC   __local_show_anim_line__3
    TAX
@@ -790,12 +789,10 @@ show_anim_line:
    LDY   #$0D
    STA   (__local_show_anim_line__y),Y
    INC   __local_show_anim_line__i
-.loop@5_start:
    LDA   __local_show_anim_line__i
    CMP   #$0E
    BCC   .show_anim_line@rot@1
    INC   GAME_ROWNUM
-.loop@4_start:
    LDA   GAME_ROWNUM
    CMP   #$5F
    BCC   .show_anim_line@rot@2
@@ -803,7 +800,7 @@ show_anim_line:
    STA   __local_show_anim_line__x
    LDY   #$FF
    STY   __local_show_anim_line__y
-   JMP   .loop@6_keep_start
+   BNE   .loop@6_keep_start
 .loop@7_keep_start:
    DEC   __local_show_anim_line__y
    BNE   .loop@7_keep_start

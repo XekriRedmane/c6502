@@ -286,7 +286,7 @@ f3:
    BEQ   .and_false@3
    LDA   #$01
    STA   __local_f3__r_1
-   JMP   .and_end@4
+   BNE   .and_end@4
 .and_false@3:
    LDA   #$00
    STA   __local_f3__r_1
@@ -789,7 +789,7 @@ f1:
    STA   $C2
    STA   $C1
    STA   $C0
-   JMP   .if_end@7
+   BEQ   .if_end@7
 .if_else@8:
    LDA   #$FA
    STA   $C3

@@ -196,7 +196,7 @@ f5:
    BEQ   .and_false@0
    LDA   #$01
    STA   __local_f5__r_1
-   JMP   .and_end@1
+   BNE   .and_end@1
 .and_false@0:
    LDA   #$00
    STA   __local_f5__r_1
@@ -249,11 +249,11 @@ f4:
    BNE   .or_true@2
    LDA   #$00
    STA   __local_f4__16
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .or_true@2:
    LDA   #$01
    STA   __local_f4__16
-   JMP   .loop@1_start
+   BNE   .loop@1_start
 .f4@rot@0:
    LDA   __local_f4__l0_0
    CLC
@@ -484,7 +484,7 @@ f2:
    STA   __local_f2__l0_1
    STA   __local_f2__l0_2
    STA   __local_f2__l0_3
-   JMP   .loop@2_start
+   BEQ   .loop@2_start
 .f2@rot@1:
    LDA   __local_f2__l0_0
    CLC

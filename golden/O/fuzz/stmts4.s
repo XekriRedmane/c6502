@@ -333,7 +333,7 @@ f9:
    STA   z4
    LDA   #$00
    STA   __local_f9__w15
-   JMP   .loop@0_continue
+   BEQ   .loop@0_continue
 .f9@rot@0:
    LDX   #$05
 .shift_loop@10:
@@ -469,7 +469,7 @@ main:
    BEQ   .cond_else@2
    LDA   #$00
    STA   __zpabi_f24__p26_0
-   JMP   .cond_end@3
+   BEQ   .cond_end@3
 .cond_else@2:
    LDA   gs7+1
    STA   __zpabi_f24__p26_0

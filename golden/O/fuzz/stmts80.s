@@ -423,7 +423,7 @@ f19:
    STA   __local_f19__l23
    LDA   #$00
    STA   __local_f19__w27
-   JMP   .loop@11_continue
+   BEQ   .loop@11_continue
 .f19@rot@0:
    LDA   __local_f19__l23
    AND   #$5A

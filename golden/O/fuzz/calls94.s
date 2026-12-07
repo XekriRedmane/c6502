@@ -195,7 +195,7 @@ f2:
    STA   $81
    LDA   #$00
    STA   $80
-   JMP   .and_end@3
+   BEQ   .and_end@3
 .and_false@2:
    LDA   #$00
    STA   $81
@@ -432,7 +432,7 @@ f0:
    BNE   .or_true@6
    LDA   #$00
    STA   __local_f0__l0
-   JMP   .vthread@0
+   BEQ   .vthread@0
 .or_true@6:
    LDA   #$01
    STA   __local_f0__l0

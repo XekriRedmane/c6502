@@ -469,7 +469,7 @@ main:
    LDA   #$00
    STA   __local_main__7
    STA   __local_main__4
-   JMP   .cond_end@8
+   BEQ   .cond_end@8
 .cond_else@7:
    LDA   g1
    STA   __local_main__7

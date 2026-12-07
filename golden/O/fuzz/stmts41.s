@@ -215,7 +215,7 @@ f8:
 
    LDA   #$00
    STA   __local_f8__w13
-   JMP   .loop@0_continue
+   BEQ   .loop@0_continue
 .f8@rot@0:
    LDA   #$00
    STA   __zpabi_mix__v_0
@@ -329,7 +329,6 @@ f14:
    ASL
    ASL
    STA   ga4+2
-   STA   @6.s18
    LSR   gs5+6
    ROR   gs5+5
    ROR   gs5+4
@@ -338,7 +337,6 @@ f14:
    ROR   gs5+1
    LDA   #$00
    STA   __local_f14__i19
-   JMP   .loop@1_start
 .f14@rot@1:
    AND   #$03
    TAX
@@ -352,7 +350,6 @@ f14:
    STA   g2+2
    STA   g2+3
    INC   __local_f14__i19
-.loop@1_start:
    LDA   __local_f14__i19
    CMP   #$04
    BCC   .f14@rot@1
@@ -393,7 +390,7 @@ f20:
    BNE   .lb_skip@0
    JMP   .switch@2_break
 .lb_skip@0:
-   JMP   .default@5
+   BNE   .default@5
 .case@3:
    LDA   __local_f20__p21_0
    CLC

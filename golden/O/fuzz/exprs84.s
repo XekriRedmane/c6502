@@ -49,9 +49,11 @@ check:
    BNE   .jcmp_skip@0
    LDA   __local_check__fail_0
    CMP   #$01
-   BNE   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .jcmp_skip@0
+   LDA   #$00
+   STA   __local_check__fail_0
+   STA   __local_check__fail_1
+   BEQ   .if_end@3
 .jcmp_skip@0:
    LDA   #$02
    STA   __local_check__fail_0
@@ -347,11 +349,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
-   JMP   .if_end@3
 
 main:
    SUBROUTINE

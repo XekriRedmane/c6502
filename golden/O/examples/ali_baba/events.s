@@ -641,7 +641,7 @@ update_event_list:
    STA   __local_update_event_list__e
    BCC   .loop@0_start
    INC   __local_update_event_list__1
-   JMP   .loop@0_start
+   BCS   .loop@0_start
 
 trigger_scene_event:
    SUBROUTINE
@@ -1011,15 +1011,15 @@ event_spawn_mob:
    STA   __local_event_spawn_mob__index
    LDY   #$08
    LDA   (CHAR_PTR),Y
-   BEQ   .if_end@31
+   BEQ   .event_spawn_mob@asm_ssa_split@0
    JSR   pick_random_char
    STA   __local_event_spawn_mob__index
    LDY   #$08
    LDA   (CHAR_PTR),Y
    BEQ   .if_end@32
    RTS
+.event_spawn_mob@asm_ssa_split@0:
 .if_end@32:
-.if_end@31:
    LDY   #$05
    LDA   (CHAR_PTR),Y
    AND   #$60
@@ -1279,7 +1279,6 @@ init_drop_gold:
    STA   __local_init_drop_gold__mask
    LDY   #$80
    STY   __local_init_drop_gold__2
-   JMP   .i2_loop@13_continue
 .init_drop_gold@rot@5:
    LDA   __local_init_drop_gold__4
    AND   __local_init_drop_gold__mask
@@ -1290,7 +1289,6 @@ init_drop_gold:
    BNE   .i2_loop@13_break
    LSR   __local_init_drop_gold__2
    ROR   __local_init_drop_gold__mask
-.i2_loop@13_continue:
    LDA   __local_init_drop_gold__mask
    ORA   __local_init_drop_gold__2
    BNE   .init_drop_gold@rot@5

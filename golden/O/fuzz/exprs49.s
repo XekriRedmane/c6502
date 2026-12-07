@@ -72,14 +72,16 @@ check:
 .shift_done@3:
    LDA   __local_check__2
    CMP   __local_check__0
-   BEQ   .lb_skip@1
-   JMP   .check@asm_ssa_split@0
-.lb_skip@1:
+   BEQ   .check@asm_ssa_block@4
+.xjump@0:
+   LDA   #$00
+   STA   __local_check__fail
+   LDY   #$00
+   BEQ   .if_end@2
+.check@asm_ssa_block@4:
    LDA   HARGS
    CMP   __local_check__fail
-   BEQ   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BNE   .xjump@0
    LDA   #$01
    STA   __local_check__fail
    LDY   #$00
@@ -277,11 +279,6 @@ check:
    TAX
    LDA   __local_check__fail
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail
-   LDY   #$00
-   JMP   .if_end@2
 
 main:
    SUBROUTINE

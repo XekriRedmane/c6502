@@ -105,10 +105,17 @@ test_binary:
    JMP   .if_end@6
 .if_else@7:
    TXA
-   BNE   .test_binary@asm_ssa_split@0
+   BEQ   .test_binary@asm_ssa_block@1
+.xjump@0:
+   LDA   __zpabi_test_binary__arg2_0
+   STA   __local_test_binary__arg2_0
+   LDA   __zpabi_test_binary__arg2_1
+   STA   __local_test_binary__arg2_1
+   JMP   .if_end@8
+.test_binary@asm_ssa_block@1:
    LDA   __local_test_binary__arg2_0
    CMP   #$01
-   BNE   .test_binary@asm_ssa_split@0
+   BNE   .xjump@0
    LDA   #$03
    STA   __local_test_binary__arg2_0
    LDA   #$00
@@ -127,19 +134,17 @@ test_binary:
    LDA   HARGS+4
    LDX   HARGS+5
    RTS
-.test_binary@asm_ssa_split@0:
-   LDA   __zpabi_test_binary__arg2_0
-   STA   __local_test_binary__arg2_0
-   LDA   __zpabi_test_binary__arg2_1
-   STA   __local_test_binary__arg2_1
-   JMP   .if_end@8
 
 test_unary:
    SUBROUTINE
 
    STX   __local_test_unary__arg_0
    ORA   __local_test_unary__arg_0
-   BEQ   .test_unary@asm_ssa_split@0
+   BNE   .test_unary@ssa_block@1
+   LDA   __zpabi_test_unary__arg_0
+   STA   __local_test_unary__arg_0
+   JMP   .if_end@9
+.test_unary@ssa_block@1:
    LDA   #$05
    STA   __local_test_unary__arg_0
    LDA   #$00
@@ -154,10 +159,6 @@ test_unary:
    TAX
    LDA   __local_test_unary__arg_0
    RTS
-.test_unary@asm_ssa_split@0:
-   LDA   __zpabi_test_unary__arg_0
-   STA   __local_test_unary__arg_0
-   JMP   .if_end@9
 
 f:
    SUBROUTINE
@@ -175,15 +176,15 @@ test_funcall:
 
    STX   __local_test_funcall__arg
    ORA   __local_test_funcall__arg
-   BEQ   .test_funcall@asm_ssa_split@0
+   BNE   .test_funcall@ssa_block@1
+   LDA   __zpabi_test_funcall__arg_0
+   LDX   __zpabi_test_funcall__arg_1
+   JMP   .if_end@10
+.test_funcall@ssa_block@1:
    LDA   #$07
    LDX   #$00
 .if_end@10:
    JMP   f
-.test_funcall@asm_ssa_split@0:
-   LDA   __zpabi_test_funcall__arg_0
-   LDX   __zpabi_test_funcall__arg_1
-   JMP   .if_end@10
 
 main:
    SUBROUTINE

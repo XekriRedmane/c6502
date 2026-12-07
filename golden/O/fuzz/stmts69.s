@@ -460,7 +460,7 @@ main:
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1
-   JMP   .cond_end@5
+   BEQ   .cond_end@5
 .cond_else@4:
    LDA   #$FF
    STA   __zpabi_mix__v_0

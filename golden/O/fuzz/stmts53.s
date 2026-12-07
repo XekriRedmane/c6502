@@ -392,7 +392,7 @@ f10:
    LDA   #$00
    STA   __local_f10__w15
    CLC
-   JMP   .loop@4_continue
+   BEQ   .loop@4_continue
 .f10@rot@0:
    INC   z4
    LDA   __local_f10__0
@@ -450,7 +450,7 @@ main:
    BNE   .or_true@4
    LDA   #$00
    STA   __zpabi_mix__v_1
-   JMP   .or_end@5
+   BEQ   .or_end@5
 .or_true@4:
    LDA   #$01
    STA   __zpabi_mix__v_1

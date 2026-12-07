@@ -445,7 +445,7 @@ f13:
    BEQ   .if_end@1
    LDA   #$00
    STA   __local_f13__w16
-   JMP   .loop@2_continue
+   BEQ   .loop@2_continue
 .f13@rot@0:
    LDX   #>__local_f13__l15
    LDA   #<__local_f13__l15
@@ -519,7 +519,7 @@ f18:
    BEQ   .switch@8_break
    LDA   #$00
    STA   __local_f18__w24
-   JMP   .loop@13_continue
+   BEQ   .loop@13_continue
 .f18@rot@1:
    INC   __local_f18__p19
    LDA   g2

@@ -409,7 +409,7 @@ f4:
    INC   __local_f4__l0_2
    BNE   .loop@0_start
    INC   __local_f4__l0_3
-   JMP   .loop@0_start
+   BCS   .loop@0_start
 .f4@rot@0:
    LDA   __local_f4__l0_0
    CLC
@@ -459,7 +459,7 @@ f4:
    BEQ   .and_false@1
    LDA   #$01
    STA   __local_f4__0
-   JMP   .and_end@2
+   BNE   .and_end@2
 .and_false@1:
    LDA   #$00
    STA   __local_f4__0
@@ -1039,7 +1039,7 @@ f2:
    INC   $C2
    BNE   .if_end@3
    INC   $C1
-   JMP   .if_end@3
+   BCS   .if_end@3
 .if_else@4:
    LDA   $C0
    EOR   #$05
@@ -1144,7 +1144,7 @@ f2:
    STA   $C3
    LDA   #$00
    STA   $C2
-   JMP   .and_end@6
+   BEQ   .and_end@6
 .and_false@5:
    LDA   #$00
    STA   $C3

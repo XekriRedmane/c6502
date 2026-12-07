@@ -288,7 +288,7 @@ f7:
    LDA   #$00
    STA   __local_f7__w16
    CLC
-   JMP   .loop@2_continue
+   BEQ   .loop@2_continue
 .f7@rot@0:
    LDA   __local_f7__l11_0
    AND   #$81

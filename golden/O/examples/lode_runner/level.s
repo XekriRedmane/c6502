@@ -387,7 +387,7 @@ load_level:
    STA   LADDER_LOCS_ROW,X
    TYA
    STA   LADDER_LOCS_COL,X
-   JMP   .i0_draw_level_page2@remove
+   BCC   .i0_draw_level_page2@remove
 .i0_case@4:
    INC   GOLD_COUNT
    JMP   .i0_switch@2_break
@@ -416,7 +416,7 @@ load_level:
    STA   __local_load_level__0
    LDA   #$00
    STA   (__local_load_level__dst),Y
-   JMP   .i0_switch@2_break
+   BEQ   .i0_switch@2_break
 .i0_case@6:
    LDA   PLAYER_COL
    BPL   .i0_draw_level_page2@remove
@@ -427,11 +427,11 @@ load_level:
    STA   PLAYER_Y_ADJ
    LDA   #$08
    STA   PLAYER_ANIM_STATE
-   JMP   .xjump@0
+   BNE   .xjump@0
 .i0_case@7:
    LDA   #$01
    STA   __local_load_level__sprite
-   JMP   .i0_switch@2_break
+   BNE   .i0_switch@2_break
 .i0_draw_level_page2@remove:
    LDX   GAME_ROWNUM
    LDA   LEVEL_BG@lo,X
@@ -707,7 +707,7 @@ enable_next_level_ladders:
    BEQ   .if_end@23
    LDA   #$01
    STA   LADDER_LOCS_COL
-   JMP   .loop@20_continue
+   BNE   .loop@20_continue
 .if_end@23:
    LDA   #$03
    STA   (__local_enable_next_level_ladders__3),Y

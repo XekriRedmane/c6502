@@ -314,7 +314,7 @@ TEST_CASE("stdbit: the leading zeros of a byte") {
   // Shift a copy right until it's zero, counting down from 8.
   CHECK(f_body("stdc_leading_zeros(c)", "unsigned char c; unsigned r;") ==
         std::vector<std::string>{"LDA c", "STA __local_f__1", "LDA #$08", "STA __local_f__0",
-                                 "JMP .stdbit_test@2", ".stdbit_body@1:", "LSR __local_f__1",
+                                 "BNE .stdbit_test@2", ".stdbit_body@1:", "LSR __local_f__1",
                                  "DEC __local_f__0", ".stdbit_test@2:", "LDA __local_f__1",
                                  "BNE .stdbit_body@1", "LDA __local_f__0", "STA r", "LDA #$00",
                                  "STA r+1", "RTS"});
@@ -330,7 +330,7 @@ TEST_CASE("stdbit: the count of ones of an int") {
                                  "STA __local_f__3",
                                  "LDA #$00",
                                  "STA __local_f__0",
-                                 "JMP .stdbit_test@2",
+                                 "BEQ .stdbit_test@2",
                                  ".stdbit_body@1:",
                                  "LDA __local_f__2",
                                  "LSR",

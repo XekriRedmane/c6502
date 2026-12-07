@@ -299,7 +299,7 @@ f12:
    BNE   .lb_skip@1
    JMP   .switch@0_break
 .lb_skip@1:
-   JMP   .default@4
+   BNE   .default@4
 .case@1:
    LDA   g1+1
    BMI   .sx_neg@6
@@ -524,7 +524,7 @@ f21:
    STA   z5+2
    BCS   .switch@13_break
    DEC   z5+3
-   JMP   .switch@13_break
+   BCC   .switch@13_break
 .case@16:
 .default@17:
    LDA   #$01
@@ -665,7 +665,7 @@ main:
    STA   __local_main__l39
    LDA   #$00
    STA   __zpabi_mix__v_0
-   JMP   .loop@35_continue
+   BEQ   .loop@35_continue
 .main@rot@0:
    LDA   z7
    AND   #$01

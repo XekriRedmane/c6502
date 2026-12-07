@@ -19,12 +19,12 @@ multi_path:
 
    STX   __local_multi_path__x
    ORA   __local_multi_path__x
-   BEQ   .multi_path@asm_ssa_split@0
-   LDA   #$04
+   BNE   .multi_path@ssa_block@1
+   LDA   #$03
    LDX   #$00
    RTS
-.multi_path@asm_ssa_split@0:
-   LDA   #$03
+.multi_path@ssa_block@1:
+   LDA   #$04
    LDX   #$00
    RTS
 

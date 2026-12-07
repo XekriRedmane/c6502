@@ -224,7 +224,7 @@ f6:
    STA   __local_f6__3
    STA   __local_f6__l12
    STA   __local_f6__w14
-   JMP   .loop@0_continue
+   BEQ   .loop@0_continue
 .f6@rot@1:
    LDA   gs5+2
    BEQ   .if_end@0
@@ -237,7 +237,7 @@ f6:
    LDA   __local_f6__3
    LDA   #$00
    STA   __local_f6__w14
-   JMP   .loop@1_continue
+   BEQ   .loop@1_continue
 .f6@rot@0:
    LDA   __local_f6__l12
    LDY   #$00

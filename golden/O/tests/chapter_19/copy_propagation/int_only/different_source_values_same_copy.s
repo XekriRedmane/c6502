@@ -89,7 +89,7 @@ target:
    LDA   #$14
    STA   @4.y
    STA   @3.x
-   JMP   .if_end@0
+   BNE   .if_end@0
 .if_else@1:
    JSR   target@run0
    LDA   #$64
@@ -203,7 +203,7 @@ main:
    STA   HARGS+16
    LDY   #$00
    STY   HARGS+17
-   JMP   .xjump@1
+   BEQ   .xjump@1
 
 main@run1:
    SUBROUTINE

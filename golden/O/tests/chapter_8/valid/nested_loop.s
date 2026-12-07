@@ -51,7 +51,7 @@ main:
    STA   __local_main__y_0
    BCS   .loop@1_continue
    DEC   __local_main__y_1
-   JMP   .loop@1_continue
+   BCC   .loop@1_continue
 .loop@0_break:
    CPX   #$00
    BNE   .and_false@0

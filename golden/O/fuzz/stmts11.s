@@ -200,7 +200,7 @@ f7:
    LDA   #$00
    STA   __local_f7__w14
    CLC
-   JMP   .loop@2_continue
+   BEQ   .loop@2_continue
 .f7@rot@0:
    DEC   __local_f7__p9
    LDA   __local_f7__l11

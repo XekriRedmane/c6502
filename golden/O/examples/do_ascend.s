@@ -46,7 +46,7 @@ do_ascend:
    STA   dsc_floor
    LDA   #$FF
    STA   ent_rescued
-   JMP   .loop@0_start
+   BNE   .loop@0_start
 .do_ascend@rot@0:
    LDA   #$FF
    STA   entity_hit_state,Y

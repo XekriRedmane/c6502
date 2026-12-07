@@ -345,7 +345,7 @@ f1:
    STA   __local_f1__l0_3
    LDA   #$00
    STA   __local_f1__l0_1
-   JMP   .loop@0_start
+   BEQ   .loop@0_start
 .f1@rot@0:
    LDA   __local_f1__l0_0
    CLC

@@ -797,7 +797,7 @@ keep_digging:
    BEQ   .cond_else@50
    LDA   #$0C
    STA   __local_keep_digging__5
-   JMP   .cond_end@51
+   BNE   .cond_end@51
 .cond_else@50:
    LDA   #$00
    STA   __local_keep_digging__5
@@ -895,7 +895,7 @@ keep_digging:
    LDA   #$08
 .cond_end@63:
    STA   PLAYER_ANIM_STATE
-   JMP   .if_end@60
+   BNE   .if_end@60
 .if_else@61:
    LDA   __local_keep_digging__state
    CMP   #$06
@@ -940,7 +940,7 @@ keep_digging:
    STA   BRICK_DIG_COLS,X
    LDA   #$B4
    STA   BRICK_FILL_TIMERS,X
-   JMP   .i5@end
+   BNE   .i5@end
 .i5_if_end@49:
    INX
    CPX   #$1E

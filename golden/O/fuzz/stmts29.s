@@ -522,7 +522,7 @@ main:
 .switch@6_break:
    LDA   #$00
    STA   __local_main__w18
-   JMP   .loop@9_continue
+   BEQ   .loop@9_continue
 .main@rot@0:
    LDA   #$03
    STA   __zpabi_mix__v_0

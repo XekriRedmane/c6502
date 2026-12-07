@@ -52,7 +52,7 @@ target:
    BNE   .lb_skip@2
    JMP   .loop@0_break
 .lb_skip@2:
-   JMP   .loop@1_continue
+   BNE   .loop@1_continue
 .target@rot@0:
    ORA   __zpabi_target__c_0
    BEQ   .loop@2_continue

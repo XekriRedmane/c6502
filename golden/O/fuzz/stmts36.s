@@ -349,7 +349,7 @@ f17:
    LDA   #$00
    STA   __local_f17__w23
    CLC
-   JMP   .loop@10_continue
+   BEQ   .loop@10_continue
 .f17@rot@0:
    LDA   z5
    LDA   z5+1

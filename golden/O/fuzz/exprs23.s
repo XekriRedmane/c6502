@@ -56,13 +56,15 @@ check:
    STA   __local_check__fail_1
    LDA   __local_check__fail_0
    CMP   __local_check__fail_1
-   BEQ   .lb_skip@1
-   JMP   .check@asm_ssa_split@0
-.lb_skip@1:
+   BNE   .vthread@0
    LDA   __local_check__r
-   BEQ   .lb_skip@0
-   JMP   .check@asm_ssa_split@0
-.lb_skip@0:
+   BEQ   .check@ssa_block@1
+.vthread@0:
+   LDA   #$00
+   STA   __local_check__fail_0
+   STA   __local_check__fail_1
+   BEQ   .if_end@0
+.check@ssa_block@1:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
@@ -457,11 +459,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-.check@asm_ssa_split@0:
-   LDA   #$00
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
-   JMP   .if_end@0
 
 check@run0:
    SUBROUTINE

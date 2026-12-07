@@ -23,8 +23,10 @@ target:
    CMP   #$01
    BEQ   .case@1
    CMP   #$02
-   BEQ   .target@asm_ssa_split@0
    BNE   .default@3
+   LDA   #$0A
+   LDX   #$00
+   RTS
 .case@1:
    LDA   #$00
    LDX   #$00
@@ -32,10 +34,6 @@ target:
 .default@3:
    LDX   #$FF
    TXA
-   RTS
-.target@asm_ssa_split@0:
-   LDA   #$0A
-   LDX   #$00
    RTS
 
 main:

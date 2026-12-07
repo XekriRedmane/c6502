@@ -316,8 +316,7 @@ past_threshold:
    CMP   #$2E
    BNE   .if_end@3
    LDA   __local_past_threshold__reading
-   SEC
-   SBC   __local_past_threshold__threshold
+   CMP   __local_past_threshold__threshold
    RTS
 .if_end@3:
    CLC

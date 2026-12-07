@@ -1675,8 +1675,7 @@ to_decimal3:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$64
+   CMP   #$64
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1775,8 +1774,7 @@ to_decimal3:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2095,8 +2093,7 @@ char_to_sprite_num:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$C1
+   CMP   #$C1
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2126,8 +2123,7 @@ char_to_sprite_num:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$DB
+   CMP   #$DB
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2272,8 +2268,7 @@ char_to_sprite_num:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$07
+   CMP   #$07
    INY
    LDA   (FP),Y
    SBC   #$00

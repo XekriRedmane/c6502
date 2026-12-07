@@ -866,8 +866,7 @@ random_in_range:
    BNE   .shift_loop@1
 .shift_done@2:
    LDA   __local_random_in_range__0
-   SEC
-   SBC   #$40
+   CMP   #$40
    LDA   __local_random_in_range__1
    SBC   #$00
    BVC   .jcmp_novf@3
@@ -1032,8 +1031,7 @@ cold_restart:
    INC   __local_cold_restart__0
 .loop@11_start:
    LDA   __local_cold_restart__p
-   SEC
-   SBC   #$70
+   CMP   #$70
    LDA   __local_cold_restart__0
    SBC   #$A5
    BCC   .cold_restart@rot@5

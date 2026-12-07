@@ -51,8 +51,6 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   SEC
-   SBC   __local_main__5
    TXA
    SBC   __local_main__4
    BCS   .if_end@1
@@ -68,8 +66,7 @@ main:
    ADC   #$00
    STA   __local_main__2
    LDA   __local_main__5
-   SEC
-   SBC   __local_main__3
+   CMP   __local_main__3
    TXA
    SBC   __local_main__2
    BCC   .if_end@2
@@ -84,8 +81,7 @@ main:
    ADC   #$00
    STA   __local_main__0
    LDA   __local_main__3
-   SEC
-   SBC   __local_main__1
+   CMP   __local_main__1
    LDA   __local_main__2
    SBC   __local_main__0
    BCS   .if_end@3
@@ -94,7 +90,7 @@ main:
    RTS
 .if_end@3:
    LDA   __local_main__5
-   SBC   __local_main__1
+   CMP   __local_main__1
    TXA
    SBC   __local_main__0
    BCC   .if_end@4

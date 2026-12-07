@@ -67,8 +67,7 @@ check:
    ADC   __local_check__fail_1
    STA   __local_check__fail_1
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   __local_check__1
+   CMP   __local_check__1
    LDA   __zpabi_check__v3_1
    SBC   __local_check__0
    LDA   __zpabi_check__v3_2
@@ -187,9 +186,7 @@ check:
    EOR   #$FF
    STA   __local_check__3
    LDA   #$00
-   SEC
-   SBC   __zpabi_check__v3_0
-   LDA   #$00
+   CMP   __zpabi_check__v3_0
    SBC   __zpabi_check__v3_1
    LDA   #$00
    SBC   __zpabi_check__v3_2
@@ -219,8 +216,7 @@ check:
 .sx_done@6:
    STA   __local_check__0
    LDA   __local_check__1
-   SEC
-   SBC   __local_check__2
+   CMP   __local_check__2
    LDA   __local_check__0
    SBC   #$00
    BVC   .cmp_novf@7
@@ -272,8 +268,7 @@ check:
    EOR   #$3F
    STA   __local_check__1
    LDA   __zpabi_check__v5_0
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   __zpabi_check__v5_1
    SBC   __local_check__2
    LDA   __zpabi_check__v5_2

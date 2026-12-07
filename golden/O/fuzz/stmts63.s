@@ -92,7 +92,6 @@ __local_mix__3	EQU	$B1
 ; item f14@run2 section=.text local=true zero=false
 ; item f14@run1 section=.text local=true zero=false
 ; item f22 section=.text local=false zero=false
-; item f22@run5 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
 ; item ga4 section=.data local=false zero=false
@@ -470,7 +469,10 @@ f22:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   JSR   f22@run5
+   STA   __zpabi_mix__v_0
+   LDA   @17.s28
+   SEC
+   SBC   g2
    STA   __local_f22__1
    LDA   @17.s28+1
    SBC   __zpabi_mix__v_0
@@ -485,7 +487,9 @@ f22:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   JSR   f22@run5
+   STA   __zpabi_mix__v_0
+   LDA   @17.s28
+   CMP   g2
    LDA   @17.s28+1
    SBC   __zpabi_mix__v_0
    BCC   .lb_skip@1
@@ -614,15 +618,6 @@ f22:
    STA   HARGS+16
    LDA   #$00
    BEQ   .xjump@0
-
-f22@run5:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_0
-   LDA   @17.s28
-   SEC
-   SBC   g2
-   RTS
 
 main:
    SUBROUTINE

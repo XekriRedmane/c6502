@@ -31,9 +31,7 @@ target:
    STA   @0.i+1
 .loop@0_continue:
    LDA   #$00
-   SEC
-   SBC   j
-   LDA   #$00
+   CMP   j
    SBC   j+1
    BVC   .cmp_novf@0
    EOR   #$80

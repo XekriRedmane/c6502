@@ -494,8 +494,7 @@ print_zstring:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -583,8 +582,7 @@ print_zstring:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$06
+   CMP   #$06
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1019,8 +1017,7 @@ A_mod_3:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00

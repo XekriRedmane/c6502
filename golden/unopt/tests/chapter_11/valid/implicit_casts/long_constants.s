@@ -124,8 +124,7 @@ main:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   SEC
-   SBC   #$64
+   CMP   #$64
    INY
    LDA   (FP),Y
    SBC   #$00

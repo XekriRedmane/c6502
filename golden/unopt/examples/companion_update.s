@@ -629,8 +629,7 @@ entity_proximity:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$40
+   CMP   #$40
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -660,8 +659,7 @@ entity_proximity:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$47
+   CMP   #$47
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -848,8 +846,7 @@ entity_proximity:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$30
+   CMP   #$30
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -879,8 +876,7 @@ entity_proximity:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$38
+   CMP   #$38
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -950,8 +946,7 @@ entity_proximity:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$50
+   CMP   #$50
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -981,8 +976,7 @@ entity_proximity:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$58
+   CMP   #$58
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1650,8 +1644,7 @@ player_catch:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$40
+   CMP   #$40
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1680,8 +1673,7 @@ player_catch:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$50
+   CMP   #$50
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1791,9 +1783,8 @@ player_catch:
    STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y
-   SEC
    LDY   #$17
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$12
    LDA   (FP),Y
    LDY   #$18
@@ -1885,9 +1876,8 @@ player_catch:
    STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
-   SEC
    LDY   #$27
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$22
    LDA   (FP),Y
    LDY   #$28
@@ -1982,8 +1972,7 @@ active_pos_step:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2198,8 +2187,7 @@ active_pos_step:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$52
+   CMP   #$52
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2385,8 +2373,7 @@ active_neg_step:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2600,8 +2587,7 @@ active_neg_step:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$3E
+   CMP   #$3E
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3815,8 +3801,7 @@ companion_update:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$9A
+   CMP   #$9A
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -103,8 +103,7 @@ target:
    INY
    STA   (FP),Y
    LDA   counter
-   SEC
-   SBC   #$05
+   CMP   #$05
    LDA   counter+1
    SBC   #$00
    BVC   .cmp_novf@0

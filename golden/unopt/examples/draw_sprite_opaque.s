@@ -268,8 +268,7 @@ draw_sprite_opaque:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$28
+   CMP   #$28
    INY
    LDA   (FP),Y
    SBC   #$00

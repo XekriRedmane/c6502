@@ -455,8 +455,7 @@ f16:
    STA   __local_f16__1
    STA   __zpabi_mix__v_0
    LDA   z5
-   SEC
-   SBC   g4
+   CMP   g4
    LDA   z5+1
    SBC   g4+1
    LDA   __local_f16__5

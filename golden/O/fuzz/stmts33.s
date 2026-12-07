@@ -345,8 +345,7 @@ f14:
    STA   gs7+5
    STA   gs7+6
    LDA   #$FE
-   SEC
-   SBC   z4
+   CMP   z4
    LDA   #$00
    ROL
    STA   __local_f14__6
@@ -517,8 +516,7 @@ main:
 .if_else@5:
    LDY   #$00
    LDA   (gp8),Y
-   SEC
-   SBC   #$80
+   CMP   #$80
    LDA   #$00
    ROL
    TAX
@@ -576,8 +574,7 @@ main:
    JMP   .if_end@11
 .if_else@12:
    LDA   gs7+3
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   gs7+4
    SBC   #$00
    LDA   gs7+5

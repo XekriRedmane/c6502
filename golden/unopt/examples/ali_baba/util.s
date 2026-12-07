@@ -530,9 +530,8 @@ delay_with_animation:
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
-   SEC
    LDY   #$05
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$06
@@ -741,9 +740,8 @@ idle_anim_handler:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$0C
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$0D
@@ -1253,9 +1251,8 @@ get_char_record:
    INY
    STA   (FP),Y
    LDA   #$80
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -1504,9 +1501,8 @@ clamp_char_field:
    STA   (FP),Y
    LDY   #$13
    LDA   (FP),Y
-   SEC
    LDY   #$15
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$16
@@ -1701,9 +1697,8 @@ copy_pc_name_to_buf:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$07
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$08
@@ -2000,9 +1995,8 @@ is_player_character:
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   SEC
    LDY   #$06
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$07
@@ -2805,8 +2799,7 @@ random_in_range:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$82
+   CMP   #$82
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2875,8 +2868,7 @@ random_in_range:
 .shift_done@36:
    LDY   #$11
    LDA   (FP),Y
-   SEC
-   SBC   #$40
+   CMP   #$40
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3096,10 +3088,8 @@ random_in_range:
    LDY   #$3A
    STA   (FP),Y
    LDA   #$00
-   SEC
    DEY
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@46
@@ -3733,9 +3723,8 @@ cold_restart:
    STA   (FP),Y
 .loop@11_start:
    LDA   #$6F
-   SEC
    LDY   #$0C
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$A5
    INY
    SBC   (FP),Y

@@ -442,8 +442,7 @@ f24:
 .sx_done@13:
    STA   __local_f24__2
    LDA   gs7+2
-   SEC
-   SBC   __local_f24__3
+   CMP   __local_f24__3
    LDA   gs7+3
    SBC   __local_f24__2
    BVC   .cmp_novf@14

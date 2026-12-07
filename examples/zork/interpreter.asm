@@ -286,9 +286,9 @@ __main_end	EQU	$0962
 __main_load_end	EQU	$0962
 __text_load	EQU	$0962
 __text_start	EQU	$0962
-__text_size	EQU	$0FBB
-__text_end	EQU	$191D
-__text_load_end	EQU	$191D
+__text_size	EQU	$0FB7
+__text_end	EQU	$1919
+__text_load_end	EQU	$1919
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -744,9 +744,9 @@ do_0op:
    PHA
    RTS
 .jtab@0:
-   DC.B  $E5, $0A, $E8, $0A, $1A, $11, $EE, $0A
+   DC.B  $E5, $0A, $E8, $0A, $16, $11, $EE, $0A
    DC.B  $00, $0B, $F9, $31, $9A, $32, $FF, $2B
-   DC.B  $F7, $0A, $8A, $09, $05, $2C, $2D, $12
+   DC.B  $F7, $0A, $8A, $09, $05, $2C, $29, $12
 .case@4:
    JMP   branch@tail1
 .case@5:
@@ -779,9 +779,9 @@ do_1op:
    PHA
    RTS
 .jtab@1:
-   DC.B  $35, $0B, $77, $14, $3C, $15, $48, $15
-   DC.B  $10, $17, $8C, $0A, $A7, $0A, $43, $0B
-   DC.B  $1B, $2C, $11, $13, $4B, $0B, $50, $0B
+   DC.B  $35, $0B, $73, $14, $38, $15, $44, $15
+   DC.B  $0C, $17, $8C, $0A, $A7, $0A, $43, $0B
+   DC.B  $1B, $2C, $0D, $13, $4B, $0B, $50, $0B
    DC.B  $55, $0B, $60, $0B, $68, $0B, $70, $0B
 .case@18:
    TXA
@@ -842,8 +842,8 @@ do_var:
    PHA
    RTS
 .jtab@3:
-   DC.B  $A5, $0B, $3D, $0C, $6E, $0C, $3C, $17
-   DC.B  $B0, $2D, $8F, $0C, $94, $0C, $A3, $18
+   DC.B  $A5, $0B, $3D, $0C, $6E, $0C, $38, $17
+   DC.B  $B0, $2D, $8F, $0C, $94, $0C, $9F, $18
    DC.B  $9B, $0C, $A2, $0C
 .case@61:
    LDA   OPERANDS
@@ -1164,13 +1164,13 @@ do_2op:
    PHA
    RTS
 .jtab@2:
-   DC.B  $1B, $2C, $01, $0E, $62, $0E, $76, $0E
-   DC.B  $85, $0E, $94, $0E, $56, $15, $AA, $0E
-   DC.B  $C7, $0E, $D7, $0E, $B5, $15, $C4, $15
-   DC.B  $DA, $15, $E4, $0E, $54, $13, $F1, $0E
-   DC.B  $0C, $0F, $35, $16, $98, $16, $DA, $16
-   DC.B  $25, $0F, $33, $0F, $D4, $17, $4D, $18
-   DC.B  $8B, $18
+   DC.B  $1B, $2C, $01, $0E, $62, $0E, $75, $0E
+   DC.B  $83, $0E, $91, $0E, $52, $15, $A6, $0E
+   DC.B  $C3, $0E, $D3, $0E, $B1, $15, $C0, $15
+   DC.B  $D6, $15, $E0, $0E, $50, $13, $ED, $0E
+   DC.B  $08, $0F, $31, $16, $94, $16, $D6, $16
+   DC.B  $21, $0F, $2F, $0F, $D0, $17, $49, $18
+   DC.B  $87, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1235,8 +1235,7 @@ do_2op:
    JMP   branch
 .case@36:
    LDA   OPERANDS
-   SEC
-   SBC   __local_do_2op__1
+   CMP   __local_do_2op__1
    LDA   OPERANDS+1
    SBC   __local_do_2op__2
    BVC   .cmp_novf@12
@@ -1248,8 +1247,7 @@ do_2op:
    JMP   branch
 .case@37:
    LDA   __local_do_2op__1
-   SEC
-   SBC   OPERANDS
+   CMP   OPERANDS
    LDA   __local_do_2op__2
    SBC   OPERANDS+1
    BVC   .cmp_novf@12
@@ -1257,8 +1255,7 @@ do_2op:
    BVS   .cmp_novf@12
 .case@38:
    JSR   dec_var
-   SEC
-   SBC   __local_do_2op__1
+   CMP   __local_do_2op__1
    TXA
    SBC   __local_do_2op__2
    BVC   .cmp_novf@12
@@ -1269,8 +1266,7 @@ do_2op:
    STA   __local_do_2op__0
    STX   __local_do_2op__equal
    LDA   __local_do_2op__1
-   SEC
-   SBC   __local_do_2op__0
+   CMP   __local_do_2op__0
    LDA   __local_do_2op__2
    SBC   __local_do_2op__equal
    BVC   .cmp_novf@12

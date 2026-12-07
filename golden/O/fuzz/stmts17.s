@@ -400,8 +400,7 @@ f7:
 .cmp_end@17:
    STA   __zpabi_mix__v_0
    LDA   __local_f7__1
-   SEC
-   SBC   __zpabi_mix__v_0
+   CMP   __zpabi_mix__v_0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@19

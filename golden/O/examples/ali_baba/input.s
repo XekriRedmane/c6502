@@ -1634,8 +1634,7 @@ transfer_game_data:
 
    STA   __local_transfer_game_data__command
    LDA   slot_number
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   #$00
    ROL
    TAX

@@ -95,8 +95,7 @@ main:
    BEQ   .loop@0_continue
 .main@rot@0:
    LDA   __local_main__i
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    TXA
    SBC   #$00
    BVC   .jcmp_novf@0

@@ -2207,9 +2207,7 @@ f14:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   SEC
-   SBC   #$03
-   LDA   (FP),Y
+   CMP   #$03
    SBC   #$00
    BVC   .cmp_novf@30
    EOR   #$80

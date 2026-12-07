@@ -187,8 +187,7 @@ check:
 .cmp_true@11:
    LDA   #$01
 .cmp_end@12:
-   SEC
-   SBC   __local_check__2
+   CMP   __local_check__2
    LDA   #$00
    SBC   __local_check__1
    BVC   .cmp_novf@14
@@ -236,8 +235,7 @@ check:
    EOR   #$FF
    STA   __local_check__0
    LDA   __local_check__6
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   #$00
    SBC   __local_check__2
    LDA   __local_check__5
@@ -266,8 +264,7 @@ check:
    SBC   __local_check__7
    STA   __local_check__0
    LDA   #$96
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   #$E9
    SBC   __local_check__2
    LDA   #$FF

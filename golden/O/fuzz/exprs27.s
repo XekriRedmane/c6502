@@ -272,8 +272,7 @@ check:
    AND   #$01
    STA   __local_check__r_1
    LDA   __local_check__2
-   SEC
-   SBC   __local_check__7
+   CMP   __local_check__7
    LDA   __local_check__1
    SBC   __local_check__6
    LDA   __local_check__0
@@ -316,9 +315,7 @@ check:
    ROL
    STA   __local_check__r_1
    LDA   #$00
-   SEC
-   SBC   __local_check__r_1
-   LDA   #$00
+   CMP   __local_check__r_1
    SBC   #$00
    BVC   .cmp_novf@12
    EOR   #$80

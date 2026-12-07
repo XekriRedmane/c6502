@@ -538,8 +538,7 @@ main:
 .sx_done@19:
    STA   __zpabi_mix__v_0
    LDA   gs8+1
-   SEC
-   SBC   g3
+   CMP   g3
    LDA   __zpabi_mix__v_0
    SBC   g3+1
    LDA   #$00
@@ -632,8 +631,7 @@ main:
 .if_end@4:
 .if_end@2:
    LDA   g4
-   SEC
-   SBC   __local_main__l24_0
+   CMP   __local_main__l24_0
    LDA   g4+1
    SBC   #$00
    LDA   #$00

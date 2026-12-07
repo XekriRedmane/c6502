@@ -22,8 +22,7 @@ f:
 
    STA   __local_f__arg_0
    STX   __local_f__arg_1
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    TXA
    SBC   #$00
    BVC   .jcmp_novf@0

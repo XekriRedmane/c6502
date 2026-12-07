@@ -181,8 +181,7 @@ f3:
 .cmp_end@7:
    STA   __zpabi_f3__p1
    LDA   __local_f3__2
-   SEC
-   SBC   __zpabi_f3__p1
+   CMP   __zpabi_f3__p1
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@9
@@ -244,8 +243,7 @@ f2:
    STY   __local_f2__it_1
 .loop@0_start:
    LDA   __local_f2__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f2__it_1
    SBC   #$00
    BVC   .jcmp_novf@16
@@ -336,8 +334,7 @@ f2:
 .cmp_end@20:
    STA   __local_f2__t0
    LDA   __zpabi_f2__p0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    SBC   g0+1
    BVC   .cmp_novf@22
@@ -521,9 +518,7 @@ f0:
 .cmp_end@38:
    STA   __local_f0__l0_3
    LDA   #$00
-   SEC
-   SBC   g2
-   LDA   #$00
+   CMP   g2
    SBC   g2+1
    LDA   #$00
    SBC   g2+2

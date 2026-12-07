@@ -131,8 +131,7 @@ f5:
    STA   __local_f5__1
    STA   __local_f5__0
    LDA   __local_f5__6
-   SEC
-   SBC   __local_f5__3
+   CMP   __local_f5__3
    LDA   __local_f5__5
    SBC   #$00
    LDA   __local_f5__4

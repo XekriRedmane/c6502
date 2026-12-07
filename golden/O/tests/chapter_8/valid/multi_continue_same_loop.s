@@ -39,8 +39,7 @@ main:
 .carry_inc@0:
    DEC   __local_main__x_0
    LDA   __local_main__y
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    TXA
    SBC   #$00
    BVC   .jcmp_novf@1

@@ -47,9 +47,7 @@ check:
    ROL
    STA   __local_check__fail_1
    LDA   #$00
-   SEC
-   SBC   __local_check__fail_1
-   LDA   #$00
+   CMP   __local_check__fail_1
    SBC   #$00
    BVC   .cmp_novf@3
    EOR   #$80
@@ -126,8 +124,7 @@ check:
 .cmp_end@10:
    STA   __local_check__0
    LDA   __local_check__4
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   #$00
    SBC   #$00
    BVC   .jcmp_novf@12

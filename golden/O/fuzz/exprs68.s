@@ -62,8 +62,7 @@ check:
    ADC   __zpabi_check__v0_3
    STA   __local_check__v2
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   __zpabi_check__v3_1
    SBC   #$00
    LDA   #$00
@@ -80,8 +79,7 @@ check:
    STA   __local_check__fail_0
    STA   __local_check__fail_1
    LDA   __local_check__3
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   __local_check__2
    SBC   #$00
    LDA   __local_check__1
@@ -122,8 +120,7 @@ check:
    BNE   .shift_loop@5
 .shift_done@6:
    LDA   #$00
-   SEC
-   SBC   __zpabi_check__v4_0
+   CMP   __zpabi_check__v4_0
    LDA   #$01
    SBC   __zpabi_check__v4_1
    LDA   #$00

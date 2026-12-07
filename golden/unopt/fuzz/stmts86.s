@@ -861,8 +861,7 @@ f10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1410,8 +1409,7 @@ f18:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1980,8 +1978,7 @@ f18:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2581,9 +2578,8 @@ f27:
    STA   (FP),Y
    LDY   #$34
    LDA   (FP),Y
-   SEC
    LDY   #$2A
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$35
    LDA   (FP),Y
    LDY   #$2B
@@ -2871,8 +2867,7 @@ f27:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3065,12 +3060,9 @@ f27:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   SEC
    LDY   #$79
-   SBC   (FP),Y
-   LDY   #$7C
-   LDA   (FP),Y
-   LDY   #$7A
+   CMP   (FP),Y
+   INY
    SBC   (FP),Y
    BVC   .cmp_novf@48
    EOR   #$80

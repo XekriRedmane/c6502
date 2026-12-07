@@ -526,8 +526,7 @@ f0:
    STA   __local_f0__pp
    STX   __local_f0__2
    LDA   g1
-   SEC
-   SBC   __zpabi_f0__p0_0
+   CMP   __zpabi_f0__p0_0
    LDA   #$00
    SBC   __zpabi_f0__p0_1
    LDA   #$00

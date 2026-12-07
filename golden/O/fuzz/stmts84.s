@@ -505,9 +505,7 @@ main:
    JMP   .switch@12_break
 .lb_skip@0:
    LDA   #$00
-   SEC
-   SBC   HARGS+5
-   LDA   #$00
+   CMP   HARGS+5
    SBC   HARGS+6
    LDA   #$01
    SBC   HARGS+7
@@ -526,8 +524,7 @@ main:
 .sx_done@9:
    STA   __local_main__0
    LDA   gs5+1
-   SEC
-   SBC   HARGS+5
+   CMP   HARGS+5
    LDA   #$00
    SBC   HARGS+6
    LDA   __local_main__0

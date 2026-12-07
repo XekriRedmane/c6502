@@ -284,9 +284,8 @@ f4:
    STA   __local_f4__r_5
    STA   __local_f4__r_6
    LDA   __local_f4__r_3
-   SEC
    LDY   #$0B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   __local_f4__r_4
    INY
    SBC   (FP),Y
@@ -606,8 +605,7 @@ f3:
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   HARGS+5
    SBC   #$00
    BVC   .cmp_novf@25
@@ -820,8 +818,7 @@ f1:
    STA   $81
    STA   $80
    LDA   $87
-   SEC
-   SBC   $C3
+   CMP   $C3
    LDA   $86
    SBC   $C2
    LDA   $85
@@ -1037,8 +1034,7 @@ f1:
    STA   $81
    STA   $80
    LDA   $83
-   SEC
-   SBC   $87
+   CMP   $87
    LDA   $82
    SBC   $86
    LDA   $81
@@ -1335,8 +1331,7 @@ f0:
    LDA   HARGS+29
    STA   $93
    LDA   g0
-   SEC
-   SBC   $C9
+   CMP   $C9
    LDA   g0+1
    SBC   $C0
    BVC   .cmp_novf@59
@@ -1474,8 +1469,7 @@ f0:
    STY   $C0
 .loop@0_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@64

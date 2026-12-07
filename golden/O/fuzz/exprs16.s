@@ -93,8 +93,7 @@ check:
    ORA   v0
    STA   __local_check__r_3
    LDA   v3
-   SEC
-   SBC   __local_check__r_3
+   CMP   __local_check__r_3
    LDA   v3+1
    SBC   v0+1
    LDA   #$00
@@ -137,8 +136,7 @@ check:
    AND   v3+1
    STA   __local_check__r_3
    LDA   __local_check__r_0
-   SEC
-   SBC   __local_check__r_2
+   CMP   __local_check__r_2
    LDA   __local_check__r_1
    SBC   __local_check__r_3
    LDA   #$00
@@ -196,8 +194,7 @@ check:
    STA   __local_check__r_2
 .and_end@7:
    LDA   __local_check__r_1
-   SEC
-   SBC   __local_check__r_2
+   CMP   __local_check__r_2
    LDA   #$00
    SBC   #$00
    BVC   .jcmp_novf@12

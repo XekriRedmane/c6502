@@ -22,9 +22,7 @@ main:
    ROL
    STA   __local_main__0
    LDA   #$00
-   SEC
-   SBC   __local_main__0
-   LDA   #$00
+   CMP   __local_main__0
    SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80

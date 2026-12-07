@@ -174,9 +174,7 @@ f3:
    STA   __local_f3__1
    STA   __local_f3__0
    LDA   #$00
-   SEC
-   SBC   g2
-   LDA   #$00
+   CMP   g2
    SBC   g2+1
    LDA   __local_f3__4
    SBC   g2+2
@@ -375,8 +373,7 @@ f2:
    STA   __local_f2__1
    STA   __local_f2__0
    LDA   __local_f2__11
-   SEC
-   SBC   HARGS+12
+   CMP   HARGS+12
    LDA   __local_f2__10
    SBC   HARGS+13
    LDA   __local_f2__9
@@ -516,8 +513,7 @@ f0:
    STA   __local_f0__0
    STA   __local_f0__r
    LDA   __local_f0__13
-   SEC
-   SBC   __local_f0__1
+   CMP   __local_f0__1
    LDA   __local_f0__7
    SBC   #$00
    LDA   __local_f0__12

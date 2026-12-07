@@ -33,8 +33,7 @@ print_alphabet:
    INC   @1.count+1
 .inc_done@0:
    LDA   @1.count
-   SEC
-   SBC   #$1A
+   CMP   #$1A
    LDA   @1.count+1
    SBC   #$00
    BVC   .jcmp_novf@0

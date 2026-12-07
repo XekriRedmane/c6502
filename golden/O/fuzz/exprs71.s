@@ -52,8 +52,7 @@ check:
    STA   __local_check__fail_0
    STA   __local_check__fail_1
    LDA   v4
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   __local_check__r_3
    SBC   v2+1
    LDA   __local_check__fail_0
@@ -195,8 +194,7 @@ check:
    ORA   v2+3
    STA   __local_check__r_3
    LDA   __local_check__3
-   SEC
-   SBC   __local_check__r_0
+   CMP   __local_check__r_0
    LDA   __local_check__2
    SBC   __local_check__r_1
    LDA   __local_check__1
@@ -327,8 +325,7 @@ check:
    EOR   #$FF
    STA   __local_check__r_3
    LDA   __local_check__r_0
-   SEC
-   SBC   v1
+   CMP   v1
    LDA   __local_check__r_1
    SBC   v1+1
    LDA   __local_check__r_2

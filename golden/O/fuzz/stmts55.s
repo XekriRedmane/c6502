@@ -252,8 +252,7 @@ f8:
    ROL
    STA   __local_f8__0
    LDA   __local_f8__2
-   SEC
-   SBC   __local_f8__l10
+   CMP   __local_f8__l10
    LDA   __local_f8__1
    SBC   __local_f8__0
    BVC   .cmp_novf@10

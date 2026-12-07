@@ -26,10 +26,8 @@ rec:
    STA   FP+1
 
    LDA   #$00
-   SEC
    INY
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@0
@@ -281,9 +279,8 @@ f3:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$05
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$06
@@ -915,8 +912,7 @@ f2:
 .loop@0_start:
    LDY   #$1D
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1583,9 +1579,8 @@ f1:
    STA   (FP),Y
    LDY   #$35
    LDA   (FP),Y
-   SEC
    LDY   #$39
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$36
    LDA   (FP),Y
    LDY   #$3A
@@ -1719,9 +1714,8 @@ f0:
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
    LDY   #$04
@@ -1791,8 +1785,7 @@ f0:
    INY
    STA   (FP),Y
    LDA   #$02
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   #$00
    SBC   g1+1
    LDA   #$00
@@ -1890,9 +1883,8 @@ f0:
    STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
-   SEC
    LDY   #$2B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$24
    LDA   (FP),Y
    LDY   #$2C
@@ -1918,9 +1910,8 @@ f0:
    STA   (FP),Y
    LDY   #$29
    LDA   (FP),Y
-   SEC
    LDY   #$2F
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$2A
    LDA   (FP),Y
    LDY   #$30
@@ -2249,8 +2240,7 @@ f0:
 .loop@1_start:
    LDY   #$65
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00

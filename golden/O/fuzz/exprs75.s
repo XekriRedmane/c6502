@@ -127,8 +127,7 @@ check:
 .cmp_true@4:
    LDA   #$01
 .cmp_end@5:
-   SEC
-   SBC   v5
+   CMP   v5
    TXA
    SBC   v5+1
    BVC   .jcmp_novf@7
@@ -192,8 +191,7 @@ check:
    ADC   __local_check__r_3
    STA   __local_check__r_3
    LDA   __local_check__r_0
-   SEC
-   SBC   __local_check__2
+   CMP   __local_check__2
    LDA   __local_check__r_1
    SBC   #$00
    LDA   __local_check__r_2
@@ -212,8 +210,7 @@ check:
    EOR   #$01
    STA   __local_check__r_1
    LDA   #$02
-   SEC
-   SBC   v3
+   CMP   v3
    TXA
    SBC   v3+1
    TXA
@@ -245,8 +242,7 @@ check:
    STA   __local_check__fail
 .if_end@8:
    LDA   v4
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   v4+1
    SBC   #$00
    BVC   .cmp_novf@16
@@ -263,8 +259,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   v0
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   v0+1
    SBC   v2+1
    TXA
@@ -290,8 +285,7 @@ check:
    EOR   __local_check__r_3
    STA   __local_check__r_3
    LDA   __local_check__2
-   SEC
-   SBC   __local_check__r_0
+   CMP   __local_check__r_0
    TXA
    SBC   #$FE
    LDA   __local_check__1

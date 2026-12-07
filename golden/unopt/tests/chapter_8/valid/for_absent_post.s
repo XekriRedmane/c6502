@@ -124,10 +124,8 @@ main:
    ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   SEC
    LDY   #$03
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@3

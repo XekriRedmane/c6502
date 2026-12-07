@@ -27,10 +27,8 @@ target:
 
 .loop@0_continue:
    LDA   #$00
-   SEC
    LDY   #$17
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@0
@@ -53,10 +51,8 @@ target:
 .lb_skip@2:
 .loop@1_continue:
    LDA   #$00
-   SEC
    LDY   #$1B
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@1
@@ -177,10 +173,8 @@ target:
 .loop@1_break:
 .loop@2_continue:
    LDA   #$00
-   SEC
    LDY   #$19
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@2

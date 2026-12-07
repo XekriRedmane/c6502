@@ -149,7 +149,6 @@ f4:
    STA   __local_f4__pp
    STX   __local_f4__2
    STY   __local_f4__p0
-   SEC
    LDY   #$00
    LDA   (__local_f4__pp),Y
    STA   __local_f4__0
@@ -168,7 +167,7 @@ f4:
    STA   (__local_f4__pp),Y
    LDA   __zpabi_f4__p2_0
    ORA   __local_f4__p0
-   SBC   #$E8
+   CMP   #$E8
    LDA   __zpabi_f4__p2_1
    SBC   #$03
    LDA   #$00
@@ -232,8 +231,7 @@ f2:
    STA   __local_f2__q
    STX   __local_f2__ps_1
    LDA   g0
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   g0+1
    SBC   g1+1
    LDA   g0+2
@@ -393,8 +391,7 @@ f1:
    STA   $81
    STA   $80
    LDA   $83
-   SEC
-   SBC   $87
+   CMP   $87
    LDA   $82
    SBC   $86
    LDA   $81
@@ -740,8 +737,7 @@ f0:
    SBC   __local_f0__3
    STA   __local_f0__0
    LDA   HARGS+12
-   SEC
-   SBC   __local_f0__l0_0
+   CMP   __local_f0__l0_0
    LDA   HARGS+13
    SBC   __local_f0__l0_2
    LDA   HARGS+14

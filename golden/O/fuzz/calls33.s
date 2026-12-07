@@ -469,8 +469,7 @@ f1:
    STA   HARGS+4
    JSR   asl32
    LDA   g1
-   SEC
-   SBC   HARGS+5
+   CMP   HARGS+5
    LDA   g1+1
    SBC   HARGS+6
    LDA   #$00

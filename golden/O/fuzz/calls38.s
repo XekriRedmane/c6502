@@ -216,8 +216,7 @@ f5:
    LDA   g0+3
    STA   __local_f5__compound_literal_2
    LDA   g0
-   SEC
-   SBC   __local_f5__4
+   CMP   __local_f5__4
    LDA   g0+1
    SBC   __local_f5__3
    LDA   g0+2
@@ -418,8 +417,7 @@ f4:
    STA   $80
    LDY   #$0E
    LDA   (FP),Y
-   SEC
-   SBC   $82
+   CMP   $82
    INY
    LDA   (FP),Y
    SBC   $83
@@ -727,8 +725,7 @@ f4:
    STA   g1
    LDY   #$12
    LDA   (FP),Y
-   SEC
-   SBC   g0
+   CMP   g0
    INY
    LDA   (FP),Y
    SBC   g0+1
@@ -942,9 +939,8 @@ f2:
 .sx_done@33:
    STA   $80
    LDA   $81
-   SEC
    LDY   #$0C
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   $80
    SBC   #$00
    BVC   .cmp_novf@34
@@ -1197,8 +1193,7 @@ f1:
    JSR   f2
    LDY   #$03
    LDA   (FP),Y
-   SEC
-   SBC   g0
+   CMP   g0
    INY
    LDA   (FP),Y
    SBC   g0+1

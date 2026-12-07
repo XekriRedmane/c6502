@@ -99,9 +99,8 @@ check:
    INY
    STA   (FP),Y
    LDA   v5
-   SEC
    LDY   #$0B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   v5+1
    INY
    SBC   (FP),Y
@@ -463,9 +462,8 @@ check:
    STA   (FP),Y
    LDY   #$3F
    LDA   (FP),Y
-   SEC
    LDY   #$43
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$40
    LDA   (FP),Y
    LDY   #$44

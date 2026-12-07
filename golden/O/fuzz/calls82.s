@@ -205,8 +205,7 @@ f3:
    STA   __local_f3__10
    STX   __local_f3__11
    LDA   g0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g0+1
    SBC   g0+1
    LDA   g0+2
@@ -322,8 +321,7 @@ f3:
    STA   __local_f3__r_1
    STA   __local_f3__r_2
    LDA   __local_f3__9
-   SEC
-   SBC   __local_f3__5
+   CMP   __local_f3__5
    LDA   __local_f3__8
    SBC   __local_f3__4
    LDA   __local_f3__7
@@ -859,8 +857,7 @@ f1:
    STA   $83
    STA   $82
    LDA   g0
-   SEC
-   SBC   $85
+   CMP   $85
    LDA   g0+1
    SBC   $84
    LDA   g0+2
@@ -1078,9 +1075,8 @@ f0:
    ROL
    STA   $81
    LDA   #$FF
-   SEC
    LDY   #$0D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

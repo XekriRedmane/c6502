@@ -451,8 +451,7 @@ f3:
    LDA   #>f5
    STA   $87
    LDA   $84
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $83
    SBC   #$00
    LDA   $82
@@ -604,8 +603,7 @@ f3:
    AND   (FP),Y
    STA   $80
    LDA   $87
-   SEC
-   SBC   $83
+   CMP   $83
    LDA   $86
    SBC   $82
    LDA   $85
@@ -833,8 +831,7 @@ f1:
    BNE   .shift_loop@23
 .shift_done@24:
    LDA   $C9
-   SEC
-   SBC   $C1
+   CMP   $C1
    LDA   $C8
    SBC   $C0
    BVC   .cmp_novf@25
@@ -906,8 +903,7 @@ f1:
    STY   $C0
 .loop@2_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@28
@@ -917,8 +913,7 @@ f1:
    JMP   .loop@2_break
 .lb_skip@1:
    LDA   $C3
-   SEC
-   SBC   $C7
+   CMP   $C7
    LDA   $C2
    SBC   $C6
    BVC   .cmp_novf@29

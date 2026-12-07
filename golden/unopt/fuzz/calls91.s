@@ -289,9 +289,7 @@ f2:
    STA   FP+1
 
    LDA   #$00
-   SEC
-   SBC   g1
-   LDA   #$00
+   CMP   g1
    SBC   g1+1
    BVC   .cmp_novf@0
    EOR   #$80
@@ -654,9 +652,8 @@ f2:
    STA   (FP),Y
    LDY   #$3E
    LDA   (FP),Y
-   SEC
    LDY   #$42
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$3F
    LDA   (FP),Y
    LDY   #$43

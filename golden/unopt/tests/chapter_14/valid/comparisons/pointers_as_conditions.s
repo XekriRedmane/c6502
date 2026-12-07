@@ -451,8 +451,7 @@ main:
    BEQ   .loop@0_break
    LDY   #$25
    LDA   (FP),Y
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    INY
    LDA   (FP),Y
    SBC   #$00

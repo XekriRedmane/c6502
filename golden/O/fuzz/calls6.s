@@ -144,8 +144,7 @@ f2:
    STA   __local_f2__1
    STA   __local_f2__0
    LDA   __zpabi_f2__p3_0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   __zpabi_f2__p3_1
    SBC   g0+1
    LDA   __zpabi_f2__p3_2
@@ -192,8 +191,7 @@ f2:
    JSR   sfwd
    DC.B  $7F, $05, $78, $00
    LDA   __local_f2__2
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    SBC   g0+1
    BVC   .cmp_novf@6
@@ -262,8 +260,7 @@ f0:
    STA   __local_f0__1
    STA   __local_f0__0
    LDA   __local_f0__4
-   SEC
-   SBC   __local_f0__p0_0
+   CMP   __local_f0__p0_0
    LDA   __local_f0__l1_3
    SBC   __local_f0__p0_1
    LDA   __local_f0__it_0
@@ -336,8 +333,7 @@ f0:
    STY   __local_f0__it_1
 .loop@1_start:
    LDA   __local_f0__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
    BVC   .jcmp_novf@19

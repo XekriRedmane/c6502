@@ -42,8 +42,7 @@ check:
 .sx_done@1:
    STA   __local_check__fail_1
    LDA   v3
-   SEC
-   SBC   v1
+   CMP   v1
    LDA   __local_check__fail_1
    SBC   #$00
    BVC   .cmp_novf@2
@@ -77,8 +76,7 @@ check:
 .sx_done@6:
    STA   __local_check__fail_1
    LDA   v5
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   #$00
    SBC   __local_check__fail_1
    BVC   .cmp_novf@7
@@ -103,8 +101,7 @@ check:
    STA   __local_check__fail_0
    STA   __local_check__fail_1
    LDA   v4
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   v4+1
    SBC   __local_check__r_3
    LDA   v4+2
@@ -117,8 +114,7 @@ check:
    JSR   check@run1
    STA   __local_check__fail_1
    LDA   __local_check__r_1
-   SEC
-   SBC   __local_check__fail_1
+   CMP   __local_check__fail_1
    LDA   #$00
    SBC   #$00
    BVC   .jcmp_novf@13

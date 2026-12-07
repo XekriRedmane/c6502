@@ -261,8 +261,7 @@ f2:
    SUBROUTINE
 
    LDA   g0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g0+1
    SBC   g0+1
    LDA   g0+2
@@ -477,8 +476,7 @@ f0:
    STY   __local_f0__it_1
 .loop@1_start:
    LDA   __local_f0__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
    BVC   .jcmp_novf@16

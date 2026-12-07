@@ -468,12 +468,9 @@ target_extend_uint_to_long:
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
-   SEC
    LDY   #$0D
-   SBC   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$0E
+   CMP   (FP),Y
+   INY
    SBC   (FP),Y
    LDY   #$0B
    LDA   (FP),Y

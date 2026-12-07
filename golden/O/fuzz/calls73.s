@@ -216,9 +216,8 @@ f4:
    STA   $80
    LDY   #$0B
    LDA   (FP),Y
-   SEC
    LDY   #$09
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
    LDY   #$0A

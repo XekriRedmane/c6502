@@ -247,8 +247,7 @@ f3:
    ADC   #$00
    STA   __local_f3__0
    LDA   __local_f3__1
-   SEC
-   SBC   __local_f3__3
+   CMP   __local_f3__3
    LDA   __local_f3__0
    SBC   #$00
    BVC   .cmp_novf@7
@@ -257,8 +256,7 @@ f3:
    JSR   f3@run0
    STA   __local_f3__1
    LDA   __local_f3__p0_1
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   __local_f3__2
    SBC   #$00
    BVC   .cmp_novf@8
@@ -315,16 +313,14 @@ f2:
    EOR   __local_f2__0
    STA   __local_f2__0
    LDA   __local_f2__3
-   SEC
-   SBC   __local_f2__1
+   CMP   __local_f2__1
    LDA   __local_f2__2
    SBC   __local_f2__0
    LDA   #$00
    ROL
    STA   __local_f2__3
    LDA   __local_f2__p1_0
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    TXA
    SBC   #$7F
    LDA   #$00
@@ -372,8 +368,7 @@ f2:
    ORA   __local_f2__p1_0
    STA   __local_f2__2
    LDA   __zpabi_f2__p0_0
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   __zpabi_f2__p0_1
    SBC   #$00
    LDA   #$00
@@ -411,8 +406,7 @@ f1:
    STA   __local_f1__1
    STA   __local_f1__0
    LDA   __zpabi_f1__p1_0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   __zpabi_f1__p1_1
    SBC   __local_f1__2
    LDA   __zpabi_f1__p1_2
@@ -423,8 +417,7 @@ f1:
    EOR   #$80
 .cmp_novf@21:
    JSR   f3@run0
-   SEC
-   SBC   __local_f1__p0_0
+   CMP   __local_f1__p0_0
    LDA   #$00
    SBC   __local_f1__p0_1
    BVC   .cmp_novf@22
@@ -464,8 +457,7 @@ f1:
    STA   HARGS+1
    JSR   sdivmod16
    LDA   HARGS+4
-   SEC
-   SBC   __local_f1__2
+   CMP   __local_f1__2
    LDA   HARGS+5
    SBC   #$00
    BVC   .cmp_novf@27
@@ -604,8 +596,7 @@ f0:
    STY   __local_f0__it_1
 .loop@1_start:
    LDA   __local_f0__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
    BVC   .jcmp_novf@41

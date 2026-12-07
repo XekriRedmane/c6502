@@ -477,9 +477,8 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$42
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$45
    LDA   (FP),Y
    LDY   #$43

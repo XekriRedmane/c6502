@@ -148,8 +148,7 @@ check:
    LDA   __zpabi_check__v3_3
    JSR   check@run0
    LDA   HARGS+8
-   SEC
-   SBC   __zpabi_check__v3_0
+   CMP   __zpabi_check__v3_0
    LDA   HARGS+9
    SBC   __zpabi_check__v3_1
    LDA   #$00
@@ -237,8 +236,7 @@ check:
 .sx_done@9:
    STA   __local_check__0
    LDA   __local_check__7
-   SEC
-   SBC   HARGS+8
+   CMP   HARGS+8
    LDA   __local_check__6
    SBC   HARGS+9
    LDA   __local_check__5

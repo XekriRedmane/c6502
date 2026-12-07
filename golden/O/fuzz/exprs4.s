@@ -68,8 +68,7 @@ check:
    STA   __local_check__fail_1
 .if_end@1:
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   __local_check__v2
+   CMP   __local_check__v2
    LDA   __zpabi_check__v3_1
    SBC   __local_check__6
    BVC   .cmp_novf@2
@@ -130,8 +129,7 @@ check:
    STA   HARGS+3
    JSR   lsr32
    LDA   HARGS+5
-   SEC
-   SBC   __zpabi_check__v1_0
+   CMP   __zpabi_check__v1_0
    LDA   HARGS+6
    SBC   __zpabi_check__v1_1
    LDA   HARGS+7
@@ -171,8 +169,7 @@ check:
    EOR   __zpabi_check__v3_1
    STA   __local_check__0
    LDA   __local_check__3
-   SEC
-   SBC   __local_check__1
+   CMP   __local_check__1
    LDA   __zpabi_check__v3_1
    SBC   __local_check__0
    BVC   .cmp_novf@9

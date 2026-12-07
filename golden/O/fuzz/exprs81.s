@@ -62,8 +62,7 @@ check:
    STA   __local_check__fail_0
    STA   __local_check__fail_1
    LDA   __local_check__0
-   SEC
-   SBC   #$6B
+   CMP   #$6B
    LDA   #$00
    SBC   #$D6
    LDA   __local_check__fail_0
@@ -80,8 +79,7 @@ check:
    STA   __local_check__fail_0
    STA   __local_check__fail_1
    LDA   __local_check__0
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   #$00
    SBC   #$00
    LDA   __local_check__fail_0
@@ -195,8 +193,7 @@ check:
    STA   __local_check__fail_0
 .if_end@5:
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   __zpabi_check__v3_1
    SBC   #$00
    LDA   __zpabi_check__v3_2

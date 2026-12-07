@@ -25,9 +25,7 @@ compare_constants:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$FF
    SEC
-   SBC   #$01
    LDA   #$00
    SBC   #$00
    LDA   #$00
@@ -103,9 +101,7 @@ compare_constants_2:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$FF
    SEC
-   SBC   #$01
    LDA   #$00
    SBC   #$00
    LDA   #$00
@@ -259,8 +255,7 @@ ulong_max_leq_l:
    STA   FP+1
 
    LDA   l
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   l+1
    SBC   #$FF
    LDA   l+2

@@ -419,8 +419,7 @@ check:
    STA   (FP),Y
 .if_end@3:
    LDA   v4
-   SEC
-   SBC   v4
+   CMP   v4
    LDA   v4+1
    SBC   v4+1
    BVC   .cmp_novf@26
@@ -777,9 +776,8 @@ check:
    INY
    STA   (FP),Y
    LDA   v3
-   SEC
    LDY   #$78
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   v3+1
    INY
    SBC   (FP),Y
@@ -883,9 +881,8 @@ check:
    STA   (FP),Y
    LDY   #$88
    LDA   (FP),Y
-   SEC
    LDY   #$80
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$89
    LDA   (FP),Y
    LDY   #$81

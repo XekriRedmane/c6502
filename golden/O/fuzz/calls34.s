@@ -248,8 +248,7 @@ f3:
    STA   __local_f3__r_1
    STA   __local_f3__r_2
    LDA   g2
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g2+1
    SBC   __local_f3__r_0
    LDA   g2+2
@@ -490,8 +489,7 @@ f0:
    STY   __local_f0__it_1
 .loop@2_start:
    LDA   __local_f0__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
    BVC   .jcmp_novf@28

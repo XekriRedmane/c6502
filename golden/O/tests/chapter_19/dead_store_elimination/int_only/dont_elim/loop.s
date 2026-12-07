@@ -143,8 +143,7 @@ fib:
    INC   __local_fib__i_7
 .inc_done@0:
    LDA   __local_fib__i_0
-   SEC
-   SBC   __zpabi_fib__count_0
+   CMP   __zpabi_fib__count_0
    TXA
    SBC   __zpabi_fib__count_1
    TYA

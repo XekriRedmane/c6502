@@ -79,8 +79,7 @@ f4:
 .sx_done@1:
    STA   __local_f4__0
    LDA   __local_f4__p0
-   SEC
-   SBC   __zpabi_f4__p1
+   CMP   __zpabi_f4__p1
    LDA   #$00
    SBC   __local_f4__0
    BVC   .jcmp_novf@2
@@ -119,8 +118,7 @@ f4:
    EOR   __local_f4__0
    STA   __local_f4__0
    LDA   __local_f4__p0
-   SEC
-   SBC   __local_f4__1
+   CMP   __local_f4__1
    LDA   __local_f4__0
    SBC   __local_f4__2
    LDA   #$00

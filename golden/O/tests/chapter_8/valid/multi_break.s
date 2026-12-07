@@ -23,8 +23,7 @@ main:
    INC   __local_main__i_1
 .inc_done@0:
    LDA   #$0A
-   SEC
-   SBC   __local_main__i_0
+   CMP   __local_main__i_0
    LDA   #$00
    SBC   __local_main__i_1
    BVC   .jcmp_novf@0

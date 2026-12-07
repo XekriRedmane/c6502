@@ -133,9 +133,8 @@ f2:
    STA   $80
    LDY   #$0A
    LDA   (FP),Y
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
    SBC   $82
@@ -195,8 +194,7 @@ f2:
    STY   $C0
 .loop@0_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@3
@@ -406,9 +404,7 @@ f0:
    LDA   HARGS+11
    STA   $80
    LDA   #$00
-   SEC
-   SBC   $83
-   LDA   #$00
+   CMP   $83
    SBC   $82
    LDA   #$00
    SBC   $81
@@ -468,8 +464,7 @@ f0:
    STA   $C6
    INY
    LDA   (FP),Y
-   SEC
-   SBC   (FP),Y
+   CMP   (FP),Y
    INY
    LDA   (FP),Y
    SBC   (FP),Y
@@ -575,9 +570,8 @@ f0:
    STA   $81
    STA   $80
    LDA   $C5
-   SEC
    LDY   #$0B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   $C4
    INY
    SBC   (FP),Y
@@ -654,8 +648,7 @@ f0:
    STY   $C0
 .loop@1_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@21

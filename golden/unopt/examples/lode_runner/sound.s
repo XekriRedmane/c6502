@@ -880,9 +880,8 @@ play_sound:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$10
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$17
    LDA   (FP),Y
    LDY   #$11

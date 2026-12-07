@@ -875,9 +875,8 @@ f8:
    STA   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
-   SEC
    LDY   #$18
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$1F
    LDA   (FP),Y
    LDY   #$19
@@ -2177,8 +2176,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00

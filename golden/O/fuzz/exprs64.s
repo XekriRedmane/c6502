@@ -259,8 +259,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   #$FF
-   SEC
-   SBC   __local_check__4
+   CMP   __local_check__4
    LDA   #$00
    SBC   #$00
    LDA   #$00

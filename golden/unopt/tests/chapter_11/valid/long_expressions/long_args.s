@@ -76,8 +76,7 @@ test_sum:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$64
+   CMP   #$64
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -144,8 +143,7 @@ test_sum:
 .if_end@0:
    LDY   #$2B
    LDA   (FP),Y
-   SEC
-   SBC   #$64
+   CMP   #$64
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -560,9 +560,8 @@ past_threshold:
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
-   SEC
    LDY   #$07
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$08
@@ -620,9 +619,8 @@ past_threshold:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   SEC
    LDY   #$0E
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$0F
@@ -2815,8 +2813,7 @@ return_handler:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$15
+   CMP   #$15
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2863,8 +2860,7 @@ return_handler:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0B
+   CMP   #$0B
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3038,8 +3034,7 @@ return_handler:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$14
+   CMP   #$14
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3069,8 +3064,7 @@ return_handler:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0B
+   CMP   #$0B
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3293,8 +3287,7 @@ check_joystick_or_delay:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3340,8 +3333,7 @@ check_joystick_or_delay:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$12
+   CMP   #$12
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3370,8 +3362,7 @@ check_joystick_or_delay:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$3B
+   CMP   #$3B
    INY
    LDA   (FP),Y
    SBC   #$00

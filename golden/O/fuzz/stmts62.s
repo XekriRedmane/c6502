@@ -454,9 +454,7 @@ f18:
    LDA   g4+1
    STA   __local_f18__0
    LDA   #$00
-   SEC
-   SBC   __local_f18__1
-   LDA   #$00
+   CMP   __local_f18__1
    SBC   __local_f18__0
    LDA   #$00
    ROL

@@ -166,8 +166,7 @@ f2:
    STA   (FP),Y
 
    LDA   g0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g0+1
    SBC   g0+1
    BVC   .cmp_novf@0
@@ -471,8 +470,7 @@ f0:
    STA   __local_f0__0
    BNE   .f0@rot@0
    LDA   g0
-   SEC
-   SBC   __local_f0__1
+   CMP   __local_f0__1
    LDA   g0+1
    SBC   #$00
    BVC   .cmp_novf@18

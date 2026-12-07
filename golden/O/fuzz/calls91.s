@@ -241,8 +241,7 @@ f2:
 .sx_done@8:
    STA   __local_f2__r_6
    LDA   __local_f2__r_4
-   SEC
-   SBC   __local_f2__r_1
+   CMP   __local_f2__r_1
    LDA   #$00
    SBC   __local_f2__r_6
    LDA   #$00

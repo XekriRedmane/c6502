@@ -95,8 +95,7 @@ f2:
    STA   __local_f2__1
    STA   __local_f2__0
    LDA   __local_f2__p2_0
-   SEC
-   SBC   g0
+   CMP   g0
    TXA
    SBC   g0+1
    LDA   __local_f2__5
@@ -307,8 +306,7 @@ f0:
    AND   #$7F
    STA   __local_f0__0
    LDA   __local_f0__3
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   __zpabi_f1__p3_0
    SBC   g1+1
    BVC   .cmp_novf@20

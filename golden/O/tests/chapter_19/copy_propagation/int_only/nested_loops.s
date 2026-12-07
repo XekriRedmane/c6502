@@ -452,8 +452,7 @@ target:
    STA   __local_target__a_0
 .loop@0_continue:
    LDA   outer_flag
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   outer_flag+1
    SBC   #$00
    BVC   .jcmp_novf@0
@@ -464,8 +463,7 @@ target:
 .lb_skip@2:
 .loop@1_continue:
    LDA   inner_flag
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   inner_flag+1
    SBC   #$00
    BVC   .jcmp_novf@1
@@ -494,8 +492,7 @@ target:
 .loop@1_break:
 .loop@2_continue:
    LDA   inner_flag
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   inner_flag+1
    SBC   #$00
    BVC   .jcmp_novf@2
@@ -662,8 +659,7 @@ target@run0:
    SUBROUTINE
 
    LDA   inner_flag
-   SEC
-   SBC   #$04
+   CMP   #$04
    LDA   inner_flag+1
    SBC   #$00
    RTS

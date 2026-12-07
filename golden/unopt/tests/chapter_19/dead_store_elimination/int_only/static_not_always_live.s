@@ -36,8 +36,7 @@ target:
 .loop@0_start:
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -95,9 +94,8 @@ target:
    STA   i+1
 .if_end@0:
    LDA   #$14
-   SEC
    LDY   #$01
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

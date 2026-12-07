@@ -48,10 +48,8 @@ main:
    STA   (FP),Y
 .loop@0_start:
    LDA   #$00
-   SEC
    LDY   #$07
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@0

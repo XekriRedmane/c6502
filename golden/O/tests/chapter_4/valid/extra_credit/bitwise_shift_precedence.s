@@ -12,11 +12,7 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDA   #$06
    SEC
-   SBC   #$01
-   LDA   #$00
-   SBC   #$00
    LDA   #$00
    ROL
    LDX   #$00

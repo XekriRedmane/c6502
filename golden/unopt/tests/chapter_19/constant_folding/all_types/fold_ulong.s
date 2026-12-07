@@ -1182,9 +1182,8 @@ target_ge:
    INY
    STA   (FP),Y
    LDA   #$01
-   SEC
    LDY   #$01
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -1384,8 +1383,7 @@ target_le:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1464,9 +1462,7 @@ target_le2:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$01
    SEC
-   SBC   #$01
    LDA   #$00
    SBC   #$00
    LDA   #$00

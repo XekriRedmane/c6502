@@ -453,9 +453,8 @@ check:
    STA   (FP),Y
    LDY   #$48
    LDA   (FP),Y
-   SEC
    LDY   #$4A
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$4B
@@ -473,9 +472,8 @@ check:
    STA   (FP),Y
    LDY   #$46
    LDA   (FP),Y
-   SEC
    LDY   #$4C
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$47
    LDA   (FP),Y
    LDY   #$4D
@@ -955,9 +953,8 @@ check:
    STA   (FP),Y
    LDY   #$90
    LDA   (FP),Y
-   SEC
    LDY   #$94
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$91
    LDA   (FP),Y
    LDY   #$95
@@ -1044,9 +1041,8 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$96
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$A1
    LDA   (FP),Y
    LDY   #$97
@@ -1143,8 +1139,7 @@ check:
    STA   (FP),Y
    LDY   #$AC
    LDA   (FP),Y
-   SEC
-   SBC   v3
+   CMP   v3
    INY
    LDA   (FP),Y
    SBC   v3+1
@@ -1228,9 +1223,8 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$B8
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$BB
    LDA   (FP),Y
    LDY   #$B9

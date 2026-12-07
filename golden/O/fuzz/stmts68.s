@@ -761,9 +761,7 @@ main:
    JMP   .if_end@9
 .lb_skip@0:
    LDA   #$FF
-   SEC
-   SBC   g2
-   LDA   #$FF
+   CMP   g2
    SBC   #$00
    BVC   .cmp_novf@40
    EOR   #$80

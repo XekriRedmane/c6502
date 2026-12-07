@@ -67,9 +67,7 @@ check:
    STA   __local_check__fail_1
 .if_end@0:
    LDA   #$FF
-   SEC
-   SBC   __zpabi_check__v0_0
-   LDA   #$FF
+   CMP   __zpabi_check__v0_0
    SBC   __zpabi_check__v0_1
    LDA   #$00
    SBC   __zpabi_check__v0_2
@@ -203,8 +201,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __local_check__2
-   SEC
-   SBC   HARGS+5
+   CMP   HARGS+5
    LDA   #$00
    SBC   HARGS+6
    LDA   __local_check__1
@@ -245,8 +242,7 @@ check:
    STA   __local_check__fail_0
 .if_end@6:
    LDA   __zpabi_check__v0_0
-   SEC
-   SBC   __zpabi_check__v2_0
+   CMP   __zpabi_check__v2_0
    LDA   __zpabi_check__v0_1
    SBC   __zpabi_check__v2_1
    LDA   __zpabi_check__v0_2
@@ -261,8 +257,7 @@ check:
    ROL
    STA   __local_check__0
    LDA   #$7F
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@16
@@ -278,8 +273,7 @@ check:
    ORA   __zpabi_check__v3_3
    BEQ   .and_false@9
    LDA   __zpabi_check__v1_0
-   SEC
-   SBC   __zpabi_check__v1_0
+   CMP   __zpabi_check__v1_0
    LDA   __zpabi_check__v1_1
    SBC   __zpabi_check__v1_1
    BVC   .jcmp_novf@17

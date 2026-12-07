@@ -228,8 +228,7 @@ f3:
 .or_true@1:
    LDA   $C4
 .vthread@0:
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    ROL
    STA   $80
@@ -516,8 +515,7 @@ f1:
    STY   $C8
 .loop@1_start:
    LDA   $C9
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C8
    SBC   #$00
    BVC   .jcmp_novf@7
@@ -607,8 +605,7 @@ f1:
    STA   $81
 .i0_and_end@8:
    LDA   $83
-   SEC
-   SBC   $81
+   CMP   $81
    LDA   #$00
    SBC   #$00
    LDA   #$00
@@ -641,8 +638,7 @@ f1:
    STY   $C0
 .i0_loop@0_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@15

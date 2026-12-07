@@ -315,8 +315,7 @@ f5:
    JSR   rec
    LDY   #$03
    LDA   (FP),Y
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __local_f5__3
    SBC   #$00
    LDA   __local_f5__2
@@ -665,8 +664,7 @@ f3:
    STY   $C1
 .loop@1_start:
    LDA   $C6
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C1
    SBC   #$00
    BVC   .jcmp_novf@21
@@ -696,8 +694,7 @@ f3:
    LDA   HARGS+12
    STA   $81
    LDA   g0
-   SEC
-   SBC   $CD
+   CMP   $CD
    LDA   g0+1
    SBC   $C9
    LDA   g0+2
@@ -781,8 +778,7 @@ f3:
    STY   $C0
 .loop@2_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@24
@@ -1075,8 +1071,7 @@ f2:
    JSR   f4
    DC.B  $41, $00
    LDA   $C4
-   SEC
-   SBC   $C0
+   CMP   $C0
    LDA   #$00
    SBC   $C3
    LDA   #$00

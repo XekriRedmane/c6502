@@ -359,16 +359,14 @@ f17:
 .sx_done@13:
    STA   __zpabi_f10__p11_4
    LDA   z4
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   #$00
    SBC   #$7F
    LDA   #$00
    ROL
    TAY
    LDA   z5
-   SEC
-   SBC   ga6+1
+   CMP   ga6+1
    LDA   z5+1
    SBC   #$00
    LDA   #$00

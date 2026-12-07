@@ -1220,9 +1220,8 @@ get_next_code_byte:
    STA   (FP),Y
    LDY   #$46
    LDA   (FP),Y
-   SEC
    LDY   #$48
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$49
@@ -2398,9 +2397,8 @@ get_next_code_byte2:
    STA   (FP),Y
    LDY   #$46
    LDA   (FP),Y
-   SEC
    LDY   #$48
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$49

@@ -42,8 +42,7 @@ check:
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    INY
    LDA   (FP),Y
    SBC   #$FF
@@ -1116,9 +1115,8 @@ check:
    STA   (FP),Y
    LDY   #$A8
    LDA   (FP),Y
-   SEC
    LDY   #$AA
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$AB

@@ -74,9 +74,7 @@ check:
    LDY   #$02
    STA   (FP),Y
 .if_end@0:
-   LDA   #$FF
    SEC
-   SBC   #$FF
    LDA   #$FF
    SBC   #$FF
    BVC   .cmp_novf@3
@@ -269,9 +267,8 @@ check:
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
-   SEC
    LDY   #$28
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
    LDY   #$29
@@ -551,8 +548,7 @@ check:
    STA   (FP),Y
    LDY   #$53
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00

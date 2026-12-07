@@ -222,8 +222,7 @@ f0:
    STA   __local_f0__p0_0
    STX   __local_f0__p0_1
    LDA   g0
-   SEC
-   SBC   __local_f0__p0_0
+   CMP   __local_f0__p0_0
    LDA   g0+1
    SBC   __local_f0__p0_1
    BVC   .cmp_novf@1

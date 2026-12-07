@@ -843,8 +843,7 @@ check_adjacent_threats:
    LDA   (ENTITY_PTR),Y
    LSR
    AND   #$0F
-   SEC
-   SBC   ADJACENT_THREAT
+   CMP   ADJACENT_THREAT
    LDA   #$00
    ROL
    RTS
@@ -2313,8 +2312,7 @@ modify_char_stats:
    INC   __local_modify_char_stats__threshold_1
 .carry_inc@1:
    LDA   __local_modify_char_stats__gold_0
-   SEC
-   SBC   __local_modify_char_stats__threshold_0
+   CMP   __local_modify_char_stats__threshold_0
    LDA   __local_modify_char_stats__gold_1
    SBC   __local_modify_char_stats__threshold_1
    BCC   .loop@17_break

@@ -94,8 +94,7 @@ check:
 .cmp_end@4:
    STA   __local_check__0
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   __zpabi_check__v3_1
    SBC   #$00
    BCS   .if_end@1
@@ -228,8 +227,7 @@ check:
    STA   HARGS+7
    JSR   sdivmod32
    LDA   __zpabi_check__v2_0
-   SEC
-   SBC   HARGS+8
+   CMP   HARGS+8
    LDA   #$00
    SBC   HARGS+9
    LDA   #$00

@@ -403,8 +403,7 @@ f23:
    STA   HARGS+3
    JSR   sdivmod16
    LDA   __local_f23__2
-   SEC
-   SBC   HARGS+6
+   CMP   HARGS+6
    LDA   #$00
    SBC   HARGS+7
    BVC   .cmp_novf@4

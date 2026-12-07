@@ -161,8 +161,7 @@ uint_gt_long:
    SUBROUTINE
 
    LDA   __zpabi_uint_gt_long__l_0
-   SEC
-   SBC   __zpabi_uint_gt_long__u_0
+   CMP   __zpabi_uint_gt_long__u_0
    LDA   __zpabi_uint_gt_long__l_1
    SBC   __zpabi_uint_gt_long__u_1
    LDA   __zpabi_uint_gt_long__l_2

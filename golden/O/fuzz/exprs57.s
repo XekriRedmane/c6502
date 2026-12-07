@@ -304,8 +304,7 @@ check:
    ORA   __zpabi_check__v5_7
    BNE   .or_true@8
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   __zpabi_check__v5_0
+   CMP   __zpabi_check__v5_0
    LDA   __zpabi_check__v3_1
    SBC   __zpabi_check__v5_1
    LDA   __zpabi_check__v3_2
@@ -519,8 +518,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __zpabi_check__v2_0
-   SEC
-   SBC   __zpabi_check__v3_0
+   CMP   __zpabi_check__v3_0
    LDA   __zpabi_check__v2_1
    SBC   __zpabi_check__v3_1
    LDA   __zpabi_check__v2_2

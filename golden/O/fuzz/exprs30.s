@@ -287,8 +287,7 @@ check:
    SBC   v2+1
    STA   __local_check__r_3
    LDA   __local_check__r_1
-   SEC
-   SBC   __local_check__r_2
+   CMP   __local_check__r_2
    LDA   #$00
    SBC   __local_check__r_3
    BVC   .cmp_novf@26

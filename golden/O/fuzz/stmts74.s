@@ -209,8 +209,7 @@ f8:
    STA   __local_f8__4
    STA   g2
    LDA   #$80
-   SEC
-   SBC   ga5+8
+   CMP   ga5+8
    LDA   #$00
    SBC   ga5+9
    LDA   #$00

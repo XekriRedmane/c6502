@@ -729,8 +729,7 @@ check:
    STA   (FP),Y
    LDY   #$C0
    LDA   (FP),Y
-   SEC
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    ROL
    LDY   #$74
@@ -740,9 +739,8 @@ check:
    STA   (FP),Y
    LDY   #$72
    LDA   (FP),Y
-   SEC
    LDY   #$74
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$75
@@ -801,9 +799,7 @@ check:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$E4
    SEC
-   SBC   #$07
    LDA   #$F6
    SBC   #$00
    LDA   #$F7

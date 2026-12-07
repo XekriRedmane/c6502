@@ -204,8 +204,7 @@ div_by_7:
 .loop@0_start:
    LDY   #$0D
    LDA   (FP),Y
-   SEC
-   SBC   #$07
+   CMP   #$07
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -247,9 +246,8 @@ div_by_7:
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
-   SEC
    LDY   #$0D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$06
    LDA   (FP),Y
    LDY   #$0E
@@ -755,8 +753,7 @@ draw_wipe_block:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$28
+   CMP   #$28
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1161,8 +1158,7 @@ draw_wipe_row:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$B0
+   CMP   #$B0
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1864,9 +1860,8 @@ iris_wipe_step:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$32
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$35
    LDA   (FP),Y
    LDY   #$33
@@ -2521,8 +2516,7 @@ show_anim_line:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$5F
+   CMP   #$5F
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2684,8 +2678,7 @@ show_anim_line:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0E
+   CMP   #$0E
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3096,8 +3089,7 @@ spinning_game_over:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$14
+   CMP   #$14
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3206,8 +3198,7 @@ spinning_game_over:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$64
+   CMP   #$64
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3242,8 +3233,7 @@ spinning_game_over:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$06
+   CMP   #$06
    INY
    LDA   (FP),Y
    SBC   #$00

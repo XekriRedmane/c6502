@@ -410,8 +410,7 @@ f4:
    ADC   __local_f4__0
    STA   __local_f4__ps_1
    LDA   __local_f4__l0_0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   __local_f4__l0_1
    SBC   g0+1
    LDA   __local_f4__1
@@ -532,8 +531,7 @@ f3:
    STA   HARGS
    JSR   udivmod8
    LDA   g0
-   SEC
-   SBC   __zpabi_f3__p1_0
+   CMP   __zpabi_f3__p1_0
    LDA   g0+1
    SBC   __zpabi_f3__p1_1
    LDA   #$00
@@ -590,8 +588,7 @@ f3:
    STA   __local_f3__0
    STA   __local_f3__compound_literal
    LDA   __local_f3__4
-   SEC
-   SBC   __zpabi_f3__p1_0
+   CMP   __zpabi_f3__p1_0
    LDA   __local_f3__1
    SBC   __zpabi_f3__p1_1
    LDA   __local_f3__0
@@ -682,8 +679,7 @@ f2:
    STA   HARGS+1
    JSR   udivmod16
    LDA   __local_f2__8
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   #$00
    SBC   #$00
    LDA   __local_f2__7

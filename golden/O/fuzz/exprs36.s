@@ -109,8 +109,7 @@ check:
    SBC   __zpabi_check__v4_0
    STA   __local_check__1
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   __local_check__v5
+   CMP   __local_check__v5
    LDA   __zpabi_check__v3_1
    SBC   __local_check__6
    BVC   .cmp_novf@10
@@ -157,8 +156,7 @@ check:
    STA   HARGS+7
    JSR   sdivmod32
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   __zpabi_check__v3_0
+   CMP   __zpabi_check__v3_0
    LDA   __zpabi_check__v3_1
    SBC   __zpabi_check__v3_1
    BVC   .cmp_novf@13
@@ -195,8 +193,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __zpabi_check__v4_0
-   SEC
-   SBC   HARGS+8
+   CMP   HARGS+8
    LDA   __zpabi_check__v4_1
    SBC   HARGS+9
    LDA   __local_check__1
@@ -212,8 +209,7 @@ check:
    STA   __local_check__fail_0
 .if_end@5:
    LDA   __local_check__v0_0
-   SEC
-   SBC   __local_check__v5
+   CMP   __local_check__v5
    LDA   __local_check__v0_1
    SBC   __local_check__6
    BVC   .cmp_novf@19

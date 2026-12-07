@@ -251,8 +251,7 @@ f3:
    EOR   g0+3
    STA   __local_f3__8
    LDA   __local_f3__11
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   __local_f3__10
    SBC   g0+1
    LDA   __local_f3__9

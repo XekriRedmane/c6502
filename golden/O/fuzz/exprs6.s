@@ -255,8 +255,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __zpabi_check__v5_0
-   SEC
-   SBC   __local_check__2
+   CMP   __local_check__2
    LDA   __zpabi_check__v5_1
    SBC   #$00
    LDA   __zpabi_check__v5_2
@@ -284,8 +283,7 @@ check:
    AND   __zpabi_check__v0_3
    STA   __local_check__0
    LDA   #$45
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   #$00
    SBC   __local_check__2
    LDA   #$00

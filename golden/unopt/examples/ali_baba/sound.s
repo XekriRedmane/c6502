@@ -633,8 +633,7 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$27
+   CMP   #$27
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1109,9 +1108,8 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$5A
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$5D
    LDA   (FP),Y
    LDY   #$5B

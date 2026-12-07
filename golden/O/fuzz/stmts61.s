@@ -335,8 +335,7 @@ main:
    STA   __local_main__0
 .and_end@6:
    LDA   __local_main__2
-   SEC
-   SBC   __local_main__0
+   CMP   __local_main__0
    LDA   __local_main__1
    SBC   #$00
    BVC   .cmp_novf@22

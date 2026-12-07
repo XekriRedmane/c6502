@@ -382,8 +382,7 @@ main:
    AND   #$1F
    STA   __local_main__0
    LDA   __local_main__6
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   __local_main__5
    SBC   #$00
    LDA   __local_main__4

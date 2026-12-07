@@ -15,9 +15,7 @@ main:
    LDY   #$00
    LDX   #$00
 .loop@0_continue:
-   TYA
-   SEC
-   SBC   #$05
+   CPY   #$05
    TXA
    SBC   #$00
    BVC   .jcmp_novf@0

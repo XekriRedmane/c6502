@@ -61,8 +61,7 @@ check:
    STA   __local_check__fail_0
 .and_end@1:
    LDA   __local_check__0
-   SEC
-   SBC   __local_check__fail_0
+   CMP   __local_check__fail_0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@3
@@ -115,8 +114,7 @@ check:
    STA   __local_check__fail_1
 .if_end@2:
    LDA   #$FF
-   SEC
-   SBC   __zpabi_check__v5_0
+   CMP   __zpabi_check__v5_0
    LDA   #$7F
    SBC   __zpabi_check__v5_1
    LDA   #$00
@@ -253,8 +251,7 @@ check:
    BNE   .shift_loop@16
 .shift_done@17:
    LDA   #$02
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    JSR   check@run0
    JSR   check@run0
    BVC   .jcmp_novf@18

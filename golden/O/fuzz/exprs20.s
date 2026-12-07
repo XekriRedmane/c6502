@@ -63,12 +63,10 @@ check:
    STA   __local_check__fail_1
 .if_end@0:
    LDA   __zpabi_check__v3
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   #$00
    ROL
-   SEC
-   SBC   __zpabi_check__v5_0
+   CMP   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
    BCS   .if_end@1

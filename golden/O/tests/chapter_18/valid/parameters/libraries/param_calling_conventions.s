@@ -1711,8 +1711,7 @@ pass_uneven_struct_in_mem:
    JMP   pass_small_structs@tail3
 .loop@0_start:
    LDA   __local_pass_uneven_struct_in_mem__i_0
-   SEC
-   SBC   #$05
+   CMP   #$05
    LDA   __local_pass_uneven_struct_in_mem__i_1
    SBC   #$00
    BVC   .jcmp_novf@21

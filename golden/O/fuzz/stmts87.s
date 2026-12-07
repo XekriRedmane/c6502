@@ -297,8 +297,7 @@ f11:
    JSR   mix
    LDY   #$00
    LDA   (__zpabi_f11__pp15_0),Y
-   SEC
-   SBC   gs4+1
+   CMP   gs4+1
    LDA   #$00
    SBC   gs4+2
    BVC   .cmp_novf@18

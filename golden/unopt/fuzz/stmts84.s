@@ -1652,8 +1652,7 @@ f13:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3165,9 +3164,8 @@ main:
 .lb_skip@6:
    LDY   #$04
    LDA   (FP),Y
-   SEC
    LDY   #$01
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$05
    LDA   (FP),Y
    LDY   #$02
@@ -3245,9 +3243,8 @@ main:
    STA   (FP),Y
    LDY   #$52
    LDA   (FP),Y
-   SEC
    LDY   #$01
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$53
    LDA   (FP),Y
    LDY   #$02

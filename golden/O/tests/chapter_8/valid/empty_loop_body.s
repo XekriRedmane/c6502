@@ -22,9 +22,7 @@ main:
    BCS   .carry_inc@0
    DEX
 .carry_inc@0:
-   TYA
-   SEC
-   SBC   #$32
+   CPY   #$32
    TXA
    SBC   #$00
    BVC   .jcmp_novf@0

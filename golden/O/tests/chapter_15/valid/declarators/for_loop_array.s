@@ -34,8 +34,7 @@ main:
    STY   __local_main__counter_1
 .loop@0_start:
    LDA   __local_main__counter_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_main__counter_1
    SBC   #$00
    BVC   .jcmp_novf@0

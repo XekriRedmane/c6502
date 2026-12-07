@@ -404,8 +404,7 @@ f3:
    STY   $C0
 .loop@1_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@11
@@ -537,8 +536,7 @@ f2:
    JSR   ssum
    DC.B  $C1, $FF, $00
    LDA   #$03
-   SEC
-   SBC   __local_f2__0
+   CMP   __local_f2__0
    LDA   #$00
    ROL
    CLC

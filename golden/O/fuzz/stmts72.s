@@ -445,8 +445,7 @@ f8:
    AND   __local_f8__0
    STA   __local_f8__0
    LDA   __local_f8__14
-   SEC
-   SBC   __local_f8__4
+   CMP   __local_f8__4
    LDA   __local_f8__13
    SBC   __local_f8__3
    LDA   #$00
@@ -676,8 +675,7 @@ f23:
    RTS
 .case@15:
    LDA   __local_f23__p24_0
-   SEC
-   SBC   z4
+   CMP   z4
    LDA   __local_f23__p24_1
    SBC   z4+1
    LDA   #$00

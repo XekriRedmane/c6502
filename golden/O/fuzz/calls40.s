@@ -144,8 +144,7 @@ f5:
    STA   __local_f5__1
    LDY   #$07
    LDA   (FP),Y
-   SEC
-   SBC   __local_f5__1
+   CMP   __local_f5__1
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -227,8 +226,7 @@ f4:
    STA   $86
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   #$00
    SBC   g1+1
    LDA   #$00
@@ -322,8 +320,7 @@ f4:
    STA   $80
    LDY   #$04
    LDA   (FP),Y
-   SEC
-   SBC   $81
+   CMP   $81
    LDA   #$00
    SBC   $80
    BVC   .cmp_novf@12
@@ -547,8 +544,7 @@ f2:
    STY   $C0
 .loop@1_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@21
@@ -838,8 +834,7 @@ f1:
    LDA   g2+1
    STA   $80
    LDA   $C3
-   SEC
-   SBC   $81
+   CMP   $81
    LDA   #$00
    SBC   $80
    LDA   $C1
@@ -1122,8 +1117,7 @@ f0:
    STY   $C0
 .loop@2_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@43
@@ -1209,8 +1203,7 @@ f0:
    STY   $C0
 .loop@3_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@48

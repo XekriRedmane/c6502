@@ -491,8 +491,7 @@ f27:
    DEC   __zpabi_mix__v_0
 .carry_inc@1:
    LDA   __local_f27__0
-   SEC
-   SBC   __local_f27__6
+   CMP   __local_f27__6
    LDA   __local_f27__3
    SBC   __local_f27__5
    LDA   __local_f27__2
@@ -544,26 +543,17 @@ f27:
    STA   __zpabi_mix__v_1
    JSR   mix
    LDX   #$00
-.loop@6_continue:
-   TXA
-   CLC
-   ADC   #$01
-   STA   __local_f27__2
-   CPX   #$04
-   BCS   .vthread@1
+   BEQ   .loop@6_continue
+.f27@rot@0:
    LDA   g2
    SEC
    SBC   #$FF
    STA   __local_f27__3
    LDA   __local_f27__2
    BEQ   .if_else@7
+   LDA   #$FF
    LDY   #$00
-   LDA   (gp8),Y
-   STA   __local_f27__0
-   LDA   #$FF
-   SEC
-   SBC   __local_f27__0
-   LDA   #$FF
+   CMP   (gp8),Y
    SBC   #$00
    BVC   .cmp_novf@23
    EOR   #$80
@@ -600,7 +590,13 @@ f27:
    STA   g3+2
    STA   g3+3
    LDX   __local_f27__2
-   JMP   .loop@6_continue
+.loop@6_continue:
+   TXA
+   CLC
+   ADC   #$01
+   STA   __local_f27__2
+   CPX   #$04
+   BCC   .f27@rot@0
 .vthread@1:
    LDA   #$00
    LDX   #$00

@@ -163,9 +163,8 @@ f2:
    STA   __local_f2__1
    STA   __local_f2__0
    LDA   __local_f2__3
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   __local_f2__2
    INY
    SBC   (FP),Y
@@ -193,8 +192,7 @@ f2:
    STA   __local_f2__2
    LDY   #$03
    LDA   (FP),Y
-   SEC
-   SBC   __local_f2__8
+   CMP   __local_f2__8
    INY
    LDA   (FP),Y
    SBC   __local_f2__7
@@ -381,9 +379,8 @@ f1:
    STA   $80
    LDY   #$17
    LDA   (FP),Y
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$18
    LDA   (FP),Y
    SBC   $86
@@ -458,8 +455,7 @@ f1:
    ADC   g2+1
    STA   $80
    LDA   $81
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $80
    SBC   #$00
    BVC   .cmp_novf@23
@@ -569,8 +565,7 @@ f1:
    STY   $C0
 .loop@1_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@28
@@ -580,9 +575,8 @@ f1:
    JMP   .loop@1_break
 .lb_skip@1:
    LDA   $D2
-   SEC
    LDY   #$16
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   $D1
    SBC   $D0
    BVC   .cmp_novf@29
@@ -793,8 +787,7 @@ f1:
    STA   $81
    STA   $80
    LDA   $CF
-   SEC
-   SBC   $83
+   CMP   $83
    LDA   $CE
    SBC   #$00
    LDA   $CD
@@ -953,8 +946,7 @@ main:
    JSR   ssum
    DC.B  $41, $00
    LDA   g0
-   SEC
-   SBC   __local_main__8
+   CMP   __local_main__8
    LDA   g0+1
    SBC   #$00
    BVC   .cmp_novf@48
@@ -999,8 +991,7 @@ main:
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__3
-   SEC
-   SBC   __local_main__4
+   CMP   __local_main__4
    LDA   #$00
    SBC   __local_main__5
    LDA   __local_main__1

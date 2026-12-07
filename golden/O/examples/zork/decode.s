@@ -1020,8 +1020,7 @@ do_2op:
    JMP   branch
 .case@36:
    LDA   OPERANDS
-   SEC
-   SBC   __local_do_2op__1
+   CMP   __local_do_2op__1
    LDA   OPERANDS+1
    SBC   __local_do_2op__2
    BVC   .cmp_novf@12
@@ -1033,8 +1032,7 @@ do_2op:
    JMP   branch
 .case@37:
    LDA   __local_do_2op__1
-   SEC
-   SBC   OPERANDS
+   CMP   OPERANDS
    LDA   __local_do_2op__2
    SBC   OPERANDS+1
    BVC   .cmp_novf@12
@@ -1042,8 +1040,7 @@ do_2op:
    BVS   .cmp_novf@12
 .case@38:
    JSR   dec_var
-   SEC
-   SBC   __local_do_2op__1
+   CMP   __local_do_2op__1
    TXA
    SBC   __local_do_2op__2
    BVC   .cmp_novf@12
@@ -1054,8 +1051,7 @@ do_2op:
    STA   __local_do_2op__0
    STX   __local_do_2op__equal
    LDA   __local_do_2op__1
-   SEC
-   SBC   __local_do_2op__0
+   CMP   __local_do_2op__0
    LDA   __local_do_2op__2
    SBC   __local_do_2op__equal
    BVC   .cmp_novf@12

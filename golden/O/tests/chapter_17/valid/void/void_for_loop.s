@@ -45,8 +45,7 @@ main:
    JSR   initialize_letter
 .loop@0_start:
    LDA   letter
-   SEC
-   SBC   #$41
+   CMP   #$41
    LDA   letter+1
    SBC   #$00
    BVC   .jcmp_novf@0
@@ -69,8 +68,7 @@ main:
    STA   letter+1
 .loop@1_start:
    LDA   #$5A
-   SEC
-   SBC   letter
+   CMP   letter
    LDA   #$00
    SBC   letter+1
    BVC   .jcmp_novf@1
@@ -88,8 +86,7 @@ main:
    JSR   initialize_letter
 .loop@2_start:
    LDA   letter
-   SEC
-   SBC   #$41
+   CMP   #$41
    LDA   letter+1
    SBC   #$00
    BVC   .jcmp_novf@2

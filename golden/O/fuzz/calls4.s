@@ -284,8 +284,7 @@ f3:
 .sx_done@6:
    STA   __local_f3__compound_literal
    LDA   __local_f3__0
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   __local_f3__compound_literal
    SBC   g1+1
    BCC   .or_true@5
@@ -368,8 +367,7 @@ f1:
    STY   $C0
 .loop@1_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@7
@@ -396,8 +394,7 @@ f1:
    STA   $81
    STA   $80
    LDA   #$FF
-   SEC
-   SBC   $83
+   CMP   $83
    LDA   #$00
    SBC   $82
    LDA   #$00

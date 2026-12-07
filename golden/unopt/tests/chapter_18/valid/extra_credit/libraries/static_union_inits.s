@@ -399,8 +399,7 @@ validate_has_union_array:
 .loop@0_start:
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00

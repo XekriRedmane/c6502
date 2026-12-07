@@ -38,9 +38,7 @@ check:
    STA   __local_check__v0
    STX   __local_check__v1
    STY   __local_check__v5
-   TXA
-   SEC
-   SBC   __local_check__v5
+   CPX   __local_check__v5
    LDA   #$00
    ROL
    TAX
@@ -75,8 +73,7 @@ check:
    EOR   #$FF
    STA   __local_check__fail_1
    LDA   __local_check__0
-   SEC
-   SBC   __local_check__fail_0
+   CMP   __local_check__fail_0
    LDA   #$00
    SBC   __local_check__fail_1
    BVC   .cmp_novf@2
@@ -235,8 +232,7 @@ check:
    ORA   __local_check__v0
    STA   __local_check__7
    LDA   __zpabi_check__v2_0
-   SEC
-   SBC   __local_check__v0
+   CMP   __local_check__v0
    LDA   __zpabi_check__v2_1
    SBC   #$00
    LDA   __zpabi_check__v2_2
@@ -256,8 +252,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __local_check__3
-   SEC
-   SBC   __local_check__7
+   CMP   __local_check__7
    LDA   #$00
    SBC   __zpabi_check__v2_1
    LDA   __local_check__1

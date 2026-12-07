@@ -684,8 +684,7 @@ start_border_passes:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$16
+   CMP   #$16
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -774,9 +773,8 @@ anim_border_icons:
    INY
    STA   (FP),Y
    LDA   #$01
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -1395,9 +1393,8 @@ plot_title_glyphs:
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   SEC
    LDY   #$04
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$05
@@ -2434,8 +2431,7 @@ select_input_mode:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$80
+   CMP   #$80
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2808,9 +2804,8 @@ init_mob_count:
    STA   (FP),Y
    LDY   #$1F
    LDA   (FP),Y
-   SEC
    LDY   #$21
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$22

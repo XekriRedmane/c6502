@@ -386,8 +386,7 @@ validate_nested:
 .loop@0_start:
    LDY   #$0F
    LDA   (FP),Y
-   SEC
-   SBC   #$09
+   CMP   #$09
    INY
    LDA   (FP),Y
    SBC   #$00

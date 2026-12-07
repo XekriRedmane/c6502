@@ -169,8 +169,7 @@ main:
 .loop@0_start:
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$1A
+   CMP   #$1A
    INY
    LDA   (FP),Y
    SBC   #$00

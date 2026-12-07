@@ -196,8 +196,7 @@ check:
    EOR   #$80
 .cmp_novf@10:
    JSR   check@run1
-   SEC
-   SBC   __local_check__v0
+   CMP   __local_check__v0
    LDA   #$00
    SBC   __local_check__1
    BVC   .cmp_novf@11
@@ -216,8 +215,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __local_check__14
-   SEC
-   SBC   __local_check__6
+   CMP   __local_check__6
    LDA   __local_check__13
    SBC   #$00
    LDA   __local_check__12
@@ -282,10 +280,7 @@ check:
    STA   __local_check__2
    STA   __local_check__1
    STA   __local_check__0
-   TXA
-   SEC
-   SBC   __local_check__7
-   LDA   __local_check__14
+   CPX   __local_check__7
    SBC   __local_check__6
    LDA   __local_check__13
    SBC   __local_check__5
@@ -437,8 +432,7 @@ check:
 .cmp_end@27:
    STA   __local_check__0
    LDA   #$01
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   #$00
    SBC   #$00
    BVC   .jcmp_novf@29

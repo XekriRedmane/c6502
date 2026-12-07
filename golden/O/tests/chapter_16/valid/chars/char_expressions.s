@@ -76,9 +76,7 @@ le:
    SUBROUTINE
 
    STA   __local_le__c1
-   TXA
-   SEC
-   SBC   __local_le__c1
+   CPX   __local_le__c1
    LDA   #$00
    ROL
    LDX   #$00

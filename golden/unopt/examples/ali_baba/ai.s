@@ -321,9 +321,8 @@ manhattan_distance:
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
-   SEC
    LDY   #$17
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$18
@@ -440,9 +439,8 @@ manhattan_distance:
    STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
-   SEC
    LDY   #$2D
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$2E
@@ -752,8 +750,7 @@ find_nearest_event:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$C0
+   CMP   #$C0
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -861,9 +858,8 @@ find_nearest_event:
    STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
-   SEC
    LDY   #$25
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$26
@@ -1017,8 +1013,7 @@ event_penalty:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$80
+   CMP   #$80
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1071,8 +1066,7 @@ event_penalty:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$C0
+   CMP   #$C0
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1125,8 +1119,7 @@ event_penalty:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$D2
+   CMP   #$D2
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1179,8 +1172,7 @@ event_penalty:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$D5
+   CMP   #$D5
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1233,8 +1225,7 @@ event_penalty:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$D8
+   CMP   #$D8
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1306,8 +1297,7 @@ event_penalty:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$40
+   CMP   #$40
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1555,9 +1545,8 @@ evaluate_direction:
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
-   SEC
    LDY   #$1D
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$1E
@@ -2873,9 +2862,8 @@ npc_move_ai:
    STA   (FP),Y
    LDY   #$85
    LDA   (FP),Y
-   SEC
    LDY   #$87
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$88
@@ -3294,8 +3282,7 @@ ai_choose_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3488,9 +3475,8 @@ ai_choose_target:
    STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
-   SEC
    LDY   #$20
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$18
    LDA   (FP),Y
    LDY   #$21
@@ -3649,9 +3635,8 @@ ai_choose_target:
    STA   (FP),Y
    LDY   #$34
    LDA   (FP),Y
-   SEC
    LDY   #$36
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$37
@@ -3884,9 +3869,8 @@ ai_choose_target:
    STA   (FP),Y
    LDY   #$58
    LDA   (FP),Y
-   SEC
    LDY   #$5A
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$5B
@@ -4486,8 +4470,7 @@ show_item:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4589,8 +4572,7 @@ show_item:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$14
+   CMP   #$14
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -5264,8 +5246,7 @@ apply_shop_effect:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -5813,9 +5794,8 @@ award_xp:
    STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
-   SEC
    LDY   #$2D
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$2E
@@ -6172,8 +6152,7 @@ shop_buy_handler:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00

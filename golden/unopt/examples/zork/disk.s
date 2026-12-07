@@ -213,9 +213,8 @@ do_rwts_on_sector:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   SEC
    LDY   #$12
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$13

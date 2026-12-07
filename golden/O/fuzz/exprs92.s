@@ -46,6 +46,8 @@ check:
    SUBROUTINE
 
    STY   __local_check__v2
+   LDA   __zpabi_check__v1_0
+   CMP   #$80
    LDA   #$00
    BNE   .check@ssa_block@1
    STA   __local_check__fail_0
@@ -267,8 +269,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __zpabi_check__v4_0
-   SEC
-   SBC   __local_check__2
+   CMP   __local_check__2
    LDA   __zpabi_check__v4_1
    SBC   #$00
    LDA   __zpabi_check__v4_2
@@ -325,8 +326,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   #$01
-   SEC
-   SBC   __local_check__4
+   CMP   __local_check__4
    LDA   #$00
    SBC   #$00
    LDA   #$00

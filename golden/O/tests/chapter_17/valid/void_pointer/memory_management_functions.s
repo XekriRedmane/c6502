@@ -96,8 +96,7 @@ main:
    STY   __local_main__i_1
 .loop@1_start:
    LDA   __local_main__i_0
-   SEC
-   SBC   #$32
+   CMP   #$32
    LDA   __local_main__i_1
    SBC   #$00
    BVC   .jcmp_novf@0
@@ -158,8 +157,7 @@ main:
    STY   __local_main__6
 .loop@2_start:
    LDA   __local_main__7
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    LDA   __local_main__6
    SBC   #$00
    BVC   .jcmp_novf@2

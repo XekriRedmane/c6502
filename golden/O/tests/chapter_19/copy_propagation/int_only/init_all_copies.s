@@ -36,8 +36,7 @@ target:
 .loop@0_start:
    JSR   increment_counter
    LDA   counter
-   SEC
-   SBC   #$05
+   CMP   #$05
    LDA   counter+1
    SBC   #$00
    BVC   .jcmp_novf@0

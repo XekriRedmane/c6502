@@ -59,8 +59,7 @@ check:
    AND   __zpabi_check__v5_1
    STA   __local_check__0
    LDA   __zpabi_check__v1_0
-   SEC
-   SBC   __local_check__1
+   CMP   __local_check__1
    LDA   __zpabi_check__v1_1
    SBC   __local_check__0
    BCS   .if_end@7

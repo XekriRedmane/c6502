@@ -362,8 +362,7 @@ f5:
 .cmp_end@4:
    STA   $80
    LDA   $82
-   SEC
-   SBC   $80
+   CMP   $80
    LDA   $81
    SBC   #$00
    LDA   #$00
@@ -505,9 +504,8 @@ f3:
    LDA   HARGS+8
    STA   $87
    LDA   $8A
-   SEC
    LDY   #$0D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   $89
    INY
    SBC   (FP),Y
@@ -532,9 +530,8 @@ f3:
    STA   $89
    STA   $87
    LDA   #$FF
-   SEC
    LDY   #$0D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -575,9 +572,8 @@ f3:
 .cmp_end@11:
    STA   $88
    LDA   $C9
-   SEC
    LDY   #$0D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -614,8 +610,7 @@ f3:
    STY   $C0
 .loop@1_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@17
@@ -915,8 +910,7 @@ f2:
    LDA   HARGS+13
    STA   $88
    LDA   g1
-   SEC
-   SBC   $C1
+   CMP   $C1
    LDA   #$00
    SBC   $88
    BVC   .cmp_novf@22
@@ -1094,8 +1088,7 @@ f2:
    STA   $87
    LDY   #$08
    LDA   (FP),Y
-   SEC
-   SBC   $89
+   CMP   $89
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1107,8 +1100,7 @@ f2:
    SBC   $87
    LDA   #$00
    ROL
-   SEC
-   SBC   $8A
+   CMP   $8A
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@25
@@ -1330,9 +1322,7 @@ f0:
    EOR   $87
    STA   $C0
    LDA   #$00
-   SEC
-   SBC   $C0
-   LDA   #$00
+   CMP   $C0
    ROL
    STA   __zpabi_f4__p1
    LDA   #$07

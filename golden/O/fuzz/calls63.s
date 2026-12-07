@@ -118,7 +118,6 @@ __local_ssum__s_1	EQU	$0211
 ; item f4 section=.text local=false zero=false
 ; item f4@run0 section=.text local=true zero=false
 ; item f2 section=.text local=false zero=false
-; item f2@run4 section=.text local=true zero=false
 ; item f2@run3 section=.text local=true zero=false
 ; item f2@run2 section=.text local=true zero=false
 ; item f2@run1 section=.text local=true zero=false
@@ -539,8 +538,7 @@ f4:
    AND   #$7F
    STA   __zpabi_f5__p0_0
    LDA   __local_f4__1
-   SEC
-   SBC   __local_f4__9
+   CMP   __local_f4__9
    LDA   #$00
    SBC   __local_f4__8
    LDA   __local_f4__0
@@ -593,8 +591,7 @@ f4:
    ADC   __local_f4__l1
    STA   __local_f4__0
    LDA   __local_f4__p1
-   SEC
-   SBC   __zpabi_f4__p0_0
+   CMP   __zpabi_f4__p0_0
    LDA   #$00
    SBC   __zpabi_f4__p0_1
    LDA   #$00
@@ -654,8 +651,7 @@ f4:
    STA   __local_f4__compound_literal_0
 .and_end@6:
    LDA   __local_f4__l1
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   #$00
    ROL
    STA   __zpabi_f5__p0_0
@@ -717,12 +713,13 @@ f2:
    AND   #$7F
    STA   __local_f2__0
    LDA   __local_f2__it_0
-   SEC
-   JSR   f2@run3
+   CMP   g1
+   LDA   #$00
+   SBC   g1+1
    LDA   __local_f2__4
    SBC   g1+2
    LDA   __local_f2__3
-   JSR   f2@run4
+   JSR   f2@run3
    LDA   __local_f2__1
    SBC   g1+5
    LDA   __local_f2__0
@@ -789,23 +786,20 @@ f2:
    AND   #$7F
    STA   __local_f2__0
    LDA   g0
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   g0+1
    SBC   g1+1
    LDA   g0+2
    SBC   g1+2
    LDA   g0+3
-   JSR   f2@run4
+   JSR   f2@run3
    LDA   __local_f2__1
    SBC   g1+5
    LDA   __local_f2__0
    JSR   f2@run2
    STA   __local_f2__1
    LDA   #$00
-   SEC
-   SBC   __local_f2__15
-   LDA   #$00
+   CMP   __local_f2__15
    ROL
    STA   __zpabi_f5__p3_0
    LDA   __local_f2__15
@@ -843,8 +837,7 @@ f2:
    STY   __local_f2__it_1
 .loop@2_start:
    LDA   __local_f2__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f2__it_1
    SBC   #$00
    BVC   .jcmp_novf@27
@@ -894,20 +887,12 @@ f2:
    LDA   __local_f2__12
    RTS
 
-f2@run4:
+f2@run3:
    SUBROUTINE
 
    SBC   g1+3
    LDA   __zpabi_f4__p2
    SBC   g1+4
-   RTS
-
-f2@run3:
-   SUBROUTINE
-
-   SBC   g1
-   LDA   #$00
-   SBC   g1+1
    RTS
 
 f2@run2:
@@ -969,8 +954,7 @@ f1:
    STA   $81
    LDY   #$06
    LDA   (FP),Y
-   SEC
-   SBC   #$07
+   CMP   #$07
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1414,8 +1398,7 @@ f0:
    INY
    STA   (__local_f0__pp),Y
    LDA   g0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g0+1
    SBC   g0+1
    LDA   g0+2
@@ -1432,7 +1415,9 @@ f0:
    STA   __local_f0__1
    LDA   #$00
    CLC
-   JSR   f2@run3
+   SBC   g1
+   LDA   #$00
+   SBC   g1+1
    LDA   #$00
    SBC   g1+2
    LDA   #$00

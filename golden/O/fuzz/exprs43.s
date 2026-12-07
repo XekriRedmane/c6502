@@ -164,8 +164,7 @@ check:
    SBC   __local_check__4
    STA   __local_check__0
    LDA   __local_check__3
-   SEC
-   SBC   __zpabi_check__v4_0
+   CMP   __zpabi_check__v4_0
    LDA   __local_check__2
    SBC   __zpabi_check__v4_1
    LDA   __local_check__1
@@ -235,8 +234,7 @@ check:
    ORA   __zpabi_check__v5_2
    STA   __local_check__3
    LDA   __zpabi_check__v4_0
-   SEC
-   SBC   __zpabi_check__v4_0
+   CMP   __zpabi_check__v4_0
    LDA   __zpabi_check__v4_1
    SBC   __zpabi_check__v4_1
    LDA   __zpabi_check__v4_2
@@ -261,8 +259,7 @@ check:
    SBC   __local_check__3
    LDA   #$00
    ROL
-   SEC
-   SBC   __local_check__7
+   CMP   __local_check__7
    LDA   #$00
    SBC   #$00
    BVC   .jcmp_novf@20
@@ -299,8 +296,7 @@ check:
 .sx_done@22:
    STA   __local_check__0
    LDA   HARGS+4
-   SEC
-   SBC   __local_check__1
+   CMP   __local_check__1
    LDA   HARGS+5
    SBC   __local_check__0
    BVC   .cmp_novf@23

@@ -68,8 +68,7 @@ f2:
 .or_true@0:
 .or_end@1:
    LDA   g0
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   g0+1
    SBC   #$00
    BCS   .and_false@2
@@ -114,8 +113,7 @@ f1:
    SBC   __local_f1__4
    LDA   #$00
    ROL
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@6

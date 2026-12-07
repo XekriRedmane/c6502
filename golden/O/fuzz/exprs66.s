@@ -153,8 +153,7 @@ check:
    STA   __local_check__fail_0
 .if_end@6:
    LDA   v2
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   #$00
    ROL
    STA   __local_check__r_1
@@ -191,9 +190,7 @@ check:
    ROL
    STA   __local_check__r_1
    LDA   #$00
-   SEC
-   SBC   __local_check__r_1
-   LDA   #$00
+   CMP   __local_check__r_1
    SBC   #$00
    BVC   .cmp_novf@10
    EOR   #$80

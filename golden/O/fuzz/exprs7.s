@@ -122,8 +122,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __local_check__7
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   __local_check__6
    SBC   #$00
    LDA   __local_check__5
@@ -217,8 +216,7 @@ check:
    STA   __local_check__fail_0
 .if_end@6:
    LDA   #$07
-   SEC
-   SBC   __zpabi_check__v1_0
+   CMP   __zpabi_check__v1_0
    LDA   #$00
    SBC   __zpabi_check__v1_1
    LDA   #$00
@@ -256,8 +254,7 @@ check:
    STA   HARGS+4
    JSR   sdivmod32
    LDA   __local_check__6
-   SEC
-   SBC   HARGS+12
+   CMP   HARGS+12
    LDA   #$00
    SBC   HARGS+13
    LDA   __local_check__5

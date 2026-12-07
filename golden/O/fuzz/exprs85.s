@@ -73,8 +73,7 @@ check:
    STA   HARGS+7
    JSR   sdivmod32
    LDA   __local_check__4
-   SEC
-   SBC   HARGS+8
+   CMP   HARGS+8
    LDA   #$00
    SBC   HARGS+9
    LDA   __local_check__3

@@ -163,8 +163,7 @@ check:
    SBC   v5+3
    STA   __local_check__r_1
    LDA   __local_check__4
-   SEC
-   SBC   __local_check__1
+   CMP   __local_check__1
    LDA   #$00
    SBC   __local_check__0
    LDA   __local_check__3
@@ -216,8 +215,7 @@ check:
 .and_false@11:
    LDA   #$00
 .and_end@12:
-   SEC
-   SBC   #$77
+   CMP   #$77
    LDA   #$00
    SBC   #$CC
    BVC   .jcmp_novf@10
@@ -250,8 +248,7 @@ check:
    STA   __local_check__r_0
    STA   __local_check__r_1
    LDA   v5
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   v5+1
    SBC   #$00
    LDA   v5+2
@@ -284,8 +281,7 @@ check:
    STA   __local_check__r_0
    STA   __local_check__r_1
    LDA   v1
-   SEC
-   SBC   v5
+   CMP   v5
    LDA   __local_check__0
    SBC   v5+1
    LDA   __local_check__r_0

@@ -1017,9 +1017,7 @@ target_ge:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   SEC
-   SBC   #$FF
+   CLC
    LDA   #$28
    SBC   #$27
    LDA   #$6B

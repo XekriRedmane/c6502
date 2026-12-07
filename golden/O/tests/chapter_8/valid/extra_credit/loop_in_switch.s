@@ -22,8 +22,7 @@ main:
    LDY   #$00
 .loop@3_start:
    LDA   __local_main__i
-   SEC
-   SBC   #$05
+   CMP   #$05
    TYA
    SBC   #$00
    BVC   .jcmp_novf@0

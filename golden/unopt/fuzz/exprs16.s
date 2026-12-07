@@ -305,9 +305,8 @@ check:
    STA   (FP),Y
    LDY   #$2A
    LDA   (FP),Y
-   SEC
    LDY   #$2E
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
    LDY   #$2F
@@ -415,9 +414,8 @@ check:
    STA   (FP),Y
    LDY   #$3A
    LDA   (FP),Y
-   SEC
    LDY   #$3E
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$3B
    LDA   (FP),Y
    LDY   #$3F
@@ -579,9 +577,8 @@ check:
 .and_end@7:
    LDY   #$52
    LDA   (FP),Y
-   SEC
    LDY   #$56
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$53
    LDA   (FP),Y
    LDY   #$57

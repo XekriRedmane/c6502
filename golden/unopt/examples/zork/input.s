@@ -512,9 +512,8 @@ read_line:
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
-   SEC
    LDY   #$22
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
    LDY   #$23
@@ -637,8 +636,7 @@ read_line:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$41
+   CMP   #$41
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -667,9 +665,8 @@ read_line:
    INY
    STA   (FP),Y
    LDA   #$5A
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -1708,8 +1705,7 @@ get_alphabet_for_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$61
+   CMP   #$61
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1738,9 +1734,8 @@ get_alphabet_for_char:
    INY
    STA   (FP),Y
    LDA   #$7A
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -1813,8 +1808,7 @@ get_alphabet_for_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$41
+   CMP   #$41
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1843,9 +1837,8 @@ get_alphabet_for_char:
    INY
    STA   (FP),Y
    LDA   #$5A
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -3933,9 +3926,8 @@ match_dictionary_word:
    STA   (FP),Y
    LDY   #$49
    LDA   (FP),Y
-   SEC
    LDY   #$4B
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$4C

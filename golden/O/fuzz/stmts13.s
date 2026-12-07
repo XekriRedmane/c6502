@@ -249,8 +249,7 @@ main:
    SUBROUTINE
 
    LDA   gs5+1
-   SEC
-   SBC   g2
+   CMP   g2
    LDA   gs5+2
    SBC   g2+1
    LDA   #$00
@@ -291,8 +290,7 @@ main:
    STA   g2+3
    JSR   f6@run2
    LDA   ga4
-   SEC
-   SBC   #$94
+   CMP   #$94
    LDA   ga4+1
    SBC   #$5B
    BVC   .cmp_novf@9

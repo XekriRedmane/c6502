@@ -2249,8 +2249,7 @@ test_has_nine_byte_struct:
    RTS
 .loop@0_start:
    LDA   __local_test_has_nine_byte_struct__i_0
-   SEC
-   SBC   #$05
+   CMP   #$05
    LDA   __local_test_has_nine_byte_struct__i_1
    SBC   #$00
    BVC   .jcmp_novf@11
@@ -2344,8 +2343,7 @@ test_has_other_unions:
    RTS
 .loop@1_start:
    LDA   __local_test_has_other_unions__i_0
-   SEC
-   SBC   #$05
+   CMP   #$05
    LDA   __local_test_has_other_unions__i_1
    SBC   #$00
    BVC   .jcmp_novf@18

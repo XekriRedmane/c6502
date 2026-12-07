@@ -295,8 +295,7 @@ f2:
    STY   $C0
 .loop@0_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@1
@@ -610,8 +609,7 @@ f1:
    ADC   $C2
    STA   $80
    LDA   $82
-   SEC
-   SBC   $81
+   CMP   $81
    LDA   #$00
    SBC   $80
    BVC   .cmp_novf@14
@@ -703,8 +701,7 @@ f0:
 .and_false@7:
 .and_end@8:
    LDA   #$02
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   #$00
    SBC   g1+1
    LDA   #$00
@@ -758,8 +755,7 @@ f0:
    STY   $C0
 .loop@1_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@17

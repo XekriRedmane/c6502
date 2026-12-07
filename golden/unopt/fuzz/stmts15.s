@@ -819,8 +819,7 @@ f9:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1434,9 +1433,8 @@ f9:
    INY
    STA   (FP),Y
    LDA   g1
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   g1+1
    INY
    SBC   (FP),Y
@@ -1566,8 +1564,7 @@ f9:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1930,8 +1927,7 @@ f13:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2056,9 +2052,8 @@ f13:
    STA   (FP),Y
    LDY   #$4A
    LDA   (FP),Y
-   SEC
    LDY   #$4D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$4B
    LDA   (FP),Y
    LDY   #$4E

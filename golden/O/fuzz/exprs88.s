@@ -96,8 +96,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   __local_check__v1
+   CMP   __local_check__v1
    LDA   __zpabi_check__v3_1
    SBC   __local_check__4
    LDA   __zpabi_check__v3_2
@@ -125,8 +124,7 @@ check:
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4
-   SEC
-   SBC   __local_check__2
+   CMP   __local_check__2
    LDA   HARGS+5
    SBC   #$00
    BVC   .cmp_novf@7

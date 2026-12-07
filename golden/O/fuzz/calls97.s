@@ -81,8 +81,7 @@ f3:
    LDA   HARGS+6
    STA   __local_f3__r_4
    LDA   __local_f3__p0
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   #$00
    ROL
    STA   __local_f3__p0

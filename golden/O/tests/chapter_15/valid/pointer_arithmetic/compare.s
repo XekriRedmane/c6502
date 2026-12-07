@@ -116,8 +116,7 @@ lt:
 ge:
    SUBROUTINE
 
-   SEC
-   SBC   __zpabi_ge__b_0
+   CMP   __zpabi_ge__b_0
    TXA
    SBC   __zpabi_ge__b_1
    LDA   #$00
@@ -137,8 +136,7 @@ le:
    STA   __local_le__a_0
    STX   __local_le__a_1
    LDA   __zpabi_le__b_0
-   SEC
-   SBC   __local_le__a_0
+   CMP   __local_le__a_0
    LDA   __zpabi_le__b_1
    SBC   __local_le__a_1
    LDA   #$00
@@ -173,8 +171,7 @@ gt_nested:
 ge_nested:
    SUBROUTINE
 
-   SEC
-   SBC   __zpabi_ge_nested__b_0
+   CMP   __zpabi_ge_nested__b_0
    TXA
    SBC   __zpabi_ge_nested__b_1
    LDA   #$00

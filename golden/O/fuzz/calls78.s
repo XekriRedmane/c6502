@@ -254,8 +254,7 @@ f2:
    STA   $81
    STA   $80
    LDA   $83
-   SEC
-   SBC   $87
+   CMP   $87
    LDA   $82
    SBC   $86
    LDA   $81
@@ -362,8 +361,7 @@ f1:
    BNE   .shift_loop@15
 .shift_done@16:
    LDA   #$64
-   SEC
-   SBC   __zpabi_f1__p2_0
+   CMP   __zpabi_f1__p2_0
    LDA   #$00
    SBC   __zpabi_f1__p2_1
    LDA   #$00

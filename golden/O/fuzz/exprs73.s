@@ -205,8 +205,7 @@ check:
    STA   HARGS+7
    JSR   sdivmod32
    LDA   #$07
-   SEC
-   SBC   HARGS+12
+   CMP   HARGS+12
    LDA   #$00
    SBC   HARGS+13
    LDA   #$00

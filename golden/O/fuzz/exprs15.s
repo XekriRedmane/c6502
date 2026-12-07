@@ -202,11 +202,8 @@ check:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   STA   __local_check__1
    STA   __local_check__0
-   SEC
-   SBC   #$01
-   LDA   __local_check__1
+   CMP   #$01
    SBC   #$00
    LDA   __local_check__0
    SBC   #$00
@@ -234,8 +231,7 @@ check:
    ADC   __local_check__6
    STA   __local_check__1
    LDA   #$01
-   SEC
-   SBC   __local_check__v0_0
+   CMP   __local_check__v0_0
    LDA   #$00
    SBC   __local_check__v0_1
    LDA   #$00
@@ -244,8 +240,7 @@ check:
    ROL
    STA   __local_check__0
    LDA   __local_check__2
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   __local_check__1
    SBC   #$00
    BCS   .if_end@5
@@ -281,8 +276,7 @@ check:
    SBC   __local_check__6
    LDA   #$00
    ROL
-   SEC
-   SBC   __local_check__1
+   CMP   __local_check__1
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@26
@@ -361,8 +355,7 @@ check:
    ROL
    STA   __local_check__0
    LDA   __local_check__v0_1
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   __local_check__6
    SBC   #$00
    BVC   .jcmp_novf@29

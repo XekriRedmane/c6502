@@ -106,8 +106,7 @@ check:
    AND   __local_check__0
    STA   __local_check__3
    LDA   #$01
-   SEC
-   SBC   __local_check__v2
+   CMP   __local_check__v2
    JSR   check@run0
    BVC   .cmp_novf@8
    EOR   #$80

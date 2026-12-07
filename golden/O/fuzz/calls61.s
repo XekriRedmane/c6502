@@ -600,8 +600,7 @@ f3:
    STY   __local_f3__it_1
 .loop@1_start:
    LDA   __local_f3__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f3__it_1
    SBC   #$00
    BVC   .jcmp_novf@16
@@ -954,8 +953,7 @@ f0:
    SBC   __zpabi_f0__p1_3
    STA   __local_f0__3
    LDA   __zpabi_f0__p0_0
-   SEC
-   SBC   __zpabi_f0__p0_0
+   CMP   __zpabi_f0__p0_0
    LDA   __zpabi_f0__p0_1
    SBC   __zpabi_f0__p0_1
    LDA   __zpabi_f0__p0_2

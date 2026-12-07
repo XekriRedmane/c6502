@@ -26,8 +26,7 @@ main:
    STA   FP+1
 
    LDA   @0.i
-   SEC
-   SBC   @1.j
+   CMP   @1.j
    LDA   @0.i+1
    SBC   @1.j+1
    BVC   .cmp_novf@0

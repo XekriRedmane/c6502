@@ -908,8 +908,7 @@ f10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1543,8 +1542,7 @@ f22:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   z4
+   CMP   z4
    INY
    LDA   (FP),Y
    SBC   z4+1

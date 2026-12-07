@@ -1432,9 +1432,8 @@ main:
    STA   (FP),Y
    LDY   #$CA
    LDA   (FP),Y
-   SEC
    LDY   #$CC
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$CD

@@ -116,8 +116,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __zpabi_check__v5_0
-   SEC
-   SBC   __zpabi_check__v2_0
+   CMP   __zpabi_check__v2_0
    LDA   __zpabi_check__v5_1
    SBC   __zpabi_check__v2_1
    LDA   __zpabi_check__v5_2
@@ -170,8 +169,7 @@ check:
    STA   HARGS+3
    JSR   sdivmod16
    LDA   __local_check__5
-   SEC
-   SBC   HARGS+6
+   CMP   HARGS+6
    LDA   __local_check__4
    SBC   HARGS+7
    BVC   .jcmp_novf@7
@@ -204,8 +202,7 @@ check:
    EOR   __zpabi_check__v4_3
    STA   __local_check__0
    LDA   __zpabi_check__v4_0
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   __zpabi_check__v4_1
    SBC   __local_check__2
    LDA   __zpabi_check__v4_2

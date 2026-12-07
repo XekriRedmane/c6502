@@ -1173,9 +1173,8 @@ kill_guard_in_hole:
    INY
    STA   (FP),Y
    LDA   #$1B
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -2015,9 +2014,8 @@ handle_timers:
    INY
    STA   (FP),Y
    LDA   #$1B
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

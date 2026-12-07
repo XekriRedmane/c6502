@@ -539,8 +539,7 @@ hrcg_fill_line:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$08
+   CMP   #$08
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -634,9 +633,8 @@ hrcg_fill_line:
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
-   SEC
    LDY   #$17
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$18
@@ -782,9 +780,8 @@ hrcg_clear_from:
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
-   SEC
    LDY   #$05
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$06
@@ -874,9 +871,8 @@ hrcg_scroll_up:
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   SEC
    LDY   #$06
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$07
@@ -997,8 +993,7 @@ hrcg_scroll_up:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$08
+   CMP   #$08
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1039,9 +1034,8 @@ hrcg_scroll_up:
    STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
-   SEC
    LDY   #$23
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$24
@@ -1315,9 +1309,8 @@ hrcg_line_feed:
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   SEC
    LDY   #$04
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$05
@@ -1450,9 +1443,8 @@ hrcg_advance_cursor:
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   SEC
    LDY   #$04
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$05
@@ -1600,8 +1592,7 @@ hrcg_draw_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$41
+   CMP   #$41
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1649,9 +1640,8 @@ hrcg_draw_char:
    INY
    STA   (FP),Y
    LDA   #$5A
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -1842,8 +1832,7 @@ hrcg_draw_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$08
+   CMP   #$08
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2037,8 +2026,7 @@ hrcg_select_font:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$31
+   CMP   #$31
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2067,9 +2055,8 @@ hrcg_select_font:
    INY
    STA   (FP),Y
    LDA   #$39
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -2439,9 +2426,8 @@ hrcg_restore_column:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$02
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$05
    LDA   (FP),Y
    LDY   #$03
@@ -2704,8 +2690,7 @@ hrcg_set_top_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$28
+   CMP   #$28
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2779,8 +2764,7 @@ hrcg_set_top_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$18
+   CMP   #$18
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3795,8 +3779,7 @@ hrcg_cout:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$20
+   CMP   #$20
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3872,8 +3855,7 @@ hrcg_cout:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1B
+   CMP   #$1B
    INY
    LDA   (FP),Y
    SBC   #$00

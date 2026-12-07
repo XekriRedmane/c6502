@@ -159,8 +159,7 @@ f4:
    STA   __local_f4__1
    STA   __local_f4__0
    LDA   #$07
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    SBC   g0+1
    LDA   #$00
@@ -171,8 +170,7 @@ f4:
    ROL
    STA   __local_f4__2
    LDA   HARGS+5
-   SEC
-   SBC   __local_f4__3
+   CMP   __local_f4__3
    LDA   HARGS+6
    SBC   #$00
    LDA   HARGS+7
@@ -195,8 +193,7 @@ f4:
 .sx_done@7:
    STA   __local_f4__0
    LDA   __local_f4__1
-   SEC
-   SBC   __local_f4__2
+   CMP   __local_f4__2
    LDA   __local_f4__0
    SBC   #$00
    BVC   .cmp_novf@8
@@ -227,8 +224,7 @@ f3:
 .cmp_true@11:
    LDA   #$01
 .cmp_end@12:
-   SEC
-   SBC   __local_f3__1
+   CMP   __local_f3__1
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@13
@@ -526,8 +522,7 @@ f2:
    STY   $C0
 .loop@0_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@29
@@ -555,8 +550,7 @@ f2:
    LDA   (DPTR),Y
    STA   $80
    LDA   #$FF
-   SEC
-   SBC   $81
+   CMP   $81
    LDA   #$7F
    SBC   $80
    BVC   .cmp_novf@30
@@ -582,9 +576,8 @@ f2:
 .sx_done@34:
    STA   $80
    LDA   $81
-   SEC
    LDY   #$0D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   $80
    INY
    SBC   (FP),Y
@@ -822,8 +815,7 @@ f0:
    STA   __local_f0__1
 .or_end@3:
    LDA   __local_f0__p0_0
-   SEC
-   SBC   #$E8
+   CMP   #$E8
    LDA   __local_f0__p0_1
    SBC   #$03
    LDA   #$00

@@ -86,8 +86,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   v2
-   SEC
-   SBC   v4
+   CMP   v4
    LDA   __local_check__2
    SBC   v4+1
    LDA   __local_check__1
@@ -160,8 +159,7 @@ check:
    STA   __local_check__r_2
    STA   __local_check__r_3
    LDA   v0
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   v0+1
    SBC   #$00
    LDA   __local_check__r_2

@@ -202,8 +202,7 @@ check:
    STA   __local_check__fail
 .if_end@6:
    LDA   v5
-   SEC
-   SBC   v1
+   CMP   v1
    TYA
    SBC   v1+1
    BVC   .cmp_novf@22
@@ -212,8 +211,7 @@ check:
    ASL
    TYA
    ROL
-   SEC
-   SBC   v5
+   CMP   v5
    TYA
    SBC   #$00
    BVC   .cmp_novf@23
@@ -246,8 +244,7 @@ check:
    AND   v1+1
    STA   __local_check__0
    LDA   #$44
-   SEC
-   SBC   __local_check__1
+   CMP   __local_check__1
    TYA
    SBC   __local_check__0
    BVC   .cmp_novf@25

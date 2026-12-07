@@ -257,8 +257,7 @@ f1:
    STA   $81
    STA   $80
    LDA   g1
-   SEC
-   SBC   $83
+   CMP   $83
    LDA   g1+1
    SBC   $82
    LDA   g1+2

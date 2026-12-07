@@ -118,8 +118,7 @@ f2:
 .sx_done@1:
    STA   __local_f2__0
    LDA   #$FF
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    SBC   __local_f2__0
    BVC   .cmp_novf@2
@@ -326,8 +325,7 @@ f0:
    STY   __local_f0__it_1
 .loop@2_start:
    LDA   __local_f0__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
    BVC   .jcmp_novf@10
@@ -359,8 +357,7 @@ f0:
 .sx_done@12:
    STA   __local_f0__0
    LDA   __local_f0__p0
-   SEC
-   SBC   #$E8
+   CMP   #$E8
    LDA   __local_f0__0
    SBC   #$03
    BVC   .cmp_novf@13

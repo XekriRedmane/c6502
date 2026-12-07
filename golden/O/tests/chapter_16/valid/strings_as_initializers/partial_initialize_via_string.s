@@ -73,8 +73,7 @@ test_static_nested:
    LDY   #$00
 .loop@0_start:
    LDA   __local_test_static_nested__i
-   SEC
-   SBC   #$03
+   CMP   #$03
    TYA
    SBC   #$00
    BVC   .jcmp_novf@0
@@ -93,8 +92,7 @@ test_static_nested:
    STX   __local_test_static_nested__j_1
 .loop@1_start:
    LDA   __local_test_static_nested__j_0
-   SEC
-   SBC   #$04
+   CMP   #$04
    LDA   __local_test_static_nested__j_1
    SBC   #$00
    BVC   .jcmp_novf@1
@@ -210,8 +208,7 @@ test_automatic_nested:
    STY   __local_test_automatic_nested__i_1
 .loop@2_start:
    LDA   __local_test_automatic_nested__i_0
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   __local_test_automatic_nested__i_1
    SBC   #$00
    BVC   .jcmp_novf@2
@@ -240,8 +237,7 @@ test_automatic_nested:
    STY   __local_test_automatic_nested__j_1
 .loop@3_start:
    LDA   __local_test_automatic_nested__j_0
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   __local_test_automatic_nested__j_1
    SBC   #$00
    BVC   .jcmp_novf@3
@@ -263,9 +259,7 @@ test_automatic_nested:
    LDA   #$00
    STA   __local_test_automatic_nested__k_1
 .loop@4_start:
-   TYA
-   SEC
-   SBC   #$04
+   CPY   #$04
    LDA   __local_test_automatic_nested__k_1
    SBC   #$00
    BVC   .jcmp_novf@4

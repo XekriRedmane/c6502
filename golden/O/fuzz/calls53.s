@@ -469,9 +469,7 @@ f0:
    SBC   g0+3
    STA   __local_f0__l1_0
    LDA   #$00
-   SEC
-   SBC   __local_f0__q
-   LDA   #$00
+   CMP   __local_f0__q
    SBC   __local_f0__l0_0
    LDA   #$00
    SBC   __local_f0__l0_1

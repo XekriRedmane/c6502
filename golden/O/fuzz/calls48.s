@@ -41,6 +41,7 @@ __local_main__2	EQU	$8F
 __local_f1__py	EQU	$90
 __local_f0__r	EQU	$91
 __local_f0__0	EQU	$92
+__local_f2__7	EQU	$92
 __local_f0__1	EQU	$93
 __local_f2__8	EQU	$93
 __local_f0__2	EQU	$94
@@ -201,8 +202,7 @@ f4:
    ROL
    STA   __local_f4__0
    LDA   __local_f4__4
-   SEC
-   SBC   __local_f4__0
+   CMP   __local_f4__0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@3
@@ -263,8 +263,7 @@ f4:
    STA   HARGS+1
    JSR   udivmod16
    LDA   __local_f4__2
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __local_f4__0
    SBC   #$00
    BVC   .cmp_novf@6
@@ -318,8 +317,7 @@ f3:
    LDA   HARGS+5
    STA   __local_f3__it_1
    LDA   __zpabi_f3__p1_0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   __zpabi_f3__p1_1
    JSR   f4@run0
    BVC   .cmp_novf@9
@@ -364,8 +362,7 @@ f3:
    STY   __local_f3__it_1
 .loop@2_start:
    LDA   __local_f3__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f3__it_1
    SBC   #$00
    BVC   .jcmp_novf@10
@@ -471,8 +468,7 @@ f2:
    STA   HARGS+3
    JSR   sdivmod32
    LDA   HARGS+8
-   SEC
-   SBC   __local_f2__p0
+   CMP   __local_f2__p0
    LDA   HARGS+9
    SBC   #$00
    LDA   HARGS+10
@@ -488,6 +484,9 @@ f2:
    STA   __local_f2__9
    LDA   g0
    STA   __local_f2__8
+   LDA   __local_f2__p0
+   EOR   g0
+   STA   __local_f2__7
    LDA   __local_f2__9
    ORA   #$01
    STA   HARGS+1
@@ -508,6 +507,8 @@ f2:
    LDA   #$00
    ADC   __zpabi_f4__py
    STA   __local_f2__2
+   LDA   __local_f2__7
+   CMP   g0
    LDA   #$00
    JSR   ssum
    DC.B  $7F, $05, $78, $00
@@ -736,8 +737,7 @@ f0:
    SUBROUTINE
 
    LDA   __zpabi_f0__p0_0
-   SEC
-   SBC   #$64
+   CMP   #$64
    LDA   __zpabi_f0__p0_1
    SBC   #$00
    LDA   __zpabi_f0__p0_2
@@ -821,8 +821,7 @@ f0:
    LDA   __local_f0__5
    STA   __local_f0__box3+1
    LDA   __local_f0__6
-   SEC
-   SBC   __local_f0__6
+   CMP   __local_f0__6
    LDA   __local_f0__5
    SBC   __local_f0__5
    LDA   __local_f0__4

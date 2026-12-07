@@ -2227,8 +2227,7 @@ target:
    STA   (FP),Y
 .loop@0_continue:
    LDA   outer_flag
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   outer_flag+1
    SBC   #$00
    BVC   .cmp_novf@135
@@ -2251,8 +2250,7 @@ target:
 .lb_skip@10:
 .loop@1_continue:
    LDA   inner_flag
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   inner_flag+1
    SBC   #$00
    BVC   .cmp_novf@136
@@ -2383,8 +2381,7 @@ target:
 .loop@1_break:
 .loop@2_continue:
    LDA   inner_flag
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   inner_flag+1
    SBC   #$00
    BVC   .cmp_novf@139
@@ -2515,8 +2512,7 @@ target:
 .loop@2_break:
 .loop@3_continue:
    LDA   inner_flag
-   SEC
-   SBC   #$04
+   CMP   #$04
    LDA   inner_flag+1
    SBC   #$00
    BVC   .cmp_novf@142
@@ -2658,8 +2654,7 @@ target:
 .loop@3_break:
 .loop@4_continue:
    LDA   inner_flag
-   SEC
-   SBC   #$04
+   CMP   #$04
    LDA   inner_flag+1
    SBC   #$00
    BVC   .cmp_novf@145

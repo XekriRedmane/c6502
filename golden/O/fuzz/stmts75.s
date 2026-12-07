@@ -732,8 +732,7 @@ f19:
 .default@10:
 .switch@2_break:
    LDA   gs9+1
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   gs9+2
    SBC   g1+1
    LDA   gs9+3

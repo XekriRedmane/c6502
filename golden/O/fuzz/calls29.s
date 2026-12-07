@@ -217,8 +217,7 @@ f1:
    STA   (__zpabi_f1__pp_0),Y
    LDA   (__zpabi_f1__pp_0),Y
    STA   __local_f1__2
-   SEC
-   SBC   __local_f1__p2_0
+   CMP   __local_f1__p2_0
    INY
    LDA   (__zpabi_f1__pp_0),Y
    SBC   __local_f1__p2_1
@@ -368,8 +367,7 @@ f0:
    ROL
    STA   $80
    LDA   $81
-   SEC
-   SBC   $80
+   CMP   $80
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@5

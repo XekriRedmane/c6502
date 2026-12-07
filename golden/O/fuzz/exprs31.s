@@ -124,8 +124,7 @@ check:
    LDA   __local_check__5
    STA   __local_check__3
    LDA   __zpabi_check__v5
-   SEC
-   SBC   __local_check__v1
+   CMP   __local_check__v1
    LDA   #$00
    ROL
    STA   __local_check__2
@@ -255,8 +254,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __local_check__v2
-   SEC
-   SBC   __local_check__5
+   CMP   __local_check__5
    LDA   __local_check__2
    SBC   #$00
    LDA   __local_check__1
@@ -296,8 +294,7 @@ check:
    BNE   .shift_loop@23
 .shift_done@24:
    LDA   #$01
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   #$00
    SBC   __local_check__1
    BVC   .cmp_novf@25

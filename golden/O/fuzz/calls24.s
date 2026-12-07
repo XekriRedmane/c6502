@@ -132,8 +132,7 @@ f3:
 .cmp_end@3:
    STA   __local_f3__l0
    LDA   #$02
-   SEC
-   SBC   __local_f3__l0
+   CMP   __local_f3__l0
    LDA   #$00
    ROL
    CLC
@@ -234,8 +233,7 @@ f2:
    STA   __local_f2__r_1
    STA   __local_f2__r_2
    LDA   g0
-   SEC
-   SBC   __local_f2__3
+   CMP   __local_f2__3
    LDA   #$00
    SBC   #$00
    LDA   __local_f2__r_1
@@ -352,8 +350,7 @@ f0:
    AND   __local_f0__l0
    STA   __local_f0__0
    LDA   HARGS+12
-   SEC
-   SBC   __local_f0__0
+   CMP   __local_f0__0
    LDA   HARGS+13
    SBC   #$00
    LDA   HARGS+14
@@ -387,8 +384,7 @@ f0:
    STA   __local_f0__p1
    STA   __local_f0__0
    LDA   __zpabi_f0__p0_0
-   SEC
-   SBC   g2
+   CMP   g2
    LDA   __zpabi_f0__p0_1
    SBC   #$00
    LDA   __zpabi_f0__p0_2
@@ -399,12 +395,10 @@ f0:
    ROL
    STA   __local_f0__p1
    LDA   __local_f0__4
-   SEC
-   SBC   __local_f0__l0
+   CMP   __local_f0__l0
    LDA   #$00
    ROL
-   SEC
-   SBC   __local_f0__p1
+   CMP   __local_f0__p1
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@23

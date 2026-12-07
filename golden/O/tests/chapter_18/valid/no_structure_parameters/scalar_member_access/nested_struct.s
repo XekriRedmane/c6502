@@ -1764,8 +1764,7 @@ test_array_of_struct_pointers:
    LDX   #$00
 .loop@0_start:
    LDA   __local_test_array_of_struct_pointers__i
-   SEC
-   SBC   #$04
+   CMP   #$04
    TXA
    SBC   #$00
    BVC   .jcmp_novf@10
@@ -1927,8 +1926,7 @@ test_array_of_struct_pointers:
    LDX   #$00
 .loop@1_start:
    LDA   __local_test_array_of_struct_pointers__i
-   SEC
-   SBC   #$04
+   CMP   #$04
    TXA
    SBC   #$00
    BVC   .jcmp_novf@12

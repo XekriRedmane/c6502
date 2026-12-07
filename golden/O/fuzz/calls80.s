@@ -428,8 +428,7 @@ f3:
    ROL
    STA   $80
    LDA   $C0
-   SEC
-   SBC   $80
+   CMP   $80
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@9
@@ -569,9 +568,8 @@ f2:
    STA   $81
    STA   $80
    LDA   g0
-   SEC
    LDY   #$0B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   g0+1
    INY
    SBC   (FP),Y

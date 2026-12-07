@@ -39,8 +39,7 @@ check:
 .cmp_end@1:
    STA   __local_check__1
    LDA   v5
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   v5+1
    SBC   #$00
    LDA   #$00
@@ -68,8 +67,7 @@ check:
    EOR   __local_check__fail
    STA   __local_check__r_1
    LDA   __local_check__1
-   SEC
-   SBC   __local_check__r_1
+   CMP   __local_check__r_1
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@5
@@ -95,8 +93,7 @@ check:
    LDX   #$00
 .if_end@1:
    LDA   #$07
-   SEC
-   SBC   v4
+   CMP   v4
    TXA
    SBC   v4+1
    TXA
@@ -118,9 +115,7 @@ check:
    LDA   #$01
 .cmp_end@8:
    STA   __local_check__r_1
-   TXA
-   SEC
-   SBC   __local_check__r_1
+   CPX   __local_check__r_1
    TXA
    SBC   #$00
    BVC   .cmp_novf@10

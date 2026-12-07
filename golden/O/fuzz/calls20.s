@@ -214,8 +214,7 @@ f2:
    SBC   #$03
    BCS   .div_loop@0
    LDA   __local_f2__4
-   SEC
-   SBC   __local_f2__p0
+   CMP   __local_f2__p0
    LDA   __local_f2__3
    SBC   #$00
    BVC   .cmp_novf@1
@@ -350,8 +349,7 @@ f1:
    LDA   #$00
    STA   __local_f1__box3+1
    LDA   __local_f1__p1_0
-   SEC
-   SBC   __zpabi_f1__p0_0
+   CMP   __zpabi_f1__p0_0
    LDA   __local_f1__p1_1
    SBC   __zpabi_f1__p0_1
    LDA   #$00

@@ -32,6 +32,7 @@
 - [[codebase/user-docs]]
 - [[codebase/walking-pointer-loops]]
 - [[codebase/worktree-guard]]
+- [[codebase/y-peephole-models]]
 
 ## Plans
 - [[plans/index]]

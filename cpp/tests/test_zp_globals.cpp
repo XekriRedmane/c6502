@@ -156,9 +156,9 @@ TEST_CASE("zp_globals: access_weights doesn't count a Phi's predecessor label") 
 }
 
 TEST_CASE("zp_globals: access_weights counts the copy into DPTR at each dereference") {
-  // `*p` and `p[i]` each read through the pointer static `p`, which
-  // counts 1 for the access and 8 for the copy into DPTR. `n`, an
-  // integer static added to `p`, counts only its access.
+  // The load `*p` and the store `p[n] = a` each count 1 for the mention
+  // of `p` and 8 for the copy into DPTR, and the copy `q = p` counts 1.
+  // `n` isn't a pointer, so it counts only its mention.
   tac::Function fn;
   fn.name = "f";
   fn.is_global = true;

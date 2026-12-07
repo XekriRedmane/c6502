@@ -11,11 +11,11 @@ namespace suite = c6502::suite;
 
 namespace {
 
-// The shape of draw_map's row copy in examples/ultima1/stuph_input.c:
-// `dst` is a row's address plus 1, made from two tables, and `i` counts
-// down from 37 to 0. Row 1 is `buf`, so the copy writes `buf[1 .. 38]`
-// with `codes[i] + 1`. buf[1] is 1 and buf[38] is 38, and 1 + 38 * 2 is
-// 77.
+// The copy has the shape of draw_map's row copy in
+// examples/ultima1/stuph_input.c. `dst` is a row's address plus 1, made
+// from two tables, and `i` counts down from 37 to 0. Row 1 is `buf`, so
+// the copy writes `buf[1 .. 38]` with `codes[i] + 1`. buf[1] is 1 and
+// buf[38] is 38, and 1 + 38 * 2 is 77.
 const std::string kSource =
     "#include <stdint.h>\n"
     "uint8_t buf[40];\n"
@@ -40,7 +40,7 @@ const std::string kSource =
 
 TEST_CASE("reassoc_offset: a row address plus 1 is the base of (p),Y in a count-down copy") {
   const std::string text = suite::codegen(kSource, true);
-  // Y is `i`, and no 16-bit add of `i` to the row address is left.
+  // Y holds `i`, and no 16-bit add of `i` to the row address is left.
   CHECK(suite::search(R"(STA   \(__local_copy_row__\w+\),Y)", text));
   CHECK_FALSE(suite::contains(text, "LDY   #$01"));
   CHECK_FALSE(suite::search(R"(TXA\n   CLC\n   ADC)", text));

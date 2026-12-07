@@ -24,10 +24,10 @@ constexpr Int kPlacedBelow = 0x80;
 
 constexpr Int kMinWeightPerByte = 3;
 
-// What a dereference of a pointer static outside zero page costs on top
-// of its access: the copy into DPTR, `LDA p; STA DPTR; LDA p+1; STA
-// DPTR+1`, which is 10 bytes, less the 2 that reading `p` in zero page
-// costs.
+// The weight that a dereference adds to a pointer static `p`. Outside
+// zero page, `p` is copied into DPTR before each dereference with
+// `LDA p; STA DPTR; LDA p+1; STA DPTR+1`, which is 10 bytes, and in zero
+// page `(p),Y` reads `p` with no copy.
 constexpr Int kDerefWeight = 8;
 
 CompileError zp_global_error(const std::string& message) {
@@ -168,9 +168,9 @@ void names_in(const tac::Type_instruction& instr, std::vector<std::string_view>&
   }
 }
 
-// Returns the pointer statics (`pointers`) that `instr` reads through:
-// the pointer of a Load or a Store, or an operand of the Add or Subtract
-// that makes such a pointer (`addresses`), as `p[i]` does.
+// Returns the statics among `pointers` that `instr` dereferences, which
+// are the pointer of a Load or a Store, and an operand of an Add or a
+// Subtract whose result is such a pointer (in `addresses`), as in `p[i]`.
 std::vector<std::string_view> dereferenced(const tac::Type_instruction& instr,
                                            const NameSet& pointers, const NameSet& addresses) {
   std::vector<std::string_view> out;

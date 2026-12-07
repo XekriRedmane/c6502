@@ -1,19 +1,19 @@
 /* The `(DPTR),Y` lowering of an access through a pointer puts its index
 in Y, and `memory_value_propagation` turns the access into `name,Y`
 when DPTR holds the address of `name`, such as a local array in zero
-page. An index that was in X then reaches it through `TXA; TAY`:
+page. An index that was in X then gets into Y through `TXA; TAY`.
 
     LDA #0; PHA; TXA; TAY; PLA; STA codes,Y
 
-`STA codes,X` reads the same byte, and the 6502 has a zero-page form of
+`STA codes,X` writes the same byte, and the 6502 has a zero-page form of
 it where `codes,Y` is absolute.
 
-An `INY` or a `DEY` after the `TAY` makes Y = X + d, and the access
+The `INY`s and `DEY`s after the `TAY` make Y = X + d, and the access
 `name+k,Y` becomes `name+k+d,X`. Absolute,Y adds Y to the address in 16
-bits, so `name+k+d,X` reads another byte when X + d wraps past 0 or
-255. Zero page,X wraps within page zero, so for an object in zero page
-the two reach the same byte whenever the access is inside the object,
-and the fold is made only for such an object. */
+bits, so `name+k+d,X` reaches another byte when X + d wraps below 0 or
+above 255. Zero page,X wraps within page zero, so for an object in zero
+page the two reach the same byte whenever the access is inside the
+object, and the fold is made only for such an object. */
 #include "passes/copied_y_index.h"
 
 #include <cstddef>
@@ -96,7 +96,6 @@ bool is_transfer(const ir::Type_instruction& instr, bool (*from)(const ir::Type_
   return m != nullptr && !m->is_volatile && from(m->src) && to(m->dst);
 }
 
-// Returns +1 for `INY`, -1 for `DEY`, and 0 for anything else.
 int y_step(const ir::Type_instruction& instr) {
   if (const auto* i = as<ir::Inc>(instr); i != nullptr && is_reg_y(i->dst)) {
     return 1;

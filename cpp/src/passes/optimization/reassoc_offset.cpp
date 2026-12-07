@@ -101,8 +101,8 @@ bool extends_byte(const ir::Type_val& v, const std::map<std::string, std::size_t
   return src_var != nullptr && width(ctx, *src) == 1;
 }
 
-// Returns whether `v` is an address known when linking: a `GetAddress`,
-// or a Copy of one or of a Constant.
+// Returns whether `v` is an address known when linking, which is a
+// Constant, a `GetAddress`, or a short chain of Copies from one of them.
 bool fixed_address(const ir::Type_val& v, const std::map<std::string, std::size_t, std::less<>>& defs,
                    const framework::Instrs& instrs) {
   const ir::Type_val* cur = &v;
@@ -143,9 +143,8 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
     }
   }
   const auto uses = count_uses(instrs);
-  // The adds of a byte index `e` to a base `x` or to `x + k`, counted
-  // for each pair of names. `x + e` is worth computing once when two
-  // accesses share it, as `t[b]` and `t[b + 128]` do.
+  // The number of adds of each byte index `e` to a base `x` or to
+  // `x + k`, keyed by the names of `e` and `x`.
   std::map<std::pair<std::string, std::string>, int> index_sums;
   const auto base_of = [&](const ir::Type_val& v) -> std::string {
     const auto& name = std::get<ir::Var>(v).name;
@@ -217,12 +216,13 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
         continue;
       }
       // In `ext(i) + (x + k)`, with `x` a pointer computed at run time,
-      // the byte `i` is the index and `x + k` the base, which
-      // recognize_indirect_indexed reads as `(x+k),Y` with `i` in Y, and
-      // `x + k` is computed once outside a loop over `i`. Moving `k` out
-      // would add `i` to `x` in 16 bits for each access. An `x` whose
-      // address is fixed is moved as before, since `x+k,X` needs no
-      // pointer, and so is one that another access adds `i` to.
+      // recognize_indirect_indexed makes `x + k` the pointer of `(p),Y`
+      // with `i` in Y, and `x + k` can be computed once outside a loop
+      // over `i`. Moving `k` out would add `i` to `x` in 16 bits at each
+      // access. `k` is still moved out when `x` is a fixed address, since
+      // `x+k,X` needs no pointer, and when another access adds `i` to `x`
+      // too, as `t[b]` and `t[b + 128]` do, since `x + i` is then worth
+      // computing once.
       if (extends_byte(*p, defs, instrs, ctx) && !extends_byte(*x, defs, instrs, ctx) &&
           !fixed_address(*x, defs, instrs) &&
           index_sums[{std::get<ir::Var>(*p).name, x_var->name}] == 1) {

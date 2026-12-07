@@ -35,16 +35,20 @@
 // `JMP L`, such as the top of an outer loop, moves too, with a `JMP
 // EXIT` after the bottom test. That `JMP` costs what `JMP L` did, so
 // the loop moves only when nothing has to go in front of the body, and
-// each pass through it then runs one `JMP` fewer.
-// Moving the test also frees the code after the body from the label,
-// so a load of the counter right after a `DEC` of it can go.
+// each pass through it then runs one `JMP` fewer. When nothing else
+// jumps to `L`, its label goes, so the end of the body runs straight
+// into the test, and a load of the counter right after the body's `DEC`
+// of it can go.
 //
 // Eligibility
 //
 // - `L` is a label earlier in the function than `JMP L`.
 // - The instructions from `L` up to the first branch, the test, contain
 //   no label, jump, or return, and that branch is a conditional one to
-//   EXIT.
+//   EXIT, a label other than `L`.
+// - When EXIT isn't right after `JMP L`, nothing goes in front of the
+//   body. Either the code before `L` doesn't fall into it, or the test
+//   is known to pass the first time and C needs no `CLC` or `SEC`.
 // - The backward branch from the end of the test to the body fits in
 //   the 8-bit range, with a margin, since `expand_long_branches` would
 //   otherwise turn it into a branch around a `JMP`, 3 bytes more.
@@ -504,10 +508,6 @@ std::optional<InstrVec> rotate_one(const InstrVec& instrs, const std::string& fn
         entry.push_back(ir::Jump{.target = jump->target});
       }
     }
-    // A loop that exits elsewhere keeps a `JMP` to the exit after the
-    // bottom test, which costs what the `JMP` back to the top did, so the
-    // loop moves only when it's entered with nothing in front of the
-    // body.
     if (!exits_after && !entry.empty()) {
       continue;
     }
@@ -563,9 +563,8 @@ asm_ast::Program apply_rotate_loop_test(asm_ast::Program prog, const AsmContext&
     if (fn == nullptr) {
       continue;
     }
-    // A loop that exits elsewhere leaves a `JMP` to its exit, which can
-    // be another loop's top, so a run of rotations that doesn't settle
-    // stops with an error at one per instruction.
+    // The `JMP` to an exit elsewhere can lead to another rotation, so
+    // more rotations than the function has instructions throw.
     const std::size_t cap = fn->instructions.size();
     std::size_t rotations = 0;
     while (auto rotated = rotate_one(fn->instructions, fn->name, counter, ctx)) {

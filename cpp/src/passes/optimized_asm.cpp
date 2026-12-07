@@ -103,7 +103,8 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = apply_jump_tables(std::move(prog), nz);
   pass_order::ran("copy_through_index");
   prog = apply_copy_through_index(std::move(prog), ctx, &args.slot_symbols);
-  // park_slot follows liveness, so it runs before jump_table_returns.
+  // jump_table_returns runs after the last pass that reads liveness,
+  // and park_slot reads it.
   pass_order::ran("park_slot");
   prog = apply_park_slot(std::move(prog), ctx, args.slot_symbols);
   pass_order::ran("jump_table_returns");

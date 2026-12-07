@@ -6,17 +6,18 @@
 // goes out with `STA slot` and comes back with `LDA slot`, 4 bytes and 6
 // cycles. When A holds the byte at both ends, `TAY` and `TYA` do the
 // same in 2 bytes and 4 cycles where nothing between them uses Y, and
-// `TAX` and `TXA` where nothing uses X. The `TAY` sets N and Z, which
-// the `STA` didn't, so they have to be dead after it. Otherwise `PHA`
-// and `PLA` take 2 bytes and 7 cycles. Each flag the `TYA` or `PLA` sets
-// is one the `LDA` set, and neither `STA` nor `PHA` sets any. Once no
-// instruction names the slot, the linker leaves it out of the function's
-// pool, which frees a byte of zero page as well.
+// `TAX` and `TXA` where nothing uses X. `TAY` and `TAX` set N and Z,
+// which `STA` doesn't, so N and Z have to be dead after the store.
+// Otherwise `PHA` and `PLA` take 2 bytes and 7 cycles. Each flag that
+// `TYA`, `TXA`, or `PLA` sets is one the `LDA` set, and neither `STA`
+// nor `PHA` sets any. Once no instruction names the slot, the linker
+// leaves it out of the function's pool, which frees a byte of zero page
+// as well.
 //
 // The pair has to leave the stack as it found it on every path, so the
-// pass takes only a pair in straight-line code: no label, branch, jump,
-// or return between the two, and any `PHA` and `PLA` between them in
-// pairs of their own. A call between them is fine, since the callee
+// pass takes only a pair in straight-line code, with no label, branch,
+// jump, or return between the two, and with any `PHA` and `PLA` between
+// them in pairs of their own. A call between them is fine, since the callee
 // returns with the stack as its `JSR` left it, apart from the runtime
 // helpers that read their caller's return address just above their own
 // (`rtlib::reads_return_address`), which a byte pushed since the caller
@@ -122,9 +123,8 @@ std::size_t paired_load(Instrs instrs, std::size_t s, const ir::Data& slot,
 }
 
 // Returns whether `reg` can hold the byte from the `STA` at `s` to the
-// `LDA` at `l`: nothing between them reads or writes `reg`, its value at
-// `s` is dead, and so are N and Z after the `STA`, since the `TAX` or
-// `TAY` in its place sets them.
+// `LDA` at `l`. That takes nothing between them that reads or writes
+// `reg`, a dead value in `reg` at `s`, and dead N and Z after the `STA`.
 bool register_free(Instrs instrs, const LabelMap& labels, std::size_t s, std::size_t l,
                    ir::Kind_reg reg) {
   const bool y = reg == ir::Kind_reg::Y;

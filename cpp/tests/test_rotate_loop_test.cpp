@@ -181,7 +181,8 @@ TEST_CASE("rotate_loop_test keeps the label a continue jumps to") {
 
 TEST_CASE("rotate_loop_test moves a test that exits elsewhere when the test passes") {
   // The test branches to `.out`, which isn't after the JMP back, so a
-  // `JMP .out` follows the bottom test. X is 0 on entry.
+  // `JMP .out` follows the bottom test. X is 0 on entry, so the first
+  // test falls into the body and the loop is entered there.
   const Instrs instrs = {
       mov(imm(0), kX),
       label(".top"),

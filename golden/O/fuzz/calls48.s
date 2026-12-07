@@ -513,7 +513,7 @@ f2:
    DC.B  $7F, $05, $78, $00
    LDA   __local_f2__8
    JSR   sfwd
-   DC.B  $00
+   DC.B  $41, $00
    LDA   __local_f2__p0
    AND   #$07
    TAX
@@ -781,12 +781,12 @@ f0:
    STA   __local_f0__3
    LDA   #$E8
    JSR   ssum
-   DC.B  $7F, $05, $78, $00
+   DC.B  $41, $00
    STA   __local_f0__2
    STX   __local_f0__1
    LDA   #$07
    JSR   sfwd
-   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   DC.B  $41, $00
    STA   __local_f0__0
    STX   __local_f0__r
    LDA   __local_f0__2

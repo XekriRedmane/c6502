@@ -14,7 +14,8 @@
 // 5. `reassemble` assembles a unit again from its `.c6502.asm` text
 //    when a name it reached with zero-page addressing lands above $FF.
 // 6. `ld::relax` runs on every section, and then `merge_identical`
-//    keeps one copy of each table of row addresses that several units
+//    keeps one copy of each table of row addresses, and of each stub
+//    of an inline string (passes/string_stubs.h), that several units
 //    make with the same bytes. `make_split_tables` then makes each
 //    table, or its copy in byte planes, that a unit names and no object
 //    defines from the other. It runs after `reassemble`, since
@@ -72,6 +73,7 @@ struct ContentsLess {
       return std::tie(c.name, c.type, c.flags, c.align, c.size, c.data);
     };
     if (key(a) != key(b)) return key(a) < key(b);
+    if (a.mapping != b.mapping) return a.mapping < b.mapping;
     return std::lexicographical_compare(a.relocs.begin(), a.relocs.end(), b.relocs.begin(),
                                         b.relocs.end(), reloc_less);
   }
@@ -361,6 +363,9 @@ void merge_identical(ld::Objects& objects, std::vector<LinkMetadata>& metas) {
                             "` isn't one of its object's");
       }
       obj.sections.erase(at);
+      // The section's mapping symbols go with it.
+      std::erase_if(obj.symbols,
+                    [&](const elf::SymbolPtr& s) { return s->section == sec && s != sym; });
       sym->name = first->name;
       sym->section = nullptr;
       sym->shndx = elf::SHN_UNDEF;
@@ -545,9 +550,16 @@ void make_split_tables(ld::Objects& objects, std::vector<LinkMetadata>& metas) {
 
 std::optional<Contents> contents(int k, const elf::ElfFile& obj, const elf::SymbolPtr& sym) {
   const elf::SectionPtr& sec = sym->section;
+  std::vector<std::pair<std::int64_t, std::string>> mapping;
   for (const elf::SymbolPtr& s : obj.symbols) {
-    if (s->section == sec && s != sym) return std::nullopt;
+    if (s->section != sec || s == sym) continue;
+    if (!s->is_global() && (s->name == "$c" || s->name == "$d")) {
+      mapping.emplace_back(s->value, s->name);
+      continue;
+    }
+    return std::nullopt;
   }
+  std::sort(mapping.begin(), mapping.end());
   Contents out{.name = sec->name,
                .type = sec->type,
                .flags = sec->flags,
@@ -563,6 +575,7 @@ std::optional<Contents> contents(int k, const elf::ElfFile& obj, const elf::Symb
                                          .addend = r.addend});
   }
   std::sort(out.relocs.begin(), out.relocs.end(), reloc_less);
+  out.mapping = std::move(mapping);
   return out;
 }
 

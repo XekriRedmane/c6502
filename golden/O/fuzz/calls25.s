@@ -53,6 +53,7 @@ __local_f2__0	EQU	$8C
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
+; item ssum@str0 section=.text local=true zero=false merge=true
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g0 size=1 at=auto def=true init=$4E weight=53
@@ -798,8 +799,7 @@ f1:
    ROL
    STA   $C2
    LDA   g0
-   JSR   ssum
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   JSR   ssum@str0
    STA   $C1
    STX   $C0
    LDA   #$FF
@@ -1075,6 +1075,13 @@ f1:
    PLA
    RTS
 
+ssum@str0:
+   SUBROUTINE
+
+   JSR   ssum
+   DC.B  $48, $45, $4C, $4C, $4F, $00
+   RTS
+
 main:
    SUBROUTINE
 
@@ -1153,8 +1160,7 @@ main:
    INC   $C4
 .carry_inc@2:
    LDA   #$03
-   JSR   ssum
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   JSR   ssum@str0
    STA   $C1
    STX   $C0
    LDA   $C2

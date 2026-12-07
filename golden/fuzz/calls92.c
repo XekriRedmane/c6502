@@ -41,7 +41,7 @@ signed char f1(int p0, unsigned char py) {
     long l2 = ((((7) != (p0))) != (((g1) ^ (1))));
     signed char l3 = g2;
     l0 += py + (g2);
-    for (int it = 0; it < 3; it++) l1 += (f3("A", l1, (-g1), ((l3) && (g2)))) + it;
+    for (int it = 0; it < 3; it++) l1 += (f3("\xC1\xFF", l1, (-g1), ((l3) && (g2)))) + it;
     l3 ^= f2((~g1), ((l3) > (2)), ((l1) ^ (g2)));
     g1 += l3;
     return (-l0);

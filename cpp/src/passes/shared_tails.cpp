@@ -16,7 +16,10 @@
 // the same instructions with their labels renamed consistently. Neither
 // function may have a soft-stack frame (a `FunctionPrologue`), whose
 // `Ret` depends on the function's own frame, and a segment may not hold
-// a `JumpTable`, whose table is named for its function.
+// a `JumpTable`, whose table is named for its function. The functions
+// are in one section, which the new function goes in too, since a
+// linker script may place a section apart from the others or load it
+// at another time.
 //
 // The instructions are the same, so they do the same thing in either
 // function: they name only registers, globals, and other functions'
@@ -261,13 +264,16 @@ using Enders = std::vector<std::pair<std::size_t, long>>;
 std::optional<Share> best_share(const std::vector<ir::Type_top_level>& top,
                                 const NameSet* zp_names,
                                 const std::set<asdl::Int>& slot_addrs,
+                                const SectionInfos* sections,
                                 std::vector<std::unique_ptr<FnInfo>>& infos) {
   std::vector<std::pair<std::size_t, FnInfo*>> fns;
+  std::vector<std::string> section(top.size());
   for (std::size_t i = 0; i < top.size(); ++i) {
     const auto* fn = as<ir::Function>(top[i]);
     if (fn == nullptr) {
       continue;
     }
+    section[i] = function_section(sections, fn->name);
     if (!infos[i]) {
       infos[i] = std::make_unique<FnInfo>(*fn, zp_names, slot_addrs);
     } else {
@@ -311,6 +317,9 @@ std::optional<Share> best_share(const std::vector<ir::Type_top_level>& top,
     const auto [fa, a] = fns[ai];
     for (std::size_t bi = ai + 1; bi < fns.size(); ++bi) {
       const auto [fb, b] = fns[bi];
+      if (section[fb] != section[fa]) {
+        continue;
+      }
       for (const std::size_t ta_u : a->ends) {
         const auto shaped = b->ends_by_shape.find(a->shapes[ta_u]);
         if (shaped == b->ends_by_shape.end()) {
@@ -326,10 +335,10 @@ std::optional<Share> best_share(const std::vector<ir::Type_top_level>& top,
           const long size = a->size(seg->sa, ta);
           const long length = ta - seg->sa + 1;
           const Enders& others = ends_with(length, seg->form);
-          long n = 2 + static_cast<long>(others.size());
+          long n = 2;
           for (const auto& [fc, tc] : others) {
-            if (fc == fa || fc == fb) {
-              n -= 1;
+            if (fc != fa && fc != fb && section[fc] == section[fa]) {
+              n += 1;
             }
           }
           const long gain = n * size - (size + 3 * n);
@@ -339,7 +348,7 @@ std::optional<Share> best_share(const std::vector<ir::Type_top_level>& top,
             share.segments[fa] = Span{seg->sa, ta};
             share.segments[fb] = Span{seg->sb, tb};
             for (const auto& [fc, tc] : others) {
-              if (!share.segments.contains(fc)) {
+              if (!share.segments.contains(fc) && section[fc] == section[fa]) {
                 share.segments[fc] = Span{tc - length + 1, tc};
               }
             }
@@ -357,12 +366,15 @@ std::optional<Share> best_share(const std::vector<ir::Type_top_level>& top,
 asm_ast::Program apply_shared_tails(asm_ast::Program prog,
                                     const NameSet* zp_names,
                                     const std::set<asdl::Int>& slot_addrs,
-                                    std::vector<NewFunction>* new_functions) {
+                                    std::vector<NewFunction>* new_functions,
+                                    const SectionInfos* sections) {
   std::vector<ir::Type_top_level>& top = prog.top_level;
   std::vector<std::unique_ptr<FnInfo>> infos(top.size());
+  // A function made here goes in its owner's section.
+  SectionInfos placed = sections != nullptr ? *sections : SectionInfos{};
   long count = 0;
   while (true) {
-    auto best = best_share(top, zp_names, slot_addrs, infos);
+    auto best = best_share(top, zp_names, slot_addrs, &placed, infos);
     if (!best) {
       return prog;
     }
@@ -384,6 +396,10 @@ asm_ast::Program apply_shared_tails(asm_ast::Program prog,
     }
     if (new_functions != nullptr) {
       new_functions->push_back(NewFunction{.name = name, .owner = best->owner});
+    }
+    if (const auto it = placed.find(best->owner); it != placed.end()) {
+      SectionInfo info = it->second;
+      placed[name] = std::move(info);
     }
     std::size_t at = 0;
     for (std::size_t i = 0; i < top.size(); ++i) {

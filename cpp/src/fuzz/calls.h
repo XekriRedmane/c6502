@@ -29,7 +29,9 @@
 //   * `[[c6502::inline_string]]` parameters on the functions that will
 //     get zp_abi, whose string literals follow each call's JSR, and the
 //     functions `ssum` and `sfwd`, the second of which passes its
-//     string on to the first.
+//     string on to the first. In some seeds one literal goes to most of
+//     the calls, so that -O shares it among a function's calls through
+//     a stub.
 // The bodies compute random integer expressions over parameters, locals,
 // and call results, and keep earlier locals live across the calls.
 //

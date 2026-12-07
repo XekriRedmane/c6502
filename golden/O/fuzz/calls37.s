@@ -83,6 +83,7 @@ __local_ssum__s_1	EQU	$C8
 ; item sfwd section=.text local=false zero=false
 ; item f2 section=.text local=true zero=false
 ; item f1 section=.text local=true zero=false
+; item f2@str0 section=.text local=true zero=false merge=true
 ; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item g1 section=.data local=false zero=false
@@ -170,7 +171,7 @@ f2:
    LDA   #$00
    ROL
    JSR   ssum
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   DC.B  $41, $00
    LDA   __local_f2__p0_1
    BMI   .sx_neg@0
    LDA   #$00
@@ -260,14 +261,14 @@ f1:
    LDA   #$01
 .lnot_end@6:
    JSR   ssum
-   DC.B  $7F, $05, $78, $00
+   DC.B  $41, $00
    LDA   #$00
    CMP   __local_f1__p1
    BEQ   .cmp_end@8
    LDA   #$01
 .cmp_end@8:
    JSR   sfwd
-   DC.B  $00
+   DC.B  $41, $00
    LDA   g1+3
    CMP   g0+3
    BNE   .thread@0
@@ -316,8 +317,7 @@ f1:
    TAY
    LDA   __local_f1__1
    LDX   #$00
-   JSR   f2
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   JSR   f2@str0
    BCC   .if_else@3
    LDA   __local_f1__3
    CLC
@@ -360,6 +360,13 @@ f1:
    LDA   #$00
    ROL
    LDX   #$00
+   RTS
+
+f2@str0:
+   SUBROUTINE
+
+   JSR   f2
+   DC.B  $48, $45, $4C, $4C, $4F, $00
    RTS
 
 f0:
@@ -581,8 +588,7 @@ f0:
    STA   __zpabi_f2__p1_3
    LDA   HARGS+6
    LDY   __zpabi_f0__p1_0
-   JSR   f2
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   JSR   f2@str0
    LDA   #$00
    ROL
    CLC

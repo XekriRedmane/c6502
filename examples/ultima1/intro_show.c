@@ -337,7 +337,9 @@ static void anim_step(uint8_t step) {
     bit 7 through 7 for bit 0. The value 0 never comes up, so the first
     byte of the page is copied whole at the end. The register steps
     65,536 times, so 65,535 values come up once and $CBFF, the value
-    after $FFFF, twice.
+    after $FFFF, twice. DISSOLVE makes the bit's mask with a shift, and
+    so does the C. MAKE.INDATA's copy of the dissolve reads its masks
+    from the table MI_FIZZLE_MASK, and makeindata.c does the same.
 */
 static void dissolve(void) {
     uint16_t lfsr = 0xFFFF;

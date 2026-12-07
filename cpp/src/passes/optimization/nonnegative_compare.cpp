@@ -84,17 +84,18 @@ struct Unsigned {
 };
 
 std::optional<Unsigned> unsigned_operands(const ir::Type_val& src1, const ir::Type_val& src2,
-                                          const RuleEnv& env, const PassContext& ctx) {
+                                          RuleEnv& env, std::size_t at, const PassContext& ctx) {
   if (ctx.symbols == nullptr || ctx.ssa_dsts == nullptr) {
     return std::nullopt;
   }
   const value_range::DefOf def_of = [&](const ir::Var& v) -> const ir::Type_instruction* {
     return env.def_of(ir::Type_val{v});
   };
+  if (!signed_type(src1, ctx) || !signed_type(src2, ctx)) {
+    return std::nullopt;
+  }
+  const value_range::Site site{.guards = &value_range::guards_of(env, ctx), .at = at};
   for (const ir::Type_val* v : {&src1, &src2}) {
-    if (!signed_type(*v, ctx)) {
-      return std::nullopt;
-    }
     if (const auto* c = std::get_if<ir::Constant>(v)) {
       if (std::holds_alternative<ir::ConstChar>(c->const_)) {
         return std::nullopt;
@@ -104,7 +105,7 @@ std::optional<Unsigned> unsigned_operands(const ir::Type_val& src1, const ir::Ty
       if (bit_precise::const_value(c->const_) <= 0) {
         return std::nullopt;
       }
-    } else if (!value_range::max_value(*v, def_of, ctx.symbols, ctx.ssa_dsts)) {
+    } else if (!value_range::max_value(*v, def_of, ctx.symbols, ctx.ssa_dsts, &site)) {
       return std::nullopt;
     }
   }
@@ -140,7 +141,7 @@ std::optional<Instrs> nonnegative_compare_at(const Instrs& instrs, std::size_t i
     if (!is_ordering_op(jmp->op)) {
       return std::nullopt;
     }
-    std::optional<Unsigned> got = unsigned_operands(jmp->src1, jmp->src2, env, ctx);
+    std::optional<Unsigned> got = unsigned_operands(jmp->src1, jmp->src2, env, i, ctx);
     if (!got) {
       return std::nullopt;
     }
@@ -153,7 +154,7 @@ std::optional<Instrs> nonnegative_compare_at(const Instrs& instrs, std::size_t i
   if (bin == nullptr || !is_ordering_op(bin->op)) {
     return std::nullopt;
   }
-  std::optional<Unsigned> got = unsigned_operands(bin->src1, bin->src2, env, ctx);
+  std::optional<Unsigned> got = unsigned_operands(bin->src1, bin->src2, env, i, ctx);
   if (!got) {
     return std::nullopt;
   }

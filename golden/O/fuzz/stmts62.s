@@ -519,10 +519,10 @@ f18:
    LDA   __local_f18__l22
    LDX   #$FF
    SEC
-.div_loop@20:
+.div_loop@18:
    INX
    SBC   #$05
-   BCS   .div_loop@20
+   BCS   .div_loop@18
    ADC   #$05
    STA   __zpabi_f12__p14_0
    LDA   #$00
@@ -589,15 +589,10 @@ f18:
    LDA   #$00
    ADC   #$00
    STA   gs9+2
-   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
-   LDA   #$FF
-.sx_done@19:
    STA   gs9+3
    STA   gs9+4
-   JMP   .loop@8_break
+   BEQ   .loop@8_break
 
 f18@run5:
    SUBROUTINE

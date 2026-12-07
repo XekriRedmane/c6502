@@ -254,10 +254,10 @@ f9:
    STA   g3
    BEQ   .cond_else@0
    LDA   g1
-   JMP   .vthread@0
+   JMP   .cond_end@1
 .cond_else@0:
    LDA   z5
-.vthread@0:
+.cond_end@1:
    STA   __local_f9__l11
    LDA   #$00
    SEC
@@ -302,12 +302,12 @@ main:
    BEQ   .if_end@4
    LDA   z4
    STA   __local_main__2
-   BMI   .sx_neg@20
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@21
-.sx_neg@20:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@21:
+.sx_done@19:
    TAY
    LDA   __local_main__2
    SEC
@@ -332,9 +332,9 @@ main:
    CMP   __local_main__0
    LDA   __local_main__1
    SBC   #$00
-   BVC   .cmp_novf@22
+   BVC   .cmp_novf@20
    EOR   #$80
-.cmp_novf@22:
+.cmp_novf@20:
    ASL
    LDA   #$00
    ROL

@@ -52,10 +52,10 @@ __local_mix__2	EQU	$9E
 ; call main -> mix
 ; item mix section=.text local=false zero=false
 ; item fin0 section=.text local=false zero=false
-; item fin0@run2 section=.text local=true zero=false
+; item fin0@run1 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
-; item fin1@run1 section=.text local=true zero=false
+; item fin1@run2 section=.text local=true zero=false
 ; item f7 section=.text local=false zero=false
 ; item f14 section=.text local=false zero=false
 ; item f17 section=.text local=false zero=false
@@ -120,10 +120,10 @@ fin0:
    LDA   ga3
    JSR   fin0@run0
    LDA   ga3+1
-   JSR   fin0@run2
+   JSR   fin0@run1
    JMP   mix
 
-fin0@run2:
+fin0@run1:
    SUBROUTINE
 
    STA   __zpabi_mix__v_0
@@ -136,7 +136,7 @@ fin0@run2:
 fin0@run0:
    SUBROUTINE
 
-   JSR   fin0@run2
+   JSR   fin0@run1
    JMP   mix
 
 fin1:
@@ -152,7 +152,7 @@ fin1:
    STA   __zpabi_mix__v_1
    LDA   #$00
    STA   __zpabi_mix__v_2
-   JSR   fin1@run1
+   JSR   fin1@run2
    LDA   gs4+3
    STA   __zpabi_mix__v_0
    LDA   gs4+4
@@ -163,7 +163,7 @@ fin1:
    STA   __zpabi_mix__v_3
    JMP   mix
 
-fin1@run1:
+fin1@run2:
    SUBROUTINE
 
    STA   __zpabi_mix__v_3
@@ -199,7 +199,7 @@ f7:
    LDX   __local_f7__l12
    STX   __zpabi_mix__v_2
    AND   #$1F
-   JSR   fin1@run1
+   JSR   fin1@run2
    LDA   g2
    ORA   g2+1
    BNE   .or_true@0
@@ -326,7 +326,7 @@ f17:
    LDA   #$00
    SBC   gs4+6
    AND   #$1F
-   JSR   fin1@run1
+   JSR   fin1@run2
    LDA   @11.s23
    SEC
    SBC   #$01
@@ -398,32 +398,28 @@ main:
 .main@rot@0:
    AND   #$03
    TAX
-   LDA   __local_main__1
+   LDA   __local_main__0
    STA   ga3,X
    LDA   #$00
    STA   __zpabi_mix__v_0
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
-   JSR   fin1@run1
+   STA   __zpabi_mix__v_3
+   JSR   mix
    LDA   #$07
    SEC
-   SBC   __local_main__1
-   TAY
-   LDA   #$00
-   SBC   #$00
-   STA   __local_main__l24
-   TYA
+   SBC   __local_main__0
    LDY   #$00
    STA   (gp5),Y
-   LDA   __local_main__l24
+   LDA   #$00
    INY
    STA   (gp5),Y
-   LDX   __local_main__1
+   LDX   __local_main__0
 .loop@1_continue:
    TXA
    CLC
    ADC   #$01
-   STA   __local_main__1
+   STA   __local_main__0
    CPX   #$02
    BCC   .main@rot@0
    JSR   fin0

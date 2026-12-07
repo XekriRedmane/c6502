@@ -62,7 +62,7 @@ __local_mix__2	EQU	$94
 ; zp g2 size=1 at=auto def=true init=$FF weight=20
 ; zp g1 size=2 at=auto def=true init=$00,$01 weight=15
 ; zp @11.s19 size=2 at=auto def=true init=$00,$01 weight=8 local=true
-; runtime hargs_size=32 hargs_need=9
+; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
 mix:
@@ -189,17 +189,19 @@ f6:
    STA   __local_f6__l10
    LDA   #$00
    STA   __local_f6__0
-   LDX   #$03
-.f6@reroll@0:
-   LDA   gs5+1,X
-   STA   HARGS,X
-   DEX
-   BPL   .f6@reroll@0
-   LDA   #$03
-   STA   HARGS+4
-   JSR   lsr32
-   LDA   #$80
-   AND   HARGS+5
+   LDA   gs5+1
+   LSR
+   LSR
+   LSR
+   STA   __local_f6__l10
+   LDA   gs5+2
+   ASL
+   ASL
+   ASL
+   ASL
+   ASL
+   ORA   __local_f6__l10
+   AND   #$80
    AND   #$07
    CMP   #$03
    BEQ   .case@1

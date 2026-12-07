@@ -21,10 +21,11 @@ __zpabi_mix__v_0	EQU	$8A
 __zpabi_mix__v_1	EQU	$8B
 __zpabi_mix__v_2	EQU	$8C
 __zpabi_mix__v_3	EQU	$8D
-__local_mix__2	EQU	$94
+__local_f8__0	EQU	$90
+__local_mix__2	EQU	$93
 
 ; @zp-link-meta-begin
-; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p9_2,__zpabi_f8__p9_3,__zpabi_f8__p9_4,__zpabi_f8__p9_5,__zpabi_f8__p9_6,__zpabi_f8__p9_7,__zpabi_f8__p10,__zpabi_f8__pp11_0,__zpabi_f8__pp11_1 locals=__local_f8__0,__local_f8__1,__local_f8__p9_1,__local_f8__p9_0 indirect=false in_cycle=false param_regs=,,,,,,,,Y,, changes=__zpabi_f8__p9_0,__zpabi_f8__p9_1
+; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p9_2,__zpabi_f8__p9_3,__zpabi_f8__p9_4,__zpabi_f8__p9_5,__zpabi_f8__p9_6,__zpabi_f8__p9_7,__zpabi_f8__p10,__zpabi_f8__pp11_0,__zpabi_f8__pp11_1 locals=__local_f8__p9_0,__local_f8__p9_1,__local_f8__0 indirect=false in_cycle=false param_regs=,,,,,,,,Y,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
@@ -214,10 +215,6 @@ f8:
    EOR   g4+1
    ORA   __zpabi_mix__v_0
    BEQ   .if_end@0
-   TYA
-   BMI   .thread@0
-.thread@0:
-.vthread@0:
    LDA   #$00
    STA   ga5+3
 .if_end@0:
@@ -238,70 +235,21 @@ f8:
    CMP   #$04
    BEQ   .case@2
    CMP   #$05
-   BEQ   .switch@0_break
+   BEQ   .xjump@0
    CMP   #$07
    BEQ   .case@4
-   BNE   .default@5
-.case@4:
-   LDA   g3
-   STA   __zpabi_f8__p9_1
-   LDY   #$00
-   LDA   (__zpabi_f8__pp11_0),Y
-   CLC
-   ADC   #$05
-   STA   __zpabi_mix__v_0
-   STA   (__zpabi_f8__pp11_0),Y
-   ORA   #$00
-   BMI   .sx_neg@19
-   LDA   #$00
-   BEQ   .sx_done@20
-.sx_neg@19:
-   LDA   #$FF
-.sx_done@20:
-   STA   __zpabi_mix__v_1
-   LDA   __zpabi_f8__p9_1
-   EOR   __zpabi_mix__v_0
-   STA   __zpabi_f8__p9_0
-   LDA   #$00
-   EOR   __zpabi_mix__v_1
-   STA   __zpabi_f8__p9_1
-   BPL   .switch@0_break
-   BMI   .switch@0_break
-.default@5:
-   LDA   #$9F
-   LDY   #$00
-   STA   (__zpabi_f8__pp11_0),Y
-.switch@0_break:
-   LDA   g2
-   BNE   .carry_inc@0
-   DEC   g2+1
-.carry_inc@0:
-   DEC   g2
-   LDA   g2
-   AND   #$07
-   CMP   #$03
-   BEQ   .switch@6_break
-   CMP   #$04
-   BEQ   .switch@6_break
-   CMP   #$05
-   BEQ   .switch@6_break
-   CMP   #$06
-.switch@6_break:
-   LDA   __zpabi_f8__p9_0
-   ORA   #$02
-   LDX   __zpabi_f8__p9_1
-   RTS
+   JMP   .default@5
 .case@1:
 .case@2:
    LDY   #$00
    LDA   (__zpabi_f8__pp11_0),Y
    STA   __zpabi_mix__v_0
-   BMI   .sx_neg@15
+   BMI   .sx_neg@10
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@11
+.sx_neg@10:
    LDA   #$FF
-.sx_done@16:
+.sx_done@11:
    STA   __zpabi_mix__v_1
    LDA   #$FF
    SEC
@@ -310,12 +258,12 @@ f8:
    LDA   #$FF
    SBC   __zpabi_mix__v_1
    STA   __zpabi_mix__v_1
-   BMI   .sx_neg@17
+   BMI   .sx_neg@12
    LDA   #$00
-   BEQ   .sx_done@18
-.sx_neg@17:
+   BEQ   .sx_done@13
+.sx_neg@12:
    LDA   #$FF
-.sx_done@18:
+.sx_done@13:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    JSR   mix
@@ -346,7 +294,52 @@ f8:
    SBC   #$01
    AND   #$7F
    STA   (gp7),Y
+.xjump@0:
    JMP   .switch@0_break
+.case@4:
+   LDA   g3
+   STA   __local_f8__0
+   LDY   #$00
+   LDA   (__zpabi_f8__pp11_0),Y
+   CLC
+   ADC   #$05
+   STA   __zpabi_mix__v_1
+   STA   (__zpabi_f8__pp11_0),Y
+   ORA   #$00
+   BMI   .sx_neg@14
+   LDA   #$00
+   BEQ   .sx_done@15
+.sx_neg@14:
+   LDA   #$FF
+.sx_done@15:
+   STA   __zpabi_mix__v_0
+   LDA   __local_f8__0
+   EOR   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_1
+   LDA   #$00
+   EOR   __zpabi_mix__v_0
+   STA   __zpabi_mix__v_0
+   BPL   .sink@0
+   BMI   .sink@0
+.default@5:
+   LDA   #$9F
+   LDY   #$00
+   STA   (__zpabi_f8__pp11_0),Y
+.switch@0_break:
+   LDA   __zpabi_f8__p9_0
+   STA   __zpabi_mix__v_1
+   LDA   __zpabi_f8__p9_1
+   STA   __zpabi_mix__v_0
+.sink@0:
+   LDA   g2
+   BNE   .carry_inc@0
+   DEC   g2+1
+.carry_inc@0:
+   DEC   g2
+   LDA   __zpabi_mix__v_1
+   ORA   #$02
+   LDX   __zpabi_mix__v_0
+   RTS
 
 main:
    SUBROUTINE

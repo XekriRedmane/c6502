@@ -82,22 +82,12 @@ main:
    BNE   .jcmp_skip@5
    LDA   #$7E
    CMP   #$7E
-   BEQ   .if_end@6
+   BEQ   .if_end@5
 .jcmp_skip@5:
    LDX   #$00
    LDA   #$06
    RTS
-.if_end@6:
-   TYA
-   BNE   .jcmp_skip@6
-   LDA   #$21
-   CMP   #$21
-   BEQ   .if_end@7
-.jcmp_skip@6:
-   LDX   #$00
-   LDA   #$08
-   RTS
-.if_end@7:
+.if_end@5:
    LDX   #$00
    TXA
    RTS

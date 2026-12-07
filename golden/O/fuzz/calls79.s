@@ -21,7 +21,7 @@ __local_f0__0	EQU	$88
 __local_f3__3	EQU	$88
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3 indirect=false in_cycle=false param_regs=A,S,S carry=true
+; def f0 params=__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__0,__local_f0__1 indirect=false in_cycle=false param_regs=A,S,S carry=true
 ; def f1 params= locals= indirect=false in_cycle=false carry=true
 ; def f2 params= locals= indirect=false in_cycle=false
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1,__zpabi_f3__py,__zpabi_f3__ps_0,__zpabi_f3__ps_1 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__5,__local_f3__6 indirect=false in_cycle=false param_regs=,,,,A,,S,S
@@ -480,11 +480,13 @@ f1:
    INY
    STA   (FP),Y
 
+   LDA   g1
+   STA   $86
    LDA   #$E8
    ORA   g1
    STA   $85
    CLC
-   SBC   g1
+   SBC   $86
    LDA   #$00
    ROL
    STA   $C3
@@ -681,53 +683,13 @@ f1:
 f0:
    SUBROUTINE
 
-   LDA   #$07
-   CMP   g0
-   LDA   #$00
-   SBC   g0+1
-   BVC   .cmp_novf@31
-   EOR   #$80
-.cmp_novf@31:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   TAY
    LDA   g1
-   CLC
-   SBC   g1
+   BEQ   .lnot_true@31
    LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   ROL
-   STA   __local_f0__0
-   TYA
-   CMP   __local_f0__0
-   LDA   #$00
-   SBC   #$00
-   BVC   .cmp_novf@32
-   EOR   #$80
-.cmp_novf@32:
-   ASL
-   LDA   #$00
-   ROL
-   STA   __local_f0__0
-   LDA   g1
-   BNE   .vthread@0
-   LDA   __local_f0__0
-   BEQ   .lnot_true@33
-   LDA   g1
-   BEQ   .lnot_true@33
-.vthread@0:
-   LDA   #$00
-   BEQ   .lnot_end@34
-.lnot_true@33:
+   BEQ   .lnot_end@32
+.lnot_true@31:
    LDA   #$01
-.lnot_end@34:
+.lnot_end@32:
    EOR   #$01
    STA   __local_f0__0
    JSR   inline_str_ret
@@ -745,12 +707,12 @@ main:
    ROL
    STA   __local_main__5
    LDA   g0+1
-   BMI   .sx_neg@35
+   BMI   .sx_neg@33
    LDA   #$00
-   BEQ   .sx_done@36
-.sx_neg@35:
+   BEQ   .sx_done@34
+.sx_neg@33:
    LDA   #$FF
-.sx_done@36:
+.sx_done@34:
    STA   __local_main__1
    LDA   g0
    EOR   g1

@@ -48,7 +48,6 @@ __local_mix__2	EQU	$96
 ; item fin0@tail0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin2 section=.text local=false zero=false
-; item fin2@run2 section=.text local=true zero=false
 ; item f10 section=.text local=false zero=false
 ; item f10@run1 section=.text local=true zero=false
 ; item f14 section=.text local=false zero=false
@@ -201,7 +200,9 @@ fin2:
    STA   __zpabi_mix__v_2
    LDA   ga6+15
    JSR   fin0@run0
-   JSR   fin2@run2
+   LDA   gs7+1
+   STA   __zpabi_mix__v_0
+   LDA   gs7+2
    STA   __zpabi_mix__v_1
    LDA   gs7+3
    STA   __zpabi_mix__v_2
@@ -213,14 +214,6 @@ fin2:
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
    JMP   fin0@tail0
-
-fin2@run2:
-   SUBROUTINE
-
-   LDA   gs7+1
-   STA   __zpabi_mix__v_0
-   LDA   gs7+2
-   RTS
 
 f10:
    SUBROUTINE
@@ -512,30 +505,29 @@ main:
    STX   __zpabi_mix__v_1
    JSR   mix
    JSR   f10
-   JSR   fin2@run2
+   LDA   gs7+1
    STA   __local_main__4
-   LDA   gs7+3
+   LDA   gs7+2
    STA   __local_main__3
-   LDA   gs7+4
+   LDA   gs7+3
    STA   __local_main__2
+   LDA   gs7+4
+   STA   __zpabi_mix__v_0
    LDA   #$00
    SEC
-   SBC   __zpabi_mix__v_0
-   STA   __local_main__0
-   LDA   __zpabi_mix__v_0
    SBC   __local_main__4
-   STA   __zpabi_mix__v_0
+   TAY
    LDA   __local_main__4
    SBC   __local_main__3
-   STA   gs7+3
+   STA   gs7+2
    LDA   __local_main__3
    SBC   __local_main__2
+   STA   gs7+3
+   LDA   __local_main__2
+   SBC   __zpabi_mix__v_0
    STA   gs7+4
-   LDA   __local_main__0
+   TYA
    STA   gs7+1
-   LDA   __zpabi_mix__v_0
-   STA   gs7+2
-   LDA   __local_main__0
    AND   #$07
    CMP   #$01
    BEQ   .switch@12_break

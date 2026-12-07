@@ -168,6 +168,7 @@ fin1:
    SUBROUTINE
 
    LDA   z5
+   STA   __zpabi_mix__v_0
    JSR   fin1@run3
    JSR   mix
    LDA   ga6+1
@@ -211,7 +212,6 @@ fin1:
 fin1@run3:
    SUBROUTINE
 
-   STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1
    JMP   fin0@run1
@@ -236,6 +236,7 @@ fin2:
    LDA   gs7+2
    JSR   fin0@run4
    LDA   gs7+3
+   STA   __zpabi_mix__v_0
    JSR   fin1@run3
    JMP   mix
 
@@ -347,26 +348,9 @@ f9:
 f14:
    SUBROUTINE
 
-   LDA   gs7+3
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   CMP   #$01
-   BNE   .cmp_true@15
-   LDA   __zpabi_mix__v_0
-   BNE   .cmp_true@15
-   LDA   #$00
-   BEQ   .cmp_end@16
-.cmp_true@15:
    LDA   #$01
-.cmp_end@16:
    STA   __zpabi_mix__v_0
-   LDA   #$00
-   BPL   .sx_done@19
-   LDA   #$FF
-.sx_done@19:
-   JSR   fin0@run1
-   LDA   #$00
-   STA   __zpabi_mix__v_1
+   JSR   fin1@run3
    JSR   mix
    LDA   gs7+1
    AND   #$81
@@ -408,12 +392,12 @@ f20:
    LDA   g4
    JSR   f14
    STA   __local_f20__l22
-   BMI   .sx_neg@20
+   BMI   .sx_neg@15
    LDA   #$00
-   BEQ   .sx_done@21
-.sx_neg@20:
+   BEQ   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@21:
+.sx_done@16:
    STA   __zpabi_mix__v_1
    JSR   fin0@run1
    LDA   __local_f20__l22
@@ -424,23 +408,23 @@ f20:
    SBC   #$01
    STA   __local_f20__0
    STA   g2
-   BMI   .sx_neg@22
+   BMI   .sx_neg@17
    LDA   #$00
-   BEQ   .sx_done@23
-.sx_neg@22:
+   BEQ   .sx_done@18
+.sx_neg@17:
    LDA   #$FF
-.sx_done@23:
+.sx_done@18:
    STA   __local_f20__l22
    LDA   __local_f20__0
    ORA   #$08
    STA   __local_f20__0
    LDA   __local_f20__l22
-   BMI   .sx_neg@24
+   BMI   .sx_neg@19
    LDA   #$00
-   BEQ   .sx_done@25
-.sx_neg@24:
+   BEQ   .sx_done@20
+.sx_neg@19:
    LDA   #$FF
-.sx_done@25:
+.sx_done@20:
    JSR   fin0@run1
    LDA   __local_f20__0
    STA   __zpabi_mix__v_0
@@ -512,12 +496,12 @@ main:
    JSR   f20
    STA   __zpabi_mix__v_0
    TXA
-   BMI   .sx_neg@26
+   BMI   .sx_neg@21
    LDA   #$00
-   BEQ   .sx_done@27
-.sx_neg@26:
+   BEQ   .sx_done@22
+.sx_neg@21:
    LDA   #$FF
-.sx_done@27:
+.sx_done@22:
    JSR   fin0@run1
    STX   __zpabi_mix__v_1
    JSR   mix

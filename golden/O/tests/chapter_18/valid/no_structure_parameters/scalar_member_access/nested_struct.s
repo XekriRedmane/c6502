@@ -266,10 +266,10 @@ test_static_dot:
    BNE   .jcmp_skip@3
    LDA   __local_test_static_dot__0
    CMP   #<ptr_target
-   BEQ   .if_end@13
+   BEQ   .if_end@12
 .test_static_dot@jthread@1:
    JMP   test_auto_dot@tail1
-.if_end@13:
+.if_end@12:
    LDA   #$06
    STA   (__local_test_static_dot__0),Y
    LDA   #$00
@@ -481,10 +481,10 @@ test_auto_arrow:
    TYA
    BNE   .tail@0
    LDA   __local_test_auto_arrow__7
-   BEQ   .if_end@26
+   BEQ   .if_end@25
 .test_auto_arrow@jthread@3:
    JMP   test_auto_dot@tail1@tail2
-.if_end@26:
+.if_end@25:
    LDA   __local_test_auto_arrow__s+16
    STA   __local_test_auto_arrow__1
    LDA   #$7B

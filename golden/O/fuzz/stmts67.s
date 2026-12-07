@@ -48,14 +48,13 @@ __local_f10__2	EQU	$A2
 __local_f10__3	EQU	$A3
 __local_f10__9	EQU	$A9
 __local_f10__w19	EQU	$AA
-__local_f10__10	EQU	$AB
-__local_f10__w18	EQU	$AC
-__local_f10__l14	EQU	$AD
-__local_f10__11	EQU	$AE
-__local_mix__2	EQU	$B1
+__local_f10__w18	EQU	$AB
+__local_f10__l14	EQU	$AC
+__local_f10__10	EQU	$AD
+__local_mix__2	EQU	$B0
 
 ; @zp-link-meta-begin
-; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__p11_2,__zpabi_f10__p11_3,__zpabi_f10__p12_0,__zpabi_f10__p12_1,__zpabi_f10__p13_0,__zpabi_f10__p13_1 locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__4,__local_f10__5,__local_f10__6,__local_f10__7,__local_f10__8,__local_f10__9,__local_f10__w19,__local_f10__10,__local_f10__w18,__local_f10__l14,__local_f10__11 indirect=false in_cycle=false nz=true
+; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__p11_2,__zpabi_f10__p11_3,__zpabi_f10__p12_0,__zpabi_f10__p12_1,__zpabi_f10__p13_0,__zpabi_f10__p13_1 locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__4,__local_f10__5,__local_f10__6,__local_f10__7,__local_f10__8,__local_f10__9,__local_f10__w19,__local_f10__w18,__local_f10__l14,__local_f10__10 indirect=false in_cycle=false nz=true
 ; def f20 params=__zpabi_f20__p21_0,__zpabi_f20__p21_1,__zpabi_f20__p22,__zpabi_f20__p23_0,__zpabi_f20__p23_1 locals=__local_f20__p22,__local_f20__0,__local_f20__1,__local_f20__2,__local_f20__p21,__local_f20__3,__local_f20__4,__local_f20__5,__local_f20__6,__local_f20__7,__local_f20__8,__local_f20__9 indirect=false in_cycle=false param_regs=A,X,Y,, nz=true
 ; def f26 params=__zpabi_f26__p27_0,__zpabi_f26__p27_1,__zpabi_f26__p27_2,__zpabi_f26__p27_3,__zpabi_f26__p28_0,__zpabi_f26__p28_1,__zpabi_f26__p29_0,__zpabi_f26__p29_1 locals=__local_f26__0,__local_f26__1,__local_f26__2,__local_f26__3,__local_f26__w33,__local_f26__4,__local_f26__5,__local_f26__6,__local_f26__7 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
@@ -265,24 +264,24 @@ f10:
    LDA   #$80
    STA   __local_f10__l14
    LDA   #$00
-   STA   __local_f10__11
+   STA   __local_f10__10
    STA   __local_f10__w18
 .loop@0_start:
+   LDA   #$00
+   STA   __local_f10__w19
+.loop@1_start:
    LDA   #$02
    CLC
    SBC   __local_f10__w18
    LDA   #$00
    ROL
-   STA   __local_f10__10
-   LDA   #$00
-   STA   __local_f10__w19
-.loop@1_start:
+   TAX
    LDY   #$00
    LDA   (gp8),Y
    CLC
    ADC   #$FF
    STA   __local_f10__0
-   LDA   __local_f10__10
+   TXA
    SEC
    SBC   __local_f10__0
    AND   #$07
@@ -431,7 +430,7 @@ f10:
 .lb_skip@1:
    LDA   __local_f10__l14
    STA   __local_f10__0
-   LDA   __local_f10__11
+   LDA   __local_f10__10
    STA   __local_f10__1
    LDA   __local_f10__0
    BNE   .carry_inc@1
@@ -441,7 +440,7 @@ f10:
    LDA   __local_f10__0
    STA   __local_f10__l14
    LDA   __local_f10__1
-   STA   __local_f10__11
+   STA   __local_f10__10
    INC   __local_f10__w18
    LDA   __local_f10__w18
    CMP   #$03
@@ -450,7 +449,7 @@ f10:
 .lb_skip@0:
    LDA   __local_f10__l14
    STA   __local_f10__0
-   LDA   __local_f10__11
+   LDA   __local_f10__10
    LSR   __local_f10__0
    LSR   __local_f10__0
    ASL
@@ -740,7 +739,7 @@ f26:
 .case@16:
    LDA   __zpabi_f26__p28_0
    AND   #$5A
-   BNE   .switch@13_break
+   BNE   .if_end@0
    LDA   g2
    ORA   z4
    STA   __zpabi_f10__p11_0
@@ -763,6 +762,7 @@ f26:
    LDA   #$01
    STA   __zpabi_f10__p12_0
    JSR   f26@run3
+.if_end@0:
 .case@18:
 .switch@13_break:
    LDA   #$00

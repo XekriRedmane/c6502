@@ -287,9 +287,9 @@ f12:
    BNE   .switch@2_break
    INC   g1+1
    JMP   .switch@2_break
-.sx_neg@9:
+.sx_neg@7:
    LDA   #$FF
-.sx_done@10:
+.sx_done@8:
    STA   __local_f12__2
    STA   __local_f12__1
    STA   __zpabi_mix__v_0
@@ -326,12 +326,12 @@ f12:
    LDA   #$00
    SBC   g2+1
    STA   __local_f12__w18
-   BMI   .sx_neg@7
+   BMI   .sx_neg@5
    LDA   #$00
-   BEQ   .sx_done@8
-.sx_neg@7:
+   BEQ   .sx_done@6
+.sx_neg@5:
    LDA   #$FF
-.sx_done@8:
+.sx_done@6:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    LDA   __local_f12__w18
@@ -367,10 +367,10 @@ f12:
    LDA   __local_f12__4
    STA   gs6+4
    BPL   .lb_skip@0
-   JMP   .sx_neg@9
+   JMP   .sx_neg@7
 .lb_skip@0:
    LDA   #$00
-   JMP   .sx_done@10
+   JMP   .sx_done@8
 
 f19:
    SUBROUTINE
@@ -429,12 +429,12 @@ f19:
 .switch@8_break:
    LDA   ga5
    ORA   ga5+1
-   BEQ   .lnot_true@11
+   BEQ   .lnot_true@9
    LDA   #$00
-   BEQ   .lnot_end@12
-.lnot_true@11:
+   BEQ   .lnot_end@10
+.lnot_true@9:
    LDA   #$01
-.lnot_end@12:
+.lnot_end@10:
    LDX   #$00
    RTS
 
@@ -453,12 +453,12 @@ main:
    LDA   g2+1
    ADC   #$FF
    STA   __local_main__l29
-   BMI   .sx_neg@13
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@14
-.sx_neg@13:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@14:
+.sx_done@12:
    STA   __zpabi_f19__p21_2
    STA   __zpabi_f19__p21_3
    LDA   __local_main__0

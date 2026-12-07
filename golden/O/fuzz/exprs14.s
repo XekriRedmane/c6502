@@ -279,30 +279,18 @@ check:
    ORA   #$20
    STA   __local_check__fail_0
 .if_end@5:
-   LDA   __zpabi_check__v5_0
-   STA   __local_check__5
-   LDA   __zpabi_check__v5_1
-   STA   __local_check__4
    LDA   __zpabi_check__v5_2
    AND   #$3F
-   STA   __local_check__3
-   LDA   #$00
-   BPL   .sx_done@14
-   LDA   #$FF
-.sx_done@14:
-   LDX   __local_check__v0
-   STX   __local_check__2
-   AND   #$3F
-   STA   __local_check__0
-   LDA   __local_check__5
+   TAY
+   LDA   __zpabi_check__v5_0
    SEC
-   SBC   __local_check__2
+   SBC   __local_check__v0
    STA   __local_check__2
-   LDA   __local_check__4
+   LDA   __zpabi_check__v5_1
    SBC   #$00
    STA   __local_check__1
-   LDA   __local_check__3
-   SBC   __local_check__0
+   TYA
+   SBC   #$00
    LDX   __local_check__2
    STX   __local_check__4
    LDX   __local_check__1
@@ -310,12 +298,12 @@ check:
    AND   #$3F
    STA   __local_check__2
    LDA   __local_check__v4
-   BMI   .sx_neg@15
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@16:
+.sx_done@14:
    STA   HARGS+5
    LDX   __local_check__v4
    STX   HARGS+4

@@ -2,20 +2,16 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
-__local_main__1	EQU	$81
-__local_main__2	EQU	$82
-__local_main__3	EQU	$83
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
+; def main params= locals= indirect=false in_cycle=false
 ; def target_add params= locals= indirect=false in_cycle=false
 ; def target_complement params= locals= indirect=false in_cycle=false
 ; def target_div params= locals= indirect=false in_cycle=false
 ; def target_eq params= locals= indirect=false in_cycle=false
 ; def target_ge params= locals= indirect=false in_cycle=false
 ; def target_gt params= locals= indirect=false in_cycle=false
-; def target_le params= locals=__local_target_le__0 indirect=false in_cycle=false
+; def target_le params= locals= indirect=false in_cycle=false
 ; def target_lt params= locals= indirect=false in_cycle=false
 ; def target_mult params= locals= indirect=false in_cycle=false
 ; def target_neg params= locals= indirect=false in_cycle=false
@@ -24,19 +20,6 @@ __local_main__3	EQU	$83
 ; def target_rem params= locals= indirect=false in_cycle=false
 ; def target_sub params= locals= indirect=false in_cycle=false
 ; call main -> target_add
-; call main -> target_complement
-; call main -> target_div
-; call main -> target_eq
-; call main -> target_ge
-; call main -> target_gt
-; call main -> target_le
-; call main -> target_lt
-; call main -> target_mult
-; call main -> target_neg
-; call main -> target_neq
-; call main -> target_not
-; call main -> target_rem
-; call main -> target_sub
 ; item target_add section=.text local=false zero=false
 ; item target_sub section=.text local=false zero=false
 ; item target_mult section=.text local=false zero=false
@@ -53,7 +36,6 @@ __local_main__3	EQU	$83
 ; item target_ge section=.text local=false zero=false
 ; item target_lt section=.text local=false zero=false
 ; item target_le section=.text local=false zero=false
-; item target_le@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item sub_result section=.data local=false zero=false
 ; item complement_result section=.data local=false zero=false
@@ -194,77 +176,15 @@ target_lt:
 target_le:
    SUBROUTINE
 
-   CLC
-   JSR   target_le@run0
-   JSR   target_le@run0
-   LDA   #$00
-   ROL
    LDX   #$00
-   RTS
-
-target_le@run0:
-   SUBROUTINE
-
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   SBC   #$00
+   TXA
    RTS
 
 main:
    SUBROUTINE
 
    JSR   target_add
-   LDA   HARGS+11
-   BMI   .jcmp_skip@2
-   CMP   #$80
-   BNE   .jcmp_skip@2
-   LDA   HARGS+10
-   BNE   .jcmp_skip@2
-   LDA   HARGS+9
-   CMP   #$03
-   BNE   .jcmp_skip@2
-   LDA   HARGS+8
-   CMP   #$E7
-   BEQ   .if_end@0
-.jcmp_skip@2:
    JMP   target_eq@tail0
-.if_end@0:
-   JSR   target_sub
-   SEC
-   LDA   #$00
-   SBC   sub_result
-   STA   __local_main__3
-   LDA   #$00
-   SBC   sub_result+1
-   STA   __local_main__2
-   LDA   #$00
-   SBC   sub_result+2
-   STA   __local_main__1
-   LDA   #$00
-   SBC   sub_result+3
-   STA   __local_main__0
-   LDA   HARGS+11
-   CMP   __local_main__0
-   BNE   .jcmp_skip@3
-   LDA   HARGS+10
-   CMP   __local_main__1
-   BNE   .jcmp_skip@3
-   LDA   HARGS+9
-   CMP   __local_main__2
-   BNE   .jcmp_skip@3
-   LDA   HARGS+8
-   CMP   __local_main__3
-   BEQ   .if_end@1
-.jcmp_skip@3:
-   LDX   #$00
-   LDA   #$02
-   RTS
-.if_end@1:
-   JSR   target_mult
-   LDX   #$00
-   LDA   #$03
-   RTS
 
 sub_result:
    DC.L  $FFFFF447

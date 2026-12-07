@@ -217,21 +217,18 @@ f7:
    BEQ   .if_end@0
    LDA   ga5
    AND   #$03
-   TAX
-   LDA   #$00
-   LDY   #$00
-   STY   ga5+1
-   STA   ga5+2
-   TXA
    STA   ga5
-   STY   ga5+3
    LDA   @2.s11
    STA   HARGS
    LDA   @2.s11+1
    STA   HARGS+1
    LDA   #$06
    STA   HARGS+2
-   STY   HARGS+3
+   LDA   #$00
+   STA   ga5+1
+   STA   ga5+2
+   STA   ga5+3
+   STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+6
    AND   #$07

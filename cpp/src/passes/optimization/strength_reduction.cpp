@@ -286,14 +286,15 @@ bool is_unsigned(const ir::Type_val& val, const SymbolTable* symbols) {
   return false;
 }
 
-bool nonnegative(const ir::Type_val& val, const RuleEnv& env, const PassContext& ctx) {
+bool nonnegative(const ir::Type_val& val, RuleEnv& env, std::size_t at, const PassContext& ctx) {
   const value_range::DefOf def_of = [&](const ir::Var& v) -> const ir::Type_instruction* {
     return env.def_of(ir::Type_val{v});
   };
-  return value_range::max_value(val, def_of, ctx.symbols, ctx.ssa_dsts).has_value();
+  const value_range::Site site{.guards = &value_range::guards_of(env, ctx), .at = at};
+  return value_range::max_value(val, def_of, ctx.symbols, ctx.ssa_dsts, &site).has_value();
 }
 
-std::optional<framework::Instrs> build_divide(const ir::Binary& b, const RuleEnv& env,
+std::optional<framework::Instrs> build_divide(const ir::Binary& b, RuleEnv& env, std::size_t at,
                                               const PassContext& ctx) {
   const auto c = power_of_two_const(b.src2);
   if (!c) {
@@ -307,7 +308,7 @@ std::optional<framework::Instrs> build_divide(const ir::Binary& b, const RuleEnv
     out.push_back(ir::Copy{.src = b.src1, .dst = b.dst});
     return out;
   }
-  if (!is_unsigned(b.src1, ctx.symbols) && !nonnegative(b.src1, env, ctx)) {
+  if (!is_unsigned(b.src1, ctx.symbols) && !nonnegative(b.src1, env, at, ctx)) {
     return std::nullopt;
   }
   out.push_back(binary(ir::RightShift{}, b.src1, shift_count(c->first), b.dst));
@@ -332,7 +333,7 @@ std::optional<ir::Type_const> zero_const(const ir::Type_val& val, const SymbolTa
   return strength_reduction::zero_for_c99_type(sym->type);
 }
 
-std::optional<framework::Instrs> build_modulo(const ir::Binary& b, const RuleEnv& env,
+std::optional<framework::Instrs> build_modulo(const ir::Binary& b, RuleEnv& env, std::size_t at,
                                               const PassContext& ctx) {
   const auto c = power_of_two_const(b.src2);
   if (!c) {
@@ -347,7 +348,7 @@ std::optional<framework::Instrs> build_modulo(const ir::Binary& b, const RuleEnv
     out.push_back(ir::Copy{.src = ir::Constant{.const_ = std::move(*zero)}, .dst = b.dst});
     return out;
   }
-  if (!is_unsigned(b.src1, ctx.symbols) && !nonnegative(b.src1, env, ctx)) {
+  if (!is_unsigned(b.src1, ctx.symbols) && !nonnegative(b.src1, env, at, ctx)) {
     return std::nullopt;
   }
   const ir::Type_const& divisor = std::get<ir::Constant>(b.src2).const_;
@@ -435,10 +436,10 @@ tac_ast::Function reduce_strength(tac_ast::Function fn, const PassContext& ctx) 
             rep = build_multiply(*b, ctx);
             break;
           case BK::Divide:
-            rep = build_divide(*b, env, ctx);
+            rep = build_divide(*b, env, i, ctx);
             break;
           case BK::Modulo:
-            rep = build_modulo(*b, env, ctx);
+            rep = build_modulo(*b, env, i, ctx);
             break;
           default:
             break;

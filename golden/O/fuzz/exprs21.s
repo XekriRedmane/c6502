@@ -258,32 +258,6 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@8:
-   LDA   __zpabi_check__v5_0
-   STA   HARGS
-   LDA   __zpabi_check__v5_1
-   STA   HARGS+1
-   LDA   #$00
-   STA   HARGS+2
-   STA   HARGS+3
-   JSR   mul16
-   LDA   HARGS+4
-   CMP   #$01
-   LDA   HARGS+5
-   SBC   #$00
-   LDA   #$00
-   ROL
-   EOR   #$01
-   STA   __local_check__1
-   LDA   #$00
-   BNE   .jcmp_skip@24
-   LDA   __local_check__1
-   CMP   #$01
-   BEQ   .if_end@11
-.jcmp_skip@24:
-   LDA   __local_check__fail_0
-   ORA   #$80
-   STA   __local_check__fail_0
-.if_end@11:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS

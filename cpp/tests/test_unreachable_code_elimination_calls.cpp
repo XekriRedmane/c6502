@@ -107,9 +107,7 @@ TEST_CASE("tac_eliminate_unreachable_code: test_unreachable_code_elimination.py:
       "  Label(\"p\")\n"
       "  Ret(Constant(ConstInt(0)))\n"
       "  Label(\"a\")\n"
-      "  Jump(\"join\")\n"
       "  Label(\"q\")\n"
-      "  Label(\"join\")\n"
       "  Copy(Constant(ConstInt(1)) Var(\"x\"))\n"
       "  Ret(Var(\"x\"))\n"
       "])\n");

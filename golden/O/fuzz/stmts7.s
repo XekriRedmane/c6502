@@ -18,19 +18,18 @@ __zpabi_mix__v_2	EQU	$84
 __zpabi_f6__pp9_1	EQU	$85
 __zpabi_mix__v_3	EQU	$85
 __local_f15__l18	EQU	$86
+__local_f6__0	EQU	$86
 __local_f15__p16_1	EQU	$87
 __local_f6__1	EQU	$87
 __local_f15__p16_0	EQU	$88
-__local_f6__2	EQU	$88
-__local_f6__3	EQU	$89
-__local_f6__l12	EQU	$8A
-__local_f6__l11	EQU	$8B
-__local_f6__4	EQU	$8C
+__local_f6__l12	EQU	$88
+__local_f6__l11	EQU	$89
+__local_f6__2	EQU	$8A
 __local_mix__2	EQU	$8C
 
 ; @zp-link-meta-begin
 ; def f15 params=__zpabi_f15__p16_0,__zpabi_f15__p16_1,__zpabi_f15__pp17_0,__zpabi_f15__pp17_1 locals=__local_f15__l18,__local_f15__p16_1,__local_f15__p16_0 indirect=false in_cycle=false param_regs=A,X,, nz=true
-; def f6 params=__zpabi_f6__p7,__zpabi_f6__p8_0,__zpabi_f6__p8_1,__zpabi_f6__p8_2,__zpabi_f6__p8_3,__zpabi_f6__pp9_0,__zpabi_f6__pp9_1 locals=__local_f6__0,__local_f6__1,__local_f6__2,__local_f6__3,__local_f6__l12,__local_f6__l11,__local_f6__4 indirect=false in_cycle=false param_regs=A,,,,,, nz=true
+; def f6 params=__zpabi_f6__p7,__zpabi_f6__p8_0,__zpabi_f6__p8_1,__zpabi_f6__p8_2,__zpabi_f6__p8_3,__zpabi_f6__pp9_0,__zpabi_f6__pp9_1 locals=__local_f6__0,__local_f6__1,__local_f6__l12,__local_f6__l11,__local_f6__2 indirect=false in_cycle=false param_regs=A,,,,,, nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0 indirect=false in_cycle=false
@@ -216,10 +215,9 @@ f6:
    LDA   #$03
    STA   __local_f6__l11
    LDA   #$00
-   STA   __local_f6__4
+   STA   __local_f6__2
    STA   __local_f6__l12
    LDX   #$00
-   LDY   #$00
    BEQ   .sink@0
 .f6@rot@3:
    LDA   gs5+2
@@ -227,46 +225,35 @@ f6:
    BNE   .loop@0_continue
 .if_end@0:
    LDA   __local_f6__l11
-   STA   gs5+1
-   LDA   __local_f6__4
+   LDA   __local_f6__2
    LDX   #$00
    BEQ   .loop@1_continue
 .f6@rot@1:
    LDA   __local_f6__l12
-   AND   (__zpabi_f6__pp9_0),Y
-   AND   #$07
-   CMP   #$03
    LDA   g2
    ORA   g2+1
    BNE   .loop@1_break
-   LDX   __local_f6__2
+   LDX   __local_f6__0
 .loop@1_continue:
    TXA
-   CLC
    ADC   #$01
-   STA   __local_f6__2
+   STA   __local_f6__0
    CPX   #$04
    BCC   .f6@rot@1
 .loop@1_break:
-   LDA   gs5+1
-   BEQ   .and_false@2
-   LDA   __local_f6__3
-   BNE   .and_end@3
-.and_false@2:
-.and_end@3:
 .loop@0_continue:
-   LDX   __local_f6__3
+   LDX   __local_f6__1
 .sink@0:
    TXA
    CLC
    ADC   #$01
-   STA   __local_f6__3
+   STA   __local_f6__1
    CPX   #$01
    BCC   .f6@rot@3
    LDA   ga4+1
    STA   __local_f6__1
    LSR
-   TYA
+   LDA   #$00
    ROR
    CLC
    ADC   __local_f6__1

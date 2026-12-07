@@ -14,7 +14,6 @@ __local_main__6	EQU	$89
 __local_main__7	EQU	$8A
 __local_main__result	EQU	$8B
 __local_double_members__retval_11	EQU	$97
-__local_double_members__retval_10	EQU	$98
 __local_double_members__retval_9	EQU	$99
 __local_double_members__retval_8	EQU	$9A
 __local_double_members__retval_7	EQU	$9B
@@ -71,13 +70,6 @@ double_members:
    LDA   #$00
    ROL
    STA   __local_double_members__retval_9
-   BMI   .sx_neg@0
-   LDA   #$00
-   BEQ   .sx_done@1
-.sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
-   STA   __local_double_members__retval_10
    LDA   HARGS+2
    LDY   #$00
    STA   (__local_double_members__0),Y
@@ -108,7 +100,7 @@ double_members:
    LDA   __local_double_members__retval_9
    INY
    STA   (__local_double_members__0),Y
-   LDA   __local_double_members__retval_10
+   LDA   #$00
    INY
    STA   (__local_double_members__0),Y
    INY

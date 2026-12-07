@@ -309,36 +309,26 @@ f0:
    LDA   (FP),Y
    BEQ   .and_false@3
    LDA   #$01
-   STA   $85
-   LDA   #$00
-   BEQ   .and_end@4
+   BNE   .and_end@4
 .and_false@3:
    LDA   #$00
-   STA   $85
 .and_end@4:
-   ORA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
-   STA   $83
-   LDA   $85
    STA   $8B
    LDA   #$00
    STA   $8A
-   LDA   $83
-   STA   $89
-   STA   $88
-   STA   $87
-   AND   #$07
+   LDY   #$00
+   STY   $89
+   STY   $88
+   STY   $87
    STA   $86
    LDY   #$0A
    LDA   (FP),Y
-   BMI   .sx_neg@11
+   BMI   .sx_neg@9
    LDA   #$00
-   BEQ   .sx_done@12
-.sx_neg@11:
+   BEQ   .sx_done@10
+.sx_neg@9:
    LDA   #$FF
-.sx_done@12:
+.sx_done@10:
    STA   $C0
    STA   $84
    LDA   (FP),Y
@@ -441,9 +431,9 @@ f0:
    LDA   $C0
    EOR   $C0
    ORA   $81
-   BEQ   .cmp_end@15
+   BEQ   .cmp_end@13
    LDA   #$01
-.cmp_end@15:
+.cmp_end@13:
 
    ; epilogue
    PHA

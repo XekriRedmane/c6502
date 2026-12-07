@@ -12,7 +12,6 @@ __zpabi_mix__v_2	EQU	$84
 __zpabi_mix__v_3	EQU	$85
 __local_main__i15	EQU	$87
 __local_main__1	EQU	$88
-__local_main__l14	EQU	$89
 __local_f6__0	EQU	$8A
 __local_f6__1	EQU	$8B
 __local_f6__2	EQU	$8C
@@ -25,7 +24,7 @@ __local_mix__2	EQU	$94
 ; def fin0 params= locals=__local_fin0__0 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__i15,__local_main__1,__local_main__l14 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__i15,__local_main__1,__local_main__2 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f6 -> mix
 ; call fin0 -> mix
@@ -351,7 +350,7 @@ main:
    SUBROUTINE
 
    LDA   #$01
-   STA   __local_main__l14
+   STA   __local_main__i15
    LDA   g1
    STA   __zpabi_f6__p8_0
    LDA   g1+1
@@ -413,7 +412,7 @@ main:
    CMP   #$04
    BCC   .main@rot@0
    LDA   gs5+3
-   STA   __local_main__l14
+   STA   __local_main__i15
    LDA   __local_main__1
    BMI   .sx_neg@26
    LDA   #$00
@@ -441,7 +440,7 @@ main:
    LDA   #$00
    BEQ   .cond_end@1
 .cond_else@0:
-   LDA   __local_main__l14
+   LDA   __local_main__i15
    STA   __local_main__i15
    BMI   .sx_neg@28
    LDA   #$00
@@ -458,15 +457,9 @@ main:
    JMP   .switch@1_break
 .case@3:
    LDA   g1
-   LDX   g1+1
-   LDX   g1+2
-   LDX   g1+3
-   AND   #$07
-   BEQ   .case@5
-   CMP   #$05
-   BEQ   .case@6
-.case@5:
-.case@6:
+   LDA   g1+1
+   LDA   g1+2
+   LDA   g1+3
 .case@9:
 .switch@1_break:
    JSR   fin0

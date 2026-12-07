@@ -477,24 +477,16 @@ f1:
    ADC   $C5
    STA   g0
    LDA   g1
-   STA   $82
-   LDA   #$00
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
-   STA   $81
-   STA   $80
-   LDA   $82
    CMP   $C5
    LDA   #$00
    SBC   $C4
-   LDA   $81
+   LDA   #$00
    SBC   $C3
-   LDA   $80
+   LDA   #$00
    SBC   $C2
-   BVC   .cmp_novf@19
+   BVC   .cmp_novf@17
    EOR   #$80
-.cmp_novf@19:
+.cmp_novf@17:
    ASL
    LDA   #$00
    ROL
@@ -502,12 +494,12 @@ f1:
    STA   $82
    LDA   g0
    STA   $81
-   BMI   .sx_neg@20
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@21
-.sx_neg@20:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@21:
+.sx_done@19:
    STA   $80
    LDA   $82
    EOR   $81
@@ -515,9 +507,9 @@ f1:
    LDA   #$00
    EOR   $80
    ORA   $81
-   BEQ   .cmp_end@22
+   BEQ   .cmp_end@20
    LDA   #$01
-.cmp_end@22:
+.cmp_end@20:
 
    ; epilogue
    PHA
@@ -563,10 +555,10 @@ f0:
    LDA   #$02
    ORA   g1
    CMP   #$02
-   BNE   .cmp_true@23
+   BNE   .cmp_true@21
    CLC
    RTS
-.cmp_true@23:
+.cmp_true@21:
    SEC
    RTS
 
@@ -590,12 +582,12 @@ main:
    ROL
    STA   __local_main__5
    LDA   g0
-   BMI   .sx_neg@25
+   BMI   .sx_neg@23
    LDA   #$00
-   BEQ   .sx_done@26
-.sx_neg@25:
+   BEQ   .sx_done@24
+.sx_neg@23:
    LDA   #$FF
-.sx_done@26:
+.sx_done@24:
    STA   __local_main__2
    STA   __local_main__1
    LDA   g0

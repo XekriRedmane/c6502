@@ -266,16 +266,14 @@ f9:
    JSR   fin0@run2
    JMP   .switch@0_break
 .default@3:
-   LDA   gs7+2
-   STA   __local_f9__0
    LDA   gs7+3
    LSR
-   ROR   __local_f9__0
+   LDA   gs7+2
+   ROR
+   STA   gs7+3
    LDA   #$00
    ROR
    STA   gs7+2
-   LDX   __local_f9__0
-   STX   gs7+3
    AND   #$07
    CMP   #$02
    BNE   .default@9

@@ -7,7 +7,6 @@ __local_check__fail_0	EQU	$82
 __local_check__r_3	EQU	$83
 __local_check__r_2	EQU	$84
 __local_check__r_1	EQU	$85
-__local_check__r_0	EQU	$86
 __local_check__1	EQU	$88
 __local_check__2	EQU	$89
 __local_check__3	EQU	$8A
@@ -33,19 +32,13 @@ __local_check__4	EQU	$8B
 check:
    SUBROUTINE
 
+   LDA   v5+1
+   BMI   .sx_neg@0
    LDA   #$00
-   BPL   .sx_done@1
+   BEQ   .sx_done@1
+.sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__r_0
-   STA   __local_check__r_1
-   LDA   v5+1
-   BMI   .sx_neg@2
-   LDA   #$00
-   BEQ   .sx_done@3
-.sx_neg@2:
-   LDA   #$FF
-.sx_done@3:
    STA   __local_check__fail_0
    STA   __local_check__fail_1
    LDA   v4
@@ -66,9 +59,9 @@ check:
    TXA
    SBC   #$00
    PLA
-   SBC   __local_check__r_0
+   SBC   #$00
    LDA   __local_check__fail_1
-   SBC   __local_check__r_1
+   SBC   #$00
    LDA   #$00
    ROL
    STA   HARGS+2
@@ -77,25 +70,25 @@ check:
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+5
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@2
    LDA   HARGS+4
    CMP   #$01
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@2
    LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@1
-.jcmp_skip@4:
+.jcmp_skip@2:
    LDA   #$02
    STA   __local_check__fail_0
    LDA   #$00
 .if_end@1:
    STA   __local_check__fail_1
    LDA   v0+1
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@3
    LDA   v0
    CMP   #$03
    BEQ   .if_end@2
-.jcmp_skip@5:
+.jcmp_skip@3:
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
@@ -108,23 +101,17 @@ check:
    ORA   v3+3
    BEQ   .and_false@3
    LDA   #$01
-   STA   __local_check__r_2
+   STA   HARGS
    LDA   #$00
    BEQ   .and_end@4
 .and_false@3:
    LDA   #$00
-   STA   __local_check__r_2
-.and_end@4:
-   ORA   #$00
-   BPL   .sx_done@7
-   LDA   #$FF
-.sx_done@7:
-   STA   HARGS+2
-   STA   HARGS+3
-   LDA   __local_check__r_2
    STA   HARGS
-   LDA   #$00
+.and_end@4:
    STA   HARGS+1
+   LDY   #$00
+   STY   HARGS+2
+   STA   HARGS+3
    LDX   #$03
 .check@reroll@0:
    LDA   v3,X
@@ -141,31 +128,31 @@ check:
    LDA   HARGS+15
    STA   __local_check__1
    LDA   v0+1
-   BMI   .sx_neg@8
+   BMI   .sx_neg@4
    LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
+   BEQ   .sx_done@5
+.sx_neg@4:
    LDA   #$FF
-.sx_done@9:
+.sx_done@5:
    STA   __local_check__r_1
    LDA   v4+3
-   BNE   .cmp_true@10
+   BNE   .cmp_true@6
    LDA   v4+2
-   BNE   .cmp_true@10
+   BNE   .cmp_true@6
    LDA   v4+1
-   BNE   .cmp_true@10
+   BNE   .cmp_true@6
    LDA   v4
-   BNE   .cmp_true@10
+   BNE   .cmp_true@6
    LDA   #$00
-   BEQ   .cmp_end@11
-.cmp_true@10:
+   BEQ   .cmp_end@7
+.cmp_true@6:
    LDA   #$01
-.cmp_end@11:
+.cmp_end@7:
    STA   __local_check__r_3
    LDA   #$00
-   BPL   .sx_done@14
+   BPL   .sx_done@10
    LDA   #$FF
-.sx_done@14:
+.sx_done@10:
    STA   HARGS+6
    STA   HARGS+7
    LDA   v0
@@ -200,12 +187,12 @@ check:
    STA   __local_check__fail_0
 .if_end@5:
    LDA   v0+1
-   BMI   .sx_neg@15
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@16:
+.sx_done@12:
    STA   __local_check__r_2
    STA   __local_check__r_3
    LDA   #$FF
@@ -224,20 +211,20 @@ check:
    STA   __local_check__fail_0
 .if_end@6:
    LDA   v2+1
-   BMI   .sx_neg@17
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@18
-.sx_neg@17:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@18:
+.sx_done@14:
    STA   __local_check__1
    LDA   v0+1
-   BMI   .sx_neg@19
+   BMI   .sx_neg@15
    LDA   #$00
-   BEQ   .sx_done@20
-.sx_neg@19:
+   BEQ   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@20:
+.sx_done@16:
    STA   __local_check__r_2
    STA   __local_check__r_3
    LDA   v4
@@ -267,15 +254,15 @@ check:
    STA   __local_check__fail_0
 .if_end@9:
    LDA   v3+3
-   BNE   .jcmp_skip@21
+   BNE   .jcmp_skip@17
    LDA   v3+2
-   BNE   .jcmp_skip@21
+   BNE   .jcmp_skip@17
    LDA   v3+1
-   BNE   .jcmp_skip@21
+   BNE   .jcmp_skip@17
    LDA   v3
    CMP   #$01
    BEQ   .if_end@10
-.jcmp_skip@21:
+.jcmp_skip@17:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0

@@ -54,7 +54,6 @@ __local_test_static__10	EQU	$A8
 __local_test_auto__autom_7	EQU	$A9
 __local_test_static__11	EQU	$A9
 __local_test_auto__autom_6	EQU	$AA
-__local_test_static__12	EQU	$AA
 __local_test_auto__autom_5	EQU	$AB
 __local_test_static__13	EQU	$AB
 __local_test_auto__autom_4	EQU	$AC
@@ -546,43 +545,42 @@ test_static:
    LDA   #>@13.chr
    STA   @12.stat+14
    LDA   @12.stat
-   STA   __local_test_static__12
-   LDA   @12.stat+1
    STA   __local_test_static__11
-   LDA   @12.stat+2
+   LDA   @12.stat+1
    STA   __local_test_static__10
-   LDA   @12.stat+3
+   LDA   @12.stat+2
    STA   __local_test_static__9
-   LDA   @12.stat+4
+   LDA   @12.stat+3
    STA   __local_test_static__8
-   LDA   @12.stat+5
+   LDA   @12.stat+4
    STA   __local_test_static__7
-   LDA   @12.stat+6
+   LDA   @12.stat+5
    STA   __local_test_static__6
-   LDA   @12.stat+7
+   LDA   @12.stat+6
    STA   __local_test_static__5
+   LDA   @12.stat+7
+   STA   __local_test_static__4
    CMP   #$42
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__6
+   LDA   __local_test_static__5
    CMP   #$8D
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__7
+   LDA   __local_test_static__6
    CMP   #$1A
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__8
+   LDA   __local_test_static__7
    CMP   #$94
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__9
+   LDA   __local_test_static__8
    CMP   #$A2
+   BNE   .test_static@jthread@2
+   LDA   __local_test_static__9
    BNE   .test_static@jthread@2
    LDA   __local_test_static__10
    BNE   .test_static@jthread@2
    LDA   __local_test_static__11
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__12
-   BNE   .test_static@jthread@2
    LDA   @12.stat+8
-   STA   __local_test_static__4
    CMP   #$7F
    BNE   .test_static@jthread@2
    LDA   @12.stat+9
@@ -614,29 +612,26 @@ test_static:
 .test_static@jthread@2:
    JMP   accept_params@tail1
 .if_end@33:
-   LDA   __local_test_static__5
+   LDA   __local_test_static__4
    CMP   #$42
    BNE   .test_static@jthread@3
-   LDA   __local_test_static__6
+   LDA   __local_test_static__5
    CMP   #$8D
    BNE   .test_static@jthread@3
-   LDA   __local_test_static__7
+   LDA   __local_test_static__6
    CMP   #$1A
    BNE   .test_static@jthread@3
-   LDA   __local_test_static__8
+   LDA   __local_test_static__7
    CMP   #$94
    BNE   .test_static@jthread@3
-   LDA   __local_test_static__9
+   LDA   __local_test_static__8
    CMP   #$A2
+   BNE   .test_static@jthread@3
+   LDA   __local_test_static__9
    BNE   .test_static@jthread@3
    LDA   __local_test_static__10
    BNE   .test_static@jthread@3
    LDA   __local_test_static__11
-   BNE   .test_static@jthread@3
-   LDA   __local_test_static__12
-   BNE   .test_static@jthread@3
-   LDA   __local_test_static__4
-   CMP   #$7F
    BEQ   .if_end@36
 .test_static@jthread@3:
    LDX   #$00
@@ -651,21 +646,21 @@ test_static:
    TXA
    RTS
 .if_end@37:
-   LDA   __local_test_static__12
-   STA   HARGS
    LDA   __local_test_static__11
-   STA   HARGS+1
+   STA   HARGS
    LDA   __local_test_static__10
-   STA   HARGS+2
+   STA   HARGS+1
    LDA   __local_test_static__9
-   STA   HARGS+3
+   STA   HARGS+2
    LDA   __local_test_static__8
-   STA   HARGS+4
+   STA   HARGS+3
    LDA   __local_test_static__7
-   STA   HARGS+5
+   STA   HARGS+4
    LDA   __local_test_static__6
-   STA   HARGS+6
+   STA   HARGS+5
    LDA   __local_test_static__5
+   STA   HARGS+6
+   LDA   __local_test_static__4
    JSR   test_auto@run0
 .test_static@reroll@4:
    LDA   HARGS+16,X

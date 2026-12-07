@@ -92,3 +92,22 @@ int main(void) { coins(); return out[0] + out[1]; }
   CHECK(suite::count(body, "   LSR\n   LSR\n   LSR\n   LSR\n") == 1);
   CHECK_FALSE(suite::contains(body, "   LSR\n   AND"));
 }
+
+// narrow_byte_range makes a compare of `v5 & 127` a byte compare through
+// truncates named `%4.1.lo0` and `%4.1.lo1`. The narrowing of a
+// truncate of `%4.1` would name its own truncate `%4.1.lo1` as well,
+// which the IR checks report as a name defined twice (exprs seed 70267).
+TEST_CASE("narrow_widened_arith: a truncate's name is one no other pass took") {
+  const std::string text = suite::codegen(
+      "long v1 = 1L;\n"
+      "unsigned long v5 = 4294967295UL;\n"
+      "int check(void) {\n"
+      "    int fail = 0;\n"
+      "    { int r = (((v5 & ((signed char)127)) != (((signed char)255) == ((int)2))) && v1);"
+      " if (r != ((int)1)) fail |= 2; }\n"
+      "    return fail;\n"
+      "}\n"
+      "int main(void) { return check(); }\n",
+      true);
+  CHECK(suite::contains(text, "\ncheck:"));
+}

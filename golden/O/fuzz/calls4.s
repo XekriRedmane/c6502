@@ -372,48 +372,7 @@ f1:
    BVC   .jcmp_novf@7
    EOR   #$80
 .jcmp_novf@7:
-   BMI   .lb_skip@1
-   JMP   .loop@1_break
-.lb_skip@1:
-   LDA   g0
-   STA   $83
-   BMI   .sx_neg@8
-   LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
-   LDA   #$FF
-.sx_done@9:
-   STA   $82
-   BMI   .sx_neg@10
-   LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
-   LDA   #$FF
-.sx_done@11:
-   STA   $81
-   STA   $80
-   LDA   #$FF
-   CMP   $83
-   LDA   #$00
-   SBC   $82
-   LDA   #$00
-   SBC   $81
-   LDA   #$00
-   SBC   $80
-   BVC   .cmp_novf@12
-   EOR   #$80
-.cmp_novf@12:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   STA   $82
-   LDA   #$00
-   BPL   .sx_done@14
-   LDA   #$FF
-.sx_done@14:
-   STA   $81
-   STA   $80
+   BPL   .loop@1_break
    SEC
    LDA   SSP
    SBC   #$05
@@ -424,16 +383,14 @@ f1:
    LDA   #$00
    LDY   #$01
    STA   (SSP),Y
-   LDA   $82
+   LDA   #$01
    INY
    STA   (SSP),Y
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   $81
    INY
    STA   (SSP),Y
-   LDA   $80
    INY
    STA   (SSP),Y
    LDA   $C3
@@ -441,37 +398,38 @@ f1:
    LDA   $C4
    STA   DPTR+1
    JSR   icall
+   STA   $81
    STX   $80
    CLC
    ADC   $80
    CLC
    ADC   $C1
+   STA   $80
    CLC
    ADC   $C2
    STA   $C2
    INC   $C1
-   BNE   .lb_skip@0
+   BNE   .loop@1_start
    INC   $C0
-.lb_skip@0:
    JMP   .loop@1_start
 .loop@1_break:
    LDA   g0
    STA   $82
-   BMI   .sx_neg@15
+   BMI   .sx_neg@8
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
-.sx_done@16:
+.sx_done@9:
    STA   $81
    LDY   #$08
    LDA   (FP),Y
-   BMI   .sx_neg@17
+   BMI   .sx_neg@10
    LDA   #$00
-   BEQ   .sx_done@18
-.sx_neg@17:
+   BEQ   .sx_done@11
+.sx_neg@10:
    LDA   #$FF
-.sx_done@18:
+.sx_done@11:
    STA   $80
    LDA   (FP),Y
    CLC
@@ -538,12 +496,12 @@ f0:
    STA   __local_f0__0
    STX   __local_f0__1
    LDA   g0
-   BMI   .sx_neg@19
+   BMI   .sx_neg@12
    LDA   #$00
-   BEQ   .sx_done@20
-.sx_neg@19:
+   BEQ   .sx_done@13
+.sx_neg@12:
    LDA   #$FF
-.sx_done@20:
+.sx_done@13:
    TAY
    LDA   g0
    ORA   #$01
@@ -557,12 +515,12 @@ f0:
    JSR   sdivmod16
    LDA   HARGS+7
    STA   __local_f0__r_1
-   BMI   .sx_neg@21
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@22
-.sx_neg@21:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@22:
+.sx_done@15:
    STA   __local_f0__r_2
    LDA   HARGS+6
    LDY   #$00
@@ -626,12 +584,12 @@ main:
    STA   __local_main__3
    LDA   __local_main__m+6
    STA   __local_main__2
-   BMI   .sx_neg@23
+   BMI   .sx_neg@16
    LDA   #$00
-   BEQ   .sx_done@24
-.sx_neg@23:
+   BEQ   .sx_done@17
+.sx_neg@16:
    LDA   #$FF
-.sx_done@24:
+.sx_done@17:
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__4
@@ -648,12 +606,12 @@ main:
    ADC   __local_main__0
    STA   __local_main__6
    LDA   g0
-   BMI   .sx_neg@25
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@26
-.sx_neg@25:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@26:
+.sx_done@19:
    TAY
    TAX
    LDA   g0

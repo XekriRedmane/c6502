@@ -305,12 +305,8 @@ f9:
 .sx_done@9:
    JSR   fin0@run1
    LDA   __local_f9__i12
-   AND   #$03
-   ASL
-   TAX
-   SEC
-   LDA   __local_f9__i12
    LDX   #$FF
+   SEC
 .div_loop@10:
    INX
    SBC   #$05
@@ -404,7 +400,7 @@ main:
    CMP   #$01
    BEQ   .case@15
    CMP   #$05
-   BEQ   .switch@14_break
+   BEQ   .case@16
    CMP   #$06
    BEQ   .case@17
    CMP   #$07
@@ -425,10 +421,10 @@ main:
    STA   ga5+6
    LDA   __local_main__l14
    STA   ga5+7
+.case@16:
 .case@17:
 .case@18:
 .default@19:
-.switch@14_break:
 .default@20:
 .switch@10_break:
    JSR   fin0

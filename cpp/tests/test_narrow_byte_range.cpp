@@ -118,6 +118,70 @@ TEST_CASE("narrow_byte_range: a product of an extended constant stays as it is")
       function, function, "");
 }
 
+// The shape of buy_weapon in examples/ultima1/twn_buy.c. The tests
+// bound `key - 'A'` from 1 to 15, so the difference is a byte and the
+// load is `(stock),Y` with no high byte computed.
+TEST_CASE("narrow_byte_range: a difference the jumps bound from below is a byte") {
+  const std::string b = body(suite::codegen("#include <stdint.h>\n"
+                                            "uint8_t f(const uint8_t *stock, uint8_t key) {\n"
+                                            "    if (key < 'B' || key >= 'Q') return 0;\n"
+                                            "    return stock[key - 'A'];\n"
+                                            "}\n",
+                                            true),
+                             "f");
+  CHECK(suite::contains(b, "SBC   #$41"));
+  CHECK_FALSE(suite::contains(b, "SBC   #$00"));
+  CHECK(suite::contains(b, "),Y"));
+}
+
+TEST_CASE("narrow_byte_range: a compare of two values below 256 is a byte compare") {
+  const std::string b = body(suite::codegen("#include <stdint.h>\n"
+                                            "uint8_t f(uint16_t v) { return (v >> 8) < 2 ? 1 : 0; }\n",
+                                            true),
+                             "f");
+  CHECK(suite::contains(b, "CPX   #$02"));
+  CHECK_FALSE(suite::contains(b, "SBC"));
+}
+
+// The outer test puts `x` below 10, so the inner one is never true.
+TEST_CASE("narrow_byte_range: a compare the jumps decide is folded") {
+  const std::string b = body(suite::codegen("#include <stdint.h>\n"
+                                            "uint8_t f(uint8_t x) {\n"
+                                            "    if (x < 10) {\n"
+                                            "        if (x >= 20) return 1;\n"
+                                            "        return 2;\n"
+                                            "    }\n"
+                                            "    return 3;\n"
+                                            "}\n",
+                                            true),
+                             "f");
+  CHECK(suite::contains(b, "CMP   #$0A"));
+  CHECK_FALSE(suite::contains(b, "#$14"));
+  CHECK_FALSE(suite::contains(b, "#$01"));
+}
+
+// `i - 1` lies from 0 to 126 once `i <= 0` is ruled out, and `s` from 0
+// to 99 once `u >= 100` is, so each indexes the pointer through Y.
+TEST_CASE("narrow_byte_range: a signed byte proven nonnegative indexes through Y") {
+  const std::string text = suite::codegen(
+      "#include <stdint.h>\n"
+      "uint8_t at(const uint8_t *p, int8_t i) { if (i < 0) return 0; return p[i]; }\n"
+      "uint8_t before(const uint8_t *p, int8_t i) { if (i <= 0) return 0; return p[i - 1]; }\n"
+      "uint8_t conv(const uint8_t *p, uint8_t u) {\n"
+      "    if (u >= 100) return 0;\n"
+      "    int8_t s = (int8_t)u;\n"
+      "    return p[s];\n"
+      "}\n",
+      true);
+  for (const char* fn : {"at", "before", "conv"}) {
+    CAPTURE(fn);
+    const std::string b = body(text, fn);
+    CHECK(suite::contains(b, "),Y"));
+    CHECK_FALSE(suite::contains(b, "#$FF"));
+    CHECK_FALSE(suite::contains(b, "ADC"));
+  }
+}
+
 TEST_CASE("narrow_byte_range: a product of a word and a byte calls mul16") {
   const std::string b = body(suite::codegen("#include <stdint.h>\n"
                                             "uint16_t f(uint16_t a, uint8_t b) { return a * b; }\n",

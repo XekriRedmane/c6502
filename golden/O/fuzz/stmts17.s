@@ -504,9 +504,9 @@ main:
    EOR   #$01
    STA   __zpabi_mix__v_0
    LDA   g1+1
-   BMI   .sx_neg@33
+   BMI   .sx_neg@28
    LDA   #$00
-   BEQ   .sx_done@34
+   BEQ   .sx_done@29
 .loop@15_break:
    LDA   g2
    LDX   g2+1
@@ -526,12 +526,12 @@ main:
    JMP   .loop@14_continue
 .loop@14_break:
    LDX   #$05
-.shift_loop@37:
+.shift_loop@32:
    LDA   gs6+1
    ASL
    ROR   gs6+1
    DEX
-   BNE   .shift_loop@37
+   BNE   .shift_loop@32
    JSR   fin0
    JSR   fin1
    JSR   fin2
@@ -540,9 +540,9 @@ main:
    TAX
    LDA   acc
    RTS
-.sx_neg@33:
+.sx_neg@28:
    LDA   #$FF
-.sx_done@34:
+.sx_done@29:
    JSR   fin0@run1
    LDA   g1+1
    STA   __zpabi_mix__v_1
@@ -597,12 +597,12 @@ main:
    CLC
    ADC   #$03
    STA   __local_main__l19
-   BMI   .sx_neg@35
+   BMI   .sx_neg@30
    LDA   #$00
-   BEQ   .sx_done@36
-.sx_neg@35:
+   BEQ   .sx_done@31
+.sx_neg@30:
    LDA   #$FF
-.sx_done@36:
+.sx_done@31:
    STA   __zpabi_mix__v_1
    JSR   fin0@run1
    LDA   __local_main__l19

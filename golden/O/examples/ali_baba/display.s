@@ -23,6 +23,7 @@ __zpabi_update_event_list__value_0	EQU	$80
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_print_panel_name__name_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
+__local_display_char_stats__0	EQU	$82
 __local_print_panel_name__i	EQU	$83
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
@@ -400,7 +401,6 @@ WAIT	EQU	$FCA8
 ; item setup_text_pos section=.text local=false zero=false
 ; item setup_text_pos_col20 section=.text local=false zero=false
 ; item display_char_stats section=.text local=false zero=false
-; item display_char_stats@run1 section=.text local=true zero=false
 ; item display_char_stats@run0 section=.text local=true zero=false
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
@@ -517,7 +517,7 @@ display_char_stats:
    LDA   #<(STATS_TEMPLATE+10)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+10)
-   JSR   display_char_stats@run1
+   JSR   display_char_stats@run0
    JSR   num_to_decimal
    LDY   #$08
    LDA   (ENTITY_PTR),Y
@@ -526,23 +526,31 @@ display_char_stats:
    LDA   #<(STATS_TEMPLATE+94)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+94)
-   JSR   display_char_stats@run1
+   JSR   display_char_stats@run0
    JSR   num_to_decimal
    LDY   #$07
-   JSR   display_char_stats@run0
+   LDA   (ENTITY_PTR),Y
+   AND   #$0F
+   STA   __local_display_char_stats__0
+   INC   __local_display_char_stats__0
    LDA   #<(STATS_TEMPLATE+79)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+79)
    STA   __zpabi_num_to_decimal__out_1
-   TYA
+   LDX   #$00
+   LDA   __local_display_char_stats__0
    JSR   num_to_decimal
    LDY   #$09
-   JSR   display_char_stats@run0
+   LDA   (ENTITY_PTR),Y
+   AND   #$0F
+   STA   __local_display_char_stats__0
+   INC   __local_display_char_stats__0
    LDA   #<(STATS_TEMPLATE+121)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+121)
    STA   __zpabi_num_to_decimal__out_1
-   TYA
+   LDX   #$00
+   LDA   __local_display_char_stats__0
    JSR   num_to_decimal
    LDY   #$05
    LDA   (ENTITY_PTR),Y
@@ -551,7 +559,7 @@ display_char_stats:
    LDA   #<(STATS_TEMPLATE+25)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+25)
-   JSR   display_char_stats@run1
+   JSR   display_char_stats@run0
    JSR   num_to_decimal
    LDY   #$0C
    LDA   (ENTITY_PTR),Y
@@ -560,7 +568,7 @@ display_char_stats:
    LDA   #<(STATS_TEMPLATE+67)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+67)
-   JSR   display_char_stats@run1
+   JSR   display_char_stats@run0
    JSR   num_to_decimal
    LDY   #$0B
    LDA   (ENTITY_PTR),Y
@@ -569,7 +577,7 @@ display_char_stats:
    LDA   #<(STATS_TEMPLATE+109)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+109)
-   JSR   display_char_stats@run1
+   JSR   display_char_stats@run0
    JSR   num_to_decimal
    LDY   #$0D
    LDA   (ENTITY_PTR),Y
@@ -629,23 +637,10 @@ display_char_stats:
 .loop@1_break:
    JMP   clear_map
 
-display_char_stats@run1:
+display_char_stats@run0:
    SUBROUTINE
 
    STA   __zpabi_num_to_decimal__out_1
    LDX   #$00
    TYA
-   RTS
-
-display_char_stats@run0:
-   SUBROUTINE
-
-   LDA   (ENTITY_PTR),Y
-   AND   #$0F
-   CLC
-   ADC   #$01
-   TAY
-   LDA   #$00
-   ADC   #$00
-   TAX
    RTS

@@ -776,27 +776,19 @@ f1:
    ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   STA   $83
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
-   STA   $83
-   LDA   #$00
 .or_end@1:
-   ORA   #$00
-   BPL   .sx_done@39
-   LDA   #$FF
-.sx_done@39:
    STA   $81
-   STA   $80
    LDA   $CF
-   CMP   $83
+   CMP   $81
    LDA   $CE
    SBC   #$00
    LDA   $CD
-   SBC   $81
+   SBC   #$00
    LDA   $CC
-   SBC   $80
+   SBC   #$00
 
    ; epilogue
    PHP
@@ -879,20 +871,20 @@ main:
    SUBROUTINE
 
    JSR   main@run0
-   BEQ   .lnot_true@40
+   BEQ   .lnot_true@38
    LDA   #$00
-   BEQ   .lnot_end@41
-.lnot_true@40:
+   BEQ   .lnot_end@39
+.lnot_true@38:
    LDA   #$01
-.lnot_end@41:
+.lnot_end@39:
    STA   __local_main__8
    LDA   g0+1
-   BMI   .sx_neg@42
+   BMI   .sx_neg@40
    LDA   #$00
-   BEQ   .sx_done@43
-.sx_neg@42:
+   BEQ   .sx_done@41
+.sx_neg@40:
    LDA   #$FF
-.sx_done@43:
+.sx_done@41:
    STA   HARGS+6
    STA   HARGS+7
    LDX   #$03
@@ -907,12 +899,12 @@ main:
    STA   HARGS+5
    JSR   mul32
    LDA   g0+1
-   BMI   .sx_neg@44
+   BMI   .sx_neg@42
    LDA   #$00
-   BEQ   .sx_done@45
-.sx_neg@44:
+   BEQ   .sx_done@43
+.sx_neg@42:
    LDA   #$FF
-.sx_done@45:
+.sx_done@43:
    TAY
    LDA   g0
    ORA   #$02
@@ -935,21 +927,21 @@ main:
    LDA   #$02
    STA   __local_main__0
    CPX   #$00
-   BEQ   .shift_done@47
-.shift_loop@46:
+   BEQ   .shift_done@45
+.shift_loop@44:
    LSR   __local_main__0
    DEX
-   BNE   .shift_loop@46
-.shift_done@47:
+   BNE   .shift_loop@44
+.shift_done@45:
    LDA   __local_main__0
    JSR   ssum@str0
    LDA   g0
    CMP   __local_main__8
    LDA   g0+1
    SBC   #$00
-   BVC   .cmp_novf@48
+   BVC   .cmp_novf@46
    EOR   #$80
-.cmp_novf@48:
+.cmp_novf@46:
    ASL
    LDA   #$00
    ROL
@@ -958,54 +950,44 @@ main:
    DC.B  $41, $00
    LDA   g1
    ASL
-   STA   __local_main__4
+   STA   __local_main__2
    LDA   g1+1
    ROL
-   STA   __local_main__5
+   STA   __local_main__3
    LDA   g1+2
    ROL
-   STA   __local_main__6
+   STA   __local_main__4
    LDA   g1+3
    ROL
-   ASL   __local_main__4
-   ROL   __local_main__5
-   ROL   __local_main__6
+   ASL   __local_main__2
+   ROL   __local_main__3
+   ROL   __local_main__4
    ROL
-   STA   __local_main__7
+   STA   __local_main__5
    JSR   main@run0
    BEQ   .i0_and_false@2
    LDA   #$01
-   STA   __local_main__3
-   LDA   #$00
-   BEQ   .i0_and_end@3
+   BNE   .i0_and_end@3
 .i0_and_false@2:
    LDA   #$00
-   STA   __local_main__3
 .i0_and_end@3:
-   ORA   #$00
-   BPL   .sx_done@50
-   LDA   #$FF
-.sx_done@50:
-   TAY
-   TAX
-   LDA   __local_main__3
-   CMP   __local_main__4
+   CMP   __local_main__2
+   LDA   #$00
+   SBC   __local_main__3
+   LDA   #$00
+   SBC   __local_main__4
    LDA   #$00
    SBC   __local_main__5
-   TYA
-   SBC   __local_main__6
-   TXA
-   SBC   __local_main__7
    LDA   #$00
    ROL
    STA   __local_main__8
    LDA   g0+1
-   BMI   .sx_neg@51
+   BMI   .sx_neg@47
    LDA   #$00
-   BEQ   .sx_done@52
-.sx_neg@51:
+   BEQ   .sx_done@48
+.sx_neg@47:
    LDA   #$FF
-.sx_done@52:
+.sx_done@48:
    TAY
    TAX
    LDA   g0
@@ -1021,12 +1003,12 @@ main:
    EOR   g1+3
    STA   __local_main__4
    LDA   g2+1
-   BMI   .sx_neg@53
+   BMI   .sx_neg@49
    LDA   #$00
-   BEQ   .sx_done@54
-.sx_neg@53:
+   BEQ   .sx_done@50
+.sx_neg@49:
    LDA   #$FF
-.sx_done@54:
+.sx_done@50:
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__7

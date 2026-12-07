@@ -4,17 +4,13 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
+; def main params= locals= indirect=false in_cycle=false
 ; def target_and params= locals= indirect=false in_cycle=false
 ; def target_or params= locals= indirect=false in_cycle=false
 ; def target_shift_left params= locals=__local_target_shift_left__0 indirect=false in_cycle=false
 ; def target_shift_right params= locals= indirect=false in_cycle=false
 ; def target_xor params= locals= indirect=false in_cycle=false
 ; call main -> target_and
-; call main -> target_or
-; call main -> target_shift_left
-; call main -> target_shift_right
-; call main -> target_xor
 ; item target_and section=.text local=false zero=false
 ; item target_and@tail0 section=.text local=true zero=false
 ; item target_or section=.text local=false zero=false

@@ -4,7 +4,7 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; def target_double_add params= locals= indirect=false in_cycle=false
 ; def target_double_div params= locals= indirect=false in_cycle=false
 ; def target_double_sub params= locals= indirect=false in_cycle=false
@@ -12,11 +12,6 @@ DPTR	EQU	$24
 ; def target_long_division params= locals= indirect=false in_cycle=false
 ; def target_long_subtraction params= locals= indirect=false in_cycle=false
 ; def target_remainder_test params= locals= indirect=false in_cycle=false
-; call main -> target_double_add
-; call main -> target_double_div
-; call main -> target_double_sub
-; call main -> target_long_complement
-; call main -> target_long_division
 ; call main -> target_long_subtraction
 ; call main -> target_remainder_test
 ; item target_remainder_test section=.text local=false zero=false

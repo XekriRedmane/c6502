@@ -352,13 +352,6 @@ f17:
    LDA   #$FF
 .sx_done@13:
    STA   __zpabi_f10__p11_4
-   LDA   z4
-   CMP   #$FF
-   LDA   #$00
-   SBC   #$7F
-   LDA   #$00
-   ROL
-   TAY
    LDA   z5
    CMP   ga6+1
    LDA   z5+1
@@ -379,6 +372,7 @@ f17:
    LDA   #$00
    STA   __zpabi_f10__p13_1
    JSR   f17@run1
+   LDY   #$00
    JSR   f10
    STA   __local_f17__1
    TXA

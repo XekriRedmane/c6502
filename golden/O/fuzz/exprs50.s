@@ -168,34 +168,16 @@ check:
    ORA   #$02
    STA   __local_check__fail_0
 .if_end@1:
-   LDA   __local_check__v0_0
-   AND   __local_check__v0_0
-   TAY
-   LDA   __local_check__v0_1
-   AND   __local_check__v0_1
-   TAX
-   TYA
-   CLC
-   SBC   #$FF
-   TXA
-   SBC   #$FF
    LDA   #$00
-   ROL
    STA   __local_check__0
-   LDA   #$00
-   STA   __local_check__1
    LDX   __zpabi_check__v1_0
    BEQ   .shift_done@12
 .shift_loop@11:
-   LDA   __local_check__1
-   ASL
-   ROR   __local_check__1
-   ROR   __local_check__0
+   LSR   __local_check__0
    DEX
    BNE   .shift_loop@11
 .shift_done@12:
    LDA   __local_check__0
-   ORA   __local_check__1
    BEQ   .if_end@2
    LDA   __local_check__fail_0
    ORA   #$04

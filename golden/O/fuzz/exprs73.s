@@ -353,34 +353,26 @@ check:
    SEC
    SBC   #$02
    STA   __local_check__1
-   LDA   #$00
-   BPL   .sx_done@22
-   LDA   #$FF
-.sx_done@22:
-   STA   __local_check__r_2
-   STA   __local_check__r_3
    LDA   v0+3
-   CMP   __local_check__r_3
-   BNE   .cmp_true@23
+   BNE   .cmp_true@21
    LDA   v0+2
-   CMP   __local_check__r_2
-   BNE   .cmp_true@23
+   BNE   .cmp_true@21
    LDA   v0+1
-   BNE   .cmp_true@23
+   BNE   .cmp_true@21
    LDA   v0
    CMP   v2
-   BNE   .cmp_true@23
+   BNE   .cmp_true@21
    LDA   #$00
-   BEQ   .cmp_end@24
-.cmp_true@23:
+   BEQ   .cmp_end@22
+.cmp_true@21:
    LDA   #$01
-.cmp_end@24:
+.cmp_end@22:
    ORA   v4
    STA   __local_check__0
    LDA   #$00
-   BPL   .sx_done@27
+   BPL   .sx_done@25
    LDA   #$FF
-.sx_done@27:
+.sx_done@25:
    STA   __local_check__r_1
    STA   __local_check__r_2
    STA   __local_check__r_3

@@ -687,13 +687,6 @@ f0:
    INY
    STA   (FP),Y
 
-   LDA   g1
-   ORA   g1+1
-   BEQ   .and_false@7
-   LDA   g0
-   BNE   .and_end@8
-.and_false@7:
-.and_end@8:
    LDA   #$02
    CMP   g1
    LDA   #$00

@@ -6,10 +6,10 @@ z4	EQU	$26
 g1	EQU	$2C
 g3	EQU	$2D
 __zpabi_f11__p13_0	EQU	$80
+__local_main__i20	EQU	$81
 __zpabi_f11__p13_1	EQU	$81
 __zpabi_f11__p13_2	EQU	$82
 __zpabi_f11__p13_3	EQU	$83
-__local_main__i20	EQU	$84
 __zpabi_f11__p13_4	EQU	$84
 __zpabi_f11__p13_5	EQU	$85
 __zpabi_f7__p8_0	EQU	$86
@@ -32,7 +32,7 @@ __local_f7__6	EQU	$98
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__i20 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__i20 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f11 -> f7
 ; call f11 -> mix

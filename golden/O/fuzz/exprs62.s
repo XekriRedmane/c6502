@@ -171,17 +171,6 @@ check:
    LDA   #$00
    ADC   #$00
    STA   __local_check__0
-   SEC
-   LDA   #$00
-   SBC   #$80
-   BVC   .cmp_novf@8
-   EOR   #$80
-.cmp_novf@8:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   STA   __local_check__2
    LDA   #$00
    CMP   v0
    SBC   v0+1
@@ -189,29 +178,29 @@ check:
    SBC   v0+2
    LDA   #$80
    SBC   v0+3
-   BVC   .cmp_novf@9
+   BVC   .cmp_novf@8
    EOR   #$80
-.cmp_novf@9:
+.cmp_novf@8:
    ASL
    LDA   #$00
    ROL
    STA   __local_check__1
-   LDA   __local_check__2
+   LDA   #$01
    EOR   __local_check__1
    TAX
-   BEQ   .shift_done@11
-.shift_loop@10:
+   BEQ   .shift_done@10
+.shift_loop@9:
    ASL   __local_check__r_0
    ROL   __local_check__0
    DEX
-   BNE   .shift_loop@10
-.shift_done@11:
+   BNE   .shift_loop@9
+.shift_done@10:
    LDA   __local_check__0
-   BNE   .jcmp_skip@12
+   BNE   .jcmp_skip@11
    LDA   __local_check__r_0
    CMP   #$02
    BEQ   .if_end@4
-.jcmp_skip@12:
+.jcmp_skip@11:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0

@@ -17,9 +17,9 @@ __zpabi_mix__v_2	EQU	$82
 __local_f15__2	EQU	$83
 __zpabi_mix__v_3	EQU	$83
 __local_f15__3	EQU	$84
-__local_main__0	EQU	$84
+__local_main__l22	EQU	$84
 __local_f15__4	EQU	$85
-__local_main__l22	EQU	$85
+__local_main__0	EQU	$85
 __local_f15__5	EQU	$86
 __local_main__1	EQU	$86
 __local_f15__6	EQU	$87
@@ -52,7 +52,7 @@ __local_mix__2	EQU	$9E
 ; def fin0 params= locals=__local_fin0__0 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__l22,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17 indirect=false in_cycle=false
+; def main params= locals=__local_main__l22,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f8 -> mix
 ; call fin0 -> mix
@@ -378,14 +378,7 @@ f15:
    BEQ   .case@3
    CMP   #$03
    BEQ   .case@14
-   BNE   .switch@2_break
-.shift_loop@25:
-   LDA   ga6+3
-   ASL
-   ROR   ga6+3
-   DEX
-   BNE   .shift_loop@25
-.default@13:
+.loop@4_break:
 .case@14:
 .switch@2_break:
    LDA   g1
@@ -404,7 +397,7 @@ f15:
 .loop@4_start:
    LDA   __local_f15__i20
    CMP   #$04
-   BCS   .default@13
+   BCS   .loop@4_break
    LDY   #$01
    LDA   (__local_f15__pp16),Y
    STA   __local_f15__6
@@ -476,7 +469,7 @@ f15:
    ORA   __local_f15__1
    ORA   __local_f15__0
    BEQ   .lb_skip@0
-   JMP   .default@13
+   JMP   .loop@4_break
 .lb_skip@0:
    LDA   gs7+9
    STA   __local_f15__2
@@ -575,12 +568,12 @@ main:
    SBC   #$03
    STA   __local_main__15
    STA   ga6,X
-   BMI   .sx_neg@31
+   BMI   .sx_neg@29
    LDA   #$00
-   BEQ   .sx_done@32
-.sx_neg@31:
+   BEQ   .sx_done@30
+.sx_neg@29:
    LDA   #$FF
-.sx_done@32:
+.sx_done@30:
    TAY
    TAX
    PHA
@@ -661,8 +654,6 @@ main:
    SEC
    SBC   #$05
    STA   __local_main__l22
-   AND   #$07
-   CMP   #$02
    INX
    CPX   #$02
    BCC   .loop@16_start

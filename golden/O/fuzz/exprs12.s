@@ -20,8 +20,6 @@ __local_check__fail_1	EQU	$8F
 __local_check__fail_0	EQU	$90
 __local_check__0	EQU	$91
 __local_check__1	EQU	$92
-__local_check__2	EQU	$93
-__local_check__3	EQU	$94
 __local_check__4	EQU	$95
 __local_check__5	EQU	$96
 __local_check__6	EQU	$97
@@ -35,7 +33,7 @@ __local_check__v0_0	EQU	$9A
 ; call main -> check
 ; item check section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; runtime hargs_size=32 hargs_need=20
+; runtime hargs_size=32 hargs_need=9
 ; @zp-link-meta-end
 
 check:
@@ -195,38 +193,12 @@ check:
 .if_end@8:
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STA   HARGS+3
    LDA   __zpabi_check__v4_0
-   STA   HARGS+4
-   LDA   __zpabi_check__v4_1
-   STA   HARGS+5
-   LDA   __zpabi_check__v4_2
-   STA   HARGS+6
-   LDA   __zpabi_check__v4_3
-   STA   HARGS+7
-   JSR   mul32
-   LDA   HARGS+9
-   STA   __local_check__3
-   LDA   HARGS+10
-   STA   __local_check__2
-   LDA   HARGS+11
-   STA   __local_check__1
-   LDA   HARGS+8
+   STA   HARGS+1
+   JSR   mul8
+   LDA   HARGS+2
    CLC
    ADC   __local_check__v2
-   BCC   .carry_inc@0
-   INC   __local_check__3
-   BNE   .carry_inc@0
-   INC   __local_check__2
-   BNE   .carry_inc@0
-   INC   __local_check__1
-.carry_inc@0:
-   ORA   __local_check__3
-   ORA   __local_check__2
-   ORA   __local_check__1
    BNE   .if_end@11
    LDA   __local_check__v0_0
    EOR   #$FF

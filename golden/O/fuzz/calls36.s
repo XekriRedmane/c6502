@@ -85,11 +85,11 @@ __local_ssum__s_1	EQU	$AF
 ; item ssum section=.text local=false zero=false
 ; item sfwd section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
+; item f4@tail0 section=.text local=true zero=false
 ; item f3 section=.text local=false zero=false
 ; item f3@run0 section=.text local=true zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
-; item f1@tail0 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
@@ -153,25 +153,12 @@ sfwd:
 f4:
    SUBROUTINE
 
-   LDA   __zpabi_f4__p2_0
-   ORA   __zpabi_f4__p2_1
-   ORA   __zpabi_f4__p2_2
-   ORA   __zpabi_f4__p2_3
-   BEQ   .and_false@0
-   TYA
-   BNE   .and_end@1
-.and_false@0:
-.and_end@1:
-   LDA   __zpabi_f4__p0_0
-   ORA   __zpabi_f4__p0_1
-   ORA   __zpabi_f4__p0_2
-   ORA   __zpabi_f4__p0_3
-   BNE   .or_true@2
-   LDA   __zpabi_f4__p2_0
-   BEQ   .or_end@3
-.or_true@2:
-.or_end@3:
    STY   HARGS+8
+   JMP   f4@tail0
+
+f4@tail0:
+   SUBROUTINE
+
    LDA   #$00
    STA   HARGS+9
    LDY   #$00
@@ -518,11 +505,6 @@ f1:
    STA   HARGS+10
    STA   HARGS+11
    LDA   __local_f1__p0_0
-   JMP   f1@tail0
-
-f1@tail0:
-   SUBROUTINE
-
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
@@ -714,21 +696,12 @@ f0:
    ORA   HARGS+5
    BNE   .or_true@8
    LDA   #$00
-   STA   __local_f0__1
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
-   STA   __local_f0__1
-   LDA   #$00
 .or_end@9:
-   ORA   #$00
-   BPL   .sx_done@49
-   LDA   #$FF
-.sx_done@49:
-   STA   HARGS+10
-   STA   HARGS+11
-   LDA   __local_f0__1
-   JMP   f1@tail0
+   STA   HARGS+8
+   JMP   f4@tail0
 
 main:
    SUBROUTINE
@@ -736,12 +709,12 @@ main:
    LDA   #$75
    JSR   f0
    LDA   g0
-   BMI   .sx_neg@50
+   BMI   .sx_neg@48
    LDA   #$00
-   BEQ   .sx_done@51
-.sx_neg@50:
+   BEQ   .sx_done@49
+.sx_neg@48:
    LDA   #$FF
-.sx_done@51:
+.sx_done@49:
    STA   __local_main__2
    STA   __local_main__1
    STA   __local_main__0

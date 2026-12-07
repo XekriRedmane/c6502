@@ -33,7 +33,7 @@ __local_mix__2	EQU	$96
 
 ; @zp-link-meta-begin
 ; def f16 params=__zpabi_f16__p17_0,__zpabi_f16__p17_1 locals=__local_f16__0,__local_f16__1,__local_f16__2,__local_f16__3,__local_f16__4,__local_f16__l18,__local_f16__l19,__local_f16__6,__local_f16__7 indirect=false in_cycle=false param_regs=A,X
-; def f9 params=__zpabi_f9__p10,__zpabi_f9__p11,__zpabi_f9__p12,__zpabi_f9__pp13_0,__zpabi_f9__pp13_1 locals=__local_f9__0,__local_f9__1,__local_f9__2,__local_f9__p12 indirect=false in_cycle=false param_regs=A,X,Y,,
+; def f9 params=__zpabi_f9__p10,__zpabi_f9__p11,__zpabi_f9__p12,__zpabi_f9__pp13_0,__zpabi_f9__pp13_1 locals=__local_f9__0,__local_f9__1,__local_f9__p12 indirect=false in_cycle=false param_regs=A,X,Y,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
@@ -209,9 +209,9 @@ f9:
 .case@1:
    LDA   #$01
    CMP   g2
-   BEQ   .cmp_true@4
+   BEQ   .cmp_true@2
    LDA   #$00
-.cmp_true@4:
+.cmp_true@2:
    STA   gs6+1
    LDA   #$00
    STA   gs6+2
@@ -255,7 +255,6 @@ f16:
    CPX   #$02
    BCC   .f16@reach@0
 .loop@6_break:
-   LDA   z3
    INC   z3
    BNE   .inc_done@0
    INC   z3+1
@@ -264,9 +263,6 @@ f16:
    BNE   .inc_done@0
    INC   z3+3
 .inc_done@0:
-   AND   #$02
-   AND   #$07
-   CMP   #$05
    LDX   #$00
    LDA   #$02
    RTS

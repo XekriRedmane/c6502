@@ -873,16 +873,14 @@ test_subtract_complex_expressions:
    LDX   #>@43.arr
    LDA   #<@43.arr
    JSR   get_elem1_ptr
-   STA   __local_test_subtract_complex_expressions__2
-   STX   __local_test_subtract_complex_expressions__4
    JMP   .cond_end@25
 .cond_else@24:
    LDX   #>@43.arr
    LDA   #<@43.arr
    JSR   get_elem2_ptr
+.cond_end@25:
    STA   __local_test_subtract_complex_expressions__2
    STX   __local_test_subtract_complex_expressions__4
-.cond_end@25:
    LDA   @42.four
    STA   HARGS
    LDA   @42.four+1

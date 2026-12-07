@@ -340,12 +340,11 @@ f3:
    CMP   g0
    BNE   .or_true@1
    LDA   #$00
-   STA   __local_f3__7
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
-   STA   __local_f3__7
 .or_end@2:
+   STA   __local_f3__7
    LDY   #$03
    LDA   (FP),Y
    STA   DPTR
@@ -1312,13 +1311,12 @@ f0:
    LDA   #$01
    STA   $C6
    LDA   #$00
-   STA   $C5
    BEQ   .and_end@6
 .and_false@5:
    LDA   #$00
    STA   $C6
-   STA   $C5
 .and_end@6:
+   STA   $C5
    LDY   #$10
    LDA   (FP),Y
    BMI   .sx_neg@40

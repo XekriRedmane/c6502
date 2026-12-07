@@ -327,7 +327,7 @@ f14:
    STA   z5
    STA   gs8+9
    LDY   #$00
-   BEQ   .loop@0_continue
+   BEQ   .sink@0
 .f14@rot@0:
    LDA   #$00
    LDX   #$00
@@ -359,11 +359,11 @@ f14:
 .cond_end@3:
    LDY   #$00
    STA   (__zpabi_f14__pp17_0),Y
-   LDY   __local_f14__8
    BCC   .loop@0_continue
 .if_else@1:
-   LDY   __local_f14__8
 .loop@0_continue:
+   LDY   __local_f14__8
+.sink@0:
    TYA
    CLC
    ADC   #$01

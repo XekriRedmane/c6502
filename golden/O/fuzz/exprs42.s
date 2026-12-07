@@ -37,14 +37,13 @@ check:
    BNE   .check@ssa_block@1
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@0
 .check@ssa_block@1:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@0:
+   STA   __local_check__fail_1
    SEC
    SBC   __local_check__v2
    STA   HARGS
@@ -138,12 +137,11 @@ check:
    LDA   __zpabi_check__v3
    BEQ   .and_false@5
    LDA   #$02
-   STA   __local_check__3
    BNE   .and_end@6
 .and_false@5:
    LDA   #$01
-   STA   __local_check__3
 .and_end@6:
+   STA   __local_check__3
    LDA   __zpabi_check__v1_0
    STA   __local_check__0
    LDA   __zpabi_check__v1_1
@@ -160,12 +158,11 @@ check:
    ORA   __local_check__1
    BEQ   .and_false@7
    LDA   #$01
-   STA   __local_check__1
    BNE   .and_end@8
 .and_false@7:
    LDA   #$00
-   STA   __local_check__1
 .and_end@8:
+   STA   __local_check__1
    LDA   __local_check__3
    AND   __local_check__1
    LDY   #$00

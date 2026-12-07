@@ -32,14 +32,12 @@ check:
    CMP   #$FF
    BNE   .check@ssa_block@1
    LDA   #$00
-   STA   __local_check__fail
-   LDX   #$00
    BEQ   .if_end@0
 .check@ssa_block@1:
    LDA   #$01
+.if_end@0:
    STA   __local_check__fail
    LDX   #$00
-.if_end@0:
    CPY   #$01
    BEQ   .if_end@4
    ORA   #$04

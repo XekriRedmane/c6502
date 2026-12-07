@@ -136,12 +136,11 @@ f3:
    JSR   f3@run0
    BNE   .or_true@0
    LDA   #$00
-   STA   __local_f3__p0_0
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
-   STA   __local_f3__p0_0
 .or_end@1:
+   STA   __local_f3__p0_0
    LDA   __local_f3__l0_1
    SEC
    SBC   __local_f3__p0_0

@@ -87,15 +87,13 @@ target:
    BEQ   .if_else@1
    JSR   target@run0
    LDA   #$14
-   STA   @4.y
-   STA   @3.x
    BNE   .if_end@0
 .if_else@1:
    JSR   target@run0
    LDA   #$64
+.if_end@0:
    STA   @4.y
    STA   @3.x
-.if_end@0:
    STA   __zpabi_callee__a_0
    STA   __zpabi_callee__b_0
    LDA   @3.x+1

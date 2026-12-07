@@ -711,9 +711,9 @@ main:
    SBC   __zpabi_mix__v_0
    AND   #$07
    CMP   #$01
-   BEQ   .switch@5_break
+   BEQ   .sink@0
    CMP   #$02
-   BEQ   .switch@5_break
+   BEQ   .sink@0
    CMP   #$05
    BEQ   .case@8
    CMP   #$06
@@ -729,7 +729,7 @@ main:
    LDX   #$00
    LDA   #$7F
    JSR   f11
-   JMP   .switch@5_break
+   JMP   .sink@0
 .case@9:
    LDA   g3
    ASL
@@ -743,7 +743,6 @@ main:
    LSR
    LDA   #$00
    ROR
-   STA   z4
    JMP   .switch@5_break
 .default@10:
    LDA   #$F5
@@ -754,8 +753,9 @@ main:
    ASL
    ASL
    ASL
-   STA   z4
 .switch@5_break:
+   STA   z4
+.sink@0:
    LDY   #$00
    LDA   (gp9),Y
    ORA   #$05

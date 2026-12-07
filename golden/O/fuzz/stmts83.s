@@ -218,11 +218,9 @@ f8:
    BEQ   .if_end@0
    TYA
    BMI   .thread@0
-   LDA   #$00
-   BEQ   .vthread@0
 .thread@0:
-   LDA   #$00
 .vthread@0:
+   LDA   #$00
    STA   ga5+3
 .if_end@0:
    LDA   #$FF

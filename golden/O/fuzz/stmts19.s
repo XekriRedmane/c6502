@@ -528,7 +528,6 @@ f17:
    LDA   #$7F
    STA   __local_f17__3
    LDA   #$00
-   STA   __local_f17__2
    BEQ   .cond_end@3
 .cond_else@2:
    LDY   #$00
@@ -540,8 +539,8 @@ f17:
 .sx_neg@27:
    LDA   #$FF
 .sx_done@28:
-   STA   __local_f17__2
 .cond_end@3:
+   STA   __local_f17__2
    LDA   __local_f17__w20
    AND   #$03
    ASL

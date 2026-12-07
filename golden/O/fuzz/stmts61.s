@@ -257,14 +257,12 @@ f9:
    STA   g3
    BEQ   .cond_else@0
    LDA   g1
-   STA   __local_f9__l11
-   LDA   #$00
-   BEQ   .vthread@0
+   JMP   .vthread@0
 .cond_else@0:
    LDA   z5
+.vthread@0:
    STA   __local_f9__l11
    LDA   #$00
-.vthread@0:
    SEC
    SBC   __local_f9__l11
    AND   #$07
@@ -328,12 +326,11 @@ main:
    ORA   g2+1
    BEQ   .and_false@5
    LDA   #$01
-   STA   __local_main__0
    BNE   .and_end@6
 .and_false@5:
    LDA   #$00
-   STA   __local_main__0
 .and_end@6:
+   STA   __local_main__0
    LDA   __local_main__2
    CMP   __local_main__0
    LDA   __local_main__1

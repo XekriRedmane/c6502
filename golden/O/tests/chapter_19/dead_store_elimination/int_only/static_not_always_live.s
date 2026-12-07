@@ -38,20 +38,16 @@ target:
    LDA   __local_target__counter_0
    CLC
    ADC   #$01
-   STA   i
-   LDA   __local_target__counter_1
-   ADC   #$00
-   STA   i+1
    JMP   .if_end@0
 .if_else@1:
    LDA   __local_target__counter_0
    CLC
    ADC   #$02
+.if_end@0:
    STA   i
    LDA   __local_target__counter_1
    ADC   #$00
    STA   i+1
-.if_end@0:
    LDA   #$14
    CMP   __local_target__counter_0
    LDA   #$00

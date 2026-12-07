@@ -50,14 +50,12 @@ check:
    CMP   #$01
    BNE   .jcmp_skip@0
    LDA   #$00
-   STA   __local_check__fail
-   LDY   #$00
    BEQ   .if_end@0
 .jcmp_skip@0:
    LDA   #$01
+.if_end@0:
    STA   __local_check__fail
    LDY   #$00
-.if_end@0:
    LDA   __local_check__v0_0
    ORA   __local_check__v0_1
    BEQ   .if_end@3

@@ -421,17 +421,12 @@ main:
    STA   __local_main__2
    JSR   f7@run3
    BEQ   .cond_else@1
-   LDA   __local_main__l17
-   STA   __local_main__1
-   LDA   __local_main__5
-   STA   __local_main__0
-   JMP   .cond_end@2
 .cond_else@1:
+.cond_end@2:
    LDA   __local_main__l17
    STA   __local_main__1
    LDA   __local_main__5
    STA   __local_main__0
-.cond_end@2:
    LDA   __local_main__3
    AND   __local_main__1
    STA   __zpabi_mix__v_0

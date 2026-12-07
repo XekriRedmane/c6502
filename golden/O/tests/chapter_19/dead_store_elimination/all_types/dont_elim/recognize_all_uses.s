@@ -163,13 +163,12 @@ test_sign_extend:
    ORA   __local_test_sign_extend__arg_1
    BNE   .test_sign_extend@ssa_block@1
    LDA   __zpabi_test_sign_extend__arg_1
-   STA   __local_test_sign_extend__arg_1
    JMP   .if_end@0
 .test_sign_extend@ssa_block@1:
    LDA   #$FF
    STA   __zpabi_test_sign_extend__arg_0
-   STA   __local_test_sign_extend__arg_1
 .if_end@0:
+   STA   __local_test_sign_extend__arg_1
    ORA   #$00
    BMI   .sx_neg@0
    LDA   #$00
@@ -224,8 +223,8 @@ test_double_to_int:
    LDA   #$6C
    STA   HARGS+6
    LDA   #$40
-   STA   HARGS+7
 .if_end@2:
+   STA   HARGS+7
    JSR   d2i
    LDA   HARGS+8
    LDX   HARGS+9
@@ -246,7 +245,6 @@ test_double_to_int:
    LDA   __zpabi_test_double_to_int__arg_6
    STA   HARGS+6
    LDA   __zpabi_test_double_to_int__arg_7
-   STA   HARGS+7
    JMP   .if_end@2
 
 test_int_to_double:
@@ -262,8 +260,8 @@ test_int_to_double:
    LDA   #$07
    STA   HARGS+2
    LDA   #$00
-   STA   HARGS+3
 .if_end@3:
+   STA   HARGS+3
    JSR   l2d
    LDA   HARGS+4
    STA   HARGS+16
@@ -290,7 +288,6 @@ test_int_to_double:
    LDA   __zpabi_test_int_to_double__arg_2
    STA   HARGS+2
    LDA   __zpabi_test_int_to_double__arg_3
-   STA   HARGS+3
    JMP   .if_end@3
 
 test_double_to_uint:
@@ -310,8 +307,8 @@ test_double_to_uint:
    LDA   #$B9
    STA   HARGS+6
    LDA   #$43
-   STA   HARGS+7
 .if_end@4:
+   STA   HARGS+7
    JMP   d2ul
 .test_double_to_uint@asm_ssa_split@0:
    LDA   __zpabi_test_double_to_uint__arg_0
@@ -329,8 +326,7 @@ test_double_to_uint:
    LDA   __zpabi_test_double_to_uint__arg_6
    STA   HARGS+6
    LDA   __zpabi_test_double_to_uint__arg_7
-   STA   HARGS+7
-   JMP   d2ul
+   JMP   .if_end@4
 
 test_uint_to_double:
    SUBROUTINE

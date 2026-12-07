@@ -414,12 +414,11 @@ f0:
    ORA   __local_f0__p0_0
    BEQ   .and_false@2
    LDA   #$01
-   STA   __local_f0__p0_0
    BNE   .and_end@3
 .and_false@2:
    LDA   #$00
-   STA   __local_f0__p0_0
 .and_end@3:
+   STA   __local_f0__p0_0
    LDA   __zpabi_f0__p1_0
    ORA   __zpabi_f0__p2_0
    STA   __local_f0__r_1

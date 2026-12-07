@@ -21,6 +21,7 @@
 #include "passes/copy_through_index.h"
 #include "passes/counter_to_index_reg.h"
 #include "passes/dual_index_promotion.h"
+#include "passes/join_sink.h"
 #include "passes/jump_table.h"
 #include "passes/long_branches.h"
 #include "passes/loop_counter_to_x.h"
@@ -111,6 +112,8 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
     }
     out.new_functions.push_back(NewFunction{.name = s.name, .owner = s.owner, .merge = true});
   }
+  pass_order::ran("join_sink");
+  prog = apply_join_sink(std::move(prog));
   pass_order::ran("reach_layout");
   prog = apply_reach_layout(std::move(prog));
   pass_order::ran("long_branches");

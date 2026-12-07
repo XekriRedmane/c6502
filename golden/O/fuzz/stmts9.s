@@ -67,8 +67,8 @@ __local_mix__3	EQU	$A7
 ; call main -> mix
 ; item mix section=.text local=false zero=false
 ; item fin0 section=.text local=false zero=false
-; item fin0@run3 section=.text local=true zero=false
 ; item fin0@run2 section=.text local=true zero=false
+; item fin0@run1 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin0@tail0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
@@ -77,7 +77,6 @@ __local_mix__3	EQU	$A7
 ; item f13 section=.text local=false zero=false
 ; item f21 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false
 ; item acc section=.bss local=false zero=true
 ; item g3 section=.data local=false zero=false
 ; item ga4 section=.data local=false zero=false
@@ -127,7 +126,7 @@ fin0:
    LDA   g2+2
    STA   __zpabi_mix__v_2
    LDA   g2+3
-   JSR   fin0@run2
+   JSR   fin0@run1
    LDA   g3+1
    BMI   .sx_neg@0
    LDA   #$00
@@ -143,10 +142,10 @@ fin0:
    STA   __zpabi_mix__v_1
    JSR   mix
    LDA   ga4
-   JSR   fin0@run3
+   JSR   fin0@run2
    JMP   fin0@tail0
 
-fin0@run3:
+fin0@run2:
    SUBROUTINE
 
    STA   __zpabi_mix__v_0
@@ -155,7 +154,7 @@ fin0@run3:
    STA   __zpabi_mix__v_2
    RTS
 
-fin0@run2:
+fin0@run1:
    SUBROUTINE
 
    STA   __zpabi_mix__v_3
@@ -164,7 +163,7 @@ fin0@run2:
 fin0@run0:
    SUBROUTINE
 
-   JSR   fin0@run3
+   JSR   fin0@run2
    STA   __zpabi_mix__v_3
    JMP   mix
 
@@ -252,7 +251,7 @@ f8:
    STA   __zpabi_mix__v_2
    LDA   gs5+8
    EOR   #$FF
-   JSR   fin0@run2
+   JSR   fin0@run1
    LDY   #$00
    LDA   (gp7),Y
    CLC
@@ -367,7 +366,7 @@ f13:
    STA   __zpabi_mix__v_2
    LDA   __local_f13__4
    AND   __local_f13__0
-   JSR   fin0@run2
+   JSR   fin0@run1
    LDX   #>__local_f13__l20
    LDA   #<__local_f13__l20
    JSR   f8
@@ -468,7 +467,6 @@ main:
    LDA   #$01
    STA   HARGS+2
    TXA
-   JSR   main@run1
    JMP   .cond_end@8
 .cond_else@7:
    LDX   g1
@@ -477,8 +475,12 @@ main:
    LDA   #$FF
 .sx_done@7:
    STA   HARGS+2
-   JSR   main@run1
 .cond_end@8:
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    STX   HARGS
    LDA   #$06
    STA   HARGS+8
@@ -696,16 +698,6 @@ main:
 .lb_skip@1:
    LDA   #$00
    JMP   .sx_done@18
-
-main@run1:
-   SUBROUTINE
-
-   STA   HARGS+3
-   STA   HARGS+4
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   RTS
 
 acc:
    DS.B  2

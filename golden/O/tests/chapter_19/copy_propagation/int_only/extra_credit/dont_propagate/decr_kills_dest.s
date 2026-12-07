@@ -26,32 +26,29 @@ target:
    ORA   __local_target__z_1
    BNE   .target@ssa_block@1
    LDA   #$03
-   STA   __local_target__w
    BNE   .if_end@0
 .target@ssa_block@1:
    LDA   #$04
-   STA   __local_target__w
 .if_end@0:
+   STA   __local_target__w
    LDA   __local_target__z_0
    ORA   __local_target__z_1
    BNE   .target@ssa_block@2
    LDA   #$0A
-   STA   __local_target__x
    BNE   .if_end@1
 .target@ssa_block@2:
    LDA   #$09
-   STA   __local_target__x
 .if_end@1:
+   STA   __local_target__x
    LDA   __local_target__z_0
    ORA   __local_target__z_1
    BNE   .target@ssa_block@3
    LDA   #$F4
-   STA   __local_target__y_0
    BNE   .if_end@2
 .target@ssa_block@3:
    LDA   #$F5
-   STA   __local_target__y_0
 .if_end@2:
+   STA   __local_target__y_0
    LDA   __local_target__z_0
    ORA   __local_target__z_1
    BEQ   .target@asm_ssa_split@3
@@ -81,12 +78,11 @@ target:
    RTS
 .target@asm_ssa_split@3:
    LDA   #$9C
-   STA   __local_target__z_0
    BNE   .if_else@5
 .target@asm_ssa_split@4:
    LDA   #$9B
-   STA   __local_target__z_0
 .if_else@5:
+   STA   __local_target__z_0
    LDA   __local_target__w
    CMP   #$03
    BNE   .if_end@19

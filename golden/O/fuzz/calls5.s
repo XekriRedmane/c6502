@@ -257,12 +257,11 @@ f2:
    ORA   __local_f2__l1_3
    BEQ   .and_false@2
    LDA   #$01
-   STA   __local_f2__1
    BNE   .and_end@3
 .and_false@2:
    LDA   #$00
-   STA   __local_f2__1
 .and_end@3:
+   STA   __local_f2__1
    LDA   #<__local_f2__box4
    STA   __zpabi_f4__pp_0
    LDA   #>__local_f2__box4

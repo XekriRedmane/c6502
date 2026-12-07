@@ -590,12 +590,11 @@ main:
    LDA   g2
    BEQ   .and_false@8
    LDA   #$01
-   STA   __local_main__0
    BNE   .and_end@9
 .and_false@8:
    LDA   #$00
-   STA   __local_main__0
 .and_end@9:
+   STA   __local_main__0
    LDY   #$00
    LDA   (gp8),Y
    TAX

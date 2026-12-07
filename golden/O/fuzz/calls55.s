@@ -479,13 +479,12 @@ f1:
    LDA   #$01
    STA   $81
    LDA   #$00
-   STA   $80
    BEQ   .and_end@2
 .and_false@1:
    LDA   #$00
    STA   $81
-   STA   $80
 .and_end@2:
+   STA   $80
    SEC
    LDA   SSP
    SBC   #$04
@@ -699,14 +698,13 @@ f0:
    BNE   .or_true@3
    LDA   #$00
    STA   $CB
-   STA   $CA
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
    STA   $CB
    LDA   #$00
-   STA   $CA
 .or_end@4:
+   STA   $CA
    ORA   #$00
    BPL   .sx_done@17
    LDA   #$FF

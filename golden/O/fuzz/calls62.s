@@ -277,12 +277,11 @@ f3:
    LDA   $C4
    BNE   .or_true@3
    LDA   #$00
-   STA   $83
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
-   STA   $83
 .or_end@4:
+   STA   $83
    LDA   $C3
    CLC
    ADC   $81
@@ -584,13 +583,12 @@ f1:
    LDA   #$01
    STA   $83
    LDA   #$00
-   STA   $82
    BEQ   .i0_and_end@6
 .i0_and_false@5:
    LDA   #$00
    STA   $83
-   STA   $82
 .i0_and_end@6:
+   STA   $82
    LDA   $86
    ORA   $81
    ORA   $80
@@ -598,12 +596,11 @@ f1:
    LDA   $87
    BEQ   .i0_and_false@7
    LDA   #$01
-   STA   $81
    BNE   .i0_and_end@8
 .i0_and_false@7:
    LDA   #$00
-   STA   $81
 .i0_and_end@8:
+   STA   $81
    LDA   $83
    CMP   $81
    LDA   #$00

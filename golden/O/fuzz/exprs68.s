@@ -99,14 +99,13 @@ check:
    BNE   .jcmp_skip@4
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@2
 .jcmp_skip@4:
    LDA   #$04
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@2:
+   STA   __local_check__fail_1
    LDA   __zpabi_check__v3_0
    STA   __local_check__v2
    LDA   __zpabi_check__v3_1

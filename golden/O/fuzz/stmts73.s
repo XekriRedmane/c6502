@@ -748,8 +748,8 @@ main:
    AND   #$03
    STA   __local_main__l22
    LDA   #$00
-   STA   __local_main__w24
 .loop@12_continue:
+   STA   __local_main__w24
    CLC
    ADC   #$01
    STA   __local_main__6
@@ -831,7 +831,6 @@ main:
 .cond_end@3:
    STA   g2+1
    LDA   __local_main__6
-   STA   __local_main__w24
    JMP   .loop@12_continue
 
 main@run6:

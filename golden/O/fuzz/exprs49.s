@@ -75,17 +75,15 @@ check:
    BEQ   .check@asm_ssa_block@4
 .xjump@0:
    LDA   #$00
-   STA   __local_check__fail
-   LDY   #$00
    BEQ   .if_end@2
 .check@asm_ssa_block@4:
    LDA   HARGS
    CMP   __local_check__fail
    BNE   .xjump@0
    LDA   #$01
+.if_end@2:
    STA   __local_check__fail
    LDY   #$00
-.if_end@2:
    LDA   v2
    STA   __local_check__0
    BMI   .sx_neg@4

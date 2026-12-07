@@ -51,7 +51,6 @@ check:
 .vthread@0:
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@0
 .check@asm_ssa_block@3:
    BNE   .vthread@0
@@ -61,8 +60,8 @@ check:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@0:
+   STA   __local_check__fail_1
    LDA   #$FF
    CLC
    SBC   __zpabi_check__v4_0

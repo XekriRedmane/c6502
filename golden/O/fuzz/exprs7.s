@@ -46,14 +46,13 @@ check:
    BEQ   .check@ssa_block@1
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@0
 .check@ssa_block@1:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@0:
+   STA   __local_check__fail_1
    LDA   __zpabi_check__v1_1
    BNE   .jcmp_skip@0
    LDA   __zpabi_check__v1_0
@@ -318,14 +317,13 @@ check:
    BNE   .or_true@8
    LDA   #$00
    STA   __local_check__7
-   STA   __local_check__6
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
    STA   __local_check__7
    LDA   #$00
-   STA   __local_check__6
 .or_end@9:
+   STA   __local_check__6
    ORA   #$00
    BPL   .sx_done@26
    LDA   #$FF

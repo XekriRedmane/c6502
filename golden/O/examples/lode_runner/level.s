@@ -362,9 +362,7 @@ load_level:
    LDA   (__local_load_level__sprite),Y
    STA   __local_load_level__sprite
    LDA   VERBATIM
-   BNE   .lb_skip@2
-   JMP   .i0_if_end@0
-.lb_skip@2:
+   BEQ   .lb_skip@0
    LDA   __local_load_level__sprite
    CMP   #$06
    BEQ   .i0_case@3
@@ -391,7 +389,8 @@ load_level:
    BCC   .i0_draw_level_page2@remove
 .i0_case@4:
    INC   GOLD_COUNT
-   JMP   .i0_switch@2_break
+.lb_skip@0:
+   JMP   .sink@0
 .i0_case@5:
    LDA   GUARD_COUNT
    CMP   #$05
@@ -417,7 +416,7 @@ load_level:
    STA   __local_load_level__0
    LDA   #$00
    STA   (__local_load_level__dst),Y
-   BEQ   .i0_switch@2_break
+   BEQ   .sink@0
 .i0_case@6:
    LDA   PLAYER_COL
    BPL   .i0_draw_level_page2@remove
@@ -431,7 +430,6 @@ load_level:
    BNE   .xjump@0
 .i0_case@7:
    LDA   #$01
-   STA   __local_load_level__sprite
    BNE   .i0_switch@2_break
 .i0_draw_level_page2@remove:
    LDX   GAME_ROWNUM
@@ -448,21 +446,22 @@ load_level:
    STA   __local_load_level__dst
    LDA   #$00
    STA   (__local_load_level__sprite),Y
-   STA   __local_load_level__sprite
 .i0_switch@2_break:
 .i0_if_end@0:
+   STA   __local_load_level__sprite
+.sink@0:
    LDA   __local_load_level__sprite
 .vthread@0:
    JSR   draw_sprite_page2
    DEC   GAME_COLNUM
    LDA   GAME_COLNUM
-   BMI   .lb_skip@1
+   BMI   .lb_skip@2
    JMP   .i0_loop@1_start
-.lb_skip@1:
+.lb_skip@2:
    DEC   GAME_ROWNUM
-   BMI   .lb_skip@0
+   BMI   .lb_skip@1
    JMP   .i0_loop@0_start
-.lb_skip@0:
+.lb_skip@1:
    LDA   VERBATIM
    BNE   .i0_if_end@4
    LDA   #<HGR2

@@ -543,7 +543,6 @@ find_entity_at_pos:
    STA   LOCATION_ID
    LDY   #$02
    LDA   (CHAR_PTR),Y
-   TAX
    JMP   .loop@0_start
 .find_entity_at_pos@rot@0:
    JSR   get_mob_data
@@ -561,8 +560,8 @@ find_entity_at_pos:
 .if_end@0:
    LDY   #$02
    LDA   (__local_find_entity_at_pos__ev),Y
-   TAX
 .loop@0_start:
+   TAX
    TXA
    BNE   .find_entity_at_pos@rot@0
    LDY   #$06

@@ -486,12 +486,11 @@ f3:
    LDA   $88
    BEQ   .and_false@2
    LDA   #$01
-   STA   $80
    BNE   .and_end@3
 .and_false@2:
    LDA   #$00
-   STA   $80
 .and_end@3:
+   STA   $80
    SEC
    LDA   SSP
    SBC   #$0A
@@ -752,12 +751,11 @@ f1:
    BNE   .and_false@4
    BEQ   .and_false@4
    LDA   #$01
-   STA   $C9
    BNE   .and_end@5
 .and_false@4:
    LDA   #$00
-   STA   $C9
 .and_end@5:
+   STA   $C9
    ORA   #$00
    BMI   .sx_neg@21
    LDA   #$00
@@ -778,14 +776,13 @@ f1:
    BNE   .or_true@6
    LDA   #$00
    STA   $C7
-   STA   $C6
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01
    STA   $C7
    LDA   #$00
-   STA   $C6
 .or_end@7:
+   STA   $C6
    LDA   g0
    STA   $80
    LDA   $C7

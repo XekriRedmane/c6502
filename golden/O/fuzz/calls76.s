@@ -1004,7 +1004,6 @@ f1:
    EOR   #$01
    SEC
    SBC   #$01
-   STA   $87
    JMP   .if_end@8
 .if_else@9:
    LDA   $C4
@@ -1020,8 +1019,8 @@ f1:
    STA   $89
    LDY   #$00
    STY   $88
-   STA   $87
 .if_end@8:
+   STA   $87
    LDA   g0
    CLC
    ADC   $8D

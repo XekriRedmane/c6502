@@ -30,14 +30,12 @@ f:
 .jcmp_novf@0:
    BMI   .f@ssa_block@1
    LDA   #$4C
-   STA   __local_f__x
-   LDX   #$00
-   BEQ   .if_end@0
+   BNE   .if_end@0
 .f@ssa_block@1:
    LDA   #$4D
+.if_end@0:
    STA   __local_f__x
    LDX   #$00
-.if_end@0:
    LDA   __local_f__arg_0
    ORA   __local_f__arg_1
    BEQ   .if_end@1

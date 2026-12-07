@@ -408,13 +408,12 @@ f18:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   STA   __local_f18__2
    JMP   .cond_end@9
 .cond_else@8:
    LDA   #$00
    STA   __local_f18__p20
-   STA   __local_f18__2
 .cond_end@9:
+   STA   __local_f18__2
    LDA   HARGS+16
    BMI   .sx_neg@4
    LDA   #$00
@@ -571,7 +570,6 @@ main:
    LDA   #$63
    STA   __zpabi_mix__v_2
    LDA   #$0D
-   STA   __zpabi_mix__v_3
    JMP   .if_end@10
 .cmp_true@8:
    LDA   #$01
@@ -629,8 +627,8 @@ main:
    LDA   #$F1
    STA   __zpabi_mix__v_2
    LDA   #$42
-   STA   __zpabi_mix__v_3
 .if_end@10:
+   STA   __zpabi_mix__v_3
    LDY   #$00
    LDA   (gp7),Y
    STA   __local_main__0

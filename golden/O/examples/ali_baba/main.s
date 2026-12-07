@@ -568,13 +568,12 @@ toggle_sound:
    LDA   #$CE
    STA   S_SOUND_IS_ON+11
    LDA   #$A0
-   STA   S_SOUND_IS_ON+12
    BNE   .if_end@13
 .if_else@14:
    LDA   #$C6
    STA   S_SOUND_IS_ON+11
-   STA   S_SOUND_IS_ON+12
 .if_end@13:
+   STA   S_SOUND_IS_ON+12
    LDA   #$16
    RTS
 

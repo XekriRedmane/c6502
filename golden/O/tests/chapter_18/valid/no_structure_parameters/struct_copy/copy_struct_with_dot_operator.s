@@ -196,7 +196,6 @@ test_copy_from_conditional:
    LDA   #$3E
    STA   __local_test_copy_from_conditional__small_struct_3
    LDA   #$3F
-   STA   __local_test_copy_from_conditional__small_struct_4
    BNE   .cond_end@55
 .cond_else@54:
    LDA   #$00
@@ -208,8 +207,8 @@ test_copy_from_conditional:
    LDA   #$03
    STA   __local_test_copy_from_conditional__small_struct_3
    LDA   #$04
-   STA   __local_test_copy_from_conditional__small_struct_4
 .cond_end@55:
+   STA   __local_test_copy_from_conditional__small_struct_4
    LDA   __local_test_copy_from_conditional__small_struct_0
    BNE   .test_copy_from_conditional@jthread@3
    LDA   __local_test_copy_from_conditional__small_struct_1
@@ -239,7 +238,6 @@ test_copy_from_conditional:
    LDA   #$3E
    STA   __local_test_copy_from_conditional__small_struct_3
    LDA   #$3F
-   STA   __local_test_copy_from_conditional__small_struct_4
    BNE   .cond_end@66
 .cond_else@65:
    LDA   #$00
@@ -251,8 +249,8 @@ test_copy_from_conditional:
    LDA   #$03
    STA   __local_test_copy_from_conditional__small_struct_3
    LDA   #$04
-   STA   __local_test_copy_from_conditional__small_struct_4
 .cond_end@66:
+   STA   __local_test_copy_from_conditional__small_struct_4
    LDA   __local_test_copy_from_conditional__small_struct_0
    CMP   #$7F
    BNE   .test_copy_from_conditional@jthread@7

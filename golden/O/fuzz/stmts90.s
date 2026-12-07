@@ -701,7 +701,6 @@ main:
    STA   __local_main__2
    LDA   #$00
    STA   __local_main__1
-   STA   __local_main__0
    BEQ   .cond_end@12
 .cond_else@11:
    LDA   __local_main__l32
@@ -711,8 +710,8 @@ main:
    LDA   __local_main__l32+2
    STA   __local_main__1
    LDA   __local_main__l32+3
-   STA   __local_main__0
 .cond_end@12:
+   STA   __local_main__0
    LDA   __local_main__l30
    ORA   __local_main__2
    ORA   __local_main__1

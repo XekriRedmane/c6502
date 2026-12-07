@@ -689,12 +689,11 @@ f1:
    LDA   $C7
    BEQ   .and_false@2
    LDA   #$01
-   STA   $80
    BNE   .and_end@3
 .and_false@2:
    LDA   #$00
-   STA   $80
 .and_end@3:
+   STA   $80
    SEC
    LDA   SSP
    SBC   #$10
@@ -884,12 +883,11 @@ f0:
    ORA   (FP),Y
    BEQ   .and_false@4
    LDA   #$01
-   STA   $C0
    BNE   .and_end@5
 .and_false@4:
    LDA   #$00
-   STA   $C0
 .and_end@5:
+   STA   $C0
    LDY   #$09
    LDA   (FP),Y
    CLC

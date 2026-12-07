@@ -1054,7 +1054,6 @@ apply_damage:
    CMP   #$15
    BCS   .apply_damage@ssa_block@6
    LDA   #$04
-   STA   __local_apply_damage__tune
    BNE   .if_end@39
 .apply_damage@ssa_block@6:
    LDY   #$0F
@@ -1062,8 +1061,8 @@ apply_damage:
    ORA   #$10
    STA   (__local_apply_damage__rec),Y
    LDA   #$05
-   STA   __local_apply_damage__tune
 .if_end@39:
+   STA   __local_apply_damage__tune
    LDX   __local_apply_damage__1
    LDA   __local_apply_damage__rec
    JSR   print_entity_name
@@ -1367,16 +1366,15 @@ resolve_attack:
    BEQ   .case@11
    CMP   #$03
    BEQ   .case@12
-   BNE   .switch@9_break
+   BNE   .sink@0
 .case@10:
    TXA
    CLC
    ADC   #$03
-   TAX
    JMP   .switch@9_break
 .case@11:
    DEX
-   JMP   .switch@9_break
+   JMP   .sink@0
 .if_end@69:
    JSR   auto_heal@run0
    LDX   #>S_MISSES
@@ -1393,8 +1391,9 @@ resolve_attack:
    TXA
    SEC
    SBC   #$03
-   TAX
 .switch@9_break:
+   TAX
+.sink@0:
    JSR   resolve_attack@run6
    BCS   .if_end@64
    TXA
@@ -1611,18 +1610,18 @@ map_value_to_string:
    LSR
    AND   #$03
    ORA   #$0C
-   TAX
    JMP   .if_end@84
 .if_else@85:
    CPX   #$08
-   BCC   .if_end@86
+   BCC   .sink@1
    TXA
    LSR
    AND   #$03
    ORA   #$08
-   TAX
 .if_end@86:
 .if_end@84:
+   TAX
+.sink@1:
    LDA   #<ATTACK_VERB_STRINGS
    STA   __local_map_value_to_string__verb
    LDA   #>ATTACK_VERB_STRINGS
@@ -2168,15 +2167,15 @@ handle_mob_encounter:
    STA   __local_handle_mob_encounter__courage
    BPL   .if_else@152
    LDA   #$04
-   STA   __local_handle_mob_encounter__courage
    BNE   .if_end@151
 .if_else@152:
    CMP   #$1D
-   BCC   .if_end@153
+   BCC   .sink@2
    LDA   #$1C
-   STA   __local_handle_mob_encounter__courage
 .if_end@153:
 .if_end@151:
+   STA   __local_handle_mob_encounter__courage
+.sink@2:
    ASL   __local_handle_mob_encounter__courage
    ASL   __local_handle_mob_encounter__courage
    LDA   __local_handle_mob_encounter__courage
@@ -2254,7 +2253,6 @@ modify_char_stats:
    STA   __local_modify_char_stats__gold_0
    LDA   __local_modify_char_stats__levels
    ADC   __zpabi_modify_char_stats__amount_1
-   STA   __local_modify_char_stats__gold_1
    JMP   .if_end@159
 .if_else@160:
    LDA   __local_modify_char_stats__0
@@ -2263,8 +2261,8 @@ modify_char_stats:
    STA   __local_modify_char_stats__gold_0
    LDA   __local_modify_char_stats__levels
    SBC   __zpabi_modify_char_stats__amount_1
-   STA   __local_modify_char_stats__gold_1
 .if_end@159:
+   STA   __local_modify_char_stats__gold_1
    LDY   #$0E
    STA   (__local_modify_char_stats__rec),Y
    LDA   __local_modify_char_stats__gold_0

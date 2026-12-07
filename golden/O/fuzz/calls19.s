@@ -303,13 +303,12 @@ f1:
    LDA   #$01
    STA   $81
    LDA   #$00
-   STA   $80
    BEQ   .and_end@2
 .and_false@1:
    LDA   #$00
    STA   $81
-   STA   $80
 .and_end@2:
+   STA   $80
    SEC
    LDA   SSP
    SBC   #$04

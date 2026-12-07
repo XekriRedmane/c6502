@@ -505,26 +505,24 @@ manhattan_distance:
    CMP   __local_manhattan_distance__1
    BCC   .cond_else@0
    SBC   __local_manhattan_distance__1
-   STA   __local_manhattan_distance__pos
    JMP   .cond_end@1
 .cond_else@0:
    LDA   __local_manhattan_distance__1
    SEC
    SBC   __local_manhattan_distance__pos
-   STA   __local_manhattan_distance__pos
 .cond_end@1:
+   STA   __local_manhattan_distance__pos
    TXA
    SEC
    SBC   __local_manhattan_distance__0
    BCC   .cond_else@2
-   STA   __local_manhattan_distance__from
    BCS   .cond_end@3
 .cond_else@2:
    LDA   __local_manhattan_distance__0
    SEC
    SBC   __local_manhattan_distance__from
-   STA   __local_manhattan_distance__from
 .cond_end@3:
+   STA   __local_manhattan_distance__from
    LDA   __local_manhattan_distance__pos
    CLC
    ADC   __local_manhattan_distance__from
@@ -739,12 +737,11 @@ npc_move_ai:
    CMP   #$04
    BNE   .cond_else@31
    LDA   #$0F
-   STA   __local_npc_move_ai__1
    BNE   .cond_end@32
 .cond_else@31:
    LDA   #$06
-   STA   __local_npc_move_ai__1
 .cond_end@32:
+   STA   __local_npc_move_ai__1
    LDA   #$05
    STA   __local_npc_move_ai__dir
    BNE   .loop@1_start
@@ -844,11 +841,9 @@ ai_choose_target:
    CMP   __local_ai_choose_target__mode
    BCC   .if_else@39
    JSR   find_nearest_event
-   STA   AI_TARGET_POS
    JMP   .if_end@36
 .if_else@39:
    LDA   #$00
-   STA   AI_TARGET_POS
    JMP   .if_end@36
 .if_else@37:
    CMP   #$03
@@ -881,15 +876,13 @@ ai_choose_target:
    BNE   .loop@3_start
    LDA   AI_TARGET_COL
    CMP   #$3C
-   BNE   .if_end@40
+   BNE   .sink@0
    LDA   EVENT_POS
-   STA   AI_TARGET_POS
    JMP   .if_end@40
 .if_else@41:
    CMP   #$04
    BNE   .if_else@46
    LDA   #$00
-   STA   AI_TARGET_POS
    BEQ   .if_end@45
 .if_else@46:
    JSR   first_group_member
@@ -921,10 +914,11 @@ ai_choose_target:
    STA   __local_ai_choose_target__mode
 .cond_end@50:
    LDA   __local_ai_choose_target__mode
-   STA   AI_TARGET_POS
 .if_end@45:
 .if_end@40:
 .if_end@36:
+   STA   AI_TARGET_POS
+.sink@0:
    LDA   AI_TARGET_POS
    JSR   pos_to_colrow
    STA   AI_TARGET_COL
@@ -1152,12 +1146,11 @@ shop_buy_handler:
    CPX   #$03
    BCS   .i0_cond_else@54
    LDA   #$07
-   STA   __local_shop_buy_handler__3
    BNE   .i0_cond_end@55
 .i0_cond_else@54:
    LDA   #$09
-   STA   __local_shop_buy_handler__3
 .i0_cond_end@55:
+   STA   __local_shop_buy_handler__3
    LDY   #$05
    LDA   (ENTITY_PTR),Y
    LSR
@@ -1171,17 +1164,16 @@ shop_buy_handler:
    CLC
    ADC   __local_shop_buy_handler__1
    LDY   __local_shop_buy_handler__3
-   STA   (ENTITY_PTR),Y
    JMP   .if_end@57
 .if_else@58:
    LDA   ARMOR_EFFECT_ADDRS,X
    STA   __local_shop_buy_handler__1
    LDA   __local_shop_buy_handler__4
    CMP   ARMOR_EFFECT_ADDRS+5,X
-   BNE   .if_end@59
+   BNE   .sink@1
    LDA   __local_shop_buy_handler__5
    CMP   __local_shop_buy_handler__1
-   BNE   .if_end@59
+   BNE   .sink@1
    LDY   #$0B
    LDA   (ENTITY_PTR),Y
    STA   __local_shop_buy_handler__1
@@ -1203,13 +1195,12 @@ shop_buy_handler:
    LDA   XP_AWARD_TABLE,X
    CLC
    ADC   LOCATION_STYLE_BITS
-   TAY
    JMP   .i7_loop@9_continue
 .shop_buy_handler@rot@6:
    TYA
    SBC   #$10
-   TAY
 .i7_loop@9_continue:
+   TAY
    TYA
    LSR
    LSR
@@ -1229,9 +1220,10 @@ shop_buy_handler:
    SEC
    SBC   __local_shop_buy_handler__0
    ORA   __local_shop_buy_handler__1
-   STA   (ENTITY_PTR),Y
 .if_end@59:
 .if_end@57:
+   STA   (ENTITY_PTR),Y
+.sink@1:
    INX
    JMP   .loop@10_start
 

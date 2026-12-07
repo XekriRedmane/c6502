@@ -92,14 +92,13 @@ check:
    BNE   .jcmp_skip@0
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@0
 .jcmp_skip@0:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@0:
+   STA   __local_check__fail_1
    LDA   __zpabi_check__v5_3
    CMP   #$73
    BNE   .jcmp_skip@1
@@ -129,13 +128,12 @@ check:
    LDA   #$01
    STA   __local_check__3
    LDA   #$00
-   STA   __local_check__2
    BEQ   .and_end@3
 .and_false@2:
    LDA   #$00
    STA   __local_check__3
-   STA   __local_check__2
 .and_end@3:
+   STA   __local_check__2
    LDA   __zpabi_check__v2_0
    STA   HARGS
    LDA   __zpabi_check__v2_1

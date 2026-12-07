@@ -18,6 +18,7 @@
 #include "passes/copy_through_index.h"
 #include "passes/cross_jump.h"
 #include "passes/dead_label_drop.h"
+#include "passes/join_sink.h"
 #include "passes/jump_table.h"
 #include "passes/long_branches.h"
 #include "passes/nz_return.h"
@@ -220,6 +221,62 @@ TEST_CASE("cross_jump shares the instructions before two jumps") {
     ArithmeticShiftLeft(Data("n" 0)) RotateLeft(Data("n" 1)) Jump(".xjump@0" [])
     Label(".end") Return(false false false))");
   CHECK(dump(apply_cross_jump(in)) == dump(want));
+}
+
+TEST_CASE("join_sink moves the store each arm of an if chain ends with to the join") {
+  // The shape of `pick` in round 4's analysis: two arms jump to labels
+  // that sit together, and the third falls into them. Each arm's
+  // `LDA #k; STA s` is one move until `asm_emit`, which keeps its load.
+  const auto in = function(R"(
+    Branch(MI ".a") Branch(CS ".b") Label(".a") Mov(Imm(255) Data("s" 0) false)
+    Jump(".end2" []) Label(".b") Branch(EQ ".c") Mov(Imm(1) Data("s" 0) false)
+    Jump(".end1" []) Label(".c") Mov(Imm(0) Data("s" 0) false) Label(".end1") Label(".end2")
+    Call("step" [] [] None) Return(false false false))");
+  const auto want = function(R"(
+    Branch(MI ".a") Branch(CS ".b") Label(".a") Mov(Imm(255) Reg(A) false)
+    Jump(".end2" []) Label(".b") Branch(EQ ".c") Mov(Imm(1) Reg(A) false)
+    Jump(".end1" []) Label(".c") Mov(Imm(0) Reg(A) false) Label(".end1") Label(".end2")
+    Mov(Reg(A) Data("s" 0) false) Call("step" [] [] None) Return(false false false))");
+  CHECK(dump(apply_join_sink(in)) == dump(want));
+}
+
+TEST_CASE("join_sink sends the ways in without the store past it") {
+  // The branch and the jump that stores X keep their own instructions
+  // and go to a label after the moved store.
+  const auto in = function(R"(
+    Mov(Reg(A) Data("s" 0) false) Branch(EQ ".end") Branch(MI ".x")
+    Mov(Reg(A) Data("s" 0) false) Jump(".end" []) Label(".x") Mov(Reg(X) Data("s" 0) false)
+    Jump(".end" []) Mov(Reg(A) Data("s" 0) false) Label(".end")
+    Return(false false false))");
+  const auto want = function(R"(
+    Mov(Reg(A) Data("s" 0) false) Branch(EQ ".sink@0") Branch(MI ".x") Jump(".end" [])
+    Label(".x") Mov(Reg(X) Data("s" 0) false) Jump(".sink@0" []) Label(".end")
+    Mov(Reg(A) Data("s" 0) false) Label(".sink@0") Return(false false false))");
+  CHECK(dump(apply_join_sink(in)) == dump(want));
+}
+
+TEST_CASE("join_sink leaves a join it can't move a copy into") {
+  SUBCASE("the fall-through has no copy") {
+    const auto in = function(R"(
+      Branch(EQ ".x") Mov(Reg(A) Data("s" 0) false) Jump(".end" []) Label(".x")
+      Mov(Reg(A) Data("s" 0) false) Jump(".end" []) Call("f" [] [] None) Label(".end")
+      Return(false false false))");
+    CHECK(dump(apply_join_sink(in)) == dump(in));
+  }
+  SUBCASE("the join is the function's start") {
+    // The callers come in at `.loop` without storing A.
+    const auto in = function(R"(
+      Label(".loop") Branch(EQ ".x") Mov(Imm(1) Data("s" 0) false) Jump(".loop" [])
+      Label(".x") Mov(Imm(2) Data("s" 0) false) Jump(".loop" []))");
+    CHECK(dump(apply_join_sink(in)) == dump(in));
+  }
+  SUBCASE("a label operand names the join") {
+    const auto in = function(R"(
+      Mov(ImmLabelLow(".end" 0) Data("p" 0) false) Branch(EQ ".x")
+      Mov(Reg(A) Data("s" 0) false) Jump(".end" []) Label(".x")
+      Mov(Reg(A) Data("s" 0) false) Label(".end") Return(false false false))");
+    CHECK(dump(apply_join_sink(in)) == dump(in));
+  }
 }
 
 TEST_CASE("jump_tables dispatches a long compare chain through a table") {

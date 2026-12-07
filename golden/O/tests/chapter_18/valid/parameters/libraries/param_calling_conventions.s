@@ -1686,7 +1686,6 @@ pass_uneven_struct_in_mem:
 .if_end@80:
    LDA   __zpabi_pass_uneven_struct_in_mem__a_3
    BMI   .pass_uneven_struct_in_mem@jthread@2
-   LDA   #$00
    JMP   .jcmp_skip@27
 .pass_uneven_struct_in_mem@jthread@2:
    JMP   pass_small_structs@tail3
@@ -1776,12 +1775,12 @@ pass_uneven_struct_in_mem:
    BNE   .pass_uneven_struct_in_mem@jthread@6
    LDA   __local_pass_uneven_struct_in_mem__0
    CMP   #$FE
-   BNE   .jcmp_skip@27
+   BNE   .sink@0
    LDY   #$0A
    LDA   __zpabi_pass_uneven_struct_in_mem__m_0,Y
    STA   __local_pass_uneven_struct_in_mem__0
    JSR   pass_uneven_struct_in_mem@run0
-   BNE   .jcmp_skip@27
+   BNE   .sink@0
    LDA   __local_pass_uneven_struct_in_mem__0
    CMP   #$FD
    BEQ   .if_end@96
@@ -1789,9 +1788,10 @@ pass_uneven_struct_in_mem:
    JMP   pass_small_structs@tail5
 .if_end@96:
    LDA   __zpabi_pass_uneven_struct_in_mem__m_0+14
-   BMI   .jcmp_skip@27
-   LDA   #$00
+   BMI   .sink@0
 .jcmp_skip@27:
+   LDA   #$00
+.sink@0:
    LDX   #$00
    RTS
 

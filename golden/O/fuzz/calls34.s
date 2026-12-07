@@ -206,12 +206,11 @@ f4:
    ORA   __zpabi_f4__p1_1
    BNE   .or_true@0
    LDA   #$00
-   STA   __local_f4__1
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
-   STA   __local_f4__1
 .or_end@1:
+   STA   __local_f4__1
    LDA   __local_f4__3
    BNE   .thread@0
    LDA   __local_f4__2
@@ -541,14 +540,13 @@ f0:
    BNE   .or_true@6
    LDA   #$00
    STA   __local_f0__it_0
-   STA   __local_f0__it_1
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01
    STA   __local_f0__it_0
    LDA   #$00
-   STA   __local_f0__it_1
 .or_end@7:
+   STA   __local_f0__it_1
    LDA   g1
    BMI   .sx_neg@33
    LDA   #$00

@@ -577,12 +577,11 @@ f2:
    ORA   (__local_f2__pp),Y
    BEQ   .and_false@5
    LDA   #$01
-   STA   __local_f2__1
    BNE   .and_end@6
 .and_false@5:
    LDA   #$00
-   STA   __local_f2__1
 .and_end@6:
+   STA   __local_f2__1
    LDA   HARGS+7
    BNE   .thread@0
    LDA   HARGS+6

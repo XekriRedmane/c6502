@@ -143,14 +143,13 @@ check:
    BNE   .check@ssa_block@1
    LDA   #$00
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .if_end@0
 .check@ssa_block@1:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@0:
+   STA   __local_check__fail_1
    SEC
    SBC   __zpabi_check__v3
    STA   __local_check__3
@@ -218,12 +217,11 @@ check:
    JSR   check@run1
    BNE   .or_true@2
    LDA   #$00
-   STA   __local_check__7
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
-   STA   __local_check__7
 .or_end@3:
+   STA   __local_check__7
    LDA   #$45
    ORA   __zpabi_check__v5_0
    STA   __local_check__5

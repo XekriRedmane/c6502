@@ -174,12 +174,11 @@ f2:
    ORA   __local_f2__r_5
    BEQ   .and_false@0
    LDA   #$01
-   STA   __local_f2__1
    BNE   .and_end@1
 .and_false@0:
    LDA   #$00
-   STA   __local_f2__1
 .and_end@1:
+   STA   __local_f2__1
    LDA   g1+1
    BMI   .sx_neg@3
    LDA   #$00
@@ -209,12 +208,11 @@ f2:
    ORA   g2+2
    BEQ   .and_false@2
    LDA   #$01
-   STA   __local_f2__r_6
    BNE   .and_end@3
 .and_false@2:
    LDA   #$00
-   STA   __local_f2__r_6
 .and_end@3:
+   STA   __local_f2__r_6
    LDA   __local_f2__r_3
    STA   HARGS
    LDA   __local_f2__r_1

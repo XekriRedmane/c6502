@@ -235,12 +235,11 @@ f4:
    ORA   $81
    BEQ   .and_false@0
    LDA   #$01
-   STA   $83
    BNE   .and_end@1
 .and_false@0:
    LDA   #$00
-   STA   $83
 .and_end@1:
+   STA   $83
    LDA   g0
    STA   $81
    LDA   g0+1

@@ -571,7 +571,6 @@ main:
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
-   TAX
    JMP   .cond_end@6
 .cond_else@5:
    LDA   gs8+1
@@ -582,8 +581,8 @@ main:
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
-   TAX
 .cond_end@6:
+   TAX
    LDA   #$01
    STA   __zpabi_f9__p11_0
    LDA   #$00

@@ -248,9 +248,11 @@ print_zstring:
    LDA   #$00
    STA   LOCKED_ALPHABET
    STA   ZDECOMPRESS_STATE
-   LDA   #$FF
-   STA   SHIFT_ALPHABET
 .loop@0_start:
+   LDA   #$FF
+.sink@1:
+   STA   SHIFT_ALPHABET
+.sink@0:
    JSR   get_next_zchar
    STA   __local_print_zstring__c_0
    BCC   .if_end@0
@@ -305,9 +307,7 @@ print_zstring:
    STA   LOCKED_ALPHABET
    LDA   #$00
    STA   ZCODE_PAGE_VALID2
-   LDA   #$FF
-   STA   SHIFT_ALPHABET
-   BNE   .loop@0_start
+   BEQ   .loop@0_start
 .if_else@4:
    CMP   #$04
    BCS   .if_else@6
@@ -317,8 +317,7 @@ print_zstring:
    CLC
    ADC   #$02
    JSR   A_mod_3
-   STA   SHIFT_ALPHABET
-   JMP   .loop@0_start
+   JMP   .sink@1
 .if_else@6:
    CMP   #$06
    BCS   .if_else@8
@@ -327,7 +326,7 @@ print_zstring:
    ADC   __local_print_zstring__c_0
    JSR   A_mod_3
    STA   LOCKED_ALPHABET
-   JMP   .loop@0_start
+   JMP   .sink@0
 .if_else@8:
    JSR   get_alphabet
    BNE   .if_else@10
@@ -375,18 +374,17 @@ print_zstring:
 .if_end@1:
    TYA
    JSR   buffer_char
-   JMP   .loop@0_start
+   JMP   .sink@0
 
 A_mod_3:
    SUBROUTINE
 
-   TAX
    JMP   .loop@1_continue
 .A_mod_3@rot@0:
    TXA
    SBC   #$03
-   TAX
 .loop@1_continue:
+   TAX
    CPX   #$03
    BCS   .A_mod_3@rot@0
    TXA
@@ -423,7 +421,6 @@ get_next_zchar:
    LSR
    LSR
 .xjump@1:
-   AND   #$1F
    JMP   .if_end@19
 .if_else@20:
    CMP   #$01
@@ -453,8 +450,8 @@ get_next_zchar:
 .cond_end@24:
    STA   ZDECOMPRESS_STATE
    LDA   ZCHARS
-   AND   #$1F
 .if_end@19:
+   AND   #$1F
    CLC
    RTS
 

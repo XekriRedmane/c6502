@@ -542,12 +542,11 @@ f0:
    ORA   __local_f0__1
    BNE   .or_true@12
    LDA   #$00
-   STA   __local_f0__r_2
    BEQ   .or_end@13
 .or_true@12:
    LDA   #$01
-   STA   __local_f0__r_2
 .or_end@13:
+   STA   __local_f0__r_2
    TYA
    CLC
    ADC   __local_f0__r_2
@@ -559,13 +558,12 @@ f0:
    LDA   __local_f0__l0
    CLC
    ADC   #$03
-   STA   __local_f0__l0
    JMP   .if_end@14
 .if_else@15:
    LDA   __local_f0__l0
    EOR   #$05
-   STA   __local_f0__l0
 .if_end@14:
+   STA   __local_f0__l0
    BMI   .sx_neg@22
    LDA   #$00
    BEQ   .sx_done@23

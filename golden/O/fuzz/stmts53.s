@@ -438,12 +438,11 @@ main:
    ORA   __zpabi_mix__v_1
    BNE   .or_true@4
    LDA   #$00
-   STA   __zpabi_mix__v_1
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01
-   STA   __zpabi_mix__v_1
 .or_end@5:
+   STA   __zpabi_mix__v_1
    ORA   #$00
    BEQ   .case@6
    LDA   __zpabi_mix__v_1

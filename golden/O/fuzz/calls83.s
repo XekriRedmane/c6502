@@ -259,12 +259,11 @@ f5:
    ORA   (FP),Y
    BNE   .or_true@1
    LDA   #$00
-   STA   $81
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
-   STA   $81
 .or_end@2:
+   STA   $81
    LDA   $83
    CLC
    ADC   $81

@@ -457,11 +457,10 @@ f1:
    LDY   #$09
    LDA   (FP),Y
    BMI   .thread@0
-   LDA   #$00
-   BEQ   .vthread@0
+   BPL   .vthread@0
 .thread@0:
-   LDA   #$00
 .vthread@0:
+   LDA   #$00
    AND   #$07
    TAX
    BEQ   .shift_done@16
@@ -602,14 +601,13 @@ f0:
 .jcmp_skip@21:
    LDA   #$00
    STA   $C1
-   STA   $C0
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
    STA   $C1
    LDA   #$00
-   STA   $C0
 .or_end@6:
+   STA   $C0
    ORA   #$00
    BPL   .sx_done@23
    LDA   #$FF

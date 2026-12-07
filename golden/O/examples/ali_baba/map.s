@@ -770,15 +770,14 @@ setup_scene_display:
    LDA   CHAR_AI_MODE
    BEQ   .setup_scene_display@ssa_block@1
    LDA   #$00
-   STA   __local_setup_scene_display__wait
    BEQ   .if_end@28
 .setup_scene_display@ssa_block@1:
    LDX   #$00
    LDA   #$08
    JSR   tune_player
    LDA   #$14
-   STA   __local_setup_scene_display__wait
 .if_end@28:
+   STA   __local_setup_scene_display__wait
    JSR   setup_char_sprite
    JSR   load_char_name_ptr
    LDA   __local_setup_scene_display__wait

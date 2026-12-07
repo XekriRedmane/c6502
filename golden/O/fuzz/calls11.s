@@ -249,13 +249,12 @@ f3:
    LDA   #$01
    STA   __local_f3__2
    LDA   #$00
-   STA   __local_f3__3
    BEQ   .and_end@3
 .and_false@2:
    LDA   #$00
    STA   __local_f3__2
-   STA   __local_f3__3
 .and_end@3:
+   STA   __local_f3__3
    JSR   f5@run0
    STA   HARGS+4
    LDY   #$00
@@ -556,12 +555,11 @@ f1:
 .jcmp_novf@22:
    BMI   .or_true@4
    LDA   #$00
-   STA   __local_f1__l0
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01
-   STA   __local_f1__l0
 .or_end@5:
+   STA   __local_f1__l0
    LDA   g0
    ASL
    STA   __local_f1__3
@@ -692,12 +690,11 @@ f0:
    TYA
    BNE   .or_true@10
    LDA   #$00
-   STA   __local_f0__r_5
    BEQ   .or_end@11
 .or_true@10:
    LDA   #$01
-   STA   __local_f0__r_5
 .or_end@11:
+   STA   __local_f0__r_5
    LDA   __local_f0__it_1
    SEC
    SBC   __local_f0__r_5
@@ -778,12 +775,11 @@ f0:
    ORA   __local_f0__r_2
    BEQ   .and_false@12
    LDA   #$01
-   STA   __local_f0__r_5
    BNE   .and_end@13
 .and_false@12:
    LDA   #$00
-   STA   __local_f0__r_5
 .and_end@13:
+   STA   __local_f0__r_5
    LDA   g0
    AND   __local_f0__r_5
    STA   __local_f0__r_0

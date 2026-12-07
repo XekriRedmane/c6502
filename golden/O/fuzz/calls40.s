@@ -1218,12 +1218,11 @@ f0:
    ORA   g1+3
    BNE   .or_true@2
    LDA   #$00
-   STA   $81
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
-   STA   $81
 .or_end@3:
+   STA   $81
    LDA   g0
    STA   $80
    SEC

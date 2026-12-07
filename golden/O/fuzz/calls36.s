@@ -332,12 +332,11 @@ f2:
    AND   __local_f2__3
    BEQ   .and_false@4
    LDA   #$01
-   STA   __local_f2__2
    BNE   .and_end@5
 .and_false@4:
    LDA   #$00
-   STA   __local_f2__2
 .and_end@5:
+   STA   __local_f2__2
    LDA   #$E8
    ORA   __local_f2__3
    JSR   ssum

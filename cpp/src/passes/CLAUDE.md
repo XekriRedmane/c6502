@@ -39,6 +39,11 @@ doesn't show.
   the slots that the code after the switch reads dead in the case.
 - `return_pointers_in_zero_page` runs before `plan_zero_page`, which
   places its `F@ret` objects.
+- `join_sink` runs after the last peephole fixed point. Run in the
+  sweep, it moved a loop's `STA i` into the block that tests `i`, so
+  `branch_value_thread` no longer sent the loop's entry past the test,
+  and every entry paid a `CMP` and a branch (`draw_sprite` in
+  examples/lode_runner/sprites.c).
 
 ## Invariants that no check enforces
 

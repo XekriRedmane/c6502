@@ -216,14 +216,13 @@ f4:
    BNE   .or_true@2
    LDA   #$00
    STA   $C3
-   STA   $C2
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
    STA   $C3
    LDA   #$00
-   STA   $C2
 .or_end@3:
+   STA   $C2
    LDA   #<f5
    STA   $C0
    LDA   #>f5

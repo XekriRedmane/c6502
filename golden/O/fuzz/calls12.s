@@ -458,12 +458,11 @@ f4:
    JSR   f4@run0
    BEQ   .and_false@1
    LDA   #$01
-   STA   __local_f4__0
    BNE   .and_end@2
 .and_false@1:
    LDA   #$00
-   STA   __local_f4__0
 .and_end@2:
+   STA   __local_f4__0
    JSR   inline_str_ret
    LDA   __local_f4__0
    RTS

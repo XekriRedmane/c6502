@@ -36,12 +36,12 @@ floor_enemy_advance:
    LDA   enemy_flag,X
    BNE   .if_else@1
    LDA   jump_flag
-   BPL   .if_end@0
+   BPL   .sink@0
    LDA   #$00
    STA   jump_flag
    LDX   __local_floor_enemy_advance__player_col
    LDA   floor_enemy_spawn_sched,X
-   BMI   .if_end@0
+   BMI   .sink@0
    LDX   #$0A
    LDA   #$20
    JSR   snd_delay_down
@@ -57,59 +57,61 @@ floor_enemy_advance:
    LDA   #$FF
    STA   enemy_flag,X
    LDA   #$3E
-   STA   enemy_col,X
    BNE   .if_end@4
-.if_else@5:
-   LDX   __local_floor_enemy_advance__slot
-   LDA   #$01
-   STA   enemy_flag,X
-   LDA   #$4A
-   STA   enemy_col,X
-.if_end@4:
-   LDA   __local_floor_enemy_advance__player_col
-   CLC
-   ADC   #$09
-   STA   enemy_y,X
-   JMP   .if_end@0
+.if_else@14:
+   BPL   .if_else@16
+   LDA   #$09
+   BNE   .if_end@15
 .if_else@16:
    LDA   #$05
-   STA   __local_floor_enemy_advance__step
 .if_end@15:
 .if_end@13:
+   STA   __local_floor_enemy_advance__step
    LDA   enemy_col,X
    CLC
    ADC   __local_floor_enemy_advance__step
    STA   enemy_col,X
    CMP   #$8F
-   BCC   .if_end@17
-   LDA   #$00
-   STA   enemy_flag,X
+   BCC   .sink@0
 .if_end@17:
 .if_end@6:
 .if_end@0:
+   LDA   #$00
+   STA   enemy_flag,X
+.sink@0:
    DEC   __local_floor_enemy_advance__slot
    JMP   .loop@0_start
 .loop@0_break:
    LDA   #$00
    STA   jump_flag
    RTS
+.if_else@5:
+   LDX   __local_floor_enemy_advance__slot
+   LDA   #$01
+   STA   enemy_flag,X
+   LDA   #$4A
+.if_end@4:
+   STA   enemy_col,X
+   LDA   __local_floor_enemy_advance__player_col
+   CLC
+   ADC   #$09
+   STA   enemy_y,X
+   JMP   .sink@0
 .if_else@1:
    BPL   .if_else@7
    LDA   __local_floor_enemy_advance__move_dir
    BNE   .if_else@9
    LDA   #$07
-   STA   __local_floor_enemy_advance__step
    BNE   .if_end@8
 .if_else@9:
    BPL   .if_else@11
    LDA   #$05
-   STA   __local_floor_enemy_advance__step
    BNE   .if_end@10
 .if_else@11:
    LDA   #$09
-   STA   __local_floor_enemy_advance__step
 .if_end@10:
 .if_end@8:
+   STA   __local_floor_enemy_advance__step
    LDA   enemy_col,X
    SEC
    SBC   __local_floor_enemy_advance__step
@@ -117,21 +119,13 @@ floor_enemy_advance:
    SEC
    SBC   #$02
    CMP   #$8D
-   BCC   .if_end@6
-   LDA   #$00
-   STA   enemy_flag,X
-   BEQ   .if_end@6
+   BCC   .sink@0
+   BCS   .if_end@6
 .if_else@7:
    LDA   __local_floor_enemy_advance__move_dir
    BNE   .if_else@14
    LDA   #$07
-   STA   __local_floor_enemy_advance__step
    BNE   .if_end@13
-.if_else@14:
-   BPL   .if_else@16
-   LDA   #$09
-   STA   __local_floor_enemy_advance__step
-   BNE   .if_end@15
 
 enemy_flag:
    DS.B  4

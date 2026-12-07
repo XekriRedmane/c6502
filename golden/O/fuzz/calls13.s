@@ -1240,14 +1240,13 @@ f0:
    BNE   .or_true@5
    LDA   #$00
    STA   $CB
-   STA   $CA
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
    STA   $CB
    LDA   #$00
-   STA   $CA
 .or_end@6:
+   STA   $CA
    ORA   #$00
    BPL   .sx_done@54
    LDA   #$FF

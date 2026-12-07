@@ -264,14 +264,13 @@ f3:
    BCS   .or_true@3
    LDA   #$00
    STA   __local_f3__3
-   STA   __local_f3__l0_1
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
    STA   __local_f3__3
    LDA   #$00
-   STA   __local_f3__l0_1
 .or_end@4:
+   STA   __local_f3__l0_1
    ORA   #$00
    BPL   .sx_done@5
    LDA   #$FF
@@ -406,14 +405,13 @@ f2:
    BNE   .or_true@5
    LDA   #$FF
    STA   $85
-   STA   $84
    BNE   .or_end@6
 .or_true@5:
    LDA   #$FE
    STA   $85
    LDA   #$FF
-   STA   $84
 .or_end@6:
+   STA   $84
    ORA   #$00
    BMI   .sx_neg@8
    LDA   #$00
@@ -448,12 +446,11 @@ f2:
    ORA   (FP),Y
    BNE   .or_true@7
    LDA   #$00
-   STA   $81
    BEQ   .or_end@8
 .or_true@7:
    LDA   #$01
-   STA   $81
 .or_end@8:
+   STA   $81
    LDA   $83
    CLC
    ADC   $81

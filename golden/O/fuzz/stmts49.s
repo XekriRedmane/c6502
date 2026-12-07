@@ -541,14 +541,12 @@ f21:
    ORA   __local_f21__0
    BEQ   .and_false@3
    LDA   #$01
-   STA   __local_f21__0
-   LDX   #$00
-   BEQ   .and_end@4
+   BNE   .and_end@4
 .and_false@3:
    LDA   #$00
+.and_end@4:
    STA   __local_f21__0
    LDX   #$00
-.and_end@4:
    LDA   __local_f21__l23
    STA   __zpabi_f14__p16_0
    LDA   #$00

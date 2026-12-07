@@ -796,12 +796,11 @@ keep_digging:
    STA   __local_keep_digging__6
    BEQ   .cond_else@50
    LDA   #$0C
-   STA   __local_keep_digging__5
    BNE   .cond_end@51
 .cond_else@50:
    LDA   #$00
-   STA   __local_keep_digging__5
 .cond_end@51:
+   STA   __local_keep_digging__5
    CLC
    ADC   #$0C
    STA   __local_keep_digging__4
@@ -819,15 +818,14 @@ keep_digging:
    CMP   #$1B
    BCS   .if_end@59
    ADC   #$01
-   STA   __local_keep_digging__col
    JMP   .if_end@53
 .if_else@54:
    LDA   PLAYER_COL
    BEQ   .if_end@59
    SEC
    SBC   #$01
-   STA   __local_keep_digging__col
 .if_end@53:
+   STA   __local_keep_digging__col
    LDA   __local_keep_digging__row
    CLC
    ADC   #$01
@@ -894,7 +892,6 @@ keep_digging:
 .cond_else@62:
    LDA   #$08
 .cond_end@63:
-   STA   PLAYER_ANIM_STATE
    BNE   .if_end@60
 .if_else@61:
    LDA   __local_keep_digging__state
@@ -905,8 +902,8 @@ keep_digging:
 .cond_else@64:
    LDA   #$00
 .cond_end@65:
-   STA   PLAYER_ANIM_STATE
 .if_end@60:
+   STA   PLAYER_ANIM_STATE
    JSR   draw_player
    LDA   __local_keep_digging__state
    CMP   __local_keep_digging__4

@@ -122,12 +122,11 @@ f5:
    BNE   .or_true@2
 .f5@ssa_block@8:
    LDA   #$00
-   STA   __local_f5__1
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
-   STA   __local_f5__1
 .or_end@3:
+   STA   __local_f5__1
    LDY   #$01
    LDA   (__local_f5__pp),Y
    STA   __local_f5__0
@@ -508,12 +507,11 @@ f2:
    ORA   __local_f2__l0_3
    BEQ   .and_false@16
    LDA   #$01
-   STA   __zpabi_f4__p1_0
    BNE   .and_end@17
 .and_false@16:
    LDA   #$00
-   STA   __zpabi_f4__p1_0
 .and_end@17:
+   STA   __zpabi_f4__p1_0
    LDY   g0
    LDA   #$02
    STA   __zpabi_f4__p0_0

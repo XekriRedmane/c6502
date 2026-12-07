@@ -209,14 +209,13 @@ f3:
    BNE   .or_true@1
    LDA   #$00
    STA   $88
-   STA   $87
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
    STA   $88
    LDA   #$00
-   STA   $87
 .or_end@2:
+   STA   $87
    ORA   #$00
    BPL   .sx_done@2
    LDA   #$FF

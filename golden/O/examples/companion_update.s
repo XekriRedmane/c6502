@@ -272,8 +272,6 @@ smc_body_draw:
    LDA   companion_neg_hi_tbl,X
    STA   __local_smc_body_draw__pose
    LDA   companion_neg_hi_tbl+3,X
-   STA   __local_smc_body_draw__0
-   LDA   (__local_smc_body_draw__pose),Y
    JMP   .if_end@18
 .if_else@19:
    LDX   __local_smc_body_draw__pose
@@ -287,9 +285,9 @@ smc_body_draw:
    LDA   companion_pos_hi_tbl,X
    STA   __local_smc_body_draw__pose
    LDA   companion_pos_hi_tbl+3,X
+.if_end@18:
    STA   __local_smc_body_draw__0
    LDA   (__local_smc_body_draw__pose),Y
-.if_end@18:
    STA   __zpabi_draw_sprite__tile_src_1
    LDA   __local_smc_body_draw__lo
    STA   __zpabi_draw_sprite__tile_src_0

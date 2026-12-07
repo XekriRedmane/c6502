@@ -41,9 +41,10 @@ asdl::Int label_offset(const ir::Type_operand& op) {
   return std::get<ir::ImmLabelHigh>(op).offset;
 }
 
-// Matches one byte of `label + k` (`CLC; ADC`) or, with `Op` the `Sub`,
-// of `label - k` (`SEC; SBC`), whose label is then the minuend. The
-// carry instruction comes before or after the load in the first byte.
+// Matches one byte of `label + k` (`CLC; ADC`), or of `label - k` (`SEC;
+// SBC`) when `Op` is `Sub`. A subtraction's label must be the minuend,
+// since `k - label` isn't an offset of the label. In the first byte the
+// carry instruction comes before or after the load.
 template <class Label, class Op, class Carry>
 std::optional<ByteOp> byte_op(const std::vector<ir::Type_instruction>& instrs,
                                std::size_t i, bool first) {
@@ -125,8 +126,8 @@ void rewrite_function(ir::Function& fn) {
       fold = match_fold<ir::Sub, ir::SetCarry>(instrs, i);
     }
     const auto& [low, high, subtract] = fold;
-    // A difference is an offset from -32768 to 32767, so `p - 0xFFFA`,
-    // which is `p + 6` in 16 bits, gets the offset 6 and not -65530.
+    // A difference becomes an offset from -32768 to 32767, so `p - 0xFFFA`,
+    // which is `p + 6` in 16 bits, gets the offset 6.
     const auto signed_k = [subtract](asdl::Int k) {
       return subtract ? ((-k + 0x8000) & 0xFFFF) - 0x8000 : k;
     };

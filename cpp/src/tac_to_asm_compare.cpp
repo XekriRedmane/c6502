@@ -557,8 +557,9 @@ Instrs jcmp_unsigned_ordering(const ir::Type_operand& left_op, const ir::Type_op
 // where the unsigned order is the signed one. For `a < k` with `k >=
 // 0`, a negative `a` is less, so it's `LDA a; BMI T; CMP #k; BCC T`,
 // and with `k < 0` a nonnegative `a` isn't, so it's `LDA a; BPL skip;
-// CMP #k; BCC T; skip:`. That's as long as `SEC; SBC #k; BVC; EOR #$80`
-// and leaves `a` in A. A constant on the left, `k < a`, is `a >= k + 1`.
+// CMP #k; BCC T; skip:`. That's 4 instructions where the SBC form takes
+// 6, and it leaves `a` in A. A constant on the left, `k < a`, is `a >=
+// k + 1`, so `k = 127`, whose `k + 1` wraps to -128, keeps the SBC form.
 Instrs jcmp_signed_ordering(Translator& t, const ir::Type_operand& left_op,
                             const ir::Type_operand& right_op, int size,
                             const ir::Type_condition& branch_cond, const std::string& target) {
@@ -584,9 +585,6 @@ Instrs jcmp_signed_ordering(Translator& t, const ir::Type_operand& left_op,
     const bool k_negative = k >= 0x80;
     const ir::Type_condition sign_cond =
         k_negative ? ir::Type_condition{ir::PL{}} : ir::Type_condition{ir::MI{}};
-    // A sign that decides the compare for this branch goes to `target`
-    // (`a < k` with `a` negative, `a >= k` with it nonnegative), and the
-    // other sign past the unsigned compare.
     const bool sign_taken = less != k_negative;
     const std::string skip = sign_taken ? target : t.make_label("jcmp_sign");
     Instrs out{ir::Mov{.src = value, .dst = reg_a()}, ir::Branch{.cond = sign_cond, .target = skip},

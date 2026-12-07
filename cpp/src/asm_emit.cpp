@@ -430,8 +430,8 @@ std::string load_y(asdl::Int off) {
 
 // Returns an `ImmLabelLow` or `ImmLabelHigh` operand as dasm's
 // immediate: `#<name` or `#>name`, and `#<(name+offset)` or
-// `#<(name-offset)` with the sum in parentheses, so that dasm applies the
-// `<` to all of it.
+// `#<(name-offset)` with the sum or difference in parentheses, so that
+// dasm applies the `<` to all of it.
 std::string imm_label_text(const ir::Type_operand& op) {
   std::string prefix;
   const std::string* name = nullptr;

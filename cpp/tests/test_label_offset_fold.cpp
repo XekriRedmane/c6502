@@ -77,7 +77,6 @@ TEST_CASE("label_offset_fold subtracts a constant from a label at link time") {
                  kRet));
   }
   SUBCASE("a label subtracted from a constant stays") {
-    // `k - r` isn't an offset of `r`.
     const std::string text =
         R"(Mov(Imm(1) Reg(A) false) SetCarry Sub(ImmLabelLow("END" 0) Reg(A))
            Mov(Reg(A) Data("t" 0) false))" +

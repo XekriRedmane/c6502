@@ -1,7 +1,3 @@
-// A signed byte compared with a constant, on either side and in each
-// order, branches as C says for every value of the byte, in both
-// pipelines. The 1-byte lowering splits on the byte's sign and compares
-// unsigned within it.
 #include <string>
 
 #include "compile_case.h"

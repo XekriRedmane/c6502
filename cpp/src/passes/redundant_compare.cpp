@@ -334,10 +334,11 @@ bool written_between(Instrs instrs, std::size_t from, std::size_t to, const ir::
 
 // Returns the operands that hold the value A has at `instrs[s]`, with
 // the index from which each one does, when the instructions back to the
-// load of A are all `Mov`s, and, with `sec`, one `SetCarry`. The
-// load's source counts when it's a plain byte, and every store of A
-// after it adds its destination. The caller checks that no `Mov` writes
-// an operand after its index.
+// load of A, at or above `floor`, are all `Mov`s. With `sec`, one
+// `SetCarry` must also come between the load and `s` or just before the
+// load, and without it none may. The load's source counts when it's a
+// plain byte, and every store of A after it adds its destination. The
+// caller checks that no `Mov` writes an operand after its index.
 std::vector<std::pair<ir::Type_operand, std::size_t>> names_of_a(Instrs instrs, std::size_t s,
                                                                  bool sec, std::size_t floor) {
   std::vector<std::pair<ir::Type_operand, std::size_t>> names;
@@ -373,7 +374,7 @@ std::vector<std::pair<ir::Type_operand, std::size_t>> names_of_a(Instrs instrs, 
   return {};
 }
 
-// A compare chain whose carry the subtraction of the same operands
+// Drops a compare chain whose carry the subtraction of the same operands
 // before it already set. In
 //
 //     LDA x0; SEC; SBC y0; STA d0; LDA x1; SBC y1; STA d1
@@ -422,7 +423,6 @@ Rewrites carry_of_subtract(Instrs instrs, const LabelMap& labels, const AsmConte
     bool ok = true;
     std::size_t end = c;
     for (std::size_t k = chain.size(); k-- > 0;) {
-      // Back over `Mov`s to the subtraction's byte k.
       while (end > 0 && isa<ir::Mov>(instrs[end - 1])) {
         --end;
       }
@@ -432,7 +432,6 @@ Rewrites carry_of_subtract(Instrs instrs, const LabelMap& labels, const AsmConte
       }
       const std::size_t sub_at = end - 1;
       const auto* sub = as<ir::Sub>(instrs[sub_at]);
-      // The compare reads byte k's operands at `c + 2 * k` and the one after.
       const std::size_t x_read = c + 2 * k;
       if (sub == nullptr || !is_a(sub->dst) || sub->src != chain[k].second ||
           written_between(instrs, sub_at + 1, x_read + 1, sub->src, ctx)) {
@@ -634,9 +633,10 @@ Rewrites signed_compare_of_nonnegative(Instrs instrs, const LabelMap& labels,
 }
 
 // Returns the sign of A (true when negative) on the taken path of the
-// branch at `instrs[p]`: a `BMI` or `BPL` on flags set from A decides it
-// itself, and otherwise a `BMI` or `BPL` on A that fell through before
-// it, with only compares, branches, and moves that leave A between.
+// branch at `instrs[p]`. A `BMI` or `BPL` on flags set from A gives the
+// sign by its own condition. Otherwise the sign comes from an earlier
+// `BMI` or `BPL` on A that fell through, with only compares, branches,
+// and moves that leave A between the two.
 std::optional<bool> sign_of_a_at(Instrs instrs, std::size_t p, const LabelRefs& refs) {
   const auto& branch = std::get<ir::Branch>(instrs[p]);
   if (isa<ir::MI, ir::PL>(branch.cond) && flags_from(instrs, p, kA, &refs)) {
@@ -661,17 +661,18 @@ std::optional<bool> sign_of_a_at(Instrs instrs, std::size_t p, const LabelRefs& 
   return std::nullopt;
 }
 
-// A branch to a label that a test of A's sign follows (`L: ORA #$00;
-// BPL T`, or the `BPL` alone), where the sign is known on the branch's
-// path, goes to where that test sends it: to `T`, or past the test to a
-// label after it. `ORA #$00` changes only N and Z, which it sets from
-// A, so the path that skips it must have had them set from A, or have
-// them dead where it lands. Returns whether a branch moved.
+// Moves one branch to a label that a test of A's sign follows (`L: ORA
+// #$00; BPL T`, or the `BPL` alone), when the sign is known on the
+// branch's path, to where that test sends it. That is `T`, or a label
+// just past the test, which is made when none is there. `ORA #$00`
+// changes only N and Z, which it sets from A, so the path that skips it
+// must already have them set from A, or have them dead where it lands.
+// Returns whether a branch moved.
 //
 //     ORA #$00; BMI L; CMP #9; BCC L; ...  L: ORA #$00; BPL T; CMP #$F8
 //
-// sends the `BMI` past the `BPL` and the `BCC`, which the `BMI` fell
-// through to, to `T`.
+// sends the `BMI` past the `BPL` to the `CMP #$F8`. The `BCC` runs only
+// after the `BMI` fell through, so it goes to `T`.
 bool thread_known_sign(std::vector<ir::Type_instruction>& instrs, const LabelMap& labels,
                        const LabelRefs& refs) {
   for (std::size_t p = 0; p < instrs.size(); ++p) {
@@ -699,7 +700,6 @@ bool thread_known_sign(std::vector<ir::Type_instruction>& instrs, const LabelMap
     if (test == nullptr || q == p || !isa<ir::MI, ir::PL>(test->cond)) {
       continue;
     }
-    // Without the `ORA`, the test reads the flags of the branch's path.
     const bool same_flags = flags_from(instrs, p, kA, &refs);
     if (!same_flags && !ora_first) {
       continue;

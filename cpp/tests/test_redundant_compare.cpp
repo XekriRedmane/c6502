@@ -196,8 +196,9 @@ TEST_CASE("redundant_compare takes the borrow of a subtraction for a compare of 
 
 TEST_CASE("redundant_compare sends a branch on a known sign past the test of it") {
   // `clamp_vel`: `if (v > 8) return 8; if (v < -8) return -8; return v;`
-  // with v in A. The `BMI` knows v is negative and the `BCC` that it's
-  // not, so the `ORA; BPL` at `.e0` decides each of them.
+  // with v in A. v is negative where the `BMI` is taken and nonnegative
+  // where the `BCC` is taken, so the outcome of the `ORA; BPL` at `.e0` is
+  // known on each path.
   const std::string head = "Or(Imm(0) Reg(A)) " + branch("MI", ".e0") + "Compare(Reg(A) Imm(9)) ";
   const std::string ret8 = "Mov(Imm(8) Reg(A) false) " + kRet;
   const std::string test = "Or(Imm(0) Reg(A)) " + branch("PL", ".e1");
@@ -216,8 +217,8 @@ TEST_CASE("redundant_compare sends a branch on a known sign past the test of it"
     CHECK(run(first) == expect(moved + branch("CC", ".e1") + ret8 + label(".e0") + test +
                                label(".e0_sign") + rest));
   }
-  SUBCASE("kept when N is read where the BCC would land") {
-    // After `CMP #9` N isn't A's sign, and `.e1` reads it.
+  SUBCASE("kept when Z is read where the BCC would land") {
+    // After `CMP #9` Z isn't set from A, and the `BEQ` at `.e1` reads it.
     const std::string tail = "Compare(Reg(A) Imm(248)) " + branch("CS", ".e1") +
                              "Mov(Imm(248) Reg(A) false) " + kRet + label(".e1") +
                              branch("EQ", ".e2") + label(".e2") + kRet;

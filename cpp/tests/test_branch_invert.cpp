@@ -17,7 +17,6 @@ std::string run(const std::string& instrs) {
 }  // namespace
 
 TEST_CASE("branch_invert drops a branch past a branch on the opposite condition") {
-  // `BPL L; BMI T; L:` reaches `T` exactly when the `BMI` alone does.
   const std::string tail = R"(Label(".l") Mov(Imm(0) Reg(A) false) Label(".t")
                               Return(false false false))";
   CHECK(run(R"(Mov(ZP(128 0) Reg(A) false) Branch(PL ".l") Branch(MI ".t") )" + tail) ==

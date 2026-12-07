@@ -357,6 +357,16 @@ after kPoolRetries throws an InternalError (never hit). RP, returning
 a pointer in zero page from an extern function, needs an opt-in
 attribute.
 
+Robert's decisions of 7 Dec 2026: build the self-contained inline_string
+callee (PLA/PLA at entry, PHA/PHA/RTS at exit, when the compiler proves
+the parameter sits on its NUL at every return), chosen by -O where it
+proves it and required, with a compile error where it can't, by an
+argument on the attribute; system_launcher's page-one print_inline is
+the first user. Also build fall-through layout (round 4 feature 1),
+preserves_x/preserves_y on C functions (feature 3), and the restart
+builtin (feature 4). Features 2, 5, 6, 7 and round 5's tail call
+through a function pointer are not decided.
+
 C side (round 4): out_combat's aim struct at file scope (~20),
 coin_digit's text as inline_string (~5), mi_decode taking the line and
 column (~15), plot_row declared at $26 (~10).

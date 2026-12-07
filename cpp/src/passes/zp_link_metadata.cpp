@@ -161,6 +161,12 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
     lines.push_back("; runtime hargs_size=" + pyrepr::integer(*meta.hargs_size) +
                     (meta.hargs_need ? " hargs_need=" + pyrepr::integer(*meta.hargs_need) : ""));
   }
+  if (meta.soft_stack) {
+    lines.emplace_back("; soft_stack");
+  }
+  for (const auto& name : meta.hardware_resets) {
+    lines.push_back("; hardware_reset " + name);
+  }
   lines.emplace_back("; @zp-link-meta-end");
   return lines;
 }
@@ -510,6 +516,12 @@ void parse_record(std::string_view text, LinkMetadata& out) {
     }
     out.calls.emplace_back(parts[1], parts[3]);
     if (parts.size() == 5) out.saved_calls.emplace_back(parts[1], parts[3]);
+  } else if (kind == "soft_stack") {
+    if (parts.size() != 1) r.malformed();
+    out.soft_stack = true;
+  } else if (kind == "hardware_reset") {
+    if (parts.size() != 2) r.malformed();
+    out.hardware_resets.push_back(parts[1]);
   } else {
     r.unknown_kind();
   }

@@ -15,6 +15,7 @@ DPTR	EQU	$24
 ; item main section=.text local=false zero=false
 ; item @1.total section=.bss local=true zero=true
 ; runtime hargs_size=32 hargs_need=0
+; soft_stack
 ; @zp-link-meta-end
 
 f:

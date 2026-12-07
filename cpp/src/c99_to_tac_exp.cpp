@@ -736,6 +736,11 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
     }
     case EK::FunctionCall: {
       const auto& f = std::get<c99::FunctionCall>(*exp);
+      // The reset is the function's `FunAttr.reset_stack`, which code
+      // generation puts in front of the whole function.
+      if (f.name == builtin_functions::kResetStack) {
+        return std::nullopt;
+      }
       if (builtin_functions::is_builtin(f.name)) {
         return translate_builtin(f, instrs);
       }

@@ -2403,6 +2403,29 @@ Blank read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Blank>) {
   return read_body_Blank(r);
 }
 
+void write(::c6502::asdl::Writer& w, const XToStackPointer&) {
+  w.write_name("XToStackPointer");
+}
+
+static XToStackPointer read_body_XToStackPointer(::c6502::asdl::Reader& r) {
+  (void)r;
+  return XToStackPointer{};
+}
+
+void repr(std::string& out, const XToStackPointer&) {
+  out += "XToStackPointer(";
+  out += ")";
+}
+
+void pretty(std::string& out, const XToStackPointer&, int) {
+  out += "XToStackPointer()";
+}
+
+XToStackPointer read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<XToStackPointer>) {
+  r.expect_name("XToStackPointer");
+  return read_body_XToStackPointer(r);
+}
+
 void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
   switch (v.index()) {
     case 0:
@@ -2503,6 +2526,9 @@ void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
       return;
     case 32:
       write(w, *std::get_if<32>(&v));
+      return;
+    case 33:
+      write(w, *std::get_if<33>(&v));
       return;
   }
 }
@@ -2608,6 +2634,9 @@ void repr(std::string& out, const Type_instruction& v) {
     case 32:
       repr(out, *std::get_if<32>(&v));
       return;
+    case 33:
+      repr(out, *std::get_if<33>(&v));
+      return;
   }
 }
 
@@ -2711,6 +2740,9 @@ void pretty(std::string& out, const Type_instruction& v, int depth) {
       return;
     case 32:
       pretty(out, *std::get_if<32>(&v), depth);
+      return;
+    case 33:
+      pretty(out, *std::get_if<33>(&v), depth);
       return;
   }
 }
@@ -2833,6 +2865,9 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
     case 15:
       if (name == "StackPointerToX") {
         return read_body_StackPointerToX(r);
+      }
+      if (name == "XToStackPointer") {
+        return read_body_XToStackPointer(r);
       }
       break;
     case 17:

@@ -64,6 +64,7 @@ __local_target__37	EQU	$B0
 ; item target@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
+; soft_stack
 ; @zp-link-meta-end
 
 callee:

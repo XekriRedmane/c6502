@@ -327,6 +327,7 @@ __local_pass_small_structs__7	EQU	$BD
 ; item str@3 section=.rodata local=true zero=false
 ; item str@4 section=.rodata local=true zero=false
 ; runtime hargs_size=32 hargs_need=0
+; soft_stack
 ; @zp-link-meta-end
 
 pass_small_structs:

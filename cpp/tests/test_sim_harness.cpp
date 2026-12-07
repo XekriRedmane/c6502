@@ -33,7 +33,10 @@ TEST_CASE("sim harness: the helpers are where links have given them") {
       {"udivmod16", 0xE111}, {"udivmod32", 0xE1CA}, {"udivmod64", 0xE420}, {"udivmod8", 0xE0AD},
       {"ul2d", 0xE500},      {"ul2f", 0xE4A0},      {"ull2d", 0xE520},     {"ull2f", 0xE4C0},
   };
-  CHECK(sim::runtime_defsyms() == want);
+  // The links also give `__ssp_init`, the value of SSP at the start.
+  std::map<std::string, std::int64_t> with_ssp = want;
+  with_ssp["__ssp_init"] = 0x7FFF;
+  CHECK(sim::runtime_defsyms() == with_ssp);
   passes::RuntimeLayout moved;
   moved.ssp = 0x40;
   moved.fp = 0x42;
@@ -41,8 +44,9 @@ TEST_CASE("sim harness: the helpers are where links have given them") {
   moved.dptr = 0x64;
   CHECK(sim::build_runtime(moved).symbols == want);
   const std::vector<std::string> args = sim::defsym_args();
-  REQUIRE(args.size() == want.size());
-  CHECK(args.front() == "--defsym=asl16=0xE338");
+  REQUIRE(args.size() == with_ssp.size());
+  CHECK(args.front() == "--defsym=__ssp_init=0x7FFF");
+  CHECK(args[1] == "--defsym=asl16=0xE338");
   // `icall` is `JMP (DPTR)` after the helpers, and the inline-string
   // helpers and the 20 bytes of `umul8x8` end the image.
   const sim::Runtime rt = sim::build_runtime(moved);

@@ -128,8 +128,11 @@
 #include "c99_to_tac.h"
 
 #include <functional>
+#include <map>
+#include <optional>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "bit_precise.h"
 #include "builtin_functions.h"
@@ -2213,6 +2216,71 @@ std::optional<tac::Type_top_level> Translator::translate_top_level_declaration(
   return std::nullopt;
 }
 
+namespace {
+
+// Returns whether a path from the start of `instrs` reaches a `Ret`. A
+// call of a `[[noreturn]]` function ends a path, and a conditional jump
+// on an integer constant goes only the way the constant sends it. A
+// call through a pointer is taken to return.
+bool can_return(const Instrs& instrs) {
+  std::map<std::string, std::size_t> labels;
+  for (std::size_t i = 0; i < instrs.size(); ++i) {
+    if (const auto* l = std::get_if<tac::Label>(&instrs[i])) {
+      labels[l->name] = i;
+    }
+  }
+  // Returns whether the jump to `target` on `cond`, taken when `cond`
+  // is nonzero for `when_true` and zero otherwise, is known to be taken
+  // (true), known not to be (false), or depends on the run (none).
+  const auto known = [](const Val& cond, bool when_true) -> std::optional<bool> {
+    const auto* c = std::get_if<tac::Constant>(&cond);
+    if (c == nullptr) {
+      return std::nullopt;
+    }
+    const auto raw = bit_precise::raw_value(c->const_);
+    if (!raw) {
+      return std::nullopt;
+    }
+    return (*raw != 0) == when_true;
+  };
+  std::vector<bool> seen(instrs.size(), false);
+  std::vector<std::size_t> work{0};
+  while (!work.empty()) {
+    const std::size_t i = work.back();
+    work.pop_back();
+    if (i >= instrs.size() || seen[i]) {
+      continue;
+    }
+    seen[i] = true;
+    const tac::Type_instruction& ins = instrs[i];
+    if (std::holds_alternative<tac::Ret>(ins)) {
+      return true;
+    }
+    const auto branch = [&](const std::string& target, std::optional<bool> taken) {
+      if (taken != false) {
+        work.push_back(labels.at(target));
+      }
+      if (taken != true) {
+        work.push_back(i + 1);
+      }
+    };
+    if (const auto* jump = std::get_if<tac::Jump>(&ins)) {
+      work.push_back(labels.at(jump->target));
+    } else if (const auto* if_true = std::get_if<tac::JumpIfTrue>(&ins)) {
+      branch(if_true->target, known(if_true->condition, true));
+    } else if (const auto* if_false = std::get_if<tac::JumpIfFalse>(&ins)) {
+      branch(if_false->target, known(if_false->condition, false));
+    } else if (const auto* c = std::get_if<tac::FunctionCall>(&ins); c != nullptr && c->noreturn) {
+      continue;
+    } else {
+      work.push_back(i + 1);
+    }
+  }
+  return false;
+}
+
+}  // namespace
+
 // Translates a free-standing `Function(name, params, body)`, the shape
 // the unit tests build, as a function of `int` parameters returning
 // `int`.
@@ -2278,6 +2346,14 @@ tac::Function Translator::translate_function_decl(const c99::Type_function_decl&
   if (const passes::Symbol* sym = symbols.find(fd.name)) {
     if (const auto* f = std::get_if<passes::FunAttr>(&sym->attrs)) {
       is_global = f->is_global;
+      if (f->reset_stack && can_return(instrs)) {
+        throw CompileError(
+            "StackResetError",
+            pyrepr::string(fd.name) +
+                " starts with __c6502_reset_stack(), which discards the return address that "
+                "called it, but a path through it reaches a return or the end of its body. "
+                "End each path with an endless loop or a call of a `[[noreturn]]` function");
+      }
     }
   }
   std::vector<std::string> params;

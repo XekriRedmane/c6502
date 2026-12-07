@@ -69,6 +69,7 @@ __local_f2__4	EQU	$A7
 ; zp g1 size=1 at=auto def=true init=$4D weight=15
 ; zp g0 size=2 at=auto def=true init=$41,$00 weight=15
 ; runtime hargs_size=32 hargs_need=20
+; soft_stack
 ; @zp-link-meta-end
 
 rec:

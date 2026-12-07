@@ -118,6 +118,12 @@ converts a 16-bit value to its five decimal digits, two to a byte, for
 printing a number without dividing by ten. A call of constants folds
 to a constant. [builtins.md](builtins.md) describes them.
 
+A `[[noreturn]] void f(void)` whose body starts with
+`__c6502_reset_stack()` empties the hardware stack and the soft stack
+at its entry, so a call of it from any depth restarts the program at
+`f`. [builtins.md](builtins.md) describes it, under "Restarting at a
+function".
+
 ## `constexpr`
 
 C23's `constexpr` declares an object whose value is fixed when the

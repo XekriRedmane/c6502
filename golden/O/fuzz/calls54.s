@@ -70,6 +70,7 @@ __local_f3__p0_0	EQU	$B3
 ; item __zp_init section=.text local=false zero=false
 ; zp g1 size=2 at=auto def=true init=$7C,$00 weight=10
 ; runtime hargs_size=32 hargs_need=20
+; soft_stack
 ; @zp-link-meta-end
 
 rec:

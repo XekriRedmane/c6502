@@ -29,7 +29,10 @@
 #include <filesystem>
 #include <fstream>
 #include <initializer_list>
+#include <optional>
 #include <set>
+#include <string>
+#include <vector>
 #include <utility>
 
 #include "argparse.h"
@@ -53,6 +56,37 @@ namespace {
 using asdl::Int;
 
 CompileError link_error(const std::string& message) { return CompileError("LinkError", message); }
+
+// Throws when a unit's function resets only the hardware stack, which
+// `-O` chooses when the unit's own code never moves SSP, and another
+// unit's code moves SSP. Each restart would then leave SSP where the
+// abandoned calls had moved it, and the soft stack would run down
+// through memory. `metas[i]` is the metadata of `inputs[i]`.
+void check_stack_resets(const ld::Objects& inputs, const std::vector<LinkMetadata>& metas) {
+  const std::string* reset = nullptr;
+  std::size_t reset_unit = 0;
+  std::optional<std::size_t> soft_unit;
+  for (std::size_t i = 0; i < metas.size(); ++i) {
+    if (reset == nullptr && !metas[i].hardware_resets.empty()) {
+      reset = &metas[i].hardware_resets.front();
+      reset_unit = i;
+    }
+    if (!soft_unit && metas[i].soft_stack) {
+      soft_unit = i;
+    }
+  }
+  if (reset != nullptr && soft_unit) {
+    throw link_error(pyrepr::string(*reset) + " in " + inputs[reset_unit].first +
+                     " starts with __c6502_reset_stack(), and resets only the hardware stack, "
+                     "since nothing in its unit uses the soft stack, but " +
+                     inputs[*soft_unit].first +
+                     " uses the soft stack, whose pointer a restart has to reset too. Make "
+                     "every function of " +
+                     inputs[*soft_unit].first +
+                     " qualify for zp_abi, or compile " + inputs[reset_unit].first +
+                     " without -O, where the reset sets SSP as well");
+  }
+}
 
 constexpr Int kSpillStandIn = 0xF000;
 constexpr const char* kSpill = "__spill";
@@ -103,6 +137,7 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
     std::erase_if(meta.items, [](const ItemMeta& it) { return it.name == kZpInitFunction; });
     metas.push_back(std::move(meta));
   }
+  check_stack_resets(inputs, metas);
   if (std::optional<Library> library = runtime_library(objects, defsyms)) {
     objects.push_back(std::move(library->object));
     metas.push_back(std::move(library->meta));

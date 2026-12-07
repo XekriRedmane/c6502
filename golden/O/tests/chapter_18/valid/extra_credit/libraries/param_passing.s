@@ -804,6 +804,7 @@ __local_pass_mixed_reg_in_memory__7	EQU	$C3
 ; item str@1 section=.rodata local=true zero=false
 ; item str@2 section=.rodata local=true zero=false
 ; runtime hargs_size=32 hargs_need=0
+; soft_stack
 ; @zp-link-meta-end
 
 pass_unions_and_structs:

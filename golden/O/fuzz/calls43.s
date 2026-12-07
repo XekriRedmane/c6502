@@ -37,6 +37,7 @@ __local_main__8	EQU	$92
 ; item g0 section=.data local=false zero=false
 ; item g1 section=.data local=false zero=false
 ; runtime hargs_size=32 hargs_need=11
+; soft_stack
 ; @zp-link-meta-end
 
 f2:

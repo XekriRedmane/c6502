@@ -29,6 +29,7 @@ __zpabi_f1__p2_3	EQU	$85
 ; zp g1 size=1 at=auto def=true init=$47 weight=23
 ; zp g0 size=2 at=auto def=true init=$8A,$00 weight=11
 ; runtime hargs_size=32 hargs_need=20
+; soft_stack
 ; @zp-link-meta-end
 
 f3:

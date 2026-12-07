@@ -401,6 +401,10 @@ int Sizer::decimal_arith_size(const ir::DecimalArith& instr) const {
 // SSP+1, with SSP in zero page. Nothing when `amt` is 0.
 int ssp_sub_size(Int amt) { return amt == 0 ? 0 : 13; }
 
+// `LDX #$FF; TXS`, and `LDA #lo; STA SSP; LDA #hi; STA SSP+1` for the
+// soft stack.
+int reset_stack_size(const ir::ResetStack& r) { return 3 + (r.soft_stack ? 8 : 0); }
+
 int prologue_size(const ir::FunctionPrologue& p) {
   if (p.arg_bytes + p.local_bytes == 0) {
     return 0;
@@ -522,6 +526,8 @@ int Sizer::instr_size(const ir::Type_instruction& instr) const {
     }
     case ir::Kind_instruction::DecimalArith:
       return decimal_arith_size(std::get<ir::DecimalArith>(instr));
+    case ir::Kind_instruction::ResetStack:
+      return reset_stack_size(std::get<ir::ResetStack>(instr));
     case ir::Kind_instruction::Phi:
       throw InternalError("TypeError: sim.assembler: Phi node leaked past SSA destruction");
   }
@@ -1357,6 +1363,18 @@ void Emitter::instr(const ir::Type_instruction& instr, std::int64_t addr, Bytes&
     }
     case ir::Kind_instruction::DecimalArith:
       decimal_arith(std::get<ir::DecimalArith>(instr), out);
+      return;
+    case ir::Kind_instruction::ResetStack:
+      out.push_back(op_code("LDX", Mode::kImm));
+      out.push_back(0xFF);
+      out.push_back(implied("TXS"));
+      if (std::get<ir::ResetStack>(instr).soft_stack) {
+        const std::int64_t init = address("__ssp_init", 0);
+        lda_imm(init & 0xFF, out);
+        zp("STA", rt_.ssp, out);
+        lda_imm(init >> 8, out);
+        zp("STA", rt_.ssp + 1, out);
+      }
       return;
     case ir::Kind_instruction::Phi:
       throw InternalError("TypeError: sim.assembler: Phi node leaked past SSA destruction");

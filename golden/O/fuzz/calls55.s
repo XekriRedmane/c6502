@@ -23,6 +23,7 @@ g0	EQU	$26
 ; item __zp_init section=.text local=false zero=false
 ; zp g0 size=2 at=auto def=true init=$BD,$00 weight=12
 ; runtime hargs_size=32 hargs_need=24
+; soft_stack
 ; @zp-link-meta-end
 
 rec:

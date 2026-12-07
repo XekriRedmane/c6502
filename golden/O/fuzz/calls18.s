@@ -31,6 +31,7 @@ __local_rec__4	EQU	$93
 ; item main section=.text local=false zero=false
 ; item g0 section=.data local=false zero=false
 ; runtime hargs_size=32 hargs_need=11
+; soft_stack
 ; @zp-link-meta-end
 
 rec:

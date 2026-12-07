@@ -70,6 +70,7 @@ __local_ssum__s_1	EQU	$A6
 ; item __zp_init section=.text local=false zero=false
 ; zp g0 size=2 at=auto def=true init=$8D,$00 weight=17
 ; runtime hargs_size=32 hargs_need=22
+; soft_stack
 ; @zp-link-meta-end
 
 ssum:

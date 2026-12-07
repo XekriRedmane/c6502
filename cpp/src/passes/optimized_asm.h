@@ -36,6 +36,9 @@ struct RegionArgs {
   // The section of each function, for `apply_string_stubs`,
   // `apply_shared_tails`, and `apply_outline_runs`.
   SectionInfos sections;
+  // The functions that reset the stacks, which `optimized_program` gives
+  // to `apply_stack_resets` after the region.
+  NameSet stack_resets;
 };
 
 // What the region returns besides the program.

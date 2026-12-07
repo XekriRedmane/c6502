@@ -18,7 +18,7 @@ are empty. U1.INTRO and MAKE.INDATA are the exception to "nothing
 plays it": their translator ran both on a 6502 simulator against the
 originals and compared the screens and soft-switch accesses.
 
-The C is 4.2% larger than the original's code and data (see "Size").
+The C is 3.9% larger than the original's code and data (see "Size").
 The code columns alone don't compare, because the text that follows a
 `JSR` counts as code in the C's objects and as data in the original's
 listings.
@@ -106,17 +106,17 @@ and the units' objects.
 | `system_mlib.c` | 734 | 230 | 633 | 221 | -11.4% |
 | *u1system* | *1110* | *512* | *1064* | *499* | *-3.6%* |
 | `intro_show.c` | 745 | 447 | 906 | 691 | +34.0% |
-| `intro_actors.c` | 1143 | 130 | 1299 | 113 | +10.9% |
-| *u1intro* | *1888* | *577* | *2205* | *804* | *+22.1%* |
-| `makeindata.c` | 501 | 8 | 696 | 10 | +38.7% |
-| `makeindata_logo.c` | 0 | 1981 | 135 | 1872 | +1.3% |
+| `intro_actors.c` | 1143 | 130 | 1291 | 113 | +10.3% |
+| *u1intro* | *1888* | *577* | *2197* | *804* | *+21.7%* |
+| `makeindata.c` | 501 | 8 | 632 | 10 | +26.1% |
+| `makeindata_logo.c` | 0 | 1981 | 131 | 1872 | +1.1% |
 | `makeindata_art.c` | 0 | 11384 | 0 | 11384 | +0.0% |
-| *makeindata* | *501* | *13373* | *831* | *13266* | *+1.6%* |
+| *makeindata* | *501* | *13373* | *763* | *13266* | *+1.1%* |
 | `stuph_banks.c` | 0 | 3459 | 0 | 3459 | +0.0% |
-| `stuph_machine.c` | 920 | 71 | 1134 | 42 | +18.7% |
+| `stuph_machine.c` | 920 | 71 | 1130 | 42 | +18.3% |
 | `stuph_draw.c` | 602 | 17 | 743 | 18 | +22.9% |
-| `stuph_input.c` | 479 | 22 | 618 | 16 | +26.5% |
-| *stuph* | *2001* | *3569* | *2495* | *3535* | *+8.3%* |
+| `stuph_input.c` | 479 | 22 | 561 | 16 | +15.2% |
+| *stuph* | *2001* | *3569* | *2434* | *3535* | *+7.2%* |
 | `engine_boot.c` | 100 | 6 | 113 | 6 | +12.3% |
 | `engine_modes.c` | 247 | 997 | 323 | 961 | +3.2% |
 | `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% |
@@ -145,15 +145,15 @@ and the units' objects.
 | `dng_main.c` | 745 | 376 | 1046 | 70 | -0.4% |
 | `dng_view.c` | 1915 | 287 | 1891 | 194 | -5.3% |
 | `dng_gen.c` | 360 | 187 | 407 | 185 | +8.2% |
-| `dng_combat.c` | 1570 | 514 | 2136 | 113 | +7.9% |
-| `dng_monsters.c` | 1072 | 130 | 1248 | 1 | +3.9% |
+| `dng_combat.c` | 1570 | 514 | 2112 | 113 | +6.8% |
+| `dng_monsters.c` | 1072 | 130 | 1220 | 1 | +1.6% |
 | `dng_shape.c` | 159 | 2568 | 168 | 2567 | +0.3% |
-| *dng* | *5821* | *4062* | *6896* | *3130* | *+1.4%* |
-| `spa_main.c` | 1082 | 729 | 1892 | 130 | +11.7% |
+| *dng* | *5821* | *4062* | *6844* | *3130* | *+0.9%* |
+| `spa_main.c` | 1082 | 729 | 1782 | 130 | +5.6% |
 | `spa_flight.c` | 1278 | 366 | 1624 | 136 | +7.1% |
-| `spa_combat.c` | 1248 | 235 | 1458 | 0 | -1.7% |
+| `spa_combat.c` | 1248 | 235 | 1446 | 0 | -2.5% |
 | `spa_draw.c` | 1299 | 3693 | 1305 | 3669 | -0.4% |
-| *spa* | *4907* | *5023* | *6279* | *3935* | *+2.9%* |
+| *spa* | *4907* | *5023* | *6157* | *3935* | *+1.6%* |
 | `gen_main.c` | 1150 | 933 | 2130 | 146 | +9.3% |
 | `gen_format.c` | 1107 | 1298 | 1482 | 1049 | +5.2% |
 | `gen_image.c` | 0 | 3289 | 0 | 3328 | +1.2% |
@@ -167,7 +167,7 @@ and the units' objects.
 | `tm_cells.c` | 686 | 312 | 679 | 281 | -3.8% |
 | `tm_render.c` | 1046 | 1193 | 1120 | 1121 | +0.1% |
 | *tm* | *4865* | *3258* | *6634* | *1453* | *-0.4%* |
-| **Total** | **38733** | **47297** | **52010** | **37659** | **+4.2%** |
+| **Total** | **38733** | **47297** | **51699** | **37659** | **+3.9%** |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which

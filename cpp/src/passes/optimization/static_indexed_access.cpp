@@ -256,9 +256,10 @@ class Walker {
   // of its other terms into temporaries named after `addr`, the Var
   // that `address` matched. An add that `sums` already holds is reused
   // instead, so that the load and the store of `a[i][j] |= v` share one
-  // index. The caller empties `sums` at each label, jump, and return, so
-  // every add it holds was made earlier in the same block, and its
-  // operands are SSA values.
+  // index. Every term is a constant or an SSA value, so a reused sum
+  // holds the same value, and the caller empties `sums` at each label,
+  // jump, and return, so that every add it holds was made earlier in the
+  // same block.
   ir::Type_val index_of(const Address& hit, const ir::Type_val& addr, Instrs& out,
                         std::map<std::string, ir::Var, std::less<>>& sums) const {
     const std::string& like = std::get<ir::Var>(addr).name;

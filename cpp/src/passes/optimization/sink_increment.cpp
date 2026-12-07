@@ -232,8 +232,9 @@ ir::Function test_the_step(ir::Function fn, const PassContext& ctx) {
 }
 
 // Returns whether `name` is a static with internal linkage that no
-// pointer can reach: the unit never takes its address, it has no fixed
-// address, and it isn't volatile.
+// pointer can reach, because the unit never takes its address and it
+// has no fixed address. A volatile static, or one split into planes, is
+// refused too.
 bool unreachable_static(std::string_view name, const PassContext& ctx) {
   if (ctx.address_taken == nullptr || ctx.address_taken->contains(name) || ctx.is_ssa(name)) {
     return false;
@@ -270,13 +271,13 @@ bool touches(const ir::Type_instruction& instr, std::string_view name) {
   return false;
 }
 
-// Rewrites `t = G; ...; G = G ± c; ...; *t` in one block, the TAC of
-// `*G++` for a static pointer G, to access memory through G before the
-// step, so that the copy into `t` goes dead. Only the step defines G
-// between the copy and the access, nothing between the step and the
-// access reads G, and no pointer reaches G's own bytes
+// Rewrites `t = G; ...; G = G ± c; ...; *t` in one block segment, which
+// a call also ends, the TAC of `*G++` for a static pointer G, to access
+// memory through G before the step, so that the copy into `t` goes dead
+// when `*t` was its only use. Nothing between the copy and the access
+// but the step reads or writes G, and no pointer reaches G's own bytes
 // (`unreachable_static`), so moving the step past the access changes
-// nothing the block reads.
+// nothing the segment reads.
 ir::Function access_before_static_step(ir::Function fn, const PassContext& ctx) {
   if (ctx.ssa_dsts == nullptr || ctx.symbols == nullptr || ctx.address_taken == nullptr) {
     return fn;

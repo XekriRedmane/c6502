@@ -96,10 +96,8 @@ bool loads_y(const ir::Mov& m, const std::set<std::string, std::less<>>& frame) 
 std::vector<ir::Mov> keep_y_through_copies(std::vector<ir::Mov> movs,
                                            const std::set<std::string, std::less<>>& frame,
                                            const std::string& fn_name, int& cycle_counter) {
-  // Nothing reads Y's new value, so the move into Y can go after the last
-  // move that loads Y, unless a move before that one writes its source.
-  // Then its source is copied into a new temporary first, and the move
-  // into Y reads the copy at the end.
+  // `order_parallel_copies` puts every move that reads Y before the move
+  // into Y, so moving that one later changes no value another move reads.
   for (std::size_t i = 0; i < movs.size(); ++i) {
     if (!is_y(movs[i].dst)) {
       continue;

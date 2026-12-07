@@ -27,9 +27,9 @@ struct PassContext {
   SymbolTable* symbols = nullptr;
   NameSet* ssa_dsts = nullptr;
   // The statics whose address some function or initializer of the unit
-  // takes, or null when the pass sees one function alone and can't
-  // tell. A static with internal linkage that isn't in the set can't be
-  // reached through a pointer.
+  // takes, or null when the optimizer runs on one function alone. A
+  // static with internal linkage and no fixed address that isn't in the
+  // set can't be reached through a pointer.
   const NameSet* address_taken = nullptr;
 
   // Returns whether `name` is one of the SSA names, which is false

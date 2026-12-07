@@ -27,11 +27,12 @@ std::vector<asm_ast::Mov> order_parallel_copies(std::vector<asm_ast::Mov> movs,
 // edge's start and a move that reads Y, or between the move that writes
 // Y and the edge's end. A move loads Y when it has a `Frame`, `Stack`,
 // `Indirect`, or `IndirectZp` operand, or a `Pseudo` that will become a
-// `Frame` byte: one in `frame`, or a temporary of
+// `Frame` byte, which is one in `frame` or a temporary of
 // `order_parallel_copies`. The move that writes Y goes after the last
 // move that loads Y, and each move that reads Y goes before the first
-// move that loads Y. Where the order forbids either, the value goes
-// through a new temporary, named as `order_parallel_copies` names one.
+// move that loads Y. Where a move in between writes the source of the
+// first or reads the destination of the second, the value goes through
+// a new temporary, named as `order_parallel_copies` names one.
 std::vector<asm_ast::Mov> keep_y_through_copies(std::vector<asm_ast::Mov> movs,
                                                 const std::set<std::string, std::less<>>& frame,
                                                 const std::string& fn_name, int& cycle_counter);

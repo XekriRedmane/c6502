@@ -97,8 +97,8 @@ int main(void) { return f(6.0); }
 }
 
 TEST_CASE("cse sim: a row offset kept across a store to another array") {
-  // GL and GH are different objects, so the store to GL leaves PY, and
-  // PY * 11 is computed once.
+  // GL and GH are different objects, so the store to GL keeps PY in the
+  // table, and PY * 11 is computed once.
   const std::string src = R"c(unsigned char GL[11][11], GH[11][11];
 unsigned char PX, PY;
 void put(unsigned char b) { GL[PY][PX] = b; GH[PY][PX] = b + 1; }

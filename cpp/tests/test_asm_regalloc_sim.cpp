@@ -77,7 +77,7 @@ TEST_CASE("asm_regalloc sim: a value moved into Y on an edge survives a spilled 
   // `l12`'s high byte is 0 on every pass and stays in Y, and `w14` is
   // spilled to `main`'s frame. The copies on the loop's back edge put 0
   // in Y and then stored `w14` to its frame slot, whose `LDY #1`
-  // replaced it, so `z3` came out 257 (`fuzz.stmts` seed 90087).
+  // overwrote the 0, so `z3` came out 257 (`fuzz.stmts` seed 90087).
   const char* src = R"c(unsigned int acc;
 void mix(unsigned long v) {
     acc = (unsigned int)v ^ (unsigned int)(v >> 16);

@@ -22,8 +22,9 @@ using K = ir::Kind_instruction;
 using BK = ir::Kind_binary_operator;
 using Table = std::map<std::string, std::string, std::less<>>;
 
-// A value read from memory. `objects` are the named objects it reads,
-// and `through_pointer` is set when it reads through a pointer or at a
+// A value that reads memory, by a load or by a computation from a
+// static. `objects` are the named objects it reads, and
+// `through_pointer` is set when it reads through a pointer or at a
 // constant address, which any write may change. `past_write` is set
 // once a write to another object has left it in the table.
 struct LoadEntry {
@@ -180,14 +181,13 @@ class Keys {
     return asdl::dump(v);
   }
 
-  // Returns whether `instr` only reads memory: it converts a static, such
-  // as `ZeroExtend(PY)`, or it's a load that `past_write` says the table
-  // kept across a write. A repeat of one is left in place, since reading
-  // the memory again costs no more than keeping the first result in a
-  // slot, and is recorded with `same` so that the work computed from
-  // it, such as `PY * 11`, still matches the first. A load with no write
-  // since the first is replaced, as before writes to other objects kept
-  // loads.
+  // Returns whether a repeat of `instr` is left in place to read memory
+  // again, which costs no more than keeping the first result in a slot.
+  // That is the case for a conversion of a static, such as
+  // `ZeroExtend(PY)`, and for a load that the table kept across a write
+  // (`past_write`). The caller records the repeat with `same`, so that
+  // the work computed from it, such as `PY * 11`, still matches the
+  // first.
   bool rereads(const ir::Type_instruction& instr, bool past_write) const {
     switch (ir::kind(instr)) {
       case K::Load:
@@ -218,10 +218,10 @@ class Keys {
     same_.insert_or_assign(name, it != same_.end() ? it->second : first);
   }
 
-  // Returns the static object that the pointer `v` points into: `v` is
-  // the address of the object plus or minus integers, with every value
-  // on the way a pointer, and C keeps such a pointer inside the object
-  // or one past it (C99 §6.5.6p8). Returns none otherwise.
+  // Returns the static object or function that the pointer `v` points
+  // into, when `v` is its address plus or minus integers and every value
+  // on the way is a pointer. C keeps such a pointer inside the object or
+  // one past its end (C99 §6.5.6p8). Returns none otherwise.
   std::optional<std::string> pointee_object(const ir::Type_val& v, int depth = 0) const {
     const auto* var = std::get_if<ir::Var>(&v);
     if (var == nullptr) {
@@ -295,9 +295,9 @@ class Keys {
 
   // Returns whether a write to the object `a` may change a byte of the
   // object `b`. Two different objects declared without a fixed address
-  // don't overlap (C99 §6.2.4). Objects at fixed addresses overlap when
-  // their bytes do, and one at a fixed address may sit on any object
-  // the linker places or on a local.
+  // don't overlap (C99 §6.2.4). Two objects at fixed addresses overlap
+  // when their bytes do, or when the size of either is unknown. One at a
+  // fixed address may sit on any object the linker places or on a local.
   bool may_overlap(std::string_view a, std::string_view b) const {
     if (a == b) {
       return true;
@@ -332,8 +332,8 @@ class Keys {
     return types_.emplace(name, sym != nullptr ? asdl::dump(sym->type) : std::string("-")).first->second;
   }
 
-  // A computation's key. A `kLoad` reads memory: the named objects in
-  // `objects`, and anything when `through_pointer` is set.
+  // A computation's key. A `kLoad` reads the named objects in `objects`,
+  // and may read any memory when `through_pointer` is set.
   enum Kind { kPure, kLoad };
   struct Key {
     Kind kind;
@@ -372,8 +372,9 @@ class Keys {
         if (link_time(b.src1) && link_time(b.src2)) {
           return std::nullopt;
         }
-        // Each use of a static pointer plus an offset, such as `p + 6`,
-        // reads `(p),Y`, and a merged sum would be held in a slot.
+        // An access through a static pointer plus an offset, such as
+        // `p + 6`, goes through `(p),Y`, and a merged sum would be held in
+        // a slot.
         if (!reads.empty() && pointer_type(dst_var->name)) {
           return std::nullopt;
         }
@@ -479,10 +480,12 @@ class Keys {
     }
   }
 
-  // Drops from `loads` each value that `instr` may change: those that
-  // read an object that may overlap the one named object it writes, or
-  // every one when it writes through a pointer that `pointee_object`
-  // can't place, calls, or touches a volatile object.
+  // Drops from `loads` each value that `instr` may change. A write to one
+  // named object drops the values read through a pointer and those that
+  // read an object it may overlap, and marks the rest `past_write`. Any
+  // other write to memory, such as a store through a pointer that
+  // `pointee_object` can't place, a call, or a volatile access, drops
+  // every value.
   void kill(const ir::Type_instruction& instr, LoadTable& loads) const {
     const std::optional<std::string> object = written_object(instr);
     if (!object) {
@@ -507,9 +510,9 @@ class Keys {
   }
 
   // Returns the one object that `instr` writes, when it writes a single
-  // named object that isn't volatile: the destination of a computation
-  // that isn't an SSA value, the array of an `IndexedSymbolStore`, or
-  // the `pointee_object` of a store's pointer.
+  // named object that isn't volatile. That object is the destination of
+  // a computation that isn't an SSA value, the array of an
+  // `IndexedSymbolStore`, or the `pointee_object` of a store's pointer.
   std::optional<std::string> written_object(const ir::Type_instruction& instr) const {
     std::string name;
     if (const auto* s = std::get_if<ir::IndexedSymbolStore>(&instr)) {
@@ -590,9 +593,9 @@ class Keys {
     std::optional<asdl::Int> size;
   };
 
-  // Returns where `name` lies: the fixed address and size of a static
-  // declared at one, or no start for a local or a static the linker
-  // places. Returns none for a name that isn't an object.
+  // Returns the fixed address and size of a static declared at one, and
+  // no start for a local or a static the linker places. Returns none for
+  // a name that isn't an object.
   std::optional<Placement> placement(std::string_view name) const {
     const Symbol* sym = symbols_.find(name);
     if (sym == nullptr) {

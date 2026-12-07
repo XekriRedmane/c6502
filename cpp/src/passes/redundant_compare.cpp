@@ -38,6 +38,9 @@
 // subtraction's borrow again, so it goes when nothing between the two
 // writes C or the operands (`carry_of_subtract`).
 //
+// A branch to a test of A's sign, on a path where the sign is known,
+// goes where the test would send it (`thread_known_sign`).
+//
 // `CMP #$80` sets C to bit 7, which N holds, and `CMP #1` sets C when
 // the register isn't 0, which Z tells. So `CMP #$80; BCS L` (`CPX`,
 // `CPY`) becomes `BMI L`, and `BCC` `BPL`, when the instruction that set
@@ -630,6 +633,113 @@ Rewrites signed_compare_of_nonnegative(Instrs instrs, const LabelMap& labels,
   return out;
 }
 
+// Returns the sign of A (true when negative) on the taken path of the
+// branch at `instrs[p]`: a `BMI` or `BPL` on flags set from A decides it
+// itself, and otherwise a `BMI` or `BPL` on A that fell through before
+// it, with only compares, branches, and moves that leave A between.
+std::optional<bool> sign_of_a_at(Instrs instrs, std::size_t p, const LabelRefs& refs) {
+  const auto& branch = std::get<ir::Branch>(instrs[p]);
+  if (isa<ir::MI, ir::PL>(branch.cond) && flags_from(instrs, p, kA, &refs)) {
+    return isa<ir::MI>(branch.cond);
+  }
+  for (std::size_t j = p; j-- > 0;) {
+    const ir::Type_instruction& ins = instrs[j];
+    if (const auto* b = as<ir::Branch>(ins)) {
+      if (isa<ir::MI, ir::PL>(b->cond) && flags_from(instrs, j, kA, &refs)) {
+        return isa<ir::PL>(b->cond);
+      }
+      continue;
+    }
+    if (isa<ir::Compare>(ins)) {
+      continue;
+    }
+    const auto* mov = as<ir::Mov>(ins);
+    if (mov == nullptr || is_a(mov->dst) || kills_a(ins)) {
+      return std::nullopt;
+    }
+  }
+  return std::nullopt;
+}
+
+// A branch to a label that a test of A's sign follows (`L: ORA #$00;
+// BPL T`, or the `BPL` alone), where the sign is known on the branch's
+// path, goes to where that test sends it: to `T`, or past the test to a
+// label after it. `ORA #$00` changes only N and Z, which it sets from
+// A, so the path that skips it must have had them set from A, or have
+// them dead where it lands. Returns whether a branch moved.
+//
+//     ORA #$00; BMI L; CMP #9; BCC L; ...  L: ORA #$00; BPL T; CMP #$F8
+//
+// sends the `BMI` past the `BPL` and the `BCC`, which the `BMI` fell
+// through to, to `T`.
+bool thread_known_sign(std::vector<ir::Type_instruction>& instrs, const LabelMap& labels,
+                       const LabelRefs& refs) {
+  for (std::size_t p = 0; p < instrs.size(); ++p) {
+    const auto* branch = as<ir::Branch>(instrs[p]);
+    if (branch == nullptr) {
+      continue;
+    }
+    const long l = labels.find(branch->target);
+    if (l < 0) {
+      continue;
+    }
+    auto q = static_cast<std::size_t>(l);
+    while (q < instrs.size() && isa<ir::Label>(instrs[q])) {
+      ++q;
+    }
+    bool ora_first = false;
+    if (q < instrs.size()) {
+      if (const auto* ora = as<ir::Or>(instrs[q]);
+          ora != nullptr && is_a(ora->dst) && ora->src == ir::Type_operand{ir::Imm{.value = 0}}) {
+        ora_first = true;
+        ++q;
+      }
+    }
+    const auto* test = q < instrs.size() ? as<ir::Branch>(instrs[q]) : nullptr;
+    if (test == nullptr || q == p || !isa<ir::MI, ir::PL>(test->cond)) {
+      continue;
+    }
+    // Without the `ORA`, the test reads the flags of the branch's path.
+    const bool same_flags = flags_from(instrs, p, kA, &refs);
+    if (!same_flags && !ora_first) {
+      continue;
+    }
+    const std::optional<bool> negative = sign_of_a_at(instrs, p, refs);
+    if (!negative) {
+      continue;
+    }
+    if (*negative == isa<ir::MI>(test->cond)) {
+      const long t = labels.find(test->target);
+      if (t < 0 || test->target == branch->target ||
+          (!same_flags && !flags_dead_at(instrs, labels, static_cast<std::size_t>(t)))) {
+        continue;
+      }
+      instrs[p] = ir::Branch{.cond = branch->cond, .target = test->target};
+      return true;
+    }
+    if (!same_flags && !flags_dead_at(instrs, labels, q + 1)) {
+      continue;
+    }
+    const ir::Type_condition cond = branch->cond;
+    std::string name;
+    if (q + 1 < instrs.size() && isa<ir::Label>(instrs[q + 1])) {
+      name = std::get<ir::Label>(instrs[q + 1]).name;
+    } else {
+      name = branch->target + "_sign";
+      while (labels.contains(name)) {
+        name += "_";
+      }
+      instrs.insert(instrs.begin() + static_cast<std::ptrdiff_t>(q + 1), ir::Label{.name = name});
+      if (p > q) {
+        ++p;
+      }
+    }
+    instrs[p] = ir::Branch{.cond = cond, .target = name};
+    return true;
+  }
+  return false;
+}
+
 void apply_rewrites(std::vector<ir::Type_instruction>& instrs, const Rewrites& rewrites) {
   std::vector<ir::Type_instruction> out;
   out.reserve(instrs.size());
@@ -671,6 +781,9 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
   }
   if (!carry.empty()) {
     apply_rewrites(fn.instructions, carry);
+    return;
+  }
+  if (thread_known_sign(fn.instructions, labels, refs)) {
     return;
   }
   std::set<std::size_t> drop = drop_compares_with_zero(instrs, labels, refs, nullptr);

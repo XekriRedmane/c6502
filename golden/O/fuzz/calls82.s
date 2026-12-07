@@ -245,12 +245,9 @@ f3:
    ORA   __local_f3__r_1
    BEQ   .and_false@1
    LDA   __local_f3__2
-   SEC
-   SBC   #$01
-   BVC   .jcmp_novf@4
-   EOR   #$80
-.jcmp_novf@4:
-   BPL   .and_false@1
+   BMI   .jcmp_sign@4
+   BNE   .and_false@1
+.jcmp_sign@4:
    LDA   #$01
    STA   __local_f3__1
    LDA   #$00

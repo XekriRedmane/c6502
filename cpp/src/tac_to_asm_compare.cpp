@@ -551,12 +551,52 @@ Instrs jcmp_unsigned_ordering(const ir::Type_operand& left_op, const ir::Type_op
 // B<cond> target`, 2 instructions where the SBC form takes 6 or more.
 // That holds for a 1-byte `signed char >= 0` (the tail of a rotated
 // countdown loop) and for any wider signed compare with zero.
+//
+// A 1-byte compare with a constant splits on the sign of the variable,
+// which its load sets N from, and compares unsigned within a sign,
+// where the unsigned order is the signed one. For `a < k` with `k >=
+// 0`, a negative `a` is less, so it's `LDA a; BMI T; CMP #k; BCC T`,
+// and with `k < 0` a nonnegative `a` isn't, so it's `LDA a; BPL skip;
+// CMP #k; BCC T; skip:`. That's as long as `SEC; SBC #k; BVC; EOR #$80`
+// and leaves `a` in A. A constant on the left, `k < a`, is `a >= k + 1`.
 Instrs jcmp_signed_ordering(Translator& t, const ir::Type_operand& left_op,
                             const ir::Type_operand& right_op, int size,
                             const ir::Type_condition& branch_cond, const std::string& target) {
   if (imm_zero(right_op)) {
     return {ir::Mov{.src = byte_at(left_op, size - 1), .dst = reg_a()},
             ir::Branch{.cond = branch_cond, .target = target}};
+  }
+  const auto* right_imm = as<ir::Imm>(right_op);
+  const auto* left_imm = as<ir::Imm>(left_op);
+  if (size == 1 && (right_imm == nullptr) != (left_imm == nullptr) &&
+      (left_imm == nullptr || (left_imm->value & 0xFF) != 0x7F)) {
+    bool less = isa<ir::MI>(branch_cond);
+    asdl::Int k = right_imm != nullptr ? right_imm->value & 0xFF : (left_imm->value + 1) & 0xFF;
+    const ir::Type_operand& value = right_imm != nullptr ? left_op : right_op;
+    if (left_imm != nullptr) {
+      less = !less;
+    }
+    if (k == 0) {
+      return {ir::Mov{.src = value, .dst = reg_a()},
+              ir::Branch{.cond = less ? ir::Type_condition{ir::MI{}} : ir::Type_condition{ir::PL{}},
+                         .target = target}};
+    }
+    const bool k_negative = k >= 0x80;
+    const ir::Type_condition sign_cond =
+        k_negative ? ir::Type_condition{ir::PL{}} : ir::Type_condition{ir::MI{}};
+    // A sign that decides the compare for this branch goes to `target`
+    // (`a < k` with `a` negative, `a >= k` with it nonnegative), and the
+    // other sign past the unsigned compare.
+    const bool sign_taken = less != k_negative;
+    const std::string skip = sign_taken ? target : t.make_label("jcmp_sign");
+    Instrs out{ir::Mov{.src = value, .dst = reg_a()}, ir::Branch{.cond = sign_cond, .target = skip},
+               ir::Compare{.left = reg_a(), .right = ir::Imm{.value = k}},
+               ir::Branch{.cond = less ? ir::Type_condition{ir::CC{}} : ir::Type_condition{ir::CS{}},
+                          .target = target}};
+    if (!sign_taken) {
+      out.push_back(ir::Label{.name = skip});
+    }
+    return out;
   }
   const std::string novf_label = t.make_label("jcmp_novf");
   Instrs out{ir::Mov{.src = byte_at(left_op, 0), .dst = reg_a()}, ir::SetCarry{},

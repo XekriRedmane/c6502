@@ -1368,9 +1368,6 @@ resolve_attack:
    CLC
    ADC   #$03
    JMP   .switch@9_break
-.case@11:
-   DEX
-   JMP   .sink@0
 .if_end@69:
    JSR   auto_heal@run0
    LDX   #>S_MISSES
@@ -1383,6 +1380,9 @@ resolve_attack:
    JSR   print_member_name
 .if_end@72:
    JMP   delay_with_animation
+.case@11:
+   DEX
+   JMP   .sink@0
 .case@12:
    TXA
    SEC
@@ -1422,12 +1422,9 @@ resolve_attack:
    BEQ   .if_end@66
 .if_else@67:
    TXA
-   SEC
-   SBC   #$1F
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
    BMI   .if_end@68
+   CMP   #$1F
+   BCC   .if_end@68
    LDX   #$1E
 .if_end@68:
 .if_end@66:
@@ -2161,10 +2158,10 @@ handle_mob_encounter:
    SEC
    SBC   ADJACENT_THREAT
    STA   __local_handle_mob_encounter__courage
-   BPL   .if_else@152
+   BPL   .handle_mob_encounter@asm_ssa_block@2
    LDA   #$04
    BNE   .if_end@151
-.if_else@152:
+.handle_mob_encounter@asm_ssa_block@2:
    CMP   #$1D
    BCC   .sink@2
    LDA   #$1C

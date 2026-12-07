@@ -723,9 +723,93 @@ class Inliner {
   bool changed_ = false;
 };
 
+const std::string* var_name(const ir::Type_val& v) {
+  const auto* var = std::get_if<ir::Var>(&v);
+  return var == nullptr ? nullptr : &var->name;
+}
+
+// Returns the names in `fn` that hold the address of a static object
+// plus constants, each defined once and read only as the pointer of a
+// `Load` or `Store` or by an add that makes another such name. The asm
+// stage writes an access through one as an absolute operand
+// (`LDA tiles+300`), so neither the address nor its adds cost a byte.
+NameSet absolute_addresses(const ir::Function& fn, const SymbolTable& symbols) {
+  OrderedMap<std::string, int> defs;
+  for (const auto& ins : fn.instructions) {
+    for (const auto name : defs_in(ins)) {
+      ++defs[std::string(name)];
+    }
+  }
+  const auto once = [&](const ir::Type_val& v) {
+    const ir::Var* var = std::get_if<ir::Var>(&v);
+    const int* n = var == nullptr ? nullptr : defs.find(var->name);
+    return n != nullptr && *n == 1;
+  };
+  NameSet out;
+  for (const auto& ins : fn.instructions) {
+    if (const auto* g = std::get_if<ir::GetAddress>(&ins); g != nullptr && once(g->dst)) {
+      const std::string* obj = var_name(g->operand);
+      const Symbol* sym = obj == nullptr ? nullptr : symbols.find(*obj);
+      if (sym != nullptr && std::holds_alternative<StaticAttr>(sym->attrs)) {
+        out.insert(std::get<ir::Var>(g->dst).name);
+      }
+    } else if (const auto* b = std::get_if<ir::Binary>(&ins);
+               b != nullptr && std::holds_alternative<ir::Add>(b->op) && once(b->dst)) {
+      const std::string* s1 = var_name(b->src1);
+      const std::string* s2 = var_name(b->src2);
+      if ((s1 != nullptr && out.contains(*s1) && std::holds_alternative<ir::Constant>(b->src2)) ||
+          (s2 != nullptr && out.contains(*s2) && std::holds_alternative<ir::Constant>(b->src1))) {
+        out.insert(std::get<ir::Var>(b->dst).name);
+      }
+    }
+  }
+  bool changed = true;
+  while (changed) {
+    changed = false;
+    for (const auto& ins : fn.instructions) {
+      std::vector<std::string_view> uses = uses_in(ins);
+      std::vector<const std::string*> pointers;
+      if (const auto* l = std::get_if<ir::Load>(&ins)) {
+        pointers.push_back(var_name(l->src_ptr));
+      } else if (const auto* s = std::get_if<ir::Store>(&ins)) {
+        pointers.push_back(var_name(s->dst_ptr));
+      } else if (const auto* b = std::get_if<ir::Binary>(&ins);
+                 b != nullptr && var_name(b->dst) != nullptr && out.contains(*var_name(b->dst))) {
+        pointers.push_back(var_name(b->src1));
+        pointers.push_back(var_name(b->src2));
+      }
+      for (const std::string* p : pointers) {
+        const auto it = p == nullptr ? uses.end() : std::find(uses.begin(), uses.end(), *p);
+        if (it != uses.end()) {
+          uses.erase(it);
+        }
+      }
+      for (const auto name : uses) {
+        if (const auto it = out.find(name); it != out.end()) {
+          out.erase(it);
+          changed = true;
+        }
+      }
+      if (const auto name = defs_in(ins); !name.empty() && std::holds_alternative<ir::Binary>(ins)) {
+        // An add whose operand stopped being an address is no longer one.
+        const auto& b = std::get<ir::Binary>(ins);
+        const std::string* s1 = var_name(b.src1);
+        const std::string* s2 = var_name(b.src2);
+        const bool from_address = (s1 != nullptr && out.contains(*s1)) || (s2 != nullptr && out.contains(*s2));
+        if (const auto it = out.find(name.front()); it != out.end() && !from_address) {
+          out.erase(it);
+          changed = true;
+        }
+      }
+    }
+  }
+  return out;
+}
+
 }  // namespace
 
 int inline_cost(const ir::Function& fn, const SymbolTable& symbols) {
+  const NameSet absolute = absolute_addresses(fn, symbols);
   int total = 0;
   const Instrs& body = fn.instructions;
   for (std::size_t idx = 0; idx < body.size(); ++idx) {
@@ -740,8 +824,32 @@ int inline_cost(const ir::Function& fn, const SymbolTable& symbols) {
       total += 3;
       continue;
     }
+    if (const auto d = defs_in(ins); !d.empty() && absolute.contains(d.front())) {
+      continue;
+    }
+    // A constant index of a named array, and a pointer that holds an
+    // absolute address, go into the access's operand (`LDA tiles+105`),
+    // so only the bytes moved count.
+    const auto constant = [](const ir::Type_val& v) { return std::holds_alternative<ir::Constant>(v); };
+    const auto fixed = [&](const ir::Type_val& v) {
+      const std::string* p = var_name(v);
+      return constant(v) || (p != nullptr && absolute.contains(*p));
+    };
+    const ir::Type_val* folded = nullptr;
+    if (const auto* l = std::get_if<ir::IndexedLoad>(&ins); l != nullptr && constant(l->index)) {
+      folded = &l->index;
+    } else if (const auto* s = std::get_if<ir::IndexedSymbolStore>(&ins); s != nullptr && constant(s->index)) {
+      folded = &s->index;
+    } else if (const auto* load = std::get_if<ir::Load>(&ins); load != nullptr && fixed(load->src_ptr)) {
+      folded = &load->src_ptr;
+    } else if (const auto* store = std::get_if<ir::Store>(&ins); store != nullptr && fixed(store->dst_ptr)) {
+      folded = &store->dst_ptr;
+    }
     int widest = 0;
     for (const ir::Type_val* v : vals_in(ins)) {
+      if (v == folded) {
+        continue;
+      }
       if (const auto s = val_shape(*v, symbols); s && s->width > widest) {
         widest = s->width;
       }

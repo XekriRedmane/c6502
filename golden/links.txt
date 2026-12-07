@@ -37,10 +37,10 @@ run ["c6502", "-O", "-T", "examples/zork/interpreter.ld", "examples/zork/main.c"
 status 0
 file all/decode.o sha256 3561a9f9ff01010b26b1a8e47d4e1e86095d33cef547e0b8b264ce802dcd1020 67228
 file all/disk.o sha256 2527fc64adfc84b86132f11745d67e82312cd69933d563912d2bddbe075a15eb 22092
-file all/input.o sha256 7419c267fc2be594b54f1edff9301f0ff5c83fca2693728c29cb37acbbfe38a3 45848
+file all/input.o sha256 942ec638f1197920347596277d66a7a4b906d9a21e154e9d1247063dce98c455 45852
 file all/main.o sha256 b021a2ea1f1e0dcce32d9294d047952c822d4425d0558f43a200954df1e41e95 26412
 file all/numbers.o sha256 856b8cc3b95b4466c1b0b63f9b5b14f61291e9d10e37d846eb5cc4f42eb50eae 31992
-file all/objects.o sha256 c08b5b5f94b05898e97b26abe165b02a4aef0074fac7b5da457dba4558ac2316 51076
+file all/objects.o sha256 fe8070f7f51d5879d306146e7fc7468c5acdda40c81417aa09250e64ff58ee7f 51076
 file all/output.o sha256 52d28edaa261139395b2f31b0afaaf6fadcb6e4c8aa19a08f13bb5bb32f0920e 28992
 file all/pages.o sha256 a0ca9ae50924ad63b1e5bef521fe4a6792b768e78576a47c6c4cfeafe3362dce 28372
 file all/prompts.o sha256 8aca6668b5cd92959331761522be411a7a582927f575dd584a03932fb45cabc8 27468
@@ -48,16 +48,16 @@ file all/save.o sha256 6490679d5fa442cba629158b881ff47dba64673f38bc203c3dd9caec8
 file all/zstring.o sha256 17fdca7320c68c8bb3c8e30b8ed8d55c16d201bfbeb955fdebb15862c5e3183b 24264
 file decode.o sha256 3561a9f9ff01010b26b1a8e47d4e1e86095d33cef547e0b8b264ce802dcd1020 67228
 file disk.o sha256 2527fc64adfc84b86132f11745d67e82312cd69933d563912d2bddbe075a15eb 22092
-file input.o sha256 7419c267fc2be594b54f1edff9301f0ff5c83fca2693728c29cb37acbbfe38a3 45848
+file input.o sha256 942ec638f1197920347596277d66a7a4b906d9a21e154e9d1247063dce98c455 45852
 file main.o sha256 b021a2ea1f1e0dcce32d9294d047952c822d4425d0558f43a200954df1e41e95 26412
 file numbers.o sha256 856b8cc3b95b4466c1b0b63f9b5b14f61291e9d10e37d846eb5cc4f42eb50eae 31992
-file objects.o sha256 c08b5b5f94b05898e97b26abe165b02a4aef0074fac7b5da457dba4558ac2316 51076
+file objects.o sha256 fe8070f7f51d5879d306146e7fc7468c5acdda40c81417aa09250e64ff58ee7f 51076
 file output.o sha256 52d28edaa261139395b2f31b0afaaf6fadcb6e4c8aa19a08f13bb5bb32f0920e 28992
 file pages.o sha256 a0ca9ae50924ad63b1e5bef521fe4a6792b768e78576a47c6c4cfeafe3362dce 28372
 file prompts.o sha256 8aca6668b5cd92959331761522be411a7a582927f575dd584a03932fb45cabc8 27468
 file save.o sha256 6490679d5fa442cba629158b881ff47dba64673f38bc203c3dd9caec8bf86759 25792
-file zork sha256 1464a93cef2dc96fc1ffb3f191fe5da8e476fa38584933d5b8370365f84bb58e 62564
-file zork_sources sha256 1464a93cef2dc96fc1ffb3f191fe5da8e476fa38584933d5b8370365f84bb58e 62564
+file zork sha256 44bea3465164e39ea2daf282e48b62523bc8335e541c0e75be3d9aa1d9c7d5fe 62564
+file zork_sources sha256 44bea3465164e39ea2daf282e48b62523bc8335e541c0e75be3d9aa1d9c7d5fe 62564
 file zstring.o sha256 17fdca7320c68c8bb3c8e30b8ed8d55c16d201bfbeb955fdebb15862c5e3183b 24264
 end
 job game lode_runner
@@ -166,12 +166,12 @@ status 0
 cd .
 run ["c6502", "-O", "-T", "examples/ali_baba/ali_baba.ld", "examples/ali_baba/main.c", "examples/ali_baba/init.c", "examples/ali_baba/turn.c", "examples/ali_baba/input.c", "examples/ali_baba/combat.c", "examples/ali_baba/ai.c", "examples/ali_baba/events.c", "examples/ali_baba/entities.c", "examples/ali_baba/map.c", "examples/ali_baba/display.c", "examples/ali_baba/util.c", "examples/ali_baba/text.c", "examples/ali_baba/sound.c", "examples/ali_baba/hrcg.c", "-o", "ali_baba_sources"]
 status 0
-file ai.o sha256 4d0b8e5b9cf946f438564fd0f8480e49b65737326a2fb515c8e92312d2ee94ef 66028
-file ali_baba sha256 8bf80e463eceb40e9d38e7f7e699d53e7ccd0267d91f112ef958f85309a745ea 145728
-file ali_baba_default sha256 275999a165682bb90814cac73137a81e0b249f25c22dc2a04195c032c02cb21e 144768
-file ali_baba_sim sha256 663dbcb140617babad5bbde192745d049941b0857ee9b041ceec364d165d8513 147040
-file ali_baba_sources sha256 8bf80e463eceb40e9d38e7f7e699d53e7ccd0267d91f112ef958f85309a745ea 145728
-file all/ai.o sha256 4d0b8e5b9cf946f438564fd0f8480e49b65737326a2fb515c8e92312d2ee94ef 66028
+file ai.o sha256 dd445b45436d2c8352d98327498009f685eff36a2302e053a1c1e5e011fa2f05 66200
+file ali_baba sha256 8896fe626274fdf78ad1e2230e799d4bc81bf9227e658f738ae41aee21ebcab9 145760
+file ali_baba_default sha256 17398598e1579b430ed49a306cf432dcd8b6bb5a3ab4f2b128e4f339e8171946 144800
+file ali_baba_sim sha256 6f50442fa9c1ce06273d52c60aaecf6a19dc74734361755c6d52f59f8a04b29b 147072
+file ali_baba_sources sha256 8896fe626274fdf78ad1e2230e799d4bc81bf9227e658f738ae41aee21ebcab9 145760
+file all/ai.o sha256 dd445b45436d2c8352d98327498009f685eff36a2302e053a1c1e5e011fa2f05 66200
 file all/combat.o sha256 12e14fe4010d1adff7eda220ebd875825967cb4dde94bf40ece2a96ad9cd3369 117212
 file all/display.o sha256 83af0dd0e4cf638145d8bc46c2dc6dda5c92beb67202b8e863d5e67bac9f3a52 41776
 file all/entities.o sha256 543666300da178c192686a586e5a28943961f45e271f3929d970ae8c102324cc 66760

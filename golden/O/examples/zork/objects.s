@@ -3,9 +3,9 @@ SSP	EQU	$01
 FP	EQU	$03
 DPTR	EQU	$05
 get_object_addr@ret	EQU	$07
-attr_mask	EQU	$09
-props	EQU	$0B
-attr_ptr	EQU	$0D
+props	EQU	$09
+attr_ptr	EQU	$0B
+attr_mask	EQU	$0D
 __monitor_zp_1f	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21
@@ -275,9 +275,9 @@ COUT1	EQU	$FDF0
 ; item instr_put_prop section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp get_object_addr@ret size=2 at=auto def=true init= local=true
+; zp props size=2 at=auto def=true init=$00,$00 weight=90 local=true
+; zp attr_ptr size=2 at=auto def=true init=$00,$00 weight=39 local=true
 ; zp attr_mask size=2 at=auto def=true init=$00,$00 weight=20 local=true
-; zp props size=2 at=auto def=true init=$00,$00 weight=18 local=true
-; zp attr_ptr size=2 at=auto def=true init=$00,$00 weight=7 local=true
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=

@@ -2,6 +2,7 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+globl_ptr	EQU	$26
 __local_main__1	EQU	$81
 __local_main__d	EQU	$88
 __local_kill_aliased__1	EQU	$91
@@ -26,12 +27,11 @@ __local_kill_aliased__d	EQU	$98
 ; call target -> update_ptr
 ; item save_ptr section=.text local=false zero=false
 ; item update_ptr section=.text local=false zero=false
-; item update_ptr@run1 section=.text local=true zero=false
-; item update_ptr@run0 section=.text local=true zero=false
 ; item target section=.text local=false zero=false
 ; item kill_aliased section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item globl_ptr section=.bss local=false zero=true
+; item __zp_init section=.text local=false zero=false
+; zp globl_ptr size=2 at=auto def=true init=$00,$00 weight=29
 ; runtime hargs_size=32 hargs_need=10
 ; @zp-link-meta-end
 
@@ -45,48 +45,25 @@ save_ptr:
 update_ptr:
    SUBROUTINE
 
-   JSR   update_ptr@run1
-   LDY   #$00
-   STA   (DPTR),Y
-   JSR   update_ptr@run1
-   LDY   #$01
-   STA   (DPTR),Y
-   JSR   update_ptr@run1
-   LDY   #$02
-   STA   (DPTR),Y
-   JSR   update_ptr@run1
-   LDY   #$03
-   STA   (DPTR),Y
-   JSR   update_ptr@run1
-   LDY   #$04
-   STA   (DPTR),Y
-   JSR   update_ptr@run1
-   LDY   #$05
-   STA   (DPTR),Y
-   JSR   update_ptr@run0
-   LDA   #$10
-   LDY   #$06
-   STA   (DPTR),Y
-   JSR   update_ptr@run0
-   LDA   #$40
-   LDY   #$07
-   STA   (DPTR),Y
-   RTS
-
-update_ptr@run1:
-   SUBROUTINE
-
-   JSR   update_ptr@run0
    LDA   #$00
-   RTS
-
-update_ptr@run0:
-   SUBROUTINE
-
-   LDA   globl_ptr
-   STA   DPTR
-   LDA   globl_ptr+1
-   STA   DPTR+1
+   LDY   #$00
+   STA   (globl_ptr),Y
+   INY
+   STA   (globl_ptr),Y
+   INY
+   STA   (globl_ptr),Y
+   INY
+   STA   (globl_ptr),Y
+   INY
+   STA   (globl_ptr),Y
+   INY
+   STA   (globl_ptr),Y
+   LDA   #$10
+   INY
+   STA   (globl_ptr),Y
+   LDA   #$40
+   INY
+   STA   (globl_ptr),Y
    RTS
 
 target:
@@ -114,30 +91,29 @@ kill_aliased:
    LDX   #>__local_kill_aliased__d
    LDA   #<__local_kill_aliased__d
    JSR   save_ptr
-   JSR   update_ptr@run0
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__7
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__6
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__5
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__4
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__3
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__2
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__1
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    CMP   #$3F
    BNE   .jcmp_skip@0
    LDA   __local_kill_aliased__1
@@ -171,28 +147,28 @@ kill_aliased:
    LDA   #$40
    STA   __local_kill_aliased__d+7
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__7
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__6
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__5
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__4
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__3
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__2
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    STA   __local_kill_aliased__1
    INY
-   LDA   (DPTR),Y
+   LDA   (globl_ptr),Y
    CMP   #$40
    BNE   .jcmp_skip@1
    LDA   __local_kill_aliased__1
@@ -340,5 +316,10 @@ main:
    TXA
    RTS
 
-globl_ptr:
-   DS.B  2
+__zp_init:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   globl_ptr
+   STA   globl_ptr+1
+   RTS

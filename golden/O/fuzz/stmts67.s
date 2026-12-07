@@ -5,8 +5,8 @@ DPTR	EQU	$24
 z4	EQU	$26
 z5	EQU	$2E
 gp8	EQU	$30
-@4.s17	EQU	$32
-gp9	EQU	$34
+gp9	EQU	$32
+@4.s17	EQU	$34
 g3	EQU	$36
 g2	EQU	$38
 g1	EQU	$40
@@ -103,9 +103,9 @@ __local_mix__3	EQU	$B2
 ; item __zp_init section=.text local=false zero=false
 ; zp z4 size=8 at=auto def=true init=$7F,$00,$00,$00,$00,$00,$00,$00
 ; zp z5 size=2 at=auto def=true init=$00,$80
-; zp gp8 size=2 at=auto def=true init=<z5,>z5 weight=273
+; zp gp8 size=2 at=auto def=true init=<z5,>z5 weight=2457
+; zp gp9 size=2 at=auto def=true init=<g1,>g1 weight=801
 ; zp @4.s17 size=2 at=auto def=true init=$80,$00 weight=128 local=true
-; zp gp9 size=2 at=auto def=true init=<g1,>g1 weight=89
 ; zp g3 size=2 at=auto def=true init=$12,$E1 weight=70
 ; zp g2 size=8 at=auto def=true init=$FF,$FF,$FF,$7F,$00,$00,$00,$00 weight=94
 ; zp g1 size=2 at=auto def=true init=$00,$00 weight=15

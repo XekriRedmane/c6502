@@ -4,8 +4,9 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 z3	EQU	$26
 z4	EQU	$28
-g2	EQU	$2A
-g1	EQU	$2C
+gp7	EQU	$2A
+g2	EQU	$2C
+g1	EQU	$2E
 __zpabi_mix__v_0	EQU	$80
 __zpabi_mix__v_1	EQU	$81
 __zpabi_mix__v_2	EQU	$82
@@ -45,29 +46,27 @@ __local_mix__3	EQU	$8E
 ; call main -> mix
 ; item mix section=.text local=false zero=false
 ; item fin0 section=.text local=false zero=false
-; item fin0@run6 section=.text local=true zero=false
-; item fin0@run2 section=.text local=true zero=false
+; item fin0@run4 section=.text local=true zero=false
+; item fin0@run1 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin0@tail0 section=.text local=true zero=false
-; item fin0@tail0@run7 section=.text local=true zero=false
+; item fin0@tail0@run5 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f8 section=.text local=false zero=false
-; item f8@run5 section=.text local=true zero=false
-; item f8@run4 section=.text local=true zero=false
-; item f8@run1 section=.text local=true zero=false
+; item f8@run3 section=.text local=true zero=false
 ; item f12 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run3 section=.text local=true zero=false
+; item main@run2 section=.text local=true zero=false
 ; item acc section=.bss local=false zero=true
 ; item ga5 section=.data local=false zero=false
 ; item gs6 section=.data local=false zero=false
-; item gp7 section=.data local=false zero=false
 ; item @2.s11 section=.data local=true zero=false
 ; item @5.s15 section=.data local=true zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp z3 size=2 at=auto def=true init=$01,$00
 ; zp z4 size=2 at=auto def=true init=$7F,$00
+; zp gp7 size=2 at=auto def=true init=<g1,>g1 weight=27
 ; zp g2 size=2 at=auto def=true init=$00,$01 weight=19
 ; zp g1 size=2 at=auto def=true init=$80,$00 weight=18
 ; runtime hargs_size=32 hargs_need=0
@@ -108,11 +107,11 @@ fin0:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   JSR   fin0@run6
+   JSR   fin0@run4
    LDA   g1
    STA   __zpabi_mix__v_0
    LDA   g1+1
-   JSR   fin0@run2
+   JSR   fin0@run1
    LDA   g2
    STA   __zpabi_mix__v_0
    LDA   g2+1
@@ -140,14 +139,14 @@ fin0:
    LDA   z4+1
    JMP   fin0@tail0
 
-fin0@run6:
+fin0@run4:
    SUBROUTINE
 
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    RTS
 
-fin0@run2:
+fin0@run1:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
@@ -156,16 +155,16 @@ fin0@run2:
 fin0@run0:
    SUBROUTINE
 
-   JSR   fin0@run6
+   JSR   fin0@run4
    JMP   mix
 
 fin0@tail0:
    SUBROUTINE
 
-   JSR   fin0@tail0@run7
+   JSR   fin0@tail0@run5
    JMP   mix
 
-fin0@tail0@run7:
+fin0@tail0@run5:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
@@ -184,11 +183,11 @@ fin1:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   JSR   fin0@run6
+   JSR   fin0@run4
    LDA   ga5
    STA   __zpabi_mix__v_0
    LDA   ga5+1
-   JSR   fin0@run2
+   JSR   fin0@run1
    LDA   ga5+3
    BMI   .sx_neg@8
    LDA   #$00
@@ -196,11 +195,11 @@ fin1:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   JSR   fin0@run6
+   JSR   fin0@run4
    LDA   ga5+2
    STA   __zpabi_mix__v_0
    LDA   ga5+3
-   JSR   fin0@run2
+   JSR   fin0@run1
    LDA   ga5+5
    BMI   .sx_neg@10
    LDA   #$00
@@ -208,11 +207,11 @@ fin1:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   JSR   fin0@run6
+   JSR   fin0@run4
    LDA   ga5+4
    STA   __zpabi_mix__v_0
    LDA   ga5+5
-   JSR   fin0@run2
+   JSR   fin0@run1
    LDA   ga5+7
    BMI   .sx_neg@12
    LDA   #$00
@@ -220,7 +219,7 @@ fin1:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   JSR   fin0@run6
+   JSR   fin0@run4
    LDA   ga5+6
    STA   __zpabi_mix__v_0
    LDA   ga5+7
@@ -237,11 +236,11 @@ fin2:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   JSR   fin0@run6
+   JSR   fin0@run4
    LDA   gs6+1
    STA   __zpabi_mix__v_0
    LDA   gs6+2
-   JSR   fin0@run2
+   JSR   fin0@run1
    LDA   gs6+3
    STA   __zpabi_mix__v_0
    LDA   gs6+4
@@ -269,7 +268,7 @@ f8:
    STA   __zpabi_mix__v_0
    LDA   z4+1
    ADC   g1+1
-   JSR   fin0@tail0@run7
+   JSR   fin0@tail0@run5
    JSR   mix
    LDA   ga5+1
    STA   __local_f8__2
@@ -299,7 +298,12 @@ f8:
    LDA   #$FF
 .sx_done@17:
    STA   __local_f8__2
-   JSR   f8@run1
+   LDY   #$00
+   LDA   (gp7),Y
+   STA   __zpabi_mix__v_0
+   INY
+   LDA   (gp7),Y
+   STA   __zpabi_mix__v_1
    LDA   __local_f8__p9
    AND   __zpabi_mix__v_0
    STA   __zpabi_mix__v_0
@@ -313,18 +317,18 @@ f8:
    LDA   #$FF
 .sx_done@19:
    JSR   fin0@run0
-   JSR   f8@run1
-   LDA   __zpabi_mix__v_0
+   LDY   #$00
+   LDA   (gp7),Y
    ORA   #$03
    STA   __zpabi_mix__v_0
-   LDA   __zpabi_mix__v_1
-   JSR   f8@run5
+   INY
+   LDA   (gp7),Y
+   JSR   f8@run3
    LDY   #$00
-   STA   (DPTR),Y
-   JSR   f8@run4
+   STA   (gp7),Y
    LDA   __zpabi_mix__v_1
-   LDY   #$01
-   STA   (DPTR),Y
+   INY
+   STA   (gp7),Y
    ORA   #$00
    BMI   .sx_neg@20
    LDA   #$00
@@ -351,7 +355,7 @@ f8:
    STA   __zpabi_mix__v_0
    LDA   gs6+4
    SBC   __zpabi_mix__v_1
-   JSR   f8@run5
+   JSR   f8@run3
    STA   z3
    LDA   __zpabi_mix__v_1
    STA   z3+1
@@ -359,7 +363,7 @@ f8:
    LDA   #$0A
    RTS
 
-f8@run5:
+f8@run3:
    SUBROUTINE
 
    AND   #$01
@@ -367,27 +371,6 @@ f8@run5:
    STA   __zpabi_mix__v_1
    DEC   __zpabi_mix__v_1
    LDA   __zpabi_mix__v_0
-   RTS
-
-f8@run4:
-   SUBROUTINE
-
-   LDA   gp7
-   STA   DPTR
-   LDA   gp7+1
-   STA   DPTR+1
-   RTS
-
-f8@run1:
-   SUBROUTINE
-
-   JSR   f8@run4
-   LDY   #$00
-   LDA   (DPTR),Y
-   STA   __zpabi_mix__v_0
-   INY
-   LDA   (DPTR),Y
-   STA   __zpabi_mix__v_1
    RTS
 
 f12:
@@ -562,12 +545,12 @@ main:
    LDA   __local_main__l17
    AND   #$81
    STA   __local_main__l17
-   JSR   main@run3
+   JSR   main@run2
 .if_end@3:
    LDX   #>__local_main__l17
    LDA   #<__local_main__l17
    JSR   f12
-   JSR   main@run3
+   JSR   main@run2
    LDA   gs6+3
    STA   __local_main__0
    LDA   gs6+4
@@ -597,7 +580,7 @@ main:
    LDA   acc
    RTS
 
-main@run3:
+main@run2:
    SUBROUTINE
 
    STA   __zpabi_mix__v_0
@@ -618,9 +601,6 @@ gs6:
    DS.B  1
    DC.W  $0080
    DC.W  $0003
-
-gp7:
-   DC.W  g1
 
 @2.s11:
    DC.L  $00000001
@@ -644,4 +624,8 @@ __zp_init:
    STA   z3
    LDA   #$7F
    STA   z4
+   LDA   #<g1
+   STA   gp7
+   LDA   #>g1
+   STA   gp7+1
    RTS

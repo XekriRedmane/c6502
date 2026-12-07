@@ -4,8 +4,8 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 z3	EQU	$26
 z4	EQU	$27
-g1	EQU	$29
-gp7	EQU	$2A
+gp7	EQU	$29
+g1	EQU	$2B
 @13.s25	EQU	$2C
 @9.s19	EQU	$2D
 g2	EQU	$2E
@@ -87,8 +87,8 @@ __local_mix__3	EQU	$A0
 ; item __zp_init section=.text local=false zero=false
 ; zp z3 size=1 at=auto def=true init=$FF
 ; zp z4 size=2 at=auto def=true init=$FF,$00
+; zp gp7 size=2 at=auto def=true init=<z4,>z4 weight=198
 ; zp g1 size=1 at=auto def=true init=$91 weight=23
-; zp gp7 size=2 at=auto def=true init=<z4,>z4 weight=22
 ; zp @13.s25 size=1 at=auto def=true init=$01 weight=9 local=true
 ; zp @9.s19 size=1 at=auto def=true init=$00 weight=8 local=true
 ; zp g2 size=1 at=auto def=true init=$80 weight=5

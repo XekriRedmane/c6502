@@ -6,6 +6,7 @@ HARGS	EQU	$10
 SSP	EQU	$11
 FP	EQU	$13
 DPTR	EQU	$15
+shop	EQU	$17
 MONITOR_YSAV1_1F	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21
@@ -462,13 +463,14 @@ WAIT	EQU	$FCA8
 ; item browse_handler section=.text local=false zero=false
 ; item shop_buy_handler section=.text local=false zero=false
 ; item REVERSE_DIR section=.rodata local=true zero=false
-; item shop section=.bss local=true zero=true
 ; item WEAPON_EFFECT_ADDRS section=.rodata local=true zero=false
 ; item ARMOR_EFFECT_ADDRS section=.rodata local=true zero=false
+; item __zp_init section=.text local=false zero=false
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=
 ; zp NULL_PAGE_HIGH size=6 at=$0A def=false init=
+; zp shop size=2 at=auto def=true init=$00,$00 weight=12 local=true
 ; zp MONITOR_YSAV1_1F size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=
@@ -1074,12 +1076,8 @@ display_shop:
    LDA   (__local_display_shop__ev),Y
    STA   SHOP_VALID_MASK
    JSR   set_cursor_row21
-   LDA   shop
-   STA   DPTR
-   LDA   shop+1
-   STA   DPTR+1
    LDY   #$28
-   LDA   (DPTR),Y
+   LDA   (shop),Y
    JSR   scene_loop
    JSR   load_char_name_ptr
    JSR   setup_char_sprite
@@ -1230,11 +1228,16 @@ shop_buy_handler:
 REVERSE_DIR:
    DC.B  $03, $02, $01, $04, $03
 
-shop:
-   DS.B  2
-
 WEAPON_EFFECT_ADDRS:
    DC.B  $0B, $11, $17, $1D, $23, $72, $72, $72, $72, $72
 
 ARMOR_EFFECT_ADDRS:
    DC.B  $49, $4D, $51, $55, $59, $72, $72, $72, $72, $72
+
+__zp_init:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   shop
+   STA   shop+1
+   RTS

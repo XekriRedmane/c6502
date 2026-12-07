@@ -143,7 +143,7 @@ __local_test_auto_arrow__in	EQU	$D3
 ; item @12.s section=.bss local=true zero=true
 ; item @19.struct_array section=.bss local=true zero=true
 ; item __zp_init section=.text local=false zero=false
-; zp @13.s_ptr size=2 at=auto def=true init=$00,$00 weight=22 local=true
+; zp @13.s_ptr size=2 at=auto def=true init=$00,$00 weight=150 local=true
 ; runtime hargs_size=32 hargs_need=10
 ; @zp-link-meta-end
 

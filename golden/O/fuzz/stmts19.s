@@ -101,7 +101,7 @@ __local_mix__3	EQU	$BE
 ; zp z3 size=4 at=auto def=true init=$FF,$7F,$00,$00
 ; zp z4 size=2 at=auto def=true init=$C2,$C6
 ; zp z5 size=4 at=auto def=true init=$01,$00,$00,$00
-; zp gp8 size=2 at=auto def=true init=<g1,>g1 weight=67
+; zp gp8 size=2 at=auto def=true init=<g1,>g1 weight=603
 ; zp @4.s15 size=2 at=auto def=true init=$03,$00 weight=16 local=true
 ; zp g2 size=1 at=auto def=true init=$0F weight=6
 ; runtime hargs_size=32 hargs_need=12

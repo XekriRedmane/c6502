@@ -79,7 +79,7 @@ TEST_CASE("access_weights: test_zp_globals.TestCodegen.test_pointer_is_indirect_
       "  StaticVariable(\"src\" true Pointer [AddressInit(\"buf\" 0)])\n"
       "  StaticVariable(\"p\" true Pointer [ZeroInit(2)])\n"
       "])\n",
-      "{\"dict\": [[\"src\", 1], [\"p\", 2], [\"%0\", 2], [\"%1\", 2], [\"%2\", 2]]}\n");
+      "{\"dict\": [[\"src\", 1], [\"p\", 10], [\"%0\", 2], [\"%1\", 2], [\"%2\", 2]]}\n");
 }
 
 TEST_CASE("access_weights: test_zp_globals.TestLink.test_errors (call 1)") {
@@ -394,7 +394,7 @@ TEST_CASE("access_weights: test_zp_globals.TestPromotion.test_busy_scalars_promo
       "  StaticVariable(\"step\" true UInt [UCharInit(1)])\n"
       "  StaticVariable(\"once\" true UInt [UCharInit(9)])\n"
       "])\n",
-      "{\"dict\": [[\"%0\", 2], [\"@0.i\", 41], [\"%1\", 16], [\"%2\", 16], [\"%3\", 16], [\"p\", 8], [\"%4\", 16], [\"%5\", 16], [\"%6\", 16], [\"%7\", 16], [\"%8\", 16], [\"buf\", 8], [\"%9\", 16], [\"%10\", 16], [\"%11\", 16], [\"%12\", 16], [\"total\", 17], [\"%13\", 16], [\"step\", 8], [\"%14\", 16], [\"%15\", 16], [\"%16\", 16], [\"%17\", 16], [\"once\", 1], [\"%18\", 2], [\"%19\", 2], [\"%20\", 2], [\"%21\", 2]]}\n");
+      "{\"dict\": [[\"%0\", 2], [\"@0.i\", 41], [\"%1\", 16], [\"%2\", 16], [\"%3\", 16], [\"p\", 72], [\"%4\", 16], [\"%5\", 16], [\"%6\", 16], [\"%7\", 16], [\"%8\", 16], [\"buf\", 8], [\"%9\", 16], [\"%10\", 16], [\"%11\", 16], [\"%12\", 16], [\"total\", 17], [\"%13\", 16], [\"step\", 8], [\"%14\", 16], [\"%15\", 16], [\"%16\", 16], [\"%17\", 16], [\"once\", 1], [\"%18\", 2], [\"%19\", 2], [\"%20\", 2], [\"%21\", 2]]}\n");
 }
 
 TEST_CASE("access_weights: test_zp_globals.TestPromotion.test_declared_objects_go_first (call 1)") {
@@ -444,7 +444,7 @@ TEST_CASE("access_weights: test_zp_globals.TestPromotion.test_declared_objects_g
       "  StaticVariable(\"step\" true UInt [UCharInit(1)])\n"
       "  StaticVariable(\"once\" true UInt [UCharInit(9)])\n"
       "])\n",
-      "{\"dict\": [[\"%0\", 2], [\"@0.i\", 41], [\"%1\", 16], [\"%2\", 16], [\"%3\", 16], [\"p\", 8], [\"%4\", 16], [\"%5\", 16], [\"%6\", 16], [\"%7\", 16], [\"%8\", 16], [\"buf\", 8], [\"%9\", 16], [\"%10\", 16], [\"%11\", 16], [\"%12\", 16], [\"total\", 17], [\"%13\", 16], [\"step\", 8], [\"%14\", 16], [\"%15\", 16], [\"%16\", 16], [\"%17\", 16], [\"once\", 1], [\"%18\", 2], [\"%19\", 2], [\"%20\", 2], [\"%21\", 2]]}\n");
+      "{\"dict\": [[\"%0\", 2], [\"@0.i\", 41], [\"%1\", 16], [\"%2\", 16], [\"%3\", 16], [\"p\", 72], [\"%4\", 16], [\"%5\", 16], [\"%6\", 16], [\"%7\", 16], [\"%8\", 16], [\"buf\", 8], [\"%9\", 16], [\"%10\", 16], [\"%11\", 16], [\"%12\", 16], [\"total\", 17], [\"%13\", 16], [\"step\", 8], [\"%14\", 16], [\"%15\", 16], [\"%16\", 16], [\"%17\", 16], [\"once\", 1], [\"%18\", 2], [\"%19\", 2], [\"%20\", 2], [\"%21\", 2]]}\n");
 }
 
 TEST_CASE("access_weights: test_zp_globals.TestSim.test_block_static_counter (call 1)") {
@@ -569,7 +569,7 @@ TEST_CASE("access_weights: test_zp_globals.TestSim.test_initial_values (call 1)"
       "  StaticVariable(\"other\" true UInt [UCharInit(5)])\n"
       "  StaticVariable(\"ptr\" true Pointer [AddressInit(\"other\" 0)])\n"
       "])\n",
-      "{\"dict\": [[\"tab\", 3], [\"%0\", 2], [\"%1\", 2], [\"%2\", 2], [\"%3\", 2], [\"%4\", 2], [\"%5\", 2], [\"%6\", 2], [\"%7\", 2], [\"%8\", 2], [\"%10\", 1], [\"%11\", 2], [\"%12\", 2], [\"%13\", 2], [\"%14\", 1], [\"%15\", 2], [\"%16\", 2], [\"%18\", 2], [\"%9\", 3], [\"l\", 1], [\"%20\", 2], [\"z\", 1], [\"%21\", 2], [\"%22\", 2], [\"ptr\", 1], [\"%23\", 2], [\"%24\", 2], [\"%25\", 2]]}\n");
+      "{\"dict\": [[\"tab\", 3], [\"%0\", 2], [\"%1\", 2], [\"%2\", 2], [\"%3\", 2], [\"%4\", 2], [\"%5\", 2], [\"%6\", 2], [\"%7\", 2], [\"%8\", 2], [\"%10\", 1], [\"%11\", 2], [\"%12\", 2], [\"%13\", 2], [\"%14\", 1], [\"%15\", 2], [\"%16\", 2], [\"%18\", 2], [\"%9\", 3], [\"l\", 1], [\"%20\", 2], [\"z\", 1], [\"%21\", 2], [\"%22\", 2], [\"ptr\", 9], [\"%23\", 2], [\"%24\", 2], [\"%25\", 2]]}\n");
 }
 
 TEST_CASE("access_weights: test_zp_globals.TestSim.test_pointer_global_walks_buffer (call 1)") {
@@ -618,7 +618,7 @@ TEST_CASE("access_weights: test_zp_globals.TestSim.test_pointer_global_walks_buf
       "  StaticVariable(\"p\" true Pointer [ZeroInit(2)])\n"
       "  StaticVariable(\"sum\" true UInt [ZeroInit(1)])\n"
       "])\n",
-      "{\"dict\": [[\"@0.k\", 1], [\"%0\", 2], [\"p\", 3], [\"%1\", 2], [\"%2\", 2], [\"%3\", 2], [\"sum\", 3], [\"%4\", 2], [\"%5\", 2], [\"%6\", 2], [\"%7\", 1], [\"%8\", 2], [\"@1.i\", 41], [\"%9\", 16], [\"%10\", 16], [\"add\", 9], [\"%11\", 8], [\"%12\", 16], [\"%13\", 1], [\"%14\", 2], [\"%15\", 2], [\"%16\", 2]]}\n");
+      "{\"dict\": [[\"@0.k\", 1], [\"%0\", 2], [\"p\", 11], [\"%1\", 2], [\"%2\", 2], [\"%3\", 2], [\"sum\", 3], [\"%4\", 2], [\"%5\", 2], [\"%6\", 2], [\"%7\", 1], [\"%8\", 2], [\"@1.i\", 41], [\"%9\", 16], [\"%10\", 16], [\"add\", 9], [\"%11\", 8], [\"%12\", 16], [\"%13\", 1], [\"%14\", 2], [\"%15\", 2], [\"%16\", 2]]}\n");
 }
 
 TEST_CASE("access_weights: test_zp_globals.TestSim.test_write_through_pointer_to_zp_global (call 1)") {
@@ -643,7 +643,7 @@ TEST_CASE("access_weights: test_zp_globals.TestSim.test_write_through_pointer_to
       "  StaticVariable(\"n\" true UInt [UCharInit(1)])\n"
       "  StaticVariable(\"p\" true Pointer [ZeroInit(2)])\n"
       "])\n",
-      "{\"dict\": [[\"n\", 2], [\"@0.before\", 2], [\"%0\", 1], [\"p\", 2], [\"%1\", 2], [\"%2\", 2], [\"%3\", 2], [\"%4\", 2], [\"%5\", 2]]}\n");
+      "{\"dict\": [[\"n\", 2], [\"@0.before\", 2], [\"%0\", 1], [\"p\", 10], [\"%1\", 2], [\"%2\", 2], [\"%3\", 2], [\"%4\", 2], [\"%5\", 2]]}\n");
 }
 
 TEST_CASE("allocate_function_locals: test_slot_sharing.TestAcrossUnits.test_const_declaration_lets_the_caller_hold (call 1)") {
@@ -11544,7 +11544,7 @@ TEST_CASE("plan_zero_page: test_zp_globals.TestPromotion.test_busy_scalars_promo
       "  StaticVariable(\"step\" true UInt [UCharInit(1)])\n"
       "  StaticVariable(\"once\" true UInt [UCharInit(9)])\n"
       "])\n",
-      "{\"object\": \"passes.zp_globals.ZpGlobals\", \"fields\": {\"addrs\": {\"dict\": [[\"total\", 38], [\"p\", 40]]}, \"reserved\": {\"set\": [38, 39, 40, 41]}, \"owned\": {\"set\": [\"p\", \"total\"]}, \"fixed\": {\"dict\": []}, \"layout\": {\"object\": \"passes.runtime_layout.RuntimeLayout\", \"fields\": {\"ssp\": 0, \"fp\": 2, \"hargs\": 4, \"hargs_size\": 32, \"dptr\": 36}}, \"sizes\": {\"dict\": [[\"total\", 2], [\"p\", 2]]}, \"pinned\": {\"set\": []}, \"external\": {\"dict\": []}, \"promoted\": {\"dict\": [[\"total\", 17], [\"p\", 8]]}, \"param_bytes\": {\"set\": []}}}\n");
+      "{\"object\": \"passes.zp_globals.ZpGlobals\", \"fields\": {\"addrs\": {\"dict\": [[\"p\", 38], [\"total\", 40]]}, \"reserved\": {\"set\": [38, 39, 40, 41]}, \"owned\": {\"set\": [\"p\", \"total\"]}, \"fixed\": {\"dict\": []}, \"layout\": {\"object\": \"passes.runtime_layout.RuntimeLayout\", \"fields\": {\"ssp\": 0, \"fp\": 2, \"hargs\": 4, \"hargs_size\": 32, \"dptr\": 36}}, \"sizes\": {\"dict\": [[\"p\", 2], [\"total\", 2]]}, \"pinned\": {\"set\": []}, \"external\": {\"dict\": []}, \"promoted\": {\"dict\": [[\"p\", 72], [\"total\", 17]]}, \"param_bytes\": {\"set\": []}}}\n");
 }
 
 TEST_CASE("plan_zero_page: test_zp_globals.TestPromotion.test_declared_objects_go_first (call 1)") {

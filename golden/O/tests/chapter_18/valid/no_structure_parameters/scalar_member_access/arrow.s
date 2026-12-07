@@ -133,7 +133,7 @@ __local_test_exp_result_member__s2	EQU	$B5
 ; item @17.chr section=.data local=true zero=false
 ; item @20.flag section=.data local=true zero=false
 ; item __zp_init section=.text local=false zero=false
-; zp @16.stat_ptr size=2 at=auto def=true init=$00,$00 weight=12 local=true
+; zp @16.stat_ptr size=2 at=auto def=true init=$00,$00 weight=84 local=true
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

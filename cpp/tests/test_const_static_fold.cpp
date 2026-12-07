@@ -79,7 +79,9 @@ TEST_CASE("const_static_fold: a static that isn't const isn't folded") {
       "void put(unsigned char x) { *buf = x; }\n"
       "int main(void) { put(0x42); return 0; }\n",
       true);
-  CHECK(suite::contains(text, "buf:"));
+  // The store through `buf` weighs enough to put it in zero page, where
+  // the store reads it as the pointer.
+  CHECK(suite::contains(text, "STA   (buf),Y"));
 }
 
 TEST_CASE("const_static_fold: a static const int folds") {

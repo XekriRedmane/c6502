@@ -3,12 +3,12 @@ SSP	EQU	$01
 FP	EQU	$03
 DPTR	EQU	$05
 get_dictionary_addr@ret	EQU	$07
-input_ptr	EQU	$09
-input_count	EQU	$0A
-char_count	EQU	$0B
-text	EQU	$0C
-token_idx	EQU	$0E
-parse	EQU	$0F
+text	EQU	$09
+input_ptr	EQU	$0B
+input_count	EQU	$0C
+char_count	EQU	$0D
+parse	EQU	$0E
+token_idx	EQU	$10
 __monitor_zp_1f	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21
@@ -223,12 +223,12 @@ COUT1	EQU	$FDF0
 ; item SEPARATORS_TABLE section=.rodata local=true zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp get_dictionary_addr@ret size=2 at=auto def=true init= local=true
+; zp text size=2 at=auto def=true init=$00,$00 weight=955 local=true
 ; zp input_ptr size=1 at=auto def=true init=$00 weight=369 local=true
 ; zp input_count size=1 at=auto def=true init=$00 weight=345 local=true
 ; zp char_count size=1 at=auto def=true init=$00 weight=297 local=true
-; zp text size=2 at=auto def=true init=$00,$00 weight=107 local=true
+; zp parse size=2 at=auto def=true init=$00,$00 weight=514 local=true
 ; zp token_idx size=1 at=auto def=true init=$00 weight=49 local=true
-; zp parse size=2 at=auto def=true init=$00,$00 weight=58 local=true
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=

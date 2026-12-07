@@ -89,7 +89,7 @@ __local_test_auto_dot__14	EQU	$99
 ; item @14.inner section=.data local=true zero=false
 ; item @15.outer section=.bss local=true zero=true
 ; item __zp_init section=.text local=false zero=false
-; zp @16.outer_ptr size=2 at=auto def=true init=$00,$00 weight=10 local=true
+; zp @16.outer_ptr size=2 at=auto def=true init=$00,$00 weight=82 local=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

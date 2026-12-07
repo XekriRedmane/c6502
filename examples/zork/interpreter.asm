@@ -10,16 +10,16 @@ disk_buffer	EQU	$07
 disk_sector	EQU	$09
 get_object_addr@ret	EQU	$0B
 get_dictionary_addr@ret	EQU	$0D
-input_ptr	EQU	$0F
-input_count	EQU	$10
-char_count	EQU	$11
-text	EQU	$12
-token_idx	EQU	$14
-parse	EQU	$15
-attr_mask	EQU	$17
-props	EQU	$19
-remainder	EQU	$1B
-attr_ptr	EQU	$1D
+text	EQU	$0F
+input_ptr	EQU	$11
+input_count	EQU	$12
+char_count	EQU	$13
+parse	EQU	$14
+token_idx	EQU	$16
+props	EQU	$17
+attr_ptr	EQU	$19
+attr_mask	EQU	$1B
+remainder	EQU	$1D
 __monitor_zp_1f	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21
@@ -3977,22 +3977,22 @@ __zp_init:
    STA   disk_buffer+1
    STA   disk_sector
    STA   disk_sector+1
+   STA   text
+   STA   text+1
    STA   input_ptr
    STA   input_count
    STA   char_count
-   STA   text
-   STA   text+1
-   STA   token_idx
    STA   parse
    STA   parse+1
-   STA   attr_mask
-   STA   attr_mask+1
+   STA   token_idx
    STA   props
    STA   props+1
-   STA   remainder
-   STA   remainder+1
    STA   attr_ptr
    STA   attr_ptr+1
+   STA   attr_mask
+   STA   attr_mask+1
+   STA   remainder
+   STA   remainder+1
    STA   sign_bit
    RTS
 

@@ -24,6 +24,12 @@ constexpr Int kPlacedBelow = 0x80;
 
 constexpr Int kMinWeightPerByte = 3;
 
+// What a dereference of a pointer static outside zero page costs on top
+// of its access: the copy into DPTR, `LDA p; STA DPTR; LDA p+1; STA
+// DPTR+1`, which is 10 bytes, less the 2 that reading `p` in zero page
+// costs.
+constexpr Int kDerefWeight = 8;
+
 CompileError zp_global_error(const std::string& message) {
   return CompileError("ZpGlobalError", message);
 }
@@ -160,6 +166,32 @@ void names_in(const tac::Type_instruction& instr, std::vector<std::string_view>&
       add_vals();
       return;
   }
+}
+
+// Returns the pointer statics (`pointers`) that `instr` reads through:
+// the pointer of a Load or a Store, or an operand of the Add or Subtract
+// that makes such a pointer (`addresses`), as `p[i]` does.
+std::vector<std::string_view> dereferenced(const tac::Type_instruction& instr,
+                                           const NameSet& pointers, const NameSet& addresses) {
+  std::vector<std::string_view> out;
+  const auto take = [&](const tac::Type_val& v) {
+    if (const auto* var = std::get_if<tac::Var>(&v); var != nullptr && pointers.contains(var->name)) {
+      out.push_back(var->name);
+    }
+  };
+  if (const auto* load = std::get_if<tac::Load>(&instr)) {
+    take(load->src_ptr);
+  } else if (const auto* store = std::get_if<tac::Store>(&instr)) {
+    take(store->dst_ptr);
+  } else if (const auto* b = std::get_if<tac::Binary>(&instr);
+             b != nullptr && asdl::isa<tac::Add, tac::Subtract>(b->op)) {
+    const auto* dst = std::get_if<tac::Var>(&b->dst);
+    if (dst != nullptr && addresses.contains(dst->name)) {
+      take(b->src1);
+      take(b->src2);
+    }
+  }
+  return out;
 }
 
 const std::string* jump_target(const tac::Type_instruction& instr) {
@@ -319,12 +351,40 @@ ZpGlobals allocate_zp_globals(const SymbolTable& symbols, const TypeTable* types
 
 OrderedMap<std::string, Int> access_weights(const tac::Program& prog) {
   OrderedMap<std::string, Int> out;
+  const auto add = [&](std::string_view name, Int weight) {
+    const std::string key(name);
+    Int* w = out.find(key);
+    if (w == nullptr) {
+      out.insert_or_assign(key, weight);
+    } else {
+      *w += weight;
+    }
+  };
+  NameSet pointers;
+  for (const auto& tl : prog.top_level) {
+    if (const auto* sv = std::get_if<tac::StaticVariable>(&tl);
+        sv != nullptr && std::holds_alternative<tac::Pointer>(sv->data_type)) {
+      pointers.insert(sv->name);
+    }
+  }
   for (const auto& tl : prog.top_level) {
     const auto* fn = std::get_if<tac::Function>(&tl);
     if (fn == nullptr) {
       continue;
     }
     const auto& instrs = fn->instructions;
+    NameSet addresses;
+    for (const auto& instr : instrs) {
+      const tac::Type_val* ptr = nullptr;
+      if (const auto* load = std::get_if<tac::Load>(&instr)) {
+        ptr = &load->src_ptr;
+      } else if (const auto* store = std::get_if<tac::Store>(&instr)) {
+        ptr = &store->dst_ptr;
+      }
+      if (const auto* var = ptr != nullptr ? std::get_if<tac::Var>(ptr) : nullptr) {
+        addresses.insert(var->name);
+      }
+    }
     std::map<std::string, std::size_t, std::less<>> label_at;
     for (std::size_t k = 0; k < instrs.size(); ++k) {
       if (const auto* label = asdl::as<tac::Label>(instrs[k])) {
@@ -354,13 +414,10 @@ OrderedMap<std::string, Int> access_weights(const tac::Program& prog) {
       names_in(instrs[k], found);
       const Int weight = level >= 3 ? 512 : level == 2 ? 64 : level == 1 ? 8 : 1;
       for (const auto name : found) {
-        const std::string key(name);
-        Int* w = out.find(key);
-        if (w == nullptr) {
-          out.insert_or_assign(key, weight);
-        } else {
-          *w += weight;
-        }
+        add(name, weight);
+      }
+      for (const auto name : dereferenced(instrs[k], pointers, addresses)) {
+        add(name, weight * kDerefWeight);
       }
     }
   }

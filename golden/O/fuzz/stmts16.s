@@ -55,7 +55,7 @@ __local_mix__3	EQU	$91
 ; item __zp_init section=.text local=false zero=false
 ; zp z3 size=1 at=auto def=true init=$01
 ; zp z4 size=2 at=auto def=true init=$FF,$FF
-; zp gp7 size=2 at=auto def=true init=<g2,>g2 weight=133
+; zp gp7 size=2 at=auto def=true init=<g2,>g2 weight=1197
 ; zp g1 size=1 at=auto def=true init=$01 weight=3
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end

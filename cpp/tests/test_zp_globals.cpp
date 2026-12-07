@@ -155,6 +155,33 @@ TEST_CASE("zp_globals: access_weights doesn't count a Phi's predecessor label") 
   CHECK(keys(c6502::passes::access_weights(prog)) == Names{"x", "y"});
 }
 
+TEST_CASE("zp_globals: access_weights counts the copy into DPTR at each dereference") {
+  // `*p` and `p[i]` each read through the pointer static `p`, which
+  // counts 1 for the access and 8 for the copy into DPTR. `n`, an
+  // integer static added to `p`, counts only its access.
+  tac::Function fn;
+  fn.name = "f";
+  fn.is_global = true;
+  fn.instructions.emplace_back(tac::Load{.src_ptr = tac::Var{.name = "p"}, .dst = tac::Var{.name = "a"}});
+  tac::Binary add;
+  add.op = tac::Add{};
+  add.src1 = tac::Var{.name = "p"};
+  add.src2 = tac::Var{.name = "n"};
+  add.dst = tac::Var{.name = "t"};
+  fn.instructions.emplace_back(std::move(add));
+  fn.instructions.emplace_back(tac::Store{.src = tac::Var{.name = "a"}, .dst_ptr = tac::Var{.name = "t"}});
+  fn.instructions.emplace_back(tac::Copy{.src = tac::Var{.name = "p"}, .dst = tac::Var{.name = "q"}});
+  tac::Program prog;
+  prog.top_level.emplace_back(std::move(fn));
+  prog.top_level.emplace_back(
+      tac::StaticVariable{.name = "p", .is_global = false, .data_type = tac::Pointer{}, .init = {}});
+  prog.top_level.emplace_back(
+      tac::StaticVariable{.name = "n", .is_global = false, .data_type = tac::UInt{}, .init = {}});
+  const auto weights = c6502::passes::access_weights(prog);
+  CHECK(*weights.find("p") == 9 + 9 + 1);
+  CHECK(*weights.find("n") == 1);
+}
+
 TEST_CASE("zp_local_allocation: build_local_slot_symbols takes one name per pool byte") {
   c6502::passes::LocalPools pools;
   pools.insert_or_assign("f", std::vector<Int>{0x80, 0x81});

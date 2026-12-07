@@ -4,8 +4,9 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 z5	EQU	$26
 g2	EQU	$28
-g3	EQU	$29
-g4	EQU	$2A
+gp8	EQU	$29
+g3	EQU	$2B
+g4	EQU	$2C
 __zpabi_f15__p16_0	EQU	$80
 __zpabi_f9__pp12_0	EQU	$80
 __zpabi_f15__p16_1	EQU	$81
@@ -68,10 +69,10 @@ __local_mix__3	EQU	$93
 ; item g1 section=.data local=false zero=false
 ; item ga6 section=.data local=false zero=false
 ; item gs7 section=.data local=false zero=false
-; item gp8 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp z5 size=2 at=auto def=true init=$7F,$00
 ; zp g2 size=1 at=auto def=true init=$00 weight=17
+; zp gp8 size=2 at=auto def=true init=<g4,>g4 weight=27
 ; zp g3 size=1 at=auto def=true init=$FF weight=13
 ; zp g4 size=1 at=auto def=true init=$45 weight=10
 ; runtime hargs_size=32 hargs_need=5
@@ -351,12 +352,8 @@ main:
    BCS   .carry_inc@1
    DEC   g1+1
 .carry_inc@1:
-   LDA   gp8
-   STA   DPTR
-   LDA   gp8+1
-   STA   DPTR+1
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (gp8),Y
    STA   __local_main__0
    LDA   #$80
    SEC
@@ -428,9 +425,6 @@ gs7:
    DS.B  3
    DC.B  $7F
 
-gp8:
-   DC.W  g4
-
 __zp_init:
    SUBROUTINE
 
@@ -443,4 +437,8 @@ __zp_init:
    STA   g4
    LDA   #$7F
    STA   z5
+   LDA   #<g4
+   STA   gp8
+   LDA   #>g4
+   STA   gp8+1
    RTS

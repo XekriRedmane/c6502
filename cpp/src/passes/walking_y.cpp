@@ -441,11 +441,9 @@ std::optional<std::vector<std::size_t>> pointer_chains(const InstrVec& instrs,
 }
 
 // Returns the chains that step 2 turns into `INY`, given the loop after
-// step 1, and stores the pointer's address in `*pointer`, or returns
-// nothing when step 2 doesn't apply.
+// step 1, or nothing when step 2 doesn't apply.
 std::optional<std::vector<std::size_t>> walk(const InstrVec& instrs, const LabelMap& labels,
-                                             const Loop& loop, const SymbolAddrs* zp_symbols,
-                                             Int* pointer) {
+                                             const Loop& loop, const SymbolAddrs* zp_symbols) {
   std::optional<Int> p;
   for (std::size_t k = loop.h; k <= loop.b; ++k) {
     if (!reads_y(instrs[k])) {
@@ -500,7 +498,6 @@ std::optional<std::vector<std::size_t>> walk(const InstrVec& instrs, const Label
       return std::nullopt;
     }
   }
-  *pointer = *p;
   return chains;
 }
 
@@ -567,8 +564,7 @@ std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& lab
   for (std::size_t k : zero_setups) {
     drop_setups(stepped[k]);
   }
-  Int pointer = 0;
-  const auto chains = walk(stepped, labels, *loop, zp_symbols, &pointer);
+  const auto chains = walk(stepped, labels, *loop, zp_symbols);
   const int added = static_cast<int>(loop->entry_jumps.size()) + (loop->falls_in ? 1 : 0);
   const int saved = 2 * (removed - added) + (chains ? static_cast<int>(chains->size()) : 0);
   if (saved < 0 || (saved == 0 && removed == 0)) {

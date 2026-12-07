@@ -336,7 +336,6 @@ compute_shifted_sprite:
    STA   __local_compute_shifted_sprite__3
    LDA   __local_compute_shifted_sprite__sprite
    CLC
-   ADC   #<SPRITE_DATA
    STA   __local_compute_shifted_sprite__data
    LDA   #$00
    ADC   #>SPRITE_DATA

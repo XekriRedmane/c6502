@@ -47,6 +47,9 @@ AsmContext context_of(const ZpGlobals& zp) {
   user->addrs = map_of(zp.addrs);
   user->bytes = zp.reserved;
   ctx.user_zp = std::move(user);
+  if (!zp.fixed.empty()) {
+    ctx.fixed = std::make_shared<const SymbolAddrs>(map_of(zp.fixed));
+  }
   return ctx;
 }
 

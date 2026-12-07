@@ -1,3 +1,4 @@
+#include <memory>
 #include <string>
 
 #include "asm_text.h"
@@ -93,6 +94,39 @@ TEST_CASE("const_arith_fold drops an add of 0 with the carry known") {
   SUBCASE("kept with the other carry, since SEC; ADC #0 adds 1") {
     check_kept(zero_add("SetCarry", "Add", ""));
   }
+}
+
+TEST_CASE("const_arith_fold takes the low byte of a fixed address at $xx00 as 0") {
+  c6502::passes::AsmContext ctx;
+  ctx.fixed = std::make_shared<const c6502::passes::SymbolAddrs>(
+      c6502::passes::SymbolAddrs{{"HGR", 0x2000}, {"ROW", 0x2028}});
+  auto fixed_run = [&](const std::string& text) {
+    return instructions(c6502::passes::apply_const_arith_fold(program(text), ctx));
+  };
+  // `HGR + t`, a 16-bit add whose low half adds 0 and carries nothing.
+  auto add = [](const std::string& name) {
+    return kLdaM + R"(ClearCarry Add(ImmLabelLow(")" + name +
+           R"(" 0) Reg(A)) Mov(Reg(A) Data("d" 0) false) Mov(ImmLabelHigh(")" + name +
+           R"(" 0) Reg(A) false) Add(Data("n" 0) Reg(A)) Mov(Reg(A) Data("d" 1) false) )" +
+           kRet;
+  };
+  CHECK(fixed_run(add("HGR")) ==
+        expect(kLdaM + R"(ClearCarry Mov(Reg(A) Data("d" 0) false) )"
+                       R"(Mov(ImmLabelHigh("HGR" 0) Reg(A) false) Add(Data("n" 0) Reg(A)) )"
+                       R"(Mov(Reg(A) Data("d" 1) false) )" +
+               kRet));
+  // ROW's low byte is $28.
+  CHECK(fixed_run(add("ROW")) == expect(add("ROW")));
+  // Without the address, the label's byte is unknown.
+  check_kept(add("HGR"));
+  // `HGR + 0x0F88` is left whole for `label_offset_fold`.
+  const std::string sum = lda(0x88) + R"(ClearCarry Add(ImmLabelLow("HGR" 0) Reg(A)) )"
+                                      R"(Mov(Reg(A) Data("d" 0) false) )" +
+                          kRet;
+  CHECK(fixed_run(sum) == expect(sum));
+  // `HGR | b` loads b.
+  CHECK(fixed_run(R"(Mov(ImmLabelLow("HGR" 0) Reg(A) false) Or()" + kM + " Reg(A)) " + kRet) ==
+        expect(kLdaM + kRet));
 }
 
 TEST_CASE("const_arith_fold adds a constant to a label's high byte") {

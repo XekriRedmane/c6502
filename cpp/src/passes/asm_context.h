@@ -56,6 +56,9 @@ struct AsmContext {
   // The functions that return their byte in A with N and Z set from it
   // (passes/nz_return.h), or null when no function does.
   std::shared_ptr<const NameSet> nz_returns;
+  // The functions and objects placed with `address(addr)` at $100 or
+  // above, with their addresses, or null when there are none.
+  std::shared_ptr<const SymbolAddrs> fixed;
 
   bool is_user_zp_global(std::string_view name) const;
   // Returns the address of the user zero-page global `name`, or null.
@@ -64,6 +67,9 @@ struct AsmContext {
   bool in_pointer_proof(std::string_view name) const;
   // Returns whether `name` returns with N and Z set from its byte in A.
   bool returns_nz(std::string_view name) const;
+  // Returns the address `address(addr)` gives `name` at $100 or above,
+  // or null.
+  const asdl::Int* fixed_address(std::string_view name) const;
 
   // Returns a copy of this context with `names` installed as the
   // pointer proof.

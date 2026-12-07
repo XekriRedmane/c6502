@@ -75,6 +75,8 @@ TEST_CASE("cli_errors: misused attributes are one-line errors with and without -
        "has `preserves_x` but no `[[c6502::address(...)]]`"},
       {"[[c6502::preserves_x, c6502::address(0x1000)]] int f(void);",
        "whose high byte comes back in X"},
+      {"[[c6502::preserves_x, c6502::address(0x1000)]] char *f(void);",
+       "a 2-byte value whose high byte may come back in X"},
       {"[[c6502::preserves_y]] void f(void) {}", "can't have `preserves_x` or `preserves_y`"},
       {"struct s { int v; bool end; };\n"
        "[[c6502::preserves_x, c6502::return_bool_in_carry, c6502::"

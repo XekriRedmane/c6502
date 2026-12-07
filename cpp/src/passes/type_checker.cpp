@@ -338,6 +338,11 @@ void check_preserves(const std::string& name, const Type& ftype,
     fail("function " + pyrepr::string(name) + " has `preserves_x` but returns an " +
          (asdl::isa<ir::Int>(ret) ? "int" : "unsigned int") + ", whose high byte comes back in X");
   }
+  if (has_x && (asdl::isa<ir::Pointer>(ret) ||
+                (asdl::isa<ir::BitInt>(ret) && sizeof_type(ret, types) == 2))) {
+    fail("function " + pyrepr::string(name) + " has `preserves_x` but returns `" + c_type(ret) +
+         "`, a 2-byte value whose high byte may come back in X");
+  }
   if (has_x && carry_struct_value_bytes(ret, types) == 2) {
     fail("function " + pyrepr::string(name) + " has `preserves_x` but returns `" + c_type(ret) +
          "`, whose value member is 2 bytes, and the high byte of that comes back in X");

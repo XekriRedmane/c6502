@@ -807,8 +807,8 @@ The compiler trusts the declaration. Calling a routine declared
 `preserves_x` that changes X anyway is undefined behavior, so declare
 only what the routine's code shows. `<apple2/monitor_io.h>` declares
 what the ROM listings show for each Monitor routine. A routine that
-returns an `int` can't be `preserves_x`, because the high byte of
-its result comes back in X.
+returns an `int`, a pointer, or any other 2-byte value can't be
+`preserves_x`, because the high byte of its result comes back in X.
 
 ### One-byte enums
 
@@ -1329,7 +1329,7 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | A `zp_abi` routine with `address` that returns a struct or union of more than 2 bytes | It would come back through a hidden pointer to the caller's storage, which the routine doesn't read. |
 | Taking the address of a `zp_abi` routine with `address` | A call through a pointer passes its arguments on the soft stack. |
 | `preserves_x` or `preserves_y` on a function without `address`, or on a function definition | The compiler can't check that code it compiles keeps the promise. |
-| `preserves_x` on a routine that returns an `int` or `unsigned int` | The high byte of the result comes back in X. |
+| `preserves_x` on a routine that returns an `int`, an `unsigned int`, a pointer, or a 2-byte `_BitInt` | The high byte of the result comes back in X. |
 | `return_bool_in_carry` on some declarations of a function but not all | A caller compiled without it would read A instead of the carry flag. |
 | `return_bool_in_carry` on a function returning a struct that isn't one value of 1 or 2 bytes followed by one `bool` | Only that shape fits in A, X, and the carry flag. |
 | `preserves_x` on a routine that returns a struct whose value is an `int` or `unsigned int` | The high byte of the value comes back in X. |

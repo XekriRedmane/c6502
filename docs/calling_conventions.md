@@ -794,6 +794,20 @@ stub's `JSR f` pushes R below it, so the steps above run unchanged
 with the stub as the caller. `f` returns to the stub's `RTS`, which
 pulls the caller's return address.
 
+A function in the self-contained form
+([attributes.md](attributes.md#the-self-contained-form)) runs the
+same call without the helpers. Steps 2 and 3 become these, and the
+caller's code and step 1 are the same.
+
+2. `msg_print` starts with `PLA` twice, which leaves S where it was
+   before the `JSR` and puts R, `$0902`, in its parameter `text`, low
+   byte first. An `INC` makes `text` `$0903`, the address of `H`, and
+   the body reads the string through `(zp),Y` from there.
+3. The loop stops when `text` points at the NUL, `$0905`. Before its
+   `RTS`, `msg_print` pushes `text`, high byte first, so `$0101+S`
+   holds `$05` and `$0102+S` holds `$09`, as `inline_str_ret` would
+   have left them.
+
 ### Locals
 
 A zp_abi function's locals get zero-page bytes by the same call-graph

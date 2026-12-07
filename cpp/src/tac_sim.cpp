@@ -1191,6 +1191,13 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
       }
       return std::nullopt;
     }
+    case K::PullReturnAddress: {
+      const auto& p = std::get<ir::PullReturnAddress>(ins);
+      write(frame, p.dst, read(frame, p.src).value);
+      return std::nullopt;
+    }
+    case K::PushReturnAddress:
+      return std::nullopt;
     case K::Unary: {
       const auto& u = std::get<ir::Unary>(ins);
       const Read v = read(frame, u.src);

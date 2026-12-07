@@ -356,6 +356,15 @@ void check_forward_def_match(const c99::Program& c99_prog) {
     if (b.size() < a.size()) {
       b.resize(a.size());
     }
+    // `self_contained` changes how the definition is compiled and not how
+    // the function is called, so the declarations may differ in it.
+    for (Markers* m : {&a, &b}) {
+      for (std::string& marker : *m) {
+        if (marker == inline_string::kSelfContainedMarker) {
+          marker = std::string(inline_string::kInlineStringMarker);
+        }
+      }
+    }
     if (a != b) {
       fail("function `" + fn.name +
            "`: the declarations disagree on which parameters arrive in registers or at a "

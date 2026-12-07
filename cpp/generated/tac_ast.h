@@ -252,7 +252,9 @@ struct Label;
 struct FunctionCall;
 struct IndirectCall;
 struct Phi;
-using Type_instruction = std::variant<Ret, SignExtend, ZeroExtend, Truncate, IntToFloat, IntToDouble, FloatToInt, DoubleToInt, FloatToDouble, DoubleToFloat, GetAddress, Load, Store, IndexedLoad, IndexedStore, IndexedSymbolStore, IndexedConstLoad, IndirectIndexedLoad, IndirectIndexedStore, Unary, Binary, Copy, Jump, JumpIfTrue, JumpIfFalse, JumpIfCmp, JumpIfMasked, Label, FunctionCall, IndirectCall, Phi>;
+struct PullReturnAddress;
+struct PushReturnAddress;
+using Type_instruction = std::variant<Ret, SignExtend, ZeroExtend, Truncate, IntToFloat, IntToDouble, FloatToInt, DoubleToInt, FloatToDouble, DoubleToFloat, GetAddress, Load, Store, IndexedLoad, IndexedStore, IndexedSymbolStore, IndexedConstLoad, IndirectIndexedLoad, IndirectIndexedStore, Unary, Binary, Copy, Jump, JumpIfTrue, JumpIfFalse, JumpIfCmp, JumpIfMasked, Label, FunctionCall, IndirectCall, Phi, PullReturnAddress, PushReturnAddress>;
 struct Ret {
   std::optional<Type_val> val;
   bool operator==(const Ret& other) const;
@@ -432,6 +434,15 @@ struct Phi {
   Type_val dst;
   std::vector<Type_phi_arg> args;
   bool operator==(const Phi& other) const;
+};
+struct PullReturnAddress {
+  Type_val src;
+  Type_val dst;
+  bool operator==(const PullReturnAddress& other) const;
+};
+struct PushReturnAddress {
+  Type_val src;
+  bool operator==(const PushReturnAddress& other) const;
 };
 
 // data_type
@@ -634,6 +645,8 @@ enum class Kind_instruction : std::uint8_t {
   FunctionCall,
   IndirectCall,
   Phi,
+  PullReturnAddress,
+  PushReturnAddress,
 };
 inline Kind_instruction kind(const Type_instruction& v) noexcept {
   return static_cast<Kind_instruction>(v.index());
@@ -1021,6 +1034,13 @@ inline bool Phi::operator==(const Phi& other) const {
   return dst == other.dst
       && args == other.args;
 }
+inline bool PullReturnAddress::operator==(const PullReturnAddress& other) const {
+  return src == other.src
+      && dst == other.dst;
+}
+inline bool PushReturnAddress::operator==(const PushReturnAddress& other) const {
+  return src == other.src;
+}
 inline bool Int::operator==(const Int&) const {
   return true;
 }
@@ -1193,6 +1213,10 @@ void write(::c6502::asdl::Writer& w, const IndirectCall& v);
 IndirectCall read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<IndirectCall>);
 void write(::c6502::asdl::Writer& w, const Phi& v);
 Phi read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Phi>);
+void write(::c6502::asdl::Writer& w, const PullReturnAddress& v);
+PullReturnAddress read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<PullReturnAddress>);
+void write(::c6502::asdl::Writer& w, const PushReturnAddress& v);
+PushReturnAddress read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<PushReturnAddress>);
 void write(::c6502::asdl::Writer& w, const Type_phi_arg& v);
 Type_phi_arg read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_phi_arg>);
 void write(::c6502::asdl::Writer& w, const PhiArg& v);
@@ -1383,6 +1407,8 @@ void repr(std::string& out, const Label& v);
 void repr(std::string& out, const FunctionCall& v);
 void repr(std::string& out, const IndirectCall& v);
 void repr(std::string& out, const Phi& v);
+void repr(std::string& out, const PullReturnAddress& v);
+void repr(std::string& out, const PushReturnAddress& v);
 void repr(std::string& out, const Type_phi_arg& v);
 void repr(std::string& out, const PhiArg& v);
 void repr(std::string& out, const Type_val& v);
@@ -1500,6 +1526,8 @@ void pretty(std::string& out, const Label& v, int depth);
 void pretty(std::string& out, const FunctionCall& v, int depth);
 void pretty(std::string& out, const IndirectCall& v, int depth);
 void pretty(std::string& out, const Phi& v, int depth);
+void pretty(std::string& out, const PullReturnAddress& v, int depth);
+void pretty(std::string& out, const PushReturnAddress& v, int depth);
 void pretty(std::string& out, const Type_phi_arg& v, int depth);
 void pretty(std::string& out, const PhiArg& v, int depth);
 void pretty(std::string& out, const Type_val& v, int depth);

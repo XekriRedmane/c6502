@@ -23,20 +23,24 @@
 
 namespace c6502::passes::inline_string {
 
-// The marker of the attribute, and the marker `-O` gives the parameter
-// of a `static` function it chooses (passes/inline_string_choice.h).
-// The two differ only in what happens when the function can't have
-// zp_abi: the attribute's is an error, and the chosen one takes the
-// pointer on the soft stack.
+// The marker of the attribute, the marker of
+// `[[c6502::inline_string(self_contained)]]`, and the marker `-O` gives
+// the parameter of a `static` function it chooses
+// (passes/inline_string_choice.h). The inferred one differs from the
+// attribute's in what happens when the function can't have zp_abi: the
+// attribute's is an error, and the chosen one takes the pointer on the
+// soft stack. The self-contained one requires the form of
+// passes/inline_string_form.h, and is otherwise the attribute's.
 inline constexpr std::string_view kInlineStringMarker = "inline";
+inline constexpr std::string_view kSelfContainedMarker = "inline-self";
 inline constexpr std::string_view kInferredMarker = "inline-chosen";
 inline constexpr std::string_view kInlineStringRegister = "S";
 
-// Returns whether a `param_registers` marker is either inline-string one.
+// Returns whether a `param_registers` marker is any inline-string one.
 bool is_marker(std::string_view marker);
 
 // Returns whether a marker names a register or a zero-page address,
-// which is any marker but "" and the two inline-string ones.
+// which is any marker but "" and the inline-string ones.
 bool names_arrival(std::string_view marker);
 
 // Returns whether a layout's register entry is the inline-string one.

@@ -10,6 +10,7 @@
 #include "pass_order.h"
 #include "passes/abi_selection.h"
 #include "passes/inline_string_choice.h"
+#include "passes/inline_string_form.h"
 #include "passes/optimization/dead_functions.h"
 #include "passes/optimization/dispatch_pointer_array.h"
 #include "passes/optimization/inline_functions.h"
@@ -28,6 +29,8 @@ tac_ast::Program translate_for_codegen(c99_ast::Program& prog, SymbolTable& symb
   }
   tac_ast::Program tac = c99_to_tac::translate_program(prog, symbols, &types);
   if (optimize) {
+    inline_string::apply_self_contained(tac, prog,
+                                        inline_string::self_contained_functions(prog));
     if (inline_calls) {
       tac = inline_functions(std::move(tac), symbols, prog);
     }

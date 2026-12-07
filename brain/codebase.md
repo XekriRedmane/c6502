@@ -14,6 +14,7 @@
 - [[codebase/hwreg-pinning]]
 - [[codebase/long-runs-and-scratch-scripts]]
 - [[codebase/mermaid-diagrams]]
+- [[codebase/new-tac-instruction]]
 - [[codebase/msbuild-stale-builds]]
 - [[codebase/msvc-int128-alignment]]
 - [[codebase/parallel-agents]]

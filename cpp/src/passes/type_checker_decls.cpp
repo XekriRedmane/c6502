@@ -7,6 +7,7 @@
 
 #include "builtin_functions.h"
 #include "passes/inline_string.h"
+#include "passes/inline_string_form.h"
 #include "passes/stdbit_functions.h"
 #include "pyrepr.h"
 
@@ -139,6 +140,7 @@ void TypeChecker::check_program(ir::Program& prog) {
     }
     f->is_global = false;
   }
+  inline_string::check_self_contained(prog);
 }
 
 void TypeChecker::check_file_scope_declaration(ir::Type_declaration& decl) {

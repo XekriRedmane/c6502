@@ -32,6 +32,7 @@ bool with_src_dst(const ir::Type_instruction& instr, F f) {
     C6502_SRC_DST(DoubleToFloat)
     C6502_SRC_DST(Unary)
     C6502_SRC_DST(Copy)
+    C6502_SRC_DST(PullReturnAddress)
 #undef C6502_SRC_DST
     default:
       return false;
@@ -155,6 +156,9 @@ std::vector<const ir::Type_val*> vals_in(const ir::Type_instruction& instr) {
       }
       break;
     }
+    case K::PushReturnAddress:
+      out = {&std::get<ir::PushReturnAddress>(instr).src};
+      break;
     default:
       break;
   }
@@ -301,6 +305,9 @@ std::vector<std::string_view> uses_in(const ir::Type_instruction& instr) {
         add_var(out, std::get<ir::PhiArg>(a).source);
       }
       break;
+    case K::PushReturnAddress:
+      add_var(out, std::get<ir::PushReturnAddress>(instr).src);
+      break;
     default:
       break;
   }
@@ -338,6 +345,8 @@ void for_each_use(Instr& instr, F f) {
     C6502_SRC(DoubleToFloat)
     C6502_SRC(Unary)
     C6502_SRC(Copy)
+    C6502_SRC(PullReturnAddress)
+    C6502_SRC(PushReturnAddress)
 #undef C6502_SRC
     case K::Binary: {
       auto& i = std::get<ir::Binary>(instr);

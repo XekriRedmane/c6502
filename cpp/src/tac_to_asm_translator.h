@@ -183,8 +183,8 @@ struct Translator {
   // by the index of the instruction that lowers each.
   std::map<int, Rotation> rotations;
   std::map<int, DivmodPair> divmod_pairs;
-  // Whether the function being translated takes an inline string, and
-  // so calls `inline_str_ret` before each return.
+  // Whether the function being translated takes an inline string in
+  // the helper form, and so calls `inline_str_ret` before each return.
   bool fixes_return = false;
   // Set when the call just lowered took care of the return after it,
   // by calling `inline_str_ret` before its arguments or by passing the

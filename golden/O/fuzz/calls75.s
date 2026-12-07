@@ -320,14 +320,14 @@ f3:
    LDA   #$FF
 .sx_done@15:
    STA   __zpabi_f5__p1_0
-   STA   __local_f3__0
+   PHA
    LDA   g1
    CMP   g2
    LDA   __zpabi_f5__p0_1
    SBC   g2+1
    LDA   __zpabi_f5__p1_0
    SBC   g2+2
-   LDA   __local_f3__0
+   PLA
    SBC   g2+3
    BVC   .cmp_novf@16
    EOR   #$80
@@ -386,7 +386,7 @@ f3:
    LDA   #$FF
 .sx_done@24:
    STA   __zpabi_f5__p1_0
-   STA   __local_f3__0
+   PHA
    LDA   g1
    AND   g2
    STA   __local_f3__5
@@ -396,7 +396,7 @@ f3:
    LDA   __zpabi_f5__p1_0
    AND   g2+2
    STA   __local_f3__3
-   LDA   __local_f3__0
+   PLA
    AND   g2+3
    STA   __zpabi_f5__p0_1
    LDA   g1
@@ -626,7 +626,7 @@ main:
    STA   __local_main__0
    LDA   g0
    EOR   g1
-   STA   __local_main__3
+   PHA
    LDA   g0+1
    EOR   __local_main__2
    STA   __local_main__2
@@ -636,7 +636,7 @@ main:
    LDA   #$00
    EOR   __local_main__0
    STA   __local_main__0
-   LDA   __local_main__3
+   PLA
    EOR   g2
    STA   __local_main__3
    LDA   __local_main__2
@@ -669,11 +669,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 g2:

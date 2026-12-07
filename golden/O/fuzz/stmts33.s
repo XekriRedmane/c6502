@@ -34,10 +34,8 @@ __local_f9__5	EQU	$92
 __local_f14__6	EQU	$93
 __local_f9__6	EQU	$93
 __local_f9__7	EQU	$94
-__local_mix__0	EQU	$95
 __local_mix__1	EQU	$96
 __local_mix__2	EQU	$97
-__local_mix__3	EQU	$98
 
 ; @zp-link-meta-begin
 ; def f14 params=__zpabi_f14__p15_0,__zpabi_f14__p15_1,__zpabi_f14__p16_0,__zpabi_f14__p16_1 locals=__local_f14__0,__local_f14__1,__local_f14__2,__local_f14__3,__local_f14__4,__local_f14__5,__local_f14__6 indirect=false in_cycle=false param_regs=A,X,, nz=true
@@ -91,19 +89,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -493,7 +491,7 @@ main:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   __local_main__0
+   PHA
    LDA   gs7+4
    CLC
    ADC   #$01
@@ -501,7 +499,7 @@ main:
    LDA   gs7+3
    STA   __zpabi_f14__p16_0
    LDX   #$00
-   LDA   __local_main__0
+   PLA
    JSR   f14
 .if_end@11:
 .if_end@10:
@@ -522,7 +520,7 @@ main:
    LDA   __local_main__7
    CLC
    ADC   __local_main__3
-   STA   __local_main__3
+   PHA
    TYA
    ADC   __local_main__2
    STA   __local_main__2
@@ -532,7 +530,7 @@ main:
    TYA
    ADC   __local_main__0
    STA   __local_main__0
-   LDA   __local_main__3
+   PLA
    ORA   __local_main__2
    ORA   __local_main__1
    ORA   __local_main__0

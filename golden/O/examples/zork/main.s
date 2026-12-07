@@ -372,11 +372,11 @@ main:
 .if_end@4:
    LDY   #$06
    LDA   (Z_HEADER_ADDR),Y
-   STA   __local_main__0
+   PHA
    INY
    LDA   (Z_HEADER_ADDR),Y
    STA   Z_PC
-   LDA   __local_main__0
+   PLA
    STA   Z_PC+1
    LDA   #$00
    STA   Z_PC+2

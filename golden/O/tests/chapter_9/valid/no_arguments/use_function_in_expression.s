@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
-__local_main__3	EQU	$83
 __local_foo__0	EQU	$84
 __local_foo__1	EQU	$85
 
@@ -44,7 +43,7 @@ main:
    SUBROUTINE
 
    JSR   foo
-   STA   __local_main__3
+   PHA
    STX   __local_main__2
    JSR   bar
    STA   HARGS
@@ -54,7 +53,7 @@ main:
    LDA   #$00
    STA   HARGS+3
    JSR   sdivmod16
-   LDA   __local_main__3
+   PLA
    CLC
    ADC   HARGS+4
    STA   __local_main__1

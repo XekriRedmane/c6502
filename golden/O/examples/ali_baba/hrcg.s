@@ -458,7 +458,7 @@ WAIT	EQU	$FCA8
 hrcg_row_address:
    SUBROUTINE
 
-   STA   __local_hrcg_row_address__row
+   PHA
    STX   __local_hrcg_row_address__col
    AND   #$07
    LSR
@@ -466,7 +466,7 @@ hrcg_row_address:
    LDA   #$00
    ROR
    STA   __local_hrcg_row_address__1
-   LDA   __local_hrcg_row_address__row
+   PLA
    LSR
    LSR
    LSR
@@ -489,13 +489,13 @@ hrcg_row_address:
    CLC
 .carry_inc@0:
    ADC   __local_hrcg_row_address__1
-   STA   __local_hrcg_row_address__1
+   PHA
    LDA   __local_hrcg_row_address__2
    ADC   __local_hrcg_row_address__3
    CLC
    ADC   #$20
    STA   __local_hrcg_row_address__2
-   LDA   __local_hrcg_row_address__1
+   PLA
    CLC
    ADC   WNDLFT
    CLC

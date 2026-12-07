@@ -53,7 +53,7 @@ check:
    LDA   v2
    CLC
    ADC   #$FF
-   STA   __local_check__3
+   PHA
    LDA   v2+1
    ADC   #$FF
    STA   __local_check__2
@@ -64,7 +64,7 @@ check:
    ADC   #$3F
    AND   #$3F
    STA   __local_check__0
-   LDA   __local_check__3
+   PLA
    CMP   #$7F
    LDA   __local_check__2
    SBC   #$00
@@ -118,7 +118,7 @@ check:
    LDA   v2
    SEC
    SBC   v0
-   STA   __local_check__5
+   PHA
    LDA   v2+1
    SBC   v0+1
    STA   __local_check__4
@@ -135,7 +135,7 @@ check:
    SBC   v0+5
    AND   #$03
    STA   __local_check__0
-   LDA   __local_check__5
+   PLA
    ORA   __local_check__4
    ORA   __local_check__3
    ORA   __local_check__2
@@ -337,7 +337,7 @@ check:
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
-   STA   __local_check__2
+   PHA
    LDA   v2
    CMP   v2
    LDA   v2+1
@@ -352,7 +352,7 @@ check:
    LDA   v4
    EOR   __local_check__0
    STA   __local_check__1
-   LDA   __local_check__2
+   PLA
    STA   __local_check__0
    SEC
    LDA   #$00

@@ -54,7 +54,7 @@ check:
    STA   __local_check__fail_1
    LDA   #$7F
    EOR   __local_check__1
-   STA   __local_check__1
+   PHA
    LDA   #$00
    EOR   __local_check__0
    STA   __local_check__0
@@ -70,7 +70,7 @@ check:
    LDA   #$00
    EOR   #$FF
    STA   __local_check__fail_1
-   LDA   __local_check__1
+   PLA
    EOR   __local_check__fail_0
    STA   __local_check__1
    LDA   __local_check__0
@@ -174,7 +174,7 @@ check:
    SEC
    LDA   #$00
    SBC   __zpabi_check__v4_0
-   STA   __local_check__3
+   PHA
    LDA   #$00
    SBC   __zpabi_check__v4_1
    STA   __local_check__2
@@ -184,7 +184,7 @@ check:
    LDA   #$00
    SBC   __zpabi_check__v4_3
    STA   __local_check__0
-   LDA   __local_check__3
+   PLA
    ORA   __local_check__2
    ORA   __local_check__1
    ORA   __local_check__0

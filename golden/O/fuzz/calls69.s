@@ -515,7 +515,7 @@ main:
    LDA   __local_main__4
    CLC
    ADC   __local_main__3
-   STA   __local_main__3
+   PHA
    LDA   #$00
    ADC   __local_main__2
    STA   __local_main__2
@@ -525,7 +525,7 @@ main:
    LDA   #$00
    ADC   __local_main__0
    STA   __local_main__1
-   LDA   __local_main__3
+   PLA
    EOR   g0
    STA   __local_main__3
    LDA   __local_main__4
@@ -541,11 +541,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 __zp_init:

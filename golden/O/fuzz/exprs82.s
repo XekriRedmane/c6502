@@ -213,7 +213,7 @@ check:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   STA   __local_check__5
+   PHA
    STA   __local_check__4
    STA   __local_check__3
    STA   __local_check__2
@@ -223,7 +223,7 @@ check:
    CMP   __local_check__16
    LDA   HARGS+7
    SBC   __local_check__14
-   LDA   __local_check__5
+   PLA
    SBC   __local_check__13
    LDA   __local_check__4
    SBC   __local_check__12
@@ -362,7 +362,7 @@ check:
    LDA   #$01
    CLC
    ADC   __zpabi_check__v2_0
-   STA   __local_check__7
+   PHA
    LDA   #$00
    ADC   __zpabi_check__v2_1
    STA   __local_check__6
@@ -385,7 +385,7 @@ check:
    ADC   __local_check__0
    JSR   check@run0
    STA   __local_check__0
-   LDA   __local_check__7
+   PLA
    ORA   __local_check__6
    ORA   __local_check__5
    ORA   __local_check__4
@@ -432,13 +432,13 @@ check:
    LDA   #$FF
 .sx_done@35:
    STA   __local_check__3
-   STA   __local_check__2
+   PHA
    STA   __local_check__1
    STA   __local_check__7
    SEC
    SBC   #$80
    STA   __local_check__0
-   LDA   __local_check__2
+   PLA
    SBC   #$00
    STA   __local_check__2
    LDA   __local_check__1

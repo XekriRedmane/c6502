@@ -13,7 +13,6 @@ __local_f3__2	EQU	$82
 __local_ssum__t_0	EQU	$82
 __zpabi_f1__p1_2	EQU	$82
 __local_f3__3	EQU	$83
-__local_ssum__0	EQU	$83
 __zpabi_f1__p1_3	EQU	$83
 __local_f3__4	EQU	$84
 __local_ssum__1	EQU	$84
@@ -61,11 +60,11 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   PHA
    LDA   __local_ssum__t_1
    ROL
    STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PLA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0

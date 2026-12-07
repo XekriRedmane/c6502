@@ -152,11 +152,11 @@ test_unary:
    SEC
    LDA   #$00
    SBC   __local_test_unary__arg_0
-   STA   __local_test_unary__arg_0
+   PHA
    LDA   #$00
    SBC   __zpabi_test_unary__arg_1
    TAX
-   LDA   __local_test_unary__arg_0
+   PLA
    RTS
 
 f:

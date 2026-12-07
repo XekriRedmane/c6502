@@ -6,7 +6,6 @@ __local_main__0	EQU	$80
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
-__local_main__4	EQU	$84
 __local_main__5	EQU	$85
 __local_main__addr_%3	EQU	$86
 __local_main__addr_%9	EQU	$8C
@@ -56,7 +55,7 @@ main:
    LDA   __local_main__addr_%3
    STA   __local_main__5
    LDA   __local_main__addr_%3+1
-   STA   __local_main__4
+   PHA
    LDX   #>__local_main__addr_%9
    LDA   #<__local_main__addr_%9
    JSR   f
@@ -71,7 +70,7 @@ main:
    STA   __local_main__1
    LDA   __local_main__addr_%15+5
    STA   __local_main__0
-   LDA   __local_main__4
+   PLA
    BNE   .jcmp_skip@0
    LDA   __local_main__5
    CMP   #$01

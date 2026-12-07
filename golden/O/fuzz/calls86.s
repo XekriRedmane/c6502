@@ -109,14 +109,14 @@ f2:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   STA   __local_f2__0
+   PHA
    LDA   g2
    LSR
    STA   __local_f2__compound_literal_5
    LDA   #$00
    ROR
    STA   __local_f2__compound_literal_6
-   LDA   __local_f2__0
+   PLA
    BNE   .thread@0
    LDA   __local_f2__2
    CMP   __local_f2__compound_literal_5
@@ -346,7 +346,7 @@ main:
    STA   __local_main__0
    LDA   g0
    EOR   g1
-   STA   __local_main__3
+   PHA
    LDA   g0+1
    EOR   __local_main__2
    STA   __local_main__2
@@ -356,7 +356,7 @@ main:
    LDA   g0+3
    EOR   __local_main__0
    STA   __local_main__4
-   LDA   __local_main__3
+   PLA
    EOR   g2
    STA   __local_main__3
    LDA   __local_main__4
@@ -382,11 +382,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 g0:

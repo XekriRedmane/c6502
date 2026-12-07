@@ -17,7 +17,6 @@ __zpabi_mix__v_2	EQU	$86
 __zpabi_mix__v_3	EQU	$87
 __local_f23__0	EQU	$88
 __local_main__0	EQU	$88
-__local_main__1	EQU	$89
 __local_f23__2	EQU	$8A
 __local_main__2	EQU	$8A
 __local_main__3	EQU	$8B
@@ -27,16 +26,13 @@ __local_f23__p24_1	EQU	$90
 __local_f23__p24_0	EQU	$91
 __local_f15__1	EQU	$93
 __local_f15__w22	EQU	$94
-__local_f15__2	EQU	$95
 __local_f15__6	EQU	$99
 __local_f15__l20	EQU	$9A
 __local_f8__0	EQU	$9C
 __local_f8__pp9	EQU	$9D
 __local_f8__1	EQU	$9E
-__local_mix__0	EQU	$9F
 __local_mix__1	EQU	$A0
 __local_mix__2	EQU	$A1
-__local_mix__3	EQU	$A2
 
 ; @zp-link-meta-begin
 ; def f15 params=__zpabi_f15__p16_0,__zpabi_f15__p16_1,__zpabi_f15__p17_0,__zpabi_f15__p17_1,__zpabi_f15__p18 locals=__local_f15__0,__local_f15__1,__local_f15__w22,__local_f15__2,__local_f15__3,__local_f15__4,__local_f15__5,__local_f15__6,__local_f15__l20,__local_f15__8 indirect=false in_cycle=false param_regs=A,X,,,Y
@@ -93,19 +89,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -312,7 +308,7 @@ f15:
    LDA   @10.s21
    SEC
    SBC   __zpabi_mix__v_0
-   STA   __local_f15__2
+   PHA
    LDA   @10.s21+1
    SBC   #$00
    STA   __local_f15__w22
@@ -322,7 +318,7 @@ f15:
    LDA   @10.s21+3
    SBC   #$00
    STA   __zpabi_mix__v_0
-   LDA   __local_f15__2
+   PLA
    ORA   __local_f15__w22
    ORA   __local_f15__1
    ORA   __zpabi_mix__v_0
@@ -427,7 +423,7 @@ f23:
 .default@9:
    LDA   #$FF
    STA   z3
-   STA   __local_f23__2
+   PHA
    STA   HARGS
    LDA   z3+1
    STA   HARGS+1
@@ -436,7 +432,7 @@ f23:
    LDA   #$00
    STA   HARGS+3
    JSR   sdivmod16
-   LDA   __local_f23__2
+   PLA
    CMP   HARGS+6
    LDA   #$00
    SBC   HARGS+7
@@ -530,12 +526,12 @@ main:
    ROL
    ASL   __local_main__0
    ROL
-   STA   __local_main__1
+   PHA
    LDA   __local_main__0
    CLC
    ADC   __local_main__l27_0
    STA   __local_main__l27_0
-   LDA   __local_main__1
+   PLA
    ADC   __local_main__l27_1
    JMP   .switch@12_break
 .case@15:

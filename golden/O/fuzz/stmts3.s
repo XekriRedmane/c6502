@@ -66,14 +66,11 @@ __local_f12__4	EQU	$AD
 __local_f12__5	EQU	$AE
 __local_f12__7	EQU	$B0
 __local_f12__8	EQU	$B1
-__local_f12__9	EQU	$B2
 __local_f12__10	EQU	$B3
 __local_f12__l17	EQU	$B4
 __local_f12__11	EQU	$B5
-__local_mix__0	EQU	$B6
 __local_mix__1	EQU	$B7
 __local_mix__2	EQU	$B8
-__local_mix__3	EQU	$B9
 
 ; @zp-link-meta-begin
 ; def f12 params=__zpabi_f12__p13_0,__zpabi_f12__p13_1,__zpabi_f12__p13_2,__zpabi_f12__p13_3,__zpabi_f12__p14_0,__zpabi_f12__p14_1,__zpabi_f12__p14_2,__zpabi_f12__p14_3,__zpabi_f12__pp15_0,__zpabi_f12__pp15_1 locals=__local_f12__l16,__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3,__local_f12__4,__local_f12__5,__local_f12__6,__local_f12__7,__local_f12__8,__local_f12__9,__local_f12__10,__local_f12__l17,__local_f12__11 indirect=false in_cycle=false
@@ -142,19 +139,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -429,7 +426,7 @@ f12:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   STA   __local_f12__9
+   PHA
    STA   __local_f12__8
    STA   __local_f12__7
    LDA   __zpabi_f12__p13_0
@@ -455,7 +452,7 @@ f12:
    CLC
    ADC   __zpabi_mix__v_0
    STA   __zpabi_mix__v_0
-   LDA   __local_f12__9
+   PLA
    ADC   __zpabi_mix__v_1
    STA   __zpabi_mix__v_1
    LDA   __local_f12__8
@@ -481,11 +478,11 @@ f12:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   STA   __local_f12__l16
+   PHA
    LDA   __zpabi_mix__v_1
    ORA   g1
    STA   z5
-   LDA   __local_f12__l16
+   PLA
    STA   z5+1
    LDA   (__zpabi_f12__pp15_0),Y
    STA   __local_f12__0
@@ -599,7 +596,7 @@ f19:
    LDA   #$7F
    SEC
    SBC   __local_f19__9
-   STA   __local_f19__4
+   PHA
    LDA   #$00
    SBC   __local_f19__8
    STA   __local_f19__3
@@ -615,7 +612,7 @@ f19:
    EOR   #$01
    STA   __local_f19__0
    DEC   __local_f19__0
-   LDA   __local_f19__4
+   PLA
    ORA   __local_f19__3
    ORA   __local_f19__2
    ORA   __local_f19__1
@@ -862,13 +859,13 @@ main:
 .sx_neg@29:
    LDA   #$FF
 .sx_done@30:
-   STA   __local_main__2
+   PHA
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__3
    AND   z6
    STA   __zpabi_f12__p13_0
-   LDA   __local_main__2
+   PLA
    AND   z6+1
    STA   __local_main__6
    LDA   __local_main__1
@@ -929,7 +926,7 @@ main:
    BPL   .sx_done@40
    LDA   #$FF
 .sx_done@40:
-   STA   __local_main__5
+   PHA
    STA   __local_main__4
    LDY   #$00
    LDA   (gp10),Y
@@ -949,7 +946,7 @@ main:
    LDA   #$00
    AND   __local_main__2
    STA   __zpabi_f12__p14_1
-   LDA   __local_main__5
+   PLA
    AND   __local_main__1
    STA   __zpabi_f12__p14_2
    LDA   __local_main__4
@@ -1012,7 +1009,7 @@ main:
    CMP   #$03
    BCS   .loop@8_break
    LDA   z6
-   STA   __local_main__5
+   PHA
    SEC
    SBC   #$01
    STA   __local_main__3
@@ -1035,7 +1032,7 @@ main:
    SEC
    SBC   #$10
    STA   z6+3
-   LDA   __local_main__5
+   PLA
    AND   #$07
    CMP   #$02
    BEQ   .case@10
@@ -1104,13 +1101,13 @@ main:
    LDA   z6+3
 .cond_end@8:
    AND   #$1F
-   STA   __local_main__0
+   PHA
    STX   __zpabi_f12__p14_0
    LDA   __local_main__2
    STA   __zpabi_f12__p14_1
    LDA   __local_main__1
    STA   __zpabi_f12__p14_2
-   LDA   __local_main__0
+   PLA
    JSR   f12@run5
    STA   __zpabi_f12__p14_3
    LDA   #$00

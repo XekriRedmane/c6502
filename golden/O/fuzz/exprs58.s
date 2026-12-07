@@ -71,13 +71,13 @@ check:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   STA   __local_check__2
-   STA   __local_check__1
+   PHA
+   PHA
    LSR
-   LDA   __local_check__1
+   PLA
    ROR
    STA   __local_check__6
-   LDA   __local_check__2
+   PLA
    ROR
    STA   __local_check__5
    TYA
@@ -101,13 +101,13 @@ check:
    BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   __local_check__2
    CMP   __local_check__3
    LDA   #$00
    SBC   __local_check__4
-   LDA   __local_check__1
+   PLA
    SBC   __local_check__5
    LDA   __local_check__0
    SBC   __local_check__6
@@ -125,7 +125,7 @@ check:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   __zpabi_check__v5_0
    SEC
@@ -134,9 +134,9 @@ check:
    LDA   __zpabi_check__v5_1
    SBC   __zpabi_check__v0_1
    STA   __local_check__2
-   LDA   __local_check__1
+   PLA
    SBC   __zpabi_check__v0_2
-   STA   __local_check__1
+   PHA
    LDA   __local_check__0
    SBC   __zpabi_check__v0_3
    STA   __local_check__0
@@ -144,7 +144,7 @@ check:
    CMP   #$FF
    LDA   __local_check__2
    SBC   #$FF
-   LDA   __local_check__1
+   PLA
    SBC   #$FF
    LDA   __local_check__0
    SBC   #$FF
@@ -172,7 +172,7 @@ check:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   __zpabi_check__v3_0
    ORA   __zpabi_check__v0_0
@@ -180,9 +180,9 @@ check:
    LDA   __zpabi_check__v3_1
    ORA   __zpabi_check__v0_1
    STA   __local_check__2
-   LDA   __local_check__1
+   PLA
    ORA   __zpabi_check__v0_2
-   STA   __local_check__1
+   PHA
    LDA   __local_check__0
    ORA   __zpabi_check__v0_3
    STA   __local_check__0
@@ -190,7 +190,7 @@ check:
    CMP   __zpabi_check__v4_0
    LDA   __local_check__2
    SBC   __zpabi_check__v4_1
-   LDA   __local_check__1
+   PLA
    SBC   #$00
    LDA   __local_check__0
    SBC   #$00
@@ -238,7 +238,7 @@ check:
    BPL   .sx_done@20
    LDA   #$FF
 .sx_done@20:
-   STA   __local_check__4
+   PHA
    LDA   #$07
    CMP   __zpabi_check__v3_0
    LDA   #$00
@@ -246,7 +246,7 @@ check:
    STA   HARGS+1
    LDA   __local_check__5
    STA   HARGS
-   LDA   __local_check__4
+   PLA
    STA   HARGS+2
    STA   HARGS+3
    JSR   asr32
@@ -280,11 +280,11 @@ check:
    LDA   __zpabi_check__v5_0
    CLC
    ADC   #$02
-   STA   __local_check__1
+   PHA
    LDA   __zpabi_check__v5_1
    ADC   #$00
    STA   __local_check__0
-   LDA   __local_check__1
+   PLA
    CMP   #$FF
    LDA   __local_check__0
    SBC   #$00

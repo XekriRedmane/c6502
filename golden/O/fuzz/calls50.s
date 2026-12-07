@@ -414,13 +414,13 @@ f2:
    BPL   .sx_done@24
    LDA   #$FF
 .sx_done@24:
-   STA   __local_f2__1
+   PHA
    STA   __zpabi_f4__p2_0
    LDA   __local_f2__3
    CMP   g0
    LDA   #$00
    SBC   g0+1
-   LDA   __local_f2__1
+   PLA
    SBC   __local_f2__13
    LDA   __zpabi_f4__p2_0
    SBC   __local_f2__12
@@ -683,7 +683,7 @@ f0:
    LDA   __zpabi_f0__p3_0
    SEC
    SBC   #$E8
-   STA   __local_f0__3
+   PHA
    LDA   __zpabi_f0__p3_1
    SBC   #$03
    STA   __local_f0__2
@@ -693,7 +693,7 @@ f0:
    LDA   __zpabi_f0__p3_3
    SBC   #$00
    STA   __local_f0__0
-   LDA   __local_f0__3
+   PLA
    CMP   HARGS+8
    LDA   __local_f0__2
    SBC   HARGS+9
@@ -850,11 +850,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 __zp_init:

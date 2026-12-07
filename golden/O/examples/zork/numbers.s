@@ -76,10 +76,8 @@ __local_instr_mul__product	EQU	$E5
 __zpabi_divu16__divisor_1	EQU	$E5
 __local_instr_div__quotient	EQU	$E6
 __local_instr_mul__a_1	EQU	$E6
-__local_instr_random__0	EQU	$E6
 __local_instr_div__0	EQU	$E7
 __local_check_sign__a_1	EQU	$E8
-__local_instr_random__2	EQU	$E8
 __local_store_with_sign__n_1	EQU	$E8
 __local_check_sign__a_0	EQU	$E9
 __local_store_with_sign__n_0	EQU	$E9
@@ -483,22 +481,22 @@ instr_random:
    ASL
    STA   RND+1
    LDA   RND
-   STA   __local_instr_random__2
+   PHA
    LDX   RND+1
    LDA   OPERANDS
    STA   __zpabi_divu16__divisor_0
    LDA   OPERANDS+1
    STA   __zpabi_divu16__divisor_1
-   LDA   __local_instr_random__2
+   PLA
    JSR   divu16
    LDA   remainder
    CLC
    ADC   #$01
-   STA   __local_instr_random__0
+   PHA
    LDA   remainder+1
    ADC   #$00
    TAX
-   LDA   __local_instr_random__0
+   PLA
    JMP   store_result
 
 print_number:

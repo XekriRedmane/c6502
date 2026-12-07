@@ -87,10 +87,6 @@ BUFF_END	EQU	$EB
 BUFF_LINE_LEN	EQU	$EC
 CURR_LINE	EQU	$ED
 PRINTER_CSW	EQU	$EE
-__local_match_dictionary_word__0	EQU	$F0
-__local_print_status_line__1	EQU	$F1
-__local_print_status_line__2	EQU	$F2
-__local_is_dict_separator__c	EQU	$F3
 __local_match_dictionary_word__count_0	EQU	$F4
 __local_match_dictionary_word__5	EQU	$F6
 __local_match_dictionary_word__count_1	EQU	$F9
@@ -304,9 +300,9 @@ print_status_line:
 
    JSR   dump_buffer_line
    LDA   CH
-   STA   __local_print_status_line__2
+   PHA
    LDA   CV
-   STA   __local_print_status_line__1
+   PHA
    LDA   #$00
    STA   CH
    STA   CV
@@ -341,9 +337,9 @@ print_status_line:
    JSR   dump_buffer_to_screen
    LDA   #$FF
    STA   INVFLG
-   LDA   __local_print_status_line__1
+   PLA
    STA   CV
-   LDA   __local_print_status_line__2
+   PLA
    STA   CH
    JMP   VTAB
 
@@ -366,12 +362,12 @@ get_dictionary_addr:
 is_dict_separator:
    SUBROUTINE
 
-   STA   __local_is_dict_separator__c
+   PHA
    JSR   get_dictionary_addr
    LDY   #$00
    LDA   (get_dictionary_addr@ret),Y
    TAX
-   LDA   __local_is_dict_separator__c
+   PLA
    BEQ   .tail@0
 .loop@2_start:
    INY
@@ -460,11 +456,11 @@ match_dictionary_word:
    STA   __local_match_dictionary_word__5
    INY
    LDA   (get_dictionary_addr@ret),Y
-   STA   __local_match_dictionary_word__count_0
+   PHA
    INY
    LDA   (get_dictionary_addr@ret),Y
    TAX
-   LDA   __local_match_dictionary_word__count_0
+   PLA
    STA   __local_match_dictionary_word__count_1
    INY
    TYA
@@ -533,11 +529,11 @@ match_dictionary_word:
    BNE   .match_dictionary_word@asm_ssa_split@3
    LDA   __local_match_dictionary_word__entry_0
    SBC   Z_HEADER_ADDR
-   STA   __local_match_dictionary_word__0
+   PHA
    LDA   __local_match_dictionary_word__entry_1
    SBC   Z_HEADER_ADDR+1
    TAX
-   LDA   __local_match_dictionary_word__0
+   PLA
    RTS
 .match_dictionary_word@asm_ssa_split@3:
 .if_end@43:
@@ -865,7 +861,7 @@ instr_sread:
    LDA   ZCHAR_SCRATCH2
    ASL
    ASL
-   STA   __local_instr_sread__0
+   PHA
    LDA   ZCHAR_SCRATCH2+1
    LSR
    LSR
@@ -878,18 +874,18 @@ instr_sread:
    ASL
    ASL
    STA   __local_instr_sread__left
-   LDA   __local_instr_sread__0
+   PLA
    ORA   __local_instr_sread__z
-   STA   __local_instr_sread__dest
+   PHA
    LDA   __local_instr_sread__left
    ORA   ZCHAR_SCRATCH2+2
    STA   ZCHAR_SCRATCH2
-   LDA   __local_instr_sread__dest
+   PLA
    STA   ZCHAR_SCRATCH2+1
    LDA   ZCHAR_SCRATCH2+3
    ASL
    ASL
-   STA   __local_instr_sread__left
+   PHA
    LDA   ZCHAR_SCRATCH2+4
    LSR
    LSR
@@ -902,13 +898,13 @@ instr_sread:
    ASL
    ASL
    STA   __local_instr_sread__dest
-   LDA   __local_instr_sread__left
+   PLA
    ORA   __local_instr_sread__z
-   STA   __local_instr_sread__left
+   PHA
    LDA   __local_instr_sread__dest
    ORA   ZCHAR_SCRATCH2+5
    STA   ZCHAR_SCRATCH2+2
-   LDA   __local_instr_sread__left
+   PLA
    ORA   #$80
    STA   ZCHAR_SCRATCH2+3
    JSR   match_dictionary_word

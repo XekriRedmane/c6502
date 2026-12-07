@@ -17,7 +17,6 @@ __zpabi_f2__p2_3	EQU	$85
 __zpabi_f2__p2_4	EQU	$86
 __zpabi_f2__p2_5	EQU	$87
 __zpabi_f2__py	EQU	$88
-__local_f1__3	EQU	$89
 __local_f2__0	EQU	$89
 __local_f2__1	EQU	$8A
 __local_f1__p0_0	EQU	$8B
@@ -225,7 +224,7 @@ f2:
    STA   __local_f2__0
    LDA   g1
    AND   __local_f2__p3_0
-   STA   __local_f2__p3_0
+   PHA
    LDA   g1+1
    AND   __local_f2__p3_1
    STA   __local_f2__p3_1
@@ -235,7 +234,7 @@ f2:
    LDA   g1+3
    AND   __local_f2__0
    STA   __local_f2__0
-   LDA   __local_f2__p3_0
+   PLA
    CLC
    ADC   g0
    STA   __local_f2__3
@@ -282,11 +281,11 @@ f1:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   __local_f1__3
+   PHA
    LDA   __local_f1__p0_0
    STA   HARGS
    STX   HARGS+1
-   LDA   __local_f1__3
+   PLA
    STA   HARGS+2
    STA   HARGS+3
    STA   HARGS+4

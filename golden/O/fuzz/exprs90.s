@@ -42,14 +42,14 @@ check:
    STX   __local_check__v0_1
    LDA   #$FF
    ORA   __zpabi_check__v2_0
-   STA   __local_check__fail_0
+   PHA
    LDA   #$FF
    ORA   __zpabi_check__v2_1
    STA   __local_check__fail_1
    LDA   #$FF
    ORA   __zpabi_check__v2_2
    STA   __local_check__1
-   LDA   __local_check__fail_0
+   PLA
    CLC
    ADC   __local_check__v0_0
    STA   __local_check__fail_0

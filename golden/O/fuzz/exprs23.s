@@ -48,13 +48,13 @@ check:
    STA   __local_check__r
    LDA   v2+1
    ORA   __local_check__fail_1
-   STA   __local_check__fail_0
+   PHA
    LDA   v2
    LSR
    LDA   #$00
    ROR
    STA   __local_check__fail_1
-   LDA   __local_check__fail_0
+   PLA
    CMP   __local_check__fail_1
    BNE   .vthread@0
    LDA   __local_check__r
@@ -344,13 +344,13 @@ check:
 .sx_neg@39:
    LDA   #$FF
 .sx_done@40:
-   STA   __local_check__0
+   PHA
    STA   __local_check__r
    LDA   v1
    CMP   v3
    LDA   __local_check__1
    SBC   v3+1
-   LDA   __local_check__0
+   PLA
    SBC   v3+2
    LDA   __local_check__r
    SBC   v3+3

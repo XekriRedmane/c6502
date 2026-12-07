@@ -79,7 +79,6 @@ __local_test_copy_to_member_pointer__small_1	EQU	$96
 __local_test_copy_to_nested_member_pointer__small_2	EQU	$96
 __local_test_member_from_cast__small_0	EQU	$96
 __local_test_copy_from_nested_member_pointer__3	EQU	$97
-__local_test_copy_to_member_pointer__small_0	EQU	$97
 __local_test_copy_to_nested_member_pointer__small_1	EQU	$97
 __local_test_copy_to_nested_member_pointer__small_0	EQU	$98
 
@@ -207,7 +206,7 @@ test_copy_to_member_pointer:
    SUBROUTINE
 
    LDA   #$00
-   STA   __local_test_copy_to_member_pointer__small_0
+   PHA
    LDY   #$00
    STY   __local_test_copy_to_member_pointer__small_1
    STY   __local_test_copy_to_member_pointer__small_2
@@ -233,7 +232,7 @@ test_copy_to_member_pointer:
    STA   DPTR+1
    LDA   __local_test_copy_to_member_pointer__0
    STA   DPTR
-   LDA   __local_test_copy_to_member_pointer__small_0
+   PLA
    LDY   #$00
    STA   (__local_test_copy_to_member_pointer__0),Y
    LDA   __local_test_copy_to_member_pointer__small_1

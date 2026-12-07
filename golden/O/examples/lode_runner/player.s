@@ -62,8 +62,6 @@ DEMO_MOVE	EQU	$AA
 DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
-__local_keep_digging__0	EQU	$AE
-__local_run_or_swing__0	EQU	$AE
 __local_keep_digging__1	EQU	$AF
 __local_keep_digging__state	EQU	$B0
 __local_leave_cell__2	EQU	$B0
@@ -79,8 +77,6 @@ __local_check_for_gold_picked_up_by_player__0	EQU	$B9
 __local_draw_player__0	EQU	$B9
 __local_erase_player__0	EQU	$B9
 __local_check_for_gold_picked_up_by_player__1	EQU	$BA
-__local_draw_player__1	EQU	$BA
-__local_erase_player__1	EQU	$BA
 __local_check_for_gold_picked_up_by_player__2	EQU	$BB
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
@@ -408,7 +404,7 @@ erase_player:
 
    LDX   PLAYER_ANIM_STATE
    LDA   SPRITE_ANIM_SEQS,X
-   STA   __local_erase_player__1
+   PHA
    LDX   PLAYER_X_ADJ
    LDA   PLAYER_COL
    JSR   half_screen_col_for
@@ -417,7 +413,7 @@ erase_player:
    LDA   PLAYER_ROW
    JSR   screen_row_for
    TAY
-   LDA   __local_erase_player__1
+   PLA
    LDX   __local_erase_player__0
    JMP   erase_sprite_at_pixel_coords
 
@@ -426,7 +422,7 @@ draw_player:
 
    LDX   PLAYER_ANIM_STATE
    LDA   SPRITE_ANIM_SEQS,X
-   STA   __local_draw_player__1
+   PHA
    LDX   PLAYER_X_ADJ
    LDA   PLAYER_COL
    JSR   half_screen_col_for
@@ -435,7 +431,7 @@ draw_player:
    LDA   PLAYER_ROW
    JSR   screen_row_for
    TAY
-   LDA   __local_draw_player__1
+   PLA
    LDX   __local_draw_player__0
    JSR   draw_sprite_at_pixel_coords
    BEQ   .if_end@2
@@ -610,12 +606,12 @@ run_or_swing:
    LDA   __local_run_or_swing__first
    CLC
    ADC   #$03
-   STA   __local_run_or_swing__0
+   PHA
    LDA   __local_run_or_swing__first
    CLC
    ADC   #$05
    TAX
-   LDA   __local_run_or_swing__0
+   PLA
    JSR   inc_anim_state
    JMP   draw_player
 .if_else@24:
@@ -876,11 +872,11 @@ keep_digging:
    STA   __local_keep_digging__1
    LDX   __local_keep_digging__1
    LDA   dig_tables+36,X
-   STA   __local_keep_digging__0
+   PHA
    LDY   dig_tables+49,X
    TYA
    TAX
-   LDA   __local_keep_digging__0
+   PLA
    JSR   append_note
    LDA   __local_keep_digging__6
    BEQ   .if_else@61

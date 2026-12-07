@@ -28,10 +28,8 @@ __local_scan_for_hostile__1	EQU	$81
 __local_trigger_scene_event__ev	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
-__local_drop_gold_exec__0	EQU	$82
 __local_flush_pending_xp__2	EQU	$82
 __local_pick_random_mob__index	EQU	$82
-__local_pickup_treasure__gold_hi	EQU	$82
 __local_scan_for_hostile__2	EQU	$82
 __local_trigger_scene_event__1	EQU	$82
 __local_drop_gold_exec__1	EQU	$83
@@ -55,7 +53,6 @@ __local_pick_random_mob__remaining	EQU	$86
 __local_pickup_treasure__2	EQU	$86
 __local_update_event_list__e	EQU	$86
 __local_init_drop_gold__4	EQU	$87
-__local_pick_random_char__0	EQU	$87
 __local_update_event_list__1	EQU	$87
 __local_find_mob_by_faction__faction	EQU	$88
 __local_inc_stat__1	EQU	$88
@@ -712,20 +709,20 @@ pickup_treasure:
    LDA   ENTITY_PTR
    CLC
    ADC   #$05
-   STA   __local_pickup_treasure__gold_hi
+   PHA
    LDA   ENTITY_PTR+1
    ADC   #$00
    TAX
-   LDA   __local_pickup_treasure__gold_hi
+   PLA
    JSR   inc_stat
    LDA   ENTITY_PTR
    CLC
    ADC   #$0B
-   STA   __local_pickup_treasure__gold_hi
+   PHA
    LDA   ENTITY_PTR+1
    ADC   #$00
    TAX
-   LDA   __local_pickup_treasure__gold_hi
+   PLA
    JSR   inc_stat
    LDA   #$03
    JSR   random_in_range
@@ -841,7 +838,7 @@ pickup_treasure:
    JSR   num_to_decimal
    LDY   #$0D
    LDA   (ENTITY_PTR),Y
-   STA   __local_pickup_treasure__gold_hi
+   PHA
    INY
    LDA   (ENTITY_PTR),Y
    TAX
@@ -849,7 +846,7 @@ pickup_treasure:
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(S_CHEST_MESSAGE+72)
    STA   __zpabi_num_to_decimal__out_1
-   LDA   __local_pickup_treasure__gold_hi
+   PLA
    JSR   num_to_decimal
    JSR   set_cursor_row21
    LDA   #$00
@@ -884,11 +881,11 @@ pick_random_char:
    JSR   random_in_range
    CLC
    ADC   #$02
-   STA   __local_pick_random_char__0
+   PHA
    JSR   get_char_record
    STA   CHAR_PTR
    STX   CHAR_PTR+1
-   LDA   __local_pick_random_char__0
+   PLA
    RTS
 
 pick_random_mob:
@@ -1416,10 +1413,10 @@ drop_gold_exec:
    STA   DROP_STEP+1
    JSR   set_cursor_row21
    JSR   adj_drop_inc@run0
-   STA   __local_drop_gold_exec__0
+   PHA
    LDA   DROP_AMOUNT
    STA   __local_drop_gold_exec__1
-   LDA   __local_drop_gold_exec__0
+   PLA
    BMI   .jcmp_neg@0
    ORA   __local_drop_gold_exec__1
    BNE   .if_else@61

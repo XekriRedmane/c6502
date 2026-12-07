@@ -23,7 +23,6 @@ __zpabi_update_event_list__value_0	EQU	$80
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_print_panel_name__name_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
-__local_display_char_stats__0	EQU	$82
 __local_print_panel_name__i	EQU	$83
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
@@ -512,31 +511,31 @@ display_char_stats:
    LDY   #$06
    LDA   (ENTITY_PTR),Y
    AND   #$3F
-   STA   __local_display_char_stats__0
+   PHA
    LDA   #<(STATS_TEMPLATE+10)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+10)
    STA   __zpabi_num_to_decimal__out_1
    LDX   #$00
-   LDA   __local_display_char_stats__0
+   PLA
    JSR   num_to_decimal
    LDY   #$08
    LDA   (ENTITY_PTR),Y
    AND   #$0F
-   STA   __local_display_char_stats__0
+   PHA
    LDA   #<(STATS_TEMPLATE+94)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+94)
    STA   __zpabi_num_to_decimal__out_1
    LDX   #$00
-   LDA   __local_display_char_stats__0
+   PLA
    JSR   num_to_decimal
    LDY   #$07
    LDA   (ENTITY_PTR),Y
    AND   #$0F
    CLC
    ADC   #$01
-   STA   __local_display_char_stats__0
+   PHA
    LDA   #$00
    ADC   #$00
    TAX
@@ -544,14 +543,14 @@ display_char_stats:
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+79)
    STA   __zpabi_num_to_decimal__out_1
-   LDA   __local_display_char_stats__0
+   PLA
    JSR   num_to_decimal
    LDY   #$09
    LDA   (ENTITY_PTR),Y
    AND   #$0F
    CLC
    ADC   #$01
-   STA   __local_display_char_stats__0
+   PHA
    LDA   #$00
    ADC   #$00
    TAX
@@ -559,44 +558,44 @@ display_char_stats:
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+121)
    STA   __zpabi_num_to_decimal__out_1
-   LDA   __local_display_char_stats__0
+   PLA
    JSR   num_to_decimal
    LDY   #$05
    LDA   (ENTITY_PTR),Y
    AND   #$1F
-   STA   __local_display_char_stats__0
+   PHA
    LDA   #<(STATS_TEMPLATE+25)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+25)
    STA   __zpabi_num_to_decimal__out_1
    LDX   #$00
-   LDA   __local_display_char_stats__0
+   PLA
    JSR   num_to_decimal
    LDY   #$0C
    LDA   (ENTITY_PTR),Y
    AND   #$0F
-   STA   __local_display_char_stats__0
+   PHA
    LDA   #<(STATS_TEMPLATE+67)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+67)
    STA   __zpabi_num_to_decimal__out_1
    LDX   #$00
-   LDA   __local_display_char_stats__0
+   PLA
    JSR   num_to_decimal
    LDY   #$0B
    LDA   (ENTITY_PTR),Y
    AND   #$1F
-   STA   __local_display_char_stats__0
+   PHA
    LDA   #<(STATS_TEMPLATE+109)
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+109)
    STA   __zpabi_num_to_decimal__out_1
    LDX   #$00
-   LDA   __local_display_char_stats__0
+   PLA
    JSR   num_to_decimal
    LDY   #$0D
    LDA   (ENTITY_PTR),Y
-   STA   __local_display_char_stats__0
+   PHA
    INY
    LDA   (ENTITY_PTR),Y
    TAX
@@ -604,7 +603,7 @@ display_char_stats:
    STA   __zpabi_num_to_decimal__out_0
    LDA   #>(STATS_TEMPLATE+51)
    STA   __zpabi_num_to_decimal__out_1
-   LDA   __local_display_char_stats__0
+   PLA
    JSR   num_to_decimal
    LDA   STATS_TEMPLATE+54
    CMP   #$A0

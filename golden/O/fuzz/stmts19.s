@@ -50,10 +50,8 @@ __local_f9__3	EQU	$B0
 __local_f9__4	EQU	$B1
 __local_f9__5	EQU	$B2
 __local_f9__p11	EQU	$BA
-__local_mix__0	EQU	$BB
 __local_mix__1	EQU	$BC
 __local_mix__2	EQU	$BD
-__local_mix__3	EQU	$BE
 
 ; @zp-link-meta-begin
 ; def f17 params= locals=__local_f17__0,__local_f17__1,__local_f17__2,__local_f17__3,__local_f17__i21,__local_f17__w20,__local_f17__l19,__local_f17__5,__local_f17__6,__local_f17__7,__local_f17__8,__local_f17__9,__local_f17__10,__local_f17__11 indirect=false in_cycle=false nz=true
@@ -115,19 +113,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -333,7 +331,7 @@ f9:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   STA   __local_f9__4
+   PHA
    STA   __local_f9__3
    LDA   gs7+8
    STA   __local_f9__2
@@ -349,7 +347,7 @@ f9:
    LDA   ga6+3
    AND   __local_f9__1
    STA   HARGS+9
-   LDA   __local_f9__4
+   PLA
    AND   __local_f9__0
    STA   HARGS+10
    LDA   __local_f9__3
@@ -393,11 +391,11 @@ f9:
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
-   STA   __local_f9__0
+   PHA
    LDA   __local_f9__p11
    AND   #$03
    STA   __local_f9__l14
-   LDA   __local_f9__0
+   PLA
    SEC
    SBC   __local_f9__l14
    STA   __local_f9__0
@@ -418,12 +416,12 @@ f9:
    LDA   @4.s15
    CLC
    ADC   #$FF
-   STA   __local_f9__0
+   PHA
    LDA   @4.s15+1
    ADC   #$00
    STA   __local_f9__l14
    STA   @4.s15+1
-   LDA   __local_f9__0
+   PLA
    STA   @4.s15
    STA   gs7+8
    LDA   __local_f9__l14
@@ -468,7 +466,23 @@ f17:
 .loop@5_start:
    LDA   __local_f17__i21
    CMP   #$02
-   BCC   .f17@reach@0
+   BCS   .loop@5_break
+   LDA   z5
+   ORA   z5+1
+   ORA   z5+2
+   ORA   z5+3
+   BEQ   .cond_else@2
+   LDA   #$7F
+   STA   __local_f17__3
+   LDA   #$00
+   JMP   .cond_end@3
+.cond_else@2:
+   LDY   #$00
+   LDA   (gp8),Y
+   STA   __local_f17__3
+   BMI   .sx_neg@27
+   LDA   #$00
+   BEQ   .sx_done@28
 .loop@5_break:
    INC   __local_f17__w20
    BEQ   .loop@4_start
@@ -487,12 +501,12 @@ f17:
    ROR   __local_f17__i21
    ROR   __local_f17__3
    ROR
-   STA   __local_f17__2
+   PHA
    LDA   g2
    EOR   #$FF
    TAY
    JSR   f17@run7
-   LDA   __local_f17__2
+   PLA
    LDX   __local_f17__3
    JSR   f9
    LDA   gs7+8
@@ -519,23 +533,6 @@ f17:
 .cond_end@5:
    TXA
    RTS
-.f17@reach@0:
-   LDA   z5
-   ORA   z5+1
-   ORA   z5+2
-   ORA   z5+3
-   BEQ   .cond_else@2
-   LDA   #$7F
-   STA   __local_f17__3
-   LDA   #$00
-   BEQ   .cond_end@3
-.cond_else@2:
-   LDY   #$00
-   LDA   (gp8),Y
-   STA   __local_f17__3
-   BMI   .sx_neg@27
-   LDA   #$00
-   BEQ   .sx_done@28
 .sx_neg@27:
    LDA   #$FF
 .sx_done@28:

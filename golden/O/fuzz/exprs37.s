@@ -49,7 +49,7 @@ check:
    LDA   __zpabi_check__v4_0
    SEC
    SBC   __zpabi_check__v5_0
-   STA   __local_check__1
+   PHA
    LDA   __zpabi_check__v4_1
    SBC   __zpabi_check__v5_1
    STA   __local_check__0
@@ -59,7 +59,7 @@ check:
    LDA   __zpabi_check__v4_3
    SBC   #$00
    STA   __local_check__fail_1
-   LDA   __local_check__1
+   PLA
    ORA   __local_check__0
    ORA   __local_check__fail_0
    ORA   __local_check__fail_1
@@ -71,13 +71,13 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__fail_0
+   PHA
    STA   __local_check__fail_1
    LDA   __zpabi_check__v0_0
    CMP   __zpabi_check__v4_0
    LDA   __zpabi_check__v0_1
    SBC   __zpabi_check__v4_1
-   LDA   __local_check__fail_0
+   PLA
    SBC   __zpabi_check__v4_2
    LDA   __local_check__fail_1
    SBC   __zpabi_check__v4_3

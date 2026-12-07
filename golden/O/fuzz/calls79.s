@@ -19,7 +19,6 @@ __local_f3__1	EQU	$86
 __local_f3__2	EQU	$87
 __local_f0__0	EQU	$88
 __local_f3__3	EQU	$88
-__local_f0__1	EQU	$89
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3 indirect=false in_cycle=false param_regs=A,S,S carry=true
@@ -693,7 +692,7 @@ f0:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f0__1
+   PHA
    LDA   g1
    CLC
    SBC   g1
@@ -706,7 +705,7 @@ f0:
    LDA   #$00
    ROL
    STA   __local_f0__0
-   LDA   __local_f0__1
+   PLA
    CMP   __local_f0__0
    LDA   #$00
    SBC   #$00
@@ -779,11 +778,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 __zp_init:

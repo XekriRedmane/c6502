@@ -39,11 +39,11 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__fail_1
+   PHA
    LDA   v2
    EOR   #$FF
    STA   __local_check__fail_0
-   LDA   __local_check__fail_1
+   PLA
    EOR   #$FF
    CMP   #$FF
    BNE   .jcmp_skip@2
@@ -75,7 +75,7 @@ check:
    STA   __local_check__r
    LDA   v4
    SBC   v3
-   STA   __local_check__2
+   PHA
    LDA   v4+1
    SBC   v3+1
    STA   __local_check__1
@@ -85,7 +85,7 @@ check:
    LDA   v4+3
    SBC   __local_check__r
    STA   __local_check__r
-   LDA   __local_check__2
+   PLA
    ORA   __local_check__1
    ORA   __local_check__0
    ORA   __local_check__r
@@ -178,12 +178,12 @@ check:
    BPL   .sx_done@18
    LDA   #$FF
 .sx_done@18:
-   STA   __local_check__0
+   PHA
    STA   __local_check__r
    LDA   __local_check__1
    ORA   v4
    STA   __local_check__2
-   LDA   __local_check__0
+   PLA
    ORA   v4+2
    STA   __local_check__0
    LDA   __local_check__r
@@ -291,11 +291,11 @@ check:
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:
-   STA   __local_check__r
+   PHA
    LDA   v2
    EOR   #$FF
    STA   __local_check__2
-   LDA   __local_check__r
+   PLA
    EOR   #$FF
    STA   __local_check__1
    LDA   v0

@@ -122,7 +122,7 @@ f3:
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
-   STA   __local_f3__1
+   PHA
    SEC
    LDA   #$00
    SBC   g2
@@ -130,7 +130,7 @@ f3:
    LDA   #$00
    SBC   #$00
    STA   __local_f3__r
-   LDA   __local_f3__1
+   PLA
    AND   __local_f3__0
    STA   __local_f3__6
    LDA   #$00
@@ -547,7 +547,7 @@ main:
    STA   __local_main__0
    LDA   g0
    EOR   g1
-   STA   __local_main__3
+   PHA
    LDA   g0+1
    EOR   g1+1
    STA   __local_main__2
@@ -557,7 +557,7 @@ main:
    LDA   g0+3
    EOR   __local_main__0
    STA   __local_main__4
-   LDA   __local_main__3
+   PLA
    EOR   g2
    STA   __local_main__3
    LDA   __local_main__4
@@ -583,11 +583,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 __zp_init:

@@ -4,14 +4,12 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 g0	EQU	$26
 __local_f5__0	EQU	$80
-__local_sfwd__k	EQU	$80
 __zpabi_f2__p0_0	EQU	$80
 __local_f5__1	EQU	$81
 __local_ssum__t_1	EQU	$81
 __zpabi_f2__p0_1	EQU	$81
 __local_ssum__t_0	EQU	$82
 __zpabi_f2__p0_2	EQU	$82
-__local_ssum__0	EQU	$83
 __zpabi_f2__p0_3	EQU	$83
 __local_ssum__1	EQU	$84
 __zpabi_f2__p1_0	EQU	$84
@@ -73,11 +71,11 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   PHA
    LDA   __local_ssum__t_1
    ROL
    STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PLA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
@@ -106,11 +104,11 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   STA   __local_sfwd__k
+   PHA
    CLC
    ADC   g0
    STA   g0
-   LDA   __local_sfwd__k
+   PLA
    JMP   ssum
 
 f5:

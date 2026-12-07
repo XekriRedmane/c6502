@@ -8,7 +8,6 @@ __local_check__fail_0	EQU	$82
 __local_check__r_1	EQU	$83
 __local_check__r_0	EQU	$84
 __local_check__0	EQU	$85
-__local_check__1	EQU	$86
 __local_check__2	EQU	$87
 __local_check__3	EQU	$88
 __local_check__4	EQU	$89
@@ -39,11 +38,11 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__fail_0
+   PHA
    LDA   v0
    ORA   v3
    STA   __local_check__fail_1
-   LDA   __local_check__fail_0
+   PLA
    CMP   #$FF
    BNE   .jcmp_skip@2
    LDA   __local_check__fail_1
@@ -71,7 +70,7 @@ check:
 .vthread@0:
    CLC
    ADC   v5
-   STA   __local_check__1
+   PHA
    LDA   #$00
    ADC   v5+1
    STA   __local_check__0
@@ -81,7 +80,7 @@ check:
    LDA   #$00
    ADC   v5+3
    STA   __local_check__r_1
-   LDA   __local_check__1
+   PLA
    ORA   __local_check__0
    ORA   __local_check__r_0
    ORA   __local_check__r_1
@@ -137,7 +136,7 @@ check:
    STA   __local_check__r_1
    LDA   __local_check__4
    AND   v1
-   STA   __local_check__1
+   PHA
    LDA   #$00
    AND   v1+1
    STA   __local_check__0
@@ -147,7 +146,7 @@ check:
    LDA   __local_check__2
    AND   __local_check__r_1
    STA   __local_check__r_1
-   LDA   __local_check__1
+   PLA
    ORA   __local_check__0
    ORA   __local_check__r_0
    ORA   __local_check__r_1

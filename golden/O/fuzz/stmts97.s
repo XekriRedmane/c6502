@@ -19,10 +19,8 @@ __local_f20__1	EQU	$88
 __local_f20__2	EQU	$89
 __local_f20__3	EQU	$8A
 __local_f9__i12	EQU	$8A
-__local_mix__0	EQU	$8D
 __local_mix__1	EQU	$8E
 __local_mix__2	EQU	$8F
-__local_mix__3	EQU	$90
 
 ; @zp-link-meta-begin
 ; def f14 params=__zpabi_f14__p15 locals=__local_f14__0,__local_f14__1 indirect=false in_cycle=false param_regs=A nz=true
@@ -82,19 +80,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -255,7 +253,7 @@ f9:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   STA   __local_f9__1
+   PHA
    STA   __local_f9__0
    LDA   g1
    CLC
@@ -264,7 +262,7 @@ f9:
    LDA   g1+1
    ADC   #$00
    STA   __zpabi_mix__v_1
-   LDA   __local_f9__1
+   PLA
    ADC   #$00
    STA   __zpabi_mix__v_2
    LDA   __local_f9__0
@@ -330,21 +328,21 @@ f9:
    DEC   @1.s11+1
 .carry_inc@1:
    AND   gs7+1
-   STA   __local_f9__0
+   PHA
    LDA   @1.s11+1
    AND   gs7+2
    TAX
-   LDA   __local_f9__0
+   PLA
    RTS
 .if_end@1:
    DEY
    LDA   (gp8),Y
    EOR   z5
-   STA   __local_f9__0
+   PHA
    INY
    LDA   (gp8),Y
    TAX
-   LDA   __local_f9__0
+   PLA
    RTS
 
 f14:
@@ -464,7 +462,7 @@ f20:
    STA   gs7+3
    LDA   #$00
    AND   g4
-   STA   __local_f20__2
+   PHA
    LDA   #$00
    AND   g4+1
    STA   __local_f20__1
@@ -475,7 +473,7 @@ f20:
    AND   g4+3
    STA   __local_f20__3
    DEC   gs7+3
-   LDA   __local_f20__2
+   PLA
    ORA   __local_f20__l22
    LDX   __local_f20__3
    STX   __local_f20__l22

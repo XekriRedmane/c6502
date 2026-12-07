@@ -3,7 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 g0	EQU	$26
-__local_f2__0	EQU	$80
 __zpabi_f0__p0_0	EQU	$80
 __local_f2__p0	EQU	$81
 __zpabi_f0__p0_1	EQU	$81
@@ -68,11 +67,11 @@ f2:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_f2__0
+   PHA
    LDA   __local_f2__p0
    ORA   #$01
    STA   HARGS+2
-   LDA   __local_f2__0
+   PLA
    STA   HARGS+3
    LDA   g0
    STA   HARGS
@@ -267,13 +266,11 @@ f0:
    BVC   .jcmp_novf@13
    EOR   #$80
 .jcmp_novf@13:
-   BMI   .lb_skip@1
-   JMP   .loop@1_break
-.lb_skip@1:
+   BPL   .loop@1_break
    LDA   __local_f0__l0_0
    SEC
    SBC   #$07
-   STA   __local_f0__compound_literal_1
+   PHA
    LDA   __local_f0__l0_1
    SBC   #$00
    TAX
@@ -281,7 +278,7 @@ f0:
    STA   __zpabi_f1__pp_0
    LDA   #>__local_f0__box1
    STA   __zpabi_f1__pp_1
-   LDA   __local_f0__compound_literal_1
+   PLA
    JSR   f1
    LDA   __local_f0__it_1
    BMI   .sx_neg@14
@@ -410,7 +407,7 @@ main:
    LDA   __local_main__m_0
    CLC
    ADC   __local_main__m_1
-   STA   __local_main__m_1
+   PHA
    LDA   #$00
    ADC   __local_main__2
    STA   __local_main__2
@@ -420,7 +417,7 @@ main:
    LDA   #$00
    ADC   __local_main__0
    STA   __local_main__m_0
-   LDA   __local_main__m_1
+   PLA
    EOR   g0
    STA   __local_main__m_1
    LDA   __local_main__2
@@ -439,11 +436,11 @@ main:
    JSR   asr32
    LDA   __local_main__m_1
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 __zp_init:

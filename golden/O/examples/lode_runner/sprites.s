@@ -61,13 +61,11 @@ DEMO_MOVE	EQU	$AA
 DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
-__local_draw_sprite__sprite	EQU	$AE
 __local_draw_sprite_at_pixel_coords__0	EQU	$AE
 __local_erase_sprite_at_pixel_coords__0	EQU	$AE
 __local_draw_sprite_at_pixel_coords__sprite	EQU	$AF
 __local_erase_sprite_at_pixel_coords__sprite	EQU	$AF
 __local_draw_sprite__1	EQU	$B0
-__local_draw_sprite_at_pixel_coords__1	EQU	$B0
 __local_erase_sprite_at_pixel_coords__b	EQU	$B0
 __local_draw_sprite__2	EQU	$B1
 __local_draw_sprite_at_pixel_coords__b	EQU	$B1
@@ -96,7 +94,6 @@ __local_erase_sprite_at_pixel_coords__6	EQU	$B8
 __local_draw_sprite_at_pixel_coords__6	EQU	$B9
 __local_draw_sprite_at_pixel_coords__7	EQU	$BA
 __local_compute_shifted_sprite__shift	EQU	$BB
-__local_compute_shifted_sprite__sprite	EQU	$BC
 __local_compute_shifted_sprite__i	EQU	$BF
 __local_compute_shifted_sprite__data	EQU	$C0
 __local_compute_shifted_sprite__2	EQU	$C1
@@ -326,7 +323,7 @@ shifted_pixels:
 compute_shifted_sprite:
    SUBROUTINE
 
-   STA   __local_compute_shifted_sprite__sprite
+   PHA
    STX   __local_compute_shifted_sprite__shift
    LDA   #<PIXEL_SHIFT_TABLE
    CLC
@@ -334,7 +331,7 @@ compute_shifted_sprite:
    LDA   #>PIXEL_SHIFT_TABLE
    ADC   __local_compute_shifted_sprite__shift
    STA   __local_compute_shifted_sprite__3
-   LDA   __local_compute_shifted_sprite__sprite
+   PLA
    CLC
    STA   __local_compute_shifted_sprite__data
    LDA   #$00
@@ -391,7 +388,7 @@ compute_shifted_sprite:
 draw_sprite:
    SUBROUTINE
 
-   STA   __local_draw_sprite__sprite
+   PHA
    STX   __local_draw_sprite__page
    LDX   GAME_ROWNUM
    LDA   SCREEN_ROW_TABLE,X
@@ -406,7 +403,7 @@ draw_sprite:
    STA   __local_draw_sprite__4
    LDA   PIXEL_MASK1,X
    STA   __local_draw_sprite__3
-   LDA   __local_draw_sprite__sprite
+   PLA
    JSR   compute_shifted_sprite
    LDA   #$00
    STA   __local_draw_sprite__i
@@ -469,14 +466,14 @@ draw_sprite_page2:
 erase_sprite_at_pixel_coords:
    SUBROUTINE
 
-   STA   __local_erase_sprite_at_pixel_coords__sprite
+   PHA
    STY   __local_erase_sprite_at_pixel_coords__row
    LDA   HALF_SCREEN_COL_BYTE_TABLE,X
    STA   __local_erase_sprite_at_pixel_coords__6
    LDA   HALF_SCREEN_COL_SHIFT_TABLE,X
    STA   __local_erase_sprite_at_pixel_coords__0
    LDX   __local_erase_sprite_at_pixel_coords__0
-   LDA   __local_erase_sprite_at_pixel_coords__sprite
+   PLA
    JSR   compute_shifted_sprite
    LDA   __local_erase_sprite_at_pixel_coords__0
    CMP   #$05
@@ -531,14 +528,14 @@ erase_sprite_at_pixel_coords:
 draw_sprite_at_pixel_coords:
    SUBROUTINE
 
-   STA   __local_draw_sprite_at_pixel_coords__sprite
+   PHA
    STY   __local_draw_sprite_at_pixel_coords__row
    LDA   HALF_SCREEN_COL_BYTE_TABLE,X
    STA   __local_draw_sprite_at_pixel_coords__7
    LDA   HALF_SCREEN_COL_SHIFT_TABLE,X
    STA   __local_draw_sprite_at_pixel_coords__0
    LDX   __local_draw_sprite_at_pixel_coords__0
-   LDA   __local_draw_sprite_at_pixel_coords__sprite
+   PLA
    JSR   compute_shifted_sprite
    LDA   __local_draw_sprite_at_pixel_coords__0
    CMP   #$05
@@ -570,7 +567,7 @@ draw_sprite_at_pixel_coords:
    JMP   .loop@5_start
 .draw_sprite_at_pixel_coords@rot@3:
    LDA   (__local_draw_sprite_at_pixel_coords__4),Y
-   STA   __local_draw_sprite_at_pixel_coords__1
+   PHA
    EOR   (__local_draw_sprite_at_pixel_coords__2),Y
    STA   __local_draw_sprite_at_pixel_coords__0
    LDA   BLOCK_DATA,X
@@ -578,7 +575,7 @@ draw_sprite_at_pixel_coords:
    AND   __local_draw_sprite_at_pixel_coords__0
    ORA   __local_draw_sprite_at_pixel_coords__screens_differ
    STA   __local_draw_sprite_at_pixel_coords__screens_differ
-   LDA   __local_draw_sprite_at_pixel_coords__1
+   PLA
    ORA   __local_draw_sprite_at_pixel_coords__sprite
    STA   (__local_draw_sprite_at_pixel_coords__4),Y
    DEC   __local_draw_sprite_at_pixel_coords__b

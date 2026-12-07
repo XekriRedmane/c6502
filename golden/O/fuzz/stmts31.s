@@ -14,13 +14,10 @@ __local_main__w16	EQU	$86
 __local_main__l13	EQU	$88
 __local_f7__0	EQU	$8A
 __local_f7__1	EQU	$8B
-__local_f7__3	EQU	$8D
 __local_f7__l9	EQU	$8E
-__local_mix__0	EQU	$8E
 __local_f7__4	EQU	$8F
 __local_mix__1	EQU	$8F
 __local_mix__2	EQU	$90
-__local_mix__3	EQU	$91
 
 ; @zp-link-meta-begin
 ; def f7 params=__zpabi_f7__pp8_0,__zpabi_f7__pp8_1 locals=__local_f7__0,__local_f7__1,__local_f7__2,__local_f7__3,__local_f7__l9,__local_f7__4 indirect=false in_cycle=false param_regs=A,X nz=true
@@ -65,19 +62,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -218,17 +215,15 @@ f7:
    ORA   g2+5
    ORA   g2+6
    ORA   g2+7
-   BNE   .lb_skip@0
-   JMP   .if_end@0
-.lb_skip@0:
+   BEQ   .if_end@0
    LDA   ga5
    AND   #$03
-   STA   __local_f7__3
+   PHA
    LDA   #$00
    LDY   #$00
    STY   ga5+1
    STA   ga5+2
-   LDA   __local_f7__3
+   PLA
    STA   ga5
    STY   ga5+3
    LDA   @2.s11

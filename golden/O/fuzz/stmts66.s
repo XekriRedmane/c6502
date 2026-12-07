@@ -34,10 +34,8 @@ __local_f10__10	EQU	$9A
 __local_f10__11	EQU	$9B
 __local_f10__12	EQU	$9C
 __local_f10__13	EQU	$9D
-__local_mix__0	EQU	$9E
 __local_mix__1	EQU	$9F
 __local_mix__2	EQU	$A0
-__local_mix__3	EQU	$A1
 
 ; @zp-link-meta-begin
 ; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1 locals=__local_f10__l14,__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__4,__local_f10__5,__local_f10__p11_1,__local_f10__p11_0,__local_f10__6,__local_f10__7,__local_f10__8,__local_f10__l13,__local_f10__9,__local_f10__10,__local_f10__11,__local_f10__12,__local_f10__13 indirect=false in_cycle=false param_regs=A,X
@@ -86,19 +84,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -298,12 +296,12 @@ f10:
    LDY   #$00
    LDA   (gp8),Y
    AND   __local_f10__p11_0
-   STA   __local_f10__0
+   PHA
    INY
    LDA   (gp8),Y
    AND   __local_f10__p11_1
    STA   __local_f10__l14
-   LDA   __local_f10__0
+   PLA
    DEY
    STA   (gp9),Y
    LDA   __local_f10__l14
@@ -379,7 +377,7 @@ f10:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   __local_f10__4
+   PHA
    STA   __local_f10__3
    LDA   gs7+5
    STA   __local_f10__2
@@ -395,7 +393,7 @@ f10:
    TXA
    AND   __local_f10__1
    STA   __zpabi_mix__v_1
-   LDA   __local_f10__4
+   PLA
    AND   __local_f10__0
    STA   __zpabi_mix__v_2
    LDA   __local_f10__3
@@ -406,7 +404,7 @@ f10:
    RTS
 .case@2:
    LDA   z4
-   STA   __local_f10__4
+   PHA
    LDA   z4+1
    LDA   z4+2
    LDA   z4+3
@@ -429,7 +427,7 @@ f10:
    STA   gs7+1
    LDA   __local_f10__l14
    STA   gs7+2
-   LDA   __local_f10__4
+   PLA
    CLC
    ADC   __local_f10__0
    AND   #$07
@@ -442,7 +440,7 @@ f10:
 .case@5:
    LDA   g1
    ASL
-   STA   __local_f10__l14
+   PHA
    LDA   g1+1
    ROL
    STA   __local_f10__0
@@ -452,7 +450,7 @@ f10:
    LDA   g1+3
    ROL
    STA   __local_f10__2
-   LDA   __local_f10__l14
+   PLA
    CLC
    ADC   g1
    STA   g1
@@ -517,11 +515,11 @@ f10:
    STA   __local_f10__13
    LDA   __local_f10__8
    AND   __local_f10__l14
-   STA   __local_f10__l14
+   PHA
    TXA
    AND   __local_f10__4
    TAX
-   LDA   __local_f10__l14
+   PLA
    RTS
 
 main:

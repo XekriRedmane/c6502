@@ -5,10 +5,7 @@ DPTR	EQU	$24
 __zpabi_callee__b_0	EQU	$80
 __zpabi_callee__b_1	EQU	$81
 __local_main__1	EQU	$83
-__local_target__0	EQU	$84
 __local_target__2	EQU	$86
-__local_target__3	EQU	$87
-__local_callee__a_0	EQU	$88
 
 ; @zp-link-meta-begin
 ; def callee params=__zpabi_callee__a_0,__zpabi_callee__a_1,__zpabi_callee__b_0,__zpabi_callee__b_1 locals=__local_callee__a_0,__local_callee__a_1 indirect=false in_cycle=false param_regs=A,X,,
@@ -35,11 +32,11 @@ callee:
 
    CLC
    ADC   __zpabi_callee__b_0
-   STA   __local_callee__a_0
+   PHA
    TXA
    ADC   __zpabi_callee__b_1
    TAX
-   LDA   __local_callee__a_0
+   PLA
    RTS
 
 f:
@@ -69,7 +66,7 @@ target:
    LDX   __zpabi_callee__b_1
    LDA   __zpabi_callee__b_0
    JSR   callee
-   STA   __local_target__3
+   PHA
    STX   __local_target__2
    JSR   f
    STA   HARGS+2
@@ -79,14 +76,14 @@ target:
    STA   HARGS+1
    STX   HARGS+3
    JSR   mul16
-   LDA   __local_target__3
+   PLA
    CLC
    ADC   HARGS+4
-   STA   __local_target__0
+   PHA
    LDA   __local_target__2
    ADC   HARGS+5
    TAX
-   LDA   __local_target__0
+   PLA
    RTS
 
 main:

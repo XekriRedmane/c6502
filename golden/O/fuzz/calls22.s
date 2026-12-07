@@ -4,13 +4,11 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 g0	EQU	$26
 __local_f3__0	EQU	$80
-__local_sfwd__k	EQU	$80
 __local_f3__1	EQU	$81
 __local_ssum__t_1	EQU	$81
 __local_f3__2	EQU	$82
 __local_ssum__t_0	EQU	$82
 __local_f3__3	EQU	$83
-__local_ssum__0	EQU	$83
 __local_ssum__1	EQU	$84
 __local_ssum__2	EQU	$85
 __local_ssum__s_0	EQU	$86
@@ -52,11 +50,11 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   PHA
    LDA   __local_ssum__t_1
    ROL
    STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PLA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
@@ -85,11 +83,11 @@ ssum:
 sfwd:
    SUBROUTINE
 
-   STA   __local_sfwd__k
+   PHA
    CLC
    ADC   g0
    STA   g0
-   LDA   __local_sfwd__k
+   PLA
    JMP   ssum
 
 f3:

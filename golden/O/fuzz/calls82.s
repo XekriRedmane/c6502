@@ -232,11 +232,11 @@ f3:
    STA   __local_f3__r_2
    LDA   __local_f3__2
    ASL
-   STA   __local_f3__0
+   PHA
    LDA   __local_f3__r_2
    ROL
    STA   __local_f3__1
-   LDA   __local_f3__0
+   PLA
    CLC
    ADC   __local_f3__2
    STA   __local_f3__r_1

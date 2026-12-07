@@ -186,12 +186,12 @@ check:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   STA   __local_check__v0
+   PHA
    STA   __local_check__1
    STA   __local_check__0
    LDA   __zpabi_check__v4
    CMP   __zpabi_check__v1_0
-   LDA   __local_check__v0
+   PLA
    SBC   __zpabi_check__v1_1
    LDA   __local_check__1
    SBC   __zpabi_check__v1_2

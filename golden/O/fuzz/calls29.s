@@ -6,7 +6,6 @@ g1	EQU	$26
 g0	EQU	$28
 __local_f2__0	EQU	$80
 __zpabi_f1__pp_0	EQU	$80
-__local_f2__1	EQU	$81
 __zpabi_f1__pp_1	EQU	$81
 __local_f2__2	EQU	$82
 __zpabi_f1__p0_0	EQU	$82
@@ -19,7 +18,6 @@ __zpabi_f1__p0_3	EQU	$85
 __local_ssum__t_0	EQU	$86
 __zpabi_f1__p1	EQU	$86
 __local_f1__0	EQU	$87
-__local_ssum__0	EQU	$87
 __local_f1__1	EQU	$88
 __local_ssum__1	EQU	$88
 __local_f1__2	EQU	$89
@@ -67,11 +65,11 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   PHA
    LDA   __local_ssum__t_1
    ROL
    STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PLA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
@@ -156,12 +154,12 @@ f2:
    LDA   #$7F
    INY
    AND   (FP),Y
-   STA   __local_f2__1
+   PHA
    LDA   __local_f2__0
    SEC
    SBC   __local_f2__3
    STA   __local_f2__0
-   LDA   __local_f2__1
+   PLA
    SBC   __local_f2__2
    TAX
    LDA   __local_f2__0
@@ -227,11 +225,11 @@ f1:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f1__1
+   PHA
    LDA   __local_f1__2
    EOR   #$E8
    STA   __local_f1__0
-   LDA   __local_f1__1
+   PLA
    EOR   __local_f1__0
    RTS
 

@@ -80,13 +80,13 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   v2
    CMP   v4
    LDA   __local_check__2
    SBC   v4+1
-   LDA   __local_check__1
+   PLA
    SBC   v4+2
    LDA   __local_check__0
    SBC   v4+3
@@ -151,13 +151,13 @@ check:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   __local_check__r_2
+   PHA
    STA   __local_check__r_3
    LDA   v0
    CMP   #$02
    LDA   v0+1
    SBC   #$00
-   LDA   __local_check__r_2
+   PLA
    SBC   #$00
    LDA   __local_check__r_3
    SBC   #$00
@@ -213,7 +213,7 @@ check:
    STA   __local_check__r_3
    LDA   v4
    EOR   v5
-   STA   __local_check__r_0
+   PHA
    LDA   v4+1
    EOR   v5+1
    STA   __local_check__r_1
@@ -223,7 +223,7 @@ check:
    LDA   v4+3
    EOR   __local_check__r_3
    STA   __local_check__r_3
-   LDA   __local_check__r_0
+   PLA
    ORA   __local_check__r_1
    ORA   __local_check__r_2
    ORA   __local_check__r_3

@@ -10,7 +10,6 @@ __zpabi_f1__p1_0	EQU	$82
 __zpabi_f1__p1_1	EQU	$83
 __local_f1__0	EQU	$84
 __local_f1__1	EQU	$85
-__local_f1__2	EQU	$86
 __local_f1__3	EQU	$87
 __local_rec__0	EQU	$89
 __local_rec__1	EQU	$8A
@@ -192,12 +191,12 @@ rec:
    AND   #$0F
    CLC
    ADC   __local_rec__2
-   STA   __local_rec__0
+   PHA
    LDA   __local_rec__3
    ADC   #$00
    AND   #$03
    TAX
-   LDA   __local_rec__0
+   PLA
 
    ; epilogue
    PHA
@@ -344,7 +343,7 @@ f1:
    STA   __local_f1__3
    LDA   g0+1
    EOR   #$FF
-   STA   __local_f1__2
+   PHA
    LDA   __zpabi_f1__p1_1
    LSR
    LDA   __zpabi_f1__p1_0
@@ -353,7 +352,7 @@ f1:
    LDA   #$00
    ROR
    STA   __local_f1__0
-   LDA   __local_f1__2
+   PLA
    CMP   __local_f1__1
    BNE   .cmp_true@4
    LDA   __local_f1__3

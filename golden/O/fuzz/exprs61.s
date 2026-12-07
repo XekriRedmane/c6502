@@ -70,7 +70,7 @@ check:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__r_3
+   PHA
    STA   __local_check__r_4
    STA   __local_check__r_5
    STA   __local_check__r_6
@@ -80,7 +80,7 @@ check:
    CMP   HARGS+9
    LDA   #$00
    SBC   HARGS+10
-   LDA   __local_check__r_3
+   PLA
    SBC   HARGS+11
    LDA   __local_check__r_4
    SBC   HARGS+12
@@ -102,25 +102,25 @@ check:
    LSR
    LDA   __local_check__r_1
    ROR
-   STA   __local_check__r_3
+   PHA
    LDA   #$00
    ROR
-   STA   __local_check__r_6
+   PHA
    LDA   __local_check__r_5
    ROR
-   STA   __local_check__r_4
+   PHA
    LDA   #$00
    ROR
    SEC
    SBC   __local_check__r_5
    STA   __local_check__r_5
-   LDA   __local_check__r_4
+   PLA
    SBC   #$00
    STA   __local_check__r_4
-   LDA   __local_check__r_6
+   PLA
    SBC   __local_check__r_1
    STA   __local_check__r_6
-   LDA   __local_check__r_3
+   PLA
    SBC   __local_check__r_2
    STA   __local_check__fail
    LDA   __local_check__r_5
@@ -148,13 +148,13 @@ check:
    BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
-   STA   __local_check__r_5
+   PHA
    STA   __local_check__r_6
    LDA   v3
    CMP   v4
    TXA
    SBC   v4+1
-   LDA   __local_check__r_5
+   PLA
    SBC   __local_check__r_2
    LDA   __local_check__r_6
    SBC   __local_check__r_3
@@ -198,7 +198,7 @@ check:
    LDA   #$FF
 .sx_done@10:
    STA   __local_check__r_6
-   STA   __local_check__5
+   PHA
    STA   __local_check__4
    STA   __local_check__3
    STA   __local_check__2
@@ -206,7 +206,7 @@ check:
    STA   __local_check__1
    LDA   #$01
    ORA   __local_check__r_6
-   STA   __local_check__0
+   PHA
    LDA   v5
    EOR   #$FF
    STA   __local_check__r_6
@@ -232,10 +232,10 @@ check:
    LDA   v0
    EOR   __local_check__r_6
    STA   __local_check__r_6
-   LDA   __local_check__0
+   PLA
    EOR   __local_check__r_0
    STA   __local_check__r_0
-   LDA   __local_check__5
+   PLA
    EOR   __local_check__r_1
    STA   __local_check__r_1
    LDA   __local_check__4
@@ -249,11 +249,11 @@ check:
    STA   __local_check__r_4
    LDA   __local_check__1
    EOR   __local_check__r_5
-   STA   __local_check__r_5
+   PHA
    LDA   #$80
    ORA   __local_check__r_6
    STA   __local_check__r_6
-   LDA   __local_check__r_5
+   PLA
    CMP   #$7F
    BNE   .jcmp_skip@11
    LDA   __local_check__r_4
@@ -312,10 +312,10 @@ check:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   STA   __local_check__r_6
+   PHA
    LDA   v2
    CMP   v4
-   LDA   __local_check__r_6
+   PLA
    SBC   v4+1
    BVC   .cmp_novf@18
    EOR   #$80
@@ -331,10 +331,10 @@ check:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   STA   __local_check__r_6
+   PHA
    LDA   v2
    CMP   __local_check__r_4
-   LDA   __local_check__r_6
+   PLA
    SBC   #$00
    BVC   .cmp_novf@21
    EOR   #$80

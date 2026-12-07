@@ -32,7 +32,6 @@ __local_f1__1	EQU	$8D
 __local_main__7	EQU	$8D
 __local_f1__r	EQU	$8E
 __local_main__8	EQU	$8E
-__local_f1__2	EQU	$8F
 __local_main__9	EQU	$8F
 __local_f1__3	EQU	$90
 __local_main__10	EQU	$90
@@ -220,12 +219,12 @@ rec:
    AND   #$0F
    CLC
    ADC   __local_rec__2
-   STA   __local_rec__0
+   PHA
    LDA   __local_rec__3
    ADC   #$00
    AND   #$03
    TAX
-   LDA   __local_rec__0
+   PLA
 
    ; epilogue
    PHA
@@ -268,7 +267,7 @@ f1:
    STA   __local_f1__3
    LDA   __zpabi_f1__p1_0
    EOR   __zpabi_f1__p0_0
-   STA   __local_f1__2
+   PHA
    LDA   __zpabi_f1__p1_1
    EOR   __zpabi_f1__p0_1
    STA   __local_f1__r
@@ -278,7 +277,7 @@ f1:
    LDA   #$00
    EOR   __zpabi_f1__p0_3
    STA   __local_f1__0
-   LDA   __local_f1__2
+   PLA
    CMP   __zpabi_f1__p2_0
    LDA   __local_f1__r
    SBC   __zpabi_f1__p2_1
@@ -288,22 +287,22 @@ f1:
    SBC   __zpabi_f1__p2_3
    LDA   #$00
    ROL
-   STA   __local_f1__r
+   PHA
    LDA   #$01
    CMP   __zpabi_f1__p1_0
    LDA   #$00
    SBC   __zpabi_f1__p1_1
    LDA   #$00
    ROL
-   STA   __local_f1__1
+   PHA
    LDA   __zpabi_f1__p1_0
    EOR   __local_f1__3
    STA   __local_f1__0
-   LDA   __local_f1__1
+   PLA
    SEC
    SBC   __local_f1__0
    TAX
-   LDA   __local_f1__r
+   PLA
    RTS
 
 f0:
@@ -432,13 +431,13 @@ main:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   STA   __local_main__6
+   PHA
    STA   __local_main__5
    STA   __local_main__4
    LDA   g0
    EOR   g1
    STA   __local_main__7
-   LDA   __local_main__6
+   PLA
    EOR   g1+1
    STA   __local_main__6
    LDA   __local_main__5
@@ -489,11 +488,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 g0:

@@ -701,7 +701,7 @@ callee:
 target:
    SUBROUTINE
 
-   STA   __local_target__a_0
+   PHA
    STX   __local_target__a_1
    LDA   __zpabi_target__e_0
    STA   HARGS
@@ -791,7 +791,7 @@ target:
    STA   __local_target__7
    LDA   HARGS+23
    STA   __local_target__6
-   LDA   __local_target__a_0
+   PLA
    STA   HARGS
    LDA   __local_target__a_1
    JSR   target@run2

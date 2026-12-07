@@ -10,24 +10,15 @@ __zpabi_mix__v_2	EQU	$82
 __zpabi_mix__v_3	EQU	$83
 __local_main__1	EQU	$85
 __local_main__2	EQU	$86
-__local_main__3	EQU	$87
 __local_main__4	EQU	$88
 __local_main__5	EQU	$89
 __local_main__6	EQU	$8A
 __local_main__7	EQU	$8B
 __local_main__l12	EQU	$8C
-__local_f7__1	EQU	$8E
-__local_f7__2	EQU	$8F
-__local_f7__3	EQU	$90
-__local_f7__4	EQU	$91
-__local_f7__5	EQU	$92
-__local_f7__6	EQU	$93
 __local_f7__pp8	EQU	$94
 __local_f7__7	EQU	$95
-__local_mix__0	EQU	$96
 __local_mix__1	EQU	$97
 __local_mix__2	EQU	$98
-__local_mix__3	EQU	$99
 
 ; @zp-link-meta-begin
 ; def f7 params=__zpabi_f7__pp8_0,__zpabi_f7__pp8_1 locals=__local_f7__0,__local_f7__1,__local_f7__2,__local_f7__3,__local_f7__4,__local_f7__5,__local_f7__6,__local_f7__pp8,__local_f7__7 indirect=false in_cycle=false param_regs=A,X nz=true
@@ -76,19 +67,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -193,17 +184,17 @@ f7:
    STA   __local_f7__pp8
    STX   __local_f7__7
    LDA   g2+6
-   STA   __local_f7__6
+   PHA
    LDA   g2+5
-   STA   __local_f7__5
+   PHA
    LDA   g2+4
-   STA   __local_f7__4
+   PHA
    LDA   g2+3
-   STA   __local_f7__3
+   PHA
    LDA   g2+2
-   STA   __local_f7__2
+   PHA
    LDA   g2+1
-   STA   __local_f7__1
+   PHA
    LDA   g2
    STA   __zpabi_mix__v_0
    LDA   #$00
@@ -213,22 +204,22 @@ f7:
    LDA   __zpabi_mix__v_0
    SBC   g2+1
    STA   g2+1
-   LDA   __local_f7__1
+   PLA
    SBC   g2+2
    STA   g2+2
-   LDA   __local_f7__2
+   PLA
    SBC   g2+3
    STA   g2+3
-   LDA   __local_f7__3
+   PLA
    SBC   g2+4
    STA   g2+4
-   LDA   __local_f7__4
+   PLA
    SBC   g2+5
    STA   g2+5
-   LDA   __local_f7__5
+   PLA
    SBC   g2+6
    STA   g2+6
-   LDA   __local_f7__6
+   PLA
    SBC   g2+7
    STA   g2+7
    LDA   g3
@@ -391,49 +382,49 @@ main:
    LSR
    LDA   g2+6
    ROR
-   STA   __local_main__7
+   PHA
    LDA   g2+5
    ROR
-   STA   __local_main__6
+   PHA
    LDA   g2+4
    ROR
-   STA   __local_main__5
+   PHA
    LDA   g2+3
    ROR
-   STA   __local_main__4
+   PHA
    LDA   g2+2
    ROR
-   STA   __local_main__3
+   PHA
    LDA   g2+1
    ROR
-   STA   __local_main__2
+   PHA
    LDA   g2
    ROR
-   STA   __local_main__1
+   PHA
    LDA   #$00
    ROR
    CLC
    ADC   g2
    STA   g2
-   LDA   __local_main__1
+   PLA
    ADC   g2+1
    STA   g2+1
-   LDA   __local_main__2
+   PLA
    ADC   g2+2
    STA   g2+2
-   LDA   __local_main__3
+   PLA
    ADC   g2+3
    STA   g2+3
-   LDA   __local_main__4
+   PLA
    ADC   g2+4
    STA   g2+4
-   LDA   __local_main__5
+   PLA
    ADC   g2+5
    STA   g2+5
-   LDA   __local_main__6
+   PLA
    ADC   g2+6
    STA   g2+6
-   LDA   __local_main__7
+   PLA
    ADC   g2+7
    STA   g2+7
    LDX   #>__local_main__l12
@@ -454,7 +445,7 @@ main:
    STA   __local_main__4
    LDA   g2+4
    ADC   #$00
-   STA   __local_main__3
+   PHA
    LDA   g2+5
    ADC   #$00
    STA   __local_main__2
@@ -472,7 +463,7 @@ main:
    STA   g2+2
    LDA   __local_main__4
    STA   g2+3
-   LDA   __local_main__3
+   PLA
    STA   g2+4
    LDA   __local_main__2
    STA   g2+5

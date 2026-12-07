@@ -16,7 +16,6 @@ __local_f5__2	EQU	$82
 __local_main__2	EQU	$82
 __local_rec__2	EQU	$82
 __zpabi_f1__p0_2	EQU	$82
-__local_f5__3	EQU	$83
 __local_main__3	EQU	$83
 __local_rec__3	EQU	$83
 __zpabi_f1__p0_3	EQU	$83
@@ -42,7 +41,6 @@ __local_f0__7	EQU	$93
 __local_sfwd__k	EQU	$94
 __local_ssum__t_1	EQU	$95
 __local_ssum__t_0	EQU	$96
-__local_ssum__0	EQU	$97
 __local_ssum__1	EQU	$98
 __local_ssum__2	EQU	$99
 __local_ssum__s_0	EQU	$9A
@@ -96,11 +94,11 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   PHA
    LDA   __local_ssum__t_1
    ROL
    STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PLA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
@@ -295,12 +293,12 @@ rec:
    AND   #$0F
    CLC
    ADC   __local_rec__2
-   STA   __local_rec__0
+   PHA
    LDA   __local_rec__3
    ADC   #$00
    AND   #$03
    TAX
-   LDA   __local_rec__0
+   PLA
 
    ; epilogue
    PHA
@@ -332,7 +330,7 @@ f5:
    LDA   g2
    CLC
    ADC   g0
-   STA   __local_f5__3
+   PHA
    LDA   g2+1
    ADC   g0+1
    STA   __local_f5__2
@@ -342,7 +340,7 @@ f5:
    LDA   #$00
    ADC   g0+3
    STA   __local_f5__0
-   LDA   __local_f5__3
+   PLA
    ORA   __local_f5__2
    ORA   __local_f5__1
    ORA   __local_f5__0
@@ -777,11 +775,11 @@ f0:
    STX   __local_f0__7
    LDA   g0
    AND   g2
-   STA   __local_f0__2
+   PHA
    LDA   g0+1
    AND   g2+1
    STA   __local_f0__4
-   LDA   __local_f0__2
+   PLA
    EOR   #$FF
    STA   __local_f0__2
    LDA   __local_f0__4
@@ -913,7 +911,7 @@ main:
    STA   __local_main__0
    LDA   g0
    EOR   g1
-   STA   __local_main__3
+   PHA
    LDA   g0+1
    EOR   __local_main__2
    STA   __local_main__2
@@ -923,7 +921,7 @@ main:
    LDA   g0+3
    EOR   __local_main__0
    STA   __local_main__4
-   LDA   __local_main__3
+   PLA
    EOR   g2
    STA   __local_main__3
    LDA   __local_main__2
@@ -954,11 +952,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 g0:

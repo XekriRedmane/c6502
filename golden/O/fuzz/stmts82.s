@@ -12,20 +12,15 @@ __zpabi_mix__v_1	EQU	$85
 __zpabi_mix__v_2	EQU	$86
 __zpabi_mix__v_3	EQU	$87
 __local_main__0	EQU	$88
-__local_main__2	EQU	$8A
 __local_main__4	EQU	$8C
 __local_main__l16	EQU	$8D
 __local_main__5	EQU	$8E
 __local_f8__l12	EQU	$8F
 __local_f8__0	EQU	$90
-__local_f8__3	EQU	$93
-__local_f8__4	EQU	$94
 __local_f8__5	EQU	$95
 __local_f8__6	EQU	$96
-__local_mix__0	EQU	$97
 __local_mix__1	EQU	$98
 __local_mix__2	EQU	$99
-__local_mix__3	EQU	$9A
 
 ; @zp-link-meta-begin
 ; def f8 params=__zpabi_f8__p9,__zpabi_f8__p10_0,__zpabi_f8__p10_1,__zpabi_f8__p10_2,__zpabi_f8__p10_3 locals=__local_f8__l12,__local_f8__0,__local_f8__1,__local_f8__2,__local_f8__3,__local_f8__4,__local_f8__5,__local_f8__6 indirect=false in_cycle=false param_regs=A,,,,
@@ -74,19 +69,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -237,25 +232,25 @@ f8:
    LSR
    LDA   __local_f8__6
    ROR
-   STA   __local_f8__4
+   PHA
    LDA   __zpabi_mix__v_1
    ROR
-   STA   __local_f8__3
+   PHA
    LDA   __zpabi_mix__v_0
    ROR
-   STA   __local_f8__0
+   PHA
    LDA   #$00
    ROR
    CLC
    ADC   __zpabi_mix__v_0
    STA   __zpabi_mix__v_0
-   LDA   __local_f8__0
+   PLA
    ADC   __zpabi_mix__v_1
    STA   __zpabi_mix__v_1
-   LDA   __local_f8__3
+   PLA
    ADC   __local_f8__6
    STA   __local_f8__0
-   LDA   __local_f8__4
+   PLA
    ADC   __local_f8__5
    LDX   __zpabi_mix__v_0
    STX   gs6+2
@@ -277,11 +272,11 @@ f8:
    STA   __local_f8__0
    LDA   g3
    ORA   __local_f8__l12
-   STA   __local_f8__l12
+   PHA
    LDA   g3+1
    ORA   __local_f8__0
    TAX
-   LDA   __local_f8__l12
+   PLA
    RTS
 
 f8@run3:
@@ -306,7 +301,7 @@ main:
    LDA   #$00
    STA   g2+1
    LDA   g2
-   STA   __local_main__2
+   PHA
    LDA   g2+1
    LDA   g1
    SEC
@@ -321,7 +316,7 @@ main:
    LDA   #$00
    SBC   g4+3
    STA   __zpabi_f8__p10_3
-   LDA   __local_main__2
+   PLA
    JSR   f8
    STA   __local_main__4
    LDY   #$00

@@ -57,7 +57,7 @@ check:
 .sx_done@2:
    LDX   __local_check__r_0
    STX   __local_check__7
-   STA   __local_check__5
+   PHA
    STA   __local_check__4
    STA   __local_check__3
    STA   __local_check__2
@@ -92,7 +92,7 @@ check:
    LDA   #$00
    AND   __local_check__r_0
    STA   __local_check__7
-   LDA   __local_check__5
+   PLA
    AND   __local_check__r_1
    STA   __local_check__6
    LDA   __local_check__4
@@ -284,7 +284,7 @@ check:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   STA   __local_check__r_1
+   PHA
    STA   __local_check__r_2
    AND   #$7F
    STA   __local_check__r_3
@@ -296,7 +296,7 @@ check:
    SBC   __local_check__7
    LDA   __local_check__r_0
    SBC   __local_check__6
-   LDA   __local_check__r_1
+   PLA
    SBC   __local_check__5
    LDA   __local_check__r_2
    SBC   __local_check__4
@@ -329,13 +329,13 @@ check:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   STA   __local_check__r_2
+   PHA
    STA   __local_check__r_3
    LDA   __local_check__r_1
    CMP   v3
    LDA   __local_check__r_0
    SBC   v3+1
-   LDA   __local_check__r_2
+   PLA
    SBC   v3+2
    LDA   __local_check__r_3
    SBC   v3+3

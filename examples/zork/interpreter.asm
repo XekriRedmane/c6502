@@ -81,18 +81,17 @@ __local_match_dictionary_word__1	EQU	$59
 __local_print_number__1	EQU	$59
 __local_store_result__value_0	EQU	$59
 __local_find_index_of_page_table__compound_literal_0	EQU	$5A
-__local_get_object_addr__2	EQU	$5A
+__local_get_object_addr__3	EQU	$5A
 __local_match_dictionary_word__2	EQU	$5A
 __local_print_number__count	EQU	$5A
 __local_set_nonstack_var__var	EQU	$5A
 __local_set_page_first__0	EQU	$5A
 __local_find_index_of_page_table__page_0	EQU	$5B
-__local_get_object_addr__3	EQU	$5B
+__local_get_object_addr__obj	EQU	$5B
 __local_match_dictionary_word__3	EQU	$5B
 __local_print_number__2	EQU	$5B
 __local_set_nonstack_var__0	EQU	$5B
 __local_set_page_first__prev_first	EQU	$5B
-__local_get_object_addr__obj	EQU	$5C
 __local_match_dictionary_word__count_0	EQU	$5C
 __local_print_number__n_1	EQU	$5C
 __local_set_nonstack_var__1	EQU	$5C
@@ -108,11 +107,8 @@ __local_match_dictionary_word__count_1	EQU	$61
 __local_print_number__6	EQU	$61
 __local_match_dictionary_word__8	EQU	$62
 __local_print_number__7	EQU	$62
-__local_dump_buffer_to_printer__x	EQU	$63
 __local_match_dictionary_word__entry_0	EQU	$63
-__local_dump_buffer_to_printer__1	EQU	$64
 __local_match_dictionary_word__entry_1	EQU	$64
-__local_dump_buffer_to_printer__2	EQU	$65
 SECTORS_PER_TRACK	EQU	$7F
 CURR_OPCODE	EQU	$80
 OPERAND_COUNT	EQU	$81
@@ -147,31 +143,27 @@ ZDECOMPRESS_STATE	EQU	$D0
 ZCHARS	EQU	$D1
 ZCHAR_SCRATCH1	EQU	$D3
 ZCHAR_SCRATCH2	EQU	$DA
-__local_do_1op__0	EQU	$E0
+__local_dec_var__0	EQU	$E0
 __local_get_alphabet_for_char__c	EQU	$E0
 __local_get_const_word__1	EQU	$E0
+__local_inc_var__0	EQU	$E0
+__local_instr_clear_attr__0	EQU	$E0
 __local_instr_get_next_prop__y	EQU	$E0
 __local_instr_get_prop_addr__0	EQU	$E0
 __local_instr_put_prop__y	EQU	$E0
-__local_instr_random__0	EQU	$E0
-__local_instr_set_attr__0	EQU	$E0
 __local_instr_test_attr__1	EQU	$E0
 __local_is_separator__c	EQU	$E0
-__local_print_status_line__1	EQU	$E0
+__local_print_obj__obj	EQU	$E0
 __local_write_to_sector__1	EQU	$E0
 __zpabi_check_sign__b_0	EQU	$E0
 __zpabi_copy_data_from_buff__dest_0	EQU	$E0
 __zpabi_copy_data_to_buff__src_0	EQU	$E0
 __zpabi_print_ascii_string__s_0	EQU	$E0
-__local_dec_var__0	EQU	$E1
-__local_inc_var__0	EQU	$E1
+__local_get_dictionary_addr__0	EQU	$E1
+__local_instr_clear_attr__1	EQU	$E1
 __local_instr_get_prop_addr__y	EQU	$E1
-__local_instr_put_prop__1	EQU	$E1
-__local_instr_random__2	EQU	$E1
-__local_is_dict_separator__c	EQU	$E1
-__local_print_status_line__2	EQU	$E1
-__local_store_and_branch_on__related	EQU	$E1
-__local_write_to_sector__2	EQU	$E1
+__local_print_obj__0	EQU	$E1
+__local_var_get__var	EQU	$E1
 __zpabi_check_sign__b_1	EQU	$E1
 __zpabi_copy_data_from_buff__dest_1	EQU	$E1
 __zpabi_copy_data_to_buff__src_1	EQU	$E1
@@ -180,7 +172,6 @@ Z_ABBREV_TABLE	EQU	$E2
 __rodata_size	EQU	$E2
 __local_attr_ptr_and_mask__attr	EQU	$E4
 __local_check_sign__a_1	EQU	$E4
-__local_get_dictionary_addr__0	EQU	$E4
 __local_get_next_code_byte__page	EQU	$E4
 __local_get_next_zchar__compound_literal_1	EQU	$E4
 __local_get_property_ptr__0	EQU	$E4
@@ -203,13 +194,11 @@ __local_instr_div__quotient	EQU	$E9
 __local_instr_mul__product	EQU	$E9
 __local_instr_restore__pages	EQU	$E9
 __local_instr_save__pages	EQU	$E9
-__local_print_obj__obj	EQU	$E9
-__local_var_get__var	EQU	$E9
+__local_print_zstring__c_1	EQU	$E9
 __local_instr_div__0	EQU	$EA
 __local_instr_mul__a_1	EQU	$EA
 __local_instr_restore__1	EQU	$EA
-__local_print_obj__0	EQU	$EA
-__local_var_get__0	EQU	$EA
+__local_print_zstring__c_0	EQU	$EA
 BUFF_END	EQU	$EB
 BUFF_LINE_LEN	EQU	$EC
 CURR_LINE	EQU	$ED
@@ -230,82 +219,78 @@ __local_instr_get_prop_len__1	EQU	$F7
 __local_please_insert_save_diskette__1	EQU	$F7
 __local_do_2op__1	EQU	$F8
 __local_do_var__i	EQU	$F8
-__local_get_prompted_number_from_user__key	EQU	$F8
+__local_get_prompted_number_from_user__1	EQU	$F8
 __local_instr_get_prop_len__2	EQU	$F8
 __local_do_2op__2	EQU	$F9
 __local_do_var__x	EQU	$F9
-__local_get_prompted_number_from_user__1	EQU	$F9
+__local_print_ascii_string__count	EQU	$F9
 __local_branch__hi	EQU	$FA
 __local_do_var__1	EQU	$FA
-__local_instr_clear_attr__0	EQU	$FA
 __local_instr_get_prop__0	EQU	$FA
 __local_instr_insert_obj__0	EQU	$FA
-__local_print_ascii_string__count	EQU	$FA
+__local_print_ascii_string__i	EQU	$FA
 __local_store_with_sign__n_1	EQU	$FA
 __local_branch__offset_1	EQU	$FB
+__local_buffer_char__0	EQU	$FB
 __local_divu16__partial_1	EQU	$FB
+__local_get_next_code_byte2__page	EQU	$FB
 __local_get_nonstack_var__var	EQU	$FB
-__local_instr_clear_attr__1	EQU	$FB
 __local_instr_get_prop__y	EQU	$FB
 __local_instr_insert_obj__1	EQU	$FB
-__local_print_ascii_string__i	EQU	$FB
-__local_print_zstring__c_1	EQU	$FB
 __local_store_with_sign__n_0	EQU	$FB
 __local_branch__condition	EQU	$FC
 __local_divu16__0	EQU	$FC
+__local_dump_buffer_with_more__0	EQU	$FC
 __local_get_nonstack_var__0	EQU	$FC
-__local_instr_clear_attr__3	EQU	$FC
 __local_instr_get_prop__1	EQU	$FC
 __local_instr_insert_obj__2	EQU	$FC
-__local_print_zstring__c_0	EQU	$FC
-__local_buffer_char__0	EQU	$FD
 __local_divu16__i	EQU	$FD
-__local_get_next_code_byte2__page	EQU	$FD
+__local_dump_buffer_to_printer__x	EQU	$FD
 __local_get_nonstack_var__1	EQU	$FD
 __local_instr_get_prop__2	EQU	$FD
 __local_instr_insert_obj__3	EQU	$FD
 __local_pop__0	EQU	$FD
 __local_divu16__quotient	EQU	$FE
-__local_dump_buffer_with_more__0	EQU	$FE
+__local_dump_buffer_to_printer__1	EQU	$FE
 __local_get_nonstack_var__2	EQU	$FE
 __local_instr_get_prop__3	EQU	$FE
 __local_instr_insert_obj__4	EQU	$FE
 __local_pop__1	EQU	$FE
-__local_dump_buffer_with_more__end	EQU	$FF
+__local_dump_buffer_to_printer__2	EQU	$FF
 __local_instr_insert_obj__5	EQU	$FF
 __local_push__value_0	EQU	$FF
-__main_size	EQU	$0162
+__main_size	EQU	$0160
 BUFF_AREA	EQU	$0200
 __tables_size	EQU	$0200
-__text_rest_size	EQU	$0750
+__text_rest_size	EQU	$0736
 SLOT1_SCRATCH	EQU	$0779
 __main_load	EQU	$0800
 __main_start	EQU	$0800
 restart	EQU	$0800
-__main_end	EQU	$0962
-__main_load_end	EQU	$0962
-__text_load	EQU	$0962
-__text_start	EQU	$0962
-__text_size	EQU	$0F90
-__text_end	EQU	$18F2
-__text_load_end	EQU	$18F2
+__main_end	EQU	$0960
+__main_load_end	EQU	$0960
+__text_load	EQU	$0960
+__text_start	EQU	$0960
+__text_size	EQU	$0F64
+__text_end	EQU	$18C4
+__text_load_end	EQU	$18C4
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
-__rodata_load	EQU	$3350
-__rodata_start	EQU	$3350
-__text_rest_end	EQU	$3350
-__text_rest_load_end	EQU	$3350
-__data_load	EQU	$3432
-__data_start	EQU	$3432
-__rodata_end	EQU	$3432
-__rodata_load_end	EQU	$3432
-__bss_load	EQU	$3477
-__bss_start	EQU	$3477
-__data_end	EQU	$3477
-__data_load_end	EQU	$3477
-__bss_end	EQU	$3478
-__bss_load_end	EQU	$3478
+__rodata_load	EQU	$3336
+__rodata_start	EQU	$3336
+__text_rest_end	EQU	$3336
+__text_rest_load_end	EQU	$3336
+__data_load	EQU	$3418
+__data_start	EQU	$3418
+__rodata_end	EQU	$3418
+__rodata_load_end	EQU	$3418
+__bss_load	EQU	$345D
+__bss_start	EQU	$345D
+__data_end	EQU	$345D
+__data_load_end	EQU	$345D
+__bss_end	EQU	$345E
+__bss_load_end	EQU	$345E
 __tables_load	EQU	$3500
 __tables_start	EQU	$3500
 __story	EQU	$3700
@@ -446,11 +431,11 @@ main:
 .if_end@4:
    LDY   #$06
    LDA   (Z_HEADER_ADDR),Y
-   STA   __local_main__0
+   PHA
    INY
    LDA   (Z_HEADER_ADDR),Y
    STA   Z_PC
-   LDA   __local_main__0
+   PLA
    STA   Z_PC+1
    LDA   #$00
    STA   Z_PC+2
@@ -518,18 +503,18 @@ main:
    JSR   do_instruction
    JMP   .loop@4_start
 
-; Disassembly of section .text at $0962
+; Disassembly of section .text at $0960
    SEG   text
-   ORG   $0962
+   ORG   $0960
 push:
    SUBROUTINE
-   STA   __local_dump_buffer_with_more__end
+   STA   __local_dump_buffer_to_printer__2
    LDA   Z_SP
    BNE   .carry_inc@0
    DEC   Z_SP+1
 .carry_inc@0:
    DEC   Z_SP
-   LDA   __local_dump_buffer_with_more__end
+   LDA   __local_dump_buffer_to_printer__2
    LDY   #$00
    STA   (Z_SP),Y
    LDA   Z_SP
@@ -553,7 +538,7 @@ pop:
    STA   __local_divu16__quotient
    INY
    LDA   (Z_SP),Y
-   STA   __local_buffer_char__0
+   STA   __local_divu16__i
    LDA   Z_SP
    CLC
    ADC   #$02
@@ -566,18 +551,18 @@ pop:
    JMP   internal_error
 .if_end@1:
    LDX   __local_divu16__quotient
-   LDA   __local_buffer_char__0
+   LDA   __local_divu16__i
    RTS
 var_get:
    SUBROUTINE
    ORA   #$00
    BNE   get_nonstack_var
    JSR   pop
-   STA   __local_instr_div__0
-   STX   __local_instr_div__quotient
+   PHA
+   STX   __local_get_dictionary_addr__0
    JSR   __main_end
-   LDX   __local_instr_div__quotient
-   LDA   __local_instr_div__0
+   LDX   __local_get_dictionary_addr__0
+   PLA
    RTS
 get_nonstack_var:
    SUBROUTINE
@@ -589,10 +574,10 @@ get_nonstack_var:
    ASL
    TAX
    LDA   LOCAL_ZVARS+1,X
-   STA   __local_branch__offset_1
+   PHA
    LDA   LOCAL_ZVARS,X
    TAX
-   LDA   __local_branch__offset_1
+   PLA
    RTS
 .if_end@2:
    SBC   #$10
@@ -604,24 +589,24 @@ get_nonstack_var:
    LDA   GLOBAL_ZVARS_ADDR
    CLC
    ADC   __local_branch__condition
-   STA   __local_buffer_char__0
+   STA   __local_divu16__i
    LDA   GLOBAL_ZVARS_ADDR+1
    ADC   __local_branch__offset_1
    STA   __local_divu16__quotient
    LDY   #$01
-   LDA   (__local_buffer_char__0),Y
-   STA   __local_branch__offset_1
+   LDA   (__local_divu16__i),Y
+   PHA
    DEY
-   LDA   (__local_buffer_char__0),Y
+   LDA   (__local_divu16__i),Y
    TAX
-   LDA   __local_branch__offset_1
+   PLA
    RTS
 get_const_word:
    SUBROUTINE
    JSR   get_next_code_byte
-   STA   __local_do_1op__0
+   STA   __local_dec_var__0
    JSR   get_next_code_byte
-   LDX   __local_do_1op__0
+   LDX   __local_dec_var__0
    RTS
 get_var_content:
    SUBROUTINE
@@ -664,7 +649,7 @@ return_value:
    BNE   .loop@0_start
 .if_end@9:
    JSR   pop
-   STA   __local_branch_to_offset__1
+   PHA
    STX   __local_branch_to_offset__pages_1
    JSR   pop
    STA   FRAME_Z_SP
@@ -672,7 +657,7 @@ return_value:
    JSR   pop
    STA   __local_branch_to_offset__offset_0
    STX   Z_PC
-   LDA   __local_branch_to_offset__1
+   PLA
    STA   Z_PC+1
    LDA   __local_branch_to_offset__pages_1
    STA   Z_PC+2
@@ -737,15 +722,15 @@ do_0op:
    BCS   .default@16
    ASL
    TAY
-   LDA   $0ACD,Y
+   LDA   $0AC3,Y
    PHA
    LDA   .jtab@0,Y
    PHA
    RTS
 .jtab@0:
-   DC.B  $E3, $0A, $E6, $0A, $07, $11, $EC, $0A
-   DC.B  $FE, $0A, $F4, $31, $8D, $32, $FF, $2B
-   DC.B  $F5, $0A, $88, $09, $05, $2C, $14, $12
+   DC.B  $D9, $0A, $DC, $0A, $F1, $10, $E2, $0A
+   DC.B  $F4, $0A, $DA, $31, $73, $32, $FF, $2B
+   DC.B  $EB, $0A, $86, $09, $05, $2C, $FA, $11
 .case@4:
    JMP   branch@tail1
 .case@5:
@@ -772,16 +757,16 @@ do_1op:
 .lb_skip@0:
    ASL
    TAY
-   LDA   $0B15,Y
+   LDA   $0B0B,Y
    PHA
    LDA   .jtab@1,Y
    PHA
    RTS
 .jtab@1:
-   DC.B  $33, $0B, $56, $14, $17, $15, $23, $15
-   DC.B  $E7, $16, $8A, $0A, $A5, $0A, $41, $0B
-   DC.B  $1B, $2C, $F8, $12, $49, $0B, $4E, $0B
-   DC.B  $53, $0B, $5E, $0B, $66, $0B, $6E, $0B
+   DC.B  $29, $0B, $3A, $14, $F9, $14, $05, $15
+   DC.B  $C1, $16, $80, $0A, $9B, $0A, $37, $0B
+   DC.B  $1B, $2C, $DC, $12, $3F, $0B, $44, $0B
+   DC.B  $49, $0B, $54, $0B, $5C, $0B, $64, $0B
 .case@18:
    TXA
    ORA   OPERANDS
@@ -821,11 +806,11 @@ do_1op:
 .case@32:
    LDA   OPERANDS
    EOR   #$FF
-   STA   __local_do_1op__0
+   PHA
    TXA
    EOR   #$FF
    TAX
-   LDA   __local_do_1op__0
+   PLA
    JMP   store_result
 do_var:
    SUBROUTINE
@@ -835,15 +820,15 @@ do_var:
 .lb_skip@2:
    ASL
    TAY
-   LDA   $0B91,Y
+   LDA   $0B85,Y
    PHA
    LDA   .jtab@3,Y
    PHA
    RTS
 .jtab@3:
-   DC.B  $A3, $0B, $39, $0C, $6A, $0C, $13, $17
-   DC.B  $B0, $2D, $8B, $0C, $90, $0C, $78, $18
-   DC.B  $97, $0C, $9E, $0C
+   DC.B  $97, $0B, $29, $0C, $58, $0C, $EB, $16
+   DC.B  $A6, $2D, $79, $0C, $7E, $0C, $4E, $18
+   DC.B  $85, $0C, $8C, $0C
 .case@61:
    LDA   OPERANDS
    ORA   OPERANDS+1
@@ -881,17 +866,17 @@ do_var:
 .i0_loop@1_start:
    LDX   __local_do_2op__2
    LDA   LOCAL_ZVARS+1,X
-   STA   __local_do_2op__equal
+   PHA
    LDA   LOCAL_ZVARS,X
    TAX
-   LDA   __local_do_2op__equal
+   PLA
    JSR   __main_end
    JSR   get_next_code_byte
-   STA   __local_do_2op__0
+   PHA
    JSR   get_next_code_byte
    LDX   __local_do_2op__2
    STA   LOCAL_ZVARS+1,X
-   LDA   __local_do_2op__0
+   PLA
    STA   LOCAL_ZVARS,X
    INX
    INX
@@ -931,7 +916,7 @@ do_var:
    LDA   Z_HEADER_ADDR
    CLC
    ADC   OPERANDS
-   STA   __local_do_2op__0
+   PHA
    LDA   Z_HEADER_ADDR+1
    ADC   OPERANDS+1
    STA   __local_do_2op__equal
@@ -941,7 +926,7 @@ do_var:
    ASL   __local_do_2op__2
    ROL
    STA   __local_branch__hi
-   LDA   __local_do_2op__0
+   PLA
    CLC
    ADC   __local_do_2op__2
    STA   __local_do_2op__0
@@ -1018,13 +1003,13 @@ set_nonstack_var:
    STA   __local_find_index_of_page_table__compound_literal_0
    LDA   #$00
    ROL
-   STA   __local_get_object_addr__obj
+   STA   __local_match_dictionary_word__count_0
    LDA   GLOBAL_ZVARS_ADDR
    CLC
    ADC   __local_find_index_of_page_table__compound_literal_0
    STA   __local_find_index_of_page_table__compound_literal_0
    LDA   GLOBAL_ZVARS_ADDR+1
-   ADC   __local_get_object_addr__obj
+   ADC   __local_match_dictionary_word__count_0
    STA   __local_find_index_of_page_table__page_0
    LDA   __local_attr_ptr_and_mask__0
    LDY   #$00
@@ -1155,19 +1140,19 @@ do_2op:
 .lb_skip@1:
    ASL
    TAY
-   LDA   $0DCB,Y
+   LDA   $0DB9,Y
    PHA
    LDA   .jtab@2,Y
    PHA
    RTS
 .jtab@2:
-   DC.B  $1B, $2C, $FB, $0D, $5C, $0E, $6F, $0E
-   DC.B  $7B, $0E, $87, $0E, $31, $15, $9A, $0E
-   DC.B  $B7, $0E, $C7, $0E, $90, $15, $9F, $15
-   DC.B  $B5, $15, $D4, $0E, $39, $13, $E1, $0E
-   DC.B  $FC, $0E, $10, $16, $71, $16, $B1, $16
-   DC.B  $15, $0F, $23, $0F, $A9, $17, $22, $18
-   DC.B  $60, $18
+   DC.B  $1B, $2C, $E9, $0D, $4A, $0E, $5D, $0E
+   DC.B  $69, $0E, $75, $0E, $13, $15, $88, $0E
+   DC.B  $A5, $0E, $B5, $0E, $72, $15, $81, $15
+   DC.B  $95, $15, $C2, $0E, $1D, $13, $CF, $0E
+   DC.B  $E8, $0E, $EC, $15, $4D, $16, $8B, $16
+   DC.B  $FF, $0E, $0D, $0F, $7F, $17, $F8, $17
+   DC.B  $36, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1315,11 +1300,11 @@ do_2op:
    LDA   OPERANDS
    CLC
    ADC   __local_do_2op__1
-   STA   __local_do_2op__equal
+   PHA
    LDA   OPERANDS+1
    ADC   __local_do_2op__2
    TAX
-   LDA   __local_do_2op__equal
+   PLA
    JSR   load_address
    JSR   get_next_code_word
    JMP   store_result
@@ -1327,11 +1312,11 @@ do_2op:
    LDA   OPERANDS
    CLC
    ADC   __local_do_2op__1
-   STA   __local_do_2op__equal
+   PHA
    LDA   OPERANDS+1
    ADC   __local_do_2op__2
    TAX
-   LDA   __local_do_2op__equal
+   PLA
    JSR   load_address
    JSR   get_next_code_byte2
    LDX   #$00
@@ -1539,15 +1524,15 @@ get_next_code_byte2:
    RTS
 .if_end@16:
    LDA   Z_PC2+1
-   STA   __local_buffer_char__0
+   STA   __local_branch__offset_1
    LDA   Z_PC2+2
    BNE   .if_else@22
-   LDA   __local_buffer_char__0
+   LDA   __local_branch__offset_1
    CMP   NUM_IMAGE_PAGES
    BCC   .vthread@1
 .if_else@22:
    LDX   Z_PC2+2
-   LDA   __local_buffer_char__0
+   LDA   __local_branch__offset_1
    JSR   find_index_of_page_table
    STA   PAGE_TABLE_INDEX2
    BCC   .if_end@23
@@ -1556,7 +1541,7 @@ get_next_code_byte2:
    LDA   #$00
    STA   ZCODE_PAGE_VALID
 .if_end@24:
-   LDA   __local_buffer_char__0
+   LDA   __local_branch__offset_1
    STA   disk_sector
    LDA   Z_PC2+2
    JSR   get_next_code_byte@run0
@@ -1566,7 +1551,7 @@ get_next_code_byte2:
    BCC   .if_end@25
    JMP   main
 .if_end@25:
-   LDA   __local_buffer_char__0
+   LDA   __local_branch__offset_1
    LDY   PAGE_TABLE_INDEX2
    STA   (PAGE_L_TABLE),Y
    LDA   Z_PC2+2
@@ -1710,7 +1695,7 @@ dump_buffer_to_printer:
    LDA   CSW
    STA   __local_dump_buffer_to_printer__2
    LDA   CSW+1
-   STA   __local_dump_buffer_to_printer__1
+   STA   __local_divu16__quotient
    JSR   dump_buffer_to_printer@run0
    LDA   __bss_load
    BNE   .if_end@10
@@ -1731,9 +1716,9 @@ dump_buffer_to_printer:
    BEQ   .loop@2_start
 .dump_buffer_to_printer@rot@0:
    LDA   BUFF_AREA,X
-   STX   __local_dump_buffer_to_printer__x
+   STX   __local_divu16__i
    JSR   COUT
-   LDX   __local_dump_buffer_to_printer__x
+   LDX   __local_divu16__i
    INX
 .loop@2_start:
    CPX   BUFF_END
@@ -1741,7 +1726,7 @@ dump_buffer_to_printer:
    JSR   dump_buffer_to_printer@run1
    LDA   __local_dump_buffer_to_printer__2
    STA   CSW
-   LDA   __local_dump_buffer_to_printer__1
+   LDA   __local_divu16__quotient
    STA   CSW+1
    RTS
 dump_buffer_to_printer@run1:
@@ -1766,7 +1751,7 @@ dump_buffer_with_more:
    BCC   .if_end@11
    LDA   #$3F
    STA   INVFLG
-   LDA   #$9E
+   LDA   #$84
    STA   __local_attr_ptr_and_mask__attr
    LDA   #$33
    STA   __local_attr_ptr_and_mask__0
@@ -1786,9 +1771,9 @@ dump_buffer_with_more:
    STA   CURR_LINE
 .if_end@11:
    LDA   BUFF_END
-   STA   __local_dump_buffer_with_more__end
+   PHA
    JSR   dump_buffer_line
-   LDA   __local_dump_buffer_with_more__end
+   PLA
    CMP   WNDWDTH
    BEQ   .if_end@12
    LDA   #$8D
@@ -1799,16 +1784,16 @@ dump_buffer_with_more:
    LSR
    BCC   .if_end@13
    LDA   CSW
-   STA   __local_dump_buffer_with_more__end
+   PHA
    LDA   CSW+1
-   STA   __local_divu16__quotient
+   STA   __local_branch__condition
    JSR   dump_buffer_to_printer@run0
    LDA   #$8D
    JSR   COUT
    JSR   dump_buffer_to_printer@run1
-   LDA   __local_dump_buffer_with_more__end
+   PLA
    STA   CSW
-   LDA   __local_divu16__quotient
+   LDA   __local_branch__condition
    STA   CSW+1
 .if_end@13:
    LDA   #$00
@@ -1860,14 +1845,14 @@ buffer_char:
    LDA   BUFF_LINE_LEN
    CLC
    ADC   #$01
-   STA   __local_buffer_char__0
+   STA   __local_branch__offset_1
    STA   BUFF_LINE_LEN
    LDA   WNDWDTH
-   CMP   __local_buffer_char__0
+   CMP   __local_branch__offset_1
    BCS   .if_end@8
    RTS
 .if_end@8:
-   LDX   __local_buffer_char__0
+   LDX   __local_branch__offset_1
    LDA   BUFF_AREA,X
    LDX   BUFF_END
    INC   BUFF_END
@@ -1886,15 +1871,15 @@ cout_string:
    RTS
 print_ascii_string:
    SUBROUTINE
-   STX   __local_branch__hi
+   STX   __local_do_2op__2
    LDA   #$00
-   STA   __local_branch__offset_1
+   STA   __local_branch__hi
 .loop@5_start:
-   LDY   __local_branch__offset_1
-   LDA   (__local_do_1op__0),Y
+   LDY   __local_branch__hi
+   LDA   (__local_dec_var__0),Y
    JSR   buffer_char
-   INC   __local_branch__offset_1
-   DEC   __local_branch__hi
+   INC   __local_branch__hi
+   DEC   __local_do_2op__2
    BNE   .loop@5_start
    RTS
 reset_window:
@@ -1919,7 +1904,7 @@ home:
    RTS
 get_object_addr:
    SUBROUTINE
-   STA   __local_get_object_addr__obj
+   STA   __local_find_index_of_page_table__page_0
    LDY   #$0A
    LDA   (Z_HEADER_ADDR),Y
    STA   __local_get_object_addr__0
@@ -1927,30 +1912,30 @@ get_object_addr:
    LDA   Z_HEADER_ADDR
    CLC
    ADC   (Z_HEADER_ADDR),Y
-   STA   __local_find_index_of_page_table__page_0
+   STA   __local_find_index_of_page_table__compound_literal_0
    LDA   Z_HEADER_ADDR+1
    ADC   __local_get_object_addr__0
-   STA   __local_find_index_of_page_table__compound_literal_0
-   LDA   __local_get_object_addr__obj
+   PHA
+   LDA   __local_find_index_of_page_table__page_0
    LSR
    LSR
    LSR
    LSR
    LSR
    STA   __local_get_object_addr__1
-   LDA   __local_get_object_addr__obj
+   LDA   __local_find_index_of_page_table__page_0
    ASL
    ASL
    ASL
    CLC
-   ADC   __local_find_index_of_page_table__page_0
+   ADC   __local_find_index_of_page_table__compound_literal_0
    STA   __local_get_object_addr__0
-   LDA   __local_find_index_of_page_table__compound_literal_0
+   PLA
    ADC   __local_get_object_addr__1
    STA   __local_get_object_addr__1
    LDA   __local_get_object_addr__0
    CLC
-   ADC   __local_get_object_addr__obj
+   ADC   __local_find_index_of_page_table__page_0
    BCC   .carry_inc@0
    INC   __local_get_object_addr__1
    CLC
@@ -2008,10 +1993,10 @@ instr_insert_obj:
    SUBROUTINE
    JSR   instr_remove_obj
    LDA   OPERANDS
-   STA   __local_dump_buffer_with_more__end
+   STA   __local_dump_buffer_to_printer__2
    JSR   get_object_addr
    LDA   get_object_addr@ret
-   STA   __local_buffer_char__0
+   STA   __local_divu16__i
    LDA   get_object_addr@ret+1
    STA   __local_divu16__quotient
    LDA   OPERANDS+2
@@ -2021,12 +2006,12 @@ instr_insert_obj:
    LDY   #$06
    LDA   (get_object_addr@ret),Y
    STA   __local_branch__hi
-   LDA   __local_dump_buffer_with_more__end
+   LDA   __local_dump_buffer_to_printer__2
    STA   (get_object_addr@ret),Y
    LDA   __local_branch__hi
    BEQ   .if_end@3
    DEY
-   STA   (__local_buffer_char__0),Y
+   STA   (__local_divu16__i),Y
 .if_end@3:
    RTS
 print_obj:
@@ -2034,16 +2019,16 @@ print_obj:
    JSR   get_object_addr
    LDY   #$07
    LDA   (get_object_addr@ret),Y
-   STA   __local_instr_div__0
+   STA   __local_get_dictionary_addr__0
    INY
    LDA   (get_object_addr@ret),Y
-   STA   __local_instr_div__quotient
-   LDX   __local_instr_div__0
-   INC   __local_instr_div__quotient
+   STA   __local_dec_var__0
+   LDX   __local_get_dictionary_addr__0
+   INC   __local_dec_var__0
    BNE   .inc_done@0
    INX
 .inc_done@0:
-   LDA   __local_instr_div__quotient
+   LDA   __local_dec_var__0
    JSR   load_address
 print_zstring:
    SUBROUTINE
@@ -2056,7 +2041,7 @@ print_zstring:
    STA   SHIFT_ALPHABET
 .sink@0:
    JSR   get_next_zchar
-   STA   __local_branch__condition
+   STA   __local_instr_div__0
    BCC   .if_end@0
    RTS
 .if_end@0:
@@ -2071,11 +2056,11 @@ print_zstring:
    ASL
    TAY
    LDA   (Z_ABBREV_TABLE),Y
-   STA   __local_branch__condition
+   STA   __local_instr_div__0
    INY
    LDA   (Z_ABBREV_TABLE),Y
-   STA   __local_branch__offset_1
-   LDX   __local_branch__condition
+   STA   __local_instr_div__quotient
+   LDX   __local_instr_div__0
    LDA   LOCKED_ALPHABET
    PHA
    LDA   ZDECOMPRESS_STATE
@@ -2090,7 +2075,7 @@ print_zstring:
    PHA
    LDA   Z_PC2+2
    PHA
-   LDA   __local_branch__offset_1
+   LDA   __local_instr_div__quotient
    JSR   load_packed_address
    JSR   print_zstring
    PLA
@@ -2115,7 +2100,7 @@ print_zstring:
    BCS   .if_else@6
    JSR   get_alphabet
    CLC
-   ADC   __local_branch__condition
+   ADC   __local_instr_div__0
    CLC
    ADC   #$02
    JSR   A_mod_3
@@ -2125,7 +2110,7 @@ print_zstring:
    BCS   .if_else@8
    JSR   get_alphabet
    CLC
-   ADC   __local_branch__condition
+   ADC   __local_instr_div__0
    JSR   A_mod_3
    STA   LOCKED_ALPHABET
    JMP   .sink@0
@@ -2135,7 +2120,7 @@ print_zstring:
    LDA   #$5B
 .xjump@0:
    CLC
-   ADC   __local_branch__condition
+   ADC   __local_instr_div__0
    TAY
    JMP   .if_end@15
 .if_else@10:
@@ -2144,7 +2129,7 @@ print_zstring:
    LDA   #$3B
    BNE   .xjump@0
 .if_else@12:
-   LDA   __local_branch__condition
+   LDA   __local_instr_div__0
    CMP   #$06
    BNE   .if_else@14
    JSR   get_next_zchar
@@ -2153,9 +2138,9 @@ print_zstring:
    ASL
    ASL
    ASL
-   STA   __local_branch__condition
+   STA   __local_instr_div__0
    JSR   get_next_zchar
-   ORA   __local_branch__condition
+   ORA   __local_instr_div__0
    TAY
    JMP   .if_end@15
 .if_else@14:
@@ -2185,10 +2170,10 @@ instr_get_sibling:
    LDA   (get_object_addr@ret),Y
 store_and_branch_on:
    SUBROUTINE
-   STA   __local_dec_var__0
+   PHA
    LDX   #$00
    JSR   store_result
-   LDA   __local_dec_var__0
+   PLA
 store_and_branch_on@tail0:
    SUBROUTINE
    BEQ   branch
@@ -2379,20 +2364,20 @@ instr_test_attr:
    SUBROUTINE
    JSR   attr_ptr_and_mask
    AND   attr_mask
-   STA   __local_do_1op__0
+   STA   __local_dec_var__0
    TXA
    AND   attr_mask+1
-   ORA   __local_do_1op__0
+   ORA   __local_dec_var__0
    JMP   store_and_branch_on@tail0
 instr_set_attr:
    SUBROUTINE
    JSR   attr_ptr_and_mask
    ORA   attr_mask
-   STA   __local_do_1op__0
+   PHA
    TXA
    ORA   attr_mask+1
    TAX
-   LDA   __local_do_1op__0
+   PLA
 set_attr_word:
    SUBROUTINE
    LDY   #$01
@@ -2404,20 +2389,20 @@ set_attr_word:
 instr_clear_attr:
    SUBROUTINE
    JSR   attr_ptr_and_mask
-   STA   __local_branch__condition
+   PHA
    LDA   attr_mask
    EOR   #$FF
-   STA   __local_branch__hi
+   STA   __local_dec_var__0
    LDA   attr_mask+1
    EOR   #$FF
-   STA   __local_branch__offset_1
-   LDA   __local_branch__condition
-   AND   __local_branch__hi
-   STA   __local_branch__hi
+   STA   __local_get_dictionary_addr__0
+   PLA
+   AND   __local_dec_var__0
+   PHA
    TXA
-   AND   __local_branch__offset_1
+   AND   __local_get_dictionary_addr__0
    TAX
-   LDA   __local_branch__hi
+   PLA
    JMP   set_attr_word
 get_property_ptr:
    SUBROUTINE
@@ -2479,7 +2464,7 @@ instr_get_prop:
    STA   __local_branch__condition
    LDA   Z_HEADER_ADDR+1
    ADC   __local_branch__hi
-   STA   __local_buffer_char__0
+   STA   __local_divu16__i
    LDA   OPERANDS+2
    ASL
    STA   __local_branch__hi
@@ -2524,29 +2509,29 @@ instr_get_prop_addr:
    SUBROUTINE
    JSR   get_property_ptr
 .loop@3_start:
-   STA   __local_dec_var__0
+   STA   __local_get_dictionary_addr__0
    JSR   get_property_num
    CMP   OPERANDS+2
    BNE   .if_end@11
    LDA   props
    CLC
-   ADC   __local_dec_var__0
-   STA   __local_do_1op__0
+   ADC   __local_get_dictionary_addr__0
+   STA   __local_dec_var__0
    LDA   props+1
    ADC   #$00
-   STA   __local_dec_var__0
-   INC   __local_do_1op__0
-   BNE   .inc_done@1
+   STA   __local_get_dictionary_addr__0
    INC   __local_dec_var__0
+   BNE   .inc_done@1
+   INC   __local_get_dictionary_addr__0
 .inc_done@1:
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    SEC
    SBC   Z_HEADER_ADDR
-   STA   __local_do_1op__0
-   LDA   __local_dec_var__0
+   PHA
+   LDA   __local_get_dictionary_addr__0
    SBC   Z_HEADER_ADDR+1
    TAX
-   LDA   __local_do_1op__0
+   PLA
    JMP   store_result
 .if_end@11:
    BCS   .if_end@12
@@ -2554,23 +2539,23 @@ instr_get_prop_addr:
    TXA
    JMP   store_result
 .if_end@12:
-   LDA   __local_dec_var__0
+   LDA   __local_get_dictionary_addr__0
    JSR   next_property
    JMP   .loop@3_start
 instr_get_next_prop:
    SUBROUTINE
    JSR   get_property_ptr
-   STA   __local_do_1op__0
+   STA   __local_dec_var__0
    LDA   OPERANDS+2
    BEQ   .if_end@13
 .loop@4_start:
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    JSR   get_property_num
    CMP   OPERANDS+2
    BNE   .if_end@14
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    JSR   next_property
-   STA   __local_do_1op__0
+   STA   __local_dec_var__0
    JMP   .loop@4_break
 .if_end@14:
    BCS   .if_end@15
@@ -2578,13 +2563,13 @@ instr_get_next_prop:
    TXA
    JMP   store_result
 .if_end@15:
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    JSR   next_property
-   STA   __local_do_1op__0
+   STA   __local_dec_var__0
    JMP   .loop@4_start
 .if_end@13:
 .loop@4_break:
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    JSR   get_property_num
    JMP   instr_get_parent@tail1
 instr_get_prop_len:
@@ -2592,11 +2577,11 @@ instr_get_prop_len:
    LDA   Z_HEADER_ADDR
    CLC
    ADC   OPERANDS
-   STA   __local_do_2op__1
+   PHA
    LDA   Z_HEADER_ADDR+1
    ADC   OPERANDS+1
    STA   __local_do_2op__0
-   LDA   __local_do_2op__1
+   PLA
    SEC
    SBC   #$01
    STA   __local_do_2op__equal
@@ -2623,21 +2608,21 @@ instr_put_prop:
    BCS   .if_end@17
    JMP   internal_error
 .if_end@17:
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    JSR   next_property
 .loop@5_start:
-   STA   __local_do_1op__0
+   STA   __local_dec_var__0
    JSR   get_property_num
    CMP   OPERANDS+2
    BNE   .instr_put_prop@rot@2
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    JSR   get_property_len
-   STA   __local_dec_var__0
-   LDY   __local_do_1op__0
+   PHA
+   LDY   __local_dec_var__0
    INY
    LDA   OPERANDS+4
-   STA   __local_do_1op__0
-   LDA   __local_dec_var__0
+   STA   __local_dec_var__0
+   PLA
    BEQ   .tail@0
    CMP   #$01
    BNE   .if_else@21
@@ -2645,7 +2630,7 @@ instr_put_prop:
    STA   (props),Y
    INY
 .tail@0:
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    STA   (props),Y
    RTS
 .if_else@21:
@@ -2657,7 +2642,7 @@ divu16:
    LDA   #$00
    STA   __local_branch__offset_1
    LDA   #$11
-   STA   __local_buffer_char__0
+   STA   __local_divu16__i
 .divu16@rot@0:
    TYA
    SEC
@@ -2679,7 +2664,7 @@ divu16:
    ROL
    TAY
    ROL   __local_branch__offset_1
-   DEC   __local_buffer_char__0
+   DEC   __local_divu16__i
    BNE   .divu16@rot@0
    LDA   __local_branch__offset_1
    LSR
@@ -2696,7 +2681,7 @@ check_sign:
    STA   __local_attr_ptr_and_mask__0
    STX   __local_attr_ptr_and_mask__attr
    TXA
-   EOR   __local_dec_var__0
+   EOR   __local_get_dictionary_addr__0
    STA   sign_bit
    BPL   .if_end@2
    SEC
@@ -2716,9 +2701,9 @@ instr_mul:
    JSR   check_sign
    STA   __local_instr_div__quotient
    STX   __local_instr_div__0
-   LDA   __local_dec_var__0
+   LDA   __local_get_dictionary_addr__0
    BNE   .if_else@7
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    CMP   #$02
    BNE   .vthread@0
 .xjump@0:
@@ -2736,7 +2721,7 @@ instr_mul:
    LDY   #$00
    BEQ   .i0_loop@0_continue
 .instr_mul@rot@1:
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    LSR
    BCC   .i0_if_end@0
    TXA
@@ -2749,11 +2734,11 @@ instr_mul:
 .i0_if_end@0:
    ASL   __local_instr_div__quotient
    ROL   __local_instr_div__0
-   LSR   __local_dec_var__0
-   ROR   __local_do_1op__0
+   LSR   __local_get_dictionary_addr__0
+   ROR   __local_dec_var__0
 .i0_loop@0_continue:
-   LDA   __local_do_1op__0
-   ORA   __local_dec_var__0
+   LDA   __local_dec_var__0
+   ORA   __local_get_dictionary_addr__0
    BNE   .instr_mul@rot@1
    STX   __local_instr_div__quotient
    STY   __local_instr_div__0
@@ -2780,9 +2765,9 @@ store_with_sign:
 instr_mul@run0:
    SUBROUTINE
    LDA   OPERANDS+2
-   STA   __local_do_1op__0
-   LDA   OPERANDS+3
    STA   __local_dec_var__0
+   LDA   OPERANDS+3
+   STA   __local_get_dictionary_addr__0
    LDA   OPERANDS
    LDX   OPERANDS+1
    RTS
@@ -2792,9 +2777,9 @@ instr_div:
    JSR   check_sign
    STA   __local_instr_div__quotient
    STX   __local_instr_div__0
-   LDA   __local_dec_var__0
+   LDA   __local_get_dictionary_addr__0
    BNE   .if_else@11
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    CMP   #$02
    BNE   .vthread@1
 .xjump@1:
@@ -2808,10 +2793,10 @@ instr_div:
    ROR   __local_instr_div__quotient
    JMP   .xjump@1
 .if_else@11:
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
 .vthread@2:
    STA   __local_attr_ptr_and_mask__attr
-   LDA   __local_dec_var__0
+   LDA   __local_get_dictionary_addr__0
    STA   __local_attr_ptr_and_mask__0
    LDA   __local_instr_div__quotient
    JSR   divu16
@@ -2825,9 +2810,9 @@ instr_mod:
    SUBROUTINE
    JSR   instr_mul@run0
    JSR   check_sign
-   LDY   __local_do_1op__0
-   STY   __local_attr_ptr_and_mask__attr
    LDY   __local_dec_var__0
+   STY   __local_attr_ptr_and_mask__attr
+   LDY   __local_get_dictionary_addr__0
    STY   __local_attr_ptr_and_mask__0
    JSR   divu16
    LDX   remainder+1
@@ -2839,27 +2824,27 @@ instr_random:
    ASL
    STA   RND+1
    LDA   RND
-   STA   __local_dec_var__0
+   PHA
    LDX   RND+1
    LDA   OPERANDS
    STA   __local_attr_ptr_and_mask__attr
    LDA   OPERANDS+1
    STA   __local_attr_ptr_and_mask__0
-   LDA   __local_dec_var__0
+   PLA
    JSR   divu16
    LDA   remainder
    CLC
    ADC   #$01
-   STA   __local_do_1op__0
+   PHA
    LDA   remainder+1
    ADC   #$00
    TAX
-   LDA   __local_do_1op__0
+   PLA
    JMP   store_result
 print_number:
    SUBROUTINE
    STA   __local_match_dictionary_word__4
-   STX   __local_get_object_addr__obj
+   STX   __local_match_dictionary_word__count_0
    TXA
    BPL   .if_end@12
    LDA   #$2D
@@ -2869,8 +2854,8 @@ print_number:
    SBC   __local_match_dictionary_word__4
    STA   __local_match_dictionary_word__4
    LDA   #$00
-   SBC   __local_get_object_addr__obj
-   STA   __local_get_object_addr__obj
+   SBC   __local_match_dictionary_word__count_0
+   STA   __local_match_dictionary_word__count_0
 .if_end@12:
    LDA   #$00
    STA   __local_find_index_of_page_table__compound_literal_0
@@ -2879,11 +2864,11 @@ print_number:
    STA   __local_attr_ptr_and_mask__attr
    LDA   #$00
    STA   __local_attr_ptr_and_mask__0
-   LDX   __local_get_object_addr__obj
+   LDX   __local_match_dictionary_word__count_0
    LDA   __local_match_dictionary_word__4
    JSR   divu16
    STA   __local_match_dictionary_word__4
-   STX   __local_get_object_addr__obj
+   STX   __local_match_dictionary_word__count_0
    LDA   remainder
    LDY   __local_find_index_of_page_table__compound_literal_0
    STA   __local_match_dictionary_word__5,Y
@@ -2912,10 +2897,10 @@ instr_restart:
 instr_quit:
    SUBROUTINE
    JSR   dump_buffer_with_more
-   LDA   #$50
-   STA   __local_do_1op__0
-   LDA   #$33
+   LDA   #$36
    STA   __local_dec_var__0
+   LDA   #$33
+   STA   __local_get_dictionary_addr__0
 instr_quit@tail0:
    SUBROUTINE
    LDX   #$14
@@ -2926,18 +2911,18 @@ instr_quit@tail0:
 internal_error:
    SUBROUTINE
    JSR   dump_buffer_with_more
-   LDA   #$64
-   STA   __local_do_1op__0
-   LDA   #$33
+   LDA   #$4A
    STA   __local_dec_var__0
+   LDA   #$33
+   STA   __local_get_dictionary_addr__0
    JMP   instr_quit@tail0
 print_status_line:
    SUBROUTINE
    JSR   dump_buffer_line
    LDA   CH
-   STA   __local_dec_var__0
+   PHA
    LDA   CV
-   STA   __local_do_1op__0
+   PHA
    LDA   #$00
    STA   CH
    STA   CV
@@ -2951,7 +2936,7 @@ print_status_line:
    JSR   dump_buffer_to_screen
    LDA   #$19
    STA   CH
-   LDA   #$78
+   LDA   #$5E
    STA   __local_attr_ptr_and_mask__attr
    LDA   #$33
    STA   __local_attr_ptr_and_mask__0
@@ -2972,33 +2957,33 @@ print_status_line:
    JSR   dump_buffer_to_screen
    LDA   #$FF
    STA   INVFLG
-   LDA   __local_do_1op__0
+   PLA
    STA   CV
-   LDA   __local_dec_var__0
+   PLA
    STA   CH
    JMP   VTAB
 get_dictionary_addr:
    SUBROUTINE
    LDY   #$08
    LDA   (Z_HEADER_ADDR),Y
-   STA   __local_attr_ptr_and_mask__attr
+   STA   __local_get_dictionary_addr__0
    INY
    LDA   Z_HEADER_ADDR
    CLC
    ADC   (Z_HEADER_ADDR),Y
    STA   get_dictionary_addr@ret
    LDA   Z_HEADER_ADDR+1
-   ADC   __local_attr_ptr_and_mask__attr
+   ADC   __local_get_dictionary_addr__0
    STA   get_dictionary_addr@ret+1
    RTS
 is_dict_separator:
    SUBROUTINE
-   STA   __local_dec_var__0
+   PHA
    JSR   get_dictionary_addr
    LDY   #$00
    LDA   (get_dictionary_addr@ret),Y
    TAX
-   LDA   __local_dec_var__0
+   PLA
    BEQ   .tail@0
 .loop@2_start:
    INY
@@ -3014,12 +2999,12 @@ is_dict_separator:
    RTS
 is_separator:
    SUBROUTINE
-   STA   __local_do_1op__0
+   STA   __local_dec_var__0
    JSR   is_dict_separator
    BCC   .if_end@11
    RTS
 .if_end@11:
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
 is_std_separator:
    SUBROUTINE
    LDX   #$00
@@ -3036,7 +3021,7 @@ is_std_separator:
    RTS
 get_alphabet_for_char:
    SUBROUTINE
-   STA   __local_do_1op__0
+   STA   __local_dec_var__0
    CMP   #$61
    BCC   .if_end@15
    CMP   #$7B
@@ -3055,7 +3040,7 @@ get_alphabet_for_char:
    BEQ   .get_alphabet_for_char@jthread@2
    BPL   .if_end@21
 .get_alphabet_for_char@jthread@2:
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    RTS
 .if_end@21:
    LDA   #$02
@@ -3064,7 +3049,7 @@ match_dictionary_word:
    SUBROUTINE
    JSR   get_dictionary_addr
    LDA   get_dictionary_addr@ret+1
-   STA   __local_dump_buffer_to_printer__1
+   STA   __local_match_dictionary_word__entry_1
    LDY   #$00
    LDA   (get_dictionary_addr@ret),Y
    TAY
@@ -3078,28 +3063,28 @@ match_dictionary_word:
    STA   __local_match_dictionary_word__5
    INY
    LDA   (get_dictionary_addr@ret),Y
-   STA   __local_get_object_addr__obj
+   PHA
    INY
    LDA   (get_dictionary_addr@ret),Y
    TAX
-   LDA   __local_get_object_addr__obj
+   PLA
    STA   __local_match_dictionary_word__count_1
    INY
    TYA
    CLC
    ADC   get_dictionary_addr@ret
-   STA   __local_dump_buffer_to_printer__x
+   STA   __local_match_dictionary_word__entry_0
    BCC   .carry_inc@0
-   INC   __local_dump_buffer_to_printer__1
+   INC   __local_match_dictionary_word__entry_1
 .carry_inc@0:
    LDY   #$00
 .loop@8_start:
-   LDA   __local_dump_buffer_to_printer__x
+   LDA   __local_match_dictionary_word__entry_0
    CLC
    ADC   __local_match_dictionary_word__5
-   STA   __local_dump_buffer_to_printer__x
+   STA   __local_match_dictionary_word__entry_0
    BCC   .carry_inc@1
-   INC   __local_dump_buffer_to_printer__1
+   INC   __local_match_dictionary_word__entry_1
 .carry_inc@1:
    TXA
    SEC
@@ -3110,67 +3095,67 @@ match_dictionary_word:
 .carry_inc@2:
    LDA   __local_match_dictionary_word__count_1
    BMI   .loop@8_break
-   LDA   (__local_dump_buffer_to_printer__x),Y
+   LDA   (__local_match_dictionary_word__entry_0),Y
    CMP   ZCHAR_SCRATCH2+1
    BCC   .loop@8_start
 .loop@8_break:
-   LDA   __local_dump_buffer_to_printer__x
+   LDA   __local_match_dictionary_word__entry_0
    SEC
    SBC   __local_match_dictionary_word__5
-   STA   __local_dump_buffer_to_printer__x
+   STA   __local_match_dictionary_word__entry_0
    BCS   .carry_inc@3
-   DEC   __local_dump_buffer_to_printer__1
+   DEC   __local_match_dictionary_word__entry_1
 .carry_inc@3:
    TXA
    CLC
    ADC   #$10
-   STA   __local_get_object_addr__obj
+   STA   __local_match_dictionary_word__count_0
    BCC   .carry_inc@4
    INC   __local_match_dictionary_word__count_1
 .carry_inc@4:
 .loop@9_start:
    LDA   ZCHAR_SCRATCH2+1
    LDY   #$00
-   CMP   (__local_dump_buffer_to_printer__x),Y
+   CMP   (__local_match_dictionary_word__entry_0),Y
    BCC   .tail@1
    BNE   .if_end@41
    INY
    LDA   ZCHAR_SCRATCH2
-   CMP   (__local_dump_buffer_to_printer__x),Y
+   CMP   (__local_match_dictionary_word__entry_0),Y
    BCC   .tail@1
    BNE   .if_end@41
    INY
    LDA   ZCHAR_SCRATCH2+3
-   CMP   (__local_dump_buffer_to_printer__x),Y
+   CMP   (__local_match_dictionary_word__entry_0),Y
    BCC   .tail@1
    BNE   .if_end@41
    INY
    LDA   ZCHAR_SCRATCH2+2
-   CMP   (__local_dump_buffer_to_printer__x),Y
+   CMP   (__local_match_dictionary_word__entry_0),Y
    BCC   .tail@1
    BNE   .if_end@41
-   LDA   __local_dump_buffer_to_printer__x
+   LDA   __local_match_dictionary_word__entry_0
    SBC   Z_HEADER_ADDR
-   STA   __local_get_object_addr__0
-   LDA   __local_dump_buffer_to_printer__1
+   PHA
+   LDA   __local_match_dictionary_word__entry_1
    SBC   Z_HEADER_ADDR+1
    TAX
-   LDA   __local_get_object_addr__0
+   PLA
    RTS
 .if_end@41:
 .if_end@43:
 .match_dictionary_word@asm_ssa_split@3:
-   LDA   __local_dump_buffer_to_printer__x
+   LDA   __local_match_dictionary_word__entry_0
    CLC
    ADC   __local_match_dictionary_word__8
-   STA   __local_dump_buffer_to_printer__x
+   STA   __local_match_dictionary_word__entry_0
    BCC   .carry_inc@5
-   INC   __local_dump_buffer_to_printer__1
+   INC   __local_match_dictionary_word__entry_1
 .carry_inc@5:
-   LDA   __local_get_object_addr__obj
+   LDA   __local_match_dictionary_word__count_0
    SEC
    SBC   #$01
-   STA   __local_get_object_addr__obj
+   STA   __local_match_dictionary_word__count_0
    BCS   .carry_inc@6
    DEC   __local_match_dictionary_word__count_1
 .carry_inc@6:
@@ -3481,7 +3466,7 @@ instr_sread:
    LDA   ZCHAR_SCRATCH2
    ASL
    ASL
-   STA   __local_branch_to_offset__1
+   PHA
    LDA   ZCHAR_SCRATCH2+1
    LSR
    LSR
@@ -3494,18 +3479,18 @@ instr_sread:
    ASL
    ASL
    STA   __local_branch_to_offset__pages_1
-   LDA   __local_branch_to_offset__1
+   PLA
    ORA   __local_branch_to_offset__pages_0
-   STA   __local_branch_to_offset__offset_0
+   PHA
    LDA   __local_branch_to_offset__pages_1
    ORA   ZCHAR_SCRATCH2+2
    STA   ZCHAR_SCRATCH2
-   LDA   __local_branch_to_offset__offset_0
+   PLA
    STA   ZCHAR_SCRATCH2+1
    LDA   ZCHAR_SCRATCH2+3
    ASL
    ASL
-   STA   __local_branch_to_offset__pages_1
+   PHA
    LDA   ZCHAR_SCRATCH2+4
    LSR
    LSR
@@ -3518,13 +3503,13 @@ instr_sread:
    ASL
    ASL
    STA   __local_branch_to_offset__offset_0
-   LDA   __local_branch_to_offset__pages_1
+   PLA
    ORA   __local_branch_to_offset__pages_0
-   STA   __local_branch_to_offset__pages_1
+   PHA
    LDA   __local_branch_to_offset__offset_0
    ORA   ZCHAR_SCRATCH2+5
    STA   ZCHAR_SCRATCH2+2
-   LDA   __local_branch_to_offset__pages_1
+   PLA
    ORA   #$80
    STA   ZCHAR_SCRATCH2+3
    JSR   match_dictionary_word
@@ -3586,7 +3571,7 @@ do_rwts_on_sector:
    ADC   SECTORS_PER_TRACK
    STA   iob+5
    LDA   #$34
-   LDY   #$32
+   LDY   #$18
    JMP   RWTS
 read_next_sector@run0:
    SUBROUTINE
@@ -3606,36 +3591,36 @@ inc_sector_and_write:
 write_to_sector:
    SUBROUTINE
    LDA   dct+2
-   STA   __local_dec_var__0
+   PHA
    LDA   dct+3
-   STA   __local_do_1op__0
+   STA   __local_dec_var__0
    LDA   #$EF
    STA   dct+2
    LDA   #$D8
    STA   dct+3
    LDA   #$02
    JSR   do_rwts_on_sector
-   LDA   __local_dec_var__0
+   PLA
    STA   dct+2
-   LDA   __local_do_1op__0
+   LDA   __local_dec_var__0
    STA   dct+3
    RTS
 get_prompted_number_from_user:
    SUBROUTINE
-   STA   __local_do_2op__1
+   PHA
    JSR   dump_buffer_with_more
-   LDA   __local_do_2op__1
+   PLA
    ASL
    ASL
    ASL
    ASL
-   STA   __local_do_2op__2
+   STA   __local_do_2op__1
    CLC
-   ADC   #$47
-   STA   __local_do_1op__0
+   ADC   #$2D
+   STA   __local_dec_var__0
    LDA   #$34
    ADC   #$00
-   STA   __local_dec_var__0
+   STA   __local_get_dictionary_addr__0
    LDX   #$0F
    JSR   print_ascii_string
    JSR   dump_buffer_line
@@ -3643,15 +3628,15 @@ get_prompted_number_from_user:
    STA   CH
    LDA   #$3F
    STA   INVFLG
-   LDA   #$C0
+   LDA   #$A6
    STA   __local_attr_ptr_and_mask__attr
    LDA   #$33
    STA   __local_attr_ptr_and_mask__0
    LDX   #$0A
    JSR   cout_string
-   LDA   #$56
+   LDA   #$3C
    CLC
-   ADC   __local_do_2op__2
+   ADC   __local_do_2op__1
    STA   __local_attr_ptr_and_mask__attr
    LDA   #$34
    ADC   #$00
@@ -3661,14 +3646,14 @@ get_prompted_number_from_user:
    LDA   #$FF
    STA   INVFLG
    JSR   RDKEY
-   STA   __local_do_2op__1
+   PHA
    LDA   #$19
    STA   CH
    JSR   CLREOL
-   LDA   __local_do_2op__1
+   PLA
    CMP   #$8D
    BNE   .if_end@0
-   LDX   __local_do_2op__2
+   LDX   __local_do_2op__1
    LDA   prompts+15,X
 .if_end@0:
    AND   #$7F
@@ -3678,10 +3663,10 @@ please_insert_save_diskette:
    JSR   home
    JSR   dump_buffer_with_more
    JSR   dump_buffer_with_more
-   LDA   #$A4
-   STA   __local_do_1op__0
-   LDA   #$33
+   LDA   #$8A
    STA   __local_dec_var__0
+   LDA   #$33
+   STA   __local_get_dictionary_addr__0
    LDX   #$1C
    JSR   print_ascii_string
    JSR   dump_buffer_with_more
@@ -3726,10 +3711,10 @@ please_insert_save_diskette:
    JSR   buffer_char
 .loop@3_start:
    JSR   dump_buffer_with_more
-   LDA   #$CA
-   STA   __local_do_1op__0
-   LDA   #$33
+   LDA   #$B0
    STA   __local_dec_var__0
+   LDA   #$33
+   STA   __local_get_dictionary_addr__0
    LDX   #$23
    JSR   print_ascii_string
    JSR   dump_buffer_line
@@ -3738,11 +3723,11 @@ please_insert_save_diskette:
    BNE   .loop@3_start
    LDA   prompts+47
    AND   #$07
-   STA   __local_do_2op__equal
+   PHA
    LSR
    LSR
    STA   __local_do_2op__0
-   LDA   __local_do_2op__equal
+   PLA
    ROR
    ROR
    ROR
@@ -3765,18 +3750,18 @@ please_reinsert_game_diskette:
    CMP   #$01
    BNE   .if_end@9
    JSR   dump_buffer_with_more
-   LDA   #$ED
-   STA   __local_do_1op__0
-   LDA   #$33
+   LDA   #$D3
    STA   __local_dec_var__0
+   LDA   #$33
+   STA   __local_get_dictionary_addr__0
    LDX   #$1F
    JSR   print_ascii_string
 .loop@4_start:
    JSR   dump_buffer_with_more
-   LDA   #$0C
-   STA   __local_do_1op__0
-   LDA   #$34
+   LDA   #$F2
    STA   __local_dec_var__0
+   LDA   #$33
+   STA   __local_get_dictionary_addr__0
    LDX   #$26
    JSR   print_ascii_string
    JSR   dump_buffer_line
@@ -3794,7 +3779,7 @@ copy_data_to_buff:
    SUBROUTINE
 .loop@0_start:
    DEY
-   LDA   (__local_do_1op__0),Y
+   LDA   (__local_dec_var__0),Y
    STA   BUFF_AREA,X
    INX
    TYA
@@ -3806,7 +3791,7 @@ copy_data_from_buff:
 .loop@1_start:
    DEY
    LDA   BUFF_AREA,X
-   STA   (__local_do_1op__0),Y
+   STA   (__local_dec_var__0),Y
    INX
    TYA
    BNE   .loop@1_start
@@ -3819,41 +3804,41 @@ instr_save:
    LDA   (Z_HEADER_ADDR),Y
    STA   BUFF_AREA
    LDA   #$8A
-   STA   __local_do_1op__0
-   LDA   #$00
    STA   __local_dec_var__0
+   LDA   #$00
+   STA   __local_get_dictionary_addr__0
    LDX   #$01
    LDY   #$03
    JSR   copy_data_to_buff
    TAX
    LDA   #$9A
-   STA   __local_do_1op__0
-   LDA   #$00
    STA   __local_dec_var__0
+   LDA   #$00
+   STA   __local_get_dictionary_addr__0
    LDY   #$1E
    JSR   copy_data_to_buff
    TAX
    LDA   #$C8
-   STA   __local_do_1op__0
-   LDA   #$00
    STA   __local_dec_var__0
+   LDA   #$00
+   STA   __local_get_dictionary_addr__0
    LDY   #$06
    JSR   copy_data_to_buff
    JSR   write_next_sector
    BCS   instr_save@tail1
    LDA   #$80
-   STA   __local_do_1op__0
-   LDA   #$02
    STA   __local_dec_var__0
+   LDA   #$02
+   STA   __local_get_dictionary_addr__0
    LDX   #$00
    LDY   #$00
    JSR   copy_data_to_buff
    JSR   write_next_sector
    BCS   instr_save@tail1
    LDA   #$80
-   STA   __local_do_1op__0
-   LDA   #$03
    STA   __local_dec_var__0
+   LDA   #$03
+   STA   __local_get_dictionary_addr__0
    LDX   #$00
    LDY   #$68
    JSR   copy_data_to_buff
@@ -3907,9 +3892,9 @@ instr_restore:
    LDA   (Z_HEADER_ADDR),Y
    STA   __local_instr_div__0
    LDA   #$8A
-   STA   __local_do_1op__0
-   LDA   #$00
    STA   __local_dec_var__0
+   LDA   #$00
+   STA   __local_get_dictionary_addr__0
    LDX   #$01
    LDY   #$03
    JSR   copy_data_from_buff
@@ -3917,33 +3902,33 @@ instr_restore:
    LDA   #$00
    STA   ZCODE_PAGE_VALID
    LDA   #$9A
-   STA   __local_do_1op__0
-   LDA   #$00
    STA   __local_dec_var__0
+   LDA   #$00
+   STA   __local_get_dictionary_addr__0
    LDY   #$1E
    JSR   copy_data_from_buff
    TAX
    LDA   #$C8
-   STA   __local_do_1op__0
-   LDA   #$00
    STA   __local_dec_var__0
+   LDA   #$00
+   STA   __local_get_dictionary_addr__0
    LDY   #$06
    JSR   copy_data_from_buff
    JSR   read_next_sector
    BCS   .instr_restore@fail
    LDA   #$80
-   STA   __local_do_1op__0
-   LDA   #$02
    STA   __local_dec_var__0
+   LDA   #$02
+   STA   __local_get_dictionary_addr__0
    LDX   #$00
    LDY   #$00
    JSR   copy_data_from_buff
    JSR   read_next_sector
    BCS   .instr_restore@fail
    LDA   #$80
-   STA   __local_do_1op__0
-   LDA   #$03
    STA   __local_dec_var__0
+   LDA   #$03
+   STA   __local_get_dictionary_addr__0
    LDX   #$00
    LDY   #$68
    JSR   copy_data_from_buff
@@ -3993,9 +3978,9 @@ __zp_init:
    STA   sign_bit
    RTS
 
-; Disassembly of section .rodata at $3350
+; Disassembly of section .rodata at $3336
    SEG   rodata
-   ORG   $3350
+   ORG   $3336
 sEndOfSession:
    DC.B  $2D, $2D, $20, $45, $4E, $44, $20, $4F
    DC.B  $46, $20, $53, $45, $53, $53, $49, $4F
@@ -4040,11 +4025,11 @@ sPressReturnToContinue:
    DC.B  $4F, $20, $43, $4F, $4E, $54, $49, $4E
    DC.B  $55, $45, $20, $2D, $2D, $2D
 
-; Disassembly of section .data at $3432
+; Disassembly of section .data at $3418
    SEG   data
-   ORG   $3432
+   ORG   $3418
 iob:
-   DC.B  $01, $60, $01, $00, $00, $00, $43, $34
+   DC.B  $01, $60, $01, $00, $00, $00, $29, $34
    DC.B  $00, $00, $00, $00, $00, $00, $00, $60
    DC.B  $01
 dct:
@@ -4057,9 +4042,9 @@ prompts:
    DC.B  $50, $4F, $53, $49, $54, $49, $4F, $4E
    DC.B  $20, $28, $30, $2D, $37, $29, $3A, $30
 
-; Disassembly of section .bss at $3477
+; Disassembly of section .bss at $345D
    SEG   bss
-   ORG   $3477
+   ORG   $345D
 printer_card_initialized_flag:
    DC.B  $00
 

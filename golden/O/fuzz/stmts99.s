@@ -34,10 +34,8 @@ __local_f12__2	EQU	$8C
 __local_f21__1	EQU	$8C
 __local_f12__3	EQU	$8D
 __local_f21__2	EQU	$8D
-__local_mix__0	EQU	$92
 __local_mix__1	EQU	$93
 __local_mix__2	EQU	$94
-__local_mix__3	EQU	$95
 
 ; @zp-link-meta-begin
 ; def f12 params=__zpabi_f12__p13_0,__zpabi_f12__p13_1,__zpabi_f12__p14_0,__zpabi_f12__p14_1,__zpabi_f12__p15_0,__zpabi_f12__p15_1,__zpabi_f12__pp16_0,__zpabi_f12__pp16_1 locals=__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3 indirect=false in_cycle=false param_regs=A,X,,,,,,
@@ -104,19 +102,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -306,11 +304,11 @@ f12:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   STA   __local_f12__0
+   PHA
    CLC
    ADC   #$01
    STA   __zpabi_mix__v_2
-   LDA   __local_f12__0
+   PLA
    ADC   #$00
    JSR   fin0@run3
 .lb_skip@0:

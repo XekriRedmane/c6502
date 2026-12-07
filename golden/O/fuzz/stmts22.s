@@ -49,10 +49,8 @@ __local_f8__10	EQU	$A4
 __local_f8__11	EQU	$A5
 __local_f8__12	EQU	$A6
 __local_f8__13	EQU	$A7
-__local_mix__0	EQU	$A8
 __local_mix__1	EQU	$A9
 __local_mix__2	EQU	$AA
-__local_mix__3	EQU	$AB
 
 ; @zp-link-meta-begin
 ; def f14 params=__zpabi_f14__p15,__zpabi_f14__p16_0,__zpabi_f14__p16_1,__zpabi_f14__p16_2,__zpabi_f14__p16_3,__zpabi_f14__p17,__zpabi_f14__pp18_0,__zpabi_f14__pp18_1 locals=__local_f14__i20,__local_f14__0,__local_f14__1,__local_f14__2,__local_f14__3,__local_f14__4,__local_f14__5,__local_f14__6,__local_f14__l19,__local_f14__7 indirect=false in_cycle=false param_regs=A,,,,,Y,,
@@ -105,19 +103,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -256,13 +254,13 @@ f8:
    CMP   #$01
    BEQ   .case@1
    CMP   #$03
-   BNE   .lb_skip@2
-   JMP   .switch@0_break
-.lb_skip@2:
-   CMP   #$07
    BNE   .lb_skip@1
-   JMP   .case@3
+   JMP   .switch@0_break
 .lb_skip@1:
+   CMP   #$07
+   BNE   .lb_skip@0
+   JMP   .case@3
+.lb_skip@0:
    JMP   .default@8
 .case@1:
    LDA   g3
@@ -285,7 +283,7 @@ f8:
    STA   __local_f8__i13
    LDA   __local_f8__13
    ASL
-   STA   __local_f8__0
+   PHA
    LDA   __local_f8__12
    ROL
    STA   __local_f8__1
@@ -307,7 +305,7 @@ f8:
    LDA   __local_f8__i13
    ROL
    STA   __local_f8__7
-   LDA   __local_f8__0
+   PLA
    CLC
    ADC   __local_f8__13
    STA   gs6+2
@@ -340,14 +338,12 @@ f8:
 .loop@4_start:
    LDA   __local_f8__i13
    CMP   #$02
-   BCC   .lb_skip@0
-   JMP   .loop@4_break
-.lb_skip@0:
+   BCS   .loop@4_break
    ASL   __local_f8__l12
    LDA   __local_f8__l12
    CLC
    ADC   g1
-   STA   __local_f8__7
+   PHA
    LDA   #$00
    ADC   g1+1
    STA   __zpabi_mix__v_1
@@ -369,7 +365,7 @@ f8:
    LDA   #$00
    ADC   g1+7
    STA   __local_f8__0
-   LDA   __local_f8__7
+   PLA
    ORA   __zpabi_mix__v_1
    ORA   __local_f8__5
    ORA   __local_f8__4
@@ -399,10 +395,10 @@ f8:
    JMP   .loop@4_start
 .loop@4_break:
    LDA   gs6+1
-   STA   __local_f8__0
+   PHA
    SBC   #$01
    STA   gs6+1
-   LDA   __local_f8__0
+   PLA
    STA   g1
    LDA   #$00
    STA   g1+1
@@ -448,12 +444,12 @@ f8:
    BPL   .sx_done@11
    LDA   #$FF
 .sx_done@11:
-   STA   __local_f8__1
+   PHA
    STA   __local_f8__0
    LDA   g3
    ORA   __local_f8__7
    STA   __zpabi_mix__v_0
-   LDA   __local_f8__1
+   PLA
    ORA   __local_f8__5
    STA   __zpabi_mix__v_2
    LDA   __local_f8__0
@@ -595,7 +591,7 @@ main:
    ROR
    SEC
    SBC   __local_main__3
-   STA   __local_main__0
+   PHA
    LDA   __zpabi_mix__v_1
    SBC   __local_main__2
    TAX
@@ -605,7 +601,7 @@ main:
    STA   __zpabi_f8__p10_1
    STA   __zpabi_f8__p10_2
    STA   __zpabi_f8__p10_3
-   LDA   __local_main__0
+   PLA
    JSR   f8
    LDA   g2
    AND   #$03

@@ -353,12 +353,12 @@ play_sound:
    BEQ   .if_end@5
    LDX   __local_play_sound__i
    LDA   SOUND_PITCH,X
-   STA   __local_play_sound__0
+   PHA
    LDY   SOUND_DURATION,X
    TYA
    TAX
    LDY   __local_play_sound__i
-   LDA   __local_play_sound__0
+   PLA
    JSR   play_note
    DEC   NOTE_INDEX
    LDX   __local_play_sound__i

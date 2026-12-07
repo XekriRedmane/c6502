@@ -5,7 +5,6 @@ DPTR	EQU	$24
 __zpabi_foo__y_0	EQU	$80
 __zpabi_foo__y_1	EQU	$81
 __local_main__1	EQU	$83
-__local_foo__x_0	EQU	$84
 
 ; @zp-link-meta-begin
 ; def foo params=__zpabi_foo__x_0,__zpabi_foo__x_1,__zpabi_foo__y_0,__zpabi_foo__y_1 locals=__local_foo__x_0,__local_foo__x_1 indirect=false in_cycle=false param_regs=A,X,,
@@ -47,9 +46,9 @@ foo:
 
    SEC
    SBC   __zpabi_foo__y_0
-   STA   __local_foo__x_0
+   PHA
    TXA
    SBC   __zpabi_foo__y_1
    TAX
-   LDA   __local_foo__x_0
+   PLA
    RTS

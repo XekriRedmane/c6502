@@ -192,13 +192,13 @@ check:
    BPL   .sx_done@4
    LDA   #$FF
 .sx_done@4:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   __local_check__3
    CMP   HARGS+8
    LDA   #$00
    SBC   HARGS+9
-   LDA   __local_check__1
+   PLA
    SBC   HARGS+10
    LDA   __local_check__0
    SBC   HARGS+11

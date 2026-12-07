@@ -98,7 +98,7 @@ check:
    ASL
    LDA   #$00
    ROL
-   STA   __local_check__2
+   PHA
    SEC
    LDA   #$00
    SBC   __local_check__v0
@@ -106,7 +106,7 @@ check:
    LDA   #$00
    SBC   __local_check__3
    STA   __local_check__0
-   LDA   __local_check__2
+   PLA
    CLC
    ADC   __local_check__1
    STA   __local_check__1

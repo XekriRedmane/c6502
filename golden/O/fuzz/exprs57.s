@@ -514,7 +514,7 @@ check:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   __zpabi_check__v2_0
    CMP   __zpabi_check__v3_0
@@ -528,7 +528,7 @@ check:
    SBC   __zpabi_check__v3_4
    LDA   __zpabi_check__v2_5
    SBC   __zpabi_check__v3_5
-   LDA   __local_check__1
+   PLA
    SBC   __zpabi_check__v3_6
    LDA   __local_check__0
    SBC   __zpabi_check__v3_7
@@ -546,7 +546,7 @@ check:
    LDX   __local_check__1
    STX   __local_check__5
    AND   #$1F
-   STA   __local_check__3
+   PHA
    SEC
    LDA   #$00
    SBC   __zpabi_check__v4_0
@@ -564,7 +564,7 @@ check:
    LDA   #$00
    EOR   __local_check__1
    STA   __local_check__1
-   LDA   __local_check__3
+   PLA
    EOR   __local_check__0
    STA   __local_check__0
    LDA   HARGS+16

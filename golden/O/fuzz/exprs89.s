@@ -56,11 +56,11 @@ check:
 .lnot_end@1:
    CLC
    ADC   v2
-   STA   __local_check__1
+   PHA
    LDA   #$00
    ADC   v2+1
    STA   __local_check__0
-   LDA   __local_check__1
+   PLA
    CMP   v0
    LDA   __local_check__0
    SBC   #$00
@@ -92,14 +92,14 @@ check:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   __local_check__4
+   PHA
    STA   __local_check__3
    STA   __local_check__2
    LDA   __local_check__5
    SEC
    SBC   v3
    STA   __local_check__1
-   LDA   __local_check__4
+   PLA
    SBC   v3+1
    STA   __local_check__0
    LDA   __local_check__3
@@ -205,7 +205,7 @@ check:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   STA   __local_check__2
+   PHA
    STA   __local_check__1
    AND   #$01
    STA   __local_check__0
@@ -213,7 +213,7 @@ check:
    CMP   __local_check__9
    LDA   v2+1
    SBC   __local_check__8
-   LDA   __local_check__2
+   PLA
    SBC   __local_check__7
    LDA   __local_check__1
    SBC   __local_check__6
@@ -227,7 +227,7 @@ check:
    LDA   #$00
    SEC
    SBC   v3
-   STA   __local_check__4
+   PHA
    LDA   #$00
    SBC   v3+1
    STA   __local_check__3
@@ -241,7 +241,7 @@ check:
    SBC   #$00
    AND   #$01
    STA   __local_check__0
-   LDA   __local_check__4
+   PLA
    CMP   v4
    LDA   __local_check__3
    SBC   v4+1

@@ -5,7 +5,6 @@ DPTR	EQU	$24
 __zpabi_sub__b_0	EQU	$80
 __zpabi_sub__b_1	EQU	$81
 __local_main__1	EQU	$83
-__local_sub__a_0	EQU	$84
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
@@ -21,11 +20,11 @@ sub:
 
    SEC
    SBC   __zpabi_sub__b_0
-   STA   __local_sub__a_0
+   PHA
    TXA
    SBC   __zpabi_sub__b_1
    TAX
-   LDA   __local_sub__a_0
+   PLA
    RTS
 
 main:

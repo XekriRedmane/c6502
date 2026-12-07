@@ -87,14 +87,14 @@ check:
 .jcmp_skip@0:
    LDA   #$FF
    EOR   __zpabi_check__v3_0
-   STA   __local_check__2
+   PHA
    LDA   #$FF
    EOR   __zpabi_check__v3_1
    STA   __local_check__1
    LDA   #$01
    EOR   __zpabi_check__v3_2
    STA   __local_check__0
-   LDA   __local_check__2
+   PLA
    ORA   __local_check__1
    ORA   __local_check__0
    BEQ   .check@ssa_block@9
@@ -262,7 +262,7 @@ check:
 .sx_done@19:
    STA   __local_check__14
    STA   __local_check__13
-   STA   __local_check__12
+   PHA
    STA   __local_check__11
    STA   __local_check__10
    STA   __local_check__9
@@ -284,7 +284,7 @@ check:
    SBC   __local_check__6
    LDA   __local_check__13
    SBC   __local_check__5
-   LDA   __local_check__12
+   PLA
    SBC   __local_check__4
    LDA   __local_check__11
    SBC   __local_check__3
@@ -330,14 +330,14 @@ check:
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
-   STA   __local_check__0
+   PHA
    STX   HARGS
    STA   HARGS+2
    STA   HARGS+3
    STA   HARGS+4
    LDA   __local_check__v0
    STA   HARGS+1
-   LDA   __local_check__0
+   PLA
    AND   #$03
    STA   HARGS+5
    LDA   __zpabi_check__v2_0

@@ -42,7 +42,7 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__fail_1
+   PHA
    LDA   __local_check__r_2
    AND   v2
    STA   __local_check__r_2
@@ -52,7 +52,7 @@ check:
    LDA   v4+2
    AND   v2+2
    STA   __local_check__fail_0
-   LDA   __local_check__fail_1
+   PLA
    AND   v2+3
    STA   __local_check__fail_1
    LDA   __local_check__r_2
@@ -80,7 +80,7 @@ check:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   STA   __local_check__r_3
+   PHA
    LDA   v4
    ORA   v2
    STA   __local_check__1
@@ -90,7 +90,7 @@ check:
    LDA   v4+2
    ORA   v2+2
    STA   __local_check__r_0
-   LDA   __local_check__r_3
+   PLA
    ORA   v2+3
    STA   __local_check__r_1
    LDA   v0

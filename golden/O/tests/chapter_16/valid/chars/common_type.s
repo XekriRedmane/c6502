@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_char_lt_uchar__0	EQU	$80
 __local_multiply__0	EQU	$80
 __local_signed_char_le_char__0	EQU	$80
 __local_ternary__flag_1	EQU	$80
@@ -120,10 +119,10 @@ char_lt_uchar:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   __local_char_lt_uchar__0
+   PHA
    LDA   __local_char_lt_uchar__c
    CMP   __local_char_lt_uchar__u
-   LDA   __local_char_lt_uchar__0
+   PLA
    SBC   #$00
    JMP   char_lt_int@tail0
 

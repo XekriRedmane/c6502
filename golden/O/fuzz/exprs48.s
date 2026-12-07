@@ -92,7 +92,7 @@ check:
    BPL   .sx_done@4
    LDA   #$FF
 .sx_done@4:
-   STA   __local_check__r_2
+   PHA
    STA   __local_check__r_3
    LDA   v3
    EOR   v0
@@ -100,7 +100,7 @@ check:
    LDA   #$00
    EOR   v0+1
    STA   HARGS+5
-   LDA   __local_check__r_2
+   PLA
    EOR   v0+2
    STA   HARGS+6
    LDA   __local_check__r_3

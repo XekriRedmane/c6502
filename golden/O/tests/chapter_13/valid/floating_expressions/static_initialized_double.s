@@ -10,7 +10,6 @@ __local_main__12	EQU	$8C
 __local_main__13	EQU	$8D
 __local_main__14	EQU	$8E
 __local_main__15	EQU	$8F
-__local_main__16	EQU	$90
 __local_main__17	EQU	$91
 __local_main__18	EQU	$92
 __local_main__19	EQU	$93
@@ -120,7 +119,7 @@ main:
    LDA   HARGS+22
    STA   __local_main__17
    LDA   HARGS+23
-   STA   __local_main__16
+   PHA
    JSR   return_static_variable
    LDA   HARGS+16
    STA   __local_main__15
@@ -139,7 +138,7 @@ main:
    LDA   HARGS+23
    STA   __local_main__8
    JSR   return_static_variable
-   LDA   __local_main__16
+   PLA
    CMP   #$3F
    BNE   .jcmp_skip@0
    LDA   __local_main__17

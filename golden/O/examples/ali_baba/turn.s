@@ -26,7 +26,6 @@ __local_move_loop__0	EQU	$82
 __local_move_loop__dir	EQU	$83
 __local_move_loop__1	EQU	$84
 __local_move_loop__2	EQU	$85
-__local_check_and_restrict__0	EQU	$86
 __local_set_char_state__state	EQU	$87
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
@@ -957,9 +956,9 @@ check_and_restrict:
    LDY   #$03
    LDA   (ENTITY_PTR),Y
    JSR   check_encounter
-   STA   __local_check_and_restrict__0
+   PHA
    JSR   clear_restricted
-   LDA   __local_check_and_restrict__0
+   PLA
    CMP   #$02
    BNE   .if_end@55
    JSR   set_restricted

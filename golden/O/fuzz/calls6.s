@@ -42,7 +42,6 @@ __local_f2__p2	EQU	$AB
 __local_sfwd__k	EQU	$AD
 __local_ssum__t_1	EQU	$AE
 __local_ssum__t_0	EQU	$AF
-__local_ssum__0	EQU	$B0
 __local_ssum__1	EQU	$B1
 __local_ssum__2	EQU	$B2
 __local_ssum__s_0	EQU	$B3
@@ -86,11 +85,11 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   PHA
    LDA   __local_ssum__t_1
    ROL
    STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PLA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
@@ -219,12 +218,12 @@ f0:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   STA   __local_f0__0
+   PHA
    LDA   g1
    CLC
    ADC   __local_f0__p0_0
    STA   __local_f0__4
-   LDA   __local_f0__0
+   PLA
    ADC   __local_f0__p0_1
    STA   __local_f0__l1_3
    BMI   .sx_neg@10
@@ -507,11 +506,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 __zp_init:

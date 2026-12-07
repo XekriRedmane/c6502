@@ -275,11 +275,11 @@ f0:
    STA   __local_f0__0
    LDA   __local_f0__8
    EOR   __local_f0__0
-   STA   __local_f0__1
+   PHA
    LDA   __local_f0__7
    AND   #$7F
    STA   __local_f0__0
-   LDA   __local_f0__1
+   PLA
    CLC
    ADC   __local_f0__box1
    STA   __local_f0__1
@@ -452,11 +452,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 g1:

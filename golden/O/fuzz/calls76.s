@@ -20,7 +20,6 @@ __local_main__1	EQU	$86
 __local_main__2	EQU	$87
 __local_main__3	EQU	$88
 __local_main__4	EQU	$89
-__local_main__5	EQU	$8A
 __local_main__m_0	EQU	$8C
 
 ; @zp-link-meta-begin
@@ -1178,7 +1177,7 @@ main:
 .sx_neg@28:
    LDA   #$FF
 .sx_done@29:
-   STA   __local_main__5
+   PHA
    STA   __local_main__4
    LDA   g0
    EOR   g1
@@ -1198,7 +1197,7 @@ main:
    TXA
    EOR   __local_main__2
    STA   __local_main__2
-   LDA   __local_main__5
+   PLA
    EOR   __local_main__1
    STA   HARGS+2
    LDA   __local_main__4
@@ -1213,11 +1212,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 g0:

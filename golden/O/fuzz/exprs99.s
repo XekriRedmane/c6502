@@ -93,13 +93,13 @@ check:
    BPL   .sx_done@4
    LDA   #$FF
 .sx_done@4:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   __local_check__5
    CMP   __zpabi_check__v3_0
    LDA   #$00
    SBC   __zpabi_check__v3_1
-   LDA   __local_check__1
+   PLA
    SBC   __zpabi_check__v3_2
    LDA   __local_check__0
    SBC   __zpabi_check__v3_3

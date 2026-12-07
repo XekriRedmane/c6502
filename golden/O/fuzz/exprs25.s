@@ -75,14 +75,14 @@ check:
    LDA   #$00
    ROL
    ORA   __zpabi_check__v3
-   STA   __local_check__1
+   PHA
    LDA   __local_check__v0_0
    EOR   #$FE
    STA   __local_check__fail_0
    TXA
    EOR   #$FF
    STA   __local_check__fail_1
-   LDA   __local_check__1
+   PLA
    CMP   __local_check__fail_0
    LDA   __local_check__10
    SBC   __local_check__fail_1
@@ -117,10 +117,10 @@ check:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   STA   __local_check__0
+   PHA
    LDA   __zpabi_check__v4
    CMP   __local_check__v1
-   LDA   __local_check__0
+   PLA
    SBC   #$00
    BVC   .cmp_novf@7
    EOR   #$80
@@ -142,7 +142,7 @@ check:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   STA   __local_check__5
+   PHA
    STA   __local_check__4
    SEC
    LDA   #$00
@@ -163,7 +163,7 @@ check:
    LDA   HARGS+5
    EOR   __local_check__2
    STA   __local_check__2
-   LDA   __local_check__5
+   PLA
    EOR   __local_check__1
    STA   __local_check__1
    LDA   __local_check__4
@@ -204,7 +204,7 @@ check:
    SEC
    LDA   #$00
    SBC   HARGS+8
-   STA   __local_check__3
+   PHA
    LDA   #$00
    SBC   HARGS+9
    STA   __local_check__2
@@ -214,7 +214,7 @@ check:
    LDA   #$00
    SBC   HARGS+11
    STA   __local_check__0
-   LDA   __local_check__3
+   PLA
    ORA   __local_check__2
    ORA   __local_check__1
    ORA   __local_check__0

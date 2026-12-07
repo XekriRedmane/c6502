@@ -66,7 +66,6 @@ ZDECOMPRESS_STATE	EQU	$D0
 ZCHARS	EQU	$D1
 ZCHAR_SCRATCH1	EQU	$D3
 ZCHAR_SCRATCH2	EQU	$DA
-__local_instr_set_attr__0	EQU	$E0
 __zpabi_cout_string__s_0	EQU	$E0
 __zpabi_print_ascii_string__s_0	EQU	$E0
 __local_instr_test_attr__1	EQU	$E1
@@ -81,7 +80,6 @@ __local_instr_get_prop_addr__0	EQU	$E4
 __local_instr_get_prop_len__0	EQU	$E4
 __local_instr_insert_obj__0	EQU	$E4
 __local_print_obj__obj	EQU	$E4
-__local_store_and_branch_on__related	EQU	$E4
 __local_instr_clear_attr__1	EQU	$E5
 __local_instr_get_prop__y	EQU	$E5
 __local_instr_get_prop_addr__y	EQU	$E5
@@ -89,9 +87,6 @@ __local_instr_get_prop_len__1	EQU	$E5
 __local_instr_put_prop__y	EQU	$E5
 __local_print_obj__0	EQU	$E5
 __local_instr_get_prop__1	EQU	$E6
-__local_instr_get_prop_len__2	EQU	$E6
-__local_instr_put_prop__1	EQU	$E6
-__local_instr_clear_attr__3	EQU	$E7
 __local_instr_get_prop__2	EQU	$E7
 __local_instr_insert_obj__3	EQU	$E7
 __local_attr_ptr_and_mask__attr	EQU	$E8
@@ -107,7 +102,6 @@ __local_remove_obj__3	EQU	$F3
 __local_remove_obj__4	EQU	$F4
 __local_get_object_addr__0	EQU	$F6
 __local_get_object_addr__1	EQU	$F7
-__local_get_object_addr__2	EQU	$F8
 __local_get_object_addr__3	EQU	$F9
 __local_get_object_addr__obj	EQU	$FA
 BUFF_AREA	EQU	$0200
@@ -362,7 +356,7 @@ get_object_addr:
    STA   __local_get_object_addr__3
    LDA   Z_HEADER_ADDR+1
    ADC   __local_get_object_addr__0
-   STA   __local_get_object_addr__2
+   PHA
    LDA   __local_get_object_addr__obj
    LSR
    LSR
@@ -377,7 +371,7 @@ get_object_addr:
    CLC
    ADC   __local_get_object_addr__3
    STA   __local_get_object_addr__0
-   LDA   __local_get_object_addr__2
+   PLA
    ADC   __local_get_object_addr__1
    STA   __local_get_object_addr__1
    LDA   __local_get_object_addr__0
@@ -491,10 +485,10 @@ print_obj:
 store_and_branch_on:
    SUBROUTINE
 
-   STA   __local_store_and_branch_on__related
+   PHA
    LDX   #$00
    JSR   store_result
-   LDA   __local_store_and_branch_on__related
+   PLA
    JMP   store_and_branch_on@tail0
 
 store_and_branch_on@tail0:
@@ -627,31 +621,31 @@ instr_set_attr:
 
    JSR   attr_ptr_and_mask
    ORA   attr_mask
-   STA   __local_instr_set_attr__0
+   PHA
    TXA
    ORA   attr_mask+1
    TAX
-   LDA   __local_instr_set_attr__0
+   PLA
    JMP   set_attr_word
 
 instr_clear_attr:
    SUBROUTINE
 
    JSR   attr_ptr_and_mask
-   STA   __local_instr_clear_attr__3
+   PHA
    LDA   attr_mask
    EOR   #$FF
    STA   __local_instr_clear_attr__0
    LDA   attr_mask+1
    EOR   #$FF
    STA   __local_instr_clear_attr__1
-   LDA   __local_instr_clear_attr__3
+   PLA
    AND   __local_instr_clear_attr__0
-   STA   __local_instr_clear_attr__0
+   PHA
    TXA
    AND   __local_instr_clear_attr__1
    TAX
-   LDA   __local_instr_clear_attr__0
+   PLA
    JMP   set_attr_word
 
 get_property_ptr:
@@ -788,11 +782,11 @@ instr_get_prop_addr:
    LDA   __local_instr_get_prop_addr__0
    SEC
    SBC   Z_HEADER_ADDR
-   STA   __local_instr_get_prop_addr__0
+   PHA
    LDA   __local_instr_get_prop_addr__y
    SBC   Z_HEADER_ADDR+1
    TAX
-   LDA   __local_instr_get_prop_addr__0
+   PLA
    JMP   store_result
 .if_end@11:
    BCS   .if_end@12
@@ -842,11 +836,11 @@ instr_get_prop_len:
    LDA   Z_HEADER_ADDR
    CLC
    ADC   OPERANDS
-   STA   __local_instr_get_prop_len__2
+   PHA
    LDA   Z_HEADER_ADDR+1
    ADC   OPERANDS+1
    STA   __local_instr_get_prop_len__1
-   LDA   __local_instr_get_prop_len__2
+   PLA
    SEC
    SBC   #$01
    STA   __local_instr_get_prop_len__0
@@ -884,12 +878,12 @@ instr_put_prop:
    BNE   .instr_put_prop@rot@2
    LDA   __local_instr_put_prop__y
    JSR   get_property_len
-   STA   __local_instr_put_prop__1
+   PHA
    LDY   __local_instr_put_prop__y
    INY
    LDA   OPERANDS+4
    STA   __local_instr_put_prop__y
-   LDA   __local_instr_put_prop__1
+   PLA
    BEQ   .tail@0
    CMP   #$01
    BNE   .if_else@21

@@ -25,7 +25,6 @@ __local_main__7	EQU	$8E
 __local_main__8	EQU	$8F
 __local_main__9	EQU	$90
 __local_main__m	EQU	$91
-__local_f0__r_6	EQU	$9A
 __local_f0__r_2	EQU	$9E
 __local_f0__r_1	EQU	$9F
 __local_f0__0	EQU	$A1
@@ -282,10 +281,10 @@ f3:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   STA   __local_f3__compound_literal
+   PHA
    LDA   __local_f3__0
    CMP   g1
-   LDA   __local_f3__compound_literal
+   PLA
    SBC   g1+1
    BCC   .or_true@5
    LDA   #$00
@@ -545,11 +544,11 @@ f0:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   STA   __local_f0__r_6
+   PHA
    LDA   g0
    ORA   #$01
    STA   HARGS+2
-   LDA   __local_f0__r_6
+   PLA
    STA   HARGS+3
    LDA   __zpabi_f0__p0_0
    STA   HARGS
@@ -655,12 +654,12 @@ main:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   STA   __local_main__2
+   PHA
    STA   __local_main__5
    LDA   g0
    EOR   g1
    STA   __local_main__3
-   LDA   __local_main__2
+   PLA
    EOR   g1+1
    STA   __local_main__2
    LDA   __local_main__5
@@ -687,11 +686,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 g1:

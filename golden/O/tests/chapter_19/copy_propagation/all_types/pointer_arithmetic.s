@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_target__0	EQU	$0200
 __local_target__2	EQU	$0202
 __local_target__3	EQU	$0203
 __local_target__4	EQU	$0204
@@ -31,11 +30,11 @@ target:
    LDA   __local_target__4
    CLC
    ADC   __local_target__2
-   STA   __local_target__0
+   PHA
    LDA   #$00
    ADC   __local_target__3
    STA   DPTR+1
-   LDA   __local_target__0
+   PLA
    STA   DPTR
    LDA   #$00
    LDY   #$04
@@ -57,11 +56,11 @@ target:
    LDA   __local_target__4
    CLC
    ADC   __local_target__2
-   STA   __local_target__0
+   PHA
    LDA   #$00
    ADC   __local_target__3
    STA   DPTR+1
-   LDA   __local_target__0
+   PLA
    STA   DPTR
    LDA   #$00
    LDY   #$30

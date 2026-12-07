@@ -170,7 +170,7 @@ check:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   STA   __local_check__0
+   PHA
    STA   __local_check__r_0
    AND   #$7F
    STA   __local_check__r_1
@@ -179,7 +179,7 @@ check:
    SBC   #$FF
    LDA   #$00
    SBC   #$FF
-   LDA   __local_check__0
+   PLA
    SBC   #$FF
    LDA   __local_check__r_0
    SBC   #$7F

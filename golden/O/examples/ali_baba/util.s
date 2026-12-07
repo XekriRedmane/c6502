@@ -49,7 +49,6 @@ __local_compute_checksum__p_0	EQU	$87
 __local_find_first_pc__2	EQU	$87
 __local_compute_checksum__p_1	EQU	$88
 __local_copy_pc_name_to_buf__m	EQU	$88
-__local_get_mob_data__index	EQU	$88
 __local_copy_pc_name_to_buf__i	EQU	$89
 __local_get_mob_data__0	EQU	$89
 __local_copy_pc_name_to_buf__0	EQU	$8A
@@ -617,24 +616,24 @@ get_mob_data:
 
    SEC
    SBC   #$01
-   STA   __local_get_mob_data__index
+   PHA
    LSR
    LSR
    LSR
    LSR
    STA   __local_get_mob_data__0
-   LDA   __local_get_mob_data__index
+   PLA
    ASL
    ASL
    ASL
    ASL
    CLC
    ADC   LOCATIONS
-   STA   __local_get_mob_data__index
+   PHA
    LDA   LOCATIONS+1
    ADC   __local_get_mob_data__0
    TAX
-   LDA   __local_get_mob_data__index
+   PLA
    RTS
 
 get_char_record:
@@ -666,11 +665,11 @@ get_char_record:
    LDA   #<LOCATIONS
    CLC
    ADC   __local_get_char_record__0
-   STA   __local_get_char_record__0
+   PHA
    LDA   #>LOCATIONS
    ADC   __local_get_char_record__1
    TAX
-   LDA   __local_get_char_record__0
+   PLA
    RTS
 
 clamp_char_field:

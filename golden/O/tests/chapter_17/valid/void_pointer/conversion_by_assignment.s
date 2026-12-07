@@ -461,7 +461,7 @@ main:
    LDA   (__local_main__long_ptr_array_0),Y
    CLC
    ADC   __local_main__3
-   STA   __local_main__7
+   PHA
    INY
    LDA   (__local_main__long_ptr_array_0),Y
    ADC   __local_main__2
@@ -486,7 +486,7 @@ main:
    INY
    LDA   (__local_main__long_ptr_array_4),Y
    STA   __local_main__0
-   LDA   __local_main__7
+   PLA
    CLC
    ADC   __local_main__3
    STA   __local_main__3

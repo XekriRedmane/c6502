@@ -42,25 +42,20 @@ __local_f26__w33	EQU	$98
 __local_f20__3	EQU	$99
 __local_f26__4	EQU	$99
 __local_f20__4	EQU	$9A
-__local_f26__5	EQU	$9A
-__local_f20__5	EQU	$9B
 __local_f26__6	EQU	$9B
 __local_f10__0	EQU	$A0
 __local_f10__1	EQU	$A1
 __local_f10__2	EQU	$A2
 __local_f10__3	EQU	$A3
 __local_f10__4	EQU	$A4
-__local_f10__5	EQU	$A5
 __local_f10__9	EQU	$A9
 __local_f10__w19	EQU	$AA
 __local_f10__10	EQU	$AB
 __local_f10__w18	EQU	$AC
 __local_f10__l14	EQU	$AD
 __local_f10__11	EQU	$AE
-__local_mix__0	EQU	$AF
 __local_mix__1	EQU	$B0
 __local_mix__2	EQU	$B1
-__local_mix__3	EQU	$B2
 
 ; @zp-link-meta-begin
 ; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__p11_2,__zpabi_f10__p11_3,__zpabi_f10__p12_0,__zpabi_f10__p12_1,__zpabi_f10__p13_0,__zpabi_f10__p13_1 locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__4,__local_f10__5,__local_f10__6,__local_f10__7,__local_f10__8,__local_f10__9,__local_f10__w19,__local_f10__10,__local_f10__w18,__local_f10__l14,__local_f10__11 indirect=false in_cycle=false nz=true
@@ -120,19 +115,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -392,7 +387,7 @@ f10:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   STA   __local_f10__5
+   PHA
    STA   __local_f10__4
    STA   __local_f10__3
    STA   __local_f10__2
@@ -403,7 +398,7 @@ f10:
    SBC   z4
    LDA   g3+1
    SBC   z4+1
-   LDA   __local_f10__5
+   PLA
    SBC   z4+2
    LDA   __local_f10__4
    SBC   z4+3
@@ -546,7 +541,7 @@ f20:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   STA   __local_f20__5
+   PHA
    STA   __local_f20__4
    LDA   g3
    CLC
@@ -555,7 +550,7 @@ f20:
    LDA   g3+1
    ADC   ga6+9
    STA   __zpabi_f10__p11_1
-   LDA   __local_f20__5
+   PLA
    ADC   ga6+10
    STA   __zpabi_f10__p11_2
    LDA   __local_f20__4
@@ -710,7 +705,7 @@ f26:
    STA   __local_f26__6
    LDA   g2+1
    SBC   #$00
-   STA   __local_f26__5
+   PHA
    LDA   g2+2
    SBC   #$00
    STA   __local_f26__4
@@ -742,7 +737,7 @@ f26:
    LDX   __local_f26__1
    STX   g2+6
    STA   g2+7
-   LDA   __local_f26__5
+   PLA
    STA   g2+1
    STA   g3+1
 .case@16:

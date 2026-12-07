@@ -196,7 +196,7 @@ f2:
 .sx_neg@1:
    LDA   #$FF
 .sx_done@2:
-   STA   __local_f2__l0
+   PHA
    AND   #$07
    STA   __local_f2__r_1
    LDA   g0
@@ -212,7 +212,7 @@ f2:
    LDA   g0+3
    SBC   __zpabi_f2__p0_3
    STA   __local_f2__0
-   LDA   __local_f2__l0
+   PLA
    SBC   __zpabi_f2__p0_4
    STA   __local_f2__l0
    LDA   __local_f2__r_1

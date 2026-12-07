@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
 
@@ -63,11 +62,11 @@ main:
    JSR   bar
    CLC
    ADC   __local_main__3
-   STA   __local_main__0
+   PHA
    TXA
    ADC   __local_main__2
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 @0.a:

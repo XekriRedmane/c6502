@@ -30,9 +30,7 @@ __local_f22__1	EQU	$93
 __local_main__1	EQU	$93
 __local_f22__2	EQU	$94
 __local_main__2	EQU	$94
-__local_f22__4	EQU	$96
 __local_main__l32	EQU	$96
-__local_f22__5	EQU	$97
 __local_f22__6	EQU	$98
 __local_f22__7	EQU	$99
 __local_f22__8	EQU	$9A
@@ -45,10 +43,8 @@ __local_f22__l24	EQU	$A0
 __local_f22__l26	EQU	$A1
 __local_f22__l25	EQU	$A5
 __local_f15__l19	EQU	$A9
-__local_mix__0	EQU	$AD
 __local_mix__1	EQU	$AE
 __local_mix__2	EQU	$AF
-__local_mix__3	EQU	$B0
 
 ; @zp-link-meta-begin
 ; def f15 params=__zpabi_f15__p16,__zpabi_f15__p17_0,__zpabi_f15__p17_1,__zpabi_f15__pp18_0,__zpabi_f15__pp18_1 locals=__local_f15__p16,__local_f15__0,__local_f15__l19,__local_f15__2 indirect=false in_cycle=false param_regs=A,,,,
@@ -105,19 +101,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -579,25 +575,25 @@ f22:
    LSR
    LDA   __local_f22__7
    ROR
-   STA   __local_f22__5
+   PHA
    LDA   __local_f22__2
    ROR
-   STA   __local_f22__4
+   PHA
    LDA   __zpabi_f8__p9_0
    ROR
-   STA   __local_f22__1
+   PHA
    LDA   #$00
    ROR
    CLC
    ADC   __zpabi_f8__p9_0
    STA   __zpabi_f8__p9_0
-   LDA   __local_f22__1
+   PLA
    ADC   __local_f22__2
    STA   __local_f22__2
-   LDA   __local_f22__4
+   PLA
    ADC   __local_f22__7
    STA   __local_f22__1
-   LDA   __local_f22__5
+   PLA
    ADC   __local_f22__6
    STA   __local_f22__0
    LDA   __zpabi_f8__p9_0
@@ -626,12 +622,12 @@ f22:
    ORA   __local_f22__0
    BEQ   .if_else@4
    LDA   __local_f22__l24
-   STA   __local_f22__1
+   PHA
    LDA   __local_f22__i27
    AND   #$03
    ASL
    TAX
-   LDA   __local_f22__1
+   PLA
    STA   ga5,X
    LDA   #$00
    STA   ga5+1,X

@@ -665,11 +665,11 @@ main:
    JSR   asr32
    LDA   __local_main__1
    EOR   HARGS+5
-   STA   __local_main__m_0
+   PHA
    LDA   __local_main__m_1
    EOR   HARGS+6
    TAX
-   LDA   __local_main__m_0
+   PLA
    RTS
 
 __zp_init:

@@ -20,7 +20,6 @@ __local_main__l20	EQU	$88
 __local_f14__1	EQU	$89
 __local_f14__w19	EQU	$8A
 __local_f7__0	EQU	$8B
-__local_main__2	EQU	$8B
 __local_f7__1	EQU	$8C
 __local_main__3	EQU	$8C
 __local_f7__2	EQU	$8D
@@ -30,10 +29,8 @@ __local_f7__4	EQU	$8F
 __local_f7__5	EQU	$90
 __local_f7__6	EQU	$91
 __local_f7__7	EQU	$92
-__local_mix__0	EQU	$93
 __local_mix__1	EQU	$94
 __local_mix__2	EQU	$95
-__local_mix__3	EQU	$96
 
 ; @zp-link-meta-begin
 ; def f14 params=__zpabi_f14__p15 locals=__local_f14__0,__local_f14__1,__local_f14__w19 indirect=false in_cycle=false param_regs=A nz=true
@@ -79,19 +76,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -229,7 +226,7 @@ f7:
    LDA   __local_f7__7
    SEC
    SBC   __local_f7__3
-   STA   __local_f7__3
+   PHA
    LDA   __local_f7__6
    SBC   __local_f7__2
    STA   __local_f7__2
@@ -239,7 +236,7 @@ f7:
    LDA   __local_f7__4
    SBC   __local_f7__0
    STA   __local_f7__0
-   LDA   __local_f7__3
+   PLA
    ORA   __local_f7__2
    ORA   __local_f7__1
    ORA   __local_f7__0
@@ -262,11 +259,11 @@ f7:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   STA   __local_f7__0
+   PHA
    LDA   __local_f7__1
    EOR   __zpabi_f7__p10_0
    STA   __zpabi_mix__v_0
-   LDA   __local_f7__0
+   PLA
    EOR   __zpabi_f7__p10_1
    STA   __zpabi_mix__v_1
    LDA   #$00
@@ -415,7 +412,7 @@ main:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   STA   __local_main__2
+   PHA
    LDA   (gp6),Y
    STA   __zpabi_mix__v_0
    INY
@@ -425,7 +422,7 @@ main:
    CLC
    ADC   __zpabi_mix__v_0
    STA   __zpabi_mix__v_0
-   LDA   __local_main__2
+   PLA
    ADC   __zpabi_mix__v_1
    STA   __zpabi_mix__v_1
    BMI   .sx_neg@18

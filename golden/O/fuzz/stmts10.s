@@ -25,17 +25,14 @@ __local_main__7	EQU	$8D
 __local_f12__l17	EQU	$8E
 __local_f12__0	EQU	$8F
 __local_f12__1	EQU	$90
-__local_f12__2	EQU	$91
 __local_f12__3	EQU	$92
 __local_f12__4	EQU	$93
 __local_f12__5	EQU	$94
 __local_f12__6	EQU	$95
 __local_f12__l16	EQU	$96
 __local_f12__7	EQU	$97
-__local_mix__0	EQU	$98
 __local_mix__1	EQU	$99
 __local_mix__2	EQU	$9A
-__local_mix__3	EQU	$9B
 
 ; @zp-link-meta-begin
 ; def f12 params=__zpabi_f12__p13_0,__zpabi_f12__p13_1,__zpabi_f12__p14_0,__zpabi_f12__p14_1 locals=__local_f12__l17,__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3,__local_f12__4,__local_f12__5,__local_f12__6,__local_f12__l16,__local_f12__7 indirect=false in_cycle=false param_regs=A,X,,
@@ -91,19 +88,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -302,7 +299,7 @@ f12:
    LDA   #$FF
    STA   g3
    LDA   __local_f12__l16
-   STA   __local_f12__2
+   PHA
    LDA   __local_f12__7
    STA   __local_f12__1
    LDY   #$00
@@ -311,14 +308,14 @@ f12:
    INY
    LDA   (gp11),Y
    STA   __local_f12__0
-   LDA   __local_f12__2
+   PLA
    SEC
    SBC   __local_f12__l17
-   STA   __local_f12__l17
+   PHA
    LDA   __local_f12__1
    SBC   __local_f12__0
    TAX
-   LDA   __local_f12__l17
+   PLA
    RTS
 
 main:
@@ -373,7 +370,7 @@ main:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   STA   __local_main__2
+   PHA
    STA   __local_main__1
    AND   #$1F
    STA   __local_main__0
@@ -385,7 +382,7 @@ main:
    SBC   #$01
    LDA   __zpabi_mix__v_0
    SBC   #$00
-   LDA   __local_main__2
+   PLA
    SBC   #$00
    LDA   __local_main__1
    SBC   #$00
@@ -405,12 +402,12 @@ main:
 .lnot_true@9:
    LDA   #$01
 .lnot_end@10:
-   STA   __local_main__0
+   PHA
    LDA   #$00
    STA   __zpabi_f12__p14_0
    STA   __zpabi_f12__p14_1
    LDX   #$00
-   LDA   __local_main__0
+   PLA
    JSR   f12
    JMP   .if_end@1
 .if_else@2:

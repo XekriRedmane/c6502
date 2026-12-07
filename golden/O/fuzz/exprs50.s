@@ -19,7 +19,6 @@ __local_check__fail_0	EQU	$8E
 __local_check__0	EQU	$8F
 __local_check__1	EQU	$90
 __local_check__2	EQU	$91
-__local_check__4	EQU	$93
 __local_check__5	EQU	$94
 __local_check__6	EQU	$95
 __local_check__7	EQU	$96
@@ -102,7 +101,7 @@ check:
    LDA   #$FF
 .sx_done@3:
    STA   __local_check__5
-   STA   __local_check__4
+   PHA
    LDA   #$4A
    STA   HARGS
    LDA   #$6D
@@ -119,7 +118,7 @@ check:
    LDA   __zpabi_check__v4_3
    STA   HARGS+7
    JSR   udivmod32
-   LDA   __local_check__4
+   PLA
    CMP   HARGS+15
    BNE   .cmp_true@4
    LDA   __local_check__5
@@ -171,11 +170,11 @@ check:
 .if_end@1:
    LDA   __local_check__v0_0
    AND   __local_check__v0_0
-   STA   __local_check__1
+   PHA
    LDA   __local_check__v0_1
    AND   __local_check__v0_1
    STA   __local_check__0
-   LDA   __local_check__1
+   PLA
    CLC
    SBC   #$FF
    LDA   __local_check__0
@@ -209,14 +208,14 @@ check:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   __zpabi_check__v5_0
    CLC
    SBC   __zpabi_check__v4_0
    LDA   __zpabi_check__v5_1
    SBC   __zpabi_check__v4_1
-   LDA   __local_check__1
+   PLA
    SBC   __zpabi_check__v4_2
    LDA   __local_check__0
    SBC   __zpabi_check__v4_3
@@ -258,12 +257,12 @@ check:
 .if_end@3:
    LDA   #$07
    EOR   __zpabi_check__v1_0
-   STA   __local_check__6
+   PHA
    LDA   __zpabi_check__v2_0
    CMP   #$07
    LDA   __zpabi_check__v2_1
    SBC   #$00
-   LDA   __local_check__6
+   PLA
    ADC   #$00
    TAX
    LDA   __zpabi_check__v5_0

@@ -961,7 +961,7 @@ f0:
 .cmp_true@57:
    LDA   #$01
 .cmp_end@58:
-   STA   __local_f0__r_0
+   PHA
    LDA   __local_f0__3
    DEY
    STA   HARGS
@@ -978,7 +978,7 @@ f0:
    STA   __local_f0__r_1
    LDA   HARGS+7
    STA   __local_f0__r_2
-   LDA   __local_f0__r_0
+   PLA
    LDY   #$00
    STA   (__local_f0__6),Y
    LDA   __local_f0__r_1
@@ -1067,11 +1067,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 __zp_init:

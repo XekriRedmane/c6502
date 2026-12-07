@@ -5,7 +5,6 @@ DPTR	EQU	$24
 __zpabi_callee__b_0	EQU	$80
 __zpabi_callee__b_1	EQU	$81
 __local_main__1	EQU	$83
-__local_callee__a_0	EQU	$85
 
 ; @zp-link-meta-begin
 ; def callee params=__zpabi_callee__a_0,__zpabi_callee__a_1,__zpabi_callee__b_0,__zpabi_callee__b_1 locals=__local_callee__a_0,__local_callee__a_1 indirect=false in_cycle=false param_regs=A,X,,
@@ -26,11 +25,11 @@ callee:
 
    CLC
    ADC   __zpabi_callee__b_0
-   STA   __local_callee__a_0
+   PHA
    TXA
    ADC   __zpabi_callee__b_1
    TAX
-   LDA   __local_callee__a_0
+   PLA
    RTS
 
 target:

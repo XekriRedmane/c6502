@@ -27,7 +27,6 @@ __local_f0__1	EQU	$94
 __local_f0__2	EQU	$95
 __local_f0__3	EQU	$96
 __local_f1__p2	EQU	$97
-__local_f1__0	EQU	$98
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__0,__local_f0__l0,__local_f0__p0_0,__local_f0__p0_1,__local_f0__q,__local_f0__ps_1,__local_f0__1,__local_f0__2,__local_f0__3 indirect=false in_cycle=false param_regs=A,X,,,S,S
@@ -384,7 +383,7 @@ f1:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f1__0
+   PHA
    LDA   __zpabi_f1__p1_0
    ORA   #$01
    STA   HARGS+2
@@ -396,7 +395,7 @@ f1:
    STA   HARGS+1
    JSR   udivmod16
    LDX   HARGS+5
-   LDA   __local_f1__0
+   PLA
    ORA   HARGS+4
    RTS
 
@@ -520,12 +519,12 @@ f0:
    LSR
    LDA   #$00
    ROR
-   STA   __local_f0__0
+   PHA
    LDA   #$00
    SEC
    SBC   __local_f0__l0
    STA   __local_f0__l0
-   LDA   __local_f0__0
+   PLA
    SBC   __local_f0__q
    STA   __local_f0__0
    LDX   #$03
@@ -586,17 +585,17 @@ main:
    JSR   asr32
    LDA   __local_main__5
    EOR   g0
-   STA   __local_main__0
+   PHA
    LDA   __local_main__4
    EOR   g0+1
    STA   __local_main__1
-   LDA   __local_main__0
+   PLA
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__1
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 __zp_init:

@@ -17,14 +17,11 @@ MONITOR_GBAS	EQU	$26
 BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
-__local_enter_combat_state__pos	EQU	$80
 __local_handle_mob_encounter__courage	EQU	$80
 __local_process_entity_script__0	EQU	$80
 __local_select_combat_target__0	EQU	$80
 __zpabi_modify_char_stats__amount_0	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
-__local_get_entity_threat__0	EQU	$81
-__local_handle_mob_encounter__0	EQU	$81
 __local_init_attack_display__1	EQU	$81
 __local_map_value_to_string__verb	EQU	$81
 __local_pick_random_member__n	EQU	$81
@@ -47,7 +44,6 @@ __local_find_attack_target__1	EQU	$89
 __local_check_adjacent_threats__pos	EQU	$8A
 __local_resolve_attack__m	EQU	$8A
 __local_resolve_attack__0	EQU	$8B
-__local_player_attack__0	EQU	$8C
 __local_player_attack__1	EQU	$8D
 __local_sum_hostile_at_pos__0	EQU	$8D
 __local_check_hostile__other	EQU	$8E
@@ -57,7 +53,6 @@ __local_find_mob_at_same_pos__1	EQU	$8F
 __local_player_attack__target	EQU	$8F
 __local_find_mob_at_same_pos__2	EQU	$90
 __local_player_attack__3	EQU	$90
-__local_calc_combat_strength__0	EQU	$91
 __local_apply_damage__damage	EQU	$92
 __local_calc_combat_strength__1	EQU	$92
 __local_apply_damage__tune	EQU	$93
@@ -978,10 +973,10 @@ apply_damage:
    STX   __local_apply_damage__1
    TYA
    AND   #$1F
-   STA   __local_apply_damage__damage
+   PHA
    STA   DAMAGE_AMOUNT
    JSR   set_cursor_row21
-   LDA   __local_apply_damage__damage
+   PLA
    ORA   #$01
    TAX
    LDA   #$00
@@ -1175,9 +1170,9 @@ enter_combat_state:
    SUBROUTINE
 
    JSR   check_encounter
-   STA   __local_enter_combat_state__pos
+   PHA
    JSR   clear_restricted
-   LDA   __local_enter_combat_state__pos
+   PLA
    CMP   #$02
    BNE   .if_end@48
    JSR   set_restricted
@@ -1547,10 +1542,10 @@ calc_combat_strength:
    LDY   #$00
    LDA   (__local_calc_combat_strength__weapon),Y
    AND   #$0F
-   STA   __local_calc_combat_strength__0
+   PHA
    JSR   random_in_range
    STA   __local_calc_combat_strength__1
-   LDA   __local_calc_combat_strength__0
+   PLA
    JSR   random_in_range
    CLC
    ADC   __local_calc_combat_strength__1
@@ -1663,11 +1658,11 @@ player_attack:
    LDA   (__local_player_attack__target),Y
    STA   __local_player_attack__2
    AND   #$C0
-   STA   __local_player_attack__0
+   PHA
    LDA   __local_player_attack__2
    AND   #$1F
    STA   __local_player_attack__1
-   LDA   __local_player_attack__0
+   PLA
    CMP   #$C0
    BNE   .if_else@90
    LDA   __local_player_attack__1
@@ -1786,10 +1781,10 @@ get_entity_threat:
    BCC   .cond_else@114
    LDY   #$03
    LDA   (MOB_PTR),Y
-   STA   __local_get_entity_threat__0
+   PHA
    LDA   (ENTITY_PTR),Y
    TAX
-   LDA   __local_get_entity_threat__0
+   PLA
    JSR   manhattan_distance
    CMP   #$01
    BNE   .if_end@113
@@ -2177,10 +2172,10 @@ handle_mob_encounter:
    LDA   __local_handle_mob_encounter__courage
    CLC
    ADC   #$03
-   STA   __local_handle_mob_encounter__0
+   PHA
    JSR   step_prng
    STA   __local_handle_mob_encounter__courage
-   LDA   __local_handle_mob_encounter__0
+   PLA
    CMP   __local_handle_mob_encounter__courage
    BCS   .if_end@154
    JSR   auto_heal@run0
@@ -2271,10 +2266,10 @@ modify_char_stats:
    STA   STAT_SCALE
    LDY   #$0C
    LDA   (__local_modify_char_stats__rec),Y
-   STA   __local_modify_char_stats__levels
+   PHA
    AND   #$0F
    STA   __local_modify_char_stats__0
-   LDA   __local_modify_char_stats__levels
+   PLA
    LSR
    LSR
    LSR

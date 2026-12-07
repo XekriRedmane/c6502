@@ -36,7 +36,6 @@ __zpabi_fma__z_4	EQU	$94
 __zpabi_fma__z_5	EQU	$95
 __zpabi_fma__z_6	EQU	$96
 __zpabi_fma__z_7	EQU	$97
-__local_main__8	EQU	$A0
 __local_main__9	EQU	$A1
 __local_main__10	EQU	$A2
 __local_main__11	EQU	$A3
@@ -112,7 +111,7 @@ main:
    LDA   HARGS+22
    STA   __local_main__9
    LDA   HARGS+23
-   STA   __local_main__8
+   PHA
    LDA   #$C8
    STA   __zpabi_ldexp__x_0
    LDA   #$CA
@@ -134,7 +133,7 @@ main:
    LDA   #$00
    STA   __zpabi_ldexp__exp_1
    JSR   ldexp
-   LDA   __local_main__8
+   PLA
    CMP   #$44
    BNE   .jcmp_skip@0
    LDA   __local_main__9

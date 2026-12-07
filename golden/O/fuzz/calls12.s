@@ -220,12 +220,12 @@ rec:
    AND   #$0F
    CLC
    ADC   __local_rec__2
-   STA   __local_rec__0
+   PHA
    LDA   __local_rec__3
    ADC   #$00
    AND   #$03
    TAX
-   LDA   __local_rec__0
+   PLA
 
    ; epilogue
    PHA
@@ -389,7 +389,7 @@ f4:
    LDA   __local_f4__4
    CLC
    ADC   __local_f4__py
-   STA   __local_f4__0
+   PHA
    LDA   __local_f4__3
    ADC   #$00
    TAX
@@ -399,7 +399,7 @@ f4:
    LDA   __local_f4__1
    ADC   #$00
    STA   __local_f4__l0_3
-   LDA   __local_f4__0
+   PLA
    CLC
    ADC   #$07
    STA   __local_f4__l0_0

@@ -54,11 +54,11 @@ check:
    LDA   #$02
    SEC
    SBC   __local_check__v0
-   STA   __local_check__3
+   PHA
    LDA   #$00
    SBC   __local_check__9
    STA   __local_check__2
-   LDA   __local_check__3
+   PLA
    STA   __local_check__7
    LDA   __local_check__2
    STA   __local_check__3
@@ -150,7 +150,7 @@ check:
    STA   __local_check__fail_1
    SEC
    SBC   __zpabi_check__v3
-   STA   __local_check__3
+   PHA
    LDA   __zpabi_check__v3
    SBC   __local_check__6
    STA   __local_check__2
@@ -160,7 +160,7 @@ check:
    LDA   __local_check__5
    SBC   __local_check__4
    STA   __local_check__0
-   LDA   __local_check__3
+   PLA
    CMP   __zpabi_check__v4_0
    LDA   __local_check__2
    SBC   __zpabi_check__v4_1
@@ -245,13 +245,13 @@ check:
    LDA   #$FF
 .sx_done@19:
    AND   #$7F
-   STA   __local_check__0
+   PHA
    LDA   __local_check__1
    CLC
    SBC   __local_check__5
    LDA   #$00
    SBC   __local_check__4
-   LDA   __local_check__0
+   PLA
    SBC   __local_check__3
    LDA   #$00
    ROL
@@ -310,7 +310,7 @@ check:
    STA   HARGS+10
    STA   HARGS+11
    STA   HARGS+12
-   STA   __local_check__0
+   PHA
    JSR   check@run0
    LDA   #$00
    STA   HARGS+4
@@ -325,7 +325,7 @@ check:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDA   __local_check__0
+   PLA
    STA   HARGS+13
    ASL
    LDA   #$00

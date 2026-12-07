@@ -75,7 +75,6 @@ BUFF_LINE_LEN	EQU	$EC
 CURR_LINE	EQU	$ED
 PRINTER_CSW	EQU	$EE
 __local_dump_buffer_with_more__0	EQU	$F0
-__local_dump_buffer_with_more__end	EQU	$F1
 __local_dump_buffer_to_printer__x	EQU	$F3
 __local_dump_buffer_to_printer__1	EQU	$F4
 __local_dump_buffer_to_printer__2	EQU	$F5
@@ -434,9 +433,9 @@ dump_buffer_with_more:
    STA   CURR_LINE
 .if_end@11:
    LDA   BUFF_END
-   STA   __local_dump_buffer_with_more__end
+   PHA
    JSR   dump_buffer_line
-   LDA   __local_dump_buffer_with_more__end
+   PLA
    CMP   WNDWDTH
    BEQ   .if_end@12
    LDA   #$8D
@@ -447,14 +446,14 @@ dump_buffer_with_more:
    LSR
    BCC   .if_end@13
    LDA   CSW
-   STA   __local_dump_buffer_with_more__end
+   PHA
    LDA   CSW+1
    STA   __local_dump_buffer_with_more__0
    JSR   dump_buffer_to_printer@run0
    LDA   #$8D
    JSR   COUT
    JSR   dump_buffer_to_printer@run1
-   LDA   __local_dump_buffer_with_more__end
+   PLA
    STA   CSW
    LDA   __local_dump_buffer_with_more__0
    STA   CSW+1

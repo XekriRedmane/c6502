@@ -809,7 +809,7 @@ scene_setup:
    JSR   random_in_range
    CLC
    ADC   __local_scene_setup__1
-   STA   __local_scene_setup__1
+   PHA
    LDA   __local_scene_setup__3
    SEC
    SBC   __local_scene_setup__2
@@ -819,7 +819,7 @@ scene_setup:
    CLC
    ADC   __local_scene_setup__2
    TAX
-   LDA   __local_scene_setup__1
+   PLA
    JSR   colrow_to_pos
    LDY   #$03
    STA   (MOB_PTR),Y

@@ -35,7 +35,6 @@ __local_main__i_1	EQU	$9D
 __local_main__i_0	EQU	$9E
 __local_main__sum_1	EQU	$9F
 __local_main__sum_0	EQU	$A0
-__local_my_function__0	EQU	$A1
 __local_my_function__1	EQU	$A2
 
 ; @zp-link-meta-begin
@@ -54,18 +53,18 @@ my_function:
    LDA   __zpabi_my_function__x_0
    CLC
    ADC   __zpabi_my_function__y_0
-   STA   __local_my_function__0
+   PHA
    LDA   __zpabi_my_function__x_1
    ADC   __zpabi_my_function__y_1
    STA   __local_my_function__1
-   LDA   __local_my_function__0
+   PLA
    CLC
    ADC   __zpabi_my_function__z_0
-   STA   __local_my_function__0
+   PHA
    LDA   __local_my_function__1
    ADC   __zpabi_my_function__z_1
    TAX
-   LDA   __local_my_function__0
+   PLA
    RTS
 
 main:

@@ -48,7 +48,6 @@ __local_create_struct__1	EQU	$8F
 __local_check_struct__2	EQU	$90
 __local_create_struct__i_1	EQU	$90
 __local_check_struct__3	EQU	$91
-__local_create_struct__i_0	EQU	$91
 __local_check_struct__4	EQU	$92
 __local_check_struct__5	EQU	$93
 __local_check_struct__6	EQU	$94
@@ -83,7 +82,7 @@ __local_check_struct__8	EQU	$97
 create_struct:
    SUBROUTINE
 
-   STA   __local_create_struct__i_0
+   PHA
    STX   __local_create_struct__i_1
    LDA   #$0C
    STA   __zpabi_malloc__size_0
@@ -96,7 +95,7 @@ create_struct:
    STX   __local_create_struct__1
    STA   DPTR
    STX   DPTR+1
-   LDA   __local_create_struct__i_0
+   PLA
    LDY   #$00
    STA   (__local_create_struct__0),Y
    LDA   __local_create_struct__i_1
@@ -307,7 +306,7 @@ check_struct:
    BNE   .tail@0
    INY
    LDA   (__local_check_struct__ptr),Y
-   STA   __local_check_struct__0
+   PHA
    INY
    LDA   (__local_check_struct__ptr),Y
    TAX
@@ -315,7 +314,7 @@ check_struct:
    STA   __zpabi_strcmp__s2_0
    LDA   __zpabi_check_struct__expected_s_1
    STA   __zpabi_strcmp__s2_1
-   LDA   __local_check_struct__0
+   PLA
    JSR   strcmp
    STX   __local_check_struct__0
    ORA   __local_check_struct__0

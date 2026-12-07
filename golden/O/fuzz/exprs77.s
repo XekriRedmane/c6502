@@ -50,7 +50,7 @@ check:
    STA   __local_check__fail_1
    LDA   v4
    ORA   v5
-   STA   __local_check__r_2
+   PHA
    LDA   v4+1
    ORA   v5+1
    STA   __local_check__r_3
@@ -60,7 +60,7 @@ check:
    LDA   v4+3
    ORA   __local_check__fail_1
    STA   __local_check__fail_1
-   LDA   __local_check__r_2
+   PLA
    CLC
    SBC   v1
    LDA   __local_check__r_3

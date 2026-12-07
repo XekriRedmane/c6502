@@ -44,7 +44,7 @@ check:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   STA   __local_check__fail_0
+   PHA
    LDA   v2
    CLC
    SBC   v5
@@ -57,7 +57,7 @@ check:
    LDA   #$00
    ROL
    STA   __local_check__fail_1
-   LDA   __local_check__fail_0
+   PLA
    SEC
    SBC   __local_check__fail_1
    STA   __local_check__r_1

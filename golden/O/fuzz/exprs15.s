@@ -201,10 +201,10 @@ check:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   STA   __local_check__0
+   PHA
    CMP   #$01
    SBC   #$00
-   LDA   __local_check__0
+   PLA
    SBC   #$00
    BVC   .cmp_novf@20
    EOR   #$80
@@ -225,7 +225,7 @@ check:
    LDA   __zpabi_check__v4_0
    CLC
    ADC   __zpabi_check__v2
-   STA   __local_check__2
+   PHA
    LDA   __zpabi_check__v4_1
    ADC   __local_check__6
    STA   __local_check__1
@@ -238,7 +238,7 @@ check:
    LDA   #$00
    ROL
    STA   __local_check__0
-   LDA   __local_check__2
+   PLA
    CMP   __local_check__0
    LDA   __local_check__1
    SBC   #$00

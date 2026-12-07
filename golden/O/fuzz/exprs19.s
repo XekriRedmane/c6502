@@ -117,7 +117,7 @@ check:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   __local_check__r_2
+   PHA
    STA   __local_check__r_3
    LDA   v3
    SEC
@@ -126,7 +126,7 @@ check:
    LDA   v3+1
    SBC   v2+1
    STA   __local_check__r_1
-   LDA   __local_check__r_2
+   PLA
    SBC   v2+2
    STA   __local_check__r_2
    LDA   __local_check__r_3
@@ -304,7 +304,7 @@ check:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   STA   __local_check__r_2
+   PHA
    AND   #$7F
    STA   __local_check__r_3
    LDA   v3
@@ -314,7 +314,7 @@ check:
    LDA   v3+1
    SBC   v2+1
    STA   __local_check__r_1
-   LDA   __local_check__r_2
+   PLA
    SBC   v2+2
    STA   __local_check__r_2
    LDA   __local_check__r_3

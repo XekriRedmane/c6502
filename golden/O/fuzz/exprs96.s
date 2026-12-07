@@ -301,14 +301,14 @@ check:
    BPL   .sx_done@18
    LDA   #$FF
 .sx_done@18:
-   STA   __local_check__5
+   PHA
    STA   __local_check__4
    LDA   __zpabi_check__v5_0
    EOR   #$26
    STA   __local_check__3
    LDA   __zpabi_check__v5_1
    EOR   #$7E
-   STA   __local_check__2
+   PHA
    LDA   __zpabi_check__v5_2
    EOR   #$DC
    STA   __local_check__1
@@ -318,9 +318,9 @@ check:
    LDA   __local_check__7
    ORA   __local_check__3
    STA   HARGS+8
-   LDA   __local_check__2
+   PLA
    STA   HARGS+9
-   LDA   __local_check__5
+   PLA
    ORA   __local_check__1
    STA   HARGS+10
    LDA   __local_check__4
@@ -363,7 +363,7 @@ check:
    LDA   __zpabi_check__v0_0
    SEC
    SBC   #$FF
-   STA   __local_check__4
+   PHA
    LDA   __zpabi_check__v0_1
    SBC   #$00
    STA   __local_check__3
@@ -377,7 +377,7 @@ check:
    SBC   #$00
    AND   #$03
    STA   __local_check__0
-   LDA   __local_check__4
+   PLA
    ORA   __local_check__3
    ORA   __local_check__2
    ORA   __local_check__1
@@ -411,7 +411,7 @@ check:
 .sx_done@24:
    LDX   __local_check__3
    STX   __local_check__v2
-   STA   __local_check__7
+   PHA
    STA   __local_check__6
    AND   #$03
    STA   __local_check__5
@@ -433,7 +433,7 @@ check:
    LDA   #$00
    EOR   __local_check__3
    STA   __local_check__3
-   LDA   __local_check__7
+   PLA
    EOR   __local_check__2
    STA   __local_check__2
    LDA   __local_check__6
@@ -462,7 +462,7 @@ check:
    BPL   .sx_done@26
    LDA   #$FF
 .sx_done@26:
-   STA   __local_check__2
+   PHA
    STA   __local_check__1
    AND   #$03
    STA   __local_check__0
@@ -473,7 +473,7 @@ check:
    LDA   #$00
    ADC   __zpabi_check__v1_1
    STA   __local_check__3
-   LDA   __local_check__2
+   PLA
    ADC   __zpabi_check__v1_2
    STA   __local_check__2
    LDA   __local_check__1

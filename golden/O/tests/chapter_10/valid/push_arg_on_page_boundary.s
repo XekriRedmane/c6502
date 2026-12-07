@@ -14,7 +14,6 @@ __zpabi_foo__f_0	EQU	$88
 __zpabi_foo__f_1	EQU	$89
 __zpabi_foo__g_0	EQU	$8A
 __zpabi_foo__g_1	EQU	$8B
-__local_foo__0	EQU	$8D
 
 ; @zp-link-meta-begin
 ; def foo params=__zpabi_foo__a_0,__zpabi_foo__a_1,__zpabi_foo__b_0,__zpabi_foo__b_1,__zpabi_foo__c_0,__zpabi_foo__c_1,__zpabi_foo__d_0,__zpabi_foo__d_1,__zpabi_foo__e_0,__zpabi_foo__e_1,__zpabi_foo__f_0,__zpabi_foo__f_1,__zpabi_foo__g_0,__zpabi_foo__g_1 locals=__local_foo__0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,,
@@ -31,11 +30,11 @@ foo:
    LDA   __zpabi_foo__g_0
    CLC
    ADC   #$01
-   STA   __local_foo__0
+   PHA
    LDA   __zpabi_foo__g_1
    ADC   #$00
    TAX
-   LDA   __local_foo__0
+   PLA
    RTS
 
 main:

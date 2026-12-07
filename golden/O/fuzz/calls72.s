@@ -26,7 +26,6 @@ __local_main__8	EQU	$88
 __local_sfwd__k	EQU	$8B
 __local_ssum__t_1	EQU	$8C
 __local_ssum__t_0	EQU	$8D
-__local_ssum__0	EQU	$8E
 __local_ssum__1	EQU	$8F
 __local_ssum__2	EQU	$90
 __local_ssum__s_0	EQU	$91
@@ -73,11 +72,11 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   PHA
    LDA   __local_ssum__t_1
    ROL
    STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PLA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
@@ -915,13 +914,13 @@ main:
 .sx_neg@44:
    LDA   #$FF
 .sx_done@45:
-   STA   __local_main__1
+   PHA
    LDA   g0
    ORA   #$02
    STA   HARGS+4
    LDA   g0+1
    STA   HARGS+5
-   LDA   __local_main__1
+   PLA
    STA   HARGS+6
    STA   HARGS+7
    LDX   #$03
@@ -988,13 +987,13 @@ main:
    BPL   .sx_done@50
    LDA   #$FF
 .sx_done@50:
-   STA   __local_main__1
+   PHA
    STA   __local_main__0
    LDA   __local_main__3
    CMP   __local_main__4
    LDA   #$00
    SBC   __local_main__5
-   LDA   __local_main__1
+   PLA
    SBC   __local_main__6
    LDA   __local_main__0
    SBC   __local_main__7
@@ -1008,7 +1007,7 @@ main:
 .sx_neg@51:
    LDA   #$FF
 .sx_done@52:
-   STA   __local_main__5
+   PHA
    STA   __local_main__4
    LDA   g0
    EOR   g1
@@ -1016,7 +1015,7 @@ main:
    LDA   g0+1
    EOR   g1+1
    STA   __local_main__6
-   LDA   __local_main__5
+   PLA
    EOR   g1+2
    STA   __local_main__5
    LDA   __local_main__4
@@ -1064,11 +1063,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 main@run0:

@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_main__1	EQU	$81
 
 ; @zp-link-meta-begin
@@ -21,11 +20,11 @@ main:
    STA   y+1
    LDA   x
    ASL
-   STA   __local_main__0
+   PHA
    LDA   x+1
    ROL
    STA   __local_main__1
-   LDA   __local_main__0
+   PLA
    ORA   #$01
    STA   x
    LDA   __local_main__1
@@ -42,11 +41,11 @@ main:
    LDA   y
    AND   #$FB
    EOR   #$0C
-   STA   __local_main__1
+   PHA
    LDA   y+1
    ASL
    ROR   y+1
-   LDA   __local_main__1
+   PLA
    ROR
    STA   y
    LDA   y+1

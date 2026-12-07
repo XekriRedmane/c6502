@@ -17,7 +17,6 @@ __local_main__2	EQU	$88
 __local_main__3	EQU	$89
 __local_f20__4	EQU	$8A
 __local_main__4	EQU	$8A
-__local_f20__5	EQU	$8B
 __local_main__l26	EQU	$8B
 __local_f8__0	EQU	$8F
 __local_f8__1	EQU	$90
@@ -29,10 +28,8 @@ __local_f8__4	EQU	$93
 __local_f8__5	EQU	$94
 __local_f8__6	EQU	$95
 __local_f8__7	EQU	$96
-__local_mix__0	EQU	$98
 __local_mix__1	EQU	$99
 __local_mix__2	EQU	$9A
-__local_mix__3	EQU	$9B
 
 ; @zp-link-meta-begin
 ; def f14 params= locals=__local_f14__0,__local_f14__1,__local_f14__2,__local_f14__3,__local_f14__4,__local_f14__5 indirect=false in_cycle=false
@@ -91,19 +88,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -272,7 +269,7 @@ f8:
    STA   @2.s12+5
    LDA   g2
    ASL
-   STA   __local_f8__4
+   PHA
    LDA   g2+1
    ROL
    STA   __local_f8__5
@@ -282,10 +279,10 @@ f8:
    LDA   g2+3
    ROL
    STA   __local_f8__7
-   LDA   __local_f8__4
+   PLA
    CLC
    ADC   g2
-   STA   __local_f8__3
+   PHA
    LDA   __local_f8__5
    ADC   g2+1
    STA   __local_f8__2
@@ -299,7 +296,7 @@ f8:
    LDX   __local_f8__1
    STX   g2+2
    STA   g2+3
-   LDA   __local_f8__3
+   PLA
    STA   g2
    STA   ga4+2
    LDA   #$FF
@@ -406,7 +403,7 @@ f20:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   STA   __local_f20__5
+   PHA
    STA   __local_f20__4
    JSR   fin2@run0
    STA   __local_f20__0
@@ -417,7 +414,7 @@ f20:
    TXA
    ADC   __zpabi_mix__v_1
    STA   __zpabi_mix__v_1
-   LDA   __local_f20__5
+   PLA
    ADC   __zpabi_mix__v_2
    STA   __zpabi_mix__v_2
    LDA   __local_f20__4

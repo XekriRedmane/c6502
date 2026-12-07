@@ -24,14 +24,12 @@ __zpabi_f0__p3_2	EQU	$86
 __zpabi_f2__p1_2	EQU	$86
 __zpabi_f0__p3_3	EQU	$87
 __zpabi_f2__p1_3	EQU	$87
-__local_main__0	EQU	$88
 __zpabi_f4__p1_0	EQU	$88
 __zpabi_f4__p1_1	EQU	$89
 __local_main__2	EQU	$8A
 __zpabi_f4__p1_2	EQU	$8A
 __local_main__3	EQU	$8B
 __zpabi_f4__p1_3	EQU	$8B
-__local_main__4	EQU	$8C
 __zpabi_f4__p2_0	EQU	$8C
 __zpabi_f4__p2_1	EQU	$8D
 __local_f2__0	EQU	$8E
@@ -180,7 +178,7 @@ f4:
 f3:
    SUBROUTINE
 
-   STA   __local_f3__p0
+   PHA
    LDA   g0
    AND   g0
    STA   HARGS
@@ -193,7 +191,7 @@ f3:
    LDA   g0+3
    AND   g0+3
    STA   HARGS+3
-   LDA   __local_f3__p0
+   PLA
    ORA   #$01
    STA   HARGS+4
    LDA   #$00
@@ -729,14 +727,14 @@ f0:
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
-   STA   __local_f0__l0_2
+   PHA
    STA   __local_f0__l0_3
    STA   __local_f0__0
    LDA   __local_f0__p0
    SEC
    SBC   __zpabi_f0__p1_0
    STA   __local_f0__l0_0
-   LDA   __local_f0__l0_2
+   PLA
    SBC   __zpabi_f0__p1_1
    STA   __local_f0__l0_2
    LDA   __local_f0__l0_3
@@ -782,14 +780,14 @@ main:
    DC.B  $48, $45, $4C, $4C, $4F, $00
    LDA   #$00
    ROL
-   STA   __local_main__4
+   PHA
    LDA   g0
    EOR   g1
    STA   __local_main__3
    LDA   g0+1
    EOR   g1+1
    STA   __local_main__2
-   LDA   __local_main__4
+   PLA
    EOR   __local_main__3
    STA   __local_main__3
    LDA   #$00
@@ -810,11 +808,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 __zp_init:

@@ -6,7 +6,6 @@ __local_main__0	EQU	$80
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
-__local_main__4	EQU	$84
 __local_main__7	EQU	$87
 
 ; @zp-link-meta-begin
@@ -212,7 +211,7 @@ main:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   STA   __local_main__4
+   PHA
    SEC
    LDA   #$00
    SBC   ninety_six
@@ -226,7 +225,7 @@ main:
    LDA   #$00
    SBC   ninety_six+3
    STA   __local_main__0
-   LDA   __local_main__4
+   PLA
    CMP   __local_main__0
    BNE   .jcmp_skip@8
    CMP   __local_main__1

@@ -225,13 +225,13 @@ f2:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   STA   __local_f2__l0
+   PHA
    STA   __local_f2__r_2
    LDA   __local_f2__0
    CMP   g1
    LDA   #$00
    SBC   g1+1
-   LDA   __local_f2__l0
+   PLA
    SBC   g1+2
    LDA   __local_f2__r_2
    SBC   g1+3
@@ -279,7 +279,7 @@ f2:
    STA   HARGS
    JSR   udivmod8
    LDA   HARGS+3
-   STA   __local_f2__r_0
+   PHA
    LDY   #$00
    LDA   (__zpabi_f2__pp_0),Y
    ORA   #$01
@@ -296,7 +296,7 @@ f2:
    STA   __zpabi_f3__p1_0
    LDA   #$80
    STA   __zpabi_f3__p1_1
-   LDA   __local_f2__r_0
+   PLA
    LDX   #$00
    JSR   f3
    DC.B  $48, $45, $4C, $4C, $4F, $00
@@ -360,7 +360,7 @@ f1:
    BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
-   STA   __local_f1__r_2
+   PHA
    STA   __local_f1__r_3
    LDA   g1
    AND   #$07
@@ -380,7 +380,7 @@ f1:
    LDA   #$00
    AND   HARGS+6
    STA   __local_f1__r_0
-   LDA   __local_f1__r_2
+   PLA
    AND   HARGS+7
    STA   __local_f1__r_2
    LDA   __local_f1__r_3
@@ -466,7 +466,7 @@ f1:
    SBC   __local_f1__p1
    LDA   #$00
    ROL
-   STA   __local_f1__l0_1
+   PHA
    LDA   __local_f1__p1
    ASL
    ASL
@@ -478,7 +478,7 @@ f1:
    STA   __zpabi_f3__p1_0
    LDA   #$00
    STA   __zpabi_f3__p1_1
-   LDA   __local_f1__l0_1
+   PLA
    LDX   #$00
    JSR   f3
    DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
@@ -505,12 +505,12 @@ f1:
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
-   STA   __local_f1__r_5
+   PHA
    LDA   g2
    SEC
    SBC   #$E8
    STA   __local_f1__l0_1
-   LDA   __local_f1__r_5
+   PLA
    SBC   #$03
    STA   __local_f1__l0_3
    LDA   __local_f1__l0_0
@@ -557,12 +557,12 @@ f1:
    ROL
    ASL   __local_f1__l0_3
    ROL
-   STA   __local_f1__l0_1
+   PHA
    LDA   __local_f1__l0_3
    SEC
    SBC   g1
    STA   __local_f1__r_5
-   LDA   __local_f1__l0_1
+   PLA
    SBC   g1+1
    STA   __local_f1__l0_3
    LDA   g0
@@ -633,7 +633,7 @@ f0:
    STA   __local_f0__6
    LDA   __local_f0__4
    ADC   __local_f0__0
-   STA   __local_f0__5
+   PHA
    STA   __local_f0__box2+1
    LDA   __local_f0__6
    STA   __local_f0__box2
@@ -662,14 +662,14 @@ f0:
    LDA   __local_f0__6
    EOR   __local_f0__1
    STA   __local_f0__1
-   LDA   __local_f0__5
+   PLA
    EOR   __local_f0__0
-   STA   __local_f0__0
+   PHA
    LDA   __local_f0__1
    CLC
    ADC   __local_f0__box2
    STA   __local_f0__3
-   LDA   __local_f0__0
+   PLA
    ADC   __local_f0__box2+1
    STA   __local_f0__2
    BMI   .sx_neg@32
@@ -821,11 +821,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 g1:

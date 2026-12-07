@@ -40,7 +40,6 @@ __local_main__4	EQU	$97
 __local_main__5	EQU	$98
 __local_main__6	EQU	$99
 __local_main__7	EQU	$9A
-__local_main__8	EQU	$9B
 __local_main__m	EQU	$9C
 __local_f0__compound_literal_2	EQU	$A1
 __local_f0__compound_literal_0	EQU	$A3
@@ -63,7 +62,6 @@ __local_f2__1	EQU	$B8
 __local_f2__2	EQU	$B9
 __local_f2__3	EQU	$BA
 __local_f2__4	EQU	$BB
-__local_f2__5	EQU	$BC
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p0_4,__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__compound_literal_2,__local_f0__compound_literal_1,__local_f0__compound_literal_0,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__11,__local_f0__12,__local_f0__13,__local_f0__14,__local_f0__box2,__local_f0__16 indirect=false in_cycle=false param_regs=A,X,,,,,,,S,S
@@ -169,7 +167,7 @@ f2:
    SEC
    LDA   #$00
    SBC   __zpabi_f2__p1_0
-   STA   __local_f2__p2_1
+   PHA
    LDA   #$FF
    STA   HARGS+2
    LDA   #$00
@@ -179,11 +177,11 @@ f2:
    STA   __zpabi_f4__p1_0
    LDA   HARGS+7
    STA   __zpabi_f4__p1_1
-   LDA   __local_f2__p2_1
+   PLA
    JSR   f4
    DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
    LDA   g0
-   STA   __local_f2__5
+   PHA
    LDA   g0+1
    STA   __local_f2__4
    LDA   g0+2
@@ -202,7 +200,7 @@ f2:
    LDA   __zpabi_f2__p3_3
    STA   HARGS+3
    JSR   asl32
-   LDA   __local_f2__5
+   PLA
    CMP   HARGS+5
    LDA   __local_f2__4
    SBC   HARGS+6
@@ -232,7 +230,7 @@ f0:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   STA   __local_f0__compound_literal_0
+   PHA
    STA   __zpabi_f2__p1_0
    AND   #$03
    STA   __local_f0__compound_literal_2
@@ -240,7 +238,7 @@ f0:
    CMP   HARGS+9
    LDA   #$00
    SBC   HARGS+10
-   LDA   __local_f0__compound_literal_0
+   PLA
    SBC   HARGS+11
    LDA   __zpabi_f2__p1_0
    SBC   HARGS+12
@@ -271,7 +269,7 @@ f0:
    LDA   __local_f0__compound_literal_0
    CLC
    ADC   __zpabi_f2__p1_0
-   STA   __local_f0__0
+   PHA
    LDA   #$00
    ADC   __local_f0__compound_literal_2
    STA   __local_f0__compound_literal_0
@@ -285,7 +283,7 @@ f0:
    DC.B  $C1, $FF, $00
    STA   __zpabi_f2__p1_0
    STX   __local_f0__compound_literal_2
-   LDA   __local_f0__0
+   PLA
    EOR   __zpabi_f2__p1_0
    STA   __local_f0__12
    LDA   __local_f0__compound_literal_0
@@ -559,7 +557,7 @@ main:
    LDA   __local_main__4
    CLC
    ADC   __local_main__3
-   STA   __local_main__8
+   PHA
    LDA   #$00
    ADC   __local_main__2
    STA   __local_main__7
@@ -572,7 +570,7 @@ main:
    LDA   g0
    EOR   g1
    STA   __local_main__3
-   LDA   __local_main__8
+   PLA
    EOR   __local_main__3
    STA   __local_main__3
    LDA   __local_main__7
@@ -593,11 +591,11 @@ main:
    JSR   asr32
    LDA   __local_main__3
    EOR   HARGS+5
-   STA   __local_main__0
+   PHA
    LDA   __local_main__2
    EOR   HARGS+6
    TAX
-   LDA   __local_main__0
+   PLA
    RTS
 
 g0:

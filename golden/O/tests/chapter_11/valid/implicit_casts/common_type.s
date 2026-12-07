@@ -51,7 +51,7 @@ addition:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_addition__5
+   PHA
    STA   __local_addition__4
    STA   __local_addition__3
    STA   __local_addition__2
@@ -64,7 +64,7 @@ addition:
    LDA   i+1
    ADC   l+1
    STA   __local_addition__6
-   LDA   __local_addition__5
+   PLA
    ADC   l+2
    STA   __local_addition__5
    LDA   __local_addition__4

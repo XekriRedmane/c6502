@@ -833,12 +833,12 @@ ai_choose_target:
    LDY   #$06
    LDA   (ENTITY_PTR),Y
    AND   #$3F
-   STA   __local_ai_choose_target__best_strength
+   PHA
    DEY
    LDA   (ENTITY_PTR),Y
    AND   #$1F
    STA   __local_ai_choose_target__mode
-   LDA   __local_ai_choose_target__best_strength
+   PLA
    CMP   __local_ai_choose_target__mode
    BCC   .if_else@39
    JSR   find_nearest_event
@@ -859,10 +859,10 @@ ai_choose_target:
    BCC   .if_end@42
    LDY   #$03
    LDA   (MOB_PTR),Y
-   STA   __local_ai_choose_target__mode
+   PHA
    LDA   (ENTITY_PTR),Y
    TAX
-   LDA   __local_ai_choose_target__mode
+   PLA
    JSR   manhattan_distance
    CMP   AI_TARGET_COL
    BCS   .if_end@43

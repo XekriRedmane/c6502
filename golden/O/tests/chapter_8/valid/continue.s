@@ -3,7 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
-__local_main__1	EQU	$81
 __local_main__i_1	EQU	$82
 __local_main__i_0	EQU	$83
 __local_main__sum_1	EQU	$84
@@ -54,12 +53,12 @@ main:
    LDA   __local_main__i_0
    CLC
    ADC   #$01
-   STA   __local_main__1
+   PHA
    LDA   __local_main__i_1
    ADC   #$00
    STA   __local_main__0
    LDX   __local_main__i_0
-   LDA   __local_main__1
+   PLA
    STA   __local_main__i_0
    LDY   __local_main__i_1
    LDA   __local_main__0

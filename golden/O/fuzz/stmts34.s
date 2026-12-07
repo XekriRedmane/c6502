@@ -14,10 +14,8 @@ __local_f8__2	EQU	$8A
 __local_f8__3	EQU	$8B
 __local_f8__l10	EQU	$8C
 __local_f8__4	EQU	$8D
-__local_mix__0	EQU	$8E
 __local_mix__1	EQU	$8F
 __local_mix__2	EQU	$90
-__local_mix__3	EQU	$91
 
 ; @zp-link-meta-begin
 ; def f8 params=__zpabi_f8__pp9_0,__zpabi_f8__pp9_1 locals=__local_f8__0,__local_f8__1,__local_f8__2,__local_f8__3,__local_f8__l10,__local_f8__4 indirect=false in_cycle=false param_regs=A,X
@@ -64,19 +62,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -245,7 +243,7 @@ f8:
    ORA   __zpabi_mix__v_0
    BEQ   .if_end@2
    LDA   __local_f8__l10
-   STA   __local_f8__2
+   PHA
    LDX   __local_f8__4
    CLC
    ADC   #$01
@@ -257,7 +255,7 @@ f8:
    STA   __local_f8__l10
    LDA   __zpabi_mix__v_0
    STA   __local_f8__4
-   LDA   __local_f8__2
+   PLA
    SEC
    SBC   #$80
    BCS   .carry_inc@1

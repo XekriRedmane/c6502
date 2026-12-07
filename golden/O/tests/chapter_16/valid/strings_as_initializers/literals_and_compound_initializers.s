@@ -3,7 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
-__local_main__1	EQU	$81
 __local_main__j_1	EQU	$82
 __local_main__j_0	EQU	$83
 __local_main__2	EQU	$84
@@ -77,14 +76,14 @@ main:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   STA   __local_main__1
+   PHA
    LDA   __local_main__3
    CLC
    ADC   __local_main__2
    TAX
    LDA   str@0,X
    STA   __local_main__0
-   LDA   __local_main__1
+   PLA
    BNE   .jcmp_skip@4
    LDA   __local_main__j_1
    CMP   __local_main__0
@@ -143,12 +142,12 @@ main:
    BPL   .loop@3_break
    LDY   __local_main__j_0
    LDA   (__local_main__2),Y
-   STA   __local_main__1
+   PHA
    TYA
    CLC
    ADC   __local_main__i_0
    TAX
-   LDA   __local_main__1
+   PLA
    CMP   str@1,X
    BEQ   .if_end@1
    LDX   #$00

@@ -62,7 +62,7 @@ test_copy_to_pointer:
    SUBROUTINE
 
    LDA   #$EC
-   STA   __local_test_copy_to_pointer__y_0
+   PHA
    LDA   #$FF
    STA   __local_test_copy_to_pointer__y_1
    LDY   #$FF
@@ -79,7 +79,7 @@ test_copy_to_pointer:
    STX   __local_test_copy_to_pointer__1
    STA   DPTR
    STX   DPTR+1
-   LDA   __local_test_copy_to_pointer__y_0
+   PLA
    LDY   #$00
    STA   (__local_test_copy_to_pointer__0),Y
    LDA   __local_test_copy_to_pointer__y_1

@@ -22,7 +22,6 @@ __local_text_renderer__stream_1	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_display_message__msg_0	EQU	$81
-__local_text_renderer__stream_0	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_display_message__msg_1	EQU	$82
@@ -609,11 +608,11 @@ text_renderer:
    LDA   #$03
    JSR   tune_player
    LDA   TEXT_STREAM_PTR
-   STA   __local_text_renderer__stream_0
+   PHA
    LDA   TEXT_STREAM_PTR+1
    STA   __local_text_renderer__stream_1
    JSR   display_status_bar
-   LDA   __local_text_renderer__stream_0
+   PLA
    STA   TEXT_STREAM_PTR
    LDA   __local_text_renderer__stream_1
    STA   TEXT_STREAM_PTR+1

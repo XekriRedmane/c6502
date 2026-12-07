@@ -45,14 +45,14 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_check__0
+   PHA
    STA   __local_check__fail_0
    STA   __local_check__fail_1
    TYA
    CLC
    ADC   __zpabi_check__v0_0
    STA   __local_check__3
-   LDA   __local_check__0
+   PLA
    ADC   __zpabi_check__v0_1
    STA   __local_check__2
    LDA   __local_check__fail_0

@@ -295,7 +295,7 @@ check:
 .if_end@7:
    LDA   __zpabi_check__v1_0
    EOR   #$FF
-   STA   __local_check__3
+   PHA
    LDA   __zpabi_check__v1_1
    EOR   #$FF
    STA   __local_check__2
@@ -305,7 +305,7 @@ check:
    LDA   __zpabi_check__v1_3
    EOR   #$FF
    STA   __local_check__0
-   LDA   __local_check__3
+   PLA
    ORA   __local_check__2
    ORA   __local_check__1
    ORA   __local_check__0

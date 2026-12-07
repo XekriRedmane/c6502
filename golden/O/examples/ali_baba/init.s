@@ -26,7 +26,6 @@ __zpabi_print_at__row	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_anim_border_icons__to	EQU	$81
 __local_game_init__0	EQU	$81
-__local_move_border_icon_list__first	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_game_init__1	EQU	$82
@@ -37,7 +36,6 @@ __local_plot_title_glyphs__i	EQU	$83
 __local_draw_border_strings__first	EQU	$84
 __local_move_border_icons__first	EQU	$84
 __local_plot_title_glyphs__charset	EQU	$84
-__local_print_at__s	EQU	$84
 __local_draw_border_strings__s_1	EQU	$85
 __local_plot_title_glyphs__end	EQU	$85
 __local_draw_border_strings__s_0	EQU	$86
@@ -543,11 +541,11 @@ move_border_icons:
 move_border_icon_list:
    SUBROUTINE
 
-   STA   __local_move_border_icon_list__first
+   PHA
    CLC
    ADC   #$08
    TAX
-   LDA   __local_move_border_icon_list__first
+   PLA
    JMP   move_border_icons
 
 start_border_passes:
@@ -711,11 +709,11 @@ draw_border_strings:
 print_at:
    SUBROUTINE
 
-   STA   __local_print_at__s
+   PHA
    LDA   __zpabi_print_at__row
    STA   TEXT_ROW
    STY   TEXT_COL
-   LDA   __local_print_at__s
+   PLA
    JMP   print_string
 
 game_init:

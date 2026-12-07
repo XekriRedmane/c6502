@@ -284,7 +284,7 @@ check:
    BPL   .sx_done@20
    LDA   #$FF
 .sx_done@20:
-   STA   __local_check__1
+   PHA
    LDA   __local_check__v1
    CLC
    SBC   __zpabi_check__v3_0
@@ -297,7 +297,7 @@ check:
    LDA   #$00
    ROL
    STA   __local_check__0
-   LDA   __local_check__1
+   PLA
    BNE   .if_end@8
    LDA   #$00
    BNE   .if_end@8

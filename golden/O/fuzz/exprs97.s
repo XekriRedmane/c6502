@@ -101,11 +101,11 @@ check:
    SEC
    TXA
    SBC   __zpabi_check__v5
-   STA   __local_check__1
+   PHA
    TXA
    SBC   __local_check__2
    STA   __local_check__0
-   LDA   __local_check__1
+   PLA
    CLC
    ADC   __zpabi_check__v3_0
    STA   __local_check__1

@@ -25,7 +25,6 @@ __zpabi_create_struct__s_1	EQU	$89
 __zpabi_check_struct__expected_s_0	EQU	$8A
 __zpabi_check_struct__expected_s_1	EQU	$8B
 __local_main__0	EQU	$8C
-__local_main__1	EQU	$8D
 __local_main__2	EQU	$8E
 __local_main__3	EQU	$8F
 
@@ -74,13 +73,13 @@ main:
    STA   __local_main__3
    STX   __local_main__2
    JSR   get_internal_struct
-   STA   __local_main__1
+   PHA
    STX   __local_main__0
    LDX   __local_main__2
    LDA   __local_main__3
    JSR   print_struct_msg
    LDX   __local_main__0
-   LDA   __local_main__1
+   PLA
    JSR   print_struct_msg
    LDX   #>incomplete_var
    LDA   #<incomplete_var

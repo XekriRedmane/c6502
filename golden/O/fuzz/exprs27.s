@@ -255,7 +255,7 @@ check:
    SEC
    LDA   #$00
    SBC   HARGS+24
-   STA   __local_check__2
+   PHA
    LDA   #$00
    SBC   HARGS+25
    STA   __local_check__1
@@ -269,7 +269,7 @@ check:
    SBC   HARGS+28
    AND   #$01
    STA   __local_check__r_1
-   LDA   __local_check__2
+   PLA
    CMP   __local_check__7
    LDA   __local_check__1
    SBC   __local_check__6
@@ -294,11 +294,11 @@ check:
 .if_end@5:
    LDA   v1
    ORA   v4
-   STA   __local_check__1
+   PHA
    LDA   v1+1
    ORA   v4+1
    STA   __local_check__0
-   LDA   __local_check__1
+   PLA
    CLC
    SBC   v3
    LDA   __local_check__0
@@ -335,7 +335,7 @@ check:
    LDA   #$01
    SEC
    SBC   v0
-   STA   __local_check__2
+   PHA
    LDA   #$00
    SBC   v0+1
    STA   __local_check__1
@@ -349,7 +349,7 @@ check:
    SBC   #$00
    AND   #$01
    STA   __local_check__r_1
-   LDA   __local_check__2
+   PLA
    ORA   __local_check__1
    ORA   __local_check__0
    ORA   __local_check__r_0

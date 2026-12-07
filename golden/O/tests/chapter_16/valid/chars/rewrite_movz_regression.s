@@ -43,7 +43,6 @@ __local_main__12	EQU	$A4
 __local_main__13	EQU	$A5
 __local_main__14	EQU	$A6
 __local_main__15	EQU	$A7
-__local_main__16	EQU	$A8
 __local_check_12_ints__a_1	EQU	$B5
 __local_check_12_ints__a_0	EQU	$B6
 
@@ -64,7 +63,7 @@ main:
    SUBROUTINE
 
    LDA   glob
-   STA   __local_main__16
+   PHA
    SEC
    SBC   #$04
    STA   __local_main__15
@@ -115,7 +114,7 @@ main:
    LDA   __local_main__15
    CLC
    ADC   #$06
-   STA   __local_main__3
+   PHA
    LDA   __local_main__14
    ADC   #$00
    STA   __local_main__2
@@ -177,7 +176,7 @@ main:
    STA   __zpabi_check_12_ints__f_0
    LDA   __local_main__4
    STA   __zpabi_check_12_ints__f_1
-   LDA   __local_main__3
+   PLA
    STA   __zpabi_check_12_ints__g_0
    LDA   __local_main__2
    STA   __zpabi_check_12_ints__g_1
@@ -250,11 +249,11 @@ main:
    STA   __zpabi_check_12_ints__h_1
    LDA   __local_main__11
    ASL
-   STA   __local_main__0
+   PHA
    LDA   __local_main__10
    ROL
    STA   __local_main__1
-   LDA   __local_main__0
+   PLA
    SEC
    SBC   #$05
    STA   __zpabi_check_12_ints__i_0
@@ -305,7 +304,7 @@ main:
    LDX   __local_main__10
    LDA   __local_main__11
    JSR   check_12_ints
-   LDA   __local_main__16
+   PLA
    CMP   #$05
    BEQ   .if_end@0
    LDX   #$FF

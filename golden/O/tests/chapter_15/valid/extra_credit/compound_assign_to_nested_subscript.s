@@ -131,11 +131,11 @@ main:
 .lb_skip@2:
    LDA   __local_main__i_0
    ASL
-   STA   __local_main__0
+   PHA
    LDA   __local_main__i_1
    ROL
    STA   __local_main__1
-   LDA   __local_main__0
+   PLA
    CLC
    ADC   __local_main__i_0
    STA   __local_main__10
@@ -182,11 +182,11 @@ main:
    LDA   __local_main__10
    CLC
    ADC   __local_main__j_0
-   STA   __local_main__0
+   PHA
    LDA   __local_main__9
    ADC   __local_main__j_1
    STA   __local_main__7
-   LDA   __local_main__0
+   PLA
    CLC
    ADC   #$01
    STA   __local_main__6
@@ -361,11 +361,11 @@ main:
    LDA   __local_main__13
    CLC
    ADC   __local_main__15
-   STA   __local_main__1
+   PHA
    LDA   __local_main__12
    ADC   __local_main__16
    STA   __local_main__0
-   LDA   __local_main__1
+   PLA
    CLC
    ADC   #$64
    STA   HARGS
@@ -394,9 +394,9 @@ main:
    LDA   dbl_nested_arr+6,X
    STA   __local_main__j_0
    LDA   dbl_nested_arr+7,X
-   STA   __local_main__j_1
+   PHA
    JSR   i2d
-   LDA   __local_main__j_1
+   PLA
    CMP   HARGS+9
    BNE   .jcmp_skip@10
    LDA   __local_main__j_0

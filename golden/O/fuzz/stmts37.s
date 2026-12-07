@@ -12,7 +12,6 @@ __zpabi_mix__v_0	EQU	$80
 __zpabi_mix__v_1	EQU	$81
 __zpabi_mix__v_2	EQU	$82
 __zpabi_mix__v_3	EQU	$83
-__local_main__0	EQU	$84
 __local_main__i27	EQU	$85
 __local_main__i28	EQU	$89
 __local_main__l26	EQU	$8A
@@ -33,10 +32,8 @@ __local_f9__4	EQU	$98
 __local_f9__5	EQU	$99
 __local_f9__6	EQU	$9A
 __local_f9__7	EQU	$9B
-__local_mix__0	EQU	$9E
 __local_mix__1	EQU	$9F
 __local_mix__2	EQU	$A0
-__local_mix__3	EQU	$A1
 
 ; @zp-link-meta-begin
 ; def f13 params=__zpabi_f13__pp14_0,__zpabi_f13__pp14_1 locals=__local_f13__0,__local_f13__1,__local_f13__2,__local_f13__3,__local_f13__pp14,__local_f13__4,__local_f13__l15,__local_f13__6,__local_f13__7 indirect=false in_cycle=false param_regs=A,X
@@ -97,19 +94,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -258,7 +255,7 @@ f9:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   STA   __local_f9__0
+   PHA
    LDA   z4
    STA   HARGS
    LDA   z4+1
@@ -275,7 +272,7 @@ f9:
    LDA   __local_f9__1
    AND   z4
    STA   g1
-   LDA   __local_f9__0
+   PLA
    AND   z4+1
    STA   g1+1
    LDA   gs8+1
@@ -313,11 +310,11 @@ f9:
    STA   __local_f9__1
    LDA   g1
    EOR   __local_f9__0
-   STA   __local_f9__0
+   PHA
    LDA   g1+1
    EOR   __local_f9__1
    TAX
-   LDA   __local_f9__0
+   PLA
    RTS
 .switch@0_break:
    LDA   z4
@@ -372,11 +369,11 @@ f9:
    SEC
    LDA   #$00
    SBC   __local_f9__1
-   STA   __local_f9__1
+   PHA
    LDA   #$00
    SBC   __local_f9__0
    STA   __local_f9__0
-   LDA   __local_f9__1
+   PLA
    EOR   #$FF
    STA   __local_f9__1
    LDA   __local_f9__0
@@ -549,12 +546,12 @@ f18:
 .sx_neg@32:
    LDA   #$FF
 .sx_done@33:
-   STA   __local_f18__l20
+   PHA
    LDA   __local_f18__0
    CLC
    ADC   #$FF
    STA   gs8+1
-   LDA   __local_f18__l20
+   PLA
    ADC   #$FF
    STA   gs8+2
    BMI   .sx_neg@34
@@ -588,17 +585,17 @@ f18:
 .sx_neg@38:
    LDA   #$FF
 .sx_done@39:
-   STA   __local_f18__l20
+   PHA
    LDA   g3
    CLC
    ADC   #$FF
    STA   __local_f18__0
-   LDA   __local_f18__l20
+   PLA
    ADC   #$FF
-   STA   __local_f18__l20
+   PHA
    LDA   __local_f18__0
    CMP   #$85
-   LDA   __local_f18__l20
+   PLA
    SBC   #$B0
    TYA
    ROL
@@ -698,11 +695,11 @@ main:
 .sx_neg@44:
    LDA   #$FF
 .sx_done@45:
-   STA   __local_main__0
+   PHA
    LDA   __local_main__i27
    AND   z4
    STA   gs8+1
-   LDA   __local_main__0
+   PLA
    AND   z4+1
    STA   gs8+2
    LDA   #$00

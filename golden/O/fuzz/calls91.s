@@ -45,7 +45,6 @@ __local_ssum__t_1	EQU	$96
 __local_f1__6	EQU	$97
 __local_ssum__t_0	EQU	$97
 __local_f1__addr_%68	EQU	$98
-__local_ssum__0	EQU	$98
 __local_ssum__1	EQU	$99
 __local_ssum__2	EQU	$9A
 __local_ssum__s_0	EQU	$9B
@@ -99,11 +98,11 @@ ssum:
 .ssum@rot@0:
    LDA   __local_ssum__t_0
    ASL
-   STA   __local_ssum__0
+   PHA
    LDA   __local_ssum__t_1
    ROL
    STA   __local_ssum__1
-   LDA   __local_ssum__0
+   PLA
    CLC
    ADC   __local_ssum__t_0
    STA   __local_ssum__t_0
@@ -564,7 +563,7 @@ main:
    STA   __local_main__m_0
    LDA   g0
    EOR   g1
-   STA   __local_main__2
+   PHA
    LDA   g0+1
    EOR   g1+1
    STA   __local_main__5
@@ -574,7 +573,7 @@ main:
    LDA   __local_main__3
    EOR   __local_main__m_0
    STA   __local_main__3
-   LDA   __local_main__2
+   PLA
    EOR   g2
    STA   __local_main__2
    LDA   __local_main__5
@@ -606,11 +605,11 @@ main:
    JSR   asr32
    LDA   __local_main__2
    EOR   HARGS+5
-   STA   __local_main__m_0
+   PHA
    LDA   __local_main__1
    EOR   HARGS+6
    TAX
-   LDA   __local_main__m_0
+   PLA
    RTS
 
 g2:

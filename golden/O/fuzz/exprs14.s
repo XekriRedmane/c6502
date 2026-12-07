@@ -102,7 +102,7 @@ check:
    STA   HARGS+7
    JSR   sdivmod32
    LDA   HARGS+8
-   STA   __local_check__6
+   PHA
    LDA   HARGS+9
    STA   __local_check__5
    LDA   HARGS+10
@@ -121,14 +121,14 @@ check:
    JSR   asl32
    LDA   HARGS+7
    AND   #$3F
-   STA   __local_check__0
+   PHA
    LDA   HARGS+5
    EOR   #$FF
    STA   __local_check__2
    LDA   HARGS+6
    EOR   #$FF
    STA   __local_check__1
-   LDA   __local_check__0
+   PLA
    EOR   #$FF
    LDX   __local_check__2
    STX   HARGS+4
@@ -136,7 +136,7 @@ check:
    STX   HARGS+5
    AND   #$3F
    STA   HARGS+6
-   LDA   __local_check__6
+   PLA
    STA   HARGS
    LDA   __local_check__5
    STA   HARGS+1
@@ -213,10 +213,10 @@ check:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   STA   __local_check__0
+   PHA
    LDA   __local_check__1
    CMP   __local_check__2
-   LDA   __local_check__0
+   PLA
    SBC   #$00
    BVC   .cmp_novf@7
    EOR   #$80
@@ -255,7 +255,7 @@ check:
    BMI   .sx_neg@11
    LDA   #$00
 .sx_neg@11:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   #$FF
    EOR   #$FF
@@ -263,7 +263,7 @@ check:
    LDA   #$FF
    EOR   #$7F
    STA   __local_check__2
-   LDA   __local_check__1
+   PLA
    EOR   #$3F
    STA   __local_check__1
    LDA   __zpabi_check__v5_0

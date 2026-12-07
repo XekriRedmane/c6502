@@ -187,13 +187,13 @@ check:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   __zpabi_check__v4_0
    CMP   HARGS+8
    LDA   __zpabi_check__v4_1
    SBC   HARGS+9
-   LDA   __local_check__1
+   PLA
    SBC   HARGS+10
    LDA   __local_check__0
    SBC   HARGS+11

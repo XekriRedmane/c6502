@@ -23,7 +23,6 @@ __local_f9__7	EQU	$87
 __zpabi_mix__v_1	EQU	$87
 __zpabi_mix__v_2	EQU	$88
 __zpabi_mix__v_3	EQU	$89
-__local_f14__0	EQU	$8A
 __local_main__l21	EQU	$8A
 __local_f14__1	EQU	$8B
 __local_main__0	EQU	$8B
@@ -32,15 +31,12 @@ __local_main__2	EQU	$8D
 __local_main__3	EQU	$8E
 __local_main__4	EQU	$8F
 __local_main__5	EQU	$90
-__local_f14__7	EQU	$91
 __local_main__6	EQU	$91
 __local_f14__8	EQU	$92
 __local_f14__p15_1	EQU	$96
 __local_f14__p15_0	EQU	$97
-__local_mix__0	EQU	$98
 __local_mix__1	EQU	$99
 __local_mix__2	EQU	$9A
-__local_mix__3	EQU	$9B
 
 ; @zp-link-meta-begin
 ; def f14 params=__zpabi_f14__p15_0,__zpabi_f14__p15_1,__zpabi_f14__p16_0,__zpabi_f14__p16_1,__zpabi_f14__p16_2,__zpabi_f14__p16_3,__zpabi_f14__pp17_0,__zpabi_f14__pp17_1 locals=__local_f14__0,__local_f14__1,__local_f14__2,__local_f14__3,__local_f14__4,__local_f14__5,__local_f14__6,__local_f14__7,__local_f14__8,__local_f14__p16_3,__local_f14__p16_1,__local_f14__p16_0,__local_f14__p15_1,__local_f14__p15_0 indirect=false in_cycle=false param_regs=A,X,,,,,, changes=__zpabi_f14__p16_0 nz=true
@@ -91,19 +87,19 @@ mix:
    STA   __local_mix__2
    LDA   acc+1
    ROL
-   STA   __local_mix__3
+   PHA
    LDA   #$00
    ROL
    ORA   __local_mix__2
    EOR   __zpabi_mix__v_0
    STA   __local_mix__1
-   LDA   __local_mix__3
+   PLA
    EOR   __zpabi_mix__v_1
-   STA   __local_mix__0
+   PHA
    LDA   __local_mix__1
    EOR   __zpabi_mix__v_2
    STA   acc
-   LDA   __local_mix__0
+   PLA
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
@@ -336,12 +332,12 @@ f14:
    STX   g3+1
    LDA   ga7+16
    AND   #$5A
-   STA   __local_f14__7
+   PHA
    TXA
    LDY   #$00
    STY   ga7+17
    STA   ga7+18
-   LDA   __local_f14__7
+   PLA
    STA   ga7+16
    STY   ga7+19
    STY   ga7+20
@@ -386,12 +382,12 @@ f14:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   STA   __local_f14__0
+   PHA
    LDA   __local_f14__1
    SEC
    SBC   __local_f14__p15_0
    STA   __zpabi_mix__v_0
-   LDA   __local_f14__0
+   PLA
    SBC   __local_f14__p15_1
    JSR   fin1@run1
    LDA   gs8+9

@@ -170,7 +170,7 @@ check:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   __zpabi_check__v2_0
    AND   __zpabi_check__v4_0
@@ -178,7 +178,7 @@ check:
    LDA   __zpabi_check__v2_1
    AND   __zpabi_check__v4_1
    STA   __local_check__4
-   LDA   __local_check__1
+   PLA
    AND   __zpabi_check__v4_2
    STA   __local_check__3
    LDA   __local_check__0
@@ -191,13 +191,13 @@ check:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   __zpabi_check__v2_0
    CMP   __zpabi_check__v1_0
    LDA   __zpabi_check__v2_1
    SBC   __zpabi_check__v1_1
-   LDA   __local_check__1
+   PLA
    SBC   __zpabi_check__v1_2
    LDA   __local_check__0
    SBC   __zpabi_check__v1_3

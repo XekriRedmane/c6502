@@ -144,7 +144,7 @@ main:
    LDA   __local_main__15
    CLC
    ADC   #$06
-   STA   __local_main__3
+   PHA
    LDA   __local_main__14
    ADC   #$00
    STA   __local_main__2
@@ -206,7 +206,7 @@ main:
    STA   __zpabi_check_12_ints__f_0
    LDA   __local_main__4
    STA   __zpabi_check_12_ints__f_1
-   LDA   __local_main__3
+   PLA
    STA   __zpabi_check_12_ints__g_0
    LDA   __local_main__2
    STA   __zpabi_check_12_ints__g_1
@@ -287,11 +287,11 @@ main:
    STA   __zpabi_check_12_ints__h_1
    LDA   HARGS+8
    ASL
-   STA   __local_main__0
+   PHA
    LDA   HARGS+9
    ROL
    STA   __local_main__1
-   LDA   __local_main__0
+   PLA
    SEC
    SBC   #$05
    STA   __zpabi_check_12_ints__i_0

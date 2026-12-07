@@ -10,7 +10,6 @@ __local_check__r_2	EQU	$84
 __local_check__r_1	EQU	$85
 __local_check__r_0	EQU	$86
 __local_check__0	EQU	$87
-__local_check__1	EQU	$88
 __local_check__2	EQU	$89
 __local_check__3	EQU	$8A
 __local_check__4	EQU	$8B
@@ -49,13 +48,13 @@ check:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   STA   __local_check__fail_0
+   PHA
    STA   __local_check__fail_1
    LDA   v4
    CMP   v2
    LDA   __local_check__r_3
    SBC   v2+1
-   LDA   __local_check__fail_0
+   PLA
    SBC   v2+2
    LDA   __local_check__fail_1
    SBC   v2+3
@@ -110,12 +109,12 @@ check:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   STA   __local_check__r_2
+   PHA
    STA   __local_check__r_3
    LDA   __local_check__r_1
    ORA   v1
    STA   __local_check__r_0
-   LDA   __local_check__r_2
+   PLA
    ORA   v1+2
    STA   __local_check__r_2
    LDA   __local_check__r_3
@@ -176,7 +175,7 @@ check:
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
-   STA   __local_check__1
+   PHA
    STA   __local_check__0
    LDA   v2
    ORA   v2
@@ -194,7 +193,7 @@ check:
    CMP   __local_check__r_0
    LDA   __local_check__2
    SBC   __local_check__r_1
-   LDA   __local_check__1
+   PLA
    SBC   __local_check__r_2
    LDA   __local_check__0
    SBC   __local_check__r_3
@@ -297,7 +296,7 @@ check:
    LDA   v0
    SEC
    SBC   v3
-   STA   __local_check__r_0
+   PHA
    LDA   v0+1
    SBC   __local_check__r_1
    STA   __local_check__r_1
@@ -307,9 +306,9 @@ check:
    LDA   v0+3
    SBC   __local_check__r_3
    STA   __local_check__r_3
-   LDA   __local_check__r_0
+   PLA
    EOR   #$FF
-   STA   __local_check__r_0
+   PHA
    LDA   __local_check__r_1
    EOR   #$FF
    STA   __local_check__r_1
@@ -319,7 +318,7 @@ check:
    LDA   __local_check__r_3
    EOR   #$FF
    STA   __local_check__r_3
-   LDA   __local_check__r_0
+   PLA
    CMP   v1
    LDA   __local_check__r_1
    SBC   v1+1

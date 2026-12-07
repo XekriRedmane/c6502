@@ -127,11 +127,11 @@ check:
    STA   __local_check__0
    LDA   __local_check__2
    EOR   __local_check__1
-   STA   __local_check__1
+   PHA
    LDA   __local_check__3
    EOR   __local_check__0
    STA   __local_check__0
-   LDA   __local_check__1
+   PLA
    CMP   #$FF
    LDA   __local_check__0
    SBC   #$00
@@ -198,7 +198,7 @@ check:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   STA   __local_check__2
+   PHA
    STA   __local_check__1
    AND   #$03
    STA   __local_check__4
@@ -206,7 +206,7 @@ check:
    SEC
    SBC   #$01
    STA   __local_check__0
-   LDA   __local_check__2
+   PLA
    SBC   #$00
    STA   __local_check__2
    LDA   __local_check__1
@@ -300,14 +300,14 @@ check:
    STA   __local_check__4
    LDA   __local_check__11
    AND   #$03
-   STA   __local_check__0
+   PHA
    LDA   __local_check__v0_0
    CMP   __local_check__6
    LDA   __local_check__v0_1
    SBC   __local_check__5
    LDA   __local_check__12
    SBC   __local_check__v1
-   LDA   __local_check__0
+   PLA
    SBC   __local_check__4
    BVC   .cmp_novf@21
    EOR   #$80

@@ -54,7 +54,6 @@ __local_test_copy_array_element_with_padding__arr	EQU	$8D
 __local_test_copy_to_pointer__y_3	EQU	$8D
 __local_test_copy_to_pointer__y_2	EQU	$8E
 __local_test_copy_to_pointer__y_1	EQU	$8F
-__local_test_copy_to_pointer__y_0	EQU	$90
 __local_test_copy_from_array_elem__arr	EQU	$93
 
 ; @zp-link-meta-begin
@@ -111,7 +110,7 @@ test_copy_to_pointer:
    SUBROUTINE
 
    LDA   #$21
-   STA   __local_test_copy_to_pointer__y_0
+   PHA
    LDA   #$3F
    STA   __local_test_copy_to_pointer__y_1
    LDA   #$00
@@ -131,7 +130,7 @@ test_copy_to_pointer:
    STX   __local_test_copy_to_pointer__1
    STA   DPTR
    STX   DPTR+1
-   LDA   __local_test_copy_to_pointer__y_0
+   PLA
    LDY   #$00
    STA   (__local_test_copy_to_pointer__0),Y
    LDA   __local_test_copy_to_pointer__y_1
@@ -660,10 +659,10 @@ test_copy_to_and_from_array_elem:
    STA   __local_test_copy_to_and_from_array_elem__1
    LDY   #$12
    LDA   (__local_test_copy_to_and_from_array_elem__0),Y
-   STA   __local_test_copy_to_and_from_array_elem__0
+   PHA
    TXA
    TAY
-   LDA   __local_test_copy_to_and_from_array_elem__0
+   PLA
    STA   (__local_test_copy_to_and_from_array_elem__2),Y
    TXA
    BNE   .copy@35

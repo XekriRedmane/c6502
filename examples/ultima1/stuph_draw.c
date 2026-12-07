@@ -23,7 +23,8 @@
       lines' shallow loop plots on the row PLOT last found, which is
       stale when the line starts below the viewport (a row with bit 7
       set). DEATH and SPA's blitter also write $26 in the original, and
-      their C doesn't, so a stale row can differ from the original's.
+      the C of DEATH and the blitter doesn't, so the stale row can
+      differ from the original's.
     - TILE_ROLL2 rotates glyphs Y and Y+1, and its one caller,
       DRAW_MAP, passes 0, so draw_map() calls tile_roll() for glyphs 0
       and 1. TILE_ROLL ends by storing the byte that came round to
@@ -59,8 +60,8 @@ static void set_plot_row(uint8_t y)
     ZP_HGR_PTR = (uint8_t *)(HGR_ROW_LO[s] | (HGR_ROW_HI[s] ^ ZP_PAGE_XOR) << 8);
 }
 
-/* Plots the dot at pixel column x of ZP_HGR_PTR, unless the column is off
- * the viewport. */
+/* Plots the dot at pixel column x of the row at ZP_HGR_PTR, unless the
+ * column is off the viewport. */
 static void plot_dot(uint8_t x)
 {
     uint8_t col = XCOL_TBL[x];
@@ -71,8 +72,8 @@ static void plot_dot(uint8_t x)
     ZP_HGR_PTR[col] = s ^ ((color ^ s) & XMASK_TBL[x]);
 }
 
-/* Plots the dots at columns x and x + 1 of ZP_HGR_PTR, one color
- * pixel. */
+/* Plots the dots at columns x and x + 1 of the row at ZP_HGR_PTR, one
+ * color pixel. */
 static void plot_pair(uint8_t x)
 {
     plot_dot(x);

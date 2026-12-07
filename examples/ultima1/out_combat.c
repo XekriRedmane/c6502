@@ -13,17 +13,17 @@
     Departures from the original:
 
     - DIR_PROMPT leaves the aim in ZP_TGT_X, ZP_TGT_Y, ZP_STEP_X, and
-      ZP_STEP_Y, PROJ_WALK leaves the cell it reached there, and
-      MON_FIND leaves the record it found in ZP_REC and its cell in
-      ZP_CELL_PTR. Here the aim is a struct aim, the record is a return
-      value and a parameter, and the cell is a pointer from obj_cell().
+      ZP_STEP_Y, and PROJ_WALK moves ZP_TGT_X and ZP_TGT_Y along to the
+      cell it reached. Here the aim is the static struct aim, which
+      proj_walk() leaves as it found it. MON_FIND leaves the record it
+      found in ZP_REC and its cell in ZP_CELL_PTR, and here the record
+      is a return value and a parameter, and the cell is a pointer from
+      obj_cell().
     - Where CMD_CAST jumps back to OUT_MAIN, which skips the world's
       turn, cmd_cast() returns false.
     - MON_HIT stores the damage in the low byte of DMG_AMT alone, and
       here dmg_amt gets the whole 16 bits, the high byte 0. Nothing
       reads the high byte after OUT writes it.
-    - COIN_DIGIT reads its text from the bytes after its JSR, and here
-      the text is a parameter.
     - CMD_CAST compares the class by its low byte alone, and
       cmd_cast() compares the whole class, which is 0-4.
     - TGT_REMOVE also sets ZP_REC to 0, which nothing reads before
@@ -31,14 +31,14 @@
 */
 #include "out.h"
 
-/* An aim, from dir_prompt(). The shot starts at the player's cell
+/* The aim that dir_prompt() sets. The shot starts at the player's cell
  * (x, y) and moves (dx, dy) a step. */
-struct aim {
+static struct aim {
     uint8_t x;
     uint8_t y;
     int8_t dx;
     int8_t dy;
-};
+} aim;
 
 /* The reach of each weapon of STR_WEAPONS for Attack. A reach of 0
  * means the weapon can't attack. Those are the rope and spikes, the
@@ -55,31 +55,31 @@ static const uint8_t INCANT[38] =
     "~\"INTERFICIO-NUNC!\"\xA0";
 
 /* Prints ": ", reads a key, and when it's one of the four directions,
- * echoes its name and fills in *aim. Prints "nothing" and returns
+ * echoes its name and sets the aim. Prints "nothing" and returns
  * false for any other key. */
-static bool dir_prompt(struct aim *aim)
+static bool dir_prompt(void)
 {
     msg_print(": ");
     uint8_t key = key_alias(key_or_idle());
     for (int8_t i = CMD_WEST; i >= CMD_NORTH; i--) {
         if (CMD_KEYS[i] == key) {
             str_nth(STR_COMMANDS, (uint8_t)i);
-            aim->x = ZP_PLR_X;
-            aim->y = ZP_PLR_Y;
-            aim->dx = 0;
-            aim->dy = 0;
+            aim.x = ZP_PLR_X;
+            aim.y = ZP_PLR_Y;
+            aim.dx = 0;
+            aim.dy = 0;
             switch (i) {
             case CMD_NORTH:
-                aim->dy = -1;
+                aim.dy = -1;
                 break;
             case CMD_SOUTH:
-                aim->dy = 1;
+                aim.dy = 1;
                 break;
             case CMD_EAST:
-                aim->dx = 1;
+                aim.dx = 1;
                 break;
             default:
-                aim->dx = -1;
+                aim.dx = -1;
                 break;
             }
             return true;
@@ -109,13 +109,13 @@ static uint8_t mon_find(uint8_t x, uint8_t y)
 /* Moves along the aim up to range cells, and returns the record of the
  * first monster met, or NO_REC when mountains stop the shot or it
  * reaches no monster. */
-static uint8_t proj_walk(const struct aim *aim, uint8_t range)
+static uint8_t proj_walk(uint8_t range)
 {
-    uint8_t x = aim->x;
-    uint8_t y = aim->y;
+    uint8_t x = aim.x;
+    uint8_t y = aim.y;
     do {
-        x += aim->dx;
-        y += aim->dy;
+        x += aim.dx;
+        y += aim.dy;
         if (cell_type(x, y) == 3)
             return NO_REC;
         uint8_t rec = mon_find(x, y);
@@ -229,11 +229,10 @@ void cmd_attack(void)
         query_mark();
         return;
     }
-    struct aim aim;
-    if (!dir_prompt(&aim))
+    if (!dir_prompt())
         return;
     sfx_queue(SFX_BUZZ);
-    uint8_t rec = proj_walk(&aim, range);
+    uint8_t rec = proj_walk(range);
     if (rec == NO_REC) {
         msg_print("~Miss!");
         return;
@@ -295,8 +294,7 @@ bool cmd_cast(void)
         beep_cmd();
         return true;
     }
-    struct aim aim;
-    if (!dir_prompt(&aim))
+    if (!dir_prompt())
         return false;
     sfx_queue(SFX_SIREN);
     player.owned_spells[spell]--;
@@ -306,7 +304,7 @@ bool cmd_cast(void)
         beep_cmd();
         return false;
     }
-    uint8_t rec = proj_walk(&aim, 3);
+    uint8_t rec = proj_walk(3);
     if (rec == NO_REC) {
         msg_print("Miss!");
         beep_cmd();
@@ -353,11 +351,10 @@ void cmd_fire(void)
         query_mark();
         return;
     }
-    struct aim aim;
-    if (!dir_prompt(&aim))
+    if (!dir_prompt())
         return;
     sfx_queue(SFX_FADE);
-    uint8_t rec = proj_walk(&aim, 3);
+    uint8_t rec = proj_walk(3);
     if (rec == NO_REC) {
         msg_print("~Miss!");
         return;

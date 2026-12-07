@@ -5,8 +5,9 @@ DPTR	EQU	$24
 z4	EQU	$26
 z5	EQU	$28
 z6	EQU	$2A
-g3	EQU	$2C
-g1	EQU	$2E
+gp9	EQU	$2C
+g3	EQU	$2E
+g1	EQU	$30
 __zpabi_f10__p11_0	EQU	$80
 __zpabi_mix__v_0	EQU	$80
 __zpabi_f10__p11_1	EQU	$81
@@ -76,12 +77,12 @@ __local_mix__3	EQU	$96
 ; item g2 section=.data local=false zero=false
 ; item ga7 section=.data local=false zero=false
 ; item gs8 section=.data local=false zero=false
-; item gp9 section=.data local=false zero=false
 ; item @12.s27 section=.data local=true zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp z4 size=2 at=auto def=true init=$00,$00
 ; zp z5 size=2 at=auto def=true init=$00,$80
 ; zp z6 size=2 at=auto def=true init=$80,$00
+; zp gp9 size=2 at=auto def=true init=<g3,>g3 weight=9
 ; zp g3 size=2 at=auto def=true init=$EC,$EA weight=8
 ; zp g1 size=2 at=auto def=true init=$FF,$FF weight=7
 ; runtime hargs_size=32 hargs_need=24
@@ -272,15 +273,11 @@ f17:
    JSR   f17@run2
    LDA   ga7
    BEQ   .cond_else@0
-   LDA   gp9
-   STA   DPTR
-   LDA   gp9+1
-   STA   DPTR+1
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (gp9),Y
    STA   __local_f17__7
    INY
-   LDA   (DPTR),Y
+   LDA   (gp9),Y
    STA   __local_f17__6
    LDA   #$00
    STA   __local_f17__5
@@ -512,9 +509,6 @@ gs8:
    DC.W  $000B
    DC.B  $7F
 
-gp9:
-   DC.W  g3
-
 @12.s27:
    DC.B  $FF
 
@@ -536,4 +530,8 @@ __zp_init:
    LDA   #$80
    STA   z5+1
    STA   z6
+   LDA   #<g3
+   STA   gp9
+   LDA   #>g3
+   STA   gp9+1
    RTS

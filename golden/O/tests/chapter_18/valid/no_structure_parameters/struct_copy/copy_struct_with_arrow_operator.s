@@ -627,8 +627,8 @@ test_mixed_nested_access:
    LDA   __local_test_mixed_nested_access__4
    BNE   .clear@22
    JSR   test_copy_from_nested_member_pointer@run1
-   STA   __local_test_mixed_nested_access__6
-   STX   __local_test_mixed_nested_access__7
+   STA   __local_test_mixed_nested_access__5
+   STX   __local_test_mixed_nested_access__6
    LDA   #$FF
    STA   __local_test_mixed_nested_access__s1
    STA   __local_test_mixed_nested_access__s1+1
@@ -685,111 +685,105 @@ test_mixed_nested_access:
    STA   __local_test_mixed_nested_access__s1+4
    LDA   #$66
    STA   __local_test_mixed_nested_access__s1+5
-   LDA   __local_test_mixed_nested_access__6
+   LDA   __local_test_mixed_nested_access__5
    STA   DPTR
-   LDA   __local_test_mixed_nested_access__7
+   LDA   __local_test_mixed_nested_access__6
    STA   DPTR+1
    LDA   #$01
    LDY   #$00
-   STA   (__local_test_mixed_nested_access__6),Y
+   STA   (__local_test_mixed_nested_access__5),Y
    LDA   #$00
    INY
    STA   (DPTR),Y
    JSR   test_copy_from_nested_member_pointer@run1
-   LDY   __local_test_mixed_nested_access__6
+   LDY   __local_test_mixed_nested_access__5
    STY   DPTR
-   LDY   __local_test_mixed_nested_access__7
+   LDY   __local_test_mixed_nested_access__6
    STY   DPTR+1
    LDY   #$02
-   STA   (__local_test_mixed_nested_access__6),Y
+   STA   (__local_test_mixed_nested_access__5),Y
    TXA
    INY
    STA   (DPTR),Y
    DEY
-   LDA   (__local_test_mixed_nested_access__6),Y
+   LDA   (__local_test_mixed_nested_access__5),Y
    STA   __local_test_mixed_nested_access__0
    INY
-   LDA   (__local_test_mixed_nested_access__6),Y
+   LDA   (__local_test_mixed_nested_access__5),Y
    STA   __local_test_mixed_nested_access__1
    LDA   #$05
    LDY   #$00
    STA   (__local_test_mixed_nested_access__0),Y
    LDY   #$02
-   LDA   (__local_test_mixed_nested_access__6),Y
+   LDA   (__local_test_mixed_nested_access__5),Y
    STA   __local_test_mixed_nested_access__0
    INY
-   LDA   (__local_test_mixed_nested_access__6),Y
+   LDA   (__local_test_mixed_nested_access__5),Y
    STA   __local_test_mixed_nested_access__1
    LDA   #$06
    LDY   #$01
    STA   (__local_test_mixed_nested_access__0),Y
-   LDA   __local_test_mixed_nested_access__6
+   LDA   __local_test_mixed_nested_access__5
    CLC
    ADC   #$04
-   STA   __local_test_mixed_nested_access__6
+   STA   __local_test_mixed_nested_access__5
    BCC   .carry_inc@3
-   INC   __local_test_mixed_nested_access__7
+   INC   __local_test_mixed_nested_access__6
+   CLC
 .carry_inc@3:
+   ADC   #$02
+   STA   __local_test_mixed_nested_access__3
+   LDA   __local_test_mixed_nested_access__6
+   ADC   #$00
+   STA   __local_test_mixed_nested_access__4
    LDA   #$00
+   DEY
+   STA   (__local_test_mixed_nested_access__3),Y
    INY
-   STA   (__local_test_mixed_nested_access__6),Y
+   STA   (__local_test_mixed_nested_access__3),Y
    INY
-   STA   (__local_test_mixed_nested_access__6),Y
+   STA   (__local_test_mixed_nested_access__3),Y
    INY
-   STA   (__local_test_mixed_nested_access__6),Y
-   INY
-   STA   (__local_test_mixed_nested_access__6),Y
+   STA   (__local_test_mixed_nested_access__3),Y
    LDA   #$84
    INY
-   STA   (__local_test_mixed_nested_access__6),Y
+   STA   (__local_test_mixed_nested_access__3),Y
    LDA   #$D7
    INY
-   STA   (__local_test_mixed_nested_access__6),Y
+   STA   (__local_test_mixed_nested_access__3),Y
    LDA   #$C7
    INY
-   STA   (__local_test_mixed_nested_access__6),Y
+   STA   (__local_test_mixed_nested_access__3),Y
    LDA   #$41
    INY
-   STA   (__local_test_mixed_nested_access__6),Y
+   STA   (__local_test_mixed_nested_access__3),Y
    LDA   #$FB
-   INY
-   STA   (__local_test_mixed_nested_access__6),Y
+   LDY   #$0A
+   STA   (__local_test_mixed_nested_access__5),Y
    LDA   #$FF
    INY
-   STA   (__local_test_mixed_nested_access__6),Y
-   LDA   __local_test_mixed_nested_access__s1+2
-   STA   __local_test_mixed_nested_access__5
+   STA   (__local_test_mixed_nested_access__5),Y
    LDA   __local_test_mixed_nested_access__s1+3
-   STA   __local_test_mixed_nested_access__4
-   LDA   #$0A
-   STA   __local_test_mixed_nested_access__3
-.copy@23:
-   DEC   __local_test_mixed_nested_access__3
-   LDA   __local_test_mixed_nested_access__3
-   CLC
-   ADC   __local_test_mixed_nested_access__6
-   STA   __local_test_mixed_nested_access__0
-   LDA   #$00
-   ADC   __local_test_mixed_nested_access__7
-   STA   __local_test_mixed_nested_access__1
-   LDY   #$02
-   LDA   (__local_test_mixed_nested_access__0),Y
    STA   __local_test_mixed_nested_access__2
-   LDA   __local_test_mixed_nested_access__3
+   LDA   __local_test_mixed_nested_access__s1+2
    CLC
-   ADC   __local_test_mixed_nested_access__5
-   STA   __local_test_mixed_nested_access__0
-   LDA   #$00
-   ADC   __local_test_mixed_nested_access__4
+   ADC   #$02
    STA   __local_test_mixed_nested_access__1
-   LDA   __local_test_mixed_nested_access__2
-   STA   (__local_test_mixed_nested_access__0),Y
-   LDA   __local_test_mixed_nested_access__3
+   BCC   .carry_inc@4
+   INC   __local_test_mixed_nested_access__2
+.carry_inc@4:
+   DEY
+.copy@23:
+   DEY
+   LDA   (__local_test_mixed_nested_access__3),Y
+   STA   (__local_test_mixed_nested_access__1),Y
+   TYA
    BNE   .copy@23
    LDA   __local_test_mixed_nested_access__s1+2
    STA   __local_test_mixed_nested_access__8
    LDA   __local_test_mixed_nested_access__s1+3
    STA   __local_test_mixed_nested_access__9
+   LDY   #$02
    LDA   (__local_test_mixed_nested_access__8),Y
    STA   __local_test_mixed_nested_access__7
    INY
@@ -879,9 +873,9 @@ test_member_from_cast:
    CLC
    ADC   #$02
    STA   __local_test_member_from_cast__1
-   BCC   .carry_inc@4
+   BCC   .carry_inc@5
    INC   __local_test_member_from_cast__2
-.carry_inc@4:
+.carry_inc@5:
    STA   DPTR
    LDA   __local_test_member_from_cast__2
    STA   DPTR+1

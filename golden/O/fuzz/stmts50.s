@@ -4,10 +4,10 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 z4	EQU	$26
 z5	EQU	$2A
-g1	EQU	$2C
-g3	EQU	$2D
-gp8	EQU	$2F
-gp9	EQU	$31
+gp8	EQU	$2C
+gp9	EQU	$2E
+g1	EQU	$30
+g3	EQU	$31
 g2	EQU	$33
 __zpabi_f10__p11_0	EQU	$80
 __zpabi_f10__p11_1	EQU	$81
@@ -98,10 +98,10 @@ __local_mix__3	EQU	$AB
 ; item __zp_init section=.text local=false zero=false
 ; zp z4 size=4 at=auto def=true init=$0C,$00,$00,$00
 ; zp z5 size=2 at=auto def=true init=$00,$80
+; zp gp8 size=2 at=auto def=true init=<g3,>g3 weight=189
+; zp gp9 size=2 at=auto def=true init=<z5,>z5 weight=99
 ; zp g1 size=1 at=auto def=true init=$00 weight=23
 ; zp g3 size=2 at=auto def=true init=$02,$00 weight=32
-; zp gp8 size=2 at=auto def=true init=<g3,>g3 weight=21
-; zp gp9 size=2 at=auto def=true init=<z5,>z5 weight=11
 ; zp g2 size=8 at=auto def=true init=$00,$00,$00,$80,$00,$00,$00,$00 weight=35
 ; runtime hargs_size=32 hargs_need=22
 ; @zp-link-meta-end

@@ -143,7 +143,7 @@ __local_test_auto_arrow__in	EQU	$D3
 ; item @12.s section=.bss local=true zero=true
 ; item @19.struct_array section=.bss local=true zero=true
 ; item __zp_init section=.text local=false zero=false
-; zp @13.s_ptr size=2 at=auto def=true init=$00,$00 weight=22 local=true
+; zp @13.s_ptr size=2 at=auto def=true init=$00,$00 weight=150 local=true
 ; runtime hargs_size=32 hargs_need=10
 ; @zp-link-meta-end
 
@@ -1754,6 +1754,13 @@ test_array_of_struct_pointers:
    BMI   .lb_skip@8
    JMP   .loop@0_break
 .lb_skip@8:
+   LDA   __local_test_array_of_struct_pointers__ptr_array_0
+   CLC
+   ADC   #$06
+   STA   __local_test_array_of_struct_pointers__2
+   LDA   __local_test_array_of_struct_pointers__ptr_array_1
+   ADC   #$00
+   STA   __local_test_array_of_struct_pointers__9
    LDA   __local_test_array_of_struct_pointers__i
    ASL
    ASL
@@ -1765,14 +1772,7 @@ test_array_of_struct_pointers:
    SEC
    SBC   __local_test_array_of_struct_pointers__i
    CLC
-   ADC   __local_test_array_of_struct_pointers__ptr_array_0
-   STA   __local_test_array_of_struct_pointers__0
-   LDA   #$00
-   ADC   __local_test_array_of_struct_pointers__ptr_array_1
-   STA   __local_test_array_of_struct_pointers__9
-   LDA   __local_test_array_of_struct_pointers__0
-   CLC
-   ADC   #$06
+   ADC   __local_test_array_of_struct_pointers__2
    STA   __local_test_array_of_struct_pointers__8
    BCC   .carry_inc@1
    INC   __local_test_array_of_struct_pointers__9
@@ -1970,6 +1970,13 @@ test_array_of_struct_pointers:
    EOR   #$80
 .jcmp_novf@12:
    BPL   .loop@1_break
+   LDA   __local_test_array_of_struct_pointers__ptr_array_2
+   CLC
+   ADC   #$06
+   STA   __local_test_array_of_struct_pointers__2
+   LDA   __local_test_array_of_struct_pointers__ptr_array_3
+   ADC   #$00
+   STA   __local_test_array_of_struct_pointers__9
    LDA   __local_test_array_of_struct_pointers__i
    ASL
    ASL
@@ -1981,14 +1988,7 @@ test_array_of_struct_pointers:
    SEC
    SBC   __local_test_array_of_struct_pointers__i
    CLC
-   ADC   __local_test_array_of_struct_pointers__ptr_array_2
-   STA   __local_test_array_of_struct_pointers__0
-   LDA   #$00
-   ADC   __local_test_array_of_struct_pointers__ptr_array_3
-   STA   __local_test_array_of_struct_pointers__9
-   LDA   __local_test_array_of_struct_pointers__0
-   CLC
-   ADC   #$06
+   ADC   __local_test_array_of_struct_pointers__2
    STA   __local_test_array_of_struct_pointers__8
    BCC   .carry_inc@2
    INC   __local_test_array_of_struct_pointers__9

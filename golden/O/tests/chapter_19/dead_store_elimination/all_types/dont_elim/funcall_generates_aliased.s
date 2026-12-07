@@ -2,8 +2,8 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+i	EQU	$26
 __local_main__x	EQU	$82
-__local_get_ptr_val__0	EQU	$84
 
 ; @zp-link-meta-begin
 ; def get_ptr_val params= locals=__local_get_ptr_val__0 indirect=false in_cycle=false
@@ -14,7 +14,8 @@ __local_get_ptr_val__0	EQU	$84
 ; item set_ptr section=.text local=false zero=false
 ; item get_ptr_val section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item i section=.bss local=true zero=true
+; item __zp_init section=.text local=false zero=false
+; zp i size=2 at=auto def=true init=$00,$00 weight=10 local=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -28,17 +29,11 @@ set_ptr:
 get_ptr_val:
    SUBROUTINE
 
-   LDA   i
-   STA   DPTR
-   LDA   i+1
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
-   STA   __local_get_ptr_val__0
-   INY
-   LDA   (DPTR),Y
+   LDY   #$01
+   LDA   (i),Y
    TAX
-   LDA   __local_get_ptr_val__0
+   DEY
+   LDA   (i),Y
    RTS
 
 main:
@@ -57,5 +52,10 @@ main:
    STA   __local_main__x+1
    JMP   get_ptr_val
 
-i:
-   DS.B  2
+__zp_init:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   i
+   STA   i+1
+   RTS

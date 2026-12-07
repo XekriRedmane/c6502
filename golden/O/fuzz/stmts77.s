@@ -5,11 +5,11 @@ DPTR	EQU	$24
 z4	EQU	$26
 z5	EQU	$27
 z6	EQU	$29
-g2	EQU	$2A
-g3	EQU	$2C
-gp10	EQU	$2D
-g1	EQU	$2F
-gp9	EQU	$30
+gp10	EQU	$2A
+gp9	EQU	$2C
+g2	EQU	$2E
+g3	EQU	$30
+g1	EQU	$31
 __local_f23__0	EQU	$80
 __zpabi_f16__p19_0	EQU	$80
 __local_f23__1	EQU	$81
@@ -86,11 +86,11 @@ __local_mix__3	EQU	$98
 ; zp z4 size=1 at=auto def=true init=$09
 ; zp z5 size=2 at=auto def=true init=$7F,$00
 ; zp z6 size=1 at=auto def=true init=$7F
+; zp gp10 size=2 at=auto def=true init=<z5,>z5 weight=765
+; zp gp9 size=2 at=auto def=true init=<z6,>z6 weight=243
 ; zp g2 size=2 at=auto def=true init=$FF,$00 weight=227
 ; zp g3 size=1 at=auto def=true init=$FF weight=44
-; zp gp10 size=2 at=auto def=true init=<z5,>z5 weight=85
 ; zp g1 size=1 at=auto def=true init=$00 weight=17
-; zp gp9 size=2 at=auto def=true init=<z6,>z6 weight=27
 ; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
 

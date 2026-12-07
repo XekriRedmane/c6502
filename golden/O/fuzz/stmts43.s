@@ -83,8 +83,8 @@ __local_mix__3	EQU	$9F
 ; item @5.s17 section=.data local=true zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp z3 size=1 at=auto def=true init=$00
-; zp gp7 size=2 at=auto def=true init=<g2,>g2 weight=26
-; zp gp6 size=2 at=auto def=true init=<g1,>g1 weight=19
+; zp gp7 size=2 at=auto def=true init=<g2,>g2 weight=234
+; zp gp6 size=2 at=auto def=true init=<g1,>g1 weight=171
 ; zp g1 size=4 at=auto def=true init=$03,$00,$00,$00 weight=19
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end

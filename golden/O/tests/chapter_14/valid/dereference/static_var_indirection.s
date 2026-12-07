@@ -2,6 +2,8 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+dbl_ptr	EQU	$26
+@1.p	EQU	$28
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
@@ -29,13 +31,13 @@ __local_increment_ptr__6	EQU	$9E
 ; call main -> modify_ptr
 ; item modify_ptr section=.text local=false zero=false
 ; item increment_ptr section=.text local=false zero=false
-; item increment_ptr@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item w section=.data local=false zero=false
 ; item x section=.data local=false zero=false
 ; item y section=.data local=false zero=false
-; item dbl_ptr section=.bss local=false zero=true
-; item @1.p section=.bss local=true zero=true
+; item __zp_init section=.text local=false zero=false
+; zp dbl_ptr size=2 at=auto def=true init=$00,$00 weight=29
+; zp @1.p size=2 at=auto def=true init=$00,$00 weight=10 local=true
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 
@@ -50,63 +52,58 @@ modify_ptr:
    STA   @1.p
    STX   @1.p+1
 .if_end@0:
-   LDA   @1.p
-   STA   DPTR
-   LDA   @1.p+1
-   STA   DPTR+1
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (@1.p),Y
    STA   HARGS+16
    INY
-   LDA   (DPTR),Y
+   LDA   (@1.p),Y
    STA   HARGS+17
    INY
-   LDA   (DPTR),Y
+   LDA   (@1.p),Y
    STA   HARGS+18
    INY
-   LDA   (DPTR),Y
+   LDA   (@1.p),Y
    STA   HARGS+19
    INY
-   LDA   (DPTR),Y
+   LDA   (@1.p),Y
    STA   HARGS+20
    INY
-   LDA   (DPTR),Y
+   LDA   (@1.p),Y
    STA   HARGS+21
    INY
-   LDA   (DPTR),Y
+   LDA   (@1.p),Y
    STA   HARGS+22
    INY
-   LDA   (DPTR),Y
+   LDA   (@1.p),Y
    STA   HARGS+23
    RTS
 
 increment_ptr:
    SUBROUTINE
 
-   JSR   increment_ptr@run0
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   HARGS
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   HARGS+1
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   HARGS+2
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   HARGS+3
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   HARGS+4
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   HARGS+5
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   HARGS+6
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
@@ -135,49 +132,32 @@ increment_ptr:
    STA   __local_increment_ptr__1
    LDA   HARGS+23
    STA   __local_increment_ptr__0
-   JSR   increment_ptr@run0
    LDA   HARGS+16
    LDY   #$00
-   STA   (DPTR),Y
-   JSR   increment_ptr@run0
+   STA   (dbl_ptr),Y
    LDA   __local_increment_ptr__6
-   LDY   #$01
-   STA   (DPTR),Y
-   JSR   increment_ptr@run0
+   INY
+   STA   (dbl_ptr),Y
    LDA   __local_increment_ptr__5
-   LDY   #$02
-   STA   (DPTR),Y
-   JSR   increment_ptr@run0
+   INY
+   STA   (dbl_ptr),Y
    LDA   __local_increment_ptr__4
-   LDY   #$03
-   STA   (DPTR),Y
-   JSR   increment_ptr@run0
+   INY
+   STA   (dbl_ptr),Y
    LDA   __local_increment_ptr__3
-   LDY   #$04
-   STA   (DPTR),Y
-   JSR   increment_ptr@run0
+   INY
+   STA   (dbl_ptr),Y
    LDA   __local_increment_ptr__2
-   LDY   #$05
-   STA   (DPTR),Y
-   JSR   increment_ptr@run0
+   INY
+   STA   (dbl_ptr),Y
    LDA   __local_increment_ptr__1
-   LDY   #$06
-   STA   (DPTR),Y
-   JSR   increment_ptr@run0
+   INY
+   STA   (dbl_ptr),Y
    LDA   __local_increment_ptr__0
-   LDY   #$07
-   STA   (DPTR),Y
+   INY
+   STA   (dbl_ptr),Y
    LDX   #$00
    TXA
-   RTS
-
-increment_ptr@run0:
-   SUBROUTINE
-
-   LDA   dbl_ptr
-   STA   DPTR
-   LDA   dbl_ptr+1
-   STA   DPTR+1
    RTS
 
 main:
@@ -338,30 +318,29 @@ main:
    LDA   #>__local_main__d
    STA   dbl_ptr+1
    JSR   increment_ptr
-   JSR   increment_ptr@run0
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   __local_main__7
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   __local_main__6
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   __local_main__5
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   __local_main__4
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   __local_main__3
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   __local_main__2
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    STA   __local_main__1
    INY
-   LDA   (DPTR),Y
+   LDA   (dbl_ptr),Y
    CMP   #$40
    BNE   .jcmp_skip@6
    LDA   __local_main__1
@@ -397,8 +376,12 @@ x:
 y:
    DC.L  $0000FFFF
 
-dbl_ptr:
-   DS.B  2
+__zp_init:
+   SUBROUTINE
 
-@1.p:
-   DS.B  2
+   LDA   #$00
+   STA   dbl_ptr
+   STA   dbl_ptr+1
+   STA   @1.p
+   STA   @1.p+1
+   RTS

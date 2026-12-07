@@ -2,6 +2,7 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+ptr	EQU	$26
 __zpabi_validate_array__start_0	EQU	$80
 __zpabi_validate_array__start_1	EQU	$81
 __zpabi_validate_array__code_0	EQU	$82
@@ -67,11 +68,12 @@ __local_validate_array__3	EQU	$95
 ; item test_copy_to_offset section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item y section=.data local=true zero=false
-; item ptr section=.bss local=true zero=true
 ; item to_validate section=.bss local=true zero=true
 ; item @10.b section=.bss local=true zero=true
 ; item @15.b section=.data local=true zero=false
 ; item @16.container section=.data local=true zero=false
+; item __zp_init section=.text local=false zero=false
+; zp ptr size=2 at=auto def=true init=$00,$00 weight=10 local=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -201,13 +203,9 @@ validate_static:
 test_load:
    SUBROUTINE
 
-   LDA   ptr
-   STA   DPTR
-   LDA   ptr+1
-   STA   DPTR+1
    LDY   #$02
 .test_load@reroll@0:
-   LDA   (DPTR),Y
+   LDA   (ptr),Y
    STA   @10.b,Y
    DEY
    BPL   .test_load@reroll@0
@@ -463,9 +461,6 @@ main:
 y:
    DC.B  $00, $01, $02
 
-ptr:
-   DS.B  2
-
 to_validate:
    DS.B  3
 
@@ -479,3 +474,11 @@ to_validate:
    DC.B  $64
    DC.B  $09, $0A, $0B
    DC.B  $31, $32, $33
+
+__zp_init:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   ptr
+   STA   ptr+1
+   RTS

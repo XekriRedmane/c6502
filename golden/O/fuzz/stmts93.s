@@ -3,6 +3,7 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 z3	EQU	$26
+gp6	EQU	$27
 __zpabi_f7__pp9_0	EQU	$80
 __zpabi_f7__pp9_1	EQU	$81
 __zpabi_mix__v_0	EQU	$82
@@ -45,9 +46,9 @@ __local_mix__3	EQU	$8C
 ; item g2 section=.bss local=false zero=true
 ; item ga4 section=.data local=false zero=false
 ; item gs5 section=.data local=false zero=false
-; item gp6 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp z3 size=1 at=auto def=true init=$01
+; zp gp6 size=2 at=auto def=true init=<g2,>g2 weight=18
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -195,11 +196,7 @@ f7:
    BPL   .vthread@0
    RTS
 .cond_else@0:
-   LDA   gp6
-   STA   DPTR
-   LDA   gp6+1
-   STA   DPTR+1
-   LDA   (DPTR),Y
+   LDA   (gp6),Y
 .vthread@0:
    RTS
 
@@ -231,12 +228,8 @@ main:
    SBC   __local_main__1
    LDA   #$00
    ROL
-   LDX   gp6
-   STX   DPTR
-   LDX   gp6+1
-   STX   DPTR+1
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (gp6),Y
    JSR   fin0
    JSR   fin1
    JSR   fin2
@@ -266,12 +259,13 @@ gs5:
    DC.B  $80
    DC.W  $00FF
 
-gp6:
-   DC.W  g2
-
 __zp_init:
    SUBROUTINE
 
    LDA   #$01
    STA   z3
+   LDA   #<g2
+   STA   gp6
+   LDA   #>g2
+   STA   gp6+1
    RTS

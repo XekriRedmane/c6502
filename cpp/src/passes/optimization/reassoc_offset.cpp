@@ -79,6 +79,55 @@ bool unchanged_between(const framework::Instrs& instrs, std::size_t from, std::s
   return true;
 }
 
+// Returns whether `v` is an SSA name defined by a ZeroExtend or a
+// SignExtend of a 1-byte Var.
+bool extends_byte(const ir::Type_val& v, const std::map<std::string, std::size_t, std::less<>>& defs,
+                  const framework::Instrs& instrs, const PassContext& ctx) {
+  const auto* var = std::get_if<ir::Var>(&v);
+  if (var == nullptr) {
+    return false;
+  }
+  const auto it = defs.find(var->name);
+  if (it == defs.end()) {
+    return false;
+  }
+  const ir::Type_val* src = nullptr;
+  if (const auto* z = std::get_if<ir::ZeroExtend>(&instrs[it->second])) {
+    src = &z->src;
+  } else if (const auto* s = std::get_if<ir::SignExtend>(&instrs[it->second])) {
+    src = &s->src;
+  }
+  const auto* src_var = src != nullptr ? std::get_if<ir::Var>(src) : nullptr;
+  return src_var != nullptr && width(ctx, *src) == 1;
+}
+
+// Returns whether `v` is an address known when linking, which is a
+// Constant, a `GetAddress`, or a short chain of Copies from one of them.
+bool fixed_address(const ir::Type_val& v, const std::map<std::string, std::size_t, std::less<>>& defs,
+                   const framework::Instrs& instrs) {
+  const ir::Type_val* cur = &v;
+  for (int hop = 0; hop < 5; ++hop) {
+    const auto* var = std::get_if<ir::Var>(cur);
+    if (var == nullptr) {
+      return true;
+    }
+    const auto it = defs.find(var->name);
+    if (it == defs.end()) {
+      return false;
+    }
+    const auto& def = instrs[it->second];
+    if (std::holds_alternative<ir::GetAddress>(def)) {
+      return true;
+    }
+    const auto* copy = std::get_if<ir::Copy>(&def);
+    if (copy == nullptr) {
+      return false;
+    }
+    cur = &copy->src;
+  }
+  return false;
+}
+
 }  // namespace
 
 tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContext& ctx) {
@@ -94,6 +143,34 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
     }
   }
   const auto uses = count_uses(instrs);
+  // The number of adds of each byte index `e` to a base `x` or to
+  // `x + k`, keyed by the names of `e` and `x`.
+  std::map<std::pair<std::string, std::string>, int> index_sums;
+  const auto base_of = [&](const ir::Type_val& v) -> std::string {
+    const auto& name = std::get<ir::Var>(v).name;
+    const auto it = defs.find(name);
+    if (it != defs.end()) {
+      if (const auto* b = std::get_if<ir::Binary>(&instrs[it->second]);
+          b != nullptr && ir::kind(b->op) == BK::Add) {
+        if (const auto split = split_const(b->src1, b->src2)) {
+          return std::get<ir::Var>(*split->second).name;
+        }
+      }
+    }
+    return name;
+  };
+  for (const auto& ins : instrs) {
+    const auto* b = std::get_if<ir::Binary>(&ins);
+    if (b == nullptr || ir::kind(b->op) != BK::Add || !asdl::isa<ir::Var>(b->src1) ||
+        !asdl::isa<ir::Var>(b->src2)) {
+      continue;
+    }
+    if (extends_byte(b->src1, defs, instrs, ctx)) {
+      ++index_sums[{std::get<ir::Var>(b->src1).name, base_of(b->src2)}];
+    } else if (extends_byte(b->src2, defs, instrs, ctx)) {
+      ++index_sums[{std::get<ir::Var>(b->src2).name, base_of(b->src1)}];
+    }
+  }
   std::map<std::size_t, framework::Instrs> rewrites;
   std::set<std::size_t> dropped;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
@@ -136,6 +213,19 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
       const auto* x_var = std::get_if<ir::Var>(x);
       if (width(ctx, *x) != w || x_var == nullptr ||
           !unchanged_between(instrs, j->second, i, x_var->name, ctx)) {
+        continue;
+      }
+      // In `ext(i) + (x + k)`, with `x` a pointer computed at run time,
+      // recognize_indirect_indexed makes `x + k` the pointer of `(p),Y`
+      // with `i` in Y, and `x + k` can be computed once outside a loop
+      // over `i`. Moving `k` out would add `i` to `x` in 16 bits at each
+      // access. `k` is still moved out when `x` is a fixed address, since
+      // `x+k,X` needs no pointer, and when another access adds `i` to `x`
+      // too, as `t[b]` and `t[b + 128]` do, since `x + i` is then worth
+      // computing once.
+      if (extends_byte(*p, defs, instrs, ctx) && !extends_byte(*x, defs, instrs, ctx) &&
+          !fixed_address(*x, defs, instrs) &&
+          index_sums[{std::get<ir::Var>(*p).name, x_var->name}] == 1) {
         continue;
       }
       const std::string tmp = dst->name + ".ra";

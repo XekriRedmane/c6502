@@ -5,8 +5,9 @@ DPTR	EQU	$24
 z3	EQU	$26
 z4	EQU	$2E
 z5	EQU	$2F
-g1	EQU	$31
-gp9	EQU	$33
+gp9	EQU	$31
+g1	EQU	$33
+gp8	EQU	$35
 __zpabi_f17__p20_0	EQU	$80
 __zpabi_f17__p20_1	EQU	$81
 __zpabi_f10__p11_0	EQU	$82
@@ -79,13 +80,13 @@ __local_mix__3	EQU	$AB
 ; item g2 section=.data local=false zero=false
 ; item ga6 section=.data local=false zero=false
 ; item gs7 section=.data local=false zero=false
-; item gp8 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp z3 size=8 at=auto def=true init=$FF,$7F,$00,$00,$00,$00,$00,$00
 ; zp z4 size=1 at=auto def=true init=$FF
 ; zp z5 size=2 at=auto def=true init=$01,$00
+; zp gp9 size=2 at=auto def=true init=<g2,>g2 weight=585
 ; zp g1 size=2 at=auto def=true init=$00,$01 weight=131
-; zp gp9 size=2 at=auto def=true init=<g2,>g2 weight=65
+; zp gp8 size=2 at=auto def=true init=<z4,>z4 weight=9
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -240,11 +241,7 @@ f10:
    STA   (gp9),Y
    LDA   #$00
    STA   __local_f10__l15
-   LDA   gp8
-   STA   DPTR
-   LDA   gp8+1
-   STA   DPTR+1
-   LDA   (DPTR),Y
+   LDA   (gp8),Y
    STA   __local_f10__1
    LDA   gs7+1
    BMI   .sx_neg@6
@@ -488,9 +485,6 @@ gs7:
    DC.B  $FF
    DC.B  $07
 
-gp8:
-   DC.W  z4
-
 __zp_init:
    SUBROUTINE
 
@@ -511,6 +505,10 @@ __zp_init:
    STA   z4
    LDA   #$7F
    STA   z3+1
+   LDA   #<z4
+   STA   gp8
+   LDA   #>z4
+   STA   gp8+1
    LDA   #<g2
    STA   gp9
    LDA   #>g2

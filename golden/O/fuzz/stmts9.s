@@ -82,8 +82,8 @@ __local_mix__3	EQU	$A7
 ; item ga4 section=.data local=false zero=false
 ; item gs5 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; zp gp7 size=2 at=auto def=true init=<g1,>g1 weight=30
-; zp gp6 size=2 at=auto def=true init=<g3,>g3 weight=27
+; zp gp7 size=2 at=auto def=true init=<g1,>g1 weight=270
+; zp gp6 size=2 at=auto def=true init=<g3,>g3 weight=243
 ; zp g1 size=1 at=auto def=true init=$7F weight=4
 ; zp g2 size=4 at=auto def=true init=$80,$00,$00,$00 weight=13
 ; runtime hargs_size=32 hargs_need=18

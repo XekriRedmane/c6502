@@ -72,8 +72,10 @@ ZpGlobals allocate_zp_globals(const SymbolTable& symbols, const TypeTable* types
 // Returns each name's weighted count of references in the TAC program
 // `prog`: every mention in an instruction other than `GetAddress`,
 // `Label`, or a jump's target, times 8 for each loop around it, up to 3
-// deep. A loop is the span from a label to a jump back to it. The names
-// are in the order of their first mention.
+// deep. A loop is the span from a label to a jump back to it. A pointer
+// static counts 8 more, times the same loop factor, for each load or
+// store through it, for the copy into DPTR that zero page saves. The
+// names are in the order of their first mention.
 OrderedMap<std::string, asdl::Int> access_weights(const tac_ast::Program& prog);
 
 // Returns `allocate_zp_globals` for a unit whose unoptimized TAC is

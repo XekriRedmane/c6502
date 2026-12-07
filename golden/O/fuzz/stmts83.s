@@ -3,7 +3,8 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 g1	EQU	$26
-g3	EQU	$27
+gp7	EQU	$27
+g3	EQU	$29
 __local_main__l15	EQU	$80
 __zpabi_f8__p9_0	EQU	$80
 __local_main__0	EQU	$81
@@ -55,9 +56,9 @@ __local_mix__3	EQU	$95
 ; item g4 section=.data local=false zero=false
 ; item ga5 section=.data local=false zero=false
 ; item gs6 section=.data local=false zero=false
-; item gp7 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g1 size=1 at=auto def=true init=$02 weight=22
+; zp gp7 size=2 at=auto def=true init=<g3,>g3 weight=27
 ; zp g3 size=1 at=auto def=true init=$7F weight=6
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -342,16 +343,12 @@ f8:
    ASL
    RTS
 .if_else@2:
-   LDA   gp7
-   STA   DPTR
-   LDA   gp7+1
-   STA   DPTR+1
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (gp7),Y
    SEC
    SBC   #$01
    AND   #$7F
-   STA   (DPTR),Y
+   STA   (gp7),Y
    JMP   .switch@0_break
 
 main:
@@ -389,9 +386,6 @@ gs6:
    DC.B  $7F
    DC.W  $8000
 
-gp7:
-   DC.W  g3
-
 __zp_init:
    SUBROUTINE
 
@@ -399,4 +393,8 @@ __zp_init:
    STA   g1
    LDA   #$7F
    STA   g3
+   LDA   #<g3
+   STA   gp7
+   LDA   #>g3
+   STA   gp7+1
    RTS

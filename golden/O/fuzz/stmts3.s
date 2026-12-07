@@ -5,11 +5,12 @@ DPTR	EQU	$24
 z5	EQU	$26
 z6	EQU	$28
 z7	EQU	$2C
-g1	EQU	$2E
-g3	EQU	$2F
-g2	EQU	$30
-gp10	EQU	$31
-g4	EQU	$33
+gp10	EQU	$2E
+g1	EQU	$30
+g3	EQU	$31
+g2	EQU	$32
+gp11	EQU	$33
+g4	EQU	$35
 __local_f29__0	EQU	$80
 __zpabi_f19__p20_0	EQU	$80
 __zpabi_f19__p20_1	EQU	$81
@@ -120,15 +121,15 @@ __local_mix__3	EQU	$B9
 ; item acc section=.bss local=false zero=true
 ; item ga8 section=.data local=false zero=false
 ; item gs9 section=.data local=false zero=false
-; item gp11 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp z5 size=2 at=auto def=true init=$00,$00
 ; zp z6 size=4 at=auto def=true init=$FF,$FF,$FF,$FF
 ; zp z7 size=2 at=auto def=true init=$FF,$FF
+; zp gp10 size=2 at=auto def=true init=<z6,>z6 weight=90
 ; zp g1 size=1 at=auto def=true init=$00 weight=30
 ; zp g3 size=1 at=auto def=true init=$FF weight=18
 ; zp g2 size=1 at=auto def=true init=$AC weight=8
-; zp gp10 size=2 at=auto def=true init=<z6,>z6 weight=10
+; zp gp11 size=2 at=auto def=true init=<g2,>g2 weight=9
 ; zp g4 size=4 at=auto def=true init=$FF,$FF,$00,$00 weight=12
 ; runtime hargs_size=32 hargs_need=21
 ; @zp-link-meta-end
@@ -852,12 +853,8 @@ main:
 
    LDA   #$80
    STA   __local_main__l39
-   LDA   gp11
-   STA   DPTR
-   LDA   gp11+1
-   STA   DPTR+1
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (gp11),Y
    STA   __local_main__3
    BMI   .sx_neg@29
    LDA   #$00
@@ -1148,9 +1145,6 @@ gs9:
    DC.B  $0C
    DS.B  4
 
-gp11:
-   DC.W  g2
-
 __zp_init:
    SUBROUTINE
 
@@ -1176,4 +1170,8 @@ __zp_init:
    STA   gp10
    LDA   #>z6
    STA   gp10+1
+   LDA   #<g2
+   STA   gp11
+   LDA   #>g2
+   STA   gp11+1
    RTS

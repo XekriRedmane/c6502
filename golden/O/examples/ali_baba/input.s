@@ -40,28 +40,25 @@ __local_input_loop__0	EQU	$87
 __local_input_loop__1	EQU	$88
 __local_input_loop__2	EQU	$89
 __local_input_loop__3	EQU	$8A
-__local_input_loop__4	EQU	$8B
-__local_read_keyboard__0	EQU	$8D
-__local_setup_input__m	EQU	$8D
-__local_draw_option__o	EQU	$8E
-__local_setup_input__i	EQU	$8E
-__local_draw_option__1	EQU	$8F
-__local_setup_input__0	EQU	$8F
-__local_check_input__1	EQU	$90
-__local_setup_input__1	EQU	$90
-__local_read_paddle__0	EQU	$91
-__local_setup_input__2	EQU	$91
-__local_setup_input__3	EQU	$92
-__local_joy_to_zone__old_zone	EQU	$93
-__local_setup_input__n	EQU	$93
-__local_format_slot_number__ones	EQU	$94
-__local_option__0	EQU	$94
-__local_check_combat_eligibility__0	EQU	$95
-__local_option__1	EQU	$95
-__local_check_combat_eligibility__1	EQU	$96
-__local_option__2	EQU	$96
-__local_option__3	EQU	$97
-__local_option__n	EQU	$98
+__local_read_keyboard__0	EQU	$8B
+__local_setup_input__m	EQU	$8B
+__local_draw_option__o	EQU	$8C
+__local_setup_input__i	EQU	$8C
+__local_draw_option__1	EQU	$8D
+__local_setup_input__0	EQU	$8D
+__local_check_input__1	EQU	$8E
+__local_setup_input__1	EQU	$8E
+__local_read_paddle__0	EQU	$8F
+__local_joy_to_zone__old_zone	EQU	$91
+__local_setup_input__n	EQU	$91
+__local_format_slot_number__ones	EQU	$92
+__local_option__0	EQU	$92
+__local_check_combat_eligibility__0	EQU	$93
+__local_option__1	EQU	$93
+__local_check_combat_eligibility__1	EQU	$94
+__local_option__2	EQU	$94
+__local_option__3	EQU	$95
+__local_option__n	EQU	$96
 MENU_DESC_PTR	EQU	$C0
 MENU_OPTION_PTR	EQU	$C2
 TUNE_PC	EQU	$E4
@@ -254,7 +251,7 @@ WAIT	EQU	$FCA8
 ; def format_slot_number params= locals=__local_format_slot_number__ones,__local_format_slot_number__tens indirect=false in_cycle=false
 ; def get_input_table_ptr params= locals= indirect=false in_cycle=false
 ; def init_world params= locals=__local_init_world__0 indirect=false in_cycle=false nz=true
-; def input_loop params=__zpabi_input_loop__m_0,__zpabi_input_loop__m_1 locals=__local_input_loop__m,__local_input_loop__o_0,__local_input_loop__o_1,__local_input_loop__0,__local_input_loop__1,__local_input_loop__2,__local_input_loop__3,__local_input_loop__4,__local_input_loop__5 indirect=false in_cycle=false param_regs=A,X nz=true
+; def input_loop params=__zpabi_input_loop__m_0,__zpabi_input_loop__m_1 locals=__local_input_loop__m,__local_input_loop__o_0,__local_input_loop__o_1,__local_input_loop__0,__local_input_loop__1,__local_input_loop__2,__local_input_loop__3 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def joy_to_zone params=__zpabi_joy_to_zone__old_zone,__zpabi_joy_to_zone__reading locals=__local_joy_to_zone__reading,__local_joy_to_zone__0,__local_joy_to_zone__old_zone indirect=false in_cycle=false param_regs=A,X nz=true
 ; def menu_attack_target params= locals=__local_menu_attack_target__0 indirect=false in_cycle=false nz=true
 ; def menu_check_attack params= locals=__local_menu_check_attack__0 indirect=false in_cycle=false nz=true
@@ -855,32 +852,29 @@ setup_input:
    BEQ   .i13_if_end@2
    LDY   #$06
    LDA   (option@ret),Y
-   STA   __local_setup_input__2
+   STA   __local_setup_input__0
    INY
    LDA   (option@ret),Y
-   STA   __local_setup_input__3
-   LDY   #$00
-   LDA   (__local_setup_input__2),Y
    STA   __local_setup_input__1
+   LDY   #$00
+   LDA   (__local_setup_input__0),Y
+   STA   __local_setup_input__i
+   INC   __local_setup_input__0
+   BNE   .inc_done@0
+   INC   __local_setup_input__1
+.inc_done@0:
    INY
    LDA   (option@ret),Y
    TAX
-   LDA   #$00
-   STA   __local_setup_input__0
+   DEY
    BEQ   .i13_i4_loop@1_start
 .setup_input@rot@1:
-   ADC   __local_setup_input__2
-   STA   __local_setup_input__m
-   LDA   #$00
-   ADC   __local_setup_input__3
-   STA   __local_setup_input__i
-   LDA   (__local_setup_input__m),Y
+   LDA   (__local_setup_input__0),Y
    STA   INPUT_BUFFER,X
-   INC   __local_setup_input__0
+   INY
    INX
 .i13_i4_loop@1_start:
-   LDA   __local_setup_input__0
-   CMP   __local_setup_input__1
+   CPY   __local_setup_input__i
    BCC   .setup_input@rot@1
 .i13_if_end@2:
    DEC   __local_setup_input__n
@@ -917,36 +911,35 @@ input_loop:
    LDA   CURRENT_SELECTION
    JSR   option
    LDA   option@ret
-   STA   __local_input_loop__3
+   STA   __local_input_loop__2
    LDA   option@ret+1
-   STA   __local_input_loop__4
+   STA   __local_input_loop__3
    JSR   set_inverse_video
-   LDX   __local_input_loop__4
-   LDA   __local_input_loop__3
+   LDX   __local_input_loop__3
+   LDA   __local_input_loop__2
    JSR   draw_option
    JSR   read_keyboard
-   STA   __local_input_loop__2
+   STA   __local_input_loop__1
    BNE   .if_end@7
    LDY   #$08
-   LDA   (__local_input_loop__3),Y
+   LDA   (__local_input_loop__2),Y
    RTS
 .if_end@7:
-   LDA   __local_input_loop__3
+   LDA   __local_input_loop__2
    STA   __local_input_loop__o_0
-   LDA   __local_input_loop__4
+   LDA   __local_input_loop__3
    STA   __local_input_loop__o_1
 .i14_loop@4_start:
-   LDA   __local_input_loop__2
-   SEC
-   SBC   #$01
+   LDA   __local_input_loop__o_0
    CLC
-   ADC   __local_input_loop__o_0
-   STA   __local_input_loop__0
-   LDA   #$00
-   ADC   __local_input_loop__o_1
-   STA   __local_input_loop__1
-   LDY   #$02
-   LDA   (__local_input_loop__0),Y
+   ADC   #$02
+   STA   __local_input_loop__o_0
+   BCC   .carry_inc@2
+   INC   __local_input_loop__o_1
+.carry_inc@2:
+   LDY   __local_input_loop__1
+   DEY
+   LDA   (__local_input_loop__o_0),Y
    STA   __local_input_loop__0
    BEQ   .i14@end
    CMP   CURRENT_SELECTION
@@ -972,8 +965,8 @@ input_loop:
    JMP   .loop@5_start
 .if_else@11:
    STA   CURRENT_SELECTION
-   LDX   __local_input_loop__4
-   LDA   __local_input_loop__3
+   LDX   __local_input_loop__3
+   LDA   __local_input_loop__2
    JSR   draw_option
    JMP   .loop@5_start
 

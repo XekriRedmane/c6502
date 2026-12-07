@@ -63,8 +63,8 @@ __local_test_static_local_pointer__a_0	EQU	$88
 ; item @6.static_struct section=.bss local=true zero=true
 ; item g section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
-; zp g_ptr size=2 at=auto def=true init=$00,$00 weight=14
-; zp @10.struct_ptr size=2 at=auto def=true init=$00,$00 weight=6 local=true
+; zp g_ptr size=2 at=auto def=true init=$00,$00 weight=110
+; zp @10.struct_ptr size=2 at=auto def=true init=$00,$00 weight=38 local=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

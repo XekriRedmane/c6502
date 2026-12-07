@@ -2,8 +2,8 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+glob	EQU	$26
 __local_main__1	EQU	$81
-__local_target__0	EQU	$82
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
@@ -11,8 +11,9 @@ __local_target__0	EQU	$82
 ; call main -> target
 ; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item glob section=.bss local=false zero=true
 ; item i section=.data local=false zero=false
+; item __zp_init section=.text local=false zero=false
+; zp glob size=2 at=auto def=true init=$00,$00 weight=19
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -21,17 +22,10 @@ target:
 
    LDA   #<i
    STA   glob
-   LDY   #>i
-   STY   glob+1
-   STA   DPTR
-   STY   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
-   STA   __local_target__0
-   INY
-   LDA   (DPTR),Y
-   TAX
-   LDA   __local_target__0
+   LDA   #>i
+   STA   glob+1
+   LDX   i+1
+   LDA   i
    RTS
 
 main:
@@ -49,15 +43,11 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   glob
-   STA   DPTR
-   LDA   glob+1
-   STA   DPTR+1
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (glob),Y
    STA   __local_main__1
    INY
-   LDA   (DPTR),Y
+   LDA   (glob),Y
    BNE   .jcmp_skip@1
    LDA   __local_main__1
    CMP   #$0A
@@ -71,8 +61,13 @@ main:
    TXA
    RTS
 
-glob:
-   DS.B  2
-
 i:
    DC.W  $000A
+
+__zp_init:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   glob
+   STA   glob+1
+   RTS

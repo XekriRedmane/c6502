@@ -84,7 +84,7 @@ __local_mix__3	EQU	$98
 ; item __zp_init section=.text local=false zero=false
 ; zp z4 size=2 at=auto def=true init=$7F,$00
 ; zp z5 size=4 at=auto def=true init=$80,$00,$00,$00
-; zp gp8 size=2 at=auto def=true init=<g1,>g1 weight=104
+; zp gp8 size=2 at=auto def=true init=<g1,>g1 weight=936
 ; zp g3 size=2 at=auto def=true init=$02,$00 weight=68
 ; zp g1 size=1 at=auto def=true init=$FF weight=12
 ; zp g2 size=1 at=auto def=true init=$00 weight=3

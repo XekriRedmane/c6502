@@ -16,9 +16,8 @@
 //
 // `zp_slot_symbols` are the compiler's own zero-page slot symbols,
 // which several passes treat as scratch that's dead at return.
-// `zp_global_symbols` are the user zero-page globals. Of the passes,
-// only `memory_value_propagation`, `redundant_load`, and
-// `pointer_self_store_drop` get them, merged with the slots, so that
+// `zp_global_symbols` are the user zero-page globals. The passes given
+// `zp_addrs` get them merged with the slots, so that
 // `memory_value_propagation` can use a zero-page pointer global as an
 // `(zp),Y` base. `memory_value_propagation` gets `noreturn` too, the
 // functions that never return, whose calls end its call summaries'
@@ -67,6 +66,7 @@
 #include "passes/const_arith_fold.h"
 #include "passes/constant_store_order.h"
 #include "passes/cpx_cpy_peephole.h"
+#include "passes/copied_y_index.h"
 #include "passes/cross_jump.h"
 #include "passes/dead_a_arith.h"
 #include "passes/dead_label_drop.h"
@@ -148,6 +148,8 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
        [ctx, zp_cells, zp_addrs, nr](P p) {
          return apply_memory_value_propagation(std::move(p), ctx, zp_addrs, *nr);
        }},
+      {"copied_y_index",
+       [zp_cells, zp_addrs](P p) { return apply_copied_y_index(std::move(p), zp_addrs); }},
       {"shift_in_a", [](P p) { return apply_shift_in_a(std::move(p)); }},
       {"redundant_load_after_rmw",
        [](P p) { return apply_redundant_load_after_rmw(std::move(p)); }},

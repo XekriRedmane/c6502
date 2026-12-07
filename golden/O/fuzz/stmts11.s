@@ -2,9 +2,9 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-g1	EQU	$26
-gp6	EQU	$28
-gp5	EQU	$2A
+gp6	EQU	$26
+gp5	EQU	$28
+g1	EQU	$2A
 g2	EQU	$2C
 __zpabi_f7__p8_0	EQU	$80
 __zpabi_f7__p8_1	EQU	$81
@@ -62,9 +62,9 @@ __local_mix__3	EQU	$9A
 ; item gs4 section=.data local=false zero=false
 ; item @3.s13 section=.bss local=true zero=true
 ; item __zp_init section=.text local=false zero=false
+; zp gp6 size=2 at=auto def=true init=<g1,>g1 weight=162
+; zp gp5 size=2 at=auto def=true init=<g2,>g2 weight=153
 ; zp g1 size=2 at=auto def=true init=$00,$80 weight=137
-; zp gp6 size=2 at=auto def=true init=<g1,>g1 weight=18
-; zp gp5 size=2 at=auto def=true init=<g2,>g2 weight=17
 ; zp g2 size=1 at=auto def=true init=$02 weight=3
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end

@@ -2,21 +2,18 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+union_ptr	EQU	$26
 __local_main__0	EQU	$80
-__local_main__1	EQU	$81
-__local_main__2	EQU	$82
 __local_main__3	EQU	$83
 __local_main__4	EQU	$84
 __local_main__5	EQU	$85
-__local_main__6	EQU	$86
-__local_main__7	EQU	$87
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
-; item main@run0 section=.text local=true zero=false
 ; item my_union section=.data local=true zero=false
-; item union_ptr section=.bss local=true zero=true
+; item __zp_init section=.text local=false zero=false
+; zp union_ptr size=2 at=auto def=true init=$00,$00 weight=37 local=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -101,66 +98,33 @@ main:
    INY
    JMP   .loop@1_start
 .loop@1_break:
-   JSR   main@run0
    LDA   #$00
+   STA   my_union
    LDY   #$00
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
+   STY   my_union+1
+   STY   my_union+2
+   STY   my_union+3
+   STY   my_union+4
+   STA   my_union+5
    LDA   #$F0
-   INY
-   STA   (DPTR),Y
+   STA   my_union+6
    LDA   #$BF
-   INY
-   STA   (DPTR),Y
-   JSR   main@run0
-   LDY   #$00
-   LDA   (DPTR),Y
-   STA   __local_main__7
-   INY
-   LDA   (DPTR),Y
-   STA   __local_main__6
-   INY
-   LDA   (DPTR),Y
-   STA   __local_main__5
-   INY
-   LDA   (DPTR),Y
-   STA   __local_main__4
-   INY
-   LDA   (DPTR),Y
-   STA   __local_main__3
-   INY
-   LDA   (DPTR),Y
-   STA   __local_main__2
-   INY
-   LDA   (DPTR),Y
-   STA   __local_main__1
-   INY
-   LDA   (DPTR),Y
-   STA   __local_main__0
-   LDA   __local_main__7
-   ORA   __local_main__6
+   STA   my_union+7
+   STY   __local_main__5
+   STY   __local_main__4
+   STY   __local_main__3
+   TYA
    ORA   __local_main__5
    ORA   __local_main__4
    ORA   __local_main__3
-   ORA   __local_main__2
-   ORA   __local_main__1
-   ORA   __local_main__0
+   ORA   #$F0
+   ORA   #$BF
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$03
    RTS
 .if_end@3:
    LDX   #$00
-   LDY   #$00
 .loop@2_start:
    CPX   #$06
    TYA
@@ -181,7 +145,7 @@ main:
    JMP   .loop@2_start
 .loop@2_break:
    LDY   #$06
-   LDA   (DPTR),Y
+   LDA   my_union,Y
    STA   __local_main__0
    LDA   #$00
    CMP   #$FF
@@ -195,7 +159,7 @@ main:
    RTS
 .if_end@5:
    INY
-   LDA   (DPTR),Y
+   LDA   my_union,Y
    STA   __local_main__0
    LDA   #$00
    CMP   #$FF
@@ -212,18 +176,14 @@ main:
    TXA
    RTS
 
-main@run0:
-   SUBROUTINE
-
-   LDA   union_ptr
-   STA   DPTR
-   LDA   union_ptr+1
-   STA   DPTR+1
-   RTS
-
 my_union:
    DC.L  $FFFFFFFF
    DC.L  $00000000
 
-union_ptr:
-   DS.B  2
+__zp_init:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   union_ptr
+   STA   union_ptr+1
+   RTS

@@ -13,8 +13,8 @@ namespace c6502::passes {
 // or BPL. The move is made only when the bytes of `p` that the step
 // changes are compiler slots and dead at `t`, Y is dead at `t` for an
 // `INY`, and N and Z are dead after the branch, where the step now sets
-// them. `zp_symbols` maps the compiler's zero-page slot symbols to their
-// addresses, and may be null.
+// them. `zp_symbols` maps zero-page symbols to their addresses, and may
+// be null.
 asm_ast::Program apply_test_before_step(asm_ast::Program prog, const SymbolAddrs* zp_symbols);
 
 }  // namespace c6502::passes

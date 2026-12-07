@@ -13,8 +13,8 @@ namespace c6502::passes {
 // one `LDY #0` in front of the loop, and then walks a pointer that the
 // loop steps by one with Y, in every function of `prog`. The comment at
 // the top of walking_y.cpp gives the shapes and the conditions.
-// `zp_symbols` maps the compiler's zero-page slot symbols to their
-// addresses, and may be null.
+// `zp_symbols` maps zero-page symbols to their addresses, and may be
+// null.
 asm_ast::Program apply_walking_y(asm_ast::Program prog, const SymbolAddrs* zp_symbols);
 
 // Queries about a pointer's bytes, which test_before_step uses too.

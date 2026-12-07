@@ -211,7 +211,7 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
       {"cross_jump", [](P p) { return apply_cross_jump(std::move(p)); }},
       {"via_a_store_fold", [](P p) { return apply_via_a_store_fold(std::move(p)); }},
       {"test_before_step",
-       [zp_addrs](P p) { return apply_test_before_step(std::move(p), zp_addrs); }},
+       [zp_cells, zp_addrs](P p) { return apply_test_before_step(std::move(p), zp_addrs); }},
       {"transfer_pm1_store",
        [ctx](P p) { return apply_transfer_pm1_store(std::move(p), ctx); }},
   };

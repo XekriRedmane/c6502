@@ -136,7 +136,7 @@ foreach(test_source ${C6502_TEST_SOURCES})
     endif()
   endforeach()
 endforeach()
-# The checks after Python (README.md): the golden files, whose last line
+# The checks after Python: the golden files, whose last line
 # counts the jobs that differ, and the frozen captures.
 add_test(NAME check_golden COMMAND c6502cpp check-golden --root "${C6502_ROOT}" -j 12
          WORKING_DIRECTORY "${C6502_ROOT}")

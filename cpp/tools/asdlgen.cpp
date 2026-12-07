@@ -238,8 +238,7 @@ std::string universal_newlines(std::string_view text) {
 // Each constructor is a struct with the constructor's name, each sum
 // type is `Type_<name>`, a `std::variant` of its constructors' structs,
 // and each product type is a struct `Type_<name>`, so the names match
-// the Python module's. cpp/README.md describes the representation and
-// the reasons for it.
+// the Python module's.
 
 using Lines = std::vector<std::string>;
 using Group = std::set<std::string>;
@@ -538,8 +537,8 @@ std::string cpp_header(const Module& mod, std::string_view source, std::string_v
   out.push_back("");
   extend(out, equalities);
   out.push_back("");
-  out.push_back("// The dump format's writers and readers (cpp/README.md, \"The dump");
-  out.push_back("// format\"). `asdl::dump` and `asdl::load` call them.");
+  out.push_back("// The dump format's writers and readers (cpp/src/asdl/runtime.h).");
+  out.push_back("// `asdl::dump` and `asdl::load` call them.");
   for (const Type& t : mod.types) {
     out.push_back("void write(" + kRt + "::Writer& w, const Type_" + t.name + "& v);");
     out.push_back("Type_" + t.name + " read(" + kRt + "::Reader& r, " + kRt + "::Tag<Type_" +

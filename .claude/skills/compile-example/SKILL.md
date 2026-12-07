@@ -29,8 +29,8 @@ for output. If the input `.c` doesn't exist, report it and stop.
 
 ## Command
 
-From the repository root, with the compiler built (cpp/README.md,
-"Building"):
+From the repository root, with the compiler built (the root
+CLAUDE.md's "Common commands"):
 
 ```sh
 cpp/build/bin/c6502cpp compile examples/<base>.c -S -O -o fuzz_out/<base>.s

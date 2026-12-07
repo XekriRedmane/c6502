@@ -33,8 +33,9 @@ golden/O.txt holds each unit's `-S -O` text and golden/links.txt each
 linked program's digest. The plays of each game on a stand-in Apple II
 read files from its reverse-engineering project, which isn't in this
 repository, and the root README's "Running the tests" gives the
-variables that name them. [tests/README.md](../tests/README.md) has
-more on the tests that play them.
+variables that name them. cpp/tests/test_zork_interpreter_sim.cpp,
+cpp/tests/test_lode_runner_sim.cpp, and cpp/tests/test_ali_baba_sim.cpp
+play the games.
 
 [zork/](zork/README.md) is all of `output/main.asm` of
 https://github.com/XekriRedmane/zorki-r15-reveng, Zork I's (r15) whole
@@ -148,6 +149,4 @@ that the units agree and code that reads them stays plain C.
 
 Zork's `INY; STY Z_PC2_L; BEQ` to step the low byte and carry into
 the rest is `Z_PC2.lo++; if ((uint8_t)Z_PC2.lo == 0) { ...; if
-(Z_PC2.lo == 0) Z_PC2.hi++; }`, which compiles to `INC Z_PC2; BNE`
-(see docs/optimizations/in_place_member_update.md and
-inc_low_byte_test.md).
+(Z_PC2.lo == 0) Z_PC2.hi++; }`, which compiles to `INC Z_PC2; BNE`.

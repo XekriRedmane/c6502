@@ -8,8 +8,7 @@
 //
 // The stage's driver (src/passes/codegen.cpp) runs the region and
 // enters the functions that `apply_shared_tails` and
-// `apply_outline_runs` make in the symbol table (cpp/README.md, "The
-// back end through c6502cpp").
+// `apply_outline_runs` make in the symbol table.
 #include "passes/optimized_asm.h"
 
 #include <utility>

@@ -9,7 +9,6 @@ namespace c6502::passes {
 // temp; [STA mem]` in the program's functions, rewriting the `ADC temp`
 // (or `AND temp`, `ORA temp`) to read `mem`, and then runs
 // `apply_register_copy_commute` on the result.
-// docs/optimizations/adc_commute.md gives the conditions.
 asm_ast::Program apply_adc_commute(asm_ast::Program prog, const AsmContext& ctx);
 
 // Rewrites `LDA #k; [CLC | SEC]; ADC m` (or `AND m`, `ORA m`) as `TXA;

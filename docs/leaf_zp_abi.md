@@ -12,9 +12,9 @@ Under `-O`, every function that qualifies gets the convention, and
 function that doesn't qualify is a compile error. Without `-O`, every
 call uses the soft stack, except for a call to a zp_abi routine at a
 fixed address. [calling_conventions.md](calling_conventions.md)
-describes both conventions for users, and [Default zp_abi calling
-convention](optimizations/zp_abi.md) gives the rules for which
-functions qualify and what the convention saves. This document
+describes both conventions for users, and
+`cpp/src/passes/abi_selection.cpp` gives the rules for which
+functions qualify. This document
 describes how the stages of the compiler carry the convention from
 the selection to the final code.
 
@@ -162,12 +162,11 @@ in zero page and the rest on the soft stack.
 ## The frame
 
 A zp_abi function has no soft-stack argument bytes. Its locals go in
-its private pool in zero page ([Private local
-pools](optimizations/zp_local_pools.md)) when they fit, and then it
+its private pool in zero page when they fit, and then it
 has no frame-resident locals either. `replace_program_bare_exit`
 returns each function's frame dimensions, the soft-stack argument
 bytes, the frame-resident local bytes, and the callee-saved zero-page
-bytes, and [prologue synthesis](optimizations/prologue_synthesis.md)
+bytes, and prologue synthesis
 adds a prologue and an epilogue only when one of them is nonzero. A
 zp_abi function whose locals don't all fit still gets a frame for
 them, and its callers still save the argument pushes.

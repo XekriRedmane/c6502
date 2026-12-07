@@ -1,7 +1,6 @@
 # include/CLAUDE.md
 
-[README.md](README.md) describes the headers. This file holds what a
-change to them has to keep.
+This file holds what a change to the headers has to keep.
 
 - `BITINT_MAXWIDTH` in `limits.h` has to equal
   `bit_precise::kBitIntMaxWidth` (cpp/src/bit_precise.h), which the

@@ -121,8 +121,7 @@ the full expression, so `f().m = 1` is rejected.
 Under `-O`, `s = f(...)` passes the address of `s` itself when `s` is
 a local whose address isn't taken, and a function that returns a
 local can keep that local in its caller's storage, so that `return s`
-copies nothing ([struct results written in
-place](optimizations/sret_elision.md)).
+copies nothing.
 
 Under zp_abi, the hidden pointer is the function's first parameter,
 so it arrives in A and X as a leading pointer does, and the declared
@@ -845,7 +844,7 @@ defined in another file when its declaration makes the parameter
 `const`, as in `bool write_page(uint8_t *const buffer);`. The linker
 checks, for the whole program, that nothing such a call reaches
 writes those bytes, and stops with an error naming the function that
-does ([optimizations/slot_sharing.md](optimizations/slot_sharing.md)).
+does.
 
 The linker handles only programs whose functions all use zp_abi. It
 rejects a recursive function and one that calls through a pointer,

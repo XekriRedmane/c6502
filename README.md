@@ -320,20 +320,12 @@ compiles to a count down in X or Y.
   convert a 16-bit value for printing.
 - [docs/stdbit.md](docs/stdbit.md) describes C23's `<stdbit.h>` and
   the loops its functions compile to.
-- [docs/optimizations/README.md](docs/optimizations/README.md) shows
-  how `-O` is organized and lists every optimization, each with a
-  before-and-after example.
 
 ## Working on the compiler
 
 [docs/architecture.md](docs/architecture.md) describes the pipeline,
 the four intermediate representations, and the runtime conventions.
-[cpp/README.md](cpp/README.md) describes the C++ code, its build, and
-its checks. [cpp/src/README.md](cpp/src/README.md) describes the
-compiler's stages, from the preprocessor to `asm_emit`, and the
-command line of `c6502cpp compile`. Each directory of the source, the
-tests, the examples, and the documents has a README.md that describes
-the files in it.
+The comments in the source describe the rest.
 
 ### Running the tests
 
@@ -365,9 +357,6 @@ skipped.
 | `LODE_RUNNER_DIR` | the directory of [lode_runner_reveng](https://github.com/XekriRedmane/lode_runner_reveng) | three scripts of keys on the compiled game and on the original |
 | `ALI_BABA_DIR` | the directory of [ali_baba_reveng](https://github.com/XekriRedmane/ali_baba_reveng), after its `build.py` | six scripts on the compiled game and on the original |
 
-[tests/README.md](tests/README.md) describes how the tests are
-organized.
-
 ### The fuzzers
 
 The fuzzers generate random C programs and check that the TAC
@@ -384,8 +373,8 @@ cpp/build/bin/c6502cpp fuzz yarpgen --start 0 --count 100      # YARPGen's progr
 cpp/build/bin/c6502cpp fuzz reduce fuzz_out/calls/calls534.c   # shrink a failing program
 ```
 
-Failing programs land in `fuzz_out/`. [fuzz/README.md](fuzz/README.md)
-describes each generator and the other forms of `c6502cpp fuzz`.
+Failing programs land in `fuzz_out/`. `c6502cpp fuzz` with no
+arguments prints the usage of each of its forms.
 
 ### The IR classes
 

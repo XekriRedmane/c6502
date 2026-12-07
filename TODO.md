@@ -392,7 +392,7 @@ skill would add a one-line case that calls it.
 
 ## Check the Mermaid diagrams in the Markdown files
 
-docs/architecture.md and docs/optimizations/README.md draw their
+docs/architecture.md draws its
 diagrams with Mermaid, and a viewer whose font loads after the layout
 cut their labels off until each diagram set `htmlLabels: false`.
 brain/codebase/mermaid-diagrams.md describes how they were checked,
@@ -404,8 +404,8 @@ diagrams legible.
 - A script in tools/ that renders every Mermaid block of the
   repository's Markdown files to PNG files, in the light and dark
   themes and with the font swapped.
-- A check, which a doctest case could run like
-  test_optimization_docs.cpp, that fails when a Mermaid block doesn't
+- A check, which a doctest case could run, that fails when a Mermaid
+  block doesn't
   set `htmlLabels: false`.
 
 ## What c6502 doesn't support yet

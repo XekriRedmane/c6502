@@ -304,9 +304,13 @@ std::vector<ld::OutputSymbol> output_symbols(
       if (pit == addr_of.end()) continue;
       const ld::Placed& p = pit->second;
       const bool item = s->type == elf::STT_FUNC || s->type == elf::STT_OBJECT;
-      const bool on_dropped_jump =
-          !item && p.size < s->section->size() && s->value >= p.size;
-      if (on_dropped_jump) continue;
+      // A label on a final `JMP` that the layout or the compiler dropped
+      // has the address of the next function's first instruction. It's
+      // left out so that the listing names that address by the
+      // function, since the label belongs to the `SUBROUTINE` scope of
+      // the function before.
+      const bool past_end = !item && s->value >= p.size;
+      if (past_end) continue;
       const auto oit = output_of.find(s->section.get());
       if (oit == output_of.end()) {
         throw InternalError("a placed section is in no output section");

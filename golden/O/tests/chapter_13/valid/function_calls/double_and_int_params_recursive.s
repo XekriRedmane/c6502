@@ -8,10 +8,92 @@ DPTR	EQU	$24
 ; def main params= locals= indirect=false in_cycle=false
 ; call fun -> fun
 ; call main -> fun
+; item main section=.text local=false zero=false into=fun
 ; item fun section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   SEC
+   LDA   SSP
+   SBC   #$1E
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   #$01
+   LDY   #$01
+   STA   (SSP),Y
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   LDA   #$40
+   INY
+   STA   (SSP),Y
+   LDA   #$03
+   INY
+   STA   (SSP),Y
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   LDA   #$10
+   INY
+   STA   (SSP),Y
+   LDA   #$40
+   INY
+   STA   (SSP),Y
+   LDA   #$05
+   INY
+   STA   (SSP),Y
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   LDA   #$18
+   INY
+   STA   (SSP),Y
+   LDA   #$40
+   INY
+   STA   (SSP),Y
 
 fun:
    SUBROUTINE
@@ -1352,86 +1434,3 @@ fun:
    TAX
    PLA
    RTS
-
-main:
-   SUBROUTINE
-
-   SEC
-   LDA   SSP
-   SBC   #$1E
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   #$01
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   LDA   #$40
-   INY
-   STA   (SSP),Y
-   LDA   #$03
-   INY
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   LDA   #$10
-   INY
-   STA   (SSP),Y
-   LDA   #$40
-   INY
-   STA   (SSP),Y
-   LDA   #$05
-   INY
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   LDA   #$18
-   INY
-   STA   (SSP),Y
-   LDA   #$40
-   INY
-   STA   (SSP),Y
-   JMP   fun

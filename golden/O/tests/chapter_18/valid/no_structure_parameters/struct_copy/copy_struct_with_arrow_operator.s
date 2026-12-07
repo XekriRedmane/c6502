@@ -105,17 +105,17 @@ __local_test_copy_to_nested_member_pointer__small_0	EQU	$98
 ; call test_copy_to_nested_member_pointer -> calloc
 ; call test_member_from_cast -> calloc
 ; call test_mixed_nested_access -> calloc
-; item test_copy_from_member_pointer section=.text local=false zero=false
+; item test_copy_from_member_pointer section=.text local=false zero=false into=test_copy_from_member_pointer@tail0
 ; item test_copy_from_member_pointer@tail0 section=.text local=true zero=false
 ; item test_copy_to_member_pointer section=.text local=false zero=false
-; item test_copy_to_member_pointer@run4 section=.text local=true zero=false
-; item test_copy_to_member_pointer@run2 section=.text local=true zero=false
+; item test_copy_to_member_pointer@run4 section=.text local=true zero=false into=test_copy_to_member_pointer@run0
 ; item test_copy_to_member_pointer@run0 section=.text local=true zero=false
-; item test_copy_from_nested_member_pointer section=.text local=false zero=false
+; item test_copy_to_member_pointer@run2 section=.text local=true zero=false
+; item test_copy_from_nested_member_pointer section=.text local=false zero=false into=test_copy_from_nested_member_pointer@tail1
+; item test_copy_from_nested_member_pointer@tail1 section=.text local=true zero=false
 ; item test_copy_from_nested_member_pointer@run3 section=.text local=true zero=false
 ; item test_copy_from_nested_member_pointer@run1 section=.text local=true zero=false
 ; item test_copy_from_nested_member_pointer@run1@run5 section=.text local=true zero=false
-; item test_copy_from_nested_member_pointer@tail1 section=.text local=true zero=false
 ; item test_copy_to_nested_member_pointer section=.text local=false zero=false
 ; item test_mixed_nested_access section=.text local=false zero=false
 ; item test_member_from_cast section=.text local=false zero=false
@@ -194,7 +194,6 @@ test_copy_from_member_pointer:
    LDA   __local_test_copy_from_member_pointer__2
    CMP   #$80
 .test_copy_from_member_pointer@jthread@0:
-   JMP   test_copy_from_member_pointer@tail0
 
 test_copy_from_member_pointer@tail0:
    SUBROUTINE
@@ -286,16 +285,6 @@ test_copy_to_member_pointer@run4:
 
    JSR   test_copy_to_member_pointer@run2
    TYA
-   JMP   test_copy_to_member_pointer@run0
-
-test_copy_to_member_pointer@run2:
-   SUBROUTINE
-
-   LDA   #$01
-   STA   __zpabi_calloc__nmemb_0
-   LDA   #$0C
-   STA   __zpabi_calloc__size_0
-   RTS
 
 test_copy_to_member_pointer@run0:
    SUBROUTINE
@@ -307,6 +296,15 @@ test_copy_to_member_pointer@run0:
    STA   __zpabi_calloc__size_2
    STA   __zpabi_calloc__size_3
    JMP   calloc
+
+test_copy_to_member_pointer@run2:
+   SUBROUTINE
+
+   LDA   #$01
+   STA   __zpabi_calloc__nmemb_0
+   LDA   #$0C
+   STA   __zpabi_calloc__size_0
+   RTS
 
 test_copy_from_nested_member_pointer:
    SUBROUTINE
@@ -469,7 +467,13 @@ test_copy_from_nested_member_pointer:
 .test_copy_from_nested_member_pointer@jthread@1:
    JMP   test_copy_from_member_pointer@tail0
 .if_end@15:
-   JMP   test_copy_from_nested_member_pointer@tail1
+
+test_copy_from_nested_member_pointer@tail1:
+   SUBROUTINE
+
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 test_copy_from_nested_member_pointer@run3:
    SUBROUTINE
@@ -492,13 +496,6 @@ test_copy_from_nested_member_pointer@run1@run5:
    STA   __zpabi_calloc__nmemb_0
    LDA   #$10
    STA   __zpabi_calloc__size_0
-   RTS
-
-test_copy_from_nested_member_pointer@tail1:
-   SUBROUTINE
-
-   LDX   #$00
-   LDA   #$01
    RTS
 
 test_copy_to_nested_member_pointer:

@@ -83,17 +83,17 @@ __local_test_copy_from_array_elem__arr	EQU	$93
 ; call test_copy_to_array_elem -> strcmp
 ; call test_copy_to_pointer -> malloc
 ; call test_copy_to_pointer -> strcmp
-; item test_copy_to_pointer section=.text local=false zero=false
-; item test_copy_to_pointer@run0 section=.text local=true zero=false
-; item test_copy_to_pointer@tail1 section=.text local=true zero=false
+; item test_copy_to_pointer section=.text local=false zero=false into=test_copy_to_pointer@tail0
 ; item test_copy_to_pointer@tail0 section=.text local=true zero=false
+; item test_copy_to_pointer@run0 section=.text local=true zero=false
 ; item test_copy_from_pointer section=.text local=false zero=false
 ; item test_copy_to_and_from_pointer section=.text local=false zero=false
 ; item test_copy_to_array_elem section=.text local=false zero=false
 ; item test_copy_from_array_elem section=.text local=false zero=false
 ; item test_copy_to_and_from_array_elem section=.text local=false zero=false
 ; item test_copy_array_element_with_padding section=.text local=false zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=test_copy_to_pointer@tail1
+; item test_copy_to_pointer@tail1 section=.text local=true zero=false
 ; item str@0 section=.rodata local=true zero=false
 ; item str@1 section=.rodata local=true zero=false
 ; item str@2 section=.rodata local=true zero=false
@@ -202,7 +202,13 @@ test_copy_to_pointer:
 .test_copy_to_pointer@jthread@1:
    JMP   test_copy_to_pointer@tail1
 .if_end@4:
-   JMP   test_copy_to_pointer@tail0
+
+test_copy_to_pointer@tail0:
+   SUBROUTINE
+
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 test_copy_to_pointer@run0:
    SUBROUTINE
@@ -214,20 +220,6 @@ test_copy_to_pointer@run0:
    STA   __zpabi_malloc__size_2
    STA   __zpabi_malloc__size_3
    JMP   malloc
-
-test_copy_to_pointer@tail1:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
-
-test_copy_to_pointer@tail0:
-   SUBROUTINE
-
-   LDX   #$00
-   LDA   #$01
-   RTS
 
 test_copy_from_pointer:
    SUBROUTINE
@@ -978,7 +970,13 @@ main:
    LDA   #$07
    RTS
 .if_end@74:
-   JMP   test_copy_to_pointer@tail1
+
+test_copy_to_pointer@tail1:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 str@0:
    DC.B  $21, $3F, $00

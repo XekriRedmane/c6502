@@ -244,8 +244,8 @@ DISK_IO	EQU	$C088
 ; item div_by_7 section=.text local=true zero=false
 ; item step_right section=.text local=true zero=false
 ; item step_left section=.text local=true zero=false
+; item draw_wipe_row section=.text local=true zero=false into=draw_wipe_block
 ; item draw_wipe_block section=.text local=true zero=false
-; item draw_wipe_row section=.text local=true zero=false
 ; item iris_wipe_step section=.text local=true zero=false
 ; item iris_wipe_step@run1 section=.text local=true zero=false
 ; item iris_wipe_step@run0 section=.text local=true zero=false
@@ -435,6 +435,29 @@ step_left:
    STA   (__local_step_left__c),Y
    RTS
 
+draw_wipe_row:
+   SUBROUTINE
+
+   STA   __local_draw_wipe_row__row_0
+   CMP   #$B0
+   TXA
+   SBC   #$00
+   BCC   .if_end@7
+   RTS
+.if_end@7:
+   LDX   #$20
+   LDA   __local_draw_wipe_row__row_0
+   JSR   row_to_addr
+   STA   __local_draw_wipe_row__row_0
+   STX   __local_draw_wipe_row__row_1
+   JSR   draw_wipe_block
+   LDA   __zpabi_draw_wipe_row__west_0
+   STA   __zpabi_draw_wipe_block__c_0
+   LDA   __zpabi_draw_wipe_row__west_1
+   STA   __zpabi_draw_wipe_block__c_1
+   LDX   __local_draw_wipe_row__row_1
+   LDA   __local_draw_wipe_row__row_0
+
 draw_wipe_block:
    SUBROUTINE
 
@@ -480,30 +503,6 @@ draw_wipe_block:
    LDY   __local_draw_wipe_block__3
    STA   (__local_draw_wipe_block__line),Y
    RTS
-
-draw_wipe_row:
-   SUBROUTINE
-
-   STA   __local_draw_wipe_row__row_0
-   CMP   #$B0
-   TXA
-   SBC   #$00
-   BCC   .if_end@7
-   RTS
-.if_end@7:
-   LDX   #$20
-   LDA   __local_draw_wipe_row__row_0
-   JSR   row_to_addr
-   STA   __local_draw_wipe_row__row_0
-   STX   __local_draw_wipe_row__row_1
-   JSR   draw_wipe_block
-   LDA   __zpabi_draw_wipe_row__west_0
-   STA   __zpabi_draw_wipe_block__c_0
-   LDA   __zpabi_draw_wipe_row__west_1
-   STA   __zpabi_draw_wipe_block__c_1
-   LDX   __local_draw_wipe_row__row_1
-   LDA   __local_draw_wipe_row__row_0
-   JMP   draw_wipe_block
 
 iris_wipe_step:
    SUBROUTINE

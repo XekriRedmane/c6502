@@ -51,10 +51,54 @@ __local_test_sum__7	EQU	$AC
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; def test_sum params=__zpabi_test_sum__a_0,__zpabi_test_sum__a_1,__zpabi_test_sum__a_2,__zpabi_test_sum__a_3,__zpabi_test_sum__a_4,__zpabi_test_sum__a_5,__zpabi_test_sum__a_6,__zpabi_test_sum__a_7,__zpabi_test_sum__b_0,__zpabi_test_sum__b_1,__zpabi_test_sum__b_2,__zpabi_test_sum__b_3,__zpabi_test_sum__b_4,__zpabi_test_sum__b_5,__zpabi_test_sum__b_6,__zpabi_test_sum__b_7,__zpabi_test_sum__c_0,__zpabi_test_sum__c_1,__zpabi_test_sum__d_0,__zpabi_test_sum__d_1,__zpabi_test_sum__e_0,__zpabi_test_sum__e_1,__zpabi_test_sum__f_0,__zpabi_test_sum__f_1,__zpabi_test_sum__g_0,__zpabi_test_sum__g_1,__zpabi_test_sum__h_0,__zpabi_test_sum__h_1,__zpabi_test_sum__i_0,__zpabi_test_sum__i_1,__zpabi_test_sum__i_2,__zpabi_test_sum__i_3,__zpabi_test_sum__i_4,__zpabi_test_sum__i_5,__zpabi_test_sum__i_6,__zpabi_test_sum__i_7 locals=__local_test_sum__0,__local_test_sum__1,__local_test_sum__2,__local_test_sum__3,__local_test_sum__4,__local_test_sum__5,__local_test_sum__6,__local_test_sum__7 indirect=false in_cycle=false
 ; call main -> test_sum
+; item main section=.text local=false zero=false into=test_sum
 ; item test_sum section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$40
+   STA   __zpabi_test_sum__a_0
+   STA   __zpabi_test_sum__b_0
+   STA   __zpabi_test_sum__i_0
+   LDA   #$42
+   STA   __zpabi_test_sum__a_1
+   STA   __zpabi_test_sum__b_1
+   STA   __zpabi_test_sum__i_1
+   LDA   #$0F
+   STA   __zpabi_test_sum__a_2
+   STA   __zpabi_test_sum__b_2
+   STA   __zpabi_test_sum__i_2
+   LDA   #$00
+   STA   __zpabi_test_sum__a_3
+   STA   __zpabi_test_sum__a_4
+   STA   __zpabi_test_sum__a_5
+   STA   __zpabi_test_sum__a_6
+   STA   __zpabi_test_sum__a_7
+   STA   __zpabi_test_sum__b_3
+   STA   __zpabi_test_sum__b_4
+   STA   __zpabi_test_sum__b_5
+   STA   __zpabi_test_sum__b_6
+   STA   __zpabi_test_sum__b_7
+   STA   __zpabi_test_sum__c_0
+   STA   __zpabi_test_sum__c_1
+   STA   __zpabi_test_sum__d_0
+   STA   __zpabi_test_sum__d_1
+   STA   __zpabi_test_sum__e_0
+   STA   __zpabi_test_sum__e_1
+   STA   __zpabi_test_sum__f_0
+   STA   __zpabi_test_sum__f_1
+   STA   __zpabi_test_sum__g_0
+   STA   __zpabi_test_sum__g_1
+   STA   __zpabi_test_sum__h_0
+   STA   __zpabi_test_sum__h_1
+   STA   __zpabi_test_sum__i_3
+   STA   __zpabi_test_sum__i_4
+   STA   __zpabi_test_sum__i_5
+   STA   __zpabi_test_sum__i_6
+   STA   __zpabi_test_sum__i_7
 
 test_sum:
    SUBROUTINE
@@ -135,48 +179,3 @@ test_sum:
    LDX   #$00
    TXA
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$40
-   STA   __zpabi_test_sum__a_0
-   STA   __zpabi_test_sum__b_0
-   STA   __zpabi_test_sum__i_0
-   LDA   #$42
-   STA   __zpabi_test_sum__a_1
-   STA   __zpabi_test_sum__b_1
-   STA   __zpabi_test_sum__i_1
-   LDA   #$0F
-   STA   __zpabi_test_sum__a_2
-   STA   __zpabi_test_sum__b_2
-   STA   __zpabi_test_sum__i_2
-   LDA   #$00
-   STA   __zpabi_test_sum__a_3
-   STA   __zpabi_test_sum__a_4
-   STA   __zpabi_test_sum__a_5
-   STA   __zpabi_test_sum__a_6
-   STA   __zpabi_test_sum__a_7
-   STA   __zpabi_test_sum__b_3
-   STA   __zpabi_test_sum__b_4
-   STA   __zpabi_test_sum__b_5
-   STA   __zpabi_test_sum__b_6
-   STA   __zpabi_test_sum__b_7
-   STA   __zpabi_test_sum__c_0
-   STA   __zpabi_test_sum__c_1
-   STA   __zpabi_test_sum__d_0
-   STA   __zpabi_test_sum__d_1
-   STA   __zpabi_test_sum__e_0
-   STA   __zpabi_test_sum__e_1
-   STA   __zpabi_test_sum__f_0
-   STA   __zpabi_test_sum__f_1
-   STA   __zpabi_test_sum__g_0
-   STA   __zpabi_test_sum__g_1
-   STA   __zpabi_test_sum__h_0
-   STA   __zpabi_test_sum__h_1
-   STA   __zpabi_test_sum__i_3
-   STA   __zpabi_test_sum__i_4
-   STA   __zpabi_test_sum__i_5
-   STA   __zpabi_test_sum__i_6
-   STA   __zpabi_test_sum__i_7
-   JMP   test_sum

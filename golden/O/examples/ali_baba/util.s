@@ -441,20 +441,20 @@ WAIT	EQU	$FCA8
 ; call verify_integrity -> integrity_fail
 ; item tick_anim_counter section=.text local=false zero=false
 ; item timed_wait section=.text local=false zero=false
-; item anim_tick_and_wait section=.text local=false zero=false
+; item anim_tick_and_wait section=.text local=false zero=false into=anim_check_frame
 ; item anim_check_frame section=.text local=false zero=false
+; item dispatch_on_mode section=.text local=false zero=false into=delay_with_animation
 ; item delay_with_animation section=.text local=false zero=false
-; item dispatch_on_mode section=.text local=false zero=false
 ; item idle_anim_handler section=.text local=false zero=false
 ; item pos_to_colrow section=.text local=false zero=false
 ; item colrow_to_pos section=.text local=false zero=false
 ; item get_mob_data section=.text local=false zero=false
 ; item get_char_record section=.text local=false zero=false
 ; item clamp_char_field section=.text local=false zero=false
-; item copy_pc_name_to_buf section=.text local=true zero=false
 ; item find_first_pc section=.text local=false zero=false
-; item find_next_pc section=.text local=true zero=false
-; item find_next_pc_wrap section=.text local=false zero=false
+; item find_next_pc_wrap section=.text local=false zero=false into=find_next_pc
+; item find_next_pc section=.text local=true zero=false into=copy_pc_name_to_buf
+; item copy_pc_name_to_buf section=.text local=true zero=false
 ; item find_prev_pc section=.text local=false zero=false
 ; item init_char_select section=.text local=false zero=false
 ; item step_prng section=.text local=false zero=false
@@ -522,7 +522,6 @@ anim_tick_and_wait:
 
    JSR   tick_anim_counter
    JSR   timed_wait
-   JMP   anim_check_frame
 
 anim_check_frame:
    SUBROUTINE
@@ -536,6 +535,14 @@ anim_check_frame:
 .if_end@1:
    RTS
 
+dispatch_on_mode:
+   SUBROUTINE
+
+   LDA   SOUND_ON
+   BEQ   .if_else@3
+   JMP   anim_tick_and_wait
+.if_else@3:
+
 delay_with_animation:
    SUBROUTINE
 
@@ -546,15 +553,6 @@ delay_with_animation:
    DEC   __local_delay_with_animation__n
    BNE   .delay_with_animation@rot@1
    RTS
-
-dispatch_on_mode:
-   SUBROUTINE
-
-   LDA   SOUND_ON
-   BEQ   .if_else@3
-   JMP   anim_tick_and_wait
-.if_else@3:
-   JMP   delay_with_animation
 
 idle_anim_handler:
    SUBROUTINE
@@ -692,6 +690,57 @@ clamp_char_field:
 .if_end@9:
    RTS
 
+find_first_pc:
+   SUBROUTINE
+
+   LDX   LOCATIONS+2
+   JMP   .loop@4_continue
+.find_first_pc@rot@4:
+   STX   BROWSE_CHAR_INDEX
+   TXA
+   JSR   get_mob_data
+   STA   __local_find_first_pc__1
+   STX   __local_find_first_pc__2
+   LDY   #$04
+   LDA   (__local_find_first_pc__1),Y
+   CMP   #$15
+   BCS   .if_end@12
+   LDA   __local_find_first_pc__1
+   JSR   copy_pc_name_to_buf
+   SEC
+   RTS
+.if_end@12:
+   LDY   #$02
+   LDA   (__local_find_first_pc__1),Y
+   TAX
+.loop@4_continue:
+   TXA
+   BNE   .find_first_pc@rot@4
+   CLC
+   RTS
+
+find_next_pc_wrap:
+   SUBROUTINE
+
+find_next_pc:
+   SUBROUTINE
+
+.loop@5_start:
+   LDY   #$02
+   LDA   (MOB_PTR),Y
+   BNE   .if_end@13
+   JMP   find_first_pc
+.if_end@13:
+   STA   BROWSE_CHAR_INDEX
+   JSR   get_mob_data
+   STA   MOB_PTR
+   STX   MOB_PTR+1
+   LDY   #$04
+   LDA   (MOB_PTR),Y
+   CMP   #$15
+   BCS   .loop@5_start
+   LDA   MOB_PTR
+
 copy_pc_name_to_buf:
    SUBROUTINE
 
@@ -726,60 +775,6 @@ copy_pc_name_to_buf:
    CMP   #$15
    BCC   .copy_pc_name_to_buf@rot@3
    RTS
-
-find_first_pc:
-   SUBROUTINE
-
-   LDX   LOCATIONS+2
-   JMP   .loop@4_continue
-.find_first_pc@rot@4:
-   STX   BROWSE_CHAR_INDEX
-   TXA
-   JSR   get_mob_data
-   STA   __local_find_first_pc__1
-   STX   __local_find_first_pc__2
-   LDY   #$04
-   LDA   (__local_find_first_pc__1),Y
-   CMP   #$15
-   BCS   .if_end@12
-   LDA   __local_find_first_pc__1
-   JSR   copy_pc_name_to_buf
-   SEC
-   RTS
-.if_end@12:
-   LDY   #$02
-   LDA   (__local_find_first_pc__1),Y
-   TAX
-.loop@4_continue:
-   TXA
-   BNE   .find_first_pc@rot@4
-   CLC
-   RTS
-
-find_next_pc:
-   SUBROUTINE
-
-.loop@5_start:
-   LDY   #$02
-   LDA   (MOB_PTR),Y
-   BNE   .if_end@13
-   JMP   find_first_pc
-.if_end@13:
-   STA   BROWSE_CHAR_INDEX
-   JSR   get_mob_data
-   STA   MOB_PTR
-   STX   MOB_PTR+1
-   LDY   #$04
-   LDA   (MOB_PTR),Y
-   CMP   #$15
-   BCS   .loop@5_start
-   LDA   MOB_PTR
-   JMP   copy_pc_name_to_buf
-
-find_next_pc_wrap:
-   SUBROUTINE
-
-   JMP   find_next_pc
 
 find_prev_pc:
    SUBROUTINE

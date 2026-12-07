@@ -34,7 +34,7 @@ __local_uchar_gt_long__uc	EQU	$8C
 ; call main -> ternary
 ; call main -> uchar_gt_long
 ; item ternary section=.text local=false zero=false
-; item char_lt_int section=.text local=false zero=false
+; item char_lt_int section=.text local=false zero=false into=char_lt_int@tail0
 ; item char_lt_int@tail0 section=.text local=true zero=false
 ; item uchar_gt_long section=.text local=false zero=false
 ; item char_lt_uchar section=.text local=false zero=false
@@ -80,7 +80,6 @@ char_lt_int:
    CMP   __zpabi_char_lt_int__i_0
    LDA   #$00
    SBC   __zpabi_char_lt_int__i_1
-   JMP   char_lt_int@tail0
 
 char_lt_int@tail0:
    SUBROUTINE

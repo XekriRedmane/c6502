@@ -2,7 +2,7 @@
 //
 // Under `-O`, `optimized_region` runs the passes below on the program
 // that `synthesize_prologue` returns, from `apply_licm` through
-// `apply_outline_runs`. Without `-O`, `unoptimized_region` runs the
+// `apply_fall_through_order`. Without `-O`, `unoptimized_region` runs the
 // peephole fixed point and the expansion of long branches on the
 // program `replace_pseudoregisters` returns.
 //
@@ -151,6 +151,15 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
                             &out.new_functions, &sections);
   check_nz_returns(prog, promised, noreturn);
   check_inline_string_jumps(prog, args.abi);
+  // Last, since the checks above read each function's final `JMP`.
+  pass_order::ran("fall_through_order");
+  NameSet merged;
+  for (const NewFunction& made : out.new_functions) {
+    if (made.merge) {
+      merged.insert(made.name);
+    }
+  }
+  prog = apply_fall_through_order(std::move(prog), sections, merged, &out.falls);
   out.prog = std::move(prog);
   return out;
 }

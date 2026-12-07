@@ -198,8 +198,8 @@ COUT1	EQU	$FDF0
 ; share member=check_sign:__zpabi_check_sign__b_0,__zpabi_check_sign__b_1 holder=instr_div holder=instr_mod holder=instr_mul live=instr_div:check_sign live=instr_mod:check_sign live=instr_mul:check_sign forward=instr_div>check_sign forward=instr_mod>check_sign forward=instr_mul>check_sign writer=instr_div writer=instr_mod writer=instr_mul
 ; item divu16 section=.text local=true zero=false
 ; item check_sign section=.text local=true zero=false
+; item instr_mul section=.text local=false zero=false into=store_with_sign
 ; item store_with_sign section=.text local=true zero=false
-; item instr_mul section=.text local=false zero=false
 ; item instr_mul@run0 section=.text local=true zero=false
 ; item instr_div section=.text local=false zero=false
 ; item instr_mod section=.text local=false zero=false
@@ -342,25 +342,6 @@ check_sign:
    LDA   __local_check_sign__a_0
    RTS
 
-store_with_sign:
-   SUBROUTINE
-
-   STA   __local_store_with_sign__n_0
-   STX   __local_store_with_sign__n_1
-   LDA   sign_bit
-   BPL   .if_end@3
-   SEC
-   LDA   #$00
-   SBC   __local_store_with_sign__n_0
-   STA   __local_store_with_sign__n_0
-   LDA   #$00
-   SBC   __local_store_with_sign__n_1
-   STA   __local_store_with_sign__n_1
-.if_end@3:
-   LDX   __local_store_with_sign__n_1
-   LDA   __local_store_with_sign__n_0
-   JMP   store_result
-
 instr_mul:
    SUBROUTINE
 
@@ -412,7 +393,25 @@ instr_mul:
 .if_end@4:
    LDX   __local_instr_mul__a_1
    LDA   __local_instr_mul__product
-   JMP   store_with_sign
+
+store_with_sign:
+   SUBROUTINE
+
+   STA   __local_store_with_sign__n_0
+   STX   __local_store_with_sign__n_1
+   LDA   sign_bit
+   BPL   .if_end@3
+   SEC
+   LDA   #$00
+   SBC   __local_store_with_sign__n_0
+   STA   __local_store_with_sign__n_0
+   LDA   #$00
+   SBC   __local_store_with_sign__n_1
+   STA   __local_store_with_sign__n_1
+.if_end@3:
+   LDX   __local_store_with_sign__n_1
+   LDA   __local_store_with_sign__n_0
+   JMP   store_result
 
 instr_mul@run0:
    SUBROUTINE

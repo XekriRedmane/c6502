@@ -19,10 +19,23 @@ __local_check__v0	EQU	$8C
 ; def check params=__zpabi_check__v0,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5_0,__zpabi_check__v5_1 locals=__local_check__fail,__local_check__v2,__local_check__0,__local_check__1,__local_check__2,__local_check__v1,__local_check__v0 indirect=false in_cycle=false param_regs=A,X,Y,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
+; item main section=.text local=false zero=false into=check
 ; item check section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$66
+   STA   __zpabi_check__v3
+   LDA   #$FF
+   STA   __zpabi_check__v4_0
+   STA   __zpabi_check__v4_1
+   STA   __zpabi_check__v5_0
+   STA   __zpabi_check__v5_1
+   LDX   #$31
+   LDY   #$01
 
 check:
    SUBROUTINE
@@ -145,17 +158,3 @@ check:
 .if_end@9:
    LDA   __local_check__fail
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$66
-   STA   __zpabi_check__v3
-   LDA   #$FF
-   STA   __zpabi_check__v4_0
-   STA   __zpabi_check__v4_1
-   STA   __zpabi_check__v5_0
-   STA   __zpabi_check__v5_1
-   LDX   #$31
-   LDY   #$01
-   JMP   check

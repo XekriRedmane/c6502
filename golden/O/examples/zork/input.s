@@ -214,8 +214,8 @@ COUT1	EQU	$FDF0
 ; item print_status_line section=.text local=false zero=false
 ; item get_dictionary_addr section=.text local=true zero=false
 ; item is_dict_separator section=.text local=true zero=false
+; item is_separator section=.text local=true zero=false into=is_std_separator
 ; item is_std_separator section=.text local=true zero=false
-; item is_separator section=.text local=true zero=false
 ; item get_alphabet_for_char section=.text local=true zero=false
 ; item match_dictionary_word section=.text local=true zero=false
 ; item instr_sread section=.text local=false zero=false
@@ -386,6 +386,16 @@ is_dict_separator:
    CLC
    RTS
 
+is_separator:
+   SUBROUTINE
+
+   STA   __local_is_separator__c
+   JSR   is_dict_separator
+   BCC   .if_end@11
+   RTS
+.if_end@11:
+   LDA   __local_is_separator__c
+
 is_std_separator:
    SUBROUTINE
 
@@ -401,17 +411,6 @@ is_std_separator:
    BNE   .is_std_separator@rot@0
    CLC
    RTS
-
-is_separator:
-   SUBROUTINE
-
-   STA   __local_is_separator__c
-   JSR   is_dict_separator
-   BCC   .if_end@11
-   RTS
-.if_end@11:
-   LDA   __local_is_separator__c
-   JMP   is_std_separator
 
 get_alphabet_for_char:
    SUBROUTINE

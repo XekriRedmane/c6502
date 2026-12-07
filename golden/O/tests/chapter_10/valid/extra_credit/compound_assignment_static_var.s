@@ -7,14 +7,20 @@ DPTR	EQU	$24
 ; def f params= locals= indirect=false in_cycle=false
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> f
+; item main section=.text local=false zero=false into=f
 ; item f section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; item @0.i section=.bss local=true zero=true
 ; item @1.j section=.bss local=true zero=true
 ; item @2.k section=.data local=true zero=false
 ; item @3.l section=.data local=true zero=false
 ; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   JSR   f
+   JSR   f
 
 f:
    SUBROUTINE
@@ -101,13 +107,6 @@ f:
    LDX   #$00
    TXA
    RTS
-
-main:
-   SUBROUTINE
-
-   JSR   f
-   JSR   f
-   JMP   f
 
 @0.i:
    DS.B  2

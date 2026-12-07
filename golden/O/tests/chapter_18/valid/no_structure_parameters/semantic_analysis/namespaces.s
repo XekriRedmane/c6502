@@ -17,14 +17,14 @@ __local_test_same_name_fun_member_and_tag__my_struct_0	EQU	$83
 ; call main -> test_shared_member_names
 ; call main -> test_shared_nested_member_names
 ; call test_same_name_fun_member_and_tag -> f
-; item test_shared_member_names section=.text local=false zero=false
-; item test_shared_member_names@tail1 section=.text local=true zero=false
+; item test_shared_member_names section=.text local=false zero=false into=test_shared_member_names@tail0
 ; item test_shared_member_names@tail0 section=.text local=true zero=false
 ; item test_shared_nested_member_names section=.text local=false zero=false
 ; item test_same_name_var_member_and_tag section=.text local=false zero=false
 ; item test_same_name_fun_member_and_tag section=.text local=false zero=false
 ; item f section=.text local=false zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=test_shared_member_names@tail1
+; item test_shared_member_names@tail1 section=.text local=true zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -48,14 +48,6 @@ test_shared_member_names:
 .test_shared_member_names@jthread@0:
    JMP   test_shared_member_names@tail1
 .if_end@2:
-   JMP   test_shared_member_names@tail0
-
-test_shared_member_names@tail1:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
 
 test_shared_member_names@tail0:
    SUBROUTINE
@@ -145,4 +137,10 @@ main:
    LDA   #$04
    RTS
 .if_end@9:
-   JMP   test_shared_member_names@tail1
+
+test_shared_member_names@tail1:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS

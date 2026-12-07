@@ -39,14 +39,14 @@ __local_main__3	EQU	$83
 ; call main -> target_sub
 ; item target_add section=.text local=false zero=false
 ; item target_sub section=.text local=false zero=false
-; item target_mult section=.text local=false zero=false
+; item target_mult section=.text local=false zero=false into=target_mult@tail1
 ; item target_mult@tail1 section=.text local=true zero=false
 ; item target_div section=.text local=false zero=false
 ; item target_rem section=.text local=false zero=false
 ; item target_complement section=.text local=false zero=false
 ; item target_neg section=.text local=false zero=false
 ; item target_not section=.text local=false zero=false
-; item target_eq section=.text local=false zero=false
+; item target_eq section=.text local=false zero=false into=target_eq@tail0
 ; item target_eq@tail0 section=.text local=true zero=false
 ; item target_neq section=.text local=false zero=false
 ; item target_gt section=.text local=false zero=false
@@ -93,7 +93,6 @@ target_mult:
    STA   HARGS+8
    LDY   #$00
    STY   HARGS+9
-   JMP   target_mult@tail1
 
 target_mult@tail1:
    SUBROUTINE
@@ -157,8 +156,6 @@ target_not:
 
 target_eq:
    SUBROUTINE
-
-   JMP   target_eq@tail0
 
 target_eq@tail0:
    SUBROUTINE

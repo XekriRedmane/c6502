@@ -56,7 +56,7 @@ __local_validate_mixed_initialization__10	EQU	$8D
 ; call validate_full_initialization -> strcmp
 ; call validate_mixed_initialization -> strcmp
 ; call validate_partial_initialization -> strcmp
-; item validate_full_initialization section=.text local=false zero=false
+; item validate_full_initialization section=.text local=false zero=false into=validate_full_initialization@tail0
 ; item validate_full_initialization@tail0 section=.text local=true zero=false
 ; item validate_partial_initialization section=.text local=false zero=false
 ; item validate_mixed_initialization section=.text local=false zero=false
@@ -212,7 +212,6 @@ validate_full_initialization:
    TXA
    RTS
 .if_end@18:
-   JMP   validate_full_initialization@tail0
 
 validate_full_initialization@tail0:
    SUBROUTINE

@@ -20,10 +20,10 @@ __local_check__9	EQU	$8E
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
-; item check section=.text local=false zero=false
 ; item check@run1 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=check
+; item check section=.text local=false zero=false
 ; item v0 section=.bss local=false zero=true
 ; item v1 section=.bss local=false zero=true
 ; item v2 section=.data local=false zero=false
@@ -32,6 +32,27 @@ __local_check__9	EQU	$8E
 ; item v5 section=.data local=false zero=false
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
+
+check@run1:
+   SUBROUTINE
+
+   LDA   v5
+   ORA   v5+1
+   ORA   v5+2
+   ORA   v5+3
+   RTS
+
+check@run0:
+   SUBROUTINE
+
+   LDA   v3
+   ORA   v3+1
+   ORA   v3+2
+   ORA   v3+3
+   RTS
+
+main:
+   SUBROUTINE
 
 check:
    SUBROUTINE
@@ -382,29 +403,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-
-check@run1:
-   SUBROUTINE
-
-   LDA   v5
-   ORA   v5+1
-   ORA   v5+2
-   ORA   v5+3
-   RTS
-
-check@run0:
-   SUBROUTINE
-
-   LDA   v3
-   ORA   v3+1
-   ORA   v3+2
-   ORA   v3+3
-   RTS
-
-main:
-   SUBROUTINE
-
-   JMP   check
 
 v0:
    DS.B  4

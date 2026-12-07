@@ -47,10 +47,10 @@ __local_subtraction__7	EQU	$89
 ; item remaind section=.text local=false zero=false
 ; item complement section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run4 section=.text local=true zero=false
+; item main@run4 section=.text local=true zero=false into=main@run0
+; item main@run0 section=.text local=true zero=false
 ; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
-; item main@run0 section=.text local=true zero=false
 ; item a section=.bss local=false zero=true
 ; item b section=.bss local=false zero=true
 ; runtime hargs_size=32 hargs_need=32
@@ -538,7 +538,14 @@ main@run4:
 
    LDA   #$00
    STA   a+4
-   JMP   main@run0
+
+main@run0:
+   SUBROUTINE
+
+   STA   a+5
+   STA   a+6
+   STA   a+7
+   RTS
 
 main@run2:
    SUBROUTINE
@@ -559,14 +566,6 @@ main@run1:
    STA   b+5
    STA   b+6
    STA   b+7
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   STA   a+5
-   STA   a+6
-   STA   a+7
    RTS
 
 a:

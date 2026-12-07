@@ -19,7 +19,7 @@ __local_test_shared_member_names__6	EQU	$89
 ; call main -> test_same_name_var_member_and_tag
 ; call main -> test_shared_member_names
 ; call test_same_name_fun_and_tag -> f
-; item test_shared_member_names section=.text local=false zero=false
+; item test_shared_member_names section=.text local=false zero=false into=test_shared_member_names@tail0
 ; item test_shared_member_names@tail0 section=.text local=true zero=false
 ; item test_same_name_var_member_and_tag section=.text local=false zero=false
 ; item f section=.text local=false zero=false
@@ -59,7 +59,6 @@ test_shared_member_names:
    TXA
    RTS
 .if_end@4:
-   JMP   test_shared_member_names@tail0
 
 test_shared_member_names@tail0:
    SUBROUTINE

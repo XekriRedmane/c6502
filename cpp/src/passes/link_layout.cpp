@@ -28,7 +28,11 @@ functions goes right before that one, and the `JMP` is dropped
 into the next. A section marked `(NOREORDER)` keeps its order, and
 only a function already in front of its target loses the `JMP`.
 Nothing moves across an assignment in the section, since one marks an
-address.
+address. Under `-O` the compiler has already done the same inside each
+unit (passes/fall_through_order.h), and the link metadata's `into`
+names the function each such function runs on into. The two are
+always placed together, since they match the same input patterns and
+nothing comes between them in the unit's order.
 
 A section that runs past the end of its region, or whose load bytes
 run past the end of its load region, is an error, and so is one whose
@@ -268,35 +272,54 @@ std::optional<std::string> tail_jump(const elf::SectionPtr& sec,
   return r->symbol->name;
 }
 
-// A function is the target of at most one pair, the first of the
-// functions jumping to it in `entries`, and a pair that would close a
-// cycle is left out. Each chain of pairs is laid down where its first
-// function is, and every other entry keeps its place. Dropping the jump
-// keeps any label on it, which then names the target's first
-// instruction, the address the jump went to.
+// The pairs that the units' `into`s make come first, since the compiler
+// has already dropped their jumps. Then a function is the target of at
+// most one pair, the first of the functions jumping to it in `entries`,
+// and a pair that would close a cycle is left out. Each chain of pairs
+// is laid down where its first function is, and every other entry
+// keeps its place. Dropping the jump keeps any label on it, which then
+// names the target's first instruction, the address the jump went to.
 std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entries,
                                                  bool reorder) {
   std::map<std::string, std::size_t, std::less<>> index;
   for (std::size_t i = 0; i < entries.size(); ++i) {
     if (entries[i].function) index.insert_or_assign(entries[i].name, i);
   }
+  std::map<std::size_t, std::size_t> after;
+  std::map<std::size_t, std::size_t> before;
+  const auto closes_loop = [&](std::size_t i, std::size_t j) {
+    std::size_t end = j;
+    while (after.contains(end)) end = after.at(end);
+    return end == i;
+  };
+  for (std::size_t i = 0; i < entries.size(); ++i) {
+    const Entry& e = entries[i];
+    if (!e.into) continue;
+    const auto it = index.find(*e.into);
+    if (!e.function || it == index.end()) {
+      layout_error("`" + e.name + "` runs on into `" + *e.into +
+                   "`, which isn't a function in the same output section");
+    }
+    const std::size_t j = it->second;
+    if (before.contains(j) || j == i || closes_loop(i, j)) {
+      layout_error("`" + e.name + "` runs on into `" + *e.into +
+                   "`, which another function runs on into, or which leads back to it");
+    }
+    after.emplace(i, j);
+    before.emplace(j, i);
+  }
   std::map<std::size_t, std::size_t> jumps;
   for (std::size_t i = 0; i < entries.size(); ++i) {
     const Entry& e = entries[i];
-    if (!e.function || !e.tail) continue;
+    if (!e.function || !e.tail || e.into) continue;
     const auto it = index.find(*e.tail);
     if (it == index.end()) continue;
     const std::size_t j = it->second;
     if (j == i || (!reorder && j != i + 1)) continue;
     jumps.emplace(i, j);
   }
-  std::map<std::size_t, std::size_t> after;
-  std::map<std::size_t, std::size_t> before;
   for (const auto& [i, j] : jumps) {
-    if (before.contains(j)) continue;
-    std::size_t end = j;
-    while (after.contains(end)) end = after.at(end);
-    if (end == i) continue;
+    if (before.contains(j) || closes_loop(i, j)) continue;
     after.emplace(i, j);
     before.emplace(j, i);
   }
@@ -305,7 +328,7 @@ std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entri
     if (before.contains(i)) continue;
     std::optional<std::size_t> n = i;
     while (n) {
-      out.emplace_back(entries[*n], after.contains(*n));
+      out.emplace_back(entries[*n], after.contains(*n) && !entries[*n].into);
       const auto it = after.find(*n);
       n = it == after.end() ? std::nullopt : std::optional<std::size_t>(it->second);
     }
@@ -480,6 +503,7 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
           entry.name = it.name;
           entry.function = (it_section->flags & elf::SHF_EXECINSTR) != 0;
           if (const std::string* tail = unit.tails.find(it.name)) entry.tail = *tail;
+          entry.into = it.into;
           entry.payload = payloads.size();
           payloads.emplace_back(&unit, it_section);
           run.push_back(std::move(entry));

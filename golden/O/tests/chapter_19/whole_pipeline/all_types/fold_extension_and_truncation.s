@@ -39,17 +39,17 @@ DPTR	EQU	$24
 ; call main -> target_uchar_ulong_conversion
 ; item target_extend_int_to_long section=.text local=false zero=false
 ; item target_extend_int_to_ulong section=.text local=false zero=false
-; item target_extend_uint_to_long section=.text local=false zero=false
+; item target_extend_uint_to_long section=.text local=false zero=false into=target_extend_uint_to_long@tail0
 ; item target_extend_uint_to_long@tail0 section=.text local=true zero=false
 ; item target_extend_uint_to_ulong section=.text local=false zero=false
 ; item target_truncate_long_to_int section=.text local=false zero=false
-; item target_truncate_long_to_uint section=.text local=false zero=false
+; item target_truncate_long_to_uint section=.text local=false zero=false into=target_truncate_long_to_uint@tail2
 ; item target_truncate_long_to_uint@tail2 section=.text local=true zero=false
 ; item target_truncate_ulong_to_int section=.text local=false zero=false
 ; item target_truncate_ulong_to_uint section=.text local=false zero=false
 ; item target_char_int_conversion section=.text local=false zero=false
 ; item target_uchar_int_conversion section=.text local=false zero=false
-; item target_char_uint_conversion section=.text local=false zero=false
+; item target_char_uint_conversion section=.text local=false zero=false into=target_char_uint_conversion@tail1
 ; item target_char_uint_conversion@tail1 section=.text local=true zero=false
 ; item target_uchar_uint_conversion section=.text local=false zero=false
 ; item target_char_long_conversion section=.text local=false zero=false
@@ -87,8 +87,6 @@ target_extend_int_to_ulong:
 target_extend_uint_to_long:
    SUBROUTINE
 
-   JMP   target_extend_uint_to_long@tail0
-
 target_extend_uint_to_long@tail0:
    SUBROUTINE
 
@@ -114,8 +112,6 @@ target_truncate_long_to_int:
 
 target_truncate_long_to_uint:
    SUBROUTINE
-
-   JMP   target_truncate_long_to_uint@tail2
 
 target_truncate_long_to_uint@tail2:
    SUBROUTINE
@@ -150,8 +146,6 @@ target_uchar_int_conversion:
 
 target_char_uint_conversion:
    SUBROUTINE
-
-   JMP   target_char_uint_conversion@tail1
 
 target_char_uint_conversion@tail1:
    SUBROUTINE

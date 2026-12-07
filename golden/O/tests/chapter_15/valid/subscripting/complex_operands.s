@@ -64,7 +64,7 @@ __local_subscript_inception__arr_0	EQU	$AB
 ; call main -> negate_subscript
 ; call main -> subscript_function_result
 ; call subscript_function_result -> get_array
-; item assign_in_index section=.text local=false zero=false
+; item assign_in_index section=.text local=false zero=false into=assign_in_index@tail0
 ; item assign_in_index@tail0 section=.text local=true zero=false
 ; item static_index section=.text local=false zero=false
 ; item funcall_in_index section=.text local=false zero=false
@@ -137,7 +137,6 @@ assign_in_index:
    LDA   #$02
    RTS
 .if_end@1:
-   JMP   assign_in_index@tail0
 
 assign_in_index@tail0:
    SUBROUTINE

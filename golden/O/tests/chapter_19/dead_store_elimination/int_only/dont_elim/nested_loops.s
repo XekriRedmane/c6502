@@ -20,10 +20,26 @@ __local_target__2	EQU	$8F
 ; ext putchar params=__zpabi_putchar__c_0,__zpabi_putchar__c_1 param_regs=A,X
 ; call main -> target
 ; call target -> putchar
+; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$04
+   STA   __zpabi_target__b_0
+   LDA   #$03
+   STA   __zpabi_target__c_0
+   LDA   #$41
+   STA   __zpabi_target__d_0
+   LDA   #$00
+   STA   __zpabi_target__b_1
+   STA   __zpabi_target__c_1
+   STA   __zpabi_target__d_1
+   LDX   #$00
+   LDA   #$05
 
 target:
    SUBROUTINE
@@ -110,20 +126,3 @@ target:
    LDA   __zpabi_target__c_1
    BPL   .target@rot@0
    BMI   .loop@2_continue
-
-main:
-   SUBROUTINE
-
-   LDA   #$04
-   STA   __zpabi_target__b_0
-   LDA   #$03
-   STA   __zpabi_target__c_0
-   LDA   #$41
-   STA   __zpabi_target__d_0
-   LDA   #$00
-   STA   __zpabi_target__b_1
-   STA   __zpabi_target__c_1
-   STA   __zpabi_target__d_1
-   LDX   #$00
-   LDA   #$05
-   JMP   target

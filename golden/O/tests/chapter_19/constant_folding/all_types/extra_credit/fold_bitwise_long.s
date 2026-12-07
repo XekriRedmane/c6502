@@ -15,9 +15,9 @@ DPTR	EQU	$24
 ; call main -> target_shift_left
 ; call main -> target_shift_right
 ; call main -> target_xor
-; item target_and section=.text local=false zero=false
+; item target_and section=.text local=false zero=false into=target_and@tail0
 ; item target_and@tail0 section=.text local=true zero=false
-; item target_or section=.text local=false zero=false
+; item target_or section=.text local=false zero=false into=target_or@tail1
 ; item target_or@tail1 section=.text local=true zero=false
 ; item target_xor section=.text local=false zero=false
 ; item target_shift_left section=.text local=false zero=false
@@ -32,7 +32,6 @@ target_and:
    LDA   #$0F
    STA   HARGS+8
    LDY   #$00
-   JMP   target_and@tail0
 
 target_and@tail0:
    SUBROUTINE
@@ -46,7 +45,6 @@ target_or:
    SUBROUTINE
 
    LDA   #$FF
-   JMP   target_or@tail1
 
 target_or@tail1:
    SUBROUTINE

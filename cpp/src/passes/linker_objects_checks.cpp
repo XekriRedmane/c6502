@@ -287,16 +287,22 @@ std::vector<ItemMeta> items_from(const Value& v) {
                            .section = it.items.at(1).string,
                            .local = it.items.at(2).boolean,
                            .zero = it.items.at(3).boolean,
-                           .merge = it.items.at(4).boolean});
+                           .merge = it.items.at(4).boolean,
+                           .into = it.items.size() > 5 ? std::optional(it.items[5].string)
+                                                       : std::nullopt});
   }
   return out;
 }
 
+// Gives `into` as a sixth element only when it's set, so the records
+// taken before it existed still compare.
 Value items_json(const std::vector<ItemMeta>& items) {
   std::vector<Value> out;
   for (const ItemMeta& it : items) {
-    out.push_back(array({string(it.name), string(it.section), boolean(it.local), boolean(it.zero),
-                         boolean(it.merge)}));
+    std::vector<Value> fields = {string(it.name), string(it.section), boolean(it.local),
+                                 boolean(it.zero), boolean(it.merge)};
+    if (it.into) fields.push_back(string(*it.into));
+    out.push_back(array(std::move(fields)));
   }
   return array(std::move(out));
 }

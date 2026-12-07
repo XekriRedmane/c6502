@@ -23,15 +23,15 @@ __local_test_copy_from_conditional__small_struct_0	EQU	$86
 ; call main -> test_copy_from_nested_member
 ; call main -> test_copy_to_member
 ; call main -> test_copy_to_nested_member
-; item test_copy_from_member section=.text local=false zero=false
-; item test_copy_from_member@tail1 section=.text local=true zero=false
+; item test_copy_from_member section=.text local=false zero=false into=test_copy_from_member@tail0
 ; item test_copy_from_member@tail0 section=.text local=true zero=false
 ; item test_copy_to_member section=.text local=false zero=false
 ; item test_copy_from_nested_member section=.text local=false zero=false
 ; item test_copy_to_nested_member section=.text local=false zero=false
 ; item test_copy_from_conditional section=.text local=false zero=false
 ; item test_copy_from_assignment section=.text local=false zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=test_copy_from_member@tail1
+; item test_copy_from_member@tail1 section=.text local=true zero=false
 ; item @0.big_struct section=.data local=true zero=false
 ; item @4.big_struct section=.bss local=true zero=true
 ; item @7.small_struct section=.bss local=true zero=true
@@ -67,14 +67,6 @@ test_copy_from_member:
    TXA
    RTS
 .if_end@19:
-   JMP   test_copy_from_member@tail0
-
-test_copy_from_member@tail1:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
 
 test_copy_from_member@tail0:
    SUBROUTINE
@@ -387,7 +379,13 @@ main:
    LDA   #$07
    RTS
 .if_end@104:
-   JMP   test_copy_from_member@tail1
+
+test_copy_from_member@tail1:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 @0.big_struct:
    DC.B  $0A

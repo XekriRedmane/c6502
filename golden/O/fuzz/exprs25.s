@@ -33,11 +33,46 @@ __local_check__v0_0	EQU	$9A
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v3,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2,__zpabi_check__v5_3 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__10,__local_check__v1,__local_check__v0_1,__local_check__v0_0,__local_check__11,__local_check__12,__local_check__13,__local_check__14 indirect=false in_cycle=false param_regs=A,X,Y,,,,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
-; item check section=.text local=false zero=false
 ; item check@run0 section=.text local=true zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=check
+; item check section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=22
 ; @zp-link-meta-end
+
+check@run0:
+   SUBROUTINE
+
+   LDA   __zpabi_check__v2_0
+   STA   HARGS+4
+   LDA   __zpabi_check__v2_1
+   STA   HARGS+5
+   LDA   __zpabi_check__v2_2
+   STA   HARGS+6
+   LDA   __zpabi_check__v2_3
+   STA   HARGS+7
+   RTS
+
+main:
+   SUBROUTINE
+
+   LDA   #$80
+   STA   __zpabi_check__v2_3
+   LDA   #$FF
+   STA   __zpabi_check__v3
+   LDA   #$96
+   STA   __zpabi_check__v4
+   LDA   #$0B
+   STA   __zpabi_check__v5_0
+   LDA   #$00
+   STA   __zpabi_check__v2_0
+   STA   __zpabi_check__v2_1
+   STA   __zpabi_check__v2_2
+   STA   __zpabi_check__v5_1
+   STA   __zpabi_check__v5_2
+   STA   __zpabi_check__v5_3
+   LDX   #$C4
+   LDY   #$80
+   LDA   #$BB
 
 check:
    SUBROUTINE
@@ -367,39 +402,3 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-
-check@run0:
-   SUBROUTINE
-
-   LDA   __zpabi_check__v2_0
-   STA   HARGS+4
-   LDA   __zpabi_check__v2_1
-   STA   HARGS+5
-   LDA   __zpabi_check__v2_2
-   STA   HARGS+6
-   LDA   __zpabi_check__v2_3
-   STA   HARGS+7
-   RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$80
-   STA   __zpabi_check__v2_3
-   LDA   #$FF
-   STA   __zpabi_check__v3
-   LDA   #$96
-   STA   __zpabi_check__v4
-   LDA   #$0B
-   STA   __zpabi_check__v5_0
-   LDA   #$00
-   STA   __zpabi_check__v2_0
-   STA   __zpabi_check__v2_1
-   STA   __zpabi_check__v2_2
-   STA   __zpabi_check__v5_1
-   STA   __zpabi_check__v5_2
-   STA   __zpabi_check__v5_3
-   LDX   #$C4
-   LDY   #$80
-   LDA   #$BB
-   JMP   check

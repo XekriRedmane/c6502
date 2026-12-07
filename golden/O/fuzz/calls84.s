@@ -55,7 +55,7 @@ __local_f4__2	EQU	$B5
 ; call f2 -> f4
 ; call f3 -> f4
 ; call main -> f0
-; item f4 section=.text local=false zero=false
+; item f4 section=.text local=false zero=false into=f4@tail0
 ; item f4@tail0 section=.text local=true zero=false
 ; item f3 section=.text local=true zero=false
 ; item f2 section=.text local=false zero=false
@@ -129,7 +129,6 @@ f4:
    LDA   #$FF
 .sx_done@8:
    ORA   __local_f4__p0
-   JMP   f4@tail0
 
 f4@tail0:
    SUBROUTINE

@@ -167,14 +167,14 @@ COUT1	EQU	$FDF0
 ; call read_next_sector -> inc_sector_and_read
 ; call write_next_sector -> inc_sector_and_write
 ; call write_to_sector -> do_rwts_on_sector
+; item read_next_sector section=.text local=false zero=false into=inc_sector_and_read
+; item inc_sector_and_read section=.text local=false zero=false into=read_from_sector
+; item read_from_sector section=.text local=false zero=false into=do_rwts_on_sector
 ; item do_rwts_on_sector section=.text local=true zero=false
-; item read_from_sector section=.text local=false zero=false
-; item inc_sector_and_read section=.text local=false zero=false
-; item read_next_sector section=.text local=false zero=false
 ; item read_next_sector@run0 section=.text local=true zero=false
+; item write_next_sector section=.text local=false zero=false into=inc_sector_and_write
+; item inc_sector_and_write section=.text local=false zero=false into=write_to_sector
 ; item write_to_sector section=.text local=false zero=false
-; item inc_sector_and_write section=.text local=false zero=false
-; item write_next_sector section=.text local=false zero=false
 ; item iob section=.data local=false zero=false
 ; item dct section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
@@ -248,6 +248,24 @@ COUT1	EQU	$FDF0
 ; runtime hargs_size=1 hargs_need=0
 ; @zp-link-meta-end
 
+read_next_sector:
+   SUBROUTINE
+
+   JSR   read_next_sector@run0
+
+inc_sector_and_read:
+   SUBROUTINE
+
+   INC   disk_sector
+   BNE   .inc_done@0
+   INC   disk_sector+1
+.inc_done@0:
+
+read_from_sector:
+   SUBROUTINE
+
+   LDA   #$01
+
 do_rwts_on_sector:
    SUBROUTINE
 
@@ -280,27 +298,6 @@ do_rwts_on_sector:
    LDY   #<iob
    JMP   RWTS
 
-read_from_sector:
-   SUBROUTINE
-
-   LDA   #$01
-   JMP   do_rwts_on_sector
-
-inc_sector_and_read:
-   SUBROUTINE
-
-   INC   disk_sector
-   BNE   .inc_done@0
-   INC   disk_sector+1
-.inc_done@0:
-   JMP   read_from_sector
-
-read_next_sector:
-   SUBROUTINE
-
-   JSR   read_next_sector@run0
-   JMP   inc_sector_and_read
-
 read_next_sector@run0:
    SUBROUTINE
 
@@ -309,6 +306,19 @@ read_next_sector@run0:
    LDA   #>BUFF_AREA
    STA   disk_buffer+1
    RTS
+
+write_next_sector:
+   SUBROUTINE
+
+   JSR   read_next_sector@run0
+
+inc_sector_and_write:
+   SUBROUTINE
+
+   INC   disk_sector
+   BNE   .inc_done@1
+   INC   disk_sector+1
+.inc_done@1:
 
 write_to_sector:
    SUBROUTINE
@@ -328,21 +338,6 @@ write_to_sector:
    LDA   __local_write_to_sector__1
    STA   dct+3
    RTS
-
-inc_sector_and_write:
-   SUBROUTINE
-
-   INC   disk_sector
-   BNE   .inc_done@1
-   INC   disk_sector+1
-.inc_done@1:
-   JMP   write_to_sector
-
-write_next_sector:
-   SUBROUTINE
-
-   JSR   read_next_sector@run0
-   JMP   inc_sector_and_write
 
 iob:
    DC.B  $01

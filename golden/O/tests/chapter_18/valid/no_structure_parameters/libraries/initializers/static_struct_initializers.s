@@ -15,7 +15,7 @@ __local_test_partially_initialized__0	EQU	$82
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
 ; call test_partial_inner_init -> strcmp
 ; call test_partially_initialized -> strcmp
-; item test_uninitialized section=.text local=false zero=false
+; item test_uninitialized section=.text local=false zero=false into=test_uninitialized@tail0
 ; item test_uninitialized@tail0 section=.text local=true zero=false
 ; item test_partially_initialized section=.text local=false zero=false
 ; item test_partial_inner_init section=.text local=false zero=false
@@ -54,7 +54,6 @@ test_uninitialized:
    TXA
    RTS
 .if_end@10:
-   JMP   test_uninitialized@tail0
 
 test_uninitialized@tail0:
    SUBROUTINE

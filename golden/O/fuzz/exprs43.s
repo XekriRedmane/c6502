@@ -30,12 +30,53 @@ __local_check__v0	EQU	$97
 ; def check params=__zpabi_check__v0,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v4_2,__zpabi_check__v4_3,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__v2,__local_check__v1,__local_check__v0,__local_check__10,__local_check__11,__local_check__12,__local_check__13,__local_check__14 indirect=false in_cycle=false param_regs=A,X,Y,,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
-; item check section=.text local=false zero=false
 ; item check@run1 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=check
+; item check section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=22
 ; @zp-link-meta-end
+
+check@run1:
+   SUBROUTINE
+
+   LDA   HARGS+8
+   ORA   HARGS+9
+   ORA   HARGS+10
+   RTS
+
+check@run0:
+   SUBROUTINE
+
+   LDA   __zpabi_check__v4_0
+   STA   HARGS
+   LDA   __zpabi_check__v4_1
+   STA   HARGS+1
+   LDA   __zpabi_check__v4_2
+   STA   HARGS+2
+   LDA   __zpabi_check__v4_3
+   STA   HARGS+3
+   RTS
+
+main:
+   SUBROUTINE
+
+   LDA   #$01
+   STA   __zpabi_check__v3
+   STA   __zpabi_check__v4_0
+   LDA   #$00
+   STA   __zpabi_check__v4_1
+   STA   __zpabi_check__v4_2
+   STA   __zpabi_check__v4_3
+   LDA   #$79
+   STA   __zpabi_check__v5_0
+   LDA   #$6C
+   STA   __zpabi_check__v5_1
+   LDA   #$32
+   STA   __zpabi_check__v5_2
+   LDX   #$00
+   LDY   #$FF
+   LDA   #$0B
 
 check:
    SUBROUTINE
@@ -413,45 +454,3 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-
-check@run1:
-   SUBROUTINE
-
-   LDA   HARGS+8
-   ORA   HARGS+9
-   ORA   HARGS+10
-   RTS
-
-check@run0:
-   SUBROUTINE
-
-   LDA   __zpabi_check__v4_0
-   STA   HARGS
-   LDA   __zpabi_check__v4_1
-   STA   HARGS+1
-   LDA   __zpabi_check__v4_2
-   STA   HARGS+2
-   LDA   __zpabi_check__v4_3
-   STA   HARGS+3
-   RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$01
-   STA   __zpabi_check__v3
-   STA   __zpabi_check__v4_0
-   LDA   #$00
-   STA   __zpabi_check__v4_1
-   STA   __zpabi_check__v4_2
-   STA   __zpabi_check__v4_3
-   LDA   #$79
-   STA   __zpabi_check__v5_0
-   LDA   #$6C
-   STA   __zpabi_check__v5_1
-   LDA   #$32
-   STA   __zpabi_check__v5_2
-   LDX   #$00
-   LDY   #$FF
-   LDA   #$0B
-   JMP   check

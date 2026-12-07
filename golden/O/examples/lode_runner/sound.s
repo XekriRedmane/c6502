@@ -186,7 +186,7 @@ DISK_IO	EQU	$C088
 ; call play_sound -> sound_delay
 ; call play_sound -> sound_delay1
 ; call sound_delay -> sound_delay1
-; item sound_delay section=.text local=false zero=false
+; item sound_delay section=.text local=false zero=false into=sound_delay1
 ; item sound_delay1 section=.text local=false zero=false
 ; item beep section=.text local=false zero=false
 ; item play_note section=.text local=false zero=false
@@ -256,7 +256,6 @@ sound_delay:
 
    TAX
    LDA   SOUND_DELAY_AMOUNTS,X
-   JMP   sound_delay1
 
 sound_delay1:
    SUBROUTINE

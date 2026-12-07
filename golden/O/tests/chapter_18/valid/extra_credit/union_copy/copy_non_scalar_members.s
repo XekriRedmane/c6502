@@ -40,7 +40,7 @@ __local_test_arrow__7	EQU	$95
 ; call main -> test_arrow
 ; call main -> test_dot
 ; call test_arrow -> calloc
-; item test_dot section=.text local=false zero=false
+; item test_dot section=.text local=false zero=false into=test_dot@tail0
 ; item test_dot@tail0 section=.text local=true zero=false
 ; item test_arrow section=.text local=false zero=false
 ; item test_arrow@run0 section=.text local=true zero=false
@@ -151,7 +151,6 @@ test_dot:
    TXA
    RTS
 .if_end@8:
-   JMP   test_dot@tail0
 
 test_dot@tail0:
    SUBROUTINE

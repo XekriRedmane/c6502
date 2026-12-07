@@ -178,12 +178,12 @@ COUT1	EQU	$FDF0
 ; call instr_save -> write_next_sector
 ; item copy_data_to_buff section=.text local=true zero=false
 ; item copy_data_from_buff section=.text local=true zero=false
-; item instr_save section=.text local=false zero=false
+; item instr_save section=.text local=false zero=false into=instr_save@tail1
+; item instr_save@tail1 section=.text local=true zero=false
 ; item instr_save@run1 section=.text local=true zero=false
 ; item instr_save@run0 section=.text local=true zero=false
-; item instr_save@tail1 section=.text local=true zero=false
+; item instr_restore section=.text local=false zero=false into=instr_save@tail0
 ; item instr_save@tail0 section=.text local=true zero=false
-; item instr_restore section=.text local=false zero=false
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=
@@ -341,7 +341,13 @@ instr_save:
    BCS   .instr_save@fail
    JMP   instr_save@tail0
 .instr_save@fail:
-   JMP   instr_save@tail1
+
+instr_save@tail1:
+   SUBROUTINE
+
+   JSR   please_reinsert_game_diskette
+   LDA   #$00
+   JMP   branch
 
 instr_save@run1:
    SUBROUTINE
@@ -361,20 +367,6 @@ instr_save@run0:
    LDY   #$0E
    LDA   (Z_HEADER_ADDR),Y
    RTS
-
-instr_save@tail1:
-   SUBROUTINE
-
-   JSR   please_reinsert_game_diskette
-   LDA   #$00
-   JMP   branch
-
-instr_save@tail0:
-   SUBROUTINE
-
-   JSR   please_reinsert_game_diskette
-   LDA   #$01
-   JMP   branch
 
 instr_restore:
    SUBROUTINE
@@ -448,4 +440,10 @@ instr_restore:
    LDA   __local_instr_restore__1
    LDY   #$11
    STA   (Z_HEADER_ADDR),Y
-   JMP   instr_save@tail0
+
+instr_save@tail0:
+   SUBROUTINE
+
+   JSR   please_reinsert_game_diskette
+   LDA   #$01
+   JMP   branch

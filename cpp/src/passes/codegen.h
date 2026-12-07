@@ -60,6 +60,7 @@ struct OptimizedProgram {
   asm_ast::Program prog;
   WrittenSlots coalesced_params;
   std::vector<NewFunction> new_functions;
+  FallThroughs falls;
   std::vector<ZpObjectMeta> zp_records;
 };
 

@@ -38,7 +38,7 @@ __local_f2__3	EQU	$8E
 ; call main -> f0
 ; call rec -> rec
 ; item rec section=.text local=false zero=false
-; item f2 section=.text local=true zero=false
+; item f2 section=.text local=true zero=false into=f2@tail0
 ; item f2@tail0 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
@@ -259,7 +259,6 @@ f2:
    ORA   __local_f2__p3_0
    ORA   __local_f2__2
    ORA   __local_f2__3
-   JMP   f2@tail0
 
 f2@tail0:
    SUBROUTINE

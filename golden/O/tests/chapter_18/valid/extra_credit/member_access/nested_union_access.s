@@ -71,9 +71,7 @@ __local_test_auto_dot__14	EQU	$99
 ; call main -> test_static_arrow
 ; call main -> test_static_dot
 ; call test_array_of_union_pointers -> calloc
-; item test_auto_dot section=.text local=false zero=false
-; item test_auto_dot@tail2 section=.text local=true zero=false
-; item test_auto_dot@tail1 section=.text local=true zero=false
+; item test_auto_dot section=.text local=false zero=false into=test_auto_dot@tail0
 ; item test_auto_dot@tail0 section=.text local=true zero=false
 ; item test_static_dot section=.text local=false zero=false
 ; item test_auto_arrow section=.text local=false zero=false
@@ -82,7 +80,9 @@ __local_test_auto_dot__14	EQU	$99
 ; item test_array_of_unions section=.text local=false zero=false
 ; item test_array_of_union_pointers section=.text local=false zero=false
 ; item test_array_of_union_pointers@run1 section=.text local=true zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=test_auto_dot@tail1
+; item test_auto_dot@tail1 section=.text local=true zero=false into=test_auto_dot@tail2
+; item test_auto_dot@tail2 section=.text local=true zero=false
 ; item @8.x section=.bss local=true zero=true
 ; item @9.y section=.bss local=true zero=true
 ; item @10.z section=.bss local=true zero=true
@@ -121,19 +121,6 @@ test_auto_dot:
 .test_auto_dot@jthread@0:
    JMP   test_auto_dot@tail2
 .if_end@6:
-   JMP   test_auto_dot@tail0
-
-test_auto_dot@tail2:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
-
-test_auto_dot@tail1:
-   SUBROUTINE
-
-   JMP   test_auto_dot@tail2
 
 test_auto_dot@tail0:
    SUBROUTINE
@@ -730,7 +717,16 @@ main:
    LDA   #$06
    RTS
 .if_end@48:
-   JMP   test_auto_dot@tail1
+
+test_auto_dot@tail1:
+   SUBROUTINE
+
+test_auto_dot@tail2:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 @8.x:
    DS.B  8

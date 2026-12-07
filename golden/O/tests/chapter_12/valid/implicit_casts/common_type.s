@@ -91,7 +91,7 @@ __local_main__0	EQU	$90
 ; call main -> ternary_int_uint
 ; call main -> uint_gt_long
 ; call main -> uint_lt_ulong
-; item int_gt_uint section=.text local=false zero=false
+; item int_gt_uint section=.text local=false zero=false into=int_gt_uint@tail0
 ; item int_gt_uint@tail0 section=.text local=true zero=false
 ; item int_gt_ulong section=.text local=false zero=false
 ; item uint_gt_long section=.text local=false zero=false
@@ -114,7 +114,6 @@ int_gt_uint:
    SBC   __zpabi_int_gt_uint__u_2
    LDA   __zpabi_int_gt_uint__i_3
    SBC   __zpabi_int_gt_uint__u_3
-   JMP   int_gt_uint@tail0
 
 int_gt_uint@tail0:
    SUBROUTINE

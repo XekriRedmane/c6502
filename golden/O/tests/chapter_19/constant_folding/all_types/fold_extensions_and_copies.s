@@ -29,7 +29,7 @@ __local_main__7	EQU	$87
 ; call main -> uint_to_long
 ; call main -> uint_to_ulong
 ; call main -> ulong_to_long
-; item uint_to_long section=.text local=false zero=false
+; item uint_to_long section=.text local=false zero=false into=uint_to_long@tail0
 ; item uint_to_long@tail0 section=.text local=true zero=false
 ; item uint_to_long@tail0@run0 section=.text local=true zero=false
 ; item uint_to_ulong section=.text local=false zero=false
@@ -48,8 +48,6 @@ __local_main__7	EQU	$87
 
 uint_to_long:
    SUBROUTINE
-
-   JMP   uint_to_long@tail0
 
 uint_to_long@tail0:
    SUBROUTINE

@@ -43,10 +43,10 @@ __local_mix__3	EQU	$9A
 ; call main -> fin1
 ; call main -> fin2
 ; call main -> mix
-; item mix section=.text local=false zero=false
-; item fin0 section=.text local=false zero=false
-; item fin0@run0 section=.text local=true zero=false
+; item fin0 section=.text local=false zero=false into=fin0@tail0
 ; item fin0@tail0 section=.text local=true zero=false
+; item fin0@run0 section=.text local=true zero=false into=mix
+; item mix section=.text local=false zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin2 section=.text local=false zero=false
 ; item fin2@run2 section=.text local=true zero=false
@@ -65,6 +65,43 @@ __local_mix__3	EQU	$9A
 ; zp gp7 size=2 at=auto def=true init=<g4,>g4 weight=18
 ; runtime hargs_size=32 hargs_need=9
 ; @zp-link-meta-end
+
+fin0:
+   SUBROUTINE
+
+   LDA   g1
+   STA   __zpabi_mix__v_0
+   LDA   g1+1
+   JSR   fin0@run0
+   LDA   g2
+   STA   __zpabi_mix__v_0
+   LDA   g2+1
+   JSR   fin0@run0
+   LDA   g3
+   STA   __zpabi_mix__v_0
+   LDA   g3+1
+   JSR   fin0@run0
+   LDA   g4
+   STA   __zpabi_mix__v_0
+   LDA   g4+1
+   STA   __zpabi_mix__v_1
+   LDA   g4+2
+   STA   __zpabi_mix__v_2
+   LDA   g4+3
+
+fin0@tail0:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_3
+   JMP   mix
+
+fin0@run0:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_1
+   LDA   #$00
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
 
 mix:
    SUBROUTINE
@@ -90,45 +127,6 @@ mix:
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
-
-fin0:
-   SUBROUTINE
-
-   LDA   g1
-   STA   __zpabi_mix__v_0
-   LDA   g1+1
-   JSR   fin0@run0
-   LDA   g2
-   STA   __zpabi_mix__v_0
-   LDA   g2+1
-   JSR   fin0@run0
-   LDA   g3
-   STA   __zpabi_mix__v_0
-   LDA   g3+1
-   JSR   fin0@run0
-   LDA   g4
-   STA   __zpabi_mix__v_0
-   LDA   g4+1
-   STA   __zpabi_mix__v_1
-   LDA   g4+2
-   STA   __zpabi_mix__v_2
-   LDA   g4+3
-   JMP   fin0@tail0
-
-fin0@run0:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_1
-   LDA   #$00
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   JMP   mix
-
-fin0@tail0:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_3
-   JMP   mix
 
 fin1:
    SUBROUTINE

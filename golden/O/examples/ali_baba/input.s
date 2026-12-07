@@ -556,7 +556,6 @@ WAIT	EQU	$FCA8
 ; item option section=.text local=true zero=false
 ; item draw_option section=.text local=true zero=false
 ; item setup_input section=.text local=false zero=false
-; item input_loop section=.text local=false zero=false
 ; item store_selection_to_record section=.text local=true zero=false
 ; item read_paddle section=.text local=true zero=false
 ; item joy_to_zone section=.text local=true zero=false
@@ -565,12 +564,13 @@ WAIT	EQU	$FCA8
 ; item check_combat_eligibility section=.text local=true zero=false
 ; item configure_input section=.text local=false zero=false
 ; item get_input_table_ptr section=.text local=false zero=false
-; item teardown_input section=.text local=false zero=false
+; item teardown_input section=.text local=false zero=false into=input_loop
+; item input_loop section=.text local=false zero=false
 ; item menu_see_your_lot section=.text local=false zero=false
 ; item menu_check_attack section=.text local=false zero=false
 ; item menu_other_options section=.text local=false zero=false
 ; item retire_character section=.text local=false zero=false
-; item menu_game_settings section=.text local=false zero=false
+; item menu_game_settings section=.text local=false zero=false into=menu_game_settings_enter
 ; item menu_game_settings_enter section=.text local=false zero=false
 ; item settings_speed_up section=.text local=false zero=false
 ; item settings_speed_down section=.text local=false zero=false
@@ -580,9 +580,9 @@ WAIT	EQU	$FCA8
 ; item menu_drop_gold section=.text local=false zero=false
 ; item menu_drop_inc section=.text local=false zero=false
 ; item menu_drop_dec section=.text local=false zero=false
+; item slot_inc section=.text local=true zero=false into=slot_update
+; item slot_update section=.text local=true zero=false into=format_slot_number
 ; item format_slot_number section=.text local=true zero=false
-; item slot_update section=.text local=true zero=false
-; item slot_inc section=.text local=true zero=false
 ; item slot_dec section=.text local=true zero=false
 ; item init_world section=.text local=false zero=false
 ; item slot_inc_enter section=.text local=false zero=false
@@ -590,30 +590,30 @@ WAIT	EQU	$FCA8
 ; item enter_save_game_slot section=.text local=false zero=false
 ; item slot_dec_reenter section=.text local=false zero=false
 ; item slot_inc_reenter section=.text local=false zero=false
-; item enter_char_select section=.text local=false zero=false
 ; item char_select_init section=.text local=false zero=false
 ; item char_select_next section=.text local=false zero=false
 ; item char_select_prev section=.text local=false zero=false
-; item char_select_here section=.text local=false zero=false
-; item char_select_here@tail0 section=.text local=true zero=false
+; item char_select_here section=.text local=false zero=false into=char_select_here@tail0
+; item char_select_here@tail0 section=.text local=true zero=false into=enter_char_select
+; item enter_char_select section=.text local=false zero=false
 ; item char_select_home section=.text local=false zero=false
 ; item start_game_input section=.text local=false zero=false
 ; item setup_data_iob section=.text local=true zero=false
 ; item verify_game_disk section=.text local=true zero=false
 ; item verify_game_disk@run0 section=.text local=true zero=false
+; item prompt_insert_disk section=.text local=true zero=false into=wait_keypress
 ; item wait_keypress section=.text local=true zero=false
-; item prompt_insert_disk section=.text local=true zero=false
 ; item ensure_game_disk section=.text local=true zero=false
 ; item verify_disk_signature section=.text local=true zero=false
+; item write_game_data section=.text local=true zero=false into=transfer_game_data
 ; item transfer_game_data section=.text local=true zero=false
-; item write_game_data section=.text local=true zero=false
 ; item read_game_data section=.text local=true zero=false
 ; item continue_game section=.text local=false zero=false
-; item save_game section=.text local=false zero=false
+; item save_game section=.text local=false zero=false into=enter_scenario_disk
 ; item enter_scenario_disk section=.text local=false zero=false
-; item scenario_done section=.text local=true zero=false
 ; item cancel_scenario section=.text local=false zero=false
-; item format_scenario_disk section=.text local=false zero=false
+; item format_scenario_disk section=.text local=false zero=false into=scenario_done
+; item scenario_done section=.text local=true zero=false
 ; item use_scenario_disk section=.text local=false zero=false
 ; item GAME_INPUT_TABLE section=.data local=false zero=false
 ; item ATTACK_DIR_TABLE section=.data local=false zero=false
@@ -898,78 +898,6 @@ setup_input:
    BCC   .setup_input@rot@3
    RTS
 
-input_loop:
-   SUBROUTINE
-
-   STA   __local_input_loop__m
-   STX   __local_input_loop__o_0
-   JSR   setup_input
-   LDY   #$01
-   LDA   (__local_input_loop__m),Y
-   STA   CURRENT_SELECTION
-.loop@5_start:
-   LDA   CURRENT_SELECTION
-   JSR   option
-   LDA   option@ret
-   STA   __local_input_loop__2
-   LDA   option@ret+1
-   STA   __local_input_loop__3
-   JSR   set_inverse_video
-   LDX   __local_input_loop__3
-   LDA   __local_input_loop__2
-   JSR   draw_option
-   JSR   read_keyboard
-   STA   __local_input_loop__1
-   BNE   .if_end@7
-   LDY   #$08
-   LDA   (__local_input_loop__2),Y
-   RTS
-.if_end@7:
-   LDA   __local_input_loop__2
-   STA   __local_input_loop__o_0
-   LDA   __local_input_loop__3
-   STA   __local_input_loop__o_1
-.i14_loop@4_start:
-   LDA   __local_input_loop__o_0
-   CLC
-   ADC   #$02
-   STA   __local_input_loop__o_0
-   BCC   .carry_inc@2
-   INC   __local_input_loop__o_1
-.carry_inc@2:
-   LDY   __local_input_loop__1
-   DEY
-   LDA   (__local_input_loop__o_0),Y
-   STA   __local_input_loop__0
-   BEQ   .i14@end
-   CMP   CURRENT_SELECTION
-   BEQ   .i14@end
-   JSR   option
-   LDA   option@ret
-   STA   __local_input_loop__o_0
-   LDA   option@ret+1
-   STA   __local_input_loop__o_1
-   LDY   #$00
-   LDA   (option@ret),Y
-   BEQ   .i14_loop@4_start
-.i14@end:
-   LDA   __local_input_loop__0
-   CMP   CURRENT_SELECTION
-   BEQ   .input_loop@jthread@0
-   ORA   #$00
-   BNE   .if_else@11
-.input_loop@jthread@0:
-   LDX   #$00
-   LDA   #$09
-   JSR   tune_player
-   JMP   .loop@5_start
-.if_else@11:
-   STA   CURRENT_SELECTION
-   LDX   __local_input_loop__3
-   LDA   __local_input_loop__2
-   JSR   draw_option
-   JMP   .loop@5_start
-
 store_selection_to_record:
    SUBROUTINE
 
@@ -1212,7 +1140,78 @@ teardown_input:
    SUBROUTINE
 
    JSR   get_input_table_ptr
-   JMP   input_loop
+
+input_loop:
+   SUBROUTINE
+
+   STA   __local_input_loop__m
+   STX   __local_input_loop__o_0
+   JSR   setup_input
+   LDY   #$01
+   LDA   (__local_input_loop__m),Y
+   STA   CURRENT_SELECTION
+.loop@5_start:
+   LDA   CURRENT_SELECTION
+   JSR   option
+   LDA   option@ret
+   STA   __local_input_loop__2
+   LDA   option@ret+1
+   STA   __local_input_loop__3
+   JSR   set_inverse_video
+   LDX   __local_input_loop__3
+   LDA   __local_input_loop__2
+   JSR   draw_option
+   JSR   read_keyboard
+   STA   __local_input_loop__1
+   BNE   .if_end@7
+   LDY   #$08
+   LDA   (__local_input_loop__2),Y
+   RTS
+.if_end@7:
+   LDA   __local_input_loop__2
+   STA   __local_input_loop__o_0
+   LDA   __local_input_loop__3
+   STA   __local_input_loop__o_1
+.i14_loop@4_start:
+   LDA   __local_input_loop__o_0
+   CLC
+   ADC   #$02
+   STA   __local_input_loop__o_0
+   BCC   .carry_inc@2
+   INC   __local_input_loop__o_1
+.carry_inc@2:
+   LDY   __local_input_loop__1
+   DEY
+   LDA   (__local_input_loop__o_0),Y
+   STA   __local_input_loop__0
+   BEQ   .i14@end
+   CMP   CURRENT_SELECTION
+   BEQ   .i14@end
+   JSR   option
+   LDA   option@ret
+   STA   __local_input_loop__o_0
+   LDA   option@ret+1
+   STA   __local_input_loop__o_1
+   LDY   #$00
+   LDA   (option@ret),Y
+   BEQ   .i14_loop@4_start
+.i14@end:
+   LDA   __local_input_loop__0
+   CMP   CURRENT_SELECTION
+   BEQ   .input_loop@jthread@0
+   ORA   #$00
+   BNE   .if_else@11
+.input_loop@jthread@0:
+   LDX   #$00
+   LDA   #$09
+   JSR   tune_player
+   JMP   .loop@5_start
+.if_else@11:
+   STA   CURRENT_SELECTION
+   LDX   __local_input_loop__3
+   LDA   __local_input_loop__2
+   JSR   draw_option
+   JMP   .loop@5_start
 
 menu_see_your_lot:
    SUBROUTINE
@@ -1254,7 +1253,6 @@ menu_game_settings:
 
    LDA   #$01
    STA   GAME_SETTINGS_TABLE+1
-   JMP   menu_game_settings_enter
 
 menu_game_settings_enter:
    SUBROUTINE
@@ -1331,6 +1329,20 @@ menu_drop_dec:
    LDA   #$37
    RTS
 
+slot_inc:
+   SUBROUTINE
+
+   LDA   slot_number
+   CMP   #$10
+   BCS   .if_end@45
+   INC   slot_number
+.if_end@45:
+
+slot_update:
+   SUBROUTINE
+
+   JSR   store_selection_to_record
+
 format_slot_number:
    SUBROUTINE
 
@@ -1353,22 +1365,6 @@ format_slot_number:
    STA   S_CONTINUE_GAME_NUMBER+23
    STA   S_SAVE_IN_SLOT+27
    RTS
-
-slot_update:
-   SUBROUTINE
-
-   JSR   store_selection_to_record
-   JMP   format_slot_number
-
-slot_inc:
-   SUBROUTINE
-
-   LDA   slot_number
-   CMP   #$10
-   BCS   .if_end@45
-   INC   slot_number
-.if_end@45:
-   JMP   slot_update
 
 slot_dec:
    SUBROUTINE
@@ -1422,13 +1418,6 @@ slot_inc_reenter:
    LDA   #$23
    RTS
 
-enter_char_select:
-   SUBROUTINE
-
-   LDX   #>CHAR_SELECT_TABLE
-   LDA   #<CHAR_SELECT_TABLE
-   JMP   input_loop
-
 char_select_init:
    SUBROUTINE
 
@@ -1465,7 +1454,6 @@ char_select_here:
    STA   ACTIVE_CHAR
    STA   CHAR_SELECT_OPTIONS+45
    LDA   #$00
-   JMP   char_select_here@tail0
 
 char_select_here@tail0:
    SUBROUTINE
@@ -1473,7 +1461,13 @@ char_select_here@tail0:
    STA   CHAR_SELECT_OPTIONS+36
    LDA   #$02
    STA   CHAR_SELECT_TABLE+1
-   JMP   enter_char_select
+
+enter_char_select:
+   SUBROUTINE
+
+   LDX   #>CHAR_SELECT_TABLE
+   LDA   #<CHAR_SELECT_TABLE
+   JMP   input_loop
 
 char_select_home:
    SUBROUTINE
@@ -1552,6 +1546,13 @@ verify_game_disk@run0:
    STA   (RWTS_IOB_PTR),Y
    RTS
 
+prompt_insert_disk:
+   SUBROUTINE
+
+   JSR   set_cursor_row21
+   LDA   #$03
+   JSR   display_message
+
 wait_keypress:
    SUBROUTINE
 
@@ -1563,14 +1564,6 @@ wait_keypress:
    LDA   KBD
    BPL   .loop@17_continue
    RTS
-
-prompt_insert_disk:
-   SUBROUTINE
-
-   JSR   set_cursor_row21
-   LDA   #$03
-   JSR   display_message
-   JMP   wait_keypress
 
 ensure_game_disk:
    SUBROUTINE
@@ -1609,6 +1602,11 @@ verify_disk_signature:
    BCC   .verify_disk_signature@rot@7
    CLC
    RTS
+
+write_game_data:
+   SUBROUTINE
+
+   LDA   #$02
 
 transfer_game_data:
    SUBROUTINE
@@ -1676,12 +1674,6 @@ transfer_game_data:
    CLC
    RTS
 
-write_game_data:
-   SUBROUTINE
-
-   LDA   #$02
-   JMP   transfer_game_data
-
 read_game_data:
    SUBROUTINE
 
@@ -1742,7 +1734,6 @@ save_game:
    LDA   #$01
    STA   scenario_init_flag
 .if_end@68:
-   JMP   enter_scenario_disk
 
 enter_scenario_disk:
    SUBROUTINE
@@ -1750,14 +1741,6 @@ enter_scenario_disk:
    LDX   #>SCENARIO_DISK_TABLE
    LDA   #<SCENARIO_DISK_TABLE
    JMP   input_loop
-
-scenario_done:
-   SUBROUTINE
-
-   JSR   prompt_insert_disk
-   JSR   ensure_game_disk
-   LDA   #$02
-   RTS
 
 cancel_scenario:
    SUBROUTINE
@@ -1804,7 +1787,14 @@ format_scenario_disk:
 .if_end@73:
 .if_end@70:
    JSR   write_game_data
-   JMP   scenario_done
+
+scenario_done:
+   SUBROUTINE
+
+   JSR   prompt_insert_disk
+   JSR   ensure_game_disk
+   LDA   #$02
+   RTS
 
 use_scenario_disk:
    SUBROUTINE

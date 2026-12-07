@@ -74,17 +74,17 @@ __local_copy_struct__4	EQU	$95
 ; call test_cast -> malloc
 ; call test_derived_types -> calloc
 ; call test_function_declaration -> copy_struct
-; item test_var_declaration section=.text local=false zero=false
-; item test_var_declaration@tail1 section=.text local=true zero=false
+; item test_var_declaration section=.text local=false zero=false into=test_var_declaration@tail0
 ; item test_var_declaration@tail0 section=.text local=true zero=false
 ; item test_member_declaration section=.text local=false zero=false
 ; item test_function_declaration section=.text local=false zero=false
 ; item copy_struct section=.text local=false zero=false
-; item copy_struct@run2 section=.text local=true zero=false
+; item copy_struct@run2 section=.text local=true zero=false into=copy_struct@run1
 ; item copy_struct@run1 section=.text local=true zero=false
 ; item test_for_loop section=.text local=false zero=false
 ; item test_cast section=.text local=false zero=false
-; item test_sizeof section=.text local=false zero=false
+; item test_sizeof section=.text local=false zero=false into=test_var_declaration@tail1
+; item test_var_declaration@tail1 section=.text local=true zero=false
 ; item test_derived_types section=.text local=false zero=false
 ; item test_derived_types@run0 section=.text local=true zero=false
 ; item test_contentless_tag_noop section=.text local=false zero=false
@@ -111,14 +111,6 @@ test_var_declaration:
 .jcmp_skip@1:
    JMP   test_var_declaration@tail1
 .if_end@1:
-   JMP   test_var_declaration@tail0
-
-test_var_declaration@tail1:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
 
 test_var_declaration@tail0:
    SUBROUTINE
@@ -210,7 +202,6 @@ copy_struct@run2:
 
    LDA   #$04
    STA   __zpabi_malloc__size_0
-   JMP   copy_struct@run1
 
 copy_struct@run1:
    SUBROUTINE
@@ -352,7 +343,12 @@ test_cast:
 test_sizeof:
    SUBROUTINE
 
-   JMP   test_var_declaration@tail1
+test_var_declaration@tail1:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 test_derived_types:
    SUBROUTINE

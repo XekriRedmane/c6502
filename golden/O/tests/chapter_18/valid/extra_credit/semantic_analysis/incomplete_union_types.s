@@ -32,7 +32,7 @@ __local_test_use_incomplete_union_pointers__4	EQU	$8E
 ; call test_use_incomplete_union_pointers -> calloc
 ; call test_use_incomplete_union_pointers -> use_union_pointers
 ; call use_union_pointers -> puts
-; item test_block_scope_forward_decl section=.text local=false zero=false
+; item test_block_scope_forward_decl section=.text local=false zero=false into=test_block_scope_forward_decl@tail0
 ; item test_block_scope_forward_decl@tail0 section=.text local=true zero=false
 ; item use_union_pointers section=.text local=false zero=false
 ; item test_use_incomplete_union_pointers section=.text local=false zero=false
@@ -66,7 +66,6 @@ test_block_scope_forward_decl:
    TXA
    RTS
 .if_end@2:
-   JMP   test_block_scope_forward_decl@tail0
 
 test_block_scope_forward_decl@tail0:
    SUBROUTINE

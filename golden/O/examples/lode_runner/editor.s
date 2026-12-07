@@ -286,27 +286,27 @@ DISK_IO	EQU	$C088
 ; item editor_wait_for_key section=.text local=true zero=false
 ; item start_message section=.text local=true zero=false
 ; item start_message@run0 section=.text local=true zero=false
-; item hit_key_to_continue section=.text local=true zero=false
 ; item hit_key_to_continue@run1 section=.text local=true zero=false
-; item dont_manipulate_master_disk section=.text local=true zero=false
+; item dont_manipulate_master_disk section=.text local=true zero=false into=hit_key_to_continue
+; item hit_key_to_continue section=.text local=true zero=false
 ; item bad_data_disk section=.text local=false zero=false
 ; item check_for_valid_data_disk section=.text local=true zero=false
 ; item get_level_from_keyboard section=.text local=true zero=false
-; item level_editor section=.text local=false zero=false
-; item start_level_editor section=.text local=false zero=false
+; item level_editor section=.text local=false zero=false into=start_level_editor
+; item start_level_editor section=.text local=false zero=false into=editor_command_loop
+; item editor_command_loop section=.text local=false zero=false
 ; item editor_play_level section=.text local=true zero=false
 ; item editor_clear_level section=.text local=true zero=false
-; item editor_edit_level section=.text local=true zero=false
+; item editor_edit_level section=.text local=true zero=false into=edit_level
+; item edit_level section=.text local=true zero=false into=edit_level@tail0
+; item edit_level@tail0 section=.text local=true zero=false into=edit_level_key_loop
+; item edit_level_key_loop section=.text local=true zero=false
 ; item editor_move_level section=.text local=true zero=false
 ; item editor_initialize_disk section=.text local=true zero=false
 ; item editor_clear_high_scores section=.text local=true zero=false
-; item editor_command_loop section=.text local=false zero=false
-; item edit_level section=.text local=true zero=false
-; item edit_level@tail0 section=.text local=true zero=false
 ; item level_edit_save1 section=.text local=true zero=false
 ; item level_edit_change_level section=.text local=true zero=false
 ; item cursor_cell section=.text local=true zero=false
-; item edit_level_key_loop section=.text local=true zero=false
 ; item format_patch section=format_patch local=false zero=false
 ; item str@0 section=.rodata local=true zero=false
 ; item str@1 section=.rodata local=true zero=false
@@ -421,19 +421,6 @@ start_message@run0:
    STA   GAME_ROWNUM
    RTS
 
-hit_key_to_continue:
-   SUBROUTINE
-
-   LDX   #>str@0
-   LDA   #<str@0
-   JSR   put_string
-   JSR   hit_key_to_continue@run1
-   JSR   wait_for_key
-   LDA   #$00
-   STA   KBDSTRB
-   STA   TXTPAGE1
-   RTS
-
 hit_key_to_continue@run1:
    SUBROUTINE
 
@@ -449,7 +436,19 @@ dont_manipulate_master_disk:
    LDX   #>str@1
    LDA   #<str@1
    JSR   put_string
-   JMP   hit_key_to_continue
+
+hit_key_to_continue:
+   SUBROUTINE
+
+   LDX   #>str@0
+   LDA   #<str@0
+   JSR   put_string
+   JSR   hit_key_to_continue@run1
+   JSR   wait_for_key
+   LDA   #$00
+   STA   KBDSTRB
+   STA   TXTPAGE1
+   RTS
 
 bad_data_disk:
    SUBROUTINE
@@ -627,7 +626,6 @@ level_editor:
    LDA   #$00
    STA   DISK_LEVEL_LOC
 .if_end@9:
-   JMP   start_level_editor
 
 start_level_editor:
    SUBROUTINE
@@ -639,7 +637,54 @@ start_level_editor:
    LDX   #>str@3
    LDA   #<str@3
    JSR   put_string
-   JMP   editor_command_loop
+
+editor_command_loop:
+   SUBROUTINE
+
+.loop@14_start:
+   LDA   GAME_ROWNUM
+   CMP   #$09
+   BCC   .if_end@18
+   JMP   start_level_editor
+.if_end@18:
+   LDX   #>str@13
+   LDA   #<str@13
+   JSR   put_string
+   JSR   editor_wait_for_key
+   CMP   #$D0
+   BEQ   .case@16
+   CMP   #$C3
+   BEQ   .case@17
+   CMP   #$C5
+   BEQ   .case@18
+   CMP   #$CD
+   BEQ   .case@19
+   CMP   #$C9
+   BEQ   .case@20
+   CMP   #$D3
+   BEQ   .case@21
+   BNE   .default@22
+.case@16:
+   JSR   editor_play_level
+   JMP   .loop@14_start
+.case@17:
+   JSR   editor_clear_level
+   JMP   .loop@14_start
+.case@18:
+   JSR   editor_edit_level
+   JMP   .loop@14_start
+.case@19:
+   JSR   editor_move_level
+   JMP   .loop@14_start
+.case@20:
+   JSR   editor_initialize_disk
+   JMP   .loop@14_start
+.case@21:
+   JSR   editor_clear_high_scores
+   JMP   .loop@14_start
+.default@22:
+   JSR   beep
+   JMP   .loop@14_start
 
 editor_play_level:
    SUBROUTINE
@@ -695,7 +740,120 @@ editor_edit_level:
    BCC   .if_end@12
    JMP   beep
 .if_end@12:
+
+edit_level:
+   SUBROUTINE
+
+   JSR   clear_hgr2
+   LDA   #$40
+   STA   DRAW_PAGE
+   JSR   put_status_draw
+   LDA   #$20
+   STA   DRAW_PAGE
+   JSR   check_for_valid_data_disk
+   LDA   #$01
+   STA   LEVEL_SAVED
+   LDA   #$00
+   JSR   load_level
+
+edit_level@tail0:
+   SUBROUTINE
+
+   JSR   start_message@run0
+
+edit_level_key_loop:
+   SUBROUTINE
+
+   JMP   .loop@24_start
+.edit_level_key_loop@rot@8:
+   JSR   cursor_cell
+   LDY   #$00
+   LDA   (cursor_cell@ret),Y
+   CMP   __local_edit_level_key_loop__3
+   BEQ   .i1_if_end@26
+   LDA   #$00
+   STA   LEVEL_SAVED
+.i1_if_end@26:
+   LDA   __local_edit_level_key_loop__3
+   STA   (cursor_cell@ret),Y
+   JSR   draw_sprite_page1
+.loop@24_start:
+   JSR   cursor_cell
+   LDY   #$00
+   LDA   (cursor_cell@ret),Y
+   JSR   wait_for_key_with_cursor_page_1
+   STA   __local_edit_level_key_loop__0
+   LDY   #$00
+   STY   KBDSTRB
+   SEC
+   SBC   #$B0
+   STA   __local_edit_level_key_loop__3
+   CMP   #$0A
+   BCC   .edit_level_key_loop@rot@8
+   LDA   __local_edit_level_key_loop__0
+   CMP   #$CA
+   BEQ   .case@26
+   CMP   #$C9
+   BEQ   .case@27
+   CMP   #$CB
+   BEQ   .case@28
+   CMP   #$CD
+   BEQ   .case@29
+   CMP   #$93
+   BEQ   .case@30
+   CMP   #$95
+   BEQ   .case@31
+   CMP   #$88
+   BEQ   .case@32
+   CMP   #$91
+   BEQ   .case@33
+   BNE   .switch@25_break
+.case@26:
+   LDA   GAME_COLNUM
+   BEQ   .switch@25_break
+   DEC   GAME_COLNUM
+   JMP   .loop@24_start
+.case@27:
+   LDA   GAME_ROWNUM
+   BEQ   .switch@25_break
+   DEC   GAME_ROWNUM
+   JMP   .loop@24_start
+.case@28:
+   LDA   GAME_COLNUM
+   CMP   #$1B
+   BCS   .switch@25_break
+   INC   GAME_COLNUM
+   BCC   .loop@24_start
+.case@29:
+   LDA   GAME_ROWNUM
+   CMP   #$0F
+   BCS   .switch@25_break
+   INC   GAME_ROWNUM
+   BCC   .loop@24_start
+.case@30:
+   JSR   level_edit_save1
+   JMP   .loop@24_start
+.case@31:
+   LDA   DISK_LEVEL_LOC
+   CMP   #$95
+   BEQ   .switch@25_break
+   JSR   level_edit_change_level
+   INC   DISK_LEVEL_LOC
+   INC   LEVELNUM
    JMP   edit_level
+.case@32:
+   LDA   DISK_LEVEL_LOC
+   BEQ   .switch@25_break
+   JSR   level_edit_change_level
+   DEC   LEVELNUM
+   DEC   DISK_LEVEL_LOC
+   JMP   edit_level
+.case@33:
+   JSR   level_edit_change_level
+   JMP   start_level_editor
+.switch@25_break:
+   JSR   beep
+   JMP   .loop@24_start
 
 editor_move_level:
    SUBROUTINE
@@ -830,76 +988,6 @@ editor_clear_high_scores:
    LDA   #$02
    JMP   access_hi_score_data_from_disk
 
-editor_command_loop:
-   SUBROUTINE
-
-.loop@14_start:
-   LDA   GAME_ROWNUM
-   CMP   #$09
-   BCC   .if_end@18
-   JMP   start_level_editor
-.if_end@18:
-   LDX   #>str@13
-   LDA   #<str@13
-   JSR   put_string
-   JSR   editor_wait_for_key
-   CMP   #$D0
-   BEQ   .case@16
-   CMP   #$C3
-   BEQ   .case@17
-   CMP   #$C5
-   BEQ   .case@18
-   CMP   #$CD
-   BEQ   .case@19
-   CMP   #$C9
-   BEQ   .case@20
-   CMP   #$D3
-   BEQ   .case@21
-   BNE   .default@22
-.case@16:
-   JSR   editor_play_level
-   JMP   .loop@14_start
-.case@17:
-   JSR   editor_clear_level
-   JMP   .loop@14_start
-.case@18:
-   JSR   editor_edit_level
-   JMP   .loop@14_start
-.case@19:
-   JSR   editor_move_level
-   JMP   .loop@14_start
-.case@20:
-   JSR   editor_initialize_disk
-   JMP   .loop@14_start
-.case@21:
-   JSR   editor_clear_high_scores
-   JMP   .loop@14_start
-.default@22:
-   JSR   beep
-   JMP   .loop@14_start
-
-edit_level:
-   SUBROUTINE
-
-   JSR   clear_hgr2
-   LDA   #$40
-   STA   DRAW_PAGE
-   JSR   put_status_draw
-   LDA   #$20
-   STA   DRAW_PAGE
-   JSR   check_for_valid_data_disk
-   LDA   #$01
-   STA   LEVEL_SAVED
-   LDA   #$00
-   JSR   load_level
-   JMP   edit_level@tail0
-
-edit_level@tail0:
-   SUBROUTINE
-
-   JSR   start_message@run0
-   JMP   edit_level_key_loop
-
 level_edit_save1:
    SUBROUTINE
 
@@ -970,100 +1058,6 @@ cursor_cell:
    ADC   #$00
    STA   cursor_cell@ret+1
    RTS
-
-edit_level_key_loop:
-   SUBROUTINE
-
-   JMP   .loop@24_start
-.edit_level_key_loop@rot@8:
-   JSR   cursor_cell
-   LDY   #$00
-   LDA   (cursor_cell@ret),Y
-   CMP   __local_edit_level_key_loop__3
-   BEQ   .i1_if_end@26
-   LDA   #$00
-   STA   LEVEL_SAVED
-.i1_if_end@26:
-   LDA   __local_edit_level_key_loop__3
-   STA   (cursor_cell@ret),Y
-   JSR   draw_sprite_page1
-.loop@24_start:
-   JSR   cursor_cell
-   LDY   #$00
-   LDA   (cursor_cell@ret),Y
-   JSR   wait_for_key_with_cursor_page_1
-   STA   __local_edit_level_key_loop__0
-   LDY   #$00
-   STY   KBDSTRB
-   SEC
-   SBC   #$B0
-   STA   __local_edit_level_key_loop__3
-   CMP   #$0A
-   BCC   .edit_level_key_loop@rot@8
-   LDA   __local_edit_level_key_loop__0
-   CMP   #$CA
-   BEQ   .case@26
-   CMP   #$C9
-   BEQ   .case@27
-   CMP   #$CB
-   BEQ   .case@28
-   CMP   #$CD
-   BEQ   .case@29
-   CMP   #$93
-   BEQ   .case@30
-   CMP   #$95
-   BEQ   .case@31
-   CMP   #$88
-   BEQ   .case@32
-   CMP   #$91
-   BEQ   .case@33
-   BNE   .switch@25_break
-.case@26:
-   LDA   GAME_COLNUM
-   BEQ   .switch@25_break
-   DEC   GAME_COLNUM
-   JMP   .loop@24_start
-.case@27:
-   LDA   GAME_ROWNUM
-   BEQ   .switch@25_break
-   DEC   GAME_ROWNUM
-   JMP   .loop@24_start
-.case@28:
-   LDA   GAME_COLNUM
-   CMP   #$1B
-   BCS   .switch@25_break
-   INC   GAME_COLNUM
-   BCC   .loop@24_start
-.case@29:
-   LDA   GAME_ROWNUM
-   CMP   #$0F
-   BCS   .switch@25_break
-   INC   GAME_ROWNUM
-   BCC   .loop@24_start
-.case@30:
-   JSR   level_edit_save1
-   JMP   .loop@24_start
-.case@31:
-   LDA   DISK_LEVEL_LOC
-   CMP   #$95
-   BEQ   .switch@25_break
-   JSR   level_edit_change_level
-   INC   DISK_LEVEL_LOC
-   INC   LEVELNUM
-   JMP   edit_level
-.case@32:
-   LDA   DISK_LEVEL_LOC
-   BEQ   .switch@25_break
-   JSR   level_edit_change_level
-   DEC   LEVELNUM
-   DEC   DISK_LEVEL_LOC
-   JMP   edit_level
-.case@33:
-   JSR   level_edit_change_level
-   JMP   start_level_editor
-.switch@25_break:
-   JSR   beep
-   JMP   .loop@24_start
 
 format_patch:
    SUBROUTINE

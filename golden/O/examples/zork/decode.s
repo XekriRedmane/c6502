@@ -300,25 +300,25 @@ COUT1	EQU	$FDF0
 ; share member=set_nonstack_var:__zpabi_set_nonstack_var__value_0,__zpabi_set_nonstack_var__value_1 member=var_put:__zpabi_var_put__value_0,__zpabi_var_put__value_1 holder=dec_var holder=inc_var live=dec_var:var_put live=inc_var:var_put live=var_put:pop forward=dec_var>var_put forward=inc_var>var_put forward=var_put>set_nonstack_var writer=dec_var writer=inc_var
 ; item push section=.text local=true zero=false
 ; item pop section=.text local=true zero=false
+; item var_get section=.text local=false zero=false into=get_nonstack_var
 ; item get_nonstack_var section=.text local=true zero=false
-; item set_nonstack_var section=.text local=true zero=false
-; item var_get section=.text local=false zero=false
-; item var_put section=.text local=true zero=false
-; item store_result section=.text local=false zero=false
 ; item get_const_word section=.text local=true zero=false
 ; item get_var_content section=.text local=true zero=false
-; item return_value section=.text local=false zero=false
+; item branch section=.text local=false zero=false into=branch_to_offset
 ; item branch_to_offset section=.text local=true zero=false
-; item branch section=.text local=false zero=false
-; item branch@tail1 section=.text local=true zero=false
-; item inc_var section=.text local=true zero=false
+; item branch@tail1 section=.text local=true zero=false into=return_value
+; item return_value section=.text local=false zero=false into=store_result
+; item store_result section=.text local=false zero=false
+; item inc_var section=.text local=true zero=false into=inc_var@tail0
 ; item inc_var@tail0 section=.text local=true zero=false
 ; item dec_var section=.text local=true zero=false
 ; item do_0op section=.text local=true zero=false
 ; item do_1op section=.text local=true zero=false
+; item do_var section=.text local=true zero=false into=var_put
+; item var_put section=.text local=true zero=false into=set_nonstack_var
+; item set_nonstack_var section=.text local=true zero=false
+; item do_instruction section=.text local=false zero=false into=do_2op
 ; item do_2op section=.text local=true zero=false
-; item do_var section=.text local=true zero=false
-; item do_instruction section=.text local=false zero=false
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=
@@ -440,6 +440,20 @@ pop:
    LDA   __local_pop__0
    RTS
 
+var_get:
+   SUBROUTINE
+
+   ORA   #$00
+   BNE   .if_end@4
+   JSR   pop
+   STA   __local_var_get__0
+   STX   __local_var_get__var
+   JSR   push
+   LDX   __local_var_get__var
+   LDA   __local_var_get__0
+   RTS
+.if_end@4:
+
 get_nonstack_var:
    SUBROUTINE
 
@@ -479,89 +493,6 @@ get_nonstack_var:
    LDA   __local_get_nonstack_var__var
    RTS
 
-set_nonstack_var:
-   SUBROUTINE
-
-   STA   __local_set_nonstack_var__var
-   CMP   #$10
-   BCS   .if_end@3
-   DEC   __local_set_nonstack_var__var
-   LDA   __local_set_nonstack_var__var
-   ASL
-   TAX
-   LDA   __zpabi_set_nonstack_var__value_1
-   STA   LOCAL_ZVARS,X
-   LDA   __zpabi_set_nonstack_var__value_0
-   STA   LOCAL_ZVARS+1,X
-   RTS
-.if_end@3:
-   SBC   #$10
-   ASL
-   STA   __local_set_nonstack_var__var
-   LDA   #$00
-   ROL
-   STA   __local_set_nonstack_var__1
-   LDA   GLOBAL_ZVARS_ADDR
-   CLC
-   ADC   __local_set_nonstack_var__var
-   STA   __local_set_nonstack_var__var
-   LDA   GLOBAL_ZVARS_ADDR+1
-   ADC   __local_set_nonstack_var__1
-   STA   __local_set_nonstack_var__0
-   LDA   __zpabi_set_nonstack_var__value_1
-   LDY   #$00
-   STA   (__local_set_nonstack_var__var),Y
-   LDA   __zpabi_set_nonstack_var__value_0
-   INY
-   STA   (__local_set_nonstack_var__var),Y
-   RTS
-
-var_get:
-   SUBROUTINE
-
-   ORA   #$00
-   BNE   .if_end@4
-   JSR   pop
-   STA   __local_var_get__0
-   STX   __local_var_get__var
-   JSR   push
-   LDX   __local_var_get__var
-   LDA   __local_var_get__0
-   RTS
-.if_end@4:
-   JMP   get_nonstack_var
-
-var_put:
-   SUBROUTINE
-
-   ORA   #$00
-   BNE   .if_end@5
-   JSR   pop
-   LDX   __zpabi_set_nonstack_var__value_1
-   LDA   __zpabi_set_nonstack_var__value_0
-   JMP   push
-.if_end@5:
-   JMP   set_nonstack_var
-
-store_result:
-   SUBROUTINE
-
-   STA   __local_store_result__value_0
-   STX   __local_store_result__value_1
-   JSR   get_next_code_byte
-   STA   __local_store_result__0
-   BNE   .if_else@7
-   LDX   __local_store_result__value_1
-   LDA   __local_store_result__value_0
-   JMP   push
-.if_else@7:
-   LDA   __local_store_result__value_0
-   STA   __zpabi_set_nonstack_var__value_0
-   LDA   __local_store_result__value_1
-   STA   __zpabi_set_nonstack_var__value_1
-   LDA   __local_store_result__0
-   JMP   set_nonstack_var
-
 get_const_word:
    SUBROUTINE
 
@@ -579,103 +510,6 @@ get_var_content:
    JMP   pop
 .if_end@8:
    JMP   get_nonstack_var
-
-return_value:
-   SUBROUTINE
-
-   STA   __local_return_value__value_0
-   STX   __local_return_value__value_1
-   LDA   FRAME_Z_SP
-   STA   Z_SP
-   LDA   FRAME_Z_SP+1
-   STA   Z_SP+1
-   LDA   FRAME_STACK_COUNT
-   STA   STACK_COUNT
-   JSR   pop
-   STA   __local_return_value__count
-   ORA   #$00
-   BEQ   .if_end@9
-   ASL
-   STA   __local_return_value__x
-.loop@0_start:
-   JSR   pop
-   STX   __local_return_value__0
-   LDX   __local_return_value__x
-   DEX
-   DEX
-   STX   __local_return_value__x
-   STA   LOCAL_ZVARS+1,X
-   LDA   __local_return_value__0
-   STA   LOCAL_ZVARS,X
-   DEC   __local_return_value__count
-   BNE   .loop@0_start
-.if_end@9:
-   JSR   pop
-   STA   __local_return_value__count
-   STX   __local_return_value__x
-   JSR   pop
-   STA   FRAME_Z_SP
-   STX   FRAME_Z_SP+1
-   JSR   pop
-   STA   __local_return_value__1
-   STX   Z_PC
-   LDA   __local_return_value__count
-   STA   Z_PC+1
-   LDA   __local_return_value__x
-   STA   Z_PC+2
-   LDA   __local_return_value__1
-   STA   FRAME_STACK_COUNT
-   LDA   #$00
-   STA   ZCODE_PAGE_VALID
-   LDX   __local_return_value__value_1
-   LDA   __local_return_value__value_0
-   JMP   store_result
-
-branch_to_offset:
-   SUBROUTINE
-
-   STA   __local_branch_to_offset__offset_0
-   STX   __local_branch_to_offset__pages_0
-   TXA
-   BMI   .branch_to_offset@ssa_block@1
-   LDA   #$00
-   BEQ   .if_end@10
-.branch_to_offset@ssa_block@1:
-   LDA   #$01
-.if_end@10:
-   STA   __local_branch_to_offset__pages_1
-   LDA   Z_PC
-   CLC
-   ADC   __local_branch_to_offset__offset_0
-   STA   __local_branch_to_offset__1
-   BCC   .if_end@11
-   INC   __local_branch_to_offset__pages_0
-   BNE   .inc_done@0
-   INC   __local_branch_to_offset__pages_1
-.inc_done@0:
-.if_end@11:
-   LDA   __local_branch_to_offset__pages_0
-   ORA   __local_branch_to_offset__pages_1
-   BNE   .if_end@12
-   LDA   __local_branch_to_offset__1
-   STA   Z_PC
-   RTS
-.if_end@12:
-   LDA   Z_PC+1
-   CLC
-   ADC   __local_branch_to_offset__pages_0
-   STA   __local_branch_to_offset__pages_0
-   LDA   Z_PC+2
-   ADC   __local_branch_to_offset__pages_1
-   LDX   __local_branch_to_offset__1
-   STX   Z_PC
-   LDX   __local_branch_to_offset__pages_0
-   STX   Z_PC+1
-   AND   #$01
-   STA   Z_PC+2
-   LDA   #$00
-   STA   ZCODE_PAGE_VALID
-   RTS
 
 branch:
    SUBROUTINE
@@ -740,14 +574,127 @@ branch:
    DEC   __local_branch__offset_1
 .carry_inc@3:
    LDX   __local_branch__offset_1
-   JMP   branch_to_offset
+
+branch_to_offset:
+   SUBROUTINE
+
+   STA   __local_branch_to_offset__offset_0
+   STX   __local_branch_to_offset__pages_0
+   TXA
+   BMI   .branch_to_offset@ssa_block@1
+   LDA   #$00
+   BEQ   .if_end@10
+.branch_to_offset@ssa_block@1:
+   LDA   #$01
+.if_end@10:
+   STA   __local_branch_to_offset__pages_1
+   LDA   Z_PC
+   CLC
+   ADC   __local_branch_to_offset__offset_0
+   STA   __local_branch_to_offset__1
+   BCC   .if_end@11
+   INC   __local_branch_to_offset__pages_0
+   BNE   .inc_done@0
+   INC   __local_branch_to_offset__pages_1
+.inc_done@0:
+.if_end@11:
+   LDA   __local_branch_to_offset__pages_0
+   ORA   __local_branch_to_offset__pages_1
+   BNE   .if_end@12
+   LDA   __local_branch_to_offset__1
+   STA   Z_PC
+   RTS
+.if_end@12:
+   LDA   Z_PC+1
+   CLC
+   ADC   __local_branch_to_offset__pages_0
+   STA   __local_branch_to_offset__pages_0
+   LDA   Z_PC+2
+   ADC   __local_branch_to_offset__pages_1
+   LDX   __local_branch_to_offset__1
+   STX   Z_PC
+   LDX   __local_branch_to_offset__pages_0
+   STX   Z_PC+1
+   AND   #$01
+   STA   Z_PC+2
+   LDA   #$00
+   STA   ZCODE_PAGE_VALID
+   RTS
 
 branch@tail1:
    SUBROUTINE
 
    LDX   #$00
    LDA   #$01
-   JMP   return_value
+
+return_value:
+   SUBROUTINE
+
+   STA   __local_return_value__value_0
+   STX   __local_return_value__value_1
+   LDA   FRAME_Z_SP
+   STA   Z_SP
+   LDA   FRAME_Z_SP+1
+   STA   Z_SP+1
+   LDA   FRAME_STACK_COUNT
+   STA   STACK_COUNT
+   JSR   pop
+   STA   __local_return_value__count
+   ORA   #$00
+   BEQ   .if_end@9
+   ASL
+   STA   __local_return_value__x
+.loop@0_start:
+   JSR   pop
+   STX   __local_return_value__0
+   LDX   __local_return_value__x
+   DEX
+   DEX
+   STX   __local_return_value__x
+   STA   LOCAL_ZVARS+1,X
+   LDA   __local_return_value__0
+   STA   LOCAL_ZVARS,X
+   DEC   __local_return_value__count
+   BNE   .loop@0_start
+.if_end@9:
+   JSR   pop
+   STA   __local_return_value__count
+   STX   __local_return_value__x
+   JSR   pop
+   STA   FRAME_Z_SP
+   STX   FRAME_Z_SP+1
+   JSR   pop
+   STA   __local_return_value__1
+   STX   Z_PC
+   LDA   __local_return_value__count
+   STA   Z_PC+1
+   LDA   __local_return_value__x
+   STA   Z_PC+2
+   LDA   __local_return_value__1
+   STA   FRAME_STACK_COUNT
+   LDA   #$00
+   STA   ZCODE_PAGE_VALID
+   LDX   __local_return_value__value_1
+   LDA   __local_return_value__value_0
+
+store_result:
+   SUBROUTINE
+
+   STA   __local_store_result__value_0
+   STX   __local_store_result__value_1
+   JSR   get_next_code_byte
+   STA   __local_store_result__0
+   BNE   .if_else@7
+   LDX   __local_store_result__value_1
+   LDA   __local_store_result__value_0
+   JMP   push
+.if_else@7:
+   LDA   __local_store_result__value_0
+   STA   __zpabi_set_nonstack_var__value_0
+   LDA   __local_store_result__value_1
+   STA   __zpabi_set_nonstack_var__value_1
+   LDA   __local_store_result__0
+   JMP   set_nonstack_var
 
 inc_var:
    SUBROUTINE
@@ -762,7 +709,6 @@ inc_var:
    INC   __zpabi_var_put__value_1
 .inc_done@1:
    LDA   __local_inc_var__0
-   JMP   inc_var@tail0
 
 inc_var@tail0:
    SUBROUTINE
@@ -908,6 +854,338 @@ do_1op:
    TAX
    LDA   __local_do_1op__0
    JMP   store_result
+
+do_var:
+   SUBROUTINE
+
+   CMP   #$0A
+   BCC   .lb_skip@2
+   JMP   internal_error
+.lb_skip@2:
+   ASL
+   TAY
+   LDA   .jtab@3+1,Y
+   PHA
+   LDA   .jtab@3,Y
+   PHA
+   RTS
+.jtab@3:
+   DC.W  .case@61-1
+   DC.W  .case@62-1
+   DC.W  .case@63-1
+   DC.W  instr_put_prop-1
+   DC.W  instr_sread-1
+   DC.W  .case@66-1
+   DC.W  .case@67-1
+   DC.W  instr_random-1
+   DC.W  .case@69-1
+   DC.W  .case@70-1
+.case@61:
+   LDA   OPERANDS
+   ORA   OPERANDS+1
+   BNE   .i0_if_end@20
+   LDX   #$00
+   TXA
+   JMP   store_result
+.i0_if_end@20:
+   LDX   Z_PC
+   LDA   FRAME_STACK_COUNT
+   JSR   push
+   LDX   FRAME_Z_SP+1
+   LDA   FRAME_Z_SP
+   JSR   push
+   LDA   Z_PC+1
+   LDX   Z_PC+2
+   JSR   push
+   LDA   #$00
+   STA   ZCODE_PAGE_VALID
+   LDA   OPERANDS
+   ASL
+   STA   Z_PC
+   LDA   OPERANDS+1
+   ROL
+   STA   Z_PC+1
+   LDA   #$00
+   ROL
+   STA   Z_PC+2
+   JSR   get_next_code_byte
+   STA   __local_do_var__1
+   BEQ   .i0_if_end@21
+   LDY   #$00
+   STY   __local_do_var__x
+   STA   __local_do_var__i
+.i0_loop@1_start:
+   LDX   __local_do_var__x
+   LDA   LOCAL_ZVARS+1,X
+   STA   __local_do_var__n
+   LDA   LOCAL_ZVARS,X
+   TAX
+   LDA   __local_do_var__n
+   JSR   push
+   JSR   get_next_code_byte
+   STA   __local_do_var__0
+   JSR   get_next_code_byte
+   LDX   __local_do_var__x
+   STA   LOCAL_ZVARS+1,X
+   LDA   __local_do_var__0
+   STA   LOCAL_ZVARS,X
+   INX
+   INX
+   STX   __local_do_var__x
+   DEC   __local_do_var__i
+   BNE   .i0_loop@1_start
+.i0_if_end@21:
+   LDY   OPERAND_COUNT
+   DEY
+   LDA   #$00
+   STA   __local_do_var__i
+   BEQ   .i0_loop@2_continue
+.do_var@rot@0:
+   LDA   __local_do_var__i
+   ASL
+   TAX
+   LDA   OPERANDS+3,X
+   STA   LOCAL_ZVARS,X
+   LDA   OPERANDS+2,X
+   STA   LOCAL_ZVARS+1,X
+   INC   __local_do_var__i
+   DEY
+.i0_loop@2_continue:
+   TYA
+   BNE   .do_var@rot@0
+   LDX   #$00
+   LDA   __local_do_var__1
+   JSR   push
+   LDA   STACK_COUNT
+   STA   FRAME_STACK_COUNT
+   LDA   Z_SP
+   STA   FRAME_Z_SP
+   LDA   Z_SP+1
+   STA   FRAME_Z_SP+1
+   RTS
+.case@62:
+   LDA   Z_HEADER_ADDR
+   CLC
+   ADC   OPERANDS
+   STA   __local_do_var__0
+   LDA   Z_HEADER_ADDR+1
+   ADC   OPERANDS+1
+   STA   __local_do_var__n
+   LDA   OPERANDS+2
+   STA   __local_do_var__x
+   LDA   OPERANDS+3
+   ASL   __local_do_var__x
+   ROL
+   STA   __local_do_var__1
+   LDA   __local_do_var__0
+   CLC
+   ADC   __local_do_var__x
+   STA   __local_do_var__0
+   LDA   __local_do_var__n
+   ADC   __local_do_var__1
+   STA   __local_do_var__i
+   LDA   OPERANDS+5
+   LDY   #$00
+   STA   (__local_do_var__0),Y
+   LDA   OPERANDS+4
+   INY
+   STA   (__local_do_var__0),Y
+   RTS
+.case@63:
+   LDA   OPERANDS
+   CLC
+   ADC   OPERANDS+2
+   STA   __local_do_var__n
+   LDA   OPERANDS+1
+   ADC   OPERANDS+3
+   STA   __local_do_var__i
+   LDA   Z_HEADER_ADDR
+   CLC
+   ADC   __local_do_var__n
+   STA   __local_do_var__n
+   LDA   Z_HEADER_ADDR+1
+   ADC   __local_do_var__i
+   STA   __local_do_var__0
+   LDA   OPERANDS+4
+   LDY   #$00
+   STA   (__local_do_var__n),Y
+   RTS
+.case@66:
+   LDA   OPERANDS
+   JMP   buffer_char
+.case@67:
+   LDX   OPERANDS+1
+   LDA   OPERANDS
+   JMP   print_number
+.case@69:
+   LDX   OPERANDS+1
+   LDA   OPERANDS
+   JMP   push
+.case@70:
+   JSR   pop
+   STA   __zpabi_var_put__value_0
+   STX   __zpabi_var_put__value_1
+   LDA   OPERANDS
+
+var_put:
+   SUBROUTINE
+
+   ORA   #$00
+   BNE   .if_end@5
+   JSR   pop
+   LDX   __zpabi_set_nonstack_var__value_1
+   LDA   __zpabi_set_nonstack_var__value_0
+   JMP   push
+.if_end@5:
+
+set_nonstack_var:
+   SUBROUTINE
+
+   STA   __local_set_nonstack_var__var
+   CMP   #$10
+   BCS   .if_end@3
+   DEC   __local_set_nonstack_var__var
+   LDA   __local_set_nonstack_var__var
+   ASL
+   TAX
+   LDA   __zpabi_set_nonstack_var__value_1
+   STA   LOCAL_ZVARS,X
+   LDA   __zpabi_set_nonstack_var__value_0
+   STA   LOCAL_ZVARS+1,X
+   RTS
+.if_end@3:
+   SBC   #$10
+   ASL
+   STA   __local_set_nonstack_var__var
+   LDA   #$00
+   ROL
+   STA   __local_set_nonstack_var__1
+   LDA   GLOBAL_ZVARS_ADDR
+   CLC
+   ADC   __local_set_nonstack_var__var
+   STA   __local_set_nonstack_var__var
+   LDA   GLOBAL_ZVARS_ADDR+1
+   ADC   __local_set_nonstack_var__1
+   STA   __local_set_nonstack_var__0
+   LDA   __zpabi_set_nonstack_var__value_1
+   LDY   #$00
+   STA   (__local_set_nonstack_var__var),Y
+   LDA   __zpabi_set_nonstack_var__value_0
+   INY
+   STA   (__local_set_nonstack_var__var),Y
+   RTS
+
+do_instruction:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   OPERAND_COUNT
+   JSR   get_next_code_byte
+   STA   __local_do_instruction__1
+   STA   CURR_OPCODE
+   CMP   #$80
+   BCS   .if_end@29
+   AND   #$40
+   BEQ   .cond_else@30
+   JSR   get_var_content
+   JMP   .cond_end@31
+.cond_else@30:
+   JSR   get_next_code_byte
+   LDX   #$00
+.cond_end@31:
+   STA   OPERANDS
+   STX   OPERANDS+1
+   LDA   __local_do_instruction__1
+   AND   #$20
+   BEQ   .cond_else@32
+   JSR   get_var_content
+   JMP   .cond_end@33
+.cond_else@32:
+   JSR   get_next_code_byte
+   LDX   #$00
+.cond_end@33:
+   STA   OPERANDS+2
+   STX   OPERANDS+3
+   LDA   #$02
+   STA   OPERAND_COUNT
+   LDA   __local_do_instruction__1
+   AND   #$1F
+   JMP   do_2op
+.if_end@29:
+   CMP   #$B0
+   BCS   .if_end@34
+   AND   #$30
+   BNE   .if_else@36
+   JSR   get_const_word
+   JMP   .if_end@35
+.if_else@36:
+   CMP   #$10
+   BNE   .if_else@38
+   JSR   get_next_code_byte
+   LDX   #$00
+   BEQ   .if_end@37
+.if_else@38:
+   JSR   get_var_content
+.if_end@37:
+.if_end@35:
+   LDY   #$01
+   STY   OPERAND_COUNT
+   STA   OPERANDS
+   STX   OPERANDS+1
+   LDA   __local_do_instruction__1
+   AND   #$0F
+   JMP   do_1op
+.if_end@34:
+   CMP   #$C0
+   BCS   .if_end@39
+   SEC
+   SBC   #$B0
+   JMP   do_0op
+.if_end@39:
+   JSR   get_next_code_byte
+.loop@72_start:
+   STA   __local_do_instruction__forms
+   AND   #$C0
+   BNE   .if_else@41
+   JSR   get_const_word
+.xjump@1:
+   STA   __local_do_instruction__0
+   TXA
+   TAY
+   JMP   .if_end@40
+.if_else@41:
+   CMP   #$80
+   BNE   .if_else@43
+   JSR   get_var_content
+   JMP   .xjump@1
+.if_else@43:
+   CMP   #$40
+   BNE   .loop@72_break
+   JSR   get_next_code_byte
+   STA   __local_do_instruction__0
+   LDY   #$00
+.if_end@40:
+   LDA   OPERAND_COUNT
+   ASL
+   TAX
+   LDA   __local_do_instruction__0
+   STA   OPERANDS,X
+   TYA
+   STA   OPERANDS+1,X
+   INC   OPERAND_COUNT
+   LDA   __local_do_instruction__forms
+   ASL
+   ASL
+   ORA   #$03
+   JMP   .loop@72_start
+.loop@72_break:
+   LDA   __local_do_instruction__1
+   CMP   #$E0
+   BCC   .if_else@47
+   SBC   #$E0
+   JMP   do_var
+.if_else@47:
+   AND   #$1F
 
 do_2op:
    SUBROUTINE
@@ -1137,289 +1415,3 @@ do_2op:
    LDA   OPERANDS+1
    SBC   __local_do_2op__2
    JMP   .xjump@0
-
-do_var:
-   SUBROUTINE
-
-   CMP   #$0A
-   BCC   .lb_skip@2
-   JMP   internal_error
-.lb_skip@2:
-   ASL
-   TAY
-   LDA   .jtab@3+1,Y
-   PHA
-   LDA   .jtab@3,Y
-   PHA
-   RTS
-.jtab@3:
-   DC.W  .case@61-1
-   DC.W  .case@62-1
-   DC.W  .case@63-1
-   DC.W  instr_put_prop-1
-   DC.W  instr_sread-1
-   DC.W  .case@66-1
-   DC.W  .case@67-1
-   DC.W  instr_random-1
-   DC.W  .case@69-1
-   DC.W  .case@70-1
-.case@61:
-   LDA   OPERANDS
-   ORA   OPERANDS+1
-   BNE   .i0_if_end@20
-   LDX   #$00
-   TXA
-   JMP   store_result
-.i0_if_end@20:
-   LDX   Z_PC
-   LDA   FRAME_STACK_COUNT
-   JSR   push
-   LDX   FRAME_Z_SP+1
-   LDA   FRAME_Z_SP
-   JSR   push
-   LDA   Z_PC+1
-   LDX   Z_PC+2
-   JSR   push
-   LDA   #$00
-   STA   ZCODE_PAGE_VALID
-   LDA   OPERANDS
-   ASL
-   STA   Z_PC
-   LDA   OPERANDS+1
-   ROL
-   STA   Z_PC+1
-   LDA   #$00
-   ROL
-   STA   Z_PC+2
-   JSR   get_next_code_byte
-   STA   __local_do_var__1
-   BEQ   .i0_if_end@21
-   LDY   #$00
-   STY   __local_do_var__x
-   STA   __local_do_var__i
-.i0_loop@1_start:
-   LDX   __local_do_var__x
-   LDA   LOCAL_ZVARS+1,X
-   STA   __local_do_var__n
-   LDA   LOCAL_ZVARS,X
-   TAX
-   LDA   __local_do_var__n
-   JSR   push
-   JSR   get_next_code_byte
-   STA   __local_do_var__0
-   JSR   get_next_code_byte
-   LDX   __local_do_var__x
-   STA   LOCAL_ZVARS+1,X
-   LDA   __local_do_var__0
-   STA   LOCAL_ZVARS,X
-   INX
-   INX
-   STX   __local_do_var__x
-   DEC   __local_do_var__i
-   BNE   .i0_loop@1_start
-.i0_if_end@21:
-   LDY   OPERAND_COUNT
-   DEY
-   LDA   #$00
-   STA   __local_do_var__i
-   BEQ   .i0_loop@2_continue
-.do_var@rot@0:
-   LDA   __local_do_var__i
-   ASL
-   TAX
-   LDA   OPERANDS+3,X
-   STA   LOCAL_ZVARS,X
-   LDA   OPERANDS+2,X
-   STA   LOCAL_ZVARS+1,X
-   INC   __local_do_var__i
-   DEY
-.i0_loop@2_continue:
-   TYA
-   BNE   .do_var@rot@0
-   LDX   #$00
-   LDA   __local_do_var__1
-   JSR   push
-   LDA   STACK_COUNT
-   STA   FRAME_STACK_COUNT
-   LDA   Z_SP
-   STA   FRAME_Z_SP
-   LDA   Z_SP+1
-   STA   FRAME_Z_SP+1
-   RTS
-.case@62:
-   LDA   Z_HEADER_ADDR
-   CLC
-   ADC   OPERANDS
-   STA   __local_do_var__0
-   LDA   Z_HEADER_ADDR+1
-   ADC   OPERANDS+1
-   STA   __local_do_var__n
-   LDA   OPERANDS+2
-   STA   __local_do_var__x
-   LDA   OPERANDS+3
-   ASL   __local_do_var__x
-   ROL
-   STA   __local_do_var__1
-   LDA   __local_do_var__0
-   CLC
-   ADC   __local_do_var__x
-   STA   __local_do_var__0
-   LDA   __local_do_var__n
-   ADC   __local_do_var__1
-   STA   __local_do_var__i
-   LDA   OPERANDS+5
-   LDY   #$00
-   STA   (__local_do_var__0),Y
-   LDA   OPERANDS+4
-   INY
-   STA   (__local_do_var__0),Y
-   RTS
-.case@63:
-   LDA   OPERANDS
-   CLC
-   ADC   OPERANDS+2
-   STA   __local_do_var__n
-   LDA   OPERANDS+1
-   ADC   OPERANDS+3
-   STA   __local_do_var__i
-   LDA   Z_HEADER_ADDR
-   CLC
-   ADC   __local_do_var__n
-   STA   __local_do_var__n
-   LDA   Z_HEADER_ADDR+1
-   ADC   __local_do_var__i
-   STA   __local_do_var__0
-   LDA   OPERANDS+4
-   LDY   #$00
-   STA   (__local_do_var__n),Y
-   RTS
-.case@66:
-   LDA   OPERANDS
-   JMP   buffer_char
-.case@67:
-   LDX   OPERANDS+1
-   LDA   OPERANDS
-   JMP   print_number
-.case@69:
-   LDX   OPERANDS+1
-   LDA   OPERANDS
-   JMP   push
-.case@70:
-   JSR   pop
-   STA   __zpabi_var_put__value_0
-   STX   __zpabi_var_put__value_1
-   LDA   OPERANDS
-   JMP   var_put
-
-do_instruction:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   OPERAND_COUNT
-   JSR   get_next_code_byte
-   STA   __local_do_instruction__1
-   STA   CURR_OPCODE
-   CMP   #$80
-   BCS   .if_end@29
-   AND   #$40
-   BEQ   .cond_else@30
-   JSR   get_var_content
-   JMP   .cond_end@31
-.cond_else@30:
-   JSR   get_next_code_byte
-   LDX   #$00
-.cond_end@31:
-   STA   OPERANDS
-   STX   OPERANDS+1
-   LDA   __local_do_instruction__1
-   AND   #$20
-   BEQ   .cond_else@32
-   JSR   get_var_content
-   JMP   .cond_end@33
-.cond_else@32:
-   JSR   get_next_code_byte
-   LDX   #$00
-.cond_end@33:
-   STA   OPERANDS+2
-   STX   OPERANDS+3
-   LDA   #$02
-   STA   OPERAND_COUNT
-   LDA   __local_do_instruction__1
-   AND   #$1F
-   JMP   do_2op
-.if_end@29:
-   CMP   #$B0
-   BCS   .if_end@34
-   AND   #$30
-   BNE   .if_else@36
-   JSR   get_const_word
-   JMP   .if_end@35
-.if_else@36:
-   CMP   #$10
-   BNE   .if_else@38
-   JSR   get_next_code_byte
-   LDX   #$00
-   BEQ   .if_end@37
-.if_else@38:
-   JSR   get_var_content
-.if_end@37:
-.if_end@35:
-   LDY   #$01
-   STY   OPERAND_COUNT
-   STA   OPERANDS
-   STX   OPERANDS+1
-   LDA   __local_do_instruction__1
-   AND   #$0F
-   JMP   do_1op
-.if_end@34:
-   CMP   #$C0
-   BCS   .if_end@39
-   SEC
-   SBC   #$B0
-   JMP   do_0op
-.if_end@39:
-   JSR   get_next_code_byte
-.loop@72_start:
-   STA   __local_do_instruction__forms
-   AND   #$C0
-   BNE   .if_else@41
-   JSR   get_const_word
-.xjump@1:
-   STA   __local_do_instruction__0
-   TXA
-   TAY
-   JMP   .if_end@40
-.if_else@41:
-   CMP   #$80
-   BNE   .if_else@43
-   JSR   get_var_content
-   JMP   .xjump@1
-.if_else@43:
-   CMP   #$40
-   BNE   .loop@72_break
-   JSR   get_next_code_byte
-   STA   __local_do_instruction__0
-   LDY   #$00
-.if_end@40:
-   LDA   OPERAND_COUNT
-   ASL
-   TAX
-   LDA   __local_do_instruction__0
-   STA   OPERANDS,X
-   TYA
-   STA   OPERANDS+1,X
-   INC   OPERAND_COUNT
-   LDA   __local_do_instruction__forms
-   ASL
-   ASL
-   ORA   #$03
-   JMP   .loop@72_start
-.loop@72_break:
-   LDA   __local_do_instruction__1
-   CMP   #$E0
-   BCC   .if_else@47
-   SBC   #$E0
-   JMP   do_var
-.if_else@47:
-   AND   #$1F
-   JMP   do_2op

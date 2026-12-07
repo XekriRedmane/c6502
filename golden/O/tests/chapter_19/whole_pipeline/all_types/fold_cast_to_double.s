@@ -42,8 +42,8 @@ __zpabi_copysign__y_7	EQU	$8F
 ; item target_from_neg_int section=.text local=false zero=false
 ; item target_from_neg_long section=.text local=false zero=false
 ; item target_from_neg_long@run0 section=.text local=true zero=false
-; item target_from_char section=.text local=false zero=false
-; item target_from_char@tail0 section=.text local=true zero=false
+; item target_from_char section=.text local=false zero=false into=target_from_char@tail0
+; item target_from_char@tail0 section=.text local=true zero=false into=target_from_char@tail0@tail1
 ; item target_from_char@tail0@tail1 section=.text local=true zero=false
 ; item target_from_schar section=.text local=false zero=false
 ; item target_from_uchar section=.text local=false zero=false
@@ -99,8 +99,6 @@ target_from_neg_long@run0:
 target_from_char:
    SUBROUTINE
 
-   JMP   target_from_char@tail0
-
 target_from_char@tail0:
    SUBROUTINE
 
@@ -109,7 +107,6 @@ target_from_char@tail0:
    LDA   #$C0
    STA   HARGS+21
    LDA   #$5F
-   JMP   target_from_char@tail0@tail1
 
 target_from_char@tail0@tail1:
    SUBROUTINE

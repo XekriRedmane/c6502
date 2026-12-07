@@ -12,8 +12,8 @@ __local_check__1	EQU	$85
 ; def check params= locals=__local_check__fail,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
+; item main section=.text local=false zero=false into=check
 ; item check section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; item v0 section=.bss local=false zero=true
 ; item v1 section=.bss local=false zero=true
 ; item v2 section=.bss local=false zero=true
@@ -22,6 +22,9 @@ __local_check__1	EQU	$85
 ; item v5 section=.data local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
 
 check:
    SUBROUTINE
@@ -177,11 +180,6 @@ check:
 .if_end@7:
    LDA   __local_check__fail
    RTS
-
-main:
-   SUBROUTINE
-
-   JMP   check
 
 v0:
    DS.B  1

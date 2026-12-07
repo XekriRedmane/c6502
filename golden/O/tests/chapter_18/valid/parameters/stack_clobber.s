@@ -292,9 +292,9 @@ __local_take_struct_in_mem__0	EQU	$B4
 ; call validate_stack_bytes -> strcmp
 ; item validate_stack_bytes section=.text local=false zero=false
 ; item take_longword section=.text local=false zero=false
-; item pass_longword section=.text local=false zero=false
-; item pass_longword@run0 section=.text local=true zero=false
+; item pass_longword section=.text local=false zero=false into=pass_longword@tail0
 ; item pass_longword@tail0 section=.text local=true zero=false
+; item pass_longword@run0 section=.text local=true zero=false
 ; item take_quadword section=.text local=false zero=false
 ; item pass_quadword section=.text local=false zero=false
 ; item take_double section=.text local=false zero=false
@@ -439,14 +439,6 @@ pass_longword:
    LDA   __local_pass_longword__bytes_15
    JSR   pass_longword@run0
    LDA   #$02
-   JMP   pass_longword@tail0
-
-pass_longword@run0:
-   SUBROUTINE
-
-   STA   to_validate+15
-   LDX   #$00
-   RTS
 
 pass_longword@tail0:
    SUBROUTINE
@@ -454,6 +446,13 @@ pass_longword@tail0:
    JSR   validate_stack_bytes
    LDX   #$00
    TXA
+   RTS
+
+pass_longword@run0:
+   SUBROUTINE
+
+   STA   to_validate+15
+   LDX   #$00
    RTS
 
 take_quadword:

@@ -397,8 +397,8 @@ WAIT	EQU	$FCA8
 ; call setup_text_pos -> print_panel_name
 ; call setup_text_pos_col20 -> print_panel_name
 ; item display_status_bar section=.text local=false zero=false
+; item setup_text_pos section=.text local=false zero=false into=print_panel_name
 ; item print_panel_name section=.text local=true zero=false
-; item setup_text_pos section=.text local=false zero=false
 ; item setup_text_pos_col20 section=.text local=false zero=false
 ; item display_char_stats section=.text local=false zero=false
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
@@ -451,6 +451,13 @@ display_status_bar:
 .cond_end@1:
    JMP   print_string
 
+setup_text_pos:
+   SUBROUTINE
+
+   STA   __zpabi_print_panel_name__name_0
+   STX   __zpabi_print_panel_name__name_1
+   LDA   #$00
+
 print_panel_name:
    SUBROUTINE
 
@@ -478,14 +485,6 @@ print_panel_name:
    JSR   print_centered_plus_col
    LDA   #$8B
    JMP   hrcg_cout
-
-setup_text_pos:
-   SUBROUTINE
-
-   STA   __zpabi_print_panel_name__name_0
-   STX   __zpabi_print_panel_name__name_1
-   LDA   #$00
-   JMP   print_panel_name
 
 setup_text_pos_col20:
    SUBROUTINE

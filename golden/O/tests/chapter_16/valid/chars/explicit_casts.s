@@ -106,11 +106,11 @@ __local_main__1	EQU	$89
 ; item schar_to_uchar section=.text local=false zero=false
 ; item char_to_int section=.text local=false zero=false
 ; item char_to_uint section=.text local=false zero=false
-; item char_to_long section=.text local=false zero=false
+; item char_to_long section=.text local=false zero=false into=char_to_long@tail0
 ; item char_to_long@tail0 section=.text local=true zero=false
 ; item char_to_ulong section=.text local=false zero=false
-; item char_to_double section=.text local=false zero=false
-; item char_to_double@tail2 section=.text local=true zero=false
+; item char_to_double section=.text local=false zero=false into=char_to_double@tail2
+; item char_to_double@tail2 section=.text local=true zero=false into=char_to_double@tail1
 ; item char_to_double@tail1 section=.text local=true zero=false
 ; item schar_to_int section=.text local=false zero=false
 ; item schar_to_uint section=.text local=false zero=false
@@ -125,7 +125,7 @@ __local_main__1	EQU	$89
 ; item uchar_to_double section=.text local=false zero=false
 ; item int_to_char section=.text local=false zero=false
 ; item uint_to_char section=.text local=false zero=false
-; item double_to_char section=.text local=false zero=false
+; item double_to_char section=.text local=false zero=false into=double_to_char@tail3
 ; item double_to_char@tail3 section=.text local=true zero=false
 ; item long_to_schar section=.text local=false zero=false
 ; item ulong_to_schar section=.text local=false zero=false
@@ -190,8 +190,6 @@ char_to_uint:
 char_to_long:
    SUBROUTINE
 
-   JMP   char_to_long@tail0
-
 char_to_long@tail0:
    SUBROUTINE
 
@@ -211,8 +209,6 @@ char_to_ulong:
 char_to_double:
    SUBROUTINE
 
-   JMP   char_to_double@tail2
-
 char_to_double@tail2:
    SUBROUTINE
 
@@ -220,7 +216,6 @@ char_to_double@tail2:
    LDA   #$00
    STA   HARGS+1
    JSR   u2d
-   JMP   char_to_double@tail1
 
 char_to_double@tail1:
    SUBROUTINE
@@ -378,7 +373,6 @@ double_to_char:
    LDA   __zpabi_double_to_char__d_6
    STA   HARGS+6
    LDA   __zpabi_double_to_char__d_7
-   JMP   double_to_char@tail3
 
 double_to_char@tail3:
    SUBROUTINE

@@ -13,10 +13,13 @@ __local_target__x_0	EQU	$84
 ; ext putchar params=__zpabi_putchar__c_0,__zpabi_putchar__c_1 param_regs=A,X
 ; call main -> target
 ; call target -> putchar
+; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
 
 target:
    SUBROUTINE
@@ -89,8 +92,3 @@ target:
    LDX   #$00
    TXA
    RTS
-
-main:
-   SUBROUTINE
-
-   JMP   target

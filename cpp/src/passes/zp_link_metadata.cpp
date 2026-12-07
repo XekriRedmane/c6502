@@ -140,7 +140,7 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
   for (const auto& it : meta.items) {
     lines.push_back("; item " + it.name + " section=" + it.section + " local=" +
                     boolean(it.local) + " zero=" + boolean(it.zero) +
-                    (it.merge ? " merge=true" : ""));
+                    (it.merge ? " merge=true" : "") + (it.into ? " into=" + *it.into : ""));
   }
   for (const auto& s : meta.splits) {
     lines.push_back("; split " + s.name + " table=" + s.table +
@@ -491,7 +491,9 @@ void parse_record(std::string_view text, LinkMetadata& out) {
                                  .section = r.at("section"),
                                  .local = r.is_true("local"),
                                  .zero = r.is_true("zero"),
-                                 .merge = r.is_true("merge")});
+                                 .merge = r.is_true("merge"),
+                                 .into = r.has("into") ? std::optional(r.get("into"))
+                                                       : std::nullopt});
   } else if (kind == "split") {
     if (parts.size() != 5) r.malformed();
     r.read_fields(2);

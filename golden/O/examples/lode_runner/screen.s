@@ -218,20 +218,20 @@ DISK_IO	EQU	$C088
 ; call put_status_level -> put_status_byte
 ; call put_status_lives -> put_status_byte
 ; call put_string -> put_char
+; item clear_hgr1 section=.text local=false zero=false into=clear_page
 ; item clear_page section=.text local=true zero=false
-; item clear_hgr1 section=.text local=false zero=false
 ; item clear_hgr2 section=.text local=false zero=false
-; item put_status section=.text local=false zero=false
-; item put_status_draw section=.text local=false zero=false
-; item row_to_addr section=.text local=false zero=false
-; item put_status_byte section=.text local=true zero=false
-; item put_status_lives section=.text local=false zero=false
-; item put_status_level section=.text local=false zero=false
+; item put_status section=.text local=false zero=false into=put_status_draw
+; item put_status_draw section=.text local=false zero=false into=add_and_update_score
 ; item add_and_update_score section=.text local=false zero=false
+; item row_to_addr section=.text local=false zero=false
+; item put_status_lives section=.text local=false zero=false into=put_status_byte
+; item put_status_byte section=.text local=true zero=false into=put_digit
+; item put_digit section=.text local=false zero=false into=draw_at_cursor
+; item draw_at_cursor section=.text local=true zero=false
+; item put_status_level section=.text local=false zero=false
 ; item bcd_to_decimal2 section=.text local=false zero=false
 ; item to_decimal3 section=.text local=false zero=false
-; item draw_at_cursor section=.text local=true zero=false
-; item put_digit section=.text local=false zero=false
 ; item char_to_sprite_num section=.text local=false zero=false
 ; item put_char section=.text local=false zero=false
 ; item newline section=.text local=false zero=false
@@ -295,6 +295,12 @@ DISK_IO	EQU	$C088
 ; runtime hargs_size=1 hargs_need=0
 ; @zp-link-meta-end
 
+clear_hgr1:
+   SUBROUTINE
+
+   LDX   #>HGR1
+   LDA   #<HGR1
+
 clear_page:
    SUBROUTINE
 
@@ -313,13 +319,6 @@ clear_page:
    BNE   .clear_page@rot@0
    RTS
 
-clear_hgr1:
-   SUBROUTINE
-
-   LDX   #>HGR1
-   LDA   #<HGR1
-   JMP   clear_page
-
 clear_hgr2:
    SUBROUTINE
 
@@ -332,7 +331,6 @@ put_status:
 
    JSR   clear_hgr1
    JSR   clear_hgr2
-   JMP   put_status_draw
 
 put_status_draw:
    SUBROUTINE
@@ -405,48 +403,6 @@ put_status_draw:
    JSR   put_status_level
    LDX   #$00
    TXA
-   JMP   add_and_update_score
-
-row_to_addr:
-   SUBROUTINE
-
-   STX   __local_row_to_addr__page
-   TAX
-   LDA   ROW_TO_OFFSET_LO,X
-   STA   __local_row_to_addr__0
-   LDA   ROW_TO_OFFSET_HI,X
-   ORA   __local_row_to_addr__page
-   TAX
-   LDA   __local_row_to_addr__0
-   RTS
-
-put_status_byte:
-   SUBROUTINE
-
-   STX   GAME_COLNUM
-   JSR   to_decimal3
-   LDA   #$10
-   STA   GAME_ROWNUM
-   LDA   DIGITS
-   JSR   put_digit
-   LDA   DIGITS+1
-   JSR   put_digit
-   LDA   DIGITS+2
-   JMP   put_digit
-
-put_status_lives:
-   SUBROUTINE
-
-   LDX   #$10
-   LDA   LIVES
-   JMP   put_status_byte
-
-put_status_level:
-   SUBROUTINE
-
-   LDX   #$19
-   LDA   LEVELNUM
-   JMP   put_status_byte
 
 add_and_update_score:
    SUBROUTINE
@@ -490,6 +446,68 @@ add_and_update_score:
    BPL   .loop@3_start
    RTS
 
+row_to_addr:
+   SUBROUTINE
+
+   STX   __local_row_to_addr__page
+   TAX
+   LDA   ROW_TO_OFFSET_LO,X
+   STA   __local_row_to_addr__0
+   LDA   ROW_TO_OFFSET_HI,X
+   ORA   __local_row_to_addr__page
+   TAX
+   LDA   __local_row_to_addr__0
+   RTS
+
+put_status_lives:
+   SUBROUTINE
+
+   LDX   #$10
+   LDA   LIVES
+
+put_status_byte:
+   SUBROUTINE
+
+   STX   GAME_COLNUM
+   JSR   to_decimal3
+   LDA   #$10
+   STA   GAME_ROWNUM
+   LDA   DIGITS
+   JSR   put_digit
+   LDA   DIGITS+1
+   JSR   put_digit
+   LDA   DIGITS+2
+
+put_digit:
+   SUBROUTINE
+
+   CLC
+   ADC   #$3B
+
+draw_at_cursor:
+   SUBROUTINE
+
+   STA   __local_draw_at_cursor__sprite
+   LDA   DRAW_PAGE
+   CMP   #$40
+   BNE   .if_else@3
+   LDA   __local_draw_at_cursor__sprite
+   JSR   draw_sprite_page2
+   JMP   .if_end@2
+.if_else@3:
+   LDA   __local_draw_at_cursor__sprite
+   JSR   draw_sprite_page1
+.if_end@2:
+   INC   GAME_COLNUM
+   RTS
+
+put_status_level:
+   SUBROUTINE
+
+   LDX   #$19
+   LDA   LEVELNUM
+   JMP   put_status_byte
+
 bcd_to_decimal2:
    SUBROUTINE
 
@@ -531,30 +549,6 @@ to_decimal3:
    BCS   .to_decimal3@rot@2
    STX   DIGITS+2
    RTS
-
-draw_at_cursor:
-   SUBROUTINE
-
-   STA   __local_draw_at_cursor__sprite
-   LDA   DRAW_PAGE
-   CMP   #$40
-   BNE   .if_else@3
-   LDA   __local_draw_at_cursor__sprite
-   JSR   draw_sprite_page2
-   JMP   .if_end@2
-.if_else@3:
-   LDA   __local_draw_at_cursor__sprite
-   JSR   draw_sprite_page1
-.if_end@2:
-   INC   GAME_COLNUM
-   RTS
-
-put_digit:
-   SUBROUTINE
-
-   CLC
-   ADC   #$3B
-   JMP   draw_at_cursor
 
 char_to_sprite_num:
    SUBROUTINE

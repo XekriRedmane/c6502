@@ -24,7 +24,7 @@ __local_main__1	EQU	$81
 ; call main -> target_not_uchar
 ; call main -> target_or_char
 ; call main -> target_or_uchar
-; item target_not_char section=.text local=false zero=false
+; item target_not_char section=.text local=false zero=false into=target_not_char@tail0
 ; item target_not_char@tail0 section=.text local=true zero=false
 ; item target_not_uchar section=.text local=false zero=false
 ; item target_not_true_char section=.text local=false zero=false
@@ -39,8 +39,6 @@ __local_main__1	EQU	$81
 
 target_not_char:
    SUBROUTINE
-
-   JMP   target_not_char@tail0
 
 target_not_char@tail0:
    SUBROUTINE

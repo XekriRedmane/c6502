@@ -80,8 +80,8 @@ __local_test_non_constant__arr_15	EQU	$A6
 ; call test_non_constant -> three
 ; call test_preserve_stack -> three
 ; item test_simple section=.text local=false zero=false
+; item test_partial section=.text local=false zero=false into=test_simple@tail0
 ; item test_simple@tail0 section=.text local=true zero=false
-; item test_partial section=.text local=false zero=false
 ; item test_non_constant section=.text local=false zero=false
 ; item three section=.text local=false zero=false
 ; item test_type_conversion section=.text local=false zero=false
@@ -117,13 +117,6 @@ test_simple:
    JMP   test_simple@tail0
 .and_false@0:
    TYA
-   LDX   #$00
-   RTS
-
-test_simple@tail0:
-   SUBROUTINE
-
-   LDA   #$01
    LDX   #$00
    RTS
 
@@ -315,7 +308,13 @@ test_partial:
    BEQ   .lb_skip@0
    JMP   .and_false@5
 .lb_skip@0:
-   JMP   test_simple@tail0
+
+test_simple@tail0:
+   SUBROUTINE
+
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 test_non_constant:
    SUBROUTINE

@@ -51,14 +51,14 @@ __local_test_conditional__z	EQU	$8F
 ; call test_conditional -> true_flag
 ; call test_static -> strcmp
 ; call test_wonky_size -> strcmp
-; item test_auto section=.text local=false zero=false
-; item test_auto@tail1 section=.text local=true zero=false
+; item test_auto section=.text local=false zero=false into=test_auto@tail0
 ; item test_auto@tail0 section=.text local=true zero=false
 ; item test_static section=.text local=false zero=false
 ; item test_wonky_size section=.text local=false zero=false
 ; item true_flag section=.text local=false zero=false
 ; item test_conditional section=.text local=false zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=test_auto@tail1
+; item test_auto@tail1 section=.text local=true zero=false
 ; item str@0 section=.rodata local=true zero=false
 ; item str@1 section=.rodata local=true zero=false
 ; item str@2 section=.rodata local=true zero=false
@@ -137,14 +137,6 @@ test_auto:
 .test_auto@jthread@2:
    JMP   test_auto@tail1
 .if_end@7:
-   JMP   test_auto@tail0
-
-test_auto@tail1:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
 
 test_auto@tail0:
    SUBROUTINE
@@ -366,7 +358,13 @@ main:
    LDA   #$04
    RTS
 .if_end@25:
-   JMP   test_auto@tail1
+
+test_auto@tail1:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 str@0:
    DC.B  $61, $62, $00

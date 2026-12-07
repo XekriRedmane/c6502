@@ -44,8 +44,8 @@ __local_ssum__s_1	EQU	$99
 ; call main -> f0
 ; call rec -> rec
 ; call sfwd -> ssum
+; item sfwd section=.text local=false zero=false into=ssum
 ; item ssum section=.text local=false zero=false
-; item sfwd section=.text local=false zero=false
 ; item rec section=.text local=false zero=false
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
@@ -56,6 +56,36 @@ __local_ssum__s_1	EQU	$99
 ; zp g0 size=5 at=auto def=true init=$05,$00,$00,$00,$00 weight=23
 ; runtime hargs_size=32 hargs_need=25
 ; @zp-link-meta-end
+
+sfwd:
+   SUBROUTINE
+
+   STA   __local_sfwd__k
+   CLC
+   ADC   g0
+   STA   __local_sfwd__4
+   LDA   g0+1
+   ADC   #$00
+   STA   __local_sfwd__3
+   LDA   g0+2
+   ADC   #$00
+   STA   __local_sfwd__2
+   LDA   g0+3
+   ADC   #$00
+   STA   __local_sfwd__1
+   LDA   g0+4
+   ADC   #$00
+   LDX   __local_sfwd__4
+   STX   g0
+   LDX   __local_sfwd__3
+   STX   g0+1
+   LDX   __local_sfwd__2
+   STX   g0+2
+   LDX   __local_sfwd__1
+   STX   g0+3
+   AND   #$3F
+   STA   g0+4
+   LDA   __local_sfwd__k
 
 ssum:
    SUBROUTINE
@@ -99,37 +129,6 @@ ssum:
    LDX   __local_ssum__t_1
    LDA   __local_ssum__t_0
    RTS
-
-sfwd:
-   SUBROUTINE
-
-   STA   __local_sfwd__k
-   CLC
-   ADC   g0
-   STA   __local_sfwd__4
-   LDA   g0+1
-   ADC   #$00
-   STA   __local_sfwd__3
-   LDA   g0+2
-   ADC   #$00
-   STA   __local_sfwd__2
-   LDA   g0+3
-   ADC   #$00
-   STA   __local_sfwd__1
-   LDA   g0+4
-   ADC   #$00
-   LDX   __local_sfwd__4
-   STX   g0
-   LDX   __local_sfwd__3
-   STX   g0+1
-   LDX   __local_sfwd__2
-   STX   g0+2
-   LDX   __local_sfwd__1
-   STX   g0+3
-   AND   #$3F
-   STA   g0+4
-   LDA   __local_sfwd__k
-   JMP   ssum
 
 rec:
    SUBROUTINE

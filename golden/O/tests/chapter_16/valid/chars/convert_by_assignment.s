@@ -90,7 +90,7 @@ __local_main__uchar_array_2	EQU	$91
 ; item check_long section=.text local=false zero=false
 ; item check_ulong section=.text local=false zero=false
 ; item check_double section=.text local=false zero=false
-; item check_char section=.text local=false zero=false
+; item check_char section=.text local=false zero=false into=check_char@tail0
 ; item check_char@tail0 section=.text local=true zero=false
 ; item check_uchar section=.text local=false zero=false
 ; item check_char_on_stack section=.text local=false zero=false
@@ -224,7 +224,6 @@ check_char:
 
    STX   __local_check_char__expected
    CMP   __local_check_char__expected
-   JMP   check_char@tail0
 
 check_char@tail0:
    SUBROUTINE

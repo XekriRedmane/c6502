@@ -33,6 +33,7 @@ OptimizedProgram optimized_program(asm_ast::Program prog, const AsmContext& ctx,
   OptimizedProgram out;
   out.coalesced_params = std::move(r.coalesced_params);
   out.new_functions = std::move(r.new_functions);
+  out.falls = std::move(r.falls);
   out.zp_records = link_records(r.prog, zp);
   out.prog = place_zp_globals(std::move(r.prog), zp, footprints);
   ir_check::check_asm(out.prog, "the -O pipeline");
@@ -81,6 +82,13 @@ EmitResult optimized_text(asm_ast::Program prog, const AsmContext& ctx, const Re
     }
   }
   meta.items = section_items(out.asm_prog, sections);
+  for (const auto& [fn, next] : r.falls) {
+    for (ItemMeta& it : meta.items) {
+      if (it.name == fn) {
+        it.into = next;
+      }
+    }
+  }
   asm_emit::EmitOptions options;
   options.zp_slot_symbols = merged_symbol_addrs(emit_slot_symbols, args.equs);
   options.link_metadata_lines = format_metadata(meta);

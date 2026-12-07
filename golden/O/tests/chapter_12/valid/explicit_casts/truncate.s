@@ -48,90 +48,18 @@ __local_main__0	EQU	$8C
 ; call main -> long_to_uint
 ; call main -> ulong_to_int
 ; call main -> ulong_to_uint
-; item ulong_to_int section=.text local=false zero=false
-; item ulong_to_uint section=.text local=false zero=false
-; item long_to_uint section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item main@run5 section=.text local=true zero=false
-; item main@run4 section=.text local=true zero=false
-; item main@run3 section=.text local=true zero=false
-; item main@run2 section=.text local=true zero=false
+; item main@run4 section=.text local=true zero=false into=long_to_uint
+; item long_to_uint section=.text local=false zero=false
+; item main@run3 section=.text local=true zero=false into=ulong_to_uint
+; item ulong_to_uint section=.text local=false zero=false
+; item main@run2 section=.text local=true zero=false into=ulong_to_int
+; item ulong_to_int section=.text local=false zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-ulong_to_int:
-   SUBROUTINE
-
-   LDA   __zpabi_ulong_to_int__ul_3
-   CMP   __zpabi_ulong_to_int__expected_3
-   BNE   .thread@0
-   LDA   __zpabi_ulong_to_int__ul_2
-   CMP   __zpabi_ulong_to_int__expected_2
-   BNE   .thread@0
-   LDA   __zpabi_ulong_to_int__ul_1
-   CMP   __zpabi_ulong_to_int__expected_1
-   BNE   .thread@0
-   LDA   __zpabi_ulong_to_int__ul_0
-   CMP   __zpabi_ulong_to_int__expected_0
-   BEQ   .cmp_true@0
-.thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@1
-.cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
-   LDX   #$00
-   RTS
-
-ulong_to_uint:
-   SUBROUTINE
-
-   LDA   __zpabi_ulong_to_uint__ul_3
-   CMP   __zpabi_ulong_to_uint__expected_3
-   BNE   .thread@1
-   LDA   __zpabi_ulong_to_uint__ul_2
-   CMP   __zpabi_ulong_to_uint__expected_2
-   BNE   .thread@1
-   LDA   __zpabi_ulong_to_uint__ul_1
-   CMP   __zpabi_ulong_to_uint__expected_1
-   BNE   .thread@1
-   LDA   __zpabi_ulong_to_uint__ul_0
-   CMP   __zpabi_ulong_to_uint__expected_0
-   BEQ   .cmp_true@3
-.thread@1:
-   LDA   #$00
-   BEQ   .cmp_end@4
-.cmp_true@3:
-   LDA   #$01
-.cmp_end@4:
-   LDX   #$00
-   RTS
-
-long_to_uint:
-   SUBROUTINE
-
-   LDA   __zpabi_long_to_uint__l_3
-   CMP   __zpabi_long_to_uint__expected_3
-   BNE   .thread@2
-   LDA   __zpabi_long_to_uint__l_2
-   CMP   __zpabi_long_to_uint__expected_2
-   BNE   .thread@2
-   LDA   __zpabi_long_to_uint__l_1
-   CMP   __zpabi_long_to_uint__expected_1
-   BNE   .thread@2
-   LDA   __zpabi_long_to_uint__l_0
-   CMP   __zpabi_long_to_uint__expected_0
-   BEQ   .cmp_true@6
-.thread@2:
-   LDA   #$00
-   BEQ   .cmp_end@7
-.cmp_true@6:
-   LDA   #$01
-.cmp_end@7:
-   LDX   #$00
-   RTS
 
 main:
    SUBROUTINE
@@ -292,21 +220,90 @@ main@run4:
 
    STA   __zpabi_long_to_uint__expected_2
    STA   __zpabi_long_to_uint__expected_3
-   JMP   long_to_uint
+
+long_to_uint:
+   SUBROUTINE
+
+   LDA   __zpabi_long_to_uint__l_3
+   CMP   __zpabi_long_to_uint__expected_3
+   BNE   .thread@2
+   LDA   __zpabi_long_to_uint__l_2
+   CMP   __zpabi_long_to_uint__expected_2
+   BNE   .thread@2
+   LDA   __zpabi_long_to_uint__l_1
+   CMP   __zpabi_long_to_uint__expected_1
+   BNE   .thread@2
+   LDA   __zpabi_long_to_uint__l_0
+   CMP   __zpabi_long_to_uint__expected_0
+   BEQ   .cmp_true@6
+.thread@2:
+   LDA   #$00
+   BEQ   .cmp_end@7
+.cmp_true@6:
+   LDA   #$01
+.cmp_end@7:
+   LDX   #$00
+   RTS
 
 main@run3:
    SUBROUTINE
 
    STA   __zpabi_ulong_to_uint__expected_2
    STA   __zpabi_ulong_to_uint__expected_3
-   JMP   ulong_to_uint
+
+ulong_to_uint:
+   SUBROUTINE
+
+   LDA   __zpabi_ulong_to_uint__ul_3
+   CMP   __zpabi_ulong_to_uint__expected_3
+   BNE   .thread@1
+   LDA   __zpabi_ulong_to_uint__ul_2
+   CMP   __zpabi_ulong_to_uint__expected_2
+   BNE   .thread@1
+   LDA   __zpabi_ulong_to_uint__ul_1
+   CMP   __zpabi_ulong_to_uint__expected_1
+   BNE   .thread@1
+   LDA   __zpabi_ulong_to_uint__ul_0
+   CMP   __zpabi_ulong_to_uint__expected_0
+   BEQ   .cmp_true@3
+.thread@1:
+   LDA   #$00
+   BEQ   .cmp_end@4
+.cmp_true@3:
+   LDA   #$01
+.cmp_end@4:
+   LDX   #$00
+   RTS
 
 main@run2:
    SUBROUTINE
 
    STA   __zpabi_ulong_to_int__expected_2
    STA   __zpabi_ulong_to_int__expected_3
-   JMP   ulong_to_int
+
+ulong_to_int:
+   SUBROUTINE
+
+   LDA   __zpabi_ulong_to_int__ul_3
+   CMP   __zpabi_ulong_to_int__expected_3
+   BNE   .thread@0
+   LDA   __zpabi_ulong_to_int__ul_2
+   CMP   __zpabi_ulong_to_int__expected_2
+   BNE   .thread@0
+   LDA   __zpabi_ulong_to_int__ul_1
+   CMP   __zpabi_ulong_to_int__expected_1
+   BNE   .thread@0
+   LDA   __zpabi_ulong_to_int__ul_0
+   CMP   __zpabi_ulong_to_int__expected_0
+   BEQ   .cmp_true@0
+.thread@0:
+   LDA   #$00
+   BEQ   .cmp_end@1
+.cmp_true@0:
+   LDA   #$01
+.cmp_end@1:
+   LDX   #$00
+   RTS
 
 main@run1:
    SUBROUTINE

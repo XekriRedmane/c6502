@@ -66,12 +66,12 @@ __local_mix__3	EQU	$98
 ; call main -> fin1
 ; call main -> fin2
 ; call main -> mix
+; item fin0 section=.text local=false zero=false into=fin0@tail0
+; item fin0@tail0 section=.text local=true zero=false
+; item fin0@run1 section=.text local=true zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0 section=.text local=false zero=false
-; item fin0@run1 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin0@run0@run2 section=.text local=true zero=false
-; item fin0@tail0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin1@run3 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
@@ -93,6 +93,33 @@ __local_mix__3	EQU	$98
 ; zp g1 size=1 at=auto def=true init=$00 weight=17
 ; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
+
+fin0:
+   SUBROUTINE
+
+   LDA   g1
+   JSR   fin0@run0
+   LDA   g2
+   STA   __zpabi_mix__v_0
+   LDA   g2+1
+   JSR   fin0@run1
+   LDA   g3
+   JSR   fin0@run0
+   LDA   z4
+
+fin0@tail0:
+   SUBROUTINE
+
+   JSR   fin0@run0@run2
+   JMP   mix
+
+fin0@run1:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_1
+   LDA   #$00
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
 
 mix:
    SUBROUTINE
@@ -119,29 +146,6 @@ mix:
    STA   acc+1
    RTS
 
-fin0:
-   SUBROUTINE
-
-   LDA   g1
-   JSR   fin0@run0
-   LDA   g2
-   STA   __zpabi_mix__v_0
-   LDA   g2+1
-   JSR   fin0@run1
-   LDA   g3
-   JSR   fin0@run0
-   LDA   z4
-   JMP   fin0@tail0
-
-fin0@run1:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_1
-   LDA   #$00
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   JMP   mix
-
 fin0@run0:
    SUBROUTINE
 
@@ -157,12 +161,6 @@ fin0@run0@run2:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    RTS
-
-fin0@tail0:
-   SUBROUTINE
-
-   JSR   fin0@run0@run2
-   JMP   mix
 
 fin1:
    SUBROUTINE

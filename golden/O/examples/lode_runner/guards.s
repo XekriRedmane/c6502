@@ -334,25 +334,25 @@ DISK_IO	EQU	$C088
 ; call try_guard_move_right -> leave_cell
 ; call try_guard_move_right -> nudge_guard_towards_exact_row
 ; item move_guards section=.text local=false zero=false
-; item move_guards@run1 section=.text local=true zero=false
+; item move_guards@run1 section=.text local=true zero=false into=nudge_guard_towards_exact_column
+; item nudge_guard_towards_exact_column section=.text local=true zero=false into=check_for_gold_picked_up_by_guard
+; item check_for_gold_picked_up_by_guard section=.text local=true zero=false
 ; item move_guards@run0 section=.text local=true zero=false
 ; item load_guard_data section=.text local=false zero=false
 ; item erase_guard section=.text local=false zero=false
-; item draw_guard_sprite section=.text local=false zero=false
-; item draw_guard section=.text local=true zero=false
 ; item draw_gold_at_game_cell section=.text local=true zero=false
-; item check_for_gold_picked_up_by_guard section=.text local=true zero=false
 ; item guard_drop_gold section=.text local=true zero=false
 ; item inc_guard_anim_state section=.text local=true zero=false
-; item nudge_guard_towards_exact_column section=.text local=true zero=false
 ; item nudge_guard_towards_exact_row section=.text local=true zero=false
 ; item leave_cell section=.text local=true zero=false
 ; item enter_cell section=.text local=true zero=false
+; item guard_is_supported section=.text local=true zero=false into=is_floor
 ; item is_floor section=.text local=true zero=false
-; item guard_is_supported section=.text local=true zero=false
-; item try_guard_move_down section=.text local=true zero=false
-; item try_guard_move_down@tail1 section=.text local=true zero=false
-; item try_guard_move_down@tail0 section=.text local=true zero=false
+; item try_guard_move_down section=.text local=true zero=false into=try_guard_move_down@tail1
+; item try_guard_move_down@tail1 section=.text local=true zero=false into=try_guard_move_down@tail0
+; item try_guard_move_down@tail0 section=.text local=true zero=false into=draw_guard
+; item draw_guard section=.text local=true zero=false into=draw_guard_sprite
+; item draw_guard_sprite section=.text local=false zero=false
 ; item try_guard_move_left section=.text local=true zero=false
 ; item try_guard_move_right section=.text local=true zero=false
 ; item guard_take_move section=.text local=true zero=false
@@ -616,91 +616,21 @@ move_guards@run1:
    SUBROUTINE
 
    JSR   erase_guard
-   JMP   nudge_guard_towards_exact_column
 
-move_guards@run0:
+nudge_guard_towards_exact_column:
    SUBROUTINE
 
-   LDX   GUARD_LOC_ROW
-   LDA   LEVEL_BG@lo,X
+   LDA   GUARD_X_ADJ
+   CMP   #$02
+   BNE   .if_end@18
    RTS
-
-load_guard_data:
-   SUBROUTINE
-
-   LDX   GUARD_NUM
-   LDA   GUARD_LOCS_COL,X
-   STA   GUARD_LOC_COL
-   LDA   GUARD_LOCS_ROW,X
-   STA   GUARD_LOC_ROW
-   LDA   GUARD_X_ADJS,X
-   STA   GUARD_X_ADJ
-   LDA   GUARD_Y_ADJS,X
-   STA   GUARD_Y_ADJ
-   LDA   GUARD_ANIM_STATES,X
-   STA   GUARD_ANIM_STATE
-   LDA   GUARD_FACING_DIRECTIONS,X
-   STA   GUARD_FACING_DIRECTION
-   LDA   GUARD_GOLD_TIMERS,X
-   STA   GUARD_GOLD_TIMER
-   RTS
-
-erase_guard:
-   SUBROUTINE
-
-   LDX   GUARD_ANIM_STATE
-   LDA   GUARD_ANIM_SPRITES,X
-   STA   __local_erase_guard__1
-   LDX   GUARD_X_ADJ
-   LDA   GUARD_LOC_COL
-   JSR   half_screen_col_for
-   STA   __local_erase_guard__0
-   LDX   GUARD_Y_ADJ
-   LDA   GUARD_LOC_ROW
-   JSR   screen_row_for
-   TAY
-   LDA   __local_erase_guard__1
-   LDX   __local_erase_guard__0
-   JMP   erase_sprite_at_pixel_coords
-
-draw_guard_sprite:
-   SUBROUTINE
-
-   STA   __local_draw_guard_sprite__sprite
-   LDX   GUARD_X_ADJ
-   LDA   GUARD_LOC_COL
-   JSR   half_screen_col_for
-   STA   __local_draw_guard_sprite__0
-   LDX   GUARD_Y_ADJ
-   LDA   GUARD_LOC_ROW
-   JSR   screen_row_for
-   TAY
-   LDA   __local_draw_guard_sprite__sprite
-   LDX   __local_draw_guard_sprite__0
-   JMP   draw_sprite_at_pixel_coords
-
-draw_guard:
-   SUBROUTINE
-
-   LDX   GUARD_ANIM_STATE
-   LDA   GUARD_ANIM_SPRITES,X
-   JMP   draw_guard_sprite
-
-draw_gold_at_game_cell:
-   SUBROUTINE
-
-   LDA   #$07
-   JSR   draw_sprite_page2
-   LDX   GAME_COLNUM
-   LDY   HALF_SCREEN_COL_TABLE,X
-   LDX   GAME_ROWNUM
-   LDA   SCREEN_ROW_TABLE,X
-   STA   __local_draw_gold_at_game_cell__0
-   TYA
-   TAX
-   LDY   __local_draw_gold_at_game_cell__0
-   LDA   #$07
-   JMP   draw_sprite_at_pixel_coords
+.if_end@18:
+   BCS   .if_else@20
+   INC   GUARD_X_ADJ
+   JMP   check_for_gold_picked_up_by_guard
+.if_else@20:
+   DEC   GUARD_X_ADJ
+.if_end@19:
 
 check_for_gold_picked_up_by_guard:
    SUBROUTINE
@@ -751,6 +681,67 @@ check_for_gold_picked_up_by_guard:
    LDA   #$07
    JMP   erase_sprite_at_pixel_coords
 
+move_guards@run0:
+   SUBROUTINE
+
+   LDX   GUARD_LOC_ROW
+   LDA   LEVEL_BG@lo,X
+   RTS
+
+load_guard_data:
+   SUBROUTINE
+
+   LDX   GUARD_NUM
+   LDA   GUARD_LOCS_COL,X
+   STA   GUARD_LOC_COL
+   LDA   GUARD_LOCS_ROW,X
+   STA   GUARD_LOC_ROW
+   LDA   GUARD_X_ADJS,X
+   STA   GUARD_X_ADJ
+   LDA   GUARD_Y_ADJS,X
+   STA   GUARD_Y_ADJ
+   LDA   GUARD_ANIM_STATES,X
+   STA   GUARD_ANIM_STATE
+   LDA   GUARD_FACING_DIRECTIONS,X
+   STA   GUARD_FACING_DIRECTION
+   LDA   GUARD_GOLD_TIMERS,X
+   STA   GUARD_GOLD_TIMER
+   RTS
+
+erase_guard:
+   SUBROUTINE
+
+   LDX   GUARD_ANIM_STATE
+   LDA   GUARD_ANIM_SPRITES,X
+   STA   __local_erase_guard__1
+   LDX   GUARD_X_ADJ
+   LDA   GUARD_LOC_COL
+   JSR   half_screen_col_for
+   STA   __local_erase_guard__0
+   LDX   GUARD_Y_ADJ
+   LDA   GUARD_LOC_ROW
+   JSR   screen_row_for
+   TAY
+   LDA   __local_erase_guard__1
+   LDX   __local_erase_guard__0
+   JMP   erase_sprite_at_pixel_coords
+
+draw_gold_at_game_cell:
+   SUBROUTINE
+
+   LDA   #$07
+   JSR   draw_sprite_page2
+   LDX   GAME_COLNUM
+   LDY   HALF_SCREEN_COL_TABLE,X
+   LDX   GAME_ROWNUM
+   LDA   SCREEN_ROW_TABLE,X
+   STA   __local_draw_gold_at_game_cell__0
+   TYA
+   TAX
+   LDY   __local_draw_gold_at_game_cell__0
+   LDA   #$07
+   JMP   draw_sprite_at_pixel_coords
+
 guard_drop_gold:
    SUBROUTINE
 
@@ -796,22 +787,6 @@ inc_guard_anim_state:
    STA   GUARD_ANIM_STATE
 .if_end@17:
    RTS
-
-nudge_guard_towards_exact_column:
-   SUBROUTINE
-
-   LDA   GUARD_X_ADJ
-   CMP   #$02
-   BNE   .if_end@18
-   RTS
-.if_end@18:
-   BCS   .if_else@20
-   INC   GUARD_X_ADJ
-   JMP   check_for_gold_picked_up_by_guard
-.if_else@20:
-   DEC   GUARD_X_ADJ
-.if_end@19:
-   JMP   check_for_gold_picked_up_by_guard
 
 nudge_guard_towards_exact_row:
    SUBROUTINE
@@ -873,20 +848,6 @@ enter_cell:
    STA   (__local_enter_cell__0),Y
    RTS
 
-is_floor:
-   SUBROUTINE
-
-   CMP   #$01
-   BEQ   .or_true@27
-   AND   #$FE
-   CMP   #$02
-   BEQ   .or_true@27
-   CLC
-   RTS
-.or_true@27:
-   SEC
-   RTS
-
 guard_is_supported:
    SUBROUTINE
 
@@ -934,7 +895,20 @@ guard_is_supported:
    LDA   LEVEL_BG@hi+1,X
    STA   __local_guard_is_supported__1
    LDA   (__local_guard_is_supported__0),Y
-   JMP   is_floor
+
+is_floor:
+   SUBROUTINE
+
+   CMP   #$01
+   BEQ   .or_true@27
+   AND   #$FE
+   CMP   #$02
+   BEQ   .or_true@27
+   CLC
+   RTS
+.or_true@27:
+   SEC
+   RTS
 
 try_guard_move_down:
    SUBROUTINE
@@ -984,20 +958,39 @@ try_guard_move_down:
 .if_else@74:
    JSR   check_for_gold_picked_up_by_guard
 .if_end@73:
-   JMP   try_guard_move_down@tail1
 
 try_guard_move_down@tail1:
    SUBROUTINE
 
    LDX   #$0F
    LDA   #$0E
-   JMP   try_guard_move_down@tail0
 
 try_guard_move_down@tail0:
    SUBROUTINE
 
    JSR   inc_guard_anim_state
-   JMP   draw_guard
+
+draw_guard:
+   SUBROUTINE
+
+   LDX   GUARD_ANIM_STATE
+   LDA   GUARD_ANIM_SPRITES,X
+
+draw_guard_sprite:
+   SUBROUTINE
+
+   STA   __local_draw_guard_sprite__sprite
+   LDX   GUARD_X_ADJ
+   LDA   GUARD_LOC_COL
+   JSR   half_screen_col_for
+   STA   __local_draw_guard_sprite__0
+   LDX   GUARD_Y_ADJ
+   LDA   GUARD_LOC_ROW
+   JSR   screen_row_for
+   TAY
+   LDA   __local_draw_guard_sprite__sprite
+   LDX   __local_draw_guard_sprite__0
+   JMP   draw_sprite_at_pixel_coords
 
 try_guard_move_left:
    SUBROUTINE

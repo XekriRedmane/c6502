@@ -14,8 +14,8 @@ __local_target__x	EQU	$82
 ; call target -> callee
 ; call target -> callee2
 ; item callee section=.text local=false zero=false
+; item target section=.text local=false zero=false into=callee2
 ; item callee2 section=.text local=false zero=false
-; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -27,13 +27,6 @@ callee:
    LDA   #$04
    RTS
 
-callee2:
-   SUBROUTINE
-
-   LDX   #$00
-   LDA   #$05
-   RTS
-
 target:
    SUBROUTINE
 
@@ -42,7 +35,13 @@ target:
    BEQ   .if_else@1
    JMP   callee
 .if_else@1:
-   JMP   callee2
+
+callee2:
+   SUBROUTINE
+
+   LDX   #$00
+   LDA   #$05
+   RTS
 
 main:
    SUBROUTINE

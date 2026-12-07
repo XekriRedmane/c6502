@@ -229,9 +229,9 @@ __local_return_stack_struct__1	EQU	$CD
 ; item validate_stack_bytes section=.text local=false zero=false
 ; item return_int_struct section=.text local=false zero=false
 ; item validate_one_int_struct section=.text local=false zero=false
-; item test_int_struct section=.text local=false zero=false
-; item test_int_struct@run0 section=.text local=true zero=false
+; item test_int_struct section=.text local=false zero=false into=test_int_struct@tail0
 ; item test_int_struct@tail0 section=.text local=true zero=false
+; item test_int_struct@run0 section=.text local=true zero=false
 ; item return_two_int_struct section=.text local=false zero=false
 ; item validate_two_int_struct section=.text local=false zero=false
 ; item test_two_int_struct section=.text local=false zero=false
@@ -416,20 +416,19 @@ test_int_struct:
    LDX   #$00
    LDA   #$02
    JSR   validate_one_int_struct
-   JMP   test_int_struct@tail0
-
-test_int_struct@run0:
-   SUBROUTINE
-
-   STA   to_validate+15
-   LDX   #$00
-   RTS
 
 test_int_struct@tail0:
    SUBROUTINE
 
    LDX   #$00
    TXA
+   RTS
+
+test_int_struct@run0:
+   SUBROUTINE
+
+   STA   to_validate+15
+   LDX   #$00
    RTS
 
 return_two_int_struct:

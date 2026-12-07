@@ -433,11 +433,11 @@ WAIT	EQU	$FCA8
 ; call plot_title_glyphs -> print_fontchar_at_text_pos
 ; call print_at -> print_string
 ; call start_border_passes -> draw_border_cell
-; item draw_border_cell section=.text local=true zero=false
+; item move_border_icon_list section=.text local=true zero=false into=move_border_icons
 ; item move_border_icons section=.text local=true zero=false
-; item move_border_icon_list section=.text local=true zero=false
 ; item start_border_passes section=.text local=true zero=false
-; item anim_border_icons section=.text local=true zero=false
+; item anim_border_icons section=.text local=true zero=false into=draw_border_cell
+; item draw_border_cell section=.text local=true zero=false
 ; item border_anim_step section=.text local=false zero=false
 ; item plot_title_glyphs section=.text local=true zero=false
 ; item draw_border_strings section=.text local=true zero=false
@@ -489,17 +489,14 @@ WAIT	EQU	$FCA8
 ; runtime hargs_size=1 hargs_need=0
 ; @zp-link-meta-end
 
-draw_border_cell:
+move_border_icon_list:
    SUBROUTINE
 
-   STX   FONT_CHARNUM
+   STA   __local_move_border_icon_list__first
+   CLC
+   ADC   #$08
    TAX
-   LDA   border_row,X
-   STA   TEXT_ROW
-   LDA   border_col,X
-   STA   TEXT_COL
-   LDA   #$00
-   JMP   render_font_char_direct
+   LDA   __local_move_border_icon_list__first
 
 move_border_icons:
    SUBROUTINE
@@ -539,16 +536,6 @@ move_border_icons:
 .move_border_icons@ssa_split@1:
    DEC   __local_move_border_icons__cell
    JMP   .loop@0_start
-
-move_border_icon_list:
-   SUBROUTINE
-
-   STA   __local_move_border_icon_list__first
-   CLC
-   ADC   #$08
-   TAX
-   LDA   __local_move_border_icon_list__first
-   JMP   move_border_icons
 
 start_border_passes:
    SUBROUTINE
@@ -598,7 +585,18 @@ anim_border_icons:
    JSR   draw_border_cell
    LDX   #$00
    LDA   __local_anim_border_icons__from
-   JMP   draw_border_cell
+
+draw_border_cell:
+   SUBROUTINE
+
+   STX   FONT_CHARNUM
+   TAX
+   LDA   border_row,X
+   STA   TEXT_ROW
+   LDA   border_col,X
+   STA   TEXT_COL
+   LDA   #$00
+   JMP   render_font_char_direct
 
 border_anim_step:
    SUBROUTINE

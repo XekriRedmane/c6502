@@ -17,22 +17,11 @@ __local_callee__arg_1	EQU	$88
 ; def target params=__zpabi_target__arg_0,__zpabi_target__arg_1,__zpabi_target__flag_0,__zpabi_target__flag_1 locals=__local_target__x,__local_target__arg_1,__local_target__arg_0 indirect=false in_cycle=false param_regs=A,X,,
 ; call main -> target
 ; call target -> callee
+; item target section=.text local=false zero=false into=callee
 ; item callee section=.text local=false zero=false
-; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-callee:
-   SUBROUTINE
-
-   STA   __local_callee__arg_0
-   STX   __local_callee__arg_1
-   ASL   __local_callee__arg_0
-   ROL   __local_callee__arg_1
-   LDX   __local_callee__arg_1
-   LDA   __local_callee__arg_0
-   RTS
 
 target:
    SUBROUTINE
@@ -57,7 +46,17 @@ target:
    TAX
 .if_end@0:
    LDA   __local_target__x
-   JMP   callee
+
+callee:
+   SUBROUTINE
+
+   STA   __local_callee__arg_0
+   STX   __local_callee__arg_1
+   ASL   __local_callee__arg_0
+   ROL   __local_callee__arg_1
+   LDX   __local_callee__arg_1
+   LDA   __local_callee__arg_0
+   RTS
 
 main:
    SUBROUTINE

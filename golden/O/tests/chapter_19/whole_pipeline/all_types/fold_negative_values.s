@@ -19,7 +19,7 @@ DPTR	EQU	$24
 ; call main -> target_long_division
 ; call main -> target_long_subtraction
 ; call main -> target_remainder_test
-; item target_remainder_test section=.text local=false zero=false
+; item target_remainder_test section=.text local=false zero=false into=target_remainder_test@tail0
 ; item target_remainder_test@tail0 section=.text local=true zero=false
 ; item target_long_subtraction section=.text local=false zero=false
 ; item target_long_division section=.text local=false zero=false
@@ -35,7 +35,6 @@ target_remainder_test:
    SUBROUTINE
 
    LDA   #$FB
-   JMP   target_remainder_test@tail0
 
 target_remainder_test@tail0:
    SUBROUTINE

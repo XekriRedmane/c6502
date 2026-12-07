@@ -23,10 +23,26 @@ __local_target__7	EQU	$90
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; def target params=__zpabi_target__a_0,__zpabi_target__a_1,__zpabi_target__a_2,__zpabi_target__a_3,__zpabi_target__a_4,__zpabi_target__a_5,__zpabi_target__a_6,__zpabi_target__a_7 locals=__local_target__0,__local_target__1,__local_target__2,__local_target__3,__local_target__4,__local_target__5,__local_target__6,__local_target__7 indirect=false in_cycle=false
 ; call main -> target
+; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$A0
+   STA   __zpabi_target__a_0
+   LDA   #$86
+   STA   __zpabi_target__a_1
+   LDA   #$01
+   STA   __zpabi_target__a_2
+   LDA   #$00
+   STA   __zpabi_target__a_3
+   STA   __zpabi_target__a_4
+   STA   __zpabi_target__a_5
+   STA   __zpabi_target__a_6
+   STA   __zpabi_target__a_7
 
 target:
    SUBROUTINE
@@ -112,20 +128,3 @@ target:
    LDX   #$00
    TXA
    RTS
-
-main:
-   SUBROUTINE
-
-   LDA   #$A0
-   STA   __zpabi_target__a_0
-   LDA   #$86
-   STA   __zpabi_target__a_1
-   LDA   #$01
-   STA   __zpabi_target__a_2
-   LDA   #$00
-   STA   __zpabi_target__a_3
-   STA   __zpabi_target__a_4
-   STA   __zpabi_target__a_5
-   STA   __zpabi_target__a_6
-   STA   __zpabi_target__a_7
-   JMP   target

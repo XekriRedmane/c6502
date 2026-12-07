@@ -943,11 +943,11 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; call test_has_uneven_union -> strcmp
 ; call test_lotsa_chars -> strcmp
 ; call test_uneven_union_array -> strcmp
-; item test_one_double section=.text local=false zero=false
+; item test_one_double section=.text local=false zero=false into=test_one_double@tail1
 ; item test_one_double@tail1 section=.text local=true zero=false
-; item test_one_double@tail0 section=.text local=true zero=false
 ; item test_has_union_with_double section=.text local=false zero=false
-; item test_has_struct_with_double section=.text local=false zero=false
+; item test_has_struct_with_double section=.text local=false zero=false into=test_one_double@tail0
+; item test_one_double@tail0 section=.text local=true zero=false
 ; item test_one_int section=.text local=false zero=false
 ; item test_one_int_nested section=.text local=false zero=false
 ; item test_char_int_mixed section=.text local=false zero=false
@@ -961,9 +961,9 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; item test_two_arrs section=.text local=false zero=false
 ; item test_two_eightbyte_has_struct section=.text local=false zero=false
 ; item test_two_structs section=.text local=false zero=false
-; item test_has_nine_byte_struct section=.text local=false zero=false
-; item test_has_nine_byte_struct@run0 section=.text local=true zero=false
+; item test_has_nine_byte_struct section=.text local=false zero=false into=test_has_nine_byte_struct@tail2
 ; item test_has_nine_byte_struct@tail2 section=.text local=true zero=false
+; item test_has_nine_byte_struct@run0 section=.text local=true zero=false
 ; item test_has_uneven_union section=.text local=false zero=false
 ; item test_has_other_unions section=.text local=false zero=false
 ; item test_union_array section=.text local=false zero=false
@@ -1052,19 +1052,11 @@ test_one_double:
    BNE   .and_false@0
    JMP   test_one_double@tail0
 .and_false@0:
-   JMP   test_one_double@tail1
 
 test_one_double@tail1:
    SUBROUTINE
 
    LDA   #$00
-   LDX   #$00
-   RTS
-
-test_one_double@tail0:
-   SUBROUTINE
-
-   LDA   #$01
    LDX   #$00
    RTS
 
@@ -1231,7 +1223,13 @@ test_has_struct_with_double:
    BEQ   .lb_skip@0
    JMP   .and_false@4
 .lb_skip@0:
-   JMP   test_one_double@tail0
+
+test_one_double@tail0:
+   SUBROUTINE
+
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 test_one_int:
    SUBROUTINE
@@ -2164,7 +2162,13 @@ test_has_nine_byte_struct:
    INC   __local_test_has_nine_byte_struct__i_1
    JMP   .loop@0_start
 .loop@0_break:
-   JMP   test_has_nine_byte_struct@tail2
+
+test_has_nine_byte_struct@tail2:
+   SUBROUTINE
+
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 test_has_nine_byte_struct@run0:
    SUBROUTINE
@@ -2177,13 +2181,6 @@ test_has_nine_byte_struct@run0:
    JSR   sdivmod16
    LDA   HARGS+6
    ORA   HARGS+7
-   RTS
-
-test_has_nine_byte_struct@tail2:
-   SUBROUTINE
-
-   LDX   #$00
-   LDA   #$01
    RTS
 
 test_has_uneven_union:

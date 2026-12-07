@@ -46,9 +46,9 @@ __local_le__a_0	EQU	$F6
 ; share member=ge_nested:__zpabi_ge_nested__b_0,__zpabi_ge_nested__b_1 holder=main live=main:ge_nested,gt_nested forward=main>ge_nested writer=main
 ; share member=gt:__zpabi_gt__b_0,__zpabi_gt__b_1 holder=main live=main:ge,gt,le,lt forward=main>gt writer=main
 ; share member=lt:__zpabi_lt__b_0,__zpabi_lt__b_1 holder=main live=main:lt writer=main
-; item gt section=.text local=false zero=false
-; item gt@run1 section=.text local=true zero=false
+; item gt section=.text local=false zero=false into=gt@tail0
 ; item gt@tail0 section=.text local=true zero=false
+; item gt@run1 section=.text local=true zero=false
 ; item lt section=.text local=false zero=false
 ; item ge section=.text local=false zero=false
 ; item le section=.text local=false zero=false
@@ -75,14 +75,6 @@ gt:
 .sx_done@1:
    JSR   gt@run1
    LDA   __local_gt__a_1
-   JMP   gt@tail0
-
-gt@run1:
-   SUBROUTINE
-
-   STA   HARGS+10
-   STA   HARGS+11
-   RTS
 
 gt@tail0:
    SUBROUTINE
@@ -90,6 +82,13 @@ gt@tail0:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
+   RTS
+
+gt@run1:
+   SUBROUTINE
+
+   STA   HARGS+10
+   STA   HARGS+11
    RTS
 
 lt:

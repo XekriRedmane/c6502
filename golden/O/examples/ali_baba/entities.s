@@ -448,30 +448,30 @@ WAIT	EQU	$FCA8
 ; call setup_char_sprite -> render_font_char
 ; item load_char_name_ptr section=.text local=false zero=false
 ; item load_char_name_ptr@run0 section=.text local=true zero=false
-; item setup_char_sprite section=.text local=false zero=false
-; item setup_char_sprite@tail0 section=.text local=true zero=false
+; item setup_char_sprite section=.text local=false zero=false into=setup_char_sprite@tail0
+; item setup_char_sprite@tail0 section=.text local=true zero=false into=render_font_char
+; item render_font_char section=.text local=false zero=false into=print_fontchar_at_text_pos
+; item print_fontchar_at_text_pos section=.text local=false zero=false into=render_font_char_direct
+; item render_font_char_direct section=.text local=false zero=false
 ; item find_entity_at_pos section=.text local=false zero=false
 ; item get_entity_fontchar section=.text local=false zero=false
 ; item appearance_to_fontchar section=.text local=false zero=false
 ; item print_mob_name section=.text local=false zero=false
 ; item adjust_pc_count section=.text local=true zero=false
-; item reorder_char section=.text local=false zero=false
 ; item print_entity_name section=.text local=false zero=false
 ; item draw_char_at_pos section=.text local=false zero=false
 ; item classify_entity_type section=.text local=false zero=false
+; item first_group_member section=.text local=false zero=false into=follow_link
 ; item follow_link section=.text local=true zero=false
-; item first_group_member section=.text local=false zero=false
 ; item next_group_member section=.text local=false zero=false
 ; item print_member_name section=.text local=false zero=false
-; item reorder_current_char section=.text local=false zero=false
+; item reorder_current_char section=.text local=false zero=false into=reorder_char
+; item reorder_char section=.text local=false zero=false
 ; item set_blink_target section=.text local=false zero=false
 ; item load_char_to_fa section=.text local=false zero=false
-; item render_font_char section=.text local=false zero=false
-; item print_fontchar_at_text_pos section=.text local=false zero=false
-; item render_font_char_direct section=.text local=false zero=false
-; item draw_blink_char section=.text local=true zero=false
 ; item draw_blink_alt section=.text local=false zero=false
-; item draw_blink_normal section=.text local=false zero=false
+; item draw_blink_normal section=.text local=false zero=false into=draw_blink_char
+; item draw_blink_char section=.text local=true zero=false
 ; item font_pos_to_text_pos section=.text local=false zero=false
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
@@ -527,14 +527,73 @@ setup_char_sprite:
    LDA   CHAR_SPRITE
    STA   FONT_CHARNUM
    STA   BLINK_CHAR
-   JMP   setup_char_sprite@tail0
 
 setup_char_sprite@tail0:
    SUBROUTINE
 
    LDA   #$01
    STA   FONT_CHARSET
-   JMP   render_font_char
+
+render_font_char:
+   SUBROUTINE
+
+   JSR   font_pos_to_text_pos
+
+print_fontchar_at_text_pos:
+   SUBROUTINE
+
+   LDA   FONT_CHARSET
+   CMP   #$02
+   BNE   .cond_else@56
+   LDA   #$B3
+   BNE   .cond_end@57
+.cond_else@56:
+   LDA   #$B1
+.cond_end@57:
+   STA   s_PRINT_FONT_CHAR+2
+
+render_font_char_direct:
+   SUBROUTINE
+
+   STA   __local_render_font_char_direct__charset_sel
+   LDA   FONT_CHARNUM
+   LDX   #$FF
+   SEC
+.div_loop@2:
+   INX
+   SBC   #$18
+   BCS   .div_loop@2
+   ADC   #$18
+   STA   __local_render_font_char_direct__1
+   LDA   FONT_CHARNUM
+   CMP   #$18
+   BCC   .if_end@58
+   TXA
+   CLC
+   ADC   __local_render_font_char_direct__charset_sel
+   STA   s_PRINT_FONT_CHAR+2
+.if_end@58:
+   LDA   __local_render_font_char_direct__1
+   ASL
+   ASL
+   CLC
+   ADC   #$20
+   STA   __local_render_font_char_direct__0
+   STA   s_PRINT_FONT_CHAR+4
+   CLC
+   ADC   #$01
+   STA   s_PRINT_FONT_CHAR+5
+   LDA   __local_render_font_char_direct__0
+   CLC
+   ADC   #$02
+   STA   s_PRINT_FONT_CHAR+7
+   LDA   __local_render_font_char_direct__0
+   CLC
+   ADC   #$03
+   STA   s_PRINT_FONT_CHAR+8
+   LDX   #>s_PRINT_FONT_CHAR
+   LDA   #<s_PRINT_FONT_CHAR
+   JMP   print_string
 
 find_entity_at_pos:
    SUBROUTINE
@@ -725,6 +784,164 @@ adjust_pc_count:
 .if_end@26:
    RTS
 
+print_entity_name:
+   SUBROUTINE
+
+   STA   __local_print_entity_name__m
+   STX   __local_print_entity_name__1
+   JSR   set_cursor_row21
+   LDY   #$01
+   LDA   (__local_print_entity_name__m),Y
+   TAX
+   DEY
+   LDA   (__local_print_entity_name__m),Y
+   JSR   print_bottom_centered
+   JMP   scroll_status_line
+
+draw_char_at_pos:
+   SUBROUTINE
+
+   STA   __local_draw_char_at_pos__pos
+   JSR   pos_to_colrow
+   STA   FONT_COL
+   STX   FONT_ROW
+   LDA   __local_draw_char_at_pos__pos
+   JSR   find_entity_at_pos
+   JSR   get_entity_fontchar
+   JMP   render_font_char
+
+classify_entity_type:
+   SUBROUTINE
+
+   STA   __local_classify_entity_type__e
+   STX   __local_classify_entity_type__1
+   TXA
+   BNE   .if_end@38
+   ORA   __local_classify_entity_type__e
+   BNE   .cond_else@39
+   LDA   #<S_EMPTY_SPACE
+   LDX   #>S_EMPTY_SPACE
+   RTS
+.cond_else@39:
+   LDA   #<S_A_WALL
+   LDX   #>S_A_WALL
+   RTS
+.if_end@38:
+   LDY   #$01
+   LDA   (__local_classify_entity_type__e),Y
+   BPL   .tail@0
+   CMP   #$C0
+   BCS   .if_end@42
+   LDX   #>S_EMPTY_SPACE
+   LDA   #<S_EMPTY_SPACE
+   RTS
+.if_end@42:
+   CMP   #$D2
+   BCS   .if_end@43
+   LDX   #>S_A_TREASURE_CHEST
+   LDA   #<S_A_TREASURE_CHEST
+   RTS
+.if_end@43:
+   CMP   #$D5
+   BCS   .if_end@44
+   LDX   #>S_SOME_RUNE_WRITING
+   LDA   #<S_SOME_RUNE_WRITING
+   RTS
+.if_end@44:
+   CMP   #$FE
+   BEQ   .if_end@45
+   LDX   #>S_A_TRADING_OUTPOST
+   LDA   #<S_A_TRADING_OUTPOST
+   RTS
+.if_end@45:
+   INY
+   LDA   (__local_classify_entity_type__e),Y
+   STA   __local_classify_entity_type__0
+   AND   #$1F
+   STA   __local_classify_entity_type__e
+   BNE   .if_end@46
+   LDX   #>S_AN_INVISIBLE_WALL
+   LDA   #<S_AN_INVISIBLE_WALL
+   RTS
+.if_end@46:
+   LDA   __local_classify_entity_type__0
+   AND   #$C0
+   CMP   #$C0
+   BNE   .tail@1
+   LDA   __local_classify_entity_type__e
+   CMP   #$1B
+   BCS   .if_end@48
+   LDX   #>S_A_STATUE
+   LDA   #<S_A_STATUE
+   RTS
+.if_end@48:
+   CMP   #$1D
+   BCS   .if_end@49
+.tail@0:
+   LDX   #>S_A_DOOR
+   LDA   #<S_A_DOOR
+   RTS
+.if_end@49:
+   BNE   .if_end@50
+.tail@1:
+   LDX   #>S_AN_ILLUSION
+   LDA   #<S_AN_ILLUSION
+   RTS
+.if_end@50:
+   LDX   #>S_A_WALL
+   LDA   #<S_A_WALL
+   RTS
+
+first_group_member:
+   SUBROUTINE
+
+   LDY   #$02
+   LDA   (CHAR_PTR),Y
+   BNE   .if_end@53
+   LDA   (MOB_PTR),Y
+.if_end@53:
+
+follow_link:
+   SUBROUTINE
+
+   ORA   #$00
+   BNE   .cond_else@51
+   LDY   #$00
+   LDX   #$00
+   BEQ   .cond_end@52
+.cond_else@51:
+   JSR   get_mob_data
+   TAY
+.cond_end@52:
+   STY   MOB_PTR
+   STX   MOB_PTR+1
+   RTS
+
+next_group_member:
+   SUBROUTINE
+
+   LDY   #$02
+   LDA   (MOB_PTR),Y
+   JMP   follow_link
+
+print_member_name:
+   SUBROUTINE
+
+   LDY   #$01
+   LDA   (MOB_PTR),Y
+   TAX
+   DEY
+   LDA   (MOB_PTR),Y
+   JMP   print_bottom_centered
+
+reorder_current_char:
+   SUBROUTINE
+
+   LDA   CURRENT_PLAYER
+   STA   SOURCE_CHAR
+   LDX   ENTITY_PTR+1
+   LDA   ENTITY_PTR
+
 reorder_char:
    SUBROUTINE
 
@@ -851,166 +1068,6 @@ reorder_char:
 .if_end@35:
    RTS
 
-print_entity_name:
-   SUBROUTINE
-
-   STA   __local_print_entity_name__m
-   STX   __local_print_entity_name__1
-   JSR   set_cursor_row21
-   LDY   #$01
-   LDA   (__local_print_entity_name__m),Y
-   TAX
-   DEY
-   LDA   (__local_print_entity_name__m),Y
-   JSR   print_bottom_centered
-   JMP   scroll_status_line
-
-draw_char_at_pos:
-   SUBROUTINE
-
-   STA   __local_draw_char_at_pos__pos
-   JSR   pos_to_colrow
-   STA   FONT_COL
-   STX   FONT_ROW
-   LDA   __local_draw_char_at_pos__pos
-   JSR   find_entity_at_pos
-   JSR   get_entity_fontchar
-   JMP   render_font_char
-
-classify_entity_type:
-   SUBROUTINE
-
-   STA   __local_classify_entity_type__e
-   STX   __local_classify_entity_type__1
-   TXA
-   BNE   .if_end@38
-   ORA   __local_classify_entity_type__e
-   BNE   .cond_else@39
-   LDA   #<S_EMPTY_SPACE
-   LDX   #>S_EMPTY_SPACE
-   RTS
-.cond_else@39:
-   LDA   #<S_A_WALL
-   LDX   #>S_A_WALL
-   RTS
-.if_end@38:
-   LDY   #$01
-   LDA   (__local_classify_entity_type__e),Y
-   BPL   .tail@0
-   CMP   #$C0
-   BCS   .if_end@42
-   LDX   #>S_EMPTY_SPACE
-   LDA   #<S_EMPTY_SPACE
-   RTS
-.if_end@42:
-   CMP   #$D2
-   BCS   .if_end@43
-   LDX   #>S_A_TREASURE_CHEST
-   LDA   #<S_A_TREASURE_CHEST
-   RTS
-.if_end@43:
-   CMP   #$D5
-   BCS   .if_end@44
-   LDX   #>S_SOME_RUNE_WRITING
-   LDA   #<S_SOME_RUNE_WRITING
-   RTS
-.if_end@44:
-   CMP   #$FE
-   BEQ   .if_end@45
-   LDX   #>S_A_TRADING_OUTPOST
-   LDA   #<S_A_TRADING_OUTPOST
-   RTS
-.if_end@45:
-   INY
-   LDA   (__local_classify_entity_type__e),Y
-   STA   __local_classify_entity_type__0
-   AND   #$1F
-   STA   __local_classify_entity_type__e
-   BNE   .if_end@46
-   LDX   #>S_AN_INVISIBLE_WALL
-   LDA   #<S_AN_INVISIBLE_WALL
-   RTS
-.if_end@46:
-   LDA   __local_classify_entity_type__0
-   AND   #$C0
-   CMP   #$C0
-   BNE   .tail@1
-   LDA   __local_classify_entity_type__e
-   CMP   #$1B
-   BCS   .if_end@48
-   LDX   #>S_A_STATUE
-   LDA   #<S_A_STATUE
-   RTS
-.if_end@48:
-   CMP   #$1D
-   BCS   .if_end@49
-.tail@0:
-   LDX   #>S_A_DOOR
-   LDA   #<S_A_DOOR
-   RTS
-.if_end@49:
-   BNE   .if_end@50
-.tail@1:
-   LDX   #>S_AN_ILLUSION
-   LDA   #<S_AN_ILLUSION
-   RTS
-.if_end@50:
-   LDX   #>S_A_WALL
-   LDA   #<S_A_WALL
-   RTS
-
-follow_link:
-   SUBROUTINE
-
-   ORA   #$00
-   BNE   .cond_else@51
-   LDY   #$00
-   LDX   #$00
-   BEQ   .cond_end@52
-.cond_else@51:
-   JSR   get_mob_data
-   TAY
-.cond_end@52:
-   STY   MOB_PTR
-   STX   MOB_PTR+1
-   RTS
-
-first_group_member:
-   SUBROUTINE
-
-   LDY   #$02
-   LDA   (CHAR_PTR),Y
-   BNE   .if_end@53
-   LDA   (MOB_PTR),Y
-.if_end@53:
-   JMP   follow_link
-
-next_group_member:
-   SUBROUTINE
-
-   LDY   #$02
-   LDA   (MOB_PTR),Y
-   JMP   follow_link
-
-print_member_name:
-   SUBROUTINE
-
-   LDY   #$01
-   LDA   (MOB_PTR),Y
-   TAX
-   DEY
-   LDA   (MOB_PTR),Y
-   JMP   print_bottom_centered
-
-reorder_current_char:
-   SUBROUTINE
-
-   LDA   CURRENT_PLAYER
-   STA   SOURCE_CHAR
-   LDX   ENTITY_PTR+1
-   LDA   ENTITY_PTR
-   JMP   reorder_char
-
 set_blink_target:
    SUBROUTINE
 
@@ -1046,84 +1103,6 @@ load_char_to_fa:
    STX   CHAR_PTR+1
    RTS
 
-render_font_char:
-   SUBROUTINE
-
-   JSR   font_pos_to_text_pos
-   JMP   print_fontchar_at_text_pos
-
-print_fontchar_at_text_pos:
-   SUBROUTINE
-
-   LDA   FONT_CHARSET
-   CMP   #$02
-   BNE   .cond_else@56
-   LDA   #$B3
-   BNE   .cond_end@57
-.cond_else@56:
-   LDA   #$B1
-.cond_end@57:
-   STA   s_PRINT_FONT_CHAR+2
-   JMP   render_font_char_direct
-
-render_font_char_direct:
-   SUBROUTINE
-
-   STA   __local_render_font_char_direct__charset_sel
-   LDA   FONT_CHARNUM
-   LDX   #$FF
-   SEC
-.div_loop@2:
-   INX
-   SBC   #$18
-   BCS   .div_loop@2
-   ADC   #$18
-   STA   __local_render_font_char_direct__1
-   LDA   FONT_CHARNUM
-   CMP   #$18
-   BCC   .if_end@58
-   TXA
-   CLC
-   ADC   __local_render_font_char_direct__charset_sel
-   STA   s_PRINT_FONT_CHAR+2
-.if_end@58:
-   LDA   __local_render_font_char_direct__1
-   ASL
-   ASL
-   CLC
-   ADC   #$20
-   STA   __local_render_font_char_direct__0
-   STA   s_PRINT_FONT_CHAR+4
-   CLC
-   ADC   #$01
-   STA   s_PRINT_FONT_CHAR+5
-   LDA   __local_render_font_char_direct__0
-   CLC
-   ADC   #$02
-   STA   s_PRINT_FONT_CHAR+7
-   LDA   __local_render_font_char_direct__0
-   CLC
-   ADC   #$03
-   STA   s_PRINT_FONT_CHAR+8
-   LDX   #>s_PRINT_FONT_CHAR
-   LDA   #<s_PRINT_FONT_CHAR
-   JMP   print_string
-
-draw_blink_char:
-   SUBROUTINE
-
-   LDA   BLINK_COL
-   CMP   #$14
-   BCC   .if_end@59
-   RTS
-.if_end@59:
-   STA   FONT_COL
-   LDA   BLINK_ROW
-   STA   FONT_ROW
-   LDA   BLINK_CHAR
-   STA   FONT_CHARNUM
-   JMP   setup_char_sprite@tail0
-
 draw_blink_alt:
    SUBROUTINE
 
@@ -1140,7 +1119,21 @@ draw_blink_normal:
    SUBROUTINE
 
    JSR   print_ctrl_n
-   JMP   draw_blink_char
+
+draw_blink_char:
+   SUBROUTINE
+
+   LDA   BLINK_COL
+   CMP   #$14
+   BCC   .if_end@59
+   RTS
+.if_end@59:
+   STA   FONT_COL
+   LDA   BLINK_ROW
+   STA   FONT_ROW
+   LDA   BLINK_CHAR
+   STA   FONT_CHARNUM
+   JMP   setup_char_sprite@tail0
 
 font_pos_to_text_pos:
    SUBROUTINE

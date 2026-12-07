@@ -41,11 +41,11 @@ __local_main__7	EQU	$87
 ; call main -> target_not
 ; call main -> target_rem
 ; call main -> target_sub
-; item target_add section=.text local=false zero=false
-; item target_add@run0 section=.text local=true zero=false
+; item target_add section=.text local=false zero=false into=target_add@tail1
 ; item target_add@tail1 section=.text local=true zero=false
-; item target_sub section=.text local=false zero=false
-; item target_sub@tail0 section=.text local=true zero=false
+; item target_add@run0 section=.text local=true zero=false
+; item target_sub section=.text local=false zero=false into=target_sub@tail0
+; item target_sub@tail0 section=.text local=true zero=false into=target_sub@tail0@tail3
 ; item target_sub@tail0@tail3 section=.text local=true zero=false
 ; item target_mult section=.text local=false zero=false
 ; item target_div section=.text local=false zero=false
@@ -53,7 +53,7 @@ __local_main__7	EQU	$87
 ; item target_complement section=.text local=false zero=false
 ; item target_neg section=.text local=false zero=false
 ; item target_not section=.text local=false zero=false
-; item target_eq section=.text local=false zero=false
+; item target_eq section=.text local=false zero=false into=target_eq@tail2
 ; item target_eq@tail2 section=.text local=true zero=false
 ; item target_neq section=.text local=false zero=false
 ; item target_gt section=.text local=false zero=false
@@ -74,7 +74,14 @@ target_add:
    LDY   #$01
    STY   HARGS+20
    DEY
-   JMP   target_add@tail1
+
+target_add@tail1:
+   SUBROUTINE
+
+   STY   HARGS+21
+   STY   HARGS+22
+   STA   HARGS+23
+   RTS
 
 target_add@run0:
    SUBROUTINE
@@ -85,19 +92,10 @@ target_add@run0:
    LDY   #$00
    RTS
 
-target_add@tail1:
-   SUBROUTINE
-
-   STY   HARGS+21
-   STY   HARGS+22
-   STA   HARGS+23
-   RTS
-
 target_sub:
    SUBROUTINE
 
    LDA   #$FE
-   JMP   target_sub@tail0
 
 target_sub@tail0:
    SUBROUTINE
@@ -106,7 +104,6 @@ target_sub@tail0:
    LDA   #$FF
    STA   HARGS+17
    LDY   #$FF
-   JMP   target_sub@tail0@tail3
 
 target_sub@tail0@tail3:
    SUBROUTINE
@@ -177,8 +174,6 @@ target_not:
 
 target_eq:
    SUBROUTINE
-
-   JMP   target_eq@tail2
 
 target_eq@tail2:
    SUBROUTINE

@@ -20,7 +20,7 @@ __local_validate_has_union_array__i_0	EQU	$85
 ; call validate_padded_union_array -> strcmp
 ; item validate_simple section=.text local=false zero=false
 ; item validate_has_union section=.text local=false zero=false
-; item validate_has_union_array section=.text local=false zero=false
+; item validate_has_union_array section=.text local=false zero=false into=validate_has_union_array@tail0
 ; item validate_has_union_array@tail0 section=.text local=true zero=false
 ; item validate_uninitialized section=.text local=false zero=false
 ; item validate_padded_union_array section=.text local=false zero=false
@@ -145,7 +145,6 @@ validate_has_union_array:
    TXA
    RTS
 .if_end@15:
-   JMP   validate_has_union_array@tail0
 
 validate_has_union_array@tail0:
    SUBROUTINE

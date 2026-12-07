@@ -113,6 +113,16 @@ by jumping to the other, keeps its `JMP`. No item moves across an
 assignment inside the section (`. = ...` or `sym = .;`), since an
 assignment marks an address.
 
+Under `-O` the compiler does the same inside each file before the
+link, with each function that ends with a `JMP` to a function of the
+same file and section, so the object holds no `JMP` there either. It
+chooses among several functions that jump to one so as to make as
+many pairs as it can, and otherwise takes the first in the file. Its
+link metadata names each pair, and the linker keeps the two together
+and puts no other function in front of the second. The linker then
+joins the chains of different files, and the functions the compiler
+left out.
+
 In Zork's interpreter (examples/zork) this removes 28
 `JMP`s, 84 bytes. Two of the pairs are functions of different units:
 `print_obj` in `objects.c` falls into `print_zstring` in `zstring.c`,
@@ -121,15 +131,18 @@ in `objects.c` shares with another function and falls into, falls
 into `branch` in `decode.c`.
 
 Moving a function changes its address. For a section whose order
-matters, `(NOREORDER)` after the section's name keeps the order, and
-then only a function already right before the one it jumps to loses
-its `JMP`:
+matters, `(NOREORDER)` after the section's name keeps the order that
+the files give, and then only a function already right before the one
+it jumps to loses its `JMP`.
 
 ```
 .text (NOREORDER) : { *(.text .text.*) } > rom
 ```
 
-`(NOREORDER)` isn't part of GNU ld's script language.
+`(NOREORDER)` isn't part of GNU ld's script language. A file compiled
+with `-O` gives its functions in the order the compiler chose, so a
+function whose place within a file matters, such as the entry of a
+boot sector, goes in a section of its own.
 
 ## What's supported
 

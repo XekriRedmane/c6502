@@ -58,14 +58,14 @@ __local_check_ulong_arr__8	EQU	$A5
 ; call test_local -> check_long_arr
 ; call test_local -> check_uint_arr
 ; call test_local -> check_ulong_arr
-; item check_double_arr section=.text local=false zero=false
+; item check_double_arr section=.text local=false zero=false into=check_double_arr@tail0
 ; item check_double_arr@tail0 section=.text local=true zero=false
 ; item check_uint_arr section=.text local=false zero=false
 ; item check_long_arr section=.text local=false zero=false
 ; item check_ulong_arr section=.text local=false zero=false
 ; item test_global section=.text local=false zero=false
+; item main section=.text local=false zero=false into=test_local
 ; item test_local section=.text local=false zero=false
-; item main section=.text local=false zero=false
 ; item double_arr section=.data local=false zero=false
 ; item uint_arr section=.data local=false zero=false
 ; item long_arr section=.bss local=false zero=true
@@ -215,7 +215,6 @@ check_double_arr:
    LDA   #$03
    RTS
 .if_end@2:
-   JMP   check_double_arr@tail0
 
 check_double_arr@tail0:
    SUBROUTINE
@@ -606,6 +605,18 @@ test_global:
 .if_end@17:
    JMP   check_double_arr@tail0
 
+main:
+   SUBROUTINE
+
+   JSR   test_global
+   STA   __local_main__1
+   STX   __local_main__0
+   ORA   __local_main__0
+   BEQ   .if_end@22
+   LDA   __local_main__1
+   RTS
+.if_end@22:
+
 test_local:
    SUBROUTINE
 
@@ -680,19 +691,6 @@ test_local:
    RTS
 .if_end@21:
    JMP   check_double_arr@tail0
-
-main:
-   SUBROUTINE
-
-   JSR   test_global
-   STA   __local_main__1
-   STX   __local_main__0
-   ORA   __local_main__0
-   BEQ   .if_end@22
-   LDA   __local_main__1
-   RTS
-.if_end@22:
-   JMP   test_local
 
 double_arr:
    DC.L  $00000000

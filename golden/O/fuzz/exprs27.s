@@ -21,10 +21,10 @@ __local_check__7	EQU	$8C
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__10,__local_check__11,__local_check__12 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
-; item check section=.text local=false zero=false
 ; item check@run1 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=check
+; item check section=.text local=false zero=false
 ; item v0 section=.data local=false zero=false
 ; item v2 section=.data local=false zero=false
 ; item v3 section=.data local=false zero=false
@@ -34,6 +34,27 @@ __local_check__7	EQU	$8C
 ; zp v5 size=1 at=auto def=true init=$FF weight=3
 ; runtime hargs_size=32 hargs_need=29
 ; @zp-link-meta-end
+
+check@run1:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   RTS
+
+check@run0:
+   SUBROUTINE
+
+   JSR   check@run1
+   STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
+   RTS
+
+main:
+   SUBROUTINE
 
 check:
    SUBROUTINE
@@ -443,29 +464,6 @@ check:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
-
-check@run1:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   RTS
-
-check@run0:
-   SUBROUTINE
-
-   JSR   check@run1
-   STA   HARGS+13
-   STA   HARGS+14
-   STA   HARGS+15
-   RTS
-
-main:
-   SUBROUTINE
-
-   JMP   check
 
 v0:
    DC.L  $10000000

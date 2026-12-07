@@ -172,7 +172,7 @@ COUT1	EQU	$FDF0
 ; call main -> reset_window
 ; item main section=.text.main local=false zero=false
 ; item instr_restart section=.text local=false zero=false
-; item instr_quit section=.text local=false zero=false
+; item instr_quit section=.text local=false zero=false into=instr_quit@tail0
 ; item instr_quit@tail0 section=.text local=true zero=false
 ; item internal_error section=.text local=false zero=false
 ; item page_tables section=.tables local=false zero=true
@@ -458,7 +458,6 @@ instr_quit:
    STA   __zpabi_print_ascii_string__s_0
    LDA   #>sEndOfSession
    STA   __zpabi_print_ascii_string__s_1
-   JMP   instr_quit@tail0
 
 instr_quit@tail0:
    SUBROUTINE

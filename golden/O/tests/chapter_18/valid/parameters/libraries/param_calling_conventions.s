@@ -307,13 +307,13 @@ __local_pass_small_structs__7	EQU	$BD
 ; call pass_small_structs -> strcmp
 ; call struct_in_mem -> strcmp
 ; call structs_and_scalars -> strcmp
-; item pass_small_structs section=.text local=false zero=false
-; item pass_small_structs@tail5 section=.text local=true zero=false
-; item pass_small_structs@tail4 section=.text local=true zero=false
-; item pass_small_structs@tail3 section=.text local=true zero=false
-; item pass_small_structs@tail2 section=.text local=true zero=false
-; item pass_small_structs@tail1 section=.text local=true zero=false
+; item pass_small_structs section=.text local=false zero=false into=pass_small_structs@tail0
 ; item pass_small_structs@tail0 section=.text local=true zero=false
+; item pass_small_structs@tail1 section=.text local=true zero=false into=pass_small_structs@tail2
+; item pass_small_structs@tail2 section=.text local=true zero=false into=pass_small_structs@tail3
+; item pass_small_structs@tail3 section=.text local=true zero=false into=pass_small_structs@tail4
+; item pass_small_structs@tail4 section=.text local=true zero=false into=pass_small_structs@tail5
+; item pass_small_structs@tail5 section=.text local=true zero=false
 ; item a_bunch_of_arguments section=.text local=false zero=false
 ; item structs_and_scalars section=.text local=false zero=false
 ; item struct_in_mem section=.text local=false zero=false
@@ -567,40 +567,31 @@ pass_small_structs:
 .jcmp_skip@3:
    JMP   pass_small_structs@tail5
 .if_end@13:
-   JMP   pass_small_structs@tail0
-
-pass_small_structs@tail5:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
-
-pass_small_structs@tail4:
-   SUBROUTINE
-
-   JMP   pass_small_structs@tail5
-
-pass_small_structs@tail3:
-   SUBROUTINE
-
-   JMP   pass_small_structs@tail4
-
-pass_small_structs@tail2:
-   SUBROUTINE
-
-   JMP   pass_small_structs@tail3
-
-pass_small_structs@tail1:
-   SUBROUTINE
-
-   JMP   pass_small_structs@tail2
 
 pass_small_structs@tail0:
    SUBROUTINE
 
    LDX   #$00
    LDA   #$01
+   RTS
+
+pass_small_structs@tail1:
+   SUBROUTINE
+
+pass_small_structs@tail2:
+   SUBROUTINE
+
+pass_small_structs@tail3:
+   SUBROUTINE
+
+pass_small_structs@tail4:
+   SUBROUTINE
+
+pass_small_structs@tail5:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
    RTS
 
 a_bunch_of_arguments:

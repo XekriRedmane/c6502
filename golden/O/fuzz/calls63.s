@@ -111,8 +111,8 @@ __local_ssum__s_1	EQU	$0211
 ; call rec -> rec
 ; call sfwd -> ssum
 ; share member=f4:__zpabi_f4__p0_0,__zpabi_f4__p0_1 holder=f2 live=f2:f4 forward=f2>f4 writer=f2
+; item sfwd section=.text local=false zero=false into=ssum
 ; item ssum section=.text local=false zero=false
-; item sfwd section=.text local=false zero=false
 ; item rec section=.text local=false zero=false
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
@@ -130,6 +130,22 @@ __local_ssum__s_1	EQU	$0211
 ; zp g0 size=4 at=auto def=true init=$40,$00,$00,$00 weight=29
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
+
+sfwd:
+   SUBROUTINE
+
+   STA   __local_sfwd__k
+   CLC
+   ADC   g0
+   STA   g0
+   BCC   .carry_inc@1
+   INC   g0+1
+   BNE   .carry_inc@1
+   INC   g0+2
+   BNE   .carry_inc@1
+   INC   g0+3
+.carry_inc@1:
+   LDA   __local_sfwd__k
 
 ssum:
    SUBROUTINE
@@ -177,23 +193,6 @@ ssum:
    LDX   __local_ssum__t_1
    LDA   __local_ssum__t_0
    RTS
-
-sfwd:
-   SUBROUTINE
-
-   STA   __local_sfwd__k
-   CLC
-   ADC   g0
-   STA   g0
-   BCC   .carry_inc@1
-   INC   g0+1
-   BNE   .carry_inc@1
-   INC   g0+2
-   BNE   .carry_inc@1
-   INC   g0+3
-.carry_inc@1:
-   LDA   __local_sfwd__k
-   JMP   ssum
 
 rec:
    SUBROUTINE

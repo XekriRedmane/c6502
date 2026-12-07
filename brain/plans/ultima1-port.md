@@ -330,6 +330,33 @@ never linked together. Open: inline_string_choice.cpp still prices a
 static function's inline strings as a copy of the literal at every
 call, so it can pass over a function that stubs would make worthwhile.
 
+Rest of round 4, merged 7 Dec 2026, all compiler work (table +3.6% at
+c856f57d, 24 units over 5%): byte induction beside the counter (−19),
+join_sink (−165), walking_y and test_before_step (−18), constant
+arguments in the inline cost (−57), the shared read-modify-write index,
+`*p++` through a static, and CSE across stores (−254), y_peephole across
+labels and reroll_copies (−75), round 4's small items (−118), and
+copied_y_index with the narrower offset reassociation (−30). Round 4's
+compiler list is used up; what's left needs the language features
+below or a new analysis.
+
+Open from these: the loop counters left by cause (inner loops using X
+and Y, 20; two `(zp),Y` bases a constant apart, 15; X refused behind a
+Y-pinned index setup, 10); the walking pointer's signed index needs a
+lower bound in value_range, which tracks only upper bounds, and that
+also blocks rank 13 (high bytes of byte differences, 12 sites);
+reversing count-up clearing loops (5 sites); the rerolled pointer form
+never fires because a static isn't proven out of a pointer's reach
+(brain/codebase/pointer-loads.md); kDerefWeight is 8 with no
+derivation (the copy it saves is 10 bytes); the regalloc rule that
+keeps loop values out of Y in functions with address-taken locals
+(stmts seed 94138) may be removable now that pools grow for those
+locals; induction's add_term can step from an SSA copy `t = g` onto
+the global `g` (no miscompile found); a pool that still doesn't fit
+after kPoolRetries throws an InternalError (never hit). RP, returning
+a pointer in zero page from an extern function, needs an opt-in
+attribute.
+
 C side (round 4): out_combat's aim struct at file scope (~20),
 coin_digit's text as inline_string (~5), mi_decode taking the line and
 column (~15), plot_row declared at $26 (~10).

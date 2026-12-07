@@ -8,10 +8,12 @@
 //
 // The stage's driver (src/passes/codegen.cpp) runs the region and
 // enters the functions that `apply_shared_tails` and
-// `apply_outline_runs` make in the symbol table.
+// `apply_outline_runs` make, and the stubs of `apply_string_stubs`, in
+// the symbol table.
 #include "passes/optimized_asm.h"
 
 #include <utility>
+#include <vector>
 
 #include "pass_order.h"
 #include "passes/asm_licm.h"
@@ -31,6 +33,7 @@
 #include "passes/ret_slot_coalescing.h"
 #include "passes/rotate_loop_test.h"
 #include "passes/short_jumps.h"
+#include "passes/string_stubs.h"
 #include "passes/tail_call.h"
 #include "passes/x_save_slot_load.h"
 
@@ -89,17 +92,33 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("nz_returns");
   prog = apply_nz_returns(std::move(prog), nz, args.noreturn);
   prog = apply_tests_after_nz_calls(std::move(prog), ctx);
+  pass_order::ran("string_stubs");
+  std::vector<StringStub> stubs;
+  prog = apply_string_stubs(std::move(prog), args.sections, args.noreturn, &stubs);
+  // A stub returns what its callee returns, so it promises N and Z when
+  // the callee does, and is noreturn when the callee is.
+  NameSet promised = nz;
+  NameSet noreturn = args.noreturn;
+  for (const StringStub& s : stubs) {
+    if (nz.contains(s.callee)) {
+      promised.insert(s.name);
+    }
+    if (args.noreturn.contains(s.callee)) {
+      noreturn.insert(s.name);
+    }
+    out.new_functions.push_back(NewFunction{.name = s.name, .owner = s.owner});
+  }
   pass_order::ran("long_branches");
   prog = expand_long_branches(std::move(prog));
   pass_order::ran("short_jumps");
-  prog = apply_short_jumps(std::move(prog), nz, args.noreturn);
+  prog = apply_short_jumps(std::move(prog), promised, noreturn);
   pass_order::ran("shared_tails");
   prog = apply_shared_tails(std::move(prog), &args.zp_names, args.slot_addrs,
                             &out.new_functions);
   pass_order::ran("outline_runs");
   prog = apply_outline_runs(std::move(prog), &args.zp_names, args.slot_addrs,
                             &out.new_functions);
-  check_nz_returns(prog, nz, args.noreturn);
+  check_nz_returns(prog, promised, noreturn);
   check_inline_string_jumps(prog, args.abi);
   out.prog = std::move(prog);
   return out;

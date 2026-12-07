@@ -58,7 +58,7 @@ bool f0(signed char p0, int p1, int p2, unsigned long p3, const char *ps [[c6502
     return ((((l0) % ((g0) | 1))) >= (((p0) - (l1))));
 }
 int main(void) {
-    long r = (long)f0(293, 195, 161, 294, "A");
+    long r = (long)f0(293, 195, 161, 294, "HELLO");
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

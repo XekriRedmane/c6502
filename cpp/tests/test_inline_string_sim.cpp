@@ -245,6 +245,65 @@ TEST_CASE("inline_string sim: a static function -O chooses runs as it did") {
              expected);
 }
 
+TEST_CASE("inline_string sim: calls through a shared stub keep their arguments and results") {
+  const std::string src = R"c(#include <stdint.h>
+#include <stdbool.h>
+uint8_t out[16];
+uint8_t n;
+void put(uint8_t c) { out[n++] = c; }
+[[c6502::return_bool_in_carry]] bool has_q(const char *s [[c6502::inline_string]]) {
+    while (*s) if (*s++ == 'Q') return true;
+    return false;
+}
+uint8_t first(const char *s [[c6502::inline_string]]) { return (uint8_t)s[0] - 'A'; }
+uint8_t mix(uint8_t a, uint8_t b, const char *s [[c6502::inline_string]], uint8_t y) {
+    put(a);
+    put(b);
+    put(y);
+    return (uint8_t)(s[1] + a);
+}
+uint32_t total(const char *s [[c6502::inline_string]]) {
+    uint32_t t = 0;
+    while (*s) t = t * 7 + (uint8_t)*s++;
+    return t;
+}
+bool tail_q(void) { put(1); return has_q("QUERY"); }
+uint8_t tail_first(void) { put(2); return first("ABCDE"); }
+int main(void) {
+    int r = 0;
+    if (has_q("QUERY")) r += 1;
+    if (has_q("QUERY")) r += 2;
+    if (tail_q()) r += 4;
+    if (first("ABCDE") == 0) r += 8;
+    if (first("ABCDE")) r += 100;
+    if (tail_first() == 0) r += 16;
+    uint8_t m = mix(3, 4, "HELLO", 5);
+    m += mix(6, 7, "HELLO", 8);
+    uint32_t t = total("LONGER");
+    t += total("LONGER");
+    int sum = 0;
+    for (uint8_t i = 0; i < n; i++) sum = sum * 3 + out[i];
+    return (sum & 0x0FFF) + r + m + (int)(t & 0xFF);
+}
+)c";
+  // Each literal goes to its function from three calls, or two of a
+  // longer literal, which pays for a stub.
+  const std::string text = codegen(src, true);
+  for (const char* stub : {"has_q@str0", "first@str0", "mix@str0", "total@str0"}) {
+    CHECK_MESSAGE(contains(text, std::string(stub) + ":"), stub);
+  }
+  const int expected = [] {
+    int sum = 0;
+    for (const int b : {1, 2, 3, 4, 5, 6, 7, 8}) sum = sum * 3 + b;
+    std::uint32_t t = 0;
+    for (const char c : std::string("LONGER")) t = t * 7 + static_cast<std::uint8_t>(c);
+    t += t;
+    const int m = ('E' + 3 + 'E' + 6) & 0xFF;
+    return (sum & 0x0FFF) + 31 + m + static_cast<int>(t & 0xFF);
+  }();
+  check_runs(src, expected);
+}
+
 TEST_CASE("inline_string sim: units that disagree on the attribute don't link") {
   const TempDir tmp;
   REQUIRE(compile_object("void say(const char *s [[c6502::inline_string]]) { (void)*s; }\n",

@@ -367,8 +367,10 @@ JSR", traces a call byte by byte.
   of the literal. The other arguments have no such licence. An array
   is an object whose address a program may compare or keep, a compound
   literal's object can be written when it isn't const, and either one
-  may hold no NUL or more than one. The bytes of a call's literal are
-  its own, so a literal passed at two calls is in the program twice.
+  may hold no NUL or more than one. Each call carries its own copy of
+  its literal, except where `-O` shares one copy among calls that pass
+  the same literal to the same function (see "A literal passed at
+  several calls" below).
 - **The one exception to the literal** is the calling function's own
   inline-string parameter, passed on as its last action, as `msg_at`
   passes `text`. The call has to be `return g(..., text, ...);`, a call
@@ -493,9 +495,10 @@ Each call saves the bytes that would load the literal's address, 4 for
 a pointer that arrives in A and X and 8 for one in zero-page bytes. A
 call that would otherwise end its function as a `JMP` saves 1 byte
 less, since it becomes a `JSR` and an `RTS`. The literal's bytes are
-the same in both conventions, unless the same text is passed at
-several calls, which a pointer convention can pass as one array. The
-function spends 3 bytes on
+the same in both conventions when each literal is passed once. A
+literal passed at several calls is in the program once in a pointer
+convention, and once per call here, unless `-O` shares it through a
+stub, as the next section describes. The function spends 3 bytes on
 the `JSR inline_str_arg` when it reads the string, and 3 on a
 `JSR inline_str_ret` before each return that doesn't pass the string
 on. The two helpers take 16 and
@@ -509,14 +512,85 @@ page, since it reads the string a second time to find the end. For
 `msg_print`, which spends hundreds of cycles drawing each character,
 that is a few percent.
 
+#### A literal passed at several calls
+
+With `-O`, the calls in a source file that pass the same literal to
+the same function share one copy of it. The compiler puts the call and
+the string in a subroutine of their own, a *stub*, as hand-written
+6502 code does, and each of those calls calls the stub instead.
+
+```c
+void miss(void) { msg_print("MISSED!"); }
+void swing(uint8_t hit) {
+    if (hit) msg_print("HIT!"); else msg_print("MISSED!");
+    putch('.');
+}
+```
+
+```
+miss:
+   JMP   msg_print@str0
+
+msg_print@str0:
+   JSR   msg_print
+   DC.B  $4D, $49, $53, $53, $45, $44, $21, $00
+   RTS
+
+swing:
+   ORA   #$00
+   BEQ   .if_else@1
+   JSR   msg_print
+   DC.B  $48, $49, $54, $21, $00
+   JMP   .if_end@0
+.if_else@1:
+   JSR   msg_print@str0
+.if_end@0:
+   LDA   #$2E
+   JMP   putch
+```
+
+`"HIT!"` is passed at one call only, so that call keeps its copy.
+`msg_print` reads the string after the stub's `JSR`, the way it reads
+one after any caller's, and returns past it to the stub's `RTS`, which
+returns to the caller. A call that would end its function with a `JSR`
+and an `RTS` becomes a `JMP` to the stub, as in `miss`, and the stub's
+`RTS` then returns to that function's caller. A stub of a `[[noreturn]]`
+function ends with the string, since nothing returns to it.
+
+`JSR`, `JMP`, and `RTS` change no register and no flag. The other
+arguments, which the caller puts in A, X, Y, and zero page before the
+call, reach the function as they would without the stub, and the
+result comes back in A, X, `HARGS`, the carry, or N and Z as it would.
+
+- **What's shared.** The calls of one stub pass the same bytes to the
+  same function, from functions in the same section. A function in a
+  section of its own, which a linker script may place apart or load at
+  another time, keeps the copies of its calls, or gets stubs of its own
+  in its section.
+- **When.** A literal of S bytes, its NUL included, takes 3 + S bytes
+  at each call. A stub takes 4 + S bytes, or 3 + S with no `RTS`, and
+  each call that uses it 3, one fewer where a `JMP` takes the place of
+  a `JSR` and an `RTS`. The compiler makes a stub only when that's
+  fewer bytes, which takes a literal of 4 characters or more passed at
+  two calls, 2 or more at three calls, 1 or more at four, and the empty
+  string at six.
+- **The cost.** A call through a stub takes 12 more cycles, for the
+  stub's `JSR` and `RTS`, and a `JMP` to a stub takes 3 more, against
+  the 97 cycles or more that the helpers already take at each call of
+  a function that reads its string. While the function runs, the
+  stub's return address takes 2 more bytes of the hardware stack.
+- **Turning it off.** No attribute or option turns the sharing off
+  under `-O`. Without `-O` no stub is made.
+
 #### When not to use it
 
 - When the string comes from a variable, a table, or a computation at
   any call. Such a call is an error.
 - When the function is called in a loop where cycles matter more than
   bytes, since every call pays roughly 100 cycles and 12 for each byte.
-- When the same literal is passed at many calls. Each call holds its
-  own copy, where a pointer convention holds one.
+- When the same literal is passed at many calls that `-O` can't share,
+  such as calls from functions in different sections. Each such call
+  holds its own copy, where a pointer convention holds one.
 - When the function changes the parameter and also passes it on,
   which the rules above forbid.
 

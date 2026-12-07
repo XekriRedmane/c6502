@@ -32,7 +32,7 @@ static signed char f2(register signed char p0, register unsigned char p1, long p
     int l0 = 7;
     signed char l1 = (((~p0)) | (((p0) == (g1))));
     l0 += py + (((32767) | (p1)));
-    l0 ^= f4(g1, g2, l1, ((p1) * (p0)), ((long)(l0)), "HELLO");
+    l0 ^= f4(g1, g2, l1, ((p1) * (p0)), ((long)(l0)), "\xC1\xFF");
     g0 += l0;
     l1 += rec(3, (int)(((l0) / ((p0) | 1))));
     return ((255) >= (l0));

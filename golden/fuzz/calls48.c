@@ -42,7 +42,7 @@ unsigned long f2(unsigned char p0, unsigned char py) {
     long l3 = ((((long)(g0))) <= (((p0) ^ (g0))));
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((l2) / ((ry) | 1)));
-    l1 += ssum("\x7F\x05x", (unsigned char)(((l3) & (0)))) ^ sfwd((unsigned char)(l2), "");
+    l1 += ssum("\x7F\x05x", (unsigned char)(((l3) & (0)))) ^ sfwd((unsigned char)(l2), "A");
     l0 ^= f4(((ry) >> ((p0) & 7)), ((3) << ((l2) & 7)));
     return l0;
 }
@@ -59,7 +59,7 @@ static union u2 f0(unsigned long p0, unsigned char py) {
     long l0 = ((p0) >= (100));
     long l1 = 7;
     l0 += py + (((0) | (p0)));
-    l0 += ssum("\x7F\x05x", (unsigned char)(1000)) ^ sfwd((unsigned char)(l1), "ab cd ef gh");
+    l0 += ssum("A", (unsigned char)(1000)) ^ sfwd((unsigned char)(l1), "A");
     int box3 = (int)(l0);
     l0 ^= (f3(l0, ((long)(g0)), ((l0) > (l0)), l1, &box3, (~g0), "A")).a;
     l0 += box3;

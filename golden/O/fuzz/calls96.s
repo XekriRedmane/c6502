@@ -121,7 +121,7 @@ f3:
    STA   __zpabi_f4__p1_1
    LDA   #$01
    JSR   f4
-   DC.B  $7F, $05, $78, $00
+   DC.B  $C1, $FF, $00
    SEC
    RTS
 
@@ -383,7 +383,7 @@ f0:
    LDX   #$00
    LDA   #$01
    JSR   f2
-   DC.B  $00
+   DC.B  $C1, $FF, $00
    LDA   #$00
    ROL
    STA   __local_f0__compound_literal_2

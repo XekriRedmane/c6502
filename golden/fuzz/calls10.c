@@ -33,7 +33,7 @@ bool f1(const char *ps [[c6502::inline_string]], int * pp) {
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((100) == (ry)));
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
-    l2 += ssum("", (unsigned char)(((l3) > (l0)))) ^ sfwd((unsigned char)(((l3) && (l2))), "A");
+    l2 += ssum("HELLO", (unsigned char)(((l3) > (l0)))) ^ sfwd((unsigned char)(((l3) && (l2))), "HELLO");
     struct s1 t0 = f2();
     l3 ^= ((long)t0.a);
     return ((((signed char)((*pp)))) || (((l1) - (g1))));
@@ -43,7 +43,7 @@ static union u2 f0(const char *ps [[c6502::inline_string]], signed char p0) {
     l0 ^= (f2()).a;
     g0 += l0;
     int box1 = (int)(l0);
-    for (int it = 0; it < 3; it++) l0 += (f1("\x7F\x05x", &box1)) + it;
+    for (int it = 0; it < 3; it++) l0 += (f1("HELLO", &box1)) + it;
     l0 += box1;
     g1 += l0;
     union u2 r;

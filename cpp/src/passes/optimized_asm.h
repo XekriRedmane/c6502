@@ -8,6 +8,7 @@
 
 #include "asm_ast.h"
 #include "passes/asm_context.h"
+#include "passes/sections.h"
 #include "passes/shared_tails.h"
 #include "passes/slot_coalescing.h"
 
@@ -32,6 +33,8 @@ struct RegionArgs {
   // `apply_outline_runs`.
   NameSet zp_names;
   std::set<asdl::Int> slot_addrs;
+  // The section of each function, for `apply_string_stubs`.
+  SectionInfos sections;
 };
 
 // What the region returns besides the program.
@@ -40,9 +43,9 @@ struct RegionResult {
   // The slots `apply_slot_coalescing` made each function write, which
   // codegen.cpp adds to the link metadata.
   WrittenSlots coalesced_params;
-  // The functions `apply_shared_tails` and `apply_outline_runs` made,
-  // in the order they made them, each with the function whose symbol
-  // codegen.cpp copies for it.
+  // The functions `apply_string_stubs`, `apply_shared_tails`, and
+  // `apply_outline_runs` made, in the order they made them, each with
+  // the function whose symbol codegen.cpp copies for it.
   std::vector<NewFunction> new_functions;
 };
 

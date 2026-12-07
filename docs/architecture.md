@@ -246,6 +246,7 @@ have, usually `@`, so they never collide with the program's names.
 | `__zpabi_fn__param` | `__zpabi_lt__b_0` | `cpp/src/passes/abi_selection.cpp`, a zp_abi parameter's slot, with `_k` for byte `k` of a wider one |
 | `__local_fn__var` | `__local_sum__total` | `cpp/src/passes/zp_slot_naming.cpp`, a byte of a function's private pool, `__local_fn__N` for a temporary. `cpp/src/passes/address_taken_zp.cpp` adds `@2`, `@3`, and so on to an address-taken local whose name an earlier one has, such as a second compound literal. |
 | `fn@ret`, `fn@tailN`, `fn@runN` | `sum@run0` | `return_in_zero_page.cpp`, `shared_tails.cpp`, and `outline_runs.cpp` in `cpp/src/passes/` |
+| `fn@strN` | `say@str0` | `cpp/src/passes/string_stubs.cpp`, a stub that calls `fn` with an inline string |
 
 Labels that start with `.` are local to the function's `SUBROUTINE`
 in dasm, so two functions can use the same one.

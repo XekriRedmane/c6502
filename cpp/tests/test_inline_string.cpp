@@ -2,6 +2,7 @@
 // errors of each rule on the parameter, the argument, and the function,
 // and the code of the caller and the callee under -O and without it.
 // test_inline_string_sim.cpp runs the programs.
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -395,4 +396,63 @@ TEST_CASE("inline_string: -O counts the helpers as linked only when a function i
       "    }\n"
       "}\n"
       "int main(void) {\n" + calls + "    spin(\"P\", 0);\n    return out[1];\n}\n")));
+}
+
+TEST_CASE("inline_string: -O shares a literal passed at several calls through a stub") {
+  const std::string text = compiled(kSay +
+                                    "void at(unsigned char c, unsigned char r, const char *s [[c6502::inline_string]]) {\n"
+                                    "    out[14] = c; out[15] = r; say(s);\n"
+                                    "}\n"
+                                    "void two(void) { say(\"MISS\"); out[1] = 2; say(\"MISS\"); }\n"
+                                    "void last(void) { out[2] = 3; say(\"MISS\"); }\n"
+                                    "int main(void) {\n"
+                                    "    two(); last();\n"
+                                    "    at(1, 2, \"MISS\"); at(3, 4, \"MISS\");\n"
+                                    "    say(\"AB\"); n++; say(\"AB\");\n"
+                                    "    return n;\n"
+                                    "}\n");
+  // The stub holds the call and the string once, and returns to the
+  // caller of the stub.
+  CHECK(suite::function_body(text, "say@str0") ==
+        std::vector<std::string>{"JSR say", "DC.B $4D, $49, $53, $53, $00", "RTS"});
+  const auto two = suite::function_body(text, "two");
+  CHECK(std::count(two.begin(), two.end(), "JSR say@str0") == 1);
+  CHECK(two.back() == "JMP say@str0");
+  CHECK_FALSE(has_line(two, "DC.B $4D, $49, $53, $53, $00"));
+  // A call that ends its function becomes a JMP, which returns to that
+  // function's caller.
+  CHECK(suite::function_body(text, "last").back() == "JMP say@str0");
+  // `at` takes A and X, which the stub passes on untouched, and a stub
+  // of its own, since its callee differs.
+  CHECK(suite::function_body(text, "at@str0") ==
+        std::vector<std::string>{"JSR at", "DC.B $4D, $49, $53, $53, $00", "RTS"});
+  const auto main_body = suite::function_body(text, "main");
+  CHECK(has_line(main_body, "LDX #$02"));
+  CHECK(std::count(main_body.begin(), main_body.end(), "JSR at@str0") == 2);
+  // Two copies of a 3-byte literal take 12 bytes, and a stub would take
+  // 13, so they stay after their calls.
+  CHECK(std::count(main_body.begin(), main_body.end(), "DC.B $41, $42, $00") == 2);
+  CHECK_FALSE(suite::contains(text, "say@str1"));
+}
+
+TEST_CASE("inline_string: a stub of a noreturn function ends with its string") {
+  const std::string text = compiled("unsigned char g;\n"
+                                    "[[noreturn]] void die(const char *s [[c6502::inline_string]]) {\n"
+                                    "    g = *s;\n"
+                                    "    for (;;) {}\n"
+                                    "}\n"
+                                    "void a(void) { if (g == 1) die(\"FAIL\"); g = 2; }\n"
+                                    "void b(void) { if (g == 3) die(\"FAIL\"); g = 4; }\n"
+                                    "int main(void) { a(); b(); return g; }\n");
+  CHECK(suite::function_body(text, "die@str0") ==
+        std::vector<std::string>{"JSR die", "DC.B $46, $41, $49, $4C, $00"});
+}
+
+TEST_CASE("inline_string: calls from functions in different sections don't share a stub") {
+  const std::string text = compiled(kSay +
+                                    "[[c6502::section(\".boot\")]] void boot(void) { say(\"MISS\"); }\n"
+                                    "int main(void) { boot(); say(\"MISS\"); return n; }\n");
+  CHECK_FALSE(suite::contains(text, "say@str"));
+  CHECK(has_line(suite::function_body(text, "boot"), "DC.B $4D, $49, $53, $53, $00"));
+  CHECK(has_line(suite::function_body(text, "main"), "DC.B $4D, $49, $53, $53, $00"));
 }

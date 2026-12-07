@@ -299,6 +299,18 @@ GeneratedProgram make_program(Int seed) {
   py_random::Random irng(seed * 67867967 + 13);
   Generator igen(irng, types);
   const bool use_string_fns = irng.random() < 0.3;
+  // In some seeds one literal goes to most of the calls, so that a unit
+  // passes it at several calls of one function, which -O shares through
+  // a stub. Those choices come from `rrng`, so `irng`'s draws stay where
+  // they were.
+  py_random::Random rrng(seed * 49979687 + 29);
+  const bool repeat = rrng.random() < 0.4;
+  const std::string repeated = rrng.choice(kStrings);
+  auto literal = [&]() {
+    std::string s = irng.choice(kStrings);
+    if (repeat && rrng.random() < 0.7) s = repeated;
+    return s;
+  };
   std::set<int> with_string;
   for (int i = 0; i < n; ++i) {
     if (reg_ok(i) && !pointer_called(i) && irng.random() < 0.3) {
@@ -362,9 +374,9 @@ GeneratedProgram make_program(Int seed) {
       body.push_back("    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;");
     }
     if (use_string_fns && irng.random() < 0.4) {
-      body.push_back("    " + irng.choice(locals_of(vars)) + " += ssum(" + irng.choice(kStrings) +
+      body.push_back("    " + irng.choice(locals_of(vars)) + " += ssum(" + literal() +
                      ", (unsigned char)(" + igen.expr(vars, 1) + ")) ^ sfwd((unsigned char)(" +
-                     igen.expr(vars, 1) + "), " + irng.choice(kStrings) + ");");
+                     igen.expr(vars, 1) + "), " + literal() + ");");
     }
     for (int j : calls[i]) {
       const std::string fj = "f" + std::to_string(j);
@@ -375,7 +387,7 @@ GeneratedProgram make_program(Int seed) {
       std::vector<std::string> args;
       for (const Param& p : cparams) {
         args.push_back(p.type == kPointer  ? "&" + box
-                       : p.type == kString ? irng.choice(kStrings)
+                       : p.type == kString ? literal()
                        : p.name == "py"    ? ygen.expr(vars, 1)
                                            : gen.expr(vars, 1));
       }
@@ -458,7 +470,7 @@ GeneratedProgram make_program(Int seed) {
       pre.push_back("    int mbox = 5;");
       margs.push_back("&mbox");
     } else if (p.type == kString) {
-      margs.push_back(irng.choice(kStrings));
+      margs.push_back(literal());
     } else if (p.name == "py") {
       margs.push_back(decimal(yrng.randint(0, 300)));
     } else {

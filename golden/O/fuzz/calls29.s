@@ -140,13 +140,13 @@ f2:
    INY
    LDA   (FP),Y
    JSR   ssum
-   DC.B  $7F, $05, $78, $00
+   DC.B  $00
    SEC
    LDA   #$00
    SBC   g1
    STA   __local_f2__0
    JSR   sfwd
-   DC.B  $41, $00
+   DC.B  $00
    LDA   g0
    STA   __local_f2__3
    LDA   g0+1
@@ -294,10 +294,10 @@ f0:
    ROL
    STA   $80
    JSR   ssum
-   DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   DC.B  $00
    LDA   $C0
    JSR   sfwd
-   DC.B  $48, $45, $4C, $4C, $4F, $00
+   DC.B  $00
    LDA   #<f2
    STA   $84
    LDA   #>f2

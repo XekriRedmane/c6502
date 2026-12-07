@@ -160,8 +160,7 @@ f1:
    STX   __local_f1__it_0
    STY   __local_f1__p1
    LDA   __zpabi_f1__p2_0
-   SEC
-   SBC   __zpabi_f1__p2_0
+   CMP   __zpabi_f1__p2_0
    LDA   __zpabi_f1__p2_1
    SBC   __zpabi_f1__p2_1
    LDA   #$00
@@ -189,8 +188,7 @@ f1:
    STY   __local_f1__it_1
 .loop@0_start:
    LDA   __local_f1__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f1__it_1
    SBC   #$00
    BVC   .jcmp_novf@11
@@ -272,8 +270,7 @@ f0:
    STY   __local_f0__it_1
 .loop@1_start:
    LDA   __local_f0__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
    BVC   .jcmp_novf@15

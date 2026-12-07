@@ -54,8 +54,7 @@ check:
 .sx_done@1:
    STA   __local_check__fail_1
    LDA   __zpabi_check__v4
-   SEC
-   SBC   __zpabi_check__v2_0
+   CMP   __zpabi_check__v2_0
    LDA   __local_check__fail_1
    SBC   __zpabi_check__v2_1
    BVC   .cmp_novf@2

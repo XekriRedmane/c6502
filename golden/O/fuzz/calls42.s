@@ -294,8 +294,7 @@ f0:
    STA   (FP),Y
 
    LDA   g0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g0+1
    SBC   g0+1
    LDA   g0+2

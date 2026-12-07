@@ -28,8 +28,7 @@ target:
    STY   __local_target__counter_1
 .loop@0_start:
    LDA   __local_target__counter_0
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    LDA   __local_target__counter_1
    SBC   #$00
    BVC   .jcmp_novf@0
@@ -54,8 +53,7 @@ target:
    STA   i+1
 .if_end@0:
    LDA   #$14
-   SEC
-   SBC   __local_target__counter_0
+   CMP   __local_target__counter_0
    LDA   #$00
    SBC   __local_target__counter_1
    BVC   .jcmp_novf@1

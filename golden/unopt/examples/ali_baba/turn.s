@@ -2113,8 +2113,7 @@ turn_dispatch:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2299,8 +2298,7 @@ game_turn_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2488,8 +2486,7 @@ game_turn_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2586,8 +2583,7 @@ game_turn_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3023,9 +3019,8 @@ move_loop:
    INY
    STA   (FP),Y
    LDA   #$05
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -3275,8 +3270,7 @@ move_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3388,9 +3382,8 @@ move_loop:
    INY
    STA   (FP),Y
    LDA   #$01
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -3842,8 +3835,7 @@ move_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$C0
+   CMP   #$C0
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3910,8 +3902,7 @@ move_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$D2
+   CMP   #$D2
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3978,8 +3969,7 @@ move_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$D5
+   CMP   #$D5
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4045,9 +4035,8 @@ move_loop:
    INY
    STA   (FP),Y
    LDA   #$DA
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

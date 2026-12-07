@@ -327,9 +327,8 @@ f1:
    STA   $81
    STA   $80
    LDA   $C3
-   SEC
    LDY   #$0F
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   $C2
    INY
    SBC   (FP),Y
@@ -674,8 +673,7 @@ f0:
    LDA   HARGS+11
    STA   $80
    LDA   $C2
-   SEC
-   SBC   $83
+   CMP   $83
    LDA   #$00
    SBC   $82
    LDA   $C1
@@ -716,9 +714,8 @@ f0:
    STA   $C9
    STA   $C8
    LDA   g0
-   SEC
    LDY   #$10
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   g0+1
    SBC   #$00
    BVC   .jcmp_novf@18

@@ -58,8 +58,7 @@ check:
    STA   __local_check__2
    LDA   __zpabi_check__v3_0
    EOR   #$7F
-   SEC
-   SBC   #$45
+   CMP   #$45
    LDA   __zpabi_check__v3_1
    SBC   #$00
    LDA   __zpabi_check__v3_2
@@ -72,8 +71,7 @@ check:
    ASL
    LDA   #$00
    ROL
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   #$00
    SBC   __local_check__2
    BVC   .cmp_novf@3
@@ -136,8 +134,7 @@ check:
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4
-   SEC
-   SBC   #$07
+   CMP   #$07
    LDA   HARGS+5
    SBC   #$00
    BVC   .cmp_novf@6
@@ -147,8 +144,7 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   #$00
    SBC   #$00
    BVC   .jcmp_novf@7

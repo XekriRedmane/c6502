@@ -34,8 +34,7 @@ target:
    ADC   #$00
    STA   __local_target__x_1
    LDA   #$46
-   SEC
-   SBC   __local_target__y_0
+   CMP   __local_target__y_0
    LDA   #$00
    SBC   __local_target__y_1
    BVC   .jcmp_novf@0
@@ -60,8 +59,7 @@ target:
    BCC   .carry_inc@0
    INC   __local_target__y_1
 .carry_inc@0:
-   SEC
-   SBC   #$5A
+   CMP   #$5A
    LDA   __local_target__y_1
    SBC   #$00
    BVC   .jcmp_novf@1

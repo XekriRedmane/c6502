@@ -324,8 +324,7 @@ f3:
    BNE   .shift_loop@8
 .shift_done@9:
    LDA   __local_f3__3
-   SEC
-   SBC   __local_f3__0
+   CMP   __local_f3__0
    LDA   __local_f3__2
    SBC   __local_f3__1
    BVC   .cmp_novf@10

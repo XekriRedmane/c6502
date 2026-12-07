@@ -279,8 +279,7 @@ f1:
    EOR   __zpabi_f1__p0_3
    STA   __local_f1__0
    LDA   __local_f1__2
-   SEC
-   SBC   __zpabi_f1__p2_0
+   CMP   __zpabi_f1__p2_0
    LDA   __local_f1__r
    SBC   __zpabi_f1__p2_1
    LDA   __local_f1__1
@@ -291,8 +290,7 @@ f1:
    ROL
    STA   __local_f1__r
    LDA   #$01
-   SEC
-   SBC   __zpabi_f1__p1_0
+   CMP   __zpabi_f1__p1_0
    LDA   #$00
    SBC   __zpabi_f1__p1_1
    LDA   #$00
@@ -347,9 +345,7 @@ f0:
    LDA   __local_f0__1
    DEY
    STA   (__zpabi_f0__pp_0),Y
-   TXA
-   SEC
-   SBC   g1
+   CPX   g1
    LDA   #$00
    SBC   g1+1
    LDA   #$00
@@ -386,8 +382,7 @@ f0:
    AND   g2+1
    STA   __local_f0__0
    LDA   __local_f0__p0
-   SEC
-   SBC   __local_f0__1
+   CMP   __local_f0__1
    LDA   __local_f0__4
    SBC   __local_f0__0
    BVC   .cmp_novf@3

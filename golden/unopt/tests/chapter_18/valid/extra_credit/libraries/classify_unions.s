@@ -6080,8 +6080,7 @@ test_has_nine_byte_struct:
 .loop@0_start:
    LDY   #$30
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -6823,8 +6822,7 @@ test_has_other_unions:
 .loop@1_start:
    LDY   #$19
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00

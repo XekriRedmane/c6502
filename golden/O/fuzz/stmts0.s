@@ -340,8 +340,7 @@ main:
    JMP   .if_end@4
 .if_else@5:
    LDA   __local_main__l17
-   SEC
-   SBC   gs6+2
+   CMP   gs6+2
    LDA   __local_main__l17+1
    SBC   #$00
    LDA   __local_main__l17+2

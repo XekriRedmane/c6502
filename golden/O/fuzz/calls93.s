@@ -557,8 +557,7 @@ f3:
    STA   $83
    STA   $82
    LDA   g0
-   SEC
-   SBC   $85
+   CMP   $85
    LDA   g0+1
    SBC   $84
    LDA   g0+2
@@ -740,8 +739,7 @@ f3:
    STY   $C0
 .loop@1_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@18
@@ -922,8 +920,7 @@ f3:
    SBC   $82
    STA   $82
    LDA   $85
-   SEC
-   SBC   $89
+   CMP   $89
    LDA   $84
    SBC   $88
    LDA   $83
@@ -1062,8 +1059,7 @@ f2:
    STY   $C0
 .loop@2_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@33
@@ -1127,8 +1123,7 @@ f2:
    LDY   #$0A
    LDA   (FP),Y
    EOR   (FP),Y
-   SEC
-   SBC   #$17
+   CMP   #$17
    LDA   #$00
    SBC   #$FC
    BVC   .cmp_novf@36
@@ -1233,8 +1228,7 @@ f1:
    STA   (FP),Y
 
    LDA   #$64
-   SEC
-   SBC   g2
+   CMP   g2
    LDA   #$00
    SBC   g2+1
    BVC   .cmp_novf@39
@@ -1286,8 +1280,7 @@ f1:
    STY   $C0
 .loop@3_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@42

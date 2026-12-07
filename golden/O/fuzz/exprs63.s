@@ -139,8 +139,7 @@ check:
    EOR   v4+3
    STA   __local_check__fail_1
    LDA   HARGS+8
-   SEC
-   SBC   __local_check__r_2
+   CMP   __local_check__r_2
    LDA   HARGS+9
    SBC   __local_check__r_3
    LDA   HARGS+10
@@ -293,8 +292,7 @@ check:
    AND   #$7F
    STA   __local_check__r_3
    LDA   __local_check__2
-   SEC
-   SBC   __local_check__9
+   CMP   __local_check__9
    LDA   __local_check__1
    SBC   __local_check__8
    LDA   __local_check__0
@@ -337,8 +335,7 @@ check:
    STA   __local_check__r_2
    STA   __local_check__r_3
    LDA   __local_check__r_1
-   SEC
-   SBC   v3
+   CMP   v3
    LDA   __local_check__r_0
    SBC   v3+1
    LDA   __local_check__r_2

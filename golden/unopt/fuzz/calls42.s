@@ -26,10 +26,8 @@ rec:
    STA   FP+1
 
    LDA   #$00
-   SEC
    INY
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@0
@@ -479,8 +477,7 @@ f2:
    INY
    STA   (FP),Y
    LDA   g0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g0+1
    SBC   g0+1
    LDA   g0+2
@@ -1757,8 +1754,7 @@ f0:
    STA   FP+1
 
    LDA   g0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g0+1
    SBC   g0+1
    LDA   g0+2

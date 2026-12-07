@@ -63,8 +63,7 @@ check:
    ADC   v2+1
    STA   __local_check__0
    LDA   __local_check__1
-   SEC
-   SBC   v0
+   CMP   v0
    LDA   __local_check__0
    SBC   #$00
    BVC   .cmp_novf@2
@@ -203,8 +202,7 @@ check:
    AND   #$01
    STA   __local_check__0
    LDA   v2
-   SEC
-   SBC   __local_check__9
+   CMP   __local_check__9
    LDA   v2+1
    SBC   __local_check__8
    LDA   __local_check__2
@@ -236,8 +234,7 @@ check:
    AND   #$01
    STA   __local_check__0
    LDA   __local_check__4
-   SEC
-   SBC   v4
+   CMP   v4
    LDA   __local_check__3
    SBC   v4+1
    LDA   __local_check__2

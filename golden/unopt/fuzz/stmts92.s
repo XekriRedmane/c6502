@@ -1143,8 +1143,7 @@ f6:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1355,8 +1354,7 @@ f6:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3389,12 +3387,9 @@ main:
    STA   (FP),Y
    LDY   #$AF
    LDA   (FP),Y
-   SEC
    LDY   #$B1
-   SBC   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$B2
+   CMP   (FP),Y
+   INY
    SBC   (FP),Y
    LDA   #$00
    ROL

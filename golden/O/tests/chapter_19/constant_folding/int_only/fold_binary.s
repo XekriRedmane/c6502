@@ -228,9 +228,7 @@ target_ge_true:
 target_ge_false:
    SUBROUTINE
 
-   LDA   #$63
    SEC
-   SBC   #$40
    LDA   #$08
    SBC   #$E2
    LDA   #$00

@@ -144,8 +144,7 @@ f5:
    INY
    STA   (__local_f5__pp),Y
    LDA   #$01
-   SEC
-   SBC   __zpabi_f5__p1_0
+   CMP   __zpabi_f5__p1_0
    LDA   #$00
    SBC   __zpabi_f5__p1_1
    BVC   .cmp_novf@0
@@ -229,8 +228,7 @@ f4:
    STY   __local_f4__it_1
 .loop@0_start:
    LDA   __local_f4__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f4__it_1
    SBC   #$00
    BVC   .jcmp_novf@9
@@ -328,8 +326,7 @@ f3:
    STA   __zpabi_f5__p1_0
    STA   __local_f3__0
    LDA   g1
-   SEC
-   SBC   g2
+   CMP   g2
    LDA   __zpabi_f5__p0_1
    SBC   g2+1
    LDA   __zpabi_f5__p1_0
@@ -450,8 +447,7 @@ f2:
    STA   __local_f2__q
    STX   __local_f2__ps_1
    LDA   g0
-   SEC
-   SBC   __zpabi_f2__p0_0
+   CMP   __zpabi_f2__p0_0
    LDA   g0+1
    SBC   __zpabi_f2__p0_1
    LDA   #$00
@@ -462,13 +458,8 @@ f2:
    EOR   #$80
 .cmp_novf@29:
    ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   STA   __local_f2__0
    LDA   #$07
-   SEC
-   SBC   __local_f2__0
+   SBC   #$00
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@30

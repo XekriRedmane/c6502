@@ -40,9 +40,7 @@ main:
    SBC   negative_one+7
    STA   negative_one+7
    LDA   #$00
-   SEC
-   SBC   negative_one
-   LDA   #$00
+   CMP   negative_one
    SBC   negative_one+1
    LDA   #$04
    SBC   negative_one+2
@@ -65,8 +63,7 @@ main:
    RTS
 .if_end@0:
    LDA   #$F6
-   SEC
-   SBC   zero
+   CMP   zero
    LDA   #$7F
    SBC   zero+1
    LDA   #$FF

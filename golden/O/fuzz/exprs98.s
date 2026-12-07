@@ -49,8 +49,7 @@ check:
    BNE   .vthread@0
 .check@jthread@0:
    LDA   v1
-   SEC
-   SBC   v1
+   CMP   v1
    LDA   v1+1
    SBC   v1+1
    LDA   v1+2
@@ -81,8 +80,7 @@ check:
    STA   __local_check__r_2
    STA   __local_check__r_3
    LDA   v0
-   SEC
-   SBC   v4
+   CMP   v4
    LDA   v0+1
    SBC   #$00
    LDA   v0+2
@@ -359,8 +357,7 @@ check:
    AND   #$0F
    STA   __local_check__r_3
    LDA   __local_check__2
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __local_check__1
    SBC   #$FF
    LDA   __local_check__0
@@ -396,8 +393,7 @@ check:
    STA   __local_check__r_2
    STA   __local_check__r_3
    LDA   #$7D
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   #$D3
    SBC   v2+1
    LDA   #$49

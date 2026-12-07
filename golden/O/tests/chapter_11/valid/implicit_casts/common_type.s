@@ -180,8 +180,7 @@ comparison:
    STA   __local_comparison__1
    STA   __local_comparison__0
    LDA   l
-   SEC
-   SBC   i
+   CMP   i
    LDA   l+1
    SBC   i+1
    LDA   l+2

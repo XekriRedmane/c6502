@@ -113,8 +113,7 @@ f2:
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+6
-   SEC
-   SBC   __local_f2__3
+   CMP   __local_f2__3
    LDA   HARGS+7
    SBC   __local_f2__2
    BVC   .cmp_novf@2
@@ -148,8 +147,7 @@ f2:
    ROL
    STA   __local_f2__0
    LDA   __local_f2__1
-   SEC
-   SBC   __local_f2__0
+   CMP   __local_f2__0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@5
@@ -183,8 +181,7 @@ f0:
    STA   __local_f0__p2_0
    STX   __local_f0__p2_1
    LDA   __zpabi_f0__p0_0
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __zpabi_f0__p0_1
    SBC   #$7F
    LDA   #$00
@@ -258,8 +255,7 @@ f0:
    STY   __local_f0__it_1
 .loop@2_start:
    LDA   __local_f0__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
    BVC   .jcmp_novf@11
@@ -317,8 +313,7 @@ f0:
    STA   __local_f0__1
    STA   __local_f0__0
    LDA   g0
-   SEC
-   SBC   __local_f0__p2_0
+   CMP   __local_f0__p2_0
    LDA   g0+1
    SBC   __local_f0__p2_1
    LDA   g0+2
@@ -329,8 +324,7 @@ f0:
    ROL
    STA   __local_f0__0
    LDA   __zpabi_f0__p1_0
-   SEC
-   SBC   __local_f0__0
+   CMP   __local_f0__0
    LDA   __zpabi_f0__p1_1
    SBC   #$00
    LDA   #$00

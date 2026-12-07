@@ -53,9 +53,8 @@ main:
    LDY   #$02
    STA   (FP),Y
    LDA   #$0A
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

@@ -637,8 +637,7 @@ f19:
 .cmp_end@16:
    STA   __local_f19__0
    LDA   #$01
-   SEC
-   SBC   __local_f19__0
+   CMP   __local_f19__0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@18
@@ -825,8 +824,7 @@ f29:
    AND   gs9+1
    STA   g2
    LDA   #$80
-   SEC
-   SBC   z6
+   CMP   z6
    LDA   #$00
    SBC   z6+1
    LDA   #$00

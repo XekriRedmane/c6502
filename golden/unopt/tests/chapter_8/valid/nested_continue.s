@@ -62,9 +62,8 @@ main:
    STA   (FP),Y
 .loop@1_continue:
    LDA   #$0A
-   SEC
    LDY   #$07
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

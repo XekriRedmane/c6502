@@ -32,9 +32,8 @@ main:
    INY
    STA   (FP),Y
    LDA   #$04
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -80,9 +79,8 @@ main:
    INY
    STA   (FP),Y
    LDA   #$04
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

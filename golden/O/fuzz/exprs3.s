@@ -73,8 +73,7 @@ check:
 .sx_done@3:
    STA   __local_check__r_1
    LDA   v3
-   SEC
-   SBC   v0
+   CMP   v0
    LDA   v3+1
    SBC   v0+1
    LDA   v3+2
@@ -112,8 +111,7 @@ check:
    STA   __local_check__r_2
    STA   __local_check__r_3
    LDA   v5
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   v5+1
    SBC   #$00
    LDA   v5+2
@@ -151,8 +149,7 @@ check:
    STA   __local_check__r_2
 .and_end@5:
    LDA   #$7F
-   SEC
-   SBC   v4
+   CMP   v4
    TYA
    SBC   v4+1
    TYA
@@ -163,17 +160,14 @@ check:
    EOR   #$80
 .cmp_novf@11:
    ASL
-   TYA
-   ROL
-   CLC
-   ADC   __local_check__r_1
+   LDA   __local_check__r_1
+   ADC   #$00
    STA   __local_check__r_3
    BCC   .carry_inc@0
    INC   __local_check__r_2
 .carry_inc@0:
    LDA   __local_check__r_0
-   SEC
-   SBC   __local_check__r_3
+   CMP   __local_check__r_3
    TYA
    SBC   __local_check__r_2
    BVC   .cmp_novf@12

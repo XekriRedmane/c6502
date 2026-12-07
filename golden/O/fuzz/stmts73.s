@@ -463,8 +463,7 @@ f11:
    EOR   #$FF
    STA   __local_f11__l16
    LDA   __local_f11__1
-   SEC
-   SBC   __local_f11__0
+   CMP   __local_f11__0
    LDA   #$00
    SBC   __local_f11__l16
    BVC   .cmp_novf@16

@@ -237,8 +237,7 @@ test_simple:
 .loop@0_start:
    LDY   #$25
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -268,8 +267,7 @@ test_simple:
 .loop@1_start:
    LDY   #$29
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -821,8 +819,7 @@ test_partial:
 .loop@2_start:
    LDY   #$81
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -852,8 +849,7 @@ test_partial:
 .loop@3_start:
    LDY   #$85
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -883,8 +879,7 @@ test_partial:
 .loop@4_start:
    LDY   #$89
    LDA   (FP),Y
-   SEC
-   SBC   #$06
+   CMP   #$06
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1025,9 +1020,8 @@ test_partial:
    LDY   #$A4
    STA   (FP),Y
    LDA   #$01
-   SEC
    LDY   #$81
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -1048,10 +1042,8 @@ test_partial:
    ORA   (FP),Y
    BNE   .or_true@5
    LDA   #$00
-   SEC
    LDY   #$85
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@9
@@ -1090,9 +1082,8 @@ test_partial:
    ORA   (FP),Y
    BNE   .or_true@3
    LDA   #$02
-   SEC
    LDY   #$89
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

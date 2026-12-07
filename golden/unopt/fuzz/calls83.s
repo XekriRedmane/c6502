@@ -26,10 +26,8 @@ rec:
    STA   FP+1
 
    LDA   #$00
-   SEC
    INY
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@0
@@ -622,9 +620,8 @@ f4:
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
-   SEC
    LDY   #$13
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$10
    LDA   (FP),Y
    LDY   #$14
@@ -776,9 +773,8 @@ f4:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$2F
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$32
    LDA   (FP),Y
    LDY   #$30
@@ -1270,8 +1266,7 @@ f3:
    INY
    STA   (FP),Y
    LDA   g1
-   SEC
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    ROL
    INY
@@ -2900,9 +2895,8 @@ f1:
    STA   (FP),Y
    LDY   #$C0
    LDA   (FP),Y
-   SEC
    LDY   #$01
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$C1
    LDA   (FP),Y
    LDY   #$02
@@ -2980,8 +2974,7 @@ f1:
    STA   (FP),Y
    LDY   #$C6
    LDA   (FP),Y
-   SEC
-   SBC   (FP),Y
+   CMP   (FP),Y
    INY
    LDA   (FP),Y
    SBC   (FP),Y
@@ -3090,9 +3083,8 @@ f1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$16
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
    LDY   #$17
@@ -3492,8 +3484,7 @@ f1:
 .loop@0_start:
    LDY   #$65
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3573,9 +3564,8 @@ f1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$71
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$74
    LDA   (FP),Y
    LDY   #$72
@@ -3635,9 +3625,8 @@ f1:
    STA   (FP),Y
    LDY   #$7F
    LDA   (FP),Y
-   SEC
    LDY   #$24
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$80
    LDA   (FP),Y
    LDY   #$25
@@ -4046,8 +4035,7 @@ f1:
    STA   (FP),Y
    LDY   #$C0
    LDA   (FP),Y
-   SEC
-   SBC   (FP),Y
+   CMP   (FP),Y
    INY
    LDA   (FP),Y
    SBC   (FP),Y
@@ -4065,9 +4053,8 @@ f1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$B7
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$BA
    LDA   (FP),Y
    LDY   #$B8
@@ -4142,9 +4129,8 @@ f0:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$62
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$02
    LDA   (FP),Y
    LDY   #$63

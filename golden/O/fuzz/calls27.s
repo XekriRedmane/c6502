@@ -167,9 +167,8 @@ f4:
    STA   (FP),Y
 
    LDA   #$64
-   SEC
    LDY   #$10
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    ROL
    STA   HARGS+2
@@ -428,8 +427,7 @@ f3:
    SUBROUTINE
 
    LDA   g0
-   SEC
-   SBC   __zpabi_f3__p1_0
+   CMP   __zpabi_f3__p1_0
    LDA   g0+1
    SBC   __zpabi_f3__p1_1
    LDA   g0+2
@@ -529,8 +527,7 @@ f2:
    STY   __local_f2__it_1
 .loop@0_start:
    LDA   __local_f2__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f2__it_1
    SBC   #$00
    BVC   .jcmp_novf@20

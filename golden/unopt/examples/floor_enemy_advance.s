@@ -537,8 +537,7 @@ floor_enemy_advance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$8D
+   CMP   #$8D
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -718,8 +717,7 @@ floor_enemy_advance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$8F
+   CMP   #$8F
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -812,8 +812,7 @@ f2:
    STY   $C0
 .loop@0_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@39
@@ -847,8 +846,7 @@ f2:
    LDA   (DPTR),Y
    STA   $80
    LDA   #$02
-   SEC
-   SBC   $81
+   CMP   $81
    LDA   #$00
    SBC   $80
    BVC   .cmp_novf@40
@@ -1228,8 +1226,7 @@ f1:
    LDA   #>f4
    STA   $83
    LDA   $C0
-   SEC
-   SBC   $C0
+   CMP   $C0
    LDA   $C1
    SBC   $C1
    LDA   #$00
@@ -1290,8 +1287,7 @@ f1:
    STY   $C1
 .loop@1_start:
    LDA   $C2
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C1
    SBC   #$00
    BVC   .jcmp_novf@58
@@ -1703,8 +1699,7 @@ f0:
    STY   $C0
 .loop@2_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@80
@@ -1810,8 +1805,7 @@ f0:
    ROL
    STA   $C1
    LDA   $C0
-   SEC
-   SBC   $81
+   CMP   $81
    LDA   $C1
    SBC   $80
    BVC   .cmp_novf@87

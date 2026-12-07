@@ -179,8 +179,7 @@ f2:
    SBC   g1+1
    STA   __local_f2__0
    LDA   __local_f2__1
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   __local_f2__0
    SBC   g1+1
    LDA   #$00
@@ -199,8 +198,7 @@ f2:
    STY   __local_f2__it_1
 .loop@1_start:
    LDA   __local_f2__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f2__it_1
    SBC   #$00
    BVC   .jcmp_novf@2
@@ -291,8 +289,7 @@ f1:
 
    STA   __local_f1__p0
    LDA   g1
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   g1+1
    SBC   g1+1
    BVC   .cmp_novf@8
@@ -394,8 +391,7 @@ f1:
    STY   __local_f1__it_1
 .loop@2_start:
    LDA   __local_f1__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f1__it_1
    SBC   #$00
    BVC   .jcmp_novf@14
@@ -403,8 +399,7 @@ f1:
 .jcmp_novf@14:
    BPL   .loop@2_break
    LDA   g0
-   SEC
-   SBC   __local_f1__p0
+   CMP   __local_f1__p0
    LDA   g0+1
    SBC   #$00
    LDA   g0+2
@@ -475,8 +470,7 @@ f1:
    EOR   HARGS+8
    STA   __local_f1__t0_0
    LDA   #$FF
-   SEC
-   SBC   __local_f1__t0_0
+   CMP   __local_f1__t0_0
    LDA   #$7F
    SBC   #$00
    LDA   #$00
@@ -616,8 +610,7 @@ f0:
    STA   __local_f0__l0
    STA   __local_f0__r_2
    LDA   __local_f0__4
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   __local_f0__3
    SBC   g1+1
    LDA   __local_f0__2

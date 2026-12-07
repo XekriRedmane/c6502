@@ -390,10 +390,8 @@ f3:
    SBC   g0+3
    LDA   __local_f3__0
    SBC   g0+4
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f3__6
+   LDA   __local_f3__6
+   ADC   #$00
    STA   __local_f3__0
    BCC   .carry_inc@1
    INC   __local_f3__5
@@ -417,8 +415,7 @@ f3:
    LDY   #$01
    STA   (DPTR),Y
    LDA   g0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g0+1
    SBC   g0+1
    LDA   g0+2
@@ -1412,9 +1409,7 @@ f0:
    SBC   #$10
    STA   $84
    LDA   #$00
-   SEC
-   SBC   g0
-   LDA   #$00
+   CMP   g0
    SBC   g0+1
    LDA   #$00
    SBC   g0+2

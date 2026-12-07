@@ -91,8 +91,7 @@ check:
    STA   __local_check__2
    STA   __local_check__1
    LDA   v1
-   SEC
-   SBC   v0
+   CMP   v0
    LDA   __local_check__3
    SBC   v0+1
    LDA   __local_check__2
@@ -118,8 +117,7 @@ check:
    BNE   .shift_loop@6
 .shift_done@7:
    LDA   v3
-   SEC
-   SBC   __local_check__r
+   CMP   __local_check__r
    LDA   __local_check__5
    SBC   __local_check__0
    BVC   .jcmp_novf@8
@@ -200,8 +198,7 @@ check:
    SBC   v5+3
    LDA   #$00
    ROL
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@16
@@ -294,8 +291,7 @@ check:
    SBC   v2+3
    STA   __local_check__0
    LDA   v0
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   #$00
    SBC   __local_check__2
    LDA   #$00
@@ -333,8 +329,7 @@ check:
    STA   HARGS+3
    JSR   lsr32
    LDA   HARGS+5
-   SEC
-   SBC   __local_check__5
+   CMP   __local_check__5
    LDA   HARGS+6
    SBC   #$00
    LDA   HARGS+7

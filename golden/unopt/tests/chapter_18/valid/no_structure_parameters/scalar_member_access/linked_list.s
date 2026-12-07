@@ -166,9 +166,8 @@ array_to_list:
 .loop@0_start:
    LDY   #$13
    LDA   (FP),Y
-   SEC
    LDY   #$39
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$14
    LDA   (FP),Y
    LDY   #$3A
@@ -633,8 +632,7 @@ main:
 .loop@1_start:
    LDY   #$17
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00

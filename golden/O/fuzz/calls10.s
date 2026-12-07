@@ -325,8 +325,7 @@ f1:
    STA   __local_f1__q
    STX   __local_f1__ps_1
    LDA   g0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   g0+1
    SBC   #$00
    JSR   f1@run0
@@ -369,8 +368,7 @@ f1:
 .cmp_end@20:
    STA   __local_f1__1
    LDA   __local_f1__l0_0
-   SEC
-   SBC   __local_f1__l0_0
+   CMP   __local_f1__l0_0
    LDA   #$00
    SBC   #$00
    LDA   __local_f1__l0_2
@@ -401,8 +399,7 @@ f1:
    STA   __local_f1__4
    STA   __local_f1__3
    LDA   g0
-   SEC
-   SBC   #$E8
+   CMP   #$E8
    LDA   g0+1
    SBC   #$03
    JSR   f1@run0
@@ -650,8 +647,7 @@ f0:
    STY   __local_f0__it_1
 .loop@2_start:
    LDA   __local_f0__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
    BVC   .jcmp_novf@38
@@ -662,10 +658,8 @@ f0:
    LDA   #<__local_f0__box1
    JSR   f1
    DC.B  $48, $45, $4C, $4C, $4F, $00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f0__it_0
+   LDA   __local_f0__it_0
+   ADC   #$00
    STA   __local_f0__1
    LDA   #$00
    ADC   __local_f0__it_1
@@ -755,8 +749,7 @@ f0:
    STA   __local_f0__r_0
    STA   __local_f0__r_1
    LDA   HARGS+5
-   SEC
-   SBC   __local_f0__1
+   CMP   __local_f0__1
    LDA   HARGS+6
    SBC   __local_f0__0
    LDA   HARGS+7

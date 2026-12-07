@@ -417,8 +417,7 @@ f14:
 .sx_done@19:
    STA   __local_f14__0
    LDA   __local_f14__1
-   SEC
-   SBC   __local_f14__p16_0
+   CMP   __local_f14__p16_0
    LDA   __local_f14__0
    SBC   __local_f14__p16_1
    BVC   .cmp_novf@20

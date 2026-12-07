@@ -1103,8 +1103,7 @@ shop_buy_handler:
 
    LDY   #$0D
    LDA   (ENTITY_PTR),Y
-   SEC
-   SBC   SHOP_PRICE
+   CMP   SHOP_PRICE
    INY
    LDA   (ENTITY_PTR),Y
    SBC   SHOP_PRICE+1

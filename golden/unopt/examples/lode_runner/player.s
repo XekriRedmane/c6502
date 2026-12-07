@@ -1012,9 +1012,8 @@ inc_anim_state:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$06
    LDA   (FP),Y
    LDY   #$04
@@ -1051,9 +1050,8 @@ inc_anim_state:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$09
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
    LDY   #$0A
@@ -1190,8 +1188,7 @@ nudge_player_towards_exact_column:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1326,8 +1323,7 @@ nudge_player_towards_exact_row:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1854,8 +1850,7 @@ step_down:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2171,8 +2166,7 @@ try_moving_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2488,8 +2482,7 @@ try_moving_right:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2705,8 +2698,7 @@ try_moving_right:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2944,8 +2936,7 @@ try_moving_up:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3126,8 +3117,7 @@ try_moving_up:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3391,8 +3381,7 @@ try_moving_down:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3423,8 +3412,7 @@ try_moving_down:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0F
+   CMP   #$0F
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4063,8 +4051,7 @@ keep_digging:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$80
+   CMP   #$80
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4139,8 +4126,7 @@ keep_digging:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0F
+   CMP   #$0F
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4198,8 +4184,7 @@ keep_digging:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1B
+   CMP   #$1B
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4808,8 +4793,7 @@ keep_digging:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$12
+   CMP   #$12
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4860,8 +4844,7 @@ keep_digging:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$06
+   CMP   #$06
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -6035,8 +6018,7 @@ move_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -809,8 +809,7 @@ f9:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -983,8 +982,7 @@ f9:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2517,8 +2515,7 @@ f20:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00

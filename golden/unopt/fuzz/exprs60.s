@@ -812,9 +812,8 @@ check:
    INY
    STA   (FP),Y
    LDA   #$FF
-   SEC
    LDY   #$7C
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$7F
    INY
    SBC   (FP),Y

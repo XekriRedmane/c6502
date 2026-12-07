@@ -79,8 +79,7 @@ check:
    EOR   #$01
    STA   __local_check__fail_0
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   __local_check__fail_0
+   CMP   __local_check__fail_0
    LDA   #$00
    SBC   #$00
    BVC   .jcmp_novf@3

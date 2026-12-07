@@ -182,9 +182,8 @@ check:
    INY
    STA   (FP),Y
    LDA   #$80
-   SEC
    LDY   #$D9
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -232,9 +231,8 @@ check:
    STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y
-   SEC
    LDY   #$18
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$12
    LDA   (FP),Y
    LDY   #$19
@@ -322,9 +320,8 @@ check:
 .or_end@2:
    LDY   #$1D
    LDA   (FP),Y
-   SEC
    LDY   #$24
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
    LDY   #$25
@@ -876,8 +873,7 @@ check:
    STA   (FP),Y
    LDY   #$C9
    LDA   (FP),Y
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    INY
    LDA   (FP),Y
    SBC   #$7F

@@ -81,8 +81,7 @@ validate_has_union_array:
    STY   __local_validate_has_union_array__i_1
 .loop@0_start:
    LDA   __local_validate_has_union_array__i_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_validate_has_union_array__i_1
    SBC   #$00
    BVC   .jcmp_novf@0

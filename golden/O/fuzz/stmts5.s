@@ -299,8 +299,7 @@ main:
    STA   __local_main__1
    STA   __local_main__0
    LDA   g2
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   g2+1
    SBC   #$FF
    LDA   __local_main__1
@@ -313,8 +312,7 @@ main:
    LDA   g1
    LDX   gs7+1
    STX   __local_main__1
-   SEC
-   SBC   __local_main__1
+   CMP   __local_main__1
    LDA   #$00
    ROL
    TAX

@@ -1914,9 +1914,7 @@ f21:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   SEC
-   SBC   #$01
-   LDA   (FP),Y
+   CMP   #$01
    SBC   #$00
    BVC   .cmp_novf@20
    EOR   #$80
@@ -3078,9 +3076,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$44
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$47
    LDA   (FP),Y
    LDY   #$45
@@ -3385,8 +3382,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00

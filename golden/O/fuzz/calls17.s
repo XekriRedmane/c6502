@@ -324,8 +324,7 @@ f4:
    STA   __local_f4__q
    STA   __local_f4__0
    LDA   __local_f4__16
-   SEC
-   SBC   __local_f4__l0_0
+   CMP   __local_f4__l0_0
    LDA   __local_f4__ps_1
    SBC   __local_f4__l0_1
    LDA   __local_f4__q
@@ -429,8 +428,7 @@ f4:
    STA   HARGS+4
    JSR   asr32
    LDA   __local_f4__5
-   SEC
-   SBC   HARGS+5
+   CMP   HARGS+5
    LDA   __local_f4__4
    SBC   HARGS+6
    LDA   __local_f4__3
@@ -717,8 +715,7 @@ f0:
    AND   #$07
    STA   __local_f0__0
    LDA   g1
-   SEC
-   SBC   __local_f0__11
+   CMP   __local_f0__11
    LDA   g1+1
    SBC   __local_f0__10
    LDA   __local_f0__5
@@ -733,10 +730,8 @@ f0:
    SBC   #$00
    LDA   __local_f0__0
    SBC   #$00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f0__py
+   LDA   __local_f0__py
+   ADC   #$00
    STA   __local_f0__3
    LDA   #$00
    ADC   #$00

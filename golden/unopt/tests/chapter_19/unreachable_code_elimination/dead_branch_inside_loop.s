@@ -241,9 +241,8 @@ target:
    STA   (FP),Y
    LDY   #$19
    LDA   (FP),Y
-   SEC
    LDY   #$21
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$1A
    LDA   (FP),Y
    LDY   #$22

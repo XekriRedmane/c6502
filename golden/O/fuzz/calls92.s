@@ -167,8 +167,7 @@ f4:
    STA   __local_f4__9
    STA   __local_f4__8
    LDA   #$01
-   SEC
-   SBC   __local_f4__12
+   CMP   __local_f4__12
    LDA   #$00
    SBC   __local_f4__11
    LDA   #$00
@@ -206,8 +205,7 @@ f4:
    LDA   (__zpabi_f4__pp_0),Y
    STA   __local_f4__1
    LDA   g2
-   SEC
-   SBC   __local_f4__7
+   CMP   __local_f4__7
    LDA   g2+1
    SBC   #$00
    LDA   g2+2
@@ -282,8 +280,7 @@ f4:
    EOR   __local_f4__1
    JSR   f4@run4
    LDA   __local_f4__7
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   #$00
    SBC   #$00
    LDA   __local_f4__6
@@ -448,8 +445,7 @@ f2:
    STA   __local_f2__1
    STA   __local_f2__0
    LDA   __zpabi_f2__p0_0
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   __zpabi_f2__p0_1
    SBC   #$00
    LDA   __zpabi_f2__p0_2
@@ -485,8 +481,7 @@ f2:
    STY   __local_f2__it_1
 .loop@1_start:
    LDA   __local_f2__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f2__it_1
    SBC   #$00
    BVC   .jcmp_novf@27
@@ -494,8 +489,7 @@ f2:
 .jcmp_novf@27:
    BPL   .loop@1_break
    LDA   __local_f2__5
-   SEC
-   SBC   __local_f2__6
+   CMP   __local_f2__6
    LDA   __local_f2__4
    SBC   __local_f2__3
    LDA   #$00
@@ -609,8 +603,7 @@ f1:
    LDA   __local_f1__0
    JSR   f4@run0
    LDA   __local_f1__8
-   SEC
-   SBC   HARGS+16
+   CMP   HARGS+16
    LDA   #$00
    SBC   HARGS+17
    LDA   __local_f1__7
@@ -628,8 +621,7 @@ f1:
    EOR   g1
    STA   __local_f1__0
    LDA   g0
-   SEC
-   SBC   __local_f1__0
+   CMP   __local_f1__0
    LDA   g0+1
    SBC   #$00
    LDA   g0+2
@@ -655,8 +647,7 @@ f1:
    STY   __local_f1__it_1
 .loop@2_start:
    LDA   __local_f1__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f1__it_1
    SBC   #$00
    BVC   .jcmp_novf@41
@@ -815,8 +806,7 @@ f0:
    JSR   f1@run3
    BNE   .or_true@14
    LDA   __local_f0__13
-   SEC
-   SBC   #$08
+   CMP   #$08
    LDA   #$00
    SBC   #$00
    BCS   .or_true@14
@@ -930,8 +920,7 @@ f0:
 .sx_done@68:
    STA   __local_f0__0
    LDA   g0
-   SEC
-   SBC   __local_f0__12
+   CMP   __local_f0__12
    LDA   g0+1
    SBC   __local_f0__11
    LDA   g0+2

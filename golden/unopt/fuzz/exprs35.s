@@ -125,9 +125,8 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$0D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$11
    LDA   (FP),Y
    LDY   #$0E

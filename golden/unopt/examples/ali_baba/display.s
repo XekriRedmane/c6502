@@ -400,9 +400,8 @@ print_panel_name:
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
-   SEC
    LDY   #$07
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$08

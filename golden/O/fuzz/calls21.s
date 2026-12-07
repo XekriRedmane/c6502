@@ -97,8 +97,7 @@ f3:
 .or_true@0:
 .or_end@1:
    LDA   g0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g0+1
    SBC   g0+1
    LDA   g0+2
@@ -372,8 +371,7 @@ f2:
    LDA   #$00
    ROL
    EOR   #$01
-   SEC
-   SBC   #$F9
+   CMP   #$F9
    LDA   #$00
    SBC   #$FF
    BVC   .cmp_novf@15
@@ -500,8 +498,7 @@ f1:
    ADC   (FP),Y
    STA   $80
    LDA   $81
-   SEC
-   SBC   $85
+   CMP   $85
    LDA   $80
    SBC   $84
    LDA   #$00
@@ -530,16 +527,13 @@ f1:
    LDA   (DPTR),Y
    STA   $81
    LDA   $C1
-   SEC
    LDY   #$0B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
-   LDA   #$00
-   ROL
-   CLC
-   ADC   $82
+   LDA   $82
+   ADC   #$00
    STA   $80
    BCC   .carry_inc@0
    INC   $81
@@ -784,8 +778,7 @@ f0:
 
    LDY   #$0E
    LDA   (FP),Y
-   SEC
-   SBC   #$64
+   CMP   #$64
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -837,8 +830,7 @@ f0:
    STY   $C0
 .loop@0_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@26
@@ -1033,9 +1025,8 @@ f0:
 .cmp_end@30:
    STA   $81
    LDA   #$01
-   SEC
    LDY   #$0D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    ROL
    STA   $80

@@ -33,8 +33,7 @@ test_arr:
 .loop@0_start:
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -499,8 +498,7 @@ test_array_of_pointers:
 .loop@1_start:
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -730,8 +728,7 @@ test_array_of_pointers:
 .loop@2_start:
    LDY   #$17
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -148,8 +148,7 @@ f1:
    EOR   __zpabi_f1__p1_3
    STA   __local_f1__0
    LDA   __local_f1__3
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   __local_f1__2
    SBC   #$00
    LDA   __local_f1__1
@@ -225,8 +224,7 @@ f0:
    ROL
    STA   $85
    LDA   $86
-   SEC
-   SBC   $85
+   CMP   $85
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@8
@@ -449,8 +447,7 @@ f0:
    EOR   $85
    STA   $85
    LDA   $86
-   SEC
-   SBC   $89
+   CMP   $89
    LDA   $85
    SBC   #$00
    BVC   .cmp_novf@15

@@ -9,6 +9,8 @@
 #include "passes/asm_licm.h"
 #include "passes/asm_remat.h"
 #include "passes/capture_args.h"
+#include "passes/carry_compare.h"
+#include "passes/carry_feed.h"
 #include "passes/carry_halve.h"
 #include "passes/carry_in_add.h"
 #include "passes/carry_inc.h"
@@ -230,6 +232,18 @@ std::string run_carry_in_add(asm_ast::Program input, const AsmContext& ctx,
       apply_carry_in_add(std::move(input), ctx, slots ? &*slots : nullptr));
 }
 
+std::string run_carry_feed(asm_ast::Program input, const AsmContext& ctx,
+                           const json::Value&, const json::Value& kwargs) {
+  const auto slots =
+      capture_args::symbol_addrs(capture_args::kwarg(kwargs, "zp_slot_symbols"));
+  return asdl::dump(apply_carry_feed(std::move(input), ctx, slots ? &*slots : nullptr));
+}
+
+std::string run_carry_compare(asm_ast::Program input, const AsmContext&, const json::Value&,
+                              const json::Value&) {
+  return asdl::dump(apply_carry_compare(std::move(input)));
+}
+
 std::string run_volatile_void_read_cmp(asm_ast::Program input, const AsmContext&,
                                        const json::Value&, const json::Value&) {
   return asdl::dump(apply_volatile_void_read_cmp(std::move(input)));
@@ -421,6 +435,8 @@ const std::vector<RegisteredPass>& registered_passes() {
       {"mem_const_prop", run_mem_const_prop},
       {"carry_halve", run_carry_halve},
       {"carry_in_add", run_carry_in_add},
+      {"carry_feed", run_carry_feed},
+      {"carry_compare", run_carry_compare},
       {"inc_peephole", run_inc_peephole},
       {"inc_low_byte_test", run_inc_low_byte_test},
       {"carry_inc", run_carry_inc},

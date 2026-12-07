@@ -227,7 +227,7 @@ main:
    LDA   ga4+7
    STA   __local_main__1
    LDA   gs5+1
-   SBC   __local_main__2
+   CMP   __local_main__2
    LDA   #$00
    SBC   __local_main__1
    LDA   #$00

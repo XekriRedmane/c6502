@@ -215,18 +215,15 @@ f3:
    STA   __local_f3__1
    STA   __local_f3__0
    LDA   g2
-   SEC
-   SBC   __local_f3__4
+   CMP   __local_f3__4
    LDA   g2+1
    SBC   #$00
    LDA   g2+2
    SBC   __local_f3__1
    LDA   g2+3
    SBC   __local_f3__0
-   TXA
-   ROL
-   CLC
-   ADC   __local_f3__2
+   LDA   __local_f3__2
+   ADC   #$00
    BCC   .carry_inc@1
    INX
 .carry_inc@1:
@@ -245,8 +242,7 @@ f2:
 .sx_done@7:
    STA   __local_f2__0
    LDA   __zpabi_f2__p0_0
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   __zpabi_f2__p0_1
    SBC   g1+1
    LDA   __zpabi_f2__p0_2
@@ -308,8 +304,7 @@ f2:
 .sx_done@10:
    STA   __local_f2__0
    LDA   __local_f2__5
-   SEC
-   SBC   __local_f2__2
+   CMP   __local_f2__2
    LDA   __local_f2__4
    SBC   __local_f2__1
    LDA   __local_f2__3
@@ -395,8 +390,7 @@ f1:
    BNE   .shift_loop@17
 .shift_done@18:
    LDA   __local_f1__0
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   __local_f1__l0_1
    SBC   #$00
    BVC   .cmp_novf@19
@@ -460,9 +454,7 @@ f0:
 
    STY   __local_f0__py
    LDA   #$00
-   SEC
-   SBC   __zpabi_f0__p0_0
-   LDA   #$00
+   CMP   __zpabi_f0__p0_0
    SBC   __zpabi_f0__p0_1
    LDA   #$00
    SBC   __zpabi_f0__p0_2
@@ -514,8 +506,7 @@ f0:
    STA   __local_f0__2
    LDA   __local_f0__l0_1
    STA   __local_f0__py
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __local_f0__it_0
    SBC   #$00
    BVC   .cmp_novf@32
@@ -620,8 +611,7 @@ f0:
    STY   __local_f0__it_1
 .loop@2_start:
    LDA   __local_f0__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
    BVC   .jcmp_novf@39

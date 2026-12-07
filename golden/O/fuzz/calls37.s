@@ -160,8 +160,7 @@ f2:
    STA   __local_f2__p0_0
    STX   __local_f2__p0_1
    LDA   g1
-   SEC
-   SBC   #$07
+   CMP   #$07
    LDA   g1+1
    SBC   #$00
    LDA   g1+2
@@ -443,8 +442,7 @@ f0:
    ASL
    STA   __local_f0__l1
    LDA   g1
-   SEC
-   SBC   #$E8
+   CMP   #$E8
    LDA   #$00
    SBC   #$03
    LDA   #$00
@@ -495,8 +493,7 @@ f0:
    STY   __local_f0__it_1
 .loop@2_start:
    LDA   __local_f0__0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
    BVC   .jcmp_novf@27
@@ -552,8 +549,7 @@ f0:
    STY   __local_f0__0
 .loop@3_start:
    LDA   __local_f0__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__0
    SBC   #$00
    BVC   .jcmp_novf@28
@@ -589,11 +585,7 @@ f0:
    LDA   HARGS+6
    LDY   __zpabi_f0__p1_0
    JSR   f2@str0
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f0__it_0
-   CLC
+   LDA   __local_f0__it_0
    ADC   __local_f0__l1
    STA   __local_f0__l1
    INC   __local_f0__it_0
@@ -623,8 +615,7 @@ f0:
 .cmp_true@33:
    LDA   #$01
 .cmp_end@34:
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@36

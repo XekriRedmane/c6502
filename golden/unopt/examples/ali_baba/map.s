@@ -944,9 +944,8 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$20
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$23
    LDA   (FP),Y
    LDY   #$21
@@ -986,9 +985,8 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$26
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$29
    LDA   (FP),Y
    LDY   #$27
@@ -1195,8 +1193,7 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$80
+   CMP   #$80
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1225,8 +1222,7 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$C0
+   CMP   #$C0
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2001,9 +1997,8 @@ enter_location:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$34
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$37
    LDA   (FP),Y
    LDY   #$35
@@ -2041,9 +2036,8 @@ enter_location:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$3A
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$3D
    LDA   (FP),Y
    LDY   #$3B

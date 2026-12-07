@@ -74,8 +74,7 @@ main:
    RTS
 .if_end@0:
    LDA   one_hundred
-   SEC
-   SBC   large_uint
+   CMP   large_uint
    LDA   one_hundred+1
    SBC   large_uint+1
    LDA   one_hundred+2
@@ -122,8 +121,7 @@ main:
    RTS
 .if_end@1:
    LDA   one_hundred
-   SEC
-   SBC   large_uint
+   CMP   large_uint
    LDA   one_hundred+1
    SBC   large_uint+1
    LDA   one_hundred+2
@@ -218,8 +216,7 @@ main:
    RTS
 .if_end@3:
    LDA   large_uint
-   SEC
-   SBC   one_hundred
+   CMP   one_hundred
    LDA   large_uint+1
    SBC   one_hundred+1
    LDA   large_uint+2
@@ -407,8 +404,7 @@ main:
    RTS
 .if_end@6:
    LDA   large_uint
-   SEC
-   SBC   one_hundred
+   CMP   one_hundred
    LDA   large_uint+1
    SBC   one_hundred+1
    LDA   large_uint+2
@@ -526,8 +522,7 @@ main:
    RTS
 .if_end@8:
    LDA   one_hundred_ulong
-   SEC
-   SBC   large_ulong
+   CMP   large_ulong
    LDA   one_hundred_ulong+1
    SBC   large_ulong+1
    LDA   one_hundred_ulong+2
@@ -582,8 +577,7 @@ main:
    RTS
 .if_end@9:
    LDA   one_hundred_ulong
-   SEC
-   SBC   large_ulong
+   CMP   large_ulong
    LDA   one_hundred_ulong+1
    SBC   large_ulong+1
    LDA   one_hundred_ulong+2
@@ -694,8 +688,7 @@ main:
    RTS
 .if_end@11:
    LDA   large_ulong
-   SEC
-   SBC   one_hundred_ulong
+   CMP   one_hundred_ulong
    LDA   large_ulong+1
    SBC   one_hundred_ulong+1
    LDA   large_ulong+2
@@ -907,8 +900,7 @@ main:
    RTS
 .if_end@14:
    LDA   large_ulong
-   SEC
-   SBC   one_hundred_ulong
+   CMP   one_hundred_ulong
    LDA   large_ulong+1
    SBC   one_hundred_ulong+1
    LDA   large_ulong+2

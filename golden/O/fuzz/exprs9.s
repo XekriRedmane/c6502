@@ -135,8 +135,7 @@ check:
    ORA   v3+3
    STA   __local_check__2
    LDA   v0
-   SEC
-   SBC   v4
+   CMP   v4
    LDA   v0+1
    SBC   v4+1
    LDA   #$00
@@ -170,8 +169,7 @@ check:
    ADC   __local_check__r
    STA   __local_check__r
    LDA   __local_check__8
-   SEC
-   SBC   __local_check__1
+   CMP   __local_check__1
    LDA   #$00
    SBC   __local_check__4
    LDA   __local_check__7

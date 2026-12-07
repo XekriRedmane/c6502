@@ -133,8 +133,7 @@ check:
    EOR   __local_check__0
    STA   __local_check__0
    LDA   __local_check__1
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __local_check__0
    SBC   #$00
    LDA   #$00
@@ -153,8 +152,7 @@ check:
    STA   __local_check__fail_1
 .if_end@3:
    LDA   __zpabi_check__v5_0
-   SEC
-   SBC   __local_check__v1
+   CMP   __local_check__v1
    LDA   __zpabi_check__v5_1
    SBC   __local_check__4
    BVC   .cmp_novf@8
@@ -165,8 +163,7 @@ check:
    ROL
    STA   __local_check__0
    LDA   __local_check__v0_0
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   __local_check__v0_1
    SBC   #$00
    BVC   .cmp_novf@9
@@ -306,8 +303,7 @@ check:
    AND   #$03
    STA   __local_check__0
    LDA   __local_check__v0_0
-   SEC
-   SBC   __local_check__6
+   CMP   __local_check__6
    LDA   __local_check__v0_1
    SBC   __local_check__5
    LDA   __local_check__12

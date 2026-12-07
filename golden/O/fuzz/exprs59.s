@@ -57,8 +57,7 @@ check:
    STA   __local_check__fail_0
    STA   __local_check__fail_1
    LDA   v5
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   v5+1
    SBC   __local_check__r_3
    LDA   v5+2
@@ -128,8 +127,7 @@ check:
    AND   #$3F
    STA   __local_check__r_3
    LDA   v1
-   SEC
-   SBC   v4
+   CMP   v4
    LDA   v1+1
    SBC   v4+1
    LDA   v1+2
@@ -144,8 +142,7 @@ check:
    STA   __local_check__fail_0
 .if_end@8:
    LDA   v0
-   SEC
-   SBC   v1
+   CMP   v1
    LDA   v0+1
    SBC   v1+1
    LDA   #$00

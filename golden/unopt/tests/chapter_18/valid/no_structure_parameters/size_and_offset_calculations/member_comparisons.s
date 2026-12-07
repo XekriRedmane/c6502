@@ -144,8 +144,7 @@ main:
 .if_end@0:
    LDY   #$0B
    LDA   (FP),Y
-   SEC
-   SBC   (FP),Y
+   CMP   (FP),Y
    INY
    LDA   (FP),Y
    SBC   (FP),Y
@@ -216,9 +215,8 @@ main:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   SEC
    LDY   #$13
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
    LDY   #$14

@@ -112,8 +112,7 @@ test_simple:
    STY   __local_test_simple__i_1
 .loop@0_start:
    LDA   __local_test_simple__i_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_test_simple__i_1
    SBC   #$00
    BVC   .jcmp_novf@0
@@ -163,8 +162,7 @@ test_simple:
    STY   __local_test_simple__j_1
 .loop@1_start:
    LDA   __local_test_simple__j_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_test_simple__j_1
    SBC   #$00
    BVC   .jcmp_novf@1
@@ -288,8 +286,7 @@ test_partial:
    STY   __local_test_partial__i_1
 .loop@2_start:
    LDA   __local_test_partial__i_0
-   SEC
-   SBC   #$04
+   CMP   #$04
    LDA   __local_test_partial__i_1
    SBC   #$00
    BVC   .jcmp_novf@3
@@ -319,8 +316,7 @@ test_partial:
    LDX   #$00
 .loop@3_start:
    LDA   __local_test_partial__j
-   SEC
-   SBC   #$02
+   CMP   #$02
    TXA
    SBC   #$00
    BVC   .jcmp_novf@4
@@ -359,8 +355,7 @@ test_partial:
    STY   __local_test_partial__k_1
 .loop@4_start:
    LDA   __local_test_partial__k_0
-   SEC
-   SBC   #$06
+   CMP   #$06
    LDA   __local_test_partial__k_1
    SBC   #$00
    BVC   .jcmp_novf@5
@@ -382,8 +377,7 @@ test_partial:
    LDA   (__local_test_partial__2),Y
    STA   __local_test_partial__0
    LDA   #$01
-   SEC
-   SBC   __local_test_partial__i_0
+   CMP   __local_test_partial__i_0
    LDA   #$00
    SBC   __local_test_partial__i_1
    BVC   .jcmp_novf@6
@@ -396,8 +390,7 @@ test_partial:
    BNE   .test_partial@jthread@1
 .jcmp_neg@7:
    LDA   #$02
-   SEC
-   SBC   __local_test_partial__k_0
+   CMP   __local_test_partial__k_0
    LDA   #$00
    SBC   __local_test_partial__k_1
    BVC   .jcmp_novf@8

@@ -46,8 +46,7 @@ check:
 
    STY   __local_check__v2
    LDA   __zpabi_check__v1_0
-   SEC
-   SBC   #$39
+   CMP   #$39
    LDA   __zpabi_check__v1_1
    SBC   #$66
    LDA   __zpabi_check__v1_2
@@ -236,8 +235,7 @@ check:
    AND   #$03
    STA   __local_check__0
    LDA   __zpabi_check__v1_0
-   SEC
-   SBC   __local_check__4
+   CMP   __local_check__4
    LDA   __zpabi_check__v1_1
    SBC   #$00
    LDA   __zpabi_check__v1_2

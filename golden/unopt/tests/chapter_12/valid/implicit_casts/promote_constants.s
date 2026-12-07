@@ -103,8 +103,7 @@ main:
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
-   SEC
-   SBC   negative_one
+   CMP   negative_one
    INY
    LDA   (FP),Y
    SBC   negative_one+1
@@ -220,8 +219,7 @@ main:
    STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
-   SEC
-   SBC   zero
+   CMP   zero
    INY
    LDA   (FP),Y
    SBC   zero+1

@@ -556,8 +556,7 @@ check:
    ORA   __local_check__v0_1
    BNE   .or_true@13
    LDA   __zpabi_check__v2_0
-   SEC
-   SBC   __zpabi_check__v4_0
+   CMP   __zpabi_check__v4_0
    LDA   __zpabi_check__v2_1
    SBC   __zpabi_check__v4_1
    LDA   #$00
@@ -581,9 +580,7 @@ check:
    STA   __local_check__1
 .or_end@14:
    LDA   #$FF
-   SEC
-   SBC   __local_check__1
-   LDA   #$FF
+   CMP   __local_check__1
    SBC   #$00
    BVC   .jcmp_novf@31
    EOR   #$80

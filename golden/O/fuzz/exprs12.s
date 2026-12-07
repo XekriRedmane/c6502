@@ -77,8 +77,7 @@ check:
    LDY   #$00
    STY   __local_check__0
 .and_end@2:
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __local_check__0
    SBC   #$FF
    LDA   #$00

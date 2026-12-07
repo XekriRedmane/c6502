@@ -176,8 +176,7 @@ check:
    ROL
    STA   __local_check__0
    LDA   __local_check__1
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@9
@@ -258,8 +257,7 @@ check:
    STA   __local_check__fail_0
 .if_end@8:
    LDA   __zpabi_check__v0_0
-   SEC
-   SBC   __zpabi_check__v2_0
+   CMP   __zpabi_check__v2_0
    LDA   __zpabi_check__v0_1
    SBC   __zpabi_check__v2_1
    LDA   __zpabi_check__v0_2

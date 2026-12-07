@@ -187,8 +187,7 @@ push:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$B4
+   CMP   #$B4
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -440,8 +439,7 @@ get_nonstack_var:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$10
+   CMP   #$10
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -792,8 +790,7 @@ set_nonstack_var:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$10
+   CMP   #$10
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2200,9 +2197,8 @@ branch_to_offset:
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
-   SEC
    LDY   #$1D
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$1E
@@ -6015,9 +6011,8 @@ do_2op:
    STA   (FP),Y
    LDY   #$65
    LDA   (FP),Y
-   SEC
    LDY   #$67
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$68
@@ -6065,9 +6060,8 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$6C
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$6F
    LDA   (FP),Y
    LDY   #$6D
@@ -6121,9 +6115,8 @@ do_2op:
    STA   (FP),Y
    LDY   #$75
    LDA   (FP),Y
-   SEC
    LDY   #$77
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$78
@@ -6177,9 +6170,8 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$7E
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$81
    LDA   (FP),Y
    LDY   #$7F
@@ -7167,8 +7159,7 @@ do_instruction:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$80
+   CMP   #$80
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -7392,8 +7383,7 @@ do_instruction:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$B0
+   CMP   #$B0
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -7607,8 +7597,7 @@ do_instruction:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$C0
+   CMP   #$C0
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -7926,8 +7915,7 @@ do_instruction:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$E0
+   CMP   #$E0
    INY
    LDA   (FP),Y
    SBC   #$00

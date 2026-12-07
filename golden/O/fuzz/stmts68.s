@@ -759,9 +759,7 @@ main:
    ORA   __local_main__0
    BEQ   .if_end@9
    LDA   #$FF
-   SEC
-   SBC   g2
-   LDA   #$FF
+   CMP   g2
    SBC   #$00
    BVC   .cmp_novf@40
    EOR   #$80

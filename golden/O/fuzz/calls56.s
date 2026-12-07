@@ -422,8 +422,7 @@ f1:
    STA   $81
    STA   $80
    LDA   g1
-   SEC
-   SBC   $85
+   CMP   $85
    LDA   g1+1
    SBC   $84
    LDA   g1+2
@@ -696,8 +695,7 @@ f0:
    EOR   g1+5
    STA   __local_f0__1
    LDA   #$64
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   #$00
    SBC   g1+1
    LDA   #$00

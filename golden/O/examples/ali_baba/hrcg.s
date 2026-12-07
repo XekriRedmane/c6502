@@ -570,8 +570,7 @@ hrcg_line_feed:
    ADC   #$00
    STA   hrcg_row_address@ret
    LDA   hrcg_row_address@ret+1
-   SEC
-   SBC   WNDBTM
+   CMP   WNDBTM
    LDA   hrcg_row_address@ret
    SBC   #$00
    BCS   .i5_loop@3_break

@@ -69,8 +69,7 @@ print_alphabet:
    LDA   (FP),Y
    STA   @1.count+1
    LDA   @1.count
-   SEC
-   SBC   #$1A
+   CMP   #$1A
    LDA   @1.count+1
    SBC   #$00
    BVC   .cmp_novf@0

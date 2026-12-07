@@ -186,9 +186,8 @@ char_lt_int:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$08
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$02
    LDA   (FP),Y
    LDY   #$09
@@ -282,9 +281,8 @@ uchar_gt_long:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
    LDY   #$04
@@ -380,9 +378,8 @@ char_lt_uchar:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$04
@@ -470,9 +467,8 @@ signed_char_le_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$01
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$04
    LDA   (FP),Y
    LDY   #$02

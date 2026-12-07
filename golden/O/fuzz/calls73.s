@@ -216,9 +216,8 @@ f4:
    STA   $80
    LDY   #$0B
    LDA   (FP),Y
-   SEC
    LDY   #$09
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
    LDY   #$0A
@@ -278,10 +277,8 @@ f4:
    INY
    LDA   (FP),Y
    SBC   #$00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   $82
+   LDA   $82
+   ADC   #$00
    STA   $80
    LDA   $81
    ADC   #$00

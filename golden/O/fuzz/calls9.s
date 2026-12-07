@@ -218,8 +218,7 @@ f5:
 .and_false@1:
    LDA   #$00
 .and_end@2:
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    SBC   g0+1
    BVC   .cmp_novf@1
@@ -255,8 +254,7 @@ f3:
    STA   __local_f3__1
    STA   __local_f3__0
    LDA   g0
-   SEC
-   SBC   g2
+   CMP   g2
    LDA   g0+1
    SBC   g2+1
    LDA   __local_f3__1
@@ -281,8 +279,7 @@ f3:
    STA   __local_f3__l0_2
    STA   __local_f3__l0_3
    LDA   g2
-   SEC
-   SBC   __local_f3__3
+   CMP   __local_f3__3
    LDA   g2+1
    SBC   #$00
    LDA   g2+2
@@ -315,8 +312,7 @@ f3:
    STY   __local_f3__it_1
 .loop@0_start:
    LDA   __local_f3__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f3__it_1
    SBC   #$00
    BVC   .jcmp_novf@7

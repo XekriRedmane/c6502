@@ -199,8 +199,7 @@ f6:
 .sx_done@5:
    STA   __local_f6__1
    LDA   gs5+3
-   SEC
-   SBC   __local_f6__2
+   CMP   __local_f6__2
    LDA   #$00
    SBC   __local_f6__1
    BVC   .cmp_novf@6
@@ -224,8 +223,7 @@ f6:
    STA   ga4+6
    STA   ga4+7
    LDA   gs5+3
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   #$00
    ROL
    STA   __zpabi_mix__v_0

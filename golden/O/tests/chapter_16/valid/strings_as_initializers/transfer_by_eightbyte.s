@@ -91,8 +91,7 @@ main:
    LDX   #$00
 .loop@0_start:
    LDA   __local_main__i
-   SEC
-   SBC   #$0D
+   CMP   #$0D
    TXA
    SBC   #$00
    BVC   .jcmp_novf@0

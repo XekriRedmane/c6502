@@ -384,8 +384,7 @@ f13:
    SBC   #$01
    STA   gs7+2
    LDA   __local_f13__l16
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   #$00
    ROL
    STA   __zpabi_mix__v_0

@@ -24,8 +24,7 @@ main:
    STY   __local_main__shadow_1
 .loop@0_start:
    LDA   __local_main__shadow_0
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    LDA   __local_main__shadow_1
    SBC   #$00
    BVC   .jcmp_novf@0

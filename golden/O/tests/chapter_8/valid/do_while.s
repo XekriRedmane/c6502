@@ -22,8 +22,7 @@ main:
    ASL   __local_main__a_0
    ROL   __local_main__a_1
    LDA   __local_main__a_0
-   SEC
-   SBC   #$0B
+   CMP   #$0B
    LDA   __local_main__a_1
    SBC   #$00
    BVC   .jcmp_novf@0

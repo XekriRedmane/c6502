@@ -81,8 +81,7 @@ ulong_max_leq_l:
    SUBROUTINE
 
    LDA   l
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   l+1
    SBC   #$FF
    LDA   l+2

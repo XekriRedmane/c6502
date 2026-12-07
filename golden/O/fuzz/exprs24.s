@@ -150,23 +150,19 @@ check:
 .sx_done@10:
    STA   __local_check__0
    LDA   v3
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   __local_check__0
    SBC   #$00
    BVC   .cmp_novf@11
    EOR   #$80
 .cmp_novf@11:
    ASL
-   LDA   #$00
-   ROL
-   CLC
-   ADC   v3
+   LDA   v3
+   ADC   #$00
    BCC   .carry_inc@0
    INC   __local_check__2
 .carry_inc@0:
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   __local_check__2
    SBC   #$00
    BVC   .cmp_novf@12

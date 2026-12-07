@@ -597,8 +597,7 @@ f18:
    ADC   #$FF
    STA   __local_f18__l20
    LDA   __local_f18__0
-   SEC
-   SBC   #$85
+   CMP   #$85
    LDA   __local_f18__l20
    SBC   #$B0
    TYA

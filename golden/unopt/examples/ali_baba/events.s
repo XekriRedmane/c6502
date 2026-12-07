@@ -221,8 +221,7 @@ check_can_leave:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$40
+   CMP   #$40
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -682,8 +681,7 @@ update_event_list:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$C0
+   CMP   #$C0
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -750,9 +748,8 @@ update_event_list:
    INY
    STA   (FP),Y
    LDA   #$D0
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -1120,8 +1117,7 @@ trigger_scene_event:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$D3
+   CMP   #$D3
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1477,8 +1473,7 @@ clear_treasure_digits:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1996,8 +1991,7 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$C9
+   CMP   #$C9
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2131,9 +2125,8 @@ pickup_treasure:
    STA   (FP),Y
    LDY   #$31
    LDA   (FP),Y
-   SEC
    LDY   #$33
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$34
@@ -2767,9 +2760,8 @@ pickup_treasure:
    STA   (FP),Y
    LDY   #$90
    LDA   (FP),Y
-   SEC
    LDY   #$92
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$93
@@ -3392,10 +3384,8 @@ pick_random_mob:
    LDY   #$1F
    STA   (FP),Y
    LDA   #$00
-   SEC
    DEY
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@47
@@ -3617,8 +3607,7 @@ process_char_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$40
+   CMP   #$40
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3673,9 +3662,8 @@ process_char_events:
    STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
-   SEC
    LDY   #$18
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$19
@@ -4739,9 +4727,8 @@ random_events:
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   SEC
    LDY   #$04
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$05
@@ -4793,9 +4780,8 @@ random_events:
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
-   SEC
    LDY   #$0C
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$0D
@@ -4847,9 +4833,8 @@ random_events:
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
-   SEC
    LDY   #$14
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$15
@@ -4901,9 +4886,8 @@ random_events:
    STA   (FP),Y
    LDY   #$1A
    LDA   (FP),Y
-   SEC
    LDY   #$1C
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$1D
@@ -4942,9 +4926,8 @@ random_events:
    STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
-   SEC
    LDY   #$23
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$24
@@ -4983,9 +4966,8 @@ random_events:
    STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
-   SEC
    LDY   #$2A
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$2B
@@ -5019,8 +5001,7 @@ random_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -6529,8 +6510,7 @@ init_drop_display:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -6870,8 +6850,7 @@ adj_drop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   DROP_AMOUNT
+   CMP   DROP_AMOUNT
    INY
    LDA   (FP),Y
    SBC   DROP_AMOUNT+1
@@ -7162,10 +7141,8 @@ drop_gold_exec:
    INY
    STA   (FP),Y
    LDA   #$00
-   SEC
    DEY
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@115

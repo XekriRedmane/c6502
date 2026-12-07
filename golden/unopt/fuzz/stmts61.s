@@ -1447,9 +1447,8 @@ main:
 .and_end@6:
    LDY   #$14
    LDA   (FP),Y
-   SEC
    LDY   #$1C
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$15
    LDA   (FP),Y
    LDY   #$1D

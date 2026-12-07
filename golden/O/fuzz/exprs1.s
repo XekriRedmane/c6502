@@ -59,15 +59,17 @@ check:
    LDA   #$00
    STA   __local_check__fail_1
 .if_end@0:
+   LDA   #$FF
+   CMP   v4
    SEC
-   BCS   .if_end@3
+   BCS   .vthread@0
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
    LDA   #$00
    STA   __local_check__fail_1
-.if_end@3:
    LDA   #$FF
+.vthread@0:
    CLC
    ADC   v5
    STA   __local_check__1
@@ -156,8 +158,7 @@ check:
    STA   __local_check__fail_0
 .if_end@13:
    LDA   v0
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   #$00
    SBC   v2+1
    LDA   #$00
@@ -173,18 +174,15 @@ check:
    STA   __local_check__r_0
    STA   __local_check__r_1
    LDA   v5
-   SEC
-   SBC   v1
+   CMP   v1
    LDA   v5+1
    SBC   v1+1
    LDA   v5+2
    SBC   __local_check__r_0
    LDA   v5+3
    SBC   __local_check__r_1
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_check__2
+   LDA   __local_check__2
+   ADC   #$00
    STA   __local_check__r_0
    LDA   #$00
    ADC   #$00

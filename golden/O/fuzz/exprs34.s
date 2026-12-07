@@ -94,9 +94,7 @@ check:
    STA   HARGS+4
    JSR   lsr32
    LDA   #$00
-   SEC
-   SBC   HARGS+5
-   LDA   #$00
+   CMP   HARGS+5
    SBC   HARGS+6
    LDA   #$00
    SBC   HARGS+7

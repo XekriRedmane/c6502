@@ -274,8 +274,7 @@ validate_one_int_struct:
 .loop@0_start:
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$07
+   CMP   #$07
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1378,8 +1377,7 @@ validate_two_int_struct:
 .loop@1_start:
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$0F
+   CMP   #$0F
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -5485,8 +5483,7 @@ validate_stack_struct:
 .loop@2_start:
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$1C
+   CMP   #$1C
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -6803,8 +6800,7 @@ validate_irregular_stack_struct:
 .loop@3_start:
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$13
+   CMP   #$13
    INY
    LDA   (FP),Y
    SBC   #$00

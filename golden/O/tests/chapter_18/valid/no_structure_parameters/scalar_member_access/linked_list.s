@@ -83,8 +83,7 @@ array_to_list:
    STY   __local_array_to_list__i_1
 .loop@0_start:
    LDA   __local_array_to_list__i_0
-   SEC
-   SBC   __zpabi_array_to_list__count_0
+   CMP   __zpabi_array_to_list__count_0
    LDA   __local_array_to_list__i_1
    SBC   __zpabi_array_to_list__count_1
    BVC   .jcmp_novf@0
@@ -196,8 +195,7 @@ main:
    LDX   #$00
 .loop@1_start:
    LDA   __local_main__i
-   SEC
-   SBC   #$04
+   CMP   #$04
    TXA
    SBC   #$00
    BVC   .jcmp_novf@1

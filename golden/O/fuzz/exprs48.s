@@ -115,8 +115,7 @@ check:
    STA   HARGS+3
    JSR   sdivmod32
    LDA   v0
-   SEC
-   SBC   #$79
+   CMP   #$79
    LDA   v0+1
    SBC   #$6B
    LDA   v0+2
@@ -131,8 +130,7 @@ check:
    ROL
    STA   __local_check__r_2
    LDA   v5
-   SEC
-   SBC   __local_check__r_2
+   CMP   __local_check__r_2
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@6
@@ -202,8 +200,7 @@ check:
    STA   HARGS+7
    JSR   udivmod32
    LDA   #$01
-   SEC
-   SBC   HARGS+12
+   CMP   HARGS+12
    LDA   #$00
    SBC   HARGS+13
    LDA   #$00

@@ -61,9 +61,8 @@ refresh_hit_entities:
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
-   SEC
    LDY   #$09
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$0A
@@ -127,8 +126,7 @@ refresh_hit_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$2F
+   CMP   #$2F
    INY
    LDA   (FP),Y
    SBC   #$00

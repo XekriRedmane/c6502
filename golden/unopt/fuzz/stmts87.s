@@ -1112,9 +1112,8 @@ f11:
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
-   SEC
    LDY   #$22
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
    LDY   #$23
@@ -1198,8 +1197,7 @@ f11:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1264,8 +1262,7 @@ f11:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -187,8 +187,7 @@ beam_target_draw:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -405,9 +404,8 @@ beam_target_draw:
    INY
    STA   (FP),Y
    LDA   #$25
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -437,9 +435,8 @@ beam_target_draw:
    INY
    STA   (FP),Y
    LDA   #$23
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -500,9 +497,8 @@ beam_target_draw:
    STA   (FP),Y
    LDY   #$4E
    LDA   (FP),Y
-   SEC
    LDY   #$50
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$51
@@ -561,9 +557,8 @@ beam_target_draw:
    STA   (FP),Y
    LDY   #$59
    LDA   (FP),Y
-   SEC
    LDY   #$5B
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$5C

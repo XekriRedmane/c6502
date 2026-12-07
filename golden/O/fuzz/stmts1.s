@@ -291,8 +291,7 @@ f10:
    INC   ga7+1
 .inc_done@0:
    LDA   gs8+2
-   SEC
-   SBC   z4
+   CMP   z4
    LDA   #$00
    SBC   z4+1
    LDA   #$00
@@ -336,8 +335,7 @@ f17:
    JSR   f10
    STA   __local_f17__l25
    LDA   #$7F
-   SEC
-   SBC   z5
+   CMP   z5
    LDA   #$00
    SBC   z5+1
    LDA   #$00
@@ -505,7 +503,7 @@ f29:
    LDA   __local_f29__l34+1
    STA   __local_f29__0
    LDA   @21.s36
-   SBC   __local_f29__1
+   CMP   __local_f29__1
    LDA   @21.s36+1
    SBC   __local_f29__0
    LDA   @21.s36+2

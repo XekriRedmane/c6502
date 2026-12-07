@@ -41,9 +41,8 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -58,10 +57,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   SEC
    DEY
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@2

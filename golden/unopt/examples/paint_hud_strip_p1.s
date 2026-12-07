@@ -76,8 +76,7 @@ paint_hud_strip_p1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$07
+   CMP   #$07
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -172,9 +171,8 @@ paint_hud_strip_p1:
    STA   (FP),Y
    LDY   #$19
    LDA   (FP),Y
-   SEC
    LDY   #$1F
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$1A
    LDA   (FP),Y
    LDY   #$20

@@ -55,9 +55,7 @@ main:
    LDX   #$00
    LDY   #$00
 .loop@0_start:
-   TXA
-   SEC
-   SBC   #$04
+   CPX   #$04
    TYA
    SBC   #$00
    BVC   .jcmp_novf@1
@@ -85,9 +83,7 @@ main:
    LDX   #$04
    LDY   #$00
 .loop@1_start:
-   TXA
-   SEC
-   SBC   #$08
+   CPX   #$08
    TYA
    SBC   #$00
    BVC   .jcmp_novf@3
@@ -166,9 +162,7 @@ main:
    LDX   #$00
    LDY   #$00
 .loop@2_start:
-   TXA
-   SEC
-   SBC   #$06
+   CPX   #$06
    TYA
    SBC   #$00
    BVC   .jcmp_novf@4

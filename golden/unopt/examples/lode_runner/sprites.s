@@ -439,8 +439,7 @@ compute_shifted_sprite:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$21
+   CMP   #$21
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1006,8 +1005,7 @@ draw_sprite:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$21
+   CMP   #$21
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1187,8 +1185,7 @@ draw_sprite:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1707,8 +1704,7 @@ erase_sprite_at_pixel_coords:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1762,8 +1758,7 @@ erase_sprite_at_pixel_coords:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$21
+   CMP   #$21
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1855,9 +1850,8 @@ erase_sprite_at_pixel_coords:
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y
-   SEC
    LDY   #$26
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$27
@@ -2241,8 +2235,7 @@ draw_sprite_at_pixel_coords:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2296,8 +2289,7 @@ draw_sprite_at_pixel_coords:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$21
+   CMP   #$21
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2389,9 +2381,8 @@ draw_sprite_at_pixel_coords:
    STA   (FP),Y
    LDY   #$26
    LDA   (FP),Y
-   SEC
    LDY   #$28
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$29

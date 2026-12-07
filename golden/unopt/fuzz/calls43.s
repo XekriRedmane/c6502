@@ -171,9 +171,7 @@ f2:
    LDA   (FP),Y
    LDY   #$01
    STA   (DPTR),Y
-   LDA   #$01
-   SEC
-   SBC   #$64
+   CLC
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@6
@@ -514,9 +512,8 @@ f1:
    INY
    STA   (FP),Y
    LDA   g1
-   SEC
    LDY   #$2D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   g1+1
    INY
    SBC   (FP),Y

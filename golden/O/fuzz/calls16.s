@@ -101,8 +101,7 @@ f3:
    SBC   #$00
    STA   __local_f3__0
    LDA   __local_f3__3
-   SEC
-   SBC   __local_f3__5
+   CMP   __local_f3__5
    LDA   __local_f3__2
    SBC   __local_f3__4
    LDA   __local_f3__1
@@ -132,9 +131,7 @@ f0:
    DEX
    BNE   .shift_loop@1
 .shift_done@2:
-   TYA
-   SEC
-   SBC   __zpabi_f3__p3_0
+   CPY   __zpabi_f3__p3_0
    LDA   #$00
    SBC   __zpabi_f3__p3_1
    LDA   #$00
@@ -153,8 +150,7 @@ f0:
    LDA   (__local_f0__pp),Y
    STA   __zpabi_f3__p3_1
    LDA   #$07
-   SEC
-   SBC   __zpabi_f0__p1_0
+   CMP   __zpabi_f0__p1_0
    LDA   #$00
    SBC   __zpabi_f0__p1_1
    LDA   #$00
@@ -179,8 +175,7 @@ f0:
    INY
    STA   (__local_f0__pp),Y
    LDA   __local_f0__10
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    SBC   g0+1
    LDA   __local_f0__4

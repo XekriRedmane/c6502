@@ -39,8 +39,7 @@ check:
    STA   __local_check__1
    STA   __local_check__fail
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   __local_check__v0
+   CMP   __local_check__v0
    LDA   __zpabi_check__v3_1
    SBC   #$00
    BVC   .cmp_novf@2
@@ -50,9 +49,7 @@ check:
    LDA   #$00
    ROL
    STA   __local_check__0
-   TXA
-   SEC
-   SBC   __zpabi_check__v4_0
+   CPX   __zpabi_check__v4_0
    LDA   __local_check__2
    SBC   __zpabi_check__v4_1
    LDA   __local_check__1
@@ -127,8 +124,7 @@ check:
    STA   __local_check__fail
 .if_end@9:
    LDA   __zpabi_check__v3_0
-   SEC
-   SBC   #$45
+   CMP   #$45
    LDA   __zpabi_check__v3_1
    SBC   #$23
    TXA

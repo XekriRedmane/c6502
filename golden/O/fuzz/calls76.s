@@ -1063,8 +1063,7 @@ f1:
    SBC   #$01
    STA   g0+6
    LDA   $8D
-   SEC
-   SBC   $C9
+   CMP   $C9
    LDA   $8C
    SBC   $C8
    LDA   $8B

@@ -341,8 +341,7 @@ set_cursor_pos:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$50
+   CMP   #$50
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -902,9 +901,8 @@ copy_record_data:
    STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
-   SEC
    LDY   #$23
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$24
@@ -2213,9 +2211,8 @@ joy_to_zone:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   SEC
    LDY   #$0C
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$07
    LDA   (FP),Y
    LDY   #$0D
@@ -2290,9 +2287,8 @@ joy_to_zone:
    STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y
-   SEC
    LDY   #$17
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$12
    LDA   (FP),Y
    LDY   #$18
@@ -2855,8 +2851,7 @@ check_input:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3721,9 +3716,8 @@ check_combat_eligibility:
    STA   (FP),Y
    LDY   #$22
    LDA   (FP),Y
-   SEC
    LDY   #$2B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$23
    LDA   (FP),Y
    LDY   #$2C
@@ -5016,9 +5010,8 @@ settings_speed_up:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$04
@@ -5108,9 +5101,8 @@ settings_speed_down:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$01
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$04
    LDA   (FP),Y
    LDY   #$02
@@ -5360,8 +5352,7 @@ format_slot_number:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -5679,9 +5670,8 @@ slot_inc:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$05
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$02
    LDA   (FP),Y
    LDY   #$06
@@ -5761,9 +5751,8 @@ slot_dec:
    INY
    STA   (FP),Y
    LDA   #$01
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -7874,9 +7863,8 @@ setup_slot_iob:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$04
@@ -8249,9 +8237,8 @@ advance_sector:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   SEC
    LDY   #$0D
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$0E
@@ -8674,9 +8661,8 @@ continue_game:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$04
@@ -8841,9 +8827,8 @@ save_game:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$04

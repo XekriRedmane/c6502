@@ -208,8 +208,7 @@ f4:
    STA   HARGS
    JSR   udivmod8
    LDA   HARGS+3
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   #$00
    SBC   #$FF
    BVC   .cmp_novf@1
@@ -354,8 +353,7 @@ f1:
    STA   $81
    LDY   #$07
    LDA   (FP),Y
-   SEC
-   SBC   (FP),Y
+   CMP   (FP),Y
    INY
    LDA   (FP),Y
    SBC   (FP),Y
@@ -363,10 +361,8 @@ f1:
    SBC   $83
    LDA   $80
    SBC   $80
-   LDA   #$00
-   ROL
-   CLC
-   ADC   $82
+   LDA   $82
+   ADC   #$00
    STA   $80
    BCC   .carry_inc@2
    INC   $81

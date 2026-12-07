@@ -72,8 +72,7 @@ main:
    DEC   __local_main__index_3
 .loop@0_start:
    LDA   __local_main__index_0
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    TYA
    SBC   #$FF
    LDA   __local_main__index_2

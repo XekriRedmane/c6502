@@ -225,8 +225,7 @@ f4:
    STX   __local_f4__p0_1
    STY   __local_f4__l0_1
    LDA   g0
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    JSR   f4@run0
    STA   __local_f4__1
    LDA   __zpabi_f4__p1_0
@@ -367,8 +366,7 @@ f4:
    STY   __local_f4__it_1
 .loop@1_start:
    LDA   __local_f4__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f4__it_1
    SBC   #$00
    BVC   .jcmp_novf@19
@@ -401,18 +399,15 @@ f4:
    STA   __local_f4__1
    STA   __zpabi_f5__p3_0
    LDA   __zpabi_f4__p2_0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   __zpabi_f4__p2_1
    SBC   g0+1
    LDA   __local_f4__1
    SBC   g0+2
    LDA   __zpabi_f5__p3_0
    SBC   g0+3
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f4__2
+   LDA   __local_f4__2
+   ADC   #$00
    BCC   .carry_inc@1
    INC   __local_f4__9
 .carry_inc@1:
@@ -420,8 +415,7 @@ f4:
    RTS
 .f4@reach@0:
    LDA   #$03
-   SEC
-   SBC   __local_f4__l0_0
+   CMP   __local_f4__l0_0
    LDA   #$00
    SBC   __local_f4__l0_1
    LDA   #$00
@@ -433,8 +427,7 @@ f4:
 .sx_done@21:
    STA   __local_f4__3
    LDA   __zpabi_f4__p1_0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   __zpabi_f4__p1_1
    SBC   g0+1
    LDA   #$00
@@ -445,8 +438,7 @@ f4:
    ROL
    STA   __local_f4__1
    LDA   __local_f4__19
-   SEC
-   SBC   __zpabi_f4__p1_0
+   CMP   __zpabi_f4__p1_0
    LDA   __local_f4__18
    SBC   __local_f4__9
    LDA   __local_f4__17
@@ -499,10 +491,8 @@ f4:
    LDA   __local_f4__1
    JSR   f5
    DC.B  $7F, $05, $78, $00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f4__it_0
+   LDA   __local_f4__it_0
+   ADC   #$00
    STA   __local_f4__1
    LDA   #$00
    ADC   __local_f4__it_1
@@ -617,8 +607,7 @@ f3:
    STA   __local_f3__1
    STA   __local_f3__0
    LDA   __local_f3__18
-   SEC
-   SBC   __local_f3__15
+   CMP   __local_f3__15
    LDA   #$00
    SBC   #$00
    LDA   __local_f3__17
@@ -629,10 +618,8 @@ f3:
    EOR   #$80
 .cmp_novf@40:
    ASL
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f3__3
+   LDA   __local_f3__3
+   ADC   #$00
    BCC   .carry_inc@2
    INC   __local_f3__2
 .carry_inc@2:
@@ -672,8 +659,7 @@ f3:
    STY   __local_f3__it_1
 .loop@2_start:
    LDA   __local_f3__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f3__it_1
    SBC   #$00
    BVC   .jcmp_novf@45
@@ -725,10 +711,8 @@ f3:
    LDA   __local_f3__l3_0
    JSR   f5
    DC.B  $41, $00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f3__it_0
+   LDA   __local_f3__it_0
+   ADC   #$00
    STA   __local_f3__5
    LDA   #$00
    ADC   __local_f3__it_1
@@ -841,8 +825,7 @@ f3:
    ADC   __local_f3__0
    STA   g0+3
    LDA   #$FF
-   SEC
-   SBC   __local_f3__l3_0
+   CMP   __local_f3__l3_0
    LDA   #$00
    SBC   __local_f3__l3_1
    LDA   #$00
@@ -872,8 +855,7 @@ f3:
    STA   __local_f3__1
 .and_end@7:
    LDA   __local_f3__2
-   SEC
-   SBC   __local_f3__1
+   CMP   __local_f3__1
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@49
@@ -1061,8 +1043,7 @@ f0:
 .cmp_end@58:
    STA   __local_f0__0
    LDA   __local_f0__q
-   SEC
-   SBC   __local_f0__0
+   CMP   __local_f0__0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@60

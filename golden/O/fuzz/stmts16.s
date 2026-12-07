@@ -384,8 +384,7 @@ main:
    LDA   #$FF
    JSR   f8
    LDA   ga5
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   #$00
    ROL
    STA   __local_main__1

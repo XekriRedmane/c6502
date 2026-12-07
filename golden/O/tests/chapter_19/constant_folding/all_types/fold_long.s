@@ -194,9 +194,7 @@ target_lt:
 target_le:
    SUBROUTINE
 
-   LDA   #$00
-   SEC
-   SBC   #$80
+   CLC
    JSR   target_le@run0
    JSR   target_le@run0
    LDA   #$00

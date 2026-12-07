@@ -153,8 +153,7 @@ check:
 .cmp_end@16:
    STA   __local_check__r
    LDA   v1
-   SEC
-   SBC   __local_check__r
+   CMP   __local_check__r
    LDA   __local_check__0
    SBC   #$00
    BVC   .cmp_novf@18
@@ -165,8 +164,7 @@ check:
    ROL
    STA   __local_check__r
    LDA   __local_check__2
-   SEC
-   SBC   __local_check__r
+   CMP   __local_check__r
    LDA   #$00
    SBC   #$00
    BVC   .jcmp_novf@19
@@ -208,9 +206,6 @@ check:
    SBC   __local_check__2
    LDA   __local_check__0
    SBC   __local_check__1
-   LDA   #$00
-   ROL
-   LSR
    BCC   .if_end@6
    LDA   __local_check__fail_0
    ORA   #$10
@@ -275,8 +270,7 @@ check:
    SBC   __local_check__r
    STA   __local_check__r
    LDA   v4
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   __local_check__1
    SBC   __local_check__r
    BVC   .cmp_novf@30
@@ -319,8 +313,7 @@ check:
    SBC   __local_check__r
    LDA   #$00
    ROL
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@35
@@ -355,8 +348,7 @@ check:
    STA   __local_check__0
    STA   __local_check__r
    LDA   v1
-   SEC
-   SBC   v3
+   CMP   v3
    LDA   __local_check__1
    SBC   v3+1
    LDA   __local_check__0

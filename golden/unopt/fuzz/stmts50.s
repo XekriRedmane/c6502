@@ -1780,8 +1780,7 @@ f16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1873,9 +1872,8 @@ f16:
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
-   SEC
    LDY   #$15
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
    LDY   #$16
@@ -2397,9 +2395,8 @@ f16:
    STA   (FP),Y
    LDY   #$83
    LDA   (FP),Y
-   SEC
    LDY   #$7F
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$84
    LDA   (FP),Y
    LDY   #$80
@@ -3202,8 +3199,7 @@ f20:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3543,9 +3539,8 @@ f20:
    STA   (FP),Y
    LDY   #$5F
    LDA   (FP),Y
-   SEC
    LDY   #$65
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$60
    LDA   (FP),Y
    LDY   #$66
@@ -3983,8 +3978,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4041,8 +4035,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00

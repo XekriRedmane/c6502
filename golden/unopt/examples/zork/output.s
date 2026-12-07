@@ -160,8 +160,7 @@ buffer_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$20
+   CMP   #$20
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -209,8 +208,7 @@ buffer_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$60
+   CMP   #$60
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -240,8 +238,7 @@ buffer_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$80
+   CMP   #$80
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -357,9 +354,8 @@ buffer_char:
    STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
-   SEC
    LDY   #$24
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$22
    LDA   (FP),Y
    LDY   #$25
@@ -532,9 +528,8 @@ buffer_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$3D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$41
    LDA   (FP),Y
    LDY   #$3E
@@ -1047,9 +1042,8 @@ dump_buffer_with_more:
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   SEC
    LDY   #$05
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$03
    LDA   (FP),Y
    LDY   #$06

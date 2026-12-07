@@ -201,9 +201,8 @@ le:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$01
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$04
    LDA   (FP),Y
    LDY   #$02
@@ -632,10 +631,8 @@ test_for_loop_char:
    LDY   #$06
    STA   (FP),Y
    LDA   #$00
-   SEC
    DEY
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@7

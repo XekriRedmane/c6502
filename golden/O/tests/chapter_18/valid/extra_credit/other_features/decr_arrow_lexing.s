@@ -25,8 +25,7 @@ main:
    INC   __local_main__4
 .carry_inc@0:
    LDA   #<__local_main__arr
-   SEC
-   SBC   __local_main__2
+   CMP   __local_main__2
    LDA   #>__local_main__arr
    SBC   __local_main__4
    BCS   .if_end@0

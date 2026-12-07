@@ -90,8 +90,7 @@ check:
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+6
-   SEC
-   SBC   __zpabi_check__v4
+   CMP   __zpabi_check__v4
    LDA   HARGS+7
    SBC   __local_check__2
    BVC   .cmp_novf@5

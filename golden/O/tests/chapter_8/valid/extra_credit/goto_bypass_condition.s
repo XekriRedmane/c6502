@@ -19,9 +19,7 @@ main:
    BNE   .inc_done@0
    INX
 .inc_done@0:
-   TYA
-   SEC
-   SBC   #$0A
+   CPY   #$0A
    TXA
    SBC   #$00
    BVC   .jcmp_novf@0

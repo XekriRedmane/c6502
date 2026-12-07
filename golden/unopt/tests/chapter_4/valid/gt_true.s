@@ -25,9 +25,7 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$0A
-   SEC
-   SBC   #$0F
+   CLC
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@0

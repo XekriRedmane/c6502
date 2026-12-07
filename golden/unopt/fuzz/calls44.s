@@ -418,10 +418,8 @@ rec:
    LDY   #$14
    STA   (FP),Y
    LDA   #$00
-   SEC
    LDY   #$39
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@4
@@ -1494,8 +1492,7 @@ f3:
 .loop@1_start:
    LDY   #$38
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1865,9 +1862,7 @@ f2:
    LDA   g2+1
    INY
    STA   (FP),Y
-   LDA   #$FF
    SEC
-   SBC   #$01
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@41
@@ -2164,8 +2159,7 @@ f2:
 .loop@2_start:
    LDY   #$30
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00

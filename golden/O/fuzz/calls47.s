@@ -404,8 +404,7 @@ f3:
    STY   $C0
 .loop@1_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@11
@@ -537,12 +536,9 @@ f2:
    JSR   ssum
    DC.B  $C1, $FF, $00
    LDA   #$03
-   SEC
-   SBC   __local_f2__0
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __zpabi_f2__py
+   CMP   __local_f2__0
+   LDA   __zpabi_f2__py
+   ADC   #$00
    STA   __local_f2__p0_1
    LDA   #$01
    CLC

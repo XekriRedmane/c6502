@@ -115,8 +115,7 @@ check:
    STA   HARGS+15
    JSR   sdivmod64
    LDA   #$80
-   SEC
-   SBC   __zpabi_check__v5_0
+   CMP   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
    LDA   #$00
@@ -141,8 +140,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   HARGS+24
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   HARGS+25
    SBC   #$00
    LDA   HARGS+26
@@ -158,8 +156,7 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   #$00
    SBC   #$00
    BVC   .jcmp_novf@7
@@ -238,8 +235,7 @@ check:
    STA   __local_check__0
    DEC   __local_check__0
    LDA   __zpabi_check__v2_0
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __zpabi_check__v2_1
    SBC   #$7F
    LDA   __zpabi_check__v2_2

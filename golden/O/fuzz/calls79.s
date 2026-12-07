@@ -200,8 +200,7 @@ f3:
    SUBROUTINE
 
    LDA   g0
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   g0+1
    SBC   #$00
    BVC   .cmp_novf@1
@@ -210,8 +209,7 @@ f3:
    ASL
    LDA   #$00
    ROL
-   SEC
-   SBC   #$07
+   CMP   #$07
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@2
@@ -222,18 +220,15 @@ f3:
    ROL
    STA   __local_f3__2
    LDA   g0
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   g0+1
    SBC   #$00
    BVC   .cmp_novf@3
    EOR   #$80
 .cmp_novf@3:
    ASL
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __zpabi_f3__py
+   LDA   __zpabi_f3__py
+   ADC   #$00
    STA   __local_f3__1
    LDA   #$00
    ADC   #$00
@@ -519,8 +514,7 @@ f1:
    LDA   HARGS+8
    STA   $86
    LDA   g0
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   g0+1
    SBC   #$00
    BVC   .cmp_novf@21
@@ -591,8 +585,7 @@ f1:
    STA   $86
    STA   $85
    LDA   $C3
-   SEC
-   SBC   $88
+   CMP   $88
    LDA   #$00
    SBC   $87
    LDA   $C2
@@ -627,8 +620,7 @@ f1:
    INC   g0+1
 .carry_inc@0:
    LDA   #$64
-   SEC
-   SBC   $C3
+   CMP   $C3
    LDA   #$00
    SBC   #$00
    LDA   #$00
@@ -692,8 +684,7 @@ f0:
    SUBROUTINE
 
    LDA   #$07
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    SBC   g0+1
    BVC   .cmp_novf@31
@@ -717,8 +708,7 @@ f0:
    ROL
    STA   __local_f0__0
    LDA   __local_f0__1
-   SEC
-   SBC   __local_f0__0
+   CMP   __local_f0__0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@32

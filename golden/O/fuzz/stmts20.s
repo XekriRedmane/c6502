@@ -346,8 +346,7 @@ f22:
    INY
    STA   (__local_f22__pp23),Y
    LDA   @12.s27
-   SEC
-   SBC   z4
+   CMP   z4
    LDA   #$00
    SBC   z4+1
    BVC   .jcmp_novf@6

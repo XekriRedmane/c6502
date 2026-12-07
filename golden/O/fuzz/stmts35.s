@@ -452,8 +452,7 @@ f16:
    LDY   #$00
    STA   (__zpabi_f16__pp20_0),Y
    LDA   ga3+8
-   SEC
-   SBC   __local_f16__4
+   CMP   __local_f16__4
    LDA   ga3+9
    SBC   #$00
    LDA   ga3+10

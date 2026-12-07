@@ -301,8 +301,7 @@ f11:
    JSR   fin2@run3
    STA   __zpabi_mix__v_1
    LDA   g2
-   SEC
-   SBC   __zpabi_mix__v_0
+   CMP   __zpabi_mix__v_0
    LDA   g2+1
    SBC   __zpabi_mix__v_1
    LDA   #$00
@@ -580,7 +579,7 @@ f26:
 .sx_done@27:
    STA   __local_f26__l32
    LDA   #$FF
-   SBC   __zpabi_mix__v_0
+   CMP   __zpabi_mix__v_0
    LDA   #$00
    SBC   #$00
    LDA   #$00

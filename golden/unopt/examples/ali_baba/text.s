@@ -1088,9 +1088,8 @@ render_stream:
    STA   (FP),Y
    LDY   #$31
    LDA   (FP),Y
-   SEC
    LDY   #$33
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$34
@@ -1845,9 +1844,8 @@ display_message_loop:
    INY
    STA   (FP),Y
    LDA   #$80
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -1995,9 +1993,8 @@ display_message_loop:
    INY
    STA   (FP),Y
    LDA   #$01
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -3026,9 +3023,8 @@ print_string:
    INY
    STA   (FP),Y
    LDA   #$80
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -3087,9 +3083,8 @@ print_string:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$0B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
    LDY   #$0C

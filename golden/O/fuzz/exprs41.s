@@ -66,8 +66,7 @@ check:
    AND   #$3F
    STA   __local_check__0
    LDA   __local_check__3
-   SEC
-   SBC   #$7F
+   CMP   #$7F
    LDA   __local_check__2
    SBC   #$00
    LDA   __local_check__1
@@ -162,8 +161,7 @@ check:
    AND   #$03
    STA   __local_check__0
    LDA   v5
-   SEC
-   SBC   __local_check__5
+   CMP   __local_check__5
    LDA   v5+1
    SBC   #$00
    LDA   __local_check__9
@@ -346,8 +344,7 @@ check:
 .sx_done@25:
    STA   __local_check__2
    LDA   v2
-   SEC
-   SBC   v2
+   CMP   v2
    LDA   v2+1
    SBC   v2+1
    LDA   v2+2

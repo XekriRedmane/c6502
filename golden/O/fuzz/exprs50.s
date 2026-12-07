@@ -43,8 +43,7 @@ check:
    STA   __local_check__v0_0
    STX   __local_check__v0_1
    STY   __local_check__v3
-   SEC
-   SBC   __zpabi_check__v2_0
+   CMP   __zpabi_check__v2_0
    TXA
    SBC   __zpabi_check__v2_1
    LDA   #$00
@@ -140,8 +139,7 @@ check:
 .cmp_end@5:
    STA   __local_check__1
    LDA   __zpabi_check__v4_0
-   SEC
-   SBC   __zpabi_check__v4_0
+   CMP   __zpabi_check__v4_0
    LDA   __zpabi_check__v4_1
    SBC   __zpabi_check__v4_1
    LDA   __zpabi_check__v4_2
@@ -233,8 +231,7 @@ check:
    SBC   __local_check__8
    LDA   #$00
    ROL
-   SEC
-   SBC   __local_check__1
+   CMP   __local_check__1
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@15
@@ -264,14 +261,11 @@ check:
    EOR   __zpabi_check__v1_0
    STA   __local_check__6
    LDA   __zpabi_check__v2_0
-   SEC
-   SBC   #$07
+   CMP   #$07
    LDA   __zpabi_check__v2_1
    SBC   #$00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_check__6
+   LDA   __local_check__6
+   ADC   #$00
    TAX
    LDA   __zpabi_check__v5_0
    STA   __local_check__0

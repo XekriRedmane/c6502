@@ -192,8 +192,7 @@ move_guards:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -394,10 +393,8 @@ guard_in_hole:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
-   SEC
    DEY
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    BVC   .cmp_novf@9
@@ -2066,9 +2063,8 @@ inc_guard_anim_state:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$06
    LDA   (FP),Y
    LDY   #$04
@@ -2106,9 +2102,8 @@ inc_guard_anim_state:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$09
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
    LDY   #$0A
@@ -2245,8 +2240,7 @@ nudge_guard_towards_exact_column:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2381,8 +2375,7 @@ nudge_guard_towards_exact_row:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3380,8 +3373,7 @@ guard_is_supported:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4491,8 +4483,7 @@ guard_fall:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -5180,8 +5171,7 @@ try_guard_move_up:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -5403,8 +5393,7 @@ try_guard_move_down:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -5437,8 +5426,7 @@ try_guard_move_down:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0F
+   CMP   #$0F
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -5723,8 +5711,7 @@ try_guard_move_down:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -5863,8 +5850,7 @@ try_guard_move_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -6595,8 +6581,7 @@ try_guard_move_right:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -7058,8 +7043,7 @@ try_guard_move_right:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -7479,9 +7463,8 @@ move_guard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$02
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$05
    LDA   (FP),Y
    LDY   #$03
@@ -7531,8 +7514,7 @@ move_guard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0D
+   CMP   #$0D
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -7603,8 +7585,7 @@ move_guard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$07
+   CMP   #$07
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -7761,9 +7742,8 @@ pseudo_distance:
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
-   SEC
    LDY   #$09
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$0A
@@ -7902,9 +7882,8 @@ pseudo_distance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$1B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
    LDY   #$1C
@@ -8529,9 +8508,8 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$49
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$4C
    LDA   (FP),Y
    LDY   #$4A
@@ -8891,9 +8869,8 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$80
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$83
    LDA   (FP),Y
    LDY   #$81
@@ -9503,9 +9480,8 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    LDY   #$51
    LDA   (FP),Y
-   SEC
    LDY   #$53
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$54
@@ -9710,9 +9686,8 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    LDY   #$71
    LDA   (FP),Y
-   SEC
    LDY   #$73
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$74
@@ -9769,8 +9744,7 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1B
+   CMP   #$1B
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -10086,9 +10060,8 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    LDY   #$AA
    LDA   (FP),Y
-   SEC
    LDY   #$AC
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$AD
@@ -11201,9 +11174,8 @@ consider_move:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$04
@@ -12207,9 +12179,8 @@ guard_run_at_player:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$04

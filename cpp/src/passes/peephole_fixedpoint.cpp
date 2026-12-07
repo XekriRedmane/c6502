@@ -55,6 +55,8 @@
 #include "passes/branch_through_jump.h"
 #include "passes/branch_to_next_drop.h"
 #include "passes/branch_value_thread.h"
+#include "passes/carry_compare.h"
+#include "passes/carry_feed.h"
 #include "passes/carry_halve.h"
 #include "passes/carry_in_add.h"
 #include "passes/carry_inc.h"
@@ -129,6 +131,8 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
        [ctx, slots](P p) { return apply_carry_halve(std::move(p), ctx, slots); }},
       {"carry_in_add",
        [ctx, slots](P p) { return apply_carry_in_add(std::move(p), ctx, slots); }},
+      {"carry_feed",
+       [ctx, slots](P p) { return apply_carry_feed(std::move(p), ctx, slots); }},
       {"inc_peephole", [](P p) { return apply_inc_peephole(std::move(p)); }},
       {"inc_low_byte_test", [](P p) { return apply_inc_low_byte_test(std::move(p)); }},
       {"carry_inc", [](P p) { return apply_carry_inc_peephole(std::move(p)); }},
@@ -160,6 +164,7 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
        [ctx, slots](P p) { return apply_asm_dead_store(std::move(p), ctx, slots); }},
       {"loop_constant_a", [](P p) { return apply_loop_constant_a(std::move(p)); }},
       {"dead_a_arith", [](P p) { return apply_dead_a_arith_elimination(std::move(p)); }},
+      {"carry_compare", [](P p) { return apply_carry_compare(std::move(p)); }},
       {"dead_label_drop", [](P p) { return apply_dead_label_drop(std::move(p)); }},
       {"unreachable_drop", [](P p) { return apply_unreachable_drop(std::move(p)); }},
       {"branch_invert", [](P p) { return apply_branch_invert(std::move(p)); }},

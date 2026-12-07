@@ -44,8 +44,7 @@ test_arr:
    STY   __local_test_arr__i_1
 .loop@0_start:
    LDA   __local_test_arr__i_0
-   SEC
-   SBC   #$04
+   CMP   #$04
    LDA   __local_test_arr__i_1
    SBC   #$00
    BVC   .jcmp_novf@0
@@ -140,8 +139,7 @@ test_array_of_pointers:
    LDY   #$00
 .loop@1_start:
    LDA   __local_test_array_of_pointers__i_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    TYA
    SBC   #$00
    BVC   .jcmp_novf@5
@@ -197,8 +195,7 @@ test_array_of_pointers:
    STY   __local_test_array_of_pointers__i_1
 .loop@2_start:
    LDA   __local_test_array_of_pointers__2
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_test_array_of_pointers__i_1
    SBC   #$00
    BVC   .jcmp_novf@7

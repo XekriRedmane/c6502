@@ -182,8 +182,7 @@ hi_score_screen:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0B
+   CMP   #$0B
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -643,8 +642,7 @@ hi_score_screen:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -918,9 +916,8 @@ beats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$0A
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$10
    LDA   (FP),Y
    LDY   #$0B
@@ -974,8 +971,7 @@ beats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1171,9 +1167,8 @@ beats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$31
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$3E
    LDA   (FP),Y
    LDY   #$32
@@ -2390,8 +2385,7 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$C1
+   CMP   #$C1
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2420,8 +2414,7 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$DB
+   CMP   #$DB
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2540,8 +2533,7 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00

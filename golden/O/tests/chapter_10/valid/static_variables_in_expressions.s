@@ -15,8 +15,7 @@ main:
    SUBROUTINE
 
    LDA   @0.i
-   SEC
-   SBC   @1.j
+   CMP   @1.j
    LDA   @0.i+1
    SBC   @1.j+1
    BVC   .jcmp_novf@0

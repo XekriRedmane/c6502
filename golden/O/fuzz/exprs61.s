@@ -83,8 +83,7 @@ check:
    AND   #$7F
    STA   __local_check__fail
    LDA   __local_check__r_1
-   SEC
-   SBC   HARGS+9
+   CMP   HARGS+9
    LDA   #$00
    SBC   HARGS+10
    LDA   __local_check__r_3
@@ -160,8 +159,7 @@ check:
    STA   __local_check__r_5
    STA   __local_check__r_6
    LDA   v3
-   SEC
-   SBC   v4
+   CMP   v4
    TXA
    SBC   v4+1
    LDA   __local_check__r_5
@@ -324,8 +322,7 @@ check:
 .sx_done@17:
    STA   __local_check__r_6
    LDA   v2
-   SEC
-   SBC   v4
+   CMP   v4
    LDA   __local_check__r_6
    SBC   v4+1
    BVC   .cmp_novf@18
@@ -344,8 +341,7 @@ check:
 .sx_done@20:
    STA   __local_check__r_6
    LDA   v2
-   SEC
-   SBC   __local_check__r_4
+   CMP   __local_check__r_4
    LDA   __local_check__r_6
    SBC   #$00
    BVC   .cmp_novf@21
@@ -414,8 +410,7 @@ check:
 .sx_done@24:
    STA   __local_check__r_6
    LDA   v4
-   SEC
-   SBC   v0
+   CMP   v0
    LDA   v4+1
    SBC   __local_check__r_6
    BVC   .cmp_novf@25
@@ -440,8 +435,7 @@ check:
    AND   #$7F
    STA   __local_check__r_6
    LDA   __local_check__6
-   SEC
-   SBC   __local_check__r_0
+   CMP   __local_check__r_0
    LDA   __local_check__5
    SBC   #$00
    LDA   __local_check__4

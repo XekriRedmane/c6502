@@ -204,8 +204,7 @@ f2:
    STA   HARGS+3
    JSR   asl32
    LDA   __local_f2__5
-   SEC
-   SBC   HARGS+5
+   CMP   HARGS+5
    LDA   __local_f2__4
    SBC   HARGS+6
    LDA   __local_f2__3
@@ -239,8 +238,7 @@ f0:
    AND   #$03
    STA   __local_f0__compound_literal_2
    LDA   g1
-   SEC
-   SBC   HARGS+9
+   CMP   HARGS+9
    LDA   #$00
    SBC   HARGS+10
    LDA   __local_f0__compound_literal_0

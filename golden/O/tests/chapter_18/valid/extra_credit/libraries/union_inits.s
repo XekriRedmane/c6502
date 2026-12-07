@@ -176,8 +176,7 @@ validate_nested:
    BPL   .jcmp_skip@10
 .loop@0_start:
    LDA   __local_validate_nested__i
-   SEC
-   SBC   #$09
+   CMP   #$09
    TXA
    SBC   #$00
    BVC   .jcmp_novf@9

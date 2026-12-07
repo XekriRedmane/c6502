@@ -485,8 +485,7 @@ f0:
    STA   $81
    STA   $80
    LDA   g1
-   SEC
-   SBC   $83
+   CMP   $83
    LDA   g1+1
    SBC   #$00
    LDA   g1+2
@@ -652,8 +651,7 @@ f0:
    STY   $C0
 .loop@0_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@23

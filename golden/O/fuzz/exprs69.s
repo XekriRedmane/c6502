@@ -135,8 +135,7 @@ check:
    STA   __local_check__fail_0
 .if_end@3:
    LDA   v4
-   SEC
-   SBC   v4
+   CMP   v4
    LDA   v4+1
    SBC   v4+1
    BVC   .cmp_novf@11
@@ -236,6 +235,8 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .vthread@0:
+   LDA   v3
+   CMP   v1
    LDA   #$FF
    STA   __local_check__3
    STA   __local_check__2
@@ -275,8 +276,7 @@ check:
    SBC   HARGS+15
    STA   __local_check__r_3
    LDA   __local_check__r_0
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   __local_check__r_1
    SBC   __local_check__2
    LDA   __local_check__r_2

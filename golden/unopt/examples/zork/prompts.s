@@ -510,8 +510,7 @@ please_insert_save_diskette:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$30
+   CMP   #$30
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -540,8 +539,7 @@ please_insert_save_diskette:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$38
+   CMP   #$38
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -680,8 +678,7 @@ please_insert_save_diskette:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$31
+   CMP   #$31
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -710,8 +707,7 @@ please_insert_save_diskette:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$38
+   CMP   #$38
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -911,8 +907,7 @@ please_insert_save_diskette:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$31
+   CMP   #$31
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -941,8 +936,7 @@ please_insert_save_diskette:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$33
+   CMP   #$33
    INY
    LDA   (FP),Y
    SBC   #$00

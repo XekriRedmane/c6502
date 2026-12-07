@@ -144,8 +144,7 @@ f1:
    STY   __local_f1__it_1
 .loop@1_start:
    LDA   __local_f1__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f1__it_1
    SBC   #$00
    BVC   .jcmp_novf@7
@@ -247,18 +246,15 @@ f0:
    STA   __zpabi_f1__p0_2
    STA   __local_f0__0
    LDA   __zpabi_f1__p0_0
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   #$00
    SBC   #$00
    LDA   __zpabi_f1__p0_2
    SBC   #$00
    LDA   __local_f0__0
    SBC   #$00
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __zpabi_f0__py
+   LDA   __zpabi_f0__py
+   ADC   #$00
    STA   __zpabi_f1__p0_2
    LDA   #$00
    ADC   #$00
@@ -276,8 +272,7 @@ f0:
    STY   __local_f0__it_1
 .loop@2_start:
    LDA   __local_f0__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f0__it_1
    SBC   #$00
    BVC   .jcmp_novf@23
@@ -285,8 +280,7 @@ f0:
 .jcmp_novf@23:
    BPL   .loop@2_break
    LDA   __local_f0__l0_0
-   SEC
-   SBC   __zpabi_f0__p1
+   CMP   __zpabi_f0__p1
    LDA   __local_f0__l0_1
    SBC   __local_f0__3
    BVC   .cmp_novf@24
@@ -305,6 +299,41 @@ f0:
    BMI   .sx_neg@27
    LDA   #$00
    BEQ   .sx_done@28
+.sx_neg@27:
+   LDA   #$FF
+.sx_done@28:
+   STA   __zpabi_f1__p1_2
+   STA   __zpabi_f1__p1_3
+   LDA   #$00
+   AND   __zpabi_f0__p1
+   AND   #$7F
+   TAY
+   LDA   #$00
+   STA   __zpabi_f1__p0_1
+   LDA   __local_f0__l0_0
+   STA   __zpabi_f1__p1_0
+   LDA   __local_f0__l0_1
+   STA   __zpabi_f1__p1_1
+   JSR   f1
+   LDA   __local_f0__it_0
+   ADC   #$00
+   STA   __zpabi_f1__p0_2
+   LDA   #$00
+   ADC   __local_f0__it_1
+   STA   __local_f0__0
+   LDA   __local_f0__l0_0
+   CLC
+   ADC   __zpabi_f1__p0_2
+   STA   __local_f0__l0_0
+   LDA   __local_f0__l0_1
+   ADC   __local_f0__0
+   STA   __local_f0__l0_1
+   INC   __local_f0__it_0
+   BEQ   .lb_skip@0
+   JMP   .loop@2_start
+.lb_skip@0:
+   INC   __local_f0__it_1
+   JMP   .loop@2_start
 .loop@2_break:
    LDA   __local_f0__l0_0
    EOR   __local_f0__p0_0
@@ -332,43 +361,6 @@ f0:
    STA   HARGS+10
    STA   HARGS+11
    RTS
-.sx_neg@27:
-   LDA   #$FF
-.sx_done@28:
-   STA   __zpabi_f1__p1_2
-   STA   __zpabi_f1__p1_3
-   LDA   #$00
-   AND   __zpabi_f0__p1
-   AND   #$7F
-   TAY
-   LDA   #$00
-   STA   __zpabi_f1__p0_1
-   LDA   __local_f0__l0_0
-   STA   __zpabi_f1__p1_0
-   LDA   __local_f0__l0_1
-   STA   __zpabi_f1__p1_1
-   JSR   f1
-   LDA   #$00
-   ROL
-   CLC
-   ADC   __local_f0__it_0
-   STA   __zpabi_f1__p0_2
-   LDA   #$00
-   ADC   __local_f0__it_1
-   STA   __local_f0__0
-   LDA   __local_f0__l0_0
-   CLC
-   ADC   __zpabi_f1__p0_2
-   STA   __local_f0__l0_0
-   LDA   __local_f0__l0_1
-   ADC   __local_f0__0
-   STA   __local_f0__l0_1
-   INC   __local_f0__it_0
-   BEQ   .lb_skip@0
-   JMP   .loop@2_start
-.lb_skip@0:
-   INC   __local_f0__it_1
-   JMP   .loop@2_start
 
 main:
    SUBROUTINE

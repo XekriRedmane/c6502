@@ -328,8 +328,7 @@ f1:
 .or_true@3:
 .or_end@4:
    LDA   g0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g0+1
    SBC   g0+1
    LDA   g0+2
@@ -466,8 +465,7 @@ f0:
    ROL
    STA   $89
    LDA   $8D
-   SEC
-   SBC   $89
+   CMP   $89
    LDA   $8E
    SBC   #$00
    BVC   .cmp_novf@11
@@ -492,9 +490,8 @@ f0:
    STA   $8F
    LDA   #$01
 .vthread@0:
-   SEC
    LDY   #$15
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -508,8 +505,7 @@ f0:
    ROL
    STA   $8E
    LDA   g1
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   g1+1
    SBC   g1+1
    LDA   g1+2

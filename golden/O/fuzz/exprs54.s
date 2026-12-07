@@ -155,8 +155,7 @@ check:
 .lnot_end@3:
    STA   __local_check__0
    LDA   __local_check__3
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   __local_check__2
    SBC   #$00
    BVC   .jcmp_novf@4

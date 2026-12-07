@@ -44,8 +44,7 @@ interlace_blit_p1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$28
+   CMP   #$28
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -115,8 +114,7 @@ interlace_blit_p1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$23
+   CMP   #$23
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -405,8 +405,7 @@ main:
    ADC   g1+1
    STA   __zpabi_mix__v_1
    LDA   gs5+1
-   SEC
-   SBC   __zpabi_mix__v_0
+   CMP   __zpabi_mix__v_0
    LDA   gs5+2
    SBC   __zpabi_mix__v_1
    LDA   gs5+3

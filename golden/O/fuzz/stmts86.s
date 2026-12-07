@@ -463,107 +463,16 @@ f27:
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
-.sx_neg@14:
-   LDA   #$FF
-.sx_done@15:
-   STA   __local_f27__3
-   BMI   .sx_neg@16
-   LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
-   LDA   #$FF
-.sx_done@17:
-   STA   __local_f27__2
-   STA   __zpabi_mix__v_0
-   LDA   g1
-   SEC
-   SBC   #$FF
-   STA   __local_f27__0
-   LDA   __local_f27__3
-   SBC   #$00
-   STA   __local_f27__3
-   LDA   __local_f27__2
-   SBC   #$00
-   STA   __local_f27__2
-   BCS   .carry_inc@1
-   DEC   __zpabi_mix__v_0
-.carry_inc@1:
-   LDA   __local_f27__0
-   SEC
-   SBC   __local_f27__6
-   LDA   __local_f27__3
-   SBC   __local_f27__5
-   LDA   __local_f27__2
-   SBC   __local_f27__4
-   LDA   __zpabi_mix__v_0
-   SBC   #$00
-   BVC   .jcmp_novf@18
-   EOR   #$80
-.jcmp_novf@18:
-   BPL   .vthread@1
-   LDA   g1
-   ASL
-   ASL
-   STA   __local_f27__2
-   STA   g1
-   BMI   .sx_neg@19
-   LDA   #$00
-   BEQ   .sx_done@20
-.vthread@1:
-   LDA   #$00
-   LDX   #$00
-   RTS
-.sx_neg@19:
-   LDA   #$FF
-.sx_done@20:
-   STA   gs7+3
-   LDX   __local_f27__2
-   STX   gs7+2
-   AND   #$01
-   STA   gs7+4
-   LDA   z5
-   ORA   z5+1
-   ORA   z5+2
-   ORA   z5+3
-   BEQ   .and_false@4
-   LDA   #$01
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   BEQ   .and_end@5
-.and_false@4:
-   LDA   #$00
-   STA   __zpabi_mix__v_0
-.and_end@5:
-   ORA   #$00
-   BPL   .sx_done@22
-   LDA   #$FF
-.sx_done@22:
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   LDA   #$00
-   STA   __zpabi_mix__v_1
-   JSR   mix
-   LDX   #$00
-.loop@6_continue:
-   TXA
-   CLC
-   ADC   #$01
-   STA   __local_f27__2
-   CPX   #$04
-   BCS   .vthread@1
+.f27@rot@0:
    LDA   g2
    SEC
    SBC   #$FF
    STA   __local_f27__3
    LDA   __local_f27__2
    BEQ   .if_else@7
+   LDA   #$FF
    LDY   #$00
-   LDA   (gp8),Y
-   STA   __local_f27__0
-   LDA   #$FF
-   SEC
-   SBC   __local_f27__0
-   LDA   #$FF
+   CMP   (gp8),Y
    SBC   #$00
    BVC   .cmp_novf@23
    EOR   #$80
@@ -600,6 +509,93 @@ f27:
    STA   g3+2
    STA   g3+3
    LDX   __local_f27__2
+.loop@6_continue:
+   TXA
+   CLC
+   ADC   #$01
+   STA   __local_f27__2
+   CPX   #$04
+   BCC   .f27@rot@0
+.vthread@1:
+   LDA   #$00
+   LDX   #$00
+   RTS
+.sx_neg@14:
+   LDA   #$FF
+.sx_done@15:
+   STA   __local_f27__3
+   BMI   .sx_neg@16
+   LDA   #$00
+   BEQ   .sx_done@17
+.sx_neg@16:
+   LDA   #$FF
+.sx_done@17:
+   STA   __local_f27__2
+   STA   __zpabi_mix__v_0
+   LDA   g1
+   SEC
+   SBC   #$FF
+   STA   __local_f27__0
+   LDA   __local_f27__3
+   SBC   #$00
+   STA   __local_f27__3
+   LDA   __local_f27__2
+   SBC   #$00
+   STA   __local_f27__2
+   BCS   .carry_inc@1
+   DEC   __zpabi_mix__v_0
+.carry_inc@1:
+   LDA   __local_f27__0
+   CMP   __local_f27__6
+   LDA   __local_f27__3
+   SBC   __local_f27__5
+   LDA   __local_f27__2
+   SBC   __local_f27__4
+   LDA   __zpabi_mix__v_0
+   SBC   #$00
+   BVC   .jcmp_novf@18
+   EOR   #$80
+.jcmp_novf@18:
+   BPL   .vthread@1
+   LDA   g1
+   ASL
+   ASL
+   STA   __local_f27__2
+   STA   g1
+   BMI   .sx_neg@19
+   LDA   #$00
+   BEQ   .sx_done@20
+.sx_neg@19:
+   LDA   #$FF
+.sx_done@20:
+   STA   gs7+3
+   LDX   __local_f27__2
+   STX   gs7+2
+   AND   #$01
+   STA   gs7+4
+   LDA   z5
+   ORA   z5+1
+   ORA   z5+2
+   ORA   z5+3
+   BEQ   .and_false@4
+   LDA   #$01
+   STA   __zpabi_mix__v_0
+   LDA   #$00
+   BEQ   .and_end@5
+.and_false@4:
+   LDA   #$00
+   STA   __zpabi_mix__v_0
+.and_end@5:
+   ORA   #$00
+   BPL   .sx_done@22
+   LDA   #$FF
+.sx_done@22:
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
+   LDA   #$00
+   STA   __zpabi_mix__v_1
+   JSR   mix
+   LDX   #$00
    JMP   .loop@6_continue
 
 main:

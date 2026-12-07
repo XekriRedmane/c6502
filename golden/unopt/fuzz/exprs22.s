@@ -79,8 +79,7 @@ check:
 .if_end@0:
    LDY   #$69
    LDA   (FP),Y
-   SEC
-   SBC   (FP),Y
+   CMP   (FP),Y
    INY
    LDA   (FP),Y
    SBC   (FP),Y
@@ -100,9 +99,8 @@ check:
    LDY   #$0C
    STA   (FP),Y
    LDA   #$07
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -365,8 +363,7 @@ check:
 .if_end@4:
    LDY   #$6F
    LDA   (FP),Y
-   SEC
-   SBC   #$45
+   CMP   #$45
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -585,9 +582,8 @@ check:
    STA   (FP),Y
    LDY   #$50
    LDA   (FP),Y
-   SEC
    LDY   #$6B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$51
    LDA   (FP),Y
    LDY   #$6C

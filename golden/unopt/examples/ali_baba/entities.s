@@ -1285,8 +1285,7 @@ get_entity_fontchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$D5
+   CMP   #$D5
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1323,8 +1322,7 @@ get_entity_fontchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$D2
+   CMP   #$D2
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1490,8 +1488,7 @@ appearance_to_fontchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1833,9 +1830,8 @@ adjust_pc_count:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   SEC
    LDY   #$0E
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$0F
@@ -2497,9 +2493,8 @@ reorder_char:
    INY
    STA   (FP),Y
    LDA   #$80
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -2595,9 +2590,8 @@ reorder_char:
    STA   (FP),Y
    LDY   #$51
    LDA   (FP),Y
-   SEC
    LDY   #$53
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$54
@@ -2715,9 +2709,8 @@ reorder_char:
    STA   (FP),Y
    LDY   #$5F
    LDA   (FP),Y
-   SEC
    LDY   #$61
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$62
@@ -3187,8 +3180,7 @@ classify_entity_type:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$80
+   CMP   #$80
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3251,8 +3243,7 @@ classify_entity_type:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$C0
+   CMP   #$C0
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3315,8 +3306,7 @@ classify_entity_type:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$D2
+   CMP   #$D2
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3379,8 +3369,7 @@ classify_entity_type:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$D5
+   CMP   #$D5
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3697,8 +3686,7 @@ classify_entity_type:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1B
+   CMP   #$1B
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3761,8 +3749,7 @@ classify_entity_type:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1D
+   CMP   #$1D
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4744,9 +4731,8 @@ render_font_char_direct:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$04
@@ -5177,9 +5163,8 @@ draw_blink_char:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$03
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$04

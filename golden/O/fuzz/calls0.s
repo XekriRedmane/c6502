@@ -327,8 +327,7 @@ f5:
 .cmp_true@11:
    LDA   #$01
 .cmp_end@12:
-   SEC
-   SBC   __local_f5__compound_literal_0
+   CMP   __local_f5__compound_literal_0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@13
@@ -380,8 +379,7 @@ f4:
    STA   __local_f4__compound_literal_1
    STA   __local_f4__compound_literal_2
    LDA   g0
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   __local_f4__0
    SBC   g1+1
    LDA   __local_f4__compound_literal_1
@@ -426,8 +424,7 @@ f4:
    STY   __local_f4__it_1
 .loop@1_start:
    LDA   __local_f4__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f4__it_1
    SBC   #$00
    BVC   .jcmp_novf@24
@@ -464,8 +461,7 @@ f4:
    STA   __local_f4__compound_literal_1
 .or_end@5:
    LDA   __local_f4__0
-   SEC
-   SBC   __local_f4__compound_literal_1
+   CMP   __local_f4__compound_literal_1
    LDA   #$00
    SBC   #$00
    LDA   #$00
@@ -492,8 +488,7 @@ f4:
    BNE   .shift_loop@33
 .shift_done@34:
    LDA   g0
-   SEC
-   SBC   __local_f4__compound_literal_2
+   CMP   __local_f4__compound_literal_2
    LDA   __local_f4__compound_literal_1
    SBC   #$00
    BVC   .cmp_novf@35
@@ -704,8 +699,7 @@ f3:
    STY   __local_f3__it_1
 .loop@3_start:
    LDA   __local_f3__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f3__it_1
    SBC   #$00
    BVC   .jcmp_novf@36
@@ -774,8 +768,7 @@ f2:
    STA   __local_f2__compound_literal_1
    STA   __local_f2__compound_literal_4
    LDA   g0
-   SEC
-   SBC   __zpabi_f2__p2_0
+   CMP   __zpabi_f2__p2_0
    LDA   __local_f2__compound_literal_3
    SBC   __zpabi_f2__p2_1
    LDA   __local_f2__compound_literal_1
@@ -830,8 +823,7 @@ f1:
    STA   __local_f1__p3
    STA   __local_f1__0
    LDA   __zpabi_f1__p0_0
-   SEC
-   SBC   __local_f1__2
+   CMP   __local_f1__2
    LDA   __zpabi_f1__p0_1
    SBC   __local_f1__1
    LDA   __zpabi_f1__p0_2

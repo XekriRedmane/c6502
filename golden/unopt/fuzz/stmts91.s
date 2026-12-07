@@ -726,8 +726,7 @@ f6:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1292,9 +1291,8 @@ f6:
    STA   (FP),Y
    LDY   #$6A
    LDA   (FP),Y
-   SEC
    LDY   #$71
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$6B
    LDA   (FP),Y
    LDY   #$72
@@ -1499,8 +1497,7 @@ f6:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3047,8 +3044,7 @@ f24:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00

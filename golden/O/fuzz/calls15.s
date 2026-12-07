@@ -124,8 +124,7 @@ f3:
 .cmp_end@3:
    STA   __local_f3__0
    LDA   __local_f3__3
-   SEC
-   SBC   __local_f3__0
+   CMP   __local_f3__0
    LDA   __local_f3__2
    SBC   #$00
    BVC   .cmp_novf@5
@@ -291,8 +290,7 @@ f2:
    STY   $C0
 .loop@0_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@10
@@ -362,8 +360,7 @@ f2:
    JMP   .loop@0_start
 .loop@0_break:
    LDA   #$FF
-   SEC
-   SBC   $C5
+   CMP   $C5
    LDA   #$00
    SBC   $C4
    LDA   #$00
@@ -617,8 +614,7 @@ f1:
    STY   $C0
 .loop@1_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@23
@@ -882,8 +878,7 @@ f0:
 .cmp_end@46:
    STA   __local_f0__3
    LDA   #$07
-   SEC
-   SBC   __local_f0__3
+   CMP   __local_f0__3
    LDA   #$00
    SBC   #$00
    LDA   #$00

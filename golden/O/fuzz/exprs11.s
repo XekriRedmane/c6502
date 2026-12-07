@@ -148,8 +148,7 @@ check:
 .sx_done@10:
    STA   __local_check__r
    LDA   v4
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   __local_check__r
    SBC   #$00
    LDA   #$00

@@ -146,8 +146,7 @@ f3:
    STA   __local_f3__1
    LDA   #$64
    AND   g1
-   SEC
-   SBC   __local_f3__4
+   CMP   __local_f3__4
    LDA   #$00
    SBC   __local_f3__3
    LDA   #$00
@@ -259,8 +258,7 @@ f2:
    STA   (FP),Y
 
    LDA   g2
-   SEC
-   SBC   g2
+   CMP   g2
    LDA   g2+1
    SBC   g2+1
    LDA   g2+2
@@ -280,8 +278,7 @@ f2:
    STA   $81
    STA   $80
    LDA   $82
-   SEC
-   SBC   g2
+   CMP   g2
    LDA   #$00
    SBC   g2+1
    LDA   $81
@@ -309,8 +306,7 @@ f2:
    STA   $C9
    STA   $C8
    LDA   g1
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   #$00
    ROL
    STA   $82
@@ -451,8 +447,7 @@ f2:
    STA   $80
 .or_end@9:
    LDA   $82
-   SEC
-   SBC   $81
+   CMP   $81
    LDA   #$00
    SBC   #$00
    LDA   #$00
@@ -619,8 +614,7 @@ f0:
 
    LDY   #$08
    LDA   (FP),Y
-   SEC
-   SBC   (FP),Y
+   CMP   (FP),Y
    INY
    LDA   (FP),Y
    SBC   (FP),Y
@@ -690,8 +684,7 @@ f0:
    STY   $C0
 .loop@1_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@18
@@ -711,9 +704,8 @@ f0:
    INC   g0+3
 .carry_inc@4:
    LDA   $C2
-   SEC
    LDY   #$0C
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -777,9 +769,8 @@ f0:
    STA   $85
    STA   $84
    LDA   $86
-   SEC
    LDY   #$0C
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

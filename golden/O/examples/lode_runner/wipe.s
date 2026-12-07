@@ -379,8 +379,7 @@ div_by_7:
    ROR   __local_div_by_7__x
 .loop@0_start:
    LDA   __local_div_by_7__x
-   SEC
-   SBC   #$07
+   CMP   #$07
    LDA   __local_div_by_7__d_1
    SBC   #$00
    BCS   .div_by_7@rot@0
@@ -489,8 +488,7 @@ draw_wipe_row:
    SUBROUTINE
 
    STA   __local_draw_wipe_row__row_0
-   SEC
-   SBC   #$B0
+   CMP   #$B0
    TXA
    SBC   #$00
    BCC   .if_end@7

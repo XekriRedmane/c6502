@@ -204,9 +204,8 @@ f2:
 
    LDY   #$05
    LDA   (FP),Y
-   SEC
    INY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -440,8 +439,7 @@ f0:
    ROL
    STA   $80
    LDA   #$01
-   SEC
-   SBC   $80
+   CMP   $80
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@3
@@ -470,8 +468,7 @@ f0:
 .cmp_true@4:
    STA   $81
    LDA   $82
-   SEC
-   SBC   g2
+   CMP   g2
    LDA   $80
    SBC   g2+1
    LDA   #$00
@@ -491,8 +488,7 @@ f0:
    STY   $C0
 .loop@0_start:
    LDA   $C1
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   $C0
    SBC   #$00
    BVC   .jcmp_novf@7

@@ -114,8 +114,7 @@ check:
    DEC   __local_check__2
 .carry_inc@0:
    LDA   __local_check__1
-   SEC
-   SBC   #$7F
+   CMP   #$7F
    LDA   __local_check__0
    SBC   #$00
    LDA   __local_check__5
@@ -197,8 +196,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __local_check__3
-   SEC
-   SBC   HARGS+8
+   CMP   HARGS+8
    LDA   #$00
    SBC   HARGS+9
    LDA   __local_check__1
@@ -209,13 +207,8 @@ check:
    EOR   #$80
 .cmp_novf@5:
    ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   STA   __local_check__0
    LDA   __local_check__8
-   SEC
-   SBC   __local_check__0
+   SBC   #$00
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@6

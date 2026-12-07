@@ -29,9 +29,8 @@ target:
 .loop@1_start:
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$18
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$02
    LDA   (FP),Y
    LDY   #$19

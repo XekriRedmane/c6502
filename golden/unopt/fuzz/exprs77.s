@@ -573,10 +573,8 @@ check:
    INY
    STA   (FP),Y
    LDA   #$FF
-   SEC
    LDY   #$51
-   SBC   (FP),Y
-   LDA   #$FF
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    LDA   #$FF

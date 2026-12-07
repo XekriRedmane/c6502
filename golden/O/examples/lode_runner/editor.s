@@ -601,8 +601,7 @@ get_level_from_keyboard:
    SEC
    SBC   #$01
    STA   DISK_LEVEL_LOC
-   SEC
-   SBC   #$96
+   CMP   #$96
    RTS
 
 level_editor:

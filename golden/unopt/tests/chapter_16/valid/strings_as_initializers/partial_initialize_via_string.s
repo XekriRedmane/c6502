@@ -240,8 +240,7 @@ test_static_nested:
 .loop@0_start:
    LDY   #$01
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -271,8 +270,7 @@ test_static_nested:
 .loop@1_start:
    LDY   #$05
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1265,8 +1263,7 @@ test_automatic_nested:
 .loop@2_start:
    LDY   #$27
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1296,8 +1293,7 @@ test_automatic_nested:
 .loop@3_start:
    LDY   #$2B
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1327,8 +1323,7 @@ test_automatic_nested:
 .loop@4_start:
    LDY   #$2F
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00

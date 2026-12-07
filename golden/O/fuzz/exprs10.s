@@ -393,8 +393,7 @@ check:
    STA   HARGS+4
    JSR   lsr32
    LDA   __local_check__6
-   SEC
-   SBC   HARGS+5
+   CMP   HARGS+5
    LDA   __local_check__5
    SBC   HARGS+6
    LDA   __local_check__4
@@ -427,8 +426,7 @@ check:
    ORA   __local_check__r
    STA   __local_check__r
    LDA   __local_check__0
-   SEC
-   SBC   v4
+   CMP   v4
    LDA   __local_check__r
    SBC   #$00
    BVC   .cmp_novf@49

@@ -686,8 +686,7 @@ main:
    STA   __local_main__5
    STA   __local_main__4
    LDA   gs4+9
-   SEC
-   SBC   __local_main__6
+   CMP   __local_main__6
    LDA   gs4+10
    SBC   #$00
    LDA   gs4+11

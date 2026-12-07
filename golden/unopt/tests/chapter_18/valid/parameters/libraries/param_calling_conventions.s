@@ -5562,8 +5562,7 @@ pass_uneven_struct_in_mem:
 .loop@0_start:
    LDY   #$71
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -1831,8 +1831,7 @@ attr_ptr_and_mask:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$10
+   CMP   #$10
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3072,9 +3071,8 @@ instr_get_prop:
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
-   SEC
    LDY   #$11
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$12
@@ -3881,9 +3879,8 @@ instr_get_prop_addr:
    STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
-   SEC
    LDY   #$19
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$1A
@@ -4104,9 +4101,8 @@ instr_get_next_prop:
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   SEC
    LDY   #$16
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$17
@@ -4500,9 +4496,8 @@ instr_put_prop:
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
-   SEC
    LDY   #$11
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$12

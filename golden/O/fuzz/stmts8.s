@@ -273,8 +273,7 @@ f10:
 .sx_done@11:
    STA   __zpabi_mix__v_0
    LDA   g4
-   SEC
-   SBC   __local_f10__2
+   CMP   __local_f10__2
    LDA   __zpabi_mix__v_0
    SBC   #$00
    BVC   .cmp_novf@12
@@ -404,8 +403,7 @@ f17:
    AND   #$07
    CMP   #$01
    LDA   gs7+1
-   SEC
-   SBC   #$05
+   CMP   #$05
    BCS   .carry_inc@2
    DEC   gs7+2
 .carry_inc@2:

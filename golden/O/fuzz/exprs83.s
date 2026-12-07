@@ -170,14 +170,12 @@ check:
    STA   __local_check__fail_0
 .if_end@6:
    LDA   __zpabi_check__v4
-   SEC
-   SBC   __zpabi_check__v4
+   CMP   __zpabi_check__v4
    LDA   #$00
    ROL
    STA   __local_check__0
    LDA   __local_check__v3
-   SEC
-   SBC   __local_check__0
+   CMP   __local_check__0
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@9

@@ -104,8 +104,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __local_check__3
-   SEC
-   SBC   __zpabi_check__v5_0
+   CMP   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
    LDA   __local_check__1
@@ -139,8 +138,7 @@ check:
    STA   __local_check__fail_0
 .if_end@4:
    LDA   __zpabi_check__v0_0
-   SEC
-   SBC   __zpabi_check__v2_0
+   CMP   __zpabi_check__v2_0
    LDA   __zpabi_check__v0_1
    SBC   __zpabi_check__v2_1
    LDA   __zpabi_check__v0_2
@@ -211,8 +209,7 @@ check:
    STA   __local_check__fail_0
 .if_end@8:
    LDA   __zpabi_check__v1_0
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __zpabi_check__v1_1
    SBC   #$7F
    TXA
@@ -317,8 +314,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __local_check__2
-   SEC
-   SBC   __zpabi_check__v5_0
+   CMP   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
    LDA   __local_check__1

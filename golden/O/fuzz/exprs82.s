@@ -51,8 +51,7 @@ check:
    STX   __local_check__v0_1
    STY   __local_check__v3
    LDA   __zpabi_check__v4
-   SEC
-   SBC   __zpabi_check__v5_0
+   CMP   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
    BVC   .cmp_novf@0
@@ -222,8 +221,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   HARGS+6
-   SEC
-   SBC   __local_check__16
+   CMP   __local_check__16
    LDA   HARGS+7
    SBC   __local_check__14
    LDA   __local_check__5
@@ -281,8 +279,7 @@ check:
 .cmp_true@21:
    LDA   #$01
 .cmp_end@22:
-   SEC
-   SBC   __zpabi_check__v5_0
+   CMP   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
    BVC   .jcmp_novf@24

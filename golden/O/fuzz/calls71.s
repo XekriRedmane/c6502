@@ -454,8 +454,7 @@ f3:
    AND   #$07
    STA   __local_f3__compound_literal_2
    LDA   g1
-   SEC
-   SBC   __local_f3__7
+   CMP   __local_f3__7
    LDA   g1+1
    SBC   __local_f3__6
    LDA   __local_f3__0
@@ -782,8 +781,7 @@ f1:
    STA   __local_f1__1
    STA   __local_f1__0
    LDA   __local_f1__11
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   __local_f1__10
    SBC   g1+1
    LDA   __local_f1__9

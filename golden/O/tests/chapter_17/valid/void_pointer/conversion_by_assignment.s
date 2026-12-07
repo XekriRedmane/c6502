@@ -161,8 +161,7 @@ set_doubles:
    STY   __local_set_doubles__i_3
 .loop@0_start:
    LDA   __local_set_doubles__i_0
-   SEC
-   SBC   __zpabi_set_doubles__n_0
+   CMP   __zpabi_set_doubles__n_0
    TXA
    SBC   __zpabi_set_doubles__n_1
    LDA   __local_set_doubles__i_2

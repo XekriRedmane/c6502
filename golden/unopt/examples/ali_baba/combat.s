@@ -493,8 +493,7 @@ check_encounter:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -946,8 +945,7 @@ get_hostility:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1561,9 +1559,8 @@ check_adjacent_threats:
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
-   SEC
    LDY   #$1E
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$1F
@@ -1678,9 +1675,8 @@ check_adjacent_threats:
    STA   (FP),Y
    LDY   #$29
    LDA   (FP),Y
-   SEC
    LDY   #$31
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$2A
    LDA   (FP),Y
    LDY   #$32
@@ -1772,9 +1768,8 @@ check_adjacent_threats:
    STA   (FP),Y
    LDY   #$3D
    LDA   (FP),Y
-   SEC
    LDY   #$3F
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$40
@@ -2121,8 +2116,7 @@ sum_hostile_at_pos:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$80
+   CMP   #$80
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2424,9 +2418,8 @@ next_colocated_mob:
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
-   SEC
    LDY   #$14
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$15
@@ -2638,9 +2631,8 @@ pick_random_member:
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
-   SEC
    LDY   #$14
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$15
@@ -3056,9 +3048,8 @@ apply_damage:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$21
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$24
    LDA   (FP),Y
    LDY   #$22
@@ -3193,8 +3184,7 @@ apply_damage:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3321,8 +3311,7 @@ apply_damage:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3359,8 +3348,7 @@ apply_damage:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$08
+   CMP   #$08
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3477,9 +3465,8 @@ apply_damage:
    STA   (FP),Y
    LDY   #$60
    LDA   (FP),Y
-   SEC
    LDY   #$62
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$63
@@ -4204,8 +4191,7 @@ auto_heal:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$28
+   CMP   #$28
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4319,8 +4305,7 @@ auto_heal:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$50
+   CMP   #$50
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4373,9 +4358,8 @@ auto_heal:
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
-   SEC
    LDY   #$1D
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$1E
@@ -5359,9 +5343,8 @@ init_attack_display:
    INY
    STA   (FP),Y
    LDA   #$14
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -6286,8 +6269,7 @@ resolve_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -6545,9 +6527,8 @@ resolve_attack:
    LDY   #$95
    STA   (FP),Y
    LDA   #$1E
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -6609,9 +6590,8 @@ resolve_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$9C
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$9F
    LDA   (FP),Y
    LDY   #$9D
@@ -7306,8 +7286,7 @@ calc_combat_strength:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1F
+   CMP   #$1F
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -7408,8 +7387,7 @@ map_value_to_string:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$10
+   CMP   #$10
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -7489,8 +7467,7 @@ map_value_to_string:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$08
+   CMP   #$08
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -7941,8 +7918,7 @@ player_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1D
+   CMP   #$1D
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -8034,8 +8010,7 @@ player_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -8101,8 +8076,7 @@ player_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$04
+   CMP   #$04
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -8172,8 +8146,7 @@ player_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1F
+   CMP   #$1F
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -8235,8 +8208,7 @@ player_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1B
+   CMP   #$1B
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -8459,8 +8431,7 @@ player_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$40
+   CMP   #$40
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -8509,9 +8480,8 @@ player_attack:
    STA   (FP),Y
    LDY   #$5D
    LDA   (FP),Y
-   SEC
    LDY   #$5F
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$60
@@ -8955,9 +8925,8 @@ mob_attack:
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
-   SEC
    LDY   #$07
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$08
@@ -9146,9 +9115,8 @@ mob_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$22
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$25
    LDA   (FP),Y
    LDY   #$23
@@ -9268,8 +9236,7 @@ mob_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -9638,8 +9605,7 @@ select_combat_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -9670,8 +9636,7 @@ select_combat_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -9789,9 +9754,8 @@ select_combat_target:
    STA   (FP),Y
    LDY   #$1A
    LDA   (FP),Y
-   SEC
    LDY   #$1C
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$1D
@@ -9883,9 +9847,8 @@ select_combat_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$27
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$2A
    LDA   (FP),Y
    LDY   #$28
@@ -10265,8 +10228,7 @@ handle_encounter:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$40
+   CMP   #$40
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -10355,9 +10317,8 @@ handle_encounter:
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
-   SEC
    LDY   #$14
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$15
@@ -10506,9 +10467,8 @@ handle_encounter:
    INY
    STA   (FP),Y
    LDA   #$74
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -10826,8 +10786,7 @@ handle_encounter:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$2A
+   CMP   #$2A
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -10857,8 +10816,7 @@ handle_encounter:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$3F
+   CMP   #$3F
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -11269,8 +11227,7 @@ handle_event_slot:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1D
+   CMP   #$1D
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -11467,8 +11424,7 @@ handle_event_slot:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1B
+   CMP   #$1B
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -11660,9 +11616,8 @@ handle_event_slot:
    STA   (FP),Y
    LDY   #$41
    LDA   (FP),Y
-   SEC
    LDY   #$43
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$44
@@ -11809,8 +11764,7 @@ handle_event_slot:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1B
+   CMP   #$1B
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -12051,8 +12005,7 @@ event_prng_check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$14
+   CMP   #$14
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -12482,9 +12435,8 @@ handle_mob_encounter:
    LDY   #$1E
    STA   (FP),Y
    LDA   #$1C
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -12575,9 +12527,8 @@ handle_mob_encounter:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$2B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$2E
    LDA   (FP),Y
    LDY   #$2C
@@ -12682,8 +12633,7 @@ handle_mob_encounter:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -74,8 +74,7 @@ check:
    STA   __local_check__fail_0
    STA   __local_check__fail_1
    LDA   __zpabi_check__v0_0
-   SEC
-   SBC   __zpabi_check__v4_0
+   CMP   __zpabi_check__v4_0
    LDA   __zpabi_check__v0_1
    SBC   __zpabi_check__v4_1
    LDA   __local_check__fail_0
@@ -141,8 +140,7 @@ check:
    STA   __local_check__fail_0
 .if_end@7:
    LDA   __zpabi_check__v2_0
-   SEC
-   SBC   __zpabi_check__v1_0
+   CMP   __zpabi_check__v1_0
    LDA   __zpabi_check__v2_1
    SBC   __zpabi_check__v1_1
    LDA   __zpabi_check__v2_2

@@ -60,8 +60,7 @@ check:
    STA   HARGS+7
    JSR   udivmod32
    LDA   __zpabi_check__v2_0
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   __zpabi_check__v2_1
    SBC   #$00
    LDA   #$00
@@ -171,8 +170,7 @@ check:
    AND   __local_check__v0_1
    STA   __local_check__0
    LDA   __local_check__1
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __local_check__0
    SBC   #$FF
    LDA   #$00

@@ -524,8 +524,6 @@ f16:
    JMP   .loop@3_continue
 .loop@3_break:
    LDA   #$FF
-   SBC   #$FF
-   LDA   #$FF
    SBC   #$7F
    LDA   #$FF
    SBC   #$00
@@ -829,8 +827,7 @@ f20:
 .loop@16_break:
 .default@17:
    LDA   gs7+3
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   gs7+4
    SBC   #$7F
    LDA   gs7+5

@@ -77,8 +77,7 @@ ternary:
 char_lt_int:
    SUBROUTINE
 
-   SEC
-   SBC   __zpabi_char_lt_int__i_0
+   CMP   __zpabi_char_lt_int__i_0
    LDA   #$00
    SBC   __zpabi_char_lt_int__i_1
    JMP   char_lt_int@tail0
@@ -100,8 +99,7 @@ uchar_gt_long:
 
    STA   __local_uchar_gt_long__uc
    LDA   __zpabi_uchar_gt_long__l_0
-   SEC
-   SBC   __local_uchar_gt_long__uc
+   CMP   __local_uchar_gt_long__uc
    LDA   __zpabi_uchar_gt_long__l_1
    SBC   #$00
    LDA   __zpabi_uchar_gt_long__l_2
@@ -124,8 +122,7 @@ char_lt_uchar:
 .sx_done@5:
    STA   __local_char_lt_uchar__0
    LDA   __local_char_lt_uchar__c
-   SEC
-   SBC   __local_char_lt_uchar__u
+   CMP   __local_char_lt_uchar__u
    LDA   __local_char_lt_uchar__0
    SBC   #$00
    JMP   char_lt_int@tail0
@@ -142,9 +139,7 @@ signed_char_le_char:
    LDA   #$FF
 .sx_done@8:
    STA   __local_signed_char_le_char__0
-   TXA
-   SEC
-   SBC   __local_signed_char_le_char__s
+   CPX   __local_signed_char_le_char__s
    LDA   #$00
    SBC   __local_signed_char_le_char__0
    BVC   .cmp_novf@9

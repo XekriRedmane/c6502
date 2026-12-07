@@ -360,8 +360,7 @@ draw_level_page2:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$2D
+   CMP   #$2D
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -440,8 +439,7 @@ draw_level_page2:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$05
+   CMP   #$05
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1639,8 +1637,7 @@ load_level:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1F
+   CMP   #$1F
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1703,8 +1700,7 @@ load_level:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$06
+   CMP   #$06
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1788,8 +1784,7 @@ load_level:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$10
+   CMP   #$10
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1824,8 +1819,7 @@ load_level:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1C
+   CMP   #$1C
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1959,8 +1953,7 @@ load_level:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0A
+   CMP   #$0A
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2307,8 +2300,7 @@ compress_and_save_level_data:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$10
+   CMP   #$10
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2343,8 +2335,7 @@ compress_and_save_level_data:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1C
+   CMP   #$1C
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2676,8 +2667,7 @@ access_compressed_level_data:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3340,8 +3330,7 @@ access_hi_score_data_from_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0B
+   CMP   #$0B
    INY
    LDA   (FP),Y
    SBC   #$00

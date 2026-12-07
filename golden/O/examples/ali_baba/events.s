@@ -550,8 +550,7 @@ check_can_leave:
    SUBROUTINE
 
    JSR   step_prng
-   SEC
-   SBC   #$40
+   CMP   #$40
    LDA   #$00
    ROL
    STA   __local_check_can_leave__1
@@ -1362,8 +1361,7 @@ adj_drop:
    ROR   DROP_STEP
    LDY   #$0D
    LDA   (ENTITY_PTR),Y
-   SEC
-   SBC   DROP_AMOUNT
+   CMP   DROP_AMOUNT
    INY
    LDA   (ENTITY_PTR),Y
    SBC   DROP_AMOUNT+1

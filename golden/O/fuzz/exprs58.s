@@ -105,8 +105,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   __local_check__2
-   SEC
-   SBC   __local_check__3
+   CMP   __local_check__3
    LDA   #$00
    SBC   __local_check__4
    LDA   __local_check__1
@@ -143,8 +142,7 @@ check:
    SBC   __zpabi_check__v0_3
    STA   __local_check__0
    LDA   __local_check__3
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __local_check__2
    SBC   #$FF
    LDA   __local_check__1
@@ -155,8 +153,7 @@ check:
    EOR   #$80
 .cmp_novf@11:
    JSR   check@run0
-   SEC
-   SBC   __local_check__4
+   CMP   __local_check__4
    LDA   #$00
    SBC   #$00
    BVC   .jcmp_novf@12
@@ -191,8 +188,7 @@ check:
    ORA   __zpabi_check__v0_3
    STA   __local_check__0
    LDA   __local_check__3
-   SEC
-   SBC   __zpabi_check__v4_0
+   CMP   __zpabi_check__v4_0
    LDA   __local_check__2
    SBC   __zpabi_check__v4_1
    LDA   __local_check__1
@@ -202,11 +198,9 @@ check:
    BVC   .cmp_novf@15
    EOR   #$80
 .cmp_novf@15:
-   JSR   check@run0
-   STA   __local_check__0
+   ASL
    LDA   #$02
-   SEC
-   SBC   __local_check__0
+   SBC   #$00
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@16
@@ -235,8 +229,7 @@ check:
    STA   __local_check__fail_0
 .if_end@4:
    LDA   __zpabi_check__v4_0
-   SEC
-   SBC   __local_check__v2
+   CMP   __local_check__v2
    LDA   __zpabi_check__v4_1
    SBC   __local_check__7
    LDA   #$00
@@ -257,8 +250,7 @@ check:
    STA   __local_check__1
    STA   __local_check__0
    LDA   #$07
-   SEC
-   SBC   __zpabi_check__v3_0
+   CMP   __zpabi_check__v3_0
    LDA   #$00
    SBC   __zpabi_check__v3_1
    LDA   #$00
@@ -314,8 +306,7 @@ check:
    ADC   #$00
    STA   __local_check__0
    LDA   __local_check__1
-   SEC
-   SBC   #$FF
+   CMP   #$FF
    LDA   __local_check__0
    SBC   #$00
    BVC   .cmp_novf@26

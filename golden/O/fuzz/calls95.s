@@ -350,8 +350,7 @@ f3:
    STA   $83
    LDY   #$05
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -810,8 +809,7 @@ f0:
    STA   $85
    STA   $84
    LDA   $C9
-   SEC
-   SBC   $87
+   CMP   $87
    LDA   $C8
    SBC   $86
    LDA   $C7
@@ -1029,8 +1027,7 @@ f0:
    LDA   HARGS+11
    STA   $84
    LDA   $C3
-   SEC
-   SBC   $87
+   CMP   $87
    LDA   $C2
    SBC   $86
    LDA   $C1

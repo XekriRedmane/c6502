@@ -344,8 +344,7 @@ check_long_arr:
    LDX   #$00
 .loop@0_start:
    LDA   __local_check_long_arr__i
-   SEC
-   SBC   #$64
+   CMP   #$64
    TXA
    SBC   #$00
    BVC   .jcmp_novf@5

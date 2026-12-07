@@ -2710,8 +2710,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   g3
+   CMP   g3
    INY
    LDA   (FP),Y
    SBC   g3+1
@@ -3326,9 +3325,8 @@ main:
    LDY   #$A5
    STA   (FP),Y
    LDA   g4
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   g4+1
    INY
    SBC   (FP),Y

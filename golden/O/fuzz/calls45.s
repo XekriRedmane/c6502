@@ -285,9 +285,8 @@ f4:
 .and_end@2:
    LDY   #$0A
    LDA   (FP),Y
-   SEC
    LDY   #$06
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
    LDY   #$07
@@ -873,9 +872,8 @@ f1:
    STA   $82
    STA   $81
    LDA   #$01
-   SEC
    LDY   #$14
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -994,8 +992,7 @@ f1:
    LDA   (DPTR),Y
    STA   $80
    LDA   $81
-   SEC
-   SBC   $83
+   CMP   $83
    LDA   $80
    SBC   $82
    BVC   .cmp_novf@29
@@ -1161,8 +1158,7 @@ f0:
 .sx_done@35:
    STA   __local_f0__r_1
    LDA   g0
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   g0+1
    SBC   g0+1
    LDA   #$00

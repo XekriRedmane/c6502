@@ -84,8 +84,7 @@ target:
    STY   __local_target__i_7
 .loop@0_start:
    LDA   __local_target__i_0
-   SEC
-   SBC   #$64
+   CMP   #$64
    LDA   __local_target__i_1
    SBC   #$00
    LDA   __local_target__i_2

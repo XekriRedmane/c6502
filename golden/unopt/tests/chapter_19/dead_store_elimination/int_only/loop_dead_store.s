@@ -58,9 +58,8 @@ target:
    LDY   #$02
    STA   (FP),Y
    LDA   #$46
-   SEC
    INY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -140,8 +139,7 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$5A
+   CMP   #$5A
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -1576,9 +1576,8 @@ f17:
    STA   (FP),Y
    LDY   #$64
    LDA   (FP),Y
-   SEC
    LDY   #$66
-   SBC   (FP),Y
+   CMP   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$67
@@ -1616,9 +1615,8 @@ f17:
    LDY   #$6F
    STA   (FP),Y
    LDA   z5
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   z5+1
    INY
    SBC   (FP),Y
@@ -2096,8 +2094,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$02
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2326,8 +2323,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00

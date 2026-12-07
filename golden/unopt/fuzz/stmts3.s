@@ -2059,8 +2059,7 @@ f19:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$01
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2455,9 +2454,8 @@ f19:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
    LDY   #$58
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$5C
    LDA   (FP),Y
    LDY   #$59
@@ -3439,8 +3437,7 @@ f29:
    STA   g2
    LDY   #$09
    LDA   (FP),Y
-   SEC
-   SBC   z6
+   CMP   z6
    INY
    LDA   (FP),Y
    SBC   z6+1
@@ -4360,8 +4357,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -431,9 +431,8 @@ comparison:
    INY
    STA   (FP),Y
    LDA   l
-   SEC
    LDY   #$01
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   l+1
    INY
    SBC   (FP),Y

@@ -655,8 +655,7 @@ get_level_from_keyboard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1003,9 +1002,8 @@ get_level_from_keyboard:
    INY
    STA   (FP),Y
    LDA   #$09
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -1066,8 +1064,7 @@ get_level_from_keyboard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$03
+   CMP   #$03
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1358,8 +1355,7 @@ get_level_from_keyboard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$96
+   CMP   #$96
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1472,8 +1468,7 @@ level_editor:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$96
+   CMP   #$96
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -2450,8 +2445,7 @@ editor_initialize_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$38
+   CMP   #$38
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -3073,8 +3067,7 @@ editor_command_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$09
+   CMP   #$09
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4092,9 +4085,8 @@ edit_level_key_loop:
    INY
    STA   (FP),Y
    LDA   #$09
-   SEC
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -4388,8 +4380,7 @@ edit_level_key_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$1B
+   CMP   #$1B
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -4431,8 +4422,7 @@ edit_level_key_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   SEC
-   SBC   #$0F
+   CMP   #$0F
    INY
    LDA   (FP),Y
    SBC   #$00

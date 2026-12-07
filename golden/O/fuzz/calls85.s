@@ -83,8 +83,7 @@ f3:
    SUBROUTINE
 
    LDA   g0
-   SEC
-   SBC   #$E8
+   CMP   #$E8
    LDA   g0+1
    SBC   #$03
    LDA   g0+2
@@ -352,13 +351,8 @@ f1:
    EOR   #$80
 .cmp_novf@28:
    ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   STA   __local_f1__r
    LDA   __local_f1__0
-   SEC
-   SBC   __local_f1__r
+   SBC   #$00
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@29
@@ -397,8 +391,7 @@ f1:
    STY   __local_f1__it_1
 .loop@0_start:
    LDA   __local_f1__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f1__it_1
    SBC   #$00
    BVC   .jcmp_novf@30
@@ -509,8 +502,7 @@ f1@run0:
    SUBROUTINE
 
    LDA   g2
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    SBC   g0+1
    RTS

@@ -61,8 +61,7 @@ check:
    STA   __local_check__fail_1
 .if_end@1:
    LDA   v3
-   SEC
-   SBC   #$07
+   CMP   #$07
    LDA   v3+1
    SBC   #$00
    BCC   .and_false@2
@@ -165,8 +164,7 @@ check:
 .sx_done@15:
    STA   __local_check__r
    LDA   v0
-   SEC
-   SBC   v5
+   CMP   v5
    LDA   v0+1
    SBC   __local_check__r
    BVC   .cmp_novf@16
@@ -221,8 +219,7 @@ check:
    STA   __local_check__0
    STA   __local_check__r
    LDA   v4
-   SEC
-   SBC   v5
+   CMP   v5
    LDA   v4+1
    SBC   __local_check__1
    LDA   v4+2

@@ -52,9 +52,7 @@ f:
    LDY   #$00
    LDX   #$00
 .loop@0_start:
-   TYA
-   SEC
-   SBC   #$09
+   CPY   #$09
    TXA
    SBC   #$00
    BVC   .jcmp_novf@0

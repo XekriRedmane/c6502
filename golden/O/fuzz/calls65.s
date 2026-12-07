@@ -204,8 +204,7 @@ f4:
    ORA   __local_f4__1
    BEQ   .and_false@4
    LDA   __local_f4__5
-   SEC
-   SBC   #$E9
+   CMP   #$E9
    LDA   __local_f4__4
    SBC   #$03
    LDA   #$00

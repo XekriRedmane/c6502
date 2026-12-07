@@ -64,8 +64,7 @@ main:
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__i_0
-   SEC
-   SBC   #$80
+   CMP   #$80
    LDA   __local_main__i_1
    SBC   #$96
    LDA   __local_main__1

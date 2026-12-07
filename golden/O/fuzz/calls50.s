@@ -107,8 +107,8 @@ __local_f5__2	EQU	$C2
 ; item f5 section=.text local=true zero=false
 ; item f4 section=.text local=true zero=false
 ; item f3 section=.text local=false zero=false
+; item f3@run0 section=.text local=true zero=false
 ; item f2 section=.text local=false zero=false
-; item f2@run0 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -223,8 +223,7 @@ f3:
    ORA   g0
    STA   __local_f3__compound_literal_3
    LDA   __zpabi_f3__p0_0
-   SEC
-   SBC   #$01
+   CMP   #$01
    LDA   __zpabi_f3__p0_1
    SBC   #$00
    LDA   __zpabi_f3__p0_2
@@ -234,9 +233,7 @@ f3:
    BVC   .cmp_novf@12
    EOR   #$80
 .cmp_novf@12:
-   ASL
-   LDA   #$00
-   ROL
+   JSR   f3@run0
    STA   __zpabi_f5__p1_0
    LDA   #$00
    BPL   .sx_done@14
@@ -315,8 +312,7 @@ f3:
 .and_false@0:
    LDA   #$00
 .and_end@1:
-   SEC
-   SBC   HARGS+4
+   CMP   HARGS+4
    LDA   #$00
    SBC   HARGS+5
    LDA   #$00
@@ -328,9 +324,7 @@ f3:
 .sx_done@18:
    STA   __local_f3__p3
    LDA   __local_f3__0
-   ASL
-   LDA   #$00
-   ROL
+   JSR   f3@run0
    STA   __local_f3__compound_literal_4
    LDA   g1
    STA   __local_f3__compound_literal_5
@@ -356,6 +350,14 @@ f3:
    STA   (__local_f3__1),Y
    RTS
 
+f3@run0:
+   SUBROUTINE
+
+   ASL
+   LDA   #$00
+   ROL
+   RTS
+
 f2:
    SUBROUTINE
 
@@ -370,8 +372,7 @@ f2:
    STA   __local_f2__13
    STA   __local_f2__12
    LDA   #$64
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    SBC   g0+1
    LDA   #$00
@@ -381,17 +382,16 @@ f2:
    BVC   .cmp_novf@21
    EOR   #$80
 .cmp_novf@21:
-   JSR   f2@run0
-   STA   __zpabi_f4__p2_0
+   ASL
    LDA   g1
-   SEC
-   SBC   __zpabi_f4__p2_0
+   SBC   #$00
    LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@22
    EOR   #$80
 .cmp_novf@22:
-   JSR   f2@run0
+   JSR   f3@run0
+   EOR   #$01
    STA   __zpabi_f4__p3_0
    LDA   #$00
    STA   __zpabi_f4__p3_1
@@ -417,8 +417,7 @@ f2:
    STA   __local_f2__1
    STA   __zpabi_f4__p2_0
    LDA   __local_f2__3
-   SEC
-   SBC   g0
+   CMP   g0
    LDA   #$00
    SBC   g0+1
    LDA   __local_f2__1
@@ -428,9 +427,7 @@ f2:
    BVC   .cmp_novf@25
    EOR   #$80
 .cmp_novf@25:
-   ASL
-   LDA   #$00
-   ROL
+   JSR   f3@run0
    STA   __local_f2__11
    CLC
    ADC   __zpabi_f4__p1_0
@@ -459,8 +456,7 @@ f2:
    STY   __local_f2__it_1
 .loop@0_start:
    LDA   __local_f2__it_0
-   SEC
-   SBC   #$03
+   CMP   #$03
    LDA   __local_f2__it_1
    SBC   #$00
    BVC   .jcmp_novf@26
@@ -513,8 +509,7 @@ f2:
 .cmp_end@28:
    STA   __local_f2__6
    LDA   __local_f2__10
-   SEC
-   SBC   __local_f2__11
+   CMP   __local_f2__11
    LDA   __local_f2__9
    SBC   #$00
    LDA   __local_f2__13
@@ -524,7 +519,8 @@ f2:
    BVC   .cmp_novf@30
    EOR   #$80
 .cmp_novf@30:
-   JSR   f2@run0
+   JSR   f3@run0
+   EOR   #$01
    STA   __zpabi_f4__p1_0
    LDA   #$00
    BPL   .sx_done@32
@@ -580,15 +576,6 @@ f2:
 .lb_skip@0:
    LDA   #$00
    JMP   .sx_done@41
-
-f2@run0:
-   SUBROUTINE
-
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   RTS
 
 f1:
    SUBROUTINE
@@ -663,7 +650,8 @@ f1:
    BVC   .cmp_novf@51
    EOR   #$80
 .cmp_novf@51:
-   JSR   f2@run0
+   JSR   f3@run0
+   EOR   #$01
    RTS
 
 f0:
@@ -706,8 +694,7 @@ f0:
    SBC   #$00
    STA   __local_f0__0
    LDA   __local_f0__3
-   SEC
-   SBC   HARGS+8
+   CMP   HARGS+8
    LDA   __local_f0__2
    SBC   HARGS+9
    LDA   __local_f0__1
@@ -717,9 +704,7 @@ f0:
    BVC   .cmp_novf@54
    EOR   #$80
 .cmp_novf@54:
-   ASL
-   LDA   #$00
-   ROL
+   JSR   f3@run0
    STA   __local_f0__0
    LSR
    BCS   .or_true@10

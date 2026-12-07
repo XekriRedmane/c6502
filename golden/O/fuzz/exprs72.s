@@ -244,8 +244,7 @@ check:
    STA   __local_check__fail_0
 .if_end@4:
    LDA   __zpabi_check__v1_0
-   SEC
-   SBC   __local_check__v0
+   CMP   __local_check__v0
    LDA   __zpabi_check__v1_1
    SBC   #$00
    BVC   .cmp_novf@15

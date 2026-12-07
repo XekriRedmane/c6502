@@ -3071,9 +3071,8 @@ f1:
    STA   (FP),Y
    LDY   #$55
    LDA   (FP),Y
-   SEC
    LDY   #$E7
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$56
    LDA   (FP),Y
    LDY   #$E8
@@ -3310,9 +3309,8 @@ f0:
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
-   SEC
    LDY   #$13
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
    LDY   #$14

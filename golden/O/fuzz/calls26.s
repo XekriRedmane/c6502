@@ -115,8 +115,7 @@ f3:
    STA   __local_f3__q
    STX   __local_f3__ps_1
    LDA   g1
-   SEC
-   SBC   #$07
+   CMP   #$07
    LDA   g1+1
    SBC   #$00
    LDA   g1+2
@@ -212,8 +211,7 @@ f2:
 .sx_done@6:
    STA   __local_f2__l0
    LDA   g0
-   SEC
-   SBC   g2
+   CMP   g2
    LDA   #$00
    SBC   __local_f2__l0
    BVC   .cmp_novf@7
@@ -231,8 +229,7 @@ f2:
    STA   __local_f2__l0
    STA   __local_f2__r_2
    LDA   __local_f2__0
-   SEC
-   SBC   g1
+   CMP   g1
    LDA   #$00
    SBC   g1+1
    LDA   __local_f2__l0

@@ -32,8 +32,7 @@ f:
    LDA   (FP),Y
    STA   @1.total+1
    LDA   #$64
-   SEC
-   SBC   @1.total
+   CMP   @1.total
    LDA   #$00
    SBC   @1.total+1
    BVC   .cmp_novf@0

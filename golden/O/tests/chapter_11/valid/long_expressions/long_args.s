@@ -85,8 +85,7 @@ test_sum:
    ADC   __zpabi_test_sum__b_7
    STA   __local_test_sum__0
    LDA   __local_test_sum__7
-   SEC
-   SBC   #$64
+   CMP   #$64
    LDA   __local_test_sum__6
    SBC   #$00
    LDA   __local_test_sum__5
@@ -110,8 +109,7 @@ test_sum:
    RTS
 .if_end@0:
    LDA   __zpabi_test_sum__i_0
-   SEC
-   SBC   #$64
+   CMP   #$64
    LDA   __zpabi_test_sum__i_1
    SBC   #$00
    LDA   __zpabi_test_sum__i_2

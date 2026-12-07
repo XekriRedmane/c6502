@@ -74,12 +74,9 @@ main:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   SEC
    LDY   #$05
-   SBC   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$06
+   CMP   (FP),Y
+   INY
    SBC   (FP),Y
    BVC   .cmp_novf@0
    EOR   #$80

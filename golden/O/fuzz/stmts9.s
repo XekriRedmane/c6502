@@ -566,8 +566,7 @@ main:
 .sx_done@13:
    STA   __local_main__0
    LDA   __zpabi_mix__v_0
-   SEC
-   SBC   __local_main__3
+   CMP   __local_main__3
    LDA   __local_main__0
    SBC   __local_main__2
    BVC   .cmp_novf@14

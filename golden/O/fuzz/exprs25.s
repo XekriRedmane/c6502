@@ -83,8 +83,7 @@ check:
    EOR   #$FF
    STA   __local_check__fail_1
    LDA   __local_check__1
-   SEC
-   SBC   __local_check__fail_0
+   CMP   __local_check__fail_0
    LDA   __local_check__10
    SBC   __local_check__fail_1
    LDA   #$00
@@ -106,8 +105,7 @@ check:
    STA   __local_check__fail_1
 .if_end@0:
    LDA   __zpabi_check__v3
-   SEC
-   SBC   #$02
+   CMP   #$02
    LDA   __local_check__10
    SBC   #$00
    LDA   #$00
@@ -122,8 +120,7 @@ check:
 .sx_done@6:
    STA   __local_check__0
    LDA   __zpabi_check__v4
-   SEC
-   SBC   __local_check__v1
+   CMP   __local_check__v1
    LDA   __local_check__0
    SBC   #$00
    BVC   .cmp_novf@7
@@ -299,8 +296,7 @@ check:
    STA   HARGS+7
    JSR   sdivmod32
    LDA   __local_check__6
-   SEC
-   SBC   HARGS+12
+   CMP   HARGS+12
    LDA   #$00
    SBC   HARGS+13
    LDA   __local_check__5

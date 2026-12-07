@@ -154,6 +154,34 @@ AddressTakenAssignments compute_address_taken_assignments(const ir::Program& pro
   return out;
 }
 
+OrderedMap<std::string, asdl::Int> address_taken_shortfalls(const ir::Program& prog,
+                                                            const LocalPools& local_pools,
+                                                            const ColoringsByFunction& colorings,
+                                                            const SymbolTable* symbols,
+                                                            const TypeTable* types) {
+  OrderedMap<std::string, asdl::Int> out;
+  const NameSet statics = symbols != nullptr ? statics_set(*symbols) : NameSet{};
+  for (const auto& tl : prog.top_level) {
+    const auto* fn = asdl::as<ir::Function>(tl);
+    const auto* pool = fn != nullptr ? local_pools.find(fn->name) : nullptr;
+    if (pool == nullptr) {
+      continue;
+    }
+    const auto used = coloring_used_bytes(colorings.find(fn->name), symbols, types);
+    const auto placed = allocate_in_pool(*fn, *pool, used, statics, symbols, types);
+    asdl::Int missing = 0;
+    for (const auto& name : address_taken_names(*fn, statics)) {
+      if (placed.find(name) == nullptr) {
+        missing += size_of_name(name, symbols, types);
+      }
+    }
+    if (missing != 0) {
+      out.insert_or_assign(fn->name, missing);
+    }
+  }
+  return out;
+}
+
 namespace address_taken_zp {
 
 OrderedMap<std::string, std::string> slot_symbols(std::string_view fn_name,

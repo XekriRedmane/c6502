@@ -214,4 +214,27 @@ TEST_CASE("induction sim: a byte index that subtracts the counter") {
   CHECK(a == b);
 }
 
+// `stmts` seed 80097, reduced. `g3 <<= 0` folds to a copy of `g3` into
+// itself, and induction followed that copy from `g3` back to `g3`
+// without end.
+TEST_CASE("induction sim: a global copied into itself in a loop") {
+  const auto [a, b] = both_paths(R"c(
+        unsigned char g2 = 255;
+        int g3 = 7;
+        unsigned char r;
+        void f(int p) {
+            for (unsigned char j = 0; j < 1; j++) {
+                p = (g3 <<= 0);
+            }
+            r = g2 > p;
+        }
+        int main(void) {
+            f(1000);
+            return r + g3;
+        }
+        )c");
+  CHECK(a == b);
+  CHECK(a == 8);
+}
+
 }  // namespace c6502::suite

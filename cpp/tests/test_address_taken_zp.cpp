@@ -14,6 +14,7 @@
 #include "passes/front_end.h"
 #include "passes/ir_check.h"
 #include "passes/zp_globals.h"
+#include "sim_case.h"
 
 namespace {
 
@@ -68,6 +69,35 @@ TEST_CASE("address_taken_zp: an address-taken unsigned char lands in zero page")
   REQUIRE_MESSAGE(addr.has_value(),
                   "the address-taken local should get an EQU binding for __local_caller__x");
   CHECK_MESSAGE(*addr < 0x100, "the address-taken slot should land in zero page");
+}
+
+TEST_CASE("address_taken_zp: a pool grows when its coloring leaves no room for the local") {
+  // `calls` seed 70224, reduced. The first run of the optimizer colors
+  // `sum`'s values in 5 bytes, so its pool gets 7 with `box`'s 2, and
+  // the coloring in the pool leaves no room for `box`. `b` is in Y, so
+  // `compute_address_taken_assignments` threw an `InternalError` before
+  // the pool could grow.
+  const char* const source = R"(
+    unsigned char g = 1;
+    unsigned char bump(int *p, unsigned char k) {
+        *p += k;
+        return (unsigned char)*p;
+    }
+    unsigned int sum(const char *s [[c6502::inline_string]],
+                     register signed char b, long c) {
+        unsigned char t = c;
+        for (const char *q = s; *q; q++) t += (unsigned char)*q;
+        int box = t;
+        t ^= bump(&box, g || b);
+        return t + box;
+    }
+    int main(void) {
+        return sum("AB", 1, 2);
+    }
+  )";
+  CHECK(slot(compile_to_asm(source), "__local_sum__box").has_value());
+  // t = 2 + 'A' + 'B' = 133, `bump` makes box 134, and t ^ 134 = 3.
+  CHECK(suite::build_sim(source, true).run().return_int() == 3 + 134);
 }
 
 TEST_CASE("address_taken_zp: a callee's pointer argument to a local is an immediate address") {

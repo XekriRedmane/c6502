@@ -12,11 +12,14 @@
 // small, because a pointer read through `(zp),Y` needs two adjacent
 // bytes, which the bytes left free in a pool of that size may not have.
 // A function that then spills a value the first run kept in zero page
-// gets a byte more for each such value, and the pools are allocated
-// again, at most `kPoolRetries` times. The address-taken locals of the
-// functions with pools go in the pool bytes the coloring left free, the
-// pseudos are replaced, the slots are named, each `LoadAddress` of a
-// `Data` source is split, and the prologues are synthesized.
+// gets a byte more for each such value. A function whose address-taken
+// locals don't fit in the bytes its coloring leaves free gets a byte
+// more for each byte that doesn't fit (`address_taken_shortfalls`).
+// The pools are then allocated again, at most `kPoolRetries` times.
+// The address-taken locals of the functions with pools go in the pool
+// bytes the coloring left free, the pseudos are replaced, the slots are
+// named, each `LoadAddress` of a `Data` source is split, and the
+// prologues are synthesized.
 //
 // The order of the calls matters, since several of them change the
 // symbol table that later ones read.
@@ -187,6 +190,17 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
       }
     }
   }
+  // A function on a recursion cycle keeps its address-taken locals in
+  // its frame, never in its pool.
+  const auto acyclic = [&](const LocalPools& pools) {
+    LocalPools kept;
+    for (const auto& [fn, pool] : pools) {
+      if (!recursion.contains(fn)) {
+        kept.insert_or_assign(fn, pool);
+      }
+    }
+    return kept;
+  };
   LocalPools local_pools;
   OptimizedAsmProgram final_;
   for (int attempt = 0; attempt <= kPoolRetries; ++attempt) {
@@ -195,7 +209,11 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
     AsmOptimizerOptions final_options = prelim_options;
     final_options.local_pools = &local_pools;
     final_ = optimize_program(asm0, final_options);
-    const auto grown = pool_shortfalls(prelim.colorings, final_.colorings, local_pools);
+    auto grown = pool_shortfalls(prelim.colorings, final_.colorings, local_pools);
+    for (const auto& [fn, extra] : address_taken_shortfalls(
+             final_.prog, acyclic(local_pools), final_.colorings, &symbols, &types)) {
+      grown[fn] += extra;
+    }
     if (grown.empty()) {
       break;
     }
@@ -203,12 +221,7 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
       combined[fn] += extra;
     }
   }
-  LocalPools acyclic_pools;
-  for (const auto& [fn, pool] : local_pools) {
-    if (!recursion.contains(fn)) {
-      acyclic_pools.insert_or_assign(fn, pool);
-    }
-  }
+  const LocalPools acyclic_pools = acyclic(local_pools);
   const AddressTakenAssignments assignments = compute_address_taken_assignments(
       final_.prog, acyclic_pools, final_.colorings, &symbols, &types);
   AddressTakenSymbols assignment_symbols;

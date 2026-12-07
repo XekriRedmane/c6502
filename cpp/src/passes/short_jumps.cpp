@@ -24,7 +24,10 @@
 // the code generator doesn't otherwise do (cpp/src/passes/CLAUDE.md).
 // The passes after this one move code into other functions whole, and
 // a `JSR` and an `RTS` leave the flags, so those passes keep the flags
-// the branch reads. A call counts as forgetting every flag, so no
+// the branch reads. They can make `apply_y_peephole` keep an `LDY #k`
+// it would have dropped, though, so after an `LDY` that the text may
+// drop, a flag counts as known only when it already holds what the
+// `LDY` sets (`nz_after`). A call counts as forgetting every flag, so no
 // branch reads the N and Z of a call whose callee promises them
 // (nz_return.h). The promise's check takes a branch to fall through as
 // well as to go. When the branches that the flags allow make the check
@@ -320,13 +323,16 @@ std::pair<std::optional<bool>, std::optional<bool>> nz_after(const Known& k,
     if (is_reg_y(*dst)) {
       // `apply_y_peephole` drops the `LDY` when its record of Y holds
       // `value`, and otherwise writes an `LDY`, `INY`, or `DEY` that
-      // sets N and Z from `value`. When the record is `YOpaque`, the
+      // sets N and Z from `value`. `outline_runs` and `shared_tails`
+      // run after this pass and move code into a function of its own,
+      // and `outline_runs` calls it with a `JSR`. `apply_y_peephole` has
+      // no value of Y at the start of that function or after the `JSR`,
+      // so the text can keep an `LDY` that this walk records as
+      // dropped. When the record is `YOpaque` or holds `value`, the
       // text may keep or drop the `LDY`, so N or Z is known after it
       // only when it already holds what the `LDY` sets.
       const int* recorded = std::get_if<int>(&k.y);
-      if (recorded != nullptr && *recorded == value) {
-        keep = true;
-      } else if (!std::holds_alternative<YOpaque>(k.y)) {
+      if (!std::holds_alternative<YOpaque>(k.y) && (recorded == nullptr || *recorded != value)) {
         loaded = value;
       } else {
         const bool n = (value & 0x80) != 0;

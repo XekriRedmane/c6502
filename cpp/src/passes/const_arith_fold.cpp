@@ -25,7 +25,7 @@ std::optional<asdl::Int> imm_byte(const ir::Type_operand& op) {
 }
 
 // Returns the byte `op` holds when it is an immediate, or a half of the
-// address of an object `ctx` places at a fixed address.
+// address of an object in `ctx.fixed`.
 std::optional<asdl::Int> known_byte(const ir::Type_operand& op, const AsmContext& ctx) {
   if (const auto* lo = as<ir::ImmLabelLow>(op)) {
     const asdl::Int* addr = ctx.fixed_address(lo->name);
@@ -215,9 +215,10 @@ bool is_carry_free_zero_add(const InstrList& instrs, const LabelMap& labels, std
   if (src == nullptr || known_byte(*src, ctx) != asdl::Int(0) || !is_reg_a(*dst)) {
     return false;
   }
-  // A label's half added to a constant stays, since `label_offset_fold`
-  // makes the sum one operand, `#<(label+k)`, and later passes then see
-  // the whole address.
+  // An add of a label's half to a constant just loaded into A stays,
+  // because `label_offset_fold` makes the sum the one operand
+  // `#<(label+k)`, through which later passes address the object
+  // directly.
   if (!isa<ir::Imm>(*src) && i > 0) {
     if (const auto* load = as<ir::Mov>(instrs[i - 1]);
         load != nullptr && is_reg_a(load->dst) &&
@@ -357,8 +358,9 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
       i += 2;
       continue;
     }
-    // An identity whose N and Z nothing reads changes nothing, as in
-    // `LDA lo,X; LDY hi,X; ORA #$00` from `lo | hi << 8`.
+    // An identity with N and Z dead after it goes even when it doesn't
+    // follow the write of A, as in `LDA lo,X; LDY hi,X; ORA #$00` from
+    // `lo | hi << 8`.
     if (is_identity(a) && flags_dead_at(instrs, labels, i + 1)) {
       i += 1;
       continue;

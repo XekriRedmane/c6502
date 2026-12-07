@@ -121,7 +121,7 @@ ir::Function direct_member_access(ir::Function fn, const PassContext& ctx) {
   }
 
   // A byte past the first 256 of a static object goes in the access's
-  // `offset`, since its address is a constant whatever the offset. An
+  // `offset`, since the byte's address is a constant for any offset. An
   // object in the frame is reached through Y, so its index stays a byte.
   const auto target = [&](const ir::Type_val& ptr, Int extra) -> std::optional<Target> {
     const auto* p = std::get_if<ir::Var>(&ptr);

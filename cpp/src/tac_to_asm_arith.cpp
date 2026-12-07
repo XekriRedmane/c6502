@@ -288,10 +288,12 @@ Instrs inline_left_shift_const(const ir::Type_operand& src_op, const ir::Type_op
     return inline_left_shift_7_mod_8(src_op, dst_op, size, count / 8);
   }
   if (size == 1 && count == 6) {
-    // `LSR A` puts bit 0 in C, and two `ROR A`s bring it and bit 1 to
-    // bits 6 and 7, and the AND clears the rest: 5 bytes and 8 cycles
-    // against 6 and 12 for six `ASL A`s. No step reads the C from before,
-    // so a 16-bit increment ahead of the shift can still be `INC`s.
+    // `LSR A; ROR A; ROR A; AND #$C0` takes 5 bytes and 8 cycles, against
+    // 6 and 12 for six `ASL A`s. The LSR moves bit 0 into C, the RORs
+    // bring bits 0 and 1 to bits 6 and 7, and the AND clears the rest.
+    // The first step is a shift rather than a rotate, because a rotate
+    // makes the carry before it live, and a 16-bit increment just ahead
+    // of the shift then stays an `ADC` chain instead of becoming `INC`s.
     Instrs steps{ir::LogicalShiftRight{.dst = reg_a()}, ir::RotateRight{.dst = reg_a()},
                  ir::RotateRight{.dst = reg_a()}, ir::And{.src = imm(0xC0), .dst = reg_a()}};
     return shift_byte_in_a(src_op, dst_op, steps);
@@ -464,10 +466,11 @@ Instrs inline_right_shift_const(const ir::Type_operand& src_op, const ir::Type_o
     return inline_right_shift_7_mod_8(src_op, dst_op, size, count / 8, is_signed);
   }
   if (size == 1 && count == 6 && !is_signed) {
-    // `ASL A` puts bit 7 in C, and two `ROL A`s bring it and bit 6 to
-    // bits 1 and 0, and the AND clears the rest: 5 bytes and 8 cycles
-    // against 6 and 12 for six `LSR A`s, with no read of the C from
-    // before.
+    // `ASL A; ROL A; ROL A; AND #$03` takes 5 bytes and 8 cycles, against
+    // 6 and 12 for six `LSR A`s. The ASL moves bit 7 into C, the ROLs
+    // bring bits 7 and 6 to bits 1 and 0, and the AND clears the rest.
+    // The first step is a shift for the reason given in
+    // `inline_left_shift_const`.
     Instrs steps{ir::ArithmeticShiftLeft{.dst = reg_a()}, ir::RotateLeft{.dst = reg_a()},
                  ir::RotateLeft{.dst = reg_a()}, ir::And{.src = imm(0x03), .dst = reg_a()}};
     return shift_byte_in_a(src_op, dst_op, steps);

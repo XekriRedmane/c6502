@@ -119,7 +119,7 @@ TEST_CASE("const_arith_fold takes the low byte of a fixed address at $xx00 as 0"
   CHECK(fixed_run(add("ROW")) == expect(add("ROW")));
   // Without the address, the label's byte is unknown.
   check_kept(add("HGR"));
-  // `HGR + 0x0F88` is left whole for `label_offset_fold`.
+  // The low half of `HGR + $88` stays whole for `label_offset_fold`.
   const std::string sum = lda(0x88) + R"(ClearCarry Add(ImmLabelLow("HGR" 0) Reg(A)) )"
                                       R"(Mov(Reg(A) Data("d" 0) false) )" +
                           kRet;

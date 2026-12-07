@@ -983,10 +983,10 @@ namespace {
 
 // Returns the instructions that compute an element of a const array of
 // pointers read at a constant index, when the element is the address of
-// a static object: `GetAddress` of the object and an add of the
-// element's byte offset into a new temporary `<dst>.addr`, which the
-// SSA names take in. The add is left out for an offset of 0. A function's
-// address isn't folded.
+// a static object plus an offset. They are a `GetAddress` of the object
+// into a new temporary `<dst>.addr`, which joins `ctx.ssa_dsts` when
+// there is one, and an add of the offset into `dst`. For an offset of 0 the `GetAddress`
+// writes `dst` and there is no add. A function's address isn't folded.
 std::optional<framework::Instrs> fold_address_load(const ir::IndexedLoad& load,
                                                    const PassContext& ctx) {
   if (ctx.symbols == nullptr || load.is_volatile || load.plane != 0) {

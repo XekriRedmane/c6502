@@ -13,10 +13,11 @@ namespace c6502::passes {
 // never taken dropped, or `fn` itself when nothing folds. The folds of
 // the integer casts, the conversions to integers, and the loads from
 // constant arrays read the destination's type from `ctx.symbols`, and
-// without it those aren't folded. A load from a const array of pointers
-// whose element is the address of a static object becomes `GetAddress`
-// of the object plus the element's offset, so that the accesses through
-// it can address the object directly.
+// without it those aren't folded. A load at a constant index from a
+// const array of pointers becomes `GetAddress` of a static object plus
+// an offset when the element read is that object's address plus the
+// offset, so that the accesses through the loaded pointer can address
+// the object directly.
 tac_ast::Function constant_fold(tac_ast::Function fn, const framework::PassContext& ctx);
 
 namespace constant_folding {

@@ -160,8 +160,8 @@ TEST_CASE("adc_commute reads X when X holds the byte added") {
     CHECK(run(text) == expect(text));
   }
   SUBCASE("but not when the byte is written") {
-    // An INC, since an STA there would make the window `STA t; LDA #17;
-    // CLC; ADC t`, which the first rewrite takes.
+    // The byte is written with INC, because an STA there would make the
+    // window `STA t; LDA #17; CLC; ADC t`, which the first rewrite takes.
     const string text = register_copy("Inc(" + data("__local_f__t") + ") ");
     CHECK(run(text) == expect(text));
   }

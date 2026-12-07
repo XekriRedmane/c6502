@@ -54,9 +54,9 @@ bool is_self_move(const ir::Type_instruction& instr) {
          is_stable_mem(m->dst) && operands_equal(m->src, m->dst);
 }
 
-// Returns whether the adjacent `LDA op` and `STA op` reach the same byte.
-// An `abs,X`, `abs,Y`, or `(zp),Y` operand does too, since neither
-// instruction changes the index or the pointer.
+// Returns whether the adjacent `LDA load` and `STA store` reach the same
+// byte. Two equal `abs,X`, `abs,Y`, or `(zp),Y` operands do, since
+// neither instruction changes X, Y, or the pointer.
 bool same_pair_operand(const ir::Type_operand& load, const ir::Type_operand& store) {
   if (isa<ir::IndexedData, ir::IndirectZpY>(load)) {
     return load == store;

@@ -307,13 +307,21 @@ out_main, out_combat, stuph_draw, and others keep 20 to 140 bytes no
 cause was found for, likely values in slots that the original keeps in
 registers or in shared zero-page bytes.
 
-Ranks 1 to 3 went to agents on 6 Dec 2026: jump-table case bodies
-ending in RTS plus tables for even keys (189), carries kept in the
-flag (158), and a block layout for out-of-reach branches (158). Still
-open: loop counters in slots (125), walking pointers (125), phi stores
-in each arm (78), the read-modify-write index (72), `*p++` through a
-static (64), inlining with constant arguments (60), rerolled copies
-(57), and ranks 12 to 18.
+Ranks 1 to 3 merged on 6 Dec 2026: reach_layout (−173), carry_compare
+and carry_feed (−136), jump-table cases keeping the pushed address,
+even-keyed tables, and far branches sharing a JMP (−247 on top of
+reach_layout). With the C-side changes the table went to +4.5% at
+a270599f, 25 units over 5%. Ranks 4, 5, and 7 (loop counters in slots,
+walking pointers, phi stores) went to agents next. Still open: the
+read-modify-write index (72), `*p++` through a static (64), inlining
+with constant arguments (60), rerolled copies (57), and ranks 12 to 18.
+The jump-table agent left five cases in out_main, twn_main, and
+dng_main that branch conditionally to the join, spa_flight's case 21
+returning from inside the case, and one case in stuph_input.c that
+still pops for an unknown reason. The carry agent left
+`ga - (gb < 10)` and TAC's separate `zext(a)+zext(b)` and `a+b` adds,
+and found that dropping dead compares makes a 14-link `LDA; BNE` chain
+exceed the peephole fixed point's 16-sweep cap.
 
 Stub sharing merged at c647b558: 14 stubs, −27 bytes of Ultima I code
 (the scan's ~69 counted copies shared_tails already shared), nothing

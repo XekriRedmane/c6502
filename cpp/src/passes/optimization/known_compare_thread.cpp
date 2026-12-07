@@ -517,6 +517,11 @@ bool is_terminator(IK k) { return k == IK::Jump || k == IK::Ret; }
 // whose test this pass threads to false, whose own back edge names its
 // label. The loop's uses of values defined before it would otherwise
 // be left with no definition.
+//
+// Only the blocks that start with a label go. The instructions after a
+// `Jump` or `Ret` before the next label are left to later passes, so a
+// block that they jump to is kept as well, or their jump would name a
+// label that's gone.
 std::optional<Instrs> drop_unreached(const Instrs& instrs) {
   std::map<std::string, std::size_t, std::less<>> label_at;
   for (std::size_t k = 0; k < instrs.size(); ++k) {
@@ -525,33 +530,43 @@ std::optional<Instrs> drop_unreached(const Instrs& instrs) {
     }
   }
   std::vector<bool> reached(instrs.size(), false);
+  std::vector<bool> kept(instrs.size(), false);
   std::vector<std::size_t> work{0};
   while (!work.empty()) {
-    std::size_t k = work.back();
-    work.pop_back();
-    while (k < instrs.size() && !reached[k]) {
-      reached[k] = true;
-      const IK kind = ir::kind(instrs[k]);
-      if (is_jump(kind)) {
-        if (const auto it = label_at.find(target_of(instrs[k])); it != label_at.end()) {
+    while (!work.empty()) {
+      std::size_t k = work.back();
+      work.pop_back();
+      while (k < instrs.size() && !reached[k]) {
+        reached[k] = true;
+        const IK kind = ir::kind(instrs[k]);
+        if (is_jump(kind)) {
+          if (const auto it = label_at.find(target_of(instrs[k])); it != label_at.end()) {
+            work.push_back(it->second);
+          }
+        }
+        if (is_terminator(kind)) {
+          break;
+        }
+        ++k;
+      }
+    }
+    bool block_kept = true;
+    for (std::size_t k = 0; k < instrs.size(); ++k) {
+      if (std::holds_alternative<ir::Label>(instrs[k])) {
+        block_kept = reached[k];
+      }
+      kept[k] = block_kept;
+      if (block_kept && !reached[k] && is_jump(ir::kind(instrs[k]))) {
+        if (const auto it = label_at.find(target_of(instrs[k]));
+            it != label_at.end() && !reached[it->second]) {
           work.push_back(it->second);
         }
       }
-      if (is_terminator(kind)) {
-        break;
-      }
-      ++k;
     }
   }
-  // Only the blocks that start with a label go. The instructions after
-  // a `Jump` or `Ret` before the next label are left to later passes.
   Instrs out;
-  bool dropping = false;
   for (std::size_t k = 0; k < instrs.size(); ++k) {
-    if (std::holds_alternative<ir::Label>(instrs[k])) {
-      dropping = !reached[k];
-    }
-    if (!dropping) {
+    if (kept[k]) {
       out.push_back(instrs[k]);
     }
   }

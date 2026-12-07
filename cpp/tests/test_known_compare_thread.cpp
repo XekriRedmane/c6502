@@ -9,6 +9,8 @@
 // functions through those entry points. The cases after them are the
 // calls of the corpus (tools/capture_passes.py) that changed the
 // function and whose input dump is under 3,000 characters long.
+#include <string>
+
 #include "doctest.h"
 #include "stage_case.h"
 
@@ -58,6 +60,26 @@ TEST_CASE("tac_thread_known_compares: a loop that only its own back edge reaches
       "  Ret(None)\n"
       "])\n",
       "");
+}
+
+TEST_CASE("tac_thread_known_compares: a block that kept dead code jumps to stays") {
+  // The `Jump(".b")` after `Jump(".end")` is dead, but it has no label,
+  // so the pass leaves it, and `.b`, which only it names, stays too.
+  // Dropping `.b` left a jump to a missing label (YARPGen seed 96027
+  // under C6502_CHECK_IR=1).
+  const std::string fn =
+      "Function(\"f\" true [] [\n"
+      "  Jump(\".end\")\n"
+      "  Jump(\".b\")\n"
+      "  Label(\".b\")\n"
+      "  Ret(None)\n"
+      "  Label(\".end\")\n"
+      "  Ret(None)\n"
+      "])\n";
+  c6502::testing::check_stage_case(
+      "tac_thread_known_compares",
+      "{\"args\": [], \"kwargs\": {\"symbols\": {\"object\": \"passes.type_checking.SymbolTable\", \"fields\": {\"_table\": {\"dict\": []}}}, \"ssa_dsts\": null}}",
+      fn, fn, "");
 }
 
 TEST_CASE("tac_thread_known_compares: test_known_compare_thread.TestThreading.test_volatile_left_alone (standalone) (call 1)") {

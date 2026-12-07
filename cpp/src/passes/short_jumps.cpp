@@ -443,7 +443,9 @@ std::optional<ir::Type_condition> always_taken(const Known& k) {
 // instruction after it that no run takes. A way that brings N and Z
 // from A leaves the state of an instruction the walk reaches as it was,
 // and so does any way into an instruction that already has them from
-// something else.
+// something else. An instruction the walk doesn't reach must stay
+// unreached, since the code there was never checked: a frame's `Ret`
+// or a tail call of a function without the promise would then fail.
 bool keeps_nz_walks(const NzStates& nz, std::size_t k) {
   if (k + 1 >= nz.size()) {
     return true;
@@ -451,7 +453,7 @@ bool keeps_nz_walks(const NzStates& nz, std::size_t k) {
   for (std::size_t entry = 0; entry < 2; ++entry) {
     const std::optional<bool>& here = nz[k][entry];
     const std::optional<bool>& next = nz[k + 1][entry];
-    if (here.has_value() && !*here && !(next.has_value() && !*next)) {
+    if (here.has_value() && !(next.has_value() && (*here || !*next))) {
       return false;
     }
   }

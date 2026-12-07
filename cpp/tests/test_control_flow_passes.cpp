@@ -377,6 +377,19 @@ TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
       Return(true false false))");
     CHECK(dump(apply_short_jumps(call, NameSet{"f", "g"})) == dump(call));
   }
+  SUBCASE("code that the check doesn't reach stays unreached") {
+    // Only the dead loop's own branch names `.dead`, so the check never
+    // walks it. A `BNE` in place of the `JMP` would fall into it with N
+    // and Z from A, and its tail call of `g`, which makes no promise,
+    // would fail the check.
+    const auto dead = function(R"(
+      Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("y" 0) false) Jump(".end" [])
+      Label(".dead") Branch(NE ".dead") Jump("g" []) Label(".end")
+      Return(true false false))");
+    const auto out = apply_short_jumps(dead, promised);
+    CHECK(dump(out) == dump(dead));
+    CHECK_NOTHROW(check_nz_returns(out, promised));
+  }
 }
 
 TEST_CASE("shared_tails moves a common tail into a function of its own") {

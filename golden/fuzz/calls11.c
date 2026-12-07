@@ -14,7 +14,7 @@ static signed char f5(int * pp, const char *ps [[c6502::inline_string]]) {
     unsigned int l3 = ((((l2) <= (l0))) + (g1));
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((g0) / ((l3) | 1)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ry;
 }
 long f4(void) {
@@ -38,12 +38,12 @@ unsigned int f3(const char *ps [[c6502::inline_string]], unsigned long p0, unsig
     g2 += l3;
     return ((((l2) * (l3))) + (((l1) << ((l1) & 7))));
 }
-static struct s4 f2(unsigned char py, const char *ps [[c6502::inline_string]]) {
+static struct s4 f2(unsigned char py, const char *ps [[c6502::inline_string(self_contained)]]) {
     int l0 = g2;
     unsigned char l1 = ((((l0) >= (g1))) % ((((g1) | (g2))) | 1));
     unsigned char l2 = ((((7) == (1))) == (((255) < (l0))));
     l0 += py + (((g2) > (g1)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     struct s4 r;
     r.a = (unsigned char)(((((g2) + (l1))) / ((((g2) - (g1))) | 1)));
     r.b = (int)(((((100) | (1000))) <= (g2)));

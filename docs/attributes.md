@@ -344,6 +344,152 @@ into `MSG_PRINT`.
 [calling_conventions.md](calling_conventions.md), "Strings after the
 JSR", traces a call byte by byte.
 
+#### The self-contained form
+
+`inline_str_ret` reads the string a second time to find its NUL. In
+a function whose own loop stops at the NUL, that second read can be
+left out, and hand-written print routines such as Ultima I's
+`PRINT_INLINE` leave it out. They pull the return address off the
+hardware stack, step a pointer through the string, and push the
+pointer back when it reaches the NUL. c6502 calls this the
+*self-contained form*, and the helper calls above the *helper form*.
+Written so that its loop stops with `text` on the NUL, `msg_print`
+compiles to this with `-O`.
+
+```c
+void msg_print(const char *text [[c6502::inline_string]]) {
+    for (; *text != 0; ++text)
+        putch((uint8_t)*text);
+}
+```
+
+```
+msg_print:
+   PLA
+   STA   __local_msg_print__text
+   PLA
+   STA   __local_msg_print__1
+   INC   __local_msg_print__text
+   BNE   .sink@0
+   BEQ   .loop@0_start
+.msg_print@rot@0:
+   JSR   putch
+   INC   __local_msg_print__text
+   BNE   .sink@0
+.loop@0_start:
+   INC   __local_msg_print__1
+.sink@0:
+   LDY   #$00
+   LDA   (__local_msg_print__text),Y
+   BNE   .msg_print@rot@0
+   LDA   __local_msg_print__1
+   PHA
+   LDA   __local_msg_print__text
+   PHA
+   RTS
+```
+
+The two `PLA`s take the return address that the caller's `JSR`
+pushed, low byte first, which is the address of the `JSR`'s last byte,
+one before the string. The `INC` after them makes `text` the string's
+address, and the `BEQ` takes the carry into the high byte. When the
+loop finds the NUL, `text` points at it, and the function pushes
+`text` as the return address, high byte first. The `RTS` adds 1 to the
+address it pulls, so it goes on at the byte after the NUL. The caller
+is the same in both forms.
+
+The self-contained form calls no runtime helper, so it suits a
+function that runs where the helpers aren't in memory, such as code
+that a program copies to page one and calls after the rest of the
+program has been overwritten.
+
+##### The rule
+
+The form is correct only when the parameter points at the string's NUL
+at every return. The compiler takes it only when it can show that from
+the body, by these three rules, in which `text` is the inline-string
+parameter.
+
+1. The body changes `text` only with `++text` or `text++`. It doesn't
+   assign to it, change it with a compound assignment such as `+=`,
+   decrement it, or take its address.
+2. The body doesn't pass `text` on to another function's inline-string
+   parameter. It may copy `text`, or pass it to an ordinary pointer
+   parameter, since neither changes `text`.
+3. Every `return`, and the end of the body when control can reach it,
+   is reached only on paths where the last thing that happened to
+   `text` was a test that found the byte it points at to be zero. A
+   `++` of `text` after that test, on any path, breaks the rule.
+
+A test, for rule 3, is the condition of an `if`, `while`, `do`, or
+`for`, the condition of `?:`, or an operand of `&&`, `||`, or `!`,
+when it is one of these expressions, possibly with casts around it.
+
+- `*text` or `text[0]`, alone or compared with 0 by `==` or `!=`.
+- A local that holds `*text`, alone or compared with 0. A local holds
+  `*text` from `c = *text`, `(c = *text) != 0` in a condition, or a
+  declaration `uint8_t c = *text;`, until the local is assigned again
+  or `text` changes. A local whose address is taken, or that is
+  `static`, never counts.
+
+A `switch` on `*text` or on such a local enters its `case 0:` with the
+byte found to be zero. The other cases and `default` don't count as a
+test. A path through a `goto` is followed like any other, and a call
+of a function declared `[[noreturn]]` ends its path.
+
+A `++` before the test is allowed, so `while (*text) putch(*text++);`
+meets the rule. Its loop ends when the byte that `text` points at
+after its last step is zero. `while ((c = *text++) != 0)` breaks rule
+3, since the `++` after the test leaves `text` one byte past the NUL.
+`for (; (c = *text) != 0; ++text)` walks the same bytes and meets the
+rule. A function that copies `text` and walks the copy, as in
+`for (const char *q = text; *q; q++)`, breaks rule 3 too, since no
+test reads through `text` itself.
+
+##### When `-O` takes the form
+
+With `[[c6502::inline_string]]` and no argument, `-O` chooses the form
+for each source file as a whole. The functions the file defines that
+read their string, or that reach a return without passing the string
+on, take the self-contained form together when every one of them
+meets the rule and that form adds fewer bytes to them than the helper
+form adds plus the 55 bytes of the two helpers. The file then calls
+neither helper. Otherwise they all take the helper form, because a
+function adds fewer bytes in the helper form whenever the helpers are
+in the program anyway. A function that only passes its string on takes
+neither form, since the function it passes the string to reads the
+original return address. "Cost" below gives the bytes of each form.
+
+The compiler compiles one source file at a time, so it counts the
+helpers' bytes in a file whose functions all meet the rule even when
+another file of the program calls the helpers. In such a program the
+self-contained form costs its functions a few bytes each, which buys
+the cycles that "Cost" gives.
+
+Without `-O` the function takes its string as a pointer on the soft
+stack, as "Without `-O`" below describes, and has neither form.
+
+##### `self_contained`
+
+`[[c6502::inline_string(self_contained)]]` requires the self-contained
+form. A function with it that breaks the rule is an error that names
+the rule it breaks, or the return the proof fails at, as the `return`
+statement's place among the body's `return` statements counted from
+the top, or the end of the body. The check runs in both pipelines, so
+a program that compiles without `-O` also compiles with it, although
+without `-O` the parameter is a pointer. A function that only passes
+its string on has no form to take, and is accepted. Use the argument
+for a function that mustn't call the helpers, such as one that runs
+where they aren't in memory.
+
+The argument changes how the function's definition is compiled and
+not how it is called, so the declarations of a function may differ in
+it. The definition takes the self-contained form when any declaration
+in its source file has the argument, and the linker doesn't compare it
+between files.
+
+"Cost" below gives the bytes and cycles of each form.
+
 #### What the parameter, the argument, and the function have to be
 
 - **The parameter** is a pointer to `const char`, `const signed char`,
@@ -351,8 +497,10 @@ JSR", traces a call byte by byte.
   pointee has to be const because the bytes sit in the program's code.
   A function has at most one such parameter, since one string can
   follow a `JSR`. The attribute goes on the parameter, after its name or
-  in front of it, and takes no argument. It can't go on a `register`
-  parameter or share the parameter with `in_*` or `zeropage(addr)`.
+  in front of it, and takes no argument or the one argument
+  `self_contained` ("The self-contained form" above). It can't go on a
+  `register` parameter or share the parameter with `in_*` or
+  `zeropage(addr)`.
 - **The argument** of every call is a string literal, such as `"HI"`,
   `"\x7F\x05"`, or `""`. A cast to the parameter's pointer type is
   allowed, as in `(const uint8_t *)"AB"` for an `unsigned char`
@@ -426,7 +574,9 @@ is in the list.
 `inline_str_arg` leaves Y alone, so a parameter that arrives in Y can
 stay there. The parameters that arrive in A and X are copied into the
 function's locals before the call of `inline_str_arg` overwrites
-those registers.
+those registers. In the self-contained form the two `PLA`s overwrite
+only A, so the parameter that arrives in A is copied first, and those
+in X and Y can stay where they are.
 
 #### Without `-O`
 
@@ -456,13 +606,15 @@ uint8_t rom_sum(const char *s [[c6502::inline_string]],
 
 #### With the other attributes and conventions
 
-- **The return value.** `inline_str_ret` runs before the function puts
-  its result in A, X, `HARGS`, or the carry, so it disturbs no result.
-  A struct of more than 2 bytes comes back through the hidden pointer,
-  which arrives in A and X or in its slots as usual.
+- **The return value.** `inline_str_ret`, and the pushes of the
+  self-contained form, run before the function puts its result in A,
+  X, `HARGS`, or the carry, so they disturb no result. A struct of more
+  than 2 bytes comes back through the hidden pointer, which arrives in
+  A and X or in its slots as usual.
 - **`return_bool_in_carry`, and the N and Z flags** that `-O` promises
   at the return of a function returning a byte. Both are set by the
-  instructions after `inline_str_ret`, so a function can have either.
+  instructions after `inline_str_ret` or the pushes, so a function can
+  have either. `LDA` and `PHA` leave the carry as it was.
 - **`preserves_x` and `preserves_y`** go only on a routine at a fixed
   address, and mean what they mean for any such routine.
 - **`[[noreturn]]`.** A call of a noreturn function with an inline
@@ -475,42 +627,70 @@ uint8_t rom_sum(const char *s [[c6502::inline_string]],
   inline string, with its literal, can't become a `JMP`, and is a
   `JSR` and an `RTS`. A call that passes the string on has no
   `inline_str_ret` before it, since its callee returns past the
-  string, and it's the one call that has to become a `JMP`.
+  string, and it's the one call that has to become a `JMP`. In the
+  self-contained form the function's return address isn't on the
+  hardware stack between the `PLA`s and the pushes, so no call in the
+  function can become a `JMP` to another function. The pushes always
+  come between the last call and the `RTS`, which keeps the `JSR`, and
+  a tail that `-O` shares between functions starts after them or holds
+  them whole.
 - **`save_hardware_stack`.** Under `-O`, a function with an inline
   string can't be recursive, so no call in it can be marked. A
   recursive function may call one, and its pushes around a marked call
   of itself are pulled before any other call.
-- **Interrupts.** The return address stays on the hardware stack from
-  the call to the return, and the helpers find it relative to the
-  stack pointer. An interrupt handler that leaves the stack as it
-  found it, as every handler has to, can run at any point.
+- **Interrupts.** In the helper form the return address stays on the
+  hardware stack from the call to the return, and the helpers find it
+  relative to the stack pointer. In the self-contained form it's in
+  the parameter between the `PLA`s and the pushes, and nothing of the
+  function's lies below the stack pointer. An interrupt handler that
+  leaves the stack as it found it, as every handler has to, can run at
+  any point in either form.
 - **Jump tables.** A `switch` whose cases call such a function keeps
   each call in its case, where a case that only calls a function with
-  no argument in a register can become an entry of the table.
+  no argument in a register can become an entry of the table. A
+  `switch` inside a self-contained function dispatches through the
+  stack as any jump table does, and leaves it as it found it.
 - **Inlining.** `-O` never inlines a function with an inline string.
 
 #### Cost
 
 Each call saves the bytes that would load the literal's address, 4 for
-a pointer that arrives in A and X and 8 for one in zero-page bytes. A
-call that would otherwise end its function as a `JMP` saves 1 byte
-less, since it becomes a `JSR` and an `RTS`. The literal's bytes are
-the same in both conventions when each literal is passed once. A
-literal passed at several calls is in the program once in a pointer
-convention, and once per call here, unless `-O` shares it through a
-stub, as the next section describes. The function spends 3 bytes on
-the `JSR inline_str_arg` when it reads the string, and 3 on a
-`JSR inline_str_ret` before each return that doesn't pass the string
-on. The two helpers take 16 and
-39 bytes, once in the program.
+a pointer that arrives in A and X and 8 for one in zero-page bytes, and
+the 4 cycles of the loads into A and X. A call that would otherwise
+end its function as a `JMP` saves 1 byte less, since it becomes a
+`JSR` and an `RTS`. The literal's bytes are the same in both
+conventions when each literal is passed once. A literal passed at
+several calls is in the program once in a pointer convention, and once
+per call here, unless `-O` shares it through a stub, as the next
+section describes.
 
-The time goes the other way. `inline_str_arg` takes 37 cycles with its
-`JSR`, where loading the address into A and X takes 4. `inline_str_ret`
-takes 60 cycles with its `JSR`, plus 12 for each byte of the string
-before the NUL and a few more where its `(DPTR),Y` read crosses a
-page, since it reads the string a second time to find the end. For
-`msg_print`, which spends hundreds of cycles drawing each character,
-that is a few percent.
+The function pays for each form in the code below, beyond what it
+would run to take the same pointer in A and X. The `STA`s that store
+the pointer in the self-contained form take the place of the pointer
+form's `STA` and `STX`, so they aren't counted. A function that only
+passes its string on pays for neither form.
+
+| | Helper form | Self-contained form |
+|---|---|---|
+| At the start | `JSR inline_str_arg`, 3 bytes and 37 cycles | two `PLA`s and the increment, 8 bytes and 16 cycles, or up to 7 more when the increment carries into the high byte |
+| Before each return | `JSR inline_str_ret`, 3 bytes and 60 cycles, plus 12 for each byte of the string before the NUL and a few more where its `(DPTR),Y` read crosses a page | `LDA; PHA; LDA; PHA`, 6 bytes and 12 cycles |
+| Once in the program | the two helpers, 16 and 39 bytes | nothing |
+
+The helper form reads the string a second time to find its end, which
+is where its cycles go. For `msg_print`, which spends hundreds of
+cycles drawing each character, that is a few percent. The
+self-contained form costs a function 5 more bytes at its start and 3
+more at each return, and saves about 69 cycles at each call and 12
+for each byte of the string. Its loop can give a few of them back.
+The pointer has to be up to date at the return, so the loop steps it
+with `INC` and reloads Y, where the helper form's loop can step Y,
+which takes about 5 cycles more for each byte of the string. A
+function that copies its string into an array with
+`for (; *s; ++s) out[n++] = *s;` ran 107 cycles faster for each call
+with `"HELLO"` in the self-contained form. `-O` weighs only the bytes
+when it chooses between the forms ("When `-O` takes the form" above),
+so for a function whose cycles matter, `self_contained` requires the
+form.
 
 #### A literal passed at several calls
 
@@ -584,8 +764,11 @@ result comes back in A, X, `HARGS`, the carry, or N and Z as it would.
 - **The cost.** A call through a stub takes 12 more cycles, for the
   stub's `JSR` and `RTS`, and a `JMP` to a stub takes 3 more, against
   the 97 cycles or more that the helpers already take at each call of
-  a function that reads its string. While the function runs, the
-  stub's return address takes 2 more bytes of the hardware stack.
+  a function that reads its string, or the 28 of the self-contained
+  form. While the function runs, the stub's return address takes 2
+  more bytes of the hardware stack. A self-contained function pulls
+  the stub's return address and returns to the stub's `RTS` as it
+  would to any caller.
 - **Turning it off.** No attribute or option turns the sharing off
   under `-O`. Without `-O` no stub is made.
 
@@ -594,7 +777,8 @@ result comes back in A, X, `HARGS`, the carry, or N and Z as it would.
 - When the string comes from a variable, a table, or a computation at
   any call. Such a call is an error.
 - When the function is called in a loop where cycles matter more than
-  bytes, since every call pays roughly 100 cycles and 12 for each byte.
+  bytes and can't take the self-contained form, since every call in
+  the helper form pays roughly 100 cycles and 12 for each byte.
 - When the same literal is passed at many calls that `-O` can't share,
   such as calls from functions in different sections. Each such call
   holds its own copy, where a pointer convention holds one.
@@ -603,7 +787,14 @@ result comes back in A, X, `HARGS`, the carry, or N and Z as it would.
 
 For a `static` function whose every call passes a literal, `-O` makes
 the choice without the attribute when the calls save more than the
-function and the helpers cost.
+function costs in its form. The compiler tries two choices against
+choosing no function: the functions whose calls save more than the
+helper form costs them, and the functions that meet the rule of the
+self-contained form and whose calls save more than that form costs
+them. It keeps the one that makes the source file smallest, counting
+the helpers' bytes as "When `-O` takes the form" does, and the
+functions it chooses then take their form with the file's other
+functions as that section describes.
 
 ### `return_bool_in_carry`
 
@@ -1334,7 +1525,8 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | `return_bool_in_carry` on a function returning a struct that isn't one value of 1 or 2 bytes followed by one `bool` | Only that shape fits in A, X, and the carry flag. |
 | `preserves_x` on a routine that returns a struct whose value is an `int` or `unsigned int` | The high byte of the value comes back in X. |
 | `preserves_x` on a routine that returns a struct or union of 2 bytes | Its second byte comes back in X. |
-| `inline_string` with an argument, on a `register` parameter, beside `in_*` or `zeropage(addr)`, on a function, or on an object | It names a parameter whose argument follows the `JSR`, which is neither a register nor a byte in zero page. |
+| `inline_string` with an argument other than `self_contained` | `self_contained`, which requires the self-contained form, is the one argument it takes. |
+| `inline_string` on a `register` parameter, beside `in_*` or `zeropage(addr)`, on a function, or on an object | It names a parameter whose argument follows the `JSR`, which is neither a register nor a byte in zero page. |
 | `inline_string` on two parameters of one function | One string can follow a `JSR`. |
 | `inline_string` on a parameter that isn't a pointer to `const char`, `const signed char`, or `const unsigned char` | The argument is a string literal, whose bytes sit in the code. |
 | `inline_string` on `main` | The startup code calls `main` with no string after the `JSR`. |
@@ -1344,6 +1536,7 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | Taking the address of a function with an `inline_string` parameter | A call through a pointer passes a pointer. |
 | A function that passes its inline string on other than as its last action, or that changes the parameter or takes its address while passing it on | The function it passes the string to reads the bytes after the original `JSR` and returns past them to the original caller. |
 | A call that passes the caller's inline string on and can't become a `JMP` under `-O`, such as one whose result is converted before it's returned | Only a jump leaves the original return address on top of the hardware stack. |
+| A function with `inline_string(self_contained)` on some declaration whose body assigns to the parameter, changes it with a compound assignment, decrements it, takes its address, or passes it on to another function's inline-string parameter, or reaches a `return` or the end of the body on a path where the last thing that happened to the parameter wasn't a test that found `*text` zero, in either pipeline | The self-contained form pushes the parameter as the return address, so it has to point at the string's NUL at every return. The message names the rule broken, or the return the proof fails at by its place among the `return` statements, counted from the top of the body, or the end of the body. |
 | A function with an `inline_string` parameter that can't use `zp_abi` with `-O`, such as a recursive one, and a routine with `address` and an `inline_string` parameter but no `zp_abi` | Only `zp_abi` passes no argument on the soft stack for the string. |
 | A function compiled without `-O` that passes its inline string on to a routine with `address` | Without `-O` the function takes its string as a pointer, and has no `JSR` with a string after it. |
 | `unroll` or `keep` before anything but a `for` loop, or both on one loop | They describe a `for` loop, and an unrolled loop leaves no loop to keep. |

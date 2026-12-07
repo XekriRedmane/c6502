@@ -44,18 +44,204 @@ bool has_line(const std::vector<std::string>& body, const std::string& line) {
   return false;
 }
 
+// A function whose loop steps `s` past the NUL, so it takes the helper
+// form.
 const std::string kSay =
     "unsigned char out[16];\n"
     "unsigned char n;\n"
     "void say(const char *s [[c6502::inline_string]]) {\n"
-    "    while (*s) out[n++] = *s++;\n"
+    "    for (unsigned char c; (c = *s++) != 0;) out[n++] = c;\n"
     "}\n";
+
+// A function that meets the rule of the self-contained form, since it
+// changes `s` only with `++` and returns right after the test that finds
+// the NUL.
+const std::string kPut =
+    "unsigned char out[16];\n"
+    "unsigned char n;\n"
+    "void put(const char *s [[c6502::inline_string]]) {\n"
+    "    for (; *s; ++s) out[n++] = *s;\n"
+    "}\n";
+
+std::string self_contained(const std::string& body, const std::string& params = "const char *s") {
+  return "unsigned char out[16];\nunsigned char n;\n[[noreturn]] void die(void);\n"
+         "void f(" + params + " [[c6502::inline_string(self_contained)]]) {\n" + body +
+         "}\nint main(void) { f(\"AB\"); return n; }\n";
+}
 
 }  // namespace
 
-TEST_CASE("inline_string: the attribute takes no argument and goes on a parameter alone") {
+TEST_CASE("inline_string: self_contained is the one argument") {
   check_error("void f(const char *s [[c6502::inline_string(1)]]);", "ParserError",
-              "`c6502::inline_string` doesn't take an argument");
+              "takes no argument, or `self_contained`");
+  check_error("void f(const char *s [[c6502::inline_string(helpers)]]);", "ParserError",
+              "saw helpers");
+  check_error("void f(const char *s [[c6502::inline_string(\"self_contained\")]]);", "ParserError",
+              "takes no argument, or `self_contained`");
+  // An identifier is an argument of inline_string alone.
+  check_error("[[c6502::section(text)]] void f(void);", "ParserError",
+              "has to be one integer constant or one string literal");
+}
+
+TEST_CASE("inline_string: the self-contained form pulls the return address and pushes the NUL's") {
+  const std::string text = compiled(self_contained("    for (; *s; ++s) out[n++] = *s;\n"));
+  const auto f = suite::function_body(text, "f");
+  CHECK(f.front() == "PLA");
+  CHECK(f.back() == "RTS");
+  CHECK(f[f.size() - 2] == "PHA");
+  CHECK(std::count(f.begin(), f.end(), "PLA") == 2);
+  CHECK(std::count(f.begin(), f.end(), "PHA") == 2);
+  CHECK_FALSE(suite::contains(text, "inline_str_"));
+  // The callers are the same as for the helper form.
+  const auto main_body = suite::function_body(text, "main");
+  CHECK(has_line(main_body, "JSR f"));
+  CHECK(has_line(main_body, "DC.B $41, $42, $00"));
+}
+
+TEST_CASE("inline_string: -O takes the self-contained form when every function of the unit meets the rule") {
+  const std::string alone = compiled(kPut + "int main(void) { put(\"AB\"); put(\"C\"); return n; }\n");
+  CHECK_FALSE(suite::contains(alone, "inline_str_"));
+  CHECK(suite::function_body(alone, "put").front() == "PLA");
+  // `say` steps `s` past the NUL, so the helpers are linked, and `put`
+  // uses them too, since that form is smaller.
+  const std::string mixed = compiled(kPut +
+                                     "void say(const char *s [[c6502::inline_string]]) {\n"
+                                     "    for (unsigned char c; (c = *s++) != 0;) out[n++] = c;\n"
+                                     "}\n"
+                                     "int main(void) { put(\"AB\"); say(\"C\"); return n; }\n");
+  CHECK(suite::function_body(mixed, "put").front() == "JSR inline_str_arg");
+  CHECK(suite::function_body(mixed, "say").front() == "JSR inline_str_arg");
+  // `self_contained` holds `put` to its form whatever `say` does.
+  std::string required = kPut + "void say(const char *s [[c6502::inline_string]]) {\n"
+                                "    for (unsigned char c; (c = *s++) != 0;) out[n++] = c;\n"
+                                "}\n"
+                                "int main(void) { put(\"AB\"); say(\"C\"); return n; }\n";
+  required.replace(required.find("[[c6502::inline_string]]"), 24,
+                   "[[c6502::inline_string(self_contained)]]");
+  const std::string held = compiled(required);
+  CHECK(suite::function_body(held, "put").front() == "PLA");
+  CHECK(suite::function_body(held, "say").front() == "JSR inline_str_arg");
+}
+
+TEST_CASE("inline_string: self_contained accepts the bodies whose returns follow a test that found the NUL") {
+  const std::vector<std::string> bodies = {
+      // The test in a `while`, a `for`, and a `do`, and a `++` before
+      // the test.
+      "    while (*s) { out[n++] = *s; ++s; }\n",
+      "    while (*s) out[n++] = *s++;\n",
+      "    for (; *s != 0; s++) out[n++] = *s;\n",
+      "    if (!*s) return;\n    do { out[n++] = *s; ++s; } while (*s);\n",
+      // The byte in a local, tested later, and `s[0]`.
+      "    unsigned char c;\n    while ((c = (unsigned char)*s) != 0) { out[n++] = c; ++s; }\n",
+      "    for (;;) {\n        unsigned char c = *s;\n        if (c == 0) return;\n"
+      "        out[n++] = c;\n        ++s;\n    }\n",
+      "    while (s[0] != 0) ++s;\n",
+      // A `return` in the loop, after a test of its own, and a `goto`.
+      "    for (;;) { if (*s == 0) return; if (*s == 'Q') { out[0] = 1; } ++s; }\n",
+      "again:\n    if (*s) { ++s; goto again; }\n",
+      // A `switch` on the byte whose `case 0` returns.
+      "    for (;;) {\n        switch (*s) {\n        case 0: return;\n"
+      "        default: out[n++] = *s; break;\n        }\n        ++s;\n    }\n",
+      // A call of a noreturn function ends its path.
+      "    if (n > 9) die();\n    while (*s) ++s;\n",
+      // A body that never returns.
+      "    out[0] = *s;\n    for (;;) {}\n",
+  };
+  for (const auto& body : bodies) {
+    for (const bool optimize : {false, true}) {
+      INFO(body << "optimize=" << optimize);
+      CHECK_NOTHROW(suite::codegen(self_contained(body), optimize));
+    }
+  }
+}
+
+TEST_CASE("inline_string: self_contained names the return the proof fails at") {
+  struct Case {
+    std::string body;
+    std::string words;
+  };
+  const std::vector<Case> cases = {
+      {"    while (*s++) n++;\n", "control can reach the end of the body on a path"},
+      {"    while (*s) { ++s; }\n    ++s;\n", "control can reach the end of the body"},
+      {"    if (n) return;\n    while (*s) ++s;\n",
+       "its first `return` statement, counting from the top of the body, is reached"},
+      {"    while (*s) { if (*s == 'X') return; ++s; }\n", "its first `return` statement"},
+      {"    while (*s) ++s;\n    if (n) return;\n    for (;;) {}\n", ""},
+      {"    while (*s && n < 9) { ++s; n++; }\n", "control can reach the end of the body"},
+      {"    s = s + 1;\n    while (*s) ++s;\n", "it assigns to `s`"},
+      {"    s += 1;\n    while (*s) ++s;\n", "it changes `s` with a compound assignment"},
+      {"    --s;\n    while (*s) ++s;\n", "it decrements `s`"},
+      {"    const char **p = &s;\n    while (**p) ++s;\n", "it takes the address of `s`"},
+      {"    const char *q = s;\n    while (*q) ++q;\n", "control can reach the end of the body"},
+      {"    unsigned char c = *s;\n    ++s;\n    if (c == 0) return;\n    while (*s) ++s;\n",
+       "its first `return` statement"},
+  };
+  for (const auto& c : cases) {
+    for (const bool optimize : {false, true}) {
+      INFO(c.body << "optimize=" << optimize);
+      if (c.words.empty()) {
+        CHECK_NOTHROW(suite::codegen(self_contained(c.body), optimize));
+        continue;
+      }
+      check_error(self_contained(c.body), "TypeCheckError", c.words, optimize);
+      check_error(self_contained(c.body), "TypeCheckError",
+                  "has `[[c6502::inline_string(self_contained)]]`", optimize);
+    }
+  }
+  // A function that passes the string on has to leave the return address
+  // on the stack.
+  check_error(kPut + "void g(const char *s [[c6502::inline_string(self_contained)]]) {\n"
+                     "    if (*s == 'A') { put(s); return; }\n"
+                     "    out[0] = *s;\n"
+                     "}\n",
+              "TypeCheckError", "it passes `s` on to `put`");
+  // A function that only passes its string on has no form to take.
+  CHECK_NOTHROW(suite::codegen(kPut + "void g(const char *s [[c6502::inline_string(self_contained)]]) {\n"
+                                      "    out[0] = 1;\n"
+                                      "    put(s);\n"
+                                      "}\n"
+                                      "int main(void) { g(\"A\"); return 0; }\n",
+                               true));
+}
+
+TEST_CASE("inline_string: the argument on any declaration applies to the definition") {
+  check_error("void f(const char *s [[c6502::inline_string(self_contained)]]);\n"
+              "void f(const char *s [[c6502::inline_string]]) { while (*s++) {} }\n",
+              "TypeCheckError", "control can reach the end of the body");
+  const std::string text = compiled("unsigned char n;\n"
+                                    "void f(const char *s [[c6502::inline_string(self_contained)]]);\n"
+                                    "void f(const char *s [[c6502::inline_string]]) { while (*s) { n++; ++s; } }\n"
+                                    "void g(const char *s [[c6502::inline_string]]) { while (*s++) n++; }\n"
+                                    "int main(void) { f(\"A\"); g(\"B\"); return n; }\n");
+  CHECK(suite::function_body(text, "f").front() == "PLA");
+  CHECK(suite::function_body(text, "g").front() == "JSR inline_str_arg");
+}
+
+TEST_CASE("inline_string: -O chooses a static function in the self-contained form when that pays") {
+  // Four calls save 16 bytes. The helper form spends 6 bytes and the
+  // helpers' 55, and the self-contained form 14, so `show` is chosen in
+  // the self-contained form.
+  std::string calls;
+  for (int k = 0; k < 4; ++k) calls += "    show(\"M" + std::to_string(k) + "\");\n";
+  const std::string text =
+      compiled("unsigned char out[8];\nunsigned char n;\n"
+               "static void show(const char *s) { while (*s) { out[n++] = *s; ++s; } }\n"
+               "int main(void) {\n" + calls + "    return n;\n}\n");
+  CHECK(suite::contains(text, "DC.B $4D, $33, $00"));
+  CHECK(suite::function_body(text, "show").front() == "PLA");
+  CHECK_FALSE(suite::contains(text, "inline_str_"));
+  // Three calls save 12 bytes, fewer than either form spends.
+  std::string three;
+  for (int k = 0; k < 3; ++k) three += "    show(\"M" + std::to_string(k) + "\");\n";
+  const std::string few =
+      compiled("unsigned char out[8];\nunsigned char n;\n"
+               "static void show(const char *s) { while (*s) { out[n++] = *s; ++s; } }\n"
+               "int main(void) {\n" + three + "    return n;\n}\n");
+  CHECK(suite::contains(few, "str@0"));
+  CHECK_FALSE(suite::contains(few, "PLA"));
+}
+
+TEST_CASE("inline_string: the attribute goes on a parameter alone") {
   check_error("void f(register const char *s [[c6502::inline_string]]);", "ParserError",
               "a `register` parameter arrives in a register");
   check_error("void f(const char *s [[c6502::inline_string, c6502::in_x]]);", "ParserError",

@@ -16,7 +16,7 @@ unsigned _BitInt(17) f2(const char *ps [[c6502::inline_string]], int * pp, int p
     unsigned _BitInt(17) l3 = ((((l2) * (p1))) % ((l2) | 1));
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((p1) || (l3)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return (((((*pp)) != (l1))) + (p1));
 }
 unsigned int f1(void) {

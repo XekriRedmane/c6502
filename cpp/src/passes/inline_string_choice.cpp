@@ -6,10 +6,9 @@
 #include <string>
 #include <vector>
 
-#include "errors.h"
 #include "parser_descent.h"
-#include "passes/constant_expression.h"
 #include "passes/inline_string.h"
+#include "passes/inline_string_form.h"
 
 namespace c6502::passes {
 
@@ -18,223 +17,15 @@ namespace {
 namespace ir = ::c6502::c99_ast;
 using ::c6502::asdl::as;
 
-// The bytes of the two runtime helpers, `inline_str_arg` and
-// `inline_str_ret` (rtlib/helpers.cpp), which a program links in for
-// the chosen functions when no other function of the unit calls them.
-constexpr long kHelperBytes = 16 + 39;
 // The bytes a call saves: the two immediate loads of the literal's
 // address into A and X, or more when the parameter would be in a slot.
 constexpr long kCallSaving = 4;
-// The bytes the function spends: the JSR to `inline_str_arg` as it
-// starts, and one to `inline_str_ret` before each return.
-constexpr long kJsrBytes = 3;
 
 struct Candidate {
   std::size_t param = 0;
   long calls = 0;
   bool ok = true;
 };
-
-// Returns how many returns the body `block` has, counting the fall off
-// its end when its last statement isn't a `return`.
-long returns_of(const ir::Type_block& block) {
-  long n = 0;
-  std::function<void(const ir::Type_statement&)> stmt;
-  std::function<void(const ir::Type_block&)> blk = [&](const ir::Type_block& b) {
-    for (const auto& item : std::get<ir::Block>(b).block_item) {
-      if (const auto* s = as<ir::S>(item)) {
-        stmt(*s->statement);
-      }
-    }
-  };
-  stmt = [&](const ir::Type_statement& s) {
-    if (as<ir::Return>(s) != nullptr) {
-      ++n;
-    } else if (const auto* i = as<ir::IfStmt>(s)) {
-      stmt(*i->then_clause);
-      if (i->else_clause) {
-        stmt(**i->else_clause);
-      }
-    } else if (const auto* c = as<ir::Compound>(s)) {
-      blk(*c->block);
-    } else if (const auto* w = as<ir::WhileStmt>(s)) {
-      stmt(*w->body);
-    } else if (const auto* d = as<ir::DoWhileStmt>(s)) {
-      stmt(*d->body);
-    } else if (const auto* f = as<ir::ForStmt>(s)) {
-      stmt(*f->body);
-    } else if (const auto* sw = as<ir::SwitchStmt>(s)) {
-      stmt(*sw->body);
-    } else if (const auto* cs = as<ir::CaseStmt>(s)) {
-      stmt(*cs->body);
-    } else if (const auto* ds = as<ir::DefaultStmt>(s)) {
-      stmt(*ds->body);
-    } else if (const auto* l = as<ir::LabeledStmt>(s)) {
-      stmt(*l->statement);
-    }
-  };
-  blk(block);
-  const auto& items = std::get<ir::Block>(block).block_item;
-  const ir::S* last = items.empty() ? nullptr : as<ir::S>(items.back());
-  if (last == nullptr || as<ir::Return>(*last->statement) == nullptr) {
-    ++n;
-  }
-  return n;
-}
-
-// Returns whether the body of `fd`, a function the unit defines with an
-// inline-string parameter at `index`, calls one of the helpers:
-// `inline_str_arg` when it reads the string other than to pass it on,
-// and `inline_str_ret` when control can reach a return that doesn't
-// pass the string on, or the end of the body. `inline_params` gives the
-// inline-string parameter of each function declared in the unit.
-bool uses_helpers(const ir::Type_function_decl& fd, std::size_t index,
-                  const OrderedMap<std::string, std::size_t>& inline_params) {
-  if (index >= fd.params.size() || fd.params[index].empty()) {
-    return true;
-  }
-  const std::string& param = fd.params[index];
-  const auto names_param = [&](const ir::Type_exp& e) {
-    const ir::Type_exp* cur = &e;
-    while (const auto* c = as<ir::Cast>(*cur)) {
-      cur = &*c->exp;
-    }
-    const auto* v = as<ir::Var>(*cur);
-    return v != nullptr && v->name == param;
-  };
-  const auto passes_on = [&](const ir::Type_exp& e) {
-    const ir::Type_exp* cur = &e;
-    while (const auto* c = as<ir::Cast>(*cur)) {
-      cur = &*c->exp;
-    }
-    const auto* call = as<ir::FunctionCall>(*cur);
-    if (call == nullptr) {
-      return false;
-    }
-    const std::size_t* i = inline_params.find(call->name);
-    return i != nullptr && *i < call->args.size() && names_param(call->args[*i]);
-  };
-  std::size_t reads = 0;
-  std::size_t passed = 0;
-  auto count = [&](const ir::Type_exp& e) {
-    if (const auto* v = as<ir::Var>(e); v != nullptr && v->name == param) {
-      ++reads;
-    }
-    if (const auto* call = as<ir::FunctionCall>(e)) {
-      const std::size_t* i = inline_params.find(call->name);
-      if (i != nullptr && *i < call->args.size() && names_param(call->args[*i])) {
-        ++passed;
-      }
-    }
-  };
-  parser::walk_detail::walk_block_exps(**fd.body, count);
-  if (reads != passed) {
-    return true;
-  }
-  // A call that passes the string on never comes back, so the statements
-  // after it are reachable only through a label, a `case`, or a
-  // `default`. `completes` returns whether control can reach the end of
-  // a statement, and sets `helper_return` at each reachable return that
-  // doesn't pass the string on. `breaks` records a `break` that leaves
-  // the innermost loop or switch.
-  bool helper_return = false;
-  bool breaks = false;
-  std::function<bool(const ir::Type_statement&)> completes;
-  const auto block = [&](const ir::Type_block& b) {
-    bool reachable = true;
-    for (const auto& item : std::get<ir::Block>(b).block_item) {
-      const auto* s = as<ir::S>(item);
-      if (s == nullptr) {
-        continue;
-      }
-      if (as<ir::LabeledStmt>(*s->statement) != nullptr ||
-          as<ir::CaseStmt>(*s->statement) != nullptr ||
-          as<ir::DefaultStmt>(*s->statement) != nullptr) {
-        reachable = true;
-      }
-      if (reachable) {
-        reachable = completes(*s->statement);
-      }
-    }
-    return reachable;
-  };
-  // Returns whether the loop condition `cond` is always true. A `for`
-  // with no condition passes null.
-  const auto always = [](const ir::Type_exp* cond) {
-    if (cond == nullptr) {
-      return true;
-    }
-    try {
-      return constant_expression::evaluate_integer_constant_expression(*cond).first != 0;
-    } catch (const CompileError&) {
-      return false;
-    }
-  };
-  // Returns whether `body`, the body of a loop or a switch, can complete,
-  // and sets `broke` when a `break` leaves it. The enclosing statement's
-  // `breaks` is restored after.
-  const auto inner = [&](const ir::Type_statement& body, bool& broke) {
-    const bool outer = breaks;
-    breaks = false;
-    const bool done = completes(body);
-    broke = breaks;
-    breaks = outer;
-    return done;
-  };
-  completes = [&](const ir::Type_statement& s) -> bool {
-    if (const auto* r = as<ir::Return>(s)) {
-      helper_return = helper_return || !(r->exp && passes_on(*r->exp));
-      return false;
-    }
-    if (const auto* e = as<ir::Expression>(s)) {
-      return !passes_on(e->exp);
-    }
-    if (const auto* i = as<ir::IfStmt>(s)) {
-      const bool then_done = completes(*i->then_clause);
-      const bool else_done = !i->else_clause || completes(**i->else_clause);
-      return then_done || else_done;
-    }
-    if (const auto* c = as<ir::Compound>(s)) {
-      return block(*c->block);
-    }
-    if (const auto* cs = as<ir::CaseStmt>(s)) {
-      return completes(*cs->body);
-    }
-    if (const auto* ds = as<ir::DefaultStmt>(s)) {
-      return completes(*ds->body);
-    }
-    if (const auto* l = as<ir::LabeledStmt>(s)) {
-      return completes(*l->statement);
-    }
-    if (as<ir::BreakStmt>(s) != nullptr) {
-      breaks = true;
-      return false;
-    }
-    if (as<ir::ContinueStmt>(s) != nullptr || as<ir::Goto>(s) != nullptr) {
-      return false;
-    }
-    bool broke = false;
-    if (const auto* w = as<ir::WhileStmt>(s)) {
-      inner(*w->body, broke);
-      return broke || !always(&w->condition);
-    }
-    if (const auto* d = as<ir::DoWhileStmt>(s)) {
-      inner(*d->body, broke);
-      return broke || !always(&d->condition);
-    }
-    if (const auto* f = as<ir::ForStmt>(s)) {
-      inner(*f->body, broke);
-      return broke || !always(f->condition ? &*f->condition : nullptr);
-    }
-    if (const auto* sw = as<ir::SwitchStmt>(s)) {
-      const bool body_done = inner(*sw->body, broke);
-      return broke || body_done || !sw->default_label.has_value();
-    }
-    return true;
-  };
-  const bool falls_off = block(**fd.body);
-  return helper_return || falls_off;
-}
 
 }  // namespace
 
@@ -257,19 +48,23 @@ void choose_inline_strings(ir::Program& prog) {
       }
     }
   }
-  // The helpers are in the program already when a function the unit
-  // defines with the attribute calls one. A call of a function with the
+  // The bytes that the functions the unit defines with the attribute add
+  // in their forms (passes/inline_string_form.h), apart from those whose
+  // form `self_contained` fixes. A call of a function with the
   // attribute, whether the unit defines it or only declares it, or of a
-  // routine at a fixed address with the attribute, calls neither helper.
+  // routine at a fixed address with the attribute, adds nothing.
   const OrderedMap<std::string, std::size_t> inline_params = inline_string::param_indexes(prog);
-  bool helpers_linked = false;
+  const NameSet noreturn = inline_string::noreturn_functions(prog);
+  const NameSet required = inline_string::required_functions(prog);
+  std::vector<inline_string::FormBytes> marked;
   for (const auto& d : prog.declaration) {
     const auto* f = std::get_if<ir::FunctionDecl>(&d);
-    if (f == nullptr || !f->function_decl->body) {
+    if (f == nullptr || !f->function_decl->body || required.contains(f->function_decl->name)) {
       continue;
     }
-    if (const auto i = inline_string::param_index(*f->function_decl)) {
-      helpers_linked = helpers_linked || uses_helpers(*f->function_decl, *i, inline_params);
+    const ir::Type_function_decl& fd = *f->function_decl;
+    if (const auto i = inline_string::param_index(fd); i && inline_string::has_form(fd, *i, inline_params)) {
+      marked.push_back(inline_string::form_bytes(fd, *i, inline_params, noreturn));
     }
   }
   // The first parameter of each defined `static` function that has the
@@ -320,23 +115,60 @@ void choose_inline_strings(ir::Program& prog) {
   for (auto& d : prog.declaration) {
     parser::walk_detail::walk_declaration_exps(d, visit);
   }
-  // The functions whose calls save more than the function spends, and,
-  // when no other function of the unit links the helpers in, only if
-  // together they save more than the helpers' bytes too.
-  std::set<std::string, std::less<>> chosen;
-  long total = 0;
+  struct Choice {
+    long saving = 0;
+    bool has_form = false;
+    inline_string::FormBytes bytes;
+  };
+  std::map<std::string, Choice, std::less<>> choices;
   for (const auto& [name, c] : cands) {
     if (!c.ok || c.calls == 0) {
       continue;
     }
-    const long gain = kCallSaving * c.calls - kJsrBytes - kJsrBytes * returns_of(**defined.at(name)->body);
-    if (gain > 0) {
-      chosen.insert(name);
-      total += gain;
+    const ir::Type_function_decl& fd = *defined.at(name);
+    Choice ch{.saving = kCallSaving * c.calls,
+              .has_form = inline_string::has_form(fd, c.param, inline_params)};
+    if (ch.has_form) {
+      ch.bytes = inline_string::form_bytes(fd, c.param, inline_params, noreturn);
+    }
+    choices.emplace(name, ch);
+  }
+  // The bytes the unit spends with the candidates in `set` chosen, less
+  // what their calls save.
+  const auto cost = [&](const std::set<std::string, std::less<>>& set) {
+    std::vector<inline_string::FormBytes> forms = marked;
+    long saved = 0;
+    for (const auto& name : set) {
+      const Choice& ch = choices.at(name);
+      saved += ch.saving;
+      if (ch.has_form) {
+        forms.push_back(ch.bytes);
+      }
+    }
+    return inline_string::unit_form_bytes(forms) - saved;
+  };
+  // Two choices are tried against choosing none: the candidates whose
+  // calls save more than the helper form adds to them, and those that
+  // meet the self-contained form's rule and save more than that form
+  // adds. The set that makes the unit smallest is chosen.
+  std::set<std::string, std::less<>> with_helpers;
+  std::set<std::string, std::less<>> self_contained;
+  for (const auto& [name, ch] : choices) {
+    if (!ch.has_form || ch.saving > ch.bytes.helper) {
+      with_helpers.insert(name);
+    }
+    if (!ch.has_form || (ch.bytes.meets_rule && ch.saving > ch.bytes.self)) {
+      self_contained.insert(name);
     }
   }
-  if (chosen.empty() || (!helpers_linked && total <= kHelperBytes)) {
-    return;
+  const long none = cost({});
+  std::set<std::string, std::less<>> chosen;
+  long best = none;
+  for (const auto* set : {&with_helpers, &self_contained}) {
+    if (!set->empty() && cost(*set) < best) {
+      best = cost(*set);
+      chosen = *set;
+    }
   }
   for (auto& d : prog.declaration) {
     auto* f = std::get_if<ir::FunctionDecl>(&d);

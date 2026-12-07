@@ -7,6 +7,7 @@
 #include "parser.h"
 #include "passes/front_end.h"
 #include "passes/inline_string_choice.h"
+#include "passes/inline_string_form.h"
 #include "passes/optimization/dead_functions.h"
 #include "passes/optimization/inline_functions.h"
 #include "passes/optimization/optimizer.h"
@@ -40,6 +41,8 @@ TacStage tac_stage(const std::string& text, bool optimize, bool inline_calls) {
   }
   out.tac = c99_to_tac::translate_program(prog, out.symbols, &out.types);
   if (optimize) {
+    inline_string::apply_self_contained(out.tac, prog,
+                                        inline_string::self_contained_functions(prog));
     if (inline_calls) {
       out.tac = inline_functions(std::move(out.tac), out.symbols, prog);
     }

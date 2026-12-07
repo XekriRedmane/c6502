@@ -102,9 +102,9 @@ and the units' objects.
 
 | File | Original code | Original data | C code | C data | Difference |
 |---|---:|---:|---:|---:|---:|
-| `system_launcher.c` | 376 | 282 | 419 | 278 | +5.9% |
+| `system_launcher.c` | 376 | 282 | 546 | 133 | +3.2% |
 | `system_mlib.c` | 734 | 230 | 617 | 221 | -13.1% |
-| *u1system* | *1110* | *512* | *1036* | *499* | *-5.4%* |
+| *u1system* | *1110* | *512* | *1163* | *354* | *-6.5%* |
 | `intro_show.c` | 745 | 447 | 861 | 691 | +30.2% |
 | `intro_actors.c` | 1143 | 130 | 1239 | 113 | +6.2% |
 | *u1intro* | *1888* | *577* | *2100* | *804* | *+17.8%* |
@@ -167,7 +167,7 @@ and the units' objects.
 | `tm_cells.c` | 686 | 312 | 589 | 281 | -12.8% |
 | `tm_render.c` | 1046 | 1193 | 1099 | 1121 | -0.8% |
 | *tm* | *4865* | *3258* | *6468* | *1453* | *-2.5%* |
-| **Total** | **38733** | **47297** | **49938** | **37659** | **+1.8%** |
+| **Total** | **38733** | **47297** | **50065** | **37514** | **+1.8%** |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which

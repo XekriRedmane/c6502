@@ -21,7 +21,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
     unsigned char l1 = ((unsigned long)(7));
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((signed char)(g2)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l0 += ssum("A", (unsigned char)(((g1) >= (l1)))) ^ sfwd((unsigned char)(((g0) > (p0))), "\xC1\xFF");
     return ((g1) + (((p0) || (p1))));
 }

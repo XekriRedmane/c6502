@@ -1,8 +1,8 @@
 unsigned char g0 = 92;
-static signed char f2(const char *ps [[c6502::inline_string]]) {
+static signed char f2(const char *ps [[c6502::inline_string(self_contained)]]) {
     int l0 = g0;
     int l1 = g0;
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((l1) & (l0))) != (((l1) << ((l0) & 7))));
 }
 [[c6502::return_bool_in_carry]] bool f1(_BitInt(17) p0, unsigned long p1, unsigned _BitInt(7) p2) {

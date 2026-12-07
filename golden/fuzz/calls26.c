@@ -11,16 +11,16 @@ long f3(const char *ps [[c6502::inline_string]], unsigned int p0, int p1, unsign
     int l0 = ((((7) <= (g1))) - (((p0) || (g1))));
     signed char l1 = ((((g1) - (g0))) * (((p0) ^ (g2))));
     unsigned char l2 = ((((l0) <= (l1))) & (((p0) - (l1))));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return l0;
 }
-static struct s4 f2(register unsigned char p0, int * pp, const char *ps [[c6502::inline_string]]) {
+static struct s4 f2(register unsigned char p0, int * pp, const char *ps [[c6502::inline_string(self_contained)]]) {
     unsigned char l0 = p0;
     signed char l1 = ((long)(g2));
     signed char l2 = ((((l1) / ((p0) | 1))) <= (((g0) <= (32767))));
     long l3 = ((((l1) <= (g0))) < (g1));
     *pp += (int)(p0);
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l3 ^= f3("HELLO", ((p0) % ((g0) | 1)), (-32767), ((0) / (((*pp)) | 1)));
     g0 += l3;
     struct s4 r;
@@ -32,7 +32,7 @@ struct s5 f1(unsigned long p0, register unsigned char p1, unsigned long p2, unsi
     unsigned long l0 = ((((p2) != (7))) & (((p0) >> ((g1) & 7))));
     long l1 = 7;
     l0 += py + (g2);
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     int box2 = (int)(l0);
     l0 ^= (f2(((g2) >> ((l1) & 7)), &box2, "ab cd ef gh")).b;
     l0 += box2;

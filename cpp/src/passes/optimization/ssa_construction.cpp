@@ -358,7 +358,11 @@ struct Renamer {
         C6502_SRC_DST(DoubleToFloat)
         C6502_SRC_DST(Unary)
         C6502_SRC_DST(Copy)
+        C6502_SRC_DST(PullReturnAddress)
 #undef C6502_SRC_DST
+      case K::PushReturnAddress:
+        use(std::get<ir::PushReturnAddress>(instr).src);
+        break;
       case K::Binary: {
         auto& x = std::get<ir::Binary>(instr);
         use(x.src1);

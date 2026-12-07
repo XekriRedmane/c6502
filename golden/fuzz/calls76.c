@@ -45,7 +45,7 @@ struct s3 f0(unsigned _BitInt(18) p0, unsigned int p1, register unsigned char p2
     unsigned long l0 = ((((2) % ((g1) | 1))) < (((p1) & (p1))));
     unsigned char l1 = ((g0) ^ (((unsigned long)(l0))));
     unsigned char l2 = ((((p2) == (l1))) || ((~255)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     struct s3 r;
     r.a = (int)(p0);
     return r;

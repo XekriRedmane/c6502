@@ -10,7 +10,7 @@ union u2 f2(unsigned _BitInt(43) p0, const char *ps [[c6502::inline_string]]) {
     signed char l0 = ((((g0) - (p0))) == (((3) << ((255) & 7))));
     unsigned long l1 = l0;
     long l2 = ((g0) < (g0));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     union u2 r;
     r.a = (int)(((l0) | (100)));
     return r;

@@ -25,7 +25,7 @@ bool f2(const char *ps [[c6502::inline_string]], int * pp, _BitInt(9) p0, _BitIn
     unsigned long l0 = p2;
     *pp += (int)(((g0) || (p2)));
     l0 += py + ((((*pp)) > (p2)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l0 ^= f4((-p1), (((*pp)) % ((255) | 1)), "ab cd ef gh");
     return ((((long)(g0))) >= (((p3) << ((p3) & 7))));
 }

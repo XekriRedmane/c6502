@@ -36,6 +36,8 @@ bool has_effect(const ir::Type_instruction& instr) {
     case K::IndexedSymbolStore:
     case K::IndirectIndexedStore:
     case K::Ret:
+    case K::PullReturnAddress:
+    case K::PushReturnAddress:
       return true;
     case K::Load:
       return std::get<ir::Load>(instr).is_volatile;

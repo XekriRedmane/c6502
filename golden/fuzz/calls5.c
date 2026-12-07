@@ -43,10 +43,10 @@ static struct s3 f1(register unsigned int p0, unsigned char p1) {
     r.a = (int)(((((p0) > (p1))) >= (g0)));
     return r;
 }
-struct s3 f0(unsigned char py, const char *ps [[c6502::inline_string]]) {
+struct s3 f0(unsigned char py, const char *ps [[c6502::inline_string(self_contained)]]) {
     unsigned long l0 = ((g0) >> ((g2) & 7));
     l0 += py + (((l0) < (g0)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     struct s3 r;
     r.a = (int)(((((g1) != (l0))) / ((((g2) <= (0))) | 1)));
     return r;

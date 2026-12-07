@@ -24,15 +24,16 @@ struct s4 f5(unsigned char py) {
 }
 struct s4 f4(const char *ps [[c6502::inline_string]]) {
     unsigned long l0 = ((((g1) > (g0))) || (((1) - (g0))));
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     for (int it = 0; it < 3; it++) { struct s4 t0 = f5(((l0) + (g0))); l0 += ((long)t0.a + (long)t0.b) + it; }
     return (struct s4){(unsigned char)(((((0) & (g0))) >= (((g0) || (0))))), (int)(((((signed char)(g0))) >= (((0) >> ((g0) & 7)))))};
 }
-bool f3(const char *ps [[c6502::inline_string]], unsigned _BitInt(32) p0, unsigned _BitInt(32) p1, long p2, signed char p3, unsigned char py) {
+bool f3(const char *ps [[c6502::inline_string(self_contained)]], unsigned _BitInt(32) p0, unsigned _BitInt(32) p1, long p2, signed char p3, unsigned char py) {
     unsigned char l0 = p2;
     unsigned _BitInt(32) l1 = p0;
     unsigned char l2 = ((1000) & (((p3) & (0))));
     l0 += py + (((signed char)(p3)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     for (int it = 0; it < 3; it++) { struct s4 t1 = f5(((p3) != (g0))); l1 += ((long)t1.a + (long)t1.b) + it; }
     return ((int)(((7) << ((l0) & 7))));
 }

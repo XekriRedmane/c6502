@@ -43,7 +43,7 @@ union u2 f0(const char *ps [[c6502::inline_string]], register unsigned int p0) {
     unsigned char l2 = ((l0) * (((32767) != (g1))));
     unsigned char l3 = ((g1) == (((1) == (g2))));
     register unsigned char ry = (unsigned char)(l0);
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l2 += ssum("ab cd ef gh", (unsigned char)(255)) ^ sfwd((unsigned char)((!l3)), "\x7F\x05x");
     union u2 r;
     r.a = (int)(((((l3) / ((l3) | 1))) || (((ry) ^ (l0)))));

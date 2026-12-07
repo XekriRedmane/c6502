@@ -36,7 +36,7 @@ unsigned char f0(const char *ps [[c6502::inline_string]], int * pp, long p0, uns
     long l1 = ((((32767) ^ (g1))) >> ((((g1) <= (100))) & 7));
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((100) || (p1)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((l0) - (g1))) / (((!l1)) | 1));
 }
 int main(void) {

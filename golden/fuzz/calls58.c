@@ -19,7 +19,7 @@ bool f1(const char *ps [[c6502::inline_string]], long p0, register unsigned int 
     unsigned long l2 = l1;
     unsigned char l3 = ((((l0) >> ((2) & 7))) + (g0));
     l0 += py + (p2);
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return g0;
 }
 [[c6502::return_bool_in_carry]] bool f0(const char *ps [[c6502::inline_string]], unsigned int p0, int p1, register int p2, unsigned char py) {

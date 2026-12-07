@@ -31,13 +31,13 @@ static struct s2 f3(register unsigned int p0) {
     r.b = (signed char)(p0);
     return r;
 }
-unsigned _BitInt(59) f2(register signed char p0, int * pp, const char *ps [[c6502::inline_string]]) {
+unsigned _BitInt(59) f2(register signed char p0, int * pp, const char *ps [[c6502::inline_string(self_contained)]]) {
     long l0 = ((0) - (((0) >= (1))));
     signed char l1 = g1;
     unsigned long l2 = ((((p0) * (g1))) % ((((g1) < (p0))) | 1));
     unsigned int l3 = ((((l0) != (g0))) == (((2) >= (p0))));
     *pp += (int)(((g0) & (g0)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l2 ^= f4("HELLO");
     int box5 = (int)(l0);
     struct s2 t1 = f5(&box5, 1, (~l0), ((g1) != (l0)), p0, "");

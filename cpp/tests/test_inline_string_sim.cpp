@@ -3,8 +3,8 @@
 // results in A and X, in HARGS, in the carry flag, through a hidden
 // struct pointer, and as N and Z; a parameter in Y; a call in a jump
 // table's case; a string passed on; a routine at a fixed address; and
-// the inference for `static` functions. The last case links two units
-// that disagree on the attribute.
+// the inference for `static` functions, each also in the self-contained
+// form. The last case links two units that disagree on the attribute.
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -380,6 +380,206 @@ TEST_CASE("inline_string sim: the link keeps one copy of the units' identical st
     return sum;
   }();
   CHECK(build_linked_sim(exe).run().return_int() == expected);
+}
+
+TEST_CASE("inline_string sim: self_contained with a string over a page and parameters in A, X, and Y") {
+  // The 300-byte string crosses a page wherever the code lands, so the
+  // walk carries into the pointer's high byte and the return address
+  // the function pushes is in another page than the one it pulled.
+  std::string long_text;
+  for (int k = 0; k < 30; ++k) long_text += "ABCDEFGHIJ";
+  const std::string src = "#include <stdint.h>\n"
+                          "uint16_t acc;\n"
+                          "uint8_t walk(uint8_t a, uint8_t x, const char *t [[c6502::inline_string(self_contained)]],\n"
+                          "             uint8_t y) {\n"
+                          "    uint8_t n = 0;\n"
+                          "    for (; *t; ++t) { acc = acc * 3 + (uint8_t)*t; n++; }\n"
+                          "    acc += a * 5 + x * 7 + y * 11;\n"
+                          "    return n;\n"
+                          "}\n"
+                          "int main(void) {\n"
+                          "    uint8_t n1 = walk(1, 2, \"" + long_text + "\", 3);\n"
+                          "    uint8_t n2 = walk(4, 5, \"\", 6);\n"
+                          "    uint8_t n3 = walk(7, 8, \"xyz\", 9);\n"
+                          "    return (int)((acc ^ n1 ^ (uint16_t)(n2 << 8) ^ (uint16_t)(n3 << 4)) & 0x7FFF);\n"
+                          "}\n";
+  const std::int64_t expected = [&] {
+    std::uint16_t acc = 0;
+    const auto walk = [&](int a, int x, const std::string& t, int y) {
+      std::uint8_t n = 0;
+      for (const char c : t) {
+        acc = static_cast<std::uint16_t>(acc * 3 + static_cast<std::uint8_t>(c));
+        ++n;
+      }
+      acc = static_cast<std::uint16_t>(acc + a * 5 + x * 7 + y * 11);
+      return n;
+    };
+    const std::uint8_t n1 = walk(1, 2, long_text, 3);
+    const std::uint8_t n2 = walk(4, 5, "", 6);
+    const std::uint8_t n3 = walk(7, 8, "xyz", 9);
+    return static_cast<std::int64_t>(
+        (acc ^ n1 ^ static_cast<std::uint16_t>(n2 << 8) ^ static_cast<std::uint16_t>(n3 << 4)) & 0x7FFF);
+  }();
+  check_runs(src, expected);
+}
+
+TEST_CASE("inline_string sim: self_contained results in the carry, in A and X, and as N and Z, beside the helper form") {
+  check_runs(R"c(#include <stdint.h>
+#include <stdbool.h>
+uint8_t out[16];
+uint8_t n;
+[[c6502::return_bool_in_carry]] bool has_q(const char *s [[c6502::inline_string(self_contained)]]) {
+    bool q = false;
+    for (; *s; ++s) if (*s == 'Q') q = true;
+    return q;
+}
+uint16_t total(const char *s [[c6502::inline_string(self_contained)]]) {
+    uint16_t t = 0;
+    while (*s) { t = t * 10 + (uint8_t)(*s - '0'); ++s; }
+    return t;
+}
+uint8_t len(const char *s [[c6502::inline_string(self_contained)]]) {
+    uint8_t k = 0;
+    while (s[0] != 0) { ++k; ++s; }
+    return k;
+}
+void say(const char *s [[c6502::inline_string]]) {
+    while (*s) out[n++] = (uint8_t)*s++;
+}
+void both(const char *s [[c6502::inline_string(self_contained)]]) {
+    for (; *s; ++s) { say("<"); out[n++] = (uint8_t)*s; }
+}
+int main(void) {
+    int r = 0;
+    if (has_q("ABQ")) r += 1;
+    if (has_q("AB")) r += 2;
+    r += total("1234");
+    if (len("hello") == 5) r += 100;
+    if (len("")) r += 1000;
+    both("xy");
+    say("!");
+    for (uint8_t i = 0; i < n; i++) r = r * 3 + out[i];
+    return r;
+}
+)c",
+             [] {
+               std::int16_t r = 1 + 1234 + 100;
+               for (const int b : {'<', 'x', '<', 'y', '!'}) {
+                 r = static_cast<std::int16_t>(r * 3 + b);
+               }
+               return r;
+             }());
+}
+
+TEST_CASE("inline_string sim: the self-contained form with a jump table inside and outside, and a shared stub") {
+  check_runs(R"c(#include <stdint.h>
+uint8_t acc;
+void add(const char *s [[c6502::inline_string(self_contained)]], uint8_t k) {
+    for (; *s; ++s) {
+        switch (*s) {
+        case 'a': acc += 1; break;
+        case 'b': acc += 2; break;
+        case 'c': acc += 3; break;
+        case 'd': acc += 4; break;
+        case 'e': acc += 5; break;
+        case 'f': acc += 6; break;
+        default: acc += k; break;
+        }
+    }
+}
+void pick(uint8_t v) {
+    switch (v) {
+    case 0: add("ab", 1); break;
+    case 1: add("cxd", 2); break;
+    case 2: add("MISSED", 3); break;
+    case 3: add("e", 4); break;
+    case 4: add("MISSED", 3); break;
+    case 5: add("f", 6); break;
+    case 6: add("", 7); break;
+    case 7: add("MISSED", 3); break;
+    }
+}
+int main(void) {
+    for (uint8_t i = 0; i < 8; i++) pick(i);
+    add("MISSED", 3);
+    return acc;
+}
+)c",
+             [] {
+               int acc = 0;
+               const auto add = [&](const std::string& s, int k) {
+                 for (const char c : s) {
+                   acc += c >= 'a' && c <= 'f' ? c - 'a' + 1 : k;
+                 }
+                 acc &= 0xFF;
+               };
+               add("ab", 1);
+               add("cxd", 2);
+               add("MISSED", 3);
+               add("e", 4);
+               add("MISSED", 3);
+               add("f", 6);
+               add("", 7);
+               add("MISSED", 3);
+               add("MISSED", 3);
+               return acc;
+             }());
+}
+
+TEST_CASE("inline_string sim: the self-contained form saves the second read of each string") {
+  // `say` takes the self-contained form with `self_contained`, and the
+  // helper form without it, since `other` steps past its NUL and links
+  // the helpers in. In the helper form each of the ten calls of `say`
+  // runs `inline_str_arg` (37 cycles) and `inline_str_ret` (60, and 12
+  // for each of the 5 bytes before the NUL) in place of the pulls and
+  // the increment (16) and the pushes (12). The self-contained loop
+  // steps the pointer with `INC` and reloads Y, where the helper form's
+  // loop steps Y, which costs about 5 cycles more for each byte, so each
+  // call saves about 104 cycles.
+  const auto source = [](const std::string& attr) {
+    return "unsigned char out[64];\nunsigned char n;\n"
+           "void say(const char *s [[" + attr + "]]) { for (; *s; ++s) out[n++] = *s; }\n"
+           "void other(const char *s [[c6502::inline_string]]) {\n"
+           "    for (unsigned char c; (c = *s++) != 0;) out[n++] = c;\n"
+           "}\n"
+           "int main(void) {\n"
+           "    for (unsigned char i = 0; i < 10; i++) { say(\"HELLO\"); n -= 5; }\n"
+           "    other(\"x\");\n"
+           "    return n * 256 + out[4];\n"
+           "}\n";
+  };
+  sim::Simulation helper = build_sim(source("c6502::inline_string"), true);
+  sim::Simulation own = build_sim(source("c6502::inline_string(self_contained)"), true);
+  CHECK(helper.run().return_int_signed() == 1 * 256 + 'O');
+  CHECK(own.run().return_int_signed() == 1 * 256 + 'O');
+  const std::int64_t saved = static_cast<std::int64_t>(helper.cpu.cycles) -
+                             static_cast<std::int64_t>(own.cpu.cycles);
+  INFO("helper form " << helper.cpu.cycles << " cycles, self-contained " << own.cpu.cycles);
+  CHECK(saved >= 10 * 100);
+}
+
+TEST_CASE("inline_string sim: a static function -O chooses in the self-contained form") {
+  check_runs(R"c(#include <stdint.h>
+uint8_t out[16];
+uint8_t n;
+static void show(const char *s) { while (*s) { out[n++] = (uint8_t)*s; ++s; } }
+int main(void) {
+    show("AB");
+    show("");
+    show("C");
+    show("DE");
+    int r = 0;
+    for (uint8_t i = 0; i < n; i++) r = r * 3 + out[i];
+    return r;
+}
+)c",
+             [] {
+               std::int16_t r = 0;
+               for (const int b : {'A', 'B', 'C', 'D', 'E'}) {
+                 r = static_cast<std::int16_t>(r * 3 + b);
+               }
+               return r;
+             }());
 }
 
 TEST_CASE("inline_string sim: units that disagree on the attribute don't link") {

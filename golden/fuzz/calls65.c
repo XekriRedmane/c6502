@@ -19,7 +19,7 @@ static int f3(const char *ps [[c6502::inline_string]], long p0, unsigned long p1
     signed char l1 = p1;
     unsigned long l2 = ((0) - (((7) * (p1))));
     unsigned char l3 = ((unsigned char)(((100) + (p1))));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     if (f5(((g1) >= (l2)))) l3 += 3; else l3 ^= 5;
     if (f4(p1)) l0 += 3; else l0 ^= 5;
     return ((l0) | (((p1) >= (p1))));
@@ -27,7 +27,7 @@ static int f3(const char *ps [[c6502::inline_string]], long p0, unsigned long p1
 bool f2(const char *ps [[c6502::inline_string]], int * pp, unsigned long p0, unsigned char p1, unsigned long p2, signed char p3) {
     int l0 = ((((p2) || (p0))) << ((((p1) % ((p1) | 1))) & 7));
     *pp += (int)(p3);
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return p3;
 }
 static bool f1(long p0, unsigned long p1, signed char p2, unsigned char py) {

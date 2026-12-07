@@ -25,14 +25,14 @@ struct s1 f2(void) {
     r.a = (unsigned char)(((((l0) & (l2))) & (((l3) & (ry)))));
     return r;
 }
-bool f1(const char *ps [[c6502::inline_string]], int * pp) {
+bool f1(const char *ps [[c6502::inline_string(self_contained)]], int * pp) {
     unsigned long l0 = ((((unsigned char)(3))) <= (g0));
     _BitInt(49) l1 = ((((l0) != (g0))) != (((l0) <= (l0))));
     int l2 = ((unsigned char)(((1000) > (g0))));
     int l3 = l1;
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((100) == (ry)));
-    for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l2 += ssum("HELLO", (unsigned char)(((l3) > (l0)))) ^ sfwd((unsigned char)(((l3) && (l2))), "HELLO");
     struct s1 t0 = f2();
     l3 ^= ((long)t0.a);
@@ -40,6 +40,7 @@ bool f1(const char *ps [[c6502::inline_string]], int * pp) {
 }
 static union u2 f0(const char *ps [[c6502::inline_string]], signed char p0) {
     long l0 = g0;
+    for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l0 ^= (f2()).a;
     g0 += l0;
     int box1 = (int)(l0);

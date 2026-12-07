@@ -3704,6 +3704,87 @@ Phi read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Phi>) {
   return read_body_Phi(r);
 }
 
+void write(::c6502::asdl::Writer& w, const PullReturnAddress& v) {
+  w.write_name("PullReturnAddress");
+  w.open();
+  write(w, v.src);
+  w.space();
+  write(w, v.dst);
+  w.close();
+}
+
+static PullReturnAddress read_body_PullReturnAddress(::c6502::asdl::Reader& r) {
+  r.open();
+  Type_val f0 = read(r, ::c6502::asdl::Tag<Type_val>{});
+  Type_val f1 = read(r, ::c6502::asdl::Tag<Type_val>{});
+  r.close();
+  return PullReturnAddress{std::move(f0), std::move(f1)};
+}
+
+void repr(std::string& out, const PullReturnAddress& v) {
+  out += "PullReturnAddress(";
+  out += "src=";
+  repr(out, v.src);
+  out += ", dst=";
+  repr(out, v.dst);
+  out += ")";
+}
+
+void pretty(std::string& out, const PullReturnAddress& v, int depth) {
+  out += "PullReturnAddress(";
+  newline(out, depth + 1);
+  out += "src=";
+  pretty(out, v.src, depth + 1);
+  out += ',';
+  newline(out, depth + 1);
+  out += "dst=";
+  pretty(out, v.dst, depth + 1);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+PullReturnAddress read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<PullReturnAddress>) {
+  r.expect_name("PullReturnAddress");
+  return read_body_PullReturnAddress(r);
+}
+
+void write(::c6502::asdl::Writer& w, const PushReturnAddress& v) {
+  w.write_name("PushReturnAddress");
+  w.open();
+  write(w, v.src);
+  w.close();
+}
+
+static PushReturnAddress read_body_PushReturnAddress(::c6502::asdl::Reader& r) {
+  r.open();
+  Type_val f0 = read(r, ::c6502::asdl::Tag<Type_val>{});
+  r.close();
+  return PushReturnAddress{std::move(f0)};
+}
+
+void repr(std::string& out, const PushReturnAddress& v) {
+  out += "PushReturnAddress(";
+  out += "src=";
+  repr(out, v.src);
+  out += ")";
+}
+
+void pretty(std::string& out, const PushReturnAddress& v, int depth) {
+  out += "PushReturnAddress(";
+  newline(out, depth + 1);
+  out += "src=";
+  pretty(out, v.src, depth + 1);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+PushReturnAddress read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<PushReturnAddress>) {
+  r.expect_name("PushReturnAddress");
+  return read_body_PushReturnAddress(r);
+}
+
 void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
   switch (v.index()) {
     case 0:
@@ -3798,6 +3879,12 @@ void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
       return;
     case 30:
       write(w, *std::get_if<30>(&v));
+      return;
+    case 31:
+      write(w, *std::get_if<31>(&v));
+      return;
+    case 32:
+      write(w, *std::get_if<32>(&v));
       return;
   }
 }
@@ -3897,6 +3984,12 @@ void repr(std::string& out, const Type_instruction& v) {
     case 30:
       repr(out, *std::get_if<30>(&v));
       return;
+    case 31:
+      repr(out, *std::get_if<31>(&v));
+      return;
+    case 32:
+      repr(out, *std::get_if<32>(&v));
+      return;
   }
 }
 
@@ -3994,6 +4087,12 @@ void pretty(std::string& out, const Type_instruction& v, int depth) {
       return;
     case 30:
       pretty(out, *std::get_if<30>(&v), depth);
+      return;
+    case 31:
+      pretty(out, *std::get_if<31>(&v), depth);
+      return;
+    case 32:
+      pretty(out, *std::get_if<32>(&v), depth);
       return;
   }
 }
@@ -4105,6 +4204,14 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
     case 16:
       if (name == "IndexedConstLoad") {
         return read_body_IndexedConstLoad(r);
+      }
+      break;
+    case 17:
+      if (name == "PullReturnAddress") {
+        return read_body_PullReturnAddress(r);
+      }
+      if (name == "PushReturnAddress") {
+        return read_body_PushReturnAddress(r);
       }
       break;
     case 18:

@@ -3,10 +3,10 @@
 // `CMP m` sets the carry, N, and Z as `SEC; SBC m` does, and leaves A
 // and the overflow alone, so where the subtract's result in A and its
 // overflow are dead, the compare is a byte shorter and two cycles
-// faster. `CLC; ADC #k` is `CMP #256-k`: A + k and A - (256 - k) are
-// the same byte, and each carries exactly when A >= 256 - k. The
-// compare of a byte against a constant (`a >= k`) and the low byte of a
-// multi-byte compare both lower to such a subtract.
+// faster. `CLC; ADC #k` is `CMP #256-k`, because A + k and
+// A - (256 - k) are the same byte and each carries exactly when
+// A >= 256 - k. The compare of a byte against a constant (`a >= k`) and
+// the low byte of a multi-byte compare both lower to such a subtract.
 #include "passes/carry_compare.h"
 
 #include <cstddef>
@@ -33,8 +33,8 @@ std::optional<ir::Type_operand> compare_operand(const std::vector<ir::Type_instr
   if (isa<ir::SetCarry>(v[i])) {
     const auto* s = as<ir::Sub>(v[i + 1]);
     if (s == nullptr || s->dst != kA) return std::nullopt;
-    // `SEC; SBC #0` leaves A and the carry as they were, and is left for
-    // `carry_known` to drop. The rest are the operands `asm_emit` writes
+    // After `SEC`, `SBC #0` leaves A unchanged and the carry set, and
+    // `carry_known` drops it. The rest are the operands `asm_emit` writes
     // a `CMP` of.
     if (const auto* k = as<ir::Imm>(s->src); k != nullptr && k->value == 0) {
       return std::nullopt;
@@ -58,7 +58,8 @@ std::optional<ir::Type_operand> compare_operand(const std::vector<ir::Type_instr
 void rewrite_function(std::vector<ir::Type_instruction>& v) {
   for (std::size_t i = 0; i + 1 < v.size(); ++i) {
     const auto right = compare_operand(v, i);
-    // With the carry dead too, `dead_a_arith` drops the whole add.
+    // With the carry dead too, `dead_a_arith` drops the whole add or
+    // subtract.
     if (!right || !a_dead_at(v, i + 2) || !v_dead_at(v, i + 2) || c_dead_at(v, i + 2)) {
       continue;
     }

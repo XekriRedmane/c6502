@@ -44,7 +44,8 @@ TEST_CASE("carry_compare turns an add or subtract whose result is dead into CMP"
   // With the carry dead too, `dead_a_arith` drops the add.
   const std::string dead = mov(kY, kA) + kClc + adc("Imm(9)") + mov(kM, kA) + mov(kA, kR) + kRet;
   CHECK(run_compare(dead) == expect(dead));
-  // `carry_known` drops a `SEC; SBC #0`, which leaves A and C alone.
+  // `carry_known` drops the `SBC #0` of `SEC; SBC #0`, which leaves A
+  // unchanged and C set.
   const std::string sbc0 = mov(kY, kA) + kSec + sbc("Imm(0)") + mov(kM, kA) + sbc("Imm(1)") +
                            R"(Branch(CS ".l") Label(".l") )" + kRet;
   CHECK(run_compare(sbc0) == expect(sbc0));

@@ -34,11 +34,10 @@
 //
 // and the same with the high byte's add as `carry_inc`'s `BCC L;
 // INC hi; L:`. A sum of two bytes and a slot that holds 0 or 1 is one
-// `ADC` too, with the slot shifted into the carry (`zero_one_add`), and
-// a loop that carries such a slot from one pass to the next keeps it in
-// the flag across the branch back (`loop_carry`). An `ADC #0` just
-// before `CLC; ADC m` folds into the `ADC m` when the carry and
-// overflow are dead after it.
+// `ADC` too, with the slot shifted into the carry (`zero_one_add`).
+// When a loop carries such a slot from one pass to the next,
+// `loop_carry` keeps the slot's value in the flag across the branch
+// back.
 #include "passes/carry_feed.h"
 
 #include <algorithm>
@@ -64,7 +63,8 @@ using ::c6502::asdl::isa;
 const ir::Type_operand kA = ir::Reg{.reg = ir::A{}};
 const ir::Type_operand kZero = ir::Imm{.value = 0};
 
-// The longest walk from a carry turned into a byte to its consumer.
+// The most instructions that `feed` walks from a carry turned into a
+// byte to its consumer.
 constexpr std::size_t kMaxWalk = 40;
 
 bool is_imm(const ir::Type_operand& op, long long value) {
@@ -173,8 +173,9 @@ class FunctionRewriter {
     return asm_dead_store::mem_dead_after(v_, idx, slot, ctx_, fn_.name, slots_);
   }
 
-  // Replaces each of `drops` with nothing and `r.first` .. `r.last`
-  // with `r.with`. `drops` lie outside the replaced run.
+  // Removes the instructions at `drops`, and replaces those from
+  // `r.first` up to `r.last` with `r.with`. No index in `drops` may lie
+  // in that run.
   void apply(std::vector<std::size_t> drops, const Rewrite& r) {
     std::sort(drops.begin(), drops.end());
     std::vector<ir::Type_instruction> out;
@@ -255,8 +256,8 @@ class FunctionRewriter {
         case ir::Kind_instruction::SetCarry:
           return consume(j, c, drops);
         case ir::Kind_instruction::LogicalShiftRight: {
-          // `LDA t; LSR` with t the carry: C is the carry again, and A
-          // is 0.
+          // With A holding the carry, as after `LDA t`, `LSR` sets C to
+          // the carry again and leaves 0 in A.
           if (std::get<ir::LogicalShiftRight>(ins).dst != kA || c.a != std::optional(true) ||
               !a_dead_at(v_, j + 1) || !flags_dead_at(v_, j + 1) || !v_dead_at(v_, j + 1)) {
             return false;
@@ -347,8 +348,8 @@ class FunctionRewriter {
         }
       }
       // The `> 255` compare of a 16-bit value whose high byte is the
-      // carry: `CLC; SBC #$FF` always borrows, and `LDA t; SBC #0`
-      // then leaves C = (t != 0).
+      // carry. `CLC; SBC #$FF` always borrows, and `LDA t; SBC #0` then
+      // leaves C = (t != 0), which is the carry.
       if (const auto* s1 = sub_at(v_, j + 1); s1 != nullptr && is_imm(s1->src, 0xFF)) {
         const auto* m = mov_at(v_, j + 2);
         const auto* s2 = sub_at(v_, j + 3);
@@ -489,8 +490,8 @@ class FunctionRewriter {
     return false;
   }
 
-  // Returns whether an operand of `ins` names a byte of the symbol
-  // `name`, or its address.
+  // Returns whether `op` names a byte of the symbol `name`, or its
+  // address.
   static bool names(const ir::Type_operand& op, const std::string& name) {
     if (const auto* d = as<ir::Data>(op)) return d->name == name;
     if (const auto* l = as<ir::ImmLabelLow>(op)) return l->name == name;
@@ -505,10 +506,11 @@ class FunctionRewriter {
     return found;
   }
 
-  // Returns whether the slot `c` holds 0 or 1 wherever it's read: the
-  // function stores only 0, 1, or a carry turned into a byte into it,
-  // apart from the store at `assumed`, which holds the carry out of a
-  // sum of two bytes and `c` itself when `c` is 0 or 1.
+  // Returns whether the slot `c` holds 0 or 1 wherever it's read. That's
+  // so when every store into `c` stores 0, 1, the carry as a byte, or
+  // its complement, apart from the store at `assumed`, which stores the
+  // carry out of a sum of two bytes and `c` itself, and so stores 0 or 1
+  // when `c` holds 0 or 1.
   bool zero_or_one(const ir::Type_operand& c, std::size_t assumed) const {
     const std::string& name = std::get<ir::Data>(c).name;
     for (std::size_t k = 0; k < v_.size(); ++k) {
@@ -522,7 +524,7 @@ class FunctionRewriter {
       if (!only_c) return false;
       const auto* m = as<ir::Mov>(v_[k]);
       if (m == nullptr) {
-        // A read, or `LSR c`, which keeps 0 and 1 in 0 and 1.
+        // A read, or `LSR c`, which turns 0 or 1 into 0.
         if (isa<ir::Add, ir::Sub, ir::Compare, ir::And, ir::Or, ir::Xor, ir::BitTest, ir::Push,
                 ir::LogicalShiftRight>(v_[k])) {
           continue;
@@ -615,9 +617,9 @@ class FunctionRewriter {
   //   LDA #0; ROL; STA c       ...
   //   ... BNE H                ... BNE H
   //
-  // when nothing between the store and the branch, or between H and the
-  // `LSR`, touches the carry or `c`, and nothing else in the function
-  // names `c`.
+  // when nothing between the first store and H, between H and the `LSR`,
+  // or between the last store and the branch touches the carry or `c`,
+  // and nothing else in the function names `c`.
   bool loop_carry(std::size_t q) {
     const auto* lsr = as<ir::LogicalShiftRight>(v_[q]);
     if (lsr == nullptr || !is_slot(lsr->dst)) return false;

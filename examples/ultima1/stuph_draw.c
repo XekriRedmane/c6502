@@ -22,9 +22,8 @@
     - PLOT keeps the screen row's address in ZP_HGR_PTR ($26), and the
       lines' shallow loop plots on the row PLOT last found, which is
       stale when the line starts below the viewport (a row with bit 7
-      set). plot_row keeps the address between calls the same way, but
-      DEATH and SPA's blitter also write $26 in the original, and they
-      don't write plot_row.
+      set). DEATH and SPA's blitter also write $26 in the original, and
+      their C doesn't, so a stale row can differ from the original's.
     - TILE_ROLL2 rotates glyphs Y and Y+1, and its one caller,
       DRAW_MAP, passes 0, so draw_map() calls tile_roll() for glyphs 0
       and 1. TILE_ROLL ends by storing the byte that came round to
@@ -45,8 +44,6 @@ static const uint8_t COLOR_ODD[8] = {
 /* The color's masks for even and odd screen bytes. */
 static uint8_t plot_even = 0x80;
 static uint8_t plot_odd = 0x80;
-/* The draw page's address of the row plotted last. */
-static uint8_t *plot_row;
 
 void color_set(uint8_t color)
 {
@@ -55,14 +52,14 @@ void color_set(uint8_t color)
     plot_odd = COLOR_ODD[color];
 }
 
-/* Points plot_row at pixel row y of the viewport on the draw page. */
+/* Points ZP_HGR_PTR at pixel row y of the viewport on the draw page. */
 static void set_plot_row(uint8_t y)
 {
     uint8_t s = y + 16;
-    plot_row = (uint8_t *)(HGR_ROW_LO[s] | (HGR_ROW_HI[s] ^ ZP_PAGE_XOR) << 8);
+    ZP_HGR_PTR = (uint8_t *)(HGR_ROW_LO[s] | (HGR_ROW_HI[s] ^ ZP_PAGE_XOR) << 8);
 }
 
-/* Plots the dot at pixel column x of plot_row, unless the column is off
+/* Plots the dot at pixel column x of ZP_HGR_PTR, unless the column is off
  * the viewport. */
 static void plot_dot(uint8_t x)
 {
@@ -70,11 +67,11 @@ static void plot_dot(uint8_t x)
     if (col == 0)
         return;
     uint8_t color = (col & 1) ? plot_odd : plot_even;
-    uint8_t s = plot_row[col];
-    plot_row[col] = s ^ ((color ^ s) & XMASK_TBL[x]);
+    uint8_t s = ZP_HGR_PTR[col];
+    ZP_HGR_PTR[col] = s ^ ((color ^ s) & XMASK_TBL[x]);
 }
 
-/* Plots the dots at columns x and x + 1 of plot_row, one color
+/* Plots the dots at columns x and x + 1 of ZP_HGR_PTR, one color
  * pixel. */
 static void plot_pair(uint8_t x)
 {

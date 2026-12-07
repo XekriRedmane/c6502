@@ -65,6 +65,9 @@ extern uint8_t ZP_PY [[c6502::address(0x07)]];
 /* The end of the last line_to(), which line_again() draws to. */
 extern uint8_t ZP_LX2 [[c6502::address(0x08)]];
 extern uint8_t ZP_LY2 [[c6502::address(0x09)]];
+/* The draw page's address of the scanline that plot() found last.
+ * line_again() keeps plotting on it until the row changes. */
+extern uint8_t *ZP_HGR_PTR [[c6502::zeropage(0x26)]];
 
 /* The Monitor's text window and cursor, which every text routine of the
  * library and the engine uses. The window is MON_WNDWDTH columns from

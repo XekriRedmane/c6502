@@ -12,7 +12,7 @@ __local_check__1	EQU	$87
 __local_check__2	EQU	$88
 
 ; @zp-link-meta-begin
-; def check params= locals=__local_check__fail,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6 indirect=false in_cycle=false
+; def check params= locals=__local_check__fail,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item main section=.text local=false zero=false into=check

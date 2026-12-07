@@ -94,6 +94,10 @@ struct AsmFunctionOptions {
   // private pool (address_taken_zp.h), and true when they get frame
   // slots.
   bool address_taken_in_frame = true;
+  // The callees whose calls write no byte of the pool
+  // (`optimizer::pool_safe_callees`). A value live only across calls of
+  // these can take a caller-saved byte.
+  const NameSet* pool_safe_callees = nullptr;
 };
 
 // One function the asm optimizer returns, with its coloring.
@@ -126,6 +130,14 @@ namespace optimizer {
 OrderedMap<std::string, NameSet> entry_register_limits(const asm_ast::Function& fn,
                                                        const ParamLayout* layout,
                                                        const SymbolTable* symbols);
+
+// Returns the names whose calls in `prog` write no byte of the pool.
+// They are the runtime helpers (`helper_footprints`), which write only
+// HARGS, DPTR, the stack page, and the registers. A name that `prog`
+// defines or `symbols` declares as a function is left out, since the
+// link resolves a call of it to the program's own function, which may
+// use the caller-saved bytes.
+NameSet pool_safe_callees(const asm_ast::Program& prog, const SymbolTable* symbols);
 
 // Returns `fn` with a `CPX #0` (or `CPY #0`) before each branch on N or
 // Z that reads the flags of a move into X (or Y) just before it, or

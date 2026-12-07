@@ -259,16 +259,16 @@ f2:
 f1:
    SUBROUTINE
 
-   ; prologue: 21 arg bytes, 1 local bytes, 1 callee-saved bytes
+   ; prologue: 21 arg bytes, 0 local bytes
    SEC
    LDA   SSP
-   SBC   #$03
+   SBC   #$02
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$02
+   LDY   #$01
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -277,16 +277,13 @@ f1:
    STA   FP
    LDA   SSP+1
    STA   FP+1
-   LDA   $C0
-   LDY   #$01
-   STA   (FP),Y
 
    LDA   g1
    STA   $81
    STA   $80
    SEC
    SBC   $80
-   STA   $C0
+   STA   $88
    BMI   .sx_neg@3
    LDA   #$00
    BEQ   .sx_done@4
@@ -296,9 +293,9 @@ f1:
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
-   LDA   $C0
+   LDA   $88
    STA   HARGS
-   LDY   #$10
+   LDY   #$0F
    LDA   (FP),Y
    STA   HARGS+4
    INY
@@ -319,7 +316,7 @@ f1:
    STA   $85
    LDA   HARGS+11
    STA   $84
-   LDY   #$08
+   LDY   #$07
    LDA   (FP),Y
    BMI   .sx_neg@5
    LDA   #$00
@@ -328,18 +325,18 @@ f1:
    LDA   #$FF
 .sx_done@6:
    STA   $80
-   LDY   #$10
+   LDY   #$0F
    LDA   (FP),Y
-   LDY   #$08
+   LDY   #$07
    EOR   (FP),Y
    STA   $83
-   LDY   #$11
+   LDY   #$10
    LDA   (FP),Y
    EOR   $80
    STA   $82
    SEC
    LDA   #$00
-   LDY   #$04
+   LDY   #$03
    SBC   (FP),Y
    STA   $81
    LDA   #$00
@@ -383,7 +380,7 @@ f1:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $C0
+   LDA   $88
    INY
    STA   (SSP),Y
    LDA   #$00
@@ -397,17 +394,14 @@ f1:
    PHA
    TXA
    PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
    CLC
    LDA   FP
-   ADC   #$18
+   ADC   #$17
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$01
    LDA   (FP),Y
    TAX
    INY
@@ -852,31 +846,6 @@ f0:
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 2 local bytes, 2 callee-saved bytes
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$03
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-   LDA   $C0
-   LDY   #$01
-   STA   (FP),Y
-   LDA   $C1
-   INY
-   STA   (FP),Y
-
    JSR   f0
    LDA   HARGS+16
    STA   $8B
@@ -919,19 +888,19 @@ main:
    STA   $80
    LDA   $8B
    EOR   $83
-   STA   $C1
+   STA   $83
    LDA   $8A
    EOR   $82
-   STA   $C0
+   STA   $82
    LDA   $89
    EOR   $81
    STA   HARGS+2
    LDA   $88
    EOR   $80
    STA   HARGS+3
-   LDA   $C1
+   LDA   $83
    STA   HARGS
-   LDA   $C0
+   LDA   $82
    STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
@@ -940,42 +909,13 @@ main:
    STA   $80
    LDA   HARGS+6
    STA   $81
-   LDA   $C1
+   LDA   $83
    EOR   $80
    STA   $80
-   LDA   $C0
+   LDA   $82
    EOR   $81
    TAX
    LDA   $80
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS
 
 g1:

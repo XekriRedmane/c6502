@@ -27,31 +27,31 @@ __local_main__6	EQU	$93
 __local_main__7	EQU	$94
 __local_main__8	EQU	$95
 __local_main__m	EQU	$96
-__local_f0__r_6	EQU	$9F
-__local_f0__r_5	EQU	$A0
-__local_f0__r_4	EQU	$A1
-__local_f0__r_3	EQU	$A4
-__local_f0__r_2	EQU	$A5
-__local_f0__0	EQU	$A6
-__local_f0__l0	EQU	$A7
-__local_f0__ps	EQU	$A8
-__local_f0__1	EQU	$A9
-__local_f0__p0	EQU	$AA
-__local_f3__p0	EQU	$AE
-__local_f3__0	EQU	$AF
-__local_f3__1	EQU	$B0
-__local_f3__2	EQU	$B1
-__local_f4__0	EQU	$B4
-__local_f4__p0	EQU	$B5
-__local_f4__1	EQU	$B6
-__local_f4__2	EQU	$B7
+__local_f0__r_6	EQU	$9D
+__local_f0__r_5	EQU	$9E
+__local_f0__r_4	EQU	$9F
+__local_f0__r_3	EQU	$A2
+__local_f0__r_2	EQU	$A3
+__local_f0__0	EQU	$A4
+__local_f0__l0	EQU	$A5
+__local_f0__ps	EQU	$A6
+__local_f0__1	EQU	$A7
+__local_f0__p0	EQU	$A8
+__local_f3__p0	EQU	$AC
+__local_f3__0	EQU	$AD
+__local_f3__1	EQU	$AE
+__local_f3__2	EQU	$AF
+__local_f4__0	EQU	$B2
+__local_f4__p0	EQU	$B3
+__local_f4__1	EQU	$B4
+__local_f4__2	EQU	$B5
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2_0,__zpabi_f0__p2_1 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__r_4,__local_f0__r_1,__local_f0__r_0,__local_f0__r_3,__local_f0__r_2,__local_f0__0,__local_f0__l0,__local_f0__ps,__local_f0__1,__local_f0__p0,__local_f0__2,__local_f0__3,__local_f0__4 indirect=false in_cycle=false param_regs=,,S,S,A,,,,,, changes=__zpabi_f0__p2_0,__zpabi_f0__p2_1
 ; def f2 params= locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3 indirect=false in_cycle=false carry=true
 ; def f3 params=__zpabi_f3__p0 locals=__local_f3__p0,__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4 indirect=false in_cycle=false param_regs=A
 ; def f4 params=__zpabi_f4__p0,__zpabi_f4__p1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p3_0,__zpabi_f4__p3_1 locals=__local_f4__0,__local_f4__p0,__local_f4__1,__local_f4__2 indirect=false in_cycle=false param_regs=A,,,,, carry=true
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__m,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__m,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15 indirect=false in_cycle=false
 ; call f0 -> f3
 ; call f2 -> f4
 ; call f3 -> f4

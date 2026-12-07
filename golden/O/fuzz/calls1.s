@@ -34,19 +34,19 @@ __local_f1__p0_0	EQU	$8E
 __local_main__10	EQU	$8E
 __local_f1__box2	EQU	$8F
 __local_main__11	EQU	$8F
+__local_f0__it_1	EQU	$91
+__local_f0__it_0	EQU	$92
 __local_f2__0	EQU	$92
-__local_f0__it_1	EQU	$93
+__local_f0__l1	EQU	$93
 __local_f2__l0	EQU	$93
-__local_f0__it_0	EQU	$94
+__local_f0__p0	EQU	$94
 __local_f2__1	EQU	$94
-__local_f0__l1	EQU	$95
 __local_f2__2	EQU	$95
-__local_f0__p0	EQU	$96
+__local_f3__0	EQU	$95
 __local_f2__3	EQU	$96
+__local_f3__1	EQU	$96
 __local_f2__4	EQU	$97
-__local_f3__0	EQU	$97
 __local_f2__5	EQU	$98
-__local_f3__1	EQU	$98
 __local_f2__6	EQU	$99
 __local_f2__ps	EQU	$9A
 __local_f2__7	EQU	$9B
@@ -58,7 +58,7 @@ __local_f2__8	EQU	$9D
 ; def f1 params=__zpabi_f1__ps_0,__zpabi_f1__ps_1,__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p1_2,__zpabi_f1__p1_3,__zpabi_f1__p2 locals=__local_f1__0,__local_f1__1,__local_f1__l0_1,__local_f1__l0_0,__local_f1__ps,__local_f1__2,__local_f1__p0_1,__local_f1__p0_0,__local_f1__box2,__local_f1__4,__local_f1__5 indirect=false in_cycle=false param_regs=S,S,A,X,,,,, changes=__zpabi_f1__p1_1 carry=true
 ; def f2 params=__zpabi_f2__pp_0,__zpabi_f2__pp_1,__zpabi_f2__p0,__zpabi_f2__p1,__zpabi_f2__py,__zpabi_f2__ps_0,__zpabi_f2__ps_1 locals=__local_f2__0,__local_f2__l0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__ps,__local_f2__7,__local_f2__pp,__local_f2__8 indirect=false in_cycle=false param_regs=A,X,Y,,,S,S nz=true
 ; def f3 params= locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11 indirect=false in_cycle=false
 ; call f0 -> f3
 ; call f1 -> f2
 ; call f1 -> f3

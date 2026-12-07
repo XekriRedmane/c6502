@@ -619,7 +619,9 @@ class FunctionRewriter {
   //
   // when nothing between the first store and H, between H and the `LSR`,
   // or between the last store and the branch touches the carry or `c`,
-  // and nothing else in the function names `c`.
+  // and nothing else in the function names `c`. A first store of 1 becomes
+  // `SEC`. When the first store is `STA c` after an `LDA` of 0 or 1, only
+  // the `STA` is replaced, and the `LDA` stays.
   bool loop_carry(std::size_t q) {
     const auto* lsr = as<ir::LogicalShiftRight>(v_[q]);
     if (lsr == nullptr || !is_slot(lsr->dst)) return false;

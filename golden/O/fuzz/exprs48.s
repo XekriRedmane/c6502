@@ -199,12 +199,6 @@ check:
    LDA   #$01
    CMP   HARGS+12
    LDA   #$00
-   SBC   HARGS+13
-   LDA   #$00
-   SBC   HARGS+14
-   LDA   #$00
-   SBC   HARGS+15
-   LDA   #$00
    ROL
    STA   __local_check__r_3
    LDA   #$00

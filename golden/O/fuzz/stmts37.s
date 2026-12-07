@@ -275,13 +275,13 @@ f9:
    CLC
    ADC   #$01
    STA   gs8+1
-   BCC   .carry_inc@2
+   BCC   .carry_inc@1
    INC   gs8+2
-   BNE   .carry_inc@2
+   BNE   .carry_inc@1
    INC   gs8+3
-   BNE   .carry_inc@2
+   BNE   .carry_inc@1
    INC   gs8+4
-.carry_inc@2:
+.carry_inc@1:
    LDA   __local_f9__3
    AND   ga7
    STA   g2

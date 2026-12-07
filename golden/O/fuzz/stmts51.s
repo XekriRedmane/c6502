@@ -488,9 +488,9 @@ main:
    BNE   .shift_loop@10
    LDA   __local_main__l32
    ORA   __local_main__l32+1
-   BNE   .lb_skip@3
+   BNE   .lb_skip@2
    JMP   .if_end@10
-.lb_skip@3:
+.lb_skip@2:
    LDA   gs7+2
    STA   __local_main__1
    LDA   gs7+1
@@ -515,9 +515,9 @@ main:
    STY   gs7+4
    ORA   #$00
    STA   gs7+3
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .if_end@11
-.lb_skip@2:
+.lb_skip@1:
    LDA   gs7+1
    CLC
    ADC   g1
@@ -532,9 +532,7 @@ main:
    LDA   (gp8),Y
    DEY
    ORA   (gp8),Y
-   BNE   .lb_skip@1
-   JMP   .if_end@12
-.lb_skip@1:
+   BEQ   .if_end@12
    JSR   f10
    LDA   HARGS+8
    STA   __zpabi_mix__v_0
@@ -566,18 +564,6 @@ main:
    LDA   __local_main__3
    LDY   __local_main__2
    JSR   f23
-   LDA   gs7+3
-   STA   __local_main__1
-   LDA   gs7+4
-   STA   __local_main__0
-   LDA   #$00
-   CLC
-   SBC   __local_main__1
-   LDA   #$00
-   SBC   __local_main__0
-   LDA   #$00
-   ROL
-   STA   __local_main__2
    LDA   ga6+2
    SEC
    SBC   #$03
@@ -593,7 +579,7 @@ main:
    STA   __zpabi_f14__pp18_0
    LDA   #>__local_main__l32
    STA   __zpabi_f14__pp18_1
-   LDA   __local_main__2
+   LDA   #$00
    JSR   f14
 .if_end@12:
 .if_end@11:

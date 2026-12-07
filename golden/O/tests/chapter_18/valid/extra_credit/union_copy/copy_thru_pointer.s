@@ -26,7 +26,6 @@ __local_test_copy_to_pointer__y_1	EQU	$88
 __local_test_copy_array_members__union_array	EQU	$89
 __local_test_copy_to_pointer__y_0	EQU	$89
 __local_test_copy_to_pointer__0	EQU	$8A
-__local_test_copy_from_pointer__another_union_8	EQU	$8B
 __local_test_copy_to_pointer__1	EQU	$8B
 __local_test_copy_array_members__another_union	EQU	$A7
 __local_test_copy_array_members__yet_another_union	EQU	$B1
@@ -34,7 +33,7 @@ __local_test_copy_array_members__yet_another_union	EQU	$B1
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def test_copy_array_members params= locals=__local_test_copy_array_members__0,__local_test_copy_array_members__1,__local_test_copy_array_members__2,__local_test_copy_array_members__union_array,__local_test_copy_array_members__4,__local_test_copy_array_members__5,__local_test_copy_array_members__6,__local_test_copy_array_members__7,__local_test_copy_array_members__8,__local_test_copy_array_members__9,__local_test_copy_array_members__10,__local_test_copy_array_members__11,__local_test_copy_array_members__12,__local_test_copy_array_members__13,__local_test_copy_array_members__14,__local_test_copy_array_members__15,__local_test_copy_array_members__16,__local_test_copy_array_members__17,__local_test_copy_array_members__18,__local_test_copy_array_members__19,__local_test_copy_array_members__20,__local_test_copy_array_members__21,__local_test_copy_array_members__22,__local_test_copy_array_members__23,__local_test_copy_array_members__24,__local_test_copy_array_members__25,__local_test_copy_array_members__26,__local_test_copy_array_members__27,__local_test_copy_array_members__28,__local_test_copy_array_members__29,__local_test_copy_array_members__30,__local_test_copy_array_members__31,__local_test_copy_array_members__32,__local_test_copy_array_members__another_union,__local_test_copy_array_members__34,__local_test_copy_array_members__35,__local_test_copy_array_members__36,__local_test_copy_array_members__37,__local_test_copy_array_members__38,__local_test_copy_array_members__39,__local_test_copy_array_members__40,__local_test_copy_array_members__41,__local_test_copy_array_members__42,__local_test_copy_array_members__yet_another_union,__local_test_copy_array_members__44,__local_test_copy_array_members__45,__local_test_copy_array_members__46,__local_test_copy_array_members__47,__local_test_copy_array_members__48,__local_test_copy_array_members__49,__local_test_copy_array_members__50,__local_test_copy_array_members__51,__local_test_copy_array_members__52 indirect=false in_cycle=false
-; def test_copy_from_pointer params= locals=__local_test_copy_from_pointer__another_union_13,__local_test_copy_from_pointer__another_union_12,__local_test_copy_from_pointer__another_union_11,__local_test_copy_from_pointer__another_union_10,__local_test_copy_from_pointer__another_union_9,__local_test_copy_from_pointer__another_union_8,__local_test_copy_from_pointer__another_union_7,__local_test_copy_from_pointer__another_union_6,__local_test_copy_from_pointer__another_union_5,__local_test_copy_from_pointer__another_union_4,__local_test_copy_from_pointer__another_union_3,__local_test_copy_from_pointer__another_union_2,__local_test_copy_from_pointer__another_union_1,__local_test_copy_from_pointer__another_union_0,__local_test_copy_from_pointer__my_struct_1,__local_test_copy_from_pointer__my_struct_0 indirect=false in_cycle=false
+; def test_copy_from_pointer params= locals=__local_test_copy_from_pointer__0,__local_test_copy_from_pointer__1,__local_test_copy_from_pointer__my_struct_13,__local_test_copy_from_pointer__my_struct_12,__local_test_copy_from_pointer__my_struct_11,__local_test_copy_from_pointer__my_struct_10,__local_test_copy_from_pointer__my_struct_9,__local_test_copy_from_pointer__my_struct_8,__local_test_copy_from_pointer__my_struct_7,__local_test_copy_from_pointer__my_struct_6,__local_test_copy_from_pointer__my_struct_5,__local_test_copy_from_pointer__my_struct_4,__local_test_copy_from_pointer__my_struct_3,__local_test_copy_from_pointer__my_struct_2,__local_test_copy_from_pointer__my_struct_1,__local_test_copy_from_pointer__my_struct_0 indirect=false in_cycle=false
 ; def test_copy_to_pointer params= locals=__local_test_copy_to_pointer__y_3,__local_test_copy_to_pointer__y_2,__local_test_copy_to_pointer__y_1,__local_test_copy_to_pointer__y_0,__local_test_copy_to_pointer__0,__local_test_copy_to_pointer__1,__local_test_copy_to_pointer__2,__local_test_copy_to_pointer__3,__local_test_copy_to_pointer__4,__local_test_copy_to_pointer__5 indirect=false in_cycle=false
 ; ext calloc params=__zpabi_calloc__nmemb_0,__zpabi_calloc__nmemb_1,__zpabi_calloc__nmemb_2,__zpabi_calloc__nmemb_3,__zpabi_calloc__size_0,__zpabi_calloc__size_1,__zpabi_calloc__size_2,__zpabi_calloc__size_3
 ; ext malloc params=__zpabi_malloc__size_0,__zpabi_malloc__size_1,__zpabi_malloc__size_2,__zpabi_malloc__size_3
@@ -175,47 +174,9 @@ test_copy_from_pointer:
    LDA   #$02
    STA   @8.my_union+12
    STY   @8.my_union+13
-   LDA   @8.my_union+8
-   STA   __local_test_copy_from_pointer__another_union_8
-   LDA   #$77
-   CMP   #$77
-   BNE   .test_copy_from_pointer@jthread@1
-   LDA   #$35
-   CMP   #$35
-   BNE   .test_copy_from_pointer@jthread@1
-   LDA   #$94
-   CMP   #$94
-   BNE   .test_copy_from_pointer@jthread@1
-   TYA
-   BNE   .test_copy_from_pointer@jthread@1
-   LDA   #$40
-   CMP   #$40
-   BNE   .test_copy_from_pointer@jthread@1
-   LDA   #$D3
-   CMP   #$D3
-   BNE   .test_copy_from_pointer@jthread@1
-   LDA   #$88
-   CMP   #$88
-   BNE   .test_copy_from_pointer@jthread@1
-   LDA   __local_test_copy_from_pointer__another_union_8
-   BNE   .test_copy_from_pointer@jthread@1
-   TYA
-   BNE   .test_copy_from_pointer@jthread@1
-   CMP   #$80
-   BNE   .test_copy_from_pointer@jthread@1
-   CMP   #$00
-   BNE   .test_copy_from_pointer@jthread@1
-   ORA   #$00
-   BNE   .test_copy_from_pointer@jthread@1
-   LDA   #$02
-   CMP   #$02
-   BEQ   .if_end@13
-.test_copy_from_pointer@jthread@1:
    LDX   #$00
    TXA
    RTS
-.if_end@13:
-   JMP   test_copy_to_pointer@tail0
 
 test_copy_array_members:
    SUBROUTINE

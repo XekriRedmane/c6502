@@ -434,12 +434,12 @@ main:
    STA   __local_main__3
    LDA   ga7+1
    STA   __local_main__2
-   BMI   .sx_neg@24
+   BMI   .sx_neg@22
    LDA   #$00
-   BEQ   .sx_done@25
-.sx_neg@24:
+   BEQ   .sx_done@23
+.sx_neg@22:
    LDA   #$FF
-.sx_done@25:
+.sx_done@23:
    STA   __local_main__1
    STA   __local_main__0
    LDA   z6
@@ -478,19 +478,19 @@ main:
    LDA   z4+3
    STA   __local_main__4
    LDA   g1
+   BMI   .sx_neg@24
+   LDA   #$00
+   BEQ   .sx_done@25
+.sx_neg@24:
+   LDA   #$FF
+.sx_done@25:
+   STA   __local_main__2
    BMI   .sx_neg@26
    LDA   #$00
    BEQ   .sx_done@27
 .sx_neg@26:
    LDA   #$FF
 .sx_done@27:
-   STA   __local_main__2
-   BMI   .sx_neg@28
-   LDA   #$00
-   BEQ   .sx_done@29
-.sx_neg@28:
-   LDA   #$FF
-.sx_done@29:
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__7

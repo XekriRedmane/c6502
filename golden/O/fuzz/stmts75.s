@@ -534,57 +534,13 @@ f12:
    BCS   .lb_skip@0
    JMP   .loop@1_start
 .lb_skip@0:
-   LDA   z5
-   BMI   .sx_neg@24
-   LDA   #$00
-   BEQ   .sx_done@25
-.sx_neg@24:
-   LDA   #$FF
-.sx_done@25:
-   STA   __local_f12__4
-   BMI   .sx_neg@26
-   LDA   #$00
-   BEQ   .sx_done@27
-.sx_neg@26:
-   LDA   #$FF
-.sx_done@27:
-   STA   __local_f12__3
-   STA   __local_f12__w18
-   STA   __local_f12__2
-   STA   __zpabi_mix__v_1
-   STA   __local_f12__0
-   STA   __local_f12__l13
-   LDA   __local_f12__4
-   SBC   #$01
-   LDA   __local_f12__3
-   SBC   #$00
-   LDA   __local_f12__w18
-   SBC   #$00
-   LDA   __local_f12__2
-   SBC   #$00
-   LDA   __zpabi_mix__v_1
-   SBC   #$00
-   LDA   __local_f12__0
-   SBC   #$00
-   LDA   __local_f12__l13
-   SBC   #$00
-   BVC   .cmp_novf@28
-   EOR   #$80
-.cmp_novf@28:
-   ASL
-   LDA   #$00
-   ROL
-   STA   __local_f12__l13
-   LDA   #$00
-   BPL   .sx_done@30
-   LDA   #$FF
-.sx_done@30:
-   STA   HARGS+10
-   STA   HARGS+11
-   LDA   __local_f12__l13
+   LDA   #$01
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
+   LDY   #$00
+   STY   HARGS+10
+   STA   HARGS+11
    RTS
 
 f12@run1:
@@ -659,9 +615,9 @@ f19:
    SBC   g1+2
    LDA   gs9+4
    SBC   g1+3
-   BVC   .cmp_novf@33
+   BVC   .cmp_novf@26
    EOR   #$80
-.cmp_novf@33:
+.cmp_novf@26:
    ASL
    LDA   #$00
    ROL
@@ -710,12 +666,12 @@ f19:
    JSR   fin0@run2
    LDA   __local_f19__l25
    STA   __zpabi_mix__v_0
-   BMI   .sx_neg@31
+   BMI   .sx_neg@24
    LDA   #$00
-   BEQ   .sx_done@32
-.sx_neg@31:
+   BEQ   .sx_done@25
+.sx_neg@24:
    LDA   #$FF
-.sx_done@32:
+.sx_done@25:
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
    JSR   fin0@run2

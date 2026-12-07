@@ -99,53 +99,19 @@ check:
    ORA   #$10
    STA   __local_check__fail
 .if_end@6:
-   TXA
-   CMP   __zpabi_check__v1_3
-   BNE   .vthread@0
-   CMP   __zpabi_check__v1_2
-   BNE   .vthread@0
-   CMP   __zpabi_check__v1_1
-   BNE   .vthread@0
-   LDA   #$07
-   CMP   __zpabi_check__v1_0
-   BEQ   .cmp_true@5
-.vthread@0:
-.cmp_true@5:
-   SEC
-   TXA
-   SBC   #$80
-   BVC   .cmp_novf@8
-   EOR   #$80
-.cmp_novf@8:
-   ASL
-   TXA
-   ROL
-   STA   __local_check__2
-   TXA
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
-   STA   __local_check__0
-   ORA   __local_check__2
-   ORA   __local_check__0
-   BEQ   .if_end@7
-   LDA   __local_check__fail
-   ORA   #$20
-   STA   __local_check__fail
-.if_end@7:
    LDA   __zpabi_check__v2_3
    CMP   #$EC
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@5
    LDA   __zpabi_check__v2_2
    CMP   #$1D
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@5
    LDA   __zpabi_check__v2_1
    CMP   #$7D
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@5
    LDA   __zpabi_check__v2_0
    CMP   #$A0
    BEQ   .if_end@9
-.jcmp_skip@11:
+.jcmp_skip@5:
    LDA   __local_check__fail
    ORA   #$80
    STA   __local_check__fail

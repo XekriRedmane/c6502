@@ -611,9 +611,9 @@ f0:
    STA   HARGS+1
    JSR   udivmod32
    LDA   HARGS+12
-   STA   $83
-   LDA   HARGS+13
    STA   $82
+   LDA   HARGS+13
+   STA   $81
    LDA   $C2
    BEQ   .cmp_true@13
    LDA   #$00
@@ -621,12 +621,6 @@ f0:
 .cmp_true@13:
    LDA   #$01
 .cmp_end@12:
-   STA   $81
-   LDA   #$FF
-   SEC
-   SBC   $C3
-   LDA   #$00
-   ROL
    STA   $80
    SEC
    LDA   SSP
@@ -644,9 +638,6 @@ f0:
    LDA   #$64
    INY
    STA   (SSP),Y
-   LDA   $83
-   INY
-   STA   (SSP),Y
    LDA   $82
    INY
    STA   (SSP),Y
@@ -654,6 +645,9 @@ f0:
    INY
    STA   (SSP),Y
    LDA   $80
+   INY
+   STA   (SSP),Y
+   LDA   #$01
    INY
    STA   (SSP),Y
    LDA   $C0
@@ -708,13 +702,6 @@ f0:
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
-   STA   $83
-   LDA   HARGS+9
-   STA   $82
-   LDA   HARGS+11
-   ORA   HARGS+10
-   ORA   $82
-   ORA   $83
    BEQ   .cmp_end@16
    LDA   #$01
 .cmp_end@16:

@@ -4,7 +4,7 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
+; def main params= locals= indirect=false in_cycle=false
 ; def target_char_int_conversion params= locals= indirect=false in_cycle=false
 ; def target_char_long_conversion params= locals= indirect=false in_cycle=false
 ; def target_char_uint_conversion params= locals= indirect=false in_cycle=false
@@ -21,22 +21,7 @@ DPTR	EQU	$24
 ; def target_uchar_long_conversion params= locals= indirect=false in_cycle=false
 ; def target_uchar_uint_conversion params= locals= indirect=false in_cycle=false
 ; def target_uchar_ulong_conversion params= locals= indirect=false in_cycle=false
-; call main -> target_char_int_conversion
-; call main -> target_char_long_conversion
-; call main -> target_char_uint_conversion
-; call main -> target_char_ulong_conversion
 ; call main -> target_extend_int_to_long
-; call main -> target_extend_int_to_ulong
-; call main -> target_extend_uint_to_long
-; call main -> target_extend_uint_to_ulong
-; call main -> target_truncate_long_to_int
-; call main -> target_truncate_long_to_uint
-; call main -> target_truncate_ulong_to_int
-; call main -> target_truncate_ulong_to_uint
-; call main -> target_uchar_int_conversion
-; call main -> target_uchar_long_conversion
-; call main -> target_uchar_uint_conversion
-; call main -> target_uchar_ulong_conversion
 ; item target_extend_int_to_long section=.text local=false zero=false
 ; item target_extend_int_to_ulong section=.text local=false zero=false
 ; item target_extend_uint_to_long section=.text local=false zero=false

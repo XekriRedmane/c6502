@@ -480,11 +480,13 @@ f1:
    INY
    STA   (FP),Y
 
+   LDA   g1
+   STA   $86
    LDA   #$E8
    ORA   g1
    STA   $85
    CLC
-   SBC   g1
+   SBC   $86
    LDA   #$00
    ROL
    STA   $C3

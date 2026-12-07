@@ -305,13 +305,7 @@ f10:
 .case@14:
 .case@15:
 .switch@0_break:
-   SEC
    LDA   #$00
-   SBC   #$01
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   ROL
    RTS
 .case@3:
    LDA   ga6+2
@@ -618,17 +612,17 @@ main:
    LDA   __local_main__l30
    STA   __local_main__2
    LDA   __local_main__3
-   STA   __local_main__1
+   STA   __local_main__0
    LDA   #$00
    SEC
    SBC   __local_main__2
-   STA   __local_main__0
+   STA   __local_main__1
    LDA   __local_main__2
-   SBC   __local_main__1
-   LDX   __local_main__0
+   SBC   __local_main__0
+   LDX   __local_main__1
    STX   __local_main__l30
    STA   __local_main__3
-   LDA   __local_main__0
+   LDA   __local_main__1
    AND   #$07
    CMP   #$03
    BEQ   .switch@19_break

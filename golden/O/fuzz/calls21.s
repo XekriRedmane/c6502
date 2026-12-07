@@ -960,35 +960,22 @@ f0:
    INY
    STA   (SSP),Y
    JSR   f2
-   LDA   #$03
-   BNE   .thread@0
-   LDA   #$E8
-   LDY   #$0D
-   CMP   (FP),Y
-   BEQ   .cmp_true@23
-.thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@24
-.cmp_true@23:
-   LDA   #$01
-.cmp_end@24:
-   STA   $81
    LDA   #$01
    LDY   #$0D
    CMP   (FP),Y
    LDA   #$00
    ROL
    STA   $80
-   LDA   $81
+   LDA   #$00
    SEC
    SBC   $80
    STA   $81
    LDA   #$00
    SBC   #$00
    ORA   $81
-   BEQ   .cmp_end@26
+   BEQ   .cmp_end@23
    LDA   #$01
-.cmp_end@26:
+.cmp_end@23:
    CMP   #$01
 
    ; epilogue

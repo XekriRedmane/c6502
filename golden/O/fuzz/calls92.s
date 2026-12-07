@@ -527,8 +527,6 @@ f2:
    LDA   __local_f2__5
    CLC
    SBC   __zpabi_f2__p2
-   LDA   __local_f2__4
-   SBC   #$00
    LDA   #$00
    ROL
    LDX   #$00
@@ -805,8 +803,6 @@ f0:
    BNE   .or_true@14
    LDA   __local_f0__13
    CMP   #$08
-   LDA   #$00
-   SBC   #$00
    BCS   .or_true@14
    LDA   #$00
    STA   __local_f0__12

@@ -479,12 +479,6 @@ f17:
    CMP   #$03
    BCC   .loop@7_start
    LDA   #$01
-   CLC
-   SBC   #$00
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   ROL
    STA   ga5+1
    LDA   @11.s24
    CLC

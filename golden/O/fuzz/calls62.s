@@ -517,7 +517,7 @@ f1:
    JMP   .loop@1_break
 .lb_skip@1:
    LDA   g0
-   STA   $87
+   STA   $86
    STA   $82
    LDA   #$00
    BPL   .sx_done@9
@@ -541,12 +541,12 @@ f1:
 .cmp_true@10:
    LDA   #$01
 .cmp_end@11:
-   STA   $86
+   STA   $85
    LDA   #$00
    BPL   .sx_done@14
    LDA   #$FF
 .sx_done@14:
-   STA   $81
+   STA   $84
    STA   $80
    LDA   $CD
    SEC
@@ -564,52 +564,47 @@ f1:
    CLC
    LDA   FP
    ADC   #$12
-   STA   $84
+   STA   $82
    LDA   FP+1
    ADC   #$00
-   STA   $85
+   STA   $83
    LDA   $C7
    ORA   $C6
    ORA   $C5
    ORA   $C4
    BEQ   .i0_and_false@5
    LDA   #$01
-   STA   $83
-   LDA   #$00
-   BEQ   .i0_and_end@6
+   BNE   .i0_and_end@6
 .i0_and_false@5:
    LDA   #$00
-   STA   $83
 .i0_and_end@6:
-   STA   $82
-   LDA   $86
-   ORA   $81
+   STA   $81
+   LDA   $85
+   ORA   $84
    ORA   $80
    BEQ   .i0_and_false@7
-   LDA   $87
+   LDA   $86
    BEQ   .i0_and_false@7
    LDA   #$01
    BNE   .i0_and_end@8
 .i0_and_false@7:
    LDA   #$00
 .i0_and_end@8:
-   STA   $81
-   LDA   $83
-   CMP   $81
-   LDA   #$00
-   SBC   #$00
+   STA   $80
+   LDA   $81
+   CMP   $80
    LDA   #$00
    ROL
    STA   $C3
-   LDA   $84
+   LDA   $82
    STA   DPTR
-   LDA   $85
+   LDA   $83
    STA   DPTR+1
    LDY   #$00
-   LDA   ($84),Y
+   LDA   ($82),Y
    STA   $81
    INY
-   LDA   ($84),Y
+   LDA   ($82),Y
    STA   $80
    LDA   $81
    CLC
@@ -618,10 +613,10 @@ f1:
    LDA   $80
    ADC   $C6
    STA   $80
-   STA   ($84),Y
+   STA   ($82),Y
    LDA   $81
    DEY
-   STA   ($84),Y
+   STA   ($82),Y
    LDA   #$00
    STA   $C2
    STA   $C1

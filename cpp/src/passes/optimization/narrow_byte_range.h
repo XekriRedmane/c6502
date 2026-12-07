@@ -12,6 +12,8 @@ namespace c6502::passes {
 //   `value_range::max_value` bounds by 255 is done on bytes.
 // - Each wide `+` and `-` whose result `value_range` puts from 0 to 255
 //   is done on bytes.
+// - Each compare whose operands' ranges decide it is folded, and each
+//   wide compare whose operands lie from 0 to 255 compares bytes.
 //
 // Each rewrite adds temporaries named `<name>.lo<k>`, `<name>.nb<k>`, and
 // `<name>.nw<k>` to the symbols and the SSA names.

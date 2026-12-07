@@ -914,12 +914,6 @@ f0:
    CLC
    LDY   #$10
    SBC   (FP),Y
-   LDA   $CA
-   SBC   #$00
-   LDA   $C9
-   SBC   #$00
-   LDA   $C8
-   SBC   #$00
    LDA   #$00
    ROL
    STA   $83
@@ -929,19 +923,9 @@ f0:
 .sx_done@35:
    STA   $82
    STA   $81
-   LDA   $C8
-   CMP   #$00
-   BNE   .thread@0
-   LDA   $C9
-   CMP   #$00
-   BNE   .thread@0
-   LDA   $CA
-   CMP   #$00
-   BNE   .thread@0
    LDA   $CB
    CMP   $CC
    BEQ   .cmp_true@36
-.thread@0:
    LDA   #$00
    BEQ   .cmp_end@37
 .cmp_true@36:
@@ -1095,9 +1079,9 @@ f0:
    STA   (SSP),Y
    JSR   rec
    LDA   $CC
-   BEQ   .cmp_end@39
+   BEQ   .cmp_end@38
    LDA   #$01
-.cmp_end@39:
+.cmp_end@38:
 
    ; epilogue
    PHA
@@ -1213,12 +1197,12 @@ main:
    STA   $83
    LDA   g0+1
    STA   $82
-   BMI   .sx_neg@40
+   BMI   .sx_neg@39
    LDA   #$00
-   BEQ   .sx_done@41
-.sx_neg@40:
+   BEQ   .sx_done@40
+.sx_neg@39:
    LDA   #$FF
-.sx_done@41:
+.sx_done@40:
    STA   $81
    STA   $80
    LDA   $84

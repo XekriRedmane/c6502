@@ -134,6 +134,32 @@ TEST_CASE("narrow_byte_range: a difference the jumps bound from below is a byte"
   CHECK(suite::contains(b, "),Y"));
 }
 
+TEST_CASE("narrow_byte_range: a compare of two values below 256 is a byte compare") {
+  const std::string b = body(suite::codegen("#include <stdint.h>\n"
+                                            "uint8_t f(uint16_t v) { return (v >> 8) < 2 ? 1 : 0; }\n",
+                                            true),
+                             "f");
+  CHECK(suite::contains(b, "CPX   #$02"));
+  CHECK_FALSE(suite::contains(b, "SBC"));
+}
+
+// The outer test puts `x` below 10, so the inner one never holds.
+TEST_CASE("narrow_byte_range: a compare the jumps decide is folded") {
+  const std::string b = body(suite::codegen("#include <stdint.h>\n"
+                                            "uint8_t f(uint8_t x) {\n"
+                                            "    if (x < 10) {\n"
+                                            "        if (x >= 20) return 1;\n"
+                                            "        return 2;\n"
+                                            "    }\n"
+                                            "    return 3;\n"
+                                            "}\n",
+                                            true),
+                             "f");
+  CHECK(suite::contains(b, "CMP   #$0A"));
+  CHECK_FALSE(suite::contains(b, "#$14"));
+  CHECK_FALSE(suite::contains(b, "#$01"));
+}
+
 TEST_CASE("narrow_byte_range: a product of a word and a byte calls mul16") {
   const std::string b = body(suite::codegen("#include <stdint.h>\n"
                                             "uint16_t f(uint16_t a, uint8_t b) { return a * b; }\n",

@@ -14,7 +14,7 @@ __local_validate_has_union_array__i_0	EQU	$85
 ; def validate_has_union params= locals=__local_validate_has_union__0,__local_validate_has_union__1 indirect=false in_cycle=false
 ; def validate_has_union_array params= locals=__local_validate_has_union_array__0,__local_validate_has_union_array__1,__local_validate_has_union_array__2,__local_validate_has_union_array__3,__local_validate_has_union_array__i_1,__local_validate_has_union_array__i_0,__local_validate_has_union_array__4,__local_validate_has_union_array__5 indirect=false in_cycle=false
 ; def validate_padded_union_array params= locals=__local_validate_padded_union_array__0,__local_validate_padded_union_array__1 indirect=false in_cycle=false
-; def validate_simple params= locals=__local_validate_simple__0,__local_validate_simple__1 indirect=false in_cycle=false
+; def validate_simple params= locals= indirect=false in_cycle=false
 ; def validate_uninitialized params= locals=__local_validate_uninitialized__0,__local_validate_uninitialized__1,__local_validate_uninitialized__2,__local_validate_uninitialized__3,__local_validate_uninitialized__4,__local_validate_uninitialized__5,__local_validate_uninitialized__6,__local_validate_uninitialized__7 indirect=false in_cycle=false
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
 ; call validate_padded_union_array -> strcmp
@@ -33,24 +33,8 @@ __local_validate_has_union_array__i_0	EQU	$85
 validate_simple:
    SUBROUTINE
 
-   LDA   #$00
-   CMP   #$FF
-   BNE   .vthread@0
-   LDA   s
-   CMP   #$D9
-   BNE   .and_false@0
-   LDA   s+1
-   BNE   .and_false@0
-   LDA   s
-   CMP   #$D9
-   BNE   .and_false@0
-   LDA   #$01
    LDX   #$00
-   RTS
-.and_false@0:
-   LDA   #$00
-.vthread@0:
-   LDX   #$00
+   TXA
    RTS
 
 validate_has_union:

@@ -30,13 +30,11 @@ __zpabi_lots_of_args__n_0	EQU	$98
 __zpabi_lots_of_args__n_1	EQU	$99
 __zpabi_lots_of_args__o_0	EQU	$9A
 __zpabi_lots_of_args__o_1	EQU	$9B
-__local_main__0	EQU	$9C
-__local_main__1	EQU	$9D
-__local_main__i_1	EQU	$9E
-__local_main__i_0	EQU	$9F
+__local_main__i_1	EQU	$9C
+__local_main__i_0	EQU	$9D
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__i_1,__local_main__i_0,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
+; def main params= locals=__local_main__i_1,__local_main__i_0 indirect=false in_cycle=false
 ; ext lots_of_args params=__zpabi_lots_of_args__a_0,__zpabi_lots_of_args__a_1,__zpabi_lots_of_args__b_0,__zpabi_lots_of_args__b_1,__zpabi_lots_of_args__c_0,__zpabi_lots_of_args__c_1,__zpabi_lots_of_args__d_0,__zpabi_lots_of_args__d_1,__zpabi_lots_of_args__e_0,__zpabi_lots_of_args__e_1,__zpabi_lots_of_args__f_0,__zpabi_lots_of_args__f_1,__zpabi_lots_of_args__g_0,__zpabi_lots_of_args__g_1,__zpabi_lots_of_args__h_0,__zpabi_lots_of_args__h_1,__zpabi_lots_of_args__i_0,__zpabi_lots_of_args__i_1,__zpabi_lots_of_args__j_0,__zpabi_lots_of_args__j_1,__zpabi_lots_of_args__k_0,__zpabi_lots_of_args__k_1,__zpabi_lots_of_args__l_0,__zpabi_lots_of_args__l_1,__zpabi_lots_of_args__m_0,__zpabi_lots_of_args__m_1,__zpabi_lots_of_args__n_0,__zpabi_lots_of_args__n_1,__zpabi_lots_of_args__o_0,__zpabi_lots_of_args__o_1 param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ; call main -> lots_of_args
 ; item main section=.text local=false zero=false
@@ -50,31 +48,6 @@ main:
    STA   __local_main__i_0
    STA   __local_main__i_1
 .loop@0_start:
-   LDA   __local_main__i_1
-   BMI   .sx_neg@0
-   LDA   #$00
-   BEQ   .sx_done@1
-.vthread@0:
-   LDX   #$00
-   LDA   #$0F
-   RTS
-.sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
-   STA   __local_main__1
-   STA   __local_main__0
-   LDA   __local_main__i_0
-   CMP   #$80
-   LDA   __local_main__i_1
-   SBC   #$96
-   LDA   __local_main__1
-   SBC   #$98
-   LDA   __local_main__0
-   SBC   #$00
-   BVC   .jcmp_novf@2
-   EOR   #$80
-.jcmp_novf@2:
-   BPL   .vthread@0
    LDA   #$02
    STA   __zpabi_lots_of_args__b_0
    LDA   #$00

@@ -1006,7 +1006,7 @@ main:
    CMP   #$03
    BCS   .loop@8_break
    LDA   z6
-   STA   __local_main__5
+   STA   __local_main__4
    SEC
    SBC   #$01
    STA   __local_main__3
@@ -1029,7 +1029,7 @@ main:
    SEC
    SBC   #$10
    STA   z6+3
-   LDA   __local_main__5
+   LDA   __local_main__4
    AND   #$07
    CMP   #$02
    BEQ   .case@10

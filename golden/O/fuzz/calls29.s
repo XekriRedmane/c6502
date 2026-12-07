@@ -346,7 +346,6 @@ f0:
    STA   $80
    LDA   $C0
    EOR   $80
-   STA   $81
    CLC
    ADC   g0
    STA   g0
@@ -357,26 +356,8 @@ f0:
    BNE   .carry_inc@2
    INC   g0+3
 .carry_inc@2:
-   LDA   #$FF
-   CLC
-   SBC   #$FF
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   ROL
-   STA   $80
-   LDA   $81
-   CMP   $80
-   LDA   #$00
-   SBC   #$00
-   BVC   .cmp_novf@5
-   EOR   #$80
-.cmp_novf@5:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
    LDX   #$00
+   LDA   #$01
 
    ; epilogue
    PHA
@@ -440,12 +421,12 @@ main:
    STA   $83
    LDA   g1+1
    STA   $82
-   BMI   .sx_neg@6
+   BMI   .sx_neg@5
    LDA   #$00
-   BEQ   .sx_done@7
-.sx_neg@6:
+   BEQ   .sx_done@6
+.sx_neg@5:
    LDA   #$FF
-.sx_done@7:
+.sx_done@6:
    STA   $81
    STA   $80
    LDA   g0

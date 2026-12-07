@@ -466,22 +466,12 @@ f27:
    LDA   g2
    SEC
    SBC   #$FF
-   STA   __local_f27__3
+   STA   __local_f27__0
    LDA   __local_f27__2
    BEQ   .if_else@7
-   LDA   #$FF
-   CMP   (gp8),Y
-   SBC   #$00
-   BVC   .cmp_novf@23
-   EOR   #$80
-.cmp_novf@23:
-   ASL
-   TYA
-   ROL
-   STA   __local_f27__2
-   LDA   __local_f27__3
+   LDA   __local_f27__0
    AND   #$05
-   ORA   __local_f27__2
+   ORA   #$01
    LDX   #$00
    RTS
 .if_else@7:
@@ -583,7 +573,6 @@ f27:
    STA   __zpabi_mix__v_1
    JSR   mix
    LDX   #$00
-   LDY   #$00
    JMP   .loop@6_continue
 
 main:

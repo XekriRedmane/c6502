@@ -304,13 +304,13 @@ main:
    LDA   (gp6),Y
    SEC
    SBC   #$05
-   STA   __zpabi_mix__v_0
+   STA   __local_main__1
    STA   (gp6),Y
    LDA   gs5+3
    ASL
    ASL
    ASL
-   ORA   __zpabi_mix__v_0
+   ORA   __local_main__1
    AND   #$07
    CMP   #$01
    BEQ   .case@4
@@ -328,12 +328,12 @@ main:
    LDA   #<__local_main__l12
    JSR   f7
    STA   __zpabi_mix__v_0
-   BMI   .sx_neg@15
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@16:
+.sx_done@14:
    JSR   f7@run1
 .if_end@2:
    JSR   fin0

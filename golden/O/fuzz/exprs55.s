@@ -193,32 +193,19 @@ check:
    STY   HARGS+6
    STA   HARGS+7
    JSR   mul32
+   LDA   HARGS+8
+   STA   __local_check__r
+   LDA   HARGS+9
+   STA   __local_check__0
    LDA   HARGS+10
    AND   #$03
-   STA   __local_check__0
-   LDA   #$7F
-   BNE   .cmp_true@12
-   LDA   #$FF
-   CMP   v3
-   BNE   .cmp_true@12
-   LDA   #$00
-   BEQ   .cmp_end@13
-.cmp_true@12:
-   LDA   #$01
-.cmp_end@13:
-   STA   HARGS+4
-   LDA   HARGS+8
-   STA   HARGS
-   LDA   HARGS+9
-   STA   HARGS+1
-   LDA   __local_check__0
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   lsr32
-   LDA   HARGS+5
-   ORA   HARGS+6
-   ORA   HARGS+7
+   LSR
+   STA   __local_check__1
+   ROR   __local_check__0
+   ROR   __local_check__r
+   LDA   __local_check__r
+   ORA   __local_check__0
+   ORA   __local_check__1
    BEQ   .if_end@11
    LDA   __local_check__fail_0
    ORA   #$20

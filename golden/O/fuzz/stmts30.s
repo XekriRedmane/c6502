@@ -384,14 +384,7 @@ f15:
    BEQ   .case@3
    CMP   #$03
    BEQ   .case@14
-   BNE   .switch@2_break
-.shift_loop@25:
-   LDA   ga6+3
-   ASL
-   ROR   ga6+3
-   DEX
-   BNE   .shift_loop@25
-.default@13:
+.loop@4_break:
 .case@14:
 .switch@2_break:
    LDA   g1
@@ -410,7 +403,7 @@ f15:
 .loop@4_start:
    LDA   __local_f15__i20
    CMP   #$04
-   BCS   .default@13
+   BCS   .loop@4_break
    LDY   #$01
    LDA   (__local_f15__pp16),Y
    STA   __local_f15__6
@@ -482,7 +475,7 @@ f15:
    ORA   __local_f15__1
    ORA   __local_f15__0
    BEQ   .lb_skip@0
-   JMP   .default@13
+   JMP   .loop@4_break
 .lb_skip@0:
    LDA   gs7+9
    STA   __local_f15__2
@@ -581,12 +574,12 @@ main:
    SBC   #$03
    STA   __local_main__15
    STA   ga6,X
-   BMI   .sx_neg@31
+   BMI   .sx_neg@29
    LDA   #$00
-   BEQ   .sx_done@32
-.sx_neg@31:
+   BEQ   .sx_done@30
+.sx_neg@29:
    LDA   #$FF
-.sx_done@32:
+.sx_done@30:
    STA   __local_main__14
    STA   __local_main__13
    STA   __local_main__12

@@ -185,20 +185,9 @@ check:
 .cmp_true@13:
    LDA   #$01
 .cmp_end@14:
-   STA   __local_check__3
+   STA   __local_check__r
    LDA   #$00
-   CLC
-   SBC   v5
-   LDA   #$00
-   SBC   v5+1
-   LDA   #$00
-   SBC   v5+2
-   LDA   #$00
-   SBC   v5+3
-   LDA   #$00
-   ROL
-   CMP   __local_check__3
-   LDA   #$00
+   CMP   __local_check__r
    SBC   #$00
    BVC   .cmp_novf@16
    EOR   #$80

@@ -551,43 +551,6 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@12:
-   LDA   __local_check__v0_0
-   ORA   __local_check__v0_1
-   BNE   .or_true@13
-   LDA   __zpabi_check__v2_0
-   CMP   __zpabi_check__v4_0
-   LDA   __zpabi_check__v2_1
-   SBC   __zpabi_check__v4_1
-   LDA   #$00
-   SBC   __zpabi_check__v4_2
-   LDA   #$00
-   SBC   __zpabi_check__v4_3
-   LDA   #$00
-   SBC   __zpabi_check__v4_4
-   LDA   #$00
-   SBC   __zpabi_check__v4_5
-   LDA   #$00
-   SBC   __zpabi_check__v4_6
-   LDA   #$00
-   SBC   __zpabi_check__v4_7
-   BCC   .or_true@13
-   LDA   #$00
-   BEQ   .or_end@14
-.or_true@13:
-   LDA   #$01
-.or_end@14:
-   STA   __local_check__1
-   LDA   #$FF
-   CMP   __local_check__1
-   SBC   #$00
-   BVC   .jcmp_novf@31
-   EOR   #$80
-.jcmp_novf@31:
-   BMI   .if_end@15
-   LDA   __local_check__fail_0
-   ORA   #$80
-   STA   __local_check__fail_0
-.if_end@15:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS

@@ -80,17 +80,6 @@ check:
    LDA   #$00
 .if_end@0:
    STA   __local_check__fail_1
-   CLC
-   SBC   v0
-   LDA   #$00
-   SBC   v0+1
-   BCC   .if_end@1
-   LDA   __local_check__fail_0
-   ORA   #$02
-   STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
-.if_end@1:
    LDA   v0
    STA   HARGS
    LDA   v0+1

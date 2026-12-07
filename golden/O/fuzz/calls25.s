@@ -782,8 +782,6 @@ f1:
    CLC
    SBC   $80
    LDA   #$00
-   SBC   #$00
-   LDA   #$00
    ROL
    STA   $C2
    LDA   g0

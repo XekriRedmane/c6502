@@ -75,12 +75,12 @@ int_array:
    BNE   .jcmp_skip@0
 .vthread@1:
    CPY   #$06
-   BEQ   .if_end@1
+   BEQ   .if_end@0
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS
-.if_end@1:
+.if_end@0:
    LDA   #>__local_int_array__arr
    STA   __local_int_array__2
    LDA   #<__local_int_array__arr
@@ -115,12 +115,12 @@ int_array:
    BNE   .jcmp_skip@2
    LDA   __local_int_array__1
    CMP   #$03
-   BEQ   .if_end@4
+   BEQ   .if_end@3
 .jcmp_skip@2:
    LDX   #$00
    LDA   #$04
    RTS
-.if_end@4:
+.if_end@3:
    LDA   #>__local_int_array__arr
    STA   __local_int_array__2
    LDA   #<__local_int_array__arr

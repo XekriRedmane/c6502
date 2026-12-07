@@ -446,11 +446,7 @@ main:
    LDA   __local_main__i22
    AND   #$07
    CMP   #$01
-   BEQ   .case@6
-   CMP   #$07
-   BEQ   .case@7
    BNE   .default@8
-.case@6:
    LDA   __local_main__l20
    AND   #$81
    STA   __local_main__l20
@@ -470,7 +466,6 @@ main:
    STA   g2
    LDA   HARGS+5
    STA   g2+1
-.case@7:
    INC   gs4+5
    BNE   .inc_done@0
    INC   gs4+6

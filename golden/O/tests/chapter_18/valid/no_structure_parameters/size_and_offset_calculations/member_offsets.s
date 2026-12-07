@@ -429,12 +429,12 @@ test_sixteen_bytes:
    BNE   .jcmp_skip@16
    LDA   __local_test_sixteen_bytes__3
    CMP   #$08
-   BEQ   .if_end@21
+   BEQ   .if_end@19
 .jcmp_skip@16:
    LDX   #$00
    TXA
    RTS
-.if_end@21:
+.if_end@19:
    LDA   #<(@20.s+4)
    SEC
    SBC   #<@20.s

@@ -99,22 +99,9 @@ check:
    ORA   #$20
    STA   __local_check__fail
 .if_end@7:
-   LDA   #$01
-   CLC
-   SBC   #$FF
-   TXA
-   SBC   #$00
-   TXA
-   SBC   #$00
-   TXA
-   SBC   #$00
-   TXA
-   ROL
-   STA   __local_check__v2
    LDA   __zpabi_check__v4_1
    BNE   .thread@0
    LDA   __zpabi_check__v4_0
-   CMP   __local_check__v2
    BEQ   .cmp_true@2
 .thread@0:
    TXA

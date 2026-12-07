@@ -194,34 +194,6 @@ check:
    ORA   #$08
    STA   __local_check__fail_0
 .if_end@3:
-   LDA   __zpabi_check__v3_0
-   BMI   .sx_neg@18
-   LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
-   LDA   #$FF
-.sx_done@19:
-   STA   __local_check__0
-   CMP   #$01
-   SBC   #$00
-   LDA   __local_check__0
-   SBC   #$00
-   BVC   .cmp_novf@20
-   EOR   #$80
-.cmp_novf@20:
-   ASL
-   LDA   #$00
-   ROL
-   AND   #$7F
-   EOR   #$40
-   SEC
-   SBC   #$40
-   CMP   #$01
-   BEQ   .if_end@4
-   LDA   __local_check__fail_0
-   ORA   #$10
-   STA   __local_check__fail_0
-.if_end@4:
    LDA   __zpabi_check__v4_0
    CLC
    ADC   __zpabi_check__v2
@@ -248,25 +220,25 @@ check:
    STA   __local_check__fail_0
 .if_end@5:
    LDA   __local_check__v1
-   BMI   .sx_neg@21
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@22
-.sx_neg@21:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@22:
+.sx_done@19:
    STA   __local_check__v0_0
    LDA   __zpabi_check__v4_1
    CMP   __local_check__v0_0
    BNE   .thread@1
    LDA   __zpabi_check__v4_0
    CMP   __local_check__v1
-   BEQ   .cmp_true@23
+   BEQ   .cmp_true@20
 .thread@1:
    LDA   #$00
-   BEQ   .cmp_end@24
-.cmp_true@23:
+   BEQ   .cmp_end@21
+.cmp_true@20:
    LDA   #$01
-.cmp_end@24:
+.cmp_end@21:
    STA   __local_check__1
    LDA   __zpabi_check__v4_0
    CLC
@@ -278,9 +250,9 @@ check:
    CMP   __local_check__1
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@26
+   BVC   .cmp_novf@23
    EOR   #$80
-.cmp_novf@26:
+.cmp_novf@23:
    ASL
    LDA   #$00
    ROL
@@ -314,12 +286,12 @@ check:
    SBC   __local_check__v0_0
    STA   __local_check__6
    LDA   __zpabi_check__v2
-   BMI   .sx_neg@27
+   BMI   .sx_neg@24
    LDA   #$00
-   BEQ   .sx_done@28
-.sx_neg@27:
+   BEQ   .sx_done@25
+.sx_neg@24:
    LDA   #$FF
-.sx_done@28:
+.sx_done@25:
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
@@ -357,9 +329,9 @@ check:
    CMP   __local_check__0
    LDA   __local_check__6
    SBC   #$00
-   BVC   .jcmp_novf@29
+   BVC   .jcmp_novf@26
    EOR   #$80
-.jcmp_novf@29:
+.jcmp_novf@26:
    BMI   .if_end@7
    LDA   __local_check__fail_0
    ORA   #$80

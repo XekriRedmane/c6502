@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_main__addr_%18	EQU	$82
 __local_main__x	EQU	$8C
 __local_return_struct__1	EQU	$97
@@ -86,40 +85,6 @@ main:
    INX
    JMP   .loop@0_start
 .loop@0_break:
-   LDA   __local_main__x+7
-   STA   __local_main__0
-   LDA   #$00
-   CMP   #$FF
-   BNE   .jcmp_skip@2
-   LDA   __local_main__0
-   CMP   #$FD
-   BNE   .jcmp_skip@2
-   LDA   __local_main__x+8
-   STA   __local_main__0
-   LDA   #$00
-   CMP   #$FF
-   BNE   .jcmp_skip@2
-   LDA   __local_main__0
-   CMP   #$FE
-   BEQ   .if_end@3
-.jcmp_skip@2:
    LDX   #$00
    LDA   #$02
-   RTS
-.if_end@3:
-   LDA   __local_main__x+9
-   STA   __local_main__0
-   LDA   #$00
-   CMP   #$FF
-   BNE   .jcmp_skip@3
-   LDA   __local_main__0
-   CMP   #$FF
-   BEQ   .if_end@4
-.jcmp_skip@3:
-   LDX   #$00
-   LDA   #$03
-   RTS
-.if_end@4:
-   LDX   #$00
-   TXA
    RTS

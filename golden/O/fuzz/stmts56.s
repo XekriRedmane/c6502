@@ -590,14 +590,14 @@ main:
    STA   __local_main__l37+3
    LDA   z4
    LDX   z4+1
-   STX   __local_main__0
+   STX   __local_main__l35
    ORA   #$01
-   STA   __local_main__l35
+   STA   __local_main__0
    STA   z4
-   LDA   __local_main__0
+   LDA   __local_main__l35
    STA   z4+1
    LDA   ga6+1
-   EOR   __local_main__l35
+   EOR   __local_main__0
    AND   #$07
    CMP   #$01
    BEQ   .switch@25_break
@@ -618,12 +618,12 @@ main:
 .case@28:
 .switch@25_break:
    LDA   z3
-   BMI   .sx_neg@31
+   BMI   .sx_neg@29
    LDA   #$00
-   BEQ   .sx_done@32
-.sx_neg@31:
+   BEQ   .sx_done@30
+.sx_neg@29:
    LDA   #$FF
-.sx_done@32:
+.sx_done@30:
    LDX   z3
    STX   z4
    STA   z4+1

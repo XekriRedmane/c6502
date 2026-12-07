@@ -227,12 +227,22 @@ f8:
    BCS   .loop@0_break
    AND   __local_f8__4
    AND   #$07
-   BEQ   .switch@5_break
+   BEQ   .case@6
    CMP   #$01
-   BEQ   .case@7
-   CMP   #$04
-   BEQ   .case@8
    BNE   .switch@5_break
+   LDA   z3+1
+   BMI   .sx_neg@6
+   LDA   #$00
+   BEQ   .sx_done@7
+.sx_neg@10:
+   LDA   #$FF
+.sx_done@11:
+   STA   __zpabi_mix__v_2
+   JSR   fin1@run2
+   LDA   @4.s14+1
+   BMI   .sx_neg@12
+   LDA   #$00
+   BEQ   .sx_done@13
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
@@ -243,6 +253,7 @@ f8:
    LDA   @4.s14+1
    STA   __zpabi_mix__v_1
    JSR   mix
+.case@6:
 .switch@5_break:
    LDX   #$00
    BEQ   .loop@9_continue
@@ -269,21 +280,15 @@ f8:
    CPX   #$03
    BCC   .f8@rot@0
    LDX   __local_f8__4
-   BCS   .loop@0_continue
+   JMP   .loop@0_continue
 .loop@0_break:
    LDA   g2
    LDX   g2+1
    RTS
-.case@7:
-   LDA   z3+1
-   BMI   .sx_neg@6
-   LDA   #$00
-   BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
    JSR   fin0@run1
-.case@8:
    LDA   gs5+1
    STA   HARGS
    LDA   gs5+2
@@ -315,20 +320,11 @@ f8:
    LDA   HARGS+5
    AND   __zpabi_mix__v_1
    STA   __zpabi_mix__v_1
-   BMI   .sx_neg@10
-   LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
-   LDA   #$FF
-.sx_done@11:
-   STA   __zpabi_mix__v_2
-   JSR   fin1@run2
-   LDA   @4.s14+1
    BPL   .lb_skip@0
-   JMP   .sx_neg@12
+   JMP   .sx_neg@10
 .lb_skip@0:
    LDA   #$00
-   JMP   .sx_done@13
+   JMP   .sx_done@11
 
 main:
    SUBROUTINE

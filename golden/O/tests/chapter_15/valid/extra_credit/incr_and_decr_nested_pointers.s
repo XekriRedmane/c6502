@@ -70,12 +70,12 @@ main:
    BNE   .jcmp_skip@2
    LDA   __local_main__3
    CMP   #$18
-   BEQ   .if_end@3
+   BEQ   .if_end@2
 .jcmp_skip@2:
    LDX   #$00
    LDA   #$03
    RTS
-.if_end@3:
+.if_end@2:
    LDA   #>(arr+32)
    STA   __local_main__5
    LDA   arr+27

@@ -257,12 +257,15 @@ f9:
    STA   g3
    BEQ   .cond_else@0
    LDA   g1
-   JMP   .vthread@0
-.cond_else@0:
-   LDA   z5
-.vthread@0:
    STA   __local_f9__l11
    LDA   #$00
+   BPL   .vthread@0
+   BEQ   .vthread@0
+.cond_else@0:
+   LDA   z5
+   STA   __local_f9__l11
+   LDA   #$00
+.vthread@0:
    SEC
    SBC   __local_f9__l11
    AND   #$07

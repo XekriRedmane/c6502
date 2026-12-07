@@ -443,7 +443,7 @@ f4:
 .loop@1_break:
    LDA   #$00
    AND   g0
-   STA   __local_f4__0
+   STA   __local_f4__compound_literal_1
    LDA   g0
    BNE   .or_true@4
    LDA   #$00
@@ -451,11 +451,9 @@ f4:
 .or_true@4:
    LDA   #$01
 .or_end@5:
-   STA   __local_f4__compound_literal_1
-   LDA   __local_f4__0
-   CMP   __local_f4__compound_literal_1
-   LDA   #$00
-   SBC   #$00
+   STA   __local_f4__compound_literal_2
+   LDA   __local_f4__compound_literal_1
+   CMP   __local_f4__compound_literal_2
    LDA   #$00
    ROL
    STA   __local_f4__compound_literal_0

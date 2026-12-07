@@ -498,19 +498,13 @@ f2:
    LDA   __local_f2__1
    STA   HARGS+1
    JSR   sdivmod32
-   LDA   g2
-   CMP   #$EC
-   LDA   #$00
-   SBC   #$03
-   LDA   #$00
-   ROL
-   LDY   #$01
-   STA   (__local_f2__6),Y
    LDA   HARGS+8
-   DEY
+   LDY   #$00
    STA   (__local_f2__6),Y
    LDA   #$00
-   LDY   #$02
+   INY
+   STA   (__local_f2__6),Y
+   INY
    STA   (__local_f2__6),Y
    JSR   inline_str_ret
    RTS

@@ -36,22 +36,22 @@ __local_f0__1	EQU	$9B
 __local_f0__3	EQU	$9D
 __local_f0__4	EQU	$9E
 __local_f0__t0	EQU	$9F
-__local_f2__r_2	EQU	$A3
-__local_f2__r_1	EQU	$A4
-__local_f2__r_0	EQU	$A5
-__local_f2__0	EQU	$A6
-__local_f2__1	EQU	$A7
-__local_f2__2	EQU	$A8
-__local_f2__3	EQU	$A9
-__local_f2__4	EQU	$AA
-__local_f2__5	EQU	$AB
-__local_f3__0	EQU	$AC
-__local_f3__l0	EQU	$AD
-__local_f3__q	EQU	$AE
-__local_f3__ps_1	EQU	$AF
+__local_f2__r_2	EQU	$A2
+__local_f2__r_1	EQU	$A3
+__local_f2__r_0	EQU	$A4
+__local_f2__0	EQU	$A5
+__local_f2__1	EQU	$A6
+__local_f2__2	EQU	$A7
+__local_f2__3	EQU	$A8
+__local_f2__4	EQU	$A9
+__local_f2__5	EQU	$AA
+__local_f3__0	EQU	$AB
+__local_f3__l0	EQU	$AC
+__local_f3__q	EQU	$AD
+__local_f3__ps_1	EQU	$AE
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p1 locals=__local_f0__0,__local_f0__q,__local_f0__ps_1,__local_f0__l0,__local_f0__p1,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__t0,__local_f0__6,__local_f0__7,__local_f0__8 indirect=false in_cycle=false param_regs=S,S,,,,,Y nz=true
+; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p1 locals=__local_f0__0,__local_f0__q,__local_f0__ps_1,__local_f0__l0,__local_f0__p1,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__t0,__local_f0__6,__local_f0__7 indirect=false in_cycle=false param_regs=S,S,,,,,Y nz=true
 ; def f2 params=__zpabi_f2__0_0,__zpabi_f2__0_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3,__zpabi_f2__py locals=__local_f2__r_2,__local_f2__r_1,__local_f2__r_0,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,Y
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1,__zpabi_f3__py,__zpabi_f3__ps_0,__zpabi_f3__ps_1 locals=__local_f3__0,__local_f3__l0,__local_f3__q,__local_f3__ps_1,__local_f3__1,__local_f3__2 indirect=false in_cycle=false param_regs=,,,,,,S,S
 ; def f4 params=__zpabi_f4__py,__zpabi_f4__ps_0,__zpabi_f4__ps_1 locals= indirect=false in_cycle=false param_regs=A,S,S
@@ -347,12 +347,6 @@ f0:
    STA   __local_f0__0
    LDA   HARGS+12
    CMP   __local_f0__0
-   LDA   HARGS+13
-   SBC   #$00
-   LDA   HARGS+14
-   SBC   #$00
-   LDA   HARGS+15
-   SBC   #$00
    LDA   #$00
    ROL
    STA   __local_f0__4

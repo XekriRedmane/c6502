@@ -378,25 +378,20 @@ f2:
    STA   $80
    LDA   $C5
    EOR   $80
-   STA   $82
+   STA   $81
    LDA   g1
    BNE   .or_true@8
    LDA   $C7
    ORA   $C6
    BNE   .or_true@8
    LDA   #$00
-   STA   $81
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
-   STA   $81
-   LDA   #$00
 .or_end@9:
    STA   $80
-   LDA   $82
-   CMP   $81
-   LDA   #$00
-   SBC   #$00
+   LDA   $81
+   CMP   $80
    LDA   #$00
    ROL
    STA   $C0
@@ -422,15 +417,6 @@ f2:
    STA   $82
    LDA   HARGS+13
    STA   $81
-   LDA   $C8
-   CMP   $C8
-   BNE   .cmp_true@11
-   LDA   $C9
-   CMP   $C9
-   BNE   .cmp_true@11
-   LDA   $CA
-   CMP   $CA
-   BNE   .cmp_true@11
    LDA   $CB
    CMP   $CB
    BNE   .cmp_true@11
@@ -571,9 +557,9 @@ f0:
    INY
    LDA   (FP),Y
    SBC   (FP),Y
-   BVC   .cmp_novf@14
+   BVC   .cmp_novf@13
    EOR   #$80
-.cmp_novf@14:
+.cmp_novf@13:
    ASL
    LDA   #$00
    ROL
@@ -634,9 +620,9 @@ f0:
    CMP   #$03
    LDA   $C0
    SBC   #$00
-   BVC   .jcmp_novf@15
+   BVC   .jcmp_novf@14
    EOR   #$80
-.jcmp_novf@15:
+.jcmp_novf@14:
    BMI   .f0@reach@0
 .loop@1_break:
    LDA   g0
@@ -664,9 +650,9 @@ f0:
    SBC   (FP),Y
    LDA   #$00
    ROL
-   BEQ   .cmp_end@18
+   BEQ   .cmp_end@17
    LDA   #$01
-.cmp_end@18:
+.cmp_end@17:
    CMP   #$01
 
    ; epilogue
@@ -710,9 +696,9 @@ f0:
    LDA   g2
    STA   $87
    LDA   #$00
-   BPL   .sx_done@17
+   BPL   .sx_done@16
    LDA   #$FF
-.sx_done@17:
+.sx_done@16:
    STA   $85
    STA   $84
    LDA   $86

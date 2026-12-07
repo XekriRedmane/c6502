@@ -23,16 +23,14 @@ __local_main__5	EQU	$89
 __local_main__6	EQU	$8A
 __local_main__7	EQU	$8B
 __local_main__8	EQU	$8C
-__local_f14__1	EQU	$8E
-__local_f14__2	EQU	$8F
-__local_f14__w18	EQU	$91
+__local_f14__w18	EQU	$8E
 __local_mix__0	EQU	$92
 __local_mix__1	EQU	$93
 __local_mix__2	EQU	$94
 __local_mix__3	EQU	$95
 
 ; @zp-link-meta-begin
-; def f14 params=__zpabi_f14__p15_0,__zpabi_f14__p15_1 locals=__local_f14__0,__local_f14__1,__local_f14__2,__local_f14__3,__local_f14__w18 indirect=false in_cycle=false param_regs=A,X
+; def f14 params=__zpabi_f14__p15_0,__zpabi_f14__p15_1 locals=__local_f14__0,__local_f14__w18,__local_f14__1,__local_f14__2,__local_f14__3 indirect=false in_cycle=false param_regs=A,X
 ; def f8 params= locals=__local_f8__l10,__local_f8__0,__local_f8__1,__local_f8__2 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
@@ -64,7 +62,7 @@ __local_mix__3	EQU	$95
 ; item gs6 section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
 ; zp z4 size=8 at=auto def=true init=$02,$00,$00,$00,$00,$00,$00,$00
-; zp @7.s17 size=1 at=auto def=true init=$02 weight=128 local=true
+; zp @7.s17 size=1 at=auto def=true init= weight=128
 ; zp gp7 size=2 at=auto def=true init=<g3,>g3 weight=153
 ; zp @1.s11 size=4 at=auto def=true init= weight=128
 ; zp g2 size=1 at=auto def=true init=$FF weight=19
@@ -318,46 +316,16 @@ f14:
    ADC   #$06
    AND   #$07
    CMP   #$02
-   BEQ   .case@9
+   BEQ   .switch@8_break
    CMP   #$03
    BEQ   .switch@8_break
    CMP   #$07
-   BEQ   .case@13
-   BNE   .default@14
-.case@9:
-   LDA   __local_f14__w18
-   AND   #$03
-   ASL
-   ASL
-   TAX
-   LDA   ga5+1,X
-   STA   __local_f14__2
-   LDA   ga5+2,X
-   STA   __local_f14__1
-   LDA   ga5+3,X
+   LDA   #$01
    STA   __zpabi_mix__v_0
-   LDA   ga5,X
-   ORA   __local_f14__2
-   ORA   __local_f14__1
-   ORA   __zpabi_mix__v_0
-   BEQ   .switch@8_break
-   LDA   __local_f14__w18
-   BEQ   .switch@8_break
-   BNE   .switch@8_break
-.case@13:
-.default@14:
-   SEC
-   LDA   #$00
-   ROL
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   BPL   .sx_done@14
-   LDA   #$FF
-.sx_done@14:
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
    LDA   #$00
    STA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
    JSR   mix
 .switch@8_break:
    INC   __local_f14__w18
@@ -365,26 +333,26 @@ f14:
    CMP   #$02
    BCC   .loop@7_start
    LDA   z4+7
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
    LDA   z4+6
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
    LDA   z4+5
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
    LDA   z4+4
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
    LDA   z4+3
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
    LDA   z4+2
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
    LDA   z4+1
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
    LDA   z4
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
    LDA   #$00
-   BEQ   .cmp_end@16
-.cmp_true@15:
+   BEQ   .cmp_end@14
+.cmp_true@13:
    LDA   #$01
-.cmp_end@16:
+.cmp_end@14:
    LDX   #$00
    RTS
 
@@ -487,7 +455,6 @@ __zp_init:
    STA   g2
    LDA   #$02
    STA   z4
-   STA   @7.s17
    LDA   #<g3
    STA   gp7
    LDA   #>g3

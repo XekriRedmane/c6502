@@ -460,9 +460,9 @@ f11:
    CLC
    ADC   #$05
    STA   ga3+4
-   BCC   .carry_inc@1
+   BCC   .carry_inc@0
    INC   ga3+5
-.carry_inc@1:
+.carry_inc@0:
 .case@10:
 .default@11:
 .switch@6_break:

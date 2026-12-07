@@ -211,35 +211,6 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@14:
-   SEC
-   LDA   #$00
-   LDA   #$00
-   SBC   #$80
-   BCS   .and_false@15
-   LDA   __zpabi_check__v5_0
-   SEC
-   SBC   #$FF
-   STA   __local_check__1
-   LDA   __zpabi_check__v5_1
-   SBC   #$00
-   ORA   __local_check__1
-   BNE   .and_end@16
-.and_false@15:
-.and_end@16:
-   SEC
-   LDA   #$00
-   ROL
-   STA   __local_check__0
-   LDA   #$00
-   BNE   .jcmp_skip@14
-   LDA   __local_check__0
-   CMP   #$01
-   BEQ   .if_end@17
-.jcmp_skip@14:
-   LDA   __local_check__fail_0
-   ORA   #$80
-   STA   __local_check__fail_0
-.if_end@17:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS

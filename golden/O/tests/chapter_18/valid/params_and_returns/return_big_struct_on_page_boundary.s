@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_main__addr_%21	EQU	$82
 __local_main__x	EQU	$94
 __local_return_struct__1	EQU	$A7
@@ -94,18 +93,10 @@ main:
 .jcmp_novf@0:
    BPL   .loop@0_break
    LDA   __local_main__x,Y
-   STA   __local_main__0
    CPX   #$00
    BNE   .if_else@2
    CPY   #$07
    BNE   .if_else@2
-   LDA   #$00
-   CMP   #$FF
-   BNE   .jcmp_skip@1
-   LDA   __local_main__0
-   CMP   #$FD
-   BEQ   .if_end@1
-.jcmp_skip@1:
    LDX   #$00
    LDA   #$01
    RTS
@@ -114,13 +105,6 @@ main:
    BNE   .if_else@5
    CPY   #$08
    BNE   .if_else@5
-   LDA   #$00
-   CMP   #$FF
-   BNE   .jcmp_skip@2
-   LDA   __local_main__0
-   CMP   #$FE
-   BEQ   .if_end@4
-.jcmp_skip@2:
    LDX   #$00
    LDA   #$02
    RTS
@@ -129,13 +113,6 @@ main:
    BNE   .if_else@8
    CPY   #$09
    BNE   .if_else@8
-   LDA   #$00
-   CMP   #$FF
-   BNE   .jcmp_skip@3
-   LDA   __local_main__0
-   CMP   #$FF
-   BEQ   .if_end@7
-.jcmp_skip@3:
    LDX   #$00
    LDA   #$03
    RTS
@@ -157,9 +134,6 @@ main:
    RTS
 .if_end@13:
 .if_end@10:
-.if_end@7:
-.if_end@4:
-.if_end@1:
    INY
    BNE   .loop@0_start
    INX

@@ -52,11 +52,8 @@ __local_main__5	EQU	$94
 __local_f15__9	EQU	$95
 __local_main__6	EQU	$95
 __local_f15__10	EQU	$96
-__local_main__7	EQU	$96
 __local_f15__11	EQU	$97
-__local_main__8	EQU	$97
 __local_f15__12	EQU	$98
-__local_main__9	EQU	$98
 __local_f15__13	EQU	$99
 __local_f15__14	EQU	$9A
 __local_f15__15	EQU	$9B
@@ -804,11 +801,11 @@ main:
 .lb_skip@4:
 .jcmp_skip@27:
    LDA   __local_main__l33
-   STA   __local_main__3
+   STA   __local_main__4
    LDA   gs6+1
-   STA   __local_main__9
+   STA   __local_main__6
    LDA   gs6+2
-   STA   __local_main__8
+   STA   __local_main__3
    LDA   gs6+3
    STA   __local_main__2
    LDA   gs6+4
@@ -816,16 +813,16 @@ main:
    LDA   gs6+5
    STA   __local_main__l32_3
    LDA   gs6+6
-   STA   __local_main__7
+   STA   __local_main__w35
    LDA   gs6+7
-   STA   __local_main__6
+   STA   __local_main__1
    LDA   gs6+8
    STA   __local_main__5
    LDA   z4
    SEC
-   SBC   __local_main__9
+   SBC   __local_main__6
    CLC
-   ADC   __local_main__3
+   ADC   __local_main__4
    CLC
    ADC   #$D2
    AND   #$07
@@ -837,29 +834,28 @@ main:
 .lb_skip@3:
    JMP   .default@26
 .case@20:
-   LDA   __local_main__9
+   LDA   __local_main__6
    CLC
    ADC   #$01
-   STA   __local_main__1
-   LDA   __local_main__8
-   ADC   #$00
    BCC   .carry_inc@2
+   INC   __local_main__3
+   BNE   .carry_inc@2
    INC   __local_main__2
    BNE   .carry_inc@2
    INC   __local_main__l32_0
    BNE   .carry_inc@2
    INC   __local_main__l32_3
    BNE   .carry_inc@2
-   INC   __local_main__7
+   INC   __local_main__w35
    BNE   .carry_inc@2
-   INC   __local_main__6
+   INC   __local_main__1
    BNE   .carry_inc@2
    INC   __local_main__5
 .carry_inc@2:
-   STA   __local_main__3
+   STA   __local_main__4
    LDA   __local_main__5
    AND   #$01
-   LDX   __local_main__1
+   LDX   __local_main__4
    STX   gs6+1
    LDX   __local_main__3
    STX   gs6+2
@@ -869,11 +865,11 @@ main:
    STX   gs6+4
    LDX   __local_main__l32_3
    STX   gs6+5
-   LDX   __local_main__7
+   LDX   __local_main__w35
    STX   gs6+6
-   LDX   __local_main__6
+   LDX   __local_main__1
    JSR   main@run1
-   LDA   __local_main__9
+   LDA   __local_main__6
    AND   #$07
    CMP   #$01
    BNE   .lb_skip@2
@@ -929,9 +925,9 @@ main:
    LDA   __local_main__w35
    STA   gs6+4
    LDA   #$00
-   BPL   .sx_done@31
+   BPL   .sx_done@29
    LDA   #$FF
-.sx_done@31:
+.sx_done@29:
    STA   __local_main__1
    STA   __local_main__0
    LDA   g2
@@ -964,12 +960,12 @@ main:
    ASL   __local_main__0
    ROL
    STA   __local_main__1
-   BMI   .sx_neg@32
+   BMI   .sx_neg@30
    LDA   #$00
-   BEQ   .sx_done@33
-.sx_neg@32:
+   BEQ   .sx_done@31
+.sx_neg@30:
    LDA   #$FF
-.sx_done@33:
+.sx_done@31:
    JSR   fin0@run2
    LDA   __local_main__0
    STA   __zpabi_mix__v_0

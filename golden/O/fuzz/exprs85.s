@@ -98,20 +98,6 @@ check:
    LDA   #$00
 .if_end@0:
    STA   __local_check__fail_1
-   SEC
-   SBC   __zpabi_check__v5
-   STA   __local_check__1
-   LDA   #$00
-   SBC   #$00
-   BMI   .if_end@1
-   ORA   __local_check__1
-   BEQ   .if_end@1
-   LDA   __local_check__fail_0
-   ORA   #$02
-   STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
-.if_end@1:
    LDA   #$7F
    STA   HARGS
    LDA   #$FF

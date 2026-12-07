@@ -487,7 +487,7 @@ f21:
    STA   __local_f21__0
    LDA   ga8+13
    SBC   #$00
-   STA   __local_f21__2
+   STA   ga8+13
    LDA   ga8+14
    SBC   #$00
    STA   ga8+14
@@ -496,9 +496,6 @@ f21:
 .carry_inc@1:
    LDA   __local_f21__0
    STA   ga8+12
-   LDA   __local_f21__2
-   STA   ga8+13
-   LDA   __local_f21__0
    AND   #$07
    CMP   #$01
    BEQ   .case@14
@@ -617,9 +614,9 @@ main:
    SUBROUTINE
 
    LDA   g4
-   STA   __zpabi_mix__v_0
+   STA   __zpabi_mix__v_1
    LDA   g4+1
-   LDA   __zpabi_mix__v_0
+   LDA   __zpabi_mix__v_1
    STA   g4
    LDY   #$00
    STY   g4+1

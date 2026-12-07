@@ -92,7 +92,7 @@ __local_test_auto__chr	EQU	$B3
 __local_test_exp_result_member__s2	EQU	$B5
 
 ; @zp-link-meta-begin
-; def accept_params params=__zpabi_accept_params__d_divided_0,__zpabi_accept_params__d_divided_1,__zpabi_accept_params__c_doubled_0,__zpabi_accept_params__c_doubled_1,__zpabi_accept_params__l_cast_0,__zpabi_accept_params__l_cast_1,__zpabi_accept_params__l_cast_2,__zpabi_accept_params__l_cast_3,__zpabi_accept_params__l_cast_4,__zpabi_accept_params__l_cast_5,__zpabi_accept_params__l_cast_6,__zpabi_accept_params__l_cast_7,__zpabi_accept_params__dereferenced_ptr_0,__zpabi_accept_params__dereferenced_ptr_1,__zpabi_accept_params__d_0,__zpabi_accept_params__d_1,__zpabi_accept_params__d_2,__zpabi_accept_params__d_3,__zpabi_accept_params__d_4,__zpabi_accept_params__d_5,__zpabi_accept_params__d_6,__zpabi_accept_params__d_7,__zpabi_accept_params__c_0,__zpabi_accept_params__c_1,__zpabi_accept_params__l_0,__zpabi_accept_params__l_1,__zpabi_accept_params__l_2,__zpabi_accept_params__l_3,__zpabi_accept_params__ptr_0,__zpabi_accept_params__ptr_1 locals=__local_accept_params__0,__local_accept_params__1,__local_accept_params__d_divided_1,__local_accept_params__d_divided_0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+; def accept_params params=__zpabi_accept_params__d_divided_0,__zpabi_accept_params__d_divided_1,__zpabi_accept_params__c_doubled_0,__zpabi_accept_params__c_doubled_1,__zpabi_accept_params__l_cast_0,__zpabi_accept_params__l_cast_1,__zpabi_accept_params__l_cast_2,__zpabi_accept_params__l_cast_3,__zpabi_accept_params__l_cast_4,__zpabi_accept_params__l_cast_5,__zpabi_accept_params__l_cast_6,__zpabi_accept_params__l_cast_7,__zpabi_accept_params__dereferenced_ptr_0,__zpabi_accept_params__dereferenced_ptr_1,__zpabi_accept_params__d_0,__zpabi_accept_params__d_1,__zpabi_accept_params__d_2,__zpabi_accept_params__d_3,__zpabi_accept_params__d_4,__zpabi_accept_params__d_5,__zpabi_accept_params__d_6,__zpabi_accept_params__d_7,__zpabi_accept_params__c_0,__zpabi_accept_params__c_1,__zpabi_accept_params__l_0,__zpabi_accept_params__l_1,__zpabi_accept_params__l_2,__zpabi_accept_params__l_3,__zpabi_accept_params__ptr_0,__zpabi_accept_params__ptr_1 locals= indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ; def get_double params= locals= indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def test_auto params= locals=__local_test_auto__0,__local_test_auto__1,__local_test_auto__2,__local_test_auto__3,__local_test_auto__autom_13,__local_test_auto__autom_14,__local_test_auto__autom_12,__local_test_auto__autom_11,__local_test_auto__autom_10,__local_test_auto__autom_9,__local_test_auto__4,__local_test_auto__5,__local_test_auto__autom_8,__local_test_auto__autom_7,__local_test_auto__autom_6,__local_test_auto__autom_5,__local_test_auto__autom_4,__local_test_auto__autom_3,__local_test_auto__autom_2,__local_test_auto__autom_1,__local_test_auto__autom_0,__local_test_auto__chr,__local_test_auto__7,__local_test_auto__8 indirect=false in_cycle=false
@@ -154,47 +154,6 @@ get_double:
 accept_params:
    SUBROUTINE
 
-   LDA   __zpabi_accept_params__d_7
-   CMP   #$C2
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__d_6
-   CMP   #$7A
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__d_5
-   CMP   #$DA
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__d_4
-   CMP   #$94
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__d_3
-   CMP   #$A1
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__d_2
-   CMP   #$FD
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__d_1
-   CMP   #$30
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__d_0
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__c_1
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__c_0
-   CMP   #$7F
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__l_3
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__l_2
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__l_1
-   BNE   .accept_params@jthread@6
-   LDA   __zpabi_accept_params__l_0
-   CMP   #$3A
-   BNE   .accept_params@jthread@6
-   LDY   #$00
-   LDA   (__zpabi_accept_params__ptr_0),Y
-   CMP   #$64
-.accept_params@jthread@6:
    JMP   accept_params@tail1
 
 accept_params@tail1:

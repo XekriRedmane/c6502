@@ -28,19 +28,18 @@ __zpabi_mix__v_3	EQU	$89
 __local_main__0	EQU	$8A
 __local_main__1	EQU	$8B
 __local_f10__2	EQU	$8C
-__local_main__2	EQU	$8C
-__local_main__l31	EQU	$8E
-__local_main__l30	EQU	$8F
-__local_f17__2	EQU	$92
-__local_f22__p23	EQU	$92
-__local_f17__3	EQU	$93
-__local_f17__pp18	EQU	$94
-__local_f17__4	EQU	$95
-__local_f17__7	EQU	$98
-__local_mix__0	EQU	$9A
-__local_mix__1	EQU	$9B
-__local_mix__2	EQU	$9C
-__local_mix__3	EQU	$9D
+__local_main__l31	EQU	$8D
+__local_main__l30	EQU	$8E
+__local_f17__2	EQU	$91
+__local_f22__p23	EQU	$91
+__local_f17__3	EQU	$92
+__local_f17__pp18	EQU	$93
+__local_f17__4	EQU	$94
+__local_f17__7	EQU	$97
+__local_mix__0	EQU	$99
+__local_mix__1	EQU	$9A
+__local_mix__2	EQU	$9B
+__local_mix__3	EQU	$9C
 
 ; @zp-link-meta-begin
 ; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__p11_2,__zpabi_f10__p11_3,__zpabi_f10__p12_0,__zpabi_f10__p12_1 locals=__local_f10__0,__local_f10__1,__local_f10__2 indirect=false in_cycle=false changes=__zpabi_f10__p12_1
@@ -49,7 +48,7 @@ __local_mix__3	EQU	$9D
 ; def fin0 params= locals=__local_fin0__0 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__l31,__local_main__l30 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__l31,__local_main__l30 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f10 -> mix
 ; call f17 -> mix
@@ -485,9 +484,7 @@ main:
    LDA   gs7+1
    JSR   f22
    LDA   __local_main__l30
-   BNE   .lb_skip@0
-   JMP   .if_end@6
-.lb_skip@0:
+   BEQ   .if_end@6
    LDA   g2
    INC   g2
    ORA   g4
@@ -498,22 +495,6 @@ main:
    BEQ   .case@9
    BNE   .default@10
 .case@8:
-   LDY   #$00
-   LDA   (gp8),Y
-   STA   __local_main__0
-   LDA   #$00
-   CMP   #$01
-   BNE   .cmp_true@26
-   CMP   #$00
-   BNE   .cmp_true@26
-   LDA   __local_main__0
-   BNE   .cmp_true@26
-   LDA   #$00
-   BEQ   .cmp_end@27
-.cmp_true@26:
-   LDA   #$01
-.cmp_end@27:
-   STA   __local_main__2
    LDA   g4
    ASL
    ASL
@@ -522,14 +503,14 @@ main:
    ASL
    STA   __local_main__1
    STA   g4
-   BMI   .sx_neg@29
+   BMI   .sx_neg@22
    LDA   #$00
-   BEQ   .sx_done@30
-.sx_neg@29:
+   BEQ   .sx_done@23
+.sx_neg@22:
    LDA   #$FF
-.sx_done@30:
+.sx_done@23:
    STA   __local_main__0
-   LDA   __local_main__2
+   LDA   #$01
    CLC
    ADC   __local_main__1
    STA   __local_main__1

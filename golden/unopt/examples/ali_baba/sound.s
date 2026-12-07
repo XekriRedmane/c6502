@@ -423,24 +423,14 @@ tune_player:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$02
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@0:
-   BCC   .mul_skip@1
-   CLC
-   ADC   #$02
-.mul_skip@1:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@0
+   JSR   umul8x8
    LDY   #$04
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$05
@@ -461,12 +451,12 @@ tune_player:
    DEY
    LDA   (FP),Y
    CMP   #$03
-   BEQ   .cmp_true@2
+   BEQ   .cmp_true@0
    LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   JMP   .cmp_end@1
+.cmp_true@0:
    LDA   #$01
-.cmp_end@3:
+.cmp_end@1:
    LDY   #$0A
    STA   (FP),Y
    LDA   #$00
@@ -487,12 +477,12 @@ tune_player:
    DEY
    LDA   (FP),Y
    CMP   #$01
-   BEQ   .cmp_true@4
+   BEQ   .cmp_true@2
    LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
+   JMP   .cmp_end@3
+.cmp_true@2:
    LDA   #$01
-.cmp_end@5:
+.cmp_end@3:
    LDY   #$0F
    STA   (FP),Y
    LDA   #$00
@@ -536,12 +526,12 @@ tune_player:
    DEY
    LDA   (FP),Y
    CMP   #$02
-   BEQ   .cmp_true@6
+   BEQ   .cmp_true@4
    LDA   #$00
-   JMP   .cmp_end@7
-.cmp_true@6:
+   JMP   .cmp_end@5
+.cmp_true@4:
    LDA   #$01
-.cmp_end@7:
+.cmp_end@5:
    LDY   #$17
    STA   (FP),Y
    LDA   #$00
@@ -637,9 +627,9 @@ tune_player:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@8
+   BVC   .cmp_novf@6
    EOR   #$80
-.cmp_novf@8:
+.cmp_novf@6:
    ASL
    LDA   #$00
    ROL
@@ -743,13 +733,13 @@ tune_player:
    BNE   .thread@0
    LDA   TUNE_ACTION_VEC
    CMP   PLAY_LOW_TONE_ADDR
-   BEQ   .cmp_true@9
+   BEQ   .cmp_true@7
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@10
-.cmp_true@9:
+   JMP   .cmp_end@8
+.cmp_true@7:
    LDA   #$01
-.cmp_end@10:
+.cmp_end@8:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -824,12 +814,12 @@ tune_player:
    DEY
    LDA   (FP),Y
    CMP   #$1F
-   BEQ   .cmp_true@12
+   BEQ   .cmp_true@10
    LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   JMP   .cmp_end@11
+.cmp_true@10:
    LDA   #$01
-.cmp_end@13:
+.cmp_end@11:
    LDY   #$40
    STA   (FP),Y
    LDA   #$00
@@ -845,12 +835,12 @@ tune_player:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$20
-   BEQ   .cmp_true@14
+   BEQ   .cmp_true@12
    LDA   #$00
-   JMP   .cmp_end@15
-.cmp_true@14:
+   JMP   .cmp_end@13
+.cmp_true@12:
    LDA   #$01
-.cmp_end@15:
+.cmp_end@13:
    LDY   #$42
    STA   (FP),Y
    LDA   #$00
@@ -866,12 +856,12 @@ tune_player:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$21
-   BEQ   .cmp_true@16
+   BEQ   .cmp_true@14
    LDA   #$00
-   JMP   .cmp_end@17
-.cmp_true@16:
+   JMP   .cmp_end@15
+.cmp_true@14:
    LDA   #$01
-.cmp_end@17:
+.cmp_end@15:
    LDY   #$44
    STA   (FP),Y
    LDA   #$00
@@ -887,12 +877,12 @@ tune_player:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$22
-   BEQ   .cmp_true@18
+   BEQ   .cmp_true@16
    LDA   #$00
-   JMP   .cmp_end@19
-.cmp_true@18:
+   JMP   .cmp_end@17
+.cmp_true@16:
    LDA   #$01
-.cmp_end@19:
+.cmp_end@17:
    LDY   #$46
    STA   (FP),Y
    LDA   #$00
@@ -908,12 +898,12 @@ tune_player:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$23
-   BEQ   .cmp_true@20
+   BEQ   .cmp_true@18
    LDA   #$00
-   JMP   .cmp_end@21
-.cmp_true@20:
+   JMP   .cmp_end@19
+.cmp_true@18:
    LDA   #$01
-.cmp_end@21:
+.cmp_end@19:
    LDY   #$48
    STA   (FP),Y
    LDA   #$00
@@ -929,12 +919,12 @@ tune_player:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$24
-   BEQ   .cmp_true@22
+   BEQ   .cmp_true@20
    LDA   #$00
-   JMP   .cmp_end@23
-.cmp_true@22:
+   JMP   .cmp_end@21
+.cmp_true@20:
    LDA   #$01
-.cmp_end@23:
+.cmp_end@21:
    LDY   #$4A
    STA   (FP),Y
    LDA   #$00
@@ -950,12 +940,12 @@ tune_player:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$25
-   BEQ   .cmp_true@24
+   BEQ   .cmp_true@22
    LDA   #$00
-   JMP   .cmp_end@25
-.cmp_true@24:
+   JMP   .cmp_end@23
+.cmp_true@22:
    LDA   #$01
-.cmp_end@25:
+.cmp_end@23:
    LDY   #$4C
    STA   (FP),Y
    LDA   #$00
@@ -971,12 +961,12 @@ tune_player:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$26
-   BEQ   .cmp_true@26
+   BEQ   .cmp_true@24
    LDA   #$00
-   JMP   .cmp_end@27
-.cmp_true@26:
+   JMP   .cmp_end@25
+.cmp_true@24:
    LDA   #$01
-.cmp_end@27:
+.cmp_end@25:
    LDY   #$4E
    STA   (FP),Y
    LDA   #$00
@@ -1113,9 +1103,9 @@ tune_player:
    LDA   (FP),Y
    LDY   #$5B
    SBC   (FP),Y
-   BVC   .cmp_novf@28
+   BVC   .cmp_novf@26
    EOR   #$80
-.cmp_novf@28:
+.cmp_novf@26:
    ASL
    LDA   #$00
    ROL

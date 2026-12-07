@@ -571,27 +571,19 @@ f1:
    STA   (FP),Y
 
    LDA   g1
-   STA   $82
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@10:
-   BCC   .mul_skip@11
-   CLC
-.mul_skip@11:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@10
-   STA   $81
-   LDA   HARGS
+   STA   $C0
    STA   $80
-   LDA   $82
+   LDY   #$00
+   STY   HARGS
+   JSR   umul8x8
+   STA   $81
+   LDA   HARGS+1
+   STA   $80
+   LDA   $C0
    SEC
    SBC   $80
    STA   $C1
-   LDA   #$00
+   TYA
    SBC   $81
    STA   $C0
    JSR   f5
@@ -714,12 +706,12 @@ f0:
    SUBROUTINE
 
    LDA   g0
-   BMI   .sx_neg@12
+   BMI   .sx_neg@10
    LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
+   BEQ   .sx_done@11
+.sx_neg@10:
    LDA   #$FF
-.sx_done@13:
+.sx_done@11:
    STA   __local_f0__2
    LDA   g1
    ORA   g0
@@ -729,9 +721,9 @@ f0:
    LDA   __local_f0__2
    ADC   __local_f0__2
    ORA   __local_f0__1
-   BEQ   .cmp_end@14
+   BEQ   .cmp_end@12
    LDA   #$01
-.cmp_end@14:
+.cmp_end@12:
    STA   __local_f0__0
    JSR   inline_str_ret
    LDA   __local_f0__0
@@ -747,12 +739,12 @@ main:
    ROL
    STA   __local_main__8
    LDA   g0+1
-   BMI   .sx_neg@15
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@16:
+.sx_done@14:
    STA   __local_main__2
    LDA   g0
    EOR   g1

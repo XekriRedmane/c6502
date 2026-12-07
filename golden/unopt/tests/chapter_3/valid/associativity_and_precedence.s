@@ -25,23 +25,13 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$05
+   LDA   #$04
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@0:
-   BCC   .mul_skip@1
-   CLC
-   ADC   #$04
-.mul_skip@1:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@0
+   LDA   #$05
+   JSR   umul8x8
    LDY   #$02
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    STA   HARGS

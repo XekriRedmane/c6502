@@ -1,7 +1,7 @@
 // The lowerings that value_range, narrow_byte_range, and strength
 // reduction's rule for a nonnegative signed dividend lead to in
-// tac_to_asm (`inline_byte_divide`, `shift_loop`,
-// `inline_byte_product`, and the pairing of a divide with a remainder).
+// tac_to_asm (`inline_byte_divide`, `shift_loop`, the call of
+// `umul8x8`, and the pairing of a divide with a remainder).
 #include <string>
 #include <string_view>
 
@@ -81,16 +81,16 @@ TEST_CASE("narrow_byte_range: a shift of a promoted byte is logical") {
                                             true),
                              "f");
   CHECK(suite::count(b, "LSR\n") == 5);
-  CHECK_FALSE(suite::contains(b, "JSR"));
-  CHECK_FALSE(suite::contains(b, "mul16"));
+  CHECK(suite::count(b, "JSR") == 1);
+  CHECK(suite::contains(b, "JSR   umul8x8"));
 }
 
-TEST_CASE("narrow_byte_range: a product of two bytes is inline") {
+TEST_CASE("narrow_byte_range: a product of two bytes calls umul8x8") {
   const std::string b = body(suite::codegen("#include <stdint.h>\n"
                                             "uint16_t f(uint8_t a, uint8_t b) { return a * b; }\n",
                                             true),
                              "f");
-  CHECK(suite::contains(b, "ROR   HARGS"));
+  CHECK(suite::contains(b, "JSR   umul8x8"));
   CHECK_FALSE(suite::contains(b, "mul16"));
 }
 

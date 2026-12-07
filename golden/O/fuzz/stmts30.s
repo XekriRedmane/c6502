@@ -53,7 +53,7 @@ __local_mix__2	EQU	$9E
 __local_mix__3	EQU	$9F
 
 ; @zp-link-meta-begin
-; def f15 params=__zpabi_f15__pp16_0,__zpabi_f15__pp16_1 locals=__local_f15__l17,__local_f15__0,__local_f15__1,__local_f15__2,__local_f15__3,__local_f15__4,__local_f15__5,__local_f15__6,__local_f15__i20,__local_f15__pp16,__local_f15__7 indirect=false in_cycle=false param_regs=A,X nz=true
+; def f15 params=__zpabi_f15__pp16_0,__zpabi_f15__pp16_1 locals=__local_f15__l17,__local_f15__0,__local_f15__1,__local_f15__2,__local_f15__3,__local_f15__4,__local_f15__5,__local_f15__6,__local_f15__i20,__local_f15__pp16,__local_f15__7,__local_f15__8,__local_f15__9 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def f8 params= locals=__local_f8__0,__local_f8__1,__local_f8__2,__local_f8__3,__local_f8__w14 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
@@ -385,12 +385,12 @@ f15:
    CMP   #$03
    BEQ   .case@14
    BNE   .switch@2_break
-.shift_loop@25:
+.shift_loop@23:
    LDA   ga6+3
    ASL
    ROR   ga6+3
    DEX
-   BNE   .shift_loop@25
+   BNE   .shift_loop@23
 .default@13:
 .case@14:
 .switch@2_break:
@@ -499,21 +499,10 @@ f15:
    STA   __local_f15__1
    LDA   __local_f15__i20
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@23:
-   BCC   .mul_skip@24
-   CLC
-   ADC   __local_f15__i20
-.mul_skip@24:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@23
+   JSR   umul8x8
    STA   __local_f15__0
    LDA   __local_f15__2
-   ORA   HARGS
+   ORA   HARGS+1
    STA   @8.s19
    LDA   __local_f15__1
    ORA   __local_f15__0
@@ -581,12 +570,12 @@ main:
    SBC   #$03
    STA   __local_main__15
    STA   ga6,X
-   BMI   .sx_neg@31
+   BMI   .sx_neg@29
    LDA   #$00
-   BEQ   .sx_done@32
-.sx_neg@31:
+   BEQ   .sx_done@30
+.sx_neg@29:
    LDA   #$FF
-.sx_done@32:
+.sx_done@30:
    STA   __local_main__14
    STA   __local_main__13
    STA   __local_main__12

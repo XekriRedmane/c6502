@@ -4002,24 +4002,14 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$07
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@121:
-   BCC   .mul_skip@122
-   CLC
-   ADC   #$07
-.mul_skip@122:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@121
+   JSR   umul8x8
    LDY   #$43
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$44
@@ -4256,12 +4246,12 @@ f0:
    INY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@123
+   BMI   .sx_neg@121
    LDA   #$00
-   JMP   .sx_done@124
-.sx_neg@123:
+   JMP   .sx_done@122
+.sx_neg@121:
    LDA   #$FF
-.sx_done@124:
+.sx_done@122:
    INY
    STA   (FP),Y
    LDY   #$13
@@ -4433,12 +4423,12 @@ main:
    LDY   #$05
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@125
+   BMI   .sx_neg@123
    LDA   #$00
-   JMP   .sx_done@126
-.sx_neg@125:
+   JMP   .sx_done@124
+.sx_neg@123:
    LDA   #$FF
-.sx_done@126:
+.sx_done@124:
    INY
    STA   (FP),Y
    INY

@@ -350,24 +350,12 @@ main:
    JSR   main@run1
    STA   __local_main__0
    LDA   gs5+3
-   STA   __local_main__l16
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@6:
-   BCC   .mul_skip@7
-   CLC
-   ADC   __local_main__l16
-.mul_skip@7:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@6
+   JSR   umul8x8
    STA   __local_main__1
    LDA   __local_main__0
    SEC
-   SBC   HARGS
+   SBC   HARGS+1
    STA   __local_main__0
    LDA   #$00
    SBC   __local_main__1
@@ -376,12 +364,12 @@ main:
    LDA   __local_main__0
    STA   g1
    LDA   __local_main__l16
-   BMI   .sx_neg@8
+   BMI   .sx_neg@6
    LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
+   BEQ   .sx_done@7
+.sx_neg@6:
    LDA   #$FF
-.sx_done@9:
+.sx_done@7:
    STA   g1+2
    STA   g1+3
    JMP   .loop@7_continue

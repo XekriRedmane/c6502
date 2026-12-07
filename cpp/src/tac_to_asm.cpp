@@ -182,10 +182,9 @@
 // the count in X, and a signed right shift of a value whose top byte is
 // zero is logical. An unsigned 1-byte `/` or `%` by a constant from 1 to
 // 255 is a loop of subtractions with the quotient in X and the remainder
-// in A, and a 16-bit `*` of two values with one significant byte is an
-// 8-by-8 shift-and-add loop. An `IndexedLoad` or `IndexedSymbolStore`
-// with a constant index needs no X, since it reads or writes `name+k`
-// with absolute addressing.
+// in A. An `IndexedLoad` or `IndexedSymbolStore` with a constant index
+// needs no X, since it reads or writes `name+k` with absolute
+// addressing.
 //
 // The comparisons are lowered inline too.
 //
@@ -912,13 +911,6 @@ ir::Program Translator::translate_program(const tac::Program& prog) {
   // alone decides the cell size at emission.
   ir::Program out;
   passes::NameSet emitted;
-  int byte_products = 0;
-  for (const auto& tl : prog.top_level) {
-    if (const auto* fn = as<tac::Function>(tl)) {
-      byte_products += count_byte_products(*fn);
-    }
-  }
-  call_byte_products = byte_products >= 2;
   for (const auto& tl : prog.top_level) {
     const auto* sv = as<tac::StaticVariable>(tl);
     if (sv == nullptr) {

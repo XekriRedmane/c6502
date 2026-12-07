@@ -27,21 +27,10 @@ main:
 
    LDA   #$02
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@0:
-   BCC   .mul_skip@1
-   CLC
-   ADC   #$02
-.mul_skip@1:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@0
+   JSR   umul8x8
    LDY   #$02
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDA   #$04
@@ -53,8 +42,8 @@ main:
    LDY   #$01
    LDA   (FP),Y
    TAX
-   BEQ   .shift_done@3
-.shift_loop@2:
+   BEQ   .shift_done@1
+.shift_loop@0:
    LDY   #$03
    LDA   (FP),Y
    ASL
@@ -64,8 +53,8 @@ main:
    ROL
    STA   (FP),Y
    DEX
-   BNE   .shift_loop@2
-.shift_done@3:
+   BNE   .shift_loop@0
+.shift_done@1:
    LDA   #$01
    CLC
    ADC   #$02
@@ -84,8 +73,8 @@ main:
    LDY   #$05
    LDA   (FP),Y
    TAX
-   BEQ   .shift_done@5
-.shift_loop@4:
+   BEQ   .shift_done@3
+.shift_loop@2:
    LDY   #$08
    LDA   (FP),Y
    ASL
@@ -97,8 +86,8 @@ main:
    ROR
    STA   (FP),Y
    DEX
-   BNE   .shift_loop@4
-.shift_done@5:
+   BNE   .shift_loop@2
+.shift_done@3:
    LDY   #$03
    LDA   (FP),Y
    CLC

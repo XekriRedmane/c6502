@@ -1948,25 +1948,15 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$54
    LDA   (FP),Y
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@23:
-   BCC   .mul_skip@24
-   CLC
-   LDY   #$54
-   ADC   (FP),Y
-.mul_skip@24:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@23
+   LDY   #$5B
+   LDA   (FP),Y
+   JSR   umul8x8
    LDY   #$5E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$4D
@@ -1991,12 +1981,12 @@ main:
    LDY   #$62
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@25
+   BMI   .sx_neg@23
    LDA   #$00
-   JMP   .sx_done@26
-.sx_neg@25:
+   JMP   .sx_done@24
+.sx_neg@23:
    LDA   #$FF
-.sx_done@26:
+.sx_done@24:
    INY
    STA   (FP),Y
    INY
@@ -2139,12 +2129,12 @@ main:
    LDY   #$7D
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@27
+   BMI   .sx_neg@25
    LDA   #$00
-   JMP   .sx_done@28
-.sx_neg@27:
+   JMP   .sx_done@26
+.sx_neg@25:
    LDA   #$FF
-.sx_done@28:
+.sx_done@26:
    INY
    STA   (FP),Y
    INY

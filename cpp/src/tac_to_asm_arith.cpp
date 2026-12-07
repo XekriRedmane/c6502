@@ -644,59 +644,6 @@ Instrs inline_byte_divide(const ir::Type_operand& src_op, asdl::Int divisor,
   return out;
 }
 
-// Returns the 16-bit product of two bytes (the low bytes of `a_op` and
-// `b_op`), by shifting and adding, where it called `mul16`:
-//
-//         LDA b
-//         STA HARGS       ; the multiplier, and then the low byte
-//         LDA #0          ; the high byte
-//         LDX #8
-//         LSR HARGS
-//     loop:
-//         BCC skip
-//         CLC
-//         ADC a
-//     skip:
-//         ROR A
-//         ROR HARGS
-//         DEX
-//         BNE loop
-//         STA dst+1
-//         LDA HARGS
-//         STA dst
-//
-// Each pass adds `a` to the high byte when the multiplier's low bit is
-// set, then shifts the high byte and the multiplier right together, so
-// the product's low bits fill the multiplier's byte from the top. The
-// multiplier is in HARGS, whose byte is in zero page under every layout,
-// because a soft-stack byte can't be rotated without going through A,
-// which holds the high byte. It's 27 bytes with the stores against about
-// the same for `mul16` and its four HARGS bytes, and the simulator
-// counts about 170 cycles for 200 times 255 against about 580 for
-// `mul16`'s sixteen 16-bit steps, each with the call of the function.
-Instrs inline_byte_product(const ir::Type_operand& a_op, const ir::Type_operand& b_op,
-                           const ir::Type_operand& dst_op, const std::string& loop,
-                           const std::string& skip) {
-  const ir::Type_operand work = hargs(0);
-  return {ir::Mov{.src = byte_at(b_op, 0), .dst = reg_a()},
-          ir::Mov{.src = reg_a(), .dst = work},
-          ir::Mov{.src = imm(0), .dst = reg_a()},
-          ir::Mov{.src = imm(8), .dst = reg_x()},
-          ir::LogicalShiftRight{.dst = work},
-          ir::Label{.name = loop},
-          ir::Branch{.cond = ir::CC{}, .target = skip},
-          ir::ClearCarry{},
-          ir::Add{.src = byte_at(a_op, 0), .dst = reg_a()},
-          ir::Label{.name = skip},
-          ir::RotateRight{.dst = reg_a()},
-          ir::RotateRight{.dst = work},
-          ir::Dec{.dst = reg_x()},
-          ir::Branch{.cond = ir::NE{}, .target = loop},
-          ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 1)},
-          ir::Mov{.src = work, .dst = reg_a()},
-          ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 0)}};
-}
-
 // --- The queries of the rotations and pairs ---
 
 const std::vector<const tac::Type_instruction*>& defs_of(const Translator& t,
@@ -1355,20 +1302,6 @@ Instrs Translator::translate_divmod_pair(const tac::Type_val& src1, const tac::T
   return out;
 }
 
-int Translator::count_byte_products(const tac::Function& fn) {
-  const auto size_of_fn = [this](const tac::Type_val& v) { return size_of(v); };
-  const auto unsigned_fn = [this](const tac::Type_val& v) { return is_unsigned_val(v); };
-  significant = passes::significant_bytes(fn, symbols, size_of_fn, unsigned_fn);
-  int n = 0;
-  for (const auto& instr : fn.instructions) {
-    const auto* b = as<tac::Binary>(instr);
-    if (b != nullptr && isa<tac::Multiply>(b->op) && byte_product(*this, b->src1, b->src2)) {
-      ++n;
-    }
-  }
-  return n;
-}
-
 // Lowers a TAC Binary into asm. The operand size decides the shape of
 // the sequence: one byte, or a sequence per byte with the carry threaded
 // where needed.
@@ -1463,22 +1396,17 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
         if (isa<tac::Constant>(src2)) {
           std::swap(a, b);
         }
-        if (call_byte_products) {
-          // `inline_byte_product` takes 21 bytes before its stores at
-          // each site, where the call takes 9 and `umul8x8` 20 once
-          // per program, so two products in a unit pay for the helper
-          // even when no other unit calls it.
-          return {ir::Mov{.src = byte_at(a, 0), .dst = reg_a()},
-                  ir::Mov{.src = reg_a(), .dst = hargs(0)},
-                  ir::Mov{.src = byte_at(b, 0), .dst = reg_a()},
-                  ir::Call{.name = "umul8x8", .reg_args = {"A"}, .preserves = {"Y"}},
-                  ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 1)},
-                  ir::Mov{.src = hargs(1), .dst = reg_a()},
-                  ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 0)}};
-        }
-        const std::string loop = make_label("mul_loop");
-        const std::string skip = make_label("mul_skip");
-        return inline_byte_product(a, b, dst_op, loop, skip);
+        // The call takes 9 bytes before its stores, and the helper's loop
+        // written inline would take 21, so the 20 bytes of `umul8x8`
+        // cost a program with one such product 8 bytes, and each further
+        // product saves 12.
+        return {ir::Mov{.src = byte_at(a, 0), .dst = reg_a()},
+                ir::Mov{.src = reg_a(), .dst = hargs(0)},
+                ir::Mov{.src = byte_at(b, 0), .dst = reg_a()},
+                ir::Call{.name = "umul8x8", .reg_args = {"A"}, .preserves = {"Y"}},
+                ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 1)},
+                ir::Mov{.src = hargs(1), .dst = reg_a()},
+                ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 0)}};
       }
       return translate_helper_call({{src1_op, size}, {src2_op, size}}, width_name("mul"),
                                    by_size(2, 4, 8, 16), size, dst_op);

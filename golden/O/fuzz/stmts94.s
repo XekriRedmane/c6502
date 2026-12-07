@@ -498,51 +498,16 @@ main:
    LDA   __local_main__l24
    SEC
    SBC   #$01
-   STA   __local_main__3
+   STA   __local_main__l24
    LDA   __local_main__l24+1
    SBC   #$00
-   STA   __local_main__2
+   STA   __local_main__l24+1
    LDA   __local_main__l24+2
    SBC   #$00
-   STA   __zpabi_mix__v_0
-   LDA   __local_main__l24+3
-   SBC   #$00
-   LDX   __local_main__3
-   STX   __local_main__l24
-   LDX   __local_main__2
-   STX   __local_main__l24+1
-   LDX   __zpabi_mix__v_0
-   STX   __local_main__l24+2
-   STA   __local_main__l24+3
-   LDA   __local_main__3
-   AND   #$07
-   CMP   #$01
-   BEQ   .switch@1_break
-   CMP   #$04
-   BEQ   .case@3
-   CMP   #$05
-   BEQ   .case@4
-   CMP   #$07
-   BEQ   .case@5
-   BNE   .switch@1_break
-.case@3:
-   LDA   g2
-   ORA   g2+1
-   ORA   g2+2
-   ORA   g2+3
-   ORA   g2+4
-   ORA   g2+5
-   ORA   g2+6
-   ORA   g2+7
-   BNE   .switch@1_break
-   LDA   ga6+8
-   ORA   ga6+9
-   ORA   ga6+10
-   ORA   ga6+11
-   BEQ   .switch@1_break
-.case@4:
-.case@5:
-.switch@1_break:
+   STA   __local_main__l24+2
+   BCS   .carry_inc@3
+   DEC   __local_main__l24+3
+.carry_inc@3:
    JSR   fin0
    JSR   fin1
    JSR   fin2

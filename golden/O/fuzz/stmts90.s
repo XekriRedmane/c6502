@@ -300,6 +300,7 @@ f10:
    STA   __local_f10__0
    CPX   #$02
    BCC   .f10@rot@0
+.switch@2_break:
 .case@13:
 .case@14:
 .case@15:
@@ -330,7 +331,7 @@ f10:
    LDA   __local_f10__0
    ADC   __local_f10__1
    STA   ga6+3
-   JMP   .switch@0_break
+   JMP   .switch@2_break
 .case@4:
    LDA   g2
    INC   g2
@@ -356,7 +357,7 @@ f10:
 .switch@5_break:
    LDA   __local_f10__l15
    LDA   __local_f10__5
-   JMP   .switch@0_break
+   JMP   .switch@2_break
 
 f20:
    SUBROUTINE
@@ -680,10 +681,10 @@ main:
    ORA   __local_main__2
    ORA   __local_main__1
    ORA   __local_main__0
-   BNE   .vthread@0
+   BNE   .or_true@9
    LDA   z5
    LDA   z5+1
-.vthread@0:
+.or_true@9:
    JSR   fin0
    JSR   fin1
    JSR   fin2

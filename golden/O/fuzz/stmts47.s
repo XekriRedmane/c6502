@@ -291,27 +291,10 @@ f7:
    STA   z3
    DEC   gs6+3
    BEQ   .if_end@0
-   LDA   g1
-   BEQ   .cond_else@1
-   TAX
-   BPL   .cond_end@2
-   BMI   .cond_end@2
-.cond_else@1:
-   LDX   #$00
-.cond_end@2:
    ASL   @5.s13
    ROL   @5.s13+1
    ASL   @5.s13
    ROL   @5.s13+1
-   TXA
-   CLC
-   ADC   @5.s13
-   AND   #$07
-   BEQ   .case@1
-   CMP   #$02
-   BEQ   .case@2
-.case@1:
-.case@2:
    LDA   @5.s13
    STA   HARGS+2
    LDA   #$00
@@ -357,12 +340,12 @@ f7:
    STA   g2
    LDA   __local_f7__2
    STA   g2+1
-   BMI   .sx_neg@18
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@19:
+.sx_done@15:
    STA   __local_f7__1
    STA   __local_f7__0
    LDA   __local_f7__3
@@ -479,20 +462,20 @@ f22:
    ORA   __local_f22__l26+5
    ORA   __local_f22__l26+6
    ORA   __local_f22__l26+7
-   BEQ   .lnot_true@20
+   BEQ   .lnot_true@16
    LDA   #$00
-   BEQ   .lnot_end@21
-.lnot_true@20:
+   BEQ   .lnot_end@17
+.lnot_true@16:
    LDA   #$01
-.lnot_end@21:
+.lnot_end@17:
    STA   __local_f22__2
    LDA   z3
-   BMI   .sx_neg@22
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@23
-.sx_neg@22:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@23:
+.sx_done@19:
    STA   __zpabi_f7__p10_1
    STA   __zpabi_f7__p10_2
    STA   __zpabi_f7__p10_3
@@ -556,12 +539,12 @@ main:
    ROL
    STA   __local_main__1
    LDA   z3
-   BMI   .sx_neg@26
+   BMI   .sx_neg@22
    LDA   #$00
-   BEQ   .sx_done@27
-.sx_neg@26:
+   BEQ   .sx_done@23
+.sx_neg@22:
    LDA   #$FF
-.sx_done@27:
+.sx_done@23:
    STA   __zpabi_f22__p24_1
    LDA   z3
    STA   __zpabi_f22__p24_0

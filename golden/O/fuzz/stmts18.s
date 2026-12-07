@@ -763,10 +763,10 @@ main:
    BEQ   .case@14
    CMP   #$07
    BEQ   .case@15
+.loop@13_break:
 .case@14:
 .case@15:
 .default@16:
-.switch@11_break:
    JSR   fin0
    JSR   fin1
    JSR   fin2
@@ -781,7 +781,7 @@ main:
 .loop@13_start:
    LDA   __local_main__i38
    CMP   #$02
-   BCS   .switch@11_break
+   BCS   .loop@13_break
    LDA   g3
    EOR   z4
    STA   __local_main__3

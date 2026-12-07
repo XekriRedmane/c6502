@@ -558,22 +558,7 @@ f0:
    JSR   udivmod32
    LDA   HARGS+8
    AND   #$7F
-   STA   __local_f0__1
-   LDA   g1
-   BNE   .f0@jthread@0
-   LDA   g0
-   BEQ   .and_false@11
-.f0@jthread@0:
-   LDA   __local_f0__1
-   CLC
-   ADC   #$E8
-   STA   __local_f0__0
-   LDA   #$00
-   ADC   #$03
-   ORA   __local_f0__0
-   BNE   .and_end@12
-.and_false@11:
-.and_end@12:
+   STA   __local_f0__compound_literal
    LDA   #$00
    CMP   __zpabi_f0__p0_3
    BNE   .cmp_end@10
@@ -581,7 +566,7 @@ f0:
    BNE   .cmp_end@10
    CMP   __zpabi_f0__p0_1
    BNE   .cmp_end@10
-   LDA   __local_f0__1
+   LDA   __local_f0__compound_literal
    CMP   __zpabi_f0__p0_0
    BEQ   .cmp_true@9
    LDA   #$00

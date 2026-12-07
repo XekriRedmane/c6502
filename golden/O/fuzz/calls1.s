@@ -247,9 +247,7 @@ f0:
 
    STA   __local_f0__p0
    LDA   g0
-   BEQ   .vthread@0
    BMI   .sx_neg@8
-.vthread@0:
    LDA   #$00
    BEQ   .sx_done@9
 .sx_neg@8:

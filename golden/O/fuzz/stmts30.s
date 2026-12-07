@@ -17,9 +17,9 @@ __zpabi_mix__v_2	EQU	$82
 __local_f15__2	EQU	$83
 __zpabi_mix__v_3	EQU	$83
 __local_f15__3	EQU	$84
-__local_main__0	EQU	$84
+__local_main__l22	EQU	$84
 __local_f15__4	EQU	$85
-__local_main__l22	EQU	$85
+__local_main__0	EQU	$85
 __local_f15__5	EQU	$86
 __local_main__1	EQU	$86
 __local_f15__6	EQU	$87
@@ -58,7 +58,7 @@ __local_mix__3	EQU	$9F
 ; def fin0 params= locals=__local_fin0__0 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__l22,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17 indirect=false in_cycle=false
+; def main params= locals=__local_main__l22,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f8 -> mix
 ; call fin0 -> mix
@@ -667,8 +667,6 @@ main:
    SEC
    SBC   #$05
    STA   __local_main__l22
-   AND   #$07
-   CMP   #$02
    INX
    CPX   #$02
    BCC   .loop@16_start

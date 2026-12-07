@@ -503,24 +503,20 @@ main:
    JSR   f14
    LDA   __local_main__9
    AND   #$07
-   BEQ   .case@2
+   BEQ   .vthread@0
    CMP   #$01
    BEQ   .case@5
    CMP   #$06
    BEQ   .case@6
    JMP   .default@7
-.case@2:
-   LDA   z5
-   EOR   __local_main__9
-   AND   #$07
-   CMP   #$06
+.vthread@0:
    LDA   gs8+3
-   BMI   .sx_neg@30
+   BMI   .sx_neg@28
    LDA   #$00
-   BEQ   .sx_done@31
-.sx_neg@30:
+   BEQ   .sx_done@29
+.sx_neg@28:
    LDA   #$FF
-.sx_done@31:
+.sx_done@29:
    STA   HARGS+1
    LDA   gs8+3
    STA   HARGS

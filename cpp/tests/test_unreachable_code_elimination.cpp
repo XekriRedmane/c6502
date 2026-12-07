@@ -116,6 +116,43 @@ TEST_CASE("tac_eliminate_unreachable_code: test_unreachable_code_elimination.Tes
       "");
 }
 
+// The arms of an `&&` whose value went unread (golden/fuzz/exprs57.c).
+// Each dropped jump empties its block, which the jumps before it then
+// pass through.
+TEST_CASE("tac_eliminate_unreachable_code: a jump over blocks that hold only labels is dropped") {
+  c6502::testing::check_stage_case(
+      "tac_eliminate_unreachable_code",
+      "{\"args\": [], \"kwargs\": {\"symbols\": null, \"ssa_dsts\": null}}",
+      "Function(\"main\" true [] [\n"
+      "  JumpIfTrue(Var(\"a\") \"F\")\n"
+      "  JumpIfFalse(Var(\"b\") \"F\")\n"
+      "  Jump(\"E\")\n"
+      "  Label(\"F\")\n"
+      "  Label(\"E\")\n"
+      "  Ret(Constant(ConstInt(0)))\n"
+      "])\n",
+      "Function(\"main\" true [] [\n"
+      "  Ret(Constant(ConstInt(0)))\n"
+      "])\n",
+      "");
+}
+
+// Falling through would enter `E` from `F`, where the Phi takes 2.
+TEST_CASE("tac_eliminate_unreachable_code: a jump past the next block to a Phi stays") {
+  const char* fn =
+      "Function(\"main\" true [] [\n"
+      "  Label(\"S\")\n"
+      "  JumpIfTrue(Var(\"a\") \"E\")\n"
+      "  Label(\"F\")\n"
+      "  Label(\"E\")\n"
+      "  Phi(Var(\"x\") [PhiArg(\"S\" Constant(ConstInt(1))) PhiArg(\"F\" Constant(ConstInt(2)))])\n"
+      "  Ret(Var(\"x\"))\n"
+      "])\n";
+  c6502::testing::check_stage_case("tac_eliminate_unreachable_code",
+                                   "{\"args\": [], \"kwargs\": {\"symbols\": null, \"ssa_dsts\": null}}",
+                                   fn, fn, "");
+}
+
 TEST_CASE("tac_eliminate_unreachable_code: test_copy_folding.TestCopyFoldingEndToEnd.test_static_counter_collapses_to_inc_chain (call 1)") {
   c6502::testing::check_stage_case(
       "tac_eliminate_unreachable_code",

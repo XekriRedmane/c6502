@@ -641,15 +641,16 @@ f19:
    AND   #$07
    BEQ   .case@3
    CMP   #$02
-   BEQ   .switch@2_break
+   BEQ   .case@7
    CMP   #$05
    BEQ   .case@8
    CMP   #$07
    BEQ   .case@9
+.loop@4_break:
+.case@7:
 .case@8:
 .case@9:
 .default@10:
-.switch@2_break:
    LDA   gs9+1
    CMP   g1
    LDA   gs9+2
@@ -682,7 +683,7 @@ f19:
    ADC   #$01
    STA   __local_f19__1
    CPX   #$01
-   BCS   .switch@2_break
+   BCS   .loop@4_break
    LDX   #$03
 .f19@reroll@0:
    LDA   z7,X

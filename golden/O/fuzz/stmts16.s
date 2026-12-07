@@ -302,24 +302,21 @@ main:
 .if_end@3:
    LDY   #$00
    LDA   (gp7),Y
-   STA   __local_main__3
-   SEC
-   SBC   #$01
-   STA   __local_main__1
+   STA   __local_main__0
    INY
    LDA   (gp7),Y
-   SBC   #$00
-   STA   __local_main__0
-   LDA   __local_main__1
+   STA   __local_main__1
+   LDA   __local_main__0
+   BNE   .carry_inc@1
+   DEC   __local_main__1
+.carry_inc@1:
+   DEC   __local_main__0
+   LDA   __local_main__0
    DEY
    STA   (gp7),Y
-   LDA   __local_main__0
+   LDA   __local_main__1
    INY
    STA   (gp7),Y
-   LDA   __local_main__3
-   ORA   gs6+2
-   AND   #$07
-   CMP   #$03
    DEY
    LDA   (gp7),Y
    STA   __local_main__2
@@ -334,9 +331,9 @@ main:
    LDA   __local_main__2
    SEC
    SBC   __local_main__0
-   BCS   .carry_inc@1
+   BCS   .carry_inc@2
    DEC   __local_main__1
-.carry_inc@1:
+.carry_inc@2:
    ORA   __local_main__1
    BEQ   .if_else@5
    DEY
@@ -359,12 +356,12 @@ main:
    INY
    STA   (gp7),Y
    LDA   z3
-   BEQ   .lnot_true@10
+   BEQ   .lnot_true@8
    LDA   #$00
-   BEQ   .lnot_end@11
-.lnot_true@10:
+   BEQ   .lnot_end@9
+.lnot_true@8:
    LDA   #$01
-.lnot_end@11:
+.lnot_end@9:
    CLC
    ADC   __local_main__3
    STA   __zpabi_mix__v_0
@@ -389,12 +386,12 @@ main:
    ROL
    STA   __local_main__1
    LDA   gs6+1
-   BEQ   .lnot_true@12
+   BEQ   .lnot_true@10
    LDA   #$00
-   BEQ   .lnot_end@13
-.lnot_true@12:
+   BEQ   .lnot_end@11
+.lnot_true@10:
    LDA   #$01
-.lnot_end@13:
+.lnot_end@11:
    TAY
    LDA   __local_main__1
    LDX   #$00

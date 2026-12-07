@@ -970,22 +970,16 @@ main:
    STA   g2
    JMP   .if_end@2
 .if_else@3:
-   LDA   gs9+1
-   STA   __local_main__1
+   ASL   gs9+1
    LDA   gs9+2
-   ASL   __local_main__1
    ROL
-   ASL   __local_main__1
+   ASL   gs9+1
    ROL
-   ASL   __local_main__1
+   ASL   gs9+1
    ROL
-   ASL   __local_main__1
+   ASL   gs9+1
    ROL
    STA   gs9+2
-   LDA   __local_main__1
-   STA   gs9+1
-   AND   #$07
-   CMP   #$04
 .if_end@2:
    LDA   #$01
    STA   g3

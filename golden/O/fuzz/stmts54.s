@@ -586,8 +586,6 @@ main:
    LDA   __local_main__l21
    JSR   fin0@run0
    LDA   z5
-   AND   #$07
-   CMP   #$01
 .if_end@6:
 .if_end@5:
    JSR   fin0

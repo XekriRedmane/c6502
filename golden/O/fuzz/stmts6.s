@@ -12,11 +12,9 @@ __zpabi_f7__p9_0	EQU	$82
 __zpabi_mix__v_0	EQU	$82
 __zpabi_f7__p9_1	EQU	$83
 __zpabi_mix__v_1	EQU	$83
-__local_f7__0	EQU	$84
 __zpabi_mix__v_2	EQU	$84
 __zpabi_mix__v_3	EQU	$85
 __local_f14__0	EQU	$86
-__local_main__0	EQU	$86
 __local_f14__2	EQU	$88
 __local_f14__3	EQU	$89
 __local_main__l20	EQU	$8A
@@ -222,7 +220,7 @@ f7:
    DEC   g2
    AND   #$07
    CMP   #$01
-   BEQ   .switch@0_break
+   BEQ   .case@1
    CMP   #$06
    BNE   .default@6
    INC   gs6+1
@@ -235,22 +233,9 @@ f7:
 .inc_done@0:
    LDA   gs6+1
    STA   ga5+1
-   LDA   #$01
-   EOR   z3
-   CLC
-   ADC   #$FF
-   AND   #$07
-   CMP   #$07
+.case@1:
 .default@6:
-.switch@0_break:
-   LDA   ga5+2
-   STA   __local_f7__0
-   SEC
-   SBC   #$01
-   STA   ga5+2
-   LDA   __local_f7__0
-   AND   #$07
-   CMP   #$04
+   DEC   ga5+2
    LDA   g1
    AND   z3
    RTS
@@ -393,20 +378,10 @@ main:
    BNE   .switch@11_break
 .case@12:
    LDA   z4
-   STA   __local_main__0
    BNE   .carry_inc@1
    DEC   z4+1
 .carry_inc@1:
    DEC   z4
-   LDA   z3
-   ORA   __local_main__0
-   AND   #$07
-   CMP   #$03
-   BEQ   .switch@11_break
-   CMP   #$04
-   BEQ   .switch@11_break
-   CMP   #$06
-   BEQ   .switch@11_break
 .case@25:
 .case@26:
 .case@27:

@@ -464,15 +464,9 @@ main:
    JMP   .switch@1_break
 .case@3:
    LDA   g1
-   LDX   g1+1
-   LDX   g1+2
-   LDX   g1+3
-   AND   #$07
-   BEQ   .case@5
-   CMP   #$05
-   BEQ   .case@6
-.case@5:
-.case@6:
+   LDA   g1+1
+   LDA   g1+2
+   LDA   g1+3
 .case@9:
 .switch@1_break:
    JSR   fin0

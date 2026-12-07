@@ -277,14 +277,6 @@ f7:
    LDA   __local_f7__w13
    STA   __zpabi_mix__v_1
    JSR   mix
-   LDA   g1
-   AND   #$07
-   CMP   #$04
-   BEQ   .case@1
-   CMP   #$07
-   BEQ   .case@2
-.case@1:
-.case@2:
    LDA   #$00
    STA   __local_f7__w13
 .loop@4_start:

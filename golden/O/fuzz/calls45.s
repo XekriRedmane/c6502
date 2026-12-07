@@ -276,13 +276,6 @@ f4:
    LDA   SSP+1
    STA   FP+1
 
-   LDY   #$05
-   LDA   (FP),Y
-   BEQ   .and_false@1
-   LDA   g1
-   BNE   .and_end@2
-.and_false@1:
-.and_end@2:
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$06

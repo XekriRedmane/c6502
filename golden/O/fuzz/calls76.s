@@ -437,54 +437,6 @@ f2:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   g0
-   EOR   g0
-   STA   $86
-   LDA   g0+1
-   EOR   g0+1
-   STA   $85
-   LDA   g0+2
-   EOR   g0+2
-   STA   $84
-   LDA   g0+3
-   EOR   g0+3
-   STA   $83
-   LDA   g0+4
-   EOR   g0+4
-   STA   $82
-   LDA   g0+5
-   EOR   g0+5
-   STA   $81
-   LDA   g0+6
-   EOR   g0+6
-   STA   $80
-   LDA   $86
-   ORA   $85
-   ORA   $84
-   ORA   $83
-   ORA   $82
-   ORA   $81
-   ORA   $80
-   BEQ   .and_false@2
-   LDA   g1
-   AND   g1
-   STA   $83
-   LDA   g1+1
-   AND   g1+1
-   STA   $82
-   LDA   g1+2
-   AND   g1+2
-   STA   $81
-   LDA   g1+3
-   AND   g1+3
-   STA   $80
-   LDA   $83
-   ORA   $82
-   ORA   $81
-   ORA   $80
-   BNE   .and_end@3
-.and_false@2:
-.and_end@3:
    LDA   g1
    ORA   g1+1
    ORA   g1+2

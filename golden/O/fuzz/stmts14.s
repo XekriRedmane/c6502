@@ -225,15 +225,6 @@ f8:
    STA   __local_f8__4
    CPX   #$01
    BCS   .loop@0_break
-   LDA   ga4
-   AND   #$07
-   CMP   #$02
-   BEQ   .case@2
-   CMP   #$07
-   BEQ   .case@3
-.case@2:
-.case@3:
-   LDA   __local_f8__4
    AND   __local_f8__4
    AND   #$07
    BEQ   .switch@5_break
@@ -382,44 +373,6 @@ main:
    CMP   #$05
    BEQ   .case@18
    BNE   .default@19
-.case@13:
-   LDA   __local_main__l18
-   STA   __local_main__l18
-   LDA   (gp6),Y
-   STA   __local_main__1
-   BMI   .sx_neg@16
-   LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
-   LDA   #$FF
-.sx_done@17:
-   STA   __local_main__0
-   LDA   #$00
-   CMP   __local_main__0
-   BNE   .cmp_end@19
-   LDA   __local_main__l18
-   CMP   __local_main__1
-   BEQ   .cmp_true@18
-   LDA   #$00
-   BEQ   .cmp_end@19
-.cmp_true@18:
-   LDA   #$01
-.cmp_end@19:
-   AND   #$07
-   CMP   #$06
-.case@17:
-.case@18:
-.default@19:
-.switch@10_break:
-.if_end@0:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 .case@11:
    LDA   z3
    AND   #$1F
@@ -440,6 +393,21 @@ main:
    ORA   #$02
    JSR   fin0@run0
    JMP   .switch@10_break
+.case@13:
+   LDA   __local_main__l18
+.case@17:
+.case@18:
+.default@19:
+.switch@10_break:
+.if_end@0:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 
 acc:
    DS.B  2

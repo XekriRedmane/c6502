@@ -389,7 +389,7 @@ f12:
    CMP   #$02
    BEQ   .case@7
    CMP   #$04
-   BEQ   .switch@5_break
+   BEQ   .case@9
    CMP   #$06
    BEQ   .case@10
    BNE   .default@11
@@ -425,6 +425,7 @@ f12:
    INX
    CPX   #$03
    BCC   .loop@8_start
+.case@9:
 .case@10:
 .default@11:
 .switch@5_break:

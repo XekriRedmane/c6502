@@ -359,9 +359,6 @@ f14:
    LDA   #$00
    STA   __zpabi_mix__v_1
    JSR   mix
-   LDA   gs6+2
-   AND   #$07
-   CMP   #$04
 .switch@8_break:
    INC   __local_f14__w18
    LDA   __local_f14__w18

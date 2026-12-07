@@ -258,7 +258,6 @@ f16:
    CPX   #$02
    BCC   .f16@reach@0
 .loop@6_break:
-   LDA   z3
    INC   z3
    BNE   .inc_done@0
    INC   z3+1
@@ -267,9 +266,6 @@ f16:
    BNE   .inc_done@0
    INC   z3+3
 .inc_done@0:
-   AND   #$02
-   AND   #$07
-   CMP   #$05
    LDX   #$00
    LDA   #$02
    RTS

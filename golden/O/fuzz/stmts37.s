@@ -392,15 +392,6 @@ f13:
    EOR   #$5A
    STA   z5
    STA   gs8+5
-   STA   __local_f13__1
-   LDA   ga7
-   EOR   __local_f13__1
-   AND   #$07
-   BEQ   .case@4
-   CMP   #$07
-   BEQ   .case@6
-.case@4:
-.case@6:
    LDA   gs8+1
    LDX   gs8+2
    RTS
@@ -446,21 +437,21 @@ f18:
    LDA   gs8+5
    STA   __local_f18__l20
    LDX   #$04
-.shift_loop@24:
+.shift_loop@22:
    LDA   __local_f18__l20
    ASL
    ROR   __local_f18__l20
    DEX
-   BNE   .shift_loop@24
+   BNE   .shift_loop@22
    LDA   __local_f18__l20
    STA   gs8+5
    STA   __local_f18__0
-   BMI   .sx_neg@26
+   BMI   .sx_neg@24
    LDA   #$00
-   BEQ   .sx_done@27
-.sx_neg@26:
+   BEQ   .sx_done@25
+.sx_neg@24:
    LDA   #$FF
-.sx_done@27:
+.sx_done@25:
    STA   __local_f18__l20
    LDA   __local_f18__0
    CLC
@@ -469,22 +460,22 @@ f18:
    LDA   __local_f18__l20
    ADC   #$FF
    STA   gs8+2
+   BMI   .sx_neg@26
+   LDA   #$00
+   BEQ   .sx_done@27
+.sx_neg@26:
+   LDA   #$FF
+.sx_done@27:
+   STA   gs8+3
+   STA   gs8+4
+.switch@8_break:
+   LDA   g1+1
    BMI   .sx_neg@28
    LDA   #$00
    BEQ   .sx_done@29
 .sx_neg@28:
    LDA   #$FF
 .sx_done@29:
-   STA   gs8+3
-   STA   gs8+4
-.switch@8_break:
-   LDA   g1+1
-   BMI   .sx_neg@30
-   LDA   #$00
-   BEQ   .sx_done@31
-.sx_neg@30:
-   LDA   #$FF
-.sx_done@31:
    JSR   fin0@run2
    LDA   #$01
    STA   gs8+1
@@ -494,12 +485,12 @@ f18:
    STY   gs8+3
    STA   gs8+4
    LDA   g3
-   BMI   .sx_neg@32
+   BMI   .sx_neg@30
    TYA
-   JMP   .sx_done@33
-.sx_neg@32:
+   JMP   .sx_done@31
+.sx_neg@30:
    LDA   #$FF
-.sx_done@33:
+.sx_done@31:
    STA   __local_f18__l20
    LDA   g3
    CLC
@@ -516,9 +507,9 @@ f18:
    ROL
    STA   __local_f18__l20
    TYA
-   BPL   .sx_done@35
+   BPL   .sx_done@33
    LDA   #$FF
-.sx_done@35:
+.sx_done@33:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    LDA   __local_f18__l20
@@ -531,13 +522,13 @@ f18:
    LDA   @9.s23+1
    STA   __local_f18__0
    LDX   #$05
-.shift_loop@36:
+.shift_loop@34:
    LDA   __local_f18__0
    ASL
    ROR   __local_f18__0
    ROR   __local_f18__l20
    DEX
-   BNE   .shift_loop@36
+   BNE   .shift_loop@34
    LDA   __local_f18__l20
    STA   @9.s23
    STA   gs8+5
@@ -583,9 +574,9 @@ main:
    BEQ   .loop@15_break
    LDA   gs8+5
    STA   __local_main__i27
-   BMI   .sx_neg@38
+   BMI   .sx_neg@36
    LDA   #$00
-   BEQ   .sx_done@39
+   BEQ   .sx_done@37
 .case@24:
    LDA   z6
    CMP   #$80
@@ -608,9 +599,9 @@ main:
    TAX
    LDA   acc
    RTS
-.sx_neg@38:
+.sx_neg@36:
    LDA   #$FF
-.sx_done@39:
+.sx_done@37:
    STA   __local_main__0
    LDA   __local_main__i27
    AND   z4

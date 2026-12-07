@@ -98,17 +98,9 @@ f5:
 
    STA   __local_f5__pp
    STX   __local_f5__2
-   LDA   g1
-   BNE   .or_true@0
-   LDA   g0
-   ORA   g0+1
-   BNE   .f5@cthread@0
-   BEQ   .f5@ssa_block@8
-.or_true@0:
    LDA   g0
    ORA   g0+1
    BEQ   .f5@jthread@0
-.f5@cthread@0:
    LDA   g2
    ORA   g2+1
    ORA   g2+2

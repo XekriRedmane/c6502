@@ -302,16 +302,6 @@ f8:
    BNE   .inc_done@0
    INC   g2+3
 .inc_done@0:
-   LDA   g2
-   SEC
-   SBC   #$FF
-   AND   #$07
-   CMP   #$03
-   BEQ   .case@6
-   CMP   #$05
-   BEQ   .case@7
-.case@6:
-.case@7:
    LDX   #$00
    LDA   #$FF
    RTS
@@ -375,9 +365,9 @@ f13:
    STX   __local_f13__1
    SEC
    SBC   #$81
-   BCS   .carry_inc@1
+   BCS   .carry_inc@0
    DEC   __local_f13__1
-.carry_inc@1:
+.carry_inc@0:
    STA   __local_f13__l19
    LDA   __local_f13__1
    STA   __local_f13__8
@@ -433,13 +423,13 @@ f21:
    CLC
    ADC   #$81
    STA   gs5+1
-   BCC   .carry_inc@2
+   BCC   .carry_inc@1
    INC   gs5+2
-   BNE   .carry_inc@2
+   BNE   .carry_inc@1
    INC   gs5+3
-   BNE   .carry_inc@2
+   BNE   .carry_inc@1
    INC   gs5+4
-.carry_inc@2:
+.carry_inc@1:
 .case@17:
    LDA   #$10
    SEC
@@ -516,10 +506,7 @@ main:
    ASL
    ASL
    STA   ga4+1
-   CLC
-   ADC   #$FF
-   AND   #$07
-   BNE   .switch@20_break
+.if_end@9:
 .case@26:
 .case@27:
 .case@28:
@@ -583,7 +570,6 @@ main:
    BEQ   .case@27
    CMP   #$06
    BEQ   .case@28
-.lb_skip@0:
    JMP   .switch@20_break
 .case@21:
    LDA   gs5+5
@@ -628,7 +614,9 @@ main:
    ORA   __local_main__2
    ORA   __zpabi_mix__v_0
    ORA   __local_main__0
-   BEQ   .lb_skip@0
+   BNE   .lb_skip@1
+   JMP   .if_end@9
+.lb_skip@1:
    LDA   (gp6),Y
    STA   __local_main__0
    INY
@@ -687,9 +675,9 @@ main:
    JSR   f13
    STA   __zpabi_mix__v_0
    TXA
-   BPL   .lb_skip@1
+   BPL   .lb_skip@0
    JMP   .sx_neg@17
-.lb_skip@1:
+.lb_skip@0:
    LDA   #$00
    JMP   .sx_done@18
 

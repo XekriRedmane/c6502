@@ -18,30 +18,30 @@ __local_main__0	EQU	$86
 __local_main__1	EQU	$87
 __local_main__2	EQU	$88
 __local_main__3	EQU	$89
-__local_main__6	EQU	$8C
-__local_main__l22_1	EQU	$8D
-__local_main__l22_0	EQU	$8E
-__local_main__l21_3	EQU	$8F
-__local_main__l21_2	EQU	$90
-__local_main__l21_1	EQU	$91
-__local_main__l21_0	EQU	$92
-__local_f10__0	EQU	$94
-__local_f10__1	EQU	$95
-__local_f10__2	EQU	$96
-__local_f10__i16	EQU	$97
-__local_f10__3	EQU	$98
-__local_f10__l15	EQU	$99
-__local_mix__0	EQU	$9A
-__local_mix__1	EQU	$9B
-__local_mix__2	EQU	$9C
-__local_mix__3	EQU	$9D
+__local_main__4	EQU	$8A
+__local_main__l22_1	EQU	$8B
+__local_main__l22_0	EQU	$8C
+__local_main__l21_3	EQU	$8D
+__local_main__l21_2	EQU	$8E
+__local_main__l21_1	EQU	$8F
+__local_main__l21_0	EQU	$90
+__local_f10__0	EQU	$92
+__local_f10__1	EQU	$93
+__local_f10__2	EQU	$94
+__local_f10__i16	EQU	$95
+__local_f10__3	EQU	$96
+__local_f10__l15	EQU	$97
+__local_mix__0	EQU	$98
+__local_mix__1	EQU	$99
+__local_mix__2	EQU	$9A
+__local_mix__3	EQU	$9B
 
 ; @zp-link-meta-begin
 ; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__p12_0,__zpabi_f10__p12_1 locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__i16,__local_f10__3,__local_f10__l15 indirect=false in_cycle=false param_regs=A,X,, nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__l22_1,__local_main__l22_0,__local_main__l21_3,__local_main__l21_2,__local_main__l21_1,__local_main__l21_0,__local_main__l20 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__l22_1,__local_main__l22_0,__local_main__l21_3,__local_main__l21_2,__local_main__l21_1,__local_main__l21_0,__local_main__l20 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f10 -> mix
 ; call fin0 -> mix
@@ -329,7 +329,7 @@ main:
    TXA
    CLC
    ADC   #$01
-   STA   __local_main__6
+   STA   __local_main__4
    CPX   #$03
    BCC   .lb_skip@0
    JMP   .loop@8_break
@@ -357,20 +357,7 @@ main:
    LDA   __local_main__l21_1
    ORA   __local_main__0
    STA   gs7+4
-   LDY   #$02
-   LDA   (gp8),Y
-   LSR
-   DEY
-   LDA   (gp8),Y
-   ROR
-   DEY
-   LDA   (gp8),Y
-   ROR
-   LDA   #$00
-   ROR
-   AND   #$07
-   CMP   #$02
-   LDA   __local_main__6
+   LDA   __local_main__4
    BEQ   .if_end@5
    LDA   g2
    ASL
@@ -400,7 +387,7 @@ main:
    JSR   fin0@run3
 .if_end@5:
    LDA   __local_main__l21_0
-   EOR   __local_main__6
+   EOR   __local_main__4
    LDX   __local_main__l21_1
    STX   __local_main__2
    LDX   __local_main__l21_2
@@ -426,7 +413,7 @@ main:
    LDA   #$40
    JSR   f10
 .if_end@6:
-   LDX   __local_main__6
+   LDX   __local_main__4
    JMP   .loop@8_continue
 .loop@8_break:
    JSR   fin0

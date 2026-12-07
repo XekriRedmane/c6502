@@ -559,24 +559,29 @@ f18:
    BMI   .sx_neg@13
    LDA   #$00
    BEQ   .sx_done@14
+.sx_neg@13:
+   LDA   #$FF
+.sx_done@14:
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
+   STA   HARGS+23
+   LDA   __local_f18__1
+   STA   HARGS+16
+   LDA   __local_f18__0
+   STA   HARGS+17
+   RTS
 .if_end@6:
    LDX   #$00
    BEQ   .loop@2_continue
 .f18@rot@0:
-   EOR   (gp7),Y
-   AND   #$07
-   CMP   #$01
-   BEQ   .switch@3_break
-   CMP   #$03
-   BEQ   .switch@3_break
-   CMP   #$06
-.switch@3_break:
-   LDX   __local_f18__p19
+   TAX
 .loop@2_continue:
    TXA
    CLC
    ADC   #$01
-   STA   __local_f18__p19
    CPX   #$02
    BCC   .f18@rot@0
 .if_end@5:
@@ -591,20 +596,6 @@ f18:
    STY   HARGS+21
    STY   HARGS+22
    STA   HARGS+23
-   RTS
-.sx_neg@13:
-   LDA   #$FF
-.sx_done@14:
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
-   STA   HARGS+23
-   LDA   __local_f18__1
-   STA   HARGS+16
-   LDA   __local_f18__0
-   STA   HARGS+17
    RTS
 
 main:
@@ -693,7 +684,7 @@ main:
    CMP   #$02
    BEQ   .case@10
    CMP   #$04
-   BEQ   .switch@9_break
+   BEQ   .case@12
    CMP   #$07
    BEQ   .case@13
    BNE   .default@14
@@ -709,9 +700,9 @@ main:
    ADC   #$01
    CPX   #$03
    BCC   .main@rot@1
+.case@12:
 .case@13:
 .default@14:
-.switch@9_break:
    INC   __local_main__w29
    LDA   __local_main__w29
    CMP   #$04

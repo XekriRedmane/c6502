@@ -399,9 +399,7 @@ f17:
    BCS   .carry_inc@1
    DEC   z5+1
 .carry_inc@1:
-   EOR   g3
-   AND   #$07
-   CMP   #$01
+   LDA   g3
    LDA   gs7+1
    CMP   #$05
    BCS   .carry_inc@2
@@ -437,13 +435,13 @@ f17:
    CMP   ga6+17
    BNE   .thread@0
    CMP   ga6+16
-   BEQ   .cmp_true@21
+   BEQ   .cmp_true@19
 .thread@0:
    LDA   #$00
 .vthread@0:
    TAX
    RTS
-.cmp_true@21:
+.cmp_true@19:
    LDA   #$01
    RTS
 
@@ -505,16 +503,16 @@ main:
    STA   __local_main__0
    LDA   #$00
    CMP   #$01
-   BNE   .cmp_true@28
+   BNE   .cmp_true@26
    CMP   #$00
-   BNE   .cmp_true@28
+   BNE   .cmp_true@26
    LDA   __local_main__0
-   BNE   .cmp_true@28
+   BNE   .cmp_true@26
    LDA   #$00
-   BEQ   .cmp_end@29
-.cmp_true@28:
+   BEQ   .cmp_end@27
+.cmp_true@26:
    LDA   #$01
-.cmp_end@29:
+.cmp_end@27:
    STA   __local_main__2
    LDA   g4
    ASL
@@ -524,12 +522,12 @@ main:
    ASL
    STA   __local_main__1
    STA   g4
-   BMI   .sx_neg@31
+   BMI   .sx_neg@29
    LDA   #$00
-   BEQ   .sx_done@32
-.sx_neg@31:
+   BEQ   .sx_done@30
+.sx_neg@29:
    LDA   #$FF
-.sx_done@32:
+.sx_done@30:
    STA   __local_main__0
    LDA   __local_main__2
    CLC

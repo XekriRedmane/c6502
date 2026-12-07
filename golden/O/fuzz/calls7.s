@@ -842,14 +842,6 @@ f1:
    STA   __local_f1__7
    LDA   g0+1
    STA   __local_f1__6
-   LDA   __local_f1__l2_3
-   ORA   __local_f1__2
-   BEQ   .and_false@5
-   LDA   __local_f1__7
-   ORA   __local_f1__6
-   BNE   .and_end@6
-.and_false@5:
-.and_end@6:
    LDY   #$00
    LDA   (__local_f1__l2_2),Y
    CLC

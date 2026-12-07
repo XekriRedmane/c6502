@@ -248,31 +248,6 @@ f6@run2:
 main:
    SUBROUTINE
 
-   LDA   gs5+1
-   CMP   g2
-   LDA   gs5+2
-   SBC   g2+1
-   LDA   #$00
-   SBC   g2+2
-   LDA   #$00
-   SBC   g2+3
-   LDA   #$00
-   SBC   g2+4
-   LDA   #$00
-   SBC   g2+5
-   LDA   #$00
-   SBC   g2+6
-   LDA   #$00
-   SBC   g2+7
-   BVC   .cmp_novf@6
-   EOR   #$80
-.cmp_novf@6:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   AND   #$07
-   CMP   #$01
    LDA   gs5+3
    CLC
    SBC   #$01
@@ -283,9 +258,9 @@ main:
    STA   g2
    LDA   #$00
    STA   g2+1
-   BPL   .sx_done@8
+   BPL   .sx_done@7
    LDA   #$FF
-.sx_done@8:
+.sx_done@7:
    STA   g2+2
    STA   g2+3
    JSR   f6@run2
@@ -293,19 +268,19 @@ main:
    CMP   #$94
    LDA   ga4+1
    SBC   #$5B
-   BVC   .cmp_novf@9
+   BVC   .cmp_novf@8
    EOR   #$80
-.cmp_novf@9:
+.cmp_novf@8:
    ASL
    LDA   #$00
    ROL
    STA   gs5+1
-   BMI   .sx_neg@10
+   BMI   .sx_neg@9
    LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
+   BEQ   .sx_done@10
+.sx_neg@9:
    LDA   #$FF
-.sx_done@11:
+.sx_done@10:
    STA   gs5+2
    LDX   #$04
 .main@rot@0:

@@ -156,24 +156,6 @@ sfwd:
 f4:
    SUBROUTINE
 
-   LDA   __zpabi_f4__p2_0
-   ORA   __zpabi_f4__p2_1
-   ORA   __zpabi_f4__p2_2
-   ORA   __zpabi_f4__p2_3
-   BEQ   .and_false@0
-   TYA
-   BNE   .and_end@1
-.and_false@0:
-.and_end@1:
-   LDA   __zpabi_f4__p0_0
-   ORA   __zpabi_f4__p0_1
-   ORA   __zpabi_f4__p0_2
-   ORA   __zpabi_f4__p0_3
-   BNE   .or_true@2
-   LDA   __zpabi_f4__p2_0
-   BEQ   .or_end@3
-.or_true@2:
-.or_end@3:
    STY   HARGS+8
    LDA   #$00
    STA   HARGS+9

@@ -221,13 +221,6 @@ f3:
    LDA   #$00
    ROL
    STA   $C4
-   LDA   g0
-   BNE   .or_true@1
-   LDA   $C4
-   BEQ   .vthread@0
-.or_true@1:
-   LDA   $C4
-.vthread@0:
    CMP   g0
    LDA   #$00
    ROL

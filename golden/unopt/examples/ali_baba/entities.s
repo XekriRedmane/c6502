@@ -739,23 +739,13 @@ find_entity_at_pos:
    LDA   (FP),Y
    LDY   #$2E
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$03
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@8:
-   BCC   .mul_skip@9
-   CLC
-   ADC   #$03
-.mul_skip@9:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@8
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$30
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1F
@@ -861,12 +851,12 @@ get_entity_fontchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@10
+   BEQ   .cmp_true@8
    LDA   #$00
-   JMP   .cmp_end@11
-.cmp_true@10:
+   JMP   .cmp_end@9
+.cmp_true@8:
    LDA   #$01
-.cmp_end@11:
+.cmp_end@9:
    LDY   #$04
    STA   (FP),Y
    LDA   #$00
@@ -884,13 +874,13 @@ get_entity_fontchar:
    DEY
    LDA   (FP),Y
    CMP   ENTITY_NONE
-   BEQ   .cmp_true@12
+   BEQ   .cmp_true@10
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   JMP   .cmp_end@11
+.cmp_true@10:
    LDA   #$01
-.cmp_end@13:
+.cmp_end@11:
    LDY   #$06
    STA   (FP),Y
    LDA   #$00
@@ -951,15 +941,15 @@ get_entity_fontchar:
    LDY   #$11
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@15
+   BNE   .cmp_true@13
    LDA   #$00
-   JMP   .cmp_end@16
-.cmp_true@15:
+   JMP   .cmp_end@14
+.cmp_true@13:
    LDA   #$01
-.cmp_end@16:
+.cmp_end@14:
    LDY   #$12
    STA   (FP),Y
    LDA   #$00
@@ -1083,12 +1073,12 @@ get_entity_fontchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@18
+   BEQ   .cmp_true@16
    LDA   #$00
-   JMP   .cmp_end@19
-.cmp_true@18:
+   JMP   .cmp_end@17
+.cmp_true@16:
    LDA   #$01
-.cmp_end@19:
+.cmp_end@17:
    LDY   #$2A
    STA   (FP),Y
    LDA   #$00
@@ -1116,12 +1106,12 @@ get_entity_fontchar:
    DEY
    LDA   (FP),Y
    CMP   #$40
-   BEQ   .cmp_true@20
+   BEQ   .cmp_true@18
    LDA   #$00
-   JMP   .cmp_end@21
-.cmp_true@20:
+   JMP   .cmp_end@19
+.cmp_true@18:
    LDA   #$01
-.cmp_end@21:
+.cmp_end@19:
    LDY   #$2F
    STA   (FP),Y
    LDA   #$00
@@ -1149,12 +1139,12 @@ get_entity_fontchar:
    DEY
    LDA   (FP),Y
    CMP   #$80
-   BEQ   .cmp_true@22
+   BEQ   .cmp_true@20
    LDA   #$00
-   JMP   .cmp_end@23
-.cmp_true@22:
+   JMP   .cmp_end@21
+.cmp_true@20:
    LDA   #$01
-.cmp_end@23:
+.cmp_end@21:
    LDY   #$34
    STA   (FP),Y
    LDA   #$00
@@ -1181,12 +1171,12 @@ get_entity_fontchar:
    DEY
    LDA   (FP),Y
    CMP   #$FE
-   BEQ   .cmp_true@24
+   BEQ   .cmp_true@22
    LDA   #$00
-   JMP   .cmp_end@25
-.cmp_true@24:
+   JMP   .cmp_end@23
+.cmp_true@22:
    LDA   #$01
-.cmp_end@25:
+.cmp_end@23:
    LDY   #$38
    STA   (FP),Y
    LDA   #$00
@@ -1256,12 +1246,12 @@ get_entity_fontchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@26
+   BEQ   .cmp_true@24
    LDA   #$00
-   JMP   .cmp_end@27
-.cmp_true@26:
+   JMP   .cmp_end@25
+.cmp_true@24:
    LDA   #$01
-.cmp_end@27:
+.cmp_end@25:
    LDY   #$46
    STA   (FP),Y
    LDA   #$00
@@ -1289,9 +1279,9 @@ get_entity_fontchar:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@28
+   BVC   .cmp_novf@26
    EOR   #$80
-.cmp_novf@28:
+.cmp_novf@26:
    ASL
    LDA   #$00
    ROL
@@ -1326,9 +1316,9 @@ get_entity_fontchar:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@29
+   BVC   .cmp_novf@27
    EOR   #$80
-.cmp_novf@29:
+.cmp_novf@27:
    ASL
    LDA   #$00
    ROL
@@ -1492,9 +1482,9 @@ appearance_to_fontchar:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@30
+   BVC   .cmp_novf@28
    EOR   #$80
-.cmp_novf@30:
+.cmp_novf@28:
    ASL
    LDA   #$00
    ROL
@@ -1517,12 +1507,12 @@ appearance_to_fontchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@31
+   BNE   .cmp_true@29
    LDA   #$00
-   JMP   .cmp_end@32
-.cmp_true@31:
+   JMP   .cmp_end@30
+.cmp_true@29:
    LDA   #$01
-.cmp_end@32:
+.cmp_end@30:
    LDY   #$15
    STA   (FP),Y
    LDA   #$00
@@ -1740,22 +1730,13 @@ adjust_pc_count:
    LDA   #>LOCATIONS
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$09
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@33:
-   BCC   .mul_skip@34
-   CLC
-   ADC   #$09
-.mul_skip@34:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@33
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$04
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$01
@@ -1775,17 +1756,17 @@ adjust_pc_count:
    LDA   (FP),Y
    LDY   #$06
    CMP   (FP),Y
-   BNE   .cmp_true@35
+   BNE   .cmp_true@31
    LDY   #$20
    LDA   (FP),Y
    LDY   #$05
    CMP   (FP),Y
-   BNE   .cmp_true@35
+   BNE   .cmp_true@31
    LDA   #$00
-   JMP   .cmp_end@36
-.cmp_true@35:
+   JMP   .cmp_end@32
+.cmp_true@31:
    LDA   #$01
-.cmp_end@36:
+.cmp_end@32:
    LDY   #$07
    STA   (FP),Y
    LDA   #$00
@@ -1836,9 +1817,9 @@ adjust_pc_count:
    LDA   (FP),Y
    LDY   #$0F
    SBC   (FP),Y
-   BVC   .cmp_novf@38
+   BVC   .cmp_novf@34
    EOR   #$80
-.cmp_novf@38:
+.cmp_novf@34:
    ASL
    LDA   #$00
    ROL
@@ -1899,12 +1880,12 @@ adjust_pc_count:
    LDY   #$17
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@39
+   BMI   .sx_neg@35
    LDA   #$00
-   JMP   .sx_done@40
-.sx_neg@39:
+   JMP   .sx_done@36
+.sx_neg@35:
    LDA   #$FF
-.sx_done@40:
+.sx_done@36:
    INY
    STA   (FP),Y
    LDY   #$16
@@ -2111,13 +2092,13 @@ reorder_char:
    LDA   (FP),Y
    LDY   #$73
    CMP   (FP),Y
-   BEQ   .cmp_true@41
+   BEQ   .cmp_true@37
 .thread@1:
    LDA   #$00
-   JMP   .cmp_end@42
-.cmp_true@41:
+   JMP   .cmp_end@38
+.cmp_true@37:
    LDA   #$01
-.cmp_end@42:
+.cmp_end@38:
    LDY   #$12
    STA   (FP),Y
    LDA   #$00
@@ -2166,12 +2147,12 @@ reorder_char:
    LDA   (FP),Y
    LDY   #$18
    CMP   (FP),Y
-   BEQ   .cmp_true@44
+   BEQ   .cmp_true@40
    LDA   #$00
-   JMP   .cmp_end@45
-.cmp_true@44:
+   JMP   .cmp_end@41
+.cmp_true@40:
    LDA   #$01
-.cmp_end@45:
+.cmp_end@41:
    LDY   #$1A
    STA   (FP),Y
    LDA   #$00
@@ -2379,12 +2360,12 @@ reorder_char:
    DEY
    LDA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@46
+   BNE   .cmp_true@42
    LDA   #$00
-   JMP   .cmp_end@47
-.cmp_true@46:
+   JMP   .cmp_end@43
+.cmp_true@42:
    LDA   #$01
-.cmp_end@47:
+.cmp_end@43:
    LDY   #$35
    STA   (FP),Y
    LDA   #$00
@@ -2439,12 +2420,12 @@ reorder_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@48
+   BEQ   .cmp_true@44
    LDA   #$00
-   JMP   .cmp_end@49
-.cmp_true@48:
+   JMP   .cmp_end@45
+.cmp_true@44:
    LDA   #$01
-.cmp_end@49:
+.cmp_end@45:
    LDY   #$3C
    STA   (FP),Y
    LDA   #$00
@@ -2469,12 +2450,12 @@ reorder_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@50
+   BEQ   .cmp_true@46
    LDA   #$00
-   JMP   .cmp_end@51
-.cmp_true@50:
+   JMP   .cmp_end@47
+.cmp_true@46:
    LDA   #$01
-.cmp_end@51:
+.cmp_end@47:
    LDY   #$42
    STA   (FP),Y
    LDA   #$00
@@ -2498,9 +2479,9 @@ reorder_char:
    LDA   #$00
    INY
    SBC   (FP),Y
-   BVC   .cmp_novf@52
+   BVC   .cmp_novf@48
    EOR   #$80
-.cmp_novf@52:
+.cmp_novf@48:
    ASL
    LDA   #$00
    ROL
@@ -2596,9 +2577,9 @@ reorder_char:
    LDA   (FP),Y
    LDY   #$54
    SBC   (FP),Y
-   BVC   .cmp_novf@53
+   BVC   .cmp_novf@49
    EOR   #$80
-.cmp_novf@53:
+.cmp_novf@49:
    ASL
    LDA   #$00
    ROL
@@ -2715,9 +2696,9 @@ reorder_char:
    LDA   (FP),Y
    LDY   #$62
    SBC   (FP),Y
-   BVC   .cmp_novf@54
+   BVC   .cmp_novf@50
    EOR   #$80
-.cmp_novf@54:
+.cmp_novf@50:
    ASL
    LDA   #$00
    ROL
@@ -2741,12 +2722,12 @@ reorder_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@55
+   BEQ   .cmp_true@51
    LDA   #$00
-   JMP   .cmp_end@56
-.cmp_true@55:
+   JMP   .cmp_end@52
+.cmp_true@51:
    LDA   #$01
-.cmp_end@56:
+.cmp_end@52:
    LDY   #$67
    STA   (FP),Y
    LDA   #$00
@@ -2775,12 +2756,12 @@ reorder_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@57
+   BEQ   .cmp_true@53
    LDA   #$00
-   JMP   .cmp_end@58
-.cmp_true@57:
+   JMP   .cmp_end@54
+.cmp_true@53:
    LDA   #$01
-.cmp_end@58:
+.cmp_end@54:
    LDY   #$6D
    STA   (FP),Y
    LDA   #$00
@@ -3041,12 +3022,12 @@ classify_entity_type:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@59
+   BEQ   .cmp_true@55
    LDA   #$00
-   JMP   .cmp_end@60
-.cmp_true@59:
+   JMP   .cmp_end@56
+.cmp_true@55:
    LDA   #$01
-.cmp_end@60:
+.cmp_end@56:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -3066,13 +3047,13 @@ classify_entity_type:
    DEY
    LDA   (FP),Y
    CMP   ENTITY_NONE
-   BEQ   .cmp_true@61
+   BEQ   .cmp_true@57
 .thread@2:
    LDA   #$00
-   JMP   .cmp_end@62
-.cmp_true@61:
+   JMP   .cmp_end@58
+.cmp_true@57:
    LDA   #$01
-.cmp_end@62:
+.cmp_end@58:
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
@@ -3184,9 +3165,9 @@ classify_entity_type:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@64
+   BVC   .cmp_novf@60
    EOR   #$80
-.cmp_novf@64:
+.cmp_novf@60:
    ASL
    LDA   #$00
    ROL
@@ -3247,9 +3228,9 @@ classify_entity_type:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@65
+   BVC   .cmp_novf@61
    EOR   #$80
-.cmp_novf@65:
+.cmp_novf@61:
    ASL
    LDA   #$00
    ROL
@@ -3310,9 +3291,9 @@ classify_entity_type:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@66
+   BVC   .cmp_novf@62
    EOR   #$80
-.cmp_novf@66:
+.cmp_novf@62:
    ASL
    LDA   #$00
    ROL
@@ -3373,9 +3354,9 @@ classify_entity_type:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@67
+   BVC   .cmp_novf@63
    EOR   #$80
-.cmp_novf@67:
+.cmp_novf@63:
    ASL
    LDA   #$00
    ROL
@@ -3433,12 +3414,12 @@ classify_entity_type:
    DEY
    LDA   (FP),Y
    CMP   #$FE
-   BNE   .cmp_true@68
+   BNE   .cmp_true@64
    LDA   #$00
-   JMP   .cmp_end@69
-.cmp_true@68:
+   JMP   .cmp_end@65
+.cmp_true@64:
    LDA   #$01
-.cmp_end@69:
+.cmp_end@65:
    LDY   #$2D
    STA   (FP),Y
    LDA   #$00
@@ -3542,12 +3523,12 @@ classify_entity_type:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@70
+   BEQ   .cmp_true@66
    LDA   #$00
-   JMP   .cmp_end@71
-.cmp_true@70:
+   JMP   .cmp_end@67
+.cmp_true@66:
    LDA   #$01
-.cmp_end@71:
+.cmp_end@67:
    LDY   #$3F
    STA   (FP),Y
    LDA   #$00
@@ -3627,12 +3608,12 @@ classify_entity_type:
    LDA   (FP),Y
    LDY   #$49
    CMP   (FP),Y
-   BNE   .cmp_true@72
+   BNE   .cmp_true@68
    LDA   #$00
-   JMP   .cmp_end@73
-.cmp_true@72:
+   JMP   .cmp_end@69
+.cmp_true@68:
    LDA   #$01
-.cmp_end@73:
+.cmp_end@69:
    LDY   #$4B
    STA   (FP),Y
    LDA   #$00
@@ -3690,9 +3671,9 @@ classify_entity_type:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@74
+   BVC   .cmp_novf@70
    EOR   #$80
-.cmp_novf@74:
+.cmp_novf@70:
    ASL
    LDA   #$00
    ROL
@@ -3753,9 +3734,9 @@ classify_entity_type:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@75
+   BVC   .cmp_novf@71
    EOR   #$80
-.cmp_novf@75:
+.cmp_novf@71:
    ASL
    LDA   #$00
    ROL
@@ -3813,12 +3794,12 @@ classify_entity_type:
    DEY
    LDA   (FP),Y
    CMP   #$1D
-   BEQ   .cmp_true@76
+   BEQ   .cmp_true@72
    LDA   #$00
-   JMP   .cmp_end@77
-.cmp_true@76:
+   JMP   .cmp_end@73
+.cmp_true@72:
    LDA   #$01
-.cmp_end@77:
+.cmp_end@73:
    LDY   #$5D
    STA   (FP),Y
    LDA   #$00
@@ -3929,12 +3910,12 @@ follow_link:
    DEY
    LDA   (FP),Y
    CMP   #$00
-   BEQ   .cmp_true@78
+   BEQ   .cmp_true@74
    LDA   #$00
-   JMP   .cmp_end@79
-.cmp_true@78:
+   JMP   .cmp_end@75
+.cmp_true@74:
    LDA   #$01
-.cmp_end@79:
+.cmp_end@75:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -4054,12 +4035,12 @@ first_group_member:
    DEY
    LDA   (FP),Y
    CMP   #$00
-   BEQ   .cmp_true@80
+   BEQ   .cmp_true@76
    LDA   #$00
-   JMP   .cmp_end@81
-.cmp_true@80:
+   JMP   .cmp_end@77
+.cmp_true@76:
    LDA   #$01
-.cmp_end@81:
+.cmp_end@77:
    LDY   #$07
    STA   (FP),Y
    LDA   #$00
@@ -4312,12 +4293,12 @@ set_blink_target:
    DEY
    LDA   (FP),Y
    CMP   #$01
-   BEQ   .cmp_true@82
+   BEQ   .cmp_true@78
    LDA   #$00
-   JMP   .cmp_end@83
-.cmp_true@82:
+   JMP   .cmp_end@79
+.cmp_true@78:
    LDA   #$01
-.cmp_end@83:
+.cmp_end@79:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -4573,12 +4554,12 @@ print_fontchar_at_text_pos:
    DEY
    LDA   (FP),Y
    CMP   #$02
-   BEQ   .cmp_true@84
+   BEQ   .cmp_true@80
    LDA   #$00
-   JMP   .cmp_end@85
-.cmp_true@84:
+   JMP   .cmp_end@81
+.cmp_true@80:
    LDA   #$01
-.cmp_end@85:
+.cmp_end@81:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -4737,9 +4718,9 @@ render_font_char_direct:
    LDA   (FP),Y
    LDY   #$04
    SBC   (FP),Y
-   BVC   .cmp_novf@86
+   BVC   .cmp_novf@82
    EOR   #$80
-.cmp_novf@86:
+.cmp_novf@82:
    ASL
    LDA   #$00
    ROL
@@ -5169,9 +5150,9 @@ draw_blink_char:
    LDA   (FP),Y
    LDY   #$04
    SBC   (FP),Y
-   BVC   .cmp_novf@87
+   BVC   .cmp_novf@83
    EOR   #$80
-.cmp_novf@87:
+.cmp_novf@83:
    ASL
    LDA   #$00
    ROL
@@ -5320,24 +5301,14 @@ font_pos_to_text_pos:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$02
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@88:
-   BCC   .mul_skip@89
-   CLC
-   ADC   #$02
-.mul_skip@89:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@88
+   JSR   umul8x8
    LDY   #$04
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$05
@@ -5349,24 +5320,14 @@ font_pos_to_text_pos:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$02
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@90:
-   BCC   .mul_skip@91
-   CLC
-   ADC   #$02
-.mul_skip@91:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@90
+   JSR   umul8x8
    LDY   #$09
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$0A

@@ -219,13 +219,15 @@ Runtime build_runtime(const passes::RuntimeLayout& layout) {
   Runtime rt;
   rt.ssp = static_cast<std::uint16_t>(layout.ssp);
   rt.hargs = static_cast<std::uint16_t>(layout.hargs);
-  // The helpers of the inline-string convention go after the traps, so
+  // The helpers of the inline-string convention and `umul8x8` were added
+  // to the library after the traps were placed, and go after them, so
   // that the other helpers, `icall`, and the hooks keep the addresses
   // that recorded links were made with.
   asm_ast::Program helpers;
   asm_ast::Program after_traps;
   for (const asm_ast::Function& fn : rtlib::all_helper_functions()) {
-    (rtlib::reads_return_address(fn.name) ? after_traps : helpers).top_level.emplace_back(fn);
+    const bool late = rtlib::reads_return_address(fn.name) || fn.name == "umul8x8";
+    (late ? after_traps : helpers).top_level.emplace_back(fn);
   }
   const std::map<std::string, std::int64_t> zp{{"SSP", static_cast<std::int64_t>(layout.ssp)},
                                                 {"FP", static_cast<std::int64_t>(layout.fp)},

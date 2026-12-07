@@ -3,9 +3,9 @@ TEXT_STREAM_PTR	EQU	$06
 RWTS_IOB_PTR	EQU	$08
 NULL_PAGE_HIGH	EQU	$0A
 HARGS	EQU	$10
-SSP	EQU	$11
-FP	EQU	$13
-DPTR	EQU	$15
+SSP	EQU	$12
+FP	EQU	$14
+DPTR	EQU	$16
 MONITOR_YSAV1_1F	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21
@@ -2621,23 +2621,13 @@ init_mob_count:
    LDA   #>LOCATIONS
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$09
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@30:
-   BCC   .mul_skip@31
-   CLC
-   ADC   #$09
-.mul_skip@31:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@30
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$05
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$02
@@ -2680,12 +2670,12 @@ init_mob_count:
    DEY
    LDA   (FP),Y
    CMP   #$FF
-   BNE   .cmp_true@32
+   BNE   .cmp_true@30
    LDA   #$00
-   JMP   .cmp_end@33
-.cmp_true@32:
+   JMP   .cmp_end@31
+.cmp_true@30:
    LDA   #$01
-.cmp_end@33:
+.cmp_end@31:
    LDY   #$0C
    STA   (FP),Y
    LDA   #$00
@@ -2754,23 +2744,13 @@ init_mob_count:
    LDA   CHAR_PTR+1
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$09
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@34:
-   BCC   .mul_skip@35
-   CLC
-   ADC   #$09
-.mul_skip@35:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@34
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$1C
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDA   CHAR_PTR
@@ -2810,9 +2790,9 @@ init_mob_count:
    LDA   (FP),Y
    LDY   #$22
    SBC   (FP),Y
-   BVC   .cmp_novf@36
+   BVC   .cmp_novf@32
    EOR   #$80
-.cmp_novf@36:
+.cmp_novf@32:
    ASL
    LDA   #$00
    ROL

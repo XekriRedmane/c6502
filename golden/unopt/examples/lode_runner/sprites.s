@@ -358,22 +358,13 @@ compute_shifted_sprite:
    LDA   #>SPRITE_DATA
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$68
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@0:
-   BCC   .mul_skip@1
-   CLC
-   ADC   #$68
-.mul_skip@1:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@0
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$0E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$0B
@@ -443,9 +434,9 @@ compute_shifted_sprite:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@2
+   BVC   .cmp_novf@0
    EOR   #$80
-.cmp_novf@2:
+.cmp_novf@0:
    ASL
    LDA   #$00
    ROL
@@ -789,23 +780,13 @@ compute_shifted_sprite:
    LDY   #$52
    LDA   (FP),Y
    STA   BLOCK_DATA+2,X
-   LDA   #$02
+   LDA   #$68
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@3:
-   BCC   .mul_skip@4
-   CLC
-   ADC   #$68
-.mul_skip@4:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@3
+   LDA   #$02
+   JSR   umul8x8
    LDY   #$57
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$18
@@ -1009,9 +990,9 @@ draw_sprite:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@5
+   BVC   .cmp_novf@1
    EOR   #$80
-.cmp_novf@5:
+.cmp_novf@1:
    ASL
    LDA   #$00
    ROL
@@ -1189,9 +1170,9 @@ draw_sprite:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@6
+   BVC   .cmp_novf@2
    EOR   #$80
-.cmp_novf@6:
+.cmp_novf@2:
    ASL
    LDA   #$00
    ROL
@@ -1708,9 +1689,9 @@ erase_sprite_at_pixel_coords:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@7
+   BVC   .cmp_novf@3
    EOR   #$80
-.cmp_novf@7:
+.cmp_novf@3:
    ASL
    LDA   #$00
    ROL
@@ -1762,9 +1743,9 @@ erase_sprite_at_pixel_coords:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@8
+   BVC   .cmp_novf@4
    EOR   #$80
-.cmp_novf@8:
+.cmp_novf@4:
    ASL
    LDA   #$00
    ROL
@@ -1856,9 +1837,9 @@ erase_sprite_at_pixel_coords:
    LDA   (FP),Y
    LDY   #$27
    SBC   (FP),Y
-   BVC   .cmp_novf@9
+   BVC   .cmp_novf@5
    EOR   #$80
-.cmp_novf@9:
+.cmp_novf@5:
    ASL
    LDA   #$00
    ROL
@@ -2239,9 +2220,9 @@ draw_sprite_at_pixel_coords:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@10
+   BVC   .cmp_novf@6
    EOR   #$80
-.cmp_novf@10:
+.cmp_novf@6:
    ASL
    LDA   #$00
    ROL
@@ -2293,9 +2274,9 @@ draw_sprite_at_pixel_coords:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@11
+   BVC   .cmp_novf@7
    EOR   #$80
-.cmp_novf@11:
+.cmp_novf@7:
    ASL
    LDA   #$00
    ROL
@@ -2387,9 +2368,9 @@ draw_sprite_at_pixel_coords:
    LDA   (FP),Y
    LDY   #$29
    SBC   (FP),Y
-   BVC   .cmp_novf@12
+   BVC   .cmp_novf@8
    EOR   #$80
-.cmp_novf@12:
+.cmp_novf@8:
    ASL
    LDA   #$00
    ROL
@@ -2829,12 +2810,12 @@ screen_row_for:
    INY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@13
+   BMI   .sx_neg@9
    LDA   #$00
-   JMP   .sx_done@14
-.sx_neg@13:
+   JMP   .sx_done@10
+.sx_neg@9:
    LDA   #$FF
-.sx_done@14:
+.sx_done@10:
    INY
    STA   (FP),Y
    LDY   #$05
@@ -2935,12 +2916,12 @@ half_screen_col_for:
    INY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@15
+   BMI   .sx_neg@11
    LDA   #$00
-   JMP   .sx_done@16
-.sx_neg@15:
+   JMP   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@16:
+.sx_done@12:
    INY
    STA   (FP),Y
    LDY   #$05

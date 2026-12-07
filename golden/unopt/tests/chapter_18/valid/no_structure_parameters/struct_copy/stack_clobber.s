@@ -1253,23 +1253,13 @@ test_store:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$03
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@4:
-   BCC   .mul_skip@5
-   CLC
-   ADC   #$03
-.mul_skip@5:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@4
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$1D
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$1E
@@ -1317,22 +1307,13 @@ test_store:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDA   #$03
    STA   HARGS
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@6:
-   BCC   .mul_skip@7
-   CLC
-   ADC   #$03
-.mul_skip@7:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@6
+   LDA   #$00
+   JSR   umul8x8
    LDY   #$25
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$26
@@ -1385,23 +1366,13 @@ test_store:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$03
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@8:
-   BCC   .mul_skip@9
-   CLC
-   ADC   #$03
-.mul_skip@9:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@8
+   LDA   #$01
+   JSR   umul8x8
    LDY   #$2B
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$2C
@@ -1454,23 +1425,13 @@ test_store:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$02
+   LDA   #$03
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@10:
-   BCC   .mul_skip@11
-   CLC
-   ADC   #$03
-.mul_skip@11:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@10
+   LDA   #$02
+   JSR   umul8x8
    LDY   #$31
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$32
@@ -1955,12 +1916,12 @@ test_copy_to_offset:
    DEY
    LDA   (FP),Y
    CMP   #$78
-   BNE   .cmp_true@12
+   BNE   .cmp_true@4
    LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   JMP   .cmp_end@5
+.cmp_true@4:
    LDA   #$01
-.cmp_end@13:
+.cmp_end@5:
    LDY   #$1E
    STA   (FP),Y
    LDA   #$00

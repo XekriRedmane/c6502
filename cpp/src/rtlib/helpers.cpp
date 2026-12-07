@@ -111,6 +111,50 @@ ir::Function mul8() {
                         });
 }
 
+// The 16-bit product of two bytes, for the multiplicand A at HARGS+0 and
+// the multiplier B in the register A, with the low byte at HARGS+1 and
+// the high byte in the register A. It leaves Y alone.
+//
+//         STA HARGS+1     ; B, and then the low byte
+//         LDA #0          ; the high byte
+//         LDX #8
+//         LSR HARGS+1
+//     loop:
+//         BCC skip
+//         CLC
+//         ADC HARGS
+//     skip:
+//         ROR A
+//         ROR HARGS+1
+//         DEX
+//         BNE loop
+//         RTS
+//
+// It's the loop of `inline_byte_product` in tac_to_asm_arith.cpp, which
+// a unit with one byte product keeps inline. B arrives in A, which saves
+// the caller a store, and is shifted in HARGS+1, the output's byte, so
+// the input at HARGS+0 survives the call.
+ir::Function umul8x8() {
+  const std::string loop = ".umul8x8_loop";
+  const std::string skip = ".umul8x8_skip";
+  return helper("umul8x8", {
+                               mov(reg_a(), hargs(1)),
+                               mov(imm(0), reg_a()),
+                               mov(imm(8), reg_x()),
+                               ir::LogicalShiftRight{.dst = hargs(1)},
+                               label(loop),
+                               branch(ir::CC{}, skip),
+                               ir::ClearCarry{},
+                               ir::Add{.src = hargs(0), .dst = reg_a()},
+                               label(skip),
+                               ir::RotateRight{.dst = reg_a()},
+                               ir::RotateRight{.dst = hargs(1)},
+                               ir::Dec{.dst = reg_x()},
+                               branch(ir::NE{}, loop),
+                               ret(),
+                           });
+}
+
 // The low 2 bytes of A * B, for A at HARGS+0..1 and B at HARGS+2..3, at
 // HARGS+4..5, by mul8's shift and add over sixteen bits, with A_work at
 // HARGS+6..7 and B_work at HARGS+8..9.
@@ -609,6 +653,7 @@ std::vector<ir::Function> build_helpers() {
       bin16_to_bcd(),
       inline_str_arg(),
       inline_str_ret(),
+      umul8x8(),
   };
 }
 

@@ -1028,25 +1028,15 @@ colrow_to_pos:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$03
    LDA   (FP),Y
    STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@12:
-   BCC   .mul_skip@13
-   CLC
-   LDY   #$03
-   ADC   (FP),Y
-.mul_skip@13:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@12
+   LDY   #$05
+   LDA   (FP),Y
+   JSR   umul8x8
    LDY   #$08
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$01
@@ -1160,24 +1150,14 @@ get_mob_data:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$10
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@14:
-   BCC   .mul_skip@15
-   CLC
-   ADC   #$10
-.mul_skip@15:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@14
+   JSR   umul8x8
    LDY   #$0E
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$09
@@ -1256,9 +1236,9 @@ get_char_record:
    LDA   #$00
    INY
    SBC   (FP),Y
-   BVC   .cmp_novf@16
+   BVC   .cmp_novf@12
    EOR   #$80
-.cmp_novf@16:
+.cmp_novf@12:
    ASL
    LDA   #$00
    ROL
@@ -1319,24 +1299,14 @@ get_char_record:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$09
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@17:
-   BCC   .mul_skip@18
-   CLC
-   ADC   #$09
-.mul_skip@18:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@17
+   JSR   umul8x8
    LDY   #$0C
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    LDY   #$07
@@ -1507,9 +1477,9 @@ clamp_char_field:
    LDA   (FP),Y
    LDY   #$16
    SBC   (FP),Y
-   BVC   .cmp_novf@19
+   BVC   .cmp_novf@13
    EOR   #$80
-.cmp_novf@19:
+.cmp_novf@13:
    ASL
    LDA   #$00
    ROL
@@ -1703,9 +1673,9 @@ copy_pc_name_to_buf:
    LDA   (FP),Y
    LDY   #$08
    SBC   (FP),Y
-   BVC   .cmp_novf@20
+   BVC   .cmp_novf@14
    EOR   #$80
-.cmp_novf@20:
+.cmp_novf@14:
    ASL
    LDA   #$00
    ROL
@@ -1774,12 +1744,12 @@ copy_pc_name_to_buf:
    INY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@21
+   BMI   .sx_neg@15
    LDA   #$00
-   JMP   .sx_done@22
-.sx_neg@21:
+   JMP   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@22:
+.sx_done@16:
    INY
    STA   (FP),Y
    ASL
@@ -2001,9 +1971,9 @@ is_player_character:
    LDA   (FP),Y
    LDY   #$07
    SBC   (FP),Y
-   BVC   .cmp_novf@23
+   BVC   .cmp_novf@17
    EOR   #$80
-.cmp_novf@23:
+.cmp_novf@17:
    ASL
    LDA   #$00
    ROL
@@ -2097,12 +2067,12 @@ find_first_pc:
    DEY
    LDA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@24
+   BNE   .cmp_true@18
    LDA   #$00
-   JMP   .cmp_end@25
-.cmp_true@24:
+   JMP   .cmp_end@19
+.cmp_true@18:
    LDA   #$01
-.cmp_end@25:
+.cmp_end@19:
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
@@ -2299,12 +2269,12 @@ find_next_pc:
    DEY
    LDA   (FP),Y
    CMP   #$00
-   BEQ   .cmp_true@26
+   BEQ   .cmp_true@20
    LDA   #$00
-   JMP   .cmp_end@27
-.cmp_true@26:
+   JMP   .cmp_end@21
+.cmp_true@20:
    LDA   #$01
-.cmp_end@27:
+.cmp_end@21:
    LDY   #$07
    STA   (FP),Y
    LDA   #$00
@@ -2471,12 +2441,12 @@ find_prev_pc:
    LDA   (FP),Y
    LDY   #$06
    CMP   (FP),Y
-   BNE   .cmp_true@28
+   BNE   .cmp_true@22
    LDA   #$00
-   JMP   .cmp_end@29
-.cmp_true@28:
+   JMP   .cmp_end@23
+.cmp_true@22:
    LDA   #$01
-.cmp_end@29:
+.cmp_end@23:
    LDY   #$08
    STA   (FP),Y
    LDA   #$00
@@ -2645,24 +2615,14 @@ step_prng:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$45
+   STA   HARGS
    DEY
    LDA   (FP),Y
-   STA   HARGS
-   LDA   #$00
-   LDX   #$08
-   LSR   HARGS
-.mul_loop@30:
-   BCC   .mul_skip@31
-   CLC
-   ADC   #$45
-.mul_skip@31:
-   ROR
-   ROR   HARGS
-   DEX
-   BNE   .mul_loop@30
+   JSR   umul8x8
    LDY   #$04
    STA   (FP),Y
-   LDA   HARGS
+   LDA   HARGS+1
    DEY
    STA   (FP),Y
    CLC
@@ -2745,12 +2705,12 @@ random_in_range:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .cmp_true@32
+   BEQ   .cmp_true@24
    LDA   #$00
-   JMP   .cmp_end@33
-.cmp_true@32:
+   JMP   .cmp_end@25
+.cmp_true@24:
    LDA   #$01
-.cmp_end@33:
+.cmp_end@25:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -2803,9 +2763,9 @@ random_in_range:
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@34
+   BVC   .cmp_novf@26
    EOR   #$80
-.cmp_novf@34:
+.cmp_novf@26:
    ASL
    LDA   #$00
    ROL
@@ -2853,8 +2813,8 @@ random_in_range:
    LDY   #$0F
    LDA   (FP),Y
    TAX
-   BEQ   .shift_done@36
-.shift_loop@35:
+   BEQ   .shift_done@28
+.shift_loop@27:
    LDY   #$11
    LDA   (FP),Y
    ASL
@@ -2864,17 +2824,17 @@ random_in_range:
    ROL
    STA   (FP),Y
    DEX
-   BNE   .shift_loop@35
-.shift_done@36:
+   BNE   .shift_loop@27
+.shift_done@28:
    LDY   #$11
    LDA   (FP),Y
    CMP   #$40
    INY
    LDA   (FP),Y
    SBC   #$00
-   BVC   .cmp_novf@37
+   BVC   .cmp_novf@29
    EOR   #$80
-.cmp_novf@37:
+.cmp_novf@29:
    ASL
    LDA   #$00
    ROL
@@ -2917,8 +2877,8 @@ random_in_range:
    LDY   #$17
    LDA   (FP),Y
    TAX
-   BEQ   .shift_done@39
-.shift_loop@38:
+   BEQ   .shift_done@31
+.shift_loop@30:
    LDY   #$1A
    LDA   (FP),Y
    ASL
@@ -2930,8 +2890,8 @@ random_in_range:
    ROR
    STA   (FP),Y
    DEX
-   BNE   .shift_loop@38
-.shift_done@39:
+   BNE   .shift_loop@30
+.shift_done@31:
    LDY   #$07
    LDA   (FP),Y
    LDY   #$1B
@@ -2950,8 +2910,8 @@ random_in_range:
    LDY   #$1B
    LDA   (FP),Y
    TAX
-   BEQ   .shift_done@41
-.shift_loop@40:
+   BEQ   .shift_done@33
+.shift_loop@32:
    LDY   #$1D
    LDA   (FP),Y
    ASL
@@ -2961,8 +2921,8 @@ random_in_range:
    ROL
    STA   (FP),Y
    DEX
-   BNE   .shift_loop@40
-.shift_done@41:
+   BNE   .shift_loop@32
+.shift_done@33:
    LDY   #$1D
    LDA   (FP),Y
    LDY   #$1F
@@ -2994,8 +2954,8 @@ random_in_range:
    LDY   #$23
    LDA   (FP),Y
    TAX
-   BEQ   .shift_done@43
-.shift_loop@42:
+   BEQ   .shift_done@35
+.shift_loop@34:
    LDY   #$25
    LDA   (FP),Y
    ASL
@@ -3005,8 +2965,8 @@ random_in_range:
    ROL
    STA   (FP),Y
    DEX
-   BNE   .shift_loop@42
-.shift_done@43:
+   BNE   .shift_loop@34
+.shift_done@35:
    LDY   #$25
    LDA   (FP),Y
    LDY   #$27
@@ -3079,12 +3039,12 @@ random_in_range:
    INY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@44
+   BMI   .sx_neg@36
    LDA   #$00
-   JMP   .sx_done@45
-.sx_neg@44:
+   JMP   .sx_done@37
+.sx_neg@36:
    LDA   #$FF
-.sx_done@45:
+.sx_done@37:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -3092,9 +3052,9 @@ random_in_range:
    CMP   (FP),Y
    INY
    SBC   (FP),Y
-   BVC   .cmp_novf@46
+   BVC   .cmp_novf@38
    EOR   #$80
-.cmp_novf@46:
+.cmp_novf@38:
    ASL
    LDA   #$00
    ROL
@@ -3135,8 +3095,8 @@ random_in_range:
    LDY   #$3F
    LDA   (FP),Y
    TAX
-   BEQ   .shift_done@48
-.shift_loop@47:
+   BEQ   .shift_done@40
+.shift_loop@39:
    LDY   #$42
    LDA   (FP),Y
    LSR
@@ -3146,8 +3106,8 @@ random_in_range:
    ROR
    STA   (FP),Y
    DEX
-   BNE   .shift_loop@47
-.shift_done@48:
+   BNE   .shift_loop@39
+.shift_done@40:
    LDY   #$41
    LDA   (FP),Y
    LDY   #$43
@@ -3282,13 +3242,13 @@ compute_checksum:
    LDA   (FP),Y
    LDY   #$36
    CMP   (FP),Y
-   BEQ   .cmp_true@49
+   BEQ   .cmp_true@41
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@50
-.cmp_true@49:
+   JMP   .cmp_end@42
+.cmp_true@41:
    LDA   #$01
-.cmp_end@50:
+.cmp_end@42:
    LDY   #$11
    STA   (FP),Y
    LDA   #$00
@@ -3408,13 +3368,13 @@ compute_checksum:
    LDA   (FP),Y
    LDY   #$36
    CMP   (FP),Y
-   BEQ   .cmp_true@52
+   BEQ   .cmp_true@44
 .thread@1:
    LDA   #$00
-   JMP   .cmp_end@53
-.cmp_true@52:
+   JMP   .cmp_end@45
+.cmp_true@44:
    LDA   #$01
-.cmp_end@53:
+.cmp_end@45:
    LDY   #$26
    STA   (FP),Y
    LDA   #$00
@@ -3570,16 +3530,16 @@ verify_integrity:
    INY
    STA   (FP),Y
    CMP   DISK_IO_CHECKSUM+1
-   BNE   .cmp_true@55
+   BNE   .cmp_true@47
    DEY
    LDA   (FP),Y
    CMP   DISK_IO_CHECKSUM
-   BNE   .cmp_true@55
+   BNE   .cmp_true@47
    LDA   #$00
-   JMP   .cmp_end@56
-.cmp_true@55:
+   JMP   .cmp_end@48
+.cmp_true@47:
    LDA   #$01
-.cmp_end@56:
+.cmp_end@48:
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
@@ -3646,15 +3606,15 @@ cold_restart:
    STA   (FP),Y
 .loop@10_start:
    CMP   #$A5
-   BNE   .cmp_true@58
+   BNE   .cmp_true@50
    LDY   #$01
    LDA   (FP),Y
-   BNE   .cmp_true@58
+   BNE   .cmp_true@50
    LDA   #$00
-   JMP   .cmp_end@59
-.cmp_true@58:
+   JMP   .cmp_end@51
+.cmp_true@50:
    LDA   #$01
-.cmp_end@59:
+.cmp_end@51:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00

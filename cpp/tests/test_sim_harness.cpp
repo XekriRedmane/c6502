@@ -12,10 +12,10 @@ namespace c6502::suite {
 TEST_CASE("sim harness: the helpers are where links have given them") {
   // The addresses `--defsym` gives the runtime helpers' copies in the
   // simulator, which the linked programs of the tests were made with,
-  // and the two helpers of the inline-string convention after the
-  // traps.
+  // and the two helpers of the inline-string convention and `umul8x8`
+  // after the traps.
   const std::map<std::string, std::int64_t> want = {
-      {"inline_str_arg", 0xE6D0}, {"inline_str_ret", 0xE6E0},
+      {"inline_str_arg", 0xE6D0}, {"inline_str_ret", 0xE6E0}, {"umul8x8", 0xE707},
       {"asl16", 0xE338},     {"asl32", 0xE377},     {"asl64", 0xE440},     {"asl8", 0xE30F},
       {"asr16", 0xE34C},     {"asr32", 0xE397},     {"asr64", 0xE450},     {"asr8", 0xE31C},
       {"bin16_to_bcd", 0xE3DA}, {"d2f", 0xE600},    {"d2i", 0xE590},       {"d2l", 0xE5B0},
@@ -44,10 +44,10 @@ TEST_CASE("sim harness: the helpers are where links have given them") {
   REQUIRE(args.size() == want.size());
   CHECK(args.front() == "--defsym=asl16=0xE338");
   // `icall` is `JMP (DPTR)` after the helpers, and the inline-string
-  // helpers end the image.
+  // helpers and the 20 bytes of `umul8x8` end the image.
   const sim::Runtime rt = sim::build_runtime(moved);
   const std::size_t at = static_cast<std::size_t>(rt.symbols.at("icall") - rt.helper_origin);
-  REQUIRE(rt.helper_image.size() == static_cast<std::size_t>(0xE6E0 + 39 - rt.helper_origin));
+  REQUIRE(rt.helper_image.size() == static_cast<std::size_t>(0xE707 + 20 - rt.helper_origin));
   CHECK(rt.helper_image[at] == 0x6C);
   CHECK(rt.helper_image[at + 1] == 0x64);
   CHECK(rt.helper_image[at + 2] == 0x00);

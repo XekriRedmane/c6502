@@ -80,7 +80,7 @@ callee:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -149,7 +149,7 @@ callee:
    CLC
    LDA   FP
    ADC   #$23
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -201,7 +201,7 @@ callee:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDY   #$19
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -281,7 +281,7 @@ callee:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -363,7 +363,7 @@ target:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

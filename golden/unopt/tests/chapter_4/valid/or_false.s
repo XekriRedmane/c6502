@@ -41,7 +41,7 @@ main:
    STA   (FP),Y
 .or_end@1:
    TAX
-   LDY   #$01
+   DEY
    LDA   (FP),Y
 
    ; epilogue

@@ -111,7 +111,7 @@ target_chars:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$1A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -147,7 +147,7 @@ target_chars:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$21
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -206,7 +206,7 @@ target_chars:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$2D
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -237,7 +237,7 @@ target_chars:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$32
+   INY
    STA   (FP),Y
    LSR
    DEY
@@ -264,7 +264,7 @@ target_chars:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   LDY   #$37
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -302,7 +302,7 @@ target_chars:
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
-   LDY   #$3D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -352,7 +352,7 @@ target_chars:
    BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
-   LDY   #$4A
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -569,7 +569,7 @@ target_chars:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   LDY   #$72
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -643,7 +643,7 @@ target_chars:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   LDY   #$78
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -717,7 +717,7 @@ target_chars:
 .sx_neg@28:
    LDA   #$FF
 .sx_done@29:
-   LDY   #$7E
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -791,7 +791,7 @@ target_chars:
 .sx_neg@33:
    LDA   #$FF
 .sx_done@34:
-   LDY   #$84
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1255,7 +1255,7 @@ target_long_bitwise:
 .sx_neg@42:
    LDA   #$FF
 .sx_done@43:
-   LDY   #$21
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1381,7 +1381,7 @@ target_long_bitwise:
 .sx_neg@47:
    LDA   #$FF
 .sx_done@48:
-   LDY   #$2F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1501,7 +1501,7 @@ target_long_bitwise:
    SEC
    LDA   #$00
    SBC   #$FF
-   LDY   #$3D
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$FF
@@ -1554,7 +1554,7 @@ target_long_bitwise:
 .sx_neg@52:
    LDA   #$FF
 .sx_done@53:
-   LDY   #$49
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1665,7 +1665,7 @@ target_long_bitwise:
 .sx_neg@54:
    LDA   #$FF
 .sx_done@55:
-   LDY   #$5D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1783,7 +1783,7 @@ target_long_bitwise:
    RTS
 .if_end@11:
    LDA   #$FF
-   LDY   #$6B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1847,7 +1847,7 @@ target_long_bitwise:
 .sx_neg@59:
    LDA   #$FF
 .sx_done@60:
-   LDY   #$79
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1914,7 +1914,7 @@ target_long_bitwise:
 .sx_neg@61:
    LDA   #$FF
 .sx_done@62:
-   LDY   #$83
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1984,7 +1984,7 @@ target_long_bitwise:
    SEC
    LDA   #$00
    SBC   #$00
-   LDY   #$89
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -2045,7 +2045,7 @@ target_long_bitwise:
 .sx_neg@66:
    LDA   #$FF
 .sx_done@67:
-   LDY   #$95
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2120,7 +2120,7 @@ target_long_bitwise:
 .sx_neg@68:
    LDA   #$FF
 .sx_done@69:
-   LDY   #$A7
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2216,7 +2216,7 @@ target_long_bitwise:
 .sx_neg@73:
    LDA   #$FF
 .sx_done@74:
-   LDY   #$B1
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2311,7 +2311,7 @@ target_long_bitwise:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$B9
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2395,7 +2395,7 @@ target_long_bitshift:
 .sx_neg@80:
    LDA   #$FF
 .sx_done@81:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2494,7 +2494,7 @@ target_long_bitshift:
 .sx_neg@87:
    LDA   #$FF
 .sx_done@88:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2565,7 +2565,7 @@ target_long_bitshift:
 .sx_neg@92:
    LDA   #$FF
 .sx_done@93:
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2622,7 +2622,7 @@ target_long_bitshift:
    RTS
 .if_end@17:
    LDA   #$39
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$30
    INY
@@ -2698,7 +2698,7 @@ target_long_bitshift:
 .sx_neg@97:
    LDA   #$FF
 .sx_done@98:
-   LDY   #$25
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2869,7 +2869,7 @@ target_long_bitshift:
 .sx_neg@102:
    LDA   #$FF
 .sx_done@103:
-   LDY   #$37
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3000,7 +3000,7 @@ target_long_bitshift:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$45
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -3087,7 +3087,7 @@ target_unsigned_bitwise:
 .sx_neg@107:
    LDA   #$FF
 .sx_done@108:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3349,7 +3349,7 @@ target_unsigned_bitwise:
    RTS
 .if_end@21:
    LDA   #$40
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDA   #$E2
    INY
@@ -3534,7 +3534,7 @@ target_unsigned_bitwise:
 .sx_neg@115:
    LDA   #$FF
 .sx_done@116:
-   LDY   #$47
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3595,7 +3595,7 @@ target_unsigned_bitwise:
    SEC
    LDA   #$00
    SBC   #$10
-   LDY   #$4B
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$0F
@@ -3685,7 +3685,7 @@ target_unsigned_bitwise:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$51
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -3827,7 +3827,7 @@ target_unsigned_bitshift:
    RTS
 .if_end@26:
    LDA   #$FF
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3983,7 +3983,7 @@ target_unsigned_bitshift:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$21
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -4222,7 +4222,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0B
+   INY
    LDA   (FP),Y
    TAX
    INY

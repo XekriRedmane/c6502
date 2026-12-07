@@ -538,7 +538,7 @@ main:
    ORA   __local_main__0
    BEQ   .if_else@5
    LDA   g1
-   LDY   #$FF
+   DEY
    STY   HARGS
    STA   HARGS+1
    JSR   mul8
@@ -577,7 +577,6 @@ main:
    LDX   __local_main__1
    JMP   .loop@12_continue
 .if_else@5:
-   LDY   #$00
    LDA   (gp8),Y
    CMP   #$80
    LDA   #$00

@@ -186,7 +186,7 @@ f1:
    SEC
    SBC   #$04
    STA   $C0
-   LDY   #$02
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@3
@@ -195,7 +195,7 @@ f1:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #<f2
    STA   $83
@@ -270,7 +270,7 @@ f1:
 
    ; epilogue
    PHA
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    STA   $C0
    CLC

@@ -48,7 +48,7 @@ main:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -208,7 +208,7 @@ main:
    STA   (FP),Y
 .and_end@2:
    TAX
-   LDY   #$15
+   DEY
    LDA   (FP),Y
 
    ; epilogue

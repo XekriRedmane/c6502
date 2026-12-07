@@ -628,7 +628,7 @@ f0:
    LDA   #$00
 .or_end@10:
    STA   $C0
-   LDY   #$19
+   INY
    LDA   (FP),Y
    STA   HARGS
    INY

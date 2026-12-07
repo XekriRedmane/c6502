@@ -249,7 +249,6 @@ f3:
    BNE   .cmp_true@7
    LDA   $83
    BNE   .cmp_true@7
-   LDY   #$04
    LDA   (FP),Y
    CMP   $88
    BNE   .cmp_true@7

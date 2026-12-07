@@ -322,7 +322,7 @@ f4:
    LDA   #$00
    STA   __local_f4__l0_2
    STA   __local_f4__l0_3
-   JMP   .loop@0_start
+   BEQ   .loop@0_start
 .f4@rot@0:
    LDA   __local_f4__l0_0
    CLC
@@ -650,7 +650,7 @@ f2:
    INC   __local_f2__1
 .inc_done@1:
    LDA   __zpabi_f4__p2_0
-   LDY   #$00
+   DEY
    STA   (__local_f2__pp),Y
    LDA   __local_f2__1
    INY

@@ -252,7 +252,6 @@ f2:
    BCC   .carry_inc@1
    INC   __local_f2__l0
 .carry_inc@1:
-   LDY   #$00
    STA   (__zpabi_f2__pp_0),Y
    LDA   __local_f2__l0
    INY
@@ -325,7 +324,6 @@ f2:
 .and_end@3:
    STA   __local_f2__r_2
    LDA   __local_f2__r_0
-   LDY   #$00
    STA   (__zpabi_f2__0_0),Y
    LDA   __local_f2__q
    INY

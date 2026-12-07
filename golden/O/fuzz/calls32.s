@@ -458,7 +458,6 @@ f0:
 
    ; epilogue
    PHA
-   LDY   #$01
    LDA   (FP),Y
    STA   $C0
    INY

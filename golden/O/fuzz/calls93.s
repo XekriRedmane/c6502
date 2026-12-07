@@ -1033,7 +1033,7 @@ f2:
    EOR   #$01
    EOR   #$01
    STA   $C2
-   LDY   #$06
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@31
@@ -1042,7 +1042,7 @@ f2:
 .sx_neg@31:
    LDA   #$FF
 .sx_done@32:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #<f5
    STA   $C3
@@ -1243,7 +1243,6 @@ f1:
 .sx_done@41:
    STA   $80
    LDA   $81
-   LDY   #$13
    AND   (FP),Y
    STA   $81
    LDA   #$00
@@ -1559,7 +1558,6 @@ f0:
    CMP   $80
    BNE   .thread@1
    LDA   $82
-   LDY   #$14
    CMP   (FP),Y
    BEQ   .cmp_true@56
 .thread@1:
@@ -1738,7 +1736,7 @@ main:
    BNE   .carry_inc@2
    INC   $85
 .carry_inc@2:
-   LDY   #$08
+   INY
    LDA   (FP),Y
    STA   $83
    INY

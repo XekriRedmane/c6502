@@ -43,7 +43,7 @@ validate_struct_array:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -264,7 +264,7 @@ validate_struct_array:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$1E
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

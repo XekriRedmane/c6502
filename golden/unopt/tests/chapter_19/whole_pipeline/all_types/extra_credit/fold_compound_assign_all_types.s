@@ -131,7 +131,7 @@ target_chars:
    RTS
 .if_end@0:
    LDA   #$C8
-   LDY   #$12
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -428,7 +428,7 @@ target_chars:
    SEC
    LDA   #$00
    SBC   #$46
-   LDY   #$3B
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -458,7 +458,7 @@ target_chars:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDY   #$42
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -494,7 +494,7 @@ target_chars:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   LDY   #$47
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@11
@@ -562,7 +562,7 @@ target_chars:
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   LDY   #$4D
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -598,7 +598,7 @@ target_chars:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   LDY   #$52
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@18
@@ -662,7 +662,7 @@ target_chars:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$55
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1050,7 +1050,7 @@ target_double:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1266,7 +1266,7 @@ target_double_cast:
    RTS
 .if_end@7:
    LDA   #$E2
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$FF
    INY
@@ -1532,7 +1532,7 @@ target_double_cast:
    RTS
 .if_end@8:
    LDA   #$0A
-   LDY   #$39
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1734,7 +1734,7 @@ target_double_cast:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$4F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1951,7 +1951,7 @@ target_uint:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$19
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2060,7 +2060,7 @@ target_assign_long_to_int:
 .sx_neg@39:
    LDA   #$FF
 .sx_done@40:
-   LDY   #$13
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2139,7 +2139,7 @@ target_assign_long_to_int:
 .sx_neg@41:
    LDA   #$FF
 .sx_done@42:
-   LDY   #$25
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2210,7 +2210,7 @@ target_assign_long_to_int:
 .sx_neg@46:
    LDA   #$FF
 .sx_done@47:
-   LDY   #$2B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2267,7 +2267,7 @@ target_assign_long_to_int:
    SEC
    LDA   #$00
    SBC   #$FF
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$FF
@@ -2310,7 +2310,7 @@ target_assign_long_to_int:
 .sx_neg@51:
    LDA   #$FF
 .sx_done@52:
-   LDY   #$39
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2458,7 +2458,7 @@ target_assign_long_to_int:
 .sx_neg@53:
    LDA   #$FF
 .sx_done@54:
-   LDY   #$4B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2531,7 +2531,7 @@ target_assign_long_to_int:
 .sx_neg@58:
    LDA   #$FF
 .sx_done@59:
-   LDY   #$51
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2627,7 +2627,7 @@ target_assign_long_to_int:
 .sx_neg@63:
    LDA   #$FF
 .sx_done@64:
-   LDY   #$5B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2694,7 +2694,7 @@ target_assign_long_to_int:
 .sx_neg@65:
    LDA   #$FF
 .sx_done@66:
-   LDY   #$65
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2765,7 +2765,7 @@ target_assign_long_to_int:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$69
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2897,7 +2897,7 @@ target_assign_to_long:
 .sx_neg@70:
    LDA   #$FF
 .sx_done@71:
-   LDY   #$17
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2965,7 +2965,7 @@ target_assign_to_long:
 .sx_neg@72:
    LDA   #$FF
 .sx_done@73:
-   LDY   #$21
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3096,7 +3096,7 @@ target_assign_to_long:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -3373,7 +3373,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY

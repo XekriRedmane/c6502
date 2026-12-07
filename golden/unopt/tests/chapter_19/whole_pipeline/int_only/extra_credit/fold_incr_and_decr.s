@@ -218,7 +218,7 @@ target:
    INY
    STA   (FP),Y
 .and_end@9:
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -260,7 +260,7 @@ target:
    INY
    STA   (FP),Y
 .and_end@7:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -314,7 +314,7 @@ target:
    INY
    STA   (FP),Y
 .and_end@5:
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -368,7 +368,7 @@ target:
    INY
    STA   (FP),Y
 .and_end@3:
-   LDY   #$2D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -422,7 +422,7 @@ target:
    INY
    STA   (FP),Y
 .and_end@1:
-   LDY   #$33
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -468,7 +468,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$35
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -111,7 +111,7 @@ f4:
    STA   __local_f4__compound_literal_1
    LDA   g1+1
    STA   __local_f4__compound_literal_2
-   LDY   #$03
+   INY
    LDA   (FP),Y
    STA   DPTR
    INY

@@ -59,7 +59,6 @@ f3:
    LDA   #$FF
 .sx_done@1:
    STA   __local_f3__0
-   LDY   #$09
    LDA   (FP),Y
    LDY   #$07
    AND   (FP),Y
@@ -538,7 +537,7 @@ f1:
    BCC   .carry_inc@0
    INC   $81
 .carry_inc@0:
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    STA   DPTR
    INY

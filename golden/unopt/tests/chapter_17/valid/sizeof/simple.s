@@ -71,7 +71,7 @@ main:
    RTS
 .vthread@0:
    LDA   #$00
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -118,7 +118,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   INY
    LDA   (FP),Y
    TAX
    INY

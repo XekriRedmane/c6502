@@ -69,7 +69,7 @@ main:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -129,7 +129,7 @@ main:
    RTS
 .case@2:
    LDA   #$00
-   LDY   #$0C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -146,7 +146,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

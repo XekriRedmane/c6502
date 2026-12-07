@@ -38,7 +38,7 @@ addition:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -222,7 +222,7 @@ division:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -418,7 +418,7 @@ comparison:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -461,7 +461,7 @@ comparison:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -557,7 +557,7 @@ conditional:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -724,7 +724,7 @@ main:
    BPL   .sx_done@19
    LDA   #$FF
 .sx_done@19:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -776,7 +776,7 @@ main:
 .lnot_true@20:
    LDA   #$01
 .lnot_end@21:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -841,7 +841,7 @@ main:
 .lnot_true@22:
    LDA   #$01
 .lnot_end@23:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -881,7 +881,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$64
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -908,7 +908,7 @@ main:
    BPL   .sx_done@25
    LDA   #$FF
 .sx_done@25:
-   LDY   #$17
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -956,7 +956,7 @@ main:
 .lnot_true@26:
    LDA   #$01
 .lnot_end@27:
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1022,7 +1022,7 @@ main:
 .lnot_true@28:
    LDA   #$01
 .lnot_end@29:
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1073,7 +1073,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$23
+   INY
    LDA   (FP),Y
    TAX
    INY

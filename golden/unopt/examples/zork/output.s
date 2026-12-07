@@ -170,7 +170,7 @@ buffer_char:
    ASL
    LDA   #$00
    ROL
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -219,7 +219,7 @@ buffer_char:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -248,7 +248,7 @@ buffer_char:
    ASL
    LDA   #$00
    ROL
-   LDY   #$10
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -272,7 +272,7 @@ buffer_char:
    INY
    STA   (FP),Y
 .and_end@3:
-   LDY   #$12
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -366,7 +366,7 @@ buffer_char:
    ASL
    LDA   #$00
    ROL
-   LDY   #$26
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -492,7 +492,7 @@ buffer_char:
    JMP   .loop@0_start
 .lb_skip@0:
    LDA   WNDWDTH
-   LDY   #$3A
+   INY
    STA   (FP),Y
    LDY   #$01
    STA   (FP),Y
@@ -751,7 +751,7 @@ dump_buffer_to_printer:
 .lnot_true@11:
    LDA   #$01
 .lnot_end@12:
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1055,7 +1055,7 @@ dump_buffer_with_more:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1068,7 +1068,7 @@ dump_buffer_with_more:
    JMP   .if_end@11
 .lb_skip@1:
    LDA   #$3F
-   LDY   #$09
+   INY
    STA   (FP),Y
    STA   INVFLG
    LDA   #<string_more
@@ -1512,7 +1512,7 @@ cout_string:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$14
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1643,7 +1643,7 @@ print_ascii_string:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0F
+   INY
    LDA   (FP),Y
    TAX
    INY

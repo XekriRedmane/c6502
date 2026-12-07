@@ -160,7 +160,7 @@ main:
    LDA   #$08
    RTS
 .if_end@7:
-   LDY   #$08
+   INY
    LDA   (__local_main__4),Y
    STA   __local_main__3
    INY

@@ -43,7 +43,7 @@ main:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -121,7 +121,7 @@ main:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
 
    ; epilogue

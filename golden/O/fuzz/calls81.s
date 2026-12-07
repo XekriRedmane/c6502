@@ -160,7 +160,7 @@ f4:
    INC   __local_f4__1
 .inc_done@0:
    LDA   __local_f4__0
-   LDY   #$00
+   DEY
    STA   (__local_f4__pp),Y
    LDA   __local_f4__1
    INY
@@ -536,7 +536,6 @@ f1:
    SBC   #$00
    STA   SSP+1
    LDA   $80
-   LDY   #$01
    STA   (SSP),Y
    LDA   $81
    INY

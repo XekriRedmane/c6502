@@ -421,7 +421,6 @@ f3:
    LDA   #$00
 .cmp_true@7:
    STA   $80
-   LDY   #$06
    LDA   (FP),Y
    AND   $80
    STA   $88
@@ -444,7 +443,7 @@ f3:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #<f5
    STA   $86

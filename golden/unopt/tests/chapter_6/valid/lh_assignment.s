@@ -63,7 +63,7 @@ main:
    INY
    STA   (FP),Y
 .cond_end@1:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
@@ -124,7 +124,7 @@ main:
    STA   (FP),Y
 .and_end@3:
    TAX
-   LDY   #$0B
+   DEY
    LDA   (FP),Y
 
    ; epilogue

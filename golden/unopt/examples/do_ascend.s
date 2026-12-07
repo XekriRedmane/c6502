@@ -324,7 +324,7 @@ do_ascend:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$32
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -354,7 +354,7 @@ do_ascend:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   LDY   #$37
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

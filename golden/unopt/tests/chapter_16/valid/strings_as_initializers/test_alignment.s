@@ -62,7 +62,7 @@ check_aligment:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -112,7 +112,7 @@ check_aligment:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$13
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -232,7 +232,7 @@ main:
 .lnot_true@7:
    LDA   #$01
 .lnot_end@8:
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -270,7 +270,7 @@ main:
    RTS
 .if_end@0:
    LDA   #<nested_static
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #>nested_static
    INY
@@ -306,7 +306,7 @@ main:
 .lnot_true@9:
    LDA   #$01
 .lnot_end@10:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -383,7 +383,7 @@ main:
 .lnot_true@11:
    LDA   #$01
 .lnot_end@12:
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -460,7 +460,7 @@ main:
 .lnot_true@13:
    LDA   #$01
 .lnot_end@14:
-   LDY   #$4B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -511,7 +511,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$4D
+   INY
    LDA   (FP),Y
    TAX
    INY

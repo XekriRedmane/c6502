@@ -599,7 +599,6 @@ update_event_list:
    CMP   #$FE
    BNE   .if_end@4
    LDA   __local_update_event_list__pos
-   LDY   #$00
    STA   (__local_update_event_list__e),Y
    LDA   #$C0
    ORA   __local_update_event_list__2
@@ -612,7 +611,7 @@ update_event_list:
 .if_end@4:
    CMP   __local_update_event_list__pos
    BNE   .if_end@9
-   LDY   #$01
+   INY
    LDA   (__local_update_event_list__e),Y
    STA   __local_update_event_list__0
    CMP   #$C0
@@ -662,7 +661,7 @@ trigger_scene_event:
    RTS
 .if_end@10:
    LDA   #$FE
-   LDY   #$00
+   DEY
    STA   (__local_trigger_scene_event__ev),Y
    INY
    LDA   (__local_trigger_scene_event__ev),Y
@@ -813,12 +812,12 @@ pickup_treasure:
    STA   (__local_pickup_treasure__ev),Y
    RTS
 .if_end@19:
-   LDY   #$01
+   DEY
    LDA   (__local_pickup_treasure__ev),Y
    SEC
    SBC   #$C9
 .if_end@15:
-   LDY   #$02
+   INY
    STA   __local_pickup_treasure__0
    LDA   (__local_pickup_treasure__ev),Y
    STA   __local_pickup_treasure__1

@@ -283,7 +283,7 @@ assign_in_index:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -702,7 +702,7 @@ funcall_in_index:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -901,7 +901,7 @@ check_subscript_inception:
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -946,7 +946,7 @@ check_subscript_inception:
    BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
-   LDY   #$19
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -993,7 +993,7 @@ check_subscript_inception:
    BPL   .sx_done@17
    LDA   #$FF
 .sx_done@17:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1040,7 +1040,7 @@ check_subscript_inception:
    BPL   .sx_done@19
    LDA   #$FF
 .sx_done@19:
-   LDY   #$25
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1225,7 +1225,7 @@ check_subscript_inception:
    CLC
    LDA   FP
    ADC   #$05
-   LDY   #$39
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1336,7 +1336,7 @@ check_subscript_inception:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$41
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1591,7 +1591,7 @@ subscript_function_result:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1745,7 +1745,7 @@ negate_subscript:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0B
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -220,7 +220,7 @@ tern_double_flag:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1285,7 +1285,7 @@ main:
 .lnot_true@17:
    LDA   #$01
 .lnot_end@18:
-   LDY   #$3D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1336,7 +1336,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$3F
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -99,7 +99,7 @@ callee:
    CLC
    LDA   FP
    ADC   #$1F
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -181,7 +181,7 @@ callee:
    CLC
    LDA   FP
    ADC   #$23
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -252,7 +252,7 @@ callee:
    CLC
    LDA   FP
    ADC   #$23
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -345,7 +345,7 @@ callee:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1D
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -433,6 +433,44 @@ TEST_CASE("short_jumps keeps the JMP after an LDY #k that the text may drop") {
   CHECK(dump(apply_short_jumps(in)) == dump(in));
 }
 
+TEST_CASE("short_jumps keeps the JMP after a label that the text follows Y into") {
+  // Both ways into `.m` carry Y = $81, so `apply_y_peephole` drops the
+  // `LDY #$81` after it, and N and Z still hold the 0 and 1 of
+  // `LDA #$00` at the `JMP`. A `BNE` or `BMI` in place of the `JMP`
+  // would fall through.
+  const auto in = function(R"(
+    Mov(Imm(129) Reg(Y) false) Mov(Imm(0) Reg(A) false) Branch(CS ".m")
+    Mov(Reg(A) Data("x" 0) false) Label(".m") Mov(Imm(129) Reg(Y) false)
+    Jump(".end" []) Mov(Imm(2) Reg(A) false) Label(".end") Return(false false false))");
+  CHECK(dump(apply_short_jumps(in)) == dump(in));
+  SUBCASE("ways with different values of Y leave the LDY in place") {
+    // One way carries Y = 1 and the other Y = 2, so the `LDY #$01` stays
+    // and sets Z to 0, and the `JMP` becomes a `BNE`.
+    const auto differ = function(R"(
+      Mov(Imm(1) Reg(Y) false) Branch(CS ".m") Mov(Imm(2) Reg(Y) false) Label(".m")
+      Mov(Imm(1) Reg(Y) false) Jump(".end" []) Mov(Imm(2) Reg(A) false) Label(".end")
+      Return(false false false))");
+    const auto want = function(R"(
+      Mov(Imm(1) Reg(Y) false) Branch(CS ".m") Mov(Imm(2) Reg(Y) false) Label(".m")
+      Mov(Imm(1) Reg(Y) false) Branch(NE ".end") Mov(Imm(2) Reg(A) false) Label(".end")
+      Return(false false false))");
+    CHECK(dump(apply_short_jumps(differ)) == dump(want));
+  }
+  SUBCASE("flags that already hold what the LDY would set") {
+    // `LDX #$00` sets Z, and so would the `LDY #$00`, so Z is 1 at the
+    // `JMP` whether the text keeps the `LDY` or not.
+    const auto agree = function(R"(
+      Mov(Imm(0) Reg(Y) false) Branch(CS ".m") Mov(Imm(1) Reg(A) false) Label(".m")
+      Mov(Imm(0) Reg(X) false) Mov(Imm(0) Reg(Y) false) Jump(".end" [])
+      Mov(Imm(2) Reg(A) false) Label(".end") Return(false false false))");
+    const auto want = function(R"(
+      Mov(Imm(0) Reg(Y) false) Branch(CS ".m") Mov(Imm(1) Reg(A) false) Label(".m")
+      Mov(Imm(0) Reg(X) false) Mov(Imm(0) Reg(Y) false) Branch(EQ ".end")
+      Mov(Imm(2) Reg(A) false) Label(".end") Return(false false false))");
+    CHECK(dump(apply_short_jumps(agree)) == dump(want));
+  }
+}
+
 TEST_CASE("short_jumps branches on a flag that every path to the JMP knows") {
   SUBCASE("a store keeps the Z of the constant loaded before it") {
     const auto in = function(R"(

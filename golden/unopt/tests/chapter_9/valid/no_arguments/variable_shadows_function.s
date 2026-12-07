@@ -50,7 +50,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -116,7 +116,7 @@ main:
 .lnot_true@4:
    LDA   #$01
 .lnot_end@5:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

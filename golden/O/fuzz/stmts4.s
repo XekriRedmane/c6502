@@ -451,7 +451,6 @@ f24:
    ASL
    LDA   #$00
    ROL
-   LDY   #$00
    STA   (gp8),Y
    LDA   __local_f24__l29
    ORA   #$C6

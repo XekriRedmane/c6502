@@ -58,7 +58,7 @@ callee:
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -82,7 +82,7 @@ callee:
    INY
    STA   (FP),Y
 .and_end@1:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -152,7 +152,7 @@ callee:
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -176,7 +176,7 @@ callee:
    INY
    STA   (FP),Y
 .and_end@4:
-   LDY   #$0B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -214,7 +214,7 @@ callee:
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -444,7 +444,7 @@ main:
 .cmp_true@15:
    LDA   #$01
 .cmp_end@16:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -495,7 +495,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   INY
    LDA   (FP),Y
    TAX
    INY

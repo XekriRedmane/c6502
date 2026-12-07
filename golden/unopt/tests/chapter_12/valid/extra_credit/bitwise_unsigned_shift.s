@@ -206,7 +206,7 @@ main:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -304,7 +304,7 @@ main:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -405,7 +405,7 @@ main:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   LDY   #$29
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -485,7 +485,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2D
+   INY
    LDA   (FP),Y
    TAX
    INY

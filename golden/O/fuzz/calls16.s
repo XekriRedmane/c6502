@@ -169,7 +169,7 @@ f0:
    BCC   .carry_inc@0
    INC   __zpabi_f3__p3_1
 .carry_inc@0:
-   LDY   #$00
+   DEY
    STA   (__local_f0__pp),Y
    LDA   __zpabi_f3__p3_1
    INY

@@ -340,7 +340,7 @@ f22:
 .carry_inc@0:
    DEC   __local_f22__0
    LDA   __local_f22__0
-   LDY   #$00
+   DEY
    STA   (__local_f22__pp23),Y
    LDA   __zpabi_mix__v_0
    INY

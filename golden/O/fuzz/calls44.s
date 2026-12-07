@@ -488,7 +488,6 @@ f2:
 .sx_done@4:
    STA   $C8
    LDA   $C5
-   LDY   #$0E
    EOR   (FP),Y
    STA   $81
    LDA   $C4

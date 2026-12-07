@@ -58,7 +58,7 @@ clear_page1:
    JMP   .loop@1_break
 .lb_skip@1:
    LDA   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y

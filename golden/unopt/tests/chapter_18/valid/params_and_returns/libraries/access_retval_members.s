@@ -57,7 +57,7 @@ return_small_struct:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -202,7 +202,7 @@ return_nested_struct:
 .lnot_true@2:
    LDA   #$01
 .lnot_end@3:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -215,7 +215,7 @@ return_nested_struct:
    JMP   .if_end@0
 .lb_skip@0:
    LDA   #$01
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -224,7 +224,7 @@ return_nested_struct:
    BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -368,7 +368,7 @@ return_nested_struct:
    BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
-   LDY   #$20
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

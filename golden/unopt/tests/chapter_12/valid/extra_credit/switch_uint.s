@@ -184,7 +184,7 @@ switch_on_uint:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$07
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -211,7 +211,7 @@ switch_on_uint:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$07
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -256,7 +256,7 @@ main:
    BPL   .sx_done@10
    LDA   #$FF
 .sx_done@10:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -406,7 +406,7 @@ main:
    RTS
 .if_end@1:
    LDA   #$0A
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -415,7 +415,7 @@ main:
    BPL   .sx_done@18
    LDA   #$FF
 .sx_done@18:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -510,7 +510,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$15
+   INY
    LDA   (FP),Y
    TAX
    INY

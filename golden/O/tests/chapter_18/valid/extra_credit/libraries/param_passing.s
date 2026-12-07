@@ -1036,7 +1036,7 @@ pass_xmm_union_in_memory:
 .lb_skip@5:
    JMP   .pass_xmm_union_in_memory@jthread@2
 .lb_skip@4:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    CMP   #$F0
    BNE   .lb_skip@5
@@ -1071,7 +1071,7 @@ pass_xmm_union_in_memory:
 .lb_skip@6:
    JMP   .pass_xmm_union_in_memory@jthread@2
 .lb_skip@3:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    BNE   .lb_skip@6
    DEY
@@ -1225,7 +1225,7 @@ pass_xmm_union_in_memory:
    LDA   FP+1
    ADC   #$00
    STA   __local_pass_xmm_union_in_memory__8+1
-   LDY   #$08
+   INY
    LDA   (__local_pass_xmm_union_in_memory__8),Y
    STA   __local_pass_xmm_union_in_memory__7
    INY
@@ -1352,7 +1352,7 @@ pass_xmm_union_in_memory:
    LDA   FP+1
    ADC   #$00
    STA   __local_pass_xmm_union_in_memory__8+1
-   LDY   #$08
+   INY
    LDA   (__local_pass_xmm_union_in_memory__8),Y
    STA   __local_pass_xmm_union_in_memory__7
    INY
@@ -1481,7 +1481,7 @@ pass_xmm_union_in_memory:
    LDA   FP+1
    ADC   #$00
    STA   __local_pass_xmm_union_in_memory__8+1
-   LDY   #$08
+   INY
    LDA   (__local_pass_xmm_union_in_memory__8),Y
    STA   __local_pass_xmm_union_in_memory__7
    INY
@@ -1658,7 +1658,7 @@ pass_borderline_xmm_union:
 .lb_skip@14:
    JMP   .pass_borderline_xmm_union@jthread@3
 .lb_skip@13:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    CMP   #$22
    BNE   .lb_skip@14
@@ -1694,7 +1694,7 @@ pass_borderline_xmm_union:
 .lb_skip@15:
    JMP   .pass_borderline_xmm_union@jthread@3
 .lb_skip@12:
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
    BNE   .lb_skip@15
    DEY
@@ -1874,7 +1874,7 @@ pass_borderline_xmm_union:
    LDA   FP+1
    ADC   #$00
    STA   __local_pass_borderline_xmm_union__8+1
-   LDY   #$08
+   INY
    LDA   (__local_pass_borderline_xmm_union__8),Y
    STA   __local_pass_borderline_xmm_union__7
    INY
@@ -2003,7 +2003,7 @@ pass_borderline_xmm_union:
    LDA   FP+1
    ADC   #$00
    STA   __local_pass_borderline_xmm_union__8+1
-   LDY   #$08
+   INY
    LDA   (__local_pass_borderline_xmm_union__8),Y
    STA   __local_pass_borderline_xmm_union__7
    INY

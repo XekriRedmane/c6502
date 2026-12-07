@@ -92,7 +92,7 @@ target:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$0C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -210,7 +210,7 @@ target:
    STA   (FP),Y
 .switch@0_break:
    TAX
-   LDY   #$05
+   DEY
    LDA   (FP),Y
 
    ; epilogue

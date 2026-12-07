@@ -132,7 +132,7 @@ main:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -172,7 +172,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$0A
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$80
@@ -209,7 +209,7 @@ main:
 .sx_neg@1:
    LDA   #$FF
 .sx_done@2:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -248,7 +248,7 @@ main:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -288,7 +288,7 @@ main:
    LDA   #$03
    CLC
    ADC   #$FD
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$00
    ADC   #$FF
@@ -340,7 +340,7 @@ main:
 .lnot_true@4:
    LDA   #$01
 .lnot_end@5:
-   LDY   #$29
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -391,7 +391,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2B
+   INY
    LDA   (FP),Y
    TAX
    INY

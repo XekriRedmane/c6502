@@ -284,7 +284,7 @@ f5:
    STA   __local_f5__3
    STA   __local_f5__2
    STA   __local_f5__1
-   LDY   #$04
+   INY
    LDA   (FP),Y
    BMI   .sx_neg@3
    LDA   #$00
@@ -566,7 +566,6 @@ f3:
    LDA   #$FF
 .sx_done@9:
    STA   $C1
-   LDY   #$11
    LDA   (FP),Y
    ORA   #$01
    STA   HARGS+2
@@ -1248,7 +1247,6 @@ f1:
    BCC   .carry_inc@4
    INC   __local_f1__1
 .carry_inc@4:
-   LDY   #$00
    STA   (__zpabi_f1__pp_0),Y
    LDA   __local_f1__1
    INY

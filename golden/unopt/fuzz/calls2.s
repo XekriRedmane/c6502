@@ -415,7 +415,7 @@ f1:
    ASL
    LDA   #$00
    ROL
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -452,7 +452,7 @@ f1:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   LDY   #$27
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -575,7 +575,7 @@ f1:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   LDY   #$3E
+   INY
    STA   (FP),Y
    LDY   #$3B
    LDA   (FP),Y
@@ -602,7 +602,7 @@ f1:
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
-   LDY   #$45
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -772,7 +772,7 @@ f0:
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
-   LDY   #$14
+   INY
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
@@ -807,7 +807,7 @@ f0:
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
@@ -845,7 +845,7 @@ f0:
 .sx_neg@27:
    LDA   #$FF
 .sx_done@28:
-   LDY   #$1E
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -880,7 +880,7 @@ f0:
    BPL   .sx_done@30
    LDA   #$FF
 .sx_done@30:
-   LDY   #$28
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -959,7 +959,7 @@ f0:
    ASL
    LDA   #$00
    ROL
-   LDY   #$32
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -982,7 +982,7 @@ f0:
 .sx_neg@32:
    LDA   #$FF
 .sx_done@33:
-   LDY   #$35
+   INY
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
@@ -998,7 +998,7 @@ f0:
    ASL
    LDA   #$00
    ROL
-   LDY   #$36
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1018,7 +1018,7 @@ f0:
 .sx_neg@35:
    LDA   #$FF
 .sx_done@36:
-   LDY   #$3A
+   INY
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
@@ -1035,7 +1035,7 @@ f0:
 .sx_neg@37:
    LDA   #$FF
 .sx_done@38:
-   LDY   #$3D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1050,7 +1050,7 @@ f0:
 .sx_neg@39:
    LDA   #$FF
 .sx_done@40:
-   LDY   #$40
+   INY
    STA   (FP),Y
    LDA   #$00
    DEY
@@ -1212,12 +1212,12 @@ f0:
    JMP   .and_end@1
 .and_false@0:
    LDA   #$00
-   LDY   #$54
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .and_end@1:
-   LDY   #$54
+   DEY
    LDA   (FP),Y
    LDY   #$56
    STA   (FP),Y

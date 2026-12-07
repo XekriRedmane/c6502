@@ -197,7 +197,7 @@ beam_target_draw:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -231,7 +231,7 @@ beam_target_draw:
    INY
    STA   (FP),Y
 .cond_end@3:
-   LDY   #$22
+   DEY
    LDA   (FP),Y
    LDY   #$24
    STA   (FP),Y
@@ -299,7 +299,7 @@ beam_target_draw:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDY   #$2D
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -328,7 +328,7 @@ beam_target_draw:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDY   #$31
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -364,7 +364,7 @@ beam_target_draw:
    JMP   .loop@0_continue
 .lb_skip@2:
    TXA
-   LDY   #$38
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@11
@@ -373,7 +373,7 @@ beam_target_draw:
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
-   LDY   #$39
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -415,7 +415,7 @@ beam_target_draw:
    ASL
    LDA   #$00
    ROL
-   LDY   #$43
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -448,7 +448,7 @@ beam_target_draw:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$47
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -469,7 +469,7 @@ beam_target_draw:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   LDY   #$4A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -509,7 +509,7 @@ beam_target_draw:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$52
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -522,7 +522,7 @@ beam_target_draw:
    JMP   .loop@0_continue
 .lb_skip@0:
    LDA   beam_y
-   LDY   #$54
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -568,7 +568,7 @@ beam_target_draw:
    ASL
    LDA   #$00
    ROL
-   LDY   #$5D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -591,7 +591,7 @@ beam_target_draw:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   LDY   #$61
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

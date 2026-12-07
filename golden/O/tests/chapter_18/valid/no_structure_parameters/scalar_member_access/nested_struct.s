@@ -271,7 +271,6 @@ test_static_dot:
    JMP   test_auto_dot@tail1
 .if_end@13:
    LDA   #$06
-   LDY   #$00
    STA   (__local_test_static_dot__0),Y
    LDA   #$00
    INY
@@ -417,7 +416,6 @@ test_auto_arrow:
    STA   __local_test_auto_arrow__8
    LDA   __local_test_auto_arrow__s+5
    STA   __local_test_auto_arrow__9
-   LDY   #$00
    LDA   (__local_test_auto_arrow__8),Y
    STA   __local_test_auto_arrow__7
    INY
@@ -490,7 +488,6 @@ test_auto_arrow:
    LDA   __local_test_auto_arrow__s+16
    STA   __local_test_auto_arrow__1
    LDA   #$7B
-   LDY   #$00
    STA   (__local_test_auto_arrow__0),Y
    LDA   #$00
    INY
@@ -1725,7 +1722,6 @@ test_array_of_struct_pointers:
    TXA
    RTS
 .if_end@92:
-   LDY   #$01
    LDA   (__local_test_array_of_struct_pointers__ptr_array_0),Y
    STA   __local_test_array_of_struct_pointers__2
    INY
@@ -1822,7 +1818,7 @@ test_array_of_struct_pointers:
    TXA
    RTS
 .if_end@96:
-   LDY   #$08
+   DEY
    LDA   (__local_test_array_of_struct_pointers__8),Y
    BEQ   .if_end@99
    CPX   #$00

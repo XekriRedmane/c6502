@@ -309,7 +309,7 @@ display_status_bar:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$0C
+   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -412,7 +412,7 @@ print_panel_name:
    ASL
    LDA   #$00
    ROL
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -703,7 +703,7 @@ key_or_button:
    JMP   .or_true@2
 .lb_skip@1:
    LDA   INPUT_MODE
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -729,7 +729,7 @@ key_or_button:
    JMP   .and_false@4
 .lb_skip@0:
    LDA   BUTN
-   LDY   #$0C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -814,7 +814,7 @@ key_or_button:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$1A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -833,7 +833,7 @@ key_or_button:
    INY
    STA   (FP),Y
 .and_end@5:
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -852,7 +852,7 @@ key_or_button:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
@@ -2027,7 +2027,7 @@ display_char_stats:
    JMP   .and_false@8
 .lb_skip@2:
    LDA   #<STATS_TEMPLATE
-   LDY   #$B9
+   INY
    STA   (FP),Y
    LDA   #>STATS_TEMPLATE
    INY
@@ -2102,7 +2102,7 @@ display_char_stats:
    INY
    STA   (FP),Y
 .and_end@9:
-   LDY   #$C4
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2248,7 +2248,7 @@ display_char_stats:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$D8
+   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -2272,7 +2272,7 @@ display_char_stats:
 .lnot_true@17:
    LDA   #$01
 .lnot_end@18:
-   LDY   #$DE
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

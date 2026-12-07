@@ -330,7 +330,6 @@ f1:
    LDA   #$FF
 .sx_done@2:
    STA   $80
-   LDY   #$0C
    LDA   (FP),Y
    ORA   #$01
    STA   HARGS+2

@@ -88,7 +88,7 @@ main:
    STA   (FP),Y
 .cond_end@1:
    TAX
-   LDY   #$07
+   DEY
    LDA   (FP),Y
 
    ; epilogue

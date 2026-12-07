@@ -283,7 +283,7 @@ main:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   LDY   #$19
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -350,7 +350,7 @@ main:
    RTS
 .if_end@1:
    LDA   #<shiftcount
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   #>shiftcount
    INY
@@ -410,7 +410,7 @@ main:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   LDY   #$29
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -526,7 +526,7 @@ main:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   LDY   #$35
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -606,7 +606,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$39
+   INY
    LDA   (FP),Y
    TAX
    INY

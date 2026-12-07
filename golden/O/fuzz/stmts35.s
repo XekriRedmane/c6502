@@ -449,7 +449,6 @@ f16:
    LDA   __local_f16__2
    SEC
    SBC   #$01
-   LDY   #$00
    STA   (__zpabi_f16__pp20_0),Y
    LDA   ga3+8
    CMP   __local_f16__4

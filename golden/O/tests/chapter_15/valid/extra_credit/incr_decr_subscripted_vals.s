@@ -204,7 +204,7 @@ main:
    BCC   .carry_inc@9
    INC   __local_main__4
 .carry_inc@9:
-   LDY   #$00
+   DEY
    LDA   (__local_main__3),Y
    STA   __local_main__0
    INY
@@ -215,7 +215,7 @@ main:
    INC   __local_main__1
 .inc_done@0:
    LDA   __local_main__0
-   LDY   #$00
+   DEY
    STA   (__local_main__3),Y
    LDA   __local_main__1
    INY
@@ -306,7 +306,7 @@ main:
 .carry_inc@16:
    DEC   __local_main__0
    LDA   __local_main__0
-   LDY   #$00
+   DEY
    STA   (__local_main__2),Y
    LDA   __local_main__1
    INY

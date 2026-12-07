@@ -49,7 +49,7 @@ choose_union:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -148,7 +148,7 @@ choose_union:
    CLC
    LDA   FP
    ADC   #$13
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -379,7 +379,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0B
+   INY
    LDA   (FP),Y
    TAX
    INY

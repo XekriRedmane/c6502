@@ -159,7 +159,7 @@ main:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$23
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -386,7 +386,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$3D
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -415,7 +415,7 @@ main:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   LDY   #$43
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -552,7 +552,7 @@ main:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   LDY   #$55
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -627,7 +627,7 @@ main:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   LDY   #$65
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -735,7 +735,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$6D
+   INY
    LDA   (FP),Y
    TAX
    INY

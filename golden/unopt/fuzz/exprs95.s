@@ -37,7 +37,7 @@ check:
 .lnot_true@0:
    LDA   #$01
 .lnot_end@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -53,7 +53,7 @@ check:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$06
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -312,7 +312,7 @@ check:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   LDY   #$29
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

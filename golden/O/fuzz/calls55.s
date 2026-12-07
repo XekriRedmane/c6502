@@ -358,7 +358,7 @@ f1:
    ROL
    STA   $88
    LDA   $C3
-   LDY   #$17
+   INY
    ORA   (FP),Y
    STA   $87
    LDA   $C2
@@ -723,7 +723,7 @@ f0:
    LDA   $CB
    AND   #$07
    STA   HARGS+4
-   LDY   #$11
+   INY
    LDA   (FP),Y
    STA   HARGS
    INY
@@ -790,7 +790,6 @@ f0:
 .sx_done@23:
    STA   $C2
    STA   $C1
-   LDY   #$10
    LDA   (FP),Y
    EOR   #$FF
    STA   $C0

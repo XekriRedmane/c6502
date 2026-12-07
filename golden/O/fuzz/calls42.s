@@ -341,7 +341,6 @@ f0:
 .sx_done@12:
    STA   $C0
    STA   $84
-   LDY   #$0A
    LDA   (FP),Y
    STA   $85
    LDY   #$04

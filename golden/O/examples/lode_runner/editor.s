@@ -985,7 +985,6 @@ edit_level_key_loop:
    STA   LEVEL_SAVED
 .i1_if_end@26:
    LDA   __local_edit_level_key_loop__3
-   LDY   #$00
    STA   (cursor_cell@ret),Y
    JSR   draw_sprite_page1
 .loop@24_start:

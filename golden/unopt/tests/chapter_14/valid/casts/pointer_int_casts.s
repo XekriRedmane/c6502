@@ -174,7 +174,7 @@ pointer_to_int:
    BPL   .sx_done@4
    LDA   #$FF
 .sx_done@4:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -616,7 +616,7 @@ main:
 .lnot_true@17:
    LDA   #$01
 .lnot_end@18:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -669,7 +669,7 @@ main:
 .lnot_true@19:
    LDA   #$01
 .lnot_end@20:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -722,7 +722,7 @@ main:
 .lnot_true@21:
    LDA   #$01
 .lnot_end@22:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -775,7 +775,7 @@ main:
 .lnot_true@23:
    LDA   #$01
 .lnot_end@24:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -828,7 +828,7 @@ main:
 .lnot_true@25:
    LDA   #$01
 .lnot_end@26:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -879,7 +879,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$15
+   INY
    LDA   (FP),Y
    TAX
    INY

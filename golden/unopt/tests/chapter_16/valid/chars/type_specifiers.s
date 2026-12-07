@@ -35,7 +35,7 @@ main:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$02
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@2
@@ -86,7 +86,7 @@ main:
    RTS
 .if_end@0:
    LDA   b
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -138,7 +138,7 @@ main:
    RTS
 .if_end@1:
    LDA   c
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -190,7 +190,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$00
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -216,7 +216,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -334,7 +334,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1E
+   INY
    LDA   (FP),Y
    TAX
    INY

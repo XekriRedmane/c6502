@@ -1842,7 +1842,7 @@ attr_ptr_and_mask:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$0C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3083,7 +3083,7 @@ instr_get_prop:
    ASL
    LDA   #$00
    ROL
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3098,7 +3098,7 @@ instr_get_prop:
    LDA   Z_HEADER_ADDR
    CLC
    ADC   #$0A
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
    ADC   #$00
@@ -3891,7 +3891,7 @@ instr_get_prop_addr:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4113,7 +4113,7 @@ instr_get_next_prop:
    ASL
    LDA   #$00
    ROL
-   LDY   #$18
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4508,7 +4508,7 @@ instr_put_prop:
    ASL
    LDA   #$00
    ROL
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

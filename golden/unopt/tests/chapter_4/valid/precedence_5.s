@@ -60,7 +60,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -101,7 +101,7 @@ main:
    INY
    STA   (FP),Y
 .and_end@1:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    CLC
    ADC   #$01

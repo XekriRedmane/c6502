@@ -136,7 +136,7 @@ target:
    STA   (FP),Y
 .cond_end@1:
    TAX
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
 
    ; epilogue

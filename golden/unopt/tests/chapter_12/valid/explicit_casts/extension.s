@@ -40,7 +40,7 @@ int_to_ulong:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -472,7 +472,7 @@ main:
 .lnot_true@11:
    LDA   #$01
 .lnot_end@12:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -512,7 +512,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$0A
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -568,7 +568,7 @@ main:
 .lnot_true@13:
    LDA   #$01
 .lnot_end@14:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -658,7 +658,7 @@ main:
 .lnot_true@15:
    LDA   #$01
 .lnot_end@16:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -748,7 +748,7 @@ main:
 .lnot_true@17:
    LDA   #$01
 .lnot_end@18:
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -786,7 +786,7 @@ main:
    RTS
 .if_end@3:
    LDA   #$A0
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$FF
    INY
@@ -868,7 +868,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1D
+   INY
    LDA   (FP),Y
    TAX
    INY

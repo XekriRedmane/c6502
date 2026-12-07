@@ -286,9 +286,9 @@ __main_end	EQU	$0962
 __main_load_end	EQU	$0962
 __text_load	EQU	$0962
 __text_start	EQU	$0962
-__text_size	EQU	$0F9A
-__text_end	EQU	$18FC
-__text_load_end	EQU	$18FC
+__text_size	EQU	$0F98
+__text_end	EQU	$18FA
+__text_load_end	EQU	$18FA
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -538,7 +538,6 @@ push:
 .carry_inc@1:
    DEC   Z_SP
    TXA
-   LDY   #$00
    STA   (Z_SP),Y
    INC   STACK_COUNT
    LDA   STACK_COUNT
@@ -738,15 +737,15 @@ do_0op:
    BCS   .default@16
    ASL
    TAY
-   LDA   $0ACF,Y
+   LDA   $0ACD,Y
    PHA
    LDA   .jtab@0,Y
    PHA
    RTS
 .jtab@0:
-   DC.B  $E5, $0A, $E8, $0A, $0B, $11, $EE, $0A
-   DC.B  $00, $0B, $F6, $31, $8F, $32, $FF, $2B
-   DC.B  $F7, $0A, $8A, $09, $05, $2C, $1E, $12
+   DC.B  $E3, $0A, $E6, $0A, $09, $11, $EC, $0A
+   DC.B  $FE, $0A, $F6, $31, $8F, $32, $FF, $2B
+   DC.B  $F5, $0A, $88, $09, $05, $2C, $1C, $12
 .case@4:
    JMP   branch@tail1
 .case@5:
@@ -773,16 +772,16 @@ do_1op:
 .lb_skip@0:
    ASL
    TAY
-   LDA   $0B17,Y
+   LDA   $0B15,Y
    PHA
    LDA   .jtab@1,Y
    PHA
    RTS
 .jtab@1:
-   DC.B  $35, $0B, $60, $14, $21, $15, $2D, $15
-   DC.B  $F1, $16, $8C, $0A, $A7, $0A, $43, $0B
-   DC.B  $1B, $2C, $02, $13, $4B, $0B, $50, $0B
-   DC.B  $55, $0B, $60, $0B, $68, $0B, $70, $0B
+   DC.B  $33, $0B, $5E, $14, $1F, $15, $2B, $15
+   DC.B  $EF, $16, $8A, $0A, $A5, $0A, $41, $0B
+   DC.B  $1B, $2C, $00, $13, $49, $0B, $4E, $0B
+   DC.B  $53, $0B, $5E, $0B, $66, $0B, $6E, $0B
 .case@18:
    TXA
    ORA   OPERANDS
@@ -836,15 +835,15 @@ do_var:
 .lb_skip@2:
    ASL
    TAY
-   LDA   $0B93,Y
+   LDA   $0B91,Y
    PHA
    LDA   .jtab@3,Y
    PHA
    RTS
 .jtab@3:
-   DC.B  $A5, $0B, $3D, $0C, $6E, $0C, $1D, $17
-   DC.B  $B0, $2D, $8F, $0C, $94, $0C, $82, $18
-   DC.B  $9B, $0C, $A2, $0C
+   DC.B  $A3, $0B, $3B, $0C, $6C, $0C, $1B, $17
+   DC.B  $B0, $2D, $8D, $0C, $92, $0C, $80, $18
+   DC.B  $99, $0C, $A0, $0C
 .case@61:
    LDA   OPERANDS
    ORA   OPERANDS+1
@@ -1157,19 +1156,19 @@ do_2op:
 .lb_skip@1:
    ASL
    TAY
-   LDA   $0DCF,Y
+   LDA   $0DCD,Y
    PHA
    LDA   .jtab@2,Y
    PHA
    RTS
 .jtab@2:
-   DC.B  $1B, $2C, $FF, $0D, $60, $0E, $73, $0E
-   DC.B  $7F, $0E, $8B, $0E, $3B, $15, $9E, $0E
-   DC.B  $BB, $0E, $CB, $0E, $9A, $15, $A9, $15
-   DC.B  $BF, $15, $D8, $0E, $43, $13, $E5, $0E
-   DC.B  $00, $0F, $1A, $16, $7B, $16, $BB, $16
-   DC.B  $19, $0F, $27, $0F, $B3, $17, $2C, $18
-   DC.B  $6A, $18
+   DC.B  $1B, $2C, $FD, $0D, $5E, $0E, $71, $0E
+   DC.B  $7D, $0E, $89, $0E, $39, $15, $9C, $0E
+   DC.B  $B9, $0E, $C9, $0E, $98, $15, $A7, $15
+   DC.B  $BD, $15, $D6, $0E, $41, $13, $E3, $0E
+   DC.B  $FE, $0E, $18, $16, $79, $16, $B9, $16
+   DC.B  $17, $0F, $25, $0F, $B1, $17, $2A, $18
+   DC.B  $68, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC

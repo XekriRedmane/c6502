@@ -221,7 +221,7 @@ make_struct_outer:
    BCC   .carry_inc@0
    INC   __local_make_struct_outer__seed_1
 .carry_inc@0:
-   LDY   #$08
+   INY
    STA   (__local_make_struct_outer__1),Y
    LDA   __local_make_struct_outer__seed_1
    INY
@@ -335,7 +335,7 @@ make_struct_outermost:
    BCC   .carry_inc@1
    INC   __local_make_struct_outermost__seed_1
 .carry_inc@1:
-   LDY   #$0A
+   INY
    STA   (__local_make_struct_outermost__8),Y
    LDA   __local_make_struct_outermost__seed_1
    INY

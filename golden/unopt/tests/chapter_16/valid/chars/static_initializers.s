@@ -77,7 +77,7 @@ main:
    RTS
 .if_end@0:
    LDA   from_double
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -129,7 +129,7 @@ main:
    RTS
 .if_end@1:
    LDA   from_uint
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   from_uint
    BMI   .sx_neg@4
@@ -138,7 +138,7 @@ main:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$0A
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -202,7 +202,7 @@ main:
    RTS
 .if_end@2:
    LDA   from_ulong
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -254,7 +254,7 @@ main:
    RTS
 .if_end@3:
    LDA   schar_from_uint
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   schar_from_uint
    BMI   .sx_neg@11
@@ -263,7 +263,7 @@ main:
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
-   LDY   #$14
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -327,7 +327,7 @@ main:
    RTS
 .if_end@4:
    LDA   schar_from_ulong
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   schar_from_ulong
    BMI   .sx_neg@16
@@ -336,7 +336,7 @@ main:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   LDY   #$1A
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@18
@@ -387,7 +387,7 @@ main:
    RTS
 .if_end@5:
    LDA   schar_from_double
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   schar_from_double
    BMI   .sx_neg@21
@@ -396,7 +396,7 @@ main:
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   LDY   #$1E
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@23
@@ -446,7 +446,7 @@ main:
    RTS
 .if_end@6:
    LDA   uchar_from_int
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -498,7 +498,7 @@ main:
    RTS
 .if_end@7:
    LDA   uchar_from_uint
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -550,7 +550,7 @@ main:
    RTS
 .if_end@8:
    LDA   uchar_from_ulong
-   LDY   #$29
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -602,7 +602,7 @@ main:
    RTS
 .if_end@9:
    LDA   uchar_from_double
-   LDY   #$2D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -654,7 +654,7 @@ main:
    RTS
 .if_end@10:
    LDA   schar_from_long
-   LDY   #$31
+   INY
    STA   (FP),Y
    LDA   schar_from_long
    BMI   .sx_neg@34
@@ -663,7 +663,7 @@ main:
 .sx_neg@34:
    LDA   #$FF
 .sx_done@35:
-   LDY   #$32
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@36
@@ -714,7 +714,7 @@ main:
    RTS
 .if_end@11:
    LDA   uchar_from_long
-   LDY   #$35
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -779,7 +779,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$39
+   INY
    LDA   (FP),Y
    TAX
    INY

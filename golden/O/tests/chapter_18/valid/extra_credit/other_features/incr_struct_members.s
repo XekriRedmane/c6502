@@ -115,7 +115,7 @@ main:
 .carry_inc@0:
    DEC   __local_main__my_struct_0
    LDA   __local_main__my_struct_0
-   LDY   #$01
+   DEY
    STA   (__local_main__my_struct_4),Y
    LDA   __local_main__my_struct_3
    INY
@@ -179,7 +179,6 @@ main:
    LDA   #$05
    RTS
 .if_end@4:
-   LDY   #$00
    LDA   (__local_main__my_struct_4),Y
    CMP   #$01
    BEQ   .if_end@5
@@ -187,7 +186,7 @@ main:
    LDA   #$06
    RTS
 .if_end@5:
-   LDY   #$01
+   INY
    LDA   (__local_main__my_struct_4),Y
    STA   __local_main__my_struct_3
    INY
@@ -236,7 +235,7 @@ main:
    RTS
 .if_end@10:
    LDA   #$FF
-   LDY   #$03
+   INY
    STA   (__local_main__my_struct_4),Y
    LDA   #$01
    INY
@@ -286,7 +285,7 @@ main:
    INC   __local_main__my_struct_3
 .inc_done@1:
    LDA   __local_main__my_struct_0
-   LDY   #$01
+   DEY
    STA   (__local_main__my_struct_4),Y
    LDA   __local_main__my_struct_3
    INY
@@ -335,7 +334,7 @@ main:
    LDA   #$FF
    ADC   __local_main__1
    STA   __local_main__my_struct_3
-   LDY   #$00
+   DEY
    LDA   (__local_main__my_struct_0),Y
    STA   __local_main__my_struct_0
    LDA   #$00
@@ -356,7 +355,6 @@ main:
    LDA   #$FF
    ADC   __local_main__1
    STA   __local_main__my_struct_1
-   LDY   #$00
    LDA   (__local_main__my_struct_2),Y
    STA   __local_main__my_struct_3
    INY
@@ -370,7 +368,7 @@ main:
    LDA   #$0C
    RTS
 .if_end@15:
-   LDY   #$00
+   DEY
    LDA   (__local_main__0),Y
    CMP   #$58
    BNE   .main@jthread@2

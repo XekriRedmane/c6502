@@ -193,7 +193,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -360,7 +360,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$21
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -69,7 +69,7 @@ main:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -188,7 +188,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0E
+   INY
    LDA   (FP),Y
    TAX
    INY

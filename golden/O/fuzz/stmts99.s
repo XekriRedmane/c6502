@@ -700,7 +700,6 @@ main:
    STA   gs9+3
    LDA   __zpabi_mix__v_0
    STA   gs9+2
-   LDY   #$00
    STA   (gp10),Y
    LDA   #$B5
    STA   __local_main__l39

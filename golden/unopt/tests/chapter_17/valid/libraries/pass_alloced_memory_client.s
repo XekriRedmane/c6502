@@ -57,7 +57,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -192,7 +192,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$12
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

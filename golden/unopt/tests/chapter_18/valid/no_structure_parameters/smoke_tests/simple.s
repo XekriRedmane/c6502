@@ -182,7 +182,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$17
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -217,7 +217,7 @@ main:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -326,7 +326,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -372,7 +372,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$29
+   INY
    LDA   (FP),Y
    TAX
    INY

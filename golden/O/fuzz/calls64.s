@@ -194,7 +194,6 @@ f2:
    BCC   .carry_inc@0
    INC   __local_f2__l0_3
 .carry_inc@0:
-   LDY   #$00
    STA   (__local_f2__pp),Y
    LDA   __local_f2__l0_3
    INY
@@ -204,7 +203,7 @@ f2:
    STA   __local_f2__l0_2
    STA   __local_f2__l0_3
    DEY
-   JMP   .loop@0_start
+   BEQ   .loop@0_start
 .f2@rot@0:
    LDA   __local_f2__l0_0
    CLC

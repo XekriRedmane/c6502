@@ -344,7 +344,7 @@ f3:
    LDA   #$01
 .or_end@2:
    STA   __local_f3__7
-   LDY   #$03
+   INY
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -580,7 +580,6 @@ f2:
    STA   $C5
    LDA   $80
    SEC
-   LDY   #$0F
    SBC   (FP),Y
    STA   $C4
    BCS   .carry_inc@2
@@ -783,7 +782,6 @@ f2:
 .sx_done@20:
    STA   $82
    STA   $81
-   LDY   #$15
    LDA   (FP),Y
    STA   $84
    LDA   $82
@@ -1007,7 +1005,6 @@ f1:
 .sx_done@30:
    STA   $81
    STA   $80
-   LDY   #$09
    LDA   (FP),Y
    CMP   $80
    BNE   .cmp_true@31
@@ -1247,7 +1244,6 @@ f0:
    STA   $82
    STA   $81
    STA   $80
-   LDY   #$10
    LDA   (FP),Y
    STA   $CB
    LDA   $CC
@@ -1327,7 +1323,6 @@ f0:
    STA   $83
    STA   $82
    STA   $81
-   LDY   #$10
    LDA   (FP),Y
    STA   $84
    LDA   $83

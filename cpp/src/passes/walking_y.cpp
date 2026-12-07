@@ -43,7 +43,8 @@
 // 2 turns into an `INY` saves 1. The pass rewrites the loop when the
 // bytes saved are positive, or zero with at least one load removed. A
 // load counts as removed only when `y_peephole` would have kept it,
-// which it does for the first load after each label or call. Without
+// which it does for the first load after a call, and after a label
+// unless every way into the label carries a 0 in Y. Without
 // step 2, the accesses after the loop's fall-through exit, up to the
 // next label, also lose their setups and read the 0 that the loop
 // leaves in Y. `y_peephole` would drop those setups by following Y from
@@ -75,6 +76,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <map>
 #include <optional>
 #include <set>
 #include <string>
@@ -501,6 +503,49 @@ std::optional<std::vector<std::size_t>> walk(const InstrVec& instrs, const Label
   return chains;
 }
 
+// Returns whether `y_peephole` follows Y into the label at `instrs[k]`,
+// as passes/y_peephole.h describes: a `.` label defined once that only
+// branches and jumps before it name.
+bool y_peephole_follows(const InstrVec& instrs, std::size_t k) {
+  const std::string& name = std::get<ir::Label>(instrs[k]).name;
+  if (!name.starts_with('.')) {
+    return false;
+  }
+  for (std::size_t j = 0; j < instrs.size(); ++j) {
+    const auto& ins = instrs[j];
+    if (const auto* label = as<ir::Label>(ins)) {
+      if (j != k && label->name == name) {
+        return false;
+      }
+    } else if (const auto* branch = as<ir::Branch>(ins)) {
+      if (branch->target == name && j > k) {
+        return false;
+      }
+    } else if (const auto* jump = as<ir::Jump>(ins)) {
+      if (jump->target == name && j > k) {
+        return false;
+      }
+    } else if (const auto* table = as<ir::JumpTable>(ins)) {
+      const auto entries = table_labels(*table);
+      if (std::find(entries.begin(), entries.end(), name) != entries.end()) {
+        return false;
+      }
+    }
+    bool named = false;
+    for_each_operand<true>(ins, [&](const ir::Type_operand& op) {
+      if (const auto* low = as<ir::ImmLabelLow>(op)) {
+        named = named || low->name == name;
+      } else if (const auto* high = as<ir::ImmLabelHigh>(op)) {
+        named = named || high->name == name;
+      }
+    });
+    if (named) {
+      return false;
+    }
+  }
+  return true;
+}
+
 std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& labels,
                                      std::size_t h, std::size_t b,
                                      const SymbolAddrs* zp_symbols) {
@@ -511,11 +556,31 @@ std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& lab
   std::vector<std::size_t> zero_loads;
   std::vector<std::size_t> zero_setups;
   int removed = 0;
+  // Whether `y_peephole` knows that Y holds 0, which it does after a
+  // load, and at a label it follows when every way in carries the 0.
+  // `ways` holds, for each label after a branch or jump to it, whether
+  // the ways in so far carry it, and `reached` whether the code falls
+  // into the instruction.
   bool known = false;
+  bool reached = true;
+  std::map<std::string, bool> ways;
   for (std::size_t k = h; k <= b; ++k) {
     const auto& ins = instrs[k];
-    if (isa<ir::Label>(ins)) {
-      known = false;
+    if (const auto* label = as<ir::Label>(ins)) {
+      const auto it = ways.find(label->name);
+      if (k != h && y_peephole_follows(instrs, k) && (reached || it != ways.end())) {
+        known = (!reached || known) && (it == ways.end() || it->second);
+      } else {
+        known = false;
+      }
+      reached = true;
+    } else if (const auto* branch = as<ir::Branch>(ins); branch != nullptr && reached) {
+      ways.emplace(branch->target, true).first->second &= known;
+    } else if (const auto* jump = as<ir::Jump>(ins); jump != nullptr && reached) {
+      ways.emplace(jump->target, true).first->second &= known;
+    }
+    if (isa<ir::Jump, ir::Return, ir::Ret, ir::JumpTable>(ins)) {
+      reached = false;
     }
     switch (y_use(ins)) {
       case YUse::kNone:

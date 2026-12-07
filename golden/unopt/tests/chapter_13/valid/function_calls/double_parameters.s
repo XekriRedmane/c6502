@@ -642,7 +642,7 @@ check_arguments:
    RTS
 .if_end@3:
    LDA   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -744,7 +744,7 @@ check_arguments:
    RTS
 .if_end@4:
    LDA   #$00
-   LDY   #$13
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -845,7 +845,7 @@ check_arguments:
    RTS
 .if_end@5:
    LDA   #$00
-   LDY   #$1D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -947,7 +947,7 @@ check_arguments:
    RTS
 .if_end@6:
    LDA   #$00
-   LDY   #$27
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1062,7 +1062,7 @@ check_arguments:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$31
+   INY
    LDA   (FP),Y
    TAX
    INY

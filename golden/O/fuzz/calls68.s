@@ -365,7 +365,6 @@ f2:
 .sx_done@19:
    STA   $83
    STA   $82
-   LDY   #$0E
    LDA   (FP),Y
    BMI   .sx_neg@20
    LDA   #$00
@@ -375,7 +374,7 @@ f2:
 .sx_done@21:
    STA   $81
    STA   $80
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    ORA   #$01
    STA   HARGS+4
@@ -427,7 +426,6 @@ f2:
    STA   $82
    STA   $81
    STA   $80
-   LDY   #$0C
    LDA   (FP),Y
    CLC
    SBC   g0
@@ -651,7 +649,7 @@ f2:
    STA   $82
    STA   $81
    LDA   $C6
-   LDY   #$0D
+   DEY
    AND   (FP),Y
    STA   $80
    SEC

@@ -248,7 +248,7 @@ f7:
    BEQ   .if_end@0
    LDA   #$03
    STA   g1
-   LDY   #$00
+   DEY
    LDA   (gp5),Y
    STA   __local_f7__1
    ASL
@@ -289,7 +289,7 @@ f7:
 .if_end@0:
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
+   DEY
    STY   HARGS+9
    STY   HARGS+10
    STA   HARGS+11
@@ -418,7 +418,6 @@ main:
    LDA   #$FF
 .sx_done@17:
    STA   __local_main__2
-   LDY   #$00
    LDA   (gp6),Y
    STA   __zpabi_mix__v_0
    INY

@@ -317,7 +317,6 @@ main:
    BEQ   .if_else@5
    LDA   #$FF
    STA   __local_main__3
-   LDY   #$00
    STA   (gp7),Y
    LDA   #$01
    SEC
@@ -337,7 +336,7 @@ main:
    STA   g1+1
    STY   g1+2
    STA   g1+3
-   JMP   .if_end@4
+   BEQ   .if_end@4
 .if_else@5:
    LDA   __local_main__l17
    CMP   gs6+2

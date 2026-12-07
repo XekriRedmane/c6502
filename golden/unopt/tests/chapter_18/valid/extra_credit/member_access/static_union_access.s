@@ -151,7 +151,7 @@ main:
    RTS
 .if_end@0:
    LDA   #$00
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -168,7 +168,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -181,7 +181,7 @@ main:
    JMP   .loop@0_break
 .lb_skip@2:
    LDA   #<my_union
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #>my_union
    INY
@@ -323,7 +323,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -336,7 +336,7 @@ main:
    JMP   .loop@1_break
 .lb_skip@1:
    LDA   #<my_union
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #>my_union
    INY
@@ -524,7 +524,7 @@ main:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   LDY   #$43
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -619,7 +619,7 @@ main:
    RTS
 .if_end@3:
    LDA   #$00
-   LDY   #$4B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -636,7 +636,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$4D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -649,7 +649,7 @@ main:
    JMP   .loop@2_break
 .lb_skip@0:
    LDA   #<my_union
-   LDY   #$4F
+   INY
    STA   (FP),Y
    LDA   #>my_union
    INY
@@ -823,7 +823,7 @@ main:
    LDA   union_ptr
    CLC
    ADC   #$07
-   LDY   #$62
+   INY
    STA   (FP),Y
    LDA   union_ptr+1
    ADC   #$00
@@ -918,7 +918,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$6B
+   INY
    LDA   (FP),Y
    TAX
    INY

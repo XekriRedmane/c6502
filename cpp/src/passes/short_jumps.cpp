@@ -173,8 +173,7 @@ Instructions drop_dead_stubs(Instructions instrs) {
   return out;
 }
 
-// `apply_y_peephole` holds no value of Y, as after a label, a `JSR`, or
-// a `TAY`.
+// `apply_y_peephole` holds no value of Y, as after a `JSR` or a `TAY`.
 struct YFree {
   bool operator==(const YFree&) const = default;
 };
@@ -202,15 +201,36 @@ struct Known {
   bool operator==(const Known&) const = default;
 };
 
+// Returns the meet of two ways into a label. The result's Y is what the
+// ways carry, which `y_at_label` turns into what `apply_y_peephole`
+// records at the label. `apply_y_peephole` has no value of Y at a label
+// when a way into it has none, or when two ways carry different values.
 Known meet(const Known& a, const Known& b) {
   const auto same = [](const std::optional<bool>& p, const std::optional<bool>& q) {
     return p == q ? p : std::nullopt;
   };
+  YRecord y = YOpaque{};
+  if (std::holds_alternative<YFree>(a.y) || std::holds_alternative<YFree>(b.y) ||
+      (std::holds_alternative<int>(a.y) && std::holds_alternative<int>(b.y) && a.y != b.y)) {
+    y = YFree{};
+  } else if (a.y == b.y) {
+    y = a.y;
+  }
   return Known{.n = same(a.n, b.n),
                .z = same(a.z, b.z),
                .c = same(a.c, b.c),
                .v = same(a.v, b.v),
-               .y = a.y == b.y ? a.y : YRecord{YOpaque{}}};
+               .y = y};
+}
+
+// Returns what `apply_y_peephole` has recorded of Y at a label whose
+// ways carry `ways`. When the ways all carry one value,
+// `apply_y_peephole` keeps the value only if it follows every way into
+// the label, which depends on the text it reads. The passes after this
+// one can add a way, such as the fall through of a `JMP` that this pass
+// turns into a branch.
+YRecord y_at_label(const YRecord& ways) {
+  return std::holds_alternative<int>(ways) ? YRecord{YOpaque{}} : ways;
 }
 
 // Returns the flag that `cond` tests, and the value that makes the
@@ -299,12 +319,17 @@ std::pair<std::optional<bool>, std::optional<bool>> nz_after(const Known& k,
     if (is_reg_y(*dst)) {
       // `apply_y_peephole` drops the `LDY` when its record of Y holds
       // `value`, and otherwise writes an `LDY`, `INY`, or `DEY` that
-      // sets N and Z from `value`.
+      // sets N and Z from `value`. When the record isn't known, a flag
+      // that already holds what the `LDY` would set holds it either way.
       const int* recorded = std::get_if<int>(&k.y);
       if (recorded != nullptr && *recorded == value) {
         keep = true;
       } else if (!std::holds_alternative<YOpaque>(k.y)) {
         loaded = value;
+      } else {
+        const bool n = (value & 0x80) != 0;
+        const bool z = value == 0;
+        return {k.n == n ? k.n : std::nullopt, k.z == z ? k.z : std::nullopt};
       }
     } else if (isa<ir::Reg, ir::Data, ir::ZP>(*dst)) {
       // A constant goes into A or X as `LDA #k` or `LDX #k`, and into
@@ -440,9 +465,7 @@ std::vector<std::optional<Known>> known_states(const Instructions& instrs) {
     if (it == at.end()) {
       return false;
     }
-    Known in = k;
-    in.y = YFree{};
-    const std::optional<Known> next = it->second ? meet(*it->second, in) : in;
+    const std::optional<Known> next = it->second ? meet(*it->second, k) : k;
     if (next == it->second) {
       return false;
     }
@@ -461,6 +484,9 @@ std::vector<std::optional<Known>> known_states(const Instructions& instrs) {
           changed = flow(label->name, *cur) || changed;
         }
         cur = at.at(label->name);
+        if (cur) {
+          cur->y = y_at_label(cur->y);
+        }
         before[k] = cur;
         continue;
       }

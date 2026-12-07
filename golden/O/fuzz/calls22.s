@@ -125,7 +125,6 @@ f3:
    STA   __local_f3__2
    STA   __local_f3__1
    STA   __local_f3__0
-   LDY   #$03
    LDA   (FP),Y
    STA   __local_f3__3
    LDA   __local_f3__2
@@ -876,7 +875,7 @@ f0:
    STA   $C1
    ORA   $C2
    BEQ   .and_false@4
-   LDY   #$0A
+   INY
    LDA   (FP),Y
    INY
    ORA   (FP),Y

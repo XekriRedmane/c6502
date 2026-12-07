@@ -474,7 +474,6 @@ f1:
    LDA   #$FF
 .sx_done@18:
    STA   $80
-   LDY   #$08
    LDA   (FP),Y
    CLC
    SBC   g1

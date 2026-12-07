@@ -75,7 +75,7 @@ main:
    BNE   .cmp_true@2
    LDA   #$00
 .cmp_true@2:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -113,7 +113,7 @@ main:
    RTS
 .if_end@1:
    LDA   #$64
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -122,7 +122,7 @@ main:
    BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -171,7 +171,7 @@ main:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -270,7 +270,7 @@ main:
    RTS
 .cmp_true@10:
    LDA   #$01
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -308,7 +308,7 @@ main:
    RTS
 .vthread@0:
    LDA   #$00
-   LDY   #$13
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -355,7 +355,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$15
+   INY
    LDA   (FP),Y
    TAX
    INY

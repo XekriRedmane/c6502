@@ -401,7 +401,7 @@ return_in_mem:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$2B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -869,7 +869,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$3F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -877,7 +877,7 @@ main:
    JMP   .or_true@2
 .lb_skip@0:
    LDA   #<globl2
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDA   #>globl2
    INY
@@ -928,7 +928,7 @@ main:
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
-   LDY   #$4B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -981,7 +981,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$4F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1027,7 +1027,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$51
+   INY
    LDA   (FP),Y
    TAX
    INY

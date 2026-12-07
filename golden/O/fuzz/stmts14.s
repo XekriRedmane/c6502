@@ -387,7 +387,6 @@ main:
 .case@13:
    LDA   __local_main__l18
    STA   __local_main__l18
-   LDY   #$00
    LDA   (gp6),Y
    STA   __local_main__1
    BMI   .sx_neg@16

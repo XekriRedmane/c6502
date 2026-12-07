@@ -400,7 +400,7 @@ fill_map:
    JMP   .if_end@0
 .lb_skip@0:
    LDA   MAP_WIDTH
-   LDY   #$12
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -823,7 +823,7 @@ draw_map_entities:
    JMP   .if_end@2
 .lb_skip@7:
    LDA   LOCATION_STYLE
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1110,7 +1110,7 @@ draw_map_entities:
    INY
    STA   (FP),Y
 .or_end@6:
-   LDY   #$35
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1203,7 +1203,7 @@ draw_map_entities:
    ASL
    LDA   #$00
    ROL
-   LDY   #$42
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1233,7 +1233,7 @@ draw_map_entities:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$46
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1257,7 +1257,7 @@ draw_map_entities:
    INY
    STA   (FP),Y
 .or_end@11:
-   LDY   #$48
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1276,7 +1276,7 @@ draw_map_entities:
    INY
    STA   (FP),Y
 .and_end@9:
-   LDY   #$4A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1551,7 +1551,7 @@ draw_map_entities:
    LDA   MOB_PTR
    CLC
    ADC   #$0C
-   LDY   #$70
+   INY
    STA   (FP),Y
    LDA   MOB_PTR+1
    ADC   #$00
@@ -1622,7 +1622,7 @@ draw_map_entities:
    INY
    STA   (FP),Y
 .or_end@15:
-   LDY   #$7B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1665,7 +1665,7 @@ draw_map_entities:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$7F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2309,7 +2309,7 @@ check_at_boundary:
    INY
    STA   (FP),Y
 .or_end@26:
-   LDY   #$17
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2361,7 +2361,7 @@ check_at_boundary:
    INY
    STA   (FP),Y
 .or_end@24:
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2413,7 +2413,7 @@ check_at_boundary:
    INY
    STA   (FP),Y
 .or_end@22:
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2459,7 +2459,7 @@ check_at_boundary:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$29
+   INY
    LDA   (FP),Y
    TAX
    INY

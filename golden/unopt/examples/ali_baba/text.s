@@ -558,7 +558,7 @@ num_to_decimal:
    LDY   #$3C
    STA   (FP),Y
 .cond_end@1:
-   LDY   #$3B
+   DEY
    LDA   (FP),Y
    LDY   #$41
    STA   (FP),Y
@@ -604,7 +604,7 @@ num_to_decimal:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$47
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -648,7 +648,7 @@ num_to_decimal:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$4D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1101,7 +1101,7 @@ render_stream:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$35
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1170,7 +1170,7 @@ render_stream:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$3E
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1256,7 +1256,7 @@ text_renderer:
    JMP   .loop@2_break
 .lb_skip@3:
    LDA   #$03
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1810,7 +1810,7 @@ display_message_loop:
    JMP   .loop@5_break
 .lb_skip@6:
    LDA   MSG_LINE_COUNT
-   LDY   #$06
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1855,7 +1855,7 @@ display_message_loop:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1879,7 +1879,7 @@ display_message_loop:
    INY
    STA   (FP),Y
 .or_end@18:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2004,7 +2004,7 @@ display_message_loop:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2061,7 +2061,7 @@ display_message_loop:
    INY
    STA   (FP),Y
 .or_end@23:
-   LDY   #$22
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3033,7 +3033,7 @@ print_string:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3063,7 +3063,7 @@ print_string:
    RTS
 .if_end@26:
    LDA   #$01
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

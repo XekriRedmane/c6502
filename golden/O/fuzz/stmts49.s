@@ -371,7 +371,7 @@ f14:
    INC   __local_f14__1
 .inc_done@1:
    LDA   __local_f14__0
-   LDY   #$00
+   DEY
    STA   (gp7),Y
    LDA   __local_f14__1
    INY

@@ -41,13 +41,13 @@ main:
    JMP   .cond_end@1
 .cond_else@0:
    LDA   #$03
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@1:
-   LDY   #$03
+   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y

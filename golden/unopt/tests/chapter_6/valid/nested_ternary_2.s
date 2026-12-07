@@ -44,7 +44,7 @@ main:
    INY
    STA   (FP),Y
 .cond_end@3:
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
@@ -61,7 +61,7 @@ main:
    INY
    STA   (FP),Y
 .cond_end@1:
-   LDY   #$03
+   DEY
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
@@ -82,13 +82,13 @@ main:
    JMP   .cond_end@7
 .cond_else@6:
    LDA   #$04
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@7:
-   LDY   #$07
+   DEY
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
@@ -105,7 +105,7 @@ main:
    INY
    STA   (FP),Y
 .cond_end@5:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y

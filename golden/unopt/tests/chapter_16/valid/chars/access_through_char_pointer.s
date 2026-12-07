@@ -35,7 +35,7 @@ main:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -99,7 +99,7 @@ main:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$11
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@4
@@ -209,7 +209,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$1A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -251,7 +251,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@2:
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -284,7 +284,7 @@ main:
    RTS
 .if_end@5:
    LDA   #$00
-   LDY   #$21
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -368,7 +368,7 @@ main:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDY   #$37
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -432,7 +432,7 @@ main:
    RTS
 .if_end@6:
    LDA   #$00
-   LDY   #$3C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -449,7 +449,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$3E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -556,7 +556,7 @@ main:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   LDY   #$49
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -615,7 +615,7 @@ main:
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   LDY   #$69
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -676,7 +676,7 @@ main:
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
-   LDY   #$71
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -737,7 +737,7 @@ main:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   LDY   #$79
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -922,7 +922,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@9:
-   LDY   #$8B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -984,7 +984,7 @@ main:
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   LDY   #$91
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1077,7 +1077,7 @@ main:
 .sx_neg@26:
    LDA   #$FF
 .sx_done@27:
-   LDY   #$9A
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1154,7 +1154,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$9F
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -565,7 +565,6 @@ f18:
    BEQ   .sx_done@14
 .if_end@6:
    LDX   #$00
-   LDY   #$00
    BEQ   .loop@2_continue
 .f18@rot@0:
    EOR   (gp7),Y

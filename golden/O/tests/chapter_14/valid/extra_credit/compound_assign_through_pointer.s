@@ -124,7 +124,6 @@ main:
    LDA   #$05
    RTS
 .if_end@4:
-   LDY   #$00
    LDA   (__local_main__6),Y
    STA   HARGS
    INY

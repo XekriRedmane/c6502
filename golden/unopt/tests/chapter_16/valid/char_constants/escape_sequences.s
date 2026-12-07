@@ -71,7 +71,7 @@ main:
    RTS
 .vthread@0:
    LDA   #$00
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -105,7 +105,7 @@ main:
    RTS
 .vthread@1:
    LDA   #$00
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -139,7 +139,7 @@ main:
    RTS
 .vthread@2:
    LDA   #$00
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -173,7 +173,7 @@ main:
    RTS
 .vthread@3:
    LDA   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -207,7 +207,7 @@ main:
    RTS
 .vthread@4:
    LDA   #$00
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -241,7 +241,7 @@ main:
    RTS
 .vthread@5:
    LDA   #$00
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -275,7 +275,7 @@ main:
    RTS
 .vthread@6:
    LDA   #$00
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -309,7 +309,7 @@ main:
    RTS
 .vthread@7:
    LDA   #$00
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -343,7 +343,7 @@ main:
    RTS
 .vthread@8:
    LDA   #$00
-   LDY   #$13
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -377,7 +377,7 @@ main:
    RTS
 .vthread@9:
    LDA   #$00
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -424,7 +424,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$17
+   INY
    LDA   (FP),Y
    TAX
    INY

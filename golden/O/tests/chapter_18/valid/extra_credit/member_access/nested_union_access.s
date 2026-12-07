@@ -266,7 +266,7 @@ test_auto_arrow:
    JMP   test_auto_dot@tail1
 .if_end@11:
    LDA   #$F6
-   LDY   #$00
+   DEY
    STA   (__local_test_auto_arrow__outer_0),Y
    LDA   #$FF
    JSR   test_auto_arrow@run0
@@ -370,7 +370,7 @@ test_static_arrow:
    STA   __local_test_static_arrow__1
    STA   DPTR+1
    LDA   #$F6
-   LDY   #$00
+   DEY
    STA   (__local_test_static_arrow__0),Y
    LDA   #$FF
    JSR   test_auto_arrow@run0
@@ -611,7 +611,6 @@ test_array_of_union_pointers:
    STA   __local_test_array_of_union_pointers__0
    LDA   __local_test_array_of_union_pointers__ptr_arr+3
    STA   __local_test_array_of_union_pointers__1
-   LDY   #$00
    LDA   (__local_test_array_of_union_pointers__0),Y
    STA   __local_test_array_of_union_pointers__4
    INY

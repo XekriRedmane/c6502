@@ -57,7 +57,7 @@ main:
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -78,7 +78,7 @@ main:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -100,7 +100,7 @@ main:
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -223,7 +223,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00

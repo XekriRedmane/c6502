@@ -85,7 +85,7 @@ check_pointers:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -189,7 +189,7 @@ check_pointers:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y

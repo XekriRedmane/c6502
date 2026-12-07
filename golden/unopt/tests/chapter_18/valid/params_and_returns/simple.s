@@ -211,7 +211,7 @@ double_members:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$28
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -570,7 +570,7 @@ main:
    CLC
    LDA   FP
    ADC   #$17
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -619,7 +619,7 @@ main:
    BPL   .sx_done@8
    LDA   #$FF
 .sx_done@8:
-   LDY   #$39
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -672,7 +672,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$3D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -718,7 +718,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$3F
+   INY
    LDA   (FP),Y
    TAX
    INY

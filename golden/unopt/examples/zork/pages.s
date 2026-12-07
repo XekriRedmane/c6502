@@ -155,7 +155,7 @@ set_page_first:
    RTS
 .if_end@0:
    LDA   FIRST_Z_PAGE
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
@@ -598,7 +598,7 @@ find_index_of_page_table:
    INY
    STA   (FP),Y
 .and_end@4:
-   LDY   #$20
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -928,7 +928,7 @@ get_next_code_byte:
    JMP   .if_end@7
 .lb_skip@4:
    LDA   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
    STA   ZCODE_PAGE_VALID
    LDA   #<Z_PC
@@ -1232,7 +1232,7 @@ get_next_code_byte:
    ASL
    LDA   #$00
    ROL
-   LDY   #$4A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1256,7 +1256,7 @@ get_next_code_byte:
    INY
    STA   (FP),Y
 .and_end@10:
-   LDY   #$4C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1350,7 +1350,7 @@ get_next_code_byte:
    CLC
    LDA   FP
    ADC   #$50
-   LDY   #$5A
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2105,7 +2105,7 @@ get_next_code_byte2:
    JMP   .if_end@17
 .lb_skip@8:
    LDA   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
    STA   ZCODE_PAGE_VALID2
    LDA   #<Z_PC2
@@ -2409,7 +2409,7 @@ get_next_code_byte2:
    ASL
    LDA   #$00
    ROL
-   LDY   #$4A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2433,7 +2433,7 @@ get_next_code_byte2:
    INY
    STA   (FP),Y
 .and_end@20:
-   LDY   #$4C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2527,7 +2527,7 @@ get_next_code_byte2:
    CLC
    LDA   FP
    ADC   #$50
-   LDY   #$5A
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00

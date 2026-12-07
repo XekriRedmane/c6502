@@ -267,7 +267,7 @@ add_then_div:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$02
+   INY
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
@@ -280,7 +280,7 @@ add_then_div:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -306,7 +306,7 @@ add_then_div:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
@@ -388,7 +388,7 @@ mixed_multiply:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$02
+   INY
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
@@ -477,7 +477,7 @@ decrement:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   LDY   #$02
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -621,7 +621,7 @@ main:
    RTS
 .if_end@0:
    LDA   #$01
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -781,7 +781,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$7F
-   LDY   #$17
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -871,7 +871,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$03
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -973,7 +973,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$80
-   LDY   #$2D
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -994,7 +994,7 @@ main:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   LDY   #$31
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1080,7 +1080,7 @@ main:
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:
-   LDY   #$38
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@32
@@ -1144,7 +1144,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$3B
+   INY
    LDA   (FP),Y
    TAX
    INY

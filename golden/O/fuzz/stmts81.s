@@ -245,7 +245,7 @@ f8:
 .carry_inc@0:
    DEC   __zpabi_mix__v_0
    LDA   __zpabi_mix__v_0
-   LDY   #$00
+   DEY
    STA   (__zpabi_f8__pp12_0),Y
    LDA   __zpabi_mix__v_1
    INY

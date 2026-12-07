@@ -169,7 +169,7 @@ f1:
    STA   $81
    STA   $80
    LDA   $82
-   LDY   #$0F
+   INY
    CMP   (FP),Y
    LDA   #$00
    INY

@@ -35,7 +35,7 @@ check_args:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -106,7 +106,7 @@ check_args:
    JMP   .and_false@0
 .lb_skip@0:
    LDA   #$00
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -196,7 +196,7 @@ check_args:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$15
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -488,7 +488,7 @@ main:
 .lnot_true@11:
    LDA   #$01
 .lnot_end@12:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -665,7 +665,7 @@ main:
 .lnot_true@16:
    LDA   #$01
 .lnot_end@17:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -703,7 +703,7 @@ main:
    RTS
 .if_end@4:
    LDA   #$00
-   LDY   #$1D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -805,7 +805,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$27
+   INY
    LDA   (FP),Y
    TAX
    INY

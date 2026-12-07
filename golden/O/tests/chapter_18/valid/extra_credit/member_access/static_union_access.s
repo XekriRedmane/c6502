@@ -194,7 +194,7 @@ main:
    LDA   #$05
    RTS
 .if_end@5:
-   LDY   #$07
+   INY
    LDA   (DPTR),Y
    STA   __local_main__0
    LDA   #$00

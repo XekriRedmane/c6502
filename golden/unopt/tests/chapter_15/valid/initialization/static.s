@@ -445,7 +445,7 @@ check_double_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -928,7 +928,7 @@ check_uint_arr:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$2D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -974,7 +974,7 @@ check_uint_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1027,7 +1027,7 @@ check_long_arr:
    ASL
    LDA   #$00
    ROL
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1756,7 +1756,7 @@ check_ulong_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$39
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1859,7 +1859,7 @@ test_global:
    RTS
 .if_end@14:
    LDA   #<uint_arr
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #>uint_arr
    INY

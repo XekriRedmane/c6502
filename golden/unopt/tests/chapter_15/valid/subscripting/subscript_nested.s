@@ -1233,7 +1233,7 @@ main:
 .lnot_true@12:
    LDA   #$01
 .lnot_end@13:
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1565,7 +1565,7 @@ main:
 .lnot_true@23:
    LDA   #$01
 .lnot_end@24:
-   LDY   #$3D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1741,7 +1741,7 @@ main:
 .lnot_true@29:
    LDA   #$01
 .lnot_end@30:
-   LDY   #$4F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1823,7 +1823,7 @@ main:
 .lnot_true@31:
    LDA   #$01
 .lnot_end@32:
-   LDY   #$53
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2062,7 +2062,7 @@ main:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$69
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2274,7 +2274,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$7F
+   INY
    LDA   (FP),Y
    TAX
    INY

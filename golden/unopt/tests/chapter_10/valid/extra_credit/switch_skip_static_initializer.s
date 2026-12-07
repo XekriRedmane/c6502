@@ -60,7 +60,7 @@ main:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

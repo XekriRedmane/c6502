@@ -572,7 +572,7 @@ lots_of_args:
 .sx_neg@42:
    LDA   #$FF
 .sx_done@43:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

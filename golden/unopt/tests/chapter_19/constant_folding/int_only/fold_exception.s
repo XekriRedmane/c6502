@@ -59,7 +59,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$03
+   DEY
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
@@ -102,7 +102,7 @@ main:
    INY
    STA   (FP),Y
 .and_end@3:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
@@ -122,7 +122,7 @@ main:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -175,7 +175,7 @@ main:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -364,7 +364,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$27
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -268,7 +268,7 @@ f8:
 .carry_inc@0:
    DEC   __zpabi_mix__v_1
    LDA   __zpabi_mix__v_1
-   LDY   #$00
+   DEY
    STA   (gp7),Y
    LDA   __local_f8__1
    INY
@@ -339,7 +339,7 @@ main:
 .carry_inc@1:
    ORA   __local_main__1
    BEQ   .if_else@5
-   LDY   #$00
+   DEY
    LDA   (gp7),Y
    STA   __local_main__3
    INY

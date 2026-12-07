@@ -388,7 +388,7 @@ read_paddles:
 .lnot_true@1:
    LDA   #$01
 .lnot_end@2:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -418,7 +418,7 @@ read_paddles:
    RTS
 .if_end@2:
    LDA   PADDLE_VALUES
-   LDY   #$1D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -465,7 +465,7 @@ read_paddles:
 .lnot_true@3:
    LDA   #$01
 .lnot_end@4:
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -486,7 +486,7 @@ read_paddles:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$29
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -573,7 +573,7 @@ past_threshold:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -631,7 +631,7 @@ past_threshold:
    ASL
    LDA   #$00
    ROL
-   LDY   #$10
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -711,7 +711,7 @@ button_pressed:
    JMP   .and_false@4
 .lb_skip@1:
    LDA   BUTN1
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -770,7 +770,7 @@ button_pressed:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -789,7 +789,7 @@ button_pressed:
    INY
    STA   (FP),Y
 .and_end@5:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
@@ -1056,7 +1056,6 @@ read_joystick_for_command:
 .if_end@10:
 .if_end@8:
    STA   KEY_COMMAND
-   LDY   #$07
    LDA   (FP),Y
    STA   KEY_COMMAND_LR
 
@@ -1142,7 +1141,7 @@ check_for_mode_1_input:
    INY
    STA   (FP),Y
 .or_end@21:
-   LDY   #$07
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1415,7 +1414,7 @@ wait_key_queued:
 .lnot_true@13:
    LDA   #$01
 .lnot_end@14:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1519,7 +1518,7 @@ check_for_input:
    RTS
 .if_end@24:
    LDA   KBD
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1550,7 +1549,7 @@ check_for_input:
 .lnot_true@17:
    LDA   #$01
 .lnot_end@18:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2390,7 +2389,7 @@ return_handler:
    INY
    STA   (FP),Y
 .or_end@33:
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2431,7 +2430,7 @@ return_handler:
    INY
    STA   (FP),Y
 .or_end@38:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2460,7 +2459,7 @@ return_handler:
    INY
    STA   (FP),Y
 .or_end@36:
-   LDY   #$14
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2492,7 +2491,7 @@ return_handler:
 .sx_neg@57:
    LDA   #$FF
 .sx_done@58:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -2511,7 +2510,7 @@ return_handler:
    JMP   .loop@19_break
 .lb_skip@22:
    LDA   #$1B
-   LDY   #$1E
+   INY
    STA   (FP),Y
    STA   GAME_COLNUM
 .loop@20_start:
@@ -2526,7 +2525,7 @@ return_handler:
 .sx_neg@59:
    LDA   #$FF
 .sx_done@60:
-   LDY   #$21
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -2545,7 +2544,7 @@ return_handler:
    JMP   .loop@20_break
 .lb_skip@21:
    LDA   #<LEVEL_BG
-   LDY   #$24
+   INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -2710,7 +2709,7 @@ return_handler:
 .sx_neg@65:
    LDA   #$FF
 .sx_done@66:
-   LDY   #$42
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -2822,7 +2821,7 @@ return_handler:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$58
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2869,7 +2868,7 @@ return_handler:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$5D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3043,7 +3042,7 @@ return_handler:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$7B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3073,7 +3072,7 @@ return_handler:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$7F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3092,13 +3091,13 @@ return_handler:
    JMP   .cond_end@48
 .cond_else@47:
    LDA   #$3A
-   LDY   #$81
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@48:
-   LDY   #$81
+   DEY
    LDA   (FP),Y
    LDY   #$83
    STA   (FP),Y
@@ -3195,7 +3194,7 @@ check_joystick_or_delay:
    JMP   .if_end@49
 .lb_skip@26:
    LDA   #$02
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3295,7 +3294,7 @@ check_joystick_or_delay:
    ASL
    LDA   #$00
    ROL
-   LDY   #$14
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3341,7 +3340,7 @@ check_joystick_or_delay:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3371,7 +3370,7 @@ check_joystick_or_delay:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3395,7 +3394,7 @@ check_joystick_or_delay:
    INY
    STA   (FP),Y
 .or_end@51:
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3467,7 +3466,7 @@ check_joystick_or_delay:
 .lnot_true@84:
    LDA   #$01
 .lnot_end@85:
-   LDY   #$2D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3541,7 +3540,7 @@ check_joystick_or_delay:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$34
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -3606,7 +3605,7 @@ poll_for_key:
    JMP   .loop@26_break
 .lb_skip@27:
    LDA   KBD
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3677,7 +3676,7 @@ poll_for_key:
    INY
    STA   (FP),Y
 .and_end@57:
-   LDY   #$0E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3788,7 +3787,7 @@ wait_for_key:
    INY
    STA   (FP),Y
 .cond_end@60:
-   LDY   #$03
+   DEY
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
@@ -3852,7 +3851,7 @@ wait_for_key:
 .lnot_true@88:
    LDA   #$01
 .lnot_end@89:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3940,7 +3939,7 @@ wait_for_key_with_cursor_page_1:
    INY
    STA   (FP),Y
 .cond_end@63:
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
@@ -4001,7 +4000,7 @@ wait_for_key_with_cursor_page_1:
 .lnot_true@90:
    LDA   #$01
 .lnot_end@91:
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4178,7 +4177,7 @@ detect_lack_of_joystick:
 .lnot_true@95:
    LDA   #$01
 .lnot_end@96:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -466,7 +466,7 @@ test_partial_initialization:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$1E
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -704,7 +704,7 @@ test_implicit_type_conversions:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -997,7 +997,7 @@ test_implicit_type_conversions:
    BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
-   LDY   #$39
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1557,7 +1557,7 @@ main:
 .lnot_true@6:
    LDA   #$01
 .lnot_end@7:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1610,7 +1610,7 @@ main:
 .lnot_true@8:
    LDA   #$01
 .lnot_end@9:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1663,7 +1663,7 @@ main:
 .lnot_true@10:
    LDA   #$01
 .lnot_end@11:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1716,7 +1716,7 @@ main:
 .lnot_true@12:
    LDA   #$01
 .lnot_end@13:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1767,7 +1767,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   INY
    LDA   (FP),Y
    TAX
    INY

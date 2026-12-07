@@ -357,7 +357,6 @@ f14:
 .cond_else@2:
    TXA
 .cond_end@3:
-   LDY   #$00
    STA   (__zpabi_f14__pp17_0),Y
    BCC   .loop@0_continue
 .if_else@1:

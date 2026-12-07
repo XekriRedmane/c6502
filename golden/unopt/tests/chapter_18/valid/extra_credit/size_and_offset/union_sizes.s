@@ -71,7 +71,7 @@ main:
    RTS
 .cmp_true@2:
    LDA   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -109,7 +109,7 @@ main:
    RTS
 .cmp_true@4:
    LDA   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -147,7 +147,7 @@ main:
    RTS
 .vthread@0:
    LDA   #$00
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -188,7 +188,7 @@ main:
 .cmp_true@8:
    LDA   #$01
 .cmp_end@9:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -226,7 +226,7 @@ main:
    RTS
 .if_end@4:
    LDA   #$01
-   LDY   #$0B
+   INY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -407,7 +407,7 @@ main:
    RTS
 .cmp_true@12:
    LDA   #$01
-   LDY   #$4D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -445,7 +445,7 @@ main:
    RTS
 .cmp_true@14:
    LDA   #$01
-   LDY   #$4F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -496,7 +496,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$51
+   INY
    LDA   (FP),Y
    TAX
    INY

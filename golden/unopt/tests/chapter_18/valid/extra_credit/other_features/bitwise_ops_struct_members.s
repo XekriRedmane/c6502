@@ -379,7 +379,7 @@ main:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$52
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -591,7 +591,7 @@ main:
    CLC
    LDA   FP
    ADC   #$1F
-   LDY   #$74
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -637,7 +637,7 @@ main:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDY   #$7C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -860,7 +860,7 @@ main:
    CLC
    LDA   FP
    ADC   #$1F
-   LDY   #$A0
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1002,7 +1002,7 @@ main:
    CLC
    LDA   FP
    ADC   #$1F
-   LDY   #$B4
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1185,7 +1185,7 @@ main:
    CLC
    LDA   FP
    ADC   #$1F
-   LDY   #$D0
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1352,7 +1352,7 @@ main:
    BPL   .sx_done@16
    LDA   #$FF
 .sx_done@16:
-   LDY   #$F1
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1456,7 +1456,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$F7
+   INY
    LDA   (FP),Y
    TAX
    INY

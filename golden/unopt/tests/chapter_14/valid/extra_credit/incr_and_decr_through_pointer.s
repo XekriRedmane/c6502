@@ -598,7 +598,7 @@ main:
    RTS
 .if_end@7:
    LDA   #$00
-   LDY   #$27
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -606,7 +606,7 @@ main:
    BPL   .sx_done@25
    LDA   #$FF
 .sx_done@25:
-   LDY   #$29
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -891,7 +891,7 @@ main:
    RTS
 .if_end@9:
    LDA   #$00
-   LDY   #$4D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1211,7 +1211,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$6D
+   INY
    LDA   (FP),Y
    TAX
    INY

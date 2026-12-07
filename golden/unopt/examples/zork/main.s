@@ -730,7 +730,7 @@ main:
    JMP   .loop@2_start
 .lb_skip@3:
    LDA   #$FF
-   LDY   #$46
+   INY
    STA   (FP),Y
    LDA   NEXT_PAGE_TABLE
    CLC
@@ -1444,7 +1444,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$CE
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

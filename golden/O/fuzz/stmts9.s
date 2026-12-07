@@ -416,7 +416,6 @@ f21:
    ORA   __local_f21__1
    ORA   __local_f21__0
    BEQ   .if_end@4
-   LDY   #$00
    LDA   (gp6),Y
    AND   #$07
    CMP   #$04
@@ -487,7 +486,6 @@ main:
    LDA   #$00
    STA   HARGS+1
    STA   HARGS+9
-   LDY   #$00
    STY   HARGS+10
    STY   HARGS+11
    STY   HARGS+12
@@ -579,7 +577,6 @@ main:
    ROL
    EOR   #$01
    AND   #$07
-   LDY   #$00
    ORA   #$00
    BEQ   .case@21
    CMP   #$01
@@ -634,7 +631,6 @@ main:
    ORA   __zpabi_mix__v_0
    ORA   __local_main__0
    BEQ   .lb_skip@0
-   LDY   #$00
    LDA   (gp6),Y
    STA   __local_main__0
    INY
@@ -645,7 +641,7 @@ main:
    INC   __zpabi_mix__v_0
 .inc_done@1:
    LDA   __local_main__0
-   LDY   #$00
+   DEY
    STA   (gp6),Y
    LDA   __zpabi_mix__v_0
    INY
@@ -666,7 +662,7 @@ main:
    CLC
    ADC   #$81
    STA   ga4+1
-   LDY   #$00
+   DEY
    LDA   (gp6),Y
    STA   HARGS
    INY

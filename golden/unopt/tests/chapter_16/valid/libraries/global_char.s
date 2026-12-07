@@ -79,7 +79,7 @@ update_global_chars:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$0C
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

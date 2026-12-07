@@ -79,12 +79,12 @@ main:
    JMP   .and_end@1
 .and_false@0:
    LDA   #$00
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .and_end@1:
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -117,7 +117,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$00
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -151,7 +151,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@4:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -161,7 +161,7 @@ main:
 .lnot_true@0:
    LDA   #$01
 .lnot_end@1:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -310,7 +310,7 @@ main:
    INY
    STA   (FP),Y
 .cond_end@9:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
@@ -338,7 +338,7 @@ main:
    INY
    STA   (FP),Y
 .cond_end@11:
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
    LDY   #$1F
    STA   (FP),Y
@@ -439,7 +439,7 @@ main:
    RTS
 .if_end@13:
    LDA   #$00
-   LDY   #$25
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -462,7 +462,7 @@ main:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -563,7 +563,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2D
+   INY
    LDA   (FP),Y
    TAX
    INY

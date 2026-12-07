@@ -141,7 +141,7 @@ test_var_declaration:
    CLC
    LDA   FP
    ADC   #$05
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -223,7 +223,7 @@ test_var_declaration:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$15
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -454,7 +454,7 @@ test_member_declaration:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$19
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -651,7 +651,7 @@ test_function_declaration:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$13
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -696,7 +696,7 @@ copy_struct:
    BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -869,7 +869,7 @@ test_for_loop:
    ASL
    LDA   #$00
    ROL
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -882,7 +882,7 @@ test_for_loop:
    JMP   .loop@0_break
 .lb_skip@1:
    LDA   #<@17.loop_body_struct
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #>@17.loop_body_struct
    INY
@@ -1078,7 +1078,7 @@ test_for_loop:
    JMP   .if_end@4
 .lb_skip@0:
    LDA   #<@17.loop_body_struct
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   #>@17.loop_body_struct
    INY
@@ -1312,7 +1312,7 @@ test_cast:
    BPL   .sx_done@22
    LDA   #$FF
 .sx_done@22:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1357,7 +1357,7 @@ test_cast:
    JMP   .if_end@6
 .lb_skip@2:
    LDA   #$0A
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
@@ -1465,7 +1465,7 @@ test_cast:
    BPL   .sx_done@26
    LDA   #$FF
 .sx_done@26:
-   LDY   #$16
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1605,7 +1605,7 @@ test_cast:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$24
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1686,7 +1686,7 @@ test_sizeof:
    RTS
 .vthread@0:
    LDA   #$00
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1720,7 +1720,7 @@ test_sizeof:
    RTS
 .cmp_true@33:
    LDA   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1771,7 +1771,7 @@ test_sizeof:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$07
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1837,7 +1837,7 @@ test_derived_types:
    BPL   .sx_done@36
    LDA   #$FF
 .sx_done@36:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1935,7 +1935,7 @@ test_derived_types:
    BPL   .sx_done@38
    LDA   #$FF
 .sx_done@38:
-   LDY   #$17
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2634,7 +2634,7 @@ test_derived_types:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$65
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2835,7 +2835,7 @@ test_contentless_tag_noop:
    INY
    STA   (FP),Y
 .or_end@15:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2881,7 +2881,7 @@ test_contentless_tag_noop:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2932,7 +2932,7 @@ main:
 .lnot_true@75:
    LDA   #$01
 .lnot_end@76:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2985,7 +2985,7 @@ main:
 .lnot_true@77:
    LDA   #$01
 .lnot_end@78:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3038,7 +3038,7 @@ main:
 .lnot_true@79:
    LDA   #$01
 .lnot_end@80:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3091,7 +3091,7 @@ main:
 .lnot_true@81:
    LDA   #$01
 .lnot_end@82:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3144,7 +3144,7 @@ main:
 .lnot_true@83:
    LDA   #$01
 .lnot_end@84:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3197,7 +3197,7 @@ main:
 .lnot_true@85:
    LDA   #$01
 .lnot_end@86:
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3250,7 +3250,7 @@ main:
 .lnot_true@87:
    LDA   #$01
 .lnot_end@88:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3303,7 +3303,7 @@ main:
 .lnot_true@89:
    LDA   #$01
 .lnot_end@90:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3354,7 +3354,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$21
+   INY
    LDA   (FP),Y
    TAX
    INY

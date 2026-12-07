@@ -380,7 +380,7 @@ check:
    JMP   .and_false@3
 .lb_skip@0:
    LDA   #$45
-   LDY   #$3C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -402,7 +402,7 @@ check:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   LDY   #$41
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -439,7 +439,7 @@ check:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   LDY   #$47
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -508,7 +508,7 @@ check:
    INY
    STA   (FP),Y
 .and_end@4:
-   LDY   #$4D
+   DEY
    LDA   (FP),Y
    LDY   #$4F
    STA   (FP),Y

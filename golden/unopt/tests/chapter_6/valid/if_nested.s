@@ -48,7 +48,7 @@ main:
    STA   (FP),Y
    JMP   .if_end@0
 .if_else@1:
-   LDY   #$03
+   INY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -61,7 +61,6 @@ main:
    STA   (FP),Y
 .if_end@2:
 .if_end@0:
-   LDY   #$04
    LDA   (FP),Y
    TAX
    DEY

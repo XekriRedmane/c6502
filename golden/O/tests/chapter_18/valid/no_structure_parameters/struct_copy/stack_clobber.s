@@ -402,7 +402,6 @@ test_copy_to_offset:
    LDA   __local_test_copy_to_offset__1
    STA   DPTR+1
    LDA   y
-   LDY   #$00
    STA   (__local_test_copy_to_offset__0),Y
    JSR   test_store@run1
    LDA   __local_test_copy_to_offset__container

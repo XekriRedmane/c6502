@@ -87,7 +87,7 @@ main:
    RTS
 .if_end@0:
    LDA   @1.c
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -163,7 +163,7 @@ main:
    RTS
 .if_end@1:
    LDA   #$7E
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -172,7 +172,7 @@ main:
    BPL   .sx_done@6
    LDA   #$FF
 .sx_done@6:
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -234,7 +234,7 @@ main:
    BPL   .sx_done@8
    LDA   #$FF
 .sx_done@8:
-   LDY   #$21
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -441,7 +441,7 @@ main:
    RTS
 .if_end@3:
    LDA   #$7B
-   LDY   #$33
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -518,7 +518,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$37
+   INY
    LDA   (FP),Y
    TAX
    INY

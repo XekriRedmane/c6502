@@ -52,7 +52,7 @@ main:
 .sx_done@2:
    STA   __local_main__21
    STA   __local_main__19
-   LDY   #$00
+   INY
    AND   #$80
    STA   __local_main__12
    TYA
@@ -75,7 +75,7 @@ main:
    LDA   __local_main__19
    STA   __local_main__8
    LDA   #$FF
-   LDY   #$FF
+   DEY
    STY   __local_main__6
    BMI   .sx_neg@4
    LDA   #$00

@@ -288,7 +288,6 @@ f10:
    STA   HARGS+18
    LDA   #$00
    STA   HARGS+19
-   LDY   #$00
    STY   HARGS+20
    STY   HARGS+21
    STY   HARGS+22

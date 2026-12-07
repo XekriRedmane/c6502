@@ -453,7 +453,6 @@ f15:
    BNE   .carry_inc@0
    INC   __local_f15__0
 .carry_inc@0:
-   LDY   #$00
    STA   (__local_f15__pp16),Y
    LDA   __local_f15__6
    INY

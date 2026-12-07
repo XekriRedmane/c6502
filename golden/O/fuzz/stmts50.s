@@ -512,7 +512,7 @@ f16:
 .carry_inc@1:
    DEC   __zpabi_mix__v_0
    LDA   __zpabi_mix__v_0
-   LDY   #$00
+   DEY
    STA   (gp8),Y
    LDA   __local_f16__1
    INY

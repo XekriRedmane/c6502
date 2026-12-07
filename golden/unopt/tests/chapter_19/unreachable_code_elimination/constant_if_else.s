@@ -57,7 +57,7 @@ target:
    INY
    STA   (FP),Y
 .if_end@0:
-   LDY   #$03
+   DEY
    LDA   (FP),Y
    CLC
    ADC   #$05

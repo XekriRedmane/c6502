@@ -179,7 +179,7 @@ validate_full_initialization:
    BNE   .validate_full_initialization@jthread@5
    LDA   __local_validate_full_initialization__7
    BNE   .validate_full_initialization@jthread@5
-   LDY   #$0F
+   INY
    LDA   (__local_validate_full_initialization__ptr),Y
    STA   __local_validate_full_initialization__8
    INY
@@ -400,7 +400,7 @@ validate_converted:
    BNE   .validate_converted@jthread@5
    LDA   __local_validate_converted__7
    BNE   .validate_converted@jthread@5
-   LDY   #$0F
+   INY
    LDA   (__local_validate_converted__ptr),Y
    STA   __local_validate_converted__8
    INY
@@ -553,7 +553,7 @@ validate_two_structs:
    BNE   .validate_two_structs@jthread@5
    LDA   __local_validate_two_structs__7
    BNE   .validate_two_structs@jthread@5
-   LDY   #$0F
+   INY
    LDA   (__local_validate_two_structs__ptr1),Y
    STA   __local_validate_two_structs__8
    INY

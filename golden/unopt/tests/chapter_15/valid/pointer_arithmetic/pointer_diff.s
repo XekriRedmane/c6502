@@ -734,7 +734,7 @@ main:
    RTS
 .if_end@1:
    LDA   #<@11.multidim
-   LDY   #$51
+   INY
    STA   (FP),Y
    LDA   #>@11.multidim
    INY
@@ -943,7 +943,7 @@ main:
    RTS
 .if_end@2:
    LDA   #<@11.multidim
-   LDY   #$69
+   INY
    STA   (FP),Y
    LDA   #>@11.multidim
    INY
@@ -1210,7 +1210,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$87
+   INY
    LDA   (FP),Y
    TAX
    INY

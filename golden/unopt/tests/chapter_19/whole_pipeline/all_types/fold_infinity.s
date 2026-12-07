@@ -107,7 +107,7 @@ is_positive_zero:
    SBC   #$00
    STA   SSP+1
    LDA   #$00
-   LDY   #$01
+   DEY
    STA   (SSP),Y
    INY
    STA   (SSP),Y
@@ -349,7 +349,7 @@ is_negative_zero:
    SBC   #$00
    STA   SSP+1
    LDA   #$00
-   LDY   #$01
+   DEY
    STA   (SSP),Y
    INY
    STA   (SSP),Y
@@ -3609,7 +3609,7 @@ target_infinity_is_true:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -3745,7 +3745,7 @@ main:
 .lnot_true@15:
    LDA   #$01
 .lnot_end@16:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3798,7 +3798,7 @@ main:
 .lnot_true@17:
    LDA   #$01
 .lnot_end@18:
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3851,7 +3851,7 @@ main:
 .lnot_true@19:
    LDA   #$01
 .lnot_end@20:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5295,7 +5295,7 @@ main:
 .lnot_true@54:
    LDA   #$01
 .lnot_end@55:
-   LDY   #$BD
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5444,7 +5444,7 @@ main:
 .lnot_true@56:
    LDA   #$01
 .lnot_end@57:
-   LDY   #$C9
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5593,7 +5593,7 @@ main:
 .lnot_true@58:
    LDA   #$01
 .lnot_end@59:
-   LDY   #$D5
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5698,7 +5698,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$DB
+   INY
    LDA   (FP),Y
    TAX
    INY

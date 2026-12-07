@@ -78,7 +78,7 @@ main:
    RTS
 .if_end@0:
    LDA   uc
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -130,7 +130,7 @@ main:
    RTS
 .if_end@1:
    LDA   sc
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   sc
    BMI   .sx_neg@4
@@ -139,7 +139,7 @@ main:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$0A
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@6
@@ -247,7 +247,7 @@ main:
    RTS
 .if_end@3:
    LDA   uc
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -299,7 +299,7 @@ main:
    RTS
 .if_end@4:
    LDA   sc
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   sc
    BMI   .sx_neg@13
@@ -308,7 +308,7 @@ main:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   LDY   #$18
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -385,7 +385,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1D
+   INY
    LDA   (FP),Y
    TAX
    INY

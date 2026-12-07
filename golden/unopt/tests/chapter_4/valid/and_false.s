@@ -48,7 +48,7 @@ main:
    LDA   #$04
    BEQ   .and_false@2
    LDA   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -56,7 +56,7 @@ main:
    JMP   .and_end@3
 .and_false@2:
    LDA   #$00
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -84,7 +84,7 @@ main:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

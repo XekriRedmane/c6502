@@ -170,7 +170,6 @@ main:
    STA   __local_main__8
    LDA   __local_main__d_ptr+1
    STA   __local_main__9
-   LDY   #$00
    LDA   (__local_main__8),Y
    STA   __local_main__7
    INY

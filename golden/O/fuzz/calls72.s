@@ -164,7 +164,7 @@ f2:
    STA   __local_f2__1
    STA   __local_f2__0
    LDA   __local_f2__3
-   LDY   #$03
+   INY
    CMP   (FP),Y
    LDA   __local_f2__2
    INY
@@ -372,7 +372,6 @@ f1:
    LDA   #$FF
 .sx_done@14:
    STA   $D0
-   LDY   #$16
    LDA   (FP),Y
    BMI   .sx_neg@15
    LDA   #$00
@@ -387,7 +386,7 @@ f1:
    STA   $82
    STA   $81
    STA   $80
-   LDY   #$17
+   INY
    LDA   (FP),Y
    DEY
    CMP   (FP),Y
@@ -419,7 +418,6 @@ f1:
    LDA   #$00
    ROL
    STA   $81
-   LDY   #$1E
    LDA   (FP),Y
    BNE   .cmp_true@18
    DEY

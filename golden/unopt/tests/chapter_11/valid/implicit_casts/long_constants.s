@@ -99,7 +99,7 @@ main:
    RTS
 .if_end@0:
    LDA   #$A0
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$86
    INY
@@ -114,7 +114,7 @@ main:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -152,7 +152,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -203,7 +203,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$15
+   INY
    LDA   (FP),Y
    TAX
    INY

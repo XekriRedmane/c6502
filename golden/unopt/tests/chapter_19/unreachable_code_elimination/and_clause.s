@@ -66,7 +66,7 @@ target:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$03
+   DEY
    LDA   (FP),Y
 
    ; epilogue

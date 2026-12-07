@@ -38,7 +38,7 @@ update_static_or_global:
    STA   i+1
    JMP   .if_end@0
 .if_else@1:
-   LDY   #$05
+   INY
    LDA   (FP),Y
    STA   @2.i
    INY
@@ -150,7 +150,7 @@ main:
    SBC   #$00
    STA   SSP+1
    LDA   #$01
-   LDY   #$01
+   DEY
    STA   (SSP),Y
    LDA   #$00
    INY
@@ -233,7 +233,7 @@ main:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -361,7 +361,7 @@ main:
 .cmp_true@12:
    LDA   #$01
 .cmp_end@13:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -489,7 +489,7 @@ main:
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -540,7 +540,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$17
+   INY
    LDA   (FP),Y
    TAX
    INY

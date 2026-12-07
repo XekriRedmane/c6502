@@ -677,7 +677,6 @@ test_subtract_from_pointer:
    LDA   __local_test_subtract_from_pointer__7
    SBC   __local_test_subtract_from_pointer__1
    STA   __local_test_subtract_from_pointer__5
-   LDY   #$00
    LDA   (__local_test_subtract_from_pointer__4),Y
    STA   __local_test_subtract_from_pointer__3
    INY

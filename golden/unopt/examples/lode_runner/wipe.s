@@ -764,7 +764,7 @@ draw_wipe_block:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -794,7 +794,7 @@ draw_wipe_block:
    RTS
 .if_end@4:
    LDA   wipe_dir
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2526,7 +2526,7 @@ show_anim_line:
    ASL
    LDA   #$00
    ROL
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2539,7 +2539,7 @@ show_anim_line:
    JMP   .loop@4_break
 .lb_skip@4:
    LDA   #$20
-   LDY   #$06
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -2688,7 +2688,7 @@ show_anim_line:
    ASL
    LDA   #$00
    ROL
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2875,7 +2875,7 @@ show_anim_line:
    JMP   .and_false@15
 .lb_skip@2:
    LDA   BUTN1
-   LDY   #$41
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2934,7 +2934,7 @@ show_anim_line:
    INY
    STA   (FP),Y
 .or_end@18:
-   LDY   #$4B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2953,7 +2953,7 @@ show_anim_line:
    INY
    STA   (FP),Y
 .and_end@16:
-   LDY   #$4D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2995,7 +2995,7 @@ show_anim_line:
    INY
    STA   (FP),Y
 .or_end@14:
-   LDY   #$54
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3099,7 +3099,7 @@ spinning_game_over:
    ASL
    LDA   #$00
    ROL
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3208,7 +3208,7 @@ spinning_game_over:
    ASL
    LDA   #$00
    ROL
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3221,7 +3221,7 @@ spinning_game_over:
    JMP   .loop@8_start
 .lb_skip@6:
    LDA   #$00
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3243,7 +3243,7 @@ spinning_game_over:
    ASL
    LDA   #$00
    ROL
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -125,7 +125,7 @@ accept_params:
    INY
    STA   (FP),Y
 .or_end@13:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -174,7 +174,7 @@ accept_params:
    INY
    STA   (FP),Y
 .or_end@11:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -227,7 +227,7 @@ accept_params:
    INY
    STA   (FP),Y
 .or_end@9:
-   LDY   #$10
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -318,7 +318,7 @@ accept_params:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -359,7 +359,7 @@ accept_params:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$20
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -420,7 +420,7 @@ accept_params:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$24
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -461,7 +461,7 @@ accept_params:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$28
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -507,7 +507,7 @@ accept_params:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2A
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -717,7 +717,7 @@ test_auto:
    BPL   .sx_done@24
    LDA   #$FF
 .sx_done@24:
-   LDY   #$29
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1004,7 +1004,7 @@ test_auto:
    INY
    STA   (FP),Y
 .or_end@20:
-   LDY   #$50
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1014,7 +1014,7 @@ test_auto:
    CLC
    LDA   FP
    ADC   #$11
-   LDY   #$52
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1096,7 +1096,7 @@ test_auto:
    INY
    STA   (FP),Y
 .or_end@18:
-   LDY   #$5C
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1106,7 +1106,7 @@ test_auto:
    CLC
    LDA   FP
    ADC   #$11
-   LDY   #$5E
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1185,7 +1185,7 @@ test_auto:
    INY
    STA   (FP),Y
 .or_end@16:
-   LDY   #$68
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1220,7 +1220,7 @@ test_auto:
    CLC
    LDA   FP
    ADC   #$11
-   LDY   #$6A
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1393,7 +1393,7 @@ test_auto:
    INY
    STA   (FP),Y
 .or_end@23:
-   LDY   #$83
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1428,7 +1428,7 @@ test_auto:
    CLC
    LDA   FP
    ADC   #$11
-   LDY   #$85
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1523,7 +1523,7 @@ test_auto:
    CLC
    LDA   FP
    ADC   #$11
-   LDY   #$90
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2146,7 +2146,7 @@ test_auto:
 .lnot_true@45:
    LDA   #$01
 .lnot_end@46:
-   LDY   #$E7
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2197,7 +2197,7 @@ test_auto:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$E9
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2401,7 +2401,7 @@ test_static:
    BPL   .sx_done@48
    LDA   #$FF
 .sx_done@48:
-   LDY   #$1A
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2665,7 +2665,7 @@ test_static:
    INY
    STA   (FP),Y
 .or_end@32:
-   LDY   #$3F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2673,7 +2673,7 @@ test_static:
    JMP   .or_true@29
 .lb_skip@4:
    LDA   #<@12.stat
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDA   #>@12.stat
    INY
@@ -2754,7 +2754,7 @@ test_static:
    INY
    STA   (FP),Y
 .or_end@30:
-   LDY   #$4B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2762,7 +2762,7 @@ test_static:
    JMP   .or_true@27
 .lb_skip@3:
    LDA   #<@12.stat
-   LDY   #$4D
+   INY
    STA   (FP),Y
    LDA   #>@12.stat
    INY
@@ -2837,7 +2837,7 @@ test_static:
    INY
    STA   (FP),Y
 .or_end@28:
-   LDY   #$57
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2870,7 +2870,7 @@ test_static:
    RTS
 .if_end@33:
    LDA   #<@12.stat
-   LDY   #$59
+   INY
    STA   (FP),Y
    LDA   #>@12.stat
    INY
@@ -3036,7 +3036,7 @@ test_static:
    INY
    STA   (FP),Y
 .or_end@35:
-   LDY   #$72
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -3069,7 +3069,7 @@ test_static:
    RTS
 .if_end@36:
    LDA   #<@12.stat
-   LDY   #$74
+   INY
    STA   (FP),Y
    LDA   #>@12.stat
    INY
@@ -3161,7 +3161,7 @@ test_static:
    RTS
 .if_end@37:
    LDA   #<@12.stat
-   LDY   #$7F
+   INY
    STA   (FP),Y
    LDA   #>@12.stat
    INY
@@ -3762,7 +3762,7 @@ test_static:
 .lnot_true@69:
    LDA   #$01
 .lnot_end@70:
-   LDY   #$D6
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3813,7 +3813,7 @@ test_static:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$D8
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -3864,7 +3864,7 @@ main:
 .lnot_true@71:
    LDA   #$01
 .lnot_end@72:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3917,7 +3917,7 @@ main:
 .lnot_true@73:
    LDA   #$01
 .lnot_end@74:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3968,7 +3968,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   INY
    LDA   (FP),Y
    TAX
    INY

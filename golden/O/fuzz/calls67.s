@@ -152,7 +152,6 @@ f1:
    STA   __local_f1__1
    LDA   __local_f1__2
    ADC   #$00
-   LDY   #$01
    STA   (__zpabi_f1__pp_0),Y
    LDA   __local_f1__1
    DEY

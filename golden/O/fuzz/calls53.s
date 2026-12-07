@@ -102,7 +102,7 @@ f3:
    BCC   .carry_inc@0
    INC   __local_f3__1
 .carry_inc@0:
-   LDY   #$00
+   DEY
    STA   (__zpabi_f3__pp_0),Y
    LDA   __local_f3__1
    INY
@@ -129,7 +129,7 @@ f2:
    INC   __local_f2__0
 .inc_done@0:
    LDA   __local_f2__t0
-   LDY   #$00
+   DEY
    STA   (__local_f2__pp),Y
    LDA   __local_f2__0
    INY

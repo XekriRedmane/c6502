@@ -872,7 +872,7 @@ f2:
    LDA   g0
    AND   #$07
    STA   HARGS+4
-   LDY   #$08
+   INY
    LDA   (FP),Y
    STA   HARGS
    INY

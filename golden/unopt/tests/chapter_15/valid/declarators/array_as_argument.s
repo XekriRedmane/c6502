@@ -540,7 +540,7 @@ main:
    RTS
 .if_end@0:
    LDA   #$00
-   LDY   #$2D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -557,7 +557,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -696,7 +696,7 @@ main:
    INY
    STA   (FP),Y
 .and_end@2:
-   LDY   #$41
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1321,7 +1321,7 @@ main:
    RTS
 .if_end@4:
    LDA   #$00
-   LDY   #$9F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1338,7 +1338,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$A1
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1353,7 +1353,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$A3
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -1398,7 +1398,7 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$AB
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1470,7 +1470,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@8:
-   LDY   #$B1
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1595,7 +1595,7 @@ main:
    INY
    STA   (FP),Y
 .and_end@6:
-   LDY   #$C5
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y

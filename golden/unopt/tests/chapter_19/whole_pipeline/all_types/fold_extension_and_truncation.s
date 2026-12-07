@@ -57,7 +57,7 @@ target_extend_int_to_long:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -96,7 +96,7 @@ target_extend_int_to_long:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -144,7 +144,7 @@ target_extend_int_to_long:
    BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
-   LDY   #$21
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -326,7 +326,7 @@ target_extend_int_to_ulong:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -462,7 +462,7 @@ target_extend_uint_to_long:
    BPL   .sx_done@9
    LDA   #$FF
 .sx_done@9:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -486,7 +486,7 @@ target_extend_uint_to_long:
    ASL
    LDA   #$00
    ROL
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -505,7 +505,7 @@ target_extend_uint_to_long:
    BPL   .sx_done@12
    LDA   #$FF
 .sx_done@12:
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -693,7 +693,7 @@ target_extend_uint_to_ulong:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -822,7 +822,7 @@ target_truncate_long_to_int:
    BPL   .sx_done@19
    LDA   #$FF
 .sx_done@19:
-   LDY   #$19
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1569,7 +1569,7 @@ target_char_int_conversion:
    BPL   .sx_done@21
    LDA   #$FF
 .sx_done@21:
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1786,7 +1786,7 @@ target_char_int_conversion:
 .sx_neg@27:
    LDA   #$FF
 .sx_done@28:
-   LDY   #$2C
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -1912,7 +1912,7 @@ target_char_int_conversion:
 .sx_neg@34:
    LDA   #$FF
 .sx_done@35:
-   LDY   #$36
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@36
@@ -2043,7 +2043,7 @@ target_char_int_conversion:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$3F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2168,7 +2168,7 @@ target_uchar_int_conversion:
    BPL   .sx_done@43
    LDA   #$FF
 .sx_done@43:
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2422,7 +2422,7 @@ target_uchar_int_conversion:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2558,7 +2558,7 @@ target_char_uint_conversion:
 .sx_neg@53:
    LDA   #$FF
 .sx_done@54:
-   LDY   #$10
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2630,7 +2630,7 @@ target_char_uint_conversion:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$13
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2743,7 +2743,7 @@ target_uchar_uint_conversion:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2841,7 +2841,7 @@ target_char_long_conversion:
    BPL   .sx_done@61
    LDA   #$FF
 .sx_done@61:
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2991,7 +2991,7 @@ target_char_long_conversion:
    BPL   .sx_done@63
    LDA   #$FF
 .sx_done@63:
-   LDY   #$35
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3089,7 +3089,7 @@ target_char_long_conversion:
 .sx_neg@64:
    LDA   #$FF
 .sx_done@65:
-   LDY   #$4B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3192,7 +3192,7 @@ target_char_long_conversion:
 .sx_neg@69:
    LDA   #$FF
 .sx_done@70:
-   LDY   #$57
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3284,7 +3284,7 @@ target_char_long_conversion:
 .sx_neg@74:
    LDA   #$FF
 .sx_done@75:
-   LDY   #$60
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3301,7 +3301,7 @@ target_char_long_conversion:
 .sx_neg@76:
    LDA   #$FF
 .sx_done@77:
-   LDY   #$63
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3397,7 +3397,7 @@ target_char_long_conversion:
 .sx_neg@81:
    LDA   #$FF
 .sx_done@82:
-   LDY   #$68
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3414,7 +3414,7 @@ target_char_long_conversion:
 .sx_neg@83:
    LDA   #$FF
 .sx_done@84:
-   LDY   #$6B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3509,7 +3509,7 @@ target_char_long_conversion:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$73
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -3558,7 +3558,7 @@ target_uchar_long_conversion:
    BPL   .sx_done@89
    LDA   #$FF
 .sx_done@89:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3775,7 +3775,7 @@ target_uchar_long_conversion:
    BPL   .sx_done@91
    LDA   #$FF
 .sx_done@91:
-   LDY   #$39
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4077,7 +4077,7 @@ target_uchar_long_conversion:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$59
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -4237,7 +4237,7 @@ target_char_ulong_conversion:
 .sx_neg@101:
    LDA   #$FF
 .sx_done@102:
-   LDY   #$18
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4317,7 +4317,7 @@ target_char_ulong_conversion:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -4430,7 +4430,7 @@ target_uchar_ulong_conversion:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -4501,7 +4501,7 @@ main:
 .sx_neg@108:
    LDA   #$FF
 .sx_done@109:
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5417,7 +5417,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$55
+   INY
    LDA   (FP),Y
    TAX
    INY

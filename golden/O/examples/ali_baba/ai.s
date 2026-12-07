@@ -605,7 +605,7 @@ event_penalty:
    LDA   #$03
    RTS
 .if_end@12:
-   LDY   #$02
+   INY
    LDA   (__local_event_penalty__ev),Y
    CMP   #$40
    BCS   .cond_else@13

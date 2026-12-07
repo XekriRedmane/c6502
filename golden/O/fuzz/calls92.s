@@ -242,9 +242,9 @@ f4:
    STA   __local_f4__0
    LDA   g1
    BEQ   .and_false@2
-   JMP   .and_end@3
+   BNE   .and_end@3
 .and_false@2:
-   LDY   #$00
+   DEY
 .and_end@3:
    LDA   __local_f4__0
    LDX   #$00

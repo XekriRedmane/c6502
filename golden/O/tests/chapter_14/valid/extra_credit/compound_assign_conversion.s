@@ -166,7 +166,7 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   LDY   #$00
+   DEY
    LDA   (__local_main__8),Y
    STA   HARGS+8
    INY

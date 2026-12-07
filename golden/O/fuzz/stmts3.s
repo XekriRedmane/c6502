@@ -486,7 +486,6 @@ f12:
    STA   z5
    LDA   __local_f12__l16
    STA   z5+1
-   LDY   #$00
    LDA   (__zpabi_f12__pp15_0),Y
    STA   __local_f12__0
    CLC

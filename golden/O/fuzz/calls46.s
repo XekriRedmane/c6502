@@ -598,7 +598,7 @@ f0:
    STA   $C3
    LDA   #$00
    STA   $C1
-   LDY   #$00
+   DEY
    STY   $C0
 .loop@1_start:
    LDA   $C1
@@ -665,7 +665,6 @@ f0:
    SBC   #$00
    STA   SSP+1
    LDA   $85
-   LDY   #$01
    STA   (SSP),Y
    LDA   $84
    INY
@@ -748,7 +747,6 @@ f0:
    STA   HARGS+9
 
    ; epilogue
-   LDY   #$01
    LDA   (FP),Y
    STA   $C0
    INY

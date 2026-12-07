@@ -54,7 +54,7 @@ callee:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -141,7 +141,7 @@ target:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -184,7 +184,7 @@ target:
    BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
-   LDY   #$13
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -227,7 +227,7 @@ target:
    BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
-   LDY   #$23
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -277,7 +277,7 @@ target:
    ASL
    LDA   #$00
    ROL
-   LDY   #$29
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -450,7 +450,7 @@ target:
    BPL   .sx_done@10
    LDA   #$FF
 .sx_done@10:
-   LDY   #$3D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -659,7 +659,7 @@ main:
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -736,7 +736,7 @@ main:
    BPL   .sx_done@17
    LDA   #$FF
 .sx_done@17:
-   LDY   #$17
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -800,7 +800,7 @@ main:
    BPL   .sx_done@19
    LDA   #$FF
 .sx_done@19:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

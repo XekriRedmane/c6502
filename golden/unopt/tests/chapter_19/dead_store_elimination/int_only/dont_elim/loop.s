@@ -34,7 +34,7 @@ fib:
    BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -76,7 +76,7 @@ fib:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$13
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -119,7 +119,7 @@ fib:
    BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
-   LDY   #$23
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -307,7 +307,7 @@ fib:
    BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
-   LDY   #$43
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -525,7 +525,7 @@ main:
    BPL   .sx_done@10
    LDA   #$FF
 .sx_done@10:
-   LDY   #$03
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -606,7 +606,7 @@ main:
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
-   LDY   #$13
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -684,7 +684,7 @@ main:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   LDY   #$1D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

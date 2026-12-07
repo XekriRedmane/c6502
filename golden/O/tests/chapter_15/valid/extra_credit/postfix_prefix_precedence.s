@@ -78,7 +78,7 @@ main:
    INC   __local_main__1
 .inc_done@0:
    LDA   __local_main__0
-   LDY   #$00
+   DEY
    STA   (__local_main__2),Y
    LDA   __local_main__1
    INY
@@ -93,7 +93,7 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDY   #$00
+   DEY
    LDA   (__local_main__5),Y
    STA   __local_main__3
    INY
@@ -129,7 +129,7 @@ main:
    LDA   #$04
    RTS
 .if_end@3:
-   LDY   #$02
+   INY
    LDA   (__local_main__5),Y
    STA   __local_main__1
    INY

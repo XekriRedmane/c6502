@@ -1451,7 +1451,7 @@ main:
    LDA   $89
    CMP   #$9A
    BNE   .lb_skip@3
-   LDY   #$4C
+   INY
    LDA   (FP),Y
    STA   $89
    INY
@@ -1500,7 +1500,7 @@ main:
    LDA   $89
    CMP   #$33
    BNE   .lb_skip@4
-   LDY   #$54
+   INY
    LDA   (FP),Y
    STA   $89
    INY
@@ -1546,7 +1546,7 @@ main:
    BNE   .main@jthread@8
    LDA   $89
    BNE   .main@jthread@8
-   LDY   #$5C
+   INY
    LDA   (FP),Y
    STA   $89
    INY

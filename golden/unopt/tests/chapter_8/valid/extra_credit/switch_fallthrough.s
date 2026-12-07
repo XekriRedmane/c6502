@@ -63,7 +63,7 @@ main:
    INY
    STA   (FP),Y
 .cond_end@1:
-   LDY   #$07
+   DEY
    LDA   (FP),Y
    BEQ   .cmp_true@0
    LDA   #$00

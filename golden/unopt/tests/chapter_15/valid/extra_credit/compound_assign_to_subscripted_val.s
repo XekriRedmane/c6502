@@ -124,7 +124,7 @@ main:
    BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -224,7 +224,7 @@ main:
    RTS
 .if_end@0:
    LDA   #<unsigned_arr
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #>unsigned_arr
    INY
@@ -515,7 +515,7 @@ main:
    RTS
 .if_end@1:
    LDA   #<unsigned_arr
-   LDY   #$43
+   INY
    STA   (FP),Y
    LDA   #>unsigned_arr
    INY
@@ -628,7 +628,7 @@ main:
    BPL   .sx_done@10
    LDA   #$FF
 .sx_done@10:
-   LDY   #$57
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -759,7 +759,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$02
-   LDY   #$63
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -768,7 +768,7 @@ main:
    BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
-   LDY   #$65
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -970,7 +970,7 @@ main:
    BPL   .sx_done@17
    LDA   #$FF
 .sx_done@17:
-   LDY   #$83
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1037,7 +1037,7 @@ main:
    RTS
 .if_end@3:
    LDA   #<unsigned_arr
-   LDY   #$87
+   INY
    STA   (FP),Y
    LDA   #>unsigned_arr
    INY
@@ -1055,7 +1055,7 @@ main:
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   LDY   #$8B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1149,7 +1149,7 @@ main:
    BPL   .sx_done@24
    LDA   #$FF
 .sx_done@24:
-   LDY   #$9F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1222,7 +1222,7 @@ main:
    BPL   .sx_done@26
    LDA   #$FF
 .sx_done@26:
-   LDY   #$A7
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1289,7 +1289,7 @@ main:
    RTS
 .if_end@4:
    LDA   unsigned_arr
-   LDY   #$AB
+   INY
    STA   (FP),Y
    LDA   unsigned_arr+1
    INY
@@ -1355,7 +1355,7 @@ main:
    RTS
 .if_end@5:
    LDA   unsigned_arr+4
-   LDY   #$B1
+   INY
    STA   (FP),Y
    LDA   unsigned_arr+5
    INY
@@ -1403,7 +1403,7 @@ main:
    RTS
 .if_end@6:
    LDA   unsigned_arr+8
-   LDY   #$B5
+   INY
    STA   (FP),Y
    LDA   unsigned_arr+9
    INY
@@ -1424,7 +1424,7 @@ main:
    BPL   .sx_done@34
    LDA   #$FF
 .sx_done@34:
-   LDY   #$BB
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1491,7 +1491,7 @@ main:
    RTS
 .if_end@7:
    LDA   unsigned_arr+12
-   LDY   #$BF
+   INY
    STA   (FP),Y
    LDA   unsigned_arr+13
    INY
@@ -1571,7 +1571,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$C5
+   INY
    LDA   (FP),Y
    TAX
    INY

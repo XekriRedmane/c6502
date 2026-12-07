@@ -91,7 +91,7 @@ target:
 .cmp_true@1:
    LDA   #$01
 .cmp_end@2:
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -238,7 +238,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$16
+   DEY
    LDA   (FP),Y
    TAX
    INY

@@ -238,7 +238,6 @@ draw_level_page2:
    BNE   .lb_skip@13
    JMP   .if_end@0
 .lb_skip@13:
-   LDY   #$14
    LDA   (FP),Y
    INY
    STA   (FP),Y
@@ -370,7 +369,7 @@ draw_level_page2:
    ASL
    LDA   #$00
    ROL
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -449,7 +448,7 @@ draw_level_page2:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$31
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -682,7 +681,7 @@ draw_level_page2:
 .lnot_true@16:
    LDA   #$01
 .lnot_end@17:
-   LDY   #$5E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1016,7 +1015,7 @@ draw_level_page2:
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
-   LDY   #$98
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -1037,7 +1036,7 @@ draw_level_page2:
    LDA   GAME_ROWNUM
    SEC
    SBC   #$01
-   LDY   #$9B
+   INY
    STA   (FP),Y
    STA   GAME_ROWNUM
    LDA   (FP),Y
@@ -1052,7 +1051,7 @@ draw_level_page2:
 .sx_neg@26:
    LDA   #$FF
 .sx_done@27:
-   LDY   #$9E
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -1077,7 +1076,7 @@ draw_level_page2:
 .lnot_true@28:
    LDA   #$01
 .lnot_end@29:
-   LDY   #$A1
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1090,7 +1089,7 @@ draw_level_page2:
    JMP   .if_end@4
 .lb_skip@4:
    LDA   #<HGR2
-   LDY   #$A3
+   INY
    STA   (FP),Y
    LDA   #>HGR2
    INY
@@ -1462,7 +1461,7 @@ draw_level_page2:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$D9
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1500,7 +1499,7 @@ draw_level_page2:
 .sx_neg@39:
    LDA   #$FF
 .sx_done@40:
-   LDY   #$DF
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -1521,7 +1520,7 @@ draw_level_page2:
    LDA   GAME_ROWNUM
    SEC
    SBC   #$01
-   LDY   #$E2
+   INY
    STA   (FP),Y
    STA   GAME_ROWNUM
    LDA   (FP),Y
@@ -1536,7 +1535,7 @@ draw_level_page2:
 .sx_neg@41:
    LDA   #$FF
 .sx_done@42:
-   LDY   #$E5
+   INY
    STA   (FP),Y
    ASL
    LDA   #$00
@@ -1565,7 +1564,7 @@ draw_level_page2:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$E8
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1644,7 +1643,7 @@ load_level:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1707,7 +1706,7 @@ load_level:
    ASL
    LDA   #$00
    ROL
-   LDY   #$17
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1791,7 +1790,7 @@ load_level:
    ASL
    LDA   #$00
    ROL
-   LDY   #$27
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1804,7 +1803,7 @@ load_level:
    JMP   .loop@14_break
 .lb_skip@15:
    LDA   #$00
-   LDY   #$29
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1826,7 +1825,7 @@ load_level:
    ASL
    LDA   #$00
    ROL
-   LDY   #$2D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1961,7 +1960,7 @@ load_level:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$46
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2181,7 +2180,7 @@ load_level:
 .lnot_true@52:
    LDA   #$01
 .lnot_end@53:
-   LDY   #$6C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2211,7 +2210,7 @@ load_level:
    RTS
 .if_end@12:
    LDA   DISK_LEVEL_LOC
-   LDY   #$6E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2307,7 +2306,7 @@ compress_and_save_level_data:
    ASL
    LDA   #$00
    ROL
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2320,7 +2319,7 @@ compress_and_save_level_data:
    JMP   .loop@16_break
 .lb_skip@18:
    LDA   #$00
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2342,7 +2341,7 @@ compress_and_save_level_data:
    ASL
    LDA   #$00
    ROL
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2355,7 +2354,7 @@ compress_and_save_level_data:
    JMP   .loop@17_break
 .lb_skip@17:
    LDA   #<LEVEL_MAP
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -2674,7 +2673,7 @@ access_compressed_level_data:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2687,7 +2686,7 @@ access_compressed_level_data:
    JMP   .if_end@16
 .lb_skip@20:
    LDA   #<DEMO_LEVELS
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #>DEMO_LEVELS
    INY
@@ -3337,7 +3336,7 @@ access_hi_score_data_from_disk:
    ASL
    LDA   #$00
    ROL
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3482,7 +3481,7 @@ access_hi_score_data_from_disk:
    INY
    STA   (FP),Y
 .cond_end@21:
-   LDY   #$3B
+   DEY
    LDA   (FP),Y
    LDY   #$3D
    STA   (FP),Y
@@ -3828,7 +3827,7 @@ enable_next_level_ladders:
    JMP   .loop@20_continue
 .if_end@23:
    LDA   #$03
-   LDY   #$3C
+   INY
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y

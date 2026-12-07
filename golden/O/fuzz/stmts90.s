@@ -410,7 +410,7 @@ f20:
    INC   __local_f20__i27
 .inc_done@2:
    LDA   __local_f20__0
-   LDY   #$00
+   DEY
    STA   (DPTR),Y
    JSR   f20@run1
    LDA   __local_f20__i27
@@ -450,7 +450,7 @@ f20:
    BNE   .lb_skip@0
    JMP   .if_end@0
 .lb_skip@0:
-   LDY   #$00
+   DEY
    LDA   (__zpabi_f20__pp23_0),Y
    STA   HARGS
    INY

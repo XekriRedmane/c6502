@@ -526,7 +526,7 @@ main:
    CLC
    LDA   FP
    ADC   #$01
-   LDY   #$3B
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1207,7 +1207,7 @@ main:
    RTS
 .if_end@10:
    LDA   #$00
-   LDY   #$73
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1500,7 +1500,7 @@ main:
    CLC
    LDA   FP
    ADC   #$7F
-   LDY   #$99
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1934,7 +1934,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$BB
+   INY
    LDA   (FP),Y
    TAX
    INY

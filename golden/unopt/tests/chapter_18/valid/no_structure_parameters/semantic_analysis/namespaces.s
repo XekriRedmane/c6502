@@ -176,7 +176,7 @@ test_shared_member_names:
    CLC
    LDA   FP
    ADC   #$09
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -273,7 +273,7 @@ test_shared_member_names:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$29
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -319,7 +319,7 @@ test_shared_member_names:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -683,7 +683,7 @@ test_shared_nested_member_names:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$41
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -824,7 +824,7 @@ test_same_name_var_member_and_tag:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -973,7 +973,7 @@ test_same_name_fun_member_and_tag:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1031,7 +1031,7 @@ main:
 .lnot_true@15:
    LDA   #$01
 .lnot_end@16:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1084,7 +1084,7 @@ main:
 .lnot_true@17:
    LDA   #$01
 .lnot_end@18:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1137,7 +1137,7 @@ main:
 .lnot_true@19:
    LDA   #$01
 .lnot_end@20:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1190,7 +1190,7 @@ main:
 .lnot_true@21:
    LDA   #$01
 .lnot_end@22:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1241,7 +1241,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$11
+   INY
    LDA   (FP),Y
    TAX
    INY

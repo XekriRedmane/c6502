@@ -152,7 +152,6 @@ test_copy_from_member_pointer:
    INC   __local_test_copy_from_member_pointer__1
 .carry_inc@0:
    LDA   #$00
-   LDY   #$00
    STA   (__local_test_copy_from_member_pointer__0),Y
    INY
    STA   (__local_test_copy_from_member_pointer__0),Y
@@ -732,7 +731,7 @@ test_mixed_nested_access:
    INC   __local_test_mixed_nested_access__7
 .carry_inc@3:
    LDA   #$00
-   LDY   #$02
+   INY
    STA   (__local_test_mixed_nested_access__6),Y
    INY
    STA   (__local_test_mixed_nested_access__6),Y

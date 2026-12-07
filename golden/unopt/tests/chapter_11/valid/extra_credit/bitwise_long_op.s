@@ -536,7 +536,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$47
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -659,7 +659,7 @@ main:
    RTS
 .if_end@3:
    LDA   #$00
-   LDY   #$59
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -727,7 +727,7 @@ main:
    RTS
 .if_end@4:
    LDA   #$00
-   LDY   #$63
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -796,7 +796,7 @@ main:
    RTS
 .if_end@5:
    LDA   #$FF
-   LDY   #$6D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -862,7 +862,7 @@ main:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   LDY   #$7F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -995,7 +995,7 @@ main:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   LDY   #$91
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1079,7 +1079,7 @@ main:
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   LDY   #$A3
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1188,7 +1188,7 @@ main:
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:
-   LDY   #$AD
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1378,7 +1378,7 @@ main:
 .sx_neg@35:
    LDA   #$FF
 .sx_done@36:
-   LDY   #$C7
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1542,7 +1542,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$DF
+   INY
    LDA   (FP),Y
    TAX
    INY

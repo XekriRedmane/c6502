@@ -644,7 +644,7 @@ tune_player:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$29
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -750,7 +750,7 @@ tune_player:
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
-   LDY   #$3C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1176,7 +1176,7 @@ tune_player:
    JMP   .if_end@10
 .lb_skip@3:
    LDA   KBD
-   LDY   #$67
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1222,7 +1222,7 @@ tune_player:
    JMP   .if_end@12
 .lb_skip@2:
    LDA   BUTN
-   LDY   #$6C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1264,7 +1264,7 @@ tune_player:
    RTS
 .if_end@13:
    LDA   #$01
-   LDY   #$71
+   INY
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y

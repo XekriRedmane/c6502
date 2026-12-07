@@ -111,13 +111,13 @@ check:
    JMP   .or_end@1
 .or_true@0:
    LDA   #$01
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
@@ -132,7 +132,7 @@ check:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -213,7 +213,7 @@ check:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   LDY   #$25
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -322,7 +322,7 @@ check:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDY   #$35
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -347,7 +347,7 @@ check:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   LDY   #$3B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -559,7 +559,7 @@ check:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   LDY   #$5B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -869,7 +869,7 @@ check:
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
-   LDY   #$9C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -952,7 +952,7 @@ check:
 .sx_neg@32:
    LDA   #$FF
 .sx_done@33:
-   LDY   #$A7
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -966,7 +966,7 @@ check:
    ASL
    LDA   #$00
    ROL
-   LDY   #$A8
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -981,7 +981,7 @@ check:
 .sx_neg@35:
    LDA   #$FF
 .sx_done@36:
-   LDY   #$AB
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1155,7 +1155,7 @@ check:
 .sx_neg@41:
    LDA   #$FF
 .sx_done@42:
-   LDY   #$CC
+   INY
    STA   (FP),Y
    LDA   v4
    DEY
@@ -1170,7 +1170,7 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$CD
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1190,7 +1190,7 @@ check:
 .sx_neg@44:
    LDA   #$FF
 .sx_done@45:
-   LDY   #$D1
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1275,13 +1275,13 @@ check:
    JMP   .or_end@10
 .or_true@9:
    LDA   #$01
-   LDY   #$DF
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .or_end@10:
-   LDY   #$DF
+   DEY
    LDA   (FP),Y
    LDY   #$E1
    STA   (FP),Y

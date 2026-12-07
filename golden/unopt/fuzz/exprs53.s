@@ -148,7 +148,7 @@ check:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -270,7 +270,7 @@ check:
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
-   LDY   #$27
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -474,7 +474,7 @@ check:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   LDY   #$48
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -497,7 +497,7 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$4A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -517,7 +517,7 @@ check:
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
-   LDY   #$4E
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -633,7 +633,7 @@ check:
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
-   LDY   #$61
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -760,7 +760,7 @@ check:
 .sx_neg@28:
    LDA   #$FF
 .sx_done@29:
-   LDY   #$77
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1075,7 +1075,7 @@ check:
 .sx_neg@36:
    LDA   #$FF
 .sx_done@37:
-   LDY   #$B1
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1222,7 +1222,7 @@ check:
 .lnot_true@41:
    LDA   #$01
 .lnot_end@42:
-   LDY   #$C5
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1251,7 +1251,7 @@ check:
    INY
    STA   (FP),Y
 .or_end@14:
-   LDY   #$C7
+   DEY
    LDA   (FP),Y
    LDY   #$C9
    STA   (FP),Y

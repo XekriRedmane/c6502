@@ -397,7 +397,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -639,7 +639,7 @@ check_mob_needs_turn:
    LDA   ENTITY_PTR
    CLC
    ADC   #$0C
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -721,7 +721,7 @@ check_mob_needs_turn:
    LDA   ENTITY_PTR
    CLC
    ADC   #$03
-   LDY   #$10
+   INY
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -798,7 +798,7 @@ check_mob_needs_turn:
    LDA   ENTITY_PTR
    CLC
    ADC   #$03
-   LDY   #$18
+   INY
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -988,7 +988,7 @@ start_mob_turn:
 .lnot_true@22:
    LDA   #$01
 .lnot_end@23:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1256,7 +1256,7 @@ process_mob_groups:
    ASL
    LDA   #$00
    ROL
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1338,7 +1338,7 @@ toggle_sound:
    JMP   .if_else@14
 .lb_skip@3:
    LDA   #$CE
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDA   #<S_SOUND_IS_ON
    INY
@@ -1863,7 +1863,7 @@ inc_event_threshold:
    ASL
    LDA   #$00
    ROL
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

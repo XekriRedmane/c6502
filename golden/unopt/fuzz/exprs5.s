@@ -153,7 +153,7 @@ check:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$14
+   DEY
    LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
@@ -168,7 +168,7 @@ check:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   LDY   #$18
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -186,7 +186,7 @@ check:
 .lnot_true@6:
    LDA   #$01
 .lnot_end@7:
-   LDY   #$1A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -509,7 +509,7 @@ check:
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   LDY   #$4A
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

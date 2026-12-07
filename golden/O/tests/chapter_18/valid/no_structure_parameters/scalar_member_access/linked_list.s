@@ -237,7 +237,7 @@ main:
 .carry_inc@2:
    RTS
 .if_end@0:
-   LDY   #$02
+   INY
    LDA   (__local_main__elem),Y
    STA   __local_main__0
    INY

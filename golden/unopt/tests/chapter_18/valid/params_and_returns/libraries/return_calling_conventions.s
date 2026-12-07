@@ -1331,7 +1331,7 @@ leaf_call:
    CLC
    LDA   FP
    ADC   #$3A
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1428,7 +1428,7 @@ leaf_call:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$14
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1438,7 +1438,7 @@ leaf_call:
    CLC
    LDA   FP
    ADC   #$3A
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1536,7 +1536,7 @@ leaf_call:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$22
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1546,7 +1546,7 @@ leaf_call:
    CLC
    LDA   FP
    ADC   #$3A
-   LDY   #$24
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1644,7 +1644,7 @@ leaf_call:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$30
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1759,7 +1759,7 @@ leaf_call:
    INY
    STA   (FP),Y
 .or_end@8:
-   LDY   #$36
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -1805,7 +1805,7 @@ leaf_call:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$38
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2218,7 +2218,7 @@ pass_and_return_regs:
 .lnot_true@23:
    LDA   #$01
 .lnot_end@24:
-   LDY   #$44
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2233,7 +2233,7 @@ pass_and_return_regs:
    CLC
    LDA   FP
    ADC   #$1C
-   LDY   #$46
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2439,7 +2439,7 @@ pass_and_return_regs:
    INY
    STA   (FP),Y
 .or_end@19:
-   LDY   #$4E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2481,7 +2481,7 @@ pass_and_return_regs:
    INY
    STA   (FP),Y
 .or_end@17:
-   LDY   #$52
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2496,7 +2496,7 @@ pass_and_return_regs:
    BPL   .sx_done@35
    LDA   #$FF
 .sx_done@35:
-   LDY   #$56
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2549,7 +2549,7 @@ pass_and_return_regs:
    INY
    STA   (FP),Y
 .or_end@15:
-   LDY   #$5A
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2591,7 +2591,7 @@ pass_and_return_regs:
    INY
    STA   (FP),Y
 .or_end@13:
-   LDY   #$5E
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -2601,7 +2601,7 @@ pass_and_return_regs:
    CLC
    LDA   FP
    ADC   #$1C
-   LDY   #$60
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2788,7 +2788,7 @@ pass_and_return_regs:
    CLC
    LDA   FP
    ADC   #$1C
-   LDY   #$6C
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2964,7 +2964,7 @@ pass_and_return_regs:
    CLC
    LDA   FP
    ADC   #$1C
-   LDY   #$76
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3096,7 +3096,7 @@ pass_and_return_regs:
    BPL   .sx_done@46
    LDA   #$FF
 .sx_done@46:
-   LDY   #$7C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

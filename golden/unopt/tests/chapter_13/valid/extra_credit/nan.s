@@ -208,7 +208,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@7:
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -273,7 +273,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$19
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -338,7 +338,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -403,7 +403,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@1:
-   LDY   #$21
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -540,7 +540,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@16:
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -607,7 +607,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@14:
-   LDY   #$2B
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -674,7 +674,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@12:
-   LDY   #$2F
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -741,7 +741,7 @@ main:
    INY
    STA   (FP),Y
 .or_end@10:
-   LDY   #$33
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -900,7 +900,7 @@ main:
 .lnot_true@12:
    LDA   #$01
 .lnot_end@13:
-   LDY   #$39
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -992,7 +992,7 @@ main:
 .lnot_true@14:
    LDA   #$01
 .lnot_end@15:
-   LDY   #$3D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1145,7 +1145,7 @@ main:
 .lnot_true@16:
    LDA   #$01
 .lnot_end@17:
-   LDY   #$49
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1299,7 +1299,7 @@ main:
 .lnot_true@18:
    LDA   #$01
 .lnot_end@19:
-   LDY   #$55
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1424,7 +1424,7 @@ main:
 .lnot_true@20:
    LDA   #$01
 .lnot_end@21:
-   LDY   #$61
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1603,7 +1603,7 @@ main:
 .lnot_true@24:
    LDA   #$01
 .lnot_end@25:
-   LDY   #$67
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1719,7 +1719,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$6B
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -1854,7 +1854,7 @@ main:
    INY
    STA   (FP),Y
 .cond_end@32:
-   LDY   #$71
+   DEY
    LDA   (FP),Y
    LDY   #$65
    STA   (FP),Y
@@ -1923,7 +1923,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$75
+   INY
    LDA   (FP),Y
    TAX
    INY

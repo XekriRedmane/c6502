@@ -191,7 +191,6 @@ f5:
    LDA   #$FF
 .sx_done@3:
    STA   __local_f5__compound_literal_2
-   LDY   #$05
    LDA   (FP),Y
    EOR   __local_f5__compound_literal_1
    STA   __local_f5__4
@@ -540,7 +539,6 @@ f4:
    STA   HARGS+6
    LDA   $C2
    STA   HARGS+7
-   LDY   #$1A
    LDA   (FP),Y
    STA   HARGS
    JSR   sdivmod32

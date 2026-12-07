@@ -137,7 +137,6 @@ f5:
    BCC   .carry_inc@0
    INC   __local_f5__0
 .carry_inc@0:
-   LDY   #$00
    STA   (__local_f5__pp),Y
    LDA   __local_f5__0
    INY
@@ -213,7 +212,7 @@ f4:
    BCC   .carry_inc@1
    INC   __zpabi_f5__p1_0
 .carry_inc@1:
-   LDY   #$00
+   DEY
    STA   (__local_f4__pp),Y
    LDA   __zpabi_f5__p1_0
    INY

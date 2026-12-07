@@ -662,7 +662,6 @@ f4:
 .cmp_true@16:
    LDA   #$01
 .cmp_end@17:
-   LDY   #$01
    STA   (__zpabi_f4__0_0),Y
    LDA   __local_f4__compound_literal_0
    DEY
@@ -1030,7 +1029,6 @@ f1:
    CMP   $81
    BNE   .thread@1
    LDA   g0+1
-   LDY   #$07
    CMP   (FP),Y
    BNE   .thread@1
    LDA   g0
@@ -1059,7 +1057,7 @@ f1:
    LDA   #$01
 .or_end@14:
    STA   $82
-   LDY   #$0C
+   INY
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -1226,7 +1224,7 @@ f1:
 .sx_done@42:
    STA   $81
    STA   $80
-   LDY   #$08
+   INY
    LDA   (FP),Y
    LDY   #$06
    ORA   (FP),Y
@@ -1390,7 +1388,7 @@ f0:
    BCC   .carry_inc@4
    INC   __local_f0__7
 .carry_inc@4:
-   LDY   #$00
+   DEY
    STA   (__local_f0__pp),Y
    LDA   __local_f0__7
    INY

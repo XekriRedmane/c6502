@@ -199,7 +199,6 @@ f7:
    STA   DPTR
    LDA   gp6+1
    STA   DPTR+1
-   LDY   #$00
    LDA   (DPTR),Y
 .vthread@0:
    RTS

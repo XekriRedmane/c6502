@@ -397,7 +397,6 @@ f4:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
    LDA   (FP),Y
    TAX
    INY
@@ -555,7 +554,6 @@ f2:
    STA   __local_f2__1
    LDA   __local_f2__2
    ADC   __local_f2__0
-   LDY   #$01
    STA   (__local_f2__pp),Y
    LDA   __local_f2__1
    DEY
@@ -780,7 +778,7 @@ f1:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   LDY   #$09
+   INY
    STA   (FP),Y
    CLC
    LDA   FP

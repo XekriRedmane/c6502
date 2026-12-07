@@ -254,7 +254,6 @@ f2:
    STA   __local_f2__1
    LDA   __local_f2__2
    ADC   __local_f2__0
-   LDY   #$01
    STA   (__local_f2__pp),Y
    LDA   __local_f2__1
    DEY

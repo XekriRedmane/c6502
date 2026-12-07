@@ -85,7 +85,7 @@ x:
    INY
    STA   (FP),Y
 .and_end@9:
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -127,7 +127,7 @@ x:
    INY
    STA   (FP),Y
 .and_end@7:
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -169,7 +169,7 @@ x:
    INY
    STA   (FP),Y
 .and_end@5:
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -211,7 +211,7 @@ x:
    INY
    STA   (FP),Y
 .and_end@3:
-   LDY   #$11
+   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -254,7 +254,7 @@ x:
    STA   (FP),Y
 .and_end@1:
    TAX
-   LDY   #$15
+   DEY
    LDA   (FP),Y
 
    ; epilogue
@@ -429,7 +429,7 @@ main:
 .lnot_true@23:
    LDA   #$01
 .lnot_end@24:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

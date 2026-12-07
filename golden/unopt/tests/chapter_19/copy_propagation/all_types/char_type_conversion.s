@@ -194,7 +194,7 @@ callee:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y

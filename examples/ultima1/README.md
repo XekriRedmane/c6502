@@ -18,7 +18,7 @@ are empty. U1.INTRO and MAKE.INDATA are the exception to "nothing
 plays it": their translator ran both on a 6502 simulator against the
 originals and compared the screens and soft-switch accesses.
 
-The C is 4.3% larger than the original's code and data (see "Size").
+The C is 4.2% larger than the original's code and data (see "Size").
 The code columns alone don't compare, because the text that follows a
 `JSR` counts as code in the C's objects and as data in the original's
 listings.
@@ -102,12 +102,12 @@ and the units' objects.
 
 | File | Original code | Original data | C code | C data | Difference |
 |---|---:|---:|---:|---:|---:|
-| `system_launcher.c` | 376 | 282 | 433 | 278 | +8.1% |
+| `system_launcher.c` | 376 | 282 | 431 | 278 | +7.8% |
 | `system_mlib.c` | 734 | 230 | 633 | 221 | -11.4% |
-| *u1system* | *1110* | *512* | *1066* | *499* | *-3.5%* |
-| `intro_show.c` | 745 | 447 | 908 | 691 | +34.1% |
+| *u1system* | *1110* | *512* | *1064* | *499* | *-3.6%* |
+| `intro_show.c` | 745 | 447 | 906 | 691 | +34.0% |
 | `intro_actors.c` | 1143 | 130 | 1299 | 113 | +10.9% |
-| *u1intro* | *1888* | *577* | *2207* | *804* | *+22.2%* |
+| *u1intro* | *1888* | *577* | *2205* | *804* | *+22.1%* |
 | `makeindata.c` | 501 | 8 | 696 | 10 | +38.7% |
 | `makeindata_logo.c` | 0 | 1981 | 135 | 1872 | +1.3% |
 | `makeindata_art.c` | 0 | 11384 | 0 | 11384 | +0.0% |
@@ -122,21 +122,21 @@ and the units' objects.
 | `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% |
 | `engine_state.c` | 0 | 534 | 0 | 534 | +0.0% |
 | `engine_popups.c` | 1059 | 292 | 1471 | 70 | +14.1% |
-| `engine_text.c` | 746 | 19 | 884 | 0 | +15.6% |
-| *miu1* | *2152* | *4437* | *2791* | *4160* | *+5.5%* |
-| `out_main.c` | 683 | 94 | 1026 | 0 | +32.0% |
+| `engine_text.c` | 746 | 19 | 881 | 0 | +15.2% |
+| *miu1* | *2152* | *4437* | *2788* | *4160* | *+5.4%* |
+| `out_main.c` | 683 | 94 | 1022 | 0 | +31.5% |
 | `out_combat.c` | 858 | 295 | 1282 | 58 | +16.2% |
 | `out_places.c` | 793 | 1034 | 1355 | 639 | +9.1% |
 | `out_world.c` | 1220 | 207 | 1693 | 130 | +27.8% |
-| *out* | *3554* | *1630* | *5356* | *827* | *+19.3%* |
-| `twn_main.c` | 709 | 247 | 1009 | 76 | +13.5% |
+| *out* | *3554* | *1630* | *5352* | *827* | *+19.2%* |
+| `twn_main.c` | 709 | 247 | 1007 | 76 | +13.3% |
 | `twn_combat.c` | 1140 | 175 | 1394 | 16 | +7.2% |
 | `twn_drop.c` | 929 | 225 | 1121 | 29 | -0.3% |
 | `twn_shops.c` | 426 | 1282 | 759 | 1091 | +8.3% |
 | `twn_buy.c` | 786 | 218 | 829 | 96 | -7.9% |
 | `twn_sell.c` | 499 | 206 | 611 | 0 | -13.3% |
 | `twn_pub.c` | 506 | 1059 | 1618 | 7 | +3.8% |
-| *twn* | *4995* | *3412* | *7341* | *1315* | *+3.0%* |
+| *twn* | *4995* | *3412* | *7339* | *1315* | *+2.9%* |
 | `cas_main.c` | 794 | 439 | 1174 | 94 | +2.8% |
 | `cas_combat.c` | 1283 | 243 | 1529 | 52 | +3.6% |
 | `cas_items.c` | 1004 | 328 | 1372 | 34 | +5.6% |
@@ -152,8 +152,8 @@ and the units' objects.
 | `spa_main.c` | 1082 | 729 | 1892 | 130 | +11.7% |
 | `spa_flight.c` | 1278 | 366 | 1624 | 136 | +7.1% |
 | `spa_combat.c` | 1248 | 235 | 1458 | 0 | -1.7% |
-| `spa_draw.c` | 1299 | 3693 | 1308 | 3669 | -0.3% |
-| *spa* | *4907* | *5023* | *6282* | *3935* | *+2.9%* |
+| `spa_draw.c` | 1299 | 3693 | 1305 | 3669 | -0.4% |
+| *spa* | *4907* | *5023* | *6279* | *3935* | *+2.9%* |
 | `gen_main.c` | 1150 | 933 | 2130 | 146 | +9.3% |
 | `gen_format.c` | 1107 | 1298 | 1482 | 1049 | +5.2% |
 | `gen_image.c` | 0 | 3289 | 0 | 3328 | +1.2% |
@@ -161,13 +161,13 @@ and the units' objects.
 | *gen* | *3285* | *5574* | *4598* | *4547* | *+3.2%* |
 | `tm_main.c` | 404 | 874 | 1278 | 0 | +0.0% |
 | `tm_math.c` | 370 | 12 | 369 | 0 | -3.4% |
-| `tm_attack.c` | 700 | 171 | 950 | 43 | +14.0% |
+| `tm_attack.c` | 700 | 171 | 948 | 43 | +13.8% |
 | `tm_spells.c` | 706 | 386 | 1035 | 8 | -4.5% |
 | `tm_mondain.c` | 953 | 310 | 1205 | 0 | -4.6% |
 | `tm_cells.c` | 686 | 312 | 679 | 281 | -3.8% |
 | `tm_render.c` | 1046 | 1193 | 1120 | 1121 | +0.1% |
-| *tm* | *4865* | *3258* | *6636* | *1453* | *-0.4%* |
-| **Total** | **38733** | **47297** | **52028** | **37659** | **+4.3%** |
+| *tm* | *4865* | *3258* | *6634* | *1453* | *-0.4%* |
+| **Total** | **38733** | **47297** | **52010** | **37659** | **+4.2%** |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which

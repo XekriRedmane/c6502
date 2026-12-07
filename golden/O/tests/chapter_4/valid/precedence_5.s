@@ -27,9 +27,9 @@ main:
    CMP   __local_main__0
    BNE   .and_false@0
    LDA   #$02
-   LDX   #$00
-   RTS
+   BNE   .and_end@1
 .and_false@0:
    LDA   #$01
+.and_end@1:
    LDX   #$00
    RTS

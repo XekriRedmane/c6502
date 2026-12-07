@@ -596,33 +596,26 @@ main:
    STA   (SSP),Y
    JSR   f4
    BCC   .i0_if_else@9
-   LDA   #$57
+   LDA   #$AB
    BNE   .i0_if_end@8
 .i0_if_else@9:
-   LDA   #$51
+   LDA   #$A5
 .i0_if_end@8:
    CLC
-   ADC   #$54
-   STA   $81
+   ADC   g2
+   STA   $83
    LDA   #$00
    ADC   #$00
-   STA   $83
-   LDA   $81
-   CLC
-   ADC   g2
    STA   $82
-   LDA   $83
-   ADC   #$00
-   STA   $83
    LDA   #$00
    ADC   #$00
    STA   $81
    LDA   #$00
    ADC   #$00
    STA   $80
-   LDA   $82
-   STA   $88
    LDA   $83
+   STA   $88
+   LDA   $82
    STA   $87
    LDA   $81
    STA   $86

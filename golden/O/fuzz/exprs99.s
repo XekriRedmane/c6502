@@ -285,12 +285,12 @@ check:
 .and_false@15:
    LDA   #$00
 .and_end@16:
-   STA   __local_check__1
+   STA   __local_check__0
    LDA   __zpabi_check__v2
    STA   HARGS
    LDA   __local_check__6
    STA   HARGS+1
-   LDA   __local_check__1
+   LDA   __local_check__0
    STA   HARGS+2
    LDA   #$00
    STA   HARGS+3

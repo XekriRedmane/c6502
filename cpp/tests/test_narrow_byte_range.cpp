@@ -118,6 +118,22 @@ TEST_CASE("narrow_byte_range: a product of an extended constant stays as it is")
       function, function, "");
 }
 
+// The shape of buy_weapon in examples/ultima1/twn_buy.c. The tests
+// bound `key - 'A'` from 1 to 15, so the difference is a byte and the
+// load is `(stock),Y` with no high byte computed.
+TEST_CASE("narrow_byte_range: a difference the jumps bound from below is a byte") {
+  const std::string b = body(suite::codegen("#include <stdint.h>\n"
+                                            "uint8_t f(const uint8_t *stock, uint8_t key) {\n"
+                                            "    if (key < 'B' || key >= 'Q') return 0;\n"
+                                            "    return stock[key - 'A'];\n"
+                                            "}\n",
+                                            true),
+                             "f");
+  CHECK(suite::contains(b, "SBC   #$41"));
+  CHECK_FALSE(suite::contains(b, "SBC   #$00"));
+  CHECK(suite::contains(b, "),Y"));
+}
+
 TEST_CASE("narrow_byte_range: a product of a word and a byte calls mul16") {
   const std::string b = body(suite::codegen("#include <stdint.h>\n"
                                             "uint16_t f(uint16_t a, uint8_t b) { return a * b; }\n",

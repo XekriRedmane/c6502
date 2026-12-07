@@ -490,20 +490,9 @@ f27:
    STA   ga6+2
    SEC
    SBC   __local_f27__2
-   STA   __zpabi_mix__v_0
-   TYA
-   SBC   #$00
-   STA   __local_f27__0
-   STA   g3+1
-   LDA   __zpabi_mix__v_0
    STA   g3
-   LDA   __local_f27__0
-   BMI   .sx_neg@24
-   TYA
-   JMP   .sx_done@25
-.sx_neg@24:
-   LDA   #$FF
-.sx_done@25:
+   LDA   #$00
+   STA   g3+1
    STA   g3+2
    STA   g3+3
    LDX   __local_f27__2

@@ -213,6 +213,42 @@ std::optional<DefUseRewrite> multiply(const ir::Binary& binary, const ir::Var& d
   return r;
 }
 
+// A wide `+` or `-` whose result lies from 0 to 255 is the zero extend
+// of the sum or difference of the operands' low bytes, since the low
+// byte of a sum depends on the low bytes alone.
+std::optional<DefUseRewrite> byte_sum(const ir::Binary& binary, const ir::Var& dst,
+                                      const c99::Type_data_type& dst_type, int width,
+                                      const Site& s) {
+  if (std::holds_alternative<ir::Constant>(binary.src1) &&
+      std::holds_alternative<ir::Constant>(binary.src2)) {
+    return std::nullopt;
+  }
+  if (!operand_ok(binary.src1, width, s.ctx) || !operand_ok(binary.src2, width, s.ctx)) {
+    return std::nullopt;
+  }
+  const value_range::DefOf def_of = [&](const ir::Var& var) { return s.env.def_of(var); };
+  const value_range::Site site = range_site(s);
+  const auto r =
+      value_range::def_range(binary, dst_type, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
+  if (!r || r->lo < 0 || r->hi > 0xFF) {
+    return std::nullopt;
+  }
+  Instrs pre;
+  const auto low = [&](const ir::Type_val& v) -> ir::Type_val {
+    if (const auto* c = std::get_if<ir::Constant>(&v)) {
+      const std::optional<asdl::Int> value = bit_precise::raw_value(c->const_);
+      if (!value) {
+        throw InternalError("narrow_byte_range: a floating constant in a sum");
+      }
+      return ir::Constant{.const_ = ir::ConstUChar{.value = *value & 0xFF}};
+    }
+    return byte_of(v, s, dst.name, pre);
+  };
+  ir::Type_val a = low(binary.src1);
+  ir::Type_val b = low(binary.src2);
+  return narrowed(binary.op, std::move(a), std::move(b), dst, std::move(pre), s.ctx);
+}
+
 std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const DefUseEnv& env,
                                      const PassContext& ctx, std::size_t at,
                                      std::optional<value_range::Guards>& guards) {
@@ -223,7 +259,7 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
   }
   const BK op = ir::kind(binary->op);
   if (op != BK::Divide && op != BK::Modulo && op != BK::RightShift && op != BK::Multiply &&
-      op != BK::LeftShift) {
+      op != BK::LeftShift && op != BK::Add && op != BK::Subtract) {
     return std::nullopt;
   }
   const auto* dst = std::get_if<ir::Var>(&binary->dst);
@@ -241,6 +277,9 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
   const std::optional<int> width = value_range::int_width(dst_type);
   if (!width || *width == 1) {
     return std::nullopt;
+  }
+  if (op == BK::Add || op == BK::Subtract) {
+    return byte_sum(*binary, *dst, dst_type, *width, s);
   }
   const ir::Type_val& a = binary->src1;
   const ir::Type_val& b = binary->src2;

@@ -294,8 +294,8 @@ std::vector<ItemMeta> items_from(const Value& v) {
   return out;
 }
 
-// Gives `into` as a sixth element only when it's set, so the records
-// taken before it existed still compare.
+// Gives `into` as a sixth element only when it's set, so that a
+// recorded item of five elements still compares equal.
 Value items_json(const std::vector<ItemMeta>& items) {
   std::vector<Value> out;
   for (const ItemMeta& it : items) {

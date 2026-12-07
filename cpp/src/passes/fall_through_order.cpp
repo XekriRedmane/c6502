@@ -21,7 +21,7 @@ every other function and object keeps its place, as the linker lays
 out its own chains (link_layout's `fall_through`). Dropping the jump
 keeps any label on it, which then names the first instruction of the
 function after it, the address the jump went to. The link metadata's
-`into` tells the linker to keep each pair together.
+`into` names each pair, and the linker keeps the two together.
 */
 #include "passes/fall_through_order.h"
 
@@ -84,8 +84,6 @@ asm_ast::Program apply_fall_through_order(asm_ast::Program prog, const SectionIn
     tail[f] = it->second;
   }
 
-  // Marks the functions on a loop of candidates: a walk from each
-  // function that comes back to a function of the same walk.
   std::vector<bool> on_loop(n, false);
   {
     enum class Seen { kNo, kWalking, kDone };
@@ -112,8 +110,9 @@ asm_ast::Program apply_fall_through_order(asm_ast::Program prog, const SectionIn
     }
   }
 
-  // A function on a loop has only the jump to its neighbor on the loop,
-  // so the pair from it into its target is a pair of the loop.
+  // A function on a loop ends by jumping to the next function on the
+  // loop, so a `chosen` on a loop is its target's neighbor there, and a
+  // caller from outside the loop takes its place.
   std::vector<std::optional<std::size_t>> before(n);
   for (std::size_t f = 0; f < n; ++f) {
     if (!tail[f]) {

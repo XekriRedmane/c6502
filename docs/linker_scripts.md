@@ -113,12 +113,12 @@ by jumping to the other, keeps its `JMP`. No item moves across an
 assignment inside the section (`. = ...` or `sym = .;`), since an
 assignment marks an address.
 
-Under `-O` the compiler does the same inside each file before the
-link, with each function that ends with a `JMP` to a function of the
-same file and section, so the object holds no `JMP` there either. It
+Under `-O` the compiler makes the same pairs inside each file before
+the link, from the functions that end with a `JMP` to a function of
+the same file and section, and drops their `JMP`s from the object. It
 chooses among several functions that jump to one so as to make as
-many pairs as it can, and otherwise takes the first in the file. Its
-link metadata names each pair, and the linker keeps the two together
+many pairs as it can, and otherwise takes the first in the file. The
+object's link metadata names each pair, and the linker keeps the two together
 and puts no other function in front of the second. The linker then
 joins the chains of different files, and the functions the compiler
 left out.

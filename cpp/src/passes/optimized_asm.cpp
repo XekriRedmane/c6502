@@ -151,7 +151,8 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
                             &out.new_functions, &sections);
   check_nz_returns(prog, promised, noreturn);
   check_inline_string_jumps(prog, args.abi);
-  // Last, since the checks above read each function's final `JMP`.
+  // Last, since `check_nz_returns` checks a promised function's final
+  // `JMP` against the callee's promise.
   pass_order::ran("fall_through_order");
   NameSet merged;
   for (const NewFunction& made : out.new_functions) {

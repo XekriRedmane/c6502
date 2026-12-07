@@ -12,9 +12,9 @@ namespace c6502::suite {
 
 namespace {
 
-// Each callee comes before its caller, so the chain c1, c2, c3 is laid
-// down where c1 is, and c3 ends by jumping to `put`, which c2 also
-// calls. `put` is too large to inline.
+// Each callee comes before its caller in the source, so the pass moves
+// c2, c3, and `put` to follow c1, in that order. `put` is too large to
+// inline, so c2's call of it stays a `JSR`.
 const char* const kSource = R"c(
 #include <stdint.h>
 uint8_t out[8];

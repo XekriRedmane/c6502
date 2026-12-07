@@ -83,9 +83,9 @@ std::vector<ir::Type_operand> init_operands(const std::vector<ir::Type_static_in
   return out;
 }
 
-// Returns the function that `instr` calls: a `JSR`'s, or a tail call's
-// `JMP` to a function, which runs the callee as a `JSR` would. A `JMP`
-// to a label returns none.
+// Returns the function that `instr` calls, which is the target of a
+// `JSR` or of a `JMP` to a function, since a tail call's `JMP` runs the
+// callee as a `JSR` would. A `JMP` to a local label returns null.
 const std::string* callee(const ir::Type_instruction& instr) {
   if (const auto* call = asdl::as<ir::Call>(instr)) {
     return &call->name;

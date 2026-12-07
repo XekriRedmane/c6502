@@ -220,9 +220,10 @@ std::map<std::string, std::int64_t> symbols(const std::string& exe_path);
 // `name:`.
 std::vector<std::string> function_body(const std::string& asm_text, std::string_view name);
 
-// Returns whether the function `name` in the `-S` text ends by passing
-// control to `callee`: with a `JMP callee`, or, when it ends with no
-// `JMP`, by running on into `callee` as the next item of the text
+// Returns whether the function `name` in the `-S` text passes control
+// to `callee`, either with a `JMP callee` anywhere in its body or, when
+// its last instruction is neither `RTS` nor `JMP`, by running on into
+// `callee` as the next function of the text
 // (passes/fall_through_order.h).
 bool tail_calls(const std::string& asm_text, std::string_view name, std::string_view callee);
 

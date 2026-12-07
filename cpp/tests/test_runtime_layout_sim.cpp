@@ -102,8 +102,9 @@ TEST_CASE("runtime_layout: a wide return comes back in the moved block") {
 TEST_CASE("runtime_layout: a linked block holds the helper a unit only tail-calls") {
   // `lmul` ends with `JMP mul32`, the unit's only use of it, and the
   // helpers come from `--defsym`, so the link sizes the moved block from
-  // the unit's need alone. Counting only `JSR`s, the need was 9 bytes,
-  // and mul32's 20 bytes of HARGS ran over SSP, FP, DPTR, and `pinned`.
+  // the unit's need alone. A need that counted only `JSR`s would be 9
+  // bytes, and mul32's 20 bytes of HARGS would run over SSP, FP, DPTR,
+  // and `pinned`.
   const std::string src =
       "#include <stdint.h>\n"
       "uint8_t pinned [[c6502::zeropage(0x10)]];\n"

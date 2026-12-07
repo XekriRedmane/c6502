@@ -50,7 +50,7 @@ struct RegionResult {
   // the function whose symbol codegen.cpp copies for it.
   std::vector<NewFunction> new_functions;
   // The functions `apply_fall_through_order` placed to run on into the
-  // next, which codegen.cpp gives the link metadata.
+  // next, which codegen.cpp writes into the link metadata as `into`.
   FallThroughs falls;
 };
 

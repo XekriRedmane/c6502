@@ -48,8 +48,8 @@ TEST_CASE("zp_globals: a helper's footprint is its own extent or a callee's, whi
 }
 
 TEST_CASE("zp_globals: hargs_need counts a helper that a JMP tail-calls") {
-  // `f` ends with `JMP mul32`, its only use of the helper, and needs all
-  // of the bytes mul32 touches, though its own code touches none.
+  // `f` ends with `JMP mul32`, its only use of the helper, so its need
+  // is all of the bytes mul32 touches, though its own code touches none.
   const c6502::passes::HelperFootprints& fp = c6502::passes::helper_footprints();
   REQUIRE(fp.at("mul32") > 8);
   const asm_ir::Function fn{.name = "f",

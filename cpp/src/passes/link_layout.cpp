@@ -30,9 +30,11 @@ only a function already in front of its target loses the `JMP`.
 Nothing moves across an assignment in the section, since one marks an
 address. Under `-O` the compiler has already done the same inside each
 unit (passes/fall_through_order.h), and the link metadata's `into`
-names the function each such function runs on into. The two are
-always placed together, since they match the same input patterns and
-nothing comes between them in the unit's order.
+names the function each such function runs on into. `fall_through`
+keeps each such pair together, with or without `(NOREORDER)`. Both
+functions of a pair are always in the same run of entries, since they
+have the same unit and section, and nothing comes between them in the
+unit's order.
 
 A section that runs past the end of its region, or whose load bytes
 run past the end of its load region, is an error, and so is one whose
@@ -275,7 +277,7 @@ std::optional<std::string> tail_jump(const elf::SectionPtr& sec,
 // The pairs that the units' `into`s make come first, since the compiler
 // has already dropped their jumps. Then a function is the target of at
 // most one pair, the first of the functions jumping to it in `entries`,
-// and a pair that would close a cycle is left out. Each chain of pairs
+// and a pair that would close a loop is left out. Each chain of pairs
 // is laid down where its first function is, and every other entry
 // keeps its place. Dropping the jump keeps any label on it, which then
 // names the target's first instruction, the address the jump went to.

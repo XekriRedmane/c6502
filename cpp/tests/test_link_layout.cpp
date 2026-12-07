@@ -221,7 +221,7 @@ TEST_CASE("fall_through keeps a unit's into pairs together and ahead of its own"
   // `x`'s jump makes it the head of the unit's chain b, g.
   CHECK(order(ll::fall_through({entry("b", std::nullopt, "g"), entry("g", std::nullopt),
                                 entry("x", "b")})) == "x- b g ");
-  // Without reordering, the pair still holds.
+  // Without reordering, `b` still goes right before `g`.
   CHECK(order(ll::fall_through({entry("b", std::nullopt, "g"), entry("g", std::nullopt)},
                                false)) == "b g ");
   CHECK_THROWS_WITH_AS(

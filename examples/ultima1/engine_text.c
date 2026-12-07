@@ -16,10 +16,12 @@
 
     Departures from the original:
 
-    - MSG_PRINT, MSG_AT, STR_NTH, STR_NTH_CAP, and STR_FIRST take their
-      text or table from the bytes after their JSR, which MSG_GETC reads
-      through MSG_PTR, and STR_GETC reads a table through STR_PTR. Here
-      they're parameters, read through ordinary pointers.
+    - STR_NTH, STR_NTH_CAP, and STR_FIRST take their table from the
+      bytes after their JSR, which STR_GETC reads through STR_PTR.
+      Here the table is a parameter, read through an ordinary pointer.
+    - MSG_PRINT and MSG_AT read the text after their JSR with MSG_GETC,
+      through MSG_PTR. msg_print() reads it through its parameter,
+      which [[c6502::inline_string]] points at those bytes.
     - STR_NTH_CAP and STR_NTH differ in CAP_FLAG, which STR_NTH_CAP sets
       and the first character clears. Here it's the local cap of
       print_name_at().
@@ -179,11 +181,11 @@ void str_first(const uint8_t *table)
     print_name_at(table, 0, false);
 }
 
-void msg_print(const char *text [[c6502::inline_string]])
+void msg_print(const char *text [[c6502::inline_string(self_contained)]])
 {
-    for (uint8_t c; (c = (uint8_t)*text++) != 0;) {
+    for (uint8_t c; (c = (uint8_t)*text) != 0; ++text) {
         if (c == 0x7F)
-            MON_CH += (uint8_t)*text++;
+            MON_CH += (uint8_t)*++text;
         else
             putch(c);
     }

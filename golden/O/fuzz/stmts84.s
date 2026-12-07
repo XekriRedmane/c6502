@@ -19,7 +19,6 @@ __zpabi_f20__p21_6	EQU	$86
 __zpabi_f20__p21_7	EQU	$87
 __zpabi_f20__pp22_0	EQU	$88
 __zpabi_f20__pp22_1	EQU	$89
-__local_f6__p7_0	EQU	$8A
 __zpabi_f13__p15_0	EQU	$8A
 __zpabi_f13__p15_1	EQU	$8B
 __zpabi_f13__p15_2	EQU	$8C
@@ -234,17 +233,11 @@ fin2:
 f6:
    SUBROUTINE
 
-   STA   __local_f6__p7_0
    LDA   #$80
    AND   ga4+4
    STA   gs5+1
-   LDA   __local_f6__p7_0
-   AND   #$80
-   STA   __local_f6__p7_0
    LDA   #$00
-   AND   __local_f6__p7_0
    STA   __zpabi_mix__v_0
-   LDA   #$00
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
    JSR   fin0@run0

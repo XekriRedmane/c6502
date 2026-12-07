@@ -131,9 +131,7 @@ check:
 .sx_done@8:
    STA   __local_check__7
    STA   __local_check__6
-   STA   __local_check__0
-   LDA   #$80
-   ORA   __local_check__0
+   ORA   #$80
    STA   __local_check__4
    LDA   __local_check__v3
    BMI   .sx_neg@9

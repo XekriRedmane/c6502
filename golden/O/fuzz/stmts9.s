@@ -517,11 +517,9 @@ main:
    ASL
    ASL
    ASL
-   STA   __local_main__0
    STA   ga4+1
-   LDA   #$FF
    CLC
-   ADC   __local_main__0
+   ADC   #$FF
    AND   #$07
    BNE   .switch@20_break
 .case@26:

@@ -50,10 +50,8 @@ main:
    STA   __local_main__3
    JSR   get_call_count
    ASL
-   STA   __local_main__0
-   LDA   #<__local_main__arr
    CLC
-   ADC   __local_main__0
+   ADC   #<__local_main__arr
    STA   __local_main__2
    BCC   .carry_inc@0
    INC   __local_main__3

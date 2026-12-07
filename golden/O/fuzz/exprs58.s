@@ -239,33 +239,13 @@ check:
    LDA   #$FF
 .sx_done@20:
    STA   __local_check__4
-   LDA   __zpabi_check__v3_1
-   BMI   .sx_neg@21
-   LDA   #$00
-   BEQ   .sx_done@22
-.sx_neg@21:
-   LDA   #$FF
-.sx_done@22:
-   STA   __local_check__1
-   STA   __local_check__0
    LDA   #$07
    CMP   __zpabi_check__v3_0
    LDA   #$00
-   SBC   __zpabi_check__v3_1
-   LDA   #$00
-   SBC   __local_check__1
-   LDA   #$00
-   SBC   __local_check__0
-   LDA   #$00
-   ROL
-   STA   __local_check__2
-   LDA   #$00
-   AND   __local_check__2
    STA   HARGS+4
+   STA   HARGS+1
    LDA   __local_check__5
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
    LDA   __local_check__4
    STA   HARGS+2
    STA   HARGS+3

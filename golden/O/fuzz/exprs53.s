@@ -176,9 +176,7 @@ check:
    SBC   __zpabi_check__v2_3
    TXA
    ROL
-   STA   __local_check__0
-   LDA   #$01
-   AND   __local_check__0
+   AND   #$01
    STA   __local_check__3
    TXA
    BPL   .sx_done@11

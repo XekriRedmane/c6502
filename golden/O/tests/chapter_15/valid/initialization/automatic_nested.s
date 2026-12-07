@@ -135,10 +135,8 @@ test_simple:
    ASL
    CLC
    ADC   __local_test_simple__1
-   STA   __local_test_simple__0
-   LDA   #<__local_test_simple__arr
    CLC
-   ADC   __local_test_simple__0
+   ADC   #<__local_test_simple__arr
    STA   __local_test_simple__6
    BCC   .carry_inc@0
    INC   __local_test_simple__8
@@ -303,10 +301,8 @@ test_partial:
    ASL
    CLC
    ADC   __local_test_partial__1
-   STA   __local_test_partial__0
-   LDA   #<__local_test_partial__first_half_only
    CLC
-   ADC   __local_test_partial__0
+   ADC   #<__local_test_partial__first_half_only
    STA   __local_test_partial__6
    BCC   .carry_inc@1
    INC   __local_test_partial__8

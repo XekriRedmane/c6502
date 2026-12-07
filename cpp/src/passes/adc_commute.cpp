@@ -37,11 +37,12 @@ bool is_mem_kind(const ir::Type_operand& op) {
 }
 
 // Returns whether `instr` is `Mov(<mem>, Reg(A))` for one of those
-// operands and isn't volatile. ADC takes the same addressing modes, so
-// the rewrite stays encodable.
+// operands, or for an immediate, and isn't volatile. ADC, AND, and ORA
+// take the same addressing modes, so the rewrite stays encodable.
 bool is_lda_compat(const ir::Type_instruction& instr) {
   const auto* m = as<ir::Mov>(instr);
-  return m != nullptr && !m->is_volatile && is_reg_a(m->dst) && is_mem_kind(m->src);
+  return m != nullptr && !m->is_volatile && is_reg_a(m->dst) &&
+         (is_mem_kind(m->src) || isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(m->src));
 }
 
 // Returns whether `instr` is `Mov(Reg(A), <mem>)`, the store that

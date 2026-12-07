@@ -744,19 +744,8 @@ main:
    JSR   mix
 .if_end@8:
    JSR   fin0@run6
-   LDA   g4
-   LSR
-   LDA   #$00
-   ROR
-   STA   __local_main__0
    LDA   #$FF
-   SEC
-   SBC   __local_main__0
-   STA   __local_main__0
-   LDA   #$FF
-   ORA   __local_main__0
    BEQ   .if_end@9
-   LDA   #$FF
    CMP   g2
    SBC   #$00
    BVC   .cmp_novf@40

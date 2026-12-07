@@ -17,6 +17,7 @@ __local_main__arr	EQU	$87
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__arr,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
+; item main@run0 section=.text local=true zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp j size=2 at=auto def=true init=$01,$00 weight=7
 ; zp i size=2 at=auto def=true init=$02,$00 weight=6
@@ -67,13 +68,7 @@ main:
    LDA   #>__local_main__arr
    STA   __local_main__5
    LDA   i
-   ASL
-   ASL
-   ASL
-   STA   __local_main__0
-   LDA   #<__local_main__arr
-   CLC
-   ADC   __local_main__0
+   JSR   main@run0
    STA   __local_main__1
    BCC   .carry_inc@0
    INC   __local_main__5
@@ -124,13 +119,7 @@ main:
    LDA   #>__local_main__arr
    STA   __local_main__3
    LDA   i
-   ASL
-   ASL
-   ASL
-   STA   __local_main__0
-   LDA   #<__local_main__arr
-   CLC
-   ADC   __local_main__0
+   JSR   main@run0
    STA   __local_main__1
    BCC   .carry_inc@3
    INC   __local_main__3
@@ -175,13 +164,7 @@ main:
    DEC   i+1
 .carry_inc@17:
    STA   i
-   ASL
-   ASL
-   ASL
-   STA   __local_main__0
-   LDA   #<__local_main__arr
-   CLC
-   ADC   __local_main__0
+   JSR   main@run0
    STA   __local_main__1
    BCC   .carry_inc@6
    INC   __local_main__4
@@ -248,9 +231,8 @@ main:
    ASL
    ASL
    STA   __local_main__6
-   LDA   #<__local_main__arr
    CLC
-   ADC   __local_main__6
+   ADC   #<__local_main__arr
    STA   __local_main__1
    BCC   .carry_inc@10
    INC   __local_main__3
@@ -336,6 +318,16 @@ main:
 .if_end@4:
    LDX   #$00
    TXA
+   RTS
+
+main@run0:
+   SUBROUTINE
+
+   ASL
+   ASL
+   ASL
+   CLC
+   ADC   #<__local_main__arr
    RTS
 
 __zp_init:

@@ -215,10 +215,8 @@ test_automatic_nested:
    ASL
    ASL
    ASL
-   STA   __local_test_automatic_nested__expected
-   LDA   #<__local_test_automatic_nested__nested_auto
    CLC
-   ADC   __local_test_automatic_nested__expected
+   ADC   #<__local_test_automatic_nested__nested_auto
    STA   __local_test_automatic_nested__3
    BCC   .carry_inc@0
    INC   __local_test_automatic_nested__5

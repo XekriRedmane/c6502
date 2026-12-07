@@ -32,7 +32,6 @@ __local_main__2	EQU	$97
 __local_main__3	EQU	$98
 __local_main__4	EQU	$99
 __local_main__5	EQU	$9A
-__local_f0__p0	EQU	$9D
 __local_f1__r	EQU	$9E
 __local_f1__it_1	EQU	$9F
 __local_f1__it_0	EQU	$A0
@@ -504,10 +503,8 @@ f1@run0:
 f0:
    SUBROUTINE
 
-   STA   __local_f0__p0
-   LDA   #$07
    CLC
-   ADC   __local_f0__p0
+   ADC   #$07
    TAY
    LDA   #$00
    STA   __zpabi_f1__p0_0

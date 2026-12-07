@@ -280,10 +280,8 @@ f11:
 
    LDA   g2
    EOR   #$03
-   STA   __zpabi_mix__v_0
    STA   g2
-   LDA   #$CC
-   ORA   __zpabi_mix__v_0
+   ORA   #$CC
    STA   __local_f11__p13_2
    LDA   #$C7
    ORA   g2+1

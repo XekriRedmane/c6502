@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
@@ -43,10 +42,8 @@ main:
    BPL   .loop@0_break
    LDA   __local_main__counter_0
    ASL
-   STA   __local_main__0
-   LDA   #<__local_main__i
    CLC
-   ADC   __local_main__0
+   ADC   #<__local_main__i
    STA   __local_main__2
    LDA   #>__local_main__i
    ADC   #$00

@@ -317,10 +317,8 @@ f5:
    INY
    STA   (SSP),Y
    JSR   rec
-   STA   $80
-   LDA   #$07
    CLC
-   ADC   $80
+   ADC   #$07
    STA   $80
    AND   #$7F
    STA   HARGS+4

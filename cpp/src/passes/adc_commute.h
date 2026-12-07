@@ -8,7 +8,8 @@ namespace c6502::passes {
 // Drops the `LDA mem` of each `STA temp; ...; LDA mem; [CLC|SEC]; ADC
 // temp; [STA mem]` in the program's functions, rewriting the `ADC temp`
 // (or `AND temp`, `ORA temp`) to read `mem`, and then runs
-// `apply_register_copy_commute` on the result.
+// `apply_register_copy_commute` on the result. `mem` may be an
+// immediate, as in `16 + 2 * k`, whose constant is the left operand.
 asm_ast::Program apply_adc_commute(asm_ast::Program prog, const AsmContext& ctx);
 
 // Rewrites `LDA #k; [CLC | SEC]; ADC m` (or `AND m`, `ORA m`) as `TXA;

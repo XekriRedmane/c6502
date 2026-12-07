@@ -267,9 +267,8 @@ get_prompted_number_from_user:
    ASL
    ASL
    STA   __local_get_prompted_number_from_user__1
-   LDA   #<prompts
    CLC
-   ADC   __local_get_prompted_number_from_user__1
+   ADC   #<prompts
    STA   __zpabi_print_ascii_string__s_0
    LDA   #>prompts
    ADC   #$00

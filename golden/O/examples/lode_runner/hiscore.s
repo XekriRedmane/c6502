@@ -314,9 +314,8 @@ hi_score_screen:
    ASL
    ASL
    STA   __local_hi_score_screen__1
-   LDA   #<HI_SCORES
    CLC
-   ADC   __local_hi_score_screen__1
+   ADC   #<HI_SCORES
    STA   __local_hi_score_screen__3
    LDA   #>HI_SCORES
    ADC   #$00
@@ -400,9 +399,8 @@ record_hi_score_data_to_disk:
    ASL
    ASL
    STA   __local_record_hi_score_data_to_disk__5
-   LDA   #<HI_SCORES
    CLC
-   ADC   __local_record_hi_score_data_to_disk__5
+   ADC   #<HI_SCORES
    STA   __local_record_hi_score_data_to_disk__3
    LDA   #>HI_SCORES
    ADC   #$00

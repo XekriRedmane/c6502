@@ -17,8 +17,7 @@ namespace c6502::passes {
 // addresses, and may be null.
 asm_ast::Program apply_walking_y(asm_ast::Program prog, const SymbolAddrs* zp_symbols);
 
-// The queries about a pointer's bytes, for the passes that move its
-// steps.
+// Queries about a pointer's bytes, which test_before_step uses too.
 namespace walking_y {
 
 // Returns the zero-page address of the byte `op` names, if it names one

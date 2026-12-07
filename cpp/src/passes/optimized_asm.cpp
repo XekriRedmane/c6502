@@ -83,8 +83,8 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = run_to_fixed_point(std::move(prog), sweep);
   pass_order::ran("counter_to_index_reg");
   prog = apply_counter_to_index_reg(std::move(prog), &pointer_symbols);
-  // After the passes that give Y to a loop counter, since a counter in
-  // Y saves more than a walking pointer does.
+  // walking_y runs after the passes that give Y to a loop counter, since
+  // a counter in Y saves more than a walking pointer does.
   pass_order::ran("walking_y");
   prog = apply_walking_y(std::move(prog), &pointer_symbols);
   prog = run_to_fixed_point(std::move(prog), sweep);

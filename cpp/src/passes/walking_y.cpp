@@ -1,9 +1,10 @@
 // Keeps Y at 0 through a loop, and walks a pointer with Y.
 //
-// A loop that reads through a zero-page pointer writes `LDY #0` in
-// front of each access, because `asm_emit` gives each `IndirectZp(p, 0)`
-// operand its own setup, and `y_peephole` keeps the first one after
-// each label. A pointer stepped by one is incremented in memory.
+// The code for a loop that reads through a zero-page pointer has an
+// `LDY #0` in front of each access, because `asm_emit` gives each
+// `IndirectZp(p, 0)` operand its own setup, and `y_peephole` keeps the
+// first one after each label. A pointer stepped by one is incremented
+// in memory.
 //
 //     .loop:                     LDY #0
 //     LDY #0                     .loop:
@@ -20,47 +21,52 @@
 // Step 1 keeps Y at 0. In a loop where every write of Y sets it to 0,
 // which is an `LDY #0` or the setup of an `Indirect(0)` or
 // `IndirectZp(p, 0)` operand, Y holds 0 wherever the loop reads it, as
-// long as the loop reads no Y that came from before it. So one `LDY #0`
-// on each way into the loop does, the explicit loads go, and the
+// long as the loop reads no Y that came from before it. One `LDY #0` on
+// each way into the loop then replaces the explicit loads, and the
 // operands become `IndirectY` and `IndirectZpY(p)`. The step is taken
-// only with
+// only when
 //
-//   * every way into the loop from outside to reach one label of it,
+//   * every way into the loop from outside reaches one label of it,
 //     either by falling into the header or by a `JMP` with no register
 //     arguments, so that the new load goes before the header or before
 //     each such `JMP`;
-//   * no other write of Y in the loop, and no call that doesn't
+//   * the loop has no other write of Y, and no call that doesn't
 //     preserve Y;
-//   * Y dead at that label, so nothing reads a Y from before the loop,
-//     and dead at every exit, since Y is 0 there now;
-//   * N and Z dead at that label, where the new load sets them, and
+//   * Y is dead at that label, so nothing reads a Y from before the
+//     loop, and dead at every exit, since after step 2 Y holds the
+//     pointer's offset there;
+//   * N and Z are dead at that label, where the new load sets them, and
 //     after each removed `LDY #0` and each store whose setup is gone,
 //     since those left N and Z from the load of Y.
 //
-// It is taken when it removes at least as many loads as it adds. A
+// Each `LDY #0` removed or added is 2 bytes, and each `INC p` that step
+// 2 turns into an `INY` saves 1. The pass rewrites the loop when the
+// bytes saved are positive, or zero with at least one load removed. A
 // load counts as removed only when `y_peephole` would have kept it,
-// which it does for the first load after each label. The accesses
-// after the loop's fall-through exit, up to the next label, read Y as
-// 0 too, since `y_peephole` dropped their loads by following Y from the
-// last load in the loop, which is gone.
+// which it does for the first load after each label or call. Without
+// step 2, the accesses after the loop's fall-through exit, up to the
+// next label, also lose their setups and read the 0 that the loop
+// leaves in Y. `y_peephole` would drop those setups by following Y from
+// the last load in the loop, and step 1 removes that load.
 //
 // Step 2 walks a pointer. After step 1, when the only reads of Y in the
 // loop are accesses through one zero-page pointer `p` with Y = 0, and
 // the loop changes `p` only by the chain `INC p; BNE l; INC p+1; l:`,
 // the chain can step Y instead: `INY; BNE l; INC p+1; l:`. The address
-// the loop reads is then `p + Y`, the same as before, since INY wraps
-// to 0 exactly when `p + Y` crosses a page, and `INC p+1` adds that
-// page to `p`. So any number of passes works, and the high byte is
-// stepped inside the loop. The step is taken only with
+// the loop reads is then `p + Y`, the same as before. `(p),Y` adds Y to
+// all 16 bits of `p`, so a page crossing of `p + Y` takes no code, and
+// when `INY` wraps Y from 255 to 0, `INC p+1` adds back the 256 that Y
+// lost. A walk of any length therefore reads the same addresses. The
+// step is taken only when
 //
-//   * `p` to be a compiler slot (`__local_*`, `__zpabi_*`, or a `ZP`
-//     byte), so that its value after a return doesn't matter;
-//   * no other read or write of either byte of `p` in the loop, and no
+//   * both bytes of `p` are compiler slots (`__local_*`, `__zpabi_*`, or
+//     `ZP` bytes), so that their value after a return doesn't matter;
+//   * the loop has no other read or write of either byte of `p`, and no
 //     access through a pointer that overlaps it;
-//   * both bytes of `p` dead at every exit, since `p` no longer holds
-//     the address the loop reached;
-//   * N and Z dead at each chain's label, since `INY` sets N from Y where
-//     `INC p` set it from `p`.
+//   * both bytes of `p` are dead at every exit, since `p` no longer
+//     holds the address the loop reached;
+//   * N and Z are dead at each chain's label, since `INY` sets them from
+//     Y where `INC p` set them from `p`.
 //
 // A loop whose pointer is read after the loop would need `p + Y` added
 // back into `p` at each exit, 10 bytes, which costs more than the step
@@ -164,8 +170,8 @@ YUse y_use(const ir::Type_instruction& ins) {
   if (!zero) {
     return YUse::kNone;
   }
-  // `asm_emit` writes these kinds with the setup in front of the one
-  // access. The others don't take an indirect operand.
+  // The pass follows the setup of these kinds only, since `asm_emit`
+  // writes each of them with the setup right in front of its one access.
   if (!isa<ir::Mov, ir::Compare, ir::Add, ir::Sub, ir::And, ir::Or, ir::Xor>(ins)) {
     return YUse::kOther;
   }
@@ -193,8 +199,6 @@ void drop_setups(ir::Type_instruction& ins) {
 
 namespace walking_y {
 
-// Returns the zero-page address of the byte `op` names, if it names one
-// that `zp_symbols` resolves.
 std::optional<Int> zp_byte(const ir::Type_operand& op, const SymbolAddrs* zp_symbols) {
   if (const auto* z = as<ir::ZP>(op)) {
     return z->address + z->offset;
@@ -222,8 +226,9 @@ namespace {
 using walking_y::is_slot_byte;
 using walking_y::zp_byte;
 
-// The bytes of the pointer at `p` that `op` may name, or reach through
-// a pointer that overlaps them: bit 0 for `p` and bit 1 for `p+1`.
+// Returns a mask of the bytes of the pointer at `p` that `op` may name,
+// or reach through a pointer that overlaps them, with bit 0 for `p` and
+// bit 1 for `p+1`.
 unsigned pointer_bytes(const ir::Type_operand& op, Int p, const SymbolAddrs* zp_symbols) {
   const auto pair_at = [&](Int a) {
     return (a == p - 1 || a == p ? 1U : 0U) | (a == p || a == p + 1 ? 2U : 0U);
@@ -252,11 +257,9 @@ bool touches_pointer(const ir::Type_operand& op, Int p, const SymbolAddrs* zp_sy
 
 namespace walking_y {
 
-// Returns whether both bytes of the pointer at `p` are dead at
-// `instrs[start]`: on every path forward, a `Mov` writes each byte before
+// A byte is dead when, on every path forward, a `Mov` writes it before
 // anything reads it, or the function returns. A call doesn't read the
-// caller's slots, so the walk goes past it. With `high_only`, only the
-// high byte counts.
+// caller's slots, so the walk goes past it.
 bool pointer_dead_at(Instrs instrs, const LabelMap& labels, std::size_t start, Int p,
                      const SymbolAddrs* zp_symbols, bool high_only) {
   std::vector<std::pair<std::size_t, unsigned>> stack{{start, high_only ? 1U : 0U}};
@@ -335,7 +338,7 @@ struct Loop {
   bool falls_in = false;
   // The `JMP`s outside the loop to `entry`.
   std::vector<std::size_t> entry_jumps;
-  // The first instruction after each exit.
+  // The index of the first instruction on each way out of the loop.
   std::vector<std::size_t> exits;
 };
 
@@ -359,7 +362,8 @@ std::optional<Loop> shape(const InstrVec& instrs, const LabelMap& labels, std::s
       if (const auto target = asm_licm::branch_or_jump_target(instrs[k])) {
         const long t = labels.find(*target);
         if (t < 0) {
-          // A tail call, which mustn't take Y from the loop.
+          // A branch out of the function is refused, and so is a tail call
+          // with register arguments, since those could read Y.
           const auto* jump = as<ir::Jump>(instrs[k]);
           if (jump == nullptr || !jump->reg_args.empty()) {
             return std::nullopt;
@@ -399,8 +403,10 @@ std::optional<Loop> shape(const InstrVec& instrs, const LabelMap& labels, std::s
   return loop;
 }
 
-// The `INC p; BNE l; INC p+1; l:` chains of the pointer at `p` in the loop,
-// by the index of their first instruction.
+// Returns the index of the first instruction of each
+// `INC p; BNE l; INC p+1; l:` chain of the pointer at `p` in the loop, or
+// nothing when an `INC p` starts no such chain, N or Z is live at a
+// chain's label, or a byte of `p` isn't a compiler slot.
 std::optional<std::vector<std::size_t>> pointer_chains(const InstrVec& instrs,
                                                        const LabelMap& labels, const Loop& loop,
                                                        Int p, const SymbolAddrs* zp_symbols) {
@@ -434,8 +440,9 @@ std::optional<std::vector<std::size_t>> pointer_chains(const InstrVec& instrs,
   return chains;
 }
 
-// Returns the loop with its pointer at `p` walked by Y, given the loop
-// after step 1, or nothing when step 2 doesn't apply.
+// Returns the chains that step 2 turns into `INY`, given the loop after
+// step 1, and stores the pointer's address in `*pointer`, or returns
+// nothing when step 2 doesn't apply.
 std::optional<std::vector<std::size_t>> walk(const InstrVec& instrs, const LabelMap& labels,
                                              const Loop& loop, const SymbolAddrs* zp_symbols,
                                              Int* pointer) {
@@ -554,7 +561,7 @@ std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& lab
       return std::nullopt;
     }
   }
-  // Step 1 on a copy that keeps the removed loads until the output is
+  // Step 1 works on a copy that keeps the removed loads until the output is
   // built, so that step 2 reads the same indices as `labels`.
   InstrVec stepped = instrs;
   for (std::size_t k : zero_setups) {

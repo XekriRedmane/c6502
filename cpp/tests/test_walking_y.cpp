@@ -113,9 +113,9 @@ TEST_CASE("walking_y keeps the pointer in memory when it's read after the loop")
 }
 
 TEST_CASE("walking_y takes Y as 0 after the loop falls out") {
-  // The store through q after the loop had its LDY #0 dropped by
-  // y_peephole, which knew Y from the load in the loop. With that load
-  // gone, the store reads the Y that the loop leaves at 0.
+  // In the emitted text, y_peephole drops the LDY #0 of the store through
+  // q after the loop, since the load in the loop set Y to 0. With that
+  // load gone, the store reads the 0 that the loop leaves in Y.
   Instrs loop = string_loop(
       {mov(kA, through(0x82)), mov(kLo, ir::Data{.name = "end", .offset = 0})});
   Instrs expected = loop;

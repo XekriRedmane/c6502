@@ -12,8 +12,8 @@
 //     ORA #0                     .done:
 //     BEQ .t
 //
-// Where the branch goes, the step is no longer made, so the pointer
-// must be dead there.
+// On the path the branch takes, the step is no longer made, so the
+// pointer must be dead at the branch's target.
 #include "passes/test_before_step.h"
 
 #include <cstddef>

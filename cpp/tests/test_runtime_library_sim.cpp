@@ -401,9 +401,8 @@ static void check_byte_products(const std::vector<std::pair<std::string, Fn>>& e
   }
 }
 
-// A unit with two products of bytes calls `umul8x8` for both, one of
-// them by a constant that strength reduction leaves, and a unit with
-// one product calls it too.
+// Strength reduction leaves the product by 200, so it calls `umul8x8`
+// too.
 TEST_CASE("runtime_library sim: umul8x8") {
   check_byte_products({{"x * y", kMul}, {"(uint8_t)(x ^ 0x5A) * 200", [](Int x, Int) { return (x ^ 0x5A) * 200; }}},
                       {"umul8x8"});

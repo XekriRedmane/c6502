@@ -134,9 +134,9 @@ ir::Function mul8() {
 // the high byte and B right together, so the product's low bits fill B's
 // byte from the top. B arrives in A, which saves the caller a store, and
 // is shifted in HARGS+1, the output's byte, so the input at HARGS+0 is
-// unchanged after the call. `tac_to_asm` lowers every 16-bit `*` of two
-// values from 0 to 255 to a call of it, which takes about a third of the
-// cycles of `mul16`'s sixteen 16-bit steps.
+// unchanged after the call. A 16-bit `*` of two values from 0 to 255
+// calls it in place of `mul16`, whose sixteen 16-bit steps take about
+// three times the cycles.
 ir::Function umul8x8() {
   const std::string loop = ".umul8x8_loop";
   const std::string skip = ".umul8x8_skip";

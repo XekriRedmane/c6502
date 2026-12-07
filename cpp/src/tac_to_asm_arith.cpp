@@ -1396,10 +1396,6 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
         if (isa<tac::Constant>(src2)) {
           std::swap(a, b);
         }
-        // The call takes 9 bytes before its stores, and the helper's loop
-        // written inline would take 21, so the 20 bytes of `umul8x8`
-        // cost a program with one such product 8 bytes, and each further
-        // product saves 12.
         return {ir::Mov{.src = byte_at(a, 0), .dst = reg_a()},
                 ir::Mov{.src = reg_a(), .dst = hargs(0)},
                 ir::Mov{.src = byte_at(b, 0), .dst = reg_a()},

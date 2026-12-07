@@ -170,12 +170,22 @@ Instructions drop_dead_stubs(Instructions instrs) {
   return out;
 }
 
+// `apply_y_peephole` has no value of Y, after a label, a `JSR`, or a
+// `TAY`.
+struct YFree {
+  bool operator==(const YFree&) const = default;
+};
+
+// `apply_y_peephole` has a value of Y that the walk here doesn't follow,
+// after the `LDY #off` of an operand's setup.
+struct YOpaque {
+  bool operator==(const YOpaque&) const = default;
+};
+
 // What `apply_y_peephole` has recorded of Y in the emitted text, which
-// decides whether it drops an `LDY #k`. It is a value from 0 to 255,
-// nothing (after a label, a `JSR`, or a `TAY`), or a value the walk
-// here doesn't follow (after the `LDY #off` of an operand's setup).
-constexpr int kYFree = -1;
-constexpr int kYOpaque = -2;
+// decides whether it drops an `LDY #k`: a value from 0 to 255, or one of
+// the two cases above.
+using YRecord = std::variant<int, YFree, YOpaque>;
 
 // What the flags N, Z, C, and V hold before an instruction, each empty
 // when it isn't known, and what `apply_y_peephole` has recorded of Y
@@ -185,7 +195,7 @@ struct Known {
   std::optional<bool> z;
   std::optional<bool> c;
   std::optional<bool> v;
-  int y = kYFree;
+  YRecord y = YFree{};
   bool operator==(const Known&) const = default;
 };
 
@@ -197,7 +207,7 @@ Known meet(const Known& a, const Known& b) {
                .z = same(a.z, b.z),
                .c = same(a.c, b.c),
                .v = same(a.v, b.v),
-               .y = a.y == b.y ? a.y : kYOpaque};
+               .y = a.y == b.y ? a.y : YRecord{YOpaque{}}};
 }
 
 // Returns the flag that `cond` tests, and the value that makes the
@@ -228,108 +238,163 @@ bool plain_operand(const ir::Type_operand& op) {
   return isa<ir::Reg, ir::Data, ir::ZP, ir::IndexedData>(op);
 }
 
-// Returns what `apply_y_peephole` has recorded of Y after `ins`, which
-// neither loads Y with a constant nor steps it, given `y` before it. An
-// instruction that the walk doesn't list as leaving Y alone may emit an
-// `LDY #k` of its own.
-int y_after(int y, const ir::Type_instruction& ins) {
-  if (sets_up_y(ins)) {
-    return kYOpaque;
+// Returns the byte that `ins` loads when it is a `Mov` of an immediate,
+// and the `Mov`'s destination.
+std::optional<std::pair<int, const ir::Type_operand*>> immediate_load(
+    const ir::Type_instruction& ins) {
+  const auto* mov = as<ir::Mov>(ins);
+  const ir::Imm* imm = mov != nullptr ? as<ir::Imm>(mov->src) : nullptr;
+  if (imm == nullptr) {
+    return std::nullopt;
   }
-  if (isa<ir::Call>(ins)) {
-    return kYFree;
-  }
-  if (const auto* mov = as<ir::Mov>(ins)) {
-    // `TAY`, `TXA; TAY`, `LDY m`, and `LDY #<name` leave
-    // `apply_y_peephole` with no value of Y.
-    return is_reg_y(mov->dst) ? kYFree : y;
-  }
-  if (kills_y(ins)) {
-    return kYOpaque;
-  }
-  if (isa<ir::And, ir::Or, ir::Xor, ir::Compare, ir::BitTest, ir::Add, ir::Sub, ir::Inc,
-          ir::Dec, ir::ArithmeticShiftLeft, ir::LogicalShiftRight, ir::RotateLeft,
-          ir::RotateRight, ir::SetCarry, ir::ClearCarry, ir::Push, ir::Pop, ir::Branch>(ins)) {
-    return y;
-  }
-  return kYOpaque;
+  return std::make_pair(static_cast<int>(asdl::floor_mod(imm->value, 256)), &mov->dst);
 }
 
-// Returns what the flags and Y hold after `ins`, given `k` before it.
-// Only the instructions whose effect on a flag is certain keep it or
-// give it a value, and every other one forgets it.
-Known after(const Known& k, const ir::Type_instruction& ins) {
-  Known out;
-  const auto* mov = as<ir::Mov>(ins);
-  const auto* inc = as<ir::Inc>(ins);
-  const auto* dec = as<ir::Dec>(ins);
-  const ir::Type_operand* step_dst = inc != nullptr ? &inc->dst : dec != nullptr ? &dec->dst
-                                                                                  : nullptr;
-  const ir::Imm* imm = mov != nullptr ? as<ir::Imm>(mov->src) : nullptr;
-  std::optional<int> loaded;
-  bool keep_nz = false;
-  if (imm != nullptr && is_reg_y(mov->dst)) {
-    const int value = static_cast<int>(asdl::floor_mod(imm->value, 256));
-    // `apply_y_peephole` drops the `LDY` when its record of Y holds
-    // `value`, and otherwise writes an `LDY`, `INY`, or `DEY` that sets
-    // N and Z from `value`.
-    if (k.y == value) {
-      keep_nz = true;
-    } else if (k.y != kYOpaque) {
-      loaded = value;
-    }
-  } else if (imm != nullptr && (isa<ir::Reg>(mov->dst) || isa<ir::Data, ir::ZP>(mov->dst))) {
-    // A constant goes into A or X as `LDA #k` or `LDX #k`, and into
-    // memory as `LDA #k; STA m`.
-    loaded = static_cast<int>(asdl::floor_mod(imm->value, 256));
-  } else if (mov != nullptr) {
-    keep_nz = !sets_flags(ins);
-  } else {
-    keep_nz = isa<ir::SetCarry, ir::ClearCarry>(ins);
+// Returns the operand that `ins` increments or decrements, or none.
+const ir::Type_operand* step_operand(const ir::Type_instruction& ins) {
+  if (const auto* inc = as<ir::Inc>(ins)) {
+    return &inc->dst;
   }
-  if (loaded) {
-    out.n = (*loaded & 0x80) != 0;
-    out.z = *loaded == 0;
-  } else if (keep_nz) {
-    out.n = k.n;
-    out.z = k.z;
+  if (const auto* dec = as<ir::Dec>(ins)) {
+    return &dec->dst;
   }
-  // `INC`, `DEC`, and the transfers leave C, but only a step of a plain
-  // operand is sure to be written without an `ADC` or a `SBC`.
-  const bool plain_step = step_dst != nullptr && plain_operand(*step_dst);
-  if (isa<ir::SetCarry>(ins)) {
-    out.c = true;
-  } else if (isa<ir::ClearCarry>(ins)) {
-    out.c = false;
-  } else if (plain_step || isa<ir::Mov, ir::And, ir::Or, ir::Xor, ir::BitTest, ir::Push,
-                                ir::Pop>(ins)) {
-    out.c = k.c;
-  }
-  // Only `ADC`, `SBC`, `BIT`, `CLV`, and code that calls out change V.
-  bool plain_shift = false;
+  return nullptr;
+}
+
+// Returns whether `ins` increments or decrements a plain operand, which
+// is written with `INC`, `DEC`, or a register's step, and not with an
+// `ADC` or a `SBC`.
+bool plain_step(const ir::Type_instruction& ins) {
+  const ir::Type_operand* dst = step_operand(ins);
+  return dst != nullptr && plain_operand(*dst);
+}
+
+// Returns whether `ins` shifts or rotates a plain operand.
+bool plain_shift(const ir::Type_instruction& ins) {
+  bool out = false;
   std::visit(
       [&](const auto& i) {
         using T = std::remove_cvref_t<decltype(i)>;
         if constexpr (std::is_same_v<T, ir::ArithmeticShiftLeft> ||
                       std::is_same_v<T, ir::LogicalShiftRight> ||
                       std::is_same_v<T, ir::RotateLeft> || std::is_same_v<T, ir::RotateRight>) {
-          plain_shift = plain_operand(i.dst);
+          out = plain_operand(i.dst);
         }
       },
       ins);
-  if (plain_step || plain_shift ||
+  return out;
+}
+
+// Returns N and Z after `ins`, given `k` before it.
+std::pair<std::optional<bool>, std::optional<bool>> nz_after(const Known& k,
+                                                             const ir::Type_instruction& ins) {
+  std::optional<int> loaded;
+  bool keep = false;
+  if (const auto load = immediate_load(ins)) {
+    const auto [value, dst] = *load;
+    if (is_reg_y(*dst)) {
+      // `apply_y_peephole` drops the `LDY` when its record of Y holds
+      // `value`, and otherwise writes an `LDY`, `INY`, or `DEY` that
+      // sets N and Z from `value`.
+      const int* recorded = std::get_if<int>(&k.y);
+      if (recorded != nullptr && *recorded == value) {
+        keep = true;
+      } else if (!std::holds_alternative<YOpaque>(k.y)) {
+        loaded = value;
+      }
+    } else if (isa<ir::Reg, ir::Data, ir::ZP>(*dst)) {
+      // A constant goes into A or X as `LDA #k` or `LDX #k`, and into
+      // memory as `LDA #k; STA m`.
+      loaded = value;
+    } else {
+      keep = !sets_flags(ins);
+    }
+  } else if (isa<ir::Mov>(ins)) {
+    keep = !sets_flags(ins);
+  } else {
+    keep = isa<ir::SetCarry, ir::ClearCarry>(ins);
+  }
+  if (loaded) {
+    return {(*loaded & 0x80) != 0, *loaded == 0};
+  }
+  if (keep) {
+    return {k.n, k.z};
+  }
+  return {std::nullopt, std::nullopt};
+}
+
+// Returns C after `ins`, given `c` before it. `INC`, `DEC`, and the
+// transfers leave it.
+std::optional<bool> c_after(std::optional<bool> c, const ir::Type_instruction& ins) {
+  if (isa<ir::SetCarry>(ins)) {
+    return true;
+  }
+  if (isa<ir::ClearCarry>(ins)) {
+    return false;
+  }
+  if (plain_step(ins) || isa<ir::Mov, ir::And, ir::Or, ir::Xor, ir::BitTest, ir::Push,
+                             ir::Pop>(ins)) {
+    return c;
+  }
+  return std::nullopt;
+}
+
+// Returns V after `ins`, given `v` before it. Only `ADC`, `SBC`, `BIT`,
+// `CLV`, and code that calls out change it.
+std::optional<bool> v_after(std::optional<bool> v, const ir::Type_instruction& ins) {
+  if (plain_step(ins) || plain_shift(ins) ||
       isa<ir::Mov, ir::And, ir::Or, ir::Xor, ir::Compare, ir::SetCarry, ir::ClearCarry,
           ir::Push, ir::Pop>(ins)) {
-    out.v = k.v;
+    return v;
   }
-  if (imm != nullptr && is_reg_y(mov->dst)) {
-    out.y = static_cast<int>(asdl::floor_mod(imm->value, 256));
-  } else if (step_dst != nullptr && is_reg_y(*step_dst)) {
-    out.y = k.y >= 0 ? (k.y + (inc != nullptr ? 1 : 255)) & 0xFF : k.y;
-  } else {
-    out.y = y_after(k.y, ins);
+  return std::nullopt;
+}
+
+// Returns what `apply_y_peephole` has recorded of Y after `ins`, given
+// `y` before it. An instruction that the walk doesn't list as leaving Y
+// alone may emit an `LDY #k` of its own.
+YRecord y_after(const YRecord& y, const ir::Type_instruction& ins) {
+  if (const auto load = immediate_load(ins); load && is_reg_y(*load->second)) {
+    return load->first;
   }
-  return out;
+  if (const ir::Type_operand* dst = step_operand(ins); dst != nullptr && is_reg_y(*dst)) {
+    if (const int* recorded = std::get_if<int>(&y)) {
+      return (*recorded + (isa<ir::Inc>(ins) ? 1 : 255)) & 0xFF;
+    }
+    return y;
+  }
+  if (sets_up_y(ins)) {
+    return YOpaque{};
+  }
+  if (isa<ir::Call>(ins)) {
+    return YFree{};
+  }
+  if (const auto* mov = as<ir::Mov>(ins)) {
+    // `TAY`, `TXA; TAY`, `LDY m`, and `LDY #<name` leave
+    // `apply_y_peephole` with no value of Y.
+    return is_reg_y(mov->dst) ? YRecord{YFree{}} : y;
+  }
+  if (kills_y(ins)) {
+    return YOpaque{};
+  }
+  if (isa<ir::And, ir::Or, ir::Xor, ir::Compare, ir::BitTest, ir::Add, ir::Sub, ir::Inc,
+          ir::Dec, ir::ArithmeticShiftLeft, ir::LogicalShiftRight, ir::RotateLeft,
+          ir::RotateRight, ir::SetCarry, ir::ClearCarry, ir::Push, ir::Pop, ir::Branch>(ins)) {
+    return y;
+  }
+  return YOpaque{};
+}
+
+// Returns what the flags and Y hold after `ins`, given `k` before it.
+// Only the instructions whose effect on a flag is certain keep it or
+// give it a value, and every other one forgets it.
+Known after(const Known& k, const ir::Type_instruction& ins) {
+  const auto [n, z] = nz_after(k, ins);
+  return Known{.n = n,
+               .z = z,
+               .c = c_after(k.c, ins),
+               .v = v_after(k.v, ins),
+               .y = y_after(k.y, ins)};
 }
 
 // Returns, for each instruction, what the flags and Y hold before it,
@@ -373,7 +438,7 @@ std::vector<std::optional<Known>> known_states(const Instructions& instrs) {
       return false;
     }
     Known in = k;
-    in.y = kYFree;
+    in.y = YFree{};
     const std::optional<Known> next = it->second ? meet(*it->second, in) : in;
     if (next == it->second) {
       return false;

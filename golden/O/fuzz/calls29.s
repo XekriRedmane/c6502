@@ -42,6 +42,7 @@ __local_f1__p2_0	EQU	$8E
 ; item sfwd section=.text local=false zero=false into=ssum
 ; item ssum section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
+; item f1@in section=.text local=false zero=false into=f1
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
@@ -195,6 +196,37 @@ f2:
    TAX
    PLA
    RTS
+
+f1@in:
+   SUBROUTINE
+
+   STA   HARGS
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$04
+   LDA   (DPTR),Y
+   STA   __zpabi_f1__p0_3
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f1__p0_2
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f1__p0_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f1__p0_0
+   LDA   DPTR
+   CLC
+   ADC   #$04
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDA   HARGS
 
 f1:
    SUBROUTINE

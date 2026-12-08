@@ -90,7 +90,7 @@ static_assert(sizeof PLR_TEMPLATE ==
 
 /* ---- Text helpers ---------------------------------------------------- */
 
-void prompt_line(const char *text [[c6502::inline_string]])
+void prompt_line(const char *text [[c6502::inline_arg(text)]])
 {
     MON_CH = 2;
     MON_CV = 20;

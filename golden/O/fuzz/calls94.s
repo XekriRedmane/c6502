@@ -30,7 +30,7 @@ __local_f1__p2	EQU	$99
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__0,__local_f0__p0_0,__local_f0__p0_1,__local_f0__l0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__ps,__local_f0__6 indirect=false in_cycle=false param_regs=A,X,,,S,S
-; def f1 params=__zpabi_f1__p0,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2,__zpabi_f1__p3_0,__zpabi_f1__p3_1,__zpabi_f1__p3_2,__zpabi_f1__p3_3 locals=__local_f1__p2,__local_f1__0 indirect=false in_cycle=false param_regs=A,,,Y,,,, preserves=Y
+; def f1 params=__zpabi_f1__p0,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2,__zpabi_f1__p3_0,__zpabi_f1__p3_1,__zpabi_f1__p3_2,__zpabi_f1__p3_3 locals=__local_f1__p2,__local_f1__0 indirect=false in_cycle=false param_regs=A,,,X,,,, preserves=Y
 ; def f2 params= locals= indirect=true in_cycle=false
 ; def f3 params= locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
@@ -38,6 +38,7 @@ __local_f1__p2	EQU	$99
 ; call main -> f0
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
+; item f1@in section=.text local=false zero=false into=f1
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -341,12 +342,39 @@ f2:
    PLA
    RTS
 
+f1@in:
+   SUBROUTINE
+
+   STA   HARGS
+   STY   HARGS+1
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$02
+   LDA   (DPTR),Y
+   STA   __zpabi_f1__p1_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f1__p1_0
+   LDA   DPTR
+   CLC
+   ADC   #$02
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDY   HARGS+1
+   LDA   HARGS
+
 f1:
    SUBROUTINE
 
    TYA
    PHA
-   STY   __local_f1__p2
+   STX   __local_f1__p2
    LDA   #$00
    SEC
    SBC   __local_f1__p2
@@ -461,11 +489,11 @@ f0:
    STA   __zpabi_f1__p1_1
    LDA   __local_f0__l0
    EOR   __local_f0__p0_0
-   TAY
+   TAX
    LDA   g0+1
    BMI   .sx_neg@13
-   LDA   #$00
-   BEQ   .sx_done@14
+   TYA
+   JMP   .sx_done@14
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
@@ -484,14 +512,14 @@ f0:
    STA   __zpabi_f1__p1_1
    LDA   __local_f0__0
    LSR
-   LDA   #$00
+   TYA
    ROR
-   TAY
-   LDA   #$00
+   TAX
+   TYA
    SEC
    SBC   __local_f0__0
    STA   __local_f0__0
-   TYA
+   TXA
    SBC   __zpabi_f1__p1_1
    STA   __local_f0__l0
    LDX   #$03

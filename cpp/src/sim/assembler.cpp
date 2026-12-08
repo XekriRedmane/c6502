@@ -113,6 +113,23 @@ bool is_x_indexed(const ir::Type_operand& op) {
   return d != nullptr && isa<ir::X>(d->index);
 }
 
+// Returns whether `mn` of `d` assembles to zero-page indexed
+// addressing. The binutils assembler, like dasm, takes that mode for
+// an address below $100 written as a number, where `mn` has it, and
+// `asm_emit` writes an `IndexedData` with no name as a number. A named
+// one is placed by the link, so it stays absolute.
+bool zp_indexed(std::string_view mn, const ir::IndexedData& d) {
+  if (!d.name.empty() || d.offset < Int(0) || d.offset > Int(0xFF)) {
+    return false;
+  }
+  return binutils::opcodes::opcode(mn, isa<ir::X>(d.index) ? Mode::kZpx : Mode::kZpy)
+      .has_value();
+}
+
+int indexed_size(std::string_view mn, const ir::Type_operand& op) {
+  return zp_indexed(mn, std::get<ir::IndexedData>(op)) ? 2 : 3;
+}
+
 void reject_pseudo(const ir::Type_operand& op) {
   if (const auto* p = as<ir::Pseudo>(op)) {
     fail("Pseudo(" + pyrepr::string(p->name) +
@@ -196,27 +213,27 @@ int Sizer::mov_size(const ir::Type_operand& src, const ir::Type_operand& dst) co
     return load_mem_to_a_size(src);
   }
   const auto* src_indexed = as<ir::IndexedData>(src);
-  // `LDA name+off,X` or `,Y`, absolute indexed.
+  // `LDA name+off,X` or `,Y`.
   if (src_indexed != nullptr && is_reg_a(dst)) {
-    return 3;
+    return indexed_size("LDA", src);
   }
   if (src_indexed != nullptr && is_memory(dst)) {
-    return 3 + store_a_to_mem_size(dst);
+    return indexed_size("LDA", src) + store_a_to_mem_size(dst);
   }
   // `LDX abs,Y` and `LDY abs,X` are 3 bytes. `LDX abs,X` and `LDY abs,Y`
   // don't exist, and hwreg_eligibility never colors a value into a
   // shape that would need one.
   if (src_indexed != nullptr && dst_reg != nullptr) {
     if (isa<ir::X>(dst_reg->reg) && isa<ir::Y>(src_indexed->index)) {
-      return 3;
+      return indexed_size("LDX", src);
     }
     if (isa<ir::Y>(dst_reg->reg) && isa<ir::X>(src_indexed->index)) {
-      return 3;
+      return indexed_size("LDY", src);
     }
   }
-  // `STA abs,X` / `abs,Y`.
+  // `STA abs,X` / `abs,Y`, or `STA zp,X`.
   if (is_reg_a(src) && isa<ir::IndexedData>(dst)) {
-    return 3;
+    return indexed_size("STA", dst);
   }
   // `LDX` / `LDY` from zero page or an absolute address.
   if (is_data_or_zp(src) && dst_reg != nullptr && isa<ir::X, ir::Y>(dst_reg->reg)) {
@@ -286,9 +303,9 @@ int Sizer::accum_arith_size(const ir::Type_operand& src) const {
   if (needs_ldy_setup(src)) {
     return 4;
   }
-  // abs,X or abs,Y.
+  // These have the indexed modes of `LDA`.
   if (isa<ir::IndexedData>(src)) {
-    return 3;
+    return indexed_size("LDA", src);
   }
   if (isa<ir::IndirectZp>(src)) {
     return 4;
@@ -319,7 +336,7 @@ int Sizer::compare_size(const ir::Type_operand& left,
            " can't use an IndexedData right (CPX/CPY have no absolute,X / absolute,Y "
            "addressing modes)");
     }
-    return 3;
+    return indexed_size("CMP", right);
   }
   if (needs_ldy_setup(right)) {
     if (!left_a) {
@@ -363,7 +380,7 @@ int Sizer::inc_dec_size(const ir::Type_operand& dst) const {
     return abs_fits_zp(dst) ? 2 : 3;
   }
   if (is_x_indexed(dst)) {
-    return 3;
+    return indexed_size("INC", dst);
   }
   fail("Inc/Dec dst unsupported: " + repr(dst));
 }
@@ -379,7 +396,7 @@ int Sizer::shift_size(const ir::Type_operand& dst) const {
     return abs_fits_zp(dst) ? 2 : 3;
   }
   if (is_x_indexed(dst)) {
-    return 3;
+    return indexed_size("ASL", dst);
   }
   if (isa<ir::Stack, ir::Frame>(dst)) {
     return load_mem_to_a_size(dst) + 1 + store_a_to_mem_size(dst);
@@ -522,9 +539,13 @@ int Sizer::instr_size(const ir::Type_instruction& instr) const {
       if (status_mnemonic(std::get<ir::Call>(instr).name)) {
         return 1;
       }
-      // JSR abs, and the bytes of an inline string after it.
-      const auto& s = std::get<ir::Call>(instr).inline_string;
-      return 3 + (s ? static_cast<int>(pyrepr::code_points(*s).size()) : 0);
+      // JSR abs, and the value bytes and the string after it.
+      const auto& a = std::get<ir::Call>(instr).inline_args;
+      if (!a) {
+        return 3;
+      }
+      return 3 + static_cast<int>(a->values.size()) +
+             (a->text ? static_cast<int>(pyrepr::code_points(*a->text).size()) : 0);
     }
     case ir::Kind_instruction::Jump:
       return 3;  // JMP abs
@@ -666,6 +687,14 @@ class Emitter {
     out.push_back(op_code(mn, isa<ir::X>(index) ? Mode::kAbsx : Mode::kAbsy));
     out.insert(out.end(), word.begin(), word.end());
   }
+  void indexed(std::string_view mn, const ir::IndexedData& d, Bytes& out) const {
+    if (zp_indexed(mn, d)) {
+      out.push_back(op_code(mn, isa<ir::X>(d.index) ? Mode::kZpx : Mode::kZpy));
+      out.push_back(imm_byte(d.offset, "zp address"));
+      return;
+    }
+    abs_indexed(mn, resolve_indexed(d), d.index, out);
+  }
   static void zp(std::string_view mn, Int zp, Bytes& out) {
     out.push_back(op_code(mn, Mode::kZp));
     out.push_back(imm_byte(zp, "zp address"));
@@ -801,26 +830,26 @@ void Emitter::mov(const ir::Type_operand& src, const ir::Type_operand& dst, Byte
   }
   const auto* src_indexed = as<ir::IndexedData>(src);
   if (src_indexed != nullptr && is_reg_a(dst)) {
-    abs_indexed("LDA", resolve_indexed(*src_indexed), src_indexed->index, out);
+    indexed("LDA", *src_indexed, out);
     return;
   }
   if (src_indexed != nullptr && is_memory(dst)) {
-    abs_indexed("LDA", resolve_indexed(*src_indexed), src_indexed->index, out);
+    indexed("LDA", *src_indexed, out);
     store_a_to_mem(dst, out);
     return;
   }
   if (const auto* d = as<ir::IndexedData>(dst); d != nullptr && is_reg_a(src)) {
-    abs_indexed("STA", resolve_indexed(*d), d->index, out);
+    indexed("STA", *d, out);
     return;
   }
   // The 6502 has no `LDX abs,X` or `LDY abs,Y`.
   if (src_indexed != nullptr && dst_reg != nullptr) {
     if (isa<ir::X>(dst_reg->reg) && isa<ir::Y>(src_indexed->index)) {
-      abs_indexed("LDX", resolve_indexed(*src_indexed), src_indexed->index, out);
+      indexed("LDX", *src_indexed, out);
       return;
     }
     if (isa<ir::Y>(dst_reg->reg) && isa<ir::X>(src_indexed->index)) {
-      abs_indexed("LDY", resolve_indexed(*src_indexed), src_indexed->index, out);
+      indexed("LDY", *src_indexed, out);
       return;
     }
   }
@@ -894,7 +923,7 @@ void Emitter::accum_arith(std::string_view mn, const ir::Type_operand& src, Byte
   } else if (needs_ldy_setup(src)) {
     indy(mn, src, out);
   } else if (const auto* d = as<ir::IndexedData>(src)) {
-    abs_indexed(mn, resolve_indexed(*d), d->index, out);
+    indexed(mn, *d, out);
   } else if (const auto* z = as<ir::IndirectZp>(src)) {
     indy_zp(mn, z->address, z->offset, out);
   } else if (const auto* zy = as<ir::IndirectZpY>(src)) {
@@ -923,7 +952,7 @@ void Emitter::compare(const ir::Type_operand& left, const ir::Type_operand& righ
   } else if (is_data_or_zp(right)) {
     zp_or_abs(mn, resolve_abs(right), out);
   } else if (const auto* d = as<ir::IndexedData>(right)) {
-    abs_indexed(mn, resolve_indexed(*d), d->index, out);
+    indexed(mn, *d, out);
   } else if (needs_ldy_setup(right)) {
     indy(mn, right, out);
   } else if (isa<ir::IndirectY>(right)) {
@@ -961,8 +990,7 @@ void Emitter::inc_dec(const ir::Type_operand& op, bool inc, Bytes& out) const {
   if (is_data_or_zp(op)) {
     zp_or_abs(mn, resolve_abs(op), out);
   } else if (is_x_indexed(op)) {
-    const auto& d = std::get<ir::IndexedData>(op);
-    abs_indexed(mn, resolve_indexed(d), d.index, out);
+    indexed(mn, std::get<ir::IndexedData>(op), out);
   } else {
     fail(std::string(inc ? "Inc" : "Dec") +
          " dst must be Reg(X), Reg(Y), Data, ZP, or IndexedData indexed by X; got " + repr(op));
@@ -977,8 +1005,7 @@ void Emitter::shift(std::string_view mn, const ir::Type_operand& dst, Bytes& out
   } else if (is_data_or_zp(dst)) {
     zp_or_abs(mn, resolve_abs(dst), out);
   } else if (is_x_indexed(dst)) {
-    const auto& d = std::get<ir::IndexedData>(dst);
-    abs_indexed(mn, resolve_indexed(d), d.index, out);
+    indexed(mn, std::get<ir::IndexedData>(dst), out);
   } else if (isa<ir::Stack, ir::Frame>(dst)) {
     indy("LDA", dst, out);
     out.push_back(op_code(mn, Mode::kAcc));
@@ -1344,12 +1371,18 @@ void Emitter::instr(const ir::Type_instruction& instr, std::int64_t addr, Bytes&
         out.push_back(implied(*mnemonic));
         return;
       }
-      const std::int64_t to = lookup(call.name);
+      const bool entry = call.inline_args && call.inline_args->entry;
+      const std::int64_t to = lookup(entry ? call.name + "@in" : call.name);
       out.push_back(op_code("JSR", Mode::kAbs));
       abs_word(to, out);
-      if (call.inline_string) {
-        for (const std::uint32_t c : pyrepr::code_points(*call.inline_string)) {
-          out.push_back(static_cast<std::uint8_t>(c & 0xFF));
+      if (call.inline_args) {
+        for (const auto& v : call.inline_args->values) {
+          init(v, out);
+        }
+        if (call.inline_args->text) {
+          for (const std::uint32_t c : pyrepr::code_points(*call.inline_args->text)) {
+            out.push_back(static_cast<std::uint8_t>(c & 0xFF));
+          }
         }
       }
       return;

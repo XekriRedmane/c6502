@@ -248,6 +248,7 @@ have, usually `@`, so they never collide with the program's names.
 | `__local_fn__var` | `__local_sum__total` | `cpp/src/passes/zp_slot_naming.cpp`, a byte of a function's private pool, `__local_fn__N` for a temporary. `cpp/src/passes/address_taken_zp.cpp` adds `@2`, `@3`, and so on to an address-taken local whose name an earlier one has, such as a second compound literal. |
 | `fn@ret`, `fn@tailN`, `fn@runN` | `sum@run0` | `return_in_zero_page.cpp`, `shared_tails.cpp`, and `outline_runs.cpp` in `cpp/src/passes/` |
 | `fn@strN` | `say@str0` | `cpp/src/passes/string_stubs.cpp`, a stub that calls `fn` with an inline string |
+| `fn@in` | `str_nth@in` | `cpp/src/passes/inline_args.cpp`, the entry that copies the constant arguments after a call's `JSR` into `fn`'s parameters and runs into `fn` |
 
 Labels that start with `.` are local to the function's `SUBROUTINE`
 in dasm, so two functions can use the same one.
@@ -374,12 +375,22 @@ to that width (`odd_width_helper_op` in cpp/src/tac_to_asm_arith.cpp).
 `JMP (DPTR)`.
 
 `inline_str_arg` and `inline_str_ret`, which a function with an
-`[[c6502::inline_string]]` parameter calls as it starts and before each
+`[[c6502::inline_arg(text)]]` parameter calls as it starts and before each
 return, touch no byte of `HARGS`. The first returns the address of the
 string after the caller's `JSR` in A and X and leaves Y alone, and the
 second moves the function's return address past the string, using
 `DPTR` to scan it ([calling_conventions.md](calling_conventions.md),
 "Strings after the JSR").
+
+`inline_args`, which the entry `fn@in` of a function with
+`[[c6502::inline_arg]]` value parameters calls in the helper form,
+takes its inputs from the bytes after its own `JSR`, the count n and
+then the zero-page address of each parameter byte. It copies the n
+bytes after the `JSR` that called `fn@in` to those addresses, and
+moves both return addresses past the bytes they pass. It uses `DPTR`
+to read both, counts the bytes in `HARGS+0`, and leaves A, X, and Y
+as they were ([calling_conventions.md](calling_conventions.md),
+"Values after the JSR").
 
 The layouts above are the ones the simulator's hooks read
 (cpp/src/sim/runtime.h),

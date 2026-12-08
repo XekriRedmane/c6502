@@ -5,7 +5,7 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 47;
-[[c6502::return_bool_in_carry]] static bool f5(_BitInt(45) p0, register signed char p1, _BitInt(45) p2, _BitInt(46) p3, const char *ps [[c6502::inline_string]]) {
+[[c6502::return_bool_in_carry]] static bool f5(_BitInt(45) p0, register signed char p1, _BitInt(45) p2, _BitInt(46) p3, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned int l0 = ((p2) < (((p1) && (p3))));
     _BitInt(46) l1 = ((((100) ^ (p2))) % ((((p2) >> ((p0) & 7))) | 1));
     signed char l2 = ((((p0) % ((p3) | 1))) != (((int)(32767))));
@@ -37,7 +37,7 @@ unsigned long f3(int * pp, unsigned char py) {
     g0 += l1;
     return ((((255) < (l3))) >= (((ry) && (g0))));
 }
-static unsigned long f2(register int p0, long p1, int p2, int * pp, const char *ps [[c6502::inline_string]]) {
+static unsigned long f2(register int p0, long p1, int p2, int * pp, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned long l0 = p2;
     _BitInt(46) l1 = ((p2) & (((l0) << ((g0) & 7))));
     long l2 = ((((g0) ^ (p1))) == (((100) ^ (p0))));
@@ -54,7 +54,7 @@ static struct s3 f1(register int p0) {
     g0 += l0;
     return (struct s3){(int)(((g0) << ((((32767) || (g0))) & 7)))};
 }
-signed char f0(_BitInt(45) p0, int p1, int * pp, const char *ps [[c6502::inline_string]]) {
+signed char f0(_BitInt(45) p0, int p1, int * pp, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned int l0 = ((g0) && ((-p0)));
     *pp += (int)(p1);
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;

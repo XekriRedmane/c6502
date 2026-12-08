@@ -8,7 +8,7 @@ int f5(int p0, unsigned char py) {
     l0 += py + (((1000) << ((l0) & 7)));
     return p0;
 }
-long f4(int * pp, register int p0) {
+long f4(int * pp, int p0 [[c6502::inline_arg]]) {
     _BitInt(40) l0 = ((((32767) + (p0))) ^ ((!g0)));
     unsigned long l1 = ((((255) || (255))) < (l0));
     int l2 = ((((l1) | (p0))) * (((l0) == (l1))));
@@ -17,7 +17,7 @@ long f4(int * pp, register int p0) {
     g1 += l2;
     return ((((l1) >= (3))) + ((((*pp)) / ((l0) | 1))));
 }
-static int f3(const char *ps [[c6502::inline_string(self_contained)]], unsigned char p0, _BitInt(58) p1, unsigned long p2) {
+static int f3(const char *ps [[c6502::inline_arg(text, self_contained)]], unsigned char p0, _BitInt(58) p1, unsigned long p2) {
     unsigned char l0 = ((((p2) != (3))) * (((long)(g1))));
     long l1 = 0;
     signed char l2 = l1;
@@ -30,7 +30,7 @@ static int f3(const char *ps [[c6502::inline_string(self_contained)]], unsigned 
     unsigned int l2 = ((((100) || (l0))) ^ (((l1) && (p2))));
     int l3 = ((((g1) <= (p0))) + (((g0) || (100))));
     int box4 = (int)(l0);
-    for (int it = 0; it < 3; it++) l3 += (f4(&box4, ((l0) <= (l2)))) + it;
+    for (int it = 0; it < 3; it++) l3 += (f4(&box4, 31627)) + it;
     l3 += box4;
     g1 += l3;
     return ((((l2) > (p2))) / ((((p2) || (p2))) | 1));

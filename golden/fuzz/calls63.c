@@ -6,17 +6,17 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 long g0 = 64;
 unsigned _BitInt(55) g1 = 168;
-int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
     return t;
 }
-int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
-[[c6502::return_bool_in_carry]] bool f5(unsigned long p0, unsigned char p1, register signed char p2, int p3, unsigned char py, const char *ps [[c6502::inline_string]]) {
+[[c6502::return_bool_in_carry]] bool f5(unsigned long p0, unsigned char p1, register signed char p2, int p3, unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     int l0 = p3;
     int l1 = (~((p3) <= (l0)));
     long l2 = 0;
@@ -68,7 +68,7 @@ bool f1(signed char p0, unsigned int p1, int p2, unsigned long p3, int * pp) {
     l1 += rec(3, (int)(((l0) / ((g1) | 1))));
     return ((p3) | (p2));
 }
-static unsigned char f0(int * pp, long p0, const char *ps [[c6502::inline_string]]) {
+static unsigned char f0(int * pp, long p0, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned int l0 = ((((g0) <= (p0))) >= (((g0) & (g0))));
     signed char l1 = g1;
     long l2 = ((((p0) - (g1))) || (((l1) ^ (p0))));

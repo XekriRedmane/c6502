@@ -26,7 +26,7 @@
 //     back in A (and X), or a wider one, which comes back through a
 //     hidden sret pointer, built member by member or as a compound
 //     literal, and read whole into a local or one member at a time;
-//   * `[[c6502::inline_string]]` parameters on the functions that will
+//   * `[[c6502::inline_arg(text)]]` parameters on the functions that will
 //     get zp_abi, whose string literals follow each call's JSR, and the
 //     functions `ssum` and `sfwd`, the second of which passes its
 //     string on to the first. In some seeds one literal goes to most of
@@ -36,7 +36,11 @@
 //     and half of those require that form with `self_contained`;
 //   * `[[c6502::preserves_x]]`, `preserves_y`, or both on functions
 //     without an inline string, X only where the result has no byte in
-//     X, so that callers keep values in the registers across the calls.
+//     X, so that callers keep values in the registers across the calls;
+//   * `[[c6502::inline_arg]]` value parameters, one on some of the
+//     functions that will get zp_abi and take neither a string nor a
+//     carry, whose constant arguments follow the call's JSR and whose
+//     other arguments go in the parameter's slot.
 // The bodies compute random integer expressions over parameters, locals,
 // and call results, and keep earlier locals live across the calls.
 //

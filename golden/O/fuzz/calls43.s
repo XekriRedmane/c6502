@@ -3,27 +3,28 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_f2__0	EQU	$80
-__zpabi_f0__p1_0	EQU	$80
+__zpabi_f0__p0	EQU	$80
 __local_f2__1	EQU	$81
-__zpabi_f0__p1_1	EQU	$81
+__zpabi_f0__p1_0	EQU	$81
 __local_f2__2	EQU	$82
-__zpabi_f0__p1_2	EQU	$82
+__zpabi_f0__p1_1	EQU	$82
 __local_f2__3	EQU	$83
-__zpabi_f0__p2_0	EQU	$83
-__zpabi_f0__p2_1	EQU	$84
-__zpabi_f0__p2_2	EQU	$85
-__zpabi_f0__p2_3	EQU	$86
-__zpabi_f0__p3_0	EQU	$87
-__zpabi_f0__p3_1	EQU	$88
-__zpabi_f0__p3_2	EQU	$89
-__local_main__0	EQU	$8A
-__local_main__1	EQU	$8B
-__local_main__2	EQU	$8C
-__local_main__3	EQU	$8D
-__local_main__8	EQU	$92
+__zpabi_f0__p1_2	EQU	$83
+__zpabi_f0__p2_0	EQU	$84
+__zpabi_f0__p2_1	EQU	$85
+__zpabi_f0__p2_2	EQU	$86
+__zpabi_f0__p2_3	EQU	$87
+__zpabi_f0__p3_0	EQU	$88
+__zpabi_f0__p3_1	EQU	$89
+__zpabi_f0__p3_2	EQU	$8A
+__local_main__0	EQU	$8B
+__local_main__1	EQU	$8C
+__local_main__2	EQU	$8D
+__local_main__3	EQU	$8E
+__local_main__8	EQU	$93
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p2_0,__zpabi_f0__p2_1,__zpabi_f0__p2_2,__zpabi_f0__p2_3,__zpabi_f0__p3_0,__zpabi_f0__p3_1,__zpabi_f0__p3_2,__zpabi_f0__py locals=__local_f0__0 indirect=false in_cycle=false param_regs=A,,,,,,,,,,,Y
+; def f0 params=__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p2_0,__zpabi_f0__p2_1,__zpabi_f0__p2_2,__zpabi_f0__p2_3,__zpabi_f0__p3_0,__zpabi_f0__p3_1,__zpabi_f0__p3_2,__zpabi_f0__py locals=__local_f0__0 indirect=false in_cycle=false param_regs=,,,,,,,,,,,Y
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params= locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
@@ -332,6 +333,8 @@ f0:
 main:
    SUBROUTINE
 
+   LDA   #$21
+   STA   __zpabi_f0__p0
    LDA   #$D4
    STA   __zpabi_f0__p1_0
    LDA   #$66
@@ -347,7 +350,6 @@ main:
    STA   __zpabi_f0__p3_1
    STA   __zpabi_f0__p3_2
    LDY   #$EF
-   LDA   #$21
    JSR   f0
    STA   __local_main__8
    LDA   g0+1

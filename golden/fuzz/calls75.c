@@ -37,7 +37,7 @@ unsigned int f3(void) {
     l0 += box5;
     return ((((g1) & (g2))) / ((g1) | 1));
 }
-[[c6502::return_bool_in_carry]] bool f2(const char *ps [[c6502::inline_string]], long p0, unsigned long p1) {
+[[c6502::return_bool_in_carry]] bool f2(const char *ps [[c6502::inline_arg(text)]], long p0, unsigned long p1) {
     unsigned long l0 = ((((p0) <= (g0))) > (7));
     long l1 = ((unsigned int)(l0));
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
@@ -54,7 +54,7 @@ unsigned int f3(void) {
     register unsigned char ry = (unsigned char)(l0);
     return g1;
 }
-unsigned long f0(bool pc [[c6502::in_carry]], signed char p0, unsigned long p1, const char *ps [[c6502::inline_string(self_contained)]]) {
+unsigned long f0(bool pc [[c6502::in_carry]], signed char p0, unsigned long p1, const char *ps [[c6502::inline_arg(text, self_contained)]]) {
     long l0 = ((((g2) + (1))) | (((p1) << ((p1) & 7))));
     unsigned long l1 = ((((p0) % ((g0) | 1))) <= (l0));
     signed char l2 = g1;

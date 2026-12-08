@@ -1,11 +1,11 @@
 unsigned char g0 = 83;
 int g1 = 6;
-int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
     return t;
 }
-int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
@@ -34,7 +34,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
     l1 += box3;
     return ((g0) ^ (100));
 }
-[[c6502::return_bool_in_carry]] static bool f0(unsigned long p0) {
+[[c6502::return_bool_in_carry]] static bool f0(unsigned long p0 [[c6502::inline_arg]]) {
     long l0 = ((((p0) + (g0))) > (((g0) % ((p0) | 1))));
     unsigned long l1 = ((long)(((255) && (g1))));
     return ((l0) % ((((g1) || (100))) | 1));

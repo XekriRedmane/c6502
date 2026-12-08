@@ -394,10 +394,23 @@ a "flags reflect A" check across the `STA n` (~3 per loop). SUBCMP
 leaves `hit`'s difference in two slots because the low byte is stored
 after the high. pick_key's return range would narrow two of rank 13's
 four leftover byte differences. Lode Runner's `sound_delay1` inner
-loop now crosses the $7D00 page (+19M cycles in `demo`); Robert
-decided on 7 Dec 2026 that a `[[c6502::keep]]` loop must not cross a
-page, and an agent is building that. Under -O, `(NOREORDER)` keeps the
-compiler's order of a file's functions (docs/linker_scripts.md).
+loop crossed the $7D00 page (+19M cycles in `demo`), and the linker
+now pads to keep every `[[c6502::keep]]` loop in one page (b77aea67).
+Under -O, `(NOREORDER)` keeps the compiler's order of a file's
+functions (docs/linker_scripts.md).
+
+Open from the round 6 merges (7 Dec 2026), none in TODO.md: a
+promising function saves X or Y around the whole body, where the
+original `NEWLINE` saves them only around the call that writes them;
+inside a promising function the index register that isn't promised
+could take the work; `obj_cell()` returns a pointer, so it can't
+promise X. The status builtins don't keep A across themselves, and
+`lives_across_call` treats a status call conservatively. A ckd of an
+indexed operand such as `move_cnt[i]` goes through a temporary.
+`rng_step_pix`'s tail takes `ASL; LDA #0; ROL; EOR #1; CMP #1` to put
+the inverted sign bit in C. Error messages name parameters by their
+resolved names, such as `@0.a`. JMP_BACK saves cycles but no bytes,
+since every site's loop exits elsewhere than after the `JMP`.
 
 Robert's decisions of 7 Dec 2026: build the self-contained inline_string
 callee (PLA/PLA at entry, PHA/PHA/RTS at exit, when the compiler proves
@@ -411,9 +424,9 @@ through a function pointer are not decided. Built and merged:
 self-contained inline_string (`inline_string(self_contained)`), the
 fall-through layout, and the restart as `__c6502_reset_stack()` at the
 target's entry. Robert also decided that every byte product calls
-umul8x8. preserves_x/preserves_y is being built. Later on 7 Dec 2026:
-features 5 (carry in and BCD carry out) and 6 (SEI/CLI/PHP/PLP) are
-wanted and being built; feature 2 is wanted as a generalization of
+umul8x8. Later on 7 Dec 2026, preserves_x/preserves_y (54ef102b),
+feature 5 (`in_carry` and the checked BCD builtins), and feature 6
+(the SEI/CLI/PHP/PLP builtins) were built and merged (163e8ce7); feature 2 is wanted as a generalization of
 inline_string (value and text forms of one parameter attribute), with
 inline_string removed after its users move; feature 7 is declined; the
 tail call through a function pointer is an ordinary optimization, and

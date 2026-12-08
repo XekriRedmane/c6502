@@ -50,7 +50,7 @@ struct s5 f1(void) {
     l0 += rec(3, (int)(((g2) + (l0))));
     return (struct s5){(long)(((unsigned int)(l0))), (unsigned char)(((unsigned long)(((int)(g1))))), (int)(((1000) > (7)))};
 }
-[[c6502::return_bool_in_carry]] static bool f0(const char *ps [[c6502::inline_string]]) {
+[[c6502::return_bool_in_carry]] static bool f0(const char *ps [[c6502::inline_arg(text)]]) {
     unsigned int l0 = ((g0) - ((-1)));
     signed char l1 = g0;
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;

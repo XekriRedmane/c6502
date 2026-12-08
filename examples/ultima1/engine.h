@@ -304,8 +304,8 @@ void str_first(const uint8_t *table);
  * to column col of the window and screen row row. As in the original,
  * each call's text is a string literal that follows its JSR, and
  * msg_at() passes its text on to msg_print() with a JMP. */
-void msg_print(const char *text [[c6502::inline_string(self_contained)]]);
-void msg_at(uint8_t col, uint8_t row, const char *text [[c6502::inline_string]]);
+void msg_print(const char *text [[c6502::inline_arg(text, self_contained)]]);
+void msg_at(uint8_t col, uint8_t row, const char *text [[c6502::inline_arg(text)]]);
 /* Prints c count times with char_out(), count = 0 counting as 256. */
 void char_repeat(uint8_t c, uint8_t count);
 /* Clears the screen and draws the game's frame (draw_screen), or draws

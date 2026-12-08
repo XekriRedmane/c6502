@@ -1,5 +1,5 @@
 // The choice, under `-O`, of the `static` functions that take their
-// string after the JSR without `[[c6502::inline_string]]`.
+// string after the JSR without `[[c6502::inline_arg(text)]]`.
 #pragma once
 
 #include "c99_ast.h"

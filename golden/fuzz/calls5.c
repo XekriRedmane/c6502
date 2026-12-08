@@ -14,7 +14,7 @@ long g2 = 7;
     l0 += py + ((((*pp)) || (100)));
     return g0;
 }
-static struct s1 f3(register unsigned char p0, signed char p1, register unsigned char p2) {
+static struct s1 f3(register unsigned char p0, signed char p1 [[c6502::inline_arg]], register unsigned char p2) {
     unsigned int l0 = p2;
     unsigned int l1 = ((signed char)(p1));
     unsigned char l2 = ((((l1) >> ((g2) & 7))) | (1));
@@ -23,7 +23,7 @@ static struct s1 f3(register unsigned char p0, signed char p1, register unsigned
     l0 += box4;
     return (struct s1){(unsigned char)(((((l2) ^ (0))) < (((l0) != (p0)))))};
 }
-signed char f2(unsigned char p0, register signed char p1, unsigned long p2, unsigned char p3) {
+signed char f2(unsigned char p0, register signed char p1, unsigned long p2 [[c6502::inline_arg]], unsigned char p3) {
     unsigned long l0 = ((p0) != (((g0) == (32767))));
     unsigned long l1 = ((p2) & (32767));
     int box4 = (int)(l0);
@@ -46,7 +46,7 @@ static struct s3 f1(register unsigned int p0, bool pc [[c6502::in_carry]], unsig
     r.a = (int)(((((p0) > (p1))) >= (g0)));
     return r;
 }
-struct s3 f0(unsigned char py, const char *ps [[c6502::inline_string(self_contained)]]) {
+struct s3 f0(unsigned char py, const char *ps [[c6502::inline_arg(text, self_contained)]]) {
     unsigned long l0 = ((g0) >> ((g2) & 7));
     l0 += py + (((l0) < (g0)));
     for (; *ps; ++ps) l0 += (unsigned char)*ps;

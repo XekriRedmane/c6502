@@ -56,6 +56,7 @@ __local_rec__4	EQU	$9B
 ; call main -> f0
 ; call rec -> rec saved
 ; item rec section=.text local=false zero=false
+; item f2@in section=.text local=false zero=false into=f2
 ; item f2 section=.text local=false zero=false
 ; item f2@run0 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false into=f1@tail0
@@ -252,6 +253,39 @@ rec:
    TAX
    PLA
    RTS
+
+f2@in:
+   SUBROUTINE
+
+   STA   HARGS
+   STY   HARGS+1
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$04
+   LDA   (DPTR),Y
+   STA   __zpabi_f2__p3_3
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f2__p3_2
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f2__p3_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f2__p3_0
+   LDA   DPTR
+   CLC
+   ADC   #$04
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDY   HARGS+1
+   LDA   HARGS
 
 f2:
    SUBROUTINE

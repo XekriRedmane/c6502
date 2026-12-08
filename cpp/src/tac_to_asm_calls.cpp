@@ -312,7 +312,7 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
       // the soft stack, and has no JSR with a string after it to pass on.
       throw CompileError("AbiSelectionError",
                          "function `" + current_fn_name.value_or("?") +
-                             "` passes its `inline_string` parameter on to `" + name +
+                             "` passes its `inline_arg(text)` parameter on to `" + name +
                              "`, whose string follows the JSR, but without -O `" +
                              current_fn_name.value_or("?") +
                              "` takes its own string as a pointer; compile with -O");
@@ -353,10 +353,14 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
     append(emitted, softstack_arg_writes(*this, call.args));
   }
   const bool passes_on = takes_string && !inline_bytes;
+  std::optional<ir::Type_inline_args> inline_args;
+  if (inline_bytes) {
+    inline_args = ir::Type_inline_args{.text = std::move(inline_bytes)};
+  }
   emitted.push_back(ir::Call{.name = name,
                              .reg_args = reg_args,
                              .preserves = preserved_registers(*this, name),
-                             .inline_string = std::move(inline_bytes)});
+                             .inline_args = std::move(inline_args)});
   // A call that passes the inline string on never returns here, because
   // the callee returns past the string to this function's caller. So the
   // function's exit follows the call directly, and `tail_call` makes the

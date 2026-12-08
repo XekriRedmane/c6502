@@ -1,12 +1,12 @@
 unsigned char g0 = 123;
 long g1 = 162;
 unsigned long g2 = 115;
-int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
     return t;
 }
-int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
@@ -19,7 +19,7 @@ static int f3(bool pc [[c6502::in_carry]], unsigned char py) {
     l0 += pc ? ((~l2)) : 9;
     return (((!l3)) + (((l1) <= (g2))));
 }
-_BitInt(25) f2(int * pp, _BitInt(18) p0, register unsigned char p1, unsigned char py) {
+_BitInt(25) f2(int * pp, _BitInt(18) p0, unsigned char p1 [[c6502::inline_arg(self_contained)]], unsigned char py) {
     unsigned char l0 = ((g0) & (((g1) <= (p0))));
     _BitInt(18) l1 = ((((l0) >= (7))) / ((((g1) % ((g2) | 1))) | 1));
     _BitInt(18) l2 = ((((l1) <= (100))) ^ (((7) - (g2))));
@@ -29,7 +29,7 @@ _BitInt(25) f2(int * pp, _BitInt(18) p0, register unsigned char p1, unsigned cha
     l0 += py + (((l0) >> ((g0) & 7)));
     return (((-p0)) >= (((100) - (l3))));
 }
-[[c6502::return_bool_in_carry]] bool f1(const char *ps [[c6502::inline_string(self_contained)]]) {
+[[c6502::return_bool_in_carry]] bool f1(const char *ps [[c6502::inline_arg(text, self_contained)]]) {
     unsigned int l0 = ((((g1) % ((g2) | 1))) != (((_BitInt(25))(g0))));
     _BitInt(25) l1 = ((((g0) << ((g1) & 7))) > ((~l0)));
     unsigned int l2 = ((((3) << ((g0) & 7))) >= (1));

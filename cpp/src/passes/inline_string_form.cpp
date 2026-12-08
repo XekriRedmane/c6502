@@ -874,7 +874,7 @@ void check_self_contained(const ir::Program& prog) {
     if (const auto why = self_contained_failure(fd, *index, inline_params, noreturn)) {
       throw type_checking::TypeCheckError(
           "function " + quoted(fd.name) +
-          " has `[[c6502::inline_string(self_contained)]]`, which requires the form that pulls "
+          " has `[[c6502::inline_arg(text, self_contained)]]`, which requires the form that pulls "
           "the return address off the hardware stack and pushes the parameter back at each "
           "return, but " + *why +
           ". The parameter may change only with `++`, and each return has to follow a test of "

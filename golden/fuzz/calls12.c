@@ -15,7 +15,7 @@ static int f5(signed char p0, signed char p1, signed char p2) {
     l0 += rec(3, (int)(((long)(l0))));
     return ((unsigned char)(((l2) ^ (l2))));
 }
-unsigned char f4(bool pc [[c6502::in_carry]], unsigned char py, const char *ps [[c6502::inline_string]]) {
+unsigned char f4(bool pc [[c6502::in_carry]], unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     long l0 = ((((g1) & (100))) ^ (g0));
     long l1 = l0;
     long l2 = 7;

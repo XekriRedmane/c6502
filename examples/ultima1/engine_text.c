@@ -21,7 +21,7 @@
       Here the table is a parameter, read through an ordinary pointer.
     - MSG_PRINT and MSG_AT read the text after their JSR with MSG_GETC,
       through MSG_PTR. msg_print() reads it through its parameter,
-      which [[c6502::inline_string]] points at those bytes.
+      which [[c6502::inline_arg(text)]] points at those bytes.
     - STR_NTH_CAP and STR_NTH differ in CAP_FLAG, which STR_NTH_CAP sets
       and the first character clears. Here it's the local cap of
       print_name_at().
@@ -180,7 +180,7 @@ void str_first(const uint8_t *table)
     print_name_at(table, 0, false);
 }
 
-void msg_print(const char *text [[c6502::inline_string(self_contained)]])
+void msg_print(const char *text [[c6502::inline_arg(text, self_contained)]])
 {
     for (uint8_t c; (c = (uint8_t)*text) != 0; ++text) {
         if (c == 0x7F)
@@ -190,7 +190,7 @@ void msg_print(const char *text [[c6502::inline_string(self_contained)]])
     }
 }
 
-void msg_at(uint8_t col, uint8_t row, const char *text [[c6502::inline_string]])
+void msg_at(uint8_t col, uint8_t row, const char *text [[c6502::inline_arg(text)]])
 {
     MON_CH = col;
     MON_CV = row;

@@ -12,7 +12,7 @@ unsigned char g1 = 177;
     l0 += pc ? (((unsigned int)(p0))) : 0;
     return ((((g1) / ((g1) | 1))) >> ((((g1) + (l0))) & 7));
 }
-static signed char f4(int * pp, register int p0, unsigned long p1, unsigned long p2, unsigned int p3) {
+static signed char f4(int * pp, register int p0, unsigned long p1, unsigned long p2, unsigned int p3 [[c6502::inline_arg]]) {
     long l0 = ((((p0) & (p0))) >> ((0) & 7));
     unsigned long l1 = ((p1) >= (((g0) <= (p3))));
     int l2 = ((g1) <= (((l1) < (p1))));
@@ -56,7 +56,7 @@ unsigned char f2(bool pc [[c6502::in_carry]], unsigned char py) {
     __c6502_plp();
     return ((unsigned int)(((p0) >= (l0))));
 }
-signed char f0(int p0, register unsigned char p1, unsigned long p2, long p3, int * pp, const char *ps [[c6502::inline_string]]) {
+signed char f0(int p0, register unsigned char p1, unsigned long p2, long p3, int * pp, const char *ps [[c6502::inline_arg(text)]]) {
     signed char l0 = ((((g0) / ((p3) | 1))) > (((p3) - (1000))));
     unsigned char l1 = (!((100) == (p3)));
     unsigned int l2 = (~((p1) | (l1)));

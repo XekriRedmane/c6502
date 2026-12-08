@@ -15,13 +15,13 @@ unsigned char g2 = 171;
     l0 += pc ? (((32767) || (l3))) : 4;
     return g0;
 }
-int f4(unsigned char py, const char *ps [[c6502::inline_string]]) {
+int f4(unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     int l0 = ((int)(((g1) > (g1))));
     l0 += py + (((g0) ^ (2)));
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return 1000;
 }
-static bool f3(long p0, unsigned char p1, unsigned char py, const char *ps [[c6502::inline_string]]) {
+static bool f3(long p0, unsigned char p1, unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned char l0 = ((((g1) / ((p0) | 1))) != (((unsigned long)(32767))));
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((l0) <= (2)));
@@ -43,7 +43,7 @@ static bool f3(long p0, unsigned char p1, unsigned char py, const char *ps [[c65
     r.b = (int)(((p1) && (((p0) && (1)))));
     return r;
 }
-static bool f1(const char *ps [[c6502::inline_string]], int * pp) {
+static bool f1(const char *ps [[c6502::inline_arg(text)]], int * pp) {
     unsigned char l0 = ((((g2) << ((g0) & 7))) <= (((2) % ((g2) | 1))));
     long l1 = 3;
     unsigned int l2 = ((((g1) > (3))) | (((g2) ^ (g1))));
@@ -53,7 +53,7 @@ static bool f1(const char *ps [[c6502::inline_string]], int * pp) {
     g0 += l2;
     return ((((100) + (g1))) < (((l1) & (l2))));
 }
-unsigned char f0(const char *ps [[c6502::inline_string(self_contained)]], unsigned long p0, signed char p1) {
+unsigned char f0(const char *ps [[c6502::inline_arg(text, self_contained)]], unsigned long p0, signed char p1) {
     unsigned char l0 = (~((p1) << ((p1) & 7)));
     unsigned char l1 = ((((g0) % ((p0) | 1))) >= (((g2) & (l0))));
     long l2 = ((((p0) >> ((l1) & 7))) ^ (p0));

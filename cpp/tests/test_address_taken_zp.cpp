@@ -83,7 +83,7 @@ TEST_CASE("address_taken_zp: a pool grows when its coloring leaves no room for t
         *p += k;
         return (unsigned char)*p;
     }
-    unsigned int sum(const char *s [[c6502::inline_string]],
+    unsigned int sum(const char *s [[c6502::inline_arg(text)]],
                      register signed char b, long c) {
         unsigned char t = c;
         for (const char *q = s; *q; q++) t += (unsigned char)*q;

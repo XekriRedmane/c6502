@@ -24,7 +24,7 @@ TEST_CASE("the helpers come in the library's order") {
       "mul8",      "mul16",     "mul32",  "udivmod8", "sdivmod8", "udivmod16", "sdivmod16",
       "udivmod32", "sdivmod32", "asl8",   "asr8",     "lsr8",     "asl16",     "asr16",
       "lsr16",     "asl32",     "asr32",  "lsr32",    "bin16_to_bcd", "inline_str_arg",
-      "inline_str_ret", "umul8x8"};
+      "inline_str_ret", "umul8x8", "inline_args"};
   CHECK(names == expected);
 }
 
@@ -54,7 +54,7 @@ TEST_CASE("every helper's footprint counts the helpers it calls") {
       {"sdivmod32", 22}, {"asl8", 3},      {"asr8", 3},       {"lsr8", 3},
       {"asl16", 5},      {"asr16", 5},     {"lsr16", 5},      {"asl32", 9},
       {"asr32", 9},      {"lsr32", 9},     {"bin16_to_bcd", 7}, {"inline_str_arg", 0},
-      {"inline_str_ret", 0}, {"umul8x8", 2}};
+      {"inline_str_ret", 0}, {"umul8x8", 2}, {"inline_args", 1}};
   const passes::HelperFootprints& fp = passes::helper_footprints();
   CHECK(fp.size() == expected.size());
   for (const auto& [name, bytes] : expected) {
@@ -83,7 +83,10 @@ TEST_CASE("no helper reaches memory through a zero-page pointer named by its add
 // pool across a helper's call (optimizer::pool_safe_callees). That is
 // safe only while no helper reaches memory other than HARGS, DPTR, and
 // the stack page, none of which is in the pool at $80-$FF, and no helper
-// stores through DPTR.
+// stores through DPTR. `inline_args` stores into the parameters of the
+// function whose entry calls it, with `STA $00,X`, but only an entry
+// calls it, and `apply_inline_entries` makes the entries after register
+// allocation, which sees a call of that function in their place.
 TEST_CASE("a helper touches only HARGS, DPTR, the stack page, and the registers") {
   using namespace asm_ast;
   for (const auto& f : rtlib::all_helper_functions()) {
@@ -94,7 +97,8 @@ TEST_CASE("a helper touches only HARGS, DPTR, the stack page, and the registers"
           CHECK((d->name == "HARGS" || d->name == "DPTR"));
         } else if (const auto* x = asdl::as<IndexedData>(op)) {
           CHECK(x->name.empty());
-          CHECK((0x100 <= x->offset && x->offset < 0x200));
+          CHECK(((0x100 <= x->offset && x->offset < 0x200) ||
+                 (f.name == rtlib::kInlineArgs && x->offset == 0)));
         } else if (asdl::isa<IndirectY>(op)) {
           // A load through DPTR, the one kind of access through it that
           // a helper makes.

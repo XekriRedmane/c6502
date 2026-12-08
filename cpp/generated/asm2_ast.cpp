@@ -858,6 +858,558 @@ Type_operand read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_operand>) {
   r.unknown_constructor(name, "operand");
 }
 
+void write(::c6502::asdl::Writer& w, const CharInit& v) {
+  w.write_name("CharInit");
+  w.open();
+  w.write_int(v.value);
+  w.close();
+}
+
+static CharInit read_body_CharInit(::c6502::asdl::Reader& r) {
+  r.open();
+  ::c6502::asdl::Int f0 = r.read_int();
+  r.close();
+  return CharInit{std::move(f0)};
+}
+
+void repr(std::string& out, const CharInit& v) {
+  out += "CharInit(";
+  out += "value=";
+  out += ::c6502::asdl::int_to_string(v.value);
+  out += ")";
+}
+
+void pretty(std::string& out, const CharInit& v, int depth) {
+  out += "CharInit(";
+  newline(out, depth + 1);
+  out += "value=";
+  out += ::c6502::asdl::int_to_string(v.value);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+CharInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<CharInit>) {
+  r.expect_name("CharInit");
+  return read_body_CharInit(r);
+}
+
+void write(::c6502::asdl::Writer& w, const IntInit& v) {
+  w.write_name("IntInit");
+  w.open();
+  w.write_int(v.value);
+  w.close();
+}
+
+static IntInit read_body_IntInit(::c6502::asdl::Reader& r) {
+  r.open();
+  ::c6502::asdl::Int f0 = r.read_int();
+  r.close();
+  return IntInit{std::move(f0)};
+}
+
+void repr(std::string& out, const IntInit& v) {
+  out += "IntInit(";
+  out += "value=";
+  out += ::c6502::asdl::int_to_string(v.value);
+  out += ")";
+}
+
+void pretty(std::string& out, const IntInit& v, int depth) {
+  out += "IntInit(";
+  newline(out, depth + 1);
+  out += "value=";
+  out += ::c6502::asdl::int_to_string(v.value);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+IntInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<IntInit>) {
+  r.expect_name("IntInit");
+  return read_body_IntInit(r);
+}
+
+void write(::c6502::asdl::Writer& w, const LongInit& v) {
+  w.write_name("LongInit");
+  w.open();
+  w.write_int(v.value);
+  w.close();
+}
+
+static LongInit read_body_LongInit(::c6502::asdl::Reader& r) {
+  r.open();
+  ::c6502::asdl::Int f0 = r.read_int();
+  r.close();
+  return LongInit{std::move(f0)};
+}
+
+void repr(std::string& out, const LongInit& v) {
+  out += "LongInit(";
+  out += "value=";
+  out += ::c6502::asdl::int_to_string(v.value);
+  out += ")";
+}
+
+void pretty(std::string& out, const LongInit& v, int depth) {
+  out += "LongInit(";
+  newline(out, depth + 1);
+  out += "value=";
+  out += ::c6502::asdl::int_to_string(v.value);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+LongInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<LongInit>) {
+  r.expect_name("LongInit");
+  return read_body_LongInit(r);
+}
+
+void write(::c6502::asdl::Writer& w, const LongLongInit& v) {
+  w.write_name("LongLongInit");
+  w.open();
+  w.write_int(v.value);
+  w.close();
+}
+
+static LongLongInit read_body_LongLongInit(::c6502::asdl::Reader& r) {
+  r.open();
+  ::c6502::asdl::Int f0 = r.read_int();
+  r.close();
+  return LongLongInit{std::move(f0)};
+}
+
+void repr(std::string& out, const LongLongInit& v) {
+  out += "LongLongInit(";
+  out += "value=";
+  out += ::c6502::asdl::int_to_string(v.value);
+  out += ")";
+}
+
+void pretty(std::string& out, const LongLongInit& v, int depth) {
+  out += "LongLongInit(";
+  newline(out, depth + 1);
+  out += "value=";
+  out += ::c6502::asdl::int_to_string(v.value);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+LongLongInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<LongLongInit>) {
+  r.expect_name("LongLongInit");
+  return read_body_LongLongInit(r);
+}
+
+void write(::c6502::asdl::Writer& w, const FloatInit& v) {
+  w.write_name("FloatInit");
+  w.open();
+  w.write_int(v.bits);
+  w.close();
+}
+
+static FloatInit read_body_FloatInit(::c6502::asdl::Reader& r) {
+  r.open();
+  ::c6502::asdl::Int f0 = r.read_int();
+  r.close();
+  return FloatInit{std::move(f0)};
+}
+
+void repr(std::string& out, const FloatInit& v) {
+  out += "FloatInit(";
+  out += "bits=";
+  out += ::c6502::asdl::int_to_string(v.bits);
+  out += ")";
+}
+
+void pretty(std::string& out, const FloatInit& v, int depth) {
+  out += "FloatInit(";
+  newline(out, depth + 1);
+  out += "bits=";
+  out += ::c6502::asdl::int_to_string(v.bits);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+FloatInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<FloatInit>) {
+  r.expect_name("FloatInit");
+  return read_body_FloatInit(r);
+}
+
+void write(::c6502::asdl::Writer& w, const DoubleInit& v) {
+  w.write_name("DoubleInit");
+  w.open();
+  w.write_int(v.bits);
+  w.close();
+}
+
+static DoubleInit read_body_DoubleInit(::c6502::asdl::Reader& r) {
+  r.open();
+  ::c6502::asdl::Int f0 = r.read_int();
+  r.close();
+  return DoubleInit{std::move(f0)};
+}
+
+void repr(std::string& out, const DoubleInit& v) {
+  out += "DoubleInit(";
+  out += "bits=";
+  out += ::c6502::asdl::int_to_string(v.bits);
+  out += ")";
+}
+
+void pretty(std::string& out, const DoubleInit& v, int depth) {
+  out += "DoubleInit(";
+  newline(out, depth + 1);
+  out += "bits=";
+  out += ::c6502::asdl::int_to_string(v.bits);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+DoubleInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<DoubleInit>) {
+  r.expect_name("DoubleInit");
+  return read_body_DoubleInit(r);
+}
+
+void write(::c6502::asdl::Writer& w, const AddressInit& v) {
+  w.write_name("AddressInit");
+  w.open();
+  w.write_string(v.name);
+  w.space();
+  w.write_int(v.offset);
+  w.close();
+}
+
+static AddressInit read_body_AddressInit(::c6502::asdl::Reader& r) {
+  r.open();
+  std::string f0 = r.read_string();
+  ::c6502::asdl::Int f1 = r.read_int();
+  r.close();
+  return AddressInit{std::move(f0), std::move(f1)};
+}
+
+void repr(std::string& out, const AddressInit& v) {
+  out += "AddressInit(";
+  out += "name=";
+  out += ::c6502::pyrepr::string(v.name);
+  out += ", offset=";
+  out += ::c6502::asdl::int_to_string(v.offset);
+  out += ")";
+}
+
+void pretty(std::string& out, const AddressInit& v, int depth) {
+  out += "AddressInit(";
+  newline(out, depth + 1);
+  out += "name=";
+  out += ::c6502::pcpp::py_repr(v.name);
+  out += ',';
+  newline(out, depth + 1);
+  out += "offset=";
+  out += ::c6502::asdl::int_to_string(v.offset);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+AddressInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<AddressInit>) {
+  r.expect_name("AddressInit");
+  return read_body_AddressInit(r);
+}
+
+void write(::c6502::asdl::Writer& w, const AddressByteInit& v) {
+  w.write_name("AddressByteInit");
+  w.open();
+  w.write_string(v.name);
+  w.space();
+  w.write_int(v.offset);
+  w.space();
+  w.write_bool(v.high);
+  w.close();
+}
+
+static AddressByteInit read_body_AddressByteInit(::c6502::asdl::Reader& r) {
+  r.open();
+  std::string f0 = r.read_string();
+  ::c6502::asdl::Int f1 = r.read_int();
+  bool f2 = r.read_bool();
+  r.close();
+  return AddressByteInit{std::move(f0), std::move(f1), std::move(f2)};
+}
+
+void repr(std::string& out, const AddressByteInit& v) {
+  out += "AddressByteInit(";
+  out += "name=";
+  out += ::c6502::pyrepr::string(v.name);
+  out += ", offset=";
+  out += ::c6502::asdl::int_to_string(v.offset);
+  out += ", high=";
+  out += v.high ? "True" : "False";
+  out += ")";
+}
+
+void pretty(std::string& out, const AddressByteInit& v, int depth) {
+  out += "AddressByteInit(";
+  newline(out, depth + 1);
+  out += "name=";
+  out += ::c6502::pcpp::py_repr(v.name);
+  out += ',';
+  newline(out, depth + 1);
+  out += "offset=";
+  out += ::c6502::asdl::int_to_string(v.offset);
+  out += ',';
+  newline(out, depth + 1);
+  out += "high=";
+  out += v.high ? "True" : "False";
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+AddressByteInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<AddressByteInit>) {
+  r.expect_name("AddressByteInit");
+  return read_body_AddressByteInit(r);
+}
+
+void write(::c6502::asdl::Writer& w, const StringInit& v) {
+  w.write_name("StringInit");
+  w.open();
+  w.write_string(v.str);
+  w.space();
+  w.write_int(v.bytes);
+  w.close();
+}
+
+static StringInit read_body_StringInit(::c6502::asdl::Reader& r) {
+  r.open();
+  std::string f0 = r.read_string();
+  ::c6502::asdl::Int f1 = r.read_int();
+  r.close();
+  return StringInit{std::move(f0), std::move(f1)};
+}
+
+void repr(std::string& out, const StringInit& v) {
+  out += "StringInit(";
+  out += "str=";
+  out += ::c6502::pyrepr::string(v.str);
+  out += ", bytes=";
+  out += ::c6502::asdl::int_to_string(v.bytes);
+  out += ")";
+}
+
+void pretty(std::string& out, const StringInit& v, int depth) {
+  out += "StringInit(";
+  newline(out, depth + 1);
+  out += "str=";
+  out += ::c6502::pcpp::py_repr(v.str);
+  out += ',';
+  newline(out, depth + 1);
+  out += "bytes=";
+  out += ::c6502::asdl::int_to_string(v.bytes);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+StringInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<StringInit>) {
+  r.expect_name("StringInit");
+  return read_body_StringInit(r);
+}
+
+void write(::c6502::asdl::Writer& w, const ZeroInit& v) {
+  w.write_name("ZeroInit");
+  w.open();
+  w.write_int(v.bytes);
+  w.close();
+}
+
+static ZeroInit read_body_ZeroInit(::c6502::asdl::Reader& r) {
+  r.open();
+  ::c6502::asdl::Int f0 = r.read_int();
+  r.close();
+  return ZeroInit{std::move(f0)};
+}
+
+void repr(std::string& out, const ZeroInit& v) {
+  out += "ZeroInit(";
+  out += "bytes=";
+  out += ::c6502::asdl::int_to_string(v.bytes);
+  out += ")";
+}
+
+void pretty(std::string& out, const ZeroInit& v, int depth) {
+  out += "ZeroInit(";
+  newline(out, depth + 1);
+  out += "bytes=";
+  out += ::c6502::asdl::int_to_string(v.bytes);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+ZeroInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<ZeroInit>) {
+  r.expect_name("ZeroInit");
+  return read_body_ZeroInit(r);
+}
+
+void write(::c6502::asdl::Writer& w, const Type_static_init& v) {
+  switch (v.index()) {
+    case 0:
+      write(w, *std::get_if<0>(&v));
+      return;
+    case 1:
+      write(w, *std::get_if<1>(&v));
+      return;
+    case 2:
+      write(w, *std::get_if<2>(&v));
+      return;
+    case 3:
+      write(w, *std::get_if<3>(&v));
+      return;
+    case 4:
+      write(w, *std::get_if<4>(&v));
+      return;
+    case 5:
+      write(w, *std::get_if<5>(&v));
+      return;
+    case 6:
+      write(w, *std::get_if<6>(&v));
+      return;
+    case 7:
+      write(w, *std::get_if<7>(&v));
+      return;
+    case 8:
+      write(w, *std::get_if<8>(&v));
+      return;
+    case 9:
+      write(w, *std::get_if<9>(&v));
+      return;
+  }
+}
+
+void repr(std::string& out, const Type_static_init& v) {
+  switch (v.index()) {
+    case 0:
+      repr(out, *std::get_if<0>(&v));
+      return;
+    case 1:
+      repr(out, *std::get_if<1>(&v));
+      return;
+    case 2:
+      repr(out, *std::get_if<2>(&v));
+      return;
+    case 3:
+      repr(out, *std::get_if<3>(&v));
+      return;
+    case 4:
+      repr(out, *std::get_if<4>(&v));
+      return;
+    case 5:
+      repr(out, *std::get_if<5>(&v));
+      return;
+    case 6:
+      repr(out, *std::get_if<6>(&v));
+      return;
+    case 7:
+      repr(out, *std::get_if<7>(&v));
+      return;
+    case 8:
+      repr(out, *std::get_if<8>(&v));
+      return;
+    case 9:
+      repr(out, *std::get_if<9>(&v));
+      return;
+  }
+}
+
+void pretty(std::string& out, const Type_static_init& v, int depth) {
+  switch (v.index()) {
+    case 0:
+      pretty(out, *std::get_if<0>(&v), depth);
+      return;
+    case 1:
+      pretty(out, *std::get_if<1>(&v), depth);
+      return;
+    case 2:
+      pretty(out, *std::get_if<2>(&v), depth);
+      return;
+    case 3:
+      pretty(out, *std::get_if<3>(&v), depth);
+      return;
+    case 4:
+      pretty(out, *std::get_if<4>(&v), depth);
+      return;
+    case 5:
+      pretty(out, *std::get_if<5>(&v), depth);
+      return;
+    case 6:
+      pretty(out, *std::get_if<6>(&v), depth);
+      return;
+    case 7:
+      pretty(out, *std::get_if<7>(&v), depth);
+      return;
+    case 8:
+      pretty(out, *std::get_if<8>(&v), depth);
+      return;
+    case 9:
+      pretty(out, *std::get_if<9>(&v), depth);
+      return;
+  }
+}
+
+Type_static_init read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_static_init>) {
+  const std::string_view name = r.read_name();
+  switch (name.size()) {
+    case 7:
+      if (name == "IntInit") {
+        return read_body_IntInit(r);
+      }
+      break;
+    case 8:
+      if (name == "CharInit") {
+        return read_body_CharInit(r);
+      }
+      if (name == "LongInit") {
+        return read_body_LongInit(r);
+      }
+      if (name == "ZeroInit") {
+        return read_body_ZeroInit(r);
+      }
+      break;
+    case 9:
+      if (name == "FloatInit") {
+        return read_body_FloatInit(r);
+      }
+      break;
+    case 10:
+      if (name == "DoubleInit") {
+        return read_body_DoubleInit(r);
+      }
+      if (name == "StringInit") {
+        return read_body_StringInit(r);
+      }
+      break;
+    case 11:
+      if (name == "AddressInit") {
+        return read_body_AddressInit(r);
+      }
+      break;
+    case 12:
+      if (name == "LongLongInit") {
+        return read_body_LongLongInit(r);
+      }
+      break;
+    case 15:
+      if (name == "AddressByteInit") {
+        return read_body_AddressByteInit(r);
+      }
+      break;
+  }
+  r.unknown_constructor(name, "static_init");
+}
+
 void write(::c6502::asdl::Writer& w, const CC&) {
   w.write_name("CC");
 }
@@ -1390,6 +1942,71 @@ void pretty(std::string& out, const InlineBytes& v, int depth) {
 InlineBytes read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<InlineBytes>) {
   r.expect_name("InlineBytes");
   return read_body_InlineBytes(r);
+}
+
+void write(::c6502::asdl::Writer& w, const InlineValues& v) {
+  w.write_name("InlineValues");
+  w.open();
+  w.begin_seq(false);
+  for (const auto& e : v.values) {
+    w.seq_item(false);
+    write(w, e);
+  }
+  w.end_seq(false, v.values.empty());
+  w.close();
+}
+
+static InlineValues read_body_InlineValues(::c6502::asdl::Reader& r) {
+  r.open();
+  std::vector<Type_static_init> f0;
+  r.begin_seq();
+  while (!r.end_seq()) {
+    f0.push_back(read(r, ::c6502::asdl::Tag<Type_static_init>{}));
+  }
+  r.close();
+  return InlineValues{std::move(f0)};
+}
+
+void repr(std::string& out, const InlineValues& v) {
+  out += "InlineValues(";
+  out += "values=";
+  out += "[";
+  {
+    bool first = true;
+    for (const auto& e : v.values) {
+      if (!first) out += ", ";
+      first = false;
+      repr(out, e);
+    }
+  }
+  out += "]";
+  out += ")";
+}
+
+void pretty(std::string& out, const InlineValues& v, int depth) {
+  out += "InlineValues(";
+  newline(out, depth + 1);
+  out += "values=";
+  if (v.values.empty()) {
+    out += "[]";
+  } else {
+    out += "[";
+    for (const auto& e : v.values) {
+      newline(out, depth + 2);
+      pretty(out, e, depth + 2);
+      out += ',';
+    }
+    newline(out, depth + 1);
+    out += ']';
+  }
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+InlineValues read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<InlineValues>) {
+  r.expect_name("InlineValues");
+  return read_body_InlineValues(r);
 }
 
 void write(::c6502::asdl::Writer& w, const StackPointerToX&) {
@@ -2582,6 +3199,9 @@ void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
     case 35:
       write(w, *std::get_if<35>(&v));
       return;
+    case 36:
+      write(w, *std::get_if<36>(&v));
+      return;
   }
 }
 
@@ -2695,6 +3315,9 @@ void repr(std::string& out, const Type_instruction& v) {
     case 35:
       repr(out, *std::get_if<35>(&v));
       return;
+    case 36:
+      repr(out, *std::get_if<36>(&v));
+      return;
   }
 }
 
@@ -2807,6 +3430,9 @@ void pretty(std::string& out, const Type_instruction& v, int depth) {
       return;
     case 35:
       pretty(out, *std::get_if<35>(&v), depth);
+      return;
+    case 36:
+      pretty(out, *std::get_if<36>(&v), depth);
       return;
   }
 }
@@ -2922,6 +3548,9 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
       }
       break;
     case 12:
+      if (name == "InlineValues") {
+        return read_body_InlineValues(r);
+      }
       if (name == "ClearDecimal") {
         return read_body_ClearDecimal(r);
       }
@@ -2954,558 +3583,6 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
       break;
   }
   r.unknown_constructor(name, "instruction");
-}
-
-void write(::c6502::asdl::Writer& w, const CharInit& v) {
-  w.write_name("CharInit");
-  w.open();
-  w.write_int(v.value);
-  w.close();
-}
-
-static CharInit read_body_CharInit(::c6502::asdl::Reader& r) {
-  r.open();
-  ::c6502::asdl::Int f0 = r.read_int();
-  r.close();
-  return CharInit{std::move(f0)};
-}
-
-void repr(std::string& out, const CharInit& v) {
-  out += "CharInit(";
-  out += "value=";
-  out += ::c6502::asdl::int_to_string(v.value);
-  out += ")";
-}
-
-void pretty(std::string& out, const CharInit& v, int depth) {
-  out += "CharInit(";
-  newline(out, depth + 1);
-  out += "value=";
-  out += ::c6502::asdl::int_to_string(v.value);
-  out += ',';
-  newline(out, depth);
-  out += ')';
-}
-
-CharInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<CharInit>) {
-  r.expect_name("CharInit");
-  return read_body_CharInit(r);
-}
-
-void write(::c6502::asdl::Writer& w, const IntInit& v) {
-  w.write_name("IntInit");
-  w.open();
-  w.write_int(v.value);
-  w.close();
-}
-
-static IntInit read_body_IntInit(::c6502::asdl::Reader& r) {
-  r.open();
-  ::c6502::asdl::Int f0 = r.read_int();
-  r.close();
-  return IntInit{std::move(f0)};
-}
-
-void repr(std::string& out, const IntInit& v) {
-  out += "IntInit(";
-  out += "value=";
-  out += ::c6502::asdl::int_to_string(v.value);
-  out += ")";
-}
-
-void pretty(std::string& out, const IntInit& v, int depth) {
-  out += "IntInit(";
-  newline(out, depth + 1);
-  out += "value=";
-  out += ::c6502::asdl::int_to_string(v.value);
-  out += ',';
-  newline(out, depth);
-  out += ')';
-}
-
-IntInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<IntInit>) {
-  r.expect_name("IntInit");
-  return read_body_IntInit(r);
-}
-
-void write(::c6502::asdl::Writer& w, const LongInit& v) {
-  w.write_name("LongInit");
-  w.open();
-  w.write_int(v.value);
-  w.close();
-}
-
-static LongInit read_body_LongInit(::c6502::asdl::Reader& r) {
-  r.open();
-  ::c6502::asdl::Int f0 = r.read_int();
-  r.close();
-  return LongInit{std::move(f0)};
-}
-
-void repr(std::string& out, const LongInit& v) {
-  out += "LongInit(";
-  out += "value=";
-  out += ::c6502::asdl::int_to_string(v.value);
-  out += ")";
-}
-
-void pretty(std::string& out, const LongInit& v, int depth) {
-  out += "LongInit(";
-  newline(out, depth + 1);
-  out += "value=";
-  out += ::c6502::asdl::int_to_string(v.value);
-  out += ',';
-  newline(out, depth);
-  out += ')';
-}
-
-LongInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<LongInit>) {
-  r.expect_name("LongInit");
-  return read_body_LongInit(r);
-}
-
-void write(::c6502::asdl::Writer& w, const LongLongInit& v) {
-  w.write_name("LongLongInit");
-  w.open();
-  w.write_int(v.value);
-  w.close();
-}
-
-static LongLongInit read_body_LongLongInit(::c6502::asdl::Reader& r) {
-  r.open();
-  ::c6502::asdl::Int f0 = r.read_int();
-  r.close();
-  return LongLongInit{std::move(f0)};
-}
-
-void repr(std::string& out, const LongLongInit& v) {
-  out += "LongLongInit(";
-  out += "value=";
-  out += ::c6502::asdl::int_to_string(v.value);
-  out += ")";
-}
-
-void pretty(std::string& out, const LongLongInit& v, int depth) {
-  out += "LongLongInit(";
-  newline(out, depth + 1);
-  out += "value=";
-  out += ::c6502::asdl::int_to_string(v.value);
-  out += ',';
-  newline(out, depth);
-  out += ')';
-}
-
-LongLongInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<LongLongInit>) {
-  r.expect_name("LongLongInit");
-  return read_body_LongLongInit(r);
-}
-
-void write(::c6502::asdl::Writer& w, const FloatInit& v) {
-  w.write_name("FloatInit");
-  w.open();
-  w.write_int(v.bits);
-  w.close();
-}
-
-static FloatInit read_body_FloatInit(::c6502::asdl::Reader& r) {
-  r.open();
-  ::c6502::asdl::Int f0 = r.read_int();
-  r.close();
-  return FloatInit{std::move(f0)};
-}
-
-void repr(std::string& out, const FloatInit& v) {
-  out += "FloatInit(";
-  out += "bits=";
-  out += ::c6502::asdl::int_to_string(v.bits);
-  out += ")";
-}
-
-void pretty(std::string& out, const FloatInit& v, int depth) {
-  out += "FloatInit(";
-  newline(out, depth + 1);
-  out += "bits=";
-  out += ::c6502::asdl::int_to_string(v.bits);
-  out += ',';
-  newline(out, depth);
-  out += ')';
-}
-
-FloatInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<FloatInit>) {
-  r.expect_name("FloatInit");
-  return read_body_FloatInit(r);
-}
-
-void write(::c6502::asdl::Writer& w, const DoubleInit& v) {
-  w.write_name("DoubleInit");
-  w.open();
-  w.write_int(v.bits);
-  w.close();
-}
-
-static DoubleInit read_body_DoubleInit(::c6502::asdl::Reader& r) {
-  r.open();
-  ::c6502::asdl::Int f0 = r.read_int();
-  r.close();
-  return DoubleInit{std::move(f0)};
-}
-
-void repr(std::string& out, const DoubleInit& v) {
-  out += "DoubleInit(";
-  out += "bits=";
-  out += ::c6502::asdl::int_to_string(v.bits);
-  out += ")";
-}
-
-void pretty(std::string& out, const DoubleInit& v, int depth) {
-  out += "DoubleInit(";
-  newline(out, depth + 1);
-  out += "bits=";
-  out += ::c6502::asdl::int_to_string(v.bits);
-  out += ',';
-  newline(out, depth);
-  out += ')';
-}
-
-DoubleInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<DoubleInit>) {
-  r.expect_name("DoubleInit");
-  return read_body_DoubleInit(r);
-}
-
-void write(::c6502::asdl::Writer& w, const AddressInit& v) {
-  w.write_name("AddressInit");
-  w.open();
-  w.write_string(v.name);
-  w.space();
-  w.write_int(v.offset);
-  w.close();
-}
-
-static AddressInit read_body_AddressInit(::c6502::asdl::Reader& r) {
-  r.open();
-  std::string f0 = r.read_string();
-  ::c6502::asdl::Int f1 = r.read_int();
-  r.close();
-  return AddressInit{std::move(f0), std::move(f1)};
-}
-
-void repr(std::string& out, const AddressInit& v) {
-  out += "AddressInit(";
-  out += "name=";
-  out += ::c6502::pyrepr::string(v.name);
-  out += ", offset=";
-  out += ::c6502::asdl::int_to_string(v.offset);
-  out += ")";
-}
-
-void pretty(std::string& out, const AddressInit& v, int depth) {
-  out += "AddressInit(";
-  newline(out, depth + 1);
-  out += "name=";
-  out += ::c6502::pcpp::py_repr(v.name);
-  out += ',';
-  newline(out, depth + 1);
-  out += "offset=";
-  out += ::c6502::asdl::int_to_string(v.offset);
-  out += ',';
-  newline(out, depth);
-  out += ')';
-}
-
-AddressInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<AddressInit>) {
-  r.expect_name("AddressInit");
-  return read_body_AddressInit(r);
-}
-
-void write(::c6502::asdl::Writer& w, const AddressByteInit& v) {
-  w.write_name("AddressByteInit");
-  w.open();
-  w.write_string(v.name);
-  w.space();
-  w.write_int(v.offset);
-  w.space();
-  w.write_bool(v.high);
-  w.close();
-}
-
-static AddressByteInit read_body_AddressByteInit(::c6502::asdl::Reader& r) {
-  r.open();
-  std::string f0 = r.read_string();
-  ::c6502::asdl::Int f1 = r.read_int();
-  bool f2 = r.read_bool();
-  r.close();
-  return AddressByteInit{std::move(f0), std::move(f1), std::move(f2)};
-}
-
-void repr(std::string& out, const AddressByteInit& v) {
-  out += "AddressByteInit(";
-  out += "name=";
-  out += ::c6502::pyrepr::string(v.name);
-  out += ", offset=";
-  out += ::c6502::asdl::int_to_string(v.offset);
-  out += ", high=";
-  out += v.high ? "True" : "False";
-  out += ")";
-}
-
-void pretty(std::string& out, const AddressByteInit& v, int depth) {
-  out += "AddressByteInit(";
-  newline(out, depth + 1);
-  out += "name=";
-  out += ::c6502::pcpp::py_repr(v.name);
-  out += ',';
-  newline(out, depth + 1);
-  out += "offset=";
-  out += ::c6502::asdl::int_to_string(v.offset);
-  out += ',';
-  newline(out, depth + 1);
-  out += "high=";
-  out += v.high ? "True" : "False";
-  out += ',';
-  newline(out, depth);
-  out += ')';
-}
-
-AddressByteInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<AddressByteInit>) {
-  r.expect_name("AddressByteInit");
-  return read_body_AddressByteInit(r);
-}
-
-void write(::c6502::asdl::Writer& w, const StringInit& v) {
-  w.write_name("StringInit");
-  w.open();
-  w.write_string(v.str);
-  w.space();
-  w.write_int(v.bytes);
-  w.close();
-}
-
-static StringInit read_body_StringInit(::c6502::asdl::Reader& r) {
-  r.open();
-  std::string f0 = r.read_string();
-  ::c6502::asdl::Int f1 = r.read_int();
-  r.close();
-  return StringInit{std::move(f0), std::move(f1)};
-}
-
-void repr(std::string& out, const StringInit& v) {
-  out += "StringInit(";
-  out += "str=";
-  out += ::c6502::pyrepr::string(v.str);
-  out += ", bytes=";
-  out += ::c6502::asdl::int_to_string(v.bytes);
-  out += ")";
-}
-
-void pretty(std::string& out, const StringInit& v, int depth) {
-  out += "StringInit(";
-  newline(out, depth + 1);
-  out += "str=";
-  out += ::c6502::pcpp::py_repr(v.str);
-  out += ',';
-  newline(out, depth + 1);
-  out += "bytes=";
-  out += ::c6502::asdl::int_to_string(v.bytes);
-  out += ',';
-  newline(out, depth);
-  out += ')';
-}
-
-StringInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<StringInit>) {
-  r.expect_name("StringInit");
-  return read_body_StringInit(r);
-}
-
-void write(::c6502::asdl::Writer& w, const ZeroInit& v) {
-  w.write_name("ZeroInit");
-  w.open();
-  w.write_int(v.bytes);
-  w.close();
-}
-
-static ZeroInit read_body_ZeroInit(::c6502::asdl::Reader& r) {
-  r.open();
-  ::c6502::asdl::Int f0 = r.read_int();
-  r.close();
-  return ZeroInit{std::move(f0)};
-}
-
-void repr(std::string& out, const ZeroInit& v) {
-  out += "ZeroInit(";
-  out += "bytes=";
-  out += ::c6502::asdl::int_to_string(v.bytes);
-  out += ")";
-}
-
-void pretty(std::string& out, const ZeroInit& v, int depth) {
-  out += "ZeroInit(";
-  newline(out, depth + 1);
-  out += "bytes=";
-  out += ::c6502::asdl::int_to_string(v.bytes);
-  out += ',';
-  newline(out, depth);
-  out += ')';
-}
-
-ZeroInit read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<ZeroInit>) {
-  r.expect_name("ZeroInit");
-  return read_body_ZeroInit(r);
-}
-
-void write(::c6502::asdl::Writer& w, const Type_static_init& v) {
-  switch (v.index()) {
-    case 0:
-      write(w, *std::get_if<0>(&v));
-      return;
-    case 1:
-      write(w, *std::get_if<1>(&v));
-      return;
-    case 2:
-      write(w, *std::get_if<2>(&v));
-      return;
-    case 3:
-      write(w, *std::get_if<3>(&v));
-      return;
-    case 4:
-      write(w, *std::get_if<4>(&v));
-      return;
-    case 5:
-      write(w, *std::get_if<5>(&v));
-      return;
-    case 6:
-      write(w, *std::get_if<6>(&v));
-      return;
-    case 7:
-      write(w, *std::get_if<7>(&v));
-      return;
-    case 8:
-      write(w, *std::get_if<8>(&v));
-      return;
-    case 9:
-      write(w, *std::get_if<9>(&v));
-      return;
-  }
-}
-
-void repr(std::string& out, const Type_static_init& v) {
-  switch (v.index()) {
-    case 0:
-      repr(out, *std::get_if<0>(&v));
-      return;
-    case 1:
-      repr(out, *std::get_if<1>(&v));
-      return;
-    case 2:
-      repr(out, *std::get_if<2>(&v));
-      return;
-    case 3:
-      repr(out, *std::get_if<3>(&v));
-      return;
-    case 4:
-      repr(out, *std::get_if<4>(&v));
-      return;
-    case 5:
-      repr(out, *std::get_if<5>(&v));
-      return;
-    case 6:
-      repr(out, *std::get_if<6>(&v));
-      return;
-    case 7:
-      repr(out, *std::get_if<7>(&v));
-      return;
-    case 8:
-      repr(out, *std::get_if<8>(&v));
-      return;
-    case 9:
-      repr(out, *std::get_if<9>(&v));
-      return;
-  }
-}
-
-void pretty(std::string& out, const Type_static_init& v, int depth) {
-  switch (v.index()) {
-    case 0:
-      pretty(out, *std::get_if<0>(&v), depth);
-      return;
-    case 1:
-      pretty(out, *std::get_if<1>(&v), depth);
-      return;
-    case 2:
-      pretty(out, *std::get_if<2>(&v), depth);
-      return;
-    case 3:
-      pretty(out, *std::get_if<3>(&v), depth);
-      return;
-    case 4:
-      pretty(out, *std::get_if<4>(&v), depth);
-      return;
-    case 5:
-      pretty(out, *std::get_if<5>(&v), depth);
-      return;
-    case 6:
-      pretty(out, *std::get_if<6>(&v), depth);
-      return;
-    case 7:
-      pretty(out, *std::get_if<7>(&v), depth);
-      return;
-    case 8:
-      pretty(out, *std::get_if<8>(&v), depth);
-      return;
-    case 9:
-      pretty(out, *std::get_if<9>(&v), depth);
-      return;
-  }
-}
-
-Type_static_init read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_static_init>) {
-  const std::string_view name = r.read_name();
-  switch (name.size()) {
-    case 7:
-      if (name == "IntInit") {
-        return read_body_IntInit(r);
-      }
-      break;
-    case 8:
-      if (name == "CharInit") {
-        return read_body_CharInit(r);
-      }
-      if (name == "LongInit") {
-        return read_body_LongInit(r);
-      }
-      if (name == "ZeroInit") {
-        return read_body_ZeroInit(r);
-      }
-      break;
-    case 9:
-      if (name == "FloatInit") {
-        return read_body_FloatInit(r);
-      }
-      break;
-    case 10:
-      if (name == "DoubleInit") {
-        return read_body_DoubleInit(r);
-      }
-      if (name == "StringInit") {
-        return read_body_StringInit(r);
-      }
-      break;
-    case 11:
-      if (name == "AddressInit") {
-        return read_body_AddressInit(r);
-      }
-      break;
-    case 12:
-      if (name == "LongLongInit") {
-        return read_body_LongLongInit(r);
-      }
-      break;
-    case 15:
-      if (name == "AddressByteInit") {
-        return read_body_AddressByteInit(r);
-      }
-      break;
-  }
-  r.unknown_constructor(name, "static_init");
 }
 
 void write(::c6502::asdl::Writer& w, const Function& v) {

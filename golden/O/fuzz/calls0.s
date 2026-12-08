@@ -114,6 +114,7 @@ __local_ssum__3	EQU	$C1
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
+; item f0@in section=.text local=false zero=false into=f0
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item g1 section=.data local=false zero=false
@@ -737,6 +738,33 @@ f1:
    LDA   #$01
    RTS
 
+f0@in:
+   SUBROUTINE
+
+   STA   HARGS
+   STY   HARGS+1
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$02
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p1_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p1_0
+   LDA   DPTR
+   CLC
+   ADC   #$02
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDY   HARGS+1
+   LDA   HARGS
+
 f0:
    SUBROUTINE
 
@@ -800,13 +828,10 @@ f0:
 main:
    SUBROUTINE
 
-   LDA   #$AD
-   STA   __zpabi_f0__p1_0
-   LDA   #$00
-   STA   __zpabi_f0__p1_1
-   TAX
+   LDX   #$00
    LDA   #$2F
-   JSR   f0
+   JSR   f0@in
+   DC.B  $AD, $00
    LDA   #$00
    ROL
    STA   __local_main__8

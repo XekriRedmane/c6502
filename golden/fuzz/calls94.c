@@ -16,14 +16,14 @@ unsigned int f2(unsigned char p0, unsigned long p1) {
     l2 += box3;
     return ((l1) && (((l1) >> ((p1) & 7))));
 }
-[[c6502::preserves_y]] int f1(signed char p0, unsigned int p1, signed char p2, unsigned long p3) {
+[[c6502::preserves_y]] int f1(signed char p0, unsigned int p1 [[c6502::inline_arg]], signed char p2, unsigned long p3) {
     signed char l0 = ((p2) <= (((long)(p1))));
     int l1 = 100;
     unsigned char l2 = 32767;
     unsigned char l3 = l2;
     return ((((0) >= (p2))) | (((2) / ((p1) | 1))));
 }
-unsigned int f0(int p0, unsigned int p1, const char *ps [[c6502::inline_string(self_contained)]]) {
+unsigned int f0(int p0, unsigned int p1, const char *ps [[c6502::inline_arg(text, self_contained)]]) {
     signed char l0 = ((((p0) == (p0))) != (((g0) || (p0))));
     unsigned char l1 = ((1) * ((~l0)));
     int l2 = ((unsigned int)(((1) ^ (p1))));

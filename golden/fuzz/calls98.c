@@ -7,17 +7,17 @@ struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 90;
 _BitInt(44) g1 = 15;
 unsigned _BitInt(56) g2 = 72;
-[[c6502::return_bool_in_carry]] bool f4(register int p0, unsigned int p1, const char *ps [[c6502::inline_string]]) {
+[[c6502::return_bool_in_carry]] bool f4(register int p0, unsigned int p1, const char *ps [[c6502::inline_arg(text)]]) {
     int l0 = ((((g2) || (p0))) << ((p1) & 7));
     register unsigned char ry = (unsigned char)(l0);
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return ((unsigned long)(((g0) << ((g1) & 7))));
 }
-[[c6502::preserves_x, c6502::preserves_y]] static unsigned _BitInt(56) f3(register int p0) {
+[[c6502::preserves_x, c6502::preserves_y]] static unsigned _BitInt(56) f3(int p0 [[c6502::inline_arg]]) {
     unsigned long l0 = ((unsigned char)(((255) >= (3))));
     return ((((g0) == (1000))) >= (g2));
 }
-[[c6502::return_bool_in_carry]] bool f2(const char *ps [[c6502::inline_string]], long p0, unsigned long p1, signed char p2, unsigned char py) {
+[[c6502::return_bool_in_carry]] bool f2(const char *ps [[c6502::inline_arg(text)]], long p0, unsigned long p1, signed char p2, unsigned char py) {
     _BitInt(44) l0 = 0;
     int l1 = ((g0) && (((g1) != (p2))));
     unsigned long l2 = ((((g0) < (p0))) & (((signed char)(p1))));

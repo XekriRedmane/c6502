@@ -15,13 +15,13 @@ static bool f3(bool pc [[c6502::in_carry]], register int p0, int p1, long p2, un
     l0 += rec(3, (int)(g2));
     return ((((l0) + (p0))) || (((p0) + (p1))));
 }
-[[c6502::return_bool_in_carry]] bool f2(unsigned int p0, signed char p1, unsigned long p2, long p3) {
+[[c6502::return_bool_in_carry]] bool f2(unsigned int p0, signed char p1, unsigned long p2, long p3 [[c6502::inline_arg(self_contained)]]) {
     unsigned int l0 = ((((7) && (p3))) < (((g2) <= (p0))));
     int l1 = 100;
     l1 += rec(3, (int)(((g1) < (255))));
     return ((((p0) << ((p1) & 7))) * (((unsigned char)(p3))));
 }
-unsigned long f1(const char *ps [[c6502::inline_string]]) {
+unsigned long f1(const char *ps [[c6502::inline_arg(text)]]) {
     unsigned long l0 = ((((g0) % ((g0) | 1))) < (((g0) / ((g0) | 1))));
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     l0 ^= f2(((0) + (g0)), ((g1) < (g0)), ((g0) << ((g1) & 7)), g1);

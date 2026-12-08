@@ -19,7 +19,7 @@ static unsigned long f2(register int p0, signed char p1, unsigned char p2, long 
     g1 += l2;
     return p0;
 }
-static int f1(int * pp, int p0, unsigned long p1) {
+static int f1(int * pp, int p0 [[c6502::inline_arg]], unsigned long p1) {
     signed char l0 = ((((p0) < (p1))) || (((p0) % ((p0) | 1))));
     unsigned long l1 = ((((g0) && (l0))) | (((p1) / ((p1) | 1))));
     register unsigned char ry = (unsigned char)(l0);

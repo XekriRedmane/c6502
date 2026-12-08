@@ -23,6 +23,7 @@
 #include "passes/copy_through_index.h"
 #include "passes/counter_to_index_reg.h"
 #include "passes/dual_index_promotion.h"
+#include "passes/inline_args.h"
 #include "passes/inline_string.h"
 #include "passes/join_sink.h"
 #include "passes/jump_table.h"
@@ -143,6 +144,11 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("nz_returns");
   prog = apply_nz_returns(std::move(prog), nz, args.noreturn, keeps_x, keeps_y);
   prog = apply_tests_after_nz_calls(std::move(prog), ctx);
+  // The constant value arguments move after the JSR before the stubs
+  // are made, so that calls with the same bytes share a stub.
+  pass_order::ran("inline_values");
+  inline_args::Entries entries;
+  prog = inline_args::apply_inline_values(std::move(prog), args.inline_callees, &entries);
   pass_order::ran("string_stubs");
   std::vector<StringStub> stubs;
   prog = apply_string_stubs(std::move(prog), args.sections, args.noreturn, &stubs);
@@ -189,6 +195,12 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
                             &out.new_functions, &sections);
   check_nz_returns(prog, promised, noreturn);
   check_inline_string_jumps(prog, args.abi);
+  // The entries go in after every pass that moves code, so that the
+  // `JSR inline_args` of the helper form stays first in its entry.
+  pass_order::ran("inline_entries");
+  prog = inline_args::apply_inline_entries(std::move(prog), args.inline_callees, entries,
+                                           &out.new_functions);
+  place_new_functions();
   // Last, since `check_nz_returns` checks a promised function's final
   // `JMP` against the callee's promise.
   pass_order::ran("fall_through_order");

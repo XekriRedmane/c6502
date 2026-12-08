@@ -6,12 +6,12 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 _BitInt(49) g0 = 147;
 signed char g1 = 52;
-int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
     return t;
 }
-int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
@@ -25,7 +25,7 @@ struct s1 f2(void) {
     r.a = (unsigned char)(((((l0) & (l2))) & (((l3) & (ry)))));
     return r;
 }
-bool f1(const char *ps [[c6502::inline_string(self_contained)]], int * pp) {
+bool f1(const char *ps [[c6502::inline_arg(text, self_contained)]], int * pp) {
     unsigned long l0 = ((((unsigned char)(3))) <= (g0));
     _BitInt(49) l1 = ((((l0) != (g0))) != (((l0) <= (l0))));
     int l2 = ((unsigned char)(((1000) > (g0))));
@@ -38,7 +38,7 @@ bool f1(const char *ps [[c6502::inline_string(self_contained)]], int * pp) {
     l3 ^= ((long)t0.a);
     return ((((signed char)((*pp)))) || (((l1) - (g1))));
 }
-static union u2 f0(const char *ps [[c6502::inline_string]], signed char p0) {
+static union u2 f0(const char *ps [[c6502::inline_arg(text)]], signed char p0) {
     long l0 = g0;
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l0 ^= (f2()).a;

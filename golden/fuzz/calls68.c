@@ -14,19 +14,19 @@ long g2 = 62;
     l0 += py + (((g2) >> ((p2) & 7)));
     return p1;
 }
-bool f4(unsigned int p0, register unsigned int p1, long p2, unsigned int p3) {
+bool f4(unsigned int p0, register unsigned int p1, long p2, unsigned int p3 [[c6502::inline_arg(self_contained)]]) {
     long l0 = ((((g2) << ((g0) & 7))) >= (((0) == (g0))));
     long l1 = ((((g1) | (p2))) > (((3) != (g2))));
     unsigned int l2 = ((p0) / (((!g0)) | 1));
     register unsigned char ry = (unsigned char)(l0);
     return ((((g0) <= (7))) > (((signed char)(l0))));
 }
-long f3(unsigned char p0, unsigned char py) {
+long f3(unsigned char p0 [[c6502::inline_arg]], unsigned char py) {
     unsigned char l0 = ((((g1) == (g1))) > (((g1) != (g1))));
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((255) || (32767)));
     __c6502_php(); __c6502_sei();
-    l0 ^= f4(((p0) & (100)), g0, 3, ((p0) | (p0)));
+    l0 ^= f4(((p0) & (100)), g0, 3, 27985);
     __c6502_plp();
     g1 += l0;
     return ((((g0) - (ry))) * (((7) != (p0))));
@@ -54,12 +54,12 @@ long f3(unsigned char p0, unsigned char py) {
     r.a = (unsigned char)(((3) & (ry)));
     return r;
 }
-static unsigned long f0(const char *ps [[c6502::inline_string]], register unsigned int p0, bool pc [[c6502::in_carry]], long p1) {
+static unsigned long f0(const char *ps [[c6502::inline_arg(text)]], register unsigned int p0, bool pc [[c6502::in_carry]], long p1) {
     int l0 = p0;
     l0 += pc ? (((3) ^ (g1))) : 5;
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     __c6502_php(); __c6502_sei();
-    l0 ^= f4(((p1) << ((g0) & 7)), ((p1) || (0)), ((1000) <= (p0)), ((p0) % ((3) | 1)));
+    l0 ^= f4(((p1) << ((g0) & 7)), ((p1) || (0)), ((1000) <= (p0)), 8476);
     __c6502_plp();
     g0 += l0;
     return p1;

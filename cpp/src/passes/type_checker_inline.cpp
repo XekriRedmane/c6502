@@ -1,5 +1,5 @@
-// The type checker's rules for an `[[c6502::inline_string]]` parameter
-// (docs/attributes.md, "inline_string"): its declaration, the argument
+// The type checker's rules for an `[[c6502::inline_arg(text)]]` parameter
+// (docs/attributes.md, "inline_arg"): its declaration, the argument
 // of each call, the function's address, and the calls that pass a
 // function's own inline string on.
 #include <functional>
@@ -50,28 +50,61 @@ bool names(const ir::Type_exp& exp, const std::string& param) {
 
 void TypeChecker::check_inline_string_decl(const ir::Type_function_decl& fd,
                                            const ir::FunType& ftype) {
+  std::optional<std::size_t> last_value;
+  for (std::size_t i = 0; i < fd.param_registers.size(); ++i) {
+    if (!inline_string::is_value_marker(fd.param_registers[i])) {
+      continue;
+    }
+    if (fd.name == "main") {
+      fail("`main` can't have an `[[c6502::inline_arg]]` parameter, since the startup code "
+           "calls it with a JSR that no arguments follow");
+    }
+    const Type* t = i < ftype.params.size() ? &ftype.params[i] : nullptr;
+    if (t == nullptr || !(is_integer_type(*t) || is_pointer_type(*t))) {
+      fail(param_label(fd, i) + " of function " + quoted(fd.name) +
+           " has `[[c6502::inline_arg]]` and type " + (t != nullptr ? c_type(*t) : "none") +
+           ", but it has to be an integer or a pointer, whose bytes a constant argument "
+           "places after the caller's JSR");
+    }
+    last_value = i;
+  }
+  for (std::size_t i = 0; last_value && i < fd.param_registers.size(); ++i) {
+    if (fd.param_registers[i] == "C") {
+      fail("function " + quoted(fd.name) + " has `[[c6502::inline_arg]]` on " +
+           param_label(fd, *last_value) + " and `[[c6502::in_carry]]` on " +
+           param_label(fd, i) +
+           ", but the entry that copies the bytes after the JSR into the parameters "
+           "changes the carry before the function reads it");
+    }
+  }
   std::optional<std::size_t> index;
   for (std::size_t i = 0; i < fd.param_registers.size(); ++i) {
     if (!inline_string::is_marker(fd.param_registers[i])) {
       continue;
     }
     if (index) {
-      fail("function " + quoted(fd.name) + " has `[[c6502::inline_string]]` on " +
+      fail("function " + quoted(fd.name) + " has `[[c6502::inline_arg(text)]]` on " +
            param_label(fd, *index) + " and on " + param_label(fd, i) +
            ", and only one string can follow the JSR");
     }
     index = i;
   }
+  if (index && last_value && *last_value > *index) {
+    fail(param_label(fd, *last_value) + " of function " + quoted(fd.name) +
+         " has `[[c6502::inline_arg]]` and comes after " + param_label(fd, *index) +
+         ", which has `[[c6502::inline_arg(text)]]`; the string goes last after the JSR, "
+         "since only its NUL marks where it ends");
+  }
   if (index) {
     if (fd.name == "main") {
-      fail("`main` can't have an `[[c6502::inline_string]]` parameter, since the startup code "
+      fail("`main` can't have an `[[c6502::inline_arg(text)]]` parameter, since the startup code "
            "calls it with a JSR that no string follows");
     }
     if (*index >= ftype.params.size() || !inline_string::is_parameter_type(ftype.params[*index])) {
       const std::string spelled =
           *index < ftype.params.size() ? c_type(ftype.params[*index]) : std::string("none");
       fail(param_label(fd, *index) + " of function " + quoted(fd.name) +
-           " has `[[c6502::inline_string]]` and type " + spelled +
+           " has `[[c6502::inline_arg(text)]]` and type " + spelled +
            ", but it has to be a pointer to const char, const signed char, or const unsigned "
            "char, since its argument is a string literal whose bytes follow the caller's JSR");
     }
@@ -85,7 +118,7 @@ void TypeChecker::check_inline_string_decl(const ir::Type_function_decl& fd,
     const auto where = [&](const std::optional<std::size_t>& i) {
       return i ? "on " + param_label(fd, *i) : std::string("on no parameter");
     };
-    fail("the declarations of " + quoted(fd.name) + " disagree on `[[c6502::inline_string]]`, " +
+    fail("the declarations of " + quoted(fd.name) + " disagree on `[[c6502::inline_arg(text)]]`, " +
          where(it->second) + " and " + where(index) +
          "; every declaration has to mark the same parameter, since a caller that sees one "
          "places the string after its JSR and a caller that sees the other passes a pointer");
@@ -96,7 +129,7 @@ void TypeChecker::check_inline_string_address(const std::string& name) const {
   const auto it = inline_params.find(name);
   if (it != inline_params.end() && it->second) {
     fail("can't take the address of " + quoted(name) +
-         ", which has an `[[c6502::inline_string]]` parameter; a call through a pointer passes "
+         ", which has an `[[c6502::inline_arg(text)]]` parameter; a call through a pointer passes "
          "a pointer, and the function reads its string from the bytes after the JSR");
   }
 }
@@ -111,7 +144,7 @@ void TypeChecker::check_inline_string_call(const std::string& callee, std::vecto
     const auto text = literal_text.find(*lit);
     if (text != literal_text.end() && text->second.find('\0') != std::string::npos) {
       fail("the string literal passed to " + quoted(callee) +
-           "'s `[[c6502::inline_string]]` parameter holds a NUL before its end; the function "
+           "'s `[[c6502::inline_arg(text)]]` parameter holds a NUL before its end; the function "
            "returns to the byte after the first NUL, so the bytes after that one would run as "
            "code");
     }
@@ -121,10 +154,10 @@ void TypeChecker::check_inline_string_call(const std::string& callee, std::vecto
     return;
   }
   fail("argument " + std::to_string(i + 1) + " of " + quoted(callee) +
-       " has to be a string literal, since that parameter has `[[c6502::inline_string]]`: the "
+       " has to be a string literal, since that parameter has `[[c6502::inline_arg(text)]]`: the "
        "caller places the literal's bytes after its JSR, so they have to be known when it's "
        "compiled. The one other argument allowed is the calling function's own "
-       "`[[c6502::inline_string]]` parameter, passed on as its last action");
+       "`[[c6502::inline_arg(text)]]` parameter, passed on as its last action");
 }
 
 void TypeChecker::check_inline_string_forwards(ir::Type_function_decl& fd) {
@@ -160,7 +193,7 @@ void TypeChecker::check_inline_string_forwards(ir::Type_function_decl& fd) {
     return;
   }
   if (modified) {
-    fail("function " + quoted(fd.name) + " passes its `[[c6502::inline_string]]` parameter " +
+    fail("function " + quoted(fd.name) + " passes its `[[c6502::inline_arg(text)]]` parameter " +
          quoted(param) +
          " on, so it can't change the parameter or take its address: the function it passes "
          "the string to reads the string from the bytes after the original JSR, not from the "
@@ -240,7 +273,7 @@ void TypeChecker::check_inline_string_forwards(ir::Type_function_decl& fd) {
   block(**fd.body, true);
   for (const ir::FunctionCall* call : forwards) {
     if (!tails.contains(call)) {
-      fail("function " + quoted(fd.name) + " passes its `[[c6502::inline_string]]` parameter " +
+      fail("function " + quoted(fd.name) + " passes its `[[c6502::inline_arg(text)]]` parameter " +
            quoted(param) + " on to " + quoted(call->name) +
            " other than as its last action. The string follows the original JSR, and " +
            quoted(call->name) +

@@ -127,8 +127,8 @@ and the units' objects.
 | `out_main.c` | 683 | 94 | 945 | 0 | +21.6% |
 | `out_combat.c` | 858 | 295 | 1224 | 58 | +11.2% |
 | `out_places.c` | 793 | 1034 | 1310 | 639 | +6.7% |
-| `out_world.c` | 1220 | 207 | 1585 | 130 | +20.2% |
-| *out* | *3554* | *1630* | *5064* | *827* | *+13.6%* |
+| `out_world.c` | 1220 | 207 | 1589 | 130 | +20.5% |
+| *out* | *3554* | *1630* | *5068* | *827* | *+13.7%* |
 | `twn_main.c` | 709 | 247 | 984 | 76 | +10.9% |
 | `twn_combat.c` | 1140 | 175 | 1299 | 16 | +0.0% |
 | `twn_drop.c` | 929 | 225 | 1077 | 29 | -4.2% |
@@ -167,7 +167,7 @@ and the units' objects.
 | `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% |
 | `tm_render.c` | 1046 | 1193 | 1063 | 1121 | -2.5% |
 | *tm* | *4865* | *3258* | *6374* | *1453* | *-3.6%* |
-| **Total** | **38733** | **47297** | **48979** | **37455** | **+0.5%** |
+| **Total** | **38733** | **47297** | **48983** | **37455** | **+0.5%** |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which

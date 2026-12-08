@@ -115,14 +115,9 @@ check:
    LDA   #$01
 .cmp_end@4:
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   STA   HARGS+3
    LDA   __local_check__v0
-   STA   HARGS+2
-   JSR   mul16
-   LDA   HARGS+4
-   ORA   HARGS+5
+   JSR   umul8x8
+   ORA   HARGS+1
    BEQ   .if_end@2
    LDA   __local_check__fail_0
    ORA   #$04

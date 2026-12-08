@@ -230,28 +230,17 @@ f2:
    EOR   #$80
 .cmp_novf@0:
    ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   STA   __zpabi_f4__p1_0
-   LDA   #$00
-   BPL   .sx_done@2
-   LDA   #$FF
-.sx_done@2:
-   STA   __zpabi_f4__p1_2
-   STA   __local_f2__0
    LDA   __zpabi_f2__p1_0
-   SEC
-   SBC   __zpabi_f4__p1_0
+   SBC   #$00
    STA   __zpabi_f4__p1_0
    LDA   __zpabi_f2__p1_1
    SBC   #$00
    STA   __local_f2__l0_1
    LDA   __zpabi_f2__p1_2
-   SBC   __zpabi_f4__p1_2
+   SBC   #$00
    STA   __local_f2__l0_2
    LDA   __zpabi_f2__p1_3
-   SBC   __local_f2__0
+   SBC   #$00
    STA   __local_f2__l0_3
    LDA   __zpabi_f4__p1_0
    STA   __local_f2__l0_0
@@ -286,31 +275,31 @@ f2:
    LDA   #$00
    STA   __zpabi_f4__p1_1
    CPX   #$00
-   BEQ   .shift_done@4
-.shift_loop@3:
+   BEQ   .shift_done@2
+.shift_loop@1:
    ASL   __zpabi_f4__p1_0
    ROL   __zpabi_f4__p1_1
    DEX
-   BNE   .shift_loop@3
-.shift_done@4:
+   BNE   .shift_loop@1
+.shift_done@2:
    LDA   __zpabi_f4__p1_1
-   BMI   .sx_neg@5
+   BMI   .sx_neg@3
    LDA   #$00
-   BEQ   .sx_done@6
-.sx_neg@5:
+   BEQ   .sx_done@4
+.sx_neg@3:
    LDA   #$FF
-.sx_done@6:
+.sx_done@4:
    STA   __zpabi_f4__p1_2
    LDA   __local_f2__l0_0
    ORA   __local_f2__l0_1
    ORA   __local_f2__l0_2
    ORA   __local_f2__l0_3
-   BEQ   .lnot_true@7
+   BEQ   .lnot_true@5
    LDA   #$00
-   BEQ   .lnot_end@8
-.lnot_true@7:
+   BEQ   .lnot_end@6
+.lnot_true@5:
    LDA   #$01
-.lnot_end@8:
+.lnot_end@6:
    STA   __zpabi_f4__p2_0
    LDA   __zpabi_f4__p1_2
    STA   __zpabi_f4__p1_3
@@ -369,12 +358,12 @@ f1:
    STA   $84
    LDA   g0
    STA   $83
-   BMI   .sx_neg@9
+   BMI   .sx_neg@7
    LDA   #$00
-   BEQ   .sx_done@10
-.sx_neg@9:
+   BEQ   .sx_done@8
+.sx_neg@7:
    LDA   #$FF
-.sx_done@10:
+.sx_done@8:
    STA   $82
    STA   $81
    STA   $80
@@ -386,9 +375,9 @@ f1:
    SBC   $85
    LDA   $80
    SBC   $84
-   BVC   .cmp_novf@11
+   BVC   .cmp_novf@9
    EOR   #$80
-.cmp_novf@11:
+.cmp_novf@9:
    ASL
    LDA   #$00
    ROL
@@ -490,14 +479,6 @@ f1:
    LDA   #$03
    ORA   $80
    STA   $84
-   LDA   $88
-   BMI   .sx_neg@12
-   LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
-   LDA   #$FF
-.sx_done@13:
-   STA   $82
    LDA   g0
    STA   $81
    LDA   g0+1
@@ -506,7 +487,7 @@ f1:
    SEC
    SBC   $81
    STA   $83
-   LDA   $82
+   LDA   #$00
    SBC   $80
    STA   $82
    CLC
@@ -560,12 +541,12 @@ f1:
    AND   $C0
    STA   $84
    LDA   $C0
-   BMI   .sx_neg@14
+   BMI   .sx_neg@10
    LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
+   BEQ   .sx_done@11
+.sx_neg@10:
    LDA   #$FF
-.sx_done@15:
+.sx_done@11:
    STA   $82
    STA   $81
    STA   $80
@@ -600,9 +581,9 @@ f1:
    ORA   $81
    ORA   $82
    ORA   $83
-   BEQ   .cmp_end@16
+   BEQ   .cmp_end@12
    LDA   #$01
-.cmp_end@16:
+.cmp_end@12:
 
    ; epilogue
    PHA
@@ -635,12 +616,12 @@ f0:
    STA   __local_f0__q
    STX   __local_f0__ps_1
    LDA   __zpabi_f0__p1_1
-   BMI   .sx_neg@17
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@18
-.sx_neg@17:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@18:
+.sx_done@14:
    STA   HARGS+2
    STA   HARGS+3
    LDA   #$01
@@ -665,12 +646,12 @@ f0:
    LDA   HARGS+11
    STA   __local_f0__l0_3
    LDA   __zpabi_f0__p1_1
-   BMI   .sx_neg@19
+   BMI   .sx_neg@15
    LDA   #$00
-   BEQ   .sx_done@20
-.sx_neg@19:
+   BEQ   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@20:
+.sx_done@16:
    STA   __local_f0__4
    STA   __local_f0__3
    LDY   #$00
@@ -712,12 +693,12 @@ f0:
    STA   HARGS+3
    JSR   udivmod32
    LDA   __local_f0__p0
-   BMI   .sx_neg@21
+   BMI   .sx_neg@17
    LDA   #$00
-   BEQ   .sx_done@22
-.sx_neg@21:
+   BEQ   .sx_done@18
+.sx_neg@17:
    LDA   #$FF
-.sx_done@22:
+.sx_done@18:
    TAY
    TAX
    PHA

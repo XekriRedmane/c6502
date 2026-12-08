@@ -216,36 +216,17 @@ f0:
    LDA   $86
    CMP   $85
    LDA   #$00
-   SBC   #$00
-   BVC   .cmp_novf@6
-   EOR   #$80
-.cmp_novf@6:
-   ASL
-   LDA   #$00
    ROL
-   EOR   #$01
    STA   $C8
-   LDA   #$00
-   BPL   .sx_done@8
-   LDA   #$FF
-.sx_done@8:
-   STA   $87
-   STA   $86
    LDA   g0
-   BEQ   .lnot_true@9
+   BEQ   .lnot_true@6
    LDA   #$00
-   BEQ   .lnot_end@10
-.lnot_true@9:
+   BEQ   .lnot_end@7
+.lnot_true@6:
    LDA   #$01
-.lnot_end@10:
+.lnot_end@7:
    STA   $85
    LDA   $C8
-   ORA   $87
-   ORA   $86
-   BEQ   .and_false@0
-   LDA   $C8
-   ORA   $87
-   ORA   $86
    BEQ   .and_false@0
    LDA   #$01
    BNE   .and_end@1
@@ -303,12 +284,12 @@ f0:
    STA   $C6
    LDA   g0
    STA   $C4
-   BMI   .sx_neg@11
+   BMI   .sx_neg@8
    LDA   #$00
-   BEQ   .sx_done@12
-.sx_neg@11:
+   BEQ   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
-.sx_done@12:
+.sx_done@9:
    STA   $C3
    STA   $C2
    STA   $C1
@@ -438,9 +419,9 @@ f0:
    CMP   $89
    LDA   $85
    SBC   #$00
-   BVC   .cmp_novf@13
+   BVC   .cmp_novf@10
    EOR   #$80
-.cmp_novf@13:
+.cmp_novf@10:
    ASL
    LDA   #$00
    ROL
@@ -549,12 +530,12 @@ main:
    JSR   f0
    STA   $84
    ORA   #$00
-   BMI   .sx_neg@14
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@15:
+.sx_done@12:
    STA   $83
    STA   $82
    STA   $81

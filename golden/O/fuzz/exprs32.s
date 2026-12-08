@@ -214,13 +214,8 @@ check:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   #$00
-   BNE   .jcmp_skip@14
-   LDA   __local_check__0
    CMP   #$01
    BEQ   .if_end@6
-.jcmp_skip@14:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0

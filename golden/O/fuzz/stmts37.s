@@ -500,30 +500,19 @@ f18:
    SBC   #$B0
    TYA
    ROL
-   STA   __local_f18__l20
-   TYA
-   BPL   .sx_done@33
-   LDA   #$FF
-.sx_done@33:
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   LDA   __local_f18__l20
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   __zpabi_mix__v_1
-   JSR   mix
+   JSR   fin0@run0
    LDA   @9.s23
    STA   __local_f18__l20
    LDA   @9.s23+1
    STA   __local_f18__0
    LDX   #$05
-.shift_loop@34:
+.shift_loop@32:
    LDA   __local_f18__0
    ASL
    ROR   __local_f18__0
    ROR   __local_f18__l20
    DEX
-   BNE   .shift_loop@34
+   BNE   .shift_loop@32
    LDA   __local_f18__l20
    STA   @9.s23
    STA   gs8+5
@@ -569,9 +558,9 @@ main:
    BEQ   .loop@15_break
    LDA   gs8+5
    STA   __local_main__i27
-   BMI   .sx_neg@36
+   BMI   .sx_neg@34
    LDA   #$00
-   BEQ   .sx_done@37
+   BEQ   .sx_done@35
 .case@24:
    LDA   z6
    CMP   #$80
@@ -594,9 +583,9 @@ main:
    TAX
    LDA   acc
    RTS
-.sx_neg@36:
+.sx_neg@34:
    LDA   #$FF
-.sx_done@37:
+.sx_done@35:
    TAY
    LDA   __local_main__i27
    AND   z4

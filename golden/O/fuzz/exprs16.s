@@ -192,15 +192,10 @@ check:
 .and_false@6:
    LDA   #$00
 .and_end@7:
-   STA   __local_check__r_2
+   STA   __local_check__r_3
    LDA   __local_check__r_1
-   CMP   __local_check__r_2
-   LDA   #$00
-   SBC   #$00
-   BVC   .jcmp_novf@12
-   EOR   #$80
-.jcmp_novf@12:
-   BPL   .if_end@8
+   CMP   __local_check__r_3
+   BCS   .if_end@8
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0

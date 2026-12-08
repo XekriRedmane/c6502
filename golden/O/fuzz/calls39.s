@@ -441,16 +441,16 @@ f2:
 f1:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 3 local bytes, 3 callee-saved bytes
+   ; prologue: 2 arg bytes, 2 local bytes, 2 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$05
+   SBC   #$04
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$04
+   LDY   #$03
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -465,11 +465,8 @@ f1:
    LDA   $C1
    INY
    STA   (FP),Y
-   LDA   $C2
-   INY
-   STA   (FP),Y
 
-   LDY   #$06
+   LDY   #$05
    LDA   (FP),Y
    BMI   .sx_neg@4
    LDA   #$00
@@ -477,11 +474,11 @@ f1:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   $C2
+   STA   $80
    LDA   (FP),Y
    ORA   #$01
    STA   HARGS+2
-   LDA   $C2
+   LDA   $80
    STA   HARGS+3
    LDA   #$01
    STA   HARGS
@@ -492,7 +489,7 @@ f1:
    STA   $C0
    LDA   HARGS+5
    STA   $C1
-   LDY   #$07
+   LDY   #$06
    LDA   (FP),Y
    AND   #$07
    STA   $80
@@ -508,7 +505,7 @@ f1:
 .shift_done@7:
    LDA   #$FF
    SEC
-   LDY   #$07
+   LDY   #$06
    SBC   (FP),Y
    STA   $87
    LDA   $C0
@@ -585,36 +582,7 @@ f1:
    AND   #$3F
    STA   g0
    JSR   f2
-   LDY   #$07
-   LDA   (FP),Y
-   CMP   (FP),Y
-   BEQ   .cmp_true@12
-   LDA   #$00
-   BEQ   .cmp_end@13
-.cmp_true@12:
-   LDA   #$01
-.cmp_end@13:
-   STA   $82
-   LDA   #$E8
    CLC
-   DEY
-   ADC   (FP),Y
-   STA   $81
-   LDA   #$03
-   ADC   $C2
-   STA   $80
-   LDA   $82
-   CMP   $81
-   LDA   #$00
-   SBC   $80
-   BVC   .cmp_novf@14
-   EOR   #$80
-.cmp_novf@14:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   CMP   #$01
 
    ; epilogue
    PHP
@@ -624,12 +592,9 @@ f1:
    INY
    LDA   (FP),Y
    STA   $C1
-   INY
-   LDA   (FP),Y
-   STA   $C2
    CLC
    LDA   FP
-   ADC   #$07
+   ADC   #$06
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -696,16 +661,6 @@ f0:
    ROL
    ASL
    STA   $C5
-   LDA   #$00
-   STA   $C6
-   ROL   $C6
-   BPL   .sx_done@16
-   LDA   #$FF
-.sx_done@16:
-   STA   $C3
-   STA   $C2
-   LDA   $C5
-   STA   $C0
    LDY   #$0C
    LDA   (FP),Y
    EOR   #$FF
@@ -734,10 +689,13 @@ f0:
    LDA   #$00
    ROL
    STA   $80
-   LDA   $C0
+   LDA   $C5
    EOR   $80
-   STA   $C4
+   STA   $C6
    LDA   #$00
+   STA   $C4
+   STA   $C3
+   STA   $C2
    STA   $C1
    LDY   #$00
    STY   $C0
@@ -746,9 +704,9 @@ f0:
    CMP   #$03
    LDA   $C0
    SBC   #$00
-   BVC   .jcmp_novf@17
+   BVC   .jcmp_novf@12
    EOR   #$80
-.jcmp_novf@17:
+.jcmp_novf@12:
    BPL   .loop@1_break
    JSR   f2
    CLC
@@ -757,21 +715,21 @@ f0:
    LDA   #$00
    ADC   $C0
    STA   $82
-   BMI   .sx_neg@18
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@19:
+.sx_done@14:
    STA   $81
    STA   $80
    LDA   $C5
    CLC
    ADC   $83
    STA   $C5
-   LDA   $C6
+   LDA   $C4
    ADC   $82
-   STA   $C6
+   STA   $C4
    LDA   $C3
    ADC   $81
    STA   $C3
@@ -788,15 +746,15 @@ f0:
    ADC   $C5
    STA   g1
    LDA   g1+1
-   ADC   $C6
+   ADC   $C4
    STA   g1+1
-   LDA   $C4
-   BMI   .sx_neg@20
+   LDA   $C6
+   BMI   .sx_neg@15
    LDA   #$00
-   BEQ   .sx_done@21
-.sx_neg@20:
+   BEQ   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@21:
+.sx_done@16:
    STA   HARGS+1
    LDY   #$0A
    LDA   (FP),Y
@@ -805,7 +763,7 @@ f0:
    INY
    LDA   (FP),Y
    STA   HARGS+3
-   LDA   $C4
+   LDA   $C6
    STA   HARGS
    JSR   sdivmod16
    LDA   HARGS+4
@@ -818,9 +776,9 @@ f0:
    LDA   $80
    EOR   #$FF
    ORA   $81
-   BEQ   .cmp_end@22
+   BEQ   .cmp_end@17
    LDA   #$01
-.cmp_end@22:
+.cmp_end@17:
    CMP   #$01
 
    ; epilogue

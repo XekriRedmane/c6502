@@ -18,13 +18,13 @@ __local_check__0	EQU	$8D
 __local_check__1	EQU	$8E
 __local_check__2	EQU	$8F
 __local_check__3	EQU	$90
-__local_check__7	EQU	$94
-__local_check__v5	EQU	$95
-__local_check__v1	EQU	$96
-__local_check__v0	EQU	$97
+__local_check__5	EQU	$92
+__local_check__v5	EQU	$93
+__local_check__v1	EQU	$94
+__local_check__v0	EQU	$95
 
 ; @zp-link-meta-begin
-; def check params=__zpabi_check__v0,__zpabi_check__v1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v4_2,__zpabi_check__v4_3,__zpabi_check__v5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__v5,__local_check__v1,__local_check__v0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,Y changes=__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3
+; def check params=__zpabi_check__v0,__zpabi_check__v1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v4_2,__zpabi_check__v4_3,__zpabi_check__v5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__v5,__local_check__v1,__local_check__v0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,Y changes=__zpabi_check__v2_1
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item main section=.text local=false zero=false into=check
@@ -250,7 +250,11 @@ check:
 .if_end@12:
    LDA   __zpabi_check__v2_0
    ORA   __local_check__v0
-   STA   __local_check__7
+   STA   __local_check__5
+   LDA   __zpabi_check__v2_2
+   STA   __local_check__3
+   LDA   __zpabi_check__v2_3
+   STA   __local_check__2
    LDA   __zpabi_check__v2_0
    CMP   __local_check__v0
    LDA   __zpabi_check__v2_1
@@ -264,21 +268,14 @@ check:
    STA   __local_check__0
    LDA   __local_check__v5
    EOR   __local_check__0
-   STA   __local_check__3
-   LDA   #$00
-   BPL   .sx_done@12
-   LDA   #$FF
-.sx_done@12:
-   TAY
-   TAX
-   LDA   __local_check__3
-   CMP   __local_check__7
-   LDA   #$00
+   LDY   #$00
+   CMP   __local_check__5
+   TYA
    SBC   __zpabi_check__v2_1
    TYA
-   SBC   __zpabi_check__v2_2
-   TXA
-   SBC   __zpabi_check__v2_3
+   SBC   __local_check__3
+   TYA
+   SBC   __local_check__2
    BCC   .if_end@13
    LDA   __local_check__fail_0
    ORA   #$20
@@ -292,37 +289,31 @@ check:
 .if_end@14:
    LDA   __local_check__v0
    CMP   __local_check__v5
-   BNE   .cmp_true@13
-   LDA   #$00
-   BEQ   .cmp_end@14
-.cmp_true@13:
+   BNE   .cmp_true@11
+   TYA
+   JMP   .cmp_end@12
+.cmp_true@11:
    LDA   #$01
-.cmp_end@14:
+.cmp_end@12:
    STA   __local_check__1
    LDA   #$07
    CLC
    SBC   __zpabi_check__v4_0
-   LDA   #$00
+   TYA
    SBC   __zpabi_check__v4_1
-   LDA   #$00
+   TYA
    SBC   __zpabi_check__v4_2
-   LDA   #$00
+   TYA
    SBC   __zpabi_check__v4_3
-   LDA   #$00
+   TYA
    ROL
    AND   __local_check__1
    TAY
-   LDA   #$00
-   STA   __local_check__1
    LDA   __local_check__v1
    CLC
    SBC   #$01
    TYA
    ADC   #$00
-   BCC   .carry_inc@1
-   INC   __local_check__1
-.carry_inc@1:
-   ORA   __local_check__1
    BEQ   .if_end@17
    LDA   __local_check__fail_0
    ORA   #$80

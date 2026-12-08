@@ -480,9 +480,7 @@ f0:
    BVC   .jcmp_novf@16
    EOR   #$80
 .jcmp_novf@16:
-   BMI   .lb_skip@1
-   JMP   .loop@1_break
-.lb_skip@1:
+   BPL   .loop@1_break
    LDA   g0+3
    CMP   __local_f0__0
    BNE   .thread@1
@@ -501,17 +499,11 @@ f0:
 .cmp_true@17:
    LDA   #$01
 .cmp_end@18:
-   STA   __local_f0__t0_0
-   LDA   #$00
-   BPL   .sx_done@21
-   LDA   #$FF
-.sx_done@21:
-   STA   __zpabi_f1__p2_2
-   STA   __zpabi_f1__p2_3
-   LDA   __local_f0__t0_0
    STA   __zpabi_f1__p2_0
    LDA   #$00
    STA   __zpabi_f1__p2_1
+   STA   __zpabi_f1__p2_2
+   STA   __zpabi_f1__p2_3
    LDA   __local_f0__2
    JSR   f1
    STA   __local_f0__t0_0
@@ -541,12 +533,12 @@ f0:
    JMP   .loop@1_start
 .loop@1_break:
    LDA   __local_f0__l1_1
-   BMI   .sx_neg@22
+   BMI   .sx_neg@20
    LDA   #$00
-   BEQ   .sx_done@23
-.sx_neg@22:
+   BEQ   .sx_done@21
+.sx_neg@20:
    LDA   #$FF
-.sx_done@23:
+.sx_done@21:
    STA   __local_f0__q
    STA   __local_f0__t0_0
    LDA   g0
@@ -604,21 +596,14 @@ f0:
    SBC   __local_f0__t0_0
    LDA   #$00
    ROL
-   STA   __local_f0__t0_1
-   LDA   #$00
-   BPL   .sx_done@25
-   LDA   #$FF
-.sx_done@25:
-   STA   __local_f0__q
    STA   __local_f0__t0_0
    JSR   inline_str_ret
-   LDA   __local_f0__t0_1
+   LDA   __local_f0__t0_0
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDA   __local_f0__q
-   STA   HARGS+10
-   LDA   __local_f0__t0_0
+   LDY   #$00
+   STY   HARGS+10
    STA   HARGS+11
    RTS
 

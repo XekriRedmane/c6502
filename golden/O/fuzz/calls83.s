@@ -508,6 +508,9 @@ f0:
    STA   __local_f0__pp
    STX   __local_f0__2
    LDA   g1
+   ORA   #$01
+   STA   __local_f0__compound_literal
+   LDA   g1
    CMP   __zpabi_f0__p0_0
    LDA   #$00
    SBC   __zpabi_f0__p0_1
@@ -522,43 +525,28 @@ f0:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f0__compound_literal
-   LDA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
-   STA   HARGS+2
-   STA   HARGS+3
-   LDA   g1
-   ORA   #$01
-   STA   HARGS+4
-   LDA   __local_f0__compound_literal
    STA   HARGS
-   LDA   #$00
+   LDA   __local_f0__compound_literal
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDA   HARGS+8
+   JSR   udivmod8
+   LDA   HARGS+2
    AND   #$7F
    STA   __local_f0__compound_literal
    LDA   #$00
    CMP   __zpabi_f0__p0_3
-   BNE   .cmp_end@8
+   BNE   .cmp_end@6
    CMP   __zpabi_f0__p0_2
-   BNE   .cmp_end@8
+   BNE   .cmp_end@6
    CMP   __zpabi_f0__p0_1
-   BNE   .cmp_end@8
+   BNE   .cmp_end@6
    LDA   __local_f0__compound_literal
    CMP   __zpabi_f0__p0_0
-   BEQ   .cmp_true@7
+   BEQ   .cmp_true@5
    LDA   #$00
-   BEQ   .cmp_end@8
-.cmp_true@7:
+   BEQ   .cmp_end@6
+.cmp_true@5:
    LDA   #$01
-.cmp_end@8:
+.cmp_end@6:
    STA   __local_f0__1
    LDY   #$01
    LDA   (__local_f0__pp),Y
@@ -597,12 +585,12 @@ main:
    STA   __local_main__m_0
    STX   __local_main__m_1
    TXA
-   BMI   .sx_neg@10
+   BMI   .sx_neg@8
    LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
+   BEQ   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
-.sx_done@11:
+.sx_done@9:
    STA   __local_main__3
    STA   __local_main__2
    LDA   __local_main__m_0

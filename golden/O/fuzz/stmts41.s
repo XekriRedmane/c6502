@@ -15,18 +15,17 @@ __local_f20__0	EQU	$86
 __local_main__1	EQU	$87
 __local_main__2	EQU	$88
 __local_main__3	EQU	$89
-__local_main__4	EQU	$8A
-__local_main__l26	EQU	$8B
-__local_f8__0	EQU	$8F
-__local_f8__1	EQU	$90
-__local_f8__2	EQU	$91
+__local_main__l26	EQU	$8A
+__local_f8__0	EQU	$8E
+__local_f8__1	EQU	$8F
+__local_f8__2	EQU	$90
+__local_f8__3	EQU	$91
 __local_f20__p21_1	EQU	$92
-__local_f8__3	EQU	$92
+__local_f8__4	EQU	$92
 __local_f20__p21_0	EQU	$93
-__local_f8__4	EQU	$93
-__local_f8__5	EQU	$94
-__local_f8__7	EQU	$96
-__local_mix__2	EQU	$9A
+__local_f8__5	EQU	$93
+__local_f8__7	EQU	$95
+__local_mix__2	EQU	$99
 
 ; @zp-link-meta-begin
 ; def f14 params= locals=__local_f14__0,__local_f14__1,__local_f14__2,__local_f14__3,__local_f14__4,__local_f14__5 indirect=false in_cycle=false
@@ -35,7 +34,7 @@ __local_mix__2	EQU	$9A
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__l26,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__l26,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f20 -> f14
 ; call f20 -> mix
@@ -502,19 +501,13 @@ main:
 .cmp_true@8:
    LDA   #$01
 .cmp_end@9:
-   STA   __local_main__4
+   STA   g1
    LDA   #$00
-   BPL   .sx_done@12
-   LDA   #$FF
-.sx_done@12:
-   LDX   __local_main__4
-   STX   g1
-   LDX   #$00
-   STX   g1+1
-   STA   g1+2
-   STA   g1+3
-   STA   g1+4
-   AND   #$03
+   STA   g1+1
+   LDY   #$00
+   STY   g1+2
+   STY   g1+3
+   STY   g1+4
    STA   g1+5
    JSR   fin2@run0
    JSR   fin0@run3

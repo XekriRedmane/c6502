@@ -423,33 +423,6 @@ f0:
    STA   (FP),Y
 
    LDA   g1
-   STA   $81
-   LDA   g1+1
-   STA   $80
-   LDA   g2
-   CLC
-   SBC   $81
-   LDA   g2+1
-   SBC   $80
-   LDA   g2+2
-   SBC   #$00
-   LDA   g2+3
-   SBC   #$00
-   LDA   #$00
-   ROL
-   STA   $80
-   LDA   #$01
-   CMP   $80
-   LDA   #$00
-   SBC   #$00
-   BVC   .cmp_novf@3
-   EOR   #$80
-.cmp_novf@3:
-   ASL
-   LDA   #$00
-   ROL
-   STA   $C2
-   LDA   g1
    STA   $82
    LDA   g1+1
    STA   $80
@@ -462,10 +435,10 @@ f0:
    BNE   .vthread@0
    LDA   #$01
    CMP   g2
-   BEQ   .cmp_true@4
+   BEQ   .cmp_true@3
    LDA   #$00
 .vthread@0:
-.cmp_true@4:
+.cmp_true@3:
    STA   $81
    LDA   $82
    CMP   g2
@@ -483,6 +456,7 @@ f0:
    SBC   $80
    STA   $C3
    LDA   #$00
+   STA   $C2
    STA   $C1
    LDY   #$00
    STY   $C0
@@ -491,9 +465,9 @@ f0:
    CMP   #$03
    LDA   $C0
    SBC   #$00
-   BVC   .jcmp_novf@7
+   BVC   .jcmp_novf@6
    EOR   #$80
-.jcmp_novf@7:
+.jcmp_novf@6:
    BMI   .lb_skip@1
    JMP   .loop@0_break
 .lb_skip@1:
@@ -571,12 +545,12 @@ f0:
    JMP   .loop@0_start
 .loop@0_break:
    LDA   $C2
-   BMI   .sx_neg@8
+   BMI   .sx_neg@7
    LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
+   BEQ   .sx_done@8
+.sx_neg@7:
    LDA   #$FF
-.sx_done@9:
+.sx_done@8:
    STA   $80
    LDA   g1
    CLC
@@ -613,12 +587,12 @@ f0:
    LDA   HARGS+13
    STA   $81
    LDA   $C2
-   BEQ   .cmp_true@11
+   BEQ   .cmp_true@10
    LDA   #$00
-   BEQ   .cmp_end@10
-.cmp_true@11:
+   BEQ   .cmp_end@9
+.cmp_true@10:
    LDA   #$01
-.cmp_end@10:
+.cmp_end@9:
    STA   $80
    SEC
    LDA   SSP
@@ -657,12 +631,12 @@ f0:
    LDA   $C2
    EOR   $80
    STA   $81
-   BMI   .sx_neg@12
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@13:
+.sx_done@12:
    STA   $80
    SEC
    LDA   SSP
@@ -700,9 +674,9 @@ f0:
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
-   BEQ   .cmp_end@14
+   BEQ   .cmp_end@13
    LDA   #$01
-.cmp_end@14:
+.cmp_end@13:
 
    ; epilogue
    PHA

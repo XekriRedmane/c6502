@@ -291,12 +291,7 @@ f0:
    LDA   #$00
    ROL
    STA   $C0
-   LDA   #$07
-   CLC
-   SBC   $C0
-   LDA   #$00
-   ROL
-   STA   $80
+   LDA   #$01
    JSR   ssum
    DC.B  $00
    LDA   $C0

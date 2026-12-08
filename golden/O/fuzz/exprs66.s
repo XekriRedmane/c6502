@@ -118,13 +118,8 @@ check:
    CMP   v2
    LDA   #$00
    ROL
-   STA   __local_check__r_1
-   LDA   #$00
-   BNE   .jcmp_skip@1
-   LDA   __local_check__r_1
    CMP   #$01
    BEQ   .if_end@8
-.jcmp_skip@1:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
@@ -143,26 +138,20 @@ check:
    SBC   #$00
    TYA
    ROL
-   STA   __local_check__r_1
-   TYA
-   CMP   __local_check__r_1
+   CLC
    SBC   #$00
-   BVC   .cmp_novf@2
-   EOR   #$80
-.cmp_novf@2:
-   ASL
    TYA
    ROL
    TAX
    LDA   #$02
    STA   __local_check__r_1
    CPX   #$00
-   BEQ   .shift_done@4
-.shift_loop@3:
+   BEQ   .shift_done@2
+.shift_loop@1:
    LSR   __local_check__r_1
    DEX
-   BNE   .shift_loop@3
-.shift_done@4:
+   BNE   .shift_loop@1
+.shift_done@2:
    LDA   __local_check__r_1
    CMP   #$02
    BEQ   .if_end@9

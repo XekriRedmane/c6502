@@ -356,8 +356,6 @@ f3:
    CLC
    SBC   __local_f3__3
    LDA   #$00
-   SBC   #$00
-   LDA   #$00
    ROL
    STA   HARGS
    LDY   #$00

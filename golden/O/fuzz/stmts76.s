@@ -47,7 +47,7 @@ __local_mix__2	EQU	$9B
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__w40,__local_main__3,__local_main__4,__local_main__5,__local_main__6 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__w40,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f18 -> f9
 ; call f18 -> mix
@@ -522,7 +522,7 @@ main:
    ORA   (gp7),Y
    BEQ   .main@asm_ssa_split@0
    LDA   #$00
-   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
    STY   gs6+8
    JSR   f27@run4
    CLC
@@ -546,28 +546,20 @@ main:
    LDA   #$63
    STA   __zpabi_mix__v_2
    LDA   #$0D
-   JMP   .if_end@10
+   BNE   .if_end@10
 .cmp_true@8:
    LDA   #$01
 .cmp_end@9:
-   STA   __zpabi_mix__v_3
-   TYA
-   BPL   .sx_done@12
-   LDA   #$FF
-.sx_done@12:
-   TAX
-   LDA   __zpabi_mix__v_3
    STA   g1
    TYA
    STA   g1+1
-   TXA
    STA   g1+2
    STA   g1+3
    LDA   g3
    EOR   #$03
    STA   g3
-   INC   __zpabi_mix__v_2
-   LDA   __zpabi_mix__v_2
+   INC   __zpabi_mix__v_3
+   LDA   __zpabi_mix__v_3
    CMP   #$04
    BCC   .loop@2_start
    LDA   g1

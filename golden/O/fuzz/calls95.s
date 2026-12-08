@@ -853,18 +853,9 @@ f0:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   $85
-   LDA   #$00
-   BPL   .sx_done@51
-   LDA   #$FF
-.sx_done@51:
-   STA   $84
-   LDA   $85
    STA   $88
    LDA   #$00
    STA   $87
-   LDA   $84
-   AND   #$01
    STA   $86
    CLC
    LDA   FP
@@ -944,13 +935,13 @@ f0:
    LDA   g1
    AND   #$07
    TAX
-   BEQ   .shift_done@53
-.shift_loop@52:
+   BEQ   .shift_done@51
+.shift_loop@50:
    LSR   $C1
    ROR   $C0
    DEX
-   BNE   .shift_loop@52
-.shift_done@53:
+   BNE   .shift_loop@50
+.shift_done@51:
    LDA   $C0
    STA   __zpabi_f2__p0_0
    LDA   $C1
@@ -986,12 +977,12 @@ f0:
    INY
    LDA   (FP),Y
    STA   $86
-   BMI   .sx_neg@54
+   BMI   .sx_neg@52
    LDA   #$00
-   BEQ   .sx_done@55
-.sx_neg@54:
+   BEQ   .sx_done@53
+.sx_neg@52:
    LDA   #$FF
-.sx_done@55:
+.sx_done@53:
    STA   $85
    STA   $84
    LDA   $8B
@@ -1064,9 +1055,9 @@ f0:
    SBC   $85
    LDA   $C0
    SBC   $84
-   BVC   .cmp_novf@56
+   BVC   .cmp_novf@54
    EOR   #$80
-.cmp_novf@56:
+.cmp_novf@54:
    ASL
    LDA   #$00
    ROL
@@ -1163,23 +1154,23 @@ main:
    STX   $88
    LDA   g0
    STA   $87
+   BMI   .sx_neg@55
+   LDA   #$00
+   BEQ   .sx_done@56
+.sx_neg@55:
+   LDA   #$FF
+.sx_done@56:
+   STA   $86
+   STA   $85
+   STA   $84
+   LDA   g1
+   STA   $83
    BMI   .sx_neg@57
    LDA   #$00
    BEQ   .sx_done@58
 .sx_neg@57:
    LDA   #$FF
 .sx_done@58:
-   STA   $86
-   STA   $85
-   STA   $84
-   LDA   g1
-   STA   $83
-   BMI   .sx_neg@59
-   LDA   #$00
-   BEQ   .sx_done@60
-.sx_neg@59:
-   LDA   #$FF
-.sx_done@60:
    STA   $82
    STA   $81
    STA   $80

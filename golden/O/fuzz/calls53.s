@@ -474,21 +474,16 @@ f0:
    ASL
    LDA   #$00
    ROL
-   STA   __local_f0__l1_0
-   LDA   #$00
-   BPL   .sx_done@30
-   LDA   #$FF
-.sx_done@30:
-   STA   HARGS+10
-   STA   HARGS+11
+   STA   HARGS+8
    LDA   __local_f0__1
    PHA
    LDA   __local_f0__ps
    PHA
-   LDA   __local_f0__l1_0
-   STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
+   LDY   #$00
+   STY   HARGS+10
+   STA   HARGS+11
    RTS
 
 main:

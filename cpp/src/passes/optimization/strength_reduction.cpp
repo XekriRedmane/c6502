@@ -235,7 +235,58 @@ std::optional<framework::Instrs> two_term_multiply(const ir::Var& x,
   return out;
 }
 
-std::optional<framework::Instrs> build_multiply(const ir::Binary& b, const PassContext& ctx) {
+// Returns whether `val` is 0 or 1 at the instruction `at`, as a compare's
+// result or a `bool` is.
+bool zero_or_one(const ir::Type_val& val, RuleEnv& env, std::size_t at, const PassContext& ctx) {
+  const value_range::DefOf def_of = [&](const ir::Var& v) -> const ir::Type_instruction* {
+    return env.def_of(ir::Type_val{v});
+  };
+  const value_range::Site site{.guards = &value_range::guards_of(env, ctx), .at = at};
+  const auto r = value_range::range(val, def_of, ctx.symbols, ctx.ssa_dsts, &site);
+  return r && r->lo >= 0 && r->hi <= 1;
+}
+
+// Returns a byte `x` that is 0 or 1 times a constant `k` as `((x - 1) &
+// k) ^ k`. `x - 1` is 0xFF or 0, the AND keeps `k` or nothing, and the
+// XOR gives 0 or `k`. On `x` in A that is `SEC; SBC #1; AND #k; EOR #k`,
+// 7 bytes, and the shifts and adds of `two_term_multiply` and
+// `three_term_byte_multiply` park `x` in a slot and take more. The sums
+// and differences of powers of two up to 4, which are 3, 5, and 6, are
+// left to `two_term_multiply`, whose one or two `ASL`s cost no more.
+std::optional<framework::Instrs> boolean_byte_multiply(const ir::Var& x,
+                                                       const ir::Type_val& const_side,
+                                                       const ir::Type_val& dst,
+                                                       const PassContext& ctx) {
+  const ir::Type_const* c = int_const(const_side);
+  const auto* dst_var = std::get_if<ir::Var>(&dst);
+  if (c == nullptr || ctx.symbols == nullptr || dst_var == nullptr) {
+    return std::nullopt;
+  }
+  const Symbol* dst_sym = ctx.symbols->find(dst_var->name);
+  if (dst_sym == nullptr || strength_reduction::scalar_int_size(dst_sym->type) != 1) {
+    return std::nullopt;
+  }
+  const asdl::Int k = raw(*c) & 0xFF;
+  if (k == 0) {
+    return std::nullopt;
+  }
+  if (const auto terms = strength_reduction::two_power_terms(k); terms && terms->a <= 2) {
+    return std::nullopt;
+  }
+  const auto constant = [&](asdl::Int v) {
+    return ir::Type_val{ir::Constant{.const_ = bit_precise::with_value(*c, v)}};
+  };
+  framework::Instrs out;
+  const ir::Var less = temp(ctx, dst_var->name);
+  out.push_back(binary(ir::Subtract{}, x, constant(1), less));
+  const ir::Var masked = temp(ctx, dst_var->name);
+  out.push_back(binary(ir::BitwiseAnd{}, less, constant(k), masked));
+  out.push_back(binary(ir::BitwiseXor{}, masked, constant(k), dst));
+  return out;
+}
+
+std::optional<framework::Instrs> build_multiply(const ir::Binary& b, RuleEnv& env, std::size_t at,
+                                                const PassContext& ctx) {
   if (asdl::isa<ir::Constant>(b.src1) && asdl::isa<ir::Constant>(b.src2)) {
     return std::nullopt;
   }
@@ -253,6 +304,14 @@ std::optional<framework::Instrs> build_multiply(const ir::Binary& b, const PassC
       out.push_back(binary(ir::LeftShift{}, *var_side, shift_count(c->first), b.dst));
     }
     return out;
+  }
+  for (const auto& [var_side, const_side] : orders) {
+    const auto* x = std::get_if<ir::Var>(var_side);
+    if (x != nullptr && zero_or_one(*x, env, at, ctx)) {
+      if (auto rewrite = boolean_byte_multiply(*x, *const_side, b.dst, ctx)) {
+        return rewrite;
+      }
+    }
   }
   for (const auto& [var_side, const_side] : orders) {
     if (const auto* x = std::get_if<ir::Var>(var_side)) {
@@ -433,7 +492,7 @@ tac_ast::Function reduce_strength(tac_ast::Function fn, const PassContext& ctx) 
         std::optional<framework::Instrs> rep;
         switch (ir::kind(b->op)) {
           case BK::Multiply:
-            rep = build_multiply(*b, ctx);
+            rep = build_multiply(*b, env, i, ctx);
             break;
           case BK::Divide:
             rep = build_divide(*b, env, i, ctx);

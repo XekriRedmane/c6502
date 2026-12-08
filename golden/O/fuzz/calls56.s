@@ -26,16 +26,17 @@ __local_f0__2	EQU	$92
 __local_f0__3	EQU	$93
 __local_f0__4	EQU	$94
 __local_f0__5	EQU	$95
-__local_f0__pp	EQU	$96
-__local_f0__6	EQU	$97
-__local_f0__7	EQU	$98
-__local_f0__8	EQU	$99
-__local_f0__9	EQU	$9A
-__local_f0__ps	EQU	$9B
-__local_f0__10	EQU	$9C
+__local_f0__6	EQU	$96
+__local_f0__7	EQU	$97
+__local_f0__8	EQU	$98
+__local_f0__9	EQU	$99
+__local_f0__ps	EQU	$9A
+__local_f0__10	EQU	$9B
+__local_f0__pp	EQU	$9C
+__local_f0__11	EQU	$9D
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__pp_0,__zpabi_f0__pp_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p1_0,__zpabi_f0__p1_1 locals=__local_f0__0,__local_f0__l0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__pp,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__ps,__local_f0__10,__local_f0__11,__local_f0__12 indirect=false in_cycle=false param_regs=S,S,A,X,,,,,, nz=true
+; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__pp_0,__zpabi_f0__pp_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p1_0,__zpabi_f0__p1_1 locals=__local_f0__0,__local_f0__l0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__ps,__local_f0__10,__local_f0__pp,__local_f0__11 indirect=false in_cycle=false param_regs=S,S,A,X,,,,,, nz=true
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params= locals=__local_f2__compound_literal indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__mbox,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
@@ -413,17 +414,11 @@ f1:
    LDA   #$00
    ROL
    EOR   #$01
-   ORA   #$01
-   STA   $82
-   LDA   #$00
-   STA   $81
-   BPL   .sx_done@8
-   LDA   #$FF
-.sx_done@8:
-   STA   HARGS+10
-   STA   HARGS+11
-   STA   HARGS+12
    STA   $80
+   ORA   #$01
+   STA   HARGS+8
+   LDA   #$00
+   STA   HARGS+9
    LDA   $8B
    STA   HARGS
    LDA   $8A
@@ -442,14 +437,14 @@ f1:
    EOR   #$FF
    STA   HARGS+6
    STA   HARGS+7
-   LDA   $82
-   STA   HARGS+8
    LDA   #$00
-   STA   HARGS+9
-   LDA   $80
+   STA   HARGS+10
+   DEY
+   STY   HARGS+11
+   STY   HARGS+12
    STA   HARGS+13
    ASL
-   LDA   #$00
+   TYA
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+14
@@ -457,40 +452,40 @@ f1:
    JSR   sdivmod64
    LDA   HARGS+24
    STA   $C0
+   BMI   .sx_neg@7
+   LDA   #$00
+   BEQ   .sx_done@8
+.sx_neg@7:
+   LDA   #$FF
+.sx_done@8:
+   STA   $8C
+   LDA   $C0
    BMI   .sx_neg@9
    LDA   #$00
    BEQ   .sx_done@10
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   STA   $8C
-   LDA   $C0
-   BMI   .sx_neg@11
-   LDA   #$00
-   BEQ   .sx_done@12
-.sx_neg@11:
-   LDA   #$FF
-.sx_done@12:
    STA   $82
    STA   $81
    STA   $80
    LDA   g0+3
    CMP   $80
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   g0+2
    CMP   $81
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   g0+1
    CMP   $82
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   g0
    CMP   $C0
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   #$00
-   BEQ   .cmp_end@14
-.cmp_true@13:
+   BEQ   .cmp_end@12
+.cmp_true@11:
    LDA   #$01
-.cmp_end@14:
+.cmp_end@12:
    STA   $8A
    LDA   g0
    AND   #$07
@@ -498,13 +493,13 @@ f1:
    LDA   #$00
    STA   $8B
    CPX   #$00
-   BEQ   .shift_done@17
-.shift_loop@16:
+   BEQ   .shift_done@15
+.shift_loop@14:
    ASL   $8A
    ROL   $8B
    DEX
-   BNE   .shift_loop@16
-.shift_done@17:
+   BNE   .shift_loop@14
+.shift_done@15:
    LDA   #<f2
    STA   $88
    LDA   #>f2
@@ -520,12 +515,12 @@ f1:
    STA   $84
    LDA   g0+3
    STA   $83
-   BMI   .sx_neg@18
+   BMI   .sx_neg@16
    LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
+   BEQ   .sx_done@17
+.sx_neg@16:
    LDA   #$FF
-.sx_done@19:
+.sx_done@17:
    STA   $82
    STA   $81
    LDA   $8A
@@ -583,12 +578,12 @@ f1:
    LDA   $C0
    EOR   $80
    STA   $81
-   BMI   .sx_neg@20
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@21
-.sx_neg@20:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@21:
+.sx_done@19:
    STA   $80
    SEC
    LDA   SSP
@@ -644,15 +639,15 @@ f0:
    SUBROUTINE
 
    STA   __local_f0__pp
-   STX   __local_f0__6
+   STX   __local_f0__11
    PLA
    STA   __local_f0__ps
    PLA
    STA   __local_f0__10
    INC   __local_f0__ps
-   BNE   .pull@22
+   BNE   .pull@20
    INC   __local_f0__10
-.pull@22:
+.pull@20:
    LDA   #$FF
    EOR   g1
    STA   __local_f0__5
@@ -683,9 +678,9 @@ f0:
    SBC   g1+4
    LDA   #$00
    SBC   g1+5
-   BVC   .cmp_novf@23
+   BVC   .cmp_novf@21
    EOR   #$80
-.cmp_novf@23:
+.cmp_novf@21:
    ASL
    LDA   #$00
    ROL
@@ -715,7 +710,7 @@ f0:
    LDA   HARGS+11
    STA   __local_f0__7
    LDA   HARGS+12
-   STA   __local_f0__1
+   STA   __local_f0__6
    LDY   #$00
    LDA   (__local_f0__pp),Y
    STA   __local_f0__0
@@ -751,61 +746,54 @@ f0:
    LDA   __local_f0__l0
    SEC
    SBC   g1
-   STA   __local_f0__6
-   TYA
-   SBC   g1+1
-   STA   __local_f0__pp
-   TYA
-   SBC   g1+2
    STA   __local_f0__5
    TYA
-   SBC   g1+3
+   SBC   g1+1
    STA   __local_f0__4
    TYA
-   SBC   g1+4
+   SBC   g1+2
    STA   __local_f0__3
    TYA
-   SBC   g1+5
+   SBC   g1+3
    STA   __local_f0__2
+   TYA
+   SBC   g1+4
+   STA   __local_f0__1
+   TYA
+   SBC   g1+5
+   STA   __local_f0__l0
    LDA   __local_f0__9
    ORA   __local_f0__8
    ORA   __local_f0__7
-   ORA   __local_f0__1
-   BEQ   .lnot_true@24
+   ORA   __local_f0__6
+   BEQ   .lnot_true@22
    TYA
-   JMP   .lnot_end@25
-.lnot_true@24:
+   JMP   .lnot_end@23
+.lnot_true@22:
    LDA   #$01
-.lnot_end@25:
+.lnot_end@23:
    ORA   #$01
-   STA   __local_f0__1
-   TYA
-   BPL   .sx_done@27
-   LDA   #$FF
-.sx_done@27:
-   STA   HARGS+10
-   STA   HARGS+11
-   STA   HARGS+12
-   TAX
-   LDA   __local_f0__6
-   STA   HARGS
-   LDA   __local_f0__pp
-   STA   HARGS+1
+   STA   HARGS+8
+   STY   HARGS+9
    LDA   __local_f0__5
-   STA   HARGS+2
+   STA   HARGS
    LDA   __local_f0__4
-   STA   HARGS+3
+   STA   HARGS+1
    LDA   __local_f0__3
-   STA   HARGS+4
+   STA   HARGS+2
    LDA   __local_f0__2
+   STA   HARGS+3
+   LDA   __local_f0__1
+   STA   HARGS+4
+   LDA   __local_f0__l0
    STA   HARGS+5
    ASL
    TYA
    JSR   f0@run0
-   LDA   __local_f0__1
-   STA   HARGS+8
-   STY   HARGS+9
-   TXA
+   TYA
+   STA   HARGS+10
+   STY   HARGS+11
+   STY   HARGS+12
    STA   HARGS+13
    ASL
    TYA

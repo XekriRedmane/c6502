@@ -252,9 +252,6 @@ main:
    STA   g2
    LDA   #$00
    STA   g2+1
-   BPL   .sx_done@7
-   LDA   #$FF
-.sx_done@7:
    STA   g2+2
    STA   g2+3
    JSR   f6@run2
@@ -262,19 +259,14 @@ main:
    CMP   #$94
    LDA   ga4+1
    SBC   #$5B
-   BVC   .cmp_novf@8
+   BVC   .cmp_novf@6
    EOR   #$80
-.cmp_novf@8:
+.cmp_novf@6:
    ASL
    LDA   #$00
    ROL
    STA   gs5+1
-   BMI   .sx_neg@9
    LDA   #$00
-   BEQ   .sx_done@10
-.sx_neg@9:
-   LDA   #$FF
-.sx_done@10:
    STA   gs5+2
    LDX   #$04
 .main@rot@0:

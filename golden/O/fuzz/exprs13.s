@@ -222,23 +222,15 @@ check:
    EOR   #$80
 .cmp_novf@3:
    ASL
-   LDA   __local_check__6
-   SBC   #$00
-   LDA   #$00
-   SBC   #$00
-   BVC   .cmp_novf@4
-   EOR   #$80
-.cmp_novf@4:
-   ASL
    LDA   #$00
    ROL
-   STA   __local_check__0
+   EOR   #$01
+   CLC
+   SBC   __local_check__6
    LDA   #$00
-   BNE   .jcmp_skip@5
-   LDA   __local_check__0
+   ROL
    CMP   #$01
    BEQ   .if_end@7
-.jcmp_skip@5:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0

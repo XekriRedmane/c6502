@@ -27,17 +27,29 @@ __local_check__fail_1	EQU	$96
 __local_check__fail_0	EQU	$97
 __local_check__0	EQU	$98
 __local_check__1	EQU	$99
-__local_check__3	EQU	$9B
 __local_check__v1	EQU	$9D
 
 ; @zp-link-meta-begin
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v0_3,__zpabi_check__v1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v4_2,__zpabi_check__v4_3,__zpabi_check__v4_4,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2,__zpabi_check__v5_3 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__v1,__local_check__5 indirect=false in_cycle=false param_regs=,,,,Y,,,,,,,,,,,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
+; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false into=check
 ; item check section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=21
 ; @zp-link-meta-end
+
+check@run0:
+   SUBROUTINE
+
+   LDA   #$00
+   ROL
+   STA   HARGS
+   LDA   #$00
+   STA   HARGS+1
+   LDY   #$00
+   STY   HARGS+2
+   RTS
 
 main:
    SUBROUTINE
@@ -169,27 +181,8 @@ check:
    STA   __local_check__0
    LDA   __local_check__1
    CMP   __local_check__0
-   LDA   #$00
-   SBC   #$00
-   BVC   .cmp_novf@6
-   EOR   #$80
-.cmp_novf@6:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   STA   __local_check__3
-   LDA   #$00
-   BPL   .sx_done@8
-   TYA
-.sx_done@8:
-   LDX   __local_check__3
-   STX   HARGS
-   LDX   #$00
-   STX   HARGS+1
-   STA   HARGS+2
-   STA   HARGS+3
-   AND   #$0F
+   JSR   check@run0
+   STY   HARGS+3
    STA   HARGS+4
    LDA   __zpabi_check__v0_0
    STA   HARGS+8
@@ -199,7 +192,7 @@ check:
    STA   HARGS+10
    LDA   __zpabi_check__v0_3
    STA   HARGS+11
-   LDA   #$00
+   TYA
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
@@ -210,40 +203,40 @@ check:
    JSR   mul64
    LDA   HARGS+20
    AND   #$0F
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@6
    LDA   HARGS+19
    CMP   #$FF
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@6
    LDA   HARGS+18
    CMP   #$FF
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@6
    LDA   HARGS+17
    CMP   #$FF
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@6
    LDA   HARGS+16
    CMP   #$FF
    BEQ   .if_end@7
-.jcmp_skip@9:
+.jcmp_skip@6:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0
 .if_end@7:
    LDA   __zpabi_check__v4_4
    CMP   #$04
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@7
    LDA   __zpabi_check__v4_3
    CMP   #$23
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@7
    LDA   __zpabi_check__v4_2
    CMP   #$A7
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@7
    LDA   __zpabi_check__v4_1
    CMP   #$71
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@7
    LDA   __zpabi_check__v4_0
    CMP   #$1A
    BEQ   .if_end@8
-.jcmp_skip@10:
+.jcmp_skip@7:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
@@ -256,19 +249,8 @@ check:
    SBC   __zpabi_check__v2_2
    LDA   __zpabi_check__v0_3
    SBC   __zpabi_check__v2_3
-   LDA   #$00
-   ROL
-   STA   __local_check__0
-   LDA   #$00
-   BPL   .sx_done@12
-   LDA   #$FF
-.sx_done@12:
-   STA   HARGS+2
+   JSR   check@run0
    STA   HARGS+3
-   LDA   __local_check__0
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
    LDA   __zpabi_check__v0_0
    STA   HARGS+4
    LDA   __zpabi_check__v0_1

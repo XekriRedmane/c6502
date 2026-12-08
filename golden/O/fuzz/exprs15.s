@@ -268,14 +268,7 @@ check:
    ROL
    CMP   __local_check__1
    LDA   #$00
-   SBC   #$00
-   BVC   .cmp_novf@23
-   EOR   #$80
-.cmp_novf@23:
-   ASL
-   LDA   #$00
    ROL
-   EOR   #$01
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
@@ -305,12 +298,12 @@ check:
    SBC   __local_check__v0_0
    STA   __local_check__6
    LDA   __zpabi_check__v2
-   BMI   .sx_neg@24
+   BMI   .sx_neg@23
    LDA   #$00
-   BEQ   .sx_done@25
-.sx_neg@24:
+   BEQ   .sx_done@24
+.sx_neg@23:
    LDA   #$FF
-.sx_done@25:
+.sx_done@24:
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
@@ -348,9 +341,9 @@ check:
    CMP   __local_check__0
    LDA   __local_check__6
    SBC   #$00
-   BVC   .jcmp_novf@26
+   BVC   .jcmp_novf@25
    EOR   #$80
-.jcmp_novf@26:
+.jcmp_novf@25:
    BMI   .if_end@7
    LDA   __local_check__fail_0
    ORA   #$80

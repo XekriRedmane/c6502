@@ -65,7 +65,8 @@ __local_mix__2	EQU	$95
 ; item fin1@tail0 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f10 section=.text local=false zero=false
-; item f17 section=.text local=false zero=false
+; item f17 section=.text local=false zero=false into=f17@tail1
+; item f17@tail1 section=.text local=true zero=false
 ; item f17@run4 section=.text local=true zero=false into=fin0@run2
 ; item fin0@run2 section=.text local=true zero=false
 ; item f22 section=.text local=false zero=false
@@ -292,6 +293,10 @@ f17:
    LDA   #$00
    STA   HARGS+20
    LDY   #$00
+
+f17@tail1:
+   SUBROUTINE
+
    STY   HARGS+21
    STY   HARGS+22
    STA   HARGS+23
@@ -396,22 +401,14 @@ f22:
    SBC   __local_f22__0
    LDA   #$00
    ROL
-   STA   __local_f22__0
-   LDA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
-   STA   HARGS+23
-   LDA   __local_f22__0
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   RTS
+   DEY
+   STY   HARGS+18
+   STY   HARGS+19
+   STY   HARGS+20
+   JMP   f17@tail1
 
 main:
    SUBROUTINE

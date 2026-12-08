@@ -10,8 +10,8 @@ __zpabi_mix__v_0	EQU	$80
 __zpabi_mix__v_1	EQU	$81
 __zpabi_mix__v_2	EQU	$82
 __zpabi_mix__v_3	EQU	$83
+__local_f9__0	EQU	$84
 __local_f9__1	EQU	$85
-__local_main__1	EQU	$85
 __local_mix__2	EQU	$92
 
 ; @zp-link-meta-begin
@@ -49,7 +49,7 @@ __local_mix__2	EQU	$92
 ; zp gp7 size=2 at=auto def=true init=<g3,>g3 weight=45
 ; zp g3 size=1 at=auto def=true init=$FF weight=7
 ; zp gp8 size=2 at=auto def=true init=<g2,>g2 weight=9
-; runtime hargs_size=32 hargs_need=5
+; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
 fin0:
@@ -168,32 +168,23 @@ f9:
 .lnot_true@0:
    LDA   #$01
 .lnot_end@1:
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   LDA   #$00
-   STA   __zpabi_mix__v_1
-   JSR   mix
+   JSR   fin0@run0
    LDY   #$00
    LDA   (gp7),Y
-   STA   __zpabi_mix__v_0
+   STA   __local_f9__0
    SEC
    LDA   #$00
-   SBC   __zpabi_mix__v_0
+   SBC   __local_f9__0
    STA   __local_f9__1
    LDA   #$00
    SBC   #$00
-   STA   __zpabi_mix__v_0
+   STA   __local_f9__0
    LDA   #$02
    CLC
    ADC   __local_f9__1
    STA   __local_f9__1
    LDA   #$00
-   ADC   __zpabi_mix__v_0
+   ADC   __local_f9__0
    ORA   __local_f9__1
    BEQ   .if_end@2
    ASL   z4
@@ -227,40 +218,7 @@ main:
    ASL
    ASL
    ASL
-   STA   __local_main__1
    STA   (gp7),Y
-   LDA   g2
-   AND   __local_main__1
-   AND   #$07
-   BEQ   .switch@4_break
-   CMP   #$04
-   BEQ   .switch@4_break
-   LDA   (gp7),Y
-   CMP   ga5+1
-   BNE   .cmp_true@4
-   LDA   #$00
-   BEQ   .cmp_end@5
-.cmp_true@4:
-   LDA   #$01
-.cmp_end@5:
-   AND   #$07
-   CMP   #$05
-   BNE   .switch@8_break
-   LDA   gs6+9
-   STA   HARGS
-   LDA   g3
-   STA   HARGS+1
-   JSR   mul8
-   LDA   HARGS+2
-   STA   gs6+9
-   LDA   gs6+1
-   ORA   #$81
-   STA   gs6+1
-   STA   g1
-   LDA   gs6+2
-   STA   g1+1
-.switch@8_break:
-.switch@4_break:
    LDA   gs6+1
    ASL
    LDA   gs6+2
@@ -288,8 +246,7 @@ main:
    ROL
    STA   gs6+8
    LDX   #$80
-   LDY   #$00
-   BEQ   .loop@14_continue
+   JMP   .loop@14_continue
 .main@rot@0:
    TXA
    LSR

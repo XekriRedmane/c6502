@@ -417,11 +417,11 @@ f0:
    ORA   g0+5
    BEQ   .and_false@5
    LDA   #$01
-   STA   $8F
+   STA   $8A
    BNE   .vthread@0
 .and_false@5:
    LDA   #$00
-   STA   $8F
+   STA   $8A
    LDA   #$01
 .vthread@0:
    LDY   #$15
@@ -437,7 +437,7 @@ f0:
    SBC   (FP),Y
    LDA   #$00
    ROL
-   STA   $8E
+   STA   __zpabi_f2__p1
    LDA   g1
    CMP   g1
    LDA   g1+1
@@ -448,27 +448,13 @@ f0:
    SBC   g1+3
    LDA   #$00
    ROL
-   STA   $8D
-   LDA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
-.sx_done@11:
-   STA   $8C
-   STA   $8B
-   STA   $8A
-   STA   $89
-   LDA   $8D
    STA   __zpabi_f2__p2_0
    LDA   #$00
    STA   __zpabi_f2__p2_1
-   LDA   $8C
-   STA   __zpabi_f2__p2_2
-   LDA   $8B
-   STA   __zpabi_f2__p2_3
-   LDA   $8A
-   STA   __zpabi_f2__p2_4
-   LDA   $89
-   AND   #$0F
+   LDY   #$00
+   STY   __zpabi_f2__p2_2
+   STY   __zpabi_f2__p2_3
+   STY   __zpabi_f2__p2_4
    STA   __zpabi_f2__p2_5
    LDA   g0
    STA   $89
@@ -478,10 +464,8 @@ f0:
    LDY   #$19
    EOR   (FP),Y
    STA   __zpabi_f2__py
-   LDA   $8F
+   LDA   $8A
    STA   __zpabi_f2__p0
-   LDA   $8E
-   STA   __zpabi_f2__p1
    LDA   $89
    JSR   f2
    LDA   #$00
@@ -579,12 +563,12 @@ f0:
    STA   $8E
    LDA   HARGS+5
    STA   $8D
-   BMI   .sx_neg@12
+   BMI   .sx_neg@10
    LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
+   BEQ   .sx_done@11
+.sx_neg@10:
    LDA   #$FF
-.sx_done@13:
+.sx_done@11:
    STA   $8C
    STA   $8B
    STA   $8A
@@ -612,16 +596,13 @@ f0:
    LDA   $C2
    CLC
    ADC   #$03
-   STA   $C1
-   LDA   #$00
-   ADC   #$00
    JMP   .if_end@11
 .if_else@12:
    LDA   $C2
    EOR   #$05
+.if_end@11:
    STA   $C1
    LDA   #$00
-.if_end@11:
    STA   $C0
    SEC
    LDA   SSP
@@ -855,12 +836,12 @@ main:
    INY
    LDA   (FP),Y
    STA   $82
-   BMI   .sx_neg@14
+   BMI   .sx_neg@12
    LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
+   BEQ   .sx_done@13
+.sx_neg@12:
    LDA   #$FF
-.sx_done@15:
+.sx_done@13:
    STA   $81
    STA   $80
    LDA   $84

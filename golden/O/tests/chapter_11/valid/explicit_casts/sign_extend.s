@@ -10,7 +10,6 @@ __zpabi_sign_extend__expected_4	EQU	$84
 __zpabi_sign_extend__expected_5	EQU	$85
 __zpabi_sign_extend__expected_6	EQU	$86
 __zpabi_sign_extend__expected_7	EQU	$87
-__local_sign_extend__0	EQU	$90
 __local_sign_extend__i_0	EQU	$97
 
 ; @zp-link-meta-begin
@@ -58,21 +57,16 @@ sign_extend:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   STA   __local_sign_extend__0
-   LDA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
-   STA   HARGS+23
-   LDA   __local_sign_extend__0
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
+   LDY   #$00
+   STY   HARGS+18
+   STY   HARGS+19
+   STY   HARGS+20
+   STY   HARGS+21
+   STY   HARGS+22
+   STA   HARGS+23
    RTS
 
 main:

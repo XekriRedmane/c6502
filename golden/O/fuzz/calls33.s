@@ -58,7 +58,8 @@ __local_rec__4	EQU	$9D
 ; item rec section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f2@run0 section=.text local=true zero=false
-; item f1 section=.text local=false zero=false
+; item f1 section=.text local=false zero=false into=f1@tail0
+; item f1@tail0 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item g2 section=.data local=false zero=false
@@ -339,13 +340,9 @@ f1:
    ROL
    STA   __local_f1__l0_0
    LDA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
+   STA   __local_f1__l0_1
    STA   __local_f1__l0_2
    STA   __local_f1__l0_3
-   LDA   #$00
-   STA   __local_f1__l0_1
    LDY   #$00
    BEQ   .loop@0_start
 .f1@rot@0:
@@ -378,20 +375,20 @@ f1:
    LDA   #$00
    STA   __zpabi_f2__p2_1
    CPX   #$00
-   BEQ   .shift_done@7
-.shift_loop@6:
+   BEQ   .shift_done@5
+.shift_loop@4:
    ASL   __local_f1__ps_1
    ROL   __zpabi_f2__p2_1
    DEX
-   BNE   .shift_loop@6
-.shift_done@7:
+   BNE   .shift_loop@4
+.shift_done@5:
    LDA   __zpabi_f2__p2_1
-   BMI   .sx_neg@8
+   BMI   .sx_neg@6
    LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
+   BEQ   .sx_done@7
+.sx_neg@6:
    LDA   #$FF
-.sx_done@9:
+.sx_done@7:
    STA   __zpabi_f2__p2_2
    STA   __zpabi_f2__p2_3
    LDA   g1
@@ -441,12 +438,12 @@ f1:
    STA   __zpabi_f2__p2_1
    STX   __local_f1__ps_1
    TXA
-   BMI   .sx_neg@10
+   BMI   .sx_neg@8
    LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
+   BEQ   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
-.sx_done@11:
+.sx_done@9:
    STA   __local_f1__q
    STA   __local_f1__0
    LDA   __local_f1__l0_0
@@ -476,28 +473,13 @@ f1:
    SBC   HARGS+8
    LDA   #$00
    ROL
-   STA   __local_f1__ps_1
-   LDA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
-   STA   __local_f1__q
    STA   __local_f1__0
    JSR   inline_str_ret
-   LDA   __local_f1__ps_1
-   STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   LDA   __local_f1__q
-   STA   HARGS+10
    LDA   __local_f1__0
-   STA   HARGS+11
-   RTS
 
-f0:
+f1@tail0:
    SUBROUTINE
 
-   LDA   #$FF
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
@@ -505,6 +487,12 @@ f0:
    STY   HARGS+10
    STA   HARGS+11
    RTS
+
+f0:
+   SUBROUTINE
+
+   LDA   #$FF
+   JMP   f1@tail0
 
 main:
    SUBROUTINE

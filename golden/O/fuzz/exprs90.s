@@ -129,33 +129,21 @@ check:
    STA   __local_check__fail_1
 .if_end@1:
    LDA   __zpabi_check__v5
-   BEQ   .lnot_true@2
-   LDA   #$00
-   BEQ   .lnot_end@3
-.lnot_true@2:
-   LDA   #$01
-.lnot_end@3:
-   STA   __local_check__0
-   LDA   #$00
-   BNE   .jcmp_skip@4
-   LDA   __local_check__0
-   CMP   #$01
    BEQ   .if_end@2
-.jcmp_skip@4:
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
 .if_end@2:
    LDA   __zpabi_check__v3_3
    CMP   #$80
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@4
    LDA   __zpabi_check__v3_2
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@4
    LDA   __zpabi_check__v3_1
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@4
    LDA   __zpabi_check__v3_0
    BEQ   .if_end@3
-.jcmp_skip@5:
+.jcmp_skip@4:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0
@@ -182,9 +170,9 @@ check:
    SBC   __zpabi_check__v3_2
    LDA   #$00
    SBC   __zpabi_check__v3_3
-   BVC   .jcmp_novf@6
+   BVC   .jcmp_novf@5
    EOR   #$80
-.jcmp_novf@6:
+.jcmp_novf@5:
    BPL   .if_end@4
    LDA   __local_check__fail_0
    ORA   #$10
@@ -192,14 +180,14 @@ check:
 .if_end@4:
    LDA   __zpabi_check__v1_3
    CMP   #$80
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __zpabi_check__v1_2
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __zpabi_check__v1_1
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __zpabi_check__v1_0
    BEQ   .vthread@0
-.jcmp_skip@7:
+.jcmp_skip@6:
    LDA   __local_check__fail_0
    ORA   #$20
    STA   __local_check__fail_0
@@ -255,12 +243,12 @@ check:
    SEC
    SBC   #$02
    STA   __local_check__1
-   BMI   .sx_neg@8
+   BMI   .sx_neg@7
    LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
+   BEQ   .sx_done@8
+.sx_neg@7:
    LDA   #$FF
-.sx_done@9:
+.sx_done@8:
    STA   __local_check__0
    LDA   __local_check__7
    CMP   HARGS+8
@@ -270,32 +258,27 @@ check:
    SBC   __local_check__1
    LDA   __local_check__4
    SBC   __local_check__0
-   BVC   .cmp_novf@10
+   BVC   .cmp_novf@9
    EOR   #$80
-.cmp_novf@10:
+.cmp_novf@9:
    ASL
    LDA   #$00
    ROL
    EOR   #$01
    EOR   #$01
-   STA   __local_check__1
-   LDA   #$00
-   BNE   .jcmp_skip@11
-   LDA   __local_check__1
    CMP   #$01
    BEQ   .if_end@6
-.jcmp_skip@11:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@6:
    LDA   __local_check__v0_1
    CMP   #$FF
-   BNE   .jcmp_skip@12
+   BNE   .jcmp_skip@10
    LDA   __local_check__v0_0
    CMP   #$FF
    BEQ   .if_end@7
-.jcmp_skip@12:
+.jcmp_skip@10:
    LDA   __local_check__fail_0
    ORA   #$80
    STA   __local_check__fail_0

@@ -250,24 +250,12 @@ check:
 .if_end@6:
    LDA   v2
    EOR   #$98
-   STA   __local_check__r_0
+   STA   __local_check__1
    LDA   v0
    ORA   v0
-   STA   __local_check__r_2
+   STA   __local_check__r_0
    LDA   v0+1
    ORA   v0+1
-   STA   __local_check__r_3
-   LDA   v2+1
-   CMP   __local_check__r_3
-   BNE   .cmp_true@13
-   LDA   __local_check__r_0
-   CMP   __local_check__r_2
-   BNE   .cmp_true@13
-   TYA
-   JMP   .cmp_end@14
-.cmp_true@13:
-   LDA   #$01
-.cmp_end@14:
    STA   __local_check__r_1
    LDA   v2+1
    BNE   .or_true@7
@@ -278,30 +266,24 @@ check:
    ORA   v0+1
    BNE   .or_true@7
    LDA   #$00
-   STA   __local_check__r_2
-   BEQ   .vthread@0
+   BEQ   .or_end@8
 .or_true@7:
    LDA   #$01
+.or_end@8:
    STA   __local_check__r_2
+   LDA   v2+1
+   CMP   __local_check__r_1
+   BNE   .cmp_true@13
+   LDA   __local_check__1
+   CMP   __local_check__r_0
+   BNE   .cmp_true@13
    TYA
-   BNE   .thread@0
-.vthread@0:
-   LDA   __local_check__r_1
-   CMP   __local_check__r_2
-   BEQ   .cmp_true@16
-.thread@0:
-   TYA
-   JMP   .cmp_end@17
-.cmp_true@16:
+   JMP   .cmp_end@14
+.cmp_true@13:
    LDA   #$01
-.cmp_end@17:
-   STA   __local_check__r_3
-   TYA
-   BNE   .jcmp_skip@19
-   LDA   __local_check__r_3
-   CMP   #$01
+.cmp_end@14:
+   CMP   __local_check__r_2
    BEQ   .if_end@9
-.jcmp_skip@19:
    LDA   __local_check__fail_0
    ORA   #$80
    STA   __local_check__fail_0

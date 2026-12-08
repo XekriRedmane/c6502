@@ -11,11 +11,12 @@
     GATE_GLINT glimmers at the gate, and BANNER_GATE waves a banner
     across the picture and holds the step open until it has crossed.
 
-    U1.INTRO, u1intro.asm: STRIP_PTRS, BIRD_PTRS, BANNER_PTRS,
-    STRIP_SEQ, STRIP_DRAW, STRIP_SRC_RESET, STRIP_CASCADE, SPARKLE,
-    STRIP_ON_BEAT, SKY_WIPE, WIPE_STEP, CURTAIN_DROP, BIRD_FLY,
-    GATE_GLINT, FLAG_CLEAR, BIRD_RESET, BANNER_ROWS0, BANNER_ROWS1,
-    BANNER_SCROLL, and BANNER_GATE.
+    U1.INTRO, u1intro.asm: STRIP_DRAW, STRIP_SRC_RESET, STRIP_CASCADE,
+    SPARKLE, STRIP_ON_BEAT, SKY_WIPE, WIPE_STEP, CURTAIN_DROP,
+    BIRD_FLY, GATE_GLINT, FLAG_CLEAR, BIRD_RESET, BANNER_ROWS0,
+    BANNER_ROWS1, BANNER_SCROLL, and BANNER_GATE. The tables STRIP_PTRS,
+    BIRD_PTRS, BANNER_PTRS, and STRIP_SEQ are in INTRO_TABLES
+    (intro_show.c), page $09 of the original, which the score reads.
 
     Departures from the original:
 
@@ -26,9 +27,11 @@
     - The stream pointers and the loop limits that the original stores
       into its own instructions are variables. STRIP_DRAW's stream
       pointer, which carries from one call to the next, is strip_src.
-    - STRIP_PTRS isn't kept, since the horse's frames are ART_STRIPS's
-      rows, $1C bytes apart. BANNER_PTRS isn't kept either, since
-      BANNER_ROWS0 and BANNER_ROWS1 are the two frames of BANNER_ROWS.
+    - strip_on_beat finds the horse's frames as ART_STRIPS's rows, $1C
+      bytes apart, and doesn't read STRIP_PTRS. BANNER_ROWS0 and
+      BANNER_ROWS1 are the two frames of BANNER_ROWS, so banner_scroll
+      doesn't read BANNER_PTRS, which holds the original's addresses
+      of them.
     - SPARKLE draws the two gate panels with two copies of one loop,
       which here is draw_gate_panel, and calls anim_run_without_sparkle
       where the original calls ANIM_RUN (intro_show.c).
@@ -38,19 +41,6 @@
       one read.
 */
 #include "intro.h"
-
-/* The order of the horse's frames. $FF ends the list, and the next
- * frame is the first again. */
-static const uint8_t STRIP_SEQ[24] = {
-    0x00, 0x01, 0x00, 0x01, 0x02, 0x01, 0x00, 0x01,
-    0x02, 0x03, 0x04, 0x03, 0x04, 0x03, 0x02, 0x01,
-    0x00, 0x05, 0x06, 0x05, 0x06, 0x05, 0x06, 0xFF,
-};
-
-/* The bird's frames in ART_BIRD. Only the first two are ever drawn. */
-static const uint8_t *const BIRD_PTRS[5] = {
-    ART_BIRD + 0x00, ART_BIRD + 0x50, ART_BIRD + 0x28, ART_BIRD + 0x3C, ART_BIRD + 0x50,
-};
 
 /* The banner's two frames, 13 lines of 3 columns, which BANNER_SCROLL
  * draws on alternate frames. */
@@ -198,7 +188,7 @@ void strip_on_beat(void) {
      * the sum. */
     if (!(ZP_RAND[0] & 0x80))
         return;
-    uint8_t frame = STRIP_SEQ[anim.strip_idx];
+    uint8_t frame = INTRO_TABLES.strip_seq[anim.strip_idx];
     if (frame == 0xFF) {
         frame = 0;
         anim.strip_idx = 0;
@@ -287,7 +277,7 @@ void bird_fly(void) {
         return;
     if (anim.step != STEP_FINALE)
         return;
-    const uint8_t *src = BIRD_PTRS[anim.bird_phase];
+    const uint8_t *src = INTRO_TABLES.bird_ptrs[anim.bird_phase];
     uint8_t line = anim.bird_line;
     for (uint8_t i = 0; i < 5; i++, line++) {
         uint8_t *screen = HGR_LINE[line];

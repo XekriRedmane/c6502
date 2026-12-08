@@ -1697,6 +1697,52 @@ PullStatus read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<PullStatus>) {
   return read_body_PullStatus(r);
 }
 
+void write(::c6502::asdl::Writer& w, const SetInterruptDisable&) {
+  w.write_name("SetInterruptDisable");
+}
+
+static SetInterruptDisable read_body_SetInterruptDisable(::c6502::asdl::Reader& r) {
+  (void)r;
+  return SetInterruptDisable{};
+}
+
+void repr(std::string& out, const SetInterruptDisable&) {
+  out += "SetInterruptDisable(";
+  out += ")";
+}
+
+void pretty(std::string& out, const SetInterruptDisable&, int) {
+  out += "SetInterruptDisable()";
+}
+
+SetInterruptDisable read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<SetInterruptDisable>) {
+  r.expect_name("SetInterruptDisable");
+  return read_body_SetInterruptDisable(r);
+}
+
+void write(::c6502::asdl::Writer& w, const ClearInterruptDisable&) {
+  w.write_name("ClearInterruptDisable");
+}
+
+static ClearInterruptDisable read_body_ClearInterruptDisable(::c6502::asdl::Reader& r) {
+  (void)r;
+  return ClearInterruptDisable{};
+}
+
+void repr(std::string& out, const ClearInterruptDisable&) {
+  out += "ClearInterruptDisable(";
+  out += ")";
+}
+
+void pretty(std::string& out, const ClearInterruptDisable&, int) {
+  out += "ClearInterruptDisable()";
+}
+
+ClearInterruptDisable read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<ClearInterruptDisable>) {
+  r.expect_name("ClearInterruptDisable");
+  return read_body_ClearInterruptDisable(r);
+}
+
 void write(::c6502::asdl::Writer& w, const Xor& v) {
   w.write_name("Xor");
   w.open();
@@ -2530,6 +2576,12 @@ void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
     case 33:
       write(w, *std::get_if<33>(&v));
       return;
+    case 34:
+      write(w, *std::get_if<34>(&v));
+      return;
+    case 35:
+      write(w, *std::get_if<35>(&v));
+      return;
   }
 }
 
@@ -2637,6 +2689,12 @@ void repr(std::string& out, const Type_instruction& v) {
     case 33:
       repr(out, *std::get_if<33>(&v));
       return;
+    case 34:
+      repr(out, *std::get_if<34>(&v));
+      return;
+    case 35:
+      repr(out, *std::get_if<35>(&v));
+      return;
   }
 }
 
@@ -2743,6 +2801,12 @@ void pretty(std::string& out, const Type_instruction& v, int depth) {
       return;
     case 33:
       pretty(out, *std::get_if<33>(&v), depth);
+      return;
+    case 34:
+      pretty(out, *std::get_if<34>(&v), depth);
+      return;
+    case 35:
+      pretty(out, *std::get_if<35>(&v), depth);
       return;
   }
 }
@@ -2876,8 +2940,16 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
       }
       break;
     case 19:
+      if (name == "SetInterruptDisable") {
+        return read_body_SetInterruptDisable(r);
+      }
       if (name == "ArithmeticShiftLeft") {
         return read_body_ArithmeticShiftLeft(r);
+      }
+      break;
+    case 21:
+      if (name == "ClearInterruptDisable") {
+        return read_body_ClearInterruptDisable(r);
       }
       break;
   }

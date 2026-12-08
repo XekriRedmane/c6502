@@ -62,8 +62,17 @@ doesn't show.
   that clobbers A, Y, the flags, and memory. Nothing may come between
   its `SED` and `CLD`.
 - Every pass that walks the call graph takes its edges from
-  call_edges.h (`graph_calls`), so a call that abandons its caller is
-  left out everywhere alike.
+  call_edges.h (`graph_call`, `graph_calls`), so a call that abandons
+  its caller, and a call of a status builtin, are left out everywhere
+  alike.
+- A `Call` of a status builtin (`__c6502_sei`, `__c6502_cli`,
+  `__c6502_php`, `__c6502_plp`) is one instruction, which `asm_to_asm2`
+  writes in its place. A pass that counts the bytes on the hardware
+  stack counts `__c6502_php` as a push and `__c6502_plp` as a pull
+  (`builtin_functions::status_stack_change`), as `park_slot` and
+  `kept_case` in jump_table.cpp do. A pass that turns a call into a
+  `JMP` leaves these calls alone, since the instruction has no
+  `RTS` to return through.
 - Every pass that keeps a value in X or Y across a call asks
   `asm_liveness.call_preserves`.
 - A pass that follows what Y holds counts an operand lowered with an

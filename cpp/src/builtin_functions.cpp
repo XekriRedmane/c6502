@@ -10,8 +10,9 @@ with a program's own names.
 Three builtins work with packed BCD in the 6502's decimal mode
 (docs/builtins.md), `__c6502_reset_stack()` marks a function that
 starts the program over (docs/builtins.md, "Restarting at a function"),
-and the rest are C23's bit and byte utilities, which <stdbit.h> names
-(docs/stdbit.md).
+four compile to SEI, CLI, PHP, and PLP (docs/builtins.md, "Interrupts
+and the status register"), and the rest are C23's bit and byte
+utilities, which <stdbit.h> names (docs/stdbit.md).
 
   `__c6502_bcd_add(a, b)` is `a + b` in packed BCD.
   `__c6502_bcd_sub(a, b)` is `a - b` in packed BCD.
@@ -98,13 +99,24 @@ std::optional<int> builtin_arity(std::string_view name) {
   if (name == kBinToBcd || find_stdbit_builtin(name) != nullptr) {
     return 1;
   }
-  if (name == kResetStack) {
+  if (name == kResetStack || is_status_builtin(name)) {
     return 0;
   }
   return std::nullopt;
 }
 
 bool is_builtin(std::string_view name) { return builtin_arity(name).has_value(); }
+
+bool is_status_builtin(std::string_view name) {
+  return name == kSei || name == kCli || name == kPhp || name == kPlp;
+}
+
+int status_stack_change(std::string_view name) {
+  if (name == kPhp) {
+    return 1;
+  }
+  return name == kPlp ? -1 : 0;
+}
 
 ByteResult adc_byte(int a, int b, int carry) {
   int nibble0 = (b & 0xF) + (a & 0xF) + carry;

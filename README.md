@@ -317,8 +317,10 @@ compiles to a count down in X or Y.
   at startup.
 - [docs/builtins.md](docs/builtins.md) describes the packed BCD
   builtins, which add and subtract with the 6502's decimal mode and
-  convert a 16-bit value for printing, and `__c6502_reset_stack()`,
-  which restarts the program at a function from any depth of calls.
+  convert a 16-bit value for printing, `__c6502_reset_stack()`,
+  which restarts the program at a function from any depth of calls,
+  and the builtins that mask interrupts and save and restore the
+  status register with `SEI`, `CLI`, `PHP`, and `PLP`.
 - [docs/stdbit.md](docs/stdbit.md) describes C23's `<stdbit.h>` and
   the loops its functions compile to.
 

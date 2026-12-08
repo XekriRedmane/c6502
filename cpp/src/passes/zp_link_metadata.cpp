@@ -194,10 +194,7 @@ LinkMetadata build_metadata(const tac_ast::Program& prog, const Abi& abi,
     for (const auto& instr : fn->instructions) {
       if (asdl::isa<tac::IndirectCall>(instr)) {
         indirect.insert(fn->name);
-      } else if (const auto* call = asdl::as<tac::FunctionCall>(instr)) {
-        if (abandons_caller(instr)) {
-          continue;
-        }
+      } else if (const auto* call = graph_call(instr)) {
         callgraph[fn->name].insert(call->name);
         const auto [it, fresh] = saved.try_emplace({fn->name, call->name}, true);
         it->second = it->second && call->hw_stack_save;

@@ -10,8 +10,10 @@ one of them, and can't use one as a value, such as by taking its
 address.
 
 Three of the builtins this document describes work with packed BCD in
-the 6502's decimal mode, and the fourth makes a function into a place
-that the program restarts at, from any depth of calls. The functions
+the 6502's decimal mode, the fourth makes a function into a place
+that the program restarts at, from any depth of calls, and the last
+four are the 6502's instructions for masking interrupts and for
+saving and restoring the status register. The functions
 of C23's `<stdbit.h>` are builtins too, named `__c6502_stdc_...`, and
 [stdbit.md](stdbit.md) describes them.
 
@@ -21,10 +23,13 @@ of C23's `<stdbit.h>` are builtins too, named `__c6502_stdc_...`, and
 | `__c6502_bcd_sub(a, b)` | `a - b` in packed BCD |
 | `__c6502_bin_to_bcd(x)` | the 16-bit `x` as five packed BCD digits |
 | `__c6502_reset_stack()` | nothing, and empties both stacks at its function's entry |
+| `__c6502_sei()`, `__c6502_cli()` | nothing, and masks (`SEI`) or unmasks (`CLI`) interrupts |
+| `__c6502_php()`, `__c6502_plp()` | nothing, and pushes (`PHP`) or pulls (`PLP`) the status register |
 
 The first two are described up to "Limits", the third under
-"Converting a number to packed BCD", and the fourth under "Restarting
-at a function".
+"Converting a number to packed BCD", the fourth under "Restarting
+at a function", and the last four under "Interrupts and the status
+register".
 
 ## Packed BCD
 
@@ -526,8 +531,8 @@ the compiled code reads.
   call can run (see "The decimal flag"). A restart from an interrupt handler leaves
   interrupts masked, as the 6502 masked them on taking the interrupt,
   since the `RTI` that would unmask them never runs. A program that
-  restarts from a handler has to unmask interrupts itself, such as by
-  calling an assembly routine that runs `CLI`.
+  restarts from a handler has to unmask interrupts itself, with
+  `__c6502_cli()` (see "Interrupts and the status register").
 - A and Y hold whatever they held at the call, and A holds `__ssp_init`'s
   high byte when the reset sets SSP. Compiled code reads no register
   at a function's entry other than its parameters, and the function
@@ -556,3 +561,133 @@ and with `C6502_CHECK_IR=1` a check rejects a reset anywhere else.
 The TAC interpreter drops every frame of the call when the function
 is entered and runs it as the only frame, so a program that restarts
 many times doesn't reach the interpreter's depth limit.
+
+## Interrupts and the status register
+
+Four builtins each compile to the one 6502 instruction of their name.
+None takes an argument or gives a value.
+
+| Builtin | Instruction | Bytes | Cycles |
+|---|---|---|---|
+| `__c6502_sei()` | `SEI`, which masks interrupts | 1 | 2 |
+| `__c6502_cli()` | `CLI`, which unmasks them | 1 | 2 |
+| `__c6502_php()` | `PHP`, which pushes the status register on the hardware stack | 1 | 3 |
+| `__c6502_plp()` | `PLP`, which pulls it back | 1 | 4 |
+
+A program masks interrupts around code that an interrupt handler
+mustn't run in the middle of, such as an update of a counter the
+handler also changes, or a loop whose timing makes a sound.
+
+```c
+#include <stdint.h>
+
+/* The vertical-blank handler decrements it. */
+volatile uint8_t ticks;
+
+/* Returns the ticks counted since the last call, and starts over. */
+uint8_t take_ticks(void) {
+    __c6502_sei();
+    uint8_t n = ticks;
+    ticks = 0;
+    __c6502_cli();
+    return n;
+}
+```
+
+`__c6502_cli()` at the end unmasks interrupts whether or not they were
+masked when the function was called. A function that may be called
+with interrupts already masked saves the status register first, and
+puts it back at the end, so it leaves the interrupt disable flag as it
+found it.
+
+```c
+void play_tone(uint8_t pitch) {
+    __c6502_php();
+    __c6502_sei();
+    tone(pitch);
+    __c6502_plp();
+}
+```
+
+With `-O`, `play_tone` stores `pitch` before the `PHP` and loads it
+into A again for the call, since the compiler takes each builtin to
+change A (see below).
+
+### What the compiler keeps in place
+
+The compiler takes each of the four builtins to read and write every
+object that a call of an unknown function could, so it moves no load
+or store of such an object from one side of the builtin to the other,
+and it doesn't reuse a value loaded before the builtin after it, even
+from an object that isn't `volatile`. The `__c6502_sei()` and the
+`__c6502_cli()` around a piece of code therefore mask interrupts for
+exactly that code. A local whose address the function never takes is
+one that no interrupt handler can reach, and the compiler may keep its
+value in a register across a builtin.
+
+The compiler also takes each builtin to change A, as a call does, so a
+value that's in A before one and needed after it is kept in X, Y, or
+memory over it. None of the four instructions changes A, so this costs
+a store and a load that the instruction itself doesn't need. X and Y
+keep their values.
+
+`PLP` sets every flag from the byte it pulls, so after
+`__c6502_plp()` no flag holds what the code before it set. Compiled
+code reads no flag across a builtin, and it runs correctly only with
+the decimal flag clear, which it is at every `__c6502_php()` (see
+"The decimal flag"), so the decimal flag that `PLP` puts back is clear
+too.
+
+### Pairing PHP with PLP
+
+`PHP` and `PLP` move the hardware stack, which also holds the return
+addresses that `JSR` pushes and `RTS` pulls. So a function's
+`__c6502_php()` calls are pulled by `__c6502_plp()` calls in the same
+function, and the compiler checks that each path through the function
+pairs them.
+
+- Each path into a statement has pushed the same number of bytes with
+  `__c6502_php()` and not yet pulled them, so that the code after it
+  finds its own bytes on the stack whichever way it came.
+- No path reaches a `__c6502_plp()` with no byte pushed.
+- Each path reaches a `return`, or the end of the function's body,
+  with every byte pulled. The `RTS` would otherwise pull a pushed
+  status register as part of its return address.
+- A path that ends in a call of a `[[noreturn]]` function may leave
+  bytes pushed, since nothing returns through them.
+
+A loop is one statement, so a loop whose body pushes more than it
+pulls is an error. A pair nested inside another pair is fine, and so
+is a pair in a loop.
+
+The compiler's own uses of the hardware stack take a pushed status
+register into account. A byte it keeps on the stack with `PHA` and
+`PLA` across some code, in place of a byte of zero page, is never
+kept across an unpaired `PHP` or `PLP`.
+
+### What the compiler rejects
+
+| Mistake | Why it's an error |
+|---|---|
+| A call with arguments | There's nothing to pass. |
+| A use of the call's value | There's no value. |
+| A path that returns, or reaches the end of the body, with a byte that `__c6502_php()` pushed | The `RTS` would pull it as part of its return address. |
+| A path that reaches `__c6502_plp()` with nothing pushed | `PLP` would pull a byte of the caller's return address into the status register. |
+| Two paths that meet having pushed different numbers of bytes | The code after them couldn't know where its return address is. |
+| A declaration of one of the names | The name is the implementation's, as with the other builtins. |
+
+The compiler checks the pairing in both pipelines, and each of its
+errors names the function.
+
+### Limits
+
+C has no interrupt handler, so these builtins don't make one. A
+handler written in C is a function that an assembly routine calls,
+and the assembly routine starts with `CLD` and ends in `RTI` (see
+"Interrupts" under "The decimal flag"). A program that restarts at a
+function from an interrupt handler (see "Restarting at a function")
+unmasks interrupts with `__c6502_cli()` after the reset, since the
+reset has to be the function's first statement.
+
+The TAC interpreter takes no interrupts and has no status register, so
+it runs the four builtins as doing nothing.

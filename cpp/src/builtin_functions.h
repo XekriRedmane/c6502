@@ -19,6 +19,23 @@ inline constexpr std::string_view kBcdSub = "__c6502_bcd_sub";
 inline constexpr std::string_view kBinToBcd = "__c6502_bin_to_bcd";
 inline constexpr std::string_view kResetStack = "__c6502_reset_stack";
 
+// The builtins that compile to one instruction on the status register:
+// SEI, CLI, PHP, and PLP. Each lowers to a TAC `FunctionCall` and an asm
+// `Call` of its own name, so every pass takes it for a call it can't
+// see into, and `asm_to_asm2` writes the instruction in its place.
+inline constexpr std::string_view kSei = "__c6502_sei";
+inline constexpr std::string_view kCli = "__c6502_cli";
+inline constexpr std::string_view kPhp = "__c6502_php";
+inline constexpr std::string_view kPlp = "__c6502_plp";
+
+// Returns whether `name` is one of `kSei`, `kCli`, `kPhp`, and `kPlp`.
+bool is_status_builtin(std::string_view name);
+
+// Returns how many bytes the status builtin `name` pushes on the
+// hardware stack: 1 for `kPhp`, -1 for `kPlp`, which pulls one, and 0
+// for any other name.
+int status_stack_change(std::string_view name);
+
 // C23's bit and byte utilities (§7.18), in the standard's order.
 const std::vector<std::string_view>& stdbit_operations();
 

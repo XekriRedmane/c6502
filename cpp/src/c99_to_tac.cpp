@@ -127,6 +127,7 @@
 
 #include "c99_to_tac.h"
 
+#include <algorithm>
 #include <functional>
 #include <map>
 #include <optional>
@@ -2218,17 +2219,30 @@ std::optional<tac::Type_top_level> Translator::translate_top_level_declaration(
 
 namespace {
 
-// Returns whether a path from the start of `instrs` reaches a `Ret`. A
-// call of a `[[noreturn]]` function ends a path, and a conditional jump
-// on an integer constant goes only the way the constant sends it. A
-// call through a pointer is taken to return.
-bool can_return(const Instrs& instrs) {
-  std::map<std::string, std::size_t> labels;
-  for (std::size_t i = 0; i < instrs.size(); ++i) {
-    if (const auto* l = std::get_if<tac::Label>(&instrs[i])) {
-      labels[l->name] = i;
+// The paths through a function's TAC as c99_to_tac writes it, before any
+// pass has run. A call of a `[[noreturn]]` function ends a path, and a
+// conditional jump on an integer constant goes only the way the
+// constant sends it. A call through a pointer is taken to return.
+class Paths {
+ public:
+  explicit Paths(const Instrs& instrs) : instrs_(instrs) {
+    for (std::size_t i = 0; i < instrs.size(); ++i) {
+      if (const auto* l = std::get_if<tac::Label>(&instrs[i])) {
+        labels_[l->name] = i;
+      }
     }
   }
+
+  // Returns the indexes of the instructions that can run after the one
+  // at `i`. An index past the end is the end of the body.
+  std::vector<std::size_t> successors(std::size_t i) const;
+
+ private:
+  const Instrs& instrs_;
+  std::map<std::string, std::size_t> labels_;
+};
+
+std::vector<std::size_t> Paths::successors(std::size_t i) const {
   // Returns whether a jump on `cond`, taken when `cond` is nonzero for
   // `when_true` and zero otherwise, is known to be taken (true), known
   // not to be (false), or depends on the run (none).
@@ -2243,6 +2257,34 @@ bool can_return(const Instrs& instrs) {
     }
     return (*raw != 0) == when_true;
   };
+  const tac::Type_instruction& ins = instrs_[i];
+  std::vector<std::size_t> out;
+  const auto branch = [&](const std::string& target, std::optional<bool> taken) {
+    if (taken != false) {
+      out.push_back(labels_.at(target));
+    }
+    if (taken != true) {
+      out.push_back(i + 1);
+    }
+  };
+  if (std::holds_alternative<tac::Ret>(ins)) {
+    return out;
+  }
+  if (const auto* jump = std::get_if<tac::Jump>(&ins)) {
+    out.push_back(labels_.at(jump->target));
+  } else if (const auto* if_true = std::get_if<tac::JumpIfTrue>(&ins)) {
+    branch(if_true->target, known(if_true->condition, true));
+  } else if (const auto* if_false = std::get_if<tac::JumpIfFalse>(&ins)) {
+    branch(if_false->target, known(if_false->condition, false));
+  } else if (const auto* c = std::get_if<tac::FunctionCall>(&ins); c == nullptr || !c->noreturn) {
+    out.push_back(i + 1);
+  }
+  return out;
+}
+
+// Returns whether a path from the start of `instrs` reaches a `Ret`.
+bool can_return(const Instrs& instrs) {
+  const Paths paths(instrs);
   std::vector<bool> seen(instrs.size(), false);
   std::vector<std::size_t> work{0};
   while (!work.empty()) {
@@ -2252,31 +2294,78 @@ bool can_return(const Instrs& instrs) {
       continue;
     }
     seen[i] = true;
-    const tac::Type_instruction& ins = instrs[i];
-    if (std::holds_alternative<tac::Ret>(ins)) {
+    if (std::holds_alternative<tac::Ret>(instrs[i])) {
       return true;
     }
-    const auto branch = [&](const std::string& target, std::optional<bool> taken) {
-      if (taken != false) {
-        work.push_back(labels.at(target));
-      }
-      if (taken != true) {
-        work.push_back(i + 1);
-      }
-    };
-    if (const auto* jump = std::get_if<tac::Jump>(&ins)) {
-      work.push_back(labels.at(jump->target));
-    } else if (const auto* if_true = std::get_if<tac::JumpIfTrue>(&ins)) {
-      branch(if_true->target, known(if_true->condition, true));
-    } else if (const auto* if_false = std::get_if<tac::JumpIfFalse>(&ins)) {
-      branch(if_false->target, known(if_false->condition, false));
-    } else if (const auto* c = std::get_if<tac::FunctionCall>(&ins); c != nullptr && c->noreturn) {
-      continue;
-    } else {
-      work.push_back(i + 1);
+    for (const std::size_t s : paths.successors(i)) {
+      work.push_back(s);
     }
   }
   return false;
+}
+
+// Throws a `CompileError` when the `__c6502_php()` and `__c6502_plp()`
+// calls of `fn`'s body don't pair up on every path. A path holds a
+// count of the bytes they leave on the hardware stack, which has to be
+// the same on every path into an instruction, can't go below zero, and
+// has to be zero at a return, since the `RTS` would otherwise pull the
+// status register as part of its return address. A call of a
+// `[[noreturn]]` function may leave bytes behind, since nothing returns
+// through them.
+void check_status_pairs(const std::string& fn, const Instrs& instrs) {
+  const Paths paths(instrs);
+  const std::string head = "in " + pyrepr::string(fn) + ", ";
+  std::vector<std::optional<int>> depth(instrs.size() + 1);
+  std::vector<std::size_t> work{0};
+  depth[0] = 0;
+  while (!work.empty()) {
+    const std::size_t i = work.back();
+    work.pop_back();
+    if (i >= instrs.size()) {
+      if (*depth[i] != 0) {
+        throw CompileError("StatusStackError",
+                           head + "the end of the body is reached with " +
+                               std::to_string(*depth[i]) +
+                               " byte(s) that __c6502_php() pushed still on the hardware stack, "
+                               "and the RTS would pull them as its return address. Pull each "
+                               "with __c6502_plp() before the function returns");
+      }
+      continue;
+    }
+    int d = *depth[i];
+    if (const auto* c = std::get_if<tac::FunctionCall>(&instrs[i])) {
+      d += builtin_functions::status_stack_change(c->name);
+      if (d < 0) {
+        throw CompileError("StatusStackError",
+                           head + "a path reaches __c6502_plp() with no byte that "
+                                  "__c6502_php() pushed on the hardware stack, so it would pull "
+                                  "a byte of a return address into the status register");
+      }
+    }
+    if (std::holds_alternative<tac::Ret>(instrs[i]) && d != 0) {
+      throw CompileError("StatusStackError",
+                         head + "a path returns with " + std::to_string(d) +
+                             " byte(s) that __c6502_php() pushed still on the hardware stack, "
+                             "and the RTS would pull them as its return address. Pull each "
+                             "with __c6502_plp() before the return");
+    }
+    for (std::size_t s : paths.successors(i)) {
+      s = std::min(s, instrs.size());
+      if (!depth[s]) {
+        depth[s] = d;
+        work.push_back(s);
+      } else if (*depth[s] != d) {
+        throw CompileError(
+            "StatusStackError",
+            head + "paths that have pushed different numbers of bytes with __c6502_php() meet, "
+                   "one with " +
+                std::to_string(std::min(d, *depth[s])) + " and one with " +
+                std::to_string(std::max(d, *depth[s])) +
+                ", so the code after them can't know where its return address is. Pair each "
+                "__c6502_php() with a __c6502_plp() on every path between them");
+      }
+    }
+  }
 }
 
 }  // namespace
@@ -2323,6 +2412,7 @@ tac::Function Translator::translate_function_decl(const c99::Type_function_decl&
   copy_temps = OrderedMap<std::string, tac::Var>{};
   Instrs instrs;
   translate_block(**fd.body, instrs);
+  check_status_pairs(fd.name, instrs);
   sret_param = std::move(prior);
   // A body that doesn't end in a Return falls off the end with an
   // implicit `return 0`, of the declared return type's class, so that

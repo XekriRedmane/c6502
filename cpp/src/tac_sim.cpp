@@ -1401,6 +1401,11 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
     }
     case K::FunctionCall: {
       const auto& c = std::get<ir::FunctionCall>(ins);
+      // The interpreter has no status register and takes no interrupts,
+      // so SEI, CLI, PHP, and PLP change nothing it models.
+      if (builtin_functions::is_status_builtin(c.name)) {
+        return std::nullopt;
+      }
       // A function that resets the stacks discards every caller, as
       // its `LDX #$FF; TXS` does on the 6502.
       if (const passes::Symbol* sym = symbols_.find(c.name)) {

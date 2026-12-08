@@ -731,6 +731,10 @@ Type TypeChecker::check_builtin_call(ir::FunctionCall& exp) {
   if (bf::find_stdbit_builtin(exp.name) != nullptr) {
     return check_stdbit_call(exp);
   }
+  if (bf::is_status_builtin(exp.name)) {
+    exp.data_type = ir::Void{};
+    return ir::Void{};
+  }
   if (exp.name == bf::kResetStack) {
     if (&exp != reset_call) {
       fail("__c6502_reset_stack() can only be the first statement of a function's body, since it "

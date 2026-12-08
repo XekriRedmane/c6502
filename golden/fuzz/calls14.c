@@ -7,7 +7,7 @@ struct s5 { long a; unsigned char b; int c; };
 unsigned int g0 = 69;
 long g1 = 74;
 unsigned char g2 = 168;
-[[c6502::return_bool_in_carry]] bool f2(long p0, int * pp) {
+[[c6502::return_bool_in_carry]] bool f2(long p0 [[c6502::inline_arg(self_contained)]], int * pp) {
     unsigned char l0 = 255;
     *pp += (int)(((p0) & (g1)));
     return ((((l0) && (g1))) << ((p0) & 7));
@@ -18,7 +18,7 @@ struct s3 f1(long p0, unsigned long p1) {
     unsigned _BitInt(32) l2 = l0;
     register unsigned char ry = (unsigned char)(l0);
     int box2 = (int)(l0);
-    if (f2(((l1) != (l0)), &box2)) l1 += 3; else l1 ^= 5;
+    if (f2(738078, &box2)) l1 += 3; else l1 ^= 5;
     l1 += box2;
     g2 += l1;
     struct s3 r;

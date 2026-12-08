@@ -6,7 +6,7 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 long g0 = 62;
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
-union u2 f2(unsigned _BitInt(43) p0, bool pc [[c6502::in_carry]], const char *ps [[c6502::inline_string]]) {
+union u2 f2(unsigned _BitInt(43) p0, bool pc [[c6502::in_carry]], const char *ps [[c6502::inline_arg(text)]]) {
     signed char l0 = ((((g0) - (p0))) == (((3) << ((255) & 7))));
     unsigned long l1 = l0;
     long l2 = ((g0) < (g0));

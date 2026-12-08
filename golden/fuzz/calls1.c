@@ -9,7 +9,7 @@ static long f3(bool pc [[c6502::in_carry]]) {
     l0 += pc ? (((g2) && (g1))) : 1;
     return ((l2) + (((l2) ^ (l1))));
 }
-signed char f2(int * pp, signed char p0, signed char p1, unsigned char py, bool pc [[c6502::in_carry]], const char *ps [[c6502::inline_string]]) {
+signed char f2(int * pp, signed char p0, signed char p1, unsigned char py, bool pc [[c6502::in_carry]], const char *ps [[c6502::inline_arg(text)]]) {
     unsigned int l0 = ((((g2) <= (p0))) | (((32767) || (32767))));
     unsigned int l1 = ((((255) >= (g0))) ^ (((g2) + (g2))));
     *pp += (int)(((g2) << ((l1) & 7)));
@@ -18,7 +18,7 @@ signed char f2(int * pp, signed char p0, signed char p1, unsigned char py, bool 
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return 1;
 }
-[[c6502::return_bool_in_carry]] bool f1(const char *ps [[c6502::inline_string(self_contained)]], register int p0, unsigned long p1, unsigned char p2) {
+[[c6502::return_bool_in_carry]] bool f1(const char *ps [[c6502::inline_arg(text, self_contained)]], register int p0, unsigned long p1, unsigned char p2) {
     unsigned int l0 = p1;
     register unsigned char ry = (unsigned char)(l0);
     for (; *ps; ++ps) l0 += (unsigned char)*ps;

@@ -10,8 +10,8 @@ __zpabi_f0__p0_2	EQU	$82
 __zpabi_f0__p0_3	EQU	$83
 __zpabi_f0__p1_0	EQU	$84
 __zpabi_f0__p1_1	EQU	$85
-__zpabi_f1__pp_0	EQU	$86
-__zpabi_f1__pp_1	EQU	$87
+__zpabi_f1__p0_0	EQU	$86
+__zpabi_f1__p0_1	EQU	$87
 __local_main__0	EQU	$88
 __local_main__1	EQU	$89
 __local_main__2	EQU	$8A
@@ -38,17 +38,18 @@ __local_f1__4	EQU	$A2
 __local_f1__5	EQU	$A3
 __local_f1__6	EQU	$A4
 __local_f1__7	EQU	$A5
-__local_f1__p0_1	EQU	$A6
-__local_f1__p0_0	EQU	$A7
+__local_f1__pp	EQU	$A6
+__local_f1__8	EQU	$A7
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p2 locals=__local_f0__compound_literal,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__it_1,__local_f0__it_0,__local_f0__l0_3,__local_f0__l0_2,__local_f0__l0_1,__local_f0__l0_0,__local_f0__ps,__local_f0__5,__local_f0__box1,__local_f0__7 indirect=false in_cycle=false param_regs=S,S,,,,,,,Y
-; def f1 params=__zpabi_f1__pp_0,__zpabi_f1__pp_1,__zpabi_f1__p0_0,__zpabi_f1__p0_1 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__5,__local_f1__6,__local_f1__7,__local_f1__p0_1,__local_f1__p0_0 indirect=false in_cycle=false param_regs=,,A,X
+; def f1 params=__zpabi_f1__pp_0,__zpabi_f1__pp_1,__zpabi_f1__p0_0,__zpabi_f1__p0_1 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__5,__local_f1__6,__local_f1__7,__local_f1__pp,__local_f1__8 indirect=false in_cycle=false param_regs=A,X,,
 ; def f2 params=__zpabi_f2__p0 locals=__local_f2__0,__local_f2__p0 indirect=false in_cycle=false param_regs=A
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__m_1,__local_main__m_0,__local_main__3 indirect=false in_cycle=false
 ; call f0 -> f1
 ; call main -> f0
 ; item f2 section=.text local=false zero=false
+; item f1@in section=.text local=false zero=false into=f1
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -90,12 +91,37 @@ f2:
    LDX   #$00
    RTS
 
+f1@in:
+   SUBROUTINE
+
+   STA   HARGS
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$02
+   LDA   (DPTR),Y
+   STA   __zpabi_f1__p0_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f1__p0_0
+   LDA   DPTR
+   CLC
+   ADC   #$02
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDA   HARGS
+
 f1:
    SUBROUTINE
 
-   STA   __local_f1__p0_0
-   STX   __local_f1__p0_1
-   TXA
+   STA   __local_f1__pp
+   STX   __local_f1__8
+   LDA   __zpabi_f1__p0_1
    BMI   .sx_neg@4
    LDA   #$00
    BEQ   .sx_done@5
@@ -104,10 +130,10 @@ f1:
 .sx_done@5:
    STA   __local_f1__7
    STA   __local_f1__6
-   LDA   __local_f1__p0_0
-   CMP   __local_f1__p0_0
-   TXA
-   SBC   __local_f1__p0_1
+   LDA   __zpabi_f1__p0_0
+   CMP   __zpabi_f1__p0_0
+   LDA   __zpabi_f1__p0_1
+   SBC   __zpabi_f1__p0_1
    LDA   __local_f1__7
    SBC   __local_f1__7
    LDA   __local_f1__6
@@ -132,13 +158,13 @@ f1:
    LDA   HARGS+5
    STA   __local_f1__4
    LDY   #$00
-   LDA   (__zpabi_f1__pp_0),Y
+   LDA   (__local_f1__pp),Y
    STA   __local_f1__3
    INY
-   LDA   (__zpabi_f1__pp_0),Y
+   LDA   (__local_f1__pp),Y
    STA   __local_f1__2
-   LDA   __local_f1__p0_0
-   ORA   __local_f1__p0_1
+   LDA   __zpabi_f1__p0_0
+   ORA   __zpabi_f1__p0_1
    BEQ   .and_false@0
    LDA   #$01
 .and_false@0:
@@ -148,19 +174,19 @@ f1:
    STA   __local_f1__1
    LDA   __local_f1__2
    ADC   #$00
-   STA   (__zpabi_f1__pp_0),Y
+   STA   (__local_f1__pp),Y
    LDA   __local_f1__1
    DEY
-   STA   (__zpabi_f1__pp_0),Y
-   LDA   __local_f1__p0_0
+   STA   (__local_f1__pp),Y
+   LDA   __zpabi_f1__p0_0
    BEQ   .and_false@2
    LDA   __local_f1__5
    ORA   __local_f1__4
    BEQ   .and_false@2
-   LDA   (__zpabi_f1__pp_0),Y
+   LDA   (__local_f1__pp),Y
    STA   __local_f1__1
    INY
-   LDA   (__zpabi_f1__pp_0),Y
+   LDA   (__local_f1__pp),Y
    STA   __local_f1__0
    BMI   .sx_neg@7
    LDA   #$00
@@ -174,9 +200,9 @@ f1:
    STA   HARGS
    LDA   __local_f1__0
    STA   HARGS+1
-   LDA   __local_f1__p0_0
+   LDA   __zpabi_f1__p0_0
    STA   HARGS+4
-   LDA   __local_f1__p0_1
+   LDA   __zpabi_f1__p0_1
    STA   HARGS+5
    LDA   __local_f1__7
    STA   HARGS+6
@@ -262,19 +288,10 @@ f0:
    EOR   #$80
 .jcmp_novf@12:
    BPL   .loop@1_break
-   LDA   __local_f0__l0_0
-   SEC
-   SBC   #$07
-   TAY
-   LDA   __local_f0__l0_1
-   SBC   #$00
-   TAX
+   LDX   #>__local_f0__box1
    LDA   #<__local_f0__box1
-   STA   __zpabi_f1__pp_0
-   LDA   #>__local_f0__box1
-   STA   __zpabi_f1__pp_1
-   TYA
-   JSR   f1
+   JSR   f1@in
+   DC.B  $A6, $7D
    LDA   __local_f0__it_1
    BMI   .sx_neg@13
    LDA   #$00
@@ -311,9 +328,8 @@ f0:
    ADC   __local_f0__compound_literal
    STA   __local_f0__l0_3
    INC   __local_f0__it_0
-   BNE   .lb_skip@0
+   BNE   .loop@1_start
    INC   __local_f0__it_1
-.lb_skip@0:
    JMP   .loop@1_start
 .loop@1_break:
    LDA   __local_f0__box1

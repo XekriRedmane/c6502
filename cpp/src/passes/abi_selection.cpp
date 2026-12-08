@@ -119,6 +119,16 @@ bool starts_with_at(const std::string& m) { return !m.empty() && m.front() == '@
 
 asdl::Int marker_address(const std::string& m) { return std::stoll(m.substr(1)); }
 
+// The register entry that `assign_param_registers` gives the bytes of
+// a value parameter, so that `default_param_registers` and `give_y`
+// pass over them as they pass over an inline string's. `make_layout`
+// takes it out again, since those bytes arrive in their slots.
+constexpr std::string_view kValuePlaceholder = "V";
+
+bool is_value_placeholder(const std::optional<std::string>& r) {
+  return r.has_value() && *r == kValuePlaceholder;
+}
+
 // Returns a list parallel to the function's parameter bytes (the
 // `slot_symbols` order, low byte of the first parameter first), each
 // entry "A", "X", "Y", or none.
@@ -138,7 +148,8 @@ std::vector<std::optional<std::string>> assign_param_registers(
   OrderedMap<char, std::string> taken;
   for (std::size_t i = 0; i < markers.size(); ++i) {
     const std::string& marker = markers[i];
-    if (marker.empty() || marker == "auto" || inline_string::is_marker(marker)) {
+    if (marker.empty() || marker == "auto" || inline_string::is_marker(marker) ||
+        inline_string::is_value_marker(marker)) {
       continue;
     }
     const std::string pname = param_name(fn_decl, i);
@@ -171,6 +182,11 @@ std::vector<std::optional<std::string>> assign_param_registers(
     if (inline_string::is_marker(marker)) {
       per_byte.insert(per_byte.end(), static_cast<std::size_t>(n_bytes),
                       std::string(inline_string::kInlineStringRegister));
+      continue;
+    }
+    if (inline_string::is_value_marker(marker)) {
+      per_byte.insert(per_byte.end(), static_cast<std::size_t>(n_bytes),
+                      std::string(kValuePlaceholder));
       continue;
     }
     const c99::Type_data_type* param_t = ft != nullptr ? &strip_quals(ft->params[i]) : nullptr;
@@ -247,10 +263,10 @@ bool any_arrival_marker(const Markers& markers) {
 }
 
 // Returns whether `r` is one of A, X, and Y, a register a parameter byte
-// arrives in, which the inline-string bytes' `S` and an `in_carry`
-// parameter's `C` aren't.
+// arrives in.
 bool is_arrival_register(const std::optional<std::string>& r) {
-  return r.has_value() && !r->empty() && !inline_string::is_register(r) && *r != "C";
+  return r.has_value() && !r->empty() && !inline_string::is_register(r) &&
+         !is_value_placeholder(r) && *r != "C";
 }
 
 // Gives Y to the first one-byte integer parameter of `ft` that has no
@@ -326,7 +342,9 @@ std::string describe_markers(const c99::Type_function_decl& fn, const Markers& m
     if (m.empty()) {
       out += "`" + pname + "`";
     } else if (inline_string::is_marker(m)) {
-      out += "`" + pname + " inline_string`";
+      out += "`" + pname + " inline_arg(text)`";
+    } else if (inline_string::is_value_marker(m)) {
+      out += "`" + pname + " inline_arg`";
     } else if (starts_with_at(m)) {
       out += "`" + pname + " zeropage($" + hex2(marker_address(m)) + ")`";
     } else if (m == "auto") {
@@ -367,6 +385,9 @@ void check_forward_def_match(const c99::Program& c99_prog) {
       for (std::string& marker : *m) {
         if (marker == inline_string::kSelfContainedMarker) {
           marker = std::string(inline_string::kInlineStringMarker);
+        }
+        if (marker == inline_string::kValueSelfMarker) {
+          marker = std::string(inline_string::kValueMarker);
         }
       }
     }
@@ -488,10 +509,18 @@ ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_
   }
   std::vector<std::optional<std::string>> named = assign_param_registers(fn_decl, per_param_bytes, name);
   layout.pinned = pinned_addrs(name, fn_decl, per_param_bytes);
+  const auto without_placeholders = [](std::vector<std::optional<std::string>> regs) {
+    for (auto& r : regs) {
+      if (is_value_placeholder(r)) {
+        r.reset();
+      }
+    }
+    return regs;
+  };
   if (!returns_through_sret(fn_decl, types)) {
     layout.slot_symbols = param_slot_symbols(name, names, per_param_bytes);
-    layout.param_registers =
-        default_param_registers(name, fn_decl, per_param_bytes, std::move(named), y_param);
+    layout.param_registers = without_placeholders(
+        default_param_registers(name, fn_decl, per_param_bytes, std::move(named), y_param));
     return layout;
   }
   // The hidden sret pointer is the function's first TAC parameter, so
@@ -524,7 +553,7 @@ ZpLayout make_layout(const std::string& name, const c99::Type_function_decl& fn_
       give_y(*fun_type_of(fn_decl), per_param_bytes, 2, named);
     }
   }
-  layout.param_registers = std::move(named);
+  layout.param_registers = without_placeholders(std::move(named));
   if (!layout.pinned.empty()) {
     layout.pinned.insert(layout.pinned.begin(), 2, std::nullopt);
   }
@@ -649,7 +678,10 @@ std::string request_words(const c99::Type_function_decl& fn_decl) {
       return "an `in_carry` parameter";
     }
     if (inline_string::is_marker(m)) {
-      return "an `inline_string` parameter";
+      return "an `inline_arg(text)` parameter";
+    }
+    if (inline_string::is_value_marker(m)) {
+      return "an `inline_arg` parameter";
     }
   }
   return "a `register` parameter or local";
@@ -826,6 +858,21 @@ std::vector<std::optional<asdl::Int>> pinned_param_addrs(
   return out;
 }
 
+std::vector<bool> inline_value_bytes(const c99::Type_function_decl& fn_decl,
+                                     const TypeTable* types) {
+  std::vector<bool> out;
+  if (returns_through_sret(fn_decl, types)) {
+    out.assign(2, false);
+  }
+  const std::vector<asdl::Int> per_param_bytes = per_param_byte_sizes(fn_decl, types);
+  for (std::size_t i = 0; i < per_param_bytes.size(); ++i) {
+    const bool value = i < fn_decl.param_registers.size() &&
+                       inline_string::is_value_marker(fn_decl.param_registers[i]);
+    out.insert(out.end(), static_cast<std::size_t>(per_param_bytes[i]), value);
+  }
+  return out;
+}
+
 OrderedMap<std::string, asdl::Int> pinned_slot_symbols(const Abi& abi) {
   OrderedMap<std::string, asdl::Int> out;
   for (const auto& [name, layout] : abi) {
@@ -860,11 +907,19 @@ OrderedMap<std::string, ZpLayout> fixed_address_layouts(const tac::Program& prog
     if (ann == nullptr || *ann != "zp_abi") {
       if (any_marker(fn_decl.param_registers)) {
         fail("function `" + name +
-             "` has a fixed address and a `register`, `zeropage(addr)`, or `inline_string` "
+             "` has a fixed address and a `register`, `zeropage(addr)`, or `inline_arg` "
              "parameter but no `[[c6502::zp_abi]]`; without zp_abi its arguments go on the "
              "soft stack, so declare it `[[c6502::zp_abi, c6502::address(...)]]`");
       }
       continue;
+    }
+    if (std::any_of(fn_decl.param_registers.begin(), fn_decl.param_registers.end(),
+                    [](const std::string& m) { return inline_string::is_value_marker(m); })) {
+      fail("zp_abi function `" + name +
+           "` has a fixed address and an `[[c6502::inline_arg]]` value parameter; the "
+           "value bytes after a JSR are copied into the parameters' slots by the entry `" +
+           name + "@in`, which the compiler makes beside a function's definition, and a "
+           "routine at a fixed address has none");
     }
     if (taken.count(name) != 0) {
       fail("the address of `" + name +

@@ -2268,9 +2268,8 @@ f0:
    LDA   (FP),Y
    LDY   #$59
    STA   (FP),Y
-   LDY   #$30
-   LDA   (FP),Y
-   LDY   #$5A
+   LDA   #$3F
+   INY
    STA   (FP),Y
    LDA   #$00
    LDY   #$B3

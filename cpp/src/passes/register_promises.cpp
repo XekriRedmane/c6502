@@ -320,7 +320,7 @@ void restore_tail_calls(ir::Function& fn) {
       k += 1;
     }
     if (call != nullptr && k < instrs.size() && isa<ir::Return>(instrs[k]) &&
-        !call->inline_string && !rtlib::reads_return_address(call->name)) {
+        !call->inline_args && !rtlib::reads_return_address(call->name)) {
       out.push_back(
           ir::Jump{.target = std::move(call->name), .reg_args = std::move(call->reg_args)});
       if (k == i + 1) {
@@ -349,7 +349,7 @@ void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& ana
     throw CompileError(
         "RegisterPromiseError",
         "function '" + fn.name + "' has " + promise_names(rs) +
-            " and an `inline_string` parameter, and it changes the register, so the "
+            " and an `inline_arg(text)` parameter, and it changes the register, so the "
             "compiler would save the register on the hardware stack, where it would hide "
             "the return address that the function finds its string through");
   }
@@ -448,7 +448,7 @@ bool trusted_promise(const AsmContext& ctx, std::string_view name, std::string_v
 
 asm_ast::Program apply_register_promises(asm_ast::Program prog, const AsmContext& ctx,
                                          bool optimized, const NameSet& noreturn,
-                                         const NameSet& inline_string) {
+                                         const NameSet& takes_text) {
   if (ctx.promises == nullptr || ctx.promises->empty()) {
     return prog;
   }
@@ -459,7 +459,7 @@ asm_ast::Program apply_register_promises(asm_ast::Program prog, const AsmContext
       continue;
     }
     if (const auto it = ctx.promises->find(fn->name); it != ctx.promises->end()) {
-      keep_promise(*fn, it->second, analysis, inline_string.contains(fn->name));
+      keep_promise(*fn, it->second, analysis, takes_text.contains(fn->name));
     }
   }
   return prog;

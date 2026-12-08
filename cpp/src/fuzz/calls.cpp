@@ -32,12 +32,12 @@ const std::vector<std::string> kStrings = {"\"\"",          "\"A\"",       "\"HE
 // Two functions that take their string after the JSR, the second of
 // which passes its own string on to the first as its last action.
 constexpr const char* kStringFns =
-    "int ssum(const char *s [[c6502::inline_string]], unsigned char k) {\n"
+    "int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {\n"
     "    int t = k;\n"
     "    while (*s) t = t * 3 + (unsigned char)*s++;\n"
     "    return t;\n"
     "}\n"
-    "int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+    "int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {\n"
     "    g0 += k;\n"
     "    return ssum(s, k);\n"
     "}";
@@ -377,6 +377,34 @@ GeneratedProgram make_program(Int seed) {
     }
   }
 
+  // The `[[c6502::inline_arg]]` value parameters come from a stream of
+  // their own too. A function that -O gives zp_abi, that isn't called
+  // through a pointer, and that takes neither a string nor a carry may
+  // mark one of its integer parameters, some with `self_contained`.
+  // Most calls pass a constant for it, which follows the JSR, and the
+  // others an expression, which the call writes into the parameter's
+  // slot. Such a function may also take `preserves_x` or `preserves_y`.
+  py_random::Random vrng(seed * 86028121 + 59);
+  std::map<int, std::string> value_param;
+  std::set<int> value_self;
+  for (int i = 0; i < n; ++i) {
+    if (!reg_ok(i) || pointer_called(i) || with_string.count(i) != 0 ||
+        with_carry.count(i) != 0 || vrng.random() >= 0.3) {
+      continue;
+    }
+    std::vector<std::string> names;
+    for (const Param& p : sigs[i].params) {
+      if (kSize.count(p.type) != 0 && p.name != "py") names.push_back(p.name);
+    }
+    if (names.empty()) continue;
+    value_param[i] = vrng.choice(names);
+    if (vrng.random() < 0.3) value_self.insert(i);
+  }
+  auto is_value = [&](int i, const Param& p) {
+    const auto it = value_param.find(i);
+    return it != value_param.end() && it->second == p.name;
+  };
+
   std::vector<std::string> lines;
   if (use_string_fns) lines.push_back(kStringFns);
   if (use_rec) lines.push_back(saved_rec ? kRecSaved : kRec);
@@ -387,8 +415,8 @@ GeneratedProgram make_program(Int seed) {
     for (const Param& p : params) {
       if (p.type == kString) {
         decl.push_back(p.type + p.name +
-                       (requires_self.count(i) != 0 ? " [[c6502::inline_string(self_contained)]]"
-                                                    : " [[c6502::inline_string]]"));
+                       (requires_self.count(i) != 0 ? " [[c6502::inline_arg(text, self_contained)]]"
+                                                    : " [[c6502::inline_arg(text)]]"));
         continue;
       }
       if (p.name == "pc") {
@@ -400,6 +428,12 @@ GeneratedProgram make_program(Int seed) {
           rng.random() < 0.4) {
         q = "register ";
         reg_bytes += size.at(p.type);
+      }
+      if (is_value(i, p)) {
+        decl.push_back(p.type + " " + p.name +
+                       (value_self.count(i) != 0 ? " [[c6502::inline_arg(self_contained)]]"
+                                                 : " [[c6502::inline_arg]]"));
+        continue;
       }
       decl.push_back(q + p.type + " " + p.name);
     }
@@ -459,6 +493,11 @@ GeneratedProgram make_program(Int seed) {
                        : p.name == "py"    ? ygen.expr(vars, 1)
                        : p.name == "pc"    ? carry_arg(vars)
                                            : gen.expr(vars, 1));
+        if (is_value(j, p) && vrng.random() < 0.7) {
+          const int bytes = size.at(p.type);
+          args.back() = std::to_string(static_cast<long long>(
+              vrng.randint(0, bytes == 1 ? 127 : bytes == 2 ? 32767 : 1000000)));
+        }
       }
       std::string call = fj + "(" + join(args, ", ") + ")";
       if (pointer_called(j)) {

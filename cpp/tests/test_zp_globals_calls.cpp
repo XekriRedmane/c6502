@@ -112,5 +112,5 @@ TEST_CASE("parse: test_zp_globals.py::TestParse::test_rejected_forms (call 6)") 
       "input-json\n"
       "\"unsigned char a [[c6502::nonsense]];\\n\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"unknown attribute `c6502::nonsense`; c6502's attributes are address, inline_string, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"unknown attribute `c6502::nonsense`; c6502's attributes are address, inline_arg, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on\"}\n");
 }

@@ -27,7 +27,7 @@ static union u2 f3(int * pp) {
     *pp += (int)(((1) && (g0)));
     return (union u2){(int)((*pp))};
 }
-static struct s4 f2(const char *ps [[c6502::inline_string]]) {
+static struct s4 f2(const char *ps [[c6502::inline_arg(text)]]) {
     unsigned int l0 = ((g0) > (((1) + (g0))));
     _BitInt(33) l1 = ((((0) == (g0))) - (((l0) - (l0))));
     _BitInt(33) l2 = ((g0) || (((l0) + (g0))));

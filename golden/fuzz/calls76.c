@@ -41,7 +41,7 @@ long f1(unsigned long p0, unsigned char py) {
     g0 += l3;
     return (((!1000)) || (((l1) > (l3))));
 }
-struct s3 f0(unsigned _BitInt(18) p0, unsigned int p1, register unsigned char p2, const char *ps [[c6502::inline_string]]) {
+struct s3 f0(unsigned _BitInt(18) p0, unsigned int p1, register unsigned char p2, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned long l0 = ((((2) % ((g1) | 1))) < (((p1) & (p1))));
     unsigned char l1 = ((g0) ^ (((unsigned long)(l0))));
     unsigned char l2 = ((((p2) == (l1))) || ((~255)));

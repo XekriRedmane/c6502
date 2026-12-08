@@ -7,7 +7,7 @@ struct s5 { long a; unsigned char b; int c; };
 int g0 = 152;
 unsigned char g1 = 61;
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
-static unsigned long f3(long p0, register signed char p1, unsigned char py, const char *ps [[c6502::inline_string]]) {
+static unsigned long f3(long p0, register signed char p1, unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     int l0 = ((((g0) < (2))) < (7));
     signed char l1 = ((32767) + (((g0) / ((g1) | 1))));
     signed char l2 = ((((g0) || (32767))) != (2));
@@ -36,7 +36,7 @@ static unsigned long f3(long p0, register signed char p1, unsigned char py, cons
     g0 += l0;
     return ((((100) < (l1))) * (g1));
 }
-[[c6502::return_bool_in_carry]] bool f0(unsigned char py, const char *ps [[c6502::inline_string]]) {
+[[c6502::return_bool_in_carry]] bool f0(unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned long l0 = g1;
     unsigned char l1 = (((-255)) && (g1));
     signed char l2 = g1;

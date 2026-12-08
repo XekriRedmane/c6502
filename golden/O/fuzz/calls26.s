@@ -98,6 +98,7 @@ __local_f3__1	EQU	$B8
 ; item f2 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f2@str0 section=.text local=true zero=false merge=true
+; item f0@in section=.text local=false zero=false into=f0
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item g1 section=.data local=false zero=false
@@ -551,6 +552,37 @@ f2@str0:
    DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
    RTS
 
+f0@in:
+   SUBROUTINE
+
+   STA   HARGS
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$04
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p2_3
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p2_2
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p2_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p2_0
+   LDA   DPTR
+   CLC
+   ADC   #$04
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDA   HARGS
+
 f0:
    SUBROUTINE
 
@@ -690,21 +722,17 @@ main:
 
    LDA   #$B2
    STA   __zpabi_f0__p0_0
-   LDA   #$7B
-   STA   __zpabi_f0__p2_0
    LDA   #$47
    STA   __zpabi_f0__p3_0
    LDA   #$00
    STA   __zpabi_f0__p0_1
    STA   __zpabi_f0__p0_2
    STA   __zpabi_f0__p0_3
-   STA   __zpabi_f0__p2_1
-   STA   __zpabi_f0__p2_2
-   STA   __zpabi_f0__p2_3
    STA   __zpabi_f0__p3_1
    STA   __zpabi_f0__py
    LDA   #$BB
-   JSR   f0
+   JSR   f0@in
+   DC.B  $7B, $00, $00, $00
    STA   __local_main__11
    ORA   #$00
    BMI   .sx_neg@30

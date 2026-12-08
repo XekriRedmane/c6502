@@ -77,7 +77,7 @@ std::string nz_conflict(std::string_view name);
 std::string preserves_conflict(std::string_view name);
 
 // Returns the message of the link error for units that disagree on
-// whether `name` takes an `[[c6502::inline_string]]` parameter.
+// whether `name` takes an `[[c6502::inline_arg(text)]]` parameter.
 std::string inline_string_conflict(std::string_view name);
 
 Arrivals arrivals(const FunctionMeta& meta);

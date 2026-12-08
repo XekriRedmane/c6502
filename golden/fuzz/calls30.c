@@ -14,13 +14,13 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-static signed char f4(unsigned int p0, int p1, unsigned char p2, register int p3, unsigned char py, const char *ps [[c6502::inline_string]]) {
+static signed char f4(unsigned int p0, int p1, unsigned char p2, register int p3, unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned int l0 = ((((2) & (g2))) && (((p1) >> ((p3) & 7))));
     l0 += py + (32767);
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return ((((1000) & (p2))) - (((p3) || (g1))));
 }
-[[c6502::return_bool_in_carry]] static bool f3(signed char p0, unsigned long p1, int p2, unsigned long p3) {
+[[c6502::return_bool_in_carry]] static bool f3(signed char p0 [[c6502::inline_arg]], unsigned long p1, int p2, unsigned long p3) {
     unsigned long l0 = ((p0) > (g0));
     int l1 = ((32767) | (0));
     unsigned int l2 = ((p1) != (((p0) + (100))));
@@ -28,7 +28,7 @@ static signed char f4(unsigned int p0, int p1, unsigned char p2, register int p3
     l1 ^= f4(g1, l2, 100, ((p2) % ((p3) | 1)), ((signed char)(32767)), "HELLO");
     return p2;
 }
-[[c6502::preserves_y]] static signed char f2(register signed char p0, register unsigned char p1, long p2, unsigned char py) {
+[[c6502::preserves_y]] static signed char f2(register signed char p0, unsigned char p1 [[c6502::inline_arg(self_contained)]], long p2, unsigned char py) {
     int l0 = 7;
     signed char l1 = (((~p0)) | (((p0) == (g1))));
     l0 += py + (((32767) | (p1)));
@@ -37,7 +37,7 @@ static signed char f4(unsigned int p0, int p1, unsigned char p2, register int p3
     l1 += rec(3, (int)(((l0) / ((p0) | 1))));
     return ((255) >= (l0));
 }
-struct s2 f1(long p0, unsigned int p1, unsigned long p2, int p3) {
+struct s2 f1(long p0, unsigned int p1, unsigned long p2 [[c6502::inline_arg]], int p3) {
     int l0 = ((unsigned int)(((p2) < (g1))));
     unsigned long l1 = p2;
     long l2 = ((p1) ^ (l0));

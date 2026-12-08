@@ -1,5 +1,5 @@
 unsigned char g0 = 92;
-static signed char f2(const char *ps [[c6502::inline_string(self_contained)]]) {
+static signed char f2(const char *ps [[c6502::inline_arg(text, self_contained)]]) {
     int l0 = g0;
     int l1 = g0;
     for (; *ps; ++ps) l0 += (unsigned char)*ps;

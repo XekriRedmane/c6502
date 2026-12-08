@@ -7,12 +7,12 @@ struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 58;
 signed char g1 = 99;
 unsigned long g2 = 16;
-int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
     return t;
 }
-int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
@@ -38,7 +38,7 @@ struct s4 f3(unsigned _BitInt(18) p0) {
     r.a = (int)(32767);
     return r;
 }
-int f1(const char *ps [[c6502::inline_string]], unsigned char p0, signed char p1, unsigned long p2, long p3, unsigned char py) {
+int f1(const char *ps [[c6502::inline_arg(text)]], unsigned char p0, signed char p1, unsigned long p2, long p3, unsigned char py) {
     unsigned int l0 = (-((p1) ^ (g0)));
     signed char l1 = g1;
     long l2 = (((~1000)) - (((g1) * (p3))));
@@ -47,7 +47,7 @@ int f1(const char *ps [[c6502::inline_string]], unsigned char p0, signed char p1
     l0 += ssum("\x7F\x05x", (unsigned char)(((l2) ^ (3)))) ^ sfwd((unsigned char)(((long)(p3))), "\xC1\xFF");
     return l0;
 }
-struct s4 f0(int p0, register unsigned char p1, bool pc [[c6502::in_carry]], long p2, unsigned long p3, unsigned char py, const char *ps [[c6502::inline_string(self_contained)]]) {
+struct s4 f0(int p0, register unsigned char p1, bool pc [[c6502::in_carry]], long p2, unsigned long p3, unsigned char py, const char *ps [[c6502::inline_arg(text, self_contained)]]) {
     unsigned _BitInt(18) l0 = 2;
     unsigned char l1 = (~((p2) / ((255) | 1)));
     l0 += py + (((1) <= (p2)));

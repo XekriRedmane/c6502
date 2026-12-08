@@ -83,7 +83,7 @@ extern uint8_t __mlib_load[], __mlib_load_end[], __mlib_start[];
  * print_inline pulls its return address and returns past the NUL
  * itself, as PRINT_INLINE does. */
 [[c6502::section(".text.page1")]] void print_inline(
-    const char *text [[c6502::inline_string(self_contained)]])
+    const char *text [[c6502::inline_arg(text, self_contained)]])
 {
     for (; *text != 0; ++text) {
         uint8_t c = *text | 0x80;

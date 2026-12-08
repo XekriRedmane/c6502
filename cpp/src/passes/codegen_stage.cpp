@@ -8,6 +8,7 @@
 
 #include "errors.h"
 #include "passes/abi_selection.h"
+#include "passes/inline_string.h"
 #include "passes/ir_check.h"
 #include "passes/optimization/split_tables.h"
 #include "passes/optimized_front.h"
@@ -155,6 +156,52 @@ NameSet static_names(const SymbolTable& symbols) {
   return out;
 }
 
+// Returns each zp_abi function of `abi` with `[[c6502::inline_arg]]`
+// value parameters, by the markers of its declaration in `prog`.
+inline_args::Callees inline_callees(const Abi& abi, const c99::Program& prog,
+                                    const SymbolTable& symbols, const TypeTable* types) {
+  OrderedMap<std::string, const c99::Type_function_decl*> decls;
+  for (const auto& d : prog.declaration) {
+    if (const auto* fd = std::get_if<c99::FunctionDecl>(&d)) {
+      decls.insert_or_assign(fd->function_decl->name, &*fd->function_decl);
+    }
+  }
+  inline_args::Callees out;
+  for (const auto& [name, layout] : abi) {
+    const auto* zp = std::get_if<ZpLayout>(&layout);
+    const c99::Type_function_decl* const* fd = decls.find(name);
+    if (zp == nullptr || fd == nullptr) {
+      continue;
+    }
+    const std::vector<bool> values = inline_value_bytes(**fd, types);
+    inline_args::Callee callee;
+    for (std::size_t k = 0; k < values.size() && k < zp->slot_symbols.size(); ++k) {
+      if (values[k]) {
+        callee.slots.push_back(zp->slot_symbols[k]);
+      }
+    }
+    if (callee.slots.empty()) {
+      continue;
+    }
+    for (const auto& r : zp->param_registers) {
+      if (inline_string::is_register(r)) {
+        callee.takes_text = true;
+      } else if (r && !r->empty() &&
+                 std::find(callee.reg_args.begin(), callee.reg_args.end(), *r) ==
+                     callee.reg_args.end()) {
+        callee.reg_args.push_back(*r);
+      }
+    }
+    for (const auto& m : (*fd)->param_registers) {
+      callee.self_required = callee.self_required || m == inline_string::kValueSelfMarker;
+    }
+    const std::vector<std::string> promise = linked_promise(symbols, name);
+    callee.keeps_y = std::find(promise.begin(), promise.end(), "Y") != promise.end();
+    out.insert_or_assign(name, std::move(callee));
+  }
+  return out;
+}
+
 AbiLayouts abi_layouts(const Abi& abi) {
   AbiLayouts out;
   for (const auto& [name, layout] : abi) {
@@ -184,6 +231,7 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
   region.slot_addrs = front.slot_addrs;
   region.sections = section_info(front.prog, tables.symbols);
   region.stack_resets = stack_reset_functions(tables.symbols);
+  region.inline_callees = inline_callees(front.abi, tables.c99, tables.symbols, &tables.types);
   StageResult out;
   if (emit) {
     const OrderedMap<std::string, std::vector<std::string>> changes =

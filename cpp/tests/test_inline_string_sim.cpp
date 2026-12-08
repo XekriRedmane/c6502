@@ -1,4 +1,4 @@
-// Programs with `[[c6502::inline_string]]` parameters, run in the
+// Programs with `[[c6502::inline_arg(text)]]` parameters, run in the
 // simulator in both pipelines, with each convention the attribute meets:
 // results in A and X, in HARGS, in the carry flag, through a hidden
 // struct pointer, and as N and Z; a parameter in Y; a call in a jump
@@ -63,20 +63,20 @@ TEST_CASE("inline_string sim: strings after the JSR, a string passed on, and oth
 uint8_t out[32];
 uint8_t n;
 void put(uint8_t c) { out[n++] = c; }
-void say(const char *s [[c6502::inline_string]]) {
+void say(const char *s [[c6502::inline_arg(text)]]) {
     while (*s) put((uint8_t)*s++);
 }
-void say_at(uint8_t col, uint8_t row, const char *s [[c6502::inline_string]]) {
+void say_at(uint8_t col, uint8_t row, const char *s [[c6502::inline_arg(text)]]) {
     put(col);
     put(row);
     say(s);
 }
-uint8_t count(const char *s [[c6502::inline_string]], uint8_t k) {
+uint8_t count(const char *s [[c6502::inline_arg(text)]], uint8_t k) {
     uint8_t t = k;
     while (*s++) t++;
     return t;
 }
-void ignore(const char *s [[c6502::inline_string]]) { put(9); }
+void ignore(const char *s [[c6502::inline_arg(text)]]) { put(9); }
 int main(void) {
     say("AB");
     say_at(3, 4, "CD");
@@ -104,20 +104,20 @@ TEST_CASE("inline_string sim: results in the carry flag, in HARGS, through a hid
   check_runs(R"c(#include <stdint.h>
 #include <stdbool.h>
 struct big { uint8_t a; uint16_t b; uint8_t c; };
-[[c6502::return_bool_in_carry]] bool has_q(const char *s [[c6502::inline_string]]) {
+[[c6502::return_bool_in_carry]] bool has_q(const char *s [[c6502::inline_arg(text)]]) {
     while (*s) if (*s++ == 'Q') return true;
     return false;
 }
-uint32_t total(const char *s [[c6502::inline_string]]) {
+uint32_t total(const char *s [[c6502::inline_arg(text)]]) {
     uint32_t t = 0;
     while (*s) t = t * 1000 + (uint8_t)*s++;
     return t;
 }
-struct big info(const char *s [[c6502::inline_string]], uint8_t k) {
+struct big info(const char *s [[c6502::inline_arg(text)]], uint8_t k) {
     struct big r = {(uint8_t)s[0], (uint16_t)(s[1] * 256 + k), (uint8_t)(s[0] ^ k)};
     return r;
 }
-static uint8_t first(const char *s [[c6502::inline_string]]) { return (uint8_t)s[0] - 'a'; }
+static uint8_t first(const char *s [[c6502::inline_arg(text)]]) { return (uint8_t)s[0] - 'a'; }
 int main(void) {
     int r = 0;
     if (has_q("XQZ")) r += 1;
@@ -136,7 +136,7 @@ int main(void) {
 TEST_CASE("inline_string sim: a parameter in Y, and calls in a jump table's cases") {
   check_runs(R"c(#include <stdint.h>
 uint8_t acc;
-void add(const char *s [[c6502::inline_string]], uint8_t k) {
+void add(const char *s [[c6502::inline_arg(text)]], uint8_t k) {
     while (*s) acc += (uint8_t)*s++ + k;
 }
 void pick(uint8_t v) {
@@ -168,15 +168,15 @@ int main(void) {
 
 TEST_CASE("inline_string sim: a string passed on from a branch of an if and the last case") {
   check_runs(R"c(unsigned char out[4];
-void say(const char *s [[c6502::inline_string]]) { out[0] = s[0]; }
-void shout(const char *s [[c6502::inline_string]]) { out[1] = s[1]; }
-void only(unsigned char k, const char *s [[c6502::inline_string]]) {
+void say(const char *s [[c6502::inline_arg(text)]]) { out[0] = s[0]; }
+void shout(const char *s [[c6502::inline_arg(text)]]) { out[1] = s[1]; }
+void only(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     if (k) say(s);
 }
-void both(unsigned char k, const char *s [[c6502::inline_string]]) {
+void both(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     if (k) say(s); else shout(s);
 }
-void last(unsigned char k, const char *s [[c6502::inline_string]]) {
+void last(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     switch (k) {
     case 1:
         shout(s);
@@ -197,9 +197,9 @@ int main(void) {
 
 TEST_CASE("inline_string sim: a string passed on from under a case or default label") {
   check_runs(R"c(unsigned char out[4];
-void say(const char *s [[c6502::inline_string]]) { out[0] = s[0]; }
-void shout(const char *s [[c6502::inline_string]]) { out[1] = s[1]; }
-void pick(unsigned char k, const char *s [[c6502::inline_string]]) {
+void say(const char *s [[c6502::inline_arg(text)]]) { out[0] = s[0]; }
+void shout(const char *s [[c6502::inline_arg(text)]]) { out[1] = s[1]; }
+void pick(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     switch (k) {
     case 1:
         say(s);
@@ -222,7 +222,7 @@ int main(void) {
 TEST_CASE("inline_string sim: a routine at a fixed address reads the string after the JSR") {
   check_runs(R"c(extern unsigned char scratch [[c6502::address(0xF0)]][2];
 [[c6502::zp_abi, c6502::address(0xD200)]]
-unsigned char rom_sum(const char *s [[c6502::inline_string]]);
+unsigned char rom_sum(const char *s [[c6502::inline_arg(text)]]);
 int main(void) {
     unsigned char a = rom_sum("AB");
     unsigned char b = rom_sum("");
@@ -251,18 +251,18 @@ TEST_CASE("inline_string sim: calls through a shared stub keep their arguments a
 uint8_t out[16];
 uint8_t n;
 void put(uint8_t c) { out[n++] = c; }
-[[c6502::return_bool_in_carry]] bool has_q(const char *s [[c6502::inline_string]]) {
+[[c6502::return_bool_in_carry]] bool has_q(const char *s [[c6502::inline_arg(text)]]) {
     while (*s) if (*s++ == 'Q') return true;
     return false;
 }
-uint8_t first(const char *s [[c6502::inline_string]]) { return (uint8_t)s[0] - 'A'; }
-uint8_t mix(uint8_t a, uint8_t b, const char *s [[c6502::inline_string]], uint8_t y) {
+uint8_t first(const char *s [[c6502::inline_arg(text)]]) { return (uint8_t)s[0] - 'A'; }
+uint8_t mix(uint8_t a, uint8_t b, const char *s [[c6502::inline_arg(text)]], uint8_t y) {
     put(a);
     put(b);
     put(y);
     return (uint8_t)(s[1] + a);
 }
-uint32_t total(const char *s [[c6502::inline_string]]) {
+uint32_t total(const char *s [[c6502::inline_arg(text)]]) {
     uint32_t t = 0;
     while (*s) t = t * 7 + (uint8_t)*s++;
     return t;
@@ -312,7 +312,7 @@ TEST_CASE("inline_string sim: the link keeps one copy of the units' identical st
   REQUIRE(compile_object("#include <stdint.h>\n"
                          "uint8_t out[64];\n"
                          "uint8_t n;\n"
-                         "void say(const char *s [[c6502::inline_string]]) {\n"
+                         "void say(const char *s [[c6502::inline_arg(text)]]) {\n"
                          "    while (*s) out[n++] = (uint8_t)*s++;\n"
                          "}\n"
                          "void fb(void);\n"
@@ -330,19 +330,19 @@ TEST_CASE("inline_string sim: the link keeps one copy of the units' identical st
                          "}\n",
                          tmp.file("a.o")) == 0);
   REQUIRE(compile_object("#include <stdint.h>\n"
-                         "void say(const char *s [[c6502::inline_string]]);\n"
+                         "void say(const char *s [[c6502::inline_arg(text)]]);\n"
                          "extern uint8_t n;\n"
                          "void fb(void) { say(\"MISSED!\"); n++; say(\"MISSED!\"); }\n",
                          tmp.file("b.o")) == 0);
   REQUIRE(compile_object("#include <stdint.h>\n"
-                         "void say(const char *s [[c6502::inline_string]]);\n"
+                         "void say(const char *s [[c6502::inline_arg(text)]]);\n"
                          "extern uint8_t n;\n"
                          "void fc(void) { say(\"HELLO!!\"); n++; say(\"HELLO!!\"); }\n",
                          tmp.file("c.o")) == 0);
   REQUIRE(compile_object("#include <stdint.h>\n"
                          "extern uint8_t out[64];\n"
                          "extern uint8_t n;\n"
-                         "static void say(const char *s [[c6502::inline_string]]) {\n"
+                         "static void say(const char *s [[c6502::inline_arg(text)]]) {\n"
                          "    while (*s) out[n++] = (uint8_t)(*s++ + 1);\n"
                          "}\n"
                          "void fd(void) { say(\"MISSED!\"); n++; say(\"MISSED!\"); }\n",
@@ -390,7 +390,7 @@ TEST_CASE("inline_string sim: self_contained with a string over a page and param
   for (int k = 0; k < 30; ++k) long_text += "ABCDEFGHIJ";
   const std::string src = "#include <stdint.h>\n"
                           "uint16_t acc;\n"
-                          "uint8_t walk(uint8_t a, uint8_t x, const char *t [[c6502::inline_string(self_contained)]],\n"
+                          "uint8_t walk(uint8_t a, uint8_t x, const char *t [[c6502::inline_arg(text, self_contained)]],\n"
                           "             uint8_t y) {\n"
                           "    uint8_t n = 0;\n"
                           "    for (; *t; ++t) { acc = acc * 3 + (uint8_t)*t; n++; }\n"
@@ -428,25 +428,25 @@ TEST_CASE("inline_string sim: self_contained results in the carry, in A and X, a
 #include <stdbool.h>
 uint8_t out[16];
 uint8_t n;
-[[c6502::return_bool_in_carry]] bool has_q(const char *s [[c6502::inline_string(self_contained)]]) {
+[[c6502::return_bool_in_carry]] bool has_q(const char *s [[c6502::inline_arg(text, self_contained)]]) {
     bool q = false;
     for (; *s; ++s) if (*s == 'Q') q = true;
     return q;
 }
-uint16_t total(const char *s [[c6502::inline_string(self_contained)]]) {
+uint16_t total(const char *s [[c6502::inline_arg(text, self_contained)]]) {
     uint16_t t = 0;
     while (*s) { t = t * 10 + (uint8_t)(*s - '0'); ++s; }
     return t;
 }
-uint8_t len(const char *s [[c6502::inline_string(self_contained)]]) {
+uint8_t len(const char *s [[c6502::inline_arg(text, self_contained)]]) {
     uint8_t k = 0;
     while (s[0] != 0) { ++k; ++s; }
     return k;
 }
-void say(const char *s [[c6502::inline_string]]) {
+void say(const char *s [[c6502::inline_arg(text)]]) {
     while (*s) out[n++] = (uint8_t)*s++;
 }
-void both(const char *s [[c6502::inline_string(self_contained)]]) {
+void both(const char *s [[c6502::inline_arg(text, self_contained)]]) {
     for (; *s; ++s) { say("<"); out[n++] = (uint8_t)*s; }
 }
 int main(void) {
@@ -474,7 +474,7 @@ int main(void) {
 TEST_CASE("inline_string sim: the self-contained form with a jump table inside and outside, and a shared stub") {
   check_runs(R"c(#include <stdint.h>
 uint8_t acc;
-void add(const char *s [[c6502::inline_string(self_contained)]], uint8_t k) {
+void add(const char *s [[c6502::inline_arg(text, self_contained)]], uint8_t k) {
     for (; *s; ++s) {
         switch (*s) {
         case 'a': acc += 1; break;
@@ -539,7 +539,7 @@ TEST_CASE("inline_string sim: the self-contained form saves the second read of e
   const auto source = [](const std::string& attr) {
     return "unsigned char out[64];\nunsigned char n;\n"
            "void say(const char *s [[" + attr + "]]) { for (; *s; ++s) out[n++] = *s; }\n"
-           "void other(const char *s [[c6502::inline_string]]) {\n"
+           "void other(const char *s [[c6502::inline_arg(text)]]) {\n"
            "    for (unsigned char c; (c = *s++) != 0;) out[n++] = c;\n"
            "}\n"
            "int main(void) {\n"
@@ -548,8 +548,8 @@ TEST_CASE("inline_string sim: the self-contained form saves the second read of e
            "    return n * 256 + out[4];\n"
            "}\n";
   };
-  sim::Simulation helper = build_sim(source("c6502::inline_string"), true);
-  sim::Simulation own = build_sim(source("c6502::inline_string(self_contained)"), true);
+  sim::Simulation helper = build_sim(source("c6502::inline_arg(text)"), true);
+  sim::Simulation own = build_sim(source("c6502::inline_arg(text, self_contained)"), true);
   CHECK(helper.run().return_int_signed() == 1 * 256 + 'O');
   CHECK(own.run().return_int_signed() == 1 * 256 + 'O');
   const std::int64_t saved = static_cast<std::int64_t>(helper.cpu.cycles) -
@@ -584,7 +584,7 @@ int main(void) {
 
 TEST_CASE("inline_string sim: units that disagree on the attribute don't link") {
   const TempDir tmp;
-  REQUIRE(compile_object("void say(const char *s [[c6502::inline_string]]) { (void)*s; }\n",
+  REQUIRE(compile_object("void say(const char *s [[c6502::inline_arg(text)]]) { (void)*s; }\n",
                          tmp.file("a.o")) == 0);
   REQUIRE(compile_object("void say(const char *s);\n"
                          "const char *m = \"X\";\n"
@@ -592,7 +592,7 @@ TEST_CASE("inline_string sim: units that disagree on the attribute don't link") 
                          tmp.file("b.o")) == 0);
   const auto o = compile_main({"c6502", tmp.file("a.o"), tmp.file("b.o"), "-o", tmp.file("prog")});
   CHECK(o.status != 0);
-  CHECK_MESSAGE(contains(o.err(), "takes an `[[c6502::inline_string]]` parameter in one unit"), o.err());
+  CHECK_MESSAGE(contains(o.err(), "takes an `[[c6502::inline_arg(text)]]` parameter in one unit"), o.err());
 }
 
 }  // namespace c6502::suite

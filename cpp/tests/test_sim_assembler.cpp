@@ -70,6 +70,36 @@ TEST_CASE("sim assembler: test_element_rmw.py::TestEmit::test_sim_assembler_enco
   CHECK(c6502::sim::instruction_size(ir::Inc{.dst = e}) == 3);
 }
 
+TEST_CASE("sim assembler: a numeric indexed address below $100 is zero page where the mode exists") {
+  // `asm_emit` writes these as `$0012,X` and `$0012,Y`, which the binutils
+  // assembler takes as zp,X wherever the instruction has it. `STA` has
+  // no zp,Y, and $0100 is past zero page.
+  const auto at = [](int offset, bool x) -> ir::Type_operand {
+    return ir::IndexedData{.name = "", .offset = offset,
+                           .index = x ? ir::Type_reg{ir::X{}} : ir::Type_reg{ir::Y{}}};
+  };
+  const ir::Type_operand a = ir::Reg{.reg = ir::A{}};
+  const std::vector<ir::Type_instruction> instrs = {
+      ir::Mov{.src = a, .dst = at(0x12, true)},
+      ir::Mov{.src = at(0x12, true), .dst = a},
+      ir::Mov{.src = a, .dst = at(0x12, false)},
+      ir::Mov{.src = a, .dst = at(0x100, true)},
+      ir::Inc{.dst = at(0x12, true)},
+      kRts,
+  };
+  const std::vector<std::uint8_t> want = {0x95, 0x12, 0xB5, 0x12, 0x99, 0x12, 0x00,
+                                          0x9D, 0x00, 0x01, 0xF6, 0x12, 0x60};
+  const AssembledProgram out = assemble(ir::Program{.top_level = {function("f", instrs)}}, 0x0800);
+  const std::vector<std::uint8_t> code(out.image.begin() + 0x0800,
+                                       out.image.begin() + 0x0800 + static_cast<long>(want.size()));
+  CHECK(code == want);
+  const std::vector<int> sizes = {2, 2, 3, 3, 2, 1};
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    CAPTURE(k);
+    CHECK(c6502::sim::instruction_size(instrs[k]) == sizes[k]);
+  }
+}
+
 TEST_CASE("sim assembler: the instructions the corpus doesn't reach") {
   // BIT, PHA, PLA, a jump table, packed BCD arithmetic, and SED / CLD,
   // with the runtime's FP and SSP moved, and a `float` static.

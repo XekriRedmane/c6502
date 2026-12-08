@@ -82,10 +82,10 @@ declare the library's and the engine's routines and the game's state.
     become a parameter, or two functions.
   - Text in the bytes after a `JSR` stays there. A routine that reads
     its text that way takes it in a parameter marked
-    `[[c6502::inline_string]]`, such as `msg_print(const char *text
-    [[c6502::inline_string]])`, and each call passes a string literal,
+    `[[c6502::inline_arg(text)]]`, such as `msg_print(const char *text
+    [[c6502::inline_arg(text)]])`, and each call passes a string literal,
     which c6502 places after the call's `JSR` as the original does
-    (docs/attributes.md, "inline_string"). That saves the 4 or more
+    (docs/attributes.md, "inline_arg"). That saves the 4 or more
     bytes of the literal's address at each of several hundred calls.
     A routine that falls into `MSG_PRINT` with its caller's text, such
     as `MSG_AT`, `PROMPT_LINE`, or `POPUP_TEXT`, takes its text the same
@@ -93,13 +93,20 @@ declare the library's and the engine's routines and the game's state.
     which c6502 makes a `JMP`. A routine that runs where the runtime
     helpers of that convention aren't in memory, such as U1.SYSTEM's
     `PRINT_INLINE` in page one, takes its text with
-    `[[c6502::inline_string(self_contained)]]` and walks it with
+    `[[c6502::inline_arg(text, self_contained)]]` and walks it with
     `for (; *text != 0; ++text)`, so that it pulls its return address
     and returns past the NUL itself, as the original does. The other
     arguments after a `JSR` (the file library's paths, the menu
     picker, and the table address that `STR_NTH_CAP` reads) become
-    ordinary arguments, since they're addresses or are built at run
-    time.
+    ordinary arguments. `[[c6502::inline_arg]]` would place the
+    constant ones after the `JSR`, but most of them are pointers that
+    arrive in A and X, where a constant takes as many bytes as it
+    does after the `JSR`, and a pointer passed from a variable would
+    then take two stores. With the attribute on `str_nth`,
+    `str_nth_cap`, `menu_pick`, `file_load_at`, and the file
+    library's loads and saves, the program came out 99 bytes larger,
+    and no one of them made it smaller once the helper that copies
+    the bytes was counted.
   - A value passed or returned in a register or a flag becomes a
     parameter or a return value. A routine that returns two things
     returns a struct, or takes a pointer.

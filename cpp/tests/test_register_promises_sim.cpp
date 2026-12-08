@@ -230,14 +230,14 @@ TEST_CASE("register_promises: a function that writes the register can't take an 
   // and the function never reads its return address.
   const std::string src = R"c(unsigned char out[16];
 unsigned char n;
-[[c6502::preserves_x, c6502::preserves_y]] void say(const char *s [[c6502::inline_string]]) {
+[[c6502::preserves_x, c6502::preserves_y]] void say(const char *s [[c6502::inline_arg(text)]]) {
     while (*s) out[n++] = *s++;
 }
 )c";
   // The second takes the self-contained form, which pulls the return
   // address itself and calls no helper.
   const std::string self_contained = R"c(void putch(unsigned char c);
-[[c6502::preserves_x]] void print(const char *s [[c6502::inline_string(self_contained)]]) {
+[[c6502::preserves_x]] void print(const char *s [[c6502::inline_arg(text, self_contained)]]) {
     for (; *s != 0; ++s) putch((unsigned char)*s);
 }
 )c";

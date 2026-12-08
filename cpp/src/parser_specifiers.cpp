@@ -761,6 +761,38 @@ bool take_hw_stack_save(std::optional<Attributes>& attrs) {
   return true;
 }
 
+// Returns the `param_registers` marker of `[[c6502::inline_arg]]` with
+// the argument `arg`, which names `text`, `self_contained`, both, or
+// neither (passes/inline_string.h).
+std::string inline_arg_marker(const AttributeArg& arg) {
+  bool text = false;
+  bool self_contained = false;
+  if (arg.kind == AttributeArg::Kind::kIdentifier) {
+    std::size_t start = 0;
+    while (start <= arg.spelling.size()) {
+      const std::size_t comma = std::min(arg.spelling.find(',', start), arg.spelling.size());
+      const std::string word = arg.spelling.substr(start, comma - start);
+      bool* flag = word == "text" ? &text : word == "self_contained" ? &self_contained : nullptr;
+      if (flag == nullptr || *flag) {
+        throw ParserError("`c6502::inline_arg` takes `text`, `self_contained`, or both, and each "
+                          "of them once; saw " +
+                          arg_repr(arg));
+      }
+      *flag = true;
+      start = comma + 1;
+    }
+  } else if (!arg.is_none()) {
+    throw ParserError("`c6502::inline_arg` takes `text`, `self_contained`, or both; saw " +
+                      arg_repr(arg));
+  }
+  if (!text) {
+    return std::string(self_contained ? passes::inline_string::kValueSelfMarker
+                                      : passes::inline_string::kValueMarker);
+  }
+  return std::string(self_contained ? passes::inline_string::kSelfContainedMarker
+                                    : passes::inline_string::kInlineStringMarker);
+}
+
 std::string register_marker(const std::optional<AttrList>& specs, bool is_register) {
   if (!specs || specs->empty()) {
     return is_register ? "auto" : "";
@@ -770,26 +802,17 @@ std::string register_marker(const std::optional<AttrList>& specs, bool is_regist
         "a parameter takes one attribute: `c6502::in_a`, `c6502::in_x`, `c6502::in_y`, or a "
         "pair such as `c6502::in_ay`, naming the register it arrives in, `c6502::in_carry`, "
         "for a `bool` that arrives in the carry flag, `c6502::zeropage(addr)`, naming its "
-        "zero-page address, or `c6502::inline_string`, "
-        "for a string that follows the JSR");
+        "zero-page address, or `c6502::inline_arg`, "
+        "for an argument that follows the JSR");
   }
   const auto& [name, arg] = (*specs)[0];
-  if (name == "inline_string") {
+  if (name == "inline_arg") {
     if (is_register) {
       throw ParserError(
           "a `register` parameter arrives in a register, so it can't also have "
-          "`[[c6502::inline_string]]`, whose string follows the JSR");
+          "`[[c6502::inline_arg]]`, whose argument follows the JSR");
     }
-    if (arg.is_none()) {
-      return std::string(passes::inline_string::kInlineStringMarker);
-    }
-    if (arg.kind == AttributeArg::Kind::kIdentifier && arg.spelling == "self_contained") {
-      return std::string(passes::inline_string::kSelfContainedMarker);
-    }
-    throw ParserError("`c6502::inline_string` takes no argument, or `self_contained`, which "
-                      "requires the form that pulls the return address itself and uses no "
-                      "runtime helper; saw " +
-                      arg_repr(arg));
+    return inline_arg_marker(arg);
   }
   if (name == "zeropage") {
     if (is_register) {
@@ -860,9 +883,9 @@ FunctionAttributes extract_function_attributes(const std::optional<AttrList>& sp
             "`[[c6502::zeropage]]` places an object, not a function; saw it on " +
             std::string(where));
       }
-      if (name == "inline_string") {
+      if (name == "inline_arg") {
         throw ParserError(
-            "`[[c6502::inline_string]]` goes on the parameter whose string follows the JSR, not "
+            "`[[c6502::inline_arg]]` goes on the parameter whose argument follows the JSR, not "
             "on the function; saw it on " +
             std::string(where));
       }
@@ -908,9 +931,9 @@ std::optional<ir::Type_placement> extract_object_placement(const std::optional<A
     if (spec_name == "section") {
       continue;
     }
-    if (spec_name == "inline_string") {
+    if (spec_name == "inline_arg") {
       throw ParserError(
-          "`[[c6502::inline_string]]` goes on a function's parameter; saw it on object "
+          "`[[c6502::inline_arg]]` goes on a function's parameter; saw it on object "
           "declaration `" +
           n + "`");
     }

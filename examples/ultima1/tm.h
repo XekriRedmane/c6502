@@ -147,8 +147,8 @@ uint8_t idle_poll(void);
 /* Frames the text in a popup (popup_text) or prints it in the
  * viewport (popup_text_nf), inside a window shrunk by one. Each passes
  * the text that follows its JSR on to msg_print(). */
-void popup_text(const char *text [[c6502::inline_string]]);
-void popup_text_nf(const char *text [[c6502::inline_string]]);
+void popup_text(const char *text [[c6502::inline_arg(text)]]);
+void popup_text_nf(const char *text [[c6502::inline_arg(text)]]);
 
 /* ---- Attacking and winning (tm_attack.c) ---------------------------------- */
 

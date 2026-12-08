@@ -17,7 +17,7 @@ signed char f1(void) {
     __c6502_plp();
     return ((((l0) <= (g1))) | (l0));
 }
-static bool f0(signed char p0, unsigned _BitInt(23) p1, unsigned long p2, unsigned _BitInt(23) p3, unsigned char py) {
+static bool f0(signed char p0 [[c6502::inline_arg]], unsigned _BitInt(23) p1, unsigned long p2, unsigned _BitInt(23) p3, unsigned char py) {
     unsigned int l0 = ((p2) ^ (((signed char)(p1))));
     long l1 = p1;
     unsigned _BitInt(23) l2 = ((p1) > (p1));

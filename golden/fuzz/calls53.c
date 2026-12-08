@@ -24,7 +24,7 @@ struct s3 f3(unsigned int p0, int * pp) {
     g0 += l0;
     return ((((3) != ((*pp)))) == (((32767) << ((g1) & 7))));
 }
-[[c6502::preserves_y]] bool f1(register int p0) {
+[[c6502::preserves_y]] bool f1(int p0 [[c6502::inline_arg]]) {
     signed char l0 = ((int)(((int)(g0))));
     unsigned char l1 = ((((100) & (g0))) + (((p0) >= (l0))));
     unsigned long l2 = ((((g0) - (g1))) && (p0));
@@ -40,7 +40,7 @@ struct s3 f3(unsigned int p0, int * pp) {
     g1 += l2;
     return ((signed char)(((l0) || (l2))));
 }
-static unsigned long f0(const char *ps [[c6502::inline_string(self_contained)]]) {
+static unsigned long f0(const char *ps [[c6502::inline_arg(text, self_contained)]]) {
     int l0 = g1;
     int l1 = g1;
     unsigned char l2 = ((((g1) == (l0))) & (((l1) != (g1))));

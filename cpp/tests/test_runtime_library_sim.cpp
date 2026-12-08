@@ -346,7 +346,7 @@ TEST_CASE("runtime_library sim: inline_str_arg and inline_str_ret") {
   // only its NUL.
   const std::string src =
       "#include <stdint.h>\n"
-      "uint16_t len(const char *s [[c6502::inline_string]]) {\n"
+      "uint16_t len(const char *s [[c6502::inline_arg(text)]]) {\n"
       "    uint16_t n = 0;\n"
       "    while (s[n]) n++;\n"
       "    return n;\n"
@@ -362,6 +362,58 @@ TEST_CASE("runtime_library sim: inline_str_arg and inline_str_ret") {
   CHECK(own.count("inline_str_arg") == 1);
   CHECK(own.count("inline_str_ret") == 1);
   CHECK(run_without_sim_helpers(exe).result == 3 + 4 * 300);
+}
+
+TEST_CASE("runtime_library sim: inline_args") {
+  // Three functions that take 4 bytes after the JSR make the helper
+  // form the smaller one. `r` checks that A, X, and Y reach the
+  // function through the helper. Each of the 40 calls in `main` puts 4
+  // bytes after its JSR, so its code crosses a page. The pads shift it
+  // by 4 bytes at a time through every place a call can sit against
+  // the page, which steps the return address's high byte in some of
+  // the runs.
+  for (int pads = 0; pads < 7; ++pads) {
+    CAPTURE(pads);
+    std::string src =
+        "#include <stdint.h>\n"
+        "uint8_t out[256];\n"
+        "uint8_t n;\n"
+        "void put(uint8_t c) { out[n++] = c; }\n"
+        "void p1(uint8_t v [[c6502::inline_arg]]) { put(v); }\n"
+        "void w1(uint32_t v [[c6502::inline_arg]]) { put(1); put((uint8_t)v); put((uint8_t)(v >> 8));"
+        " put((uint8_t)(v >> 16)); put((uint8_t)(v >> 24)); }\n"
+        "void w2(uint32_t v [[c6502::inline_arg]]) { w1(v + 1); }\n"
+        "void w3(uint32_t v [[c6502::inline_arg]]) { w1(v ^ 0xFFFFFFFF); }\n"
+        "void r(uint8_t a [[c6502::in_a]], uint32_t v [[c6502::inline_arg]], uint8_t x "
+        "[[c6502::in_x]], uint8_t y [[c6502::in_y]]) { put(a); put(x); put(y); w1(v); }\n"
+        "int main(void) {\n";
+    std::vector<int> want;
+    const auto w1 = [&](std::uint32_t v) {
+      want.push_back(1);
+      for (int k = 0; k < 4; ++k) want.push_back(static_cast<int>((v >> (8 * k)) & 0xFF));
+    };
+    for (int k = 0; k < pads; ++k) {
+      src += "    p1(" + std::to_string(k + 1) + ");\n";
+      want.push_back(k + 1);
+    }
+    for (std::uint32_t k = 0; k < 40; ++k) {
+      const std::uint32_t v = k * 0x01030507u + 0x10203040u;
+      const char* fn = k % 3 == 0 ? "w1" : k % 3 == 1 ? "w2" : "w3";
+      src += std::string("    ") + fn + "(" + std::to_string(v) + "UL);\n";
+      w1(k % 3 == 0 ? v : k % 3 == 1 ? v + 1 : ~v);
+    }
+    src += "    r(0xA1, 0x55667788UL, 0xB2, 0xC3);\n"
+           "    int sum = 0;\n"
+           "    for (uint8_t i = 0; i < n; i++) sum = (sum * 3 + out[i]) & 0x3FFF;\n"
+           "    return sum;\n}\n";
+    for (const int b : {0xA1, 0xB2, 0xC3}) want.push_back(b);
+    w1(0x55667788u);
+    int sum = 0;
+    for (const int b : want) sum = (sum * 3 + b) & 0x3FFF;
+    const Exe exe = build(src);
+    CHECK(own_helpers(exe.elf).count("inline_args") == 1);
+    CHECK(run_without_sim_helpers(exe).result == sum);
+  }
 }
 
 // Checks each expression of `exprs`, a 16-bit product of the bytes `x`
@@ -413,7 +465,8 @@ TEST_CASE("runtime_library sim: every helper is tested") {
   const std::set<std::string> tested = {"mul8",      "udivmod8",  "sdivmod8", "asl8",  "lsr8",  "asr8",  "mul16",
                                         "udivmod16", "sdivmod16", "asl16",    "lsr16", "asr16", "mul32", "udivmod32",
                                         "sdivmod32", "asl32",     "lsr32",    "asr32", "bin16_to_bcd",
-                                        "inline_str_arg", "inline_str_ret", "umul8x8"};
+                                        "inline_str_arg", "inline_str_ret", "umul8x8",
+                                        "inline_args"};
   for (const std::string& name : helper_names()) CHECK_MESSAGE(tested.count(name) == 1, name);
 }
 

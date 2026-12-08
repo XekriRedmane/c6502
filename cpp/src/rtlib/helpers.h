@@ -42,7 +42,7 @@ const std::vector<std::string>& decimal_mode_helpers();
 
 // The helpers of the inline-string convention
 // (docs/calling_conventions.md, "Strings after the JSR"). A function
-// with an `[[c6502::inline_string]]` parameter that reads the string
+// with an `[[c6502::inline_arg(text)]]` parameter that reads the string
 // calls `inline_str_arg` as it starts, which returns the string's
 // address, one more than the return address on the hardware stack, in
 // A (low) and X (high) and leaves Y alone. Every such function calls
@@ -56,7 +56,14 @@ const std::vector<std::string>& decimal_mode_helpers();
 inline constexpr const char* kInlineStrArg = "inline_str_arg";
 inline constexpr const char* kInlineStrRet = "inline_str_ret";
 
-// Returns whether `name` is one of the two helpers above, which read
+// The helper that the entry `<f>@in` of a function with
+// `[[c6502::inline_arg]]` value parameters calls, with a descriptor of
+// the value bytes after its JSR, to copy the bytes after the JSR that
+// called `<f>@in` into `<f>`'s slots (passes/inline_args.h). It reads
+// both return addresses after a `TSX`, so the entry calls it first.
+inline constexpr const char* kInlineArgs = "inline_args";
+
+// Returns whether `name` is one of the three helpers above, which read
 // the return address of the function that calls them, so that no pass
 // moves a call of one into another function or turns it into a `JMP`.
 bool reads_return_address(const std::string& name);

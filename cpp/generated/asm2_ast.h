@@ -100,6 +100,63 @@ struct IndexedData {
   bool operator==(const IndexedData& other) const;
 };
 
+// static_init
+struct CharInit;
+struct IntInit;
+struct LongInit;
+struct LongLongInit;
+struct FloatInit;
+struct DoubleInit;
+struct AddressInit;
+struct AddressByteInit;
+struct StringInit;
+struct ZeroInit;
+using Type_static_init = std::variant<CharInit, IntInit, LongInit, LongLongInit, FloatInit, DoubleInit, AddressInit, AddressByteInit, StringInit, ZeroInit>;
+struct CharInit {
+  ::c6502::asdl::Int value = 0;
+  bool operator==(const CharInit& other) const;
+};
+struct IntInit {
+  ::c6502::asdl::Int value = 0;
+  bool operator==(const IntInit& other) const;
+};
+struct LongInit {
+  ::c6502::asdl::Int value = 0;
+  bool operator==(const LongInit& other) const;
+};
+struct LongLongInit {
+  ::c6502::asdl::Int value = 0;
+  bool operator==(const LongLongInit& other) const;
+};
+struct FloatInit {
+  ::c6502::asdl::Int bits = 0;
+  bool operator==(const FloatInit& other) const;
+};
+struct DoubleInit {
+  ::c6502::asdl::Int bits = 0;
+  bool operator==(const DoubleInit& other) const;
+};
+struct AddressInit {
+  std::string name;
+  ::c6502::asdl::Int offset = 0;
+  bool operator==(const AddressInit& other) const;
+};
+struct AddressByteInit {
+  std::string name;
+  ::c6502::asdl::Int offset = 0;
+  bool high = false;
+  bool operator==(const AddressByteInit& other) const;
+};
+struct StringInit {
+  std::string str;
+  ::c6502::asdl::Int bytes = 0;
+  bool operator==(const StringInit& other) const;
+};
+struct ZeroInit {
+  ::c6502::asdl::Int bytes = 0;
+  bool operator==(const ZeroInit& other) const;
+};
+
 // condition
 struct CC;
 struct CS;
@@ -142,6 +199,7 @@ struct Add;
 struct Sub;
 struct Call;
 struct InlineBytes;
+struct InlineValues;
 struct StackPointerToX;
 struct ClearCarry;
 struct SetCarry;
@@ -172,7 +230,7 @@ struct LoadAddress;
 struct Comment;
 struct Blank;
 struct XToStackPointer;
-using Type_instruction = std::variant<Mov, Return, Add, Sub, Call, InlineBytes, StackPointerToX, ClearCarry, SetCarry, Inc, Dec, Push, Pop, SetDecimal, ClearDecimal, PushStatus, PullStatus, SetInterruptDisable, ClearInterruptDisable, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, Branch, JumpTable, Compare, BitTest, LoadAddress, Comment, Blank, XToStackPointer>;
+using Type_instruction = std::variant<Mov, Return, Add, Sub, Call, InlineBytes, InlineValues, StackPointerToX, ClearCarry, SetCarry, Inc, Dec, Push, Pop, SetDecimal, ClearDecimal, PushStatus, PullStatus, SetInterruptDisable, ClearInterruptDisable, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, Branch, JumpTable, Compare, BitTest, LoadAddress, Comment, Blank, XToStackPointer>;
 struct Mov {
   Type_operand src;
   Type_operand dst;
@@ -198,6 +256,10 @@ struct Call {
 struct InlineBytes {
   std::string bytes;
   bool operator==(const InlineBytes& other) const;
+};
+struct InlineValues {
+  std::vector<Type_static_init> values;
+  bool operator==(const InlineValues& other) const;
 };
 struct StackPointerToX {
   bool operator==(const StackPointerToX& other) const;
@@ -320,63 +382,6 @@ struct XToStackPointer {
   bool operator==(const XToStackPointer& other) const;
 };
 
-// static_init
-struct CharInit;
-struct IntInit;
-struct LongInit;
-struct LongLongInit;
-struct FloatInit;
-struct DoubleInit;
-struct AddressInit;
-struct AddressByteInit;
-struct StringInit;
-struct ZeroInit;
-using Type_static_init = std::variant<CharInit, IntInit, LongInit, LongLongInit, FloatInit, DoubleInit, AddressInit, AddressByteInit, StringInit, ZeroInit>;
-struct CharInit {
-  ::c6502::asdl::Int value = 0;
-  bool operator==(const CharInit& other) const;
-};
-struct IntInit {
-  ::c6502::asdl::Int value = 0;
-  bool operator==(const IntInit& other) const;
-};
-struct LongInit {
-  ::c6502::asdl::Int value = 0;
-  bool operator==(const LongInit& other) const;
-};
-struct LongLongInit {
-  ::c6502::asdl::Int value = 0;
-  bool operator==(const LongLongInit& other) const;
-};
-struct FloatInit {
-  ::c6502::asdl::Int bits = 0;
-  bool operator==(const FloatInit& other) const;
-};
-struct DoubleInit {
-  ::c6502::asdl::Int bits = 0;
-  bool operator==(const DoubleInit& other) const;
-};
-struct AddressInit {
-  std::string name;
-  ::c6502::asdl::Int offset = 0;
-  bool operator==(const AddressInit& other) const;
-};
-struct AddressByteInit {
-  std::string name;
-  ::c6502::asdl::Int offset = 0;
-  bool high = false;
-  bool operator==(const AddressByteInit& other) const;
-};
-struct StringInit {
-  std::string str;
-  ::c6502::asdl::Int bytes = 0;
-  bool operator==(const StringInit& other) const;
-};
-struct ZeroInit {
-  ::c6502::asdl::Int bytes = 0;
-  bool operator==(const ZeroInit& other) const;
-};
-
 // top_level
 struct Function;
 struct StaticVariable;
@@ -440,6 +445,7 @@ enum class Kind_instruction : std::uint8_t {
   Sub,
   Call,
   InlineBytes,
+  InlineValues,
   StackPointerToX,
   ClearCarry,
   SetCarry,
@@ -569,6 +575,40 @@ inline bool IndexedData::operator==(const IndexedData& other) const {
       && offset == other.offset
       && index == other.index;
 }
+inline bool CharInit::operator==(const CharInit& other) const {
+  return value == other.value;
+}
+inline bool IntInit::operator==(const IntInit& other) const {
+  return value == other.value;
+}
+inline bool LongInit::operator==(const LongInit& other) const {
+  return value == other.value;
+}
+inline bool LongLongInit::operator==(const LongLongInit& other) const {
+  return value == other.value;
+}
+inline bool FloatInit::operator==(const FloatInit& other) const {
+  return bits == other.bits;
+}
+inline bool DoubleInit::operator==(const DoubleInit& other) const {
+  return bits == other.bits;
+}
+inline bool AddressInit::operator==(const AddressInit& other) const {
+  return name == other.name
+      && offset == other.offset;
+}
+inline bool AddressByteInit::operator==(const AddressByteInit& other) const {
+  return name == other.name
+      && offset == other.offset
+      && high == other.high;
+}
+inline bool StringInit::operator==(const StringInit& other) const {
+  return str == other.str
+      && bytes == other.bytes;
+}
+inline bool ZeroInit::operator==(const ZeroInit& other) const {
+  return bytes == other.bytes;
+}
 inline bool CC::operator==(const CC&) const {
   return true;
 }
@@ -613,6 +653,9 @@ inline bool Call::operator==(const Call& other) const {
 }
 inline bool InlineBytes::operator==(const InlineBytes& other) const {
   return bytes == other.bytes;
+}
+inline bool InlineValues::operator==(const InlineValues& other) const {
+  return values == other.values;
 }
 inline bool StackPointerToX::operator==(const StackPointerToX&) const {
   return true;
@@ -715,40 +758,6 @@ inline bool Blank::operator==(const Blank&) const {
 inline bool XToStackPointer::operator==(const XToStackPointer&) const {
   return true;
 }
-inline bool CharInit::operator==(const CharInit& other) const {
-  return value == other.value;
-}
-inline bool IntInit::operator==(const IntInit& other) const {
-  return value == other.value;
-}
-inline bool LongInit::operator==(const LongInit& other) const {
-  return value == other.value;
-}
-inline bool LongLongInit::operator==(const LongLongInit& other) const {
-  return value == other.value;
-}
-inline bool FloatInit::operator==(const FloatInit& other) const {
-  return bits == other.bits;
-}
-inline bool DoubleInit::operator==(const DoubleInit& other) const {
-  return bits == other.bits;
-}
-inline bool AddressInit::operator==(const AddressInit& other) const {
-  return name == other.name
-      && offset == other.offset;
-}
-inline bool AddressByteInit::operator==(const AddressByteInit& other) const {
-  return name == other.name
-      && offset == other.offset
-      && high == other.high;
-}
-inline bool StringInit::operator==(const StringInit& other) const {
-  return str == other.str
-      && bytes == other.bytes;
-}
-inline bool ZeroInit::operator==(const ZeroInit& other) const {
-  return bytes == other.bytes;
-}
 inline bool Function::operator==(const Function& other) const {
   return name == other.name
       && is_global == other.is_global
@@ -812,6 +821,8 @@ void write(::c6502::asdl::Writer& w, const Call& v);
 Call read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Call>);
 void write(::c6502::asdl::Writer& w, const InlineBytes& v);
 InlineBytes read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<InlineBytes>);
+void write(::c6502::asdl::Writer& w, const InlineValues& v);
+InlineValues read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<InlineValues>);
 void write(::c6502::asdl::Writer& w, const StackPointerToX& v);
 StackPointerToX read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<StackPointerToX>);
 void write(::c6502::asdl::Writer& w, const ClearCarry& v);
@@ -952,6 +963,7 @@ void repr(std::string& out, const Add& v);
 void repr(std::string& out, const Sub& v);
 void repr(std::string& out, const Call& v);
 void repr(std::string& out, const InlineBytes& v);
+void repr(std::string& out, const InlineValues& v);
 void repr(std::string& out, const StackPointerToX& v);
 void repr(std::string& out, const ClearCarry& v);
 void repr(std::string& out, const SetCarry& v);
@@ -1037,6 +1049,7 @@ void pretty(std::string& out, const Add& v, int depth);
 void pretty(std::string& out, const Sub& v, int depth);
 void pretty(std::string& out, const Call& v, int depth);
 void pretty(std::string& out, const InlineBytes& v, int depth);
+void pretty(std::string& out, const InlineValues& v, int depth);
 void pretty(std::string& out, const StackPointerToX& v, int depth);
 void pretty(std::string& out, const ClearCarry& v, int depth);
 void pretty(std::string& out, const SetCarry& v, int depth);

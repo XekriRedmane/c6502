@@ -1,5 +1,6 @@
-// Shares a string literal that several calls of a unit pass to the same
-// inline-string parameter (docs/attributes.md, "inline_string").
+// Shares the bytes after the JSR, a string literal, constant value
+// arguments, or both, that several calls of a unit pass to the same
+// function (docs/attributes.md, "inline_arg").
 //
 // Pattern
 //
@@ -106,7 +107,7 @@ asm_ast::Program apply_string_stubs(asm_ast::Program prog, const SectionInfos& s
     const auto& instrs = fn->instructions;
     for (std::size_t k = 0; k < instrs.size(); ++k) {
       const auto* call = as<ir::Call>(instrs[k]);
-      if (call == nullptr || !call->inline_string) {
+      if (call == nullptr || !call->inline_args) {
         continue;
       }
       const auto [it, added] = index.try_emplace(key_of(section, *call), groups.size());
@@ -162,7 +163,7 @@ asm_ast::Program apply_string_stubs(asm_ast::Program prog, const SectionInfos& s
                         ir::Call{.name = name,
                                  .reg_args = g.call.reg_args,
                                  .preserves = g.call.preserves,
-                                 .inline_string = std::nullopt});
+                                 .inline_args = std::nullopt});
       }
     }
   }

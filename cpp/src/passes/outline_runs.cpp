@@ -130,12 +130,12 @@ bool runnable(const ir::Type_instruction& ins,
   if (!ok) {
     return false;
   }
-  // A call with an inline string can't end a run, where it would become
+  // A call with inline arguments can't end a run, where it would become
   // a `JMP`, and a call of a helper that reads its caller's return
   // address can't move into a function of its own, where it would read
   // that function's.
   if (const auto* call = as<ir::Call>(ins)) {
-    if (!call->reg_args.empty() || !call->preserves.empty() || call->inline_string ||
+    if (!call->reg_args.empty() || !call->preserves.empty() || call->inline_args ||
         rtlib::reads_return_address(call->name)) {
       return false;
     }

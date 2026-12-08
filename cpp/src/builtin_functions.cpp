@@ -99,7 +99,7 @@ std::optional<int> builtin_arity(std::string_view name) {
   if (name == kBcdAdd || name == kBcdSub) {
     return 2;
   }
-  if (name == kBcdCkdAdd || name == kBcdCkdSub) {
+  if (name == kBcdCkdAdd || name == kBcdCkdSub || is_ckd_builtin(name)) {
     return 3;
   }
   if (name == kBinToBcd || find_stdbit_builtin(name) != nullptr) {
@@ -112,6 +112,10 @@ std::optional<int> builtin_arity(std::string_view name) {
 }
 
 bool is_builtin(std::string_view name) { return builtin_arity(name).has_value(); }
+
+bool is_ckd_builtin(std::string_view name) {
+  return name == kCkdAdd || name == kCkdSub || name == kCkdMul;
+}
 
 bool is_status_builtin(std::string_view name) {
   return name == kSei || name == kCli || name == kPhp || name == kPlp;

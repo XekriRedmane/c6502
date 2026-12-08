@@ -4,6 +4,30 @@ int v2 = ((int)1);
 long v3 = ((long)1L);
 unsigned long v4 = ((unsigned long)2839491241UL);
 int v5 = ((int)65535UL);
+int ckd8(void) {
+    unsigned long long r;
+    return __c6502_ckd_sub(&r, ((unsigned long long)v3), v0) != 1 || r != ((unsigned long long)0xFFFFFFFFFFFFFFFEULL);
+}
+int ckd9(void) {
+    int r;
+    return __c6502_ckd_mul(&r, ((short)0x0ULL), (0 + (v3 >= 19))) != 0 || r != ((int)0x0ULL);
+}
+int ckd10(void) {
+    int r;
+    return __c6502_ckd_sub(&r, ((unsigned long long)v0), ((long)v5)) != 0 || r != ((int)0x4ULL);
+}
+int ckd11(void) {
+    unsigned char r;
+    return __c6502_ckd_mul(&r, (6 + (v2 >= 14)), v1) != 1 || r != ((unsigned char)0xECULL);
+}
+int ckd(void) {
+    int fail = 0;
+    if (ckd8()) fail |= 256;
+    if (ckd9()) fail |= 512;
+    if (ckd10()) fail |= 1024;
+    if (ckd11()) fail |= 2048;
+    return fail;
+}
 int check(void) {
     int fail = 0;
     { long r = ((long)2147483648UL); if (r != ((long)2147483648UL)) fail |= 1; }
@@ -16,4 +40,4 @@ int check(void) {
     { unsigned int r = ((unsigned int)256u); if (r != ((unsigned int)256u)) fail |= 128; }
     return fail;
 }
-int main(void) { return check(); }
+int main(void) { return check() | ckd(); }

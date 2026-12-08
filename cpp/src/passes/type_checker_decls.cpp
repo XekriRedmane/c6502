@@ -744,6 +744,9 @@ Type TypeChecker::check_builtin_call(ir::FunctionCall& exp) {
   if (exp.name == bf::kBinToBcd) {
     return check_bin_to_bcd_call(exp);
   }
+  if (bf::is_ckd_builtin(exp.name)) {
+    return check_ckd_call(exp);
+  }
   if (bf::find_stdbit_builtin(exp.name) != nullptr) {
     return check_stdbit_call(exp);
   }
@@ -833,6 +836,53 @@ Type TypeChecker::check_bcd_call(ir::FunctionCall& exp) {
   const Type result_t = check_bcd_operands(exp, 0, std::nullopt);
   exp.data_type = result_t;
   return result_t;
+}
+
+// Types `__c6502_ckd_add(result, a, b)`, `__c6502_ckd_sub`, and
+// `__c6502_ckd_mul` (C23 §7.20), which <stdckdint.h> names `ckd_add`,
+// `ckd_sub`, and `ckd_mul`. `result` points to a modifiable integer
+// object, `a` and `b` are integers, and none of the three types may be
+// plain `char`, `bool`, or bit-precise. The operands keep their own
+// types, since the operation is on their values as mathematical
+// integers, and the call is a `bool`.
+Type TypeChecker::check_ckd_call(ir::FunctionCall& exp) {
+  auto& args = exp.args;
+  const std::string spelled =
+      "ckd_" + exp.name.substr(std::string_view("__c6502_ckd_").size());
+  const std::string rule =
+      "C23 §7.20 takes an integer type other than plain char, bool, and a bit-precise type";
+  const auto allowed = [](const Type& t) {
+    return is_integer_type(t) && !asdl::isa<ir::Bool, ir::Char, ir::BitInt>(t);
+  };
+  check_exp(args[0]);
+  const std::optional<Type>& pt = data_type_of(args[0]);
+  const Type* pointee = nullptr;
+  if (pt && is_pointer_type(strip_quals(*pt))) {
+    pointee = &*std::get<ir::Pointer>(strip_quals(*pt)).referenced_type;
+  }
+  if (pointee == nullptr) {
+    fail("argument 1 of " + spelled + " has type " + c_type_or_none(pt) +
+         "; it points to the object that receives the result");
+  }
+  if (asdl::isa<ir::Const>(*pointee)) {
+    fail("argument 1 of " + spelled + " points to a const object (" + c_type(*pointee) +
+         "), which can't receive the result");
+  }
+  if (!allowed(strip_quals(*pointee))) {
+    fail("argument 1 of " + spelled + " points to " + c_type(strip_quals(*pointee)) + "; " +
+         rule);
+  }
+  for (std::size_t k = 1; k < 3; ++k) {
+    check_exp(args[k]);
+    args[k] = decay_if_array(std::move(args[k]));
+    const std::optional<Type>& at = data_type_of(args[k]);
+    if (!at || !allowed(strip_quals(*at))) {
+      fail("argument " + std::to_string(k + 1) + " of " + spelled + " has type " +
+           c_type_or_none(at) + "; " + rule);
+    }
+  }
+  exp.data_type = ir::Bool{};
+  return ir::Bool{};
 }
 
 // Types `__c6502_bcd_ckd_add(result, a, b)` and `__c6502_bcd_ckd_sub`.

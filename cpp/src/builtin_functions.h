@@ -21,6 +21,13 @@ inline constexpr std::string_view kBcdSub = "__c6502_bcd_sub";
 // of the top byte.
 inline constexpr std::string_view kBcdCkdAdd = "__c6502_bcd_ckd_add";
 inline constexpr std::string_view kBcdCkdSub = "__c6502_bcd_ckd_sub";
+// C23's checked integer arithmetic (§7.20), which <stdckdint.h> names
+// `ckd_add`, `ckd_sub`, and `ckd_mul`. Each stores the exact result,
+// wrapped to the type of `*result`, and returns whether that type can't
+// hold it.
+inline constexpr std::string_view kCkdAdd = "__c6502_ckd_add";
+inline constexpr std::string_view kCkdSub = "__c6502_ckd_sub";
+inline constexpr std::string_view kCkdMul = "__c6502_ckd_mul";
 inline constexpr std::string_view kBinToBcd = "__c6502_bin_to_bcd";
 inline constexpr std::string_view kResetStack = "__c6502_reset_stack";
 // C23's `unreachable()` (§7.21.1), which <stddef.h> defines as a call
@@ -75,6 +82,9 @@ std::optional<int> builtin_arity(std::string_view name);
 
 // Returns whether `name` is a builtin.
 bool is_builtin(std::string_view name);
+
+// Returns whether `name` is `kCkdAdd`, `kCkdSub`, or `kCkdMul`.
+bool is_ckd_builtin(std::string_view name);
 
 // The accumulator and the carry after a decimal-mode ADC or SBC.
 struct ByteResult {

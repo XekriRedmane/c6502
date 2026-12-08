@@ -122,6 +122,23 @@ that reaches it. On the 6502, an unoptimized function returns at that
 point, and an optimized one goes on as if the condition had been
 false.
 
+## `<stdckdint.h>`
+
+C23's `ckd_add`, `ckd_sub`, and `ckd_mul` (§7.20) store the exact
+result of their operands through their first argument, wrapped to the
+type of `*result`, and return `true` when that type can't hold it.
+They take every integer type except plain `char`, `bool`, and the
+bit-precise types. C23 also excludes enumerated types, and c6502 takes
+an enum as its underlying integer type, since the type checker doesn't
+keep the two apart. When the type of `*result` holds both operands, an
+add or subtract is one ADC or SBC chain, and the flag is its carry for
+an unsigned result and its overflow flag for a signed one. So
+`if (ckd_add(&r8, x8, 9 + (x8 >= 10)))` on `unsigned char`s is a byte's
+`ADC` and a branch on the carry. Any other call computes the result in
+a type wide enough to hold it and compares it with the result type's
+limits, and a result that needs more than 64 bits is checked from the
+carry or the product of the 64-bit magnitudes.
+
 ## Packed BCD
 
 Three builtins work with packed BCD in the 6502's decimal mode.

@@ -256,6 +256,14 @@ module TAC {
         -- `BcdAdd` (`BcdSubtract`) of the same operands, and tac_to_asm
         -- lowers such a pair to one `DecimalArith` and a capture of C.
         | BcdAddCarry | BcdSubtractBorrow
+        -- What C23's `ckd_add` and `ckd_sub` (<stdckdint.h>) return when
+        -- `*result`'s type holds both operands: the carry out of `Add`
+        -- of the same unsigned operands, the borrow out of `Subtract`
+        -- (src1 < src2), or the signed overflow of either. `dst` is a
+        -- `bool`. c99_to_tac writes one right before the `Add` or
+        -- `Subtract` of the same operands, and tac_to_asm lowers such a
+        -- pair to one ADC or SBC chain and a capture of C or V.
+        | AddCarry | SubtractBorrow | AddOverflow | SubtractOverflow
     -- TAC's `data_type` sum covers c99's object-typed scalar
     -- categories. Pointer is its own variant because a 6502 address
     -- (2 bytes) is narrower than `Long` (4 bytes) under the

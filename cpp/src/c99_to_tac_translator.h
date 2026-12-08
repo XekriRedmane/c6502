@@ -223,6 +223,10 @@ struct Translator {
   void translate_declaration(const c99::Type_declaration& decl, Instrs& instrs);
   void translate_var_init(const c99::Type_var_decl& vd, Instrs& instrs);
   Val translate_builtin(const c99::FunctionCall& exp, Instrs& instrs);
+  Val translate_ckd(const c99::FunctionCall& exp, Instrs& instrs);
+  Val translate_wide_ckd(std::string_view name, const Val& a, const Type& a_t, const Val& b,
+                         const Type& b_t, const Type& r_t, const Val& result_ptr,
+                         bool result_volatile, Instrs& instrs);
   Val translate_stdbit(const c99::FunctionCall& exp, std::string_view operation, Instrs& instrs);
   Val stdbit_count_result(const tac::Var& n, const Type& result_t, Instrs& instrs);
 

@@ -4,6 +4,30 @@ unsigned char v2 = ((unsigned char)255);
 long v3 = ((long)3L);
 _BitInt(29) v4 = ((_BitInt(29))0x1ULL);
 _BitInt(29) v5 = ((_BitInt(29))0xAULL);
+int ckd8(void) {
+    unsigned long r;
+    return __c6502_ckd_add(&r, (17 + (v2 >= 17)), v0) != 0 || r != ((unsigned long)0x1AULL);
+}
+int ckd9(void) {
+    long long r;
+    return __c6502_ckd_mul(&r, v2, ((long)v1)) != 0 || r != ((long long)0xFFFFFFFFFFFFFF01ULL);
+}
+int ckd10(void) {
+    signed char r;
+    return __c6502_ckd_add(&r, ((unsigned short)0x0ULL), ((long)v0)) != 0 || r != ((signed char)0x8ULL);
+}
+int ckd11(void) {
+    int r;
+    return __c6502_ckd_mul(&r, ((unsigned char)0xF9ULL), (6 + (v2 >= 0))) != 0 || r != ((int)0x6CFULL);
+}
+int ckd(void) {
+    int fail = 0;
+    if (ckd8()) fail |= 256;
+    if (ckd9()) fail |= 512;
+    if (ckd10()) fail |= 1024;
+    if (ckd11()) fail |= 2048;
+    return fail;
+}
 int check(void) {
     int fail = 0;
     { _BitInt(29) r = v4; if (r != ((_BitInt(29))0x1ULL)) fail |= 1; }
@@ -16,4 +40,4 @@ int check(void) {
     { unsigned long r = ((unsigned long)(((((int)128) == ((unsigned int)32768u)) << (v1 & v4)))); if (r != ((unsigned long)0UL)) fail |= 128; }
     return fail;
 }
-int main(void) { return check(); }
+int main(void) { return check() | ckd(); }

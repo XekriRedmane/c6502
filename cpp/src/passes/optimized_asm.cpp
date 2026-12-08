@@ -44,6 +44,7 @@
 #include "passes/ret_slot_coalescing.h"
 #include "passes/rotate_loop_test.h"
 #include "passes/short_jumps.h"
+#include "passes/store_index_load.h"
 #include "passes/string_stubs.h"
 #include "passes/tail_call.h"
 #include "passes/walking_y.h"
@@ -100,6 +101,8 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = run_to_fixed_point(std::move(prog), sweep);
   pass_order::ran("carry_known");
   prog = apply_carry_known(std::move(prog));
+  pass_order::ran("store_index_load");
+  prog = apply_store_index_load(std::move(prog));
   // The rerolling runs after the last sweep, since the sweep's passes
   // track the byte each copy moves, and a loop's indexed accesses don't
   // name the bytes.

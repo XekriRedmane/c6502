@@ -488,7 +488,7 @@ companion_update:
    LDY   __local_companion_update__sprite_xref
    JSR   compute_screen_x
    STA   __local_companion_update__1
-   LDX   __local_companion_update__1
+   TAX
    LDY   proj_screen_col,X
    LDA   proj_frame_idx,X
    LDX   __local_companion_update__slot

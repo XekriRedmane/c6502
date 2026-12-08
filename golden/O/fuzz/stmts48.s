@@ -313,7 +313,7 @@ f14:
    LDA   __local_f14__5
    AND   #$03
    STA   __local_f14__2
-   LDX   __local_f14__2
+   TAX
    LDA   __local_f14__l15
    STA   HARGS
    LDA   ga3,X

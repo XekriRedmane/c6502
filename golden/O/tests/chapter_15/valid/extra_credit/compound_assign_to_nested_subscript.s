@@ -41,7 +41,7 @@ main:
    ASL
    ASL
    STA   __local_main__4
-   LDX   __local_main__4
+   TAX
    LDA   long_nested_arr+12,X
    STA   HARGS
    LDA   long_nested_arr+13,X

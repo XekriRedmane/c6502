@@ -397,7 +397,7 @@ draw_sprite:
    STA   __local_draw_sprite__6
    LDA   COL_SHIFT_TABLE,X
    STA   __local_draw_sprite__5
-   LDX   __local_draw_sprite__5
+   TAX
    LDA   PIXEL_MASK0,X
    STA   __local_draw_sprite__4
    LDA   PIXEL_MASK1,X
@@ -465,7 +465,7 @@ erase_sprite_at_pixel_coords:
    STA   __local_erase_sprite_at_pixel_coords__6
    LDA   HALF_SCREEN_COL_SHIFT_TABLE,X
    STA   __local_erase_sprite_at_pixel_coords__0
-   LDX   __local_erase_sprite_at_pixel_coords__0
+   TAX
    PLA
    JSR   compute_shifted_sprite
    LDA   __local_erase_sprite_at_pixel_coords__0
@@ -525,7 +525,7 @@ draw_sprite_at_pixel_coords:
    STA   __local_draw_sprite_at_pixel_coords__7
    LDA   HALF_SCREEN_COL_SHIFT_TABLE,X
    STA   __local_draw_sprite_at_pixel_coords__0
-   LDX   __local_draw_sprite_at_pixel_coords__0
+   TAX
    PLA
    JSR   compute_shifted_sprite
    LDA   __local_draw_sprite_at_pixel_coords__0

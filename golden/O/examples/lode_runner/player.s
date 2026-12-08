@@ -878,7 +878,7 @@ keep_digging:
    SEC
    SBC   __local_keep_digging__5
    STA   __local_keep_digging__1
-   LDX   __local_keep_digging__1
+   TAX
    LDA   dig_tables+36,X
    LDY   __local_keep_digging__1
    LDX   dig_tables+49,Y

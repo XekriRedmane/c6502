@@ -491,7 +491,7 @@ f1:
    LDA   (FP),Y
    AND   #$07
    STA   $C0
-   LDX   $C0
+   TAX
    BEQ   .shift_done@6
 .shift_loop@5:
    LDA   $C2

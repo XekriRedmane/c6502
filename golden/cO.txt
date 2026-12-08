@@ -3764,10 +3764,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 403a5573823b605b6c71e42e5edc8f0e15a0c7c892d48b8be44d4516c3883a20 5224
-file prog_t sha256 718bc299a82832bd1b47a7c53fafde4f9e8ff2be50b1b623acf817bfbcc802e8 4996
+file prog sha256 0455bd6c5c09b36f164135bf442b8bcff0c81c9192d3bf37abfa5b1450fbf36b 5224
+file prog_t sha256 43c7726f2b65e502b6ef8efc67d8cb280e35795ab330ef9a4ca65a628a97cec9 4996
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e7eed0ead44dd2e91c1a544e9d0dc900179a22b4f0e737a200337af386e57053 9752
+file unit.o sha256 1abea9df81d5f9f05301c25645950a45f991c129bc1fc31e0388b0c2f1c2cb60 9256
 end
 job tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c
 run ["c6502", "tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c", "-c", "-O", "-o", "unit.o"]
@@ -6899,10 +6899,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 ec53cc9988ba9d4bedc15784f48de2b0acb36719c7a330a258138c1c50b626fa 3232
-file prog_t sha256 b51dc55c52b8c460e5a16f830a1ffde74aab239ac605ee89c5c2be9f1ccb7061 5004
+file prog sha256 4f5932eebfe9c5ec42fb9813c0bcba112eadc901c6f58d2de56f5c23a3c13f8d 3068
+file prog_t sha256 ff3e82fe0bd7a9ffd5bc3c88ffbb4d9ef3298ddec3bd3e7f9fea73ab6937d11d 4840
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0a01516489e4d8af7cad6a44f1cd434a43a8c4f8f06822d014eeaa9936e88dab 8852
+file unit.o sha256 1c6df40aa07898c0149ce47c338159036b014fcaff015a3d1fd72c86cbe9234b 8164
 end
 job tests/chapter_18/valid/no_structure_parameters/libraries/array_of_structs_client.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/libraries/array_of_structs_client.c", "-c", "-O", "-o", "unit.o"]

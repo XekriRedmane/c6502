@@ -324,5 +324,96 @@ int main(void) { return first(data); }
 
 }  // namespace indirect_indexed_correctness
 
+namespace shared_index {
+
+// Ultima I's sky_wipe, cut down. Each line reads the screen at
+// `line[0x1F + k]` and two tables' rows at `row[k]`, where the rows are
+// pointers stepped by 3 past a `continue`. Based 0x1F lower, the rows
+// take the screen's index, so no access swaps Y for `k`.
+const char* const kSkyWipe = R"c(#include <stdint.h>
+uint8_t MASK[120][3];
+uint8_t PIX[120][3];
+uint8_t SCREEN[64][40];
+uint8_t top = 1;
+void wipe(void) {
+    for (uint8_t i = 0; i < 120; i++) {
+        uint8_t line = (uint8_t)(top + i);
+        if (line < 3 || line >= 50)
+            continue;
+        uint8_t *screen = SCREEN[line];
+        for (uint8_t k = 0; k < 3; k++) {
+            uint8_t col = 0x1F + k;
+            screen[col] = (screen[col] & MASK[i][k]) | PIX[i][k];
+        }
+    }
+}
+int main(void) {
+    for (uint8_t r = 0; r < 120; r++)
+        for (uint8_t k = 0; k < 3; k++) {
+            MASK[r][k] = (uint8_t)(0xF0 | (r + k));
+            PIX[r][k] = (uint8_t)(r * 3 + k);
+        }
+    for (uint8_t r = 0; r < 64; r++)
+        for (uint8_t c = 0; c < 40; c++) SCREEN[r][c] = (uint8_t)(r ^ c);
+    wipe();
+    uint16_t sum = 0;
+    for (uint8_t r = 0; r < 64; r++)
+        for (uint8_t c = 0x1E; c < 0x23; c++) sum = (uint16_t)(sum * 5 + SCREEN[r][c]);
+    return (int)(sum & 0x7FFF);
+}
+)c";
+
+TEST_CASE("recognize_indirect_indexed: table rows rebased to share the screen's index") {
+  const auto [a, b] = both_paths(kSkyWipe);
+  CHECK(a == b);
+  const std::string text = codegen(kSkyWipe, true);
+  CHECK(search(R"(#<\(MASK-31\))", text));
+  CHECK(search(R"(#<\(PIX-31\))", text));
+}
+
+// The rebase doesn't fire where `k + c` can pass 0xFF, which would
+// wrap the shared index to the start of the page, or where the row
+// doesn't start at an object's address, which would take a subtract at
+// run time. Each program gives under -O what it gives without.
+TEST_CASE("recognize_indirect_indexed: rows that keep their own index") {
+  const char* const src = R"c(#include <stdint.h>
+uint8_t T[20][32];
+uint8_t BIG[300];
+uint8_t n = 30;
+void wide(void) {
+    for (uint8_t i = 0; i < 20; i++) {
+        uint8_t *out = BIG + i;
+        for (uint8_t k = 0; k < n; k++) {
+            uint8_t col = 0xF0 + k;
+            out[col] ^= T[i][k];
+        }
+    }
+}
+void rows(const uint8_t *from, uint8_t *to) {
+    for (uint8_t i = 0; i < 20; i++, from += 32, to += 3) {
+        for (uint8_t k = 0; k < 4; k++) {
+            uint8_t col = 0x20 + k;
+            to[col] += from[k];
+        }
+    }
+}
+int main(void) {
+    for (uint16_t k = 0; k < 300; k++) BIG[k] = (uint8_t)(k * 7);
+    for (uint8_t r = 0; r < 20; r++)
+        for (uint8_t k = 0; k < 32; k++) T[r][k] = (uint8_t)(r * 32 + k);
+    wide();
+    rows(&T[0][0], BIG);
+    uint16_t sum = 0;
+    for (uint16_t k = 0; k < 300; k++) sum = (uint16_t)(sum * 3 + BIG[k]);
+    return (int)(sum & 0x7FFF);
+}
+)c";
+  const auto [a, b] = both_paths(src);
+  CHECK(a == b);
+  CHECK_FALSE(search(R"(-240\)|-32\))", codegen(src, true)));
+}
+
+}  // namespace shared_index
+
 }  // namespace
 }  // namespace c6502::suite

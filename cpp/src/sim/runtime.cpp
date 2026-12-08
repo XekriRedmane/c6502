@@ -3,7 +3,6 @@
 #include <optional>
 
 #include "asdl/runtime.h"
-#include "binutils/opcodes.h"
 #include "fp_arith.h"
 #include "rtlib/helpers.h"
 #include "sim/assembler.h"
@@ -220,7 +219,7 @@ Runtime build_runtime(const passes::RuntimeLayout& layout) {
   rt.ssp = static_cast<std::uint16_t>(layout.ssp);
   rt.hargs = static_cast<std::uint16_t>(layout.hargs);
   // The helpers of the inline-string convention and `umul8x8` go after
-  // the traps, so that the other helpers, `icall`, and the hooks keep the
+  // the traps, so that the other helpers and the hooks keep the
   // addresses that recorded links were made with.
   asm_ast::Program helpers;
   asm_ast::Program after_traps;
@@ -238,12 +237,7 @@ Runtime build_runtime(const passes::RuntimeLayout& layout) {
     rt.symbols[name] = assembled.symbols.at(name);
   }
   rt.helper_image.assign(assembled.image.begin() + kHelperOrigin, assembled.image.begin() + assembled.code_end);
-  std::int64_t cursor = assembled.code_end;
-  rt.symbols["icall"] = cursor;
-  const std::uint8_t jmp_indirect = *binutils::opcodes::opcode("JMP", binutils::opcodes::Mode::kInd);
-  rt.helper_image.insert(rt.helper_image.end(), {jmp_indirect, static_cast<std::uint8_t>(layout.dptr & 0xFF),
-                                                 static_cast<std::uint8_t>(layout.dptr >> 8)});
-  cursor = (cursor + 3 + 0xF) & ~std::int64_t{0xF};
+  std::int64_t cursor = (assembled.code_end + 0xF) & ~std::int64_t{0xF};
   for (const std::string& name : hooked_helpers()) {
     rt.symbols[name] = cursor;
     rt.hooks[static_cast<std::uint16_t>(cursor)] = make_hook(name, rt.hargs);

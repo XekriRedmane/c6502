@@ -48,7 +48,7 @@ TEST_CASE("sim harness: the helpers are where links have given them") {
   REQUIRE(args.size() == with_ssp.size());
   CHECK(args.front() == "--defsym=__ssp_init=0x7FFF");
   CHECK(args[1] == "--defsym=asl16=0xE338");
-  // `icall` is `JMP (DPTR)` after the helpers, and the helpers that read
+  // `icall` is `JMP (DPTR)` after `bin16_to_bcd`, and the helpers that read
   // a return address and `umul8x8` end the image, the last of them the
   // 88 bytes of `inline_args`.
   const sim::Runtime rt = sim::build_runtime(moved);

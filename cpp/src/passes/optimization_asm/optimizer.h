@@ -133,7 +133,8 @@ OrderedMap<std::string, NameSet> entry_register_limits(const asm_ast::Function& 
 
 // Returns the names whose calls in `prog` write no byte of the pool.
 // They are the runtime helpers (`helper_footprints`), which write only
-// HARGS, DPTR, the stack page, and the registers. A name that `prog`
+// HARGS, DPTR, the stack page, and the registers, apart from `icall`,
+// which jumps to the program's own code. A name that `prog`
 // defines or `symbols` declares as a function is left out, since the
 // link resolves a call of it to the program's own function, which may
 // use the caller-saved bytes.

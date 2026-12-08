@@ -14,6 +14,7 @@
 #include "doctest.h"
 #include "errors.h"
 #include "passes/linker.h"
+#include "passes/runtime_library.h"
 
 namespace {
 
@@ -80,6 +81,22 @@ TEST_CASE("jump_page_rule: a JMP (addr) operand fixed at $xxFF is an error") {
   CHECK(contains(err, "here from $1200"));
   defsyms.insert_or_assign("vec", 0x1300);
   CHECK(error_of(link) == "no error");
+}
+
+// The runtime library's `icall` is `JMP (DPTR)`, and its operand is a
+// relocation that `ld::relocate` checks like any other. `choose_layout`
+// takes DPTR from below $80, so the check never fails on it.
+TEST_CASE("jump_page_rule: the linker checks the operand of icall's JMP (DPTR)") {
+  const elf::ElfFile lib = assemble(::c6502::passes::library_text({"icall"}), "runtime.o");
+  int jumps = 0;
+  for (const elf::SectionPtr& sec : lib.sections) {
+    for (const elf::Reloc* r : ld::indirect_jumps(*sec, lib.symbols)) {
+      CHECK(r->symbol->name == "DPTR");
+      CHECK(r->addend == 0);
+      ++jumps;
+    }
+  }
+  CHECK(jumps == 1);
 }
 
 TEST_CASE("jump_page_rule: the assembler rejects JMP ($xxFF)") {

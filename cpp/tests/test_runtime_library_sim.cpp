@@ -133,10 +133,10 @@ struct Exe {
 };
 
 Exe build(const std::string& src, const std::vector<std::string>& extra = {},
-          const std::optional<std::string>& script = std::nullopt) {
+          const std::optional<std::string>& script = std::nullopt, bool optimize = true) {
   const suite::TempDir tmp;
   const std::string obj = tmp.file("a.o");
-  REQUIRE(suite::compile_object(src, obj) == 0);
+  REQUIRE(suite::compile_object(src, obj, optimize) == 0);
   std::vector<std::string> argv{"c6502", obj, "-o", tmp.file("prog")};
   if (script) {
     suite::write_file(tmp.file("prog.ld"), *script);
@@ -461,12 +461,45 @@ TEST_CASE("runtime_library sim: umul8x8") {
   check_byte_products({{"x * y", kMul}}, {"umul8x8"});
 }
 
+// The unit is compiled without -O, since the linker refuses a function
+// that calls through a pointer under -O, where every function needs a
+// private pool. The calls go through a table, a global, and a
+// parameter.
+TEST_CASE("runtime_library sim: icall") {
+  const std::string src =
+      "#include <stdint.h>\n"
+      "typedef int16_t (*op_t)(int16_t, int16_t);\n"
+      "int16_t add(int16_t a, int16_t b) { return a + b; }\n"
+      "int16_t sub(int16_t a, int16_t b) { return a - b; }\n"
+      "int16_t twice_xor(int16_t a, int16_t b) { return (a << 1) ^ b; }\n"
+      "op_t ops[3] = {add, sub, twice_xor};\n"
+      "op_t chosen;\n"
+      "int16_t apply(op_t f, int16_t a, int16_t b) { return f(a, b); }\n"
+      "int main(void) {\n"
+      "    int16_t total = 0;\n"
+      "    for (uint8_t i = 0; i < 3; i++) total += ops[i](10 + i, 4);\n"
+      "    chosen = sub;\n"
+      "    return (total << 8) | apply(chosen, 100, 1);\n"
+      "}\n";
+  const Exe exe = build(src, {}, std::nullopt, /*optimize=*/false);
+  const std::map<std::string, std::int64_t> own = own_helpers(exe.elf);
+  REQUIRE(own.count("icall") == 1);
+  const Ran ran = run_without_sim_helpers(exe);
+  // 14 + 7 + 28 in the high byte, and 99 in the low.
+  CHECK(ran.result == (49 << 8 | 99));
+  // `JMP (DPTR)`, with DPTR in zero page and its low byte not $FF.
+  const auto at = static_cast<std::size_t>(own.at("icall"));
+  CHECK(ran.memory[at] == 0x6C);
+  CHECK(ran.memory[at + 1] != 0xFF);
+  CHECK(ran.memory[at + 2] == 0x00);
+}
+
 TEST_CASE("runtime_library sim: every helper is tested") {
   const std::set<std::string> tested = {"mul8",      "udivmod8",  "sdivmod8", "asl8",  "lsr8",  "asr8",  "mul16",
                                         "udivmod16", "sdivmod16", "asl16",    "lsr16", "asr16", "mul32", "udivmod32",
                                         "sdivmod32", "asl32",     "lsr32",    "asr32", "bin16_to_bcd",
                                         "inline_str_arg", "inline_str_ret", "umul8x8",
-                                        "inline_args"};
+                                        "inline_args", "icall"};
   for (const std::string& name : helper_names()) CHECK_MESSAGE(tested.count(name) == 1, name);
 }
 

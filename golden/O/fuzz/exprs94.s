@@ -64,11 +64,11 @@ check:
    TAY
    LDA   #$00
    SBC   #$00
-   TAX
+   STA   __local_check__fail_1
    TYA
    ORA   #$01
    STA   __local_check__fail_0
-   TXA
+   LDA   __local_check__fail_1
    BNE   .jcmp_skip@3
    LDA   __local_check__fail_0
    CMP   #$01
@@ -80,8 +80,8 @@ check:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-.if_end@0:
    STA   __local_check__fail_1
+.if_end@0:
    SEC
    SBC   v5
    ORA   #$BB

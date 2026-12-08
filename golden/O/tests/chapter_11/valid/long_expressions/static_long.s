@@ -74,10 +74,10 @@ main:
    STA   foo+6
    STA   foo+7
    BNE   .if_end@1
-   LDA   foo+3
+   LDA   #$40
    CMP   #$40
    BNE   .if_end@1
-   LDA   foo+2
+   LDA   #$00
    BNE   .if_end@1
    TAX
    LDA   #$01

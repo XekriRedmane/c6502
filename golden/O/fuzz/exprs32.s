@@ -89,7 +89,6 @@ check:
    STA   __local_check__fail_0
    LDA   #$00
    STA   __local_check__fail_1
-   LDA   __zpabi_check__v4
 .vthread@0:
    BMI   .sx_neg@3
    LDA   #$00

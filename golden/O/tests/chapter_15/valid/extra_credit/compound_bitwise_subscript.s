@@ -45,14 +45,13 @@ main:
    BNE   .jcmp_skip@0
    LDA   __local_main__6
    BNE   .jcmp_skip@0
-   LDA   __local_main__7
+   TYA
    BEQ   .if_end@0
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS
 .if_end@0:
-   TYA
    ORA   __local_main__7
    STA   __local_main__arr_8
    LDA   #$80

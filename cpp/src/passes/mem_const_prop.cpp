@@ -43,12 +43,18 @@
 // or `Sub`, the source of an `Xor` other than A, and the right side of
 // a `Compare`.
 //
+// A store of the immediate its byte already holds goes. `LDA #k; STA m`
+// keeps its `LDA #k`, which later passes drop when A and the flags are
+// dead, and a `STA m` of A holding that value goes whole.
+//
 // The boundaries of a block
 //
-// All state is cleared at
+// The state goes on past a `Branch`, since only the branch reaches the
+// instruction after it, with what the flags that didn't take the branch
+// prove (`add_branch_facts`). All state is cleared at
 //
 //   * a `Label`, since control may arrive there from anywhere,
-//   * a `Jump`, `Branch`, `Return`, or `Ret`, which leave the block,
+//   * a `Jump`, `Return`, or `Ret`, which leave the block,
 //   * a `Call`, since the routine called may write any memory,
 //   * a `LoadAddress`, `FunctionPrologue`, `AllocateStack`, or
 //     `DecimalArith`, compound instructions that `asm_to_asm2` expands
@@ -68,17 +74,20 @@
 // Inside the peephole fixed point, before `const_arith_fold`, so that the
 // identity drop sees the substituted operand. It runs after
 // `replace_pseudoregisters`, so no `Pseudo` is left, and before
-// `expand_long_branches`. It doesn't touch branches.
+// `expand_long_branches`. It changes no branch.
 //
 // The substitutions and the updates are functions of the input alone,
 // so a second run gives the same program, which the fixed point needs.
 #include "passes/mem_const_prop.h"
 
+#include <cstddef>
 #include <map>
 #include <optional>
 #include <string>
 #include <tuple>
 #include <utility>
+#include <vector>
+
 
 namespace c6502::passes {
 
@@ -88,6 +97,7 @@ namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 using K = ir::Kind_instruction;
+using Instructions = std::vector<ir::Type_instruction>;
 
 using MemKey = std::tuple<int, std::string, long long, long long>;
 
@@ -327,18 +337,125 @@ void update_state(const ir::Type_instruction& instr, BlockState& state) {
   }
 }
 
+// Returns the byte that the non-volatile load into A at `instr` reads,
+// or none.
+std::optional<MemKey> loaded_byte(const ir::Type_instruction& instr) {
+  const auto* mov = as<ir::Mov>(instr);
+  if (mov == nullptr || mov->is_volatile || !is_reg_a(mov->dst)) {
+    return std::nullopt;
+  }
+  return mem_key(mov->src);
+}
+
+bool is_imm(const ir::Type_operand& op, asdl::Int value) {
+  const auto* imm = as<ir::Imm>(op);
+  return imm != nullptr && imm->value == value;
+}
+
+// Adds to `state` what the branch at `instrs[i]` proves on the way past
+// it, where the flags it reads are the ones that don't take it.
+//
+//   LDA m; BNE                  m and A are 0
+//   LDA m; CMP #k; BNE          m and A are k
+//   LDA m; SBC #0; BCS          m is 0 and A is $FF
+//
+// The last is the high byte of a 16-bit `m < k` with k below 256. The
+// carry comes out clear only when the low byte's compare borrowed and
+// `m - 0` borrowed again, which takes m = 0.
+void add_branch_facts(const Instructions& instrs, std::size_t i, BlockState& state) {
+  const auto& br = std::get<ir::Branch>(instrs[i]);
+  if (i < 1) {
+    return;
+  }
+  const ir::Type_instruction& prev = instrs[i - 1];
+  if (isa<ir::NE>(br.cond)) {
+    if (const auto key = loaded_byte(prev)) {
+      state.a_value = 0;
+      state.mem_value[*key] = 0;
+      return;
+    }
+    const auto* cmp = as<ir::Compare>(prev);
+    const auto* k = cmp != nullptr ? as<ir::Imm>(cmp->right) : nullptr;
+    if (k == nullptr || !is_reg_a(cmp->left)) {
+      return;
+    }
+    state.a_value = low_byte(k->value);
+    if (i >= 2) {
+      if (const auto key = loaded_byte(instrs[i - 2])) {
+        state.mem_value[*key] = low_byte(k->value);
+      }
+    }
+    return;
+  }
+  if (isa<ir::CS>(br.cond) && i >= 2) {
+    const auto* sub = as<ir::Sub>(prev);
+    if (sub == nullptr || !is_reg_a(sub->dst) || !is_imm(sub->src, 0)) {
+      return;
+    }
+    if (const auto key = loaded_byte(instrs[i - 2])) {
+      state.a_value = 0xFF;
+      state.mem_value[*key] = 0;
+    }
+  }
+}
+
+// Returns what replaces a store of the value its byte already holds: a
+// constant's `LDA #k; STA m` keeps only its load, which sets A and the
+// flags as before, and a `STA m` goes.
+std::optional<std::optional<ir::Type_instruction>> known_store(const ir::Type_instruction& instr,
+                                                               const BlockState& state) {
+  const auto* mov = as<ir::Mov>(instr);
+  if (mov == nullptr || mov->is_volatile) {
+    return std::nullopt;
+  }
+  const auto key = mem_key(mov->dst);
+  if (!key) {
+    return std::nullopt;
+  }
+  const auto held = state.mem_value.find(*key);
+  if (held == state.mem_value.end()) {
+    return std::nullopt;
+  }
+  if (const auto* imm = as<ir::Imm>(mov->src); imm != nullptr && low_byte(imm->value) == held->second) {
+    return std::optional<ir::Type_instruction>(
+        ir::Mov{.src = mov->src, .dst = ir::Reg{.reg = ir::A{}}});
+  }
+  if (is_reg_a(mov->src) && state.a_value == held->second) {
+    return std::optional<ir::Type_instruction>();
+  }
+  return std::nullopt;
+}
+
 void rewrite_function(ir::Function& fn) {
   BlockState state;
-  for (auto& instr : fn.instructions) {
+  Instructions out;
+  out.reserve(fn.instructions.size());
+  for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
+    ir::Type_instruction instr = std::move(fn.instructions[i]);
+    if (isa<ir::Branch>(instr)) {
+      // The way past a branch is reached from the branch alone, so what
+      // held before it holds there too.
+      out.push_back(std::move(instr));
+      add_branch_facts(out, out.size() - 1, state);
+      continue;
+    }
     if (is_block_boundary(instr)) {
       state.reset();
+      out.push_back(std::move(instr));
       continue;
     }
     if (auto rewritten = substitute(instr, state)) {
       instr = std::move(*rewritten);
+    } else if (auto kept = known_store(instr, state)) {
+      if (!*kept) {
+        continue;
+      }
+      instr = std::move(**kept);
     }
     update_state(instr, state);
+    out.push_back(std::move(instr));
   }
+  fn.instructions = std::move(out);
 }
 
 }  // namespace

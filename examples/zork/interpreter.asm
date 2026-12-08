@@ -269,9 +269,9 @@ __main_end	EQU	$095F
 __main_load_end	EQU	$095F
 __text_load	EQU	$095F
 __text_start	EQU	$095F
-__text_size	EQU	$0F41
-__text_end	EQU	$18A0
-__text_load_end	EQU	$18A0
+__text_size	EQU	$0F3D
+__text_end	EQU	$189C
+__text_load_end	EQU	$189C
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -720,9 +720,9 @@ do_0op:
    PHA
    RTS
 .jtab@0:
-   DC.B  $D2, $0A, $D9, $0A, $E8, $10, $DF, $0A
+   DC.B  $D2, $0A, $D9, $0A, $E4, $10, $DF, $0A
    DC.B  $F1, $0A, $D1, $31, $6A, $32, $FF, $2B
-   DC.B  $E8, $0A, $85, $09, $05, $2C, $F1, $11
+   DC.B  $E8, $0A, $85, $09, $05, $2C, $ED, $11
 .case@4:
    LDX   #$00
    LDA   #$01
@@ -757,9 +757,9 @@ do_1op:
    PHA
    RTS
 .jtab@1:
-   DC.B  $26, $0B, $22, $14, $DC, $14, $E8, $14
-   DC.B  $9D, $16, $79, $0A, $94, $0A, $34, $0B
-   DC.B  $1B, $2C, $CF, $12, $3C, $0B, $41, $0B
+   DC.B  $26, $0B, $1E, $14, $D8, $14, $E4, $14
+   DC.B  $99, $16, $79, $0A, $94, $0A, $34, $0B
+   DC.B  $1B, $2C, $CB, $12, $3C, $0B, $41, $0B
    DC.B  $46, $0B, $51, $0B, $59, $0B, $61, $0B
 .case@18:
    TXA
@@ -820,8 +820,8 @@ do_var:
    PHA
    RTS
 .jtab@3:
-   DC.B  $94, $0B, $24, $0C, $51, $0C, $C7, $16
-   DC.B  $A6, $2D, $72, $0C, $77, $0C, $2A, $18
+   DC.B  $94, $0B, $24, $0C, $51, $0C, $C3, $16
+   DC.B  $A6, $2D, $72, $0C, $77, $0C, $26, $18
    DC.B  $7E, $0C, $85, $0C
 .case@61:
    LDA   OPERANDS
@@ -1141,12 +1141,12 @@ do_2op:
    RTS
 .jtab@2:
    DC.B  $1B, $2C, $E2, $0D, $43, $0E, $56, $0E
-   DC.B  $62, $0E, $6E, $0E, $F6, $14, $81, $0E
-   DC.B  $9E, $0E, $AE, $0E, $52, $15, $61, $15
-   DC.B  $75, $15, $BB, $0E, $0F, $13, $C8, $0E
-   DC.B  $E1, $0E, $CC, $15, $29, $16, $67, $16
-   DC.B  $F8, $0E, $06, $0F, $5B, $17, $D4, $17
-   DC.B  $12, $18
+   DC.B  $62, $0E, $6E, $0E, $F2, $14, $81, $0E
+   DC.B  $9E, $0E, $AE, $0E, $4E, $15, $5D, $15
+   DC.B  $71, $15, $BB, $0E, $0B, $13, $C8, $0E
+   DC.B  $E1, $0E, $C8, $15, $25, $16, $63, $16
+   DC.B  $F8, $0E, $06, $0F, $57, $17, $D0, $17
+   DC.B  $0E, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1399,10 +1399,9 @@ get_next_code_byte:
    INC   Z_PC
    BNE   .if_end@7
    INC   Z_PC+1
-   LDA   Z_PC
    LDX   #$00
    STX   ZCODE_PAGE_VALID
-   ORA   Z_PC+1
+   LDA   Z_PC+1
    BNE   .if_end@7
    INC   Z_PC+2
 .if_end@7:
@@ -1506,10 +1505,9 @@ get_next_code_byte2:
    INC   Z_PC2
    BNE   .if_end@17
    INC   Z_PC2+1
-   LDA   Z_PC2
    LDX   #$00
    STX   ZCODE_PAGE_VALID2
-   ORA   Z_PC2+1
+   LDA   Z_PC2+1
    BNE   .if_end@17
    INC   Z_PC2+2
 .if_end@17:

@@ -322,10 +322,9 @@ get_next_code_byte:
    INC   Z_PC
    BNE   .if_end@7
    INC   Z_PC+1
-   LDA   Z_PC
    LDX   #$00
    STX   ZCODE_PAGE_VALID
-   ORA   Z_PC+1
+   LDA   Z_PC+1
    BNE   .if_end@8
    INC   Z_PC+2
 .if_end@8:
@@ -439,10 +438,9 @@ get_next_code_byte2:
    INC   Z_PC2
    BNE   .if_end@17
    INC   Z_PC2+1
-   LDA   Z_PC2
    LDX   #$00
    STX   ZCODE_PAGE_VALID2
-   ORA   Z_PC2+1
+   LDA   Z_PC2+1
    BNE   .if_end@18
    INC   Z_PC2+2
 .if_end@18:

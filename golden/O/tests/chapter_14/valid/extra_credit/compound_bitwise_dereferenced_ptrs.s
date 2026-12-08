@@ -65,7 +65,7 @@ main:
    LDA   ul+2
    CMP   #$FA
    BNE   .jcmp_skip@1
-   LDA   ul+1
+   LDA   #$FF
    CMP   #$FF
    BNE   .jcmp_skip@1
    LDA   ul

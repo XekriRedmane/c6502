@@ -54,7 +54,6 @@ callee:
    LDA   #$02
    STA   called_counter
    LDA   #$00
-   STA   called_counter+1
    TAX
    RTS
 .if_end@5:

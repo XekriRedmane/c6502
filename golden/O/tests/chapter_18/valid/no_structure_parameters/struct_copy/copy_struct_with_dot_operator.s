@@ -90,16 +90,16 @@ test_copy_to_member:
    STA   @4.big_struct
    CMP   #$FF
    BNE   .test_copy_to_member@jthread@4
-   LDA   @4.big_struct+1
+   LDA   #$FE
    CMP   #$FE
    BNE   .test_copy_to_member@jthread@4
-   LDA   @4.big_struct+2
+   LDA   #$FD
    CMP   #$FD
    BNE   .test_copy_to_member@jthread@4
-   LDA   @4.big_struct+3
+   LDA   #$FC
    CMP   #$FC
    BNE   .test_copy_to_member@jthread@4
-   LDA   @4.big_struct+4
+   LDA   #$FB
    CMP   #$FB
    BNE   .test_copy_to_member@jthread@4
    LDA   @4.big_struct+5
@@ -129,16 +129,16 @@ test_copy_from_nested_member:
    LDA   #$FF
    CMP   #$FF
    BNE   .test_copy_from_nested_member@jthread@3
-   LDA   @7.small_struct+1
+   LDA   #$FE
    CMP   #$FE
    BNE   .test_copy_from_nested_member@jthread@3
-   LDA   @7.small_struct+2
+   LDA   #$FD
    CMP   #$FD
    BNE   .test_copy_from_nested_member@jthread@3
-   LDA   @7.small_struct+3
+   LDA   #$FC
    CMP   #$FC
    BNE   .test_copy_from_nested_member@jthread@3
-   LDA   @7.small_struct+4
+   LDA   #$FB
    CMP   #$FB
    BEQ   .if_end@40
 .test_copy_from_nested_member@jthread@3:

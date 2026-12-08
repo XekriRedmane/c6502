@@ -32,6 +32,16 @@ module ASM {
     -- remaining cells are zero-padded. asm_emit renders as one or
     -- more `dc.b $XX, $XX, …` lines. See tac.asdl for the
     -- bytes-vs-len(str) cases.
+    -- The bytes after a `JSR`. `values` holds the value arguments,
+    -- one byte each, low byte first and in the order of the
+    -- parameters, and `text` the string literal of an
+    -- `inline_arg(text)` parameter, its NUL included, which follows
+    -- them. With `entry` the `JSR` goes to the callee's entry
+    -- `<f>@in`, which copies the values into the callee's slots.
+    -- Without it the bytes follow a `JSR` to the callee itself, as
+    -- the descriptor in `values` follows the entry's call of the
+    -- helper `inline_args`.
+    inline_args = (static_init* values, string? text, bool entry)
     static_init = CharInit(int value)
                 | IntInit(int value) | LongInit(int value) | LongLongInit(int value)
                 | FloatInit(int bits) | DoubleInit(int bits)
@@ -136,18 +146,16 @@ module ASM {
         -- the call clobbers X and Y; `asm_liveness.call_preserves`
         -- reads it.
         --
-        -- `inline_string` is set on a call to a function with a
-        -- `[[c6502::inline_arg(text)]]` parameter: the bytes of the
-        -- string literal argument, its terminating NUL included, which
-        -- the emitter writes right after the `JSR`, so the instruction
-        -- is 3 bytes plus the string's. The callee returns to the byte
-        -- after the NUL, so control comes back after the bytes. None on
-        -- every other call, and on a call that passes the caller's own
-        -- inline string on, which `tail_call` has to make a `JMP`
-        -- (docs/calling_conventions.md, "Strings after the JSR"). A
-        -- call with the bytes can't become a `JMP`, since the callee
-        -- finds the string through the return address the `JSR` pushes.
-        | Call(identifier name, string* reg_args, string* preserves, string? inline_string)
+        -- `inline_args` holds the bytes the emitter writes right after
+        -- the `JSR`, for a function with `[[c6502::inline_arg]]`
+        -- parameters (docs/calling_conventions.md, "Arguments after the
+        -- JSR"). The callee returns past them, so control comes back
+        -- after the bytes. None on every other call, and on a call that
+        -- passes the caller's own inline string on, which `tail_call`
+        -- has to make a `JMP`. A call with the bytes can't become a
+        -- `JMP`, since the callee finds them through the return address
+        -- the `JSR` pushes.
+        | Call(identifier name, string* reg_args, string* preserves, inline_args? inline_args)
         | ClearCarry
         | SetCarry
         | Inc(operand dst)

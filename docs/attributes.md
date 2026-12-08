@@ -75,6 +75,7 @@ arguments. Those arguments can't contain braces.
 | `in_a`, `in_x`, `in_y`, and pairs such as `in_ay` | a parameter | Names the register (or two, low byte first) the parameter arrives in. |
 | `zeropage(addr)` | a parameter that isn't `register` | Passes the argument in zero page at `addr`. |
 | `inline_arg(text)` | a parameter that is a pointer to a const character type | Places the string literal argument in the bytes after the caller's `JSR`. |
+| `inline_arg` | an integer or pointer parameter | Places a constant argument in the bytes after the caller's `JSR`. |
 | `section("name")` | a function, or an object with static storage | Puts it in a section of that name, for a linker script to place. |
 
 ### `zp_abi`
@@ -253,6 +254,11 @@ the byte after the terminator. Each call then costs the 3 bytes of the
 `JSR`, where passing the text's address costs 4 or more bytes of loads
 on top. Ultima I's `MSG_PRINT`, ProDOS's MLI (with a parameter block
 in place of text), and many games' print routines work this way.
+
+The attribute has two forms. `inline_arg(text)` takes a string
+literal, as the sections below describe up to "Values after the
+JSR", and `inline_arg` with no `text` takes a constant integer or
+pointer, as that section describes.
 
 `[[c6502::inline_arg(text)]]` on a parameter gives a function that
 convention. The parameter is a pointer to a const character type, and
@@ -795,6 +801,222 @@ them. It keeps the one that makes the source file smallest, counting
 the helpers' bytes as "When `-O` takes the form" does, and the
 functions it chooses then take their form with the file's other
 functions as that section describes.
+
+#### Values after the JSR
+
+`[[c6502::inline_arg]]` with no `text` goes on an integer or pointer
+parameter. A call that passes a constant there writes the constant's
+bytes after its `JSR`, low byte first, where it would otherwise load
+them and store them in the parameter's zero-page bytes. Ultima I's
+`MENU_PICK` takes a count and two table addresses this way, and its
+file library takes the addresses and lengths of a load or a save.
+
+```c
+#include <stdint.h>
+
+extern const uint8_t STR_WEAPONS[];
+extern uint8_t owned_weapons[16];
+uint8_t ready_weapon;
+
+uint8_t menu_pick(uint8_t current, uint8_t count [[c6502::inline_arg]],
+                  const uint8_t *owned [[c6502::inline_arg]],
+                  const uint8_t *names [[c6502::inline_arg]]);
+
+void ready_w(void) {
+    ready_weapon = menu_pick(ready_weapon, 15, owned_weapons, STR_WEAPONS);
+}
+
+void ready_any(uint8_t count, const uint8_t *owned, const uint8_t *names) {
+    ready_weapon = menu_pick(ready_weapon, count, owned, names);
+}
+```
+
+With `-O`, the two callers compile to this.
+
+```
+ready_w:
+   LDA   ready_weapon
+   JSR   menu_pick@in
+   DC.B  $0F
+   DC.B  <owned_weapons
+   DC.B  >owned_weapons
+   DC.B  <STR_WEAPONS
+   DC.B  >STR_WEAPONS
+   STA   ready_weapon
+   RTS
+
+ready_any:
+   STA   __zpabi_menu_pick__count
+   LDA   __zpabi_ready_any__owned_0
+   STA   __zpabi_menu_pick__owned_0
+   ...
+   LDA   ready_weapon
+   JSR   menu_pick
+   STA   ready_weapon
+   RTS
+```
+
+The bytes after `ready_w`'s `JSR` take the place of 20 bytes of
+`LDA #` and `STA`. `menu_pick@in` is the function's *entry*, a short
+routine that the compiler puts right before `menu_pick` in the source
+file that defines it. The entry copies the bytes after the `JSR` into
+`menu_pick`'s parameters, moves the return address past them, and runs
+into `menu_pick`. `ready_any` passes arguments that aren't constants,
+so it stores them in those parameters itself and calls `menu_pick`
+directly, as it would without the attribute. Any argument is
+therefore allowed, and the body of `menu_pick` reads its parameters as
+ordinary ones in zero page. `current` arrives in A, as it would if the
+other parameters weren't in the list.
+
+A call goes through the entry when every argument at a parameter with
+the attribute is a constant after `-O` has folded it. A constant is an
+integer, the address of an object or a function with static storage
+(a string literal included), or such an address plus a constant
+offset, as in `&table[2]` or `rec.items` for a static `rec`. A call
+with any other argument at one of those parameters writes all of them
+itself.
+
+The bytes of the parameters with the attribute follow the `JSR` in the
+order of the parameter list. A function may also have an
+`inline_arg(text)` parameter. Its string goes after the values, so it
+has to come after every parameter with `inline_arg` in the list, since
+only its NUL marks where the bytes after the `JSR` end. A call with a
+literal there and constants at the value parameters writes the values
+and then the string. A call with an argument that isn't a constant
+writes the string alone and calls the function itself, which then
+reads its string from right after the `JSR`.
+
+##### The entry's two forms
+
+Like a function with an inline string, the entry takes a *helper
+form*, which calls a runtime helper, or a *self-contained form*, which
+doesn't. In the helper form the entry is a call of `inline_args`
+followed by a descriptor, the number of bytes and the zero-page
+address of each.
+
+```
+menu_pick@in:
+   JSR   inline_args
+   DC.B  $05
+   DC.B  <__zpabi_menu_pick__count
+   DC.B  <__zpabi_menu_pick__owned_0
+   ...
+menu_pick:
+```
+
+`inline_args` copies the bytes after the caller's `JSR` to the
+addresses in the descriptor, moves its own return address past the
+descriptor and the caller's past the bytes, and keeps A, X, and Y as
+they were. The self-contained form copies the bytes itself.
+
+```
+menu_pick@in:
+   STA   HARGS
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$05
+   LDA   (DPTR),Y
+   STA   __zpabi_menu_pick__names_1
+   DEY
+   ...
+   LDA   (DPTR),Y
+   STA   __zpabi_menu_pick__count
+   LDA   DPTR
+   CLC
+   ADC   #$05
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDA   HARGS
+menu_pick:
+```
+
+The two `PLA`s take the return address, which points at the `JSR`'s
+last byte, so the bytes are at 1 to 5 past it in `DPTR`. The entry
+pushes the address 5 past it, the last of the bytes, and the function's
+`RTS` adds 1 and goes on at the instruction after them. A parameter
+that arrives in A or Y waits in `HARGS` or `HARGS+1` while the entry
+uses those registers, and one in X stays there.
+
+With `-O`, each source file chooses one form for its entries, the one
+that adds fewer bytes, counting `inline_args`'s 88 bytes once against
+the helper form. `[[c6502::inline_arg(self_contained)]]` on a value
+parameter makes that function's entry take the self-contained form
+whatever the file chooses, for a function that runs where the helper
+isn't in memory. As with an inline string, the argument changes only
+how the definition is compiled, so declarations may differ in it.
+
+##### When the entry is made
+
+A function with external linkage gets its entry whenever a file
+defines it with `-O`, since a file that calls it through the entry
+can't tell whether the defining file would make one. The linker keeps
+every function in the files it's given, so the entry is in the program
+even when no call uses it. A `static` function gets its entry only
+when its calls through the entry save more bytes than the entry takes,
+and its calls otherwise store their arguments as they would without
+the attribute.
+
+The entry ends with `JMP menu_pick`, which `-O` drops when the entry
+sits right before the function. It stays when another function of the
+file already runs into the function, which costs the entry 3 bytes and
+each call 3 cycles.
+
+##### What the parameter and the function have to be
+
+- **The parameter** is an integer or a pointer, of any size. A struct,
+  a union, an array, a `float`, and a `double` are errors. The
+  attribute can't share the parameter with `register`, `in_*`, or
+  `zeropage(addr)`.
+- **The function** isn't `main`, which the startup code calls with a
+  `JSR` that no bytes follow. Every declaration of it has to put the
+  attribute on the same parameters, and a file that calls the function
+  through its entry links only with a file that defines it with the
+  attribute, since only that file makes the entry. The linker reports
+  a missing `f@in` with a note that says so. Under `-O` the function
+  has to be able to use `zp_abi`, so taking its address, recursion,
+  and the other things that keep a function from `zp_abi` are errors.
+  A routine at a fixed address can't have the attribute, since the
+  entry is made beside a function's definition and such a routine has
+  none.
+- **Without `-O`**, calls pass every argument on the soft stack, the
+  attribute changes nothing, and no entry is made.
+
+##### Cost
+
+At a call through the entry, each byte of a constant costs 1 byte
+after the `JSR`, in place of the `LDA #` and `STA` that store it,
+which take 4 bytes, or 2 when the byte before it left the same value
+in A. The entry and the helper cost these.
+
+| | Helper form | Self-contained form |
+|---|---|---|
+| The entry, for n bytes | 4 + n bytes | 22 + 5n bytes, and 4 more for each parameter in A or Y |
+| Each call through it | 120 + 40n cycles, and 6 more for each return address that steps into the next page | 38 + 10n cycles, and 6 more for each parameter in A or Y |
+| Once in the program | `inline_args`, 88 bytes | nothing |
+
+The stores that the bytes replace take about 5 cycles a byte, so a
+call through the entry is slower by most of the cycles above. For
+`menu_pick`, whose 5 bytes take the self-contained form in a file that
+defines no other entry, each call saves 15 bytes and takes about 60
+more cycles, and the entry takes 51 bytes.
+
+A parameter with the attribute always arrives in zero page. Without
+the attribute, the leading parameters arrive in A, X, and Y, where a
+constant takes 2 bytes a byte to load, so the bytes after the `JSR`
+save 1 byte a byte there, against 3 for a parameter that would arrive
+in zero page anyway. A call that passes a value from a variable then
+stores it in zero page, which takes 2 bytes a byte more than loading a
+register. A function whose arguments would arrive in registers saves
+bytes only when its calls with constants far outnumber the others.
+Ultima I's `str_nth`, which takes a table in A and X and a number in
+Y, came out larger with the attribute, as did its menu picker and
+file loads.
 
 ### `return_bool_in_carry`
 
@@ -1525,7 +1747,7 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | `return_bool_in_carry` on a function returning a struct that isn't one value of 1 or 2 bytes followed by one `bool` | Only that shape fits in A, X, and the carry flag. |
 | `preserves_x` on a routine that returns a struct whose value is an `int` or `unsigned int` | The high byte of the value comes back in X. |
 | `preserves_x` on a routine that returns a struct or union of 2 bytes | Its second byte comes back in X. |
-| `inline_arg` without `text`, or with an argument other than `text` and `self_contained` | `text` places a string literal after the `JSR`, and `self_contained` requires the self-contained form. |
+| `inline_arg` with an argument other than `text` and `self_contained` | `text` places a string literal after the `JSR`, and `self_contained` requires the self-contained form. |
 | `inline_string` | The attribute is spelled `inline_arg(text)`. |
 | `inline_arg(text)` on a `register` parameter, beside `in_*` or `zeropage(addr)`, on a function, or on an object | It names a parameter whose argument follows the `JSR`, which is neither a register nor a byte in zero page. |
 | `inline_arg(text)` on two parameters of one function | One string can follow a `JSR`. |
@@ -1540,6 +1762,12 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | A function with `inline_arg(text, self_contained)` on some declaration whose body assigns to the parameter, changes it with a compound assignment, decrements it, takes its address, or passes it on to another function's inline-string parameter, or reaches a `return` or the end of the body on a path where the last thing that happened to the parameter wasn't a test that found `*text` zero, in either pipeline | The self-contained form pushes the parameter as the return address, so it has to point at the string's NUL at every return. The message names the rule broken, or the return the proof fails at by its place among the `return` statements, counted from the top of the body, or the end of the body. |
 | A function with an `inline_arg(text)` parameter that can't use `zp_abi` with `-O`, such as a recursive one, and a routine with `address` and an `inline_arg(text)` parameter but no `zp_abi` | Only `zp_abi` passes no argument on the soft stack for the string. |
 | A function compiled without `-O` that passes its inline string on to a routine with `address` | Without `-O` the function takes its string as a pointer, and has no `JSR` with a string after it. |
+| `inline_arg` with no `text` on a parameter that isn't an integer or a pointer | The bytes after the `JSR` are a constant's, which only an integer or an address has. |
+| `inline_arg` with no `text` on a parameter after an `inline_arg(text)` parameter | The string goes last after the `JSR`, since only its NUL marks where the bytes end. |
+| `inline_arg` with no `text` on `main` | The startup code calls `main` with a `JSR` that no bytes follow. |
+| `inline_arg` with no `text` on a routine with `address` | The entry that copies the bytes is made beside a function's definition, and the routine has none. |
+| `inline_arg` with no `text` on some declarations of a function but not all, or on different parameters | A caller that sees one declaration calls the entry, and the function that the other declares has none or reads other bytes. |
+| Taking the address of a function with an `inline_arg` parameter, or any other use that keeps it from `zp_abi` with `-O` | The parameters are in zero page, where only `zp_abi` passes them. |
 | `unroll` or `keep` before anything but a `for` loop, or both on one loop | They describe a `for` loop, and an unrolled loop leaves no loop to keep. |
 | `save_hardware_stack` before an `if`, a loop, or a block | It would cover the calls in the statements nested inside. |
 | `save_hardware_stack` on a statement or declaration without a call, or on a call that can't recurse | There's nothing for it to save around. |

@@ -53,12 +53,12 @@ void rewrite_function(ir::Function& fn) {
   std::size_t i = 0;
   while (i < instrs.size()) {
     if (i + 1 < instrs.size() && isa<ir::Return>(instrs[i + 1])) {
-      // A call followed by an inline string stays a `JSR`, since the
-      // callee finds the string through the return address it pushes.
+      // A call followed by inline arguments stays a `JSR`, since the
+      // callee finds them through the return address it pushes.
       // So does a call of `inline_str_ret`, which finds its caller's
       // return address just above its own.
       if (auto* call = as<ir::Call>(instrs[i]);
-          call != nullptr && !call->inline_string && !rtlib::reads_return_address(call->name)) {
+          call != nullptr && !call->inline_args && !rtlib::reads_return_address(call->name)) {
         out.push_back(ir::Jump{.target = std::move(call->name),
                                .reg_args = std::move(call->reg_args)});
         i += 2;
@@ -97,7 +97,8 @@ void check_inline_string_jumps(const asm_ast::Program& prog, const AbiLayouts& a
     }
     for (const auto& ins : fn->instructions) {
       const auto* call = as<ir::Call>(ins);
-      if (call != nullptr && !call->inline_string && takes_string.contains(call->name)) {
+      if (call != nullptr && !(call->inline_args && call->inline_args->text) &&
+          takes_string.contains(call->name)) {
         throw CompileError(
             "AbiSelectionError",
             "function `" + fn->name + "` passes its `inline_arg(text)` parameter on to `" +

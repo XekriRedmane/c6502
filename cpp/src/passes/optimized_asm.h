@@ -9,6 +9,7 @@
 #include "asm_ast.h"
 #include "passes/asm_context.h"
 #include "passes/fall_through_order.h"
+#include "passes/inline_args.h"
 #include "passes/sections.h"
 #include "passes/shared_tails.h"
 #include "passes/slot_coalescing.h"
@@ -40,6 +41,10 @@ struct RegionArgs {
   // The functions that reset the stacks, which `optimized_program` gives
   // to `apply_stack_resets` after the region.
   NameSet stack_resets;
+  // The functions with `[[c6502::inline_arg]]` value parameters that
+  // the unit declares, for `apply_inline_values` and
+  // `apply_inline_entries`.
+  inline_args::Callees inline_callees;
 };
 
 // What the region returns besides the program.

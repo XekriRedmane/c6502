@@ -483,6 +483,9 @@ void TypeChecker::check_function_decl(ir::Type_function_decl& fd) {
       inline_param = p_name;
       p_reg.clear();
     }
+    if (inline_string::is_value_marker(p_reg)) {
+      p_reg.clear();
+    }
     if (p_reg == "auto") {
       check_register_object(p_type, 2,
                             "register parameter " + pyrepr::string(display_name(p_name)));

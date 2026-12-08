@@ -50,6 +50,24 @@ bool names(const ir::Type_exp& exp, const std::string& param) {
 
 void TypeChecker::check_inline_string_decl(const ir::Type_function_decl& fd,
                                            const ir::FunType& ftype) {
+  std::optional<std::size_t> last_value;
+  for (std::size_t i = 0; i < fd.param_registers.size(); ++i) {
+    if (!inline_string::is_value_marker(fd.param_registers[i])) {
+      continue;
+    }
+    if (fd.name == "main") {
+      fail("`main` can't have an `[[c6502::inline_arg]]` parameter, since the startup code "
+           "calls it with a JSR that no arguments follow");
+    }
+    const Type* t = i < ftype.params.size() ? &ftype.params[i] : nullptr;
+    if (t == nullptr || !(is_integer_type(*t) || is_pointer_type(*t))) {
+      fail(param_label(fd, i) + " of function " + quoted(fd.name) +
+           " has `[[c6502::inline_arg]]` and type " + (t != nullptr ? c_type(*t) : "none") +
+           ", but it has to be an integer or a pointer, whose bytes a constant argument "
+           "places after the caller's JSR");
+    }
+    last_value = i;
+  }
   std::optional<std::size_t> index;
   for (std::size_t i = 0; i < fd.param_registers.size(); ++i) {
     if (!inline_string::is_marker(fd.param_registers[i])) {
@@ -61,6 +79,12 @@ void TypeChecker::check_inline_string_decl(const ir::Type_function_decl& fd,
            ", and only one string can follow the JSR");
     }
     index = i;
+  }
+  if (index && last_value && *last_value > *index) {
+    fail(param_label(fd, *last_value) + " of function " + quoted(fd.name) +
+         " has `[[c6502::inline_arg]]` and comes after " + param_label(fd, *index) +
+         ", which has `[[c6502::inline_arg(text)]]`; the string goes last after the JSR, "
+         "since only its NUL marks where it ends");
   }
   if (index) {
     if (fd.name == "main") {

@@ -253,7 +253,7 @@ struct Translator {
   // bytes, with the registers and the carry that hold it marked live.
   ir::Type_instruction result_exit(int size) const;
   // Returns the bytes of the string literal `name` (a `str@N` static),
-  // its NUL included, as the code points of an asm `Call.inline_string`,
+  // its NUL included, as the code points of an asm `Call.inline_args.text`,
   // or none when `name` is no string literal.
   std::optional<std::string> literal_bytes(const std::string& name) const;
 

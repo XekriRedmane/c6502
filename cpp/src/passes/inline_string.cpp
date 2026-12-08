@@ -11,7 +11,13 @@ bool is_marker(std::string_view marker) {
          marker == kInferredMarker;
 }
 
-bool names_arrival(std::string_view marker) { return !marker.empty() && !is_marker(marker); }
+bool is_value_marker(std::string_view marker) {
+  return marker == kValueMarker || marker == kValueSelfMarker;
+}
+
+bool names_arrival(std::string_view marker) {
+  return !marker.empty() && !is_marker(marker) && !is_value_marker(marker);
+}
 
 bool is_register(const std::optional<std::string>& reg) {
   return reg.has_value() && *reg == kInlineStringRegister;

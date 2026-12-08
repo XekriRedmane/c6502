@@ -633,6 +633,143 @@ ir::Function inline_str_ret() {
                  ret()});
 }
 
+// Copies the value arguments after the JSR that called the function
+// that calls this helper into that function's zero-page slots. The
+// helper's own JSR is followed by a descriptor, the count n and then the
+// zero-page address of each byte, and the function's return address R
+// points one before the n bytes. The helper keeps A, X, and Y, which may
+// hold the function's other parameters, on the hardware stack. After the
+// TSX, $0101,X to $0103,X hold the saved Y, X, and A, $0104,X and
+// $0105,X the helper's return address, and $0106,X and $0107,X R. The
+// destinations are pushed, from the last to the first, while DPTR points
+// at the descriptor, and pulled one at a time while DPTR points at the
+// values, so that one pointer serves both. HARGS counts the bytes. Both
+// return addresses are stepped past the bytes they pass, so the helper
+// returns past its descriptor and the function returns past its
+// arguments. It clobbers the flags, DPTR, and HARGS. It takes 88 bytes,
+// and by the instruction timings 120 cycles with the JSR plus 40 for
+// each byte, and 6 more for each return address that crosses a page.
+//
+//     PHA
+//     TXA
+//     PHA
+//     TYA
+//     PHA
+//     TSX
+//     LDA $0104,X
+//     STA DPTR
+//     LDA $0105,X
+//     STA DPTR+1
+//     LDY #1
+//     LDA (DPTR),Y      ; n
+//     STA HARGS
+//     TAY
+//     INY
+//   push:
+//     LDA (DPTR),Y      ; the address of byte Y-1
+//     PHA
+//     DEY
+//     CPY #1
+//     BNE push
+//     SEC
+//     LDA HARGS
+//     ADC $0104,X       ; past the descriptor's n + 1 bytes
+//     STA $0104,X
+//     BCC own
+//     INC $0105,X
+//   own:
+//     LDA $0106,X
+//     STA DPTR
+//     LDA $0107,X
+//     STA DPTR+1
+//   copy:
+//     PLA
+//     TAX
+//     LDA (DPTR),Y      ; byte Y, Y from 1
+//     STA $00,X
+//     INY
+//     DEC HARGS
+//     BNE copy
+//     TSX
+//     DEY
+//     TYA
+//     CLC
+//     ADC $0106,X       ; past the n bytes
+//     STA $0106,X
+//     BCC done
+//     INC $0107,X
+//   done:
+//     PLA
+//     TAY
+//     PLA
+//     TAX
+//     PLA
+//     RTS
+ir::Function inline_args() {
+  const std::string push = ".inline_args_push";
+  const std::string own = ".inline_args_own";
+  const std::string copy = ".inline_args_copy";
+  const std::string done = ".inline_args_done";
+  const ir::Type_operand y = ir::Reg{.reg = ir::Y{}};
+  return helper(
+      kInlineArgs,
+      {ir::Push{.src = reg_a()},
+       mov(reg_x(), reg_a()),
+       ir::Push{.src = reg_a()},
+       mov(y, reg_a()),
+       ir::Push{.src = reg_a()},
+       ir::StackPointerToX{},
+       mov(stack_byte(4), reg_a()),
+       mov(reg_a(), dptr(0)),
+       mov(stack_byte(5), reg_a()),
+       mov(reg_a(), dptr(1)),
+       mov(imm(1), y),
+       mov(ir::IndirectY{}, reg_a()),
+       mov(reg_a(), hargs(0)),
+       mov(reg_a(), y),
+       ir::Inc{.dst = y},
+       label(push),
+       mov(ir::IndirectY{}, reg_a()),
+       ir::Push{.src = reg_a()},
+       ir::Dec{.dst = y},
+       ir::Compare{.left = y, .right = imm(1)},
+       branch(ir::NE{}, push),
+       ir::SetCarry{},
+       mov(hargs(0), reg_a()),
+       ir::Add{.src = stack_byte(4), .dst = reg_a()},
+       mov(reg_a(), stack_byte(4)),
+       branch(ir::CC{}, own),
+       ir::Inc{.dst = stack_byte(5)},
+       label(own),
+       mov(stack_byte(6), reg_a()),
+       mov(reg_a(), dptr(0)),
+       mov(stack_byte(7), reg_a()),
+       mov(reg_a(), dptr(1)),
+       label(copy),
+       ir::Pop{.dst = reg_a()},
+       mov(reg_a(), reg_x()),
+       mov(ir::IndirectY{}, reg_a()),
+       mov(reg_a(), ir::IndexedData{.name = "", .offset = 0, .index = ir::X{}}),
+       ir::Inc{.dst = y},
+       ir::Dec{.dst = hargs(0)},
+       branch(ir::NE{}, copy),
+       ir::StackPointerToX{},
+       ir::Dec{.dst = y},
+       mov(y, reg_a()),
+       ir::ClearCarry{},
+       ir::Add{.src = stack_byte(6), .dst = reg_a()},
+       mov(reg_a(), stack_byte(6)),
+       branch(ir::CC{}, done),
+       ir::Inc{.dst = stack_byte(7)},
+       label(done),
+       ir::Pop{.dst = reg_a()},
+       mov(reg_a(), y),
+       ir::Pop{.dst = reg_a()},
+       mov(reg_a(), reg_x()),
+       ir::Pop{.dst = reg_a()},
+       ret()});
+}
+
 std::vector<ir::Function> build_helpers() {
   return {
       mul8(),
@@ -657,6 +794,7 @@ std::vector<ir::Function> build_helpers() {
       inline_str_arg(),
       inline_str_ret(),
       umul8x8(),
+      inline_args(),
   };
 }
 
@@ -712,7 +850,7 @@ std::string helper_dump() {
 }
 
 bool reads_return_address(const std::string& name) {
-  return name == kInlineStrArg || name == kInlineStrRet;
+  return name == kInlineStrArg || name == kInlineStrRet || name == kInlineArgs;
 }
 
 const std::vector<std::string>& decimal_mode_helpers() {

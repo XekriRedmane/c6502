@@ -56,7 +56,8 @@
 //     and `XToStackPointer` is `TXS`, which only a stack reset writes.
 //   * `InlineBytes` follows a `JSR` to a function with an
 //     `[[c6502::inline_arg(text)]]` parameter, and is the string's bytes as
-//     `dc.b` lines, as a `StringInit` is.
+//     `dc.b` lines, as a `StringInit` is. `InlineValues` follows a `JSR`
+//     with value arguments, and is `dc.b` lines too.
 //   * `Xor(src1, src2, dst)` is `EOR <src>`, with `dst` and one source
 //     `Reg(A)`. The other source gives the addressing mode.
 //   * `And` is `AND` and `Or` is `ORA`, with the operands of `Add`.
@@ -1087,6 +1088,34 @@ Lines Emitter::instruction(const ir::Type_instruction& instr) const {
         bytes.push_back(static_cast<int>(c & 0xFF));
       }
       return dc_b_lines(bytes);
+    }
+    case ir::Kind_instruction::InlineValues: {
+      // The constant bytes in runs, and each byte of an address on a
+      // line of its own.
+      std::vector<std::string> lines;
+      std::vector<int> bytes;
+      const auto flush = [&] {
+        for (std::string& line : dc_b_lines(bytes)) {
+          lines.push_back(std::move(line));
+        }
+        bytes.clear();
+      };
+      for (const auto& v : std::get<ir::InlineValues>(instr).values) {
+        if (const auto* c = asdl::as<ir::CharInit>(v)) {
+          bytes.push_back(static_cast<int>(c->value & 0xFF));
+          continue;
+        }
+        const auto* a = asdl::as<ir::AddressByteInit>(v);
+        if (a == nullptr) {
+          value_error("an inline argument is a CharInit or an AddressByteInit");
+        }
+        flush();
+        const std::string operand =
+            a->offset == 0 ? a->name : "(" + a->name + pyrepr::signed_integer(a->offset) + ")";
+        lines.push_back(instr_line("dc.b", (a->high ? ">" : "<") + operand));
+      }
+      flush();
+      return lines;
     }
     case ir::Kind_instruction::Xor: {
       // EOR is `A = A ^ <imm or mem>`. One source is A and the other

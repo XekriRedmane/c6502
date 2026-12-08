@@ -53,6 +53,10 @@ module ASM2 {
         -- right after the Call, and the emitter writes them as
         -- `DC.B` lines.
         | InlineBytes(string bytes)
+        -- The value bytes that follow the `JSR` of a call with
+        -- `inline_args` (asm.asdl), written as `DC.B` lines, a byte
+        -- of an address as `<name` or `>name`.
+        | InlineValues(static_init* values)
         -- TSX, which only two runtime helpers write (asm.asdl).
         | StackPointerToX
         | ClearCarry

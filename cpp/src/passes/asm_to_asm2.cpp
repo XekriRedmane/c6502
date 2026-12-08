@@ -378,9 +378,20 @@ void instruction(const in::Type_instruction& instr, Instrs& outs) {
     }
     case in::Kind_instruction::Call: {
       const auto& c = std::get<in::Call>(instr);
-      outs.push_back(out::Call{.name = c.name});
-      if (c.inline_string) {
-        outs.push_back(out::InlineBytes{.bytes = *c.inline_string});
+      if (!c.inline_args) {
+        outs.push_back(out::Call{.name = c.name});
+        return;
+      }
+      outs.push_back(out::Call{.name = c.inline_args->entry ? c.name + "@in" : c.name});
+      if (!c.inline_args->values.empty()) {
+        std::vector<out::Type_static_init> values;
+        for (const auto& v : c.inline_args->values) {
+          values.push_back(static_init(v));
+        }
+        outs.push_back(out::InlineValues{.values = std::move(values)});
+      }
+      if (c.inline_args->text) {
+        outs.push_back(out::InlineBytes{.bytes = *c.inline_args->text});
       }
       return;
     }

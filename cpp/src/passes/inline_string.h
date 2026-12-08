@@ -36,11 +36,23 @@ inline constexpr std::string_view kSelfContainedMarker = "inline-self";
 inline constexpr std::string_view kInferredMarker = "inline-chosen";
 inline constexpr std::string_view kInlineStringRegister = "S";
 
+// The markers of a value parameter, `[[c6502::inline_arg]]` and
+// `[[c6502::inline_arg(self_contained)]]` on an integer or a pointer.
+// ABI selection gives its bytes zero-page slots like any parameter's,
+// and a call whose arguments for them are constants places the
+// bytes after a JSR to the entry that copies them into the slots
+// (passes/inline_args.h).
+inline constexpr std::string_view kValueMarker = "inline-value";
+inline constexpr std::string_view kValueSelfMarker = "inline-value-self";
+
 // Returns whether a `param_registers` marker is any inline-string one.
 bool is_marker(std::string_view marker);
 
+// Returns whether a `param_registers` marker is a value one.
+bool is_value_marker(std::string_view marker);
+
 // Returns whether a marker names a register or a zero-page address,
-// which is any marker but "" and the inline-string ones.
+// which is any marker but "" and the inline-string and value ones.
 bool names_arrival(std::string_view marker);
 
 // Returns whether a layout's register entry is the inline-string one.

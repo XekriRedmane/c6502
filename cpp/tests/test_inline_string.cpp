@@ -419,7 +419,7 @@ TEST_CASE("inline_string: a call passing the string on that can't become a JMP i
 TEST_CASE("inline_string: a routine at a fixed address needs zp_abi") {
   check_error("[[c6502::address(0xD200)]] void rom(const char *s [[c6502::inline_arg(text)]]);\n"
               "int main(void) { rom(\"A\"); return 0; }\n",
-              "AbiSelectionError", "`inline_arg(text)` parameter but no `[[c6502::zp_abi]]`");
+              "AbiSelectionError", "`inline_arg` parameter but no `[[c6502::zp_abi]]`");
 }
 
 TEST_CASE("inline_string: without -O, passing the string on to a routine at a fixed address is an error") {

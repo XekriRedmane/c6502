@@ -59,6 +59,12 @@ std::string undefined_hint(const std::string& name) {
     return " (a runtime helper that has no 6502 code in the runtime library yet, so give its "
            "address with --defsym)";
   }
+  if (name.size() > 3 && name.ends_with("@in")) {
+    const std::string fn = name.substr(0, name.size() - 3);
+    return " (the entry that copies the arguments after the JSR into `" + fn +
+           "`'s parameters, which the unit that defines `" + fn +
+           "` makes under -O when its definition has `[[c6502::inline_arg]]` value parameters)";
+  }
   return "";
 }
 

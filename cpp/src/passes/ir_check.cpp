@@ -428,8 +428,9 @@ std::vector<std::string> asm_problems(const asm1::Function& fn, bool pseudos, bo
     if (k == asm1::Kind_instruction::ResetStack && &instr != &fn.instructions.front()) {
       problems.push_back("ResetStack after the function's first instruction");
     }
-    if (const auto* call = asdl::as<asm1::Call>(instr); call != nullptr && call->inline_string) {
-      const std::string& s = *call->inline_string;
+    if (const auto* call = asdl::as<asm1::Call>(instr);
+        call != nullptr && call->inline_args && call->inline_args->text) {
+      const std::string& s = *call->inline_args->text;
       if (s.empty() || s.back() != '\0' || s.find('\0') != s.size() - 1) {
         problems.push_back("inline string of the call to " + call->name +
                            " doesn't end with its only NUL");

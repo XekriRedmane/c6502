@@ -786,8 +786,8 @@ std::string inline_arg_marker(const AttributeArg& arg) {
                       arg_repr(arg));
   }
   if (!text) {
-    throw ParserError("`[[c6502::inline_arg]]` takes `text`, as in `[[c6502::inline_arg(text)]]`, "
-                      "for a string literal that follows the JSR");
+    return std::string(self_contained ? passes::inline_string::kValueSelfMarker
+                                      : passes::inline_string::kValueMarker);
   }
   return std::string(self_contained ? passes::inline_string::kSelfContainedMarker
                                     : passes::inline_string::kInlineStringMarker);

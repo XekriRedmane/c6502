@@ -896,7 +896,7 @@ TEST_CASE("fixed_address_layouts: test_address_attr.TestConventionErrors.test_re
       "    Ret(None)\n"
       "  ])\n"
       "])\n",
-      "exception: AbiSelectionError: function `f` has a fixed address and a `register`, `zeropage(addr)`, or `inline_arg(text)` parameter but no `[[c6502::zp_abi]]`; without zp_abi its arguments go on the soft stack, so declare it `[[c6502::zp_abi, c6502::address(...)]]`\n",
+      "exception: AbiSelectionError: function `f` has a fixed address and a `register`, `zeropage(addr)`, or `inline_arg` parameter but no `[[c6502::zp_abi]]`; without zp_abi its arguments go on the soft stack, so declare it `[[c6502::zp_abi, c6502::address(...)]]`\n",
       "");
 }
 
@@ -912,7 +912,7 @@ TEST_CASE("fixed_address_layouts: test_address_attr.TestConventionErrors.test_re
       "    Ret(None)\n"
       "  ])\n"
       "])\n",
-      "exception: AbiSelectionError: function `f` has a fixed address and a `register`, `zeropage(addr)`, or `inline_arg(text)` parameter but no `[[c6502::zp_abi]]`; without zp_abi its arguments go on the soft stack, so declare it `[[c6502::zp_abi, c6502::address(...)]]`\n",
+      "exception: AbiSelectionError: function `f` has a fixed address and a `register`, `zeropage(addr)`, or `inline_arg` parameter but no `[[c6502::zp_abi]]`; without zp_abi its arguments go on the soft stack, so declare it `[[c6502::zp_abi, c6502::address(...)]]`\n",
       "");
 }
 
@@ -4200,7 +4200,7 @@ TEST_CASE("select_abi: test_address_attr.TestConventionErrors.test_rejected_decl
       "    Ret(None)\n"
       "  ])\n"
       "])\n",
-      "exception: AbiSelectionError: function `f` has a fixed address and a `register`, `zeropage(addr)`, or `inline_arg(text)` parameter but no `[[c6502::zp_abi]]`; without zp_abi its arguments go on the soft stack, so declare it `[[c6502::zp_abi, c6502::address(...)]]`\n",
+      "exception: AbiSelectionError: function `f` has a fixed address and a `register`, `zeropage(addr)`, or `inline_arg` parameter but no `[[c6502::zp_abi]]`; without zp_abi its arguments go on the soft stack, so declare it `[[c6502::zp_abi, c6502::address(...)]]`\n",
       "");
 }
 

@@ -811,6 +811,62 @@ caller's code and step 1 are the same.
    holds `$05` and `$0102+S` holds `$09`, as `inline_str_ret` would
    have left them.
 
+### Values after the JSR
+
+A parameter marked `[[c6502::inline_arg]]` with no `text` is an
+ordinary zero-page parameter in the function's layout. Its bytes are
+slots like any other parameter's, and a caller that stores its
+arguments there calls the function as usual. A call whose arguments at
+those parameters are all constants calls the function's entry `f@in`
+instead, with the bytes after its `JSR`
+([attributes.md](attributes.md#values-after-the-jsr) gives the rules).
+This section follows one call through the helper form. `ready_w` calls
+`menu_pick(ready_weapon, 15, owned_weapons, STR_WEAPONS)`, and the
+`JSR` is at `$0900`.
+
+```
+$0900   20 lo hi    JSR   menu_pick@in
+$0903   0F          DC.B  $0F                     count
+$0904   lo hi       DC.B  <owned_weapons, >owned_weapons
+$0906   lo hi       DC.B  <STR_WEAPONS, >STR_WEAPONS
+$0908               the code after the call
+```
+
+1. The `JSR` pushes `$0902`, the address of its own last byte, which
+   is the return address R, and jumps to the entry.
+2. The entry is `JSR inline_args` followed by its descriptor, `$05`
+   and the low byte of the zero-page address of each of the 5
+   parameter bytes. The `JSR` pushes the address of its own last byte,
+   Q, below R.
+3. `inline_args` pushes A, X, and Y, which may hold `menu_pick`'s other
+   parameters, and copies S to X. Y is then at `$0101,X`, X at
+   `$0102,X`, A at `$0103,X`, Q at `$0104,X` and `$0105,X`, and R at
+   `$0106,X` and `$0107,X`. It copies Q to `DPTR`, reads the count at
+   Q + 1 into `HARGS`, and pushes the descriptor's addresses from the
+   last to the first, so that the first is on top. It adds 6, the
+   descriptor's length, to Q.
+4. It copies R to `DPTR`, and for Y from 1 to 5 pulls an address into
+   X and stores the byte at R + Y there. The pulls leave S where it
+   was after the three pushes, so a second `TSX` finds R again, and the
+   helper adds 5 to it, which makes R `$0907`, the last of the bytes.
+5. It pulls Y, X, and A and returns past the descriptor, to the first
+   instruction of `menu_pick`, which the entry runs into.
+6. `menu_pick` finds its parameters in its zero-page bytes, and its
+   `RTS` pulls `$0907`, adds 1, and goes on at `$0908`.
+
+Steps 3 and 4 use one pointer for both blocks, since the descriptor's
+addresses wait on the hardware stack while `DPTR` moves to the bytes.
+In the self-contained form the entry does steps 2 to 5 itself. It
+pulls R into `DPTR`, copies the bytes from R + 5 down to R + 1, and
+pushes R + 5 back, keeping a parameter that arrives in A or Y in
+`HARGS` meanwhile.
+
+A function may have an `inline_arg(text)` parameter beside value
+parameters, and a call through the entry then writes the string after
+the values. The entry leaves R at the last value byte, one before the
+string, which is where a call of the function itself leaves it, so the
+function reads its string in the same way after either call.
+
 ### Locals
 
 A zp_abi function's locals get zero-page bytes by the same call-graph

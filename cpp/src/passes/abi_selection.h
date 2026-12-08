@@ -79,6 +79,13 @@ OrderedMap<std::string, ZpLayout> fixed_address_layouts(const tac_ast::Program& 
 // in `abi`, mapped to its address, for the EQU block.
 OrderedMap<std::string, asdl::Int> pinned_slot_symbols(const Abi& abi);
 
+// Returns, for each byte of the zp_abi layout of `fn_decl`, whether it
+// belongs to an `[[c6502::inline_arg]]` value parameter. The bytes are
+// in the order of `ZpLayout::slot_symbols`, with the two of a hidden
+// pointer to a struct result first.
+std::vector<bool> inline_value_bytes(const c99_ast::Type_function_decl& fn_decl,
+                                     const TypeTable* types);
+
 // Returns, per byte of the function's parameters (the `slot_symbols`
 // order), the zero-page address a `zeropage(addr)` parameter's byte
 // arrives at, or none for the other bytes. It is empty when no

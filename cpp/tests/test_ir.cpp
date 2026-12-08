@@ -237,7 +237,7 @@ TEST_CASE("pretty writes what pretty.py writes") {
         "    'X',\n"
         "  ],\n"
         "  preserves=[],\n"
-        "  inline_string=None,\n"
+        "  inline_args=None,\n"
         ")");
   CHECK(asdl::py_pretty(ir::Type_operand(ir::IndirectY{})) == "IndirectY()");
 }

@@ -112,10 +112,10 @@ main:
    STA   foo+6
    STA   foo+7
    BNE   .thread@1
-   LDA   foo+3
+   LDA   #$40
    CMP   #$40
    BNE   .thread@1
-   LDA   foo+2
+   LDA   #$00
    BEQ   .cmp_true@3
 .thread@1:
    LDA   #$00

@@ -113,9 +113,8 @@ check:
    SBC   #$00
    LDA   __zpabi_check__v0_3
    SBC   #$00
-   BCC   .and_false@1
    LDA   #$01
-   BNE   .and_end@2
+   BCS   .and_end@2
 .and_false@1:
    LDA   #$00
 .and_end@2:

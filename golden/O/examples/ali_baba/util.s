@@ -993,7 +993,7 @@ cold_restart:
    BNE   .vthread@1
    LDA   __local_cold_restart__p
    BEQ   .loop@10_break
-   LDA   __local_cold_restart__0
+   LDA   #$A5
 .vthread@1:
    STA   (__local_cold_restart__p),Y
    INC   __local_cold_restart__p

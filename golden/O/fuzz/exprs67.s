@@ -125,14 +125,13 @@ check:
    LDA   __zpabi_check__v4
    BEQ   .and_false@3
    LDA   #$02
+   LDX   #$01
    CMP   __local_check__v0
-   BNE   .and_false@3
-   LDA   #$01
-   BNE   .and_end@4
+   BEQ   .and_end@4
 .and_false@3:
-   LDA   #$00
+   LDX   #$00
 .and_end@4:
-   STA   __local_check__1
+   STX   __local_check__1
    LDA   __local_check__3
    CLC
    SBC   __local_check__1

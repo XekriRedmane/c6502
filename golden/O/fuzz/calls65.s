@@ -265,12 +265,13 @@ f0:
    BNE   .shift_loop@15
 .shift_done@16:
    LDA   __local_f0__2
+   LDX   #$00
    CMP   #$01
-   BEQ   .cmp_true@17
-   LDA   #$00
+   BNE   .cmp_end@18
 .cmp_true@17:
+   TAX
 .cmp_end@18:
-   STA   __local_f0__0
+   STX   __local_f0__0
    JSR   inline_str_ret
    LDA   __local_f0__0
    CMP   #$01

@@ -366,14 +366,13 @@ f3:
    LDA   __zpabi_f3__p2_1
    BNE   .cmp_true@14
    LDA   __zpabi_f3__p2_0
+   LDX   #$00
    CMP   #$03
-   BNE   .cmp_true@14
-   LDA   #$00
    BEQ   .cmp_end@15
 .cmp_true@14:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@15:
-   STA   HARGS
+   STX   HARGS
    LDA   g1
    STA   HARGS+1
    JSR   mul8
@@ -756,14 +755,13 @@ f0:
    CMP   g0+1
    BNE   .cmp_true@35
    LDA   g1
+   LDX   #$00
    CMP   g0
-   BNE   .cmp_true@35
-   LDA   #$00
    BEQ   .cmp_end@36
 .cmp_true@35:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@36:
-   STA   __local_f0__9
+   STX   __local_f0__9
    LDA   g1
    STA   __local_f0__8
    JSR   f1@run5

@@ -89,14 +89,13 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
+   LDX   #$00
    CMP   #$01
-   BNE   .check@ssa_block@1
-   LDA   #$00
    BEQ   .if_end@0
 .check@ssa_block@1:
-   LDA   #$01
+   LDX   #$01
 .if_end@0:
-   STA   __local_check__fail
+   STX   __local_check__fail
    LDX   #$00
    LDA   __local_check__v0_0
    ORA   __local_check__v0_1

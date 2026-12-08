@@ -43,6 +43,7 @@
 #include "passes/reroll_copies.h"
 #include "passes/ret_slot_coalescing.h"
 #include "passes/rotate_loop_test.h"
+#include "passes/select_constant.h"
 #include "passes/short_jumps.h"
 #include "passes/store_index_load.h"
 #include "passes/string_stubs.h"
@@ -177,6 +178,12 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   }
   pass_order::ran("join_sink");
   prog = apply_join_sink(std::move(prog));
+  // join_sink moves each arm's store to the join, which leaves the arm a
+  // constant load and a JMP. branch_known_a can turn such a load into a
+  // transfer, and short_jumps turns the JMP into a branch, so the late
+  // select_constant runs after join_sink and before those two.
+  pass_order::ran("late_select_constant");
+  prog = apply_late_select_constant(std::move(prog), promised);
   pass_order::ran("branch_known_a");
   prog = apply_branch_known_a(std::move(prog), promised);
   pass_order::ran("reach_layout");

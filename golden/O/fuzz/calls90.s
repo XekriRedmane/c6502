@@ -171,14 +171,13 @@ f3:
    LDA   g2+1
    BNE   .or_true@0
    LDA   g2
+   LDX   #$00
    CMP   g2
-   BNE   .or_true@0
-   LDA   #$00
    BEQ   .or_end@1
 .or_true@0:
-   LDA   #$01
+   LDX   #$01
 .or_end@1:
-   STA   __local_f3__3
+   STX   __local_f3__3
    LDA   g2
    CLC
    SBC   g0
@@ -364,14 +363,13 @@ f1:
    LDA   HARGS+13
    BNE   .cmp_true@10
    LDA   HARGS+12
+   LDX   #$00
    CMP   g0
-   BNE   .cmp_true@10
-   LDA   #$00
    BEQ   .cmp_end@11
 .cmp_true@10:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@11:
-   STA   __local_f1__l0_0
+   STX   __local_f1__l0_0
    LDA   #$00
    STA   __local_f1__l0_1
    LDY   #$00

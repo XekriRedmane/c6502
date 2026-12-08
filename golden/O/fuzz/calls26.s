@@ -685,14 +685,13 @@ f0:
    LDA   __zpabi_f0__p2_1
    BNE   .cmp_true@25
    LDA   __zpabi_f0__p2_0
+   LDX   #$00
    CMP   g0
-   BNE   .cmp_true@25
-   LDA   #$00
    BEQ   .cmp_end@26
 .cmp_true@25:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@26:
-   STA   __local_f0__0
+   STX   __local_f0__0
    JSR   f3@run0
    BEQ   .lnot_true@28
    LDA   #$00

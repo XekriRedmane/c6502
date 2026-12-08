@@ -5,9 +5,10 @@ DPTR	EQU	$24
 __zpabi_f0__py	EQU	$80
 __local_main__0	EQU	$81
 __local_main__1	EQU	$82
+__local_main__2	EQU	$83
+__local_main__3	EQU	$84
 __local_main__4	EQU	$85
 __local_main__5	EQU	$86
-__local_main__6	EQU	$87
 __local_main__7	EQU	$88
 __local_f0__0	EQU	$89
 __local_f0__1	EQU	$8A
@@ -336,7 +337,6 @@ main:
    SEC
    JSR   f0
    STA   __local_main__7
-   STX   __local_main__6
    TXA
    BMI   .sx_neg@5
    LDA   #$00
@@ -357,29 +357,27 @@ main:
    STA   __local_main__0
    LDA   __local_main__7
    EOR   g0
-   STA   HARGS
+   STA   __local_main__3
    TXA
    EOR   g0+1
-   STA   HARGS+1
+   STA   __local_main__2
    LDA   __local_main__5
    EOR   __local_main__1
    STA   HARGS+2
    LDA   __local_main__4
    EOR   __local_main__0
    STA   HARGS+3
+   LDA   __local_main__3
+   STA   HARGS
+   LDA   __local_main__2
+   STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
    JSR   asr32
-   LDA   __local_main__7
-   EOR   g0
-   TAY
-   LDA   __local_main__6
-   EOR   g0+1
-   TAX
-   TYA
+   LDA   __local_main__3
    EOR   HARGS+5
    TAY
-   TXA
+   LDA   __local_main__2
    EOR   HARGS+6
    TAX
    TYA

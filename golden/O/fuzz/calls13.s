@@ -330,14 +330,13 @@ f4:
    CMP   __local_f4__r_6
    BNE   .cmp_true@3
    LDA   __local_f4__r_3
+   LDX   #$00
    CMP   __local_f4__r_5
-   BNE   .cmp_true@3
-   LDA   #$00
    BEQ   .cmp_end@4
 .cmp_true@3:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@4:
-   STA   HARGS
+   STX   HARGS
    LDA   #$01
    STA   __local_f4__r_0
    LDA   #$00
@@ -508,14 +507,13 @@ f3:
    LDA   __local_f3__r_1
    BNE   .cmp_true@10
    LDA   __local_f3__r_0
+   LDX   #$00
    CMP   __local_f3__r_6
-   BNE   .cmp_true@10
-   LDA   #$00
    BEQ   .cmp_end@11
 .cmp_true@10:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@11:
-   STA   __local_f3__r_4
+   STX   __local_f3__r_4
    LDA   __zpabi_f3__p2_3
    BMI   .sx_neg@13
    LDA   #$00

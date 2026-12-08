@@ -782,14 +782,13 @@ start_digging:
    STA   DIG_DIRECTION
    STA   KEY_COMMAND
    STA   KEY_COMMAND_LR
+   LDX   #$0C
    CMP   #$01
-   BNE   .cond_else@68
-   LDA   #$0C
-   BNE   .cond_end@69
+   BEQ   .cond_end@69
 .cond_else@68:
-   LDA   #$00
+   LDX   #$00
 .cond_end@69:
-   STA   DIG_ANIM_STATE
+   STX   DIG_ANIM_STATE
 
 keep_digging:
    SUBROUTINE

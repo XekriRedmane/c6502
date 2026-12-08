@@ -63,14 +63,13 @@ check:
    CMP   __local_check__fail
    LDA   #$00
    ROL
+   LDX   #$00
    CMP   #$01
-   BNE   .check@ssa_block@2
-   LDA   #$00
    BEQ   .if_end@1
 .check@ssa_block@2:
-   LDA   #$02
+   LDX   #$02
 .if_end@1:
-   STA   __local_check__fail
+   STX   __local_check__fail
    LDX   #$00
    LDA   #$07
    CMP   v4

@@ -136,14 +136,13 @@ f5:
    LDA   __zpabi_f5__p1_1
    BNE   .cmp_true@0
    LDA   __zpabi_f5__p1_0
+   LDX   #$00
    CMP   g1
-   BNE   .cmp_true@0
-   LDA   #$00
    BEQ   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@1:
-   STA   __local_f5__0
+   STX   __local_f5__0
    LDA   __local_f5__pc
    BNE   .cond_end@1
    STA   __local_f5__p0_0

@@ -335,14 +335,13 @@ f2:
    CMP   #$00
    BNE   .cmp_true@10
    LDA   $C0
+   LDX   #$00
    CMP   (FP),Y
-   BNE   .cmp_true@10
-   LDA   #$00
    BEQ   .cmp_end@11
 .cmp_true@10:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@11:
-   STA   $85
+   STX   $85
    SEC
    LDA   SSP
    SBC   #$04

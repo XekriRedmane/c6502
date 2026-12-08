@@ -753,14 +753,13 @@ main:
    SUBROUTINE
 
    LDA   #$64
+   LDX   #$00
    CMP   g1
-   BEQ   .cmp_true@15
-   LDA   #$00
-   BEQ   .cmp_end@16
+   BNE   .cmp_end@16
 .cmp_true@15:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@16:
-   STA   $80
+   STX   $80
    SEC
    LDA   SSP
    SBC   #$02

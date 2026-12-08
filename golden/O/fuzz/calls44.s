@@ -885,14 +885,13 @@ f0:
 .cmp_end@14:
    STA   __local_f0__0
    LDA   __local_f0__1
+   LDX   #$00
    CMP   __local_f0__0
-   BNE   .cmp_true@16
-   LDA   #$00
    BEQ   .cmp_end@17
 .cmp_true@16:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@17:
-   STA   __local_f0__5
+   STX   __local_f0__5
    LDA   g0
    STA   __local_f0__4
    LDY   #$00

@@ -75,15 +75,10 @@ main:
    BNE   .jcmp_skip@0
    LDA   __local_main__7
    CMP   #$01
-   BNE   .jcmp_skip@0
-.case@1:
-   LDX   #$00
-   RTS
+   BEQ   .case@1
 .jcmp_skip@0:
    LDA   __local_main__0
-   BEQ   .lb_skip@0
-   JMP   .default@5
-.lb_skip@0:
+   BNE   .default@5
    LDA   __local_main__1
    BNE   .default@5
    LDA   __local_main__2
@@ -99,17 +94,8 @@ main:
    LDA   __local_main__7
    CMP   #$04
    BEQ   .case@2
-   LDA   __local_main__0
+   LDA   #$00
    BNE   .default@5
-   LDA   __local_main__1
-   BNE   .default@5
-   LDA   __local_main__2
-   BNE   .default@5
-   LDA   __local_main__3
-   BNE   .default@5
-   LDA   __local_main__4
-   BNE   .vthread@4
-   LDA   __local_main__5
 .vthread@2:
    CMP   #$01
    BNE   .default@5
@@ -139,9 +125,9 @@ main:
    LDA   __local_main__7
    CMP   #$F0
    BEQ   .case@4
-.default@5:
+   BNE   .default@5
+.case@1:
    LDX   #$00
-   LDA   #$04
    RTS
 .case@2:
    LDX   #$00
@@ -154,6 +140,10 @@ main:
 .case@4:
    LDX   #$00
    LDA   #$03
+   RTS
+.default@5:
+   LDX   #$00
+   LDA   #$04
    RTS
 
 l:

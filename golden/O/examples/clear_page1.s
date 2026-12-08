@@ -60,13 +60,11 @@ clear_page1:
    LDX   #$00
    JSR   interlace_fill_p1
    LDA   __local_clear_page1__x
+   LDX   #$27
    CMP   __local_clear_page1__zp_clear_col_end
-   BEQ   .loop@0_break
+   BEQ   .loop@1_start
    DEC   __local_clear_page1__x
    JMP   .loop@0_start
-.loop@0_break:
-   LDX   #$27
-   BNE   .loop@1_start
 .clear_page1@rot@0:
    DEX
 .loop@1_start:

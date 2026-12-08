@@ -1809,10 +1809,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 9dd3b6cb584ee32b4c8f287dc3a68779fd9175f06ed9343d257cdd0fee1f1236 1892
-file prog_t sha256 d8d428208864470fa730984ef5b5d627618d8e71cfea36017b797586aac34f27 3664
+file prog sha256 a2f4186abf94988c2b0d2f6ded1087cfbff038982869e5320d1b3b1df96e472a 1892
+file prog_t sha256 93d6e2f88df77b7615f6d1f6fe970b6942ce0dcc61f430afd938695cfff2db4f 3664
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 6c220a7037c0f130e4aebd687d587ad67a19ef25b7bdeec957ec46e55d0787cf 4800
+file unit.o sha256 cdcfe8ddb920cdbc8970336ae49cdd2916b696c6640e2cedae3e38b347a598cc 4772
 end
 job tests/chapter_11/valid/long_expressions/type_specifiers.c
 run ["c6502", "tests/chapter_11/valid/long_expressions/type_specifiers.c", "-c", "-o", "unit.o"]

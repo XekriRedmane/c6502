@@ -387,14 +387,13 @@ f2:
    ROL
    STA   $82
    LDA   (FP),Y
+   LDX   #$00
    CMP   $82
-   BNE   .cmp_true@7
-   LDA   #$00
    BEQ   .cmp_end@8
 .cmp_true@7:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@8:
-   STA   $C0
+   STX   $C0
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
@@ -1051,14 +1050,13 @@ f0:
    ROL
    STA   $80
    LDA   $81
+   LDX   #$00
    CMP   $80
-   BEQ   .cmp_true@24
-   LDA   #$00
-   BEQ   .cmp_end@25
+   BNE   .cmp_end@25
 .cmp_true@24:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@25:
-   STA   $C0
+   STX   $C0
    LDA   #$02
    LDY   #$0C
    ORA   (FP),Y

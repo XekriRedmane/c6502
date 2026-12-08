@@ -472,14 +472,13 @@ f0:
    CMP   __local_f0__l0_1
    BNE   .cmp_true@29
    LDA   g1
+   LDX   #$00
    CMP   __local_f0__l0_0
-   BNE   .cmp_true@29
-   LDA   #$00
    BEQ   .cmp_end@30
 .cmp_true@29:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@30:
-   STA   __local_f0__l0_1
+   STX   __local_f0__l0_1
    LDA   #$00
    CMP   g2
    SBC   g2+1

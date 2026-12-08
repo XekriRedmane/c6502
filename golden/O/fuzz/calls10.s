@@ -345,14 +345,13 @@ f1:
    ROL
    STA   __local_f1__0
    TYA
+   LDX   #$00
    CMP   __local_f1__0
-   BNE   .cmp_true@16
-   LDA   #$00
    BEQ   .cmp_end@17
 .cmp_true@16:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@17:
-   STA   __local_f1__3
+   STX   __local_f1__3
    LDA   g0
    CMP   #$E8
    LDA   g0+1

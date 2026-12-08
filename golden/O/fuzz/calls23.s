@@ -1541,14 +1541,13 @@ f0:
    CMP   $82
    BNE   .cmp_true@51
    LDA   $87
+   LDX   #$00
    CMP   $83
-   BNE   .cmp_true@51
-   LDA   #$00
    BEQ   .cmp_end@52
 .cmp_true@51:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@52:
-   STA   $C0
+   STX   $C0
    LDA   g0
    STA   $80
    BMI   .sx_neg@54

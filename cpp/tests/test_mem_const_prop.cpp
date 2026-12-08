@@ -1,6 +1,8 @@
 // Calls of `mem_const_prop`, each with the program given to the pass,
 // the call's arguments, the compile's context, and the program the pass
 // returns.
+#include <string>
+
 #include "doctest.h"
 #include "pass_case.h"
 
@@ -274,4 +276,78 @@ TEST_CASE("mem_const_prop: a known byte read by an Xor becomes an immediate") {
       "    Xor(Reg(A) Data(\"other\" 0) Reg(A))\n"
       "  ])\n"
       "])\n");
+}
+
+// The way past `LDA m+1; SBC #0; BCS` has m+1 = 0, so storing 0 there
+// keeps only the load. The way past `LDA n; CMP #7; BNE` has n = 7, and
+// A holds 7 too, so the `STA n` goes whole.
+TEST_CASE("mem_const_prop: a store of the value a branch proved goes") {
+  check_pass_case(
+      "mem_const_prop",
+      "{\"args\": [], \"kwargs\": {}}",
+      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+      "Program([\n"
+      "  Function(\"f\" false [] [\n"
+      "    Mov(Data(\"m\" 0) Reg(A) false)\n"
+      "    Compare(Reg(A) Imm(15))\n"
+      "    Mov(Data(\"m\" 1) Reg(A) false)\n"
+      "    Sub(Imm(0) Reg(A))\n"
+      "    Branch(CS \".big\")\n"
+      "    Mov(Imm(15) Data(\"m\" 0) false)\n"
+      "    Mov(Imm(0) Data(\"m\" 1) false)\n"
+      "    Mov(Data(\"n\" 0) Reg(A) false)\n"
+      "    Compare(Reg(A) Imm(7))\n"
+      "    Branch(NE \".big\")\n"
+      "    Mov(Reg(A) Data(\"n\" 0) false)\n"
+      "    Label(\".big\")\n"
+      "  ])\n"
+      "])\n",
+      "Program([\n"
+      "  Function(\"f\" false [] [\n"
+      "    Mov(Data(\"m\" 0) Reg(A) false)\n"
+      "    Compare(Reg(A) Imm(15))\n"
+      "    Mov(Data(\"m\" 1) Reg(A) false)\n"
+      "    Sub(Imm(0) Reg(A))\n"
+      "    Branch(CS \".big\")\n"
+      "    Mov(Imm(15) Data(\"m\" 0) false)\n"
+      "    Mov(Imm(0) Reg(A) false)\n"
+      "    Mov(Data(\"n\" 0) Reg(A) false)\n"
+      "    Compare(Reg(A) Imm(7))\n"
+      "    Branch(NE \".big\")\n"
+      "    Label(\".big\")\n"
+      "  ])\n"
+      "])\n");
+}
+
+// The way past a `BEQ` or a `BCC` proves nothing about the byte loaded,
+// `SBC #1` leaves it at 0 or 1, a volatile byte may change between
+// reads, and a label ends what the branch proved. Every store stays.
+TEST_CASE("mem_const_prop: a store stays where no branch proved its value") {
+  const std::string program =
+      "Program([\n"
+      "  Function(\"f\" false [] [\n"
+      "    Mov(Data(\"a\" 0) Reg(A) false)\n"
+      "    Branch(EQ \".x\")\n"
+      "    Mov(Imm(0) Data(\"a\" 0) false)\n"
+      "    Mov(Data(\"b\" 0) Reg(A) false)\n"
+      "    Sub(Imm(0) Reg(A))\n"
+      "    Branch(CC \".x\")\n"
+      "    Mov(Imm(0) Data(\"b\" 0) false)\n"
+      "    Mov(Data(\"c\" 0) Reg(A) false)\n"
+      "    Sub(Imm(1) Reg(A))\n"
+      "    Branch(CS \".x\")\n"
+      "    Mov(Imm(0) Data(\"c\" 0) false)\n"
+      "    Mov(Data(\"v\" 0) Reg(A) true)\n"
+      "    Branch(NE \".x\")\n"
+      "    Mov(Imm(0) Data(\"v\" 0) false)\n"
+      "    Mov(Data(\"n\" 0) Reg(A) false)\n"
+      "    Branch(NE \".x\")\n"
+      "    Label(\".y\")\n"
+      "    Mov(Imm(0) Data(\"n\" 0) false)\n"
+      "    Label(\".x\")\n"
+      "  ])\n"
+      "])\n";
+  check_pass_case("mem_const_prop", "{\"args\": [], \"kwargs\": {}}",
+                  "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+                  program, program);
 }

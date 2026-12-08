@@ -545,14 +545,13 @@ f0:
    BNE   .cmp_true@14
 .vthread@0:
    LDA   $C0
+   LDX   #$00
    CMP   #$64
-   BNE   .cmp_true@14
-   LDA   #$00
    BEQ   .cmp_end@15
 .cmp_true@14:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@15:
-   STA   $80
+   STX   $80
    SEC
    LDA   SSP
    SBC   #$0A

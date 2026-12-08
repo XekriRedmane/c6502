@@ -26,9 +26,8 @@ f:
    TXA
    EOR   #$80
    SBC   #$80
-   BCC   .f@ssa_block@1
    LDA   #$4C
-   BNE   .if_end@0
+   BCS   .if_end@0
 .f@ssa_block@1:
    LDA   #$4D
 .if_end@0:

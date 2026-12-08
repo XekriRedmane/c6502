@@ -186,14 +186,13 @@ check:
    LDA   v0+1
    BNE   .cmp_true@9
    LDA   v0
+   LDX   #$00
    CMP   v2
-   BNE   .cmp_true@9
-   LDA   #$00
    BEQ   .cmp_end@10
 .cmp_true@9:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@10:
-   STA   __local_check__1
+   STX   __local_check__1
    LDA   v0+3
    STA   HARGS+3
    LDX   #$02

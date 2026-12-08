@@ -116,14 +116,13 @@ f3:
    CMP   __local_f3__0
    BNE   .cmp_true@2
    LDA   __local_f3__3
+   LDX   #$00
    CMP   __local_f3__1
-   BNE   .cmp_true@2
-   LDA   #$00
    BEQ   .cmp_end@3
 .cmp_true@2:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@3:
-   STA   __local_f3__0
+   STX   __local_f3__0
    LDA   __local_f3__3
    CMP   __local_f3__0
    LDA   __local_f3__2

@@ -179,7 +179,7 @@ main:
    STA   x
    TYA
    BNE   .jcmp_skip@1
-   LDA   x
+   LDA   #$64
    CMP   #$64
    BEQ   .if_end@2
 .jcmp_skip@1:

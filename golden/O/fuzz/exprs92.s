@@ -174,14 +174,13 @@ check:
    CMP   __zpabi_check__v5_1
    BNE   .cmp_true@3
    LDA   __zpabi_check__v0_0
+   LDX   #$00
    CMP   __zpabi_check__v5_0
-   BNE   .cmp_true@3
-   LDA   #$00
    BEQ   .cmp_end@4
 .cmp_true@3:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@4:
-   STA   __local_check__0
+   STX   __local_check__0
    LDA   HARGS+31
    BNE   .cmp_true@6
    LDA   HARGS+30

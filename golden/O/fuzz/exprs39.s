@@ -82,14 +82,13 @@ check:
    TXA
    BNE   .cmp_true@0
    LDA   __local_check__v0_0
+   LDX   #$00
    CMP   #$07
-   BNE   .cmp_true@0
-   LDA   #$00
    BEQ   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@1:
-   STA   __local_check__fail_0
+   STX   __local_check__fail_0
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1
    BEQ   .and_false@0

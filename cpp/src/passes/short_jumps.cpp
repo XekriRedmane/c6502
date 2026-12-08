@@ -7,6 +7,8 @@
 //   at `.L` and the labels with it is a `JMP f` to a name outside the
 //   function (a tail call) with none either, becomes `JMP f`. So does
 //   an entry `.L` of a jump table.
+// - A `JMP .L` where the first instruction at `.L` is a return that
+//   `asm_to_asm2` writes as a lone `RTS` becomes that return.
 // - A label that no branch, jump, jump table, or operand names any
 //   more, after an instruction that doesn't fall through, goes, and so
 //   does the code after it up to the next label.
@@ -19,6 +21,10 @@
 //   come from the code as it stands, and every rewrite here only
 //   removes bytes, so a branch that reaches its label still does after
 //   the others.
+// - `Bxx .L; RTS; .L:` becomes `B!xx` to another return of the same
+//   kind in reach, which gets a label when it has none. The branch
+//   changes no register, flag, or memory, so the other return runs
+//   from the state the dropped one would have.
 //
 // The rewrite reads flags that instructions before the `JMP` set, which
 // the code generator doesn't otherwise do (cpp/src/passes/CLAUDE.md).
@@ -35,6 +41,7 @@
 // check's states as they were (`keeps_nz_walks`).
 #include "passes/short_jumps.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <optional>
 #include <string>
@@ -65,23 +72,46 @@ bool is_terminator(const ir::Type_instruction& ins) {
   return isa<ir::Jump, ir::Return, ir::Ret, ir::JumpTable>(ins);
 }
 
-std::optional<std::string> tail_call_at(const Instructions& instrs,
-                                        const LabelMap& labels,
-                                        const std::string& name) {
+// Returns whether `ins` is a return that `asm_to_asm2` writes as a lone
+// `RTS`.
+bool bare_return(const ir::Type_instruction& ins) {
+  if (isa<ir::Return>(ins)) {
+    return true;
+  }
+  const auto* ret = as<ir::Ret>(ins);
+  return ret != nullptr && ret->arg_bytes + ret->local_bytes == 0;
+}
+
+// Returns whether `a` and `b` are returns whose code is the same, so that
+// either one does what the other does from the same state.
+bool same_return(const ir::Type_instruction& a, const ir::Type_instruction& b) {
+  if (bare_return(a) && bare_return(b)) {
+    return true;
+  }
+  return isa<ir::Ret>(a) && a == b;
+}
+
+// Returns the first instruction at the label `name` that isn't a label,
+// or null.
+const ir::Type_instruction* first_at(const Instructions& instrs, const LabelMap& labels,
+                                     const std::string& name) {
   const long found = labels.find(name);
   if (found < 0) {
-    return std::nullopt;
+    return nullptr;
   }
   std::size_t k = static_cast<std::size_t>(found);
   while (k < instrs.size() && isa<ir::Label>(instrs[k])) {
     k += 1;
   }
-  if (k < instrs.size()) {
-    const auto* jump = as<ir::Jump>(instrs[k]);
-    if (jump != nullptr && jump->reg_args.empty() &&
-        !jump->target.starts_with(".")) {
-      return jump->target;
-    }
+  return k < instrs.size() ? &instrs[k] : nullptr;
+}
+
+std::optional<std::string> tail_call_at(const Instructions& instrs, const LabelMap& labels,
+                                        const std::string& name) {
+  const ir::Type_instruction* at = first_at(instrs, labels, name);
+  const auto* jump = at != nullptr ? as<ir::Jump>(*at) : nullptr;
+  if (jump != nullptr && jump->reg_args.empty() && !jump->target.starts_with(".")) {
+    return jump->target;
   }
   return std::nullopt;
 }
@@ -95,6 +125,11 @@ Instructions thread_to_tail_calls(const Instructions& instrs) {
       if (jump->reg_args.empty() && jump->target.starts_with(".")) {
         if (auto f = tail_call_at(instrs, labels, jump->target)) {
           out.push_back(ir::Jump{.target = std::move(*f)});
+          continue;
+        }
+        const ir::Type_instruction* at = first_at(instrs, labels, jump->target);
+        if (at != nullptr && bare_return(*at)) {
+          out.push_back(*at);
           continue;
         }
       }
@@ -596,6 +631,119 @@ Instructions known_flag_jumps_to_branches(Instructions instrs, const NzStates* n
   return instrs;
 }
 
+// Returns the index of the first `Bxx .L; <return>; .L:` in `instrs`
+// whose branch reaches another return of the same kind, with that
+// return's index, or none. Of the returns in reach, one with a label
+// before it is taken first, since it adds no label that `shared_tails`
+// would have to keep a segment from, and the nearest after that.
+std::optional<std::pair<std::size_t, std::size_t>> branch_around_return(
+    const Instructions& instrs) {
+  std::vector<long> addrs;
+  addrs.reserve(instrs.size());
+  long addr = 0;
+  for (const auto& ins : instrs) {
+    addrs.push_back(addr);
+    if (!isa<ir::Label>(ins)) {
+      addr += sim::instruction_size(ins);
+    }
+  }
+  for (std::size_t k = 0; k + 2 < instrs.size(); ++k) {
+    const auto* branch = as<ir::Branch>(instrs[k]);
+    if (branch == nullptr || !isa<ir::Return, ir::Ret>(instrs[k + 1])) {
+      continue;
+    }
+    bool around = false;
+    std::size_t after = k + 2;
+    for (; after < instrs.size() && isa<ir::Label>(instrs[after]); ++after) {
+      around = around || std::get<ir::Label>(instrs[after]).name == branch->target;
+    }
+    if (!around) {
+      continue;
+    }
+    if (after < instrs.size() && same_return(instrs[after], instrs[k + 1])) {
+      return std::make_pair(k, after);
+    }
+    std::optional<std::size_t> best;
+    long best_dist = 0;
+    bool best_labeled = false;
+    for (std::size_t j = 0; j < instrs.size(); ++j) {
+      if (j == k + 1 || !same_return(instrs[j], instrs[k + 1])) {
+        continue;
+      }
+      // The addresses are those before the dropped return goes, which
+      // only brings a later target nearer.
+      const long disp = addrs[j] - (addrs[k] + 2);
+      if (disp < -127 || disp > 126) {
+        continue;
+      }
+      const bool labeled = j > 0 && isa<ir::Label>(instrs[j - 1]);
+      const long dist = disp < 0 ? -disp : disp;
+      if (!best || (labeled && !best_labeled) || (labeled == best_labeled && dist < best_dist)) {
+        best = j;
+        best_dist = dist;
+        best_labeled = labeled;
+      }
+    }
+    if (best) {
+      return std::make_pair(k, *best);
+    }
+  }
+  return std::nullopt;
+}
+
+// Rewrites each `Bxx .L; <return>; .L:` of the function `fn_name` as
+// `B!xx` to another return of the same kind in reach, or drops the
+// branch and the return when `.L` starts with a return of the same kind.
+// Each rewrite removes a byte or more and adds none, so the branches
+// that reached their labels before it still do.
+Instructions branches_to_returns(Instructions instrs, const std::string& fn_name) {
+  std::unordered_set<std::string> names;
+  for (const auto& ins : instrs) {
+    if (const auto* label = as<ir::Label>(ins)) {
+      names.insert(label->name);
+    }
+  }
+  int counter = 0;
+  while (const auto found = branch_around_return(instrs)) {
+    auto [k, j] = *found;
+    if (j > k && std::all_of(instrs.begin() + static_cast<std::ptrdiff_t>(k + 2),
+                             instrs.begin() + static_cast<std::ptrdiff_t>(j),
+                             [](const auto& ins) { return isa<ir::Label>(ins); })) {
+      // The branch goes to the same return as the way past it, so both go.
+      instrs.erase(instrs.begin() + static_cast<std::ptrdiff_t>(k),
+                   instrs.begin() + static_cast<std::ptrdiff_t>(k + 2));
+      continue;
+    }
+    std::string target;
+    if (const auto* label = j > 0 ? as<ir::Label>(instrs[j - 1]) : nullptr) {
+      target = label->name;
+    } else {
+      do {
+        target = "." + fn_name + "@rts@" + std::to_string(counter++);
+      } while (names.contains(target));
+      names.insert(target);
+      instrs.insert(instrs.begin() + static_cast<std::ptrdiff_t>(j), ir::Label{.name = target});
+      if (j < k) {
+        k += 1;
+      }
+    }
+    const ir::Type_condition cond = long_branches::invert(std::get<ir::Branch>(instrs[k]).cond);
+    instrs[k] = ir::Branch{.cond = cond, .target = std::move(target)};
+    instrs.erase(instrs.begin() + static_cast<std::ptrdiff_t>(k + 1));
+  }
+  return instrs;
+}
+
+// Applies `branches_to_returns` to every function of `prog`.
+asm_ast::Program returns_in_reach(asm_ast::Program prog) {
+  for (auto& tl : prog.top_level) {
+    if (auto* fn = as<ir::Function>(tl)) {
+      fn->instructions = branches_to_returns(std::move(fn->instructions), fn->name);
+    }
+  }
+  return prog;
+}
+
 }  // namespace
 
 asm_ast::Program apply_short_jumps(asm_ast::Program prog, const NameSet& promised,
@@ -612,7 +760,7 @@ asm_ast::Program apply_short_jumps(asm_ast::Program prog, const NameSet& promise
     }
   }
   if (promised.empty() || !broken_nz_return(all, promised, noreturn)) {
-    return all;
+    return returns_in_reach(std::move(all));
   }
   const auto nz = nz_states(prog, promised, noreturn);
   for (auto& tl : prog.top_level) {
@@ -622,7 +770,7 @@ asm_ast::Program apply_short_jumps(asm_ast::Program prog, const NameSet& promise
                                                       it == nz.end() ? nullptr : &it->second);
     }
   }
-  return prog;
+  return returns_in_reach(std::move(prog));
 }
 
 }  // namespace c6502::passes

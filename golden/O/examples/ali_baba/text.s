@@ -809,8 +809,7 @@ print_string:
    LDA   (__local_print_string__s),Y
    STA   __local_print_string__1
    CMP   #$81
-   BCC   .if_end@26
-   RTS
+   BCS   .print_string@rts@0
 .if_end@26:
    INY
    STY   __local_print_string__i
@@ -824,6 +823,7 @@ print_string:
    LDA   __local_print_string__1
    CMP   __local_print_string__i
    BCS   .print_string@rot@6
+.print_string@rts@0:
    RTS
 
 set_inverse_video:

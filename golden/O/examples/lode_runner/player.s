@@ -512,8 +512,7 @@ try_moving_left:
    CMP   #$03
    BCS   .if_end@25
    LDA   PLAYER_COL
-   BNE   .if_end@26
-   RTS
+   BEQ   .try_moving_left@rts@0
 .if_end@26:
    LDX   PLAYER_ROW
    LDA   LEVEL_BG@lo,X
@@ -525,6 +524,7 @@ try_moving_left:
    LDA   (__local_try_moving_left__0),Y
    JSR   blocks_player
    BCC   .if_end@27
+.try_moving_left@rts@0:
    RTS
 .if_end@27:
 .if_end@25:
@@ -606,8 +606,7 @@ try_moving_right:
    BCC   .if_end@30
    LDA   PLAYER_COL
    CMP   #$1B
-   BNE   .if_end@31
-   RTS
+   BEQ   .try_moving_right@rts@0
 .if_end@31:
    LDX   PLAYER_ROW
    LDA   LEVEL_BG@lo,X
@@ -619,6 +618,7 @@ try_moving_right:
    LDA   (__local_try_moving_right__0),Y
    JSR   blocks_player
    BCC   .if_end@32
+.try_moving_right@rts@0:
    RTS
 .if_end@32:
 .if_end@30:
@@ -748,8 +748,7 @@ check_for_gold_picked_up_by_player:
    LDY   PLAYER_COL
    LDA   (__local_check_for_gold_picked_up_by_player__1),Y
    CMP   #$07
-   BEQ   .if_end@6
-   RTS
+   BNE   .check_for_gold_picked_up_by_player@jthread@0
 .if_end@6:
    LSR   DIDNT_PICK_UP_GOLD
    DEC   GOLD_COUNT
@@ -1112,8 +1111,7 @@ move_player:
 .case@5:
    LDA   #$01
    JSR   start_digging
-   BCS   .if_end@93
-   RTS
+   BCC   .if_end@96
 .if_end@93:
 .switch@1_break:
    LDA   KEY_COMMAND_LR

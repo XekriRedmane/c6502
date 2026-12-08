@@ -477,13 +477,13 @@ move_guards:
    LDA   GUARD_ANIM_STATE
    STA   GUARD_ANIM_STATES,X
    LDA   ALIVE
-   BNE   .if_end@3
-   RTS
+   BEQ   .move_guards@rts@0
 .if_end@3:
 .if_end@2:
    LSR   __local_move_guards__pattern
    LDA   __local_move_guards__pattern
    BNE   .loop@0_start
+.move_guards@rts@0:
    RTS
 .if_end@0:
    INC   GUARD_PHASE
@@ -917,8 +917,7 @@ try_guard_move_down:
    BCC   .if_end@66
    LDX   GUARD_LOC_ROW
    CPX   #$0F
-   BCC   .if_end@67
-   RTS
+   BCS   .try_guard_move_down@jthread@1
 .if_end@67:
    LDA   LEVEL_BG@lo+1,X
    STA   __local_try_guard_move_down__0
@@ -998,8 +997,7 @@ try_guard_move_left:
    CMP   #$03
    BCS   .if_end@75
    LDA   GUARD_LOC_COL
-   BNE   .if_end@76
-   RTS
+   BEQ   .try_guard_move_left@jthread@2
 .if_end@76:
    LDX   __local_try_guard_move_left__row
    LDA   LEVEL_BG@lo,X
@@ -1073,8 +1071,7 @@ try_guard_move_right:
    BCC   .if_end@88
    LDA   GUARD_LOC_COL
    CMP   #$1B
-   BNE   .if_end@89
-   RTS
+   BEQ   .try_guard_move_right@jthread@2
 .if_end@89:
    LDX   __local_try_guard_move_right__row
    LDA   LEVEL_BG@lo,X
@@ -1380,12 +1377,12 @@ pseudo_distance:
    TXA
    SEC
    SBC   GUARD_LOC_COL
-   BCC   .if_end@112
-   RTS
+   BCS   .pseudo_distance@rts@0
 .if_end@112:
    LDA   GUARD_LOC_COL
    SEC
    SBC   __local_pseudo_distance__col
+.pseudo_distance@rts@0:
    RTS
 .if_end@111:
    LDA   PLAYER_ROW
@@ -1478,12 +1475,12 @@ guard_find_candidate_row_above:
    BCC   .if_end@126
 .tail@1:
    LDA   __local_guard_find_candidate_row_above__3
+.guard_find_candidate_row_above@rts@0:
    RTS
 .if_end@126:
 .if_end@125:
    LDA   __local_guard_find_candidate_row_above__3
-   BNE   .if_end@127
-   RTS
+   BEQ   .guard_find_candidate_row_above@rts@0
 .if_end@127:
    STA   __local_guard_find_candidate_row_above__row
    JMP   .loop@6_start
@@ -1549,8 +1546,7 @@ guard_find_candidate_row_below:
 .guard_find_candidate_row_below@jthread@1:
    LDA   __local_guard_find_candidate_row_below__row
    CMP   PLAYER_ROW
-   BCC   .if_end@143
-   RTS
+   BCS   .guard_find_candidate_row_below@rts@0
 .if_end@143:
 .if_end@142:
 .loop@7_continue:
@@ -1558,6 +1554,7 @@ guard_find_candidate_row_below:
    JMP   .loop@7_start
 .loop@7_break:
    LDA   #$0F
+.guard_find_candidate_row_below@rts@0:
    RTS
 .guard_find_candidate_row_below@asm_ssa_block@5:
    DEY
@@ -1566,8 +1563,7 @@ guard_find_candidate_row_below:
    BNE   .if_else@134
    TXA
    CMP   PLAYER_ROW
-   BCC   .if_end@135
-   RTS
+   BCS   .guard_find_candidate_row_below@rts@0
 .if_end@135:
    STA   __local_guard_find_candidate_row_below__right_row
    BCC   .if_end@133

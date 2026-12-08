@@ -649,18 +649,15 @@ tune_player:
    LDA   ATTRACT_FLAG
    BEQ   .if_end@10
    LDA   KBD
-   BPL   .if_end@11
-   RTS
+   BMI   .case@13
 .if_end@11:
    LDA   INPUT_MODE
    BEQ   .if_end@12
    LDA   BUTN
-   BPL   .if_end@13
-   RTS
+   BMI   .case@13
 .if_end@13:
    LDA   BUTN+1
-   BPL   .if_end@14
-   RTS
+   BMI   .case@13
 .if_end@14:
    LDA   #$01
    STA   __local_tune_player__x

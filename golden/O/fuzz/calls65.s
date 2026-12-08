@@ -209,10 +209,10 @@ f4:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   BCC   .and_false@4
-   RTS
+   BCS   .f4@rts@0
 .and_false@4:
    CLC
+.f4@rts@0:
    RTS
 
 f2:

@@ -806,8 +806,7 @@ sum_hostile_at_pos:
    JSR   find_entity_at_pos
    STA   __local_sum_hostile_at_pos__0
    TXA
-   BMI   .if_end@18
-   RTS
+   BPL   .sum_hostile_at_pos@rts@0
 .if_end@18:
    LDA   __local_sum_hostile_at_pos__0
    JSR   check_encounter@run3
@@ -834,6 +833,7 @@ sum_hostile_at_pos:
    JSR   find_mob_at_same_pos
    CMP   #$02
    BEQ   .loop@2_start
+.sum_hostile_at_pos@rts@0:
    RTS
 
 check_threats_here:
@@ -923,6 +923,7 @@ pick_random_member:
    LDA   #$00
    STA   MOB_PTR
    STA   MOB_PTR+1
+.pick_random_member@rts@0:
    RTS
 .if_end@24:
    JSR   random_in_range
@@ -935,8 +936,7 @@ pick_random_member:
    CMP   #$15
    BCS   .if_end@27
    DEC   __local_pick_random_member__n
-   BNE   .if_end@27
-   RTS
+   BEQ   .pick_random_member@rts@0
 .if_end@27:
    JSR   next_group_member
    JMP   .loop@5_start
@@ -972,13 +972,11 @@ auto_heal:
    LDA   (ENTITY_PTR),Y
    AND   #$3F
    CMP   #$28
-   BCC   .if_end@43
-   RTS
+   BCS   .if_end@47
 .if_end@43:
    LDA   #$01
    JSR   random_in_range
-   BNE   .if_end@44
-   RTS
+   BEQ   .if_end@47
 .if_end@44:
    LDA   #$00
    STA   HEAL_NOTIFIED
@@ -1414,8 +1412,7 @@ calc_combat_strength:
    LDA   #$0D
 .cond_end@80:
    JSR   random_in_range
-   BEQ   .if_end@81
-   RTS
+   BNE   .calc_combat_strength@jthread@0
 .if_end@81:
    LDA   #$81
    LDY   #$00

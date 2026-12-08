@@ -101,7 +101,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_load_of_non
       "    Label(\".t\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -113,7 +113,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_load_of_non
       "    Label(\".t\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n");
 }
@@ -134,7 +134,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_load_of_zer
       "    Label(\".t\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -146,7 +146,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_load_of_zer
       "    Label(\".t\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n");
 }
@@ -291,7 +291,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_out_of_reac
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -427,7 +427,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_out_of_reac
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n");
 }
@@ -571,7 +571,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_out_of_reac
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -706,7 +706,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_out_of_reac
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n");
 }
@@ -726,7 +726,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_jump_beco
       "    Label(\".a\")\n"
       "    Return(false false false)\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -737,7 +737,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_jump_beco
       "    Label(\".a\")\n"
       "    Return(false false false)\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n");
 }
@@ -759,7 +759,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_label_bet
       "    Label(\".a\")\n"
       "    Return(false false false)\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -772,7 +772,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_label_bet
       "    Label(\".a\")\n"
       "    Return(false false false)\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n");
 }
@@ -917,7 +917,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_out_of_re
       "    ClearCarry\n"
       "    Return(false false false)\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -1053,7 +1053,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_out_of_re
       "    ClearCarry\n"
       "    Return(false false false)\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1197,7 +1197,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_out_of_re
       "    ClearCarry\n"
       "    Return(false false false)\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -1332,7 +1332,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_out_of_re
       "    ClearCarry\n"
       "    Return(false false false)\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Ret(2 0 false false [] false)\n"
       "  ])\n"
       "])\n");
 }

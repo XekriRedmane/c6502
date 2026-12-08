@@ -18,7 +18,7 @@ are empty. U1.INTRO and MAKE.INDATA are the exception to "nothing
 plays it": their translator ran both on a 6502 simulator against the
 originals and compared the screens and soft-switch accesses.
 
-The C is 0.5% larger than the original's code and data (see "Size").
+The C is 0.3% larger than the original's code and data (see "Size").
 The code columns alone don't compare, because the text that follows a
 `JSR` counts as code in the C's objects and as data in the original's
 listings.
@@ -127,16 +127,16 @@ and the units' objects.
 | `out_main.c` | 683 | 94 | 945 | 0 | +21.6% |
 | `out_combat.c` | 858 | 295 | 1224 | 58 | +11.2% |
 | `out_places.c` | 793 | 1034 | 1310 | 639 | +6.7% |
-| `out_world.c` | 1220 | 207 | 1589 | 130 | +20.5% |
-| *out* | *3554* | *1630* | *5068* | *827* | *+13.7%* |
-| `twn_main.c` | 709 | 247 | 984 | 76 | +10.9% |
-| `twn_combat.c` | 1140 | 175 | 1299 | 16 | +0.0% |
-| `twn_drop.c` | 929 | 225 | 1077 | 29 | -4.2% |
-| `twn_shops.c` | 426 | 1282 | 663 | 1091 | +2.7% |
+| `out_world.c` | 1220 | 207 | 1581 | 130 | +19.9% |
+| *out* | *3554* | *1630* | *5060* | *827* | *+13.6%* |
+| `twn_main.c` | 709 | 247 | 942 | 76 | +6.5% |
+| `twn_combat.c` | 1140 | 175 | 1260 | 16 | -3.0% |
+| `twn_drop.c` | 929 | 225 | 1061 | 29 | -5.5% |
+| `twn_shops.c` | 426 | 1282 | 655 | 1091 | +2.2% |
 | `twn_buy.c` | 786 | 218 | 772 | 96 | -13.5% |
 | `twn_sell.c` | 499 | 206 | 567 | 0 | -19.6% |
 | `twn_pub.c` | 506 | 1059 | 1610 | 7 | +3.3% |
-| *twn* | *4995* | *3412* | *6972* | *1315* | *-1.4%* |
+| *twn* | *4995* | *3412* | *6867* | *1315* | *-2.7%* |
 | `cas_main.c` | 794 | 439 | 1155 | 94 | +1.3% |
 | `cas_combat.c` | 1283 | 243 | 1429 | 52 | -2.9% |
 | `cas_items.c` | 1004 | 328 | 1298 | 34 | +0.0% |
@@ -167,7 +167,7 @@ and the units' objects.
 | `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% |
 | `tm_render.c` | 1046 | 1193 | 1063 | 1121 | -2.5% |
 | *tm* | *4865* | *3258* | *6374* | *1453* | *-3.6%* |
-| **Total** | **38733** | **47297** | **48983** | **37455** | **+0.5%** |
+| **Total** | **38733** | **47297** | **48870** | **37455** | **+0.3%** |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which

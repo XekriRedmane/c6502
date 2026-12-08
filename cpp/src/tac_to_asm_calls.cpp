@@ -433,7 +433,7 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
 Instrs Translator::translate_indirect_call(const tac::IndirectCall& call) {
   Instrs emitted = softstack_arg_writes(*this, call.args);
   append(emitted, stage_dptr(translate_val(call.ptr)));
-  emitted.push_back(ir::Call{.name = kIcall});
+  emitted.push_back(ir::Call{.name = rtlib::kIcall});
   // The indirect callee has no name here, so the register convention is
   // keyed by the type of the result's temporary, which is the call's
   // return type, the type the callee's `translate_ret` sees.

@@ -7,6 +7,7 @@
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
 #include "passes/slot_prefix.h"
+#include "rtlib/helpers.h"
 
 namespace c6502::passes::asm_dead_store {
 
@@ -55,13 +56,13 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
     }
     const ir::Type_instruction& next = instrs[j];
     const auto* call = as<ir::Call>(next);
-    if (call != nullptr && call->name != "icall" && is_private) {
+    if (call != nullptr && call->name != rtlib::kIcall && is_private) {
       for (const std::size_t s : successors(instrs, j, labels)) {
         stack.push_back(s);
       }
       continue;
     }
-    if (call != nullptr && call->name != "icall" && is_call_scratch(target)) {
+    if (call != nullptr && call->name != rtlib::kIcall && is_call_scratch(target)) {
       continue;
     }
     if (is_opaque(next)) {

@@ -270,10 +270,10 @@ std::vector<std::string> temp_problems(const tac::Function& fn, const Names& use
 
 bool chain_operand(const asm2::Type_operand& op, bool dest) {
   if (dest) {
-    return isa<asm2::Data, asm2::ZP, asm2::Frame, asm2::Stack>(op);
+    return isa<asm2::Data, asm2::ZP, asm2::Frame, asm2::Stack, asm2::IndexedData>(op);
   }
   return isa<asm2::Imm, asm2::ImmLabelLow, asm2::ImmLabelHigh, asm2::Data, asm2::ZP, asm2::Frame,
-             asm2::Stack>(op);
+             asm2::Stack, asm2::IndexedData>(op);
 }
 
 bool is_a(const asm2::Type_operand& op) {

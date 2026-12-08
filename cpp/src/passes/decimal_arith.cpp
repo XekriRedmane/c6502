@@ -115,13 +115,21 @@ std::vector<std::string> form_problems(const ir::DecimalArith& instr) {
   }
   for (const auto& op : reads(instr)) {
     if (!isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh, ir::Pseudo, ir::Data, ir::ZP, ir::Frame,
-             ir::Stack>(op)) {
+             ir::Stack, ir::IndexedData>(op)) {
       problems.push_back("DecimalArith reads " + asdl::constructor_name(op));
     }
   }
   for (const auto& op : writes(instr)) {
-    if (!isa<ir::Pseudo, ir::Data, ir::ZP, ir::Frame, ir::Stack>(op)) {
+    if (!isa<ir::Pseudo, ir::Data, ir::ZP, ir::Frame, ir::Stack, ir::IndexedData>(op)) {
       problems.push_back("DecimalArith writes " + asdl::constructor_name(op));
+    }
+  }
+  if (writes_y(instr)) {
+    for (const auto& op : operands(instr)) {
+      const auto* indexed = asdl::as<ir::IndexedData>(op);
+      if (indexed != nullptr && isa<ir::Y>(indexed->index)) {
+        problems.push_back("DecimalArith indexes with Y beside a soft-stack operand");
+      }
     }
   }
   return problems;

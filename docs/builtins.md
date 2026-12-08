@@ -214,12 +214,15 @@ absolute byte, an immediate (`ADC #$00` for the high bytes of a
 zero-extended operand), or a soft-stack slot, whose access begins
 with `LDY #off`. An array element at a variable index is copied into
 a temporary byte first, and so is a value the optimizer would
-otherwise keep in a register, since no operand of the chain is
-addressed through X or Y. With `-O`, an assignment of the result to an
-operand's own bytes, as in `score = __c6502_bcd_add(score, points)`,
-writes them in place, for a global, a static object's member, or an
-element at a constant index. Also with `-O`, the bytes of the result
-that nothing reads are left out of the chain, from the top down.
+otherwise keep in a register. With `-O`, a one-byte chain reads its
+left operand from such an element, and writes its result into one,
+through the index register, so that `cnt[i] = __c6502_bcd_add(cnt[i],
+1)` is `SED; CLC; LDA cnt,X; ADC #$01; STA cnt,X; CLD`. Under `-O`, an
+assignment of the result to an operand's own bytes, as in `score =
+__c6502_bcd_add(score, points)`, also writes them in place, for a
+global, a static object's member, or an element at a constant index,
+and the bytes of the result that nothing reads are left out of the
+chain, from the top down.
 
 ## The decimal flag
 

@@ -37,6 +37,11 @@ doesn't show.
   `return_to` through an `RTS` or a `JMP f`, which the liveness walks
   take for a return from the function, so a walk after it would find
   the slots that the code after the switch reads dead in the case.
+- `bcd_in_place` runs after `copy_through_index` and before
+  `apply_jump_table_returns`. It makes the only `DecimalArith` with an
+  `IndexedData` operand, which the passes before it don't expect, and
+  it follows the slots' liveness, which a walk after
+  `apply_jump_table_returns` gets wrong.
 - `return_pointers_in_zero_page` runs before `plan_zero_page`, which
   places its `F@ret` objects.
 - `join_sink` runs after the last peephole fixed point. Run in the

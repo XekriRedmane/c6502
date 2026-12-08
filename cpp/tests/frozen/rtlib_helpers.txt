@@ -630,6 +630,9 @@ Program([
     ClearDecimal
     Ret(0 0 false false [] false)
   ])
+  Function("icall" true [] [
+    JumpIndirect(Data("DPTR" 0))
+  ])
   Function("inline_str_arg" true [] [
     StackPointerToX
     ClearCarry

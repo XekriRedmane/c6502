@@ -7,6 +7,8 @@
 #include <utility>
 #include <vector>
 
+#include "rtlib/helpers.h"
+
 namespace c6502::passes {
 
 namespace {
@@ -18,7 +20,7 @@ using Operand = ir::Type_operand;
 
 bool is_icall_jump(const ir::Type_instruction& instr) {
   const auto* jump = as<ir::Jump>(instr);
-  return jump != nullptr && jump->target == "icall";
+  return jump != nullptr && jump->target == rtlib::kIcall;
 }
 
 std::optional<std::size_t> dptr_byte(const Operand& op) {

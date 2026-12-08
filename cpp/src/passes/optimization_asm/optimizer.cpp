@@ -58,6 +58,7 @@
 #include "passes/zp_globals.h"
 #include "passes/zp_slot_naming.h"
 #include "pyrepr.h"
+#include "rtlib/helpers.h"
 
 namespace c6502::passes {
 
@@ -462,6 +463,7 @@ NameSet pool_safe_callees(const ir::Program& prog, const SymbolTable* symbols) {
   for (const auto& [name, bytes_unused] : helper_footprints()) {
     out.insert(name);
   }
+  out.erase(rtlib::kIcall);
   for (const auto& tl : prog.top_level) {
     if (const auto* fn = as<ir::Function>(tl)) {
       out.erase(fn->name);

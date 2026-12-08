@@ -104,7 +104,6 @@ Instrs translate_helper_call(const std::vector<HelperInput>& inputs, const std::
 // The runtime symbols and the helpers named in more than one part.
 inline constexpr char kHargs[] = "HARGS";
 inline constexpr char kDptr[] = "DPTR";
-inline constexpr char kIcall[] = "icall";
 
 // Returns the HARGS offset of the return slot of a value of `size`
 // bytes, 2 to 8.

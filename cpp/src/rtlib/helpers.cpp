@@ -541,6 +541,17 @@ ir::Function bin16_to_bcd() {
   return helper("bin16_to_bcd", std::move(body));
 }
 
+// `JMP (DPTR)`, the trampoline of a call through a function pointer.
+// The caller copies the pointer to DPTR and calls this with `JSR`, so
+// the callee's `RTS` returns to the caller. It takes 3 bytes and 5
+// cycles, on top of the `JSR`'s 6. The linker places DPTR below $80
+// (`choose_layout`), so its low byte is never $FF, where the NMOS
+// 6502's `JMP (addr)` would read the target's high byte from the start
+// of the page.
+ir::Function icall() {
+  return helper(kIcall, {ir::JumpIndirect{.src = ir::Data{.name = "DPTR", .offset = 0}}});
+}
+
 // The byte at $0100+k of the hardware stack, indexed by X after a TSX.
 ir::Type_operand stack_byte(int k) {
   return ir::IndexedData{.name = "", .offset = 0x100 + k, .index = ir::X{}};
@@ -791,6 +802,7 @@ std::vector<ir::Function> build_helpers() {
       asr_wide("asr32", 4),
       lsr_wide("lsr32", 4),
       bin16_to_bcd(),
+      icall(),
       inline_str_arg(),
       inline_str_ret(),
       umul8x8(),

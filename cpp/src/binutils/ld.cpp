@@ -39,7 +39,6 @@ const std::set<std::string, std::less<>>& helper_names() {
     for (const char* op : {"mul", "udivmod", "sdivmod", "asl", "asr", "lsr"}) {
       for (const char* width : {"8", "16", "32", "64"}) out.insert(std::string(op) + width);
     }
-    out.insert("icall");
     for (const char* t : {"f", "d"}) {
       for (const char* op : {"add", "sub", "mul", "div", "lt", "le"})
         out.insert(std::string(t) + op);

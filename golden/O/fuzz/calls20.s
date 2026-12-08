@@ -51,7 +51,7 @@ __local_ssum__3	EQU	$A6
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__p1_1,__local_f1__p1_0,__local_f1__box3,__local_f1__5,__local_f1__6,__local_f1__7 indirect=false in_cycle=false param_regs=,,A,X,,,, carry=true preserves=Y
 ; def f2 params=__zpabi_f2__p0,__zpabi_f2__p1 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__p0,__local_f2__box3,__local_f2__7,__local_f2__8 indirect=false in_cycle=false param_regs=A, preserves=X,Y
 ; def f3 params=__zpabi_f3__pp_0,__zpabi_f3__pp_1,__zpabi_f3__p0,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p2_0,__zpabi_f3__p2_1 locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false param_regs=,,,A,X,, carry=true preserves=Y
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
 ; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
 ; call f1 -> f2

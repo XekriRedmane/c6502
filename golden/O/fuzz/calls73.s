@@ -493,16 +493,16 @@ f2:
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 4 local bytes, 2 callee-saved bytes
+   ; prologue: 0 arg bytes, 2 local bytes
    SEC
    LDA   SSP
-   SBC   #$06
+   SBC   #$04
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$05
+   LDY   #$03
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -511,22 +511,16 @@ main:
    STA   FP
    LDA   SSP+1
    STA   FP+1
-   LDA   $C0
-   LDY   #$01
-   STA   (FP),Y
-   LDA   $C1
-   INY
-   STA   (FP),Y
 
    LDA   #$05
-   INY
+   LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    CLC
    LDA   FP
-   ADC   #$03
+   ADC   #$01
    STA   $82
    LDA   FP+1
    ADC   #$00
@@ -582,19 +576,19 @@ main:
    STA   $80
    LDA   #$28
    EOR   $83
-   STA   $C1
+   STA   $83
    LDA   #$00
    EOR   $82
-   STA   $C0
+   STA   $82
    LDA   #$00
    EOR   $81
    STA   HARGS+2
    LDA   #$00
    EOR   $80
    STA   HARGS+3
-   LDA   $C1
+   LDA   $83
    STA   HARGS
-   LDA   $C0
+   LDA   $82
    STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
@@ -603,10 +597,10 @@ main:
    STA   $80
    LDA   HARGS+6
    STA   $81
-   LDA   $C1
+   LDA   $83
    EOR   $80
    STA   $80
-   LDA   $C0
+   LDA   $82
    EOR   $81
    TAX
    LDA   $80
@@ -615,20 +609,14 @@ main:
    PHA
    TXA
    PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
    CLC
    LDA   FP
-   ADC   #$06
+   ADC   #$04
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   LDY   #$03
    LDA   (FP),Y
    TAX
    INY

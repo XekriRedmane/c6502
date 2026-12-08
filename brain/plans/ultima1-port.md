@@ -137,6 +137,27 @@ checks the code (538ce42c). Table: C code 46,925, +8.4% (code +21.1%).
 Running: loop counters to X/Y, page loops and nest merging, jump
 layout and known-flag branches, the inline-argument convention.
 
+### Round 6 analysis (7 Dec 2026)
+
+C:/w/u1loop/analysis6/round6.md, on main at 9d942220: +1.8%, 16 units
+over 5% (intro_show 30.2, out_main 26.5, out_world 24.7, makeindata
+18.3, stuph_draw 17.9, stuph_machine 16.2, out_combat 14.7, engine_boot
+14.2, tm_attack 13.3, twn_main 11.7, engine_text 8.5, gen_main 8.4,
+engine_popups 7.8, stuph_input 7.6, out_places 7.3, intro_actors 6.2).
+The ranked (a) items add up to about 335 bytes in those units and 540
+in all. Only stuph_input and intro_actors reach 5% on (a) alone;
+engine_boot also needs the open `(zp),Y` bases item; out_places needs
+features 1 and 2; engine_text, tm_attack, and twn_main stay over even
+with features; intro_show needs a new form for SCORE_TRACK's data;
+out_world, out_main, out_combat, stuph_machine, stuph_draw, and
+makeindata stay 25 to 140 bytes over with every item named; gen_main
+and engine_popups need their routines read. Agents build PAGE0,
+KNOWN_ZERO, SHIFT_OUT, INC16_TEST in one branch and RET_BR, BOOLMUL,
+JMP_BACK, COMM_MEM, IDX_DEC in another. TAIL_ORDER, TAIL1, HOIST,
+REMAT, SELCONST, IDXREG, BCD_SLOT, and the smaller items wait. The
+(c) change sharing SCORE_TRACK's three duplicated tables saves about
+48 (14 in intro_show, 34 in intro_actors).
+
 ### Round 3 analysis (6 Dec 2026)
 
 C:/w/u1loop/analysis3/round3.md. At a4d2a3a0: +9.6% total, code
@@ -362,10 +383,7 @@ page, though a runtime helper touches only HARGS and the registers, so
 a value live across `JSR umul8x8` moves to callee-saved bytes
 (golden/O/fuzz/calls22.s, +30). The `CLC`s of a Horner multiply (two
 per ×11 index) stay until a known upper bound of the shifted byte
-reaches carry_known. msg_print in engine_text.c reads its string with
-`(c = *text++)`, which breaks the self-contained inline_string rule;
-written as `for (; (c = *text) != 0; ++text)` with `*++text` for the
-escape, the main game drops the 55 helper bytes for about 9. walking_y
+reaches carry_known. walking_y
 could keep `INY` in a self-contained loop by adding Y to the pointer
 before the exit pushes. print_inline keeps `c` in a slot across the
 `ROM_MACHID` compare (8 bytes), and launch_intro sits in
@@ -376,8 +394,9 @@ a "flags reflect A" check across the `STA n` (~3 per loop). SUBCMP
 leaves `hit`'s difference in two slots because the low byte is stored
 after the high. pick_key's return range would narrow two of rank 13's
 four leftover byte differences. Lode Runner's `sound_delay1` inner
-loop now crosses the $7D00 page (+19M cycles in `demo`), so delay
-loops may want an alignment rule. Under -O, `(NOREORDER)` keeps the
+loop now crosses the $7D00 page (+19M cycles in `demo`); Robert
+decided on 7 Dec 2026 that a `[[c6502::keep]]` loop must not cross a
+page, and an agent is building that. Under -O, `(NOREORDER)` keeps the
 compiler's order of a file's functions (docs/linker_scripts.md).
 
 Robert's decisions of 7 Dec 2026: build the self-contained inline_string
@@ -392,7 +411,13 @@ through a function pointer are not decided. Built and merged:
 self-contained inline_string (`inline_string(self_contained)`), the
 fall-through layout, and the restart as `__c6502_reset_stack()` at the
 target's entry. Robert also decided that every byte product calls
-umul8x8. preserves_x/preserves_y is being built.
+umul8x8. preserves_x/preserves_y is being built. Later on 7 Dec 2026:
+features 5 (carry in and BCD carry out) and 6 (SEI/CLI/PHP/PLP) are
+wanted and being built; feature 2 is wanted as a generalization of
+inline_string (value and text forms of one parameter attribute), with
+inline_string removed after its users move; feature 7 is declined; the
+tail call through a function pointer is an ordinary optimization, and
+the linker must keep every `JMP (addr)` operand off $xxFF.
 
 C side (round 4): out_combat's aim struct at file scope (~20),
 coin_digit's text as inline_string (~5), mi_decode taking the line and

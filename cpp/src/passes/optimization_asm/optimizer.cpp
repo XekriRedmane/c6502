@@ -55,6 +55,7 @@
 #include "passes/optimization_asm/ssa_destruction.h"
 #include "passes/replace_pseudoregisters.h"
 #include "passes/sub1_test_zero_peephole.h"
+#include "passes/zp_globals.h"
 #include "passes/zp_slot_naming.h"
 #include "pyrepr.h"
 
@@ -455,6 +456,26 @@ EntryLimits entry_register_limits(const ir::Function& fn, const ParamLayout* lay
   return out;
 }
 
+NameSet pool_safe_callees(const ir::Program& prog, const SymbolTable* symbols) {
+  NameSet out;
+  for (const auto& [name, bytes_unused] : helper_footprints()) {
+    out.insert(name);
+  }
+  for (const auto& tl : prog.top_level) {
+    if (const auto* fn = as<ir::Function>(tl)) {
+      out.erase(fn->name);
+    }
+  }
+  if (symbols != nullptr) {
+    for (const auto& [name, sym] : *symbols) {
+      if (std::holds_alternative<FunAttr>(sym.attrs)) {
+        out.erase(name);
+      }
+    }
+  }
+  return out;
+}
+
 // Puts a `CPX #0` (`CPY #0`) before each branch on N or Z that reads
 // the flags of a move into X (or Y) right before it. The optimizer
 // treats a move as a copy that leaves the flags alone. Copy propagation
@@ -552,7 +573,10 @@ OptimizedAsmFunction optimize_function(ir::Function fn, const StaticNames& stati
   pass_order::ran("compute_liveness");
   const Liveness liveness = compute_liveness(fn);
   pass_order::ran("build_interference");
-  InterferenceGraph graph = build_interference(fn, liveness, statics);
+  InterferenceGraph graph =
+      build_interference(fn, liveness, statics,
+                         options.pool_safe_callees != nullptr ? *options.pool_safe_callees
+                                                              : NameSet{});
   if (options.recursive_callees != nullptr && !options.recursive_callees->empty()) {
     check_nothing_live_across(fn, liveness, graph, *options.recursive_callees);
   }
@@ -657,6 +681,7 @@ OptimizedAsmProgram optimize_program(ir::Program prog, const AsmOptimizerOptions
   // parameter a soft hint to the register (A or X) its convention
   // passes it in, which comes from each function's layout below.
   const std::vector<std::string> register_names = register_var_names(options.symbols);
+  const NameSet pool_safe = optimizer::pool_safe_callees(prog, options.symbols);
   OptimizedAsmProgram out;
   for (auto& tl : prog.top_level) {
     auto* fn = as<ir::Function>(tl);
@@ -693,7 +718,8 @@ OptimizedAsmProgram optimize_program(ir::Program prog, const AsmOptimizerOptions
         // does for a function with a pool.
         .address_taken_in_frame = options.local_pools != nullptr &&
                                   (pool == nullptr || pool->empty() ||
-                                   recursive_callees != nullptr)};
+                                   recursive_callees != nullptr),
+        .pool_safe_callees = &pool_safe};
     OptimizedAsmFunction r =
         optimize_function(std::move(*fn), statics, blocked, allowed, pool, fn_options);
     out.colorings.insert_or_assign(r.fn.name, std::move(r.coloring));

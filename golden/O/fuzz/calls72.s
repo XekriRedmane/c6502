@@ -23,17 +23,17 @@ __local_f2__7	EQU	$87
 __local_main__7	EQU	$87
 __local_f2__8	EQU	$88
 __local_main__8	EQU	$88
-__local_sfwd__k	EQU	$8B
-__local_ssum__t_1	EQU	$8C
-__local_ssum__t_0	EQU	$8D
-__local_ssum__2	EQU	$90
-__local_ssum__s	EQU	$91
-__local_ssum__3	EQU	$92
+__local_sfwd__k	EQU	$8A
+__local_ssum__t_1	EQU	$8B
+__local_ssum__t_0	EQU	$8C
+__local_ssum__2	EQU	$8F
+__local_ssum__s	EQU	$90
+__local_ssum__3	EQU	$91
 
 ; @zp-link-meta-begin
 ; def f1 params= locals= indirect=true in_cycle=false carry=true
 ; def f2 params= locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__7,__local_f2__8 indirect=false in_cycle=false preserves=X,Y
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9 indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
 ; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
 ; call f1 -> sfwd

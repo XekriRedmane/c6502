@@ -40,25 +40,25 @@ __local_main__9	EQU	$91
 __local_main__10	EQU	$92
 __local_main__11	EQU	$93
 __local_main__m	EQU	$94
-__local_f0__r_6	EQU	$9D
-__local_f0__r_5	EQU	$9E
-__local_f0__l0_0	EQU	$9F
-__local_f0__0	EQU	$A0
-__local_f0__r_4	EQU	$A1
-__local_f0__r_1	EQU	$A4
-__local_f0__r_0	EQU	$A5
-__local_f0__l0_1	EQU	$A6
-__local_f0__1	EQU	$A7
-__local_f0__2	EQU	$A8
+__local_f0__r_6	EQU	$9B
+__local_f0__r_5	EQU	$9C
+__local_f0__l0_0	EQU	$9D
+__local_f0__0	EQU	$9E
+__local_f0__r_4	EQU	$9F
+__local_f0__r_1	EQU	$A2
+__local_f0__r_0	EQU	$A3
+__local_f0__l0_1	EQU	$A4
+__local_f0__1	EQU	$A5
+__local_f0__2	EQU	$A6
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__l0_0,__local_f0__0,__local_f0__r_4,__local_f0__r_3,__local_f0__r_2,__local_f0__r_1,__local_f0__r_0,__local_f0__l0_1,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6 indirect=false in_cycle=false param_regs=A,X,,,, preserves=Y
+; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__l0_0,__local_f0__0,__local_f0__r_4,__local_f0__r_3,__local_f0__r_2,__local_f0__r_1,__local_f0__r_0,__local_f0__l0_1,__local_f0__1,__local_f0__2,__local_f0__3 indirect=false in_cycle=false param_regs=A,X,,,, preserves=Y
 ; def f1 params= locals= indirect=false in_cycle=false preserves=Y
 ; def f2 params= locals= indirect=true in_cycle=false carry=true
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1,__zpabi_f3__p2 locals= indirect=false in_cycle=false param_regs=,,,,A,X carry=true
 ; def f4 params= locals= indirect=true in_cycle=false carry=true
 ; def f5 params= locals=__local_f5__compound_literal_2,__local_f5__compound_literal_1,__local_f5__compound_literal_0,__local_f5__0,__local_f5__1,__local_f5__2,__local_f5__3,__local_f5__4,__local_f5__5 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__m,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__m,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18 indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
 ; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
 ; call f0 -> f3
@@ -434,13 +434,13 @@ f4:
    SBC   $80
    LDA   #$00
    ROL
-   STA   $C4
+   STA   $86
    LDA   #$00
    BPL   .sx_done@14
    LDA   #$FF
 .sx_done@14:
-   STA   $C3
-   STA   $C2
+   STA   $85
+   STA   $84
    LDY   #$1B
    LDA   (FP),Y
    STA   DPTR
@@ -449,7 +449,7 @@ f4:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   $C1
+   STA   $83
    LDY   #$1B
    LDA   (FP),Y
    STA   DPTR
@@ -458,7 +458,7 @@ f4:
    STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
-   STA   $C0
+   STA   $82
    LDA   g1
    STA   $81
    BMI   .sx_neg@15
@@ -501,11 +501,11 @@ f4:
    STA   $81
    LDA   HARGS+9
    STA   $80
-   LDA   $C1
+   LDA   $83
    CLC
    ADC   $81
    STA   $81
-   LDA   $C0
+   LDA   $82
    ADC   $80
    STA   $80
    LDY   #$1B
@@ -537,14 +537,14 @@ f4:
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
-   LDA   $C4
+   LDA   $86
    ORA   #$01
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDA   $C3
+   LDA   $85
    STA   HARGS+6
-   LDA   $C2
+   LDA   $84
    STA   HARGS+7
    LDA   (FP),Y
    STA   HARGS
@@ -571,17 +571,17 @@ f4:
    LDA   #$00
    ADC   $80
    STA   $80
-   LDA   $C4
+   LDA   $86
    CLC
    ADC   $83
    STA   $C5
    LDA   #$00
    ADC   $82
    STA   $C4
-   LDA   $C3
+   LDA   $85
    ADC   $81
    STA   $C3
-   LDA   $C2
+   LDA   $84
    ADC   $80
    STA   $C2
    LDY   #$12

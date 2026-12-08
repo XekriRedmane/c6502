@@ -122,8 +122,8 @@ and the units' objects.
 | `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% |
 | `engine_state.c` | 0 | 534 | 0 | 534 | +0.0% |
 | `engine_popups.c` | 1059 | 292 | 1387 | 70 | +7.8% |
-| `engine_text.c` | 746 | 19 | 829 | 0 | +8.4% |
-| *miu1* | *2152* | *4437* | *2648* | *4160* | *+3.3%* |
+| `engine_text.c` | 746 | 19 | 830 | 0 | +8.5% |
+| *miu1* | *2152* | *4437* | *2649* | *4160* | *+3.3%* |
 | `out_main.c` | 683 | 94 | 983 | 0 | +26.5% |
 | `out_combat.c` | 858 | 295 | 1264 | 58 | +14.7% |
 | `out_places.c` | 793 | 1034 | 1322 | 639 | +7.3% |
@@ -167,7 +167,7 @@ and the units' objects.
 | `tm_cells.c` | 686 | 312 | 589 | 281 | -12.8% |
 | `tm_render.c` | 1046 | 1193 | 1099 | 1121 | -0.8% |
 | *tm* | *4865* | *3258* | *6468* | *1453* | *-2.5%* |
-| **Total** | **38733** | **47297** | **50065** | **37514** | **+1.8%** |
+| **Total** | **38733** | **47297** | **50066** | **37514** | **+1.8%** |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which

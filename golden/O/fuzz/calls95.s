@@ -28,7 +28,7 @@ __local_f2__8	EQU	$9A
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=true in_cycle=false preserves=Y
 ; def f1 params= locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__5,__local_f1__6,__local_f1__7,__local_f1__box2,__local_f1__9 indirect=false in_cycle=false preserves=Y
-; def f2 params=__zpabi_f2__ps_0,__zpabi_f2__ps_1,__zpabi_f2__pp_0,__zpabi_f2__pp_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1 locals=__local_f2__0,__local_f2__l0_0,__local_f2__l0_1,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__ps,__local_f2__7,__local_f2__pp,__local_f2__8,__local_f2__9,__local_f2__10,__local_f2__11,__local_f2__12 indirect=false in_cycle=false param_regs=S,S,A,X,,,,
+; def f2 params=__zpabi_f2__ps_0,__zpabi_f2__ps_1,__zpabi_f2__pp_0,__zpabi_f2__pp_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1 locals=__local_f2__0,__local_f2__l0_0,__local_f2__l0_1,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__ps,__local_f2__7,__local_f2__pp,__local_f2__8 indirect=false in_cycle=false param_regs=S,S,A,X,,,,
 ; def f3 params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
@@ -1147,31 +1147,6 @@ f0:
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 2 local bytes, 2 callee-saved bytes
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$03
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-   LDA   $C0
-   LDY   #$01
-   STA   (FP),Y
-   LDA   $C1
-   INY
-   STA   (FP),Y
-
    JSR   f0
    STA   $89
    STX   $88
@@ -1211,19 +1186,19 @@ main:
    STA   $80
    LDA   $89
    EOR   $83
-   STA   $C1
+   STA   $83
    TXA
    EOR   $82
-   STA   $C0
+   STA   $82
    LDA   #$00
    EOR   $81
    STA   HARGS+2
    LDA   #$00
    EOR   $80
    STA   HARGS+3
-   LDA   $C1
+   LDA   $83
    STA   HARGS
-   LDA   $C0
+   LDA   $82
    STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
@@ -1232,42 +1207,13 @@ main:
    STA   $80
    LDA   HARGS+6
    STA   $81
-   LDA   $C1
+   LDA   $83
    EOR   $80
    STA   $80
-   LDA   $C0
+   LDA   $82
    EOR   $81
    TAX
    LDA   $80
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS
 
 __zp_init:

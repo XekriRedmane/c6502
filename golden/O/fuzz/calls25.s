@@ -1297,30 +1297,27 @@ main:
    STA   HARGS+3
    JSR   udivmod16
    LDA   HARGS+4
-   STA   $90
-   LDA   HARGS+5
    STA   $8F
+   LDA   HARGS+5
+   STA   $8E
    BMI   .sx_neg@37
    LDA   #$00
    BEQ   .sx_done@38
 .sx_neg@37:
    LDA   #$FF
 .sx_done@38:
-   STA   $8E
+   STA   $90
    STA   $8D
    LDA   g0
    STA   $8C
-   LDA   $90
-   EOR   $8C
-   STA   $C1
    LDA   $8F
-   STA   $C0
-   LDA   $8E
+   EOR   $8C
+   STA   $8F
+   STA   HARGS
+   LDA   $90
    STA   HARGS+2
    STA   HARGS+3
-   LDA   $C1
-   STA   HARGS
-   LDA   $C0
+   LDA   $8E
    STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
@@ -1329,10 +1326,10 @@ main:
    STA   $8C
    LDA   HARGS+6
    STA   $8D
-   LDA   $C1
+   LDA   $8F
    EOR   $8C
    STA   $8C
-   LDA   $C0
+   LDA   $8E
    EOR   $8D
    TAX
    LDA   $8C

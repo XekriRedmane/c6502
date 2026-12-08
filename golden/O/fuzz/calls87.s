@@ -24,6 +24,7 @@ __zpabi_f1__p2_3	EQU	$85
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
+; item main@run0 section=.text local=true zero=false
 ; item g2 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g1 size=1 at=auto def=true init=$47 weight=23
@@ -329,16 +330,16 @@ f1:
 f0:
    SUBROUTINE
 
-   ; prologue: 6 arg bytes, 7 local bytes, 7 callee-saved bytes
+   ; prologue: 6 arg bytes, 5 local bytes, 5 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$09
+   SBC   #$07
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$08
+   LDY   #$06
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -362,14 +363,8 @@ f0:
    LDA   $C4
    INY
    STA   (FP),Y
-   LDA   $C5
-   INY
-   STA   (FP),Y
-   LDA   $C6
-   INY
-   STA   (FP),Y
 
-   LDY   #$0B
+   LDY   #$09
    LDA   (FP),Y
    STA   HARGS
    INY
@@ -381,7 +376,7 @@ f0:
    INY
    LDA   (FP),Y
    STA   HARGS+3
-   LDY   #$0B
+   LDY   #$09
    LDA   (FP),Y
    STA   HARGS+4
    INY
@@ -423,7 +418,7 @@ f0:
    SEC
    SBC   #$04
    STA   $83
-   LDY   #$0A
+   LDY   #$08
    LDA   (FP),Y
    BMI   .sx_neg@7
    LDA   #$00
@@ -437,7 +432,7 @@ f0:
    LDA   g0+1
    STA   $80
    LDA   #$00
-   LDY   #$0E
+   LDY   #$0C
    CMP   (FP),Y
    BNE   .cmp_true@9
    DEY
@@ -457,10 +452,10 @@ f0:
    LDA   #$01
 .cmp_end@10:
    STA   $80
-   LDY   #$0A
+   LDY   #$08
    LDA   (FP),Y
    EOR   $80
-   STA   $C6
+   STA   $C4
    INY
    LDA   (FP),Y
    CMP   (FP),Y
@@ -485,7 +480,7 @@ f0:
    CMP   $82
    BNE   .cmp_true@13
    LDA   $80
-   LDY   #$0A
+   LDY   #$08
    CMP   (FP),Y
    BNE   .cmp_true@13
    LDA   #$00
@@ -504,7 +499,7 @@ f0:
    STA   $81
    LDA   g2+1
    STA   $80
-   LDY   #$0F
+   LDY   #$0D
    LDA   (FP),Y
    CLC
    ADC   $81
@@ -521,17 +516,17 @@ f0:
    AND   #$07
    STA   $80
    LDA   $81
-   STA   $C5
+   STA   $C1
    LDA   $80
    EOR   #$04
    STA   $80
    SEC
    SBC   #$04
-   STA   $C4
-   LDA   #<f3
    STA   $C0
+   LDA   #<f3
+   STA   $84
    LDA   #>f3
-   STA   $C1
+   STA   $85
    LDA   g2
    ORA   #$01
    STA   HARGS+4
@@ -559,7 +554,7 @@ f0:
    SEC
    SBC   #$04
    STA   $82
-   LDA   $C4
+   LDA   $C0
    BMI   .sx_neg@16
    LDA   #$00
    BEQ   .sx_done@17
@@ -568,10 +563,10 @@ f0:
 .sx_done@17:
    STA   $81
    STA   $80
-   LDA   $C5
-   LDY   #$0B
+   LDA   $C1
+   LDY   #$09
    CMP   (FP),Y
-   LDA   $C4
+   LDA   $C0
    INY
    SBC   (FP),Y
    LDA   $81
@@ -607,22 +602,59 @@ f0:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   $C0
+   LDA   $84
    STA   DPTR
-   LDA   $C1
+   LDA   $85
    STA   DPTR+1
    JSR   icall
    STA   $81
    STX   $80
-   LDA   $C5
+   LDA   $C1
    EOR   $81
    STA   $83
-   LDA   $C4
+   LDA   $C0
    EOR   $80
    STA   $82
    BMI   .sx_neg@19
    LDA   #$00
    BEQ   .sx_done@20
+.loop@1_break:
+   LDA   #$E8
+
+   ; epilogue
+   PHA
+   LDY   #$01
+   LDA   (FP),Y
+   STA   $C0
+   INY
+   LDA   (FP),Y
+   STA   $C1
+   INY
+   LDA   (FP),Y
+   STA   $C2
+   INY
+   LDA   (FP),Y
+   STA   $C3
+   INY
+   LDA   (FP),Y
+   STA   $C4
+   CLC
+   LDA   FP
+   ADC   #$0D
+   STA   SSP
+   LDA   FP+1
+   ADC   #$00
+   STA   SSP+1
+   INY
+   LDA   (FP),Y
+   TAX
+   INY
+   LDA   (FP),Y
+   STA   FP+1
+   TXA
+   STA   FP
+   PLA
+   RTS
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
@@ -658,55 +690,12 @@ f0:
    BMI   .sx_neg@22
    LDA   #$00
    BEQ   .sx_done@23
-.loop@1_break:
-   LDA   #$E8
-
-   ; epilogue
-   PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   INY
-   LDA   (FP),Y
-   STA   $C2
-   INY
-   LDA   (FP),Y
-   STA   $C3
-   INY
-   LDA   (FP),Y
-   STA   $C4
-   INY
-   LDA   (FP),Y
-   STA   $C5
-   INY
-   LDA   (FP),Y
-   STA   $C6
-   CLC
-   LDA   FP
-   ADC   #$0F
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   RTS
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
    STA   $81
    STA   $80
-   LDY   #$0E
+   LDY   #$0C
    LDA   (FP),Y
    CMP   $80
    BNE   .cmp_true@24
@@ -738,7 +727,7 @@ f0:
    LDA   $80
    LDY   #$01
    STA   (SSP),Y
-   LDA   $C6
+   LDA   $C4
    INY
    STA   (SSP),Y
    LDA   #$00
@@ -779,31 +768,6 @@ f0:
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 2 local bytes, 2 callee-saved bytes
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$03
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-   LDA   $C0
-   LDY   #$01
-   STA   (FP),Y
-   LDA   $C1
-   INY
-   STA   (FP),Y
-
    SEC
    LDA   SSP
    SBC   #$06
@@ -812,7 +776,7 @@ main:
    SBC   #$00
    STA   SSP+1
    LDA   #$1B
-   DEY
+   LDY   #$01
    STA   (SSP),Y
    LDA   #$18
    INY
@@ -854,29 +818,23 @@ main:
    EOR   $83
    STA   $83
    LDA   $86
-   EOR   $82
-   STA   $82
-   LDA   #$00
-   EOR   $81
+   JSR   main@run0
    STA   $81
    LDA   #$00
    EOR   $80
    STA   $80
    LDA   $88
    EOR   $83
-   STA   $C1
+   STA   $83
    LDA   #$00
-   EOR   $82
-   STA   $C0
-   LDA   #$00
-   EOR   $81
+   JSR   main@run0
    STA   HARGS+2
    LDA   #$00
    EOR   $80
    STA   HARGS+3
-   LDA   $C1
+   LDA   $83
    STA   HARGS
-   LDA   $C0
+   LDA   $82
    STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
@@ -885,42 +843,22 @@ main:
    STA   $80
    LDA   HARGS+6
    STA   $81
-   LDA   $C1
+   LDA   $83
    EOR   $80
    STA   $80
-   LDA   $C0
+   LDA   $82
    EOR   $81
    TAX
    LDA   $80
+   RTS
 
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
+main@run0:
+   SUBROUTINE
+
+   EOR   $82
+   STA   $82
+   LDA   #$00
+   EOR   $81
    RTS
 
 g2:

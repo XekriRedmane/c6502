@@ -380,16 +380,16 @@ f1:
 f0:
    SUBROUTINE
 
-   ; prologue: 1 arg bytes, 3 local bytes, 3 callee-saved bytes
+   ; prologue: 1 arg bytes, 1 local bytes, 1 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$05
+   SBC   #$03
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$04
+   LDY   #$02
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -401,29 +401,23 @@ f0:
    LDA   $C0
    LDY   #$01
    STA   (FP),Y
-   LDA   $C1
-   INY
-   STA   (FP),Y
-   LDA   $C2
-   INY
-   STA   (FP),Y
 
    LDA   g0
    ORA   g0+1
    BNE   .or_true@2
    LDA   #$00
-   STA   $C2
+   STA   $8C
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
-   STA   $C2
+   STA   $8C
    LDA   #$00
 .or_end@3:
-   STA   $C1
+   STA   $8B
    LDA   g0
    AND   #$07
    TAX
-   LDA   $C2
+   LDA   $8C
    CPX   #$00
    BEQ   .shift_done@16
 .shift_loop@15:
@@ -447,7 +441,7 @@ f0:
    JSR   udivmod8
    LDA   HARGS+2
    STA   $89
-   LDY   #$06
+   LDY   #$04
    LDA   (FP),Y
    CLC
    ADC   $89
@@ -455,11 +449,11 @@ f0:
    LDA   #$00
    ADC   #$00
    STA   $89
-   LDA   $C2
+   LDA   $8C
    CLC
    ADC   $8A
    STA   $8C
-   LDA   $C1
+   LDA   $8B
    ADC   $89
    STA   $8B
    LDA   #$00
@@ -528,15 +522,9 @@ f0:
    LDY   #$01
    LDA   (FP),Y
    STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   INY
-   LDA   (FP),Y
-   STA   $C2
    CLC
    LDA   FP
-   ADC   #$06
+   ADC   #$04
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -557,31 +545,6 @@ f0:
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 2 local bytes, 2 callee-saved bytes
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$03
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-   LDA   $C0
-   LDY   #$01
-   STA   (FP),Y
-   LDA   $C1
-   INY
-   STA   (FP),Y
-
    SEC
    LDA   SSP
    SBC   #$01
@@ -590,11 +553,11 @@ main:
    SBC   #$00
    STA   SSP+1
    LDA   #$26
-   DEY
+   LDY   #$01
    STA   (SSP),Y
    JSR   f0
-   STA   $C1
-   STX   $C0
+   STA   $85
+   STX   $84
    LDA   g0
    STA   $83
    LDA   g0+1
@@ -607,7 +570,7 @@ main:
 .sx_done@24:
    STA   $81
    STA   $80
-   LDA   $C1
+   LDA   $85
    EOR   $83
    STA   HARGS
    TXA
@@ -626,10 +589,10 @@ main:
    STA   $83
    LDA   HARGS+6
    STA   $82
-   LDA   $C1
+   LDA   $85
    EOR   g0
    STA   $80
-   LDA   $C0
+   LDA   $84
    EOR   g0+1
    STA   $81
    LDA   $80
@@ -639,35 +602,6 @@ main:
    EOR   $82
    TAX
    LDA   $80
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS
 
 __zp_init:

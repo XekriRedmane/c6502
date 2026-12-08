@@ -404,7 +404,7 @@ f1:
    SBC   g0
    LDA   #$00
    ROL
-   STA   $C2
+   STA   $84
    LDA   #$00
    BPL   .sx_done@4
    LDA   #$FF
@@ -419,7 +419,7 @@ f1:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   $C1
+   STA   $83
    LDY   #$16
    LDA   (FP),Y
    STA   DPTR
@@ -428,8 +428,8 @@ f1:
    STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
-   STA   $C0
-   LDA   $C2
+   STA   $82
+   LDA   $84
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
@@ -444,11 +444,11 @@ f1:
    STA   $81
    LDA   HARGS+9
    STA   $80
-   LDA   $C1
+   LDA   $83
    CLC
    ADC   $81
    STA   $81
-   LDA   $C0
+   LDA   $82
    ADC   $80
    STA   $80
    LDY   #$16
@@ -474,7 +474,7 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   $C2
+   LDA   $84
    ORA   #$03
    STA   $D0
    BMI   .sx_neg@5

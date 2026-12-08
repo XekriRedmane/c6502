@@ -19,26 +19,26 @@ __local_ssum__3	EQU	$87
 __local_main__2	EQU	$88
 __local_main__3	EQU	$89
 __local_main__mbox	EQU	$8B
-__local_f0__0	EQU	$8F
-__local_f0__l0	EQU	$90
-__local_f0__1	EQU	$91
-__local_f0__2	EQU	$92
-__local_f0__3	EQU	$93
-__local_f0__4	EQU	$94
-__local_f0__5	EQU	$95
-__local_f0__pp	EQU	$96
-__local_f0__6	EQU	$97
-__local_f0__7	EQU	$98
-__local_f0__8	EQU	$99
-__local_f0__9	EQU	$9A
-__local_f0__ps	EQU	$9B
-__local_f0__10	EQU	$9C
+__local_f0__0	EQU	$8D
+__local_f0__l0	EQU	$8E
+__local_f0__1	EQU	$8F
+__local_f0__2	EQU	$90
+__local_f0__3	EQU	$91
+__local_f0__4	EQU	$92
+__local_f0__5	EQU	$93
+__local_f0__pp	EQU	$94
+__local_f0__6	EQU	$95
+__local_f0__7	EQU	$96
+__local_f0__8	EQU	$97
+__local_f0__9	EQU	$98
+__local_f0__ps	EQU	$99
+__local_f0__10	EQU	$9A
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__pp_0,__zpabi_f0__pp_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p1_0,__zpabi_f0__p1_1 locals=__local_f0__0,__local_f0__l0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__pp,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__ps,__local_f0__10,__local_f0__11,__local_f0__12 indirect=false in_cycle=false param_regs=S,S,A,X,,,,,, nz=true
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params= locals=__local_f2__compound_literal indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__mbox,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__mbox,__local_main__6 indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
 ; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A

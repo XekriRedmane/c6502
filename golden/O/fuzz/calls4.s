@@ -25,16 +25,16 @@ __local_main__7	EQU	$8E
 __local_main__8	EQU	$8F
 __local_main__9	EQU	$90
 __local_main__m	EQU	$91
-__local_f0__r_2	EQU	$9E
-__local_f0__r_1	EQU	$9F
-__local_f0__0	EQU	$A1
-__local_f0__1	EQU	$A2
+__local_f0__r_2	EQU	$9C
+__local_f0__r_1	EQU	$9D
+__local_f0__0	EQU	$9F
+__local_f0__1	EQU	$A0
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1,__zpabi_f0__p2,__zpabi_f0__p3_0,__zpabi_f0__p3_1,__zpabi_f0__p3_2,__zpabi_f0__p3_3 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__r_4,__local_f0__r_3,__local_f0__r_2,__local_f0__r_1,__local_f0__r_0,__local_f0__0,__local_f0__1 indirect=false in_cycle=false param_regs=A,X,,,Y,,,,, changes=__zpabi_f0__p0_0,__zpabi_f0__p2 preserves=Y
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f3 params= locals=__local_f3__compound_literal,__local_f3__0,__local_f3__1,__local_f3__2 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__m,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__m,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16 indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
 ; call main -> f0
 ; call rec -> rec

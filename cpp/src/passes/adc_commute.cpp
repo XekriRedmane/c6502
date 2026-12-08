@@ -322,7 +322,15 @@ bool stored_on_every_way(const Instructions& instrs, std::size_t first, std::siz
           return false;
         }
         const auto at = static_cast<std::size_t>(w);
-        if (!stores_to(instrs, at - 1, temp, isa<ir::Jump>(instrs[at]) ? &split : nullptr)) {
+        // A compare between the store and a branch changes neither A
+        // nor `temp`, as in `STA temp; CMP #2; BCC .L`.
+        std::size_t s = at - 1;
+        if (isa<ir::Branch>(instrs[at])) {
+          while (s > 0 && isa<ir::Compare>(instrs[s])) {
+            --s;
+          }
+        }
+        if (!stores_to(instrs, s, temp, isa<ir::Jump>(instrs[at]) ? &split : nullptr)) {
           return false;
         }
         jumped = true;

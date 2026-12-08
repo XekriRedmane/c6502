@@ -263,6 +263,20 @@ TEST_CASE("adc_commute reads mem at a join that every way stores to the temporar
           expect(lda(data("d")) + sta(t) + "Branch(EQ \".j\") " + lda(data("e")) + sta(t) +
                  "Label(\".j\") " + kClc + adc(data("slot")) + tail));
   }
+  SUBCASE("A stored and compared before a branch to the join") {
+    // `exp = x; if (exp >= 2) exp = f() + 1; sum += exp;`
+    const string cmp = "Compare(Reg(A) Imm(2)) Branch(CC \".j\") ";
+    CHECK(run(lda(data("d")) + sta(t) + cmp + lda(data("e")) + sta(t) + "Label(\".j\") " +
+              lda(data("slot")) + kClc + adc(t) + tail) ==
+          expect(lda(data("d")) + sta(t) + cmp + lda(data("e")) + sta(t) + "Label(\".j\") " +
+                 kClc + adc(data("slot")) + tail));
+  }
+  SUBCASE("but not when a load comes between the store and the branch") {
+    const string text = lda(data("d")) + sta(t) + lda(data("f")) +
+                        "Compare(Reg(A) Imm(2)) Branch(CC \".j\") " + lda(data("e")) + sta(t) +
+                        "Label(\".j\") " + lda(data("slot")) + kClc + adc(t) + tail;
+    CHECK(run(text) == expect(text));
+  }
   SUBCASE("but not an immediate stored before a branch, whose flags the load would change") {
     const string text = lda(data("d")) + "Mov(Imm(8) " + t + " false) Branch(EQ \".j\") " +
                         lda(data("e")) + sta(t) + "Label(\".j\") " + lda(data("slot")) + kClc +

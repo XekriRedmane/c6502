@@ -58,7 +58,7 @@ struct StaticBase {
   ir::Type_val index;
   ir::Type_val g;
   ir::Type_val z;
-  // The constant that `g` adds to `obj`'s address, modulo 2^16.
+  // The constant that `g` adds to `obj`'s address, from 0 to 0x7FFF.
   Int offset = 0;
 };
 
@@ -170,7 +170,8 @@ class Walker {
         const auto off = const16(*k);
         if (off && *off != 0) {
           auto base = constant_address(*a);
-          if (!base || base->offset != 0 || !outside_zero_page(base->obj)) {
+          if (!base || base->offset != 0 || !outside_zero_page(base->obj) ||
+              !absolute_operand(base->obj, *off)) {
             return std::nullopt;
           }
           base->offset = *off;
@@ -189,6 +190,22 @@ class Walker {
       return std::nullopt;
     }
     return StaticBase{.obj = obj, .index = v, .g = v, .z = v, .offset = offset};
+  }
+
+  // Returns whether `obj+off`, written as the operand of `obj+off,X`,
+  // gives the linker an address no greater than 0xFFFF, which is the
+  // most it takes. `const16` gives a negative constant as 0x10000 plus
+  // the constant, so an offset from 0x8000 up is refused. Written as a
+  // negative offset instead, it could take the sum for an object outside
+  // zero page below 0x100, where the assembler or the linker makes the
+  // operand a `zp,X`, which wraps inside zero page.
+  bool absolute_operand(const std::string& obj, Int off) const {
+    if (off < 0 || off >= 0x8000) {
+      return false;
+    }
+    const Symbol* sym = symbols_.find(obj);
+    const auto* attr = sym != nullptr ? std::get_if<StaticAttr>(&sym->attrs) : nullptr;
+    return attr == nullptr || !attr->address || *attr->address + off <= 0xFFFF;
   }
 
   bool outside_zero_page(const std::string& obj) const {
@@ -285,8 +302,11 @@ class Walker {
           continue;
         }
         if (auto base = static_base(*a)) {
-          return Address{std::move(base->obj), std::move(base->index),
-                         asdl::floor_mod(base->offset + *off, 0x10000)};
+          const Int total = asdl::floor_mod(base->offset + *off, 0x10000);
+          if (!absolute_operand(base->obj, total)) {
+            return std::nullopt;
+          }
+          return Address{std::move(base->obj), std::move(base->index), total};
         }
         // A constant added after the terms is taken only from 0 to 255, as
         // `Address::byte_sum` explains. `const16` gives a negative k as

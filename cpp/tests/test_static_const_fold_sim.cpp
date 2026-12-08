@@ -1,6 +1,9 @@
 // Programs whose `static const` scalars and array elements fold to
 // constants, and whose nested constant adds reassociate, run under
 // `-O`.
+#include <cstdint>
+#include <string>
+
 #include "doctest.h"
 #include "sim_case.h"
 
@@ -74,6 +77,55 @@ int main(void) {
 }
 )c");
   CHECK(a == b);
+}
+
+// Pointers below an object. The initializer folds to the object's address
+// plus 0x10000 less the distance, and an operand such as `ARR+65520,X`
+// gives the linker an address past 0xFFFF, which it refuses. `BUF` is
+// fixed in page 1, where `BUF-176,X` would be a `zp,X` that wraps inside
+// zero page. The simulator's own assembler takes either operand, so each
+// program goes through the linker, and gives under -O what it gives
+// without.
+TEST_CASE("static_const_fold sim: pointers below an object, linked") {
+  const char* const programs[] = {
+      R"c(#include <stdint.h>
+extern uint8_t BUF [[c6502::address(0x01A0)]][16];
+static uint8_t *const P = BUF - 0xB0;
+uint8_t ZPCOPY [[c6502::zeropage]][16];
+int main(void) {
+  for (uint8_t i = 0; i < 16; i++) ZPCOPY[i] = (uint8_t)(0xE0 + i);
+  for (uint8_t i = 0xB0; i < 0xC0; i++) P[i] = (uint8_t)(i * 3);
+  uint16_t sum = 0;
+  for (uint8_t i = 0xB0; i < 0xC0; i++) sum = (uint16_t)(sum * 5 + P[i]);
+  for (uint8_t i = 0; i < 16; i++) sum = (uint16_t)(sum * 3 + BUF[i] + ZPCOPY[i]);
+  return (int)(sum & 0x7FFF);
+}
+)c",
+      R"c(#include <stdint.h>
+uint8_t ARR[16];
+static uint8_t *const P = ARR - 0x10;
+int main(void) {
+  for (uint8_t i = 0x10; i < 0x20; i++) P[i] = (uint8_t)(i * 3);
+  uint16_t sum = 0;
+  for (uint8_t i = 0x10; i < 0x20; i++) sum = (uint16_t)(sum * 5 + P[i]);
+  for (uint8_t i = 0; i < 16; i++) sum = (uint16_t)(sum * 3 + ARR[i]);
+  return (int)(sum & 0x7FFF);
+}
+)c"};
+  for (const char* src : programs) {
+    TempDir tmp;
+    std::int64_t returns[2] = {};
+    for (const bool optimize : {false, true}) {
+      const std::string obj = tmp.file(optimize ? "o.o" : "u.o");
+      const std::string exe = tmp.file(optimize ? "o" : "u");
+      REQUIRE(compile_object(src, obj, optimize) == 0);
+      const auto linked = compile_main({"c6502", obj, "-o", exe});
+      INFO(linked.err());
+      REQUIRE(linked.status == 0);
+      returns[optimize ? 1 : 0] = build_linked_sim(exe).run().return_int();
+    }
+    CHECK(returns[0] == returns[1]);
+  }
 }
 
 // A pointer static that isn't `const` can change, so reads through it

@@ -340,8 +340,8 @@ A 1-byte result comes back in A, and a 2-byte one in A (low) and X
 floating-point helpers write their results to, so `return a + b;`
 compiles with no copy of the result. A bit-precise type of 3 bytes
 comes back from `HARGS+8` up, and one of 5, 6, or 7 bytes from
-`HARGS+16` up. A struct or union of 1 to 3 bytes comes back in A,
-X, and Y, its first byte in A, and a wider one through a hidden
+`HARGS+16` up. A struct or union of 1 to 3 bytes comes back with its
+bytes in A, X, and Y in that order, and a wider one through a hidden
 pointer to the caller's storage, passed as the first argument.
 A `return_bool_in_carry` function returns its `bool` in C.
 

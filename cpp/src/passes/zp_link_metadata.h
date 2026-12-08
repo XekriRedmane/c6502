@@ -130,9 +130,9 @@ struct LinkMetadata {
   // linker rejects a program that has both, in any of its units.
   bool soft_stack = false;
   std::vector<std::string> hardware_resets;
-  // Whether the unit was compiled without -O, which calls every function
-  // on the soft stack. The linker rejects a program with units of both
-  // kinds.
+  // Whether the unit was compiled without -O, so that it calls every
+  // function on the soft stack. The linker rejects a program with units
+  // of both kinds.
   bool unoptimized = false;
 };
 

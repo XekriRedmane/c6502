@@ -111,17 +111,17 @@ use:
 `probe` ends with `TAX` for `open` and `LDA` of `code`, and `use`
 tests `open` straight from X.
 
-The third byte of a 3-byte struct comes back in Y. A caller stores Y
-and X before A, since a store to the soft stack is `LDY #off; STA
-(FP),Y`, and a soft-stack function's epilogue keeps Y on the hardware
-stack across the teardown of its frame, as it keeps A and X. A
-function that returns a 3-byte struct can't be `preserves_y`.
+The caller of a function that returns a 3-byte struct stores Y and X
+before A, since a store to the soft stack is `LDY #off; STA (FP),Y`.
+A soft-stack function's epilogue keeps Y on the hardware stack across
+the teardown of its frame, as it keeps A and X. A function that
+returns a 3-byte struct can't be `preserves_y`.
 
-A struct or union of 4 or more bytes comes back through a pointer. The caller
-passes the address of a temporary of the result's type as a hidden
-first argument, ahead of the declared ones, and the function's
-`return` copies its value through that pointer. The caller then reads
-the members from the temporary. The temporary lives until the end of
+A struct or union of 4 or more bytes comes back through a pointer.
+The caller passes the address of a temporary of the result's type as
+a hidden first argument, ahead of the declared ones, and the
+function's `return` copies its value through that pointer. The caller
+then reads the members from the temporary. The temporary lives until the end of
 the full expression, so `f().m = 1` is rejected.
 
 Under `-O`, `s = f(...)` passes the address of `s` itself when `s` is

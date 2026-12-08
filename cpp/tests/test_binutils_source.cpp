@@ -504,8 +504,9 @@ TEST_CASE("binutils: the assembler gives dasm's bytes for every example's -S -O 
       }
     }
     std::string source = "   PROCESSOR 6502\n   ORG $0800\n" + text;
-    // An `extern` zero-page object of the link metadata goes in zero
-    // page, where the linker puts it, and any other name above it.
+    // An undefined name that the link metadata lists as a zero-page
+    // object gets an address in zero page, as the linker gives it, and
+    // any other undefined name an address from $3000 up.
     std::set<std::string> zero_page;
     for (std::size_t at = text.find("\n; zp "); at != std::string::npos;
          at = text.find("\n; zp ", at + 1)) {

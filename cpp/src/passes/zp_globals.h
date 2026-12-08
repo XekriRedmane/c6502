@@ -40,9 +40,8 @@ struct ZpGlobals {
   // The objects declared with an address.
   NameSet pinned;
   // Each `extern` object that another unit defines and the linker
-  // places, with its size. It has a provisional address in `addrs` too,
-  // so that the unit's code can use it as a `(zp),Y` base, and the
-  // linker places it where the defining unit's records say.
+  // places, with its size. It also has a provisional address in
+  // `addrs`, so that the unit's code can use it as a `(zp),Y` base.
   OrderedMap<std::string, asdl::Int> external;
   // Each object `-O` moved into zero page, with its weight.
   OrderedMap<std::string, asdl::Int> promoted;
@@ -59,8 +58,8 @@ struct ZpGlobals {
 // runtime's block (`choose_layout`, which calls `hargs_need` for the
 // number of HARGS bytes the program needs when the block has to move,
 // and takes the classic 32 when `hargs_need` is empty), then the rest.
-// An `extern` with no address and no definition goes in `external`
-// too. With `weights` (the `access_weights` of the unit), the
+// An `extern` with no address and no definition is placed with the
+// rest, provisionally, and goes in `external` as well. With `weights` (the `access_weights` of the unit), the
 // globals that pay for it are then promoted into the bytes left. Also
 // collects the `address(addr)` functions and objects outside zero page
 // into `fixed`. Throws `CompileError("ZpGlobalError", ...)` for an

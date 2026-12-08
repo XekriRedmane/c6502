@@ -481,7 +481,7 @@ int ret_size(const ir::Ret& r) {
     size += 2;
   }
   if (r.save_y) {
-    size += 4;  // TYA; PHA ... PLA; TAY
+    size += 4;
   }
   if (r.save_c) {
     size += 2;  // PHP ... PLP around the teardown

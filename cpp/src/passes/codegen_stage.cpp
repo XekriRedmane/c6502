@@ -33,10 +33,10 @@ SymbolAddrs map_of(const OrderedMap<std::string, asdl::Int>& map) {
   return SymbolAddrs(map.begin(), map.end());
 }
 
-// The `EQU` lines of the unit's text. An `extern` object's provisional
-// address stays out (`extern_zp`), so that the name is left for the
-// linker to place, or for an assembler that sees the text alone to
-// report as undefined.
+// Returns the `EQU` lines of the unit's text. An `extern` object's
+// provisional address stays out (`extern_zp`), so that the name is left
+// for the linker to place, or for an assembler that sees the text alone
+// to report as undefined.
 OrderedSymbolAddrs zp_equs(const ZpGlobals& zp) {
   OrderedSymbolAddrs out = {{"SSP", zp.layout.ssp},
                             {"FP", zp.layout.fp},
@@ -52,7 +52,7 @@ OrderedSymbolAddrs zp_equs(const ZpGlobals& zp) {
   return merged_symbol_addrs(std::move(out), pairs_of(zp.fixed));
 }
 
-// The `extern` zero-page objects at their provisional addresses.
+// Returns the `extern` zero-page objects at their provisional addresses.
 OrderedSymbolAddrs extern_zp(const ZpGlobals& zp) {
   OrderedSymbolAddrs out;
   for (const auto& [name, addr] : zp.addrs) {

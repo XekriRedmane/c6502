@@ -399,9 +399,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `tune_player`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=delay_with_animation=0x9000", "--defsym=display_status_bar=0x9002", "--defsym=hrcg_cout=0x9004", "--defsym=render_font_char=0x9006", "--defsym=tune_player=0x9008", "-o", "prog_t"]
 status 0
-file prog_t sha256 e82171488cd4698c1c7c18262d50b794d9dfae77a9c6e8f8e1c4ef7f3abc2878 25064
+file prog_t sha256 372b70088c9d4f09302f4ef59fe3a66ef49e4d306e16f42577e5173398db611d 25064
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 20f62f615d89b508ade5437aee32c4d5063c75223d43d1cdbb2365af09ca0784 53280
+file unit.o sha256 eddc14f32f9dbfcae59eb531d982ad58e4db258b5be914126bb053804a85a4ec 53276
 end
 job examples/ali_baba/turn.c
 run ["c6502", "examples/ali_baba/turn.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -7557,9 +7557,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `on_page_boundary`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=on_page_boundary=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 04bf94166eab957cdebe9c349108a1d1677a87b58ffebd155c8eec83f2adb2fe 6304
+file prog_t sha256 f2d6306630adf6ae2d63e414d8dba4046d56fa8f7470f91c69b12a6b2fcbe7c4 6300
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 748dbf4fd967398c278ef4e905158b4f29f87731e4ebe3b720a15464e3903ca7 10492
+file unit.o sha256 f2449602c92646096b6be60dbfe62a08be4910b0f055cf55f40602f437d74ea7 10468
 end
 job tests/chapter_18/valid/parameters/simple.c
 run ["c6502", "tests/chapter_18/valid/parameters/simple.c", "-c", "-O", "-o", "unit.o"]

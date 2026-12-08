@@ -460,12 +460,16 @@ bool Pass::is_zero_page_name(const std::string& name) const {
 // Returns whether reading `recomp` takes a byte more than reading the
 // slot `local_name`. An absolute `Data` byte and an `abs,X` / `abs,Y`
 // element do (3 bytes and a cycle more) when the slot is in zero page
-// (2 bytes). An immediate or a zero-page byte doesn't.
+// (2 bytes). An immediate or a zero-page byte doesn't, except an element
+// indexed by Y, since only `LDX` has a `zp,Y` form and the slot's reads
+// that load A or operate on it take `abs,Y`.
 bool Pass::costs_more(const ir::Type_operand& recomp, const std::string& local_name) const {
   if (!isa<ir::Data, ir::IndexedData>(recomp)) {
     return false;
   }
-  if (is_zero_page_name(operand_name(recomp))) {
+  const auto* indexed = as<ir::IndexedData>(recomp);
+  const bool by_y = indexed != nullptr && isa<ir::Y>(indexed->index);
+  if (!by_y && is_zero_page_name(operand_name(recomp))) {
     return false;
   }
   return is_zero_page_name(local_name);

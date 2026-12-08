@@ -150,3 +150,24 @@ TEST_CASE("remat: a byte parked through Y follows the load into Y, and a write o
       "])\n";
   check_pass_case("remat", kArgs, kContext, y_changed, y_changed);
 }
+
+// `LDA zp,Y` doesn't exist, so a read of a zero-page array by Y takes
+// `abs,Y`, a byte more than a read of the zero-page slot. With the
+// slot still read after `.l`, its store stays, and so does the read.
+TEST_CASE("remat: a zero-page element indexed by Y costs a byte more than a zero-page slot") {
+  const std::string kept =
+      "Program([\n"
+      "  Function(\"f\" true [] [\n"
+      "    Mov(IndexedData(\"__local_f__arr\" 0 Y) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"__local_f__0\" 0) false)\n"
+      "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
+      "    Label(\".l\")\n"
+      "    Mov(Data(\"__local_f__0\" 0) Reg(X) false)\n"
+      "    Return(true true false)\n"
+      "  ])\n"
+      "])\n";
+  check_pass_case("remat",
+                  "{\"args\": [], \"kwargs\": {\"zp_slot_symbols\": {\"dict\": "
+                  "[[\"__local_f__0\", 128], [\"__local_f__arr\", 130]]}}}",
+                  kContext, kept, kept);
+}

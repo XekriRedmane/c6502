@@ -786,6 +786,10 @@ Lines Emitter::acc_arith_src(std::string_view opcode, const ir::Type_operand& sr
     }
     case ir::Kind_operand::IndirectZpY:
       return {instr_line(opcode, zpy_operand(std::get<ir::IndirectZpY>(src).address))};
+    case ir::Kind_operand::IndirectY:
+      // A byte through DPTR with Y already set, which `asm_remat` puts in
+      // place of the slot that held it.
+      return {instr_line(opcode, std::string("(") + kDptr + "),Y")};
     default:
       value_error("unsupported " + std::string(opcode) + " source: " + repr(src));
   }

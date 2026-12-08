@@ -6,8 +6,10 @@
 #include <vector>
 
 #include "asm_ast.h"
+#include "compile_case.h"
 #include "doctest.h"
 #include "sim/assembler.h"
+#include "sim_case.h"
 
 namespace {
 
@@ -68,6 +70,47 @@ TEST_CASE("sim assembler: test_element_rmw.py::TestEmit::test_sim_assembler_enco
   const std::vector<std::uint8_t> code(out.image.begin() + 0x0800, out.image.begin() + 0x0800 + 19);
   CHECK(code == want);
   CHECK(c6502::sim::instruction_size(ir::Inc{.dst = e}) == 3);
+}
+
+// `out = ~bit & p[3]` under -O gives `AND (DPTR),Y` with Y already set,
+// where `asm_remat` reads the byte in place of a slot.
+TEST_CASE("sim assembler: arithmetic on A through DPTR with Y already set") {
+  const ir::Type_operand a = ir::Reg{.reg = ir::A{}};
+  const std::vector<ir::Type_instruction> instrs = {
+      ir::And{.src = ir::IndirectY{}, .dst = a},
+      ir::Or{.src = ir::IndirectY{}, .dst = a},
+      ir::Add{.src = ir::IndirectY{}, .dst = a},
+      kRts,
+  };
+  const AssembledProgram out = assemble(ir::Program{.top_level = {function("f", instrs)}}, 0x0800);
+  const std::vector<std::uint8_t> want = {0x31, 0x24, 0x11, 0x24, 0x71, 0x24, 0x60};
+  CHECK(std::vector<std::uint8_t>(out.image.begin() + 0x0800, out.image.begin() + 0x0807) == want);
+  CHECK(c6502::sim::instruction_size(instrs[0]) == 2);
+}
+
+// A pointer outside zero page is copied to DPTR, and the `AND` reads
+// through it.
+TEST_CASE("sim assembler: a byte masked through a pointer compiles and runs") {
+  const std::string src = R"c(
+        #include <stdint.h>
+        uint8_t data[6] = {0, 0, 0, 0x5A, 0, 0};
+        extern uint8_t *p [[c6502::address(0xC840)]];
+        uint8_t out1;
+        void g(uint8_t bit) { out1 = (uint8_t)~bit & p[3]; }
+        int main(void) {
+            p = data;
+            g(0x0F);
+            return out1;
+        }
+        )c";
+  CHECK(c6502::suite::search("AND\\s+\\(DPTR\\),Y", c6502::suite::codegen(src, true)));
+  for (const auto pipeline : {c6502::suite::Pipeline::kUnoptimized,
+                              c6502::suite::Pipeline::kOptimized}) {
+    auto s = c6502::suite::build_sim(src, pipeline);
+    const auto r = s.run(200'000);
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 0x50);
+  }
 }
 
 TEST_CASE("sim assembler: a numeric indexed address below $100 is zero page where the mode exists") {

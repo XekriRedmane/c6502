@@ -116,8 +116,8 @@ expression, and writes a short loop in place for any other call.
 undefined behavior, so `-O` drops the branch into it, and the
 conditions on the way to it bound the values that the code past it
 reads. After `if (x > 99) unreachable();`, `x` is at most 99, and a
-`+= 5` of an `unsigned int` that holds at most 99 adds its low byte
-only. The TAC interpreter stops with an error at a program
+`+= 5` of an `unsigned int` that holds at most 99 adds and stores its
+low byte only. The TAC interpreter stops with an error at a program
 that reaches it. On the 6502, an unoptimized function returns at that
 point, and an optimized one goes on as if the condition had been
 false.

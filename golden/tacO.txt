@@ -1688,7 +1688,7 @@ end
 job tests/chapter_14/valid/dereference/static_var_indirection.c
 run ["c6502", "tests/chapter_14/valid/dereference/static_var_indirection.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 37bc2e113b13d39c710eab20cd451870c313efbd59ba5ccde1a6643db47bff60 8569
+file out.txt sha256 fc24e410c256df4a731e00784e2ee68990cef17fbcb51660d0c81da2f825a3e5 8571
 end
 job tests/chapter_14/valid/dereference/update_through_pointers.c
 run ["c6502", "tests/chapter_14/valid/dereference/update_through_pointers.c", "--tac", "-O", "-o", "out.txt"]

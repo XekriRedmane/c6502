@@ -57,18 +57,67 @@ int main(void) {
 
 }  // namespace
 
-TEST_CASE("unreachable: the guarded adds are byte adds") {
+TEST_CASE("unreachable: the guarded adds are byte adds that store one byte") {
   const std::string text = function_text(codegen(kStats, Pipeline::kOptimized), "bonus");
-  // No test of the guards is left, and no carry goes into a high byte.
+  // No test of the guards is left, no carry goes into a high byte, and
+  // no high byte is written, since each is zero already.
   CHECK_FALSE(contains(text, "#$64"));
   CHECK_FALSE(contains(text, "ADC   #$00"));
   CHECK_FALSE(contains(text, "SBC   #$00"));
+  CHECK_FALSE(contains(text, "player+10"));
+  CHECK_FALSE(contains(text, "player+6"));
+  CHECK_FALSE(contains(text, "player+4"));
   for (const Pipeline pipeline : kBothPipelines) {
     INFO(pipeline);
     sim::Simulation s = build_sim(kStats, pipeline);
     const sim::SimResult r = s.run(200000);
     REQUIRE_FALSE(r.timed_out);
     CHECK(r.return_int() == 0);
+  }
+}
+
+TEST_CASE("unreachable: a high byte is written when a store comes between") {
+  // The store to `other` could change `player` for all the rule knows,
+  // so the add's high byte is written, though it's still one byte's add.
+  const std::string text = function_text(codegen(R"(
+struct player { unsigned char race; unsigned int stats[7]; } player;
+unsigned char *other;
+void bump(void) {
+    if (player.stats[4] > 99) __c6502_unreachable();
+    *other = 1;
+    player.stats[4] += 5;
+}
+)",
+                                                 Pipeline::kOptimized),
+                                         "bump");
+  CHECK(contains(text, "player+10"));
+}
+
+TEST_CASE("unreachable: a high byte is written when a copy to the variable comes between") {
+  // The load and the store through `p` name the scalar `x`, which the
+  // `Copy` of 300 writes between them, so the store of 5 writes both
+  // bytes.
+  const std::string source = R"(
+unsigned int x;
+unsigned int sink;
+int main(void) {
+    unsigned int *p = &x;
+    x = 7;
+    unsigned int v = *p;
+    if (v > 255)
+        return 9;
+    x = 300;
+    sink = x;
+    *p = 5;
+    return (int)x;
+}
+)";
+  for (const Pipeline pipeline : kBothPipelines) {
+    INFO(pipeline);
+    sim::Simulation s = build_sim(source, pipeline);
+    const sim::SimResult r = s.run(200000);
+    REQUIRE_FALSE(r.timed_out);
+    CHECK(r.return_int() == 5);
   }
 }
 

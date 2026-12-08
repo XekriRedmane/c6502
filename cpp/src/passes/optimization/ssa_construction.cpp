@@ -284,7 +284,11 @@ struct Renamer {
     const int n = ++counters[orig];
     std::string new_name = orig + "." + std::to_string(n);
     if (const Symbol* sym = symbols.find(orig)) {
-      Symbol copy{.type = sym->type, .attrs = LocalAttr{}};
+      // Each version of a `bool` object holds 0 or 1 as the object does,
+      // which `lnot_jump_fold` reads from `was_bool`.
+      const auto* local = std::get_if<LocalAttr>(&sym->attrs);
+      Symbol copy{.type = sym->type,
+                  .attrs = LocalAttr{.was_bool = local != nullptr && local->was_bool}};
       symbols.insert_or_assign(new_name, std::move(copy));
     }
     ssa_dsts.insert(new_name);

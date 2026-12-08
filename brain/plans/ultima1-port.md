@@ -467,6 +467,16 @@ inline_string removed after its users move; feature 7 is declined; the
 tail call through a function pointer is an ordinary optimization, and
 the linker must keep every `JMP (addr)` operand off $xxFF.
 
+Robert's decisions of 8 Dec 2026 on round 7's (b) features. RP is
+declined as an attribute that names a zero-page pair. The compiler
+may instead choose on its own to return a value in zero page, where it
+proves the bytes overlap no other use. A 3-byte struct is returned in
+A, X, and Y, which extends the rule for A and X. C23's `unreachable()`
+is supported as a source of value ranges, because it is standard C.
+`<stdckdint.h>`'s `ckd_add` and `ckd_sub` are wanted. GET_COMMAND's
+convention and calls through function pointers under -O are waiting
+on the details he asked for.
+
 C side (round 4): out_combat's aim struct at file scope (~20),
 coin_digit's text as inline_string (~5), mi_decode taking the line and
 column (~15), plot_row declared at $26 (~10).

@@ -93,8 +93,7 @@ check:
    LDA   #$FF
 .sx_done@5:
    STA   __local_check__7
-   CLC
-   ADC   #$80
+   EOR   #$80
    STA   __local_check__6
    LDA   v3+1
    BMI   .sx_neg@6

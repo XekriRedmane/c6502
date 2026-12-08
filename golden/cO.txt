@@ -6821,10 +6821,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 6b4c3d0b0be9eb2413403524c3e4e762c55a2c4d172c122c3608db4bc0bc15ef 1832
-file prog_t sha256 c941277cce6c849e2dddd61cfaba5e7023fb1e76833507f531d1b01a064623e9 3596
+file prog sha256 17ffd1938f55327e983206324f6ea80a9c713ba30a97609399bde4b36883ac5c 1804
+file prog_t sha256 44a529044f8c6c2785e509f967834d627e8bbf06f4d874332c4c54f14ac8dd47 3568
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 41894ac7882101a6af2249ec7981b2bf9af1d16264339353ee250fabae083ea5 2956
+file unit.o sha256 3f589a70dd14dedf3f4f3cd93892754df8cd30d43cced0772d034356153314e0 2812
 end
 job tests/chapter_18/valid/extra_credit/size_and_offset/union_sizes.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/size_and_offset/union_sizes.c", "-c", "-O", "-o", "unit.o"]
@@ -7308,9 +7308,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=malloc=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 b48c9feaf018e1a32ac64ea457dcf1d0cf00d631ada3a6cffd65e7c11309a36c 23636
+file prog_t sha256 e4d5de2aaf19c85eac2f877aad9fc81e74502f57b5fb4d7f9fe599a55ad91fad 23636
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 858439b870fbb3a6a3e895645ea51d3c21f3dd30957977d81988e324d815928b 52624
+file unit.o sha256 97e95e65d4c027df3f3a7946a63ab47a0de7a120cab0636fb45597e401ed6359 52592
 end
 job tests/chapter_18/valid/no_structure_parameters/size_and_offset_calculations/sizeof_exps.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/size_and_offset_calculations/sizeof_exps.c", "-c", "-O", "-o", "unit.o"]

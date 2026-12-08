@@ -9,8 +9,10 @@
 #include <cstdint>
 #include <functional>
 #include <optional>
+#include <set>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -71,6 +73,10 @@ struct Layout {
 // placed, or none.
 using Lookup = std::function<std::optional<std::int64_t>(const std::string&)>;
 
+// The offsets in each input section that some `JMP (addr)` reads its
+// target from, by section.
+using JumpOperands = std::unordered_map<const elf::Section*, std::set<std::int64_t>>;
+
 // Returns the name of the function `sec` jumps to at its end, when the
 // function's last instruction is `JMP name` (no offset) and no label or
 // data follows it, else none. `symbols` are the symbols of the object
@@ -112,7 +118,10 @@ link_script::Script default_script(const std::vector<Unit>& units, std::int64_t 
 
 // Places every item of `units` by `script`. `lookup` gives the value of
 // a symbol the script names that the layout doesn't define, and an
-// empty one gives none for every name. Throws
+// empty one gives none for every name. A section with offsets in
+// `jumps` moves up past addresses that put one of them at $xxFF
+// (`ld::clear_of_page_ends`), unless the item before it runs on into
+// it. Throws
 // `CompileError("LayoutError", ...)` for an item
 // no output section takes, an item that a NOLOAD section can't hold, a
 // section with nowhere to go, one that runs past the end of its region,
@@ -121,7 +130,7 @@ link_script::Script default_script(const std::vector<Unit>& units, std::int64_t 
 // bits the evaluator computes in, or an address past 64 bits, throws
 // `InternalError`.
 Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units,
-               const Lookup& lookup = {});
+               const Lookup& lookup = {}, const JumpOperands& jumps = {});
 
 // Returns the lines of `__zp_init` code that copy each relocated output
 // section of `script` to its run address and clear each NOLOAD one, or

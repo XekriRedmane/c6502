@@ -1,0 +1,89 @@
+// The rule that keeps every operand of `JMP (addr)` off an address whose
+// low byte is $FF, where the NMOS 6502 reads the target's high byte from
+// the start of the page: the linker moves an object it places, and
+// rejects a pointer it can't move, and the assembler rejects a constant
+// one.
+#include <cstdint>
+#include <functional>
+#include <optional>
+#include <string>
+
+#include "binutils/assembler.h"
+#include "binutils/elf.h"
+#include "binutils/ld.h"
+#include "doctest.h"
+#include "errors.h"
+#include "passes/linker.h"
+
+namespace {
+
+namespace elf = ::c6502::binutils::elf;
+namespace ld = ::c6502::binutils::ld;
+namespace linker = ::c6502::passes::linker;
+using ::c6502::CompileError;
+using ::c6502::binutils::assembler::assemble;
+
+std::string error_of(const std::function<void()>& f) {
+  try {
+    f();
+  } catch (const CompileError& e) {
+    return e.python_type() + ": " + e.what();
+  }
+  return "no error";
+}
+
+bool contains(const std::string& text, const std::string& needle) {
+  return text.find(needle) != std::string::npos;
+}
+
+// A unit whose `vec` goes `pad` bytes into .data, after `pad`.
+std::string vec_unit(int pad) {
+  std::string text = "main:\n  SUBROUTINE\n  JMP (vec)\ntarget:\n  SUBROUTINE\n  RTS\n";
+  if (pad > 0) {
+    text += "pad:\n  DC.B 0";
+    for (int k = 1; k < pad; ++k) text += ",0";
+    text += "\n";
+  }
+  return text + "vec:\n  DC.W target\n";
+}
+
+std::int64_t vec_at(int pad) {
+  const elf::ElfFile exe = linker::link_objects({{"v.o", assemble(vec_unit(pad), "v.asm")}},
+                                                std::nullopt);
+  for (const auto& s : exe.symbols) {
+    if (s->name == "vec") return s->value;
+  }
+  FAIL("the executable has no vec");
+  return 0;
+}
+
+}  // namespace
+
+TEST_CASE("jump_page_rule: the linker moves a JMP (addr) operand off $xxFF") {
+  // `pad` starts where `vec` goes with no pad.
+  const std::int64_t base = vec_at(0);
+  int pad = static_cast<int>((0xFF - base) & 0xFF);
+  if (pad == 0) pad = 0x100;
+  CHECK(vec_at(pad - 1) == base + pad - 1);
+  CHECK(vec_at(pad) == base + pad + 1);
+  CHECK((vec_at(pad) & 0xFF) == 0x00);
+}
+
+TEST_CASE("jump_page_rule: a JMP (addr) operand fixed at $xxFF is an error") {
+  const elf::ElfFile obj = assemble("main:\n  SUBROUTINE\n  JMP (vec)\n", "v.asm");
+  ld::Names defsyms;
+  defsyms.insert_or_assign("vec", 0x12FF);
+  const auto link = [&] { linker::link_objects({{"v.o", obj}}, std::nullopt, 0x0800, defsyms); };
+  const std::string err = error_of(link);
+  CHECK(contains(err, "LinkError: v.o: .text+$0001: `JMP (vec)` reads its target from $12FF"));
+  CHECK(contains(err, "here from $1200"));
+  defsyms.insert_or_assign("vec", 0x1300);
+  CHECK(error_of(link) == "no error");
+}
+
+TEST_CASE("jump_page_rule: the assembler rejects JMP ($xxFF)") {
+  CHECK(contains(error_of([] { assemble("main:\n  SUBROUTINE\n  JMP ($12FF)\n"); }),
+                 "AssemblerError: <input>:3: JMP ($12FF) would take the target's high byte "
+                 "from $1200"));
+  CHECK(error_of([] { assemble("main:\n  SUBROUTINE\n  JMP ($1300)\n"); }) == "no error");
+}

@@ -72,6 +72,19 @@ void apply_renames(elf::ElfFile& obj, const Renames& renames);
 // pointer, which has to be in zero page.
 NameSet pointer_names(const ld::Objects& objects);
 
+// The operands of the `JMP (addr)` instructions of a link. `sections`
+// holds the offset in its input section of each operand that an object
+// defines in a section, and `names` holds the name and addend of each
+// other one, such as a slot the linker places.
+struct JumpTargets {
+  link_layout::JumpOperands sections;
+  std::vector<std::pair<std::string, std::int64_t>> names;
+};
+
+// Returns the operands of the `JMP (addr)` instructions of `objects`.
+// Throws `global_definitions`'s `LinkError`s.
+JumpTargets jump_targets(const ld::Objects& objects);
+
 // Assembles again, from the text it keeps (`.c6502.asm`), each unit
 // that reaches one of the names the linker placed (`placed`) with
 // zero-page addressing where the program puts that name above $FF or in

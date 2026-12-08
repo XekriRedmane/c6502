@@ -36,6 +36,12 @@ functions of a pair are always in the same run of entries, since they
 have the same unit and section, and nothing comes between them in the
 unit's order.
 
+An item that some unit's `JMP (name+k)` reads its target from moves up
+a byte or more when `name+k` would have the low byte $FF, since the
+NMOS 6502 reads the target's high byte from the start of that page. An
+item that the function before it runs on into stays where it is, and
+`ld::relocate` rejects the jump if its pointer lands on $xxFF.
+
 A section that runs past the end of its region, or whose load bytes
 run past the end of its load region, is an error, and so is one whose
 run or load bytes lie outside the 6502's 64K of address space
@@ -399,7 +405,7 @@ link_script::Script default_script(const std::vector<Unit>& units, std::int64_t 
 }
 
 Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units,
-               const Lookup& lookup) {
+               const Lookup& lookup, const JumpOperands& jumps) {
   Layout layout;
   auto& sym = layout.symbols;
   const Evaluator ev(script, sym, lookup);
@@ -455,8 +461,13 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
     std::vector<std::pair<const Unit*, elf::SectionPtr>> payloads;
 
     const auto flush = [&]() {
+      bool runs_on = false;
       for (const auto& [entry, dropped] : fall_through(run, sec.reorder)) {
         const auto& [unit, it_section] = payloads[entry.payload];
+        if (const auto it = jumps.find(it_section.get()); it != jumps.end() && !runs_on) {
+          pc = binutils::ld::clear_of_page_ends(to_i64(pc), it->second);
+        }
+        runs_on = dropped || entry.into.has_value();
         const std::int64_t size = it_section->size() - (dropped ? 3 : 0);
         out.parts.push_back(binutils::ld::Placed{unit->index, it_section, to_i64(pc), size});
         if ((it_section->flags & elf::SHF_EXECINSTR) != 0) out.executable = true;

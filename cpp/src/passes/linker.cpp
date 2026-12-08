@@ -21,7 +21,7 @@
 // 10. The assembly of the linker's own code (`init_lines`, `__spill`,
 //     and `data_lines` for a promoted object put back in the data
 //     segment).
-// 11. `lay_out`, the `Resolver`, and `output_symbols`.
+// 11. `jump_targets`, `lay_out`, the `Resolver`, and `output_symbols`.
 // 12. `format_metadata` and `ld::executable`.
 #include "passes/linker.h"
 
@@ -320,6 +320,15 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
   }
 
   ld::Names placed = to_names(placed_names);
+  JumpTargets jumps = jump_targets(objects);
+  if (!spilled.empty()) {
+    const elf::SectionPtr* spill_section = units.back().sections.find(kSpill);
+    for (const auto& [name, addend] : jumps.names) {
+      if (const Int* offset = spilled.find(name); offset != nullptr && spill_section != nullptr) {
+        jumps.sections[spill_section->get()].insert(to_int64(*offset) + addend);
+      }
+    }
+  }
   link_layout::Layout placement;
   {
     const ld::Definitions definitions = ld::global_definitions(objects);
@@ -333,7 +342,7 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
       placement = link_layout::lay_out(
           script ? *script
                  : link_layout::default_script(units, static_cast<std::int64_t>(origin)),
-          units, lookup);
+          units, lookup, jumps.sections);
     } catch (const CompileError& e) {
       if (e.python_type() != "LayoutError") throw;
       throw link_error(e.what());

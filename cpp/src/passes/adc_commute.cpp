@@ -170,8 +170,8 @@ bool is_preserving(const ir::Type_instruction& instr, const ir::Type_operand& te
   return !writes_a(instr) && !accesses_alias(instr, temp, ctx);
 }
 
-// A match of the window: the LDA to drop, the operation to rewrite,
-// the last instruction of the window, and the operand `mem`.
+// A match of the window: the LDA to drop or replace, the operation to
+// rewrite, the last instruction of the window, and the operand `mem`.
 struct Match {
   std::size_t lda_idx = 0;
   std::size_t op_idx = 0;
@@ -381,7 +381,8 @@ bool writes_reg(const ir::Type_instruction& instr, char reg);
 bool writes_memory_alias(const ir::Type_instruction& instr, const ir::Type_operand& mem,
                          const AsmContext& ctx);
 
-// The band of a reload match is at most this long.
+// The second load of a reload match is at most this many instructions
+// after the store.
 constexpr std::size_t kReloadBand = 16;
 
 // Returns the match of `LDA src; STA temp; <band>; LDA mem; [CLC|SEC];
@@ -389,7 +390,7 @@ constexpr std::size_t kReloadBand = 16;
 // operation, as in `base + table[i]` with both bytes of the entry
 // parked first. `LDA src; [CLC|SEC]; OP mem` then gives the
 // same value, provided the band leaves `src` and its index alone, and
-// the store and the first load become dead. `src` is an indexed byte,
+// the store to `temp` becomes dead. `src` is an indexed byte,
 // and isn't volatile. An immediate or a byte at a fixed address is left
 // to `memory_value_propagation`, which makes `OP temp` read `src`
 // itself and keeps the constant visible to the folds after it.

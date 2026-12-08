@@ -171,7 +171,7 @@ TEST_CASE("adc_commute leaves other shapes alone") {
       sta(zp(0x80)) + "Mov(Data(\"M\" 0) Reg(A) true) " + adc(zp(0x80)) + sta(data("M")),
       // A volatile spill.
       "Mov(Reg(A) ZP(128 0) true) " + lda(data("M")) + adc(zp(0x80)) + sta(data("M")),
-      // SBC of the spill from another byte than A.
+      // An SBC of a byte other than the spill.
       sta(zp(0x80)) + lda(data("M")) + kSec + "Sub(ZP(129 0) Reg(A)) " + sta(data("M")),
       // A label in the band would need an analysis across blocks.
       sta(zp(0x80)) + "Label(\".L1\") " + lda(data("M")) + adc(zp(0x80)) + sta(data("M")),

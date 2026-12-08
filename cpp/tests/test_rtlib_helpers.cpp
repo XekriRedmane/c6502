@@ -80,9 +80,10 @@ TEST_CASE("no helper reaches memory through a zero-page pointer named by its add
 }
 
 // The register allocation keeps a value in a caller-saved byte of the
-// pool across a helper's call (optimizer::pool_safe_callees), which
-// holds only while no helper reaches memory other than HARGS, DPTR, and
-// the stack page, all below $80, or stores through DPTR.
+// pool across a helper's call (optimizer::pool_safe_callees). That is
+// safe only while no helper reaches memory other than HARGS, DPTR, and
+// the stack page, none of which is in the pool at $80-$FF, and no helper
+// stores through DPTR.
 TEST_CASE("a helper touches only HARGS, DPTR, the stack page, and the registers") {
   using namespace asm_ast;
   for (const auto& f : rtlib::all_helper_functions()) {

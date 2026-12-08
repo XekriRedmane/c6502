@@ -692,7 +692,7 @@ Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
     // conversion keeps each value both types hold and maps every other
     // value of the source outside that set, so only a range inside the
     // set bounds the source. A sign extend of a signed byte into an
-    // unsigned type is one of those, since it maps -1 to the type's
+    // unsigned type is such a conversion, since it maps -1 to the type's
     // largest value.
     if ((src_range->lo < 0) == reads_sign && within(*src_range, *own)) {
       const Interval s{std::max(r.lo, src_range->lo), std::min(r.hi, src_range->hi)};

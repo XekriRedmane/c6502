@@ -671,10 +671,10 @@ const std::vector<ReturnCase> kCases = {
         }
     )c",
      0},
-    // value_range took the test `w != 0` of an unsigned `w` for `x >= 1`,
-    // through the sign extend that makes `w` of the signed char `x`, and
-    // narrow_byte_range then made `(int)x` a zero extend, so f returned
-    // 181 for -75. Found by fuzz.yarpgen, seed 7233.
+    // A negative `x` sign extends to a nonzero `w`, so the test `w != 0`
+    // doesn't bound `x` to `x >= 1`. Taken as that bound, it lets
+    // narrow_byte_range make `(int)x` a zero extend, and f returns 181
+    // for -75. Found by fuzz.yarpgen, seed 7233.
     {"test_of_an_unsigned_sign_extend", R"c(
         signed char g = -75;
         int f(signed char x) {

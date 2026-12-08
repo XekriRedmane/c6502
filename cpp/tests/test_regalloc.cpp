@@ -602,8 +602,8 @@ TEST_CASE("regalloc: a value stays in a caller-saved byte across a helper's call
   const auto fn = function(R"(Mov(Imm(5) Pseudo("v" 0) false) Call("mul8" [] [] None)
     Mov(Pseudo("v" 0) Reg(A) false) Return(true false false))");
   const auto live = passes::compute_liveness(fn);
-  // Taken for a function that may use the caller-saved bytes, the call
-  // sends `v` to the first callee-saved byte, $C0.
+  // With `mul8` not marked pool-safe, `v` takes the first callee-saved
+  // byte, $C0.
   const auto unknown = passes::build_interference(fn, live);
   CHECK(unknown.nodes.at("v").lives_across_call);
   CHECK(*passes::color_graph(fn, unknown).assignments.find("v") == 0xC0);
@@ -617,8 +617,9 @@ TEST_CASE("regalloc: a helper's name that the program uses for a function isn't 
   CHECK(all.contains("mul8"));
   CHECK(all.contains("sdivmod32"));
   CHECK(all.contains("umul8x8"));
-  // The helpers that only the simulator's hooks run have no 6502 code to
-  // measure, so nothing is known of what they write.
+  // `mul64` runs only as a simulator hook, so it has no 6502 code to
+  // measure, and `icall` jumps through DPTR to a function that may write
+  // the pool.
   CHECK_FALSE(all.contains("mul64"));
   CHECK_FALSE(all.contains("icall"));
   asm_ast::Program prog;

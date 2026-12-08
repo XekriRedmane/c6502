@@ -21,9 +21,8 @@
 // `lives_across_call` is set on a node when its value is live right
 // before a `Call`, with the call's own definitions removed. The coloring
 // reads it to prefer callee-saved bytes for such a value. A call of a
-// name in `pool_safe_callees`, a runtime helper, doesn't set it, since a
-// helper writes only HARGS, DPTR, the stack page, and the registers,
-// which are all outside the pool.
+// name in `pool_safe_callees` doesn't set it, since such a callee writes
+// no byte of the pool.
 #include "passes/optimization_asm/interference.h"
 
 #include <map>

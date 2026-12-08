@@ -169,10 +169,9 @@ TEST_CASE("value_range: a jump on a compare's result bounds the source of an ext
   CHECK(guarded(fn, "t") == Iv{0, 127});
 }
 
-// `unsigned long w = s; if (w) ...`, from YARPGen's seed 7233. A
-// negative `s` extends to a value near 0xFFFFFFFF, which is nonzero too,
-// so the test bounds nothing of `s`, and the extend after it is no zero
-// extend.
+// `unsigned long ul = s; if (ul) ...`, reduced from YARPGen's seed 7233.
+// A negative `s` extends to a value from 0xFFFFFF80 to 0xFFFFFFFF, which
+// is nonzero, so the test bounds nothing of `s`.
 TEST_CASE("value_range: a test of an unsigned sign extend doesn't bound its source") {
   const auto fn = fn_of(
       "  SignExtend(Var(\"s\") Var(\"ul\"))\n"
